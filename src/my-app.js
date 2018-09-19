@@ -1,0 +1,348 @@
+/**
+ * @license
+ * Copyright (c) 2016 The Polymer Project Authors. All rights reserved.
+ * This code may only be used under the BSD style license found at http://polymer.github.io/LICENSE.txt
+ * The complete set of authors may be found at http://polymer.github.io/AUTHORS.txt
+ * The complete set of contributors may be found at http://polymer.github.io/CONTRIBUTORS.txt
+ * Code distributed by Google as part of the polymer project is also
+ * subject to an additional IP rights grant found at http://polymer.github.io/PATENTS.txt
+ */
+
+import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
+import { setPassiveTouchGestures, setRootPath } from '@polymer/polymer/lib/utils/settings.js';
+import '@polymer/app-layout/app-drawer/app-drawer.js';
+import '@polymer/app-layout/app-drawer-layout/app-drawer-layout.js';
+import '@polymer/app-layout/app-header/app-header.js';
+import '@polymer/app-layout/app-header-layout/app-header-layout.js';
+import '@polymer/app-layout/app-scroll-effects/app-scroll-effects.js';
+import '@polymer/app-layout/app-toolbar/app-toolbar.js';
+import '@polymer/app-route/app-location.js';
+import '@polymer/app-route/app-route.js';
+import '@polymer/iron-pages/iron-pages.js';
+import '@polymer/iron-selector/iron-selector.js';
+import '@polymer/paper-button/paper-button.js';
+import '@polymer/paper-dialog/paper-dialog.js';
+
+import './my-icons.js';
+// import { afterNextRender } from '@polymer/polymer/lib/utils/render-status';
+
+// Gesture events like tap and track generated from touch will not be
+// preventable, allowing for better scrolling performance.
+setPassiveTouchGestures(true);
+
+// Set Polymer's root path to the same value we passed to our service worker
+// in `index.html`.
+setRootPath(MyAppGlobals.rootPath);
+
+class MyApp extends PolymerElement {
+  static get template() {
+    return html`
+      <style>
+        :host {
+          --app-primary-color: #4285f4;
+          --app-secondary-color: black;
+
+          display: block;
+        }
+
+        app-drawer-layout:not([narrow]) [drawer-toggle] {
+          display: none;
+        }
+
+        app-header {
+          color: #fff;
+          background-color: var(--app-primary-color);
+        }
+
+        app-header paper-icon-button {
+          --paper-icon-button-ink-color: white;
+        }
+
+        .drawer-list {
+          margin: 0 20px;
+        }
+
+        .drawer-list a {
+          display: block;
+          padding: 0 16px;
+          text-decoration: none;
+          color: var(--app-secondary-color);
+          line-height: 40px;
+        }
+
+        .drawer-list a.iron-selected {
+          color: black;
+          font-weight: bold;
+        }
+
+        paper-button {
+          font-size: 10pt;
+          background-color: red;
+        }
+      </style>
+
+      <app-location route="{{route}}" url-space-regex="^[[rootPath]]">
+      </app-location>
+
+      <app-route route="{{route}}" pattern="[[rootPath]]:page" data="{{routeData}}" tail="{{subroute}}">
+      </app-route>
+
+      <app-drawer-layout fullbleed="" narrow="{{narrow}}">
+        <!-- Drawer content -->
+        <app-drawer id="drawer" slot="drawer" swipe-open="[[narrow]]">
+          <app-toolbar>Menu</app-toolbar>
+          <iron-selector selected="[[page]]" attr-for-selected="name" class="drawer-list" role="navigation">
+            <a name="box" href="[[rootPath]]box">Pokemon</a>
+            <a name="bag" href="[[rootPath]]bag">Bag</a>
+            <a name="mart" href="[[rootPath]]mart">Mart</a>
+            <a name="encounters" href="[[rootPath]]encounters">Encounters</a>
+            <a name="gts" href="[[rootPath]]gts">Global Trade System</a>
+            <a name="admin" href="[[rootPath]]admin">Administration</a>
+            <a name="about" href="[[rootPath]]about">About</a>
+          </iron-selector>
+        </app-drawer>
+
+        <!-- Main content -->
+        <app-header-layout has-scrolling-region="">
+
+          <app-header slot="header" condenses="" reveals="" effects="waterfall">
+            <app-toolbar>
+              <paper-icon-button icon="my-icons:menu" drawer-toggle=""></paper-icon-button>
+              <div main-title="">Pokemon Let's Google</div>
+              <paper-button id='btn-login' raised>Login</paper-button>
+              <paper-button id='btn-logout' raised>Logout as NAME</paper-button>
+            </app-toolbar>
+          </app-header>
+
+          <iron-pages selected="[[page]]" attr-for-selected="name" role="main">
+            <my-pokemon id="page-box" name="box"></my-pokemon>
+            <my-bag id="page-bag" name="bag"></my-bag>
+            <poke-mart id="page-mart" name="mart"></poke-mart>
+            <poke-encounters id="page-encounters" name="encounters"></poke-encounters>
+            <global-trade-system name="gts"></global-trade-system>
+            <about-app name="about"></about-app>
+            <my-view404 name="view404"></my-view404>
+          </iron-pages>
+        </app-header-layout>
+      </app-drawer-layout>
+    `;
+  }
+
+  static get properties() {
+    return {
+      page: {
+        type: String,
+        reflectToAttribute: true,
+        observer: '_pageChanged'
+      },
+      routeData: Object,
+      subroute: Object
+    };
+  }
+
+  static get observers() {
+    return [
+      '_routePageChanged(routeData.page)'
+    ];
+  }
+
+  _routePageChanged(page) {
+     // Show the corresponding page according to the route.
+     //
+     // If no page was found in the route data, page will be an empty string.
+     // Show your 'box' in that case. And if the page doesn't exist, show 'view404'.
+    if (!page) {
+      this.page = 'box';
+    } else if (['box', 'bag', 'mart', 'encounters', 'gts', 'about'].indexOf(page) !== -1) {
+      this.page = page;
+    } else {
+      this.page = 'view404';
+    }
+
+    // Close a non-persistent drawer when the page & route are changed.
+    if (!this.$.drawer.persistent) {
+      this.$.drawer.close();
+    }
+  }
+
+  _pageChanged(page) {
+    // Import the page component on demand.
+    //
+    // Note: `polymer build` doesn't like string concatenation in the import
+    // statement, so break it up.
+    switch (page) {
+      case 'box':
+        import('./my-pokemon.js');
+        break;
+      case 'bag':
+        import('./my-bag.js');
+        break;
+      case 'mart':
+        import('./poke-mart.js');
+        break;
+      case 'encounters':
+        import('./poke-encounters.js');
+        break;
+      case 'gts':
+        import('./global-trade-system.js');
+        break;
+      case 'about':
+        import('./about-app.js');
+        break;
+      case 'view404':
+        import('./my-view404.js');
+        break;
+    }
+
+    this.rewriteUserData(this.userData);
+  }
+
+  setupFirebaseListeners(userid, email) {
+    // Check whether user exists already
+    const usersRef = this.db.collection('users').doc(userid);
+    usersRef.get().then(doc => {
+      if (doc.exists) {
+        // Cool
+        console.info('Syncing user data');
+        this.db.collection('users').doc(userid).onSnapshot(doc => {
+          const data = doc.data();
+          this.userData = data;
+          this.rewriteUserData(data);
+        });
+      } else {
+        // Create user
+        this.createFirestoreUser(userid, email);
+      }
+    })
+  }
+
+  createFirestoreUser(userid, email) {
+    const usersRef = this.db.collection('users').doc(userid);
+    usersRef.set({
+      items: {
+        pokeball: 1
+      },
+      ldap: email.substring(0, email.indexOf('@google.com')),
+      currentBadges: [
+        'potw-001',
+        'potw-002',
+        'potw-003',
+        'potw-004',
+        'potw-005',
+        'potw-006',
+        'potw-007',
+        'potw-008',
+        'potw-009',
+      ],
+      lastPokeball: firebase.firestore.FieldValue.serverTimestamp(),
+      hiddenItemsFound: [],
+      eggs: {}
+    }).then(() => {
+      this.setupFirebaseListeners(userid);
+    })
+  }
+
+  rewriteUserData(data) {
+    if (this.$['page-box'].updatePokemon) {
+      this.$['page-box'].updatePokemon(data);
+    }
+    if (this.$['page-bag'].updateBag) {
+      this.$['page-bag'].updateBag(data);
+    }
+    if (this.$['page-mart'].updateBag) {
+      this.$['page-mart'].updateBag(data);
+    }
+    if (this.$['page-encounters'].updateBag) {
+      this.$['page-encounters'].updateBag(data);
+    }
+  }
+
+  processDom() {
+    this.$['btn-login'].onclick = () => {
+      // Login the user
+      var provider = new firebase.auth.GoogleAuthProvider();
+      // provider.setCustomParameters({
+        // 'login_hint': 'username@google.com'
+      // });
+
+      firebase.auth().signInWithPopup(provider).then(function(result) {
+        // This gives you a Google Access Token. You can use it to access the Google API.
+        var token = result.credential.accessToken;
+        // The signed-in user info.
+        var user = result.user;
+        // ...
+      }).catch(function(error) {
+        // Handle Errors here.
+        var errorCode = error.code;
+        var errorMessage = error.message;
+        // The email of the user's account used.
+        var email = error.email;
+        // The firebase.auth.AuthCredential type that was used.
+        var credential = error.credential;
+        // ...
+      });
+    }
+
+    this.$['btn-logout'].onclick = () => {
+      // Logout the user
+      firebase.auth().signOut().then(function() {
+        // Sign-out successful.
+      }).catch(function(error) {
+        // An error happened.
+      });
+    };
+
+    // Reauthenticate a user
+    firebase.auth().onAuthStateChanged((user) => {
+      if (user) {
+        // User is signed in.
+        var email = user.email;
+        if (email.indexOf('@google.com') === -1) {
+          // Google-only!
+          window.location.href = '/404';
+        }
+
+        // Setup Firestore listeners
+        this.setupFirebaseListeners(user.uid, user.email);
+
+        this.$['btn-login'].style.display = 'none';
+        this.$['btn-logout'].innerText = `Logout as ${user.email}`;
+        this.$['btn-logout'].style.display = 'block';
+        // ...
+      } else {
+        // User is signed out.
+        // ...
+        this.$['btn-login'].style.display = 'block';
+        this.$['btn-logout'].style.display = 'none';
+      }
+    });
+  }
+
+  ready() {
+    super.ready();
+    // Our app is ready to do things.
+    // Initialize Firebase
+    var config = {
+      apiKey: "AIzaSyCAPeTN9CswbiM6Ioide2QWxt5blz4B9KQ",
+      authDomain: "pokemon-of-the-week.firebaseapp.com",
+      databaseURL: "https://pokemon-of-the-week.firebaseio.com",
+      projectId: "pokemon-of-the-week",
+      storageBucket: "pokemon-of-the-week.appspot.com",
+      messagingSenderId: "911249646526"
+    };
+    firebase.initializeApp(config);
+    this.db = firebase.firestore();
+    const settings = {timestampsInSnapshots: true};
+    this.db.settings(settings);
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    console.log(this.$);
+    this.processDom();
+    window.requestAnimationFrame(() => {
+    })
+  }
+}
+
+window.customElements.define('my-app', MyApp);

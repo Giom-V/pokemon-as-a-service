@@ -1,0 +1,35 @@
+/**
+ * @license
+ * Copyright (c) 2016 The Polymer Project Authors. All rights reserved.
+ * This code may only be used under the BSD style license found at http://polymer.github.io/LICENSE.txt
+ * The complete set of authors may be found at http://polymer.github.io/AUTHORS.txt
+ * The complete set of contributors may be found at http://polymer.github.io/CONTRIBUTORS.txt
+ * Code distributed by Google as part of the polymer project is also
+ * subject to an additional IP rights grant found at http://polymer.github.io/PATENTS.txt
+ */
+
+import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
+import './shared-styles.js';
+
+class AboutApp extends PolymerElement {
+  static get template() {
+    return html`
+      <style include="shared-styles">
+        :host {
+          display: block;
+          padding: 10px;
+        }
+      </style>
+
+      <div class="card">
+        <h1>About Pokemon of the Week</h1>
+        <p>The <a href='http://g/pokemon-of-the-week'>Pokemon of the Week club</a> is a group dedicated to the exploration and collection of creates called Pokemon.</p>
+        <p>Each week, players will receive Pokeballs that they can use to find wild Pokemon to improve their collection.</p>
+        <p>Players may also search through the Teams pages of colleagues to find additional items and new Pokemon.</p>
+        <p>Questions? Comments? Email <a href='mailto:felker+pokemonoftheweek@google.com'>Googler Nick</a>.</p>
+      </div>
+    `;
+  }
+}
+
+window.customElements.define('about-app', AboutApp);
