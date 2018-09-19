@@ -28,6 +28,7 @@ class PokeEncounters extends PolymerElement {
         .item-icon {
           padding-right: 0px;
           padding-left: 16px;
+          cursor: pointer;
         }
 
         paper-button {
@@ -43,41 +44,45 @@ class PokeEncounters extends PolymerElement {
         #items-balls {
             padding-bottom: 24px;
         }
+
+        #btn-throw.hidden {
+            display: none;
+        }
+
+        #encounter-response {
+          padding-top: 24px;
+        }
+
+        #encounter-response > em {
+          font-size: 9pt;
+        }
       </style>
 
       <div class="card">
         <h1>Pokeballs</h1>
-        <p>You can use a ball to capture a Pokemon you've never seen before.</p>
+        <p>
+        You can use a ball to capture a Pokemon you've never seen before.
+        Select the one you want to use.
+        </p>
 
         <div id="items-balls">
-            <img id="item-icon-pokeball" class="item-icon" />
+            <img id="item-icon-pokeball" class="item-icon" title="pokeball" />
                 x<span id="item-count-pokeball">[[pokeballs]]</span>
-            <img id="item-icon-greatball" class="item-icon" />
+            <img id="item-icon-greatball" class="item-icon" title="greatball" />
                 x<span id="item-count-greatball">[[greatballs]]</span>
-            <img id="item-icon-ultraball" class="item-icon" />
+            <img id="item-icon-ultraball" class="item-icon" title="ultraball" />
                 x<span id="item-count-ultraball">[[ultraballs]]</span>
-            <img id="item-icon-masterball" class="item-icon" />
+            <img id="item-icon-masterball" class="item-icon" title="masterball" />
                 x<span id="item-count-masterball">[[masterballs]]</span>
         </div>
-      </div>
 
-      <div class="card" id="pokemart">
-        <h1>PokeMart</h1>
-        <p>You can trade in your Pokeballs for balls that can capture
-        stronger and harder-to-find Pokemon species.</p>
+        <paper-button raised id="btn-throw" class="hidden">
+            <img src$="{{selectedItem.src}}" />
+            Use a {{selectedItem.title}}
+        </paper-button>
 
-        You currently have [[pokeballs]] Pokeballs.
-        <br><br><br>
-
-        <paper-button raised id="mart-great" disabled>
-          Exchange 2 Pokeballs for 1 Great Ball
-        </paper-button><br><br>
-        <paper-button raised id="mart-ultra" disabled>
-          Exchange 3 Pokeballs for 1 Ultra Ball
-        </paper-button><br><br>
-        <paper-button raised id="mart-master" disabled>
-          Exchange 5 Pokeballs for 1 Master Ball</paper-button>
-        <br><br>
+        <div id="encounter-response" class="hidden">
+        </div>
       </div>
     `;
   }
@@ -100,24 +105,19 @@ class PokeEncounters extends PolymerElement {
           type: Number,
           value: 0
       },
-      RATE_GREAT: {
-        type: Number,
-        value: 2,
-      },
-      RATE_ULTRA: {
-        type: Number,
-        value: 3,
-      },
-      RATE_MASTER: {
-        type: Number,
-        value: 5,
-      },
+      selectedItem: {
+          type: Object,
+          value: {
+              src: '#',
+              title: ''
+          }
+      }
     }
   }
 
   updateBag(userData) {
-    const {lastPokeball, items} = userData;
-    this.lastPokeball = lastPokeball;
+    const {items} = userData;
+    this.items = items;
 
     for (const entry of Object.entries(items)) {
       const key = entry[0];
@@ -133,20 +133,13 @@ class PokeEncounters extends PolymerElement {
         this.masterballs = value;
       }
     }
-
-    this.updateMartItems();
-
-    if (this.lastPokeball) {
-        this.$['btn-dispense'].disabled = !this.enableDispenser(lastPokeball);
-    }
   }
 
-  updateMartItems() {
-    const RATE_ULTRA = 3;
-    const RATE_MASTER = 5;
-    this.$['mart-great'].disabled = (this.pokeballs < this.RATE_GREAT);
-    this.$['mart-ultra'].disabled = (this.pokeballs < this.RATE_ULTRA);
-    this.$['mart-master'].disabled = (this.pokeballs < this.RATE_MASTER);
+  updatePokemon(userData) {
+    // Need to keep store of current Pokemon
+    const {currentBadges, eggs} = userData;
+    this.currentBadges = currentBadges;
+    this.eggs = eggs;
   }
 
   getItemIcon(key) {
@@ -169,79 +162,125 @@ class PokeEncounters extends PolymerElement {
       });
   }
 
-  getLastPokeballTimestamp(lastPokeball) {
-      return new Date(lastPokeball.seconds * 1000);
+  readyPokeball(element) {
+    this.selectedItem = {
+        src: element.src,
+        title: element.title,
+    };
+    this.$['btn-throw'].classList.remove('hidden');
+
+    this.$['btn-throw'].disabled = !(this[`${element.title}s`] &&
+        this[`${element.title}s`] > 0);
   }
 
-  getPokeballsToDispense(lastPokeball) {
-      const lastPokeballDate = this.getLastPokeballTimestamp(lastPokeball);
-      const divider = 1000 * 60 * 60 * 24 * 6.75; // 6.75 days
-      return Math.floor((new Date() - lastPokeballDate) / divider);
+  pokeballToCategory(pokeball) {
+    return {
+        pokeball: 'common',
+        greatball: 'uncommon',
+        ultraball: 'rare',
+        masterball: 'legendary',
+    }[pokeball];
   }
 
-  enableDispenser(lastPokeball) {
-      return this.getPokeballsToDispense(lastPokeball) > 0;
+  upgradePokeball(pokeball) {
+    return {
+      pokeball: 'greatball',
+      greatball: 'ultraball',
+      ultraball: 'masterball',
+      masterball: null,
+    }[pokeball]
   }
 
-  dispense() {
-    const newPokeballs = this.getPokeballsToDispense(this.lastPokeball);
-    this.pokeballs += newPokeballs;
+  throwBall(pokeball) {
+    if (!pokeball) return;
+
+    this.$['encounter-response'].classList.remove('hidden');
+    this.$['encounter-response'].innerHTML = "???";
 
     const userId = firebase.auth().currentUser.uid;
-    this.db.collection('users').doc(userId).update({
-        lastPokeball: firebase.firestore.FieldValue.serverTimestamp(),
-        'items.pokeball': this.pokeballs
-    }).then(() => {
-        // this.$['item-count-pokeball'].innerText = this.pokeballs;
-        this.$['btn-dispense'].disabled = true;
-        this.updateMartItems();
-    })
+    // TODO Make capture, get pokemon, lose ball
+    // Get all pokemon of the given type
+    const group = this.pokeballToCategory(pokeball);
+    this.db.collection('pokemon-categories').doc('pokeballs').collection(group)
+      .get()
+      .then(querySnapshot => {
+        const availablePokemon = querySnapshot.docs.map(i => i.data().badge);
+        console.log(availablePokemon);
+        let iterCount = 0;
+        while (true) {
+          let selectedPokemon = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
+          console.log(`Looking at ${selectedPokemon}`);
+          if (++iterCount > 100) {
+            // This is not working
+            console.warn('We cannot find a unique Pokemon')
+            const newBall = this.upgradePokeball(pokeball);
+            if (newBall) {
+              this.throwBall(newBall); // Try again with a differet ball
+            }
+            return;
+          }
+          if (!this.currentBadges.includes(selectedPokemon)) {
+            return Promise.resolve(selectedPokemon);
+          }
+        }
+      }).then(pokemon => {
+        // Add to database
+        if (!pokemon) return;
+        console.log(`Adding ${pokemon}`);
+        this.currentBadges.push(pokemon)
+        return this.db.collection('users').doc(userId).update({
+          currentBadges: this.currentBadges
+        }).then(() => {
+          return pokemon;
+        })
+      }).then((pokemon) => {
+        if (!pokemon) return;
+        // Remove current ball from inventory
+        console.log(`Remove 1 ${this.selectedItem.title}`);
+        if (this.items[this.selectedItem.title] && this.items[this.selectedItem.title] > 0) {
+          this.items[this.selectedItem.title]--;
+          return this.db.collection('users').doc(userId).update({
+            items: this.items
+          }).then(() => {
+            return pokemon;
+          })
+        }
+      }).then((pokemon) => {
+        if (!pokemon) return;
+
+        return this.getPokemonBadge(pokemon)
+          .then(url => {
+            this.getPokemonDetails(pokemon)
+              .then(details => {
+                this.$['encounter-response'].innerHTML = `
+                  <img src="${url}" /><br>
+                  You caught a wild ${details.species}!<br>
+                  ${details.species} was sent to the PC!<br><br>
+
+                  ${details.species}'s information was added to the Pokedex:<br>
+                  <em>${details.pokedex}</em>
+                `
+              })
+          })
+      });
   }
 
-  exchangeGreat() {
-    const userId = firebase.auth().currentUser.uid;
-
-    console.log(this.pokeballs, this.RATE_GREAT)
-    if (this.pokeballs >= this.RATE_GREAT) {
-      this.pokeballs -= this.RATE_GREAT;
-      this.greatballs += 1;
-      this.db.collection('users').doc(userId).update({
-        'items.pokeball': this.pokeballs,
-        'items.greatball': this.greatballs,
-      }).then(() => {
-          this.updateMartItems();
-      })
-    }
+  getPokemonBadge(badgeId) {
+    const pathRef = this.storage.ref(`badges/${badgeId}.png`);
+    return pathRef.getDownloadURL();
   }
 
-  exchangeUltra() {
-    const userId = firebase.auth().currentUser.uid;
-
-    if (this.pokeballs >= this.RATE_ULTRA) {
-      this.pokeballs -= this.RATE_ULTRA;
-      this.ultraballs += 1;
-      this.db.collection('users').doc(userId).update({
-        'items.pokeball': this.pokeballs,
-        'items.ultraball': this.ultraballs,
-      }).then(() => {
-          this.updateMartItems();
-      })
-    }
-  }
-
-  exchangeMaster() {
-    const userId = firebase.auth().currentUser.uid;
-
-    if (this.pokeballs >= this.RATE_MASTER) {
-      this.pokeballs -= this.RATE_MASTER;
-      this.masterballs += 1;
-      this.db.collection('users').doc(userId).update({
-        'items.pokeball': this.pokeballs,
-        'items.masterball': this.masterballs,
-      }).then(() => {
-          this.updateMartItems();
-      })
-    }
+  getPokemonDetails(badgeId) {
+    return new Promise((resolve, reject) => {
+      this.db.collection('badges').doc(badgeId).get().then(doc => {
+        console.log(doc.data());
+        const {species} = doc.data();
+        this.db.collection('pokemon-species').doc(species).get().then(doc => {
+          const {pokedex} = doc.data();
+          resolve({species, pokedex});
+        });
+      });
+    });
   }
 
   ready() {
@@ -250,18 +289,15 @@ class PokeEncounters extends PolymerElement {
     this.storage = firebase.storage();
 
     this.loadPokeballIcons();
-    this.$['btn-dispense'].onclick = () => {
-      this.dispense();
-    };
+    console.log(this.$);
+    this.$['items-balls'].querySelectorAll('.item-icon').forEach(element => {
+        element.onclick = () => {
+            this.readyPokeball(element);
+        }
+    });
 
-    this.$['mart-great'].onclick = () => {
-      this.exchangeGreat();
-    };
-    this.$['mart-ultra'].onclick = () => {
-      this.exchangeUltra();
-    };
-    this.$['mart-master'].onclick = () => {
-      this.exchangeMaster();
+    this.$['btn-throw'].onclick = () => {
+        this.throwBall(this.selectedItem.title);
     }
   }
 }

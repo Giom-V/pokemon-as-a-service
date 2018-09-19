@@ -20,13 +20,10 @@ class MyPokemon extends PolymerElement {
           padding: 10px;
         }
 
-        #pokemon {
-          display: inline-flex;
-        }
-
         .badge {
           padding: 8px;
           cursor: inherit;
+          display: inline-block;
         }
       </style>
 

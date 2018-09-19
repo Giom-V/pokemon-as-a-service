@@ -220,7 +220,7 @@ class MyApp extends PolymerElement {
     const usersRef = this.db.collection('users').doc(userid);
     usersRef.set({
       items: {
-        pokeball: 1
+        pokeball: 3 // Start with 3 Pokeballs
       },
       ldap: email.substring(0, email.indexOf('@google.com')),
       currentBadges: [
@@ -254,6 +254,7 @@ class MyApp extends PolymerElement {
     }
     if (this.$['page-encounters'].updateBag) {
       this.$['page-encounters'].updateBag(data);
+      this.$['page-encounters'].updatePokemon(data);
     }
   }
 
