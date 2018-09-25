@@ -81,8 +81,12 @@ function getNewToken(oAuth2Client, callback) {
 function listMajors(auth) {
   const sheets = google.sheets({version: 'v4', auth});
 
+  const timestamp = new Date();
+
   db.collection("users").get().then(function(querySnapshot) {
+    // Read all the data from Firestore to populate CSV
     const csv = [];
+    const letsGooglePlayers = new Set();
     querySnapshot.forEach((doc) => {
         // console.log(doc.id);
         if (doc.id.indexOf('npc') > -1) {
@@ -91,17 +95,43 @@ function listMajors(auth) {
         }
         // doc.data() is never undefined for query doc snapshots
         const {ldap, currentBadges} = doc.data();
+        letsGooglePlayers.add(`${ldap}@google.com`);
         console.log(`Syncing ${ldap}@ with ${currentBadges.length} badges`);
 
         for (const badge of currentBadges) {
             csv.push([
-                "09/19/2019",
+                timestamp.toISOString(),
                 ldap,
                 badge,
-                "Pokemon"
+                "Let's Google"
             ])
         }
     });
+
+    // Also read in a current list of members to populate the spreadsheet
+    // Right now this can be done from a local CSV file
+    const defaultBadges = 'potw-001;;potw-002;;potw-003;;potw-004;;potw-006';
+    const fileName = '/usr/local/google/home/fleker/Downloads/pokemon-of-the-week.csv';
+    const groupCsv = fs.readFileSync(fileName, 'utf-8');
+    const groupRow = groupCsv.split('\n');
+    for (const row of groupRow) {
+      const cells = row.split(',');
+      const email = cells[0];
+      if (email === 'Members for group pokemon-of-the-week' ||
+          email === 'Email address') {
+            continue;
+      }
+      if (!letsGooglePlayers.has(email)) {
+        console.log(`Syncing ${email} with ${defaultBadges.split(';;').length} badges`);
+        csv.push([
+          timestamp.toISOString(),
+          email,
+          defaultBadges,
+          "Mailing List"
+        ])
+      }
+    }
+
     const data = [];
         data.push({
         range: 'Sheet1!A2:D',
