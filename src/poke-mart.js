@@ -171,7 +171,10 @@ class PokeMart extends PolymerElement {
   }
 
   getLastPokeballTimestamp(lastPokeball) {
-      return new Date(lastPokeball.seconds * 1000);
+    if (!lastPokeball) {
+      throw new Error('Last Pokeball time is undefined')
+    }
+    return new Date(lastPokeball.seconds * 1000);
   }
 
   getPokeballsToDispense(lastPokeball) {
