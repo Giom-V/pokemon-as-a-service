@@ -110,7 +110,7 @@ class MyApp extends PolymerElement {
               <paper-icon-button icon="my-icons:menu" drawer-toggle=""></paper-icon-button>
               <div main-title="">Pokemon Let's Google</div>
               <paper-button id='btn-login' raised>Login</paper-button>
-              <paper-button id='btn-logout' raised>Logout as NAME</paper-button>
+              <paper-button id='btn-logout' raised>Logout</paper-button>
             </app-toolbar>
           </app-header>
 
@@ -310,7 +310,7 @@ class MyApp extends PolymerElement {
         this.setupFirebaseListeners(user.uid, user.email);
 
         this.$['btn-login'].style.display = 'none';
-        this.$['btn-logout'].innerText = `Logout as ${user.email}`;
+        this.$['btn-logout'].innerText = `Logout`;
         this.$['btn-logout'].style.display = 'block';
         // ...
       } else {

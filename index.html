@@ -105,10 +105,21 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         min-height: 100vh;
         background-color: #eeeeee;
       }
+
+      paper-dialog {
+        width: 400px;
+      }
     </style>
   </head>
   <body>
     <my-app></my-app>
+
+    <paper-dialog id="dex-dialog" modal>
+      <h1 id="dex-title">Missingno</h1>
+      <p id="dex-text">A strange creature that nobody has ever seen</p>
+      <paper-button dialog-confirm>Okay</paper-button>
+    </paper-dialog>
+
     <noscript>
       Please enable JavaScript to view this website.
     </noscript>

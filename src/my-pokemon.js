@@ -22,7 +22,7 @@ class MyPokemon extends PolymerElement {
 
         .badge {
           padding: 8px;
-          cursor: inherit;
+          cursor: pointer;
           display: inline-block;
         }
       </style>
@@ -38,12 +38,6 @@ class MyPokemon extends PolymerElement {
         <p>All of your eggs are resting peacefully.</p>
         <div id='eggs'></div>
       </div>
-
-      <paper-dialog id="dex-dialog">
-        <h1 id="dex-title">Missingno</h1>
-        <p id="dex-text">A strange creature that nobody has ever seen</p>
-        <paper-button dialog-confirm>Okay</paper-button>
-      </paper-dialog>
     `;
   }
 
@@ -101,16 +95,17 @@ class MyPokemon extends PolymerElement {
   }
 
   pokedexInfo(badgeId) {
-    this.$['dex-title'].innerText = badgeId;
-    this.$['dex-text'].innerText = "...";
-    this.$['dex-dialog'].open();
+    document.getElementById('dex-title').innerText = badgeId;
+    document.getElementById('dex-text').innerText = '...';
+    document.getElementById('dex-dialog').open();
 
     this.db.collection('badges').doc(badgeId).get().then(doc => {
       const {species} = doc.data();
       this.db.collection('pokemon-species').doc(species).get().then(doc => {
         const {pokedex} = doc.data();
-        this.$['dex-title'].innerText = species;
-        this.$['dex-text'].innerText = pokedex;
+
+        document.getElementById('dex-title').innerText = species;
+        document.getElementById('dex-text').innerText = pokedex;
       });
     });
   }
