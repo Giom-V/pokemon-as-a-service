@@ -185,6 +185,7 @@ class PokeMart extends PolymerElement {
   }
 
   dispense() {
+    if (!this.enableDispenser(this.lastPokeball)) return;
     const newPokeballs = this.getPokeballsToDispense(this.lastPokeball);
     this.pokeballs += newPokeballs;
 

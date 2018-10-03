@@ -1,0 +1,299 @@
+/**
+ * @license
+ * Copyright (c) 2016 The Polymer Project Authors. All rights reserved.
+ * This code may only be used under the BSD style license found at http://polymer.github.io/LICENSE.txt
+ * The complete set of authors may be found at http://polymer.github.io/AUTHORS.txt
+ * The complete set of contributors may be found at http://polymer.github.io/CONTRIBUTORS.txt
+ * Code distributed by Google as part of the polymer project is also
+ * subject to an additional IP rights grant found at http://polymer.github.io/PATENTS.txt
+ */
+
+import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
+import './shared-styles.js';
+
+class GlobalTradeSystem extends PolymerElement {
+  static get template() {
+    return html`
+      <style include="shared-styles">
+        :host {
+          display: block;
+          padding: 10px;
+        }
+
+        #listings > .card {
+          display: inline-block;
+          text-align: center;
+        }
+
+        paper-button {
+          background-color: red;
+          color: white;
+          font-size: 10pt;
+        }
+
+        paper-button[disabled] {
+          background-color: #999;
+        }
+
+        .error {
+          color: red;
+          font-size: 10pt;
+          display: none;
+        }
+
+        .badge {
+          padding: 8px;
+          cursor: pointer;
+          display: inline-block;
+        }
+
+        .badge > .selected {
+          border: solid 1px #555;
+        }
+
+        #pokemon-listing {
+          font-size: 10pt;
+        }
+      </style>
+
+      <div class="card">
+        The <b>Global Trade System</b> allows you to trade your Pokemon with trainers all around the world.
+        Each trainer can list one of their Pokemon in the GTS at a time. They can then specify which
+        Pokemon that they would like in return. If two trainers find a match, your Pokemon are traded!
+      </div>
+
+      <div id="my-listing" class="card">
+        <p>You currently don't have any Pokemon in the GTS.</p>
+        <p><b>Add one</b></p>
+        <div id="pokemon"></div>
+        <input type="search" id="pokemon-looking-for" />
+        <span id="pokemon-looking-for-error" class="error">Pokemon cannot be found</span>
+        <br>
+        <span id="pokemon-listing"></span><br>
+        <paper-button raised id="btn-push">Create listing</paper-button>
+      </div>
+
+      <div id="listings">Loading data from server...</div>
+    `;
+  }
+
+  loadGts() {
+    this.gtsEntries = {};
+    let html = '';
+    const userId = firebase.auth().currentUser.uid;
+
+    this.db.collection('gts').get().then(querySnapshot => {
+      querySnapshot.forEach(doc => {
+        const data = doc.data();
+        data.id = doc.id;
+
+        if (data.user === userId) {
+          // Add user details
+          this.$['my-listing'].innerHTML = `<p>You have a Pokemon in the GTS</p>
+            <img title="${data.species}" id="img-u-${data.id}" />
+            <br>
+            Looking for a <b>${data.lookingFor}</b><br><br>
+            <paper-button id="btn-u-${data.id}" raised>Cancel</paper-button>
+            `
+
+          this.getPokemonId(data.species)
+            .then(badgeId => {
+              return this.getPokemonBadge(badgeId);
+            })
+            .then(downloadUrl => {
+              console.log(downloadUrl);
+              this.$['my-listing'].querySelector(`#img-u-${data.id}`).src = downloadUrl;
+            })
+
+          window.requestAnimationFrame(() => {
+            this.$['my-listing'].querySelector(`#btn-u-${data.id}`).onclick = () => {
+              this.cancelListing(data.id);
+            }
+          })
+        }
+
+        this.gtsEntries[data.id] = data;
+        html += `<div class="card">
+          <img id="img-${data.id}" alt="${data.species}" title="${data.species}" />
+          <br>
+          Looking for a <b>${data.lookingFor}</b><br><br>
+          <paper-button id="btn-${data.id}" disabled raised>Trade</paper-button>
+          </div>`;
+        console.log(data.species);
+        this.getPokemonId(data.species)
+          .then(badgeId => {
+            console.log(badgeId, this.currentBadges);
+            if (this.currentBadges.includes(badgeId) && data.user != userId) {
+              this.$.listings.querySelector(`#btn-${data.id}`).disabled = false;
+            }
+            return this.getPokemonBadge(badgeId);
+          })
+          .then(downloadUrl => {
+            console.log(downloadUrl);
+            this.$.listings.querySelector(`#img-${data.id}`).src = downloadUrl;
+          })
+
+
+      });
+
+      this.$.listings.innerHTML = html;
+
+      // Add a button listener
+      window.requestAnimationFrame(() => {
+        for (const id of Object.keys(this.gtsEntries)) {
+          this.$.listings.querySelector(`#btn-${id}`).onclick = () => {
+            this.makeTransaction(id);
+          };
+        }
+      });
+    });
+  }
+
+  makeTransaction(tradeId) {
+    const transaction = this.gtsEntries[tradeId]
+    const userId = firebase.auth().currentUser.uid
+
+    this.db.collection('gts').doc(tradeId).get()
+      .then(doc => {
+        const {species, lookingFor, user} = doc.data();
+
+        const getIdsPromises = [
+          this.db.collection('pokemon-species').doc(species).get(),
+          this.db.collection('pokemon-species').doc(lookingFor).get()
+        ];
+        Promise.all(getIdsPromises).then(values => {
+          // Grant you a badge, remove the previous one
+          this.currentBadges.push(values[0].data().badge)
+          this.currentBadges.splice(this.currentBadges.indexOf(values[1].data().badge), 1)
+          this.db.collection('users').doc(userId).update({
+            currentBadges: this.currentBadges
+          })
+          // Grant the other user a badge
+          this.db.collection('users').doc(user).get()
+            .then(doc => {
+              const {currentBadges} = doc.data();
+              currentBadges.splice(currentBadges.indexOf(values[0].data().badge), 1)
+              currentBadges.push(values[1].data().badge);
+              this.db.collection('users').doc(user).update({
+                currentBadges: currentBadges
+              })
+            })
+          // Delete the GTS entry
+          this.db.collection('gts').doc(tradeId).delete()
+            .then(() => {
+              this.loadGts();
+            })
+        })
+      })
+  }
+
+  cancelListing(tradeId) {
+    this.db.collection('gts').doc(tradeId).delete()
+      .then(() => {
+        // Deleted document
+        window.location.reload();
+        this.loadGts();
+      })
+  }
+
+  getPokemonId(pokeName) {
+    return this.db.collection('pokemon-species').doc(pokeName).get().then(doc => {
+      return doc.data().badge;
+    });
+  }
+
+  getPokemonBadge(badgeId) {
+    const pathRef = this.storage.ref(`badges/${badgeId}.png`);
+    return pathRef.getDownloadURL();
+  }
+
+  updatePokemon(data) {
+    this.currentBadges = data.currentBadges;
+
+    // my-pokemon.js
+    let pokemonList = '';
+    for (const badge of this.currentBadges) {
+      pokemonList += `<div id="badge-${badge}" class="badge">*</div>`
+
+      this.getPokemonBadge(badge).then(url => {
+        this.db.collection('badges').doc(badge).get().then(doc => {
+          const {species} = doc.data();
+          const badgeHtml = `<img id="img-badge-${badge}" src="${url}" alt="${species}" title="${species}" />`;
+          this.$.pokemon.querySelector(`#badge-${badge}`).innerHTML = badgeHtml;
+
+          window.requestAnimationFrame(() => {
+            const element = this.$.pokemon.querySelector(`#img-badge-${badge}`)
+            element.onclick = () => {
+              this.handleClick(element);
+            }
+          });
+        }).catch(err => {
+          console.error(err);
+        });
+      });
+    }
+
+    this.$.pokemon.innerHTML = pokemonList;
+  }
+
+  updateListing() {
+    const pkmn = this.$['pokemon-looking-for'].value;
+    this.$['pokemon-listing'].innerHTML = `Trade <b>${this.species}</b> for <b>${pkmn}</b>`
+  }
+
+  handleClick(element) {
+    console.log(element);
+    this.species = element.title;
+    this.$.pokemon.querySelectorAll('.selected').forEach(el => {
+      el.classList.remove('selected');
+    });
+    element.classList.add('selected');
+    this.updateListing();
+  }
+
+  ready() {
+    super.ready();
+    this.db = firebase.firestore();
+    this.storage = firebase.storage();
+
+    firebase.auth().onAuthStateChanged((user) => {
+      if (user) {
+        this.loadGts();
+      } else {
+        // Don't do anything.
+      }
+    });
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+
+    this.$['pokemon-looking-for'].oninput = () => {
+      const pkmn = this.$['pokemon-looking-for'].value;
+      this.db.collection('pokemon-species').doc(pkmn).get().then(doc => {
+        console.log(pkmn, doc)
+        if (doc.exists) {
+          this.$['pokemon-looking-for-error'].style.display = 'none';
+          this.updateListing();
+        } else {
+          this.$['pokemon-looking-for-error'].style.display = 'block';
+        }
+      })
+    }
+
+    this.$['btn-push'].onclick = () => {
+      console.log('to trade', this.species);
+      const pkmn = this.$['pokemon-looking-for'].value;
+      console.log('looking for', pkmn);
+      // Write to GTS
+      this.db.collection('gts').add({
+        user: firebase.auth().currentUser.uid,
+        species: this.species,
+        lookingFor: pkmn
+      });
+      this.loadGts();
+    }
+  }
+}
+
+window.customElements.define('global-trade-system', GlobalTradeSystem);

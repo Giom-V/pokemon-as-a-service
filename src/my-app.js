@@ -119,7 +119,7 @@ class MyApp extends PolymerElement {
             <my-bag id="page-bag" name="bag"></my-bag>
             <poke-mart id="page-mart" name="mart"></poke-mart>
             <poke-encounters id="page-encounters" name="encounters"></poke-encounters>
-            <global-trade-system name="gts"></global-trade-system>
+            <global-trade-system id="page-gts" name="gts"></global-trade-system>
             <about-app name="about"></about-app>
             <my-view404 name="view404"></my-view404>
           </iron-pages>
@@ -255,6 +255,9 @@ class MyApp extends PolymerElement {
     if (this.$['page-encounters'].updateBag) {
       this.$['page-encounters'].updateBag(data);
       this.$['page-encounters'].updatePokemon(data);
+    }
+    if (this.$['page-gts'].updatePokemon) {
+      this.$['page-gts'].updatePokemon(data);
     }
   }
 
