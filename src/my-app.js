@@ -109,7 +109,6 @@ class MyApp extends PolymerElement {
             <app-toolbar>
               <paper-icon-button icon="my-icons:menu" drawer-toggle=""></paper-icon-button>
               <div main-title="">Pokemon Let's Google</div>
-              <paper-button id='btn-login' raised>Login</paper-button>
               <paper-button id='btn-logout' raised>Logout</paper-button>
             </app-toolbar>
           </app-header>
@@ -121,6 +120,7 @@ class MyApp extends PolymerElement {
             <poke-encounters id="page-encounters" name="encounters"></poke-encounters>
             <global-trade-system id="page-gts" name="gts"></global-trade-system>
             <about-app name="about"></about-app>
+            <dowsing-machine name="dowsing"></dowsing-machine>
             <my-view404 name="view404"></my-view404>
           </iron-pages>
         </app-header-layout>
@@ -153,7 +153,7 @@ class MyApp extends PolymerElement {
      // Show your 'box' in that case. And if the page doesn't exist, show 'view404'.
     if (!page) {
       this.page = 'box';
-    } else if (['box', 'bag', 'mart', 'encounters', 'gts', 'about'].indexOf(page) !== -1) {
+    } else if (['box', 'bag', 'mart', 'encounters', 'gts', 'about', 'dowsing'].indexOf(page) !== -1) {
       this.page = page;
     } else {
       this.page = 'view404';
@@ -188,6 +188,9 @@ class MyApp extends PolymerElement {
         break;
       case 'about':
         import('./about-app.js');
+        break;
+      case 'dowsing':
+        import('./dowsing-machine.js');
         break;
       case 'view404':
         import('./my-view404.js');
@@ -262,7 +265,7 @@ class MyApp extends PolymerElement {
   }
 
   processDom() {
-    this.$['btn-login'].onclick = () => {
+    document.getElementById('btn-login').onclick = () => {
       // Login the user
       var provider = new firebase.auth.GoogleAuthProvider();
       // provider.setCustomParameters({
@@ -291,8 +294,10 @@ class MyApp extends PolymerElement {
       // Logout the user
       firebase.auth().signOut().then(function() {
         // Sign-out successful.
+        window.location.reload();
       }).catch(function(error) {
         // An error happened.
+        window.location.reload();
       });
     };
 
@@ -300,23 +305,28 @@ class MyApp extends PolymerElement {
     firebase.auth().onAuthStateChanged((user) => {
       if (user) {
         // User is signed in.
+        this.$['btn-logout'].innerText = `Logout`;
+        this.$['btn-logout'].style.display = 'block';
+
         var email = user.email;
-        if (email.indexOf('@google.com') === -1) {
+        if (!email.includes('@google.com')) {
           // Google-only!
-          window.location.href = '/404';
+          document.getElementById('btn-login').style.display = 'block';
+          document.getElementById('btn-login').innerText = `Switch accounts`;
+          return;
         }
+
+        document.getElementById('btn-login').style.display = 'none';
 
         // Setup Firestore listeners
         this.setupFirebaseListeners(user.uid, user.email);
 
-        this.$['btn-login'].style.display = 'none';
-        this.$['btn-logout'].innerText = `Logout`;
-        this.$['btn-logout'].style.display = 'block';
+        document.getElementById('splash').style.display = 'none';
         // ...
       } else {
         // User is signed out.
         // ...
-        this.$['btn-login'].style.display = 'block';
+        document.getElementById('btn-login').style.display = 'block';
         this.$['btn-logout'].style.display = 'none';
       }
     });
@@ -342,10 +352,7 @@ class MyApp extends PolymerElement {
 
   connectedCallback() {
     super.connectedCallback();
-    console.log(this.$);
     this.processDom();
-    window.requestAnimationFrame(() => {
-    })
   }
 }
 
