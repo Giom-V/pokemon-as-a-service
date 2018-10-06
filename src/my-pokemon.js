@@ -38,6 +38,8 @@ class MyPokemon extends PolymerElement {
         <p>All of your eggs are resting peacefully.</p>
         <div id='eggs'></div>
       </div>
+
+      <div class="card" id="hatch"></div>
     `;
   }
 
@@ -76,16 +78,60 @@ class MyPokemon extends PolymerElement {
     }
 
     const pathRef = this.storage.ref(`badges/potw-egg-g7.png`);
+    const eggDuration = 60 * 60 * 24 * 10;
     pathRef.getDownloadURL().then(url => {
       let eggList = '';
-      for (const egg of Object.values(eggs)) {
+      for (const [key, egg] of Object.entries(eggs)) {
+        const age = Math.floor((new Date().getTime()/1000) - egg.laid.seconds);
+        let id = `egg-${Math.random()}`
+        if (age > eggDuration) {
+          // Hatches after 10 days or so, with some fuzziness for time zones
+          id = `egg-${key}`
+        }
         eggList += `
-        <div class="egg" title="Laid ${egg.laid}">
+        <div class="egg" title="Laid ${age} seconds ago" id="${id}">
           <img src="${url}" />
+          ${(age > eggDuration) ? "<br>Your egg is hatching!" : ""}
         </div>
         `
       }
       this.$.eggs.innerHTML = eggList;
+
+      for (const [key, egg] of Object.entries(eggs)) {
+        const age = Math.floor((new Date().getTime()/1000) - egg.laid.seconds);
+        if (age > eggDuration) {
+          const eggCard = this.$['card-eggs'].querySelector(`#egg-${key}`);
+          eggCard.style.cursor = "pointer";
+          eggCard.onclick = () => {
+            this.hatchEgg(key);
+          }
+        }
+      }
+    });
+  }
+
+  hatchEgg(key) {
+    console.log('Hatching', key);
+    // Gotta remove the egg, gotta add a new badge
+    const userId = firebase.auth().currentUser.uid;
+    this.db.collection('users').doc(userId).get().then(doc => {
+      const {eggs, currentBadges} = doc.data();
+      delete eggs[key]
+      currentBadges.push(key);
+      this.db.collection('users').doc(userId).update({
+        eggs,
+        currentBadges
+      }).then(() => {
+        this.db.collection('badges').doc(key).get().then(doc => {
+          const {species} = doc.data();
+          this.getPokemonBadge(key).then(url => {
+            const eggCard = this.$.hatch;
+            eggCard.innerHTML = `
+              <img src="${url}" /><br>
+              Your egg hatched into ${species}!`
+          });
+        });
+      });
     });
   }
 

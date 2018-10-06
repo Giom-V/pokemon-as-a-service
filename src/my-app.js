@@ -97,7 +97,7 @@ class MyApp extends PolymerElement {
             <a name="mart" href="[[rootPath]]mart">Mart</a>
             <a name="encounters" href="[[rootPath]]encounters">Encounters</a>
             <a name="gts" href="[[rootPath]]gts">Global Trade System</a>
-            <a name="admin" href="[[rootPath]]admin">Administration</a>
+            <!-- <a name="admin" href="[[rootPath]]admin">Administration</a> -->
             <a name="about" href="[[rootPath]]about">About</a>
           </iron-selector>
         </app-drawer>
