@@ -81,6 +81,33 @@ class DowsingMachine extends PolymerElement {
     });
   }
 
+  foundPokemon(pkmn) {
+    const userId = firebase.auth().currentUser.uid;
+    // Check if the user has already gotten this Pokemon
+    this.db.collection('users').doc(userId).get().then(doc => {
+      const {currentBadges} = doc.data();
+      if (currentBadges.includes(pkmn)) {
+        this.$.card.innerHTML = `You spotted some footprints, but the owner appears to be long gone.`
+      } else {
+        currentBadges.push(pkmn);
+        this.db.collection('users').doc(userId).update({
+          currentBadges
+        })
+        this.db.collection('badges').doc(pkmn).get().then(doc => {
+          const {species} = doc.data();
+          console.log(pkmn);
+          this.storage.ref(`badges/${pkmn}.png`)
+            .getDownloadURL()
+            .then(url => {
+              this.$.card.innerHTML = `You found a wild ${species}! Looks like it wants to stay with you.<br>
+                <img src="${url}" title="${species}" />`
+            })
+        });
+
+      }
+    });
+  }
+
   ready() {
       super.ready();
       const hiddenId = window.location.search.substr(1);
@@ -92,11 +119,13 @@ class DowsingMachine extends PolymerElement {
           this.db.collection('hiddenItems').doc(hiddenId).get().then(doc => {
             if (doc.exists) {
               const hiddenItem = doc.id;
-              const {item, egg} = doc.data();
+              const {item, egg, encounter} = doc.data();
               if (item) {
                 this.foundItem(item);
               } else if (egg) {
                 this.foundEgg(egg);
+              } else if (encounter) {
+                this.foundPokemon(encounter);
               } else {
                 this.$.card.innerHTML = `Nothing was found nearby.`
               }
