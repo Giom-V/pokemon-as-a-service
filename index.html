@@ -120,6 +120,7 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         font-size: 40pt;
         z-index: 1;
         text-align: center;
+        overflow-y: scroll;
       }
 
       #splash img {
@@ -149,11 +150,22 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         margin-left: auto;
         margin-right: auto;
         color: white;
+        margin-bottom: 24px;
       }
 
       #splash h3 {
         font-size: 10pt;
         color: #777;
+      }
+
+      @media (max-width: 1024px) {
+        #splash {
+          font-size: 24pt;
+        }
+        #splash img {
+          width: 72px;
+          height: 72px;
+        }
       }
     </style>
   </head>
@@ -163,7 +175,7 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       <img class='grass' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-001.png?alt=media&token=e700f4fb-5cf0-49d0-85f2-99afdb52153e'>
       <img class='fire' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-004.png?alt=media&token=19ee72f6-5e75-4ab3-aef3-dbf3b2669ed4'>
       <img class='blue' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-007.png?alt=media&token=7427d24a-75f1-45c2-a120-ffd98f128fd9'>
-      <h2>Loading...</h2>
+      <h2>Login to Start</h2>
       <h3>v0.9.0</h3>
       <h3>pokemon-of-the-week@google.com</h3>
       <paper-button id='btn-login' raised style="display:none">Login</paper-button>

@@ -155,7 +155,8 @@ class MyApp extends PolymerElement {
       this.page = 'box';
     } else if (['box', 'bag', 'mart', 'encounters', 'gts', 'about', 'dowsing'].indexOf(page) !== -1) {
       this.page = page;
-    } else {
+    } else if (!page.includes('__')) {
+      console.warn(`Requested page '${page}' not found`);
       this.page = 'view404';
     }
 
@@ -184,7 +185,7 @@ class MyApp extends PolymerElement {
         import('./poke-encounters.js');
         break;
       case 'gts':
-        import('./global-trade-system.js');
+        import('./about-app.js');
         break;
       case 'about':
         import('./about-app.js');
@@ -197,7 +198,9 @@ class MyApp extends PolymerElement {
         break;
     }
 
-    this.rewriteUserData(this.userData);
+    setTimeout(() => {
+      this.rewriteUserData(this.userData);
+    }, 100);
   }
 
   setupFirebaseListeners(userid, email) {
@@ -246,6 +249,7 @@ class MyApp extends PolymerElement {
   }
 
   rewriteUserData(data) {
+    if (!data) return;
     if (this.$['page-box'].updatePokemon) {
       this.$['page-box'].updatePokemon(data);
     }
@@ -265,29 +269,34 @@ class MyApp extends PolymerElement {
   }
 
   processDom() {
-    document.getElementById('btn-login').onclick = () => {
+    console.info('App is starting');
+    document.getElementById('btn-login').onclick = (event) => {
+      console.log(event)
       // Login the user
-      var provider = new firebase.auth.GoogleAuthProvider();
+      const provider = new firebase.auth.GoogleAuthProvider();
       // provider.setCustomParameters({
         // 'login_hint': 'username@google.com'
       // });
 
       firebase.auth().signInWithPopup(provider).then(function(result) {
         // This gives you a Google Access Token. You can use it to access the Google API.
-        var token = result.credential.accessToken;
+        const token = result.credential.accessToken;
         // The signed-in user info.
-        var user = result.user;
+        const user = result.user;
         // ...
       }).catch(function(error) {
         // Handle Errors here.
-        var errorCode = error.code;
-        var errorMessage = error.message;
+        const errorCode = error.code;
+        const errorMessage = error.message;
         // The email of the user's account used.
-        var email = error.email;
+        const email = error.email;
         // The firebase.auth.AuthCredential type that was used.
-        var credential = error.credential;
+        const credential = error.credential;
+        console.error(errorCode, errorMessage)
         // ...
       });
+
+      event.preventDefault()
     }
 
     this.$['btn-logout'].onclick = () => {
