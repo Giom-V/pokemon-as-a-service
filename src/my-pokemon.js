@@ -10,7 +10,6 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-// import { fetch } from 'node-fetch';
 
 class MyPokemon extends PolymerElement {
   static get template() {

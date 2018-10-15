@@ -61,20 +61,30 @@ class MyBag extends PolymerElement {
     let htmlOuts = {
       balls: ''
     }
-    for (const entry of Object.entries(items)) {
-      const key = entry[0];
-      const value = entry[1];
+    for (const [key, value] of Object.entries(items)) {
       if (value <= 0) {
         continue;
       }
-      const category = this.itemsCategory[key];
-      htmlOuts[category] += `<div id="item-${key}" class="item" title="${key}">` +
-        `<img id="item-icon-${key}" class="item-icon" src="#" alt="${key}" />` +
-        `x${value}</div>`;
 
-      this.getItemIcon(key).then(url => {
-        this.$[`items-${category}`].querySelector(`#item-icon-${key}`).src = url;
-      })
+      if (this.items[key]) {
+        const {url} = this.items[key]
+        const category = this.itemsCategory[key];
+        htmlOuts[category] += `<div id="item-${key}" class="item" title="${key}">` +
+          `<img id="item-icon-${key}" class="item-icon" src="${url}" alt="${key}" />` +
+          `x${value}</div>`;
+      } else {
+        const category = this.itemsCategory[key];
+        htmlOuts[category] += `<div id="item-${key}" class="item" title="${key}">` +
+          `<img id="item-icon-${key}" class="item-icon" src="#" alt="${key}" />` +
+          `x${value}</div>`;
+
+        this.getItemIcon(key).then(url => {
+          this.items[key] = {
+            url
+          }
+          this.$[`items-${category}`].querySelector(`#item-icon-${key}`).src = url;
+        })
+      }
     }
 
     this.$['items-balls'].innerHTML = htmlOuts['balls'];
@@ -89,6 +99,7 @@ class MyBag extends PolymerElement {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
+    this.items = {}
   }
 }
 
