@@ -10,6 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
+// import { fetch } from 'node-fetch';
 
 class MyPokemon extends PolymerElement {
   static get template() {
@@ -49,15 +50,28 @@ class MyPokemon extends PolymerElement {
     for (const badge of currentBadges) {
       pokemonList += `<div id="badge-${badge}" class="badge">*</div>`
 
-      this.getPokemonBadge(badge).then(url => {
-        this.db.collection('badges').doc(badge).get().then(doc => {
-          const {species} = doc.data();
-          const badgeHtml = `<img src="${url}" alt="${species}" title="${species}" />`;
+      if (this.pokemon[badge]) {
+        window.requestAnimationFrame(() => {
+          const p = this.pokemon[badge]
+          const badgeHtml = `<img src="${p.url}" alt="${p.species}" title="${p.species}" />`;
           this.$.pokemon.querySelector(`#badge-${badge}`).innerHTML = badgeHtml;
-        }).catch(err => {
-          console.error(err);
+        })
+      } else {
+        this.getPokemonBadge(badge).then(url => {
+          this.db.collection('badges').doc(badge).get().then(doc => {
+            const {pokedex, species} = doc.data();
+            this.pokemon[badge] = {
+              pokedex,
+              species,
+              url
+            }
+            const badgeHtml = `<img src="${url}" alt="${species}" title="${species}" />`;
+            this.$.pokemon.querySelector(`#badge-${badge}`).innerHTML = badgeHtml;
+          }).catch(err => {
+            console.error(err);
+          });
         });
-      });
+      }
     }
 
     this.$.pokemon.innerHTML = pokemonList;
@@ -112,27 +126,18 @@ class MyPokemon extends PolymerElement {
 
   hatchEgg(key) {
     console.log('Hatching', key);
-    // Gotta remove the egg, gotta add a new badge
-    const userId = firebase.auth().currentUser.uid;
-    this.db.collection('users').doc(userId).get().then(doc => {
-      const {eggs, currentBadges} = doc.data();
-      delete eggs[key]
-      currentBadges.push(key);
-      this.db.collection('users').doc(userId).update({
-        eggs,
-        currentBadges
-      }).then(() => {
-        this.db.collection('badges').doc(key).get().then(doc => {
-          const {species} = doc.data();
-          this.getPokemonBadge(key).then(url => {
-            const eggCard = this.$.hatch;
-            eggCard.innerHTML = `
-              <img src="${url}" /><br>
-              Your egg hatched into ${species}!`
-          });
-        });
-      });
-    });
+    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/hatch', {
+      method: 'POST',
+      body: JSON.stringify({
+        key,
+        userId: firebase.auth().currentUser.uid
+      })
+    }).then(res => res.json())
+    .then(res => {
+      console.log(res)
+      const eggCard = this.$.hatch;
+      eggCard.innerHTML = res.html;
+    })
   }
 
   getPokemonBadge(badgeId) {
@@ -141,25 +146,17 @@ class MyPokemon extends PolymerElement {
   }
 
   pokedexInfo(badgeId) {
-    document.getElementById('dex-title').innerText = badgeId;
-    document.getElementById('dex-text').innerText = '...';
     document.getElementById('dex-dialog').open();
 
-    this.db.collection('badges').doc(badgeId).get().then(doc => {
-      const {species} = doc.data();
-      this.db.collection('pokemon-species').doc(species).get().then(doc => {
-        const {pokedex} = doc.data();
-
-        document.getElementById('dex-title').innerText = species;
-        document.getElementById('dex-text').innerText = pokedex;
-      });
-    });
+    document.getElementById('dex-text').innerText = this.pokemon[badgeId].pokedex;
+    document.getElementById('dex-title').innerText = this.pokemon[badgeId].species;
   }
 
   ready() {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
+    this.pokemon = {}
   }
 }
 

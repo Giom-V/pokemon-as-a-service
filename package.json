@@ -7,12 +7,14 @@
   "repository": "Polymer/polymer-starter-kit",
   "scripts": {
     "start": "polymer serve",
-    "serve": "npm run start",
+    "serve:polymer": "npm run start",
+    "serve:firebase": "polymer build && firebase serve",
     "build": "polymer build",
     "lint": "polymer lint",
     "test": "polymer test",
     "test:integration": "polymer build # test that psk builds without error with the CLI",
-    "sync": "node syncFirestoreSheets.js"
+    "sync": "node syncFirestoreSheets.js",
+    "deploy": "polymer build && firebase deploy"
   },
   "dependencies": {
     "@polymer/app-layout": "^3.0.0-pre.15",

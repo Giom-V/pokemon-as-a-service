@@ -3,3 +3,4 @@ node_modules/
 sheets-credentials.json
 token.json
 service-key.json
+functions/node_modules/
