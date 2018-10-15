@@ -58,8 +58,6 @@ class PokeMart extends PolymerElement {
             <img id="item-icon-masterball" class="item-icon" />
                 x<span id="item-count-masterball">[[masterballs]]</span><br>
         </div>
-
-        <paper-button id="btn-dispense" raised>Dispense Pokeball</paper-button>
       </div>
 
       <div class="card" id="pokemart">
@@ -117,8 +115,7 @@ class PokeMart extends PolymerElement {
   }
 
   updateBag(userData) {
-    const {lastPokeball, items} = userData;
-    this.lastPokeball = lastPokeball;
+    const {items} = userData;
 
     for (const entry of Object.entries(items)) {
       const key = entry[0];
@@ -136,15 +133,9 @@ class PokeMart extends PolymerElement {
     }
 
     this.updateMartItems();
-
-    if (this.lastPokeball) {
-        this.$['btn-dispense'].disabled = !this.enableDispenser(lastPokeball);
-    }
   }
 
   updateMartItems() {
-    const RATE_ULTRA = 3;
-    const RATE_MASTER = 5;
     this.$['mart-great'].disabled = (this.pokeballs < this.RATE_GREAT);
     this.$['mart-ultra'].disabled = (this.pokeballs < this.RATE_ULTRA);
     this.$['mart-master'].disabled = (this.pokeballs < this.RATE_MASTER);
@@ -170,83 +161,29 @@ class PokeMart extends PolymerElement {
       });
   }
 
-  getLastPokeballTimestamp(lastPokeball) {
-    if (!lastPokeball) {
-      throw new Error('Last Pokeball time is undefined')
-    }
-    return new Date(lastPokeball.seconds * 1000);
-  }
-
-  getPokeballsToDispense(lastPokeball) {
-      const lastPokeballDate = this.getLastPokeballTimestamp(lastPokeball);
-      const divider = 1000 * 60 * 60 * 24 * 6.75; // 6.75 days
-      return Math.floor((new Date() - lastPokeballDate) / divider);
-  }
-
-  enableDispenser(lastPokeball) {
-      return this.getPokeballsToDispense(lastPokeball) > 0;
-  }
-
-  dispense() {
-    if (!this.enableDispenser(this.lastPokeball)) return;
-    const newPokeballs = this.getPokeballsToDispense(this.lastPokeball);
-    this.pokeballs += newPokeballs;
-
-    const userId = firebase.auth().currentUser.uid;
-    this.db.collection('users').doc(userId).update({
-        lastPokeball: firebase.firestore.FieldValue.serverTimestamp(),
-        'items.pokeball': this.pokeballs
-    }).then(() => {
-        // this.$['item-count-pokeball'].innerText = this.pokeballs;
-        this.$['btn-dispense'].disabled = true;
-        this.updateMartItems();
+  exchange(type) {
+    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/exchange', {
+      method: 'POST',
+      body: JSON.stringify({
+        type,
+        userId: firebase.auth().currentUser.uid
+      })
+    }).then(res => res.json())
+    .then(() => {
+      this.updateMartItems()
     })
   }
 
   exchangeGreat() {
-    const userId = firebase.auth().currentUser.uid;
-
-    console.log(this.pokeballs, this.RATE_GREAT)
-    if (this.pokeballs >= this.RATE_GREAT) {
-      this.pokeballs -= this.RATE_GREAT;
-      this.greatballs += 1;
-      this.db.collection('users').doc(userId).update({
-        'items.pokeball': this.pokeballs,
-        'items.greatball': this.greatballs,
-      }).then(() => {
-          this.updateMartItems();
-      })
-    }
+    this.exchange('greatball')
   }
 
   exchangeUltra() {
-    const userId = firebase.auth().currentUser.uid;
-
-    if (this.pokeballs >= this.RATE_ULTRA) {
-      this.pokeballs -= this.RATE_ULTRA;
-      this.ultraballs += 1;
-      this.db.collection('users').doc(userId).update({
-        'items.pokeball': this.pokeballs,
-        'items.ultraball': this.ultraballs,
-      }).then(() => {
-          this.updateMartItems();
-      })
-    }
+    this.exchange('ultraball')
   }
 
   exchangeMaster() {
-    const userId = firebase.auth().currentUser.uid;
-
-    if (this.pokeballs >= this.RATE_MASTER) {
-      this.pokeballs -= this.RATE_MASTER;
-      this.masterballs += 1;
-      this.db.collection('users').doc(userId).update({
-        'items.pokeball': this.pokeballs,
-        'items.masterball': this.masterballs,
-      }).then(() => {
-          this.updateMartItems();
-      })
-    }
+    this.exchange('masterball')
   }
 
   ready() {
@@ -255,9 +192,6 @@ class PokeMart extends PolymerElement {
     this.storage = firebase.storage();
 
     this.loadPokeballIcons();
-    this.$['btn-dispense'].onclick = () => {
-      this.dispense();
-    };
 
     this.$['mart-great'].onclick = () => {
       this.exchangeGreat();
