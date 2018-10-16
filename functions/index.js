@@ -177,6 +177,136 @@ exports.throw = functions.https.onRequest((request, response) => {
   })
 })
 
+exports.gts_upload = functions.https.onRequest((request, response) => {
+  middleware(response)
+  const {species, lookingFor, user} = JSON.parse(request.body)
+
+  db.collection('users').doc(user).get().then(doc => {
+    if (!doc.exists) {
+      response.status(404);
+      return;
+    }
+    const {currentBadges} = doc.data();
+    console.log(user, currentBadges)
+    db.collection('badges').where('species', '==', lookingFor).get().then(snapshot => {
+      if (snapshot.docs.length) {
+        const badge = snapshot.docs[0].id
+        if (!currentBadges.includes(badge)) {
+          response.status(400);
+          return;
+        }
+        db.collection('gts').add({
+          user,
+          species,
+          lookingFor
+        });
+        response.status(200).send({
+          html: 'OK'
+        })
+        return;
+      } else {
+        response.status(400).send({
+          html: 'That is not a Pokemon'
+        })
+        return;
+      }
+    })
+  });
+});
+
+exports.gts_trade = functions.https.onRequest((request, response) => {
+  middleware(response)
+  const {tradeId, userId} = JSON.parse(request.body)
+  let userBadges;
+  console.log(tradeId, userId);
+
+  db.collection('users').doc(userId).get().then(userDoc => {
+    if (!userDoc.exists) {
+      response.status(404).send({
+        html: 'User does not exist'
+      })
+    }
+    userBadges = userDoc.data().currentBadges;
+    console.log(userBadges);
+    db.collection('gts').doc(tradeId).get().then(gtsDoc => {
+      if (!gtsDoc.exists) {
+        response.status(404).send({
+          html: 'Trade does not exist'
+        })
+      }
+      const {species, lookingFor, user} = gtsDoc.data();
+      console.log(species, lookingFor, user)
+
+      const getIdsPromises = [
+        db.collection('badges').where('species', '==', species).get(),
+        db.collection('badges').where('species', '==', lookingFor).get()
+      ];
+      Promise.all(getIdsPromises).then(values => {
+        // Grant you a badge, remove the previous one
+        const userPkmn = values[1].docs[0].id;
+        const otherPkmn = values[0].docs[0].id
+        console.log(userPkmn, otherPkmn)
+        if (!userBadges.includes(userPkmn)) {
+          response.status(400).send({
+            html: 'User does not have that Pokemon'
+          })
+          return;
+        }
+        userBadges.push(otherPkmn)
+        userBadges.splice(userBadges.indexOf(userPkmn), 1)
+        db.collection('users').doc(userId).update({
+          currentBadges: userBadges
+        }).then(() => {
+          // Grant the other user a badge
+          db.collection('users').doc(user).get().then(otherDoc => {
+            const otherBadges = otherDoc.data().currentBadges;
+            otherBadges.splice(otherBadges.indexOf(otherPkmn), 1)
+            otherBadges.push(userPkmn);
+            db.collection('users').doc(user).update({
+              currentBadges: otherBadges
+            })
+          })
+        }).then(() => {
+          // Delete the GTS entry
+          db.collection('gts').doc(tradeId).delete().then(() => {
+            response.status(200).send({
+              html: 'Trade completed'
+            })
+          })
+        })
+      })
+    })
+  });
+});
+
+exports.gts_cancel = functions.https.onRequest((request, response) => {
+  middleware(response)
+  const {tradeId, userId} = JSON.parse(request.body)
+  console.log(tradeId, userId)
+
+  db.collection('gts').doc(tradeId).get().then(gtsDoc => {
+    if (!gtsDoc.exists) {
+      response.status(404).send({
+        html: 'Trade ID not found'
+      });
+      return;
+    }
+    const {user} = gtsDoc.data();
+    if (user !== userId) {
+      response.status(400).send({
+        html: 'Cannot cancel this GTS listing'
+      });
+      return;
+    }
+
+    db.collection('gts').doc(tradeId).delete().then(() => {
+      response.status(200).send({
+        html: 'Trade completed'
+      })
+    })
+  });
+});
+
 const getPokemonDetails = (key) => {
   return new Promise((resolve, reject) => {
     db.collection('badges').doc(key).get().then(doc => {

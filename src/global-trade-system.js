@@ -101,13 +101,18 @@ class GlobalTradeSystem extends PolymerElement {
               return this.getPokemonBadge(badgeId);
             })
             .then(downloadUrl => {
-              console.log(downloadUrl);
-              this.$['my-listing'].querySelector(`#img-u-${data.id}`).src = downloadUrl;
+              const image = this.$['my-listing'].querySelector(`#img-u-${data.id}`);
+              if (image) {
+                image.src = downloadUrl
+              }
             })
 
           window.requestAnimationFrame(() => {
-            this.$['my-listing'].querySelector(`#btn-u-${data.id}`).onclick = () => {
-              this.cancelListing(data.id);
+            const button = this.$['my-listing'].querySelector(`#btn-u-${data.id}`);
+            if (button) {
+              button.onclick = () => {
+                this.cancelListing(data.id);
+              }
             }
           })
         }
@@ -119,17 +124,14 @@ class GlobalTradeSystem extends PolymerElement {
           Looking for a <b>${data.lookingFor}</b><br><br>
           <paper-button id="btn-${data.id}" disabled raised>Trade</paper-button>
           </div>`;
-        console.log(data.species);
         this.getPokemonId(data.species)
           .then(badgeId => {
-            console.log(badgeId, this.currentBadges);
             if (this.currentBadges.includes(badgeId) && data.user != userId) {
               this.$.listings.querySelector(`#btn-${data.id}`).disabled = false;
             }
             return this.getPokemonBadge(badgeId);
           })
           .then(downloadUrl => {
-            console.log(downloadUrl);
             this.$.listings.querySelector(`#img-${data.id}`).src = downloadUrl;
           })
 
@@ -150,50 +152,33 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   makeTransaction(tradeId) {
-    const transaction = this.gtsEntries[tradeId]
-    const userId = firebase.auth().currentUser.uid
-
-    this.db.collection('gts').doc(tradeId).get()
-      .then(doc => {
-        const {species, lookingFor, user} = doc.data();
-
-        const getIdsPromises = [
-          this.db.collection('pokemon-species').doc(species).get(),
-          this.db.collection('pokemon-species').doc(lookingFor).get()
-        ];
-        Promise.all(getIdsPromises).then(values => {
-          // Grant you a badge, remove the previous one
-          this.currentBadges.push(values[0].data().badge)
-          this.currentBadges.splice(this.currentBadges.indexOf(values[1].data().badge), 1)
-          this.db.collection('users').doc(userId).update({
-            currentBadges: this.currentBadges
-          })
-          // Grant the other user a badge
-          this.db.collection('users').doc(user).get()
-            .then(doc => {
-              const {currentBadges} = doc.data();
-              currentBadges.splice(currentBadges.indexOf(values[0].data().badge), 1)
-              currentBadges.push(values[1].data().badge);
-              this.db.collection('users').doc(user).update({
-                currentBadges: currentBadges
-              })
-            })
-          // Delete the GTS entry
-          this.db.collection('gts').doc(tradeId).delete()
-            .then(() => {
-              this.loadGts();
-            })
-        })
+    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_trade', {
+      method: 'POST',
+      body: JSON.stringify({
+        tradeId,
+        userId: firebase.auth().currentUser.uid
       })
+    }).then(res => res.json())
+    .then(res => {
+      console.log(res)
+      this.loadGts();
+    })
   }
 
   cancelListing(tradeId) {
-    this.db.collection('gts').doc(tradeId).delete()
-      .then(() => {
-        // Deleted document
-        window.location.reload();
-        this.loadGts();
+    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_cancel', {
+      method: 'POST',
+      body: JSON.stringify({
+        tradeId,
+        userId: firebase.auth().currentUser.uid
       })
+    }).then(res => res.json())
+    .then(res => {
+      // Deleted document
+      window.location.reload();
+    }).catch(() => {
+      console.error('Error canceling listing')
+    })
   }
 
   getPokemonId(pokeName) {
@@ -242,7 +227,6 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   handleClick(element) {
-    console.log(element);
     this.species = element.title;
     this.$.pokemon.querySelectorAll('.selected').forEach(el => {
       el.classList.remove('selected');
@@ -270,13 +254,14 @@ class GlobalTradeSystem extends PolymerElement {
 
     this.$['pokemon-looking-for'].oninput = () => {
       const pkmn = this.$['pokemon-looking-for'].value;
-      this.db.collection('pokemon-species').doc(pkmn).get().then(doc => {
-        console.log(pkmn, doc)
-        if (doc.exists) {
+      this.db.collection('badges').where('species', '==', pkmn).get().then(snapshot => {
+        if (snapshot.docs.length) {
           this.$['pokemon-looking-for-error'].style.display = 'none';
+          this.$['btn-push'].attributes.removeNamedItem('disabled')
           this.updateListing();
         } else {
           this.$['pokemon-looking-for-error'].style.display = 'block';
+          this.$['btn-push'].disabled = 'true';
         }
       })
     }
@@ -285,13 +270,19 @@ class GlobalTradeSystem extends PolymerElement {
       console.log('to trade', this.species);
       const pkmn = this.$['pokemon-looking-for'].value;
       console.log('looking for', pkmn);
-      // Write to GTS
-      this.db.collection('gts').add({
-        user: firebase.auth().currentUser.uid,
-        species: this.species,
-        lookingFor: pkmn
-      });
-      this.loadGts();
+      // Send to GTS
+      fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_upload', {
+        method: 'POST',
+        body: JSON.stringify({
+          species: this.species,
+          lookingFor: pkmn,
+          user: firebase.auth().currentUser.uid
+        })
+      }).then(res => res.json())
+      .then(res => {
+        console.log(res)
+        this.loadGts();
+      })
     }
   }
 }

@@ -185,7 +185,7 @@ class MyApp extends PolymerElement {
         import('./poke-encounters.js');
         break;
       case 'gts':
-        import('./about-app.js');
+        import('./global-trade-system.js');
         break;
       case 'about':
         import('./about-app.js');
