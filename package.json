@@ -14,6 +14,7 @@
     "test": "polymer test",
     "test:integration": "polymer build # test that psk builds without error with the CLI",
     "sync": "node syncFirestoreSheets.js",
+    "dispense": "node itemDispenser.js",
     "deploy": "polymer build && firebase deploy"
   },
   "dependencies": {

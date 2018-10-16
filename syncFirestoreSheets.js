@@ -110,8 +110,8 @@ function listMajors(auth) {
 
     // Also read in a current list of members to populate the spreadsheet
     // Right now this can be done from a local CSV file
-    const defaultBadges = 'potw-001;;potw-002;;potw-003;;potw-004;;potw-005;;potw-006';
-    const fileName = '/usr/local/google/home/fleker/Downloads/pokemon-of-the-week.csv';
+    const defaultBadges = 'potw-001;;potw-002;;potw-003;;potw-004;;potw-005;;potw-006;;potw-007;;potw-008;;potw-009';
+    const fileName = '/usr/local/google/home/fleker/Downloads/pokemon-of-the-week (3).csv';
     const groupCsv = fs.readFileSync(fileName, 'utf-8');
     const groupRow = groupCsv.split('\n');
     for (const row of groupRow) {
