@@ -195,74 +195,27 @@ class PokeEncounters extends PolymerElement {
     if (!pokeball) return;
 
     this.$['encounter-response'].classList.remove('hidden');
-    this.$['encounter-response'].innerHTML = "???";
+    this.$['encounter-response'].innerHTML = 'Throwing into the grass...';
 
     const userId = firebase.auth().currentUser.uid;
     // TODO Make capture, get pokemon, lose ball
     // Get all pokemon of the given type
     const group = this.pokeballToCategory(pokeball);
-    this.db.collection('pokemon-categories').doc('pokeballs').collection(group)
-      .get()
-      .then(querySnapshot => {
-        const availablePokemon = querySnapshot.docs.map(i => i.data().badge);
-        console.log(availablePokemon);
-        let iterCount = 0;
-        while (true) {
-          let selectedPokemon = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
-          console.log(`Looking at ${selectedPokemon}`);
-          if (++iterCount > 100) {
-            // This is not working
-            console.warn('We cannot find a unique Pokemon')
-            const newBall = this.upgradePokeball(pokeball);
-            if (newBall) {
-              this.throwBall(newBall); // Try again with a differet ball
-            }
-            return;
-          }
-          if (!this.currentBadges.includes(selectedPokemon)) {
-            return Promise.resolve(selectedPokemon);
-          }
-        }
-      }).then(pokemon => {
-        // Add to database
-        if (!pokemon) return;
-        console.log(`Adding ${pokemon}`);
-        this.currentBadges.push(pokemon)
-        return this.db.collection('users').doc(userId).update({
-          currentBadges: this.currentBadges
-        }).then(() => {
-          return pokemon;
-        })
-      }).then((pokemon) => {
-        if (!pokemon) return;
-        // Remove current ball from inventory
-        console.log(`Remove 1 ${this.selectedItem.title}`);
-        if (this.items[this.selectedItem.title] && this.items[this.selectedItem.title] > 0) {
-          this.items[this.selectedItem.title]--;
-          return this.db.collection('users').doc(userId).update({
-            items: this.items
-          }).then(() => {
-            return pokemon;
-          })
-        }
-      }).then((pokemon) => {
-        if (!pokemon) return;
 
-        return this.getPokemonBadge(pokemon)
-          .then(url => {
-            this.getPokemonDetails(pokemon)
-              .then(details => {
-                this.$['encounter-response'].innerHTML = `
-                  <img src="${url}" /><br>
-                  You caught a wild ${details.species}!<br>
-                  ${details.species} was sent to the PC!<br><br>
-
-                  ${details.species}'s information was added to the Pokedex:<br>
-                  <em>${details.pokedex}</em>
-                `
-              })
-          })
-      });
+    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/throw', {
+      method: 'POST',
+      body: JSON.stringify({
+        pokeball,
+        userId: firebase.auth().currentUser.uid
+      })
+    }).then(res => res.json())
+    .then(res => {
+      console.log(res)
+      this.$['encounter-response'].innerHTML = res.html
+    }).catch(err => {
+      console.error(err)
+      this.$['encounter-response'].innerHTML = 'Something went wrong'
+    })
   }
 
   getPokemonBadge(badgeId) {
