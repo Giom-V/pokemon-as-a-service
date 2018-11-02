@@ -47,7 +47,7 @@ class MyPokemon extends PolymerElement {
     const {currentBadges, eggs} = userData;
     let pokemonList = '';
     for (const badge of currentBadges) {
-      pokemonList += `<div id="badge-${badge}" class="badge">*</div>`
+      pokemonList += `<div id="badge-${badge}" class="badge"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/></div>`
 
       if (this.pokemon[badge]) {
         window.requestAnimationFrame(() => {
