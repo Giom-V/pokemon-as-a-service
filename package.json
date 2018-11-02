@@ -15,7 +15,8 @@
     "test:integration": "polymer build # test that psk builds without error with the CLI",
     "sync": "node syncFirestoreSheets.js",
     "dispense": "node itemDispenser.js",
-    "deploy": "polymer build && firebase deploy"
+    "deploy": "polymer build && firebase deploy",
+    "dowsing": "node dowsingUsers.js"
   },
   "dependencies": {
     "@polymer/app-layout": "^3.0.0-pre.15",
