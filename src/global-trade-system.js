@@ -54,6 +54,11 @@ class GlobalTradeSystem extends PolymerElement {
         #pokemon-listing {
           font-size: 10pt;
         }
+
+        input.fancy {
+          // border: none;
+          // border-bottom: solid 1px blue;
+        }
       </style>
 
       <div class="card">
@@ -64,9 +69,9 @@ class GlobalTradeSystem extends PolymerElement {
 
       <div id="my-listing" class="card">
         <p>You currently don't have any Pokemon in the GTS.</p>
-        <p><b>Add one</b></p>
+        <p><b>Add one of your Pokemon below</b></p>
         <div id="pokemon"></div>
-        <input type="search" id="pokemon-looking-for" />
+        <input class="fancy" type="search" id="pokemon-looking-for" list="available-pokemon" />
         <span id="pokemon-looking-for-error" class="error">Pokemon cannot be found</span>
         <br>
         <span id="pokemon-listing"></span><br>
@@ -74,6 +79,8 @@ class GlobalTradeSystem extends PolymerElement {
       </div>
 
       <div id="listings">Loading data from server...</div>
+
+      <datalist id="available-pokemon"></datalist>
     `;
   }
 
@@ -126,15 +133,17 @@ class GlobalTradeSystem extends PolymerElement {
           </div>`;
         this.getPokemonId(data.species)
           .then(badgeId => {
-            if (this.currentBadges.includes(badgeId) && data.user != userId) {
-              this.$.listings.querySelector(`#btn-${data.id}`).disabled = false;
-            }
             return this.getPokemonBadge(badgeId);
           })
           .then(downloadUrl => {
             this.$.listings.querySelector(`#img-${data.id}`).src = downloadUrl;
           })
-
+          this.getPokemonId(data.lookingFor)
+            .then(badgeId => {
+              if (this.currentBadges.includes(badgeId) && data.user != userId) {
+                this.$.listings.querySelector(`#btn-${data.id}`).disabled = false;
+              }
+            })
 
       });
 
@@ -182,9 +191,13 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   getPokemonId(pokeName) {
-    return this.db.collection('pokemon-species').doc(pokeName).get().then(doc => {
-      return doc.data().badge;
-    });
+    return this.db.collection('badges').where('species', '==', pokeName).get().then(snapshot => {
+      if (snapshot.docs.length) {
+        return snapshot.docs[0].id
+      } else {
+        return null;
+      }
+    })
   }
 
   getPokemonBadge(badgeId) {
@@ -198,7 +211,7 @@ class GlobalTradeSystem extends PolymerElement {
     // my-pokemon.js
     let pokemonList = '';
     for (const badge of this.currentBadges) {
-      pokemonList += `<div id="badge-${badge}" class="badge">*</div>`
+      pokemonList += `<div id="badge-${badge}" class="badge"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/></div>`
 
       this.getPokemonBadge(badge).then(url => {
         this.db.collection('badges').doc(badge).get().then(doc => {
@@ -251,6 +264,18 @@ class GlobalTradeSystem extends PolymerElement {
 
   connectedCallback() {
     super.connectedCallback();
+
+    // Populate the datalist for autocomplete
+    this.db.collection('badges').get().then(snapshot => {
+      if (!snapshot.empty) {
+        let html = '';
+        snapshot.docs.forEach(doc => {
+          const {species} = doc.data();
+          html += `<option value="${species}">\n`
+        })
+        this.$['available-pokemon'].innerHTML = html
+      }
+    })
 
     this.$['pokemon-looking-for'].oninput = () => {
       const pkmn = this.$['pokemon-looking-for'].value;
