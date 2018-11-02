@@ -83,6 +83,85 @@ function listMajors(auth) {
 
   const timestamp = new Date();
 
+  const validBadges = [
+    'potw-001',
+    'potw-002',
+    'potw-003',
+    'potw-004',
+    'potw-005',
+    'potw-006',
+    'potw-007',
+    'potw-008',
+    'potw-009',
+    'potw-010',
+    'potw-011',
+    'potw-012',
+    'potw-013',
+    'potw-014',
+    'potw-015',
+    'potw-016',
+    'potw-017',
+    'potw-018',
+    'potw-019',
+    'potw-020',
+    'potw-021',
+    'potw-022',
+    'potw-023',
+    'potw-024',
+    'potw-025',
+    'potw-026',
+    'potw-027',
+    'potw-028',
+    'potw-029',
+    'potw-030',
+    'potw-031',
+    'potw-032',
+    'potw-033',
+    'potw-034',
+    'potw-035',
+    'potw-036',
+    'potw-037',
+    'potw-038',
+    'potw-039',
+    'potw-040',
+    'potw-041',
+    'potw-042',
+    'potw-043',
+    'potw-044',
+    'potw-045',
+    'potw-046',
+    'potw-047',
+    'potw-048',
+    'potw-049',
+    'potw-050',
+    'potw-051',
+    'potw-052',
+    'potw-053',
+    'potw-054',
+    'potw-055',
+    'potw-056',
+    'potw-057',
+    'potw-058',
+    'potw-059',
+    'potw-060',
+    'potw-079',
+    'potw-081',
+    'potw-084',
+    'potw-092',
+    'potw-105',
+    'potw-113',
+    'potw-114',
+    'potw-118',
+    'potw-123',
+    'potw-125',
+    'potw-129',
+    'potw-137',
+    'potw-144',
+    'potw-145',
+    'potw-146',
+    'potw-147',
+  ]
+
   db.collection("users").get().then(function(querySnapshot) {
     // Read all the data from Firestore to populate CSV
     const csv = [];
@@ -99,19 +178,24 @@ function listMajors(auth) {
         console.log(`Syncing ${ldap}@ with ${currentBadges.length} badges`);
 
         for (const badge of currentBadges) {
+          if (validBadges.includes(badge)) {
             csv.push([
-                timestamp.toISOString(),
-                ldap,
-                badge,
-                "Let's Google"
+              timestamp.toISOString(),
+              ldap,
+              badge,
+              "Let's Google",
+              doc.id
             ])
+          } else {
+            console.warn(`    ${ldap} (${doc.id}) has invalid badge ${badge}`)
+          }
         }
     });
 
     // Also read in a current list of members to populate the spreadsheet
     // Right now this can be done from a local CSV file
-    const defaultBadges = 'potw-001;;potw-002;;potw-003;;potw-004;;potw-005;;potw-006;;potw-007;;potw-008;;potw-009';
-    const fileName = '/usr/local/google/home/fleker/Downloads/pokemon-of-the-week (3).csv';
+    const defaultBadges = 'potw-001;;potw-002;;potw-003;;potw-004;;potw-005;;potw-006;;potw-007;;potw-008;;potw-009;;potw-010;;potw-011';
+    const fileName = '/usr/local/google/home/fleker/Downloads/pokemon-of-the-week (5).csv';
     const groupCsv = fs.readFileSync(fileName, 'utf-8');
     const groupRow = groupCsv.split('\n');
     for (const row of groupRow) {
@@ -134,7 +218,7 @@ function listMajors(auth) {
 
     const data = [];
         data.push({
-        range: 'Sheet1!A2:D',
+        range: 'Sheet1!A2:E',
         values: csv
     });
 
