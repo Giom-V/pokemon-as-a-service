@@ -46,8 +46,6 @@ class PokeMart extends PolymerElement {
 
       <div class="card">
         <h1>Pokeballs</h1>
-        <p>Every week you get one Pokeball by pressing <b>Dispense Pokeball</b>.</p>
-
         <div id="items-balls">
             <img id="item-icon-pokeball" class="item-icon" />
                 x<span id="item-count-pokeball">[[pokeballs]]</span><br>
@@ -65,7 +63,7 @@ class PokeMart extends PolymerElement {
         <p>You can trade in your Pokeballs for balls that can capture
         stronger and harder-to-find Pokemon species.</p>
 
-        You currently have [[pokeballs]] Pokeballs.
+        You currently have [[pokeballs]] Pokeball(s).
         <br><br><br>
 
         <paper-button raised id="mart-great" disabled>
