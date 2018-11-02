@@ -223,28 +223,18 @@ class MyApp extends PolymerElement {
   }
 
   createFirestoreUser(userid, email) {
-    const usersRef = this.db.collection('users').doc(userid);
-    usersRef.set({
-      items: {
-        pokeball: 3 // Start with 3 Pokeballs
-      },
-      ldap: email.substring(0, email.indexOf('@google.com')),
-      currentBadges: [
-        'potw-001',
-        'potw-002',
-        'potw-003',
-        'potw-004',
-        'potw-005',
-        'potw-006',
-        'potw-007',
-        'potw-008',
-        'potw-009',
-      ],
-      lastPokeball: firebase.firestore.FieldValue.serverTimestamp(),
-      hiddenItemsFound: [],
-      eggs: {}
-    }).then(() => {
-      this.setupFirebaseListeners(userid);
+    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/create_user', {
+      method: 'POST',
+      body: JSON.stringify({
+        email,
+        userId: userid
+      })
+    }).then(res => res.json())
+    .then(res => {
+      console.log(res)
+      this.setupFirebaseListeners(userId);
+    }).catch(err => {
+      console.error(err)
     })
   }
 
