@@ -6,6 +6,7 @@ const storage = admin.storage().bucket()
 const db = admin.firestore()
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
+const FieldValue = admin.firestore.FieldValue;
 
 const middleware = (res) => {
   res.set('Access-Control-Allow-Origin', "*")
@@ -83,7 +84,11 @@ exports.exchange = functions.https.onRequest((request, response) => {
     const {items} = doc.data()
     if (items.pokeball >= RATES[type]) {
       items.pokeball -= RATES[type];
-      items[type] += 1;
+      if (!items[type]) {
+        items[type] = 1
+      } else {
+        items[type] += 1;
+      }
       db.collection('users').doc(userId).update({
         'items': items
       })
@@ -91,6 +96,7 @@ exports.exchange = functions.https.onRequest((request, response) => {
         html: 'Exchanged'
       })
     } else {
+      console.error('Need more Pokeballs')
       response.status(400).send({
         html: 'Need more Pokeballs'
       })
@@ -122,17 +128,27 @@ exports.throw = functions.https.onRequest((request, response) => {
     currentBadges = doc.data().currentBadges
     items = doc.data().items
     if (!items[pokeball] || items[pokeball] <= 0) {
+      console.error('No pokeballs found');
       response.status(400).send({
         html: 'No Pokeballs found'
       })
+      return;
     }
     return db.collection('pokemon-categories').doc('pokeballs').collection(group).get()
   }).then(querySnapshot => {
+    if (!querySnapshot) {
+      console.error(`Error, cannot find find data for group ${group} as ${userId}`)
+      response.status(400).send({
+        html: 'Cannot find any Pokemon'
+      })
+      return;
+    }
     const availablePokemon = querySnapshot.docs
       .map(i => i.data().badge)
       .filter(i => !currentBadges.includes(i));
 
     if (availablePokemon.length === 0) {
+      console.error('No pokemon left to find in this group')
       response.status(400).send({
         html: 'Cannot find any Pokemon'
       })
@@ -140,7 +156,6 @@ exports.throw = functions.https.onRequest((request, response) => {
     }
 
     const selectedPokemon = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
-    console.log(`Looking at ${selectedPokemon}`);
     return Promise.resolve(selectedPokemon);
   }).then(selectedPokemon => {
     if (!selectedPokemon) { response.status(400); return; }
@@ -187,26 +202,47 @@ exports.gts_upload = functions.https.onRequest((request, response) => {
       return;
     }
     const {currentBadges} = doc.data();
-    console.log(user, currentBadges)
-    db.collection('badges').where('species', '==', lookingFor).get().then(snapshot => {
-      if (snapshot.docs.length) {
+    console.log(user, currentBadges, lookingFor)
+    db.collection('badges').where('species', '==', species).get().then(snapshot => {
+      if (!snapshot.empty) {
         const badge = snapshot.docs[0].id
+        console.log('Creating listing for', badge)
         if (!currentBadges.includes(badge)) {
-          response.status(400);
+          console.error('User does not have mon')
+          response.status(400).send({
+            html: 'You do not have the Pokemon to trade'
+          })
           return;
         }
-        db.collection('gts').add({
-          user,
-          species,
-          lookingFor
+        db.collection('badges').where('species', '==', lookingFor).get().then(snapshot => {
+          if (!snapshot.empty) {
+            db.collection('gts').add({
+              user,
+              species,
+              lookingFor
+            }).then(() => {
+              response.status(200).send({
+                html: 'OK'
+              })
+              return;
+            }).catch((e) => {
+              console.error(e)
+              response.status(500).send({
+                html: 'Error happened'
+              })
+            })
+          } else {
+            console.error('Looking for error')
+            response.status(400).send({
+              html: 'Looking for not a Pokemon'
+            })
+            return;
+          }
         });
-        response.status(200).send({
-          html: 'OK'
-        })
-        return;
       } else {
+        console.error('Looking for error')
         response.status(400).send({
-          html: 'That is not a Pokemon'
+          html: 'Trying to upload not a Pokemon'
         })
         return;
       }
@@ -269,8 +305,13 @@ exports.gts_trade = functions.https.onRequest((request, response) => {
         }).then(() => {
           // Delete the GTS entry
           db.collection('gts').doc(tradeId).delete().then(() => {
-            response.status(200).send({
-              html: 'Trade completed'
+            // Log this trade for posterity
+            db.collection('gts-log').doc(tradeId).set({
+              date: FieldValue.serverTimestamp()
+            }).then(() => {
+              response.status(200).send({
+                html: 'Trade completed'
+              })
             })
           })
         })
@@ -370,7 +411,7 @@ const foundEgg = (userId, egg, response) => {
         html: `There was Pokemon nest here, but it is empty now.`
       })
     } else {
-      eggs[egg] = {laid: firebase.firestore.FieldValue.serverTimestamp()};
+      eggs[egg] = {laid: FieldValue.serverTimestamp()};
       db.collection('users').doc(userId).update({
         eggs
       })
@@ -413,6 +454,40 @@ const foundPokemon = (userId, pokemon, response) => {
     }
   });
 }
+
+exports.create_user = functions.https.onRequest((request, response) => {
+  middleware(response)
+  const {userId, email} = JSON.parse(request.body)
+
+  const usersRef = db.collection('users').doc(userId);
+  usersRef.set({
+    items: {
+      pokeball: 3, // Start with 3 Pokeballs
+      greatball: 0,
+      ultraball: 0,
+      masterball: 0,
+    },
+    ldap: email.substring(0, email.indexOf('@google.com')),
+    currentBadges: [
+      'potw-001',
+      'potw-002',
+      'potw-003',
+      'potw-004',
+      'potw-005',
+      'potw-006',
+      'potw-007',
+      'potw-008',
+      'potw-009',
+    ],
+    lastPokeball: FieldValue.serverTimestamp(),
+    hiddenItemsFound: [],
+    eggs: {}
+  }).then(() => {
+    response.status(200).send({
+      html: 'Welcome to the world of Pokemon'
+    })
+  })
+});
 
 const getPokemonDetails = (key) => {
   return new Promise((resolve, reject) => {
