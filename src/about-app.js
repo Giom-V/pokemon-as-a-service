@@ -26,6 +26,7 @@ class AboutApp extends PolymerElement {
         <p>The <a href='http://g/pokemon-of-the-week'>Pokemon of the Week club</a> is a group dedicated to the exploration and collection of creates called Pokemon.</p>
         <p>Each week, players will receive Pokeballs that they can use to find wild Pokemon to improve their collection.</p>
         <p>Players may also search through the Teams pages of colleagues to find additional items and new Pokemon.</p>
+        <p>Visit <a href="https://sites.google.com/corp/google.com/pokemon-lets-google/">the homepage</a> to learn more.</p>
         <p>Questions? Comments? Email <a href='mailto:felker+pokemonoftheweek@google.com'>Googler Nick</a>.</p>
       </div>
     `;
