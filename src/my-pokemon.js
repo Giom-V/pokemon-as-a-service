@@ -47,13 +47,15 @@ class MyPokemon extends PolymerElement {
     const {currentBadges, eggs} = userData;
     let pokemonList = '';
     for (const badge of currentBadges) {
-      pokemonList += `<div id="badge-${badge}" class="badge"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/></div>`
+      pokemonList += `<div class="badge-${badge} badge"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/></div>`
 
       if (this.pokemon[badge]) {
         window.requestAnimationFrame(() => {
           const p = this.pokemon[badge]
           const badgeHtml = `<img src="${p.url}" alt="${p.species}" title="${p.species}" />`;
-          this.$.pokemon.querySelector(`#badge-${badge}`).innerHTML = badgeHtml;
+          this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
+            element.innerHTML = badgeHtml;
+          });
         })
       } else {
         this.getPokemonBadge(badge).then(url => {
@@ -65,7 +67,9 @@ class MyPokemon extends PolymerElement {
               url
             }
             const badgeHtml = `<img src="${url}" alt="${species}" title="${species}" />`;
-            this.$.pokemon.querySelector(`#badge-${badge}`).innerHTML = badgeHtml;
+            this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
+              element.innerHTML = badgeHtml;
+            });
           }).catch(err => {
             console.error(err);
           });
@@ -76,9 +80,11 @@ class MyPokemon extends PolymerElement {
     this.$.pokemon.innerHTML = pokemonList;
 
     for (const badge of currentBadges) {
-      this.$.pokemon.querySelector(`#badge-${badge}`).onclick = () => {
-        this.pokedexInfo(badge);
-      };
+      this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
+        element.onclick = () => {
+          this.pokedexInfo(badge);
+        };
+      })
     }
 
     this.updateEggs(eggs);

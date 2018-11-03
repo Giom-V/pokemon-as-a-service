@@ -211,19 +211,25 @@ class GlobalTradeSystem extends PolymerElement {
     // my-pokemon.js
     let pokemonList = '';
     for (const badge of this.currentBadges) {
-      pokemonList += `<div id="badge-${badge}" class="badge"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/></div>`
+      pokemonList += `<div class="badge-${badge} badge">` +
+        `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/>` +
+        `</div>`
 
       this.getPokemonBadge(badge).then(url => {
         this.db.collection('badges').doc(badge).get().then(doc => {
           const {species} = doc.data();
-          const badgeHtml = `<img id="img-badge-${badge}" src="${url}" alt="${species}" title="${species}" />`;
-          this.$.pokemon.querySelector(`#badge-${badge}`).innerHTML = badgeHtml;
+          const badgeHtml = `<img class="img-badge-${badge}" src="${url}" alt="${species}" title="${species}" />`;
+          this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
+            element.innerHTML = badgeHtml;
+          });
 
           window.requestAnimationFrame(() => {
-            const element = this.$.pokemon.querySelector(`#img-badge-${badge}`)
-            element.onclick = () => {
-              this.handleClick(element);
-            }
+            const me = this;
+            this.$.pokemon.querySelectorAll(`.img-badge-${badge}`).forEach(element => {
+              element.onclick = () => {
+                me.handleClick(element);
+              }
+            });
           });
         }).catch(err => {
           console.error(err);
