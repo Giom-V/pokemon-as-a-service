@@ -56,9 +56,9 @@ class MyBag extends PolymerElement {
           greatball: 'balls',
           ultraball: 'balls',
           masterball: 'balls',
-          thunderstone: 'items',
-          leafstone: 'items',
           firestone: 'items',
+          leafstone: 'items',
+          thunderstone: 'items',
           waterstone: 'items',
         }
       }
@@ -102,15 +102,63 @@ class MyBag extends PolymerElement {
     this.$['items-items'].innerHTML = htmlOuts['items'];
 
     window.requestAnimationFrame(() => {
-      // Add item listeners
-      this.$['items-items'].querySelector('#item-icon-thunderstone').onclick = () => {
-        this.useItem = 'thunderstone'
+      const itemsMap = {
+        firestone: {
+          usable: (badge) => {
+            return [
+              'potw-037',
+              'potw-058',
+              'potw-133',
+              'potw-513',
+            ].indexOf(badge) > -1
+          }
+        },
+        leafstone: {
+          usable: (badge) => {
+            return [
+              'potw-044',
+              'potw-070',
+              'potw-102',
+              'potw-274',
+              'potw-511',
+            ].indexOf(badge) > -1
+          }
+        },
+        thunderstone: {
+          usable: (badge) => {
+            return [
+              'potw-025',
+              'potw-133',
+              'potw-603',
+            ].indexOf(badge) > -1
+          }
+        },
+        waterstone: {
+          usable: (badge) => {
+            return [
+              'potw-061',
+              'potw-090',
+              'potw-120',
+              'potw-133',
+              'potw-271',
+              'potw-515',
+            ].indexOf(badge) > -1
+          }
+        }
+      }
+
+      const buildHtml = (item) => {
+        this.useItem = item
         let html = '';
         this.currentBadges.forEach(badge => {
-          if (badge === 'potw-025') {
+          if (itemsMap[this.useItem].usable(badge)) {
             html += `<div><img data-badge="${badge}" src="${this.getPokemonIcon(badge)}"/></div>`
           }
         });
+        return html
+      }
+
+      const handleDialog = (html) => {
         document.getElementById('use-item-on-list').innerHTML = html;
         document.getElementById('use-item-on').open();
         window.requestAnimationFrame(() => {
@@ -126,6 +174,11 @@ class MyBag extends PolymerElement {
             }
           });
         });
+      }
+
+      // Add item listeners
+      this.$['items-items'].querySelector('#item-icon-thunderstone').onclick = () => {
+        handleDialog(buildHtml('thunderstone'))
       };
     });
 

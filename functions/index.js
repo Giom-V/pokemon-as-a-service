@@ -479,21 +479,107 @@ const foundPokemon = (userId, pokemon, response) => {
   });
 }
 
-const itemTargetMap = {
-  thunderstone: (target) => {
-    return [
-      'potw-025'
-    ].indexOf(target) > -1
-  }
-}
-
 const itemTransformationMap = {
+  firestone: {
+    usable: (target) => {
+      return [
+        'potw-037',
+        'potw-058',
+        'potw-133',
+        'potw-513',
+      ].indexOf(target) > -1
+    },
+    'potw-037': {
+      badge: 'potw-038',
+      name1: 'Vulpix',
+      name2: 'Ninetales'
+    },
+    'potw-058': {
+      badge: 'potw-059',
+      name1: 'Growlithe',
+      name2: 'Arcanine'
+    },
+    'potw-133': {
+      badge: 'potw-136',
+      name1: 'Eevee',
+      name2: 'Flareon',
+    },
+  },
+  leafstone: {
+    usable: (badge) => {
+      return [
+        'potw-044',
+        'potw-070',
+        'potw-102',
+        'potw-274',
+        'potw-511',
+      ].indexOf(badge) > -1
+    },
+    'potw-044': {
+      badge: 'potw-045',
+      name1: 'Gloom',
+      name2: 'Vileplume',
+    },
+    'potw-070': {
+      badge: 'potw-071',
+      name1: 'Weepinbell',
+      name2: 'Victreebel',
+    },
+    'potw-102': {
+      badge: 'potw-103',
+      name1: 'Exeggcute',
+      name2: 'Exeggutor',
+    },
+  },
   thunderstone: {
+    usable: (target) => {
+      return [
+        'potw-025',
+        'potw-133',
+      ].indexOf(target) > -1
+    },
     'potw-025': {
       badge: 'potw-026',
       name1: 'Pikachu',
       name2: 'Raichu'
+    },
+    'potw-133': {
+      badge: 'potw-135',
+      name1: 'Eevee',
+      name2: 'Jolteon',
     }
+  },
+  waterstone: {
+    usable: (badge) => {
+      return [
+        'potw-061',
+        'potw-090',
+        'potw-120',
+        'potw-133',
+        'potw-271',
+        'potw-515',
+      ].indexOf(badge) > -1
+    },
+    'potw-061': {
+      badge: 'potw-062',
+      name1: 'Poliwhirl',
+      name2: 'Poliwrath',
+    },
+    'potw-090': {
+      badge: 'potw-091',
+      name1: 'Shellder',
+      name2: 'Cloyster'
+    },
+    'potw-120': {
+      badge: 'potw-121',
+      name1: 'Staryu',
+      name2: 'Starmie'
+    },
+    'potw-133': {
+      badge: 'potw-134',
+      name1: 'Eevee',
+      name2: 'Vaporeon',
+    },
   }
 }
 
@@ -501,7 +587,7 @@ exports.use_item = functions.https.onRequest((request, response) => {
   middleware(response)
   const {userId, item, target} = JSON.parse(request.body)
 
-  if (itemTargetMap[item] && itemTargetMap[item](target)) {
+  if (itemTransformationMap[item] && itemTransformationMap[item].usable(target)) {
     db.collection('users').doc(userId).get().then(doc => {
       if (!doc.exists) {
         response.status(404);
