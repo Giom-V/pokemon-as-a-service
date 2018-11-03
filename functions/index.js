@@ -250,6 +250,14 @@ exports.gts_upload = functions.https.onRequest((request, response) => {
   });
 });
 
+const tradeEvolutionsMap = {
+  'potw-067': {
+    badge: 'potw-068',
+    name1: 'Machoke',
+    name2: 'Machamp'
+  }
+}
+
 exports.gts_trade = functions.https.onRequest((request, response) => {
   middleware(response)
   const {tradeId, userId} = JSON.parse(request.body)
@@ -288,16 +296,32 @@ exports.gts_trade = functions.https.onRequest((request, response) => {
           })
           return;
         }
-        userBadges.push(otherPkmn)
+
         userBadges.splice(userBadges.indexOf(userPkmn), 1)
+        if (tradeEvolutionsMap[otherPkmn]) {
+          // Evolve Pokemon first
+          userBadges.push(tradeEvolutionsMap[otherPkmn].badge)
+          console.log('Evolving other Pokemon as it arrives')
+        } else {
+          userBadges.push(otherPkmn)
+        }
+
         db.collection('users').doc(userId).update({
           currentBadges: userBadges
         }).then(() => {
           // Grant the other user a badge
           db.collection('users').doc(user).get().then(otherDoc => {
             const otherBadges = otherDoc.data().currentBadges;
+
             otherBadges.splice(otherBadges.indexOf(otherPkmn), 1)
-            otherBadges.push(userPkmn);
+            if (tradeEvolutionsMap[userPkmn]) {
+              // Evolve Pokemon first
+              otherBadges.push(tradeEvolutionsMap[userPkmn].badge)
+              console.log('Evolving your Pokemon as it leaves')
+            } else {
+              otherBadges.push(userPkmn);
+            }
+
             db.collection('users').doc(user).update({
               currentBadges: otherBadges
             })
@@ -456,7 +480,11 @@ const foundPokemon = (userId, pokemon, response) => {
 }
 
 const itemTargetMap = {
-  thunderstone: ['potw-025']
+  thunderstone: (target) => {
+    return [
+      'potw-025'
+    ].indexOf(target) > -1
+  }
 }
 
 const itemTransformationMap = {
@@ -473,7 +501,7 @@ exports.use_item = functions.https.onRequest((request, response) => {
   middleware(response)
   const {userId, item, target} = JSON.parse(request.body)
 
-  if (itemTargetMap[item] && itemTargetMap[item].indexOf(target) > -1) {
+  if (itemTargetMap[item] && itemTargetMap[item](target)) {
     db.collection('users').doc(userId).get().then(doc => {
       if (!doc.exists) {
         response.status(404);
