@@ -32,12 +32,17 @@ class MyBag extends PolymerElement {
 
       <div class="card">
         <h1>Bag</h1>
-        <p>Your items are here, divided into categories.</p>
+        <p>Your items are here, split into several pockets.</p>
       </div>
 
       <div class="card">
         <h1>Pokeballs</h1>
         <div id='items-balls'></div>
+      </div>
+
+      <div class="card">
+        <h1>Items</h1>
+        <div id='items-items'></div>
       </div>
     `;
   }
@@ -50,16 +55,22 @@ class MyBag extends PolymerElement {
           pokeball: 'balls',
           greatball: 'balls',
           ultraball: 'balls',
-          masterball: 'balls'
+          masterball: 'balls',
+          thunderstone: 'items',
+          leafstone: 'items',
+          firestone: 'items',
+          waterstone: 'items',
         }
       }
     }
   }
 
   updateBag(userData) {
-    const {items} = userData;
+    const {currentBadges, items} = userData;
+    this.currentBadges = currentBadges; // Save Pokemon for later
     let htmlOuts = {
-      balls: ''
+      balls: '',
+      items: '',
     }
     for (const [key, value] of Object.entries(items)) {
       if (value <= 0) {
@@ -88,11 +99,63 @@ class MyBag extends PolymerElement {
     }
 
     this.$['items-balls'].innerHTML = htmlOuts['balls'];
+    this.$['items-items'].innerHTML = htmlOuts['items'];
+
+    window.requestAnimationFrame(() => {
+      // Add item listeners
+      this.$['items-items'].querySelector('#item-icon-thunderstone').onclick = () => {
+        this.useItem = 'thunderstone'
+        let html = '';
+        this.currentBadges.forEach(badge => {
+          if (badge === 'potw-025') {
+            html += `<div><img data-badge="${badge}" src="${this.getPokemonIcon(badge)}"/></div>`
+          }
+        });
+        document.getElementById('use-item-on-list').innerHTML = html;
+        document.getElementById('use-item-on').open();
+        window.requestAnimationFrame(() => {
+          // Add listeners to list items
+          document.getElementById('use-item-on-list').querySelectorAll('img').forEach(element => {
+            element.onclick = () => {
+              document.getElementById('use-item-on-msg').innerText = 'Use on this Pokemon?'
+              document.getElementById('use-item-on-list').querySelectorAll('img').forEach(el => {
+                el.style.border = 'none'
+              });
+              element.style.border = 'solid 1px #333';
+              this.useItemOn = element.dataset['badge']
+            }
+          });
+        });
+      };
+    });
+
+    document.getElementById('use-item-on-button').onclick = () => {
+      if (!this.useItem || !this.useItemOn) return;
+      document.getElementById('use-item-on-msg').innerText = 'Using...'
+      fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/use_item', {
+        method: 'POST',
+        body: JSON.stringify({
+          item: this.useItem,
+          target: this.useItemOn,
+          userId: firebase.auth().currentUser.uid
+        })
+      }).then(res => res.json())
+      .then(res => {
+        document.getElementById('use-item-on-msg').innerHTML = res.html
+      }).catch(() => {
+        document.getElementById('use-item-on-msg').innerText = 'An error occurred'
+        console.error('Error using item')
+      })
+    };
   }
 
   getItemIcon(key) {
     const pathRef = this.storage.ref(`badges/potw-item-${key}.png`);
     return pathRef.getDownloadURL();
+  }
+
+  getPokemonIcon(key) {
+    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${key}.png?alt=media`
   }
 
   ready() {

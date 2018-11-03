@@ -167,6 +167,10 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
           height: 72px;
         }
       }
+
+      paper-dialog {
+        border-radius: 16px;
+      }
     </style>
   </head>
   <body>
@@ -186,6 +190,13 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       <h1 id="dex-title">Missingno</h1>
       <p id="dex-text">A strange creature that nobody has ever seen</p>
       <paper-button dialog-confirm>Okay</paper-button>
+    </paper-dialog>
+
+    <paper-dialog id="use-item-on" modal>
+      <div id='use-item-on-list'></div>
+      <div id='use-item-on-msg'>Use on which Pokemon?</div>
+      <paper-button dialog-dismiss>Nevermind</paper-button>
+      <paper-button id='use-item-on-button'>Use</paper-button>
     </paper-dialog>
 
     <noscript>
