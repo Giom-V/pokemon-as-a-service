@@ -16,7 +16,8 @@
     "sync": "node syncFirestoreSheets.js",
     "dispense": "node itemDispenser.js",
     "deploy": "polymer build && firebase deploy",
-    "dowsing": "node dowsingUsers.js"
+    "dowsing": "node dowsingUsers.js",
+    "stats": "node stats.js"
   },
   "dependencies": {
     "@polymer/app-layout": "^3.0.1",
