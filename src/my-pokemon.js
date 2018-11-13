@@ -158,8 +158,11 @@ class MyPokemon extends PolymerElement {
   pokedexInfo(badgeId) {
     document.getElementById('dex-dialog').open();
 
-    document.getElementById('dex-text').innerText = this.pokemon[badgeId].pokedex;
     document.getElementById('dex-title').innerText = this.pokemon[badgeId].species;
+    document.getElementById('dex-img').src = `https://firebasestorage.googleapis.com/v0/b/` +
+    `pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png` +
+    `?alt=media`;
+    document.getElementById('dex-text').innerText = this.pokemon[badgeId].pokedex;
   }
 
   ready() {
