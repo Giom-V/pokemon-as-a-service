@@ -664,6 +664,65 @@ exports.create_user = functions.https.onRequest((request, response) => {
   })
 });
 
+exports.settings = functions.https.onRequest((request, response) => {
+  middleware(response)
+  const {userId, union, pokeindex} = JSON.parse(request.body)
+
+  const usersRef = db.collection('users').doc(userId);
+  if (union !== undefined) {
+    usersRef.get().then(doc => {
+      const {currentBadges} = doc.data()
+      const mailingBadges = [
+        'potw-010',
+        'potw-011',
+        'potw-012',
+        'potw-013'
+      ]
+      if (union) {
+        mailingBadges.forEach(badge => {
+          currentBadges.push(badge)
+        })
+      } else {
+        mailingBadges.forEach(badge => {
+          currentBadges.splice(currentBadges.lastIndexOf(badge), 1)
+        })
+      }
+      usersRef.update({
+        'settings.union': union,
+        currentBadges
+      }).then(() => {
+        response.status(200).send({
+          html: 'ok'
+        })
+      })
+    })
+  }
+
+  if (pokeindex !== undefined) {
+    usersRef.update({
+      'settings.pokeindex': pokeindex
+    }).then(() => {
+      response.status(200).send({
+        html: 'ok'
+      })
+    })
+  }
+})
+
+exports.npc = functions.https.onRequest((request, response) => {
+  middleware(response)
+  const {userId} = JSON.parse(request.body)
+  db.collection('users').doc(userId).get().then(doc => {
+    db.collection('users').doc(`npc-${userId}`).set(doc.data()).then(() => {
+      db.collection('users').doc(userId).delete().then(() => {
+        response.status(200).send({
+          html: 'You have reset your account.'
+        })
+      })
+    })
+  });
+});
+
 const getPokemonDetails = (key) => {
   return new Promise((resolve, reject) => {
     db.collection('badges').doc(key).get().then(doc => {

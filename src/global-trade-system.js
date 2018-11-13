@@ -208,6 +208,10 @@ class GlobalTradeSystem extends PolymerElement {
   updatePokemon(data) {
     this.currentBadges = data.currentBadges;
 
+    if (data.settings && data.settings.pokeindex) {
+      this.currentBadges.sort()
+    }
+
     // my-pokemon.js
     let pokemonList = '';
     for (const badge of this.currentBadges) {

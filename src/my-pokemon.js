@@ -44,7 +44,12 @@ class MyPokemon extends PolymerElement {
   }
 
   updatePokemon(userData) {
-    const {currentBadges, eggs} = userData;
+    const {currentBadges, eggs, settings} = userData;
+
+    if (settings && settings.pokeindex) {
+      currentBadges.sort()
+    }
+
     let pokemonList = '';
     for (const badge of currentBadges) {
       pokemonList += `<div class="badge-${badge} badge"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/></div>`

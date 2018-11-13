@@ -22,6 +22,7 @@ import '@polymer/iron-pages/iron-pages.js';
 import '@polymer/iron-selector/iron-selector.js';
 import '@polymer/paper-button/paper-button.js';
 import '@polymer/paper-dialog/paper-dialog.js';
+import '@polymer/paper-toggle-button/paper-toggle-button.js';
 
 import './my-icons.js';
 // import { afterNextRender } from '@polymer/polymer/lib/utils/render-status';
@@ -97,6 +98,7 @@ class MyApp extends PolymerElement {
             <a name="mart" href="[[rootPath]]mart">Mart</a>
             <a name="encounters" href="[[rootPath]]encounters">Encounters</a>
             <a name="gts" href="[[rootPath]]gts">Global Trade System</a>
+            <a name="trainer" href="[[rootPath]]trainer">Trainer Card</a>
             <!-- <a name="admin" href="[[rootPath]]admin">Administration</a> -->
             <a name="about" href="[[rootPath]]about">About</a>
           </iron-selector>
@@ -119,6 +121,7 @@ class MyApp extends PolymerElement {
             <poke-mart id="page-mart" name="mart"></poke-mart>
             <poke-encounters id="page-encounters" name="encounters"></poke-encounters>
             <global-trade-system id="page-gts" name="gts"></global-trade-system>
+            <trainer-card id="page-trainer" name="trainer"></trainer-card>
             <about-app name="about"></about-app>
             <dowsing-machine name="dowsing"></dowsing-machine>
             <my-view404 name="view404"></my-view404>
@@ -153,7 +156,16 @@ class MyApp extends PolymerElement {
      // Show your 'box' in that case. And if the page doesn't exist, show 'view404'.
     if (!page) {
       this.page = 'box';
-    } else if (['box', 'bag', 'mart', 'encounters', 'gts', 'about', 'dowsing'].indexOf(page) !== -1) {
+    } else if ([
+        'box',
+        'bag',
+        'mart',
+        'encounters',
+        'gts',
+        'trainer',
+        'about',
+        'dowsing'
+      ].indexOf(page) !== -1) {
       this.page = page;
     } else if (!page.includes('__')) {
       console.warn(`Requested page '${page}' not found`);
@@ -186,6 +198,9 @@ class MyApp extends PolymerElement {
         break;
       case 'gts':
         import('./global-trade-system.js');
+        break;
+      case 'trainer':
+        import('./trainer-card.js');
         break;
       case 'about':
         import('./about-app.js');
@@ -255,6 +270,9 @@ class MyApp extends PolymerElement {
     }
     if (this.$['page-gts'].updatePokemon) {
       this.$['page-gts'].updatePokemon(data);
+    }
+    if (this.$['page-trainer'].updateSettings) {
+      this.$['page-trainer'].updateSettings(data)
     }
   }
 
