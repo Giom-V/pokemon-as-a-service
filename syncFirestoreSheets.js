@@ -156,6 +156,12 @@ function listMajors(auth) {
     'potw-125',
     'potw-129',
     'potw-137',
+    'potw-138',
+    'potw-139',
+    'potw-140',
+    'potw-141',
+    'potw-142',
+    'potw-143',
     'potw-144',
     'potw-145',
     'potw-146',
@@ -194,7 +200,7 @@ function listMajors(auth) {
 
     // Also read in a current list of members to populate the spreadsheet
     // Right now this can be done from a local CSV file
-    const defaultBadges = 'potw-001;;potw-002;;potw-003;;potw-004;;potw-005;;potw-006;;potw-007;;potw-008;;potw-009;;potw-010;;potw-011';
+    const defaultBadges = 'potw-001;;potw-002;;potw-003;;potw-004;;potw-005;;potw-006;;potw-007;;potw-008;;potw-009;;potw-010;;potw-011;;potw-012;;potw-013';
     const fileName = '/usr/local/google/home/fleker/Downloads/pokemon-of-the-week (5).csv';
     const groupCsv = fs.readFileSync(fileName, 'utf-8');
     const groupRow = groupCsv.split('\n');
