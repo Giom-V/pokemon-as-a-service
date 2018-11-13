@@ -383,9 +383,9 @@ exports.dowse = functions.https.onRequest((request, response) => {
       if (item) {
         foundItem(userId, item, hiddenItem, response);
       } else if (egg) {
-        foundEgg(userId, egg, response);
+        foundEgg(userId, egg, hiddenItem, response);
       } else if (encounter) {
-        foundPokemon(userId, encounter, response);
+        foundPokemon(userId, encounter, hiddenItem, response);
       } else {
         response.status(200).send({
           html: `Nothing was found nearby.`
@@ -426,18 +426,20 @@ const foundItem = (userId, item, hiddenItem, response) => {
   });
 }
 
-const foundEgg = (userId, egg, response) => {
+const foundEgg = (userId, egg, hiddenItem, response) => {
   // Check if the user has already gotten this Pokemon
   db.collection('users').doc(userId).get().then(doc => {
-    const {currentBadges, eggs} = doc.data();
+    const {currentBadges, eggs, hiddenItemsFound} = doc.data();
     if (currentBadges.includes(egg) || eggs[egg]) {
       response.status(200).send({
         html: `There was Pokemon nest here, but it is empty now.`
       })
     } else {
       eggs[egg] = {laid: FieldValue.serverTimestamp()};
+      hiddenItemsFound.push(hiddenItem);
       db.collection('users').doc(userId).update({
-        eggs
+        eggs,
+        hiddenItemsFound
       })
       console.log(egg);
       response.status(200).send({
@@ -450,18 +452,20 @@ const foundEgg = (userId, egg, response) => {
   });
 }
 
-const foundPokemon = (userId, pokemon, response) => {
+const foundPokemon = (userId, pokemon, hiddenItem, response) => {
   // Check if the user has already gotten this Pokemon
   db.collection('users').doc(userId).get().then(doc => {
-    const {currentBadges} = doc.data();
+    const {currentBadges, hiddenItemsFound} = doc.data();
     if (currentBadges.includes(pokemon)) {
       response.status(200).send({
         html: `You spotted some footprints, but the owner appears to be long gone.`
       })
     } else {
       currentBadges.push(pokemon);
+      hiddenItemsFound.push(hiddenItem);
       db.collection('users').doc(userId).update({
-        currentBadges
+        currentBadges,
+        hiddenItemsFound
       })
       db.collection('badges').doc(pokemon).get().then(doc => {
         const {species} = doc.data();
