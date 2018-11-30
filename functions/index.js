@@ -680,7 +680,9 @@ exports.settings = functions.https.onRequest((request, response) => {
         'potw-010',
         'potw-011',
         'potw-012',
-        'potw-013'
+        'potw-013',
+        'potw-014',
+        'potw-015',
       ]
       if (union) {
         mailingBadges.forEach(badge => {
