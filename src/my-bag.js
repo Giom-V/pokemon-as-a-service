@@ -28,6 +28,10 @@ class MyBag extends PolymerElement {
         .item-icon {
           padding-right: 8px;
         }
+
+        #items-items .item-icon {
+          cursor: pointer;
+        }
       </style>
 
       <div class="card">
