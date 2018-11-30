@@ -584,7 +584,49 @@ const itemTransformationMap = {
       name1: 'Eevee',
       name2: 'Vaporeon',
     },
-  }
+  },
+  moonstone: {
+    usable: (badge) => {
+      return [
+        'potw-030',
+        'potw-033',
+        'potw-035',
+        'potw-039',
+        'potw-300',
+        'potw-517',
+      ].indexOf(badge) > -1
+    },
+    'potw-030': {
+      badge: 'potw-031',
+      name1: 'Nidorina',
+      name2: 'Nidoqueen',
+    },
+    'potw-033': {
+      badge: 'potw-034',
+      name1: 'Nidorino',
+      name2: 'Nidoking',
+    },
+    'potw-035': {
+      badge: 'potw-036',
+      name1: 'Clefairy',
+      name2: 'Clefable',
+    },
+    'potw-039': {
+      badge: 'potw-040',
+      name1: 'Jigglypuff',
+      name2: 'Wigglytuff',
+    },
+    'potw-300': {
+      badge: 'potw-301',
+      name1: 'Skitty',
+      name2: 'Delcatty',
+    },
+    'potw-517': {
+      badge: 'potw-517',
+      name1: 'Munna',
+      name2: 'Musharna',
+    },
+  },
 }
 
 exports.use_item = functions.https.onRequest((request, response) => {

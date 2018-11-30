@@ -64,6 +64,7 @@ class MyBag extends PolymerElement {
           leafstone: 'items',
           thunderstone: 'items',
           waterstone: 'items',
+          moonstone: 'items',
         }
       }
     }
@@ -148,7 +149,19 @@ class MyBag extends PolymerElement {
               'potw-515',
             ].indexOf(badge) > -1
           }
-        }
+        },
+        moonstone: {
+          usable: (badge) => {
+            return [
+              'potw-030',
+              'potw-033',
+              'potw-035',
+              'potw-039',
+              'potw-300',
+              'potw-517',
+            ].indexOf(badge) > -1
+          }
+        },
       }
 
       const buildHtml = (item) => {
