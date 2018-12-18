@@ -192,6 +192,23 @@ exports.throw = functions.https.onRequest((request, response) => {
   })
 })
 
+exports.gts_query = functions.https.onRequest((request, response) => {
+  middleware(response)
+  const entries = []
+  db.collection('gts').where('completed', '==', false).get().then(querySnapshot => {
+    querySnapshot.forEach(doc => {
+      entries.push({
+        id: doc.id,
+        data: {
+          species: doc.data().species,
+          lookingFor: doc.data().lookingFor
+        }
+      })
+    })
+    response.status(200).send(entries)
+  })
+})
+
 exports.gts_upload = functions.https.onRequest((request, response) => {
   middleware(response)
   const {species, lookingFor, user} = JSON.parse(request.body)
@@ -219,7 +236,9 @@ exports.gts_upload = functions.https.onRequest((request, response) => {
             db.collection('gts').add({
               user,
               species,
-              lookingFor
+              lookingFor,
+              completed: false,
+              timestampInitiated: FieldValue.serverTimestamp(),
             }).then(() => {
               response.status(200).send({
                 html: 'OK'
@@ -254,8 +273,18 @@ const tradeEvolutionsMap = {
   'potw-067': {
     badge: 'potw-068',
     name1: 'Machoke',
-    name2: 'Machamp'
-  }
+    name2: 'Machamp',
+  },
+  'potw-064': {
+    badge: 'potw-065',
+    name1: 'Kadabra',
+    name2: 'Alakazam',
+  },
+  'potw-075': {
+    badge: 'potw-076',
+    name1: 'Graveler',
+    name2: 'Golem',
+  },
 }
 
 exports.gts_trade = functions.https.onRequest((request, response) => {
@@ -725,6 +754,7 @@ exports.settings = functions.https.onRequest((request, response) => {
         'potw-013',
         'potw-014',
         'potw-015',
+        'potw-016',
       ]
       if (union) {
         mailingBadges.forEach(badge => {

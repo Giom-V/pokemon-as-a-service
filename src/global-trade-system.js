@@ -35,6 +35,11 @@ class GlobalTradeSystem extends PolymerElement {
           background-color: #999;
         }
 
+        .newPkmn {
+          background-color: orange;
+          font-weight: bold;
+        }
+
         .error {
           color: red;
           font-size: 10pt;
@@ -89,75 +94,83 @@ class GlobalTradeSystem extends PolymerElement {
     let html = '';
     const userId = firebase.auth().currentUser.uid;
 
-    this.db.collection('gts').get().then(querySnapshot => {
-      querySnapshot.forEach(doc => {
-        const data = doc.data();
-        data.id = doc.id;
+    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_query', {
+        method: 'POST',
+        body: JSON.stringify({})
+      }).then(res => res.json())
+      .then(querySnapshot => {
+        console.log(querySnapshot);
+        querySnapshot.forEach(doc => {
+          const data = doc.data;
+          data.id = doc.id;
 
-        if (data.user === userId) {
-          // Add user details
-          this.$['my-listing'].innerHTML = `<p>You have a Pokemon in the GTS</p>
-            <img title="${data.species}" id="img-u-${data.id}" />
+          if (data.user === userId) {
+            // Add user details
+            this.$['my-listing'].innerHTML = `<p>You have a Pokemon in the GTS</p>
+              <img title="${data.species}" id="img-u-${data.id}" />
+              <br>
+              Looking for a <b>${data.lookingFor}</b><br><br>
+              <paper-button id="btn-u-${data.id}" raised>Cancel</paper-button>
+              `
+
+            this.getPokemonId(data.species)
+              .then(badgeId => {
+                return this.getPokemonBadge(badgeId);
+              })
+              .then(downloadUrl => {
+                const image = this.$['my-listing'].querySelector(`#img-u-${data.id}`);
+                if (image) {
+                  image.src = downloadUrl
+                }
+              })
+
+            window.requestAnimationFrame(() => {
+              const button = this.$['my-listing'].querySelector(`#btn-u-${data.id}`);
+              if (button) {
+                button.onclick = () => {
+                  this.cancelListing(data.id);
+                }
+              }
+            })
+          }
+
+          this.gtsEntries[data.id] = data;
+          html += `<div class="card">
+            <img id="img-${data.id}" alt="${data.species}" title="${data.species}" />
             <br>
             Looking for a <b>${data.lookingFor}</b><br><br>
-            <paper-button id="btn-u-${data.id}" raised>Cancel</paper-button>
-            `
-
+            <paper-button id="btn-${data.id}" disabled raised>Trade</paper-button>
+            </div>`;
           this.getPokemonId(data.species)
             .then(badgeId => {
+              if (!this.currentBadges.includes(badgeId)) {
+                // Highlight this trade
+                this.$.listings.querySelector(`#btn-${data.id}`).classList.add('newPkmn')
+              }
               return this.getPokemonBadge(badgeId);
             })
             .then(downloadUrl => {
-              const image = this.$['my-listing'].querySelector(`#img-u-${data.id}`);
-              if (image) {
-                image.src = downloadUrl
-              }
+              this.$.listings.querySelector(`#img-${data.id}`).src = downloadUrl;
             })
+            this.getPokemonId(data.lookingFor)
+              .then(badgeId => {
+                if (this.currentBadges.includes(badgeId) && data.user != userId) {
+                  this.$.listings.querySelector(`#btn-${data.id}`).disabled = false;
+                }
+              })
+        });
 
-          window.requestAnimationFrame(() => {
-            const button = this.$['my-listing'].querySelector(`#btn-u-${data.id}`);
-            if (button) {
-              button.onclick = () => {
-                this.cancelListing(data.id);
-              }
-            }
-          })
-        }
+        this.$.listings.innerHTML = html;
 
-        this.gtsEntries[data.id] = data;
-        html += `<div class="card">
-          <img id="img-${data.id}" alt="${data.species}" title="${data.species}" />
-          <br>
-          Looking for a <b>${data.lookingFor}</b><br><br>
-          <paper-button id="btn-${data.id}" disabled raised>Trade</paper-button>
-          </div>`;
-        this.getPokemonId(data.species)
-          .then(badgeId => {
-            return this.getPokemonBadge(badgeId);
-          })
-          .then(downloadUrl => {
-            this.$.listings.querySelector(`#img-${data.id}`).src = downloadUrl;
-          })
-          this.getPokemonId(data.lookingFor)
-            .then(badgeId => {
-              if (this.currentBadges.includes(badgeId) && data.user != userId) {
-                this.$.listings.querySelector(`#btn-${data.id}`).disabled = false;
-              }
-            })
-
-      });
-
-      this.$.listings.innerHTML = html;
-
-      // Add a button listener
-      window.requestAnimationFrame(() => {
-        for (const id of Object.keys(this.gtsEntries)) {
-          this.$.listings.querySelector(`#btn-${id}`).onclick = () => {
-            this.makeTransaction(id);
-          };
-        }
-      });
-    });
+        // Add a button listener
+        window.requestAnimationFrame(() => {
+          for (const id of Object.keys(this.gtsEntries)) {
+            this.$.listings.querySelector(`#btn-${id}`).onclick = () => {
+              this.makeTransaction(id);
+            };
+          }
+        });
+      })
   }
 
   makeTransaction(tradeId) {
