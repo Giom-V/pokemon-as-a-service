@@ -96,7 +96,9 @@ class GlobalTradeSystem extends PolymerElement {
 
     fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_query', {
         method: 'POST',
-        body: JSON.stringify({})
+        body: JSON.stringify({
+          userId
+        })
       }).then(res => res.json())
       .then(querySnapshot => {
         console.log(querySnapshot);
@@ -128,6 +130,7 @@ class GlobalTradeSystem extends PolymerElement {
               const button = this.$['my-listing'].querySelector(`#btn-u-${data.id}`);
               if (button) {
                 button.onclick = () => {
+                  button.disabled = true;
                   this.cancelListing(data.id);
                 }
               }
@@ -138,7 +141,7 @@ class GlobalTradeSystem extends PolymerElement {
           html += `<div class="card">
             <img id="img-${data.id}" alt="${data.species}" title="${data.species}" />
             <br>
-            Looking for a <b>${data.lookingFor}</b><br><br>
+            Looking for <b>${data.lookingFor}</b><br><br>
             <paper-button id="btn-${data.id}" disabled raised>Trade</paper-button>
             </div>`;
           this.getPokemonId(data.species)
@@ -166,6 +169,7 @@ class GlobalTradeSystem extends PolymerElement {
         window.requestAnimationFrame(() => {
           for (const id of Object.keys(this.gtsEntries)) {
             this.$.listings.querySelector(`#btn-${id}`).onclick = () => {
+              this.$.listings.querySelector(`#btn-${id}`).disabled = true;
               this.makeTransaction(id);
             };
           }
@@ -315,6 +319,7 @@ class GlobalTradeSystem extends PolymerElement {
     }
 
     this.$['btn-push'].onclick = () => {
+      this.$['btn-push'].disabled = true;
       console.log('to trade', this.species);
       const pkmn = this.$['pokemon-looking-for'].value;
       console.log('looking for', pkmn);

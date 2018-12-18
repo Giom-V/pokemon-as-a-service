@@ -194,6 +194,7 @@ exports.throw = functions.https.onRequest((request, response) => {
 
 exports.gts_query = functions.https.onRequest((request, response) => {
   middleware(response)
+  const {userId} = JSON.parse(request.body)
   const entries = []
   db.collection('gts').where('completed', '==', false).get().then(querySnapshot => {
     querySnapshot.forEach(doc => {
@@ -201,12 +202,49 @@ exports.gts_query = functions.https.onRequest((request, response) => {
         id: doc.id,
         data: {
           species: doc.data().species,
-          lookingFor: doc.data().lookingFor
+          lookingFor: doc.data().lookingFor,
+          user: userId == doc.data().user ? userId : undefined
         }
       })
     })
     response.status(200).send(entries)
   })
+})
+
+exports.gts_history = functions.https.onRequest((request, response) => {
+  middleware(response)
+  const {userId} = JSON.parse(request.body)
+  const entriesCreated = []
+  const entriesCompleted = []
+  db.collection('gts')
+    .where('user', '==', userId)
+    .where('completed', '==', true)
+    .get()
+    .then(querySnapshot => {
+      querySnapshot.forEach(doc => {
+        entriesCreated.push({
+          species: doc.data().species,
+          lookingFor: doc.data().lookingFor,
+        })
+      })
+
+      // Now do it for the set of users
+      return db.collection('gts')
+        .where('user2', '==', userId)
+        .where('completed', '==', true)
+        .get()
+    }).then(querySnapshot => {
+      querySnapshot.forEach(doc => {
+        entriesCompleted.push({
+          species: doc.data().species,
+          lookingFor: doc.data().lookingFor,
+        })
+      })
+      response.status(200).send({
+        entriesCreated,
+        entriesCompleted
+      })
+    })
 })
 
 exports.gts_upload = functions.https.onRequest((request, response) => {
@@ -239,9 +277,9 @@ exports.gts_upload = functions.https.onRequest((request, response) => {
               lookingFor,
               completed: false,
               timestampInitiated: FieldValue.serverTimestamp(),
-            }).then(() => {
+            }).then(docRef => {
               response.status(200).send({
-                html: 'OK'
+                html: `OK ${docRef.id}`
               })
               return;
             }).catch((e) => {
@@ -284,6 +322,11 @@ const tradeEvolutionsMap = {
     badge: 'potw-076',
     name1: 'Graveler',
     name2: 'Golem',
+  },
+  'potw-093': {
+    badge: 'potw-094',
+    name1: 'Haunter',
+    name2: 'Gengar',
   },
 }
 
@@ -356,15 +399,15 @@ exports.gts_trade = functions.https.onRequest((request, response) => {
             })
           })
         }).then(() => {
-          // Delete the GTS entry
-          db.collection('gts').doc(tradeId).delete().then(() => {
+          // Update the GTS entry to remove it from active listings
+          db.collection('gts').doc(tradeId).update({
             // Log this trade for posterity
-            db.collection('gts-log').doc(tradeId).set({
-              date: FieldValue.serverTimestamp()
-            }).then(() => {
-              response.status(200).send({
-                html: 'Trade completed'
-              })
+            timestampCompleted: FieldValue.serverTimestamp(),
+            completed: true,
+            user2: userId,
+          }).then(() => {
+            response.status(200).send({
+              html: 'Trade completed'
             })
           })
         })

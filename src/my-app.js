@@ -98,6 +98,7 @@ class MyApp extends PolymerElement {
             <a name="mart" href="[[rootPath]]mart">Mart</a>
             <a name="encounters" href="[[rootPath]]encounters">Encounters</a>
             <a name="gts" href="[[rootPath]]gts">Global Trade System</a>
+            <a name="gts-history" href="[[rootPath]]gts-history">&emsp;My past trades</a>
             <a name="trainer" href="[[rootPath]]trainer">Trainer Card</a>
             <!-- <a name="admin" href="[[rootPath]]admin">Administration</a> -->
             <a name="about" href="[[rootPath]]about">About</a>
@@ -121,6 +122,7 @@ class MyApp extends PolymerElement {
             <poke-mart id="page-mart" name="mart"></poke-mart>
             <poke-encounters id="page-encounters" name="encounters"></poke-encounters>
             <global-trade-system id="page-gts" name="gts"></global-trade-system>
+            <global-trade-system-history id="page-gts-history" name="gts-history"></global-trade-system-history>
             <trainer-card id="page-trainer" name="trainer"></trainer-card>
             <about-app name="about"></about-app>
             <dowsing-machine name="dowsing"></dowsing-machine>
@@ -162,6 +164,7 @@ class MyApp extends PolymerElement {
         'mart',
         'encounters',
         'gts',
+        'gts-history',
         'trainer',
         'about',
         'dowsing'
@@ -198,6 +201,9 @@ class MyApp extends PolymerElement {
         break;
       case 'gts':
         import('./global-trade-system.js');
+        break;
+      case 'gts-history':
+        import('./global-trade-system-history.js');
         break;
       case 'trainer':
         import('./trainer-card.js');
