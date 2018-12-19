@@ -41,6 +41,14 @@ db.collection('users').get().then(querySnapshot => {
     console.log()
 
     db.collection('gts-log').get().then(querySnapshot => {
+      console.log(`${querySnapshot.docs.length} legacy trades made`)
+    })
+
+    db.collection('gts').where('completed', '==', true).get().then(querySnapshot => {
       console.log(`${querySnapshot.docs.length} trades made`)
+    })
+
+    db.collection('items-history').get().then(querySnapshot => {
+      console.log(`${querySnapshot.docs.length} items used`)
     })
 })
