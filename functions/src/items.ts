@@ -1,5 +1,6 @@
-const functions = require('firebase-functions')
-const admin = require('firebase-admin');
+import * as functions from 'firebase-functions'
+import * as admin from 'firebase-admin'
+
 const FieldValue = admin.firestore.FieldValue;
 const Utils = require('./utils')
 
@@ -149,53 +150,55 @@ const itemTransformationMap = {
   },
 }
 
-exports.use_item = functions.https.onRequest((request, response) => {
+exports.use_item = functions.https.onRequest(async(request, response) => {
   Utils.middleware(response)
   const {userId, item, target} = JSON.parse(request.body)
 
   if (itemTransformationMap[item] && itemTransformationMap[item].usable(target)) {
-    db.collection('users').doc(userId).get().then(doc => {
-      if (!doc.exists) {
-        response.status(404);
-        return;
-      }
-      const {items, currentBadges} = doc.data()
-      if (!items[item] || items[item] <= 0) {
-        console.error(item, 'is not available for this user')
-        response.status(401).send({
-          html: 'Item cannot be found'
-        })
-        return;
-      }
-      items[item]-- // Remove item from your bag
+    const doc = await db.collection('users').doc(userId).get()
+    if (!doc.exists) {
+      response.status(404);
+      return;
+    }
 
-      if (!currentBadges.includes(target)) {
-        console.error('User does not have', target)
-        response.status(401).send({
-          html: 'Pokemon cannot be found'
-        })
-        return;
-      }
-      const index = currentBadges.indexOf(target)
-      const transform = itemTransformationMap[item][target]
-      currentBadges[index] = transform.badge
-      db.collection('users').doc(userId).update({
-        items,
-        currentBadges
-      }).then(() => {
-        db.collection('items-history').add({
-          item,
-          userId,
-          target,
-          timestamp: FieldValue.serverTimestamp(),
-        })
-      }).then(() => {
-        response.status(200).send({
-          html: `Congratulations! Your ${transform.name1} has evolved into ${transform.name2}!` +
-            `<br><img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${transform.badge}.png?alt=media" />`
-        })
+    const {items, currentBadges} = doc.data()
+    if (!items[item] || items[item] <= 0) {
+      console.error(item, 'is not available for this user')
+      response.status(401).send({
+        html: 'Item cannot be found'
       })
-    });
+      return;
+    }
+    items[item]-- // Remove item from your bag
+
+    if (!currentBadges.includes(target)) {
+      console.error('User does not have', target)
+      response.status(401).send({
+        html: 'Pokemon cannot be found'
+      })
+      return;
+    }
+
+    const index = currentBadges.indexOf(target)
+    const transform = itemTransformationMap[item][target]
+    currentBadges[index] = transform.badge
+
+    await db.collection('users').doc(userId).update({
+      items,
+      currentBadges
+    })
+
+    await db.collection('items-history').add({
+      item,
+      userId,
+      target,
+      timestamp: FieldValue.serverTimestamp(),
+    })
+
+    response.status(200).send({
+      html: `Congratulations! Your ${transform.name1} has evolved into ${transform.name2}!` +
+        `<br><img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${transform.badge}.png?alt=media" />`
+    })
   } else {
     response.status(401).send({
       html: 'There\'s a time and place for everything, but not now.'

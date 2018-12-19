@@ -14,7 +14,7 @@
     "typescript": "^3.2.2"
   },
   "scripts": {
-    "build": "./node_modules/.bin/tsc && cp src/*.js lib/",
+    "build": "./node_modules/.bin/tsc",
     "deploy": "yarn build && firebase deploy --only functions"
   }
 }
