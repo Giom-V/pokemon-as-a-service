@@ -178,6 +178,13 @@ class MyBag extends PolymerElement {
       const handleDialog = (html) => {
         document.getElementById('use-item-on-list').innerHTML = html;
         document.getElementById('use-item-on').open();
+
+        document.getElementById('use-item-on-msg').innerText = 'Select a Pokemon'
+        document.getElementById('use-item-on-list').display = 'block'
+        document.getElementById('use-item-on-cancel').style.display = 'block'
+        document.getElementById('use-item-on-button').style.display = 'block'
+        document.getElementById('use-item-on-cool-beans').style.display = 'none'
+
         window.requestAnimationFrame(() => {
           // Add listeners to list items
           document.getElementById('use-item-on-list').querySelectorAll('img').forEach(element => {
@@ -194,13 +201,41 @@ class MyBag extends PolymerElement {
       }
 
       // Add item listeners
-      this.$['items-items'].querySelector('#item-icon-thunderstone').onclick = () => {
-        handleDialog(buildHtml('thunderstone'))
-      };
+      try {
+        this.$['items-items'].querySelector('#item-icon-thunderstone').onclick = () => {
+          handleDialog(buildHtml('thunderstone'))
+        };
+      } catch (e) {}
+
+      try {
+        this.$['items-items'].querySelector('#item-icon-firestone').onclick = () => {
+          handleDialog(buildHtml('firestone'))
+        };
+      } catch (e) {}
+
+      try {
+        this.$['items-items'].querySelector('#item-icon-waterstone').onclick = () => {
+          handleDialog(buildHtml('waterstone'))
+        };
+      } catch (e) {}
+
+      try {
+        this.$['items-items'].querySelector('#item-icon-leafstone').onclick = () => {
+          handleDialog(buildHtml('leafstone'))
+        };
+      } catch (e) {}
+
+      try {
+        this.$['items-items'].querySelector('#item-icon-moonstone').onclick = () => {
+          handleDialog(buildHtml('moonstone'))
+        };
+      } catch (e) {}
     });
 
     document.getElementById('use-item-on-button').onclick = () => {
       if (!this.useItem || !this.useItemOn) return;
+
+      document.getElementById('use-item-on-button').style.display = 'none'
       document.getElementById('use-item-on-msg').innerText = 'Using...'
       fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/use_item', {
         method: 'POST',
@@ -211,6 +246,10 @@ class MyBag extends PolymerElement {
         })
       }).then(res => res.json())
       .then(res => {
+        document.getElementById('use-item-on-list').style.display = 'none'
+        document.getElementById('use-item-on-cancel').style.display = 'none'
+        document.getElementById('use-item-on-button').style.display = 'none'
+        document.getElementById('use-item-on-cool-beans').style.display = 'block'
         document.getElementById('use-item-on-msg').innerHTML = res.html
       }).catch(() => {
         document.getElementById('use-item-on-msg').innerText = 'An error occurred'
