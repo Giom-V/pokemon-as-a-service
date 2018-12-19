@@ -186,6 +186,10 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         border-radius: 16px;
       }
 
+      paper-dialog#use-item-on {
+        padding-bottom: 24px;
+      }
+
       #use-item-on-list > div > img {
         cursor: pointer;
       }
@@ -216,9 +220,10 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
 
     <paper-dialog id="use-item-on" modal>
       <div id='use-item-on-list'></div>
-      <div id='use-item-on-msg'>Use on which Pokemon?</div>
-      <paper-button dialog-dismiss>Nevermind</paper-button>
+      <div id='use-item-on-msg'>Select a Pokemon</div>
+      <paper-button dialog-dismiss id='use-item-on-cancel'>Nevermind</paper-button>
       <paper-button id='use-item-on-button'>Use</paper-button>
+      <paper-button dialog-dismiss id='use-item-on-cool-beans' style='display:none'>Cool Beans</paper-button>
     </paper-dialog>
 
     <noscript>
