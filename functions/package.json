@@ -1,8 +1,9 @@
 {
   "name": "pokemon-of-the-week",
   "description": "API",
+  "main": "lib/index.js",
   "engines": {
-    "node": "6"
+    "node": "8"
   },
   "dependencies": {
     "firebase-admin": "^6.0.0",
@@ -10,7 +11,10 @@
   },
   "private": true,
   "devDependencies": {
-    "eslint": "^4.19.1",
-    "eslint-config-google": "^0.9.1"
+    "typescript": "^3.2.2"
+  },
+  "scripts": {
+    "build": "./node_modules/.bin/tsc && cp src/*.js lib/",
+    "deploy": "yarn build && firebase deploy --only functions"
   }
 }

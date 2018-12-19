@@ -5,3 +5,5 @@ token.json
 service-key.json
 functions/node_modules/
 firebase-debug.log
+functions/lib
+package-lock.json
