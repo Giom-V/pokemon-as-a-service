@@ -17,7 +17,8 @@
     "dispense": "node itemDispenser.js",
     "deploy": "polymer build && firebase deploy",
     "dowsing": "node dowsingUsers.js",
-    "stats": "node stats.js"
+    "stats": "node stats.js",
+    "mystery": "node mysteryGift.js"
   },
   "dependencies": {
     "@polymer/app-layout": "^3.0.1",

@@ -144,9 +144,33 @@ function listMajors(auth) {
     'potw-058',
     'potw-059',
     'potw-060',
+    'potw-061',
+    'potw-062',
+    'potw-063',
+    'potw-064',
+    'potw-065',
+    'potw-066',
+    'potw-067',
+    'potw-068',
+    'potw-069',
+    'potw-070',
+    'potw-071',
+    'potw-072',
+    'potw-073',
+    'potw-074',
+    'potw-075',
+    'potw-076',
+    'potw-077',
+    'potw-078',
     'potw-079',
+    'potw-080',
     'potw-081',
+    'potw-082',
+    'potw-083',
     'potw-084',
+    'potw-085',
+    'potw-086',
+    'potw-087',
     'potw-092',
     'potw-105',
     'potw-113',
@@ -200,8 +224,8 @@ function listMajors(auth) {
 
     // Also read in a current list of members to populate the spreadsheet
     // Right now this can be done from a local CSV file
-    const defaultBadges = 'potw-001;;potw-002;;potw-003;;potw-004;;potw-005;;potw-006;;potw-007;;potw-008;;potw-009;;potw-010;;potw-011;;potw-012;;potw-013;;potw-014;;potw-015';
-    const fileName = '/usr/local/google/home/fleker/Downloads/pokemon-of-the-week (7).csv';
+    const defaultBadges = 'potw-001;;potw-002;;potw-003;;potw-004;;potw-005;;potw-006;;potw-007;;potw-008;;potw-009;;potw-010;;potw-011;;potw-012;;potw-013;;potw-014;;potw-015;;potw-016;;potw-017';
+    const fileName = '/usr/local/google/home/fleker/Downloads/pokemon-of-the-week (9).csv';
     const groupCsv = fs.readFileSync(fileName, 'utf-8');
     const groupRow = groupCsv.split('\n');
     for (const row of groupRow) {
