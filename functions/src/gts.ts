@@ -1,6 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 
+const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
 const Utils = require('./utils')
 
@@ -164,11 +165,24 @@ exports.gts_trade = functions.https.onRequest(async (request, response) => {
   console.log(species, lookingFor, user)
 
   const speciesSearch = await db.collection('badges').where('species', '==', species).get()
+  if (!speciesSearch || speciesSearch.empty) {
+    response.status(404).send({
+        html: 'Trade species does not exist'
+    });
+    return;
+  }
+
   const lookingForSearch = await db.collection('badges').where('species', '==', lookingFor).get()
+  if (!lookingForSearch || lookingForSearch.empty) {
+    response.status(404).send({
+      html: 'Looking for species does not exist'
+    });
+    return;
+  }
 
   // Grant you a badge, remove the previous one
-  const currentUserPkmn = lookingForSearch.docs[0].id;
-  const otherUserPkmn = speciesSearch[0].docs[0].id
+  const currentUserPkmn = lookingForSearch.docs[0].id
+  const otherUserPkmn = speciesSearch.docs[0].id
   console.log(currentUserPkmn, otherUserPkmn)
 
   if (!userBadges.includes(currentUserPkmn)) {
