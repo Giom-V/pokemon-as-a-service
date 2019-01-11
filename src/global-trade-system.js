@@ -64,6 +64,10 @@ class GlobalTradeSystem extends PolymerElement {
           // border: none;
           // border-bottom: solid 1px blue;
         }
+
+        input#filter-seeking, input#filter-offering {
+          margin-left: 44px;
+        }
       </style>
 
       <div class="card">
@@ -82,6 +86,9 @@ class GlobalTradeSystem extends PolymerElement {
         <span id="pokemon-listing"></span><br>
         <paper-button raised id="btn-push">Create listing</paper-button>
       </div>
+
+      <input id="filter-offering" placeholder="Trades offering..." />
+      <input id="filter-seeking" placeholder="Trades seeking..." />
 
       <div id="listings">Loading data from server...</div>
 
@@ -139,14 +146,14 @@ class GlobalTradeSystem extends PolymerElement {
 
           this.gtsEntries[data.id] = data;
           html += `<div class="card">
-            <img id="img-${data.id}" alt="${data.species}" title="${data.species}" />
-            <br>
-            Looking for <b>${data.lookingFor}</b><br><br>
+            <img id="img-${data.id}" alt="${data.species}" title="${data.species}" /><br>
+            Offering <b>${data.species}</b><br>
+            Seeking <b>${data.lookingFor}</b><br><br>
             <paper-button id="btn-${data.id}" disabled raised>Trade</paper-button>
             </div>`;
           this.getPokemonId(data.species)
             .then(badgeId => {
-              if (!this.currentBadges.includes(badgeId)) {
+              if (this.currentBadges && !this.currentBadges.includes(badgeId)) {
                 // Highlight this trade
                 this.$.listings.querySelector(`#btn-${data.id}`).classList.add('newPkmn')
               }
@@ -335,6 +342,30 @@ class GlobalTradeSystem extends PolymerElement {
       .then(res => {
         console.log(res)
         this.loadGts();
+      })
+    }
+
+    this.$['filter-offering'].oninput = () => {
+      const filter = this.$['filter-offering'].value.toLowerCase()
+      // Perform filter
+      this.$.listings.querySelectorAll('.card').forEach(card => {
+        if (card.innerText.toLowerCase().includes(`offering ${filter}`)) {
+          card.style.display = 'inline-block'
+        } else {
+          card.style.display = 'none'
+        }
+      })
+    }
+
+    this.$['filter-seeking'].oninput = () => {
+      const filter = this.$['filter-seeking'].value.toLowerCase()
+      // Perform filter
+      this.$.listings.querySelectorAll('.card').forEach(card => {
+        if (card.innerText.toLowerCase().includes(`seeking ${filter}`)) {
+          card.style.display = 'inline-block'
+        } else {
+          card.style.display = 'none'
+        }
       })
     }
   }
