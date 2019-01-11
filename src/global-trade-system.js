@@ -87,8 +87,8 @@ class GlobalTradeSystem extends PolymerElement {
         <paper-button raised id="btn-push">Create listing</paper-button>
       </div>
 
-      <input id="filter-offering" placeholder="Trades offering..." />
-      <input id="filter-seeking" placeholder="Trades seeking..." />
+      <input id="filter-offering" placeholder="Trades offering..." type="search" />
+      <input id="filter-seeking" placeholder="Trades seeking..." type="search" />
 
       <div id="listings">Loading data from server...</div>
 
@@ -282,6 +282,20 @@ class GlobalTradeSystem extends PolymerElement {
     this.updateListing();
   }
 
+  performFilter() {
+    const offerFilter = this.$['filter-offering'].value.toLowerCase()
+    const seekFilter = this.$['filter-seeking'].value.toLowerCase()
+    // Perform filter
+    this.$.listings.querySelectorAll('.card').forEach(card => {
+      if (card.innerText.toLowerCase().includes(`offering ${offerFilter}`) &&
+          card.innerText.toLowerCase().includes(`seeking ${seekFilter}`)) {
+        card.style.display = 'inline-block'
+      } else {
+        card.style.display = 'none'
+      }
+    })
+  }
+
   ready() {
     super.ready();
     this.db = firebase.firestore();
@@ -346,27 +360,11 @@ class GlobalTradeSystem extends PolymerElement {
     }
 
     this.$['filter-offering'].oninput = () => {
-      const filter = this.$['filter-offering'].value.toLowerCase()
-      // Perform filter
-      this.$.listings.querySelectorAll('.card').forEach(card => {
-        if (card.innerText.toLowerCase().includes(`offering ${filter}`)) {
-          card.style.display = 'inline-block'
-        } else {
-          card.style.display = 'none'
-        }
-      })
+      this.performFilter()
     }
 
     this.$['filter-seeking'].oninput = () => {
-      const filter = this.$['filter-seeking'].value.toLowerCase()
-      // Perform filter
-      this.$.listings.querySelectorAll('.card').forEach(card => {
-        if (card.innerText.toLowerCase().includes(`seeking ${filter}`)) {
-          card.style.display = 'inline-block'
-        } else {
-          card.style.display = 'none'
-        }
-      })
+      this.performFilter()
     }
   }
 }
