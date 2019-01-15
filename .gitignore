@@ -1,7 +1,7 @@
 build/
 node_modules/
-sheets-credentials.json
-token.json
+/sheets-credentials.json
+/token.json
 service-key.json
 functions/node_modules/
 firebase-debug.log
