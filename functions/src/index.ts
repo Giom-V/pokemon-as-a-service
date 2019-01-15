@@ -31,3 +31,6 @@ const users = require('./users')
 exports.create_user = users.create_user
 exports.settings = users.settings
 exports.npc = users.npc
+
+const admins = require('./admin')
+exports.admin_sync = admins.admin_sync
