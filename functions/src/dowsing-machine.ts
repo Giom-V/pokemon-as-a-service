@@ -86,9 +86,9 @@ const foundPokemon = async (userId, pokemon, hiddenItem, response) => {
   const doc = await db.collection('users').doc(userId).get()
   const {currentBadges, hiddenItemsFound} = doc.data();
 
-  if (currentBadges.includes(pokemon)) {
+  if (hiddenItemsFound.includes(hiddenItem)) {
     response.status(200).send({
-      html: `You spotted some footprints, but the owner appears to be long gone.`
+      html: `You spot the footprints where the Pokemon once was.`
     })
   } else {
     currentBadges.push(pokemon);
