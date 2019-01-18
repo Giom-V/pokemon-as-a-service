@@ -63,9 +63,9 @@ exports.settings = functions.https.onRequest(async (request, response) => {
         currentBadges.push(badge)
       })
     } else {
-      mailingBadges.forEach(badge => {
+      /*mailingBadges.forEach(badge => {
         currentBadges.splice(currentBadges.lastIndexOf(badge), 1)
-      })
+      })*/
     }
     await usersRef.update({
       'settings.union': union,
