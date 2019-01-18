@@ -64,6 +64,7 @@ exports.gts_history = functions.https.onRequest(async (request, response) => {
     entriesCreated.push({
       species: doc.data().species,
       lookingFor: doc.data().lookingFor,
+      timestampInitiated: doc.data().timestampInitiated,
     })
   })
 
@@ -77,6 +78,7 @@ exports.gts_history = functions.https.onRequest(async (request, response) => {
     entriesCompleted.push({
       species: doc.data().species,
       lookingFor: doc.data().lookingFor,
+      timestampCompleted: doc.data().timestampCompleted,
     })
   })
 
