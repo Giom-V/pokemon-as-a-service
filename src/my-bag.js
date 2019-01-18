@@ -180,7 +180,7 @@ class MyBag extends PolymerElement {
         document.getElementById('use-item-on').open();
 
         document.getElementById('use-item-on-msg').innerText = 'Select a Pokemon'
-        document.getElementById('use-item-on-list').display = 'block'
+        document.getElementById('use-item-on-list').style.display = 'block'
         document.getElementById('use-item-on-cancel').style.display = 'block'
         document.getElementById('use-item-on-button').style.display = 'block'
         document.getElementById('use-item-on-cool-beans').style.display = 'none'
