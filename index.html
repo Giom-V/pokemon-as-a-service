@@ -205,7 +205,7 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-fossil-amber.png?alt=media&token=cbcdccdb-eb24-4203-8b10-dd1401c7a789'>
       <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-thunderstone.png?alt=media&token=f0772e82-92a5-4006-864c-1dac82f7943b'>
       <h2>Log in to Start</h2>
-      <h3>v1.0.4</h3>
+      <h3>v1.0.5</h3>
       <h3>pokemon-of-the-week@google.com</h3>
       <paper-button id='btn-login' raised style="display:none">Login</paper-button>
     </div>
@@ -224,6 +224,15 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       <paper-button dialog-dismiss id='use-item-on-cancel'>Nevermind</paper-button>
       <paper-button id='use-item-on-button'>Use</paper-button>
       <paper-button dialog-dismiss id='use-item-on-cool-beans' style='display:none'>Cool Beans</paper-button>
+    </paper-dialog>
+
+    <paper-dialog id="release-dialog" modal>
+      <h1 id="release-title">Missingno</h1>
+      <img id="release-img" />
+      <p id="release-text"><strong>Do you really want to release this Pokemon?</strong></p>
+      <paper-button id='release-dismiss' dialog-dismiss>Cancel</paper-button>
+      <br>
+      <paper-button id="release-confirm">RELEASE</paper-button>
     </paper-dialog>
 
     <noscript>

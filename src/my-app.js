@@ -94,6 +94,7 @@ class MyApp extends PolymerElement {
           <app-toolbar>Menu</app-toolbar>
           <iron-selector selected="[[page]]" attr-for-selected="name" class="drawer-list" role="navigation">
             <a name="box" href="[[rootPath]]box">Pokemon</a>
+            <a name="box-release" href="[[rootPath]]box-release">&emsp;Release</a>
             <a name="bag" href="[[rootPath]]bag">Bag</a>
             <a name="mart" href="[[rootPath]]mart">Mart</a>
             <a name="encounters" href="[[rootPath]]encounters">Encounters</a>
@@ -118,6 +119,7 @@ class MyApp extends PolymerElement {
 
           <iron-pages selected="[[page]]" attr-for-selected="name" role="main">
             <my-pokemon id="page-box" name="box"></my-pokemon>
+            <my-pokemon-duplicates id="page-box-release" name="box-release"></my-pokemon-duplicates>
             <my-bag id="page-bag" name="bag"></my-bag>
             <poke-mart id="page-mart" name="mart"></poke-mart>
             <poke-encounters id="page-encounters" name="encounters"></poke-encounters>
@@ -160,6 +162,7 @@ class MyApp extends PolymerElement {
       this.page = 'box';
     } else if ([
         'box',
+        'box-release',
         'bag',
         'mart',
         'encounters',
@@ -189,6 +192,9 @@ class MyApp extends PolymerElement {
     switch (page) {
       case 'box':
         import('./my-pokemon.js');
+        break;
+      case 'box-release':
+        import('./my-pokemon-duplicates.js');
         break;
       case 'bag':
         import('./my-bag.js');
@@ -263,6 +269,9 @@ class MyApp extends PolymerElement {
     if (!data) return;
     if (this.$['page-box'].updatePokemon) {
       this.$['page-box'].updatePokemon(data);
+    }
+    if (this.$['page-box-release'].updatePokemon) {
+      this.$['page-box-release'].updatePokemon(data);
     }
     if (this.$['page-bag'].updateBag) {
       this.$['page-bag'].updateBag(data);

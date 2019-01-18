@@ -29,13 +29,13 @@ class MyPokemon extends PolymerElement {
 
       <div class="card">
         <h1>My Pokemon</h1>
-        <p>All of your Pokemon are sitting in the PC.</p>
+        <p>Your Pokemon are resting peacefully in the PC.</p>
         <div id='pokemon'></div>
       </div>
 
       <div class="card" id="card-eggs">
         <h1>My Eggs</h1>
-        <p>All of your eggs are resting peacefully.</p>
+        <p>Your eggs are sitting quietly.</p>
         <div id='eggs'></div>
       </div>
 

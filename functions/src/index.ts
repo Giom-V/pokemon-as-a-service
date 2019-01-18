@@ -26,6 +26,7 @@ exports.exchange = mart.exchange
 const pokemon = require('./pokemon')
 exports.hatch = pokemon.hatch
 exports.throw = pokemon.throw
+exports.release = pokemon.release
 
 const users = require('./users')
 exports.create_user = users.create_user

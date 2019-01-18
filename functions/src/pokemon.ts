@@ -128,3 +128,78 @@ exports.throw = functions.https.onRequest(async(request, response) => {
       `
   })
 })
+
+exports.release = functions.https.onRequest(async (request, response) => {
+  Utils.middleware(response)
+  const {pokemon, userId} = JSON.parse(request.body)
+
+  const userRef = db.collection('users').doc(userId)
+  const doc = await userRef.get()
+  if (!doc.exists) {
+    response.status(404)
+    return;
+  }
+
+  let {currentBadges, items} = doc.data()
+  currentBadges.splice(currentBadges.indexOf(pokemon), 1)
+
+  const rewardUltra = [
+    'potw-003',
+    'potw-006',
+    'potw-009',
+    'potw-012',
+    'potw-015',
+    'potw-026',
+    'potw-031',
+    'potw-034',
+    'potw-064',
+    'potw-071',
+    'potw-085',
+    'potw-113',
+    'potw-125',
+    'potw-147',
+    'potw-148',
+    'potw-149',
+  ]
+
+  const rewardGreat = [
+    'potw-002',
+    'potw-005',
+    'potw-008',
+    'potw-011',
+    'potw-014',
+    'potw-017',
+    'potw-018',
+    'potw-030',
+    'potw-033',
+    'potw-053',
+    'potw-064',
+    'potw-080',
+    'potw-082',
+    'potw-114',
+  ]
+
+  let item = 'pokeball'
+  if (rewardUltra.includes(pokemon)) {
+    item = 'ultraball'
+  } else if (rewardGreat.includes(pokemon)) {
+    item = 'greatball'
+  }
+
+  if (items[item]) {
+    items[item]++
+  } else {
+    items[item] = 1
+  }
+
+  await db.runTransaction(async (transaction) => {
+    return transaction.update(userRef, {
+      currentBadges,
+      items,
+    })
+  })
+
+  response.status(200).send({
+    html: `You said good-bye to your Pokemon. As you did, you found a ${item} and placed it in your bag.`
+  })
+})
