@@ -101,7 +101,7 @@ class MyApp extends PolymerElement {
             <a name="gts" href="[[rootPath]]gts">Global Trade System</a>
             <a name="gts-history" href="[[rootPath]]gts-history">&emsp;My past trades</a>
             <a name="trainer" href="[[rootPath]]trainer">Trainer Card</a>
-            <!-- <a name="admin" href="[[rootPath]]admin">Administration</a> -->
+            <!-- <a name="trainer-list" href="[[rootPath]]trainer-list">&emsp;Trainer List</a> -->
             <a name="about" href="[[rootPath]]about">About</a>
           </iron-selector>
         </app-drawer>
@@ -126,6 +126,7 @@ class MyApp extends PolymerElement {
             <global-trade-system id="page-gts" name="gts"></global-trade-system>
             <global-trade-system-history id="page-gts-history" name="gts-history"></global-trade-system-history>
             <trainer-card id="page-trainer" name="trainer"></trainer-card>
+            <trainer-list id="page-trainer-list" name="trainer-list"></trainer-list>
             <about-app name="about"></about-app>
             <dowsing-machine name="dowsing"></dowsing-machine>
             <my-view404 name="view404"></my-view404>
@@ -169,6 +170,7 @@ class MyApp extends PolymerElement {
         'gts',
         'gts-history',
         'trainer',
+        'trainer-list',
         'about',
         'dowsing'
       ].indexOf(page) !== -1) {
@@ -213,6 +215,9 @@ class MyApp extends PolymerElement {
         break;
       case 'trainer':
         import('./trainer-card.js');
+        break;
+      case 'trainer-list':
+        import('./trainer-list.js');
         break;
       case 'about':
         import('./about-app.js');

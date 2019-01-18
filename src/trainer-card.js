@@ -31,6 +31,10 @@ class TrainerCard extends PolymerElement {
           color: white;
           font-size: 10pt;
         }
+
+        #trainer-classes > img.selected {
+          border: solid 1px black;
+        }
       </style>
 
       <div class="card">
@@ -41,12 +45,16 @@ class TrainerCard extends PolymerElement {
         <paper-toggle-button id="union">Enable Mystery Gift</paper-toggle-button>
         <p>
           When this is enabled, you will earn Moma badges each week from the mailing list in addition
-          to the game. All Pokemon that have previously been available through the mailing list will be
-          added to your box. When this is disabled, those Pokemon will be removed from your box.
+          to the game. <!-- All Pokemon that have previously been available through the mailing list will be
+          added to your box. When this is disabled, those Pokemon will be removed from your box. -->
         </p>
 
         <paper-toggle-button id="pokeindex">Sort by Pokedex number</paper-toggle-button>
         <p>Grids of your Pokemon will be sorted by index instead of by date</p>
+
+        <!-- <h2>Trainer Image</h2>
+        <p>Select a trainer class. This will be displayed when interacting with other players.</p>
+        <div id="trainer-classes"></div> -->
       </div>
 
       <div class="card">
@@ -70,6 +78,28 @@ class TrainerCard extends PolymerElement {
     if (this.settings.pokeindex) {
       this.$['pokeindex'].checked = this.settings.pokeindex
     }
+
+    if (this.settings.trainerClass) {
+      this.$['trainer-classes'].querySelector(`#trainer-${this.settings.trainerClass}`).classList.add('selected')
+    }
+  }
+
+  populateTrainerClasses() {
+    let html = ''
+    const classes = [
+      'beauty',
+    ]
+
+    for (const trainer of classes) {
+      html += `<img src="${this.getTrainerSprite(trainer)}" data-trainer="${trainer}" id="trainer-${trainer}" />`
+    }
+
+    this.$['trainer-classes'].innerHTML = html
+  }
+
+  getTrainerSprite(trainerClass) {
+    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/` +
+      `trainers%2Ftrainer-${trainerClass}.png?alt=media`
   }
 
   ready() {
@@ -124,6 +154,14 @@ class TrainerCard extends PolymerElement {
       })
     }
 
+    this.populateTrainerClasses()
+    this.$['trainer-classes'].querySelectorAll('img').forEach(element => {
+      element.onclick = (ev) => {
+        const trainerClass = ev.target.dataset.trainer;
+        console.log(trainerClass);
+        ev.target.classList.add('selected');
+      }
+    })
   }
 }
 

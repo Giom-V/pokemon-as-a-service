@@ -107,3 +107,15 @@ const foundPokemon = async (userId, pokemon, hiddenItem, response) => {
     })
   }
 }
+
+exports.trainer_list = functions.https.onRequest(async (request, response) => {
+  Utils.middleware(response)
+  const querySnapshot = await db.collection('users').get()
+  const usersRegistered = querySnapshot.docs.filter(doc => doc.id.indexOf('npc') === -1)
+
+  response.status(200).send(usersRegistered.map(doc => {
+    return {
+      ldap: doc.data().ldap
+    }
+  }))
+})

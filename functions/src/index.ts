@@ -9,6 +9,7 @@ db.settings(settings);
 
 const dowsingMachine = require('./dowsing-machine')
 exports.dowse = dowsingMachine.dowse
+exports.trainer_list = dowsingMachine.trainer_list
 
 const gts = require('./gts')
 exports.gts_query = gts.gts_query
