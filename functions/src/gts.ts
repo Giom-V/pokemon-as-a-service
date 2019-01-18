@@ -1,5 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
+import { Transaction } from '@google-cloud/firestore';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -144,90 +145,104 @@ exports.gts_trade = functions.https.onRequest(async (request, response) => {
   let userBadges;
   console.log(tradeId, userId);
 
-  const currentUserDoc = await db.collection('users').doc(userId).get()
-  if (!currentUserDoc.exists) {
-    response.status(404).send({
-      html: 'User does not exist'
+  // Wrap the entire operation in a single transaction
+  await db.runTransaction(async (_) => {
+    const currentUserDoc = await db.collection('users').doc(userId).get()
+    if (!currentUserDoc.exists) {
+      response.status(404).send({
+        html: 'User does not exist'
+      })
+      return;
+    }
+
+    userBadges = currentUserDoc.data().currentBadges;
+    console.log(userBadges);
+    const gtsDoc = await db.collection('gts').doc(tradeId).get()
+    if (!gtsDoc.exists) {
+      response.status(404).send({
+        html: 'Trade does not exist'
+      })
+    }
+
+    const {species, lookingFor, user} = gtsDoc.data();
+    console.log(species, lookingFor, user)
+
+    const speciesSearch = await db.collection('badges').where('species', '==', species).get()
+    if (!speciesSearch || speciesSearch.empty) {
+      response.status(404).send({
+          html: 'Trade species does not exist'
+      });
+      return;
+    }
+
+    const lookingForSearch = await db.collection('badges').where('species', '==', lookingFor).get()
+    if (!lookingForSearch || lookingForSearch.empty) {
+      response.status(404).send({
+        html: 'Looking for species does not exist'
+      });
+      return;
+    }
+
+    // Grant you a badge, remove the previous one
+    const currentUserPkmn = lookingForSearch.docs[0].id
+    const otherUserPkmn = speciesSearch.docs[0].id
+    console.log(currentUserPkmn, otherUserPkmn)
+
+    if (!userBadges.includes(currentUserPkmn)) {
+      response.status(400).send({
+        html: 'User does not have that Pokemon'
+      })
+      return;
+    }
+
+    userBadges.splice(userBadges.indexOf(currentUserPkmn), 1)
+    if (tradeEvolutionsMap[otherUserPkmn]) {
+      // Evolve Pokemon first
+      userBadges.push(tradeEvolutionsMap[otherUserPkmn].badge)
+      console.log('Evolving other Pokemon as it arrives')
+    } else {
+      userBadges.push(otherUserPkmn)
+    }
+
+    // Perform transactions to update the database
+    const user1Ref = db.collection('users').doc(userId)
+    await db.runTransaction(async (transaction) => {
+      return transaction.update(user1Ref, {
+        currentBadges: userBadges
+      })
     })
-    return;
-  }
 
-  userBadges = currentUserDoc.data().currentBadges;
-  console.log(userBadges);
-  const gtsDoc = await db.collection('gts').doc(tradeId).get()
-  if (!gtsDoc.exists) {
-    response.status(404).send({
-      html: 'Trade does not exist'
+    // Grant the other user a badge
+    const otherUserDoc = await db.collection('users').doc(user).get()
+    const otherUserBadges = otherUserDoc.data().currentBadges;
+    otherUserBadges.splice(otherUserBadges.indexOf(otherUserPkmn), 1)
+
+    if (tradeEvolutionsMap[currentUserPkmn]) {
+      // Evolve Pokemon first
+      otherUserBadges.push(tradeEvolutionsMap[currentUserPkmn].badge)
+      console.log('Evolving your Pokemon as it leaves')
+    } else {
+      otherUserBadges.push(currentUserPkmn)
+    }
+
+    // Perform transactions to update the database
+    const user2Ref = db.collection('users').doc(user)
+    await db.runTransaction(async (transaction) => {
+      return transaction.update(user2Ref, {
+        currentBadges: otherUserBadges
+      })
     })
-  }
 
-  const {species, lookingFor, user} = gtsDoc.data();
-  console.log(species, lookingFor, user)
-
-  const speciesSearch = await db.collection('badges').where('species', '==', species).get()
-  if (!speciesSearch || speciesSearch.empty) {
-    response.status(404).send({
-        html: 'Trade species does not exist'
-    });
-    return;
-  }
-
-  const lookingForSearch = await db.collection('badges').where('species', '==', lookingFor).get()
-  if (!lookingForSearch || lookingForSearch.empty) {
-    response.status(404).send({
-      html: 'Looking for species does not exist'
-    });
-    return;
-  }
-
-  // Grant you a badge, remove the previous one
-  const currentUserPkmn = lookingForSearch.docs[0].id
-  const otherUserPkmn = speciesSearch.docs[0].id
-  console.log(currentUserPkmn, otherUserPkmn)
-
-  if (!userBadges.includes(currentUserPkmn)) {
-    response.status(400).send({
-      html: 'User does not have that Pokemon'
+    // Update the GTS entry to mark as completed
+    const tradeIdRef = db.collection('gts').doc(tradeId)
+    await db.runTransaction(async (transaction) => {
+      return transaction.update(tradeIdRef, {
+        // Log this trade for posterity
+        timestampCompleted: FieldValue.serverTimestamp(),
+        completed: true,
+        user2: userId,
+      })
     })
-    return;
-  }
-
-  userBadges.splice(userBadges.indexOf(currentUserPkmn), 1)
-  if (tradeEvolutionsMap[otherUserPkmn]) {
-    // Evolve Pokemon first
-    userBadges.push(tradeEvolutionsMap[otherUserPkmn].badge)
-    console.log('Evolving other Pokemon as it arrives')
-  } else {
-    userBadges.push(otherUserPkmn)
-  }
-
-  await db.collection('users').doc(userId).update({
-    currentBadges: userBadges
-  })
-
-  // Grant the other user a badge
-  const otherUserDoc = await db.collection('users').doc(user).get()
-  const otherUserBadges = otherUserDoc.data().currentBadges;
-  otherUserBadges.splice(otherUserBadges.indexOf(otherUserPkmn), 1)
-
-  if (tradeEvolutionsMap[currentUserPkmn]) {
-    // Evolve Pokemon first
-    otherUserBadges.push(tradeEvolutionsMap[currentUserPkmn].badge)
-    console.log('Evolving your Pokemon as it leaves')
-  } else {
-    otherUserBadges.push(currentUserPkmn)
-  }
-
-  await db.collection('users').doc(user).update({
-    currentBadges: otherUserBadges
-  })
-
-  // Update the GTS entry to remove it from active listings
-  await db.collection('gts').doc(tradeId).update({
-    // Log this trade for posterity
-    timestampCompleted: FieldValue.serverTimestamp(),
-    completed: true,
-    user2: userId,
   })
 
   response.status(200).send({
@@ -256,7 +271,10 @@ exports.gts_cancel = functions.https.onRequest(async (request, response) => {
     return;
   }
 
-  await db.collection('gts').doc(tradeId).delete()
+  const tradeIdRef = db.collection('gts').doc(tradeId)
+  await db.runTransaction(async (transaction) => {
+    return transaction.delete(tradeIdRef)
+  })
   response.status(200).send({
     html: 'Trade removed'
   })
