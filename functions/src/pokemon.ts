@@ -140,7 +140,11 @@ exports.release = functions.https.onRequest(async (request, response) => {
     return;
   }
 
-  let {currentBadges, items} = doc.data()
+  let {currentBadges, items, releasedBadges} = doc.data()
+  if (!releasedBadges) {
+    releasedBadges = []
+  }
+  releasedBadges.push(pokemon)
   currentBadges.splice(currentBadges.indexOf(pokemon), 1)
 
   const rewardUltra = [
@@ -196,6 +200,7 @@ exports.release = functions.https.onRequest(async (request, response) => {
     return transaction.update(userRef, {
       currentBadges,
       items,
+      releasedBadges,
     })
   })
 
