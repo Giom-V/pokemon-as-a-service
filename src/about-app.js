@@ -28,6 +28,7 @@ class AboutApp extends PolymerElement {
         <p>Players may also search through the Teams pages of colleagues to find additional items and new Pokemon.</p>
         <p>Visit <a href="https://sites.google.com/corp/google.com/pokemon-lets-google/">the homepage</a> to learn more.</p>
         <p>Questions? Comments? Email <a href='mailto:felker+pokemonoftheweek@google.com'>Googler Nick</a>.</p>
+        <p>You can also file bugs to the <a href='https://buganizer.corp.google.com/issues?q=status:open%20componentid:554511'>Buganizer component</a></p>.
       </div>
     `;
   }
