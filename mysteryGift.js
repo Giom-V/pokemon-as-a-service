@@ -5,6 +5,7 @@ admin.initializeApp({
 });
 
 const badge = 'potw-022'
+const hiddemItemId = ''
 
 const db = admin.firestore();
 const settings = {timestampsInSnapshots: true};
@@ -18,13 +19,15 @@ db.collection("users").get().then(function(querySnapshot) {
       return;
     }
     // doc.data() is never undefined for query doc snapshots
-    const {ldap, currentBadges, settings} = doc.data();
+    const {ldap, currentBadges, settings, hiddenItemsFound} = doc.data();
 
     if (settings && settings.union) {
       console.log(`Updating ${ldap} with ${badge}`);
       currentBadges.push(badge);
+      hiddenItemsFound.push(hiddemItemId);
       db.collection('users').doc(doc.id).update({
-        currentBadges
+        currentBadges,
+        hiddenItemsFound
       }).then(() => {
         console.log(`    ${ldap} OK`)
       })

@@ -12,7 +12,12 @@ exports.dowse = functions.https.onRequest(async (request, response) => {
   const doc = await db.collection('hiddenItems').doc(hiddenId).get()
   if (doc.exists) {
     const hiddenItem = doc.id;
-    const {item, egg, encounter} = doc.data();
+    const {item, egg, encounter, active} = doc.data();
+    if (!active) {
+      response.status(200).send({
+        html: `There is nothing here.`
+      })
+    }
     if (item) {
       await foundItem(userId, item, hiddenItem, response);
     } else if (egg) {

@@ -46,27 +46,33 @@ exports.settings = functions.https.onRequest(async (request, response) => {
   const usersRef = db.collection('users').doc(userId);
   if (union !== undefined) {
     const doc = await usersRef.get()
-    const {currentBadges} = doc.data()
+    const {currentBadges, hiddenItemsFound} = doc.data()
     const mailingBadges = [
-      'potw-010',
-      'potw-011',
-      'potw-012',
-      'potw-013',
-      'potw-014',
-      'potw-015',
-      'potw-016',
-      'potw-017',
-      'potw-018'
+      {'potw-010': 'SjJ2qGhv793FmQ9Kg97D'},
+      {'potw-011': 'RSdXKGl6o5kaCdkiCG3N'},
+      {'potw-012': '37nU4XwKiXb4wKmKXEgA'},
+      {'potw-013': 'K9UPG0XVsnkLaWvwmc4y'},
+      {'potw-014': '4jGiSTQEdXLXccIFw5jX'},
+      {'potw-015': 'inZolT7nsMaqVVrGNCIL'},
+      {'potw-016': '0oYVDrMheVgHRtv6CnQJ'},
+      {'potw-017': 'aQFJCRCNvov3Jls96fWy'},
+      {'potw-018': 'mv38OVP3ijpUDcQ3dGKV'},
+      {'potw-019': 'Qp5dpFLePpg0i6J9R4Hs'},
+      {'potw-020': 'zbakYuUTv1M8gNxnYXxh'},
+      {'potw-021': 'N308QRurAKqkWb02XLny'},
+      {'potw-022': 'JqNuY67CiTKjBNAtzZkC'},
+      {'potw-023': 'n89XJFUPTdtnGRglU5jw'},
+      {'potw-024': '8RIuQ1HTjCpZWt6CDu7r'},
     ]
     if (union) {
       mailingBadges.forEach(badge => {
-        currentBadges.push(badge)
+        const key = Object.keys(badge)[0]
+        if (!hiddenItemsFound.includes(key)) {
+          currentBadges.push(badge)
+        }
       })
-    } else {
-      /*mailingBadges.forEach(badge => {
-        currentBadges.splice(currentBadges.lastIndexOf(badge), 1)
-      })*/
     }
+    
     await usersRef.update({
       'settings.union': union,
       currentBadges
