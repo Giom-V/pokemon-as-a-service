@@ -72,7 +72,7 @@ exports.settings = functions.https.onRequest(async (request, response) => {
         }
       })
     }
-    
+
     await usersRef.update({
       'settings.union': union,
       currentBadges
@@ -106,3 +106,27 @@ exports.npc = functions.https.onRequest(async (request, response) => {
     html: 'You have reset your account.'
   })
 });
+
+exports.user_dowsing = functions.https.onRequest(async (request, response) => {
+  Utils.middleware(response)
+  const {userId} = JSON.parse(request.body)
+
+  const doc = await db.collection('users').doc(userId).get()
+  const {hiddenItemsFound} = doc.data()
+
+  const hiddenItems = await db.collection('hiddenItems')
+    .where('active', '==', true)
+    .get()
+
+  const itemsFound = []
+
+  hiddenItems.forEach(snapshot => {
+    if (hiddenItemsFound.includes(snapshot.id)) {
+      itemsFound.push(snapshot.id)
+    }
+  })
+
+  response.status(200).send({
+    data: itemsFound
+  })
+})

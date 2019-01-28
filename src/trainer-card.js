@@ -35,11 +35,20 @@ class TrainerCard extends PolymerElement {
         #trainer-classes > img.selected {
           border: solid 1px black;
         }
+
+        #items-found {
+          display:none;
+        }
       </style>
 
       <div class="card">
         <h1>Me</h1>
         <p>This is your Trainer Card. Here is where you can view and change settings.</p>
+
+        <h2>Items found this week</h2>
+        Use the dowsing machine to find things.
+
+        <div id="items-found"></div>
 
         <h2>Settings</h2>
         <paper-toggle-button id="union">Enable Mystery Gift</paper-toggle-button>
@@ -82,6 +91,19 @@ class TrainerCard extends PolymerElement {
     if (this.settings.trainerClass) {
       this.$['trainer-classes'].querySelector(`#trainer-${this.settings.trainerClass}`).classList.add('selected')
     }
+
+    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/user_dowsing', {
+      method: 'POST',
+      body: JSON.stringify({
+        userId: firebase.auth().currentUser.uid,
+      })
+    }).then(res => res.json())
+    .then(res => {
+      // Okay.
+      this.$['items-found'].innerHTML = `Found ${res.data.join(', ')}`
+    }).catch(() => {
+      console.error('Error')
+    })
   }
 
   populateTrainerClasses() {
