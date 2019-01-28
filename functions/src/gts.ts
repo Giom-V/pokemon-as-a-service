@@ -58,13 +58,16 @@ exports.gts_history = functions.https.onRequest(async (request, response) => {
   const userCreated = await db.collection('gts')
     .where('user', '==', userId)
     .where('completed', '==', true)
+    .orderBy('timestampInitiated')
     .get()
 
   userCreated.forEach(doc => {
+    const {species, lookingFor, timestampInitiated} = doc.data()
     entriesCreated.push({
-      species: doc.data().species,
-      lookingFor: doc.data().lookingFor,
-      timestampInitiated: doc.data().timestampInitiated,
+      species,
+      lookingFor,
+      timestampInitiated,
+      tradeId: doc.id
     })
   })
 
@@ -72,13 +75,16 @@ exports.gts_history = functions.https.onRequest(async (request, response) => {
   const userCompleted = await db.collection('gts')
     .where('user2', '==', userId)
     .where('completed', '==', true)
+    .orderBy('timestampCompleted')
     .get()
 
   userCompleted.forEach(doc => {
+    const {species, lookingFor, timestampCompleted} = doc.data()
     entriesCompleted.push({
-      species: doc.data().species,
-      lookingFor: doc.data().lookingFor,
-      timestampCompleted: doc.data().timestampCompleted,
+      species,
+      lookingFor,
+      timestampCompleted,
+      tradeId: doc.id
     })
   })
 
