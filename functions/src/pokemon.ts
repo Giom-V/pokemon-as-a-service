@@ -141,11 +141,19 @@ exports.release = functions.https.onRequest(async (request, response) => {
   }
 
   let {currentBadges, items, releasedBadges} = doc.data()
+  const spliceIndex = currentBadges.indexOf(pokemon)
+  if (spliceIndex === -1) {
+    // The user doesn't actually have this Pokemon
+    response.status(400).send({
+      html: 'Pokemon does not exist'
+    })
+    return
+  }  
   if (!releasedBadges) {
     releasedBadges = []
   }
   releasedBadges.push(pokemon)
-  currentBadges.splice(currentBadges.indexOf(pokemon), 1)
+  currentBadges.splice(spliceIndex, 1)
 
   const rewardUltra = [
     'potw-003',
