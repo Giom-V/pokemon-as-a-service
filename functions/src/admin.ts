@@ -149,6 +149,7 @@ async function listMajors(auth) {
     'potw-096',
     'potw-097',
     'potw-098',
+    'potw-099',
     'potw-105',
     'potw-113',
     'potw-114',
@@ -196,6 +197,8 @@ async function listMajors(auth) {
     'potw-020',
     'potw-021',
     'potw-022',
+    'potw-023',
+    'potw-024',
   ]
 
   const defaultBadges = defaultBadgesArray.join(';;')
@@ -213,7 +216,7 @@ async function listMajors(auth) {
       // doc.data() is never undefined for query doc snapshots
       const {ldap, currentBadges} = doc.data();
       letsGooglePlayers.add(`${ldap}@google.com`);
-      console.log(`Syncing ${ldap}@ with ${currentBadges.length} badges`);
+      // console.log(`Syncing ${ldap}@ with ${currentBadges.length} badges`);
 
       for (const badge of currentBadges) {
         if (validBadges.includes(badge)) {
@@ -229,6 +232,23 @@ async function listMajors(auth) {
         }
       }
   });
+
+  const hiddenItemsSnapshot = await db.collection('hiddenItems')
+    .where('active', '==', true)
+    .get()
+  hiddenItemsSnapshot.forEach(doc => {
+    const {badge, ldaps} = doc.data()
+    if (!badge) return
+    ldaps.forEach(ldap => {
+      csv.push([
+        timestamp.toISOString(),
+        ldap,
+        badge,
+        'Hidden Item',
+        doc.id
+      ])  
+    })
+  })
 
   // Also read in a current list of members to populate the spreadsheet
   // Right now this can be done from Firebase-hosted CSV file added manaully
@@ -246,7 +266,7 @@ async function listMajors(auth) {
               continue;
         }
         if (!letsGooglePlayers.has(email)) {
-          console.log(`Syncing ${email} with ${defaultBadgesArray.length} badges`);
+          // console.log(`Syncing ${email} with ${defaultBadgesArray.length} badges`);
           csv.push([
             timestamp.toISOString(),
             email,
@@ -255,24 +275,24 @@ async function listMajors(auth) {
           ])
         }
       }
-
-      const data = [];
-          data.push({
-          range: 'Sheet1!A2:E',
-          values: csv
-      });
-
-      const body = {
-          data: data,
-          valueInputOption: "RAW"
-      };
-
-      const spreadsheetId = '11SNTsdTFwKniZexs6BoDEFC3WANfzByTKbHNiwwzQrk';
-      sheets.spreadsheets.values.batchUpdate({
-          spreadsheetId: spreadsheetId,
-          resource: body
-      });
       resolve()
+    });
+  }).then(() => {
+    const data = [];
+        data.push({
+        range: 'Sheet1!A2:E',
+        values: csv
+    });
+
+    const body = {
+        data: data,
+        valueInputOption: "RAW"
+    };
+
+    const spreadsheetId = '11SNTsdTFwKniZexs6BoDEFC3WANfzByTKbHNiwwzQrk';
+    sheets.spreadsheets.values.batchUpdate({
+        spreadsheetId: spreadsheetId,
+        resource: body
     });
   })
 }
