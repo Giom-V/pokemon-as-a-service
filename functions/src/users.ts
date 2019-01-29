@@ -69,12 +69,14 @@ exports.settings = functions.https.onCall(async (data, context) => {
         const key = Object.keys(badge)[0]
         if (!hiddenItemsFound.includes(key)) {
           currentBadges.push(badge)
+          hiddenItemsFound.push(key)
         }
       })
     }
 
     await usersRef.update({
       'settings.union': union,
+      hiddenItemsFound,
       currentBadges
     })
 
