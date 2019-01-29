@@ -140,23 +140,23 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
 exports.gts_trade = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {tradeId} = data
-  let userBadges;
   console.log(tradeId, userId);
 
   // Wrap the entire operation in a single transaction
+  // The MERCHANT actively trades the SEEKING pokemon
+  // with the SELLER, who has the OFFERED pokemon
   await db.runTransaction(async (_) => {
-    const currentUserDoc = await db.collection('users').doc(userId).get()
-    if (!currentUserDoc.exists) {
+    const merchantRef = db.collection('users').doc(userId)
+    const merchantDoc = await merchantRef.get()
+    if (!merchantDoc.exists) {
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
+    const merchantCurrentBadges = merchantDoc.data().currentBadges;
 
-    userBadges = currentUserDoc.data().currentBadges;
-    console.log(userBadges);
     const gtsDoc = await db.collection('gts').doc(tradeId).get()
     if (!gtsDoc.exists) {
       throw new functions.https.HttpsError('not-found', 'Trade does not exist');
     }
-
     const {species, lookingFor, user} = gtsDoc.data();
     console.log(species, lookingFor, user)
 
@@ -171,49 +171,52 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     }
 
     // Grant you a badge, remove the previous one
-    const currentUserPkmn = lookingForSearch.docs[0].id
-    const otherUserPkmn = speciesSearch.docs[0].id
-    console.log(currentUserPkmn, otherUserPkmn)
+    const seekingPkmn = lookingForSearch.docs[0].id
+    const offeredPkmn = speciesSearch.docs[0].id
+    console.log(seekingPkmn, offeredPkmn)
 
-    if (!userBadges.includes(currentUserPkmn)) {
-      throw new functions.https.HttpsError('unavailable', 'User does not have this Pokemon');
+    if (!merchantCurrentBadges.includes(seekingPkmn)) {
+      throw new functions.https.HttpsError('unavailable', 'Merchant does not have this Pokemon');
     }
 
-    userBadges.splice(userBadges.indexOf(currentUserPkmn), 1)
-    if (tradeEvolutionsMap[otherUserPkmn]) {
+    const sellerRef = db.collection('users').doc(user)
+    const sellerDoc = await sellerRef.get()
+    const sellerCurrentBadges = sellerDoc.data().currentBadges
+    if (!sellerCurrentBadges.includes(offeredPkmn)) {
+      throw new functions.https.HttpsError('unavailable', 'Seller does not have this Pokemon');
+    }
+
+    merchantCurrentBadges.splice(merchantCurrentBadges.indexOf(seekingPkmn), 1)
+    if (tradeEvolutionsMap[offeredPkmn]) {
       // Evolve Pokemon first
-      userBadges.push(tradeEvolutionsMap[otherUserPkmn].badge)
+      merchantCurrentBadges.push(tradeEvolutionsMap[offeredPkmn].badge)
       console.log('Evolving other Pokemon as it arrives')
     } else {
-      userBadges.push(otherUserPkmn)
+      merchantCurrentBadges.push(offeredPkmn)
     }
 
     // Perform transactions to update the database
-    const user1Ref = db.collection('users').doc(userId)
     await db.runTransaction(async (transaction) => {
-      return transaction.update(user1Ref, {
-        currentBadges: userBadges
+      return transaction.update(merchantRef, {
+        currentBadges: merchantCurrentBadges
       })
     })
 
     // Grant the other user a badge
-    const otherUserDoc = await db.collection('users').doc(user).get()
-    const otherUserBadges = otherUserDoc.data().currentBadges;
-    otherUserBadges.splice(otherUserBadges.indexOf(otherUserPkmn), 1)
+    sellerCurrentBadges.splice(sellerCurrentBadges.indexOf(offeredPkmn), 1)
 
-    if (tradeEvolutionsMap[currentUserPkmn]) {
+    if (tradeEvolutionsMap[seekingPkmn]) {
       // Evolve Pokemon first
-      otherUserBadges.push(tradeEvolutionsMap[currentUserPkmn].badge)
+      sellerCurrentBadges.push(tradeEvolutionsMap[seekingPkmn].badge)
       console.log('Evolving your Pokemon as it leaves')
     } else {
-      otherUserBadges.push(currentUserPkmn)
+      sellerCurrentBadges.push(seekingPkmn)
     }
 
     // Perform transactions to update the database
-    const user2Ref = db.collection('users').doc(user)
     await db.runTransaction(async (transaction) => {
-      return transaction.update(user2Ref, {
-        currentBadges: otherUserBadges
+      return transaction.update(sellerRef, {
+        currentBadges: sellerCurrentBadges
       })
     })
 
