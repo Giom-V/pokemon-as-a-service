@@ -34,6 +34,7 @@ exports.create_user = users.create_user
 exports.settings = users.settings
 exports.npc = users.npc
 exports.user_dowsing = users.user_dowsing
+exports.user_pokedex = users.user_pokedex
 
 const admins = require('./admin')
 exports.admin_sync = admins.admin_sync

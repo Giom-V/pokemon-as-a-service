@@ -130,3 +130,51 @@ exports.user_dowsing = functions.https.onRequest(async (request, response) => {
     data: itemsFound
   })
 })
+
+exports.user_pokedex = functions.https.onRequest(async (request, response) => {
+  Utils.middleware(response)
+  const {userId} = JSON.parse(request.body)
+
+  const pokemonSet = new Set()
+
+  const userDoc = await db.collection('users').doc(userId).get()
+  const {currentBadges, releasedBadges} = userDoc.data()
+
+  currentBadges.forEach(badge => {
+    pokemonSet.add(badge)
+  })
+  console.log(pokemonSet)
+
+  releasedBadges.forEach(badge => {
+    pokemonSet.add(badge)
+  })
+  console.log(pokemonSet)
+  
+  const gtsDoc = await db.collection('gts')
+    .where('completed', '==', true)
+    .where('user', '==', userId)
+    .get()
+
+  await gtsDoc.forEach(async (snapshot) => {
+    const {species} = snapshot.data()
+    const pokemonLookup = await db.collection('badges')
+      .where('species', '==', species)
+      .get()
+    const badgeId = pokemonLookup.docs[0].id
+    pokemonSet.add(badgeId)
+  })
+  console.log(pokemonSet)
+  
+  const itemsDoc = await db.collection('items-history')
+    .where('userId', '==', userId)
+    .get()
+
+  itemsDoc.forEach(snapshot => {
+    pokemonSet.add(snapshot.data().target)
+  })
+  console.log(pokemonSet)
+
+  response.status(200).send({
+    data: Array.from(pokemonSet)
+  })
+})
