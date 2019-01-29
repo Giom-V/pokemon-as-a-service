@@ -12,33 +12,24 @@ const GROUP = {
 }
 
 // Gotta remove the egg, gotta add a new badge
-exports.hatch = functions.https.onRequest(async(request, response) => {
-  Utils.middleware(response)
-  const {key, userId} = JSON.parse(request.body)
+exports.hatch = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {key} = data
 
   const doc = await db.collection('users').doc(userId).get()
 
-   if (!doc.exists) {
-    response.status(404).send({
-      html: 'Egg is missing'
-    });
-    return;
+  if (!doc.exists) {
+    throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
   }
   const {eggs, currentBadges} = doc.data();
   if (!eggs[key]) {
-    response.status(404).send({
-      html: 'Egg is missing'
-    });
-    return;
+    throw new functions.https.HttpsError('not-found', 'Egg is missing');
   }
 
   const eggDuration = 60 * 60 * 24 * 10;
   const age = Math.floor((new Date().getTime()/1000) - eggs[key].laid.seconds);
   if (age < eggDuration) {
-    response.status(200).send({
-      html: 'Egg is not moving much.'
-    })
-    return;
+    throw new functions.https.HttpsError('out-of-range', 'The egg is not moving much.');
   }
 
   delete eggs[key]
@@ -50,15 +41,15 @@ exports.hatch = functions.https.onRequest(async(request, response) => {
   const badgesDoc = await db.collection('badges').doc(key).get()
   const {species} = badgesDoc.data();
   const url = Utils.getPokemonBadge(key)
-  response.status(200).send({
+  return {
     html: `<img src="${url}" /><br>
       Your egg hatched into ${species}!`
-  })
+  }
 });
 
-exports.throw = functions.https.onRequest(async(request, response) => {
-  Utils.middleware(response)
-  const {pokeball, userId} = JSON.parse(request.body)
+exports.throw = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {pokeball} = data
   let currentBadges;
   let items;
 
@@ -66,27 +57,20 @@ exports.throw = functions.https.onRequest(async(request, response) => {
 
   const doc = await db.collection('users').doc(userId).get()
   if (!doc.exists) {
-    response.status(404)
-    return;
+    throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
   }
   currentBadges = doc.data().currentBadges
   items = doc.data().items
 
   if (!items[pokeball] || items[pokeball] <= 0) {
     console.error('No pokeballs found');
-    response.status(400).send({
-      html: 'No Pokeballs found'
-    })
-    return;
+    throw new functions.https.HttpsError('out-of-range', 'No Pokeballs found');
   }
 
   const pokemonDoc = await db.collection('pokemon-categories').doc('pokeballs').collection(group).get()
   if (!pokemonDoc) {
     console.error(`Error, cannot find find data for group ${group} as ${userId}`)
-    response.status(404).send({
-      html: 'Cannot find any Pokemon'
-    })
-    return;
+    throw new functions.https.HttpsError('out-of-range', 'Cannot find any Pokemon');
   }
 
   const availablePokemon = pokemonDoc.docs
@@ -95,14 +79,13 @@ exports.throw = functions.https.onRequest(async(request, response) => {
 
   if (availablePokemon.length === 0) {
     console.error('No pokemon left to find in this group')
-    response.status(404).send({
-      html: 'Cannot find any Pokemon'
-    })
-    return;
+    throw new functions.https.HttpsError('out-of-range', 'Cannot find any Pokemon');
   }
 
   const selectedPokemon = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
-  if (!selectedPokemon) { response.status(404); return; }
+  if (!selectedPokemon) { 
+    throw new functions.https.HttpsError('internal', 'Selected Pokemon does not exist'); 
+  }
   // Add to database
   console.log(`Adding ${selectedPokemon}`);
   currentBadges.push(selectedPokemon)
@@ -118,7 +101,7 @@ exports.throw = functions.https.onRequest(async(request, response) => {
 
   const url = Utils.getPokemonBadge(selectedPokemon)
   const details = await Utils.getPokemonDetails(selectedPokemon)
-  response.status(200).send({
+  return {
     html: `<img src="${url}" /><br>
       You caught a wild ${details.species}!<br>
       ${details.species} was sent to the PC!<br><br>
@@ -126,28 +109,24 @@ exports.throw = functions.https.onRequest(async(request, response) => {
       ${details.species}'s information was added to the Pokedex:<br>
       <em>${details.pokedex}</em>
       `
-  })
+  }
 })
 
-exports.release = functions.https.onRequest(async (request, response) => {
-  Utils.middleware(response)
-  const {pokemon, userId} = JSON.parse(request.body)
+exports.release = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {pokemon} = data
 
   const userRef = db.collection('users').doc(userId)
   const doc = await userRef.get()
   if (!doc.exists) {
-    response.status(404)
-    return;
+    throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
   }
 
   let {currentBadges, items, releasedBadges} = doc.data()
   const spliceIndex = currentBadges.indexOf(pokemon)
   if (spliceIndex === -1) {
     // The user doesn't actually have this Pokemon
-    response.status(400).send({
-      html: 'Pokemon does not exist'
-    })
-    return
+    throw new functions.https.HttpsError('invalid-argument', 'User does not have Pokemon');
   }  
   if (!releasedBadges) {
     releasedBadges = []
@@ -212,7 +191,7 @@ exports.release = functions.https.onRequest(async (request, response) => {
     })
   })
 
-  response.status(200).send({
+  return {
     html: `You said good-bye to your Pokemon. As you did, you found a ${item} and placed it in your bag.`
-  })
+  }
 })

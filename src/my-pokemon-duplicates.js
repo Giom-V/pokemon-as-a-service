@@ -111,13 +111,9 @@ class MyPokemonDuplicates extends PolymerElement {
       document.getElementById('release-text').innerHTML = '...';
 
       // Make API call
-      fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/release', {
-        method: 'POST',
-        body: JSON.stringify({
-          userId,
-          pokemon: badgeId,
-        })
-      }).then(res => res.json())
+      firebase.functions().httpsCallable('release')({
+        pokemon: badgeId
+      })
       .then(res => {
         const {html} = res;
         document.getElementById('release-text').innerHTML = html;

@@ -185,13 +185,9 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   makeTransaction(tradeId) {
-    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_trade', {
-      method: 'POST',
-      body: JSON.stringify({
-        tradeId,
-        userId: firebase.auth().currentUser.uid
-      })
-    }).then(res => res.json())
+    firebase.functions().httpsCallable('gts_trade')({
+      tradeId
+    })
     .then(res => {
       console.log(res)
       this.loadGts();
@@ -199,14 +195,10 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   cancelListing(tradeId) {
-    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_cancel', {
-      method: 'POST',
-      body: JSON.stringify({
-        tradeId,
-        userId: firebase.auth().currentUser.uid
-      })
-    }).then(res => res.json())
-    .then(res => {
+    firebase.functions().httpsCallable('gts_cancel')({
+      tradeId
+    })
+    .then(_ => {
       // Deleted document
       window.location.reload();
     }).catch(() => {
@@ -345,14 +337,10 @@ class GlobalTradeSystem extends PolymerElement {
       const pkmn = this.$['pokemon-looking-for'].value;
       console.log('looking for', pkmn);
       // Send to GTS
-      fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_upload', {
-        method: 'POST',
-        body: JSON.stringify({
-          species: this.species,
-          lookingFor: pkmn,
-          user: firebase.auth().currentUser.uid
-        })
-      }).then(res => res.json())
+      firebase.functions().httpsCallable('gts_upload')({
+        species: this.species,
+        lookingFor: pkmn
+      })
       .then(res => {
         console.log(res)
         this.loadGts();

@@ -37,13 +37,9 @@ class DowsingMachine extends PolymerElement {
 
       firebase.auth().onAuthStateChanged((user) => {
         if (user) {
-          fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/dowse', {
-            method: 'POST',
-            body: JSON.stringify({
-              hiddenId,
-              userId: firebase.auth().currentUser.uid
-            })
-          }).then(res => res.json())
+          firebase.functions().httpsCallable('dowse')({
+            hiddenId
+          })
           .then(res => {
             console.log(res)
             this.$.card.innerHTML = res.html

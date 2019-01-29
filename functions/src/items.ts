@@ -151,33 +151,28 @@ const itemTransformationMap = {
   },
 }
 
-exports.use_item = functions.https.onRequest(async(request, response) => {
-  Utils.middleware(response)
-  const {userId, item, target} = JSON.parse(request.body)
+exports.use_item = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {item, target} = data
 
   if (itemTransformationMap[item] && itemTransformationMap[item].usable(target)) {
     const doc = await db.collection('users').doc(userId).get()
     if (!doc.exists) {
-      response.status(404);
-      return;
+      throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
 
     const {items, currentBadges} = doc.data()
     if (!items[item] || items[item] <= 0) {
       console.error(item, 'is not available for this user')
-      response.status(401).send({
-        html: 'Item cannot be found'
-      })
-      return;
+      throw new functions.https.HttpsError('invalid-argument', 
+        `Item ${item} cannot be found`);
     }
     items[item]-- // Remove item from your bag
 
     if (!currentBadges.includes(target)) {
       console.error('User does not have', target)
-      response.status(401).send({
-        html: 'Pokemon cannot be found'
-      })
-      return;
+      throw new functions.https.HttpsError('invalid-argument', 
+        `Pokemon ${target} cannot be found`);
     }
 
     const index = currentBadges.indexOf(target)
@@ -196,13 +191,12 @@ exports.use_item = functions.https.onRequest(async(request, response) => {
       timestamp: FieldValue.serverTimestamp(),
     })
 
-    response.status(200).send({
+    return {
       html: `Congratulations! Your ${transform.name1} has evolved into ${transform.name2}!` +
         `<br><img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${transform.badge}.png?alt=media" />`
-    })
+    }
   } else {
-    response.status(401).send({
-      html: 'There\'s a time and place for everything, but not now.'
-    })
+    throw new functions.https.HttpsError('invalid-argument', 
+        `There's a time and place for everything, but not now.`);
   }
 });

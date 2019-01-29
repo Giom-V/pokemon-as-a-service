@@ -92,18 +92,13 @@ class TrainerCard extends PolymerElement {
       this.$['trainer-classes'].querySelector(`#trainer-${this.settings.trainerClass}`).classList.add('selected')
     }
 
-    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/user_dowsing', {
-      method: 'POST',
-      body: JSON.stringify({
-        userId: firebase.auth().currentUser.uid,
+    firebase.functions().httpsCallable('user_dowsing')()
+      .then(res => {
+        // Okay.
+        this.$['items-found'].innerHTML = `Found ${res.data.join(', ')}`
+      }).catch(() => {
+        console.error('Error')
       })
-    }).then(res => res.json())
-    .then(res => {
-      // Okay.
-      this.$['items-found'].innerHTML = `Found ${res.data.join(', ')}`
-    }).catch(() => {
-      console.error('Error')
-    })
   }
 
   populateTrainerClasses() {
@@ -129,31 +124,22 @@ class TrainerCard extends PolymerElement {
     this.$['new-game'].onclick = () => {
       if (confirm('Delete my account? This cannot be reverted.')) {
         if (confirm('Are you really sure you want to delete your account?')) {
-          fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/npc', {
-            method: 'POST',
-            body: JSON.stringify({
-              userId: firebase.auth().currentUser.uid
+          firebase.functions().httpsCallable('npc')()
+            .then(res => {
+              // Okay.
+              window.location.href = 'http://google.com'
+            }).catch(() => {
+              console.error('Error')
+              alert('Error')
             })
-          }).then(res => res.json())
-          .then(res => {
-            // Okay.
-            window.location.href = 'http://google.com'
-          }).catch(() => {
-            console.error('Error')
-            alert('Error')
-          })
         }
       }
     }
 
     this.$['union'].onclick = () => {
-      fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/settings', {
-        method: 'POST',
-        body: JSON.stringify({
-          userId: firebase.auth().currentUser.uid,
-          union: this.$['union'].checked
-        })
-      }).then(res => res.json())
+      firebase.functions().httpsCallable('settings')({
+        union: this.$['union'].checked
+      })
       .then(res => {
         // Okay.
       }).catch(() => {
@@ -162,13 +148,9 @@ class TrainerCard extends PolymerElement {
     }
 
     this.$['pokeindex'].onclick = () => {
-      fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/settings', {
-        method: 'POST',
-        body: JSON.stringify({
-          userId: firebase.auth().currentUser.uid,
-          pokeindex: this.$['pokeindex'].checked
-        })
-      }).then(res => res.json())
+      firebase.functions().httpsCallable('settings')({
+        pokeindex: this.$['pokeindex'].checked
+      })
       .then(res => {
         // Okay.
       }).catch(() => {

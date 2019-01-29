@@ -237,14 +237,10 @@ class MyBag extends PolymerElement {
 
       document.getElementById('use-item-on-button').style.display = 'none'
       document.getElementById('use-item-on-msg').innerText = 'Using...'
-      fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/use_item', {
-        method: 'POST',
-        body: JSON.stringify({
-          item: this.useItem,
-          target: this.useItemOn,
-          userId: firebase.auth().currentUser.uid
-        })
-      }).then(res => res.json())
+      firebase.functions().httpsCallable('use_item')({
+        item: this.useItem,
+        target: this.useItemOn
+      })
       .then(res => {
         document.getElementById('use-item-on-list').style.display = 'none'
         document.getElementById('use-item-on-cancel').style.display = 'none'

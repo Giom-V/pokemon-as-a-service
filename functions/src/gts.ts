@@ -29,6 +29,7 @@ const tradeEvolutionsMap = {
   },
 }
 
+// Public function
 exports.gts_query = functions.https.onRequest(async (request, response) => {
   Utils.middleware(response)
   const {userId} = JSON.parse(request.body)
@@ -49,9 +50,8 @@ exports.gts_query = functions.https.onRequest(async (request, response) => {
   response.status(200).send(entries)
 })
 
-exports.gts_history = functions.https.onRequest(async (request, response) => {
-  Utils.middleware(response)
-  const {userId} = JSON.parse(request.body)
+exports.gts_history = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
   const entriesCreated = []
   const entriesCompleted = []
 
@@ -88,68 +88,58 @@ exports.gts_history = functions.https.onRequest(async (request, response) => {
     })
   })
 
-  response.status(200).send({
+  return {
     entriesCreated,
     entriesCompleted
-  })
+  }
 })
 
-exports.gts_upload = functions.https.onRequest(async (request, response) => {
-  Utils.middleware(response)
-  const {species, lookingFor, user} = JSON.parse(request.body)
+exports.gts_upload = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {species, lookingFor} = data
 
-  const doc = await db.collection('users').doc(user).get()
+  const doc = await db.collection('users').doc(userId).get()
   if (!doc.exists) {
-    response.status(404);
-    return;
+    throw new functions.https.HttpsError('invalid-argument', 'User does not exist')
   }
 
   const {currentBadges} = doc.data();
-  console.log(user, currentBadges, lookingFor)
+  console.log(userId, currentBadges, lookingFor)
 
   const speciesSearch = await db.collection('badges').where('species', '==', species).get()
   if (speciesSearch.empty) {
-    console.error('Looking for error')
-    response.status(400).send({
-      html: 'Trying to upload not a Pokemon'
-    })
-    return;
+    console.error('Offering error')
+    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${species} does not exist`)
   }
 
   const badge = speciesSearch.docs[0].id
   console.log('Creating listing for', badge)
   if (!currentBadges.includes(badge)) {
     console.error('User does not have mon')
-    response.status(400).send({
-      html: 'You do not have the Pokemon to trade'
-    })
-    return;
+    throw new functions.https.HttpsError('invalid-argument', `User does not have Pokemon ${species}`)
   }
 
   const lookingForSearch = await db.collection('badges').where('species', '==', lookingFor).get()
   if (lookingForSearch.empty) {
     console.error('Looking for error')
-    response.status(400).send({
-      html: 'Looking for not a Pokemon'
-    })
-    return;
+    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${species} does not exist`)
   }
   // Create listing
   const docRef = await db.collection('gts').add({
-    user,
+    userId,
     species,
     lookingFor,
     completed: false,
     timestampInitiated: FieldValue.serverTimestamp(),
   })
-  response.status(200).send({
+  return {
     html: `OK ${docRef.id}`
-  })
+  }
 });
 
-exports.gts_trade = functions.https.onRequest(async (request, response) => {
-  Utils.middleware(response)
-  const {tradeId, userId} = JSON.parse(request.body)
+exports.gts_trade = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {tradeId} = data
   let userBadges;
   console.log(tradeId, userId);
 
@@ -157,19 +147,14 @@ exports.gts_trade = functions.https.onRequest(async (request, response) => {
   await db.runTransaction(async (_) => {
     const currentUserDoc = await db.collection('users').doc(userId).get()
     if (!currentUserDoc.exists) {
-      response.status(404).send({
-        html: 'User does not exist'
-      })
-      return;
+      throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
 
     userBadges = currentUserDoc.data().currentBadges;
     console.log(userBadges);
     const gtsDoc = await db.collection('gts').doc(tradeId).get()
     if (!gtsDoc.exists) {
-      response.status(404).send({
-        html: 'Trade does not exist'
-      })
+      throw new functions.https.HttpsError('not-found', 'Trade does not exist');
     }
 
     const {species, lookingFor, user} = gtsDoc.data();
@@ -177,18 +162,12 @@ exports.gts_trade = functions.https.onRequest(async (request, response) => {
 
     const speciesSearch = await db.collection('badges').where('species', '==', species).get()
     if (!speciesSearch || speciesSearch.empty) {
-      response.status(404).send({
-          html: 'Trade species does not exist'
-      });
-      return;
+      throw new functions.https.HttpsError('not-found', 'Offered species does not exist');
     }
 
     const lookingForSearch = await db.collection('badges').where('species', '==', lookingFor).get()
     if (!lookingForSearch || lookingForSearch.empty) {
-      response.status(404).send({
-        html: 'Looking for species does not exist'
-      });
-      return;
+      throw new functions.https.HttpsError('not-found', 'Seeking species does not exist');
     }
 
     // Grant you a badge, remove the previous one
@@ -197,10 +176,7 @@ exports.gts_trade = functions.https.onRequest(async (request, response) => {
     console.log(currentUserPkmn, otherUserPkmn)
 
     if (!userBadges.includes(currentUserPkmn)) {
-      response.status(400).send({
-        html: 'User does not have that Pokemon'
-      })
-      return;
+      throw new functions.https.HttpsError('unavailable', 'User does not have this Pokemon');
     }
 
     userBadges.splice(userBadges.indexOf(currentUserPkmn), 1)
@@ -253,37 +229,31 @@ exports.gts_trade = functions.https.onRequest(async (request, response) => {
     })
   })
 
-  response.status(200).send({
+  return {
     html: 'Trade completed'
-  })
+  }
 });
 
-exports.gts_cancel = functions.https.onRequest(async (request, response) => {
-  Utils.middleware(response)
-  const {tradeId, userId} = JSON.parse(request.body)
+exports.gts_cancel = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {tradeId} = data
   console.log(tradeId, userId)
 
   const gtsDoc = await db.collection('gts').doc(tradeId).get()
   if (!gtsDoc.exists) {
-    response.status(404).send({
-      html: 'Trade ID not found'
-    });
-    return;
+    throw new functions.https.HttpsError('not-found', 'Trade ID not found');
   }
 
   const {user} = gtsDoc.data();
   if (user !== userId) {
-    response.status(400).send({
-      html: 'Cannot cancel this GTS listing'
-    });
-    return;
+    throw new functions.https.HttpsError('permission-denied', 'Cannot cancel this GTS listing');
   }
 
   const tradeIdRef = db.collection('gts').doc(tradeId)
   await db.runTransaction(async (transaction) => {
     return transaction.delete(tradeIdRef)
   })
-  response.status(200).send({
+  return {
     html: 'Trade removed'
-  })
+  }
 });

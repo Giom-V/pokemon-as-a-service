@@ -160,13 +160,9 @@ class PokeMart extends PolymerElement {
   }
 
   exchange(type) {
-    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/exchange', {
-      method: 'POST',
-      body: JSON.stringify({
-        type,
-        userId: firebase.auth().currentUser.uid
-      })
-    }).then(res => res.json())
+    firebase.functions().httpsCallable('exchange')({
+      type
+    })
     .then(() => {
       this.updateMartItems()
     })

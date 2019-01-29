@@ -136,13 +136,9 @@ class MyPokemon extends PolymerElement {
 
   hatchEgg(key) {
     console.log('Hatching', key);
-    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/hatch', {
-      method: 'POST',
-      body: JSON.stringify({
-        key,
-        userId: firebase.auth().currentUser.uid
-      })
-    }).then(res => res.json())
+    firebase.functions().httpsCallable('hatch')({
+      key
+    })
     .then(res => {
       console.log(res)
       const eggCard = this.$.hatch;

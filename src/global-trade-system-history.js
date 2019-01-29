@@ -47,35 +47,31 @@ class GlobalTradeSystemHistory extends PolymerElement {
 
   loadTrades() {
     const userId = firebase.auth().currentUser.uid;
-    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_history', {
-      method: 'POST',
-      body: JSON.stringify({
-        userId
-      })
-    }).then(res => res.json())
-    .then(res => {
-      const {entriesCreated, entriesCompleted} = res
-      let html = '<b>My created trades</b><br>'
-      if (!entriesCreated.length) {
-        html += 'No trades found.<br>Try using the GTS to initiate trades!<br>'
-      }
-      entriesCreated.forEach(entry => {
-        const {species, lookingFor, timestampInitiated} = entry
-        const date = new Date(timestampInitiated._seconds * 1000).toDateString()
-        html += `<li>Traded <b>${species}</b> for <b>${lookingFor}</b> on ${date}</li>`
-      })
 
-      html += '<br><br><b>My completed trades</b><br>'
-      if (!entriesCompleted.length) {
-        html += `No trades found.<br>Try searching the GTS for new trades!<br>`
-      }
-      entriesCompleted.forEach(entry => {
-        const {species, lookingFor, timestampCompleted} = entry;
-        const date = new Date(timestampCompleted._seconds * 1000).toDateString()
-        html += `<li>Traded <b>${lookingFor}</b> for <b>${species}</b> on ${date}</li>`
+    firebase.functions().httpsCallable('gts_history')()
+      .then(res => {
+        const {entriesCreated, entriesCompleted} = res.data
+        let html = '<b>My created trades</b><br>'
+        if (!entriesCreated.length) {
+          html += 'No trades found.<br>Try using the GTS to initiate trades!<br>'
+        }
+        entriesCreated.forEach(entry => {
+          const {species, lookingFor, timestampInitiated} = entry
+          const date = new Date(timestampInitiated._seconds * 1000).toDateString()
+          html += `<li>Traded <b>${species}</b> for <b>${lookingFor}</b> on ${date}</li>`
+        })
+
+        html += '<br><br><b>My completed trades</b><br>'
+        if (!entriesCompleted.length) {
+          html += `No trades found.<br>Try searching the GTS for new trades!<br>`
+        }
+        entriesCompleted.forEach(entry => {
+          const {species, lookingFor, timestampCompleted} = entry;
+          const date = new Date(timestampCompleted._seconds * 1000).toDateString()
+          html += `<li>Traded <b>${lookingFor}</b> for <b>${species}</b> on ${date}</li>`
+        })
+        this.$.tradeList.innerHTML += html
       })
-      this.$.tradeList.innerHTML += html
-    })
   }
 
   ready() {

@@ -39,9 +39,9 @@ exports.create_user = functions.https.onRequest(async(request, response) => {
   })
 });
 
-exports.settings = functions.https.onRequest(async (request, response) => {
-  Utils.middleware(response)
-  const {userId, union, pokeindex} = JSON.parse(request.body)
+exports.settings = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {union, pokeindex} = data
 
   const usersRef = db.collection('users').doc(userId);
   if (union !== undefined) {
@@ -78,9 +78,9 @@ exports.settings = functions.https.onRequest(async (request, response) => {
       currentBadges
     })
 
-    response.status(200).send({
+    return {
       html: 'ok'
-    })
+    }
   }
 
   if (pokeindex !== undefined) {
@@ -88,28 +88,28 @@ exports.settings = functions.https.onRequest(async (request, response) => {
       'settings.pokeindex': pokeindex
     })
 
-    response.status(200).send({
+    return {
       html: 'ok'
-    })
+    }
   }
+
+  throw new functions.https.HttpsError('invalid-argument', 'That is not a valid setting');
 })
 
-exports.npc = functions.https.onRequest(async (request, response) => {
-  Utils.middleware(response)
-  const {userId} = JSON.parse(request.body)
+exports.npc = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
 
   const doc = await db.collection('users').doc(userId).get()
   await db.collection('users').doc(`npc-${userId}`).set(doc.data())
   await db.collection('users').doc(userId).delete()
 
-  response.status(200).send({
+  return {
     html: 'You have reset your account.'
-  })
+  }
 });
 
-exports.user_dowsing = functions.https.onRequest(async (request, response) => {
-  Utils.middleware(response)
-  const {userId} = JSON.parse(request.body)
+exports.user_dowsing = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid 
 
   const doc = await db.collection('users').doc(userId).get()
   const {hiddenItemsFound} = doc.data()
@@ -126,14 +126,13 @@ exports.user_dowsing = functions.https.onRequest(async (request, response) => {
     }
   })
 
-  response.status(200).send({
+  return {
     data: itemsFound
-  })
-})
+  }
+});
 
-exports.user_pokedex = functions.https.onRequest(async (request, response) => {
-  Utils.middleware(response)
-  const {userId} = JSON.parse(request.body)
+exports.user_pokedex = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
 
   const pokemonSet = new Set()
 
@@ -174,7 +173,7 @@ exports.user_pokedex = functions.https.onRequest(async (request, response) => {
   })
   console.log(pokemonSet)
 
-  response.status(200).send({
+  return {
     data: Array.from(pokemonSet)
-  })
+  }
 })

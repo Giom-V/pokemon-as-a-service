@@ -202,13 +202,9 @@ class PokeEncounters extends PolymerElement {
     // Get all pokemon of the given type
     const group = this.pokeballToCategory(pokeball);
 
-    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/throw', {
-      method: 'POST',
-      body: JSON.stringify({
-        pokeball,
-        userId: firebase.auth().currentUser.uid
-      })
-    }).then(res => res.json())
+    firebase.functions().httpsCallable('throw')({
+      pokeball
+    })
     .then(res => {
       console.log(res)
       this.$['encounter-response'].innerHTML = res.html

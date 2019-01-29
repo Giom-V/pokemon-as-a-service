@@ -10,19 +10,17 @@ const RATES = {
   masterball: 5,
 }
 
-exports.exchange = functions.https.onRequest(async (request, response) => {
-  Utils.middleware(response)
-  const {type, userId} = JSON.parse(request.body)
+exports.exchange = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {type} = data
 
   if (!RATES[type]) {
-    response.status(404)
-    return;
+    throw new functions.https.HttpsError('invalid-argument', 'Exchange rate is invalid');
   }
 
   const doc = await db.collection('users').doc(userId).get()
   if (!doc.exists) {
-    response.status(404)
-    return;
+    throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
   }
 
   const {items} = doc.data()
@@ -36,14 +34,11 @@ exports.exchange = functions.https.onRequest(async (request, response) => {
     await db.collection('users').doc(userId).update({
       'items': items
     })
-    response.status(200).send({
+    return {
       html: 'Exchanged'
-    })
+    }
   } else {
     console.error('Need more Pokeballs')
-    response.status(400).send({
-      html: 'Need more Pokeballs'
-    })
-    return;
+    throw new functions.https.HttpsError('out-of-range', 'Need more Pokeballs');
   }
 });
