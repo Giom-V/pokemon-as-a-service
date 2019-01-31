@@ -71,6 +71,23 @@ exports.gts_history = functions.https.onCall(async (data, context) => {
     })
   })
 
+  // For compat
+  const userIdCreated = await db.collection('gts')
+  .where('userId', '==', userId)
+  .where('completed', '==', true)
+  .orderBy('timestampInitiated')
+  .get()
+
+  userIdCreated.forEach(doc => {
+    const {species, lookingFor, timestampInitiated} = doc.data()
+    entriesCreated.push({
+      species,
+      lookingFor,
+      timestampInitiated,
+      tradeId: doc.id
+    })
+  })
+
   // Now do it for the set of users
   const userCompleted = await db.collection('gts')
     .where('user2', '==', userId)
@@ -126,7 +143,7 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
   }
   // Create listing
   const docRef = await db.collection('gts').add({
-    userId,
+    user: userId,
     species,
     lookingFor,
     completed: false,
@@ -157,7 +174,11 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     if (!gtsDoc.exists) {
       throw new functions.https.HttpsError('not-found', 'Trade does not exist');
     }
-    const {species, lookingFor, user} = gtsDoc.data();
+    const {species, lookingFor} = gtsDoc.data();
+    let {user} = gtsDoc.data()
+    if (!user) {
+      user = gtsDoc.data().userId // Compat
+    }
     console.log(species, lookingFor, user)
 
     const speciesSearch = await db.collection('badges').where('species', '==', species).get()
@@ -248,7 +269,7 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
   }
 
   const {user} = gtsDoc.data();
-  if (user !== userId) {
+  if (user !== userId && gtsDoc.data().userId !== userId) {
     throw new functions.https.HttpsError('permission-denied', 'Cannot cancel this GTS listing');
   }
 
