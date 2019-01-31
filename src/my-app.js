@@ -95,6 +95,7 @@ class MyApp extends PolymerElement {
           <iron-selector selected="[[page]]" attr-for-selected="name" class="drawer-list" role="navigation">
             <a name="box" href="[[rootPath]]box">Pokemon</a>
             <a name="box-release" href="[[rootPath]]box-release">&emsp;Release</a>
+            <a name="pokedex" href="[[rootPath]]pokedex">Pokedex</a>
             <a name="bag" href="[[rootPath]]bag">Bag</a>
             <a name="mart" href="[[rootPath]]mart">Mart</a>
             <a name="encounters" href="[[rootPath]]encounters">Encounters</a>
@@ -120,6 +121,7 @@ class MyApp extends PolymerElement {
           <iron-pages selected="[[page]]" attr-for-selected="name" role="main">
             <my-pokemon id="page-box" name="box"></my-pokemon>
             <my-pokemon-duplicates id="page-box-release" name="box-release"></my-pokemon-duplicates>
+            <my-pokedex id="page-pokedex" name="pokedex"></my-pokedex>
             <my-bag id="page-bag" name="bag"></my-bag>
             <poke-mart id="page-mart" name="mart"></poke-mart>
             <poke-encounters id="page-encounters" name="encounters"></poke-encounters>
@@ -169,6 +171,7 @@ class MyApp extends PolymerElement {
         'encounters',
         'gts',
         'gts-history',
+        'pokedex',
         'trainer',
         'trainer-list',
         'about',
@@ -212,6 +215,9 @@ class MyApp extends PolymerElement {
         break;
       case 'gts-history':
         import('./global-trade-system-history.js');
+        break;
+      case 'pokedex':
+        import('./my-pokedex.js');
         break;
       case 'trainer':
         import('./trainer-card.js');
@@ -293,6 +299,9 @@ class MyApp extends PolymerElement {
     }
     if (this.$['page-trainer'].updateSettings) {
       this.$['page-trainer'].updateSettings(data)
+    }
+    if (this.$['page-pokedex'].updatePokemon) {
+      this.$['page-pokedex'].updatePokemon(data);
     }
   }
 
