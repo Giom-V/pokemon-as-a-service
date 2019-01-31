@@ -140,9 +140,9 @@ class MyPokemon extends PolymerElement {
       key
     })
     .then(res => {
-      console.log(res)
+      console.log(res.data)
       const eggCard = this.$.hatch;
-      eggCard.innerHTML = res.html;
+      eggCard.innerHTML = res.data.html;
     })
   }
 

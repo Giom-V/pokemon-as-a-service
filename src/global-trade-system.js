@@ -108,7 +108,6 @@ class GlobalTradeSystem extends PolymerElement {
         })
       }).then(res => res.json())
       .then(querySnapshot => {
-        console.log(querySnapshot);
         querySnapshot.forEach(doc => {
           const data = doc.data;
           data.id = doc.id;
@@ -164,7 +163,7 @@ class GlobalTradeSystem extends PolymerElement {
             })
             this.getPokemonId(data.lookingFor)
               .then(badgeId => {
-                if (this.currentBadges.includes(badgeId) && data.user != userId) {
+                if (this.currentBadges && this.currentBadges.includes(badgeId) && data.user != userId) {
                   this.$.listings.querySelector(`#btn-${data.id}`).disabled = false;
                 }
               })
@@ -189,7 +188,7 @@ class GlobalTradeSystem extends PolymerElement {
       tradeId
     })
     .then(res => {
-      console.log(res)
+      console.log(res.data)
       this.loadGts();
     })
   }
@@ -258,6 +257,7 @@ class GlobalTradeSystem extends PolymerElement {
     }
 
     this.$.pokemon.innerHTML = pokemonList;
+    this.loadGts()
   }
 
   updateListing() {
@@ -342,7 +342,7 @@ class GlobalTradeSystem extends PolymerElement {
         lookingFor: pkmn
       })
       .then(res => {
-        console.log(res)
+        console.log(res.data)
         this.loadGts();
       })
     }

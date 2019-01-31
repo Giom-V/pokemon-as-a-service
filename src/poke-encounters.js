@@ -206,11 +206,11 @@ class PokeEncounters extends PolymerElement {
       pokeball
     })
     .then(res => {
-      console.log(res)
-      this.$['encounter-response'].innerHTML = res.html
+      console.log(res.data)
+      this.$['encounter-response'].innerHTML = res.data.html
     }).catch(err => {
       console.error(err)
-      this.$['encounter-response'].innerHTML = 'Something went wrong'
+      this.$['encounter-response'].innerHTML = err.message
     })
   }
 

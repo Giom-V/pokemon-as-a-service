@@ -125,7 +125,7 @@ class TrainerCard extends PolymerElement {
       if (confirm('Delete my account? This cannot be reverted.')) {
         if (confirm('Are you really sure you want to delete your account?')) {
           firebase.functions().httpsCallable('npc')()
-            .then(res => {
+            .then(_ => {
               // Okay.
               window.location.href = 'http://google.com'
             }).catch(() => {
@@ -140,7 +140,7 @@ class TrainerCard extends PolymerElement {
       firebase.functions().httpsCallable('settings')({
         union: this.$['union'].checked
       })
-      .then(res => {
+      .then(_ => {
         // Okay.
       }).catch(() => {
         console.error('Error')
@@ -151,7 +151,7 @@ class TrainerCard extends PolymerElement {
       firebase.functions().httpsCallable('settings')({
         pokeindex: this.$['pokeindex'].checked
       })
-      .then(res => {
+      .then(_ => {
         // Okay.
       }).catch(() => {
         console.error('Error')

@@ -115,7 +115,7 @@ class MyPokemonDuplicates extends PolymerElement {
         pokemon: badgeId
       })
       .then(res => {
-        const {html} = res;
+        const {html} = res.data;
         document.getElementById('release-text').innerHTML = html;
         document.getElementById('release-dismiss').innerText = 'Done';
       })

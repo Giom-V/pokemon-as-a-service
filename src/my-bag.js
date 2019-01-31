@@ -246,7 +246,7 @@ class MyBag extends PolymerElement {
         document.getElementById('use-item-on-cancel').style.display = 'none'
         document.getElementById('use-item-on-button').style.display = 'none'
         document.getElementById('use-item-on-cool-beans').style.display = 'block'
-        document.getElementById('use-item-on-msg').innerHTML = res.html
+        document.getElementById('use-item-on-msg').innerHTML = res.data.html
       }).catch(() => {
         document.getElementById('use-item-on-msg').innerText = 'An error occurred'
         console.error('Error using item')

@@ -46,8 +46,6 @@ class GlobalTradeSystemHistory extends PolymerElement {
   }
 
   loadTrades() {
-    const userId = firebase.auth().currentUser.uid;
-
     firebase.functions().httpsCallable('gts_history')()
       .then(res => {
         const {entriesCreated, entriesCompleted} = res.data

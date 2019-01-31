@@ -42,10 +42,10 @@ class DowsingMachine extends PolymerElement {
           })
           .then(res => {
             console.log(res)
-            this.$.card.innerHTML = res.html
+            this.$.card.innerHTML = res.data.html
           }).catch(err => {
             console.error(err)
-            this.$.card.innerHTML = 'Something went wrong'
+            this.$.card.innerHTML = err.message
           })
         } else {
           // Don't do anything.
