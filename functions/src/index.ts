@@ -23,6 +23,7 @@ exports.use_item = items.use_item
 
 const mart = require('./mart')
 exports.exchange = mart.exchange
+exports.exchange_inverse = mart.exchange_inverse
 
 const pokemon = require('./pokemon')
 exports.hatch = pokemon.hatch

@@ -42,3 +42,36 @@ exports.exchange = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('out-of-range', 'Need more Pokeballs');
   }
 });
+
+exports.exchange_inverse = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {type} = data
+
+  if (!RATES[type]) {
+    throw new functions.https.HttpsError('invalid-argument', 'Exchange rate is invalid');
+  }
+
+  const doc = await db.collection('users').doc(userId).get()
+  if (!doc.exists) {
+    throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
+  }
+
+  const {items} = doc.data()
+  if (items[type] >= 1) {
+    items[type] -= 1;
+    if (!items.pokeball) {
+      items.pokeball = RATES[type]
+    } else {
+      items.pokeball += RATES[type];
+    }
+    await db.collection('users').doc(userId).update({
+      'items': items
+    })
+    return {
+      html: 'Exchanged'
+    }
+  } else {
+    console.error('Need more Pokeballs')
+    throw new functions.https.HttpsError('out-of-range', `Need more balls of type ${type}`);
+  }
+});

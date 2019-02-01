@@ -75,6 +75,16 @@ class PokeMart extends PolymerElement {
         <paper-button raised id="mart-master" disabled>
           Exchange 5 Pokeballs for 1 Master Ball</paper-button>
         <br><br>
+
+        <paper-button raised id="mart-great-inv" disabled>
+          Exchange 1 Great Ball for 2 Pokeballs
+        </paper-button><br><br>
+        <paper-button raised id="mart-ultra-inv" disabled>
+          Exchange 1 Ultra Ball for 3 Pokeballs
+        </paper-button><br><br>
+        <paper-button raised id="mart-master-inv" disabled>
+          Exchange 1 Master Ball for 5 Pokeballs</paper-button>
+        <br><br>
       </div>
     `;
   }
@@ -137,6 +147,10 @@ class PokeMart extends PolymerElement {
     this.$['mart-great'].disabled = (this.pokeballs < this.RATE_GREAT);
     this.$['mart-ultra'].disabled = (this.pokeballs < this.RATE_ULTRA);
     this.$['mart-master'].disabled = (this.pokeballs < this.RATE_MASTER);
+
+    this.$['mart-great-inv'].disabled = (this.greatballs < 1);
+    this.$['mart-ultra-inv'].disabled = (this.ultraballs < 1);
+    this.$['mart-master-inv'].disabled = (this.masterballs < 1);
   }
 
   getItemIcon(key) {
@@ -161,6 +175,15 @@ class PokeMart extends PolymerElement {
 
   exchange(type) {
     firebase.functions().httpsCallable('exchange')({
+      type
+    })
+    .then(() => {
+      this.updateMartItems()
+    })
+  }
+
+  exchangeInverse(type) {
+    firebase.functions().httpsCallable('exchange_inverse')({
       type
     })
     .then(() => {
@@ -195,6 +218,16 @@ class PokeMart extends PolymerElement {
     };
     this.$['mart-master'].onclick = () => {
       this.exchangeMaster();
+    }
+
+    this.$['mart-great-inv'].onclick = () => {
+      this.exchangeInverse('greatball');
+    };
+    this.$['mart-ultra'].onclick = () => {
+      this.exchangeInverse('ultraball');
+    };
+    this.$['mart-master'].onclick = () => {
+      this.exchangeInverse('masterball');
     }
   }
 }
