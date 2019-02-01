@@ -60,6 +60,7 @@ class MyBag extends PolymerElement {
           greatball: 'balls',
           ultraball: 'balls',
           masterball: 'balls',
+          safariball: 'balls',
           firestone: 'items',
           leafstone: 'items',
           thunderstone: 'items',

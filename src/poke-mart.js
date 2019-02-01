@@ -223,10 +223,10 @@ class PokeMart extends PolymerElement {
     this.$['mart-great-inv'].onclick = () => {
       this.exchangeInverse('greatball');
     };
-    this.$['mart-ultra'].onclick = () => {
+    this.$['mart-ultra-inv'].onclick = () => {
       this.exchangeInverse('ultraball');
     };
-    this.$['mart-master'].onclick = () => {
+    this.$['mart-master-inv'].onclick = () => {
       this.exchangeInverse('masterball');
     }
   }

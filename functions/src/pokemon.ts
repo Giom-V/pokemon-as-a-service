@@ -8,7 +8,8 @@ const GROUP = {
   pokeball: 'common',
   greatball: 'uncommon',
   ultraball: 'rare',
-  masterball: 'legendary'
+  masterball: 'legendary',
+  safariball: 'safari',
 }
 
 // Gotta remove the egg, gotta add a new badge
@@ -54,6 +55,10 @@ exports.throw = functions.https.onCall(async (data, context) => {
   let items;
 
   const group = GROUP[pokeball]
+
+  if (!group) {
+    throw new functions.https.HttpsError('invalid-argument', `Category of Pokemon ${group} is invalid`);
+  }
 
   const doc = await db.collection('users').doc(userId).get()
   if (!doc.exists) {

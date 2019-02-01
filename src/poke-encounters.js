@@ -74,6 +74,8 @@ class PokeEncounters extends PolymerElement {
                 x<span id="item-count-ultraball">[[ultraballs]]</span>
             <img id="item-icon-masterball" class="item-icon" title="masterball" />
                 x<span id="item-count-masterball">[[masterballs]]</span>
+            <img id="item-icon-safariball" class="item-icon" title="safariball" />
+              x<span id="item-count-safariball">[[safariballs]]</span>
         </div>
 
         <paper-button raised id="btn-throw" class="hidden">
@@ -105,6 +107,10 @@ class PokeEncounters extends PolymerElement {
           type: Number,
           value: 0
       },
+      safariballs: {
+        type: Number,
+        value: 0
+      },
       selectedItem: {
           type: Object,
           value: {
@@ -131,6 +137,8 @@ class PokeEncounters extends PolymerElement {
         this.ultraballs = value;
       } else if (key === 'masterball') {
         this.masterballs = value;
+      } else if (key === 'safariball') {
+        this.safariballs = value;
       }
     }
   }
@@ -160,6 +168,9 @@ class PokeEncounters extends PolymerElement {
       this.storage.ref('badges/potw-item-masterball.png').getDownloadURL().then(url => {
         this.$['item-icon-masterball'].src = url;
       });
+      this.storage.ref('badges/potw-item-safariball.png').getDownloadURL().then(url => {
+        this.$['item-icon-safariball'].src = url;
+      });
   }
 
   readyPokeball(element) {
@@ -179,6 +190,7 @@ class PokeEncounters extends PolymerElement {
         greatball: 'uncommon',
         ultraball: 'rare',
         masterball: 'legendary',
+        safariball: 'safari',
     }[pokeball];
   }
 
