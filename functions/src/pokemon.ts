@@ -152,10 +152,17 @@ exports.release = functions.https.onCall(async (data, context) => {
     'potw-071',
     'potw-085',
     'potw-113',
+    'potw-124',
     'potw-125',
+    'potw-126',
+    'potw-144',
+    'potw-145',
+    'potw-146',
     'potw-147',
     'potw-148',
     'potw-149',
+    'potw-150',
+    'potw-151',
   ]
 
   const rewardGreat = [
@@ -169,10 +176,24 @@ exports.release = functions.https.onCall(async (data, context) => {
     'potw-030',
     'potw-033',
     'potw-053',
+    'potw-060',
     'potw-064',
     'potw-080',
     'potw-082',
+    'potw-113',
     'potw-114',
+    'potw-115',
+    'potw-130',
+    'potw-134',
+    'potw-135',
+    'potw-136',
+    'potw-137',
+    'potw-138',
+    'potw-139',
+    'potw-140',
+    'potw-141',
+    'potw-142',
+    'potw-143',
   ]
 
   let item = 'pokeball'
