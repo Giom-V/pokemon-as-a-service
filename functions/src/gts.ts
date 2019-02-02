@@ -158,6 +158,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {tradeId} = data
   console.log(tradeId, userId);
+  let html = ''
 
   // Wrap the entire operation in a single transaction
   // The MERCHANT actively trades the SEEKING pokemon
@@ -210,8 +211,17 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     merchantCurrentBadges.splice(merchantCurrentBadges.indexOf(seekingPkmn), 1)
     if (tradeEvolutionsMap[offeredPkmn]) {
       // Evolve Pokemon first
-      merchantCurrentBadges.push(tradeEvolutionsMap[offeredPkmn].badge)
+      const tradeEvoDetails = tradeEvolutionsMap[offeredPkmn]
+      merchantCurrentBadges.push(tradeEvoDetails.badge)
+      html += `Instead of receiving ${tradeEvoDetails.name1}, a ${tradeEvoDetails.name2} arrived.<br>`
       console.log('Evolving other Pokemon as it arrives')
+      // Push to items database
+      await db.collection('items-history').add({
+        item: 'Link Cable',
+        userId,
+        offeredPkmn,
+        timestamp: FieldValue.serverTimestamp(),
+      })
     } else {
       merchantCurrentBadges.push(offeredPkmn)
     }
@@ -230,6 +240,13 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       // Evolve Pokemon first
       sellerCurrentBadges.push(tradeEvolutionsMap[seekingPkmn].badge)
       console.log('Evolving your Pokemon as it leaves')
+      // Push to items database
+      await db.collection('items-history').add({
+        item: 'Link Cable',
+        userId: user,
+        seekingPkmn,
+        timestamp: FieldValue.serverTimestamp(),
+      })
     } else {
       sellerCurrentBadges.push(seekingPkmn)
     }
@@ -254,7 +271,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
   })
 
   return {
-    html: 'Trade completed'
+    html: html + 'Trade completed'
   }
 });
 
