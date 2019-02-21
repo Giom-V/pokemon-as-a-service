@@ -41,7 +41,7 @@ db.collection('users').get().then(querySnapshot => {
     })
     
     console.log('--- Pokemon ---')
-    console.log(pokemon)
+    console.log(new Map([...pokemon.entries()].sort()))
     console.log('--- Items ---')
     console.log(itemMap)
 })
