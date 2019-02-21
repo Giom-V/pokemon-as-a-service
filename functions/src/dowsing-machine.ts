@@ -85,7 +85,7 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
 
   if (hiddenItemsFound.includes(hiddenItem)) {
     throw new functions.https.HttpsError('already-exists', 
-      'You spot the footprints where the Pokemon once was.');
+      'You return to the area. You spot the footprints where the Pokemon once was.');
   } else {
     currentBadges.push(pokemon);
     hiddenItemsFound.push(hiddenItem);
@@ -97,6 +97,13 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
     const {species} = badgeDoc.data();
     console.log(pokemon);
     const url = Utils.getPokemonBadge(pokemon)
+    if (hiddenItem === 'mKB5KRO0zXgdYRX5IT9u') {
+      return {
+        html: `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/potw-mail-mewtwo.png?alt=media&token=1c234f2c-76bc-4d1b-8541-256aea6f7f76" /><br>` +
+          `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-150.png?alt=media&token=dab69ba4-6f3a-4407-94e1-30186b64bd66" /><br>` +
+          `Mewtwo has appeared in front of you. It seems intrigued by you.`
+      }
+    }
     return {
       html: `You found a wild ${species}! Looks like it wants to stay with you.<br>
         <img src="${url}" title="${species}" />`
