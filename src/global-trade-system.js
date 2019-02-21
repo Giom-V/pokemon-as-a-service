@@ -76,7 +76,7 @@ class GlobalTradeSystem extends PolymerElement {
         Pokemon that they would like in return. If two trainers find a match, your Pokemon are traded!
       </div>
 
-      <div id="my-listing" class="card">
+      <div id="my-collection" class="card">
         <p>You currently don't have any Pokemon in the GTS.</p>
         <p><b>Add one of your Pokemon below</b></p>
         <div id="pokemon"></div>
@@ -86,6 +86,8 @@ class GlobalTradeSystem extends PolymerElement {
         <span id="pokemon-listing"></span><br>
         <paper-button raised id="btn-push">Create listing</paper-button>
       </div>
+
+      <div id="my-listing" class="card"></div>
 
       <input id="filter-offering" placeholder="Trades offering..." type="search" />
       <input id="filter-seeking" placeholder="Trades seeking..." type="search" />
@@ -108,12 +110,16 @@ class GlobalTradeSystem extends PolymerElement {
         })
       }).then(res => res.json())
       .then(querySnapshot => {
+        this.$['my-collection'].style.display = 'block'
+        this.$['my-listing'].style.display = 'none'
         querySnapshot.forEach(doc => {
           const data = doc.data;
           data.id = doc.id;
 
           if (data.user === userId) {
             // Add user details
+            this.$['my-collection'].style.display = 'none'
+            this.$['my-listing'].style.display = 'block'
             this.$['my-listing'].innerHTML = `<p>You have a Pokemon in the GTS</p>
               <img title="${data.species}" id="img-u-${data.id}" />
               <br>
@@ -188,8 +194,13 @@ class GlobalTradeSystem extends PolymerElement {
       tradeId
     })
     .then(res => {
-      console.log(res.data)
+      // Show this in a dialog
+      document.getElementById('gts-dialog').open();
+      document.getElementById('gts-dialog-text').innerHTML = res.data.html
       this.loadGts();
+    }).catch(err => {
+      document.getElementById('gts-dialog').open();
+      document.getElementById('gts-dialog-text').innerHTML = err
     })
   }
 
@@ -199,9 +210,10 @@ class GlobalTradeSystem extends PolymerElement {
     })
     .then(_ => {
       // Deleted document
-      window.location.reload();
+      this.loadGts();
     }).catch(() => {
-      console.error('Error canceling listing')
+      document.getElementById('gts-dialog').open();
+      document.getElementById('gts-dialog-text').innerHTML = 'Error canceling listing'
     })
   }
 
@@ -226,7 +238,13 @@ class GlobalTradeSystem extends PolymerElement {
     if (data.settings && data.settings.pokeindex) {
       this.currentBadges.sort()
     }
+    this.showPokemon(this.currentBadges)
+    this.loadGts()
+  }
 
+  showPokemon(badges) {
+    this.$['my-collection'].style.display = 'block'
+    this.$['my-listing'].style.display = 'none'
     // my-pokemon.js
     let pokemonList = '';
     for (const badge of this.currentBadges) {
@@ -257,7 +275,6 @@ class GlobalTradeSystem extends PolymerElement {
     }
 
     this.$.pokemon.innerHTML = pokemonList;
-    this.loadGts()
   }
 
   updateListing() {
@@ -353,6 +370,11 @@ class GlobalTradeSystem extends PolymerElement {
 
     this.$['filter-seeking'].oninput = () => {
       this.performFilter()
+    }
+
+    // Add a clear-out feature to GTS dialog
+    document.getElementById('gts-dialog-dismiss').onclick = () => {
+      document.getElementById('gts-dialog-text').innerHTML = '...'
     }
   }
 }
