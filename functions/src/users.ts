@@ -63,13 +63,17 @@ exports.settings = functions.https.onCall(async (data, context) => {
       {'potw-022': 'JqNuY67CiTKjBNAtzZkC'},
       {'potw-023': 'n89XJFUPTdtnGRglU5jw'},
       {'potw-024': '8RIuQ1HTjCpZWt6CDu7r'},
+      {'potw-025': 'lrxq6eKpisAlzsv9WjFo'},
+      {'potw-026': 'HBZ3TjQ0jAG2uBI634gq'},
+      {'potw-027': 'SyjNwlD95bCgWVeG2J9t'},
     ]
     if (union) {
       mailingBadges.forEach(badge => {
-        const key = Object.keys(badge)[0]
+        const key = Object.keys(badge)[0] // potw-010
+        const value = Object.values(badge)[0] // SjJ2qGhv793FmQ9Kg97D
         if (!hiddenItemsFound.includes(key)) {
-          currentBadges.push(badge)
-          hiddenItemsFound.push(key)
+          currentBadges.push(key)
+          hiddenItemsFound.push(value)
         }
       })
     }
@@ -141,22 +145,24 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
   const userDoc = await db.collection('users').doc(userId).get()
   const {currentBadges, releasedBadges} = userDoc.data()
 
-  currentBadges.forEach(badge => {
-    pokemonSet.add(badge)
-  })
-  console.log(pokemonSet)
+  if (currentBadges.length) {
+    currentBadges.forEach(badge => {
+      pokemonSet.add(badge)
+    })
+  }
 
-  releasedBadges.forEach(badge => {
-    pokemonSet.add(badge)
-  })
-  console.log(pokemonSet)
+  if (releasedBadges && releasedBadges.length) {
+    releasedBadges.forEach(badge => {
+      pokemonSet.add(badge)
+    })
+  }
   
-  const gtsDoc = await db.collection('gts')
+  const createdGtsTrades = await db.collection('gts')
     .where('completed', '==', true)
     .where('user', '==', userId)
     .get()
 
-  await gtsDoc.forEach(async (snapshot) => {
+  await createdGtsTrades.forEach(async (snapshot) => {
     const {species} = snapshot.data()
     const pokemonLookup = await db.collection('badges')
       .where('species', '==', species)
@@ -164,7 +170,20 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
     const badgeId = pokemonLookup.docs[0].id
     pokemonSet.add(badgeId)
   })
-  console.log(pokemonSet)
+
+  const completedGtsTrades = await db.collection('gts')
+    .where('completed', '==', true)
+    .where('user2', '==', userId)
+    .get()
+
+  await completedGtsTrades.forEach(async (snapshot) => {
+    const {species} = snapshot.data()
+    const pokemonLookup = await db.collection('badges')
+      .where('species', '==', species)
+      .get()
+    const badgeId = pokemonLookup.docs[0].id
+    pokemonSet.add(badgeId)
+  })
   
   const itemsDoc = await db.collection('items-history')
     .where('userId', '==', userId)
