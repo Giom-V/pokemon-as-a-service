@@ -36,8 +36,11 @@ class TrainerCard extends PolymerElement {
           border: solid 1px black;
         }
 
-        #items-found {
-          display:none;
+        #items-found img {
+          width: 40px;
+          height:40px;
+          margin-right:24px;
+          margin-top: 4px;
         }
       </style>
 
@@ -94,10 +97,15 @@ class TrainerCard extends PolymerElement {
 
     firebase.functions().httpsCallable('user_dowsing')()
       .then(res => {
-        // Okay.
-        this.$['items-found'].innerHTML = `Found ${res.data.join(', ')}`
-      }).catch(() => {
-        console.error('Error')
+        this.$['items-found'].innerHTML = 'Found these items:<br>'
+        res.data.data.forEach(hiddenItem => {
+          this.$['items-found'].innerHTML += `<a href='/dowsing?${hiddenItem.id}'>` +
+            `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${hiddenItem.badge}.png?alt=media' />` +
+            `</a>`
+        })
+      }).catch(e => {
+        this.$['items-found'].innerHTML = 'Error gathering hidden items.'
+        console.error('Error', e)
       })
   }
 

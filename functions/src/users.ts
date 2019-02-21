@@ -128,7 +128,10 @@ exports.user_dowsing = functions.https.onCall(async (data, context) => {
 
   hiddenItems.forEach(snapshot => {
     if (hiddenItemsFound.includes(snapshot.id)) {
-      itemsFound.push(snapshot.id)
+      itemsFound.push({
+        id: snapshot.id,
+        badge: snapshot.data().badge,
+      })
     }
   })
 
