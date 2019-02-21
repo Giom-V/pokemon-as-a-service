@@ -175,12 +175,18 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     if (!gtsDoc.exists) {
       throw new functions.https.HttpsError('not-found', 'Trade does not exist');
     }
-    const {species, lookingFor} = gtsDoc.data();
+    const {species, lookingFor, completed, user2} = gtsDoc.data();
+    if (completed) {
+      throw new functions.https.HttpsError('failed-precondition', 'Trade has already been done');
+    }
     let {user} = gtsDoc.data()
     if (!user) {
       user = gtsDoc.data().userId // Compat
     }
-    console.log(species, lookingFor, user)
+    
+    if (user === user2) {
+      throw new functions.https.HttpsError('failed-precondition', 'You cannot trade with yourself!');
+    }
 
     const speciesSearch = await db.collection('badges').where('species', '==', species).get()
     if (!speciesSearch || speciesSearch.empty) {
