@@ -28,8 +28,9 @@ class MyPokedex extends PolymerElement {
       </style>
 
       <div class="card">
-        <h1>Caught Pokemon</h1>
+        <h1>Registered Pokemon</h1>
         <p>All of these Pokemon have been registered in your Pokedex. Tap on a Pokemon to view their Pokedex entry.</p>
+        <p><b>Kanto Pokedex:</b> <span id="count-kanto">?</span> / 151
         <div id='pokemon'>
             Loading...
         </div>
@@ -40,6 +41,7 @@ class MyPokedex extends PolymerElement {
   updatePokemon() {
     firebase.functions().httpsCallable('user_pokedex')().then(res => {
         const currentBadges = res.data.data.sort()
+        this.$['count-kanto'].innerText = currentBadges.length
         let pokemonList = '';
         for (const badge of currentBadges) {
           pokemonList += `<div class="badge-${badge} badge"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/></div>`
