@@ -38,6 +38,7 @@ exports.gts_query = functions.https.onRequest(async (request, response) => {
   const querySnapshot = await db.collection('gts').where('completed', '==', false).get()
 
   querySnapshot.forEach(doc => {
+    if (doc.data().stale) return 
     entries.push({
       id: doc.id,
       data: {
@@ -175,15 +176,18 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     if (!gtsDoc.exists) {
       throw new functions.https.HttpsError('not-found', 'Trade does not exist');
     }
-    const {species, lookingFor, completed, user2} = gtsDoc.data();
+    const {species, lookingFor, completed, stale, user2} = gtsDoc.data();
     if (completed) {
       throw new functions.https.HttpsError('failed-precondition', 'Trade has already been done');
+    }
+    if (stale) {
+      throw new functions.https.HttpsError('failed-precondition', 'Trade has expired');
     }
     let {user} = gtsDoc.data()
     if (!user) {
       user = gtsDoc.data().userId // Compat
     }
-    
+
     if (user === user2) {
       throw new functions.https.HttpsError('failed-precondition', 'You cannot trade with yourself!');
     }
@@ -274,12 +278,67 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         user2: userId,
       })
     })
+
+    // Email both users to inform them of the trade's completion
   })
 
   return {
     html: html + 'Trade completed'
   }
 });
+
+exports.gts_prune_stale = functions.https.onRequest(async (request, response) => {
+  const now = new Date()
+  const pruneDate = new Date(now.getTime() - 1000 * 60 * 60 * 24 * 7 * 3) // 3 weeks
+  const staleGtsDocs = await db.collection('gts')
+    .where('timestampInitiated', '<', pruneDate)
+    .where('completed', '==', false)
+    .get()
+
+  const docs = staleGtsDocs.docs.filter(doc => !doc.data().stale)
+  for (const doc of docs) {
+    // Mark as completed and as stale
+    console.log(doc.id)
+    const {species, lookingFor, user} = doc.data()
+    // Lookup ldap
+    const userDoc = await db.collection('users').doc(user).get()
+    const {ldap} = userDoc.data()
+    // Email the user
+    const nodemailer = require('nodemailer')
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        type: 'oauth2',
+        user: 'fleker+gts@google.com',
+        clientId: '911249646526-g95c2q8ud014tllisjuc13j6jcv29l0e.apps.googleusercontent.com',
+        clientSecret: '5ilZFdBxfkM7nJTatHSb8EUx',
+        refreshToken: '1/3FB39q55dC6LOu3pZZKRE14ukyMrMIkDVMNgr3pJsaA',
+      }
+    })
+    const subject = `GTS trade expired`
+    const mailOptions = {
+      from: 'gts-bot@pokemon-of-the-week.firebaseapp.com',
+      to: `${ldap}@google.com`,
+      html: `Your GTS trade, offering <b>${species}</b> and seeking <b>${lookingFor}</b>, has expired.<br>` +
+        `Please try again by visting <a href="http://pokemon-of-the-week.firebaseapp.com/gts">the Global Trade System</a> to create a new trade.<br><br>` +
+        `-GTS Bot`,
+      subject,
+    }
+    try {
+      const info = await transporter.sendMail(mailOptions)
+      console.log(`Message sent ${info.messageId}`)
+    } catch (e) {
+      console.error(`Could not send email: ${e}`)
+    }
+    await db.runTransaction(async (transaction) => {
+      return transaction.update(doc.ref, {
+        stale: true,
+        timestampStale: FieldValue.serverTimestamp()
+      })
+    })
+  }
+  response.status(200).send('Pruned old GTS entries:' + docs)
+})
 
 exports.gts_cancel = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid

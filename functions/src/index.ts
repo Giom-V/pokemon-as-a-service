@@ -16,6 +16,7 @@ exports.gts_query = gts.gts_query
 exports.gts_history = gts.gts_history
 exports.gts_upload = gts.gts_upload
 exports.gts_trade = gts.gts_trade
+exports.gts_prune_stale = gts.gts_prune_stale
 exports.gts_cancel = gts.gts_cancel
 
 const items = require('./items')
