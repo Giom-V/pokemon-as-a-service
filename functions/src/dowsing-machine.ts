@@ -78,6 +78,12 @@ const foundEgg = async (userId, egg, hiddenItem) => {
   }
 }
 
+const dittoMap = {
+  'eumLWmbJz5bTJtP3g9d1': 'Bulbasaur',
+  'fkRVdArfT9Ar6LSBf9UO': 'Charmander',
+  'jPtqR5h7bhZCQCWS0qdk': 'Squirtle'
+}
+
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
   // Check if the user has already gotten this Pokemon
   const doc = await db.collection('users').doc(userId).get()
@@ -102,6 +108,13 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
         html: `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/potw-mail-mewtwo.png?alt=media&token=1c234f2c-76bc-4d1b-8541-256aea6f7f76" /><br>` +
           `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-150.png?alt=media&token=dab69ba4-6f3a-4407-94e1-30186b64bd66" /><br>` +
           `Mewtwo has appeared in front of you. It seems intrigued by you.`
+      }
+    } 
+    if (dittoMap[hiddenItem]) {
+      const disguise = dittoMap[hiddenItem]
+      return {
+        html: `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-132.png?alt=media" /><br>` +
+        `The ${disguise} turned out to be a Ditto! It appears to enjoy playing with you.`
       }
     }
     return {
