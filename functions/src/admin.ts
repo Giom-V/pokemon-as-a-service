@@ -232,6 +232,7 @@ async function listMajors(auth) {
     'potw-025',
     'potw-026',
     'potw-027',
+    'potw-028',
   ]
 
   const defaultBadges = defaultBadgesArray.join(';;')
