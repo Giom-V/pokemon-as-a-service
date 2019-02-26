@@ -89,8 +89,11 @@ class GlobalTradeSystem extends PolymerElement {
 
       <div id="my-listing" class="card"></div>
 
+      <strong>Filter</strong>
       <input id="filter-offering" placeholder="Trades offering..." type="search" />
       <input id="filter-seeking" placeholder="Trades seeking..." type="search" />
+      <paper-toggle-button id="seek-filter-toggle">Seek only Pokemon you have</paper-toggle-button>
+      <paper-toggle-button id="offer-filter-toggle">Offer only Pokemon you don't have</paper-toggle-button>
 
       <div id="listings">Loading data from server...</div>
 
@@ -302,6 +305,14 @@ class GlobalTradeSystem extends PolymerElement {
       } else {
         card.style.display = 'none'
       }
+      const button = card.querySelector('paper-button')
+      if (this.$['seek-filter-toggle'].checked && button.disabled) {
+        // Hide Pokemon if you don't have it
+        card.style.display = 'none'
+      }
+      if (this.$['offer-filter-toggle'].checked && !button.classList.contains('newPkmn')) {
+        card.style.display = 'none'
+      }
     })
   }
 
@@ -370,6 +381,14 @@ class GlobalTradeSystem extends PolymerElement {
 
     this.$['filter-seeking'].oninput = () => {
       this.performFilter()
+    }
+
+    this.$['offer-filter-toggle'].onclick = () => {
+      this.performFilter();
+    }
+
+    this.$['seek-filter-toggle'].onclick = () => {
+      this.performFilter();
     }
 
     // Add a clear-out feature to GTS dialog
