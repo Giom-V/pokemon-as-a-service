@@ -280,6 +280,38 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     })
 
     // Email both users to inform them of the trade's completion
+    // Lookup ldap
+    const merchantLdap = merchantDoc.data().ldap
+    const sellerLdap = sellerDoc.data().ldap
+    const nodemailer = require('nodemailer')
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        type: 'oauth2',
+        user: 'fleker+gts@google.com',
+        clientId: '911249646526-g95c2q8ud014tllisjuc13j6jcv29l0e.apps.googleusercontent.com',
+        clientSecret: '5ilZFdBxfkM7nJTatHSb8EUx',
+        refreshToken: '1/3FB39q55dC6LOu3pZZKRE14ukyMrMIkDVMNgr3pJsaA',
+      }
+    })
+  
+    // Email the merchant, cc the seller
+    const subject = `Pokemon Let's Google: GTS trade succeeded`
+    const mailOptions = {
+      from: 'gts-bot@pokemon-of-the-week.firebaseapp.com',
+      to: `${merchantLdap}@google.com`,
+      cc: `${sellerLdap}@google.com`,
+      html: `Your GTS trade, offering <b>${species}</b> and seeking <b>${lookingFor}</b>, has completed successfully.<br>` +
+        `To trade more Pokemon, you can visit <a href="http://pokemon-of-the-week.firebaseapp.com/gts">the Global Trade System</a> to create a new trade.<br><br>` +
+        `-GTS Bot`,
+      subject,
+    }
+    try {
+      const info = await transporter.sendMail(mailOptions)
+      console.log(`Message sent ${info.messageId}`)
+    } catch (e) {
+      console.error(`Could not send email: ${e}`)
+    }
   })
 
   return {
@@ -300,9 +332,11 @@ exports.gts_prune_stale = functions.https.onRequest(async (request, response) =>
     // Mark as completed and as stale
     console.log(doc.id)
     const {species, lookingFor, user} = doc.data()
+
     // Lookup ldap
     const userDoc = await db.collection('users').doc(user).get()
     const {ldap} = userDoc.data()
+
     // Email the user
     const nodemailer = require('nodemailer')
     const transporter = nodemailer.createTransport({
@@ -315,7 +349,7 @@ exports.gts_prune_stale = functions.https.onRequest(async (request, response) =>
         refreshToken: '1/3FB39q55dC6LOu3pZZKRE14ukyMrMIkDVMNgr3pJsaA',
       }
     })
-    const subject = `GTS trade expired`
+    const subject = `Pokemon Let's Google: GTS trade expired`
     const mailOptions = {
       from: 'gts-bot@pokemon-of-the-week.firebaseapp.com',
       to: `${ldap}@google.com`,
@@ -330,6 +364,8 @@ exports.gts_prune_stale = functions.https.onRequest(async (request, response) =>
     } catch (e) {
       console.error(`Could not send email: ${e}`)
     }
+
+    // Update database
     await db.runTransaction(async (transaction) => {
       return transaction.update(doc.ref, {
         stale: true,
