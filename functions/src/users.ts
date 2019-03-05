@@ -166,35 +166,38 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
     .where('user', '==', userId)
     .get()
 
-  await createdGtsTrades.forEach(async (snapshot) => {
-    const {species} = snapshot.data()
+  for (const doc of createdGtsTrades.docs) {
+    const {species} = doc.data()
     const pokemonLookup = await db.collection('badges')
       .where('species', '==', species)
       .get()
     const badgeId = pokemonLookup.docs[0].id
     pokemonSet.add(badgeId)
-  })
+  }
 
   const completedGtsTrades = await db.collection('gts')
     .where('completed', '==', true)
     .where('user2', '==', userId)
     .get()
 
-  await completedGtsTrades.forEach(async (snapshot) => {
-    const {species} = snapshot.data()
+  for (const doc of completedGtsTrades.docs) {
+    const {lookingFor} = doc.data()
     const pokemonLookup = await db.collection('badges')
-      .where('species', '==', species)
+      .where('species', '==', lookingFor)
       .get()
     const badgeId = pokemonLookup.docs[0].id
     pokemonSet.add(badgeId)
-  })
-  
+  }
+
   const itemsDoc = await db.collection('items-history')
     .where('userId', '==', userId)
     .get()
 
   itemsDoc.forEach(snapshot => {
-    pokemonSet.add(snapshot.data().target)
+    const {target, offeredPkmn, seekingPkmn} = snapshot.data()
+    if (target) pokemonSet.add(target)
+    if (offeredPkmn) pokemonSet.add(offeredPkmn)
+    if (seekingPkmn) pokemonSet.add(seekingPkmn)
   })
   console.log(pokemonSet)
 
