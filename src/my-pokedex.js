@@ -94,12 +94,16 @@ class MyPokedex extends PolymerElement {
 
   pokedexInfo(badgeId) {
     document.getElementById('dex-dialog').open();
-
-    document.getElementById('dex-title').innerText = this.pokemon[badgeId].species;
     document.getElementById('dex-img').src = `https://firebasestorage.googleapis.com/v0/b/` +
-    `pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png` +
-    `?alt=media`;
-    document.getElementById('dex-text').innerText = this.pokemon[badgeId].pokedex;
+      `pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png` +
+      `?alt=media`;
+    if (badgeId) {
+      document.getElementById('dex-title').innerText = this.pokemon[badgeId].species;
+      document.getElementById('dex-text').innerText = this.pokemon[badgeId].pokedex;
+    } else {
+      document.getElementById('dex-title').innerText = 'Misingno';
+      document.getElementById('dex-text').innerText = 'A mysterious creature that nobody has ever seen. It has been said that nobody should see it.';
+    }
   }
 
   ready() {
