@@ -22,6 +22,8 @@ exports.dowse = functions.https.onCall(async (data, context) => {
       return await foundEgg(userId, egg, hiddenItem);
     } else if (encounter) {
       return await foundPokemon(userId, encounter, hiddenItem);
+    } else if (active) {
+      return await foundHiddenItem(userId, hiddenItem);
     } else {
       throw new functions.https.HttpsError('not-found', 'Nothing was found nearby.');
     }
@@ -89,6 +91,20 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
   const doc = await db.collection('users').doc(userId).get()
   const {currentBadges, hiddenItemsFound} = doc.data();
 
+  // Conditional capture
+  if(hiddenItem === 'RDYwoV8ZGOpBSdrp7vUc') {
+    // Mew
+    if (!hiddenItemsFound.includes('mKB5KRO0zXgdYRX5IT9u') ||
+        !hiddenItemsFound.includes('hDcDXWmJgszg2w01NsYT') ||
+        !hiddenItemsFound.includes('geEzpCyuSiPxeaVUuCen') ||
+        !hiddenItemsFound.includes('Xv6mAuwg9cnNykghYYEl')) {
+          // You have not unlocked Mew yet.
+          return {
+            html: 'There is nothing under the truck.'
+          }
+    }
+  }
+
   if (hiddenItemsFound.includes(hiddenItem)) {
     throw new functions.https.HttpsError('already-exists', 
       'You return to the area. You spot the footprints where the Pokemon once was.');
@@ -104,12 +120,20 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
     console.log(pokemon);
     const url = Utils.getPokemonBadge(pokemon)
     if (hiddenItem === 'mKB5KRO0zXgdYRX5IT9u') {
+      // Mewtwo
       return {
         html: `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/potw-mail-mewtwo.png?alt=media&token=1c234f2c-76bc-4d1b-8541-256aea6f7f76" /><br>` +
           `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-150.png?alt=media&token=dab69ba4-6f3a-4407-94e1-30186b64bd66" /><br>` +
           `Mewtwo has appeared in front of you. It seems intrigued by you.`
       }
-    } 
+    }
+    if (hiddenItem === 'RDYwoV8ZGOpBSdrp7vUc') {
+      // Mew
+      return {
+        html: '<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-151.png?alt=media" /><br>' + 
+        'The truck is pushed out of the way and a small creature begins to float in the air. It seems to be in a good mood.'
+      }
+    }
     if (dittoMap[hiddenItem]) {
       const disguise = dittoMap[hiddenItem]
       return {
@@ -120,6 +144,31 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
     return {
       html: `You found a wild ${species}! Looks like it wants to stay with you.<br>
         <img src="${url}" title="${species}" />`
+    }
+  }
+}
+
+/*
+ * Mew: [mKB5KRO0zXgdYRX5IT9u], hDcDXWmJgszg2w01NsYT, geEzpCyuSiPxeaVUuCen, Xv6mAuwg9cnNykghYYEl
+ */
+const foundHiddenItem = async (userId, hiddenItem) => {
+  // Check if the user has already gotten this Pokemon
+  const doc = await db.collection('users').doc(userId).get()
+  const {hiddenItemsFound} = doc.data();
+
+  if (hiddenItemsFound.includes(hiddenItem)) {
+    throw new functions.https.HttpsError('already-exists', 
+      'There is nothing else here.');
+  } else {
+    hiddenItemsFound.push(hiddenItem);
+    await db.collection('users').doc(userId).update({
+      hiddenItemsFound
+    })
+    // Get HTML from database
+    const hiddenDoc = await db.collection('hiddenItems').doc(hiddenItem).get()
+    const {image, text} = hiddenDoc.data()
+    return {
+      html: `<img src="${image}" /><br>${text}`
     }
   }
 }
