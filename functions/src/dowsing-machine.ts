@@ -83,7 +83,8 @@ const foundEgg = async (userId, egg, hiddenItem) => {
 const dittoMap = {
   'eumLWmbJz5bTJtP3g9d1': 'Bulbasaur',
   'fkRVdArfT9Ar6LSBf9UO': 'Charmander',
-  'jPtqR5h7bhZCQCWS0qdk': 'Squirtle'
+  'jPtqR5h7bhZCQCWS0qdk': 'Squirtle',
+  'ZgfdGOEsnr5Xa7DIjFBB': 'Caterpie',
 }
 
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
