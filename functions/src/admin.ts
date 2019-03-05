@@ -340,3 +340,51 @@ exports.admin_sync = functions.https.onRequest(async (request, response) => {
     await authorize(require('./sheets-credentials.json'), listMajors);
     response.status(200).send('OK ' + new Date().toISOString())
 })
+
+exports.admin_dispense = functions.https.onRequest(async (request, response) => {
+  if (request.query.key !== 'TwR5hjaesr53567ADFH') {
+    response.status(404).send('Cannot be found')
+    return;
+  }
+  const querySnapshot = await db.collection("users").get()
+  querySnapshot.forEach((doc) => {
+    if (doc.id.indexOf('npc') > -1) {
+      // This is a virtual user, mostly used for testing and GTS
+      return;
+    }
+    const {items} = doc.data();
+    if (items.pokeball) {
+      items.pokeball++
+    } else {
+      items.pokeball = 1
+    }
+    if (isNaN(items.greatball)) {
+      console.warn('  User has NaN Greatballs')
+      items.greatball = 1
+    }
+    if (items.greatball < 0) {
+      console.warn('  User has -n Greatballs')
+      items.greatball = 0
+    }
+    if (isNaN(items.ultraball)) {
+      console.warn('  User has NaN Ultraballs')
+      items.ultraball = 1
+    }
+    if (items.ultraball < 0) {
+      console.warn('  User has -n Ultraballs')
+      items.ultraball = 0
+    }
+    if (isNaN(items.masterball)) {
+      console.warn('  User has NaN Masterballs')
+      items.masterball = 1
+    }
+    if (items.masterball < 0) {
+      console.warn('  User has -n Masterballs')
+      items.masterball = 0
+    }
+
+    db.collection('users').doc(doc.id).update({
+      items
+    })
+  })
+})
