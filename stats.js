@@ -38,11 +38,14 @@ db.collection('users').get().then(querySnapshot => {
     })
     const iterator = hiddenItemsCount.entries()
     let entry;
+    let hiddenItemSum = 0;
     while (entry = iterator.next()) {
       if (entry.done) break;
       const [key, value] = entry.value
       console.log(key, value)
+      hiddenItemSum += value
     }
+    console.log('Total', hiddenItemSum)
     console.log()
 
     db.collection('gts-log').get().then(querySnapshot => {
