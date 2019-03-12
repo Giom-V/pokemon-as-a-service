@@ -73,7 +73,7 @@ exports.settings = functions.https.onCall(async (data, context) => {
       mailingBadges.forEach(badge => {
         const key = Object.keys(badge)[0] // potw-010
         const value = Object.values(badge)[0] // SjJ2qGhv793FmQ9Kg97D
-        if (!hiddenItemsFound.includes(key)) {
+        if (!hiddenItemsFound.includes(value)) {
           currentBadges.push(key)
           hiddenItemsFound.push(value)
         }
