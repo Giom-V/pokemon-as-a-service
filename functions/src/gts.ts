@@ -188,7 +188,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       user = gtsDoc.data().userId // Compat
     }
 
-    if (user === user2) {
+    if (user === user2 || user === userId) {
       throw new functions.https.HttpsError('failed-precondition', 'You cannot trade with yourself!');
     }
 
