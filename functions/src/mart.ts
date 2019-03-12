@@ -6,6 +6,7 @@ const Utils = require('./utils')
 
 const RATES = {
   greatball:  2,
+  safariball: 2,
   ultraball:  3,
   masterball: 5,
 }
