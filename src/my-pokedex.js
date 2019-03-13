@@ -25,13 +25,19 @@ class MyPokedex extends PolymerElement {
           cursor: pointer;
           display: inline-block;
         }
+
+        .badge.uncaught {
+          filter: grayscale(100%);
+          opacity: 0.5;
+          cursor: initial;
+        }
       </style>
 
       <div class="card">
         <h1>Registered Pokemon</h1>
         <p>All of these Pokemon have been registered in your Pokedex. Tap on a Pokemon to view their Pokedex entry.</p>
         <p><b>Kanto Pokedex:</b> <span id="count-kanto">?</span> / 151
-        <div id='pokemon'>
+        <div id='kanto-pokemon'>
             Loading...
         </div>
       </div>
@@ -42,46 +48,20 @@ class MyPokedex extends PolymerElement {
     firebase.functions().httpsCallable('user_pokedex')().then(res => {
         const currentBadges = res.data.data.sort()
         this.$['count-kanto'].innerText = currentBadges.length
-        let pokemonList = '';
         for (const badge of currentBadges) {
-          pokemonList += `<div class="badge-${badge} badge"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/></div>`
-    
-          if (this.pokemon[badge]) {
-            window.requestAnimationFrame(() => {
-              const p = this.pokemon[badge]
-              const badgeHtml = `<img src="${p.url}" alt="${p.species}" title="${p.species}" />`;
-              this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
-                element.innerHTML = badgeHtml;
-              });
-            })
-          } else {
-            this.getPokemonBadge(badge).then(url => {
-              this.db.collection('badges').doc(badge).get().then(doc => {
-                const {pokedex, species} = doc.data();
-                this.pokemon[badge] = {
-                  pokedex,
-                  species,
-                  url
-                }
-                const badgeHtml = `<img src="${url}" alt="${species}" title="${species}" />`;
-                this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
-                  element.innerHTML = badgeHtml;
-                });
-              }).catch(err => {
-                console.error(err);
-              });
-            });
+          this.$['kanto-pokemon'].querySelector(`#badge-${badge}`).classList.remove('uncaught')
+          this.$['kanto-pokemon'].querySelector(`#badge-${badge}`).onclick = () => {
+            this.pokedexInfo(badge);
           }
-        }
-    
-        this.$.pokemon.innerHTML = pokemonList;
-    
-        for (const badge of currentBadges) {
-          this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
-            element.onclick = () => {
-              this.pokedexInfo(badge);
-            };
-          })
+          this.db.collection('badges').doc(badge).get().then(doc => {
+            const {pokedex, species} = doc.data();
+            this.pokemon[badge] = {
+              pokedex,
+              species
+            }
+          }).catch(err => {
+            console.error(err);
+          });
         }
     })
 
@@ -111,6 +91,12 @@ class MyPokedex extends PolymerElement {
     this.db = firebase.firestore();
     this.storage = firebase.storage();
     this.pokemon = {}
+    let badgeHtml = '';
+    for (let i = 1; i <= 151; i++) {
+      const id = i.toString().padStart(3, '0')
+      badgeHtml += `<div class="badge-${id} badge uncaught" id="badge-potw-${id}"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-${id}.png?alt=media'/></div>`
+    }
+    this.$['kanto-pokemon'].innerHTML = badgeHtml;
   }
 }
 
