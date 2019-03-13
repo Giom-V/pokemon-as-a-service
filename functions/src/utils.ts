@@ -24,3 +24,7 @@ exports.middleware = (res) => {
   res.set('Access-Control-Allow-Origin', "*")
   res.set('Access-Control-Allow-Methods', 'POST')
 }
+
+exports.randomItem = (array) => {
+  return array[Math.floor(array.length * Math.random())]
+}

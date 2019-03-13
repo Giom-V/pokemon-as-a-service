@@ -349,7 +349,7 @@ exports.admin_dispense = functions.https.onRequest(async (request, response) => 
     return;
   }
   const querySnapshot = await db.collection("users").get()
-  querySnapshot.forEach((doc) => {
+  for (const doc of querySnapshot.docs) {
     if (doc.id.indexOf('npc') > -1) {
       // This is a virtual user, mostly used for testing and GTS
       return;
@@ -385,8 +385,8 @@ exports.admin_dispense = functions.https.onRequest(async (request, response) => 
       items.masterball = 0
     }
 
-    db.collection('users').doc(doc.id).update({
+    await db.collection('users').doc(doc.id).update({
       items
     })
-  })
+  }
 })
