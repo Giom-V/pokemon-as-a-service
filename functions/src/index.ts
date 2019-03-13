@@ -41,3 +41,6 @@ exports.user_pokedex = users.user_pokedex
 const admins = require('./admin')
 exports.admin_sync = admins.admin_sync
 exports.admin_dispense = admins.admin_dispense
+
+const gameCorner = require('./game-corner')
+exports.draw_lotto = gameCorner.draw_lotto
