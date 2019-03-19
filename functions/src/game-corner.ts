@@ -74,19 +74,20 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   // Check that the user hasn't down this today already
   const lottoDbId = new Date().toISOString().substr(0, 10)
   const lottoDoc = await db.collection('lottery').doc(lottoDbId).get()
+  let ticket = getUserLotto(new Date().toDateString())
   if (lottoDoc.exists) {
     const {draws} = lottoDoc.data()
+    let {ticket} = lottoDoc.data()
     if (draws.includes(userId)) {
       throw new functions.https.HttpsError('permission-denied', 'You already drew a ticket today')
     }
   }
 
   const userLotto = getUserLotto(userId)
-  const todayLotto = getUserLotto(new Date().toDateString())
-  const matchCount = match(userLotto, todayLotto)
+  const matchCount = match(userLotto, ticket)
   let html = `
     <p>The lotto ticket number is <b>${userLotto}</b>. Let's see if you have a match.</p>
-    <p>Today's lucky numbers are <b>${todayLotto}</b>.</p>
+    <p>Today's lucky numbers are <b>${ticket}</b>.</p>
     <p>
   `
   let item
@@ -130,6 +131,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
       matches += lottoDoc.data().matches
       sum += lottoDoc.data().sum
       await db.collection('lottery').doc(lottoDbId).update({
+        ticket,
         draws,
         matches,
         sum
@@ -137,6 +139,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
     } else {
       draws.push(userId)
       await db.collection('lottery').doc(lottoDbId).set({
+        ticket,
         draws,
         matches,
         sum
@@ -157,7 +160,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
 
   return {
     userLotto,
-    todayLotto,
+    ticket,
     html
   }
 })
