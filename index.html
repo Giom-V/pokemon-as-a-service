@@ -30,7 +30,7 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
     -->
     <base href="/">
 
-    <link rel="icon" href="images/favicon.ico">
+    <link rel="icon" href="images/null.png">
 
     <!-- See https://goo.gl/OOhYW5 -->
     <link rel="manifest" href="manifest.json">
@@ -122,6 +122,8 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         z-index: 1;
         text-align: center;
         overflow-y: scroll;
+        opacity: 1;
+        transition: all 0.3s;
       }
 
       #splash img {
@@ -136,6 +138,15 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         width: 48px;
         height: 48px;
         border: none;
+      }
+
+      #splash #bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 48px;
+        width: 100vw;
+        background-color: #2196F3;
       }
 
       .grass {
@@ -156,6 +167,14 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
 
       .electric {
         border-color: orange !important
+      }
+
+      .fairy {
+        border-color: #E91E63 !important
+      }
+
+      .psychic {
+        border-color: #9C27B0 !important
       }
 
       #btn-login {
@@ -198,16 +217,17 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
   </head>
   <body>
     <div id="splash">
+      <div id="bar"></div>
       <h1>Pokemon Let's Google</h1>
-      <img class='water' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-134.png?alt=media&token=e348364a-4837-460f-9a37-fdc8db133bcc'>
-      <img class='electric' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-135.png?alt=media&token=d841b9ff-8fed-4df5-a70f-6a8daed9d79a'>
-      <img class='fire' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-136.png?alt=media&token=d841b9ff-8fed-4df5-a70f-6a8daed9d79a'>
+      <img class='fairy' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-113.png?alt=media&token=e348364a-4837-460f-9a37-fdc8db133bcc'>
+      <img class='psychic' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-151.png?alt=media&token=d841b9ff-8fed-4df5-a70f-6a8daed9d79a'>
+      <img class='fairy' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-132.png?alt=media&token=d841b9ff-8fed-4df5-a70f-6a8daed9d79a'>
       <br>
-      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-waterstone.png?alt=media&token=a8fab717-b05d-4ed6-9964-fae3c23637cc'>
-      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-thunderstone.png?alt=media&token=cbcdccdb-eb24-4203-8b10-dd1401c7a789'>
-      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-firestone.png?alt=media&token=f0772e82-92a5-4006-864c-1dac82f7943b'>
+      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-airmail.png?alt=media&token=a8fab717-b05d-4ed6-9964-fae3c23637cc'>
+      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-beadmail.png?alt=media&token=cbcdccdb-eb24-4203-8b10-dd1401c7a789'>
+      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-fabmail.png?alt=media&token=f0772e82-92a5-4006-864c-1dac82f7943b'>
       <h2>Log in to Start</h2>
-      <h3>v1.0.6</h3>
+      <h3>v1.0.7</h3>
       <h3>pokemon-of-the-week@google.com</h3>
       <paper-button id='btn-login' raised style="display:none">Login</paper-button>
     </div>

@@ -373,7 +373,10 @@ class MyApp extends PolymerElement {
         // Setup Firestore listeners
         this.setupFirebaseListeners(user.uid, user.email);
 
-        document.getElementById('splash').style.display = 'none';
+        document.getElementById('splash').style.opacity = 0;
+        setTimeout(() => {
+          document.getElementById('splash').style.display = 'none';
+        }, 500)
         // ...
       } else {
         // User is signed out.
