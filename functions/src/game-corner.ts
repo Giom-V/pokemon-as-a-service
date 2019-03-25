@@ -30,7 +30,7 @@ const lotteryPrizesMap = {
 }
 
 const LOTTO_SIZE = 6 // Draw LOTTO_SIZE numbers
-const LOTTO_MAX = 37 // Numbers 0 - LOTTO_MAX
+const LOTTO_MAX = 25 // Numbers 0 - LOTTO_MAX
 
 function stringToLotto(input) {
   let lotto = ''
@@ -47,8 +47,11 @@ function match(input, lotto) {
   const lottoArr = lotto.split(' ')
   let matches = 0
   for (let i = LOTTO_SIZE - 1; i >= 0; i--) {
-    if (inputArr[i] === lottoArr[i]) {
-      matches++
+    for (let j = LOTTO_SIZE - 1; j >= 0; j--) {
+      if (inputArr[i] === lottoArr[j]) {
+        matches++
+        i--
+      }
     }
   }
   return matches
@@ -75,9 +78,10 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   const lottoDbId = new Date().toISOString().substr(0, 10)
   const lottoDoc = await db.collection('lottery').doc(lottoDbId).get()
   let ticket = getUserLotto(new Date().toDateString())
+  let grandPrizes = 0
   if (lottoDoc.exists) {
     const {draws} = lottoDoc.data()
-    let {ticket} = lottoDoc.data()
+    let {ticket, grandPrizes} = lottoDoc.data()
     if (draws.includes(userId)) {
       throw new functions.https.HttpsError('permission-denied', 'You already drew a ticket today')
     }
@@ -86,7 +90,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   const userLotto = getUserLotto(userId)
   const matchCount = match(userLotto, ticket)
   let html = `
-    <p>The lotto ticket number is <b>${userLotto}</b>. Let's see if you have a match.</p>
+    <p>Your lotto ticket number is <b>${userLotto}</b>. Let's see if you have a match.</p>
     <p>Today's lucky numbers are <b>${ticket}</b>.</p>
     <p>
   `
@@ -116,6 +120,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
       break;
     case 6:
       item = Utils.randomItem(lotteryPrizesMap['6'])
+      grandPrizes++
       html += `Oh my goodness, all six digits matched! You've won the jackpot prize! You've won the ${item}!`
       break;
   }
@@ -134,6 +139,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
         ticket,
         draws,
         matches,
+        grandPrizes,
         sum
       })
     } else {
@@ -142,6 +148,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
         ticket,
         draws,
         matches,
+        grandPrizes,
         sum
       })
     }

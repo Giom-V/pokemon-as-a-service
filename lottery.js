@@ -1,5 +1,5 @@
 const LOTTO_SIZE = 6 // You will draw LOTTO_SIZE numbers
-const LOTTO_MAX = 37 // Numbers 0 - LOTTO_MAX
+const LOTTO_MAX = 25 // Numbers 0 - LOTTO_MAX
 
 function stringToLotto(input) {
   let lotto = ''
@@ -16,8 +16,11 @@ function match(input, lotto) {
   const lottoArr = lotto.split(' ')
   let matches = 0
   for (let i = LOTTO_SIZE - 1; i >= 0; i--) {
-    if (inputArr[i] === lottoArr[i]) {
-      matches++
+    for (let j = LOTTO_SIZE - 1; j >= 0; j--) {
+      if (inputArr[i] === lottoArr[j]) {
+        matches++
+        i--
+      }
     }
   }
   return matches
@@ -30,7 +33,7 @@ function getDailyLotto() {
 }
 
 function getUserLotto(user, superDebug) {
-  const date = new Date()
+  const date = new Date(new Date().getTime() + 1000 * 60 * 60 * 0)
   let charSum = 0
   user = user + date.toDateString()
   user.split('').map(k => charSum = charSum + k.charCodeAt(0))
