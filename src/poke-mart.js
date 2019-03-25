@@ -48,13 +48,17 @@ class PokeMart extends PolymerElement {
         <h1>Pokeballs</h1>
         <div id="items-balls">
             <img id="item-icon-pokeball" class="item-icon" />
-                x<span id="item-count-pokeball">[[pokeballs]]</span><br>
+                x<span id="item-count-pokeball">[[pokeballs]]</span>&emsp;
             <img id="item-icon-greatball" class="item-icon" />
-                x<span id="item-count-greatball">[[greatballs]]</span><br>
+                x<span id="item-count-greatball">[[greatballs]]</span>&emsp;
             <img id="item-icon-ultraball" class="item-icon" />
-                x<span id="item-count-ultraball">[[ultraballs]]</span><br>
+                x<span id="item-count-ultraball">[[ultraballs]]</span>&emsp;
             <img id="item-icon-masterball" class="item-icon" />
-                x<span id="item-count-masterball">[[masterballs]]</span><br>
+                x<span id="item-count-masterball">[[masterballs]]</span>&emsp;
+            
+            <br>
+            <img id="item-icon-safariball" class="item-icon" />
+                x<span id="item-count-safariball">[[safariballs]]</span><br>
         </div>
       </div>
 
@@ -86,26 +90,38 @@ class PokeMart extends PolymerElement {
           Exchange 1 Master Ball for 5 Pokeballs</paper-button>
         <br><br>
       </div>
+
+      <div class="card" id="kurt">
+        <h1>Kurt, the Pokeball Guru</h1>
+        <p>Kurt is an expert on special Pokeballs.</p>
+        <paper-button raised id="mart-safari-inv" disabled>
+        Exchange 1 Safari Ball for 2 Pokeballs</paper-button>
+        <br><br>
+      </div>
     `;
   }
 
   static get properties() {
     return {
       pokeballs: {
-          type: Number,
-          value: 0,
+        type: Number,
+        value: 0,
       },
       greatballs: {
-          type: Number,
-          value: 0,
+        type: Number,
+        value: 0,
       },
       ultraballs: {
-          type: Number,
-          value: 0,
+        type: Number,
+        value: 0,
       },
       masterballs: {
-          type: Number,
-          value: 0
+        type: Number,
+        value: 0
+      },
+      safariballs: {
+        type: Number,
+        value: 0
       },
       RATE_GREAT: {
         type: Number,
@@ -137,6 +153,8 @@ class PokeMart extends PolymerElement {
         this.ultraballs = value;
       } else if (key === 'masterball') {
         this.masterballs = value;
+      } else if (key === 'safariball') {
+        this.safariballs = value;
       }
     }
 
@@ -151,6 +169,7 @@ class PokeMart extends PolymerElement {
     this.$['mart-great-inv'].disabled = (this.greatballs < 1);
     this.$['mart-ultra-inv'].disabled = (this.ultraballs < 1);
     this.$['mart-master-inv'].disabled = (this.masterballs < 1);
+    this.$['mart-safari-inv'].disabled = (this.safariballs < 1);
   }
 
   getItemIcon(key) {
@@ -170,6 +189,9 @@ class PokeMart extends PolymerElement {
       });
       this.storage.ref('badges/potw-item-masterball.png').getDownloadURL().then(url => {
         this.$['item-icon-masterball'].src = url;
+      });
+      this.storage.ref('badges/potw-item-safariball.png').getDownloadURL().then(url => {
+        this.$['item-icon-safariball'].src = url;
       });
   }
 
@@ -228,6 +250,9 @@ class PokeMart extends PolymerElement {
     };
     this.$['mart-master-inv'].onclick = () => {
       this.exchangeInverse('masterball');
+    }
+    this.$['mart-safari-inv'].onclick = () => {
+      this.exchangeInverse('safariball');
     }
   }
 }

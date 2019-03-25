@@ -261,7 +261,7 @@ function listMajors(auth) {
     }
 
     const data = [];
-        data.push({
+      data.push({
         range: 'Sheet1!A2:E',
         values: csv
     });

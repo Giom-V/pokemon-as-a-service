@@ -4,12 +4,149 @@ import * as admin from 'firebase-admin'
 const db = admin.firestore()
 const Utils = require('./utils')
 
-const GROUP = {
-  pokeball: 'common',
-  greatball: 'uncommon',
-  ultraball: 'rare',
-  masterball: 'legendary',
-  safariball: 'safari',
+const ENCOUNTERS_COMMON: String[] = [
+  'potw-010',  // Caterpie
+  'potw-013',  // Weedle
+  'potw-016',  // Pidgey
+  'potw-019',  // Rattata
+  'potw-021',  // Spearow
+  'potw-023',  // Ekans
+  'potw-029',  // Nidoran F
+  'potw-032',  // Nidoran M
+  'potw-039',  // Jigglypuff
+  'potw-041',  // Zubat
+  'potw-043',  // Oddish
+  'potw-046',  // Paras
+  'potw-048',  // Venonat
+  'potw-050',  // Diglett
+  'potw-052',  // Meowth
+  'potw-054',  // Psyduck
+  'potw-056',  // Mankey
+  'potw-060',  // Poliwag
+  'potw-069',  // Bellsprout
+  'potw-086',  // Seel
+  'potw-088',  // Grimer
+  'potw-090',  // Shellder
+  'potw-092',  // Gastly
+  'potw-098',  // Krabby
+  'potw-100',  // Voltorb
+  'potw-102',  // Exeggcute
+  'potw-109',  // Koffing
+  'potw-118',  // Goldeen
+  'potw-129',  // Magikarp
+  'potw-133',  // Eevee
+]
+
+const ENCOUNTERS_UNCOMMON: String[] = [
+  'potw-001',  // Bulbasaur
+  'potw-004',  // Charmander
+  'potw-007',  // Squirtle
+  'potw-011',  // Metapod
+  'potw-014',  // Kakuna
+  'potw-017',  // Pidgeotto
+  'potw-020',  // Raticate
+  'potw-022',  // Fearow
+  'potw-024',  // Arbok
+  'potw-025',  // Pikachu
+  'potw-027',  // Sandshrew
+  'potw-035',  // Clefairy
+  'potw-037',  // Vulpix
+  'potw-044',  // Gloom
+  'potw-047',  // Parasect
+  'potw-049',  // Venomoth
+  'potw-051',  // Dugtrio
+  'potw-057',  // Primeape
+  'potw-058',  // Growlithe
+  'potw-061',  // Poliwhirl
+  'potw-063',  // Abra
+  'potw-066',  // Machop
+  'potw-077',  // Ponyta
+  'potw-079',  // Slowpoke
+  'potw-081',  // Magnemite
+  'potw-084',  // Doduo
+  'potw-087',  // Dewgong
+  'potw-089',  // Muk
+  'potw-092',  // Gastly
+  'potw-095',  // Onix
+  'potw-096',  // Drowzee
+  'potw-099',  // Kingler
+  'potw-101',  // Electrode
+  'potw-104',  // Cubone
+  'potw-110',  // Weezing
+  'potw-111',  // Rhyhorn
+  'potw-117',  // Seadra
+]
+
+const ENCOUNTERS_RARE: String[] = [
+  'potw-002',  // Ivysaur
+  'potw-003',  // Venusaur
+  'potw-005',  // Charmeleon
+  'potw-006',  // Charizard
+  'potw-008',  // Wartortle
+  'potw-009',  // Blastoise
+  'potw-012',  // Butterfree
+  'potw-015',  // Beedrill
+  'potw-018',  // Pidgeot
+  'potw-028',  // Sandslash
+  'potw-030',  // Nidorina
+  'potw-033',  // Nidorino
+  'potw-053',  // Persain
+  'potw-055',  // Golduck
+  'potw-064',  // Kadabra
+  'potw-067',  // Machoke
+  'potw-070',  // Weepinbell
+  'potw-078',  // Rapidash
+  'potw-080',  // Slowbro
+  'potw-082',  // Magneton
+  'potw-083',  // Farfetch'd
+  'potw-085',  // Dodrio
+  'potw-093',  // Haunter
+  'potw-097',  // Hypno
+  'potw-105',  // Marowak
+  'potw-108',  // Lickitung
+  'potw-112',  // Rhydon
+  'potw-113',  // Chansey
+  'potw-114',  // Tangela
+  'potw-119',  // Seaking
+  'potw-122',  // Mr. Mime
+  'potw-123',  // Scyther
+  'potw-124',  // Jynx
+  'potw-125',  // Electrabuzz
+  'potw-126',  // Magmar
+  'potw-130',  // Gyarados
+  'potw-137',  // Porygon
+  'potw-147',  // Dratini
+  'potw-148',  // Dragonair
+]
+
+const ENCOUNTERS_LEGENDARY: String[] = [
+  'potw-144',  // Articuno
+  'potw-145',  // Zapdos
+  'potw-146',  // Moltres
+  'potw-149',  // Dragonite
+]
+
+const ENCOUNTERS_SAFARI: String[] = [
+  'potw-029',  // Nidoran F
+  'potw-032',  // Nidoran M
+  'potw-084',  // Doduo
+  'potw-102',  // Exeggcute
+  'potw-111',  // Rhyhorn
+  'potw-113',  // Chansey
+  'potw-114',  // Tangela
+  'potw-115',  // Kangaskhan (exclusive)
+  'potw-123',  // Scyther
+  'potw-127',  // Pinsir (exclusive*)
+  'potw-128',  // Tauros (exclusive)
+  'potw-147',  // Dratini
+]
+
+const ENCOUNTERS = {
+  pokeball: ENCOUNTERS_COMMON,
+  greatball: ENCOUNTERS_UNCOMMON,
+  ultraball: ENCOUNTERS_RARE,
+  masterball: ENCOUNTERS_LEGENDARY,
+  safariball: ENCOUNTERS_SAFARI,
 }
 
 // Gotta remove the egg, gotta add a new badge
@@ -54,7 +191,7 @@ exports.throw = functions.https.onCall(async (data, context) => {
   let currentBadges;
   let items;
 
-  const group = GROUP[pokeball]
+  const group = ENCOUNTERS[pokeball]
 
   if (!group) {
     throw new functions.https.HttpsError('invalid-argument', `Category of Pokemon ${group} is invalid`);
@@ -72,14 +209,8 @@ exports.throw = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('out-of-range', 'No Pokeballs found');
   }
 
-  const pokemonDoc = await db.collection('pokemon-categories').doc('pokeballs').collection(group).get()
-  if (!pokemonDoc) {
-    console.error(`Error, cannot find find data for group ${group} as ${userId}`)
-    throw new functions.https.HttpsError('out-of-range', 'Cannot find any Pokemon');
-  }
-
-  const availablePokemon = pokemonDoc.docs
-    .map(i => i.data().badge)
+  const availablePokemon = group
+    // .map(i => i.data().badge)
     .filter(i => !currentBadges.includes(i));
 
   if (availablePokemon.length === 0) {

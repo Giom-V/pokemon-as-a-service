@@ -19,7 +19,7 @@
     "dispense": "node itemDispenser.js",
     "deploy": "polymer build && firebase deploy",
     "dowsing": "node dowsingUsers.js",
-    "stats": "node stats.js",
+    "stats": "node stats.js && node stats-advanced.js",
     "mystery": "node mysteryGift.js"
   },
   "dependencies": {

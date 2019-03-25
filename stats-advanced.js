@@ -45,3 +45,32 @@ db.collection('users').get().then(querySnapshot => {
     console.log('--- Items ---')
     console.log(itemMap)
 })
+
+db.collection('lottery').get().then(querySnapshot => {
+  let tDraws = 0
+  let tMatches = 0
+  let tSum = 0
+  let tGrandPrizes = 0
+
+  querySnapshot.forEach((doc) => {
+    const {draws, matches, sum, grandPrizes} = doc.data();
+    if (draws) {
+      tDraws += draws.length
+    }
+    if (matches) {
+      tMatches += matches
+    }
+    if (sum) {
+      tSum += sum
+    }
+    if (grandPrizes) {
+      tGrandPrizes += grandPrizes
+    }
+  })
+
+  console.log('--- Lottery ---')
+  console.log(`${tDraws} tickets drawn`)
+  console.log(`${tMatches} tickets matched`)
+  console.log(`${tSum} eq. points awarded`)
+  console.log(`${tGrandPrizes} grand prizes awarded`)
+})
