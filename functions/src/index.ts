@@ -7,6 +7,9 @@ const db = admin.firestore()
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
+const battleFrontier = require('./battle-frontier')
+exports.battle_box = battleFrontier.battle_box
+
 const dowsingMachine = require('./dowsing-machine')
 exports.dowse = dowsingMachine.dowse
 exports.trainer_list = dowsingMachine.trainer_list

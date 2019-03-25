@@ -191,6 +191,20 @@ exports.throw = functions.https.onCall(async (data, context) => {
   let currentBadges;
   let items;
 
+  /* HERE IS WHERE WE CAN INSERT SCENARIO-SPECIFIC POKEMON */
+  if (pokeball === 'ultraball') {
+    // If the player has won at least once in the Battle Box,
+    // Hitmonlee and Hitmonchan are available w/ ultraball.
+    const battleBox = await db.collection('battleBox')
+      .where('userId', '==', userId)
+      .where('result', '==', 1)
+      .get()
+    if (battleBox.docs.length) {
+      ENCOUNTERS.ultraball.push('potw-106')
+      ENCOUNTERS.ultraball.push('potw-107')
+    }
+  }
+
   const group = ENCOUNTERS[pokeball]
 
   if (!group) {
@@ -209,8 +223,8 @@ exports.throw = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('out-of-range', 'No Pokeballs found');
   }
 
+  // Only make available Pokemon that the player does not currently have
   const availablePokemon = group
-    // .map(i => i.data().badge)
     .filter(i => !currentBadges.includes(i));
 
   if (availablePokemon.length === 0) {

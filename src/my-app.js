@@ -102,6 +102,7 @@ class MyApp extends PolymerElement {
             <a name="gts" href="[[rootPath]]gts">Global Trade System</a>
             <a name="gts-history" href="[[rootPath]]gts-history">&emsp;My past trades</a>
             <a name="lottery" href="[[rootPath]]lottery">Game Corner</a>
+            <!--<a name="battle-box" href="[[rootPath]]battle-box">Battle Frontier</a>-->
             <a name="trainer" href="[[rootPath]]trainer">Trainer Card</a>
             <!-- <a name="trainer-list" href="[[rootPath]]trainer-list">&emsp;Trainer List</a> -->
             <a name="about" href="[[rootPath]]about">About</a>
@@ -129,6 +130,7 @@ class MyApp extends PolymerElement {
             <global-trade-system id="page-gts" name="gts"></global-trade-system>
             <global-trade-system-history id="page-gts-history" name="gts-history"></global-trade-system-history>
             <game-corner-lottery id="page-lottery" name="lottery"></game-corner-lottery>
+            <battle-frontier-box id="page-battle-box" name="battle-box"></battle-frontier-box>
             <trainer-card id="page-trainer" name="trainer"></trainer-card>
             <trainer-list id="page-trainer-list" name="trainer-list"></trainer-list>
             <about-app name="about"></about-app>
@@ -174,6 +176,7 @@ class MyApp extends PolymerElement {
         'gts',
         'gts-history',
         'lottery',
+        'battle-box',
         'pokedex',
         'trainer',
         'trainer-list',
@@ -221,6 +224,9 @@ class MyApp extends PolymerElement {
         break;
       case 'lottery':
         import('./game-corner-lottery.js');
+        break;
+      case 'battle-box':
+        import('./battle-hand.js');
         break;
       case 'pokedex':
         import('./my-pokedex.js');
@@ -308,6 +314,9 @@ class MyApp extends PolymerElement {
     }
     if (this.$['page-pokedex'].updatePokemon) {
       this.$['page-pokedex'].updatePokemon(data);
+    }
+    if (this.$['page-battle-box'].updatePokemon) {
+      this.$['page-battle-box'].updatePokemon(data);
     }
   }
 
