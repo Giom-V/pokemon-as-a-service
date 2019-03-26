@@ -68,6 +68,12 @@ class GlobalTradeSystem extends PolymerElement {
         input#filter-seeking, input#filter-offering {
           margin-left: 44px;
         }
+
+        img.pokedex {
+          width: 16px;
+          filter: grayscale(100%);
+          cursor: pointer;
+        }
       </style>
 
       <div class="card">
@@ -158,6 +164,11 @@ class GlobalTradeSystem extends PolymerElement {
             Offering <b>${data.species}</b><br>
             Seeking <b>${data.lookingFor}</b><br><br>
             <paper-button id="btn-${data.id}" disabled raised>Trade</paper-button>
+            <img class="pokedex" data-species="${data.species}"
+              data-speciesId="${data.speciesId}"
+              data-offer="${data.lookingFor}"
+              data-offerId="${data.lookingForId}"
+              src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-dex-kanto.png?alt=media" />
             </div>`;
           this.getPokemonId(data.species)
             .then(badgeId => {
@@ -188,6 +199,22 @@ class GlobalTradeSystem extends PolymerElement {
               this.makeTransaction(id);
             };
           }
+          this.$.listings.querySelectorAll('.pokedex').forEach(element => {
+            element.onclick = () => {
+              const {species, offer, speciesid, offerid} = element.dataset;
+              let speciesCount = 0, offerCount = 0
+              for (const badge of this.currentBadges) {
+                console.log(badge, speciesid, offerid)
+                if (badge === speciesid) {
+                  speciesCount++
+                } else if (badge === offerid) {
+                  offerCount++
+                }
+              }
+              document.getElementById('gts-stats').open();
+              document.getElementById('gts-stats-text').innerText = `You have ${speciesCount} ${species}. You have ${offerCount} ${offer}.`
+            }
+          });
         });
       })
   }
@@ -233,8 +260,7 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   getPokemonBadge(badgeId) {
-    const pathRef = this.storage.ref(`badges/${badgeId}.png`);
-    return pathRef.getDownloadURL();
+    return Promise.resolve(`https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`)
   }
 
   updatePokemon(data) {

@@ -251,7 +251,7 @@ async function listMajors(auth) {
           return;
       }
       // doc.data() is never undefined for query doc snapshots
-      const {ldap, currentBadges} = doc.data();
+      const {ldap, currentBadges, pokedex} = doc.data();
       letsGooglePlayers.add(`${ldap}@google.com`);
       // console.log(`Syncing ${ldap}@ with ${currentBadges.length} badges`);
 
@@ -267,6 +267,17 @@ async function listMajors(auth) {
         } else {
           console.warn(`    ${ldap} (${doc.id}) has invalid badge ${badge}`)
         }
+      }
+      
+      // Add special badges for completing the Pokedex
+      if (pokedex.kanto === 151) {
+        csv.push([
+          timestamp.toISOString(),
+          ldap,
+          'potw-dex-kanto',
+          "Let's Google",
+          doc.id
+        ])
       }
   });
 

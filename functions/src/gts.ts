@@ -32,26 +32,46 @@ const tradeEvolutionsMap = {
 // Public function
 exports.gts_query = functions.https.onRequest(async (request, response) => {
   Utils.middleware(response)
-  const {userId} = JSON.parse(request.body)
+  const body = request.body
+  let userId;
+  try {
+    userId = JSON.parse(body).userId
+  } catch (e) {
+    console.warn(e)
+  }
   const entries = []
 
   const querySnapshot = await db.collection('gts').where('completed', '==', false).get()
 
-  querySnapshot.forEach(doc => {
-    if (doc.data().stale) return 
+  for (let i = 0; i < querySnapshot.docs.length; i++) {
+    const doc = querySnapshot.docs[i]
+    if (doc.data().stale) continue
+    // Search Pokemon ids
+    const {species, lookingFor} = doc.data()
+    console.log(species, lookingFor)
+    const badgeSnapshot = await db.collection('badges').where('species', '==', species).get()
+    console.log(badgeSnapshot.docs[0])
+
+    const speciesId = badgeSnapshot.docs[0] ? badgeSnapshot.docs[0].id : undefined
+    const badgeSnapshot2 = await db.collection('badges').where('species', '==', lookingFor).get()
+    const lookingForId = badgeSnapshot2.docs[0] ? badgeSnapshot2.docs[0].id : undefined
+    console.log(species, speciesId, lookingFor, lookingForId)
+
     entries.push({
       id: doc.id,
       data: {
-        species: doc.data().species,
-        lookingFor: doc.data().lookingFor,
+        species,
+        speciesId,
+        lookingFor,
+        lookingForId,
         user: userId == doc.data().user ? userId : undefined
       }
     })
-  })
+  }
   response.status(200).send(entries)
 })
 
-exports.gts_history = functions.https.onCall(async (data, context) => {
+exports.gts_history = functions.https.onCall(async (_, context) => {
   const userId = context.auth.uid
   const entriesCreated = []
   const entriesCompleted = []
