@@ -199,10 +199,12 @@ class GlobalTradeSystem extends PolymerElement {
     .then(res => {
       // Show this in a dialog
       document.getElementById('gts-dialog').open();
+      this.performFilter();
       document.getElementById('gts-dialog-text').innerHTML = res.data.html
       this.loadGts();
     }).catch(err => {
       document.getElementById('gts-dialog').open();
+      this.performFilter();
       document.getElementById('gts-dialog-text').innerHTML = err
     })
   }
