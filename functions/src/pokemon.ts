@@ -14,11 +14,9 @@ const ENCOUNTERS_COMMON: String[] = [
   'potw-029',  // Nidoran F
   'potw-032',  // Nidoran M
   'potw-039',  // Jigglypuff
-  'potw-041',  // Zubat
   'potw-043',  // Oddish
   'potw-046',  // Paras
   'potw-048',  // Venonat
-  'potw-050',  // Diglett
   'potw-052',  // Meowth
   'potw-054',  // Psyduck
   'potw-056',  // Mankey

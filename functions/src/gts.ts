@@ -48,14 +48,11 @@ exports.gts_query = functions.https.onRequest(async (request, response) => {
     if (doc.data().stale) continue
     // Search Pokemon ids
     const {species, lookingFor} = doc.data()
-    console.log(species, lookingFor)
     const badgeSnapshot = await db.collection('badges').where('species', '==', species).get()
-    console.log(badgeSnapshot.docs[0])
 
     const speciesId = badgeSnapshot.docs[0] ? badgeSnapshot.docs[0].id : undefined
     const badgeSnapshot2 = await db.collection('badges').where('species', '==', lookingFor).get()
     const lookingForId = badgeSnapshot2.docs[0] ? badgeSnapshot2.docs[0].id : undefined
-    console.log(species, speciesId, lookingFor, lookingForId)
 
     entries.push({
       id: doc.id,
