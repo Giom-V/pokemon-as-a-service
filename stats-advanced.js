@@ -74,3 +74,19 @@ db.collection('lottery').get().then(querySnapshot => {
   console.log(`${tSum} eq. points awarded`)
   console.log(`${tGrandPrizes} grand prizes awarded`)
 })
+
+db.collection('battleBox').get().then(querySnapshot => {
+  const usage = new Map()
+
+  querySnapshot.forEach((doc) => {
+    const {species} = doc.data();
+    if (usage.has(species)) {
+      usage.set(species, usage.get(species) + 1)
+    } else {
+      usage.set(species, 1)
+    }
+  })
+
+  console.log('--- Battle Box ---')
+  console.log(new Map([...usage.entries()].sort()))
+})

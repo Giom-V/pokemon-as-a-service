@@ -8,57 +8,61 @@ const db = admin.firestore();
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
-db.collection('users').get().then(querySnapshot => {
-    // Read all the data from Firestore to populate CSV
-    const hiddenItemsCount = new Map();
-    const usersRegistered = querySnapshot.docs.filter(doc => doc.id.indexOf('npc') === -1).length
-    let releasedPokemonCount = 0;
-    console.log(`${usersRegistered} players\n`)
-    querySnapshot.forEach((doc) => {
-        // console.log(doc.id);
-        if (doc.id.indexOf('npc') > -1) {
-            // This is a virtual user, mostly used for testing and GTS
-            return;
-        }
-        // doc.data() is never undefined for query doc snapshots
-        const {hiddenItemsFound, releasedBadges} = doc.data();
-        if (hiddenItemsFound) {
-          hiddenItemsFound.forEach(item => {
-            if (hiddenItemsCount.has(item)) {
-              hiddenItemsCount.set(item, hiddenItemsCount.get(item) + 1)
-            } else {
-              hiddenItemsCount.set(item, 1)
-            }
-          })
-        }
-
-        if (releasedBadges) {
-          releasedPokemonCount += releasedBadges.length
-        }
-    })
-    const iterator = hiddenItemsCount.entries()
-    let entry;
-    let hiddenItemSum = 0;
-    while (entry = iterator.next()) {
-      if (entry.done) break;
-      const [key, value] = entry.value
-      console.log(key, value)
-      hiddenItemSum += value
+(async function() {
+  const querySnapshot = await db.collection('users').get()
+  // Read all the data from Firestore to populate CSV
+  const hiddenItemsCount = new Map();
+  let pokedexSum = 0
+  const usersRegistered = querySnapshot.docs.filter(doc => doc.id.indexOf('npc') === -1).length
+  let releasedPokemonCount = 0;
+  console.log(`${usersRegistered} players\n`)
+  querySnapshot.forEach((doc) => {
+    // console.log(doc.id);
+    if (doc.id.indexOf('npc') > -1) {
+      // This is a virtual user, mostly used for testing and GTS
+      return;
     }
-    console.log('Total', hiddenItemSum)
-    console.log()
+    // doc.data() is never undefined for query doc snapshots
+    const {hiddenItemsFound, releasedBadges, pokedex} = doc.data();
+    if (hiddenItemsFound) {
+      hiddenItemsFound.forEach(item => {
+        if (hiddenItemsCount.has(item)) {
+          hiddenItemsCount.set(item, hiddenItemsCount.get(item) + 1)
+        } else {
+          hiddenItemsCount.set(item, 1)
+        }
+      })
+    }
 
-    db.collection('gts-log').get().then(querySnapshot => {
-      console.log(`${querySnapshot.docs.length} legacy trades made`)
-    })
+    if (releasedBadges) {
+      releasedPokemonCount += releasedBadges.length
+    }
+    if (pokedex) {
+      console.log('POKEDEX SUM', pokedexSum, pokedex)
+      pokedexSum += pokedex.kanto + pokedex.johto
+    }
+  })
+  const iterator = hiddenItemsCount.entries()
+  let entry;
+  let hiddenItemSum = 0;
+  while (entry = iterator.next()) {
+    if (entry.done) break;
+    const [key, value] = entry.value
+    console.log(key, value)
+    hiddenItemSum += value
+  }
+  console.log('Total', hiddenItemSum)
+  console.log()
 
-    db.collection('gts').where('completed', '==', true).get().then(querySnapshot => {
-      console.log(`${querySnapshot.docs.length} trades made`)
-    })
+  const gtsLogSnapshot = await db.collection('gts-log').get()
+  console.log(`${gtsLogSnapshot.docs.length} legacy trades made`)
 
-    db.collection('items-history').get().then(querySnapshot => {
-      console.log(`${querySnapshot.docs.length} items used`)
-    })
+  const gtsSnapshot = await db.collection('gts').where('completed', '==', true).get()
+  console.log(`${gtsSnapshot.docs.length} trades made`)
 
-    console.log(`${releasedPokemonCount} Pokemon released`)
-})
+  const itemsHistorySnapshot = await db.collection('items-history').get()
+  console.log(`${querySnapshot.docs.length} items used`)
+
+  console.log(`${releasedPokemonCount} Pokemon released`)
+  console.log(`${pokedexSum / usersRegistered} on average registered in Pokedex`)
+})()
