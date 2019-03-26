@@ -236,6 +236,7 @@ async function listMajors(auth) {
     'potw-029',
     'potw-030',
     'potw-031',
+    'potw-032',
   ]
 
   const defaultBadges = defaultBadgesArray.join(';;')
@@ -268,7 +269,7 @@ async function listMajors(auth) {
           console.warn(`    ${ldap} (${doc.id}) has invalid badge ${badge}`)
         }
       }
-      
+
       // Add special badges for completing the Pokedex
       if (pokedex.kanto === 151) {
         csv.push([
