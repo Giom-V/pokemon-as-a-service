@@ -33,10 +33,10 @@ class MyPokedex extends PolymerElement {
         }
       </style>
 
-      <div class="card">
+      <div class="card" id="card">
         <h1>Registered Pokemon</h1>
         <p>All of these Pokemon have been registered in your Pokedex. Tap on a Pokemon to view their Pokedex entry.</p>
-        <p><b>Kanto Pokedex:</b> <span id="count-kanto">?</span> / 151</p>
+        <p><b>Kanto Pokedex:</b> <span id="count-kanto"></span> / 151</p>
         <div id='kanto-pokemon'>
           Collecting data from Professor Oak...
         </div>
@@ -46,13 +46,83 @@ class MyPokedex extends PolymerElement {
           Collecting data from Professor Elm...
         </div>
         -->
+        <paper-toggle-button id="living-dex-toggle">Living Dex</paper-toggle-button>
       </div>
     `;
   }
 
-  updatePokemon() {
-    firebase.functions().httpsCallable('user_pokedex')().then(res => {
-      const kantoBadges = res.data.kanto.sort()
+  updatePokemon(data, livingDex) {
+    if (data) {
+      this.currentBadges = data.currentBadges
+      // Invalidate pokedex data
+      this.pokedexBadges = undefined
+    }
+
+    this.$['card'].querySelectorAll('.badge').forEach(element => {
+      element.classList.add('uncaught')
+    })
+
+    if (livingDex) {
+      const kantoSet = new Set();
+      const kantoBadges = this.currentBadges.sort().filter(badgeId => {
+        return parseInt(badgeId.substring(5)) <= 151
+      })
+      
+      for (const badge of kantoBadges) {
+        kantoSet.add(badge)
+        this.$['kanto-pokemon'].querySelector(`#badge-${badge}`).classList.remove('uncaught')
+        this.$['kanto-pokemon'].querySelector(`#badge-${badge}`).onclick = () => {
+          this.pokedexInfo(badge);
+        }
+        this.db.collection('badges').doc(badge).get().then(doc => {
+          const {pokedex, species} = doc.data();
+          this.pokemon[badge] = {
+            pokedex,
+            species
+          }
+        }).catch(err => {
+          console.error(err);
+        });
+      }
+
+      this.$['count-kanto'].innerText = kantoSet.size
+
+      /*const johtoBadges = this.currentBadges.sort().filter(badgeId => {
+        return parseInt(badgeId.substring(5)) > 151 && parseInt(badgeId.substring(5) <= 251)
+      })
+      this.$['count-johto'].innerText = johtoBadges.length
+      for (const badge of johtoBadges) {
+        this.$['johto-pokemon'].querySelector(`#badge-${badge}`).classList.remove('uncaught')
+        this.$['johto-pokemon'].querySelector(`#badge-${badge}`).onclick = () => {
+          this.pokedexInfo(badge);
+        }
+        this.db.collection('badges').doc(badge).get().then(doc => {
+          const {pokedex, species} = doc.data();
+          this.pokemon[badge] = {
+            pokedex,
+            species
+          }
+        }).catch(err => {
+          console.error(err);
+        });
+      }*/
+      return
+    }
+
+    this.$['count-kanto'].innerText = '?'
+
+    if (!this.pokedexBadges) {
+      firebase.functions().httpsCallable('user_pokedex')().then(res => {
+        this.pokedexBadges = res.data
+        this.populatePokedex()
+      })
+      return;
+    }
+    this.populatePokedex()
+  }
+
+  populatePokedex() {
+    const kantoBadges = this.pokedexBadges.kanto.sort()
       this.$['count-kanto'].innerText = kantoBadges.length
       for (const badge of kantoBadges) {
         this.$['kanto-pokemon'].querySelector(`#badge-${badge}`).classList.remove('uncaught')
@@ -70,7 +140,7 @@ class MyPokedex extends PolymerElement {
         });
       }
 
-      const johtoBadges = res.data.johto.sort()
+      /*const johtoBadges = res.data.johto.sort()
       this.$['count-johto'].innerText = johtoBadges.length
       for (const badge of johtoBadges) {
         this.$['johto-pokemon'].querySelector(`#badge-${badge}`).classList.remove('uncaught')
@@ -86,14 +156,11 @@ class MyPokedex extends PolymerElement {
         }).catch(err => {
           console.error(err);
         });
-      }
-    })
-
+      }*/
   }
 
   getPokemonBadge(badgeId) {
-    const pathRef = this.storage.ref(`badges/${badgeId}.png`);
-    return pathRef.getDownloadURL();
+    return Promise.resolve(`https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`)
   }
 
   pokedexInfo(badgeId) {
@@ -121,6 +188,14 @@ class MyPokedex extends PolymerElement {
       badgeHtml += `<div class="badge-${id} badge uncaught" id="badge-potw-${id}"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-${id}.png?alt=media'/></div>`
     }
     this.$['kanto-pokemon'].innerHTML = badgeHtml;
+
+    this.$['living-dex-toggle'].onclick = () => {
+      if (this.$['living-dex-toggle'].checked) {
+        this.updatePokemon(undefined, true)
+      } else {
+        this.updatePokemon()
+      }
+    }
   }
 }
 
