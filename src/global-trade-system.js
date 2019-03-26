@@ -204,7 +204,6 @@ class GlobalTradeSystem extends PolymerElement {
               const {species, offer, speciesid, offerid} = element.dataset;
               let speciesCount = 0, offerCount = 0
               for (const badge of this.currentBadges) {
-                console.log(badge, speciesid, offerid)
                 if (badge === speciesid) {
                   speciesCount++
                 } else if (badge === offerid) {

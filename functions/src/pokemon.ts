@@ -149,6 +149,15 @@ const ENCOUNTERS = {
   safariball: ENCOUNTERS_SAFARI,
 }
 
+// 5% chance of finding an item
+const HOLD_ITEMS = {
+  'potw-035': 'moonstone',
+  'potw-070': 'leafstone',
+  'potw-125': 'thunderstone',
+  'potw-126': 'firestone',
+  'potw-130': 'waterstone',
+}
+
 // Gotta remove the egg, gotta add a new badge
 exports.hatch = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
@@ -244,6 +253,24 @@ exports.throw = functions.https.onCall(async (data, context) => {
   console.log(`Remove 1 ${pokeball}`);
   items[pokeball]--;
 
+  // Check for random hidden items
+  let holdItem = ''
+  // 0.5% chance to get a Pokeball
+  if (Math.random() < 0.005) {
+    // Find a Pokeball
+    items['pokeball']++
+    holdItem = 'pokeball'
+  }
+  // 5% chance to get a hold item
+  if (HOLD_ITEMS[selectedPokemon] && Math.random() < 0.05) {
+    holdItem = HOLD_ITEMS[selectedPokemon]
+    if (items[holdItem]) {
+      items[holdItem]++
+    } else {
+      items[holdItem] = 1
+    }
+  }
+
   await db.collection('users').doc(userId).update({
     currentBadges,
     items
@@ -251,14 +278,18 @@ exports.throw = functions.https.onCall(async (data, context) => {
 
   const url = Utils.getPokemonBadge(selectedPokemon)
   const details = await Utils.getPokemonDetails(selectedPokemon)
-  return {
-    html: `<img src="${url}" /><br>
-      You caught a wild ${details.species}!<br>
-      ${details.species} was sent to the PC!<br><br>
+  let html = `<img src="${url}" /><br>
+    You caught a wild ${details.species}!<br>`
+  if (holdItem) {
+    html += `<br>It was holding a <strong>${holdItem}</strong>! You placed it in your bag.<br><br>`
+  }
+  html += `${details.species} was sent to the PC!<br><br>
 
-      ${details.species}'s information was added to the Pokedex:<br>
-      <em>${details.pokedex}</em>
-      `
+    ${details.species}'s information was added to the Pokedex:<br>
+    <em>${details.pokedex}</em>
+    `
+  return {
+    html
   }
 })
 
