@@ -36,33 +36,57 @@ class MyPokedex extends PolymerElement {
       <div class="card">
         <h1>Registered Pokemon</h1>
         <p>All of these Pokemon have been registered in your Pokedex. Tap on a Pokemon to view their Pokedex entry.</p>
-        <p><b>Kanto Pokedex:</b> <span id="count-kanto">?</span> / 151
+        <p><b>Kanto Pokedex:</b> <span id="count-kanto">?</span> / 151</p>
         <div id='kanto-pokemon'>
-            Loading...
+          Collecting data from Professor Oak...
         </div>
+        <!--
+        <p><b>Johto Pokedex:</b> <span id="count-johto">?</span> / 100</p>
+        <div id='johto-pokemon'>
+          Collecting data from Professor Elm...
+        </div>
+        -->
       </div>
     `;
   }
 
   updatePokemon() {
     firebase.functions().httpsCallable('user_pokedex')().then(res => {
-        const currentBadges = res.data.data.sort()
-        this.$['count-kanto'].innerText = currentBadges.length
-        for (const badge of currentBadges) {
-          this.$['kanto-pokemon'].querySelector(`#badge-${badge}`).classList.remove('uncaught')
-          this.$['kanto-pokemon'].querySelector(`#badge-${badge}`).onclick = () => {
-            this.pokedexInfo(badge);
-          }
-          this.db.collection('badges').doc(badge).get().then(doc => {
-            const {pokedex, species} = doc.data();
-            this.pokemon[badge] = {
-              pokedex,
-              species
-            }
-          }).catch(err => {
-            console.error(err);
-          });
+      const kantoBadges = res.data.kanto.sort()
+      this.$['count-kanto'].innerText = kantoBadges.length
+      for (const badge of kantoBadges) {
+        this.$['kanto-pokemon'].querySelector(`#badge-${badge}`).classList.remove('uncaught')
+        this.$['kanto-pokemon'].querySelector(`#badge-${badge}`).onclick = () => {
+          this.pokedexInfo(badge);
         }
+        this.db.collection('badges').doc(badge).get().then(doc => {
+          const {pokedex, species} = doc.data();
+          this.pokemon[badge] = {
+            pokedex,
+            species
+          }
+        }).catch(err => {
+          console.error(err);
+        });
+      }
+
+      const johtoBadges = res.data.johto.sort()
+      this.$['count-johto'].innerText = johtoBadges.length
+      for (const badge of johtoBadges) {
+        this.$['johto-pokemon'].querySelector(`#badge-${badge}`).classList.remove('uncaught')
+        this.$['johto-pokemon'].querySelector(`#badge-${badge}`).onclick = () => {
+          this.pokedexInfo(badge);
+        }
+        this.db.collection('badges').doc(badge).get().then(doc => {
+          const {pokedex, species} = doc.data();
+          this.pokemon[badge] = {
+            pokedex,
+            species
+          }
+        }).catch(err => {
+          console.error(err);
+        });
+      }
     })
 
   }

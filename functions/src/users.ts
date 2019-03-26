@@ -135,6 +135,7 @@ exports.user_dowsing = functions.https.onCall(async (data, context) => {
       itemsFound.push({
         id: snapshot.id,
         badge: snapshot.data().badge,
+        keyItem: snapshot.data().keyItem,
       })
     }
   })
@@ -144,23 +145,39 @@ exports.user_dowsing = functions.https.onCall(async (data, context) => {
   }
 });
 
+function getBadgeNumber(badge) {
+  return parseInt(badge.substring(5))
+}
+
+function insertIntoSet(sets, badge) {
+  const id = getBadgeNumber(badge)
+  if (id <= 151) {
+    sets.kanto.add(badge)
+  } else if (id <= 251) {
+    sets.johto.add(badge)
+  }
+}
+
 exports.user_pokedex = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
 
-  const pokemonSet = new Set()
+  const pokemonSet = {
+    kanto: new Set(),
+    johto: new Set(),
+  }
 
   const userDoc = await db.collection('users').doc(userId).get()
   const {currentBadges, releasedBadges} = userDoc.data()
 
   if (currentBadges.length) {
     currentBadges.forEach(badge => {
-      pokemonSet.add(badge)
+      insertIntoSet(pokemonSet, badge)
     })
   }
 
   if (releasedBadges && releasedBadges.length) {
     releasedBadges.forEach(badge => {
-      pokemonSet.add(badge)
+      insertIntoSet(pokemonSet, badge)
     })
   }
   
@@ -175,7 +192,7 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
       .where('species', '==', species)
       .get()
     const badgeId = pokemonLookup.docs[0].id
-    pokemonSet.add(badgeId)
+    insertIntoSet(pokemonSet, badgeId)
   }
 
   const completedGtsTrades = await db.collection('gts')
@@ -189,7 +206,7 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
       .where('species', '==', lookingFor)
       .get()
     const badgeId = pokemonLookup.docs[0].id
-    pokemonSet.add(badgeId)
+    insertIntoSet(pokemonSet, badgeId)
   }
 
   const itemsDoc = await db.collection('items-history')
@@ -198,13 +215,25 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
 
   itemsDoc.forEach(snapshot => {
     const {target, offeredPkmn, seekingPkmn} = snapshot.data()
-    if (target) pokemonSet.add(target)
-    if (offeredPkmn) pokemonSet.add(offeredPkmn)
-    if (seekingPkmn) pokemonSet.add(seekingPkmn)
+    if (target) insertIntoSet(pokemonSet, target)
+    if (offeredPkmn) insertIntoSet(pokemonSet, offeredPkmn)
+    if (seekingPkmn) insertIntoSet(pokemonSet, seekingPkmn)
   })
   console.log(pokemonSet)
 
+  const kanto = Array.from(pokemonSet.kanto)
+  const johto = Array.from(pokemonSet.johto)
+
+  // Update user stats
+  // ---This actually saves the whole array
+  // Kinda verbose, but will improve our ability to query fast--- (not true)
+  await db.collection('users').doc(userId).update({
+    'pokedex.kanto': kanto.length,
+    'pokedex.johto': johto.length,
+  })
+
   return {
-    data: Array.from(pokemonSet)
+    kanto,
+    johto,
   }
 })

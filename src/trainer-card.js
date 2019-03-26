@@ -36,7 +36,7 @@ class TrainerCard extends PolymerElement {
           border: solid 1px black;
         }
 
-        #items-found img {
+        #items-found img, #key-items-found img {
           width: 40px;
           height:40px;
           margin-right:24px;
@@ -52,6 +52,8 @@ class TrainerCard extends PolymerElement {
         Use the dowsing machine to find things.
 
         <div id="items-found"></div>
+        Key Items:
+        <div id="key-items-found"></div>
 
         <h2>Settings</h2>
         <paper-toggle-button id="union">Enable Mystery Gift</paper-toggle-button>
@@ -98,10 +100,19 @@ class TrainerCard extends PolymerElement {
     firebase.functions().httpsCallable('user_dowsing')()
       .then(res => {
         this.$['items-found'].innerHTML = 'Found these items:<br>'
-        res.data.data.forEach(hiddenItem => {
-          this.$['items-found'].innerHTML += `<a href='/dowsing?${hiddenItem.id}'>` +
-            `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${hiddenItem.badge}.png?alt=media' />` +
-            `</a>`
+        const items = res.data.data.sort((itemA, itemB) => { 
+          return itemA.badge.localeCompare(itemB.badge) 
+        })
+        items.forEach(hiddenItem => {
+          if (hiddenItem.keyItem) {
+            this.$['key-items-found'].innerHTML += `<a href='/dowsing?${hiddenItem.id}'>` +
+              `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${hiddenItem.badge}.png?alt=media' />` +
+              `</a>`
+          } else {
+            this.$['items-found'].innerHTML += `<a href='/dowsing?${hiddenItem.id}'>` +
+              `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${hiddenItem.badge}.png?alt=media' />` +
+              `</a>`
+          }
         })
       }).catch(e => {
         this.$['items-found'].innerHTML = 'Error gathering hidden items.'
