@@ -41,7 +41,7 @@ class BattleBox extends PolymerElement {
         }
 
         #match-species, #hpbar-species {
-          margin-right: 48px;
+          margin-right: 300px;
         }
 
         #hpbar-species, #hpbar-opponent {

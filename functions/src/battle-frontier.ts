@@ -665,7 +665,7 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('failed-precondition', `${species} is not allowed to compete.`)
   }
   // Check the last time for the player
-  const cooldown = 1000 * 60 * 60 // 1 Hour
+  const cooldown = 60 * 60 // 1 Hour
   const userLastSnapshot = await db.collection('battleBox')
       .where('userId', '==', userId)
       .orderBy('timestamp', 'desc')

@@ -102,7 +102,7 @@ class MyApp extends PolymerElement {
             <a name="gts" href="[[rootPath]]gts">Global Trade System</a>
             <a name="gts-history" href="[[rootPath]]gts-history">&emsp;My past trades</a>
             <a name="lottery" href="[[rootPath]]lottery">Game Corner</a>
-            <!--<a name="battle-box" href="[[rootPath]]battle-box">Battle Frontier</a>-->
+            <a name="battle-box" href="[[rootPath]]battle-box">Battle Box</a>
             <a name="trainer" href="[[rootPath]]trainer">Trainer Card</a>
             <!-- <a name="trainer-list" href="[[rootPath]]trainer-list">&emsp;Trainer List</a> -->
             <a name="about" href="[[rootPath]]about">About</a>
