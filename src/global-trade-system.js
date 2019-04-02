@@ -285,7 +285,7 @@ class GlobalTradeSystem extends PolymerElement {
       this.getPokemonBadge(badge).then(url => {
         this.db.collection('badges').doc(badge).get().then(doc => {
           const {species} = doc.data();
-          const badgeHtml = `<img class="img-badge-${badge}" src="${url}" alt="${species}" title="${species}" />`;
+          const badgeHtml = `<img class="img-badge-${badge}" src="${url}" alt="${species}" title="${species}" data-id="${badge}" />`;
           this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
             element.innerHTML = badgeHtml;
           });
@@ -314,6 +314,7 @@ class GlobalTradeSystem extends PolymerElement {
 
   handleClick(element) {
     this.species = element.title;
+    this.speciesId = element.dataset.id;
     this.$.pokemon.querySelectorAll('.selected').forEach(el => {
       el.classList.remove('selected');
     });
@@ -394,6 +395,7 @@ class GlobalTradeSystem extends PolymerElement {
       // Send to GTS
       firebase.functions().httpsCallable('gts_upload')({
         species: this.species,
+        speciesId: this.speciesId,
         lookingFor: pkmn
       })
       .then(res => {

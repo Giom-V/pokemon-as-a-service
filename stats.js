@@ -38,7 +38,6 @@ db.settings(settings);
       releasedPokemonCount += releasedBadges.length
     }
     if (pokedex) {
-      console.log('POKEDEX SUM', pokedexSum, pokedex)
       pokedexSum += pokedex.kanto + pokedex.johto
     }
   })
@@ -61,7 +60,7 @@ db.settings(settings);
   console.log(`${gtsSnapshot.docs.length} trades made`)
 
   const itemsHistorySnapshot = await db.collection('items-history').get()
-  console.log(`${querySnapshot.docs.length} items used`)
+  console.log(`${itemsHistorySnapshot.docs.length} items used`)
 
   console.log(`${releasedPokemonCount} Pokemon released`)
   console.log(`${pokedexSum / usersRegistered} on average registered in Pokedex`)

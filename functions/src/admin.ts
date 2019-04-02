@@ -271,7 +271,7 @@ async function listMajors(auth) {
       }
 
       // Add special badges for completing the Pokedex
-      if (pokedex.kanto === 151) {
+      if (pokedex && pokedex.kanto === 151) {
         csv.push([
           timestamp.toISOString(),
           ldap,
@@ -402,4 +402,5 @@ exports.admin_dispense = functions.https.onRequest(async (request, response) => 
       items
     })
   }
+  response.status(200).send('Dispensed Pokeballs')
 })

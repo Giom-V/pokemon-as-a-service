@@ -132,6 +132,7 @@ exports.gts_history = functions.https.onCall(async (_, context) => {
 exports.gts_upload = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {species, lookingFor} = data
+  const speciesId = data.speciesId || undefined
 
   const doc = await db.collection('users').doc(userId).get()
   if (!doc.exists) {
@@ -157,12 +158,13 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
   const lookingForSearch = await db.collection('badges').where('species', '==', lookingFor).get()
   if (lookingForSearch.empty) {
     console.error('Looking for error')
-    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${species} does not exist`)
+    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${lookingFor} does not exist`)
   }
   // Create listing
   const docRef = await db.collection('gts').add({
     user: userId,
     species,
+    // speciesId,
     lookingFor,
     completed: false,
     timestampInitiated: FieldValue.serverTimestamp(),
@@ -193,7 +195,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     if (!gtsDoc.exists) {
       throw new functions.https.HttpsError('not-found', 'Trade does not exist');
     }
-    const {species, lookingFor, completed, stale, user2} = gtsDoc.data();
+    const {species, speciesId, lookingFor, completed, stale, user2} = gtsDoc.data();
     if (completed) {
       throw new functions.https.HttpsError('failed-precondition', 'Trade has already been done');
     }
@@ -221,7 +223,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
     // Grant you a badge, remove the previous one
     const seekingPkmn = lookingForSearch.docs[0].id
-    const offeredPkmn = speciesSearch.docs[0].id
+    // const offeredPkmn = speciesSearch.docs[0].id
+    const offeredPkmn = speciesId || speciesSearch.docs[0].id
     console.log(seekingPkmn, offeredPkmn)
 
     if (!merchantCurrentBadges.includes(seekingPkmn)) {
