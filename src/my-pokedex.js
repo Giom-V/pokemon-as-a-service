@@ -74,15 +74,19 @@ class MyPokedex extends PolymerElement {
         this.$['kanto-pokemon'].querySelector(`#badge-${badge}`).onclick = () => {
           this.pokedexInfo(badge);
         }
-        this.db.collection('badges').doc(badge).get().then(doc => {
-          const {pokedex, species} = doc.data();
-          this.pokemon[badge] = {
-            pokedex,
-            species
-          }
-        }).catch(err => {
-          console.error(err);
-        });
+        if (!this.pokemon[badge]) {
+          this.db.collection('badges').doc(badge).get().then(doc => {
+            const {pokedex, species, type1, type2} = doc.data();
+            this.pokemon[badge] = {
+              pokedex,
+              type1,
+              type2,
+              species
+            }
+          }).catch(err => {
+            console.error(err);
+          });
+        }
       }
 
       this.$['count-kanto'].innerText = kantoSet.size
@@ -129,15 +133,19 @@ class MyPokedex extends PolymerElement {
         this.$['kanto-pokemon'].querySelector(`#badge-${badge}`).onclick = () => {
           this.pokedexInfo(badge);
         }
-        this.db.collection('badges').doc(badge).get().then(doc => {
-          const {pokedex, species} = doc.data();
-          this.pokemon[badge] = {
-            pokedex,
-            species
-          }
-        }).catch(err => {
-          console.error(err);
-        });
+        if (!this.pokemon[badge]) {
+          this.db.collection('badges').doc(badge).get().then(doc => {
+            const {pokedex, species, type1, type2} = doc.data();
+            this.pokemon[badge] = {
+              pokedex,
+              type1,
+              type2,
+              species,
+            }
+          }).catch(err => {
+            console.error(err);
+          });
+        }
       }
 
       /*const johtoBadges = res.data.johto.sort()
@@ -170,6 +178,10 @@ class MyPokedex extends PolymerElement {
       `?alt=media`;
     if (badgeId) {
       document.getElementById('dex-title').innerText = this.pokemon[badgeId].species;
+      document.getElementById('dex-subtitle').innerHTML = `${this.pokemon[badgeId].type2 ?
+          `<span class="type ${this.pokemon[badgeId].type1}"></span> / ` +
+            `<span class="type ${this.pokemon[badgeId].type2}"></span>` :
+          `<span class="type ${this.pokemon[badgeId].type1}"></span>`}`;
       document.getElementById('dex-text').innerText = this.pokemon[badgeId].pokedex;
     } else {
       document.getElementById('dex-title').innerText = 'Misingno';

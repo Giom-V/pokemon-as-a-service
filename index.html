@@ -213,6 +213,94 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       #use-item-on-list > div > img {
         cursor: pointer;
       }
+
+      span.type.Bug::before {
+          content: "Bug";
+          color: #7CB342;
+        }
+
+        span.type.Dark::before {
+          content: "Dark";
+        }
+
+        span.type.Dragon::before {
+          content: "Dragon";
+          color: #3F51B5;
+        }
+
+        span.type.Electric::before {
+          content: "Electric";
+          color: #FF9800;
+        }
+
+        span.type.Fairy::before {
+          content: "Fairy";
+          color: #E91E63;
+        }
+
+        span.type.Fighting::before {
+          content: "Fighting";
+          color: #795548;
+        }
+
+        span.type.Fire::before {
+          content: "Fire";
+          color: #F44336;
+        }
+
+        span.type.Flying::before {
+          content: "Flying";
+          color: #607D8B;
+        }
+
+        span.type.Ghost::before {
+          content: "Ghost";
+          color: #673AB7;
+        }
+
+        span.type.Grass::before {
+          content: "Grass";
+          color: #4CAF50;
+        }
+
+        span.type.Ground::before {
+          content: "Ground";
+          color: #5D4037;
+        }
+
+        span.type.Ice::before {
+          content: "Ice";
+          color: #00BCD4;
+        }
+
+        span.type.Normal::before {
+          content: "Normal";
+        }
+
+        span.type.Poison::before {
+          content: "Poison";
+          color: #7B1FA2;
+        }
+
+        span.type.Psychic::before {
+          content: "Psychic";
+          color: #9C27B0;
+        }
+
+        span.type.Rock::before {
+          content: "Rock";
+          color: #3E2723;
+        }
+
+        span.type.Steel::before {
+          content: "Steel";
+          color: #616161;
+        }
+
+        span.type.Water::before {
+          content: "Water";
+          color: #2196F3;
+        }
     </style>
   </head>
   <body>
@@ -235,6 +323,7 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
 
     <paper-dialog id="dex-dialog" modal>
       <h1 id="dex-title">Missingno</h1>
+      <h2 id="dex-subtitle">Bird/Bird</h2>
       <img id="dex-img" />
       <p id="dex-text">A strange creature that nobody has ever seen</p>
       <paper-button dialog-confirm>Okay</paper-button>
@@ -267,6 +356,11 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
     <paper-dialog id="gts-stats" modal>
       <p id="gts-stats-text">...</p>
       <paper-button dialog-dismiss>Ok</paper-button>
+    </paper-dialog>
+
+    <paper-dialog id="egg-dialog" modal>
+      <p id="egg-dialog-text">...</p>
+      <paper-button dialog-dismiss>Yay</paper-button>
     </paper-dialog>
 
     <noscript>
