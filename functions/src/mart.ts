@@ -5,10 +5,18 @@ const db = admin.firestore()
 const Utils = require('./utils')
 
 const RATES = {
-  greatball:  2,
-  safariball: 2,
-  ultraball:  3,
-  masterball: 5,
+  greatball:       2,
+  safariball:      2,
+  ultraball:       3,
+  masterball:      5,
+  fastball:        2,
+  friendball:      2,
+  heavyball:       2,
+  levelball:       2,
+  loveball:        2,
+  lureball:        2,
+  moonball:        2,
+  competitionball: 2,
 }
 
 exports.exchange = functions.https.onCall(async (data, context) => {

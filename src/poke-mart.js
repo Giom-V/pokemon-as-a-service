@@ -79,9 +79,12 @@ class PokeMart extends PolymerElement {
         <paper-button raised id="mart-master" disabled>
           Exchange 5 Pokeballs for 1 Master Ball</paper-button>
         <br><br>
+      </div>
 
+      <div class="card" id="sell">
+        <h1>Sell</h1>
         <paper-button raised id="mart-great-inv" disabled>
-          Exchange 1 Great Ball for 2 Pokeballs
+        Exchange 1 Great Ball for 2 Pokeballs
         </paper-button><br><br>
         <paper-button raised id="mart-ultra-inv" disabled>
           Exchange 1 Ultra Ball for 3 Pokeballs
@@ -94,9 +97,42 @@ class PokeMart extends PolymerElement {
       <div class="card" id="kurt">
         <h1>Kurt, the Pokeball Guru</h1>
         <p>Kurt is an expert on special Pokeballs.</p>
+
         <paper-button raised id="mart-safari-inv" disabled>
-        Exchange 1 Safari Ball for 2 Pokeballs</paper-button>
-        <br><br>
+          Exchange 1 Safari Ball for 2 Pokeballs</paper-button>
+          <br><br>
+          
+        <!--<paper-button raised id="mart-fast-inv" disabled>
+          Exchange 1 Fast Ball for 2 Pokeballs</paper-button>
+          <br><br>
+
+        <paper-button raised id="mart-friend-inv" disabled>
+          Exchange 1 Friend Ball for 2 Pokeballs</paper-button>
+          <br><br>
+
+        <paper-button raised id="mart-heavy-inv" disabled>
+          Exchange 1 Heavy Ball for 2 Pokeballs</paper-button>
+          <br><br>
+
+        <paper-button raised id="mart-level-inv" disabled>
+          Exchange 1 Level Ball for 2 Pokeballs</paper-button>
+          <br><br>
+
+        <paper-button raised id="mart-love-inv" disabled>
+          Exchange 1 Love Ball for 2 Pokeballs</paper-button>
+          <br><br>
+
+        <paper-button raised id="mart-lure-inv" disabled>
+          Exchange 1 Lure Ball for 2 Pokeballs</paper-button>
+          <br><br>
+
+        <paper-button raised id="mart-moon-inv" disabled>
+          Exchange 1 Moon Ball for 2 Pokeballs</paper-button>
+          <br><br>
+
+        <paper-button raised id="mart-competition-inv" disabled>
+          Exchange 1 Competition Ball for 2 Pokeballs</paper-button>
+          <br><br>-->
       </div>
     `;
   }
@@ -120,6 +156,38 @@ class PokeMart extends PolymerElement {
         value: 0
       },
       safariballs: {
+        type: Number,
+        value: 0
+      },
+      fastballs: {
+        type: Number,
+        value: 0
+      },
+      friendballs: {
+        type: Number,
+        value: 0
+      },
+      heavyballs: {
+        type: Number,
+        value: 0
+      },
+      levelballs: {
+        type: Number,
+        value: 0
+      },
+      loveballs: {
+        type: Number,
+        value: 0,
+      },
+      lureballs: {
+        type: Number,
+        value: 0,
+      },
+      moonballs: {
+        type: Number,
+        value: 0
+      },
+      competitionballs: {
         type: Number,
         value: 0
       },
@@ -155,6 +223,22 @@ class PokeMart extends PolymerElement {
         this.masterballs = value;
       } else if (key === 'safariball') {
         this.safariballs = value;
+      } else if (key === 'fastball') {
+        this.fastballs = value;
+      } else if (key === 'friendball') {
+        this.fastballs = value;
+      } else if (key === 'heavyball') {
+        this.heavyballs = value;
+      } else if (key === 'levelball') {
+        this.levelballs = value;
+      } else if (key === 'loveball') {
+        this.loveballs = value;
+      } else if (key === 'lureball') {
+        this.lureballs = value;
+      } else if (key === 'moonball') {
+        this.moonballs = value;
+      } else if (key === 'competitionball') {
+        this.competitionballs = value;
       }
     }
 
@@ -170,29 +254,36 @@ class PokeMart extends PolymerElement {
     this.$['mart-ultra-inv'].disabled = (this.ultraballs < 1);
     this.$['mart-master-inv'].disabled = (this.masterballs < 1);
     this.$['mart-safari-inv'].disabled = (this.safariballs < 1);
+    // this.$['mart-fast-inv'].disabled = (this.fastballs < 1);
+    // this.$['mart-friend-inv'].disabled = (this.friendballs < 1);
+    // this.$['mart-heavy-inv'].disabled = (this.heavyballs < 1);
+    // this.$['mart-level-inv'].disabled = (this.levelballs < 1);
+    // this.$['mart-love-inv'].disabled = (this.loveballs < 1);
+    // this.$['mart-lure-inv'].disabled = (this.lureballs < 1);
+    // this.$['mart-moon-inv'].disabled = (this.moonballs < 1);
+    // this.$['mart-competition-inv'].disabled = (this.competitionballs < 1);
   }
 
   getItemIcon(key) {
-    const pathRef = this.storage.ref(`badges/potw-item-${key}.png`);
-    return pathRef.getDownloadURL();
+    return `https://firebasestorage.googleapis.com/v0/b/` +
+    `pokemon-of-the-week.appspot.com/o/badges%2F${key}.png` +
+    `?alt=media`;
   }
 
   loadPokeballIcons() {
-      this.storage.ref('badges/potw-item-pokeball.png').getDownloadURL().then(url => {
-        this.$['item-icon-pokeball'].src = url;
-      });
-      this.storage.ref('badges/potw-item-greatball.png').getDownloadURL().then(url => {
-        this.$['item-icon-greatball'].src = url;
-      });
-      this.storage.ref('badges/potw-item-ultraball.png').getDownloadURL().then(url => {
-        this.$['item-icon-ultraball'].src = url;
-      });
-      this.storage.ref('badges/potw-item-masterball.png').getDownloadURL().then(url => {
-        this.$['item-icon-masterball'].src = url;
-      });
-      this.storage.ref('badges/potw-item-safariball.png').getDownloadURL().then(url => {
-        this.$['item-icon-safariball'].src = url;
-      });
+    this.$['item-icon-pokeball'].src = this.getItemIcon('potw-item-pokeball')
+    this.$['item-icon-greatball'].src = this.getItemIcon('potw-item-greatball');
+    this.$['item-icon-ultraball'].src = this.getItemIcon('potw-item-ultraball');
+    this.$['item-icon-masterball'].src = this.getItemIcon('potw-item-masterball');
+    this.$['item-icon-safariball'].src = this.getItemIcon('potw-item-safariball');
+    // this.$['item-icon-fastball'].src = this.getItemIcon('potw-item-whiteapricorn');
+    // this.$['item-icon-friendball'].src = this.getItemIcon('potw-item-greenapricorn');
+    // this.$['item-icon-heavyball'].src = this.getItemIcon('potw-item-blackapricorn');
+    // this.$['item-icon-levelball'].src = this.getItemIcon('potw-item-redapricorn');
+    // this.$['item-icon-loveball'].src = this.getItemIcon('potw-item-pinkapricorn');
+    // this.$['item-icon-lureball'].src = this.getItemIcon('potw-item-blueapricorn');
+    // this.$['item-icon-moonball'].src = this.getItemIcon('potw-item-yellowapricorn');
+    // this.$['item-icon-competitionball'].src = this.getItemIcon('potw-item-competitionball');
   }
 
   exchange(type) {
@@ -253,6 +344,30 @@ class PokeMart extends PolymerElement {
     }
     this.$['mart-safari-inv'].onclick = () => {
       this.exchangeInverse('safariball');
+    }
+    this.$['mart-fast-inv'].onclick = () => {
+      this.exchangeInverse('fastball');
+    }
+    this.$['mart-friend-inv'].onclick = () => {
+      this.exchangeInverse('friendball');
+    }
+    this.$['mart-heavy-inv'].onclick = () => {
+      this.exchangeInverse('heavyball');
+    }
+    this.$['mart-level-inv'].onclick = () => {
+      this.exchangeInverse('levelball');
+    }
+    this.$['mart-love-inv'].onclick = () => {
+      this.exchangeInverse('loveball');
+    }
+    this.$['mart-lure-inv'].onclick = () => {
+      this.exchangeInverse('lureball');
+    }
+    this.$['mart-moon-inv'].onclick = () => {
+      this.exchangeInverse('moonball');
+    }
+    this.$['mart-competition-inv'].onclick = () => {
+      this.exchangeInverse('competitionball');
     }
   }
 }
