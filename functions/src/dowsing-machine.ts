@@ -74,12 +74,13 @@ const foundEgg = async (userId, egg, hiddenItem) => {
     return {
       html: `You found an egg! You carefully picked up the egg.<br>
         <img src="https://firebasestorage.googleapis.com/v0/b/` +
-        `pokemon-of-the-week.appspot.com/o/badges%2Fpotw-egg-g7.png`+
-        `?alt=media&token=9669453b-2845-4361-bee8-22276a03b20b" title="Egg" />`
+        `pokemon-of-the-week.appspot.com/o/badges%2Fpotw-egg-g2.png`+
+        `?alt=media" title="Egg" />`
     }
   }
 }
 
+// [key]: Species
 const dittoMap = {
   'eumLWmbJz5bTJtP3g9d1': 'Bulbasaur',
   'fkRVdArfT9Ar6LSBf9UO': 'Charmander',
@@ -87,13 +88,23 @@ const dittoMap = {
   'ZgfdGOEsnr5Xa7DIjFBB': 'Caterpie',
 }
 
+// [key]: item (pokemon inferred from DB entry)
+const magnetTrainMap = {
+
+}
+
+// [key]
+const sudowoodoArray = [
+
+]
+
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
   // Check if the user has already gotten this Pokemon
   const doc = await db.collection('users').doc(userId).get()
-  const {currentBadges, hiddenItemsFound} = doc.data();
+  const {currentBadges, hiddenItemsFound, items} = doc.data();
 
   // Conditional capture
-  if(hiddenItem === 'RDYwoV8ZGOpBSdrp7vUc') {
+  if (hiddenItem === 'RDYwoV8ZGOpBSdrp7vUc') {
     // Mew
     if (!hiddenItemsFound.includes('mKB5KRO0zXgdYRX5IT9u') ||
         !hiddenItemsFound.includes('hDcDXWmJgszg2w01NsYT') ||
@@ -103,6 +114,28 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
           return {
             html: 'There is nothing under the truck.'
           }
+    }
+  } else if (magnetTrainMap[hiddenItem]) {
+    // Pokedoll/Magnet train pass
+    if (!hiddenItemsFound.includes('C4Nkyuy7Dsdpoutsv3K9')) {
+      // You do not have the train pass
+      return {
+        html: 'You do not have a ticket to board the train.'
+      }
+    }
+    const itemGift = magnetTrainMap[hiddenItem]
+    if (items[magnetTrainMap[hiddenItem]]) {
+      items[itemGift]++
+    } else {
+      items[itemGift] = 0
+    }
+  } else if (sudowoodoArray.includes(hiddenItem)) {
+    // Sudowoodo & squirt bottle
+    if (!hiddenItemsFound.includes('s233iymSHWm4HxT3Q2M4')) {
+      // You do not have a squirt bottle
+      return {
+        html: 'You see a tree in front of you.'
+      }
     }
   }
 
@@ -114,7 +147,8 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
     hiddenItemsFound.push(hiddenItem);
     await db.collection('users').doc(userId).update({
       currentBadges,
-      hiddenItemsFound
+      hiddenItemsFound,
+      items
     })
     const badgeDoc = await db.collection('badges').doc(pokemon).get()
     const {species} = badgeDoc.data();
@@ -142,6 +176,13 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
         `The ${disguise} turned out to be a Ditto! It appears to enjoy playing with you.`
       }
     }
+    if (magnetTrainMap[hiddenItem]) {
+      return {
+        html: `You found a wild ${species}! Looks like it wants to stay with you.<br>
+          <img src="${url}" title="${species}" /><br>
+          It is holding a <strong>${magnetTrainMap[hiddenItem]}</strong>`
+      }
+    }
     return {
       html: `You found a wild ${species}! Looks like it wants to stay with you.<br>
         <img src="${url}" title="${species}" />`
@@ -162,6 +203,11 @@ const foundHiddenItem = async (userId, hiddenItem) => {
       'There is nothing else here.');
   } else {
     hiddenItemsFound.push(hiddenItem);
+    // Pokedoll
+    if (hiddenItem === '36NAlRfdNYXVi0Nh2Xvz') {
+      // Also add magnet train pass
+      hiddenItemsFound.push('C4Nkyuy7Dsdpoutsv3K9')
+    }
     await db.collection('users').doc(userId).update({
       hiddenItemsFound
     })

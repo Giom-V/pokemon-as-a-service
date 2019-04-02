@@ -149,6 +149,114 @@ const itemTransformationMap = {
       name2: 'Musharna',
     },
   },
+  sunstone: {
+    usable: (badge) => {
+      return [
+        'potw-044',
+        'potw-191',
+        'potw-546',
+        'potw-548',
+        'potw-694',
+      ].includes(badge)
+    },
+    'potw-044': {
+      badge: 'potw-182',
+      name1: 'Gloom',
+      name2: 'Bellossom'
+    },
+    'potw-191': {
+      badge: 'potw-192',
+      name1: 'Sunkern',
+      name2: 'Sunflora'
+    },
+    'potw-546': {
+      badge: 'potw-547',
+      name1: 'Cottonee',
+      name2: 'Whimsicott',
+    },
+    'potw-548': {
+      badge: 'potw-549',
+      name1: 'Petilil',
+      name2: 'Lilligant',
+    },
+    'potw-694': {
+      badge: 'potw-695',
+      name1: 'Helioptile',
+      name2: 'Heliolisk',
+    }
+  },
+  protein: {
+    usable: (badge) => {
+      return [
+        'potw-236'
+      ].includes(badge)
+    },
+    'potw-236': {
+      badge: 'potw-106',
+      name1: 'Tyrogue',
+      name2: 'Hitmonlee',
+    }
+  },
+  calcium: {
+    usable: (badge) => {
+      return [
+        'potw-236'
+      ].includes(badge)
+    },
+    'potw-236': {
+      badge: 'potw-106',
+      name1: 'Tyrogue',
+      name2: 'Hitmonlee',
+    }
+  },
+  iron: {
+    usable: (badge) => {
+      return [
+        'potw-236'
+      ].includes(badge)
+    },
+    'potw-236': {
+      badge: 'potw-107',
+      name1: 'Tyrogue',
+      name2: 'Hitmonchan',
+    }
+  },
+  zinc: {
+    usable: (badge) => {
+      return [
+        'potw-236'
+      ].includes(badge)
+    },
+    'potw-236': {
+      badge: 'potw-107',
+      name1: 'Tyrogue',
+      name2: 'Hitmonchan',
+    }
+  },
+  hpup: {
+    usable: (badge) => {
+      return [
+        'potw-236'
+      ].includes(badge)
+    },
+    'potw-236': {
+      badge: 'potw-237',
+      name1: 'Tyrogue',
+      name2: 'Hitmontop',
+    }
+  },
+  carbos: {
+    usable: (badge) => {
+      return [
+        'potw-236'
+      ].includes(badge)
+    },
+    'potw-236': {
+      badge: 'potw-237',
+      name1: 'Tyrogue',
+      name2: 'Hitmontop',
+    }
+  },
 }
 
 exports.use_item = functions.https.onCall(async (data, context) => {
