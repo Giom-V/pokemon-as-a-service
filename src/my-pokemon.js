@@ -25,6 +25,22 @@ class MyPokemon extends PolymerElement {
           cursor: pointer;
           display: inline-block;
         }
+
+        .egg {
+          display: inline-block;
+          text-align: center;
+          padding-left: 8px;
+          padding-right: 8px;
+        }
+
+        .egg.hatching {
+          background-color: rgba(0, 255, 0, 0.3);
+          cursor: pointer;
+        }
+
+        #hatch {
+          display: none;
+        }
       </style>
 
       <div class="card">
@@ -52,7 +68,9 @@ class MyPokemon extends PolymerElement {
 
     let pokemonList = '';
     for (const badge of currentBadges) {
-      pokemonList += `<div class="badge-${badge} badge"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/></div>`
+      pokemonList += `<div class="badge-${badge} badge">` +
+        `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/>` +
+        `</div>`
 
       if (this.pokemon[badge]) {
         window.requestAnimationFrame(() => {
@@ -101,48 +119,51 @@ class MyPokemon extends PolymerElement {
       return;
     }
 
-    const pathRef = this.storage.ref(`badges/potw-egg-g7.png`);
-    const eggDuration = 60 * 60 * 24 * 10;
+    const pathRef = this.storage.ref(`badges/potw-egg-g2.png`);
+    const eggDuration = 60 * 60 * 24 * 7; // 1 WEEK
     pathRef.getDownloadURL().then(url => {
       let eggList = '';
-      for (const [key, egg] of Object.entries(eggs)) {
+      for (const egg of eggs) {
         const age = Math.floor((new Date().getTime()/1000) - egg.laid.seconds);
-        let id = `egg-${Math.random()}`
-        if (age > eggDuration) {
-          // Hatches after 10 days or so, with some fuzziness for time zones
-          id = `egg-${key}`
+        let ageString = `Laid ${age} seconds ago`
+        if (age < 60 * 60) {
+          ageString = `Laid ${Math.floor(age/60)} minutes ago`
+        } else if (age < 60 * 60 * 24) {
+          ageString = `Laid ${Math.floor(age/3600)} hours ago`
+        } else {
+          ageString = `Laid ${Math.floor(age/3600/24)} days ago`
         }
+        const hatching = age > eggDuration
         eggList += `
-        <div class="egg" title="Laid ${age} seconds ago" id="${id}">
+        <div class="egg ${hatching ? "hatching" : ""}" title="Laid ${age} seconds ago" data-species="${egg.species}">
           <img src="${url}" />
-          ${(age > eggDuration) ? "<br>Your egg is hatching!" : ""}
+          ${hatching ? "<br>Your egg is hatching!" : `<br>${ageString}`}
         </div>
         `
       }
       this.$.eggs.innerHTML = eggList;
 
-      for (const [key, egg] of Object.entries(eggs)) {
-        const age = Math.floor((new Date().getTime()/1000) - egg.laid.seconds);
-        if (age > eggDuration) {
-          const eggCard = this.$['card-eggs'].querySelector(`#egg-${key}`);
-          eggCard.style.cursor = "pointer";
-          eggCard.onclick = () => {
-            this.hatchEgg(key);
+      window.requestAnimationFrame(() => {
+        this.$['card-eggs'].querySelectorAll(`.egg.hatching`).forEach(element => {
+          element.onclick = () => {
+            this.hatchEgg(element.dataset.species);
           }
-        }
-      }
+        })
+      })
     });
   }
 
   hatchEgg(key) {
     console.log('Hatching', key);
+    document.getElementById('egg-dialog').open()
+    document.getElementById('egg-dialog-text').innerHTML = "The egg is hatching..."
     firebase.functions().httpsCallable('hatch')({
       key
     })
     .then(res => {
-      console.log(res.data)
-      const eggCard = this.$.hatch;
-      eggCard.innerHTML = res.data.html;
+      document.getElementById('egg-dialog-text').innerHTML = res.data.html;
+    }).catch(err => {
+      document.getElementById('egg-dialog-text').innerHTML = err;
     })
   }
 

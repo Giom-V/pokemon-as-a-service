@@ -2,9 +2,10 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 
 const db = admin.firestore()
+const FieldValue = admin.firestore.FieldValue;
 const Utils = require('./utils')
 
-const ENCOUNTERS_COMMON: String[] = [
+const ENCOUNTERS_COMMON: readonly string[] = [
   'potw-010',  // Caterpie
   'potw-013',  // Weedle
   'potw-016',  // Pidgey
@@ -35,7 +36,7 @@ const ENCOUNTERS_COMMON: String[] = [
   'potw-133',  // Eevee
 ]
 
-const ENCOUNTERS_UNCOMMON: String[] = [
+const ENCOUNTERS_UNCOMMON: readonly string[] = [
   'potw-001',  // Bulbasaur
   'potw-004',  // Charmander
   'potw-007',  // Squirtle
@@ -75,7 +76,7 @@ const ENCOUNTERS_UNCOMMON: String[] = [
   'potw-117',  // Seadra
 ]
 
-const ENCOUNTERS_RARE: String[] = [
+const ENCOUNTERS_RARE: readonly string[] = [
   'potw-002',  // Ivysaur
   'potw-003',  // Venusaur
   'potw-005',  // Charmeleon
@@ -117,14 +118,14 @@ const ENCOUNTERS_RARE: String[] = [
   'potw-148',  // Dragonair
 ]
 
-const ENCOUNTERS_LEGENDARY: String[] = [
+const ENCOUNTERS_LEGENDARY: readonly string[] = [
   'potw-144',  // Articuno
   'potw-145',  // Zapdos
   'potw-146',  // Moltres
   'potw-149',  // Dragonite
 ]
 
-const ENCOUNTERS_SAFARI: String[] = [
+const ENCOUNTERS_SAFARI: readonly string[] = [
   'potw-029',  // Nidoran F
   'potw-032',  // Nidoran M
   'potw-084',  // Doduo
@@ -139,21 +140,142 @@ const ENCOUNTERS_SAFARI: String[] = [
   'potw-147',  // Dratini
 ]
 
+// Fast Ball
+const ENCOUNTERS_WHITE_APRICORN: readonly string[] = [
+  'potw-101', // Electrode
+  'potw-051', // Dugtrio
+  'potw-053', // Persain
+  'potw-123', // Scyther
+  'potw-064', // Kadabra
+  'potw-078', // Rapidash
+  // Jumpluff
+  // Sneasel
+]
+
+// Friend Ball
+const ENCOUNTERS_GREEN_APRICORN: readonly string[] = [
+  'potw-042', // Golbat
+  'potw-133', // Eevee
+  'potw-133', // Eevee
+  'potw-113', // Chansey
+  'potw-025', // Pikachu
+  'potw-035', // Clefairy
+  'potw-039', // Jigglypuff
+  // Togetic
+]
+
+// Heavy Ball
+const ENCOUNTERS_BLACK_APRICORN: readonly string[] = [
+  'potw-143', // Snorlax
+  'potw-130', // Gyarados
+  'potw-095', // Onix
+  'potw-149', // Dragonite
+  // Ursaring
+  // Mantine
+  // Pupitar
+  // Tyranitar
+]
+
+// Level Ball
+const ENCOUNTERS_RED_APRICORN: readonly string[] = [
+  'potw-012', // Butterfree
+  'potw-015', // Beedrill
+  // Quagsire
+  // Noctowl
+  // Furret
+  // Ledian
+  // Ariados
+  // Flaaffy
+]
+
+// Love Ball
+const ENCOUNTERS_PINK_APRICORN: readonly string[] = [
+  'potw-029', // Nidoran F
+  'potw-032', // Nidoran M
+  'potw-128', // Tauros
+  'potw-113', // Chansey
+  'potw-124', // Jynx
+  'potw-030', // Nidorina
+  'potw-033', // Nidorino
+  // Miltank
+]
+
+// Lure Ball
+const ENCOUNTERS_BLUE_APRICORN: readonly string[] = [
+  'potw-118', // Goldeen
+  'potw-129', // Magikarp
+  // Qwilfish
+  // Corsola
+  // Chinchou
+  // Mantine
+  // Remoraid
+  // Totodile
+]
+
+// Moon Ball
+const ENCOUNTERS_YELLOW_APRICORN: readonly string[] = [
+  'potw-133', // Eevee
+  'potw-030', // Nidorina
+  'potw-033', // Nidorino
+  'potw-035', // Clefairy
+  'potw-039', // Jigglypuff
+  // Sneasel
+  // Murkrow
+  // Houndour
+]
+
+// Competition ball
+const ENCOUNTERS_BUG_CATCHING: readonly string[] = [
+  'potw-010', // Caterpie
+  'potw-011', // Metapod
+  'potw-012', // Butterfree
+  'potw-013', // Weedle
+  'potw-014', // Kakuna
+  'potw-015', // Beedrill
+  'potw-046', // Paras
+  'potw-048', // Venonat
+  'potw-123', // Scyther
+  'potw-127', // Pinsir
+  // Spinarak
+  // Ariados
+  // Ledyba
+  // Ledian
+  // Pineco
+  // Yanma
+]
+
 const ENCOUNTERS = {
   pokeball: ENCOUNTERS_COMMON,
   greatball: ENCOUNTERS_UNCOMMON,
   ultraball: ENCOUNTERS_RARE,
   masterball: ENCOUNTERS_LEGENDARY,
   safariball: ENCOUNTERS_SAFARI,
+  fastball: ENCOUNTERS_WHITE_APRICORN,
+  friendball: ENCOUNTERS_GREEN_APRICORN,
+  heavyball: ENCOUNTERS_BLACK_APRICORN,
+  levelball: ENCOUNTERS_RED_APRICORN,
+  loveball: ENCOUNTERS_PINK_APRICORN,
+  lureball: ENCOUNTERS_BLUE_APRICORN,
+  moonball: ENCOUNTERS_YELLOW_APRICORN,
+  competitionball: ENCOUNTERS_BUG_CATCHING,
 }
 
 // 5% chance of finding an item
 const HOLD_ITEMS = {
   'potw-035': 'moonstone',
   'potw-070': 'leafstone',
+  'potw-106': 'protein',
+  'potw-107': 'iron',
   'potw-125': 'thunderstone',
   'potw-126': 'firestone',
   'potw-130': 'waterstone',
+}
+
+interface Egg {
+  species: string,
+  laid: {
+    seconds: number
+  }
 }
 
 // Gotta remove the egg, gotta add a new badge
@@ -164,32 +286,41 @@ exports.hatch = functions.https.onCall(async (data, context) => {
   const doc = await db.collection('users').doc(userId).get()
 
   if (!doc.exists) {
-    throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
+    throw new functions.https.HttpsError('invalid-argument', 'User does not exist.');
   }
   const {eggs, currentBadges} = doc.data();
-  if (!eggs[key]) {
-    throw new functions.https.HttpsError('not-found', 'Egg is missing');
-  }
 
-  const eggDuration = 60 * 60 * 24 * 10;
-  const age = Math.floor((new Date().getTime()/1000) - eggs[key].laid.seconds);
-  if (age < eggDuration) {
-    throw new functions.https.HttpsError('out-of-range', 'The egg is not moving much.');
+  for (let i = 0; i < eggs.length; i++) {
+    const egg: Egg = eggs[i]
+    if (egg.species != key) continue
+    const eggDuration = 60 * 60 * 24 * 7; // 1 WEEK
+    const age = Math.floor((new Date().getTime()/1000) - egg.laid.seconds);
+    if (age < eggDuration) {
+      throw new functions.https.HttpsError('out-of-range', 'The egg is not moving much.');
+    }
+  
+    eggs.splice(i, 1)
+    currentBadges.push(egg.species);
+    await db.collection('users').doc(userId).update({
+      eggs,
+      currentBadges
+    })
+    // Add an item to the items-history collection for stats
+    await db.collection('items-history').add({
+      userId,
+      item: 'incubator',
+      target: egg.species,
+      timestamp: FieldValue.serverTimestamp()
+    })
+    const badgesDoc = await db.collection('badges').doc(egg.species).get()
+    const {species} = badgesDoc.data();
+    const url = Utils.getPokemonBadge(egg.species)
+    return {
+      html: `<img src="${url}" /><br>
+        Your egg hatched into ${species}!`
+    }
   }
-
-  delete eggs[key]
-  currentBadges.push(key);
-  await db.collection('users').doc(userId).update({
-    eggs,
-    currentBadges
-  })
-  const badgesDoc = await db.collection('badges').doc(key).get()
-  const {species} = badgesDoc.data();
-  const url = Utils.getPokemonBadge(key)
-  return {
-    html: `<img src="${url}" /><br>
-      Your egg hatched into ${species}!`
-  }
+  throw new functions.https.HttpsError('not-found', 'You do not have this egg.');
 });
 
 exports.throw = functions.https.onCall(async (data, context) => {
@@ -197,6 +328,12 @@ exports.throw = functions.https.onCall(async (data, context) => {
   const {pokeball} = data
   let currentBadges;
   let items;
+
+  const group = ENCOUNTERS[pokeball]
+
+  if (!group) {
+    throw new functions.https.HttpsError('invalid-argument', `Category of Pokemon ${pokeball} is invalid`);
+  }
 
   /* HERE IS WHERE WE CAN INSERT SCENARIO-SPECIFIC POKEMON */
   if (pokeball === 'ultraball') {
@@ -206,16 +343,10 @@ exports.throw = functions.https.onCall(async (data, context) => {
       .where('userId', '==', userId)
       .where('result', '==', 1)
       .get()
-    if (battleBox.docs.length) {
-      ENCOUNTERS.ultraball.push('potw-106')
-      ENCOUNTERS.ultraball.push('potw-107')
+    if (battleBox.docs.length > 0) {
+      group.push('potw-106')
+      group.push('potw-107')
     }
-  }
-
-  const group = ENCOUNTERS[pokeball]
-
-  if (!group) {
-    throw new functions.https.HttpsError('invalid-argument', `Category of Pokemon ${group} is invalid`);
   }
 
   const doc = await db.collection('users').doc(userId).get()
@@ -337,6 +468,7 @@ exports.release = functions.https.onCall(async (data, context) => {
     'potw-149',
     'potw-150',
     'potw-151',
+    'potw-154',
   ]
 
   const rewardGreat = [
@@ -368,6 +500,7 @@ exports.release = functions.https.onCall(async (data, context) => {
     'potw-141',
     'potw-142',
     'potw-143',
+    'potw-153',
   ]
 
   let item = 'pokeball'
