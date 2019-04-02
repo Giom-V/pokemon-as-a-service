@@ -52,7 +52,6 @@ class TrainerCard extends PolymerElement {
         Use the dowsing machine to find things.
 
         <div id="items-found"></div>
-        Key Items:
         <div id="key-items-found"></div>
 
         <h2>Settings</h2>
@@ -100,6 +99,7 @@ class TrainerCard extends PolymerElement {
     firebase.functions().httpsCallable('user_dowsing')()
       .then(res => {
         this.$['items-found'].innerHTML = 'Found these items:<br>'
+        this.$['key-items-found'].innerHTML = 'Key Items:<br>'
         const items = res.data.data.sort((itemA, itemB) => { 
           return itemA.badge.localeCompare(itemB.badge) 
         })
