@@ -14,7 +14,7 @@
   },
   "private": true,
   "devDependencies": {
-    "typescript": "^3.2.2"
+    "typescript": "^3.4.0"
   },
   "scripts": {
     "build": "./node_modules/.bin/tsc && cp ./src/sheets-credentials.json ./lib/sheets-credentials.json && cp ./src/token.json ./lib/token.json",
