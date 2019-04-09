@@ -75,10 +75,6 @@ class BattleBox extends PolymerElement {
       <div class="card">
         <h1>Battle Box</h1>
         <p>
-            <strong>THANKS TRAINER ON YOUR INTEREST IN THE BATTLE FRONTIER. WE ARE STILL DEVELOPING
-            THIS FACILITY. PLEASE CHECK BACK LATER.</strong>
-        </p>
-        <p>
             The Battle Box is a fast-paced battle between you and a random trainer. Select a Pokemon
             below. They will be sent to the box to battle. If your Pokemon wins, you will get a prize!
         </p>
@@ -98,7 +94,7 @@ class BattleBox extends PolymerElement {
         <p>
             The following Pokemon are inelligble to compete:
             <ul>
-                <li>Any Pokemon that has a Kanto evolution</li>
+                <li>Any Pokemon that has an evolution in its debut generation</li>
                 <li>Ditto</li>
                 <li>Mewtwo</li>
                 <li>Mew</li>

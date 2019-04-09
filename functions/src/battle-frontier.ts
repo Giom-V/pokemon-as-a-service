@@ -394,37 +394,37 @@ const typeMatchup: MatchupChart = {
 }
 
 const BATTLE_BOX_PRIZES = {
-  a: [ // A-Tier < 5 wins
+  a: [ // A-Tier < 15 wins
     'pokeball'
   ],
-  b: [ // B-Tier 5 - 10 wins
+  b: [ // B-Tier 15 - 30 wins
     'pokeball',
     'greatball',
   ],
-  c: [ // C-Tier 10 - 20 wins
+  c: [ // C-Tier 30 - 60 wins
     'pokeball',
     'greatball',
   ],
-  d: [ // D-Tier 20 - 40 wins
+  d: [ // D-Tier 60 - 90 wins
     'pokeball',
     'greatball',
   ],
-  e: [ // E-Tier 40 - 80 wins
-    'pokeball',
-    'greatball',
-    'ultraball',
-  ],
-  f: [ // F-Tier 80 - 120 wins
+  e: [ // E-Tier 90 - 120 wins
     'pokeball',
     'greatball',
     'ultraball',
   ],
-  g: [ // G-Tier 120 - 160 wins
+  f: [ // F-Tier 120 - 180 wins
     'pokeball',
     'greatball',
     'ultraball',
   ],
-  h: [ // H-Tier 160+ wins
+  g: [ // G-Tier 180 - 240 wins
+    'pokeball',
+    'greatball',
+    'ultraball',
+  ],
+  h: [ // H-Tier 240+ wins
     'pokeball',
     'greatball',
     'ultraball',
@@ -669,8 +669,9 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
   const userLastSnapshot = await db.collection('battleBox')
       .where('userId', '==', userId)
       .orderBy('timestamp', 'desc')
+      .limit(1)
       .get()
-  if (userLastSnapshot.docs) {
+  if (userLastSnapshot.docs && userLastSnapshot.docs[0]) {
     const userLastTimestamp = userLastSnapshot.docs[0].data().timestamp.seconds
     if (new Date().getTime()/1000 - userLastTimestamp < cooldown) {
       throw new functions.https.HttpsError('failed-precondition', `You've been playing too much. Try again later.`)
@@ -706,21 +707,21 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
       .where('userId', '==', userId)
       .where('result', '==', 1)
       .get()
-    if (userSnapshot.docs.length < 5) {
+    if (userSnapshot.docs.length < 15) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.a)
-    } else if (userSnapshot.docs.length < 10) {
+    } else if (userSnapshot.docs.length < 30) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.b)
-    } else if (userSnapshot.docs.length < 20) {
+    } else if (userSnapshot.docs.length < 60) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.c)
-    } else if (userSnapshot.docs.length < 40) {
+    } else if (userSnapshot.docs.length < 90) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.d)
-    } else if (userSnapshot.docs.length < 80) {
-      prize = Utils.randomItem(BATTLE_BOX_PRIZES.e)
     } else if (userSnapshot.docs.length < 120) {
+      prize = Utils.randomItem(BATTLE_BOX_PRIZES.e)
+    } else if (userSnapshot.docs.length < 180) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.f)
-    } else if (userSnapshot.docs.length < 160) {
+    } else if (userSnapshot.docs.length < 240) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.g)
-    } else if (userSnapshot.docs.length >= 160) {
+    } else if (userSnapshot.docs.length >= 240) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.h)
     }
     const userDoc = await db.collection('users').doc(userId).get()
