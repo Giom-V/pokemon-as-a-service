@@ -92,10 +92,10 @@ class MyPokemonDuplicates extends PolymerElement {
 
   pokedexInfo(badgeId) {
     document.getElementById('release-dialog').open();
-    const userId = firebase.auth().currentUser.uid;
 
+    document.getElementById('release-text').innerHTML = 'Release this Pokemon?';
     // Marie Kondo easter egg
-    if (Math.random() < 0.2) { // 20% of the time
+    if (Math.random() < 0.25) { // 25% of the time
       document.getElementById('release-text').innerHTML = 'Does this Pokemon spark joy?';
     }
 
