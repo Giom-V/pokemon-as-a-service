@@ -10,28 +10,46 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  'KTyFXkaYYByaSYxjSI6V',
-  'AHTabjMCDMT5TTATjPtV',
-  'wIlHmp3F5goYlFPwF80C',
-  'uztJ0IBGBxtYDTO1svSu',
-  'RkaYvIRelpKOWvJYTGdc',
-  'OwZRlbSsfnMfyXPXMWBQ',
-  'r6pm5WoRkgqCasvdVkuM',
-  'MsLCIljFAVvhAmvhCDiI',
-  'fFn0Za2ruHTkYww5piAM',
-  'ZARajSGKFqSEv3jqzodX',
-  'KcKpFcUSfhTEjmWgJlUS',
+  '42vPa2B2vBOVECH091mA',
+  '63gxEiqplp5582n15jKE',
+  '65z12hflqSb4G0zMk7BH',
+  '6gJjxWsTNuT1fd5SgASE',
+  '8JFX0s9k62hOq2LfG73M',
+  'FoIvAaFsymV8c0E3cynU',
+  'HPECP2UVejrkUXpfRWkh',
+  'eqecIs5bUZRcafXqQKjX',
+  'etNloQkYMCEHDBNYKfOW',
+  'jKax0jSy00KFvwWDHA3q',
+  'l2RYbLaNWTgHtsPgZtY0',
+  'qzYCVfBgf1ZlkqBcKjO4',
+  'thmuytgBpCSwxqFtF0sI',
+  'vAGIyPFftnnSTtYjOG8R',
 ];
 
-const active = [{
+const active = [/*{
   badge: 'potw-encounter-meteorite',
   egg: 'potw-173'
+},*/ {
+  badge: 'potw-encounter-fishing',
+  encounter: 'potw-120',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-098'
+  encounter: 'potw-074'
 }, {
   badge: 'potw-encounter-surfing',
-  encounter: 'potw-073',
+  encounter: 'potw-131',
+}, {
+  badge: 'potw-location-cave',
+  encounter: 'potw-075',
+}, {
+  badge: 'potw-item-pokeball',
+  item: 'pokeball'
+}, {
+  badge: 'potw-item-greatball',
+  item: 'greatball',
+}, {
+  badge: 'potw-item-safariball',
+  item: 'safariball'
 }, {
   badge: 'potw-item-leafstone',
   item: 'leafstone',
@@ -39,20 +57,8 @@ const active = [{
   badge: 'potw-item-firestone',
   item: 'firestone',
 }, {
-  badge: 'potw-item-greatball',
-  item: 'greatball',
-}, {
   badge: 'potw-item-moonstone',
   item: 'moonstone'
-}, {
-  badge: 'potw-item-pokeball',
-  item: 'pokeball'
-}, {
-  badge: 'potw-item-safariball',
-  item: 'safariball'
-}, {
-  badge: 'potw-location-cave',
-  encounter: 'potw-042',
 }, {
   badge: 'potw-item-thunderstone',
   item: 'thunderstone',
@@ -63,10 +69,15 @@ const active = [{
 
 const shuffle = [
   'RDYwoV8ZGOpBSdrp7vUc', 
-  'mKB5KRO0zXgdYRX5IT9u',
-  'hDcDXWmJgszg2w01NsYT',
   'Xv6mAuwg9cnNykghYYEl',
+  'ZgfdGOEsnr5Xa7DIjFBB',
+  'eumLWmbJz5bTJtP3g9d1',
+  'fkRVdArfT9Ar6LSBf9UO',
   'geEzpCyuSiPxeaVUuCen',
+  'hDcDXWmJgszg2w01NsYT',
+  'i6JxFNB0vflDn6EVCzCK',
+  'jPtqR5h7bhZCQCWS0qdk',
+  'mKB5KRO0zXgdYRX5IT9u',
 ];
 
 (async function() {
