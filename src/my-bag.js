@@ -48,6 +48,16 @@ class MyBag extends PolymerElement {
         <h1>Items</h1>
         <div id='items-items'></div>
       </div>
+
+      <!--<div class="card">
+        <h1>Hold Items</h1>
+        <div id='items-hold'></div>
+      </div>
+
+      <div class="card">
+        <h1>Treasure</h1>
+        <div id='items-treasure'></div>
+      </div>-->
     `;
   }
 
@@ -61,11 +71,31 @@ class MyBag extends PolymerElement {
           ultraball: 'balls',
           masterball: 'balls',
           safariball: 'balls',
+          fastball: 'balls',
+          friendball: 'balls',
+          heavyball: 'balls',
+          loveball: 'balls',
+          levelball: 'balls',
+          lureball: 'balls',
+          moonball: 'balls',
+          competitionball: 'balls',
+
           firestone: 'items',
           leafstone: 'items',
           thunderstone: 'items',
           waterstone: 'items',
           moonstone: 'items',
+          sunstone: 'items',
+          protein: 'items',
+          carbos: 'items',
+          iron: 'items',
+          hpup: 'items',
+          zinc: 'items',
+          calcium: 'items',
+
+          kingsrock: 'hold',
+
+          tinymushroom: 'treasure',
         }
       }
     }
@@ -163,15 +193,71 @@ class MyBag extends PolymerElement {
             ].indexOf(badge) > -1
           }
         },
+        sunstone: {
+          usable: (badge) => {
+            return [
+              'potw-044',
+              'potw-191',
+              'potw-546',
+              'potw-548',
+              'potw-694',
+            ].includes(badge)
+          },
+        },
+        protein: {
+          usable: (badge) => {
+            return [
+              'potw-236'
+            ].includes(badge)
+          },
+        },
+        calcium: {
+          usable: (badge) => {
+            return [
+              'potw-236'
+            ].includes(badge)
+          },
+        },
+        iron: {
+          usable: (badge) => {
+            return [
+              'potw-236'
+            ].includes(badge)
+          },
+        },
+        zinc: {
+          usable: (badge) => {
+            return [
+              'potw-236'
+            ].includes(badge)
+          },
+        },
+        hpup: {
+          usable: (badge) => {
+            return [
+              'potw-236'
+            ].includes(badge)
+          },
+        },
+        carbos: {
+          usable: (badge) => {
+            return [
+              'potw-236'
+            ].includes(badge)
+          },
+        },
       }
 
       const buildHtml = (item) => {
         this.useItem = item
+        document.getElementById('use-item-on-title').innerText = item
         let html = '';
-        this.currentBadges.forEach(badge => {
-          if (itemsMap[this.useItem].usable(badge)) {
-            html += `<div><img data-badge="${badge}" src="${this.getPokemonIcon(badge)}"/></div>`
-          }
+        const usableBadges = this.currentBadges.filter(badge => itemsMap[this.useItem].usable(badge))
+        if (!usableBadges.length) {
+          return `There is nothing you can do with this.`
+        }
+        usableBadges.forEach(badge => {
+          html += `<div><img data-badge="${badge}" src="${this.getPokemonIcon(badge)}"/></div>`
         });
         return html
       }
@@ -180,16 +266,21 @@ class MyBag extends PolymerElement {
         document.getElementById('use-item-on-list').innerHTML = html;
         document.getElementById('use-item-on').open();
 
-        document.getElementById('use-item-on-msg').innerText = 'Select a Pokemon'
+        if (html === 'There is nothing you can do with this.') {
+          document.getElementById('use-item-on-msg').innerText = ''
+        } else {
+          document.getElementById('use-item-on-msg').innerText = 'Select a Pokemon.'
+        }
         document.getElementById('use-item-on-list').style.display = 'block'
         document.getElementById('use-item-on-cancel').style.display = 'block'
-        document.getElementById('use-item-on-button').style.display = 'block'
+        document.getElementById('use-item-on-button').style.display = 'none'
         document.getElementById('use-item-on-cool-beans').style.display = 'none'
 
         window.requestAnimationFrame(() => {
           // Add listeners to list items
           document.getElementById('use-item-on-list').querySelectorAll('img').forEach(element => {
             element.onclick = () => {
+              document.getElementById('use-item-on-button').style.display = 'block'
               document.getElementById('use-item-on-msg').innerText = 'Use on this Pokemon?'
               document.getElementById('use-item-on-list').querySelectorAll('img').forEach(el => {
                 el.style.border = 'none'
@@ -202,35 +293,26 @@ class MyBag extends PolymerElement {
       }
 
       // Add item listeners
-      try {
-        this.$['items-items'].querySelector('#item-icon-thunderstone').onclick = () => {
-          handleDialog(buildHtml('thunderstone'))
-        };
-      } catch (e) {}
-
-      try {
-        this.$['items-items'].querySelector('#item-icon-firestone').onclick = () => {
-          handleDialog(buildHtml('firestone'))
-        };
-      } catch (e) {}
-
-      try {
-        this.$['items-items'].querySelector('#item-icon-waterstone').onclick = () => {
-          handleDialog(buildHtml('waterstone'))
-        };
-      } catch (e) {}
-
-      try {
-        this.$['items-items'].querySelector('#item-icon-leafstone').onclick = () => {
-          handleDialog(buildHtml('leafstone'))
-        };
-      } catch (e) {}
-
-      try {
-        this.$['items-items'].querySelector('#item-icon-moonstone').onclick = () => {
-          handleDialog(buildHtml('moonstone'))
-        };
-      } catch (e) {}
+      [
+        'thunderstone',
+        'firestone',
+        'waterstone',
+        'leafstone',
+        'moonstone',
+        'sunstone',
+        'hpup',
+        'protein',
+        'carbos',
+        'iron',
+        'zinc',
+        'calcium',
+      ].forEach(item => {
+        try {
+          this.$['items-items'].querySelector(`#item-icon-${item}`).onclick = () => {
+            handleDialog(buildHtml(item))
+          };
+        } catch (e) {}
+      })
     });
 
     document.getElementById('use-item-on-button').onclick = () => {
