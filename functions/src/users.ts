@@ -31,7 +31,7 @@ exports.create_user = functions.https.onRequest(async(request, response) => {
     ],
     lastPokeball: FieldValue.serverTimestamp(),
     hiddenItemsFound: [],
-    eggs: {}
+    eggs: []
   })
 
   response.status(200).send({
@@ -71,6 +71,7 @@ exports.settings = functions.https.onCall(async (data, context) => {
       {'potw-030': 'Iq8pIjsrhS499rvzrAzR'},
       {'potw-031': 'ZI8VzFf08F5QF99Ia3v8'},
       {'potw-032': 'Picz6tJQ5JclaJ59KVY2'},
+      {'potw-033': 'eMhCa34X0nuWfxYQYOIJ'},
     ]
     if (union) {
       mailingBadges.forEach(badge => {
@@ -142,7 +143,8 @@ exports.user_dowsing = functions.https.onCall(async (data, context) => {
   })
 
   return {
-    data: itemsFound
+    data: itemsFound,
+    totalItemsCount: hiddenItems.docs.length
   }
 });
 

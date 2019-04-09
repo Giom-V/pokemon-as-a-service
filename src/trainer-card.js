@@ -41,6 +41,7 @@ class TrainerCard extends PolymerElement {
           height:40px;
           margin-right:24px;
           margin-top: 4px;
+          image-rendering: pixelated;
         }
       </style>
 
@@ -53,11 +54,12 @@ class TrainerCard extends PolymerElement {
 
         <div id="items-found"></div>
         <div id="key-items-found"></div>
+        <div id="items-found-note"></div>
 
         <h2>Settings</h2>
         <paper-toggle-button id="union">Enable Mystery Gift</paper-toggle-button>
         <p>
-          When this is enabled, you will earn Moma badges each week from the mailing list in addition
+          When this is enabled, you will earn badges each week from the mailing list in addition
           to the game. <!-- All Pokemon that have previously been available through the mailing list will be
           added to your box. When this is disabled, those Pokemon will be removed from your box. -->
         </p>
@@ -114,6 +116,14 @@ class TrainerCard extends PolymerElement {
               `</a>`
           }
         })
+
+        if (res.data.data.length >= res.data.totalItemsCount) {
+          this.$['items-found-note'].innerText = "Wow, you've found all of the hidden items."
+        } else {
+          this.$['items-found-note'].innerText = `You have not found ` +
+            `${res.data.totalItemsCount - res.data.data.length} items.`
+        }
+
       }).catch(e => {
         this.$['items-found'].innerHTML = 'Error gathering hidden items.'
         console.error('Error', e)
