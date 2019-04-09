@@ -273,9 +273,7 @@ const HOLD_ITEMS = {
 
 interface Egg {
   species: string,
-  laid: {
-    seconds: number
-  }
+  laid: number
 }
 
 // Gotta remove the egg, gotta add a new badge
@@ -294,7 +292,7 @@ exports.hatch = functions.https.onCall(async (data, context) => {
     const egg: Egg = eggs[i]
     if (egg.species != key) continue
     const eggDuration = 60 * 60 * 24 * 7; // 1 WEEK
-    const age = Math.floor((new Date().getTime()/1000) - egg.laid.seconds);
+    const age = Math.floor((new Date().getTime()/1000) - egg.laid);
     if (age < eggDuration) {
       throw new functions.https.HttpsError('out-of-range', 'The egg is not moving much.');
     }
@@ -342,6 +340,7 @@ exports.throw = functions.https.onCall(async (data, context) => {
     const battleBox = await db.collection('battleBox')
       .where('userId', '==', userId)
       .where('result', '==', 1)
+      .limit(1)
       .get()
     if (battleBox.docs.length > 0) {
       group.push('potw-106')

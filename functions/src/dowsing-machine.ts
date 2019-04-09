@@ -59,24 +59,32 @@ const foundItem = async (userId, item, hiddenItem) => {
 const foundEgg = async (userId, egg, hiddenItem) => {
   // Check if the user has already gotten this Pokemon
   const doc = await db.collection('users').doc(userId).get()
-  const {currentBadges, eggs, hiddenItemsFound} = doc.data()
-  if (currentBadges.includes(egg) || eggs[egg]) {
+  const {hiddenItemsFound} = doc.data()
+
+  let eggs = []
+  if (doc.data().eggs && Array.isArray(doc.data().eggs)) {
+    eggs = doc.data().eggs
+  }
+
+  if (hiddenItemsFound && hiddenItemsFound.includes(hiddenItem)) {
     throw new functions.https.HttpsError('already-exists', 
       'There is a Pokemon nest here. It is empty now.');
-  } else {
-    eggs[egg] = {laid: FieldValue.serverTimestamp()};
-    hiddenItemsFound.push(hiddenItem);
-    await db.collection('users').doc(userId).update({
-      eggs,
-      hiddenItemsFound
-    })
-    console.log(egg);
-    return {
-      html: `You found an egg! You carefully picked up the egg.<br>
-        <img src="https://firebasestorage.googleapis.com/v0/b/` +
-        `pokemon-of-the-week.appspot.com/o/badges%2Fpotw-egg-g2.png`+
-        `?alt=media" title="Egg" />`
-    }
+  }
+  eggs.push({
+    laid: new Date().getTime() / 1000, // Can't use timestamps in arrays?
+    species: egg
+  });
+  hiddenItemsFound.push(hiddenItem);
+  await db.collection('users').doc(userId).update({
+    eggs,
+    hiddenItemsFound
+  })
+  console.log(egg);
+  return {
+    html: `You found an egg! You carefully picked up the egg.<br>
+      <img src="https://firebasestorage.googleapis.com/v0/b/` +
+      `pokemon-of-the-week.appspot.com/o/badges%2Fpotw-egg-g2.png`+
+      `?alt=media" title="Egg" />`
   }
 }
 
@@ -86,6 +94,7 @@ const dittoMap = {
   'fkRVdArfT9Ar6LSBf9UO': 'Charmander',
   'jPtqR5h7bhZCQCWS0qdk': 'Squirtle',
   'ZgfdGOEsnr5Xa7DIjFBB': 'Caterpie',
+  'i6JxFNB0vflDn6EVCzCK': 'Weedle',
 }
 
 // [key]: item (pokemon inferred from DB entry)
