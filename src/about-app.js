@@ -47,8 +47,8 @@ class AboutApp extends PolymerElement {
           You can also file bugs to the 
           <a href='https://buganizer.corp.google.com/issues?q=status:open%20componentid:554511'>
             Buganizer component
-          </a>
-        </p>.
+          </a>.
+        </p>
       </div>
     `;
   }
