@@ -124,7 +124,7 @@ class MyPokemon extends PolymerElement {
     pathRef.getDownloadURL().then(url => {
       let eggList = '';
       for (const egg of eggs) {
-        const age = Math.floor((new Date().getTime()/1000) - egg.laid.seconds);
+        const age = Math.floor((new Date().getTime()/1000) - egg.laid);
         let ageString = `Laid ${age} seconds ago`
         if (age < 60 * 60) {
           ageString = `Laid ${Math.floor(age/60)} minutes ago`
@@ -176,6 +176,10 @@ class MyPokemon extends PolymerElement {
     document.getElementById('dex-dialog').open();
 
     document.getElementById('dex-title').innerText = this.pokemon[badgeId].species;
+    document.getElementById('dex-subtitle').innerHTML = `${this.pokemon[badgeId].type2 ?
+      `<span class="type ${this.pokemon[badgeId].type1}"></span> / ` +
+        `<span class="type ${this.pokemon[badgeId].type2}"></span>` :
+      `<span class="type ${this.pokemon[badgeId].type1}"></span>`}`;
     document.getElementById('dex-img').src = `https://firebasestorage.googleapis.com/v0/b/` +
     `pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png` +
     `?alt=media`;
