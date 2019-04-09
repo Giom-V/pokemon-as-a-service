@@ -202,6 +202,28 @@ async function listMajors(auth) {
     'potw-149',
     'potw-150',
     'potw-151',
+    'potw-152',
+    'potw-153',
+    'potw-154',
+    'potw-155',
+    'potw-156',
+    'potw-157',
+    'potw-158',
+    'potw-159',
+    'potw-160',
+    'potw-161',
+    'potw-162',
+    'potw-163',
+    'potw-164',
+    'potw-165',
+    'potw-166',
+    'potw-167',
+    'potw-168',
+    'potw-169',
+    'potw-170',
+    'potw-171',
+    'potw-172',
+    'potw-173',
   ]
 
   const defaultBadgesArray = [
@@ -237,6 +259,7 @@ async function listMajors(auth) {
     'potw-030',
     'potw-031',
     'potw-032',
+    'potw-033',
   ]
 
   const defaultBadges = defaultBadgesArray.join(';;')
@@ -288,6 +311,10 @@ async function listMajors(auth) {
   hiddenItemsSnapshot.forEach(doc => {
     const {badge, ldaps} = doc.data()
     if (!badge) return
+    if (!ldaps) {
+      console.error(`No LDAPs exist for ${doc.id}`)
+      return
+    }
     ldaps.forEach(ldap => {
       csv.push([
         timestamp.toISOString(),
@@ -361,11 +388,11 @@ exports.admin_dispense = functions.https.onRequest(async (request, response) => 
     response.status(404).send('Cannot be found')
     return;
   }
-  const querySnapshot = await db.collection("users").get()
+  const querySnapshot = await db.collection('users').get()
   for (const doc of querySnapshot.docs) {
     if (doc.id.indexOf('npc') > -1) {
       // This is a virtual user, mostly used for testing and GTS
-      return;
+      continue;
     }
     const {items} = doc.data();
     if (items.pokeball) {
