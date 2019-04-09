@@ -341,7 +341,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
 exports.gts_prune_stale = functions.https.onRequest(async (request, response) => {
   const now = new Date()
-  const pruneDate = new Date(now.getTime() - 1000 * 60 * 60 * 24 * 7 * 3) // 3 weeks
+  const pruneDate = new Date(now.getTime() - 1000 * 60 * 60 * 24 * 7 * 2) // 2 weeks
   const staleGtsDocs = await db.collection('gts')
     .where('timestampInitiated', '<', pruneDate)
     .where('completed', '==', false)
@@ -355,7 +355,13 @@ exports.gts_prune_stale = functions.https.onRequest(async (request, response) =>
 
     // Lookup ldap
     const userDoc = await db.collection('users').doc(user).get()
+    if (!userDoc.exists) {
+      continue // User deleted account?
+    }
     const {ldap} = userDoc.data()
+    if (!ldap) {
+      continue // User has no email address?
+    }
 
     // Email the user
     const nodemailer = require('nodemailer')

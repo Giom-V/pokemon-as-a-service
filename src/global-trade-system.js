@@ -206,12 +206,15 @@ class GlobalTradeSystem extends PolymerElement {
               for (const badge of this.currentBadges) {
                 if (badge === speciesid) {
                   speciesCount++
-                } else if (badge === offerid) {
+                } 
+                if (badge === offerid) {
                   offerCount++
                 }
               }
               document.getElementById('gts-stats').open();
-              document.getElementById('gts-stats-text').innerText = `You have ${speciesCount} ${species}. You have ${offerCount} ${offer}.`
+              document.getElementById('gts-stats-text').innerHTML =
+                `You have ${speciesCount} <strong>${species}</strong>.<br>` +
+                `You have ${offerCount} <strong>${offer}</strong>.`
             }
           });
         });
