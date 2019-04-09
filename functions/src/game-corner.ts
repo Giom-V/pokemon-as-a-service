@@ -11,7 +11,8 @@ const lotteryPrizesMap = {
     'greatball'
   ],
   3: [
-    'ultraball'
+    'safariball',
+    // 'ultraball'
   ],
   4: [
     'thunderstone',
@@ -29,16 +30,8 @@ const lotteryPrizesMap = {
   ]
 }
 
-const LOTTO_SIZE = 6 // Draw LOTTO_SIZE numbers
-const LOTTO_MAX = 25 // Numbers 0 - LOTTO_MAX
-
-function stringToLotto(input) {
-  let lotto = ''
-  for (let i = 0; i < LOTTO_SIZE; i++) {
-    lotto += (input.charCodeAt(i) % LOTTO_MAX) + ' '
-  }
-  return lotto
-}
+const LOTTO_SIZE = 5 // Draw LOTTO_SIZE numbers
+const LOTTO_MAX = 10 // Numbers 0 - LOTTO_MAX
 
 function match(input, lotto) {
   // Match right-to-left
@@ -47,29 +40,19 @@ function match(input, lotto) {
   const lottoArr = lotto.split(' ')
   let matches = 0
   for (let i = LOTTO_SIZE - 1; i >= 0; i--) {
-    for (let j = LOTTO_SIZE - 1; j >= 0; j--) {
-      if (inputArr[i] === lottoArr[j]) {
-        matches++
-        i--
-      }
+    if (inputArr[i] === lottoArr[i]) {
+      matches++
     }
   }
   return matches
 }
 
 function getUserLotto(user) {
-  const date = new Date()
-  let charSum = 0
-  user = user + date.toDateString()
-  user.split('').map(k => charSum = charSum + k.charCodeAt(0))
-  let charString = ''
-  for (let k = 0; k < LOTTO_SIZE; k++) {
-    const charCode = charSum / (LOTTO_SIZE + charSum) * (k + 12) +
-    date.getDate() * charSum * (k + 12) -
-    date.getDay() * charSum * (k + 12)
-    charString += String.fromCharCode(charCode)
+  let ticket = ''
+  for (let i = 0; i < LOTTO_SIZE; i++) {
+    ticket += `${Math.floor(Math.random() * LOTTO_MAX + 1)} `
   }
-  return stringToLotto(charString)
+  return ticket
 }
 
 exports.draw_lotto = functions.https.onCall(async (data, context) => {
@@ -81,7 +64,8 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   let grandPrizes = 0
   if (lottoDoc.exists) {
     const {draws} = lottoDoc.data()
-    let {ticket, grandPrizes} = lottoDoc.data()
+    ticket = lottoDoc.data().ticket
+    grandPrizes = lottoDoc.data().grandPrizes
     if (draws.includes(userId)) {
       throw new functions.https.HttpsError('permission-denied', 'You already drew a ticket today')
     }

@@ -38,7 +38,7 @@ class GameCornerLottery extends PolymerElement {
             Lotto ticket's number matches today's lucky pattern, you will receive a fabulous gift. Would you
             like to draw a Pokemon Lotto ticket?
         </p>
-        <p style="display:none">
+        <p>
             Numbers match right-to-left. So not only do you need to have matching numbers, but you also will
             need to match the position.
         </p>
