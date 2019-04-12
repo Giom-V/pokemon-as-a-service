@@ -342,8 +342,10 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 exports.gts_prune_stale = functions.https.onRequest(async (request, response) => {
   const now = new Date()
   const pruneDate = new Date(now.getTime() - 1000 * 60 * 60 * 24 * 7 * 2) // 2 weeks
+  const pruneDateFar = new Date(now.getTime() - 1000 * 60 * 60 * 24 * 7 * 4) // 4 weeks
   const staleGtsDocs = await db.collection('gts')
     .where('timestampInitiated', '<', pruneDate)
+    .where('timestampInitiated', '>', pruneDateFar)
     .where('completed', '==', false)
     .get()
 
@@ -353,13 +355,23 @@ exports.gts_prune_stale = functions.https.onRequest(async (request, response) =>
     console.log(doc.id)
     const {species, lookingFor, user} = doc.data()
 
+    // Update database
+    await db.runTransaction(async (transaction) => {
+      return transaction.update(doc.ref, {
+        stale: true,
+        timestampStale: FieldValue.serverTimestamp()
+      })
+    })
+
     // Lookup ldap
     const userDoc = await db.collection('users').doc(user).get()
     if (!userDoc.exists) {
+      console.warn('User', user, 'does not exist anymore')
       continue // User deleted account?
     }
     const {ldap} = userDoc.data()
     if (!ldap) {
+      console.warn('User', user, 'does not have an LDAP')
       continue // User has no email address?
     }
 
@@ -390,14 +402,6 @@ exports.gts_prune_stale = functions.https.onRequest(async (request, response) =>
     } catch (e) {
       console.error(`Could not send email: ${e}`)
     }
-
-    // Update database
-    await db.runTransaction(async (transaction) => {
-      return transaction.update(doc.ref, {
-        stale: true,
-        timestampStale: FieldValue.serverTimestamp()
-      })
-    })
   }
   response.status(200).send('Pruned old GTS entries:' + docs)
 })

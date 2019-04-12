@@ -679,7 +679,10 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
   }
 
   // Grab the last player's Pokemon to use as your opponent
-  const querySnapshot = await db.collection('battleBox').orderBy('timestamp', 'desc').get()
+  const querySnapshot = await db.collection('battleBox')
+    .orderBy('timestamp', 'desc')
+    .limit(1)
+    .get()
   const lastMatch = querySnapshot.docs[0]
   const opponent = lastMatch.data().species
 

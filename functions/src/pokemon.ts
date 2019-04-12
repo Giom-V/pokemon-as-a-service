@@ -333,6 +333,18 @@ exports.throw = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', `Category of Pokemon ${pokeball} is invalid`);
   }
 
+  const doc = await db.collection('users').doc(userId).get()
+  if (!doc.exists) {
+    throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
+  }
+  currentBadges = doc.data().currentBadges
+  items = doc.data().items
+
+  if (!items[pokeball] || items[pokeball] <= 0) {
+    console.error('No pokeballs found');
+    throw new functions.https.HttpsError('out-of-range', 'No Pokeballs found');
+  }
+
   /* HERE IS WHERE WE CAN INSERT SCENARIO-SPECIFIC POKEMON */
   if (pokeball === 'ultraball') {
     // If the player has won at least once in the Battle Box,
@@ -347,18 +359,7 @@ exports.throw = functions.https.onCall(async (data, context) => {
       group.push('potw-107')
     }
   }
-
-  const doc = await db.collection('users').doc(userId).get()
-  if (!doc.exists) {
-    throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
-  }
-  currentBadges = doc.data().currentBadges
-  items = doc.data().items
-
-  if (!items[pokeball] || items[pokeball] <= 0) {
-    console.error('No pokeballs found');
-    throw new functions.https.HttpsError('out-of-range', 'No Pokeballs found');
-  }
+  
 
   // Only make available Pokemon that the player does not currently have
   const availablePokemon = group
