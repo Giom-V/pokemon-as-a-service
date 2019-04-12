@@ -83,10 +83,12 @@ class MyPokemon extends PolymerElement {
       } else {
         this.getPokemonBadge(badge).then(url => {
           this.db.collection('badges').doc(badge).get().then(doc => {
-            const {pokedex, species} = doc.data();
+            const {pokedex, species, type1, type2} = doc.data();
             this.pokemon[badge] = {
               pokedex,
               species,
+              type1,
+              type2,
               url
             }
             const badgeHtml = `<img src="${url}" alt="${species}" title="${species}" />`;
