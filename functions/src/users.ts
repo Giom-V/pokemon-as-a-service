@@ -113,7 +113,9 @@ exports.npc = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
 
   const doc = await db.collection('users').doc(userId).get()
-  await db.collection('users').doc(`npc-${userId}`).set(doc.data())
+  const userData = doc.data()
+  userData.ldap = ''
+  await db.collection('users').doc(`npc-${userId}`).set(userData)
   await db.collection('users').doc(userId).delete()
 
   return {
