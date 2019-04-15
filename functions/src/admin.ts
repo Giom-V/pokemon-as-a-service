@@ -50,7 +50,9 @@ async function listMajors(auth) {
 
   const timestamp = new Date();
 
-  const validBadges = []
+  const validBadges = [
+    'potw-201-a',
+  ]
   for (let i = 1; i <= 251; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
   }
@@ -228,4 +230,64 @@ exports.admin_dispense = functions.https.onRequest(async (request, response) => 
     })
   }
   response.status(200).send('Dispensed Pokeballs')
+})
+
+exports.admin_unown = functions.https.onRequest(async (request, response) => {
+  // For sprites, see
+  //   https://bulbapedia.bulbagarden.net/wiki/User:G50/Sprites/Normal_Front/Template/Unown
+
+  // Core of this function:
+  //   * unown
+  //     - potw-034 (Mailing list Pokemon)
+  //       - fleker (ldap): 'a' (First letter used in their response)
+  //
+  // This function needs to take all of the Unown fields and create a hidden item if needed
+  //   * hiddenItems
+  //     - unown-potw-034
+  //
+  // This function then scans each LDAP and looks up their hidden items
+  //   * users
+  //     - <userId>
+  //       - currentBadges: [...]
+  //       - hiddenItemsFound: [...]
+  //
+  // If the user doesn't have that hidden item checked, assign them an unown as the badge
+  //   currentBadges.push(`potw-201-${form}`)
+  //   hiddenItemsFound.push('unown-potw-034')
+  //   await userDoc.update({ currentBadges, hiddenItemsFound })
+  //
+  // This function will run periodically
+  let output = ''
+  const currentMailingListId = 'potw-034' // Update as needed
+  const hiddenItemId = `unown-${currentMailingListId}`
+  const unownDoc = await db.collection('unown').doc(currentMailingListId).get()
+  const ldaps = unownDoc.data()
+  const hiddenItemDoc = await db.collection('hiddenItems').doc(hiddenItemId).get()
+  if (!hiddenItemDoc.exists) {
+    await db.collection('hiddenItems').doc(hiddenItemId).create({
+      unown: true
+    })
+  }
+  for (const [ldap, form] of Object.entries(ldaps)) {
+    // console.log(currentMailingListId, ldap, form)
+    const userDocs = await db.collection('users').where('ldap', '==', ldap).get()
+    if (userDocs.docs.length === 0) {
+      continue // User DNE
+    }
+    for (const userDoc of userDocs.docs) {
+      if (userDoc.id.startsWith('npc')) continue
+      output += currentMailingListId + ' ' + ldap + ' ' + form + '\n'
+      const {hiddenItemsFound, currentBadges} = userDoc.data()
+      if (!hiddenItemsFound.includes(hiddenItemId)) {
+        hiddenItemsFound.push(hiddenItemId)
+        currentBadges.push(`potw-201-${form}`)
+        output += 'Update ' + userDoc.id
+        await db.collection('users').doc(userDoc.id).update({
+          currentBadges,
+          hiddenItemsFound
+        })
+      }
+    }
+  }
+  response.status(200).send('Synced Unown\n' + output)
 })
