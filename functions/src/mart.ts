@@ -5,6 +5,7 @@ const db = admin.firestore()
 const Utils = require('./utils')
 
 const RATES = {
+  // Pokeballs
   greatball:       2,
   safariball:      2,
   ultraball:       3,
@@ -17,6 +18,12 @@ const RATES = {
   lureball:        2,
   moonball:        2,
   competitionball: 2,
+  // Treasure
+  tinymushroom:    2,
+  bigmushroom:     3,
+  nugget:          3,
+  pearl:           2,
+  stardust:        2,
 }
 
 exports.exchange = functions.https.onCall(async (data, context) => {

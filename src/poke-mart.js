@@ -134,6 +134,32 @@ class PokeMart extends PolymerElement {
           Exchange 1 Competition Ball for 2 Pokeballs</paper-button>
           <br><br>-->
       </div>
+
+      <div class="card" id="treasure">
+        <!-- Reference: https://bulbapedia.bulbagarden.net/wiki/Valuable_item -->
+        <h1>Treasure Hunter</h1>
+        <p>The treasure hunter is interested in rare finds.</p>
+
+        <paper-button raised id="mart-tinymushroom" disabled>
+          Exchange 1 Tinymushroom for 2 Pokeballs</paper-button>
+          <br><br>
+
+        <paper-button raised id="mart-bigmushroom" disabled>
+          Exchange 1 Bigmushroom for 3 Pokeballs</paper-button>
+          <br><br>
+
+        <paper-button raised id="mart-nugget" disabled>
+          Exchange 1 Nugget for 3 Pokeballs</paper-button>
+          <br><br>
+
+        <paper-button raised id="mart-pearl" disabled>
+          Exchange 1 Pearl for 2 Pokeballs</paper-button>
+          <br><br>
+
+        <paper-button raised id="mart-stardust" disabled style="display:none">
+          Exchange 1 bag of stardust for 2 Pokeballs</paper-button>
+          <br><br>
+      </div>
     `;
   }
 
@@ -191,6 +217,26 @@ class PokeMart extends PolymerElement {
         type: Number,
         value: 0
       },
+      tinymushrooms: {
+        type: Number,
+        value: 0
+      },
+      bigmushrooms: {
+        type: Number,
+        value: 0
+      },
+      nuggets: {
+        type: Number,
+        value: 0,
+      },
+      pearls: {
+        type: Number,
+        value: 0,
+      },
+      stardusts: {
+        type: Number,
+        value: 0,
+      },
       RATE_GREAT: {
         type: Number,
         value: 2,
@@ -239,6 +285,16 @@ class PokeMart extends PolymerElement {
         this.moonballs = value;
       } else if (key === 'competitionball') {
         this.competitionballs = value;
+      } else if (key === 'tinymushroom') {
+        this.tinymushrooms = value;
+      } else if (key === 'bigmushroom') {
+        this.bigmushrooms = value;
+      } else if (key === 'nugget') {
+        this.nuggets = value;
+      } else if (key === 'pearl') {
+        this.pearls = value;
+      } else if (key === 'stardust') {
+        this.stardusts = value;
       }
     }
 
@@ -262,6 +318,11 @@ class PokeMart extends PolymerElement {
     // this.$['mart-lure-inv'].disabled = (this.lureballs < 1);
     // this.$['mart-moon-inv'].disabled = (this.moonballs < 1);
     // this.$['mart-competition-inv'].disabled = (this.competitionballs < 1);
+
+    this.$['mart-tinymushroom'].disabled = (this.tinymushrooms < 1);
+    this.$['mart-bigmushroom'].disabled = (this.bigmushrooms < 1);
+    this.$['mart-nugget'].disabled = (this.nuggets < 1);
+    this.$['mart-pearl'].disabled = (this.pearls < 1);
   }
 
   getItemIcon(key) {
@@ -345,29 +406,41 @@ class PokeMart extends PolymerElement {
     this.$['mart-safari-inv'].onclick = () => {
       this.exchangeInverse('safariball');
     }
-    this.$['mart-fast-inv'].onclick = () => {
-      this.exchangeInverse('fastball');
+    // this.$['mart-fast-inv'].onclick = () => {
+    //   this.exchangeInverse('fastball');
+    // }
+    // this.$['mart-friend-inv'].onclick = () => {
+    //   this.exchangeInverse('friendball');
+    // }
+    // this.$['mart-heavy-inv'].onclick = () => {
+    //   this.exchangeInverse('heavyball');
+    // }
+    // this.$['mart-level-inv'].onclick = () => {
+    //   this.exchangeInverse('levelball');
+    // }
+    // this.$['mart-love-inv'].onclick = () => {
+    //   this.exchangeInverse('loveball');
+    // }
+    // this.$['mart-lure-inv'].onclick = () => {
+    //   this.exchangeInverse('lureball');
+    // }
+    // this.$['mart-moon-inv'].onclick = () => {
+    //   this.exchangeInverse('moonball');
+    // }
+    // this.$['mart-competition-inv'].onclick = () => {
+    //   this.exchangeInverse('competitionball');
+    // }
+    this.$['mart-tinymushroom'].onclick = () => {
+      this.exchangeInverse('tinymushroom');
     }
-    this.$['mart-friend-inv'].onclick = () => {
-      this.exchangeInverse('friendball');
+    this.$['mart-bigmushroom'].onclick = () => {
+      this.exchangeInverse('bigmushroom');
     }
-    this.$['mart-heavy-inv'].onclick = () => {
-      this.exchangeInverse('heavyball');
+    this.$['mart-nugget'].onclick = () => {
+      this.exchangeInverse('nugget');
     }
-    this.$['mart-level-inv'].onclick = () => {
-      this.exchangeInverse('levelball');
-    }
-    this.$['mart-love-inv'].onclick = () => {
-      this.exchangeInverse('loveball');
-    }
-    this.$['mart-lure-inv'].onclick = () => {
-      this.exchangeInverse('lureball');
-    }
-    this.$['mart-moon-inv'].onclick = () => {
-      this.exchangeInverse('moonball');
-    }
-    this.$['mart-competition-inv'].onclick = () => {
-      this.exchangeInverse('competitionball');
+    this.$['mart-pearl'].onclick = () => {
+      this.exchangeInverse('pearl');
     }
   }
 }
