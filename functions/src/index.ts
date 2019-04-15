@@ -9,6 +9,7 @@ db.settings(settings);
 
 const battleFrontier = require('./battle-frontier')
 exports.battle_box = battleFrontier.battle_box
+exports.battle_box_history = battleFrontier.battle_box_history
 
 const dowsingMachine = require('./dowsing-machine')
 exports.dowse = dowsingMachine.dowse
@@ -44,6 +45,7 @@ exports.user_pokedex = users.user_pokedex
 const admins = require('./admin')
 exports.admin_sync = admins.admin_sync
 exports.admin_dispense = admins.admin_dispense
+exports.admin_unown = admins.admin_unown
 
 const gameCorner = require('./game-corner')
 exports.draw_lotto = gameCorner.draw_lotto

@@ -656,6 +656,68 @@ const validPokemon = [
   'potw-149',
   // 'potw-150', // Dominates at 98%
   // 'potw-151', // Dominates at 91%
+  'potw-154',
+  'potw-157',
+  'potw-160',
+  'potw-162',
+  'potw-164',
+  'potw-166',
+  'potw-168',
+  'potw-169',
+  'potw-171', // 90 Pkmn
+  'potw-176',
+  'potw-178',
+  'potw-181',
+  'potw-182',
+  'potw-184',
+  'potw-185',
+  'potw-186',
+  'potw-189',
+  'potw-190',
+  'potw-192', // 100 Pkmn
+  'potw-193',
+  'potw-195',
+  'potw-196',
+  'potw-197',
+  'potw-198',
+  'potw-199',
+  'potw-200',
+  'potw-201',
+  'potw-203',
+  'potw-205', // 110 Pkmn
+  'potw-206',
+  'potw-207',
+  'potw-208',
+  'potw-210',
+  'potw-211',
+  'potw-212',
+  'potw-213',
+  'potw-214',
+  'potw-215',
+  'potw-217', // 120 Pkmn
+  'potw-219',
+  'potw-221',
+  'potw-222',
+  'potw-224',
+  'potw-225',
+  'potw-226',
+  'potw-227',
+  'potw-229',
+  'potw-230',
+  'potw-232', // 130 Pkmn
+  'potw-233',
+  'potw-234',
+  'potw-235',
+  'potw-237',
+  'potw-241',
+  'potw-242',
+  'potw-243',
+  'potw-244',
+  'potw-245',
+  'potw-248', // 140 Pkmn
+  'potw-249',
+  'potw-250',
+  'potw-251',
 ]
 
 exports.battle_box = functions.https.onCall(async (data, context) => {
@@ -673,8 +735,10 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
       .get()
   if (userLastSnapshot.docs && userLastSnapshot.docs[0]) {
     const userLastTimestamp = userLastSnapshot.docs[0].data().timestamp.seconds
-    if (new Date().getTime()/1000 - userLastTimestamp < cooldown) {
-      throw new functions.https.HttpsError('failed-precondition', `You've been playing too much. Try again later.`)
+    const timeDiff = new Date().getTime()/1000 - userLastTimestamp
+    if (timeDiff < cooldown) {
+      throw new functions.https.HttpsError('failed-precondition', 
+        `You've been playing too much. Try again later: ${cooldown - timeDiff} seconds difference.`)
     }
   }
 
@@ -743,5 +807,39 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
     species,
     opponent,
     prize
+  }
+})
+
+exports.battle_box_history = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid;
+  const userSnapshot = await db.collection('battleBox')
+      .where('userId', '==', userId)
+      .orderBy('timestamp', 'asc')
+      .get()
+  let html = ''
+  let recordCount = [0, 0, 0, 0]
+
+  for (const battle of userSnapshot.docs) {
+    const data = battle.data()
+    const dateString = new Date(data.timestamp._seconds * 1000).toDateString()
+    html += `- Your <img src="${Utils.getPokemonBadge(data.species)}"/>` +
+      ` versus <img src="${Utils.getPokemonBadge(data.opponent)}"/>` +
+      ` on ${dateString}`
+    recordCount[data.result]++
+    if (data.result === 1) {
+      html += ` (WIN)`
+    } else if (data.result === 2) {
+      html += ` (LOSS)`
+    } else {
+      html += ` (DRAW)`
+    }
+    html += '<br>'
+  }
+
+  let record = `Your record: ${recordCount[1]}-${recordCount[2]}-${recordCount[3]}<br>`
+
+  return {
+    html,
+    record
   }
 })

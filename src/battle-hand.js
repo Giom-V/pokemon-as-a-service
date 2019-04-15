@@ -95,13 +95,28 @@ class BattleBox extends PolymerElement {
             The following Pokemon are inelligble to compete:
             <ul>
                 <li>Any Pokemon that has an evolution in its debut generation</li>
+                <li>Baby Pokemon</li>
                 <li>Ditto</li>
                 <li>Mewtwo</li>
                 <li>Mew</li>
+                <li>Wobbuffet</li>
             </ul>
 
             This list may be expanded in the future in order to ensure a competitive battling environment.
         </p>
+        <h2>Top Pokemon</h2>
+        <p>
+          Here are the top five Pokemon being used in the Battle Box, based on weekly usage stats:
+          <ul>
+            <li>Aerodactyl</li>
+            <li>Dragonite</li>
+            <li>Zapdos</li>
+            <li>Articuno</li>
+            <li>Snorlax</li>
+          </ul>
+        </p>
+
+        <paper-button raised id="my-record">Get history of battles</paper-button>
       </div>
 
       <div class="card" style="display: none" id="results">
@@ -118,6 +133,11 @@ class BattleBox extends PolymerElement {
         <img class="badge" id="match-species" />
         <img class="badge" id="match-opponent" />
         <div id="match-log"></div>
+      </div>
+
+      <div class="card" style="display: none" id="card-record">
+        <h2 id="card-record-record"></h2>
+        <p id="card-record-list"></p>
       </div>
     `;
   }
@@ -187,59 +207,82 @@ class BattleBox extends PolymerElement {
     return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`
   }
 
+  getRecord() {
+    this.$['my-record'].disabled = true
+    firebase.functions().httpsCallable('battle_box_history')()
+      .then(res => {
+        this.$['card-record'].style.display = 'block'
+        this.$['card-record-record'].innerHTML = res.data.record
+        this.$['card-record-list'].innerHTML = res.data.html
+      }).catch(err => {
+        this.$['card-record'].style.display = 'block'
+        this.$['card-record-record'].innerHTML = `Unable to retrieve record`
+        this.$['card-record-list'].innerHTML = err
+      })
+  }
+
+  performBattle() {
+    if (!this.species) return
+    this.$['pokemon'].style.display = 'none'
+    this.$['start-battle'].disabled = true
+    this.$['start-battle'].innerText = 'Sending...'
+    console.log(`Sending ${this.species}`)
+    firebase.functions().httpsCallable('battle_box')({
+      species: this.species
+    })
+    .then(res => {
+      this.$['start-battle'].innerText = 'Results Below'
+      this.$['results'].style.display = 'block'
+      if (res.data.match.matchResult === 1) {
+        this.$['match-spoiler'].innerText = 'You were victorious!'
+      } else if (res.data.match.matchResult === 2) {
+        this.$['match-spoiler'].innerText = 'You whited out!'
+      } else {
+        // 3
+        this.$['match-spoiler'].innerText = 'You and the other trainer run out of time!'
+      }
+
+      if (res.data.prize) {
+        this.$['match-prize'].innerHTML = `You received a <strong>${res.data.prize}</strong> as a prize.`
+      }
+
+      this.$['hp-species'].style.width = `${Math.max(res.data.match.trainerHp, 0) * 48}px`
+      if (res.data.match.trainerHp < 0.25) {
+        this.$['hp-species'].style.backgroundColor = 'red'
+      } else if (res.data.match.trainerHp < 0.5) {
+        this.$['hp-species'].style.backgroundColor = 'orange'
+      }
+      this.$['hp-opponent'].style.width = `${Math.max(res.data.match.targetHp, 0) * 48}px`
+      if (res.data.match.targetHp < 0.25) {
+        this.$['hp-opponent'].style.backgroundColor = 'red'
+      } else if (res.data.match.targetHp < 0.5) {
+        this.$['hp-opponent'].style.backgroundColor = 'orange'
+      }
+
+      this.$['match-species'].src = this.getPokemonBadge(res.data.species)
+      this.$['match-opponent'].src = this.getPokemonBadge(res.data.opponent)
+      this.$['match-log'].innerText = res.data.match.matchLog
+      console.log(res.data)
+    }).catch(err => {
+      this.$['start-battle'].innerText = 'Error'
+      this.$['results'].style.display = 'block'
+      this.$['match-spoiler'].innerText = err
+    })
+  }
+
   connectedCallback() {
     super.connectedCallback();
     this.pokemon = {}
     this.db = firebase.firestore();
     this.storage = firebase.storage();
-    this.$['start-battle'].onclick = () => {
-      if (!this.species) return
-      this.$['pokemon'].style.display = 'none'
-      this.$['start-battle'].disabled = true
-      this.$['start-battle'].innerText = 'Sending...'
-      console.log(`Sending ${this.species}`)
-      firebase.functions().httpsCallable('battle_box')({
-        species: this.species
-      })
-      .then(res => {
-        this.$['start-battle'].innerText = 'Results Below'
-        this.$['results'].style.display = 'block'
-        if (res.data.match.matchResult === 1) {
-          this.$['match-spoiler'].innerText = 'You were victorious!'
-        } else if (res.data.match.matchResult === 2) {
-          this.$['match-spoiler'].innerText = 'You whited out!'
-        } else {
-          // 3
-          this.$['match-spoiler'].innerText = 'You and the other trainer run out of time!'
-        }
 
-        if (res.data.prize) {
-          this.$['match-prize'].innerHTML = `You received a <strong>${res.data.prize}</strong> as a prize.`
-        }
-
-        this.$['hp-species'].style.width = `${Math.max(res.data.match.trainerHp, 0) * 48}px`
-        if (res.data.match.trainerHp < 0.25) {
-          this.$['hp-species'].style.backgroundColor = 'red'
-        } else if (res.data.match.trainerHp < 0.5) {
-          this.$['hp-species'].style.backgroundColor = 'orange'
-        }
-        this.$['hp-opponent'].style.width = `${Math.max(res.data.match.targetHp, 0) * 48}px`
-        if (res.data.match.targetHp < 0.25) {
-          this.$['hp-opponent'].style.backgroundColor = 'red'
-        } else if (res.data.match.targetHp < 0.5) {
-          this.$['hp-opponent'].style.backgroundColor = 'orange'
-        }
-
-        this.$['match-species'].src = this.getPokemonBadge(res.data.species)
-        this.$['match-opponent'].src = this.getPokemonBadge(res.data.opponent)
-        this.$['match-log'].innerText = res.data.match.matchLog
-        console.log(res.data)
-      }).catch(err => {
-        this.$['start-battle'].innerText = 'Error'
-        this.$['results'].style.display = 'block'
-        this.$['match-spoiler'].innerText = err
-      })
+    this.$['my-record'].onclick = () => {
+      this.getRecord()
     }
+    this.$['start-battle'].onclick = () => {
+      this.performBattle()
+    }
+
     this.validPokemon = [
         'potw-003',
         'potw-006',

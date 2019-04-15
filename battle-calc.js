@@ -1,64 +1,3 @@
-const pkmn = {
-  'potw-003': {
-    type1: 'Grass',
-    type2: 'Poison',
-    hp:        80,
-    attack:    82,
-    defense:   83,
-    spAttack:  100,
-    spDefense: 100,
-    speed:     80,
-    species: 'Venusar',
-    move: 'Solarbeam'
-  },
-  'potw-006': {
-    type1: 'Fire',
-    type2: 'Flying',
-    hp:        78,
-    attack:    84,
-    defense:  78,
-    spAttack:  109,
-    spDefense: 85,
-    speed:     100,
-    species: 'Charizard',
-    move: 'Blast Burn'
-  },
-  'potw-009': {
-    type1: 'Water',
-    hp:        79,
-    attack:    83,
-    defense:   100,
-    spAttack:  85,
-    spDefense: 105,
-    speed:     78,
-    species: 'Blastoise',
-    move: 'Hydro Cannon'
-  },
-}
-
-// interface MatchupChart {
-//   [key]: {
-//     Normal: number,
-//     Fighting: number,
-//     Flying: number,
-//     Poison: number,
-//     Ground: number,
-//     Rock: number,
-//     Bug: number,
-//     Ghost: number,
-//     Steel: number,
-//     Fire: number,
-//     Water: number,
-//     Grass: number,
-//     Electric: number,
-//     Psychic: number,
-//     Ice: number,
-//     Dragon: number,
-//     Dark: number,
-//     Fairy: number,
-//   }
-// }
-
 // - attacking type
 //   - defending type: multiplier
 const typeMatchup = {
@@ -630,6 +569,68 @@ if (process.argv.length === 3 && process.argv[2] === 'matchup') {
     'potw-149',
     'potw-150', // 80 Pkmn
     'potw-151',
+    'potw-154',
+    'potw-157',
+    'potw-160',
+    'potw-162',
+    'potw-164',
+    'potw-166',
+    'potw-168',
+    'potw-169',
+    'potw-171', // 90 Pkmn
+    'potw-176',
+    'potw-178',
+    'potw-181',
+    'potw-182',
+    'potw-184',
+    'potw-185',
+    'potw-186',
+    'potw-189',
+    'potw-190',
+    'potw-192', // 100 Pkmn
+    'potw-193',
+    'potw-195',
+    'potw-196',
+    'potw-197',
+    'potw-198',
+    'potw-199',
+    'potw-200',
+    'potw-201',
+    'potw-203',
+    'potw-205', // 110 Pkmn
+    'potw-206',
+    'potw-207',
+    'potw-208',
+    'potw-210',
+    'potw-211',
+    'potw-212',
+    'potw-213',
+    'potw-214',
+    'potw-215',
+    'potw-217', // 120 Pkmn
+    'potw-219',
+    'potw-221',
+    'potw-222',
+    'potw-224',
+    'potw-225',
+    'potw-226',
+    'potw-227',
+    'potw-229',
+    'potw-230',
+    'potw-232', // 130 Pkmn
+    'potw-233',
+    'potw-234',
+    'potw-235',
+    'potw-237',
+    'potw-241',
+    'potw-242',
+    'potw-243',
+    'potw-244',
+    'potw-245',
+    'potw-248', // 140 Pkmn
+    'potw-249',
+    'potw-250',
+    'potw-251',
   ]
 
   const validPokemonData = []
@@ -658,7 +659,7 @@ if (process.argv.length === 3 && process.argv[2] === 'matchup') {
   // Save to spreadsheet
   const data = []
   data.push({
-    range: 'alpha2!B2:CC', // 81 mons max
+    range: 'alpha3!B2:EM', // 143 mons max
     values: csv
   })
   const body = {
