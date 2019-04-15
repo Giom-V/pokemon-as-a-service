@@ -102,7 +102,7 @@ class TrainerCard extends PolymerElement {
       .then(res => {
         this.$['items-found'].innerHTML = 'Found these items:<br>'
         this.$['key-items-found'].innerHTML = 'Key Items:<br>'
-        const items = res.data.data.sort((itemA, itemB) => { 
+        const items = res.data.data.sort((itemA, itemB) => {
           return itemA.badge.localeCompare(itemB.badge) 
         })
         items.forEach(hiddenItem => {
@@ -118,10 +118,10 @@ class TrainerCard extends PolymerElement {
         })
 
         if (res.data.data.length >= res.data.totalItemsCount) {
-          this.$['items-found-note'].innerText = "Wow, you've found all of the hidden items."
+          this.$['items-found-note'].innerText = "Wow, you've found all of the hidden items this week."
         } else {
           this.$['items-found-note'].innerText = `You have not found ` +
-            `${res.data.totalItemsCount - res.data.data.length} items.`
+            `<strong>${res.data.totalItemsCount - res.data.data.length}</strong> item(s).`
         }
 
       }).catch(e => {
