@@ -59,7 +59,7 @@ db.settings(settings);
   const gtsSnapshot = await db.collection('gts').where('completed', '==', true).get()
   console.log(`${gtsSnapshot.docs.length} trades made`)
 
-  const eggsSnapshot = await dateFormat.collection('items-history').where('item', '==', 'incubator').get()
+  const eggsSnapshot = await db.collection('items-history').where('item', '==', 'incubator').get()
   console.log(`${eggsSnapshot.docs.length} eggs hatched`)
 
   const itemsHistorySnapshot = await db.collection('items-history').get()
