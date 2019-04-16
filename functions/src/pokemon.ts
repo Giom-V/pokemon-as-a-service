@@ -34,6 +34,28 @@ const ENCOUNTERS_COMMON: readonly string[] = [
   'potw-118',  // Goldeen
   'potw-129',  // Magikarp
   'potw-133',  // Eevee
+  /*
+  'potw-152', // Chikorita
+  'potw-155', // Cyndaquil
+  'potw-158', // Totodile
+  'potw-161', // Sentret
+  'potw-163', // Hoothoot
+  'potw-165', // Ledyba
+  'potw-167', // Spinarak
+  'potw-177', // Natu
+  'potw-179', // Mareep
+  'potw-183', // Marill
+  'potw-187', // Hoppip
+  'potw-194', // Wooper
+  'potw-204', // Pineco
+  'potw-209', // Snubbull
+  'potw-216', // Teddiursa
+  'potw-218', // Slugma
+  'potw-220', // Swinub
+  'potw-223', // Remoraid
+  'potw-228', // Houndour
+  'potw-231', // Phanpy
+  */
 ]
 
 const ENCOUNTERS_UNCOMMON: readonly string[] = [
@@ -74,6 +96,28 @@ const ENCOUNTERS_UNCOMMON: readonly string[] = [
   'potw-110',  // Weezing
   'potw-111',  // Rhyhorn
   'potw-117',  // Seadra
+  /*
+  'potw-153', // Bayleef
+  'potw-156', // Quilava
+  'potw-159', // Crocnaw
+  'potw-162', // Furret
+  'potw-164', // Noctowl
+  'potw-166', // Ledian
+  'potw-178', // Xatu
+  'potw-184', // Azumarill
+  'potw-188', // Skiploom
+  'potw-190', // Aipom
+  'potw-191', // Sunkern
+  'potw-195', // Quagsire
+  'potw-207', // Gligar
+  'potw-210', // Granbull
+  'potw-215', // Sneasel
+  'potw-219', // Magcargo
+  'potw-221', // Piloswine
+  'potw-226', // Mantine
+  'potw-227', // Skarmory
+  'potw-234', // Stantler
+  */
 ]
 
 const ENCOUNTERS_RARE: readonly string[] = [
@@ -116,6 +160,22 @@ const ENCOUNTERS_RARE: readonly string[] = [
   'potw-137',  // Porygon
   'potw-147',  // Dratini
   'potw-148',  // Dragonair
+  /*
+  'potw-154', // Meganium
+  'potw-157', // Typhlosion
+  'potw-160', // Feraligatr
+  'potw-171', // Lanturn
+  'potw-181', // Ampharos
+  'potw-200', // Misdreavus
+  'potw-202', // Wobbuffet
+  'potw-203', // Girafarig
+  'potw-205', // Forretress
+  'potw-217', // Ursaring
+  'potw-224', // Octillery
+  'potw-229', // Houndoom
+  'potw-232', // Donphan
+  'potw-246', // Larvitar
+  */
 ]
 
 const ENCOUNTERS_LEGENDARY: readonly string[] = [
@@ -123,6 +183,12 @@ const ENCOUNTERS_LEGENDARY: readonly string[] = [
   'potw-145',  // Zapdos
   'potw-146',  // Moltres
   'potw-149',  // Dragonite
+  /*
+  'potw-243', // Raikou
+  'potw-244', // Entei
+  // Suicune if you have the Clear Bell
+  'potw-248', // Tyranitar
+  */
 ]
 
 const ENCOUNTERS_SAFARI: readonly string[] = [
@@ -148,8 +214,8 @@ const ENCOUNTERS_WHITE_APRICORN: readonly string[] = [
   'potw-123', // Scyther
   'potw-064', // Kadabra
   'potw-078', // Rapidash
-  // Jumpluff
-  // Sneasel
+  // 'potw-189', // Jumpluff (exclusive)
+  // 'potw-215', // Sneasel
 ]
 
 // Friend Ball
@@ -161,7 +227,7 @@ const ENCOUNTERS_GREEN_APRICORN: readonly string[] = [
   'potw-025', // Pikachu
   'potw-035', // Clefairy
   'potw-039', // Jigglypuff
-  // Togetic
+  // 'potw-176', // Togetic (exclusive*)
 ]
 
 // Heavy Ball
@@ -170,22 +236,22 @@ const ENCOUNTERS_BLACK_APRICORN: readonly string[] = [
   'potw-130', // Gyarados
   'potw-095', // Onix
   'potw-149', // Dragonite
-  // Ursaring
-  // Mantine
-  // Pupitar
-  // Tyranitar
+  // 'potw-217', // Ursaring
+  // 'potw-226', // Mantine
+  // 'potw-247', // Pupitar (exclusive)
+  // 'potw-248', // Tyranitar
 ]
 
 // Level Ball
 const ENCOUNTERS_RED_APRICORN: readonly string[] = [
   'potw-012', // Butterfree
   'potw-015', // Beedrill
-  // Quagsire
-  // Noctowl
-  // Furret
-  // Ledian
-  // Ariados
-  // Flaaffy
+  // 'potw-195', // Quagsire
+  // 'potw-164', // Noctowl
+  // 'potw-162', // Furret
+  // 'potw-166', // Ledian
+  // 'potw-168', // Ariados
+  // 'potw-180', // Flaaffy
 ]
 
 // Love Ball
@@ -197,19 +263,19 @@ const ENCOUNTERS_PINK_APRICORN: readonly string[] = [
   'potw-124', // Jynx
   'potw-030', // Nidorina
   'potw-033', // Nidorino
-  // Miltank
+  // 'potw-241', // Miltank (exclusive)
 ]
 
 // Lure Ball
 const ENCOUNTERS_BLUE_APRICORN: readonly string[] = [
   'potw-118', // Goldeen
   'potw-129', // Magikarp
-  // Qwilfish
-  // Corsola
-  // Chinchou
-  // Mantine
-  // Remoraid
-  // Totodile
+  // 'potw-211', // Qwilfish (exclusive)
+  // 'potw-222', // Corsola
+  // 'potw-170', // Chinchou (exclusive)
+  // 'potw-226', // Mantine
+  // 'potw-223', // Remoraid
+  // 'potw-158', // Totodile
 ]
 
 // Moon Ball
@@ -219,9 +285,9 @@ const ENCOUNTERS_YELLOW_APRICORN: readonly string[] = [
   'potw-033', // Nidorino
   'potw-035', // Clefairy
   'potw-039', // Jigglypuff
-  // Sneasel
-  // Murkrow
-  // Houndour
+  // 'potw-215', // Sneasel
+  // 'potw-198', // Murkrow (exclusive)
+  // 'potw-228', // Houndour
 ]
 
 // Competition ball
@@ -236,12 +302,12 @@ const ENCOUNTERS_BUG_CATCHING: readonly string[] = [
   'potw-048', // Venonat
   'potw-123', // Scyther
   'potw-127', // Pinsir
-  // Spinarak
-  // Ariados
-  // Ledyba
-  // Ledian
-  // Pineco
-  // Yanma
+  // 'potw-167', // Spinarak
+  // 'potw-168', // Ariados
+  // 'potw-165', // Ledyba
+  // 'potw-166', // Ledian
+  // 'potw-204', // Pineco
+  // 'potw-193', // Yanma (exclusive)
 ]
 
 const ENCOUNTERS = {
