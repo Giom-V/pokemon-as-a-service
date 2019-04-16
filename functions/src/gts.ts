@@ -6,7 +6,17 @@ const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
 const Utils = require('./utils')
 
-const tradeEvolutionsMap = {
+interface TradeEvolution {
+  badge: string,
+  name1: string,
+  name2: string,
+}
+
+interface TradeEvolutionMap {
+  [key: string]: TradeEvolution
+}
+
+const tradeEvolutionsMap: TradeEvolutionMap = {
   'potw-067': {
     badge: 'potw-068',
     name1: 'Machoke',
