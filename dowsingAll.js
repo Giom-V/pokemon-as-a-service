@@ -10,37 +10,43 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '42vPa2B2vBOVECH091mA',
-  '63gxEiqplp5582n15jKE',
-  '65z12hflqSb4G0zMk7BH',
-  '6gJjxWsTNuT1fd5SgASE',
-  '8JFX0s9k62hOq2LfG73M',
-  'FoIvAaFsymV8c0E3cynU',
-  'HPECP2UVejrkUXpfRWkh',
+  'e2SY0MtUQnGCv9pAHp4k',
   'eqecIs5bUZRcafXqQKjX',
-  'etNloQkYMCEHDBNYKfOW',
-  'jKax0jSy00KFvwWDHA3q',
-  'l2RYbLaNWTgHtsPgZtY0',
-  'qzYCVfBgf1ZlkqBcKjO4',
-  'thmuytgBpCSwxqFtF0sI',
-  'vAGIyPFftnnSTtYjOG8R',
+  'O2NwPI0FZ7JPcApI8rL5',
+  'efKMG4z70YffIiYy3cTD',
+  'qIcCqPRtiS6uGucXH8mK',
+  'IRpCQcSnp4zvXvmweofZ',
+  'OgmuN4yypctPNEwVa8Zu',
+  'xZrATjXNsz2geDayJ2o7',
+  'AfZCFwF5MPfQGTk5GO0g',
+  'hhPtcmceOxxvltoHBdYO',
+  '7gWmHJy6Xeac1TVH7A70',
+  'G5DWhktaizNhhBU8IIlP',
+  'wf1vxZMNu4lTwliPObEN',
+  'FGR41jGDLCFgauDoncHg',
+  '5So13W5LbTKihNhIb8bq',
 ];
 
-const active = [/*{
+const active = [
+  /*{
   badge: 'potw-encounter-meteorite',
   egg: 'potw-173'
-},*/ {
+},*/ 
+{
+  badge: 'potw-encounter-grass',
+  encounter: 'potw-070',
+}, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-120',
+  encounter: 'potw-116',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-074'
+  encounter: 'potw-098'
 }, {
   badge: 'potw-encounter-surfing',
-  encounter: 'potw-131',
+  encounter: 'potw-072',
 }, {
   badge: 'potw-location-cave',
-  encounter: 'potw-075',
+  encounter: 'potw-041',
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
@@ -65,6 +71,12 @@ const active = [/*{
 }, {
   badge: 'potw-item-waterstone',
   item: 'waterstone',
+}, {
+  badge: 'potw-fossil-dome',
+  encounter: 'potw-141',
+}, {
+  badge: 'potw-fossil-helix',
+  encounter: 'potw-139',
 }];
 
 const shuffle = [
@@ -107,6 +119,7 @@ const shuffle = [
     }
     item.active = true
     item.ldaps = playerItemSet
+    console.log(item)
     const response = await db.collection('hiddenItems').add(item)
     console.log(`  ${item.badge}  https://pokemon-of-the-week.firebaseapp.com/dowsing?${response.id}`)
   }
