@@ -71,26 +71,26 @@ class PokeMart extends PolymerElement {
         <br><br><br>
 
         <paper-button raised id="mart-great" disabled>
-          Exchange 2 Pokeballs for 1 Great Ball
+          Exchange 3 Pokeballs for 1 Great Ball
         </paper-button><br><br>
         <paper-button raised id="mart-ultra" disabled>
-          Exchange 3 Pokeballs for 1 Ultra Ball
+          Exchange 5 Pokeballs for 1 Ultra Ball
         </paper-button><br><br>
         <paper-button raised id="mart-master" disabled>
-          Exchange 5 Pokeballs for 1 Master Ball</paper-button>
+          Exchange 8 Pokeballs for 1 Master Ball</paper-button>
         <br><br>
       </div>
 
       <div class="card" id="sell">
         <h1>Sell</h1>
         <paper-button raised id="mart-great-inv" disabled>
-        Exchange 1 Great Ball for 2 Pokeballs
+        Exchange 1 Great Ball for 3 Pokeballs
         </paper-button><br><br>
         <paper-button raised id="mart-ultra-inv" disabled>
-          Exchange 1 Ultra Ball for 3 Pokeballs
+          Exchange 1 Ultra Ball for 5 Pokeballs
         </paper-button><br><br>
         <paper-button raised id="mart-master-inv" disabled>
-          Exchange 1 Master Ball for 5 Pokeballs</paper-button>
+          Exchange 1 Master Ball for 8 Pokeballs</paper-button>
         <br><br>
       </div>
 
@@ -239,15 +239,15 @@ class PokeMart extends PolymerElement {
       },
       RATE_GREAT: {
         type: Number,
-        value: 2,
+        value: 3,
       },
       RATE_ULTRA: {
         type: Number,
-        value: 3,
+        value: 5,
       },
       RATE_MASTER: {
         type: Number,
-        value: 5,
+        value: 8,
       },
     }
   }

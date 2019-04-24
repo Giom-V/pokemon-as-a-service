@@ -6,10 +6,10 @@ const Utils = require('./utils')
 
 const RATES = {
   // Pokeballs
-  greatball:       2,
+  greatball:       3,
   safariball:      2,
-  ultraball:       3,
-  masterball:      5,
+  ultraball:       5,
+  masterball:      8,
   fastball:        2,
   friendball:      2,
   heavyball:       2,
