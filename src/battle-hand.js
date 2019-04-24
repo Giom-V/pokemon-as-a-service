@@ -92,7 +92,7 @@ class BattleBox extends PolymerElement {
         <paper-button raised id="start-battle">Battle</paper-button>
         <h1>Ban List</h1>
         <p>
-            The following Pokemon are inelligble to compete:
+            The following Pokemon are ineligble to compete:
             <ul>
                 <li>Any Pokemon that has an evolution in its debut generation</li>
                 <li>Baby Pokemon</li>
@@ -110,8 +110,8 @@ class BattleBox extends PolymerElement {
           <ul>
             <li>Aerodactyl</li>
             <li>Dragonite</li>
-            <li>Zapdos</li>
-            <li>Articuno</li>
+            <li>Lapras</li>
+            <li>Golem</li>
             <li>Snorlax</li>
           </ul>
         </p>
