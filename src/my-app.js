@@ -50,6 +50,14 @@ class MyApp extends PolymerElement {
           display: none;
         }
 
+        app-drawer {
+          overflow-y: auto;
+        }
+
+        iron-selector {
+          padding-bottom: 120px;
+        }
+
         app-header {
           color: #fff;
           background-color: var(--app-primary-color);

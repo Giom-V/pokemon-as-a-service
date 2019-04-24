@@ -40,12 +40,12 @@ class MyPokedex extends PolymerElement {
         <div id='kanto-pokemon'>
           Collecting data from Professor Oak...
         </div>
-        <!--
+        
         <p><b>Johto Pokedex:</b> <span id="count-johto">?</span> / 100</p>
-        <div id='johto-pokemon'>
+        <div id='johto-pokemon' style='display:none'>
           Collecting data from Professor Elm...
         </div>
-        -->
+        
         <paper-toggle-button id="living-dex-toggle">Living Dex</paper-toggle-button>
       </div>
     `;

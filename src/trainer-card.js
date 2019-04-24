@@ -120,7 +120,7 @@ class TrainerCard extends PolymerElement {
         if (res.data.data.length >= res.data.totalItemsCount) {
           this.$['items-found-note'].innerText = "Wow, you've found all of the hidden items this week."
         } else {
-          this.$['items-found-note'].innerText = `You have not found ` +
+          this.$['items-found-note'].innerHTML = `You have not found ` +
             `<strong>${res.data.totalItemsCount - res.data.data.length}</strong> item(s).`
         }
 
