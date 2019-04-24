@@ -58,7 +58,7 @@ async function listMajors(auth) {
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 35; i++) {
+  for (let i = 1; i <= 36; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -79,19 +79,21 @@ async function listMajors(auth) {
       letsGooglePlayers.add(`${ldap}@google.com`);
       // console.log(`Syncing ${ldap}@ with ${currentBadges.length} badges`);
 
+      let ldapList = []
       for (const badge of currentBadges) {
         if (validBadges.includes(badge)) {
-          csv.push([
-            timestamp.toISOString(),
-            ldap,
-            badge,
-            "Let's Google",
-            doc.id
-          ])
+          ldapList.push(badge)
         } else {
           console.warn(`    ${ldap} (${doc.id}) has invalid badge ${badge}`)
         }
       }
+      csv.push([
+        timestamp.toISOString(),
+        ldap,
+        ldapList.join(';;'),
+        "Let's Google",
+        doc.id
+      ])
 
       // Add special badges for completing the Pokedex
       if (pokedex && pokedex.kanto === 151) {
@@ -131,7 +133,10 @@ async function listMajors(auth) {
   const fileName = 'pokemon-of-the-week (11).csv';
   return new Promise((resolve, reject) => {
     bucket.file(fileName).download(function(err, contents) {
-      console.log(contents)
+      if (err) {
+        throw err
+      }
+      // console.log(contents)
       const groupCsv = contents.toString('utf8')
       const groupRow = groupCsv.split('\n');
       for (const row of groupRow) {
@@ -179,7 +184,11 @@ exports.admin_sync = functions.https.onRequest(async (request, response) => {
       response.status(404).send('Cannot be found')
       return;
     }
-    await authorize(require('./sheets-credentials.json'), listMajors);
+    try {
+      await authorize(require('./sheets-credentials.json'), listMajors);
+    } catch (e) {
+      response.status(500).send(e)
+    }
     response.status(200).send('OK ' + new Date().toISOString())
 })
 

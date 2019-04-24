@@ -10,21 +10,23 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  'e2SY0MtUQnGCv9pAHp4k',
-  'eqecIs5bUZRcafXqQKjX',
-  'O2NwPI0FZ7JPcApI8rL5',
-  'efKMG4z70YffIiYy3cTD',
-  'qIcCqPRtiS6uGucXH8mK',
-  'IRpCQcSnp4zvXvmweofZ',
-  'OgmuN4yypctPNEwVa8Zu',
-  'xZrATjXNsz2geDayJ2o7',
-  'AfZCFwF5MPfQGTk5GO0g',
-  'hhPtcmceOxxvltoHBdYO',
-  '7gWmHJy6Xeac1TVH7A70',
-  'G5DWhktaizNhhBU8IIlP',
-  'wf1vxZMNu4lTwliPObEN',
-  'FGR41jGDLCFgauDoncHg',
-  '5So13W5LbTKihNhIb8bq',
+  'wldZ4WgLr4vRdV81EuUy',
+  'JuTcPGHyTNV8m1USzLW2',
+  'wbgCA96EKjY1a9hwZRDn',
+  '87DSMUaK2Y7BbB4SAKPK',
+  'Nfk3CBfS6BQFxGKWMmFb',
+  'LqU51QdJqXWgd2atRQa0',
+  'diXv830TosgBZaNTooer',
+  'IzkxqBZzozNDXdLHkCwi',
+  'iKJ4ixuubyJbHcXyO0fg',
+  'xl6TIiGRfC8NtAxul35M',
+  'HE23JAorIn8sofX1fJNU',
+  'SgXryWWFePeDvUOtxbbW',
+  'xS0gmxyvWH0xmdaxAQG5',
+  'BwIi0nilgzBsq20qWMkG',
+  'cTponHi9jlfCsF9xN6es',
+  'oaQ6HSNF25l5PEYEjRa4',
+  'YULJ8SYr8RyrNDN83HOt',
 ];
 
 const active = [
@@ -34,19 +36,19 @@ const active = [
 },*/ 
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-070',
+  encounter: 'potw-108',
 }, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-116',
+  encounter: 'potw-118',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-098'
+  encounter: 'potw-074'
 }, {
   badge: 'potw-encounter-surfing',
-  encounter: 'potw-072',
+  encounter: 'potw-073',
 }, {
   badge: 'potw-location-cave',
-  encounter: 'potw-041',
+  encounter: 'potw-042',
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
@@ -77,6 +79,9 @@ const active = [
 }, {
   badge: 'potw-fossil-helix',
   encounter: 'potw-139',
+}, {
+  badge: 'potw-item-leftovers',
+  encounter: 'potw-143',
 }];
 
 const shuffle = [
