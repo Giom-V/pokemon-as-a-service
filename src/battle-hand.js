@@ -108,11 +108,11 @@ class BattleBox extends PolymerElement {
         <p>
           Here are the top five Pokemon being used in the Battle Box, based on weekly usage stats:
           <ul>
-            <li>Aerodactyl</li>
-            <li>Dragonite</li>
-            <li>Lapras</li>
             <li>Golem</li>
-            <li>Snorlax</li>
+            <li>Dragonite</li>
+            <li>Aerodactyl</li>
+            <li>Kabutops</li>
+            <li>Lapras</li>
           </ul>
         </p>
 

@@ -17,7 +17,6 @@ class MyBag extends PolymerElement {
       <style include="shared-styles">
         :host {
           display: block;
-
           padding: 10px;
         }
 
@@ -264,8 +263,18 @@ class MyBag extends PolymerElement {
         if (!usableBadges.length) {
           return `There is nothing you can do with this.`
         }
+        // Array -> Map <badge, count>
+        const usableMap = new Map();
         usableBadges.forEach(badge => {
-          html += `<div><img data-badge="${badge}" src="${this.getPokemonIcon(badge)}"/></div>`
+          if (usableMap.has(badge)) {
+            usableMap.set(badge, usableMap.get(badge) + 1);
+          } else {
+            usableMap.set(badge, 1);
+          }
+        });
+        usableMap.forEach((count, badge) => {
+          html += `<div class="badge"><img data-badge="${badge}" src="${this.getPokemonIcon(badge)}"/>` +
+            `&emsp;x${count}</div>`
         });
         return html
       }

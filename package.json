@@ -17,7 +17,7 @@
     "test:integration": "polymer build # test that psk builds without error with the CLI",
     "sync": "node syncFirestoreSheets.js",
     "dispense": "node itemDispenser.js",
-    "deploy": "polymer build && firebase deploy",
+    "deploy": "yarn build && firebase deploy",
     "dowsing": "node dowsingUsers.js",
     "stats": "node stats.js && node stats-advanced.js",
     "mystery": "node mysteryGift.js"
