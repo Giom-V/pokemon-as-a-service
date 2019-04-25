@@ -20,7 +20,7 @@ exports.gts_query = gts.gts_query
 exports.gts_history = gts.gts_history
 exports.gts_upload = gts.gts_upload
 exports.gts_trade = gts.gts_trade
-exports.gts_prune_stale = gts.gts_prune_stale
+exports.gts_prune_stale_cron = gts.gts_prune_stale_cron
 exports.gts_cancel = gts.gts_cancel
 
 const items = require('./items')
@@ -43,9 +43,9 @@ exports.user_dowsing = users.user_dowsing
 exports.user_pokedex = users.user_pokedex
 
 const admins = require('./admin')
-exports.admin_sync = admins.admin_sync
-exports.admin_dispense = admins.admin_dispense
-exports.admin_unown = admins.admin_unown
+exports.admin_sync_cron = admins.admin_sync_cron
+exports.admin_dispense_cron = admins.admin_dispense_cron
+exports.admin_unown_cron = admins.admin_unown_cron
 
 const gameCorner = require('./game-corner')
 exports.draw_lotto = gameCorner.draw_lotto

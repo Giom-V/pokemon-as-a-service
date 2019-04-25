@@ -201,7 +201,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     }
     const merchantCurrentBadges = merchantDoc.data().currentBadges;
 
-    const gtsDoc = await db.collection('gts').doc(tradeId).get()
+    const gtsRef = db.collection('gts').doc(tradeId)
+    const gtsDoc = await gtsRef.get()
     if (!gtsDoc.exists) {
       throw new functions.https.HttpsError('not-found', 'Trade does not exist');
     }
@@ -218,6 +219,13 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     }
 
     if (user === user2 || user === userId) {
+      // Update database
+      await db.runTransaction(async (transaction) => {
+        return transaction.update(gtsRef, {
+          stale: true,
+          timestampStale: FieldValue.serverTimestamp()
+        })
+      })
       throw new functions.https.HttpsError('failed-precondition', 'You cannot trade with yourself!');
     }
 
@@ -245,6 +253,13 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     const sellerDoc = await sellerRef.get()
     const sellerCurrentBadges = sellerDoc.data().currentBadges
     if (!sellerCurrentBadges.includes(offeredPkmn)) {
+      // Update database
+      await db.runTransaction(async (transaction) => {
+        return transaction.update(gtsRef, {
+          stale: true,
+          timestampStale: FieldValue.serverTimestamp()
+        })
+      })
       throw new functions.https.HttpsError('unavailable', 'Seller does not have this Pokemon');
     }
 
@@ -349,7 +364,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
   }
 });
 
-exports.gts_prune_stale = functions.https.onRequest(async (request, response) => {
+exports.gts_prune_stale_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async (_) => {
   const now = new Date()
   const pruneDate = new Date(now.getTime() - 1000 * 60 * 60 * 24 * 7 * 2) // 2 weeks
   const pruneDateFar = new Date(now.getTime() - 1000 * 60 * 60 * 24 * 7 * 4) // 4 weeks
@@ -413,7 +428,7 @@ exports.gts_prune_stale = functions.https.onRequest(async (request, response) =>
       console.error(`Could not send email: ${e}`)
     }
   }
-  response.status(200).send('Pruned old GTS entries:' + docs)
+  return 'Pruned old GTS entries:' + docs
 })
 
 exports.gts_cancel = functions.https.onCall(async (data, context) => {

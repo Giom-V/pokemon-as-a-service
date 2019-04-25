@@ -79,18 +79,20 @@ async function listMajors(auth) {
       letsGooglePlayers.add(`${ldap}@google.com`);
       // console.log(`Syncing ${ldap}@ with ${currentBadges.length} badges`);
 
-      let ldapList = []
+      let ldapList = new Set()
       for (const badge of currentBadges) {
         if (validBadges.includes(badge)) {
-          ldapList.push(badge)
+          ldapList.add(badge)
         } else {
           console.warn(`    ${ldap} (${doc.id}) has invalid badge ${badge}`)
         }
       }
+
+      // Each cell cannot be more than 50K chars (5000 Pkmn?)
       csv.push([
         timestamp.toISOString(),
         ldap,
-        ldapList.join(';;'),
+        Array.from(ldapList).join(';;'),
         "Let's Google",
         doc.id
       ])
@@ -175,28 +177,21 @@ async function listMajors(auth) {
         spreadsheetId: spreadsheetId,
         resource: body
     });
+  }).catch(() => {
+    throw new Error('Unable to load list of group members');
   })
 }
 
-exports.admin_sync = functions.https.onRequest(async (request, response) => {
-    // Load client secrets
-    if (request.query.key !== 'Xk56') {
-      response.status(404).send('Cannot be found')
-      return;
-    }
-    try {
-      await authorize(require('./sheets-credentials.json'), listMajors);
-    } catch (e) {
-      response.status(500).send(e)
-    }
-    response.status(200).send('OK ' + new Date().toISOString())
+exports.admin_sync_cron = functions.pubsub.schedule('0 */6 * * *').onRun(async (_) => {
+  try {
+    await authorize(require('./sheets-credentials.json'), listMajors);
+  } catch (e) {
+    throw new Error(e)
+  }
+  return 'OK ' + new Date().toISOString()
 })
 
-exports.admin_dispense = functions.https.onRequest(async (request, response) => {
-  if (request.query.key !== 'TwR5hjaesr53567ADFH') {
-    response.status(404).send('Cannot be found')
-    return;
-  }
+exports.admin_dispense_cron = functions.pubsub.schedule('0 0 */1 * 3').onRun(async (_) => {
   const querySnapshot = await db.collection('users').get()
   for (const doc of querySnapshot.docs) {
     if (doc.id.startsWith('npc')) {
@@ -238,10 +233,10 @@ exports.admin_dispense = functions.https.onRequest(async (request, response) => 
       items
     })
   }
-  response.status(200).send('Dispensed Pokeballs')
+  return 'Dispensed Pokeballs'
 })
 
-exports.admin_unown = functions.https.onRequest(async (request, response) => {
+exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async (_) => {
   // For sprites, see
   //   https://bulbapedia.bulbagarden.net/wiki/User:G50/Sprites/Normal_Front/Template/Unown
 
@@ -298,5 +293,5 @@ exports.admin_unown = functions.https.onRequest(async (request, response) => {
       }
     }
   }
-  response.status(200).send('Synced Unown\n' + output)
+  return 'Synced Unown\n' + output
 })

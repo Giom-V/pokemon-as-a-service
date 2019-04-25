@@ -7,7 +7,7 @@
   },
   "dependencies": {
     "firebase-admin": "^6.0.0",
-    "firebase-functions": "^2.0.0",
+    "firebase-functions": "^2.3.0",
     "googleapis": "^36.0.0",
     "@google-cloud/storage": "^2.3.4",
     "nodemailer": "^5.1.1"
