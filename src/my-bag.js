@@ -98,7 +98,7 @@ class MyBag extends PolymerElement {
           bigmushroom: 'treasure',
           stardust: 'treasure',
           nugget: 'treasure',
-          pearl: 'teasure',
+          pearl: 'treasure',
         }
       }
     }
