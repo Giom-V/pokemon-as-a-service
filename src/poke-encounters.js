@@ -56,6 +56,10 @@ class PokeEncounters extends PolymerElement {
         #encounter-response > em {
           font-size: 9pt;
         }
+
+        div.pokeball {
+          display: none;
+        }
       </style>
 
       <div class="card">
@@ -66,16 +70,58 @@ class PokeEncounters extends PolymerElement {
         </p>
 
         <div id="items-balls">
+          <div class="pokeball" id="group-pokeball">
             <img id="item-icon-pokeball" class="item-icon" title="pokeball" />
-                x<span id="item-count-pokeball">[[pokeballs]]</span>
+                x<span id="item-count-pokeball">[[pokeball]]</span>
+          </div>
+          <div class="pokeball" id="group-greatball">
             <img id="item-icon-greatball" class="item-icon" title="greatball" />
-                x<span id="item-count-greatball">[[greatballs]]</span>
+                x<span id="item-count-greatball">[[greatball]]</span>
+          </div>
+          <div class="pokeball" id="group-ultraball">
             <img id="item-icon-ultraball" class="item-icon" title="ultraball" />
-                x<span id="item-count-ultraball">[[ultraballs]]</span>
+                x<span id="item-count-ultraball">[[ultraball]]</span>
+          </div>
+          <div class="pokeball id="group-masterball">
             <img id="item-icon-masterball" class="item-icon" title="masterball" />
-                x<span id="item-count-masterball">[[masterballs]]</span>
+                x<span id="item-count-masterball">[[masterball]]</span>
+          </div>
+          <div class="pokeball" id="group-safariball">
             <img id="item-icon-safariball" class="item-icon" title="safariball" />
-              x<span id="item-count-safariball">[[safariballs]]</span>
+                x<span id="item-count-safariball">[[safariball]]</span>
+          </div>
+          <div class="pokeball" id="group-fastball">
+            <img id="item-icon-fastball" class="item-icon" title="fastball" />
+                x<span id="item-count-fastball">[[fastball]]</span>
+          </div>
+          <div class="pokeball" id="group-friendball">
+            <img id="item-icon-friendball" class="item-icon" title="friendball" />
+                x<span id="item-count-friendball">[[friendball]]</span>
+          </div>
+          <div class="pokeball" id="group-heavyball">
+            <img id="item-icon-heavyball" class="item-icon" title="heavyball" />
+                x<span id="item-count-heavyball">[[heavyball]]</span>
+          </div>
+          <div class="pokeball" id="group-levelball">
+            <img id="item-icon-levelball" class="item-icon" title="levelball" />
+                x<span id="item-count-levelball">[[levelball]]</span>
+          </div>
+          <div class="pokeball" id="group-loveball">
+            <img id="item-icon-loveball" class="item-icon" title="loveball" />
+                x<span id="item-count-loveball">[[loveball]]</span>
+          </div>
+          <div class="pokeball" id="group-lureball">
+            <img id="item-icon-lureball" class="item-icon" title="lureball" />
+                x<span id="item-count-lureball">[[lureball]]</span>
+          </div>
+          <div class="pokeball" id="group-moonball">
+            <img id="item-icon-moonball" class="item-icon" title="moonball" />
+                x<span id="item-count-moonball">[[moonball]]</span>
+          </div>
+          <div class="pokeball" id="group-competitionball">
+            <img id="item-icon-competitionball" class="item-icon" title="competitionball" />
+                x<span id="item-count-competitionball">[[competitionball]]</span>
+          </div>
         </div>
 
         <paper-button raised id="btn-throw" class="hidden">
@@ -91,32 +137,64 @@ class PokeEncounters extends PolymerElement {
 
   static get properties() {
     return {
-      pokeballs: {
-          type: Number,
-          value: 0,
+      pokeball: {
+        type: Number,
+        value: 0,
       },
-      greatballs: {
-          type: Number,
-          value: 0,
+      greatball: {
+        type: Number,
+        value: 0,
       },
-      ultraballs: {
-          type: Number,
-          value: 0,
+      ultraball: {
+        type: Number,
+        value: 0,
       },
-      masterballs: {
-          type: Number,
-          value: 0
+      masterball: {
+        type: Number,
+        value: 0
       },
-      safariballs: {
+      safariball: {
+        type: Number,
+        value: 0
+      },
+      fastball: {
+        type: Number,
+        value: 0
+      },
+      friendball: {
+        type: Number,
+        value: 0
+      },
+      heavyball: {
+        type: Number,
+        value: 0
+      },
+      levelball: {
+        type: Number,
+        value: 0
+      },
+      loveball: {
+        type: Number,
+        value: 0
+      },
+      lureball: {
+        type: Number,
+        value: 0
+      },
+      moonball: {
+        type: Number,
+        value: 0
+      },
+      competitionball: {
         type: Number,
         value: 0
       },
       selectedItem: {
-          type: Object,
-          value: {
-              src: '#',
-              title: ''
-          }
+        type: Object,
+        value: {
+          src: '#',
+          title: ''
+        }
       }
     }
   }
@@ -125,52 +203,39 @@ class PokeEncounters extends PolymerElement {
     const {items} = userData;
     this.items = items;
 
-    for (const entry of Object.entries(items)) {
-      const key = entry[0];
-      const value = entry[1];
-
-      if (key === 'pokeball') {
-        this.pokeballs = value;
-      } else if (key === 'greatball') {
-        this.greatballs = value;
-      } else if (key === 'ultraball') {
-        this.ultraballs = value;
-      } else if (key === 'masterball') {
-        this.masterballs = value;
-      } else if (key === 'safariball') {
-        this.safariballs = value;
+    for (const [key, value] of Object.entries(items)) {
+      if (this.$[`group-${key}`]) {
+        if (value > 0) {
+          this.$[`group-${key}`].style.display = 'inline-block';
+        }
+        this[key] = value
       }
     }
   }
 
   updatePokemon(userData) {
     // Need to keep store of current Pokemon
-    const {currentBadges, eggs} = userData;
-    this.currentBadges = currentBadges;
-    this.eggs = eggs;
+    // Nop
   }
 
   getItemIcon(key) {
-    const pathRef = this.storage.ref(`badges/potw-item-${key}.png`);
-    return pathRef.getDownloadURL();
+    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-${key}.png?alt=media`;
   }
 
   loadPokeballIcons() {
-      this.storage.ref('badges/potw-item-pokeball.png').getDownloadURL().then(url => {
-        this.$['item-icon-pokeball'].src = url;
-      });
-      this.storage.ref('badges/potw-item-greatball.png').getDownloadURL().then(url => {
-        this.$['item-icon-greatball'].src = url;
-      });
-      this.storage.ref('badges/potw-item-ultraball.png').getDownloadURL().then(url => {
-        this.$['item-icon-ultraball'].src = url;
-      });
-      this.storage.ref('badges/potw-item-masterball.png').getDownloadURL().then(url => {
-        this.$['item-icon-masterball'].src = url;
-      });
-      this.storage.ref('badges/potw-item-safariball.png').getDownloadURL().then(url => {
-        this.$['item-icon-safariball'].src = url;
-      });
+    this.$['item-icon-pokeball'].src = this.getItemIcon('pokeball');
+    this.$['item-icon-greatball'].src = this.getItemIcon('greatball');
+    this.$['item-icon-ultraball'].src = this.getItemIcon('ultraball');
+    this.$['item-icon-masterball'].src = this.getItemIcon('masterball');
+    this.$['item-icon-safariball'].src = this.getItemIcon('safariball');
+    this.$['item-icon-fastball'].src = this.getItemIcon('fastball');
+    this.$['item-icon-friendball'].src = this.getItemIcon('friendball');
+    this.$['item-icon-heavyball'].src = this.getItemIcon('heavyball');
+    this.$['item-icon-levelball'].src = this.getItemIcon('levelball');
+    this.$['item-icon-loveball'].src = this.getItemIcon('loveball');
+    this.$['item-icon-lureball'].src = this.getItemIcon('lureball');
+    this.$['item-icon-moonball'].src = this.getItemIcon('moonball');
+    this.$['item-icon-competitionball'].src = this.getItemIcon('competitionball');
   }
 
   readyPokeball(element) {
@@ -180,27 +245,8 @@ class PokeEncounters extends PolymerElement {
     };
     this.$['btn-throw'].classList.remove('hidden');
 
-    this.$['btn-throw'].disabled = !(this[`${element.title}s`] &&
-        this[`${element.title}s`] > 0);
-  }
-
-  pokeballToCategory(pokeball) {
-    return {
-        pokeball: 'common',
-        greatball: 'uncommon',
-        ultraball: 'rare',
-        masterball: 'legendary',
-        safariball: 'safari',
-    }[pokeball];
-  }
-
-  upgradePokeball(pokeball) {
-    return {
-      pokeball: 'greatball',
-      greatball: 'ultraball',
-      ultraball: 'masterball',
-      masterball: null,
-    }[pokeball]
+    this.$['btn-throw'].disabled = !(this[element.title] &&
+        this[element.title] > 0);
   }
 
   throwBall(pokeball) {
@@ -208,11 +254,6 @@ class PokeEncounters extends PolymerElement {
 
     this.$['encounter-response'].classList.remove('hidden');
     this.$['encounter-response'].innerHTML = 'Throwing into the grass...';
-
-    const userId = firebase.auth().currentUser.uid;
-    // TODO Make capture, get pokemon, lose ball
-    // Get all pokemon of the given type
-    const group = this.pokeballToCategory(pokeball);
 
     firebase.functions().httpsCallable('throw')({
       pokeball
@@ -224,11 +265,6 @@ class PokeEncounters extends PolymerElement {
       console.error(err)
       this.$['encounter-response'].innerHTML = err.message
     })
-  }
-
-  getPokemonBadge(badgeId) {
-    const pathRef = this.storage.ref(`badges/${badgeId}.png`);
-    return pathRef.getDownloadURL();
   }
 
   getPokemonDetails(badgeId) {
@@ -250,15 +286,14 @@ class PokeEncounters extends PolymerElement {
     this.storage = firebase.storage();
 
     this.loadPokeballIcons();
-    console.log(this.$);
     this.$['items-balls'].querySelectorAll('.item-icon').forEach(element => {
-        element.onclick = () => {
-            this.readyPokeball(element);
-        }
+      element.onclick = () => {
+        this.readyPokeball(element);
+      }
     });
 
     this.$['btn-throw'].onclick = () => {
-        this.throwBall(this.selectedItem.title);
+      this.throwBall(this.selectedItem.title);
     }
   }
 }
