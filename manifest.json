@@ -1,16 +1,11 @@
 {
-  "name": "My App",
-  "short_name": "My App",
-  "description": "My App description",
+  "name": "Pokemon Let's Google",
+  "short_name": "Let's Google",
+  "description": "Collect and discover Pokemon",
   "icons": [
     {
-      "src": "images/manifest/icon-192x192.png",
+      "src": "images/null.png",
       "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "images/manifest/icon-512x512.png",
-      "sizes": "512x512",
       "type": "image/png"
     }
   ],
