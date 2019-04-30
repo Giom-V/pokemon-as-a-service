@@ -393,41 +393,95 @@ const typeMatchup: MatchupChart = {
   }
 }
 
+// Some people have records ~100 wins / 3 weeks
 const BATTLE_BOX_PRIZES = {
-  a: [ // A-Tier < 15 wins
+  TIER_A: 30,
+  a: [
     'pokeball'
   ],
-  b: [ // B-Tier 15 - 30 wins
+  TIER_B: 60,
+  b: [
+    'pokeball',
+    'tinymushroom',
+    'pearl',
+    'stardust',
+  ],
+  TIER_C: 90,
+  c: [
+    'pokeball',
+    'tinymushroom',
+    'pearl',
+    'stardust',
+    'levelball',
+    'friendball',
+  ],
+  TIER_D: 150,
+  d: [
     'pokeball',
     'greatball',
+    'tinymushroom',
+    'pearl',
+    'stardust',
+    'sunstone',
+    'levelball',
+    'friendball',
   ],
-  c: [ // C-Tier 30 - 60 wins
-    'pokeball',
-    'greatball',
-  ],
-  d: [ // D-Tier 60 - 90 wins
-    'pokeball',
-    'greatball',
-  ],
-  e: [ // E-Tier 90 - 120 wins
+  TIER_E: 210,
+  e: [
     'pokeball',
     'greatball',
     'ultraball',
+    'nugget',
+    'bigmushroom',
+    'stardust',
+    'sunstone',
+    'levelball',
+    'friendball',
   ],
-  f: [ // F-Tier 120 - 180 wins
+  TIER_F: 300,
+  f: [
     'pokeball',
     'greatball',
     'ultraball',
+    'nugget',
+    'bigmushroom',
+    'stardust',
+    'sunstone',
+    'levelball',
+    'friendball',
+    'heavyball',
+    'fastball',
   ],
-  g: [ // G-Tier 180 - 240 wins
+  TIER_G: 400,
+  g: [
     'pokeball',
     'greatball',
     'ultraball',
+    'nugget',
+    'bigmushroom',
+    'stardust',
+    'sunstone',
+    'levelball',
+    'friendball',
+    'heavyball',
+    'fastball',
+    'loveball',
   ],
-  h: [ // H-Tier 240+ wins
+  h: [
     'pokeball',
     'greatball',
     'ultraball',
+    'nugget',
+    'bigmushroom',
+    'stardust',
+    'sunstone',
+    'levelball',
+    'friendball',
+    'heavyball',
+    'fastball',
+    'loveball',
+    'lureball',
+    'moonball',
   ]
 }
 
@@ -757,6 +811,21 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
 
   const match = matchup(speciesPkmn, opponentPkmn)
 
+  const userDoc = await db.collection('users').doc(userId).get()
+  let {battleBoxRecord, items} = userDoc.data()
+  if (!battleBoxRecord) {
+    // Need to generate this value first
+    battleBoxRecord = [0, 0, 0, 0]
+    const userBattleBoxRecord = await db.collection('battleBox')
+      .where('userId', '==', userId)
+      .get()
+    for (const battle of userBattleBoxRecord.docs) {
+      const data = battle.data()
+      battleBoxRecord[data.result]++
+    }
+  }
+  battleBoxRecord[match.matchResult]++
+
   // Create a new match DB entry
   await db.collection('battleBox').add({
     userId,
@@ -768,38 +837,33 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
 
   let prize
   if (match.matchResult === RESULT_PLAYER_VICTORY) {
-    // Award a prize to the user
-    // Get user's current matches
-    const userSnapshot = await db.collection('battleBox')
-      .where('userId', '==', userId)
-      .where('result', '==', 1)
-      .get()
-    if (userSnapshot.docs.length < 15) {
+    // Award a prize to the user based on their total win count
+    const userWins = battleBoxRecord[1]
+
+    if (userWins < BATTLE_BOX_PRIZES.TIER_A) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.a)
-    } else if (userSnapshot.docs.length < 30) {
+    } else if (userWins < BATTLE_BOX_PRIZES.TIER_B) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.b)
-    } else if (userSnapshot.docs.length < 60) {
+    } else if (userWins < BATTLE_BOX_PRIZES.TIER_C) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.c)
-    } else if (userSnapshot.docs.length < 90) {
+    } else if (userWins < BATTLE_BOX_PRIZES.TIER_D) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.d)
-    } else if (userSnapshot.docs.length < 120) {
+    } else if (userWins < BATTLE_BOX_PRIZES.TIER_E) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.e)
-    } else if (userSnapshot.docs.length < 180) {
+    } else if (userWins < BATTLE_BOX_PRIZES.TIER_F) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.f)
-    } else if (userSnapshot.docs.length < 240) {
+    } else if (userWins < BATTLE_BOX_PRIZES.TIER_G) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.g)
-    } else if (userSnapshot.docs.length >= 240) {
+    } else if (userWins >= BATTLE_BOX_PRIZES.TIER_G) {
       prize = Utils.randomItem(BATTLE_BOX_PRIZES.h)
     }
-    const userDoc = await db.collection('users').doc(userId).get()
-    const {items} = userDoc.data()
     if (items[prize]) {
       items[prize]++
     } else {
       items[prize] = 1
     }
-    await db.collection('users').doc(userId).update({ items })
   }
+  await db.collection('users').doc(userId).update({ battleBoxRecord, items })
 
   // Present value & log to user
   return {
@@ -812,20 +876,21 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
 
 exports.battle_box_history = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
-  const userSnapshot = await db.collection('battleBox')
+  const userSnapshot = await db.collection('users').doc(userId).get()
+  const {battleBoxRecord} = userSnapshot.data()
+  const boxSnapshot = await db.collection('battleBox')
       .where('userId', '==', userId)
-      .orderBy('timestamp', 'asc')
+      .orderBy('timestamp', 'desc')
+      .limit(data.count || 25) // Limit to 25
       .get()
-  let html = ''
-  let recordCount = [0, 0, 0, 0]
 
-  for (const battle of userSnapshot.docs) {
+  let html = ''
+  for (const battle of boxSnapshot.docs) {
     const data = battle.data()
     const dateString = new Date(data.timestamp._seconds * 1000).toDateString()
     html += `- Your <img src="${Utils.getPokemonBadge(data.species)}"/>` +
       ` versus <img src="${Utils.getPokemonBadge(data.opponent)}"/>` +
       ` on ${dateString}`
-    recordCount[data.result]++
     if (data.result === 1) {
       html += ` (WIN)`
     } else if (data.result === 2) {
@@ -836,7 +901,7 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
     html += '<br>'
   }
 
-  let record = `Your record: ${recordCount[1]}-${recordCount[2]}-${recordCount[3]}<br>`
+  let record = `Your record: ${battleBoxRecord[1]}-${battleBoxRecord[2]}-${battleBoxRecord[3]}<br>`
 
   return {
     html,

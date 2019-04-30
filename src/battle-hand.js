@@ -81,7 +81,7 @@ class BattleBox extends PolymerElement {
         <p>
             When your Pokemon is sent to the box, it will start performing moves as fast as it can to
             deplete the opponent's hit points. The move used will be based on the Pokemon's primary type.
-            Whichever Pokemon doesn't faint is declared the victor! After 50 turns, the match will be
+            Whichever Pokemon doesn't faint is declared the victor! After 20 turns, the match will be
             declared a draw. This can happen.
         </p>
         <p>
@@ -209,7 +209,7 @@ class BattleBox extends PolymerElement {
 
   getRecord() {
     this.$['my-record'].disabled = true
-    firebase.functions().httpsCallable('battle_box_history')()
+    firebase.functions().httpsCallable('battle_box_history')({ count: 25 })
       .then(res => {
         this.$['card-record'].style.display = 'block'
         this.$['card-record-record'].innerHTML = res.data.record
