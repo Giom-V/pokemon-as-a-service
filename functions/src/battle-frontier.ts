@@ -866,11 +866,13 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
   await db.collection('users').doc(userId).update({ battleBoxRecord, items })
 
   // Present value & log to user
+  const record = `Your record: ${battleBoxRecord[1]}-${battleBoxRecord[2]}-${battleBoxRecord[3]}`
   return {
     match,
     species,
     opponent,
-    prize
+    prize,
+    record
   }
 })
 
@@ -901,7 +903,7 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
     html += '<br>'
   }
 
-  let record = `Your record: ${battleBoxRecord[1]}-${battleBoxRecord[2]}-${battleBoxRecord[3]}<br>`
+  const record = `Your record: ${battleBoxRecord[1]}-${battleBoxRecord[2]}-${battleBoxRecord[3]}<br>`
 
   return {
     html,

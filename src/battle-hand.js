@@ -133,6 +133,7 @@ class BattleBox extends PolymerElement {
         <img class="badge" id="match-species" />
         <img class="badge" id="match-opponent" />
         <div id="match-log"></div>
+        Current record: <span id="match-record"></span>
       </div>
 
       <div class="card" style="display: none" id="card-record">
@@ -262,6 +263,7 @@ class BattleBox extends PolymerElement {
       this.$['match-species'].src = this.getPokemonBadge(res.data.species)
       this.$['match-opponent'].src = this.getPokemonBadge(res.data.opponent)
       this.$['match-log'].innerText = res.data.match.matchLog
+      this.$['match-record'].innerText = res.data.record
       console.log(res.data)
     }).catch(err => {
       this.$['start-battle'].innerText = 'Error'
