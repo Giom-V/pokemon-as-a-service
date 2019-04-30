@@ -28,7 +28,7 @@ class MyBag extends PolymerElement {
           padding-right: 8px;
         }
 
-        #items-items .item-icon {
+        #items-items .item-icon, #items-berry .item-icon {
           cursor: pointer;
         }
       </style>
@@ -46,6 +46,11 @@ class MyBag extends PolymerElement {
       <div class="card">
         <h1>Items</h1>
         <div id='items-items'></div>
+      </div>
+
+      <div class="card">
+        <h1>Berries</h1>
+        <div id='items-berry'></div>
       </div>
 
       <!--<div class="card">
@@ -99,6 +104,9 @@ class MyBag extends PolymerElement {
           stardust: 'treasure',
           nugget: 'treasure',
           pearl: 'treasure',
+
+          pomeg: 'berry',
+          kelpsy: 'berry',
         }
       }
     }
@@ -110,6 +118,7 @@ class MyBag extends PolymerElement {
     let htmlOuts = {
       balls: '',
       items: '',
+      berry: '',
       hold: '',
       treasure: '',
     }
@@ -143,6 +152,7 @@ class MyBag extends PolymerElement {
     this.$['items-items'].innerHTML = htmlOuts['items'];
     // this.$['items-hold'].innerHTML = htmlOuts['hold'];
     this.$['items-treasure'].innerHTML = htmlOuts['treasure'];
+    this.$['items-berry'].innerHTML = htmlOuts['berry'];
 
     window.requestAnimationFrame(() => {
       const itemsMap = {
@@ -253,6 +263,33 @@ class MyBag extends PolymerElement {
             ].includes(badge)
           },
         },
+        // Berries that increase happiness
+        pomeg: {
+          usable: (badge) => {
+            return [
+              'potw-042',
+              'potw-113',
+              'potw-133',
+              'potw-172',
+              'potw-173',
+              'potw-174',
+              'potw-175',
+            ].includes(badge)
+          },
+        },
+        kelpsy: {
+          usable: (badge) => {
+            return [
+              'potw-042',
+              'potw-113',
+              'potw-133',
+              'potw-172',
+              'potw-173',
+              'potw-174',
+              'potw-175',
+            ].includes(badge)
+          },
+        },
       }
 
       const buildHtml = (item) => {
@@ -307,7 +344,7 @@ class MyBag extends PolymerElement {
             }
           });
         });
-      }
+      };
 
       // Add item listeners
       [
@@ -329,7 +366,18 @@ class MyBag extends PolymerElement {
             handleDialog(buildHtml(item))
           };
         } catch (e) {}
-      })
+      });
+
+      [
+        'pomeg',
+        'kelpsy',
+      ].forEach(item => {
+        try {
+          this.$['items-berry'].querySelector(`#item-icon-${item}`).onclick = () => {
+            handleDialog(buildHtml(item))
+          };
+        } catch (e) {}
+      });
     });
 
     document.getElementById('use-item-on-button').onclick = () => {
@@ -339,7 +387,8 @@ class MyBag extends PolymerElement {
       document.getElementById('use-item-on-msg').innerText = 'Using...'
       firebase.functions().httpsCallable('use_item')({
         item: this.useItem,
-        target: this.useItemOn
+        target: this.useItemOn,
+        hours: new Date().getHours(),
       })
       .then(res => {
         document.getElementById('use-item-on-list').style.display = 'none'
@@ -355,8 +404,8 @@ class MyBag extends PolymerElement {
   }
 
   getItemIcon(key) {
-    const pathRef = this.storage.ref(`badges/potw-item-${key}.png`);
-    return pathRef.getDownloadURL();
+    return Promise.resolve(`https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
+      `potw-item-${key}.png?alt=media`)
   }
 
   getPokemonIcon(key) {

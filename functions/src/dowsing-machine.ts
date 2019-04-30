@@ -136,7 +136,7 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
     if (items[magnetTrainMap[hiddenItem]]) {
       items[itemGift]++
     } else {
-      items[itemGift] = 0
+      items[itemGift] = 1
     }
   } else if (sudowoodoArray.includes(hiddenItem)) {
     // Sudowoodo & squirt bottle
@@ -202,10 +202,15 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
 /*
  * Mew: [mKB5KRO0zXgdYRX5IT9u], hDcDXWmJgszg2w01NsYT, geEzpCyuSiPxeaVUuCen, Xv6mAuwg9cnNykghYYEl
  */
+
+const haircutBrosArray = [
+
+];
+
 const foundHiddenItem = async (userId, hiddenItem) => {
   // Check if the user has already gotten this Pokemon
   const doc = await db.collection('users').doc(userId).get()
-  const {hiddenItemsFound} = doc.data();
+  const {hiddenItemsFound, items} = doc.data();
 
   if (hiddenItemsFound.includes(hiddenItem)) {
     throw new functions.https.HttpsError('already-exists', 
@@ -216,6 +221,43 @@ const foundHiddenItem = async (userId, hiddenItem) => {
     if (hiddenItem === '36NAlRfdNYXVi0Nh2Xvz') {
       // Also add magnet train pass
       hiddenItemsFound.push('C4Nkyuy7Dsdpoutsv3K9')
+    } else if (haircutBrosArray.includes(hiddenItem)) {
+      const dayOfWeek = new Date().getDay()
+      if (dayOfWeek === 0 || dayOfWeek === 3 || dayOfWeek === 5) {
+        // Younger brother
+        if (items['pomeg']) {
+          items['pomeg']++
+        } else {
+          items['pomeg'] = 1
+        }
+        await db.collection('users').doc(userId).update({
+          hiddenItemsFound,
+          items
+        })
+        return {
+          html: `Take this <strong>Pomeg Berry</strong>. Your Pokemon will enjoy eating it, and` +
+            ` it will increase your friendship.`
+        }
+      } else if (dayOfWeek === 2 || dayOfWeek === 4 || dayOfWeek === 6) {
+        // Younger brother
+        if (items['kelpsy']) {
+          items['kelpsy']++
+        } else {
+          items['kelpsy'] = 1
+        }
+        await db.collection('users').doc(userId).update({
+          hiddenItemsFound,
+          items
+        })
+        return {
+          html: `Take this <strong>Kelpsy Berry</strong>. Your Pokemon will be delighted to eat it, and` +
+            ` it will strengthen your bond together.`
+        }
+      } else {
+        return {
+          html: 'The haircut shop is closed for the day.'
+        }
+      }
     }
     await db.collection('users').doc(userId).update({
       hiddenItemsFound

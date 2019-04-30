@@ -257,19 +257,145 @@ const itemTransformationMap = {
       name2: 'Hitmontop',
     }
   },
+  pomeg: {
+    usable: (badge, currentBadges) => {
+      // Check that this is not a recent Pokemon
+      if (currentBadges.indexOf(badge) > currentBadges.length - 10) {
+        return false
+      }
+      return [
+        'potw-042',
+        'potw-113',
+        'potw-133',
+        'potw-172',
+        'potw-173',
+        'potw-174',
+        'potw-175',
+      ].includes(badge)
+    },
+    'potw-042': {
+      badge: 'potw-169',
+      name1: 'Golbat',
+      name2: 'Crobat',
+    },
+    'potw-113': {
+      badge: 'potw-242',
+      name1: 'Chansey',
+      name2: 'Blissey',
+    },
+    'potw-133': (hours) => {
+      if (hours > 6 && hours < 18) {
+        return {
+          badge: 'potw-196',
+          name1: 'Eevee',
+          name2: 'Espeon'
+        }
+      } else {
+        return {
+          badge: 'potw-197',
+          name1: 'Eevee',
+          name2: 'Umbreon'
+        }
+      }
+    },
+    'potw-172': {
+      badge: 'potw-025',
+      name1: 'Pichu',
+      name2: 'Pikachu',
+    },
+    'potw-173': {
+      badge: 'potw-035',
+      name1: 'Cleffa',
+      name2: 'Clefairy',
+    },
+    'potw-174': {
+      badge: 'potw-039',
+      name1: 'Igglybuff',
+      name2: 'Jigglypuff',
+    },
+    'potw-175': {
+      badge: 'potw-176',
+      name1: 'Togepi',
+      name2: 'Togetic',
+    }
+  },
+  kelpsy: {
+    usable: (badge, currentBadges) => {
+      // Check that this is not a recent Pokemon, but more recent
+      if (currentBadges.indexOf(badge) > currentBadges.length - 5) {
+        return false
+      }
+      return [
+        'potw-042',
+        'potw-113',
+        'potw-133',
+        'potw-172',
+        'potw-173',
+        'potw-174',
+        'potw-175',
+      ].includes(badge)
+    },
+    'potw-042': {
+      badge: 'potw-169',
+      name1: 'Golbat',
+      name2: 'Crobat',
+    },
+    'potw-113': {
+      badge: 'potw-242',
+      name1: 'Chansey',
+      name2: 'Blissey',
+    },
+    'potw-133': (hours) => {
+      if (hours > 6 && hours < 18) {
+        return {
+          badge: 'potw-196',
+          name1: 'Eevee',
+          name2: 'Espeon'
+        }
+      } else {
+        return {
+          badge: 'potw-197',
+          name1: 'Eevee',
+          name2: 'Umbreon'
+        }
+      }
+    },
+    'potw-172': {
+      badge: 'potw-025',
+      name1: 'Pichu',
+      name2: 'Pikachu',
+    },
+    'potw-173': {
+      badge: 'potw-035',
+      name1: 'Cleffa',
+      name2: 'Clefairy',
+    },
+    'potw-174': {
+      badge: 'potw-039',
+      name1: 'Igglybuff',
+      name2: 'Jigglypuff',
+    },
+    'potw-175': {
+      badge: 'potw-176',
+      name1: 'Togepi',
+      name2: 'Togetic',
+    }
+  },
 }
 
 exports.use_item = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {item, target} = data
+  const {item, target, hours} = data
+  console.log(`Use ${item} on ${target} at ${hours} hours`)
 
-  if (itemTransformationMap[item] && itemTransformationMap[item].usable(target)) {
-    const doc = await db.collection('users').doc(userId).get()
-    if (!doc.exists) {
-      throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
-    }
+  const doc = await db.collection('users').doc(userId).get()
+  if (!doc.exists) {
+    throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
+  }
 
-    const {items, currentBadges} = doc.data()
+  const {items, currentBadges} = doc.data()
+
+  if (itemTransformationMap[item] && itemTransformationMap[item].usable(target, currentBadges)) {
     if (!items[item] || items[item] <= 0) {
       console.error(item, 'is not available for this user')
       throw new functions.https.HttpsError('invalid-argument', 
@@ -284,7 +410,13 @@ exports.use_item = functions.https.onCall(async (data, context) => {
     }
 
     const index = currentBadges.indexOf(target)
-    const transform = itemTransformationMap[item][target]
+    let transform;
+    if (typeof itemTransformationMap[item][target] === 'object') {
+      transform = itemTransformationMap[item][target]
+    } else {
+      // Evaluate based on the time.
+      transform = itemTransformationMap[item][target](hours)
+    }
     currentBadges[index] = transform.badge
 
     await db.collection('users').doc(userId).update({
