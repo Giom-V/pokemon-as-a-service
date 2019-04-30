@@ -31,7 +31,7 @@ const lotteryPrizesMap = {
 }
 
 const LOTTO_SIZE = 5 // Draw LOTTO_SIZE numbers
-const LOTTO_MAX = 10 // Numbers 0 - LOTTO_MAX
+const LOTTO_MAX = 9 // Numbers 1 - LOTTO_MAX
 
 function match(input, lotto) {
   // Match right-to-left
