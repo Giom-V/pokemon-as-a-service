@@ -10,25 +10,25 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  'wldZ4WgLr4vRdV81EuUy',
-  'JuTcPGHyTNV8m1USzLW2',
-  'wbgCA96EKjY1a9hwZRDn',
-  '87DSMUaK2Y7BbB4SAKPK',
-  'Nfk3CBfS6BQFxGKWMmFb',
-  'LqU51QdJqXWgd2atRQa0',
-  'diXv830TosgBZaNTooer',
-  'IzkxqBZzozNDXdLHkCwi',
-  'iKJ4ixuubyJbHcXyO0fg',
-  'xl6TIiGRfC8NtAxul35M',
-  'HE23JAorIn8sofX1fJNU',
-  'SgXryWWFePeDvUOtxbbW',
-  'xS0gmxyvWH0xmdaxAQG5',
-  'BwIi0nilgzBsq20qWMkG',
-  'cTponHi9jlfCsF9xN6es',
-  'oaQ6HSNF25l5PEYEjRa4',
-  'YULJ8SYr8RyrNDN83HOt',
+  'a8rORDGkREobQq5zwRTe',
+  'setKnVJ4otyEVS8omNax',
+  'tfMfkTOqVC0w9GxjXcfW',
+  'LdBotWcUXbonatNzCuBc',
+  'rnCk2JVNHH240Bfg3O5U',
+  'OcKR0KAK6JCyMbnoPerm',
+  'dSbSOahF2vjgwNd3TyM8',
+  'tjJfvqTzpXtyUD4JwGad',
+  'ey59uTQTZ1OFMIkXr8Hm',
+  'DYHbgnJVQPZUXTikjGiy',
+  'qoEJJSHI0eCcGfLQL4rE',
+  'XiFaT6fgLTUW3hYCxJgO',
+  '0UOFHjJia5E7TPyaaR0M',
+  'Uf60YWSCLQrvmXiIvmfX',
+  'vSeDW1bZsxiUL6aqUyWk',
+  'Q1LAEmlsbQM3UFsYiPfQ',
 ];
 
+// Cycle apricorn items weekly
 const active = [
   /*{
   badge: 'potw-encounter-meteorite',
@@ -36,19 +36,19 @@ const active = [
 },*/ 
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-108',
+  encounter: 'potw-122',
 }, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-118',
+  encounter: 'potw-120',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-074'
+  encounter: 'potw-098'
 }, {
   badge: 'potw-encounter-surfing',
-  encounter: 'potw-073',
+  encounter: 'potw-131',
 }, {
   badge: 'potw-location-cave',
-  encounter: 'potw-042',
+  encounter: 'potw-050',
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
@@ -124,7 +124,6 @@ const shuffle = [
     }
     item.active = true
     item.ldaps = playerItemSet
-    console.log(item)
     const response = await db.collection('hiddenItems').add(item)
     console.log(`  ${item.badge}  https://pokemon-of-the-week.firebaseapp.com/dowsing?${response.id}`)
   }

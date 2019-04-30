@@ -110,9 +110,9 @@ class BattleBox extends PolymerElement {
           <ul>
             <li>Golem</li>
             <li>Dragonite</li>
-            <li>Aerodactyl</li>
             <li>Kabutops</li>
-            <li>Lapras</li>
+            <li>Exeggcutor</li>
+            <li>Aerodactyl</li>
           </ul>
         </p>
 
