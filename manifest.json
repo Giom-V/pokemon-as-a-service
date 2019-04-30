@@ -4,8 +4,8 @@
   "description": "Collect and discover Pokemon",
   "icons": [
     {
-      "src": "images/null.png",
-      "sizes": "192x192",
+      "src": "images/null144.png",
+      "sizes": "144x144",
       "type": "image/png"
     }
   ],
