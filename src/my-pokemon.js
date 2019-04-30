@@ -75,29 +75,27 @@ class MyPokemon extends PolymerElement {
       if (this.pokemon[badge]) {
         window.requestAnimationFrame(() => {
           const p = this.pokemon[badge]
-          const badgeHtml = `<img src="${p.url}" alt="${p.species}" title="${p.species}" />`;
+          const badgeHtml = `<img src="${this.getPokemonBadge(badge)}" alt="${p.species}" title="${p.species}" />`;
           this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
             element.innerHTML = badgeHtml;
           });
         })
       } else {
-        this.getPokemonBadge(badge).then(url => {
-          this.db.collection('badges').doc(badge).get().then(doc => {
-            const {pokedex, species, type1, type2} = doc.data();
-            this.pokemon[badge] = {
-              pokedex,
-              species,
-              type1,
-              type2,
-              url
-            }
-            const badgeHtml = `<img src="${url}" alt="${species}" title="${species}" />`;
-            this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
-              element.innerHTML = badgeHtml;
-            });
-          }).catch(err => {
-            console.error(err);
+        this.db.collection('badges').doc(badge).get().then(doc => {
+          const {pokedex, species, type1, type2} = doc.data();
+          this.pokemon[badge] = {
+            pokedex,
+            species,
+            type1,
+            type2
+          }
+          localStorage.pokemon = JSON.stringify(this.pokemon)
+          const badgeHtml = `<img src="${this.getPokemonBadge(badge)}" alt="${species}" title="${species}" />`;
+          this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
+            element.innerHTML = badgeHtml;
           });
+        }).catch(err => {
+          console.error(err);
         });
       }
     }
@@ -170,8 +168,7 @@ class MyPokemon extends PolymerElement {
   }
 
   getPokemonBadge(badgeId) {
-    const pathRef = this.storage.ref(`badges/${badgeId}.png`);
-    return pathRef.getDownloadURL();
+    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`;
   }
 
   pokedexInfo(badgeId) {
@@ -192,7 +189,12 @@ class MyPokemon extends PolymerElement {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
-    this.pokemon = {}
+    const dbCache = new Date().getTime() - 1000 * 60 * 60 * 24 * 7 // 1 week
+    if (!localStorage.pokemon || new Date(localStorage.dbCache) < dbCache) {
+      localStorage.pokemon = '{}'
+      localStorage.dbCache = new Date().getTime()
+    }
+    this.pokemon = JSON.parse(localStorage.pokemon)
   }
 }
 

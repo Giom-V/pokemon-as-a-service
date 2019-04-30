@@ -83,6 +83,7 @@ class MyPokedex extends PolymerElement {
               type2,
               species
             }
+            localStorage.pokemon = JSON.stringify(this.pokemon)
           }).catch(err => {
             console.error(err);
           });
@@ -111,6 +112,7 @@ class MyPokedex extends PolymerElement {
             type1,
             type2
           }
+          localStorage.pokemon = JSON.stringify(this.pokemon)
         }).catch(err => {
           console.error(err);
         });
@@ -147,6 +149,7 @@ class MyPokedex extends PolymerElement {
             type2,
             species,
           }
+          localStorage.pokemon = JSON.stringify(this.pokemon)
         }).catch(err => {
           console.error(err);
         });
@@ -172,6 +175,7 @@ class MyPokedex extends PolymerElement {
             type1,
             type2,
           }
+          localStorage.pokemon = JSON.stringify(this.pokemon)
         }).catch(err => {
           console.error(err);
         });
@@ -180,14 +184,12 @@ class MyPokedex extends PolymerElement {
   }
 
   getPokemonBadge(badgeId) {
-    return Promise.resolve(`https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`)
+    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`;
   }
 
   pokedexInfo(badgeId) {
     document.getElementById('dex-dialog').open();
-    document.getElementById('dex-img').src = `https://firebasestorage.googleapis.com/v0/b/` +
-      `pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png` +
-      `?alt=media`;
+    document.getElementById('dex-img').src = getPokemonBadge(badgeId);
     if (badgeId) {
       document.getElementById('dex-title').innerText = this.pokemon[badgeId].species;
       document.getElementById('dex-subtitle').innerHTML = `${this.pokemon[badgeId].type2 ?
@@ -205,19 +207,28 @@ class MyPokedex extends PolymerElement {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
-    this.pokemon = {}
+    const dbCache = new Date().getTime() - 1000 * 60 * 60 * 24 * 7 // 1 week
+    if (!localStorage.pokemon || new Date(localStorage.dbCache) < dbCache) {
+      localStorage.pokemon = '{}'
+      localStorage.dbCache = new Date().getTime()
+    }
+    this.pokemon = JSON.parse(localStorage.pokemon)
 
     let kantoBadgeHtml = '';
     for (let i = 1; i <= 151; i++) {
       const id = i.toString().padStart(3, '0')
-      kantoBadgeHtml += `<div class="badge-${id} badge uncaught" id="badge-potw-${id}"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-${id}.png?alt=media'/></div>`
+      kantoBadgeHtml += `<div class="badge-${id} badge uncaught" id="badge-potw-${id}">` +
+        `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-${id}.png?alt=media'/>` +
+        `</div>`
     }
     this.$['kanto-pokemon'].innerHTML = kantoBadgeHtml;
 
     let johtoBadgeHtml = '';
     for (let i = 152; i <= 251; i++) {
       const id = i.toString().padStart(3, '0')
-      johtoBadgeHtml += `<div class="badge-${id} badge uncaught" id="badge-potw-${id}"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-${id}.png?alt=media'/></div>`
+      johtoBadgeHtml += `<div class="badge-${id} badge uncaught" id="badge-potw-${id}">` +
+        `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-${id}.png?alt=media'/>` +
+        `</div>`
     }
     this.$['johto-pokemon'].innerHTML = johtoBadgeHtml;
 

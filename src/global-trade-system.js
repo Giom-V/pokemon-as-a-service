@@ -138,12 +138,9 @@ class GlobalTradeSystem extends PolymerElement {
 
             this.getPokemonId(data.species)
               .then(badgeId => {
-                return this.getPokemonBadge(badgeId);
-              })
-              .then(downloadUrl => {
                 const image = this.$['my-listing'].querySelector(`#img-u-${data.id}`);
                 if (image) {
-                  image.src = downloadUrl
+                  image.src = this.getPokemonBadge(badgeId);
                 }
               })
 
@@ -176,10 +173,7 @@ class GlobalTradeSystem extends PolymerElement {
                 // Highlight this trade
                 this.$.listings.querySelector(`#btn-${data.id}`).classList.add('newPkmn')
               }
-              return this.getPokemonBadge(badgeId);
-            })
-            .then(downloadUrl => {
-              this.$.listings.querySelector(`#img-${data.id}`).src = downloadUrl;
+              this.$.listings.querySelector(`#img-${data.id}`).src = this.getPokemonBadge(badgeId);
             })
             this.getPokemonId(data.lookingFor)
               .then(badgeId => {
@@ -262,7 +256,7 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   getPokemonBadge(badgeId) {
-    return Promise.resolve(`https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`)
+    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`;
   }
 
   updatePokemon(data) {
@@ -285,25 +279,23 @@ class GlobalTradeSystem extends PolymerElement {
         `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/>` +
         `</div>`
 
-      this.getPokemonBadge(badge).then(url => {
-        this.db.collection('badges').doc(badge).get().then(doc => {
-          const {species} = doc.data();
-          const badgeHtml = `<img class="img-badge-${badge}" src="${url}" alt="${species}" title="${species}" data-id="${badge}" />`;
-          this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
-            element.innerHTML = badgeHtml;
-          });
-
-          window.requestAnimationFrame(() => {
-            const me = this;
-            this.$.pokemon.querySelectorAll(`.img-badge-${badge}`).forEach(element => {
-              element.onclick = () => {
-                me.handleClick(element);
-              }
-            });
-          });
-        }).catch(err => {
-          console.error(err);
+      this.db.collection('badges').doc(badge).get().then(doc => {
+        const {species} = doc.data();
+        const badgeHtml = `<img class="img-badge-${badge}" src="${this.getPokemonBadge(badge)}" alt="${species}" title="${species}" data-id="${badge}" />`;
+        this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
+          element.innerHTML = badgeHtml;
         });
+
+        window.requestAnimationFrame(() => {
+          const me = this;
+          this.$.pokemon.querySelectorAll(`.img-badge-${badge}`).forEach(element => {
+            element.onclick = () => {
+              me.handleClick(element);
+            }
+          });
+        });
+      }).catch(err => {
+        console.error(err);
       });
     }
 
