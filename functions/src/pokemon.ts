@@ -235,6 +235,7 @@ const ENCOUNTERS_BLACK_APRICORN: readonly string[] = [
   'potw-143', // Snorlax
   'potw-130', // Gyarados
   'potw-095', // Onix
+  'potw-075', // Graveler
   'potw-149', // Dragonite
   // 'potw-217', // Ursaring
   // 'potw-226', // Mantine
@@ -335,6 +336,7 @@ const HOLD_ITEMS = {
   'potw-088': 'nugget',
   'potw-089': 'nugget',
   'potw-090': 'pearl',
+  'potw-095': 'nugget',
   'potw-106': 'protein',
   'potw-107': 'iron',
   'potw-125': 'thunderstone',
@@ -417,7 +419,20 @@ exports.throw = functions.https.onCall(async (data, context) => {
   }
 
   /* HERE IS WHERE WE CAN INSERT SCENARIO-SPECIFIC POKEMON */
-  if (pokeball === 'ultraball') {
+  const now = new Date()
+  let guaranteedItem = ''
+  if (pokeball === 'pokeball') {
+    if (now.getDay() === 1 && now.getHours() > 20) {
+      // Clefairy are available with a pokeball & moonstone on Monday nights 20:00 - 23:59
+      group.push('potw-035')
+      guaranteedItem = 'moonstone'
+    }
+  } else if (pokeball === 'greatball') {
+    if (now.getDay() === 5) { 
+      // Lapras are available with a greatball or ultraball on Fridays
+      group.push('potw-131')
+    }
+  } else if (pokeball === 'ultraball') {
     // If the player has won at least once in the Battle Box,
     // Hitmonlee and Hitmonchan are available w/ ultraball.
     const battleBox = await db.collection('battleBox')
@@ -428,6 +443,10 @@ exports.throw = functions.https.onCall(async (data, context) => {
     if (battleBox.docs.length > 0) {
       group.push('potw-106')
       group.push('potw-107')
+    }
+    if (now.getDay() === 5) { 
+      // Lapras are available with a greatball or ultraball on Fridays
+      group.push('potw-131')
     }
   }
   
@@ -454,7 +473,7 @@ exports.throw = functions.https.onCall(async (data, context) => {
   items[pokeball]--;
 
   // Check for random hidden items
-  let holdItem = ''
+  let holdItem = guaranteedItem // Preload with guaranteed item if available from conditional logic
   // 0.5% chance to get a Pokeball
   if (Math.random() < 0.005) {
     // Find a Pokeball
