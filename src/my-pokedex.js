@@ -91,11 +91,19 @@ class MyPokedex extends PolymerElement {
       }
 
       this.$['count-kanto'].innerText = kantoSet.size
+      if (kantoBadges.size === 151) {
+        this.$['count-kanto'].innerText += ' 🎉'
+      }
 
       const johtoBadges = this.currentBadges.sort().filter(badgeId => {
         return parseInt(badgeId.substring(5)) > 151 && parseInt(badgeId.substring(5)) <= 251
       })
+
       this.$['count-johto'].innerText = johtoBadges.length
+      if (johtoBadges.length === 151) {
+        this.$['johto-kanto'].innerText += ' 🎉'
+      }
+
       for (const badgeId of johtoBadges) {
         // potw-201-a
         // ^^^^^^^^
@@ -135,6 +143,9 @@ class MyPokedex extends PolymerElement {
   populatePokedex() {
     const kantoBadges = this.pokedexBadges.kanto.sort()
     this.$['count-kanto'].innerText = kantoBadges.length
+    if (kantoBadges.length === 151) {
+      this.$['count-kanto'].innerText += ' 🎉'
+    }
     for (const badge of kantoBadges) {
       this.$['kanto-pokemon'].querySelector(`#badge-${badge}`).classList.remove('uncaught')
       this.$['kanto-pokemon'].querySelector(`#badge-${badge}`).onclick = () => {
@@ -158,6 +169,9 @@ class MyPokedex extends PolymerElement {
 
     const johtoBadges = this.pokedexBadges.johto.sort()
     this.$['count-johto'].innerText = johtoBadges.length
+    if (johtoBadges.length === 151) {
+      this.$['johto-kanto'].innerText += ' 🎉'
+    }
     for (const badgeId of johtoBadges) {
       // potw-201-a
       // ^^^^^^^^
