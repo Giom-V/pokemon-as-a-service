@@ -172,7 +172,7 @@ class PokeMart extends PolymerElement {
           Exchange 1 Pearl for 2 Pokeballs</paper-button>
           <br><br>
 
-        <paper-button raised id="mart-stardust" disabled style="display:none">
+        <paper-button raised id="mart-stardust" disabled>
           Exchange 1 bag of stardust for 2 Pokeballs</paper-button>
           <br><br>
       </div>
@@ -300,6 +300,7 @@ class PokeMart extends PolymerElement {
     this.$['mart-bigmushroom'].disabled = (this.bigmushroom < 1);
     this.$['mart-nugget'].disabled = (this.nugget < 1);
     this.$['mart-pearl'].disabled = (this.pearl < 1);
+    this.$['mart-stardust'].disabled = (this.stardust < 1);
   }
 
   getItemIcon(key) {
@@ -418,6 +419,9 @@ class PokeMart extends PolymerElement {
     }
     this.$['mart-pearl'].onclick = () => {
       this.exchangeInverse('pearl');
+    }
+    this.$['mart-stardust'].onclick = () => {
+      this.exchangeInverse('stardust');
     }
   }
 }
