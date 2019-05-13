@@ -91,7 +91,7 @@ class MyPokedex extends PolymerElement {
       }
 
       this.$['count-kanto'].innerText = kantoSet.size
-      if (kantoBadges.size === 151) {
+      if (kantoSet.size === 151) {
         this.$['count-kanto'].innerText += ' 🎉'
       }
 
@@ -203,7 +203,7 @@ class MyPokedex extends PolymerElement {
 
   pokedexInfo(badgeId) {
     document.getElementById('dex-dialog').open();
-    document.getElementById('dex-img').src = getPokemonBadge(badgeId);
+    document.getElementById('dex-img').src = this.getPokemonBadge(badgeId);
     if (badgeId) {
       document.getElementById('dex-title').innerText = this.pokemon[badgeId].species;
       document.getElementById('dex-subtitle').innerHTML = `${this.pokemon[badgeId].type2 ?
