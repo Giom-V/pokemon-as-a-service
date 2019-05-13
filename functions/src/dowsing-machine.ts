@@ -95,6 +95,9 @@ const dittoMap = {
   'jPtqR5h7bhZCQCWS0qdk': 'Squirtle',
   'ZgfdGOEsnr5Xa7DIjFBB': 'Caterpie',
   'i6JxFNB0vflDn6EVCzCK': 'Weedle',
+  '9pMpzklpko0uWo9LxXG6': 'Chikorita',
+  'tv035IHt8ZXhiHbrcL9p': 'Cyndaquil',
+  'E37CUdJXNmD0EjHmv5BS': 'Totodile',
 }
 
 // [key]: item (pokemon inferred from DB entry)
