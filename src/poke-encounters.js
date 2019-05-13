@@ -82,7 +82,7 @@ class PokeEncounters extends PolymerElement {
             <img id="item-icon-ultraball" class="item-icon" title="ultraball" />
                 x<span id="item-count-ultraball">[[ultraball]]</span>
           </div>
-          <div class="pokeball id="group-masterball">
+          <div class="pokeball" id="group-masterball">
             <img id="item-icon-masterball" class="item-icon" title="masterball" />
                 x<span id="item-count-masterball">[[masterball]]</span>
           </div>
