@@ -10,25 +10,25 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  'a8rORDGkREobQq5zwRTe',
-  'setKnVJ4otyEVS8omNax',
-  'tfMfkTOqVC0w9GxjXcfW',
-  'LdBotWcUXbonatNzCuBc',
-  'rnCk2JVNHH240Bfg3O5U',
-  'OcKR0KAK6JCyMbnoPerm',
-  'dSbSOahF2vjgwNd3TyM8',
-  'tjJfvqTzpXtyUD4JwGad',
-  'ey59uTQTZ1OFMIkXr8Hm',
-  'DYHbgnJVQPZUXTikjGiy',
-  'qoEJJSHI0eCcGfLQL4rE',
-  'XiFaT6fgLTUW3hYCxJgO',
-  '0UOFHjJia5E7TPyaaR0M',
-  'Uf60YWSCLQrvmXiIvmfX',
-  'vSeDW1bZsxiUL6aqUyWk',
-  'Q1LAEmlsbQM3UFsYiPfQ',
+  'doOdoqasW7fI2a5T38sX',
+  'dLb88KDvL5ncJNqJrYUu',
+  'QnVAFLz7cfmAupz11CBW',
+  'QnVAFLz7cfmAupz11CBW',
+  'uJOdLq0HUVdOUs9yBo9q',
+  'bmEBWlQLOJevETAqoRLy',
+  'HewI9UR3kAt6lcyc1a6l',
+  'NZ62wqovlOGhuOLJBClg',
+  'cAJcgQyGYJKvlvNLDUze',
+  'I9kn3fwGHGgLjwhKj6c1',
+  'QaJ8zsgni0g0FtV5lh5t',
+  'w46eb1GVfg6IbWSM6UK0',
+  'VZJbRjy9tJbGt7EQVtfV',
+  'Zw4XJ9T7ZA8jEp8V3ptw',
 ];
 
 // Cycle apricorn items weekly
+// Cycle eggs weekly
+// Start cycling Johto mons
 const active = [
   /*{
   badge: 'potw-encounter-meteorite',
@@ -39,16 +39,16 @@ const active = [
   encounter: 'potw-122',
 }, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-120',
+  encounter: 'potw-116',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-098'
+  encounter: 'potw-074'
 }, {
   badge: 'potw-encounter-surfing',
-  encounter: 'potw-131',
+  encounter: 'potw-072',
 }, {
   badge: 'potw-location-cave',
-  encounter: 'potw-050',
+  encounter: 'potw-075',
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
@@ -73,19 +73,23 @@ const active = [
 }, {
   badge: 'potw-item-waterstone',
   item: 'waterstone',
-}, {
+},
+/* {
   badge: 'potw-fossil-dome',
   encounter: 'potw-141',
-}, {
+},*/
+/* {
   badge: 'potw-fossil-helix',
   encounter: 'potw-139',
-}, {
+},*/
+ {
   badge: 'potw-item-leftovers',
   encounter: 'potw-143',
 }];
 
 const shuffle = [
-  'RDYwoV8ZGOpBSdrp7vUc', 
+  // Mew truck
+  'RDYwoV8ZGOpBSdrp7vUc',
   'Xv6mAuwg9cnNykghYYEl',
   'ZgfdGOEsnr5Xa7DIjFBB',
   'eumLWmbJz5bTJtP3g9d1',
@@ -95,6 +99,10 @@ const shuffle = [
   'i6JxFNB0vflDn6EVCzCK',
   'jPtqR5h7bhZCQCWS0qdk',
   'mKB5KRO0zXgdYRX5IT9u',
+  // Ditto
+  '9pMpzklpko0uWo9LxXG6',
+  'tv035IHt8ZXhiHbrcL9p',
+  'E37CUdJXNmD0EjHmv5BS',
 ];
 
 (async function() {
