@@ -421,11 +421,11 @@ exports.throw = functions.https.onCall(async (data, context) => {
   /* HERE IS WHERE WE CAN INSERT SCENARIO-SPECIFIC POKEMON */
   const now = new Date()
   let guaranteedItem = ''
+  const moonStoneEvent = now.getDay() === 1 && now.getHours() > 20
   if (pokeball === 'pokeball') {
-    if (now.getDay() === 1 && now.getHours() > 20) {
+    if (moonStoneEvent) {
       // Clefairy are available with a pokeball & moonstone on Monday nights 20:00 - 23:59
       group.push('potw-035')
-      guaranteedItem = 'moonstone'
     }
   } else if (pokeball === 'greatball') {
     if (now.getDay() === 5) { 
@@ -464,6 +464,12 @@ exports.throw = functions.https.onCall(async (data, context) => {
   if (!selectedPokemon) { 
     throw new functions.https.HttpsError('internal', 'Selected Pokemon does not exist'); 
   }
+
+  // Items tied to specific encountered Pokemon
+  if (selectedPokemon === 'potw-035' && moonStoneEvent) {
+    guaranteedItem = 'moonstone'
+  }
+  
   // Add to database
   console.log(`Adding ${selectedPokemon}`);
   currentBadges.push(selectedPokemon)
@@ -483,6 +489,10 @@ exports.throw = functions.https.onCall(async (data, context) => {
   // 5% chance to get a hold item
   if (HOLD_ITEMS[selectedPokemon] && Math.random() < 0.05) {
     holdItem = HOLD_ITEMS[selectedPokemon]
+  }
+
+  if (holdItem) {
+    // Hold item!
     if (items[holdItem]) {
       items[holdItem]++
     } else {
@@ -591,8 +601,6 @@ exports.release = functions.https.onCall(async (data, context) => {
     'potw-026',
     'potw-030',
     'potw-033',
-    'potw-035',
-    'potw-036',
     'potw-037',
     'potw-044',
     'potw-045',
