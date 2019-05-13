@@ -796,6 +796,12 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
     }
   }
 
+  const userDoc = await db.collection('users').doc(userId).get()
+  let {battleBoxRecord, items, currentBadges} = userDoc.data()
+  if (!currentBadges.includes(species)) {
+    throw new functions.https.HttpsError('not-found', 'You do not have that Pokemon.')
+  }
+
   // Grab the last player's Pokemon to use as your opponent
   const querySnapshot = await db.collection('battleBox')
     .orderBy('timestamp', 'desc')
@@ -811,8 +817,6 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
 
   const match = matchup(speciesPkmn, opponentPkmn)
 
-  const userDoc = await db.collection('users').doc(userId).get()
-  let {battleBoxRecord, items} = userDoc.data()
   if (!battleBoxRecord) {
     // Need to generate this value first
     battleBoxRecord = [0, 0, 0, 0]
@@ -865,6 +869,11 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
   }
   await db.collection('users').doc(userId).update({ battleBoxRecord, items })
 
+  // As a temporary measure, invalidate the adventureLog
+  await db.collection('users').doc(userId).collection('adventureLog').doc('battleBox').update({
+    upToDate: false
+  })
+
   // Present value & log to user
   const record = `Your record: ${battleBoxRecord[1]}-${battleBoxRecord[2]}-${battleBoxRecord[3]}`
   return {
@@ -880,14 +889,30 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
   const userSnapshot = await db.collection('users').doc(userId).get()
   const {battleBoxRecord} = userSnapshot.data()
-  const boxSnapshot = await db.collection('battleBox')
+
+  const userCollectionBattles = await db.collection('users')
+    .doc(userId)
+    .collection('adventureLog')
+    .doc('battleBox')
+    .get()
+
+  let boxSnapshotDocs
+  if (userCollectionBattles.exists && userCollectionBattles.data().upToDate) {
+    boxSnapshotDocs = userCollectionBattles.data().docs
+  } else {
+    const boxSnapshot = await db.collection('battleBox')
       .where('userId', '==', userId)
       .orderBy('timestamp', 'desc')
-      .limit(data.count || 25) // Limit to 25
       .get()
+    boxSnapshotDocs = boxSnapshot.docs
+    await db.collection('users').doc(userId).collection('adventureLog').doc('battleBox').set({
+      docs: boxSnapshot.docs.map(doc => doc.data()),
+      upToDate: true
+    })
+  }
 
   let html = ''
-  for (const battle of boxSnapshot.docs) {
+  for (const battle of boxSnapshotDocs) {
     const data = battle.data()
     const dateString = new Date(data.timestamp._seconds * 1000).toDateString()
     html += `- Your <img src="${Utils.getPokemonBadge(data.species)}"/>` +

@@ -83,6 +83,19 @@ exports.gts_history = functions.https.onCall(async (_, context) => {
   const entriesCreated = []
   const entriesCompleted = []
 
+  const userCollectionTrades = await db.collection('users')
+    .doc(userId)
+    .collection('adventureLog')
+    .doc('gts')
+    .get()
+
+  if (userCollectionTrades.exists && userCollectionTrades.data().upToDate) {
+    return {
+      entriesCreated: userCollectionTrades.data().entriesCreated,
+      entriesCompleted: userCollectionTrades.data().entriesCompleted,
+    }
+  }
+
   const userCreated = await db.collection('gts')
     .where('user', '==', userId)
     .where('completed', '==', true)
@@ -133,6 +146,12 @@ exports.gts_history = functions.https.onCall(async (_, context) => {
     })
   })
 
+  await db.collection('users').doc(userId).collection('adventureLog').doc('gts').set({
+    entriesCreated,
+    entriesCompleted,
+    upToDate: true
+  })
+
   return {
     entriesCreated,
     entriesCompleted
@@ -177,7 +196,12 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     // speciesId,
     lookingFor,
     completed: false,
+    stale: false,
     timestampInitiated: FieldValue.serverTimestamp(),
+  })
+  // As a temporary measure, invalidate the adventureLog
+  await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
+    upToDate: false
   })
   return {
     html: `OK ${docRef.id}`
@@ -322,6 +346,11 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         completed: true,
         user2: userId,
       })
+    })
+
+    // As a temporary measure, invalidate the adventureLog
+    await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
+      upToDate: false
     })
 
     // Email both users to inform them of the trade's completion
