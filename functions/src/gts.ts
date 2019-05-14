@@ -161,7 +161,14 @@ exports.gts_history = functions.https.onCall(async (_, context) => {
 exports.gts_upload = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {species, lookingFor} = data
-  const speciesId = data.speciesId || undefined
+  let speciesId = data.speciesId
+  if (!data.speciesId) {
+    const badgeSnapshot = await db.collection('badges').where('species', '==', species).get()
+    speciesId = badgeSnapshot.docs[0] ? badgeSnapshot.docs[0].id : undefined
+  }
+
+  const lookingForSnapshot = await db.collection('badges').where('species', '==', lookingFor).get()
+  const lookingForId = lookingForSnapshot.docs[0] ? lookingForSnapshot.docs[0].id : undefined
 
   const doc = await db.collection('users').doc(userId).get()
   if (!doc.exists) {
@@ -193,8 +200,9 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
   const docRef = await db.collection('gts').add({
     user: userId,
     species,
-    // speciesId,
+    speciesId,
     lookingFor,
+    lookingForId,
     completed: false,
     stale: false,
     timestampInitiated: FieldValue.serverTimestamp(),
@@ -301,6 +309,10 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         offeredPkmn,
         timestamp: FieldValue.serverTimestamp(),
       })
+      // As a temporary measure, invalidate the adventureLog
+      await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
+        upToDate: false
+      })
     } else {
       merchantCurrentBadges.push(offeredPkmn)
     }
@@ -325,6 +337,10 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         userId: user,
         seekingPkmn,
         timestamp: FieldValue.serverTimestamp(),
+      })
+      // As a temporary measure, invalidate the adventureLog
+      await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
+        upToDate: false
       })
     } else {
       sellerCurrentBadges.push(seekingPkmn)
