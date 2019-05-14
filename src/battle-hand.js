@@ -269,6 +269,10 @@ class BattleBox extends PolymerElement {
       this.$['start-battle'].innerText = 'Error'
       this.$['results'].style.display = 'block'
       this.$['match-spoiler'].innerText = err
+      this.$['hpbar-species'].style.display = 'none'
+      this.$['hpbar-opponent'].style.display = 'none'
+      this.$['match-log'].style.display = 'none'
+      this.$['match-record'].style.display = 'none'
     })
   }
 
