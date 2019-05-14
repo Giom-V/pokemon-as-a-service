@@ -790,9 +790,10 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
   if (userLastSnapshot.docs && userLastSnapshot.docs[0]) {
     const userLastTimestamp = userLastSnapshot.docs[0].data().timestamp.seconds
     const timeDiff = new Date().getTime()/1000 - userLastTimestamp
+    const minutes = Math.ceil((cooldown - timeDiff) / 60) // Seconds -> minutes
     if (timeDiff < cooldown) {
       throw new functions.https.HttpsError('failed-precondition', 
-        `You've been playing too much. Try again later: ${cooldown - timeDiff} seconds difference.`)
+        `You've been playing too much. Try again later: ${minutes} minutes difference.`)
     }
   }
 
@@ -913,14 +914,13 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
 
   let html = ''
   for (const battle of boxSnapshotDocs) {
-    const data = battle.data()
-    const dateString = new Date(data.timestamp._seconds * 1000).toDateString()
-    html += `- Your <img src="${Utils.getPokemonBadge(data.species)}"/>` +
-      ` versus <img src="${Utils.getPokemonBadge(data.opponent)}"/>` +
+    const dateString = new Date(battle.timestamp._seconds * 1000).toDateString()
+    html += `- Your <img src="${Utils.getPokemonBadge(battle.species)}"/>` +
+      ` versus <img src="${Utils.getPokemonBadge(battle.opponent)}"/>` +
       ` on ${dateString}`
-    if (data.result === 1) {
+    if (battle.result === 1) {
       html += ` (WIN)`
-    } else if (data.result === 2) {
+    } else if (battle.result === 2) {
       html += ` (LOSS)`
     } else {
       html += ` (DRAW)`
