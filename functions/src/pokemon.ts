@@ -342,6 +342,17 @@ const HOLD_ITEMS = {
   'potw-125': 'thunderstone',
   'potw-126': 'firestone',
   'potw-130': 'waterstone',
+  'potw-173': 'moonstone',
+  'potw-186': 'kingsrock',
+  'potw-191': 'pomeg',
+  'potw-199': 'kingsrock',
+  'potw-203': 'kelpsy',
+  'potw-208': 'metalcoat',
+  'potw-230': 'dragonscale',
+  'potw-231': 'pomeg',
+  'potw-232': 'pomeg',
+  'potw-233': 'upgrade',
+  'potw-238': 'kelpsy',
 }
 
 interface Egg {
@@ -469,7 +480,7 @@ exports.throw = functions.https.onCall(async (data, context) => {
   if (selectedPokemon === 'potw-035' && moonStoneEvent) {
     guaranteedItem = 'moonstone'
   }
-  
+
   // Add to database
   console.log(`Adding ${selectedPokemon}`);
   currentBadges.push(selectedPokemon)
@@ -480,11 +491,21 @@ exports.throw = functions.https.onCall(async (data, context) => {
 
   // Check for random hidden items
   let holdItem = guaranteedItem // Preload with guaranteed item if available from conditional logic
-  // 0.5% chance to get a Pokeball
   if (Math.random() < 0.005) {
-    // Find a Pokeball
-    items['pokeball']++
+    // 0.5% chance to pickup a Pokeball
     holdItem = 'pokeball'
+  } else if (Math.random() < 0.0005) {
+    // 0.05% chance to pickup a Greatball
+    holdItem = 'greatball'
+  } else if (Math.random() < 0.0005) {
+    // 0.05% chance to pickup an Ultraball
+    holdItem = 'ultraball'
+  } else if (Math.random() < 0.0005) {
+    // 0.05% chance to pickup a King's Rock
+    holdItem = 'kingsrock'
+  } else if (Math.random() < 0.0005) {
+    // 0.05% chance to pickup a sunstone
+    holdItem = 'sunstone'
   }
   // 5% chance to get a hold item
   if (HOLD_ITEMS[selectedPokemon] && Math.random() < 0.05) {
