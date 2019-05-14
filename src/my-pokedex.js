@@ -45,8 +45,10 @@ class MyPokedex extends PolymerElement {
         <div id='johto-pokemon' style='display:none'>
           Collecting data from Professor Elm...
         </div>
-        
+
         <paper-toggle-button id="living-dex-toggle">Living Dex</paper-toggle-button>
+
+        <div id="api-messages"></div>
       </div>
     `;
   }
@@ -134,6 +136,8 @@ class MyPokedex extends PolymerElement {
       firebase.functions().httpsCallable('user_pokedex')().then(res => {
         this.pokedexBadges = res.data
         this.populatePokedex()
+      }).catch((err) => {
+        this.$['api-messages'].innerText = `Error getting Pokedex data: ${err}`
       })
       return;
     }
