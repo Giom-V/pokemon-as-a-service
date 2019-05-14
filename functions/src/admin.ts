@@ -182,6 +182,7 @@ async function listMajors(auth) {
   })
 }
 
+// Run every six hours
 exports.admin_sync_cron = functions.pubsub.schedule('0 */6 * * *').onRun(async (_) => {
   try {
     await authorize(require('./sheets-credentials.json'), listMajors);
@@ -191,6 +192,7 @@ exports.admin_sync_cron = functions.pubsub.schedule('0 */6 * * *').onRun(async (
   return 'OK ' + new Date().toISOString()
 })
 
+// Run every Wednesday
 exports.admin_dispense_cron = functions.pubsub.schedule('0 0 */1 * 3').onRun(async (_) => {
   const querySnapshot = await db.collection('users').get()
   for (const doc of querySnapshot.docs) {
@@ -236,6 +238,7 @@ exports.admin_dispense_cron = functions.pubsub.schedule('0 0 */1 * 3').onRun(asy
   return 'Dispensed Pokeballs'
 })
 
+// Run every other day
 exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async (_) => {
   // For sprites, see
   //   https://bulbapedia.bulbagarden.net/wiki/User:G50/Sprites/Normal_Front/Template/Unown
@@ -294,4 +297,30 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
     }
   }
   return 'Synced Unown\n' + output
+})
+
+// Run the first Wednesday of every month
+exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 * */1 3').onRun(async (_) => {
+  const users = await db.collection('users').get()
+  for (let i = 0; i < users.docs.length; i++) {
+    const doc = users.docs[i]
+    let needsUpdate = false
+    const {currentBadges, hiddenItemsFound} = doc.data()
+    if (!hiddenItemsFound || !currentBadges) continue;
+
+    if (!currentBadges.includes('potw-150') && hiddenItemsFound.includes('mKB5KRO0zXgdYRX5IT9u')) {
+      console.warn('User got rid of Mewtwo')
+      needsUpdate = true
+      hiddenItemsFound.splice(hiddenItemsFound.indexOf('mKB5KRO0zXgdYRX5IT9u'), 1)
+    }
+    if (!currentBadges.includes('potw-151') && hiddenItemsFound.includes('RDYwoV8ZGOpBSdrp7vUc')) {
+      console.warn('User got rid of Mew')
+      needsUpdate = true
+      hiddenItemsFound.splice(hiddenItemsFound.indexOf('RDYwoV8ZGOpBSdrp7vUc'), 1)
+    }
+
+    if (needsUpdate) {
+      await db.collection('users').doc(doc.id).update({ hiddenItemsFound })
+    }
+  }
 })

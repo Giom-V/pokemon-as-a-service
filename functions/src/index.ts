@@ -46,6 +46,7 @@ const admins = require('./admin')
 exports.admin_sync_cron = admins.admin_sync_cron
 exports.admin_dispense_cron = admins.admin_dispense_cron
 exports.admin_unown_cron = admins.admin_unown_cron
+exports.admin_recycle_legendaries_cron = admins.admin_recycle_legendaries_cron
 
 const gameCorner = require('./game-corner')
 exports.draw_lotto = gameCorner.draw_lotto
