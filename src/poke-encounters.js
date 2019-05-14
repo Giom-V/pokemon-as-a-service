@@ -214,7 +214,7 @@ class PokeEncounters extends PolymerElement {
       }
     }
     
-    if (!summation) {
+    if (!this.summation) {
       this.$['encounter-response'].style.display = 'block'
       this.$['encounter-response'].innerText = 'You have no Pokeballs, so you cannot catch any Pokemon.'
     }
