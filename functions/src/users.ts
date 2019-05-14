@@ -190,41 +190,52 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
       insertIntoSet(pokemonSet, badge)
     })
   }
-  
-  const createdGtsTrades = await db.collection('gts')
-    .where('completed', '==', true)
-    .where('user', '==', userId)
+
+  const gtsTrades = await db.collection('users')
+    .doc(userId)
+    .collection('adventureLog')
+    .doc('gts')
     .get()
 
-  for (const doc of createdGtsTrades.docs) {
-    const {species} = doc.data()
-    const pokemonLookup = await db.collection('badges')
-      .where('species', '==', species)
-      .get()
-    const badgeId = pokemonLookup.docs[0].id
-    insertIntoSet(pokemonSet, badgeId)
+  if (gtsTrades.exists) {
+    for (const doc of gtsTrades.data().entriesCompleted) {
+      const {species} = doc
+      let badgeId = doc.speciesId
+      if (!badgeId) {
+        const pokemonLookup = await db.collection('badges')
+          .where('species', '==', species)
+          .get()
+        badgeId = pokemonLookup.docs[0].id
+      }
+      insertIntoSet(pokemonSet, badgeId)
+    }
+  } else {
+    console.warn('GTS trades will not be factored into the Pokedex computation')
   }
 
-  const completedGtsTrades = await db.collection('gts')
-    .where('completed', '==', true)
-    .where('user2', '==', userId)
+  const itemsUsed = await db.collection('users')
+    .doc(userId)
+    .collection('adventureLog')
+    .doc('itemHistory')
     .get()
 
-  for (const doc of completedGtsTrades.docs) {
-    const {lookingFor} = doc.data()
-    const pokemonLookup = await db.collection('badges')
-      .where('species', '==', lookingFor)
+  let itemsUsedArray;
+  if (itemsUsed.exists && itemsUsed.data().upToDate) {
+    itemsUsedArray = itemsUsed.data().items
+  } else {
+    const itemsUsedSnapshots = await db.collection('items-history')
+      .where('userId', '==', userId)
       .get()
-    const badgeId = pokemonLookup.docs[0].id
-    insertIntoSet(pokemonSet, badgeId)
+    itemsUsedArray = itemsUsedSnapshots.docs.map(doc => doc.data())
+    await db.collection('users')
+      .doc(userId)
+      .collection('adventureLog')
+      .doc('itemHistory')
+      .set({ items: itemsUsedArray, upToDate: true })
   }
 
-  const itemsDoc = await db.collection('items-history')
-    .where('userId', '==', userId)
-    .get()
-
-  itemsDoc.forEach(snapshot => {
-    const {target, offeredPkmn, seekingPkmn} = snapshot.data()
+  itemsUsedArray.forEach(data => {
+    const {target, offeredPkmn, seekingPkmn} = data
     if (target) insertIntoSet(pokemonSet, target)
     if (offeredPkmn) insertIntoSet(pokemonSet, offeredPkmn)
     if (seekingPkmn) insertIntoSet(pokemonSet, seekingPkmn)
@@ -235,8 +246,6 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
   const johto = Array.from(pokemonSet.johto)
 
   // Update user stats
-  // ---This actually saves the whole array
-  // Kinda verbose, but will improve our ability to query fast--- (not true)
   await db.collection('users').doc(userId).update({
     'pokedex.kanto': kanto.length,
     'pokedex.johto': johto.length,
