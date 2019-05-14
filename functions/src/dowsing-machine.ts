@@ -239,7 +239,8 @@ const foundHiddenItem = async (userId, hiddenItem) => {
         })
         return {
           html: `Take this <strong>Pomeg Berry</strong>. Your Pokemon will enjoy eating it, and` +
-            ` it will increase your friendship.`
+            ` it will increase your friendship.<br><br>` +
+            `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pomeg.png?alt=media" />`
         }
       } else if (dayOfWeek === 2 || dayOfWeek === 4 || dayOfWeek === 6) {
         // Younger brother
@@ -254,7 +255,8 @@ const foundHiddenItem = async (userId, hiddenItem) => {
         })
         return {
           html: `Take this <strong>Kelpsy Berry</strong>. Your Pokemon will be delighted to eat it, and` +
-            ` it will strengthen your bond together.`
+            ` it will strengthen your bond together.<br><br>` +
+            `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-kelpsy.png?alt=media" />`
         }
       } else {
         return {
