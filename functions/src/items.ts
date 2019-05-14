@@ -431,6 +431,11 @@ exports.use_item = functions.https.onCall(async (data, context) => {
       timestamp: FieldValue.serverTimestamp(),
     })
 
+    // As a temporary measure, invalidate the adventureLog
+    await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
+      upToDate: false
+    })
+
     return {
       html: `Congratulations! Your ${transform.name1} has evolved into ${transform.name2}!` +
         `<br><img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${transform.badge}.png?alt=media" />`
