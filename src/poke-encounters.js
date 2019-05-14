@@ -202,6 +202,7 @@ class PokeEncounters extends PolymerElement {
   updateBag(userData) {
     const {items} = userData;
     this.items = items;
+    this.summation = 0;
 
     for (const [key, value] of Object.entries(items)) {
       if (this.$[`group-${key}`]) {
@@ -209,7 +210,13 @@ class PokeEncounters extends PolymerElement {
           this.$[`group-${key}`].style.display = 'inline-block';
         }
         this[key] = value
+        this.summation += value
       }
+    }
+    
+    if (!summation) {
+      this.$['encounter-response'].style.display = 'block'
+      this.$['encounter-response'].innerText = 'You have no Pokeballs, so you cannot catch any Pokemon.'
     }
   }
 
