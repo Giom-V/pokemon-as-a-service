@@ -207,7 +207,7 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
  */
 
 const haircutBrosArray = [
-
+  'mdtpKFW1OuNJa6h80LbD'
 ];
 
 const foundHiddenItem = async (userId, hiddenItem) => {

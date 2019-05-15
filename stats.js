@@ -47,7 +47,7 @@ db.settings(settings);
   while (entry = iterator.next()) {
     if (entry.done) break;
     const [key, value] = entry.value
-    console.log(key, value)
+    // console.log(key, value)
     hiddenItemSum += value
   }
   console.log('Total', hiddenItemSum)

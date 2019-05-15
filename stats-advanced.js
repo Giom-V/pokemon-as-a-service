@@ -36,7 +36,7 @@ db.settings(settings);
           itemMap.set(item, items[item])
         }
         if (item === 'masterball' && items[item] > 5) {
-          console.log(item, itemMap.get(item), items[item], doc.id)
+          // console.log(item, itemMap.get(item), items[item], doc.id)
         }
       })
   })
@@ -76,7 +76,7 @@ db.settings(settings);
 
   // Calculate usage just for the given week
   const battleSnapshot = await db.collection('battleBox')
-    .where('timestamp', '>', new Date('2019-05-01'))
+    .where('timestamp', '>', new Date('2019-05-08'))
     .get()
   const usage = new Map()
 
