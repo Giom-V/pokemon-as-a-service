@@ -208,9 +208,13 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     timestampInitiated: FieldValue.serverTimestamp(),
   })
   // As a temporary measure, invalidate the adventureLog
-  await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
-    upToDate: false
-  })
+  try {
+    await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
+      upToDate: false
+    })
+  } catch (e) {
+    console.warn('User does not have an adventure log')
+  }
   return {
     html: `OK ${docRef.id}`
   }
@@ -310,9 +314,13 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         timestamp: FieldValue.serverTimestamp(),
       })
       // As a temporary measure, invalidate the adventureLog
-      await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
-        upToDate: false
-      })
+      try {
+        await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
+          upToDate: false
+        })
+      } catch (e) {
+        console.warn('User does not have an adventure log')
+      }
     } else {
       merchantCurrentBadges.push(offeredPkmn)
     }
@@ -339,9 +347,13 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         timestamp: FieldValue.serverTimestamp(),
       })
       // As a temporary measure, invalidate the adventureLog
-      await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
-        upToDate: false
-      })
+      try {
+        await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
+          upToDate: false
+        })
+      } catch (e) {
+        console.warn('User does not have an adventure log')
+      }
     } else {
       sellerCurrentBadges.push(seekingPkmn)
     }
@@ -365,9 +377,13 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     })
 
     // As a temporary measure, invalidate the adventureLog
-    await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
-      upToDate: false
-    })
+    try {
+      await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
+       upToDate: false
+      })
+    } catch (e) {
+      console.warn('User does not have an adventure log')
+    }
 
     // Email both users to inform them of the trade's completion
     // Lookup ldap

@@ -432,9 +432,13 @@ exports.use_item = functions.https.onCall(async (data, context) => {
     })
 
     // As a temporary measure, invalidate the adventureLog
-    await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
-      upToDate: false
-    })
+    try {
+      await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
+        upToDate: false
+      })
+    } catch (e) {
+      console.warn('User does not have an adventure log')
+    }
 
     return {
       html: `Congratulations! Your ${transform.name1} has evolved into ${transform.name2}!` +

@@ -871,9 +871,13 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
   await db.collection('users').doc(userId).update({ battleBoxRecord, items })
 
   // As a temporary measure, invalidate the adventureLog
-  await db.collection('users').doc(userId).collection('adventureLog').doc('battleBox').update({
-    upToDate: false
-  })
+  try {
+    await db.collection('users').doc(userId).collection('adventureLog').doc('battleBox').update({
+      upToDate: false
+    })
+  } catch (e) {
+    console.warn('User does not have an adventure log')
+  }
 
   // Present value & log to user
   const record = `Your record: ${battleBoxRecord[1]}-${battleBoxRecord[2]}-${battleBoxRecord[3]}`
