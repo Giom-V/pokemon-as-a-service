@@ -918,7 +918,14 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
 
   let html = ''
   for (const battle of boxSnapshotDocs) {
-    const dateString = new Date(battle.timestamp._seconds * 1000).toDateString()
+    const dateString = battle.timestamp ? new Date(battle.timestamp._seconds * 1000).toDateString() :
+      ''
+    if (!battle.timestamp) {
+      console.warn('Something went weird with the battle timestamp',
+        battle,
+        userCollectionBattles.data().upToDate,
+        userId)
+    }
     html += `- Your <img src="${Utils.getPokemonBadge(battle.species)}"/>` +
       ` versus <img src="${Utils.getPokemonBadge(battle.opponent)}"/>` +
       ` on ${dateString}`
