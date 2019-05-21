@@ -131,6 +131,8 @@ class PokeEncounters extends PolymerElement {
 
         <div id="encounter-response" class="hidden">
         </div>
+        <div id="encounter-response-msg" class="hidden">
+        </div>
       </div>
     `;
   }
@@ -215,8 +217,8 @@ class PokeEncounters extends PolymerElement {
     }
     
     if (!this.summation) {
-      this.$['encounter-response'].style.display = 'block'
-      this.$['encounter-response'].innerText = 'You have no Pokeballs, so you cannot catch any Pokemon.'
+      this.$['encounter-response-msg'].classList.remove('hidden');
+      this.$['encounter-response-msg'].innerText = 'You have no Pokeballs, so you cannot catch any Pokemon.'
     }
   }
 
