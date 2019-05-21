@@ -405,8 +405,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     const subject = `Pokemon Let's Google: GTS trade succeeded`
     const mailOptions = {
       from: 'gts-bot@pokemon-of-the-week.firebaseapp.com',
-      to: `${merchantLdap}@google.com`,
-      cc: `${sellerLdap}@google.com`,
+      to: `${sellerLdap}@google.com`,
+      cc: `${merchantLdap}@google.com`,
       html: `Your GTS trade, offering <b>${species}</b> and seeking <b>${lookingFor}</b>, has completed successfully.<br>` +
         `To trade more Pokemon, you can visit <a href="http://pokemon-of-the-week.firebaseapp.com/gts">the Global Trade System</a> to create a new trade.<br><br>` +
         `-GTS Bot`,
