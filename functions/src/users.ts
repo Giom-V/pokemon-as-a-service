@@ -200,6 +200,17 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
 
   if (gtsTrades.exists) {
     for (const doc of gtsTrades.data().entriesCompleted) {
+      const {lookingFor} = doc
+      let badgeId = doc.lookingForId
+      if (!badgeId) {
+        const pokemonLookup = await db.collection('badges')
+          .where('species', '==', lookingFor)
+          .get()
+        badgeId = pokemonLookup.docs[0].id
+      }
+      insertIntoSet(pokemonSet, badgeId)
+    }
+    for (const doc of gtsTrades.data().entriesCreated) {
       const {species} = doc
       let badgeId = doc.speciesId
       if (!badgeId) {
