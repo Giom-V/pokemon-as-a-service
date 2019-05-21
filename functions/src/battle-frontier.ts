@@ -950,3 +950,80 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
     record
   }
 })
+
+exports.battle_box_leaderboard = functions.https.onRequest(async (_, response) => {
+  Utils.middleware(response)
+  const leaderboards = await db.collection('battleBox').doc('record').get()
+  const {topPokemon, topWins, topRatio} = leaderboards.data()
+  response.status(200).send({
+    topPokemon,
+    topWins,
+    topRatio
+  })
+})
+
+// Run at midnight every Wednesday
+exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onRun(async (_) => {
+  const today = new Date()
+  const min = today.getTime() - (1000 * 60 * 60 * 24 * 7) // Calculated weekly
+
+  const battleSnapshot = await db.collection('battleBox')
+    .where('timestamp', '>', new Date(min))
+    .get()
+  const usage = new Map()
+
+  battleSnapshot.forEach((doc) => {
+    const {species} = doc.data();
+    if (usage.has(species)) {
+      usage.set(species, usage.get(species) + 1)
+    } else {
+      usage.set(species, 1)
+    }
+  })
+
+  usage[Symbol.iterator] = function* () {
+    yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
+  }
+
+  const topPokemon = await [...usage]
+    .slice(0, 5)
+    .map(entry => entry[0])
+
+  for (let i = 0; i < topPokemon.length; i++) {
+    const doc = await db.collection('badges').doc(topPokemon[i]).get()
+    topPokemon[i] = doc.data().species
+  }
+
+  const recordWins = new Map()
+  const recordRatio = new Map()
+
+  recordWins[Symbol.iterator] = function* () {
+    yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
+  }
+  recordRatio[Symbol.iterator] = function* () {
+    yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
+  }
+
+  const userSnapshot = await db.collection('users').get()
+  userSnapshot.forEach((doc) => {
+    const {battleBoxRecord, ldap} = doc.data()
+    if (!battleBoxRecord) return
+    recordWins.set(ldap, battleBoxRecord[1])
+    const sum = battleBoxRecord[1] + battleBoxRecord[2] + battleBoxRecord[3]
+    recordRatio.set(ldap, battleBoxRecord[1] / sum)
+  })
+
+  const topWins = [...recordWins]
+    .slice(0, 5)
+    .map(entry => { return {ldap: entry[0], wins: entry[1]} })
+  const topRatio = [...recordRatio]
+    .slice(0, 5)
+    .map(entry => { return {ldap: entry[0], percent: entry[1]} })
+
+  // Save
+  await db.collection('battleBox').doc('record').set({
+    topPokemon,
+    topWins,
+    topRatio,
+  })
+})

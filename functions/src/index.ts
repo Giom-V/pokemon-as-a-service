@@ -10,6 +10,8 @@ db.settings(settings);
 const battleFrontier = require('./battle-frontier')
 exports.battle_box = battleFrontier.battle_box
 exports.battle_box_history = battleFrontier.battle_box_history
+exports.battle_box_leaderboard = battleFrontier.battle_box_leaderboard
+exports.battle_box_leaderboard_cron = battleFrontier.battle_box_leaderboard_cron
 
 const dowsingMachine = require('./dowsing-machine')
 exports.dowse = dowsingMachine.dowse

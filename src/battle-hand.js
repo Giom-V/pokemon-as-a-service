@@ -40,6 +40,14 @@ class BattleBox extends PolymerElement {
             border: solid 1px #555;
         }
 
+        #leaderboardData td {
+          min-width: 150px;
+        }
+
+        #leaderboardData thead td {
+          font-weight: bold;
+        }
+
         #match-species, #hpbar-species {
           margin-right: 300px;
         }
@@ -72,7 +80,7 @@ class BattleBox extends PolymerElement {
         }
       </style>
 
-      <div class="card">
+      <div class="card" id="preliminary">
         <h1>Battle Box</h1>
         <p>
             The Battle Box is a fast-paced battle between you and a random trainer. Select a Pokemon
@@ -104,19 +112,15 @@ class BattleBox extends PolymerElement {
 
             This list may be expanded in the future in order to ensure a competitive battling environment.
         </p>
-        <h2>Top Pokemon</h2>
-        <p>
-          Here are the top five Pokemon being used in the Battle Box, based on weekly usage stats:
-          <ul>
-            <li>Golem</li>
-            <li>Snorlax</li>
-            <li>Dragonite</li>
-            <li>Machamp</li>
-            <li>Kabutops</li>
-          </ul>
-        </p>
+        <paper-button raised id="my-record">Get my battle history</paper-button>
+      </div>
 
-        <paper-button raised id="my-record">Get history of battles</paper-button>
+      <div class="card">
+        <h1>Leaderboard</h1>
+        <small>
+          Leaderboard data is updated every week. Top Pokemon based on last week of usage only.
+        </small>
+        <div id="leaderboardData">Reading data from server...</div>
       </div>
 
       <div class="card" style="display: none" id="results">
@@ -233,6 +237,7 @@ class BattleBox extends PolymerElement {
     })
     .then(res => {
       this.$['start-battle'].innerText = 'Results Below'
+      this.$['preliminary'].style.display = 'none'
       this.$['results'].style.display = 'block'
       if (res.data.match.matchResult === 1) {
         this.$['match-spoiler'].innerText = 'You were victorious!'
@@ -288,6 +293,33 @@ class BattleBox extends PolymerElement {
     this.$['start-battle'].onclick = () => {
       this.performBattle()
     }
+
+    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/battle_box_leaderboard', {
+      method: 'GET',
+    }).then(res => res.json())
+    .then(res => {
+      const {topPokemon, topWins, topRatio} = res
+      let html = `<table>
+        <thead>
+          <tr>
+            <td>Top Pokemon</td>
+            <td>Most Wins</td>
+            <td>Best Ratio</td>
+          </tr>
+        </thead>
+        <tbody>`
+      for (let i = 0; i < 5; i++) {
+        html += `<tr>
+          <td>${topPokemon[i]}</td>
+          <td>${topWins[i].ldap}@ (${topWins[i].wins})</td>
+          <td>${topRatio[i].ldap}@ (${topRatio[i].percent * 100}%)</td>
+        </tr>`
+      }
+      html += `</tbody></table>`
+      this.$['leaderboardData'].innerHTML = html
+    }).catch(err => {
+      this.$['leaderboardData'].innerHTML = err
+    })
 
     this.validPokemon = [
         'potw-003',

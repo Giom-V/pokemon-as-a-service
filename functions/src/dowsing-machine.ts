@@ -107,7 +107,7 @@ const magnetTrainMap = {
 
 // [key]
 const sudowoodoArray = [
-
+  'CIoWbEySj8SGvMvTJS8d',
 ]
 
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
