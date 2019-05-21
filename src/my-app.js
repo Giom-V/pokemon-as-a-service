@@ -90,7 +90,7 @@ class MyApp extends PolymerElement {
         }
       </style>
 
-      <app-location route="{{route}}" url-space-regex="^[[rootPath]]">
+      <app-location id="app-location" route="{{route}}" url-space-regex="^[[rootPath]]">
       </app-location>
 
       <app-route route="{{route}}" pattern="[[rootPath]]:page" data="{{routeData}}" tail="{{subroute}}">
@@ -208,6 +208,10 @@ class MyApp extends PolymerElement {
     //
     // Note: `polymer build` doesn't like string concatenation in the import
     // statement, so break it up.
+    if (page.includes('#/')) {
+      // '#/bag' => 'bag'
+      page = page.substring(2)
+    }
     switch (page) {
       case 'box':
         import('./my-pokemon.js');
@@ -385,6 +389,7 @@ class MyApp extends PolymerElement {
           return;
         }
 
+        console.log('Logged in', user.email)
         document.getElementById('btn-login').style.display = 'none';
 
         // Setup Firestore listeners
@@ -420,6 +425,75 @@ class MyApp extends PolymerElement {
     this.db = firebase.firestore();
     const settings = {timestampsInSnapshots: true};
     this.db.settings(settings);
+
+        // Immersive canvas
+    // Register assistant canvas callbacks
+    // while ()
+    const myapp = this
+    this.callbacks = {
+      onUpdate(state) {
+        console.log('onUpdate', JSON.stringify(state));
+        if ('googleSigninToken' in state) {
+          // Inject a sign-in token into the browser
+          const credential = firebase.auth.GoogleAuthProvider.credential(
+            state.googleSigninToken
+          );
+          try {
+            window.localStorage
+          } catch (e) {
+            window.localStorageDisabled = true
+          }
+          // Override History and Local Storage on canvas
+          window.history.pushState = (...args) => {
+            console.warn('Browser does not have history.pushState')
+            myapp.page = args[2].substring(44)
+          }
+          firebase.auth().signInWithCredential(credential)
+        }
+        if ('page' in state) {
+          // New page
+          myapp.page = state.page
+          myapp._pageChanged(state.page)
+          setTimeout(() => {
+            myapp.rewriteUserData(myapp.userData);
+          }, 500);
+        }
+        if ('pkmn' in state) {
+          switch (myapp.page) {
+            case 'box':
+              // Open Pokemon dialog
+              const nodeList = myapp.$['page-box'].$['pokemon'].querySelectorAll('div > img').values()
+              let v = {value: undefined, done: false}
+              while (!v.done) {
+                v = nodeList.next()
+                if (v.value.alt.toLowerCase() === state.pkmn.toLowerCase()) {
+                  v.click()
+                }
+              }
+              break;
+          }
+        }
+        if ('pokeball' in state) {
+          myapp.page = 'encounters'
+          myapp._pageChanged('encounters')
+          setTimeout(() => {
+            myapp.rewriteUserData(myapp.userData);
+            myapp.$['page-encounters'].$[`item-icon-${state.pokeball}`].click()
+            myapp.$['page-encounters'].$['btn-throw'].click()
+          }, 500);
+        }
+        if ('action' in state) {
+          switch (state.action) {
+            case 'lottery':
+              myapp.page = 'lottery'
+              myapp.$['page-lottery'].$['draw'].click()
+              break;
+          }
+        }
+      },
+    };
+    console.log('v1.0.9.4')
+    assistantCanvas.ready(this.callbacks);
   }
 
   connectedCallback() {

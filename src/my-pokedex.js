@@ -85,7 +85,9 @@ class MyPokedex extends PolymerElement {
               type2,
               species
             }
-            localStorage.pokemon = JSON.stringify(this.pokemon)
+            if (!window.localStorageDisabled) {
+              localStorage.pokemon = JSON.stringify(this.pokemon)
+            }
           }).catch(err => {
             console.error(err);
           });
@@ -122,7 +124,9 @@ class MyPokedex extends PolymerElement {
             type1,
             type2
           }
-          localStorage.pokemon = JSON.stringify(this.pokemon)
+          if (!window.localStorageDisabled) {
+            localStorage.pokemon = JSON.stringify(this.pokemon)
+          }
         }).catch(err => {
           console.error(err);
         });
@@ -164,7 +168,9 @@ class MyPokedex extends PolymerElement {
             type2,
             species,
           }
-          localStorage.pokemon = JSON.stringify(this.pokemon)
+          if (!window.localStorageDisabled) {
+            localStorage.pokemon = JSON.stringify(this.pokemon)
+          }
         }).catch(err => {
           console.error(err);
         });
@@ -193,7 +199,9 @@ class MyPokedex extends PolymerElement {
             type1,
             type2,
           }
-          localStorage.pokemon = JSON.stringify(this.pokemon)
+          if (!window.localStorageDisabled) {
+            localStorage.pokemon = JSON.stringify(this.pokemon)
+          }
         }).catch(err => {
           console.error(err);
         });
@@ -226,11 +234,15 @@ class MyPokedex extends PolymerElement {
     this.db = firebase.firestore();
     this.storage = firebase.storage();
     const dbCache = new Date().getTime() - 1000 * 60 * 60 * 24 * 7 // 1 week
-    if (!localStorage.pokemon || new Date(localStorage.dbCache) < dbCache) {
-      localStorage.pokemon = '{}'
-      localStorage.dbCache = new Date().getTime()
+    this.pokemon = {}
+
+    if (!window.localStorageDisabled) {
+      if (!localStorage.pokemon || new Date(localStorage.dbCache) < dbCache) {
+        localStorage.pokemon = '{}'
+        localStorage.dbCache = new Date().getTime()
+      }
+      this.pokemon = JSON.parse(localStorage.pokemon)
     }
-    this.pokemon = JSON.parse(localStorage.pokemon)
 
     let kantoBadgeHtml = '';
     for (let i = 1; i <= 151; i++) {

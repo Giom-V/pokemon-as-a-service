@@ -50,3 +50,6 @@ exports.admin_recycle_legendaries_cron = admins.admin_recycle_legendaries_cron
 
 const gameCorner = require('./game-corner')
 exports.draw_lotto = gameCorner.draw_lotto
+
+const assistant = require('./assistant')
+exports.assistantFulfillment = assistant.fulfillment

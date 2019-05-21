@@ -18,6 +18,7 @@
     "sync": "node syncFirestoreSheets.js",
     "dispense": "node itemDispenser.js",
     "deploy": "yarn build && firebase deploy",
+    "deploy:assistant": "yarn build && firebase deploy --only hosting && firebase deploy --only functions:assistantFulfillment",
     "dowsing": "node dowsingUsers.js",
     "stats": "node stats.js && node stats-advanced.js",
     "mystery": "node mysteryGift.js"
