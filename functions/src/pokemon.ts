@@ -495,17 +495,13 @@ exports.throw = functions.https.onCall(async (data, context) => {
     // 0.5% chance to pickup a Pokeball
     holdItem = 'pokeball'
   } else if (Math.random() < 0.0005) {
-    // 0.05% chance to pickup a Greatball
-    holdItem = 'greatball'
-  } else if (Math.random() < 0.0005) {
-    // 0.05% chance to pickup an Ultraball
-    holdItem = 'ultraball'
-  } else if (Math.random() < 0.0005) {
-    // 0.05% chance to pickup a King's Rock
-    holdItem = 'kingsrock'
-  } else if (Math.random() < 0.0005) {
-    // 0.05% chance to pickup a sunstone
-    holdItem = 'sunstone'
+    // 0.05% chance to pickup a better item
+    holdItem = Utils.randomItem([
+      'greatball',
+      'ultraball',
+      'kingsrock',
+      'sunstone'
+    ])
   }
   // 5% chance to get a hold item
   if (HOLD_ITEMS[selectedPokemon] && Math.random() < 0.05) {
