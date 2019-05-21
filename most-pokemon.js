@@ -27,7 +27,7 @@ async function main() {
         if (currentBadges && currentBadges.length > maxPokemon[1]) {
             maxPokemon = [ldap, currentBadges.length]
         }
-        if (releasedBadges && releasedBadges.length > maxPokemon[1]) {
+        if (releasedBadges && releasedBadges.length > maxReleases[1]) {
             maxReleases = [ldap, releasedBadges.length]
         }
         if (battleBoxRecord && battleBoxRecord[1] > maxBattles[1]) {
