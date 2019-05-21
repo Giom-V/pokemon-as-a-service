@@ -832,13 +832,14 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
   battleBoxRecord[match.matchResult]++
 
   // Create a new match DB entry
-  await db.collection('battleBox').add({
+  const battleBoxEntry = {
     userId,
     timestamp: FieldValue.serverTimestamp(),
     species,
     opponent,
     result: match.matchResult
-  })
+  }
+  await db.collection('battleBox').add(battleBoxEntry)
 
   let prize
   if (match.matchResult === RESULT_PLAYER_VICTORY) {
@@ -873,7 +874,8 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
   // As a temporary measure, invalidate the adventureLog
   try {
     await db.collection('users').doc(userId).collection('adventureLog').doc('battleBox').update({
-      upToDate: false
+      upToDate: true,
+      docs: FieldValue.arrayUnion(battleBoxEntry)
     })
   } catch (e) {
     console.warn('User does not have an adventure log')
@@ -905,11 +907,12 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
   if (userCollectionBattles.exists && userCollectionBattles.data().upToDate) {
     boxSnapshotDocs = userCollectionBattles.data().docs
   } else {
+    console.log('Need to regenerate battle box history')
     const boxSnapshot = await db.collection('battleBox')
       .where('userId', '==', userId)
       .orderBy('timestamp', 'desc')
       .get()
-    boxSnapshotDocs = boxSnapshot.docs
+    boxSnapshotDocs = boxSnapshot.docs.map(doc => doc.data())
     await db.collection('users').doc(userId).collection('adventureLog').doc('battleBox').set({
       docs: boxSnapshot.docs.map(doc => doc.data()),
       upToDate: true
@@ -918,7 +921,8 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
 
   let html = ''
   for (const battle of boxSnapshotDocs) {
-    const dateString = battle.timestamp ? new Date(battle.timestamp._seconds * 1000).toDateString() :
+    const dateString = battle.timestamp ?
+      new Date(battle.timestamp._seconds * 1000).toDateString() :
       ''
     if (!battle.timestamp) {
       console.warn('Something went weird with the battle timestamp',

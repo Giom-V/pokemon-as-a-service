@@ -197,7 +197,7 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', `Pokemon ${lookingFor} does not exist`)
   }
   // Create listing
-  const docRef = await db.collection('gts').add({
+  const gtsEntry = {
     user: userId,
     species,
     speciesId,
@@ -206,11 +206,13 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     completed: false,
     stale: false,
     timestampInitiated: FieldValue.serverTimestamp(),
-  })
+  }
+  const docRef = await db.collection('gts').add(gtsEntry)
   // As a temporary measure, invalidate the adventureLog
   try {
     await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
-      upToDate: false
+      upToDate: true,
+      entriesCreated: FieldValue.arrayUnion(gtsEntry)
     })
   } catch (e) {
     console.warn('User does not have an adventure log')
@@ -379,7 +381,12 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     // As a temporary measure, invalidate the adventureLog
     try {
       await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
-       upToDate: false
+       upToDate: true,
+       entriesCompleted: FieldValue.arrayUnion(Object.assign({
+        timestampCompleted: FieldValue.serverTimestamp(),
+        completed: true,
+        user2: userId,
+       }, gtsDoc.data()))
       })
     } catch (e) {
       console.warn('User does not have an adventure log')
