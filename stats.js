@@ -50,7 +50,7 @@ db.settings(settings);
     // console.log(key, value)
     hiddenItemSum += value
   }
-  console.log('Total', hiddenItemSum)
+  console.log('Hidden items found', hiddenItemSum)
   console.log()
 
   const gtsLogSnapshot = await db.collection('gts-log').get()

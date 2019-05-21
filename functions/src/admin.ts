@@ -52,13 +52,38 @@ async function listMajors(auth) {
 
   const validBadges = [
     'potw-201-a',
+    'potw-201-b',
+    'potw-201-c',
+    'potw-201-d',
+    'potw-201-e',
+    'potw-201-f',
+    'potw-201-g',
+    'potw-201-h',
+    'potw-201-i',
+    'potw-201-j',
+    'potw-201-k',
+    'potw-201-l',
+    'potw-201-m',
+    'potw-201-n',
+    'potw-201-o',
+    'potw-201-p',
+    'potw-201-q',
+    'potw-201-r',
+    'potw-201-s',
+    'potw-201-t',
+    'potw-201-u',
+    'potw-201-v',
+    'potw-201-w',
+    'potw-201-x',
+    'potw-201-y',
+    'potw-201-z',
   ]
   for (let i = 1; i <= 251; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 39; i++) {
+  for (let i = 1; i <= 40; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
