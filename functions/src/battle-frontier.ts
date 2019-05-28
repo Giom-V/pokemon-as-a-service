@@ -839,7 +839,7 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
     opponent,
     result: match.matchResult
   }
-  await db.collection('battleBox').add(battleBoxEntry)
+  const battleBoxRef = await db.collection('battleBox').add(battleBoxEntry)
 
   let prize
   if (match.matchResult === RESULT_PLAYER_VICTORY) {
@@ -873,6 +873,7 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
 
   // As a temporary measure, invalidate the adventureLog
   try {
+    battleBoxEntry['docId'] = battleBoxRef.id
     await db.collection('users').doc(userId).collection('adventureLog').doc('battleBox').update({
       upToDate: true,
       docs: FieldValue.arrayUnion(battleBoxEntry)
