@@ -260,7 +260,8 @@ const itemTransformationMap = {
   pomeg: {
     usable: (badge, currentBadges) => {
       // Check that this is not a recent Pokemon
-      if (currentBadges.indexOf(badge) > currentBadges.length - 10) {
+      if (currentBadges.indexOf(badge) > currentBadges.length - 5) {
+        console.warn('This Pokemon needs to spend more time with you')
         return false
       }
       return [
@@ -322,7 +323,8 @@ const itemTransformationMap = {
   kelpsy: {
     usable: (badge, currentBadges) => {
       // Check that this is not a recent Pokemon, but more recent
-      if (currentBadges.indexOf(badge) > currentBadges.length - 5) {
+      if (currentBadges.indexOf(badge) > currentBadges.length - 3) {
+        console.warn('This Pokemon needs to spend more time with you')
         return false
       }
       return [
