@@ -99,16 +99,13 @@ class MyPokedex extends PolymerElement {
         this.$['count-kanto'].innerText += ' 🎉'
       }
 
+      const johtoSet = new Set();
       const johtoBadges = this.currentBadges.sort().filter(badgeId => {
         return parseInt(badgeId.substring(5)) > 151 && parseInt(badgeId.substring(5)) <= 251
       })
-
-      this.$['count-johto'].innerText = johtoBadges.length
-      if (johtoBadges.length === 151) {
-        this.$['johto-kanto'].innerText += ' 🎉'
-      }
-
+      
       for (const badgeId of johtoBadges) {
+        johtoSet.add(badgeId)
         // potw-201-a
         // ^^^^^^^^
         const badge = badgeId.substring(0, 8)
@@ -116,21 +113,29 @@ class MyPokedex extends PolymerElement {
         this.$['johto-pokemon'].querySelector(`#badge-${badge}`).onclick = () => {
           this.pokedexInfo(badge);
         }
-        this.db.collection('badges').doc(badge).get().then(doc => {
-          const {pokedex, species, type1, type2} = doc.data();
-          this.pokemon[badge] = {
-            pokedex,
-            species,
-            type1,
-            type2
-          }
-          if (!window.localStorageDisabled) {
-            localStorage.pokemon = JSON.stringify(this.pokemon)
-          }
-        }).catch(err => {
-          console.error(err);
-        });
+        if (!this.pokemon[badge]) {
+          this.db.collection('badges').doc(badge).get().then(doc => {
+            const {pokedex, species, type1, type2} = doc.data();
+            this.pokemon[badge] = {
+              pokedex,
+              species,
+              type1,
+              type2
+            }
+            if (!window.localStorageDisabled) {
+              localStorage.pokemon = JSON.stringify(this.pokemon)
+            }
+          }).catch(err => {
+            console.error(err);
+          });
+        }
       }
+
+      this.$['count-johto'].innerText = johtoSet.size
+      if (johtoSet.size === 100) {
+        this.$['johto-kanto'].innerText += ' 🎉'
+      }
+
       return
     }
 
@@ -179,7 +184,7 @@ class MyPokedex extends PolymerElement {
 
     const johtoBadges = this.pokedexBadges.johto.sort()
     this.$['count-johto'].innerText = johtoBadges.length
-    if (johtoBadges.length === 151) {
+    if (johtoBadges.length === 100) {
       this.$['johto-kanto'].innerText += ' 🎉'
     }
     for (const badgeId of johtoBadges) {
