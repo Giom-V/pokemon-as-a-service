@@ -215,7 +215,7 @@ const ENCOUNTERS_WHITE_APRICORN: readonly string[] = [
   'potw-064', // Kadabra
   'potw-078', // Rapidash
   // 'potw-189', // Jumpluff (exclusive)
-  // 'potw-215', // Sneasel
+  'potw-215', // Sneasel
 ]
 
 // Friend Ball
@@ -237,8 +237,8 @@ const ENCOUNTERS_BLACK_APRICORN: readonly string[] = [
   'potw-095', // Onix
   'potw-075', // Graveler
   'potw-149', // Dragonite
-  // 'potw-217', // Ursaring
-  // 'potw-226', // Mantine
+  'potw-217', // Ursaring
+  'potw-226', // Mantine
   // 'potw-247', // Pupitar (exclusive)
   // 'potw-248', // Tyranitar
 ]
@@ -247,12 +247,12 @@ const ENCOUNTERS_BLACK_APRICORN: readonly string[] = [
 const ENCOUNTERS_RED_APRICORN: readonly string[] = [
   'potw-012', // Butterfree
   'potw-015', // Beedrill
-  // 'potw-195', // Quagsire
-  // 'potw-164', // Noctowl
-  // 'potw-162', // Furret
-  // 'potw-166', // Ledian
-  // 'potw-168', // Ariados
-  // 'potw-180', // Flaaffy
+  'potw-195', // Quagsire
+  'potw-162', // Furret
+  'potw-164', // Noctowl
+  'potw-166', // Ledian
+  'potw-168', // Ariados
+  // 'potw-180', // Flaaffy (exclusive)
 ]
 
 // Love Ball
@@ -271,12 +271,12 @@ const ENCOUNTERS_PINK_APRICORN: readonly string[] = [
 const ENCOUNTERS_BLUE_APRICORN: readonly string[] = [
   'potw-118', // Goldeen
   'potw-129', // Magikarp
-  // 'potw-211', // Qwilfish (exclusive)
-  // 'potw-222', // Corsola
-  // 'potw-170', // Chinchou (exclusive)
-  // 'potw-226', // Mantine
-  // 'potw-223', // Remoraid
   // 'potw-158', // Totodile
+  // 'potw-170', // Chinchou (exclusive)
+  // 'potw-211', // Qwilfish (exclusive)
+  'potw-222', // Corsola
+  'potw-226', // Mantine
+  'potw-223', // Remoraid
 ]
 
 // Moon Ball
@@ -286,9 +286,9 @@ const ENCOUNTERS_YELLOW_APRICORN: readonly string[] = [
   'potw-033', // Nidorino
   'potw-035', // Clefairy
   'potw-039', // Jigglypuff
-  // 'potw-215', // Sneasel
+  'potw-215', // Sneasel
   // 'potw-198', // Murkrow (exclusive)
-  // 'potw-228', // Houndour
+  'potw-228', // Houndour
 ]
 
 // Competition ball
@@ -303,12 +303,12 @@ const ENCOUNTERS_BUG_CATCHING: readonly string[] = [
   'potw-048', // Venonat
   'potw-123', // Scyther
   'potw-127', // Pinsir
-  // 'potw-167', // Spinarak
-  // 'potw-168', // Ariados
-  // 'potw-165', // Ledyba
-  // 'potw-166', // Ledian
-  // 'potw-204', // Pineco
-  // 'potw-193', // Yanma (exclusive)
+  'potw-167', // Spinarak
+  'potw-168', // Ariados
+  'potw-165', // Ledyba
+  'potw-166', // Ledian
+  'potw-204', // Pineco
+  'potw-193', // Yanma (exclusive)
 ]
 
 const ENCOUNTERS = {
