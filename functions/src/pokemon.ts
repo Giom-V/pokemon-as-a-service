@@ -275,8 +275,8 @@ const ENCOUNTERS_BLUE_APRICORN: readonly string[] = [
   // 'potw-170', // Chinchou (exclusive)
   // 'potw-211', // Qwilfish (exclusive)
   'potw-222', // Corsola
-  'potw-226', // Mantine
   'potw-223', // Remoraid
+  'potw-226', // Mantine
 ]
 
 // Moon Ball
@@ -286,8 +286,8 @@ const ENCOUNTERS_YELLOW_APRICORN: readonly string[] = [
   'potw-033', // Nidorino
   'potw-035', // Clefairy
   'potw-039', // Jigglypuff
-  'potw-215', // Sneasel
   // 'potw-198', // Murkrow (exclusive)
+  'potw-215', // Sneasel
   'potw-228', // Houndour
 ]
 

@@ -381,12 +381,12 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     // As a temporary measure, invalidate the adventureLog
     try {
       await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
-       upToDate: true,
-       entriesCompleted: FieldValue.arrayUnion(Object.assign({
-        timestampCompleted: FieldValue.serverTimestamp(),
-        completed: true,
-        user2: userId,
-       }, gtsDoc.data()))
+        upToDate: true,
+        entriesCompleted: FieldValue.arrayUnion(Object.assign({
+          timestampCompleted: FieldValue.serverTimestamp(),
+          completed: true,
+          user2: userId,
+        }, gtsDoc.data()))
       })
     } catch (e) {
       console.warn('User does not have an adventure log')

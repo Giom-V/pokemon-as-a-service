@@ -145,8 +145,13 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
     // Sudowoodo & squirt bottle
     if (!hiddenItemsFound.includes('s233iymSHWm4HxT3Q2M4')) {
       // You do not have a squirt bottle
+      hiddenItemsFound.push(hiddenItem);
+      await db.collection('users').doc(userId).update({
+        hiddenItemsFound,
+      })
       return {
-        html: 'You see a tree in front of you.'
+        html: '<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-encounter-weirdtree.png?alt=media" /><br>' +
+          'You see a tree in front of you.'
       }
     }
   }
@@ -207,7 +212,8 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
  */
 
 const haircutBrosArray = [
-  'mdtpKFW1OuNJa6h80LbD'
+  'mdtpKFW1OuNJa6h80LbD',
+  'EMKFj5Lq2t02dzWNEWZ1',
 ];
 
 const foundHiddenItem = async (userId, hiddenItem) => {
