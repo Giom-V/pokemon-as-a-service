@@ -34,6 +34,10 @@ exports.exchange = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', 'Exchange rate is invalid');
   }
 
+  if (type !== 'greatball' && type !== 'ultraball' && type !== 'masterball') {
+    throw new functions.https.HttpsError('invalid-argument', 'You cannot do this')
+  }
+
   const doc = await db.collection('users').doc(userId).get()
   if (!doc.exists) {
     throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
