@@ -247,11 +247,11 @@ const ENCOUNTERS_BLACK_APRICORN: readonly string[] = [
 const ENCOUNTERS_RED_APRICORN: readonly string[] = [
   'potw-012', // Butterfree
   'potw-015', // Beedrill
-  'potw-195', // Quagsire
   'potw-162', // Furret
   'potw-164', // Noctowl
   'potw-166', // Ledian
   'potw-168', // Ariados
+  'potw-195', // Quagsire
   // 'potw-180', // Flaaffy (exclusive)
 ]
 

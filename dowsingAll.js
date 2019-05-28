@@ -10,49 +10,52 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '8sDnkpjCeokZv0NNRLvH',
-  'HaZ8oKq77bwvaZHJJTGf',
-  'M4nUoUQki3ZT3BxLbwVf',
-  'Nw5QfqB1ARXqyY54EkFV',
-  'OfcyFfjkBqayCzeAqher',
-  'QEevD10vozpzyULEy1RB',
-  'Qg79JB04YIlVoIVDjm4H',
-  'bMtjORnJCNFhDNummUxO',
-  'cAPwnN0izgAIJLAeXWQO',
-  'e69wcIgKh4iGZqBru9nP',
-  'i7aFfBetvxVvOg0Vhg6A',
-  'mdtpKFW1OuNJa6h80LbD',
-  'rluk2uHIXumYRoo5GfGE',
-  'uyJMdiQCvlPn1rqaeY5H',
-  'v3hJGdWWZk3cBi0o4OZe',
-  'xOYElAZn5JfPPndR6PyZ',
+  '0Pj1BhwXrlgK6im2DneR',
+  '0W5wXaIJgkSBFcQyQhLQ',
+  '0ZbUEUKWGXqS0yWlLHqM',
+  '0oJTasUFcwqaA4mAZ2mE',
+  'BFV22QLeqsODukTtaLYs',
+  'CIoWbEySj8SGvMvTJS8d',
+  'DNFq5eiMoSatdslkkOj8',
+  'EMKFj5Lq2t02dzWNEWZ1',
+  'EdxPrt5UnYkRBcLzjj5R',
+  'Q8WBJXFGizH9N0yM8Tqd',
+  'VZIjZQdDoBU0sDnDyFQ4',
+  'YVYrTOG2EgThjjIXa0sU',
+  'ZwSAX40ZvREFgkTbatMZ',
+  'aEArUvoie5WMcwcpmEE8',
+  'hbzZf0fKomJ7xocGVxBd',
+  'hlhXyaSZhEClrRmg0uX4',
+  'zlFTVL8gd0ZEnV5VE34m',
 ];
 
 // Cycle apricorn items weekly
 // Cycle eggs weekly
 // Start cycling Johto mons
 // Once Johto lands, stop with leftovers, fossils, safariball
-// Retire greatball
+// Retire greatball, add sunstone
 const active = [
-  /*{
-  badge: 'potw-encounter-meteorite',
-  egg: 'potw-173'
-},*/ 
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-078',
+  encounter: 'potw-097',
 }, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-120',
+  encounter: 'potw-223',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-206'
+  encounter: 'potw-213'
 }, {
   badge: 'potw-encounter-surfing',
-  encounter: 'potw-131',
+  encounter: 'potw-195',
 }, {
   badge: 'potw-location-cave',
-  encounter: 'potw-042',
+  encounter: 'potw-218',
+}, {
+  badge: 'potw-encounter-headbutt',
+  encounter: 'potw-204'
+}, {
+  badge: 'potw-encounter-egg',
+  egg: 'potw-172'
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
@@ -76,15 +79,7 @@ const active = [
   item: 'waterstone',
 },
 {
-  badge: 'potw-encounter-headbutt',
-  encounter: 'potw-190'
-},
-{
   badge: 'potw-encounter-weirdtree',
-},
-{
-  badge: 'potw-encounter-egg',
-  egg: 'potw-175'
 },
 {
   badge: 'potw-npc-haircutbros'
