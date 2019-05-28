@@ -117,10 +117,10 @@ class BattleBox extends PolymerElement {
 
       <div class="card">
         <h1>Leaderboard</h1>
+        <div id="leaderboardData">Reading data from server...</div>
         <small>
           Leaderboard data is updated every week. Top Pokemon based on last week of usage only.
         </small>
-        <div id="leaderboardData">Reading data from server...</div>
       </div>
 
       <div class="card" style="display: none" id="results">
@@ -304,7 +304,7 @@ class BattleBox extends PolymerElement {
           <tr>
             <td>Top Pokemon</td>
             <td>Most Wins</td>
-            <td>Best Ratio</td>
+            <!--<td>Best Ratio</td>-->
           </tr>
         </thead>
         <tbody>`
@@ -312,7 +312,7 @@ class BattleBox extends PolymerElement {
         html += `<tr>
           <td>${topPokemon[i]}</td>
           <td>${topWins[i].ldap}@ (${topWins[i].wins})</td>
-          <td>${topRatio[i].ldap}@ (${topRatio[i].percent * 100}%)</td>
+          <!--<td>${topRatio[i].ldap}@ (${topRatio[i].percent * 100}%)</td>-->
         </tr>`
       }
       html += `</tbody></table>`
