@@ -11,19 +11,22 @@ const lotteryPrizesMap = {
     'greatball'
   ],
   3: [
-    'safariball',
-    // 'ultraball'
+    // 'safariball',
+    'ultraball'
   ],
   4: [
     'thunderstone',
     'firestone',
     'waterstone',
     'moonstone',
-    'leafstone'
+    'leafstone',
+    'sunstone',
   ],
   5: [
-    // Placeholder for evolutionary hold item
-    'ultraball',
+    'kingsrock',
+    'metalcoat',
+    'dragonscale',
+    'upgrade',
   ],
   6: [
     'masterball',
