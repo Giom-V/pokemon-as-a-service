@@ -55,7 +55,12 @@ class GlobalTradeSystemHistory extends PolymerElement {
         }
         entriesCreated.forEach(entry => {
           const {species, lookingFor, timestampInitiated} = entry
-          const date = new Date(timestampInitiated._seconds * 1000).toDateString()
+          let date
+          if (timestampInitiated._seconds) {
+            date = new Date(timestampInitiated._seconds * 1000).toDateString()
+          } else {
+            date = new Date(timestampInitiated).toDateString()
+          }
           html += `<li>Traded <b>${species}</b> for <b>${lookingFor}</b> on ${date}</li>`
         })
 
@@ -65,7 +70,12 @@ class GlobalTradeSystemHistory extends PolymerElement {
         }
         entriesCompleted.forEach(entry => {
           const {species, lookingFor, timestampCompleted} = entry;
-          const date = new Date(timestampCompleted._seconds * 1000).toDateString()
+          let date
+          if (timestampCompleted._seconds) {
+            date = new Date(timestampCompleted._seconds * 1000).toDateString()
+          } else {
+            date = new Date(timestampCompleted).toDateString()
+          }
           html += `<li>Traded <b>${lookingFor}</b> for <b>${species}</b> on ${date}</li>`
         })
         this.$.tradeList.innerHTML += html
