@@ -143,6 +143,7 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
       items[itemGift] = 1
     }
   } else if (sudowoodoArray.includes(hiddenItem)) {
+    console.log('Sudowoodo')
     // Sudowoodo & squirt bottle
     if (!hiddenItemsFound.includes('s233iymSHWm4HxT3Q2M4')) {
       // You do not have a squirt bottle
@@ -219,6 +220,7 @@ const haircutBrosArray = [
 ];
 
 const foundHiddenItem = async (userId, hiddenItem) => {
+  console.log('Found hidden item', hiddenItem)
   // Check if the user has already gotten this Pokemon
   const doc = await db.collection('users').doc(userId).get()
   const {hiddenItemsFound, items} = doc.data();
@@ -233,6 +235,7 @@ const foundHiddenItem = async (userId, hiddenItem) => {
       // Also add magnet train pass
       hiddenItemsFound.push('C4Nkyuy7Dsdpoutsv3K9')
     } else if (haircutBrosArray.includes(hiddenItem)) {
+      console.log('Haircut')
       const dayOfWeek = new Date().getDay()
       if (dayOfWeek === 0 || dayOfWeek === 3 || dayOfWeek === 5) {
         // Younger brother
