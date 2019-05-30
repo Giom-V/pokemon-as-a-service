@@ -33,6 +33,7 @@ class PokeMart extends PolymerElement {
             background-color: red;
             color: white;
             font-size: 10pt;
+            margin-bottom: 24px;
         }
 
         paper-button[disabled] {
@@ -44,263 +45,244 @@ class PokeMart extends PolymerElement {
         }
       </style>
 
+      <div id="base">
       <div class="card">
         <h1>Pokeballs</h1>
         <div id="items-balls">
-            <img id="item-icon-pokeball" class="item-icon" />
-                x<span id="item-count-pokeball">[[pokeball]]</span>&emsp;
-            <img id="item-icon-greatball" class="item-icon" />
-                x<span id="item-count-greatball">[[greatball]]</span>&emsp;
-            <img id="item-icon-ultraball" class="item-icon" />
-                x<span id="item-count-ultraball">[[ultraball]]</span>&emsp;
-            <img id="item-icon-masterball" class="item-icon" />
-                x<span id="item-count-masterball">[[masterball]]</span>&emsp;
-            
-            <br>
-            <img id="item-icon-safariball" class="item-icon" />
-                x<span id="item-count-safariball">[[safariball]]</span>
-            <img id="item-icon-fastball" class="item-icon" />
-                x<span id="item-count-fastball">[[fastball]]</span>
-            <img id="item-icon-friendball" class="item-icon" />
-                x<span id="item-count-friendball">[[friendball]]</span>
-            <img id="item-icon-heavyball" class="item-icon" />
-                x<span id="item-count-heavyball">[[heavyball]]</span>
-            <img id="item-icon-levelball" class="item-icon" />
-                x<span id="item-count-levelball">[[levelball]]</span>
-            <img id="item-icon-loveball" class="item-icon" />
-                x<span id="item-count-loveball">[[loveball]]</span>
-            <img id="item-icon-lureball" class="item-icon" />
-                x<span id="item-count-lureball">[[lureball]]</span>
-            <img id="item-icon-moonball" class="item-icon" />
-                x<span id="item-count-moonball">[[moonball]]</span>
-            <img id="item-icon-competitionball" class="item-icon" />
-                x<span id="item-count-competitionball">[[competitionball]]</span><br>
+            <img class="item-icon pokeball" />
+                x<span id="item-count-pokeball">0</span>&emsp;
+            <img class="item-icon greatball" />
+                x<span id="item-count-greatball">0</span>&emsp;
+            <img class="item-icon ultraball" />
+                x<span id="item-count-ultraball">0</span>&emsp;
+            <img class="item-icon masterball" />
+                x<span id="item-count-masterball">0</span>&emsp;
+
+            <img class="item-icon safariball" />
+                x<span id="item-count-safariball">0</span>
+            <img class="item-icon fastball" />
+                x<span id="item-count-fastball">0</span>
+            <img class="item-icon friendball" />
+                x<span id="item-count-friendball">0</span>
+            <img class="item-icon heavyball" />
+                x<span id="item-count-heavyball">0</span>
+            <img class="item-icon levelball" />
+                x<span id="item-count-levelball">0</span>
+            <img class="item-icon loveball" />
+                x<span id="item-count-loveball">0</span>
+            <img class="item-icon lureball" />
+                x<span id="item-count-lureball">0</span>
+            <img class="item-icon moonball" />
+                x<span id="item-count-moonball">0</span>
+            <img class="item-icon competitionball" />
+                x<span id="item-count-competitionball">0</span><br>
         </div>
       </div>
 
       <div class="card" id="pokemart">
-        <h1>PokeMart</h1>
+        <h1>Buy</h1>
         <p>You can trade in your Pokeballs for balls that can capture
         stronger and harder-to-find Pokemon species.</p>
 
-        You currently have [[pokeballs]] Pokeball(s).
-        <br><br><br>
-
         <paper-button raised id="mart-great" disabled>
-          Exchange 3 Pokeballs for 1 Great Ball
-        </paper-button><br><br>
+          [[RATES.greatball.price]] <img class='pokeball' />
+          &emsp; ➡ &emsp;
+          1 <img class='greatball' /> (Great Ball)
+        </paper-button><br>
+
         <paper-button raised id="mart-ultra" disabled>
-          Exchange 5 Pokeballs for 1 Ultra Ball
-        </paper-button><br><br>
+          [[RATES.ultraball.price]] <img class='pokeball' />
+          &emsp; ➡ &emsp;
+          1 <img class='ultraball' /> (Ultra Ball)
+        </paper-button><br>
+
         <paper-button raised id="mart-master" disabled>
-          Exchange 8 Pokeballs for 1 Master Ball</paper-button>
-        <br><br>
+          [[RATES.masterball.price]] <img class='pokeball' />
+          &emsp; ➡ &emsp;
+          1 <img class='masterball' /> (Master Ball)
+        </paper-button><br>
+
+        <h2>Hold Items</h2>
+        <paper-button raised id="mart-kingsrock" disabled>
+          [[RATES.kingsrock.price]] <img class='pokeball' />
+          &emsp; ➡ &emsp;
+          1 <img class='kingsrock' /> (King's Rock)
+        </paper-button><br>
+        <paper-button raised id="mart-metalcoat" disabled>
+          [[RATES.metalcoat.price]] <img class='pokeball' />
+          &emsp; ➡ &emsp;
+          1 <img class='metalcoat' /> (Metal Coat)
+        </paper-button><br>
+        <paper-button raised id="mart-dragonscale" disabled>
+          [[RATES.dragonscale.price]] <img class='pokeball' />
+          &emsp; ➡ &emsp;
+          1 <img class='dragonscale' /> (Dragon Scale)
+        </paper-button><br>
+        <paper-button raised id="mart-upgrade" disabled>
+          [[RATES.upgrade.price]] <img class='pokeball' />
+          &emsp; ➡ &emsp;
+          1 <img class='upgrade' /> (Upgrade)
+        </paper-button><br>
       </div>
 
       <div class="card" id="sell">
         <h1>Sell</h1>
         <paper-button raised id="mart-great-inv" disabled>
-        Exchange 1 Great Ball for 3 Pokeballs
-        </paper-button><br><br>
-        <paper-button raised id="mart-ultra-inv" disabled>
-          Exchange 1 Ultra Ball for 5 Pokeballs
-        </paper-button><br><br>
-        <paper-button raised id="mart-master-inv" disabled>
-          Exchange 1 Master Ball for 8 Pokeballs</paper-button>
-        <br><br>
-      </div>
+          1 <img class='greatball' />
+          &emsp; ➡ &emsp;
+          [[RATES.greatball.price]] <img class='pokeball' />
+        </paper-button><br>
 
-      <div class="card" id="kurt">
-        <h1>Kurt, the Pokeball Guru</h1>
+        <paper-button raised id="mart-ultra-inv" disabled>
+          1 <img class='ultraball' />
+          &emsp; ➡ &emsp;
+          [[RATES.ultraball.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <paper-button raised id="mart-master-inv" disabled>
+          1 <img class='masterball' />
+          &emsp; ➡ &emsp;
+          [[RATES.masterball.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <!-- Reference: https://bulbapedia.bulbagarden.net/wiki/Valuable_item -->
+        <h2>Treasure Hunter</h2>
+        <p>The treasure hunter is interested in rare finds.</p>
+
+        <paper-button raised id="mart-tinymushroom-inv" disabled>
+          1 <img class='tinymushroom' />
+          &emsp; ➡ &emsp;
+          [[RATES.tinymushroom.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <paper-button raised id="mart-pearl-inv" disabled>
+          1 <img class='pearl' />
+          &emsp; ➡ &emsp;
+          [[RATES.pearl.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <paper-button raised id="mart-stardust-inv" disabled>
+          1 <img class='stardust' />
+          &emsp; ➡ &emsp;
+          [[RATES.stardust.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <paper-button raised id="mart-bigmushroom-inv" disabled>
+          1 <img class='bigmushroom' />
+          &emsp; ➡ &emsp;
+          [[RATES.bigmushroom.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <paper-button raised id="mart-nugget-inv" disabled>
+          1 <img class='nugget' />
+          &emsp; ➡ &emsp;
+          [[RATES.nugget.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <h2>Kurt, the Pokeball Guru</h2>
         <p>Kurt is an expert on special Pokeballs.</p>
 
         <paper-button raised id="mart-safari-inv" disabled>
-          Exchange 1 Safari Ball for 2 Pokeballs</paper-button>
-          <br><br>
+          1 <img class='safariball' />
+          &emsp; ➡ &emsp;
+          [[RATES.safariball.price]] <img class='pokeball' />
+        </paper-button><br>
           
         <paper-button raised id="mart-fast-inv" disabled>
-          Exchange 1 Fast Ball for 2 Pokeballs</paper-button>
-          <br><br>
+          1 <img class='fastball' />
+          &emsp; ➡ &emsp;
+          [[RATES.fastball.price]] <img class='pokeball' />
+        </paper-button><br>
 
         <paper-button raised id="mart-friend-inv" disabled>
-          Exchange 1 Friend Ball for 2 Pokeballs</paper-button>
-          <br><br>
+          1 <img class='friendball' />
+          &emsp; ➡ &emsp;
+          [[RATES.friendball.price]] <img class='pokeball' />
+        </paper-button><br>
 
         <paper-button raised id="mart-heavy-inv" disabled>
-          Exchange 1 Heavy Ball for 2 Pokeballs</paper-button>
-          <br><br>
+          1 <img class='heavyball' />
+          &emsp; ➡ &emsp;
+          [[RATES.heavyball.price]] <img class='pokeball' />
+        </paper-button><br>
 
         <paper-button raised id="mart-level-inv" disabled>
-          Exchange 1 Level Ball for 2 Pokeballs</paper-button>
-          <br><br>
+          1 <img class='levelball' />
+          &emsp; ➡ &emsp;
+          [[RATES.levelball.price]] <img class='pokeball' />
+        </paper-button><br>
 
         <paper-button raised id="mart-love-inv" disabled>
-          Exchange 1 Love Ball for 2 Pokeballs</paper-button>
-          <br><br>
+          1 <img class='loveball' />
+          &emsp; ➡ &emsp;
+          [[RATES.loveball.price]] <img class='pokeball' />
+        </paper-button><br>
 
         <paper-button raised id="mart-lure-inv" disabled>
-          Exchange 1 Lure Ball for 2 Pokeballs</paper-button>
-          <br><br>
+          1 <img class='lureball' />
+          &emsp; ➡ &emsp;
+          [[RATES.lureball.price]] <img class='pokeball' />
+        </paper-button><br>
 
         <paper-button raised id="mart-moon-inv" disabled>
-          Exchange 1 Moon Ball for 2 Pokeballs</paper-button>
-          <br><br>
+          1 <img class='moonball' />
+          &emsp; ➡ &emsp;
+          [[RATES.moonball.price]] <img class='pokeball' />
+        </paper-button><br>
 
         <paper-button raised id="mart-competition-inv" disabled>
-          Exchange 1 Competition Ball for 2 Pokeballs</paper-button>
-          <br><br>
+          1 <img class='competitionball' />
+          &emsp; ➡ &emsp;
+          [[RATES.competitionball.price]] <img class='pokeball' />
+        </paper-button><br>
       </div>
 
-      <div class="card" id="treasure">
-        <!-- Reference: https://bulbapedia.bulbagarden.net/wiki/Valuable_item -->
-        <h1>Treasure Hunter</h1>
-        <p>The treasure hunter is interested in rare finds.</p>
-
-        <paper-button raised id="mart-tinymushroom" disabled>
-          Exchange 1 Tinymushroom for 2 Pokeballs</paper-button>
-          <br><br>
-
-        <paper-button raised id="mart-bigmushroom" disabled>
-          Exchange 1 Bigmushroom for 3 Pokeballs</paper-button>
-          <br><br>
-
-        <paper-button raised id="mart-nugget" disabled>
-          Exchange 1 Nugget for 3 Pokeballs</paper-button>
-          <br><br>
-
-        <paper-button raised id="mart-pearl" disabled>
-          Exchange 1 Pearl for 2 Pokeballs</paper-button>
-          <br><br>
-
-        <paper-button raised id="mart-stardust" disabled>
-          Exchange 1 bag of stardust for 2 Pokeballs</paper-button>
-          <br><br>
       </div>
     `;
   }
 
-  static get properties() {
-    return {
-      pokeball: {
-        type: Number,
-        value: 0,
-      },
-      greatball: {
-        type: Number,
-        value: 0,
-      },
-      ultraball: {
-        type: Number,
-        value: 0,
-      },
-      masterball: {
-        type: Number,
-        value: 0
-      },
-      safariball: {
-        type: Number,
-        value: 0
-      },
-      fastball: {
-        type: Number,
-        value: 0
-      },
-      friendball: {
-        type: Number,
-        value: 0
-      },
-      heavyball: {
-        type: Number,
-        value: 0
-      },
-      levelball: {
-        type: Number,
-        value: 0
-      },
-      loveball: {
-        type: Number,
-        value: 0,
-      },
-      lureball: {
-        type: Number,
-        value: 0,
-      },
-      moonball: {
-        type: Number,
-        value: 0
-      },
-      competitionball: {
-        type: Number,
-        value: 0
-      },
-      tinymushroom: {
-        type: Number,
-        value: 0
-      },
-      bigmushroom: {
-        type: Number,
-        value: 0
-      },
-      nugget: {
-        type: Number,
-        value: 0,
-      },
-      pearl: {
-        type: Number,
-        value: 0,
-      },
-      stardust: {
-        type: Number,
-        value: 0,
-      },
-      RATE_GREAT: {
-        type: Number,
-        value: 3,
-      },
-      RATE_ULTRA: {
-        type: Number,
-        value: 5,
-      },
-      RATE_MASTER: {
-        type: Number,
-        value: 8,
-      },
-    }
-  }
+  static get properties() {}
 
   updateBag(userData) {
     const {items} = userData;
 
     for (const [key, value] of Object.entries(items)) {
       this[key] = value
+      if (this.$[`item-count-${key}`]) {
+        this.$[`item-count-${key}`].innerText = value
+      }
     }
 
     this.updateMartItems();
   }
 
   updateMartItems() {
-    this.$['mart-great'].disabled = (this.pokeball < this.RATE_GREAT);
-    this.$['mart-ultra'].disabled = (this.pokeball < this.RATE_ULTRA);
-    this.$['mart-master'].disabled = (this.pokeball < this.RATE_MASTER);
+    this.$['mart-great'].disabled = (this.pokeball < this.RATES.greatball.price);
+    this.$['mart-ultra'].disabled = (this.pokeball < this.RATES.ultraball.price);
+    this.$['mart-master'].disabled = (this.pokeball < this.RATES.masterball.price);
+    this.$['mart-kingsrock'].disabled = (this.pokeball < this.RATES.kingsrock.price);
+    this.$['mart-metalcoat'].disabled = (this.pokeball < this.RATES.metalcoat.price);
+    this.$['mart-dragonscale'].disabled = (this.pokeball < this.RATES.dragonscale.price);
+    this.$['mart-upgrade'].disabled = (this.pokeball < this.RATES.upgrade.price);
 
-    this.$['mart-great-inv'].disabled = (this.greatball < 1);
-    this.$['mart-ultra-inv'].disabled = (this.ultraball < 1);
-    this.$['mart-master-inv'].disabled = (this.masterball < 1);
-    this.$['mart-safari-inv'].disabled = (this.safariball < 1);
-    this.$['mart-fast-inv'].disabled = (this.fastball < 1);
-    this.$['mart-friend-inv'].disabled = (this.friendball < 1);
-    this.$['mart-heavy-inv'].disabled = (this.heavyball < 1);
-    this.$['mart-level-inv'].disabled = (this.levelball < 1);
-    this.$['mart-love-inv'].disabled = (this.loveball < 1);
-    this.$['mart-lure-inv'].disabled = (this.lureball < 1);
-    this.$['mart-moon-inv'].disabled = (this.moonball < 1);
-    this.$['mart-competition-inv'].disabled = (this.competitionball < 1);
+    this.$['mart-great-inv'].disabled = (!this.greatball || this.greatball < 1);
+    this.$['mart-ultra-inv'].disabled = (!this.ultraball || this.ultraball < 1);
+    this.$['mart-master-inv'].disabled = (!this.masterball || this.masterball < 1);
+    this.$['mart-safari-inv'].disabled = (!this.safariball || this.safariball < 1);
+    this.$['mart-fast-inv'].disabled = (!this.fastball || this.fastball < 1);
+    this.$['mart-friend-inv'].disabled = (!this.friendball || this.friendball < 1);
+    this.$['mart-heavy-inv'].disabled = (!this.heavyball || this.heavyball < 1);
+    this.$['mart-level-inv'].disabled = (!this.levelball || this.levelball < 1);
+    this.$['mart-love-inv'].disabled = (!this.loveball || this.loveball < 1);
+    this.$['mart-lure-inv'].disabled = (!this.lureball || this.lureball < 1);
+    this.$['mart-moon-inv'].disabled = (!this.moonball || this.moonball < 1);
+    this.$['mart-competition-inv'].disabled = (!this.competitionball || this.competitionball < 1);
 
-    this.$['mart-tinymushroom'].disabled = (this.tinymushroom < 1);
-    this.$['mart-bigmushroom'].disabled = (this.bigmushroom < 1);
-    this.$['mart-nugget'].disabled = (this.nugget < 1);
-    this.$['mart-pearl'].disabled = (this.pearl < 1);
-    this.$['mart-stardust'].disabled = (this.stardust < 1);
+    this.$['mart-tinymushroom-inv'].disabled = (!this.tinymushroom || this.tinymushroom < 1);
+    this.$['mart-bigmushroom-inv'].disabled = (!this.bigmushroom || this.bigmushroom < 1);
+    this.$['mart-nugget-inv'].disabled = (!this.nugget || this.nugget < 1);
+    this.$['mart-pearl-inv'].disabled = (!this.pearl || this.pearl < 1);
+    this.$['mart-stardust-inv'].disabled = (!this.stardust || this.stardust < 1);
   }
 
   getItemIcon(key) {
@@ -310,19 +292,48 @@ class PokeMart extends PolymerElement {
   }
 
   loadPokeballIcons() {
-    this.$['item-icon-pokeball'].src = this.getItemIcon('potw-item-pokeball')
-    this.$['item-icon-greatball'].src = this.getItemIcon('potw-item-greatball');
-    this.$['item-icon-ultraball'].src = this.getItemIcon('potw-item-ultraball');
-    this.$['item-icon-masterball'].src = this.getItemIcon('potw-item-masterball');
-    this.$['item-icon-safariball'].src = this.getItemIcon('potw-item-safariball');
-    this.$['item-icon-fastball'].src = this.getItemIcon('potw-item-fastball');
-    this.$['item-icon-friendball'].src = this.getItemIcon('potw-item-friendball');
-    this.$['item-icon-heavyball'].src = this.getItemIcon('potw-item-heavyball');
-    this.$['item-icon-levelball'].src = this.getItemIcon('potw-item-levelball');
-    this.$['item-icon-loveball'].src = this.getItemIcon('potw-item-loveball');
-    this.$['item-icon-lureball'].src = this.getItemIcon('potw-item-lureball');
-    this.$['item-icon-moonball'].src = this.getItemIcon('potw-item-moonball');
-    this.$['item-icon-competitionball'].src = this.getItemIcon('potw-item-competitionball');
+    const icons = [
+      'pokeball',
+      'greatball',
+      'ultraball',
+      'masterball',
+      'safariball',
+      'fastball',
+      'friendball',
+      'heavyball',
+      'levelball',
+      'lureball',
+      'loveball',
+      'moonball',
+      'competitionball',
+      'tinymushroom',
+      'bigmushroom',
+      'nugget',
+      'pearl',
+      'stardust',
+      'kingsrock',
+      'metalcoat',
+      'dragonscale',
+      'upgrade',
+    ]
+
+    icons.forEach(icon => {
+      this.$['base'].querySelectorAll(`img.${icon}`).forEach(element => {
+        element.src = this.getItemIcon(`potw-item-${icon}`)
+      })
+
+      if (this.$[`mart-${icon}`]) {
+        this.$[`mart-${icon}`].onclick = () => {
+          this.exchange(icon);
+        };
+      }
+
+      if (this.$[`mart-${icon}-inv`]) {
+        this.$[`mart-${icon}-inv`].onclick = () => {
+          this.exchangeInverse(icon);
+        };
+      }
+    })
   }
 
   exchange(type) {
@@ -343,86 +354,114 @@ class PokeMart extends PolymerElement {
     })
   }
 
-  exchangeGreat() {
-    this.exchange('greatball')
-  }
-
-  exchangeUltra() {
-    this.exchange('ultraball')
-  }
-
-  exchangeMaster() {
-    this.exchange('masterball')
-  }
-
   ready() {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
 
+    this.RATES = {
+      // Pokeballs
+      greatball: {
+        price: 3,
+        exchange: 'BS'
+      },
+      safariball: {
+        price: 2,
+        exchange: 'BS'
+      },
+      ultraball: {
+        price: 5,
+        exchange: 'BS'
+      },
+      masterball: {
+        price: 8,
+        exchange: 'BS'
+      },
+      fastball: {
+        price: 2,
+        exchange: 'S'
+      },
+      friendball: {
+        price: 2,
+        exchange: 'S'
+      },
+      heavyball: {
+        price: 2,
+        exchange: 'S'
+      },
+      levelball: {
+        price: 2,
+        exchange: 'S'
+      },
+      loveball: {
+        price: 2,
+        exchange: 'S'
+      },
+      lureball: {
+        price: 2,
+        exchange: 'S' 
+      },
+      moonball: {
+        price: 2,
+        exchange: 'S'
+      },
+      competitionball: {
+        price: 2,
+        exchange: 'S'
+      },
+      // Treasure
+      tinymushroom: {
+        price: 2,
+        exchange: 'S'
+      },
+      bigmushroom: {
+        price: 3,
+        exchange: 'S'
+      },
+      nugget: {
+        price: 3,
+        exchange: 'S'
+      },
+      bignugget: {
+        price: 4,
+        exchange: 'S'
+      },
+      pearl: {
+        price: 2,
+        exchange: 'S'
+      },
+      bigpearl: {
+        price: 4,
+        exchange: 'S'
+      },
+      stardust: {
+        price: 2,
+        exchange: 'S'
+      },
+      starpiece: {
+        price: 2,
+        exchange: 'S'
+      },
+      // Hold items
+      kingsrock: {
+        price: 48,
+        exchange: 'BS'
+      },
+      metalcoat: {
+        price: 48,
+        exchange: 'BS'
+      },
+      dragonscale: {
+        price: 96,
+        exchange: 'BS'
+      },
+      upgrade: {
+        price: 96,
+        exchange: 'BS'
+      },
+    }
+
     this.loadPokeballIcons();
-
-    this.$['mart-great'].onclick = () => {
-      this.exchangeGreat();
-    };
-    this.$['mart-ultra'].onclick = () => {
-      this.exchangeUltra();
-    };
-    this.$['mart-master'].onclick = () => {
-      this.exchangeMaster();
-    }
-
-    this.$['mart-great-inv'].onclick = () => {
-      this.exchangeInverse('greatball');
-    };
-    this.$['mart-ultra-inv'].onclick = () => {
-      this.exchangeInverse('ultraball');
-    };
-    this.$['mart-master-inv'].onclick = () => {
-      this.exchangeInverse('masterball');
-    }
-    this.$['mart-safari-inv'].onclick = () => {
-      this.exchangeInverse('safariball');
-    }
-    this.$['mart-fast-inv'].onclick = () => {
-      this.exchangeInverse('fastball');
-    }
-    this.$['mart-friend-inv'].onclick = () => {
-      this.exchangeInverse('friendball');
-    }
-    this.$['mart-heavy-inv'].onclick = () => {
-      this.exchangeInverse('heavyball');
-    }
-    this.$['mart-level-inv'].onclick = () => {
-      this.exchangeInverse('levelball');
-    }
-    this.$['mart-love-inv'].onclick = () => {
-      this.exchangeInverse('loveball');
-    }
-    this.$['mart-lure-inv'].onclick = () => {
-      this.exchangeInverse('lureball');
-    }
-    this.$['mart-moon-inv'].onclick = () => {
-      this.exchangeInverse('moonball');
-    }
-    this.$['mart-competition-inv'].onclick = () => {
-      this.exchangeInverse('competitionball');
-    }
-    this.$['mart-tinymushroom'].onclick = () => {
-      this.exchangeInverse('tinymushroom');
-    }
-    this.$['mart-bigmushroom'].onclick = () => {
-      this.exchangeInverse('bigmushroom');
-    }
-    this.$['mart-nugget'].onclick = () => {
-      this.exchangeInverse('nugget');
-    }
-    this.$['mart-pearl'].onclick = () => {
-      this.exchangeInverse('pearl');
-    }
-    this.$['mart-stardust'].onclick = () => {
-      this.exchangeInverse('stardust');
-    }
   }
 }
 
