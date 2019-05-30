@@ -1,11 +1,38 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
+import { EOVERFLOW } from 'constants';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
 const Utils = require('./utils')
 
-const itemTransformationMap = {
+export interface ItemEntry {
+  item: string
+  userId: string
+  target?: string
+  seekingPkmn?: string
+  offeredPkmn?: string
+  timestamp: FirebaseFirestore.FieldValue | number
+}
+
+interface EvolutionEntry {
+  badge: string,
+  name1: string,
+  name2: string,
+}
+
+type EvolutionEntryFunction = (hours: number) => EvolutionEntry
+
+export interface ItemTransformationMap {
+  [key: string]: {
+    usable: (target: string, currentPokemon?: string[]) => boolean,
+    pokemon: {
+      [pkmnId: string]: EvolutionEntry | EvolutionEntryFunction
+    }
+  }
+}
+
+const itemTransformationMap: ItemTransformationMap = {
   firestone: {
     usable: (target) => {
       return [
@@ -15,21 +42,23 @@ const itemTransformationMap = {
         'potw-513',
       ].indexOf(target) > -1
     },
-    'potw-037': {
-      badge: 'potw-038',
-      name1: 'Vulpix',
-      name2: 'Ninetales'
-    },
-    'potw-058': {
-      badge: 'potw-059',
-      name1: 'Growlithe',
-      name2: 'Arcanine'
-    },
-    'potw-133': {
-      badge: 'potw-136',
-      name1: 'Eevee',
-      name2: 'Flareon',
-    },
+    pokemon: {
+      'potw-037': {
+        badge: 'potw-038',
+        name1: 'Vulpix',
+        name2: 'Ninetales'
+      },
+      'potw-058': {
+        badge: 'potw-059',
+        name1: 'Growlithe',
+        name2: 'Arcanine'
+      },
+      'potw-133': {
+        badge: 'potw-136',
+        name1: 'Eevee',
+        name2: 'Flareon',
+      },
+    }
   },
   leafstone: {
     usable: (badge) => {
@@ -41,21 +70,23 @@ const itemTransformationMap = {
         'potw-511',
       ].indexOf(badge) > -1
     },
-    'potw-044': {
-      badge: 'potw-045',
-      name1: 'Gloom',
-      name2: 'Vileplume',
-    },
-    'potw-070': {
-      badge: 'potw-071',
-      name1: 'Weepinbell',
-      name2: 'Victreebel',
-    },
-    'potw-102': {
-      badge: 'potw-103',
-      name1: 'Exeggcute',
-      name2: 'Exeggutor',
-    },
+    pokemon: {
+      'potw-044': {
+        badge: 'potw-045',
+        name1: 'Gloom',
+        name2: 'Vileplume',
+      },
+      'potw-070': {
+        badge: 'potw-071',
+        name1: 'Weepinbell',
+        name2: 'Victreebel',
+      },
+      'potw-102': {
+        badge: 'potw-103',
+        name1: 'Exeggcute',
+        name2: 'Exeggutor',
+      },
+    }
   },
   thunderstone: {
     usable: (target) => {
@@ -64,15 +95,17 @@ const itemTransformationMap = {
         'potw-133',
       ].indexOf(target) > -1
     },
-    'potw-025': {
-      badge: 'potw-026',
-      name1: 'Pikachu',
-      name2: 'Raichu'
-    },
-    'potw-133': {
-      badge: 'potw-135',
-      name1: 'Eevee',
-      name2: 'Jolteon',
+    pokemon: {
+      'potw-025': {
+        badge: 'potw-026',
+        name1: 'Pikachu',
+        name2: 'Raichu'
+      },
+      'potw-133': {
+        badge: 'potw-135',
+        name1: 'Eevee',
+        name2: 'Jolteon',
+      }
     }
   },
   waterstone: {
@@ -86,26 +119,28 @@ const itemTransformationMap = {
         'potw-515',
       ].indexOf(badge) > -1
     },
-    'potw-061': {
-      badge: 'potw-062',
-      name1: 'Poliwhirl',
-      name2: 'Poliwrath',
-    },
-    'potw-090': {
-      badge: 'potw-091',
-      name1: 'Shellder',
-      name2: 'Cloyster'
-    },
-    'potw-120': {
-      badge: 'potw-121',
-      name1: 'Staryu',
-      name2: 'Starmie'
-    },
-    'potw-133': {
-      badge: 'potw-134',
-      name1: 'Eevee',
-      name2: 'Vaporeon',
-    },
+    pokemon: {
+      'potw-061': {
+        badge: 'potw-062',
+        name1: 'Poliwhirl',
+        name2: 'Poliwrath',
+      },
+      'potw-090': {
+        badge: 'potw-091',
+        name1: 'Shellder',
+        name2: 'Cloyster'
+      },
+      'potw-120': {
+        badge: 'potw-121',
+        name1: 'Staryu',
+        name2: 'Starmie'
+      },
+      'potw-133': {
+        badge: 'potw-134',
+        name1: 'Eevee',
+        name2: 'Vaporeon',
+      },
+    }
   },
   moonstone: {
     usable: (badge) => {
@@ -118,36 +153,38 @@ const itemTransformationMap = {
         'potw-517',
       ].indexOf(badge) > -1
     },
-    'potw-030': {
-      badge: 'potw-031',
-      name1: 'Nidorina',
-      name2: 'Nidoqueen',
-    },
-    'potw-033': {
-      badge: 'potw-034',
-      name1: 'Nidorino',
-      name2: 'Nidoking',
-    },
-    'potw-035': {
-      badge: 'potw-036',
-      name1: 'Clefairy',
-      name2: 'Clefable',
-    },
-    'potw-039': {
-      badge: 'potw-040',
-      name1: 'Jigglypuff',
-      name2: 'Wigglytuff',
-    },
-    'potw-300': {
-      badge: 'potw-301',
-      name1: 'Skitty',
-      name2: 'Delcatty',
-    },
-    'potw-517': {
-      badge: 'potw-517',
-      name1: 'Munna',
-      name2: 'Musharna',
-    },
+    pokemon: {
+      'potw-030': {
+        badge: 'potw-031',
+        name1: 'Nidorina',
+        name2: 'Nidoqueen',
+      },
+      'potw-033': {
+        badge: 'potw-034',
+        name1: 'Nidorino',
+        name2: 'Nidoking',
+      },
+      'potw-035': {
+        badge: 'potw-036',
+        name1: 'Clefairy',
+        name2: 'Clefable',
+      },
+      'potw-039': {
+        badge: 'potw-040',
+        name1: 'Jigglypuff',
+        name2: 'Wigglytuff',
+      },
+      'potw-300': {
+        badge: 'potw-301',
+        name1: 'Skitty',
+        name2: 'Delcatty',
+      },
+      'potw-517': {
+        badge: 'potw-517',
+        name1: 'Munna',
+        name2: 'Musharna',
+      },
+    }
   },
   sunstone: {
     usable: (badge) => {
@@ -159,30 +196,32 @@ const itemTransformationMap = {
         'potw-694',
       ].includes(badge)
     },
-    'potw-044': {
-      badge: 'potw-182',
-      name1: 'Gloom',
-      name2: 'Bellossom'
-    },
-    'potw-191': {
-      badge: 'potw-192',
-      name1: 'Sunkern',
-      name2: 'Sunflora'
-    },
-    'potw-546': {
-      badge: 'potw-547',
-      name1: 'Cottonee',
-      name2: 'Whimsicott',
-    },
-    'potw-548': {
-      badge: 'potw-549',
-      name1: 'Petilil',
-      name2: 'Lilligant',
-    },
-    'potw-694': {
-      badge: 'potw-695',
-      name1: 'Helioptile',
-      name2: 'Heliolisk',
+    pokemon: {
+      'potw-044': {
+        badge: 'potw-182',
+        name1: 'Gloom',
+        name2: 'Bellossom'
+      },
+      'potw-191': {
+        badge: 'potw-192',
+        name1: 'Sunkern',
+        name2: 'Sunflora'
+      },
+      'potw-546': {
+        badge: 'potw-547',
+        name1: 'Cottonee',
+        name2: 'Whimsicott',
+      },
+      'potw-548': {
+        badge: 'potw-549',
+        name1: 'Petilil',
+        name2: 'Lilligant',
+      },
+      'potw-694': {
+        badge: 'potw-695',
+        name1: 'Helioptile',
+        name2: 'Heliolisk',
+      }
     }
   },
   protein: {
@@ -191,10 +230,12 @@ const itemTransformationMap = {
         'potw-236'
       ].includes(badge)
     },
-    'potw-236': {
-      badge: 'potw-106',
-      name1: 'Tyrogue',
-      name2: 'Hitmonlee',
+    pokemon: {
+      'potw-236': {
+        badge: 'potw-106',
+        name1: 'Tyrogue',
+        name2: 'Hitmonlee',
+      }
     }
   },
   calcium: {
@@ -203,10 +244,12 @@ const itemTransformationMap = {
         'potw-236'
       ].includes(badge)
     },
-    'potw-236': {
-      badge: 'potw-106',
-      name1: 'Tyrogue',
-      name2: 'Hitmonlee',
+    pokemon: {
+      'potw-236': {
+        badge: 'potw-106',
+        name1: 'Tyrogue',
+        name2: 'Hitmonlee',
+      }
     }
   },
   iron: {
@@ -215,10 +258,12 @@ const itemTransformationMap = {
         'potw-236'
       ].includes(badge)
     },
-    'potw-236': {
-      badge: 'potw-107',
-      name1: 'Tyrogue',
-      name2: 'Hitmonchan',
+    pokemon: {
+      'potw-236': {
+        badge: 'potw-107',
+        name1: 'Tyrogue',
+        name2: 'Hitmonchan',
+      }
     }
   },
   zinc: {
@@ -227,10 +272,12 @@ const itemTransformationMap = {
         'potw-236'
       ].includes(badge)
     },
-    'potw-236': {
-      badge: 'potw-107',
-      name1: 'Tyrogue',
-      name2: 'Hitmonchan',
+    pokemon: {
+      'potw-236': {
+        badge: 'potw-107',
+        name1: 'Tyrogue',
+        name2: 'Hitmonchan',
+      }
     }
   },
   hpup: {
@@ -239,10 +286,12 @@ const itemTransformationMap = {
         'potw-236'
       ].includes(badge)
     },
-    'potw-236': {
-      badge: 'potw-237',
-      name1: 'Tyrogue',
-      name2: 'Hitmontop',
+    pokemon: {
+      'potw-236': {
+        badge: 'potw-237',
+        name1: 'Tyrogue',
+        name2: 'Hitmontop',
+      }
     }
   },
   carbos: {
@@ -251,10 +300,12 @@ const itemTransformationMap = {
         'potw-236'
       ].includes(badge)
     },
-    'potw-236': {
-      badge: 'potw-237',
-      name1: 'Tyrogue',
-      name2: 'Hitmontop',
+    pokemon: {
+      'potw-236': {
+        badge: 'potw-237',
+        name1: 'Tyrogue',
+        name2: 'Hitmontop',
+      }
     }
   },
   pomeg: {
@@ -274,50 +325,52 @@ const itemTransformationMap = {
         'potw-175',
       ].includes(badge)
     },
-    'potw-042': {
-      badge: 'potw-169',
-      name1: 'Golbat',
-      name2: 'Crobat',
-    },
-    'potw-113': {
-      badge: 'potw-242',
-      name1: 'Chansey',
-      name2: 'Blissey',
-    },
-    'potw-133': (hours) => {
-      if (hours > 6 && hours < 18) {
-        return {
-          badge: 'potw-196',
-          name1: 'Eevee',
-          name2: 'Espeon'
+    pokemon: {
+      'potw-042': {
+        badge: 'potw-169',
+        name1: 'Golbat',
+        name2: 'Crobat',
+      },
+      'potw-113': {
+        badge: 'potw-242',
+        name1: 'Chansey',
+        name2: 'Blissey',
+      },
+      'potw-133': (hours) => {
+        if (hours > 6 && hours < 18) {
+          return {
+            badge: 'potw-196',
+            name1: 'Eevee',
+            name2: 'Espeon'
+          }
+        } else {
+          return {
+            badge: 'potw-197',
+            name1: 'Eevee',
+            name2: 'Umbreon'
+          }
         }
-      } else {
-        return {
-          badge: 'potw-197',
-          name1: 'Eevee',
-          name2: 'Umbreon'
-        }
+      },
+      'potw-172': {
+        badge: 'potw-025',
+        name1: 'Pichu',
+        name2: 'Pikachu',
+      },
+      'potw-173': {
+        badge: 'potw-035',
+        name1: 'Cleffa',
+        name2: 'Clefairy',
+      },
+      'potw-174': {
+        badge: 'potw-039',
+        name1: 'Igglybuff',
+        name2: 'Jigglypuff',
+      },
+      'potw-175': {
+        badge: 'potw-176',
+        name1: 'Togepi',
+        name2: 'Togetic',
       }
-    },
-    'potw-172': {
-      badge: 'potw-025',
-      name1: 'Pichu',
-      name2: 'Pikachu',
-    },
-    'potw-173': {
-      badge: 'potw-035',
-      name1: 'Cleffa',
-      name2: 'Clefairy',
-    },
-    'potw-174': {
-      badge: 'potw-039',
-      name1: 'Igglybuff',
-      name2: 'Jigglypuff',
-    },
-    'potw-175': {
-      badge: 'potw-176',
-      name1: 'Togepi',
-      name2: 'Togetic',
     }
   },
   kelpsy: {
@@ -337,55 +390,63 @@ const itemTransformationMap = {
         'potw-175',
       ].includes(badge)
     },
-    'potw-042': {
-      badge: 'potw-169',
-      name1: 'Golbat',
-      name2: 'Crobat',
-    },
-    'potw-113': {
-      badge: 'potw-242',
-      name1: 'Chansey',
-      name2: 'Blissey',
-    },
-    'potw-133': (hours) => {
-      if (hours > 6 && hours < 18) {
-        return {
-          badge: 'potw-196',
-          name1: 'Eevee',
-          name2: 'Espeon'
+    pokemon: {
+      'potw-042': {
+        badge: 'potw-169',
+        name1: 'Golbat',
+        name2: 'Crobat',
+      },
+      'potw-113': {
+        badge: 'potw-242',
+        name1: 'Chansey',
+        name2: 'Blissey',
+      },
+      'potw-133': (hours) => {
+        if (hours > 6 && hours < 18) {
+          return {
+            badge: 'potw-196',
+            name1: 'Eevee',
+            name2: 'Espeon'
+          }
+        } else {
+          return {
+            badge: 'potw-197',
+            name1: 'Eevee',
+            name2: 'Umbreon'
+          }
         }
-      } else {
-        return {
-          badge: 'potw-197',
-          name1: 'Eevee',
-          name2: 'Umbreon'
-        }
+      },
+      'potw-172': {
+        badge: 'potw-025',
+        name1: 'Pichu',
+        name2: 'Pikachu',
+      },
+      'potw-173': {
+        badge: 'potw-035',
+        name1: 'Cleffa',
+        name2: 'Clefairy',
+      },
+      'potw-174': {
+        badge: 'potw-039',
+        name1: 'Igglybuff',
+        name2: 'Jigglypuff',
+      },
+      'potw-175': {
+        badge: 'potw-176',
+        name1: 'Togepi',
+        name2: 'Togetic',
       }
-    },
-    'potw-172': {
-      badge: 'potw-025',
-      name1: 'Pichu',
-      name2: 'Pikachu',
-    },
-    'potw-173': {
-      badge: 'potw-035',
-      name1: 'Cleffa',
-      name2: 'Clefairy',
-    },
-    'potw-174': {
-      badge: 'potw-039',
-      name1: 'Igglybuff',
-      name2: 'Jigglypuff',
-    },
-    'potw-175': {
-      badge: 'potw-176',
-      name1: 'Togepi',
-      name2: 'Togetic',
     }
   },
 }
 
-exports.use_item = functions.https.onCall(async (data, context) => {
+interface UseItemRequest {
+  item: string,
+  target: string,
+  hours: number
+}
+
+exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) => {
   const userId = context.auth.uid
   const {item, target, hours} = data
   console.log(`Use ${item} on ${target} at ${hours} hours`)
@@ -413,11 +474,12 @@ exports.use_item = functions.https.onCall(async (data, context) => {
 
     const index = currentBadges.indexOf(target)
     let transform;
-    if (typeof itemTransformationMap[item][target] === 'object') {
-      transform = itemTransformationMap[item][target]
+    if (typeof itemTransformationMap[item].pokemon[target] === 'object') {
+      transform = itemTransformationMap[item].pokemon[target]
     } else {
       // Evaluate based on the time.
-      transform = itemTransformationMap[item][target](hours)
+      const evoFunction = itemTransformationMap[item].pokemon[target] as EvolutionEntryFunction
+      transform = evoFunction(hours)
     }
     currentBadges[index] = transform.badge
 
@@ -426,20 +488,23 @@ exports.use_item = functions.https.onCall(async (data, context) => {
       currentBadges
     })
 
-    await db.collection('items-history').add({
+    const itemEntry: ItemEntry = {
       item,
       userId,
       target,
       timestamp: FieldValue.serverTimestamp(),
-    })
+    }
+    await db.collection('items-history').add(itemEntry)
 
     // As a temporary measure, invalidate the adventureLog
     try {
+      itemEntry.timestamp = new Date().getTime()
       await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
-        upToDate: false
+        upToDate: true,
+        items: FieldValue.arrayUnion(itemEntry)
       })
     } catch (e) {
-      console.warn('User does not have an adventure log')
+      console.warn('Items - User does not have an adventure log', e)
     }
 
     return {

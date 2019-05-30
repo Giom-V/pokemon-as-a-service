@@ -393,6 +393,15 @@ const typeMatchup: MatchupChart = {
   }
 }
 
+interface BattleBoxEntry {
+  species: string
+  opponent: string
+  result: 1 | 2 | 3 | number
+  timestamp: FirebaseFirestore.FieldValue | number,
+  userId: string,
+  docId?: string
+}
+
 // Some people have records ~100 wins / 3 weeks
 const BATTLE_BOX_PRIZES = {
   TIER_A: 30,
@@ -832,7 +841,7 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
   battleBoxRecord[match.matchResult]++
 
   // Create a new match DB entry
-  const battleBoxEntry = {
+  const battleBoxEntry: BattleBoxEntry = {
     userId,
     timestamp: FieldValue.serverTimestamp(),
     species,
@@ -874,12 +883,15 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
   // As a temporary measure, invalidate the adventureLog
   try {
     battleBoxEntry['docId'] = battleBoxRef.id
+    // FieldValue.serverTimestamp() cannot be used inside of an array.
+    battleBoxEntry['timestamp'] = new Date().getTime()
+    console.log('Add to adventure log for', userId, battleBoxEntry)
     await db.collection('users').doc(userId).collection('adventureLog').doc('battleBox').update({
       upToDate: true,
       docs: FieldValue.arrayUnion(battleBoxEntry)
     })
   } catch (e) {
-    console.warn('User does not have an adventure log')
+    console.warn('Battle frontier - User does not have an adventure log', e)
   }
 
   // Present value & log to user
@@ -922,9 +934,14 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
 
   let html = ''
   for (const battle of boxSnapshotDocs) {
-    const dateString = battle.timestamp ?
-      new Date(battle.timestamp._seconds * 1000).toDateString() :
-      ''
+    let dateString;
+    if (battle.timestamp._seconds) {
+      // Type of Timestamp
+      dateString = new Date(battle.timestamp._seconds * 1000).toDateString()
+    } else if (battle.timestamp) {
+      // Type of Number
+      dateString = new Date(battle.timestamp).toDateString()
+    }
     if (!battle.timestamp) {
       console.warn('Something went weird with the battle timestamp',
         battle,
