@@ -31,6 +31,10 @@ class MyBag extends PolymerElement {
         #items-items .item-icon, #items-berry .item-icon {
           cursor: pointer;
         }
+
+        .card i {
+          font-size: small;
+        }
       </style>
 
       <div class="card">
@@ -40,26 +44,31 @@ class MyBag extends PolymerElement {
 
       <div class="card">
         <h1>Pokeballs</h1>
+        <i>Use Pokeballs <a href='/encounters'>to catch Pokemon</a></i>
         <div id='items-balls'></div>
       </div>
 
       <div class="card">
         <h1>Items</h1>
+        <i>These items can have unique effects on some Pokemon</i>
         <div id='items-items'></div>
       </div>
 
       <div class="card">
         <h1>Berries</h1>
+        <i>Berries can have a variety of effects on a Pokemon</i>
         <div id='items-berry'></div>
       </div>
 
-      <!--<div class="card">
+      <div class="card">
         <h1>Hold Items</h1>
+        <i>Let your Pokemon hold an item while trading and something special might happen</i>
         <div id='items-hold'></div>
-      </div>-->
+      </div>
 
       <div class="card">
         <h1>Treasure</h1>
+        <i>Rare items that can go for a high price at the <a href='/mart'>Mart</a></i>
         <div id='items-treasure'></div>
       </div>
     `;
@@ -98,6 +107,9 @@ class MyBag extends PolymerElement {
           calcium: 'items',
 
           kingsrock: 'hold',
+          metalcoat: 'hold',
+          dragonscale: 'hold',
+          upgrade: 'hold',
 
           tinymushroom: 'treasure',
           bigmushroom: 'treasure',
@@ -150,7 +162,7 @@ class MyBag extends PolymerElement {
 
     this.$['items-balls'].innerHTML = htmlOuts['balls'];
     this.$['items-items'].innerHTML = htmlOuts['items'];
-    // this.$['items-hold'].innerHTML = htmlOuts['hold'];
+    this.$['items-hold'].innerHTML = htmlOuts['hold'];
     this.$['items-treasure'].innerHTML = htmlOuts['treasure'];
     this.$['items-berry'].innerHTML = htmlOuts['berry'];
 
