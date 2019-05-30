@@ -4,26 +4,113 @@ import * as admin from 'firebase-admin'
 const db = admin.firestore()
 const Utils = require('./utils')
 
-const RATES = {
+interface Rate {
+  [key: string]: {
+    price: number,
+    exchange: 'B' | 'S' | 'BS' // Buy and/or sell
+  }
+}
+
+const RATES: Rate = {
   // Pokeballs
-  greatball:       3,
-  safariball:      2,
-  ultraball:       5,
-  masterball:      8,
-  fastball:        2,
-  friendball:      2,
-  heavyball:       2,
-  levelball:       2,
-  loveball:        2,
-  lureball:        2,
-  moonball:        2,
-  competitionball: 2,
+  greatball: {
+    price: 3,
+    exchange: 'BS'
+  },
+  safariball: {
+    price: 2,
+    exchange: 'BS'
+  },
+  ultraball: {
+    price: 5,
+    exchange: 'BS'
+  },
+  masterball: {
+    price: 8,
+    exchange: 'BS'
+  },
+  fastball: {
+    price: 2,
+    exchange: 'S'
+  },
+  friendball: {
+    price: 2,
+    exchange: 'S'
+  },
+  heavyball: {
+    price: 2,
+    exchange: 'S'
+  },
+  levelball: {
+    price: 2,
+    exchange: 'S'
+  },
+  loveball: {
+    price: 2,
+    exchange: 'S'
+  },
+  lureball: {
+    price: 2,
+    exchange: 'S' 
+  },
+  moonball: {
+    price: 2,
+    exchange: 'S'
+  },
+  competitionball: {
+    price: 2,
+    exchange: 'S'
+  },
   // Treasure
-  tinymushroom:    2,
-  bigmushroom:     3,
-  nugget:          3,
-  pearl:           2,
-  stardust:        2,
+  tinymushroom: {
+    price: 2,
+    exchange: 'S'
+  },
+  bigmushroom: {
+    price: 3,
+    exchange: 'S'
+  },
+  nugget: {
+    price: 3,
+    exchange: 'S'
+  },
+  bignugget: {
+    price: 4,
+    exchange: 'S'
+  },
+  pearl: {
+    price: 2,
+    exchange: 'S'
+  },
+  bigpearl: {
+    price: 4,
+    exchange: 'S'
+  },
+  stardust: {
+    price: 2,
+    exchange: 'S'
+  },
+  starpiece: {
+    price: 2,
+    exchange: 'S'
+  },
+  // Hold items
+  kingsrock: {
+    price: 48,
+    exchange: 'BS'
+  },
+  metalcoat: {
+    price: 48,
+    exchange: 'BS'
+  },
+  dragonscale: {
+    price: 96,
+    exchange: 'BS'
+  },
+  upgrade: {
+    price: 96,
+    exchange: 'BS'
+  },
 }
 
 exports.exchange = functions.https.onCall(async (data, context) => {
@@ -34,7 +121,7 @@ exports.exchange = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', 'Exchange rate is invalid');
   }
 
-  if (type !== 'greatball' && type !== 'ultraball' && type !== 'masterball') {
+  if (RATES[type].exchange !== 'B' && RATES[type].exchange !== 'BS') {
     throw new functions.https.HttpsError('invalid-argument', 'You cannot do this')
   }
 
@@ -44,8 +131,8 @@ exports.exchange = functions.https.onCall(async (data, context) => {
   }
 
   const {items} = doc.data()
-  if (items.pokeball >= RATES[type]) {
-    items.pokeball -= RATES[type];
+  if (items.pokeball >= RATES[type].price) {
+    items.pokeball -= RATES[type].price;
     if (!items[type]) {
       items[type] = 1
     } else {
@@ -71,6 +158,10 @@ exports.exchange_inverse = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', 'Exchange rate is invalid');
   }
 
+  if (RATES[type].exchange !== 'S' && RATES[type].exchange !== 'BS') {
+    throw new functions.https.HttpsError('invalid-argument', 'You cannot do this')
+  }
+
   const doc = await db.collection('users').doc(userId).get()
   if (!doc.exists) {
     throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
@@ -80,9 +171,9 @@ exports.exchange_inverse = functions.https.onCall(async (data, context) => {
   if (items[type] >= 1) {
     items[type] -= 1;
     if (!items.pokeball) {
-      items.pokeball = RATES[type]
+      items.pokeball = RATES[type].price
     } else {
-      items.pokeball += RATES[type];
+      items.pokeball += RATES[type].price;
     }
     await db.collection('users').doc(userId).update({
       'items': items
@@ -91,7 +182,7 @@ exports.exchange_inverse = functions.https.onCall(async (data, context) => {
       html: 'Exchanged'
     }
   } else {
-    console.error('Need more Pokeballs')
-    throw new functions.https.HttpsError('out-of-range', `Need more balls of type ${type}`);
+    console.error('Need more items')
+    throw new functions.https.HttpsError('out-of-range', `Need more items of type ${type}`);
   }
 });
