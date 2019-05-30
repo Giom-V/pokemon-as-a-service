@@ -42,7 +42,7 @@ class MyPokedex extends PolymerElement {
         </div>
         
         <p><b>Johto Pokedex:</b> <span id="count-johto">?</span> / 100</p>
-        <div id='johto-pokemon' style='display:none'>
+        <div id='johto-pokemon'>
           Collecting data from Professor Elm...
         </div>
 
