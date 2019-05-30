@@ -113,30 +113,24 @@ async function listMajors(auth) {
         }
       }
 
+      // Add special badges for completing the Pokedex
+      if (pokedex && pokedex.kanto === 151) {
+        ldapList.add('potw-dex-kanto')
+      }
+
       // Each cell cannot be more than 50K chars (5000 Pkmn?)
       csv.push([
         timestamp.toISOString(),
         ldap,
         Array.from(ldapList).join(';;'),
-        "Let's Google",
-        doc.id
+        'Let\'s Google'
       ])
-
-      // Add special badges for completing the Pokedex
-      if (pokedex && pokedex.kanto === 151) {
-        csv.push([
-          timestamp.toISOString(),
-          ldap,
-          'potw-dex-kanto',
-          "Let's Google",
-          doc.id
-        ])
-      }
   });
 
   const hiddenItemsSnapshot = await db.collection('hiddenItems')
     .where('active', '==', true)
     .get()
+
   hiddenItemsSnapshot.forEach(doc => {
     const {badge, ldaps} = doc.data()
     if (!badge) return
@@ -149,8 +143,7 @@ async function listMajors(auth) {
         timestamp.toISOString(),
         ldap,
         badge,
-        'Hidden Item',
-        doc.id
+        'Hidden Item'
       ])  
     })
   })
@@ -187,20 +180,20 @@ async function listMajors(auth) {
     });
   }).then(() => {
     const data = [];
-        data.push({
-        range: 'Sheet1!A2:E',
-        values: csv
+    data.push({
+      range: 'Sheet1!A2:E',
+      values: csv
     });
 
-    const body = {
-        data: data,
-        valueInputOption: "RAW"
+    const resource = {
+      data,
+      valueInputOption: "RAW"
     };
 
     const spreadsheetId = '11SNTsdTFwKniZexs6BoDEFC3WANfzByTKbHNiwwzQrk';
     sheets.spreadsheets.values.batchUpdate({
-        spreadsheetId: spreadsheetId,
-        resource: body
+      spreadsheetId,
+      resource
     });
   }).catch(() => {
     throw new Error('Unable to load list of group members');
