@@ -6,8 +6,9 @@ const Utils = require('./utils')
 
 interface Rate {
   [key: string]: {
-    price: number,
-    exchange: 'B' | 'S' | 'BS' // Buy and/or sell
+    price: number
+    buy: boolean
+    sell: boolean
   }
 }
 
@@ -15,101 +16,101 @@ const RATES: Rate = {
   // Pokeballs
   greatball: {
     price: 3,
-    exchange: 'BS'
+    buy: true, sell: true
   },
   safariball: {
     price: 2,
-    exchange: 'BS'
+    buy: true, sell: true
   },
   ultraball: {
     price: 5,
-    exchange: 'BS'
+    buy: true, sell: true
   },
   masterball: {
     price: 8,
-    exchange: 'BS'
+    buy: true, sell: true
   },
   fastball: {
     price: 2,
-    exchange: 'S'
+    buy: false, sell: true
   },
   friendball: {
     price: 2,
-    exchange: 'S'
+    buy: false, sell: true
   },
   heavyball: {
     price: 2,
-    exchange: 'S'
+    buy: false, sell: true
   },
   levelball: {
     price: 2,
-    exchange: 'S'
+    buy: false, sell: true
   },
   loveball: {
     price: 2,
-    exchange: 'S'
+    buy: false, sell: true
   },
   lureball: {
     price: 2,
-    exchange: 'S' 
+    buy: false, sell: true 
   },
   moonball: {
     price: 2,
-    exchange: 'S'
+    buy: false, sell: true
   },
   competitionball: {
     price: 2,
-    exchange: 'S'
+    buy: false, sell: true
   },
   // Treasure
   tinymushroom: {
     price: 2,
-    exchange: 'S'
+    buy: false, sell: true
   },
   bigmushroom: {
     price: 3,
-    exchange: 'S'
+    buy: false, sell: true
   },
   nugget: {
     price: 3,
-    exchange: 'S'
+    buy: false, sell: true
   },
   bignugget: {
     price: 4,
-    exchange: 'S'
+    buy: false, sell: true
   },
   pearl: {
     price: 2,
-    exchange: 'S'
+    buy: false, sell: true
   },
   bigpearl: {
     price: 4,
-    exchange: 'S'
+    buy: false, sell: true
   },
   stardust: {
     price: 2,
-    exchange: 'S'
+    buy: false, sell: true
   },
   starpiece: {
     price: 2,
-    exchange: 'S'
+    buy: false, sell: true
   },
   // Hold items
   kingsrock: {
     price: 48,
-    exchange: 'BS'
+    buy: true, sell: true
   },
   metalcoat: {
     price: 48,
-    exchange: 'BS'
+    buy: true, sell: true
   },
   dragonscale: {
     price: 96,
-    exchange: 'BS'
+    buy: true, sell: true
   },
   upgrade: {
     price: 96,
-    exchange: 'BS'
+    buy: true, sell: true
   },
 }
 
@@ -121,7 +122,7 @@ exports.exchange = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', 'Exchange rate is invalid');
   }
 
-  if (RATES[type].exchange !== 'B' && RATES[type].exchange !== 'BS') {
+  if (!RATES[type].buy) {
     throw new functions.https.HttpsError('invalid-argument', 'You cannot do this')
   }
 
@@ -158,7 +159,7 @@ exports.exchange_inverse = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', 'Exchange rate is invalid');
   }
 
-  if (RATES[type].exchange !== 'S' && RATES[type].exchange !== 'BS') {
+  if (!RATES[type].sell) {
     throw new functions.https.HttpsError('invalid-argument', 'You cannot do this')
   }
 
