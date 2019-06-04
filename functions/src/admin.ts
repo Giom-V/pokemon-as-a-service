@@ -31,10 +31,6 @@ async function authorize(credentials, callback) {
  * @param {getEventsCallback} callback The callback for the authorized client.
  */
 async function getNewToken(oAuth2Client, callback) {
-  const authUrl = oAuth2Client.generateAuthUrl({
-    access_type: 'offline',
-    scope: SCOPES,
-  });
   const token = require('./token.json')
   oAuth2Client.setCredentials(token)
   await callback(oAuth2Client)
@@ -83,7 +79,7 @@ async function listMajors(auth) {
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 41; i++) {
+  for (let i = 1; i <= 42; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 

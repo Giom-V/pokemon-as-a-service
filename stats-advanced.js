@@ -76,7 +76,7 @@ db.settings(settings);
 
   // Calculate usage just for the given week
   const battleSnapshot = await db.collection('battleBox')
-    .where('timestamp', '>', new Date('2019-05-15'))
+    .where('timestamp', '>', new Date('2019-05-29'))
     .get()
   const usage = new Map()
 

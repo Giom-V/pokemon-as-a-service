@@ -10,23 +10,22 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '0Pj1BhwXrlgK6im2DneR',
-  '0W5wXaIJgkSBFcQyQhLQ',
-  '0ZbUEUKWGXqS0yWlLHqM',
-  '0oJTasUFcwqaA4mAZ2mE',
-  'BFV22QLeqsODukTtaLYs',
-  'CIoWbEySj8SGvMvTJS8d',
-  'DNFq5eiMoSatdslkkOj8',
-  'EMKFj5Lq2t02dzWNEWZ1',
-  'EdxPrt5UnYkRBcLzjj5R',
-  'Q8WBJXFGizH9N0yM8Tqd',
-  'VZIjZQdDoBU0sDnDyFQ4',
-  'YVYrTOG2EgThjjIXa0sU',
-  'ZwSAX40ZvREFgkTbatMZ',
-  'aEArUvoie5WMcwcpmEE8',
-  'hbzZf0fKomJ7xocGVxBd',
-  'hlhXyaSZhEClrRmg0uX4',
-  'zlFTVL8gd0ZEnV5VE34m',
+  '3NEB16n9rW0EllwK1LGV',
+  '3sBBMvcWBMwTRvOVKtF2',
+  '53a6lL1yF5lboeb5v5Sx',
+  'Cessu71rF7nZ8U3scw9t',
+  'FeaYjZ8eD248y55VmuKA',
+  'Py8XsODdekslKhayN9F6',
+  'Rr0VAqgZkFAzJaCBy1PU',
+  'TxqaQ6uQ13Mb22DMgFby',
+  'gWzO4cOFCH4wHHVGRFGf',
+  'kCqpomJmlLyLy50F34rr',
+  'obVPAA3zFMLksVoMj7Xl',
+  'pPfDa4GJnEMZcN1eEBd2',
+  'qR9XvkH6g09Exvkl8zP2',
+  'rbCgDwHgi9tvSfFC2om5',
+  'tKjFTXWxE38qDwr2COYl',
+  'x3T6JeZzzimKbRBk6XUO',
 ];
 
 // Cycle apricorn items weekly
@@ -37,32 +36,36 @@ const inactive = [
 const active = [
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-097',
+  encounter: 'potw-177',
 }, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-223',
+  encounter: 'potw-117',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-213'
+  encounter: 'potw-222'
 }, {
   badge: 'potw-encounter-surfing',
-  encounter: 'potw-195',
+  encounter: 'potw-226',
 }, {
   badge: 'potw-location-cave',
   encounter: 'potw-218',
 }, {
   badge: 'potw-encounter-headbutt',
-  encounter: 'potw-204'
+  encounter: 'potw-214'
 }, {
   badge: 'potw-encounter-egg',
-  egg: 'potw-172'
+  egg: 'potw-174'
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
-}, {
+}, 
+/*
+{
   badge: 'potw-item-greatball',
   item: 'greatball',
-}, {
+},
+*/
+{
   badge: 'potw-item-leafstone',
   item: 'leafstone',
 }, {
@@ -78,9 +81,12 @@ const active = [
   badge: 'potw-item-waterstone',
   item: 'waterstone',
 },
+/*
 {
   badge: 'potw-encounter-weirdtree',
+  encounter: 'potw-185'
 },
+*/
 {
   badge: 'potw-npc-haircutbros'
 },
@@ -102,10 +108,12 @@ const active = [
   encounter: 'potw-139',
 },
 */
+/*
   {
     badge: 'potw-item-leftovers',
     encounter: 'potw-143',
   }
+*/
 ];
 
 const shuffle = [
