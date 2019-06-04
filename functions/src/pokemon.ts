@@ -452,7 +452,6 @@ exports.throw = functions.https.onCall(async (data, context) => {
       group.push('potw-131')
     }
   }
-  
 
   // Only make available Pokemon that the player does not currently have
   const availablePokemon = group
@@ -538,6 +537,7 @@ exports.release = functions.https.onCall(async (data, context) => {
   const userRef = db.collection('users').doc(userId)
   const doc = await userRef.get()
   if (!doc.exists) {
+    console.error('User does not exist')
     throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
   }
 
@@ -545,6 +545,7 @@ exports.release = functions.https.onCall(async (data, context) => {
   const spliceIndex = currentBadges.indexOf(pokemon)
   if (spliceIndex === -1) {
     // The user doesn't actually have this Pokemon
+    console.error('User does not have Pokemon')
     throw new functions.https.HttpsError('invalid-argument', 'User does not have Pokemon');
   }  
   if (!releasedBadges) {
@@ -553,6 +554,7 @@ exports.release = functions.https.onCall(async (data, context) => {
   releasedBadges.push(pokemon)
   currentBadges.splice(spliceIndex, 1)
 
+  const MAX_LENGTH = 5
   const rewardUltra = [
     'potw-003',
     'potw-006',
@@ -688,10 +690,29 @@ exports.release = functions.https.onCall(async (data, context) => {
     item = 'greatball'
   }
 
-  if (items[item]) {
-    items[item]++
+  // ~ Anti-script behavior
+  //   To limit the abuse of bots that continually catch and release Pokemon for special
+  //   rewards, track the last several times that a Pokemon was released in order to
+  //   perform statistical analysis
+  let releasedTimes = []
+  if (doc.data().releasedTimes && doc.data().releasedTimes.length > MAX_LENGTH) {
+    // Perform analysis
+    releasedTimes = doc.data().releasedTimes
+    releasedTimes.splice(0, 1)
+    releasedTimes.push(new Date().getTime())
+  } else if (doc.data().releasedTimes) {
+    releasedTimes = doc.data().releasedTimes
+    releasedTimes.push(new Date().getTime())
   } else {
-    items[item] = 1
+    releasedTimes.push(new Date().getTime())
+  }
+
+  if (item) {
+    if (items[item]) {
+      items[item]++
+    } else {
+      items[item] = 1
+    }
   }
 
   await db.runTransaction(async (transaction) => {
@@ -699,10 +720,17 @@ exports.release = functions.https.onCall(async (data, context) => {
       currentBadges,
       items,
       releasedBadges,
+      releasedTimes
     })
   })
 
-  return {
-    html: `You said good-bye to your Pokemon. As you did, you found a ${item} and placed it in your bag.`
+  if (item) {
+    return {
+      html: `You said good-bye to your Pokemon. As you did, you found a ${item} and placed it in your bag.`
+    }
+  } else {
+    return {
+      html: `You said good-bye to your Pokemon.`
+    }
   }
 })
