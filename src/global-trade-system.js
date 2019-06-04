@@ -174,8 +174,9 @@ class GlobalTradeSystem extends PolymerElement {
             </div>`;
           this.getPokemonId(data.species)
             .then(badgeId => {
-              if (this.currentBadges && !this.currentBadges.includes(badgeId)) {
+              if (this.currentBadges && !this.currentBadges.includes(data.lookingForId)) {
                 // Highlight this trade
+                console.log('You do not have', data.lookingForId)
                 this.$.listings.querySelector(`#btn-${data.id}`).classList.add('newPkmn')
               }
               this.$.listings.querySelector(`#img-${data.id}`).src = this.getPokemonBadge(badgeId);

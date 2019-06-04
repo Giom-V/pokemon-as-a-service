@@ -2,6 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Transaction } from '@google-cloud/firestore';
 import { ItemEntry } from './items'
+import { Badge } from './utils'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -25,8 +26,8 @@ interface GtsEntry {
   species: string,
   speciesId: string,
   heldItem?: string,
-  timestampInitiated: FirebaseFirestore.Timestamp | FirebaseFirestore.FieldValue,
-  timestampCompleted?: FirebaseFirestore.Timestamp | FirebaseFirestore.FieldValue,
+  timestampInitiated: FirebaseFirestore.Timestamp | FirebaseFirestore.FieldValue | number,
+  timestampCompleted?: FirebaseFirestore.Timestamp | FirebaseFirestore.FieldValue | number,
   user: string,
   user2?: string,
   completed?: boolean,
@@ -220,11 +221,9 @@ exports.gts_history = functions.https.onCall(async (_, context) => {
 
 exports.gts_upload = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {species, lookingFor, heldItem} = data
-  let speciesId = data.speciesId
-  if (!data.speciesId) {
-    const badgeSnapshot = await db.collection('badges').where('species', '==', species).get()
-    speciesId = badgeSnapshot.docs[0] ? badgeSnapshot.docs[0].id : undefined
+  const {species, speciesId, lookingFor, heldItem} = data
+  if (!speciesId) {
+    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${species} requires a speciesId`)
   }
 
   const lookingForSnapshot = await db.collection('badges').where('species', '==', lookingFor).get()
@@ -244,9 +243,7 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', `Pokemon ${species} does not exist`)
   }
 
-  const badge = speciesSearch.docs[0].id
-  console.log('Creating listing for', badge)
-  if (!currentBadges.includes(badge)) {
+  if (!currentBadges.includes(speciesId)) {
     console.error('User does not have mon')
     throw new functions.https.HttpsError('invalid-argument', `User does not have Pokemon ${species}`)
   }
@@ -284,6 +281,7 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
 
   // As a temporary measure, invalidate the adventureLog
   try {
+    gtsEntry.timestampInitiated = new Date().getTime()
     await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
       upToDate: true,
       entriesCreated: FieldValue.arrayUnion(gtsEntry)
@@ -319,7 +317,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     if (!gtsDoc.exists) {
       throw new functions.https.HttpsError('not-found', 'Trade does not exist');
     }
-    const {species, speciesId, lookingFor, completed, stale, user2, heldItem} = gtsDoc.data();
+    const {species, speciesId, lookingFor, lookingForId, completed, stale, user2, heldItem} = gtsDoc.data();
     if (completed) {
       throw new functions.https.HttpsError('failed-precondition', 'Trade has already been done');
     }
@@ -347,18 +345,18 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('not-found', 'Offered species does not exist');
     }
 
-    const lookingForSearch = await db.collection('badges').where('species', '==', lookingFor).get()
-    if (!lookingForSearch || lookingForSearch.empty) {
-      throw new functions.https.HttpsError('not-found', 'Seeking species does not exist');
-    }
+    // const lookingForSearch = await db.collection('badges').where('species', '==', lookingFor).get()
+    // if (!lookingForSearch || lookingForSearch.empty) {
+      // throw new functions.https.HttpsError('not-found', 'Seeking species does not exist');
+    // }
 
     // Grant you a badge, remove the previous one
-    const seekingPkmn = lookingForSearch.docs[0].id
+    const seekingPkmn = lookingForId
     // const offeredPkmn = speciesSearch.docs[0].id
     const offeredPkmn = speciesId || speciesSearch.docs[0].id
     console.log(seekingPkmn, offeredPkmn)
-
-    if (!merchantCurrentBadges.includes(seekingPkmn)) {
+    // FIXME: This breaks for Pokemon formes
+    if (!Badge.containsSpecies(merchantCurrentBadges, seekingPkmn)) {
       throw new functions.https.HttpsError('unavailable', 'Merchant does not have this Pokemon');
     }
 
@@ -377,7 +375,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     }
 
     let merchantItemToAdd = heldItem
-    merchantCurrentBadges.splice(merchantCurrentBadges.indexOf(seekingPkmn), 1)
+    const merchantIndex = Badge.indexOfSpecies(merchantCurrentBadges, seekingPkmn)
+    merchantCurrentBadges.splice(merchantIndex, 1)
     if (tradeEvolutionsMap[offeredPkmn] && tradeEvolutionsMap[offeredPkmn].valid(heldItem)) {
       // Evolve Pokemon first
       const tradeEvoDetails = tradeEvolutionsMap[offeredPkmn]
@@ -397,6 +396,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       await db.collection('items-history').add(itemEntry)
       // As a temporary measure, invalidate the adventureLog
       try {
+        itemEntry.timestamp = new Date().getTime()
         await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
           upToDate: true,
           items: FieldValue.arrayUnion(itemEntry)
@@ -447,7 +447,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       await db.collection('items-history').add(itemEntry)
       // As a temporary measure, invalidate the adventureLog
       try {
-        itemEntry['timestamp'] = new Date().getTime()
+        itemEntry.timestamp = new Date().getTime()
         await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
           upToDate: true,
           items: FieldValue.arrayUnion(itemEntry)

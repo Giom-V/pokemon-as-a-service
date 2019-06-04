@@ -28,3 +28,60 @@ exports.middleware = (res) => {
 exports.randomItem = (array) => {
   return array[Math.floor(array.length * Math.random())]
 }
+
+export interface IBadge {
+  id: number
+  form: string
+  gender: 'm' | 'f' | ''
+  shiny: boolean
+}
+
+export class Badge implements IBadge {
+  id: number
+  form: string
+  gender: 'm' | 'f' | ''
+  shiny: boolean
+
+  static toBadge(badgeString: string): IBadge {
+    const [potw, id, ...params] = badgeString.split('-')
+    const badge: IBadge = {
+      id: parseInt(id),
+      form: params.filter(param => { 
+        param !== 'shiny' && param !== 'm' && param !== 'f'
+      })[0],
+      gender: params.includes('m') ? 'm' : params.includes('f') ? 'f' : '',
+      shiny: params.includes('shiny')
+    }
+    return badge
+  }
+
+  static toString(badge: IBadge) {
+    return `potw-${badge.id}`
+      + (badge.form ? `-${badge.form}` : '')
+      + (badge.gender ? `-${badge.gender}` : '')
+      + (badge.shiny ? `-shiny` : '')
+  }
+
+  static containsSpecies(badgeList: string[], speciesString: string): boolean {
+    const species = Badge.toBadge(speciesString)
+    for (const badgeString of badgeList) {
+      const badge = Badge.toBadge(badgeString)
+      if (badge.id === species.id) {
+        return true
+      }
+    }
+    return false
+  }
+
+  static indexOfSpecies(badgeList: string[], speciesString: string): number {
+    const species = Badge.toBadge(speciesString)
+    for (let i = 0; i < badgeList.length; i++) {
+      const badgeString = badgeList[i]
+      const badge = Badge.toBadge(badgeString)
+      if (badge.id === species.id) {
+        return i
+      }
+    }
+    return -1
+  }
+}
