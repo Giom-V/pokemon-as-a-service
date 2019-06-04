@@ -50,7 +50,7 @@ function match(input, lotto) {
   return matches
 }
 
-function getUserLotto(user) {
+function getUserLotto() {
   let ticket = ''
   for (let i = 0; i < LOTTO_SIZE; i++) {
     ticket += `${Math.floor(Math.random() * LOTTO_MAX + 1)} `
@@ -58,12 +58,39 @@ function getUserLotto(user) {
   return ticket
 }
 
+async function getUniqueUserTrades(userId) {
+  const gts = await db.collection('users').doc(userId)
+    .collection('adventureLog')
+    .doc('gts')
+    .get()
+  if (!gts.exists) {
+    return 1
+  }
+  const uniqueTradeIds = new Set()
+  const {entriesCreated, entriesCompleted} = gts.data()
+  
+  for (const entry of entriesCreated) {
+    if (entry.user2 && entry.completed) {
+      uniqueTradeIds.add(entry.user2)
+    }
+  }
+  for (const entry of entriesCompleted) {
+    if (entry.user && entry.completed) {
+      uniqueTradeIds.add(entry.user)
+    }
+  }
+
+  if (!uniqueTradeIds.size) return 1
+
+  return uniqueTradeIds.size
+}
+
 exports.draw_lotto = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   // Check that the user hasn't down this today already
   const lottoDbId = new Date().toISOString().substr(0, 10)
   const lottoDoc = await db.collection('lottery').doc(lottoDbId).get()
-  let ticket = getUserLotto(new Date().toDateString())
+  let ticket = getUserLotto()
   let grandPrizes = 0
   if (lottoDoc.exists) {
     const {draws} = lottoDoc.data()
@@ -74,15 +101,22 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
     }
   }
 
-  const userLotto = getUserLotto(userId)
-  const matchCount = match(userLotto, ticket)
+  let matchCountMax = 0
+  const matchNumber = await getUniqueUserTrades(userId)
+  for (let i = 0; i < matchNumber; i++) {
+    const userLotto = getUserLotto()
+    const matchCount = match(userLotto, ticket)
+    if (matchCount > matchNumber) {
+      matchCountMax = matchCount
+    }
+  }
   let html = `
-    <p>Your lotto ticket number is <b>${userLotto}</b>. Let's see if you have a match.</p>
     <p>Today's lucky numbers are <b>${ticket}</b>.</p>
+    <p>Let's see if you have a match...</p>
     <p>
   `
   let item
-  switch (matchCount) {
+  switch (matchCountMax) {
     case 0:
       html += `Hmm. None of your numbers match.`
       break;
@@ -115,8 +149,8 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
 
   await db.runTransaction(async (_) => {
     let draws = []
-    let matches = (matchCount >= 2) ? 1 : 0
-    let sum = matchCount
+    let matches = (matchCountMax >= 2) ? 1 : 0
+    let sum = matchCountMax
     if (lottoDoc.exists) {
       draws = lottoDoc.data().draws
       draws.push(userId)
@@ -153,7 +187,8 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   })
 
   return {
-    userLotto,
+    matchCountMax,
+    matchNumber,
     ticket,
     html
   }

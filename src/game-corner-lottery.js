@@ -42,6 +42,10 @@ class GameCornerLottery extends PolymerElement {
             Numbers match right-to-left. So not only do you need to have matching numbers, but you also will
             need to match the position.
         </p>
+        <p>
+            For each trainer you trade with, a lottery number will be generated. The more trainers you trade
+            with, the more chances you have to win!
+        </p>
         <paper-button id="draw" raised>Draw ticket</paper-button>
         <p id="results"></p>
     </div>
