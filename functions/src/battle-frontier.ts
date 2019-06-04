@@ -446,6 +446,10 @@ const BATTLE_BOX_PRIZES = {
     'sunstone',
     'levelball',
     'friendball',
+    // kingsrock,
+    // metalcoat,
+    // dragonscale,
+    // upgrade,
   ],
   TIER_F: 300,
   f: [
@@ -460,6 +464,10 @@ const BATTLE_BOX_PRIZES = {
     'friendball',
     'heavyball',
     'fastball',
+    // kingsrock,
+    // metalcoat,
+    // dragonscale,
+    // upgrade,
   ],
   TIER_G: 400,
   g: [
@@ -475,6 +483,10 @@ const BATTLE_BOX_PRIZES = {
     'heavyball',
     'fastball',
     'loveball',
+    // kingsrock,
+    // metalcoat,
+    // dragonscale,
+    // upgrade,
   ],
   h: [
     'pokeball',
@@ -491,6 +503,10 @@ const BATTLE_BOX_PRIZES = {
     'loveball',
     'lureball',
     'moonball',
+    // kingsrock,
+    // metalcoat,
+    // dragonscale,
+    // upgrade,
   ]
 }
 
@@ -574,7 +590,12 @@ function matchup(pkmn1, pkmn2) {
   let turns = 0
   while (trainerHp > 0 && targetHp > 0 && turns < 20) {
     // Keep attacking until one Pokemon faints
-    if (pkmn1.speed >= pkmn2.speed) {
+    let playerGoesFirst = pkmn1.speed >= pkmn2.speed
+    if (pkmn1.speed === pkmn2.speed) {
+      // Random decision in the case of a speed tie
+      playerGoesFirst = Math.random() > 0.5
+    }
+    if (playerGoesFirst) {
       matchLog += printMatchLog(pkmn1, pkmn2, 0, targetHp, targetDamage)
       targetHp -= targetDamage
 
@@ -716,7 +737,7 @@ const validPokemon = [
   'potw-144',
   'potw-145',
   'potw-146',
-  'potw-149',
+  // 'potw-149', // Too popular - 40.85% peak
   // 'potw-150', // Dominates at 98%
   // 'potw-151', // Dominates at 91%
   'potw-154',
