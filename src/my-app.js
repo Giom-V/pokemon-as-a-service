@@ -459,19 +459,43 @@ class MyApp extends PolymerElement {
           }, 500);
         }
         if ('pkmn' in state) {
-          switch (myapp.page) {
-            case 'box':
+          const pkmnOps = {
+            box: () => {
               // Open Pokemon dialog
               const nodeList = myapp.$['page-box'].$['pokemon'].querySelectorAll('div > img').values()
               let v = {value: undefined, done: false}
               while (!v.done) {
                 v = nodeList.next()
                 if (v.value.alt.toLowerCase() === state.pkmn.toLowerCase()) {
-                  v.click()
+                  v.value.click()
                 }
               }
-              break;
+            },
+            'box-release': () => {
+              // Open Pokemon dialog
+              const nodeList = myapp.$['page-box'].$['pokemon'].querySelectorAll('div > img').values()
+              let v = {value: undefined, done: false}
+              while (!v.done) {
+                v = nodeList.next()
+                if (v.value.alt.toLowerCase() === state.pkmn.toLowerCase()) {
+                  v.value.click()
+                }
+              }
+            },
+            pokedex: () => {
+              // Open Pokedex dialog
+              const nodeList = myapp.$['page-pokedex'].$.card.querySelectorAll('.badge > img').values()
+              let v = {value: undefined, done: false}
+              while (!v.done) {
+                v = nodeList.next()
+                if (v.value.alt.toLowerCase() === state.pkmn.toLowerCase()) {
+                  v.value.click()
+                }
+              }
+            },
           }
+
+          pkmnOps[myapp.page]()
         }
         if ('pokeball' in state) {
           myapp.page = 'encounters'

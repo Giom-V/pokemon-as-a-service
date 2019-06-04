@@ -85,12 +85,15 @@ class MyPokedex extends PolymerElement {
               type2,
               species
             }
+            this.$['kanto-pokemon'].querySelector(`#badge-${badge} img`).alt = species
             if (!window.localStorageDisabled) {
               localStorage.pokemon = JSON.stringify(this.pokemon)
             }
           }).catch(err => {
             console.error(err);
           });
+        } else {
+          this.$['kanto-pokemon'].querySelector(`#badge-${badge} img`).alt = this.pokemon[badge].species
         }
       }
 
@@ -122,12 +125,15 @@ class MyPokedex extends PolymerElement {
               type1,
               type2
             }
+            this.$['johto-pokemon'].querySelector(`#badge-${badge} img`).alt = species
             if (!window.localStorageDisabled) {
               localStorage.pokemon = JSON.stringify(this.pokemon)
             }
           }).catch(err => {
             console.error(err);
           });
+        } else {
+          this.$['johto-pokemon'].querySelector(`#badge-${badge} img`).alt = this.pokemon[badge].species
         }
       }
 
@@ -173,12 +179,15 @@ class MyPokedex extends PolymerElement {
             type2,
             species,
           }
+          this.$['kanto-pokemon'].querySelector(`#badge-${badge} img`).alt = species
           if (!window.localStorageDisabled) {
             localStorage.pokemon = JSON.stringify(this.pokemon)
           }
         }).catch(err => {
           console.error(err);
         });
+      } else {
+        this.$['kanto-pokemon'].querySelector(`#badge-${badge} img`).alt = this.pokemon[badge].species
       }
     }
 
@@ -204,12 +213,15 @@ class MyPokedex extends PolymerElement {
             type1,
             type2,
           }
+          this.$['johto-pokemon'].querySelector(`#badge-${badge} img`).alt = species
           if (!window.localStorageDisabled) {
             localStorage.pokemon = JSON.stringify(this.pokemon)
           }
         }).catch(err => {
           console.error(err);
         });
+      } else {
+        this.$['johto-pokemon'].querySelector(`#badge-${badge} img`).alt = this.pokemon[badge].species
       }
     }
   }
@@ -230,7 +242,8 @@ class MyPokedex extends PolymerElement {
       document.getElementById('dex-text').innerText = this.pokemon[badgeId].pokedex;
     } else {
       document.getElementById('dex-title').innerText = 'Misingno';
-      document.getElementById('dex-text').innerText = 'A mysterious creature that nobody has ever seen. It has been said that nobody should see it.';
+      document.getElementById('dex-text').innerText = 'A mysterious creature that nobody has ever ' +
+        'seen. It has been said that nobody should see it.';
     }
   }
 
@@ -255,6 +268,28 @@ class MyPokedex extends PolymerElement {
       kantoBadgeHtml += `<div class="badge-${id} badge uncaught" id="badge-potw-${id}">` +
         `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-${id}.png?alt=media'/>` +
         `</div>`
+
+      const badge = `potw-${id}`
+      if (!this.pokemon[badge]) {
+        this.db.collection('badges').doc(badge).get().then(doc => {
+          const {pokedex, species, type1, type2} = doc.data();
+          this.pokemon[badge] = {
+            pokedex,
+            species,
+            type1,
+            type2,
+          }
+          
+          if (!window.localStorageDisabled) {
+            localStorage.pokemon = JSON.stringify(this.pokemon)
+          }
+        }).catch(err => {
+          console.error(err);
+        });
+      }
+      window.requestAnimationFrame(() => {
+        this.$['kanto-pokemon'].querySelector(`#badge-${badge} img`).alt = this.pokemon[badge].species
+      })
     }
     this.$['kanto-pokemon'].innerHTML = kantoBadgeHtml;
 
@@ -264,6 +299,28 @@ class MyPokedex extends PolymerElement {
       johtoBadgeHtml += `<div class="badge-${id} badge uncaught" id="badge-potw-${id}">` +
         `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-${id}.png?alt=media'/>` +
         `</div>`
+
+      const badge = `potw-${id}`
+      if (!this.pokemon[badge]) {
+        this.db.collection('badges').doc(badge).get().then(doc => {
+          const {pokedex, species, type1, type2} = doc.data();
+          this.pokemon[badge] = {
+            pokedex,
+            species,
+            type1,
+            type2,
+          }
+          
+          if (!window.localStorageDisabled) {
+            localStorage.pokemon = JSON.stringify(this.pokemon)
+          }
+        }).catch(err => {
+          console.error(err);
+        });
+      }
+      window.requestAnimationFrame(() => {
+        this.$['johto-pokemon'].querySelector(`#badge-${badge} img`).alt = this.pokemon[badge].species
+      })
     }
     this.$['johto-pokemon'].innerHTML = johtoBadgeHtml;
 
