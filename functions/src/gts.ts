@@ -345,17 +345,11 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('not-found', 'Offered species does not exist');
     }
 
-    // const lookingForSearch = await db.collection('badges').where('species', '==', lookingFor).get()
-    // if (!lookingForSearch || lookingForSearch.empty) {
-      // throw new functions.https.HttpsError('not-found', 'Seeking species does not exist');
-    // }
-
     // Grant you a badge, remove the previous one
     const seekingPkmn = lookingForId
     // const offeredPkmn = speciesSearch.docs[0].id
     const offeredPkmn = speciesId || speciesSearch.docs[0].id
     console.log(seekingPkmn, offeredPkmn)
-    // FIXME: This breaks for Pokemon formes
     if (!Badge.containsSpecies(merchantCurrentBadges, seekingPkmn)) {
       throw new functions.https.HttpsError('unavailable', 'Merchant does not have this Pokemon');
     }
