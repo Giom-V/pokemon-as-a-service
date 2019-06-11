@@ -7,6 +7,7 @@ const Utils = require('./utils')
 interface Rate {
   [key: string]: {
     price: number
+    sellFor?: number
     buy: boolean
     sell: boolean
   }
@@ -23,11 +24,11 @@ const RATES: Rate = {
     buy: true, sell: true
   },
   ultraball: {
-    price: 5,
+    price: 8,
     buy: true, sell: true
   },
   masterball: {
-    price: 8,
+    price: 24,
     buy: true, sell: true
   },
   fastball: {
@@ -97,21 +98,67 @@ const RATES: Rate = {
   },
   // Hold items
   kingsrock: {
-    price: 48,
+    price: 24,
+    sellFor: 24,
     buy: true, sell: true
   },
   metalcoat: {
-    price: 48,
+    price: 24,
+    sellFor: 24,
     buy: true, sell: true
   },
   dragonscale: {
-    price: 96,
+    price: 48,
+    sellFor: 48,
     buy: true, sell: true
   },
   upgrade: {
-    price: 96,
+    price: 48,
+    sellFor: 48,
     buy: true, sell: true
   },
+  // Evolutionary items
+  firestone: {
+    price: 24,
+    sellFor: 6,
+    buy: false, sell: true
+  },
+  leafstone: {
+    price: 24,
+    sellFor: 6,
+    buy: false, sell: true
+  },
+  moonstone: {
+    price: 24,
+    sellFor: 6,
+    buy: false, sell: true
+  },
+  sunstone: {
+    price: 24,
+    sellFor: 6,
+    buy: false, sell: true
+  },
+  thunderstone: {
+    price: 24,
+    sellFor: 6,
+    buy: false, sell: true
+  },
+  waterstone: {
+    price: 24,
+    sellFor: 6,
+    buy: false, sell: true
+  },
+  // Berries
+  pomeg: {
+    price: 60,
+    sellFor: 4,
+    buy: false, sell: true
+  },
+  kelpsy: {
+    price: 60,
+    sellFor: 4,
+    buy: false, sell: true
+  }
 }
 
 exports.exchange = functions.https.onCall(async (data, context) => {
@@ -168,13 +215,15 @@ exports.exchange_inverse = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
   }
 
+  const price = RATES[type].sellFor ? RATES[type].sellFor : RATES[type].price
+
   const {items} = doc.data()
   if (items[type] >= 1) {
     items[type] -= 1;
     if (!items.pokeball) {
-      items.pokeball = RATES[type].price
+      items.pokeball = price
     } else {
-      items.pokeball += RATES[type].price;
+      items.pokeball += price
     }
     await db.collection('users').doc(userId).update({
       'items': items

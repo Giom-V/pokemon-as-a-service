@@ -84,19 +84,19 @@ class PokeMart extends PolymerElement {
         <p>You can trade in your Pokeballs for balls that can capture
         stronger and harder-to-find Pokemon species.</p>
 
-        <paper-button raised id="mart-great" disabled>
+        <paper-button raised id="mart-greatball" disabled>
           [[RATES.greatball.price]] <img class='pokeball' />
           &emsp; ➡ &emsp;
           1 <img class='greatball' /> (Great Ball)
         </paper-button><br>
 
-        <paper-button raised id="mart-ultra" disabled>
+        <paper-button raised id="mart-ultraball" disabled>
           [[RATES.ultraball.price]] <img class='pokeball' />
           &emsp; ➡ &emsp;
           1 <img class='ultraball' /> (Ultra Ball)
         </paper-button><br>
 
-        <paper-button raised id="mart-master" disabled>
+        <paper-button raised id="mart-masterball" disabled>
           [[RATES.masterball.price]] <img class='pokeball' />
           &emsp; ➡ &emsp;
           1 <img class='masterball' /> (Master Ball)
@@ -127,22 +127,66 @@ class PokeMart extends PolymerElement {
 
       <div class="card" id="sell">
         <h1>Sell</h1>
-        <paper-button raised id="mart-great-inv" disabled>
+        <paper-button raised id="mart-greatball-inv" disabled>
           1 <img class='greatball' />
           &emsp; ➡ &emsp;
           [[RATES.greatball.price]] <img class='pokeball' />
         </paper-button><br>
 
-        <paper-button raised id="mart-ultra-inv" disabled>
+        <paper-button raised id="mart-ultraball-inv" disabled>
           1 <img class='ultraball' />
           &emsp; ➡ &emsp;
           [[RATES.ultraball.price]] <img class='pokeball' />
         </paper-button><br>
 
-        <paper-button raised id="mart-master-inv" disabled>
+        <paper-button raised id="mart-masterball-inv" disabled>
           1 <img class='masterball' />
           &emsp; ➡ &emsp;
           [[RATES.masterball.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <paper-button raised id="mart-pomeg-inv" disabled>
+          1 <img class='pomeg' />
+          &emsp; ➡ &emsp;
+          [[RATES.pomeg.sellFor]] <img class='pokeball' />
+        </paper-button><br>
+
+        <paper-button raised id="mart-kelpsy-inv" disabled>
+          1 <img class='kelpsy' />
+          &emsp; ➡ &emsp;
+          [[RATES.kelpsy.sellFor]] <img class='pokeball' />
+        </paper-button><br>
+
+        <h2>Rare stones</h2>
+        <paper-button raised id="mart-firestone-inv" disabled>
+          1 <img class='firestone' />
+          &emsp; ➡ &emsp;
+          [[RATES.firestone.sellFor]] <img class='pokeball' />
+        </paper-button><br>
+        <paper-button raised id="mart-leafstone-inv" disabled>
+          1 <img class='leafstone' />
+          &emsp; ➡ &emsp;
+          [[RATES.leafstone.sellFor]] <img class='pokeball' />
+        </paper-button><br>
+        <paper-button raised id="mart-moonstone-inv" disabled>
+          1 <img class='moonstone' />
+          &emsp; ➡ &emsp;
+          [[RATES.moonstone.sellFor]] <img class='pokeball' />
+        </paper-button><br>
+        <paper-button raised id="mart-sunstone-inv" disabled>
+          1 <img class='sunstone' />
+          &emsp; ➡ &emsp;
+          [[RATES.sunstone.sellFor]] <img class='pokeball' />
+        </paper-button><br>
+        <paper-button raised id="mart-thunderstone-inv" disabled>
+          1 <img class='thunderstone' />
+          &emsp; ➡ &emsp;
+          [[RATES.thunderstone.sellFor]] <img class='pokeball' />
+        </paper-button><br>
+        <paper-button raised id="mart-waterstone-inv" disabled>
+          1 <img class='waterstone' />
+          &emsp; ➡ &emsp;
+          [[RATES.waterstone.sellFor]] <img class='pokeball' />
         </paper-button><br>
 
         <!-- Reference: https://bulbapedia.bulbagarden.net/wiki/Valuable_item -->
@@ -182,55 +226,55 @@ class PokeMart extends PolymerElement {
         <h2>Kurt, the Pokeball Guru</h2>
         <p>Kurt is an expert on special Pokeballs.</p>
 
-        <paper-button raised id="mart-safari-inv" disabled>
+        <paper-button raised id="mart-safariball-inv" disabled>
           1 <img class='safariball' />
           &emsp; ➡ &emsp;
           [[RATES.safariball.price]] <img class='pokeball' />
         </paper-button><br>
           
-        <paper-button raised id="mart-fast-inv" disabled>
+        <paper-button raised id="mart-fastball-inv" disabled>
           1 <img class='fastball' />
           &emsp; ➡ &emsp;
           [[RATES.fastball.price]] <img class='pokeball' />
         </paper-button><br>
 
-        <paper-button raised id="mart-friend-inv" disabled>
+        <paper-button raised id="mart-friendball-inv" disabled>
           1 <img class='friendball' />
           &emsp; ➡ &emsp;
           [[RATES.friendball.price]] <img class='pokeball' />
         </paper-button><br>
 
-        <paper-button raised id="mart-heavy-inv" disabled>
+        <paper-button raised id="mart-heavyball-inv" disabled>
           1 <img class='heavyball' />
           &emsp; ➡ &emsp;
           [[RATES.heavyball.price]] <img class='pokeball' />
         </paper-button><br>
 
-        <paper-button raised id="mart-level-inv" disabled>
+        <paper-button raised id="mart-levelball-inv" disabled>
           1 <img class='levelball' />
           &emsp; ➡ &emsp;
           [[RATES.levelball.price]] <img class='pokeball' />
         </paper-button><br>
 
-        <paper-button raised id="mart-love-inv" disabled>
+        <paper-button raised id="mart-loveball-inv" disabled>
           1 <img class='loveball' />
           &emsp; ➡ &emsp;
           [[RATES.loveball.price]] <img class='pokeball' />
         </paper-button><br>
 
-        <paper-button raised id="mart-lure-inv" disabled>
+        <paper-button raised id="mart-lureball-inv" disabled>
           1 <img class='lureball' />
           &emsp; ➡ &emsp;
           [[RATES.lureball.price]] <img class='pokeball' />
         </paper-button><br>
 
-        <paper-button raised id="mart-moon-inv" disabled>
+        <paper-button raised id="mart-moonball-inv" disabled>
           1 <img class='moonball' />
           &emsp; ➡ &emsp;
           [[RATES.moonball.price]] <img class='pokeball' />
         </paper-button><br>
 
-        <paper-button raised id="mart-competition-inv" disabled>
+        <paper-button raised id="mart-competitionball-inv" disabled>
           1 <img class='competitionball' />
           &emsp; ➡ &emsp;
           [[RATES.competitionball.price]] <img class='pokeball' />
@@ -257,32 +301,42 @@ class PokeMart extends PolymerElement {
   }
 
   updateMartItems() {
-    this.$['mart-great'].disabled = (this.pokeball < this.RATES.greatball.price);
-    this.$['mart-ultra'].disabled = (this.pokeball < this.RATES.ultraball.price);
-    this.$['mart-master'].disabled = (this.pokeball < this.RATES.masterball.price);
+    this.$['mart-greatball'].disabled = (this.pokeball < this.RATES.greatball.price);
+    this.$['mart-ultraball'].disabled = (this.pokeball < this.RATES.ultraball.price);
+    this.$['mart-masterball'].disabled = (this.pokeball < this.RATES.masterball.price);
     this.$['mart-kingsrock'].disabled = (this.pokeball < this.RATES.kingsrock.price);
     this.$['mart-metalcoat'].disabled = (this.pokeball < this.RATES.metalcoat.price);
     this.$['mart-dragonscale'].disabled = (this.pokeball < this.RATES.dragonscale.price);
     this.$['mart-upgrade'].disabled = (this.pokeball < this.RATES.upgrade.price);
 
-    this.$['mart-great-inv'].disabled = (!this.greatball || this.greatball < 1);
-    this.$['mart-ultra-inv'].disabled = (!this.ultraball || this.ultraball < 1);
-    this.$['mart-master-inv'].disabled = (!this.masterball || this.masterball < 1);
-    this.$['mart-safari-inv'].disabled = (!this.safariball || this.safariball < 1);
-    this.$['mart-fast-inv'].disabled = (!this.fastball || this.fastball < 1);
-    this.$['mart-friend-inv'].disabled = (!this.friendball || this.friendball < 1);
-    this.$['mart-heavy-inv'].disabled = (!this.heavyball || this.heavyball < 1);
-    this.$['mart-level-inv'].disabled = (!this.levelball || this.levelball < 1);
-    this.$['mart-love-inv'].disabled = (!this.loveball || this.loveball < 1);
-    this.$['mart-lure-inv'].disabled = (!this.lureball || this.lureball < 1);
-    this.$['mart-moon-inv'].disabled = (!this.moonball || this.moonball < 1);
-    this.$['mart-competition-inv'].disabled = (!this.competitionball || this.competitionball < 1);
+    this.$['mart-greatball-inv'].disabled = (!this.greatball || this.greatball < 1);
+    this.$['mart-ultraball-inv'].disabled = (!this.ultraball || this.ultraball < 1);
+    this.$['mart-masterball-inv'].disabled = (!this.masterball || this.masterball < 1);
+    this.$['mart-safariball-inv'].disabled = (!this.safariball || this.safariball < 1);
+    this.$['mart-fastball-inv'].disabled = (!this.fastball || this.fastball < 1);
+    this.$['mart-friendball-inv'].disabled = (!this.friendball || this.friendball < 1);
+    this.$['mart-heavyball-inv'].disabled = (!this.heavyball || this.heavyball < 1);
+    this.$['mart-levelball-inv'].disabled = (!this.levelball || this.levelball < 1);
+    this.$['mart-loveball-inv'].disabled = (!this.loveball || this.loveball < 1);
+    this.$['mart-lureball-inv'].disabled = (!this.lureball || this.lureball < 1);
+    this.$['mart-moonball-inv'].disabled = (!this.moonball || this.moonball < 1);
+    this.$['mart-competitionball-inv'].disabled = (!this.competitionball || this.competitionball < 1);
 
     this.$['mart-tinymushroom-inv'].disabled = (!this.tinymushroom || this.tinymushroom < 1);
     this.$['mart-bigmushroom-inv'].disabled = (!this.bigmushroom || this.bigmushroom < 1);
     this.$['mart-nugget-inv'].disabled = (!this.nugget || this.nugget < 1);
     this.$['mart-pearl-inv'].disabled = (!this.pearl || this.pearl < 1);
     this.$['mart-stardust-inv'].disabled = (!this.stardust || this.stardust < 1);
+
+    this.$['mart-firestone-inv'].disabled = (!this.firestone || this.firestone < 1);
+    this.$['mart-leafstone-inv'].disabled = (!this.leafstone || this.leafstone < 1);
+    this.$['mart-moonstone-inv'].disabled = (!this.moonstone || this.moonstone < 1);
+    this.$['mart-sunstone-inv'].disabled = (!this.sunstone || this.sunstone < 1);
+    this.$['mart-thunderstone-inv'].disabled = (!this.thunderstone || this.thunderstone < 1);
+    this.$['mart-waterstone-inv'].disabled = (!this.waterstone || this.waterstone < 1);
+
+    this.$['mart-pomeg-inv'].disabled = (!this.pomeg || this.pomeg < 1);
+    this.$['mart-kelpsy-inv'].disabled = (!this.kelpsy || this.kelpsy < 1);
   }
 
   getItemIcon(key) {
@@ -315,11 +369,21 @@ class PokeMart extends PolymerElement {
       'metalcoat',
       'dragonscale',
       'upgrade',
+      'firestone',
+      'leafstone',
+      'moonstone',
+      'sunstone',
+      'thunderstone',
+      'waterstone',
+      'pomeg',
+      'kelpsy',
     ]
 
     icons.forEach(icon => {
       this.$['base'].querySelectorAll(`img.${icon}`).forEach(element => {
         element.src = this.getItemIcon(`potw-item-${icon}`)
+        element.title = icon
+        element.alt = icon
       })
 
       if (this.$[`mart-${icon}`]) {
@@ -363,102 +427,144 @@ class PokeMart extends PolymerElement {
       // Pokeballs
       greatball: {
         price: 3,
-        exchange: 'BS'
+        buy: true, sell: true
       },
       safariball: {
         price: 2,
-        exchange: 'BS'
+        buy: true, sell: true
       },
       ultraball: {
-        price: 5,
-        exchange: 'BS'
+        price: 8,
+        buy: true, sell: true
       },
       masterball: {
-        price: 8,
-        exchange: 'BS'
+        price: 24,
+        buy: true, sell: true
       },
       fastball: {
         price: 2,
-        exchange: 'S'
+        buy: false, sell: true
       },
       friendball: {
         price: 2,
-        exchange: 'S'
+        buy: false, sell: true
       },
       heavyball: {
         price: 2,
-        exchange: 'S'
+        buy: false, sell: true
       },
       levelball: {
         price: 2,
-        exchange: 'S'
+        buy: false, sell: true
       },
       loveball: {
         price: 2,
-        exchange: 'S'
+        buy: false, sell: true
       },
       lureball: {
         price: 2,
-        exchange: 'S' 
+        buy: false, sell: true 
       },
       moonball: {
         price: 2,
-        exchange: 'S'
+        buy: false, sell: true
       },
       competitionball: {
         price: 2,
-        exchange: 'S'
+        buy: false, sell: true
       },
       // Treasure
       tinymushroom: {
         price: 2,
-        exchange: 'S'
+        buy: false, sell: true
       },
       bigmushroom: {
         price: 3,
-        exchange: 'S'
+        buy: false, sell: true
       },
       nugget: {
         price: 3,
-        exchange: 'S'
+        buy: false, sell: true
       },
       bignugget: {
         price: 4,
-        exchange: 'S'
+        buy: false, sell: true
       },
       pearl: {
         price: 2,
-        exchange: 'S'
+        buy: false, sell: true
       },
       bigpearl: {
         price: 4,
-        exchange: 'S'
+        buy: false, sell: true
       },
       stardust: {
         price: 2,
-        exchange: 'S'
+        buy: false, sell: true
       },
       starpiece: {
         price: 2,
-        exchange: 'S'
+        buy: false, sell: true
       },
       // Hold items
       kingsrock: {
-        price: 48,
-        exchange: 'BS'
+        price: 24,
+        buy: true, sell: true
       },
       metalcoat: {
-        price: 48,
-        exchange: 'BS'
+        price: 24,
+        buy: true, sell: true
       },
       dragonscale: {
-        price: 96,
-        exchange: 'BS'
+        price: 48,
+        buy: true, sell: true
       },
       upgrade: {
-        price: 96,
-        exchange: 'BS'
+        price: 48,
+        buy: true, sell: true
       },
+      // Evolutionary items
+      firestone: {
+        price: 24,
+        sellFor: 6,
+        buy: false, sell: true
+      },
+      leafstone: {
+        price: 24,
+        sellFor: 6,
+        buy: false, sell: true
+      },
+      moonstone: {
+        price: 24,
+        sellFor: 6,
+        buy: false, sell: true
+      },
+      sunstone: {
+        price: 24,
+        sellFor: 6,
+        buy: false, sell: true
+      },
+      thunderstone: {
+        price: 24,
+        sellFor: 6,
+        buy: false, sell: true
+      },
+      waterstone: {
+        price: 24,
+        sellFor: 6,
+        buy: false, sell: true
+      },
+      // Berries
+      pomeg: {
+        price: 60,
+        sellFor: 4,
+        buy: false, sell: true
+      },
+      kelpsy: {
+        price: 60,
+        sellFor: 4,
+        buy: false, sell: true
+      }
     }
 
     this.loadPokeballIcons();
