@@ -102,16 +102,21 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   }
 
   let matchCountMax = 0
-  const matchNumber = await getUniqueUserTrades(userId)
-  for (let i = 0; i < matchNumber; i++) {
+  let bestTicket = ''
+
+  const iterations = await getUniqueUserTrades(userId)
+  for (let i = 0; i < iterations; i++) {
     const userLotto = getUserLotto()
     const matchCount = match(userLotto, ticket)
-    if (matchCount > matchNumber) {
+    if (matchCount > matchCountMax) {
       matchCountMax = matchCount
+      bestTicket = userLotto
     }
   }
   let html = `
-    <p>Today's lucky numbers are <b>${ticket}</b>.</p>
+    <p>Today's lucky numbers are <b>${ticket.trim()}</b>.</p>
+    ${iterations > 1 ? `<p>You've traded with ${iterations} trainers.</p>` : ``}
+    <p>You drew <b>${bestTicket.trim()}</b>.</p>
     <p>Let's see if you have a match...</p>
     <p>
   `
@@ -188,7 +193,8 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
 
   return {
     matchCountMax,
-    matchNumber,
+    bestTicket,
+    iterations,
     ticket,
     html
   }
