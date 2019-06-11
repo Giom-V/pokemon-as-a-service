@@ -69,10 +69,17 @@ class GlobalTradeSystem extends PolymerElement {
           margin-left: 44px;
         }
 
-        img.pokedex {
+        img.pokedex, img.noteworthy {
           width: 16px;
-          filter: grayscale(100%);
           cursor: pointer;
+        }
+
+        img.pokedex {
+          filter: grayscale(100%);
+        }
+
+        img.noteworthy {
+          filter: hue-rotate(320deg);
         }
       </style>
 
@@ -139,13 +146,10 @@ class GlobalTradeSystem extends PolymerElement {
               <paper-button id="btn-u-${data.id}" raised>Cancel</paper-button>
               `
 
-            this.getPokemonId(data.species)
-              .then(badgeId => {
-                const image = this.$['my-listing'].querySelector(`#img-u-${data.id}`);
-                if (image) {
-                  image.src = this.getPokemonBadge(badgeId);
-                }
-              })
+            const image = this.$['my-listing'].querySelector(`#img-u-${data.id}`);
+            if (image) {
+              image.src = this.getPokemonBadge(data.speciesId);
+            }
 
             window.requestAnimationFrame(() => {
               const button = this.$['my-listing'].querySelector(`#btn-u-${data.id}`);
@@ -161,32 +165,42 @@ class GlobalTradeSystem extends PolymerElement {
           this.gtsEntries[data.id] = data;
           html += `<div class="card">
             <img id="img-${data.id}" alt="${data.species}" title="${data.species}" /><br>
-            Offering <b>${data.species}</b><br>
+            Offering <b>${data.species}</b> (${data.speciesId})<br>
             Seeking <b>${data.lookingFor}</b><br>
-            ${data.heldItem ? `Holding <b>${data.heldItem}</b><br>` : ''}
             <br>
             <paper-button id="btn-${data.id}" disabled raised>Trade</paper-button>
+            ${data.noteworthy ? `<img class="noteworthy"
+              data-species="${data.noteworthy}"
+              src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-icon-gts.png?alt=media"
+              />` : ''}
+            ${data.heldItem ? `Holding <b>${data.heldItem}</b><br>` : ''}
             <img class="pokedex" data-species="${data.species}"
               data-speciesId="${data.speciesId}"
               data-offer="${data.lookingFor}"
               data-offerId="${data.lookingForId}"
-              src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-dex-kanto.png?alt=media" />
+              src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-dex-kanto.png?alt=media"
+              />
             </div>`;
-          this.getPokemonId(data.species)
-            .then(badgeId => {
-              if (this.currentBadges && !this.currentBadges.includes(data.lookingForId)) {
-                // Highlight this trade
-                console.log('You do not have', data.lookingForId)
+
+            if (this.currentBadges && !this.currentBadges.includes(data.lookingForId)) {
+              // Highlight this trade
+              console.log('You do not have', data.lookingForId)
+              window.requestAnimationFrame(() => {
                 this.$.listings.querySelector(`#btn-${data.id}`).classList.add('newPkmn')
-              }
-              this.$.listings.querySelector(`#img-${data.id}`).src = this.getPokemonBadge(badgeId);
-            })
-            this.getPokemonId(data.lookingFor)
-              .then(badgeId => {
-                if (this.currentBadges && this.currentBadges.includes(badgeId) && data.user != userId) {
-                  this.$.listings.querySelector(`#btn-${data.id}`).disabled = false;
-                }
               })
+            }
+            window.requestAnimationFrame(() => {
+              this.$.listings.querySelector(`#img-${data.id}`).src = this.getPokemonBadge(data.speciesId);
+            })
+
+            if (this.currentBadges && 
+                this.currentBadges.includes(data.lookingForId) &&
+                data.user != userId) {
+
+              window.requestAnimationFrame(() => {
+                this.$.listings.querySelector(`#btn-${data.id}`).disabled = false;
+              })
+            }
         });
 
         this.$.listings.innerHTML = html;
@@ -199,6 +213,7 @@ class GlobalTradeSystem extends PolymerElement {
               this.makeTransaction(id);
             };
           }
+          // Show how trade entry relates to your current party
           this.$.listings.querySelectorAll('.pokedex').forEach(element => {
             element.onclick = () => {
               const {species, offer, speciesid, offerid} = element.dataset;
@@ -215,6 +230,14 @@ class GlobalTradeSystem extends PolymerElement {
               document.getElementById('gts-stats-text').innerHTML =
                 `You have ${speciesCount} <strong>${species}</strong>.<br>` +
                 `You have ${offerCount} <strong>${offer}</strong>.`
+            }
+          });
+          // Show how this trade will be useful
+          this.$.listings.querySelectorAll('.noteworthy').forEach(element => {
+            element.onclick = () => {
+              document.getElementById('gts-stats').open();
+              document.getElementById('gts-stats-text').innerHTML =
+                `This Pokemon will evolve into <b>${element.dataset.species}</b> when you receive it.`
             }
           });
         });
@@ -246,7 +269,6 @@ class GlobalTradeSystem extends PolymerElement {
     console.log('held item', this.heldItem)
     // Send to GTS
     const listing = {
-      species: this.species,
       speciesId: this.speciesId,
       lookingFor: pkmn
     }

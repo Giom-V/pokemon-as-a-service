@@ -132,6 +132,10 @@ exports.gts_query = functions.https.onRequest(async (request, response) => {
         lookingFor,
         lookingForId,
         heldItem,
+        noteworthy: tradeEvolutionsMap[speciesId] ?
+          tradeEvolutionsMap[speciesId].valid(heldItem) ?
+            tradeEvolutionsMap[speciesId].name2 : false
+          : false,
         user: userId == doc.data().user ? userId : undefined
       }
     })
@@ -221,9 +225,9 @@ exports.gts_history = functions.https.onCall(async (_, context) => {
 
 exports.gts_upload = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {species, speciesId, lookingFor, heldItem} = data
+  const {speciesId, lookingFor, heldItem} = data
   if (!speciesId) {
-    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${species} requires a speciesId`)
+    throw new functions.https.HttpsError('invalid-argument', `Pokemon requires a speciesId`)
   }
 
   const lookingForSnapshot = await db.collection('badges').where('species', '==', lookingFor).get()
@@ -237,15 +241,16 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
   const {currentBadges, items} = doc.data();
   console.log(userId, currentBadges, lookingFor)
 
-  const speciesSearch = await db.collection('badges').where('species', '==', species).get()
-  if (speciesSearch.empty) {
+  const speciesDoc = await db.collection('badges').doc(speciesId).get()
+  if (!speciesDoc.exists) {
     console.error('Offering error')
-    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${species} does not exist`)
+    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${speciesId} does not exist`)
   }
+  const species = speciesDoc.data().species
 
   if (!currentBadges.includes(speciesId)) {
     console.error('User does not have mon')
-    throw new functions.https.HttpsError('invalid-argument', `User does not have Pokemon ${species}`)
+    throw new functions.https.HttpsError('invalid-argument', `User does not have Pokemon ${speciesId}`)
   }
 
   const lookingForSearch = await db.collection('badges').where('species', '==', lookingFor).get()
@@ -510,7 +515,9 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       cc: `${merchantLdap}@google.com`,
       html: `Your GTS trade, offering <b>${species}</b> and seeking <b>${lookingFor}</b>, has completed successfully.<br>` +
         `To trade more Pokemon, you can visit <a href="http://pokemon-of-the-week.firebaseapp.com/gts">the Global Trade System</a> to create a new trade.<br><br>` +
-        `-GTS Bot`,
+        `-GTS Bot` +
+        `<br><br>` +
+        `<small>Reference trade ID ${tradeId}</small>`,
       subject,
     }
     try {
@@ -608,14 +615,14 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('permission-denied', 'Cannot cancel this GTS listing');
   }
 
-  // Recover held item
-  const userDoc = await db.collection('users').doc(userId).get()
-  const { items } = userDoc.data()
   if (heldItem) {
+    // Recover held item
+    const userDoc = await db.collection('users').doc(userId).get()
+    const { items } = userDoc.data()
     if (items[heldItem]) {
       items[heldItem]++
     } else {
-      items[heldItem] = 0
+      items[heldItem] = 1
     }
     await userDoc.ref.update({ items })
   }
