@@ -308,7 +308,7 @@ class BattleBox extends PolymerElement {
           <tr>
             <td>Top Pokemon</td>
             <td>Most Wins</td>
-            <!--<td>Best Ratio</td>-->
+            <td>Best Ratio</td>
           </tr>
         </thead>
         <tbody>`
@@ -316,7 +316,7 @@ class BattleBox extends PolymerElement {
         html += `<tr>
           <td>${topPokemon[i]}</td>
           <td>${topWins[i].ldap}@ (${topWins[i].wins})</td>
-          <!--<td>${topRatio[i].ldap}@ (${topRatio[i].percent * 100}%)</td>-->
+          <td>${topRatio[i].ldap}@ (${topRatio[i].percent * 100}%)</td>
         </tr>`
       }
       html += `</tbody></table>`

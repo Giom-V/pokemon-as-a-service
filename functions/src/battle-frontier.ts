@@ -1049,7 +1049,10 @@ exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onR
     if (!battleBoxRecord) return
     recordWins.set(ldap, battleBoxRecord[1])
     const sum = battleBoxRecord[1] + battleBoxRecord[2] + battleBoxRecord[3]
-    recordRatio.set(ldap, battleBoxRecord[1] / sum)
+    if (sum > 100) {
+      // Only for 100+ battles
+      recordRatio.set(ldap, battleBoxRecord[1] / sum)
+    }
   })
 
   const topWins = [...recordWins]
