@@ -48,6 +48,8 @@ class AboutApp extends PolymerElement {
           <a href='https://buganizer.corp.google.com/issues?q=status:open%20componentid:554511'>
             Buganizer component
           </a>.
+          If you responsibly dislose a vulnerability or a significant bug, instead of exploting it,
+          you will receive a <b>shiny Butterfree</b>.
         </p>
       </div>
     `;
