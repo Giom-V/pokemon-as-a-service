@@ -29,6 +29,14 @@ exports.randomItem = (array) => {
   return array[Math.floor(array.length * Math.random())]
 }
 
+exports.delay = async function(length: number) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve()
+    }, length)
+  })
+}
+
 export interface IBadge {
   id: number
   form: string
