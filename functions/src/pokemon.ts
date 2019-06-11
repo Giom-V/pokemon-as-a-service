@@ -41,11 +41,11 @@ const ENCOUNTERS_COMMON: readonly string[] = [
   'potw-163',  // Hoothoot
   'potw-165',  // Ledyba
   'potw-167',  // Spinarak
-  // 'potw-177', // Natu
+  'potw-177', // Natu
   // 'potw-179', // Mareep
-  // 'potw-183', // Marill
+  'potw-183', // Marill
   // 'potw-187', // Hoppip
-  // 'potw-194', // Wooper
+  'potw-194', // Wooper
   'potw-204',  // Pineco
   // 'potw-209', // Snubbull
   // 'potw-216', // Teddiursa
@@ -100,11 +100,11 @@ const ENCOUNTERS_UNCOMMON: readonly string[] = [
   'potw-162',  // Furret
   'potw-164',  // Noctowl
   'potw-166',  // Ledian
-  // 'potw-178', // Xatu
+  'potw-178', // Xatu
   'potw-184',  // Azumarill
   // 'potw-188', // Skiploom
   'potw-190',  // Aipom
-  // 'potw-191', // Sunkern
+  'potw-191', // Sunkern
   'potw-195',  // Quagsire
   // 'potw-207', // Gligar
   // 'potw-210', // Granbull
@@ -159,13 +159,13 @@ const ENCOUNTERS_RARE: readonly string[] = [
   'potw-154',  // Meganium
   'potw-157',  // Typhlosion
   'potw-160',  // Feraligatr
-  // 'potw-171', // Lanturn
+  'potw-171', // Lanturn
   // 'potw-181', // Ampharos
   'potw-200',  // Misdreavus
   'potw-202',  // Wobbuffet
   'potw-203',  // Girafarig
   'potw-205',  // Forretress
-  // 'potw-217', // Ursaring
+  'potw-217', // Ursaring
   'potw-224', // Octillery
   'potw-229',  // Houndoom
   // 'potw-232', // Donphan
@@ -508,9 +508,11 @@ exports.throw = functions.https.onCall(async (data, context) => {
     }
   }
 
-  await db.collection('users').doc(userId).update({
-    currentBadges,
-    items
+  await db.runTransaction(async (transaction) => {
+    await transaction.update(doc.ref, {
+      currentBadges,
+      items
+    })
   })
 
   const url = Utils.getPokemonBadge(selectedPokemon)
@@ -529,6 +531,23 @@ exports.throw = functions.https.onCall(async (data, context) => {
     html
   }
 })
+
+function checkScripting(releasedTimes) {
+  const THRESHOLD = 60000 // 1 min
+  if (releasedTimes && releasedTimes.length >= 5) {
+    let base = releasedTimes[0]
+    let sum = 0
+    for (const step of releasedTimes) {
+      sum += step - base
+      base = step
+    }
+    let avg = sum / releasedTimes.length
+    if (avg < THRESHOLD) {
+      return true
+    }
+  }
+  return false
+}
 
 exports.release = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
@@ -697,6 +716,15 @@ exports.release = functions.https.onCall(async (data, context) => {
   let releasedTimes = []
   if (doc.data().releasedTimes && doc.data().releasedTimes.length > MAX_LENGTH) {
     // Perform analysis
+    const analysis = checkScripting(doc.data().releasedTimes)
+    if (analysis) {
+      console.log(`User ${userId} may be using a script to automate releasing`)
+      // Randomly do not assign them anything - 15% chance
+      if (Math.random() < 0.15) {
+        item = ''
+      }
+    }
+    // Update array of times
     releasedTimes = doc.data().releasedTimes
     releasedTimes.splice(0, 1)
     releasedTimes.push(new Date().getTime())
@@ -719,14 +747,48 @@ exports.release = functions.https.onCall(async (data, context) => {
     return transaction.update(userRef, {
       currentBadges,
       items,
-      releasedBadges,
       releasedTimes
     })
   })
 
+  const releasedLog = await db.collection('users').doc(userId)
+    .collection('adventureLog')
+    .doc('released')
+    .get()
+
+  const uniqueReleases = new Set()
+  if (!releasedLog.exists) {
+    releasedBadges.forEach(badge => {
+      uniqueReleases.add(badge)
+    })
+    await db.runTransaction(async (transaction) => {
+      await transaction.set(releasedLog.ref, {
+        count: releasedBadges.length,
+        releasedBadges: Array.from(uniqueReleases)
+      })
+      // Clear out user reference since we've migrated
+      await transaction.update(userRef, {
+        releasedBadges: []
+      })
+    })
+  } else {
+    const releasedBadgeSet = releasedLog.data().releasedBadges
+    releasedBadgeSet.forEach(badge => {
+      uniqueReleases.add(badge)
+    })
+    uniqueReleases.add(pokemon)
+    await db.runTransaction(async (transaction) => {
+      transaction.update(releasedLog.ref, {
+        releasedBadges: Array.from(uniqueReleases),
+        count: FieldValue.increment(1)
+      })
+    })
+  }
+
   if (item) {
     return {
-      html: `You said good-bye to your Pokemon. As you did, you found a ${item} and placed it in your bag.`
+      html: `You said good-bye to your Pokemon.
+      As you did, you found a ${item} and placed it in your bag.`
     }
   } else {
     return {

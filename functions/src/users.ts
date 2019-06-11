@@ -81,6 +81,7 @@ exports.settings = functions.https.onCall(async (data, context) => {
       {'potw-040': 'T4bEhKdRWh6LY14ZDbIf'},
       {'potw-041': 'EB5rPKFHZHSoIhX7JKav'},
       {'potw-042': 'Yth8knD5gTyg3swTkgpW'},
+      {'potw-043': 'nJal8vqZGLkeviLtOLRI'},
     ]
     if (union) {
       mailingBadges.forEach(badge => {
@@ -181,7 +182,7 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
   }
 
   const userDoc = await db.collection('users').doc(userId).get()
-  const {currentBadges, releasedBadges} = userDoc.data()
+  const {currentBadges} = userDoc.data()
 
   if (currentBadges.length) {
     currentBadges.forEach(badge => {
@@ -189,7 +190,13 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
     })
   }
 
-  if (releasedBadges && releasedBadges.length) {
+  const releasedDoc = await db.collection('users').doc(userId)
+    .collection('adventureLog')
+    .doc('released')
+    .get()
+
+  if (releasedDoc.exists) {
+    const releasedBadges = releasedDoc.data().releasedBadges
     releasedBadges.forEach(badge => {
       insertIntoSet(pokemonSet, badge)
     })

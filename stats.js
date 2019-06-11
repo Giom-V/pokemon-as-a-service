@@ -34,7 +34,13 @@ db.settings(settings);
       })
     }
 
-    if (releasedBadges) {
+    const releasedSnapshot = await db.collection('users').doc(doc.id)
+      .collection('adventureLog')
+      .doc('released')
+      .get()
+    if (releasedSnapshot.exists) {
+      releasedPokemonCount += releasedSnapshot.data().count
+    } else if (releasedBadges) {
       releasedPokemonCount += releasedBadges.length
     }
     if (pokedex) {
