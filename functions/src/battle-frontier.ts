@@ -446,14 +446,13 @@ const BATTLE_BOX_PRIZES = {
     'sunstone',
     'levelball',
     'friendball',
-    // kingsrock,
-    // metalcoat,
-    // dragonscale,
-    // upgrade,
+    'kingsrock',
+    'metalcoat',
+    'dragonscale',
+    'upgrade',
   ],
   TIER_F: 300,
   f: [
-    'pokeball',
     'greatball',
     'ultraball',
     'nugget',
@@ -464,14 +463,13 @@ const BATTLE_BOX_PRIZES = {
     'friendball',
     'heavyball',
     'fastball',
-    // kingsrock,
-    // metalcoat,
-    // dragonscale,
-    // upgrade,
+    'kingsrock',
+    'metalcoat',
+    'dragonscale',
+    'upgrade',
   ],
   TIER_G: 400,
   g: [
-    'pokeball',
     'greatball',
     'ultraball',
     'nugget',
@@ -483,14 +481,12 @@ const BATTLE_BOX_PRIZES = {
     'heavyball',
     'fastball',
     'loveball',
-    // kingsrock,
-    // metalcoat,
-    // dragonscale,
-    // upgrade,
+    'kingsrock',
+    'metalcoat',
+    'dragonscale',
+    'upgrade',
   ],
   h: [
-    'pokeball',
-    'greatball',
     'ultraball',
     'nugget',
     'bigmushroom',
@@ -503,10 +499,10 @@ const BATTLE_BOX_PRIZES = {
     'loveball',
     'lureball',
     'moonball',
-    // kingsrock,
-    // metalcoat,
-    // dragonscale,
-    // upgrade,
+    'kingsrock',
+    'metalcoat',
+    'dragonscale',
+    'upgrade',
   ]
 }
 
@@ -1006,9 +1002,14 @@ exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onR
   const today = new Date()
   const min = today.getTime() - (1000 * 60 * 60 * 24 * 7) // Calculated weekly
 
+  console.log(`Obtaining all the battles taking place after ` + 
+    `${new Date(min).toISOString()}`)
+
   const battleSnapshot = await db.collection('battleBox')
     .where('timestamp', '>', new Date(min))
     .get()
+  console.log(`Found ${battleSnapshot.docs.length} entries`)
+
   const usage = new Map()
 
   battleSnapshot.forEach((doc) => {
@@ -1032,6 +1033,12 @@ exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onR
     const doc = await db.collection('badges').doc(topPokemon[i]).get()
     topPokemon[i] = doc.data().species
   }
+
+  // Save this step
+  await db.collection('battleBox').doc('record').update({
+    topPokemon,
+  })
+  console.log(topPokemon)
 
   const recordWins = new Map()
   const recordRatio = new Map()
@@ -1063,9 +1070,10 @@ exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onR
     .map(entry => { return {ldap: entry[0], percent: entry[1]} })
 
   // Save
-  await db.collection('battleBox').doc('record').set({
-    topPokemon,
+  await db.collection('battleBox').doc('record').update({
     topWins,
     topRatio,
   })
+
+  return '200 OK'
 })
