@@ -16,11 +16,12 @@ db.settings(settings);
   const usersRegistered = querySnapshot.docs.filter(doc => doc.id.indexOf('npc') === -1).length
   let releasedPokemonCount = 0;
   console.log(`${usersRegistered} players\n`)
-  querySnapshot.forEach((doc) => {
+  for (let i = 0; i < querySnapshot.docs.length; i++) {
+    const doc = querySnapshot.docs[i]
     // console.log(doc.id);
     if (doc.id.indexOf('npc') > -1) {
       // This is a virtual user, mostly used for testing and GTS
-      return;
+      continue;
     }
     // doc.data() is never undefined for query doc snapshots
     const {hiddenItemsFound, releasedBadges, pokedex} = doc.data();
@@ -34,19 +35,24 @@ db.settings(settings);
       })
     }
 
-    const releasedSnapshot = await db.collection('users').doc(doc.id)
-      .collection('adventureLog')
-      .doc('released')
-      .get()
-    if (releasedSnapshot.exists) {
-      releasedPokemonCount += releasedSnapshot.data().count
-    } else if (releasedBadges) {
-      releasedPokemonCount += releasedBadges.length
+    try {
+      const releasedSnapshot = await db.collection('users').doc(doc.id)
+        .collection('adventureLog')
+        .doc('released')
+        .get()
+      if (releasedSnapshot.exists) {
+        releasedPokemonCount += releasedSnapshot.data().count
+      } else if (releasedBadges) {
+        releasedPokemonCount += releasedBadges.length
+      }
+      if (pokedex) {
+        pokedexSum += pokedex.kanto + pokedex.johto
+      }
+    } catch (e) {
+      console.error(e)
     }
-    if (pokedex) {
-      pokedexSum += pokedex.kanto + pokedex.johto
-    }
-  })
+    console.log(i, '/', querySnapshot.docs.length)
+  }
   const iterator = hiddenItemsCount.entries()
   let entry;
   let hiddenItemSum = 0;

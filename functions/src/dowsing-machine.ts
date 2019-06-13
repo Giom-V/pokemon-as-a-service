@@ -218,6 +218,7 @@ const haircutBrosArray = [
   'EMKFj5Lq2t02dzWNEWZ1',
   'g0LRuZcgky7HjQpM5mxm',
   'fgNQP1pmzGCJYIGG19Uu',
+  'qm3an4axMpQb1wG6DYBW',
 ];
 
 const foundHiddenItem = async (userId, hiddenItem) => {

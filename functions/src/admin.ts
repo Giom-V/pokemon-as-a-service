@@ -47,6 +47,7 @@ async function listMajors(auth) {
   const timestamp = new Date();
 
   const validBadges = [
+    'potw-012-shiny',
     'potw-201-a',
     'potw-201-b',
     'potw-201-c',
@@ -74,12 +75,12 @@ async function listMajors(auth) {
     'potw-201-y',
     'potw-201-z',
   ]
-  for (let i = 1; i <= 251; i++) {
+  for (let i = 1; i <= 242; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 42; i++) {
+  for (let i = 1; i <= 43; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -279,7 +280,7 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
   //
   // This function will run periodically
   let output = ''
-  const currentMailingListId = 'potw-034' // Update as needed
+  const currentMailingListId = 'potw-042' // Update as needed
   const hiddenItemId = `unown-${currentMailingListId}`
   const unownDoc = await db.collection('unown').doc(currentMailingListId).get()
   const ldaps = unownDoc.data()
@@ -290,7 +291,6 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
     })
   }
   for (const [ldap, form] of Object.entries(ldaps)) {
-    // console.log(currentMailingListId, ldap, form)
     const userDocs = await db.collection('users').where('ldap', '==', ldap).get()
     if (userDocs.docs.length === 0) {
       continue // User DNE
