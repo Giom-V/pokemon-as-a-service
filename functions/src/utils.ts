@@ -92,4 +92,17 @@ export class Badge implements IBadge {
     }
     return -1
   }
+
+  static countOfSpecies(badgeList: string[], speciesString: string): number {
+    let count = 0
+    const species = Badge.toBadge(speciesString)
+    for (let i = 0; i < badgeList.length; i++) {
+      const badgeString = badgeList[i]
+      const badge = Badge.toBadge(badgeString)
+      if (badge.id === species.id) {
+        count++
+      }
+    }
+    return count
+  }
 }
