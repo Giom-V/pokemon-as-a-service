@@ -47,36 +47,8 @@ class PokeMart extends PolymerElement {
 
       <div id="base">
       <div class="card">
-        <h1>Pokeballs</h1>
-        <div id="items-balls">
-            <img class="item-icon pokeball" />
-                x<span id="item-count-pokeball">0</span>&emsp;
-            <img class="item-icon greatball" />
-                x<span id="item-count-greatball">0</span>&emsp;
-            <img class="item-icon ultraball" />
-                x<span id="item-count-ultraball">0</span>&emsp;
-            <img class="item-icon masterball" />
-                x<span id="item-count-masterball">0</span>&emsp;
-
-            <img class="item-icon safariball" />
-                x<span id="item-count-safariball">0</span>
-            <img class="item-icon fastball" />
-                x<span id="item-count-fastball">0</span>
-            <img class="item-icon friendball" />
-                x<span id="item-count-friendball">0</span>
-            <img class="item-icon heavyball" />
-                x<span id="item-count-heavyball">0</span>
-            <img class="item-icon levelball" />
-                x<span id="item-count-levelball">0</span>
-            <img class="item-icon loveball" />
-                x<span id="item-count-loveball">0</span>
-            <img class="item-icon lureball" />
-                x<span id="item-count-lureball">0</span>
-            <img class="item-icon moonball" />
-                x<span id="item-count-moonball">0</span>
-            <img class="item-icon competitionball" />
-                x<span id="item-count-competitionball">0</span><br>
-        </div>
+        <h1>My Bag</h1>
+        <div id="bag"></div>
       </div>
 
       <div class="card" id="pokemart">
@@ -122,6 +94,11 @@ class PokeMart extends PolymerElement {
           [[RATES.upgrade.price]] <img class='pokeball' />
           &emsp; ➡ &emsp;
           1 <img class='upgrade' /> (Upgrade)
+        </paper-button><br>
+        <paper-button raised id="mart-everstone" disabled>
+          [[RATES.everstone.price]] <img class='pokeball' />
+          &emsp; ➡ &emsp;
+          1 <img class='everstone' /> (Everstone)
         </paper-button><br>
       </div>
 
@@ -187,6 +164,36 @@ class PokeMart extends PolymerElement {
           1 <img class='waterstone' />
           &emsp; ➡ &emsp;
           [[RATES.waterstone.sellFor]] <img class='pokeball' />
+        </paper-button><br>
+        <paper-button raised id="mart-everstone-inv" disabled>
+          1 <img class='everstone' />
+          &emsp; ➡ &emsp;
+          [[RATES.everstone.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <h2>Hold Items</h2>
+        <paper-button raised id="mart-kingsrock-inv" disabled>
+          1 <img class='kingsrock' />
+          &emsp; ➡ &emsp;
+          [[RATES.kingsrock.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <paper-button raised id="mart-metalcoat-inv" disabled>
+          1 <img class='metalcoat' />
+          &emsp; ➡ &emsp;
+          [[RATES.metalcoat.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <paper-button raised id="mart-dragonscale-inv" disabled>
+          1 <img class='dragonscale' />
+          &emsp; ➡ &emsp;
+          [[RATES.dragonscale.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <paper-button raised id="mart-upgrade-inv" disabled>
+          1 <img class='upgrade' />
+          &emsp; ➡ &emsp;
+          [[RATES.upgrade.price]] <img class='pokeball' />
         </paper-button><br>
 
         <!-- Reference: https://bulbapedia.bulbagarden.net/wiki/Valuable_item -->
@@ -292,9 +299,7 @@ class PokeMart extends PolymerElement {
 
     for (const [key, value] of Object.entries(items)) {
       this[key] = value
-      if (this.$[`item-count-${key}`]) {
-        this.$[`item-count-${key}`].innerText = value
-      }
+      this.$.bag.querySelector(`#count-${key}`).innerText = value
     }
 
     this.updateMartItems();
@@ -308,6 +313,7 @@ class PokeMart extends PolymerElement {
     this.$['mart-metalcoat'].disabled = (this.pokeball < this.RATES.metalcoat.price);
     this.$['mart-dragonscale'].disabled = (this.pokeball < this.RATES.dragonscale.price);
     this.$['mart-upgrade'].disabled = (this.pokeball < this.RATES.upgrade.price);
+    this.$['mart-everstone'].disabled = (this.pokeball < this.RATES.everstone.price);
 
     this.$['mart-greatball-inv'].disabled = (!this.greatball || this.greatball < 1);
     this.$['mart-ultraball-inv'].disabled = (!this.ultraball || this.ultraball < 1);
@@ -334,6 +340,12 @@ class PokeMart extends PolymerElement {
     this.$['mart-sunstone-inv'].disabled = (!this.sunstone || this.sunstone < 1);
     this.$['mart-thunderstone-inv'].disabled = (!this.thunderstone || this.thunderstone < 1);
     this.$['mart-waterstone-inv'].disabled = (!this.waterstone || this.waterstone < 1);
+    this.$['mart-everstone-inv'].disabled = (!this.everstone || this.everstone < 1);
+
+    this.$['mart-kingsrock-inv'].disabled = (!this.kingsrock || this.kingsrock < 1);
+    this.$['mart-metalcoat-inv'].disabled = (!this.metalcoat || this.metalcoat < 1);
+    this.$['mart-dragonscale-inv'].disabled = (!this.dragonscale || this.dragonscale < 1);
+    this.$['mart-upgrade-inv'].disabled = (!this.upgrade || this.upgrade < 1);
 
     this.$['mart-pomeg-inv'].disabled = (!this.pomeg || this.pomeg < 1);
     this.$['mart-kelpsy-inv'].disabled = (!this.kelpsy || this.kelpsy < 1);
@@ -346,7 +358,50 @@ class PokeMart extends PolymerElement {
   }
 
   loadPokeballIcons() {
-    const icons = [
+    this.icons.forEach(icon => {
+      this.$['bag'].innerHTML += `<img class="item-icon ${icon}" alt="${icon}" title="${icon}" />
+        x<span id="count-${icon}">0</span>&emsp;`
+    })
+
+    window.requestAnimationFrame(() => {
+      this.icons.forEach(icon => {
+        this.$['base'].querySelectorAll(`img.${icon}`).forEach(element => {
+          element.src = this.getItemIcon(`potw-item-${icon}`)
+          element.title = icon
+          element.alt = icon
+        })
+
+        if (this.$[`mart-${icon}`]) {
+          this.$[`mart-${icon}`].onclick = () => {
+            this.exchange(icon);
+          };
+        }
+
+        if (this.$[`mart-${icon}-inv`]) {
+          this.$[`mart-${icon}-inv`].onclick = () => {
+            this.exchangeInverse(icon);
+          };
+        }
+      })
+    })
+  }
+
+  exchange(type) {
+    firebase.functions().httpsCallable('exchange')({ type })
+      .then(() => { this.updateMartItems() })
+  }
+
+  exchangeInverse(type) {
+    firebase.functions().httpsCallable('exchange_inverse')({ type })
+      .then(() => { this.updateMartItems() })
+  }
+
+  ready() {
+    super.ready();
+    this.db = firebase.firestore();
+    this.storage = firebase.storage();
+
+    this.icons = [
       'pokeball',
       'greatball',
       'ultraball',
@@ -375,53 +430,10 @@ class PokeMart extends PolymerElement {
       'sunstone',
       'thunderstone',
       'waterstone',
+      'everstone',
       'pomeg',
       'kelpsy',
     ]
-
-    icons.forEach(icon => {
-      this.$['base'].querySelectorAll(`img.${icon}`).forEach(element => {
-        element.src = this.getItemIcon(`potw-item-${icon}`)
-        element.title = icon
-        element.alt = icon
-      })
-
-      if (this.$[`mart-${icon}`]) {
-        this.$[`mart-${icon}`].onclick = () => {
-          this.exchange(icon);
-        };
-      }
-
-      if (this.$[`mart-${icon}-inv`]) {
-        this.$[`mart-${icon}-inv`].onclick = () => {
-          this.exchangeInverse(icon);
-        };
-      }
-    })
-  }
-
-  exchange(type) {
-    firebase.functions().httpsCallable('exchange')({
-      type
-    })
-    .then(() => {
-      this.updateMartItems()
-    })
-  }
-
-  exchangeInverse(type) {
-    firebase.functions().httpsCallable('exchange_inverse')({
-      type
-    })
-    .then(() => {
-      this.updateMartItems()
-    })
-  }
-
-  ready() {
-    super.ready();
-    this.db = firebase.firestore();
-    this.storage = firebase.storage();
 
     this.RATES = {
       // Pokeballs
@@ -553,6 +565,10 @@ class PokeMart extends PolymerElement {
         price: 24,
         sellFor: 6,
         buy: false, sell: true
+      },
+      everstone: {
+        price: 6,
+        buy: true, sell: true
       },
       // Berries
       pomeg: {

@@ -46,19 +46,19 @@ const tradeEvolutionsMap: TradeEvolutionMap = {
     badge: 'potw-065',
     name1: 'Kadabra',
     name2: 'Alakazam',
-    valid: () => {return true}
+    valid: (item) => {return item !== 'everstone'}
   },
   'potw-067': {
     badge: 'potw-068',
     name1: 'Machoke',
     name2: 'Machamp',
-    valid: () => {return true}
+    valid: (item) => {return item !== 'everstone'}
   },
   'potw-075': {
     badge: 'potw-076',
     name1: 'Graveler',
     name2: 'Golem',
-    valid: () => {return true}
+    valid: (item) => {return item !== 'everstone'}
   },
   'potw-079': {
     badge: 'potw-199',
@@ -71,7 +71,7 @@ const tradeEvolutionsMap: TradeEvolutionMap = {
     badge: 'potw-094',
     name1: 'Haunter',
     name2: 'Gengar',
-    valid: () => {return true}
+    valid: (item) => {return item !== 'everstone'}
   },
   'potw-095': {
     badge: 'potw-208',
@@ -547,7 +547,7 @@ exports.gts_prune_stale_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(as
   for (const doc of docs) {
     // Mark as completed and as stale
     console.log(doc.id)
-    const {species, lookingFor, user} = doc.data()
+    const {species, lookingFor, user, heldItem} = doc.data()
 
     // Update database
     await db.runTransaction(async (transaction) => {
@@ -567,6 +567,17 @@ exports.gts_prune_stale_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(as
     if (!ldap) {
       console.warn('User', user, 'does not have an LDAP')
       continue // User has no email address?
+    }
+
+    if (heldItem) {
+      // Recover held item
+      const { items } = userDoc.data()
+      if (items[heldItem]) {
+        items[heldItem]++
+      } else {
+        items[heldItem] = 1
+      }
+      await userDoc.ref.update({ items })
     }
 
     // Email the user

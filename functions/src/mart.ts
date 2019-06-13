@@ -148,6 +148,11 @@ const RATES: Rate = {
     sellFor: 6,
     buy: false, sell: true
   },
+  everstone: {
+    price: 6,
+    buy: true,
+    sell: true,
+  },
   // Berries
   pomeg: {
     price: 60,
