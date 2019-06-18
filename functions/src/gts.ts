@@ -225,13 +225,17 @@ exports.gts_history = functions.https.onCall(async (_, context) => {
 
 exports.gts_upload = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {speciesId, lookingFor, heldItem} = data
+  const {speciesId, lookingForId, heldItem} = data
   if (!speciesId) {
     throw new functions.https.HttpsError('invalid-argument', `Pokemon requires a speciesId`)
   }
 
-  const lookingForSnapshot = await db.collection('badges').where('species', '==', lookingFor).get()
-  const lookingForId = lookingForSnapshot.docs[0] ? lookingForSnapshot.docs[0].id : undefined
+  const lookingForDoc = await db.collection('badges').doc(lookingForId).get()
+  if (!lookingForDoc.exists) {
+    console.error('Looking for error')
+    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${lookingForId} does not exist`)
+  }
+  const lookingFor = `${lookingForDoc.data().species} ${Badge.toExtraLabel(lookingForId)}`
 
   const doc = await db.collection('users').doc(userId).get()
   if (!doc.exists) {
@@ -251,12 +255,6 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
   if (!currentBadges.includes(speciesId)) {
     console.error('User does not have mon')
     throw new functions.https.HttpsError('invalid-argument', `User does not have Pokemon ${speciesId}`)
-  }
-
-  const lookingForSearch = await db.collection('badges').where('species', '==', lookingFor).get()
-  if (lookingForSearch.empty) {
-    console.error('Looking for error')
-    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${lookingFor} does not exist`)
   }
 
   if (heldItem && !items[heldItem]) {
@@ -481,11 +479,11 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     try {
       await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
         upToDate: true,
-        entriesCompleted: FieldValue.arrayUnion(Object.assign({
+        entriesCompleted: FieldValue.arrayUnion(gtsDoc.data(), Object.assign({
           timestampCompleted: new Date().getTime(),
           completed: true,
           user2: userId,
-        }, gtsDoc.data()))
+        }))
       })
     } catch (e) {
       console.warn('GTS - User does not have an adventure log', e)
