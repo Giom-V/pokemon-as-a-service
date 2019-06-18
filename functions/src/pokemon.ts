@@ -53,7 +53,7 @@ const ENCOUNTERS_COMMON: readonly string[] = [
   // 'potw-220', // Swinub
   'potw-223',  // Remoraid
   'potw-228',  // Houndour
-  // 'potw-231', // Phanpy
+  'potw-231', // Phanpy
 ]
 
 const ENCOUNTERS_UNCOMMON: readonly string[] = [
@@ -106,9 +106,9 @@ const ENCOUNTERS_UNCOMMON: readonly string[] = [
   'potw-190',  // Aipom
   'potw-191', // Sunkern
   'potw-195',  // Quagsire
-  // 'potw-207', // Gligar
+  'potw-207', // Gligar
   // 'potw-210', // Granbull
-  // 'potw-215', // Sneasel
+  'potw-215', // Sneasel
   // 'potw-219', // Magcargo
   // 'potw-221', // Piloswine
   'potw-226',  // Mantine
@@ -168,7 +168,7 @@ const ENCOUNTERS_RARE: readonly string[] = [
   'potw-217', // Ursaring
   'potw-224', // Octillery
   'potw-229',  // Houndoom
-  // 'potw-232', // Donphan
+  'potw-232', // Donphan
   // 'potw-246',  // Larvitar
 ]
 
@@ -340,6 +340,7 @@ const HOLD_ITEMS = {
   'potw-199': 'kingsrock',
   'potw-203': 'kelpsy',
   'potw-208': 'metalcoat',
+  'potw-219': 'everstone',
   'potw-230': 'dragonscale',
   'potw-231': 'pomeg',
   'potw-232': 'pomeg',
@@ -722,6 +723,7 @@ exports.release = functions.https.onCall(async (data, context) => {
       // Randomly do not assign them anything - 15% chance
       if (Math.random() < 0.15) {
         item = ''
+        console.log('There are consequences for this action')
       }
     }
     // Update array of times
@@ -770,6 +772,7 @@ exports.release = functions.https.onCall(async (data, context) => {
       await transaction.update(userRef, {
         releasedBadges: []
       })
+      console.log('Migrated releases to adventure log')
     })
   } else {
     const releasedBadgeSet = releasedLog.data().releasedBadges
