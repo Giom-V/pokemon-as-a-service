@@ -13,8 +13,13 @@ interface Rate {
   }
 }
 
-const RATES: Rate = {
+export const RATES: Rate = {
   // Pokeballs
+  pokeball: {
+    price: 1,
+    buy: false,
+    sell: false
+  },
   greatball: {
     price: 3,
     buy: true, sell: true
@@ -152,6 +157,21 @@ const RATES: Rate = {
     price: 6,
     buy: true,
     sell: true,
+  },
+  carbos: {
+    price: 3,
+    buy: true,
+    sell: true,
+  },
+  protein: {
+    price: 3,
+    buy: true,
+    sell: true,
+  },
+  iron: {
+    price: 3,
+    buy: true,
+    sell: true
   },
   // Berries
   pomeg: {

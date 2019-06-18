@@ -171,6 +171,24 @@ class PokeMart extends PolymerElement {
           [[RATES.everstone.price]] <img class='pokeball' />
         </paper-button><br>
 
+        <paper-button raised id="mart-protein-inv" disabled>
+          1 <img class='protein' />
+          &emsp; ➡ &emsp;
+          [[RATES.protein.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <paper-button raised id="mart-iron-inv" disabled>
+          1 <img class='iron' />
+          &emsp; ➡ &emsp;
+          [[RATES.iron.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <paper-button raised id="mart-carbos-inv" disabled>
+          1 <img class='carbos' />
+          &emsp; ➡ &emsp;
+          [[RATES.carbos.price]] <img class='pokeball' />
+        </paper-button><br>
+
         <h2>Hold Items</h2>
         <paper-button raised id="mart-kingsrock-inv" disabled>
           1 <img class='kingsrock' />
@@ -314,6 +332,9 @@ class PokeMart extends PolymerElement {
     this.$['mart-dragonscale'].disabled = (this.pokeball < this.RATES.dragonscale.price);
     this.$['mart-upgrade'].disabled = (this.pokeball < this.RATES.upgrade.price);
     this.$['mart-everstone'].disabled = (this.pokeball < this.RATES.everstone.price);
+    // this.$['mart-protein'].disabled = (this.pokeball < this.RATES.protein.price);
+    // this.$['mart-iron'].disabled = (this.pokeball < this.RATES.iron.price);
+    // this.$['mart-carbos'].disabled = (this.pokeball < this.RATES.carbos.price);
 
     this.$['mart-greatball-inv'].disabled = (!this.greatball || this.greatball < 1);
     this.$['mart-ultraball-inv'].disabled = (!this.ultraball || this.ultraball < 1);
@@ -341,6 +362,9 @@ class PokeMart extends PolymerElement {
     this.$['mart-thunderstone-inv'].disabled = (!this.thunderstone || this.thunderstone < 1);
     this.$['mart-waterstone-inv'].disabled = (!this.waterstone || this.waterstone < 1);
     this.$['mart-everstone-inv'].disabled = (!this.everstone || this.everstone < 1);
+    this.$['mart-protein-inv'].disabled = (!this.protein || this.protein < 1);
+    this.$['mart-iron-inv'].disabled = (!this.iron || this.iron < 1);
+    this.$['mart-carbos-inv'].disabled = (!this.carbos || this.carbos < 1);
 
     this.$['mart-kingsrock-inv'].disabled = (!this.kingsrock || this.kingsrock < 1);
     this.$['mart-metalcoat-inv'].disabled = (!this.metalcoat || this.metalcoat < 1);
@@ -431,6 +455,9 @@ class PokeMart extends PolymerElement {
       'thunderstone',
       'waterstone',
       'everstone',
+      'carbos',
+      'protein',
+      'iron',
       'pomeg',
       'kelpsy',
     ]
@@ -569,6 +596,21 @@ class PokeMart extends PolymerElement {
       everstone: {
         price: 6,
         buy: true, sell: true
+      },
+      carbos: {
+        price: 3,
+        buy: true,
+        sell: true,
+      },
+      protein: {
+        price: 3,
+        buy: true,
+        sell: true,
+      },
+      iron: {
+        price: 3,
+        buy: true,
+        sell: true
       },
       // Berries
       pomeg: {
