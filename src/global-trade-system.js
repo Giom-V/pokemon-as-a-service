@@ -281,12 +281,20 @@ class GlobalTradeSystem extends PolymerElement {
     this.$['btn-push'].disabled = true;
     console.log('to trade', this.species);
     const pkmn = this.$['pokemon-looking-for'].value;
+    let lookingForId;
+    // Get the associated lookingForId
+    // Is there a better way to do this than a loop?
+    this.$['available-pokemon'].querySelectorAll('option').forEach(option => {
+      if (option.value.trim() === pkmn.trim()) {
+        lookingForId = option.innerText // This is the id
+      }
+    })
     console.log('looking for', pkmn);
     console.log('held item', this.heldItem)
     // Send to GTS
     const listing = {
       speciesId: this.speciesId,
-      lookingFor: pkmn
+      lookingForId
     }
     if (this.heldItem) {
       listing.heldItem = this.heldItem
@@ -460,7 +468,7 @@ class GlobalTradeSystem extends PolymerElement {
     let html = ''
     for (const [id, value] of Object.entries(pokemonMap)) {
       const {species} = value;
-      html += `<option value="${species}">\n`
+      html += `<option value="${`${species} ${Badge.toExtraLabel(id)}`.trim()}">${id}</option>\n`
     }
     this.$['available-pokemon'].innerHTML = html
   }
@@ -501,7 +509,7 @@ class GlobalTradeSystem extends PolymerElement {
       this.$['btn-push'].disabled = 'true';
 
       for (const [key, value] of Object.entries(this.pokemon)) {
-        if (value.species === pkmn) {
+        if (`${value.species} ${Badge.toExtraLabel(key)}`.trim() === pkmn) {
           this.$['pokemon-looking-for-error'].style.display = 'none';
           this.$['btn-push'].attributes.removeNamedItem('disabled')
           this.updateListing();
