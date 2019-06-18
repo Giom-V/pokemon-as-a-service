@@ -10,6 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
+import { Badge } from './badge.util.js';
 
 class MyPokedex extends PolymerElement {
   static get template() {
@@ -60,7 +61,7 @@ class MyPokedex extends PolymerElement {
       return badgeNo >= regionStart && badgeNo <= regionEnd && !badgeId.includes('shiny')
     })
     filteredList.forEach(filteredBadge => {
-      regionalSet.add(filteredBadge)
+      regionalSet.add(Badge.toSimpleString(filteredBadge))
     })
     return regionalSet
   }
@@ -68,7 +69,8 @@ class MyPokedex extends PolymerElement {
   unlockPokedexEntry(region, badge) {
     if (!this.$[`${region}-pokemon`].querySelector(`#badge-${badge}`)) return;
     this.$[`${region}-pokemon`].querySelector(`#badge-${badge}`).classList.remove('uncaught')
-    this.$[`${region}-pokemon`].querySelector(`#badge-${badge}`).onclick = () => {
+    this.$[`${region}-pokemon`].querySelector(`#badge-${badge}`).onclick = (event) => {
+      if (event.path[1].classList.contains('uncaught')) return;
       this.pokedexInfo(badge);
     }
     if (!this.pokemon[badge]) {
