@@ -64,18 +64,19 @@ async function getUniqueUserTrades(userId) {
     .doc('gts')
     .get()
   if (!gts.exists) {
+    console.warn(`User ${userId} adventureLog does not exist`)
     return 1
   }
   const uniqueTradeIds = new Set()
   const {entriesCreated, entriesCompleted} = gts.data()
   
   for (const entry of entriesCreated) {
-    if (entry.user2 && entry.completed) {
+    if (entry.user2) {
       uniqueTradeIds.add(entry.user2)
     }
   }
   for (const entry of entriesCompleted) {
-    if (entry.user && entry.completed) {
+    if (entry.user) {
       uniqueTradeIds.add(entry.user)
     }
   }
@@ -101,7 +102,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
     }
   }
 
-  let matchCountMax = 0
+  let matchCountMax = -1 // This way, we always grab the first ticket
   let bestTicket = ''
 
   const iterations = await getUniqueUserTrades(userId)
@@ -113,9 +114,19 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
       bestTicket = userLotto
     }
   }
+
+  const iterationHtml = (() => {
+    if (iterations > 1) {
+      return `<p>You've traded with ${iterations} trainers. You can always visit the <a href="/gts">GTS</a> to trade more.</p>`
+    } else if (iterations === 1) {
+      return `<p>You have one ticket. You can always visit the <a href="/gts">GTS</a> to trade more.</p>`
+    }
+    return '<p>No tickets are being drawn. This is probably a bug.</p>'
+  })()
+
   let html = `
     <p>Today's lucky numbers are <b>${ticket.trim()}</b>.</p>
-    ${iterations > 1 ? `<p>You've traded with ${iterations} trainers.</p>` : ``}
+    ${iterationHtml}
     <p>You drew <b>${bestTicket.trim()}</b>.</p>
     <p>Let's see if you have a match...</p>
     <p>
