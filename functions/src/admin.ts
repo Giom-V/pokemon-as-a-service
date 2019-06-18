@@ -280,36 +280,43 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
   //
   // This function will run periodically
   let output = ''
-  const currentMailingListId = 'potw-042' // Update as needed
-  const hiddenItemId = `unown-${currentMailingListId}`
-  const unownDoc = await db.collection('unown').doc(currentMailingListId).get()
-  const ldaps = unownDoc.data()
-  const hiddenItemDoc = await db.collection('hiddenItems').doc(hiddenItemId).get()
-  if (!hiddenItemDoc.exists) {
-    await db.collection('hiddenItems').doc(hiddenItemId).create({
-      unown: true
-    })
-  }
-  for (const [ldap, form] of Object.entries(ldaps)) {
-    const userDocs = await db.collection('users').where('ldap', '==', ldap).get()
-    if (userDocs.docs.length === 0) {
-      continue // User DNE
+  const mailingListIds = [  // Update as needed
+    // 'potw-042',
+    'potw-043',
+    // 'potw-044',
+  ]
+  for (const currentMailingListId of mailingListIds) {
+    const hiddenItemId = `unown-${currentMailingListId}`
+    const unownDoc = await db.collection('unown').doc(currentMailingListId).get()
+    const ldaps = unownDoc.data()
+    const hiddenItemDoc = await db.collection('hiddenItems').doc(hiddenItemId).get()
+    if (!hiddenItemDoc.exists) {
+      await db.collection('hiddenItems').doc(hiddenItemId).create({
+        unown: true
+      })
     }
-    for (const userDoc of userDocs.docs) {
-      if (userDoc.id.startsWith('npc')) continue
-      output += currentMailingListId + ' ' + ldap + ' ' + form + '\n'
-      const {hiddenItemsFound, currentBadges} = userDoc.data()
-      if (!hiddenItemsFound.includes(hiddenItemId)) {
-        hiddenItemsFound.push(hiddenItemId)
-        currentBadges.push(`potw-201-${form}`)
-        output += 'Update ' + userDoc.id
-        await db.collection('users').doc(userDoc.id).update({
-          currentBadges,
-          hiddenItemsFound
-        })
+    for (const [ldap, form] of Object.entries(ldaps)) {
+      const userDocs = await db.collection('users').where('ldap', '==', ldap).get()
+      if (userDocs.docs.length === 0) {
+        continue // User DNE
+      }
+      for (const userDoc of userDocs.docs) {
+        if (userDoc.id.startsWith('npc')) continue
+        output += currentMailingListId + ' ' + ldap + ' ' + form + '\n'
+        const {hiddenItemsFound, currentBadges} = userDoc.data()
+        if (!hiddenItemsFound.includes(hiddenItemId)) {
+          hiddenItemsFound.push(hiddenItemId)
+          currentBadges.push(`potw-201-${form}`)
+          output += 'Update ' + userDoc.id
+          await db.collection('users').doc(userDoc.id).update({
+            currentBadges,
+            hiddenItemsFound
+          })
+        }
       }
     }
   }
+  console.log('Synced Unown ', output)
   return 'Synced Unown\n' + output
 })
 
@@ -337,4 +344,29 @@ exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 * */1 3'
       await db.collection('users').doc(doc.id).update({ hiddenItemsFound })
     }
   }
+})
+
+exports.admin_forbes = functions.https.onRequest(async (request, response) => {
+  const Utils = require('./utils')
+  const {RATES} = require('./mart')
+  Utils.middleware(response)
+  
+  const querySnapshot = await db.collection('users').get()
+  let priceList = []
+
+  for (let i = 0; i < querySnapshot.docs.length; i++) {
+    const {ldap, items} = querySnapshot.docs[i].data()
+    if (!items) continue
+    let netWorth = 0
+    for (const [item, count] of Object.entries(items)) {
+      const itemEntry = RATES[item]
+      netWorth += itemEntry.price * (count as number)
+    }
+    priceList.push({ldap, netWorth})
+  }
+  // Sort to get the wealthiest
+  const sortedList = priceList.sort((a, b) => {
+    return b.netWorth - a.netWorth
+  })
+  response.status(200).send(sortedList.slice(0, 10))
 })
