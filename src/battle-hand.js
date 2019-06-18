@@ -10,6 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
+import { Badge } from './badge.util'
 
 class BattleBox extends PolymerElement {
   static get template() {
@@ -141,7 +142,7 @@ class BattleBox extends PolymerElement {
         <img class="badge" id="match-species" />
         <img class="badge" id="match-opponent" />
         <div id="match-log"></div>
-        Current record: <span id="match-record"></span>
+        <span id="match-record"></span>
       </div>
 
       <div class="card" style="display: none" id="card-record">
@@ -159,7 +160,7 @@ class BattleBox extends PolymerElement {
     }
 
     const validBadges = currentBadges.filter(badge => {
-        return this.validPokemon.includes(badge)
+        return Badge.containsSpecies(this.validPokemon, badge)
     })
 
     let pokemonList = '';
