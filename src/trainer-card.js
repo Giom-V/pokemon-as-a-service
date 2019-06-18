@@ -50,7 +50,7 @@ class TrainerCard extends PolymerElement {
         <p>This is your Trainer Card. Here is where you can view and change settings.</p>
 
         <h2>Items found this week</h2>
-        Use the dowsing machine to find things.
+        <!--Use the dowsing machine to find things.-->
 
         <div id="items-found"></div>
         <div id="key-items-found"></div>
