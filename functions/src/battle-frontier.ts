@@ -1,5 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
+import { Badge } from './utils';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -414,6 +415,7 @@ const BATTLE_BOX_PRIZES = {
     'tinymushroom',
     'pearl',
     'stardust',
+    'carbos',
   ],
   TIER_C: 90,
   c: [
@@ -423,6 +425,7 @@ const BATTLE_BOX_PRIZES = {
     'stardust',
     'levelball',
     'friendball',
+    'carbos',
   ],
   TIER_D: 150,
   d: [
@@ -434,6 +437,7 @@ const BATTLE_BOX_PRIZES = {
     'sunstone',
     'levelball',
     'friendball',
+    'carbos',
   ],
   TIER_E: 210,
   e: [
@@ -446,6 +450,7 @@ const BATTLE_BOX_PRIZES = {
     'sunstone',
     'levelball',
     'friendball',
+    'carbos',
     'kingsrock',
     'metalcoat',
     'dragonscale',
@@ -463,6 +468,7 @@ const BATTLE_BOX_PRIZES = {
     'friendball',
     'heavyball',
     'fastball',
+    'carbos',
     'kingsrock',
     'metalcoat',
     'dragonscale',
@@ -481,6 +487,7 @@ const BATTLE_BOX_PRIZES = {
     'heavyball',
     'fastball',
     'loveball',
+    'carbos',
     'kingsrock',
     'metalcoat',
     'dragonscale',
@@ -499,6 +506,7 @@ const BATTLE_BOX_PRIZES = {
     'loveball',
     'lureball',
     'moonball',
+    'carbos',
     'kingsrock',
     'metalcoat',
     'dragonscale',
@@ -569,7 +577,7 @@ function printMatchLog(pkmn1, pkmn2, turn, hp, damage) {
     matchLog += printEffectiveness(trainerMultiplier)
     matchLog += `Your ${pkmn1.species}: ${Math.round(hp)} -> ${Math.max(Math.round(hp - damage), 0)}!\n`
   }
-  matchLog += '----------\n'
+  matchLog += '\n\n'
   return matchLog
 }
 
@@ -644,6 +652,8 @@ function matchup(pkmn1, pkmn2) {
       }
     }
     turns++ // After 20 turns, we call a stalemate.
+    // End of turn
+    matchLog += `- (Turn ${turns}) ----------\n`
   }
   
   matchLog += 'Stalemate! The match ends in a tie.\n'
@@ -803,7 +813,7 @@ const validPokemon = [
 exports.battle_box = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
   const {species} = data
-  if (!validPokemon.includes(species)) {
+  if (!Badge.containsSpecies(validPokemon, species)) {
     throw new functions.https.HttpsError('failed-precondition', `${species} is not allowed to compete.`)
   }
   // Check the last time for the player
