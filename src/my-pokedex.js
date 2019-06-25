@@ -189,7 +189,24 @@ class MyPokedex extends PolymerElement {
     this.$[`${region}-pokemon`].innerHTML = regionBadgeHtml;
   }
 
-  ready() {
+  async readEveryEntry() {
+    const collection = await this.db.collection('badges').get()
+    collection.docs.forEach(doc => {
+      const {pokedex, species, type1, type2} = doc.data();
+      this.pokemon[doc.id] = {
+        pokedex,
+        type1,
+        type2,
+        species
+      }
+    })
+    console.log('Processed the world of Pokemon')
+    if (!window.localStorageDisabled) {
+      localStorage.pokemon = JSON.stringify(this.pokemon)
+    }
+  }
+
+  async ready() {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
@@ -200,6 +217,7 @@ class MyPokedex extends PolymerElement {
       if (!localStorage.pokemon || new Date(localStorage.dbCache) < dbCache) {
         localStorage.pokemon = '{}'
         localStorage.dbCache = new Date().getTime()
+        await this.readEveryEntry()
       }
       this.pokemon = JSON.parse(localStorage.pokemon)
     }
