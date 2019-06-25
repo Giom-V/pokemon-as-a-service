@@ -157,19 +157,19 @@ class GlobalTradeSystem extends PolymerElement {
               Looking for a <b>${data.lookingFor}</b><br>
               ${data.heldItem ? `Hold <b>${data.heldItem}</b><br>` : ''}
               ${data.noteworthy ?
-                `This Pokemon will evolve into <b>${element.dataset.species}</b>
+                `This Pokemon will evolve into <b>${data.noteworthy}</b>
                   when someone receives it.<br>`
                 : ``}
               <br><br>
               <paper-button id="btn-u-${data.id}" raised>Cancel</paper-button>
               `
 
-            const image = this.$['my-listing'].querySelector(`#img-u-${data.id}`);
-            if (image) {
-              image.src = this.getPokemonBadge(data.speciesId);
-            }
-
             window.requestAnimationFrame(() => {
+              const image = this.$['my-listing'].querySelector(`#img-u-${data.id}`);
+              if (image) {
+                image.src = this.getPokemonBadge(data.speciesId);
+              }
+
               const button = this.$['my-listing'].querySelector(`#btn-u-${data.id}`);
               if (button) {
                 button.onclick = () => {
@@ -200,14 +200,14 @@ class GlobalTradeSystem extends PolymerElement {
               />
             </div>`;
 
-            if (!Badge.containsSpecies(this.currentBadges, data.speciesId)) {
+            if (!Badge.containsExactSpecies(this.currentBadges, data.speciesId)) {
               // Highlight this trade
               window.requestAnimationFrame(() => {
                 this.$.listings.querySelector(`#btn-${data.id}`).classList.add('newPkmn')
               })
             } 
             if (this.currentBadges && data.user != userId) {
-              const matches = Badge.countOfSpecies(this.currentBadges, data.lookingForId)
+              const matches = Badge.countOfSpecies(this.currentBadges, data.lookingForId);
 
               if (matches > 0) {
                 window.requestAnimationFrame(() => {
@@ -216,7 +216,7 @@ class GlobalTradeSystem extends PolymerElement {
               }
               if (matches > 1) {
                 window.requestAnimationFrame(() => {
-                  this.$.listings.querySelector(`#btn-${data.id}`).classList.add('dupeMatches')
+                  this.$.listings.querySelector(`#btn-${data.id}`).classList.add('dupeMatches');
                 })
               }
             }
@@ -423,42 +423,40 @@ class GlobalTradeSystem extends PolymerElement {
   performFilter() {
     const offerFilter = this.$['filter-offering'].value.toLowerCase()
     const seekFilter = this.$['filter-seeking'].value.toLowerCase()
-    let resultSize = 0
     // Perform filter
-    this.$.listings.querySelectorAll('.card').forEach(card => {
+    const cardList = this.$.listings.querySelectorAll('.card')
+    let resultSize = cardList.length
+    cardList.forEach(card => {
+      let hide = false
       card.style.display = 'inline-block'
-      resultSize++
 
       if (card.innerText.toLowerCase().includes(`offering ${offerFilter}`) &&
           card.innerText.toLowerCase().includes(`seeking ${seekFilter}`)) {
       } else {
-        card.style.display = 'none'
-        resultSize--
+        hide = true
       }
       const button = card.querySelector('paper-button')
       if (this.$['seek-filter-toggle'].checked && button.disabled) {
         // Hide Pokemon if you don't have it
-        card.style.display = 'none'
-        resultSize--
+        hide = true
       }
       if (this.$['dupe-filter-toggle'].checked && !button.classList.contains('dupeMatches')) {
-        card.style.display = 'none'
-        resultSize--
+        hide = true
       }
       if (this.$['offer-filter-toggle'].checked && !button.classList.contains('newPkmn')) {
-        card.style.display = 'none'
-        resultSize--
+        hide = true
       }
       if (this.$['hold-filter-toggle'].checked &&
         !card.innerText.toLowerCase().includes(`holding`)) {
-          card.style.display = 'none'
-          resultSize--
+          hide = true
       }
-      if (this.$['evo-filter-toggle'].checked &&
-        !card.querySelector('.noteworthy')) {
-          card.style.display = 'none'
-          resultSize--
-        }
+      if (this.$['evo-filter-toggle'].checked && !card.querySelector('.noteworthy')) {
+        hide = true
+      }
+      if (hide) {
+        card.style.display = 'none'
+        resultSize--
+      }
     })
 
     this.$['filter-length'].innerText = `${resultSize} results found`

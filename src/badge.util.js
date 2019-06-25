@@ -49,6 +49,21 @@ export class Badge {
       }
       return false
     }
+
+    static containsExactSpecies(badgeList, speciesString) {
+      // Prefers exact searches but will be fuzzy
+      const species = Badge.toBadge(speciesString)
+      for (const badgeString of badgeList) {
+        const badge = Badge.toBadge(badgeString)
+        if (Badge.toString(species) === Badge.toSimpleString(Badge.toString(badge))) {
+          return true
+        }
+        if (speciesString === badge.toString()) {
+          return true
+        }
+      }
+      return false
+    }
   
     static indexOfSpecies(badgeList, speciesString) {
       const species = Badge.toBadge(speciesString)

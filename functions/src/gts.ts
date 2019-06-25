@@ -282,16 +282,6 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     await db.collection('users').doc(userId).update({ items })
   }
 
-  // As a temporary measure, invalidate the adventureLog
-  try {
-    gtsEntry.timestampInitiated = new Date().getTime()
-    await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
-      upToDate: true,
-      entriesCreated: FieldValue.arrayUnion(gtsEntry)
-    })
-  } catch (e) {
-    console.warn('GTS - User does not have an adventure log', e)
-  }
   return {
     html: `OK ${docRef.id}`
   }
@@ -350,10 +340,9 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
     // Grant you a badge, remove the previous one
     const seekingPkmn = lookingForId
-    // const offeredPkmn = speciesSearch.docs[0].id
     const offeredPkmn = speciesId || speciesSearch.docs[0].id
     console.log(seekingPkmn, offeredPkmn)
-    if (!Badge.containsSpecies(merchantCurrentBadges, seekingPkmn)) {
+    if (!Badge.containsExactSpecies(merchantCurrentBadges, seekingPkmn)) {
       throw new functions.https.HttpsError('unavailable', 'Merchant does not have this Pokemon');
     }
 
@@ -372,8 +361,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     }
 
     let merchantItemToAdd = heldItem
-    const merchantIndex = Badge.indexOfSpecies(merchantCurrentBadges, seekingPkmn)
-    merchantCurrentBadges.splice(merchantIndex, 1)
+    const merchantIndex = Badge.indexOfExactSpecies(merchantCurrentBadges, seekingPkmn)
+    const [merchantBadgeId] = merchantCurrentBadges.splice(merchantIndex, 1)
     if (tradeEvolutionsMap[offeredPkmn] && tradeEvolutionsMap[offeredPkmn].valid(heldItem)) {
       // Evolve Pokemon first
       const tradeEvoDetails = tradeEvolutionsMap[offeredPkmn]
@@ -453,7 +442,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         console.warn('GTS - User does not have an adventure log', e)
       }
     } else {
-      sellerCurrentBadges.push(seekingPkmn)
+      sellerCurrentBadges.push(merchantBadgeId)
     }
 
     // Perform transactions to update the database
@@ -475,11 +464,23 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       })
     })
 
-    // As a temporary measure, invalidate the adventureLog
     try {
       await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
         upToDate: true,
         entriesCompleted: FieldValue.arrayUnion(gtsDoc.data(), Object.assign({
+          timestampCompleted: new Date().getTime(),
+          completed: true,
+          user2: userId,
+        }))
+      })
+    } catch (e) {
+      console.warn('GTS - User does not have an adventure log', e)
+    }
+
+    try {
+      await sellerRef.collection('adventureLog').doc('gts').update({
+        upToDate: true,
+        entriesCreated: FieldValue.arrayUnion(gtsDoc.data(), Object.assign({
           timestampCompleted: new Date().getTime(),
           completed: true,
           user2: userId,
@@ -512,6 +513,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       to: `${sellerLdap}@google.com`,
       cc: `${merchantLdap}@google.com`,
       html: `Your GTS trade, offering <b>${species}</b> and seeking <b>${lookingFor}</b>, has completed successfully.<br>` +
+        `${html}` +
         `To trade more Pokemon, you can visit <a href="http://pokemon-of-the-week.firebaseapp.com/gts">the Global Trade System</a> to create a new trade.<br><br>` +
         `-GTS Bot` +
         `<br><br>` +
