@@ -577,7 +577,7 @@ function printMatchLog(pkmn1, pkmn2, turn, hp, damage) {
     matchLog += printEffectiveness(trainerMultiplier)
     matchLog += `Your ${pkmn1.species}: ${Math.round(hp)} -> ${Math.max(Math.round(hp - damage), 0)}!\n`
   }
-  matchLog += '\n\n'
+  matchLog += '\n'
   return matchLog
 }
 
@@ -587,11 +587,11 @@ const RESULT_MATCH_STALEMATE = 3
 
 function matchup(pkmn1, pkmn2) {
   const {targetDamage, trainerDamage} = calculateDamage(pkmn1, pkmn2, false)
-  let matchLog = ''
+  let matchLog = `- (Turn 1) ----------\n`
 
   let trainerHp = pkmn1.hp * 4
   let targetHp = pkmn2.hp * 4
-  let turns = 0
+  let turns = 1
   while (trainerHp > 0 && targetHp > 0 && turns < 20) {
     // Keep attacking until one Pokemon faints
     let playerGoesFirst = pkmn1.speed >= pkmn2.speed
