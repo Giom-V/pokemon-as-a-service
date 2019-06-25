@@ -82,6 +82,7 @@ exports.settings = functions.https.onCall(async (data, context) => {
       {'potw-041': 'EB5rPKFHZHSoIhX7JKav'},
       {'potw-042': 'Yth8knD5gTyg3swTkgpW'},
       {'potw-043': 'nJal8vqZGLkeviLtOLRI'},
+      {'potw-044': 'eL63U9db8DZ5XezG3IhA'},
     ]
     if (union) {
       mailingBadges.forEach(badge => {
@@ -212,24 +213,28 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
     for (const doc of gtsTrades.data().entriesCompleted) {
       const {lookingFor} = doc
       let badgeId = doc.lookingForId
-      if (!badgeId) {
+      if (!badgeId && lookingFor) {
         const pokemonLookup = await db.collection('badges')
           .where('species', '==', lookingFor)
           .get()
         badgeId = pokemonLookup.docs[0].id
       }
-      insertIntoSet(pokemonSet, badgeId)
+      if (badgeId) {
+        insertIntoSet(pokemonSet, badgeId)
+      }
     }
     for (const doc of gtsTrades.data().entriesCreated) {
       const {species} = doc
       let badgeId = doc.speciesId
-      if (!badgeId) {
+      if (!badgeId && species) {
         const pokemonLookup = await db.collection('badges')
           .where('species', '==', species)
           .get()
         badgeId = pokemonLookup.docs[0].id
+      } 
+      if (badgeId) {
+        insertIntoSet(pokemonSet, badgeId)
       }
-      insertIntoSet(pokemonSet, badgeId)
     }
   } else {
     console.warn('GTS trades will not be factored into the Pokedex computation')
