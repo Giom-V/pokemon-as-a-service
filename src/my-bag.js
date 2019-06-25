@@ -110,6 +110,7 @@ class MyBag extends PolymerElement {
           metalcoat: 'hold',
           dragonscale: 'hold',
           upgrade: 'hold',
+          everstone: 'hold',
 
           tinymushroom: 'treasure',
           bigmushroom: 'treasure',

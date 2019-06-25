@@ -160,15 +160,11 @@ class PokeMart extends PolymerElement {
           &emsp; ➡ &emsp;
           [[RATES.thunderstone.sellFor]] <img class='pokeball' />
         </paper-button><br>
+
         <paper-button raised id="mart-waterstone-inv" disabled>
           1 <img class='waterstone' />
           &emsp; ➡ &emsp;
           [[RATES.waterstone.sellFor]] <img class='pokeball' />
-        </paper-button><br>
-        <paper-button raised id="mart-everstone-inv" disabled>
-          1 <img class='everstone' />
-          &emsp; ➡ &emsp;
-          [[RATES.everstone.price]] <img class='pokeball' />
         </paper-button><br>
 
         <paper-button raised id="mart-protein-inv" disabled>
@@ -212,6 +208,12 @@ class PokeMart extends PolymerElement {
           1 <img class='upgrade' />
           &emsp; ➡ &emsp;
           [[RATES.upgrade.price]] <img class='pokeball' />
+        </paper-button><br>
+
+        <paper-button raised id="mart-everstone-inv" disabled>
+          1 <img class='everstone' />
+          &emsp; ➡ &emsp;
+          [[RATES.everstone.price]] <img class='pokeball' />
         </paper-button><br>
 
         <!-- Reference: https://bulbapedia.bulbagarden.net/wiki/Valuable_item -->

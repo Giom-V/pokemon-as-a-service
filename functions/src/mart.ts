@@ -160,17 +160,17 @@ export const RATES: Rate = {
   },
   carbos: {
     price: 3,
-    buy: true,
+    buy: false,
     sell: true,
   },
   protein: {
     price: 3,
-    buy: true,
+    buy: false,
     sell: true,
   },
   iron: {
     price: 3,
-    buy: true,
+    buy: false,
     sell: true
   },
   // Berries
