@@ -70,14 +70,18 @@ async function getUniqueUserTrades(userId) {
   const uniqueTradeIds = new Set()
   const {entriesCreated, entriesCompleted} = gts.data()
   
-  for (const entry of entriesCreated) {
-    if (entry.user2) {
-      uniqueTradeIds.add(entry.user2)
+  if (entriesCreated) {
+    for (const entry of entriesCreated) {
+      if (entry.user2) {
+        uniqueTradeIds.add(entry.user2)
+      }
     }
   }
-  for (const entry of entriesCompleted) {
-    if (entry.user) {
-      uniqueTradeIds.add(entry.user)
+  if (entriesCompleted) {
+    for (const entry of entriesCompleted) {
+      if (entry.user) {
+        uniqueTradeIds.add(entry.user)
+      }
     }
   }
 

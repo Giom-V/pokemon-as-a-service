@@ -210,31 +210,35 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
     .doc('gts')
     .get()
 
-  if (gtsTrades.exists) {
-    for (const doc of gtsTrades.data().entriesCompleted) {
-      const {lookingFor} = doc
-      let badgeId = doc.lookingForId
-      if (!badgeId && lookingFor) {
-        const pokemonLookup = await db.collection('badges')
-          .where('species', '==', lookingFor)
-          .get()
-        badgeId = pokemonLookup.docs[0].id
-      }
-      if (badgeId) {
-        insertIntoSet(pokemonSet, badgeId)
+  if (gtsTrades.exists && gtsTrades.data()) {
+    if (gtsTrades.data().entriesCompleted) {
+      for (const doc of gtsTrades.data().entriesCompleted) {
+        const {lookingFor} = doc
+        let badgeId = doc.lookingForId
+        if (!badgeId && lookingFor) {
+          const pokemonLookup = await db.collection('badges')
+            .where('species', '==', lookingFor)
+            .get()
+          badgeId = pokemonLookup.docs[0].id
+        }
+        if (badgeId) {
+          insertIntoSet(pokemonSet, badgeId)
+        }
       }
     }
-    for (const doc of gtsTrades.data().entriesCreated) {
-      const {species} = doc
-      let badgeId = doc.speciesId
-      if (!badgeId && species) {
-        const pokemonLookup = await db.collection('badges')
-          .where('species', '==', species)
-          .get()
-        badgeId = pokemonLookup.docs[0].id
-      } 
-      if (badgeId) {
-        insertIntoSet(pokemonSet, badgeId)
+    if (gtsTrades.data().entriesCreated) {
+      for (const doc of gtsTrades.data().entriesCreated) {
+        const {species} = doc
+        let badgeId = doc.speciesId
+        if (!badgeId && species) {
+          const pokemonLookup = await db.collection('badges')
+            .where('species', '==', species)
+            .get()
+          badgeId = pokemonLookup.docs[0].id
+        } 
+        if (badgeId) {
+          insertIntoSet(pokemonSet, badgeId)
+        }
       }
     }
   } else {
