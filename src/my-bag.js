@@ -71,6 +71,12 @@ class MyBag extends PolymerElement {
         <i>Rare items that can go for a high price at the <a href='/mart'>Mart</a></i>
         <div id='items-treasure'></div>
       </div>
+
+      <div class="card">
+        <h1>Key Items</h1>
+        <i>Items that are key</i>
+        <div id='items-key'></div>
+      </div>
     `;
   }
 
@@ -120,6 +126,8 @@ class MyBag extends PolymerElement {
 
           pomeg: 'berry',
           kelpsy: 'berry',
+
+          squirtbottle: 'key'
         }
       }
     }
@@ -134,6 +142,7 @@ class MyBag extends PolymerElement {
       berry: '',
       hold: '',
       treasure: '',
+      key: '',
     }
     for (const [key, value] of Object.entries(items)) {
       if (value <= 0) {
@@ -166,6 +175,7 @@ class MyBag extends PolymerElement {
     this.$['items-hold'].innerHTML = htmlOuts['hold'];
     this.$['items-treasure'].innerHTML = htmlOuts['treasure'];
     this.$['items-berry'].innerHTML = htmlOuts['berry'];
+    this.$['items-key'].innerHTML = htmlOuts['key'];
 
     window.requestAnimationFrame(() => {
       const itemsMap = {

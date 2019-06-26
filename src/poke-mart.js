@@ -462,6 +462,7 @@ class PokeMart extends PolymerElement {
       'iron',
       'pomeg',
       'kelpsy',
+      'squirtbottle',
     ]
 
     this.RATES = {
