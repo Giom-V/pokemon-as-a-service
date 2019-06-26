@@ -42,7 +42,7 @@ const ENCOUNTERS_COMMON: readonly string[] = [
   'potw-165',  // Ledyba
   'potw-167',  // Spinarak
   'potw-177', // Natu
-  // 'potw-179', // Mareep
+  'potw-179', // Mareep
   'potw-183', // Marill
   // 'potw-187', // Hoppip
   'potw-194', // Wooper
@@ -102,7 +102,7 @@ const ENCOUNTERS_UNCOMMON: readonly string[] = [
   'potw-166',  // Ledian
   'potw-178', // Xatu
   'potw-184',  // Azumarill
-  // 'potw-188', // Skiploom
+  'potw-188', // Skiploom
   'potw-190',  // Aipom
   'potw-191', // Sunkern
   'potw-195',  // Quagsire
@@ -112,8 +112,8 @@ const ENCOUNTERS_UNCOMMON: readonly string[] = [
   // 'potw-219', // Magcargo
   // 'potw-221', // Piloswine
   'potw-226',  // Mantine
-  // 'potw-227', // Skarmory
   // 'potw-234', // Stantler
+  // 'potw-227', // Skarmory
 ]
 
 const ENCOUNTERS_RARE: readonly string[] = [
@@ -160,7 +160,7 @@ const ENCOUNTERS_RARE: readonly string[] = [
   'potw-157',  // Typhlosion
   'potw-160',  // Feraligatr
   'potw-171', // Lanturn
-  // 'potw-181', // Ampharos
+  'potw-181', // Ampharos
   'potw-200',  // Misdreavus
   'potw-202',  // Wobbuffet
   'potw-203',  // Girafarig

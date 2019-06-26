@@ -51,7 +51,7 @@ db.settings(settings);
     } catch (e) {
       console.error(e)
     }
-    console.log(i, '/', querySnapshot.docs.length)
+    // console.log(i, '/', querySnapshot.docs.length)
   }
   const iterator = hiddenItemsCount.entries()
   let entry;

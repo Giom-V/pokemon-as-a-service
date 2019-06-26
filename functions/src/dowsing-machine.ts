@@ -108,7 +108,8 @@ const magnetTrainMap = {
 // [key]
 const sudowoodoArray = [
   'CIoWbEySj8SGvMvTJS8d',
-  'tKjFTXWxE38qDwr2COYl'
+  'tKjFTXWxE38qDwr2COYl',
+  'lfUEbeDlenoSDnPSEP4X',
 ]
 
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
@@ -219,6 +220,8 @@ const haircutBrosArray = [
   'g0LRuZcgky7HjQpM5mxm',
   'fgNQP1pmzGCJYIGG19Uu',
   'qm3an4axMpQb1wG6DYBW',
+  'TaePyw33tu6O9jny3SNU',
+  'd2JgY8Efft85f28VOKqo',
 ];
 
 const foundHiddenItem = async (userId, hiddenItem) => {

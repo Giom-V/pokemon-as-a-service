@@ -10,20 +10,21 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '6WXch63wQoL8eWvjtlG5',
-  '7Vcv8vYwv62R3zTY17So',
-  '8AZrxfMNZJBvrio0Icar',
-  '9wXYACP26OYvdqfWjErD',
-  'a7L36lQLzXDkdvKFAmBK',
-  'ba1y4mXeu1cMiTaT1SwR',
-  'cvGgZQX7sApneFWY4W3O',
-  'ePi0Sj7OervkE5FmdWiS',
-  'eoxmoJx0lZh5B2iXZkLx',
-  'fgNQP1pmzGCJYIGG19Uu',
-  'j4oz1xzrBeUTrSZbjPoc',
-  'kL2MUHL9q94xtwmdkDo6',
-  'pWS0NwfAJELhOuG5gHMr',
-  'qoZGUjYefSSeISWBRMD3',
+  '2nQCgj4rMsZufrNWOOuZ',
+  '9Yy9UeCZBRyjBhhPbMe6',
+  'Avx5yeu9sEZMWPfaGu8b',
+  'FyEcXQQ5fQHXey6heHqV',
+  'Ot2kNeN6SoNBXMGlkBum',
+  'RHdLZrfnhQODnjw2kwtK',
+  'TaePyw33tu6O9jny3SNU',
+  'XsxmyBSvg1vpKl4zrhbd',
+  'bmJOSqCPw51ZqRwRCV6E',
+  'hvKPxKHe5UQYIn43qpVq',
+  'k8h7ObsjxY5RMF1VwmgP',
+  'mazc6KvaaOhF5BwsjDgi',
+  'ox4rKzTPh5JAwYolRc59',
+  'vPKzxOjNBU61WFliRbX4',
+  'zPGwJ3sIzS1LOypUJ8ni'
 ];
 
 // Cycle apricorn items weekly
@@ -34,31 +35,31 @@ const inactive = [
 const active = [
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-123',
+  encounter: 'potw-187',
 }, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-118',
+  encounter: 'potw-223',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-079'
+  encounter: 'potw-206'
 }, {
   badge: 'potw-encounter-surfing',
-  encounter: 'potw-061',
+  encounter: 'potw-073',
 }, {
   badge: 'potw-location-cave',
-  encounter: 'potw-095',
+  encounter: 'potw-042',
 }, {
   badge: 'potw-encounter-headbutt',
-  encounter: 'potw-190'
+  encounter: 'potw-015'
 }, {
   badge: 'potw-encounter-egg',
-  egg: 'potw-236'
+  egg: 'potw-239'
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
 }, {
-  badge: 'potw-item-blackapricorn',
-  item: 'heavyball'
+  badge: 'potw-item-greenapricorn',
+  item: 'friendball'
 },
 /*
 {
@@ -82,12 +83,10 @@ const active = [
   badge: 'potw-item-waterstone',
   item: 'waterstone',
 },
-/*
 {
   badge: 'potw-encounter-weirdtree',
   encounter: 'potw-185'
 },
-*/
 {
   badge: 'potw-npc-haircutbros'
 },
@@ -133,6 +132,7 @@ const shuffle = [
   '9pMpzklpko0uWo9LxXG6',
   'tv035IHt8ZXhiHbrcL9p',
   'E37CUdJXNmD0EjHmv5BS',
+  's233iymSHWm4HxT3Q2M4', // Squirtbottle
 ];
 
 (async function() {
