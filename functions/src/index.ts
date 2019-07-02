@@ -43,6 +43,7 @@ exports.settings = users.settings
 exports.npc = users.npc
 exports.user_dowsing = users.user_dowsing
 exports.user_pokedex = users.user_pokedex
+exports.user_adventurelog_clear = users.user_adventurelog_clear
 
 const admins = require('./admin')
 exports.admin_sync_cron = admins.admin_sync_cron
@@ -53,6 +54,7 @@ exports.admin_forbes = admins.admin_forbes
 
 const gameCorner = require('./game-corner')
 exports.draw_lotto = gameCorner.draw_lotto
+exports.draw_lotto_debug = gameCorner.draw_lotto_debug
 
 const assistant = require('./assistant')
 exports.assistantFulfillment = assistant.fulfillment

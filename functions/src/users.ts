@@ -84,6 +84,7 @@ exports.settings = functions.https.onCall(async (data, context) => {
       {'potw-043': 'nJal8vqZGLkeviLtOLRI'},
       {'potw-044': 'eL63U9db8DZ5XezG3IhA'},
       {'potw-045': 'xLGEF2Q8FiS1JHpITmUh'},
+      {'potw-046': 'aRyldTWkmcBLpAuMZfAL'},
     ]
     if (union) {
       mailingBadges.forEach(badge => {
@@ -217,8 +218,12 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
         let badgeId = doc.lookingForId
         if (!badgeId && lookingFor) {
           const pokemonLookup = await db.collection('badges')
-            .where('species', '==', lookingFor)
+            .where('species', '==', lookingFor.trim())
             .get()
+          if (pokemonLookup.empty) {
+            console.error(`Error! LF Species "${lookingFor}" DNE`)
+            continue;
+          }
           badgeId = pokemonLookup.docs[0].id
         }
         if (badgeId) {
@@ -232,8 +237,12 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
         let badgeId = doc.speciesId
         if (!badgeId && species) {
           const pokemonLookup = await db.collection('badges')
-            .where('species', '==', species)
+            .where('species', '==', species.trim())
             .get()
+          if (pokemonLookup.empty) {
+            console.error(`Error! S Species "${species}" DNE`)
+            continue;
+          }
           badgeId = pokemonLookup.docs[0].id
         } 
         if (badgeId) {
@@ -287,4 +296,15 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
     kanto,
     johto,
   }
+})
+
+exports.user_adventurelog_clear = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {field} = data
+  const validFields = ['battleBox', 'gts', 'itemHistory']
+  if (!validFields.includes(field)) {
+    throw new functions.https.HttpsError('invalid-argument', 'What are you even doing?')
+  }
+  await db.collection('users').doc(userId).collection('adventureLog').doc(field).delete()
+  return {}
 })
