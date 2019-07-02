@@ -11,8 +11,9 @@ const lotteryPrizesMap = {
     'greatball'
   ],
   3: [
+    'competitionball',
     // 'safariball',
-    'ultraball'
+    // 'ultraball'
   ],
   4: [
     'thunderstone',
@@ -58,14 +59,14 @@ function getUserLotto() {
   return ticket
 }
 
-async function getUniqueUserTrades(userId) {
+async function getUniqueUserTrades(userId): Promise<Set<String>> {
   const gts = await db.collection('users').doc(userId)
     .collection('adventureLog')
     .doc('gts')
     .get()
   if (!gts.exists) {
     console.warn(`User ${userId} adventureLog does not exist`)
-    return 1
+    return new Set('')
   }
   const uniqueTradeIds = new Set()
   const {entriesCreated, entriesCompleted} = gts.data()
@@ -85,9 +86,9 @@ async function getUniqueUserTrades(userId) {
     }
   }
 
-  if (!uniqueTradeIds.size) return 1
+  if (!uniqueTradeIds.size) return new Set('')
 
-  return uniqueTradeIds.size
+  return uniqueTradeIds
 }
 
 exports.draw_lotto = functions.https.onCall(async (data, context) => {
@@ -109,7 +110,8 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   let matchCountMax = -1 // This way, we always grab the first ticket
   let bestTicket = ''
 
-  const iterations = await getUniqueUserTrades(userId)
+  const uniqueTradeIds = await getUniqueUserTrades(userId)
+  const iterations = uniqueTradeIds.size
   for (let i = 0; i < iterations; i++) {
     const userLotto = getUserLotto()
     const matchCount = match(userLotto, ticket)
@@ -212,5 +214,14 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
     iterations,
     ticket,
     html
+  }
+})
+
+exports.draw_lotto_debug = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const set = await getUniqueUserTrades(userId)
+  const uniqueTradeIds = [...set]
+  return {
+    uniqueTradeIds
   }
 })
