@@ -9,7 +9,7 @@
     "actions-on-google": "preview",
     "firebase-admin": "^8.0.0",
     "firebase-functions": "^2.3.0",
-    "googleapis": "^36.0.0",
+    "googleapis": "^40.0.0",
     "@google-cloud/storage": "^2.3.4",
     "nodemailer": "^5.1.1"
   },

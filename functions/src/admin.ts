@@ -80,7 +80,7 @@ async function listMajors(auth) {
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 45; i++) {
+  for (let i = 1; i <= 46; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -253,12 +253,41 @@ exports.admin_dispense_cron = functions.pubsub.schedule('0 0 */1 * 3').onRun(asy
   return 'Dispensed Pokeballs'
 })
 
+async function getLdapsAndLetter(gmail, subject) {
+  const ldapsMap = {}
+  const threadRes = await gmail.users.threads.list({ userId: 'me', q: subject })
+  for (let i = 0; i < threadRes.data.threads.length; i++) {
+    const id = threadRes.data.threads[i].id
+    const thread = await gmail.users.threads.get({ userId: 'me', id })
+    const messages = thread.data.messages
+    messages.forEach(message => {
+      // Get the first valid letter
+      const letter = message.snippet.match(/[A-Za-z]/)[0].toLowerCase()
+      // Make sure that we are in the correct email, and it's not a similar one
+      const msgSubject = message.payload.headers.filter(header => header.name === "Subject")[0].value
+      if (!msgSubject.includes(subject)) {
+        return
+      }
+      // Get the LDAP
+      const from = message.payload.headers.filter(header => header.name === "From")[0].value
+      const ldap = from.match(/([a-z]*)@/)[1]
+      console.log(ldap, ':', letter)
+      // Set the LDAP to the letter
+      ldapsMap[ldap] = letter
+    })
+  }
+  return ldapsMap
+}
+
 // Run every other day
-exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async (_) => {
+exports.admin_unown_cron = functions.pubsub.schedule('0 0 */4 * *').onRun(async (_) => {
   // For sprites, see
   //   https://bulbapedia.bulbagarden.net/wiki/User:G50/Sprites/Normal_Front/Template/Unown
 
   // Core of this function:
+  // (Reads through email threads to get the first _letter_ in a given email)
+  //   From Fleker <fleker@google.com>  -  "A Pokemon is a cool thing."
+  //
   //   * unown
   //     - potw-034 (Mailing list Pokemon)
   //       - fleker (ldap): 'a' (First letter used in their response)
@@ -279,17 +308,38 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
   //   await userDoc.update({ currentBadges, hiddenItemsFound })
   //
   // This function will run periodically
+  const {google} = require('googleapis')
+
+  const auth = new google.auth.OAuth2(
+    '911249646526-g95c2q8ud014tllisjuc13j6jcv29l0e.apps.googleusercontent.com',
+    '5ilZFdBxfkM7nJTatHSb8EUx',
+    "urn:ietf:wg:oauth:2.0:oob"
+  )
+  auth.setCredentials({
+    "access_token":"ya29.GlsdBiGtSJ80I-Z6FamaFD1ynhMSwjHQaNnTGC4dA6t4wZ6t3zQuOy6eL5B5OSUGsisX-DBWtlJwpSQfyUO_jZp8Mo4vK5zXq6DeUQqMpkmxk11TVIydM3JiYo_U",
+    "refresh_token":"1/3FB39q55dC6LOu3pZZKRE14ukyMrMIkDVMNgr3pJsaA",
+    "scope":"https://www.googleapis.com/auth/gmail.readonly",
+    "token_type":"Bearer",
+    "expiry_date":1537399745057
+  })
+  const gmail = google.gmail({version: 'v1', auth})
+
   let output = ''
-  const mailingListIds = [  // Update as needed
+  const mailingListIds = {  // Update as needed
     // 'potw-042',
-    'potw-043',
-    'potw-044',
-    'potw-045',
-  ]
-  for (const currentMailingListId of mailingListIds) {
-    const hiddenItemId = `unown-${currentMailingListId}`
-    const unownDoc = await db.collection('unown').doc(currentMailingListId).get()
-    const ldaps = unownDoc.data()
+    // 'potw-043': 'Oddish',
+    // 'potw-044': 'Gloom',
+    'potw-045': 'Vileplume',
+  }
+
+  for (const [mailingListId, mailingListSubject] of Object.entries(mailingListIds)) {
+    // Get Unown from email and store in DB
+    const subject = `[Weekly Pokemon] ${mailingListSubject}`
+    const ldaps = await getLdapsAndLetter(gmail, subject)
+    await db.collection('unown').doc(mailingListId).set(ldaps)
+  
+    // Create Hidden Item
+    const hiddenItemId = `unown-${mailingListId}`
     const hiddenItemDoc = await db.collection('hiddenItems').doc(hiddenItemId).get()
     if (!hiddenItemDoc.exists) {
       await db.collection('hiddenItems').doc(hiddenItemId).create({
@@ -297,13 +347,14 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
       })
     }
     for (const [ldap, form] of Object.entries(ldaps)) {
+      // Update user account
       const userDocs = await db.collection('users').where('ldap', '==', ldap).get()
       if (userDocs.docs.length === 0) {
         continue // User DNE
       }
       for (const userDoc of userDocs.docs) {
         if (userDoc.id.startsWith('npc')) continue
-        output += currentMailingListId + ' ' + ldap + ' ' + form + '\n'
+        output += mailingListId + ' ' + ldap + ' ' + form + '\n'
         const {hiddenItemsFound, currentBadges} = userDoc.data()
         if (!hiddenItemsFound.includes(hiddenItemId)) {
           hiddenItemsFound.push(hiddenItemId)
