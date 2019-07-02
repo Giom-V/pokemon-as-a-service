@@ -10,21 +10,22 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '2nQCgj4rMsZufrNWOOuZ',
-  '9Yy9UeCZBRyjBhhPbMe6',
-  'Avx5yeu9sEZMWPfaGu8b',
-  'FyEcXQQ5fQHXey6heHqV',
-  'Ot2kNeN6SoNBXMGlkBum',
-  'RHdLZrfnhQODnjw2kwtK',
-  'TaePyw33tu6O9jny3SNU',
-  'XsxmyBSvg1vpKl4zrhbd',
-  'bmJOSqCPw51ZqRwRCV6E',
-  'hvKPxKHe5UQYIn43qpVq',
-  'k8h7ObsjxY5RMF1VwmgP',
-  'mazc6KvaaOhF5BwsjDgi',
-  'ox4rKzTPh5JAwYolRc59',
-  'vPKzxOjNBU61WFliRbX4',
-  'zPGwJ3sIzS1LOypUJ8ni'
+  '3v4MP1luVPzy5jl0zYAw',
+  '6HzkmPO5X35YKT5C5OcK',
+  '7D1M5byzQRMkDolTWUL9',
+  '9rzkqohYzGzS79OO67ej',
+  'CtIF9WLaF2Ojs4d2zqKN',
+  'NzhrTwowaHPiCaVOm10I',
+  'PPsmhRuVdJ2XhELun6EE',
+  'RxY1Cn2uyGDmyYETcE0D',
+  'ZK0AcYjiXUga7PTdkJ5d',
+  'asrs0UjrLxe0avwZpLiY',
+  'd2JgY8Efft85f28VOKqo',
+  'hjyvitHBBkwv1ANM9bkQ',
+  'lfUEbeDlenoSDnPSEP4X',
+  'nH7meFJanl2aRJN5ZWyo',
+  'xWWXiLgkGdhEv9teRp05',
+  'zBZaq7VjEITVGSOBI0R5',
 ];
 
 // Cycle apricorn items weekly
@@ -35,31 +36,31 @@ const inactive = [
 const active = [
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-187',
+  encounter: 'potw-209',
 }, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-223',
+  encounter: 'potw-116',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-206'
+  encounter: 'potw-213'
 }, {
   badge: 'potw-encounter-surfing',
-  encounter: 'potw-073',
+  encounter: 'potw-131',
 }, {
   badge: 'potw-location-cave',
-  encounter: 'potw-042',
+  encounter: 'potw-050',
 }, {
   badge: 'potw-encounter-headbutt',
-  encounter: 'potw-015'
+  encounter: 'potw-102'
 }, {
   badge: 'potw-encounter-egg',
-  egg: 'potw-239'
+  egg: 'potw-240'
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
 }, {
-  badge: 'potw-item-greenapricorn',
-  item: 'friendball'
+  badge: 'potw-item-blackapricorn',
+  item: 'heavyball'
 },
 /*
 {

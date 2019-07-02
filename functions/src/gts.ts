@@ -115,7 +115,10 @@ exports.gts_query = functions.https.onRequest(async (request, response) => {
   }
   const entries = []
 
-  const querySnapshot = await db.collection('gts').where('completed', '==', false).get()
+  const querySnapshot = await db.collection('gts')
+    .where('completed', '==', false)
+    .orderBy('timestampInitiated')
+    .get()
 
   for (let i = 0; i < querySnapshot.docs.length; i++) {
     const doc = querySnapshot.docs[i]
@@ -168,11 +171,13 @@ exports.gts_history = functions.https.onCall(async (_, context) => {
     .get()
 
   userCreated.forEach(doc => {
-    const {species, lookingFor, timestampInitiated} = doc.data()
+    const {species, lookingFor, lookingForId, timestampInitiated, user2} = doc.data()
     entriesCreated.push({
       species,
       lookingFor,
+      lookingForId: lookingForId ? lookingForId : '',
       timestampInitiated,
+      user2,
       tradeId: doc.id
     })
   })
@@ -185,11 +190,13 @@ exports.gts_history = functions.https.onCall(async (_, context) => {
   .get()
 
   userIdCreated.forEach(doc => {
-    const {species, lookingFor, timestampInitiated} = doc.data()
+    const {species, lookingFor, lookingForId, timestampInitiated, user2} = doc.data()
     entriesCreated.push({
       species,
       lookingFor,
+      lookingForId: lookingForId ? lookingForId : '',
       timestampInitiated,
+      user2,
       tradeId: doc.id
     })
   })
@@ -202,11 +209,13 @@ exports.gts_history = functions.https.onCall(async (_, context) => {
     .get()
 
   userCompleted.forEach(doc => {
-    const {species, lookingFor, timestampCompleted} = doc.data()
+    const {species, lookingFor, speciesId, timestampCompleted, user} = doc.data()
     entriesCompleted.push({
       species,
+      speciesId: speciesId ? speciesId : '',
       lookingFor,
       timestampCompleted,
+      user,
       tradeId: doc.id
     })
   })

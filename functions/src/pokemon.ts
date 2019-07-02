@@ -44,7 +44,7 @@ const ENCOUNTERS_COMMON: readonly string[] = [
   'potw-177', // Natu
   'potw-179', // Mareep
   'potw-183', // Marill
-  // 'potw-187', // Hoppip
+  'potw-187', // Hoppip
   'potw-194', // Wooper
   'potw-204',  // Pineco
   // 'potw-209', // Snubbull
@@ -107,7 +107,7 @@ const ENCOUNTERS_UNCOMMON: readonly string[] = [
   'potw-191', // Sunkern
   'potw-195',  // Quagsire
   'potw-207', // Gligar
-  // 'potw-210', // Granbull
+  'potw-210', // Granbull
   'potw-215', // Sneasel
   // 'potw-219', // Magcargo
   // 'potw-221', // Piloswine
@@ -159,17 +159,17 @@ const ENCOUNTERS_RARE: readonly string[] = [
   'potw-154',  // Meganium
   'potw-157',  // Typhlosion
   'potw-160',  // Feraligatr
-  'potw-171', // Lanturn
-  'potw-181', // Ampharos
+  'potw-171',  // Lanturn
+  'potw-181',  // Ampharos
   'potw-200',  // Misdreavus
   'potw-202',  // Wobbuffet
   'potw-203',  // Girafarig
   'potw-205',  // Forretress
-  'potw-217', // Ursaring
-  'potw-224', // Octillery
+  'potw-217',  // Ursaring
+  'potw-224',  // Octillery
   'potw-229',  // Houndoom
-  'potw-232', // Donphan
-  // 'potw-246',  // Larvitar
+  'potw-232',  // Donphan
+  'potw-246',  // Larvitar
 ]
 
 const ENCOUNTERS_LEGENDARY: readonly string[] = [
@@ -299,8 +299,8 @@ const ENCOUNTERS_BUG_CATCHING: readonly string[] = [
   'potw-168', // Ariados
   'potw-165', // Ledyba
   'potw-166', // Ledian
-  'potw-204', // Pineco
   'potw-193', // Yanma (exclusive)
+  'potw-204', // Pineco
 ]
 
 const ENCOUNTERS = {
@@ -321,6 +321,8 @@ const ENCOUNTERS = {
 
 // 5% chance of finding an item
 const HOLD_ITEMS = {
+  'potw-012': 'competitionball',
+  'potw-015': 'competitionball',
   'potw-035': 'moonstone',
   'potw-046': 'tinymushroom',
   'potw-047': 'bigmushroom',
@@ -451,6 +453,14 @@ exports.throw = functions.https.onCall(async (data, context) => {
     if (now.getDay() === 5) { 
       // Lapras are available with a greatball or ultraball on Fridays
       group.push('potw-131')
+    }
+  } else if (pokeball === 'competitionball') {
+    // On Tuesdays and Thursdays, make certain Pokemon more common
+    if (now.getDay() === 2 || now.getDay() === 4) {
+      group.push('potw-123', 'potw-123', 'potw-123', 'potw-123', 'potw-123',
+        'potw-127', 'potw-127', 'potw-127', 'potw-127', 'potw-127',
+        'potw-193', 'potw-193', 'potw-193')
+      guaranteedItem = 'tinymushroom'
     }
   }
 

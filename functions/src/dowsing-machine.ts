@@ -110,6 +110,7 @@ const sudowoodoArray = [
   'CIoWbEySj8SGvMvTJS8d',
   'tKjFTXWxE38qDwr2COYl',
   'lfUEbeDlenoSDnPSEP4X',
+  'TeUMB1m9oqO5EBjgxHtL',
 ]
 
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
@@ -222,6 +223,7 @@ const haircutBrosArray = [
   'qm3an4axMpQb1wG6DYBW',
   'TaePyw33tu6O9jny3SNU',
   'd2JgY8Efft85f28VOKqo',
+  'SQ4Uw8v2RLSpC2spyBe9',
 ];
 
 const foundHiddenItem = async (userId, hiddenItem) => {

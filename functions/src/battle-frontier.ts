@@ -431,6 +431,7 @@ const BATTLE_BOX_PRIZES = {
   d: [
     'pokeball',
     'greatball',
+    'competitionball',
     'tinymushroom',
     'pearl',
     'stardust',
@@ -443,6 +444,7 @@ const BATTLE_BOX_PRIZES = {
   e: [
     'pokeball',
     'greatball',
+    'competitionball',
     'ultraball',
     'nugget',
     'bigmushroom',
@@ -459,6 +461,7 @@ const BATTLE_BOX_PRIZES = {
   TIER_F: 300,
   f: [
     'greatball',
+    'competitionball',
     'ultraball',
     'nugget',
     'bigmushroom',
@@ -477,6 +480,7 @@ const BATTLE_BOX_PRIZES = {
   TIER_G: 400,
   g: [
     'greatball',
+    'competitionball',
     'ultraball',
     'nugget',
     'bigmushroom',
@@ -494,6 +498,7 @@ const BATTLE_BOX_PRIZES = {
     'upgrade',
   ],
   h: [
+    'competitionball',
     'ultraball',
     'nugget',
     'bigmushroom',
@@ -669,6 +674,7 @@ const validPokemon = [
   'potw-003',
   'potw-006',
   'potw-009',
+  'potw-010',
   'potw-012',
   'potw-015',
   'potw-018',
@@ -950,7 +956,7 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
     console.log('Need to regenerate battle box history')
     const boxSnapshot = await db.collection('battleBox')
       .where('userId', '==', userId)
-      .orderBy('timestamp', 'desc')
+      .orderBy('timestamp', 'asc')
       .get()
     boxSnapshotDocs = boxSnapshot.docs.map(doc => doc.data())
     await db.collection('users').doc(userId).collection('adventureLog').doc('battleBox').set({

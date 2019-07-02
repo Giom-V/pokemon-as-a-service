@@ -330,6 +330,7 @@ class BattleBox extends PolymerElement {
         'potw-003',
         'potw-006',
         'potw-009',
+        'potw-010',
         'potw-012',
         'potw-015',
         'potw-018',
