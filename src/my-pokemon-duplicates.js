@@ -105,19 +105,17 @@ class MyPokemonDuplicates extends PolymerElement {
     document.getElementById('release-confirm').style.display = 'block';
     document.getElementById('release-dismiss').innerText = 'Cancel';
 
-    document.getElementById('release-confirm').onclick = () => {
+    document.getElementById('release-confirm').onclick = async () => {
       document.getElementById('release-confirm').style.display = 'none';
       document.getElementById('release-text').innerHTML = '...';
 
       // Make API call
-      firebase.functions().httpsCallable('release')({
+      const res = await firebase.functions().httpsCallable('release')({
         pokemon: badgeId
       })
-      .then(res => {
-        const {html} = res.data;
-        document.getElementById('release-text').innerHTML = html;
-        document.getElementById('release-dismiss').innerText = 'Done';
-      })
+      const { html } = res.data;
+      document.getElementById('release-text').innerHTML = html;
+      document.getElementById('release-dismiss').innerText = 'Done';
     };
   }
 

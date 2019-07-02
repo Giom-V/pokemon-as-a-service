@@ -35,18 +35,18 @@ class DowsingMachine extends PolymerElement {
       this.db = firebase.firestore();
       this.storage = firebase.storage();
 
-      firebase.auth().onAuthStateChanged((user) => {
+      firebase.auth().onAuthStateChanged(async (user) => {
         if (user) {
-          firebase.functions().httpsCallable('dowse')({
-            hiddenId
-          })
-          .then(res => {
+          try {
+            const res = await firebase.functions().httpsCallable('dowse')({
+              hiddenId
+            })
             console.log(res)
             this.$.card.innerHTML = res.data.html
-          }).catch(err => {
+          } catch (err) {
             console.error(err)
             this.$.card.innerHTML = err.message
-          })
+          }
         } else {
           // Don't do anything.
         }

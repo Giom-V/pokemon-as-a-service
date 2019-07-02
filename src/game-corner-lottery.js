@@ -49,22 +49,35 @@ class GameCornerLottery extends PolymerElement {
         <paper-button id="draw" raised>Draw ticket</paper-button>
         <p id="results"></p>
     </div>
+
+    <div class="card">
+      <paper-button id="debug" raised>Debug your unique trades</paper-button>
+    </div>
     `;
   }
 
   connectedCallback() {
     super.connectedCallback();
 
-    this.$.draw.onclick = () => {
+    this.$.draw.onclick = async () => {
       this.$.draw.disabled = true; // Only draw once a day
 
-      firebase.functions().httpsCallable('draw_lotto')()
-      .then(res => {
-        console.log(res)
+      try {
+        const res = await firebase.functions().httpsCallable('draw_lotto')()
         this.$.results.innerHTML = res.data.html
-      }).catch((e) => {
+      } catch (e) {
+        this.$.results.innerText = 'Something went wrong. ' + e
+      }
+    }
+
+    this.$.debug.onclick = async () => {
+      this.$.debug.disabled = true;
+      try {
+        const res = await firebase.functions().httpsCallable('draw_lotto_debug')()
+        this.$.results.innerHTML = "Unique Trades<br>" + res.data.uniqueTradeIds.join('<br>')
+      } catch (e) {
         this.$.results.innerText = 'Whoops. Something went wrong. ' + e
-      })
+      }
     }
   }
 }

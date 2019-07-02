@@ -32,6 +32,10 @@ class TrainerCard extends PolymerElement {
           font-size: 10pt;
         }
 
+        paper-button[disabled] {
+          background-color: #999;
+        }
+
         #trainer-classes > img.selected {
           border: solid 1px black;
         }
@@ -73,6 +77,20 @@ class TrainerCard extends PolymerElement {
       </div>
 
       <div class="card">
+        <h1>Adventure Log</h1>
+        <p>
+        If something is behaving strangely you can delete your Adventure Log, a cached version
+        of user-generated activities. Once cleared, visiting certain pages will regenerate the
+        data. For example, after clearing your trade history, visiting your trade history will
+        grab the canonical list of trades and recreate the cache. Please use this sparingly,
+        as regenerating these can quickly eat up database quota.
+        </p>
+        <paper-button id="al-battlebox">Regenerate Battle Box History</paper-button>
+        <paper-button id="al-gts">Regenerate Trade History</paper-button>
+        <paper-button id="al-itemhistory">Regenerate Item Usage History</paper-button>
+      </div>
+
+      <div class="card">
         <p>
           You can close your account, removing you from the game. You will not be
           able to earn any more badges.
@@ -82,7 +100,7 @@ class TrainerCard extends PolymerElement {
     `;
   }
 
-  updateSettings(data) {
+  async updateSettings(data) {
     this.settings = data.settings
     if (!this.settings) return;
 
@@ -98,36 +116,35 @@ class TrainerCard extends PolymerElement {
       this.$['trainer-classes'].querySelector(`#trainer-${this.settings.trainerClass}`).classList.add('selected')
     }
 
-    firebase.functions().httpsCallable('user_dowsing')()
-      .then(res => {
-        this.$['items-found'].innerHTML = 'Found these items:<br>'
-        this.$['key-items-found'].innerHTML = 'Key Items:<br>'
-        const items = res.data.data.sort((itemA, itemB) => {
-          return itemA.badge.localeCompare(itemB.badge) 
-        })
-        items.forEach(hiddenItem => {
-          if (hiddenItem.keyItem) {
-            this.$['key-items-found'].innerHTML += `<a href='/dowsing?${hiddenItem.id}'>` +
-              `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${hiddenItem.badge}.png?alt=media' />` +
-              `</a>`
-          } else {
-            this.$['items-found'].innerHTML += `<a href='/dowsing?${hiddenItem.id}'>` +
-              `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${hiddenItem.badge}.png?alt=media' />` +
-              `</a>`
-          }
-        })
-
-        if (res.data.data.length >= res.data.totalItemsCount) {
-          this.$['items-found-note'].innerText = "Wow, you've found all of the hidden items this week."
-        } else {
-          this.$['items-found-note'].innerHTML = `You have not found ` +
-            `<strong>${res.data.totalItemsCount - res.data.data.length}</strong> item(s).`
-        }
-
-      }).catch(e => {
-        this.$['items-found'].innerHTML = 'Error gathering hidden items.'
-        console.error('Error', e)
+    try {
+      const res = await firebase.functions().httpsCallable('user_dowsing')()
+      this.$['items-found'].innerHTML = 'Found these items:<br>'
+      this.$['key-items-found'].innerHTML = 'Key Items:<br>'
+      const items = res.data.data.sort((itemA, itemB) => {
+        return itemA.badge.localeCompare(itemB.badge) 
       })
+      items.forEach(hiddenItem => {
+        if (hiddenItem.keyItem) {
+          this.$['key-items-found'].innerHTML += `<a href='/dowsing?${hiddenItem.id}'>` +
+            `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${hiddenItem.badge}.png?alt=media' />` +
+            `</a>`
+        } else {
+          this.$['items-found'].innerHTML += `<a href='/dowsing?${hiddenItem.id}'>` +
+            `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${hiddenItem.badge}.png?alt=media' />` +
+            `</a>`
+        }
+      })
+
+      if (res.data.data.length >= res.data.totalItemsCount) {
+        this.$['items-found-note'].innerText = "Wow, you've found all of the hidden items this week."
+      } else {
+        this.$['items-found-note'].innerHTML = `You have not found ` +
+          `<strong>${res.data.totalItemsCount - res.data.data.length}</strong> item(s).`
+      }
+    } catch(e) {
+      this.$['items-found'].innerHTML = 'Error gathering hidden items.'
+      console.error('Error', e)
+    }
   }
 
   populateTrainerClasses() {
@@ -165,26 +182,48 @@ class TrainerCard extends PolymerElement {
       }
     }
 
-    this.$['union'].onclick = () => {
-      firebase.functions().httpsCallable('settings')({
-        union: this.$['union'].checked
-      })
-      .then(_ => {
-        // Okay.
-      }).catch(() => {
+    this.$['union'].onclick = async () => {
+      try {
+        await firebase.functions().httpsCallable('settings')({
+          union: this.$['union'].checked
+        })
+      } catch (e) {
         console.error('Error')
-      })
+      }
     }
 
-    this.$['pokeindex'].onclick = () => {
-      firebase.functions().httpsCallable('settings')({
-        pokeindex: this.$['pokeindex'].checked
-      })
-      .then(_ => {
-        // Okay.
-      }).catch(() => {
+    this.$['pokeindex'].onclick = async () => {
+      try {
+        await firebase.functions().httpsCallable('settings')({
+          pokeindex: this.$['pokeindex'].checked
+        })
+      } catch (e) {
         console.error('Error')
+      }
+    }
+
+    this.$['al-battlebox'].onclick = async () => {
+      this.$['al-battlebox'].disabled = true
+      await firebase.functions().httpsCallable('user_adventurelog_clear')({
+        field: 'battleBox'
       })
+      this.$['al-battlebox'].disabled = false
+    }
+
+    this.$['al-gts'].onclick = async () => {
+      this.$['al-gts'].disabled = true
+      await firebase.functions().httpsCallable('user_adventurelog_clear')({
+        field: 'gts'
+      })
+      this.$['al-gts'].disabled = false
+    }
+
+    this.$['al-itemhistory'].onclick = async () => {
+      this.$['al-itemhistory'].disabled = true
+      await firebase.functions().httpsCallable('user_adventurelog_clear')({
+        field: 'itemHistory'
+      })
+      this.$['al-itemhistory'].disabled = false
     }
 
     this.populateTrainerClasses()

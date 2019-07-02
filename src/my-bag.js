@@ -133,7 +133,7 @@ class MyBag extends PolymerElement {
     }
   }
 
-  updateBag(userData) {
+  async updateBag(userData) {
     const {currentBadges, items} = userData;
     this.currentBadges = currentBadges; // Save Pokemon for later
     let htmlOuts = {
@@ -161,12 +161,9 @@ class MyBag extends PolymerElement {
           `<img id="item-icon-${key}" class="item-icon" src="#" alt="${key}" />` +
           `x${value}</div>`;
 
-        this.getItemIcon(key).then(url => {
-          this.items[key] = {
-            url
-          }
-          this.$[`items-${category}`].querySelector(`#item-icon-${key}`).src = url;
-        })
+        const url = await this.getItemIcon(key)
+        this.items[key] = { url }
+        this.$[`items-${category}`].querySelector(`#item-icon-${key}`).src = url
       }
     }
 
@@ -177,7 +174,7 @@ class MyBag extends PolymerElement {
     this.$['items-berry'].innerHTML = htmlOuts['berry'];
     this.$['items-key'].innerHTML = htmlOuts['key'];
 
-    window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(async () => {
       const itemsMap = {
         firestone: {
           usable: (badge) => {
@@ -403,26 +400,27 @@ class MyBag extends PolymerElement {
       });
     });
 
-    document.getElementById('use-item-on-button').onclick = () => {
+    document.getElementById('use-item-on-button').onclick = async () => {
       if (!this.useItem || !this.useItemOn) return;
 
       document.getElementById('use-item-on-button').style.display = 'none'
       document.getElementById('use-item-on-msg').innerText = 'Using...'
-      firebase.functions().httpsCallable('use_item')({
-        item: this.useItem,
-        target: this.useItemOn,
-        hours: new Date().getHours(),
-      })
-      .then(res => {
+      try {
+        const res = await firebase.functions().httpsCallable('use_item')({
+          item: this.useItem,
+          target: this.useItemOn,
+          hours: new Date().getHours(),
+        })
+
         document.getElementById('use-item-on-list').style.display = 'none'
         document.getElementById('use-item-on-cancel').style.display = 'none'
         document.getElementById('use-item-on-button').style.display = 'none'
         document.getElementById('use-item-on-cool-beans').style.display = 'block'
         document.getElementById('use-item-on-msg').innerHTML = res.data.html
-      }).catch(() => {
-        document.getElementById('use-item-on-msg').innerText = 'An error occurred'
+      } catch (e) {
+        document.getElementById('use-item-on-msg').innerText = 'An error occurred when using item' + e
         console.error('Error using item')
-      })
+      }
     };
   }
 

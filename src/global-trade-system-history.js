@@ -35,51 +35,47 @@ class GlobalTradeSystemHistory extends PolymerElement {
     `;
   }
 
-  getPokemonId(pokeName) {
-    return this.db.collection('badges').where('species', '==', pokeName).get().then(snapshot => {
-      if (snapshot.docs.length) {
-        return snapshot.docs[0].id
-      } else {
-        return null;
+  async loadTrades() {
+    try {
+      const res = await firebase.functions().httpsCallable('gts_history')()
+      const {entriesCreated, entriesCompleted} = res.data
+      let html = '<b>My created trades</b><br>'
+      if (!entriesCreated.length) {
+        html += 'No trades found.<br>Try using the GTS to initiate trades!<br>'
       }
-    })
-  }
-
-  loadTrades() {
-    firebase.functions().httpsCallable('gts_history')()
-      .then(res => {
-        const {entriesCreated, entriesCompleted} = res.data
-        let html = '<b>My created trades</b><br>'
-        if (!entriesCreated.length) {
-          html += 'No trades found.<br>Try using the GTS to initiate trades!<br>'
+      entriesCreated.forEach(entry => {
+        const {species, lookingFor, timestampInitiated} = entry
+        let date
+        if (timestampInitiated && timestampInitiated._seconds) {
+          date = new Date(timestampInitiated._seconds * 1000).toDateString()
+        } else if (timestampInitiated) {
+          date = new Date(timestampInitiated).toDateString()
+        } else {
+          date = "Date unknown"
         }
-        entriesCreated.forEach(entry => {
-          const {species, lookingFor, timestampInitiated} = entry
-          let date
-          if (timestampInitiated._seconds) {
-            date = new Date(timestampInitiated._seconds * 1000).toDateString()
-          } else {
-            date = new Date(timestampInitiated).toDateString()
-          }
-          html += `<li>Traded <b>${species}</b> for <b>${lookingFor}</b> on ${date}</li>`
-        })
-
-        html += '<br><br><b>My completed trades</b><br>'
-        if (!entriesCompleted.length) {
-          html += `No trades found.<br>Try searching the GTS for new trades!<br>`
-        }
-        entriesCompleted.forEach(entry => {
-          const {species, lookingFor, timestampCompleted} = entry;
-          let date
-          if (timestampCompleted._seconds) {
-            date = new Date(timestampCompleted._seconds * 1000).toDateString()
-          } else {
-            date = new Date(timestampCompleted).toDateString()
-          }
-          html += `<li>Traded <b>${lookingFor}</b> for <b>${species}</b> on ${date}</li>`
-        })
-        this.$.tradeList.innerHTML += html
+        html += `<li>Traded <b>${species}</b> for <b>${lookingFor}</b> on ${date}</li>`
       })
+
+      html += '<br><br><b>My completed trades</b><br>'
+      if (!entriesCompleted.length) {
+        html += `No trades found.<br>Try searching the GTS for new trades!<br>`
+      }
+      entriesCompleted.forEach(entry => {
+        const {species, lookingFor, timestampCompleted} = entry;
+        let date
+        if (timestampCompleted && timestampCompleted._seconds) {
+          date = new Date(timestampCompleted._seconds * 1000).toDateString()
+        } else if (timestampCompleted) {
+          date = new Date(timestampCompleted).toDateString()
+        } else {
+          date = "Date unknown"
+        }
+        html += `<li>Traded <b>${lookingFor}</b> for <b>${species}</b> on ${date}</li>`
+      })
+      this.$.tradeList.innerHTML += html
+    } catch (e) {
+      this.$.tradeList.innerHTML += "Error: " + e
+    }
   }
 
   ready() {

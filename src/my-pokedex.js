@@ -66,7 +66,7 @@ class MyPokedex extends PolymerElement {
     return regionalSet
   }
 
-  unlockPokedexEntry(region, badge) {
+  async unlockPokedexEntry(region, badge) {
     if (!this.$[`${region}-pokemon`].querySelector(`#badge-${badge}`)) return;
     this.$[`${region}-pokemon`].querySelector(`#badge-${badge}`).classList.remove('uncaught')
     this.$[`${region}-pokemon`].querySelector(`#badge-${badge}`).onclick = (event) => {
@@ -74,7 +74,8 @@ class MyPokedex extends PolymerElement {
       this.pokedexInfo(badge);
     }
     if (!this.pokemon[badge]) {
-      this.db.collection('badges').doc(badge).get().then(doc => {
+      try {
+        const doc = await this.db.collection('badges').doc(badge).get()
         const {pokedex, species, type1, type2} = doc.data();
         this.pokemon[badge] = {
           pokedex,
@@ -86,9 +87,9 @@ class MyPokedex extends PolymerElement {
         if (!window.localStorageDisabled) {
           localStorage.pokemon = JSON.stringify(this.pokemon)
         }
-      }).catch(err => {
+      } catch(err) {
         console.error(err);
-      });
+      };
     } else {
       this.$[`${region}-pokemon`].querySelector(`#badge-${badge} img`).alt = this.pokemon[badge].species
     }
@@ -125,14 +126,14 @@ class MyPokedex extends PolymerElement {
     this.currentBadges = data.currentBadges
   }
 
-  readPokedex() {
-    firebase.functions().httpsCallable('user_pokedex')()
-    .then(res => {
+  async readPokedex() {
+    try {
+      const res = await firebase.functions().httpsCallable('user_pokedex')()
       this.pokedexBadges = [...res.data.kanto, ...res.data.johto]
       this.updatePokedexDisplay(this.pokedexBadges)
-    }).catch((err) => {
+    } catch(err) {
       this.$['api-messages'].innerText = `Error getting Pokedex data: ${err}`
-    })
+    }
   }
 
   getPokemonBadge(badgeId) {
@@ -156,7 +157,7 @@ class MyPokedex extends PolymerElement {
     }
   }
 
-  generatePokedexBadges(region, startNo, endNo) {
+  async generatePokedexBadges(region, startNo, endNo) {
     let regionBadgeHtml = '';
     for (let i = startNo; i <= endNo; i++) {
       const id = i.toString().padStart(3, '0')
@@ -166,7 +167,8 @@ class MyPokedex extends PolymerElement {
 
       const badge = `potw-${id}`
       if (!this.pokemon[badge]) {
-        this.db.collection('badges').doc(badge).get().then(doc => {
+        try {
+          const doc = await this.db.collection('badges').doc(badge).get()
           const {pokedex, species, type1, type2} = doc.data();
           this.pokemon[badge] = {
             pokedex,
@@ -178,9 +180,9 @@ class MyPokedex extends PolymerElement {
           if (!window.localStorageDisabled) {
             localStorage.pokemon = JSON.stringify(this.pokemon)
           }
-        }).catch(err => {
+        } catch(err) {
           console.error(err);
-        });
+        };
       }
       window.requestAnimationFrame(() => {
         this.$[`${region}-pokemon`].querySelector(`#badge-${badge} img`).alt = this.pokemon[badge].species
