@@ -163,7 +163,9 @@ class MyBag extends PolymerElement {
 
         const url = await this.getItemIcon(key)
         this.items[key] = { url }
-        this.$[`items-${category}`].querySelector(`#item-icon-${key}`).src = url
+        window.requestAnimationFrame(() => {
+          this.$[`items-${category}`].querySelector(`#item-icon-${key}`).src = url
+        })
       }
     }
 
