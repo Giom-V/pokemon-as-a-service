@@ -406,9 +406,15 @@ class PokeMart extends PolymerElement {
   static get properties() {}
 
   updateBag(userData) {
-    const {items} = userData;
+    this.items = userData.items;
+    this.icons.forEach(icon => {
+      // Default count to 0
+      if (!this.items[icon]) {
+        this.items[icon] = 0
+      }
+    })
 
-    for (const [key, value] of Object.entries(items)) {
+    for (const [key, value] of Object.entries(this.items)) {
       this[key] = value
       this.$.bag.querySelector(`#count-${key}`).innerText = value
     }
