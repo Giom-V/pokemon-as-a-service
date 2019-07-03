@@ -66,9 +66,9 @@ async function getUniqueUserTrades(userId): Promise<Set<String>> {
     .get()
   if (!gts.exists) {
     console.warn(`User ${userId} adventureLog does not exist`)
-    return new Set('')
+    return new Set('me')
   }
-  const uniqueTradeIds = new Set()
+  const uniqueTradeIds = new Set('me')
   const {entriesCreated, entriesCompleted} = gts.data()
   
   if (entriesCreated) {
@@ -86,7 +86,7 @@ async function getUniqueUserTrades(userId): Promise<Set<String>> {
     }
   }
 
-  if (!uniqueTradeIds.size) return new Set('')
+  if (!uniqueTradeIds.size) return new Set('me')
 
   return uniqueTradeIds
 }
