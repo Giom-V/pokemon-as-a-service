@@ -40,14 +40,14 @@ exports.delay = async function(length: number) {
 export interface IBadge {
   id: number
   form: string
-  gender: 'm' | 'f' | ''
+  gender: 'male' | 'female' | ''
   shiny: boolean
 }
 
 export class Badge implements IBadge {
   id: number
   form: string
-  gender: 'm' | 'f' | ''
+  gender: 'male' | 'female' | ''
   shiny: boolean
 
   static toBadge(badgeString: string): IBadge {
@@ -55,9 +55,9 @@ export class Badge implements IBadge {
     const badge: IBadge = {
       id: parseInt(id),
       form: params.filter(param => { 
-        return param !== 'shiny' && param !== 'm' && param !== 'f'
+        return param !== 'shiny' && param !== 'male' && param !== 'female'
       })[0],
-      gender: params.includes('m') ? 'm' : params.includes('f') ? 'f' : '',
+      gender: params.includes('male') ? 'male' : params.includes('female') ? 'female' : '',
       shiny: params.includes('shiny')
     }
     return badge
@@ -66,8 +66,8 @@ export class Badge implements IBadge {
   static toExtraLabel(id: string) {
     const badge = Badge.toBadge(id)
     if (badge.shiny) return '(Shiny)'
-    if (badge.gender === 'm') return 'Male'
-    if (badge.gender === 'f') return 'Female'
+    if (badge.gender === 'male') return 'Male'
+    if (badge.gender === 'female') return 'Female'
     if (badge.form) {
         return badge.form.substring(0,1).toUpperCase() + badge.form.substring(1)
     }
