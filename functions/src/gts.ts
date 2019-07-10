@@ -476,7 +476,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     try {
       await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
         upToDate: true,
-        entriesCompleted: FieldValue.arrayUnion(gtsDoc.data(), Object.assign({
+        entriesCompleted: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
           timestampCompleted: new Date().getTime(),
           completed: true,
           user2: userId,
@@ -489,7 +489,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     try {
       await sellerRef.collection('adventureLog').doc('gts').update({
         upToDate: true,
-        entriesCreated: FieldValue.arrayUnion(gtsDoc.data(), Object.assign({
+        entriesCreated: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
           timestampCompleted: new Date().getTime(),
           completed: true,
           user2: userId,
@@ -644,7 +644,7 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
     } else {
       items[heldItem] = 1
     }
-    await userDoc.ref.update({ items })
+    await db.collection('users').doc(userId).update({ items })
   }
 
   const tradeIdRef = db.collection('gts').doc(tradeId)
