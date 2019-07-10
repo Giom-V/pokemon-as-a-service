@@ -47,7 +47,7 @@ const ENCOUNTERS_COMMON: readonly string[] = [
   'potw-187', // Hoppip
   'potw-194', // Wooper
   'potw-204',  // Pineco
-  // 'potw-209', // Snubbull
+  'potw-209', // Snubbull
   // 'potw-216', // Teddiursa
   'potw-218',  // Slugma
   // 'potw-220', // Swinub
@@ -109,7 +109,7 @@ const ENCOUNTERS_UNCOMMON: readonly string[] = [
   'potw-207', // Gligar
   'potw-210', // Granbull
   'potw-215', // Sneasel
-  // 'potw-219', // Magcargo
+  'potw-219', // Magcargo
   // 'potw-221', // Piloswine
   'potw-226',  // Mantine
   // 'potw-234', // Stantler
