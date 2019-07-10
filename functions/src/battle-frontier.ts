@@ -966,7 +966,8 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
   }
 
   let html = ''
-  for (const battle of boxSnapshotDocs) {
+  // Move from old->new  =>  new->old
+  for (const battle of boxSnapshotDocs.reverse()) {
     let dateString;
     if (battle.timestamp._seconds) {
       // Type of Timestamp
