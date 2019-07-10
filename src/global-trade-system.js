@@ -208,7 +208,7 @@ class GlobalTradeSystem extends PolymerElement {
       }
 
       if (this.currentBadges && data.user != userId) {
-        const matches = Badge.countOfSpecies(this.currentBadges, data.lookingForId);
+        const matches = Badge.countOfExactSpecies(this.currentBadges, data.lookingForId);
 
         if (matches > 0) {
           window.requestAnimationFrame(() => {
@@ -240,8 +240,8 @@ class GlobalTradeSystem extends PolymerElement {
         this.$.listings.querySelectorAll('.pokedex').forEach(element => {
           element.onclick = () => {
             const {species, offer, speciesid, offerid} = element.dataset;
-            let speciesCount = Badge.countOfSpecies(this.currentBadges, speciesid)
-            let offerCount = Badge.countOfSpecies(this.currentBadges, offerid)
+            let speciesCount = Badge.countOfExactSpecies(this.currentBadges, speciesid)
+            let offerCount = Badge.countOfExactSpecies(this.currentBadges, offerid)
             document.getElementById('gts-stats').open();
             document.getElementById('gts-stats-text').innerHTML =
               `You have ${speciesCount} <strong>${species}</strong>.<br>` +
@@ -300,6 +300,9 @@ class GlobalTradeSystem extends PolymerElement {
       listing.heldItem = this.heldItem
     }
     const res = await firebase.functions().httpsCallable('gts_upload')(listing)
+    // Reset our globals
+    this.species = ''
+    this.heldItem = ''
     console.log(res.data)
     this.loadGts();
   }
@@ -311,6 +314,9 @@ class GlobalTradeSystem extends PolymerElement {
       })
       // Deleted document
       this.loadGts();
+      // Reset our globals
+      this.species = ''
+      this.heldItem = ''
     } catch (e) {
       document.getElementById('gts-dialog').open();
       document.getElementById('gts-dialog-text').innerHTML = 'Error canceling listing'
