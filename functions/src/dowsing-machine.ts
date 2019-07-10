@@ -111,6 +111,7 @@ const sudowoodoArray = [
   'tKjFTXWxE38qDwr2COYl',
   'lfUEbeDlenoSDnPSEP4X',
   'TeUMB1m9oqO5EBjgxHtL',
+  'BCatnpL9kjzSw62HKVUu',
 ]
 
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
@@ -149,10 +150,6 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
     // Sudowoodo & squirt bottle
     if (!hiddenItemsFound.includes('s233iymSHWm4HxT3Q2M4')) {
       // You do not have a squirt bottle
-      hiddenItemsFound.push(hiddenItem);
-      await db.collection('users').doc(userId).update({
-        hiddenItemsFound,
-      })
       return {
         html: '<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-encounter-weirdtree.png?alt=media" /><br>' +
           'You see a tree in front of you.'
@@ -166,10 +163,12 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
   } else {
     currentBadges.push(pokemon);
     hiddenItemsFound.push(hiddenItem);
-    await db.collection('users').doc(userId).update({
-      currentBadges,
-      hiddenItemsFound,
-      items
+    await db.runTransaction(async (_) => {
+      await db.collection('users').doc(userId).update({
+        currentBadges,
+        hiddenItemsFound,
+        items
+      })
     })
     const badgeDoc = await db.collection('badges').doc(pokemon).get()
     const {species} = badgeDoc.data();
@@ -224,6 +223,7 @@ const haircutBrosArray = [
   'TaePyw33tu6O9jny3SNU',
   'd2JgY8Efft85f28VOKqo',
   'SQ4Uw8v2RLSpC2spyBe9',
+  'gUVjd0bTKrX9MsRCBax9',
 ];
 
 const foundHiddenItem = async (userId, hiddenItem) => {
