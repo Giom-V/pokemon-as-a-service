@@ -80,7 +80,7 @@ async function listMajors(auth) {
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 46; i++) {
+  for (let i = 1; i <= 47; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -280,7 +280,7 @@ async function getLdapsAndLetter(gmail, subject) {
 }
 
 // Run every other day
-exports.admin_unown_cron = functions.pubsub.schedule('0 0 */4 * *').onRun(async (_) => {
+exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async (_) => {
   // For sprites, see
   //   https://bulbapedia.bulbagarden.net/wiki/User:G50/Sprites/Normal_Front/Template/Unown
 
@@ -331,6 +331,7 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */4 * *').onRun(async 
     // 'potw-044': 'Gloom',
     // 'potw-045': 'Vileplume',
     'potw-046': 'Paras',
+    'potw-047': 'Parasect',
   }
 
   for (const [mailingListId, mailingListSubject] of Object.entries(mailingListIds)) {
