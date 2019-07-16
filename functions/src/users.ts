@@ -87,6 +87,7 @@ exports.settings = functions.https.onCall(async (data, context) => {
       {'potw-045': 'xLGEF2Q8FiS1JHpITmUh'},
       {'potw-046': 'aRyldTWkmcBLpAuMZfAL'},
       {'potw-047': 'Owd0nuO1wlXCQkkWnUer'},
+      {'potw-048': 'GVKghcrdyHlbrDs9C67w'},
     ]
     if (union) {
       mailingBadges.forEach(badge => {

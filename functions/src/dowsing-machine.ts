@@ -112,6 +112,7 @@ const sudowoodoArray = [
   'lfUEbeDlenoSDnPSEP4X',
   'TeUMB1m9oqO5EBjgxHtL',
   'BCatnpL9kjzSw62HKVUu',
+  'H0JasdLPKgOT97Te2Hx8',
 ]
 
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
@@ -224,7 +225,21 @@ const haircutBrosArray = [
   'd2JgY8Efft85f28VOKqo',
   'SQ4Uw8v2RLSpC2spyBe9',
   'gUVjd0bTKrX9MsRCBax9',
-];
+  'F7IXnNhanjsmq45nOwlX',
+]
+
+const radioQuizHiddenIds = [
+  'radioquiztest'
+]
+
+interface RadioQuestion {
+  question: string,
+  answer: string,
+  options: string[]
+}
+const radioQuizQuestions = [
+  '6qHSIsM08xuzfOaaPAN7'
+]
 
 const foundHiddenItem = async (userId, hiddenItem) => {
   console.log('Found hidden item', hiddenItem)
@@ -280,6 +295,15 @@ const foundHiddenItem = async (userId, hiddenItem) => {
         return {
           html: 'The haircut shop is closed for the day.'
         }
+      }
+    } else if (radioQuizHiddenIds.includes(hiddenItem)) {
+      const questionId = radioQuizQuestions[Math.floor(Math.random() * radioQuizQuestions.length)]
+      const doc = await db.collection('radioQuiz').doc(questionId).get()
+      const question = doc.data() as RadioQuestion
+      return {
+        id: questionId,
+        question: question.question,
+        options: question.options
       }
     }
     await db.collection('users').doc(userId).update({

@@ -50,7 +50,7 @@ const ENCOUNTERS_COMMON: readonly string[] = [
   'potw-209', // Snubbull
   // 'potw-216', // Teddiursa
   'potw-218',  // Slugma
-  // 'potw-220', // Swinub
+  'potw-220', // Swinub
   'potw-223',  // Remoraid
   'potw-228',  // Houndour
   'potw-231', // Phanpy
@@ -110,7 +110,7 @@ const ENCOUNTERS_UNCOMMON: readonly string[] = [
   'potw-210', // Granbull
   'potw-215', // Sneasel
   'potw-219', // Magcargo
-  // 'potw-221', // Piloswine
+  'potw-221', // Piloswine
   'potw-226',  // Mantine
   // 'potw-234', // Stantler
   // 'potw-227', // Skarmory
@@ -400,9 +400,11 @@ exports.hatch = functions.https.onCall(async (data, context) => {
   throw new functions.https.HttpsError('not-found', 'You do not have this egg.');
 });
 
-exports.throw = functions.https.onCall(async (data, context) => {
+interface FunctionThrowData {pokeball: string, duplicates: boolean}
+
+exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) => {
   const userId = context.auth.uid
-  const {pokeball} = data
+  const {pokeball, duplicates} = data
   let currentBadges;
   let items;
 
@@ -465,8 +467,7 @@ exports.throw = functions.https.onCall(async (data, context) => {
   }
 
   // Only make available Pokemon that the player does not currently have
-  const availablePokemon = group
-    .filter(i => !currentBadges.includes(i));
+  const availablePokemon = duplicates ? group : group.filter(i => !currentBadges.includes(i))
 
   if (availablePokemon.length === 0) {
     console.error('No pokemon left to find in this group')
