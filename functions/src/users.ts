@@ -186,6 +186,9 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
   }
 
   const userDoc = await db.collection('users').doc(userId).get()
+  if (!userDoc.exists || !userDoc.data()) {
+    throw new functions.https.HttpsError('invalid-argument', 'This user does not exist')
+  }
   const {currentBadges} = userDoc.data()
 
   if (currentBadges.length) {

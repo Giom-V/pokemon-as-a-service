@@ -48,6 +48,7 @@ export class Badge {
     }
 
     static containsExactSpecies(badgeList, speciesString) {
+      if (!badgeList) return false
       // Prefers exact searches but will be fuzzy
       for (const badgeString of badgeList) {
         if (speciesString === badgeString) {
@@ -98,4 +99,18 @@ export class Badge {
       }
       return count
     }
+
+  static setOfSpecies(badgeList, speciesString) {
+    const set = new Set();
+    for (let i = 0; i < badgeList.length; i++) {
+      const badgeString = badgeList[i]
+      if (speciesString === badgeString) {
+        set.add(badgeString)
+      }
+      if (speciesString === Badge.toSimpleString(badgeString)) {
+        set.add(badgeString)
+      }
+    }
+    return [...set]
+  }
 }

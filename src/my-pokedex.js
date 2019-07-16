@@ -150,6 +150,17 @@ class MyPokedex extends PolymerElement {
             `<span class="type ${this.pokemon[badgeId].type2}"></span>` :
           `<span class="type ${this.pokemon[badgeId].type1}"></span>`}`;
       document.getElementById('dex-text').innerText = this.pokemon[badgeId].pokedex;
+
+      const set = Badge.setOfSpecies(this.currentBadges, badgeId)
+      console.log(set)
+      if (set.length > 1) {
+        // Show all available forms
+        document.getElementById('dex-text').innerHTML += "<br><br><b>Current Forms</b><br>"
+        set.forEach(badge => {
+          document.getElementById('dex-text').innerHTML +=
+            `<img src="${this.getPokemonBadge(badge)}" />`
+        })
+      }
     } else {
       document.getElementById('dex-title').innerText = 'Misingno';
       document.getElementById('dex-text').innerText = 'A mysterious creature that nobody has ever ' +
