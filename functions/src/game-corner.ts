@@ -1,5 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
+import { getTradeHistory } from './gts';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -60,10 +61,7 @@ function getUserLotto() {
 }
 
 async function getUniqueUserTrades(userId): Promise<Set<String>> {
-  const gts = await db.collection('users').doc(userId)
-    .collection('adventureLog')
-    .doc('gts')
-    .get()
+  const {entriesCreated, entriesCompleted} = await getTradeHistory(userId)
   if (!gts.exists) {
     console.warn(`User ${userId} adventureLog does not exist`)
     return new Set(['me'])
@@ -71,7 +69,6 @@ async function getUniqueUserTrades(userId): Promise<Set<String>> {
   
   // You will always have one
   const uniqueTradeIds = new Set(['me'])
-  const {entriesCreated, entriesCompleted} = gts.data()
   
   if (entriesCreated) {
     for (const entry of entriesCreated) {

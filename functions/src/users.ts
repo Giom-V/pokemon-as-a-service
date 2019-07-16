@@ -1,5 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
+import { getTradeHistory } from './gts';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -209,49 +210,42 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
     })
   }
 
-  const gtsTrades = await db.collection('users')
-    .doc(userId)
-    .collection('adventureLog')
-    .doc('gts')
-    .get()
-
-  if (gtsTrades.exists && gtsTrades.data()) {
-    if (gtsTrades.data().entriesCompleted) {
-      for (const doc of gtsTrades.data().entriesCompleted) {
-        const {lookingFor} = doc
-        let badgeId = doc.lookingForId
-        if (!badgeId && lookingFor) {
-          const pokemonLookup = await db.collection('badges')
-            .where('species', '==', lookingFor.trim())
-            .get()
-          if (pokemonLookup.empty) {
-            console.error(`Error! LF Species "${lookingFor}" DNE`)
-            continue;
-          }
-          badgeId = pokemonLookup.docs[0].id
+  const {entriesCreated, entriesCompleted} = await getTradeHistory(userId)
+  if (entriesCompleted) {
+    for (const doc of entriesCompleted) {
+      const {lookingFor} = doc
+      let badgeId = doc.lookingForId
+      if (!badgeId && lookingFor) {
+        const pokemonLookup = await db.collection('badges')
+          .where('species', '==', lookingFor.trim())
+          .get()
+        if (pokemonLookup.empty) {
+          console.error(`Error! LF Species "${lookingFor}" DNE`)
+          continue;
         }
-        if (badgeId) {
-          insertIntoSet(pokemonSet, badgeId)
-        }
+        badgeId = pokemonLookup.docs[0].id
+      }
+      if (badgeId) {
+        insertIntoSet(pokemonSet, badgeId)
       }
     }
-    if (gtsTrades.data().entriesCreated) {
-      for (const doc of gtsTrades.data().entriesCreated) {
-        const {species} = doc
-        let badgeId = doc.speciesId
-        if (!badgeId && species) {
-          const pokemonLookup = await db.collection('badges')
-            .where('species', '==', species.trim())
-            .get()
-          if (pokemonLookup.empty) {
-            console.error(`Error! S Species "${species}" DNE`)
-            continue;
-          }
-          badgeId = pokemonLookup.docs[0].id
-        } 
-        if (badgeId) {
-          insertIntoSet(pokemonSet, badgeId)
+  }
+  if (entriesCreated) {
+    for (const doc of entriesCreated) {
+      const {species} = doc
+      let badgeId = doc.speciesId
+      if (!badgeId && species) {
+        const pokemonLookup = await db.collection('badges')
+          .where('species', '==', species.trim())
+          .get()
+        if (pokemonLookup.empty) {
+          console.error(`Error! S Species "${species}" DNE`)
+          continue;
         }
+        badgeId = pokemonLookup.docs[0].id
+      } 
+      if (badgeId) {
+        insertIntoSet(pokemonSet, badgeId)
       }
     }
   } else {

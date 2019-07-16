@@ -146,11 +146,8 @@ exports.gts_query = functions.https.onRequest(async (request, response) => {
   response.status(200).send(entries)
 })
 
-exports.gts_history = functions.https.onCall(async (_, context) => {
-  const userId = context.auth.uid
-  const entriesCreated = []
-  const entriesCompleted = []
-
+export async function getTradeHistory(userId) {
+  // Either get from adventure log or populate from collection
   const userCollectionTrades = await db.collection('users')
     .doc(userId)
     .collection('adventureLog')
@@ -163,6 +160,9 @@ exports.gts_history = functions.https.onCall(async (_, context) => {
       entriesCompleted: userCollectionTrades.data().entriesCompleted,
     }
   }
+
+  const entriesCreated = []
+  const entriesCompleted = []
 
   const userCreated = await db.collection('gts')
     .where('user', '==', userId)
@@ -230,6 +230,11 @@ exports.gts_history = functions.https.onCall(async (_, context) => {
     entriesCreated,
     entriesCompleted
   }
+}
+
+exports.gts_history = functions.https.onCall(async (_, context) => {
+  const userId = context.auth.uid
+  return await getTradeHistory(userId)
 })
 
 exports.gts_upload = functions.https.onCall(async (data, context) => {
