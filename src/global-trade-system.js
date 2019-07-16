@@ -262,9 +262,32 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   async makeTransaction(tradeId) {
+    const trade = this.gtsEntries[tradeId]
+    console.log("Going to trade away your", trade.lookingForId)
+    const set = Badge.setOfSpecies(this.currentBadges, trade.lookingForId)
+    if (set.length > 1) {
+      document.getElementById('gts-disambiguation-dialog').open()
+      document.getElementById('gts-disambiguation-title').innerText = 'Choose a Pokemon'
+      document.getElementById('gts-disambiguation-text').innerHTML = 'Click a Pokemon. No confirmation.<br>'
+      set.forEach(badgeId => {
+        const disambiguationImage = document.createElement("img")
+        disambiguationImage.src = this.getPokemonBadge(badgeId)
+        disambiguationImage.style.cursor = "pointer"
+        disambiguationImage.onclick = () => {
+          this.completeTransaction(tradeId, badgeId)
+        }
+        document.getElementById('gts-disambiguation-text').appendChild(disambiguationImage)
+      })
+      return;
+    }
+    await completeTransaction(tradeId)
+  }
+
+  async completeTransaction(tradeId, tradeSpeciesId) {
     try {
       const res = await firebase.functions().httpsCallable('gts_trade')({
-        tradeId
+        tradeId,
+        tradeSpeciesId
       })
       // Show this in a dialog
       document.getElementById('gts-dialog').open();

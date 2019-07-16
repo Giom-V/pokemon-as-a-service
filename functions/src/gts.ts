@@ -298,7 +298,7 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
 
 exports.gts_trade = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {tradeId} = data
+  const {tradeId, tradeSpeciesId} = data
   console.log(tradeId, userId);
   let html = ''
 
@@ -319,12 +319,16 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     if (!gtsDoc.exists) {
       throw new functions.https.HttpsError('not-found', 'Trade does not exist');
     }
-    const {species, speciesId, lookingFor, lookingForId, completed, stale, user2, heldItem} = gtsDoc.data();
+    const {species, speciesId, lookingFor, completed, stale, user2, heldItem} = gtsDoc.data();
+    let {lookingForId} = gtsDoc.data()
     if (completed) {
       throw new functions.https.HttpsError('failed-precondition', 'Trade has already been done');
     }
     if (stale) {
       throw new functions.https.HttpsError('failed-precondition', 'Trade has expired');
+    }
+    if (Badge.containsExactSpecies([lookingForId], tradeSpeciesId)) {
+      lookingForId = tradeSpeciesId // User disambiguates with an exact Pokemon
     }
     let {user} = gtsDoc.data()
     if (!user) {
