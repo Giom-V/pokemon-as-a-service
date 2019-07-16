@@ -119,7 +119,7 @@ class GlobalTradeSystem extends PolymerElement {
       <paper-toggle-button id="dupe-filter-toggle">Seeking Pkmn you have many of</paper-toggle-button>
       <paper-toggle-button id="offer-filter-toggle">Offering Pkmn you don't have</paper-toggle-button>
       <paper-toggle-button id="hold-filter-toggle">Holding an item</paper-toggle-button>
-      <paper-toggle-button id="evo-filter-toggle">Will evolve</paper-toggle-button>
+      <paper-toggle-button id="evo-filter-toggle">Evolve via trade</paper-toggle-button>
       <paper-toggle-button id="time-sort-toggle" style="display:none">Sort by newest</paper-toggle-button>
       <br>
       <span id="filter-length">...</span>
@@ -489,6 +489,23 @@ class GlobalTradeSystem extends PolymerElement {
     this.$['filter-length'].innerText = `${resultSize} results found`
   }
 
+  async readEveryEntry() {
+    const collection = await this.db.collection('badges').get()
+    collection.docs.forEach(doc => {
+      const {pokedex, species, type1, type2} = doc.data();
+      this.pokemon[doc.id] = {
+        pokedex,
+        type1,
+        type2,
+        species
+      }
+    })
+    console.log('Processed the world of Pokemon')
+    if (!window.localStorageDisabled) {
+      localStorage.pokemon = JSON.stringify(this.pokemon)
+    }
+  }
+
   populateAutocomplete(pokemonMap) {
     let html = ''
     for (const [id, value] of Object.entries(pokemonMap)) {
@@ -517,6 +534,11 @@ class GlobalTradeSystem extends PolymerElement {
 
     // Populate the datalist for autocomplete
     if (!window.localStorageDisabled && localStorage.pokemon !== '{}') {
+      if (!localStorage.pokemon || new Date(localStorage.dbCache) < dbCache) {
+        localStorage.pokemon = '{}'
+        localStorage.dbCache = new Date().getTime()
+        await this.readEveryEntry()
+      }
       this.pokemon = JSON.parse(localStorage.pokemon)
       this.populateAutocomplete(this.pokemon)
     } else {
