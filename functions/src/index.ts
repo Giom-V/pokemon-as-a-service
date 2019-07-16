@@ -55,6 +55,7 @@ exports.admin_forbes = admins.admin_forbes
 const gameCorner = require('./game-corner')
 exports.draw_lotto = gameCorner.draw_lotto
 exports.draw_lotto_debug = gameCorner.draw_lotto_debug
+exports.radio_quiz = gameCorner.radio_quiz
 
 const assistant = require('./assistant')
 exports.assistantFulfillment = assistant.fulfillment

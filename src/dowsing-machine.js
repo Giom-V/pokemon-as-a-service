@@ -17,40 +17,74 @@ class DowsingMachine extends PolymerElement {
       <style include="shared-styles">
         :host {
           display: block;
-
           padding: 10px;
+        }
+
+        paper-button {
+          background-color: red;
+          color: white;
+          font-size: 10pt;
+          margin-bottom: 24px;
+        }
+
+        paper-button[disabled] {
+            background-color: #999;
         }
       </style>
 
       <div class="card" id="card">
         Scanning the area with the dowsing machine...<br>
-        <img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/Key_Dowsing_MCHN_Sprite.png?alt=media&token=7e994ba2-5361-4a51-8f39-eb2c0ec89415" />
+        <img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/Key_Dowsing_MCHN_Sprite.png?alt=media" />
       </div>
     `;
   }
 
-  ready() {
-      super.ready();
-      const hiddenId = window.location.search.substr(1);
-      this.db = firebase.firestore();
-      this.storage = firebase.storage();
+  async submitAnswer(questionId) {
+    this.$.card.querySelector('paper-button').disabled = true
+    const res = await firebase.functions().httpsCallable('radio_quiz')({
+      question: questionId,
+      answer: this.$.card.querySelector('[name="answer"]:checked').value
+    })
+    this.$.card.querySelector('#result').innerText = res.data.html
+  }
 
-      firebase.auth().onAuthStateChanged(async (user) => {
-        if (user) {
-          try {
-            const res = await firebase.functions().httpsCallable('dowse')({
-              hiddenId
-            })
-            console.log(res)
+  ready() {
+    super.ready();
+    const hiddenId = window.location.search.substr(1);
+    this.db = firebase.firestore();
+    this.storage = firebase.storage();
+
+    firebase.auth().onAuthStateChanged(async (user) => {
+      if (user) {
+        try {
+          const res = await firebase.functions().httpsCallable('dowse')({
+            hiddenId: 'radioquiztest'
+          })
+          console.log(res)
+          if (res.data.html) {
             this.$.card.innerHTML = res.data.html
-          } catch (err) {
-            console.error(err)
-            this.$.card.innerHTML = err.message
+          } else if (res.data.question) {
+            const {id, question, options} = res.data
+            this.$.card.innerHTML = `Welcome to the radio show! Here's a question for all our listeners!<br>` +
+              `${question}<br>`
+            const optionsHtml = options.map(option =>
+              `<input type='radio' name='answer' value='${option}'/> ${option}  `)
+            this.$.card.innerHTML += optionsHtml.join('')
+            this.$.card.innerHTML += `<br><br><paper-button raised>Submit</paper-button><div id="result"></div>`
+            window.requestAnimationFrame(() => {
+              this.$.card.querySelector('paper-button').onclick = async () => {
+                await this.submitAnswer(id)
+              }
+            })
           }
-        } else {
-          // Don't do anything.
+        } catch (err) {
+          console.error(err)
+          this.$.card.innerHTML = err.message
         }
-      });
+      } else {
+        // Don't do anything.
+      }
+    });
   }
 }
 

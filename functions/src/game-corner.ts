@@ -223,3 +223,18 @@ exports.draw_lotto_debug = functions.https.onCall(async (data, context) => {
     uniqueTradeIds
   }
 })
+
+exports.radio_quiz = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {question, answer} = data
+  const doc = await db.collection('radioQuiz').doc(question).get()
+  if (answer === doc.data().answer) {
+    // TODO get prize
+    return {
+      html: 'Correct!'
+    }
+  }
+  return {
+    html: `Sorry, that was the wrong answer! That's all the time we have this week. Try again next time.`
+  }
+})
