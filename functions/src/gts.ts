@@ -209,13 +209,13 @@ exports.gts_history = functions.https.onCall(async (_, context) => {
     .get()
 
   userCompleted.forEach(doc => {
-    const {species, lookingFor, speciesId, timestampCompleted, user} = doc.data()
+    const {species, lookingFor, speciesId, timestampCompleted, user, userId} = doc.data()
     entriesCompleted.push({
       species,
       speciesId: speciesId ? speciesId : '',
       lookingFor,
       timestampCompleted,
-      user,
+      user: user || userId,
       tradeId: doc.id
     })
   })
@@ -430,7 +430,9 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
     if (tradeEvolutionsMap[seekingPkmn] && tradeEvolutionsMap[seekingPkmn].valid(undefined)) {
       // Evolve Pokemon first
+      const tradeEvoDetails = tradeEvolutionsMap[offeredPkmn]
       sellerCurrentBadges.push(tradeEvolutionsMap[seekingPkmn].badge)
+      html += `While you sent a ${tradeEvoDetails.name1}, a ${tradeEvoDetails.name2} arrived instead.<br>`
       console.log('Evolving your Pokemon as it leaves')
       // Push to items database
       const itemEntry: ItemEntry = {
