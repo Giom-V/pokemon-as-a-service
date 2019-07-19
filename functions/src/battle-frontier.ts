@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge } from './utils';
+import { Badge } from './badge';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue

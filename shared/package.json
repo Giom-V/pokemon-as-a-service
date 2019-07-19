@@ -1,0 +1,19 @@
+{
+  "name": "pokemon-of-the-week",
+  "description": "Shared files",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "8"
+  },
+  "dependencies": {},
+  "private": true,
+  "devDependencies": {
+    "ava": "^2.2.0",
+    "typescript": "^3.4.0"
+  },
+  "scripts": {
+    "build": "./node_modules/.bin/tsc && cp ./lib/badge.js ../src/badge.util.js && cp ./src/badge.ts ../functions/src/badge.ts",
+    "deploy": "",
+    "test": "./node_modules/.bin/ava"
+  }
+}

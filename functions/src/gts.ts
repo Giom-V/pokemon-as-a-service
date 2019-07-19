@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Transaction } from '@google-cloud/firestore';
 import { ItemEntry } from './items'
-import { Badge } from './utils'
+import { Badge } from './badge'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -111,7 +111,7 @@ exports.gts_query = functions.https.onRequest(async (request, response) => {
   try {
     userId = JSON.parse(body).userId
   } catch (e) {
-    console.warn(e)
+    console.warn(e, body)
   }
   const entries = []
 
@@ -306,6 +306,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
   const {tradeId, tradeSpeciesId} = data
   console.log(tradeId, userId);
   let html = ''
+  // throw new functions.https.HttpsError('invalid-argument', 'GTS is borked right now :\\');
 
   // Wrap the entire operation in a single transaction
   // The MERCHANT actively trades the SEEKING pokemon
@@ -332,8 +333,11 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     if (stale) {
       throw new functions.https.HttpsError('failed-precondition', 'Trade has expired');
     }
-    if (Badge.containsExactSpecies([lookingForId], tradeSpeciesId)) {
+    if (tradeSpeciesId && Badge.containsExactSpecies([tradeSpeciesId], lookingForId)) {
       lookingForId = tradeSpeciesId // User disambiguates with an exact Pokemon
+    } else if (tradeSpeciesId) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `${tradeSpeciesId} does not match trade precondition for ${lookingForId}`);
     }
     let {user} = gtsDoc.data()
     if (!user) {
@@ -361,7 +365,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     const offeredPkmn = speciesId || speciesSearch.docs[0].id
     console.log(seekingPkmn, offeredPkmn)
     if (!Badge.containsExactSpecies(merchantCurrentBadges, seekingPkmn)) {
-      throw new functions.https.HttpsError('unavailable', 'Merchant does not have this Pokemon');
+      console.log(seekingPkmn, merchantCurrentBadges)
+      throw new functions.https.HttpsError('unavailable', `Buyer does not have this Pokemon ${seekingPkmn}`);
     }
 
     const sellerRef = db.collection('users').doc(user)
@@ -380,6 +385,10 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
     let merchantItemToAdd = heldItem
     const merchantIndex = Badge.indexOfExactSpecies(merchantCurrentBadges, seekingPkmn)
+    if (merchantIndex <= -1) {
+      console.log(tradeId, seekingPkmn, merchantCurrentBadges)
+      throw new functions.https.HttpsError('unavailable', `Buyer does not have this Pokemon ${seekingPkmn}`);
+    }
     const [merchantBadgeId] = merchantCurrentBadges.splice(merchantIndex, 1)
     if (tradeEvolutionsMap[offeredPkmn] && tradeEvolutionsMap[offeredPkmn].valid(heldItem)) {
       // Evolve Pokemon first
@@ -418,7 +427,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
     // Perform transactions to update the database
     await db.runTransaction(async (transaction) => {
-      console.log(`${tradeId} - Updating merchant badges with ${offeredPkmn}`)
+      console.log(`${tradeId} - Updating buyer badges with ${offeredPkmn}`)
       if (merchantItemToAdd) {
         console.log('You have received an item')
         html += `You receive a ${merchantItemToAdd} as an extra gift.<br>`
@@ -439,9 +448,9 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
     if (tradeEvolutionsMap[seekingPkmn] && tradeEvolutionsMap[seekingPkmn].valid(undefined)) {
       // Evolve Pokemon first
-      const tradeEvoDetails = tradeEvolutionsMap[offeredPkmn]
+      const tradeEvoDetails = tradeEvolutionsMap[seekingPkmn]
       sellerCurrentBadges.push(tradeEvolutionsMap[seekingPkmn].badge)
-      html += `While you sent a ${tradeEvoDetails.name1}, a ${tradeEvoDetails.name2} arrived instead.<br>`
+      html += `While you sent a ${tradeEvoDetails.name1}, ${tradeEvoDetails.name2} arrived instead.<br>`
       console.log('Evolving your Pokemon as it leaves')
       // Push to items database
       const itemEntry: ItemEntry = {
@@ -467,7 +476,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
     // Perform transactions to update the database
     await db.runTransaction(async (transaction) => {
-      console.log(`${tradeId} - Updating seller badges with ${seekingPkmn}`)
+      console.log(`${tradeId} - Updating seller badges with ${merchantBadgeId}`)
       return transaction.update(sellerRef, {
         currentBadges: sellerCurrentBadges
       })
