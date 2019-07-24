@@ -274,13 +274,14 @@ class GlobalTradeSystem extends PolymerElement {
         disambiguationImage.src = this.getPokemonBadge(badgeId)
         disambiguationImage.style.cursor = "pointer"
         disambiguationImage.onclick = () => {
+          document.getElementById('gts-disambiguation-text').innerHTML = 'Sending Pokemon...'
           this.completeTransaction(tradeId, badgeId)
         }
         document.getElementById('gts-disambiguation-text').appendChild(disambiguationImage)
       })
       return;
     }
-    await completeTransaction(tradeId)
+    await this.completeTransaction(tradeId)
   }
 
   async completeTransaction(tradeId, tradeSpeciesId) {
@@ -289,6 +290,7 @@ class GlobalTradeSystem extends PolymerElement {
         tradeId,
         tradeSpeciesId
       })
+      document.getElementById('gts-disambiguation-dialog').close()
       // Show this in a dialog
       document.getElementById('gts-dialog').open();
       document.getElementById('gts-dialog-text').innerHTML = res.data.html
@@ -533,6 +535,7 @@ class GlobalTradeSystem extends PolymerElement {
     super.connectedCallback();
 
     // Populate the datalist for autocomplete
+    const dbCache = new Date().getTime() - 1000 * 60 * 60 * 24 * 7 // 1 week
     if (!window.localStorageDisabled && localStorage.pokemon !== '{}') {
       if (!localStorage.pokemon || new Date(localStorage.dbCache) < dbCache) {
         localStorage.pokemon = '{}'
