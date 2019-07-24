@@ -41,19 +41,19 @@ const ENCOUNTERS_COMMON: readonly string[] = [
   'potw-163',  // Hoothoot
   'potw-165',  // Ledyba
   'potw-167',  // Spinarak
-  'potw-177', // Natu
-  'potw-179', // Mareep
-  'potw-183', // Marill
-  'potw-187', // Hoppip
-  'potw-194', // Wooper
+  'potw-177',  // Natu
+  'potw-179',  // Mareep
+  'potw-183',  // Marill
+  'potw-187',  // Hoppip
+  'potw-194',  // Wooper
   'potw-204',  // Pineco
-  'potw-209', // Snubbull
-  // 'potw-216', // Teddiursa
+  'potw-209',  // Snubbull
+  'potw-216',  // Teddiursa
   'potw-218',  // Slugma
-  'potw-220', // Swinub
+  'potw-220',  // Swinub
   'potw-223',  // Remoraid
   'potw-228',  // Houndour
-  'potw-231', // Phanpy
+  'potw-231',  // Phanpy
 ]
 
 const ENCOUNTERS_UNCOMMON: readonly string[] = [
@@ -100,20 +100,20 @@ const ENCOUNTERS_UNCOMMON: readonly string[] = [
   'potw-162',  // Furret
   'potw-164',  // Noctowl
   'potw-166',  // Ledian
-  'potw-178', // Xatu
+  'potw-178',  // Xatu
   'potw-184',  // Azumarill
-  'potw-188', // Skiploom
+  'potw-188',  // Skiploom
   'potw-190',  // Aipom
-  'potw-191', // Sunkern
+  'potw-191',  // Sunkern
   'potw-195',  // Quagsire
-  'potw-207', // Gligar
-  'potw-210', // Granbull
-  'potw-215', // Sneasel
-  'potw-219', // Magcargo
-  'potw-221', // Piloswine
+  'potw-207',  // Gligar
+  'potw-210',  // Granbull
+  'potw-215',  // Sneasel
+  'potw-219',  // Magcargo
+  'potw-221',  // Piloswine
   'potw-226',  // Mantine
-  // 'potw-234', // Stantler
-  // 'potw-227', // Skarmory
+  'potw-227',  // Skarmory
+  // 'potw-234',  // Stantler
 ]
 
 const ENCOUNTERS_RARE: readonly string[] = [
@@ -177,10 +177,10 @@ const ENCOUNTERS_LEGENDARY: readonly string[] = [
   'potw-145',  // Zapdos
   'potw-146',  // Moltres
   'potw-149',  // Dragonite
-  // 'potw-243', // Raikou
-  // 'potw-244', // Entei
-  // Suicune if you have the Clear Bell
-  // 'potw-248', // Tyranitar
+  // 'potw-243',  // Raikou
+  // 'potw-244',  // Entei
+  // Suicune if you have the Clear Bell [in grass]
+  // 'potw-248',  // Tyranitar
 ]
 
 const ENCOUNTERS_SAFARI: readonly string[] = [

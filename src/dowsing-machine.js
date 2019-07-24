@@ -58,7 +58,7 @@ class DowsingMachine extends PolymerElement {
       if (user) {
         try {
           const res = await firebase.functions().httpsCallable('dowse')({
-            hiddenId: 'radioquiztest'
+            hiddenId
           })
           console.log(res)
           if (res.data.html) {

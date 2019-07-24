@@ -10,25 +10,23 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '1q8zvUBbq8Y89m2GVXkl',
-  '3T7zSQoCQCR8emn2AeU5',
-  '4XrqWgDxAH6StDQErsOF',
-  'BCatnpL9kjzSw62HKVUu',
-  'CNyUEv75A3upOkrF6ivJ',
-  'G8TqCLh5xWEgRhImOBh8',
-  'J0LVi30RN3xgUgQOzYVU',
-  'SwFlygYT92fGEekzFuyF',
-  'UqGUcDHSbqP7Vb3qhkFA',
-  'V1pVblO3rHesUJW33RFS',
-  'XXWmwRulf4AjjUkw4tIk',
-  'aAXuWJxHBzJ9yoVR0nL0',
-  'dGXYPGtRR6sWDPbZ0N8B',
-  'gUVjd0bTKrX9MsRCBax9',
-  'mZNrUBlZwlHzTjn1V71X',
-  'n1KTHXSxu13CuIwcl0Kb',
-  // 'radioquiztest',
-  'v4S4xfgBsFtwLstPWPjW',
-  'vOHRMdGoVPmN777HRT8E',
+  'AKrl42KGk41grvlleGfO',
+  'CZaUm8rB5iJ5Cc2O3R39',
+  'CdnedbC1N7ZWcKKIWizu',
+  'F7IXnNhanjsmq45nOwlX',
+  'H0JasdLPKgOT97Te2Hx8',
+  'I6vqa3VGrrmINKSiPJKw',
+  'KxuwG2XPqqPZRrCGCl5y',
+  'KxuwG2XPqqPZRrCGCl5y',
+  'QgWq7GodRcFmXdrtL8ze',
+  'bnhuh55XvRpqisJKhrsk',
+  'd0Hhbeb0Tzlz3HIrQYly',
+  'lXcZOl2Sp7cP8u6AiFKD',
+  'olL6IxJlLdqgpSrlnqqq',
+  'rbkX2gLIXJ0sGoLB0sZe',
+  's704CxX9EW1TtehhEYXd',
+  'uaFULAb6ng7TQVwKUdAR',
+  'vpqxuqpgEZtjk4aAvBGU',
 ];
 
 // Cycle apricorn items weekly
@@ -37,37 +35,38 @@ const inactive = [
 // Once Johto lands, stop with leftovers, fossils, safariball
 // Retire greatball, add sunstone
 const active = [
+{
+  badge: 'potw-encounter-grass',
+  encounter: 'potw-234',
+}, {
+  badge: 'potw-encounter-fishing',
+  encounter: 'potw-223',
+}, {
+  badge: 'potw-encounter-rocksmash',
+  encounter: 'potw-098'
+}, {
+  badge: 'potw-encounter-surfing',
+  encounter: 'potw-072',
+}, {
+  badge: 'potw-location-cave',
+  encounter: 'potw-042',
+}, {
+  badge: 'potw-encounter-headbutt',
+  encounter: 'potw-214'
+}, {
+  badge: 'potw-encounter-egg',
+  egg: 'potw-174'
+}, {
+  badge: 'potw-item-pokeball',
+  item: 'pokeball'
+},
 // {
-//   badge: 'potw-encounter-grass',
-//   encounter: 'potw-216',
-// }, {
-//   badge: 'potw-encounter-fishing',
-//   encounter: 'potw-120',
-// }, {
-//   badge: 'potw-encounter-rocksmash',
-//   encounter: 'potw-074'
-// }, {
-//   badge: 'potw-encounter-surfing',
-//   encounter: 'potw-226',
-// }, {
-//   badge: 'potw-location-cave',
-//   encounter: 'potw-041',
-// }, {
-//   badge: 'potw-encounter-headbutt',
-//   encounter: 'potw-204'
-// }, {
-//   badge: 'potw-encounter-egg',
-//   egg: 'potw-173'
-// }, {
-//   badge: 'potw-item-pokeball',
-//   item: 'pokeball'
-// }, {
 //   badge: 'potw-item-competitionball',
 //   item: 'competitionball'
-// }, 
+// },
 {
-  badge: 'potw-item-pinkapricorn',
-  item: 'loveball'
+  badge: 'potw-item-blueapricorn',
+  item: 'lureball'
 },
 /*
 {

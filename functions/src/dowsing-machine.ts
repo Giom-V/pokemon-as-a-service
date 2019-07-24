@@ -113,6 +113,7 @@ const sudowoodoArray = [
   'TeUMB1m9oqO5EBjgxHtL',
   'BCatnpL9kjzSw62HKVUu',
   'H0JasdLPKgOT97Te2Hx8',
+  'XaQ24QUcxnvsFsLabcsD',
 ]
 
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
@@ -226,10 +227,12 @@ const haircutBrosArray = [
   'SQ4Uw8v2RLSpC2spyBe9',
   'gUVjd0bTKrX9MsRCBax9',
   'F7IXnNhanjsmq45nOwlX',
+  'qVcPaVAsnNyaMNmtty1N',
 ]
 
 const radioQuizHiddenIds = [
-  'radioquiztest'
+  'radioquiztest',
+  'sVrYaVAmnJyaMomPty1N'
 ]
 
 interface RadioQuestion {
@@ -238,7 +241,14 @@ interface RadioQuestion {
   options: string[]
 }
 const radioQuizQuestions = [
-  '6qHSIsM08xuzfOaaPAN7'
+  '6qHSIsM08xuzfOaaPAN7',
+  'ARgru71tU3CxzegkHJWC',
+  'NJKTJTTyDBHEDyfev0Kr',
+  'PFzOridlJjvoCHnkunas',
+  'VvZFEbXlOMOv5Hu8epkt',
+  'dyJUfar2RInaQj7G2iT8',
+  'k9ljaRdehirbQvfSeuqo',
+  'rwEIGGphMvcVQgRQG52R',
 ]
 
 const foundHiddenItem = async (userId, hiddenItem) => {

@@ -43,7 +43,7 @@
   "devDependencies": {
     "@webcomponents/webcomponentsjs": "^2.0.0",
     "firebase-admin": "^6.0.0",
-    "googleapis": "^27.0.0",
+    "googleapis": "^40.0.0",
     "polymer-cli": "^1.7.1",
     "wct-browser-legacy": "^1.0.0"
   },
