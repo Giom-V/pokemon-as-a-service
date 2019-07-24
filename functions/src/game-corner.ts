@@ -62,14 +62,10 @@ function getUserLotto() {
 
 async function getUniqueUserTrades(userId): Promise<Set<String>> {
   const {entriesCreated, entriesCompleted} = await getTradeHistory(userId)
-  if (!gts.exists) {
-    console.warn(`User ${userId} adventureLog does not exist`)
-    return new Set(['me'])
-  }
-  
+
   // You will always have one
   const uniqueTradeIds = new Set(['me'])
-  
+
   if (entriesCreated) {
     for (const entry of entriesCreated) {
       if (entry.user2) {
@@ -224,16 +220,91 @@ exports.draw_lotto_debug = functions.https.onCall(async (data, context) => {
   }
 })
 
+const radioQuizRewards = [
+  // Sunday
+  [
+    'pokeball',
+    'levelball',
+    'tinymushroom',
+  ],
+  // Monday
+  [
+    'fastball',
+    'loveball',
+    'moonball',
+    'nugget',
+  ],
+  // Tuesday
+  [
+    'heavyball',
+    'friendball',
+    'lureball',
+    'competitionball',
+  ],
+  // Wednesday
+  [
+    'fastball',
+    'heavyball',
+    'lureball',
+    'levelball',
+  ],
+  // Tuesday
+  [
+    'heavyball',
+    'friendball',
+    'lureball',
+    'competitionball',
+  ],
+  // Friday
+  [
+    'fastball',
+    'loveball',
+    'moonball',
+    'nugget',
+  ],
+  // Saturday
+  [
+    'pokeball',
+    'levelball',
+    'tinymushroom',
+  ],
+]
+
+interface RadioQuizDoc {
+  answer: string,
+  correct: number,
+  options: string[],
+  question: string,
+  wrong: number
+}
+
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {question, answer} = data
   const doc = await db.collection('radioQuiz').doc(question).get()
-  if (answer === doc.data().answer) {
-    // TODO get prize
+  const docData = doc.data() as RadioQuizDoc
+  if (answer === docData.answer) {
+    const userDoc = await db.collection('users').doc(userId).get()
+    const {items} = userDoc.data()
+    // The prizes you may win depend on the day of the week
+    const prizePool = radioQuizRewards[new Date().getDay()]
+    const randomPrize = prizePool[Math.floor(Math.random() * prizePool.length)]
+
+    if (items[randomPrize]) {
+      items[randomPrize]++
+    } else {
+      items[randomPrize] = 1
+    }
+    await db.collection('users').doc(userId).update({ items })
+
+    await doc.ref.update({ correct: docData.correct + 1 })
+
     return {
-      html: 'Correct!'
+      html: `Correct! Here is a ${randomPrize}. I hope to see you play again next week.`
     }
   }
+
+  await doc.ref.update({ wrong: docData.wrong + 1 })
   return {
     html: `Sorry, that was the wrong answer! That's all the time we have this week. Try again next time.`
   }
