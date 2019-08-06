@@ -76,7 +76,7 @@ db.settings(settings);
 
   // Calculate usage just for the given week
   const battleSnapshot = await db.collection('battleBox')
-    .where('timestamp', '>', new Date('2019-07-16'))
+    .where('timestamp', '>', new Date('2019-07-23'))
     .get()
   const usage = new Map()
 
@@ -91,4 +91,16 @@ db.settings(settings);
 
   console.log('--- Battle Box ---')
   console.log(new Map([...usage.entries()].sort()))
+
+  const radioQuizSnapshot = await db.collection('radioQuiz').get()
+  let correct = 0
+  let wrong = 0
+  radioQuizSnapshot.forEach(doc => {
+    correct += doc.data().correct
+    wrong += doc.data().wrong
+  })
+
+  console.log('--- Radio Quiz ---')
+  console.log(`  # Correct: ${correct}`)
+  console.log(`    # Wrong: ${wrong}`)
 })()
