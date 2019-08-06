@@ -114,6 +114,7 @@ const sudowoodoArray = [
   'BCatnpL9kjzSw62HKVUu',
   'H0JasdLPKgOT97Te2Hx8',
   'XaQ24QUcxnvsFsLabcsD',
+  'Q1lWe4vDQpXZH2OoavoM',
 ]
 
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
@@ -228,11 +229,13 @@ const haircutBrosArray = [
   'gUVjd0bTKrX9MsRCBax9',
   'F7IXnNhanjsmq45nOwlX',
   'qVcPaVAsnNyaMNmtty1N',
+  'ANQxWywztKixVI56hxWH',
 ]
 
 const radioQuizHiddenIds = [
   'radioquiztest',
-  'sVrYaVAmnJyaMomPty1N'
+  'sVrYaVAmnJyaMomPty1N',
+  'sVrYaVAmnJyaMomPty1p'
 ]
 
 interface RadioQuestion {
@@ -310,8 +313,10 @@ const foundHiddenItem = async (userId, hiddenItem) => {
       const questionId = radioQuizQuestions[Math.floor(Math.random() * radioQuizQuestions.length)]
       const doc = await db.collection('radioQuiz').doc(questionId).get()
       const question = doc.data() as RadioQuestion
+
       return {
         id: questionId,
+        hiddenItem,
         question: question.question,
         options: question.options
       }

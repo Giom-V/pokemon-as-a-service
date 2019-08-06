@@ -278,14 +278,39 @@ interface RadioQuizDoc {
   wrong: number
 }
 
+// Mirror from dowsing-machine.ts
+const radioQuizHiddenIds = [
+  'radioquiztest',
+  'sVrYaVAmnJyaMomPty1N',
+  'sVrYaVAmnJyaMomPty1p',
+]
+
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {question, answer} = data
+  const {question, answer, hiddenItem} = data
   const doc = await db.collection('radioQuiz').doc(question).get()
   const docData = doc.data() as RadioQuizDoc
+  console.log(`User selected ${answer} and the real answer is ${docData.answer}`)
   if (answer === docData.answer) {
     const userDoc = await db.collection('users').doc(userId).get()
-    const {items} = userDoc.data()
+    const {items, hiddenItemsFound} = userDoc.data()
+    if (hiddenItemsFound.includes(hiddenItem)) {
+      return {
+        html: `Sorry, you have already played this week.`
+      }
+    }
+    if (!radioQuizHiddenIds.includes(hiddenItem)) {
+      return {
+        html: `You try to call in the answer, but the show has already ended.`
+      }
+    }
+
+    // Mark hidden item
+    hiddenItemsFound.push(hiddenItem)
+    await db.collection('users').doc(userId).update({
+      hiddenItemsFound
+    })
+
     // The prizes you may win depend on the day of the week
     const prizePool = radioQuizRewards[new Date().getDay()]
     const randomPrize = prizePool[Math.floor(Math.random() * prizePool.length)]

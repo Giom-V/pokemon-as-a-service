@@ -39,10 +39,11 @@ class DowsingMachine extends PolymerElement {
     `;
   }
 
-  async submitAnswer(questionId) {
+  async submitAnswer(questionId, hiddenItem) {
     this.$.card.querySelector('paper-button').disabled = true
     const res = await firebase.functions().httpsCallable('radio_quiz')({
       question: questionId,
+      hiddenItem,
       answer: this.$.card.querySelector('[name="answer"]:checked').value
     })
     this.$.card.querySelector('#result').innerText = res.data.html
@@ -64,7 +65,7 @@ class DowsingMachine extends PolymerElement {
           if (res.data.html) {
             this.$.card.innerHTML = res.data.html
           } else if (res.data.question) {
-            const {id, question, options} = res.data
+            const {id, hiddenItem, question, options} = res.data
             this.$.card.innerHTML = `Welcome to the radio show! Here's a question for all our listeners!<br>` +
               `${question}<br>`
             const optionsHtml = options.map(option =>
@@ -73,7 +74,7 @@ class DowsingMachine extends PolymerElement {
             this.$.card.innerHTML += `<br><br><paper-button raised>Submit</paper-button><div id="result"></div>`
             window.requestAnimationFrame(() => {
               this.$.card.querySelector('paper-button').onclick = async () => {
-                await this.submitAnswer(id)
+                await this.submitAnswer(id, hiddenItem)
               }
             })
           }
