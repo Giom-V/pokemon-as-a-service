@@ -113,7 +113,7 @@ const ENCOUNTERS_UNCOMMON: readonly string[] = [
   'potw-221',  // Piloswine
   'potw-226',  // Mantine
   'potw-227',  // Skarmory
-  // 'potw-234',  // Stantler
+  'potw-234',  // Stantler
 ]
 
 const ENCOUNTERS_RARE: readonly string[] = [
