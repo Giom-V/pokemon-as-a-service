@@ -88,6 +88,12 @@ class GlobalTradeSystem extends PolymerElement {
           margin-left: 16px;
           margin-right: 4px;
         }
+
+        span.loading {
+          display: block;
+          text-align: center;
+          font-size: 14pt;
+        }
       </style>
 
       <div class="card">
@@ -124,7 +130,43 @@ class GlobalTradeSystem extends PolymerElement {
       <br>
       <span id="filter-length">...</span>
 
-      <div id="listings">Loading data from server...</div>
+      <div id="listings">
+        <template is="dom-if" if="{{!hasGtsData}}">
+          <span class="loading">Loading data from server...</span>
+        </template>
+        <template is="dom-if" if="{{hasGtsData}}">
+          <template is="dom-repeat" items="{{gtsData}}">
+            <div class="card">
+              <img id$="img-[[item.id]]" src$="[[item.src]]"
+                alt$="[[item.data.speciesId]]" title$="[[item.data.speciesId]]" />
+              <br>
+
+              Offering <b>{{item.data.species}}</b><br>
+              Seeking <b>{{item.data.lookingFor}}</b><br>
+              <br>
+
+              <template is="dom-if" if="{{item.data.heldItem}}">
+                Holding <b>{{item.data.heldItem}}</b><br>
+              </template>
+
+              <paper-button id$="btn-[[item.id]]" disabled$="[[item.disabled]]" raised>Trade</paper-button>
+
+              <template is="dom-if" if="{{item.data.noteworthy}}">
+                <img class="noteworthy" data-species$="[[item.data.noteworthy]]"
+                  src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-icon-gts.png?alt=media"
+                  />
+              </template>
+
+              <img class="pokedex" data-species$="[[item.data.species]]"
+                data-speciesId$="[[item.data.speciesId]]"
+                data-offer$="[[item.data.lookingFor]]"
+                data-offerId$="[[item.data.lookingForId]]"
+                src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-dex-kanto.png?alt=media"
+                />
+            </div>
+          </template>
+        </template>
+      </div>
 
       <datalist id="available-pokemon"></datalist>
     `;
@@ -132,7 +174,6 @@ class GlobalTradeSystem extends PolymerElement {
 
   async loadGts() {
     this.gtsEntries = {};
-    let html = '';
     const userId = firebase.auth().currentUser.uid;
 
     const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_query', {
@@ -140,6 +181,16 @@ class GlobalTradeSystem extends PolymerElement {
       body: JSON.stringify({ userId })
     })
     const querySnapshot = await res.json()
+    
+    this.gtsData = querySnapshot.map(gtsEntry => {
+      const matches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.data.lookingForId);
+      return Object.assign({
+        matches: 0,
+        src: this.getPokemonBadge(gtsEntry.data.speciesId),
+        disabled: matches === 0
+      }, gtsEntry)
+    })
+    this.hasGtsData = true
 
     this.$['my-collection'].style.display = 'block'
     this.$['my-listing'].style.display = 'none'
@@ -181,24 +232,6 @@ class GlobalTradeSystem extends PolymerElement {
       }
 
       this.gtsEntries[data.id] = data;
-      html += `<div class="card">
-        <img id="img-${data.id}" alt="${data.speciesId}" title="${data.speciesId}" /><br>
-        Offering <b>${data.species}</b> <!--(${data.speciesId})--><br>
-        Seeking <b>${data.lookingFor}</b><br>
-        <br>
-        ${data.heldItem ? `Holding <b>${data.heldItem}</b><br>` : ''}
-        <paper-button id="btn-${data.id}" disabled raised>Trade</paper-button>
-        ${data.noteworthy ? `<img class="noteworthy"
-          data-species="${data.noteworthy}"
-          src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-icon-gts.png?alt=media"
-          />` : ''}
-        <img class="pokedex" data-species="${data.species}"
-          data-speciesId="${data.speciesId}"
-          data-offer="${data.lookingFor}"
-          data-offerId="${data.lookingForId}"
-          src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-dex-kanto.png?alt=media"
-          />
-        </div>`;
 
       if (!Badge.containsExactSpecies(this.currentBadges, data.speciesId)) {
         // Highlight this trade
@@ -207,26 +240,14 @@ class GlobalTradeSystem extends PolymerElement {
         })
       }
 
+      const matches = Badge.countOfExactSpecies(this.currentBadges, data.lookingForId);
       if (this.currentBadges && data.user != userId) {
-        const matches = Badge.countOfExactSpecies(this.currentBadges, data.lookingForId);
-
-        if (matches > 0) {
-          window.requestAnimationFrame(() => {
-            this.$.listings.querySelector(`#btn-${data.id}`).disabled = false;
-          })
-        }
         if (matches > 1) {
           window.requestAnimationFrame(() => {
             this.$.listings.querySelector(`#btn-${data.id}`).classList.add('dupeMatches');
           })
         }
       }
-
-      window.requestAnimationFrame(() => {
-        this.$.listings.querySelector(`#img-${data.id}`).src = this.getPokemonBadge(data.speciesId);
-      })
-
-      this.$.listings.innerHTML = html;
 
       // Add a button listener
       window.requestAnimationFrame(() => {
@@ -529,6 +550,8 @@ class GlobalTradeSystem extends PolymerElement {
         // Don't do anything.
       }
     });
+
+    this.hasGtsData = false
   }
 
   async connectedCallback() {

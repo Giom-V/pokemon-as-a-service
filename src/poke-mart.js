@@ -395,7 +395,7 @@ class PokeMart extends PolymerElement {
           &emsp; ➡ &emsp;
           [[RATES.competitionball.price]] <img class='pokeball' />
         </paper-button>
-        You have [[competitionball]] sportball(s). You have [[pokeball]] Pokeball(s).
+        You have [[competitionball]] competitionball(s). You have [[pokeball]] Pokeball(s).
         <br>
       </div>
 
