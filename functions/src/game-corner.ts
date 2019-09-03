@@ -283,7 +283,13 @@ const radioQuizHiddenIds = [
   'radioquiztest',
   'sVrYaVAmnJyaMomPty1N',
   'sVrYaVAmnJyaMomPty1p',
+  'OtO6qmQB1Oc9WqSSCbc8',
+  'QcqvyZeTbM012qEyzzfK',
+  'QcqvyZeTbM012qEyzzfL',
+  'Cbti3SVSZdVG6RzdSREe',
 ]
+
+const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
 
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
@@ -291,41 +297,48 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const doc = await db.collection('radioQuiz').doc(question).get()
   const docData = doc.data() as RadioQuizDoc
   console.log(`User selected ${answer} and the real answer is ${docData.answer}`)
-  if (answer === docData.answer) {
-    const userDoc = await db.collection('users').doc(userId).get()
-    const {items, hiddenItemsFound} = userDoc.data()
-    if (hiddenItemsFound.includes(hiddenItem)) {
-      return {
-        html: `Sorry, you have already played this week.`
-      }
+
+  const userDoc = await db.collection('users').doc(userId).get()
+  const {items, hiddenItemsFound} = userDoc.data()
+  if (hiddenItemsFound.includes(hiddenItem)) {
+    return {
+      html: `Sorry, you have already played this week.`
     }
+  }
+  // Mark hidden item
+  hiddenItemsFound.push(hiddenItem)
+  await db.collection('users').doc(userId).update({
+    hiddenItemsFound
+  })
+
+  if (answer === docData.answer) {
     if (!radioQuizHiddenIds.includes(hiddenItem)) {
       return {
         html: `You try to call in the answer, but the show has already ended.`
       }
     }
 
-    // Mark hidden item
-    hiddenItemsFound.push(hiddenItem)
-    await db.collection('users').doc(userId).update({
-      hiddenItemsFound
-    })
-
     // The prizes you may win depend on the day of the week
-    const prizePool = radioQuizRewards[new Date().getDay()]
-    const randomPrize = prizePool[Math.floor(Math.random() * prizePool.length)]
-
-    if (items[randomPrize]) {
-      items[randomPrize]++
-    } else {
-      items[randomPrize] = 1
-    }
-    await db.collection('users').doc(userId).update({ items })
-
+    const prize = (() => {
+      if (!hiddenItemsFound.includes(CLEAR_BELL)) {
+        hiddenItemsFound.push(CLEAR_BELL)
+        return 'Clear Bell'
+      } else {
+        const prizePool = radioQuizRewards[new Date().getDay()]
+        const randomPrize = prizePool[Math.floor(Math.random() * prizePool.length)]
+        if (items[randomPrize]) {
+          items[randomPrize]++
+        } else {
+          items[randomPrize] = 1
+        }
+        return randomPrize
+      }
+    })()
+    await db.collection('users').doc(userId).update({ items, hiddenItemsFound })
     await doc.ref.update({ correct: docData.correct + 1 })
 
     return {
-      html: `Correct! Here is a ${randomPrize}. I hope to see you play again next week.`
+      html: `Correct! Here is a ${prize}. I hope to see you play again next week.`
     }
   }
 
