@@ -124,6 +124,10 @@ class MyPokedex extends PolymerElement {
 
   updatePokemon(data) {
     this.currentBadges = data.currentBadges
+
+    if (!this.$['living-dex-toggle'].checked) {
+      this.readPokedex()
+    }
   }
 
   async readPokedex() {
