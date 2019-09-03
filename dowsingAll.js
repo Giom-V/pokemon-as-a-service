@@ -10,25 +10,23 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '3yEK5z5YajYQxQ2gFDh7',
-  'BJGY05WDehpwnvek4Brv',
-  'Bs3yHEwCRjQonm9NArYk',
-  'E0J9bAPYZ4wHPrUIt6gk',
-  'FCp5IlDg8iu4hpWYIyhK',
-  'HBAMPwFYuRqcSoE1If1A',
-  'Hxs0P5DcoDaeWrjXaECh',
-  'LIbYgAdGg9ZC8O5zDGwn',
-  'LtkNeenXKRLQkANgY8Z5',
-  'MCDZpmX66HGhSvrubvQN',
-  'XaQ24QUcxnvsFsLabcsD',
-  'YKHFNR1dbAqKsbasOSmY',
-  'id7sDi8YenEI1Bzumv9g',
-  'jd6BLjeBhazihwWltoP8',
-  'lSqtQu72C5KzlAWfmoYD',
-  'qVcPaVAsnNyaMNmtty1N',
-  'radioquiztest',
-  'sVrYaVAmnJyaMomPty1N',
-  'z4FcJQpfBkgI7lzalWlc',
+  '5upIPotemjdlpI0k182D',
+  '6UZmQfgYddUHuHMuUTMj',
+  'CbcB4OnHrJkiJuDYTYDy',
+  'Js12Uv7Wp87yKhGln4Nf',
+  'KXbXfV8ancEb1O7evhPo',
+  'LyUS0BBElcLw73Kq9a5E',
+  'Q2q9RxU4YKlCyHZUfS74',
+  'QcqvyZeTbM012qEyzzfL',
+  'RywBqQkWU9TVnROEjmsg',
+  'XHrT3D40fUPdKTOZ8LTV',
+  'aFVbXwQsqcDW4HYeKCkd',
+  'aWrtbS0l5G7anRdBOsOE',
+  'djvuSN43gxt7ztA6BhPB',
+  'pcSmuEmMNlHbHhI0StnU',
+  'uprRBwckp10xRBeWmerG',
+  'vxJvwfhuxpBiR5axB8tk',
+  'yuIQ9jWFeqwyMt4DAhm6',
 ];
 
 // Cycle apricorn items weekly
@@ -39,25 +37,25 @@ const inactive = [
 const active = [
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-152',
+  encounter: 'potw-158',
 }, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-116',
+  encounter: 'potw-119',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-213'
+  encounter: 'potw-098'
 }, {
   badge: 'potw-encounter-surfing',
-  encounter: 'potw-073',
+  encounter: 'potw-226',
 }, {
   badge: 'potw-location-cave',
-  encounter: 'potw-075',
+  encounter: 'potw-041',
 }, {
   badge: 'potw-encounter-headbutt',
-  encounter: 'potw-012'
+  encounter: 'potw-190'
 }, {
   badge: 'potw-encounter-egg',
-  egg: 'potw-175'
+  egg: 'potw-239'
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
@@ -67,8 +65,8 @@ const active = [
 //   item: 'competitionball'
 // },
 {
-  badge: 'potw-item-yellowapricorn',
-  item: 'moonball'
+  badge: 'potw-item-blackapricorn',
+  item: 'heavyball'
 },
 /*
 {
@@ -99,6 +97,9 @@ const active = [
 {
   badge: 'potw-npc-haircutbros'
 },
+{
+  badge: 'potw-npc-radio'
+}
 /*
 {
   badge: 'potw-item-safariball',

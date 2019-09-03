@@ -177,10 +177,10 @@ const ENCOUNTERS_LEGENDARY: readonly string[] = [
   'potw-145',  // Zapdos
   'potw-146',  // Moltres
   'potw-149',  // Dragonite
-  // 'potw-243',  // Raikou
-  // 'potw-244',  // Entei
+  'potw-243',  // Raikou
+  'potw-244',  // Entei
   // Suicune if you have the Clear Bell [in grass]
-  // 'potw-248',  // Tyranitar
+  'potw-248',  // Tyranitar
 ]
 
 const ENCOUNTERS_SAFARI: readonly string[] = [
@@ -206,7 +206,7 @@ const ENCOUNTERS_WHITE_APRICORN: readonly string[] = [
   'potw-123', // Scyther
   'potw-064', // Kadabra
   'potw-078', // Rapidash
-  // 'potw-189', // Jumpluff (exclusive)
+  'potw-189', // Jumpluff (exclusive)
   'potw-215', // Sneasel
 ]
 
@@ -219,7 +219,7 @@ const ENCOUNTERS_GREEN_APRICORN: readonly string[] = [
   'potw-025', // Pikachu
   'potw-035', // Clefairy
   'potw-039', // Jigglypuff
-  // 'potw-176', // Togetic (exclusive*)
+  'potw-176', // Togetic (exclusive*)
 ]
 
 // Heavy Ball
@@ -231,8 +231,8 @@ const ENCOUNTERS_BLACK_APRICORN: readonly string[] = [
   'potw-149', // Dragonite
   'potw-217', // Ursaring
   'potw-226', // Mantine
-  // 'potw-247', // Pupitar (exclusive)
-  // 'potw-248', // Tyranitar
+  'potw-247', // Pupitar (exclusive)
+  'potw-248', // Tyranitar
 ]
 
 // Level Ball
@@ -244,7 +244,7 @@ const ENCOUNTERS_RED_APRICORN: readonly string[] = [
   'potw-166', // Ledian
   'potw-168', // Ariados
   'potw-195', // Quagsire
-  // 'potw-180', // Flaaffy (exclusive)
+  'potw-180', // Flaaffy (exclusive)
 ]
 
 // Love Ball
@@ -256,7 +256,7 @@ const ENCOUNTERS_PINK_APRICORN: readonly string[] = [
   'potw-124', // Jynx
   'potw-030', // Nidorina
   'potw-033', // Nidorino
-  // 'potw-241', // Miltank (exclusive)
+  'potw-241', // Miltank (exclusive)
 ]
 
 // Lure Ball
@@ -264,8 +264,8 @@ const ENCOUNTERS_BLUE_APRICORN: readonly string[] = [
   'potw-118', // Goldeen
   'potw-129', // Magikarp
   'potw-158', // Totodile
-  // 'potw-170', // Chinchou (exclusive)
-  // 'potw-211', // Qwilfish (exclusive)
+  'potw-170', // Chinchou (exclusive)
+  'potw-211', // Qwilfish (exclusive)
   'potw-222', // Corsola
   'potw-223', // Remoraid
   'potw-226', // Mantine
@@ -278,7 +278,7 @@ const ENCOUNTERS_YELLOW_APRICORN: readonly string[] = [
   'potw-033', // Nidorino
   'potw-035', // Clefairy
   'potw-039', // Jigglypuff
-  // 'potw-198', // Murkrow (exclusive)
+  'potw-198', // Murkrow (exclusive)
   'potw-215', // Sneasel
   'potw-228', // Houndour
 ]
@@ -408,7 +408,8 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
   let currentBadges;
   let items;
 
-  const group = ENCOUNTERS[pokeball]
+  // Clone group for function-specific manipulation
+  const group = Object.assign([], ENCOUNTERS[pokeball])
 
   if (!group) {
     throw new functions.https.HttpsError('invalid-argument', `Category of Pokemon ${pokeball} is invalid`);
@@ -420,6 +421,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
   }
   currentBadges = doc.data().currentBadges
   items = doc.data().items
+  const hiddenItemsFound = doc.data().hiddenItemsFound
 
   if (!items[pokeball] || items[pokeball] <= 0) {
     console.error('No pokeballs found');
@@ -463,6 +465,11 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         'potw-127', 'potw-127', 'potw-127', 'potw-127', 'potw-127',
         'potw-193', 'potw-193', 'potw-193')
       guaranteedItem = 'tinymushroom'
+    }
+  } else if (pokeball === 'masterball') {
+    const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
+    if (hiddenItemsFound.includes(CLEAR_BELL)) {
+      group.push('potw-245')
     }
   }
 

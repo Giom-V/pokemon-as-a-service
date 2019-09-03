@@ -115,6 +115,11 @@ const sudowoodoArray = [
   'H0JasdLPKgOT97Te2Hx8',
   'XaQ24QUcxnvsFsLabcsD',
   'Q1lWe4vDQpXZH2OoavoM',
+  'RcfYewNUSFwHgND0UZZw',
+  '5upIPotemjdlpI0k182C',
+  '5upIPotemjdlpI0k182D',
+  's7meslRm3p8thIsIat3g',
+
 ]
 
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
@@ -230,12 +235,20 @@ const haircutBrosArray = [
   'F7IXnNhanjsmq45nOwlX',
   'qVcPaVAsnNyaMNmtty1N',
   'ANQxWywztKixVI56hxWH',
+  'Ekl2wqCGQIR2tcxFo9hZ',
+  'KXbXfV8ancEb1O7evhPn',
+  'KXbXfV8ancEb1O7evhPo',
+  'gZLtovDm15egbPZOhO4Y',
 ]
 
 const radioQuizHiddenIds = [
   'radioquiztest',
   'sVrYaVAmnJyaMomPty1N',
-  'sVrYaVAmnJyaMomPty1p'
+  'sVrYaVAmnJyaMomPty1p',
+  'OtO6qmQB1Oc9WqSSCbc8',
+  'QcqvyZeTbM012qEyzzfK',
+  'QcqvyZeTbM012qEyzzfL',
+  'Cbti3SVSZdVG6RzdSREe',
 ]
 
 interface RadioQuestion {
@@ -246,12 +259,17 @@ interface RadioQuestion {
 const radioQuizQuestions = [
   '6qHSIsM08xuzfOaaPAN7',
   'ARgru71tU3CxzegkHJWC',
+  'CZbFJRAo51Diac2UM0Lw',
+  'EMRbhFsqYg3W1JmUZrZO',
   'NJKTJTTyDBHEDyfev0Kr',
   'PFzOridlJjvoCHnkunas',
+  'SsIpoNw7FUWDbxuqRMjL',
   'VvZFEbXlOMOv5Hu8epkt',
   'dyJUfar2RInaQj7G2iT8',
   'k9ljaRdehirbQvfSeuqo',
+  'nF1c31Rx8Q1Kc9KraYZx',
   'rwEIGGphMvcVQgRQG52R',
+  'yfb6D1sOoFQIkkbosLgu',
 ]
 
 const foundHiddenItem = async (userId, hiddenItem) => {
