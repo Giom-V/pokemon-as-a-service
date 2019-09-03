@@ -749,7 +749,7 @@ const validPokemon = [
   'potw-144',
   'potw-145',
   'potw-146',
-  // 'potw-149', // Too popular - 40.85% peak
+  'potw-149', // Too popular - 40.85% peak
   // 'potw-150', // Dominates at 98%
   // 'potw-151', // Dominates at 91%
   'potw-154',

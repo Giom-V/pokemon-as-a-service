@@ -106,10 +106,12 @@ class BattleBox extends PolymerElement {
                 <li>Any Pokemon that has an evolution in its debut generation</li>
                 <li>Baby Pokemon</li>
                 <li>Ditto</li>
-                <li>Dragonite</li>
                 <li>Mewtwo</li>
                 <li>Mew</li>
                 <li>Wobbuffet</li>
+                <li>Ho-Oh</li>
+                <li>Lugia</li>
+                <li>Celebi</li>
             </ul>
 
             This list may be expanded in the future in order to ensure a competitive battling environment.
@@ -122,9 +124,6 @@ class BattleBox extends PolymerElement {
         <div id="leaderboardData">Reading data from server...</div>
         <small>
           Leaderboard data is updated every week. Top Pokemon based on last week of usage only.
-        </small>
-        <small>
-          Due to a disproportionate amount of use, Dragonite has been temporarily banned.
         </small>
       </div>
 
@@ -405,7 +404,7 @@ class BattleBox extends PolymerElement {
         'potw-144',
         'potw-145',
         'potw-146',
-        // 'potw-149', // 79 total
+        'potw-149', // 79 total
         'potw-154',
         'potw-157',
         'potw-160',
