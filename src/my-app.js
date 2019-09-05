@@ -110,6 +110,7 @@ class MyApp extends PolymerElement {
             <a name="gts" href="[[rootPath]]gts">Global Trade System</a>
             <a name="gts-history" href="[[rootPath]]gts-history">&emsp;My past trades</a>
             <a name="lottery" href="[[rootPath]]lottery">Game Corner</a>
+            <a name="daycare" href="[[rootPath]]daycare">Day Care</a>
             <a name="battle-box" href="[[rootPath]]battle-box">Battle Box</a>
             <a name="trainer" href="[[rootPath]]trainer">Trainer Card</a>
             <!-- <a name="trainer-list" href="[[rootPath]]trainer-list">&emsp;Trainer List</a> -->
@@ -143,6 +144,7 @@ class MyApp extends PolymerElement {
             <trainer-list id="page-trainer-list" name="trainer-list"></trainer-list>
             <about-app name="about"></about-app>
             <dowsing-machine name="dowsing"></dowsing-machine>
+            <day-care id="page-day-care" name="daycare"></day-care>
             <my-view404 name="view404"></my-view404>
           </iron-pages>
         </app-header-layout>
@@ -189,7 +191,8 @@ class MyApp extends PolymerElement {
         'trainer',
         'trainer-list',
         'about',
-        'dowsing'
+        'dowsing',
+        'daycare',
       ].indexOf(page) !== -1) {
       this.page = page;
     } else if (!page.includes('__')) {
@@ -254,6 +257,9 @@ class MyApp extends PolymerElement {
         break;
       case 'dowsing':
         import('./dowsing-machine.js');
+        break;
+      case 'daycare':
+        import('./pokemon-daycare.js');
         break;
       case 'view404':
         import('./my-view404.js');
@@ -329,6 +335,9 @@ class MyApp extends PolymerElement {
     }
     if (this.$['page-battle-box'].updatePokemon) {
       this.$['page-battle-box'].updatePokemon(data);
+    }
+    if (this.$['page-day-care'].updatePokemon) {
+      this.$['page-day-care'].updatePokemon(data);
     }
   }
 
@@ -516,7 +525,7 @@ class MyApp extends PolymerElement {
         }
       },
     };
-    console.log('v1.0.9.4')
+    // console.log('v1.0.9.4')
     assistantCanvas.ready(this.callbacks);
   }
 
