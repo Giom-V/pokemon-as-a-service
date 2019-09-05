@@ -279,18 +279,7 @@ interface RadioQuizDoc {
 }
 
 // Mirror from dowsing-machine.ts
-const radioQuizHiddenIds = [
-  'radioquiztest',
-  'sVrYaVAmnJyaMomPty1N',
-  'sVrYaVAmnJyaMomPty1p',
-  'OtO6qmQB1Oc9WqSSCbc8',
-  'QcqvyZeTbM012qEyzzfK',
-  'QcqvyZeTbM012qEyzzfL',
-  'Cbti3SVSZdVG6RzdSREe',
-  'SlrdayHL5J740hSaqsf9',
-]
-
-const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
+import { CLEAR_BELL, radioQuizHiddenIds } from './game-config'
 
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
@@ -313,7 +302,7 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
   })
 
   if (answer === docData.answer) {
-    if (!radioQuizHiddenIds.includes(hiddenItem)) {
+    if (!radioQuizHiddenIds().includes(hiddenItem)) {
       return {
         html: `You try to call in the answer, but the show has already ended.`
       }

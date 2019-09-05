@@ -1,0 +1,73 @@
+import * as admin from 'firebase-admin'
+
+const db = admin.firestore();
+
+export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
+export const SQUIRTBOTTLE = 's233iymSHWm4HxT3Q2M4'
+export const POKEDOLL = '36NAlRfdNYXVi0Nh2Xvz'
+export const MAGNETTRAIN_PASS = 'C4Nkyuy7Dsdpoutsv3K9'
+
+// [key]: Species
+export const DITTOS = {
+  'eumLWmbJz5bTJtP3g9d1': 'Bulbasaur',
+  'fkRVdArfT9Ar6LSBf9UO': 'Charmander',
+  'jPtqR5h7bhZCQCWS0qdk': 'Squirtle',
+  'ZgfdGOEsnr5Xa7DIjFBB': 'Caterpie',
+  'i6JxFNB0vflDn6EVCzCK': 'Weedle',
+  '9pMpzklpko0uWo9LxXG6': 'Chikorita',
+  'tv035IHt8ZXhiHbrcL9p': 'Cyndaquil',
+  'E37CUdJXNmD0EjHmv5BS': 'Totodile',
+}
+
+let _sudowoodoArray = []
+export const sudowoodoArray = () => {
+  if (!_sudowoodoArray.length) {
+    throw new Error('Functions have not fully loaded keys')
+  }
+  return _sudowoodoArray
+}
+
+let _haircutBrosArray = []
+export const haircutBrosArray = () => {
+  if (!_haircutBrosArray.length) {
+    throw new Error('Functions have not fully loaded keys')
+  }
+  return _haircutBrosArray
+}
+
+let _radioQuizHiddenIds = []
+export const radioQuizHiddenIds = () => {
+  if (!_radioQuizHiddenIds.length) {
+    throw new Error('Functions have not fully loaded keys')
+  }
+  return _radioQuizHiddenIds
+}
+
+let _radioQuizQuestionIds = []
+export const radioQuizQuestions = () => {
+  if (!_radioQuizQuestionIds.length) {
+    throw new Error('Functions have not fully loaded keys')
+  }
+  return _radioQuizQuestionIds
+}
+
+// Initialize constants when functions first load
+(async () => {
+  const sudowoodoArraySnapshot = await db.collection('hiddenItems')
+    .where('encounter', '==', 'potw-185')
+    .get()
+  _sudowoodoArray = sudowoodoArraySnapshot.docs.map(doc => doc.id)
+
+  const haircutBrosArraySnapshot = await db.collection('hiddenItems')
+    .where('badge', '==', 'potw-npc-haircutbros')
+    .get()
+  _haircutBrosArray = haircutBrosArraySnapshot.docs.map(doc => doc.id)
+
+  const radioQuizHiddenIdsSnapshot = await db.collection('hiddenItems')
+    .where('badge', '==', 'potw-npc-radio')
+    .get()
+  _radioQuizHiddenIds = radioQuizHiddenIdsSnapshot.docs.map(doc => doc.id)
+
+  const radioQuizQuestionIdsSnapshot = await db.collection('radioQuiz').get()
+  _radioQuizQuestionIds = radioQuizQuestionIdsSnapshot.docs.map(doc => doc.id)
+})()

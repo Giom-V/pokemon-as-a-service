@@ -9,27 +9,30 @@ exports.dowse = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {hiddenId} = data
 
-  const doc = await db.collection('hiddenItems').doc(hiddenId).get()
-  if (doc.exists) {
-    const hiddenItem = doc.id;
-    const {item, egg, encounter, active} = doc.data();
-    if (!active) {
-      throw new functions.https.HttpsError('failed-precondition', 'There is nothing here.');
-    }
-    if (item) {
-      return await foundItem(userId, item, hiddenItem);
-    } else if (egg) {
-      return await foundEgg(userId, egg, hiddenItem);
-    } else if (encounter) {
-      return await foundPokemon(userId, encounter, hiddenItem);
-    } else if (active) {
-      return await foundHiddenItem(userId, hiddenItem);
+  const docRef = db.collection('hiddenItems').doc(hiddenId)
+  await db.runTransaction(async transaction => {
+    const doc = await transaction.get(docRef)
+    if (doc.exists) {
+      const hiddenItem = doc.id;
+      const {item, egg, encounter, active} = doc.data();
+      if (!active) {
+        throw new functions.https.HttpsError('failed-precondition', 'There is nothing here.');
+      }
+      if (item) {
+        return await foundItem(userId, item, hiddenItem);
+      } else if (egg) {
+        return await foundEgg(userId, egg, hiddenItem);
+      } else if (encounter) {
+        return await foundPokemon(userId, encounter, hiddenItem);
+      } else if (active) {
+        return await foundHiddenItem(userId, hiddenItem);
+      } else {
+        throw new functions.https.HttpsError('not-found', 'Nothing was found nearby.');
+      }
     } else {
       throw new functions.https.HttpsError('not-found', 'Nothing was found nearby.');
     }
-  } else {
-    throw new functions.https.HttpsError('not-found', 'Nothing was found nearby.');
-  }
+  })
 })
 
 const foundItem = async (userId, item, hiddenItem) => {
@@ -88,39 +91,11 @@ const foundEgg = async (userId, egg, hiddenItem) => {
   }
 }
 
-// [key]: Species
-const dittoMap = {
-  'eumLWmbJz5bTJtP3g9d1': 'Bulbasaur',
-  'fkRVdArfT9Ar6LSBf9UO': 'Charmander',
-  'jPtqR5h7bhZCQCWS0qdk': 'Squirtle',
-  'ZgfdGOEsnr5Xa7DIjFBB': 'Caterpie',
-  'i6JxFNB0vflDn6EVCzCK': 'Weedle',
-  '9pMpzklpko0uWo9LxXG6': 'Chikorita',
-  'tv035IHt8ZXhiHbrcL9p': 'Cyndaquil',
-  'E37CUdJXNmD0EjHmv5BS': 'Totodile',
-}
-
 // [key]: item (pokemon inferred from DB entry)
 const magnetTrainMap = {
-
 }
 
-// [key]
-const sudowoodoArray = [
-  'CIoWbEySj8SGvMvTJS8d',
-  'tKjFTXWxE38qDwr2COYl',
-  'lfUEbeDlenoSDnPSEP4X',
-  'TeUMB1m9oqO5EBjgxHtL',
-  'BCatnpL9kjzSw62HKVUu',
-  'H0JasdLPKgOT97Te2Hx8',
-  'XaQ24QUcxnvsFsLabcsD',
-  'Q1lWe4vDQpXZH2OoavoM',
-  'RcfYewNUSFwHgND0UZZw',
-  '5upIPotemjdlpI0k182C',
-  '5upIPotemjdlpI0k182D',
-  's7meslRm3p8thIsIat3g',
-  '6fsNlAGCF8pnMRBQ1pPs',
-]
+import { sudowoodoArray, SQUIRTBOTTLE, POKEDOLL, MAGNETTRAIN_PASS, DITTOS } from './game-config'
 
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
   // Check if the user has already gotten this Pokemon
@@ -153,10 +128,10 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
     } else {
       items[itemGift] = 1
     }
-  } else if (sudowoodoArray.includes(hiddenItem)) {
+  } else if (sudowoodoArray().includes(hiddenItem)) {
     console.log('Sudowoodo')
     // Sudowoodo & squirt bottle
-    if (!hiddenItemsFound.includes('s233iymSHWm4HxT3Q2M4')) {
+    if (!hiddenItemsFound.includes(SQUIRTBOTTLE)) {
       // You do not have a squirt bottle
       return {
         html: '<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-encounter-weirdtree.png?alt=media" /><br>' +
@@ -197,8 +172,8 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
         'The truck is pushed out of the way and a small creature begins to float in the air. It seems to be in a good mood.'
       }
     }
-    if (dittoMap[hiddenItem]) {
-      const disguise = dittoMap[hiddenItem]
+    if (DITTOS[hiddenItem]) {
+      const disguise = DITTOS[hiddenItem]
       return {
         html: `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-132.png?alt=media" /><br>` +
         `The ${disguise} turned out to be a Ditto! It appears to enjoy playing with you.`
@@ -221,58 +196,14 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
 /*
  * Mew: [mKB5KRO0zXgdYRX5IT9u], hDcDXWmJgszg2w01NsYT, geEzpCyuSiPxeaVUuCen, Xv6mAuwg9cnNykghYYEl
  */
-
-const haircutBrosArray = [
-  'mdtpKFW1OuNJa6h80LbD',
-  'EMKFj5Lq2t02dzWNEWZ1',
-  'g0LRuZcgky7HjQpM5mxm',
-  'fgNQP1pmzGCJYIGG19Uu',
-  'qm3an4axMpQb1wG6DYBW',
-  'TaePyw33tu6O9jny3SNU',
-  'd2JgY8Efft85f28VOKqo',
-  'SQ4Uw8v2RLSpC2spyBe9',
-  'gUVjd0bTKrX9MsRCBax9',
-  'F7IXnNhanjsmq45nOwlX',
-  'qVcPaVAsnNyaMNmtty1N',
-  'ANQxWywztKixVI56hxWH',
-  'Ekl2wqCGQIR2tcxFo9hZ',
-  'KXbXfV8ancEb1O7evhPn',
-  'KXbXfV8ancEb1O7evhPo',
-  'gZLtovDm15egbPZOhO4Y',
-  'gyGYoWruU0uT2rhsNCYI',
-]
-
-const radioQuizHiddenIds = [
-  'radioquiztest',
-  'sVrYaVAmnJyaMomPty1N',
-  'sVrYaVAmnJyaMomPty1p',
-  'OtO6qmQB1Oc9WqSSCbc8',
-  'QcqvyZeTbM012qEyzzfK',
-  'QcqvyZeTbM012qEyzzfL',
-  'Cbti3SVSZdVG6RzdSREe',
-  'SlrdayHL5J740hSaqsf9',
-]
-
 interface RadioQuestion {
   question: string,
   answer: string,
   options: string[]
 }
-const radioQuizQuestions = [
-  '6qHSIsM08xuzfOaaPAN7',
-  'ARgru71tU3CxzegkHJWC',
-  'CZbFJRAo51Diac2UM0Lw',
-  'EMRbhFsqYg3W1JmUZrZO',
-  'NJKTJTTyDBHEDyfev0Kr',
-  'PFzOridlJjvoCHnkunas',
-  'SsIpoNw7FUWDbxuqRMjL',
-  'VvZFEbXlOMOv5Hu8epkt',
-  'dyJUfar2RInaQj7G2iT8',
-  'k9ljaRdehirbQvfSeuqo',
-  'nF1c31Rx8Q1Kc9KraYZx',
-  'rwEIGGphMvcVQgRQG52R',
-  'yfb6D1sOoFQIkkbosLgu',
-]
+
+
+import { haircutBrosArray, radioQuizHiddenIds, radioQuizQuestions } from './game-config'
 
 const foundHiddenItem = async (userId, hiddenItem) => {
   console.log('Found hidden item', hiddenItem)
@@ -286,10 +217,10 @@ const foundHiddenItem = async (userId, hiddenItem) => {
   } else {
     hiddenItemsFound.push(hiddenItem);
     // Pokedoll
-    if (hiddenItem === '36NAlRfdNYXVi0Nh2Xvz') {
+    if (hiddenItem === POKEDOLL) {
       // Also add magnet train pass
-      hiddenItemsFound.push('C4Nkyuy7Dsdpoutsv3K9')
-    } else if (haircutBrosArray.includes(hiddenItem)) {
+      hiddenItemsFound.push(MAGNETTRAIN_PASS)
+    } else if (haircutBrosArray().includes(hiddenItem)) {
       console.log('Haircut')
       const dayOfWeek = new Date().getDay()
       if (dayOfWeek === 0 || dayOfWeek === 3 || dayOfWeek === 5) {
@@ -329,8 +260,8 @@ const foundHiddenItem = async (userId, hiddenItem) => {
           html: 'The haircut shop is closed for the day.'
         }
       }
-    } else if (radioQuizHiddenIds.includes(hiddenItem)) {
-      const questionId = radioQuizQuestions[Math.floor(Math.random() * radioQuizQuestions.length)]
+    } else if (radioQuizHiddenIds().includes(hiddenItem)) {
+      const questionId = radioQuizQuestions()[Math.floor(Math.random() * radioQuizQuestions().length)]
       const doc = await db.collection('radioQuiz').doc(questionId).get()
       const question = doc.data() as RadioQuestion
 
