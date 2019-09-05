@@ -149,10 +149,13 @@ class MyPokedex extends PolymerElement {
     document.getElementById('dex-img').src = this.getPokemonBadge(badgeId);
     if (badgeId) {
       document.getElementById('dex-title').innerText = this.pokemon[badgeId].species;
-      document.getElementById('dex-subtitle').innerHTML = `${this.pokemon[badgeId].type2 ?
+      const badgeNumber = Badge.toBadge(badgeId).id
+      document.getElementById('dex-subtitle').innerHTML = `
+        ${this.pokemon[badgeId].type2 ?
           `<span class="type ${this.pokemon[badgeId].type1}"></span> / ` +
             `<span class="type ${this.pokemon[badgeId].type2}"></span>` :
-          `<span class="type ${this.pokemon[badgeId].type1}"></span>`}`;
+          `<span class="type ${this.pokemon[badgeId].type1}"></span>
+        `} <small>#${badgeNumber}</small>`;
       document.getElementById('dex-text').innerText = this.pokemon[badgeId].pokedex;
 
       const set = Badge.setOfSpecies(this.currentBadges, badgeId)

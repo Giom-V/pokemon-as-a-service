@@ -10,6 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
+import { Badge } from './badge.util.js';
 
 class MyPokemon extends PolymerElement {
   static get template() {
@@ -177,10 +178,13 @@ class MyPokemon extends PolymerElement {
     document.getElementById('dex-dialog').open();
 
     document.getElementById('dex-title').innerText = this.pokemon[badgeId].species;
-    document.getElementById('dex-subtitle').innerHTML = `${this.pokemon[badgeId].type2 ?
-      `<span class="type ${this.pokemon[badgeId].type1}"></span> / ` +
-        `<span class="type ${this.pokemon[badgeId].type2}"></span>` :
-      `<span class="type ${this.pokemon[badgeId].type1}"></span>`}`;
+    const badgeNumber = Badge.toBadge(badgeId).id
+    document.getElementById('dex-subtitle').innerHTML = `
+      ${this.pokemon[badgeId].type2 ?
+        `<span class="type ${this.pokemon[badgeId].type1}"></span> / ` +
+          `<span class="type ${this.pokemon[badgeId].type2}"></span>` :
+        `<span class="type ${this.pokemon[badgeId].type1}"></span>
+      `} <small>#${badgeNumber}</small>`;
     document.getElementById('dex-img').src = `https://firebasestorage.googleapis.com/v0/b/` +
     `pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png` +
     `?alt=media`;
