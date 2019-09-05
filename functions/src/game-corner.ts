@@ -287,6 +287,7 @@ const radioQuizHiddenIds = [
   'QcqvyZeTbM012qEyzzfK',
   'QcqvyZeTbM012qEyzzfL',
   'Cbti3SVSZdVG6RzdSREe',
+  'SlrdayHL5J740hSaqsf9',
 ]
 
 const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
