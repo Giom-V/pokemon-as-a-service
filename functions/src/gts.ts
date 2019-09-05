@@ -275,6 +275,15 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', `User does not have item ${heldItem}`)
   }
 
+  const twoActiveTrades = await db.collection('gts')
+    .where('completed', '==', false)
+    .where('user', '==', userId)
+    .limit(1)
+    .get()
+  if (!twoActiveTrades.empty) {
+    throw new functions.https.HttpsError('failed-precondition', `User already has an open trade`)
+  }
+
   // Create listing
   const gtsEntry: GtsEntry = {
     user: userId,
@@ -311,9 +320,9 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
   // Wrap the entire operation in a single transaction
   // The MERCHANT actively trades the SEEKING pokemon
   // with the SELLER, who has the OFFERED pokemon
-  await db.runTransaction(async (_) => {
+  await db.runTransaction(async (transaction) => {
     const merchantRef = db.collection('users').doc(userId)
-    const merchantDoc = await merchantRef.get()
+    const merchantDoc = await transaction.get(merchantRef)
     if (!merchantDoc.exists) {
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
@@ -321,7 +330,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     const merchantItems = merchantDoc.data().items
 
     const gtsRef = db.collection('gts').doc(tradeId)
-    const gtsDoc = await gtsRef.get()
+    const gtsDoc = await transaction.get(gtsRef)
     if (!gtsDoc.exists) {
       throw new functions.https.HttpsError('not-found', 'Trade does not exist');
     }
@@ -346,11 +355,9 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
     if (user === user2 || user === userId) {
       // Update database
-      await db.runTransaction(async (transaction) => {
-        return transaction.update(gtsRef, {
-          stale: true,
-          timestampStale: FieldValue.serverTimestamp()
-        })
+      await transaction.update(gtsRef, {
+        stale: true,
+        timestampStale: FieldValue.serverTimestamp()
       })
       throw new functions.https.HttpsError('failed-precondition', 'You cannot trade with yourself!');
     }
@@ -370,7 +377,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     }
 
     const sellerRef = db.collection('users').doc(user)
-    const sellerDoc = await sellerRef.get()
+    const sellerDoc = await transaction.get(sellerRef)
     const sellerCurrentBadges = sellerDoc.data().currentBadges
     if (!sellerCurrentBadges.includes(offeredPkmn)) {
       // Update database
@@ -425,22 +432,20 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       merchantCurrentBadges.push(offeredPkmn)
     }
 
-    // Perform transactions to update the database
-    await db.runTransaction(async (transaction) => {
-      console.log(`${tradeId} - Updating buyer badges with ${offeredPkmn}`)
-      if (merchantItemToAdd) {
-        console.log('You have received an item')
-        html += `You receive a ${merchantItemToAdd} as an extra gift.<br>`
-        if (merchantItems[merchantItemToAdd]) {
-          merchantItems[merchantItemToAdd]++
-        } else {
-          merchantItems[merchantItemToAdd] = 1
-        }
+    // Perform transactions to update the databas
+    console.log(`${tradeId} - Updating buyer badges with ${offeredPkmn}`)
+    if (merchantItemToAdd) {
+      console.log('You have received an item')
+      html += `You receive a ${merchantItemToAdd} as an extra gift.<br>`
+      if (merchantItems[merchantItemToAdd]) {
+        merchantItems[merchantItemToAdd]++
+      } else {
+        merchantItems[merchantItemToAdd] = 1
       }
-      return transaction.update(merchantRef, {
-        currentBadges: merchantCurrentBadges,
-        items: merchantItems
-      })
+    }
+    await transaction.update(merchantRef, {
+      currentBadges: merchantCurrentBadges,
+      items: merchantItems
     })
 
     // Grant the other user a badge
@@ -475,22 +480,18 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     }
 
     // Perform transactions to update the database
-    await db.runTransaction(async (transaction) => {
-      console.log(`${tradeId} - Updating seller badges with ${merchantBadgeId}`)
-      return transaction.update(sellerRef, {
-        currentBadges: sellerCurrentBadges
-      })
+    console.log(`${tradeId} - Updating seller badges with ${merchantBadgeId}`)
+    await transaction.update(sellerRef, {
+      currentBadges: sellerCurrentBadges
     })
 
     // Update the GTS entry to mark as completed
     const tradeIdRef = db.collection('gts').doc(tradeId)
-    await db.runTransaction(async (transaction) => {
-      return transaction.update(tradeIdRef, {
-        // Log this trade for posterity
-        timestampCompleted: FieldValue.serverTimestamp(),
-        completed: true,
-        user2: userId,
-      })
+    await transaction.update(tradeIdRef, {
+      // Log this trade for posterity
+      timestampCompleted: FieldValue.serverTimestamp(),
+      completed: true,
+      user2: userId,
     })
 
     try {
@@ -526,13 +527,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     const nodemailer = require('nodemailer')
     const transporter = nodemailer.createTransport({
       service: 'gmail',
-      auth: {
-        type: 'oauth2',
-        user: 'fleker+gts@google.com',
-        clientId: '911249646526-g95c2q8ud014tllisjuc13j6jcv29l0e.apps.googleusercontent.com',
-        clientSecret: '5ilZFdBxfkM7nJTatHSb8EUx',
-        refreshToken: '1/3FB39q55dC6LOu3pZZKRE14ukyMrMIkDVMNgr3pJsaA',
-      }
+      auth: require('./mail-credentials.json')
     })
   
     // Email the merchant, cc the seller
@@ -613,13 +608,7 @@ exports.gts_prune_stale_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(as
     const nodemailer = require('nodemailer')
     const transporter = nodemailer.createTransport({
       service: 'gmail',
-      auth: {
-        type: 'oauth2',
-        user: 'fleker+gts@google.com',
-        clientId: '911249646526-g95c2q8ud014tllisjuc13j6jcv29l0e.apps.googleusercontent.com',
-        clientSecret: '5ilZFdBxfkM7nJTatHSb8EUx',
-        refreshToken: '1/3FB39q55dC6LOu3pZZKRE14ukyMrMIkDVMNgr3pJsaA',
-      }
+      auth: require('./mail-credentials.json')
     })
     const subject = `Pokemon Let's Google: GTS trade expired`
     const mailOptions = {
