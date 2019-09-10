@@ -435,7 +435,7 @@ class MyApp extends PolymerElement {
     const settings = {timestampsInSnapshots: true};
     this.db.settings(settings);
 
-        // Immersive canvas
+    // Immersive canvas
     // Register assistant canvas callbacks
     // while ()
     const myapp = this
@@ -529,9 +529,58 @@ class MyApp extends PolymerElement {
     assistantCanvas.ready(this.callbacks);
   }
 
+  setKeyEvents() {
+    document.addEventListener('keyup', ev => {
+      // Get pressed key
+      const {key} = ev
+      if (key === 'Escape') {
+        // Exit any dialogs, if any are open
+        if (document.querySelector('#dex-dialog').opened) {
+          document.querySelector('#dex-dialog').close()
+        } else if (document.querySelector('#use-item-on').opened) {
+          document.querySelector('#use-item-on').close()
+        } else if (document.querySelector('#release-dialog').opened) {
+          document.querySelector('#release-dialog').close()
+        } else if (document.querySelector('#gts-dialog').opened) {
+          document.querySelector('#gts-dialog').close()
+        } else if (document.querySelector('#gts-disambiguation-dialog').opened) {
+          document.querySelector('#gts-disambiguation-dialog').close()
+        } else if (document.querySelector('#gts-stats').opened) {
+          document.querySelector('#gts-stats').close()
+        } else if (document.querySelector('#egg-dialog').opened) {
+          document.querySelector('#egg-dialog').close()
+        } else if (document.querySelector('#forbes-dialog').opened) {
+          document.querySelector('#forbes-dialog').close()
+        }
+      } else if (key === 'Enter') {
+        // Confirm dialogs
+        if (document.querySelector('#dex-dialog').opened) {
+          document.querySelector('#dex-dialog').close()
+        } else if (document.querySelector('#use-item-on').opened) {
+          // Use item
+          document.querySelector('#use-item-on-button').click()
+        } else if (document.querySelector('#release-dialog').opened) {
+          // Release
+          document.querySelector('#release-confirm').click()
+        } else if (document.querySelector('#gts-dialog').opened) {
+          document.querySelector('#gts-dialog').close()
+        } else if (document.querySelector('#gts-disambiguation-dialog').opened) {
+          document.querySelector('#gts-disambiguation-dialog').close()
+        } else if (document.querySelector('#gts-stats').opened) {
+          document.querySelector('#gts-stats').close()
+        } else if (document.querySelector('#egg-dialog').opened) {
+          document.querySelector('#egg-dialog').close()
+        } else if (document.querySelector('#forbes-dialog').opened) {
+          document.querySelector('#forbes-dialog').close()
+        }
+      }
+    });
+  }
+
   connectedCallback() {
     super.connectedCallback();
     this.processDom();
+    this.setKeyEvents();
   }
 }
 
