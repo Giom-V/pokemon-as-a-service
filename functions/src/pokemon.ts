@@ -326,6 +326,7 @@ const HOLD_ITEMS = {
   'potw-035': 'moonstone',
   'potw-046': 'tinymushroom',
   'potw-047': 'bigmushroom',
+  'potw-061': 'kingsrock',
   'potw-070': 'leafstone',
   'potw-088': 'nugget',
   'potw-089': 'nugget',
@@ -352,7 +353,8 @@ const HOLD_ITEMS = {
 
 interface Egg {
   species: string,
-  laid: number
+  laid?: number,
+  hatch?: number,
 }
 
 // Gotta remove the egg, gotta add a new badge
@@ -370,10 +372,16 @@ exports.hatch = functions.https.onCall(async (data, context) => {
   for (let i = 0; i < eggs.length; i++) {
     const egg: Egg = eggs[i]
     if (egg.species != key) continue
-    const eggDuration = 60 * 60 * 24 * 7; // 1 WEEK
-    const age = Math.floor((new Date().getTime()/1000) - egg.laid);
-    if (age < eggDuration) {
-      throw new functions.https.HttpsError('out-of-range', 'The egg is not moving much.');
+    if (egg.laid) {
+      const eggDuration = 60 * 60 * 24 * 7; // 1 WEEK
+      const age = Math.floor((new Date().getTime()/1000) - egg.laid);
+      if (age < eggDuration) {
+        throw new functions.https.HttpsError('out-of-range', 'The egg is not moving much.');
+      }
+    } else if (egg.hatch) {
+      if (Math.floor((new Date().getTime()/1000)) < egg.hatch) {
+        throw new functions.https.HttpsError('out-of-range', 'The egg is not moving much.');
+      }
     }
   
     eggs.splice(i, 1)

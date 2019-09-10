@@ -127,18 +127,37 @@ class MyPokemon extends PolymerElement {
     pathRef.getDownloadURL().then(url => {
       let eggList = '';
       for (const egg of eggs) {
-        const age = Math.floor((new Date().getTime()/1000) - egg.laid);
-        let ageString = `Laid ${age} seconds ago`
-        if (age < 60 * 60) {
-          ageString = `Laid ${Math.floor(age/60)} minutes ago`
-        } else if (age < 60 * 60 * 24) {
-          ageString = `Laid ${Math.floor(age/3600)} hours ago`
+        let ageString = ''
+        if (egg.laid) {
+          const age = Math.floor((new Date().getTime()/1000) - egg.laid);
+          ageString = `Laid ${age} seconds ago`
+          if (age < 60 * 60) {
+            ageString = `Laid ${Math.floor(age/60)} minutes ago`
+          } else if (age < 60 * 60 * 24) {
+            ageString = `Laid ${Math.floor(age/3600)} hours ago`
+          } else {
+            ageString = `Laid ${Math.floor(age/3600/24)} days ago`
+          }
         } else {
-          ageString = `Laid ${Math.floor(age/3600/24)} days ago`
+          const {hatch} = egg
+          if (hatch < 60 * 60) {
+            ageString = 'It is moving quite a bit'
+          } else if (hatch < 60 * 60 * 24) {
+            ageString = 'It is moving a little bit'
+          } else {
+            ageString = 'It is not moving'
+          }
         }
-        const hatching = age > eggDuration
+        const hatching = (() => {
+          if (egg.laid) {
+            const age = Math.floor((new Date().getTime()/1000) - egg.laid);
+            return age > eggDuration
+          }
+          const {hatch} = egg
+          return  Math.floor((new Date().getTime()/1000)) > hatch
+        })()
         eggList += `
-        <div class="egg ${hatching ? "hatching" : ""}" title="Laid ${age} seconds ago" data-species="${egg.species}">
+        <div class="egg ${hatching ? "hatching" : ""}" title="${ageString}" data-species="${egg.species}">
           <img src="${url}" />
           ${hatching ? "<br>Your egg is hatching!" : `<br>${ageString}`}
         </div>
