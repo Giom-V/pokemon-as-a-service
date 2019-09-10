@@ -8,7 +8,7 @@ const FieldValue = admin.firestore.FieldValue
 const Utils = require('./utils')
 
 export type EggGroup = 'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Field' | 'Fairy' | 'Grass'
-  | 'Human-Like' | 'Water 3' | 'Mineral' | 'Amporphus' | 'Water 2' | 'Ditto' | 'Dragon'
+  | 'Human-Like' | 'Water 3' | 'Mineral' | 'Amporphous' | 'Water 2' | 'Ditto' | 'Dragon'
   | 'Undiscovered'
 
 export type BreedState = 'MOTHER-LIKE' | 'FATHER-LIKE' | 'INVALID'
@@ -17,6 +17,13 @@ function merge(result1: BreedState, result2: BreedState): BreedState {
   if (result1 === 'INVALID' && result2 === 'INVALID') return 'INVALID'
   if (result1 === 'FATHER-LIKE' || result2 === 'FATHER-LIKE') return 'FATHER-LIKE'
   return 'MOTHER-LIKE'
+}
+
+function getEggBase(eggBase: string | string[]) {
+  if (Array.isArray(eggBase)) {
+    return eggBase[Math.floor(Math.random() * eggBase.length)]
+  }
+  return eggBase
 }
 
 export function compatibleEggGroup(mother: EggGroup | EggGroup[], father: EggGroup | EggGroup[]): BreedState {
@@ -45,16 +52,38 @@ export function compatibleEggGroup(mother: EggGroup | EggGroup[], father: EggGro
   return 'INVALID'
 }
 
+/**
+ * Whether a Pokemon evolves is dependent on its level, divided by a
+ * particular ratio. What should this ratio be?
+ *
+ * Bulbasaur evolves at level 16.
+ * We should have the odds of Bulbasaur evolving be 1/4, that is RATIO = 0.25
+ *
+ * Bulbasaur (16) - 1/4
+ * Caterpie (7)   - ~1/2
+ * Dragonair (55) - ~1/14
+ *
+ */
+const RATIO = 0.25
+function willEvolve(levelAt: number): boolean {
+  return Math.random() < (1/levelAt/RATIO)
+}
+
 interface ItemResponse {
   speciesId?: string,
   hatchTime?: number,
-  shiny?: boolean
+  shiny?: boolean,
+  levelMultiplier?: number,
   itemConsumed: boolean,
 }
 
 interface ItemMap {
   [item: string]: (speciesId) => ItemResponse
 }
+
+const DAY_S = 60 * 60 * 24
+const WEEK_S = DAY_S * 7
+const COOLDOWN_S = 60 * 60 * 12 // 12 Hours
 
 const daycareItems: ItemMap = {
   seaIncense: (speciesId) => {
@@ -70,10 +99,10 @@ const daycareItems: ItemMap = {
     return {itemConsumed: false}
   },
   firestone: (_) => {
-    return {hatchTime: 60 * 60 * 24, itemConsumed: true}
+    return {hatchTime: DAY_S * 2, itemConsumed: true}
   },
   sunstone: (_) => {
-    return {hatchTime: 60 * 60 * 24, itemConsumed: true}
+    return {hatchTime: DAY_S * 2, itemConsumed: true}
   },
   none: (_) => { return {itemConsumed: false} }
 }
@@ -81,12 +110,12 @@ const daycareItems: ItemMap = {
 interface PokemonDoc {
   eggGroup: EggGroup | EggGroup[],
   eggBase?: string,
-  evoLevel?: number,
-  evoForm?: string,
+  levelAt?: number,
+  levelTo?: string,
 }
 
 interface EggDoc {
-  laid: number,
+  hatch: number,
   species: string
 }
 
@@ -103,9 +132,9 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
   const {speciesId} = data
   const item = data.item || 'none'
+  let html = ''
 
   // Check the last time for the player
-  const cooldown = 60 * 60 * 8 // 8 Hours
   const userLastSnapshot = await db.collection('dayCare')
       .where('userId', '==', userId)
       .orderBy('timestamp', 'desc')
@@ -114,8 +143,8 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   if (userLastSnapshot.docs && userLastSnapshot.docs[0]) {
     const userLastTimestamp = userLastSnapshot.docs[0].data().timestamp.seconds
     const timeDiff = new Date().getTime()/1000 - userLastTimestamp
-    const minutes = Math.ceil((cooldown - timeDiff) / 60) // Seconds -> minutes
-    if (timeDiff < cooldown) {
+    const minutes = Math.ceil((COOLDOWN_S - timeDiff) / 60) // Seconds -> minutes
+    if (timeDiff < COOLDOWN_S) {
       throw new functions.https.HttpsError('failed-precondition', 
         `You've been playing too much. Try again later: ${minutes} minutes difference.`)
     }
@@ -127,7 +156,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   if (!currentBadges.includes(speciesId)) {
     throw new functions.https.HttpsError('not-found', 'You do not have that Pokemon.')
   }
-  if (item && !items.includes(item)) {
+  if (item && !items[item] && items[item] > 0) {
     throw new functions.https.HttpsError('not-found', 'You do not have that item.')
   }
 
@@ -144,43 +173,72 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   const mother = motherDoc.data() as PokemonDoc
   const father = fatherDoc.data() as PokemonDoc
 
+  const specials = daycareItems[item](speciesId)
+  if (specials.levelMultiplier) {
+    // If we have a Widget with our Bulbasaur
+    // Then using it:
+    //   Bulbasaur (16) - 1/4
+    //   Widget.levelMultipler - 0.5
+    //   Now, Bulbasaur (8) - 1/2
+    father.levelAt *= specials.levelMultiplier
+  }
+
+  const performEvolution = willEvolve(father.levelAt)
+  if (performEvolution) {
+    // Do an evolution quick
+    html += 'Your Pokemon evolved!!\n'
+    // Insert data back to user doc
+    await db.runTransaction(async transaction => {
+      const userDoc = await transaction.get(userRef)
+      const {currentBadges} = userDoc.data()
+      const index = currentBadges.indexOf(speciesId)
+      const badge = Badge.toBadge(speciesId)
+      const badgeNext = Badge.toBadge(father.levelTo)
+      badge.id = badgeNext.id
+      currentBadges[index] = Badge.toString(badge)
+      await transaction.update(userRef, {
+        currentBadges
+      })
+    })
+  }
+
   if (!father.eggGroup) {
-    throw new functions.https.HttpsError('invalid-argument', 'Your Pokemon does not want to leave you')
+    html += 'Your Pokemon does not want to leave you.\n'
   }
 
   const breedResult = compatibleEggGroup(mother.eggGroup, father.eggGroup)
   if (breedResult === 'INVALID') {
-      // Insert record
-      const record: DayCareDoc = {
-        motherSpeciesId,
-        fatherSpeciesId: speciesId,
-        userId,
-        item,
-        timestamp: FieldValue.serverTimestamp(),
-      }
-      await db.collection('dayCare').add(record)
-
-    throw new functions.https.HttpsError('failed-precondition',
-      `Your Pokemon is doing well. It doesn't seem to like playing with the others though.`)
+    // Insert record
+    const record: DayCareDoc = {
+      motherSpeciesId,
+      fatherSpeciesId: speciesId,
+      userId,
+      item,
+      timestamp: FieldValue.serverTimestamp(),
+    }
+    await db.collection('dayCare').add(record)
+    return {
+      html: html + `Your Pokemon is doing well. It doesn't seem to like playing with the others though.`
+    }
   }
-  const specials = daycareItems[item](speciesId)
+
   const eggSpecies = (() => {
     if (breedResult === 'FATHER-LIKE') {
-      return speciesId
+      return getEggBase(father.eggBase)
     }
-    return motherSpeciesId
+    return getEggBase(mother.eggBase)
   })()
 
   // Create an egg
   const egg: EggDoc = {
-    laid: new Date().getTime() / 1000,
+    hatch: new Date().getTime() / 1000 + WEEK_S,
     species: eggSpecies
   }
   if (specials.speciesId) {
     egg.species = specials.speciesId
   }
   if (specials.hatchTime) {
-    egg.laid -= specials.hatchTime
+    egg.hatch -= specials.hatchTime
   }
   if (specials.itemConsumed) {
     items[item] -= 1
@@ -213,7 +271,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   await db.collection('dayCare').add(record)
 
   return {
-    html: 'Your Pokemon was playing and something amazing happened. An egg was found! ' +
+    html: html + 'Your Pokemon was playing and something amazing happened. An egg was found! ' +
       'We do not know how it got there, but you should probably hold onto it.'
   }
 })

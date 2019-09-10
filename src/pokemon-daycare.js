@@ -63,10 +63,9 @@ class DayCare extends PolymerElement {
       </style>
 
       <div class="card">
-        The <b>Day Care</b> allows you to send one of your Pokemon for some special training.
-        They may come back stronger than before, <strike>even evolve</strike>. You may also
+        The <b>Day Care</b> BETA allows you to send one of your Pokemon for some special training.
+        They may come back stronger than before, even evolve. You may also
         find eggs from time to time.
-        <small>Evolutions through the Day Care aren't ready yet.</small>
       </div>
 
       <div id="my-collection" class="card">
@@ -101,7 +100,7 @@ class DayCare extends PolymerElement {
       console.error(e)
       this.$['result'].innerText = e
     }
-    this.$['btn-push'].disabled = false;
+    // this.$['btn-push'].disabled = false;
     // Reset our globals
     this.species = ''
     this.heldItem = ''
