@@ -240,8 +240,9 @@ class GlobalTradeSystem extends PolymerElement {
         })
       }
 
-      const matches = Badge.countOfExactSpecies(this.currentBadges, data.lookingForId);
+      const matches = Badge.countOfExactSpecies(this.currentBadges, data.speciesId);
       if (this.currentBadges && data.user != userId) {
+        console.log(data.species, matches)
         if (matches > 1) {
           window.requestAnimationFrame(() => {
             this.$.listings.querySelector(`#btn-${data.id}`).classList.add('dupeMatches');
@@ -393,7 +394,7 @@ class GlobalTradeSystem extends PolymerElement {
     }
     this.showPokemon(this.currentBadges)
     this.showItems(this.items)
-    this.loadGts()
+    // this.loadGts()
   }
 
   showPokemon(badges) {
@@ -559,7 +560,7 @@ class GlobalTradeSystem extends PolymerElement {
 
     // Populate the datalist for autocomplete
     const dbCache = new Date().getTime() - 1000 * 60 * 60 * 24 * 7 // 1 week
-    if (!window.localStorageDisabled && localStorage.pokemon !== '{}') {
+    if (!window.localStorageDisabled) {
       if (!localStorage.pokemon || new Date(localStorage.dbCache) < dbCache) {
         localStorage.pokemon = '{}'
         localStorage.dbCache = new Date().getTime()
