@@ -271,7 +271,7 @@ async function getLdapsAndLetter(gmail, subject) {
       // Get the LDAP
       const from = message.payload.headers.filter(header => header.name === "From")[0].value
       const ldap = from.match(/([a-z]*)@/)[1]
-      console.log(ldap, ':', letter)
+      console.log(ldap, ':', letter, subject)
       // Set the LDAP to the letter
       ldapsMap[ldap] = letter
     })
@@ -420,8 +420,12 @@ exports.admin_forbes = functions.https.onRequest(async (request, response) => {
     if (!items) continue
     let netWorth = 0
     for (const [item, count] of Object.entries(items)) {
-      const itemEntry = RATES[item]
-      netWorth += itemEntry.price * (count as number)
+      if (RATES[item]) {
+        const itemEntry = RATES[item]
+        netWorth += itemEntry.price * (count as number)
+      } else {
+        console.warn(`${item} is priceless!`)
+      }
     }
     priceList.push({ldap, netWorth})
   }
@@ -429,5 +433,11 @@ exports.admin_forbes = functions.https.onRequest(async (request, response) => {
   const sortedList = priceList.sort((a, b) => {
     return b.netWorth - a.netWorth
   })
+  const topTen = sortedList.slice(0, 10)
+
+  await db.collection('test').doc('forbes').set({
+    peeps: topTen
+  })
+
   response.status(200).send(sortedList.slice(0, 10))
 })
