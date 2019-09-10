@@ -15,10 +15,12 @@
   },
   "private": true,
   "devDependencies": {
+    "ava": "^2.2.0",
     "typescript": "^3.4.0"
   },
   "scripts": {
     "build": "./node_modules/.bin/tsc && cp ./src/*-credentials.json ./lib/ && cp ./src/token.json ./lib/token.json",
-    "deploy": "yarn build && firebase deploy --only functions"
+    "deploy": "yarn build && firebase deploy --only functions",
+    "test": "yarn build && ./node_modules/.bin/ava"
   }
 }
