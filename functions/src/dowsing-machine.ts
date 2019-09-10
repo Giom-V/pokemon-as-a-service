@@ -105,13 +105,19 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
   // Conditional capture
   if (hiddenItem === 'RDYwoV8ZGOpBSdrp7vUc') {
     // Mew
+    if (!currentBadges.includes('potw-068')) {
+      return {
+        html: 'There is a truck. It is too heavy to move. If only you had a ' +
+          'strong Pokemon that could use its Strength...'
+      }
+    }
     if (!hiddenItemsFound.includes('mKB5KRO0zXgdYRX5IT9u') ||
         !hiddenItemsFound.includes('hDcDXWmJgszg2w01NsYT') ||
         !hiddenItemsFound.includes('geEzpCyuSiPxeaVUuCen') ||
         !hiddenItemsFound.includes('Xv6mAuwg9cnNykghYYEl')) {
           // You have not unlocked Mew yet.
           return {
-            html: 'There is nothing under the truck.'
+            html: 'The truck was pushed forward. There is nothing under the truck.'
           }
     }
   } else if (magnetTrainMap[hiddenItem]) {
