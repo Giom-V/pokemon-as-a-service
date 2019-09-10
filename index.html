@@ -40,12 +40,12 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
 
     <!-- Add to homescreen for Chrome on Android. Fallback for manifest.json -->
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="My App">
+    <meta name="application-name" content="Pokemon of the Week">
 
     <!-- Add to homescreen for Safari on iOS -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="My App">
+    <meta name="apple-mobile-web-app-title" content="Pokemon of the Week">
 
     <!-- Homescreen icons -->
     <link rel="apple-touch-icon" href="images/manifest/icon-48x48.png">
@@ -126,7 +126,7 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         text-align: center;
         overflow-y: scroll;
         opacity: 1;
-        transition: all 0.3s;
+        transition: all 0.6s;
       }
 
       #splash img {
@@ -135,6 +135,7 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         padding: 12px;
         border-radius: 100px;
         border: solid black 12px;
+        image-rendering: pixelated;
       }
 
       #splash img.small {
@@ -310,15 +311,15 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
     <div id="splash">
       <div id="bar"></div>
       <h1>Pokemon Let's Google</h1>
-      <img class='grass' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-152.png?alt=media'>
-      <img class='fire' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-155.png?alt=media'>
-      <img class='water' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-158.png?alt=media'>
+      <img class='normal' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-174.png?alt=media'>
+      <img class='fairy' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-175.png?alt=media'>
+      <img class='electric' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-172.png?alt=media'>
       <br>
-      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-kingsrock.png?alt=media'>
-      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-loveball.png?alt=media'>
-      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-metalcoat.png?alt=media'>
+      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-tinymushroom.png?alt=media'>
+      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pearl.png?alt=media'>
+      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-stardust.png?alt=media'>
       <paper-button id='btn-login' raised style="display:none">Login to Start</paper-button>
-      <h3>v1.2.4</h3>
+      <h3>v1.2.5</h3>
       <h3>pokemon-of-the-week@google.com</h3>
     </div>
     <my-app></my-app>
@@ -368,6 +369,13 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
 
     <paper-dialog id="egg-dialog" modal>
       <p id="egg-dialog-text">...</p>
+      <paper-button dialog-dismiss>Yay</paper-button>
+    </paper-dialog>
+
+    <paper-dialog id="forbes-dialog" modal>
+      <h1>Wealthiest players</h1>
+      <small>Player net worth calculated from total items in bag</small>
+      <div id="forbes-list"></div>
       <paper-button dialog-dismiss>Yay</paper-button>
     </paper-dialog>
 
