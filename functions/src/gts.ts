@@ -435,7 +435,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     // Perform transactions to update the databas
     console.log(`${tradeId} - Updating buyer badges with ${offeredPkmn}`)
     if (merchantItemToAdd) {
-      console.log('You have received an item')
+      console.log(`${tradeId} - You have received an item ${merchantItemToAdd}`)
       html += `You receive a ${merchantItemToAdd} as an extra gift.<br>`
       if (merchantItems[merchantItemToAdd]) {
         merchantItems[merchantItemToAdd]++
@@ -456,7 +456,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       const tradeEvoDetails = tradeEvolutionsMap[seekingPkmn]
       sellerCurrentBadges.push(tradeEvolutionsMap[seekingPkmn].badge)
       html += `While you sent a ${tradeEvoDetails.name1}, ${tradeEvoDetails.name2} arrived instead.<br>`
-      console.log('Evolving your Pokemon as it leaves')
+      console.log(`${tradeId} Evolving your Pokemon as it leaves`)
       // Push to items database
       const itemEntry: ItemEntry = {
         item: 'Link Cable',
