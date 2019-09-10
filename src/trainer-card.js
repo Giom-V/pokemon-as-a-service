@@ -91,6 +91,11 @@ class TrainerCard extends PolymerElement {
       </div>
 
       <div class="card">
+        <h1>Records</h1>
+        <paper-button raised id="record-forbes">See wealthiest players</paper-button>
+      </div>
+
+      <div class="card">
         <p>
           You can close your account, removing you from the game. You will not be
           able to earn any more badges.
@@ -226,14 +231,27 @@ class TrainerCard extends PolymerElement {
       this.$['al-itemhistory'].disabled = false
     }
 
-    this.populateTrainerClasses()
-    this.$['trainer-classes'].querySelectorAll('img').forEach(element => {
-      element.onclick = (ev) => {
-        const trainerClass = ev.target.dataset.trainer;
-        console.log(trainerClass);
-        ev.target.classList.add('selected');
+    this.$['record-forbes'].onclick = async () => {
+      this.$['record-forbes'].disabled = true
+      const doc = await firebase.firestore().collection('test').doc('forbes').get()
+      const { peeps } = doc.data()
+      let html = `<ul>`
+      for (const peep of peeps) {
+        html += `<li>${peep.ldap}@</li>`
       }
-    })
+      html += `</ul>`
+      document.querySelector('#forbes-list').innerHTML = html
+      document.querySelector('#forbes-dialog').open()
+    }
+
+    // this.populateTrainerClasses()
+    // this.$['trainer-classes'].querySelectorAll('img').forEach(element => {
+    //   element.onclick = (ev) => {
+    //     const trainerClass = ev.target.dataset.trainer;
+    //     console.log(trainerClass);
+    //     ev.target.classList.add('selected');
+    //   }
+    // })
   }
 }
 
