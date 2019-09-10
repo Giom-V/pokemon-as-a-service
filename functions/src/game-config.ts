@@ -70,4 +70,6 @@ export const radioQuizQuestions = () => {
 
   const radioQuizQuestionIdsSnapshot = await db.collection('radioQuiz').get()
   _radioQuizQuestionIds = radioQuizQuestionIdsSnapshot.docs.map(doc => doc.id)
+
+  console.log('Database keys loaded into function configuration')
 })()
