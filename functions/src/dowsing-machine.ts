@@ -10,7 +10,7 @@ exports.dowse = functions.https.onCall(async (data, context) => {
   const {hiddenId} = data
 
   const docRef = db.collection('hiddenItems').doc(hiddenId)
-  await db.runTransaction(async transaction => {
+  return await db.runTransaction(async transaction => {
     const doc = await transaction.get(docRef)
     if (doc.exists) {
       const hiddenItem = doc.id;
