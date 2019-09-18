@@ -486,7 +486,8 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
 
   if (availablePokemon.length === 0) {
     console.error('No pokemon left to find in this group')
-    throw new functions.https.HttpsError('out-of-range', 'Cannot find any Pokemon');
+    throw new functions.https.HttpsError('out-of-range',
+      'Cannot find any Pokemon. Looks like you have caught them all.');
   }
 
   const selectedPokemon = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
