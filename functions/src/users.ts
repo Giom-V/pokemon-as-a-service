@@ -13,22 +13,16 @@ exports.create_user = functions.https.onRequest(async(request, response) => {
   const usersRef = db.collection('users').doc(userId);
   await usersRef.set({
     items: {
-      pokeball: 3, // Start with 3 Pokeballs
-      greatball: 0,
-      ultraball: 0,
+      pokeball: 5, // Start with 3 Pokeballs
+      greatball: 3,
+      ultraball: 3,
       masterball: 0,
     },
     ldap: email.substring(0, email.indexOf('@google.com')),
     currentBadges: [
       'potw-001',
-      'potw-002',
-      'potw-003',
       'potw-004',
-      'potw-005',
-      'potw-006',
       'potw-007',
-      'potw-008',
-      'potw-009',
     ],
     lastPokeball: FieldValue.serverTimestamp(),
     hiddenItemsFound: [],
@@ -95,6 +89,8 @@ exports.settings = functions.https.onCall(async (data, context) => {
       {'potw-053': 'vnRKAXe0jvJjfo3Ptcuk'},
       {'potw-054': 'ZTCx58zghNtpmSnPZbU0'},
       {'potw-055': 'FQh2bWY6H0lzejfesAn5'},
+      {'potw-056': 'n2XMyFIILYPDI0RkcDJz'},
+      {'potw-057': '1lf88RdTfrETKfVYT4vK'},
     ]
     if (union) {
       mailingBadges.forEach(badge => {

@@ -8,6 +8,8 @@ const db = admin.firestore();
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
+const DATE = new Date('2019-09-10');
+
 (async function() {
   const userSnapshot = await db.collection('users').get()
   // Read all the data from Firestore to populate CSV
@@ -76,7 +78,7 @@ db.settings(settings);
 
   // Calculate usage just for the given week
   const battleSnapshot = await db.collection('battleBox')
-    .where('timestamp', '>', new Date('2019-08-28'))
+    .where('timestamp', '>', DATE)
     .get()
   const usage = new Map()
 
@@ -91,6 +93,24 @@ db.settings(settings);
 
   console.log('--- Battle Box ---')
   console.log(new Map([...usage.entries()].sort()))
+
+  // Calculate usage just for the given week
+  const daycareSnapshot = await db.collection('dayCare')
+    .where('timestamp', '>', DATE)
+    .get()
+  const dayCareUsage = new Map()
+
+  daycareSnapshot.forEach((doc) => {
+    const {fatherSpeciesId} = doc.data();
+    if (dayCareUsage.has(fatherSpeciesId)) {
+      dayCareUsage.set(fatherSpeciesId, dayCareUsage.get(fatherSpeciesId) + 1)
+    } else {
+      dayCareUsage.set(fatherSpeciesId, 1)
+    }
+  })
+
+  console.log('--- Day Care ---')
+  console.log(new Map([...dayCareUsage.entries()].sort()))
 
   const radioQuizSnapshot = await db.collection('radioQuiz').get()
   let correct = 0

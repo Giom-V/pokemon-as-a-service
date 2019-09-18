@@ -10,23 +10,24 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '21jGHaRKLUdyeYpzZhr7',
-  '8Y4pXgnuT3TFSB9emXXM',
-  'BQttPSZpRWjvax5AAw5M',
-  'BvDqEPM6iG1WZjo3eKow',
-  'Cbti3SVSZdVG6RzdSREe',
-  'LYfKLFUxwFNOPy4p53Wu',
-  'Ln6Tj3Q951L3MFHt7lMv',
-  'MQwfRFrreNseSkIOQRiX',
-  'ZLkE0IJl9pM6TA0f8s02',
-  'b14UwPS6QJZoQYTNtrat',
-  'fapbaHXboGeipV7lxmD3',
-  'gZLtovDm15egbPZOhO4Y',
-  'mFUOqt7GvFCouypRH1j9',
-  'qPjSsyjVkfsQAcHkGNXo',
-  'qUiiSRpuFUn7InZzYvNc',
-  's7meslRm3p8thIsIat3g',
-  'uTGA8paqJUFRvU8ELzPT',
+  '48u1mKhAEPfBhpVjzCph',
+  '8OrfvbhxiVgY3JZjdMZU',
+  '9K5cIKwK96c7eSM8i4ry',
+  'AEoY46nG3Nv9pN3eLLN2',
+  'ArnFijeve1x392FQm0hV',
+  'EfeRfzJNnHPk88qVOSU2',
+  'FehoVYN5Sv2vmOQJ6sO9',
+  'GziMfk6IXxADd0uVU20A',
+  'JO81EVNvzL58o2aBczbo',
+  'JVt3LAO7vbtUOwlpd3hD',
+  'JzYEElS21AAd4AmJnNpp',
+  'SGtoWBpDQ9kmMzYLYJIE',
+  'XYkVcXMtlYclXRTEzfbW',
+  'aGBeb5IzE4JpPBWt7wkl',
+  'avJm3ExjiB7DyhBNL37N',
+  'bDn4xoSRrwC8OurCutzh',
+  'gDk6Oyx7akYv8uKXHzZu',
+  'kFAPfhbzuETwrj17KIDV',
 ];
 
 // Cycle apricorn items weekly
@@ -35,68 +36,68 @@ const inactive = [
 // Once Johto lands, stop with leftovers, fossils, safariball
 // Retire greatball, add sunstone
 const active = [
-{
-  badge: 'potw-encounter-grass',
-  encounter: 'potw-207',
-}, {
-  badge: 'potw-encounter-fishing',
-  encounter: 'potw-170',
-}, {
-  badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-206'
-}, {
-  badge: 'potw-encounter-surfing',
-  encounter: 'potw-224',
-}, {
-  badge: 'potw-location-cave',
-  encounter: 'potw-218',
-}, {
-  badge: 'potw-encounter-headbutt',
-  encounter: 'potw-214'
-}, {
-  badge: 'potw-encounter-egg',
-  egg: 'potw-240'
-}, {
-  badge: 'potw-item-pokeball',
-  item: 'pokeball'
-},
+// {
+//   badge: 'potw-encounter-grass',
+//   encounter: 'potw-246',
+// }, {
+//   badge: 'potw-encounter-fishing',
+//   encounter: 'potw-194',
+// }, {
+//   badge: 'potw-encounter-rocksmash',
+//   encounter: 'potw-074'
+// }, {
+//   badge: 'potw-encounter-surfing',
+//   encounter: 'potw-131',
+// }, {
+//   badge: 'potw-location-cave',
+//   encounter: 'potw-216',
+// }, {
+//   badge: 'potw-encounter-headbutt',
+//   encounter: 'potw-168'
+// }, {
+//   badge: 'potw-encounter-egg',
+//   egg: 'potw-173'
+// }, {
+//   badge: 'potw-item-pokeball',
+//   item: 'pokeball'
+// },
 // {
 //   badge: 'potw-item-competitionball',
 //   item: 'competitionball'
 // },
-{
-  badge: 'potw-item-redapricorn',
-  item: 'levelball'
-},
+// {
+//   badge: 'potw-item-blueapricorn',
+//   item: 'lureball'
+// },
 /*
 {
   badge: 'potw-item-greatball',
   item: 'greatball',
 },
 */
-{
-  badge: 'potw-item-leafstone',
-  item: 'leafstone',
-}, {
-  badge: 'potw-item-firestone',
-  item: 'firestone',
-}, {
-  badge: 'potw-item-moonstone',
-  item: 'moonstone'
-}, {
-  badge: 'potw-item-thunderstone',
-  item: 'thunderstone',
-}, {
-  badge: 'potw-item-waterstone',
-  item: 'waterstone',
-},
-{
-  badge: 'potw-encounter-weirdtree',
-  encounter: 'potw-185'
-},
-{
-  badge: 'potw-npc-haircutbros'
-},
+// {
+//   badge: 'potw-item-leafstone',
+//   item: 'leafstone',
+// }, {
+//   badge: 'potw-item-firestone',
+//   item: 'firestone',
+// }, {
+//   badge: 'potw-item-moonstone',
+//   item: 'moonstone'
+// }, {
+//   badge: 'potw-item-thunderstone',
+//   item: 'thunderstone',
+// }, {
+//   badge: 'potw-item-waterstone',
+//   item: 'waterstone',
+// },
+// {
+//   badge: 'potw-encounter-weirdtree',
+//   encounter: 'potw-185'
+// },
+// {
+//   badge: 'potw-npc-haircutbros'
+// },
 {
   badge: 'potw-npc-radio'
 }
@@ -150,7 +151,15 @@ const shuffle = [
     // List instead of computing
     const items = await db.collection('hiddenItems').where('active', '==', true).get()
     for (const doc of items.docs) {
-      console.log(doc.id, doc.data().badge, '          ', doc.data().encounter || doc.data().item)
+      if (doc.data().keyItem) {
+        console.log(doc.id, doc.data().badge, '          ', doc.data().encounter || doc.data().item)
+      }
+    }
+    console.log('---')
+    for (const doc of items.docs) {
+      if (!doc.data().keyItem) {
+        console.log(doc.id, doc.data().badge, '          ', doc.data().encounter || doc.data().item)
+      }
     }
     return
   }
