@@ -102,6 +102,32 @@ class GlobalTradeSystem extends PolymerElement {
         Pokemon that they would like in return. If two trainers find a match, your Pokemon are traded!
       </div>
 
+      <div id="my-listing" class="card">
+        <h2>Your current entries in the GTS</h2>
+        <template is="dom-if" if="{{hasGtsData}}">
+            <template is="dom-repeat" items="{{gtsData}}">
+              <template is="dom-if" if="{{item.mine}}">
+                <img title="[[item.data.speciesId]]" id="img-u-[[item.dataid]]" src="[[item.src]]" /><br>
+                Looking for a <b>[[item.data.lookingFor]]</b><br>
+
+                <template is="dom-if" if="{{item.data.heldItem}}">
+                  Holding <b>{{item.data.heldItem}}</b><br>
+                </template>
+
+                <template is="dom-if" if="{{item.data.noteworthy}}">
+                  This Pokemon will evolve into <b>{{item.data.noteworthy}}</b>
+                  when someone receives it.
+                  <br>
+                </template>
+
+                <br>
+                <paper-button id="btn-u-[[item.data.id]]" raised>Cancel</paper-button>
+                <br><br>
+              </template>
+            </template>
+        </template>
+      </div>
+
       <div id="my-collection" class="card">
         <p>You currently don't have any Pokemon in the GTS.</p>
         <p><b>Add one of your Pokemon below</b></p>
@@ -115,8 +141,6 @@ class GlobalTradeSystem extends PolymerElement {
         <span id="pokemon-listing"></span><br>
         <paper-button raised id="btn-push">Create listing</paper-button>
       </div>
-
-      <div id="my-listing" class="card"></div>
 
       <strong>Filter</strong>
       <input id="filter-offering" placeholder="Trades offering..." type="search" />
@@ -136,6 +160,7 @@ class GlobalTradeSystem extends PolymerElement {
         </template>
         <template is="dom-if" if="{{hasGtsData}}">
           <template is="dom-repeat" items="{{gtsData}}">
+          <template is="dom-if" if="{{!item.mine}}">
             <div class="card">
               <img id$="img-[[item.id]]" src$="[[item.src]]"
                 alt$="[[item.data.speciesId]]" title$="[[item.data.speciesId]]" />
@@ -149,7 +174,7 @@ class GlobalTradeSystem extends PolymerElement {
                 Holding <b>{{item.data.heldItem}}</b><br>
               </template>
 
-              <paper-button id$="btn-[[item.id]]" disabled$="[[item.disabled]]" raised>Trade</paper-button>
+              <paper-button id$="btn-[[item.id]]" disabled$="[[item.disabled]]" class$="[[item.classList]]" raised>Trade</paper-button>
 
               <template is="dom-if" if="{{item.data.noteworthy}}">
                 <img class="noteworthy" data-species$="[[item.data.noteworthy]]"
@@ -164,6 +189,7 @@ class GlobalTradeSystem extends PolymerElement {
                 src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-dex-kanto.png?alt=media"
                 />
             </div>
+          </template>
           </template>
         </template>
       </div>
@@ -183,44 +209,39 @@ class GlobalTradeSystem extends PolymerElement {
     const querySnapshot = await res.json()
     
     this.gtsData = querySnapshot.map(gtsEntry => {
-      const matches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.data.lookingForId);
-      return Object.assign({
-        matches: 0,
+      const lfMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.data.lookingForId);
+      const seekMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.data.speciesId);
+      let classList = ''
+      if (seekMatches === 0) {
+        classList += 'newPkmn '
+      }
+      if (lfMatches > 1) {
+        classList += 'dupeMatches '
+      }
+      return {...gtsEntry, ...{
+        id: gtsEntry.id,
+        newPkmn: seekMatches === 0,
+        dupeMatch: lfMatches > 1,
+        mine: gtsEntry.data.user === userId,
         src: this.getPokemonBadge(gtsEntry.data.speciesId),
-        disabled: matches === 0
-      }, gtsEntry)
+        disabled: lfMatches === 0,
+        classList: classList
+      }}
     })
     this.hasGtsData = true
 
     this.$['my-collection'].style.display = 'block'
     this.$['my-listing'].style.display = 'none'
-    querySnapshot.forEach(doc => {
+    // this.$['my-listing'].innerHTML = ''
+    this.gtsData.forEach(doc => {
       const data = doc.data;
       data.id = doc.id;
 
       if (data.user === userId) {
-        // Add user details
-        this.$['my-collection'].style.display = 'none'
+        console.log(data.id)
         this.$['my-listing'].style.display = 'block'
-        this.$['my-listing'].innerHTML = `<p>You have a Pokemon in the GTS</p>
-          <img title="${data.species}" id="img-u-${data.id}" />
-          <br>
-          Looking for a <b>${data.lookingFor}</b><br>
-          ${data.heldItem ? `Hold <b>${data.heldItem}</b><br>` : ''}
-          ${data.noteworthy ?
-            `This Pokemon will evolve into <b>${data.noteworthy}</b>
-              when someone receives it.<br>`
-            : ``}
-          <br><br>
-          <paper-button id="btn-u-${data.id}" raised>Cancel</paper-button>
-          `
 
         window.requestAnimationFrame(() => {
-          const image = this.$['my-listing'].querySelector(`#img-u-${data.id}`);
-          if (image) {
-            image.src = this.getPokemonBadge(data.speciesId);
-          }
-
           const button = this.$['my-listing'].querySelector(`#btn-u-${data.id}`);
           if (button) {
             button.onclick = () => {
@@ -233,26 +254,10 @@ class GlobalTradeSystem extends PolymerElement {
 
       this.gtsEntries[data.id] = data;
 
-      if (!Badge.containsExactSpecies(this.currentBadges, data.speciesId)) {
-        // Highlight this trade
-        window.requestAnimationFrame(() => {
-          this.$.listings.querySelector(`#btn-${data.id}`).classList.add('newPkmn')
-        })
-      }
-
-      const matches = Badge.countOfExactSpecies(this.currentBadges, data.speciesId);
-      if (this.currentBadges && data.user != userId) {
-        console.log(data.species, matches)
-        if (matches > 1) {
-          window.requestAnimationFrame(() => {
-            this.$.listings.querySelector(`#btn-${data.id}`).classList.add('dupeMatches');
-          })
-        }
-      }
-
       // Add a button listener
       window.requestAnimationFrame(() => {
         for (const id of Object.keys(this.gtsEntries)) {
+          if (!this.$.listings.querySelector(`#btn-${id}`)) continue
           this.$.listings.querySelector(`#btn-${id}`).onclick = () => {
             this.$.listings.querySelector(`#btn-${id}`).disabled = true;
             this.makeTransaction(id);
@@ -287,10 +292,10 @@ class GlobalTradeSystem extends PolymerElement {
     const trade = this.gtsEntries[tradeId]
     console.log("Going to trade away your", trade.lookingForId)
     const set = Badge.setOfSpecies(this.currentBadges, trade.lookingForId)
-    if (set.length > 1) {
+    if (set.length > 0) {
       document.getElementById('gts-disambiguation-dialog').open()
       document.getElementById('gts-disambiguation-title').innerText = 'Choose a Pokemon'
-      document.getElementById('gts-disambiguation-text').innerHTML = 'Click a Pokemon. No confirmation.<br>'
+      document.getElementById('gts-disambiguation-text').innerHTML = 'Click a Pokemon to finalize trade.<br>'
       set.forEach(badgeId => {
         const disambiguationImage = document.createElement("img")
         disambiguationImage.src = this.getPokemonBadge(badgeId)
@@ -346,12 +351,17 @@ class GlobalTradeSystem extends PolymerElement {
     if (this.heldItem) {
       listing.heldItem = this.heldItem
     }
-    const res = await firebase.functions().httpsCallable('gts_upload')(listing)
-    // Reset our globals
-    this.species = ''
-    this.heldItem = ''
-    console.log(res.data)
-    this.loadGts();
+    try {
+      const res = await firebase.functions().httpsCallable('gts_upload')(listing)
+      // Reset our globals
+      this.species = ''
+      this.heldItem = ''
+      console.log(res.data)
+      this.loadGts();
+    } catch (e) {
+      this.$['pokemon-listing'].innerText = e
+    }
+    this.$['btn-push'].disabled = false;
   }
 
   async cancelListing(tradeId) {
@@ -399,7 +409,6 @@ class GlobalTradeSystem extends PolymerElement {
 
   showPokemon(badges) {
     this.$['my-collection'].style.display = 'block'
-    this.$['my-listing'].style.display = 'none'
     // my-pokemon.js
     let pokemonList = '';
     for (const badge of badges) {

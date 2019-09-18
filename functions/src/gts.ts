@@ -8,6 +8,8 @@ const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
 const Utils = require('./utils')
 
+const MAX_USER_TRADES = 4
+
 interface TradeEvolution {
   badge: string,
   name1: string,
@@ -275,13 +277,39 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', `User does not have item ${heldItem}`)
   }
 
-  const twoActiveTrades = await db.collection('gts')
+  const activeTrades = await db.collection('gts')
     .where('completed', '==', false)
+    .where('stale', '==', false)
     .where('user', '==', userId)
-    .limit(1)
+    .where('timestampInitiated', '>', new Date('2019-08-01'))
+    .limit(MAX_USER_TRADES)
     .get()
-  if (!twoActiveTrades.empty) {
-    throw new functions.https.HttpsError('failed-precondition', `User already has an open trade`)
+  if (activeTrades.docs.length >= MAX_USER_TRADES) {
+    throw new functions.https.HttpsError('failed-precondition',
+      `User already has ${MAX_USER_TRADES} open trades`)
+  }
+
+  // Check no-op
+  const validNoOps = [
+    'potw-201',
+    'potw-067',
+    'potw-093',
+    'potw-075',
+    'potw-064',
+    'potw-123',
+    'potw-095',
+    'potw-117',
+    'potw-137',
+  ]
+
+  if (!validNoOps.includes(speciesId) && speciesId === lookingForId) {
+    // No-op trade
+    console.warn(`No-op trade ${speciesId} and ${lookingForId}`)
+    if (activeTrades.docs.length > 0) {
+      // Block multiple active trades if they'll all just be no-ops
+      throw new functions.https.HttpsError('failed-precondition',
+        'Try looking for a different Pokemon instead of the same one')
+    }
   }
 
   // Create listing
