@@ -40,6 +40,7 @@ const lotteryPrizesMap = {
 
 const LOTTO_SIZE = 5 // Draw LOTTO_SIZE numbers
 const LOTTO_MAX = 9 // Numbers 1 - LOTTO_MAX
+const MAX_DRAWS = 30 // No more than 30 draws can be made
 
 function match(input, lotto) {
   // Match right-to-left
@@ -88,6 +89,11 @@ async function getUniqueUserTrades(userId): Promise<Set<String>> {
   return uniqueTradeIds
 }
 
+async function getTicketDraws(userId): Promise<number> {
+  const iterations = await getUniqueUserTrades(userId)
+  return Math.min(Math.max(iterations.size, 1), MAX_DRAWS)
+}
+
 exports.draw_lotto = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   // Check that the user hasn't down this today already
@@ -107,8 +113,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   let matchCountMax = -1 // This way, we always grab the first ticket
   let bestTicket = ''
 
-  const uniqueTradeIds = await getUniqueUserTrades(userId)
-  const iterations = uniqueTradeIds.size
+  const iterations = await getTicketDraws(userId)
   for (let i = 0; i < iterations; i++) {
     const userLotto = getUserLotto()
     const matchCount = match(userLotto, ticket)
