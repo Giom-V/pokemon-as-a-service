@@ -65,7 +65,8 @@ export function compatibleEggGroup(mother: EggGroup | EggGroup[], father: EggGro
  *
  */
 const RATIO = 0.25
-function willEvolve(levelAt: number): boolean {
+function willEvolve(levelAt?: number): boolean {
+  if (!levelAt) return false
   return Math.random() < (1/levelAt/RATIO)
 }
 
@@ -83,7 +84,7 @@ interface ItemMap {
 
 const DAY_S = 60 * 60 * 24
 const WEEK_S = DAY_S * 7
-const COOLDOWN_S = 60 * 60 * 12 // 12 Hours
+const COOLDOWN_S = 60 * 60 * 6 // 6 Hours
 
 const daycareItems: ItemMap = {
   seaIncense: (speciesId) => {
@@ -126,6 +127,7 @@ interface DayCareDoc {
   item: string,
   timestamp: FirebaseFirestore.FieldValue,
   eggProduced?: string,
+  evolution?: boolean
 }
 
 exports.daycare = functions.https.onCall(async (data, context) => {
@@ -152,7 +154,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
 
   const userRef = db.collection('users').doc(userId)
   const userDoc = await userRef.get()
-  let {items, currentBadges} = userDoc.data()
+  let {items, currentBadges, eggs} = userDoc.data()
   if (!currentBadges.includes(speciesId)) {
     throw new functions.https.HttpsError('not-found', 'You do not have that Pokemon.')
   }
@@ -174,7 +176,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   const father = fatherDoc.data() as PokemonDoc
 
   const specials = daycareItems[item](speciesId)
-  if (specials.levelMultiplier) {
+  if (specials.levelMultiplier && father.levelAt) {
     // If we have a Widget with our Bulbasaur
     // Then using it:
     //   Bulbasaur (16) - 1/4
@@ -184,7 +186,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   }
 
   const performEvolution = willEvolve(father.levelAt)
-  if (performEvolution) {
+  if (performEvolution && item !== 'everstone') {
     // Do an evolution quick
     html += 'Your Pokemon evolved!!\n'
     // Insert data back to user doc
@@ -214,6 +216,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
       fatherSpeciesId: speciesId,
       userId,
       item,
+      evolution: performEvolution,
       timestamp: FieldValue.serverTimestamp(),
     }
     await db.collection('dayCare').add(record)
@@ -228,6 +231,13 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     }
     return getEggBase(mother.eggBase)
   })()
+
+  if (!eggSpecies) {
+    console.error(`Egg Species is undefined for ${father.eggBase}, ${mother.eggBase}, ${breedResult}`)
+    return {
+      html: html + 'Your Pokemon is doing well. It made a friend, but then they got into a fight.'
+    }
+  }
 
   // Create an egg
   const egg: EggDoc = {
@@ -251,8 +261,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
 
   // Insert data back to user doc
   await db.runTransaction(async transaction => {
-    const userDoc = await transaction.get(userRef)
-    const {items, eggs} = userDoc.data()
+    if (!eggs) eggs = []
     eggs.push(egg)
     await transaction.update(userRef, {
       eggs, items
@@ -266,6 +275,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     userId,
     item,
     timestamp: FieldValue.serverTimestamp(),
+    evolution: performEvolution,
     eggProduced: egg.species
   }
   await db.collection('dayCare').add(record)
