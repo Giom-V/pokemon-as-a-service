@@ -1,5 +1,14 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
+import {
+  MEW, 
+  sudowoodoArray,
+  SQUIRTBOTTLE,
+  POKEDOLL,
+  MAGNETTRAIN_PASS,
+  DITTOS,
+  MEWTWO
+} from './game-config'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -95,16 +104,21 @@ const foundEgg = async (userId, egg, hiddenItem) => {
 const magnetTrainMap = {
 }
 
-import { sudowoodoArray, SQUIRTBOTTLE, POKEDOLL, MAGNETTRAIN_PASS, DITTOS } from './game-config'
-
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
   // Check if the user has already gotten this Pokemon
   const doc = await db.collection('users').doc(userId).get()
-  const {currentBadges, hiddenItemsFound, items} = doc.data();
+  const {currentBadges, hiddenItemsFound, items, lastPokeball} = doc.data();
+  const userJoin = new Date(lastPokeball._seconds * 1000)
+  const oneWeekAgo = new Date(new Date().getTime() - 1000 * 60 * 60 * 24 * 7)
 
   // Conditional capture
-  if (hiddenItem === 'RDYwoV8ZGOpBSdrp7vUc') {
+  if (hiddenItem === MEW) {
     // Mew
+    if (userJoin > oneWeekAgo) {
+      return {
+        html: 'There is a truck.'
+      }
+    }
     if (!currentBadges.includes('potw-068')) {
       return {
         html: 'There is a truck. It is too heavy to move. If only you had a ' +
@@ -163,7 +177,12 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
     const {species} = badgeDoc.data();
     console.log(pokemon);
     const url = Utils.getPokemonBadge(pokemon)
-    if (hiddenItem === 'mKB5KRO0zXgdYRX5IT9u') {
+    if (hiddenItem === MEWTWO) {
+      if (userJoin > oneWeekAgo) {
+        return {
+          html: `You feel a powerful force around you. It doesn't seem to think you're worthy.`
+        }
+      }
       // Mewtwo
       return {
         html: `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/potw-mail-mewtwo.png?alt=media&token=1c234f2c-76bc-4d1b-8541-256aea6f7f76" /><br>` +
@@ -171,7 +190,7 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
           `Mewtwo has appeared in front of you. It seems intrigued by you.`
       }
     }
-    if (hiddenItem === 'RDYwoV8ZGOpBSdrp7vUc') {
+    if (hiddenItem === MEW) {
       // Mew
       return {
         html: '<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-151.png?alt=media" /><br>' + 
