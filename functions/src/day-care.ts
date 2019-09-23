@@ -2,10 +2,12 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from './badge';
 import { Transaction } from '@google-cloud/firestore';
+import { SHINY_LIST } from './pokemon';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 const Utils = require('./utils')
+const SHINY_RATE = 512
 
 export type EggGroup = 'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Field' | 'Fairy' | 'Grass'
   | 'Human-Like' | 'Water 3' | 'Mineral' | 'Amporphous' | 'Water 2' | 'Ditto' | 'Dragon'
@@ -176,6 +178,9 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   const father = fatherDoc.data() as PokemonDoc
 
   const specials = daycareItems[item](speciesId)
+  if (!specials.shiny && SHINY_LIST.includes(speciesId) && Math.random() < SHINY_RATE) {
+    specials.shiny = true
+  }
   if (specials.levelMultiplier && father.levelAt) {
     // If we have a Widget with our Bulbasaur
     // Then using it:

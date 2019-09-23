@@ -7,7 +7,10 @@ import {
   POKEDOLL,
   MAGNETTRAIN_PASS,
   DITTOS,
-  MEWTWO
+  MEWTWO,
+  BEAD_MAIL,
+  DREAM_MAIL,
+  FAB_MAIL
 } from './game-config'
 
 const db = admin.firestore()
@@ -73,6 +76,13 @@ const foundEgg = async (userId, egg, hiddenItem) => {
   const doc = await db.collection('users').doc(userId).get()
   const {hiddenItemsFound} = doc.data()
 
+  if (SHINY_LIST.includes(egg) && Math.random() < SHINY_RATE) {
+    // It is shiny!!
+    const badge = Badge.toBadge(pokemon)
+    badge.shiny = true
+    egg = Badge.toString(badge)
+  }
+
   let eggs = []
   if (doc.data().eggs && Array.isArray(doc.data().eggs)) {
     eggs = doc.data().eggs
@@ -104,6 +114,7 @@ const foundEgg = async (userId, egg, hiddenItem) => {
 const magnetTrainMap = {
 }
 
+const SHINY_RATE = 256
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
   // Check if the user has already gotten this Pokemon
   const doc = await db.collection('users').doc(userId).get()
@@ -125,10 +136,10 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
           'strong Pokemon that could use its Strength...'
       }
     }
-    if (!hiddenItemsFound.includes('mKB5KRO0zXgdYRX5IT9u') ||
-        !hiddenItemsFound.includes('hDcDXWmJgszg2w01NsYT') ||
-        !hiddenItemsFound.includes('geEzpCyuSiPxeaVUuCen') ||
-        !hiddenItemsFound.includes('Xv6mAuwg9cnNykghYYEl')) {
+    if (!hiddenItemsFound.includes(MEWTWO) ||
+        !hiddenItemsFound.includes(BEAD_MAIL) ||
+        !hiddenItemsFound.includes(DREAM_MAIL) ||
+        !hiddenItemsFound.includes(FAB_MAIL)) {
           // You have not unlocked Mew yet.
           return {
             html: 'The truck was pushed forward. There is nothing under the truck.'
@@ -164,6 +175,12 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
     throw new functions.https.HttpsError('already-exists', 
       'You return to the area. You spot the footprints where the Pokemon once was.');
   } else {
+    if (SHINY_LIST.includes(pokemon) && Math.random() < SHINY_RATE) {
+      // It is shiny!!
+      const badge = Badge.toBadge(pokemon)
+      badge.shiny = true
+      pokemon = Badge.toString(badge)
+    }
     currentBadges.push(pokemon);
     hiddenItemsFound.push(hiddenItem);
     await db.runTransaction(async (_) => {
@@ -218,9 +235,6 @@ const foundPokemon = async (userId, pokemon, hiddenItem) => {
   }
 }
 
-/*
- * Mew: [mKB5KRO0zXgdYRX5IT9u], hDcDXWmJgszg2w01NsYT, geEzpCyuSiPxeaVUuCen, Xv6mAuwg9cnNykghYYEl
- */
 interface RadioQuestion {
   question: string,
   answer: string,
@@ -229,6 +243,8 @@ interface RadioQuestion {
 
 
 import { haircutBrosArray, radioQuizHiddenIds, radioQuizQuestions } from './game-config'
+import { SHINY_LIST } from './pokemon';
+import { Badge } from './badge';
 
 const foundHiddenItem = async (userId, hiddenItem) => {
   console.log('Found hidden item', hiddenItem)

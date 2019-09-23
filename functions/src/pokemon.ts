@@ -1,5 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
+import { Badge } from './badge';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -351,6 +352,20 @@ const HOLD_ITEMS = {
   'potw-238': 'kelpsy',
 }
 
+const SHINY_RATE = 1024
+export const SHINY_LIST = [
+  'potw-025',  // Pikachu
+  'potw-026',  // Raichu
+  'potw-081',  // Magnemite
+  'potw-082',  // Magneton
+  'potw-129',  // Magikarp
+  'potw-130',  // Gyarados
+  'potw-163',  // Hoothoot
+  'potw-164',  // Noctowl
+  'potw-172',  // Pichu
+  'potw-213',  // Shuckle
+]
+
 interface Egg {
   species: string,
   laid?: number,
@@ -490,14 +505,22 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       'Cannot find any Pokemon. Looks like you have caught them all.');
   }
 
-  const selectedPokemon = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
-  if (!selectedPokemon) { 
+  let selectedPokemon = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
+  if (!selectedPokemon) {
     throw new functions.https.HttpsError('internal', 'Selected Pokemon does not exist'); 
   }
 
   // Items tied to specific encountered Pokemon
   if (selectedPokemon === 'potw-035' && moonStoneEvent) {
     guaranteedItem = 'moonstone'
+  }
+
+  // Shiny checker
+  if (SHINY_LIST.includes(selectedPokemon) && Math.random() < SHINY_RATE) {
+    // Oh wow it's a shiny!
+    const badge = Badge.toBadge(selectedPokemon)
+    badge.shiny = true
+    selectedPokemon = Badge.toString(badge)
   }
 
   // Add to database
