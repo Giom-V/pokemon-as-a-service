@@ -433,7 +433,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       if (tradeEvoDetails.consumesItem) {
         merchantItemToAdd = undefined
       }
-      console.log('Evolving other Pokemon as it arrives')
+      console.log(`${tradeId} - Evolving other Pokemon as it arrives`)
       // Push to items database
       const itemEntry: ItemEntry = {
         item: tradeEvoDetails.consumesItem ? heldItem : 'Link Cable',
@@ -453,7 +453,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         console.warn('User does not have an adventure log')
       }
     } else if (tradeEvolutionsMap[offeredPkmn]) {
-      console.log(`${offeredPkmn} is in the evolution map, ` +
+      console.log(`${tradeId} - ${offeredPkmn} is in the evolution map, ` +
         `but is not a candidate to evolve. (${heldItem})`)
       merchantCurrentBadges.push(offeredPkmn)
     } else {
