@@ -129,7 +129,6 @@ class GlobalTradeSystem extends PolymerElement {
       </div>
 
       <div id="my-collection" class="card">
-        <p>You currently don't have any Pokemon in the GTS.</p>
         <p><b>Add one of your Pokemon below</b></p>
         <div id="pokemon"></div>
         <div id="bag">
@@ -312,14 +311,15 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   async completeTransaction(tradeId, tradeSpeciesId) {
+    document.getElementById('gts-disambiguation-dialog').close()
     try {
+      document.getElementById('gts-dialog').open();
+      document.getElementById('gts-dialog-text').innerText = 'Making trade...'
       const res = await firebase.functions().httpsCallable('gts_trade')({
         tradeId,
         tradeSpeciesId
       })
-      document.getElementById('gts-disambiguation-dialog').close()
       // Show this in a dialog
-      document.getElementById('gts-dialog').open();
       document.getElementById('gts-dialog-text').innerHTML = res.data.html
       this.loadGts();
     } catch (e) {
@@ -570,7 +570,7 @@ class GlobalTradeSystem extends PolymerElement {
     // Populate the datalist for autocomplete
     const dbCache = new Date().getTime() - 1000 * 60 * 60 * 24 * 7 // 1 week
     if (!window.localStorageDisabled) {
-      if (!localStorage.pokemon || new Date(localStorage.dbCache) < dbCache) {
+      if (!localStorage.pokemon || new Date(parseInt(localStorage.dbCache)) < dbCache) {
         localStorage.pokemon = '{}'
         localStorage.dbCache = new Date().getTime()
         await this.readEveryEntry()

@@ -234,7 +234,7 @@ class MyPokedex extends PolymerElement {
     this.pokemon = {}
 
     if (!window.localStorageDisabled) {
-      if (!localStorage.pokemon || new Date(localStorage.dbCache) < dbCache) {
+      if (!localStorage.pokemon || new Date(parseInt(localStorage.dbCache)) < dbCache) {
         localStorage.pokemon = '{}'
         localStorage.dbCache = new Date().getTime()
         await this.readEveryEntry()
