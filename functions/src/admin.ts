@@ -1,5 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
+import { SHINY_LIST } from './pokemon';
 const bucket = admin.storage().bucket()
 const db = admin.firestore();
 
@@ -74,13 +75,14 @@ async function listMajors(auth) {
     'potw-201-x',
     'potw-201-y',
     'potw-201-z',
+    ...SHINY_LIST
   ]
   for (let i = 1; i <= 251; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 57; i++) {
+  for (let i = 1; i <= 58; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -339,8 +341,9 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
     // 'potw-052': 'Meowth',
     // 'potw-053': 'Persian',
     // 'potw-055': 'Golduck',
-    'potw-056': 'Mankey',
+    // 'potw-056': 'Mankey',
     'potw-057': 'Primeape',
+    'potw-058': 'Growlithe'
   }
 
   for (const [mailingListId, mailingListSubject] of Object.entries(mailingListIds)) {

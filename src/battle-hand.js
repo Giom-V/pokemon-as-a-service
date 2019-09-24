@@ -109,8 +109,8 @@ class BattleBox extends PolymerElement {
                 <li>Mewtwo</li>
                 <li>Mew</li>
                 <li>Wobbuffet</li>
-                <li>Ho-Oh</li>
                 <li>Lugia</li>
+                <li>Ho-Oh</li>
                 <li>Celebi</li>
             </ul>
 
