@@ -364,6 +364,8 @@ export const SHINY_LIST = [
   'potw-164',  // Noctowl
   'potw-172',  // Pichu
   'potw-213',  // Shuckle
+  'potw-231',  // Phanpy
+  'potw-232',  // Donphan
 ]
 
 interface Egg {

@@ -6,8 +6,11 @@ export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
 export const SQUIRTBOTTLE = 's233iymSHWm4HxT3Q2M4'
 export const POKEDOLL = '36NAlRfdNYXVi0Nh2Xvz'
 export const MAGNETTRAIN_PASS = 'C4Nkyuy7Dsdpoutsv3K9'
-export const MEW = 'RDYwoV8ZGOpBSdrp7vUc'
-export const MEWTWO = 'mKB5KRO0zXgdYRX5IT9u'
+export const MEW = 'RDYwoV8ZGOpBSdrp7vUc' // Truck
+export const MEWTWO = 'mKB5KRO0zXgdYRX5IT9u' // Air Mail
+export const FAB_MAIL = 'Xv6mAuwg9cnNykghYYEl'
+export const DREAM_MAIL = 'geEzpCyuSiPxeaVUuCen'
+export const BEAD_MAIL = 'hDcDXWmJgszg2w01NsYT'
 
 // [key]: Species
 export const DITTOS = {
