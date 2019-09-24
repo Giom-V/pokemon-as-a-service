@@ -114,7 +114,7 @@ const foundEgg = async (userId, egg, hiddenItem) => {
 const magnetTrainMap = {
 }
 
-const SHINY_RATE = 256
+const SHINY_RATE = 1/256
 const foundPokemon = async (userId, pokemon, hiddenItem) => {
   // Check if the user has already gotten this Pokemon
   const doc = await db.collection('users').doc(userId).get()

@@ -352,7 +352,7 @@ const HOLD_ITEMS = {
   'potw-238': 'kelpsy',
 }
 
-const SHINY_RATE = 1024
+const SHINY_RATE = 1/1024
 export const SHINY_LIST = [
   'potw-025',  // Pikachu
   'potw-026',  // Raichu

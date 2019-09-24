@@ -7,7 +7,7 @@ import { SHINY_LIST } from './pokemon';
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 const Utils = require('./utils')
-const SHINY_RATE = 512
+const SHINY_RATE = 1/512
 
 export type EggGroup = 'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Field' | 'Fairy' | 'Grass'
   | 'Human-Like' | 'Water 3' | 'Mineral' | 'Amporphous' | 'Water 2' | 'Ditto' | 'Dragon'
@@ -86,7 +86,7 @@ interface ItemMap {
 
 const DAY_S = 60 * 60 * 24
 const WEEK_S = DAY_S * 7
-const COOLDOWN_S = 60 * 60 * 6 // 6 Hours
+const COOLDOWN_S = 60 * 60 * 1 // 1 Hour
 
 const daycareItems: ItemMap = {
   seaIncense: (speciesId) => {
