@@ -11,6 +11,7 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import { Badge } from './badge.util.js';
+import { getPokemonStorage } from './utils.js';
 
 class MyPokedex extends PolymerElement {
   static get template() {
@@ -209,38 +210,11 @@ class MyPokedex extends PolymerElement {
     this.$[`${region}-pokemon`].innerHTML = regionBadgeHtml;
   }
 
-  async readEveryEntry() {
-    const collection = await this.db.collection('badges').get()
-    collection.docs.forEach(doc => {
-      const {pokedex, species, type1, type2} = doc.data();
-      this.pokemon[doc.id] = {
-        pokedex,
-        type1,
-        type2,
-        species
-      }
-    })
-    console.log('Processed the world of Pokemon')
-    if (!window.localStorageDisabled) {
-      localStorage.pokemon = JSON.stringify(this.pokemon)
-    }
-  }
-
   async ready() {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
-    const dbCache = new Date().getTime() - 1000 * 60 * 60 * 24 * 7 // 1 week
-    this.pokemon = {}
-
-    if (!window.localStorageDisabled) {
-      if (!localStorage.pokemon || new Date(parseInt(localStorage.dbCache)) < dbCache) {
-        localStorage.pokemon = '{}'
-        localStorage.dbCache = new Date().getTime()
-        await this.readEveryEntry()
-      }
-      this.pokemon = JSON.parse(localStorage.pokemon)
-    }
+    this.pokemon = await getPokemonStorage(this.db)
 
     this.generatePokedexBadges('kanto', 1, 151)
     this.generatePokedexBadges('johto', 152, 251)

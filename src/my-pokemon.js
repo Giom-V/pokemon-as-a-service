@@ -11,6 +11,7 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import { Badge } from './badge.util.js';
+import { getPokemonStorage } from './utils.js';
 
 class MyPokemon extends PolymerElement {
   static get template() {
@@ -222,16 +223,7 @@ class MyPokemon extends PolymerElement {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
-    const dbCache = new Date().getTime() - 1000 * 60 * 60 * 24 * 7 // 1 week
-    this.pokemon = {}
-
-    if (!window.localStorageDisabled) {
-      if (!localStorage.pokemon || new Date(localStorage.dbCache) < dbCache) {
-        localStorage.pokemon = '{}'
-        localStorage.dbCache = new Date().getTime()
-      }
-      this.pokemon = JSON.parse(localStorage.pokemon)
-    }
+    this.pokemon = getPokemonStorage(this.db)
   }
 }
 

@@ -11,6 +11,7 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import { Badge } from './badge.util'
+import { getPokemonStorage } from './utils.js';
 
 class GlobalTradeSystem extends PolymerElement {
   static get template() {
@@ -522,23 +523,6 @@ class GlobalTradeSystem extends PolymerElement {
     this.$['filter-length'].innerText = `${resultSize} results found`
   }
 
-  async readEveryEntry() {
-    const collection = await this.db.collection('badges').get()
-    collection.docs.forEach(doc => {
-      const {pokedex, species, type1, type2} = doc.data();
-      this.pokemon[doc.id] = {
-        pokedex,
-        type1,
-        type2,
-        species
-      }
-    })
-    console.log('Processed the world of Pokemon')
-    if (!window.localStorageDisabled) {
-      localStorage.pokemon = JSON.stringify(this.pokemon)
-    }
-  }
-
   populateAutocomplete(pokemonMap) {
     let html = ''
     for (const [id, value] of Object.entries(pokemonMap)) {
@@ -568,22 +552,8 @@ class GlobalTradeSystem extends PolymerElement {
     super.connectedCallback();
 
     // Populate the datalist for autocomplete
-    const dbCache = new Date().getTime() - 1000 * 60 * 60 * 24 * 7 // 1 week
-    if (!window.localStorageDisabled) {
-      if (!localStorage.pokemon || new Date(parseInt(localStorage.dbCache)) < dbCache) {
-        localStorage.pokemon = '{}'
-        localStorage.dbCache = new Date().getTime()
-        await this.readEveryEntry()
-      }
-      this.pokemon = JSON.parse(localStorage.pokemon)
-      this.populateAutocomplete(this.pokemon)
-    } else {
-      const snapshot = await this.db.collection('badges').get()
-      if (!snapshot.empty) {
-        this.pokemon = snapshot.docs.map(doc => doc.data())
-        this.populateAutocomplete(this.pokemon)
-      }
-    }
+    this.pokemon = await getPokemonStorage(this.db)
+    this.populateAutocomplete(this.pokemon)
 
     this.$['pokemon-looking-for'].oninput = () => {
       const pkmn = this.$['pokemon-looking-for'].value;
