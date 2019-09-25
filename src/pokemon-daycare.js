@@ -83,7 +83,7 @@ class DayCare extends PolymerElement {
   }
   async createListing() {
     this.$['btn-push'].disabled = true;
-    console.log('to send', this.species, 'with', this.heldItem);
+    console.log('to send', this.speciesId, 'with', this.heldItem);
 
     // Send to GTS
     const listing = {
