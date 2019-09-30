@@ -11,6 +11,12 @@ exports.create_user = functions.https.onRequest(async(request, response) => {
   const {userId, email} = JSON.parse(request.body)
 
   const usersRef = db.collection('users').doc(userId);
+  const userDoc = await usersRef.get()
+  if (userDoc.exists) {
+    response.status(403).send({
+      html: 'You are not allowed to do this!!! >:|'
+    })
+  }
   await usersRef.set({
     items: {
       pokeball: 5, // Start with 3 Pokeballs
@@ -132,10 +138,15 @@ exports.npc = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
 
   const doc = await db.collection('users').doc(userId).get()
+  if (!doc.exists) {
+    // You can't delete a non-existent account
+    throw new functions.https.HttpsError('failed-precondition', 'You cannot delete this account')
+  }
   const userData = doc.data()
   userData.ldap = ''
   await db.collection('users').doc(`npc-${userId}`).set(userData)
   await db.collection('users').doc(userId).delete()
+  await admin.auth().deleteUser(userId)
 
   return {
     html: 'You have reset your account.'
