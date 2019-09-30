@@ -1,6 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { getTradeHistory } from './gts';
+import { Badge } from './badge';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -15,6 +16,11 @@ exports.create_user = functions.https.onRequest(async(request, response) => {
   if (userDoc.exists) {
     response.status(403).send({
       html: 'You are not allowed to do this!!! >:|'
+    })
+  }
+  if (!email.includes('@google.com')) {
+    response.status(403).send({
+      html: `Sorry, only Google folks can do this. :'(`
     })
   }
   await usersRef.set({
@@ -182,7 +188,8 @@ exports.user_dowsing = functions.https.onCall(async (data, context) => {
 });
 
 function getBadgeNumber(badge) {
-  return parseInt(badge.substring(5))
+  const b = Badge.toBadge(badge)
+  return b.id
 }
 
 function insertIntoSet(sets, badge) {
