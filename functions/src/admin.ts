@@ -1,6 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { SHINY_LIST } from './pokemon';
+import { MEWTWO, MEW } from './game-config';
 const bucket = admin.storage().bucket()
 const db = admin.firestore();
 
@@ -387,7 +388,10 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
 })
 
 // Run the first Wednesday of every month
-exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 * */1 3').onRun(async (_) => {
+exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 1-7 */1 *').onRun(async (_) => {
+  // Verify it is Wednesday (3).
+  if (new Date().getDay() != 3) return;
+
   const users = await db.collection('users').get()
   for (let i = 0; i < users.docs.length; i++) {
     const doc = users.docs[i]
@@ -395,15 +399,15 @@ exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 * */1 3'
     const {currentBadges, hiddenItemsFound} = doc.data()
     if (!hiddenItemsFound || !currentBadges) continue;
 
-    if (!currentBadges.includes('potw-150') && hiddenItemsFound.includes('mKB5KRO0zXgdYRX5IT9u')) {
+    if (!currentBadges.includes('potw-150') && hiddenItemsFound.includes(MEWTWO)) {
       console.warn('User got rid of Mewtwo')
       needsUpdate = true
-      hiddenItemsFound.splice(hiddenItemsFound.indexOf('mKB5KRO0zXgdYRX5IT9u'), 1)
+      hiddenItemsFound.splice(hiddenItemsFound.indexOf(MEWTWO), 1)
     }
-    if (!currentBadges.includes('potw-151') && hiddenItemsFound.includes('RDYwoV8ZGOpBSdrp7vUc')) {
+    if (!currentBadges.includes('potw-151') && hiddenItemsFound.includes(MEW)) {
       console.warn('User got rid of Mew')
       needsUpdate = true
-      hiddenItemsFound.splice(hiddenItemsFound.indexOf('RDYwoV8ZGOpBSdrp7vUc'), 1)
+      hiddenItemsFound.splice(hiddenItemsFound.indexOf(MEW), 1)
     }
 
     if (needsUpdate) {
