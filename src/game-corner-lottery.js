@@ -50,7 +50,7 @@ class GameCornerLottery extends PolymerElement {
         <p id="results"></p>
     </div>
 
-    <div class="card">
+    <div class="card" style="display: none">
       <paper-button id="debug" raised>Debug your unique trades</paper-button>
     </div>
     `;
@@ -65,6 +65,7 @@ class GameCornerLottery extends PolymerElement {
       try {
         const res = await firebase.functions().httpsCallable('draw_lotto')()
         this.$.results.innerHTML = res.data.html
+        this.$.draw.disabled = false;
       } catch (e) {
         this.$.results.innerText = 'Something went wrong. ' + e
       }

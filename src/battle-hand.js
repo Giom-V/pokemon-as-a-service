@@ -274,6 +274,7 @@ class BattleBox extends PolymerElement {
       this.$['match-log'].innerText = res.data.match.matchLog
       this.$['match-record'].innerText = res.data.record
       console.log(res.data)
+      this.$['start-battle'].disabled = false
     }).catch(err => {
       this.$['start-battle'].innerText = 'Error'
       this.$['results'].style.display = 'block'
@@ -282,6 +283,7 @@ class BattleBox extends PolymerElement {
       this.$['hpbar-opponent'].style.display = 'none'
       this.$['match-log'].style.display = 'none'
       this.$['match-record'].style.display = 'none'
+      this.$['start-battle'].disabled = false
     })
   }
 

@@ -100,7 +100,7 @@ class DayCare extends PolymerElement {
       console.error(e)
       this.$['result'].innerText = e
     }
-    // this.$['btn-push'].disabled = false;
+    this.$['btn-push'].disabled = false;
     // Reset our globals
     this.species = ''
     this.heldItem = ''
