@@ -1,6 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { EOVERFLOW } from 'constants';
+import { Badge } from './badge';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -449,16 +450,20 @@ interface UseItemRequest {
 exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) => {
   const userId = context.auth.uid
   const {item, target, hours} = data
+  const simpleTarget = Badge.toSimpleString(target)
   console.log(`Use ${item} on ${target} at ${hours} hours`)
 
   const doc = await db.collection('users').doc(userId).get()
   if (!doc.exists) {
     throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
   }
+  if (!item) {
+    throw new functions.https.HttpsError('invalid-argument', 'Item does not exist');
+  }
 
   const {items, currentBadges} = doc.data()
 
-  if (itemTransformationMap[item] && itemTransformationMap[item].usable(target, currentBadges)) {
+  if (itemTransformationMap[item] && itemTransformationMap[item].usable(simpleTarget, currentBadges)) {
     if (!items[item] || items[item] <= 0) {
       console.error(item, 'is not available for this user')
       throw new functions.https.HttpsError('invalid-argument', 
@@ -474,14 +479,17 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
 
     const index = currentBadges.indexOf(target)
     let transform;
-    if (typeof itemTransformationMap[item].pokemon[target] === 'object') {
-      transform = itemTransformationMap[item].pokemon[target]
+    if (typeof itemTransformationMap[item].pokemon[simpleTarget] === 'object') {
+      transform = itemTransformationMap[item].pokemon[simpleTarget]
     } else {
       // Evaluate based on the time.
-      const evoFunction = itemTransformationMap[item].pokemon[target] as EvolutionEntryFunction
+      const evoFunction = itemTransformationMap[item].pokemon[simpleTarget] as EvolutionEntryFunction
       transform = evoFunction(hours)
     }
-    currentBadges[index] = transform.badge
+    const transformBadge = Badge.toBadge(transform.badge)
+    const currentBadge = Badge.toBadge(currentBadges[index])
+    currentBadge.id = transformBadge.id
+    currentBadges[index] = Badge.toString(currentBadge)
 
     await db.collection('users').doc(userId).update({
       items,
@@ -496,7 +504,6 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
     }
     await db.collection('items-history').add(itemEntry)
 
-    // As a temporary measure, invalidate the adventureLog
     try {
       itemEntry.timestamp = new Date().getTime()
       await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
@@ -509,7 +516,7 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
 
     return {
       html: `Congratulations! Your ${transform.name1} has evolved into ${transform.name2}!` +
-        `<br><img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${transform.badge}.png?alt=media" />`
+        `<br><img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${Badge.toString(currentBadge)}.png?alt=media" />`
     }
   } else {
     throw new functions.https.HttpsError('invalid-argument', 

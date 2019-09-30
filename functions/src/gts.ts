@@ -425,10 +425,14 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('unavailable', `Buyer does not have this Pokemon ${seekingPkmn}`);
     }
     const [merchantBadgeId] = merchantCurrentBadges.splice(merchantIndex, 1)
-    if (tradeEvolutionsMap[offeredPkmn] && tradeEvolutionsMap[offeredPkmn].valid(heldItem)) {
+    if (tradeEvolutionsMap[Badge.toSimpleString(offeredPkmn)] &&
+        tradeEvolutionsMap[Badge.toSimpleString(offeredPkmn)].valid(heldItem)) {
       // Evolve Pokemon first
       const tradeEvoDetails = tradeEvolutionsMap[offeredPkmn]
-      merchantCurrentBadges.push(tradeEvoDetails.badge)
+      const merchantBadge = Badge.toBadge(tradeEvoDetails.badge)
+      const offeredBadge = Badge.toBadge(offeredPkmn)
+      offeredBadge.id = merchantBadge.id
+      merchantCurrentBadges.push(Badge.toString(offeredBadge))
       html += `Instead of receiving ${tradeEvoDetails.name1}, a ${tradeEvoDetails.name2} arrived.<br>`
       if (tradeEvoDetails.consumesItem) {
         merchantItemToAdd = undefined
@@ -452,7 +456,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       } catch (e) {
         console.warn('User does not have an adventure log')
       }
-    } else if (tradeEvolutionsMap[offeredPkmn]) {
+    } else if (tradeEvolutionsMap[Badge.toSimpleString(offeredPkmn)]) {
       console.log(`${tradeId} - ${offeredPkmn} is in the evolution map, ` +
         `but is not a candidate to evolve. (${heldItem})`)
       merchantCurrentBadges.push(offeredPkmn)
@@ -479,10 +483,14 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     // Grant the other user a badge
     sellerCurrentBadges.splice(sellerCurrentBadges.indexOf(offeredPkmn), 1)
 
-    if (tradeEvolutionsMap[seekingPkmn] && tradeEvolutionsMap[seekingPkmn].valid(undefined)) {
+    if (tradeEvolutionsMap[Badge.toSimpleString(seekingPkmn)] &&
+        tradeEvolutionsMap[Badge.toSimpleString(seekingPkmn)].valid(undefined)) {
       // Evolve Pokemon first
       const tradeEvoDetails = tradeEvolutionsMap[seekingPkmn]
-      sellerCurrentBadges.push(tradeEvolutionsMap[seekingPkmn].badge)
+      const sellerBadge = Badge.toBadge(tradeEvoDetails.badge)
+      const seekingBadge = Badge.toBadge(seekingPkmn)
+      seekingBadge.id = sellerBadge.id
+      sellerCurrentBadges.push(Badge.toString(seekingBadge))
       html += `While you sent a ${tradeEvoDetails.name1}, ${tradeEvoDetails.name2} arrived instead.<br>`
       console.log(`${tradeId} Evolving your Pokemon as it leaves`)
       // Push to items database

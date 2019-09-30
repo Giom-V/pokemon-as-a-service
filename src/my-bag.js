@@ -10,6 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
+import { Badge } from './badge.util.js';
 
 class MyBag extends PolymerElement {
   static get template() {
@@ -318,7 +319,8 @@ class MyBag extends PolymerElement {
         this.useItem = item
         document.getElementById('use-item-on-title').innerText = item
         let html = '';
-        const usableBadges = this.currentBadges.filter(badge => itemsMap[this.useItem].usable(badge))
+        const usableBadges = this.currentBadges
+          .filter(badge => itemsMap[this.useItem].usable(Badge.toSimpleString(badge)))
         if (!usableBadges.length) {
           return `There is nothing you can do with this.`
         }
