@@ -772,8 +772,8 @@ exports.release = functions.https.onCall(async (data, context) => {
     const analysis = checkScripting(doc.data().releasedTimes)
     if (analysis) {
       console.log(`User ${userId} may be using a script to automate releasing`)
-      // Randomly do not assign them anything - 15% chance
-      if (Math.random() < 0.15) {
+      // Randomly do not assign them anything - 85% chance
+      if (Math.random() < 0.85) {
         item = ''
         console.log('There are consequences for this action')
       }
