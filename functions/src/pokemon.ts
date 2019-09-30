@@ -1,6 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from './badge';
+import { CLEAR_BELL } from './game-config';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -492,7 +493,6 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       guaranteedItem = 'tinymushroom'
     }
   } else if (pokeball === 'masterball') {
-    const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
     if (hiddenItemsFound.includes(CLEAR_BELL)) {
       group.push('potw-245')
     }
