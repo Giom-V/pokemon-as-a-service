@@ -141,17 +141,18 @@ class MyPokemon extends PolymerElement {
           }
         } else {
           const {hatch} = egg
-          if (hatch < 60 * 60) {
+          const hatchTime = hatch - (new Date().getTime() / 1000)
+          if (hatchTime < 60 * 60) {
             ageString = 'It is moving quite a bit.'
-          } else if (hatch < 60 * 60 * 24) {
+          } else if (hatchTime < 60 * 60 * 24) {
             ageString = 'It is moving a little bit.'
-          } else if (hatch < 60 * 60 * 48) {
+          } else if (hatchTime < 60 * 60 * 48) {
             ageString = 'It is moving sometimes.'
-          } else if (hatch < 60 * 60 * 72) {
+          } else if (hatchTime < 60 * 60 * 72) {
             ageString = 'It is moving occasionally.'
-          } else if (hatch < 60 * 60 * 96) {
+          } else if (hatchTime < 60 * 60 * 96) {
             ageString = 'It is moving infrequently.'
-          } else if (hatch < 60 * 60 * 120) {
+          } else if (hatchTime < 60 * 60 * 120) {
             ageString = 'It is moving rarely.'
           } else {
             ageString = 'It is not moving much right now.'
