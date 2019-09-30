@@ -102,10 +102,11 @@ const daycareItems: ItemMap = {
     return {itemConsumed: false}
   },
   firestone: (_) => {
-    return {hatchTime: DAY_S * 2, itemConsumed: true}
+    // Hatch in half the time
+    return {hatchTime: WEEK_S / 2, itemConsumed: true}
   },
   sunstone: (_) => {
-    return {hatchTime: DAY_S * 2, itemConsumed: true}
+    return {hatchTime: WEEK_S / 2, itemConsumed: true}
   },
   none: (_) => { return {itemConsumed: false} }
 }
@@ -135,7 +136,7 @@ interface DayCareDoc {
 exports.daycare = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
   const {speciesId} = data
-  const item = data.item || 'none'
+  const item = data.heldItem || 'none'
   let html = ''
 
   // Check the last time for the player
@@ -160,7 +161,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   if (!currentBadges.includes(speciesId)) {
     throw new functions.https.HttpsError('not-found', 'You do not have that Pokemon.')
   }
-  if (item && !items[item] && items[item] > 0) {
+  if (!items[item] || items[item] <= 0) {
     throw new functions.https.HttpsError('not-found', 'You do not have that item.')
   }
 
@@ -210,7 +211,8 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   }
 
   if (!father.eggGroup) {
-    html += 'Your Pokemon does not want to leave you.\n'
+    html += 'Your Pokemon quickly returned to you. It did not want to play with others.\n'
+    return { html }
   }
 
   const breedResult = compatibleEggGroup(mother.eggGroup, father.eggGroup)
@@ -253,7 +255,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     egg.species = specials.speciesId
   }
   if (specials.hatchTime) {
-    egg.hatch -= specials.hatchTime
+    egg.hatch = new Date().getTime() / 1000 + specials.hatchTime
   }
   if (specials.itemConsumed) {
     items[item] -= 1
