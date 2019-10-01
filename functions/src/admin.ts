@@ -83,7 +83,7 @@ async function listMajors(auth) {
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 58; i++) {
+  for (let i = 1; i <= 59; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -329,22 +329,7 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
 
   let output = ''
   const mailingListIds = {  // Update as needed
-    // 'potw-042',
-    // 'potw-043': 'Oddish',
-    // 'potw-044': 'Gloom',
-    // 'potw-045': 'Vileplume',
-    // 'potw-046': 'Paras',
-    // 'potw-047': 'Parasect',
-    // 'potw-048': 'Venonat',
-    // 'potw-049': 'Venomoth',
-    // 'potw-050': 'Diglett',
-    // 'potw-051': 'Dugtrio',
-    // 'potw-052': 'Meowth',
-    // 'potw-053': 'Persian',
-    // 'potw-055': 'Golduck',
-    // 'potw-056': 'Mankey',
-    'potw-057': 'Primeape',
-    'potw-058': 'Growlithe'
+    'potw-059': 'Arcanine',
   }
 
   for (const [mailingListId, mailingListSubject] of Object.entries(mailingListIds)) {

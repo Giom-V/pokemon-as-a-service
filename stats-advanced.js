@@ -8,7 +8,7 @@ const db = admin.firestore();
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
-const DATE = new Date('2019-09-17');
+const DATE = new Date('2019-09-24');
 
 (async function() {
   const userSnapshot = await db.collection('users').get()
@@ -37,9 +37,9 @@ const DATE = new Date('2019-09-17');
         } else {
           itemMap.set(item, items[item])
         }
-        if (item === 'masterball' && items[item] > 5) {
+        // if (item === 'masterball' && items[item] > 5) {
           // console.log(item, itemMap.get(item), items[item], doc.id)
-        }
+        // }
       })
   })
   
