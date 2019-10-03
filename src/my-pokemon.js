@@ -83,24 +83,7 @@ class MyPokemon extends PolymerElement {
           });
         })
       } else {
-        this.db.collection('badges').doc(badge).get().then(doc => {
-          const {pokedex, species, type1, type2} = doc.data();
-          this.pokemon[badge] = {
-            pokedex,
-            species,
-            type1,
-            type2
-          }
-          if (!window.localStorageDisabled) {
-            localStorage.pokemon = JSON.stringify(this.pokemon)
-          }
-          const badgeHtml = `<img src="${this.getPokemonBadge(badge)}" alt="${species}" title="${species}" />`;
-          this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
-            element.innerHTML = badgeHtml;
-          });
-        }).catch(err => {
-          console.error(err);
-        });
+        console.warn(`Pokemon badge ${badge} DNE`)
       }
     }
 
@@ -220,11 +203,11 @@ class MyPokemon extends PolymerElement {
     document.getElementById('dex-text').innerText = this.pokemon[badgeId].pokedex;
   }
 
-  ready() {
+  async ready() {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
-    this.pokemon = getPokemonStorage(this.db)
+    this.pokemon = await getPokemonStorage(this.db)
   }
 }
 

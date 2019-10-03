@@ -75,22 +75,7 @@ class MyPokedex extends PolymerElement {
       this.pokedexInfo(badge);
     }
     if (!this.pokemon[badge]) {
-      try {
-        const doc = await this.db.collection('badges').doc(badge).get()
-        const {pokedex, species, type1, type2} = doc.data();
-        this.pokemon[badge] = {
-          pokedex,
-          type1,
-          type2,
-          species
-        }
-        this.$[`${region}-pokemon`].querySelector(`#badge-${badge} img`).alt = species
-        if (!window.localStorageDisabled) {
-          localStorage.pokemon = JSON.stringify(this.pokemon)
-        }
-      } catch(err) {
-        console.error(err);
-      };
+      console.warn(`Pokemon ${badge} is not defined`)
     } else {
       this.$[`${region}-pokemon`].querySelector(`#badge-${badge} img`).alt = this.pokemon[badge].species
     }
@@ -186,22 +171,7 @@ class MyPokedex extends PolymerElement {
 
       const badge = `potw-${id}`
       if (!this.pokemon[badge]) {
-        try {
-          const doc = await this.db.collection('badges').doc(badge).get()
-          const {pokedex, species, type1, type2} = doc.data();
-          this.pokemon[badge] = {
-            pokedex,
-            species,
-            type1,
-            type2,
-          }
-          
-          if (!window.localStorageDisabled) {
-            localStorage.pokemon = JSON.stringify(this.pokemon)
-          }
-        } catch(err) {
-          console.error(err);
-        };
+        console.warn(`Badge ${badge} DNE`)
       }
       window.requestAnimationFrame(() => {
         this.$[`${region}-pokemon`].querySelector(`#badge-${badge} img`).alt = this.pokemon[badge].species

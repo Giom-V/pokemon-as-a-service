@@ -36,7 +36,7 @@ class MyPokemonDuplicates extends PolymerElement {
   }
 
   updatePokemon(userData) {
-    const {currentBadges, eggs, settings} = userData;
+    const {currentBadges, settings} = userData;
 
     if (settings && settings.pokeindex) {
       currentBadges.sort()
@@ -55,22 +55,7 @@ class MyPokemonDuplicates extends PolymerElement {
           });
         })
       } else {
-        this.db.collection('badges').doc(badge).get().then(doc => {
-          const {pokedex, species} = doc.data();
-          this.pokemon[badge] = {
-            pokedex,
-            species,
-            type1,
-            type2,
-          }
-          localStorage.pokemon = JSON.stringify(this.pokemon)
-          const badgeHtml = `<img src="${this.getPokemonBadge(badge)}" alt="${species}" title="${species}" />`;
-          this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
-            element.innerHTML = badgeHtml;
-          });
-        }).catch(err => {
-          console.error(err);
-        });
+        console.warn(`Pokemon badge ${badge} DNE`)
       }
     }
 
@@ -123,12 +108,7 @@ class MyPokemonDuplicates extends PolymerElement {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
-    const dbCache = new Date().getTime() - 1000 * 60 * 60 * 24 * 7 // 1 week
-    if (!localStorage.pokemon || new Date(localStorage.dbCache) < dbCache) {
-      localStorage.pokemon = '{}'
-      localStorage.dbCache = new Date().getTime()
-    }
-    this.pokemon = JSON.parse(localStorage.pokemon)
+    this.pokemon = await getPokemonStorage(this.db)
   }
 }
 

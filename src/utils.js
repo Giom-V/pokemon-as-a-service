@@ -20,14 +20,22 @@ async function readEveryEntry(db) {
 }
 
 export async function getPokemonStorage(db) {
+  if (isNaN(parseInt(localStorage.dbCache))) {
+    localStorage.dbCache = 0
+  }
   if (!window.localStorageDisabled) {
     if (!localStorage.pokemon || localStorage.pokemon == '{}' ||
-        new Date(parseInt(localStorage.dbCache)) < dbCache) {
+        new Date(parseInt(localStorage.dbCache)) < new Date(dbCache)) {
       localStorage.pokemon = '{}'
       localStorage.dbCache = new Date().getTime()
       return await readEveryEntry(db)
     } else {
-      return JSON.parse(localStorage.pokemon)
+      const pokemon = JSON.parse(localStorage.pokemon)
+      if (!pokemon['potw-251']) {
+        // We don't have them all
+        return await readEveryEntry(db)
+      }
+      return pokemon
     }
   }
   return await readEveryEntry(db)
