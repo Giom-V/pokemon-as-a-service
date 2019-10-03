@@ -3,6 +3,7 @@ import * as admin from 'firebase-admin'
 import { Badge } from './badge';
 import { Transaction } from '@google-cloud/firestore';
 import { SHINY_LIST } from './pokemon';
+import { document } from 'firebase-functions/lib/providers/firestore';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -127,16 +128,39 @@ interface DayCareDoc {
   userId: string,
   motherSpeciesId: string,
   fatherSpeciesId: string,
-  item: string,
+  item?: string,
   timestamp: FirebaseFirestore.FieldValue,
   eggProduced?: string,
   evolution?: boolean
 }
 
+export async function getDayCareHistory(userId) {
+  // Either get from adventure log or populate from collection
+  const userCollection = await db.collection('users').doc(userId) 
+    .collection('adventureLog').doc('dayCare').get()
+  
+  if (userCollection.exists) {
+    return { daycare: userCollection.data() }
+  }
+
+  const daycareCollection = await db.collection('dayCare')
+    .where('userId', '==', userId)
+    .orderBy('timestamp', 'asc')
+    .get()
+
+  const daycare = daycareCollection.docs.map(doc => {
+    return {...doc.data(), id: doc.id}
+  })
+
+  // Update db
+  await userCollection.ref.set({ daycare })
+  return { daycare }
+}
+
 exports.daycare = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
   const {speciesId} = data
-  const item = data.heldItem || 'none'
+  const item = data.heldItem
   let html = ''
 
   // Check the last time for the player
@@ -161,7 +185,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   if (!currentBadges.includes(speciesId)) {
     throw new functions.https.HttpsError('not-found', 'You do not have that Pokemon.')
   }
-  if (!items[item] || items[item] <= 0) {
+  if (item && !items[item] || items[item] <= 0) {
     throw new functions.https.HttpsError('not-found', 'You do not have that item.')
   }
 
@@ -178,7 +202,10 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   const mother = motherDoc.data() as PokemonDoc
   const father = fatherDoc.data() as PokemonDoc
 
-  const specials = daycareItems[item](speciesId)
+  const specials = (() => {
+    if (daycareItems[item]) return daycareItems[item](speciesId)
+    return daycareItems['none'](speciesId)
+  })()
   if (!specials.shiny && SHINY_LIST.includes(speciesId) && Math.random() < SHINY_RATE) {
     specials.shiny = true
   }
@@ -222,11 +249,16 @@ exports.daycare = functions.https.onCall(async (data, context) => {
       motherSpeciesId,
       fatherSpeciesId: speciesId,
       userId,
-      item,
       evolution: performEvolution,
       timestamp: FieldValue.serverTimestamp(),
     }
+    if (item) {
+      record.item = item
+    }
     await db.collection('dayCare').add(record)
+    await db.collection('users').doc(userId).collection('adventureLog').doc('dayCare').update({
+      daycare: FieldValue.arrayUnion(record)
+    })
     return {
       html: html + `Your Pokemon is doing well. It doesn't seem to like playing with the others though.`
     }
@@ -280,12 +312,17 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     motherSpeciesId,
     fatherSpeciesId: speciesId,
     userId,
-    item,
     timestamp: FieldValue.serverTimestamp(),
     evolution: performEvolution,
     eggProduced: egg.species
   }
+  if (item) {
+    record.item = item
+  }
   await db.collection('dayCare').add(record)
+  await db.collection('users').doc(userId).collection('adventureLog').doc('dayCare').update({
+    daycare: FieldValue.arrayUnion(record)
+  })
 
   return {
     html: html + 'Your Pokemon was playing and something amazing happened. An egg was found! ' +
