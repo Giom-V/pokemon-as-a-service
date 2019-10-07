@@ -299,12 +299,18 @@ class GlobalTradeSystem extends PolymerElement {
       document.getElementById('gts-disambiguation-text').innerHTML = 'Click a Pokemon to finalize trade.<br>'
       set.forEach(badgeId => {
         const disambiguationImage = document.createElement("img")
+        disambiguationImage.dataset.badgeId = badgeId
         disambiguationImage.src = this.getPokemonBadge(badgeId)
         disambiguationImage.style.cursor = "pointer"
         disambiguationImage.style.marginRight = "24px"
-        disambiguationImage.onclick = () => {
+        disambiguationImage.onclick = (event) => {
           document.getElementById('gts-disambiguation-text').innerHTML = 'Sending Pokemon...'
-          this.completeTransaction(tradeId, badgeId)
+          const tradeSpeciesId = event.currentTarget.dataset.badgeId
+          if (!tradeSpeciesId) {
+            alert('This should never happen.')
+            return;
+          }
+          this.completeTransaction(tradeId, tradeSpeciesId)
         }
         document.getElementById('gts-disambiguation-text').appendChild(disambiguationImage)
       })
