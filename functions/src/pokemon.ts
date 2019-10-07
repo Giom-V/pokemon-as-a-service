@@ -453,6 +453,12 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     console.error('No pokeballs found');
     throw new functions.https.HttpsError('out-of-range', 'No Pokeballs found');
   }
+  // Check that the player has not captured too many Pokemon.
+  // If they exceed the 1MB doc limit, bad things can happen.
+  if (duplicates && currentBadges.length > 750) {
+    throw new functions.https.HttpsError('out-of-range',
+      'You have caught so many Pokemon, we are worried about them becoming endangered!')
+  }
 
   /* HERE IS WHERE WE CAN INSERT SCENARIO-SPECIFIC POKEMON */
   const now = new Date()
@@ -552,7 +558,8 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     holdItem = HOLD_ITEMS[selectedPokemon]
   }
 
-  if (holdItem) {
+  // If the user is suspected to be running a script, they will never get a held item
+  if (holdItem && !checkScripting(doc.data().releasedTimes)) {
     // Hold item!
     if (items[holdItem]) {
       items[holdItem]++
@@ -575,19 +582,19 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
   if (holdItem) {
     html += `<br>It was holding a <strong>${holdItem}</strong>! You placed it in your bag.<br><br>`
   }
-  html += `${details.species} was sent to the PC!<br><br>
-
-    ${details.species}'s information was added to the Pokedex:<br>
+  html += `${details.species} was sent to the PC!`
+  const pokedex = `${details.species}'s information was added to the Pokedex:<br>
     <em>${details.pokedex}</em>
     `
   return {
-    html
+    html, pokedex
   }
 })
 
-function checkScripting(releasedTimes) {
+const MAX_LENGTH = 5
+export function checkScripting(releasedTimes) {
   const THRESHOLD = 60000 // 1 min
-  if (releasedTimes && releasedTimes.length >= 5) {
+  if (releasedTimes && releasedTimes.length >= MAX_LENGTH) {
     let base = releasedTimes[0]
     let sum = 0
     for (const step of releasedTimes) {
@@ -626,7 +633,6 @@ exports.release = functions.https.onCall(async (data, context) => {
   releasedBadges.push(pokemon)
   currentBadges.splice(spliceIndex, 1)
 
-  const MAX_LENGTH = 5
   const rewardUltra = [
     'potw-003',
     'potw-006',

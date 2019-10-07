@@ -124,6 +124,9 @@ class PokeEncounters extends PolymerElement {
           </div>
         </div>
 
+        <paper-toggle-button id="duplicates">Catch Pokemon you already have</paper-toggle-button>
+        <br>
+
         <paper-button raised id="btn-throw" class="hidden">
             <img src$="{{selectedItem.src}}" />
             Use a {{selectedItem.title}}
@@ -265,11 +268,17 @@ class PokeEncounters extends PolymerElement {
     this.$['encounter-response'].innerHTML = 'Throwing into the grass...';
 
     firebase.functions().httpsCallable('throw')({
-      pokeball
+      pokeball,
+      duplicates: this.$['duplicates'].checked,
     })
     .then(res => {
       console.log(res.data)
-      this.$['encounter-response'].innerHTML = res.data.html
+      if (this.$['duplicates'].checked) {
+        // Don't add info to the Pokedex since they're a duplicate
+        this.$['encounter-response'].innerHTML = res.data.html
+      } else {
+        this.$['encounter-response'].innerHTML = `${res.data.html}<br><br>${res.data.pokedex}`
+      }
     }).catch(err => {
       console.error(err)
       this.$['encounter-response'].innerHTML = err.message
