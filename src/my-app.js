@@ -22,6 +22,7 @@ import '@polymer/iron-pages/iron-pages.js';
 import '@polymer/iron-selector/iron-selector.js';
 import '@polymer/paper-button/paper-button.js';
 import '@polymer/paper-dialog/paper-dialog.js';
+import '@polymer/paper-icon-button/paper-icon-button.js';
 import '@polymer/paper-toggle-button/paper-toggle-button.js';
 
 import './my-icons.js';
@@ -46,8 +47,14 @@ class MyApp extends PolymerElement {
           display: block;
         }
 
-        app-drawer-layout:not([narrow]) [drawer-toggle] {
+        app-drawer-layout [drawer-toggle] {
           display: none;
+        }
+
+        @media (max-width: 640px) {
+          app-drawer-layout [drawer-toggle] {
+            display: block;
+          }
         }
 
         app-drawer {
@@ -123,7 +130,7 @@ class MyApp extends PolymerElement {
 
           <app-header slot="header" condenses="" reveals="" effects="waterfall">
             <app-toolbar>
-              <paper-icon-button icon="my-icons:menu" drawer-toggle=""></paper-icon-button>
+              <paper-icon-button icon="my-icons:menu" drawer-toggle="drawer" id="dwr-btn"></paper-icon-button>
               <div main-title="">Pokemon Let's Google</div>
               <paper-button id='btn-logout' raised>Logout</paper-button>
             </app-toolbar>
@@ -381,6 +388,13 @@ class MyApp extends PolymerElement {
         // An error happened.
         window.location.reload();
       });
+    };
+
+    const drawer = this.$['drawer'];
+    this.$['dwr-btn'].onclick = () => {
+      requestAnimationFrame(() => {
+        drawer.open();
+      })
     };
 
     // Reauthenticate a user
