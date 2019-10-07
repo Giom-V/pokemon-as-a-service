@@ -355,12 +355,23 @@ const HOLD_ITEMS = {
 
 const SHINY_RATE = 1/1024
 export const SHINY_LIST = [
+  'potw-001',  // Bulbasaur
+  'potw-002',  // Ivysaur
+  'potw-003',  // Venusaur
+  'potw-004',  // Charmander
+  'potw-005',  // Charmeleon
+  'potw-006',  // Charizard
+  'potw-007',  // Squirtle
+  'potw-008',  // Wartortle
+  'potw-009',  // Blastoise
   'potw-025',  // Pikachu
   'potw-026',  // Raichu
   'potw-081',  // Magnemite
   'potw-082',  // Magneton
+  'potw-115',  // Kangaskhan
   'potw-129',  // Magikarp
   'potw-130',  // Gyarados
+  'potw-142',  // Aerodactyl
   'potw-163',  // Hoothoot
   'potw-164',  // Noctowl
   'potw-172',  // Pichu
