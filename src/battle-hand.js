@@ -272,6 +272,7 @@ class BattleBox extends PolymerElement {
       this.$['match-species'].src = this.getPokemonBadge(res.data.species)
       this.$['match-opponent'].src = this.getPokemonBadge(res.data.opponent)
       this.$['match-log'].innerText = res.data.match.matchLog
+      this.$['match-record'].style.display = 'block'
       this.$['match-record'].innerText = res.data.record
       console.log(res.data)
       this.$['start-battle'].disabled = false
