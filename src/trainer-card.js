@@ -88,6 +88,7 @@ class TrainerCard extends PolymerElement {
         <paper-button id="al-battlebox">Regenerate Battle Box History</paper-button>
         <paper-button id="al-gts">Regenerate Trade History</paper-button>
         <paper-button id="al-itemhistory">Regenerate Item Usage History</paper-button>
+        <paper-button id="al-pokemon">Regenerate local Pokemon database cache</paper-button>
       </div>
 
       <div class="card">
@@ -228,6 +229,13 @@ class TrainerCard extends PolymerElement {
       await firebase.functions().httpsCallable('user_adventurelog_clear')({
         field: 'itemHistory'
       })
+      this.$['al-itemhistory'].disabled = false
+    }
+
+    this.$['al-pokemon'].onclick = async () => {
+      this.$['al-itemhistory'].disabled = true
+      localStorage.dbCache = 0
+      localStorage.pokemon = {}
       this.$['al-itemhistory'].disabled = false
     }
 
