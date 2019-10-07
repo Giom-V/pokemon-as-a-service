@@ -258,9 +258,10 @@ class GlobalTradeSystem extends PolymerElement {
       window.requestAnimationFrame(() => {
         for (const id of Object.keys(this.gtsEntries)) {
           if (!this.$.listings.querySelector(`#btn-${id}`)) continue
-          this.$.listings.querySelector(`#btn-${id}`).onclick = () => {
+          this.$.listings.querySelector(`#btn-${id}`).onclick = async () => {
             this.$.listings.querySelector(`#btn-${id}`).disabled = true;
-            this.makeTransaction(id);
+            await this.makeTransaction(id);
+            this.$.listings.querySelector(`#btn-${id}`).disabled = false;
           };
         }
         // Show how trade entry relates to your current party
@@ -300,6 +301,7 @@ class GlobalTradeSystem extends PolymerElement {
         const disambiguationImage = document.createElement("img")
         disambiguationImage.src = this.getPokemonBadge(badgeId)
         disambiguationImage.style.cursor = "pointer"
+        disambiguationImage.style.marginRight = "24px"
         disambiguationImage.onclick = () => {
           document.getElementById('gts-disambiguation-text').innerHTML = 'Sending Pokemon...'
           this.completeTransaction(tradeId, badgeId)
