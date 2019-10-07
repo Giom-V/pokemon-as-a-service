@@ -76,7 +76,7 @@ async function listMajors(auth) {
     'potw-201-x',
     'potw-201-y',
     'potw-201-z',
-    ...SHINY_LIST
+    ...SHINY_LIST.map(simple => `${simple}-shiny`)
   ]
   for (let i = 1; i <= 251; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
