@@ -3,7 +3,6 @@ import * as admin from 'firebase-admin'
 import { Badge } from './badge';
 import { Transaction } from '@google-cloud/firestore';
 import { SHINY_LIST } from './pokemon';
-import { document } from 'firebase-functions/lib/providers/firestore';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -129,7 +128,7 @@ interface DayCareDoc {
   motherSpeciesId: string,
   fatherSpeciesId: string,
   item?: string,
-  timestamp: FirebaseFirestore.FieldValue,
+  timestamp: FirebaseFirestore.FieldValue | number,
   eggProduced?: string,
   evolution?: boolean
 }
@@ -256,9 +255,19 @@ exports.daycare = functions.https.onCall(async (data, context) => {
       record.item = item
     }
     await db.collection('dayCare').add(record)
-    await db.collection('users').doc(userId).collection('adventureLog').doc('dayCare').update({
-      daycare: FieldValue.arrayUnion(record)
-    })
+
+    const adventureLog = await db.collection('users').doc(userId)
+      .collection('adventureLog').doc('dayCare').get()
+    record.timestamp = new Date().getTime()
+    if (adventureLog.exists) {
+      await adventureLog.ref.update({
+        daycare: FieldValue.arrayUnion(record)
+      })
+    } else {
+      await adventureLog.ref.set({
+        daycare: await getDayCareHistory(userId)
+      })
+    }
     return {
       html: html + `Your Pokemon is doing well. It doesn't seem to like playing with the others though.`
     }
@@ -320,9 +329,19 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     record.item = item
   }
   await db.collection('dayCare').add(record)
-  await db.collection('users').doc(userId).collection('adventureLog').doc('dayCare').update({
-    daycare: FieldValue.arrayUnion(record)
-  })
+  
+  const adventureLog = await db.collection('users').doc(userId)
+      .collection('adventureLog').doc('dayCare').get()
+  record.timestamp = new Date().getTime()
+  if (adventureLog.exists) {
+    await adventureLog.ref.update({
+      daycare: FieldValue.arrayUnion(record)
+    })
+  } else {
+    await adventureLog.ref.set({
+      daycare: await getDayCareHistory(userId)
+    })
+  }
 
   return {
     html: html + 'Your Pokemon was playing and something amazing happened. An egg was found! ' +

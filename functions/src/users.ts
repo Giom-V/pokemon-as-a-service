@@ -2,6 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { getTradeHistory } from './gts';
 import { Badge } from './badge';
+import { getDayCareHistory } from './day-care';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -303,6 +304,12 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
     if (offeredPkmn) insertIntoSet(pokemonSet, offeredPkmn)
     if (seekingPkmn) insertIntoSet(pokemonSet, seekingPkmn)
   })
+
+  const {daycare} = await getDayCareHistory(userId)
+  daycare.forEach(momentcare => {
+    insertIntoSet(pokemonSet, momentcare.fatherSpeciesId)
+  })
+
   console.log(pokemonSet)
 
   const kanto = Array.from(pokemonSet.kanto)
