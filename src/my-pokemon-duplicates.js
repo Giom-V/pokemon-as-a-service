@@ -104,7 +104,7 @@ class MyPokemonDuplicates extends PolymerElement {
     };
   }
 
-  ready() {
+  async ready() {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();

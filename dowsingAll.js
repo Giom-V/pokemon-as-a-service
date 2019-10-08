@@ -10,25 +10,25 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '2DulmrTBgnrVv4UCHOW5',
-  '2krrcXJrxtdEc1RBuYOn',
-  '422L4Q6lSqXEHgfAHvF2',
-  'B4f3nLaP02MmXWlmQO17',
-  'CZNjp7cIBC8uwTDGUQbs',
-  'DcDDSp5tBPbqN21Qc02q',
-  'IqwsygVD7PDegTg2eZGZ',
-  'KzQC0dFtcpQbdcSrah4N',
-  'LWNQ9la4H837b0NJHFBc',
-  'N0jHoqqCBZTDyXKFdkE9',
-  'O8HDbwg2TFROuuJnOWpm',
-  'WdxGvrEmM9qL5o828q3B',
-  'fjlJBPnYwKZPxybODiFB',
-  'r0kSwlcgPLaHVpWhqYRN',
-  'r8qyAQavFBAlhXetSik0',
-  't8XSdZZeGA1eLHVkNaVL',
-  'uCy7s32xhyfNhBX0lJkD',
-  'uUnDQFTrIZQKflbDsBy8',
-  'vFXpLQAmTHoPYEqQkDrQ',
+  '0I2i3A6fSBkJf7Edm4Li',
+  '1e9GhEuUnxYjcwc1bTwB',
+  '6DwaWnMVyId4ToAYH8hw',
+  'DmssOGWv6rmZRvbASVAW',
+  'Enb2fG2P1zifhDzit62R',
+  'FtGiEN24hWHIJOIXcKE2',
+  'I0cvbBfnOtYPgUxbzozd',
+  'IoXQsS1s2voLImvfJjFR',
+  'UggSQ37ln7oY2YtPdb0q',
+  'cKxYKHQbK79O3FCyE6gV',
+  'eQMNnW4SMVk88ntxFsfK',
+  'iN7CeuNHZaqdCPGolbJD',
+  'j3GogUVw5jFe0yDjmrFM',
+  'jqLz9cMXBU3s7gD7E2AK',
+  'lBIXMJsnQ01CHNYZky5w',
+  'rwkYHayAhwe18DosMAXO',
+  'w0auxcl0APnzgMsK0xPB',
+  'wfOaQV6hgEEVh8IB38UC',
+  'xbOppIxShRGlHdqrd4GB',
 ];
 
 // Cycle apricorn items weekly
@@ -39,36 +39,36 @@ const inactive = [
 const active = [
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-202',
+  encounter: 'potw-229',
 }, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-119',
+  encounter: 'potw-120',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-074'
+  encounter: 'potw-098'
 }, {
   badge: 'potw-encounter-surfing',
-  encounter: 'potw-195',
+  encounter: 'potw-072',
 }, {
   badge: 'potw-location-cave',
-  encounter: 'potw-082',
+  encounter: 'potw-218',
 }, {
   badge: 'potw-encounter-headbutt',
-  encounter: 'potw-205'
+  encounter: 'potw-015'
 }, {
   badge: 'potw-encounter-egg',
-  egg: 'potw-175'
+  egg: 'potw-236'
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
 },
+// {
+//   badge: 'potw-item-competitionball',
+//   item: 'competitionball'
+// },
 {
-  badge: 'potw-item-competitionball',
-  item: 'competitionball'
-},
-{
-  badge: 'potw-item-yellowapricorn',
-  item: 'moonball'
+  badge: 'potw-item-greenapricorn',
+  item: 'friendball'
 },
 /*
 {
@@ -105,6 +105,10 @@ const active = [
 {
   badge: 'potw-item-safariball',
   item: 'safariball'
+},
+{
+  badge: 'potw-fossil-amber',
+  encounter: 'potw-142',
 },
 /*
 {
