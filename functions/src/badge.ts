@@ -14,7 +14,7 @@ export class Badge implements IBadge {
   static toBadge(badgeString: string): IBadge {
     const [potw, id, ...params] = badgeString.split('-')
     const badge: IBadge = {
-    id: parseInt(id),
+      id: parseInt(id),
       form: params.filter(param => { 
         return param !== 'shiny' && param !== 'male' && param !== 'female'
       })[0] || '',

@@ -3,10 +3,10 @@ import * as admin from 'firebase-admin'
 import { getTradeHistory } from './gts';
 import { Badge } from './badge';
 import { getDayCareHistory } from './day-care';
+import * as Utils from './utils';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
-const Utils = require('./utils')
 
 exports.create_user = functions.https.onRequest(async(request, response) => {
   Utils.middleware(response)
@@ -190,24 +190,29 @@ exports.user_dowsing = functions.https.onCall(async (data, context) => {
   }
 });
 
-function getBadgeNumber(badge) {
+function getBadgeNumber(badge: string): number {
   const b = Badge.toBadge(badge)
   return b.id
 }
 
-function insertIntoSet(sets, badge) {
+function insertIntoSet(sets: PokedexSet, badge: string) {
   const id = getBadgeNumber(badge)
   if (id <= 151) {
-    sets.kanto.add(badge)
+    sets.kanto.add(id)
   } else if (id <= 251) {
-    sets.johto.add(badge)
+    sets.johto.add(id)
   }
+}
+
+interface PokedexSet {
+  kanto: Set<number>
+  johto: Set<number>
 }
 
 exports.user_pokedex = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
 
-  const pokemonSet = {
+  const pokemonSet: PokedexSet = {
     kanto: new Set(),
     johto: new Set(),
   }
@@ -307,9 +312,11 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
   })
 
   const {daycare} = await getDayCareHistory(userId)
-  daycare.forEach(momentcare => {
-    insertIntoSet(pokemonSet, momentcare.fatherSpeciesId)
-  })
+  if (daycare) {
+    daycare.forEach(momentcare => {
+      insertIntoSet(pokemonSet, momentcare.fatherSpeciesId)
+    })
+  }
 
   console.log(pokemonSet)
 
