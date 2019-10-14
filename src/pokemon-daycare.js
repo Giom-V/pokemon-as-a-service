@@ -10,7 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import { Badge } from './badge.util'
+import * as Sprite from './sprites.js';
 
 class DayCare extends PolymerElement {
   static get template() {
@@ -146,7 +146,7 @@ class DayCare extends PolymerElement {
     this.$['bag'].innerHTML = ''
     for (const [key, value] of Object.entries(items)) {
       if (value > 0) {
-        this.$['bag'].innerHTML += `<img src="${this.getItemIcon(key)}" title="${key}" />&emsp;`
+        this.$['bag'].innerHTML += `<img src="${Sprite.item(key)}" title="${key}" />&emsp;`
       }
     }
 
@@ -162,11 +162,6 @@ class DayCare extends PolymerElement {
         }
       })
     })
-  }
-
-  getItemIcon(key) {
-    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
-      `potw-item-${key}.png?alt=media`
   }
 
   updateListing() {

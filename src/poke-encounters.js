@@ -10,6 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
+import * as Sprite from './sprites.js';
 
 class PokeEncounters extends PolymerElement {
   static get template() {
@@ -230,24 +231,20 @@ class PokeEncounters extends PolymerElement {
     // Nop
   }
 
-  getItemIcon(key) {
-    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-${key}.png?alt=media`;
-  }
-
   loadPokeballIcons() {
-    this.$['item-icon-pokeball'].src = this.getItemIcon('pokeball');
-    this.$['item-icon-greatball'].src = this.getItemIcon('greatball');
-    this.$['item-icon-ultraball'].src = this.getItemIcon('ultraball');
-    this.$['item-icon-masterball'].src = this.getItemIcon('masterball');
-    this.$['item-icon-safariball'].src = this.getItemIcon('safariball');
-    this.$['item-icon-fastball'].src = this.getItemIcon('fastball');
-    this.$['item-icon-friendball'].src = this.getItemIcon('friendball');
-    this.$['item-icon-heavyball'].src = this.getItemIcon('heavyball');
-    this.$['item-icon-levelball'].src = this.getItemIcon('levelball');
-    this.$['item-icon-loveball'].src = this.getItemIcon('loveball');
-    this.$['item-icon-lureball'].src = this.getItemIcon('lureball');
-    this.$['item-icon-moonball'].src = this.getItemIcon('moonball');
-    this.$['item-icon-competitionball'].src = this.getItemIcon('competitionball');
+    this.$['item-icon-pokeball'].src = Sprite.item('pokeball');
+    this.$['item-icon-greatball'].src = Sprite.item('greatball');
+    this.$['item-icon-ultraball'].src = Sprite.item('ultraball');
+    this.$['item-icon-masterball'].src = Sprite.item('masterball');
+    this.$['item-icon-safariball'].src = Sprite.item('safariball');
+    this.$['item-icon-fastball'].src = Sprite.item('fastball');
+    this.$['item-icon-friendball'].src = Sprite.item('friendball');
+    this.$['item-icon-heavyball'].src = Sprite.item('heavyball');
+    this.$['item-icon-levelball'].src = Sprite.item('levelball');
+    this.$['item-icon-loveball'].src = Sprite.item('loveball');
+    this.$['item-icon-lureball'].src = Sprite.item('lureball');
+    this.$['item-icon-moonball'].src = Sprite.item('moonball');
+    this.$['item-icon-competitionball'].src = Sprite.item('competitionball');
   }
 
   readyPokeball(element) {

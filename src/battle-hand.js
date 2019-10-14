@@ -10,7 +10,8 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import { Badge } from './badge.util'
+import { Badge } from './badge.js'
+import * as Sprite from './sprites.js'
 
 class BattleBox extends PolymerElement {
   static get template() {
@@ -164,9 +165,9 @@ class BattleBox extends PolymerElement {
 
     let pokemonList = '';
     for (const badge of validBadges) {
-      pokemonList += `<div class="badge-${badge} badge"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/></div>`
+      pokemonList += `<div class="badge-${badge} badge">${Sprite.img(Sprite.item('pokeball'))}</div>`
 
-      const url = this.getPokemonBadge(badge)
+      const url = Sprite.pkmn(badge)
 
       this.db.collection('badges').doc(badge).get().then(doc => {
         const {pokedex, species} = doc.data();
@@ -210,10 +211,6 @@ class BattleBox extends PolymerElement {
         };
       })
     }
-  }
-
-  getPokemonBadge(badgeId) {
-    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`
   }
 
   getRecord() {
@@ -269,8 +266,8 @@ class BattleBox extends PolymerElement {
         this.$['hp-opponent'].style.backgroundColor = 'orange'
       }
 
-      this.$['match-species'].src = this.getPokemonBadge(res.data.species)
-      this.$['match-opponent'].src = this.getPokemonBadge(res.data.opponent)
+      this.$['match-species'].src = Sprite.pkmn(res.data.species)
+      this.$['match-opponent'].src = Sprite.pkmn(res.data.opponent)
       this.$['match-log'].innerText = res.data.match.matchLog
       this.$['match-record'].style.display = 'block'
       this.$['match-record'].innerText = res.data.record

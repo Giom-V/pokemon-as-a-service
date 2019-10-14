@@ -10,6 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
+import * as Sprite from './sprites.js';
 
 class TrainerCard extends PolymerElement {
   static get template() {
@@ -130,14 +131,13 @@ class TrainerCard extends PolymerElement {
         return itemA.badge.localeCompare(itemB.badge) 
       })
       items.forEach(hiddenItem => {
+        const htmlOut = `<a href='/dowsing?${hiddenItem.id}'>` +
+          `<img src='${Sprite.badge(hiddenItem.badge)}' />` +
+          `</a>`
         if (hiddenItem.keyItem) {
-          this.$['key-items-found'].innerHTML += `<a href='/dowsing?${hiddenItem.id}'>` +
-            `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${hiddenItem.badge}.png?alt=media' />` +
-            `</a>`
+          this.$['key-items-found'].innerHTML += htmlOut
         } else {
-          this.$['items-found'].innerHTML += `<a href='/dowsing?${hiddenItem.id}'>` +
-            `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${hiddenItem.badge}.png?alt=media' />` +
-            `</a>`
+          this.$['items-found'].innerHTML += htmlOut
         }
       })
 

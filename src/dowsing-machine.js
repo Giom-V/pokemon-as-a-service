@@ -10,6 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
+import * as Sprite from './sprites.js'
 
 class DowsingMachine extends PolymerElement {
   static get template() {
@@ -34,7 +35,7 @@ class DowsingMachine extends PolymerElement {
 
       <div class="card" id="card">
         Scanning the area with the dowsing machine...<br>
-        <img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/Key_Dowsing_MCHN_Sprite.png?alt=media" />
+        ${Sprite.img(Sprite.DOWSING_MCHN)}
       </div>
     `;
   }

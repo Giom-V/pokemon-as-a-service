@@ -10,7 +10,8 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import { Badge } from './badge.util.js';
+import { Badge } from './badge.js';
+import * as Sprite from './sprites.js';
 
 class MyBag extends PolymerElement {
   static get template() {
@@ -162,7 +163,7 @@ class MyBag extends PolymerElement {
           `<img id="item-icon-${key}" class="item-icon" src="#" alt="${key}" />` +
           `x${value}</div>`;
 
-        const url = await this.getItemIcon(key)
+        const url = Sprite.item(key)
         this.items[key] = { url }
         window.requestAnimationFrame(() => {
           this.$[`items-${category}`].querySelector(`#item-icon-${key}`).src = url
@@ -334,7 +335,7 @@ class MyBag extends PolymerElement {
           }
         });
         usableMap.forEach((count, badge) => {
-          html += `<div class="badge"><img data-badge="${badge}" src="${this.getPokemonIcon(badge)}"/>` +
+          html += `<div class="badge"><img data-badge="${badge}" src="${Sprite.pkmn(badge)}"/>` +
             `&emsp;x${count}</div>`
         });
         return html
@@ -426,15 +427,6 @@ class MyBag extends PolymerElement {
         console.error('Error using item')
       }
     };
-  }
-
-  getItemIcon(key) {
-    return Promise.resolve(`https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
-      `potw-item-${key}.png?alt=media`)
-  }
-
-  getPokemonIcon(key) {
-    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${key}.png?alt=media`
   }
 
   ready() {

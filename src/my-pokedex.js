@@ -10,8 +10,9 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import { Badge } from './badge.util.js';
+import { Badge } from './badge.js';
 import { getPokemonStorage } from './utils.js';
+import * as Sprite from './sprites.js';
 
 class MyPokedex extends PolymerElement {
   static get template() {
@@ -126,13 +127,9 @@ class MyPokedex extends PolymerElement {
     }
   }
 
-  getPokemonBadge(badgeId) {
-    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`;
-  }
-
   pokedexInfo(badgeId) {
     document.getElementById('dex-dialog').open();
-    document.getElementById('dex-img').src = this.getPokemonBadge(badgeId);
+    document.getElementById('dex-img').src = Sprite.pkmn(badgeId);
     if (badgeId) {
       document.getElementById('dex-title').innerText = this.pokemon[badgeId].species;
       const badgeNumber = Badge.toBadge(badgeId).id
@@ -151,7 +148,7 @@ class MyPokedex extends PolymerElement {
         document.getElementById('dex-text').innerHTML += "<br><br><b>Current Forms</b><br>"
         set.forEach(badge => {
           document.getElementById('dex-text').innerHTML +=
-            `<img src="${this.getPokemonBadge(badge)}" />`
+            `<img src="${Sprite.pkmn(badge)}" />`
         })
       }
     } else {
@@ -166,7 +163,7 @@ class MyPokedex extends PolymerElement {
     for (let i = startNo; i <= endNo; i++) {
       const id = i.toString().padStart(3, '0')
       regionBadgeHtml += `<div class="badge-${id} badge uncaught" id="badge-potw-${id}">` +
-        `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-${id}.png?alt=media'/>` +
+        `<img src='${Sprite.pkmn(`potw-${id}`)}'/>` +
         `</div>`
 
       const badge = `potw-${id}`

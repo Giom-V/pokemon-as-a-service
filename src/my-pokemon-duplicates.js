@@ -9,7 +9,9 @@
  */
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
+import { getPokemonStorage } from './utils.js';
 import './shared-styles.js';
+import * as Sprite from './sprites.js';
 
 class MyPokemonDuplicates extends PolymerElement {
   static get template() {
@@ -44,12 +46,12 @@ class MyPokemonDuplicates extends PolymerElement {
 
     let pokemonList = '';
     for (const badge of currentBadges) {
-      pokemonList += `<div class="badge-${badge} badge"><img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/></div>`
+      pokemonList += `<div class="badge-${badge} badge">${Sprite.img(Sprite.item('pokeball'))}</div>`
 
       if (this.pokemon[badge]) {
         window.requestAnimationFrame(() => {
           const p = this.pokemon[badge]
-          const badgeHtml = `<img src="${this.getPokemonBadge(badge)}" alt="${p.species}" title="${p.species}" />`;
+          const badgeHtml = `<img src="${Sprite.pkmn(badge)}" alt="${p.species}" title="${p.species}" />`;
           this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
             element.innerHTML = badgeHtml;
           });
@@ -70,10 +72,6 @@ class MyPokemonDuplicates extends PolymerElement {
     }
   }
 
-  getPokemonBadge(badgeId) {
-    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`;
-  }
-
   pokedexInfo(badgeId) {
     document.getElementById('release-dialog').open();
 
@@ -84,9 +82,7 @@ class MyPokemonDuplicates extends PolymerElement {
     }
 
     document.getElementById('release-title').innerText = this.pokemon[badgeId].species;
-    document.getElementById('release-img').src = `https://firebasestorage.googleapis.com/v0/b/` +
-    `pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png` +
-    `?alt=media`;
+    document.getElementById('release-img').src = Sprite.pkmn(badgeId)
     document.getElementById('release-confirm').style.display = 'block';
     document.getElementById('release-dismiss').innerText = 'Cancel';
 

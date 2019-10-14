@@ -10,6 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
+import * as Sprite from './sprites.js';
 
 class PokeMart extends PolymerElement {
   static get template() {
@@ -433,12 +434,6 @@ class PokeMart extends PolymerElement {
     })
   }
 
-  getItemIcon(key) {
-    return `https://firebasestorage.googleapis.com/v0/b/` +
-    `pokemon-of-the-week.appspot.com/o/badges%2F${key}.png` +
-    `?alt=media`;
-  }
-
   loadPokeballIcons() {
     this.icons.forEach(icon => {
       this.$['bag'].innerHTML += `<img class="item-icon ${icon}" alt="${icon}" title="${icon}" />
@@ -448,7 +443,7 @@ class PokeMart extends PolymerElement {
     window.requestAnimationFrame(() => {
       this.icons.forEach(icon => {
         this.$['base'].querySelectorAll(`img.${icon}`).forEach(element => {
-          element.src = this.getItemIcon(`potw-item-${icon}`)
+          element.src = Sprite.item(icon)
           element.title = icon
           element.alt = icon
         })

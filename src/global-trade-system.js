@@ -10,8 +10,9 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import { Badge } from './badge.util'
+import { Badge } from './badge.js'
 import { getPokemonStorage } from './utils.js';
+import * as Sprite from './sprites.js';
 
 class GlobalTradeSystem extends PolymerElement {
   static get template() {
@@ -223,7 +224,7 @@ class GlobalTradeSystem extends PolymerElement {
         newPkmn: seekMatches === 0,
         dupeMatch: lfMatches > 1,
         mine: gtsEntry.data.user === userId,
-        src: this.getPokemonBadge(gtsEntry.data.speciesId),
+        src: Sprite.pkmn(gtsEntry.data.speciesId),
         disabled: lfMatches === 0,
         classList: classList
       }}
@@ -300,7 +301,7 @@ class GlobalTradeSystem extends PolymerElement {
       set.forEach(badgeId => {
         const disambiguationImage = document.createElement("img")
         disambiguationImage.dataset.badgeId = badgeId
-        disambiguationImage.src = this.getPokemonBadge(badgeId)
+        disambiguationImage.src = Sprite.pkmn(badgeId)
         disambiguationImage.style.cursor = "pointer"
         disambiguationImage.style.marginRight = "24px"
         disambiguationImage.onclick = (event) => {
@@ -400,10 +401,6 @@ class GlobalTradeSystem extends PolymerElement {
     return Promise.resolve('null') // Missingno
   }
 
-  getPokemonBadge(badgeId) {
-    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`;
-  }
-
   updatePokemon(data) {
     this.currentBadges = data.currentBadges;
     this.items = data.items;
@@ -421,14 +418,12 @@ class GlobalTradeSystem extends PolymerElement {
     // my-pokemon.js
     let pokemonList = '';
     for (const badge of badges) {
-      pokemonList += `<div class="badge-${badge} badge">` +
-        `<img src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media'/>` +
-        `</div>`
+      pokemonList += `<div class="badge-${badge} badge">${Sprite.img(Sprite.item('pokeball'))}</div>`
 
       window.requestAnimationFrame(() => {
         const data = this.pokemon[badge]
         const {species} = data;
-        const badgeHtml = `<img class="img-badge-${badge}" src="${this.getPokemonBadge(badge)}" alt="${species}" title="${species}" data-id="${badge}" />`;
+        const badgeHtml = `<img class="img-badge-${badge}" src="${Sprite.pkmn(badge)}" alt="${species}" title="${species}" data-id="${badge}" />`;
         this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
           element.innerHTML = badgeHtml;
         });
@@ -451,7 +446,7 @@ class GlobalTradeSystem extends PolymerElement {
     this.$['bag'].innerHTML = ''
     for (const [key, value] of Object.entries(items)) {
       if (value > 0) {
-        this.$['bag'].innerHTML += `<img src="${this.getItemIcon(key)}" title="${key}" />&emsp;`
+        this.$['bag'].innerHTML += `<img src="${Sprite.item(key)}" title="${key}" />&emsp;`
       }
     }
 
@@ -467,11 +462,6 @@ class GlobalTradeSystem extends PolymerElement {
         }
       })
     })
-  }
-
-  getItemIcon(key) {
-    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
-      `potw-item-${key}.png?alt=media`
   }
 
   updateListing() {
