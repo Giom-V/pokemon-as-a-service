@@ -9,8 +9,11 @@
  */
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
+import '@polymer/iron-list/iron-list.js';
+
 import './shared-styles.js';
 import { Badge } from './badge.js'
+import './trade-card.js';
 import { getPokemonStorage } from './utils.js';
 import * as Sprite from './sprites.js';
 
@@ -22,10 +25,9 @@ class GlobalTradeSystem extends PolymerElement {
           display: block;
           padding: 10px;
         }
-
-        #listings > .card {
-          display: inline-block;
-          text-align: center;
+        
+        .listings {
+         min-height: 480px;
         }
 
         paper-button {
@@ -38,15 +40,9 @@ class GlobalTradeSystem extends PolymerElement {
           background-color: #999;
         }
 
-        .newPkmn {
-          background-color: orange;
-          font-weight: bold;
-        }
-
         .error {
           color: red;
           font-size: 10pt;
-          display: none;
         }
 
         .badge {
@@ -63,26 +59,8 @@ class GlobalTradeSystem extends PolymerElement {
           font-size: 10pt;
         }
 
-        input.fancy {
-          // border: none;
-          // border-bottom: solid 1px blue;
-        }
-
         input#filter-seeking, input#filter-offering {
           margin-left: 44px;
-        }
-
-        img.pokedex, img.noteworthy {
-          width: 16px;
-          cursor: pointer;
-        }
-
-        img.pokedex {
-          filter: grayscale(100%);
-        }
-
-        img.noteworthy {
-          filter: hue-rotate(320deg);
         }
 
         paper-toggle-button {
@@ -104,112 +82,258 @@ class GlobalTradeSystem extends PolymerElement {
         Pokemon that they would like in return. If two trainers find a match, your Pokemon are traded!
       </div>
 
-      <div id="my-listing" class="card">
-        <h2>Your current entries in the GTS</h2>
-        <template is="dom-if" if="{{hasGtsData}}">
-            <template is="dom-repeat" items="{{gtsData}}">
-              <template is="dom-if" if="{{item.mine}}">
-                <img title="[[item.data.speciesId]]" id="img-u-[[item.dataid]]" src="[[item.src]]" /><br>
-                Looking for a <b>[[item.data.lookingFor]]</b><br>
+        <div id="my-listing" class="card" hidden$="[[!myListingsCount]]">
+          <h2>Your current entries in the GTS</h2>
+          <template 
+              is="dom-repeat" 
+              items="[[gtsData]]" 
+              filter="_isMyEntry" 
+              rendered-item-count="{{myListingsCount}}">
+            <img title="[[item.data.speciesId]]" src="[[item.src]]" /><br>
+            Looking for a <b>[[item.data.lookingFor]]</b><br>
 
-                <template is="dom-if" if="{{item.data.heldItem}}">
-                  Holding <b>{{item.data.heldItem}}</b><br>
-                </template>
-
-                <template is="dom-if" if="{{item.data.noteworthy}}">
-                  This Pokemon will evolve into <b>{{item.data.noteworthy}}</b>
-                  when someone receives it.
-                  <br>
-                </template>
-
-                <br>
-                <paper-button id="btn-u-[[item.data.id]]" raised>Cancel</paper-button>
-                <br><br>
-              </template>
+            <template is="dom-if" if="[[item.data.heldItem]]">
+              Holding <b>[[item.data.heldItem]]</b><br>
             </template>
-        </template>
-      </div>
 
-      <div id="my-collection" class="card">
+            <template is="dom-if" if="[[item.data.noteworthy]]">
+              This Pokemon will evolve into <b>[[item.data.noteworthy]]</b>
+              when someone receives it.
+              <br>
+            </template>
+
+            <br>
+            <paper-button on-click="_cancelListing">Cancel</paper-button>
+            <br><br>
+          </template>
+        </div>
+
+      <div class="card">
         <p><b>Add one of your Pokemon below</b></p>
-        <div id="pokemon"></div>
-        <div>
+        <div id="pokemon">
+          <template is="dom-repeat" items="[[pokemonList]]" initial-count="1" rendered-item-count="{{numMyPokemonRendered}}">
+            <div class="badge">
+              <img src$="[[_getPokemonBadge(item.id)]]" alt$="[[item.data.species]]" title$="[[item.data.species]]" on-click="_handleClick"/>
+            </div>
+          </template>
+        </div>
+        <div id="bag">
           Include an item in your trade. Some items cause Pokemon to evolve!<br>
           <item-picker id="bag"></item-picker>
         </div>
-        <input class="fancy" type="search" id="pokemon-looking-for" list="available-pokemon" />
-        <span id="pokemon-looking-for-error" class="error">Pokemon cannot be found</span>
+        <input type="search" value="{{lookingForPokemon::input}}" list="available-pokemon" />
+        <span class="error" hidden$="[[lookingForPokemonId]]">Pokemon cannot be found</span>
         <br>
-        <span id="pokemon-listing"></span><br>
-        <paper-button raised id="btn-push">Create listing</paper-button>
+        <span id="pokemon-listing" hidden$="[[!lookingForPokemonId]]">
+          Trade <b>[[species]]</b> for <b>[[lookingForPokemon]]</b>
+        </span><br>
+        <template is="dom-if" if="[[lookingForPokemonId]]">
+          <paper-button raised id="btn-push" on-click="createListing">Create listing</paper-button>
+        </template>
       </div>
 
       <strong>Filter</strong>
-      <input id="filter-offering" placeholder="Trades offering..." type="search" />
-      <input id="filter-seeking" placeholder="Trades seeking..." type="search" />
-      <paper-toggle-button id="seek-filter-toggle">Seeking Pkmn you have</paper-toggle-button>
-      <paper-toggle-button id="dupe-filter-toggle">Seeking Pkmn you have many of</paper-toggle-button>
-      <paper-toggle-button id="offer-filter-toggle">Offering Pkmn you don't have</paper-toggle-button>
-      <paper-toggle-button id="hold-filter-toggle">Holding an item</paper-toggle-button>
-      <paper-toggle-button id="evo-filter-toggle">Evolve via trade</paper-toggle-button>
-      <paper-toggle-button id="time-sort-toggle" style="display:none">Sort by newest</paper-toggle-button>
+      <input value="{{filters.filterOfferingText::input}}" placeholder="Trades offering..." type="search" list="available-pokemon"/>
+      <input value="{{filters.filterSeekingText::input}}" placeholder="Trades seeking..." type="search" list="available-pokemon"/>
+      <paper-toggle-button checked="{{filters.seekFilterChecked}}">Seeking Pkmn you have</paper-toggle-button>
+      <paper-toggle-button checked="{{filters.dupeFilterChecked}}">Seeking Pkmn you have many of</paper-toggle-button>
+      <paper-toggle-button checked="{{filters.offerFilterChecked}}">Offering Pkmn you don't have</paper-toggle-button>
+      <paper-toggle-button checked="{{filters.holdFilterChecked}}">Holding an item</paper-toggle-button>
+      <paper-toggle-button checked="{{filters.evoFilterChecked}}">Evolve via trade</paper-toggle-button>
+      <paper-button on-click="_clearFilters">Clear filters</paper-button>
       <br>
-      <span id="filter-length">...</span>
+      <span id="results-count">[[filteredEntries.length]] results found</span>
 
-      <div id="listings">
-        <template is="dom-if" if="{{!hasGtsData}}">
+      <div id="listings" class="listings">
+        <template is="dom-if" if="[[!gtsData.length]]">
           <span class="loading">Loading data from server...</span>
         </template>
-        <template is="dom-if" if="{{hasGtsData}}">
-          <template is="dom-repeat" items="{{gtsData}}">
-          <template is="dom-if" if="{{!item.mine}}">
-            <div class="card">
-              <img id$="img-[[item.id]]" src$="[[item.src]]"
-                alt$="[[item.data.speciesId]]" title$="[[item.data.speciesId]]" />
-              <br>
-
-              Offering <b>{{item.data.species}}</b><br>
-              Seeking <b>{{item.data.lookingFor}}</b><br>
-              <br>
-
-              <template is="dom-if" if="{{item.data.heldItem}}">
-                Holding <b>{{item.data.heldItem}}</b><br>
-              </template>
-
-              <paper-button id$="btn-[[item.id]]" disabled$="[[item.disabled]]" class$="[[item.classList]]" raised>Trade</paper-button>
-
-              <template is="dom-if" if="{{item.data.noteworthy}}">
-                <img class="noteworthy" data-species$="[[item.data.noteworthy]]"
-                  src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-icon-gts.png?alt=media"
-                  />
-              </template>
-
-              <img class="pokedex" data-species$="[[item.data.species]]"
-                data-speciesId$="[[item.data.speciesId]]"
-                data-offer$="[[item.data.lookingFor]]"
-                data-offerId$="[[item.data.lookingForId]]"
-                src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-dex-kanto.png?alt=media"
-                />
-            </div>
-          </template>
-          </template>
-        </template>
+        <iron-list items="[[filteredEntries]]" grid scroll-target="[[scrollTarget]]" scroll-offset="[[scrollOffset]]">
+            <template>
+              <trade-card entry="[[item]]" current-badges="[[currentBadges]]" filters="{{filters}}"></trade-card>
+            </template>
+        </iron-list>
       </div>
 
-      <datalist id="available-pokemon"></datalist>
+      <datalist id="available-pokemon">
+        <template is="dom-repeat" items="[[availablePokemonList]]">
+          <option value$="[[item.label]]">[[item.id]]</option>
+        </template>
+      </datalist>
     `;
   }
 
-  async loadGts() {
-    this.gtsEntries = {};
-    const userId = firebase.auth().currentUser.uid;
+  static get properties() {
+    return {
+      availablePokemonList: {
+        type: Array,
+      },
+      gtsData: {
+        type: Array,
+        value: [],
+      },
+      filteredEntries: {
+        type: Array,
+        computed: `_computeFilteredEntries(${[
+          'gtsData.length',
+          'filters.filterOfferingText',
+          'filters.filterSeekingText',
+          'filters.seekFilterChecked',
+          'filters.dupeFilterChecked',
+          'filters.offerFilterChecked',
+          'filters.holdFilterChecked',
+          'filters.evoFilterChecked',
+          'filters.hideTradesOfferingList.length',
+          'filters.hideTradesSeekingList.length'].join()
+        })`,
+      },
+      filters: {
+        type: Object,
+        value : {
+          filterOfferingText: "",
+          filterSeekingText: "",
+          hideTradesOfferingList: [],
+          hideTradesSeekingList: []
+        },
+      },
+      itemList: {
+        type: Array,
+      },
+      lookingForPokemon: {
+        type: String,
+      },
+      lookingForPokemonId: {
+        type: String,
+        value: "",
+        computed: '_computeLookingForPokemonId(lookingForPokemon)',
+      },
+      myListingsCount: {
+        type: Number,
+        value: 0,
+      },
+      numMyPokemonRendered: {
+        type: Number,
+        observer: '_calculateScrollOffset',
+      },
+      pokemonList: {
+        type: Array,
+      },
+      scrollOffset: {
+        type: Number,
+      },
+      scrollTarget: {
+        type: HTMLElement,
+      },
+      userData: {
+        type: Object,
+        observer: '_loadGts'
+      }
+    };
+  }
 
+  ready() {
+    super.ready();
+    this.db = firebase.firestore();
+    this.storage = firebase.storage();
+    this.$.listings.addEventListener('transaction complete', () => this._loadGts());
+  }
+
+  async _queryGts(userId) {
     const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_query', {
       method: 'POST',
       body: JSON.stringify({ userId })
-    })
-    const querySnapshot = await res.json()
-    
+    });
+    return res.json();
+  }
+
+  _idFromLabel(label){
+    const pokemon = this.availablePokemonList.find(pokemon=>pokemon.label===label);
+    if (pokemon) {
+      return pokemon.id
+    }
+  }
+
+  _computeLookingForPokemonId(){
+    return this._idFromLabel(this.lookingForPokemon);
+  }
+
+  async createListing(e) {
+    const target = e.target;
+    target.disabled = true;
+    console.log('to trade', this.species);
+    console.log('looking for', this.lookingForPokemon);
+    console.log('held item', this.$.bag.selected);
+    // Send to GTS
+    const listing = {
+      speciesId: this.speciesId,
+      lookingForId: this.lookingForPokemonId
+    };
+    if (this.$.bag.selected) {
+      listing.heldItem = this.$.bag.selected
+    }
+    try {
+      const res = await firebase.functions().httpsCallable('gts_upload')(listing)
+      // Reset our globals
+      this.species = ''
+      this.$.bag.reset()
+      console.log(res.data)
+      this._loadGts();
+    } catch (e) {
+      this.$['pokemon-listing'].innerText = e
+    }
+    target.disabled = false;
+  }
+
+  async _cancelListing(e) {
+    const item = e.model.item;
+    e.target.disabled = true;
+    try {
+      await firebase.functions().httpsCallable('gts_cancel')({
+        tradeId: item.id
+      })
+      // Deleted document
+      this._loadGts();
+      // Reset our globals
+      this.species = ''
+      this.$.bag.reset()
+    } catch (e) {
+      document.getElementById('gts-dialog').open();
+      document.getElementById('gts-dialog-text').innerHTML = 'Error canceling listing'
+    }
+  }
+
+  _getPokemonBadge(badgeId) {
+    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`;
+  }
+
+  async _authenticate() {
+    return new Promise((resolve, reject) => {
+      firebase.auth().onAuthStateChanged((user) => {
+        if (user) {
+          resolve(user);
+        } else {
+          reject();
+        }
+      });
+    });
+  }
+
+  async _loadGts() {
+    const user = await this._authenticate();
+    const userId = user.uid;
+
+    const querySnapshot = await this._queryGts(userId);
+
+    this.currentBadges = this.userData.currentBadges;
+    this.$.bag.update(this.userData)
+
+    if (this.userData.settings && this.userData.settings.pokeindex) {
+      this.currentBadges.sort()
+    }
+
+    this.set('pokemonList',  this._createPokemonList(this.currentBadges, this.pokemon));
+    this.set('itemList',  this._createItemList(this.items));
+
     this.gtsData = querySnapshot.map(gtsEntry => {
       const lfMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.data.lookingForId);
       const seekMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.data.speciesId);
@@ -221,365 +345,152 @@ class GlobalTradeSystem extends PolymerElement {
         classList += 'dupeMatches '
       }
       return {...gtsEntry, ...{
-        id: gtsEntry.id,
-        newPkmn: seekMatches === 0,
-        dupeMatch: lfMatches > 1,
-        mine: gtsEntry.data.user === userId,
-        src: Sprite.pkmn(gtsEntry.data.speciesId),
-        disabled: lfMatches === 0,
-        classList: classList
-      }}
-    })
-    this.hasGtsData = true
-
-    this.$['my-collection'].style.display = 'block'
-    this.$['my-listing'].style.display = 'none'
-    // this.$['my-listing'].innerHTML = ''
-    this.gtsData.forEach(doc => {
-      const data = doc.data;
-      data.id = doc.id;
-
-      if (data.user === userId) {
-        console.log(data.id)
-        this.$['my-listing'].style.display = 'block'
-
-        window.requestAnimationFrame(() => {
-          const button = this.$['my-listing'].querySelector(`#btn-u-${data.id}`);
-          if (button) {
-            button.onclick = () => {
-              button.disabled = true;
-              this.cancelListing(data.id);
-            }
-          }
-        })
-      }
-
-      this.gtsEntries[data.id] = data;
-
-      // Add a button listener
-      window.requestAnimationFrame(() => {
-        for (const id of Object.keys(this.gtsEntries)) {
-          if (!this.$.listings.querySelector(`#btn-${id}`)) continue
-          this.$.listings.querySelector(`#btn-${id}`).onclick = async () => {
-            this.$.listings.querySelector(`#btn-${id}`).disabled = true;
-            await this.makeTransaction(id);
-            this.$.listings.querySelector(`#btn-${id}`).disabled = false;
-          };
-        }
-        // Show how trade entry relates to your current party
-        this.$.listings.querySelectorAll('.pokedex').forEach(element => {
-          element.onclick = () => {
-            const {species, offer, speciesid, offerid} = element.dataset;
-            let speciesCount = Badge.countOfExactSpecies(this.currentBadges, speciesid)
-            let offerCount = Badge.countOfExactSpecies(this.currentBadges, offerid)
-            document.getElementById('gts-stats').open();
-            document.getElementById('gts-stats-text').innerHTML =
-              `You have ${speciesCount} <strong>${species}</strong>.<br>` +
-              `You have ${offerCount} <strong>${offer}</strong>.`
-          }
-        });
-        // Show how this trade will be useful
-        this.$.listings.querySelectorAll('.noteworthy').forEach(element => {
-          element.onclick = () => {
-            document.getElementById('gts-stats').open();
-            document.getElementById('gts-stats-text').innerHTML =
-              `This Pokemon will evolve into <b>${element.dataset.species}</b> when you receive it.`
-          }
-        });
-      });
-    })
-    setTimeout(() => this.performFilter(), 200);
+          id: gtsEntry.id,
+          newPkmn: seekMatches === 0,
+          dupeMatch: lfMatches > 1,
+          mine: gtsEntry.data.user === userId,
+          speciesLabel: this._getSpeciesLabel(gtsEntry.data.species, gtsEntry.data.speciesId),
+          src: this._getPokemonBadge(gtsEntry.data.speciesId),
+          disabled: lfMatches === 0,
+          classList: classList,
+        }}
+    });
   }
 
-  async makeTransaction(tradeId) {
-    const trade = this.gtsEntries[tradeId]
-    console.log("Going to trade away your", trade.lookingForId)
-    const set = Badge.setOfSpecies(this.currentBadges, trade.lookingForId)
-    if (set.length > 0) {
-      document.getElementById('gts-disambiguation-dialog').open()
-      document.getElementById('gts-disambiguation-title').innerText = 'Choose a Pokemon'
-      document.getElementById('gts-disambiguation-text').innerHTML = 'Click a Pokemon to finalize trade.<br>'
-      set.forEach(badgeId => {
-        const disambiguationImage = document.createElement("img")
-        disambiguationImage.dataset.badgeId = badgeId
-        disambiguationImage.src = Sprite.pkmn(badgeId)
-        disambiguationImage.style.cursor = "pointer"
-        disambiguationImage.style.marginRight = "24px"
-        disambiguationImage.onclick = (event) => {
-          document.getElementById('gts-disambiguation-text').innerHTML = 'Sending Pokemon...'
-          const tradeSpeciesId = event.currentTarget.dataset.badgeId
-          if (!tradeSpeciesId) {
-            alert('This should never happen.')
-            return;
-          }
-          this.completeTransaction(tradeId, tradeSpeciesId)
-        }
-        document.getElementById('gts-disambiguation-text').appendChild(disambiguationImage)
-      })
-      return;
-    }
-    await this.completeTransaction(tradeId)
+  _getSpeciesLabel(species, speciesId) {
+    return `${species} ${Badge.toExtraLabel(speciesId)}`.trim();
   }
 
-  async completeTransaction(tradeId, tradeSpeciesId) {
-    document.getElementById('gts-disambiguation-dialog').close()
-    try {
-      document.getElementById('gts-dialog').open();
-      document.getElementById('gts-dialog-text').innerText = 'Making trade...'
-      const res = await firebase.functions().httpsCallable('gts_trade')({
-        tradeId,
-        tradeSpeciesId
-      })
-      // Show this in a dialog
-      document.getElementById('gts-dialog-text').innerHTML = res.data.html
-      this.loadGts();
-    } catch (e) {
-      document.getElementById('gts-dialog').open();
-      document.getElementById('gts-dialog-text').innerHTML = e
-      setTimeout(() => this.performFilter(), 1000);
-    }
+  _createPokemonList(currentBadges, pokemon){
+    return currentBadges.map(id=>({
+      id,
+      data: pokemon[id],
+    }));
   }
 
-  async createListing() {
-    this.$['btn-push'].disabled = true;
-    console.log('to trade', this.species);
-    const pkmn = this.$['pokemon-looking-for'].value;
-    let lookingForId;
-    // Get the associated lookingForId
-    // Is there a better way to do this than a loop?
-    this.$['available-pokemon'].querySelectorAll('option').forEach(option => {
-      if (option.value.trim() === pkmn.trim()) {
-        lookingForId = option.innerText // This is the id
-      }
-    })
-    console.log('looking for', pkmn);
-    console.log('held item', this.$.bag.selected)
-    // Send to GTS
-    const listing = {
-      speciesId: this.speciesId,
-      lookingForId
-    }
-    if (this.$.bag.selected) {
-      listing.heldItem = this.$.bag.selected
-    }
-    try {
-      const res = await firebase.functions().httpsCallable('gts_upload')(listing)
-      // Reset our globals
-      this.species = ''
-      this.$.bag.reset()
-      console.log(res.data)
-      this.loadGts();
-    } catch (e) {
-      this.$['pokemon-listing'].innerText = e
-    }
-    this.$['btn-push'].disabled = false;
+  _createItemList(items){
+    return  Object.keys(items)
+        .filter((key)=>items[key] > 0)
+        .map((key)=>({
+          key,
+          src: this._getItemIcon(key),
+        }));
   }
 
-  async cancelListing(tradeId) {
-    try {
-      await firebase.functions().httpsCallable('gts_cancel')({
-        tradeId
-      })
-      // Deleted document
-      this.loadGts();
-      // Reset our globals
-      this.species = ''
-      this.$.bag.reset()
-    } catch (e) {
-      document.getElementById('gts-dialog').open();
-      document.getElementById('gts-dialog-text').innerHTML = 'Error canceling listing'
-    }
+  _selectItem(e){
+    const item = e.model.item;
+    const element = e.target;
+    this.$.bag.querySelectorAll('img').forEach((el) =>
+        el.classList.remove('selected'));
+    this.heldItem = item.key;
+    element.classList.add('selected');
   }
 
-  getPokemonId(pokeName) {
-    for (const [key, pkmn] of Object.entries(this.pokemon)) {
-      if (pkmn.species === pokeName) {
-        return Promise.resolve(key)
-      }
-    }
-
-    console.warn(`${pokeName} is not a valid Pokemon!`)
-    return Promise.resolve('null') // Missingno
+  _getItemIcon(key) {
+    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
+        `potw-item-${key}.png?alt=media`
   }
 
-  updatePokemon(data) {
-    this.currentBadges = data.currentBadges;
-    this.items = data.items;
 
-    if (data.settings && data.settings.pokeindex) {
-      this.currentBadges.sort()
-    }
-    this.showPokemon(this.currentBadges)
-    this.$.bag.update(data)
-  }
-
-  showPokemon(badges) {
-    this.$['my-collection'].style.display = 'block'
-    // my-pokemon.js
-    let pokemonList = '';
-    for (const badge of badges) {
-      pokemonList += `<div class="badge-${badge} badge">${Sprite.img(Sprite.item('pokeball'))}</div>`
-
-      window.requestAnimationFrame(() => {
-        const data = this.pokemon[badge]
-        const {species} = data;
-        const badgeHtml = `<img class="img-badge-${badge}" src="${Sprite.pkmn(badge)}" alt="${species}" title="${species}" data-id="${badge}" />`;
-        this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
-          element.innerHTML = badgeHtml;
-        });
-
-        window.requestAnimationFrame(() => {
-          const me = this;
-          this.$.pokemon.querySelectorAll(`.img-badge-${badge}`).forEach(element => {
-            element.onclick = () => {
-              me.handleClick(element);
-            }
-          });
-        });
-      })
-    }
-
-    this.$.pokemon.innerHTML = pokemonList;
-  }
-
-  updateListing() {
-    const pkmn = this.$['pokemon-looking-for'].value;
-    this.$['pokemon-listing'].innerHTML = `Trade <b>${this.species}</b> for <b>${pkmn}</b>`
-  }
-
-  handleClick(element) {
-    this.species = element.title;
-    this.speciesId = element.dataset.id;
+  _handleClick(e) {
+    const item = e.model.item;
+    const element = e.target;
+    this.species = item.data.species;
+    this.speciesId = item.id;
     this.$.pokemon.querySelectorAll('.selected').forEach(el => {
       el.classList.remove('selected');
     });
     element.classList.add('selected');
-    this.updateListing();
   }
 
-  performFilter() {
-    const offerFilter = this.$['filter-offering'].value.toLowerCase()
-    const seekFilter = this.$['filter-seeking'].value.toLowerCase()
-    // Perform filter
-    const cardList = this.$.listings.querySelectorAll('.card')
-    let resultSize = cardList.length
-    cardList.forEach(card => {
-      let hide = false
-      card.style.display = 'inline-block'
 
-      if (card.innerText.toLowerCase().includes(`offering ${offerFilter}`) &&
-          card.innerText.toLowerCase().includes(`seeking ${seekFilter}`)) {
-      } else {
-        hide = true
-      }
-      const button = card.querySelector('paper-button')
-      if (this.$['seek-filter-toggle'].checked && button.disabled) {
-        // Hide Pokemon if you don't have it
-        hide = true
-      }
-      if (this.$['dupe-filter-toggle'].checked && !button.classList.contains('dupeMatches')) {
-        hide = true
-      }
-      if (this.$['offer-filter-toggle'].checked && !button.classList.contains('newPkmn')) {
-        hide = true
-      }
-      if (this.$['hold-filter-toggle'].checked &&
-        !card.innerText.toLowerCase().includes(`holding`)) {
-          hide = true
-      }
-      if (this.$['evo-filter-toggle'].checked && !card.querySelector('.noteworthy')) {
-        hide = true
-      }
-      if (hide) {
-        card.style.display = 'none'
-        resultSize--
-      }
-    })
-
-    this.$['filter-length'].innerText = `${resultSize} results found`
-  }
-
-  populateAutocomplete(pokemonMap) {
-    let html = ''
-    for (const [id, value] of Object.entries(pokemonMap)) {
-      const {species} = value;
-      html += `<option value="${`${species} ${Badge.toExtraLabel(id)}`.trim()}">${id}</option>\n`
+  _computeFilteredEntries(){
+    if (!this.gtsData.length) {
+      return [];
     }
-    this.$['available-pokemon'].innerHTML = html
+    // disable iron-list weird behavior: https://github.com/PolymerElements/iron-list/issues/460
+    const ironList = this.$.listings.querySelector('iron-list');
+    if (ironList) {
+      ironList._resetScrollPosition = ()=>{};
+    }
+
+    return this.gtsData.filter(entry=>this._entryMatchesFilter(entry));
   }
 
-  ready() {
-    super.ready();
-    this.db = firebase.firestore();
-    this.storage = firebase.storage();
 
-    firebase.auth().onAuthStateChanged((user) => {
-      if (user) {
-        this.loadGts();
-      } else {
-        // Don't do anything.
-      }
-    });
-
-    this.hasGtsData = false
+  _calculateScrollOffset(){
+    this.scrollOffset = this.$.listings.getBoundingClientRect().top;
   }
+
+  _isMyEntry(entry) {
+    return entry.mine;
+  }
+
+  _entryMatchesFilter(entry){
+    if (entry.mine){
+      return false;
+    }
+    if (!entry.speciesLabel.toLowerCase()
+        .includes(this.filters.filterOfferingText.toLowerCase())) {
+      return false;
+    }
+    if(!entry.data.lookingFor.toLowerCase()
+        .includes(this.filters.filterSeekingText.toLowerCase())) {
+      return false;
+    }
+    if (entry.disabled && this.filters.seekFilterChecked) {
+      // Hide Pokemon if you don't have it
+      return false;
+    }
+    if (!entry.dupeMatch && this.filters.dupeFilterChecked) {
+      return false;
+    }
+    if (!entry.newPkmn && this.filters.offerFilterChecked) {
+      return false;
+    }
+    if (!entry.data.heldItem && this.filters.holdFilterChecked) {
+      return false;
+    }
+    if (!entry.data.noteworthy && this.filters.evoFilterChecked) {
+      return false;
+    }
+    if (this.filters.hideTradesOfferingList.includes(entry.data.speciesId)){
+      return false;
+    }
+    if (this.filters.hideTradesSeekingList.includes(entry.data.lookingForId)){
+      return false;
+    }
+    return true;
+  }
+
+  _clearFilters() {
+    this.filters = {
+      filterOfferingText: "",
+      filterSeekingText: "",
+      offerFilterChecked : false,
+      seekFilterChecked : false,
+      dupeFilterChecked : false,
+      holdFilterChecked : false,
+      evoFilterChecked : false,
+      hideTradesOfferingList: [],
+      hideTradesSeekingList: []
+    };
+  }
+
+  _createAvailablePokemonList(pokemon) {
+    return Object.entries(pokemon).map(([id, data])=>({
+      id,
+      label: this._getSpeciesLabel(data.species, id),
+    }));
+  }
+
 
   async connectedCallback() {
     super.connectedCallback();
 
     // Populate the datalist for autocomplete
-    this.pokemon = await getPokemonStorage(this.db)
-    this.populateAutocomplete(this.pokemon)
-
-    this.$['pokemon-looking-for'].oninput = () => {
-      const pkmn = this.$['pokemon-looking-for'].value;
-      this.$['pokemon-looking-for-error'].style.display = 'block';
-      this.$['btn-push'].disabled = 'true';
-
-      for (const [key, value] of Object.entries(this.pokemon)) {
-        if (`${value.species} ${Badge.toExtraLabel(key)}`.trim() === pkmn) {
-          this.$['pokemon-looking-for-error'].style.display = 'none';
-          this.$['btn-push'].attributes.removeNamedItem('disabled')
-          this.updateListing();
-        }
-      }
-    }
-
-    this.$['btn-push'].onclick = () => {
-      this.createListing()
-    }
-
-    this.$['filter-offering'].oninput = () => {
-      this.performFilter()
-    }
-
-    this.$['filter-seeking'].oninput = () => {
-      this.performFilter()
-    }
-
-    this.$['offer-filter-toggle'].onclick = () => {
-      this.performFilter();
-    }
-
-    this.$['seek-filter-toggle'].onclick = () => {
-      this.performFilter();
-    }
-    
-    this.$['dupe-filter-toggle'].onclick = () => {
-      this.performFilter();
-    }
-
-    this.$['hold-filter-toggle'].onclick = () => {
-      this.performFilter();
-    }
-
-    this.$['evo-filter-toggle'].onclick = () => {
-      this.performFilter();
-    }
-    
-    this.$['time-sort-toggle'].onclick = () => {
-      this.performFilter();
-    }
+    this.pokemon = await getPokemonStorage(this.db);
+    this.availablePokemonList = this._createAvailablePokemonList(this.pokemon);
 
     // Add a clear-out feature to GTS dialog
     document.getElementById('gts-dialog-dismiss').onclick = () => {
