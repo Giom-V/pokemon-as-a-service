@@ -13,6 +13,7 @@ db.settings(settings);
   // Read all the data from Firestore to populate CSV
   const hiddenItemsCount = new Map();
   let pokedexSum = 0
+  let pokedexCount = 0
   const usersRegistered = querySnapshot.docs.filter(doc => doc.id.indexOf('npc') === -1).length
   let releasedPokemonCount = 0;
   console.log(`${usersRegistered} players\n`)
@@ -47,6 +48,7 @@ db.settings(settings);
       }
       if (pokedex) {
         pokedexSum += pokedex.kanto + pokedex.johto
+        pokedexCount++
       }
     } catch (e) {
       console.error(e)
@@ -78,5 +80,5 @@ db.settings(settings);
   console.log(`${itemsHistorySnapshot.docs.length} items used`)
 
   console.log(`${releasedPokemonCount} Pokemon released`)
-  console.log(`${pokedexSum / usersRegistered} on average registered in Pokedex`)
+  console.log(`${pokedexSum / pokedexCount} on average registered in Pokedex`)
 })()
