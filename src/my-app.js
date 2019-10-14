@@ -130,7 +130,7 @@ class MyApp extends PolymerElement {
         </app-drawer>
 
         <!-- Main content -->
-        <app-header-layout has-scrolling-region="">
+        <app-header-layout has-scrolling-region="" id="app-header-layout">
 
           <app-header slot="header" condenses="" reveals="" effects="waterfall">
             <app-toolbar>
@@ -147,7 +147,8 @@ class MyApp extends PolymerElement {
             <my-bag id="page-bag" name="bag"></my-bag>
             <poke-mart id="page-mart" name="mart"></poke-mart>
             <poke-encounters id="page-encounters" name="encounters"></poke-encounters>
-            <global-trade-system id="page-gts" name="gts"></global-trade-system>
+            <global-trade-system id="page-gts" name="gts" scroll-target="[[scrollTarget]]" user-data="[[userData]]">
+            </global-trade-system>
             <global-trade-system-history id="page-gts-history" name="gts-history"></global-trade-system-history>
             <game-corner-lottery id="page-lottery" name="lottery"></game-corner-lottery>
             <battle-frontier-box id="page-battle-box" name="battle-box"></battle-frontier-box>
@@ -172,7 +173,11 @@ class MyApp extends PolymerElement {
         observer: '_pageChanged'
       },
       routeData: Object,
-      subroute: Object
+      scrollTarget: HTMLElement,
+      subroute: Object,
+      userData: {
+        type: Object,
+      }
     };
   }
 
@@ -339,9 +344,6 @@ class MyApp extends PolymerElement {
     if (this.$['page-encounters'].updateBag) {
       this.$['page-encounters'].updateBag(data);
       this.$['page-encounters'].updatePokemon(data);
-    }
-    if (this.$['page-gts'].updatePokemon) {
-      this.$['page-gts'].updatePokemon(data);
     }
     if (this.$['page-trainer'].updateSettings) {
       this.$['page-trainer'].updateSettings(data)
@@ -551,6 +553,8 @@ class MyApp extends PolymerElement {
         }
       },
     };
+    this.scrollTarget = this.$['app-header-layout'].$['contentContainer'];
+
     // console.log('v1.0.9.4')
     assistantCanvas.ready(this.callbacks);
   }
