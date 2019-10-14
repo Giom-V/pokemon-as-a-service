@@ -2,10 +2,10 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { EOVERFLOW } from 'constants';
 import { Badge } from './badge';
+import * as Sprite from './sprites';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
-const Utils = require('./utils')
 
 export interface ItemEntry {
   item: string
@@ -516,7 +516,7 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
 
     return {
       html: `Congratulations! Your ${transform.name1} has evolved into ${transform.name2}!` +
-        `<br><img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${Badge.toString(currentBadge)}.png?alt=media" />`
+        `<br><img src="${Sprite.pkmnBadge(currentBadge)}" />`
     }
   } else {
     throw new functions.https.HttpsError('invalid-argument', 

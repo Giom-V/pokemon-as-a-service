@@ -1,12 +1,10 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from './badge';
-import { Transaction } from '@google-cloud/firestore';
 import { SHINY_LIST } from './pokemon';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
-const Utils = require('./utils')
 const SHINY_RATE = 1/512
 
 export type EggGroup = 'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Field' | 'Fairy' | 'Grass'
@@ -139,7 +137,7 @@ export async function getDayCareHistory(userId) {
     .collection('adventureLog').doc('dayCare').get()
   
   if (userCollection.exists) {
-    return { daycare: userCollection.data() }
+    return { daycare: userCollection.data().daycare }
   }
 
   const daycareCollection = await db.collection('dayCare')

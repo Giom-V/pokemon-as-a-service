@@ -2,10 +2,11 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from './badge';
 import { CLEAR_BELL } from './game-config';
+import * as Utils from './utils';
+import * as Sprite from './sprites';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
-const Utils = require('./utils')
 
 const ENCOUNTERS_COMMON: readonly string[] = [
   'potw-010',  // Caterpie
@@ -428,10 +429,9 @@ exports.hatch = functions.https.onCall(async (data, context) => {
     })
     const badgesDoc = await db.collection('badges').doc(egg.species).get()
     const {species} = badgesDoc.data();
-    const url = Utils.getPokemonBadge(egg.species)
+    const url = Sprite.pkmn(egg.species)
     return {
-      html: `<img src="${url}" /><br>
-        Your egg hatched into ${species}!`
+      html: `<img src="${url}" /><br>Your egg hatched into ${species}!`
     }
   }
   throw new functions.https.HttpsError('not-found', 'You do not have this egg.');
@@ -570,7 +570,12 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
   }
 
   // If the user is suspected to be running a script, they will never get a held item
-  if (holdItem && !checkScripting(doc.data().releasedTimes)) {
+  if (checkScripting(doc.data().releasedTimes)) {
+    holdItem = undefined
+  }
+
+  // Add to bag
+  if (holdItem) {
     // Hold item!
     if (items[holdItem]) {
       items[holdItem]++
@@ -586,7 +591,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     })
   })
 
-  const url = Utils.getPokemonBadge(selectedPokemon)
+  const url = Sprite.pkmn(selectedPokemon)
   const details = await Utils.getPokemonDetails(selectedPokemon)
   let html = `<img src="${url}" /><br>
     You caught a wild ${details.species}!<br>`
@@ -603,8 +608,13 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
 })
 
 const MAX_LENGTH = 5
+const THRESHOLD = 60000 // 1 min
 export function checkScripting(releasedTimes) {
-  const THRESHOLD = 60000 // 1 min
+  const lastReleaseDate = new Date(releasedTimes[MAX_LENGTH - 1])
+  const now = new Date()
+  if ((lastReleaseDate.getTime() + 1000 * 60 * 60 * 24 * 7) < now.getTime()) {
+    return false // This is at least a week old, let them slide
+  }
   if (releasedTimes && releasedTimes.length >= MAX_LENGTH) {
     let base = releasedTimes[0]
     let sum = 0
@@ -612,7 +622,7 @@ export function checkScripting(releasedTimes) {
       sum += step - base
       base = step
     }
-    let avg = sum / releasedTimes.length
+    let avg = sum / (releasedTimes.length - 1)
     if (avg < THRESHOLD) {
       return true
     }

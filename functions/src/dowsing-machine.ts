@@ -12,10 +12,11 @@ import {
   DREAM_MAIL,
   FAB_MAIL
 } from './game-config'
+import * as Utils from './utils'
+import * as Sprite from './sprites'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
-const Utils = require('./utils')
 
 const SHINY_RATE = 1/256
 
@@ -78,7 +79,7 @@ const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string)
         items
       })
       console.log(item);
-      const url = Utils.getItemBadge(item)
+      const url = Sprite.img(item)
       return {
         html: `You found a ${item}! The ${item} was placed in your bag.<br>
           <img src="${url}" title="${item}" />`
@@ -123,9 +124,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
     console.log(egg);
     return {
       html: `You found an egg! You carefully picked up the egg.<br>
-        <img src="https://firebasestorage.googleapis.com/v0/b/` +
-        `pokemon-of-the-week.appspot.com/o/badges%2Fpotw-egg-g2.png`+
-        `?alt=media" title="Egg" />`
+        <img src="${Sprite.EGG}" title="Egg" />`
     }
   })
 }
@@ -182,26 +181,26 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       console.log(pokemon)
 
       // Come up with a nice visual to show the player
-      const url = Utils.getPokemonBadge(pokemon)
+      const url = Sprite.pkmn(pokemon)
       if (hiddenItem === MEWTWO) {
         // Mewtwo
         return {
-          html: `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/potw-mail-mewtwo.png?alt=media&token=1c234f2c-76bc-4d1b-8541-256aea6f7f76" /><br>` +
-            `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-150.png?alt=media&token=dab69ba4-6f3a-4407-94e1-30186b64bd66" /><br>` +
+          html: `<img src="${Sprite.badge('potw-mail-mewtwo')}" /><br>` +
+            `<img src="${Sprite.pkmn('potw-150')}" /><br>` +
             `Mewtwo has appeared in front of you. It seems intrigued by you.`
         }
       }
       if (hiddenItem === MEW) {
         // Mew
         return {
-          html: '<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-151.png?alt=media" /><br>' + 
+          html: `<img src="${Sprite.pkmn('potw-151')}" /><br>` + 
           'The truck is pushed out of the way and a small creature begins to float in the air. It seems to be in a good mood.'
         }
       }
       if (DITTOS[hiddenItem]) {
         const disguise = DITTOS[hiddenItem]
         return {
-          html: `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-132.png?alt=media" /><br>` +
+          html: `<img src="${Sprite.pkmn('potw-132')}" /><br>` +
           `The ${disguise} turned out to be a Ditto! It appears to enjoy playing with you.`
         }
       }
@@ -248,7 +247,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
         // Also add magnet train pass
         hiddenItemsFound.push(MAGNETTRAIN_PASS)
       } else if (haircutBrosArray().includes(hiddenItem)) {
-        return await runHaircutShop(t, user)
+        return await runHaircutShop(t, user, hiddenItem)
       } else if (radioQuizHiddenIds().includes(hiddenItem)) {
         return await runRadioQuiz(hiddenItem)
       }
@@ -324,15 +323,17 @@ function captureSudowoodo(hiddenItems: string[]): OptCapt | void {
   if (!hiddenItems.includes(SQUIRTBOTTLE)) {
     // You do not have a squirt bottle
     return {
-      html: '<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-encounter-weirdtree.png?alt=media" /><br>' +
+      html: `<img src="${Sprite.badge('potw-encounter-weirdtree')}" /><br>` +
         'You see a tree in front of you.'
     }
   }
 }
 
-async function runHaircutShop(t: FirebaseFirestore.Transaction, user: FirebaseFirestore.DocumentSnapshot): Promise<OptCapt> {
+async function runHaircutShop(t: FirebaseFirestore.Transaction, 
+    user: FirebaseFirestore.DocumentSnapshot, hiddenItem: string): Promise<OptCapt> {
   console.log('Haircut')
   const {hiddenItemsFound, items} = user.data()
+  hiddenItemsFound.push(hiddenItem)
   const dayOfWeek = new Date().getDay()
 
   // Sunday, Wednesday, Friday
@@ -350,7 +351,7 @@ async function runHaircutShop(t: FirebaseFirestore.Transaction, user: FirebaseFi
     return {
       html: `Take this <strong>Pomeg Berry</strong>. Your Pokemon will enjoy eating it, and` +
         ` it will increase your friendship.<br><br>` +
-        `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pomeg.png?alt=media" />`
+        `<img src="${Sprite.item('pomeg')}" />`
    }
    // Tuesday, Thursday, Saturday
   } else if (dayOfWeek === 2 || dayOfWeek === 4 || dayOfWeek === 6) {
@@ -367,7 +368,7 @@ async function runHaircutShop(t: FirebaseFirestore.Transaction, user: FirebaseFi
     return {
       html: `Take this <strong>Kelpsy Berry</strong>. Your Pokemon will be delighted to eat it, and` +
         ` it will strengthen your bond together.<br><br>` +
-        `<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-kelpsy.png?alt=media" />`
+        `<img src="${Sprite.item('kelpsy')}" />`
     }
   } else {
     // Monday

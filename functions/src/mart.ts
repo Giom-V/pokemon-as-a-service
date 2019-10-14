@@ -211,9 +211,7 @@ exports.exchange = functions.https.onCall(async (data, context) => {
     } else {
       items[type] += 1;
     }
-    await db.collection('users').doc(userId).update({
-      'items': items
-    })
+    await db.collection('users').doc(userId).update({ items })
     return {
       html: 'Exchanged'
     }
@@ -250,9 +248,7 @@ exports.exchange_inverse = functions.https.onCall(async (data, context) => {
     } else {
       items.pokeball += price
     }
-    await db.collection('users').doc(userId).update({
-      'items': items
-    })
+    await db.collection('users').doc(userId).update({ items })
     return {
       html: 'Exchanged'
     }

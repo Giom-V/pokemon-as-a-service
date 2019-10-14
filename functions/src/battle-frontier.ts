@@ -1,10 +1,11 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from './badge';
+import * as Utils from './utils'
+import * as Sprite from './sprites'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
-const Utils = require('./utils')
 
 interface MatchupChart {
   [attackingType: string]: {
@@ -982,8 +983,8 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
         userCollectionBattles.data().upToDate,
         userId)
     }
-    html += `- Your <img src="${Utils.getPokemonBadge(battle.species)}"/>` +
-      ` versus <img src="${Utils.getPokemonBadge(battle.opponent)}"/>` +
+    html += `- Your <img src="${Sprite.pkmn(battle.species)}"/>` +
+      ` versus <img src="${Sprite.pkmn(battle.opponent)}"/>` +
       ` on ${dateString}`
     if (battle.result === 1) {
       html += ` (WIN)`
