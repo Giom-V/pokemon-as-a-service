@@ -610,19 +610,13 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
 const MAX_LENGTH = 5
 const THRESHOLD = 60000 // 1 min
 export function checkScripting(releasedTimes) {
-  const lastReleaseDate = new Date(releasedTimes[MAX_LENGTH - 1])
-  const now = new Date()
-  if ((lastReleaseDate.getTime() + 1000 * 60 * 60 * 24 * 7) < now.getTime()) {
-    return false // This is at least a week old, let them slide
-  }
   if (releasedTimes && releasedTimes.length >= MAX_LENGTH) {
-    let base = releasedTimes[0]
-    let sum = 0
-    for (const step of releasedTimes) {
-      sum += step - base
-      base = step
+    const lastReleaseDate = new Date(releasedTimes[MAX_LENGTH - 1])
+    const now = new Date()
+    if ((lastReleaseDate.getTime() + 1000 * 60 * 60 * 24 * 7) < now.getTime()) {
+      return false // This is at least a week old, let them slide
     }
-    let avg = sum / (releasedTimes.length - 1)
+    let avg = (releasedTimes[MAX_LENGTH - 1] - releasedTimes[0]) / releasedTimes.length - 1
     if (avg < THRESHOLD) {
       return true
     }
