@@ -8,7 +8,7 @@ const db = admin.firestore();
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
-const DATE = new Date('2019-10-01');
+const DATE = new Date('2019-10-08');
 
 (async function() {
   const userSnapshot = await db.collection('users').get()
