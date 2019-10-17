@@ -133,8 +133,9 @@ class GlobalTradeSystem extends PolymerElement {
       <div id="my-collection" class="card">
         <p><b>Add one of your Pokemon below</b></p>
         <div id="pokemon"></div>
-        <div id="bag">
+        <div>
           Include an item in your trade. Some items cause Pokemon to evolve!<br>
+          <item-picker id="bag"></item-picker>
         </div>
         <input class="fancy" type="search" id="pokemon-looking-for" list="available-pokemon" />
         <span id="pokemon-looking-for-error" class="error">Pokemon cannot be found</span>
@@ -352,20 +353,20 @@ class GlobalTradeSystem extends PolymerElement {
       }
     })
     console.log('looking for', pkmn);
-    console.log('held item', this.heldItem)
+    console.log('held item', this.$.bag.selected)
     // Send to GTS
     const listing = {
       speciesId: this.speciesId,
       lookingForId
     }
-    if (this.heldItem) {
-      listing.heldItem = this.heldItem
+    if (this.$.bag.selected) {
+      listing.heldItem = this.$.bag.selected
     }
     try {
       const res = await firebase.functions().httpsCallable('gts_upload')(listing)
       // Reset our globals
       this.species = ''
-      this.heldItem = ''
+      this.$.bag.reset()
       console.log(res.data)
       this.loadGts();
     } catch (e) {
@@ -383,7 +384,7 @@ class GlobalTradeSystem extends PolymerElement {
       this.loadGts();
       // Reset our globals
       this.species = ''
-      this.heldItem = ''
+      this.$.bag.reset()
     } catch (e) {
       document.getElementById('gts-dialog').open();
       document.getElementById('gts-dialog-text').innerHTML = 'Error canceling listing'
@@ -409,8 +410,7 @@ class GlobalTradeSystem extends PolymerElement {
       this.currentBadges.sort()
     }
     this.showPokemon(this.currentBadges)
-    this.showItems(this.items)
-    // this.loadGts()
+    this.$.bag.update(data)
   }
 
   showPokemon(badges) {
@@ -440,28 +440,6 @@ class GlobalTradeSystem extends PolymerElement {
     }
 
     this.$.pokemon.innerHTML = pokemonList;
-  }
-
-  showItems(items) {
-    this.$['bag'].innerHTML = ''
-    for (const [key, value] of Object.entries(items)) {
-      if (value > 0) {
-        this.$['bag'].innerHTML += `<img src="${Sprite.item(key)}" title="${key}" />&emsp;`
-      }
-    }
-
-    const me = this
-    window.requestAnimationFrame(() => {
-      this.$['bag'].querySelectorAll('img').forEach(element => {
-        element.onclick = () => {
-          me.$['bag'].querySelectorAll('img').forEach((el) => {
-            el.classList.remove('selected')
-          })
-          me.heldItem = element.title
-          element.classList.add('selected')
-        }
-      })
-    })
   }
 
   updateListing() {

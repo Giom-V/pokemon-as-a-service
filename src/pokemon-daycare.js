@@ -71,9 +71,10 @@ class DayCare extends PolymerElement {
       <div id="my-collection" class="card">
         <p><b>Add one of your Pokemon below</b></p>
         <div id="pokemon"></div>
-        <div id="bag">
+        <div>
           Include an item in your trade. Some items will have specific reactions to a Pokemon!<br>
-        </div>
+          <item-picker id="bag"></item-picker>
+         </div>
         <span id="pokemon-listing"></span><br>
         <paper-button raised id="btn-push" on-tap="createListing">Send to Day Care</paper-button>
         <br>
@@ -83,14 +84,14 @@ class DayCare extends PolymerElement {
   }
   async createListing() {
     this.$['btn-push'].disabled = true;
-    console.log('to send', this.speciesId, 'with', this.heldItem);
+    console.log('to send', this.speciesId, 'with', this.$.bag.selected);
 
     // Send to GTS
     const listing = {
       speciesId: this.speciesId,
     }
-    if (this.heldItem) {
-      listing.heldItem = this.heldItem
+    if (this.$.bag.selected) {
+      listing.heldItem = this.$.bag.selected
     }
     try {
       const res = await firebase.functions().httpsCallable('daycare')(listing)
@@ -103,11 +104,7 @@ class DayCare extends PolymerElement {
     this.$['btn-push'].disabled = false;
     // Reset our globals
     this.species = ''
-    this.heldItem = ''
-  }
-
-  getPokemonBadge(badgeId) {
-    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`;
+    this.$.bag.reset()
   }
 
   updatePokemon(data) {
@@ -118,7 +115,7 @@ class DayCare extends PolymerElement {
       this.currentBadges.sort()
     }
     this.showPokemon(this.currentBadges)
-    this.showItems(this.items)
+    this.$.bag.update(data)
   }
 
   showPokemon(badges) {
@@ -126,7 +123,7 @@ class DayCare extends PolymerElement {
     let pokemonList = '';
     for (const badge of badges) {
       pokemonList += `<div class="badge-${badge} badge">` +
-        `<img src='${this.getPokemonBadge(badge)}' data-id="${badge}"/>` +
+        `<img src='${Sprite.pkmn(badge)}' data-id="${badge}"/>` +
         `</div>`
 
       window.requestAnimationFrame(() => {
@@ -140,28 +137,6 @@ class DayCare extends PolymerElement {
     }
 
     this.$.pokemon.innerHTML = pokemonList;
-  }
-
-  showItems(items) {
-    this.$['bag'].innerHTML = ''
-    for (const [key, value] of Object.entries(items)) {
-      if (value > 0) {
-        this.$['bag'].innerHTML += `<img src="${Sprite.item(key)}" title="${key}" />&emsp;`
-      }
-    }
-
-    const me = this
-    window.requestAnimationFrame(() => {
-      this.$['bag'].querySelectorAll('img').forEach(element => {
-        element.onclick = () => {
-          me.$['bag'].querySelectorAll('img').forEach((el) => {
-            el.classList.remove('selected')
-          })
-          me.heldItem = element.title
-          element.classList.add('selected')
-        }
-      })
-    })
   }
 
   updateListing() {
@@ -182,7 +157,7 @@ class DayCare extends PolymerElement {
     super.ready();
   }
 
-  async connectedCallback() {
+  connectedCallback() {
     super.connectedCallback();
   }
 }
