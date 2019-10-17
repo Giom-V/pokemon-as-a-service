@@ -58,12 +58,12 @@ class MyPokedex extends PolymerElement {
 
   getRegionalSet(pokemonList, regionStart, regionEnd) {
     const regionalSet = new Set();
-    const filteredList = pokemonList.filter(badgeId => {
-      const badgeNo = parseInt(badgeId.substring(5, 8))
-      return badgeNo >= regionStart && badgeNo <= regionEnd && !badgeId.includes('shiny')
+    const filteredList = pokemonList.filter(badgeNo => {
+      return badgeNo >= regionStart && badgeNo <= regionEnd
     })
-    filteredList.forEach(filteredBadge => {
-      regionalSet.add(Badge.toSimpleString(filteredBadge))
+    filteredList.forEach(filteredBadgeNo => {
+      const badge = Badge.toString({ id: filteredBadgeNo })
+      regionalSet.add(badge)
     })
     return regionalSet
   }
@@ -189,7 +189,9 @@ class MyPokedex extends PolymerElement {
 
     this.$['living-dex-toggle'].onclick = () => {
       if (this.$['living-dex-toggle'].checked) {
-        this.updatePokedexDisplay(this.currentBadges)
+        this.updatePokedexDisplay(this.currentBadges.map(badgeId => {
+          return Badge.toBadge(badgeId).id
+        }))
       } else {
         this.updatePokedexDisplay(this.pokedexBadges)
       }

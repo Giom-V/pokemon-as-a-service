@@ -35,7 +35,7 @@ class DowsingMachine extends PolymerElement {
 
       <div class="card" id="card">
         Scanning the area with the dowsing machine...<br>
-        ${Sprite.img(Sprite.DOWSING_MCHN)}
+        <img src="{{DOWSING_MCHN}}" />
       </div>
     `;
   }
@@ -55,6 +55,7 @@ class DowsingMachine extends PolymerElement {
     const hiddenId = window.location.search.substr(1);
     this.db = firebase.firestore();
     this.storage = firebase.storage();
+    this.DOWSING_MCHN = Sprite.DOWSING_MCHN;
 
     firebase.auth().onAuthStateChanged(async (user) => {
       if (user) {
