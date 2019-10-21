@@ -23,9 +23,12 @@ import '@polymer/iron-selector/iron-selector.js';
 import '@polymer/paper-button/paper-button.js';
 import '@polymer/paper-dialog/paper-dialog.js';
 import '@polymer/paper-icon-button/paper-icon-button.js';
+import '@polymer/paper-radio-button/paper-radio-button.js';
+import '@polymer/paper-radio-group/paper-radio-group.js';
 import '@polymer/paper-toggle-button/paper-toggle-button.js';
 
 import './my-icons.js';
+import './picker-items';
 // import { afterNextRender } from '@polymer/polymer/lib/utils/render-status';
 
 // Gesture events like tap and track generated from touch will not be
@@ -119,6 +122,7 @@ class MyApp extends PolymerElement {
             <a name="lottery" href="[[rootPath]]lottery">Game Corner</a>
             <a name="daycare" href="[[rootPath]]daycare">Day Care</a>
             <a name="battle-box" href="[[rootPath]]battle-box">Battle Box</a>
+            <a name="battle-stadium" href="[[rootPath]]battle-stadium">Battle Stadium</a>
             <a name="trainer" href="[[rootPath]]trainer">Trainer Card</a>
             <!-- <a name="trainer-list" href="[[rootPath]]trainer-list">&emsp;Trainer List</a> -->
             <a name="about" href="[[rootPath]]about">About</a>
@@ -147,6 +151,7 @@ class MyApp extends PolymerElement {
             <global-trade-system-history id="page-gts-history" name="gts-history"></global-trade-system-history>
             <game-corner-lottery id="page-lottery" name="lottery"></game-corner-lottery>
             <battle-frontier-box id="page-battle-box" name="battle-box"></battle-frontier-box>
+            <battle-stadium id="page-battle-stadium" name="battle-stadium"></battle-stadium>
             <trainer-card id="page-trainer" name="trainer"></trainer-card>
             <trainer-list id="page-trainer-list" name="trainer-list"></trainer-list>
             <about-app name="about"></about-app>
@@ -194,6 +199,7 @@ class MyApp extends PolymerElement {
         'gts-history',
         'lottery',
         'battle-box',
+        'battle-stadium',
         'pokedex',
         'trainer',
         'trainer-list',
@@ -249,6 +255,9 @@ class MyApp extends PolymerElement {
         break;
       case 'battle-box':
         import('./battle-hand.js');
+        break;
+      case 'battle-stadium':
+        import('./battle-stadium.js');
         break;
       case 'pokedex':
         import('./my-pokedex.js');
@@ -342,6 +351,9 @@ class MyApp extends PolymerElement {
     }
     if (this.$['page-battle-box'].updatePokemon) {
       this.$['page-battle-box'].updatePokemon(data);
+    }
+    if (this.$['page-battle-stadium'].updatePokemon) {
+      this.$['page-battle-stadium'].updatePokemon(data);
     }
     if (this.$['page-day-care'].updatePokemon) {
       this.$['page-day-care'].updatePokemon(data);

@@ -1,0 +1,992 @@
+type Type = 'Bug' | 'Normal' | 'Fighting' | 'Flying' | 'Fire' | 'Poison' | 'Fairy' | 'Ghost' |
+    'Psychic' | 'Dark' | 'Dragon' | 'Steel' | 'Water' | 'Grass' | 'Ice' | 'Electric' |
+    'Ground' | 'Rock'
+
+interface MatchupChart {
+  [attackingType: string]: {
+    [defendingType: string]: number
+  }
+}
+
+// - attacking type
+//   - defending type: multiplier
+const typeMatchup: MatchupChart = {
+  Bug: {
+    Bug: 1,
+    Normal: 1,
+    Fighting: 0.5,
+    Flying: 0.5,
+    Poison: 0.5,
+    Ground: 1,
+    Rock: 1,
+    Ghost: 0.5,
+    Steel: 0.5,
+    Fire: 0.5,
+    Water: 1,
+    Grass: 2,
+    Electric: 1,
+    Psychic: 2,
+    Ice: 1,
+    Dragon: 1,
+    Dark: 2,
+    Fairy: 0.5
+  },
+  Dark: {
+    Normal: 1,
+    Fighting: 0.5,
+    Flying: 1,
+    Poison: 1,
+    Ground: 1,
+    Rock: 1,
+    Bug: 1,
+    Ghost: 2,
+    Steel: 1,
+    Fire: 1,
+    Water: 1,
+    Grass: 1,
+    Electric: 1,
+    Psychic: 2,
+    Ice: 1,
+    Dragon: 1,
+    Dark: 0.5,
+    Fairy: 0.5
+  },
+  Dragon: {
+    Normal: 1,
+    Fighting: 1,
+    Flying: 1,
+    Poison: 1,
+    Ground: 1,
+    Rock: 1,
+    Bug: 1,
+    Ghost: 1,
+    Steel: 0.5,
+    Fire: 1,
+    Water: 1,
+    Grass: 1,
+    Electric: 1,
+    Psychic: 1,
+    Ice: 1,
+    Dragon: 2,
+    Dark: 1,
+    Fairy: 0
+  },
+  Electric: {
+    Normal: 1,
+    Fighting: 1,
+    Flying: 2,
+    Poison: 1,
+    Ground: 0,
+    Rock: 1,
+    Bug: 1,
+    Ghost: 1,
+    Steel: 1,
+    Fire: 1,
+    Water: 2,
+    Grass: 0.5,
+    Electric: 0.5,
+    Psychic: 1,
+    Ice: 1,
+    Dragon: 0.5,
+    Dark: 1,
+    Fairy: 1
+  },
+  Fairy: {
+    Normal: 1,
+    Fighting: 2,
+    Flying: 1,
+    Poison: 0.5,
+    Ground: 1,
+    Rock: 1,
+    Bug: 1,
+    Ghost: 1,
+    Steel: 0.5,
+    Fire: 0.5,
+    Water: 1,
+    Grass: 1,
+    Electric: 1,
+    Psychic: 1,
+    Ice: 1,
+    Dragon: 2,
+    Dark: 2,
+    Fairy: 1
+  },
+  Fighting: {
+    Normal: 2,
+    Fighting: 1,
+    Flying: 0.5,
+    Poison: 0.5,
+    Ground: 1,
+    Rock: 2,
+    Bug: 0.5,
+    Ghost: 0,
+    Steel: 2,
+    Fire: 1,
+    Water: 1,
+    Grass: 1,
+    Electric: 1,
+    Psychic: 0.5,
+    Ice: 2,
+    Dragon: 1,
+    Dark: 2,
+    Fairy: 0.5
+  },
+  Fire: {
+    Normal: 1,
+    Fighting: 1,
+    Flying: 1,
+    Poison: 1,
+    Ground: 1,
+    Rock: 0.5,
+    Bug: 2,
+    Ghost: 1,
+    Steel: 2,
+    Fire: 0.5,
+    Water: 0.5,
+    Grass: 2,
+    Electric: 1,
+    Psychic: 1,
+    Ice: 2,
+    Dragon: 0.5,
+    Dark: 1,
+    Fairy: 1
+  },
+  Flying: {
+    Normal: 1,
+    Fighting: 2,
+    Flying: 1,
+    Poison: 1,
+    Ground: 1,
+    Rock: 0.5,
+    Bug: 2,
+    Ghost: 1,
+    Steel: 0.5,
+    Fire: 1,
+    Water: 1,
+    Grass: 1,
+    Electric: 0.5,
+    Psychic: 1,
+    Ice: 1,
+    Dragon: 1,
+    Dark: 1,
+    Fairy: 1
+  },
+  Ghost: {
+    Normal: 0,
+    Fighting: 1,
+    Flying: 1,
+    Poison: 1,
+    Ground: 1,
+    Rock: 1,
+    Bug: 1,
+    Ghost: 2,
+    Steel: 1,
+    Fire: 1,
+    Water: 1,
+    Grass: 1,
+    Electric: 1,
+    Psychic: 2,
+    Ice: 1,
+    Dragon: 1,
+    Dark: 0.5,
+    Fairy: 1
+  },
+  Grass: {
+    Normal: 1,
+    Fighting: 1,
+    Flying: 0.5,
+    Poison: 0.5,
+    Ground: 2,
+    Rock: 2,
+    Bug: 0.5,
+    Ghost: 1,
+    Steel: 0.5,
+    Fire: 0.5,
+    Water: 2,
+    Grass: 0.5,
+    Electric: 1,
+    Psychic: 1,
+    Ice: 1,
+    Dragon: 0.5,
+    Dark: 1,
+    Fairy: 1
+  },
+  Ground: {
+    Normal: 1,
+    Fighting: 1,
+    Flying: 0,
+    Poison: 2,
+    Ground: 1,
+    Rock: 2,
+    Bug: 0.5,
+    Ghost: 1,
+    Steel: 2,
+    Fire: 2,
+    Water: 1,
+    Grass: 0.5,
+    Electric: 2,
+    Psychic: 1,
+    Ice: 1,
+    Dragon: 1,
+    Dark: 1,
+    Fairy: 1
+  },
+  Ice: {
+    Normal: 1,
+    Fighting: 1,
+    Flying: 2,
+    Poison: 1,
+    Ground: 2,
+    Rock: 1,
+    Bug: 1,
+    Ghost: 1,
+    Steel: 0.5,
+    Fire: 0.5,
+    Water: 0.5,
+    Grass: 2,
+    Electric: 1,
+    Psychic: 1,
+    Ice: 0.5,
+    Dragon: 2,
+    Dark: 1,
+    Fairy: 1
+  },
+  Normal: {
+    Normal: 1,
+    Fighting: 1,
+    Flying: 1,
+    Poison: 1,
+    Ground: 1,
+    Rock: 0.5,
+    Bug: 1,
+    Ghost: 0,
+    Steel: 0.5,
+    Fire: 1,
+    Water: 1,
+    Grass: 1,
+    Electric: 1,
+    Psychic: 1,
+    Ice: 1,
+    Dragon: 1,
+    Dark: 1,
+    Fairy: 1
+  },
+  Poison: {
+    Normal: 1,
+    Fighting: 1,
+    Flying: 1,
+    Poison: 0.5,
+    Ground: 0.5,
+    Rock: 0.5,
+    Bug: 1,
+    Ghost: 0.5,
+    Steel: 0,
+    Fire: 1,
+    Water: 1,
+    Grass: 2,
+    Electric: 1,
+    Psychic: 1,
+    Ice: 1,
+    Dragon: 1,
+    Dark: 1,
+    Fairy: 2
+  },
+  Psychic: {
+    Normal: 1,
+    Fighting: 2,
+    Flying: 1,
+    Poison: 2,
+    Ground: 1,
+    Rock: 1,
+    Bug: 1,
+    Ghost: 1,
+    Steel: 0.5,
+    Fire: 1,
+    Water: 1,
+    Grass: 1,
+    Electric: 1,
+    Psychic: 0.5,
+    Ice: 1,
+    Dragon: 1,
+    Dark: 0,
+    Fairy: 1
+  },
+  Rock: {
+    Normal: 1,
+    Fighting: 0.5,
+    Flying: 2,
+    Poison: 1,
+    Ground: 0.5,
+    Rock: 1,
+    Bug: 2,
+    Ghost: 1,
+    Steel: 0.5,
+    Fire: 2,
+    Water: 1,
+    Grass: 1,
+    Electric: 1,
+    Psychic: 1,
+    Ice: 2,
+    Dragon: 1,
+    Dark: 1,
+    Fairy: 1
+  },
+  Steel: {
+    Normal: 1,
+    Fighting: 1,
+    Flying: 1,
+    Poison: 1,
+    Ground: 1,
+    Rock: 2,
+    Bug: 1,
+    Ghost: 1,
+    Steel: 0.5,
+    Fire: 0.5,
+    Water: 0.5,
+    Grass: 1,
+    Electric: 0.5,
+    Psychic: 1,
+    Ice: 2,
+    Dragon: 1,
+    Dark: 1,
+    Fairy: 2,
+  },
+  Water: {
+    Normal: 1,
+    Fighting: 1,
+    Flying: 1,
+    Poison: 1,
+    Ground: 2,
+    Rock: 2,
+    Bug: 1,
+    Ghost: 1,
+    Steel: 1,
+    Fire: 2,
+    Water: 0.5,
+    Grass: 0.5,
+    Electric: 1,
+    Psychic: 1,
+    Ice: 1,
+    Dragon: 0.5,
+    Dark: 1,
+    Fairy: 1
+  }
+}
+
+interface BattleBoxEntry {
+  species: string
+  opponent: string
+  result: 1 | 2 | 3 | number
+  timestamp: FirebaseFirestore.FieldValue | number
+  userId: string
+  docId?: string
+}
+
+interface PokemonDoc {
+  name: string
+  abilityName?: string
+  type1: Type
+  type2?: Type
+  hp: number
+  attack: number
+  defense: number
+  spAttack: number
+  spDefense: number
+  speed: number
+  move: string
+  moveSupport: string
+}
+
+export interface Pokemon extends PokemonDoc {
+  ability?: Ability
+  heldItem?: Item
+  currentHp: number
+  totalHp: number
+  status?: Status
+  movePrimary: Move
+  moveSecondary: Move
+  fainted: boolean
+}
+
+interface Log {
+  msg: string[]
+  add?: (msg: string) => Log
+  push?: (log: Log) => Log
+}
+
+export interface Move {
+  name: string
+  type: Type
+  power: number // Percentage where 1 is the norm
+  accuracy: number // Percentage where 1 is the norm
+  criticalHit: number // Percentage where 1 is the norm
+  attackKey: 'attack' | 'spAttack'
+  defenseKey: 'defense' | 'spDefense'
+  applyEffect: (caster: Pokemon, target: Pokemon) => Log
+}
+
+export interface Item {
+  name: string
+  consumed: boolean
+  onBattleStart: (caster: Pokemon, target: Pokemon) => Log
+  onCasterMove:  (caster: Pokemon, target: Pokemon, move: Move) => Log
+  onTargetMove:  (caster: Pokemon, target: Pokemon, move: Move) => Log
+  onTurnEnd:     (caster: Pokemon) => Log
+}
+
+interface WeatherEvent {
+  name: string
+  turnsActive: number
+  onActivation:   (caster: Pokemon, target: Pokemon) => Log
+  onDeactivation: (caster: Pokemon, target: Pokemon) => Log
+  onCasterMove:   (caster: Pokemon, target: Pokemon) => Log
+  onTurnEnd:      (battlers: Pokemon[]) => Log
+}
+
+interface Status {
+  name: string
+  turnsActive: number
+  onActivation: (battler: Pokemon) => Log
+  onTurnStart:  (battler: Pokemon) => Log
+  onTurnEnd:    (battler: Pokemon) => Log
+}
+
+export interface Ability {
+  name: string
+  turn: number
+  onBattleStart: (caster: Pokemon, target: Pokemon) => Log
+  onMoveUsed:    (caster: Pokemon, move: Move) => Log
+  onMoveHit:     (caster: Pokemon, target: Pokemon, move: Move) => Log
+  onTurnEnd:     (caster: Pokemon) => Log
+  onItemUsed:    (caster: Pokemon, item: Item) => Log
+}
+
+export interface Field {
+  trickRoom: boolean
+  weather?: WeatherEvent
+  terrain?: never
+  naturePower: Type
+}
+
+const newLog = () => { 
+  return {
+    msg: [],
+    add: function (msg: string) {
+      this.msg.push(msg)
+      return this
+    },
+    push: function (log: Log) {
+      this.msg.push(...log.msg)
+      return log
+    }
+  }
+}
+
+interface CriticalHit extends Log {
+  crit: boolean
+  chance: number
+}
+// https://bulbapedia.bulbagarden.net/wiki/Critical_hit
+export const criticalHit = (move: Move): CriticalHit => {
+  let chance = 0.1 * move.criticalHit
+  return {
+    msg: [],
+    crit: Math.random() < chance,
+    chance,
+  }
+}
+
+interface TypeMultiplier extends Log {
+  mult: number
+}
+export const typeMultiplier = (target: Pokemon, type: Type): TypeMultiplier => {
+  let mult = typeMatchup[type][target.type1]
+  if (target.type2) {
+    mult *= typeMatchup[type][target.type2]
+  }
+  if (mult > 1) {
+    return {
+      msg: [`It's super effective!`],
+      mult
+    }
+  } else if (mult === 0) {
+    return {
+      msg: ['It had no effect...'],
+      mult
+    }
+  } else if (mult < 1) {
+    return {
+      msg: [`It's not very effective...`],
+      mult
+    }
+  }
+  return {
+    msg: [],
+    mult
+  }
+}
+
+export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Field): Log {
+  const log = newLog()
+  if (caster.currentHp <= 0) return log // Pokemon fainted. Exit now.
+
+  // Apply effects before attack occurs
+  // Items
+  const casterItem = caster.heldItem
+  const targetItem = target.heldItem
+  if (casterItem) {
+    log.push(casterItem.onCasterMove(caster, target, move))
+  }
+  if (targetItem) {
+    log.push(targetItem.onTargetMove(caster, target, move))
+  }
+  if (field.weather) {
+    log.push(field.weather.onCasterMove(caster, target))
+  }
+  // TODO Apply status here
+  const casterAbility = caster.ability
+  const targetAbility = target.ability
+
+  if (casterAbility) {
+    log.push(casterAbility.onMoveUsed(caster, move))
+  }
+
+  const {crit} = log.push(criticalHit(move)) as CriticalHit
+  if (crit) {
+    move.power *= 1.5
+  }
+
+  // Apply damage
+  const {mult} = log.push(typeMultiplier(target, move.type)) as TypeMultiplier
+  if (!mult) return log // No effect. Exit now.
+  if (move.accuracy < Math.random()) return log.add('The attack missed!') // Miss. Exit now.
+
+  const stab = (caster.type1 === move.type || caster.type2 === move.type) ? 1.5 : 1
+  const dmgRange =  Math.random() * 0.1 + 0.95 // Random float 0.95x - 1.05x
+  const atkStat = caster[move.attackKey] || 50
+  const defStat = target[move.defenseKey] || 50
+  const dmg = atkStat * mult * stab * move.power * dmgRange / defStat
+  target.currentHp -= dmg
+  log.push(move.applyEffect(caster, target))
+
+  if (targetAbility) {
+    log.push(targetAbility.onMoveHit(caster, target, move))
+  }
+
+  return log
+}
+
+export function bySpeed(pkmn1: Pokemon, pkmn2: Pokemon) {
+  return (pkmn2.speed || 50) - (pkmn1.speed || 50)
+}
+
+interface MoveSelection extends Log {
+  move: Move
+  target: Pokemon
+}
+type BattlePosition = 'PRIMARY' | 'SECONDARY'
+function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition):
+    MoveSelection {
+  if (pos === 'PRIMARY') {
+    const move = {...caster.movePrimary}
+    return {
+      msg: [`${caster.name} used ${move.name}`],
+      move,
+      target: targets[0]
+    }
+  }
+  const move = {...caster.moveSecondary}
+  return {
+    msg: [`${caster.name} used ${move.name}`],
+    move,
+    target: targets[0]
+  }
+}
+
+// The first element in each array will be the primary battler
+function turn(players: Pokemon[], opponents: Pokemon[], field: Field): Log {
+  const log = newLog()
+
+  // Turn starts
+  const speedAlignedBattlers = [...players, ...opponents]
+  speedAlignedBattlers.sort(bySpeed)
+  speedAlignedBattlers.forEach(caster => {
+    if (caster.status) {
+      caster.status.onTurnStart(caster)
+    }
+    if (players.indexOf(caster) === 0) {
+      const {move, target} = log.push(moveSelection(caster, players, opponents, 'PRIMARY')) as MoveSelection
+      log.push(attack(caster, target, move, field))
+    } else if (players.includes(caster)) {
+      const {move, target} = log.push(moveSelection(caster, players, opponents, 'SECONDARY')) as MoveSelection
+      log.push(attack(caster, target, move, field))
+    } else if (opponents.indexOf(caster) === 0) {
+      const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY')) as MoveSelection
+      log.push(attack(caster, target, move, field))
+    } else {
+      const {move, target} = log.push(moveSelection(caster, opponents, players, 'SECONDARY')) as MoveSelection
+      log.push(attack(caster, target, move, field))
+    }
+  })
+
+  // Turn ends
+  speedAlignedBattlers.forEach(caster => {
+    if (caster.heldItem) {
+      log.push(caster.heldItem.onTurnEnd(caster))
+    }
+    if (caster.status) {
+      log.push(caster.status.onTurnEnd(caster))
+    }
+    if (caster.ability) {
+      log.push(caster.ability.onTurnEnd(caster))
+    }
+  })
+
+  if (field.weather) {
+    log.push(field.weather.onTurnEnd(speedAlignedBattlers))
+  }
+
+  return log
+}
+
+const RESULT_PLAYER_VICTORY = 1
+const RESULT_OPPONENT_VICTORY = 2
+const RESULT_MATCH_STALEMATE = 3
+type MatchResult = 1 | 2 | 3
+
+interface ExecuteLog extends Log {
+  playerHps: number[]
+  opponentHps: number[]
+  result: MatchResult
+}
+const MATCH_MAX_LENGTH = 20
+function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
+  const log = newLog() as ExecuteLog
+
+  let continueMatch = true
+  let turnCount = 0
+  const field: Field = {
+    naturePower: 'Grass',
+    trickRoom: false
+  }
+
+  for (const pkmn of players) {
+    if (pkmn.ability) {
+      for (const oppo of opponents) {
+        log.push(pkmn.ability.onBattleStart(pkmn, oppo))
+      }
+    }
+    if (pkmn.heldItem) {
+      for (const oppo of opponents) {
+        log.push(pkmn.heldItem.onBattleStart(pkmn, oppo))
+      }
+    }
+  }
+  for (const pkmn of opponents) {
+    if (pkmn.ability) {
+      for (const oppo of players) {
+        log.push(pkmn.ability.onBattleStart(pkmn, oppo))
+      }
+    }
+    if (pkmn.heldItem) {
+      for (const oppo of players) {
+        log.push(pkmn.heldItem.onBattleStart(pkmn, oppo))
+      }
+    }
+  }
+
+  while (continueMatch && turnCount < MATCH_MAX_LENGTH) {
+    log.push(turn(players, opponents, field))
+    let playerFaint = 0
+    let opponentFaint = 0
+    players.forEach(pokemon => {
+      if (pokemon.currentHp < 0 && !pokemon.fainted) {
+        pokemon.fainted = true
+        log.add(`Your ${pokemon.name} fainted!`)
+      }
+      if (pokemon.fainted) playerFaint++
+    })
+    if (playerFaint >= players.length) {
+      continueMatch = false
+      log.playerHps = players.map(player => player.currentHp / player.totalHp)
+      log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
+      log.result = RESULT_OPPONENT_VICTORY
+    }
+
+    opponents.forEach(pokemon => {
+      if (pokemon.currentHp < 0 && !pokemon.fainted) {
+        pokemon.fainted = true
+        log.add(`Opposing ${pokemon.name} fainted!`)
+      }
+      if (pokemon.fainted) opponentFaint++
+    })
+    if (opponentFaint >= opponents.length) {
+      continueMatch = false
+      log.playerHps = players.map(player => player.currentHp / player.totalHp)
+      log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
+      log.result = RESULT_PLAYER_VICTORY
+    }
+
+    turnCount++
+  }
+
+  if (turnCount >= MATCH_MAX_LENGTH) {
+    log.playerHps = players.map(player => player.currentHp / player.totalHp)
+    log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
+    log.result = RESULT_MATCH_STALEMATE
+  }
+
+  return log
+}
+
+import * as functions from 'firebase-functions'
+import * as admin from 'firebase-admin'
+import { randomItem } from './utils'
+import { Movepool, Inventory } from './battle-frontier-3';
+import { Badge } from './badge';
+const db = admin.firestore()
+const FieldValue = admin.firestore.FieldValue
+
+async function matchup(players: string[], heldItems: string[], opponents: string[], oppoHeld: string[]): Promise<ExecuteLog> {
+  const playerDocs = []
+  const oppoDocs = []
+
+  for (const player in players) {
+    playerDocs.push(await db.collection('badges').doc(player).get())
+  }
+  for (const oppo in opponents) {
+    oppoDocs.push(await db.collection('badges').doc(oppo).get())
+  }
+
+  const playerPokemon = playerDocs.map((doc, index) => {
+    const data = {...doc.data()} as PokemonDoc
+    const pkmn: Pokemon = {...data,
+      fainted: false,
+      totalHp: (data.hp || 50) * 4,
+      currentHp: (data.hp || 50) * 4,
+      movePrimary: Movepool[data.move] || Movepool.Tackle,
+      moveSecondary: Movepool[data.moveSupport] || Movepool.StringShot,
+      heldItem: Inventory[heldItems[index]]
+    }
+    return pkmn
+  })
+
+  const opponentPokemon = playerDocs.map((doc, index) => {
+    const data = {...doc.data()} as PokemonDoc
+    const pkmn: Pokemon = {...data,
+      fainted: false,
+      totalHp: (data.hp || 50) * 4,
+      currentHp: (data.hp || 50) * 4,
+      movePrimary: Movepool[data.move] || Movepool.Tackle,
+      moveSecondary: Movepool[data.moveSupport] || Movepool.StringShot,
+      heldItem: Inventory[oppoHeld[index]]
+    }
+    return pkmn
+  })
+  return execute(playerPokemon, opponentPokemon)
+}
+
+const TIERS = [8496, 7872, 7272, 6696, 6144, 5616, 5112, 4632, 4176, 3744, 3336, 2952,
+    2592, 2256, 1944, 1656, 1392, 1152, 936, 744, 576, 432, 312, 216, 144, 96, 48, 24]
+
+const PRIZES = [
+  /* TIER Z */ ['pokeball'],
+  /* TIER Y */ ['pokeball'],
+  /* TIER X */ ['pokeball'],
+  /* TIER W */ ['pokeball'],
+  /* TIER V */ ['pokeball'],
+  /* TIER U */ ['pokeball'],
+  /* TIER T */ ['pokeball'],
+  /* TIER S */ ['pokeball'],
+  /* TIER R */ ['pokeball'],
+  /* TIER Q */ ['pokeball'],
+  /* TIER P */ ['pokeball'],
+  /* TIER O */ ['pokeball'],
+  /* TIER M */ ['pokeball'],
+  /* TIER N */ ['pokeball'],
+  /* TIER L */ ['pokeball'],
+  /* TIER K */ ['pokeball'],
+  /* TIER J */ ['pokeball'],
+  /* TIER I */ ['pokeball'],
+  /* TIER H */ ['pokeball'],
+  /* TIER G */ ['pokeball'],
+  /* TIER F */ ['pokeball'],
+  /* TIER E */ ['pokeball'],
+  /* TIER D */ ['pokeball'],
+  /* TIER C */ ['pokeball'],
+  /* TIER B */ ['pokeball'],
+  /* TIER A */ ['pokeball'],
+]
+
+// TODO Migrate to shared export
+const BATTLE_TIERS = {
+  Traditional: [
+    'potw-003', 'potw-006', 'potw-009', 'potw-010', 'potw-012', 'potw-015', 'potw-018', 'potw-020',
+    'potw-022', 'potw-024', 'potw-026', 'potw-028', 'potw-031', 'potw-034', 'potw-036', 'potw-038',
+    'potw-040', 'potw-042', 'potw-045', 'potw-047', 'potw-049', 'potw-051', 'potw-053', 'potw-055',
+    'potw-057', 'potw-059', 'potw-062', 'potw-065', 'potw-068', 'potw-071', 'potw-073', 'potw-076',
+    'potw-078', 'potw-080', 'potw-082', 'potw-083', 'potw-085', 'potw-087', 'potw-089', 'potw-091',
+    'potw-094', 'potw-097', 'potw-099', 'potw-101', 'potw-103', 'potw-105', 'potw-106', 'potw-107',
+    'potw-108', 'potw-110', 'potw-112', 'potw-113', 'potw-114', 'potw-115', 'potw-117', 'potw-119',
+    'potw-121', 'potw-122', 'potw-123', 'potw-124', 'potw-125', 'potw-126', 'potw-127', 'potw-128',
+    'potw-130', 'potw-131', 'potw-134', 'potw-135', 'potw-136', 'potw-137', 'potw-139', 'potw-141',
+    'potw-142', 'potw-143', 'potw-144', 'potw-145', 'potw-146', 'potw-149', 'potw-154', 'potw-157',
+    'potw-160', 'potw-162', 'potw-164', 'potw-166', 'potw-168', 'potw-169', 'potw-171', 'potw-176',
+    'potw-178', 'potw-181', 'potw-182', 'potw-184', 'potw-185', 'potw-186', 'potw-189', 'potw-190',
+    'potw-192', 'potw-193', 'potw-195', 'potw-196', 'potw-197', 'potw-198', 'potw-199', 'potw-200',
+    'potw-201', 'potw-203', 'potw-205', 'potw-206', 'potw-207', 'potw-208', 'potw-210', 'potw-211',
+    'potw-212', 'potw-213', 'potw-214', 'potw-215', 'potw-217', 'potw-219', 'potw-221', 'potw-222',
+    'potw-224', 'potw-225', 'potw-226', 'potw-227', 'potw-229', 'potw-230', 'potw-232', 'potw-233',
+    'potw-234', 'potw-235', 'potw-237', 'potw-241', 'potw-242', 'potw-243' ,'potw-244', 'potw-245',
+    'potw-248', 'potw-249', 'potw-250', 'potw-251',
+  ],
+  'Red Cup': [
+    'potw-003', 'potw-006', 'potw-009', 'potw-010', 'potw-012', 'potw-015', 'potw-018', 'potw-020',
+    'potw-022', 'potw-024', 'potw-026', 'potw-028', 'potw-031', 'potw-034', 'potw-036', 'potw-038',
+    'potw-040', 'potw-042', 'potw-045', 'potw-047', 'potw-049', 'potw-051', 'potw-053', 'potw-055',
+    'potw-057', 'potw-059', 'potw-062', 'potw-065', 'potw-068', 'potw-071', 'potw-073', 'potw-076',
+    'potw-078', 'potw-080', 'potw-082', 'potw-083', 'potw-085', 'potw-087', 'potw-089', 'potw-091',
+    'potw-094', 'potw-097', 'potw-099', 'potw-101', 'potw-103', 'potw-105', 'potw-106', 'potw-107',
+    'potw-108', 'potw-110', 'potw-112', 'potw-113', 'potw-114', 'potw-115', 'potw-117', 'potw-119',
+    'potw-121', 'potw-122', 'potw-123', 'potw-124', 'potw-125', 'potw-126', 'potw-127', 'potw-128',
+    'potw-130', 'potw-131', 'potw-134', 'potw-135', 'potw-136', 'potw-137', 'potw-139', 'potw-141',
+    'potw-142', 'potw-143', 'potw-144', 'potw-145', 'potw-146', 'potw-149', 'potw-150', 'potw-151',
+  ],
+  'Tiny Cup': [
+    'potw-001', 'potw-004', 'potw-007', 'potw-010', 'potw-013', 'potw-016', 'potw-019', 'potw-021',
+    'potw-023', 'potw-025', 'potw-027', 'potw-029', 'potw-032', 'potw-129'
+  ]
+}
+
+interface BattleStadiumDoc extends BattleBoxEntry {
+  heldItems: string[],
+  tier: string
+}
+
+exports.battle_stadium = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid;
+  const {species, heldItems, tier, practice} = data
+
+  // Check the last time for the player
+  const cooldown = 60 * 60 // 1 Hour
+  const userLastSnapshot = await db.collection('battleStadium')
+      .where('userId', '==', userId)
+      .orderBy('timestamp', 'desc')
+      .limit(1)
+      .get()
+  if (userLastSnapshot.docs && userLastSnapshot.docs[0]) {
+    const userLastTimestamp = userLastSnapshot.docs[0].data().timestamp.seconds
+    const timeDiff = new Date().getTime()/1000 - userLastTimestamp
+    const minutes = Math.ceil((cooldown - timeDiff) / 60) // Seconds -> minutes
+    if (timeDiff < cooldown) {
+      throw new functions.https.HttpsError('failed-precondition', 
+        `You've been playing too much. Try again later: ${minutes} minutes difference.`)
+    }
+  }
+
+  const userDoc = await db.collection('users').doc(userId).get()
+  let {battleStadiumRecord, items, currentBadges} = userDoc.data()
+ 
+  for (const pkmn of species) {
+    const simple = Badge.toSimpleString(pkmn)
+    if (!BATTLE_TIERS[tier].includes(simple)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `${pkmn} is not allowed to compete`)
+    }
+    if (!currentBadges.includes(species)) {
+      throw new functions.https.HttpsError('not-found', 'You do not have that Pokemon.')
+    }
+  }
+  // Check items
+  for (const item of heldItems) {
+    if (!items[item] || items[item] <= 0) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You don't have the item ${item}`)
+    }
+  }
+
+    // Grab the last player's Pokemon to use as your opponent
+  const querySnapshot = await db.collection('battleStadium')
+    .orderBy('timestamp', 'desc')
+    .limit(1)
+    .get()
+  const lastMatch = querySnapshot.docs[0]
+  const opponent = lastMatch.data().species
+  const oppoHeldItems = lastMatch.data().heldItems
+
+  const match = await matchup(species, heldItems, opponent, oppoHeldItems)
+  if (practice) {
+    return {
+      match,
+      species,
+      opponent
+      // No prize, no record
+    }
+  }
+
+  if (!battleStadiumRecord) {
+    // Need to generate this value first
+    battleStadiumRecord = [0, 0, 0, 0]
+    const userBattleBoxRecord = await db.collection('battleStadium')
+      .where('userId', '==', userId)
+      .get()
+    for (const battle of userBattleBoxRecord.docs) {
+      const data = battle.data()
+      battleStadiumRecord[data.result]++
+    }
+  }
+  battleStadiumRecord[match.result]++
+  // Create a new match DB entry
+  const battleEntry: BattleStadiumDoc = {
+    userId,
+    timestamp: FieldValue.serverTimestamp(),
+    species,
+    opponent,
+    tier,
+    heldItems,
+    result: match.result
+  }
+  const battleRef = await db.collection('battleStadium').add(battleEntry)
+
+  let prize
+  if (match.result === RESULT_PLAYER_VICTORY) {
+    // Award a prize to the user based on their total win count
+    const userWins = battleStadiumRecord[1]
+
+    for (let i = 0; i < TIERS.length; i++) {
+      const winCount = TIERS[i]
+      if (userWins < winCount) {
+        prize = randomItem(PRIZES[i])
+        break
+      }
+    }
+
+    if (items[prize]) {
+      items[prize]++
+    } else {
+      items[prize] = 1
+    }
+  }
+  await db.collection('users').doc(userId).update({ battleStadiumRecord, items })
+  try {
+    battleEntry['docId'] = battleRef.id
+    // FieldValue.serverTimestamp() cannot be used inside of an array.
+    battleEntry['timestamp'] = new Date().getTime()
+    console.log('Add to adventure log for', userId, battleEntry)
+    await db.collection('users').doc(userId).collection('adventureLog').doc('battleStadium').update({
+      upToDate: true,
+      docs: FieldValue.arrayUnion(battleEntry)
+    })
+  } catch (e) {
+    console.warn('Battle frontier - User does not have an adventure log', e)
+  }
+  // Present value & log to user
+  const record = `Your record: ${battleStadiumRecord[1]}-${battleStadiumRecord[2]}-${battleStadiumRecord[3]}`
+  return {
+    match,
+    species,
+    opponent,
+    prize,
+    record
+  }
+})
