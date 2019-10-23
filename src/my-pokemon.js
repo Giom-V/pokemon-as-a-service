@@ -157,23 +157,23 @@ class MyPokemon extends PolymerElement {
 
     window.requestAnimationFrame(() => {
       this.$['card-eggs'].querySelectorAll(`.egg.hatching`).forEach(element => {
-        element.onclick = () => {
-          this.hatchEgg(element.dataset.species);
+        element.onclick = async () => {
+          await this.hatchEgg(element.dataset.species);
         }
       })
     })
   }
 
-  hatchEgg(key) {
+  async hatchEgg(key) {
     console.log('Hatching', key);
     document.getElementById('egg-dialog').open()
     document.getElementById('egg-dialog-text').innerHTML = "The egg is hatching..."
-    firebase.functions().httpsCallable('hatch')({ key })
-    .then(res => {
+    try {
+      const res = await firebase.functions().httpsCallable('hatch')({ key });
       document.getElementById('egg-dialog-text').innerHTML = res.data.html;
-    }).catch(err => {
+    } catch (err) {
       document.getElementById('egg-dialog-text').innerHTML = err;
-    })
+    }
   }
 
   pokedexInfo(badgeId) {

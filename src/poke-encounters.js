@@ -11,6 +11,7 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js';
+import { getPokemonStorage } from './utils.js';
 
 class PokeEncounters extends PolymerElement {
   static get template() {
@@ -282,20 +283,7 @@ class PokeEncounters extends PolymerElement {
     })
   }
 
-  getPokemonDetails(badgeId) {
-    return new Promise((resolve, reject) => {
-      this.db.collection('badges').doc(badgeId).get().then(doc => {
-        console.log(doc.data());
-        const {species} = doc.data();
-        this.db.collection('pokemon-species').doc(species).get().then(doc => {
-          const {pokedex} = doc.data();
-          resolve({species, pokedex});
-        });
-      });
-    });
-  }
-
-  ready() {
+  async ready() {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
