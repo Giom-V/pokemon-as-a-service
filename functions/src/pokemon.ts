@@ -616,7 +616,7 @@ export function checkScripting(releasedTimes) {
     if ((lastReleaseDate.getTime() + 1000 * 60 * 60 * 24 * 7) < now.getTime()) {
       return false // This is at least a week old, let them slide
     }
-    let avg = (releasedTimes[MAX_LENGTH - 1] - releasedTimes[0]) / releasedTimes.length - 1
+    let avg = (releasedTimes[MAX_LENGTH - 1] - releasedTimes[0]) / (releasedTimes.length - 1)
     if (avg < THRESHOLD) {
       return true
     }
