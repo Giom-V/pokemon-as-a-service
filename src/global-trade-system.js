@@ -417,9 +417,9 @@ class GlobalTradeSystem extends PolymerElement {
     return this.gtsData.filter(entry=>this._entryMatchesFilter(entry));
   }
 
-
   _calculateScrollOffset(){
-    this.scrollOffset = this.$.listings.getBoundingClientRect().top;
+    this.scrollOffset = this.$.listings.getBoundingClientRect().top +
+        this.scrollTarget.scrollTop;
   }
 
   _isMyEntry(entry) {
