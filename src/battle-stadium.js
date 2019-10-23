@@ -90,6 +90,9 @@ class BattleStadium extends PolymerElement {
             in a high-stakes competition for great prizes!
         </p>
         <p>
+            This feature is not available yet.
+        </p>
+        <p>
             When your Pokemon is sent to the box, it will start performing moves as fast as it can to
             deplete the opponent's hit points. If you let your Pokemon hold an item, it can aid their
             chances in winning.
@@ -105,10 +108,10 @@ class BattleStadium extends PolymerElement {
             <paper-radio-button name="Tiny Cup">Tiny Cup</paper-radio-button>
         </paper-radio-group>
 
-        <div id="pokemon"></div>
-        <item-picker id="bag"></item-picker>
-        <paper-toggle-button id="toggle-practice">Practice (No time limit)</paper-toggle-button>
-        <paper-button raised id="start-battle">Battle</paper-button>
+        <div id="pokemon" style="display:none"></div>
+        <item-picker id="bag" style="display:none"></item-picker>
+        <paper-toggle-button id="toggle-practice" style="display:none">Practice (No time limit)</paper-toggle-button>
+        <paper-button raised id="start-battle" style="display:none">Battle</paper-button>
       </div>
 
       <div class="card" style="display: none" id="results">

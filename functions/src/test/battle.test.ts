@@ -1,0 +1,210 @@
+// Initialize Firebase
+const admin = require('firebase-admin');
+admin.initializeApp();
+
+import test from 'ava'
+import { criticalHit, Pokemon, typeMultiplier, bySpeed, Field, attack } from '../battle-frontier-2'
+import { Movepool, Inventory, AbilityDex } from '../battle-frontier-3'
+
+const MAGIKARP: Pokemon = {
+  name: 'Magikarp',
+  currentHp: 100,
+  totalHp: 100,
+  move: 'Splash',
+  moveSupport: 'Splash',
+  movePrimary: Movepool.Splash,
+  moveSecondary: Movepool.Splash,
+  fainted: false,
+  type1: 'Water',
+  hp: 1,
+  attack: 1,
+  defense: 1,
+  spAttack: 1,
+  spDefense: 1,
+  speed: 1,
+}
+
+const GOLEM: Pokemon = {
+  name: 'Golem',
+  currentHp: 100,
+  totalHp: 100,
+  move: 'Tackle',
+  moveSupport: 'Splash',
+  movePrimary: Movepool.Tackle,
+  moveSecondary: Movepool.Tackle,
+  fainted: false,
+  type1: 'Rock',
+  type2: 'Ground',
+  hp: 1,
+  attack: 1,
+  defense: 1,
+  spAttack: 1,
+  spDefense: 1,
+  speed: 2,
+}
+
+const ELECTRODE: Pokemon = {
+  name: 'Electrode',
+  currentHp: 100,
+  totalHp: 100,
+  move: 'Tackle',
+  moveSupport: 'Splash',
+  movePrimary: Movepool.Tackle,
+  moveSecondary: Movepool.Tackle,
+  fainted: false,
+  type1: 'Electric',
+  hp: 1,
+  attack: 1,
+  defense: 1,
+  spAttack: 1,
+  spDefense: 1,
+  speed: 25,
+}
+
+const CUBONE: Pokemon = {
+  name: 'Cubone',
+  currentHp: 100,
+  totalHp: 100,
+  move: 'Tackle',
+  moveSupport: 'Splash',
+  movePrimary: Movepool.Tackle,
+  moveSecondary: Movepool.Tackle,
+  fainted: false,
+  type1: 'Ground',
+  hp: 1,
+  attack: 1,
+  defense: 1,
+  spAttack: 1,
+  spDefense: 1,
+  speed: 15,
+}
+
+test('Critical Hits', t => {
+  const splashCrit = criticalHit(Movepool.Splash)
+  t.is(splashCrit.crit, false)
+  t.is(splashCrit.chance, 0)
+
+  const tackleCrit = criticalHit(Movepool.Tackle)
+  t.is(tackleCrit.chance, 0.1)
+
+  const razorLeafCrit = criticalHit(Movepool.RazorLeaf)
+  t.is(razorLeafCrit.chance, 0.2)
+
+  const razorLeafScope = {...Movepool.RazorLeaf}
+  Inventory.scopelens.onCasterMove(MAGIKARP, MAGIKARP, razorLeafScope)
+  const scopeCrit = criticalHit(razorLeafScope)
+  t.is(scopeCrit.chance, 0.4)
+
+  const razorLeafLuck = {...Movepool.RazorLeaf}
+  AbilityDex.SuperLuck.onMoveUsed(MAGIKARP, razorLeafLuck)
+  const superluckCrit = criticalHit(razorLeafLuck)
+  t.is(superluckCrit.chance, 0.4)
+
+  const razorLeafLuckScope = {...Movepool.RazorLeaf}
+  Inventory.scopelens.onCasterMove(MAGIKARP, MAGIKARP, razorLeafLuckScope)
+  AbilityDex.SuperLuck.onMoveUsed(MAGIKARP, razorLeafLuckScope)
+  const superluckScopeCrit = criticalHit(razorLeafLuckScope)
+  t.is(superluckScopeCrit.chance, 0.8)
+})
+
+test('Type multipliers', t => {
+  const oneEffective = typeMultiplier(MAGIKARP, 'Normal')
+  t.is(oneEffective.mult, 1)
+
+  const twoEffective = typeMultiplier(MAGIKARP, 'Electric')
+  t.is(twoEffective.mult, 2)
+
+  const halfEffective = typeMultiplier(MAGIKARP, 'Fire')
+  t.is(halfEffective.mult, 0.5)
+
+  const fourEffective = typeMultiplier(GOLEM, 'Water')
+  t.is(fourEffective.mult, 4)
+
+  const noEffective = typeMultiplier(GOLEM, 'Electric')
+  t.is(noEffective.mult, 0)
+})
+
+test('Sort by speed', t => {
+  const pkmn = [MAGIKARP, ELECTRODE, CUBONE, GOLEM]
+  pkmn.sort(bySpeed)
+  t.is(pkmn[0].name, 'Electrode')
+  t.is(pkmn[1].name, 'Cubone')
+  t.is(pkmn[2].name, 'Golem')
+  t.is(pkmn[3].name, 'Magikarp')
+})
+
+test('Test attack flow - Items', t => {
+  const magikarp = {...MAGIKARP}
+  magikarp.heldItem = {...Inventory.lifeorb}
+  const golem = {...GOLEM}
+  golem.heldItem = {...Inventory.chilan}
+  const field: Field = {
+    naturePower: 'Normal',
+    trickRoom: false
+  }
+  const tackle = {...Movepool.Tackle}
+  t.is(tackle.power, 0.5)
+  tackle.criticalHit = 0 // Prevent flaky critical hits
+  attack(magikarp, golem, tackle, field)
+
+  t.is(magikarp.currentHp, 90, 'Magikarp did not take 10% damage with the Life Orb')
+  t.is(tackle.power, 0.3125, 'The power Tackle was not halved by Chilan Berry')
+  t.not(golem.currentHp, golem.totalHp, 'Golem did not take any damage')
+  t.assert(golem.heldItem.consumed)
+
+  // Verify that the Chilan Berry was consumed
+  const tackleTurn2 = {...Movepool.Tackle}
+  attack(magikarp, golem, tackleTurn2, field)
+  t.is(magikarp.currentHp, 80, 'Magikarp did not take 10% damage with the Life Orb')
+  t.is(tackleTurn2.power, 0.625, 'The power Tackle was not just increased with the Life Orb')
+  t.not(golem.currentHp, golem.totalHp, 'Golem did not take any damage')
+})
+
+test('Test attack flow - Move effect', t => {
+  const electrode = {...ELECTRODE}
+  const cubone = {...CUBONE}
+  const pkmn = [electrode, cubone]
+  pkmn.sort(bySpeed)
+  t.is(pkmn[0].name, 'Electrode')
+  t.is(pkmn[1].name, 'Cubone')
+  const stringShot = {...Movepool.StringShot}
+  const field: Field = {
+    naturePower: 'Normal',
+    trickRoom: false
+  }
+  
+  attack(cubone, electrode, stringShot, field)
+  t.is(electrode.speed, 12.5, 'Electrode did not half speed')
+  t.is(electrode.currentHp, electrode.totalHp, 'Electrode took damage from a non-damaging move')
+  pkmn.sort(bySpeed)
+  t.is(pkmn[0].name, 'Cubone')
+  t.is(pkmn[1].name, 'Electrode')
+})
+
+test('Test attack flow - No effect', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const field: Field = {
+    naturePower: 'Normal',
+    trickRoom: false
+  }
+  const spark = {...Movepool.Spark}
+
+  const log = attack(magikarp, golem, spark, field)
+  t.is(golem.currentHp, golem.totalHp, 'Golem took damage with Spark')
+  t.is(log.msg[log.msg.length - 1], 'It had no effect...')
+})
+
+test('Test attack flow - Miss', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const field: Field = {
+    naturePower: 'Normal',
+    trickRoom: false
+  }
+  const noop = {...Movepool.Noop}
+
+  const log = attack(magikarp, golem, noop, field)
+  t.is(golem.currentHp, golem.totalHp, 'Golem took damage with Noop')
+  t.is(log.msg[log.msg.length - 1], 'The attack missed!')
+})
