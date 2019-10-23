@@ -83,7 +83,7 @@ async function listMajors(auth) {
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 61; i++) {
+  for (let i = 1; i <= 62; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -213,6 +213,7 @@ exports.admin_sync_cron = functions.pubsub.schedule('0 */6 * * *').onRun(async (
 // Run every Wednesday
 exports.admin_dispense_cron = functions.pubsub.schedule('0 0 */1 * 3').onRun(async (_) => {
   const querySnapshot = await db.collection('users').get()
+  const itemUpdatePromises = []
   for (const doc of querySnapshot.docs) {
     if (doc.id.startsWith('npc')) {
       // This is a virtual user, mostly used for testing and GTS
@@ -249,10 +250,13 @@ exports.admin_dispense_cron = functions.pubsub.schedule('0 0 */1 * 3').onRun(asy
       items.masterball = 0
     }
 
-    await db.collection('users').doc(doc.id).update({
-      items
-    })
+    try {
+      itemUpdatePromises.push(db.collection('users').doc(doc.id).update({ items }))
+    } catch (e) {
+      console.error(e)
+    }
   }
+  await Promise.all(itemUpdatePromises)
   return 'Dispensed Pokeballs'
 })
 

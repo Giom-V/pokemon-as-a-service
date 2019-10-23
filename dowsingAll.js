@@ -10,25 +10,25 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '0I2i3A6fSBkJf7Edm4Li',
-  '1e9GhEuUnxYjcwc1bTwB',
-  '6DwaWnMVyId4ToAYH8hw',
-  'DmssOGWv6rmZRvbASVAW',
-  'Enb2fG2P1zifhDzit62R',
-  'FtGiEN24hWHIJOIXcKE2',
-  'I0cvbBfnOtYPgUxbzozd',
-  'IoXQsS1s2voLImvfJjFR',
-  'UggSQ37ln7oY2YtPdb0q',
-  'cKxYKHQbK79O3FCyE6gV',
-  'eQMNnW4SMVk88ntxFsfK',
-  'iN7CeuNHZaqdCPGolbJD',
-  'j3GogUVw5jFe0yDjmrFM',
-  'jqLz9cMXBU3s7gD7E2AK',
-  'lBIXMJsnQ01CHNYZky5w',
-  'rwkYHayAhwe18DosMAXO',
-  'w0auxcl0APnzgMsK0xPB',
-  'wfOaQV6hgEEVh8IB38UC',
-  'xbOppIxShRGlHdqrd4GB',
+  '07aqOIdNUNUq3YmPnpt8',
+  '2FD1JEafJATTrhc59eGk',
+  '2gx36CR1C97Xqtz5S665',
+  '8uHPgvqNeGEwxWEiSF02',
+  'C6HE3A9fhz8ubtTHVBPS',
+  'H0BT5SqMktnWdEdVXG5F',
+  'NFwtnDNyy7FDEYnRA8cJ',
+  'Upy03hAbSBzKqEnTl6XL',
+  'VCUFloonLIwkqLWY1yXq',
+  'X5a4woOTPV4ip52LarEz',
+  'dhg7wTygUAfJVc4k1uKU',
+  'lhYINZSXU76HCSYbs7p1',
+  'lykESO4N9WMfNxX4FNIU',
+  'oJkUIOQVFSpvTQVBVblH',
+  'oyCxmJrrwl4DbI4axlBz',
+  'rrUQHToewpm1ImZLFnzK',
+  'uREVYfHcw0semiHbW264',
+  'z0qtjLJAY5aiADYgSHwQ',
+  
 ];
 
 // Cycle apricorn items weekly
@@ -39,25 +39,25 @@ const inactive = [
 const active = [
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-229',
+  encounter: 'potw-217',
 }, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-120',
+  encounter: 'potw-223',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-098'
+  encounter: 'potw-213'
 }, {
   badge: 'potw-encounter-surfing',
-  encounter: 'potw-072',
+  encounter: 'potw-131',
 }, {
   badge: 'potw-location-cave',
-  encounter: 'potw-218',
+  encounter: 'potw-041',
 }, {
   badge: 'potw-encounter-headbutt',
-  encounter: 'potw-015'
+  encounter: 'potw-102'
 }, {
   badge: 'potw-encounter-egg',
-  egg: 'potw-236'
+  egg: 'potw-238'
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
@@ -67,8 +67,8 @@ const active = [
 //   item: 'competitionball'
 // },
 {
-  badge: 'potw-item-greenapricorn',
-  item: 'friendball'
+  badge: 'potw-item-blackapricorn',
+  item: 'heavyball'
 },
 /*
 {
@@ -147,6 +147,7 @@ const shuffle = [
   'tv035IHt8ZXhiHbrcL9p',
   'E37CUdJXNmD0EjHmv5BS',
   's233iymSHWm4HxT3Q2M4', // Squirtbottle
+  '36NAlRfdNYXVi0Nh2Xvz', // Pokedoll
 ];
 
 (async function() {

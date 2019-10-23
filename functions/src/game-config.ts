@@ -56,6 +56,14 @@ export const radioQuizQuestions = () => {
   return _radioQuizQuestionIds
 }
 
+let _magnetTrainIds = {}
+export const magnetTrainIds = () => {
+  if (!Object.keys(_magnetTrainIds).length) {
+    throw new Error('Functions have not fully loaded keys')
+  }
+  return _magnetTrainIds
+}
+
 // Initialize constants when functions first load
 (async () => {
   const sudowoodoArraySnapshot = await db.collection('hiddenItems')
@@ -75,6 +83,14 @@ export const radioQuizQuestions = () => {
 
   const radioQuizQuestionIdsSnapshot = await db.collection('radioQuiz').get()
   _radioQuizQuestionIds = radioQuizQuestionIdsSnapshot.docs.map(doc => doc.id)
+
+  const magnetTrainIdsSnapshot = await db.collection('hiddenItems')
+    .where('magnet', '==', true)
+    .get()
+  _magnetTrainIds = {}
+  magnetTrainIdsSnapshot.docs.forEach(doc => {
+    _magnetTrainIds[doc.id] = doc.data().itemGift
+  })
 
   console.log('Database keys loaded into function configuration')
 })()
