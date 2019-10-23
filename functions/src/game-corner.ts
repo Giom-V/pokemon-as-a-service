@@ -1,6 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { getTradeHistory } from './gts';
+import * as Sprite from './sprites'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -151,24 +152,29 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
       break;
     case 2:
       item = Utils.randomItem(lotteryPrizesMap['2'])
-      html += `Congratulations! Two digits matched, so you've won a ${item}.`
+      html += `${Sprite.item(item)}<br>` +
+        `Congratulations! Two digits matched, so you've won a <b>${item}</b>.`
       break;
     case 3:
       item = Utils.randomItem(lotteryPrizesMap['3'])
-      html += `Wow! Three digits matched, so you've won a ${item}.`
+      html += `${Sprite.item(item)}<br>` +
+        `Wow! Three digits matched, so you've won a <b>${item}</b>.`
       break;
     case 4:
       item = Utils.randomItem(lotteryPrizesMap['4'])
-      html += `Incredible! Four digits matched, so you've won a ${item}.`
+      html += `${Sprite.item(item)}<br>` +
+        `Incredible! Four digits matched, so you've won a <b>${item}</b>.`
       break;
     case 5:
       item = Utils.randomItem(lotteryPrizesMap['5'])
-      html += `Amazing! Five digits matched, so you've won a ${item}.`
+      html += `${Sprite.item(item)}<br>` +
+        `Amazing! Five digits matched, so you've won a <b>${item}</b>.`
       break;
     case 6:
       item = Utils.randomItem(lotteryPrizesMap['6'])
       grandPrizes++
-      html += `Oh my goodness, all six digits matched! You've won the jackpot prize! You've won the ${item}!`
+      html += `${Sprite.item(item)}<br>` +
+        `Oh my goodness, all six digits matched! You've won the jackpot prize! You've won the <b>${item}</b>!`
       break;
   }
   html += `</p>`
