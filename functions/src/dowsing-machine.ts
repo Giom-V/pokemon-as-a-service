@@ -10,7 +10,8 @@ import {
   MEWTWO,
   BEAD_MAIL,
   DREAM_MAIL,
-  FAB_MAIL
+  FAB_MAIL,
+  magnetTrainIds
 } from './game-config'
 import * as Utils from './utils'
 import * as Sprite from './sprites'
@@ -129,10 +130,6 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
   })
 }
 
-// [key]: item (pokemon inferred from DB entry)
-const magnetTrainMap = {
-}
-
 const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: string) => {
   // Check if the user has already gotten this Pokemon
   const userRef = db.collection('users').doc(userId)
@@ -150,7 +147,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     } else if (hiddenItem === MEW) {
       const cap = captureMew(userJoin, currentBadges, hiddenItemsFound)
       if (cap) { return cap }
-    } else if (magnetTrainMap[hiddenItem]) {
+    } else if (magnetTrainIds()[hiddenItem]) {
       const cap = captureMagnetTrainPass(hiddenItem, hiddenItemsFound, items)
       if (cap) { return cap }
     } else if (sudowoodoArray().includes(hiddenItem)) {
@@ -204,11 +201,11 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
           `The ${disguise} turned out to be a Ditto! It appears to enjoy playing with you.`
         }
       }
-      if (magnetTrainMap[hiddenItem]) {
+      if (magnetTrainIds()[hiddenItem]) {
         return {
           html: `You found a wild ${species}! Looks like it wants to stay with you.<br>
             <img src="${url}" title="${species}" /><br>
-            It is holding a <strong>${magnetTrainMap[hiddenItem]}</strong>`
+            It is holding a <strong>${magnetTrainIds()[hiddenItem]}</strong>`
         }
       }
       return {
@@ -303,14 +300,14 @@ function captureMew(join: Date, badges: string[], hiddenItems: string[]): OptCap
 
 function captureMagnetTrainPass(id: string, hiddenItems: string[], items: {[key:string]: number}): OptCapt | void {
   // Pokedoll/Magnet train pass
-  if (!hiddenItems.includes('C4Nkyuy7Dsdpoutsv3K9')) {
+  if (!hiddenItems.includes(MAGNETTRAIN_PASS)) {
     // You do not have the train pass
     return {
       html: 'You do not have a ticket to board the train.'
     }
   }
-  const itemGift = magnetTrainMap[id]
-  if (items[magnetTrainMap[id]]) {
+  const itemGift = magnetTrainIds()[id]
+  if (items[magnetTrainIds()[id]]) {
     items[itemGift]++
   } else {
     items[itemGift] = 1
