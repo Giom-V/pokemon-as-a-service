@@ -11,6 +11,9 @@ export const MEWTWO = 'mKB5KRO0zXgdYRX5IT9u' // Air Mail
 export const FAB_MAIL = 'Xv6mAuwg9cnNykghYYEl'
 export const DREAM_MAIL = 'geEzpCyuSiPxeaVUuCen'
 export const BEAD_MAIL = 'hDcDXWmJgszg2w01NsYT'
+export const LUGIA = 'nYMmUHukrSWQA6dKVhT9'
+export const HO_OH = 'acEfMaNcEAbk3ZHOUJUn'
+export const GS_BALL = 'uKy8bueq7RfB2Ia6akfq'
 
 // [key]: Species
 export const DITTOS = {
