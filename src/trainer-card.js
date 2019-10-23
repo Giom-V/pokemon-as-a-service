@@ -72,6 +72,8 @@ class TrainerCard extends PolymerElement {
         <paper-toggle-button id="pokeindex">Sort by Pokedex number</paper-toggle-button>
         <p>Grids of your Pokemon will be sorted by index instead of by date</p>
 
+        <span>Trainer doc size ~{{docSize}} KB ({{docPercent}}% of limit)</span>
+
         <!-- <h2>Trainer Image</h2>
         <p>Select a trainer class. This will be displayed when interacting with other players.</p>
         <div id="trainer-classes"></div> -->
@@ -108,6 +110,8 @@ class TrainerCard extends PolymerElement {
   }
 
   async updateSettings(data) {
+    this.docSize = Math.ceil(JSON.stringify(data).length / 1024)
+    this.docPercent = Math.ceil(this.docSize / 1024 * 100)
     this.settings = data.settings
     if (!this.settings) return;
 
@@ -236,7 +240,9 @@ class TrainerCard extends PolymerElement {
       this.$['al-itemhistory'].disabled = true
       localStorage.dbCache = 0
       localStorage.pokemon = {}
-      this.$['al-itemhistory'].disabled = false
+      setTimeout(() => {
+        this.$['al-itemhistory'].disabled = false
+      }, 500)
     }
 
     this.$['record-forbes'].onclick = async () => {
