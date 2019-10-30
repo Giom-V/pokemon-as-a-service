@@ -419,7 +419,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     }
 
     let merchantItemToAdd = heldItem
-    const merchantIndex = Badge.indexOfExactSpecies(merchantCurrentBadges, seekingPkmn)
+    const merchantIndex = Badge.indexOfSpecies(merchantCurrentBadges, seekingPkmn)
     if (merchantIndex <= -1) {
       console.log(tradeId, seekingPkmn, merchantCurrentBadges)
       throw new functions.https.HttpsError('unavailable', `Buyer does not have this Pokemon ${seekingPkmn}`);
