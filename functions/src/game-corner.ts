@@ -152,28 +152,28 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
       break;
     case 2:
       item = Utils.randomItem(lotteryPrizesMap['2'])
-      html += `${Sprite.item(item)}<br>` +
+      html += `${Sprite.img(Sprite.item(item))}<br>` +
         `Congratulations! Two digits matched, so you've won a <b>${item}</b>.`
       break;
     case 3:
       item = Utils.randomItem(lotteryPrizesMap['3'])
-      html += `${Sprite.item(item)}<br>` +
+      html += `${Sprite.img(Sprite.item(item))}<br>` +
         `Wow! Three digits matched, so you've won a <b>${item}</b>.`
       break;
     case 4:
       item = Utils.randomItem(lotteryPrizesMap['4'])
-      html += `${Sprite.item(item)}<br>` +
+      html += `${Sprite.img(Sprite.item(item))}<br>` +
         `Incredible! Four digits matched, so you've won a <b>${item}</b>.`
       break;
     case 5:
       item = Utils.randomItem(lotteryPrizesMap['5'])
-      html += `${Sprite.item(item)}<br>` +
+      html += `${Sprite.img(Sprite.item(item))}<br>` +
         `Amazing! Five digits matched, so you've won a <b>${item}</b>.`
       break;
     case 6:
       item = Utils.randomItem(lotteryPrizesMap['6'])
       grandPrizes++
-      html += `${Sprite.item(item)}<br>` +
+      html += `${Sprite.img(Sprite.item(item))}<br>` +
         `Oh my goodness, all six digits matched! You've won the jackpot prize! You've won the <b>${item}</b>!`
       break;
   }
