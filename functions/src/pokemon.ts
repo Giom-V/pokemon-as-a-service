@@ -369,6 +369,11 @@ export const SHINY_LIST = [
   'potw-026',  // Raichu
   'potw-081',  // Magnemite
   'potw-082',  // Magneton
+  'potw-092',  // Gastly
+  'potw-093',  // Haunter
+  'potw-094',  // Gengar
+  'potw-104',  // Cubone
+  'potw-105',  // Marowak
   'potw-115',  // Kangaskhan
   'potw-129',  // Magikarp
   'potw-130',  // Gyarados
@@ -376,6 +381,7 @@ export const SHINY_LIST = [
   'potw-163',  // Hoothoot
   'potw-164',  // Noctowl
   'potw-172',  // Pichu
+  'potw-200',  // Misdreavus
   'potw-213',  // Shuckle
   'potw-231',  // Phanpy
   'potw-232',  // Donphan
