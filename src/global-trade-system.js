@@ -117,7 +117,7 @@ class GlobalTradeSystem extends PolymerElement {
             </div>
           </template>
         </div>
-        <div id="bag">
+        <div>
           Include an item in your trade. Some items cause Pokemon to evolve!<br>
           <item-picker id="bag"></item-picker>
         </div>
@@ -332,8 +332,6 @@ class GlobalTradeSystem extends PolymerElement {
     }
 
     this.set('pokemonList',  this._createPokemonList(this.currentBadges, this.pokemon));
-    this.set('itemList',  this._createItemList(this.items));
-
     this.gtsData = querySnapshot.map(gtsEntry => {
       const lfMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.data.lookingForId);
       const seekMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.data.speciesId);
@@ -366,15 +364,6 @@ class GlobalTradeSystem extends PolymerElement {
       id,
       data: pokemon[id],
     }));
-  }
-
-  _createItemList(items){
-    return  Object.keys(items)
-        .filter((key)=>items[key] > 0)
-        .map((key)=>({
-          key,
-          src: this._getItemIcon(key),
-        }));
   }
 
   _selectItem(e){
