@@ -10,25 +10,25 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '07aqOIdNUNUq3YmPnpt8',
-  '2FD1JEafJATTrhc59eGk',
-  '2gx36CR1C97Xqtz5S665',
-  '8uHPgvqNeGEwxWEiSF02',
-  'C6HE3A9fhz8ubtTHVBPS',
-  'H0BT5SqMktnWdEdVXG5F',
-  'NFwtnDNyy7FDEYnRA8cJ',
-  'Upy03hAbSBzKqEnTl6XL',
-  'VCUFloonLIwkqLWY1yXq',
-  'X5a4woOTPV4ip52LarEz',
-  'dhg7wTygUAfJVc4k1uKU',
-  'lhYINZSXU76HCSYbs7p1',
-  'lykESO4N9WMfNxX4FNIU',
-  'oJkUIOQVFSpvTQVBVblH',
-  'oyCxmJrrwl4DbI4axlBz',
-  'rrUQHToewpm1ImZLFnzK',
-  'uREVYfHcw0semiHbW264',
-  'z0qtjLJAY5aiADYgSHwQ',
-  
+  '0C8O1kz8A2fPQFV3HvXk',
+  '0nFzVxcy8Lis2BjkJU04',
+  '2AotVgEwI792WhcSs40p',
+  '7ztNrFgSNjtjCEIdXmM9',
+  '8nlAAwO09q1NkSOVVLT5',
+  '8nluBii4ZIh2TRiLUe9X',
+  'FD2J79WFUYspwjjvdH5l',
+  'KqKzElaGtStgq1AxZ4lm',
+  'Kwqxn6LVeeKgwpXten59',
+  'RmZVQnPPCiW6khtVfkeE',
+  'Tjer6ETlg8hz3VKzP9DJ',
+  'VgB4JIlfKkJupcAsUawZ',
+  'XPuKMQcUHIOwd2uysvDj',
+  'cDzBMvNO2lrmsf7KHUl7',
+  'eU6uAEY3iLGw3165kW4Z',
+  'mzuvF7NCqCl1umA1xnYu',
+  'qvy3IEy3GaIqoKIyab6r',
+  'wRw39j4FoQ3k3ZqDTM6I',
+  'ztViqV7DwbsU7DrJ0RJn',
 ];
 
 // Cycle apricorn items weekly
@@ -39,25 +39,25 @@ const inactive = [
 const active = [
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-217',
+  encounter: 'potw-092',
 }, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-223',
+  encounter: 'potw-117',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-213'
+  encounter: 'potw-104'
 }, {
   badge: 'potw-encounter-surfing',
-  encounter: 'potw-131',
+  encounter: 'potw-129',
 }, {
   badge: 'potw-location-cave',
-  encounter: 'potw-041',
+  encounter: 'potw-105',
 }, {
   badge: 'potw-encounter-headbutt',
-  encounter: 'potw-102'
+  encounter: 'potw-204'
 }, {
   badge: 'potw-encounter-egg',
-  egg: 'potw-238'
+  egg: 'potw-239'
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
@@ -67,8 +67,8 @@ const active = [
 //   item: 'competitionball'
 // },
 {
-  badge: 'potw-item-blackapricorn',
-  item: 'heavyball'
+  badge: 'potw-item-redapricorn',
+  item: 'levelball'
 },
 /*
 {
@@ -106,10 +106,10 @@ const active = [
   badge: 'potw-item-safariball',
   item: 'safariball'
 },
-{
-  badge: 'potw-fossil-amber',
-  encounter: 'potw-142',
-},
+// {
+//   badge: 'potw-fossil-amber',
+//   encounter: 'potw-142',
+// },
 /*
 {
   badge: 'potw-fossil-dome',
@@ -148,6 +148,9 @@ const shuffle = [
   'E37CUdJXNmD0EjHmv5BS',
   's233iymSHWm4HxT3Q2M4', // Squirtbottle
   '36NAlRfdNYXVi0Nh2Xvz', // Pokedoll
+  'nYMmUHukrSWQA6dKVhT9', // Lugia
+  'acEfMaNcEAbk3ZHOUJUn', // Ho-Oh
+  'uKy8bueq7RfB2Ia6akfq', // Celebi
 ];
 
 (async function() {
