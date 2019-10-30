@@ -63,7 +63,7 @@ class DayCare extends PolymerElement {
       </style>
 
       <div class="card">
-        The <b>Day Care</b> BETA allows you to send one of your Pokemon for some special training.
+        The <b>Day Care</b> allows you to send one of your Pokemon for some special training.
         They may come back stronger than before, even evolve. You may also
         find eggs from time to time.
       </div>
@@ -72,7 +72,7 @@ class DayCare extends PolymerElement {
         <p><b>Add one of your Pokemon below</b></p>
         <div id="pokemon"></div>
         <div>
-          Include an item in your trade. Some items will have specific reactions to a Pokemon!<br>
+          Include an item. Some items will have specific reactions to a Pokemon!<br>
           <item-picker id="bag"></item-picker>
          </div>
         <span id="pokemon-listing"></span><br>
