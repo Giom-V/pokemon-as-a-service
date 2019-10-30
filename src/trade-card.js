@@ -16,7 +16,8 @@ import '@polymer/paper-listbox/paper-listbox.js';
 import '@polymer/paper-menu-button/paper-menu-button.js';
 
 import './shared-styles.js';
-import {Badge} from './badge.util';
+import {Badge} from './badge';
+import * as Sprite from './sprites'
 
 class TradeCard extends PolymerElement {
   static get template() {
@@ -176,10 +177,6 @@ class TradeCard extends PolymerElement {
     this.entry.disabled = false;
   }
 
-  _getPokemonBadge(badgeId) {
-    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`;
-  }
-
   async _makeTransaction(tradeId) {
     const trade = this.entry.data;
     console.log("Going to trade away your", trade.lookingForId)
@@ -191,7 +188,7 @@ class TradeCard extends PolymerElement {
       set.forEach(badgeId => {
         const disambiguationImage = document.createElement("img")
         disambiguationImage.dataset.badgeId = badgeId
-        disambiguationImage.src = this._getPokemonBadge(badgeId)
+        disambiguationImage.src = Sprite.pkmn(badgeId)
         disambiguationImage.style.cursor = "pointer"
         disambiguationImage.style.marginRight = "24px"
         disambiguationImage.onclick = (event) => {
