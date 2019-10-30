@@ -383,7 +383,7 @@ interface BattleBoxEntry {
 }
 
 interface PokemonDoc {
-  name: string
+  species: string
   abilityName?: string
   type1: Type
   type2?: Type
@@ -500,10 +500,12 @@ interface TypeMultiplier extends Log {
   mult: number
 }
 export const typeMultiplier = (target: Pokemon, type: Type): TypeMultiplier => {
+  console.log('Type multiplier', type, target.type1, target.type2)
   let mult = typeMatchup[type][target.type1]
   if (target.type2) {
     mult *= typeMatchup[type][target.type2]
   }
+
   if (mult > 1) {
     return {
       msg: [`It's super effective!`],
@@ -528,6 +530,7 @@ export const typeMultiplier = (target: Pokemon, type: Type): TypeMultiplier => {
 
 export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Field): Log {
   const log = newLog()
+  console.log('Check', caster.currentHp)
   if (caster.currentHp <= 0) return log // Pokemon fainted. Exit now.
 
   // Apply effects before attack occurs
@@ -557,16 +560,20 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   }
 
   // Apply damage
+  console.log('Check2.0', move, move.type)
   const {mult} = log.push(typeMultiplier(target, move.type)) as TypeMultiplier
+  console.log('Check2', mult)
   if (!mult) return log // No effect. Exit now.
   if (move.accuracy < Math.random()) return log.add('The attack missed!') // Miss. Exit now.
 
   const stab = (caster.type1 === move.type || caster.type2 === move.type) ? 1.5 : 1
-  const dmgRange =  Math.random() * 0.1 + 0.95 // Random float 0.95x - 1.05x
+  const dmgRange = Math.random() * 0.1 + 0.95 // Random float 0.95x - 1.05x
   const atkStat = caster[move.attackKey] || 50
   const defStat = target[move.defenseKey] || 50
+  console.log(target.species, move.name, atkStat, mult, stab, move.power, dmgRange, defStat)
   const dmg = atkStat * mult * stab * move.power * dmgRange / defStat
   target.currentHp -= dmg
+  console.log(target.hp, target.currentHp, target.totalHp, dmg)
   log.push(move.applyEffect(caster, target))
 
   if (targetAbility) {
@@ -587,17 +594,18 @@ interface MoveSelection extends Log {
 type BattlePosition = 'PRIMARY' | 'SECONDARY'
 function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition):
     MoveSelection {
+  console.log('Move Selection', caster)
   if (pos === 'PRIMARY') {
     const move = {...caster.movePrimary}
     return {
-      msg: [`${caster.name} used ${move.name}`],
+      msg: [`${caster.species} used ${move.name}`],
       move,
       target: targets[0]
     }
   }
   const move = {...caster.moveSecondary}
   return {
-    msg: [`${caster.name} used ${move.name}`],
+    msg: [`${caster.species} used ${move.name}`],
     move,
     target: targets[0]
   }
@@ -608,9 +616,11 @@ function turn(players: Pokemon[], opponents: Pokemon[], field: Field): Log {
   const log = newLog()
 
   // Turn starts
+  console.log('Turn starts')
   const speedAlignedBattlers = [...players, ...opponents]
   speedAlignedBattlers.sort(bySpeed)
   speedAlignedBattlers.forEach(caster => {
+    console.log('Take turn', caster.species)
     if (caster.status) {
       caster.status.onTurnStart(caster)
     }
@@ -645,6 +655,8 @@ function turn(players: Pokemon[], opponents: Pokemon[], field: Field): Log {
   if (field.weather) {
     log.push(field.weather.onTurnEnd(speedAlignedBattlers))
   }
+
+  console.log('Turn ends')
 
   return log
 }
@@ -697,12 +709,13 @@ function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
 
   while (continueMatch && turnCount < MATCH_MAX_LENGTH) {
     log.push(turn(players, opponents, field))
+    console.log('Turn results', players, 'v', opponents)
     let playerFaint = 0
     let opponentFaint = 0
     players.forEach(pokemon => {
       if (pokemon.currentHp < 0 && !pokemon.fainted) {
         pokemon.fainted = true
-        log.add(`Your ${pokemon.name} fainted!`)
+        log.add(`Your ${pokemon.species} fainted!`)
       }
       if (pokemon.fainted) playerFaint++
     })
@@ -716,7 +729,7 @@ function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
     opponents.forEach(pokemon => {
       if (pokemon.currentHp < 0 && !pokemon.fainted) {
         pokemon.fainted = true
-        log.add(`Opposing ${pokemon.name} fainted!`)
+        log.add(`Opposing ${pokemon.species} fainted!`)
       }
       if (pokemon.fainted) opponentFaint++
     })
@@ -751,6 +764,7 @@ async function matchup(players: string[], heldItems: string[], opponents: string
   const playerDocs = []
   const oppoDocs = []
 
+  // FIXME Somehow the data variable is not loading in correctly
   for (const player in players) {
     playerDocs.push(await db.collection('badges').doc(player).get())
   }
@@ -758,6 +772,7 @@ async function matchup(players: string[], heldItems: string[], opponents: string
     oppoDocs.push(await db.collection('badges').doc(oppo).get())
   }
 
+  // FIXME Somehow the data variable is not loading in correctly
   const playerPokemon = playerDocs.map((doc, index) => {
     const data = {...doc.data()} as PokemonDoc
     const pkmn: Pokemon = {...data,
@@ -858,8 +873,14 @@ const BATTLE_TIERS = {
   ]
 }
 
-interface BattleStadiumDoc extends BattleBoxEntry {
-  heldItems: string[],
+interface BattleStadiumDoc {
+  species: string[]
+  opponent: string[]
+  result: 1 | 2 | 3 | number
+  timestamp: FirebaseFirestore.FieldValue | number
+  userId: string
+  docId?: string
+  heldItems: string[]
   tier: string
 }
 
@@ -874,7 +895,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
       .orderBy('timestamp', 'desc')
       .limit(1)
       .get()
-  if (userLastSnapshot.docs && userLastSnapshot.docs[0]) {
+  if (userLastSnapshot.docs && userLastSnapshot.docs[0] && !practice) {
     const userLastTimestamp = userLastSnapshot.docs[0].data().timestamp.seconds
     const timeDiff = new Date().getTime()/1000 - userLastTimestamp
     const minutes = Math.ceil((cooldown - timeDiff) / 60) // Seconds -> minutes
@@ -891,30 +912,34 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     const simple = Badge.toSimpleString(pkmn)
     if (!BATTLE_TIERS[tier].includes(simple)) {
       throw new functions.https.HttpsError('failed-precondition',
-        `${pkmn} is not allowed to compete`)
+        `${pkmn} is not allowed to compete (Tier ${tier})`)
     }
-    if (!currentBadges.includes(species)) {
-      throw new functions.https.HttpsError('not-found', 'You do not have that Pokemon.')
+    if (!currentBadges.includes(pkmn)) {
+      throw new functions.https.HttpsError('not-found', `You do not have that Pokemon ${pkmn}`)
     }
   }
   // Check items
   for (const item of heldItems) {
-    if (!items[item] || items[item] <= 0) {
+    if (item && (!items[item] || items[item] <= 0)) {
       throw new functions.https.HttpsError('failed-precondition',
         `You don't have the item ${item}`)
     }
   }
 
-    // Grab the last player's Pokemon to use as your opponent
+  // Grab the last player's Pokemon to use as your opponent
   const querySnapshot = await db.collection('battleStadium')
+    .where('tier', '==', tier)
     .orderBy('timestamp', 'desc')
     .limit(1)
     .get()
-  const lastMatch = querySnapshot.docs[0]
-  const opponent = lastMatch.data().species
-  const oppoHeldItems = lastMatch.data().heldItems
+  const lastMatchDoc = querySnapshot.docs[0]
+  const lastMatch = lastMatchDoc.data() as BattleStadiumDoc
+  const opponent = lastMatch.species
+  const oppoHeldItems = lastMatch.heldItems
 
+  console.log('Matchup', species, 'v', opponent)
   const match = await matchup(species, heldItems, opponent, oppoHeldItems)
+  console.log('Match result', match.msg)
   if (practice) {
     return {
       match,

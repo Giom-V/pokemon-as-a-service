@@ -7,7 +7,7 @@ import { criticalHit, Pokemon, typeMultiplier, bySpeed, Field, attack } from '..
 import { Movepool, Inventory, AbilityDex } from '../battle-frontier-3'
 
 const MAGIKARP: Pokemon = {
-  name: 'Magikarp',
+  species: 'Magikarp',
   currentHp: 100,
   totalHp: 100,
   move: 'Splash',
@@ -25,7 +25,7 @@ const MAGIKARP: Pokemon = {
 }
 
 const GOLEM: Pokemon = {
-  name: 'Golem',
+  species: 'Golem',
   currentHp: 100,
   totalHp: 100,
   move: 'Tackle',
@@ -44,7 +44,7 @@ const GOLEM: Pokemon = {
 }
 
 const ELECTRODE: Pokemon = {
-  name: 'Electrode',
+  species: 'Electrode',
   currentHp: 100,
   totalHp: 100,
   move: 'Tackle',
@@ -62,7 +62,7 @@ const ELECTRODE: Pokemon = {
 }
 
 const CUBONE: Pokemon = {
-  name: 'Cubone',
+  species: 'Cubone',
   currentHp: 100,
   totalHp: 100,
   move: 'Tackle',
@@ -127,10 +127,10 @@ test('Type multipliers', t => {
 test('Sort by speed', t => {
   const pkmn = [MAGIKARP, ELECTRODE, CUBONE, GOLEM]
   pkmn.sort(bySpeed)
-  t.is(pkmn[0].name, 'Electrode')
-  t.is(pkmn[1].name, 'Cubone')
-  t.is(pkmn[2].name, 'Golem')
-  t.is(pkmn[3].name, 'Magikarp')
+  t.is(pkmn[0].species, 'Electrode')
+  t.is(pkmn[1].species, 'Cubone')
+  t.is(pkmn[2].species, 'Golem')
+  t.is(pkmn[3].species, 'Magikarp')
 })
 
 test('Test attack flow - Items', t => {
@@ -165,8 +165,8 @@ test('Test attack flow - Move effect', t => {
   const cubone = {...CUBONE}
   const pkmn = [electrode, cubone]
   pkmn.sort(bySpeed)
-  t.is(pkmn[0].name, 'Electrode')
-  t.is(pkmn[1].name, 'Cubone')
+  t.is(pkmn[0].species, 'Electrode')
+  t.is(pkmn[1].species, 'Cubone')
   const stringShot = {...Movepool.StringShot}
   const field: Field = {
     naturePower: 'Normal',
@@ -177,8 +177,8 @@ test('Test attack flow - Move effect', t => {
   t.is(electrode.speed, 12.5, 'Electrode did not half speed')
   t.is(electrode.currentHp, electrode.totalHp, 'Electrode took damage from a non-damaging move')
   pkmn.sort(bySpeed)
-  t.is(pkmn[0].name, 'Cubone')
-  t.is(pkmn[1].name, 'Electrode')
+  t.is(pkmn[0].species, 'Cubone')
+  t.is(pkmn[1].species, 'Electrode')
 })
 
 test('Test attack flow - No effect', t => {

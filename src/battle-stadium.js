@@ -108,10 +108,10 @@ class BattleStadium extends PolymerElement {
             <paper-radio-button name="Tiny Cup">Tiny Cup</paper-radio-button>
         </paper-radio-group>
 
-        <div id="pokemon" style="display:none"></div>
-        <item-picker id="bag" style="display:none"></item-picker>
-        <paper-toggle-button id="toggle-practice" style="display:none">Practice (No time limit)</paper-toggle-button>
-        <paper-button raised id="start-battle" style="display:none">Battle</paper-button>
+        <pokemon-picker id="pokemon"></pokemon-picker>
+        <item-picker id="bag"></item-picker>
+        <paper-toggle-button id="toggle-practice">Practice (No time limit)</paper-toggle-button><br>
+        <paper-button raised id="start-battle">Battle</paper-button>
       </div>
 
       <div class="card" style="display: none" id="results">
@@ -145,55 +145,19 @@ class BattleStadium extends PolymerElement {
     if (data.settings && data.settings.pokeindex) {
       this.currentBadges.sort()
     }
-    this.showPokemon(this.currentBadges)
+    this.$.pokemon.update(data, this.pokemon)
     this.$.bag.update(data)
   }
 
-  showPokemon(badges) {
-    let pokemonList = '';
-    for (const badge of badges) {
-      pokemonList += `<div class="badge-${badge} badge">${Sprite.img(Sprite.item('pokeball'))}</div>`
-
-      window.requestAnimationFrame(() => {
-        const data = this.pokemon[badge]
-        const {species} = data;
-        const badgeHtml = `<img class="img-badge-${badge}" src="${Sprite.pkmn(badge)}" alt="${species}" title="${species}" data-id="${badge}" />`;
-        this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
-          element.innerHTML = badgeHtml;
-        });
-
-        window.requestAnimationFrame(() => {
-          const me = this;
-          this.$.pokemon.querySelectorAll(`.img-badge-${badge}`).forEach(element => {
-            element.onclick = () => {
-              me.handleClick(element);
-            }
-          });
-        });
-      })
-    }
-
-    this.$.pokemon.innerHTML = pokemonList;
-  }
-
-  handleClick(element) {
-    this.species = element.title;
-    this.speciesId = element.dataset.id;
-    this.$.pokemon.querySelectorAll('.selected').forEach(el => {
-      el.classList.remove('selected');
-    });
-    element.classList.add('selected');
-  }
-
   performBattle() {
-    if (!this.species) return
+    if (!this.$.pokemon.selected) return
     this.$['pokemon'].style.display = 'none'
     this.$['start-battle'].disabled = true
     this.$['start-battle'].innerText = 'Sending...'
-    console.log(`Sending ${this.species}`)
+    console.log(`Sending ${this.$.pokemon.selected}`)
     firebase.functions().httpsCallable('battle_stadium')({
-      species: [this.species],
-      heldItem: [this.heldItem],
+      species: [this.$.pokemon.selected],
+      heldItems: [this.$.bag.selected],
       tier: this.$.tiers.selectedItem.innerText,
       practice: this.$['toggle-practice'].checked
     })
@@ -229,7 +193,7 @@ class BattleStadium extends PolymerElement {
 
       this.$['match-species'].src = Sprite.pkmn(res.data.species)
       this.$['match-opponent'].src = Sprite.pkmn(res.data.opponent)
-      this.$['match-log'].innerText = res.data.match.matchLog
+      this.$['match-log'].innerText = res.data.match.msg.join('\n')
       this.$['match-record'].style.display = 'block'
       this.$['match-record'].innerText = res.data.record
       console.log(res.data)
