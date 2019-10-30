@@ -29,6 +29,7 @@ import '@polymer/paper-toggle-button/paper-toggle-button.js';
 
 import './my-icons.js';
 import './picker-items';
+import './picker-pokemon';
 // import { afterNextRender } from '@polymer/polymer/lib/utils/render-status';
 
 // Gesture events like tap and track generated from touch will not be

@@ -1,0 +1,136 @@
+/**
+ * @license
+ * Copyright (c) 2016 The Polymer Project Authors. All rights reserved.
+ * This code may only be used under the BSD style license found at http://polymer.github.io/LICENSE.txt
+ * The complete set of authors may be found at http://polymer.github.io/AUTHORS.txt
+ * The complete set of contributors may be found at http://polymer.github.io/CONTRIBUTORS.txt
+ * Code distributed by Google as part of the polymer project is also
+ * subject to an additional IP rights grant found at http://polymer.github.io/PATENTS.txt
+ */
+
+import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
+import './shared-styles.js';
+import * as Sprite from './sprites.js';
+
+class PokemonPicker extends PolymerElement {
+  static get template() {
+    return html`
+      <style include="shared-styles">
+        :host {
+          display: block;
+          padding: 10px;
+        }
+
+        .selected {
+            border: solid 1px #555;
+        }
+      </style>
+
+      <div id="pokemon">
+        <input type="search" placeholder="Filter" id="filter" /><br>
+        <template is="dom-repeat" items="[[filterBadges]]">
+          <img src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
+            on-tap="handleClick" data-key$="[[item.key]]" />
+          &emsp;
+        </template>
+      </div>
+    `;
+  }
+
+  static get properties() {
+    return {
+      multiple: Boolean,
+    };
+  }
+
+  get selected() {
+    if (this.multiple) {
+      return this._selected
+    }
+    return this._selected[0]
+  }
+
+  title(key) {
+    return this.pokemon[key].species
+  }
+
+  handleClick(ev) {
+    const img = ev.path[0]
+    if (this.customClick) {
+      this.customClick(img.dataset.key) 
+      return
+    }
+
+    const selection = img.dataset.key
+    const index = this._selected.indexOf(selection)
+    if (this.multiple) {
+      if (index > -1) {
+        this._selected.splice(index, 1)
+        img.classList.remove('selected')
+      } else {
+        this._selected.push(selection)
+        img.classList.add('selected')
+      }
+    } else {
+      this._selected = [selection]
+      this.$.pokemon.querySelectorAll('img').forEach((el) => {
+        el.classList.remove('selected')
+      })
+      img.classList.add('selected')
+    }
+    
+    if (this.customListener) {
+      this.customListener()
+    }
+  }
+
+  reset() {
+    this._selected = []
+    this.$.pokemon.querySelectorAll('img').forEach((el) => {
+      el.classList.remove('selected')
+    })
+  }
+
+  update(data, pokemon) {
+    const {currentBadges} = data;
+    this.pokemon = pokemon;
+    this.currentBadges = []
+    currentBadges.forEach(badge => {
+      this.currentBadges.push({
+        id: badge,
+        title: this.title(badge),
+        src: Sprite.pkmn(badge),
+        key: badge
+      })
+    })
+    this.filterBadges = [...this.currentBadges]
+  }
+
+  runFilter(filterText) {
+    this.filterBadges = []
+    this.currentBadges.forEach(badge => {
+      if (filterText.lenth === 0) {
+        this.filterBadges.push(badge)
+      } else if (badge.title.toLowerCase().includes(filterText)) {
+        this.filterBadges.push(badge)
+      }
+    })
+  }
+
+  ready() {
+    super.ready();
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.currentBadges = []
+    this._selected = []
+    this.$.filter.oninput = (ev) => {
+      this.runFilter(this.$.filter.value.toLowerCase())
+    }
+    this.customClick
+    this.customListener
+  }
+}
+
+window.customElements.define('pokemon-picker', PokemonPicker);
