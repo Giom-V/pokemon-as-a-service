@@ -69,6 +69,12 @@ class MyBag extends PolymerElement {
       </div>
 
       <div class="card">
+        <h1>Battle Items</h1>
+        <i>Let your Pokemon hold an item <a href='/battle-stadium'>while battling</a> to get an advantage</i>
+        <div id='items-battle'></div>
+      </div>
+
+      <div class="card">
         <h1>Treasure</h1>
         <i>Rare items that can go for a high price at the <a href='/mart'>Mart</a></i>
         <div id='items-treasure'></div>
@@ -129,7 +135,24 @@ class MyBag extends PolymerElement {
           pomeg: 'berry',
           kelpsy: 'berry',
 
-          squirtbottle: 'key'
+          squirtbottle: 'key',
+
+          blackbelt: 'battle',
+          blackglasses: 'battle',
+          dragonfang: 'battle',
+          hardstone: 'battle',
+          miracleseed: 'battle',
+          mysticwater: 'battle',
+          nevermeltice: 'battle',
+          softsand: 'battle',
+          silkscarf: 'battle',
+          silverpower: 'battle',
+          spelltag: 'battle',
+          charcoal: 'battle',
+          magnet: 'battle',
+          poisonbarb: 'battle',
+          sharpbeak: 'battle',
+          twistedspoon: 'battle',
         }
       }
     }
@@ -143,6 +166,7 @@ class MyBag extends PolymerElement {
       items: '',
       berry: '',
       hold: '',
+      battle: '',
       treasure: '',
       key: '',
     }
@@ -174,6 +198,7 @@ class MyBag extends PolymerElement {
     this.$['items-balls'].innerHTML = htmlOuts['balls'];
     this.$['items-items'].innerHTML = htmlOuts['items'];
     this.$['items-hold'].innerHTML = htmlOuts['hold'];
+    this.$['items-battle'].innerHTML = htmlOuts['battle'];
     this.$['items-treasure'].innerHTML = htmlOuts['treasure'];
     this.$['items-berry'].innerHTML = htmlOuts['berry'];
     this.$['items-key'].innerHTML = htmlOuts['key'];
