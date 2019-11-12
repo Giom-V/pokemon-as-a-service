@@ -300,9 +300,6 @@ import { CLEAR_BELL, radioQuizHiddenIds } from './game-config'
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {question, answer, hiddenItem} = data
-  const doc = await db.collection('radioQuiz').doc(question).get()
-  const docData = doc.data() as RadioQuizDoc
-  console.log(`User selected ${answer} and the real answer is ${docData.answer}`)
 
   const userDoc = await db.collection('users').doc(userId).get()
   const {items, hiddenItemsFound} = userDoc.data()
@@ -311,18 +308,20 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
       html: `Sorry, you have already played this week.`
     }
   }
-  // Mark hidden item
-  hiddenItemsFound.push(hiddenItem)
-  await db.collection('users').doc(userId).update({
-    hiddenItemsFound
-  })
+  if (!radioQuizHiddenIds().includes(hiddenItem)) {
+    return {
+      html: `You try to call in the answer, but the show has already ended.`
+    }
+  }
+
+  const doc = await db.collection('radioQuiz').doc(question).get()
+  const docData = doc.data() as RadioQuizDoc
+  console.log(`User selected ${answer} and the real answer is ${docData.answer}`)
 
   if (answer === docData.answer) {
-    if (!radioQuizHiddenIds().includes(hiddenItem)) {
-      return {
-        html: `You try to call in the answer, but the show has already ended.`
-      }
-    }
+    // Mark hidden item
+    hiddenItemsFound.push(hiddenItem)
+    await db.collection('users').doc(userId).update({ hiddenItemsFound })
 
     // The prizes you may win depend on the day of the week
     const prize = (() => {
@@ -344,7 +343,8 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
     await doc.ref.update({ correct: docData.correct + 1 })
 
     return {
-      html: `Correct! Here is a ${prize}. I hope to see you play again next week.`
+      html: `${Sprite.img(Sprite.item(prize))}<br>` +
+        `Correct! Here is a <strong>${prize}</strong>. I hope to see you play again next week.`
     }
   }
 
