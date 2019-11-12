@@ -13,6 +13,12 @@ interface Rate {
   }
 }
 
+const HELD_TYPE_ITEM = {
+  price: 4,
+  sellFor: 3,
+  buy: false, sell: true
+}
+
 export const RATES: Rate = {
   // Pokeballs
   pokeball: {
@@ -183,7 +189,24 @@ export const RATES: Rate = {
     price: 60,
     sellFor: 4,
     buy: false, sell: true
-  }
+  },
+  // Battle items - Types
+  blackbelt: HELD_TYPE_ITEM,
+  blackglasses: HELD_TYPE_ITEM,
+  dragonfang: HELD_TYPE_ITEM,
+  hardstone: HELD_TYPE_ITEM,
+  miracleseed: HELD_TYPE_ITEM,
+  mysticwater: HELD_TYPE_ITEM,
+  nevermeltice: HELD_TYPE_ITEM,
+  softsand: HELD_TYPE_ITEM,
+  silkscarf: HELD_TYPE_ITEM,
+  silverpower: HELD_TYPE_ITEM,
+  spelltag: HELD_TYPE_ITEM,
+  charcoal: HELD_TYPE_ITEM,
+  magnet: HELD_TYPE_ITEM,
+  poisonbarb: HELD_TYPE_ITEM,
+  sharpbeak: HELD_TYPE_ITEM,
+  twistedspoon: HELD_TYPE_ITEM,
 }
 
 exports.exchange = functions.https.onCall(async (data, context) => {
