@@ -1,7 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { SHINY_LIST } from './pokemon';
-import { MEWTWO, MEW } from './game-config';
+import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL } from './game-config';
 const bucket = admin.storage().bucket()
 const db = admin.firestore();
 
@@ -83,7 +83,7 @@ async function listMajors(auth) {
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 62; i++) {
+  for (let i = 1; i <= 65; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -333,8 +333,7 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
 
   let output = ''
   const mailingListIds = {  // Update as needed
-    'potw-062': 'Poliwrath',
-    'potw-063': 'Abra',
+    'potw-065': 'Alakazam'
   }
 
   for (const [mailingListId, mailingListSubject] of Object.entries(mailingListIds)) {
@@ -377,7 +376,7 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
   return 'Synced Unown\n' + output
 })
 
-// Run the first Wednesday of every month
+// Run the first Wednesday of every month (run all first week)
 exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 1-7 */1 *').onRun(async (_) => {
   // Verify it is Wednesday (3).
   if (new Date().getDay() != 3) return;
@@ -398,6 +397,21 @@ exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 1-7 */1 
       console.warn('User got rid of Mew')
       needsUpdate = true
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(MEW), 1)
+    }
+    if (!currentBadges.includes('potw-249') && hiddenItemsFound.includes(LUGIA)) {
+      console.warn('User got rid of Lugia')
+      needsUpdate = true
+      hiddenItemsFound.splice(hiddenItemsFound.indexOf(LUGIA), 1)
+    }
+    if (!currentBadges.includes('potw-250') && hiddenItemsFound.includes(HO_OH)) {
+      console.warn('User got rid of Ho-Oh')
+      needsUpdate = true
+      hiddenItemsFound.splice(hiddenItemsFound.indexOf(HO_OH), 1)
+    }
+    if (!currentBadges.includes('potw-251') && hiddenItemsFound.includes(GS_BALL)) {
+      console.warn('User got rid of Celebi')
+      needsUpdate = true
+      hiddenItemsFound.splice(hiddenItemsFound.indexOf(GS_BALL), 1)
     }
 
     if (needsUpdate) {
