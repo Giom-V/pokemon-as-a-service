@@ -2,6 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from './badge';
 import { SHINY_LIST } from './pokemon';
+import { Type } from './battle-frontier-2';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -79,12 +80,24 @@ interface ItemResponse {
 }
 
 interface ItemMap {
-  [item: string]: (speciesId) => ItemResponse
+  [item: string]: (speciesId) => ItemResponse | Promise<ItemResponse>
 }
 
 const DAY_S = 60 * 60 * 24
 const WEEK_S = DAY_S * 7
 const COOLDOWN_S = 60 * 60 * 1 // 1 Hour
+
+const typeItemEffect = (type: Type) => {
+  return async (speciesId) => {
+    const doc = await db.collection('badges').doc(speciesId).get()
+    const pkmn = doc.data() as PokemonDoc
+    if (pkmn.type1 === type || pkmn.type2 === type) {
+      // Should hatch in 2 days instead of a week
+      return {hatchTime: DAY_S * 2, itemConsumed: true}
+    }
+    return {itemConsumed: false}
+  }
+}
 
 const daycareItems: ItemMap = {
   seaIncense: (speciesId) => {
@@ -106,28 +119,47 @@ const daycareItems: ItemMap = {
   sunstone: (_) => {
     return {hatchTime: WEEK_S / 2, itemConsumed: true}
   },
+  blackbelt: typeItemEffect('Fighting'),
+  blackglasses: typeItemEffect('Dark'),
+  dragonfang: typeItemEffect('Dragon'),
+  hardstone: typeItemEffect('Rock'),
+  miracleseed: typeItemEffect('Grass'),
+  mysticwater: typeItemEffect('Water'),
+  nevermeltice: typeItemEffect('Ice'),
+  softsand: typeItemEffect('Ground'),
+  silkscarf: typeItemEffect('Normal'),
+  silverpowder: typeItemEffect('Bug'),
+  spelltag: typeItemEffect('Ghost'),
+  charcoal: typeItemEffect('Fire'),
+  magnet: typeItemEffect('Electric'),
+  poisonbarb: typeItemEffect('Poison'),
+  sharpbeak: typeItemEffect('Flying'),
+  metalcoat: typeItemEffect('Steel'),
+  twistedspoon: typeItemEffect('Psychic'),
   none: (_) => { return {itemConsumed: false} }
 }
 
 interface PokemonDoc {
-  eggGroup: EggGroup | EggGroup[],
-  eggBase?: string,
-  levelAt?: number,
-  levelTo?: string,
+  eggGroup: EggGroup | EggGroup[]
+  eggBase?: string
+  levelAt?: number
+  levelTo?: string
+  type1: Type
+  type2?: Type
 }
 
 interface EggDoc {
-  hatch: number,
+  hatch: number
   species: string
 }
 
 interface DayCareDoc {
-  userId: string,
-  motherSpeciesId: string,
-  fatherSpeciesId: string,
-  item?: string,
-  timestamp: FirebaseFirestore.FieldValue | number,
-  eggProduced?: string,
+  userId: string
+  motherSpeciesId: string
+  fatherSpeciesId: string
+  item?: string
+  timestamp: FirebaseFirestore.FieldValue | number
+  eggProduced?: string
   evolution?: boolean
 }
 
@@ -199,11 +231,11 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   const mother = motherDoc.data() as PokemonDoc
   const father = fatherDoc.data() as PokemonDoc
 
-  const specials = (() => {
-    if (daycareItems[item]) return daycareItems[item](speciesId)
+  const specials = await (async () => {
+    if (daycareItems[item]) return await daycareItems[item](speciesId)
     return daycareItems['none'](speciesId)
   })()
-  if (!specials.shiny && SHINY_LIST.includes(speciesId) && Math.random() < SHINY_RATE) {
+  if (!specials.shiny && SHINY_LIST.includes(specials.speciesId) && Math.random() < SHINY_RATE) {
     specials.shiny = true
   }
   if (specials.levelMultiplier && father.levelAt) {
