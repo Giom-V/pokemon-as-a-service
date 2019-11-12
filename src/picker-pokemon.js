@@ -21,6 +21,12 @@ class PokemonPicker extends PolymerElement {
           display: block;
           padding: 10px;
         }
+        
+        /* Need fixed height and width to help with height calculations */
+        .pokemon-badge {
+            height: 40px;
+            width: 40px;
+        } 
 
         .selected {
             border: solid 1px #555;
@@ -30,7 +36,7 @@ class PokemonPicker extends PolymerElement {
       <div id="pokemon">
         <input type="search" placeholder="Filter" id="filter" /><br>
         <template is="dom-repeat" items="[[filterBadges]]">
-          <img src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
+          <img class="pokemon-badge" src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
             on-tap="handleClick" data-key$="[[item.key]]" />
           &emsp;
         </template>

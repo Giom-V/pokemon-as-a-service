@@ -10,12 +10,14 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import '@polymer/iron-list/iron-list.js';
+import '@polymer/paper-dialog/paper-dialog.js';
+import '@polymer/paper-listbox/paper-listbox.js';
+import '@polymer/paper-item/paper-item.js';
 
 import './shared-styles.js';
 import { Badge } from './badge.js'
 import './trade-card.js';
 import { getPokemonStorage } from './utils.js';
-import * as Sprite from './sprites.js';
 
 class GlobalTradeSystem extends PolymerElement {
   static get template() {
@@ -50,6 +52,12 @@ class GlobalTradeSystem extends PolymerElement {
           cursor: pointer;
           display: inline-block;
         }
+        
+        /* Need fixed height and width to help with height calculations */
+        .pokemon-badge {
+            height: 40px;
+            width: 40px;
+        } 
 
         .selected {
           border: solid 1px #555;
@@ -89,7 +97,7 @@ class GlobalTradeSystem extends PolymerElement {
               items="[[gtsData]]" 
               filter="_isMyEntry" 
               rendered-item-count="{{myListingsCount}}">
-            <img title="[[item.data.speciesId]]" src="[[item.src]]" /><br>
+            <img class="pokemon-badge" title="[[item.data.speciesId]]" src="[[item.src]]" /><br>
             Looking for a <b>[[item.data.lookingFor]]</b><br>
 
             <template is="dom-if" if="[[item.data.heldItem]]">
@@ -144,7 +152,7 @@ class GlobalTradeSystem extends PolymerElement {
         </template>
         <iron-list items="[[filteredEntries]]" grid scroll-target="[[scrollTarget]]" scroll-offset="[[scrollOffset]]">
             <template>
-              <trade-card entry="[[item]]" current-badges="[[currentBadges]]" filters="{{filters}}"></trade-card>
+              <trade-card entry="[[item]]" current-badges="[[currentBadges]]"></trade-card>
             </template>
         </iron-list>
       </div>
@@ -154,6 +162,18 @@ class GlobalTradeSystem extends PolymerElement {
           <option value$="[[item.label]]">[[item.id]]</option>
         </template>
       </datalist>
+      
+      <paper-dialog id="trade-card-menu-dialog" modal>
+        <paper-listbox>
+          <paper-item on-click="_hideTradesOffering">
+            Hide trades offering [[tradeCardDialogInfo.offeringLabel]]
+          </paper-item>
+          <paper-item on-click="_hideTradesSeeking">
+            Hide trades seeking [[tradeCardDialogInfo.seekingLabel]]
+          </paper-item>
+        </paper-listbox>
+        <paper-button dialog-dismiss>Nevermind</paper-button>
+      </paper-dialog>
     `;
   }
 
@@ -190,9 +210,6 @@ class GlobalTradeSystem extends PolymerElement {
           hideTradesSeekingList: []
         },
       },
-      itemList: {
-        type: Array,
-      },
       lookingForPokemon: {
         type: String,
       },
@@ -207,10 +224,18 @@ class GlobalTradeSystem extends PolymerElement {
       },
       numMyPokemonRendered: {
         type: Number,
-        observer: '_calculateScrollOffset',
       },
       pokemonList: {
         type: Array,
+      },
+      tradeCardDialogInfo: {
+        type: Object,
+        value : {
+          offeringId: "",
+          offeringLabel: "",
+          seekingId: "",
+          seekingLabel: "",
+        },
       },
       scrollOffset: {
         type: Number,
@@ -233,6 +258,13 @@ class GlobalTradeSystem extends PolymerElement {
     // Populate the datalist for autocomplete
     this.availablePokemonList = this._createAvailablePokemonList(this.pokemon);
     this.$.listings.addEventListener('transaction complete', () => this._loadGts());
+    this.$.listings.addEventListener('open trade card menu dialog',
+        (e) => this._openTradeCardDialog(e));
+
+    // Calculate scroll offset when elements above listings update DOM
+    this.$['my-listing'].addEventListener('dom-change', () => this._calculateScrollOffset());
+    this.$.bag.addEventListener('dom-change', () => this._calculateScrollOffset());
+    this.$.pokemon.addEventListener('dom-change', () => this._calculateScrollOffset());
   }
 
   updatePokemon(data) {
@@ -374,18 +406,21 @@ class GlobalTradeSystem extends PolymerElement {
     }));
   }
 
-  _selectItem(e){
-    const item = e.model.item;
-    const element = e.target;
-    this.$.bag.querySelectorAll('img').forEach((el) =>
-        el.classList.remove('selected'));
-    this.heldItem = item.key;
-    element.classList.add('selected');
+  _openTradeCardDialog(e){
+    this.tradeCardDialogInfo = e.detail;
+    // move to body, as suggested here: https://github.com/PolymerElements/paper-dialog/issues/152#issuecomment-312139650
+    document.body.appendChild(this.$['trade-card-menu-dialog']);
+    this.$['trade-card-menu-dialog'].open();
   }
 
-  _getItemIcon(key) {
-    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
-        `potw-item-${key}.png?alt=media`
+  _hideTradesOffering() {
+    this.push('filters.hideTradesOfferingList', this.tradeCardDialogInfo.offeringId);
+    this.$['trade-card-menu-dialog'].close();
+  }
+
+  _hideTradesSeeking(){
+    this.push('filters.hideTradesSeekingList', this.tradeCardDialogInfo.seekingId);
+    this.$['trade-card-menu-dialog'].close();
   }
 
   _computeFilteredEntries(){

@@ -11,9 +11,6 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 
 import '@polymer/paper-icon-button/paper-icon-button.js';
-import '@polymer/paper-item/paper-item.js';
-import '@polymer/paper-listbox/paper-listbox.js';
-import '@polymer/paper-menu-button/paper-menu-button.js';
 
 import './shared-styles.js';
 import {Badge} from './badge';
@@ -24,7 +21,7 @@ class TradeCard extends PolymerElement {
     return html`
       <style include="shared-styles">
         :host {
-          contain: layout;
+          contain: strict; /* added to improve performance. Forces content to stay inside box */
           height: 280px;
           width: 280px;
         }
@@ -56,14 +53,6 @@ class TradeCard extends PolymerElement {
           background-color: #999;
         }
         
-        paper-item.iron-selected {
-          font-weight: normal;
-        } 
-        
-        paper-item:focus:before {
-          background: none;
-        } 
-        
         .newPkmn {
           background-color: orange;
           font-weight: bold;
@@ -88,13 +77,8 @@ class TradeCard extends PolymerElement {
       </style>
       <div class="card">
         <div id="card-header">
-          <paper-menu-button id="menu-button" no-animations close-on-activate horizontal-align="right">
-            <paper-icon-button icon="my-icons:menu" slot="dropdown-trigger"></paper-icon-button>
-            <paper-listbox slot="dropdown-content">
-              <paper-item on-click="_hideTradesOffering">Hide trades offering [[entry.speciesLabel]]</paper-item>
-              <paper-item on-click="_hideTradesSeeking">Hide trades seeking [[entry.data.lookingFor]]</paper-item>
-            </paper-listbox>
-          </paper-menu-button>
+          <paper-icon-button icon="my-icons:menu" on-click="_openMenuDialog">
+          </paper-icon-button>
         </div>
         <div id="card-body">
           <img src$="[[entry.src]]"
@@ -135,9 +119,6 @@ class TradeCard extends PolymerElement {
       entry: {
         type: Object
       },
-      filters: {
-        type: Object
-      },
     };
   }
 
@@ -145,12 +126,17 @@ class TradeCard extends PolymerElement {
     super.ready();
   }
 
-  _hideTradesOffering() {
-    this.push('filters.hideTradesOfferingList', this.entry.data.speciesId);
-  }
-
-  _hideTradesSeeking(){
-    this.push('filters.hideTradesSeekingList', this.entry.data.lookingForId);
+  _openMenuDialog(){
+    this.dispatchEvent(new CustomEvent('open trade card menu dialog', {
+      bubbles: true,
+      composed: true,
+      detail: {
+        offeringId: this.entry.data.speciesId,
+        offeringLabel: this.entry.speciesLabel,
+        seekingId: this.entry.data.lookingForId,
+        seekingLabel: this.entry.data.lookingFor,
+      }
+    }));
   }
 
   // Show how trade entry relates to your current party

@@ -77,6 +77,10 @@ class MyApp extends PolymerElement {
         app-header paper-icon-button {
           --paper-icon-button-ink-color: white;
         }
+        
+        #app-header-layout {
+          overflow-y: auto; /* need this to scroll on mobile */
+        }
 
         .drawer-list {
           margin: 0 20px;
