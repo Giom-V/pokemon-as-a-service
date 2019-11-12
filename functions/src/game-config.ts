@@ -92,7 +92,14 @@ export const magnetTrainIds = () => {
     .get()
   _magnetTrainIds = {}
   magnetTrainIdsSnapshot.docs.forEach(doc => {
-    _magnetTrainIds[doc.id] = doc.data().itemGift
+    try {
+      _magnetTrainIds[doc.id] = {
+        itemGift: doc.data().itemGift
+      }
+    } catch (e) {
+      console.error(e)
+      console.error(doc.id)
+    }
   })
 
   console.log('Database keys loaded into function configuration')
