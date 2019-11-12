@@ -302,7 +302,8 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     'potw-137',
   ]
 
-  if (!validNoOps.includes(speciesId) && speciesId === lookingForId) {
+  if (!validNoOps.includes(Badge.toSimpleString(speciesId)) &&
+      Badge.toSimpleString(speciesId) === Badge.toSimpleString(lookingForId)) {
     // No-op trade
     console.warn(`No-op trade ${speciesId} and ${lookingForId}`)
     if (activeTrades.docs.length > 0) {
@@ -348,7 +349,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
   // Wrap the entire operation in a single transaction
   // The MERCHANT actively trades the SEEKING pokemon
   // with the SELLER, who has the OFFERED pokemon
-  await db.runTransaction(async (transaction) => {
+  const e = await db.runTransaction(async (transaction) => {
     const merchantRef = db.collection('users').doc(userId)
     const merchantDoc = await transaction.get(merchantRef)
     if (!merchantDoc.exists) {
@@ -398,9 +399,9 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     // Grant you a badge, remove the previous one
     const seekingPkmn = lookingForId
     const offeredPkmn = speciesId || speciesSearch.docs[0].id
-    console.log(seekingPkmn, offeredPkmn)
+    console.log(tradeId, seekingPkmn, offeredPkmn)
     if (!Badge.containsExactSpecies(merchantCurrentBadges, seekingPkmn)) {
-      console.log(seekingPkmn, merchantCurrentBadges)
+      console.log(tradeId, seekingPkmn, merchantCurrentBadges)
       throw new functions.https.HttpsError('unavailable', `Buyer does not have this Pokemon ${seekingPkmn}`);
     }
 
@@ -409,17 +410,15 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     const sellerCurrentBadges = sellerDoc.data().currentBadges
     if (!sellerCurrentBadges.includes(offeredPkmn)) {
       // Update database
-      await db.runTransaction(async (transaction) => {
-        return transaction.update(gtsRef, {
-          stale: true,
-          timestampStale: FieldValue.serverTimestamp()
-        })
+      await transaction.update(gtsRef, {
+        stale: true,
+        timestampStale: FieldValue.serverTimestamp()
       })
       throw new functions.https.HttpsError('unavailable', 'Seller does not have this Pokemon');
     }
 
     let merchantItemToAdd = heldItem
-    const merchantIndex = Badge.indexOfSpecies(merchantCurrentBadges, seekingPkmn)
+    const merchantIndex = merchantCurrentBadges.indexOf(seekingPkmn)
     if (merchantIndex <= -1) {
       console.log(tradeId, seekingPkmn, merchantCurrentBadges)
       throw new functions.https.HttpsError('unavailable', `Buyer does not have this Pokemon ${seekingPkmn}`);
@@ -428,7 +427,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     if (tradeEvolutionsMap[Badge.toSimpleString(offeredPkmn)] &&
         tradeEvolutionsMap[Badge.toSimpleString(offeredPkmn)].valid(heldItem)) {
       // Evolve Pokemon first
-      const tradeEvoDetails = tradeEvolutionsMap[offeredPkmn]
+      const tradeEvoDetails = tradeEvolutionsMap[Badge.toSimpleString(offeredPkmn)]
       const merchantBadge = Badge.toBadge(tradeEvoDetails.badge)
       const offeredBadge = Badge.toBadge(offeredPkmn)
       offeredBadge.id = merchantBadge.id
@@ -449,7 +448,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       // As a temporary measure, invalidate the adventureLog
       try {
         itemEntry.timestamp = new Date().getTime()
-        await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
+        await transaction.update(merchantRef.collection('adventureLog').doc('itemHistory'), {
           upToDate: true,
           items: FieldValue.arrayUnion(itemEntry)
         })
@@ -486,7 +485,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     if (tradeEvolutionsMap[Badge.toSimpleString(seekingPkmn)] &&
         tradeEvolutionsMap[Badge.toSimpleString(seekingPkmn)].valid(undefined)) {
       // Evolve Pokemon first
-      const tradeEvoDetails = tradeEvolutionsMap[seekingPkmn]
+      const tradeEvoDetails = tradeEvolutionsMap[Badge.toSimpleString(seekingPkmn)]
       const sellerBadge = Badge.toBadge(tradeEvoDetails.badge)
       const seekingBadge = Badge.toBadge(seekingPkmn)
       seekingBadge.id = sellerBadge.id
@@ -504,7 +503,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       // As a temporary measure, invalidate the adventureLog
       try {
         itemEntry.timestamp = new Date().getTime()
-        await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
+        await transaction.update(merchantRef.collection('adventureLog').doc('itemHistory'), {
           upToDate: true,
           items: FieldValue.arrayUnion(itemEntry)
         })
@@ -531,7 +530,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     })
 
     try {
-      await db.collection('users').doc(userId).collection('adventureLog').doc('gts').update({
+      await transaction.update(merchantRef.collection('adventureLog').doc('gts'), {
         upToDate: true,
         entriesCompleted: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
           timestampCompleted: new Date().getTime(),
@@ -544,7 +543,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     }
 
     try {
-      await sellerRef.collection('adventureLog').doc('gts').update({
+      await transaction.update(sellerRef.collection('adventureLog').doc('gts'), {
         upToDate: true,
         entriesCreated: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
           timestampCompleted: new Date().getTime(),
@@ -556,37 +555,38 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       console.warn('GTS - User does not have an adventure log', e)
     }
 
-    // Email both users to inform them of the trade's completion
     // Lookup ldap
     const merchantLdap = merchantDoc.data().ldap
     const sellerLdap = sellerDoc.data().ldap
-    const nodemailer = require('nodemailer')
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: require('./mail-credentials.json')
-    })
-  
-    // Email the merchant, cc the seller
-    const subject = `Pokemon Let's Google: GTS trade succeeded`
-    const mailOptions = {
-      from: 'gts-bot@pokemon-of-the-week.firebaseapp.com',
-      to: `${sellerLdap}@google.com`,
-      cc: `${merchantLdap}@google.com`,
-      html: `Your GTS trade, offering <b>${species}</b> and seeking <b>${lookingFor}</b>, has completed successfully.<br>` +
-        `${html}` +
-        `To trade more Pokemon, you can visit <a href="http://pokemon-of-the-week.firebaseapp.com/gts">the Global Trade System</a> to create a new trade.<br><br>` +
-        `-GTS Bot` +
-        `<br><br>` +
-        `<small>Reference trade ID ${tradeId}</small>`,
-      subject,
-    }
-    try {
-      const info = await transporter.sendMail(mailOptions)
-      console.log(`Message sent ${info.messageId}`)
-    } catch (e) {
-      console.error(`Could not send email: ${e}`)
-    }
+    return { merchantLdap, sellerLdap, lookingFor, species }
   })
+  // Setup email
+  // Email both users to inform them of the trade's completion
+  const nodemailer = require('nodemailer')
+  const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: require('./mail-credentials.json')
+  })
+  // Email the merchant, cc the seller
+  const subject = `Pokemon Let's Google: GTS trade succeeded`
+  const mailOptions = {
+    from: 'gts-bot@pokemon-of-the-week.firebaseapp.com',
+    to: `${e.sellerLdap}@google.com`,
+    cc: `${e.merchantLdap}@google.com`,
+    html: `Your GTS trade, offering <b>${e.species}</b> and seeking <b>${e.lookingFor}</b>, has completed successfully.<br>` +
+      `${html}` +
+      `To trade more Pokemon, you can visit <a href="http://pokemon-of-the-week.firebaseapp.com/gts">the Global Trade System</a> to create a new trade.<br><br>` +
+      `-GTS Bot` +
+      `<br><br>` +
+      `<small>Reference trade ID ${tradeId}</small>`,
+    subject,
+  }
+  try {
+    const info = await transporter.sendMail(mailOptions)
+    console.log(`Message sent ${info.messageId}`)
+  } catch (e) {
+    console.error(`Could not send email: ${e}`)
+  }
 
   return {
     html: `${html} Trade completed`
@@ -595,7 +595,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
 exports.gts_prune_stale_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async (_) => {
   const now = new Date()
-  const pruneDate = new Date(now.getTime() - 1000 * 60 * 60 * 24 * 7 * 2) // 2 weeks
+  const pruneDate = new Date(now.getTime() - 1000 * 60 * 60 * 24 * 7 * 1.5) // 1.5 weeks
   const pruneDateFar = new Date(now.getTime() - 1000 * 60 * 60 * 24 * 7 * 4) // 4 weeks
   const staleGtsDocs = await db.collection('gts')
     .where('timestampInitiated', '<', pruneDate)
