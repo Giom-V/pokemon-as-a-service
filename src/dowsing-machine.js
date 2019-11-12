@@ -42,12 +42,17 @@ class DowsingMachine extends PolymerElement {
 
   async submitAnswer(questionId, hiddenItem) {
     this.$.card.querySelector('paper-button').disabled = true
-    const res = await firebase.functions().httpsCallable('radio_quiz')({
-      question: questionId,
-      hiddenItem,
-      answer: this.$.card.querySelector('[name="answer"]:checked').value
-    })
-    this.$.card.querySelector('#result').innerText = res.data.html
+    try {
+      const res = await firebase.functions().httpsCallable('radio_quiz')({
+        question: questionId,
+        hiddenItem,
+        answer: this.$.card.querySelector('[name="answer"]:checked').value
+      })
+      this.$.card.querySelector('#result').innerText = res.data.html
+    } catch (e) {
+      this.$.card.querySelector('paper-button').disabled = false
+      this.$.card.querySelector('#result').innerText = e.message
+    }
   }
 
   ready() {
