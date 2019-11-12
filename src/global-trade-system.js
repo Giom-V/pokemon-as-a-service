@@ -110,13 +110,7 @@ class GlobalTradeSystem extends PolymerElement {
 
       <div class="card">
         <p><b>Add one of your Pokemon below</b></p>
-        <div id="pokemon">
-          <template is="dom-repeat" items="[[pokemonList]]" initial-count="1" rendered-item-count="{{numMyPokemonRendered}}">
-            <div class="badge">
-              <img src$="[[_getPokemonBadge(item.id)]]" alt$="[[item.data.species]]" title$="[[item.data.species]]" on-click="_handleClick"/>
-            </div>
-          </template>
-        </div>
+        <pokemon-picker id="pokemon"></pokemon-picker>
         <div>
           Include an item in your trade. Some items cause Pokemon to evolve!<br>
           <item-picker id="bag"></item-picker>
@@ -231,11 +225,23 @@ class GlobalTradeSystem extends PolymerElement {
     };
   }
 
-  ready() {
+  async ready() {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
+    this.pokemon = await getPokemonStorage(this.db)
     this.$.listings.addEventListener('transaction complete', () => this._loadGts());
+  }
+
+  updatePokemon(data) {
+    this.currentBadges = data.currentBadges;
+    this.items = data.items;
+
+    if (data.settings && data.settings.pokeindex) {
+      this.currentBadges.sort()
+    }
+    this.$.pokemon.update(data, this.pokemon)
+    this.$.bag.update(data)
   }
 
   async _queryGts(userId) {
@@ -260,12 +266,12 @@ class GlobalTradeSystem extends PolymerElement {
   async createListing(e) {
     const target = e.target;
     target.disabled = true;
-    console.log('to trade', this.species);
+    console.log('to trade', this.$.pokemon.selected);
     console.log('looking for', this.lookingForPokemon);
     console.log('held item', this.$.bag.selected);
     // Send to GTS
     const listing = {
-      speciesId: this.speciesId,
+      speciesId: this.$.pokemon.selected,
       lookingForId: this.lookingForPokemonId
     };
     if (this.$.bag.selected) {
@@ -274,7 +280,7 @@ class GlobalTradeSystem extends PolymerElement {
     try {
       const res = await firebase.functions().httpsCallable('gts_upload')(listing)
       // Reset our globals
-      this.species = ''
+      this.$.pokemon.reset()
       this.$.bag.reset()
       console.log(res.data)
       this._loadGts();
@@ -294,7 +300,7 @@ class GlobalTradeSystem extends PolymerElement {
       // Deleted document
       this._loadGts();
       // Reset our globals
-      this.species = ''
+      this.$.pokemon.reset()
       this.$.bag.reset()
     } catch (e) {
       document.getElementById('gts-dialog').open();
@@ -380,19 +386,6 @@ class GlobalTradeSystem extends PolymerElement {
         `potw-item-${key}.png?alt=media`
   }
 
-
-  _handleClick(e) {
-    const item = e.model.item;
-    const element = e.target;
-    this.species = item.data.species;
-    this.speciesId = item.id;
-    this.$.pokemon.querySelectorAll('.selected').forEach(el => {
-      el.classList.remove('selected');
-    });
-    element.classList.add('selected');
-  }
-
-
   _computeFilteredEntries(){
     if (!this.gtsData.length) {
       return [];
@@ -473,12 +466,10 @@ class GlobalTradeSystem extends PolymerElement {
     }));
   }
 
-
   async connectedCallback() {
     super.connectedCallback();
 
     // Populate the datalist for autocomplete
-    this.pokemon = await getPokemonStorage(this.db);
     this.availablePokemonList = this._createAvailablePokemonList(this.pokemon);
 
     // Add a clear-out feature to GTS dialog

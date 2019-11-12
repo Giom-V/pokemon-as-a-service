@@ -10,6 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
+import {Badge} from './badge.js';
 import * as Sprite from './sprites.js';
 
 class PokemonPicker extends PolymerElement {
@@ -109,9 +110,22 @@ class PokemonPicker extends PolymerElement {
   runFilter(filterText) {
     this.filterBadges = []
     this.currentBadges.forEach(badge => {
-      if (filterText.lenth === 0) {
+      if (this.filterList && !this.filterList.includes(Badge.toSimpleString(badge.key))) {
+        return;
+      } else if (filterText.length === 0) {
         this.filterBadges.push(badge)
       } else if (badge.title.toLowerCase().includes(filterText)) {
+        this.filterBadges.push(badge)
+      }
+    })
+    
+  }
+
+  useFilter(filterList) {
+    this.filterList = filterList
+    this.filterBadges = []
+    this.currentBadges.forEach(badge => {
+      if (filterList.includes(Badge.toSimpleString(badge.key))) {
         this.filterBadges.push(badge)
       }
     })

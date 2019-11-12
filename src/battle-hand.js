@@ -10,8 +10,8 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import { Badge } from './badge.js'
 import * as Sprite from './sprites.js'
+import { getPokemonStorage } from './utils.js';
 
 class BattleBox extends PolymerElement {
   static get template() {
@@ -98,7 +98,7 @@ class BattleBox extends PolymerElement {
             Note: Not every Pokemon is able to compete. See the Ban List below.
         </p>
 
-        <div id="pokemon"></div>
+        <pokemon-picker id="pokemon"></pokemon-picker>
         <paper-button raised id="start-battle">Battle</paper-button>
         <h1>Ban List</h1>
         <p>
@@ -152,65 +152,13 @@ class BattleBox extends PolymerElement {
     `;
   }
 
-  updatePokemon(userData) {
-    const {currentBadges, settings} = userData;
-
-    if (settings && settings.pokeindex) {
-      currentBadges.sort()
+  updatePokemon(data) {
+    this.currentBadges = data.currentBadges;
+    if (data.settings && data.settings.pokeindex) {
+      this.currentBadges.sort()
     }
-
-    const validBadges = currentBadges.filter(badge => {
-        return Badge.containsSpecies(this.validPokemon, badge)
-    })
-
-    let pokemonList = '';
-    for (const badge of validBadges) {
-      pokemonList += `<div class="badge-${badge} badge">${Sprite.img(Sprite.item('pokeball'))}</div>`
-
-      const url = Sprite.pkmn(badge)
-
-      this.db.collection('badges').doc(badge).get().then(doc => {
-        const {pokedex, species} = doc.data();
-        this.pokemon[badge] = {
-          pokedex,
-          species,
-          url
-        }
-        const badgeHtml = `<img class="img-badge-${badge}" src="${url}" alt="${species}" title="${species}" />`;
-        this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
-          element.innerHTML = badgeHtml;
-        });
-
-        window.requestAnimationFrame(() => {
-          const me = this;
-          this.$.pokemon.querySelectorAll(`.img-badge-${badge}`).forEach(element => {
-            element.onclick = () => {
-              this.$.pokemon.querySelectorAll('.selected').forEach(el => {
-                el.classList.remove('selected');
-              });
-              this.species = badge
-              element.classList.add('selected')
-            }
-          });
-        });
-      }).catch(err => {
-        console.error(err);
-      });
-    }
-
-    this.$.pokemon.innerHTML = pokemonList;
-
-    for (const badge of currentBadges) {
-      this.$.pokemon.querySelectorAll(`.badge-${badge} img`).forEach(element => {
-        element.onclick = () => {
-          this.$.pokemon.querySelectorAll('.selected').forEach(el => {
-            el.classList.remove('selected');
-          });
-          this.species = element.title
-          element.classList.add('selected')
-        };
-      })
-    }
+    this.$.pokemon.update(data, this.pokemon)
+    this.$.pokemon.useFilter(this.validPokemon)
   }
 
   getRecord() {
@@ -228,13 +176,14 @@ class BattleBox extends PolymerElement {
   }
 
   performBattle() {
-    if (!this.species) return
+    if (!this.$.pokemon.selected) return
+
     this.$['pokemon'].style.display = 'none'
     this.$['start-battle'].disabled = true
     this.$['start-battle'].innerText = 'Sending...'
-    console.log(`Sending ${this.species}`)
+    console.log(`Sending ${this.$.pokemon.selected}`)
     firebase.functions().httpsCallable('battle_box')({
-      species: this.species
+      species: this.$.pokemon.selected
     })
     .then(res => {
       this.$['start-battle'].innerText = 'Results Below'
@@ -285,11 +234,11 @@ class BattleBox extends PolymerElement {
     })
   }
 
-  connectedCallback() {
+  async connectedCallback() {
     super.connectedCallback();
-    this.pokemon = {}
     this.db = firebase.firestore();
     this.storage = firebase.storage();
+    this.pokemon = await getPokemonStorage(this.db)
 
     this.$['my-record'].onclick = () => {
       this.getRecord()
@@ -464,9 +413,6 @@ class BattleBox extends PolymerElement {
         'potw-244',
         'potw-245',
         'potw-248', // 140 Pkmn
-        'potw-249',
-        'potw-250',
-        'potw-251',
       ]
   }
 }

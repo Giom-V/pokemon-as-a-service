@@ -11,6 +11,7 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js';
+import { getPokemonStorage } from './utils.js';
 
 class DayCare extends PolymerElement {
   static get template() {
@@ -70,7 +71,7 @@ class DayCare extends PolymerElement {
 
       <div id="my-collection" class="card">
         <p><b>Add one of your Pokemon below</b></p>
-        <div id="pokemon"></div>
+        <pokemon-picker id="pokemon"></pokemon-picker>
         <div>
           Include an item. Some items will have specific reactions to a Pokemon!<br>
           <item-picker id="bag"></item-picker>
@@ -84,11 +85,11 @@ class DayCare extends PolymerElement {
   }
   async createListing() {
     this.$['btn-push'].disabled = true;
-    console.log('to send', this.speciesId, 'with', this.$.bag.selected);
+    console.log('to send', this.$.pokemon.selected, 'with', this.$.bag.selected);
 
     // Send to GTS
     const listing = {
-      speciesId: this.speciesId,
+      speciesId: this.$.pokemon.selected,
     }
     if (this.$.bag.selected) {
       listing.heldItem = this.$.bag.selected
@@ -103,7 +104,7 @@ class DayCare extends PolymerElement {
     }
     this.$['btn-push'].disabled = false;
     // Reset our globals
-    this.species = ''
+    this.$.pokemon.reset()
     this.$.bag.reset()
   }
 
@@ -114,47 +115,14 @@ class DayCare extends PolymerElement {
     if (data.settings && data.settings.pokeindex) {
       this.currentBadges.sort()
     }
-    this.showPokemon(this.currentBadges)
+    this.$.pokemon.update(data, this.pokemon)
     this.$.bag.update(data)
   }
 
-  showPokemon(badges) {
-    // my-pokemon.js
-    let pokemonList = '';
-    for (const badge of badges) {
-      pokemonList += `<div class="badge-${badge} badge">` +
-        `<img src='${Sprite.pkmn(badge)}' data-id="${badge}"/>` +
-        `</div>`
-
-      window.requestAnimationFrame(() => {
-        const me = this;
-        this.$.pokemon.querySelectorAll(`.badge img`).forEach(element => {
-          element.onclick = () => {
-            me.handleClick(element);
-          }
-        });
-      });
-    }
-
-    this.$.pokemon.innerHTML = pokemonList;
-  }
-
-  updateListing() {
-    this.$['pokemon-listing'].innerHTML = `Send to Daycare`
-  }
-
-  handleClick(element) {
-    this.species = element.title;
-    this.speciesId = element.dataset.id;
-    this.$.pokemon.querySelectorAll('.selected').forEach(el => {
-      el.classList.remove('selected');
-    });
-    element.classList.add('selected');
-    this.updateListing();
-  }
-
-  ready() {
+  async ready() {
     super.ready();
+    this.db = firebase.firestore();
+    this.pokemon = await getPokemonStorage(this.db);
   }
 
   connectedCallback() {
