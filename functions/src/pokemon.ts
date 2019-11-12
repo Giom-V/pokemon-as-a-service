@@ -324,29 +324,50 @@ const ENCOUNTERS = {
 
 // 5% chance of finding an item
 const HOLD_ITEMS = {
-  'potw-012': 'competitionball',
-  'potw-015': 'competitionball',
+  'potw-007': 'blackglasses',
+  'potw-012': 'silverpowder',
+  'potw-015': 'poisonbarb',
+  'potw-022': 'sharpbeak',
   'potw-035': 'moonstone',
   'potw-046': 'tinymushroom',
   'potw-047': 'bigmushroom',
+  'potw-051': 'softsand',
   'potw-061': 'kingsrock',
+  'potw-064': 'twistedspoon',
+  'potw-065': 'twistedspoon',
+  'potw-066': 'blackbelt',
   'potw-070': 'leafstone',
+  'potw-074': 'everstone',
+  'potw-075': 'everstone',
+  'potw-076': 'everstone',
+  'potw-079': 'kingsrock',
+  'potw-081': 'magnet',
+  'potw-082': 'magnet',
+  'potw-085': 'sharpbeak',
   'potw-088': 'nugget',
   'potw-089': 'nugget',
   'potw-090': 'pearl',
   'potw-095': 'nugget',
   'potw-106': 'protein',
   'potw-107': 'iron',
+  'potw-117': 'dragonscale',
   'potw-125': 'thunderstone',
   'potw-126': 'firestone',
   'potw-130': 'waterstone',
+  'potw-149': 'dragonfang',
   'potw-173': 'moonstone',
+  'potw-184': 'mysticwater',
   'potw-186': 'kingsrock',
+  'potw-189': 'miracleseed',
   'potw-191': 'pomeg',
+  'potw-198': 'blackglasses',
   'potw-199': 'kingsrock',
+  'potw-200': 'spelltag',
   'potw-203': 'kelpsy',
   'potw-208': 'metalcoat',
-  'potw-219': 'everstone',
+  'potw-217': 'silkscarf',
+  'potw-219': 'hardstone',
+  'potw-221': 'nevermeltice',
   'potw-230': 'dragonscale',
   'potw-231': 'pomeg',
   'potw-232': 'pomeg',
@@ -630,251 +651,134 @@ export function checkScripting(releasedTimes) {
   return false
 }
 
+const RELEASE_ULTRA = [ 'potw-003', 'potw-006', 'potw-009', 'potw-012', 'potw-015', 'potw-018', 'potw-028', 'potw-031',
+            'potw-034', 'potw-065', 'potw-068', 'potw-071', 'potw-076', 'potw-094', 'potw-113', 'potw-122', 'potw-123', 
+            'potw-124', 'potw-125', 'potw-126', 'potw-144', 'potw-145', 'potw-146', 'potw-147', 'potw-148', 'potw-149',
+            'potw-150', 'potw-151', 'potw-154', 'potw-157', 'potw-160', 'potw-181', 'potw-189', 'potw-242', 'potw-243',
+            'potw-244', 'potw-245', 'potw-248', 'potw-249', 'potw-250', 'potw-251',
+          ]
+
+const RELEASE_GREAT = [ 'potw-002', 'potw-005', 'potw-008', 'potw-011', 'potw-014', 'potw-017', 'potw-020', 'potw-022',
+            'potw-025', 'potw-026', 'potw-030', 'potw-033', 'potw-037', 'potw-044', 'potw-045', 'potw-047', 'potw-049',
+            'potw-053', 'potw-055', 'potw-059', 'potw-062', 'potw-064', 'potw-067', 'potw-070', 'potw-078', 'potw-080',
+            'potw-082', 'potw-083', 'potw-085', 'potw-091', 'potw-093', 'potw-097', 'potw-103', 'potw-105', 'potw-106',
+            'potw-107', 'potw-108', 'potw-112', 'potw-114', 'potw-115', 'potw-119', 'potw-121', 'potw-130', 'potw-134',
+            'potw-135', 'potw-136', 'potw-137', 'potw-138', 'potw-139', 'potw-140', 'potw-141', 'potw-142', 'potw-143',
+            'potw-153', 'potw-156', 'potw-159', 'potw-169', 'potw-171', 'potw-176', 'potw-180', 'potw-182', 'potw-185',
+            'potw-186', 'potw-188', 'potw-192', 'potw-195', 'potw-196', 'potw-197', 'potw-199', 'potw-205', 'potw-208',
+            'potw-210', 'potw-212', 'potw-217', 'potw-219', 'potw-221', 'potw-229', 'potw-230', 'potw-233', 'potw-237',
+            'potw-247',
+          ]
+
 exports.release = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {pokemon} = data
 
-  const userRef = db.collection('users').doc(userId)
-  const doc = await userRef.get()
-  if (!doc.exists) {
-    console.error('User does not exist')
-    throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
-  }
+  return await db.runTransaction(async (t) => {
+    const userRef = db.collection('users').doc(userId)
+    const doc = await t.get(userRef)
+    if (!doc.exists) {
+      console.error('User does not exist')
+      throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
+    }
+  
+    let {currentBadges, items, releasedBadges} = doc.data()
+    const spliceIndex = currentBadges.indexOf(pokemon)
+    if (spliceIndex === -1) {
+      // The user doesn't actually have this Pokemon
+      console.error('User does not have Pokemon')
+      throw new functions.https.HttpsError('invalid-argument', 'User does not have Pokemon');
+    }  
+    if (!releasedBadges) {
+      releasedBadges = []
+    }
+    releasedBadges.push(pokemon)
+    currentBadges.splice(spliceIndex, 1)
+    let item = 'pokeball'
+    if (RELEASE_ULTRA.includes(pokemon)) {
+      item = 'ultraball'
+    } else if (RELEASE_GREAT.includes(pokemon)) {
+      item = 'greatball'
+    }
 
-  let {currentBadges, items, releasedBadges} = doc.data()
-  const spliceIndex = currentBadges.indexOf(pokemon)
-  if (spliceIndex === -1) {
-    // The user doesn't actually have this Pokemon
-    console.error('User does not have Pokemon')
-    throw new functions.https.HttpsError('invalid-argument', 'User does not have Pokemon');
-  }  
-  if (!releasedBadges) {
-    releasedBadges = []
-  }
-  releasedBadges.push(pokemon)
-  currentBadges.splice(spliceIndex, 1)
+    // ~ Anti-script behavior
+    //   To limit the abuse of bots that continually catch and release Pokemon for special
+    //   rewards, track the last several times that a Pokemon was released in order to
+    //   perform statistical analysis
+    let releasedTimes = []
+    if (doc.data().releasedTimes && doc.data().releasedTimes.length > MAX_LENGTH) {
+      // Perform analysis
+      const analysis = checkScripting(doc.data().releasedTimes)
+      if (analysis) {
+        console.log(`User ${userId} may be using a script to automate releasing`)
+        // Randomly do not assign them anything - high% chance
+        if (Math.random() < 0.999) {
+          item = ''
+          console.log('There are consequences for this action')
+        }
+      }
+      // Update array of times
+      releasedTimes = doc.data().releasedTimes
+      releasedTimes.splice(0, 1)
+      releasedTimes.push(new Date().getTime())
+    } else if (doc.data().releasedTimes) {
+      releasedTimes = doc.data().releasedTimes
+      releasedTimes.push(new Date().getTime())
+    } else {
+      releasedTimes.push(new Date().getTime())
+    }
 
-  const rewardUltra = [
-    'potw-003',
-    'potw-006',
-    'potw-009',
-    'potw-012',
-    'potw-015',
-    'potw-018',
-    'potw-028',
-    'potw-031',
-    'potw-034',
-    'potw-065',
-    'potw-068',
-    'potw-071',
-    'potw-076',
-    'potw-094',
-    'potw-113',
-    'potw-122',
-    'potw-123',
-    'potw-124',
-    'potw-125',
-    'potw-126',
-    'potw-144',
-    'potw-145',
-    'potw-146',
-    'potw-147',
-    'potw-148',
-    'potw-149',
-    'potw-150',
-    'potw-151',
-    'potw-154',
-    'potw-157',
-    'potw-160',
-    'potw-181',
-    'potw-189',
-    'potw-242',
-    'potw-243',
-    'potw-244',
-    'potw-245',
-    'potw-248',
-    'potw-249',
-    'potw-250',
-    'potw-251',
-  ]
-
-  const rewardGreat = [
-    'potw-002',
-    'potw-005',
-    'potw-008',
-    'potw-011',
-    'potw-014',
-    'potw-017',
-    'potw-020',
-    'potw-022',
-    'potw-025',
-    'potw-026',
-    'potw-030',
-    'potw-033',
-    'potw-037',
-    'potw-044',
-    'potw-045',
-    'potw-047',
-    'potw-049',
-    'potw-053',
-    'potw-055',
-    'potw-059',
-    'potw-062',
-    'potw-064',
-    'potw-067',
-    'potw-070',
-    'potw-078',
-    'potw-080',
-    'potw-082',
-    'potw-083',
-    'potw-085',
-    'potw-091',
-    'potw-093',
-    'potw-097',
-    'potw-103',
-    'potw-105',
-    'potw-106',
-    'potw-107',
-    'potw-108',
-    'potw-112',
-    'potw-114',
-    'potw-115',
-    'potw-119',
-    'potw-121',
-    'potw-130',
-    'potw-134',
-    'potw-135',
-    'potw-136',
-    'potw-137',
-    'potw-138',
-    'potw-139',
-    'potw-140',
-    'potw-141',
-    'potw-142',
-    'potw-143',
-    'potw-153',
-    'potw-156',
-    'potw-159',
-    'potw-169',
-    'potw-171',
-    'potw-176',
-    'potw-180',
-    'potw-182',
-    'potw-185',
-    'potw-186',
-    'potw-188',
-    'potw-192',
-    'potw-195',
-    'potw-196',
-    'potw-197',
-    'potw-199',
-    'potw-205',
-    'potw-208',
-    'potw-210',
-    'potw-212',
-    'potw-217',
-    'potw-219',
-    'potw-221',
-    'potw-229',
-    'potw-230',
-    'potw-233',
-    'potw-237',
-    'potw-247',
-  ]
-
-  let item = 'pokeball'
-  if (rewardUltra.includes(pokemon)) {
-    item = 'ultraball'
-  } else if (rewardGreat.includes(pokemon)) {
-    item = 'greatball'
-  }
-
-  // ~ Anti-script behavior
-  //   To limit the abuse of bots that continually catch and release Pokemon for special
-  //   rewards, track the last several times that a Pokemon was released in order to
-  //   perform statistical analysis
-  let releasedTimes = []
-  if (doc.data().releasedTimes && doc.data().releasedTimes.length > MAX_LENGTH) {
-    // Perform analysis
-    const analysis = checkScripting(doc.data().releasedTimes)
-    if (analysis) {
-      console.log(`User ${userId} may be using a script to automate releasing`)
-      // Randomly do not assign them anything - 85% chance
-      if (Math.random() < 0.85) {
-        item = ''
-        console.log('There are consequences for this action')
+    if (item) {
+      if (items[item]) {
+        items[item]++
+      } else {
+        items[item] = 1
       }
     }
-    // Update array of times
-    releasedTimes = doc.data().releasedTimes
-    releasedTimes.splice(0, 1)
-    releasedTimes.push(new Date().getTime())
-  } else if (doc.data().releasedTimes) {
-    releasedTimes = doc.data().releasedTimes
-    releasedTimes.push(new Date().getTime())
-  } else {
-    releasedTimes.push(new Date().getTime())
-  }
 
-  if (item) {
-    if (items[item]) {
-      items[item]++
-    } else {
-      items[item] = 1
-    }
-  }
-
-  await db.runTransaction(async (transaction) => {
-    return transaction.update(userRef, {
+    await t.update(userRef, {
       currentBadges,
       items,
       releasedTimes
     })
-  })
 
-  const releasedLog = await db.collection('users').doc(userId)
-    .collection('adventureLog')
-    .doc('released')
-    .get()
+    const releasedLog = await t.get(userRef.collection('adventureLog').doc('released'))
 
-  const uniqueReleases = new Set()
-  if (!releasedLog.exists) {
-    releasedBadges.forEach(badge => {
-      uniqueReleases.add(badge)
-    })
-    await db.runTransaction(async (transaction) => {
-      await transaction.set(releasedLog.ref, {
+    const uniqueReleases = new Set()
+    if (!releasedLog.exists) {
+      releasedBadges.forEach(badge => {
+        uniqueReleases.add(badge)
+      })
+      await t.set(releasedLog.ref, {
         count: releasedBadges.length,
         releasedBadges: Array.from(uniqueReleases)
       })
       // Clear out user reference since we've migrated
-      await transaction.update(userRef, {
+      await t.update(userRef, {
         releasedBadges: []
       })
       console.log('Migrated releases to adventure log')
-    })
-  } else {
-    const releasedBadgeSet = releasedLog.data().releasedBadges
-    releasedBadgeSet.forEach(badge => {
-      uniqueReleases.add(badge)
-    })
-    uniqueReleases.add(pokemon)
-    await db.runTransaction(async (transaction) => {
-      transaction.update(releasedLog.ref, {
+    } else {
+      const releasedBadgeSet = releasedLog.data().releasedBadges
+      releasedBadgeSet.forEach(badge => {
+        uniqueReleases.add(badge)
+      })
+      uniqueReleases.add(pokemon)
+      await t.update(releasedLog.ref, {
         releasedBadges: Array.from(uniqueReleases),
         count: FieldValue.increment(1)
       })
-    })
-  }
+    }
 
-  if (item) {
-    return {
-      html: `You said good-bye to your Pokemon.
-      As you did, you found a ${item} and placed it in your bag.`
+    if (item) {
+      return {
+        html: `You said good-bye to your Pokemon.
+        As you did, you found a ${item} and placed it in your bag.`
+      }
+    } else {
+      return {
+        html: `You said good-bye to your Pokemon.`
+      }
     }
-  } else {
-    return {
-      html: `You said good-bye to your Pokemon.`
-    }
-  }
+  })
 })
