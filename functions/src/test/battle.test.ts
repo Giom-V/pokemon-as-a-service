@@ -145,7 +145,7 @@ test('Test attack flow - Items', t => {
   const tackle = {...Movepool.Tackle}
   t.is(tackle.power, 0.5)
   tackle.criticalHit = 0 // Prevent flaky critical hits
-  attack(magikarp, golem, tackle, field)
+  attack(magikarp, golem, tackle, field, 'Your')
 
   t.is(magikarp.currentHp, 90, 'Magikarp did not take 10% damage with the Life Orb')
   t.is(tackle.power, 0.3125, 'The power Tackle was not halved by Chilan Berry')
@@ -154,7 +154,7 @@ test('Test attack flow - Items', t => {
 
   // Verify that the Chilan Berry was consumed
   const tackleTurn2 = {...Movepool.Tackle}
-  attack(magikarp, golem, tackleTurn2, field)
+  attack(magikarp, golem, tackleTurn2, field, 'Your')
   t.is(magikarp.currentHp, 80, 'Magikarp did not take 10% damage with the Life Orb')
   t.is(tackleTurn2.power, 0.625, 'The power Tackle was not just increased with the Life Orb')
   t.not(golem.currentHp, golem.totalHp, 'Golem did not take any damage')
@@ -173,7 +173,7 @@ test('Test attack flow - Move effect', t => {
     trickRoom: false
   }
   
-  attack(cubone, electrode, stringShot, field)
+  attack(cubone, electrode, stringShot, field, 'Your')
   t.is(electrode.speed, 12.5, 'Electrode did not half speed')
   t.is(electrode.currentHp, electrode.totalHp, 'Electrode took damage from a non-damaging move')
   pkmn.sort(bySpeed)
@@ -190,7 +190,7 @@ test('Test attack flow - No effect', t => {
   }
   const spark = {...Movepool.Spark}
 
-  const log = attack(magikarp, golem, spark, field)
+  const log = attack(magikarp, golem, spark, field, 'Your')
   t.is(golem.currentHp, golem.totalHp, 'Golem took damage with Spark')
   t.is(log.msg[log.msg.length - 1], 'It had no effect...')
 })
@@ -204,7 +204,7 @@ test('Test attack flow - Miss', t => {
   }
   const noop = {...Movepool.Noop}
 
-  const log = attack(magikarp, golem, noop, field)
+  const log = attack(magikarp, golem, noop, field, 'Your')
   t.is(golem.currentHp, golem.totalHp, 'Golem took damage with Noop')
   t.is(log.msg[log.msg.length - 1], 'The attack missed!')
 })

@@ -3,6 +3,7 @@ import * as admin from 'firebase-admin'
 import { Badge } from './badge';
 import * as Utils from './utils'
 import * as Sprite from './sprites'
+import { Movepool } from './battle-frontier-3';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -575,11 +576,19 @@ function printMatchLog(pkmn1, pkmn2, turn, hp, damage) {
   const {targetMultiplier, trainerMultiplier} = calculateMultipler(pkmn1, pkmn2, true)
   let matchLog = ''
   if (turn == 0) {
-    matchLog += `Your ${pkmn1.species} used ${pkmn1.move}!\n`
+    const label = (() => {
+      if (Movepool[pkmn1.move]) return Movepool[pkmn1.move].name
+      return pkmn1.move
+    })()
+    matchLog += `Your ${pkmn1.species} used ${label}!\n`
     matchLog += printEffectiveness(targetMultiplier)
     matchLog += `Opposing ${pkmn2.species}: ${Math.round(hp)} -> ${Math.max(Math.round(hp - damage), 0)}!\n`
   } else {
-    matchLog += `Opposing ${pkmn2.species} used ${pkmn2.move}!\n`
+    const label = (() => {
+      if (Movepool[pkmn2.move]) return Movepool[pkmn2.move].name
+      return pkmn2.move
+    })()
+    matchLog += `Opposing ${pkmn2.species} used ${label}!\n`
     matchLog += printEffectiveness(trainerMultiplier)
     matchLog += `Your ${pkmn1.species}: ${Math.round(hp)} -> ${Math.max(Math.round(hp - damage), 0)}!\n`
   }
@@ -592,6 +601,9 @@ const RESULT_OPPONENT_VICTORY = 2
 const RESULT_MATCH_STALEMATE = 3
 
 function matchup(pkmn1, pkmn2) {
+  // Pick first move
+  if (Array.isArray(pkmn1.move)) pkmn1.move = pkmn1.move[0]
+  if (Array.isArray(pkmn2.move)) pkmn2.move = pkmn2.move[0]
   const {targetDamage, trainerDamage} = calculateDamage(pkmn1, pkmn2, false)
   let matchLog = `- (Turn 1) ----------\n`
 
@@ -812,9 +824,9 @@ const validPokemon = [
   'potw-244',
   'potw-245',
   'potw-248', // 140 Pkmn
-  'potw-249',
-  'potw-250',
-  'potw-251',
+  //'potw-249',
+  //'potw-250',
+  //'potw-251',
 ]
 
 exports.battle_box = functions.https.onCall(async (data, context) => {
