@@ -8,25 +8,24 @@ import * as Utils from './utils';
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
 
-exports.create_user = functions.https.onRequest(async(request, response) => {
-  Utils.middleware(response)
-  const {userId, email} = JSON.parse(request.body)
+exports.create_user = functions.https.onCall(async (_, context) => {
+  const userId = context.auth.uid
+  const email = context.auth.token.email
+
+  if (!email || !email.includes('@google.com')) {
+    throw new functions.https.HttpsError('unauthenticated',
+      `Sorry, only Googlers can do this... :'(`)
+  }
 
   const usersRef = db.collection('users').doc(userId);
   const userDoc = await usersRef.get()
   if (userDoc.exists) {
-    response.status(403).send({
-      html: 'You are not allowed to do this!!! >:|'
-    })
-  }
-  if (!email.includes('@google.com')) {
-    response.status(403).send({
-      html: `Sorry, only Google folks can do this. :'(`
-    })
+    throw new functions.https.HttpsError('already-exists',
+      'You are not allowed to do this!!! >:|')
   }
   await usersRef.set({
     items: {
-      pokeball: 5, // Start with 3 Pokeballs
+      pokeball: 5,
       greatball: 3,
       ultraball: 3,
       masterball: 0,
@@ -42,10 +41,10 @@ exports.create_user = functions.https.onRequest(async(request, response) => {
     eggs: []
   })
 
-  response.status(200).send({
-    html: 'Welcome to the world of Pokemon'
-  })
-});
+  return {
+    html: 'Welcome to the world of Pokemon!'
+  }
+})
 
 exports.settings = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
@@ -109,6 +108,8 @@ exports.settings = functions.https.onCall(async (data, context) => {
       {'potw-060': 'bMlVKd28Jdp24yF3m6JX'},
       {'potw-062': '3HXUg6Ou0Nk8jKXomdvv'},
       {'potw-063': '5vm2rgahG429A7GSmQFs'},
+      {'potw-064': 'SblZ7Mn1ZLDjBEPbc7Qv'},
+      {'potw-065': '0zbKujRs5plcig9UDPIK'},
     ]
     if (union) {
       mailingBadges.forEach(badge => {

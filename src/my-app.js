@@ -313,19 +313,13 @@ class MyApp extends PolymerElement {
   }
 
   createFirestoreUser(userid, email) {
-    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/create_user', {
-      method: 'POST',
-      body: JSON.stringify({
-        email,
-        userId: userid
+    firebase.functions().httpsCallable('create_user')()
+      .then(res => {
+        console.log(res)
+        this.setupFirebaseListeners(userid);
+      }).catch(err => {
+        console.error(err)
       })
-    }).then(res => res.json())
-    .then(res => {
-      console.log(res)
-      this.setupFirebaseListeners(userId);
-    }).catch(err => {
-      console.error(err)
-    })
   }
 
   rewriteUserData(data) {
@@ -335,6 +329,9 @@ class MyApp extends PolymerElement {
     }
     if (this.$['page-box-release'].updatePokemon) {
       this.$['page-box-release'].updatePokemon(data);
+    }
+    if (this.$['page-gts'].updatePokemon) {
+      this.$['page-gts'].updatePokemon(data);
     }
     if (this.$['page-bag'].updateBag) {
       this.$['page-bag'].updateBag(data);
