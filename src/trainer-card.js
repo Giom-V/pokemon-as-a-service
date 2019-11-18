@@ -61,6 +61,17 @@ class TrainerCard extends PolymerElement {
         <div id="key-items-found"></div>
         <div id="items-found-note"></div>
 
+
+        <h2>Stats</h2>
+
+        <span>Battle Box Record: {{battleBoxRecord}}</span>
+
+        <p></p>
+        <span>Battle Stadium Record: {{battleStadiumRecord}}</span>
+
+        <p></p>
+        <span>Trainer doc size ~{{docSize}} KB ({{docPercent}}% of limit)</span>
+
         <h2>Settings</h2>
         <paper-toggle-button id="union">Enable Mystery Gift</paper-toggle-button>
         <p>
@@ -71,8 +82,6 @@ class TrainerCard extends PolymerElement {
 
         <paper-toggle-button id="pokeindex">Sort by Pokedex number</paper-toggle-button>
         <p>Grids of your Pokemon will be sorted by index instead of by date</p>
-
-        <span>Trainer doc size ~{{docSize}} KB ({{docPercent}}% of limit)</span>
 
         <!-- <h2>Trainer Image</h2>
         <p>Select a trainer class. This will be displayed when interacting with other players.</p>
@@ -125,6 +134,16 @@ class TrainerCard extends PolymerElement {
 
     if (this.settings.trainerClass) {
       this.$['trainer-classes'].querySelector(`#trainer-${this.settings.trainerClass}`).classList.add('selected')
+    }
+
+    if (data.battleBoxRecord) {
+      this.battleBoxRecord = data.battleBoxRecord[1] + "-" +
+        data.battleBoxRecord[2] + "-" + data.battleBoxRecord[3];
+    }
+
+    if (data.battleStadiumRecord) {
+      this.battleStadiumRecord = data.battleStadiumRecord[1] + "-" +
+        data.battleStadiumRecord[2] + "-" + data.battleStadiumRecord[3];
     }
 
     try {
