@@ -146,7 +146,7 @@ class MyBag extends PolymerElement {
           nevermeltice: 'battle',
           softsand: 'battle',
           silkscarf: 'battle',
-          silverpower: 'battle',
+          silverpowder: 'battle',
           spelltag: 'battle',
           charcoal: 'battle',
           magnet: 'battle',

@@ -428,7 +428,7 @@ class PokeMart extends PolymerElement {
     }, {
       id: 'masterball',
       label: 'Masterball',
-      rates: RATES.masterball
+      rate: RATES.masterball
     }]
 
     this.buyHolds = [{
@@ -573,6 +573,10 @@ class PokeMart extends PolymerElement {
       id: 'sharpbeak',
       label: 'Sharp Beak',
       rate: RATES.sharpbeak
+    }, {
+      id: 'twistedspoon',
+      label: 'Twisted Spoon',
+      rate: RATES.twistedspoon
     }]
 
     this.sellTreasure = [{
