@@ -230,6 +230,8 @@ class GlobalTradeSystem extends PolymerElement {
     this.db = firebase.firestore();
     this.storage = firebase.storage();
     this.pokemon = await getPokemonStorage(this.db)
+    // Populate the datalist for autocomplete
+    this.availablePokemonList = this._createAvailablePokemonList(this.pokemon);
     this.$.listings.addEventListener('transaction complete', () => this._loadGts());
   }
 
@@ -468,9 +470,6 @@ class GlobalTradeSystem extends PolymerElement {
 
   async connectedCallback() {
     super.connectedCallback();
-
-    // Populate the datalist for autocomplete
-    this.availablePokemonList = this._createAvailablePokemonList(this.pokemon);
 
     // Add a clear-out feature to GTS dialog
     document.getElementById('gts-dialog-dismiss').onclick = () => {
