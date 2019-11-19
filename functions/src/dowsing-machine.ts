@@ -11,7 +11,10 @@ import {
   BEAD_MAIL,
   DREAM_MAIL,
   FAB_MAIL,
-  magnetTrainIds
+  magnetTrainIds,
+  LUGIA,
+  HO_OH,
+  GS_BALL
 } from './game-config'
 import * as Utils from './utils'
 import * as Sprite from './sprites'
@@ -80,7 +83,7 @@ const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string)
         items
       })
       console.log(item);
-      const url = Sprite.img(item)
+      const url = Sprite.item(item)
       return {
         html: `You found a ${item}! The ${item} was placed in your bag.<br>
           <img src="${url}" title="${item}" />`
@@ -147,6 +150,15 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     } else if (hiddenItem === MEW) {
       const cap = captureMew(userJoin, currentBadges, hiddenItemsFound)
       if (cap) { return cap }
+    } else if (hiddenItem === LUGIA) {
+      const cap = captureLugiaHoOh(userJoin, 'Lugia', hiddenItemsFound, user.data())
+      if (cap) { return cap }
+    } else if (hiddenItem === HO_OH) {
+      const cap = captureLugiaHoOh(userJoin, 'HoOh', hiddenItemsFound, user.data())
+      if (cap) { return cap }
+    } else if (hiddenItem === GS_BALL) {
+      const cap = captureCelebi(userJoin, currentBadges, items)
+      if (cap) { return cap }
     } else if (magnetTrainIds()[hiddenItem]) {
       const cap = captureMagnetTrainPass(hiddenItem, hiddenItemsFound, items)
       if (cap) { return cap }
@@ -191,7 +203,32 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
         // Mew
         return {
           html: `<img src="${Sprite.pkmn('potw-151')}" /><br>` + 
-          'The truck is pushed out of the way and a small creature begins to float in the air. It seems to be in a good mood.'
+          'The truck is pushed out of the way and a small creature begins to float ' +
+            'in the air. It seems to be in a good mood.'
+        }
+      }
+      if (hiddenItem === LUGIA) {
+        return {
+          html: `<img src="${Sprite.pkmn('potw-249')}" /><br>` + 
+          'A gust of wind blows past you, and you look up to find the source. ' +
+            'The creature that dropped the silvery wing sees you, ' +
+            'and you can tell it senses your strength.'
+        }
+      }
+      if (hiddenItem === HO_OH) {
+        return {
+          html: `<img src="${Sprite.pkmn('potw-250')}" /><br>` + 
+          'You see a shadow as a large being flies above a rainbow. It turns around and returns ' +
+            'to look at you. It seems to be impressed by you.'
+        }
+      }
+      if (hiddenItem === GS_BALL) {
+        return {
+          html: `<img src="${Sprite.pkmn('potw-251')}" /><br>` + 
+          'The gold and silver ball is placed neatly in the center of the shrine you have built. ' +
+            'Suddenly a ' +
+            'burst of light flashes in front of you. You see a small Pokemon circle around the ' +
+            'shrine and land on top. It seems to appreciate your handiwork.'
         }
       }
       if (DITTOS[hiddenItem]) {
@@ -226,6 +263,7 @@ interface RadioQuestion {
 import { haircutBrosArray, radioQuizHiddenIds, radioQuizQuestions } from './game-config'
 import { SHINY_LIST } from './pokemon';
 import { Badge } from './badge';
+import { user } from 'firebase-functions/lib/providers/auth';
 
 const foundHiddenItem = async (userId: string, hiddenItem: string) => {
   console.log('Found hidden item', hiddenItem)
@@ -315,13 +353,114 @@ function captureMagnetTrainPass(id: string, hiddenItems: string[], items: {[key:
 }
 
 function captureSudowoodo(hiddenItems: string[]): OptCapt | void {
-  console.log('Sudowoodo')
   // Sudowoodo & squirt bottle
   if (!hiddenItems.includes(SQUIRTBOTTLE)) {
     // You do not have a squirt bottle
     return {
       html: `<img src="${Sprite.badge('potw-encounter-weirdtree')}" /><br>` +
         'You see a tree in front of you.'
+    }
+  }
+}
+
+function captureLugiaHoOh(join: Date, which: 'Lugia' | 'HoOh', hiddenItems: string[], userData: any): OptCapt | void {
+  const msgMap = {
+    Lugia: 'You pick up the wing. It has a metallic look. You can sense it came from something ' +
+      `mysterious, although it doesn't seem to think you're very strong.`,
+    HoOh: 'You pick up the feather. It has a magnificient glow. You know it was dropped by a ' +
+      'strong Pokemon. However, it seems to be ignoring you.'
+  }
+  const humilityMap = {
+    Lugia: 'You feel a powerful being hovering above you. It seems intrigued by you, but sees you as ' +
+      'overconfident.',
+    HoOh: 'You notice a large presence flying in front of you. It looks with some interest, but ' +
+      'does not know whether you are humble.'
+  }
+
+  if (join > oneWeekAgo) {
+    return {
+      html: msgMap[which]
+    }
+  }
+
+  if (!userData.battleStadiumRecord) {
+    return { html: msgMap[which] }
+  }
+
+  // Check battle stadium record, with two tiers depending on which you get first
+  if ((which === 'Lugia' && hiddenItems.includes(HO_OH)) ||
+      (which === 'HoOh' && hiddenItems.includes(LUGIA))) {
+    // Tier 2 - 18 wins
+    if (userData.battleStadiumRecord[1] < 18) {
+      return { html: msgMap[which] }
+    }
+  } else {
+    // Tier 1 - 6 wins
+    if (userData.battleStadiumRecord[1] < 6) {
+      return { html: msgMap[which] }
+    }
+  }
+
+  if (userData.battleStadiumRecord[2] < 1) {
+    // Be humble. Lose once.
+    return { html: humilityMap[which] }
+  }
+}
+
+function captureCelebi(join: Date, currentBadges: string[], items: {[key: string]: number}): OptCapt | void {
+  if (join > oneWeekAgo) {
+    return {
+      html: 'You want to craft something, but you do not know how. ' +
+        'You may need to visit a library and read for a while.'
+    }
+  }
+
+  // Check that we have a Farfetch'd
+  if (!currentBadges.includes('potw-083')) {
+    return {
+      html: 'You want to build something out of wood, but you will need some help cutting down trees.'
+    }
+  }
+
+  // Check that we have a Heracross, proxy for headbutting
+  if (!currentBadges.includes('potw-214')) {
+    return {
+      html: 'As you approach the trees, you hear something buzzing inside. You should probably find ' +
+        'out what is hiding in the trees.'
+    }
+  }
+
+  // Check that we have caught Apricorn-exclusive Pokemon
+  if (!currentBadges.includes('potw-189') || !currentBadges.includes('potw-176') ||
+      !currentBadges.includes('potw-247') || !currentBadges.includes('potw-180') ||
+      !currentBadges.includes('potw-241') || !currentBadges.includes('potw-170') ||
+      !currentBadges.includes('potw-211') || !currentBadges.includes('potw-198')) {
+    return {
+      html: 'The tree dropped several apricorns. These may be good to turn into Pokeballs.'
+    }
+  }
+
+  // Check that we have Yanma, proxy for bug catching
+  if (!currentBadges.includes('potw-193')) {
+    return {
+      html: 'You take a step back. You have finished the woodwork on your shrine. It is a good ' +
+        'time to take a break. The park is close.'
+    }
+  }
+
+  // Check that we have a bigmushroom
+  if (!items.bigmushroom || items.bigmushroom <= 0) {
+    return {
+      html: 'Your shrine looks good, but a bit sparse. It may be good to add a decoration to ' +
+        'give it more of a forest-y aesthetic.'
+    }
+  }
+  
+  // Check that we have charcoal
+  if (!items.charcoal || items.charcoal <= 0) {
+    return {
+      html: 'You are happy with how the shrine looks. You shiver. It is getting pretty cold. You ' +
+        'should find some way to keep warm.'
     }
   }
 }
