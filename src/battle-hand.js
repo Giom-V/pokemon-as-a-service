@@ -110,9 +110,6 @@ class BattleBox extends PolymerElement {
                 <li>Mewtwo</li>
                 <li>Mew</li>
                 <li>Wobbuffet</li>
-                <li>Lugia</li>
-                <li>Ho-Oh</li>
-                <li>Celebi</li>
             </ul>
 
             This list may be expanded in the future in order to ensure a competitive battling environment.
@@ -413,6 +410,9 @@ class BattleBox extends PolymerElement {
         'potw-244',
         'potw-245',
         'potw-248', // 140 Pkmn
+        'potw-249',
+        'potw-250',
+        'potw-251',
       ]
   }
 }

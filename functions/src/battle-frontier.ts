@@ -824,9 +824,9 @@ const validPokemon = [
   'potw-244',
   'potw-245',
   'potw-248', // 140 Pkmn
-  //'potw-249',
-  //'potw-250',
-  //'potw-251',
+  'potw-249',
+  'potw-250',
+  'potw-251',
 ]
 
 exports.battle_box = functions.https.onCall(async (data, context) => {
