@@ -418,6 +418,7 @@ interface Egg {
 exports.hatch = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {key} = data
+  let status = 'You do not have this egg.'
 
   const doc = await db.collection('users').doc(userId).get()
 
@@ -433,11 +434,13 @@ exports.hatch = functions.https.onCall(async (data, context) => {
       const eggDuration = 60 * 60 * 24 * 7; // 1 WEEK
       const age = Math.floor((new Date().getTime()/1000) - egg.laid);
       if (age < eggDuration) {
-        throw new functions.https.HttpsError('out-of-range', 'The egg is not moving much.');
+        status = 'The egg is not moving much.'
+        continue
       }
     } else if (egg.hatch) {
       if (Math.floor((new Date().getTime()/1000)) < egg.hatch) {
-        throw new functions.https.HttpsError('out-of-range', 'The egg is not moving much.');
+        status = 'The egg is not moving much.'
+        continue
       }
     }
   
@@ -461,7 +464,7 @@ exports.hatch = functions.https.onCall(async (data, context) => {
       html: `<img src="${url}" /><br>Your egg hatched into ${species}!`
     }
   }
-  throw new functions.https.HttpsError('not-found', 'You do not have this egg.');
+  throw new functions.https.HttpsError('failed-precondition', status);
 });
 
 interface FunctionThrowData {pokeball: string, duplicates: boolean}
@@ -677,6 +680,7 @@ exports.release = functions.https.onCall(async (data, context) => {
   return await db.runTransaction(async (t) => {
     const userRef = db.collection('users').doc(userId)
     const doc = await t.get(userRef)
+    const releasedLog = await t.get(userRef.collection('adventureLog').doc('released'))
     if (!doc.exists) {
       console.error('User does not exist')
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
@@ -741,8 +745,6 @@ exports.release = functions.https.onCall(async (data, context) => {
       items,
       releasedTimes
     })
-
-    const releasedLog = await t.get(userRef.collection('adventureLog').doc('released'))
 
     const uniqueReleases = new Set()
     if (!releasedLog.exists) {
