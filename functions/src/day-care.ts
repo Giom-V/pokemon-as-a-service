@@ -89,6 +89,7 @@ const COOLDOWN_S = 60 * 60 * 1 // 1 Hour
 
 const typeItemEffect = (type: Type) => {
   return async (speciesId) => {
+    // TODO Remove this check
     const doc = await db.collection('badges').doc(speciesId).get()
     const pkmn = doc.data() as PokemonDoc
     if (pkmn.type1 === type || pkmn.type2 === type) {
@@ -235,9 +236,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     if (daycareItems[item]) return await daycareItems[item](speciesId)
     return daycareItems['none'](speciesId)
   })()
-  if (!specials.shiny && SHINY_LIST.includes(specials.speciesId) && Math.random() < SHINY_RATE) {
-    specials.shiny = true
-  }
+
   if (specials.levelMultiplier && father.levelAt) {
     // If we have a Widget with our Bulbasaur
     // Then using it:
@@ -309,6 +308,10 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     }
     return getEggBase(mother.eggBase)
   })()
+
+  if (!specials.shiny && SHINY_LIST.includes(eggSpecies) && Math.random() < SHINY_RATE) {
+    specials.shiny = true
+  }
 
   if (!eggSpecies) {
     console.error(`Egg Species is undefined for ${father.eggBase}, ${mother.eggBase}, ${breedResult}`)
