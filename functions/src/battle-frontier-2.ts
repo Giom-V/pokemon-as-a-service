@@ -403,6 +403,7 @@ export interface Pokemon extends PokemonDoc {
   currentHp: number
   totalHp: number
   status?: Status
+  tempStatus?: Status // Things like Flinch aren't permanent in the same waty
   movePrimary: Move | Move[]
   moveSecondary: Move
   fainted: boolean
@@ -422,7 +423,9 @@ export interface Move {
   criticalHit: number // Percentage where 1 is the norm
   attackKey: 'attack' | 'spAttack'
   defenseKey: 'defense' | 'spDefense'
-  applyEffect: (caster: Pokemon, target: Pokemon) => Log
+  failed?: boolean // Set `failed` to true if move will fail somehow
+  onBeforeMove: (caster: Pokemon, target: Pokemon, move: Move) => Log
+  onAfterMove: (caster: Pokemon, target: Pokemon, move: Move) => Log
 }
 
 export interface Item {
@@ -528,6 +531,15 @@ export const typeMultiplier = (target: Pokemon, type: Type): TypeMultiplier => {
   }
 }
 
+export const logDamage = (target: Pokemon, damage: number) => {
+  const log = newLog()
+  if (target.fainted) return log // Don't beat a dead horse
+  const hpCurrent = Math.floor(target.currentHp)
+  target.currentHp = Math.min(Math.max(Math.floor(target.currentHp - damage), 0), target.totalHp)
+  log.add(`${target.species}: ${hpCurrent} -> ${target.currentHp}`)
+  return log
+}
+
 export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Field, prefix: 'Your' | 'Opposing'): Log {
   const log = newLog()
   if (caster.currentHp <= 0) return log // Pokemon fainted. Exit now.
@@ -536,10 +548,11 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   // Items
   const casterItem = caster.heldItem
   const targetItem = target.heldItem
-  if (casterItem) {
+  // TODO Do consumption check
+  if (casterItem && !casterItem.consumed) {
     log.push(casterItem.onCasterMove(caster, target, move))
   }
-  if (targetItem) {
+  if (targetItem && !targetItem.consumed) {
     log.push(targetItem.onTargetMove(caster, target, move))
   }
   if (field.weather) {
@@ -548,6 +561,10 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   if (caster.status) {
     caster.status.turnsActive++
     log.push(caster.status.onTurnStart(caster, move))
+  }
+  if (caster.tempStatus) {
+    caster.tempStatus.turnsActive++
+    log.push(caster.tempStatus.onTurnStart(caster, move))
   }
   const casterAbility = caster.ability
   const targetAbility = target.ability
@@ -561,20 +578,25 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
     move.power *= 1.5
   }
 
+  log.push(move.onBeforeMove(caster, target, move))
+  if (move.failed) return log // No-op. Exit now.
+
   // Apply damage
+  log.add(`${prefix} ${caster.species} used ${move.name}`)
+  if (move.accuracy < Math.random()) return log.add('The attack missed!') // Miss. Exit now.
   const {mult} = log.push(typeMultiplier(target, move.type)) as TypeMultiplier
   if (!mult) return log // No effect. Exit now.
-  if (move.power < Math.random()) return log // No-op. Exit now.
-  if (move.accuracy < Math.random()) return log.add('The attack missed!') // Miss. Exit now.
-  log.push(move.applyEffect(caster, target))
 
   const stab = (caster.type1 === move.type || caster.type2 === move.type) ? 1.5 : 1
   const dmgRange = Math.random() * 0.1 + 0.95 // Random float 0.95x - 1.05x
   const atkStat = caster[move.attackKey] || 50
   const defStat = target[move.defenseKey] || 50
-  const dmg = atkStat * mult * stab * move.power * dmgRange / defStat * 100
-  log.add(`${target.species}: ${Math.floor(target.currentHp)} -> ${Math.floor(target.currentHp - dmg)}`)
-  target.currentHp -= dmg
+  const dmg = atkStat * mult * stab * move.power * dmgRange / defStat * 50
+  log.push(logDamage(target, dmg))
+  log.push(move.onAfterMove(caster, target, move))
+  if (target.currentHp <= 0) {
+    log.add(`${target.species} fainted!`)
+  }
 
   if (targetAbility) {
     log.push(targetAbility.onMoveHit(caster, target, move))
@@ -594,14 +616,14 @@ interface MoveSelection extends Log {
 type BattlePosition = 'PRIMARY' | 'SECONDARY'
 function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition, prefix: 'Your' | 'Opposing'):
     MoveSelection {
-  if (caster.currentHp < 0) return {
+  if (caster.currentHp <= 0) return {
     msg: [], move: undefined, target: targets[0]
   }
   if (pos === 'PRIMARY') {
     const move = (() => {
       if (Array.isArray(caster.movePrimary)) {
         let bestMove = caster.movePrimary[0]
-        let bestMult = 1
+        let bestMult = 0
         caster.movePrimary.forEach(move => {
           const {mult} = typeMultiplier(targets[0], move.type)
           if (mult > bestMult) {
@@ -616,14 +638,16 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     })()
     
     return {
-      msg: [`${prefix} ${caster.species} used ${move.name}`],
+      // msg: [`${prefix} ${caster.species} used ${move.name}`],
+      msg: [],
       move,
       target: targets[0]
     }
   }
   const move = {...caster.moveSecondary}
   return {
-    msg: [`${prefix} ${caster.species} used ${move.name}`],
+    // msg: [`${prefix} ${caster.species} used ${move.name}`],
+    msg: [],
     move,
     target: targets[0]
   }
@@ -660,6 +684,9 @@ function turn(players: Pokemon[], opponents: Pokemon[], field: Field): Log {
     }
     if (caster.status) {
       log.push(caster.status.onTurnEnd(caster))
+    }
+    if (caster.tempStatus) {
+      log.push(caster.tempStatus.onTurnEnd(caster))
     }
     if (caster.ability) {
       log.push(caster.ability.onTurnEnd(caster))
@@ -728,7 +755,7 @@ function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
     let playerFaint = 0
     let opponentFaint = 0
     players.forEach(pokemon => {
-      if (pokemon.currentHp < 0 && !pokemon.fainted) {
+      if (pokemon.currentHp <= 0 && !pokemon.fainted) {
         pokemon.fainted = true
         log.add(`Your ${pokemon.species} fainted!`)
       }
@@ -742,7 +769,7 @@ function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
     }
 
     opponents.forEach(pokemon => {
-      if (pokemon.currentHp < 0 && !pokemon.fainted) {
+      if (pokemon.currentHp <= 0 && !pokemon.fainted) {
         pokemon.fainted = true
         log.add(`Opposing ${pokemon.species} fainted!`)
       }
@@ -828,7 +855,7 @@ async function matchup(players: string[], heldItems: string[], opponents: string
   return execute(playerPokemon, opponentPokemon)
 }
 
-const TIERS = [7872, 7272, 6696, 6144, 5616, 5112, 4632, 4176, 3744, 3336, 2952,
+const TIERS = [/*7872, 7272,*/ 6696, 6144, 5616, 5112, 4632, 4176, 3744, 3336, 2952,
     2592, 2256, 1944, 1656, 1392, 1152, 936, 744, 576, 432, 312, 216, 144, 96, 48, 24, 6]
 
 const PRIZES_BALLS_A = [
@@ -973,6 +1000,12 @@ const BATTLE_TIERS = {
   // ]
 }
 
+const BATTLE_RULES = {
+  Traditional: {
+    PokemonSlots: 1
+  }
+}
+
 interface BattleStadiumDoc {
   species: string[]
   opponent: string[]
@@ -984,9 +1017,16 @@ interface BattleStadiumDoc {
   tier: string
 }
 
+interface BattleStadiumRequest {
+  species: string[]
+  heldItems: string[]
+  tier: string
+  practice: boolean
+}
+
 exports.battle_stadium = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
-  const {species, heldItems, tier, practice} = data
+  const {species, heldItems, tier, practice}: BattleStadiumRequest = data
 
   // Check the last time for the player
   const cooldown = 60 * 60 // 1 Hour
@@ -1038,7 +1078,11 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   const oppoHeldItems = lastMatch.heldItems
 
   console.log('Matchup', species, 'v', opponent)
-  const match = await matchup(species, heldItems, opponent, oppoHeldItems)
+  const SLICE = BATTLE_RULES[tier].PokemonSlots
+  const match = await matchup(
+    species.slice(0, SLICE), heldItems,
+    opponent.slice(0, SLICE), oppoHeldItems
+  )
   console.log('Match result', match.msg)
   if (practice) {
     return {
@@ -1080,8 +1124,9 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
 
     for (let i = 0; i < TIERS.length; i++) {
       const winCount = TIERS[i]
-      if (userWins < winCount) {
+      if (userWins >= winCount) {
         prize = randomItem(PRIZES[i])
+        console.log(`${userWins} => ${prize}`)
         break
       }
     }

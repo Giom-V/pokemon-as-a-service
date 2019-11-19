@@ -1,5 +1,4 @@
-import { Move, Item, Ability, Pokemon, Status, criticalHit } from "./battle-frontier-2";
-import { FILE } from "dns";
+import { Move, Item, Ability, Pokemon, Status, criticalHit, logDamage } from "./battle-frontier-2";
 
 interface Movepool {
   [name: string]: Move
@@ -14,39 +13,90 @@ interface AbilityDex {
 }
 
 const nop = () => { return { msg: [] }}
+const BURN_25 = (_, target) => {
+  if (Math.random() < 0.25) {
+    return APPLY_STATUS(target, StatusMap.Burn,
+      `${target.species} was burned!`)
+  }
+  return { msg: [] }
+}
 const CONFUSE_25 = (_, target) => {
   if (Math.random() < 0.25) {
-    target.status = StatusMap.Confusion
+    return APPLY_TEMP_STATUS(target, StatusMap.Confusion,
+      `${target.species} became confused!`)
   }
   return { msg: [] }
 }
 const FLINCH_25 = (_, target) => {
   if (Math.random() < 0.25) {
-    target.status = StatusMap.Flinch
+    return APPLY_TEMP_STATUS(target, StatusMap.Flinch)
   }
   return { msg: [] }
 }
 const FREEZE_25 = (_, target) => {
   if (Math.random() < 0.25) {
-    target.status = StatusMap.Frozen
+    return APPLY_STATUS(target, StatusMap.Frozen,
+      `${target.species} became frozen!`)
   }
   return { msg: [] }
 }
 const PARALYZE_25 = (_, target) => {
   if (Math.random() < 0.25) {
-    target.status = StatusMap.Paralyzed
-    return {
-      msg: [`${target.species} became paralyzed! It may be unable to move.`]
-    }
+    return APPLY_STATUS(target, StatusMap.Paralyzed,
+      `${target.species} became paralyzed! It may be unable to move.`)
+  }
+  return { msg: [] }
+}
+const POISON_25 = (_, target) => {
+  if (Math.random() < 0.25) {
+    return APPLY_STATUS(target, StatusMap.Poison,
+      `${target.species} was poisoned!`)
+  }
+  return { msg: [] }
+}
+const POISON_50 = (_, target) => {
+  if (Math.random() < 0.5) {
+    return APPLY_STATUS(target, StatusMap.Poison,
+      `${target.species} was poisoned!`)
   }
   return { msg: [] }
 }
 const SELFCONFUSE_33 = (caster) => {
   // As we don't have turn counting, we do a random roll
   if (Math.random() < 0.33) {
-    caster.status = StatusMap.Confusion
+    return APPLY_TEMP_STATUS(caster, StatusMap.Confusion,
+      `${caster.species} became confused!`)
+  }
+  return { msg: [] }
+}
+const RECHARGE = (caster) => {
+  caster.tempStatus = StatusMap.Recharge
+  return { msg: [] }
+}
+const BUFF_ALL = (caster) => {
+  if (Math.random() < 0.17) {
+    caster.attack *= 1.5
+    caster.defense *= 1.5
+    caster.spAttack *= 1.5
+    caster.spDefense *= 1.5
+    caster.speed *= 1.5
     return {
-      msg: [`${caster.species} became confused!`]
+      msg: [`All of ${caster.species}'s stats rose!`]
+    }
+  }
+  return { msg: [] }
+}
+const ATK_BUFF = (caster) => {
+  caster.attack *= 1.5
+  return {
+    msg: [`${caster.species}'s attack rose`]
+  }
+}
+const ATK_NERF_25 = (_, target) => {
+  if (Math.random() < 0.25) {
+    target.attack /= 1.5
+    return {
+      msg: [`${target.species}'s attack fell`]
     }
   }
   return { msg: [] }
@@ -71,12 +121,18 @@ const DEF_NERF_25 = (_, target) => {
 }
 const SPD_NERF_25 = (_, target) => {
   if (Math.random() < 0.25) {
-    target.spDefense /= 1.5
+    target.speed /= 1.5
     return {
       msg: [`${target.species}'s speed fell`]
     }
   }
   return { msg: [] }
+}
+const SPATK_NERF = (_, target) => {
+  target.spAttack /= 1.5
+  return {
+    msg: [`${target.species}'s special attack fell`]
+  }
 }
 const SPDEF_NERF_25 = (_, target) => {
   if (Math.random() < 0.25) {
@@ -84,6 +140,48 @@ const SPDEF_NERF_25 = (_, target) => {
     return {
       msg: [`${target.species}'s special defense fell`]
     }
+  }
+  return { msg: [] }
+}
+const RECOIL = (caster, rate) => {
+  const log = logDamage(caster, caster.totalHp / rate)
+  log.add(`${caster.species} took damage in recoil`)
+  return log
+}
+const DOUBLE_IF_ITEM = (_, target, move) => {
+  if (!target.heldItem || target.heldItem.consumed) {
+    move.power *= 2
+  }
+  return { msg: [] }
+}
+const DOUBLE_IF_PINCH = (caster, _, move) => {
+  if (caster.currentHp * 2 <= caster.totalHp) {
+    move.power *= 2
+  }
+  return { msg: [] }
+}
+const FORCE_CONSUME = (caster, target, move) => {
+  if (target.heldItem && !target.heldItem.consumed) {
+    target.heldItem.onCasterMove(caster, target, move)
+    target.heldItem.onTargetMove(caster, target, move)
+    target.heldItem.consumed = true
+    return {
+      msg: [`${caster.species} ate the ${target.species}'s ${target.heldItem.name}!`]
+    }
+  }
+  return { msg: [] }
+}
+const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
+  if (!target.status) {
+    target.status = {...status}
+    if (msg) return { msg: [msg] }
+  }
+  return { msg: [] }
+}
+const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string) => {
+  if (!target.tempStatus) {
+    target.tempStatus = {...status}
+    if (msg) return { msg: [msg] }
   }
   return { msg: [] }
 }
@@ -98,12 +196,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.85,
     type: 'Flying',
-    applyEffect: function (_, target) {
-      if (!target.heldItem || target.heldItem.consumed) {
-        this.power *= 2
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: DOUBLE_IF_ITEM,
+    onAfterMove: nop
   },
   Aeroblast: {
     name: 'Aeroblast',
@@ -113,7 +207,8 @@ export const Movepool: Movepool = {
     criticalHit: 2,
     power: 1.25,
     type: 'Flying',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'Air Cutter': {
     name: 'Air Cutter',
@@ -123,7 +218,8 @@ export const Movepool: Movepool = {
     criticalHit: 2,
     power: 0.75,
     type: 'Flying',
-    applyEffect: () => { return { msg: [] }}
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'Air Slash': {
     name: 'Air Slash',
@@ -133,12 +229,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.85,
     type: 'Flying',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.25) {
-        target.status = StatusMap.Flinch
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: FLINCH_25
   },
   'Ancient Power': {
     name: 'Ancient Power',
@@ -148,19 +240,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.75,
     type: 'Rock',
-    applyEffect: (caster) => {
-      if (Math.random() < 0.17) {
-        caster.attack *= 1.5
-        caster.defense *= 1.5
-        caster.spAttack *= 1.5
-        caster.spDefense *= 1.5
-        caster.speed *= 1.5
-        return {
-          msg: [`All of ${caster.species}'s stats rose!`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: BUFF_ALL
   },
   'Aqua Tail': {
     name: 'Aqua Tail',
@@ -170,7 +251,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.2,
     type: 'Water',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   'Aurora Beam': {
     name: 'Aurora Beam',
@@ -180,15 +262,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Ice',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.33) {
-        target.attack /= 1.5
-        return {
-          msg: [`${target.species}'s attack fell`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: ATK_NERF_25
   },
   'Blizzard': {
     name: 'Blizzard',
@@ -198,7 +273,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.5,
     type: 'Ice',
-    applyEffect: FREEZE_25
+    onBeforeMove: nop,
+    onAfterMove: FREEZE_25
   },
   'Body Slam': {
     name: 'Body Slam',
@@ -208,7 +284,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Normal',
-    applyEffect: PARALYZE_25
+    onBeforeMove: nop,
+    onAfterMove: PARALYZE_25
   },
   'Bone Club': {
     name: 'Bone Club',
@@ -218,7 +295,8 @@ export const Movepool: Movepool = {
     criticalHit: 1.5,
     power: 1.25,
     type: 'Ground',
-    applyEffect: FLINCH_25
+    onBeforeMove: nop,
+    onAfterMove: FLINCH_25
   },
   'Brave Bird': {
     name: 'Brave Bird',
@@ -228,11 +306,9 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.5,
     type: 'Flying',
-    applyEffect: (caster) => {
-      caster.currentHp -= caster.totalHp / 8
-      return {
-        msg: [`${caster.species} took damage in recoil`]
-      }
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      return RECOIL(caster, 8)
     }
   },
   'Brick Break': {
@@ -243,7 +319,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Fighting',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'Brine': {
     name: 'Brine',
@@ -253,12 +330,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.75,
     type: 'Water',
-    applyEffect: function(caster) {
-      if (caster.currentHp * 2 < caster.totalHp) {
-        this.power *= 2
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: DOUBLE_IF_PINCH,
+    onAfterMove: nop,
   },
   'Bubble Beam': {
     name: 'Bubble Beam',
@@ -268,7 +341,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Water',
-    applyEffect: SPD_NERF_25
+    onBeforeMove: nop,
+    onAfterMove: SPD_NERF_25
   },
   'Bug Bite': {
     name: 'Bug Bite',
@@ -278,17 +352,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.75,
     type: 'Bug',
-    applyEffect: (caster, target) => {
-      if (target.heldItem && !target.heldItem.consumed) {
-        target.heldItem.onCasterMove(caster, target, Movepool['Bug Bite'])
-        target.heldItem.onTargetMove(caster, target, Movepool['Bug Bite'])
-        target.heldItem.consumed = true
-        return {
-          msg: [`${caster.species} ate the ${target.species}'s ${target.heldItem.name}!`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: FORCE_CONSUME
   },
   'Bug Buzz': {
     name: 'Bug Buzz',
@@ -298,7 +363,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Bug',
-    applyEffect: SPDEF_NERF_25
+    onBeforeMove: nop,
+    onAfterMove: SPDEF_NERF_25
   },
   Bulldoze: {
     name: 'Bulldoze',
@@ -308,12 +374,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.85,
     type: 'Ground',
-    applyEffect: (_, target) => {
-      target.speed /= 1.5
-      return {
-        msg: [`${target.species}'s speed fell`]
-      }
-    }
+    onBeforeMove: nop,
+    onAfterMove: SPD_NERF_25 
   },
   Crabhammer: {
     name: 'Crabhammer',
@@ -323,7 +385,8 @@ export const Movepool: Movepool = {
     criticalHit: 2,
     power: 1.25,
     type: 'Water',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   'Dazzling Gleam': {
     name: 'Dazzling Gleam',
@@ -333,7 +396,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Fairy',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   'Double-Edge': {
     name: 'Double-Edge',
@@ -343,11 +407,9 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.5,
     type: 'Normal',
-    applyEffect: (caster) => {
-      caster.currentHp -= caster.totalHp / 8
-      return {
-        msg: [`${caster.species} took damage in recoil`]
-      }
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      return RECOIL(caster, 8)
     }
   },
   'Drill Peck': {
@@ -358,7 +420,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Flying',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   'Earthquake': {
     name: 'Earthquake',
@@ -368,10 +431,10 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Ground',
-    applyEffect: () => { return { msg: [] }}
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'Energy Ball': {
-    // Same as Bug Buzz
     name: 'Energy Ball',
     accuracy: 1,
     attackKey: 'spAttack',
@@ -379,15 +442,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Grass',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.25) {
-        target.spDefense /= 1.5
-        return {
-          msg: [`The target's special defense fell`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: SPDEF_NERF_25
   },
   Eruption: {
     name: 'Eruption',
@@ -397,10 +453,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Fire',
-    applyEffect: function(caster) {
-      this.power = 2 * caster.currentHp / caster.totalHp
-      return { msg: [] }
-    }
+    onBeforeMove: DOUBLE_IF_PINCH,
+    onAfterMove: nop
   },
   Extrasensory: {
     name: 'Extrasensory',
@@ -410,7 +464,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Psychic',
-    applyEffect: FLINCH_25
+    onBeforeMove: nop,
+    onAfterMove: FLINCH_25
   },
   'Feint Attack': {
     name: 'Feint Attack',
@@ -420,7 +475,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Dark',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'Fell Stinger': {
     name: 'Fell Stinger',
@@ -430,12 +486,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.75,
     type: 'Bug',
-    applyEffect: (caster) => {
-      caster.attack *= 1.5
-      return {
-        msg: [`${caster.species}'s attack rose`]
-      }
-    }
+    onBeforeMove: nop,
+    onAfterMove: ATK_BUFF
   },
   'Fire Blast': {
     name: 'Fire Blast',
@@ -445,15 +497,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.25,
     type: 'Fire',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.25) {
-        target.status = StatusMap.Burn
-        return {
-          msg: [`${target.species} was burned`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: BURN_25
   },
   'Fire Fang': {
     name: 'Fire Fang',
@@ -463,15 +508,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Fire',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.25) {
-        target.status = StatusMap.Burn
-        return {
-          msg: [`${target.species} was burned`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: BURN_25
   },
   'Flamethrower': {
     name: 'Flamethrower',
@@ -481,15 +519,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Fire',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.25) {
-        target.status = StatusMap.Burn
-        return {
-          msg: [`${target.species} was burned`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: BURN_25
   },
   'Flare Blitz': {
     name: 'Flare Blitz',
@@ -499,15 +530,17 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.5,
     type: 'Fire',
-    applyEffect: (caster, target) => {
-      if (Math.random() < 0.25) {
-        target.status = StatusMap.Burn
-        return {
-          msg: [`${target.species} was burned`]
-        }
+    onBeforeMove: nop,
+    onAfterMove: (caster, target) => {
+      const log = {
+        msg: []
       }
-      caster.currentHp -= caster.totalHp / 8
-      return { msg: [`${caster.species} took some damage in recoil`] }
+      if (Math.random() < 0.25) {
+        log.msg.push(...APPLY_STATUS(target, StatusMap.Burn,
+          `${target.species} was burned!`).msg)
+      }
+      log.msg.push(...RECOIL(caster, 8).msg)
+      return log
     }
   },
   'Flash Cannon': {
@@ -518,7 +551,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Steel',
-    applyEffect: SPDEF_NERF_25
+    onBeforeMove: nop,
+    onAfterMove: SPDEF_NERF_25
   },
   'Foul Play': {
     name: 'Foul Play',
@@ -528,10 +562,11 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Dark',
-    applyEffect: function(_, target) {
-      this.power *= target.attack / 100
+    onBeforeMove: function(_, target, move) {
+      move.power *= target.attack / 100
       return { msg: [] }
-    }
+    },
+    onAfterMove: nop,
   },
   'Fury Cutter': {
     name: 'Fury Cutter',
@@ -541,12 +576,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.4,
     type: 'Bug',
-    applyEffect: (caster) => {
-      caster.attack *= 1.5
-      return {
-        msg: [`${caster.species}'s attack rose`]
-      }
-    }
+    onBeforeMove: nop,
+    onAfterMove: ATK_BUFF
   },
   'Giga Drain': {
     name: 'Giga Drain',
@@ -556,11 +587,11 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.85,
     type: 'Grass',
-    applyEffect: (caster, target) => {
-      caster.currentHp += target.totalHp / 16
-      return {
-        msg: [`${target.species} had its energy drained`]
-      }
+    onBeforeMove: nop,
+    onAfterMove: (caster, target) => {
+      const log = logDamage(caster, -target.totalHp / 16)
+      log.add(`${target.species} had its energy drained`)
+      return log
     }
   },
   'Giga Impact': {
@@ -571,10 +602,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 2.25,
     type: 'Normal',
-    applyEffect: (caster) => {
-      caster.status = StatusMap.Recharge
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: RECHARGE
   },
   'Gunk Shot': {
     name: 'Gunk Shot',
@@ -584,15 +613,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.25,
     type: 'Poison',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.25) {
-        target.status = StatusMap.Poison
-        return {
-          msg: [`${target.species} was poisoned`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: POISON_25
   },
   'Gyro Ball': {
     name: 'Gyro Ball',
@@ -602,10 +624,11 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Steel',
-    applyEffect: function(caster, target) {
-      this.power *= target.speed / caster.speed / 1.5
+    onBeforeMove: function(caster, target, move) {
+      move.power *= target.speed / caster.speed / 1.5
       return { msg: [] }
-    }
+    },
+    onAfterMove: nop,
   },
   'Head Smash': {
     name: 'Head Smash',
@@ -615,11 +638,9 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.75,
     type: 'Rock',
-    applyEffect: (caster) => {
-      caster.currentHp -= caster.totalHp / 8
-      return {
-        msg: [`${caster.species} took damage in recoil`]
-      }
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      return RECOIL(caster, 8)
     }
   },
   'Hidden Power': {
@@ -630,11 +651,12 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Psychic',
-    applyEffect: function () {
+    onBeforeMove: function (_, __, move) {
       // Since we cannot modify attack type by this point, make the power modifiable
-      this.power = Math.random() * 2
+      move.power = Math.random() * 2
       return { msg: [] }
-    }
+    },
+    onAfterMove: nop
   },
   'High Jump Kick': {
     name: 'High Jump Kick',
@@ -644,16 +666,17 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.5,
     type: 'Fighting',
-    applyEffect: (caster) => {
+    onBeforeMove: (caster, _, move) => {
       if (Math.random() < 0.1) {
         // 90% accuracy
-        caster.currentHp -= caster.totalHp / 6
-        return {
-          msg: [`${caster.species} kept going and crashed!`]
-        }
+        move.failed = true
+        const log = logDamage(caster, caster.totalHp / 6)
+        log.add(`${caster.species} kept going and crashed!`)
+        return log
       }
       return { msg: [] }
-    }
+    },
+    onAfterMove: nop
   },
   Hurricane: {
     name: 'Hurricane',
@@ -663,17 +686,19 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.5,
     type: 'Flying',
-    applyEffect: CONFUSE_25
+    onBeforeMove: nop,
+    onAfterMove: CONFUSE_25
   },
   'Hydro Pump': {
     name: 'Hydro Pump',
     accuracy: 0.85,
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
-    criticalHit: 1.25,
+    criticalHit: 1,
     power: 1.25,
     type: 'Water',
-    applyEffect: () => { return { msg: [] }}
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'Hyper Beam': {
     name: 'Hyper Beam',
@@ -683,10 +708,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 2.25,
     type: 'Normal',
-    applyEffect: (caster) => {
-      caster.status = StatusMap.Recharge
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: RECHARGE
   },
   'Hyper Fang': {
     name: 'Hyper Fang',
@@ -696,7 +719,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Normal',
-    applyEffect: FLINCH_25
+    onBeforeMove: nop,
+    onAfterMove: FLINCH_25
   },
   'Ice Fang': {
     name: 'Ice Fang',
@@ -706,7 +730,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Ice',
-    applyEffect: FREEZE_25
+    onBeforeMove: nop,
+    onAfterMove: FREEZE_25
   },
   'Ice Punch': {
     name: 'Ice Punch',
@@ -716,7 +741,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Ice',
-    applyEffect: FREEZE_25
+    onBeforeMove: nop,
+    onAfterMove: FREEZE_25
   },
   'Icicle Crash': {
     name: 'Icicle Crash',
@@ -726,7 +752,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.85,
     type: 'Ice',
-    applyEffect: FLINCH_25
+    onBeforeMove: nop,
+    onAfterMove: FLINCH_25
   },
   'Iron Head': {
     name: 'Iron Head',
@@ -736,7 +763,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Steel',
-    applyEffect: FLINCH_25
+    onBeforeMove: nop,
+    onAfterMove: FLINCH_25
   },
   'Iron Tail': {
     name: 'Iron Tail',
@@ -746,7 +774,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.5,
     type: 'Steel',
-    applyEffect: DEF_NERF_25
+    onBeforeMove: nop,
+    onAfterMove: DEF_NERF_25
   },
   'Lava Plume': {
     name: 'Lava Plume',
@@ -756,15 +785,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Fire',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.25) {
-        target.status = StatusMap.Burn
-        return {
-          msg: [`${target.species} was burned`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: BURN_25
   },
   'Magical Leaf': {
     name: 'Magical Leaf',
@@ -774,7 +796,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Grass',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   Megahorn: {
     name: 'Megahorn',
@@ -784,7 +807,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.3,
     type: 'Bug',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'Moonblast': {
     // Same as Bug Buzz
@@ -795,15 +819,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Fairy',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.25) {
-        target.spDefense /= 1.5
-        return {
-          msg: [`The target's special defense fell`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: SPDEF_NERF_25
   },
   Noop: {
     name: 'Noop',
@@ -813,7 +830,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 1,
     type: 'Normal',
-    applyEffect: () => { return { msg: [] }}
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   Octazooka: {
     name: 'Octazooka',
@@ -821,9 +839,10 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1.15,
+    power: 1.1,
     type: 'Water',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   Outrage: {
     name: 'Outrage',
@@ -833,7 +852,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.25,
     type: 'Dragon',
-    applyEffect: SELFCONFUSE_33
+    onBeforeMove: nop,
+    onAfterMove: SELFCONFUSE_33
   },
   'Petal Blizzard': {
     name: 'Petal Blizzard',
@@ -843,7 +863,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Grass',
-    applyEffect: () => { return { msg: [] }}
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'Petal Dance': {
     name: 'Petal Dance',
@@ -853,7 +874,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.25,
     type: 'Grass',
-    applyEffect: SELFCONFUSE_33
+    onBeforeMove: nop,
+    onAfterMove: SELFCONFUSE_33
   },
   'Play Rough': {
     name: 'Play Rough',
@@ -863,7 +885,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Fairy',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'Pluck': {
     // Same as Bug Bite
@@ -874,17 +897,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.75,
     type: 'Flying',
-    applyEffect: (caster, target) => {
-      if (target.heldItem && !target.heldItem.consumed) {
-        target.heldItem.onCasterMove(caster, target, Movepool['Pluck'])
-        target.heldItem.onTargetMove(caster, target, Movepool['Pluck'])
-        target.heldItem.consumed = true
-        return {
-          msg: [`${caster.species} ate the ${target.species}'s ${target.heldItem.name}!`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: FORCE_CONSUME
   },
   'Poison Fang': {
     name: 'Poison Fang',
@@ -894,15 +908,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.75,
     type: 'Poison',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.5) {
-        target.status = StatusMap.Poison
-        return {
-          msg: [`${target.species} was poisoned`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: POISON_50
   },
   'Poison Jab': {
     name: 'Poison Jab',
@@ -912,15 +919,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Poison',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.25) {
-        target.status = StatusMap.Poison
-        return {
-          msg: [`${target.species} was poisoned`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: POISON_25
   },
   'Power Whip': {
     name: 'Power Whip',
@@ -928,9 +928,10 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.5,
+    power: 1.3,
     type: 'Grass',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   Present: {
     name: 'Present',
@@ -940,19 +941,20 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Normal',
-    applyEffect: function(_, target) {
+    onAfterMove: nop,
+    onBeforeMove: function(_, target, move) {
       if (Math.random() < 0.33) {
         // Much effective
-        this.power *= 2.5
+        move.power *= 2.5
       } else if (Math.random() < 0.33) {
         // Meh
-        this.power *= 0.75
+        move.power *= 0.67
       } else {
         // Whoops
-        target.currentHp *= target.totalHp * 8
-        return {
-          msg: [`${target.species} was healed from the present`]
-        }
+        move.failed = true
+        const log = logDamage(target, -target.totalHp / 8)
+        log.add(`${target.species} was healed from the present`)
+        return log
       }
       return { msg: [] }
     }
@@ -965,7 +967,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Psychic',
-    applyEffect: SPDEF_NERF_25
+    onBeforeMove: nop,
+    onAfterMove: SPDEF_NERF_25
   },
   'Razor Leaf': {
     name: 'Razor Leaf',
@@ -975,7 +978,8 @@ export const Movepool: Movepool = {
     criticalHit: 2,
     power: 0.9,
     type: 'Grass',
-    applyEffect: () => { return { msg: [] }}
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   Return: {
     name: 'Return',
@@ -985,22 +989,26 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Normal',
-    applyEffect: () => { return { msg: [] }}
+    onBeforeMove: (caster, _, move) => {
+      if (caster.heldItem && !caster.heldItem.consumed) {
+        if (caster.heldItem.name === 'pomeg' || caster.heldItem.name === 'kelpsy') {
+          move.power *= 2
+        }
+      }
+      return { msg: [] }
+    },
+    onAfterMove: nop
   },
   'Rock Slide': {
     name: 'Rock Slide',
-    accuracy: 0.9,
+    accuracy: 0.85,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
     power: 1.1,
     type: 'Rock',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.25) {
-        target.status = StatusMap.Flinch
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: FLINCH_25
   },
   'Sacred Fire': {
     name: 'Sacred Fire',
@@ -1010,7 +1018,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.25,
     type: 'Fire',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: BURN_25
   },
   Scald: {
     name: 'Scald',
@@ -1020,15 +1029,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Water',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.25) {
-        target.status = StatusMap.Burn
-        return {
-          msg: [`${target.species} was burned`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: BURN_25
   },
   'Shadow Ball': {
     name: 'Shadow Ball',
@@ -1038,15 +1040,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Ghost',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.33) {
-        target.spDefense /= 1.5
-        return {
-          msg: [`${target.species}'s special defense fell`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: SPDEF_NERF_25
   },
   'Silver Wind': {
     name: 'Silver Wind',
@@ -1056,19 +1051,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.75,
     type: 'Bug',
-    applyEffect: (caster) => {
-      if (Math.random() < 0.17) {
-        caster.attack *= 1.5
-        caster.defense *= 1.5
-        caster.spAttack *= 1.5
-        caster.spDefense *= 1.5
-        caster.speed *= 1.5
-        return {
-          msg: [`All of ${caster.species}'s stats rose!`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: BUFF_ALL
   },
   'Sky Uppercut': {
     name: 'Sky Uppercut',
@@ -1078,7 +1062,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.25,
     type: 'Fighting',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   Slam: {
     name: 'Slam',
@@ -1088,7 +1073,8 @@ export const Movepool: Movepool = {
     criticalHit: 1.5,
     power: 1.5,
     type: 'Normal',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'Slash': {
     name: 'Slash',
@@ -1098,7 +1084,8 @@ export const Movepool: Movepool = {
     criticalHit: 2,
     power: 0.85,
     type: 'Normal',
-    applyEffect: () => { return { msg: [] }}
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'Sludge Bomb': {
     name: 'Sludge Bomb',
@@ -1108,15 +1095,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Poison',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.25) {
-        target.status = StatusMap.Poison
-        return {
-          msg: [`${target.species} was poisoned`]
-        }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: POISON_25
   },
   Snarl: {
     name: 'Snarl',
@@ -1126,12 +1106,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.75,
     type: 'Dark',
-    applyEffect: (_, target) => {
-      target.spAttack /= 1.5
-      return {
-        msg: [`${target.species}'s special attack fell`]
-      }
-    }
+    onBeforeMove: nop,
+    onAfterMove: SPATK_NERF
   },
   Spark: {
     name: 'Spark',
@@ -1139,9 +1115,10 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 0,
-    power: 1,
+    power: 1.15,
     type: 'Electric',
-    applyEffect: () => { return { msg: [] }}
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   Splash: {
     name: 'Splash',
@@ -1151,7 +1128,11 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Water',
-    applyEffect: () => { return { msg: ['Nothing happened'] } }
+    onBeforeMove: (_, __, move) => {
+      move.failed = true
+      return { msg: ['Nothing happened'] } 
+    },
+    onAfterMove: nop
   },
   'Steel Wing': {
     name: 'Steel Wing',
@@ -1161,7 +1142,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.1,
     type: 'Steel',
-    applyEffect: DEF_BUFF_25
+    onBeforeMove: nop,
+    onAfterMove: DEF_BUFF_25
   },
   Stomp: {
     name: 'Stomp',
@@ -1171,7 +1153,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Normal',
-    applyEffect: FLINCH_25
+    onBeforeMove: nop,
+    onAfterMove: FLINCH_25
   },
   'Stone Edge': {
     name: 'Stone Edge',
@@ -1181,7 +1164,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.5,
     type: 'Rock',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'String Shot': {
     name: 'String Shot',
@@ -1191,7 +1175,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Bug',
-    applyEffect: (_, target) => {
+    onBeforeMove: nop,
+    onAfterMove: (_, target) => {
       target.speed /= 2
       return {
         msg: [`Target's speed fell`]
@@ -1206,11 +1191,9 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.5,
     type: 'Normal',
-    applyEffect: (caster) => {
-      caster.currentHp -= caster.totalHp / 24
-      return {
-        msg: [`${caster.species} took damage in recoil`]
-      }
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      return RECOIL(caster, 24)
     }
   },
   Superpower: {
@@ -1221,7 +1204,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.5,
     type: 'Fighting',
-    applyEffect: (caster) => {
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
       caster.attack /= 1.5
       caster.defense /= 1.5
       return {
@@ -1240,7 +1224,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Water',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   Tackle: {
     name: 'Tackle',
@@ -1248,9 +1233,10 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0.5,
+    power: 0.6,
     type: 'Normal',
-    applyEffect: () => { return { msg: [] }}
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'Take Down': {
     name: 'Take Down',
@@ -1260,11 +1246,9 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.5,
     type: 'Normal',
-    applyEffect: (caster) => {
-      caster.currentHp -= caster.totalHp / 8
-      return {
-        msg: [`${caster.species} took damage in recoil`]
-      }
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      return RECOIL(caster, 8)
     }
   },
   Thrash: {
@@ -1276,7 +1260,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.25,
     type: 'Normal',
-    applyEffect: SELFCONFUSE_33
+    onBeforeMove: nop,
+    onAfterMove: SELFCONFUSE_33
   },
   Thunder: {
     name: 'Thunder',
@@ -1284,19 +1269,21 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1.25,
+    power: 1.3,
     type: 'Electric',
-    applyEffect: PARALYZE_25
+    onBeforeMove: nop,
+    onAfterMove: PARALYZE_25
   },
   Thunderbolt: {
-    name: 'Thunder',
+    name: 'Thunderbolt',
     accuracy: 1,
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1,
+    power: 0.95,
     type: 'Electric',
-    applyEffect: PARALYZE_25
+    onBeforeMove: nop,
+    onAfterMove: PARALYZE_25
   },
   'Tri Attack': {
     name: 'Tri Attack',
@@ -1306,22 +1293,17 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.75,
     type: 'Normal',
-    applyEffect: (_, target) => {
+    onBeforeMove: nop,
+    onAfterMove: (_, target) => {
       if (Math.random() < 0.2) {
-        target.status = StatusMap.Frozen
-        return {
-          msg: [`${target.species} became frozen solid!`]
-        }
+        return APPLY_STATUS(target, StatusMap.Frozen,
+          `${target.species} became frozen solid!`)
       } else if (Math.random() < 0.2) {
-        target.status = StatusMap.Burn
-        return {
-          msg: [`${target.species} became burned!`]
-        }
+        return APPLY_STATUS(target, StatusMap.Burn,
+          `${target.species} was burned!`)
       } else if (Math.random() < 0.2) {
-        target.status = StatusMap.Paralyzed
-        return {
-          msg: [`${target.species} became paralyzed! It may be unable to move.`]
-        }
+        return APPLY_STATUS(target, StatusMap.Paralyzed,
+          `${target.species} was paralyzed, it may be unable to move!`)
       }
       return { msg: [] }
     }
@@ -1332,9 +1314,10 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.1,
+    power: 1.11,
     type: 'Fighting',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   Uproar: {
     name: 'Uproar',
@@ -1344,7 +1327,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.4,
     type: 'Normal',
-    applyEffect: (caster) => {
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
       caster.spAttack *= 1.5
       return {
         msg: [`${caster.species}'s special attack rose`]
@@ -1359,7 +1343,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Bug',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   Waterfall: {
     name: 'Waterfall',
@@ -1369,12 +1354,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Water',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.25) {
-        target.status = StatusMap.Flinch
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: FLINCH_25
   },
   'Water Pulse': {
     name: 'Water Pulse',
@@ -1384,13 +1365,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Water',
-    applyEffect: (_, target) => {
-      if (Math.random() < 0.25) {
-        target.status = StatusMap.Confusion
-        return { msg: [`${target.species} became confused`] }
-      }
-      return { msg: [] }
-    }
+    onBeforeMove: nop,
+    onAfterMove: CONFUSE_25
   },
   'Wing Attack': {
     name: 'Wing Attack',
@@ -1400,7 +1376,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Flying',
-    applyEffect: nop
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   'Zen Headbutt': {
     name: 'Zen Headbutt',
@@ -1410,7 +1387,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Psychic',
-    applyEffect: FLINCH_25
+    onBeforeMove: nop,
+    onAfterMove: FLINCH_25
   }
 }
 
@@ -1677,8 +1655,7 @@ export const StatusMap: StatusMap = {
           msg: [`${target.species} woke up`]
         }
       }
-      move.power = 0
-      move.accuracy = 0
+      move.failed = true
       return {
         msg: [`${target.species} is fast asleep`]
       }
@@ -1694,10 +1671,9 @@ export const StatusMap: StatusMap = {
     },
     onTurnStart: () => { return { msg: [] }},
     onTurnEnd: (target) => {
-      target.currentHp -= target.totalHp / 16
-      return {
-        msg: [`${target.species} took some damage from the burn`]
-      }
+      const log = logDamage(target, target.totalHp / 16)
+      log.add(`${target.species} was damaged by the burn`)
+      return log
     }
   },
   Confusion: {
@@ -1706,17 +1682,16 @@ export const StatusMap: StatusMap = {
     onActivation: () => { return { msg: [] }},
     onTurnStart: (target, move) => {
       if (this.turnsActive > 5 || Math.random() < 0.2) {
-        target.status = undefined
+        target.tempStatus = undefined
         return {
           msg: [`${target.species} snapped out of confusion`]
         }
       }
       if (Math.random() < 0.33) {
-        target.currentHp -= target.totalHp / 16
-        move.power = 0
-        return {
-          msg: [`${target.species} hurt itself in its confusion`]
-        }
+        const log = logDamage(target, target.totalHp / 16)
+        move.failed = true
+        log.add(`${target.species} hurt itself in its confusion`)
+        return log
       }
       return { msg: [] }
     },
@@ -1727,13 +1702,16 @@ export const StatusMap: StatusMap = {
     turnsActive: 0,
     onActivation: () => { return { msg: [] }},
     onTurnStart: (target, move) => {
-      target.status = undefined // Treat flinch
-      move.power = 0 // No damage
+      target.tempStatus = undefined // Treat flinch
+      move.failed = true
       return {
         msg: [`${target.species} flinched!`]
       }
     },
-    onTurnEnd: () => { return { msg: [] }}
+    onTurnEnd: (target) => {
+      target.tempStatus = undefined // Treat flinch
+      return { msg: [] }
+    }
   },
   Frozen: {
     name: 'Frozen',
@@ -1746,8 +1724,7 @@ export const StatusMap: StatusMap = {
           msg: [`${target.species} thawed out`]
         }
       }
-      move.power = 0
-      move.accuracy = 0
+      move.failed = true
       return {
         msg: [`${target.species} is frozen solid`]
       }
@@ -1763,7 +1740,7 @@ export const StatusMap: StatusMap = {
     },
     onTurnStart: (target, move) => {
       if (Math.random() < 0.33) {
-        move.power = 0
+        move.failed = true
         return {
           msg: [`${target.species} is fully paralzed!`]
         }
@@ -1778,19 +1755,18 @@ export const StatusMap: StatusMap = {
     onActivation: () => { return { msg: [] }},
     onTurnStart: () => { return { msg: [] }},
     onTurnEnd: (target) => { 
-      target.currentHp -= target.totalHp / 16
-      return {
-        msg: [`${target.species} took some damage from poison`]
-      }
+      const log = logDamage(target, target.totalHp / 16)
+      log.add(`${target.species} took some damage from poison`)
+      return log
     },
   },
   Recharge: {
     name: 'Recharge',
     turnsActive: 0,
-    onActivation: () => { return { msg: [] }},
+    onActivation: () => { return { msg: [] } },
     onTurnStart: (target, move) => {
-      target.status = undefined // Treat recharge
-      move.power = 0 // No damage
+      target.tempStatus = undefined // Treat recharge
+      move.failed = true
       return {
         msg: [`${target.species} must recharge!`]
       }
