@@ -48,7 +48,7 @@ class DowsingMachine extends PolymerElement {
         hiddenItem,
         answer: this.$.card.querySelector('[name="answer"]:checked').value
       })
-      this.$.card.querySelector('#result').innerText = res.data.html
+      this.$.card.querySelector('#result').innerHTML = res.data.html
     } catch (e) {
       this.$.card.querySelector('paper-button').disabled = false
       this.$.card.querySelector('#result').innerText = e.message
