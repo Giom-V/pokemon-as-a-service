@@ -22,6 +22,16 @@ class MyPokemonDuplicates extends PolymerElement {
           padding: 10px;
         }
 
+        paper-button {
+          background-color: red;
+          color: white;
+          font-size: 10pt;
+        }
+
+        paper-button[disabled] {
+          background-color: #999;
+        }
+
         .badge {
           padding: 8px;
           cursor: pointer;
@@ -31,58 +41,50 @@ class MyPokemonDuplicates extends PolymerElement {
 
       <div class="card">
         <h1>My Pokemon</h1>
-        <p>Your Pokemon are waiting patiently.</p>
-        <div id='pokemon'></div>
+        <p>Your Pokemon are waiting patiently with baited breath.</p>
+        <pokemon-picker id="pokemon" multiple="true"></pokemon-picker>
+        <paper-button raised id="btn-release" disabled="true">Release</paper-button>
+        <span id="release-txt"></span>
       </div>
     `;
   }
 
   updatePokemon(userData) {
     const {currentBadges, settings} = userData;
-
     if (settings && settings.pokeindex) {
       currentBadges.sort()
     }
 
-    let pokemonList = '';
-    for (const badge of currentBadges) {
-      pokemonList += `<div class="badge-${badge} badge">${Sprite.img(Sprite.item('pokeball'))}</div>`
-
-      if (this.pokemon[badge]) {
-        window.requestAnimationFrame(() => {
-          const p = this.pokemon[badge]
-          const badgeHtml = `<img src="${Sprite.pkmn(badge)}" alt="${p.species}" title="${p.species}" />`;
-          this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
-            element.innerHTML = badgeHtml;
-          });
-        })
-      } else {
-        console.warn(`Pokemon badge ${badge} DNE`)
-      }
-    }
-
-    this.$.pokemon.innerHTML = pokemonList;
-
-    for (const badge of currentBadges) {
-      this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
-        element.onclick = () => {
-          this.pokedexInfo(badge);
-        };
-      })
+    this.$.pokemon.update(userData, this.pokemon)
+    this.$.pokemon.customListener = () => {
+      const select = this.$.pokemon.selected
+      this.$['btn-release'].disabled = select.length === 0
+      const text = select.map(badge => this.pokemon[badge].species)
+      this.$['release-txt'].innerHTML = `Release <b>${text.join(', ')}</b>`
     }
   }
 
-  pokedexInfo(badgeId) {
-    document.getElementById('release-dialog').open();
+  releaseDialog() {
+    if (this.$.pokemon.selected.length === 0) return
 
-    document.getElementById('release-text').innerHTML = 'Release this Pokemon?';
-    // Marie Kondo easter egg
-    if (Math.random() < 0.25) { // 25% of the time
-      document.getElementById('release-text').innerHTML = 'Does this Pokemon spark joy?';
+    const select = this.$.pokemon.selected
+    const text = select.map(badge => this.pokemon[badge].species).join(', ')
+
+    document.getElementById('release-dialog').open();
+    if (this.$.pokemon.selected.length === 1) {
+      document.getElementById('release-text').innerHTML = 'Release this Pokemon?';
+      // Marie Kondo easter egg
+      if (Math.random() < 0.5) { // 50% of the time
+        document.getElementById('release-text').innerHTML = 'Does this Pokemon spark joy?';
+      }
+      document.getElementById('release-img').src = Sprite.pkmn(select[0])
+    } else {
+      document.getElementById('release-text').innerHTML =
+        `Release ${this.$.pokemon.selected.length} Pokemon?`
+      document.getElementById('release-img').src = Sprite.item('pokeball')
     }
 
-    document.getElementById('release-title').innerText = this.pokemon[badgeId].species;
-    document.getElementById('release-img').src = Sprite.pkmn(badgeId)
+    document.getElementById('release-title').innerText = text;
     document.getElementById('release-confirm').style.display = 'block';
     document.getElementById('release-dismiss').innerText = 'Cancel';
 
@@ -91,12 +93,19 @@ class MyPokemonDuplicates extends PolymerElement {
       document.getElementById('release-text').innerHTML = '...';
 
       // Make API call
-      const res = await firebase.functions().httpsCallable('release')({
-        pokemon: badgeId
-      })
-      const { html } = res.data;
-      document.getElementById('release-text').innerHTML = html;
-      document.getElementById('release-dismiss').innerText = 'Done';
+      try {
+        const res = await firebase.functions().httpsCallable('release')({
+          pokemon: this.$.pokemon.selected
+        })
+        const { html } = res.data;
+        document.getElementById('release-text').innerHTML = html;
+        document.getElementById('release-dismiss').innerText = 'Done';
+        this.$.pokemon.reset()
+      } catch (e) {
+        document.getElementById('release-text').innerHTML = e.message;
+        document.getElementById('release-dismiss').innerText = 'Nevermind';
+        this.$.pokemon.reset()
+      }
     };
   }
 
@@ -105,6 +114,9 @@ class MyPokemonDuplicates extends PolymerElement {
     this.db = firebase.firestore();
     this.storage = firebase.storage();
     this.pokemon = await getPokemonStorage(this.db)
+    this.$['btn-release'].onclick = () => {
+      this.releaseDialog()
+    }
   }
 }
 
