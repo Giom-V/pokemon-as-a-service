@@ -295,11 +295,12 @@ interface RadioQuizDoc {
 }
 
 // Mirror from dowsing-machine.ts
-import { CLEAR_BELL, radioQuizHiddenIds } from './game-config'
+import { CLEAR_BELL, radioQuizHiddenIds, gameConfigLoad } from './game-config'
 
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {question, answer, hiddenItem} = data
+  await gameConfigLoad
 
   const userDoc = await db.collection('users').doc(userId).get()
   const {items, hiddenItemsFound} = userDoc.data()

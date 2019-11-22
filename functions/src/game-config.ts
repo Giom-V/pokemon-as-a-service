@@ -68,7 +68,7 @@ export const magnetTrainIds = () => {
 }
 
 // Initialize constants when functions first load
-(async () => {
+export const gameConfigLoad = (async () => {
   const sudowoodoArraySnapshot = await db.collection('hiddenItems')
     .where('encounter', '==', 'potw-185')
     .get()

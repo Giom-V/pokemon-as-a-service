@@ -14,7 +14,8 @@ import {
   magnetTrainIds,
   LUGIA,
   HO_OH,
-  GS_BALL
+  GS_BALL,
+  gameConfigLoad
 } from './game-config'
 import * as Utils from './utils'
 import * as Sprite from './sprites'
@@ -42,6 +43,7 @@ interface DowseEggDoc {
 exports.dowse = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {hiddenId} = data
+  await gameConfigLoad
 
   const doc = await db.collection('hiddenItems').doc(hiddenId).get()
   if (doc.exists) {
@@ -261,7 +263,7 @@ interface RadioQuestion {
 
 
 import { haircutBrosArray, radioQuizHiddenIds, radioQuizQuestions } from './game-config'
-import { SHINY_LIST } from './pokemon';
+import { SHINY_LIST } from './encounter';
 import { Badge } from './badge';
 import { user } from 'firebase-functions/lib/providers/auth';
 
