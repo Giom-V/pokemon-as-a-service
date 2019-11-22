@@ -273,7 +273,7 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', `User does not have Pokemon ${speciesId}`)
   }
 
-  if (heldItem && !items[heldItem]) {
+  if (heldItem && (!items[heldItem] || isNaN(items[heldItem]))) {
     throw new functions.https.HttpsError('invalid-argument', `User does not have item ${heldItem}`)
   }
 
