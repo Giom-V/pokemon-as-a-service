@@ -1,7 +1,9 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { SHINY_LIST } from './pokemon';
+import { SHINY_LIST } from './encounter';
 import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL } from './game-config';
+import { UserDoc, HiddenItemDoc } from './db-types';
+import { FieldValue } from '@google-cloud/firestore';
 const bucket = admin.storage().bucket()
 const db = admin.firestore();
 
@@ -336,7 +338,7 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
 
   let output = ''
   const mailingListIds = {  // Update as needed
-    'potw-065': 'Alakazam'
+    'potw-066': 'Machop'
   }
 
   for (const [mailingListId, mailingListSubject] of Object.entries(mailingListIds)) {
@@ -350,7 +352,8 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
     const hiddenItemDoc = await db.collection('hiddenItems').doc(hiddenItemId).get()
     if (!hiddenItemDoc.exists) {
       await db.collection('hiddenItems').doc(hiddenItemId).create({
-        unown: true
+        unown: true,
+        active: true
       })
     }
     for (const [ldap, form] of Object.entries(ldaps)) {
@@ -423,10 +426,9 @@ exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 1-7 */1 
   }
 })
 
-exports.admin_forbes = functions.https.onRequest(async (request, response) => {
-  const Utils = require('./utils')
+// Run every Wednesday
+exports.admin_forbes = functions.pubsub.schedule('0 0 * * 3').onRun(async() => {
   const {RATES} = require('./mart')
-  Utils.middleware(response)
   
   const querySnapshot = await db.collection('users').get()
   let priceList = []
@@ -455,5 +457,76 @@ exports.admin_forbes = functions.https.onRequest(async (request, response) => {
     peeps: topTen
   })
 
-  response.status(200).send(sortedList.slice(0, 10))
+  return sortedList.slice(0, 10)
+})
+
+// Run every Wednesday
+exports.admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').onRun(async() => {
+  // This function will read in every hidden ID for every user. It will see if that ID should
+  // be archived (mystery != true || active != true) and will remove from the user's main doc
+  // to an adventure log
+  const archiveHiddenItem: {[id: string]: boolean} = {}
+  const querySnapshot = await db.collection('users').get()
+  let bytesSaved = 0
+
+  for (let i = 0; i < querySnapshot.docs.length; i++) {
+    // if (querySnapshot.docs[i].id !== 'veXJXuNwZ7RsUXV6tQqWjboQOy03') continue
+    const user = querySnapshot.docs[i].data() as UserDoc
+    const {hiddenItemsFound} = user
+    if (!hiddenItemsFound) continue
+    const hiddenItemsArchive = []
+    for (const hiddenItem of hiddenItemsFound) {
+      if (!(hiddenItem in archiveHiddenItem)) {
+        const hiddenItemDoc = await db.collection('hiddenItems').doc(hiddenItem).get()
+        if (hiddenItemDoc.exists) {
+          const hiddenItemData = hiddenItemDoc.data()
+          archiveHiddenItem[hiddenItem] = !hiddenItemData.active && !hiddenItemData.mystery
+          // console.log(hiddenItem,
+          //   hiddenItemData.active,
+          //   hiddenItemData.mystery, 'Archive', archiveHiddenItem[hiddenItem])
+        } else {
+          console.warn(`Hidden ID ${hiddenItemDoc.id} does not exist.`)
+          archiveHiddenItem[hiddenItem] = false // Just in case
+        }
+      }
+      // console.log(hiddenItem, 'Archive Decision', archiveHiddenItem[hiddenItem])
+      if (archiveHiddenItem[hiddenItem]) {
+        hiddenItemsArchive.push(hiddenItem)
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(hiddenItem), 1)
+      }
+    }
+
+    if (hiddenItemsArchive.length > 0) {
+      await db.runTransaction(async (transaction) => {
+        const userDoc = await transaction.get(querySnapshot.docs[i].ref)
+        const adventureLog = await transaction.get(userDoc.ref
+          .collection('adventureLog')
+          .doc('hiddenItemsFound'))
+
+        const userData = userDoc.data() as UserDoc
+        userData.hiddenItemsFound = hiddenItemsFound
+        await transaction.update(userDoc.ref, { hiddenItemsFound })
+        const createNewAdventureLog = !adventureLog.exists 
+            || adventureLog.data().hiddenItemsFound.length === 0
+        // Post into adventure log
+        if (createNewAdventureLog) {
+          // Set
+          await transaction.set(adventureLog.ref, {
+            hiddenItemsFound: hiddenItemsArchive
+          })
+        } else {
+          // Update
+          await transaction.update(adventureLog.ref, {
+            hiddenItemsFound: FieldValue.arrayUnion(...hiddenItemsArchive)
+          })
+        }
+      })
+      const bytes = hiddenItemsArchive.length * 28 // 1 char ~~ 1 bytes
+      console.log(`Archived ${hiddenItemsArchive.length} items for ${user.ldap}@, saving ${bytes} B`)
+      bytesSaved += bytes
+    }
+  }
+  const res = `Hidden Item cleanup finished for the week, saving a net ${bytesSaved} bytes`
+  console.log(res)
+  return res
 })
