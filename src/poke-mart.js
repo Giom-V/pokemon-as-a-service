@@ -303,7 +303,7 @@ class PokeMart extends PolymerElement {
           <paper-button raised id$="mart-[[item.id]]-inv" disabled>
             1 <img class$="[[item.id]]" />
             &emsp; ➡ &emsp;
-            [[item.rate.price]] <img class='pokeball' />
+            [[item.rate.sellFor]] <img class='pokeball' />
           </paper-button>
           You have <span class$="count-[[item.id]]"></span> [[item.label]](s). You have [[pokeball]] Pokeball(s).
           <br>
@@ -356,6 +356,7 @@ class PokeMart extends PolymerElement {
 
     for (const [key, value] of Object.entries(this.items)) {
       this[key] = value
+      if (!this.$.bag.querySelector(`#count-${key}`)) continue
       this.$.bag.querySelector(`#count-${key}`).innerText = value
     }
 

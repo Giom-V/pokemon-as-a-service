@@ -26,6 +26,7 @@ class PokemonPicker extends PolymerElement {
         .pokemon-badge {
             height: 40px;
             width: 40px;
+            cursor: pointer;
         } 
 
         .selected {
@@ -37,7 +38,7 @@ class PokemonPicker extends PolymerElement {
         <input type="search" placeholder="Filter" id="filter" /><br>
         <template is="dom-repeat" items="[[filterBadges]]">
           <img class="pokemon-badge" src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
-            on-tap="handleClick" data-key$="[[item.key]]" />
+            on-tap="handleClick" data-key$="[[item.key]]" data-index$="[[index]]" />
           &emsp;
         </template>
       </div>
@@ -69,13 +70,15 @@ class PokemonPicker extends PolymerElement {
     }
 
     const selection = img.dataset.key
-    const index = this._selected.indexOf(selection)
+    const index = this._selectedImg.indexOf(img)
     if (this.multiple) {
       if (index > -1) {
         this._selected.splice(index, 1)
+        this._selectedImg.splice(index, 1)
         img.classList.remove('selected')
       } else {
         this._selected.push(selection)
+        this._selectedImg.push(img)
         img.classList.add('selected')
       }
     } else {
@@ -93,6 +96,7 @@ class PokemonPicker extends PolymerElement {
 
   reset() {
     this._selected = []
+    this._selectedImg = []
     this.$.pokemon.querySelectorAll('img').forEach((el) => {
       el.classList.remove('selected')
     })
@@ -103,6 +107,10 @@ class PokemonPicker extends PolymerElement {
     this.pokemon = pokemon;
     this.currentBadges = []
     currentBadges.forEach(badge => {
+      if (!this.pokemon[badge]) {
+        console.warn(`Pokemon ${badge} does not exist`)
+        return
+      }
       this.currentBadges.push({
         id: badge,
         title: this.title(badge),
@@ -145,6 +153,7 @@ class PokemonPicker extends PolymerElement {
     super.connectedCallback();
     this.currentBadges = []
     this._selected = []
+    this._selectedImg = []
     this.$.filter.oninput = (ev) => {
       this.runFilter(this.$.filter.value.toLowerCase())
     }

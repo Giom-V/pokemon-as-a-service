@@ -150,9 +150,11 @@ class TrainerCard extends PolymerElement {
       const res = await firebase.functions().httpsCallable('user_dowsing')()
       this.$['items-found'].innerHTML = 'Found these items:<br>'
       this.$['key-items-found'].innerHTML = 'Key Items:<br>'
-      const items = res.data.data.sort((itemA, itemB) => {
-        return itemA.badge.localeCompare(itemB.badge) 
-      })
+      const items = res.data.data
+        .filter(item => item.badge !== null)
+        .sort((itemA, itemB) => {
+          return itemA.badge.localeCompare(itemB.badge)
+        })
       items.forEach(hiddenItem => {
         const htmlOut = `<a href='/dowsing?${hiddenItem.id}'>` +
           `<img src='${Sprite.badge(hiddenItem.badge)}' />` +
