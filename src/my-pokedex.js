@@ -11,7 +11,7 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import { Badge } from './badge.js';
-import { getPokemonStorage } from './utils.js';
+import { getPokemonStorage, openPokedex } from './utils.js';
 import * as Sprite from './sprites.js';
 
 class MyPokedex extends PolymerElement {
@@ -73,7 +73,7 @@ class MyPokedex extends PolymerElement {
     this.$[`${region}-pokemon`].querySelector(`#badge-${badge}`).classList.remove('uncaught')
     this.$[`${region}-pokemon`].querySelector(`#badge-${badge}`).onclick = (event) => {
       if (event.path[1].classList.contains('uncaught')) return;
-      this.pokedexInfo(badge);
+      openPokedex(badge, this.pokemon, this.currentBadges);
     }
     if (!this.pokemon[badge]) {
       console.warn(`Pokemon ${badge} is not defined`)
@@ -124,37 +124,6 @@ class MyPokedex extends PolymerElement {
       this.updatePokedexDisplay(this.pokedexBadges)
     } catch(err) {
       this.$['api-messages'].innerText = `Error getting Pokedex data: ${err}`
-    }
-  }
-
-  pokedexInfo(badgeId) {
-    document.getElementById('dex-dialog').open();
-    document.getElementById('dex-img').src = Sprite.pkmn(badgeId);
-    if (badgeId) {
-      document.getElementById('dex-title').innerText = this.pokemon[badgeId].species;
-      const badgeNumber = Badge.toBadge(badgeId).id
-      document.getElementById('dex-subtitle').innerHTML = `
-        ${this.pokemon[badgeId].type2 ?
-          `<span class="type ${this.pokemon[badgeId].type1}"></span> / ` +
-            `<span class="type ${this.pokemon[badgeId].type2}"></span>` :
-          `<span class="type ${this.pokemon[badgeId].type1}"></span>
-        `} <small>#${badgeNumber}</small>`;
-      document.getElementById('dex-text').innerText = this.pokemon[badgeId].pokedex;
-
-      const set = Badge.setOfSpecies(this.currentBadges, badgeId)
-      console.log(set)
-      if (set.length > 1) {
-        // Show all available forms
-        document.getElementById('dex-text').innerHTML += "<br><br><b>Current Forms</b><br>"
-        set.forEach(badge => {
-          document.getElementById('dex-text').innerHTML +=
-            `<img src="${Sprite.pkmn(badge)}" />`
-        })
-      }
-    } else {
-      document.getElementById('dex-title').innerText = 'Misingno';
-      document.getElementById('dex-text').innerText = 'A mysterious creature that nobody has ever ' +
-        'seen. It has been said that nobody should see it.';
     }
   }
 

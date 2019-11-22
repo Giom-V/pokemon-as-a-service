@@ -11,7 +11,7 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import { Badge } from './badge.js';
-import { getPokemonStorage } from './utils.js';
+import { getPokemonStorage, openPokedex } from './utils.js';
 import * as Sprite from './sprites.js';
 
 class MyPokemon extends PolymerElement {
@@ -49,7 +49,7 @@ class MyPokemon extends PolymerElement {
       <div class="card">
         <h1>My Pokemon</h1>
         <p>Your Pokemon are resting peacefully in the PC.</p>
-        <div id='pokemon'></div>
+        <pokemon-picker id="pokemon"></pokemon-picker>
       </div>
 
       <div class="card" id="card-eggs">
@@ -64,36 +64,13 @@ class MyPokemon extends PolymerElement {
 
   updatePokemon(userData) {
     const {currentBadges, eggs, settings} = userData;
-
     if (settings && settings.pokeindex) {
       currentBadges.sort()
     }
 
-    let pokemonList = '';
-    for (const badge of currentBadges) {
-      pokemonList += `<div class="badge-${badge} badge">${Sprite.img(Sprite.item('pokeball'))}</div>`
-
-      if (this.pokemon[badge]) {
-        window.requestAnimationFrame(() => {
-          const p = this.pokemon[badge]
-          const badgeHtml = `<img src="${Sprite.pkmn(badge)}" alt="${p.species}" title="${p.species}" />`;
-          this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
-            element.innerHTML = badgeHtml;
-          });
-        })
-      } else {
-        console.warn(`Pokemon badge ${badge} DNE`)
-      }
-    }
-
-    this.$.pokemon.innerHTML = pokemonList;
-
-    for (const badge of currentBadges) {
-      this.$.pokemon.querySelectorAll(`.badge-${badge}`).forEach(element => {
-        element.onclick = () => {
-          this.pokedexInfo(badge);
-        };
-      })
+    this.$.pokemon.update(userData, this.pokemon)
+    this.$.pokemon.customClick = (species) => {
+      openPokedex(species, this.pokemon)
     }
 
     this.updateEggs(eggs);
@@ -176,25 +153,9 @@ class MyPokemon extends PolymerElement {
     }
   }
 
-  pokedexInfo(badgeId) {
-    document.getElementById('dex-dialog').open();
-
-    document.getElementById('dex-title').innerText = this.pokemon[badgeId].species;
-    const badgeNumber = Badge.toBadge(badgeId).id
-    document.getElementById('dex-subtitle').innerHTML = `
-      ${this.pokemon[badgeId].type2 ?
-        `<span class="type ${this.pokemon[badgeId].type1}"></span> / ` +
-          `<span class="type ${this.pokemon[badgeId].type2}"></span>` :
-        `<span class="type ${this.pokemon[badgeId].type1}"></span>
-      `} <small>#${badgeNumber}</small>`;
-    document.getElementById('dex-img').src = Sprite.pkmn(badgeId)
-    document.getElementById('dex-text').innerText = this.pokemon[badgeId].pokedex;
-  }
-
   async ready() {
     super.ready();
     this.db = firebase.firestore();
-    this.storage = firebase.storage();
     this.pokemon = await getPokemonStorage(this.db)
   }
 }
