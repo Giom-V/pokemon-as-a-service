@@ -1,7 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from './badge';
-import { SHINY_LIST } from './pokemon';
+import { SHINY_LIST } from './encounter';
 import { Type } from './battle-frontier-2';
 
 const db = admin.firestore()
