@@ -757,12 +757,12 @@ function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
     players.forEach(pokemon => {
       if (pokemon.currentHp <= 0 && !pokemon.fainted) {
         pokemon.fainted = true
-        log.add(`Your ${pokemon.species} fainted!`)
       }
       if (pokemon.fainted) playerFaint++
     })
     if (playerFaint >= players.length) {
       continueMatch = false
+      log.add(`All your Pokemon fainted!`)
       log.playerHps = players.map(player => player.currentHp / player.totalHp)
       log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
       log.result = RESULT_OPPONENT_VICTORY
@@ -771,12 +771,12 @@ function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
     opponents.forEach(pokemon => {
       if (pokemon.currentHp <= 0 && !pokemon.fainted) {
         pokemon.fainted = true
-        log.add(`Opposing ${pokemon.species} fainted!`)
       }
       if (pokemon.fainted) opponentFaint++
     })
     if (opponentFaint >= opponents.length) {
       continueMatch = false
+      log.add(`The opposing trainer has no Pokemon left!`)
       log.playerHps = players.map(player => player.currentHp / player.totalHp)
       log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
       log.result = RESULT_PLAYER_VICTORY
@@ -829,7 +829,7 @@ async function matchup(players: string[], heldItems: string[], opponents: string
         }
       })(),
       moveSecondary: Movepool[data.moveSupport] || Movepool.Splash,
-      heldItem: Inventory[heldItems[index]]
+      heldItem: {...Inventory[heldItems[index]]}
     }
     return pkmn
   })
@@ -848,15 +848,15 @@ async function matchup(players: string[], heldItems: string[], opponents: string
         }
       })(),
       moveSecondary: Movepool[data.moveSupport] || Movepool.Splash,
-      heldItem: Inventory[oppoHeld[index]]
+      heldItem: {...Inventory[oppoHeld[index]]}
     }
     return pkmn
   })
   return execute(playerPokemon, opponentPokemon)
 }
 
-const TIERS = [/*7872, 7272,*/ 6696, 6144, 5616, 5112, 4632, 4176, 3744, 3336, 2952,
-    2592, 2256, 1944, 1656, 1392, 1152, 936, 744, 576, 432, 312, 216, 144, 96, 48, 24, 6]
+const TIERS = [/*7872, 7272, 6696*/, 6144, 5616, 5112, 4632, 4176, 3744, 3336, 2952,
+    2592, 2256, 1944, 1656, 1392, 1152, 936, 744, 576, 432, 312, 216, 144, 96, 48, 24, 6, -1]
 
 const PRIZES_BALLS_A = [
   'pokeball', 'lureball', 'levelball', 'loveball', 'moonball'
@@ -872,11 +872,11 @@ const PRIZES_BALLS_C = [
 
 const PRIZES_TYPE_ITEMS_A = [
   'blackbelt', 'blackglasses', 'dragonfang', 'hardstone', 'miracleseed',
-  'mysticwater', 'nevermeltice', 'softsand', 'silkscarf', 'silverpowder', 'spelltag'
+  'mysticwater', 'nevermeltice', 'softsand', 'silkscarf', 'silverpowder'
 ]
 
 const PRIZES_TYPE_ITEMS_B = [
-  'charcoal', 'magnet', 'poisonbarb', 'sharpbeak', 'twistedspoon'
+  'charcoal', 'magnet', 'poisonbarb', 'sharpbeak', 'twistedspoon', 'spelltag'
 ]
 
 const PRIZES_TYPE_ITEMS = [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B]
@@ -1070,9 +1070,10 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   const querySnapshot = await db.collection('battleStadium')
     .where('tier', '==', tier)
     .orderBy('timestamp', 'desc')
-    .limit(1)
+    .limit(2)
     .get()
-  const lastMatchDoc = querySnapshot.docs[0]
+  // Don't get the last match anymore, but second-to-last
+  const lastMatchDoc = practice ? querySnapshot.docs[1] : querySnapshot.docs[0]
   const lastMatch = lastMatchDoc.data() as BattleStadiumDoc
   const opponent = lastMatch.species
   const oppoHeldItems = lastMatch.heldItems
@@ -1126,18 +1127,23 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
       const winCount = TIERS[i]
       if (userWins >= winCount) {
         prize = randomItem(PRIZES[i])
-        console.log(`${userWins} => ${prize}`)
+        console.log(`${battleRef.id} ${userId} ${userWins} => ${prize} for ${winCount}`)
         break
       }
     }
-
-    if (items[prize]) {
-      items[prize]++
-    } else {
-      items[prize] = 1
-    }
   }
-  await db.collection('users').doc(userId).update({ battleStadiumRecord, items })
+  await db.runTransaction(async (transaction) => {
+    const user = await transaction.get(userDoc.ref)
+    const {items} = user.data()
+    if (prize) {
+      if (items[prize] && items[prize] > 0) {
+        items[prize]++
+      } else {
+        items[prize] = 1
+      }
+    }
+    await transaction.update(user.ref, { battleStadiumRecord, items })
+  })
   try {
     battleEntry['docId'] = battleRef.id
     // FieldValue.serverTimestamp() cannot be used inside of an array.
@@ -1148,7 +1154,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
       docs: FieldValue.arrayUnion(battleEntry)
     })
   } catch (e) {
-    console.warn('Battle frontier - User does not have an adventure log', e)
+    console.warn('Battle Stadium - User does not have an adventure log', e)
   }
   // Present value & log to user
   const record = `Your record: ${battleStadiumRecord[1]}-${battleStadiumRecord[2]}-${battleStadiumRecord[3]}`
