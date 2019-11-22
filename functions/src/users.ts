@@ -316,7 +316,7 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
   })
 
   const {daycare} = await getDayCareHistory(userId)
-  if (daycare) {
+  if (daycare && daycare.length) {
     daycare.forEach(momentcare => {
       insertIntoSet(pokemonSet, momentcare.fatherSpeciesId)
     })
