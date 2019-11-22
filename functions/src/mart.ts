@@ -200,7 +200,7 @@ export const RATES: Rate = {
   nevermeltice: HELD_TYPE_ITEM,
   softsand: HELD_TYPE_ITEM,
   silkscarf: HELD_TYPE_ITEM,
-  silverpower: HELD_TYPE_ITEM,
+  silverpowder: HELD_TYPE_ITEM,
   spelltag: HELD_TYPE_ITEM,
   charcoal: HELD_TYPE_ITEM,
   magnet: HELD_TYPE_ITEM,

@@ -183,6 +183,7 @@ class MyBag extends PolymerElement {
           `x${value}</div>`;
       } else {
         const category = this.itemsCategory[key];
+        if (!category) continue
         htmlOuts[category] += `<div id="item-${key}" class="item" title="${key}">` +
           `<img id="item-icon-${key}" class="item-icon" src="#" alt="${key}" />` +
           `x${value}</div>`;
