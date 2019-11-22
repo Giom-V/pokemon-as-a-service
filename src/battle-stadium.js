@@ -209,6 +209,9 @@ class BattleStadium extends PolymerElement {
         // 3
         this.$['match-spoiler'].innerText = 'You and the other trainer run out of time!'
       }
+      if (!res.data.record) {
+        this.$['match-spoiler'].innerText += ' This was a practice match, so it does not count towards your record.'
+      }
 
       if (res.data.prize) {
         this.$['match-prize'].innerHTML = `You received a <strong>${res.data.prize}</strong> as a prize.`
