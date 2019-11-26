@@ -349,7 +349,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
   // Wrap the entire operation in a single transaction
   // The MERCHANT actively trades the SEEKING pokemon
   // with the SELLER, who has the OFFERED pokemon
-  const e = await db.runTransaction(async (transaction) => {
+  try {
+    const e = await db.runTransaction(async (transaction) => {
     const merchantRef = db.collection('users').doc(userId)
     const merchantDoc = await transaction.get(merchantRef)
     if (!merchantDoc.exists) {
@@ -416,6 +417,10 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       })
       throw new functions.https.HttpsError('unavailable', 'Seller does not have this Pokemon');
     }
+
+    // Get adventure logs
+    const merchantAdventureLog = await transaction.get(merchantRef.collection('adventureLog').doc('gts'))
+    const sellerAdventureLog = await transaction.get(sellerRef.collection('adventureLog').doc('gts'))
 
     let merchantItemToAdd = heldItem
     const merchantIndex = merchantCurrentBadges.indexOf(seekingPkmn)
@@ -508,7 +513,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
           items: FieldValue.arrayUnion(itemEntry)
         })
       } catch (e) {
-        console.warn('GTS - User does not have an adventure log', e)
+        console.warn('GTS/itemHistory - User does not have an adventure log', e)
       }
     } else {
       sellerCurrentBadges.push(merchantBadgeId)
@@ -529,7 +534,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       user2: userId,
     })
 
-    try {
+    if (merchantAdventureLog.exists) {
       await transaction.update(merchantRef.collection('adventureLog').doc('gts'), {
         upToDate: true,
         entriesCompleted: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
@@ -538,11 +543,18 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
           user2: userId,
         }))
       })
-    } catch (e) {
-      console.warn('GTS - User does not have an adventure log', e)
+    } else {
+      await transaction.set(merchantRef.collection('adventureLog').doc('gts'), {
+        upToDate: true,
+        entriesCompleted: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
+          timestampCompleted: new Date().getTime(),
+          completed: true,
+          user2: userId,
+        }))
+      })
     }
 
-    try {
+    if (sellerAdventureLog.exists) {
       await transaction.update(sellerRef.collection('adventureLog').doc('gts'), {
         upToDate: true,
         entriesCreated: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
@@ -551,45 +563,57 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
           user2: userId,
         }))
       })
-    } catch (e) {
-      console.warn('GTS - User does not have an adventure log', e)
+    } else {
+      await transaction.set(sellerRef.collection('adventureLog').doc('gts'), {
+        upToDate: true,
+        entriesCreated: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
+          timestampCompleted: new Date().getTime(),
+          completed: true,
+          user2: userId,
+        }))
+      })
     }
 
     // Lookup ldap
     const merchantLdap = merchantDoc.data().ldap
     const sellerLdap = sellerDoc.data().ldap
     return { merchantLdap, sellerLdap, lookingFor, species }
-  })
-  // Setup email
-  // Email both users to inform them of the trade's completion
-  const nodemailer = require('nodemailer')
-  const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: require('./mail-credentials.json')
-  })
-  // Email the merchant, cc the seller
-  const subject = `Pokemon Let's Google: GTS trade succeeded`
-  const mailOptions = {
-    from: 'gts-bot@pokemon-of-the-week.firebaseapp.com',
-    to: `${e.sellerLdap}@google.com`,
-    cc: `${e.merchantLdap}@google.com`,
-    html: `Your GTS trade, offering <b>${e.species}</b> and seeking <b>${e.lookingFor}</b>, has completed successfully.<br>` +
-      `${html}` +
-      `To trade more Pokemon, you can visit <a href="http://pokemon-of-the-week.firebaseapp.com/gts">the Global Trade System</a> to create a new trade.<br><br>` +
-      `-GTS Bot` +
-      `<br><br>` +
-      `<small>Reference trade ID ${tradeId}</small>`,
-    subject,
-  }
-  try {
-    const info = await transporter.sendMail(mailOptions)
-    console.log(`Message sent ${info.messageId}`)
-  } catch (e) {
-    console.error(`Could not send email: ${e}`)
-  }
+    })
+    // Setup email
+    // Email both users to inform them of the trade's completion
+    const nodemailer = require('nodemailer')
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: require('./mail-credentials.json')
+    })
+    // Email the merchant, cc the seller
+    const subject = `Pokemon Let's Google: GTS trade succeeded`
+    const mailOptions = {
+      from: 'gts-bot@pokemon-of-the-week.firebaseapp.com',
+      to: `${e.sellerLdap}@google.com`,
+      cc: `${e.merchantLdap}@google.com`,
+      html: `Your GTS trade, offering <b>${e.species}</b> and seeking <b>${e.lookingFor}</b>, has completed successfully.<br>` +
+        `${html}` +
+        `To trade more Pokemon, you can visit <a href="http://pokemon-of-the-week.firebaseapp.com/gts">the Global Trade System</a> to create a new trade.<br><br>` +
+        `-GTS Bot` +
+        `<br><br>` +
+        `<small>Reference trade ID ${tradeId}</small>`,
+      subject,
+    }
+    try {
+      const info = await transporter.sendMail(mailOptions)
+      console.log(`Message sent ${info.messageId}`)
+    } catch (e) {
+      console.error(`Could not send email: ${e}`)
+    }
 
-  return {
-    html: `${html} Trade completed`
+    return {
+      html: `${html} Trade completed`
+    }
+  } catch (err) {
+    return {
+      html: `Error: Cannot complete trade: ${err}`
+    }
   }
 });
 
