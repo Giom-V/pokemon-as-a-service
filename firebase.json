@@ -1,6 +1,6 @@
 {
     "hosting": {
-      "public": "build/esm-bundled",
+      "public": "build/default",
       "ignore": [
         "firebase.json",
         "**/.*"
