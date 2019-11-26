@@ -135,8 +135,6 @@ class MyBag extends PolymerElement {
           pomeg: 'berry',
           kelpsy: 'berry',
 
-          squirtbottle: 'key',
-
           blackbelt: 'battle',
           blackglasses: 'battle',
           dragonfang: 'battle',
@@ -154,12 +152,21 @@ class MyBag extends PolymerElement {
           sharpbeak: 'battle',
           twistedspoon: 'battle',
         }
+      },
+      keyItems: {
+        type: Object,
+        value: {
+          s233iymSHWm4HxT3Q2M4: {
+            label: 'Squirtbottle',
+            badge: 'potw-item-squirtbottle'
+          }
+        }
       }
     }
   }
 
   async updateBag(userData) {
-    const {currentBadges, items} = userData;
+    const {currentBadges, items, hiddenItemsFound} = userData;
     this.currentBadges = currentBadges; // Save Pokemon for later
     let htmlOuts = {
       balls: '',
@@ -193,6 +200,15 @@ class MyBag extends PolymerElement {
         window.requestAnimationFrame(() => {
           this.$[`items-${category}`].querySelector(`#item-icon-${key}`).src = url
         })
+      }
+    }
+
+    for (const [key, value] of Object.entries(this.keyItems)) {
+      if (hiddenItemsFound.includes(key)) {
+        const url = Sprite.badge(value.badge)
+        htmlOuts.key += `<div id="item-${value.label}" class="item" title="${value.label}">` +
+          `<img id="item-icon-${value.label}" class="item-icon" src="${url}" alt="${value.label}" />` +
+          `</div>`;
       }
     }
 
