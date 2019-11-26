@@ -1067,16 +1067,27 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   }
 
   // Grab the last player's Pokemon to use as your opponent
-  const querySnapshot = await db.collection('battleStadium')
-    .where('tier', '==', tier)
-    .orderBy('timestamp', 'desc')
-    .limit(2)
-    .get()
-  // Don't get the last match anymore, but second-to-last
-  const lastMatchDoc = practice ? querySnapshot.docs[1] : querySnapshot.docs[0]
-  const lastMatch = lastMatchDoc.data() as BattleStadiumDoc
-  const opponent = lastMatch.species
-  const oppoHeldItems = lastMatch.heldItems
+  const {opponent, oppoHeldItems} = await (async () => {
+    if (practice) {
+      // FIXME at some point improve the slicing
+      const opponent = [species[1]]
+      const oppoHeldItems = [heldItems[1]]
+      return {opponent, oppoHeldItems}
+    } else {
+        const querySnapshot = await db.collection('battleStadium')
+        .where('tier', '==', tier)
+        .orderBy('timestamp', 'desc')
+        .limit(1)
+        .get()
+      // Don't get the last match anymore, but second-to-last
+      const lastMatchDoc = querySnapshot.docs[0]
+      const lastMatch = lastMatchDoc.data() as BattleStadiumDoc
+      const opponent = lastMatch.species
+      const oppoHeldItems = lastMatch.heldItems
+      return {opponent, oppoHeldItems}
+    }
+  })()
+
 
   console.log('Matchup', species, 'v', opponent)
   const SLICE = BATTLE_RULES[tier].PokemonSlots

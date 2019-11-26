@@ -147,6 +147,7 @@ class BattleStadium extends PolymerElement {
         <item-picker id="bag"></item-picker>
         <paper-toggle-button id="toggle-practice">Practice (No time limit)</paper-toggle-button><br>
         <paper-button raised id="start-battle">Battle</paper-button>
+        <br><span id="picker-msg"></span>
       </div>
 
       <div class="card" style="display: none" id="results">
@@ -251,6 +252,27 @@ class BattleStadium extends PolymerElement {
     })
   }
 
+  updateMsg() {
+    const pkmns = (() => {
+      if (typeof this.$.pokemon.selected === 'string') {
+        return [this.$.pokemon.selected]
+      }
+      return this.$.pokemon.selected
+    })()
+    const items = (() => {
+      if (typeof this.$.bag.selected === 'string') {
+        return [this.$.bag.selected]
+      }
+      return this.$.bag.selected
+    })()
+    let html = ''
+    for (let i = 0; i < pkmns.length; i++) {
+      if (items && items[i]) html += `${pkmns[i]} holding ${items[i]}<br>`
+      else html += `${pkmns[i]}<br>`
+    }
+    this.$['picker-msg'].innerHTML = html
+  }
+
   async connectedCallback() {
     super.connectedCallback();
     this.pokemon = {}
@@ -264,6 +286,23 @@ class BattleStadium extends PolymerElement {
     this.$['tiers'].onclick = () => {
       const tier = this.$['tiers'].selected
       this.$.pokemon.useFilter(BATTLE_TIERS[tier])
+    }
+
+    this.$['toggle-practice'].onclick = () => {
+      if (this.$['toggle-practice'].checked) {
+        this.$.pokemon.multiple = true
+        this.$.bag.multiple = true
+      } else {
+        this.$.pokemon.multiple = false
+        this.$.bag.multiple = false
+      }
+    }
+
+    this.$.pokemon.customListener = () => {
+      this.updateMsg()
+    }
+    this.$.bag.customListener = () => {
+      this.updateMsg()
     }
   }
 }
