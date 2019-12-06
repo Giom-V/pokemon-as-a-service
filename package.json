@@ -10,7 +10,7 @@
     "serve:polymer": "npm run start",
     "serve:firebase": "polymer build && firebase serve",
     "build": "yarn build:hosting && yarn build:functions",
-    "build:hosting": "polymer build --js-transform-import-meta",
+    "build:hosting": "polymer build",
     "build:functions": "cd functions/ && yarn build",
     "lint": "polymer lint",
     "test": "polymer test",
