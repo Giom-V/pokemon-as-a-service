@@ -22,6 +22,7 @@ const MAGIKARP: Pokemon = {
   spAttack: 1,
   spDefense: 1,
   speed: 1,
+  heldItemConsumed: false
 }
 
 const GOLEM: Pokemon = {
@@ -41,6 +42,7 @@ const GOLEM: Pokemon = {
   spAttack: 1,
   spDefense: 1,
   speed: 2,
+  heldItemConsumed: false
 }
 
 const ELECTRODE: Pokemon = {
@@ -59,6 +61,7 @@ const ELECTRODE: Pokemon = {
   spAttack: 1,
   spDefense: 1,
   speed: 25,
+  heldItemConsumed: false
 }
 
 const CUBONE: Pokemon = {
@@ -77,6 +80,7 @@ const CUBONE: Pokemon = {
   spAttack: 1,
   spDefense: 1,
   speed: 15,
+  heldItemConsumed: false
 }
 
 test('Critical Hits', t => {
@@ -91,7 +95,7 @@ test('Critical Hits', t => {
   t.is(razorLeafCrit.chance, 0.2)
 
   const razorLeafScope = {...Movepool.RazorLeaf}
-  Inventory.scopelens.onCasterMove(MAGIKARP, MAGIKARP, razorLeafScope)
+  Inventory.scopelens.onCasterMove(MAGIKARP, MAGIKARP, razorLeafScope, false)
   const scopeCrit = criticalHit(razorLeafScope)
   t.is(scopeCrit.chance, 0.4)
 
@@ -101,7 +105,7 @@ test('Critical Hits', t => {
   t.is(superluckCrit.chance, 0.4)
 
   const razorLeafLuckScope = {...Movepool.RazorLeaf}
-  Inventory.scopelens.onCasterMove(MAGIKARP, MAGIKARP, razorLeafLuckScope)
+  Inventory.scopelens.onCasterMove(MAGIKARP, MAGIKARP, razorLeafLuckScope, false)
   AbilityDex.SuperLuck.onMoveUsed(MAGIKARP, razorLeafLuckScope)
   const superluckScopeCrit = criticalHit(razorLeafLuckScope)
   t.is(superluckScopeCrit.chance, 0.8)
@@ -150,7 +154,7 @@ test('Test attack flow - Items', t => {
   t.is(magikarp.currentHp, 90, 'Magikarp did not take 10% damage with the Life Orb')
   t.is(tackle.power, 0.3125, 'The power Tackle was not halved by Chilan Berry')
   t.not(golem.currentHp, golem.totalHp, 'Golem did not take any damage')
-  t.assert(golem.heldItem.consumed)
+  t.assert(golem.heldItemConsumed)
 
   // Verify that the Chilan Berry was consumed
   const tackleTurn2 = {...Movepool.Tackle}
