@@ -3,6 +3,8 @@ import * as admin from 'firebase-admin'
 import { Transaction } from '@google-cloud/firestore';
 import { ItemEntry } from './items'
 import { Badge } from './badge'
+import { UserDoc } from './db-types';
+import { randomItem } from './utils';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -737,3 +739,24 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
     html: 'Trade removed'
   }
 });
+
+// Create one virtual trade everyday, then evaluate later
+exports.gts_virtual_cron = functions.pubsub.schedule('0 0 1/1 * *').onRun(async (_) => {
+  const userDoc = await db.collection('users').doc('npc-joey').get()
+  const user = userDoc.data() as UserDoc
+  const potentialTrades = [{
+    species: 'Machoke',
+    speciesId: 'potw-067',
+    lookingFor: 'Kadabra',
+    lookingForId: 'potw-064'
+  }]
+  const gtsEntry: GtsEntry = {
+    ...randomItem(potentialTrades),
+    user: 'npc-joey',
+    completed: false,
+    stale: false,
+    timestampInitiated: FieldValue.serverTimestamp()
+  }
+  await db.collection('gts').add(gtsEntry)
+  return `Created virtual trade - ${gtsEntry.species} for ${gtsEntry.lookingFor}`
+})

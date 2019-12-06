@@ -7,6 +7,14 @@ const db = admin.firestore()
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
+const admins = require('./admin')
+exports.admin_sync_cron = admins.admin_sync_cron
+exports.admin_dispense_cron = admins.admin_dispense_cron
+exports.admin_unown_cron = admins.admin_unown_cron
+exports.admin_recycle_legendaries_cron = admins.admin_recycle_legendaries_cron
+exports.admin_forbes = admins.admin_forbes
+exports.admin_hidden_id_cleanup = admins.admin_hidden_id_cleanup
+
 const battleFrontier = require('./battle-frontier')
 exports.battle_box = battleFrontier.battle_box
 exports.battle_box_history = battleFrontier.battle_box_history
@@ -20,6 +28,11 @@ const dowsingMachine = require('./dowsing-machine')
 exports.dowse = dowsingMachine.dowse
 exports.trainer_list = dowsingMachine.trainer_list
 
+const gameCorner = require('./game-corner')
+exports.draw_lotto = gameCorner.draw_lotto
+exports.draw_lotto_debug = gameCorner.draw_lotto_debug
+exports.radio_quiz = gameCorner.radio_quiz
+
 const gts = require('./gts')
 exports.gts_query = gts.gts_query
 exports.gts_history = gts.gts_history
@@ -27,6 +40,7 @@ exports.gts_upload = gts.gts_upload
 exports.gts_trade = gts.gts_trade
 exports.gts_prune_stale_cron = gts.gts_prune_stale_cron
 exports.gts_cancel = gts.gts_cancel
+exports.gts_virtual_cron = gts.gts_virtual_cron
 
 const items = require('./items')
 exports.use_item = items.use_item
@@ -40,6 +54,12 @@ exports.hatch = pokemon.hatch
 exports.throw = pokemon.throw
 exports.release = pokemon.release
 
+const daycare = require('./day-care')
+exports.daycare = daycare.daycare
+
+const assistant = require('./assistant')
+exports.assistantFulfillment = assistant.fulfillment
+
 const users = require('./users')
 exports.create_user = users.create_user
 exports.settings = users.settings
@@ -47,22 +67,3 @@ exports.npc = users.npc
 exports.user_dowsing = users.user_dowsing
 exports.user_pokedex = users.user_pokedex
 exports.user_adventurelog_clear = users.user_adventurelog_clear
-
-const admins = require('./admin')
-exports.admin_sync_cron = admins.admin_sync_cron
-exports.admin_dispense_cron = admins.admin_dispense_cron
-exports.admin_unown_cron = admins.admin_unown_cron
-exports.admin_recycle_legendaries_cron = admins.admin_recycle_legendaries_cron
-exports.admin_forbes = admins.admin_forbes
-exports.admin_hidden_id_cleanup = admins.admin_hidden_id_cleanup
-
-const gameCorner = require('./game-corner')
-exports.draw_lotto = gameCorner.draw_lotto
-exports.draw_lotto_debug = gameCorner.draw_lotto_debug
-exports.radio_quiz = gameCorner.radio_quiz
-
-const daycare = require('./day-care')
-exports.daycare = daycare.daycare
-
-const assistant = require('./assistant')
-exports.assistantFulfillment = assistant.fulfillment
