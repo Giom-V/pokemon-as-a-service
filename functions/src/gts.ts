@@ -222,11 +222,24 @@ export async function getTradeHistory(userId) {
     })
   })
 
-  await db.collection('users').doc(userId).collection('adventureLog').doc('gts').set({
-    entriesCreated,
-    entriesCompleted,
-    upToDate: true
-  })
+  try {
+    await db.collection('users').doc(userId).collection('adventureLog').doc('gts').set({
+      entriesCreated,
+      entriesCompleted,
+      upToDate: true
+    })
+  } catch (e) {
+    console.error(`For user ${userId} we cannot write ${entriesCompleted.length}` +
+      ` and ${entriesCreated.length} data`)
+    if (entriesCompleted.length > 100) {
+      // Splice this data
+      await db.collection('users').doc(userId).collection('adventureLog').doc('gts').set({
+        entriesCreated,
+        entriesCompleted: entriesCompleted.splice(0, 100),
+        upToDate: true
+      })
+    }
+  }
 
   return {
     entriesCreated,
