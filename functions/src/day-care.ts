@@ -215,8 +215,10 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   if (!currentBadges.includes(speciesId)) {
     throw new functions.https.HttpsError('not-found', 'You do not have that Pokemon.')
   }
-  if (item && !items[item] || items[item] <= 0) {
-    throw new functions.https.HttpsError('not-found', 'You do not have that item.')
+  if (item !== undefined) {
+    if (!items[item] || items[item] <= 0) {
+      throw new functions.https.HttpsError('not-found', 'You do not have that item.')
+    }
   }
 
   // Grab the last player's Pokemon to use as the mother (sans-Ditto)
@@ -342,8 +344,11 @@ exports.daycare = functions.https.onCall(async (data, context) => {
 
   // Insert data back to user doc
   await db.runTransaction(async transaction => {
-    if (!eggs) eggs = []
-    eggs.push(egg)
+    if (!eggs || !Array.isArray(eggs)) {
+      eggs = [egg]
+    } else {
+      eggs.push(egg)
+    }
     await transaction.update(userRef, {
       eggs, items
     })
