@@ -32,7 +32,7 @@ export const RATES: Rate = {
   },
   safariball: {
     price: 2,
-    buy: true, sell: true
+    buy: false, sell: true
   },
   ultraball: {
     price: 8,
