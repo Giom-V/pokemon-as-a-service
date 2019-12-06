@@ -179,7 +179,9 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   }
   html += `</p>`
 
-  await db.runTransaction(async (_) => {
+  const tResult = await db.runTransaction(async (transaction) => {
+    const lottoTDoc = await transaction.get(lottoDoc.ref)
+    const userDoc = await transaction.get(db.collection('users').doc(userId))
     let draws = []
     let matches = (matchCountMax >= 2) ? 1 : 0
     let sum = matchCountMax
@@ -188,7 +190,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
       draws.push(userId)
       matches += lottoDoc.data().matches
       sum += lottoDoc.data().sum
-      await db.collection('lottery').doc(lottoDbId).update({
+      await transaction.update(lottoTDoc.ref, {
         ticket,
         draws,
         matches,
@@ -197,7 +199,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
       })
     } else {
       draws.push(userId)
-      await db.collection('lottery').doc(lottoDbId).set({
+      await transaction.set(lottoTDoc.ref, {
         ticket,
         draws,
         matches,
@@ -207,16 +209,27 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
     }
 
     if (item) {
-      const userDoc = await db.collection('users').doc(userId).get()
       const {items} = userDoc.data()
       if (items[item]) {
         items[item]++
       } else {
         items[item] = 1
       }
-      await db.collection('users').doc(userId).update({ items })
+      try {
+        await transaction.update(userDoc.ref, { items })
+      } catch (e) {
+        console.error(e)
+        return {
+          html: `There was an error rewarding you with ${item}: ${e}`
+        }
+      }
     }
+    return {html: ''}
   })
+
+  if (tResult.html) {
+    html += tResult.html
+  }
 
   return {
     matchCountMax,
@@ -296,6 +309,7 @@ interface RadioQuizDoc {
 
 // Mirror from dowsing-machine.ts
 import { CLEAR_BELL, radioQuizHiddenIds, gameConfigLoad } from './game-config'
+import { POINT_CONVERSION_COMPRESSED } from 'constants';
 
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
@@ -322,7 +336,6 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
   if (answer === docData.answer) {
     // Mark hidden item
     hiddenItemsFound.push(hiddenItem)
-    await db.collection('users').doc(userId).update({ hiddenItemsFound })
 
     // The prizes you may win depend on the day of the week
     const prize = (() => {
@@ -340,8 +353,16 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
         return randomPrize
       }
     })()
-    await db.collection('users').doc(userId).update({ items, hiddenItemsFound })
-    await doc.ref.update({ correct: docData.correct + 1 })
+    try {
+      await db.collection('users').doc(userId).update({ items, hiddenItemsFound })
+    } catch (e) {
+      console.error(`Cannot give prize to ${userId}`, e)
+    }
+    try {
+      await doc.ref.update({ correct: docData.correct + 1 })
+    } catch (e) {
+      console.error('Cannot update quiz correctness', e)
+    }
 
     return {
       html: `${Sprite.img(Sprite.item(prize))}<br>` +
@@ -349,7 +370,11 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
     }
   }
 
-  await doc.ref.update({ wrong: docData.wrong + 1 })
+  try {
+    await doc.ref.update({ wrong: docData.wrong + 1 })
+  } catch (e) {
+    console.error('Cannot update quiz wrongness', e)
+  }
   return {
     html: `Sorry, that was the wrong answer! That's all the time we have this week. Try again next time.`
   }
