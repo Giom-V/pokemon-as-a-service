@@ -24,7 +24,7 @@ const BATTLE_TIERS = {
     'potw-108', 'potw-110', 'potw-112', 'potw-113', 'potw-114', 'potw-115', 'potw-117', 'potw-119',
     'potw-121', 'potw-122', 'potw-123', 'potw-124', 'potw-125', 'potw-126', 'potw-127', 'potw-128',
     'potw-130', 'potw-131', 'potw-134', 'potw-135', 'potw-136', 'potw-137', 'potw-139', 'potw-141',
-    'potw-142', 'potw-143', 'potw-144', 'potw-145', 'potw-146', 'potw-149', 'potw-154', 'potw-157',
+    'potw-142', 'potw-143', 'potw-144', 'potw-145', 'potw-146', 'potw-149', 'potw-151', 'potw-154', 'potw-157',
     'potw-160', 'potw-162', 'potw-164', 'potw-166', 'potw-168', 'potw-169', 'potw-171', 'potw-176',
     'potw-178', 'potw-181', 'potw-182', 'potw-184', 'potw-185', 'potw-186', 'potw-189', 'potw-190',
     'potw-192', 'potw-193', 'potw-195', 'potw-196', 'potw-197', 'potw-198', 'potw-199', 'potw-200',
@@ -119,7 +119,32 @@ class BattleStadium extends PolymerElement {
           padding-bottom: 16px;
           width: 400px;
         }
+
+        #results, #card-record {
+          display: none;
+        }
+
+        :host(.battle-complete) div #pokemon, :host(.battle-fail) div #pokemon {
+          display: none;
+        }
+
+        :host(.battle-complete) div #preliminary, :host(.battle-fail) div #preliminary {
+          display: none;
+        }
+
+        :host(.battle-complete) div #results, :host(.battle-fail) div #results {
+          display: block;
+        }
+
+        :host(.battle-fail) div #hpbar-species,
+        :host(.battle-fail) div #hpbar-opponent,
+        :host(.battle-fail) div #match-log,
+        :host(.battle-fail) div #match-record {
+          display: none;
+        }
       </style>
+
+      <div>
 
       <div class="card" id="preliminary">
         <h1>Battle Stadium</h1>
@@ -150,7 +175,7 @@ class BattleStadium extends PolymerElement {
         <br><span id="picker-msg"></span>
       </div>
 
-      <div class="card" style="display: none" id="results">
+      <div class="card" id="results">
         <h1>Match Results</h1>
         <div id="match-spoiler"></div>
         <div id="match-prize"></div>
@@ -165,11 +190,14 @@ class BattleStadium extends PolymerElement {
         <img class="badge" id="match-opponent" />
         <div id="match-log"></div>
         <span id="match-record"></span>
+        <paper-button raised id="match-reset">Reset</paper-button>
       </div>
 
-      <div class="card" style="display: none" id="card-record">
+      <div class="card" id="card-record">
         <h2 id="card-record-record"></h2>
         <p id="card-record-list"></p>
+      </div>
+
       </div>
     `;
   }
@@ -184,11 +212,16 @@ class BattleStadium extends PolymerElement {
     this.$.pokemon.update(data, this.pokemon)
     this.$.pokemon.useFilter(BATTLE_TIERS.Traditional)
     this.$.bag.update(data)
+    this.useCssClasses = data.settings.flagReset
+    if (this.useCssClasses) {
+      this.$['match-reset'].style.display = 'block'
+    } else {
+      this.$['match-reset'].style.display = 'none'
+    }
   }
 
   performBattle() {
     if (!this.$.pokemon.selected) return
-    this.$['pokemon'].style.display = 'none'
     this.$['start-battle'].disabled = true
     this.$['start-battle'].innerText = 'Sending...'
     console.log(`Sending ${this.$.pokemon.selected}`)
@@ -213,9 +246,14 @@ class BattleStadium extends PolymerElement {
 
     firebase.functions().httpsCallable('battle_stadium')(requestData)
     .then(res => {
+      if (this.useCssClasses) {
+        this.classList.add('battle-complete')
+      } else {
+        this.$['pokemon'].style.display = 'none'
+        this.$['preliminary'].style.display = 'none'
+        this.$['results'].style.display = 'block'
+      }
       this.$['start-battle'].innerText = 'Results Below'
-      this.$['preliminary'].style.display = 'none'
-      this.$['results'].style.display = 'block'
       if (res.data.match.result === 1) {
         this.$['match-spoiler'].innerText = 'You were victorious!'
       } else if (res.data.match.result === 2) {
@@ -255,13 +293,19 @@ class BattleStadium extends PolymerElement {
       console.log(res.data)
       this.$['start-battle'].disabled = false
     }).catch(err => {
+      if (this.useCssClasses) {
+        this.classList.add('battle-fail')
+      } else {
+        this.$['pokemon'].style.display = 'none'
+        this.$['preliminary'].style.display = 'none'
+        this.$['results'].style.display = 'block'
+        this.$['hpbar-species'].style.display = 'none'
+        this.$['hpbar-opponent'].style.display = 'none'
+        this.$['match-log'].style.display = 'none'
+        this.$['match-record'].style.display = 'none'
+      }
       this.$['start-battle'].innerText = 'Error'
-      this.$['results'].style.display = 'block'
       this.$['match-spoiler'].innerText = err
-      this.$['hpbar-species'].style.display = 'none'
-      this.$['hpbar-opponent'].style.display = 'none'
-      this.$['match-log'].style.display = 'none'
-      this.$['match-record'].style.display = 'none'
       this.$['start-battle'].disabled = false
     })
   }
@@ -310,6 +354,14 @@ class BattleStadium extends PolymerElement {
         this.$.pokemon.multiple = false
         this.$.bag.multiple = false
       }
+    }
+
+    this.$['match-reset'].onclick = () => {
+      this.classList.remove('battle-complete')
+      this.classList.remove('battle-fail')
+      this.$['pokemon'].reset()
+      this.$['bag'].reset()
+      this.$['start-battle'].innerText = 'Battle'
     }
 
     this.$.pokemon.customListener = () => {

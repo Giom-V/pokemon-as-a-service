@@ -68,6 +68,11 @@ class GameCornerLottery extends PolymerElement {
         this.$.draw.disabled = false;
       } catch (e) {
         this.$.results.innerText = 'Something went wrong. ' + e
+      } finally {
+        // Reset button
+        setTimeout(() => {
+          this.$.draw.disabled = false;
+        }, 5000)
       }
     }
 

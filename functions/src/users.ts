@@ -48,7 +48,7 @@ exports.create_user = functions.https.onCall(async (_, context) => {
 
 exports.settings = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {union, pokeindex} = data
+  const {union, pokeindex, flagReset} = data
 
   const usersRef = db.collection('users').doc(userId);
   if (union !== undefined) {
@@ -139,6 +139,16 @@ exports.settings = functions.https.onCall(async (data, context) => {
   if (pokeindex !== undefined) {
     await usersRef.update({
       'settings.pokeindex': pokeindex
+    })
+
+    return {
+      html: 'ok'
+    }
+  }
+
+  if (flagReset !== undefined) {
+    await usersRef.update({
+      'settings.flagReset': flagReset
     })
 
     return {

@@ -80,7 +80,40 @@ class BattleBox extends PolymerElement {
           padding-bottom: 16px;
           width: 400px;
         }
+
+        #results, #card-record {
+          display: none;
+        }
+
+        :host(.battle-complete) div #pokemon {
+          display: none;
+        }
+
+        :host(.battle-complete) div #preliminary, :host(.battle-fail) div #preliminary {
+          display: none;
+        }
+
+        :host(.battle-fail) div #pokemon {
+          display: none;
+        }
+
+        :host(.battle-complete) div #results, :host(.battle-fail) div #results {
+          display: block;
+        }
+
+        :host(.battle-complete) div #match-record {
+          display: block;
+        }
+
+        :host(.battle-fail) div #hpbar-species,
+        :host(.battle-fail) div #hpbar-opponent,
+        :host(.battle-fail) div #match-log
+        :host(.battle-fail) div #match-record {
+          display: none;
+        }
       </style>
+
+      <div>
 
       <div class="card" id="preliminary">
         <h1>Battle Box</h1>
@@ -108,7 +141,6 @@ class BattleBox extends PolymerElement {
                 <li>Baby Pokemon</li>
                 <li>Ditto</li>
                 <li>Mewtwo</li>
-                <li>Mew</li>
                 <li>Wobbuffet</li>
             </ul>
 
@@ -125,7 +157,7 @@ class BattleBox extends PolymerElement {
         </small>
       </div>
 
-      <div class="card" style="display: none" id="results">
+      <div class="card" id="results">
         <h1>Match Results</h1>
         <div id="match-spoiler"></div>
         <div id="match-prize"></div>
@@ -140,11 +172,14 @@ class BattleBox extends PolymerElement {
         <img class="badge" id="match-opponent" />
         <div id="match-log"></div>
         <span id="match-record"></span>
+        <paper-button raised id="match-reset">Reset</paper-button>
       </div>
 
-      <div class="card" style="display: none" id="card-record">
+      <div class="card" id="card-record">
         <h2 id="card-record-record"></h2>
         <p id="card-record-list"></p>
+      </div>
+
       </div>
     `;
   }
@@ -156,6 +191,12 @@ class BattleBox extends PolymerElement {
     }
     this.$.pokemon.update(data, this.pokemon)
     this.$.pokemon.useFilter(this.validPokemon)
+    this.useCssClasses = data.settings.flagReset
+    if (this.useCssClasses) {
+      this.$['match-reset'].style.display = 'block'
+    } else {
+      this.$['match-reset'].style.display = 'none'
+    }
   }
 
   getRecord() {
@@ -175,7 +216,6 @@ class BattleBox extends PolymerElement {
   performBattle() {
     if (!this.$.pokemon.selected) return
 
-    this.$['pokemon'].style.display = 'none'
     this.$['start-battle'].disabled = true
     this.$['start-battle'].innerText = 'Sending...'
     console.log(`Sending ${this.$.pokemon.selected}`)
@@ -183,9 +223,16 @@ class BattleBox extends PolymerElement {
       species: this.$.pokemon.selected
     })
     .then(res => {
+      if (this.useCssClasses) {
+        this.classList.add('battle-complete')
+      } else {
+        this.$['pokemon'].style.display = 'none'
+        this.$['preliminary'].style.display = 'none'
+        this.$['results'].style.display = 'block'
+        this.$['match-record'].style.display = 'block'
+      }
       this.$['start-battle'].innerText = 'Results Below'
-      this.$['preliminary'].style.display = 'none'
-      this.$['results'].style.display = 'block'
+
       if (res.data.match.matchResult === 1) {
         this.$['match-spoiler'].innerText = 'You were victorious!'
       } else if (res.data.match.matchResult === 2) {
@@ -215,18 +262,22 @@ class BattleBox extends PolymerElement {
       this.$['match-species'].src = Sprite.pkmn(res.data.species)
       this.$['match-opponent'].src = Sprite.pkmn(res.data.opponent)
       this.$['match-log'].innerText = res.data.match.matchLog
-      this.$['match-record'].style.display = 'block'
       this.$['match-record'].innerText = res.data.record
       console.log(res.data)
       this.$['start-battle'].disabled = false
     }).catch(err => {
+      if (this.useCssClasses) {
+        this.classList.remove('battle-complete')
+        this.classList.add('battle-fail')
+      } else {
+        this.$['results'].style.display = 'block'
+        this.$['hpbar-species'].style.display = 'none'
+        this.$['hpbar-opponent'].style.display = 'none'
+        this.$['match-log'].style.display = 'none'
+        this.$['match-record'].style.display = 'none'
+      }
       this.$['start-battle'].innerText = 'Error'
-      this.$['results'].style.display = 'block'
       this.$['match-spoiler'].innerText = err
-      this.$['hpbar-species'].style.display = 'none'
-      this.$['hpbar-opponent'].style.display = 'none'
-      this.$['match-log'].style.display = 'none'
-      this.$['match-record'].style.display = 'none'
       this.$['start-battle'].disabled = false
     })
   }
@@ -242,6 +293,13 @@ class BattleBox extends PolymerElement {
     }
     this.$['start-battle'].onclick = () => {
       this.performBattle()
+    }
+
+    this.$['match-reset'].onclick = () => {
+      this.classList.remove('battle-complete')
+      this.classList.remove('battle-fail')
+      this.$['pokemon'].reset()
+      this.$['start-battle'].innerText = 'Battle'
     }
 
     fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/battle_box_leaderboard', {
@@ -351,6 +409,7 @@ class BattleBox extends PolymerElement {
         'potw-145',
         'potw-146',
         'potw-149', // 79 total
+        'potw-151',
         'potw-154',
         'potw-157',
         'potw-160',

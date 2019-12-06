@@ -89,9 +89,18 @@ class TrainerCard extends PolymerElement {
       </div>
 
       <div class="card">
+        <h1>Feature Flags</h1>
+        <p>
+          Try out the latest features before they roll out to everyone.
+
+          <paper-toggle-button id="flag-reset">Reset button after using battle modes</paper-toggle-button>
+        </p>
+      </div>
+
+      <div class="card">
         <h1>Adventure Log</h1>
         <p>
-        If something is behaving strangely you can delete your Adventure Log, a cached version
+        If something is behaving strangely you can delete your Adventure Log, a cloned version
         of user-generated activities. Once cleared, visiting certain pages will regenerate the
         data. For example, after clearing your trade history, visiting your trade history will
         grab the canonical list of trades and recreate the cache. Please use this sparingly,
@@ -130,6 +139,10 @@ class TrainerCard extends PolymerElement {
 
     if (this.settings.pokeindex) {
       this.$['pokeindex'].checked = this.settings.pokeindex
+    }
+
+    if (this.settings.flagReset) {
+      this.$['flag-reset'].checked = this.settings.flagReset
     }
 
     if (this.settings.trainerClass) {
@@ -227,6 +240,16 @@ class TrainerCard extends PolymerElement {
       try {
         await firebase.functions().httpsCallable('settings')({
           pokeindex: this.$['pokeindex'].checked
+        })
+      } catch (e) {
+        console.error('Error')
+      }
+    }
+
+    this.$['flag-reset'].onclick = async () => {
+      try {
+        await firebase.functions().httpsCallable('settings')({
+          flagReset: this.$['flag-reset'].checked
         })
       } catch (e) {
         console.error('Error')
