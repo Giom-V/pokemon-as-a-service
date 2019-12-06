@@ -13,10 +13,12 @@ interface AbilityDex {
 }
 
 const nop = () => { return { msg: [] }}
-const BURN_25 = (_, target) => {
-  if (Math.random() < 0.25) {
-    return APPLY_STATUS(target, StatusMap.Burn,
-      `${target.species} was burned!`)
+const BURN_25 = (_, target: Pokemon) => {
+  if (target.type1 !== 'Fire' || target.type2 !== 'Fire') {
+    if (Math.random() < 0.25) {
+      return APPLY_STATUS(target, StatusMap.Burn,
+        `${target.species} was burned!`)
+    }
   }
   return { msg: [] }
 }
@@ -33,10 +35,12 @@ const FLINCH_25 = (_, target) => {
   }
   return { msg: [] }
 }
-const FREEZE_25 = (_, target) => {
-  if (Math.random() < 0.25) {
-    return APPLY_STATUS(target, StatusMap.Frozen,
-      `${target.species} became frozen!`)
+const FREEZE_25 = (_, target: Pokemon) => {
+  if (target.type1 !== 'Ice' && target.type2 !== 'Ice') {
+    if (Math.random() < 0.25) {
+      return APPLY_STATUS(target, StatusMap.Frozen,
+        `${target.species} became frozen!`)
+    }
   }
   return { msg: [] }
 }
@@ -47,17 +51,21 @@ const PARALYZE_25 = (_, target) => {
   }
   return { msg: [] }
 }
-const POISON_25 = (_, target) => {
-  if (Math.random() < 0.25) {
-    return APPLY_STATUS(target, StatusMap.Poison,
-      `${target.species} was poisoned!`)
+const POISON_25 = (_, target: Pokemon) => {
+  if (target.type1 !== 'Poison' && target.type2 !== 'Poison') {
+    if (Math.random() < 0.25) {
+      return APPLY_STATUS(target, StatusMap.Poison,
+        `${target.species} was poisoned!`)
+    }
   }
   return { msg: [] }
 }
 const POISON_50 = (_, target) => {
-  if (Math.random() < 0.5) {
-    return APPLY_STATUS(target, StatusMap.Poison,
-      `${target.species} was poisoned!`)
+  if (target.type1 !== 'Poison' && target.type2 !== 'Poison') {
+    if (Math.random() < 0.5) {
+      return APPLY_STATUS(target, StatusMap.Poison,
+        `${target.species} was poisoned!`)
+    }
   }
   return { msg: [] }
 }
@@ -174,6 +182,7 @@ const FORCE_CONSUME = (caster, target, move) => {
 const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
   if (!target.status) {
     target.status = {...status}
+    status.onActivation(target)
     if (msg) return { msg: [msg] }
   }
   return { msg: [] }
@@ -181,6 +190,7 @@ const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
 const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string) => {
   if (!target.tempStatus) {
     target.tempStatus = {...status}
+    status.onActivation(target)
     if (msg) return { msg: [msg] }
   }
   return { msg: [] }
@@ -990,7 +1000,7 @@ export const Movepool: Movepool = {
     power: 1,
     type: 'Normal',
     onBeforeMove: (caster, _, move) => {
-      if (caster.heldItem && !caster.heldItem.consumed) {
+      if (caster.heldItem && !caster.heldItemConsumed) {
         if (caster.heldItem.name === 'pomeg' || caster.heldItem.name === 'kelpsy') {
           move.power *= 2
         }
@@ -1396,7 +1406,6 @@ export const Inventory: Inventory = {
   /* TYPE-BOOSTING ITEMS */
   blackbelt: {
     name: 'Black Belt',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1407,7 +1416,6 @@ export const Inventory: Inventory = {
   },
   blackglasses: {
     name: 'Black Glasses',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1418,7 +1426,6 @@ export const Inventory: Inventory = {
   },
   charcoal: {
     name: 'Charcoal',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1429,7 +1436,6 @@ export const Inventory: Inventory = {
   },
   dragonfang: {
     name: 'Dragon Fang',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1440,7 +1446,6 @@ export const Inventory: Inventory = {
   },
   hardstone: {
     name: 'Hard Stone',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1451,7 +1456,6 @@ export const Inventory: Inventory = {
   },
   magnet: {
     name: 'Magnet',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1462,7 +1466,6 @@ export const Inventory: Inventory = {
   },
   metalcoat: {
     name: 'Metal Coat',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1473,7 +1476,6 @@ export const Inventory: Inventory = {
   },
   miracleseed: {
     name: 'Miracle Seed',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1484,7 +1486,6 @@ export const Inventory: Inventory = {
   },
   mysticwater: {
     name: 'Mystic Water',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1495,7 +1496,6 @@ export const Inventory: Inventory = {
   },
   nevermeltice: {
     name: 'Never-Melt Ice',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1506,7 +1506,6 @@ export const Inventory: Inventory = {
   },
   poisonbarb: {
     name: 'Poison Barb',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1517,7 +1516,6 @@ export const Inventory: Inventory = {
   },
   sharpbeak: {
     name: 'Sharp Beak',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1528,7 +1526,6 @@ export const Inventory: Inventory = {
   },
   silkscarf: {
     name: 'Silk Scarf',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1539,7 +1536,6 @@ export const Inventory: Inventory = {
   },
   silverpowder: {
     name: 'Silver Powder',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1550,7 +1546,6 @@ export const Inventory: Inventory = {
   },
   softsand: {
     name: 'Soft Sand',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1561,7 +1556,6 @@ export const Inventory: Inventory = {
   },
   spelltag: {
     name: 'Spell Tag',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1572,7 +1566,6 @@ export const Inventory: Inventory = {
   },
   twistedspoon: {
     name: 'Twisted Spoon',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
@@ -1584,7 +1577,6 @@ export const Inventory: Inventory = {
   /* BERRIES */
   chilan: {
     name: 'Chilan Berry',
-    consumed: false,
     onBattleStart: nop,
     onTargetMove: function (_, __, move) {
       if (move.type === 'Normal' && !this.consumed) {
@@ -1602,7 +1594,6 @@ export const Inventory: Inventory = {
   /* OTHER HELD ITEMS */
   lifeorb: {
     name: 'Life Orb',
-    consumed: false,
     onCasterMove: (caster, _, move) => {
       move.power *= 1.25
       caster.currentHp -= caster.totalHp / 10
@@ -1614,7 +1605,6 @@ export const Inventory: Inventory = {
   },
   scopelens: {
     name: 'Scope Lens',
-    consumed: false,
     onBattleStart: nop,
     onCasterMove: (_, __, move) => {
       move.criticalHit *= 2

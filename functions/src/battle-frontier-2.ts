@@ -400,6 +400,7 @@ interface PokemonDoc {
 export interface Pokemon extends PokemonDoc {
   ability?: Ability
   heldItem?: Item
+  heldItemConsumed: boolean
   currentHp: number
   totalHp: number
   status?: Status
@@ -430,11 +431,10 @@ export interface Move {
 
 export interface Item {
   name: string
-  consumed: boolean
-  onBattleStart: (caster: Pokemon, target: Pokemon) => Log
-  onCasterMove:  (caster: Pokemon, target: Pokemon, move: Move) => Log
-  onTargetMove:  (caster: Pokemon, target: Pokemon, move: Move) => Log
-  onTurnEnd:     (caster: Pokemon) => Log
+  onBattleStart: (caster: Pokemon, target: Pokemon, consumed: boolean) => Log
+  onCasterMove:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean) => Log
+  onTargetMove:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean) => Log
+  onTurnEnd:     (caster: Pokemon, consumed: boolean) => Log
 }
 
 interface WeatherEvent {
@@ -549,11 +549,11 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   const casterItem = caster.heldItem
   const targetItem = target.heldItem
   // TODO Do consumption check
-  if (casterItem && !casterItem.consumed) {
-    log.push(casterItem.onCasterMove(caster, target, move))
+  if (casterItem && !caster.heldItemConsumed) {
+    log.push(casterItem.onCasterMove(caster, target, move, caster.heldItemConsumed))
   }
-  if (targetItem && !targetItem.consumed) {
-    log.push(targetItem.onTargetMove(caster, target, move))
+  if (targetItem && !target.heldItemConsumed) {
+    log.push(targetItem.onTargetMove(caster, target, move, target.heldItemConsumed))
   }
   if (field.weather) {
     log.push(field.weather.onCasterMove(caster, target))
@@ -679,8 +679,8 @@ function turn(players: Pokemon[], opponents: Pokemon[], field: Field): Log {
 
   // Turn ends
   speedAlignedBattlers.forEach(caster => {
-    if (caster.heldItem) {
-      log.push(caster.heldItem.onTurnEnd(caster))
+    if (caster.heldItem && !caster.heldItemConsumed) {
+      log.push(caster.heldItem.onTurnEnd(caster, caster.heldItemConsumed))
     }
     if (caster.status) {
       log.push(caster.status.onTurnEnd(caster))
@@ -731,7 +731,7 @@ function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
     }
     if (pkmn.heldItem) {
       for (const oppo of opponents) {
-        log.push(pkmn.heldItem.onBattleStart(pkmn, oppo))
+        log.push(pkmn.heldItem.onBattleStart(pkmn, oppo, false))
       }
     }
   }
@@ -743,7 +743,7 @@ function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
     }
     if (pkmn.heldItem) {
       for (const oppo of players) {
-        log.push(pkmn.heldItem.onBattleStart(pkmn, oppo))
+        log.push(pkmn.heldItem.onBattleStart(pkmn, oppo, false))
       }
     }
   }
@@ -829,7 +829,8 @@ async function matchup(players: string[], heldItems: string[], opponents: string
         }
       })(),
       moveSecondary: Movepool[data.moveSupport] || Movepool.Splash,
-      heldItem: {...Inventory[heldItems[index]]}
+      heldItem: Inventory[heldItems[index]],
+      heldItemConsumed: false
     }
     return pkmn
   })
@@ -848,7 +849,8 @@ async function matchup(players: string[], heldItems: string[], opponents: string
         }
       })(),
       moveSecondary: Movepool[data.moveSupport] || Movepool.Splash,
-      heldItem: {...Inventory[oppoHeld[index]]}
+      heldItem: Inventory[oppoHeld[index]],
+      heldItemConsumed: false
     }
     return pkmn
   })
@@ -881,84 +883,22 @@ const PRIZES_TYPE_ITEMS_B = [
 
 const PRIZES_TYPE_ITEMS = [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B]
 
-const PRIZES = [
-  /* TIER Z */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER Y */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER X */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER W */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER V */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER U */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER T */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER S */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER R */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER Q */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER P */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER O */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER M */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER N */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER L */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER K */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER J */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER I */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER H */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER G */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER F */ [
-    ...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER E */ [
-    ...PRIZES_BALLS_C, ...PRIZES_BALLS_B, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER D */ [
-    ...PRIZES_BALLS_C, ...PRIZES_BALLS_B, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER C */ [
-    ...PRIZES_BALLS_A, ...PRIZES_BALLS_B, ...PRIZES_TYPE_ITEMS
-  ],
-  /* TIER B */ [...PRIZES_BALLS_A, ...PRIZES_TYPE_ITEMS ],
-  /* TIER A */ [
-    'pokeball', ...PRIZES_TYPE_ITEMS_A
-  ],
-]
+const PRIZES = [{
+  wins: -1,
+  items: ['pokeball']
+}, {
+  wins: 6,
+  items: ['pokeball', ...PRIZES_TYPE_ITEMS_A]
+}, {
+  wins: 24,
+  items: [...PRIZES_BALLS_A, ...PRIZES_TYPE_ITEMS]
+}, {
+  wins: 48,
+  items: [...PRIZES_BALLS_A, ...PRIZES_BALLS_B, ...PRIZES_TYPE_ITEMS]
+}, {
+  wins: 96,
+  items: [...PRIZES_BALLS_C, PRIZES_TYPE_ITEMS]
+}]
 
 // TODO Migrate to shared export
 const BATTLE_TIERS = {
@@ -1070,6 +1010,10 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   const {opponent, oppoHeldItems} = await (async () => {
     if (practice) {
       // FIXME at some point improve the slicing
+      if (species.length < 2) {
+        throw new functions.https.HttpsError('not-found',
+          'Practice battles now require you to select both your Pokemon and your opponent from your collection.')
+      }
       const opponent = [species[1]]
       const oppoHeldItems = [heldItems[1]]
       return {opponent, oppoHeldItems}
@@ -1134,11 +1078,10 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     // Award a prize to the user based on their total win count
     const userWins = battleStadiumRecord[1]
 
-    for (let i = 0; i < TIERS.length; i++) {
-      const winCount = TIERS[i]
-      if (userWins >= winCount) {
-        prize = randomItem(PRIZES[i])
-        console.log(`${battleRef.id} ${userId} ${userWins} => ${prize} for ${winCount}`)
+    for (const prizeTier of PRIZES) {
+      if (userWins >= prizeTier.wins) {
+        prize = randomItem(prizeTier.items)
+        console.log(`${battleRef.id} ${userId} ${userWins} => ${prize} for ${prizeTier.wins}`)
         break
       }
     }
