@@ -85,7 +85,7 @@ async function listMajors(auth) {
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 65; i++) {
+  for (let i = 1; i <= 69; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -338,8 +338,7 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
 
   let output = ''
   const mailingListIds = {  // Update as needed
-    'potw-066': 'Machop',
-    'potw-067': 'Machoke',
+    'potw-068': 'Machamp',
   }
 
   for (const [mailingListId, mailingListSubject] of Object.entries(mailingListIds)) {
@@ -428,7 +427,7 @@ exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 1-7 */1 
 })
 
 // Run every Wednesday
-exports.admin_forbes = functions.pubsub.schedule('0 0 * * 3').onRun(async() => {
+exports.admin_forbes_cron = functions.pubsub.schedule('0 0 * * 3').onRun(async() => {
   const {RATES} = require('./mart')
   
   const querySnapshot = await db.collection('users').get()
