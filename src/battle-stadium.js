@@ -192,12 +192,26 @@ class BattleStadium extends PolymerElement {
     this.$['start-battle'].disabled = true
     this.$['start-battle'].innerText = 'Sending...'
     console.log(`Sending ${this.$.pokemon.selected}`)
-    firebase.functions().httpsCallable('battle_stadium')({
-      species: [this.$.pokemon.selected],
-      heldItems: [this.$.bag.selected],
-      tier: this.$.tiers.selectedItem.innerText,
-      practice: this.$['toggle-practice'].checked
-    })
+
+    const requestData = (() => {
+      if (typeof this.$.pokemon.selected === 'string') {
+        return {
+          species: [this.$.pokemon.selected],
+          heldItems: [this.$.bag.selected],
+          tier: this.$.tiers.selectedItem.innerText,
+          practice: this.$['toggle-practice'].checked
+        }
+      } else {
+        return {
+          species: this.$.pokemon.selected,
+          heldItems: this.$.bag.selected,
+          tier: this.$.tiers.selectedItem.innerText,
+          practice: this.$['toggle-practice'].checked
+        }
+      }
+    })()
+
+    firebase.functions().httpsCallable('battle_stadium')(requestData)
     .then(res => {
       this.$['start-battle'].innerText = 'Results Below'
       this.$['preliminary'].style.display = 'none'
@@ -208,7 +222,7 @@ class BattleStadium extends PolymerElement {
         this.$['match-spoiler'].innerText = 'You whited out!'
       } else {
         // 3
-        this.$['match-spoiler'].innerText = 'You and the other trainer run out of time!'
+        this.$['match-spoiler'].innerText = `(${res.data.match.result}) You and the other trainer run out of time!`
       }
       if (!res.data.record) {
         this.$['match-spoiler'].innerText += ' This was a practice match, so it does not count towards your record.'
@@ -231,8 +245,8 @@ class BattleStadium extends PolymerElement {
         this.$['hp-opponent'].style.backgroundColor = 'orange'
       }
 
-      this.$['match-species'].src = Sprite.pkmn(res.data.species)
-      this.$['match-opponent'].src = Sprite.pkmn(res.data.opponent)
+      this.$['match-species'].src = Sprite.pkmn(res.data.species[0])
+      this.$['match-opponent'].src = Sprite.pkmn(res.data.opponent[0])
       this.$['match-log'].innerText = res.data.match.msg.join('\n')
       if (res.data.record) {
         this.$['match-record'].style.display = 'block'

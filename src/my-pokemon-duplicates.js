@@ -68,23 +68,29 @@ class MyPokemonDuplicates extends PolymerElement {
     if (this.$.pokemon.selected.length === 0) return
 
     const select = this.$.pokemon.selected
-    const text = select.map(badge => this.pokemon[badge].species).join(', ')
+    const text = select.slice(0, 5).map(badge => this.pokemon[badge].species).join(', ')
 
     document.getElementById('release-dialog').open();
     if (this.$.pokemon.selected.length === 1) {
+      document.getElementById('release-title').innerText = this.pokemon[select].species;
       document.getElementById('release-text').innerHTML = 'Release this Pokemon?';
       // Marie Kondo easter egg
       if (Math.random() < 0.5) { // 50% of the time
         document.getElementById('release-text').innerHTML = 'Does this Pokemon spark joy?';
       }
       document.getElementById('release-img').src = Sprite.pkmn(select[0])
+    } else if (this.$.pokemon.selected.length <= 5) {
+      document.getElementById('release-text').innerText = text;
+      document.getElementById('release-title').innerHTML =
+        `Release ${this.$.pokemon.selected.length} Pokemon?`
+      document.getElementById('release-img').src = Sprite.item('pokeball')
     } else {
-      document.getElementById('release-text').innerHTML =
+      document.getElementById('release-text').innerText = `${text}, and others`;
+      document.getElementById('release-title').innerHTML =
         `Release ${this.$.pokemon.selected.length} Pokemon?`
       document.getElementById('release-img').src = Sprite.item('pokeball')
     }
 
-    document.getElementById('release-title').innerText = text;
     document.getElementById('release-confirm').style.display = 'block';
     document.getElementById('release-dismiss').innerText = 'Cancel';
 
