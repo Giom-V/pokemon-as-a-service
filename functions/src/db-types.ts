@@ -59,3 +59,11 @@ export interface MysteryGiftItemDoc {
 export interface UnownDoc {
   unown: true
 }
+
+export interface RadioQuizDoc {
+  answer: string
+  correct: number
+  options: string[]
+  question: string
+  wrong: number
+}
