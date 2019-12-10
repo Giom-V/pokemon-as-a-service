@@ -338,7 +338,7 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
 
   let output = ''
   const mailingListIds = {  // Update as needed
-    'potw-068': 'Machamp',
+    'potw-069': 'Bellsprout',
   }
 
   for (const [mailingListId, mailingListSubject] of Object.entries(mailingListIds)) {
@@ -395,27 +395,27 @@ exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 1-7 */1 
     if (!hiddenItemsFound || !currentBadges) continue;
 
     if (!currentBadges.includes('potw-150') && hiddenItemsFound.includes(MEWTWO)) {
-      console.warn('User got rid of Mewtwo')
+      console.info('User got rid of Mewtwo')
       needsUpdate = true
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(MEWTWO), 1)
     }
     if (!currentBadges.includes('potw-151') && hiddenItemsFound.includes(MEW)) {
-      console.warn('User got rid of Mew')
+      console.info('User got rid of Mew')
       needsUpdate = true
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(MEW), 1)
     }
     if (!currentBadges.includes('potw-249') && hiddenItemsFound.includes(LUGIA)) {
-      console.warn('User got rid of Lugia')
+      console.info('User got rid of Lugia')
       needsUpdate = true
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(LUGIA), 1)
     }
     if (!currentBadges.includes('potw-250') && hiddenItemsFound.includes(HO_OH)) {
-      console.warn('User got rid of Ho-Oh')
+      console.info('User got rid of Ho-Oh')
       needsUpdate = true
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(HO_OH), 1)
     }
     if (!currentBadges.includes('potw-251') && hiddenItemsFound.includes(GS_BALL)) {
-      console.warn('User got rid of Celebi')
+      console.info('User got rid of Celebi')
       needsUpdate = true
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(GS_BALL), 1)
     }
