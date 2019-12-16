@@ -309,7 +309,6 @@ interface RadioQuizDoc {
 
 // Mirror from dowsing-machine.ts
 import { CLEAR_BELL, radioQuizHiddenIds, gameConfigLoad } from './game-config'
-import { POINT_CONVERSION_COMPRESSED } from 'constants';
 
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid

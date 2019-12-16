@@ -93,7 +93,15 @@ class TrainerCard extends PolymerElement {
         <p>
           Try out the latest features before they roll out to everyone.
 
-          <paper-toggle-button id="flag-reset">Reset button after using battle modes</paper-toggle-button>
+          <paper-toggle-button id="flag-reset">
+            Reset button after using battle modes
+          </paper-toggle-button>
+          <paper-toggle-button id="flag-leaderboard2">
+            Use Battle Leaderboard v2
+          </paper-toggle-button>
+          <paper-toggle-button id="flag-stadiumHistory">
+            Button to show Battle Stadium history
+          </paper-toggle-button>
         </p>
       </div>
 
@@ -143,6 +151,14 @@ class TrainerCard extends PolymerElement {
 
     if (this.settings.flagReset) {
       this.$['flag-reset'].checked = this.settings.flagReset
+    }
+
+    if (this.settings.flagLeaderboard2) {
+      this.$['flag-leaderboard2'].checked = this.settings.flagLeaderboard2
+    }
+
+    if (this.settings.flagStadiumHistory) {
+      this.$['flag-stadiumHistory'].checked = this.settings.flagStadiumHistory
     }
 
     if (this.settings.trainerClass) {
@@ -250,6 +266,26 @@ class TrainerCard extends PolymerElement {
       try {
         await firebase.functions().httpsCallable('settings')({
           flagReset: this.$['flag-reset'].checked
+        })
+      } catch (e) {
+        console.error('Error')
+      }
+    }
+
+    this.$['flag-leaderboard2'].onclick = async () => {
+      try {
+        await firebase.functions().httpsCallable('settings')({
+          flagLeaderboard2: this.$['flag-leaderboard2'].checked
+        })
+      } catch (e) {
+        console.error('Error')
+      }
+    }
+
+    this.$['flag-stadiumHistory'].onclick = async () => {
+      try {
+        await firebase.functions().httpsCallable('settings')({
+          flagStadiumHistory: this.$['flag-stadiumHistory'].checked
         })
       } catch (e) {
         console.error('Error')

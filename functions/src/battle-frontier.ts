@@ -186,7 +186,7 @@ const typeMatchup: MatchupChart = {
     Steel: 0.5,
     Fire: 1,
     Water: 1,
-    Grass: 1,
+    Grass: 2,
     Electric: 0.5,
     Psychic: 1,
     Ice: 1,
@@ -1019,10 +1019,11 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
 exports.battle_box_leaderboard = functions.https.onRequest(async (_, response) => {
   Utils.middleware(response)
   const leaderboards = await db.collection('battleBox').doc('record').get()
-  const {topPokemon, topWins, topRatio} = leaderboards.data()
+  const {topPokemon, topWins, topWinsWeekly, topRatio} = leaderboards.data()
   response.status(200).send({
     topPokemon,
     topWins,
+    topWinsWeekly,
     topRatio
   })
 })
@@ -1041,13 +1042,21 @@ exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onR
   console.log(`Found ${battleSnapshot.docs.length} entries`)
 
   const usage = new Map()
+  const winsWeekly = new Map()
 
   battleSnapshot.forEach((doc) => {
-    const {species} = doc.data();
+    const {species, result, userId} = doc.data() as BattleBoxEntry;
     if (usage.has(species)) {
       usage.set(species, usage.get(species) + 1)
     } else {
       usage.set(species, 1)
+    }
+    if (result === RESULT_PLAYER_VICTORY) {
+      if (winsWeekly.has(userId)) {
+        winsWeekly.set(userId, winsWeekly.get(userId) + 1)
+      } else {
+        winsWeekly.set(userId, 1)
+      }
     }
   })
 
@@ -1055,7 +1064,7 @@ exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onR
     yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
   }
 
-  const topPokemon = await [...usage]
+  const topPokemon = [...usage]
     .slice(0, 5)
     .map(entry => entry[0])
 
@@ -1064,11 +1073,25 @@ exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onR
     topPokemon[i] = doc.data().species
   }
 
+  winsWeekly[Symbol.iterator] = function* () {
+    yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
+  }
+
+  const topWinsWeekly = [...winsWeekly]
+    .slice(0, 5)
+    .map(entry => { return {uid: entry[0], wins: entry[1] }})
+
+  for (let i = 0; i < topWinsWeekly.length; i++) {
+    const doc = await db.collection('users').doc(topWinsWeekly[i].uid).get()
+    topWinsWeekly[i]['ldap'] = doc.data().ldap
+  }
+
   // Save this step
   await db.collection('battleBox').doc('record').update({
     topPokemon,
+    topWinsWeekly
   })
-  console.log(topPokemon)
+  console.log(topPokemon, topWinsWeekly)
 
   const recordWins = new Map()
   const recordRatio = new Map()
@@ -1105,5 +1128,10 @@ exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onR
     topRatio,
   })
 
-  return '200 OK'
+  return {
+    topPokemon,
+    topWinsWeekly,
+    topWins,
+    topRatio,
+  }
 })

@@ -163,7 +163,7 @@ const typeMatchup: MatchupChart = {
     Steel: 0.5,
     Fire: 1,
     Water: 1,
-    Grass: 1,
+    Grass: 2,
     Electric: 0.5,
     Psychic: 1,
     Ice: 1,
@@ -575,6 +575,7 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
 
   const {crit} = log.push(criticalHit(move)) as CriticalHit
   if (crit) {
+    log.add('A critical hit!')
     move.power *= 1.5
   }
 
@@ -897,7 +898,7 @@ const PRIZES = [{
   items: [...PRIZES_BALLS_A, ...PRIZES_BALLS_B, ...PRIZES_TYPE_ITEMS]
 }, {
   wins: 96,
-  items: [...PRIZES_BALLS_C, PRIZES_TYPE_ITEMS]
+  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS]
 }]
 
 // TODO Migrate to shared export
@@ -988,6 +989,11 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
 
   const userDoc = await db.collection('users').doc(userId).get()
   let {battleStadiumRecord, items, currentBadges} = userDoc.data()
+
+  if (!BATTLE_TIERS[tier]) {
+    throw new functions.https.HttpsError('failed-precondition',
+        `Tier ${tier} does not seem to exist`)
+  }
  
   for (const pkmn of species) {
     const simple = Badge.toSimpleString(pkmn)
@@ -1077,13 +1083,12 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   let prize
   if (match.result === RESULT_PLAYER_VICTORY) {
     // Award a prize to the user based on their total win count
-    const userWins = battleStadiumRecord[1]
+    const userWins = battleStadiumRecord[RESULT_PLAYER_VICTORY]
 
     for (const prizeTier of PRIZES) {
       if (userWins >= prizeTier.wins) {
         prize = randomItem(prizeTier.items)
         console.log(`${battleRef.id} ${userId} ${userWins} => ${prize} for ${prizeTier.wins}`)
-        break
       }
     }
   }
@@ -1119,5 +1124,196 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     opponent,
     prize,
     record
+  }
+})
+
+import * as Sprite from './sprites'
+exports.battle_stadium_history = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid;
+  const userSnapshot = await db.collection('users').doc(userId).get()
+  const {battleStadiumRecord} = userSnapshot.data()
+
+  const userCollectionBattles = await db.collection('users')
+    .doc(userId)
+    .collection('adventureLog')
+    .doc('battleStadium')
+    .get()
+
+  let boxSnapshotDocs
+  if (userCollectionBattles.exists && userCollectionBattles.data().upToDate) {
+    boxSnapshotDocs = userCollectionBattles.data().docs
+  } else {
+    console.log('Need to regenerate battle stadium history')
+    const boxSnapshot = await db.collection('battleStadium')
+      .where('userId', '==', userId)
+      .orderBy('timestamp', 'asc')
+      .get()
+    boxSnapshotDocs = boxSnapshot.docs.map(doc => doc.data())
+    await db.collection('users').doc(userId).collection('adventureLog').doc('battleStadium').set({
+      docs: boxSnapshot.docs.map(doc => doc.data()),
+      upToDate: true
+    })
+  }
+
+  let html = ''
+  // Move from old->new  =>  new->old
+  for (const battle of boxSnapshotDocs.reverse()) {
+    let dateString;
+    if (battle.timestamp._seconds) {
+      // Type of Timestamp
+      dateString = new Date(battle.timestamp._seconds * 1000).toDateString()
+    } else if (battle.timestamp) {
+      // Type of Number
+      dateString = new Date(battle.timestamp).toDateString()
+    }
+    if (!battle.timestamp) {
+      console.warn('Something went weird with the battle timestamp',
+        battle,
+        userCollectionBattles.data().upToDate,
+        userId)
+    }
+    html += `- Your <img src="${Sprite.pkmn(battle.species)}"/>` +
+      ` versus <img src="${Sprite.pkmn(battle.opponent)}"/>` +
+      ` on ${dateString}`
+    if (battle.result === 1) {
+      html += ` (WIN)`
+    } else if (battle.result === 2) {
+      html += ` (LOSS)`
+    } else {
+      html += ` (DRAW)`
+    }
+    html += '<br>'
+  }
+
+  const record = `Your record: ${battleStadiumRecord[1]}-${battleStadiumRecord[2]}-${battleStadiumRecord[3]}<br>`
+
+  return {
+    html,
+    record
+  }
+})
+
+import * as Utils from './utils'
+exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, response) => {
+  Utils.middleware(response)
+  const leaderboards = await db.collection('battleStadium').doc('record').get()
+  response.status(200).send({
+    data: leaderboards.data()
+  })
+})
+
+// Run at midnight every Wednesday
+exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onRun(async (_) => {
+  const today = new Date()
+  const min = today.getTime() - (1000 * 60 * 60 * 24 * 7) // Calculated weekly
+  let leaderboard = {}
+
+  for (const tier of Object.keys(BATTLE_TIERS)) {
+    console.log(`Obtaining all the battles taking place after ` + 
+    `${new Date(min).toISOString()}`)
+
+    const battleSnapshot = await db.collection('battleStadium')
+      .where('timestamp', '>', new Date(min))
+      .where('tier', '==', tier)
+      .get()
+    console.log(`Found ${battleSnapshot.docs.length} entries`)
+
+    const usage = new Map()
+    const winsWeekly = new Map()
+
+    battleSnapshot.forEach((doc) => {
+      const {species, result, userId} = doc.data() as BattleStadiumDoc
+      species.forEach(specie => {
+        if (usage.has(specie)) {
+          usage.set(specie, usage.get(specie) + 1)
+        } else {
+          usage.set(specie, 1)
+        }
+      })
+      if (result === RESULT_PLAYER_VICTORY) {
+        if (winsWeekly.has(userId)) {
+          winsWeekly.set(userId, winsWeekly.get(userId) + 1)
+        } else {
+          winsWeekly.set(userId, 1)
+        }
+      }
+    })
+
+    usage[Symbol.iterator] = function* () {
+      yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
+    }
+
+    const topPokemon = [...usage]
+      .slice(0, 5)
+      .map(entry => entry[0])
+
+    console.log('Top Pkmn', topPokemon)
+
+    for (let i = 0; i < topPokemon.length; i++) {
+      const doc = await db.collection('badges').doc(topPokemon[i]).get()
+      topPokemon[i] = doc.data().species
+    }
+
+    winsWeekly[Symbol.iterator] = function* () {
+      yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
+    }
+
+    const topWinsWeekly = [...winsWeekly]
+      .slice(0, 5)
+      .map(entry => { return {uid: entry[0], wins: entry[1] }})
+
+    for (let i = 0; i < topWinsWeekly.length; i++) {
+      const doc = await db.collection('users').doc(topWinsWeekly[i].uid).get()
+      topWinsWeekly[i]['ldap'] = doc.data().ldap
+    }
+
+    // Next step is to get all-time records
+    const recordWins = new Map()
+    const recordRatio = new Map()
+
+    recordWins[Symbol.iterator] = function* () {
+      yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
+    }
+    recordRatio[Symbol.iterator] = function* () {
+      yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
+    }
+
+    const userSnapshot = await db.collection('users').get()
+    userSnapshot.forEach((doc) => {
+      const {battleStadiumRecord, ldap} = doc.data()
+      if (!battleStadiumRecord) return
+      recordWins.set(ldap, battleStadiumRecord[1])
+      const sum = battleStadiumRecord[1] + battleStadiumRecord[2] + battleStadiumRecord[3]
+      if (sum > 100) {
+        // Only for 100+ battles
+        recordRatio.set(ldap, battleStadiumRecord[1] / sum)
+      }
+    })
+
+    const topWins = [...recordWins]
+      .slice(0, 5)
+      .map(entry => { return {ldap: entry[0], wins: entry[1]} })
+    const topRatio = [...recordRatio]
+      .slice(0, 5)
+      .map(entry => { return {ldap: entry[0], percent: entry[1]} })
+
+    // Save
+    leaderboard[tier] = {
+      topPokemon,
+      topWinsWeekly,
+      topWins,
+      topRatio
+    }
+    // leaderboard[`${tier}TopPokemon`] = topPokemon
+    // leaderboard[`${tier}TopWinsWeekly`] = topWinsWeekly
+    // leaderboard[`${tier}TopWins`] = topWins
+    // leaderboard[`${tier}TopRatio`] = topRatio
+  }
+
+  // Save
+  await db.collection('battleStadium').doc('record').set(leaderboard)
+
+  return {
+    tiersProcessed: Object.keys(BATTLE_TIERS)
   }
 })

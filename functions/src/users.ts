@@ -48,7 +48,13 @@ exports.create_user = functions.https.onCall(async (_, context) => {
 
 exports.settings = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {union, pokeindex, flagReset} = data
+  const {
+    union,
+    pokeindex,
+    flagReset,
+    flagLeaderboard2,
+    flagStadiumHistory
+  } = data
 
   const usersRef = db.collection('users').doc(userId);
   if (union !== undefined) {
@@ -149,6 +155,26 @@ exports.settings = functions.https.onCall(async (data, context) => {
   if (flagReset !== undefined) {
     await usersRef.update({
       'settings.flagReset': flagReset
+    })
+
+    return {
+      html: 'ok'
+    }
+  }
+
+  if (flagLeaderboard2 !== undefined) {
+    await usersRef.update({
+      'settings.flagLeaderboard2': flagLeaderboard2
+    })
+
+    return {
+      html: 'ok'
+    }
+  }
+
+  if (flagStadiumHistory !== undefined) {
+    await usersRef.update({
+      'settings.flagStadiumHistory': flagStadiumHistory
     })
 
     return {

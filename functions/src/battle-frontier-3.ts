@@ -136,6 +136,12 @@ const SPD_NERF_25 = (_, target) => {
   }
   return { msg: [] }
 }
+const SPD_NERF = (_, target) => {
+  target.speed /= 1.5
+  return {
+    msg: [`${target.species}'s speed fell`]
+  }
+}
 const SPATK_NERF = (_, target) => {
   target.spAttack /= 1.5
   return {
@@ -382,10 +388,10 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0.85,
+    power: 0.70,
     type: 'Ground',
     onBeforeMove: nop,
-    onAfterMove: SPD_NERF_25 
+    onAfterMove: SPD_NERF
   },
   Crabhammer: {
     name: 'Crabhammer',

@@ -173,6 +173,15 @@ class BattleStadium extends PolymerElement {
         <paper-toggle-button id="toggle-practice">Practice (No time limit)</paper-toggle-button><br>
         <paper-button raised id="start-battle">Battle</paper-button>
         <br><span id="picker-msg"></span>
+        <paper-button raised id="my-record">Get my battle history</paper-button>
+      </div>
+
+      <div class="card" id="leaderboard">
+        <h1>Leaderboard</h1>
+        <div id="leaderboardData">Reading data from server...</div>
+        <small>
+          Leaderboard data is updated every week. Top Pokemon based on last week of usage only.
+        </small>
       </div>
 
       <div class="card" id="results">
@@ -214,9 +223,18 @@ class BattleStadium extends PolymerElement {
     this.$.bag.update(data)
     this.useCssClasses = data.settings.flagReset
     if (this.useCssClasses) {
-      this.$['match-reset'].style.display = 'block'
+      this.$['match-reset'].style.display = 'inline-block'
     } else {
       this.$['match-reset'].style.display = 'none'
+    }
+    if (!data.settings.flagLeaderboard2) {
+      this.$['leaderboard'].style.display = 'none'
+    }
+    this.loadLeaderboard(data.settings.flagLeaderboard2)
+    if (data.settings.flagStadiumHistory) {
+      this.$['my-record'].style.display = 'inline-block'
+    } else {
+      this.$['my-record'].style.display = 'none'
     }
   }
 
@@ -331,11 +349,62 @@ class BattleStadium extends PolymerElement {
     this.$['picker-msg'].innerHTML = html
   }
 
+  getRecord() {
+    this.$['my-record'].disabled = true
+    firebase.functions().httpsCallable('battle_stadium_history')()
+      .then(res => {
+        this.$['card-record'].style.display = 'block'
+        this.$['card-record-record'].innerHTML = res.data.record
+        this.$['card-record-list'].innerHTML = res.data.html
+      }).catch(err => {
+        this.$['card-record'].style.display = 'block'
+        this.$['card-record-record'].innerHTML = `Unable to retrieve record`
+        this.$['card-record-list'].innerHTML = err
+      })
+  }
+
+  async loadLeaderboard(leaderboard2) {
+    if (!leaderboard2) {
+      return
+    }
+    this.$['leaderboard'].style.display = 'block'
+    const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/battle_stadium_leaderboard', {
+      method: 'GET',
+    })
+    const json = await res.json()
+    const {topPokemon, topWins, topWinsWeekly, topRatio} = json.data.Traditional
+    let html = `<table>
+      <thead>
+        <tr>
+          <td>Top Pokemon</td>
+          <td>Most Wins Weekly</td>
+          <td>Most Wins Total</td>
+          <td>Best Ratio</td>
+        </tr>
+      </thead>
+      <tbody>`
+    for (let i = 0; i < 5; i++) {
+      const percent = Math.floor(topRatio[i].percent * 10000) / 100
+      html += `<tr>
+        <td>${topPokemon[i]}</td>
+        <td>${topWinsWeekly[i].ldap}@ (${topWinsWeekly[i].wins})</td>
+        <td>${topWins[i].ldap}@ (${topWins[i].wins})</td>
+        <td>${topRatio[i].ldap}@ (${percent}%)</td>
+      </tr>`
+    }
+    html += `</tbody></table>`
+    this.$['leaderboardData'].innerHTML = html
+  }
+
   async connectedCallback() {
     super.connectedCallback();
     this.pokemon = {}
     this.db = firebase.firestore();
     this.pokemon = await getPokemonStorage(this.db)
+
+    this.$['my-record'].onclick = () => {
+      this.getRecord()
+    }
 
     this.$['start-battle'].onclick = () => {
       this.performBattle()
@@ -344,6 +413,7 @@ class BattleStadium extends PolymerElement {
     this.$['tiers'].onclick = () => {
       const tier = this.$['tiers'].selected
       this.$.pokemon.useFilter(BATTLE_TIERS[tier])
+      // this.loadLeaderboard(tier)
     }
 
     this.$['toggle-practice'].onclick = () => {

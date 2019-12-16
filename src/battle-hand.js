@@ -193,10 +193,11 @@ class BattleBox extends PolymerElement {
     this.$.pokemon.useFilter(this.validPokemon)
     this.useCssClasses = data.settings.flagReset
     if (this.useCssClasses) {
-      this.$['match-reset'].style.display = 'block'
+      this.$['match-reset'].style.display = 'inline-block'
     } else {
       this.$['match-reset'].style.display = 'none'
     }
+    this.loadLeaderboard(data.settings.flagLeaderboard2)
   }
 
   getRecord() {
@@ -282,6 +283,57 @@ class BattleBox extends PolymerElement {
     })
   }
 
+  async loadLeaderboard(leaderboard2) {
+    const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/battle_box_leaderboard', {
+      method: 'GET',
+    })
+    const json = await res.json()
+    if (leaderboard2) {
+      const {topPokemon, topWins, topWinsWeekly, topRatio} = json
+      let html = `<table>
+        <thead>
+          <tr>
+            <td>Top Pokemon</td>
+            <td>Most Wins Weekly</td>
+            <td>Most Wins Total</td>
+            <td>Best Ratio</td>
+          </tr>
+        </thead>
+        <tbody>`
+      for (let i = 0; i < 5; i++) {
+        const percent = Math.floor(topRatio[i].percent * 10000) / 100
+        html += `<tr>
+          <td>${topPokemon[i]}</td>
+          <td>${topWinsWeekly[i].ldap}@ (${topWinsWeekly[i].wins})</td>
+          <td>${topWins[i].ldap}@ (${topWins[i].wins})</td>
+          <td>${topRatio[i].ldap}@ (${percent}%)</td>
+        </tr>`
+      }
+      html += `</tbody></table>`
+      this.$['leaderboardData'].innerHTML = html
+    } else {
+      const {topPokemon, topWins, topRatio} = json
+      let html = `<table>
+        <thead>
+          <tr>
+            <td>Top Pokemon</td>
+            <td>Most Wins</td>
+            <td>Best Ratio</td>
+          </tr>
+        </thead>
+        <tbody>`
+      for (let i = 0; i < 5; i++) {
+        html += `<tr>
+          <td>${topPokemon[i]}</td>
+          <td>${topWins[i].ldap}@ (${topWins[i].wins})</td>
+          <td>${topRatio[i].ldap}@ (${topRatio[i].percent * 100}%)</td>
+        </tr>`
+      }
+      html += `</tbody></table>`
+      this.$['leaderboardData'].innerHTML = html
+    }
+  }
+
   async connectedCallback() {
     super.connectedCallback();
     this.db = firebase.firestore();
@@ -301,33 +353,6 @@ class BattleBox extends PolymerElement {
       this.$['pokemon'].reset()
       this.$['start-battle'].innerText = 'Battle'
     }
-
-    fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/battle_box_leaderboard', {
-      method: 'GET',
-    }).then(res => res.json())
-    .then(res => {
-      const {topPokemon, topWins, topRatio} = res
-      let html = `<table>
-        <thead>
-          <tr>
-            <td>Top Pokemon</td>
-            <td>Most Wins</td>
-            <td>Best Ratio</td>
-          </tr>
-        </thead>
-        <tbody>`
-      for (let i = 0; i < 5; i++) {
-        html += `<tr>
-          <td>${topPokemon[i]}</td>
-          <td>${topWins[i].ldap}@ (${topWins[i].wins})</td>
-          <td>${topRatio[i].ldap}@ (${topRatio[i].percent * 100}%)</td>
-        </tr>`
-      }
-      html += `</tbody></table>`
-      this.$['leaderboardData'].innerHTML = html
-    }).catch(err => {
-      this.$['leaderboardData'].innerHTML = err
-    })
 
     this.validPokemon = [
         'potw-003',
