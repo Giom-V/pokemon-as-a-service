@@ -741,7 +741,7 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
 });
 
 // Create one virtual trade everyday, then evaluate later
-exports.gts_virtual_cron = functions.pubsub.schedule('0 0 1/1 * *').onRun(async (_) => {
+exports.gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async (_) => {
   const userDoc = await db.collection('users').doc('npc-joey').get()
   const user = userDoc.data() as UserDoc
   const potentialTrades = [{
@@ -750,8 +750,11 @@ exports.gts_virtual_cron = functions.pubsub.schedule('0 0 1/1 * *').onRun(async 
     lookingFor: 'Kadabra',
     lookingForId: 'potw-064'
   }]
+  const trade = randomItem(potentialTrades)
+  user.currentBadges.push(trade.speciesId)
+  await db.collection('users').doc('npc-joey').update({ currentBadges: user.currentBadges })
   const gtsEntry: GtsEntry = {
-    ...randomItem(potentialTrades),
+    ...trade,
     user: 'npc-joey',
     completed: false,
     stale: false,
