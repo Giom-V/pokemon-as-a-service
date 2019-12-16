@@ -14,6 +14,7 @@ export const BEAD_MAIL = 'hDcDXWmJgszg2w01NsYT'
 export const LUGIA = 'nYMmUHukrSWQA6dKVhT9'
 export const HO_OH = 'acEfMaNcEAbk3ZHOUJUn'
 export const GS_BALL = 'uKy8bueq7RfB2Ia6akfq'
+export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 
 // [key]: Species
 export const DITTOS = {

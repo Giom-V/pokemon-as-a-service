@@ -70,6 +70,17 @@ class PokeEncounters extends PolymerElement {
         You can use a ball to capture a Pokemon you've never seen before.
         Select the one you want to use.
         </p>
+        <img id="shinycharm" />
+        <p id="shinycharm-info">
+          The Shiny Charm makes it more likely to find <b>Shiny Pokemon</b> in
+          the wild. There are currently <b id="shiny-count">?</b> species which may be shiny.
+          The average
+          player has
+          <a href="https://docs.google.com/spreadsheets/d/1Z51BqlYXeGizzw-UMSe8CIRO1_m83u66ZB60hUf9heY/#gid=0">
+            <b id="shiny-avgdex">?</b>
+          </a>
+          &nbsp;Pokemon registered in the Pokedex.
+        </p>
 
         <div id="items-balls">
           <div class="pokeball" id="group-pokeball">
@@ -207,7 +218,7 @@ class PokeEncounters extends PolymerElement {
   }
 
   updateBag(userData) {
-    const {items} = userData;
+    const {items, hiddenItemsFound} = userData;
     this.items = items;
     this.summation = 0;
 
@@ -224,6 +235,13 @@ class PokeEncounters extends PolymerElement {
     if (!this.summation) {
       this.$['encounter-response-msg'].classList.remove('hidden');
       this.$['encounter-response-msg'].innerText = 'You have no Pokeballs, so you cannot catch any Pokemon.'
+    }
+
+    if (hiddenItemsFound.includes('93Nj1QmwJlx8eGW9Vq18')) {
+      this.$['shinycharm'].src = Sprite.item('shinycharm')
+    } else {
+      this.$['shinycharm'].style.display = 'none'
+      this.$['shinycharm-info'].style.display = 'none'
     }
   }
 
@@ -298,6 +316,13 @@ class PokeEncounters extends PolymerElement {
     this.$['btn-throw'].onclick = () => {
       this.throwBall(this.selectedItem.title);
     }
+
+    firebase.functions().httpsCallable('shiny_metadata')()
+      .then(res => {
+        const {avgDex, count} = res.data
+        this.$['shiny-avgdex'].innerText = avgDex
+        this.$['shiny-count'].innerText = count
+      })
   }
 }
 

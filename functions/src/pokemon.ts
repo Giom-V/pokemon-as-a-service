@@ -72,6 +72,15 @@ exports.hatch = functions.https.onCall(async (data, context) => {
   throw new functions.https.HttpsError('failed-precondition', status);
 });
 
+exports.shiny_metadata = functions.https.onCall(async (_, __) => {
+  const shinyDoc = await db.collection('test').doc('shiny').get()
+  const {avgDex} = shinyDoc.data()
+  return {
+    avgDex,
+    count: SHINY_LIST.length
+  }
+})
+
 interface FunctionThrowData {pokeball: string, duplicates: boolean}
 
 exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) => {
@@ -133,7 +142,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     const guaranteedItem = encounter.guaranteedItem(selectedPokemon, now)
 
     // Shiny checker
-    if (SHINY_LIST.includes(selectedPokemon) && Math.random() < SHINY_RATE()) {
+    if (SHINY_LIST.includes(selectedPokemon) && Math.random() < SHINY_RATE(hiddenItemsFound)) {
       // Oh wow it's a shiny!
       const badge = Badge.toBadge(selectedPokemon)
       badge.shiny = true
@@ -347,11 +356,17 @@ exports.release = functions.https.onCall(async (data, context) => {
             You said good-bye to your Pokemon.
             As you did, you found a <b>${item}</b> and placed it in your bag.`
         }
-      } else {
+      } else if (receivedItems.length < 10) {
         return {
-          html: `You said good-bye to your Pokemon.
+          html: `You said farewell to your Pokemon.
             As you did, you found some treasure and placed the items in your bag.<br><br>
             ${receivedItems.map(item => Sprite.img(Sprite.item(item))).join('')}`
+        }
+      } else {
+        return {
+          html: `You said thanked your Pokemon and let them move along.
+            As you stared off into the sunset, you found some treasure bag.<br><br>
+            ${receivedItems.slice(0, 10).map(item => Sprite.img(Sprite.item(item))).join('')}`
         }
       }
     } else {

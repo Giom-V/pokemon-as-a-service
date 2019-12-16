@@ -1,7 +1,7 @@
 import { UserDoc } from "./db-types";
-import { CLEAR_BELL } from "./game-config";
+import { CLEAR_BELL, SHINY_CHARM } from "./game-config";
 
-const ENCOUNTERS_COMMON = (_, now) => {
+const ENCOUNTERS_COMMON = (_, now: Date) => {
   const list = [
     'potw-010',  // Caterpie
     'potw-013',  // Weedle
@@ -58,6 +58,11 @@ const ENCOUNTERS_COMMON = (_, now) => {
     list.push('potw-035')
   }
 
+  if (now.getMonth() === 12) {
+    // Holiday bird!
+    list.push('potw-225')
+  }
+
   return {
     list,
     guaranteedItem: (species) => {
@@ -69,7 +74,7 @@ const ENCOUNTERS_COMMON = (_, now) => {
   }
 }
 
-const ENCOUNTERS_UNCOMMON = (_, now) => {
+const ENCOUNTERS_UNCOMMON = (_, now: Date) => {
   const list = [
     'potw-001',  // Bulbasaur
     'potw-004',  // Charmander
@@ -139,7 +144,7 @@ const ENCOUNTERS_UNCOMMON = (_, now) => {
   }
 }
 
-const ENCOUNTERS_RARE = (user: UserDoc, now) => {
+const ENCOUNTERS_RARE = (user: UserDoc, now: Date) => {
   const list = [
     'potw-002',  // Ivysaur
     'potw-003',  // Venusaur
@@ -388,7 +393,7 @@ const ENCOUNTERS_YELLOW_APRICORN = () => {
 }
 
 // Competition ball
-const ENCOUNTERS_BUG_CATCHING = (_, now) => {
+const ENCOUNTERS_BUG_CATCHING = (_, now: Date) => {
   const list = [
     'potw-010', // Caterpie
     'potw-011', // Metapod
@@ -497,6 +502,7 @@ export const HOLD_ITEMS = {
   'potw-217': 'silkscarf',
   'potw-219': 'hardstone',
   'potw-221': 'nevermeltice',
+  'potw-225': 'nugget',
   'potw-230': 'dragonscale',
   'potw-231': 'pomeg',
   'potw-232': 'pomeg',
@@ -505,7 +511,12 @@ export const HOLD_ITEMS = {
 }
 
 export const HOLD_ITEM_RATE = () => 0.05
-export const SHINY_RATE = () => 1/1024
+export const SHINY_RATE = (hiddenItemsFound: string[]) => {
+  if (hiddenItemsFound.includes(SHINY_CHARM)) {
+    return 3/1024
+  }
+  return 1/1024
+}
 export const SHINY_LIST = [
   'potw-001',  // Bulbasaur
   'potw-002',  // Ivysaur
@@ -528,12 +539,26 @@ export const SHINY_LIST = [
   'potw-115',  // Kangaskhan
   'potw-129',  // Magikarp
   'potw-130',  // Gyarados
+  'potw-131',  // Lapras
+  'potw-133',  // Eevee
+  'potw-134',  // Vaporeon
+  'potw-135',  // Jolteon
+  'potw-136',  // Flareon
   'potw-142',  // Aerodactyl
   'potw-163',  // Hoothoot
   'potw-164',  // Noctowl
+  'potw-170',  // Chinchou
+  'potw-171',  // Lanturn
   'potw-172',  // Pichu
+  'potw-185',  // Sudowoodo
+  'potw-193',  // Yanma
+  'potw-196',  // Espeon
+  'potw-197',  // Umbreon
   'potw-200',  // Misdreavus
   'potw-213',  // Shuckle
+  'potw-215',  // Sneasel
+  'potw-225',  // Delibird
   'potw-231',  // Phanpy
   'potw-232',  // Donphan
+  'potw-234',  // Stantler
 ]

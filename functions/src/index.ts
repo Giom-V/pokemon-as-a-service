@@ -12,6 +12,7 @@ exports.admin_sync_cron = admins.admin_sync_cron
 exports.admin_dispense_cron = admins.admin_dispense_cron
 exports.admin_unown_cron = admins.admin_unown_cron
 exports.admin_recycle_legendaries_cron = admins.admin_recycle_legendaries_cron
+exports.admin_shiny_charm_cron = admins.admin_shiny_charm_cron
 exports.admin_forbes = admins.admin_forbes
 exports.admin_hidden_id_cleanup = admins.admin_hidden_id_cleanup
 
@@ -23,6 +24,9 @@ exports.battle_box_leaderboard_cron = battleFrontier.battle_box_leaderboard_cron
 
 const battleStadium = require('./battle-frontier-2')
 exports.battle_stadium = battleStadium.battle_stadium
+exports.battle_stadium_history = battleStadium.battle_stadium_history
+exports.battle_stadium_leaderboard = battleStadium.battle_stadium_leaderboard
+exports.battle_stadium_leaderboard_cron = battleStadium.battle_stadium_leaderboard_cron
 
 const dowsingMachine = require('./dowsing-machine')
 exports.dowse = dowsingMachine.dowse
@@ -51,6 +55,7 @@ exports.exchange_inverse = mart.exchange_inverse
 
 const pokemon = require('./pokemon')
 exports.hatch = pokemon.hatch
+exports.shiny_metadata = pokemon.shiny_metadata
 exports.throw = pokemon.throw
 exports.release = pokemon.release
 

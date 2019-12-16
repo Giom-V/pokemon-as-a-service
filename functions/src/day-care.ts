@@ -3,10 +3,16 @@ import * as admin from 'firebase-admin'
 import { Badge } from './badge';
 import { SHINY_LIST } from './encounter';
 import { Type } from './battle-frontier-2';
+import { SHINY_CHARM } from './game-config';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
-const SHINY_RATE = 1/512
+const SHINY_RATE = (hiddenItemsFound: string[]) => {
+  if (hiddenItemsFound.includes(SHINY_CHARM)) {
+    return 3/512
+  }
+  return 1/512
+}
 
 export type EggGroup = 'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Field' | 'Fairy' | 'Grass'
   | 'Human-Like' | 'Water 3' | 'Mineral' | 'Amporphous' | 'Water 2' | 'Ditto' | 'Dragon'
@@ -211,7 +217,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
 
   const userRef = db.collection('users').doc(userId)
   const userDoc = await userRef.get()
-  let {items, currentBadges, eggs} = userDoc.data()
+  let {items, currentBadges, eggs, hiddenItemsFound} = userDoc.data()
   if (!currentBadges.includes(speciesId)) {
     throw new functions.https.HttpsError('not-found', 'You do not have that Pokemon.')
   }
@@ -311,7 +317,9 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     return getEggBase(mother.eggBase)
   })()
 
-  if (!specials.shiny && SHINY_LIST.includes(eggSpecies) && Math.random() < SHINY_RATE) {
+  if (!specials.shiny &&
+      SHINY_LIST.includes(eggSpecies) &&
+      Math.random() < SHINY_RATE(hiddenItemsFound)) {
     specials.shiny = true
   }
 

@@ -15,7 +15,8 @@ import {
   LUGIA,
   HO_OH,
   GS_BALL,
-  gameConfigLoad
+  gameConfigLoad,
+  SHINY_CHARM
 } from './game-config'
 import * as Utils from './utils'
 import * as Sprite from './sprites'
@@ -23,7 +24,12 @@ import * as Sprite from './sprites'
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 
-const SHINY_RATE = 1/256
+const SHINY_RATE = (hiddenItemsFound: string[]) => {
+  if (hiddenItemsFound.includes(SHINY_CHARM)) {
+    return 3/256
+  }
+  return 1/256
+}
 
 interface DowseItemDoc {
   active: boolean
@@ -50,6 +56,9 @@ exports.dowse = functions.https.onCall(async (data, context) => {
     const hiddenItem = doc.id;
     const data = doc.data() as DowseItemDoc | DowsePokemonDoc | DowseEggDoc
     if (!data.active) {
+      throw new functions.https.HttpsError('failed-precondition', 'There is nothing here.');
+    }
+    if (data['noShare']) {
       throw new functions.https.HttpsError('failed-precondition', 'There is nothing here.');
     }
     if (data['item']) {
@@ -102,7 +111,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
   return await db.runTransaction(async (t) => {
     const user = await t.get(userRef)
     const {hiddenItemsFound} = user.data()
-    if (SHINY_LIST.includes(egg) && Math.random() < SHINY_RATE) {
+    if (SHINY_LIST.includes(egg) && Math.random() < SHINY_RATE(hiddenItemsFound)) {
       // It is shiny!!
       const badge = Badge.toBadge(pokemon)
       badge.shiny = true
@@ -147,7 +156,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
     // Conditional capture
     if (hiddenItem === MEWTWO) {
-      const cap = captureMewtwo(userJoin, userId)
+      const cap = captureMewtwo(userJoin, currentBadges, userId)
       if (cap) { return cap }
     } else if (hiddenItem === MEW) {
       const cap = captureMew(userJoin, currentBadges, hiddenItemsFound)
@@ -173,7 +182,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       throw new functions.https.HttpsError('already-exists', 
         'You return to the area. You spot the footprints where the Pokemon once was.');
     } else {
-      if (SHINY_LIST.includes(pokemon) && Math.random() < SHINY_RATE) {
+      if (SHINY_LIST.includes(pokemon) && Math.random() < SHINY_RATE(hiddenItemsFound)) {
         // It is shiny!!
         const badge = Badge.toBadge(pokemon)
         badge.shiny = true
@@ -307,11 +316,31 @@ interface OptCapt {
   html: string
 }
 
-function captureMewtwo(join: Date, userId: string): OptCapt | void {
+function captureMewtwo(join: Date, badges: string[], userId: string): OptCapt | void {
   if (join > oneWeekAgo) {
     console.error(`User ID ${userId} is trying to get Mewtwo but is a noob.`)
     return {
       html: `You feel a powerful force around you. It doesn't seem to think you're worthy.`
+    }
+  }
+  if (!badges.includes('potw-095')) {
+    return {
+      html: 'Have you battled the Gym Leader Brock? He has a powerful <b>Onix</b>.'
+    }
+  }
+  if (!badges.includes('potw-121')) {
+    return {
+      html: 'Have you battled the Gym Leader Misty? She has a strong <b>Starmie</b>.'
+    }
+  }
+  if (!badges.includes('potw-026')) {
+    return {
+      html: 'Have you battled the Gym Leader Lt. Surge? He has a capable <b>Raichu</b>.'
+    }
+  }
+  if (!badges.includes('potw-045')) {
+    return {
+      html: 'Have you battled the Gym Leader Erika? She has an intimidating <b>Vileplume</b>.'
     }
   }
 }
