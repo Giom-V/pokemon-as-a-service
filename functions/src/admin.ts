@@ -1,7 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { SHINY_LIST } from './encounter';
-import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL } from './game-config';
+import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, SHINY_CHARM } from './game-config';
 import { UserDoc, HiddenItemDoc } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 const bucket = admin.storage().bucket()
@@ -424,6 +424,35 @@ exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 1-7 */1 
       await db.collection('users').doc(doc.id).update({ hiddenItemsFound })
     }
   }
+})
+
+// Run every Friday
+exports.admin_shiny_charm_cron = functions.pubsub.schedule('0 0 * * 5').onRun(async (_) => {
+  const users = await db.collection('users').get()
+  let pokedexSum = 0
+  let pokedexCount = 0
+
+  for (let i = 0; i < users.docs.length; i++) {
+    const doc = users.docs[i]
+    const {pokedex, ldap, hiddenItemsFound} = doc.data() as UserDoc
+    if (pokedex) {
+      pokedexSum += pokedex.kanto + pokedex.johto
+      pokedexCount++
+
+      if (pokedex.kanto === 151 && pokedex.johto === 100) {
+        hiddenItemsFound.push(SHINY_CHARM)
+        await db.collection('users').doc(doc.id).update({ hiddenItemsFound })
+        console.log(`Gave a shiny charm to ${ldap}@ ${doc.id}`)
+      } else if (hiddenItemsFound.includes(SHINY_CHARM)) {
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(SHINY_CHARM), 1)
+        await db.collection('users').doc(doc.id).update({ hiddenItemsFound })
+        console.log(`Removed a shiny charm from ${ldap}@ ${doc.id}`)
+      }
+    }
+  }
+
+  const avgDex = (pokedexSum / pokedexCount).toFixed(2)
+  await db.collection('test').doc('shiny').update({ avgDex })
 })
 
 // Run every Wednesday
