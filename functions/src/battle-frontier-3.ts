@@ -45,9 +45,11 @@ const FREEZE_25 = (_, target: Pokemon) => {
   return { msg: [] }
 }
 const PARALYZE_25 = (_, target) => {
-  if (Math.random() < 0.25) {
-    return APPLY_STATUS(target, StatusMap.Paralyzed,
-      `${target.species} became paralyzed! It may be unable to move.`)
+  if (target.type1 !== 'Electric' && target.type2 !== 'Electric') {
+    if (Math.random() < 0.25) {
+      return APPLY_STATUS(target, StatusMap.Paralyzed,
+        `${target.species} became paralyzed! It may be unable to move.`)
+    }
   }
   return { msg: [] }
 }
