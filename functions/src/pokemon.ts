@@ -258,14 +258,7 @@ const RELEASE_GREAT = [ 'potw-002', 'potw-005', 'potw-008', 'potw-011', 'potw-01
 const RELEASE_DEADLINE = 1000 * 60 * 60 // 1 Hour
 exports.release = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const pokemon = (() => {
-    if (typeof data.pokemon === 'string') {
-      // Migration from a string-based request to array request
-      // Remove codepath on 12/1/2019
-      return [data.pokemon]
-    }
-    return data.pokemon
-  })()
+  const pokemon = data.pokemon
 
   return await db.runTransaction(async (t) => {
     const receivedItems = []

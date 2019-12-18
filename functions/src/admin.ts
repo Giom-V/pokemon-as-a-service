@@ -339,6 +339,7 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
   let output = ''
   const mailingListIds = {  // Update as needed
     'potw-069': 'Bellsprout',
+    'potw-070': 'Weepinbell',
   }
 
   for (const [mailingListId, mailingListSubject] of Object.entries(mailingListIds)) {

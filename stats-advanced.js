@@ -8,7 +8,7 @@ const db = admin.firestore();
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
-const DATE = new Date('2019-12-03');
+const DATE = new Date('2019-12-10');
 
 (async function() {
   const userSnapshot = await db.collection('users').get()
@@ -95,22 +95,22 @@ const DATE = new Date('2019-12-03');
   console.log(new Map([...usage.entries()].sort()))
 
   // Calculate usage just for the given week
-  const battleSnapshot = await db.collection('battleStadium')
-    // .where('timestamp', '>', DATE)
+  const battleStadiumSnapshot = await db.collection('battleStadium')
+    .where('timestamp', '>', DATE)
     .get()
-  const usage = new Map()
+  const usageStadium = new Map()
 
-  battleSnapshot.forEach((doc) => {
+  battleStadiumSnapshot.forEach((doc) => {
     const {species} = doc.data();
-    if (usage.has(species)) {
-      usage.set(species, usage.get(species) + 1)
+    if (usageStadium.has(species)) {
+      usageStadium.set(species, usageStadium.get(species) + 1)
     } else {
-      usage.set(species, 1)
+      usageStadium.set(species, 1)
     }
   })
 
   console.log('--- Battle Stadium ---')
-  console.log(new Map([...usage.entries()].sort()))
+  console.log(new Map([...usageStadium.entries()].sort()))
 
   // Calculate usage just for the given week
   const daycareSnapshot = await db.collection('dayCare')

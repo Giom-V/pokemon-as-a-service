@@ -10,24 +10,24 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '1kDjwJ48vDfimuCotdpc',// potw-encounter-rocksmash            potw-213
-  '4mgmGgdVd4u3lABub2st',// potw-item-waterstone            waterstone
-  '4nihryBgZlPcek1DtBYA',// potw-encounter-headbutt            potw-015
-  '6FW1PI3tSn8NydtQjTeQ',// potw-encounter-surfing            potw-195
-  'BILAI1GHOAWCULkiePGA',// potw-item-thunderstone            thunderstone
-  'Bb4XznPrJfdU7m97u9dl',// potw-npc-haircutbros            undefined
-  'K0WFMpCjkbhI6DVWEIIM',// potw-item-whiteapricorn            fastball
-  'KP9usE6YmTKv5Rvh7xvb',// potw-location-cave            potw-093
-  'M674foT2y1LoRJrYE7SL',// potw-encounter-egg            undefined
-  'XbOVBZnJTWHwEBjhSId8',// potw-item-leafstone            leafstone
-  'bjVxcVbFbt1WsiflwtUz',// potw-npc-radio            undefined
-  'cIYPtg62Gd8PBu31y9gc',// potw-item-firestone            firestone
-  'cMrNXV8AgrtOx15shSLe',// potw-item-moonstone            moonstone
-  'hfrgUASEVhOMu3b44vS1',// potw-item-magnettrainpass            potw-113
-  'n6s7uuxkejdiF1VDMPdO',// potw-encounter-grass            potw-082
-  'opeexNMFjMFp4VoALVNG',// potw-encounter-fishing            potw-118
-  'unown-potw-068',// undefined            undefined
-  'z4v1xy9bQ7ity57w0jQ4',// potw-item-pokeball            pokeball
+  '2bRrd8Wsw1Pli8nCyJlm', // potw-encounter-grass            potw-114
+  '9OajE2lxYFQ3brruMWcT', // potw-encounter-rocksmash            potw-074
+  'Gn39XxTidCvWP2G2WqOu', // potw-item-pokeball            pokeball
+  'GnblHC4kC0nQAyu9Cgs2', // potw-item-moonstone            moonstone
+  'NN4YkzQfr0HQjJWTSxfe', // potw-encounter-headbutt            potw-102
+  'SKYq7fxAqD7iu2KzuvcG', // potw-item-thunderstone            thunderstone
+  'TWYOhQA1X8H4B2KqmmZ1', // potw-npc-haircutbros            undefined
+  'cmNcCEDN4A4cztqqExVs', // potw-encounter-egg            undefined
+  'eaR02Qqfa7GSPjPzOJlo', // potw-npc-radio            undefined
+  'hjB0HAwWSdefGM73vEz3', // potw-item-waterstone            waterstone
+  'kd6xw3cXAebphG394pww', // potw-encounter-fishing            potw-120
+  'nZD6IcF1ZE9eeNP0hkXH', // potw-item-firestone            firestone
+  'unown-potw-069', //-potw-069 undefined            undefined
+  'x1xKdUMVEZWrf6TM4lD8', // potw-encounter-surfing            potw-131
+  'xOyrIaqIw82jjiNVu5dS', // potw-item-leafstone            leafstone
+  'yOEv9sVqvO3fuZxl4u4L', // potw-item-greenapricorn            friendball
+  'ya5YOdotcZvb4xBponoP', // potw-location-cave            potw-218
+  
 ];
 
 // Cycle apricorn items weekly
@@ -38,25 +38,25 @@ const inactive = [
 const active = [
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-114',
+  encounter: 'potw-225',
 }, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-120',
+  encounter: 'potw-086',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-074'
+  encounter: 'potw-220'
 }, {
   badge: 'potw-encounter-surfing',
   encounter: 'potw-131',
 }, {
   badge: 'potw-location-cave',
-  encounter: 'potw-218',
+  encounter: 'potw-215',
 }, {
   badge: 'potw-encounter-headbutt',
-  encounter: 'potw-102'
+  encounter: 'potw-214'
 }, {
   badge: 'potw-encounter-egg',
-  egg: 'potw-175'
+  egg: 'potw-238'
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
@@ -66,8 +66,8 @@ const active = [
 //   item: 'competitionball'
 // },
 {
-  badge: 'potw-item-greenapricorn',
-  item: 'friendball'
+  badge: 'potw-item-blackapricorn',
+  item: 'heavyball'
 },
 /*
 {
@@ -101,11 +101,11 @@ const active = [
 {
   badge: 'potw-npc-radio',
 },
-// {
-//   badge: 'potw-item-magnettrainpass',
-//   encounter: 'potw-061',
-//   itemGift: 'kingsrock',
-// }
+{
+  badge: 'potw-item-magnettrainpass',
+  encounter: 'potw-079',
+  itemGift: 'metalcoat',
+}
 // {
 //   badge: 'potw-item-safariball',
 //   item: 'safariball'
@@ -117,13 +117,13 @@ const active = [
 /*
 {
   badge: 'potw-fossil-dome',
-  encounter: 'potw-141',
+  encounter: 'potw-140',
 },
 */
 /*
 {
   badge: 'potw-fossil-helix',
-  encounter: 'potw-139',
+  encounter: 'potw-138',
 },
 */
 /*

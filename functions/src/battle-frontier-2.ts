@@ -607,6 +607,7 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
 }
 
 export function bySpeed(pkmn1: Pokemon, pkmn2: Pokemon) {
+  if (pkmn2.speed === pkmn1.speed) return Math.random() < 0.5 ? 1 : -1
   return (pkmn2.speed || 50) - (pkmn1.speed || 50)
 }
 
@@ -909,7 +910,8 @@ const BATTLE_TIERS = {
     'potw-040', 'potw-042', 'potw-045', 'potw-047', 'potw-049', 'potw-051', 'potw-053', 'potw-055',
     'potw-057', 'potw-059', 'potw-062', 'potw-065', 'potw-068', 'potw-071', 'potw-073', 'potw-076',
     'potw-078', 'potw-080', 'potw-082', 'potw-083', 'potw-085', 'potw-087', 'potw-089', 'potw-091',
-    'potw-094', 'potw-097', 'potw-099', 'potw-101', 'potw-103', 'potw-105', 'potw-106', 'potw-107',
+    'potw-094', 'potw-095', 'potw-097', 'potw-099', 'potw-101', 'potw-103', 'potw-105', 'potw-106', 
+    'potw-107',
     'potw-108', 'potw-110', 'potw-112', 'potw-113', 'potw-114', 'potw-115', 'potw-117', 'potw-119',
     'potw-121', 'potw-122', 'potw-123', 'potw-124', 'potw-125', 'potw-126', 'potw-127', 'potw-128',
     'potw-130', 'potw-131', 'potw-134', 'potw-135', 'potw-136', 'potw-137', 'potw-139', 'potw-141',
