@@ -1009,7 +1009,7 @@ export const Movepool: Movepool = {
     type: 'Normal',
     onBeforeMove: (caster, _, move) => {
       if (caster.heldItem && !caster.heldItemConsumed) {
-        if (caster.heldItem.name === 'pomeg' || caster.heldItem.name === 'kelpsy') {
+        if (caster.heldItem.name === 'Pomeg Berry' || caster.heldItem.name === 'Kelpsy Berry') {
           move.power *= 2
         }
       }
@@ -1596,6 +1596,20 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  pomeg: {
+    name: 'Pomeg Berry',
+    onBattleStart: nop,
+    onTargetMove:nop,
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  kelpsy: {
+    name: 'Kelpsy Berry',
+    onBattleStart: nop,
+    onTargetMove:nop,
     onCasterMove: nop,
     onTurnEnd: nop
   },
