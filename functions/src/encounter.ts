@@ -52,14 +52,14 @@ const ENCOUNTERS_COMMON = (_, now: Date) => {
     'potw-228',  // Houndour
     'potw-231',  // Phanpy
   ]
-  const moonstoneEvent = now.getDay() === 1 && now.getHours() > 20
+  const moonstoneEvent = now.getDay() === 1 && now.getHours() >= 20
   if (moonstoneEvent) {
     // Clefairy are available with a pokeball & moonstone on Monday nights 20:00 - 23:59
     list.push('potw-035')
   }
 
-  if (now.getMonth() === 12) {
-    // Holiday bird!
+  if (now.getMonth() === 0 || now.getMonth() === 11) {
+    // Holiday bird in January or December
     list.push('potw-225')
   }
 
