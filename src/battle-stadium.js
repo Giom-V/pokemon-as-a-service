@@ -138,8 +138,10 @@ class BattleStadium extends PolymerElement {
 
         :host(.battle-fail) div #hpbar-species,
         :host(.battle-fail) div #hpbar-opponent,
+        :host(.battle-fail) div #match-species,
+        :host(.battle-fail) div #match-opponent,
         :host(.battle-fail) div #match-log,
-        :host(.battle-fail) div #match-record {
+        :host(.battle-fail) div #match-prize {
           display: none;
         }
       </style>
@@ -223,7 +225,7 @@ class BattleStadium extends PolymerElement {
     this.$.bag.update(data)
     this.useCssClasses = data.settings.flagReset
     if (this.useCssClasses) {
-      this.$['match-reset'].style.display = 'inline-block'
+      this.$['match-reset'].style.display = 'inline-flex'
     } else {
       this.$['match-reset'].style.display = 'none'
     }
@@ -278,7 +280,7 @@ class BattleStadium extends PolymerElement {
         this.$['match-spoiler'].innerText = 'You whited out!'
       } else {
         // 3
-        this.$['match-spoiler'].innerText = `(${res.data.match.result}) You and the other trainer run out of time!`
+        this.$['match-spoiler'].innerText = `You and the other trainer run out of time!`
       }
       if (!res.data.record) {
         this.$['match-spoiler'].innerText += ' This was a practice match, so it does not count towards your record.'
@@ -286,6 +288,8 @@ class BattleStadium extends PolymerElement {
 
       if (res.data.prize) {
         this.$['match-prize'].innerHTML = `You received a <strong>${res.data.prize}</strong> as a prize.`
+      } else {
+        this.$['match-prize'].innerHTML = ''
       }
 
       this.$['hp-species'].style.width = `${Math.max(res.data.match.playerHps[0], 0) * 48}px`

@@ -107,8 +107,10 @@ class BattleBox extends PolymerElement {
 
         :host(.battle-fail) div #hpbar-species,
         :host(.battle-fail) div #hpbar-opponent,
-        :host(.battle-fail) div #match-log
-        :host(.battle-fail) div #match-record {
+        :host(.battle-fail) div #match-species,
+        :host(.battle-fail) div #match-opponent,
+        :host(.battle-fail) div #match-log,
+        :host(.battle-fail) div #match-prize {
           display: none;
         }
       </style>
@@ -135,7 +137,7 @@ class BattleBox extends PolymerElement {
         <paper-button raised id="start-battle">Battle</paper-button>
         <h1>Ban List</h1>
         <p>
-            The following Pokemon are ineligble to compete:
+            The following Pokemon are ineligible to compete:
             <ul>
                 <li>Any Pokemon that has an evolution in its debut generation</li>
                 <li>Baby Pokemon</li>
@@ -193,7 +195,7 @@ class BattleBox extends PolymerElement {
     this.$.pokemon.useFilter(this.validPokemon)
     this.useCssClasses = data.settings.flagReset
     if (this.useCssClasses) {
-      this.$['match-reset'].style.display = 'inline-block'
+      this.$['match-reset'].style.display = 'inline-flex'
     } else {
       this.$['match-reset'].style.display = 'none'
     }
@@ -245,6 +247,8 @@ class BattleBox extends PolymerElement {
 
       if (res.data.prize) {
         this.$['match-prize'].innerHTML = `You received a <strong>${res.data.prize}</strong> as a prize.`
+      } else {
+        this.$['match-prize'].innerHTML = ''
       }
 
       this.$['hp-species'].style.width = `${Math.max(res.data.match.trainerHp, 0) * 48}px`
