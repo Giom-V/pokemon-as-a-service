@@ -85,6 +85,11 @@ class MyBag extends PolymerElement {
         <i>Items that are key</i>
         <div id='items-key'></div>
       </div>
+
+      <div class="card">
+        <paper-button raised id="btn-history">See Item History</paper-button>
+        <div id="res-history"></div>
+      </div>
     `;
   }
 
@@ -476,6 +481,28 @@ class MyBag extends PolymerElement {
     this.db = firebase.firestore();
     this.storage = firebase.storage();
     this.items = {}
+    this.$['btn-history'].onclick = async () => {
+      this.$['btn-history'].style.display = 'none'
+      const adventureLog = await firebase.firestore()
+        .collection('users')
+        .doc(firebase.auth().currentUser.uid)
+        .collection('adventureLog')
+        .doc('itemHistory')
+        .get()
+      const {items} = adventureLog.data()
+      let html = ''
+      items.forEach(entry => {
+        html += `Used <b>${entry.item}</b> on <b>${entry.target}</b>`
+        if (entry.timestamp.toDate) {
+          // Timestamp type
+          html += ` on ${entry.timestamp.toDate()}<br>`
+        } else {
+          // Number type - ms
+          html += ` on ${new Date(entry.timestamp)}<br>`
+        }
+      })
+      this.$['res-history'].innerHTML = html
+    }
   }
 }
 
