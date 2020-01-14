@@ -40,6 +40,17 @@ $_documentContainer.innerHTML = `<dom-module id="shared-styles">
         color: #212121;
         font-size: 22px;
       }
+
+      paper-button {
+        background-color: red;
+        color: white;
+        font-size: 10pt;
+        margin-bottom: 24px;
+      }
+
+      paper-button[disabled] {
+        background-color: #999;
+      }
     </style>
   </template>
 </dom-module>`;

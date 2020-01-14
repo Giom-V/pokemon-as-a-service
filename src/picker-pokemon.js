@@ -100,6 +100,9 @@ class PokemonPicker extends PolymerElement {
     this.$.pokemon.querySelectorAll('img').forEach((el) => {
       el.classList.remove('selected')
     })
+    if (this.customListener) {
+      this.customListener()
+    }
   }
 
   update(data, pokemon) {
