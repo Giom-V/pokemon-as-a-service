@@ -312,7 +312,7 @@ exports.release = functions.https.onCall(async (data, context) => {
     })
 
     const uniqueReleases = new Set()
-    if (!releasedLog.exists) {
+    if (!releasedLog.exists && releasedBadges.length) {
       // Migration from old to new
       releasedBadges.forEach(badge => {
         uniqueReleases.add(badge)
@@ -341,7 +341,7 @@ exports.release = functions.https.onCall(async (data, context) => {
       })
     }
 
-    if (receivedItems) {
+    if (receivedItems.length) {
       if (receivedItems.length === 1) {
         const item = receivedItems[0]
         return {
@@ -356,10 +356,17 @@ exports.release = functions.https.onCall(async (data, context) => {
             ${receivedItems.map(item => Sprite.img(Sprite.item(item))).join('')}`
         }
       } else {
+        // Create a Map of your items and their counts
+        const itemMap = new Map()
+        receivedItems.forEach(item => itemMap.has(item)
+            ? itemMap.set(item, itemMap.get(item) + 1) : itemMap.set(item, 1)
+        )
         return {
-          html: `You said thanked your Pokemon and let them move along.
+          html: `You thanked your Pokemon and let them move along.
             As you stared off into the sunset, you found some treasure bag.<br><br>
-            ${receivedItems.slice(0, 10).map(item => Sprite.img(Sprite.item(item))).join('')}`
+            ${Sprite.img(Sprite.item('pokeball'))} x${itemMap.get('pokeball')}<br>
+            ${Sprite.img(Sprite.item('greatball'))} x${itemMap.get('greatball')}<br>
+            ${Sprite.img(Sprite.item('ultraball'))} x${itemMap.get('ultraball')}`
         }
       }
     } else {
