@@ -8,7 +8,7 @@ const db = admin.firestore();
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
-const DATE = new Date('2019-12-10');
+const DATE = new Date('2019-12-17');
 
 (async function() {
   const userSnapshot = await db.collection('users').get()
@@ -102,11 +102,14 @@ const DATE = new Date('2019-12-10');
 
   battleStadiumSnapshot.forEach((doc) => {
     const {species} = doc.data();
-    if (usageStadium.has(species)) {
-      usageStadium.set(species, usageStadium.get(species) + 1)
-    } else {
-      usageStadium.set(species, 1)
-    }
+    if (!species) return console.warn(`Warning doc id ${doc.id} has no species`)
+    species.forEach(specie => {
+      if (usageStadium.has(specie)) {
+        usageStadium.set(specie, usageStadium.get(specie) + 1)
+      } else {
+        usageStadium.set(specie, 1)
+      }
+    })
   })
 
   console.log('--- Battle Stadium ---')
