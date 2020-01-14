@@ -14,11 +14,17 @@ const lotteryPrizesMap = {
     'lureball',
     'heavyball',
     'moonball',
+    'levelball',
+    'fastball',
+    'loveball',
+    'friendball',
+    'competitionball',
   ],
   3: [
-    'competitionball',
     // 'safariball',
-    'ultraball'
+    'ultraball',
+    'nugget',
+    'bigmushroom',
   ],
   4: [
     'thunderstone',
