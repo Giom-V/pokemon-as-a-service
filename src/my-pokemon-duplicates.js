@@ -41,7 +41,7 @@ class MyPokemonDuplicates extends PolymerElement {
 
       <div class="card">
         <h1>My Pokemon</h1>
-        <p>Your Pokemon are waiting patiently with baited breath.</p>
+        <p>Your Pokemon are waiting patiently with bated breath.</p>
         <pokemon-picker id="pokemon" multiple="true"></pokemon-picker>
         <paper-button raised id="btn-release" disabled="true">Release</paper-button>
         <span id="release-txt"></span>
