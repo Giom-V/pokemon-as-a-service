@@ -45,9 +45,11 @@ const FREEZE_25 = (_, target: Pokemon) => {
   return { msg: [] }
 }
 const PARALYZE_25 = (_, target) => {
-  if (Math.random() < 0.25) {
-    return APPLY_STATUS(target, StatusMap.Paralyzed,
-      `${target.species} became paralyzed! It may be unable to move.`)
+  if (target.type1 !== 'Electric' && target.type2 !== 'Electric') {
+    if (Math.random() < 0.25) {
+      return APPLY_STATUS(target, StatusMap.Paralyzed,
+        `${target.species} became paralyzed! It may be unable to move.`)
+    }
   }
   return { msg: [] }
 }
@@ -1006,8 +1008,11 @@ export const Movepool: Movepool = {
     power: 1,
     type: 'Normal',
     onBeforeMove: (caster, _, move) => {
+      console.log('Caster is to use Return')
       if (caster.heldItem && !caster.heldItemConsumed) {
-        if (caster.heldItem.name === 'pomeg' || caster.heldItem.name === 'kelpsy') {
+        if (caster.heldItem.name === 'Pomeg Berry' ||
+            caster.heldItem.name === 'Kelpsy Berry') {
+          console.log('Met the Item threshold')
           move.power *= 2
         }
       }
@@ -1581,6 +1586,20 @@ export const Inventory: Inventory = {
     }
   },
   /* BERRIES */
+  pomeg: {
+    name: 'Pomeg Berry',
+    onBattleStart: nop,
+    onTargetMove:nop,
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  kelpsy: {
+    name: 'Kelpsy Berry',
+    onBattleStart: nop,
+    onTargetMove:nop,
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
   chilan: {
     name: 'Chilan Berry',
     onBattleStart: nop,
@@ -1598,6 +1617,72 @@ export const Inventory: Inventory = {
     onTurnEnd: nop
   },
   /* OTHER HELD ITEMS */
+  brightpowder: {
+    name: 'Bright Powder',
+    onTargetMove: (_, __, move) => {
+      move.accuracy -= 0.1 // Remove 10% from accuracy
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+  },
+  focusband: {
+    name: 'Focus Band',
+    onTurnEnd: (caster, _) => {
+      // If the wielder of the item is about to faint, there is
+      // a 10% chance the focus band activates and the Pokemon
+      // survives with 1 hp
+      if (caster.currentHp <= 0 && Math.random() < 0.1) {
+        caster.currentHp = 1
+        return {
+          msg: [`${caster.species} held on with the Focus Band!`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  kingsrock: {
+    name: 'King\'s Rock',
+    onCasterMove: (_, target) => {
+      if (Math.random() < 0.1) {
+        // Activate flinch
+        target.tempStatus = StatusMap.Flinch
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  leek: {
+    name: 'Leek',
+    onCasterMove: (caster, _, move) => {
+      // Boosts critical-hit ratio for these birds
+      if (caster.species === `Farfetch'd` ||
+          caster.species === `Sirfetch'd`) {
+            move.criticalHit *= 3
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop
+  },
+  leftovers: {
+    name: 'Leftovers',
+    onTurnEnd: (caster) => {
+      const log = logDamage(caster, -caster.totalHp / 16)
+      log.add(`${caster.species} restored some health with leftovers`)
+      return log
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+  },
   lifeorb: {
     name: 'Life Orb',
     onCasterMove: (caster, _, move) => {
@@ -1609,6 +1694,47 @@ export const Inventory: Inventory = {
     onTargetMove: nop,
     onTurnEnd: nop,
   },
+  lightball: {
+    name: 'Light Ball',
+    onBattleStart: (caster) => {
+      // Boost Pikachu's attacks
+      if (caster.species === 'Pikachu') {
+        caster.attack *= 2
+        caster.spAttack *= 2
+      }
+      return { msg: [] }
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop
+  },
+  luckypunch: {
+    name: 'Lucky Punch',
+    onCasterMove: (caster, _, move) => {
+      if (caster.species === 'Chansey') {
+        // Doubles Chansey's critical-hit ratio
+        move.criticalHit *= 3
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  metalpowder: {
+    name: 'Metal Powder',
+    onBattleStart: (caster) => {
+      // Boost Ditto's defenses
+      if (caster.species === 'Ditto') {
+        caster.defense *= 1.5
+        caster.spDefense *= 1.5
+      }
+      return { msg: [] }
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop
+  },
   scopelens: {
     name: 'Scope Lens',
     onBattleStart: nop,
@@ -1617,6 +1743,20 @@ export const Inventory: Inventory = {
       return { msg: [] }
     },
     onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  thickclub: {
+    name: 'Thick Club',
+    onBattleStart: (caster) => {
+      // Doubles attack stat of Cubone and Marowak
+      if (caster.species === 'Cubone' ||
+          caster.species === 'Marowak') {
+            caster.attack *= 2
+      }
+      return { msg: [] }
+    },
+    onTargetMove: nop,
+    onCasterMove: nop,
     onTurnEnd: nop,
   }
 }

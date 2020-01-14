@@ -573,21 +573,23 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
     log.push(casterAbility.onMoveUsed(caster, move))
   }
 
+  log.push(move.onBeforeMove(caster, target, move))
+  if (move.failed) return log // No-op. Exit now.
+
+  // Craete move
+  log.add(`${prefix} ${caster.species} used ${move.name}`)
+  // Check accuracy
+  if (move.accuracy < Math.random()) return log.add('The attack missed!') // Miss. Exit now.
+  const {mult} = log.push(typeMultiplier(target, move.type)) as TypeMultiplier
+  if (!mult) return log // No effect. Exit now.
+  
+  // Apply damage
+  // Critical Hit calculator
   const {crit} = log.push(criticalHit(move)) as CriticalHit
   if (crit) {
     log.add('A critical hit!')
     move.power *= 1.5
   }
-
-  log.push(move.onBeforeMove(caster, target, move))
-  if (move.failed) return log // No-op. Exit now.
-
-  // Apply damage
-  log.add(`${prefix} ${caster.species} used ${move.name}`)
-  if (move.accuracy < Math.random()) return log.add('The attack missed!') // Miss. Exit now.
-  const {mult} = log.push(typeMultiplier(target, move.type)) as TypeMultiplier
-  if (!mult) return log // No effect. Exit now.
-
   const stab = (caster.type1 === move.type || caster.type2 === move.type) ? 1.5 : 1
   const dmgRange = Math.random() * 0.1 + 0.95 // Random float 0.95x - 1.05x
   const atkStat = caster[move.attackKey] || 50
@@ -859,6 +861,7 @@ async function matchup(players: string[], heldItems: string[], opponents: string
   return execute(playerPokemon, opponentPokemon)
 }
 
+// DEPRECATED LIST - but keep numbers
 const TIERS = [/*7872, 7272, 6696*/, 6144, 5616, 5112, 4632, 4176, 3744, 3336, 2952,
     2592, 2256, 1944, 1656, 1392, 1152, 936, 744, 576, 432, 312, 216, 144, 96, 48, 24, 6, -1]
 
@@ -900,6 +903,12 @@ const PRIZES = [{
 }, {
   wins: 96,
   items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS]
+}, {
+  wins: 144,
+  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS,
+      'brightpowder', 'focusband', 'kingsrock', 'luckypunch', 'leftovers', 'scopelens',
+      'thickclub', 'leek', 'metalpowder', 'lightball'
+  ]
 }]
 
 // TODO Migrate to shared export
