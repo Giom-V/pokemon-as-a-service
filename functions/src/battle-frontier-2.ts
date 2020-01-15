@@ -32,7 +32,7 @@ export interface Pokemon extends PokemonDoc {
   currentHp: number
   totalHp: number
   status?: Status
-  tempStatus?: Status // Things like Flinch aren't permanent in the same waty
+  tempStatus?: Status // Things like Flinch aren't permanent in the same way
   movePrimary: Move | Move[]
   moveSecondary: Move
   fainted: boolean
@@ -236,7 +236,19 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   return log
 }
 
+const QUICK_CLAW_ACTIVATION_RATE = 0.2
 export function bySpeed(pkmn1: Pokemon, pkmn2: Pokemon) {
+  // Quick Claw logic
+  const pkmn1QuickClawActivated = (pkmn1.heldItem.name === 'Quick Claw' && !pkmn1.heldItemConsumed && Math.random() < QUICK_CLAW_ACTIVATION_RATE)
+  const pkmn2QuickClawActivated = (pkmn2.heldItem.name === 'Quick Claw' && !pkmn2.heldItemConsumed && Math.random() < QUICK_CLAW_ACTIVATION_RATE)
+  if (pkmn1QuickClawActivated && !pkmn2QuickClawActivated) {
+    return -1
+  }
+  if (!pkmn1QuickClawActivated && pkmn2QuickClawActivated) {
+    return 1
+  }
+
+  // Nominal behavior
   if (pkmn2.speed === pkmn1.speed) return Math.random() < 0.5 ? 1 : -1
   return (pkmn2.speed || 50) - (pkmn1.speed || 50)
 }
@@ -574,6 +586,10 @@ const PRIZES = [{
   wins: 312,
   items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
     ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B]
+}, {
+  wins: 432,
+  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
+    ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, 'quickclaw']
 }]
 
 // TODO Migrate to shared export

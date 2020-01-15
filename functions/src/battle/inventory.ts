@@ -514,6 +514,13 @@ export const Inventory: Inventory = {
     onCasterMove: nop,
     onTurnEnd: nop,
   },
+  quickclaw: {
+    name: 'Quick Claw',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+  },
   /** TMs */
   'tm-Hyper Beam': itemTechnicalMachine('Hyper Beam'),
 }

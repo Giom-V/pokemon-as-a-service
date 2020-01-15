@@ -173,7 +173,8 @@ class MyBag extends PolymerElement {
           thickclub: 'battle',
           leek: 'battle',
           metalpowder: 'battle',
-          lightball: 'battle'
+          lightball: 'battle',
+          quickclaw: 'battle',
         }
       },
       keyItems: {
