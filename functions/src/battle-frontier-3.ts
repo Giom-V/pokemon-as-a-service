@@ -1675,6 +1675,7 @@ export const Inventory: Inventory = {
   leftovers: {
     name: 'Leftovers',
     onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
       const log = logDamage(caster, -caster.totalHp / 16)
       log.add(`${caster.species} restored some health with leftovers`)
       return log
