@@ -1012,7 +1012,6 @@ export const Movepool: Movepool = {
       if (caster.heldItem && !caster.heldItemConsumed) {
         if (caster.heldItem.name === 'Pomeg Berry' ||
             caster.heldItem.name === 'Kelpsy Berry') {
-          console.log('Met the Item threshold')
           move.power *= 2
         }
       }
