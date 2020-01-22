@@ -326,7 +326,8 @@ exports.release = functions.https.onCall(async (data, context) => {
         releasedBadges: []
       })
       console.log('Migrated releases to adventure log')
-    } else {
+    } else if (releasedLog.exists) {
+      // Append to current set
       const releasedBadgeSet = releasedLog.data().releasedBadges
       releasedBadgeSet.forEach(badge => {
         uniqueReleases.add(badge)
@@ -336,7 +337,17 @@ exports.release = functions.https.onCall(async (data, context) => {
       }
       await t.update(releasedLog.ref, {
         releasedBadges: Array.from(uniqueReleases),
-        count: FieldValue.increment(1),
+        count: FieldValue.increment(pokemon.length),
+        releasedTime: Date.now()
+      })
+    } else {
+      // Generate adventure log
+      for (const species of pokemon) {
+        uniqueReleases.add(species)
+      }
+      await t.set(releasedLog.ref, {
+        releasedBadges: Array.from(uniqueReleases),
+        count: FieldValue.increment(pokemon.length),
         releasedTime: Date.now()
       })
     }
