@@ -156,6 +156,15 @@ class MyBag extends PolymerElement {
           poisonbarb: 'battle',
           sharpbeak: 'battle',
           twistedspoon: 'battle',
+          brightpowder: 'battle',
+          focusband: 'battle',
+          luckypunch: 'battle',
+          leftovers: 'battle',
+          scopelens: 'battle',
+          thickclub: 'battle',
+          leek: 'battle',
+          metalpowder: 'battle',
+          lightball: 'battle'
         }
       },
       keyItems: {
