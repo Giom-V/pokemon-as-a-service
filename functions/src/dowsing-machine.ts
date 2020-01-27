@@ -272,9 +272,8 @@ interface RadioQuestion {
 
 
 import { haircutBrosArray, radioQuizHiddenIds, radioQuizQuestions } from './game-config'
-import { SHINY_LIST } from './encounter';
+import { SHINY_LIST } from './shiny';
 import { Badge } from './badge';
-import { user } from 'firebase-functions/lib/providers/auth';
 
 const foundHiddenItem = async (userId: string, hiddenItem: string) => {
   console.log('Found hidden item', hiddenItem)

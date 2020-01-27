@@ -3,9 +3,10 @@ import * as admin from 'firebase-admin'
 import { Badge } from './badge';
 import * as Utils from './utils';
 import * as Sprite from './sprites';
-import { ENCOUNTERS, SHINY_RATE, SHINY_LIST, HOLD_ITEMS, HOLD_ITEM_RATE } from './encounter'
+import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS, HOLD_ITEM_RATE } from './encounter'
 import { UserDoc, ReleasedDoc } from './db-types';
 import { gameConfigLoad } from './game-config';
+import { SHINY_LIST } from './shiny';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -289,10 +290,11 @@ exports.release = functions.https.onCall(async (data, context) => {
       const spliceIndex = currentBadges.indexOf(badgeId)
       currentBadges.splice(spliceIndex, 1)
       const item = (() => {
-        if (RELEASE_ULTRA.includes(badgeId)) {
+        const badgeString = Badge.toSimpleString(badgeId)
+        if (RELEASE_ULTRA.includes(badgeString)) {
           return 'ultraball'
         } 
-        if (RELEASE_GREAT.includes(badgeId)) {
+        if (RELEASE_GREAT.includes(badgeString)) {
           return 'greatball'
         }
         return 'pokeball'
@@ -312,7 +314,7 @@ exports.release = functions.https.onCall(async (data, context) => {
     })
 
     const uniqueReleases = new Set()
-    if (!releasedLog.exists && releasedBadges.length) {
+    if (!releasedLog.exists && releasedBadges && releasedBadges.length) {
       // Migration from old to new
       releasedBadges.forEach(badge => {
         uniqueReleases.add(badge)
