@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { SHINY_LIST } from './encounter';
+import { SHINY_LIST } from './shiny';
 import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, SHINY_CHARM } from './game-config';
 import { UserDoc, HiddenItemDoc } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
@@ -348,7 +348,7 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
     // 'potw-071': 'Victreebel',
     // 'potw-072': 'Tentacool',
     // 'potw-073': 'Tentacruel',
-    // 'potw-074': 'Geodude',
+    'potw-074': 'Geodude',
     'potw-075': 'Graveler',
   }
 

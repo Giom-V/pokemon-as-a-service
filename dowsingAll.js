@@ -10,23 +10,27 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '251KwWeZ53STKJmYIqhR', // potw-encounter-rocksmash            potw-074
-  '4QHDyZzrz78q9GEro7J9', // potw-encounter-headbutt            potw-015
-  'BLq7O8GI5wMTKnQn6Ps7', // potw-item-waterstone            waterstone
-  'D5CrDOCqDRYj2avUOOB3', // potw-item-moonstone            moonstone
-  'DtgleuYbgVdRzOrfqWPf', // potw-item-pokeball            pokeball
-  'HEcAGYdLJgkKEpJvtBMI', // potw-item-firestone            firestone
-  'HTWYhEQEIqvnTaE4wHEe', // potw-encounter-grass            potw-234
-  'L4ywxKHgLzlocUD3DVmy', // potw-item-leafstone            leafstone
-  'MMNmlCgYp24x6AxttMhL', // potw-encounter-egg            undefined
-  'SD0zyUZaLHgmMxVfYZSe', // potw-location-cave            potw-218
-  'Vk1CtI5PbYyme90OOhcR', // potw-encounter-fishing            potw-116
-  'WvNCi4xsgnhUPbBt3DwY', // potw-encounter-surfing            potw-195
-  'bFy2vuyyvHXu46dEsTl9', // potw-item-thunderstone            thunderstone
-  'c2U4SKqYDj27uKuV6iA4', // potw-npc-radio            undefined
-  'hsIAR8enPTuKcd2Cd6rF', // potw-npc-haircutbros            undefined
-  'mMjJFlhNzsXc5Uj6lzwv', // potw-item-redapricorn            levelball
-  
+  '1HEs6WiTFbdJCL55U8qn', // potw-item-leafstone            leafstone
+  '4zqWerUvKrwX4jqZ3Zz8', // potw-item-waterstone            waterstone
+  '5zOoah9ERvQAwPO1VWC3', // potw-encounter-headbutt            potw-102
+  'BeXSKnfGf5BVPYtjZa1e', // potw-encounter-grass            potw-096
+  'FJYtWxfsZfOhB1MGyLUl', // potw-npc-haircutbros            undefined
+  'LordZFssig5eazyfvdPP', // potw-item-magnettrainpass            potw-113
+  'SYzplNJtkVRHxKQwJYhh', // potw-encounter-egg            undefined
+  'SnZrhswvR3SxlT7Bwufd', // potw-encounter-rocksmash            potw-075
+  'ZygZijLrg0ZFRJ3I7Okf', // potw-item-pinkapricorn            loveball
+  'eH42C71syeOwVNVP74rq', // potw-encounter-fishing            potw-118
+  'eO0xLSiHAljVMOxYMwNB', // potw-item-firestone            firestone
+  'eq29s3o6iHRdkl5guRzZ', // potw-npc-radio            undefined
+  'hT2OrxnCiDb2bUFEwlJj', // potw-item-thunderstone            thunderstone
+  't68s3MF3r539QOTcYNvA', // potw-location-cave            potw-041
+  'tfRIYZrHDn2ZBuH0zjhL', // potw-item-pokeball            pokeball
+  'unown-potw-071', // undefined            undefined
+  'unown-potw-072', // undefined            undefined
+  'unown-potw-073', //undefined            undefined
+  // 'unown-potw-074', //undefined            undefined
+  'xzUQCpiUfs0QfFElnrNz', // potw-encounter-surfing            potw-131
+  'yYS5kG92rnkQwrIWly6Y', // potw-item-moonstone            moonstone
 ];
 
 // Cycle apricorn items weekly
@@ -37,25 +41,25 @@ const inactive = [
 const active = [
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-096',
+  encounter: 'potw-123',
 }, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-118',
+  encounter: 'potw-129',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-075'
+  encounter: 'potw-098'
 }, {
   badge: 'potw-encounter-surfing',
   encounter: 'potw-131',
 }, {
   badge: 'potw-location-cave',
-  encounter: 'potw-041',
+  encounter: 'potw-042',
 }, {
   badge: 'potw-encounter-headbutt',
-  encounter: 'potw-102'
+  encounter: 'potw-214'
 }, {
   badge: 'potw-encounter-egg',
-  egg: 'potw-240'
+  egg: 'potw-172'
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
@@ -65,8 +69,8 @@ const active = [
 //   item: 'competitionball'
 // },
 {
-  badge: 'potw-item-pinkapricorn',
-  item: 'loveball'
+  badge: 'potw-item-blueapricorn',
+  item: 'lureball'
 },
 /*
 {
@@ -100,11 +104,11 @@ const active = [
 {
   badge: 'potw-npc-radio',
 },
-// {
-//   badge: 'potw-item-magnettrainpass',
-//   encounter: 'potw-113',
-//   itemGift: 'dragonfang',
-// }
+{
+  badge: 'potw-item-magnettrainpass',
+  encounter: 'potw-079',
+  itemGift: 'upgrade',
+}
 // {
 //   badge: 'potw-item-safariball',
 //   item: 'safariball'
