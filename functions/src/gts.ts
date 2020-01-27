@@ -109,6 +109,8 @@ const tradeEvolutionsMap: TradeEvolutionMap = {
 
 // Public function
 exports.gts_query = functions.https.onRequest(async (request, response) => {
+  console.log('gts_query requested')
+  const dbx = admin.firestore()
   Utils.middleware(response)
   const body = request.body
   let userId;
@@ -119,10 +121,20 @@ exports.gts_query = functions.https.onRequest(async (request, response) => {
   }
   const entries = []
 
-  const querySnapshot = await db.collection('gts')
-    .where('completed', '==', false)
-    .orderBy('timestampInitiated')
-    .get()
+  let querySnapshot
+
+  console.log('db.collection requested')
+  try {
+    querySnapshot = await dbx.collection('gts')
+      .where('completed', '==', false)
+      .orderBy('timestampInitiated')
+      .get()
+  } catch (e) {
+    console.error(`Cannot complete Firebase query: ${e}`)
+    response.status(500).send(`Cannot complete Firebase query: ${e}`)
+    return
+  }
+  console.log('db.collection obtained')
 
   for (let i = 0; i < querySnapshot.docs.length; i++) {
     const doc = querySnapshot.docs[i]
@@ -131,21 +143,27 @@ exports.gts_query = functions.https.onRequest(async (request, response) => {
     // Search Pokemon ids
     const {species, speciesId, lookingFor, lookingForId, heldItem} = data
 
-    entries.push({
-      id: doc.id,
-      data: {
-        species,
-        speciesId,
-        lookingFor,
-        lookingForId,
-        heldItem,
-        noteworthy: tradeEvolutionsMap[speciesId] ?
-          tradeEvolutionsMap[speciesId].valid(heldItem) ?
-            tradeEvolutionsMap[speciesId].name2 : false
-          : false,
-        user: userId == doc.data().user ? userId : undefined
-      }
-    })
+    try {
+      entries.push({
+        id: doc.id,
+        data: {
+          species,
+          speciesId,
+          lookingFor,
+          lookingForId,
+          heldItem,
+          noteworthy: tradeEvolutionsMap[speciesId] ?
+            tradeEvolutionsMap[speciesId].valid(heldItem) ?
+              tradeEvolutionsMap[speciesId].name2 : false
+            : false,
+          user: userId == doc.data().user ? userId : undefined
+        }
+      })
+    } catch (e) {
+      console.error(`Error generating datum: ${doc.id} ${e}`)
+      response.status(500).send(`Error generating datum: ${doc.id} ${e}`)
+      return
+    }
   }
   response.status(200).send(entries)
 })

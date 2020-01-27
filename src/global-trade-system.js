@@ -148,7 +148,7 @@ class GlobalTradeSystem extends PolymerElement {
 
       <div id="listings" class="listings">
         <template is="dom-if" if="[[!gtsData.length]]">
-          <span class="loading">Loading data from server...</span>
+          <span id="listing-loading" class="loading">Loading data from server...</span>
         </template>
         <iron-list items="[[filteredEntries]]" grid scroll-target="[[scrollTarget]]" scroll-offset="[[scrollOffset]]">
             <template>
@@ -279,11 +279,15 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   async _queryGts(userId) {
-    const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_query', {
-      method: 'POST',
-      body: JSON.stringify({ userId })
-    });
-    return res.json();
+    try {
+      const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_query', {
+        method: 'POST',
+        body: JSON.stringify({ userId })
+      });
+      return res.json();
+    } catch (e) {
+      return e // String
+    }
   }
 
   _idFromLabel(label){
@@ -363,6 +367,12 @@ class GlobalTradeSystem extends PolymerElement {
     const userId = user.uid;
 
     const querySnapshot = await this._queryGts(userId);
+    if (!Array.isArray(querySnapshot)) {
+      // Failure to query
+      this.$['listings'].querySelector('.loading').innerText =
+          `Error querying GTS server: ${querySnapshot}`
+      return
+    }
 
     this.currentBadges = this.userData.currentBadges;
     this.$.bag.update(this.userData)
