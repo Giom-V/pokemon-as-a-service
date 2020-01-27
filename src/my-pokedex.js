@@ -13,6 +13,7 @@ import './shared-styles.js';
 import { Badge } from './badge.js';
 import { getPokemonStorage, openPokedex } from './utils.js';
 import * as Sprite from './sprites.js';
+import { SHINY_KANTO, SHINY_JOHTO, SHINY_LIST_ALL } from './shiny';
 
 class MyPokedex extends PolymerElement {
   static get template() {
@@ -34,19 +35,48 @@ class MyPokedex extends PolymerElement {
           opacity: 0.5;
           cursor: initial;
         }
+
+        .badge.uncaught.invalid {
+          filter: contrast(0);
+          opacity: 1;
+          cursor: initial;
+        }
+
+        #shiny-dex-toggle {
+          display: none;
+        }
+
+        #dex-view-label, #dex-view {
+          /* Hidden behind flag */
+          display: none;
+        }
       </style>
 
       <div class="card" id="card">
         <h1>Registered Pokemon</h1>
         <p>All of these Pokemon have been registered in your Pokedex. Tap on a Pokemon to view their Pokedex entry.</p>
         <paper-toggle-button id="living-dex-toggle">Living Dex</paper-toggle-button>
+        <paper-toggle-button id="shiny-dex-toggle">Shiny Dex</paper-toggle-button>
 
-        <p><b>Kanto Pokedex:</b> <span id="count-kanto">?</span> / 151</p>
+        <label id="dex-view-label">Pokemon View</label>
+        <paper-radio-group id="dex-view" selected="living" aria-labelledby="dex-view-label">
+          <paper-radio-button name="living">Living Dex</paper-radio-button>
+          <paper-radio-button name="register">Registered Dex</paper-radio-button>
+          <paper-radio-button name="shiny">Shiny Dex</paper-radio-button>
+        </paper-radio-group>
+
+        <p><b>Kanto Pokedex:</b>
+          <span id="count-kanto">?</span> /
+          <span id="total-kanto">151</span>
+        </p>
         <div id='kanto-pokemon'>
           Collecting data from Professor Oak...
         </div>
         
-        <p><b>Johto Pokedex:</b> <span id="count-johto">?</span> / 100</p>
+        <p><b>Johto Pokedex:</b>
+          <span id="count-johto">?</span> /
+          <span id="total-johto">100</span>
+        </p>
         <div id='johto-pokemon'>
           Collecting data from Professor Elm...
         </div>
@@ -82,13 +112,22 @@ class MyPokedex extends PolymerElement {
     }
   }
 
-  updatePokedexDisplay(pokemonList) {
+  updatePokedexDisplay(pokemonList, invalidList) {
     if (!pokemonList) return;
     this.$['count-kanto'].innerText = '?'
     this.$['count-johto'].innerText = '?'
     this.$['card'].querySelectorAll('.badge').forEach(element => {
       element.classList.add('uncaught')
+      if (invalidList !== undefined) {
+        element.classList.add('invalid')
+      }
     })
+
+    if (invalidList !== undefined) {
+      invalidList.forEach(badge => {
+        this.$[`card`].querySelector(`#badge-${badge}`).classList.remove('invalid')
+      })
+    }
 
     const kantoSet = this.getRegionalSet(pokemonList, 1, 151)
     this.$['count-kanto'].innerText = kantoSet.size
@@ -115,9 +154,56 @@ class MyPokedex extends PolymerElement {
     if (!this.$['living-dex-toggle'].checked) {
       this.readPokedex()
     }
+
+    if (data.settings.flagPokedex2) {
+      this.$['dex-view'].style.display = 'initial'
+      this.$['dex-view-label'].style.display = 'initial'
+      this.$['living-dex-toggle'].style.display = 'none'
+      this.$['dex-view'].onclick = () => {
+        const mode = this.$['dex-view'].selected
+        if (mode === 'shiny') {
+          // Perform sprite replacement
+          // See encounter.ts
+          this.$['total-kanto'].innerText = SHINY_KANTO
+          this.$['total-johto'].innerText = SHINY_JOHTO
+
+          SHINY_LIST_ALL.forEach(badge => {
+            const id = Badge.toBadge(badge).id.toString().padStart(3, '0')
+            this.$[`card`].querySelector(`#badge-${badge} img`).src =
+                Sprite.pkmn(`potw-${id}-shiny`)
+          })
+          // Perform shiny dex read
+          this.readShinydex()
+        } else {
+          // Perform non-shiny replacement
+          this.$['total-kanto'].innerText = 151
+          this.$['total-johto'].innerText = 100
+          SHINY_LIST_ALL.forEach(badge => {
+            const id = Badge.toBadge(badge).id.toString().padStart(3, '0')
+            this.$[`card`].querySelector(`#badge-${badge} img`).src =
+                Sprite.pkmn(`potw-${id}`)
+          })
+        }
+
+        if (mode === 'register') {
+          // readPokedex
+          this.readPokedex()
+        } else if (mode === 'living') {
+          // livingDex
+          this.updatePokedexDisplay(this.currentBadges.map(badgeId => {
+            return Badge.toBadge(badgeId).id
+          }))
+        }
+      }
+    }
   }
 
   async readPokedex() {
+    if (this.pokedexBadges) {
+      // Cache!
+      this.updatePokedexDisplay(this.pokedexBadges)
+      return
+    }
     try {
       const res = await firebase.functions().httpsCallable('user_pokedex')()
       this.pokedexBadges = [...res.data.kanto, ...res.data.johto]
@@ -125,6 +211,14 @@ class MyPokedex extends PolymerElement {
     } catch(err) {
       this.$['api-messages'].innerText = `Error getting Pokedex data: ${err}`
     }
+  }
+
+  async readShinydex() {
+    this.updatePokedexDisplay(this.currentBadges.filter(badge => {
+      return badge.includes('shiny')
+    }).map(badge => {
+      return Badge.toBadge(badge).id
+    }), SHINY_LIST)
   }
 
   async generatePokedexBadges(region, startNo, endNo) {
@@ -164,6 +258,10 @@ class MyPokedex extends PolymerElement {
       } else {
         this.updatePokedexDisplay(this.pokedexBadges)
       }
+    }
+
+    this.$['shiny-dex-toggle'].onclick = () => {
+      this.readShinydex()
     }
   }
 }

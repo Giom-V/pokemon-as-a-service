@@ -102,6 +102,9 @@ class TrainerCard extends PolymerElement {
           <paper-toggle-button id="flag-stadiumHistory">
             Button to show Battle Stadium history
           </paper-toggle-button>
+          <paper-toggle-button id="flag-pokedex2">
+            Use Pokedex v2
+          </paper-toggle-button>
         </p>
       </div>
 
@@ -159,6 +162,10 @@ class TrainerCard extends PolymerElement {
 
     if (this.settings.flagStadiumHistory) {
       this.$['flag-stadiumHistory'].checked = this.settings.flagStadiumHistory
+    }
+
+    if (this.settings.flagPokedex2) {
+      this.$['flag-pokedex2'].checked = this.settings.flagPokedex2
     }
 
     if (this.settings.trainerClass) {
@@ -286,6 +293,16 @@ class TrainerCard extends PolymerElement {
       try {
         await firebase.functions().httpsCallable('settings')({
           flagStadiumHistory: this.$['flag-stadiumHistory'].checked
+        })
+      } catch (e) {
+        console.error('Error')
+      }
+    }
+
+    this.$['flag-pokedex2'].onclick = async () => {
+      try {
+        await firebase.functions().httpsCallable('settings')({
+          flagPokedex2: this.$['flag-pokedex2'].checked
         })
       } catch (e) {
         console.error('Error')

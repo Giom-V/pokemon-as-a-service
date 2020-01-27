@@ -53,7 +53,8 @@ exports.settings = functions.https.onCall(async (data, context) => {
     pokeindex,
     flagReset,
     flagLeaderboard2,
-    flagStadiumHistory
+    flagStadiumHistory,
+    flagPokedex2
   } = data
 
   const usersRef = db.collection('users').doc(userId);
@@ -120,6 +121,7 @@ exports.settings = functions.https.onCall(async (data, context) => {
       {'potw-067': 'Mh7EOaGHm4iorqAHr6MV'},
       {'potw-068': 'u55cIQQUN1z74tfgmmsi'},
       {'potw-070': 'HukSr3a6E9wxuAv21EW9'},
+      {'potw-073': 'skmhCsagjbXcNYqWE8Vx'},
     ]
     if (union) {
       mailingBadges.forEach(badge => {
@@ -176,6 +178,16 @@ exports.settings = functions.https.onCall(async (data, context) => {
   if (flagStadiumHistory !== undefined) {
     await usersRef.update({
       'settings.flagStadiumHistory': flagStadiumHistory
+    })
+
+    return {
+      html: 'ok'
+    }
+  }
+
+  if (flagPokedex2 !== undefined) {
+    await usersRef.update({
+      'settings.flagPokedex2': flagPokedex2
     })
 
     return {
