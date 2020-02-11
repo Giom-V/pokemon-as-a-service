@@ -98,7 +98,8 @@ async function getUniqueUserTrades(userId): Promise<Set<String>> {
 
 async function getTicketDraws(userId): Promise<number> {
   const iterations = await getUniqueUserTrades(userId)
-  return Math.min(Math.max(iterations.size, 1), MAX_DRAWS)
+  // Weigh down the number of draws as a proportion to trades to create more luck.
+  return Math.min(Math.max(iterations.size, 1), MAX_DRAWS) * 0.6
 }
 
 exports.draw_lotto = functions.https.onCall(async (data, context) => {
@@ -131,11 +132,12 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   }
 
   const iterationHtml = (() => {
-    if (iterations >= MAX_DRAWS) {
+    const weighedIterations = iterations / 0.6
+    if (weighedIterations >= MAX_DRAWS) {
       return `<p>You've traded with over ${MAX_DRAWS} trainers! Amazing! We're no longer counting all your trades for ticket draws.</p>`
-    } else if (iterations > 1) {
-      return `<p>You've traded with ${iterations} trainers. You can always visit the <a href="/gts">GTS</a> to trade more.</p>`
-    } else if (iterations === 1) {
+    } else if (weighedIterations > 1) {
+      return `<p>You've traded with ${weighedIterations} trainers. You can always visit the <a href="/gts">GTS</a> to trade more.</p>`
+    } else if (weighedIterations === 1) {
       return `<p>You have one ticket. You can always visit the <a href="/gts">GTS</a> to trade more.</p>`
     }
     return '<p>No tickets are being drawn. This is probably a bug.</p>'

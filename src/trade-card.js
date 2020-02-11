@@ -10,8 +10,6 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 
-import '@polymer/paper-icon-button/paper-icon-button.js';
-
 import './shared-styles.js';
 import {Badge} from './badge';
 import * as Sprite from './sprites'

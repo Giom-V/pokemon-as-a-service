@@ -12,6 +12,7 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import { Badge } from './badge.js';
 import * as Sprite from './sprites.js';
+import { getPokemonStorage } from './utils.js';
 
 class MyBag extends PolymerElement {
   static get template() {
@@ -485,11 +486,14 @@ class MyBag extends PolymerElement {
     };
   }
 
-  ready() {
+  async ready() {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
+    this.pokemon = await getPokemonStorage(this.db)
+
     this.items = {}
+
     this.$['btn-history'].onclick = async () => {
       this.$['btn-history'].style.display = 'none'
       const adventureLog = await firebase.firestore()
@@ -501,13 +505,33 @@ class MyBag extends PolymerElement {
       const {items} = adventureLog.data()
       let html = ''
       items.forEach(entry => {
-        html += `Used <b>${entry.item}</b> on <b>${entry.target}</b>`
+        if (entry.item === 'Link Cable') {
+          return; // These are used for Pokedex computation, not meant to be exposed
+        }
+        if (entry.item === 'incubator') {
+          html += `Hatched <b>${this.pokemon[entry.target].species}</b>`
+          if (entry.timestamp.toDate) {
+            // Timestamp type
+            html += ` on ${entry.timestamp.toDate().toDateString()}<br>`
+          } else {
+            // Number type - ms
+            html += ` on ${new Date(entry.timestamp).toDateString()}<br>`
+          }
+          return
+        }
+        html += `Used <b>${entry.item}</b> on `
+        const pokemonTitle = (() => {
+          if (entry.target) return this.pokemon[entry.target].species
+          else if (entry.offeredPkmn) return this.pokemon[entry.offeredPkmn].species
+          return entry.target
+        })()
+        html += `<b>${pokemonTitle}</b>`
         if (entry.timestamp.toDate) {
           // Timestamp type
-          html += ` on ${entry.timestamp.toDate()}<br>`
+          html += ` on ${entry.timestamp.toDate().toDateString()}<br>`
         } else {
           // Number type - ms
-          html += ` on ${new Date(entry.timestamp)}<br>`
+          html += ` on ${new Date(entry.timestamp).toDateString()}<br>`
         }
       })
       this.$['res-history'].innerHTML = html

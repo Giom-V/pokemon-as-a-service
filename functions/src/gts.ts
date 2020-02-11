@@ -1,6 +1,5 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Transaction } from '@google-cloud/firestore';
 import { ItemEntry } from './items'
 import { Badge } from './badge'
 import { UserDoc } from './db-types';

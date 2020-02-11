@@ -10,7 +10,6 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import * as Sprite from './sprites.js';
 import { getPokemonStorage } from './utils.js';
 
 class DayCare extends PolymerElement {

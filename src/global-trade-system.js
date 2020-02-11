@@ -369,6 +369,7 @@ class GlobalTradeSystem extends PolymerElement {
     const querySnapshot = await this._queryGts(userId);
     if (!Array.isArray(querySnapshot)) {
       // Failure to query
+      console.log('Failure to query')
       this.$['listings'].querySelector('.loading').innerText =
           `Error querying GTS server: ${querySnapshot}`
       return

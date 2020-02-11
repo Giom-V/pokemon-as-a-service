@@ -10,7 +10,6 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import { Badge } from './badge.js';
 import { getPokemonStorage, openPokedex } from './utils.js';
 import * as Sprite from './sprites.js';
 
@@ -80,6 +79,8 @@ class MyPokemon extends PolymerElement {
     if (Object.values(eggs).length === 0) {
       this.$['card-eggs'].style.display = 'none';
       return;
+    } else {
+      this.$['card-eggs'].style.display = 'block'
     }
 
     const eggDuration = 60 * 60 * 24 * 7; // 1 WEEK

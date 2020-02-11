@@ -218,7 +218,7 @@ class MyPokedex extends PolymerElement {
       return badge.includes('shiny')
     }).map(badge => {
       return Badge.toBadge(badge).id
-    }), SHINY_LIST)
+    }), SHINY_LIST_ALL)
   }
 
   async generatePokedexBadges(region, startNo, endNo) {
