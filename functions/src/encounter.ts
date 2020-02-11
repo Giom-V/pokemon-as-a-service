@@ -1,7 +1,8 @@
-import { UserDoc } from "./db-types";
+import { UserDoc, LocationDoc } from "./db-types";
 import { CLEAR_BELL, SHINY_CHARM } from "./game-config";
+import { season, location_cron } from "./location";
 
-const ENCOUNTERS_COMMON = (_, now: Date) => {
+const ENCOUNTERS_COMMON = (_, now: Date, location?: LocationDoc) => {
   const list = [
     'potw-010',  // Caterpie
     'potw-013',  // Weedle
@@ -21,7 +22,6 @@ const ENCOUNTERS_COMMON = (_, now: Date) => {
     'potw-060',  // Poliwag
     'potw-069',  // Bellsprout
     'potw-086',  // Seel
-    'potw-088',  // Grimer
     'potw-090',  // Shellder
     'potw-092',  // Gastly
     'potw-098',  // Krabby
@@ -39,11 +39,8 @@ const ENCOUNTERS_COMMON = (_, now: Date) => {
     'potw-165',  // Ledyba
     'potw-167',  // Spinarak
     'potw-177',  // Natu
-    'potw-179',  // Mareep
     'potw-183',  // Marill
-    'potw-187',  // Hoppip
     'potw-194',  // Wooper
-    'potw-204',  // Pineco
     'potw-209',  // Snubbull
     'potw-216',  // Teddiursa
     'potw-218',  // Slugma
@@ -63,6 +60,42 @@ const ENCOUNTERS_COMMON = (_, now: Date) => {
     list.push('potw-225')
   }
 
+  if (location) {
+    if (location.forecast === 'Sandstorm') {
+      list.push('potw-207') // Gligar
+    }
+    if (location.region === 'Mediterranean') {
+      list.push('potw-099') // Kingler
+    }
+    if (location.region === 'Africa / Middle East') {
+      list.push('potw-024') // Arbok
+    }
+    if (location.region === 'North America') {
+      list.push('potw-204') // Pineco
+    }
+    if (location.terrain === 'Forest') {
+      list.push('potw-234') // Stantler
+    }
+    if (location.terrain === 'Rainforest') {
+      list.push('potw-190') // Aipom
+    }
+    if (location.terrain === 'Mountain') {
+      list.push('potw-081') // Magnemite
+    }
+    if (location.terrain === 'Oceanic') {
+      list.push('potw-087') // Dewgong
+    }
+    if (location.terrain === 'Grasslands') {
+      list.push('potw-179') // Mareep
+    }
+    if (location.terrain === 'Gardens') {
+      list.push('potw-187') // Hoppip
+    }
+    if (location.terrain === 'Urban') {
+      list.push('potw-088') // Grimer
+    }
+  }
+
   return {
     list,
     guaranteedItem: (species) => {
@@ -74,7 +107,7 @@ const ENCOUNTERS_COMMON = (_, now: Date) => {
   }
 }
 
-const ENCOUNTERS_UNCOMMON = (_, now: Date) => {
+const ENCOUNTERS_UNCOMMON = (_, now: Date, location?: LocationDoc) => {
   const list = [
     'potw-001',  // Bulbasaur
     'potw-004',  // Charmander
@@ -89,7 +122,6 @@ const ENCOUNTERS_UNCOMMON = (_, now: Date) => {
     'potw-027',  // Sandshrew
     'potw-035',  // Clefairy
     'potw-037',  // Vulpix
-    'potw-044',  // Gloom
     'potw-047',  // Parasect
     'potw-049',  // Venomoth
     'potw-051',  // Dugtrio
@@ -99,7 +131,6 @@ const ENCOUNTERS_UNCOMMON = (_, now: Date) => {
     'potw-063',  // Abra
     'potw-066',  // Machop
     'potw-077',  // Ponyta
-    'potw-079',  // Slowpoke
     'potw-081',  // Magnemite
     'potw-084',  // Doduo
     'potw-087',  // Dewgong
@@ -110,7 +141,6 @@ const ENCOUNTERS_UNCOMMON = (_, now: Date) => {
     'potw-099',  // Kingler
     'potw-101',  // Electrode
     'potw-104',  // Cubone
-    'potw-110',  // Weezing
     'potw-111',  // Rhyhorn
     'potw-117',  // Seadra
     'potw-153',  // Bayleef
@@ -128,9 +158,7 @@ const ENCOUNTERS_UNCOMMON = (_, now: Date) => {
     'potw-207',  // Gligar
     'potw-210',  // Granbull
     'potw-215',  // Sneasel
-    'potw-219',  // Magcargo
     'potw-221',  // Piloswine
-    'potw-226',  // Mantine
     'potw-227',  // Skarmory
     'potw-234',  // Stantler
   ]
@@ -138,13 +166,54 @@ const ENCOUNTERS_UNCOMMON = (_, now: Date) => {
     // Lapras are available with a greatball or ultraball on Fridays
     list.push('potw-131')
   }
+  if (location) {
+    if (location.forecast === 'Cloudy') {
+      list.push('potw-044') // Gloom
+    }
+    if (location.forecast === 'Heat Wave') {
+      list.push('potw-219') // Magcargo
+    }
+    if (location.forecast === 'Fog') {
+      list.push('potw-110') // Weezing
+    }
+    if (location.forecast === 'Thunderstorm') {
+      list.push('potw-082') // Magneton
+    }
+    if (location.forecast === 'Fog') {
+      list.push('potw-147') // Dratini
+    }
+    if (location.forecast === 'Cloudy') {
+      list.push('potw-055') // Golduck
+    }
+    if (location.region === 'Pacific Islands') {
+      list.push('potw-053') // Persain
+    }
+    if (location.region === 'South America') {
+      list.push('potw-079') // Slowpoke
+    }
+    if (location.region === 'Asia') {
+      list.push('potw-119') // Seaking
+    }
+    if (location.terrain === 'Desert') {
+      list.push('potw-028') // Sandslash
+    }
+    if (location.terrain === 'Forest') {
+      list.push('potw-083') // Farfetch'd
+    }
+    if (location.terrain === 'Tropical') {
+      list.push('potw-012') // Butterfree
+    }
+    if (location.terrain === 'Oceanic') {
+      list.push('potw-226') // Mantine
+    }
+  }
   return {
     list,
     guaranteedItem: () => ''
   }
 }
 
-const ENCOUNTERS_RARE = (user: UserDoc, now: Date) => {
+const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
   const list = [
     'potw-002',  // Ivysaur
     'potw-003',  // Venusaur
@@ -176,11 +245,6 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date) => {
     'potw-113',  // Chansey
     'potw-114',  // Tangela
     'potw-119',  // Seaking
-    'potw-122',  // Mr. Mime
-    'potw-123',  // Scyther
-    'potw-124',  // Jynx
-    'potw-125',  // Electrabuzz
-    'potw-126',  // Magmar
     'potw-130',  // Gyarados
     'potw-137',  // Porygon
     'potw-147',  // Dratini
@@ -188,9 +252,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date) => {
     'potw-154',  // Meganium
     'potw-157',  // Typhlosion
     'potw-160',  // Feraligatr
-    'potw-171',  // Lanturn
     'potw-181',  // Ampharos
-    'potw-200',  // Misdreavus
     'potw-202',  // Wobbuffet
     'potw-203',  // Girafarig
     'potw-205',  // Forretress
@@ -210,6 +272,44 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date) => {
     // Lapras are available with a greatball or ultraball on Fridays
     list.push('potw-131')
   }
+  if (season(now) === 'Winter') {
+    list.push('potw-225') // Delibird
+  }
+  if (location) {
+    if (location.forecast === 'Heat Wave') {
+      list.push('potw-126') // Magmar
+    }
+    if (location.forecast === 'Snow') {
+      list.push('potw-124') // Jynx
+    }
+    if (location.forecast === 'Thunderstorm') {
+      list.push('potw-125') // Electabuzz
+    }
+    if (location.region === 'North Europe') {
+      list.push('potw-122') // Mr. Mime
+    }
+    if (location.region === 'Pacific Islands') {
+      list.push('potw-171') // Lanturn
+    }
+    if (location.terrain === 'Rural') {
+      list.push('potw-200') // Misdreavus
+    }
+    if (location.terrain === 'Forest') {
+      list.push('potw-123') // Scyther
+    }
+    if (location.forecast === 'Snow' || location.forecast === 'Diamond Dust') {
+      list.push('potw-225') // Delibird
+    }
+    if (location.terrain === 'Mountain' && location.forecast === 'Sandstorm') {
+      list.push('potw-248') // Tyranitar
+    }
+    if (location.terrain === 'Oceanic' && location.forecast === 'Fog') {
+      list.push('potw-149') // Dragonite
+    }
+    if (location.region === 'Australia / New Zealand' && location.forecast === 'Cloudy') {
+      list.push('potw-115') // Kangaskhan
+    }
+  }
   return {
     list,
     guaranteedItem: () => ''
@@ -227,7 +327,7 @@ const ENCOUNTERS_LEGENDARY = (user: UserDoc) => {
     'potw-248',  // Tyranitar
   ]
   if (user.hiddenItemsFound.includes(CLEAR_BELL)) {
-    list.push('potw-245')
+    list.push('potw-245')  // Suicune
   }
 
   return {
@@ -393,7 +493,7 @@ const ENCOUNTERS_YELLOW_APRICORN = () => {
 }
 
 // Competition ball
-const ENCOUNTERS_BUG_CATCHING = (_, now: Date) => {
+const ENCOUNTERS_BUG_CATCHING = (_, now: Date, location?: LocationDoc) => {
   const list = [
     'potw-010', // Caterpie
     'potw-011', // Metapod
@@ -420,24 +520,33 @@ const ENCOUNTERS_BUG_CATCHING = (_, now: Date) => {
       'potw-193', 'potw-193', 'potw-193')
   }
 
+  if (location) {
+    if (location.terrain === 'Rainforest' || location.terrain === 'Forest') {
+      list.push('potw-205') // Foretress
+    }
+  }
+
   return {
     list,
-    guaranteedItem: () => {
+    guaranteedItem: (species, _, location) => {
+      if (location && location.terrain === 'Rainforest' && species === 'potw-205') {
+        return 'bigmushroom'
+      }
       if (contest) {
         return 'tinymushroom'
       }
       return ''
-    }
+    },
   }
 }
 
 interface EncounterTable {
-  [key: string]: (user: UserDoc, time: Date) => Encounter
+  [key: string]: (user: UserDoc, time: Date, location?: LocationDoc) => Encounter
 }
 
 interface Encounter {
   list: string[]
-  guaranteedItem: (species: string, time: Date) => string
+  guaranteedItem: (species: string, time: Date, location?: LocationDoc) => string
 }
 
 export const ENCOUNTERS: EncounterTable = {
@@ -462,6 +571,7 @@ export const HOLD_ITEMS = {
   'potw-012': 'silverpowder',
   'potw-015': 'poisonbarb',
   'potw-022': 'sharpbeak',
+  'potw-025': 'lightball',
   'potw-035': 'moonstone',
   'potw-046': 'tinymushroom',
   'potw-047': 'bigmushroom',
@@ -470,6 +580,7 @@ export const HOLD_ITEMS = {
   'potw-064': 'twistedspoon',
   'potw-065': 'twistedspoon',
   'potw-066': 'blackbelt',
+  'potw-067': 'focusband',
   'potw-070': 'leafstone',
   'potw-074': 'everstone',
   'potw-075': 'everstone',
@@ -477,17 +588,25 @@ export const HOLD_ITEMS = {
   'potw-079': 'kingsrock',
   'potw-081': 'magnet',
   'potw-082': 'magnet',
+  'potw-083': 'leek',
   'potw-085': 'sharpbeak',
   'potw-088': 'nugget',
   'potw-089': 'nugget',
   'potw-090': 'pearl',
   'potw-095': 'nugget',
+  'potw-105': 'thickclub',
   'potw-106': 'protein',
   'potw-107': 'iron',
+  'potw-113': 'luckypunch',
   'potw-117': 'dragonscale',
+  'potw-122': 'brightpowder',
+  'potw-123': 'silverpowder',
+  'potw-124': 'nevermeltice',
   'potw-125': 'thunderstone',
   'potw-126': 'firestone',
   'potw-130': 'waterstone',
+  'potw-131': 'mysticwater',
+  'potw-143': 'leftovers',
   'potw-149': 'dragonfang',
   'potw-173': 'moonstone',
   'potw-184': 'mysticwater',
@@ -510,7 +629,7 @@ export const HOLD_ITEMS = {
   'potw-238': 'kelpsy',
 }
 
-export const HOLD_ITEM_RATE = () => 0.05
+export const HOLD_ITEM_RATE = () => 0.025
 export const SHINY_RATE = (hiddenItemsFound: string[]) => {
   if (hiddenItemsFound.includes(SHINY_CHARM)) {
     return 3/1024

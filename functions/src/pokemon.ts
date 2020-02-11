@@ -4,7 +4,7 @@ import { Badge } from './badge';
 import * as Utils from './utils';
 import * as Sprite from './sprites';
 import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS, HOLD_ITEM_RATE } from './encounter'
-import { UserDoc, ReleasedDoc } from './db-types';
+import { UserDoc, ReleasedDoc, LocationDoc } from './db-types';
 import { gameConfigLoad } from './game-config';
 import { SHINY_LIST } from './shiny';
 
@@ -12,7 +12,6 @@ const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
 
 const HOLD_ITEM_POKEBALL = 0.005 // 0.5%
-const HOLD_ITEM_TREASURE = 0.0005 // 0.05%
 
 interface Egg {
   species: string,
@@ -121,9 +120,15 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         'You have caught so many Pokemon, we are worried about them becoming endangered!')
     }
   
-    /* HERE IS WHERE WE CAN INSERT SCENARIO-SPECIFIC POKEMON */
+    const location = await (async () => {
+      if (user.location) {
+        const doc = await db.collection('locations').doc(user.location).get()
+        return doc.data() as LocationDoc
+      }
+      return undefined
+    })()
     const now = new Date()
-    const encounter = group(user, now)
+    const encounter = group(user, now, location)
   
     // Only make available Pokemon that the player does not currently have
     const availablePokemon = duplicates ?
@@ -140,10 +145,13 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     if (!selectedPokemon) {
       throw new functions.https.HttpsError('internal', 'Selected Pokemon does not exist'); 
     }
-    const guaranteedItem = encounter.guaranteedItem(selectedPokemon, now)
+    const guaranteedItem = encounter.guaranteedItem(selectedPokemon, now, location)
 
     // Shiny checker
-    if (SHINY_LIST.includes(selectedPokemon) && Math.random() < SHINY_RATE(hiddenItemsFound)) {
+    const shiny = SHINY_RATE(hiddenItemsFound) *
+      // Diamond Dust special encounters
+      (location && location.forecast === 'Diamond Dust' ? 3 : 1)
+    if (SHINY_LIST.includes(selectedPokemon) && Math.random() < shiny) {
       // Oh wow it's a shiny!
       const badge = Badge.toBadge(selectedPokemon)
       badge.shiny = true
@@ -163,14 +171,6 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     if (Math.random() < HOLD_ITEM_POKEBALL) {
       // Pickup a Pokeball
       holdItem = 'pokeball'
-    } else if (Math.random() < HOLD_ITEM_TREASURE) {
-      // Pickup a better item
-      holdItem = Utils.randomItem([
-        'greatball',
-        'ultraball',
-        'kingsrock',
-        'sunstone'
-      ])
     }
     // 5% chance to get a hold item
     if (HOLD_ITEMS[selectedPokemon] && Math.random() < HOLD_ITEM_RATE()) {
@@ -238,7 +238,7 @@ export function checkScripting(releasedTimes) {
 }
 
 const RELEASE_ULTRA = [ 'potw-003', 'potw-006', 'potw-009', 'potw-012', 'potw-015', 'potw-018', 'potw-028', 'potw-031',
-            'potw-034', 'potw-065', 'potw-068', 'potw-071', 'potw-076', 'potw-094', 'potw-122', 'potw-123', 
+            'potw-034', 'potw-065', 'potw-068', 'potw-071', 'potw-076', 'potw-094', 'potw-122', 'potw-123',
             'potw-124', 'potw-125', 'potw-126', 'potw-144', 'potw-145', 'potw-146', 'potw-147', 'potw-148', 'potw-149',
             'potw-150', 'potw-151', 'potw-154', 'potw-157', 'potw-160', 'potw-181', 'potw-189', 'potw-242', 'potw-243',
             'potw-244', 'potw-245', 'potw-248', 'potw-249', 'potw-250', 'potw-251',
@@ -260,6 +260,11 @@ const RELEASE_DEADLINE = 1000 * 60 * 60 // 1 Hour
 exports.release = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const pokemon = data.pokemon
+
+  if (data.pokemon.length > 500) {
+    throw new functions.https.HttpsError('failed-precondition',
+          `You are releasing >500 Pokemon at once! This can create issues. See b/148856653.`)
+  }
 
   return await db.runTransaction(async (t) => {
     const receivedItems = []
@@ -308,6 +313,7 @@ exports.release = functions.https.onCall(async (data, context) => {
         }
       }
     }
+    console.log('Release', pokemon, receivedItems, items)
     await t.update(userRef, {
       currentBadges,
       items
@@ -377,9 +383,9 @@ exports.release = functions.https.onCall(async (data, context) => {
         return {
           html: `You thanked your Pokemon and let them move along.
             As you stared off into the sunset, you found some treasure bag.<br><br>
-            ${Sprite.img(Sprite.item('pokeball'))} x${itemMap.get('pokeball')}<br>
-            ${Sprite.img(Sprite.item('greatball'))} x${itemMap.get('greatball')}<br>
-            ${Sprite.img(Sprite.item('ultraball'))} x${itemMap.get('ultraball')}`
+            ${Sprite.img(Sprite.item('pokeball'))} x${itemMap.get('pokeball') || 0}<br>
+            ${Sprite.img(Sprite.item('greatball'))} x${itemMap.get('greatball') || 0}<br>
+            ${Sprite.img(Sprite.item('ultraball'))} x${itemMap.get('ultraball') || 0}`
         }
       }
     } else {

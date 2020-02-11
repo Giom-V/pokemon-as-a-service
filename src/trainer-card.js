@@ -12,6 +12,8 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js';
 
+const DEFAULT_LOCATION = 'US-MTV'
+
 class TrainerCard extends PolymerElement {
   static get template() {
     return html`
@@ -48,11 +50,35 @@ class TrainerCard extends PolymerElement {
           margin-top: 4px;
           image-rendering: pixelated;
         }
+
+        paper-item-body > div[secondary] {
+          font-size: small;
+          color: #777;
+          padding-bottom: 6px;
+        }
       </style>
 
       <div class="card">
         <h1>Me</h1>
         <p>This is your Trainer Card. Here is where you can view and change settings.</p>
+
+        <paper-dropdown-menu id="user-location" label="My location">
+          <paper-listbox slot="dropdown-content" id="user-location-lb">
+            <template is="dom-repeat" items="[[locations]]">
+              <paper-item data-value$="[[item.key]]">
+                <paper-item-body two-line>
+                  <div>[[item.label]]</div>
+                  <div secondary>[[item.key]]</div>
+                </paper-item-body>
+              </paper-item>
+            </template>
+          </paper-listbox>
+        </paper-dropdown-menu>
+        <span id="user-location-weather"></span>
+        <br>
+        <small id="user-location-fr"><a href="https://b.corp.google.com/issues/new?component=554511&template=1397489" target="_blank">
+          Add new location
+        </a></small>
 
         <h2>Items found this week</h2>
         <!--Use the dowsing machine to find things.-->
@@ -81,7 +107,7 @@ class TrainerCard extends PolymerElement {
         </p>
 
         <paper-toggle-button id="pokeindex">Sort by Pokedex number</paper-toggle-button>
-        <p>Grids of your Pokemon will be sorted by index instead of by date</p>
+        <p>Grids of your Pokemon will be sorted by Pokedex number instead of by date</p>
 
         <!-- <h2>Trainer Image</h2>
         <p>Select a trainer class. This will be displayed when interacting with other players.</p>
@@ -104,6 +130,9 @@ class TrainerCard extends PolymerElement {
           </paper-toggle-button>
           <paper-toggle-button id="flag-pokedex2">
             Use Pokedex v2
+          </paper-toggle-button>
+          <paper-toggle-button id="flag-realWorld">
+            The Real World
           </paper-toggle-button>
         </p>
       </div>
@@ -142,6 +171,7 @@ class TrainerCard extends PolymerElement {
     this.docSize = Math.ceil(JSON.stringify(data).length / 1024)
     this.docPercent = Math.ceil(this.docSize / 1024 * 100)
     this.settings = data.settings
+    this.userLocation = data.location || DEFAULT_LOCATION
     if (!this.settings) return;
 
     if (this.settings.union) {
@@ -166,6 +196,44 @@ class TrainerCard extends PolymerElement {
 
     if (this.settings.flagPokedex2) {
       this.$['flag-pokedex2'].checked = this.settings.flagPokedex2
+    }
+
+    if (this.settings.flagRealWorld) {
+      this.$['flag-realWorld'].checked = this.settings.flagRealWorld
+      // Populate dropdown menu
+      if (!this.locations.length) {
+        firebase.functions().httpsCallable('location_list')()
+          .then(res => {
+            this.locations = res.data.locations
+            // Populate user selection
+            this.locations.forEach((loc, index) => {
+              if (loc.key === this.userLocation) {
+                this.$['user-location-lb'].selected = index
+                this.showWeather()
+              }
+            })
+          })
+        // Add handlers
+        this.$['user-location-lb'].addEventListener('tap', () => {
+          this.$['user-location-weather'].innerHTML = 'Traveling...'
+          const location = this.$['user-location-lb'].selectedItem.dataset.value
+          this.userLocation = location
+          this.$['user-location'].disabled = true
+          firebase.functions().httpsCallable('user_location')({ location })
+            .then(() => {
+              this.$['user-location'].disabled = false
+              this.showWeather()
+            })
+            .catch(e => {
+              this.$['user-location'].disabled = false
+              this.$['user-location-weather'].innerHTML = `Error in transit: ${e}.`
+            })
+        })
+      }
+    } else {
+      this.$['user-location'].style.display = 'none'
+      this.$['user-location-weather'].style.display = 'none'
+      this.$['user-location-fr'].style.display = 'none'
     }
 
     if (this.settings.trainerClass) {
@@ -232,8 +300,24 @@ class TrainerCard extends PolymerElement {
       `trainers%2Ftrainer-${trainerClass}.png?alt=media`
   }
 
+  async showWeather() {
+    if (!this.userLocation) {
+      this.userLocation = DEFAULT_LOCATION
+    }
+    this.locations.forEach(loc => {
+      if (loc.key === this.userLocation) {
+        const {forecast} = loc
+        // Show weather
+        this.$['user-location-weather'].innerHTML = forecast
+      }
+    })
+  }
+
   ready() {
     super.ready();
+    this.db = firebase.firestore();
+    this.locations = []
+
     this.$['new-game'].onclick = () => {
       if (confirm('Delete my account? This cannot be reverted.')) {
         if (confirm('Are you really sure you want to delete your account?')) {
@@ -303,6 +387,16 @@ class TrainerCard extends PolymerElement {
       try {
         await firebase.functions().httpsCallable('settings')({
           flagPokedex2: this.$['flag-pokedex2'].checked
+        })
+      } catch (e) {
+        console.error('Error')
+      }
+    }
+
+    this.$['flag-realWorld'].onclick = async () => {
+      try {
+        await firebase.functions().httpsCallable('settings')({
+          flagRealWorld: this.$['flag-realWorld'].checked
         })
       } catch (e) {
         console.error('Error')

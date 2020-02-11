@@ -6,6 +6,7 @@ export interface UserDoc {
   eggs: EggDoc[]
   hiddenItemsFound: string[]
   lastPokeball: Date | number
+  location?: string // For The Real World
   ldap: string
   pokedex?: {
     kanto: number
@@ -66,4 +67,26 @@ export interface RadioQuizDoc {
   options: string[]
   question: string
   wrong: number
+}
+
+export type TerrainType = 'Bay' | 'Beach' | 'Mountain' | 'Tropical' | 'Rural' |
+  'Desert' | 'Grasslands' | 'Gardens' | 'Forest' | 'Urban' | 'Rainforest' |
+  'Oceanic'
+
+export type RegionType = 'North America' | 'South America' | 'North Europe' |
+  'Mediterranean' | 'Africa / Middle East' | 'Asia' | 'Pacific Islands' |
+  'Australia / New Zealand'
+
+export type WeatherType = 'Rain' | 'Thunderstorm' | 'Cloudy' | 'Sunny' | 'Heat Wave' |
+  'Snow' | 'Diamond Dust' | 'Sandstorm' | 'Fog'
+
+export interface LocationDoc {
+  label: string
+  terrain: TerrainType
+  region: RegionType
+  weatherSpring: Map<WeatherType, number>
+  weatherSummer: Map<WeatherType, number>
+  weatherAutumn: Map<WeatherType, number>
+  weatherWinter: Map<WeatherType, number>
+  forecast: WeatherType // Changes daily
 }

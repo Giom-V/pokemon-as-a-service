@@ -9,6 +9,7 @@ db.settings(settings);
 
 const admins = require('./admin')
 exports.admin_sync_cron = admins.admin_sync_cron
+exports.admin_stats_cron = admins.admin_stats_cron
 exports.admin_dispense_cron = admins.admin_dispense_cron
 exports.admin_unown_cron = admins.admin_unown_cron
 exports.admin_recycle_legendaries_cron = admins.admin_recycle_legendaries_cron
@@ -49,6 +50,10 @@ exports.gts_virtual_cron = gts.gts_virtual_cron
 const items = require('./items')
 exports.use_item = items.use_item
 
+const location = require('./location')
+exports.location_cron = location.location_cron
+exports.location_list = location.location_list
+
 const mart = require('./mart')
 exports.exchange = mart.exchange
 exports.exchange_inverse = mart.exchange_inverse
@@ -72,3 +77,4 @@ exports.npc = users.npc
 exports.user_dowsing = users.user_dowsing
 exports.user_pokedex = users.user_pokedex
 exports.user_adventurelog_clear = users.user_adventurelog_clear
+exports.user_location = users.user_location

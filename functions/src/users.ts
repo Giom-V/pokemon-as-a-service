@@ -3,7 +3,8 @@ import * as admin from 'firebase-admin'
 import { getTradeHistory } from './gts';
 import { Badge } from './badge';
 import { getDayCareHistory } from './day-care';
-import * as Utils from './utils';
+import { UserDoc } from './db-types';
+import { POKEDOLL } from './game-config';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -54,7 +55,8 @@ exports.settings = functions.https.onCall(async (data, context) => {
     flagReset,
     flagLeaderboard2,
     flagStadiumHistory,
-    flagPokedex2
+    flagPokedex2,
+    flagRealWorld,
   } = data
 
   const usersRef = db.collection('users').doc(userId);
@@ -188,6 +190,16 @@ exports.settings = functions.https.onCall(async (data, context) => {
   if (flagPokedex2 !== undefined) {
     await usersRef.update({
       'settings.flagPokedex2': flagPokedex2
+    })
+
+    return {
+      html: 'ok'
+    }
+  }
+
+  if (flagRealWorld !== undefined) {
+    await usersRef.update({
+      'settings.flagRealWorld': flagRealWorld
     })
 
     return {
@@ -399,4 +411,19 @@ exports.user_adventurelog_clear = functions.https.onCall(async (data, context) =
   }
   await db.collection('users').doc(userId).collection('adventureLog').doc(field).delete()
   return {}
+})
+
+exports.user_location = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {location} = data
+  const user = await db.collection('users').doc(userId).get()
+  const {hiddenItemsFound} = user.data() as UserDoc
+  if (!hiddenItemsFound.includes(POKEDOLL)) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'You have no way to travel! Perhaps you should find a transit pass.')
+  }
+  // Update DB
+  return await db.collection('users').doc(userId).update({
+    location
+  })
 })
