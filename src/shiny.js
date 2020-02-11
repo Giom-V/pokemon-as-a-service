@@ -44,10 +44,10 @@ export const SHINY_LIST = [
     'potw-231',
     'potw-232',
     'potw-234',
+    'potw-235',
 ];
 export const SHINY_LIST_ALL = [
     ...SHINY_LIST,
     'potw-012',
-    'potw-235',
 ];
 //# sourceMappingURL=shiny.js.map

@@ -45,10 +45,10 @@ export const SHINY_LIST = [
   'potw-231',  // Phanpy
   'potw-232',  // Donphan
   'potw-234',  // Stantler
+  'potw-235',  // Smeargle
 ]
 
 export const SHINY_LIST_ALL = [
   ...SHINY_LIST,
   'potw-012',  // Butterfree
-  'potw-235',  // Smeargle
 ]
