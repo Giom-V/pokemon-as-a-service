@@ -6,21 +6,23 @@
     "node": "8"
   },
   "dependencies": {
+    "@types/express-serve-static-core": "4.17.1",
     "actions-on-google": "preview",
-    "firebase-admin": "^8.0.0",
-    "firebase-functions": "^2.3.0",
-    "googleapis": "^40.0.0",
-    "@google-cloud/storage": "^2.3.4",
-    "nodemailer": "^5.1.1"
+    "firebase-admin": "^8.9.0",
+    "firebase-functions": "^3.3.0",
+    "googleapis": "^47.0.0",
+    "@google-cloud/storage": "^4.3.1",
+    "nodemailer": "^6.4.2"
   },
   "private": true,
   "devDependencies": {
-    "ava": "^2.2.0",
-    "typescript": "^3.4.0"
+    "@types/node": "^12.0.0",
+    "ava": "^2.4.0",
+    "typescript": "^3.7.5"
   },
   "scripts": {
-    "build": "./node_modules/.bin/tsc && cp ./src/*-credentials.json ./lib/ && cp ./src/token.json ./lib/token.json",
+    "build": "tsc && cp ./src/*-credentials.json ./lib/ && cp ./src/token.json ./lib/token.json",
     "deploy": "yarn build && firebase deploy --only functions",
-    "test": "yarn build && ./node_modules/.bin/ava"
+    "test": "yarn build && ava"
   }
 }

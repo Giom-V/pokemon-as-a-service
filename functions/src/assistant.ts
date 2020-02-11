@@ -4,7 +4,7 @@ import {
   dialogflow,
   Contexts,
   DialogflowConversation,
-  ImmersiveResponse,
+  HtmlResponse,
   SignIn,
   Suggestions,
 } from 'actions-on-google'
@@ -25,9 +25,9 @@ app.intent('Default Welcome Intent', (conv: Conv) => {
   if (conv.user.profile.token) {
     const payload = conv.user.profile.payload
     conv.ask(`Welcome back, ${payload.name}, to the world of Pokemon.`)
-    conv.ask(new ImmersiveResponse({
+    conv.ask(new HtmlResponse({
       url: 'https://pokemon-of-the-week.firebaseapp.com',
-      state: {
+      data: {
         googleSigninToken: conv.user.profile.token
       }
     }))
@@ -48,17 +48,17 @@ app.intent('post signin', (conv: Conv, params, signin: any) => {
   if (signin.status === 'OK' && !conv.data.welcomeBack) {
     const payload = conv.user.profile.payload
     conv.ask(`Welcome back, ${payload.name}, to the world of Pokemon. What do you want to do first?`)
-    conv.ask(new ImmersiveResponse({
+    conv.ask(new HtmlResponse({
       url: 'https://pokemon-of-the-week.firebaseapp.com',
-      state: {
+      data: {
         googleSigninToken: conv.user.profile.token
       }
     }))
   } else if (signin.status === 'OK' && conv.data.welcomeBack) {
     // We previously sent the URL
     conv.ask(`What do you want to do first?`)
-    conv.ask(new ImmersiveResponse({
-      state: {
+    conv.ask(new HtmlResponse({
+      data: {
         googleSigninToken: conv.user.profile.token
       }
     }))
@@ -69,8 +69,8 @@ app.intent('post signin', (conv: Conv, params, signin: any) => {
 
 app.intent('open page', (conv: Conv, {page}: {page: string}) => {
   conv.ask('Opening that page. What do you want to do?')
-  conv.ask(new ImmersiveResponse({
-    state: {
+  conv.ask(new HtmlResponse({
+    data: {
       page
     }
   }))
@@ -78,8 +78,8 @@ app.intent('open page', (conv: Conv, {page}: {page: string}) => {
 
 app.intent('select pokemon', (conv: Conv, {pkmn}: {pkmn: string}) => {
   conv.ask(`Selecting ${pkmn}. What do you want to do?`)
-  conv.ask(new ImmersiveResponse({
-    state: {
+  conv.ask(new HtmlResponse({
+    data: {
       pkmn
     }
   }))
@@ -87,8 +87,8 @@ app.intent('select pokemon', (conv: Conv, {pkmn}: {pkmn: string}) => {
 
 app.intent('draw lottery ticket', (conv: Conv) => {
   conv.ask('Drawing lottery ticket')
-  conv.ask(new ImmersiveResponse({
-    state: {
+  conv.ask(new HtmlResponse({
+    data: {
       action: 'lottery'
     }
   }))
@@ -96,8 +96,8 @@ app.intent('draw lottery ticket', (conv: Conv) => {
 
 app.intent('capture', (conv: Conv, {pokeball}: {pokeball: string}) => {
   conv.ask('Throwing')
-  conv.ask(new ImmersiveResponse({
-    state: {
+  conv.ask(new HtmlResponse({
+    data: {
       pokeball
     }
   }))

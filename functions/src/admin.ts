@@ -1,15 +1,16 @@
 import * as functions from 'firebase-functions'
+import { RuntimeOptions } from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { SHINY_LIST } from './shiny';
 import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, SHINY_CHARM } from './game-config';
 import { UserDoc, HiddenItemDoc } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
+import { google } from 'googleapis';
 const bucket = admin.storage().bucket()
 const db = admin.firestore();
 
 const fs = require('fs');
 const readline = require('readline');
-const {google} = require('googleapis');
 
 // If modifying these scopes, delete token.json.
 const SCOPES = ['https://www.googleapis.com/auth/spreadsheets'];
@@ -85,7 +86,7 @@ async function listMajors(auth) {
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 75; i++) {
+  for (let i = 1; i <= 77; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -183,14 +184,14 @@ async function listMajors(auth) {
       }
       resolve()
     });
-  }).then(() => {
+  }).then(async () => {
     const data = [];
     data.push({
       range: 'Sheet1!A2:E',
       values: csv
     });
 
-    const resource = {
+    const requestBody = {
       data,
       valueInputOption: "RAW"
     };
@@ -198,8 +199,8 @@ async function listMajors(auth) {
     const spreadsheetId = '11SNTsdTFwKniZexs6BoDEFC3WANfzByTKbHNiwwzQrk';
     sheets.spreadsheets.values.batchUpdate({
       spreadsheetId,
-      resource
-    });
+      requestBody
+    }, () => {})
   }).catch(() => {
     throw new Error('Unable to load list of group members');
   })
@@ -209,6 +210,79 @@ async function listMajors(auth) {
 exports.admin_sync_cron = functions.pubsub.schedule('0 */6 * * *').onRun(async (_) => {
   try {
     await authorize(require('./sheets-credentials.json'), listMajors);
+  } catch (e) {
+    throw new Error(e)
+  }
+  return 'OK ' + new Date().toISOString()
+})
+
+async function getUserDocStats() {
+  // Get all users
+  const querySnapshot = await db.collection('users').get()
+  // Filter users to only ones that are active
+  const registeredUsers = querySnapshot.docs.filter(doc => doc.id.indexOf('npc') === -1)
+  // Return
+  return {
+    noUsers: registeredUsers.length,
+    userIds: registeredUsers.map(userDoc => userDoc.id)
+  }
+}
+
+async function getTradeStats() {
+  const gtsSnapshot = await db.collection('gts').where('completed', '==', true).get()
+  return {
+    noTrades: gtsSnapshot.docs.length + 235 /* legacy */
+  }
+}
+
+async function getReleaseStats(userIds) {
+  const releasePromises = userIds.map(async (id) => {
+    const releasedSnapshot = await db.collection('users').doc(id)
+      .collection('adventureLog')
+      .doc('released')
+      .get()
+    if (releasedSnapshot.exists) {
+      return releasedSnapshot.data().count
+    }
+    return 0
+  }) as Promise<number>[]
+  const promiseResults = await Promise.all(releasePromises)
+  // Summation of results
+  return {
+    noReleases: promiseResults.reduce((acc, curr) => acc + curr)
+  }
+}
+
+// Run every Wednesday
+const adminStatsCronRuntime = {
+  timeoutSeconds: 540,
+  memory: '1GB'
+} as RuntimeOptions
+exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
+    .pubsub.schedule('0 0 */1 * 3').onRun(async _ => {
+  try {
+    await authorize(require('./sheets-credentials.json'), async auth => {
+      const sheets = google.sheets({version: 'v4', auth});
+      // go/potw-stats
+      const spreadsheetId = '1Z51BqlYXeGizzw-UMSe8CIRO1_m83u66ZB60hUf9heY'
+      const overviewData = await getUserDocStats()
+      const tradeData = await getTradeStats()
+      const releaseStats = await getReleaseStats(overviewData.userIds)
+      await sheets.spreadsheets.values.append({
+        spreadsheetId,
+        range: 'Overview!A1:H1',
+        valueInputOption: 'USER_ENTERED',
+        requestBody: {
+          range: 'Overview!A1:H1',
+          values: [[
+            /* A2 */ undefined,
+            /* B2 */ overviewData.noUsers,
+            /* C2 */ tradeData.noTrades,
+            /* D2 */ releaseStats.noReleases,
+          ]]
+        }
+      });
+    })
   } catch (e) {
     throw new Error(e)
   }
@@ -268,6 +342,7 @@ exports.admin_dispense_cron = functions.pubsub.schedule('0 0 */1 * 3').onRun(asy
 async function getLdapsAndLetter(gmail, subject) {
   const ldapsMap = {}
   const threadRes = await gmail.users.threads.list({ userId: 'me', q: subject })
+  if (!threadRes.data.threads) return ldapsMap
   for (let i = 0; i < threadRes.data.threads.length; i++) {
     const id = threadRes.data.threads[i].id
     const thread = await gmail.users.threads.get({ userId: 'me', id })
@@ -348,8 +423,10 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
     // 'potw-071': 'Victreebel',
     // 'potw-072': 'Tentacool',
     // 'potw-073': 'Tentacruel',
-    'potw-074': 'Geodude',
-    'potw-075': 'Graveler',
+    // 'potw-074': 'Geodude',
+    // 'potw-075': 'Graveler',
+    // 'potw-076': 'Golem',
+    'potw-077': 'Ponyta',
   }
 
   for (const [mailingListId, mailingListSubject] of Object.entries(mailingListIds)) {
