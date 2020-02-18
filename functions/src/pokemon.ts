@@ -237,9 +237,9 @@ export function checkScripting(releasedTimes) {
   return false
 }
 
-const RELEASE_ULTRA = [ 'potw-003', 'potw-006', 'potw-009', 'potw-012', 'potw-015', 'potw-018', 'potw-028', 'potw-031',
+const RELEASE_ULTRA = [ 'potw-003', 'potw-006', 'potw-009', 'potw-012', 'potw-015', 'potw-018',  'potw-031',
             'potw-034', 'potw-065', 'potw-068', 'potw-071', 'potw-076', 'potw-094', 'potw-122', 'potw-123',
-            'potw-124', 'potw-125', 'potw-126', 'potw-144', 'potw-145', 'potw-146', 'potw-147', 'potw-148', 'potw-149',
+            'potw-124', 'potw-125', 'potw-126', 'potw-144', 'potw-145', 'potw-146', 'potw-148', 'potw-149',
             'potw-150', 'potw-151', 'potw-154', 'potw-157', 'potw-160', 'potw-181', 'potw-189', 'potw-242', 'potw-243',
             'potw-244', 'potw-245', 'potw-248', 'potw-249', 'potw-250', 'potw-251',
           ]
@@ -250,7 +250,7 @@ const RELEASE_GREAT = [ 'potw-002', 'potw-005', 'potw-008', 'potw-011', 'potw-01
             'potw-082', 'potw-083', 'potw-085', 'potw-091', 'potw-093', 'potw-097', 'potw-103', 'potw-105', 'potw-106',
             'potw-107', 'potw-108', 'potw-112', 'potw-113', 'potw-114', 'potw-115', 'potw-119', 'potw-121', 'potw-130', 'potw-134',
             'potw-135', 'potw-136', 'potw-137', 'potw-138', 'potw-139', 'potw-140', 'potw-141', 'potw-142', 'potw-143',
-            'potw-153', 'potw-156', 'potw-159', 'potw-169', 'potw-171', 'potw-176', 'potw-180', 'potw-182', 'potw-185',
+            'potw-147', 'potw-153', 'potw-156', 'potw-159', 'potw-169', 'potw-171', 'potw-176', 'potw-180', 'potw-182', 'potw-185',
             'potw-186', 'potw-188', 'potw-192', 'potw-195', 'potw-196', 'potw-197', 'potw-199', 'potw-205', 'potw-208',
             'potw-210', 'potw-212', 'potw-217', 'potw-219', 'potw-221', 'potw-229', 'potw-230', 'potw-233', 'potw-237',
             'potw-247',

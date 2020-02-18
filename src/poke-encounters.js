@@ -81,6 +81,10 @@ class PokeEncounters extends PolymerElement {
           &nbsp;Pokemon registered in the Pokedex.
         </p>
 
+        <template is="dom-if" if="[[locations]]">
+          <p>You are currently in <b>[[locationsLabel]]</b>. The weather is <b>[[locationsForecast]]</b>.</p>
+        </template>
+
         <div id="items-balls">
           <div class="pokeball" id="group-pokeball">
             <img id="item-icon-pokeball" class="item-icon" title="pokeball" />
@@ -247,6 +251,16 @@ class PokeEncounters extends PolymerElement {
   updatePokemon(userData) {
     // Need to keep store of current Pokemon
     // Nop
+
+    if (document.querySelector('my-app').$['page-trainer'].locations.length) {
+      // Hack to get locations
+      this.locations = document.querySelector('my-app').$['page-trainer'].locations
+      this.userLocation = document.querySelector('my-app').$['page-trainer'].userLocation
+      this.currentLocation = this.locations.filter(loc => loc.key === this.userLocation)[0]
+      this.locationsLabel = this.currentLocation.label
+      this.locationsForecast = this.currentLocation.forecast
+      this.set('locations', document.querySelector('my-app').$['page-trainer'].locations)
+    }
   }
 
   loadPokeballIcons() {

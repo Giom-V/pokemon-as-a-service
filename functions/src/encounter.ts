@@ -21,10 +21,7 @@ const ENCOUNTERS_COMMON = (_, now: Date, location?: LocationDoc) => {
     'potw-056',  // Mankey
     'potw-060',  // Poliwag
     'potw-069',  // Bellsprout
-    'potw-086',  // Seel
     'potw-090',  // Shellder
-    'potw-092',  // Gastly
-    'potw-098',  // Krabby
     'potw-100',  // Voltorb
     'potw-102',  // Exeggcute
     'potw-109',  // Koffing
@@ -55,8 +52,8 @@ const ENCOUNTERS_COMMON = (_, now: Date, location?: LocationDoc) => {
     list.push('potw-035')
   }
 
-  if (now.getMonth() === 0 || now.getMonth() === 11) {
-    // Holiday bird in January or December
+  if (now.getMonth() === 11) {
+    // Holiday bird in December
     list.push('potw-225')
   }
 
@@ -65,10 +62,7 @@ const ENCOUNTERS_COMMON = (_, now: Date, location?: LocationDoc) => {
       list.push('potw-207') // Gligar
     }
     if (location.region === 'Mediterranean') {
-      list.push('potw-099') // Kingler
-    }
-    if (location.region === 'Africa / Middle East') {
-      list.push('potw-024') // Arbok
+      list.push('potw-098') // Krabby
     }
     if (location.region === 'North America') {
       list.push('potw-204') // Pineco
@@ -83,7 +77,7 @@ const ENCOUNTERS_COMMON = (_, now: Date, location?: LocationDoc) => {
       list.push('potw-081') // Magnemite
     }
     if (location.terrain === 'Oceanic') {
-      list.push('potw-087') // Dewgong
+      list.push('potw-086') // Seel
     }
     if (location.terrain === 'Grasslands') {
       list.push('potw-179') // Mareep
@@ -117,7 +111,6 @@ const ENCOUNTERS_UNCOMMON = (_, now: Date, location?: LocationDoc) => {
     'potw-017',  // Pidgeotto
     'potw-020',  // Raticate
     'potw-022',  // Fearow
-    'potw-024',  // Arbok
     'potw-025',  // Pikachu
     'potw-027',  // Sandshrew
     'potw-035',  // Clefairy
@@ -133,7 +126,6 @@ const ENCOUNTERS_UNCOMMON = (_, now: Date, location?: LocationDoc) => {
     'potw-077',  // Ponyta
     'potw-081',  // Magnemite
     'potw-084',  // Doduo
-    'potw-087',  // Dewgong
     'potw-089',  // Muk
     'potw-092',  // Gastly
     'potw-095',  // Onix
@@ -185,6 +177,9 @@ const ENCOUNTERS_UNCOMMON = (_, now: Date, location?: LocationDoc) => {
     if (location.forecast === 'Cloudy') {
       list.push('potw-055') // Golduck
     }
+    if (location.region === 'Africa / Middle East') {
+      list.push('potw-024') // Arbok
+    }
     if (location.region === 'Pacific Islands') {
       list.push('potw-053') // Persain
     }
@@ -193,6 +188,9 @@ const ENCOUNTERS_UNCOMMON = (_, now: Date, location?: LocationDoc) => {
     }
     if (location.region === 'Asia') {
       list.push('potw-119') // Seaking
+    }
+    if (location.terrain === 'Oceanic') {
+      list.push('potw-087') // Dewgong
     }
     if (location.terrain === 'Desert') {
       list.push('potw-028') // Sandslash
