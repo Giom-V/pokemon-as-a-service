@@ -22,7 +22,8 @@ const MAGIKARP: Pokemon = {
   spAttack: 1,
   spDefense: 1,
   speed: 1,
-  heldItemConsumed: false
+  heldItemConsumed: false,
+  heldItemTotallyConsumed: false,
 }
 
 const GOLEM: Pokemon = {
@@ -42,7 +43,8 @@ const GOLEM: Pokemon = {
   spAttack: 1,
   spDefense: 1,
   speed: 2,
-  heldItemConsumed: false
+  heldItemConsumed: false,
+  heldItemTotallyConsumed: false,
 }
 
 const ELECTRODE: Pokemon = {
@@ -61,7 +63,8 @@ const ELECTRODE: Pokemon = {
   spAttack: 1,
   spDefense: 1,
   speed: 25,
-  heldItemConsumed: false
+  heldItemConsumed: false,
+  heldItemTotallyConsumed: false,
 }
 
 const CUBONE: Pokemon = {
@@ -80,7 +83,8 @@ const CUBONE: Pokemon = {
   spAttack: 1,
   spDefense: 1,
   speed: 15,
-  heldItemConsumed: false
+  heldItemConsumed: false,
+  heldItemTotallyConsumed: false,
 }
 
 test('Critical Hits', t => {
