@@ -18,7 +18,9 @@ async function readEveryEntry(db) {
       spDefense,
       speed,
       hp,
-      move
+      move,
+      moveTMs,
+      moveSupport,
     } = doc.data();
     pokemon[doc.id] = {
       pokedex,
@@ -31,7 +33,9 @@ async function readEveryEntry(db) {
       spDefense,
       speed,
       hp,
-      move
+      move,
+      moveTMs,
+      moveSupport,
     }
   })
   console.log('Processed the world of Pokemon')
@@ -85,6 +89,13 @@ function getStats({hp, attack, defense, spAttack, spDefense, speed}) {
 export function openPokedex(badgeId, pokemon, currentBadges) {
   document.getElementById('dex-dialog').open();
 
+  const moveTms = (() => {
+    if (pokemon[badgeId].moveTMs) {
+      return `<br>Can learn: ${getMoves(pokemon[badgeId].moveTMs)}`
+    }
+    return ``
+  })()
+
   document.getElementById('dex-title').innerText = pokemon[badgeId].species;
   const badgeNumber = Badge.toBadge(badgeId).id
   document.getElementById('dex-subtitle').innerHTML = `
@@ -95,7 +106,8 @@ export function openPokedex(badgeId, pokemon, currentBadges) {
     `} <small>#${badgeNumber}</small>`;
   document.getElementById('dex-img').src = Sprite.pkmn(badgeId)
   document.getElementById('dex-text').innerHTML = `${pokemon[badgeId].pokedex}<br><br>
-      Known Moves: ${getMoves(pokemon[badgeId].move)}<br><br>
+      Known Moves: ${getMoves(pokemon[badgeId].move)}
+      ${moveTms}<br><br>
       ${getStats(pokemon[badgeId])}`
   
   if (currentBadges) {

@@ -140,6 +140,14 @@ class MyBag extends PolymerElement {
 
           pomeg: 'berry',
           kelpsy: 'berry',
+          oran: 'berry',
+          sitrus: 'berry',
+          aspear: 'berry',
+          cheri: 'berry',
+          rawst: 'berry',
+          chesto: 'berry',
+          lum: 'berry',
+          pecha: 'berry',
 
           blackbelt: 'battle',
           blackglasses: 'battle',
