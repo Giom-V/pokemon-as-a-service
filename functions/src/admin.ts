@@ -216,14 +216,43 @@ exports.admin_sync_cron = functions.pubsub.schedule('0 */6 * * *').onRun(async (
   return 'OK ' + new Date().toISOString()
 })
 
+function getItemStats(userDocs: FirebaseFirestore.QueryDocumentSnapshot<FirebaseFirestore.DocumentData>[]) {
+  const itemMap = new Map()
+  userDocs.forEach(user => {
+    const {items} = user.data()
+    Object.keys(items).forEach(item => {
+      if (itemMap.has(item)) {
+        itemMap.set(item, itemMap.get(item) + items[item])
+      } else {
+        itemMap.set(item, items[item])
+      }
+    })
+  })
+  return itemMap
+}
+
 async function getUserDocStats() {
   // Get all users
   const querySnapshot = await db.collection('users').get()
   // Filter users to only ones that are active
   const registeredUsers = querySnapshot.docs.filter(doc => doc.id.indexOf('npc') === -1)
+
+  const hiddenItemsLength = registeredUsers.map(user => {
+    const {hiddenItemsFound} = user.data()
+    return hiddenItemsFound.length || 0
+  }).reduce((acc, curr) => acc + curr)
+
+  const usersWithPokedex = registeredUsers.filter(user => user.data().pokedex !== undefined)
+  const pokedexAvg = usersWithPokedex.map(user => {
+    const {pokedex} = user.data()
+    return pokedex.kanto + pokedex.johto
+  }).reduce((acc, curr) => acc + curr) / usersWithPokedex.length
   // Return
   return {
     noUsers: registeredUsers.length,
+    noHiddenItems: hiddenItemsLength,
+    pokedexAvg,
+    itemMap: getItemStats(registeredUsers),
     userIds: registeredUsers.map(userDoc => userDoc.id)
   }
 }
@@ -253,6 +282,54 @@ async function getReleaseStats(userIds) {
   }
 }
 
+async function getItemHistoryStats() {
+  const itemsHistorySnapshot = await db.collection('items-history').get()
+  return {
+    noEggs: itemsHistorySnapshot.docs
+      .filter(doc => doc.data().item === 'incubator')
+      .length,
+    noItems: itemsHistorySnapshot.docs.length
+  }
+}
+
+async function getLotteryStats() {
+  const lotterySnapshot = await db.collection('lottery').get()
+  let tDraws = 0
+  let tMatches = 0
+  let tSum = 0
+  let tGrandPrizes = 0
+
+  lotterySnapshot.forEach((doc) => {
+    const {draws, matches, sum, grandPrizes} = doc.data();
+    if (draws) {
+      tDraws += draws.length
+    }
+    if (matches) {
+      tMatches += matches
+    }
+    if (sum) {
+      tSum += sum
+    }
+    if (grandPrizes) {
+      tGrandPrizes += grandPrizes
+    }
+  })
+  return {
+    tDraws, tMatches, tSum, tGrandPrizes
+  }
+}
+
+async function getRadioQuizStats() {
+  const radioQuizSnapshot = await db.collection('radioQuiz').get()
+  let correct = 0
+  let wrong = 0
+  radioQuizSnapshot.forEach(doc => {
+    correct += doc.data().correct
+    wrong += doc.data().wrong
+  })
+  return { correct, wrong }
+}
+
 // Run every Wednesday
 const adminStatsCronRuntime = {
   timeoutSeconds: 540,
@@ -268,6 +345,9 @@ exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
       const overviewData = await getUserDocStats()
       const tradeData = await getTradeStats()
       const releaseStats = await getReleaseStats(overviewData.userIds)
+      const itemsData = await getItemHistoryStats()
+
+      // Append to tab "Overview"
       await sheets.spreadsheets.values.append({
         spreadsheetId,
         range: 'Overview!A1:H1',
@@ -279,6 +359,118 @@ exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
             /* B2 */ overviewData.noUsers,
             /* C2 */ tradeData.noTrades,
             /* D2 */ releaseStats.noReleases,
+            /* E2 */ itemsData.noItems,
+            /* F2 */ overviewData.noHiddenItems,
+            /* G2 */ itemsData.noEggs,
+            /* H2 */ overviewData.pokedexAvg,
+          ]]
+        }
+      });
+
+      // Append to tab "Total Item Counts"
+      const itemStats = overviewData.itemMap
+      await sheets.spreadsheets.values.append({
+        spreadsheetId,
+        range: 'Total Item Counts!A1:BI',
+        valueInputOption: 'USER_ENTERED',
+        requestBody: {
+          range: 'Total Item Counts!A1:BI',
+          values: [[
+            // TODO This is verbose and not maintainable. Fix.
+            /* A2 */ undefined,
+            /* B2 */ itemStats.get('pokeball'),
+            /* C2 */ itemStats.get('greatball'),
+            /* D2 */ itemStats.get('ultraball'),
+            /* E2 */ itemStats.get('masterball'),
+            /* F2 */ itemStats.get('safariball'),
+            /* G2 */ itemStats.get('waterstone'),
+            /* H2 */ itemStats.get('thunderstone'),
+            /* I2 */ itemStats.get('firestone'),
+            /* J2 */ itemStats.get('moonstone'),
+            /* K2 */ itemStats.get('leafstone'),
+            /* L2 */ itemStats.get('sunstone'),
+            /* M2 */ itemStats.get('kingsrock'),
+            /* N2 */ itemStats.get('metalcoat'),
+            /* O2 */ itemStats.get('dragonscale'),
+            /* P2 */ itemStats.get('upgrade'),
+            /* Q2 */ itemStats.get('protein'),
+            /* R2 */ itemStats.get('iron'),
+            /* S2 */ itemStats.get('carbos'),
+            /* T2 */ itemStats.get('stardust'),
+            /* U2 */ itemStats.get('pearl'),
+            /* V2 */ itemStats.get('nugget'),
+            /* W2 */ itemStats.get('tinymushroom'),
+            /* X2 */ itemStats.get('bigmushroom'),
+            /* Y2 */ itemStats.get('loveball'),
+            /* Z2 */ itemStats.get('moonball'),
+            /* AA2 */ itemStats.get('lureball'),
+            /* AB2 */ itemStats.get('fastball'),
+            /* AC2 */ itemStats.get('levelball'),
+            /* AD2 */ itemStats.get('heavyball'),
+            /* AE2 */ itemStats.get('friendball'),
+            /* AF2 */ itemStats.get('competitionball'),
+            /* AG2 */ itemStats.get('pomeg'),
+            /* AH2 */ itemStats.get('kelpsy'),
+            /* AI2 */ itemStats.get('everstone'),
+            /* AJ2 */ itemStats.get('charcoal'),
+            /* AK2 */ itemStats.get('mysticwater'),
+            /* AL2 */ itemStats.get('magnet'),
+            /* AM2 */ itemStats.get('hardstone'),
+            /* AN2 */ itemStats.get('spelltag'),
+            /* AO2 */ itemStats.get('silverpowder'),
+            /* AP2 */ itemStats.get('softsand'),
+            /* AQ2 */ itemStats.get('blackglasses'),
+            /* AR2 */ itemStats.get('poisonbarb'),
+            /* AS2 */ itemStats.get('silkscarf'),
+            /* AT2 */ itemStats.get('sharpbeak'),
+            /* AU2 */ itemStats.get('nevermeltice'),
+            /* AV2 */ itemStats.get('miracleseed'),
+            /* AW2 */ itemStats.get('twistedspoon'),
+            /* AX2 */ itemStats.get('dragonfang'),
+            /* AY2 */ itemStats.get('blackbelt'),
+            /* AZ2 */ itemStats.get('leek'),
+            /* BA2 */ itemStats.get('focusband'),
+            /* BB2 */ itemStats.get('luckypunch'),
+            /* BC2 */ itemStats.get('thickclub'),
+            /* BD2 */ itemStats.get('metalpowder'),
+            /* BE2 */ itemStats.get('lightball'),
+            /* BF2 */ itemStats.get('scopelens'),
+            /* BG2 */ itemStats.get('brightpowder'),
+            /* BH2 */ itemStats.get('leftovers'),
+          ]]
+        }
+      })
+
+      // Append to tab "Lottery"
+      const lotteryStats = await getLotteryStats()
+      await sheets.spreadsheets.values.append({
+        spreadsheetId,
+        range: 'Lottery!A1:E1',
+        valueInputOption: 'USER_ENTERED',
+        requestBody: {
+          range: 'Lottery!A1:E1',
+          values: [[
+            /* A2 */ undefined,
+            /* B2 */ lotteryStats.tDraws,
+            /* C2 */ lotteryStats.tMatches,
+            /* D2 */ lotteryStats.tSum,
+            /* E2 */ lotteryStats.tGrandPrizes
+          ]]
+        }
+      });
+
+      // Append to tab "Radio Quiz"
+      const radioQuizStats = await getRadioQuizStats()
+      await sheets.spreadsheets.values.append({
+        spreadsheetId,
+        range: 'Radio Quiz!A1:C1',
+        valueInputOption: 'USER_ENTERED',
+        requestBody: {
+          range: 'Radio Quiz!A1:C1',
+          values: [[
+            /* A2 */ undefined,
+            /* B2 */ radioQuizStats.correct,
+            /* C2 */ radioQuizStats.wrong,
           ]]
         }
       });
@@ -402,18 +594,13 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
   // This function will run periodically
   const {google} = require('googleapis')
 
+  const credentials = require('./mail-credentials.json')
   const auth = new google.auth.OAuth2(
-    '911249646526-g95c2q8ud014tllisjuc13j6jcv29l0e.apps.googleusercontent.com',
-    '5ilZFdBxfkM7nJTatHSb8EUx',
+    credentials.clientId,
+    credentials.clientSecret,
     "urn:ietf:wg:oauth:2.0:oob"
   )
-  auth.setCredentials({
-    "access_token":"ya29.GlsdBiGtSJ80I-Z6FamaFD1ynhMSwjHQaNnTGC4dA6t4wZ6t3zQuOy6eL5B5OSUGsisX-DBWtlJwpSQfyUO_jZp8Mo4vK5zXq6DeUQqMpkmxk11TVIydM3JiYo_U",
-    "refresh_token":"1/3FB39q55dC6LOu3pZZKRE14ukyMrMIkDVMNgr3pJsaA",
-    "scope":"https://www.googleapis.com/auth/gmail.readonly",
-    "token_type":"Bearer",
-    "expiry_date":1537399745057
-  })
+  auth.setCredentials(require('./mail-credentials-2.json'))
   const gmail = google.gmail({version: 'v1', auth})
 
   let output = ''
