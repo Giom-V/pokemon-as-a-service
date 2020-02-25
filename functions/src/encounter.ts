@@ -627,7 +627,7 @@ export const HOLD_ITEMS = {
   'potw-238': 'kelpsy',
 }
 
-export const HOLD_ITEM_RATE = () => 0.025
+export const HOLD_ITEM_RATE = () => 0.05
 export const SHINY_RATE = (hiddenItemsFound: string[]) => {
   if (hiddenItemsFound.includes(SHINY_CHARM)) {
     return 3/1024
