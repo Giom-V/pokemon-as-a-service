@@ -261,10 +261,10 @@ exports.release = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const pokemon = data.pokemon
 
-  if (data.pokemon.length > 500) {
-    throw new functions.https.HttpsError('failed-precondition',
-          `You are releasing >500 Pokemon at once! This can create issues. See b/148856653.`)
-  }
+  // if (data.pokemon.length > 500) {
+  //   throw new functions.https.HttpsError('failed-precondition',
+  //         `You are releasing >500 Pokemon at once! This can create issues. See b/148856653.`)
+  // }
 
   return await db.runTransaction(async (t) => {
     const receivedItems = []
@@ -281,7 +281,7 @@ exports.release = functions.https.onCall(async (data, context) => {
       const minutes = Math.ceil((RELEASE_DEADLINE - timeDiff) / (1000 * 60)) // MS -> Min
       if (timeDiff < RELEASE_DEADLINE) {
         throw new functions.https.HttpsError('failed-precondition',
-          `You should wait a bit longer before doing this, maybe in ${minutes} minutes`)
+          `You should wait a bit longer before doing this, maybe in ${minutes} minutes.`)
       }
     }
 
