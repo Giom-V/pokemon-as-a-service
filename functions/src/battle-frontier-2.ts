@@ -395,12 +395,15 @@ interface PokemonDoc {
   speed: number
   move: string | string[]
   moveSupport: string
+  moveTMs?: string[]
 }
 
 export interface Pokemon extends PokemonDoc {
   ability?: Ability
   heldItem?: Item
+  heldItemKey?: string
   heldItemConsumed: boolean
+  heldItemTotallyConsumed: boolean
   currentHp: number
   totalHp: number
   status?: Status
@@ -624,6 +627,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     msg: [], move: undefined, target: targets[0]
   }
   if (pos === 'PRIMARY') {
+    console.log(caster.species, caster.movePrimary)
     const move = (() => {
       if (Array.isArray(caster.movePrimary)) {
         let bestMove = caster.movePrimary[0]
@@ -713,12 +717,14 @@ type MatchResult = 1 | 2 | 3
 
 interface ExecuteLog extends Log {
   playerHps: number[]
+  playerHeldItemsConsumed: string[]
   opponentHps: number[]
   result: MatchResult
 }
 const MATCH_MAX_LENGTH = 20
 function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
   const log = newLog() as ExecuteLog
+  log.playerHeldItemsConsumed = []
 
   let continueMatch = true
   let turnCount = 0
@@ -795,6 +801,12 @@ function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
     log.result = RESULT_MATCH_STALEMATE
   }
 
+  players.forEach(player => {
+    if (player.heldItemTotallyConsumed) {
+      log.playerHeldItemsConsumed.push(player.heldItemKey)
+    }
+  })
+
   return log
 }
 
@@ -821,6 +833,16 @@ async function matchup(players: string[], heldItems: string[], opponents: string
 
   const playerPokemon = playerDocs.map((doc, index) => {
     const data = {...doc.data()} as PokemonDoc
+    // Check for TM compatibility
+    // tm-Hyper Beam
+    // ^^-^^^^^^^^^^
+    if (heldItems[index].substring(0, 2) === 'tm') {
+      if (!data.moveTMs.includes(heldItems[index].substring(3))) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `${data.species} cannot use the move ${heldItems[index].substring(3)}!`)
+      }
+    }
+
     const pkmn: Pokemon = {...data,
       fainted: false,
       totalHp: (data.hp || 50) * 4,
@@ -834,7 +856,9 @@ async function matchup(players: string[], heldItems: string[], opponents: string
       })(),
       moveSecondary: Movepool[data.moveSupport] || Movepool.Splash,
       heldItem: Inventory[heldItems[index]],
-      heldItemConsumed: false
+      heldItemKey: heldItems[index],
+      heldItemConsumed: false,
+      heldItemTotallyConsumed: false,
     }
     return pkmn
   })
@@ -854,7 +878,8 @@ async function matchup(players: string[], heldItems: string[], opponents: string
       })(),
       moveSecondary: Movepool[data.moveSupport] || Movepool.Splash,
       heldItem: Inventory[oppoHeld[index]],
-      heldItemConsumed: false
+      heldItemConsumed: false,
+      heldItemTotallyConsumed: false,
     }
     return pkmn
   })
@@ -886,6 +911,17 @@ const PRIZES_TYPE_ITEMS_B = [
   'charcoal', 'magnet', 'poisonbarb', 'sharpbeak', 'twistedspoon', 'spelltag'
 ]
 
+const PRIZES_TYPE_GSC_HOLD = [
+  'brightpowder', 'focusband', 'kingsrock', 'luckypunch', 'leftovers', 'scopelens',
+  'thickclub', 'leek', 'metalpowder', 'lightball'
+]
+
+const PRIZES_TYPE_GSC_BERRY = [
+  'oran', 'pecha', 'aspear', 'rawst', 'pecha', 'cheri', 'chesto'
+]
+
+const PRIZES_TYPE_GSC_BERRY_B = ['lum', 'sitrus']
+
 const PRIZES_TYPE_ITEMS = [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B]
 
 const PRIZES = [{
@@ -905,10 +941,15 @@ const PRIZES = [{
   items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS]
 }, {
   wins: 144,
-  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS,
-      'brightpowder', 'focusband', 'kingsrock', 'luckypunch', 'leftovers', 'scopelens',
-      'thickclub', 'leek', 'metalpowder', 'lightball'
-  ]
+  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD]
+}, {
+  wins: 216,
+  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
+    ...PRIZES_TYPE_GSC_BERRY]
+}, {
+  wins: 312,
+  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
+    ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B]
 }]
 
 // TODO Migrate to shared export
@@ -1090,6 +1131,19 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     result: match.result
   }
   const battleRef = await db.collection('battleStadium').add(battleEntry)
+
+  if (match.playerHeldItemsConsumed.length) {
+    // Remove these items from the player's bag
+    await db.runTransaction(async (transaction) => {
+      const user = await transaction.get(userDoc.ref)
+      const {items} = user.data()
+      match.playerHeldItemsConsumed.forEach(item => {
+        if (item === undefined) return;
+        items[item]--
+      })
+      await transaction.update(user.ref, { items })
+    })
+  }
 
   let prize
   if (match.result === RESULT_PLAYER_VICTORY) {

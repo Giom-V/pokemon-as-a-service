@@ -1412,6 +1412,26 @@ export const Movepool: Movepool = {
   }
 }
 
+// Sprites:
+//   https://bulbapedia.bulbagarden.net/wiki/File:Bag_TM_Normal_Sprite.png
+const itemTechnicalMachine = (move) => {
+  return {
+    name: `TM ${move}`,
+    onBattleStart: (caster) => {
+      // TODO Check for TM compatibility
+      if (Array.isArray(caster.movePrimary)) {
+        caster.movePrimary.push(move)
+      } else {
+        caster.movePrimary = [caster.movePrimary, Movepool[move]]
+      }
+      return { msg: [] }
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  }
+}
+
 export const Inventory: Inventory = {
   /* TYPE-BOOSTING ITEMS */
   blackbelt: {
@@ -1602,10 +1622,11 @@ export const Inventory: Inventory = {
   chilan: {
     name: 'Chilan Berry',
     onBattleStart: nop,
-    onTargetMove: function (_, __, move) {
+    onTargetMove: function (caster, __, move) {
       if (move.type === 'Normal' && !this.consumed) {
         move.power /= 2
-        this.consumed = true
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
         return {
           msg: [`The move's power was weakened with the Chilan Berry`]
         }
@@ -1614,6 +1635,144 @@ export const Inventory: Inventory = {
     },
     onCasterMove: nop,
     onTurnEnd: nop
+  },
+  oran: {
+    name: 'Oran Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.currentHp / caster.totalHp > 0.5) return { msg: [] }
+      const log = logDamage(caster, -10)
+      log.add(`${caster.species} ate an Oran Berry. It recovered some health.`)
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      return log
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  aspear: {
+    name: 'Aspear Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status.name === 'Frozen') {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate an Aspear Berry. It thawed out.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  rawst: {
+    name: 'Rawst Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status.name === 'Burn') {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate a Rawst Berry. Its burn went away.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  chesto: {
+    name: 'Chesto Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status.name === 'Asleep') {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate a Chesto Berry. It woke up.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  lum: {
+    name: 'Lum Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status.name) { // Any status condition
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate a Lum Berry. It recovered.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  cheri: {
+    name: 'Cheri Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status.name === 'Paralyzed') {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate a Cheri Berry. The paralysis faded away.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  pecha: {
+    name: 'Pecha Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status.name === 'Poison') {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate a Pecha Berry. The poison dissolved.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  sitrus: {
+    name: 'Sitrus Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.currentHp / caster.totalHp > 0.5) return { msg: [] }
+      const log = logDamage(caster, -caster.totalHp / 4)
+      log.add(`${caster.species} ate a Sitrus Berry. It recovered some health.`)
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      return log
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
   },
   /* OTHER HELD ITEMS */
   brightpowder: {
@@ -1758,7 +1917,9 @@ export const Inventory: Inventory = {
     onTargetMove: nop,
     onCasterMove: nop,
     onTurnEnd: nop,
-  }
+  },
+  /** TMs */
+  'tm-Hyper Beam': itemTechnicalMachine('Hyper Beam'),
 }
 
 export const AbilityDex: AbilityDex = {
