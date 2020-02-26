@@ -1,0 +1,519 @@
+import { Movepool } from "./movepool"
+import { logDamage, Item } from "../battle-frontier-2"
+import { StatusMap } from "./status"
+
+interface Inventory {
+  [name: string]: Item
+}
+
+const nop = () => { return { msg: [] }}
+
+// Sprites:
+//   https://bulbapedia.bulbagarden.net/wiki/File:Bag_TM_Normal_Sprite.png
+const itemTechnicalMachine = (move) => {
+  return {
+    name: `TM ${move}`,
+    onBattleStart: (caster) => {
+      // TODO Check for TM compatibility
+      if (Array.isArray(caster.movePrimary)) {
+        caster.movePrimary.push(move)
+      } else {
+        caster.movePrimary = [caster.movePrimary, Movepool[move]]
+      }
+      return { msg: [] }
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  }
+}
+
+export const Inventory: Inventory = {
+  /* TYPE-BOOSTING ITEMS */
+  blackbelt: {
+    name: 'Black Belt',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Fighting') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  blackglasses: {
+    name: 'Black Glasses',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Dark') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  charcoal: {
+    name: 'Charcoal',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Fire') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  dragonfang: {
+    name: 'Dragon Fang',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Dragon') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  hardstone: {
+    name: 'Hard Stone',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Rock') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  magnet: {
+    name: 'Magnet',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Electric') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  metalcoat: {
+    name: 'Metal Coat',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Steel') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  miracleseed: {
+    name: 'Miracle Seed',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Grass') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  mysticwater: {
+    name: 'Mystic Water',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Water') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  nevermeltice: {
+    name: 'Never-Melt Ice',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Ice') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  poisonbarb: {
+    name: 'Poison Barb',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Poison') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  sharpbeak: {
+    name: 'Sharp Beak',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Flying') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  silkscarf: {
+    name: 'Silk Scarf',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Normal') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  silverpowder: {
+    name: 'Silver Powder',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Bug') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  softsand: {
+    name: 'Soft Sand',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Ground') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  spelltag: {
+    name: 'Spell Tag',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Ghost') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  twistedspoon: {
+    name: 'Twisted Spoon',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: (_, __, move) => {
+      if (move.type === 'Psychic') move.power *= 1.2
+      return { msg: [] }
+    }
+  },
+  /* BERRIES */
+  pomeg: {
+    name: 'Pomeg Berry',
+    onBattleStart: nop,
+    onTargetMove:nop,
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  kelpsy: {
+    name: 'Kelpsy Berry',
+    onBattleStart: nop,
+    onTargetMove:nop,
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  chilan: {
+    name: 'Chilan Berry',
+    onBattleStart: nop,
+    onTargetMove: function (caster, __, move) {
+      if (move.type === 'Normal' && !this.consumed) {
+        move.power /= 2
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        return {
+          msg: [`The move's power was weakened with the Chilan Berry`]
+        }
+      }
+      return { msg: [] }
+    },
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  oran: {
+    name: 'Oran Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.currentHp / caster.totalHp > 0.5) return { msg: [] }
+      const log = logDamage(caster, -10)
+      log.add(`${caster.species} ate an Oran Berry. It recovered some health.`)
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      return log
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  aspear: {
+    name: 'Aspear Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status.name === 'Frozen') {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate an Aspear Berry. It thawed out.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  rawst: {
+    name: 'Rawst Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status.name === 'Burn') {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate a Rawst Berry. Its burn went away.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  chesto: {
+    name: 'Chesto Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status.name === 'Asleep') {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate a Chesto Berry. It woke up.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  lum: {
+    name: 'Lum Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status.name) { // Any status condition
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate a Lum Berry. It recovered.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  cheri: {
+    name: 'Cheri Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status.name === 'Paralyzed') {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate a Cheri Berry. The paralysis faded away.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  pecha: {
+    name: 'Pecha Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status.name === 'Poison') {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate a Pecha Berry. The poison dissolved.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  sitrus: {
+    name: 'Sitrus Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.currentHp / caster.totalHp > 0.5) return { msg: [] }
+      const log = logDamage(caster, -caster.totalHp / 4)
+      log.add(`${caster.species} ate a Sitrus Berry. It recovered some health.`)
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      return log
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  /* OTHER HELD ITEMS */
+  brightpowder: {
+    name: 'Bright Powder',
+    onTargetMove: (_, __, move) => {
+      move.accuracy -= 0.1 // Remove 10% from accuracy
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+  },
+  focusband: {
+    name: 'Focus Band',
+    onTurnEnd: (caster, _) => {
+      // If the wielder of the item is about to faint, there is
+      // a 10% chance the focus band activates and the Pokemon
+      // survives with 1 hp
+      if (caster.currentHp <= 0 && Math.random() < 0.1) {
+        caster.currentHp = 1
+        return {
+          msg: [`${caster.species} held on with the Focus Band!`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  kingsrock: {
+    name: 'King\'s Rock',
+    onCasterMove: (_, target) => {
+      if (Math.random() < 0.1) {
+        // Activate flinch
+        target.tempStatus = StatusMap.Flinch
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  leek: {
+    name: 'Leek',
+    onCasterMove: (caster, _, move) => {
+      // Boosts critical-hit ratio for these birds
+      if (caster.species === `Farfetch'd` ||
+          caster.species === `Sirfetch'd`) {
+            move.criticalHit *= 3
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop
+  },
+  leftovers: {
+    name: 'Leftovers',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      const log = logDamage(caster, -caster.totalHp / 16)
+      log.add(`${caster.species} restored some health with leftovers`)
+      return log
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+  },
+  lifeorb: {
+    name: 'Life Orb',
+    onCasterMove: (caster, _, move) => {
+      move.power *= 1.25
+      caster.currentHp -= caster.totalHp / 10
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  lightball: {
+    name: 'Light Ball',
+    onBattleStart: (caster) => {
+      // Boost Pikachu's attacks
+      if (caster.species === 'Pikachu') {
+        caster.attack *= 2
+        caster.spAttack *= 2
+      }
+      return { msg: [] }
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop
+  },
+  luckypunch: {
+    name: 'Lucky Punch',
+    onCasterMove: (caster, _, move) => {
+      if (caster.species === 'Chansey') {
+        // Doubles Chansey's critical-hit ratio
+        move.criticalHit *= 3
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  metalpowder: {
+    name: 'Metal Powder',
+    onBattleStart: (caster) => {
+      // Boost Ditto's defenses
+      if (caster.species === 'Ditto') {
+        caster.defense *= 1.5
+        caster.spDefense *= 1.5
+      }
+      return { msg: [] }
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop
+  },
+  scopelens: {
+    name: 'Scope Lens',
+    onBattleStart: nop,
+    onCasterMove: (_, __, move) => {
+      move.criticalHit *= 2
+      return { msg: [] }
+    },
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  thickclub: {
+    name: 'Thick Club',
+    onBattleStart: (caster) => {
+      // Doubles attack stat of Cubone and Marowak
+      if (caster.species === 'Cubone' ||
+          caster.species === 'Marowak') {
+            caster.attack *= 2
+      }
+      return { msg: [] }
+    },
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+  },
+  /** TMs */
+  'tm-Hyper Beam': itemTechnicalMachine('Hyper Beam'),
+}

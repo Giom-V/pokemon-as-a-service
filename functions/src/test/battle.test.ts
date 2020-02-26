@@ -4,7 +4,9 @@ admin.initializeApp();
 
 import test from 'ava'
 import { criticalHit, Pokemon, typeMultiplier, bySpeed, Field, attack } from '../battle-frontier-2'
-import { Movepool, Inventory, AbilityDex } from '../battle-frontier-3'
+import { Movepool } from '../battle/movepool';
+import { Inventory } from '../battle/inventory';
+import { AbilityDex } from '../battle/ability';
 
 const MAGIKARP: Pokemon = {
   species: 'Magikarp',
