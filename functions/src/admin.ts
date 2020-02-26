@@ -86,7 +86,7 @@ async function listMajors(auth) {
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 79; i++) {
+  for (let i = 1; i <= 80; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -616,6 +616,7 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
     // 'potw-077': 'Ponyta',
     // 'potw-078': 'Rapidash',
     'potw-079': 'Slowpoke',
+    'potw-080': 'Slowbro',
   }
 
   for (const [mailingListId, mailingListSubject] of Object.entries(mailingListIds)) {

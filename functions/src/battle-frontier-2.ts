@@ -551,7 +551,7 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   // Items
   const casterItem = caster.heldItem
   const targetItem = target.heldItem
-  // TODO Do consumption check
+
   if (casterItem && !caster.heldItemConsumed) {
     log.push(casterItem.onCasterMove(caster, target, move, caster.heldItemConsumed))
   }
@@ -836,7 +836,7 @@ async function matchup(players: string[], heldItems: string[], opponents: string
     // Check for TM compatibility
     // tm-Hyper Beam
     // ^^-^^^^^^^^^^
-    if (heldItems[index].substring(0, 2) === 'tm') {
+    if (heldItems[index] && heldItems[index].substring(0, 2) === 'tm') {
       if (!data.moveTMs.includes(heldItems[index].substring(3))) {
         throw new functions.https.HttpsError('failed-precondition',
           `${data.species} cannot use the move ${heldItems[index].substring(3)}!`)
