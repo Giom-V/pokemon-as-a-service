@@ -112,6 +112,8 @@ class PokemonPicker extends PolymerElement {
     currentBadges.forEach(badge => {
       if (!this.pokemon[badge]) {
         console.warn(`Pokemon ${badge} does not exist`)
+        // If this happens, we should regenerate the local db cache
+        localStorage.dbCache = 0 // Resets the last date, forcing a resync
         return
       }
       this.currentBadges.push({
