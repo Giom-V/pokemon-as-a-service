@@ -2,6 +2,16 @@ import { UserDoc, LocationDoc } from "./db-types";
 import { CLEAR_BELL, SHINY_CHARM } from "./game-config";
 import { season, location_cron } from "./location";
 
+export const moonstoneEvent = () => {
+  const now = new Date()
+  return now.getDay() === 1 && now.getHours() >= 20
+}
+
+export const bugcatchingContest = () => {
+  const now = new Date()
+  return now.getDay() === 2 || now.getDay() === 4
+}
+
 const ENCOUNTERS_COMMON = (_, now: Date, location?: LocationDoc) => {
   const list = [
     'potw-010',  // Caterpie
@@ -46,54 +56,54 @@ const ENCOUNTERS_COMMON = (_, now: Date, location?: LocationDoc) => {
     'potw-228',  // Houndour
     'potw-231',  // Phanpy
   ]
-  const moonstoneEvent = now.getDay() === 1 && now.getHours() >= 20
-  if (moonstoneEvent) {
+
+  if (moonstoneEvent()) {
     // Clefairy are available with a pokeball & moonstone on Monday nights 20:00 - 23:59
-    list.push('potw-035')
+    list.push('potw-035', 'potw-035', 'potw-035', 'potw-035', 'potw-035')
   }
 
   if (now.getMonth() === 11) {
     // Holiday bird in December
-    list.push('potw-225')
+    list.push('potw-225', 'potw-225')
   }
 
   if (location) {
     if (location.forecast === 'Sandstorm') {
-      list.push('potw-207') // Gligar
+      list.push('potw-207', 'potw-207') // Gligar
     }
     if (location.region === 'Mediterranean') {
-      list.push('potw-098') // Krabby
+      list.push('potw-098', 'potw-098') // Krabby
     }
     if (location.region === 'North America') {
-      list.push('potw-204') // Pineco
+      list.push('potw-204', 'potw-204') // Pineco
     }
     if (location.terrain === 'Forest') {
-      list.push('potw-234') // Stantler
+      list.push('potw-234', 'potw-234') // Stantler
     }
     if (location.terrain === 'Rainforest') {
-      list.push('potw-190') // Aipom
+      list.push('potw-190', 'potw-190') // Aipom
     }
     if (location.terrain === 'Mountain') {
-      list.push('potw-081') // Magnemite
+      list.push('potw-081', 'potw-081') // Magnemite
     }
     if (location.terrain === 'Oceanic') {
-      list.push('potw-086') // Seel
+      list.push('potw-086', 'potw-086') // Seel
     }
     if (location.terrain === 'Grasslands') {
-      list.push('potw-179') // Mareep
+      list.push('potw-179', 'potw-179') // Mareep
     }
     if (location.terrain === 'Gardens') {
-      list.push('potw-187') // Hoppip
+      list.push('potw-187', 'potw-187') // Hoppip
     }
     if (location.terrain === 'Urban') {
-      list.push('potw-088') // Grimer
+      list.push('potw-088', 'potw-088') // Grimer
     }
   }
 
   return {
     list,
     guaranteedItem: (species) => {
-      if (species === 'potw-035' && moonstoneEvent) {
+      if (species === 'potw-035' && moonstoneEvent()) {
         return 'moonstone'
       }
       return ''
@@ -160,49 +170,49 @@ const ENCOUNTERS_UNCOMMON = (_, now: Date, location?: LocationDoc) => {
   }
   if (location) {
     if (location.forecast === 'Cloudy') {
-      list.push('potw-044') // Gloom
+      list.push('potw-044', 'potw-044') // Gloom
     }
     if (location.forecast === 'Heat Wave') {
-      list.push('potw-219') // Magcargo
+      list.push('potw-219', 'potw-219') // Magcargo
     }
     if (location.forecast === 'Fog') {
-      list.push('potw-110') // Weezing
+      list.push('potw-110', 'potw-110') // Weezing
     }
     if (location.forecast === 'Thunderstorm') {
-      list.push('potw-082') // Magneton
+      list.push('potw-082', 'potw-082') // Magneton
     }
     if (location.forecast === 'Fog') {
-      list.push('potw-147') // Dratini
+      list.push('potw-147', 'potw-147') // Dratini
     }
     if (location.forecast === 'Cloudy') {
-      list.push('potw-055') // Golduck
+      list.push('potw-055', 'potw-055') // Golduck
     }
     if (location.region === 'Africa / Middle East') {
-      list.push('potw-024') // Arbok
+      list.push('potw-024', 'potw-024') // Arbok
     }
     if (location.region === 'Pacific Islands') {
-      list.push('potw-053') // Persain
+      list.push('potw-053', 'potw-053') // Persain
     }
     if (location.region === 'South America') {
-      list.push('potw-079') // Slowpoke
+      list.push('potw-079', 'potw-079') // Slowpoke
     }
     if (location.region === 'Asia') {
-      list.push('potw-119') // Seaking
+      list.push('potw-119', 'potw-119') // Seaking
     }
     if (location.terrain === 'Oceanic') {
-      list.push('potw-087') // Dewgong
+      list.push('potw-087', 'potw-087') // Dewgong
     }
     if (location.terrain === 'Desert') {
-      list.push('potw-028') // Sandslash
+      list.push('potw-028', 'potw-028') // Sandslash
     }
     if (location.terrain === 'Forest') {
-      list.push('potw-083') // Farfetch'd
+      list.push('potw-083', 'potw-083') // Farfetch'd
     }
     if (location.terrain === 'Tropical') {
-      list.push('potw-012') // Butterfree
+      list.push('potw-012', 'potw-012') // Butterfree
     }
     if (location.terrain === 'Oceanic') {
-      list.push('potw-226') // Mantine
+      list.push('potw-226', 'potw-226') // Mantine
     }
   }
   return {
@@ -275,37 +285,40 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
   }
   if (location) {
     if (location.forecast === 'Heat Wave') {
-      list.push('potw-126') // Magmar
+      list.push('potw-126', 'potw-126') // Magmar
     }
     if (location.forecast === 'Snow') {
-      list.push('potw-124') // Jynx
+      list.push('potw-124', 'potw-124') // Jynx
     }
     if (location.forecast === 'Thunderstorm') {
-      list.push('potw-125') // Electabuzz
+      list.push('potw-125', 'potw-125') // Electabuzz
     }
     if (location.region === 'North Europe') {
-      list.push('potw-122') // Mr. Mime
+      list.push('potw-122', 'potw-122') // Mr. Mime
     }
     if (location.region === 'Pacific Islands') {
-      list.push('potw-171') // Lanturn
+      list.push('potw-171', 'potw-171') // Lanturn
     }
     if (location.terrain === 'Rural') {
-      list.push('potw-200') // Misdreavus
+      list.push('potw-200', 'potw-200') // Misdreavus
     }
     if (location.terrain === 'Forest') {
-      list.push('potw-123') // Scyther
+      list.push('potw-123', 'potw-123') // Scyther
     }
     if (location.forecast === 'Snow' || location.forecast === 'Diamond Dust') {
-      list.push('potw-225') // Delibird
+      list.push('potw-225', 'potw-225') // Delibird
     }
     if (location.terrain === 'Mountain' && location.forecast === 'Sandstorm') {
-      list.push('potw-248') // Tyranitar
+      list.push('potw-248', 'potw-248') // Tyranitar
     }
     if (location.terrain === 'Oceanic' && location.forecast === 'Fog') {
-      list.push('potw-149') // Dragonite
+      list.push('potw-149', 'potw-149') // Dragonite
     }
     if (location.region === 'Australia / New Zealand' && location.forecast === 'Cloudy') {
-      list.push('potw-115') // Kangaskhan
+      list.push('potw-115', 'potw-115') // Kangaskhan
+    }
+    if (location.forecast === 'Diamond Dust') {
+      list.push('potw-132', 'potw-132') // Ditto
     }
   }
   return {
@@ -510,8 +523,7 @@ const ENCOUNTERS_BUG_CATCHING = (_, now: Date, location?: LocationDoc) => {
     'potw-204', // Pineco
   ]
 
-  const contest = now.getDay() === 2 || now.getDay() === 4
-  if (contest) {
+  if (bugcatchingContest()) {
     // On Tuesdays and Thursdays, make certain Pokemon more common
     list.push('potw-123', 'potw-123', 'potw-123', 'potw-123', 'potw-123',
       'potw-127', 'potw-127', 'potw-127', 'potw-127', 'potw-127',
@@ -530,7 +542,7 @@ const ENCOUNTERS_BUG_CATCHING = (_, now: Date, location?: LocationDoc) => {
       if (location && location.terrain === 'Rainforest' && species === 'potw-205') {
         return 'bigmushroom'
       }
-      if (contest) {
+      if (bugcatchingContest()) {
         return 'tinymushroom'
       }
       return ''

@@ -1,23 +1,24 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { LocationDoc, WeatherType } from './db-types'
+import { moonstoneEvent, bugcatchingContest } from './encounter'
 
 const db = admin.firestore()
 
 export const season = (date: Date) => {
-  if (date.getMonth() < 2 || date.getMonth() === 11) {
-    // Jan, Feb, Dec
-    return 'Winter'
+  const compareDates = (date1, date2) => {
+    if (date1.getMonth() < date2.getMonth()) return -1
+    else if (date1.getMonth() > date2.getMonth()) return 1
+    else if (date1.getDate() < date2.getDate()) return -1
+    else if (date1.getDate() > date2.getDate()) return 1
+    else return 0;
   }
-  if (date.getMonth() < 5) {
-    // Mar, Apr, May
-    return 'Spring'
-  }
-  if (date.getMonth() < 8) {
-    // Jun, Jul, Aug
-    return 'Summer'
-  }
-  return 'Autumn'
+    
+  if (compareDates(date, new Date('Mar 20')) < 0) return 'Winter'
+  else if (compareDates(date, new Date('Jun 21')) < 0) return 'Spring'
+  else if (compareDates(date, new Date('Sep 22')) < 0) return 'Summer'
+  else if (compareDates(date, new Date('Dec 21')) < 0) return 'Autumn'
+  else return 'Winter'
 }
 
 const getForecast = (stats: Map<WeatherType, number>): WeatherType => {
@@ -56,6 +57,10 @@ export const location_list = functions.https.onCall(async (data, context) => {
   const locations = await db.collection('locations').get()
   return {
     season: season(new Date()),
+    events: {
+      'Bug catching contest': bugcatchingContest(),
+      'Clefairy dancing': moonstoneEvent(),
+    },
     locations: locations.docs.map(locationDoc => {
       const data = locationDoc.data() as LocationDoc
       return {

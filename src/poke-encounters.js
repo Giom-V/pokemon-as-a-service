@@ -81,8 +81,13 @@ class PokeEncounters extends PolymerElement {
           &nbsp;Pokemon registered in the Pokedex.
         </p>
 
-        <template is="dom-if" if="[[locations]]">
-          <p>You are currently in <b>[[locationsLabel]]</b>. The weather is <b>[[locationsForecast]]</b>.</p>
+        <template is="dom-if" if="[[userLocation]]">
+          <p>
+            You are currently in <b>[[locationsLabel]]</b>.
+            The weather is <b>[[locationsForecast]]</b>.<br>
+            <small>It is currently <i>[[season]]</i>.</small>
+            <small>There are some events nearby: <i>[[eventsString]]</i></small> 
+          </p>
         </template>
 
         <div id="items-balls">
@@ -249,17 +254,32 @@ class PokeEncounters extends PolymerElement {
   }
 
   updatePokemon(userData) {
-    // Need to keep store of current Pokemon
-    // Nop
-
-    if (document.querySelector('my-app').$['page-trainer'].locations.length) {
-      // Hack to get locations
+    if (document.querySelector('my-app').$['page-trainer'].locations &&
+        document.querySelector('my-app').$['page-trainer'].locations.length) {
+      // Get locations already loaded locally
       this.locations = document.querySelector('my-app').$['page-trainer'].locations
       this.userLocation = document.querySelector('my-app').$['page-trainer'].userLocation
       this.currentLocation = this.locations.filter(loc => loc.key === this.userLocation)[0]
       this.locationsLabel = this.currentLocation.label
       this.locationsForecast = this.currentLocation.forecast
-      this.set('locations', document.querySelector('my-app').$['page-trainer'].locations)
+      this.season = document.querySelector('my-app').$['page-trainer'].season
+      this.eventsString = document.querySelector('my-app').$['page-trainer'].eventsString
+      this.set('locations', this.locations)
+    } else if (this.locations === undefined) {
+      // Do it manually
+      firebase.functions().httpsCallable('location_list')().then(res => {
+        this.locations = res.data.locations
+        this.userLocation = userData.location
+        this.currentLocation = this.locations.filter(loc => loc.key === this.userLocation)[0]
+        this.locationsLabel = this.currentLocation.label
+        this.locationsForecast = this.currentLocation.forecast
+        this.season = res.data.season
+        this.eventsString = Object.entries(res.data.events)
+          .filter(([k, v]) => v)
+          .map(([k, v]) => k)
+          .join(', ')
+        this.set('locations', this.locations)
+      })
     }
   }
 
