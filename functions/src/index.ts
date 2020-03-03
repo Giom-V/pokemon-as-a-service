@@ -8,8 +8,9 @@ const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
 const admins = require('./admin')
+const stats = require('./stats')
 exports.admin_sync_cron = admins.admin_sync_cron
-exports.admin_stats_cron = admins.admin_stats_cron
+exports.admin_stats_cron = stats.admin_stats_cron
 exports.admin_dispense_cron = admins.admin_dispense_cron
 exports.admin_unown_cron = admins.admin_unown_cron
 exports.admin_recycle_legendaries_cron = admins.admin_recycle_legendaries_cron
