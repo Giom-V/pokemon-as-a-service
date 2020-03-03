@@ -1,5 +1,5 @@
 import { Movepool } from "./movepool"
-import { logDamage, Item } from "../battle-frontier-2"
+import { logDamage, Item, Pokemon } from "../battle-frontier-2"
 import { StatusMap } from "./status"
 
 interface Inventory {
@@ -10,13 +10,19 @@ const nop = () => { return { msg: [] }}
 
 // Sprites:
 //   https://bulbapedia.bulbagarden.net/wiki/File:Bag_TM_Normal_Sprite.png
-const itemTechnicalMachine = (move) => {
+const itemTechnicalMachine = (move: string) => {
   return {
     name: `TM ${move}`,
-    onBattleStart: (caster) => {
-      // TODO Check for TM compatibility
+    onBattleStart: (caster: Pokemon) => {
+      // Check for TM compatibility
+      if (!caster.moveTMs.includes(move)) {
+        return {
+          msg: [`${caster.species} cannot learn the move ${move}!`]
+        }
+      }
+
       if (Array.isArray(caster.movePrimary)) {
-        caster.movePrimary.push(move)
+        caster.movePrimary.push(Movepool[move])
       } else {
         caster.movePrimary = [caster.movePrimary, Movepool[move]]
       }
@@ -25,6 +31,45 @@ const itemTechnicalMachine = (move) => {
     onCasterMove: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
+  }
+}
+
+const itemTechnicalRecord = (move) => {
+  const breakages = [
+    'The record snapped in half!',
+    'The technical record broke!',
+    'The record is no longer usable!'
+  ]
+  return {
+    name: `TR ${move}`,
+    onBattleStart: (caster, item) => {
+      if (!caster.moveTMs.includes(move)) {
+        return {
+          msg: [`${caster.species} cannot use the move ${move}!`]
+        }
+      }
+
+      // Overwrite the move
+      caster.movePrimary = Movepool[move]
+      return { msg: [] }
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: (caster) => {
+      if (caster.heldItemConsumed) return { msg: [] }
+      // Reset moves
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      caster.movePrimary = (() => {
+        if (Array.isArray(caster.move)) {
+          return caster.move.map(move => Movepool[move] || Movepool.Tackle)
+        } else {
+          return Movepool[caster.move] || Movepool.Tackle
+        }
+      })()
+      const msg = [breakages[Math.floor(Math.random() * breakages.length)]]
+      return { msg }
+    },
   }
 }
 
@@ -523,4 +568,5 @@ export const Inventory: Inventory = {
   },
   /** TMs */
   'tm-Hyper Beam': itemTechnicalMachine('Hyper Beam'),
+  'tr-String Shot': itemTechnicalRecord('String Shot'),
 }

@@ -239,8 +239,14 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
 const QUICK_CLAW_ACTIVATION_RATE = 0.2
 export function bySpeed(pkmn1: Pokemon, pkmn2: Pokemon) {
   // Quick Claw logic
-  const pkmn1QuickClawActivated = (pkmn1.heldItem.name === 'Quick Claw' && !pkmn1.heldItemConsumed && Math.random() < QUICK_CLAW_ACTIVATION_RATE)
-  const pkmn2QuickClawActivated = (pkmn2.heldItem.name === 'Quick Claw' && !pkmn2.heldItemConsumed && Math.random() < QUICK_CLAW_ACTIVATION_RATE)
+  const pkmn1QuickClawActivated =
+    (pkmn1.heldItem !== undefined &&
+    pkmn1.heldItem.name === 'Quick Claw' &&
+    !pkmn1.heldItemConsumed && Math.random() < QUICK_CLAW_ACTIVATION_RATE)
+  const pkmn2QuickClawActivated =
+    (pkmn2.heldItem !== undefined &&
+    pkmn2.heldItem.name === 'Quick Claw' &&
+    !pkmn2.heldItemConsumed && Math.random() < QUICK_CLAW_ACTIVATION_RATE)
   if (pkmn1QuickClawActivated && !pkmn2QuickClawActivated) {
     return -1
   }
@@ -469,16 +475,6 @@ async function matchup(players: string[], heldItems: string[], opponents: string
 
   const playerPokemon = playerDocs.map((doc, index) => {
     const data = {...doc.data()} as PokemonDoc
-    // Check for TM compatibility
-    // tm-Hyper Beam
-    // ^^-^^^^^^^^^^
-    if (heldItems[index] && heldItems[index].substring(0, 2) === 'tm') {
-      if (!data.moveTMs.includes(heldItems[index].substring(3))) {
-        throw new functions.https.HttpsError('failed-precondition',
-          `${data.species} cannot use the move ${heldItems[index].substring(3)}!`)
-      }
-    }
-
     const pkmn: Pokemon = {...data,
       fainted: false,
       totalHp: (data.hp || 50) * 4,
