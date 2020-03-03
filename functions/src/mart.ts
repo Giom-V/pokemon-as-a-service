@@ -221,27 +221,29 @@ exports.exchange = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', 'You cannot do this')
   }
 
-  const doc = await db.collection('users').doc(userId).get()
-  if (!doc.exists) {
-    throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
-  }
+  return await db.runTransaction(async t => {
+    const doc = await t.get(db.collection('users').doc(userId))
+    if (!doc.exists) {
+      throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
+    }
 
-  const {items} = doc.data()
-  if (items.pokeball >= RATES[type].price) {
-    items.pokeball -= RATES[type].price;
-    if (!items[type]) {
-      items[type] = 1
+    const {items} = doc.data()
+    if (items.pokeball >= RATES[type].price) {
+      items.pokeball -= RATES[type].price;
+      if (!items[type]) {
+        items[type] = 1
+      } else {
+        items[type] += 1;
+      }
+      await t.update(doc.ref, { items })
+      return {
+        html: 'Exchanged'
+      }
     } else {
-      items[type] += 1;
+      console.error('Need more Pokeballs')
+      throw new functions.https.HttpsError('out-of-range', 'Need more Pokeballs');
     }
-    await db.collection('users').doc(userId).update({ items })
-    return {
-      html: 'Exchanged'
-    }
-  } else {
-    console.error('Need more Pokeballs')
-    throw new functions.https.HttpsError('out-of-range', 'Need more Pokeballs');
-  }
+  })
 });
 
 exports.exchange_inverse = functions.https.onCall(async (data, context) => {
@@ -256,27 +258,29 @@ exports.exchange_inverse = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', 'You cannot do this')
   }
 
-  const doc = await db.collection('users').doc(userId).get()
-  if (!doc.exists) {
-    throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
-  }
-
   const price = RATES[type].sellFor ? RATES[type].sellFor : RATES[type].price
 
-  const {items} = doc.data()
-  if (items[type] >= 1) {
-    items[type] -= 1;
-    if (!items.pokeball) {
-      items.pokeball = price
-    } else {
-      items.pokeball += price
+  return await db.runTransaction(async t => {
+    const doc = await t.get(db.collection('users').doc(userId))
+    if (!doc.exists) {
+      throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
-    await db.collection('users').doc(userId).update({ items })
+
+    const {items} = doc.data()
+    if (items[type] >= 1) {
+      items[type] -= 1;
+      if (!items.pokeball) {
+        items.pokeball = price
+      } else {
+        items.pokeball += price
+      }
+    } else {
+      console.error('Need more items')
+      throw new functions.https.HttpsError('out-of-range', `Need more items of type ${type}`);
+    }
+    await t.update(doc.ref, { items })
     return {
       html: 'Exchanged'
     }
-  } else {
-    console.error('Need more items')
-    throw new functions.https.HttpsError('out-of-range', `Need more items of type ${type}`);
-  }
+  })
 });
