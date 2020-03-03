@@ -2,8 +2,8 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from './badge';
 import { SHINY_LIST } from './shiny';
-import { Type } from './battle-frontier-2';
 import { SHINY_CHARM } from './game-config';
+import { Type } from './battle/matchup';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue

@@ -11,6 +11,7 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js';
+import { getPokemonStorage } from './utils.js';
 
 const DEFAULT_LOCATION = 'US-MTV'
 
@@ -205,6 +206,11 @@ class TrainerCard extends PolymerElement {
         firebase.functions().httpsCallable('location_list')()
           .then(res => {
             this.locations = res.data.locations
+            this.season = res.data.season
+            this.eventsString = Object.entries(res.data.events)
+              .filter(([k, v]) => v)
+              .map(([k, v]) => k)
+              .join(', ')
             // Populate user selection
             this.locations.forEach((loc, index) => {
               if (loc.key === this.userLocation) {
@@ -429,8 +435,8 @@ class TrainerCard extends PolymerElement {
 
     this.$['al-pokemon'].onclick = async () => {
       this.$['al-itemhistory'].disabled = true
-      localStorage.dbCache = 0
-      localStorage.pokemon = {}
+      localStorage.dbCache = 0 // Resets the last date, forcing a resync
+      getPokemonStorage(this.db)
       setTimeout(() => {
         this.$['al-itemhistory'].disabled = false
       }, 500)
