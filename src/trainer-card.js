@@ -120,20 +120,8 @@ class TrainerCard extends PolymerElement {
         <p>
           Try out the latest features before they roll out to everyone.
 
-          <paper-toggle-button id="flag-reset">
-            Reset button after using battle modes
-          </paper-toggle-button>
-          <paper-toggle-button id="flag-leaderboard2">
-            Use Battle Leaderboard v2
-          </paper-toggle-button>
-          <paper-toggle-button id="flag-stadiumHistory">
-            Button to show Battle Stadium history
-          </paper-toggle-button>
           <paper-toggle-button id="flag-pokedex2">
             Use Pokedex v2
-          </paper-toggle-button>
-          <paper-toggle-button id="flag-realWorld">
-            The Real World
           </paper-toggle-button>
         </p>
       </div>
@@ -183,63 +171,44 @@ class TrainerCard extends PolymerElement {
       this.$['pokeindex'].checked = this.settings.pokeindex
     }
 
-    if (this.settings.flagReset) {
-      this.$['flag-reset'].checked = this.settings.flagReset
-    }
-
-    if (this.settings.flagLeaderboard2) {
-      this.$['flag-leaderboard2'].checked = this.settings.flagLeaderboard2
-    }
-
-    if (this.settings.flagStadiumHistory) {
-      this.$['flag-stadiumHistory'].checked = this.settings.flagStadiumHistory
-    }
-
     if (this.settings.flagPokedex2) {
       this.$['flag-pokedex2'].checked = this.settings.flagPokedex2
     }
 
-    if (this.settings.flagRealWorld) {
-      this.$['flag-realWorld'].checked = this.settings.flagRealWorld
-      // Populate dropdown menu
-      if (!this.locations.length) {
-        firebase.functions().httpsCallable('location_list')()
-          .then(res => {
-            this.locations = res.data.locations
-            this.season = res.data.season
-            this.eventsString = Object.entries(res.data.events)
-              .filter(([k, v]) => v)
-              .map(([k, v]) => k)
-              .join(', ')
-            // Populate user selection
-            this.locations.forEach((loc, index) => {
-              if (loc.key === this.userLocation) {
-                this.$['user-location-lb'].selected = index
-                this.showWeather()
-              }
-            })
-          })
-        // Add handlers
-        this.$['user-location-lb'].addEventListener('tap', () => {
-          this.$['user-location-weather'].innerHTML = 'Traveling...'
-          const location = this.$['user-location-lb'].selectedItem.dataset.value
-          this.userLocation = location
-          this.$['user-location'].disabled = true
-          firebase.functions().httpsCallable('user_location')({ location })
-            .then(() => {
-              this.$['user-location'].disabled = false
+    // Populate dropdown menu
+    if (!this.locations.length) {
+      firebase.functions().httpsCallable('location_list')()
+        .then(res => {
+          this.locations = res.data.locations
+          this.season = res.data.season
+          this.eventsString = Object.entries(res.data.events)
+            .filter(([k, v]) => v)
+            .map(([k, v]) => k)
+            .join(', ')
+          // Populate user selection
+          this.locations.forEach((loc, index) => {
+            if (loc.key === this.userLocation) {
+              this.$['user-location-lb'].selected = index
               this.showWeather()
-            })
-            .catch(e => {
-              this.$['user-location'].disabled = false
-              this.$['user-location-weather'].innerHTML = `Error in transit: ${e}.`
-            })
+            }
+          })
         })
-      }
-    } else {
-      this.$['user-location'].style.display = 'none'
-      this.$['user-location-weather'].style.display = 'none'
-      this.$['user-location-fr'].style.display = 'none'
+      // Add handlers
+      this.$['user-location-lb'].addEventListener('tap', () => {
+        this.$['user-location-weather'].innerHTML = 'Traveling...'
+        const location = this.$['user-location-lb'].selectedItem.dataset.value
+        this.userLocation = location
+        this.$['user-location'].disabled = true
+        firebase.functions().httpsCallable('user_location')({ location })
+          .then(() => {
+            this.$['user-location'].disabled = false
+            this.showWeather()
+          })
+          .catch(e => {
+            this.$['user-location'].disabled = false
+            this.$['user-location-weather'].innerHTML = `Error in transit: ${e}.`
+          })
+      })
     }
 
     if (this.settings.trainerClass) {
@@ -359,50 +328,10 @@ class TrainerCard extends PolymerElement {
       }
     }
 
-    this.$['flag-reset'].onclick = async () => {
-      try {
-        await firebase.functions().httpsCallable('settings')({
-          flagReset: this.$['flag-reset'].checked
-        })
-      } catch (e) {
-        console.error('Error')
-      }
-    }
-
-    this.$['flag-leaderboard2'].onclick = async () => {
-      try {
-        await firebase.functions().httpsCallable('settings')({
-          flagLeaderboard2: this.$['flag-leaderboard2'].checked
-        })
-      } catch (e) {
-        console.error('Error')
-      }
-    }
-
-    this.$['flag-stadiumHistory'].onclick = async () => {
-      try {
-        await firebase.functions().httpsCallable('settings')({
-          flagStadiumHistory: this.$['flag-stadiumHistory'].checked
-        })
-      } catch (e) {
-        console.error('Error')
-      }
-    }
-
     this.$['flag-pokedex2'].onclick = async () => {
       try {
         await firebase.functions().httpsCallable('settings')({
           flagPokedex2: this.$['flag-pokedex2'].checked
-        })
-      } catch (e) {
-        console.error('Error')
-      }
-    }
-
-    this.$['flag-realWorld'].onclick = async () => {
-      try {
-        await firebase.functions().httpsCallable('settings')({
-          flagRealWorld: this.$['flag-realWorld'].checked
         })
       } catch (e) {
         console.error('Error')

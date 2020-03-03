@@ -193,13 +193,8 @@ class BattleBox extends PolymerElement {
     }
     this.$.pokemon.update(data, this.pokemon)
     this.$.pokemon.useFilter(this.validPokemon)
-    this.useCssClasses = data.settings.flagReset
-    if (this.useCssClasses) {
-      this.$['match-reset'].style.display = 'inline-flex'
-    } else {
-      this.$['match-reset'].style.display = 'none'
-    }
-    this.loadLeaderboard(data.settings.flagLeaderboard2)
+    this.$['match-reset'].style.display = 'inline-flex'
+    this.loadLeaderboard()
   }
 
   getRecord() {
@@ -226,14 +221,7 @@ class BattleBox extends PolymerElement {
       species: this.$.pokemon.selected
     })
     .then(res => {
-      if (this.useCssClasses) {
-        this.classList.add('battle-complete')
-      } else {
-        this.$['pokemon'].style.display = 'none'
-        this.$['preliminary'].style.display = 'none'
-        this.$['results'].style.display = 'block'
-        this.$['match-record'].style.display = 'block'
-      }
+      this.classList.add('battle-complete')
       this.$['start-battle'].innerText = 'Results Below'
 
       if (res.data.match.matchResult === 1) {
@@ -271,71 +259,41 @@ class BattleBox extends PolymerElement {
       console.log(res.data)
       this.$['start-battle'].disabled = false
     }).catch(err => {
-      if (this.useCssClasses) {
-        this.classList.remove('battle-complete')
-        this.classList.add('battle-fail')
-      } else {
-        this.$['results'].style.display = 'block'
-        this.$['hpbar-species'].style.display = 'none'
-        this.$['hpbar-opponent'].style.display = 'none'
-        this.$['match-log'].style.display = 'none'
-        this.$['match-record'].style.display = 'none'
-      }
+      this.classList.remove('battle-complete')
+      this.classList.add('battle-fail')
       this.$['start-battle'].innerText = 'Error'
       this.$['match-spoiler'].innerText = err
       this.$['start-battle'].disabled = false
     })
   }
 
-  async loadLeaderboard(leaderboard2) {
+  async loadLeaderboard() {
     const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/battle_box_leaderboard', {
       method: 'GET',
     })
     const json = await res.json()
-    if (leaderboard2) {
-      const {topPokemon, topWins, topWinsWeekly, topRatio} = json
-      let html = `<table>
-        <thead>
-          <tr>
-            <td>Top Pokemon</td>
-            <td>Most Wins Weekly</td>
-            <td>Most Wins Total</td>
-            <td>Best Ratio</td>
-          </tr>
-        </thead>
-        <tbody>`
-      for (let i = 0; i < 5; i++) {
-        const percent = Math.floor(topRatio[i].percent * 10000) / 100
-        html += `<tr>
-          <td>${topPokemon[i]}</td>
-          <td>${topWinsWeekly[i].ldap}@ (${topWinsWeekly[i].wins})</td>
-          <td>${topWins[i].ldap}@ (${topWins[i].wins})</td>
-          <td>${topRatio[i].ldap}@ (${percent}%)</td>
-        </tr>`
-      }
-      html += `</tbody></table>`
-      this.$['leaderboardData'].innerHTML = html
-    } else {
-      const {topPokemon, topWins, topRatio} = json
-      let html = `<table>
-        <thead>
-          <tr>
-            <td>Top Pokemon</td>
-            <td>Most Wins</td>
-            <td>Best Ratio</td>
-          </tr>
-        </thead>
-        <tbody>`
-      for (let i = 0; i < 5; i++) {
-        html += `<tr>
-          <td>${topPokemon[i]}</td>
-          <td>${topWins[i].ldap}@ (${topWins[i].wins})</td>
-          <td>${topRatio[i].ldap}@ (${topRatio[i].percent * 100}%)</td>
-        </tr>`
-      }
-      html += `</tbody></table>`
-      this.$['leaderboardData'].innerHTML = html
+    const {topPokemon, topWins, topWinsWeekly, topRatio} = json
+    let html = `<table>
+      <thead>
+        <tr>
+          <td>Top Pokemon</td>
+          <td>Most Wins Weekly</td>
+          <td>Most Wins Total</td>
+          <td>Best Ratio</td>
+        </tr>
+      </thead>
+      <tbody>`
+    for (let i = 0; i < 5; i++) {
+      const percent = Math.floor(topRatio[i].percent * 10000) / 100
+      html += `<tr>
+        <td>${topPokemon[i]}</td>
+        <td>${topWinsWeekly[i].ldap}@ (${topWinsWeekly[i].wins})</td>
+        <td>${topWins[i].ldap}@ (${topWins[i].wins})</td>
+        <td>${topRatio[i].ldap}@ (${percent}%)</td>
+      </tr>`
     }
+    html += `</tbody></table>`
+    this.$['leaderboardData'].innerHTML = html
   }
 
   async connectedCallback() {

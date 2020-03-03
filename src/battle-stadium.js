@@ -223,21 +223,11 @@ class BattleStadium extends PolymerElement {
     this.$.pokemon.update(data, this.pokemon)
     this.$.pokemon.useFilter(BATTLE_TIERS.Traditional)
     this.$.bag.update(data)
-    this.useCssClasses = data.settings.flagReset
-    if (this.useCssClasses) {
-      this.$['match-reset'].style.display = 'inline-flex'
-    } else {
-      this.$['match-reset'].style.display = 'none'
-    }
-    if (!data.settings.flagLeaderboard2) {
-      this.$['leaderboard'].style.display = 'none'
-    }
-    this.loadLeaderboard(data.settings.flagLeaderboard2)
-    if (data.settings.flagStadiumHistory) {
-      this.$['my-record'].style.display = 'inline-block'
-    } else {
-      this.$['my-record'].style.display = 'none'
-    }
+
+    this.$['match-reset'].style.display = 'inline-flex'
+    this.$['leaderboard'].style.display = 'none'
+    this.loadLeaderboard()
+    this.$['my-record'].style.display = 'inline-block'
   }
 
   performBattle() {
@@ -266,13 +256,7 @@ class BattleStadium extends PolymerElement {
 
     firebase.functions().httpsCallable('battle_stadium')(requestData)
     .then(res => {
-      if (this.useCssClasses) {
-        this.classList.add('battle-complete')
-      } else {
-        this.$['pokemon'].style.display = 'none'
-        this.$['preliminary'].style.display = 'none'
-        this.$['results'].style.display = 'block'
-      }
+      this.classList.add('battle-complete')
       this.$['start-battle'].innerText = 'Results Below'
       if (res.data.match.result === 1) {
         this.$['match-spoiler'].innerText = 'You were victorious!'
@@ -315,17 +299,7 @@ class BattleStadium extends PolymerElement {
       console.log(res.data)
       this.$['start-battle'].disabled = false
     }).catch(err => {
-      if (this.useCssClasses) {
-        this.classList.add('battle-fail')
-      } else {
-        this.$['pokemon'].style.display = 'none'
-        this.$['preliminary'].style.display = 'none'
-        this.$['results'].style.display = 'block'
-        this.$['hpbar-species'].style.display = 'none'
-        this.$['hpbar-opponent'].style.display = 'none'
-        this.$['match-log'].style.display = 'none'
-        this.$['match-record'].style.display = 'none'
-      }
+      this.classList.add('battle-fail')
       this.$['start-battle'].innerText = 'Error'
       this.$['match-spoiler'].innerText = err
       this.$['start-battle'].disabled = false
@@ -367,10 +341,7 @@ class BattleStadium extends PolymerElement {
       })
   }
 
-  async loadLeaderboard(leaderboard2) {
-    if (!leaderboard2) {
-      return
-    }
+  async loadLeaderboard() {
     this.$['leaderboard'].style.display = 'block'
     const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/battle_stadium_leaderboard', {
       method: 'GET',

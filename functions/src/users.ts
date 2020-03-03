@@ -52,11 +52,7 @@ exports.settings = functions.https.onCall(async (data, context) => {
   const {
     union,
     pokeindex,
-    flagReset,
-    flagLeaderboard2,
-    flagStadiumHistory,
     flagPokedex2,
-    flagRealWorld,
   } = data
 
   const usersRef = db.collection('users').doc(userId);
@@ -157,49 +153,9 @@ exports.settings = functions.https.onCall(async (data, context) => {
     }
   }
 
-  if (flagReset !== undefined) {
-    await usersRef.update({
-      'settings.flagReset': flagReset
-    })
-
-    return {
-      html: 'ok'
-    }
-  }
-
-  if (flagLeaderboard2 !== undefined) {
-    await usersRef.update({
-      'settings.flagLeaderboard2': flagLeaderboard2
-    })
-
-    return {
-      html: 'ok'
-    }
-  }
-
-  if (flagStadiumHistory !== undefined) {
-    await usersRef.update({
-      'settings.flagStadiumHistory': flagStadiumHistory
-    })
-
-    return {
-      html: 'ok'
-    }
-  }
-
   if (flagPokedex2 !== undefined) {
     await usersRef.update({
       'settings.flagPokedex2': flagPokedex2
-    })
-
-    return {
-      html: 'ok'
-    }
-  }
-
-  if (flagRealWorld !== undefined) {
-    await usersRef.update({
-      'settings.flagRealWorld': flagRealWorld
     })
 
     return {
