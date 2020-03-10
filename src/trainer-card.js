@@ -123,6 +123,10 @@ class TrainerCard extends PolymerElement {
           <paper-toggle-button id="flag-pokedex2">
             Use Pokedex v2
           </paper-toggle-button>
+
+          <paper-toggle-button id="flag-mart2">
+            Use Mart v2
+          </paper-toggle-button>
         </p>
       </div>
 
@@ -173,6 +177,10 @@ class TrainerCard extends PolymerElement {
 
     if (this.settings.flagPokedex2) {
       this.$['flag-pokedex2'].checked = this.settings.flagPokedex2
+    }
+
+    if (this.settings.flagMart2) {
+      this.$['flag-mart2'].checked = this.settings.flagMart2
     }
 
     // Populate dropdown menu
@@ -332,6 +340,16 @@ class TrainerCard extends PolymerElement {
       try {
         await firebase.functions().httpsCallable('settings')({
           flagPokedex2: this.$['flag-pokedex2'].checked
+        })
+      } catch (e) {
+        console.error('Error')
+      }
+    }
+
+    this.$['flag-mart2'].onclick = async () => {
+      try {
+        await firebase.functions().httpsCallable('settings')({
+          flagMart2: this.$['flag-mart2'].checked
         })
       } catch (e) {
         console.error('Error')

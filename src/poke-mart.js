@@ -12,6 +12,8 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js';
 
+import { ITEMS } from './items-list'
+
 const HELD_TYPE_ITEM = {
   price: 4,
   sellFor: 3,
@@ -212,7 +214,7 @@ class PokeMart extends PolymerElement {
         }
 
         .item-icon {
-          padding-right: 8px;
+          /* padding-right: 8px; */
         }
 
         paper-button {
@@ -228,6 +230,18 @@ class PokeMart extends PolymerElement {
 
         #items-balls {
             padding-bottom: 24px;
+        }
+
+        .mart-buy-item, .mart-sell-item {
+          cursor: pointer;
+        }
+
+        .mart-buy-item:hover, .mart-sell-item:hover {
+          background-color: rgba(0, 0, 0, 0.1)
+        }
+
+        .mart-buy-item:active, .mart-sell-item:active {
+          background-color: rgba(0, 0, 0, 0.25)
         }
       </style>
 
@@ -336,6 +350,9 @@ class PokeMart extends PolymerElement {
         </template>
       </div>
 
+      <div class="card" id="mart-buy-2"></div>
+      <div class="card" id="mart-sell-2"></div>
+
       </div>
     `;
   }
@@ -349,18 +366,212 @@ class PokeMart extends PolymerElement {
       if (!this.items[icon]) {
         this.items[icon] = 0
       }
-      this.$.base.querySelectorAll(`.count-${icon}`).forEach(el => {
+      this.$.base.querySelectorAll(`.count-${icon.replace(/ /g, '-')}`).forEach(el => {
         el.innerText = this.items[icon]
       })
     })
 
     for (const [key, value] of Object.entries(this.items)) {
       this[key] = value
-      if (!this.$.bag.querySelector(`#count-${key}`)) continue
-      this.$.bag.querySelector(`#count-${key}`).innerText = value
+      if (!this.$.bag.querySelector(`#count-${key.replace(/ /g, '-')}`)) continue
+      if (value <= 0) {
+        this.$.bag.querySelector(`#count-${key.replace(/ /g, '-')}`).style.display = 'none'
+        continue
+      }
+      this.$.bag.querySelector(`#count-${key.replace(/ /g, '-')}`).innerText = value
     }
 
     this.updateMartItems();
+
+    if (userData.settings.flagMart2) {
+      const cats = ['balls', 'items', 'hold', 'treasure', 'berry', 'battle', 'tms', 'trs']
+      // Implement all of the logic for the second version of the mart
+      // Hide v1
+      this.$['pokemart'].style.display = 'none'
+      this.$['sell'].style.display = 'none'
+      // Inflate v2
+      const htmlBuy = {}
+      const htmlSell = {}
+      for (const [key, item] of Object.entries(ITEMS)) {
+        console.log(key, item)
+        if (item.buy > 0) {
+          if (!htmlBuy[item.category]) {
+            htmlBuy[item.category] = ''
+          }
+          // Populate the icon
+          // htmlBuy[item.category] += `Buy ${key}<br>`
+          htmlBuy[item.category] += `<img src="${Sprite.item(key)}"
+            class="mart-buy-item" data-key="${key}" data-cat="${item.category}" />`
+        }
+        if (item.sell > 0) {
+          if (!htmlSell[item.category]) {
+            htmlSell[item.category] = ''
+          }
+          // Populate the icon
+          // htmlSell[item.category] += `Sell ${key}<br>`
+          htmlSell[item.category] += `<img src="${Sprite.item(key)}"
+            class="mart-sell-item" data-key="${key}" data-cat="${item.category}" />`
+        }
+      }
+
+      this.$['mart-buy-2'].innerHTML = `
+      <h1>Buy</h1>
+      <h2>Pokeballs</h2>
+      ${htmlBuy['balls']}<br>
+      <paper-button raised id="mart-2-buy-balls">
+        <span></span>
+        <img src="${Sprite.item('pokeball')}" />
+        &emsp; ➡ &emsp;
+        1 <img /> <span></span>
+      </paper-button>
+      <h2>Items</h2>
+      ${htmlBuy['items']}<br>
+      <paper-button raised id="mart-2-buy-items">
+        <span></span>
+        <img src="${Sprite.item('pokeball')}" />
+        &emsp; ➡ &emsp;
+        1 <img /> <span></span>
+      </paper-button>
+      <h2>Hold Items</h2>
+      ${htmlBuy['hold']}<br>
+      <paper-button raised id="mart-2-buy-hold">
+        <span></span>
+        <img src="${Sprite.item('pokeball')}" />
+        &emsp; ➡ &emsp;
+        1 <img /> <span></span>
+      </paper-button>
+      <!--<h2>Treasure</h2>
+      ${htmlBuy['tresure']}-->
+      <h2>Berries</h2>
+      ${htmlBuy['berry']}<br>
+      <paper-button raised id="mart-2-buy-berry">
+        <span></span>
+        <img src="${Sprite.item('pokeball')}" />
+        &emsp; ➡ &emsp;
+        1 <img /> <span></span>
+      </paper-button>
+      <h2>Battle Items</h2>
+      ${htmlBuy['battle']}<br>
+      <paper-button raised id="mart-2-buy-battle">
+        <span></span>
+        <img src="${Sprite.item('pokeball')}" />
+        &emsp; ➡ &emsp;
+        1 <img /> <span></span>
+      </paper-button>
+      <!--<h2>TMs</h2>
+      ${htmlBuy['tms']}<br>
+      <h2>TRs</h2>
+      ${htmlBuy['trs']}-->
+      `
+      this.$['mart-sell-2'].innerHTML = `
+      <h1>Sell</h1>
+      <h2>Pokeballs</h2>
+      ${htmlSell['balls']}<br>
+      <paper-button raised id="mart-2-sell-balls">
+        1 <img /> <span></span>
+        &emsp; ➡ &emsp;
+        <span></span>
+        <img src="${Sprite.item('pokeball')}" />
+      </paper-button>
+      <h2>Items</h2>
+      ${htmlSell['items']}<br>
+      <paper-button raised id="mart-2-sell-items">
+        1 <img /> <span></span>
+        &emsp; ➡ &emsp;
+        <span></span>
+        <img src="${Sprite.item('pokeball')}" />
+      </paper-button>
+      <h2>Hold Items</h2>
+      ${htmlSell['hold']}<br>
+      <paper-button raised id="mart-2-sell-hold">
+        1 <img /> <span></span>
+        &emsp; ➡ &emsp;
+        <span></span>
+        <img src="${Sprite.item('pokeball')}" />
+      </paper-button>
+      <h2>Treasure</h2>
+      ${htmlSell['treasure']}<br>
+      <paper-button raised id="mart-2-sell-treasure">
+        1 <img /> <span></span>
+        &emsp; ➡ &emsp;
+        <span></span>
+        <img src="${Sprite.item('pokeball')}" />
+      </paper-button>
+      <h2>Berries</h2>
+      ${htmlSell['berry']}<br>
+      <paper-button raised id="mart-2-sell-berry">
+        1 <img /> <span></span>
+        &emsp; ➡ &emsp;
+        <span></span>
+        <img src="${Sprite.item('pokeball')}" />
+      </paper-button>
+      <h2>Battle Items</h2>
+      ${htmlSell['battle']}<br>
+      <paper-button raised id="mart-2-sell-battle">
+        1 <img /> <span></span>
+        &emsp; ➡ &emsp;
+        <span></span>
+        <img src="${Sprite.item('pokeball')}" />
+      </paper-button>
+      <h2>TMs</h2>
+      ${htmlSell['tms']}<br>
+      <paper-button raised id="mart-2-sell-tms">
+        1 <img /> <span></span>
+        &emsp; ➡ &emsp;
+        <span></span>
+        <img src="${Sprite.item('pokeball')}" />
+      </paper-button>
+      <h2>TRs</h2>
+      ${htmlSell['trs']}<br>
+      <paper-button raised id="mart-2-sell-trs">
+        1 <img /> <span></span>
+        &emsp; ➡ &emsp;
+        <span></span>
+        <img src="${Sprite.item('pokeball')}" />
+      </paper-button>
+      `
+
+      window.requestAnimationFrame(() => {
+        this.$.base.querySelectorAll('.mart-buy-item').forEach(el => {
+          el.onclick = (() => {
+            console.log(el.dataset.key)
+            const button = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}`)
+            const price = button.querySelectorAll('span')[0]
+            const label = button.querySelectorAll('span')[1]
+            const img = button.querySelectorAll('img')[1]
+            price.innerText = ITEMS[el.dataset.key].buy
+            label.innerText = ITEMS[el.dataset.key].label
+            button.disabled = ITEMS[el.dataset.key].buy > this.items.pokeball
+            img.src = Sprite.item(el.dataset.key)
+            button.onclick = () => {
+              this.exchange(el.dataset.key)
+              // Forces a reset as the top-level update function is called again
+              // As we've modified our bag
+              // This shouldn't happen later
+            }
+          })
+        })
+      })
+      this.$.base.querySelectorAll('.mart-sell-item').forEach(el => {
+        el.onclick = (() => {
+          console.log(el.dataset.key)
+          const button = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}`)
+          const label = button.querySelectorAll('span')[0]
+          const price = button.querySelectorAll('span')[1]
+          const img = button.querySelectorAll('img')[0]
+          label.innerText = ITEMS[el.dataset.key].label
+          price.innerText = ITEMS[el.dataset.key].sell
+          button.disabled = this.items[el.dataset.key] <= 0
+          img.src = Sprite.item(el.dataset.key)
+          button.onclick = () => {
+            this.exchangeInverse(el.dataset.key)
+            // Forces a reset as the top-level update function is called again
+            // As we've modified our bag
+            // This shouldn't happen later
+          }
+        })
+      })
+    }
   }
 
   updateMartItems() {
@@ -376,13 +587,14 @@ class PokeMart extends PolymerElement {
 
   loadPokeballIcons() {
     this.icons.forEach(icon => {
-      this.$['bag'].innerHTML += `<img class="item-icon ${icon}" alt="${icon}" title="${icon}" />
-        x<span id="count-${icon}">0</span>&emsp;`
+      this.$['bag'].innerHTML += `<img class="item-icon ${icon.replace(/ /g, '-')}"
+        alt="${icon}" title="${icon}" />
+        x<span id="count-${icon.replace(/ /g, '-')}">0</span>&emsp;`
     })
 
     window.requestAnimationFrame(() => {
       this.icons.forEach(icon => {
-        this.$['base'].querySelectorAll(`img.${icon}`).forEach(element => {
+        this.$['base'].querySelectorAll(`img.${icon.replace(/ /g, '-')}`).forEach(element => {
           element.src = Sprite.item(icon)
           element.title = icon
           element.alt = icon
@@ -640,59 +852,7 @@ class PokeMart extends PolymerElement {
       rate: RATES.competitionball
     }]
 
-    this.icons = [
-      'pokeball',
-      'greatball',
-      'ultraball',
-      'masterball',
-      'safariball',
-      'fastball',
-      'friendball',
-      'heavyball',
-      'levelball',
-      'lureball',
-      'loveball',
-      'moonball',
-      'competitionball',
-      'tinymushroom',
-      'bigmushroom',
-      'nugget',
-      'pearl',
-      'stardust',
-      'kingsrock',
-      'metalcoat',
-      'dragonscale',
-      'upgrade',
-      'firestone',
-      'leafstone',
-      'moonstone',
-      'sunstone',
-      'thunderstone',
-      'waterstone',
-      'everstone',
-      'carbos',
-      'protein',
-      'iron',
-      'pomeg',
-      'kelpsy',
-      'squirtbottle',
-      'blackbelt',
-      'blackglasses',
-      'dragonfang',
-      'hardstone',
-      'miracleseed',
-      'mysticwater',
-      'nevermeltice',
-      'softsand',
-      'silkscarf',
-      'silverpowder',
-      'spelltag',
-      'charcoal',
-      'magnet',
-      'poisonbarb',
-      'sharpbeak',
-      'twistedspoon',
-    ]
+    this.icons = Object.keys(ITEMS)
 
     this.loadPokeballIcons();
   }

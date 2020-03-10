@@ -52,6 +52,7 @@ exports.settings = functions.https.onCall(async (data, context) => {
   const {
     union,
     pokeindex,
+    flagMart2,
     flagPokedex2,
   } = data
 
@@ -156,6 +157,16 @@ exports.settings = functions.https.onCall(async (data, context) => {
   if (flagPokedex2 !== undefined) {
     await usersRef.update({
       'settings.flagPokedex2': flagPokedex2
+    })
+
+    return {
+      html: 'ok'
+    }
+  }
+
+  if (flagMart2 !== undefined) {
+    await usersRef.update({
+      'settings.flagMart2': flagMart2
     })
 
     return {
