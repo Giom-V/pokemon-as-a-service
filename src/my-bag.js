@@ -13,6 +13,7 @@ import './shared-styles.js';
 import { Badge } from './badge.js';
 import * as Sprite from './sprites.js';
 import { getPokemonStorage } from './utils.js';
+import { ITEMS } from './items-list.js'
 
 class MyBag extends PolymerElement {
   static get template() {
@@ -82,6 +83,18 @@ class MyBag extends PolymerElement {
       </div>
 
       <div class="card">
+        <h1>TMs</h1>
+        <i>Let your Pokemon learn a new move <a href='/battle-stadium'>while battling</a> to get an advantage</i>
+        <div id='items-tms'></div>
+      </div>
+
+      <div class="card">
+        <h1>TRs</h1>
+        <i>Let your Pokemon use a new move <b>once</b> <a href='/battle-stadium'>while battling</a> to get an advantage</i>
+        <div id='items-trs'></div>
+      </div>
+
+      <div class="card">
         <h1>Key Items</h1>
         <i>Items that are key</i>
         <div id='items-key'></div>
@@ -96,87 +109,6 @@ class MyBag extends PolymerElement {
 
   static get properties() {
     return {
-      itemsCategory: {
-        type: Object,
-        value: {
-          pokeball: 'balls',
-          greatball: 'balls',
-          ultraball: 'balls',
-          masterball: 'balls',
-          safariball: 'balls',
-          fastball: 'balls',
-          friendball: 'balls',
-          heavyball: 'balls',
-          loveball: 'balls',
-          levelball: 'balls',
-          lureball: 'balls',
-          moonball: 'balls',
-          competitionball: 'balls',
-
-          firestone: 'items',
-          leafstone: 'items',
-          thunderstone: 'items',
-          waterstone: 'items',
-          moonstone: 'items',
-          sunstone: 'items',
-          protein: 'items',
-          carbos: 'items',
-          iron: 'items',
-          hpup: 'items',
-          zinc: 'items',
-          calcium: 'items',
-
-          kingsrock: 'hold',
-          metalcoat: 'hold',
-          dragonscale: 'hold',
-          upgrade: 'hold',
-          everstone: 'hold',
-
-          tinymushroom: 'treasure',
-          bigmushroom: 'treasure',
-          stardust: 'treasure',
-          nugget: 'treasure',
-          pearl: 'treasure',
-
-          pomeg: 'berry',
-          kelpsy: 'berry',
-          oran: 'berry',
-          sitrus: 'berry',
-          aspear: 'berry',
-          cheri: 'berry',
-          rawst: 'berry',
-          chesto: 'berry',
-          lum: 'berry',
-          pecha: 'berry',
-
-          blackbelt: 'battle',
-          blackglasses: 'battle',
-          dragonfang: 'battle',
-          hardstone: 'battle',
-          miracleseed: 'battle',
-          mysticwater: 'battle',
-          nevermeltice: 'battle',
-          softsand: 'battle',
-          silkscarf: 'battle',
-          silverpowder: 'battle',
-          spelltag: 'battle',
-          charcoal: 'battle',
-          magnet: 'battle',
-          poisonbarb: 'battle',
-          sharpbeak: 'battle',
-          twistedspoon: 'battle',
-          brightpowder: 'battle',
-          focusband: 'battle',
-          luckypunch: 'battle',
-          leftovers: 'battle',
-          scopelens: 'battle',
-          thickclub: 'battle',
-          leek: 'battle',
-          metalpowder: 'battle',
-          lightball: 'battle',
-          quickclaw: 'battle',
-        }
-      },
       keyItems: {
         type: Object,
         value: {
@@ -200,6 +132,8 @@ class MyBag extends PolymerElement {
       battle: '',
       treasure: '',
       key: '',
+      tms: '',
+      trs: '',
     }
     for (const [key, value] of Object.entries(items)) {
       if (value <= 0) {
@@ -207,22 +141,29 @@ class MyBag extends PolymerElement {
       }
 
       if (this.items[key]) {
-        const {url} = this.items[key]
-        const category = this.itemsCategory[key];
-        htmlOuts[category] += `<div id="item-${key}" class="item" title="${key}">` +
-          `<img id="item-icon-${key}" class="item-icon" src="${url}" alt="${key}" />` +
+        const category = ITEMS[key].category
+        const label = ITEMS[key].label
+        const id = key.replace(/ /g, '-')
+        const url = Sprite.item(key)
+        htmlOuts[category] += `<div id="item-${key}" class="item" title="${label}">` +
+          `<img id="item-icon-${id}" class="item-icon" src="${url}" alt="${label}" />` +
           `x${value}</div>`;
       } else {
-        const category = this.itemsCategory[key];
+        const category = ITEMS[key].category
+        const label = ITEMS[key].label
+        const id = key.replace(/ /g, '-')
         if (!category) continue
-        htmlOuts[category] += `<div id="item-${key}" class="item" title="${key}">` +
-          `<img id="item-icon-${key}" class="item-icon" src="#" alt="${key}" />` +
-          `x${value}</div>`;
+        htmlOuts[category] += `<div id="item-${key}" class="item" title="${label}">` +
+          `<img id="item-icon-${id}" class="item-icon" src="#" alt="${label}" />` +
+          `x${value} <small>${label}</small></div>`;
 
         const url = Sprite.item(key)
-        this.items[key] = { url }
         window.requestAnimationFrame(() => {
-          this.$[`items-${category}`].querySelector(`#item-icon-${key}`).src = url
+          try {
+            this.$[`items-${category}`].querySelector(`#item-icon-${id}`).src = url
+          } catch (e) {
+            console.error(e, key, category)
+          }
         })
       }
     }
@@ -243,6 +184,8 @@ class MyBag extends PolymerElement {
     this.$['items-treasure'].innerHTML = htmlOuts['treasure'];
     this.$['items-berry'].innerHTML = htmlOuts['berry'];
     this.$['items-key'].innerHTML = htmlOuts['key'];
+    this.$['items-tms'].innerHTML = htmlOuts['tms'];
+    this.$['items-trs'].innerHTML = htmlOuts['trs'];
 
     window.requestAnimationFrame(async () => {
       const itemsMap = {
