@@ -375,7 +375,8 @@ class PokeMart extends PolymerElement {
       this[key] = value
       if (!this.$.bag.querySelector(`#count-${key.replace(/ /g, '-')}`)) continue
       if (value <= 0) {
-        this.$.bag.querySelector(`#count-${key.replace(/ /g, '-')}`).style.display = 'none'
+        // Hide items you do not have
+        this.$.bag.querySelector(`span.${key.replace(/ /g, '-')}`).style.display = 'none'
         continue
       }
       this.$.bag.querySelector(`#count-${key.replace(/ /g, '-')}`).innerText = value
@@ -587,9 +588,10 @@ class PokeMart extends PolymerElement {
 
   loadPokeballIcons() {
     this.icons.forEach(icon => {
-      this.$['bag'].innerHTML += `<img class="item-icon ${icon.replace(/ /g, '-')}"
-        alt="${icon}" title="${icon}" />
-        x<span id="count-${icon.replace(/ /g, '-')}">0</span>&emsp;`
+      this.$['bag'].innerHTML += `<span class="${icon.replace(/ /g, '-')}">
+        <img class="item-icon ${icon.replace(/ /g, '-')}"
+          alt="${icon}" title="${icon}" />
+          x<span id="count-${icon.replace(/ /g, '-')}">0</span>&emsp;</span>`
     })
 
     window.requestAnimationFrame(() => {
