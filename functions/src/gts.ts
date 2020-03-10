@@ -382,7 +382,10 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
   // The MERCHANT actively trades the SEEKING pokemon
   // with the SELLER, who has the OFFERED pokemon
   try {
-    const e = await db.runTransaction(async (transaction) => {
+  const e = await db.runTransaction(async (transaction) => {
+    // Reset HTML output so that multiple transaction attempts
+    // do not duplicate output
+    html = ''
     const merchantRef = db.collection('users').doc(userId)
     const merchantDoc = await transaction.get(merchantRef)
     if (!merchantDoc.exists) {
