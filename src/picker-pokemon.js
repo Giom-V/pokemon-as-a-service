@@ -30,7 +30,16 @@ class PokemonPicker extends PolymerElement {
         } 
 
         .selected {
-            border: solid 1px #555;
+          outline: solid 1px #555;
+          background-color: rgba(0, 0, 0, 0.5)
+        }
+
+        img:hover {
+          background-color: rgba(0, 0, 0, 0.1)
+        }
+
+        img:active {
+          background-color: rgba(0, 0, 0, 0.25)
         }
       </style>
 
