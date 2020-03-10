@@ -404,40 +404,43 @@ exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 1-7 */1 
   for (let i = 0; i < users.docs.length; i++) {
     const doc = users.docs[i]
     let needsUpdate = false
-    const {currentBadges, hiddenItemsFound} = doc.data() as UserDoc
+    const {currentBadges, hiddenItemsFound, ldap} = doc.data() as UserDoc
     if (!hiddenItemsFound || !currentBadges) continue;
 
     if (!currentBadges.includes('potw-150') && hiddenItemsFound.includes(MEWTWO)) {
-      console.info(`User ${doc.id} got rid of Mewtwo: ${MEWTWO}`)
+      console.info(`User ${doc.id} (${ldap}) got rid of Mewtwo: ${MEWTWO}`)
       needsUpdate = true
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(MEWTWO), 1)
     }
     if (!currentBadges.includes('potw-151') && hiddenItemsFound.includes(MEW)) {
-      console.info(`User ${doc.id} got rid of Mew: ${MEW}`)
+      console.info(`User ${doc.id} (${ldap}) got rid of Mew: ${MEW}`)
       needsUpdate = true
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(MEW), 1)
     }
     if (!currentBadges.includes('potw-249') && hiddenItemsFound.includes(LUGIA)) {
-      console.info(`User ${doc.id} got rid of Lugia: ${LUGIA}`)
+      console.info(`User ${doc.id} (${ldap}) got rid of Lugia: ${LUGIA}`)
       needsUpdate = true
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(LUGIA), 1)
     }
     if (!currentBadges.includes('potw-250') && hiddenItemsFound.includes(HO_OH)) {
-      console.info(`User ${doc.id} got rid of Ho-Oh: ${HO_OH}`)
+      console.info(`User ${doc.id} (${ldap}) got rid of Ho-Oh: ${HO_OH}`)
       needsUpdate = true
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(HO_OH), 1)
     }
     if (!currentBadges.includes('potw-251') && hiddenItemsFound.includes(GS_BALL)) {
-      console.info(`User ${doc.id} got rid of Celebi: ${GS_BALL}`)
+      console.info(`User ${doc.id} (${ldap}) got rid of Celebi: ${GS_BALL}`)
       needsUpdate = true
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(GS_BALL), 1)
     }
 
     if (needsUpdate) {
-      promises.push(doc.ref.update({ hiddenItemsFound }))
+      promises.push(db.runTransaction(async (t) => {
+        t.update(doc.ref, { hiddenItemsFound })
+      }))
     }
   }
   await Promise.all(promises)
+  console.log(`OK, recycled for ${promises.length} users`)
   return `OK, recycled for ${promises.length} users`
 })
 
