@@ -10,24 +10,23 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '1phL6j2KEo1eCHPF2CSr', // potw-encounter-surfing          potw-131
-  '21H0Kh6ATSAcMlSCr5bN', // potw-item-thunderstone          thunderstone
-  '5SMkxp3osfdyKg71IPU3', // potw-item-magnettrainpass          potw-095
-  '5wntWEAIrSMo1vO3CGhO', // potw-item-blackapricorn          heavyball
-  'FLf6MrqOIW63aExN7itz', // potw-encounter-egg          undefined
-  'GpTKOZTz2JVUWW54Gz0q', // potw-encounter-fishing          potw-118
-  'HNJ8QojvPe5HqMHuV9QP', // potw-npc-haircutbros          undefined
-  'MLAtk5N8JaA5SDmwTC1y', // potw-location-cave          potw-042
-  'MUTuGngsYET9QqrRHADd', // potw-item-firestone          firestone
-  'YVsu0z09SZO5FuSeJJoy', // potw-item-pokeball          pokeball
-  'cEyzSa0NrMVyFsTBepis', // potw-item-leafstone          leafstone
-  'gua7MH991OR8f2VTNhYa', // potw-encounter-headbutt          potw-102
-  'otC4RMBrvMwBkouIxKSy', // potw-item-moonstone          moonstone
-  'qnAIdIQwnzxgSsjXdXSn', // potw-npc-radio          undefined
-  's3iYTFALSYdpXgnH6hjY', // potw-encounter-rocksmash          potw-098
-  'unown-potw-079', // undefined          undefined
-  'vPEPsvBAe8M4KAH4FOxS', // potw-item-waterstone          waterstone
-  'zaDO04oMowyIwKR9ZUjR', // potw-encounter-grass          potw-081
+  '3KRn3auk6hkw7Nw2M55e', // potw-npc-haircutbros          undefined
+  '6AXfU4bnQMmwUgNA1NwF', // potw-encounter-egg          undefined
+  'Bud4VncFKJm1Oc33RwAp', // potw-item-leafstone          leafstone
+  'GahBxV6qlicoD6cqrcAf', // potw-item-thunderstone          thunderstone
+  'HSqJly6MCpabccW4TJ6J', // potw-item-moonstone          moonstone
+  'KxOQAMky4lMXdmyZzjAu', // potw-item-pokeball          pokeball
+  'N3EWyOUIsVJ1D6ZciRO8', // potw-encounter-grass          potw-241
+  'SPaVui39aVUDQ5fuQ5iP', // potw-item-pinkapricorn          loveball
+  'UMJqBJe9Ce4fF1JpWWBk', // potw-item-firestone          firestone
+  'aXqsVm0ZRcHXEsQDQsFr', // potw-encounter-fishing          potw-170
+  'aybDOniZyHoIIuHmgSDU', // potw-encounter-headbutt          potw-204
+  'bb8PAqt6eO80IEmaVUaW', // potw-encounter-surfing          potw-195
+  'cXosLjGKrDa1WewL6ccS', // potw-npc-radio          undefined
+  'taTS5p21RiDXRjfBfRB4', // potw-item-waterstone          waterstone
+  'xVPeOLmZ1eSiQpqYiAo4', // potw-location-cave          potw-200
+  'zlIOpuanEsFh5zzJuzjS', // potw-encounter-rocksmash          potw-074
+  
 ];
 
 // Cycle apricorn items weekly
@@ -38,25 +37,25 @@ const inactive = [
 const active = [
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-113',
+  encounter: 'potw-043',
 }, {
   badge: 'potw-encounter-fishing',
-  encounter: 'potw-147',
+  encounter: 'potw-117',
 }, {
   badge: 'potw-encounter-rocksmash',
-  encounter: 'potw-213'
+  encounter: 'potw-075'
 }, {
   badge: 'potw-encounter-surfing',
-  encounter: 'potw-131',
+  encounter: 'potw-121',
 }, {
   badge: 'potw-location-cave',
-  encounter: 'potw-095',
+  encounter: 'potw-218',
 }, {
   badge: 'potw-encounter-headbutt',
-  encounter: 'potw-164'
+  encounter: 'potw-012'
 }, {
   badge: 'potw-encounter-egg',
-  egg: 'potw-172'
+  egg: 'potw-174'
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
@@ -66,8 +65,8 @@ const active = [
 //   item: 'competitionball'
 // },
 {
-  badge: 'potw-item-redapricorn',
-  item: 'levelball'
+  badge: 'potw-item-blueapricorn',
+  item: 'lureball'
 },
 /*
 {
@@ -91,21 +90,25 @@ const active = [
   badge: 'potw-item-waterstone',
   item: 'waterstone',
 },
-// {
-//   badge: 'potw-encounter-weirdtree',
-//   encounter: 'potw-185'
-// },
+{
+  badge: 'potw-encounter-weirdtree',
+  encounter: 'potw-185'
+},
+{
+  badge: 'potw-235',
+  encounter: 'potw-235',
+},
 {
   badge: 'potw-npc-haircutbros'
 },
 {
   badge: 'potw-npc-radio',
 },
-{
-  badge: 'potw-item-magnettrainpass',
-  encounter: 'potw-079',
-  itemGift: 'kingsrock',
-}
+//{
+//  badge: 'potw-item-magnettrainpass',
+//  encounter: 'potw-079',
+//  itemGift: 'kingsrock',
+//}
 // {
 //   badge: 'potw-item-safariball',
 //   item: 'safariball'

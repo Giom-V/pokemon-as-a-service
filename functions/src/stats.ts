@@ -21,8 +21,9 @@ const itemColumns = [
   'sharpbeak', 'nevermeltice', 'miracleseed', 'twistedspoon', 'dragonfang',
   'blackbelt',
   'leek', 'focusband', 'luckypunch', 'thickclub', 'metalpowder', 'lightball',
-  'scopelens', 'brightpowder', 'leftovers',
+  'scopelens', 'brightpowder', 'leftovers', 'quickclaw',
   'oran', 'sitrus', 'cheri', 'chesto', 'rawst', 'aspear', 'pecha', 'lum',
+  'tm-Hyper Beam', 'tr-String Shot',
 ]
 
 function getItemStats(userDocs: FirebaseFirestore.QueryDocumentSnapshot<FirebaseFirestore.DocumentData>[]) {

@@ -349,8 +349,10 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
     // 'potw-076': 'Golem',
     // 'potw-077': 'Ponyta',
     // 'potw-078': 'Rapidash',
-    'potw-079': 'Slowpoke',
-    'potw-080': 'Slowbro',
+    // 'potw-079': 'Slowpoke',
+    // 'potw-080': 'Slowbro',
+    'potw-081': 'Magnemite',
+    'potw-082': 'Magneton',
   }
 
   for (const [mailingListId, mailingListSubject] of Object.entries(mailingListIds)) {
