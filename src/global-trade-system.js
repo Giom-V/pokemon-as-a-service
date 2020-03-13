@@ -335,6 +335,7 @@ class GlobalTradeSystem extends PolymerElement {
       await firebase.functions().httpsCallable('gts_cancel')({
         tradeId: item.id
       })
+      e.target.disabled = false;
       // Deleted document
       this._loadGts();
       // Reset our globals
@@ -343,6 +344,7 @@ class GlobalTradeSystem extends PolymerElement {
     } catch (e) {
       document.getElementById('gts-dialog').open();
       document.getElementById('gts-dialog-text').innerHTML = 'Error canceling listing'
+      e.target.disabled = false;
     }
   }
 
