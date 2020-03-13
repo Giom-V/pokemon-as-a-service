@@ -585,7 +585,7 @@ const PRIZES = [{
 }, {
   wins: 432,
   items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
-    ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, 'quickclaw']
+    ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, 'quickclaw', 'amuletcoin']
 }]
 
 // TODO Migrate to shared export
@@ -707,7 +707,8 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
       // FIXME at some point improve the slicing
       if (species.length < 2) {
         throw new functions.https.HttpsError('not-found',
-          'Practice battles now require you to select both your Pokemon and your opponent from your collection.')
+          'Practice battles now require you to select both your Pokemon and ' +
+          'your opponent from your collection.')
       }
       const opponent = [species[1]]
       const oppoHeldItems = [heldItems[1]]
@@ -784,7 +785,11 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   let prize
   if (match.result === RESULT_PLAYER_VICTORY) {
     // Award a prize to the user based on their total win count
-    const userWins = battleStadiumRecord[RESULT_PLAYER_VICTORY]
+    let userWins = battleStadiumRecord[RESULT_PLAYER_VICTORY]
+    // Check if amulet coin is being used
+    if (heldItems.includes('amuletcoin')) {
+      userWins *= 2
+    }
 
     for (const prizeTier of PRIZES) {
       if (userWins >= prizeTier.wins) {
@@ -796,11 +801,22 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   await db.runTransaction(async (transaction) => {
     const user = await transaction.get(userDoc.ref)
     const {items} = user.data()
-    if (prize) {
-      if (items[prize] && items[prize] > 0) {
-        items[prize]++
-      } else {
-        items[prize] = 1
+    // Double the reward with an Amulet Coin
+    if (heldItems.includes('amuletcoin')) {
+      if (prize) {
+        if (items[prize] && items[prize] > 0) {
+          items[prize] += 2
+        } else {
+          items[prize] = 2
+        }
+      }
+    } else {
+      if (prize) {
+        if (items[prize] && items[prize] > 0) {
+          items[prize]++
+        } else {
+          items[prize] = 1
+        }
       }
     }
     await transaction.update(user.ref, { battleStadiumRecord, items })

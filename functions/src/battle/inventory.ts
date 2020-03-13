@@ -417,6 +417,13 @@ export const Inventory: Inventory = {
     onTargetMove: nop,
   },
   /* OTHER HELD ITEMS */
+  amuletcoin: {
+    name: 'Amulet Coin',
+    onTargetMove: nop,
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+  },
   brightpowder: {
     name: 'Bright Powder',
     onTargetMove: (_, __, move) => {
