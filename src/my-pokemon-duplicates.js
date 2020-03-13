@@ -68,6 +68,9 @@ class MyPokemonDuplicates extends PolymerElement {
     if (this.$.pokemon.selected.length === 0) return
 
     const select = this.$.pokemon.selected
+    const hasShiny = select
+        .filter(selection => selection.includes('shiny')).length > 0
+    console.log(select)
     const text = select.slice(0, 5).map(badge => this.pokemon[badge].species).join(', ')
 
     document.getElementById('release-dialog').open();
@@ -78,16 +81,25 @@ class MyPokemonDuplicates extends PolymerElement {
       if (Math.random() < 0.5) { // 50% of the time
         document.getElementById('release-text').innerHTML = 'Does this Pokemon spark joy?';
       }
+      if (hasShiny) {
+        document.getElementById('release-text').innerHTML += '<br>This Pokemon is <b>SHINY</b>.'
+      }
       document.getElementById('release-img').src = Sprite.pkmn(select[0])
     } else if (this.$.pokemon.selected.length <= 5) {
       document.getElementById('release-text').innerText = text;
       document.getElementById('release-title').innerHTML =
         `Release ${this.$.pokemon.selected.length} Pokemon?`
+      if (hasShiny) {
+        document.getElementById('release-text').innerHTML += '<br>This selection includes a <b>SHINY</b>.'
+      }
       document.getElementById('release-img').src = Sprite.item('pokeball')
     } else {
       document.getElementById('release-text').innerText = `${text}, and others`;
       document.getElementById('release-title').innerHTML =
         `Release ${this.$.pokemon.selected.length} Pokemon?`
+      if (hasShiny) {
+        document.getElementById('release-text').innerHTML += '<br>This selection includes a <b>SHINY</b>.'
+      }
       document.getElementById('release-img').src = Sprite.item('pokeball')
     }
 
