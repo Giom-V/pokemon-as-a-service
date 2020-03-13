@@ -60,6 +60,7 @@ export const location_list = functions.https.onCall(async (data, context) => {
     events: {
       'Bug catching contest': bugcatchingContest(),
       'Clefairy dancing': moonstoneEvent(),
+      "It's Friday": new Date().getDay() === 5,
     },
     locations: locations.docs.map(locationDoc => {
       const data = locationDoc.data() as LocationDoc

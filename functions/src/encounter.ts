@@ -516,10 +516,10 @@ const ENCOUNTERS_BUG_CATCHING = (_, now: Date, location?: LocationDoc) => {
     'potw-048', // Venonat
     'potw-123', // Scyther
     'potw-127', // Pinsir
-    'potw-167', // Spinarak
-    'potw-168', // Ariados
     'potw-165', // Ledyba
     'potw-166', // Ledian
+    'potw-167', // Spinarak
+    'potw-168', // Ariados
     'potw-204', // Pineco
   ]
 
