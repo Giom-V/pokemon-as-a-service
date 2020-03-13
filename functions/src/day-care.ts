@@ -4,6 +4,7 @@ import { Badge } from './badge';
 import { SHINY_LIST } from './shiny';
 import { SHINY_CHARM } from './game-config';
 import { Type } from './battle/matchup';
+import { ItemEntry } from './items';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -271,6 +272,32 @@ exports.daycare = functions.https.onCall(async (data, context) => {
         currentBadges
       })
     })
+    if (!father.eggGroup) {
+      // This is a Pokemon that has evolved but won't be
+      // time-gated by adding an entry in the DayCare collection.
+      // We need to document this somewhere, or it will be removed
+      // from the Pokedex as per b/151435721.
+      // Push to items database as using 'Rare Candy'
+      const itemEntry: ItemEntry = {
+        item: 'Rare Candy',
+        userId,
+        offeredPkmn: speciesId,
+        timestamp: FieldValue.serverTimestamp(),
+      }
+      await db.collection('items-history').add(itemEntry)
+      // Add to adventure log
+      await db.runTransaction(async (transaction) => {
+        try {
+          itemEntry.timestamp = new Date().getTime()
+          await transaction.update(userDoc.ref.collection('adventureLog').doc('itemHistory'), {
+            upToDate: true,
+            items: FieldValue.arrayUnion(itemEntry)
+          })
+        } catch (e) {
+          console.warn('User does not have an adventure log')
+        }
+      })
+    }
   }
 
   if (!father.eggGroup) {
