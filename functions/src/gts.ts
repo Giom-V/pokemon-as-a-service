@@ -151,9 +151,9 @@ exports.gts_query = functions.https.onRequest(async (request, response) => {
           lookingFor,
           lookingForId,
           heldItem,
-          noteworthy: tradeEvolutionsMap[speciesId] ?
-            tradeEvolutionsMap[speciesId].valid(heldItem) ?
-              tradeEvolutionsMap[speciesId].name2 : false
+          noteworthy: tradeEvolutionsMap[Badge.toSimpleString(speciesId)] ?
+            tradeEvolutionsMap[Badge.toSimpleString(speciesId)].valid(heldItem) ?
+              tradeEvolutionsMap[Badge.toSimpleString(speciesId)].name2 : false
             : false,
           user: userId == doc.data().user ? userId : undefined
         }
