@@ -21,7 +21,7 @@ const itemColumns = [
   'sharpbeak', 'nevermeltice', 'miracleseed', 'twistedspoon', 'dragonfang',
   'blackbelt',
   'leek', 'focusband', 'luckypunch', 'thickclub', 'metalpowder', 'lightball',
-  'scopelens', 'brightpowder', 'leftovers', 'quickclaw',
+  'scopelens', 'brightpowder', 'leftovers', 'quickclaw', 'amuletcoin',
   'oran', 'sitrus', 'cheri', 'chesto', 'rawst', 'aspear', 'pecha', 'lum',
   'tm-Hyper Beam', 'tr-String Shot',
 ]

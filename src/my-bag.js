@@ -66,7 +66,7 @@ class MyBag extends PolymerElement {
 
       <div class="card">
         <h1>Hold Items</h1>
-        <i>Let your Pokemon hold an item while trading and something special might happen</i>
+        <i>Let your Pokemon hold an item <a href='/gts'>while trading</a> and something special might happen</i>
         <div id='items-hold'></div>
       </div>
 
