@@ -73,12 +73,12 @@ class PokeEncounters extends PolymerElement {
         <p id="shinycharm-info">
           The Shiny Charm makes it more likely to find <b>Shiny Pokemon</b> in
           the wild. There are currently <b id="shiny-count">?</b> species which may be shiny.
-          The average
+          <span style="display:none">The average
           player has
           <a href="https://docs.google.com/spreadsheets/d/1Z51BqlYXeGizzw-UMSe8CIRO1_m83u66ZB60hUf9heY/#gid=0">
             <b id="shiny-avgdex">?</b>
           </a>
-          &nbsp;Pokemon registered in the Pokedex.
+          &nbsp;Pokemon registered in the Pokedex.</span>
         </p>
 
         <template is="dom-if" if="[[userLocation]]">
@@ -86,7 +86,9 @@ class PokeEncounters extends PolymerElement {
             You are currently in <b>[[locationsLabel]]</b>.
             The weather is <b>[[locationsForecast]]</b>.<br>
             <small>It is currently <i>[[season]]</i>.</small>
-            <small>There are some events nearby: <i>[[eventsString]]</i></small> 
+            <template is="dom-if" if="[[eventsString]]">
+              <small>There are some events nearby: <i>[[eventsString]]</i></small> 
+            </template>
           </p>
         </template>
 
