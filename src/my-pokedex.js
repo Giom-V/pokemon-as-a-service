@@ -207,7 +207,11 @@ class MyPokedex extends PolymerElement {
     try {
       const res = await firebase.functions().httpsCallable('user_pokedex')()
       this.pokedexBadges = [...res.data.kanto, ...res.data.johto]
-      this.updatePokedexDisplay(this.pokedexBadges)
+      const mode = this.$['dex-view'].selected
+      if (mode === 'register') {
+        // Verify that we are still in this mode after async op
+        this.updatePokedexDisplay(this.pokedexBadges)
+      }
     } catch(err) {
       this.$['api-messages'].innerText = `Error getting Pokedex data: ${err}`
     }
