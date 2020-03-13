@@ -50,15 +50,16 @@ const itemTechnicalRecord = (move) => {
       }
 
       // Overwrite the move
+      caster.heldItemConsumed = true
       caster.movePrimary = Movepool[move]
       return { msg: [] }
     },
     onCasterMove: nop,
     onTargetMove: nop,
     onTurnEnd: (caster) => {
-      if (caster.heldItemConsumed) return { msg: [] }
+      if (!caster.heldItemConsumed) return { msg: [] }
+      if (caster.heldItemTotallyConsumed) return { msg: [] }
       // Reset moves
-      caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
       caster.movePrimary = (() => {
         if (Array.isArray(caster.move)) {
