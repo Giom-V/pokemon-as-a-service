@@ -1,5 +1,5 @@
-export const SHINY_KANTO = 28
-export const SHINY_JOHTO = 16
+export const SHINY_KANTO = 53
+export const SHINY_JOHTO = 36
 
 export const SHINY_LIST = [
   'potw-001',  // Bulbasaur
