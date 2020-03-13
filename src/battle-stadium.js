@@ -307,6 +307,10 @@ class BattleStadium extends PolymerElement {
   }
 
   updateMsg() {
+    if (!this.$.pokemon.selected) {
+      this.$['picker-msg'].innerHTML = ''
+      return
+    }
     const pkmns = (() => {
       if (typeof this.$.pokemon.selected === 'string') {
         return [this.$.pokemon.selected]
@@ -314,6 +318,7 @@ class BattleStadium extends PolymerElement {
       return this.$.pokemon.selected
     })()
     const items = (() => {
+      if (!this.$.bag.selected) return []
       if (typeof this.$.bag.selected === 'string') {
         return [this.$.bag.selected]
       }
