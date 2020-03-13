@@ -130,8 +130,8 @@ class BattleStadium extends PolymerElement {
 
         <paper-radio-group selected="Traditional" id="tiers">
             <paper-radio-button name="Traditional">Traditional</paper-radio-button>
-            <!--<paper-radio-button name="Red Cup">Red Cup</paper-radio-button>
-            <paper-radio-button name="Tiny Cup">Tiny Cup</paper-radio-button>-->
+            <paper-radio-button name="Red Cup">Red Cup</paper-radio-button>
+            <paper-radio-button name="Tiny Cup">Tiny Cup</paper-radio-button>
         </paper-radio-group>
 
         <pokemon-picker id="pokemon"></pokemon-picker>
@@ -316,7 +316,18 @@ class BattleStadium extends PolymerElement {
       method: 'GET',
     })
     const json = await res.json()
-    const {topPokemon, topWins, topWinsWeekly, topRatio} = json.data.Traditional
+    console.log(json.data)
+    this.leaderboardData = json.data
+    this.populateLeaderboardTier('Traditional')
+  }
+
+  populateLeaderboardTier(tier) {
+    if (!this.leaderboardData[tier]) {
+      this.$['leaderboardData'].innerHTML =
+        'There is no leaderboard data for this tier.'
+      return
+    }
+    const {topPokemon, topWins, topWinsWeekly, topRatio} = this.leaderboardData[tier]
     let html = `<table>
       <thead>
         <tr>
@@ -357,7 +368,7 @@ class BattleStadium extends PolymerElement {
     this.$['tiers'].onclick = () => {
       const tier = this.$['tiers'].selected
       this.$.pokemon.useFilter(TIERS[tier])
-      // this.loadLeaderboard(tier)
+      this.populateLeaderboardTier(tier)
     }
 
     this.$['toggle-practice'].onclick = () => {

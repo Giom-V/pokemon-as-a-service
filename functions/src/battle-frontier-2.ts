@@ -591,7 +591,13 @@ const PRIZES = [{
 const BATTLE_RULES = {
   Traditional: {
     PokemonSlots: 1
-  }
+  },
+  'Red Cup': {
+    PokemonSlots: 1
+  },
+  'Tiny Cup': {
+    PokemonSlots: 1
+  },
 }
 
 interface BattleStadiumDoc {
@@ -677,9 +683,22 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
         .orderBy('timestamp', 'desc')
         .limit(1)
         .get()
-      // Don't get the last match anymore, but second-to-last
       const lastMatchDoc = querySnapshot.docs[0]
-      const lastMatch = lastMatchDoc.data() as BattleStadiumDoc
+      const lastMatch: BattleStadiumDoc = (() => {
+        if (lastMatchDoc.exists) {
+          return lastMatchDoc.data() as BattleStadiumDoc
+        }
+        // Bootstrap new tier
+        return {
+          species: ['potw-003'],
+          opponent: ['potw-006'],
+          result: 1,
+          timestamp: 0,
+          userId: 'npc-joey',
+          heldItems: [],
+          tier
+        }
+      })()
       const opponent = lastMatch.species
       const oppoHeldItems = lastMatch.heldItems
       return {opponent, oppoHeldItems}
