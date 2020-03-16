@@ -1,7 +1,4 @@
-export const SHINY_KANTO = 53
-export const SHINY_JOHTO = 36
-
-export const SHINY_LIST = [
+export const SHINY_LIST_KANTO = [
   'potw-001',  // Bulbasaur
   'potw-002',  // Ivysaur
   'potw-003',  // Venusaur
@@ -19,11 +16,17 @@ export const SHINY_LIST = [
   'potw-024',  // Arbok
   'potw-025',  // Pikachu
   'potw-026',  // Raichu
+  'potw-027',  // Sandshrew
+  'potw-028',  // Sandslash
   'potw-043',  // Oddish
   'potw-044',  // Gloom
   'potw-045',  // Vileplume
   'potw-054',  // Psyduck
   'potw-055',  // Golduck
+  'potw-058',  // Growlithe
+  'potw-059',  // Arcanine
+  'potw-078',  // Ponyta
+  'potw-079',  // Rapidash
   'potw-081',  // Magnemite
   'potw-082',  // Magneton
   'potw-083',  // Farfetch'd
@@ -31,6 +34,8 @@ export const SHINY_LIST = [
   'potw-087',  // Dewgong
   'potw-088',  // Grimer
   'potw-089',  // Muk
+  'potw-090',  // Shellder
+  'potw-091',  // Cloyster
   'potw-092',  // Gastly
   'potw-093',  // Haunter
   'potw-094',  // Gengar
@@ -54,6 +59,9 @@ export const SHINY_LIST = [
   'potw-147',  // Dratini
   'potw-148',  // Dragonair
   'potw-149',  // Dragonite
+]
+
+export const SHINY_LIST_JOHTO = [
   'potw-163',  // Hoothoot
   'potw-164',  // Noctowl
   'potw-170',  // Chinchou
@@ -82,6 +90,7 @@ export const SHINY_LIST = [
   'potw-215',  // Sneasel
   'potw-218',  // Slugma
   'potw-219',  // Magcargo
+  'potw-222',  // Corsola
   'potw-225',  // Delibird
   'potw-226',  // Mantine
   'potw-231',  // Phanpy
@@ -91,6 +100,14 @@ export const SHINY_LIST = [
   'potw-241',  // Miltank
   'potw-242',  // Blissey
 ]
+
+export const SHINY_LIST = [
+  ...SHINY_LIST_KANTO,
+  ...SHINY_LIST_JOHTO
+]
+
+export const SHINY_KANTO = SHINY_LIST_KANTO.length + 1
+export const SHINY_JOHTO = SHINY_LIST_JOHTO.length
 
 export const SHINY_LIST_ALL = [
   ...SHINY_LIST,
