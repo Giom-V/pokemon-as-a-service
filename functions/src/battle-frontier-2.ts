@@ -965,6 +965,30 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
       topWinsWeekly[i]['ldap'] = doc.data().ldap
     }
 
+    // For each top weekly player, reward them with TM and TR
+    const tmPromises = []
+    const TM_REWARD = 'tm-Hyper Beam'
+    const TR_REWARD = 'tr-String Shot'
+    topWinsWeekly.forEach(winner => {
+      const {uid} = winner
+      tmPromises.push(db.runTransaction(async transaction => {
+        const user = await transaction.get(db.collection('users').doc(uid))
+        const {items} = user.data()
+        if (items[TM_REWARD]) {
+          items[TM_REWARD]++
+        } else {
+          items[TM_REWARD] = 1
+        }
+        if (items[TR_REWARD]) {
+          items[TR_REWARD]++
+        } else {
+          items[TR_REWARD] = 1
+        }
+        transaction.update(db.collection('users').doc(uid), items)
+      }))
+    })
+    await Promise.all(tmPromises)
+
     // Next step is to get all-time records
     const recordWins = new Map()
     const recordRatio = new Map()
@@ -1002,10 +1026,6 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
       topWins,
       topRatio
     }
-    // leaderboard[`${tier}TopPokemon`] = topPokemon
-    // leaderboard[`${tier}TopWinsWeekly`] = topWinsWeekly
-    // leaderboard[`${tier}TopWins`] = topWins
-    // leaderboard[`${tier}TopRatio`] = topRatio
   }
 
   // Save
