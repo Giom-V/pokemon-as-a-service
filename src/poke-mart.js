@@ -413,7 +413,6 @@ class PokeMart extends PolymerElement {
       // Perform this once per page load
       return
     }
-    const cats = ['balls', 'items', 'hold', 'treasure', 'berry', 'battle', 'tms', 'trs']
     // Implement all of the logic for the second version of the mart
     // Inflate v2
     const htmlBuy = {}
@@ -425,7 +424,6 @@ class PokeMart extends PolymerElement {
           htmlBuy[item.category] = ''
         }
         // Populate the icon
-        // htmlBuy[item.category] += `Buy ${key}<br>`
         htmlBuy[item.category] += `<img src="${Sprite.item(key)}" title="${item.label}"
           class="mart-buy-item" data-key="${key}" data-cat="${item.category}" />`
       }
@@ -434,141 +432,88 @@ class PokeMart extends PolymerElement {
           htmlSell[item.category] = ''
         }
         // Populate the icon
-        // htmlSell[item.category] += `Sell ${key}<br>`
         htmlSell[item.category] += `<img src="${Sprite.item(key)}" title="${item.label}"
           class="mart-sell-item" data-key="${key}" data-cat="${item.category}" />`
       }
     }
 
-    this.$['mart-buy-2'].innerHTML = `
-    <h1>Buy</h1>
-    <h2>Pokeballs</h2>
-    ${htmlBuy['balls']}<br>
-    <paper-button raised id="mart-2-buy-balls">
-      <span></span>
-      <img src="${Sprite.item('pokeball')}" />
-      &emsp; ➡ &emsp;
-      1 <img /> <span></span>
-    </paper-button><br>
-    <small id="mart-2-buy-balls-ctx"></small>
-    <h2>Items</h2>
-    ${htmlBuy['items']}<br>
-    <paper-button raised id="mart-2-buy-items">
-      <span></span>
-      <img src="${Sprite.item('pokeball')}" />
-      &emsp; ➡ &emsp;
-      1 <img /> <span></span>
-    </paper-button><br>
-    <small id="mart-2-buy-items-ctx"></small>
-    <h2>Hold Items</h2>
-    ${htmlBuy['hold']}<br>
-    <paper-button raised id="mart-2-buy-hold">
-      <span></span>
-      <img src="${Sprite.item('pokeball')}" />
-      &emsp; ➡ &emsp;
-      1 <img /> <span></span>
-    </paper-button><br>
-    <small id="mart-2-buy-hold-ctx"></small>
-    <!--<h2>Treasure</h2>
-    ${htmlBuy['tresure']}-->
-    <h2>Berries</h2>
-    ${htmlBuy['berry']}<br>
-    <paper-button raised id="mart-2-buy-berry">
-      <span></span>
-      <img src="${Sprite.item('pokeball')}" />
-      &emsp; ➡ &emsp;
-      1 <img /> <span></span>
-    </paper-button><br>
-    <small id="mart-2-buy-berry-ctx"></small>
-    <h2>Battle Items</h2>
-    ${htmlBuy['battle']}<br>
-    <paper-button raised id="mart-2-buy-battle">
-      <span></span>
-      <img src="${Sprite.item('pokeball')}" />
-      &emsp; ➡ &emsp;
-      1 <img /> <span></span>
-    </paper-button><br>
-    <small id="mart-2-buy-battle-ctx"></small>
-    <!--<h2>TMs</h2>
-    ${htmlBuy['tms']}<br>
-    <h2>TRs</h2>
-    ${htmlBuy['trs']}-->
-    `
-    this.$['mart-sell-2'].innerHTML = `
-    <h1>Sell</h1>
-    <h2>Pokeballs</h2>
-    ${htmlSell['balls']}<br>
-    <paper-button raised id="mart-2-sell-balls">
-      1 <img /> <span></span>
-      &emsp; ➡ &emsp;
-      <span></span>
-      <img src="${Sprite.item('pokeball')}" />
-    </paper-button><br>
-    <small id="mart-2-sell-balls-ctx"></small>
-    <h2>Items</h2>
-    ${htmlSell['items']}<br>
-    <paper-button raised id="mart-2-sell-items">
-      1 <img /> <span></span>
-      &emsp; ➡ &emsp;
-      <span></span>
-      <img src="${Sprite.item('pokeball')}" />
-    </paper-button><br>
-    <small id="mart-2-sell-items-ctx"></small>
-    <h2>Hold Items</h2>
-    ${htmlSell['hold']}<br>
-    <paper-button raised id="mart-2-sell-hold">
-      1 <img /> <span></span>
-      &emsp; ➡ &emsp;
-      <span></span>
-      <img src="${Sprite.item('pokeball')}" />
-    </paper-button><br>
-    <small id="mart-2-sell-hold-ctx"></small>
-    <h2>Treasure</h2>
-    ${htmlSell['treasure']}<br>
-    <paper-button raised id="mart-2-sell-treasure">
-      1 <img /> <span></span>
-      &emsp; ➡ &emsp;
-      <span></span>
-      <img src="${Sprite.item('pokeball')}" />
-    </paper-button><br>
-    <small id="mart-2-sell-treasure-ctx"></small>
-    <h2>Berries</h2>
-    ${htmlSell['berry']}<br>
-    <paper-button raised id="mart-2-sell-berry">
-      1 <img /> <span></span>
-      &emsp; ➡ &emsp;
-      <span></span>
-      <img src="${Sprite.item('pokeball')}" />
-    </paper-button><br>
-    <small id="mart-2-sell-berry-ctx"></small>
-    <h2>Battle Items</h2>
-    ${htmlSell['battle']}<br>
-    <paper-button raised id="mart-2-sell-battle">
-      1 <img /> <span></span>
-      &emsp; ➡ &emsp;
-      <span></span>
-      <img src="${Sprite.item('pokeball')}" />
-    </paper-button><br>
-    <small id="mart-2-sell-battle-ctx"></small>
-    <h2>TMs</h2>
-    ${htmlSell['tms']}<br>
-    <paper-button raised id="mart-2-sell-tms">
-      1 <img /> <span></span>
-      &emsp; ➡ &emsp;
-      <span></span>
-      <img src="${Sprite.item('pokeball')}" />
-    </paper-button><br>
-    <small id="mart-2-sell-tms-ctx"></small>
-    <h2>TRs</h2>
-    ${htmlSell['trs']}<br>
-    <paper-button raised id="mart-2-sell-trs">
-      1 <img /> <span></span>
-      &emsp; ➡ &emsp;
-      <span></span>
-      <img src="${Sprite.item('pokeball')}" />
-    </paper-button><br>
-    <small id="mart-2-sell-trs-ctx"></small>
-    `
+    const categoriesBuy = [{
+      title: 'Pokeballs',
+      key: 'balls'
+    }, {
+      title: 'Items',
+      key: 'items'
+    }, {
+      title: 'Hold Items',
+      key: 'hold'
+    }, /*{
+      title: 'Treasure',
+      key: 'treasure'
+    }, */{
+      title: 'Berries',
+      key: 'berry'
+    }, {
+      title: 'Battle Items',
+      key: 'battle'
+    }, /* {
+      title: 'TMs',
+      key: 'tms'
+    }, {
+      title: 'TRs',
+      key: 'trs'
+    } */]
+
+    const categoriesSell = [{
+      title: 'Pokeballs',
+      key: 'balls'
+    }, {
+      title: 'Items',
+      key: 'items'
+    }, {
+      title: 'Hold Items',
+      key: 'hold'
+    }, {
+      title: 'Treasure',
+      key: 'treasure'
+    }, {
+      title: 'Berries',
+      key: 'berry'
+    }, {
+      title: 'Battle Items',
+      key: 'battle'
+    }, {
+      title: 'TMs',
+      key: 'tms'
+    }, {
+      title: 'TRs',
+      key: 'trs'
+    }]
+
+    this.$['mart-buy-2'].innerHTML = `<h1>Buy</h1>`
+    for (const cat of categoriesBuy) {
+      this.$['mart-buy-2'].innerHTML += `<h2>${cat.title}</h2>
+        ${htmlBuy[cat.key]}<br>
+        <paper-button raised id="mart-2-buy-${cat.key}">
+          <span></span>
+          <img src="${Sprite.item('pokeball')}" />
+          &emsp; ➡ &emsp;
+          1 <img /> <span></span>
+        </paper-button><br>
+        <small id="mart-2-buy-${cat.key}-ctx"></small>`
+    }
+
+    this.$['mart-sell-2'].innerHTML = `<h1>Sell</h1>`
+    for (const cat of categoriesSell) {
+      this.$['mart-sell-2'].innerHTML += `<h2>${cat.title}</h2>
+        ${htmlSell[cat.key]}<br>
+        <paper-button raised id="mart-2-sell-${cat.key}">
+          1 <img /> <span></span>
+          &emsp; ➡ &emsp;
+          <span></span>
+          <img src="${Sprite.item('pokeball')}" />
+        </paper-button><br>
+        <small id="mart-2-sell-${cat.key}-ctx"></small>`
+    }
 
     window.requestAnimationFrame(() => {
       this.$.base.querySelectorAll('.mart-buy-item').forEach(el => {
