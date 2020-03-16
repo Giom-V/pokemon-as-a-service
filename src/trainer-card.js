@@ -127,6 +127,10 @@ class TrainerCard extends PolymerElement {
           <paper-toggle-button id="flag-mart2">
             Use Mart v2
           </paper-toggle-button>
+
+          <paper-toggle-button id="flag-search2">
+            Filter with Common Expression Language
+          </paper-toggle-button>
         </p>
       </div>
 
@@ -181,6 +185,10 @@ class TrainerCard extends PolymerElement {
 
     if (this.settings.flagMart2) {
       this.$['flag-mart2'].checked = this.settings.flagMart2
+    }
+
+    if (this.settings.flagSearch2) {
+      this.$['flag-search2'].checked = this.settings.flagSearch2
     }
 
     // Populate dropdown menu
@@ -350,6 +358,16 @@ class TrainerCard extends PolymerElement {
       try {
         await firebase.functions().httpsCallable('settings')({
           flagMart2: this.$['flag-mart2'].checked
+        })
+      } catch (e) {
+        console.error('Error')
+      }
+    }
+
+    this.$['flag-search2'].onclick = async () => {
+      try {
+        await firebase.functions().httpsCallable('settings')({
+          flagSearch2: this.$['flag-search2'].checked
         })
       } catch (e) {
         console.error('Error')

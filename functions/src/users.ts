@@ -54,6 +54,7 @@ exports.settings = functions.https.onCall(async (data, context) => {
     pokeindex,
     flagMart2,
     flagPokedex2,
+    flagSearch2,
   } = data
 
   const usersRef = db.collection('users').doc(userId);
@@ -158,20 +159,21 @@ exports.settings = functions.https.onCall(async (data, context) => {
     await usersRef.update({
       'settings.flagPokedex2': flagPokedex2
     })
-
-    return {
-      html: 'ok'
-    }
+    return { html: 'ok' }
   }
 
   if (flagMart2 !== undefined) {
     await usersRef.update({
       'settings.flagMart2': flagMart2
     })
+    return { html: 'ok' }
+  }
 
-    return {
-      html: 'ok'
-    }
+  if (flagMart2 !== undefined) {
+    await usersRef.update({
+      'settings.flagSearch2': flagSearch2
+    })
+    return { html: 'ok' }
   }
 
   throw new functions.https.HttpsError('invalid-argument', 'That is not a valid setting');
