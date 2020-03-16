@@ -226,9 +226,9 @@ exports.admin_dispense_cron = functions.pubsub.schedule('0 0 */1 * 3').onRun(asy
     }
     const {items} = doc.data();
     if (items.pokeball) {
-      items.pokeball++
+      items.pokeball += 2
     } else {
-      items.pokeball = 1
+      items.pokeball = 2
     }
     if (isNaN(items.greatball)) {
       console.warn('  User has NaN Greatballs')
