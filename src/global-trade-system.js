@@ -18,6 +18,15 @@ import './shared-styles.js';
 import { Badge } from './badge.js'
 import './trade-card.js';
 import { getPokemonStorage } from './utils.js';
+/**
+ * IMPORTANT:
+ *   When applying a new install of CEL,
+ *   remove the first line from the compiled
+ *   CelParser.js. This ensures Myna is loaded
+ *   through browser window rather than trying
+ *   to find in Node Modules
+ */
+import {CelSpec, TextFormatter} from 'cel-spec-js'
 
 class GlobalTradeSystem extends PolymerElement {
   static get template() {
@@ -135,15 +144,27 @@ class GlobalTradeSystem extends PolymerElement {
       </div>
 
       <strong>Filter</strong>
-      <input value="{{filters.filterOfferingText::input}}" placeholder="Trades offering..." type="search" list="available-pokemon"/>
-      <input value="{{filters.filterSeekingText::input}}" placeholder="Trades seeking..." type="search" list="available-pokemon"/>
-      <paper-toggle-button checked="{{filters.seekFilterChecked}}">Seeking Pkmn you have</paper-toggle-button>
-      <paper-toggle-button checked="{{filters.dupeFilterChecked}}">Seeking Pkmn you have many of</paper-toggle-button>
-      <paper-toggle-button checked="{{filters.offerFilterChecked}}">Offering Pkmn you don't have</paper-toggle-button>
-      <paper-toggle-button checked="{{filters.holdFilterChecked}}">Holding an item</paper-toggle-button>
-      <paper-toggle-button checked="{{filters.evoFilterChecked}}">Evolve via trade</paper-toggle-button>
-      <paper-button on-click="_clearFilters">Clear filters</paper-button>
-      <br>
+      <div id="legacy-filters">
+        <input value="{{filters.filterOfferingText::input}}" placeholder="Trades offering..." type="search" list="available-pokemon"/>
+        <input value="{{filters.filterSeekingText::input}}" placeholder="Trades seeking..." type="search" list="available-pokemon"/>
+        <paper-toggle-button checked="{{filters.seekFilterChecked}}">Seeking Pkmn you have</paper-toggle-button>
+        <paper-toggle-button checked="{{filters.dupeFilterChecked}}">Seeking Pkmn you have many of</paper-toggle-button>
+        <paper-toggle-button checked="{{filters.offerFilterChecked}}">Offering Pkmn you don't have</paper-toggle-button>
+        <paper-toggle-button checked="{{filters.holdFilterChecked}}">Holding an item</paper-toggle-button>
+        <paper-toggle-button checked="{{filters.evoFilterChecked}}">Evolve via trade</paper-toggle-button>
+        <paper-button on-click="_clearFilters">Clear filters</paper-button>
+      </div>
+      <div id="cel-filter">
+        <small>
+          species == 'Pikachu' &emsp;
+          id <= 151 &emsp;
+          shiny &emsp;
+          form == 'a' &emsp;
+          species == 'Unown' && form == 'z'
+        </small><br>
+        <input value="{{celFilter::input}}" placeholder="Search using Common Expression Language" type="search" />
+        <span id="cel-filter-ctx"></span>
+      </div>
       <span id="results-count">[[filteredEntries.length]] results found</span>
 
       <div id="listings" class="listings">
@@ -151,6 +172,18 @@ class GlobalTradeSystem extends PolymerElement {
           <span id="listing-loading" class="loading">Loading data from server...</span>
         </template>
         <iron-list items="[[filteredEntries]]" grid scroll-target="[[scrollTarget]]" scroll-offset="[[scrollOffset]]">
+            <template>
+              <trade-card entry="[[item]]" current-badges="[[currentBadges]]"></trade-card>
+            </template>
+        </iron-list>
+      </div>
+
+      <span id="results-count-cel">[[filteredEntries2.length]] results found</span>
+      <div id="listings-cel" class="listings">
+        <template is="dom-if" if="[[!gtsData.length]]">
+          <span id="listing-loading" class="loading">Loading data from server...</span>
+        </template>
+        <iron-list items="[[filteredEntries2]]" grid scroll-target="[[scrollTarget]]" scroll-offset="[[scrollOffset]]">
             <template>
               <trade-card entry="[[item]]" current-badges="[[currentBadges]]"></trade-card>
             </template>
@@ -201,6 +234,10 @@ class GlobalTradeSystem extends PolymerElement {
           'filters.hideTradesSeekingList.length'].join()
         })`,
       },
+      filteredEntries2: {
+        type: Array,
+        value: [],
+      },
       filters: {
         type: Object,
         value : {
@@ -246,6 +283,10 @@ class GlobalTradeSystem extends PolymerElement {
       userData: {
         type: Object,
         observer: '_loadGts'
+      },
+      celFilter: {
+        type: String,
+        observer: '_renderCel'
       }
     };
   }
@@ -384,6 +425,22 @@ class GlobalTradeSystem extends PolymerElement {
       this.currentBadges.sort()
     }
 
+    if (this.userData.settings.flagSearch2) {
+      if (localStorage['expr']) {
+        window.requestAnimationFrame(() => {
+          // Wait til after mapping GTS results
+          this.celFilter = localStorage['expr']
+        })
+      }
+      this.$['legacy-filters'].style.display = 'none'
+      this.$['results-count'].style.display = 'none'
+      this.$['listings'].style.display = 'none'
+    } else {
+      this.$['cel-filter'].style.display = 'none'
+      this.$['results-count-cel'].style.display = 'none'
+      this.$['listings-cel'].style.display = 'none'
+    }
+
     this.set('pokemonList',  this._createPokemonList(this.currentBadges, this.pokemon));
     this.gtsData = querySnapshot.map(gtsEntry => {
       const lfMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.data.lookingForId);
@@ -507,6 +564,55 @@ class GlobalTradeSystem extends PolymerElement {
       hideTradesOfferingList: [],
       hideTradesSeekingList: []
     };
+  }
+
+  _renderCel() {
+    // Add 1s debounce
+    // if (this.celFilterLast > Date.now() - 1000) return
+    this.celFilterLast = Date.now()
+    this.$['cel-filter-ctx'].innerText = '...'
+    const expr = this.celFilter
+    localStorage['expr'] = expr
+    console.log('render cel')
+    try {
+      const filteredEntries = this.gtsData.filter(entry => {
+        const celSpec = new CelSpec()
+        // Create CEL-compatible bindings
+        const badge = Badge.toBadge(entry.data.speciesId)
+        const bindings = {
+          species: `"${entry.data.species}"`,
+          id: `${badge.id}`,
+          shiny: `${badge.shiny}`,
+          form: `'${badge.form}'`,
+          gender: `'${badge.gender}'`,
+        }
+        const ast = celSpec.toAST(expr, {});
+        const bindingsAst = (() => {
+          if (!bindings) return {}
+          const tf = new TextFormatter({}, bindings)
+          let res = {}
+          for (const [key, entry] of Object.entries(bindings)) {
+            const entryAst = celSpec.toAST(`${entry}`)
+            const entryCel = tf.format(entryAst)
+            res[key] = entryCel
+          }
+          return res
+        })()
+        const tf = new TextFormatter({}, bindingsAst)
+        const cel = tf.format(ast)
+        // console.log(expr, cel)
+        if (cel.bool_value) {
+          return true
+        }
+      })
+      console.log(`Filtered ${filteredEntries.length} / ${this.gtsData.length}`)
+      this.$['cel-filter-ctx'].innerText = ''
+      this.set('filteredEntries2', filteredEntries)
+    } catch (e) {
+      // Do not adjust filter if it failed
+      console.error(e.message)
+      this.$['cel-filter-ctx'].innerText = '?!'
+    }
   }
 
   _createAvailablePokemonList(pokemon) {
