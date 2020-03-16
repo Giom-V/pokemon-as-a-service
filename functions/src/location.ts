@@ -21,16 +21,17 @@ export const season = (date: Date) => {
   else return 'Winter'
 }
 
-const getForecast = (stats: Map<WeatherType, number>): WeatherType => {
+function getForecast(stats: {[weather: string]: number}): WeatherType {
   // Iterate through every potential weather.
   // If a weather is not defined at all for that season, it should
   // not throw an issue and should never happen.
+  const p = Math.random();
+  let cummulativeOdds = 0;
   for (const [weather, odds] of Object.entries(stats)) {
-    if (Math.random() < odds) {
-      return weather as WeatherType
-    }
+    cummulativeOdds += odds;
+    if (p < cummulativeOdds) return weather as WeatherType;
   }
-  return 'Sunny'
+  return 'Sunny';
 }
 
 // Run every night overnight (3am)
