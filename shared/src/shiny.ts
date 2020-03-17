@@ -25,8 +25,8 @@ export const SHINY_LIST_KANTO = [
   'potw-055',  // Golduck
   'potw-058',  // Growlithe
   'potw-059',  // Arcanine
-  'potw-078',  // Ponyta
-  'potw-079',  // Rapidash
+  'potw-077',  // Ponyta
+  'potw-078',  // Rapidash
   'potw-081',  // Magnemite
   'potw-082',  // Magneton
   'potw-083',  // Farfetch'd

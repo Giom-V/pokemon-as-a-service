@@ -1,6 +1,4 @@
-export const SHINY_KANTO = 28;
-export const SHINY_JOHTO = 16;
-export const SHINY_LIST = [
+export const SHINY_LIST_KANTO = [
     'potw-001',
     'potw-002',
     'potw-003',
@@ -18,11 +16,17 @@ export const SHINY_LIST = [
     'potw-024',
     'potw-025',
     'potw-026',
+    'potw-027',
+    'potw-028',
     'potw-043',
     'potw-044',
     'potw-045',
     'potw-054',
     'potw-055',
+    'potw-058',
+    'potw-059',
+    'potw-078',
+    'potw-079',
     'potw-081',
     'potw-082',
     'potw-083',
@@ -30,6 +34,8 @@ export const SHINY_LIST = [
     'potw-087',
     'potw-088',
     'potw-089',
+    'potw-090',
+    'potw-091',
     'potw-092',
     'potw-093',
     'potw-094',
@@ -53,6 +59,8 @@ export const SHINY_LIST = [
     'potw-147',
     'potw-148',
     'potw-149',
+];
+export const SHINY_LIST_JOHTO = [
     'potw-163',
     'potw-164',
     'potw-170',
@@ -81,6 +89,7 @@ export const SHINY_LIST = [
     'potw-215',
     'potw-218',
     'potw-219',
+    'potw-222',
     'potw-225',
     'potw-226',
     'potw-231',
@@ -90,6 +99,12 @@ export const SHINY_LIST = [
     'potw-241',
     'potw-242',
 ];
+export const SHINY_LIST = [
+    ...SHINY_LIST_KANTO,
+    ...SHINY_LIST_JOHTO
+];
+export const SHINY_KANTO = SHINY_LIST_KANTO.length + 1;
+export const SHINY_JOHTO = SHINY_LIST_JOHTO.length;
 export const SHINY_LIST_ALL = [
     ...SHINY_LIST,
     'potw-012',

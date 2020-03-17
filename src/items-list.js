@@ -241,6 +241,11 @@ const ITEMS_BATTLE = {
         category: 'battle',
         buy: 24, sell: 12
     },
+    amuletcoin: {
+        label: 'Amulet Coin',
+        category: 'battle',
+        buy: 24, sell: 12
+    },
 };
 const ITEMS_MOVES = {
     'tm-Hyper Beam': {
