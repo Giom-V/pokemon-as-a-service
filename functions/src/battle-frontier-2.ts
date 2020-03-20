@@ -214,7 +214,7 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   // Apply damage
   // Critical Hit calculator
   const {crit} = log.push(criticalHit(move)) as CriticalHit
-  if (crit) {
+  if (move.power > 0 && crit) {
     log.add('A critical hit!')
     move.power *= 1.5
   }
@@ -223,7 +223,9 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   const atkStat = caster[move.attackKey] || 50
   const defStat = target[move.defenseKey] || 50
   const dmg = atkStat * mult * stab * move.power * dmgRange / defStat * 50
-  log.push(logDamage(target, dmg))
+  if (move.power > 0) {
+    log.push(logDamage(target, dmg))
+  }
   log.push(move.onAfterMove(caster, target, move))
   if (target.currentHp <= 0) {
     log.add(`${target.species} fainted!`)
@@ -683,10 +685,9 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
         .orderBy('timestamp', 'desc')
         .limit(1)
         .get()
-      const lastMatchDoc = querySnapshot.docs[0]
       const lastMatch: BattleStadiumDoc = (() => {
-        if (lastMatchDoc.exists) {
-          return lastMatchDoc.data() as BattleStadiumDoc
+        if (!querySnapshot.empty) {
+          return querySnapshot.docs[0].data() as BattleStadiumDoc
         }
         // Bootstrap new tier
         return {

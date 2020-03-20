@@ -15,7 +15,7 @@ const itemTechnicalMachine = (move: string) => {
     name: `TM ${move}`,
     onBattleStart: (caster: Pokemon) => {
       // Check for TM compatibility
-      if (!caster.moveTMs.includes(move)) {
+      if (!caster.moveTMs || !caster.moveTMs.includes(move)) {
         return {
           msg: [`${caster.species} cannot learn the move ${move}!`]
         }

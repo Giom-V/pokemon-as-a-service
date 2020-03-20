@@ -131,7 +131,7 @@ class BattleStadium extends PolymerElement {
         <paper-radio-group selected="Traditional" id="tiers">
           <paper-radio-button name="Traditional">Traditional</paper-radio-button>
           <paper-radio-button name="Red Cup">Red Cup</paper-radio-button>
-          <!--<paper-radio-button name="Tiny Cup">Tiny Cup</paper-radio-button>-->
+          <paper-radio-button name="Tiny Cup">Tiny Cup</paper-radio-button>
         </paper-radio-group>
 
         <pokemon-picker id="pokemon"></pokemon-picker>

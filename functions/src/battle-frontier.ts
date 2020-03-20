@@ -6,6 +6,7 @@ import * as Sprite from './sprites'
 import { typeMatchup } from './battle/matchup';
 import { Movepool } from './battle/movepool';
 import { BATTLE_TIERS } from './battle-tiers';
+import { PokemonDoc } from './db-types'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -214,7 +215,7 @@ const RESULT_PLAYER_VICTORY = 1
 const RESULT_OPPONENT_VICTORY = 2
 const RESULT_MATCH_STALEMATE = 3
 
-function matchup(pkmn1, pkmn2) {
+function matchup(pkmn1: PokemonDoc, pkmn2: PokemonDoc) {
   // Pick first move
   if (Array.isArray(pkmn1.move)) pkmn1.move = pkmn1.move[0]
   if (Array.isArray(pkmn2.move)) pkmn2.move = pkmn2.move[0]
@@ -337,9 +338,37 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
   const opponent = lastMatch.data().species
 
   const speciesDoc = await db.collection('badges').doc(species).get()
-  const speciesPkmn = speciesDoc.data()
+  const speciesPkmn = speciesDoc.data() as PokemonDoc
   const opponentDoc = await db.collection('badges').doc(opponent).get()
-  const opponentPkmn = opponentDoc.data()
+  const opponentPkmn = opponentDoc.data() as PokemonDoc
+
+  if (speciesPkmn.move === 'Transform' && opponentPkmn.move === 'Transform') {
+    // The move fails!
+    speciesPkmn.move = 'Struggle'
+    opponentPkmn.move = 'Struggle'
+  } else if (speciesPkmn.move === 'Transform') {
+    // Transform
+    speciesPkmn.type1 = opponentPkmn.type1
+    speciesPkmn.type2 = opponentPkmn.type2
+    speciesPkmn.hp = opponentPkmn.hp
+    speciesPkmn.attack = opponentPkmn.attack
+    speciesPkmn.defense = opponentPkmn.defense
+    speciesPkmn.spAttack = opponentPkmn.spAttack
+    speciesPkmn.spDefense = opponentPkmn.spDefense
+    speciesPkmn.speed = opponentPkmn.speed
+    speciesPkmn.move = opponentPkmn.move
+  } else if (opponentPkmn.move === 'Transform') {
+    // Transform
+    opponentPkmn.type1 = speciesPkmn.type1
+    opponentPkmn.type2 = speciesPkmn.type2
+    opponentPkmn.hp = speciesPkmn.hp
+    opponentPkmn.attack = speciesPkmn.attack
+    opponentPkmn.defense = speciesPkmn.defense
+    opponentPkmn.spAttack = speciesPkmn.spAttack
+    opponentPkmn.spDefense = speciesPkmn.spDefense
+    opponentPkmn.speed = speciesPkmn.speed
+    opponentPkmn.move = speciesPkmn.move
+  }
 
   const match = matchup(speciesPkmn, opponentPkmn)
 

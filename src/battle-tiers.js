@@ -9,7 +9,8 @@ export const BATTLE_TIERS = {
         'potw-107',
         'potw-108', 'potw-110', 'potw-112', 'potw-113', 'potw-114', 'potw-115', 'potw-117', 'potw-119',
         'potw-121', 'potw-122', 'potw-123', 'potw-124', 'potw-125', 'potw-126', 'potw-127', 'potw-128',
-        'potw-130', 'potw-131', 'potw-134', 'potw-135', 'potw-136', 'potw-137', 'potw-139', 'potw-141',
+        'potw-130', 'potw-131', 'potw-132',
+        'potw-134', 'potw-135', 'potw-136', 'potw-137', 'potw-139', 'potw-141',
         'potw-142', 'potw-143', 'potw-144', 'potw-145', 'potw-146', 'potw-149', 'potw-151',
         'potw-154', 'potw-157',
         'potw-160', 'potw-162', 'potw-164', 'potw-166', 'potw-168', 'potw-169', 'potw-171', 'potw-176',
@@ -31,15 +32,22 @@ export const BATTLE_TIERS = {
         'potw-107',
         'potw-108', 'potw-110', 'potw-112', 'potw-113', 'potw-114', 'potw-115', 'potw-117', 'potw-119',
         'potw-121', 'potw-122', 'potw-123', 'potw-124', 'potw-125', 'potw-126', 'potw-127', 'potw-128',
-        'potw-130', 'potw-131', 'potw-134', 'potw-135', 'potw-136', 'potw-137', 'potw-139', 'potw-141',
+        'potw-130', 'potw-131', 'potw-132',
+        'potw-134', 'potw-135', 'potw-136', 'potw-137', 'potw-139', 'potw-141',
         'potw-142', 'potw-143', 'potw-144', 'potw-145', 'potw-146', 'potw-149', 'potw-151',
     ],
     'Tiny Cup': [
-        'potw-010'
+        'potw-001', 'potw-004', 'potw-007', 'potw-010', 'potw-013', 'potw-016', 'potw-019', 'potw-021',
+        'potw-023', 'potw-025', 'potw-027', 'potw-029', 'potw-032', 'potw-035', 'potw-037', 'potw-039',
+        'potw-041', 'potw-043', 'potw-046', 'potw-048', 'potw-050', 'potw-052', 'potw-054', 'potw-056',
+        'potw-058', 'potw-060', 'potw-063', 'potw-066', 'potw-069', 'potw-072', 'potw-074', 'potw-077',
+        'potw-079', 'potw-081', 'potw-084', 'potw-086', 'potw-088', 'potw-090', 'potw-092', 'potw-096',
+        'potw-098', 'potw-100', 'potw-102', 'potw-104', 'potw-109', 'potw-116', 'potw-118', 'potw-120',
+        'potw-129', 'potw-132', 'potw-133', 'potw-138', 'potw-140', 'potw-147', 'potw-152',
+        'potw-155', 'potw-158', 'potw-161', 'potw-163', 'potw-165', 'potw-167', 'potw-170', 'potw-172',
+        'potw-173', 'potw-174', 'potw-179', 'potw-187', 'potw-194', 'potw-204', 'potw-209', 'potw-216',
+        'potw-218', 'potw-220', 'potw-223', 'potw-228', 'potw-236', 'potw-238', 'potw-239', 'potw-240',
+        'potw-246',
     ]
-    // 'Tiny Cup': [
-    //   'potw-001', 'potw-004', 'potw-007', 'potw-010', 'potw-013', 'potw-016', 'potw-019', 'potw-021',
-    //   'potw-023', 'potw-025', 'potw-027', 'potw-029', 'potw-032', 'potw-129'
-    // ]
 };
 //# sourceMappingURL=battle-tiers.js.map

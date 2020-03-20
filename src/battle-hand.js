@@ -142,7 +142,6 @@ class BattleBox extends PolymerElement {
             <ul>
                 <li>Any Pokemon that has an evolution in its debut generation</li>
                 <li>Baby Pokemon</li>
-                <li>Ditto</li>
                 <li>Mewtwo</li>
                 <li>Wobbuffet</li>
             </ul>

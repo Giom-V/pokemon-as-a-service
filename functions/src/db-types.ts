@@ -1,3 +1,5 @@
+import { Type } from "./battle/matchup"
+
 export interface UserDoc {
   battleBoxRecord?: number[]
   battleStadiumRecord?: number[]
@@ -67,6 +69,22 @@ export interface RadioQuizDoc {
   options: string[]
   question: string
   wrong: number
+}
+
+export interface PokemonDoc {
+  species: string
+  abilityName?: string
+  type1: Type
+  type2?: Type
+  hp: number
+  attack: number
+  defense: number
+  spAttack: number
+  spDefense: number
+  speed: number
+  move: string | string[]
+  moveSupport: string
+  moveTMs?: string[]
 }
 
 export type TerrainType = 'Bay' | 'Beach' | 'Mountain' | 'Tropical' | 'Rural' |
