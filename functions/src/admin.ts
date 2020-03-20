@@ -85,7 +85,7 @@ async function listMajors(auth) {
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 80; i++) {
+  for (let i = 1; i <= 83; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -205,8 +205,8 @@ async function listMajors(auth) {
   })
 }
 
-// Run every six hours
-exports.admin_sync_cron = functions.pubsub.schedule('0 */6 * * *').onRun(async (_) => {
+// Run every day roughly
+exports.admin_sync_cron = functions.pubsub.schedule('0 */23 * * *').onRun(async (_) => {
   try {
     await authorize(require('./sheets-credentials.json'), listMajors);
   } catch (e) {
@@ -297,8 +297,8 @@ async function getLdapsAndLetter(gmail, subject) {
   return ldapsMap
 }
 
-// Run every other day
-exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async (_) => {
+// Run every other day or so
+exports.admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async (_) => {
   // For sprites, see
   //   https://bulbapedia.bulbagarden.net/wiki/User:G50/Sprites/Normal_Front/Template/Unown
 
@@ -349,10 +349,11 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */2 * *').onRun(async 
     // 'potw-076': 'Golem',
     // 'potw-077': 'Ponyta',
     // 'potw-078': 'Rapidash',
-    'potw-079': 'Slowpoke',
-    'potw-080': 'Slowbro',
-    'potw-081': 'Magnemite',
-    'potw-082': 'Magneton',
+    // 'potw-079': 'Slowpoke',
+    // 'potw-080': 'Slowbro',
+    // 'potw-081': 'Magnemite',
+    // 'potw-082': 'Magneton',
+    'potw-083': `Farfetch'd`
   }
 
   for (const [mailingListId, mailingListSubject] of Object.entries(mailingListIds)) {
