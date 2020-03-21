@@ -11,7 +11,6 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js';
-import { getPokemonStorage } from './utils.js';
 
 const DEFAULT_LOCATION = 'US-MTV'
 
@@ -399,11 +398,10 @@ class TrainerCard extends PolymerElement {
     }
 
     this.$['al-pokemon'].onclick = async () => {
-      this.$['al-itemhistory'].disabled = true
-      localStorage.dbCache = 0 // Resets the last date, forcing a resync
-      getPokemonStorage(this.db)
+      // No-op
+      this.$['al-pokemon'].disabled = true
       setTimeout(() => {
-        this.$['al-itemhistory'].disabled = false
+        this.$['al-pokemon'].disabled = false
       }, 500)
     }
 
