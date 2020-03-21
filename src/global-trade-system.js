@@ -566,52 +566,59 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   _renderCel() {
-    // Add 1s debounce
-    // if (this.celFilterLast > Date.now() - 1000) return
-    this.celFilterLast = Date.now()
+    const localExpr = this.celFilter
     this.$['cel-filter-ctx'].innerText = '...'
-    const expr = this.celFilter
-    localStorage['expr'] = expr
-    console.log('render cel')
-    try {
-      const filteredEntries = this.gtsData.filter(entry => {
-        const celSpec = new CelSpec()
-        // Create CEL-compatible bindings
-        const badge = Badge.toBadge(entry.data.speciesId)
-        const bindings = {
-          species: `"${entry.data.species}"`,
-          id: `${badge.id}`,
-          shiny: `${badge.shiny}`,
-          form: `'${badge.form}'`,
-          gender: `'${badge.gender}'`,
+    setTimeout(() => {
+      if (this.celFilter === localExpr) {
+        // Debounced
+        this.$['cel-filter-ctx'].innerText = '###'
+        localStorage['expr'] = this.celFilter
+        console.log('render cel')
+        try {
+          this.__internal_render_cel(this.celFilter)
+        } catch (e) {
+          // Do not adjust filter if it failed
+          console.error(e.message)
+          this.$['cel-filter-ctx'].innerText = '?!'
         }
-        const ast = celSpec.toAST(expr, {});
-        const bindingsAst = (() => {
-          if (!bindings) return {}
-          const tf = new TextFormatter({}, bindings)
-          let res = {}
-          for (const [key, entry] of Object.entries(bindings)) {
-            const entryAst = celSpec.toAST(`${entry}`)
-            const entryCel = tf.format(entryAst)
-            res[key] = entryCel
-          }
-          return res
-        })()
-        const tf = new TextFormatter({}, bindingsAst)
-        const cel = tf.format(ast)
-        // console.log(expr, cel)
-        if (cel.bool_value) {
-          return true
+      }
+    }, 1000)
+  }
+
+  __internal_render_cel(expr) {
+    const filteredEntries = this.gtsData.filter(entry => {
+      const celSpec = new CelSpec()
+      // Create CEL-compatible bindings
+      const badge = Badge.toBadge(entry.data.speciesId)
+      const bindings = {
+        species: `"${entry.data.species}"`,
+        id: `${badge.id}`,
+        shiny: `${badge.shiny}`,
+        form: `'${badge.form}'`,
+        gender: `'${badge.gender}'`,
+      }
+      const ast = celSpec.toAST(expr, {});
+      const bindingsAst = (() => {
+        if (!bindings) return {}
+        const tf = new TextFormatter({}, bindings)
+        let res = {}
+        for (const [key, entry] of Object.entries(bindings)) {
+          const entryAst = celSpec.toAST(`${entry}`)
+          const entryCel = tf.format(entryAst)
+          res[key] = entryCel
         }
-      })
-      console.log(`Filtered ${filteredEntries.length} / ${this.gtsData.length}`)
-      this.$['cel-filter-ctx'].innerText = ''
-      this.set('filteredEntries2', filteredEntries)
-    } catch (e) {
-      // Do not adjust filter if it failed
-      console.error(e.message)
-      this.$['cel-filter-ctx'].innerText = '?!'
-    }
+        return res
+      })()
+      const tf = new TextFormatter({}, bindingsAst)
+      const cel = tf.format(ast)
+      // console.log(expr, cel)
+      if (cel.bool_value) {
+        return true
+      }
+    })
+    console.log(`Filtered ${filteredEntries.length} / ${this.gtsData.length}`)
+    this.$['cel-filter-ctx'].innerText = ''
+    this.set('filteredEntries2', filteredEntries)
   }
 
   _createAvailablePokemonList() {
