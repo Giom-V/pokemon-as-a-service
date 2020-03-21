@@ -11,7 +11,6 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js'
-import { getPokemonStorage } from './utils.js';
 import { BATTLE_TIERS } from './battle-tiers.js'
 
 const TIERS = BATTLE_TIERS
@@ -184,7 +183,7 @@ class BattleStadium extends PolymerElement {
     if (data.settings && data.settings.pokeindex) {
       this.currentBadges.sort()
     }
-    this.$.pokemon.update(data, this.pokemon)
+    this.$.pokemon.update(data)
     this.$.pokemon.useFilter(TIERS.Traditional)
     this.$.bag.update(data)
 
@@ -353,9 +352,7 @@ class BattleStadium extends PolymerElement {
 
   async connectedCallback() {
     super.connectedCallback();
-    this.pokemon = {}
     this.db = firebase.firestore();
-    this.pokemon = await getPokemonStorage(this.db)
 
     this.$['my-record'].onclick = () => {
       this.getRecord()

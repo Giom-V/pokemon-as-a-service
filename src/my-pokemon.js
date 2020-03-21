@@ -10,7 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import { getPokemonStorage, openPokedex } from './utils.js';
+import { openPokedex } from './utils.js';
 import * as Sprite from './sprites.js';
 
 class MyPokemon extends PolymerElement {
@@ -67,9 +67,9 @@ class MyPokemon extends PolymerElement {
       currentBadges.sort()
     }
 
-    this.$.pokemon.update(userData, this.pokemon)
+    this.$.pokemon.update(userData)
     this.$.pokemon.customClick = (species) => {
-      openPokedex(species, this.pokemon)
+      openPokedex(species)
     }
 
     this.updateEggs(eggs);
@@ -157,7 +157,6 @@ class MyPokemon extends PolymerElement {
   async ready() {
     super.ready();
     this.db = firebase.firestore();
-    this.pokemon = await getPokemonStorage(this.db)
   }
 }
 

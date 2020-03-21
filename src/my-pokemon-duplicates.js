@@ -9,9 +9,9 @@
  */
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
-import { getPokemonStorage } from './utils.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js';
+import * as Pkmn from './pokemon'
 
 class MyPokemonDuplicates extends PolymerElement {
   static get template() {
@@ -55,11 +55,11 @@ class MyPokemonDuplicates extends PolymerElement {
       currentBadges.sort()
     }
 
-    this.$.pokemon.update(userData, this.pokemon)
+    this.$.pokemon.update(userData)
     this.$.pokemon.customListener = () => {
       const select = this.$.pokemon.selected
       this.$['btn-release'].disabled = select.length === 0
-      const text = select.map(badge => this.pokemon[badge].species)
+      const text = select.map(badge => Pkmn.get(badge).species)
       this.$['release-txt'].innerHTML = `Release <b>${text.join(', ')}</b>`
     }
   }
@@ -71,11 +71,11 @@ class MyPokemonDuplicates extends PolymerElement {
     const hasShiny = select
         .filter(selection => selection.includes('shiny')).length > 0
     console.log(select)
-    const text = select.slice(0, 5).map(badge => this.pokemon[badge].species).join(', ')
+    const text = select.slice(0, 5).map(badge => Pkmn.get(badge).species).join(', ')
 
     document.getElementById('release-dialog').open();
     if (this.$.pokemon.selected.length === 1) {
-      document.getElementById('release-title').innerText = this.pokemon[select].species;
+      document.getElementById('release-title').innerText = Pkmn.get(select).species;
       document.getElementById('release-text').innerHTML = 'Release this Pokemon?';
       // Marie Kondo easter egg
       if (Math.random() < 0.5) { // 50% of the time
@@ -131,7 +131,6 @@ class MyPokemonDuplicates extends PolymerElement {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
-    this.pokemon = await getPokemonStorage(this.db)
     this.$['btn-release'].onclick = () => {
       this.releaseDialog()
     }

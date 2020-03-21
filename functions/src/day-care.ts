@@ -5,6 +5,8 @@ import { SHINY_LIST } from './shiny';
 import { SHINY_CHARM } from './game-config';
 import { Type } from './battle/matchup';
 import { ItemEntry } from './items';
+import * as Pkmn from './pokemon'
+import { EggGroup } from './pokemon'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -14,10 +16,6 @@ const SHINY_RATE = (hiddenItemsFound: string[]) => {
   }
   return 1/512
 }
-
-export type EggGroup = 'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Field' | 'Fairy' | 'Grass'
-  | 'Human-Like' | 'Water 3' | 'Mineral' | 'Amporphous' | 'Water 2' | 'Ditto' | 'Dragon'
-  | 'Undiscovered'
 
 export type BreedState = 'MOTHER-LIKE' | 'FATHER-LIKE' | 'INVALID'
 
@@ -97,8 +95,7 @@ const COOLDOWN_S = 60 * 60 * 1 // 1 Hour
 const typeItemEffect = (type: Type) => {
   return async (speciesId) => {
     // TODO Remove this check
-    const doc = await db.collection('badges').doc(speciesId).get()
-    const pkmn = doc.data() as PokemonDoc
+    const pkmn = Pkmn.get(speciesId)
     if (pkmn.type1 === type || pkmn.type2 === type) {
       // Should hatch in 2 days instead of a week
       return {hatchTime: DAY_S * 2, itemConsumed: true}
@@ -236,10 +233,8 @@ exports.daycare = functions.https.onCall(async (data, context) => {
 
   // Swap parent (father -> mother)
   const motherSpeciesId = querySnapshot.docs[0].data().fatherSpeciesId
-  const motherDoc = await db.collection('badges').doc(motherSpeciesId).get()
-  const fatherDoc = await db.collection('badges').doc(speciesId).get()
-  const mother = motherDoc.data() as PokemonDoc
-  const father = fatherDoc.data() as PokemonDoc
+  const mother = Pkmn.get(motherSpeciesId)
+  const father = Pkmn.get(speciesId)
 
   const specials = await (async () => {
     if (daycareItems[item]) return await daycareItems[item](speciesId)

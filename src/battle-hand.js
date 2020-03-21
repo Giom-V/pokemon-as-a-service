@@ -11,7 +11,6 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js'
-import { getPokemonStorage } from './utils.js';
 import { BATTLE_TIERS } from './battle-tiers.js'
 
 class BattleBox extends PolymerElement {
@@ -191,7 +190,7 @@ class BattleBox extends PolymerElement {
     if (data.settings && data.settings.pokeindex) {
       this.currentBadges.sort()
     }
-    this.$.pokemon.update(data, this.pokemon)
+    this.$.pokemon.update(data)
     this.$.pokemon.useFilter(this.validPokemon)
     this.$['match-reset'].style.display = 'inline-flex'
     this.loadLeaderboard()
@@ -300,7 +299,6 @@ class BattleBox extends PolymerElement {
     super.connectedCallback();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
-    this.pokemon = await getPokemonStorage(this.db)
 
     this.$['my-record'].onclick = () => {
       this.getRecord()

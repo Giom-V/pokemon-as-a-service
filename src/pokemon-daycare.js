@@ -10,7 +10,6 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import { getPokemonStorage } from './utils.js';
 
 class DayCare extends PolymerElement {
   static get template() {
@@ -114,14 +113,13 @@ class DayCare extends PolymerElement {
     if (data.settings && data.settings.pokeindex) {
       this.currentBadges.sort()
     }
-    this.$.pokemon.update(data, this.pokemon)
+    this.$.pokemon.update(data)
     this.$.bag.update(data)
   }
 
   async ready() {
     super.ready();
     this.db = firebase.firestore();
-    this.pokemon = await getPokemonStorage(this.db);
   }
 
   connectedCallback() {

@@ -12,8 +12,8 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import { Badge } from './badge.js';
 import * as Sprite from './sprites.js';
-import { getPokemonStorage } from './utils.js';
 import { ITEMS } from './items-list.js'
+import * as Pkmn from './pokemon'
 
 class MyBag extends PolymerElement {
   static get template() {
@@ -442,7 +442,6 @@ class MyBag extends PolymerElement {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
-    this.pokemon = await getPokemonStorage(this.db)
 
     this.items = {}
 
@@ -461,7 +460,7 @@ class MyBag extends PolymerElement {
           return; // These are used for Pokedex computation, not meant to be exposed
         }
         if (entry.item === 'incubator') {
-          html += `Hatched <b>${this.pokemon[entry.target].species}</b>`
+          html += `Hatched <b>${Pkmn.get(entry.target).species}</b>`
           if (entry.timestamp.toDate) {
             // Timestamp type
             html += ` on ${entry.timestamp.toDate().toDateString()}<br>`
@@ -473,8 +472,8 @@ class MyBag extends PolymerElement {
         }
         html += `Used <b>${entry.item}</b> on `
         const pokemonTitle = (() => {
-          if (entry.target) return this.pokemon[entry.target].species
-          else if (entry.offeredPkmn) return this.pokemon[entry.offeredPkmn].species
+          if (entry.target) return Pkmn.get(entry.target).species
+          else if (entry.offeredPkmn) return Pkmn.get(entry.offeredPkmn).species
           return entry.target
         })()
         html += `<b>${pokemonTitle}</b>`

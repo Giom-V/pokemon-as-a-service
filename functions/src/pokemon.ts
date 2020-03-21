@@ -1,397 +1,4247 @@
-import * as functions from 'firebase-functions'
-import * as admin from 'firebase-admin'
-import { Badge } from './badge';
-import * as Utils from './utils';
-import * as Sprite from './sprites';
-import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS, HOLD_ITEM_RATE } from './encounter'
-import { UserDoc, ReleasedDoc, LocationDoc } from './db-types';
-import { gameConfigLoad } from './game-config';
-import { SHINY_LIST } from './shiny';
+import { Badge } from "./badge"
 
-const db = admin.firestore()
-const FieldValue = admin.firestore.FieldValue;
+export type Type = 'Bug' | 'Normal' | 'Fighting' | 'Flying' | 'Fire' | 'Poison' | 'Fairy' | 'Ghost' |
+    'Psychic' | 'Dark' | 'Dragon' | 'Steel' | 'Water' | 'Grass' | 'Ice' | 'Electric' |
+    'Ground' | 'Rock'
 
-const HOLD_ITEM_POKEBALL = 0.005 // 0.5%
+export type EggGroup = 'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Field' | 'Fairy' | 'Grass'
+    | 'Human-Like' | 'Water 3' | 'Mineral' | 'Amorphous' | 'Water 2' | 'Ditto' | 'Dragon'
+    | 'Undiscovered'
 
-interface Egg {
-  species: string,
-  laid?: number,
-  hatch?: number,
+interface PokemonDoc {
+  species: string
+  pokedex: string
+  abilityName?: string
+  type1: Type
+  type2?: Type
+  hp: number
+  attack: number
+  defense: number
+  spAttack: number
+  spDefense: number
+  speed: number
+  move: string | string[]
+  moveSupport?: string
+  moveTMs?: string[]
+  // Day Care
+  eggBase?: string | string[]
+  eggGroup?: EggGroup | EggGroup[]
+  levelAt?: number
+  levelTo?: string
 }
 
-// Gotta remove the egg, gotta add a new badge
-exports.hatch = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
-  const {key} = data
-  let status = 'You do not have this egg.'
+type PokemonData = {[id: string]: PokemonDoc}
 
-  const doc = await db.collection('users').doc(userId).get()
-
-  if (!doc.exists) {
-    throw new functions.https.HttpsError('invalid-argument', 'User does not exist.');
+export const datastore: PokemonData = {
+  "potw-001": {
+    "levelAt": 16,
+    "defense": 49,
+    "type1": "Grass",
+    "levelTo": "potw-002",
+    "species": "Bulbasaur",
+    "pokedex": "A strange seed was planted on its back at birth. The plant sprouts and grows with this Pokémon.",
+    "speed": 45,
+    "eggBase": "potw-001",
+    "eggGroup": ["Monster", "Grass"],
+    "type2": "Poison",
+    "move": ["Razor Leaf", "Sludge Bomb"],
+    "spDefense": 65,
+    "spAttack": 65,
+    "hp": 45,
+    "attack": 49
+  },
+  "potw-002": {
+    "species": "Ivysaur",
+    "pokedex": "When the bulb on its back grows large, it appears to lose the ability to stand on its hind legs.",
+    "speed": 60,
+    "eggBase": "potw-001",
+    "eggGroup": ["Monster", "Grass"],
+    "type2": "Poison",
+    "move": ["Razor Leaf", "Sludge Bomb"],
+    "spDefense": 80,
+    "spAttack": 80,
+    "hp": 60,
+    "attack": 62,
+    "levelAt": 32,
+    "defense": 63,
+    "type1": "Grass",
+    "levelTo": "potw-003"
+  },
+  "potw-003": {
+    "type2": "Poison",
+    "move": ["Energy Ball", "Sludge Bomb"],
+    "spAttack": 100,
+    "spDefense": 100,
+    "hp": 80,
+    "attack": 82,
+    "defense": 83,
+    "type1": "Grass",
+    "species": "Venusaur",
+    "pokedex": "The plant blooms when it is absorbing solar energy. It stays on the move to seek sunlight.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 80,
+    "eggBase": "potw-001",
+    "eggGroup": ["Monster", "Grass"]
+  },
+  "potw-004": {
+    "move": "Ember",
+    "spDefense": 50,
+    "spAttack": 60,
+    "hp": 39,
+    "attack": 52,
+    "levelAt": 16,
+    "defense": 43,
+    "type1": "Fire",
+    "levelTo": "potw-005",
+    "species": "Charmander",
+    "pokedex": "Obviously prefers hot places. When it rains, steam is said to spout from the tip of its tail.",
+    "speed": 65,
+    "eggBase": "potw-004",
+    "eggGroup": ["Monster", "Dragon"]
+  },
+  "potw-005": {
+    "defense": 58,
+    "type1": "Fire",
+    "levelTo": "potw-006",
+    "species": "Charmeleon",
+    "pokedex": "When it swings its burning tail, it elevates the temperature to unbearably high levels.",
+    "speed": 80,
+    "eggBase": "potw-004",
+    "eggGroup": ["Monster", "Dragon"],
+    "move": "Flamethrower",
+    "spDefense": 65,
+    "spAttack": 80,
+    "hp": 58,
+    "attack": 64,
+    "levelAt": 36
+  },
+  "potw-006": {
+    "pokedex": "Spits fire that is hot enough to melt boulders. Known to cause forest fires unintentionally.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 100,
+    "eggBase": "potw-004",
+    "eggGroup": ["Monster", "Dragon"],
+    "type2": "Flying",
+    "move": ["Fire Blast", "Air Cutter"],
+    "spAttack": 109,
+    "spDefense": 85,
+    "hp": 78,
+    "attack": 84,
+    "defense": 78,
+    "type1": "Fire",
+    "species": "Charizard"
+  },
+  "potw-007": {
+    "levelAt": 16,
+    "defense": 65,
+    "type1": "Water",
+    "levelTo": "potw-008",
+    "species": "Squirtle",
+    "pokedex": "After birth, its back swells and hardens into a shell. Powerfully sprays foam from its mouth.",
+    "speed": 43,
+    "eggBase": "potw-007",
+    "eggGroup": ["Monster", "Water 1"],
+    "move": "Bubble Beam",
+    "spDefense": 64,
+    "spAttack": 50,
+    "hp": 44,
+    "attack": 48
+  },
+  "potw-008": {
+    "eggGroup": ["Monster", "Water 1"],
+    "move": "Bubble Beam",
+    "spDefense": 80,
+    "spAttack": 65,
+    "hp": 59,
+    "attack": 63,
+    "levelAt": 36,
+    "defense": 80,
+    "type1": "Water",
+    "levelTo": "potw-009",
+    "species": "Wartortle",
+    "pokedex": "Often hides in water to stalk unwary prey. For swimming fast, it moves its ears to maintain balance.",
+    "speed": 58,
+    "eggBase": "potw-007"
+  },
+  "potw-009": {
+    "speed": 78,
+    "eggBase": "potw-007",
+    "eggGroup": ["Monster", "Water 1"],
+    "move": "Hydro Pump",
+    "spAttack": 85,
+    "spDefense": 105,
+    "hp": 79,
+    "attack": 83,
+    "defense": 100,
+    "type1": "Water",
+    "species": "Blastoise",
+    "pokedex": "A brutal Pokémon with pressurized water jets on its shell. They are used for high speed tackles.",
+    "moveTMs": ["Hyper Beam"]
+  },
+  "potw-010": {
+    "move": "Bug Bite",
+    "spAttack": 20,
+    "spDefense": 20,
+    "hp": 45,
+    "attack": 30,
+    "levelAt": 7,
+    "defense": 35,
+    "type1": "Bug",
+    "levelTo": "potw-011",
+    "species": "Caterpie",
+    "pokedex": "Its short feet are tipped with suction pads that enable it to tirelessly climb slopes and walls.",
+    "moveTMs": ["String Shot"],
+    "speed": 45,
+    "eggBase": "potw-010",
+    "eggGroup": "Bug"
+  },
+  "potw-011": {
+    "speed": 30,
+    "eggBase": "potw-010",
+    "eggGroup": "Bug",
+    "move": "Bug Bite",
+    "spDefense": 25,
+    "spAttack": 25,
+    "hp": 50,
+    "attack": 20,
+    "levelAt": 10,
+    "defense": 55,
+    "type1": "Bug",
+    "levelTo": "potw-012",
+    "species": "Metapod",
+    "pokedex": "This Pokémon is vulnerable to attack while its shell is soft, exposing its weak and tender body.",
+    "moveTMs": ["String Shot"]
+  },
+  "potw-012": {
+    "eggGroup": "Bug",
+    "type2": "Flying",
+    "move": ["Bug Buzz", "Wing Attack"],
+    "spAttack": 90,
+    "spDefense": 80,
+    "hp": 60,
+    "attack": 45,
+    "defense": 50,
+    "type1": "Bug",
+    "species": "Butterfree",
+    "pokedex": "In battle, it flaps its wings at high speed to release highly toxic dust into the air.",
+    "moveTMs": ["Hyper Beam", "String Shot"],
+    "speed": 70,
+    "eggBase": "potw-010"
+  },
+  "potw-013": {
+    "pokedex": "Often found in forests, eating leaves. It has a sharp venomous stinger on its head.",
+    "moveTMs": ["String Shot"],
+    "speed": 50,
+    "eggBase": "potw-013",
+    "eggGroup": "Bug",
+    "type2": "Poison",
+    "move": "Poison Sting",
+    "spDefense": 20,
+    "spAttack": 20,
+    "hp": 40,
+    "attack": 35,
+    "levelAt": 7,
+    "defense": 30,
+    "type1": "Bug",
+    "levelTo": "potw-014",
+    "species": "Weedle"
+  },
+  "potw-014": {
+    "eggBase": "potw-013",
+    "eggGroup": "Bug",
+    "type2": "Poison",
+    "move": "Poison Sting",
+    "spDefense": 25,
+    "spAttack": 25,
+    "hp": 45,
+    "attack": 25,
+    "levelAt": 10,
+    "defense": 50,
+    "type1": "Bug",
+    "levelTo": "potw-015",
+    "species": "Kakuna",
+    "pokedex": "Almost incapable of moving, this Pokémon can only harden its shell to protect itself from predators.",
+    "moveTMs": ["String Shot"],
+    "speed": 35
+  },
+  "potw-015": {
+    "type2": "Poison",
+    "move": ["Fell Stinger", "Poison Jab"],
+    "spAttack": 45,
+    "spDefense": 80,
+    "hp": 65,
+    "attack": 90,
+    "defense": 40,
+    "type1": "Bug",
+    "species": "Beedrill",
+    "pokedex": "Flies at high speed and attacks using its large venomous stingers on its forelegs and tail.",
+    "moveTMs": ["Hyper Beam", "String Shot"],
+    "speed": 75,
+    "eggBase": "potw-013",
+    "eggGroup": "Bug"
+  },
+  "potw-016": {
+    "hp": 40,
+    "attack": 45,
+    "levelAt": 18,
+    "defense": 40,
+    "type1": "Normal",
+    "levelTo": "potw-017",
+    "species": "Pidgey",
+    "pokedex": "A common sight in forests and woods. It flaps its wings at ground level to kick up blinding sand.",
+    "speed": 56,
+    "eggBase": "potw-016",
+    "eggGroup": "Flying",
+    "type2": "Flying",
+    "move": ["Tackle", "Wing Attack"],
+    "spDefense": 35,
+    "spAttack": 35
+  },
+  "potw-017": {
+    "speed": 71,
+    "eggBase": "potw-016",
+    "eggGroup": "Flying",
+    "type2": "Flying",
+    "move": ["Tackle", "Wing Attack"],
+    "spDefense": 50,
+    "spAttack": 50,
+    "hp": 63,
+    "attack": 60,
+    "levelAt": 36,
+    "defense": 55,
+    "type1": "Normal",
+    "levelTo": "potw-018",
+    "species": "Pidgeotto",
+    "pokedex": "Very protective of its sprawling territorial area, this Pokémon will fiercely peck at any intruder."
+  },
+  "potw-018": {
+    "hp": 83,
+    "attack": 80,
+    "defense": 75,
+    "type1": "Normal",
+    "species": "Pidgeot",
+    "pokedex": "When hunting, it skims the surface of water at high speed to pick off unwary prey such as Magikarp.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 101,
+    "eggBase": "potw-016",
+    "eggGroup": "Flying",
+    "type2": "Flying",
+    "move": ["Return", "Wing Attack"],
+    "spAttack": 70,
+    "spDefense": 70
+  },
+  "potw-019": {
+    "speed": 72,
+    "eggBase": "potw-019",
+    "eggGroup": "Field",
+    "move": "Hyper Fang",
+    "spDefense": 35,
+    "spAttack": 25,
+    "hp": 30,
+    "attack": 56,
+    "levelAt": 20,
+    "defense": 35,
+    "type1": "Normal",
+    "levelTo": "potw-020",
+    "species": "Rattata",
+    "pokedex": "Bites anything when it attacks. Small and very quick, it is a common sight in many places."
+  },
+  "potw-020": {
+    "eggGroup": "Field",
+    "move": "Hyper Fang",
+    "spAttack": 50,
+    "spDefense": 70,
+    "hp": 55,
+    "attack": 81,
+    "defense": 60,
+    "type1": "Normal",
+    "species": "Raticate",
+    "pokedex": "It uses its whiskers to maintain its balance. It apparently slows down if they are cut off.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 97,
+    "eggBase": "potw-019"
+  },
+  "potw-021": {
+    "eggGroup": "Flying",
+    "type2": "Flying",
+    "move": ["Tackle", "Wing Attack"],
+    "spDefense": 31,
+    "spAttack": 31,
+    "hp": 40,
+    "attack": 60,
+    "levelAt": 20,
+    "defense": 30,
+    "type1": "Normal",
+    "levelTo": "potw-022",
+    "species": "Spearow",
+    "pokedex": "Eats bugs in grassy areas. It has to flap its short wings at high speed to stay airborne.",
+    "speed": 70,
+    "eggBase": "potw-021"
+  },
+  "potw-022": {
+    "attack": 90,
+    "defense": 65,
+    "type1": "Normal",
+    "species": "Fearow",
+    "pokedex": "With its huge and magnificent wings, it can keep aloft without ever having to land for rest.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 100,
+    "eggBase": "potw-021",
+    "eggGroup": "Flying",
+    "type2": "Flying",
+    "move": ["Return", "Pluck"],
+    "spAttack": 61,
+    "spDefense": 61,
+    "hp": 65
+  },
+  "potw-023": {
+    "hp": 35,
+    "attack": 60,
+    "levelAt": 22,
+    "defense": 44,
+    "type1": "Poison",
+    "levelTo": "potw-024",
+    "species": "Ekans",
+    "pokedex": "Moves silently and stealthily. Eats the eggs of birds, such as Pidgey and Spearow, whole.",
+    "speed": 55,
+    "eggBase": "potw-023",
+    "eggGroup": ["Field", "Dragon"],
+    "move": "Poison Fang",
+    "spDefense": 54,
+    "spAttack": 40
+  },
+  "potw-024": {
+    "move": "Gunk Shot",
+    "spAttack": 65,
+    "spDefense": 79,
+    "hp": 60,
+    "attack": 95,
+    "defense": 69,
+    "type1": "Poison",
+    "species": "Arbok",
+    "pokedex": "It is rumored that the ferocious warning markings on its belly differ from area to area.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 80,
+    "eggBase": "potw-023",
+    "eggGroup": ["Field", "Dragon"]
+  },
+  "potw-025": {
+    "move": "Thunderbolt",
+    "spAttack": 50,
+    "spDefense": 40,
+    "hp": 35,
+    "attack": 55,
+    "defense": 30,
+    "type1": "Electric",
+    "species": "Pikachu",
+    "pokedex": "When several of these Pokémon gather, their electricity could build and cause lightning storms.",
+    "speed": 90,
+    "eggBase": "potw-172",
+    "eggGroup": ["Field", "Fairy"]
+  },
+  "potw-026": {
+    "eggBase": "potw-172",
+    "eggGroup": ["Field", "Fairy"],
+    "move": "Thunder",
+    "spAttack": 90,
+    "spDefense": 80,
+    "hp": 60,
+    "attack": 90,
+    "defense": 55,
+    "type1": "Electric",
+    "species": "Raichu",
+    "pokedex": "Its long tail serves as a ground to protect itself from its own high voltage power.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 110
+  },
+  "potw-027": {
+    "eggGroup": "Field",
+    "move": "Bulldoze",
+    "spDefense": 30,
+    "spAttack": 20,
+    "hp": 50,
+    "attack": 75,
+    "levelAt": 22,
+    "defense": 85,
+    "type1": "Ground",
+    "levelTo": "potw-028",
+    "species": "Sandshrew",
+    "pokedex": "Burrows deep underground in arid locations far from water. It only emerges to hunt for food.",
+    "speed": 40,
+    "eggBase": "potw-027"
+  },
+  "potw-028": {
+    "eggGroup": "Field",
+    "move": "Earthquake",
+    "spAttack": 45,
+    "spDefense": 55,
+    "hp": 75,
+    "attack": 100,
+    "defense": 110,
+    "type1": "Ground",
+    "species": "Sandslash",
+    "pokedex": "Curls up into a spiny ball when threatened. It can roll while curled up to attack or escape.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 65,
+    "eggBase": "potw-027"
+  },
+  "potw-029": {
+    "pokedex": "Although small, its venomous barbs render this Pokémon dangerous. The female has smaller horns.",
+    "speed": 41,
+    "eggBase": ["potw-029", "potw-032"],
+    "eggGroup": ["Monster", "Field"],
+    "move": ["Poison Sting"],
+    "spDefense": 40,
+    "spAttack": 40,
+    "hp": 55,
+    "attack": 47,
+    "levelAt": 16,
+    "defense": 52,
+    "type1": "Poison",
+    "levelTo": "potw-030",
+    "species": "Nidoran ♀"
+  },
+  "potw-030": {
+    "move": ["Poison Jab"],
+    "spDefense": 55,
+    "spAttack": 55,
+    "speed": 56,
+    "hp": 70,
+    "attack": 62,
+    "defense": 67,
+    "type1": "Poison",
+    "eggGroup": "Undiscovered",
+    "species": "Nidorina",
+    "pokedex": "The female's horn develops slowly. Prefers physical attacks such as clawing and biting."
+  },
+  "potw-031": {
+    "attack": 92,
+    "defense": 87,
+    "type1": "Poison",
+    "species": "Nidoqueen",
+    "pokedex": "Its hard scales provide strong protection. It uses its hefty bulk to execute powerful moves.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 76,
+    "eggGroup": "Undiscovered",
+    "type2": "Ground",
+    "move": ["Poison Jab", "Earthquake"],
+    "spAttack": 75,
+    "spDefense": 85,
+    "hp": 90
+  },
+  "potw-032": {
+    "eggGroup": ["Monster", "Field"],
+    "move": "Poison Sting",
+    "spDefense": 40,
+    "spAttack": 40,
+    "hp": 46,
+    "attack": 57,
+    "levelAt": 16,
+    "defense": 40,
+    "type1": "Poison",
+    "levelTo": "potw-033",
+    "species": "Nidoran ♂",
+    "pokedex": "Stiffens its ears to sense danger. The larger its horns, the more powerful its secreted venom.",
+    "speed": 50,
+    "eggBase": ["potw-032", "potw-029"]
+  },
+  "potw-033": {
+    "speed": 65,
+    "eggBase": ["potw-032", "potw-029"],
+    "eggGroup": ["Monster", "Field"],
+    "type2": "Ground",
+    "move": "Poison Jab",
+    "spAttack": 55,
+    "spDefense": 55,
+    "hp": 61,
+    "attack": 72,
+    "defense": 57,
+    "type1": "Poison",
+    "species": "Nidorino",
+    "pokedex": "An aggressive Pokémon that is quick to attack. The horn on its head secretes a powerful venom."
+  },
+  "potw-034": {
+    "moveTMs": ["Hyper Beam"],
+    "speed": 85,
+    "eggBase": ["potw-032", "potw-029"],
+    "eggGroup": ["Monster", "Field"],
+    "type2": "Ground",
+    "move": ["Poison Jab", "Earthquake"],
+    "spAttack": 85,
+    "spDefense": 75,
+    "hp": 81,
+    "attack": 102,
+    "defense": 77,
+    "type1": "Poison",
+    "species": "Nidoking",
+    "pokedex": "It uses its powerful tail in battle to smash, constrict, then break the prey's bones."
+  },
+  "potw-035": {
+    "pokedex": "Its magical and cute appeal has many admirers. It is rare and found only in certain areas.",
+    "speed": 35,
+    "eggBase": "potw-173",
+    "eggGroup": "Fairy",
+    "move": "Moonblast",
+    "spAttack": 60,
+    "spDefense": 65,
+    "hp": 70,
+    "attack": 45,
+    "defense": 48,
+    "type1": "Fairy",
+    "species": "Clefairy"
+  },
+  "potw-036": {
+    "eggGroup": "Fairy",
+    "move": "Moonblast",
+    "spAttack": 95,
+    "spDefense": 90,
+    "hp": 95,
+    "attack": 70,
+    "defense": 73,
+    "type1": "Fairy",
+    "species": "Clefable",
+    "pokedex": "A timid fairy Pokémon that is rarely seen. It will run and hide the moment it senses people.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 60,
+    "eggBase": "potw-173"
+  },
+  "potw-037": {
+    "speed": 65,
+    "eggBase": "potw-037",
+    "eggGroup": "Field",
+    "move": "Flamethrower",
+    "spAttack": 50,
+    "spDefense": 65,
+    "hp": 38,
+    "attack": 41,
+    "defense": 40,
+    "type1": "Fire",
+    "species": "Vulpix",
+    "pokedex": "At the time of birth, it has just one tail. The tail splits from its tip as it grows older."
+  },
+  "potw-038": {
+    "pokedex": "Very smart and very vengeful. Grabbing one of its many tails could result in a 1000-year curse.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 100,
+    "eggBase": "potw-037",
+    "eggGroup": "Field",
+    "move": "Flamethrower",
+    "spAttack": 81,
+    "spDefense": 100,
+    "hp": 73,
+    "attack": 76,
+    "defense": 75,
+    "type1": "Fire",
+    "species": "Ninetales"
+  },
+  "potw-039": {
+    "type2": "Fairy",
+    "move": ["Return", "Moonblast"],
+    "spAttack": 45,
+    "spDefense": 25,
+    "hp": 115,
+    "attack": 45,
+    "defense": 20,
+    "type1": "Normal",
+    "species": "Jigglypuff",
+    "pokedex": "When its huge eyes light up, it sings a mysteriously soothing melody that lulls its enemies to sleep.",
+    "speed": 20,
+    "eggBase": "potw-174",
+    "eggGroup": "Fairy"
+  },
+  "potw-040": {
+    "type2": "Fairy",
+    "move": ["Return", "Moonblast"],
+    "spAttack": 85,
+    "spDefense": 50,
+    "hp": 140,
+    "attack": 70,
+    "defense": 45,
+    "type1": "Normal",
+    "species": "Wigglytuff",
+    "pokedex": "The body is soft and rubbery. When angered, it will suck in air and inflate itself to an enormous size.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 45,
+    "eggBase": "potw-174",
+    "eggGroup": "Fairy"
+  },
+  "potw-041": {
+    "move": ["Poison Fang", "Wing Attack"],
+    "spDefense": 40,
+    "spAttack": 30,
+    "hp": 40,
+    "attack": 45,
+    "levelAt": 22,
+    "defense": 35,
+    "type1": "Poison",
+    "levelTo": "potw-042",
+    "species": "Zubat",
+    "pokedex": "Forms colonies in perpetually dark places. Uses ultrasonic waves to identify and approach targets.",
+    "speed": 55,
+    "eggBase": "potw-041",
+    "eggGroup": "Flying",
+    "type2": "Flying"
+  },
+  "potw-042": {
+    "eggBase": "potw-041",
+    "eggGroup": "Flying",
+    "type2": "Flying",
+    "move": ["Poison Fang", "Air Cutter"],
+    "spAttack": 65,
+    "spDefense": 75,
+    "hp": 75,
+    "attack": 80,
+    "defense": 70,
+    "type1": "Poison",
+    "species": "Golbat",
+    "pokedex": "Once it strikes, it will not stop draining energy from the victim even if it gets too heavy to fly.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 90
+  },
+  "potw-043": {
+    "move": ["Razor Leaf", "Sludge Bomb"],
+    "spDefense": 65,
+    "spAttack": 75,
+    "hp": 45,
+    "attack": 50,
+    "levelAt": 21,
+    "defense": 55,
+    "type1": "Grass",
+    "levelTo": "potw-044",
+    "species": "Oddish",
+    "pokedex": "During the day, it keeps its face buried in the ground. At night, it wanders around sowing its seeds.",
+    "speed": 30,
+    "eggBase": "potw-043",
+    "eggGroup": "Grass",
+    "type2": "Poison"
+  },
+  "potw-044": {
+    "pokedex": "The fluid that oozes from its mouth isn't drool. It is a nectar that is used to attract prey.",
+    "speed": 40,
+    "eggBase": "potw-043",
+    "eggGroup": "Grass",
+    "type2": "Poison",
+    "move": ["Energy Ball", "Sludge Bomb"],
+    "spAttack": 85,
+    "spDefense": 75,
+    "hp": 60,
+    "attack": 65,
+    "defense": 70,
+    "type1": "Grass",
+    "species": "Gloom"
+  },
+  "potw-045": {
+    "speed": 50,
+    "eggBase": "potw-043",
+    "eggGroup": "Grass",
+    "type2": "Poison",
+    "move": ["Petal Dance", "Sludge Bomb"],
+    "spAttack": 110,
+    "spDefense": 90,
+    "hp": 75,
+    "attack": 80,
+    "defense": 85,
+    "type1": "Grass",
+    "species": "Vileplume",
+    "pokedex": "The larger its petals, the more toxic pollen it contains. Its big head is heavy and hard to hold up.",
+    "moveTMs": ["Hyper Beam"]
+  },
+  "potw-046": {
+    "move": ["X-Scissor", "Giga Drain"],
+    "spDefense": 55,
+    "spAttack": 45,
+    "hp": 35,
+    "attack": 70,
+    "levelAt": 24,
+    "defense": 55,
+    "type1": "Bug",
+    "levelTo": "potw-047",
+    "species": "Paras",
+    "pokedex": "Burrows to suck tree roots. The mushrooms on its back grow by drawing nutrients from the bug host.",
+    "moveTMs": ["String Shot"],
+    "speed": 25,
+    "eggBase": "potw-046",
+    "eggGroup": ["Bug", "Grass"],
+    "type2": "Grass"
+  },
+  "potw-047": {
+    "defense": 80,
+    "type1": "Bug",
+    "species": "Parasect",
+    "pokedex": "A host-parasite pair in which the parasite mushroom has taken over the host bug. Prefers damp places.",
+    "moveTMs": ["Hyper Beam", "String Shot"],
+    "speed": 30,
+    "eggBase": "potw-046",
+    "eggGroup": ["Bug", "Grass"],
+    "type2": "Grass",
+    "move": ["X-Scissor", "Giga Drain"],
+    "spAttack": 60,
+    "spDefense": 80,
+    "hp": 60,
+    "attack": 95
+  },
+  "potw-048": {
+    "pokedex": "Lives in the shadows of tall trees where it eats insects. It is attracted by light at night.",
+    "moveTMs": ["String Shot"],
+    "speed": 45,
+    "eggBase": "potw-048",
+    "eggGroup": "Bug",
+    "type2": "Poison",
+    "move": ["Bug Buzz", "Poison Jab"],
+    "spDefense": 55,
+    "spAttack": 40,
+    "hp": 60,
+    "attack": 55,
+    "levelAt": 31,
+    "defense": 50,
+    "type1": "Bug",
+    "levelTo": "potw-049",
+    "species": "Venonat"
+  },
+  "potw-049": {
+    "pokedex": "The dust-like scales covering its wings are color coded to indicate the kinds of poison it has.",
+    "moveTMs": ["Hyper Beam", "String Shot"],
+    "speed": 90,
+    "eggBase": "potw-048",
+    "eggGroup": "Bug",
+    "type2": "Poison",
+    "move": ["Bug Buzz", "Poison Fang"],
+    "spAttack": 90,
+    "spDefense": 75,
+    "hp": 70,
+    "attack": 65,
+    "defense": 60,
+    "type1": "Bug",
+    "species": "Venomoth"
+  },
+  "potw-050": {
+    "eggGroup": "Field",
+    "move": "Earthquake",
+    "spDefense": 45,
+    "spAttack": 35,
+    "hp": 10,
+    "attack": 55,
+    "levelAt": 26,
+    "defense": 25,
+    "type1": "Ground",
+    "levelTo": "potw-051",
+    "species": "Diglett",
+    "pokedex": "Lives about one yard underground where it feeds on plant roots. It sometimes appears above ground.",
+    "speed": 95,
+    "eggBase": "potw-050"
+  },
+  "potw-051": {
+    "type1": "Ground",
+    "species": "Dugtrio",
+    "pokedex": "A team of Diglett triplets. It triggers huge earthquakes by burrowing 60 miles underground.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 120,
+    "eggBase": "potw-050",
+    "eggGroup": "Field",
+    "move": "Earthquake",
+    "spAttack": 50,
+    "spDefense": 70,
+    "hp": 35,
+    "attack": 100,
+    "defense": 50
+  },
+  "potw-052": {
+    "type1": "Normal",
+    "levelTo": "potw-053",
+    "species": "Meowth",
+    "pokedex": "Adores circular objects. Wanders the streets on a nightly basis to look for dropped loose change.",
+    "speed": 90,
+    "eggBase": "potw-052",
+    "eggGroup": "Field",
+    "move": "Slash",
+    "spDefense": 40,
+    "spAttack": 40,
+    "hp": 40,
+    "attack": 45,
+    "levelAt": 28,
+    "defense": 35
+  },
+  "potw-053": {
+    "move": "Slash",
+    "spAttack": 65,
+    "spDefense": 65,
+    "hp": 65,
+    "attack": 70,
+    "defense": 60,
+    "type1": "Normal",
+    "species": "Persian",
+    "pokedex": "Although its fur has many admirers, it is tough to raise as a pet because of its fickle meanness.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 115,
+    "eggBase": "potw-052",
+    "eggGroup": "Field"
+  },
+  "potw-054": {
+    "eggGroup": ["Water 1", "Field"],
+    "move": "Hydro Pump",
+    "spDefense": 50,
+    "spAttack": 65,
+    "hp": 50,
+    "attack": 52,
+    "levelAt": 33,
+    "defense": 48,
+    "type1": "Water",
+    "levelTo": "potw-055",
+    "species": "Psyduck",
+    "pokedex": "While lulling its enemies with its vacant look, this wily Pokémon will use psychokinetic powers.",
+    "speed": 55,
+    "eggBase": "potw-054"
+  },
+  "potw-055": {
+    "eggGroup": ["Water 1", "Field"],
+    "move": "Hydro Pump",
+    "spAttack": 95,
+    "spDefense": 80,
+    "hp": 80,
+    "attack": 82,
+    "defense": 78,
+    "type1": "Water",
+    "species": "Golduck",
+    "pokedex": "Often seen swimming elegantly by lake shores. It is often mistaken for the Japanese monster, Kappa.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 85,
+    "eggBase": "potw-054"
+  },
+  "potw-056": {
+    "levelAt": 28,
+    "defense": 35,
+    "type1": "Fighting",
+    "levelTo": "potw-057",
+    "species": "Mankey",
+    "pokedex": "Extremely quick to anger. It could be docile one moment then thrashing away the next instant.",
+    "speed": 70,
+    "eggBase": "potw-056",
+    "eggGroup": ["Field"],
+    "move": "Brick Break",
+    "spDefense": 45,
+    "spAttack": 35,
+    "hp": 40,
+    "attack": 80
+  },
+  "potw-057": {
+    "species": "Primeape",
+    "pokedex": "Always furious and tenacious to boot. It will not abandon chasing its quarry until it is caught.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 95,
+    "eggBase": "potw-056",
+    "eggGroup": "Field",
+    "move": "Brick Break",
+    "spAttack": 60,
+    "spDefense": 70,
+    "hp": 65,
+    "attack": 105,
+    "defense": 60,
+    "type1": "Fighting"
+  },
+  "potw-058": {
+    "move": "Flamethrower",
+    "spAttack": 70,
+    "spDefense": 50,
+    "hp": 55,
+    "attack": 70,
+    "defense": 45,
+    "type1": "Fire",
+    "species": "Growlithe",
+    "pokedex": "Very protective of its territory. It will bark and bite to repel intruders from its space.",
+    "speed": 60,
+    "eggBase": "potw-058",
+    "eggGroup": "Field"
+  },
+  "potw-059": {
+    "species": "Arcanine",
+    "pokedex": "A Pokémon that has been admired since the past for its beauty. It runs agilely as if on wings.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 95,
+    "eggBase": "potw-058",
+    "eggGroup": "Field",
+    "move": "Flare Blitz",
+    "spAttack": 100,
+    "spDefense": 80,
+    "hp": 90,
+    "attack": 110,
+    "defense": 80,
+    "type1": "Fire"
+  },
+  "potw-060": {
+    "pokedex": "Its newly grown legs prevent it from running. It appears to prefer swimming than trying to stand.",
+    "speed": 90,
+    "eggBase": "potw-060",
+    "eggGroup": "Water 1",
+    "move": "Bubble Beam",
+    "spDefense": 40,
+    "spAttack": 40,
+    "hp": 40,
+    "attack": 50,
+    "levelAt": 25,
+    "defense": 40,
+    "type1": "Water",
+    "levelTo": "potw-061",
+    "species": "Poliwag"
+  },
+  "potw-061": {
+    "speed": 90,
+    "eggBase": "potw-060",
+    "eggGroup": "Water 1",
+    "move": "Bubble Beam",
+    "spAttack": 50,
+    "spDefense": 50,
+    "hp": 65,
+    "attack": 65,
+    "defense": 65,
+    "type1": "Water",
+    "species": "Poliwhirl",
+    "pokedex": "Capable of living in or out of water. When out of water, it sweats to keep its body slimy."
+  },
+  "potw-062": {
+    "eggGroup": "Water 1",
+    "type2": "Fighting",
+    "move": ["Waterfall", "Brick Break"],
+    "spAttack": 70,
+    "spDefense": 90,
+    "hp": 90,
+    "attack": 95,
+    "defense": 95,
+    "type1": "Water",
+    "species": "Poliwrath",
+    "pokedex": "An adept swimmer at both the front crawl and breast stroke. Easily overtakes the best human swimmers.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 70,
+    "eggBase": "potw-060"
+  },
+  "potw-063": {
+    "species": "Abra",
+    "pokedex": "Using its ability to read minds, it will identify impending danger and Teleport to safety.",
+    "speed": 90,
+    "eggBase": "potw-063",
+    "eggGroup": "Human-Like",
+    "move": "Confusion",
+    "spDefense": 55,
+    "spAttack": 105,
+    "hp": 25,
+    "attack": 20,
+    "levelAt": 16,
+    "defense": 15,
+    "type1": "Psychic",
+    "levelTo": "potw-064"
+  },
+  "potw-064": {
+    "speed": 105,
+    "eggBase": "potw-063",
+    "eggGroup": "Human-Like",
+    "move": "Confusion",
+    "spAttack": 120,
+    "spDefense": 70,
+    "hp": 40,
+    "attack": 35,
+    "defense": 30,
+    "type1": "Psychic",
+    "species": "Kadabra",
+    "pokedex": "It emits special alpha waves from its body that induce headaches just by being close by."
+  },
+  "potw-065": {
+    "pokedex": "Its brain can outperform a super-computer. Its intelligence quotient is said to be 5,000.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 120,
+    "eggBase": "potw-063",
+    "eggGroup": "Human-Like",
+    "move": "Psychic",
+    "spAttack": 135,
+    "spDefense": 95,
+    "hp": 55,
+    "attack": 50,
+    "defense": 45,
+    "type1": "Psychic",
+    "species": "Alakazam"
+  },
+  "potw-066": {
+    "species": "Machop",
+    "pokedex": "Loves to build its muscles. It trains in all styles of martial arts to become even stronger.",
+    "speed": 35,
+    "eggBase": "potw-066",
+    "eggGroup": "Human-Like",
+    "move": "Brick Break",
+    "spDefense": 35,
+    "spAttack": 35,
+    "hp": 70,
+    "attack": 80,
+    "levelAt": 28,
+    "defense": 50,
+    "type1": "Fighting",
+    "levelTo": "potw-067"
+  },
+  "potw-067": {
+    "eggGroup": "Human-Like",
+    "move": "Brick Break",
+    "spAttack": 50,
+    "spDefense": 60,
+    "hp": 80,
+    "attack": 100,
+    "defense": 70,
+    "type1": "Fighting",
+    "species": "Machoke",
+    "pokedex": "Its muscular body is so powerful, it must wear a power save belt to be able to regulate its motions.",
+    "speed": 45,
+    "eggBase": "potw-066"
+  },
+  "potw-068": {
+    "eggGroup": "Human-Like",
+    "move": "Superpower",
+    "spAttack": 65,
+    "spDefense": 85,
+    "hp": 90,
+    "attack": 130,
+    "defense": 80,
+    "type1": "Fighting",
+    "species": "Machamp",
+    "pokedex": "Using its heavy muscles, it throws powerful punches that can send the victim clear over the horizon.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 55,
+    "eggBase": "potw-066"
+  },
+  "potw-069": {
+    "type2": "Poison",
+    "move": ["Razor Leaf", "Acid"],
+    "spDefense": 30,
+    "spAttack": 70,
+    "hp": 50,
+    "attack": 75,
+    "levelAt": 21,
+    "defense": 35,
+    "type1": "Grass",
+    "levelTo": "potw-070",
+    "species": "Bellsprout",
+    "pokedex": "A carnivorous Pokémon that traps and eats bugs. It uses its root feet to soak up needed moisture.",
+    "speed": 40,
+    "eggBase": "potw-069",
+    "eggGroup": "Grass"
+  },
+  'potw-070': {
+    "eggBase": "potw-069",
+    "eggGroup": "Grass",
+    "type2": "Poison",
+    "move": ["Razor Leaf", "Acid"],
+    "spAttack": 85,
+    "spDefense": 45,
+    "hp": 65,
+    "attack": 90,
+    "defense": 50,
+    "type1": "Grass",
+    "species": "Weepinbell",
+    "pokedex": "It spits out PoisonPowder to immobilize the enemy and then finishes it with a spray of Acid.",
+    "speed": 55  
+  },
+  "potw-071": {
+    "eggBase": "potw-069",
+    "eggGroup": "Grass",
+    "type2": "Poison",
+    "move": ["Power Whip", "Poison Jab"],
+    "spAttack": 100,
+    "spDefense": 70,
+    "hp": 80,
+    "attack": 105,
+    "defense": 65,
+    "type1": "Grass",
+    "species": "Victreebel",
+    "pokedex": "Said to live in huge colonies deep in jungles, although no one has ever returned from there.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 70
+  },
+  "potw-072": {
+    "eggBase": "potw-072",
+    "eggGroup": "Water 3",
+    "type2": "Poison",
+    "move": ["Scald", "Poison Jab"],
+    "spDefense": 100,
+    "spAttack": 50,
+    "hp": 40,
+    "attack": 40,
+    "levelAt": 30,
+    "defense": 35,
+    "type1": "Water",
+    "levelTo": "potw-073",
+    "species": "Tentacool",
+    "pokedex": "Drifts in shallow seas. Anglers who hook them by accident are often punished by its stinging acid.",
+    "speed": 70
+  },
+  "potw-073": {
+    "hp": 80,
+    "attack": 70,
+    "defense": 65,
+    "type1": "Water",
+    "species": "Tentacruel",
+    "pokedex": "The tentacles are normally kept short. On hunts, they are extended to ensnare and immobilize prey.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 100,
+    "eggBase": "potw-072",
+    "eggGroup": "Water 3",
+    "type2": "Poison",
+    "move": ["Scald", "Sludge Bomb"],
+    "spAttack": 80,
+    "spDefense": 120
+  },
+  "potw-074": {
+    "type1": "Rock",
+    "levelTo": "potw-075",
+    "species": "Geodude",
+    "pokedex": "Found in fields and mountains. Mistaking them for boulders, people often step or trip on them.",
+    "speed": 20,
+    "eggBase": "potw-074",
+    "eggGroup": "Mineral",
+    "type2": "Ground",
+    "move": ["Rollout", "Magnitude"],
+    "spDefense": 30,
+    "spAttack": 30,
+    "hp": 40,
+    "attack": 80,
+    "levelAt": 25,
+    "defense": 100
+  },
+  "potw-075": {
+    "type2": "Ground",
+    "move": ["Rollout", "Magnitude"],
+    "spAttack": 45,
+    "spDefense": 45,
+    "hp": 55,
+    "attack": 95,
+    "defense": 115,
+    "type1": "Rock",
+    "species": "Graveler",
+    "pokedex": "Rolls down slopes to move. It rolls over any obstacle without slowing or changing its direction.",
+    "speed": 35,
+    "eggBase": "potw-074",
+    "eggGroup": "Mineral"
+  },
+  "potw-076": {
+    "species": "Golem",
+    "pokedex": "Its boulder-like body is extremely hard. It can easily withstand dynamite blasts without damage.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 45,
+    "eggBase": "potw-074",
+    "eggGroup": "Mineral",
+    "type2": "Ground",
+    "move": ["Rock Slide", "Earthquake"],
+    "spAttack": 55,
+    "spDefense": 65,
+    "hp": 80,
+    "attack": 120,
+    "defense": 130,
+    "type1": "Rock"
+  },
+  "potw-077": {
+    "defense": 55,
+    "type1": "Fire",
+    "levelTo": "potw-078",
+    "species": "Ponyta",
+    "pokedex": "Its hooves are 10 times harder than diamonds. It can trample anything completely flat in little time.",
+    "speed": 90,
+    "eggBase": "potw-077",
+    "eggGroup": "Field",
+    "move": "Flare Blitz",
+    "spDefense": 65,
+    "spAttack": 65,
+    "hp": 50,
+    "attack": 85,
+    "levelAt": 40
+  },
+  "potw-078": {
+    "species": "Rapidash",
+    "pokedex": "Very competitive, this Pokémon will chase anything that moves fast in the hopes of racing it.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 105,
+    "eggBase": "potw-077",
+    "eggGroup": "Field",
+    "move": "Flare Blitz",
+    "spAttack": 80,
+    "spDefense": 80,
+    "hp": 65,
+    "attack": 100,
+    "defense": 70,
+    "type1": "Fire"
+  },
+  "potw-079": {
+    "levelTo": "potw-080",
+    "species": "Slowpoke",
+    "pokedex": "Incredibly slow and dopey. It takes 5 seconds for it to feel pain when under attack.",
+    "speed": 15,
+    "eggBase": "potw-079",
+    "eggGroup": ["Monster", "Water 1"],
+    "type2": "Psychic",
+    "move": ["Brine", "Confusion"],
+    "spDefense": 40,
+    "spAttack": 40,
+    "hp": 90,
+    "attack": 65,
+    "levelAt": 37,
+    "defense": 65,
+    "type1": "Water"
+  },
+  "potw-080": {
+    "defense": 110,
+    "type1": "Water",
+    "species": "Slowbro",
+    "pokedex": "The Shellder that is latched onto Slowpoke's tail is said to feed on the host's left over scraps.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 30,
+    "eggBase": "potw-079",
+    "eggGroup": ["Monster", "Water 1"],
+    "type2": "Psychic",
+    "move": ["Surf", "Psychic"],
+    "spAttack": 100,
+    "spDefense": 80,
+    "hp": 95,
+    "attack": 75
+  },
+  "potw-081": {
+    "levelAt": 30,
+    "defense": 70,
+    "type1": "Electric",
+    "levelTo": "potw-082",
+    "species": "Magnemite",
+    "pokedex": "Uses anti-gravity to stay suspended. Appears without warning and uses Thunder Wave and similar moves.",
+    "speed": 45,
+    "eggBase": "potw-081",
+    "eggGroup": "Mineral",
+    "type2": "Steel",
+    "spDefense": 55,
+    "spAttack": 95,
+    "move": ["Thunderbolt", "Flash Cannon"],
+    "hp": 25,
+    "attack": 35
+  },
+  "potw-082": {
+    "type2": "Steel",
+    "move": ["Thunderbolt", "Flash Cannon"],
+    "spAttack": 120,
+    "spDefense": 70,
+    "hp": 50,
+    "attack": 60,
+    "defense": 95,
+    "type1": "Electric",
+    "species": "Magneton",
+    "pokedex": "Formed by several Magnemites linked together. They frequently appear when sunspots flare up.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 70,
+    "eggBase": "potw-081",
+    "eggGroup": "Mineral"
+  },
+  "potw-083": {
+    "eggBase": "potw-083",
+    "eggGroup": ["Flying", "Field"],
+    "type2": "Flying",
+    "move": ["Slash", "Air Slash"],
+    "spAttack": 58,
+    "spDefense": 62,
+    "hp": 52,
+    "attack": 90,
+    "defense": 55,
+    "type1": "Normal",
+    "species": "Farfetch'd",
+    "pokedex": "The sprig of green onions it holds is its weapon. It is used much like a metal sword.",
+    "speed": 60
+  },
+  "potw-084": {
+    "move": ["Tri Attack", "Drill Peck"],
+    "spDefense": 35,
+    "spAttack": 35,
+    "hp": 35,
+    "attack": 85,
+    "levelAt": 31,
+    "defense": 45,
+    "type1": "Normal",
+    "levelTo": "potw-085",
+    "species": "Doduo",
+    "pokedex": "A bird that makes up for its poor flying with its fast foot speed. Leaves giant footprints.",
+    "speed": 75,
+    "eggBase": "potw-084",
+    "eggGroup": "Flying",
+    "type2": "Flying"
+  },
+  "potw-085": {
+    "defense": 70,
+    "type1": "Normal",
+    "species": "Dodrio",
+    "pokedex": "Uses its three brains to execute complex plans. While two heads sleep, one head stays awake.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 110,
+    "eggBase": "potw-084",
+    "eggGroup": "Flying",
+    "type2": "Flying",
+    "move": ["Thrash", "Drill Peck"],
+    "spAttack": 60,
+    "spDefense": 60,
+    "hp": 60,
+    "attack": 110
+  },
+  "potw-086": {
+    "eggGroup": ["Water 1", "Field"],
+    "type2": "Ice",
+    "move": ["Brine", "Aurora Beam"],
+    "spDefense": 45,
+    "spAttack": 45,
+    "hp": 65,
+    "attack": 45,
+    "levelAt": 34,
+    "defense": 55,
+    "type1": "Water",
+    "levelTo": "potw-087",
+    "species": "Seel",
+    "pokedex": "The protruding horn on its head is very hard. It is used for bashing through thick ice.",
+    "speed": 45,
+    "eggBase": "potw-086"
+  },
+  "potw-087": {
+    "moveTMs": ["Hyper Beam"],
+    "speed": 70,
+    "eggBase": "potw-086",
+    "eggGroup": ["Water 1", "Field"],
+    "type2": "Ice",
+    "move": ["Waterfall", "Aurora Beam"],
+    "spAttack": 70,
+    "spDefense": 95,
+    "hp": 90,
+    "attack": 70,
+    "defense": 80,
+    "type1": "Water",
+    "species": "Dewgong",
+    "pokedex": "Stores thermal energy in its body. Swims at a steady 8 knots even in intensely cold waters."
+  },
+  "potw-088": {
+    "attack": 80,
+    "levelAt": 38,
+    "defense": 50,
+    "type1": "Poison",
+    "levelTo": "potw-089",
+    "species": "Grimer",
+    "pokedex": "Appears in filthy areas. Thrives by sucking up polluted sludge that is pumped out of factories.",
+    "speed": 25,
+    "eggBase": "potw-088",
+    "eggGroup": "Amorphous",
+    "move": "Poison Jab",
+    "spDefense": 50,
+    "spAttack": 40,
+    "hp": 80
+  },
+  "potw-089": {
+    "eggBase": "potw-088",
+    "eggGroup": "Amorphous",
+    "move": "Poison Jab",
+    "spAttack": 65,
+    "spDefense": 100,
+    "hp": 105,
+    "attack": 105,
+    "defense": 75,
+    "type1": "Poison",
+    "species": "Muk",
+    "pokedex": "Thickly covered with a filthy, vile sludge. It is so toxic, even its footprints contain poison.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 50
+  },
+  "potw-090": {
+    "eggGroup": "Water 3",
+    "move": ["Waterfall", "Icicle Crash"],
+    "spAttack": 45,
+    "spDefense": 25,
+    "hp": 30,
+    "attack": 65,
+    "defense": 100,
+    "type1": "Water",
+    "species": "Shellder",
+    "pokedex": "Its hard shell repels any kind of attack. It is vulnerable only when its shell is open.",
+    "speed": 40,
+    "eggBase": "potw-090"
+  },
+  "potw-091": {
+    "type1": "Water",
+    "species": "Cloyster",
+    "pokedex": "When attacked, it launches its horns in quick volleys. Its innards have never been seen.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 70,
+    "eggBase": "potw-090",
+    "eggGroup": "Water 3",
+    "type2": "Ice",
+    "move": ["Waterfall", "Icicle Crash"],
+    "spAttack": 85,
+    "spDefense": 45,
+    "hp": 50,
+    "attack": 95,
+    "defense": 180
+  },
+  "potw-092": {
+    "move": ["Lick", "Acid"],
+    "spDefense": 35,
+    "spAttack": 100,
+    "hp": 30,
+    "attack": 35,
+    "levelAt": 25,
+    "defense": 30,
+    "type1": "Ghost",
+    "levelTo": "potw-093",
+    "species": "Gastly",
+    "pokedex": "Almost invisible, this gaseous Pokémon cloaks the target and puts it to sleep without notice.",
+    "speed": 80,
+    "eggBase": "potw-092",
+    "eggGroup": "Amorphous",
+    "type2": "Poison"
+  },
+  "potw-093": {
+    "eggGroup": "Amorphous",
+    "type2": "Poison",
+    "move": ["Lick", "Acid"],
+    "spAttack": 115,
+    "spDefense": 55,
+    "hp": 45,
+    "attack": 50,
+    "defense": 45,
+    "type1": "Ghost",
+    "species": "Haunter",
+    "pokedex": "Because of its ability to slip through block walls, it is said to be from another dimension.",
+    "speed": 95,
+    "eggBase": "potw-092"
+  },
+  "potw-094": {
+    "type2": "Poison",
+    "move": ["Shadow Ball", "Poison Jab"],
+    "spAttack": 130,
+    "spDefense": 75,
+    "hp": 60,
+    "attack": 65,
+    "defense": 60,
+    "type1": "Ghost",
+    "species": "Gengar",
+    "pokedex": "Under a full moon, this Pokémon likes to mimic the shadows of people and laugh at their fright.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 110,
+    "eggBase": "potw-092",
+    "eggGroup": "Amorphous"
+  },
+  "potw-095": {
+    "species": "Onix",
+    "pokedex": "As it grows, the stone portions of its body harden to become similar to a diamond, but colored black.",
+    "speed": 70,
+    "eggBase": "potw-095",
+    "eggGroup": "Mineral",
+    "type2": "Ground",
+    "move": ["Rock Slide", "Earthquake"],
+    "spAttack": 30,
+    "spDefense": 45,
+    "hp": 35,
+    "attack": 45,
+    "defense": 160,
+    "type1": "Rock"
+  },
+  "potw-096": {
+    "pokedex": "Puts enemies to sleep then eats their dreams. Occasionally gets sick from eating bad dreams.",
+    "speed": 42,
+    "eggBase": "potw-096",
+    "eggGroup": "Human-Like",
+    "move": "Psychic",
+    "spDefense": 90,
+    "spAttack": 43,
+    "hp": 60,
+    "attack": 48,
+    "levelAt": 26,
+    "defense": 45,
+    "type1": "Psychic",
+    "levelTo": "potw-097",
+    "species": "Drowzee"
+  },
+  "potw-097": {
+    "eggGroup": "Human-Like",
+    "move": "Psychic",
+    "spAttack": 73,
+    "spDefense": 115,
+    "hp": 85,
+    "attack": 73,
+    "defense": 70,
+    "type1": "Psychic",
+    "species": "Hypno",
+    "pokedex": "When it locks eyes with an enemy, it will use a mix of PSI moves such as Hypnosis and Confusion.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 67,
+    "eggBase": "potw-096"
+  },
+  "potw-098": {
+    "hp": 30,
+    "attack": 105,
+    "levelAt": 28,
+    "defense": 90,
+    "type1": "Water",
+    "levelTo": "potw-099",
+    "species": "Krabby",
+    "pokedex": "Its pincers are not only powerful weapons, they are used for balance when walking sideways.",
+    "speed": 50,
+    "eggBase": "potw-098",
+    "eggGroup": "Water 3",
+    "move": "Crabhammer",
+    "spDefense": 25,
+    "spAttack": 25
+  },
+  "potw-099": {
+    "moveTMs": ["Hyper Beam"],
+    "speed": 75,
+    "eggBase": "potw-098",
+    "eggGroup": "Water 3",
+    "move": "Crabhammer",
+    "spAttack": 50,
+    "spDefense": 50,
+    "hp": 55,
+    "attack": 130,
+    "defense": 115,
+    "type1": "Water",
+    "species": "Kingler",
+    "pokedex": "The large pincer has 10000 hp of crushing power. However, its huge size makes it unwieldy to use."
+  },
+  "potw-100": {
+    "species": "Voltorb",
+    "pokedex": "Usually found in power plants. Easily mistaken for a Poké Ball, they have zapped many people.",
+    "speed": 100,
+    "eggBase": "potw-100",
+    "eggGroup": "Mineral",
+    "move": "Thunderbolt",
+    "spDefense": 55,
+    "spAttack": 55,
+    "hp": 40,
+    "attack": 30,
+    "levelAt": 30,
+    "defense": 50,
+    "type1": "Electric",
+    "levelTo": "potw-101"
+  },
+  "potw-101": {
+    "move": "Thunderbolt",
+    "spAttack": 80,
+    "spDefense": 80,
+    "hp": 60,
+    "attack": 50,
+    "defense": 70,
+    "type1": "Electric",
+    "species": "Electrode",
+    "pokedex": "It stores electric energy under very high pressure. It often explodes with little or no provocation.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 150,
+    "eggBase": "potw-100",
+    "eggGroup": "Mineral"
+  },
+  "potw-102": {
+    "eggGroup": "Grass",
+    "type2": "Psychic",
+    "move": ["Energy Ball", "Confusion"],
+    "spAttack": 60,
+    "spDefense": 45,
+    "hp": 60,
+    "attack": 40,
+    "defense": 80,
+    "type1": "Grass",
+    "species": "Exeggcute",
+    "pokedex": "Often mistaken for eggs. When disturbed, they quickly gather and attack in swarms.",
+    "speed": 40,
+    "eggBase": "potw-102"
+  },
+  "potw-103": {
+    "species": "Exeggutor",
+    "pokedex": "Legend has it that on rare occasions, one of its heads will drop off and continue on as an Exeggcute.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 55,
+    "eggBase": "potw-102",
+    "eggGroup": "Grass",
+    "type2": "Psychic",
+    "move": ["Energy Ball", "Psychic"],
+    "spAttack": 125,
+    "spDefense": 75,
+    "hp": 95,
+    "attack": 95,
+    "defense": 85,
+    "type1": "Grass"
+  },
+  "potw-104": {
+    "speed": 35,
+    "eggBase": "potw-104",
+    "eggGroup": "Monster",
+    "move": "Bone Club",
+    "spDefense": 50,
+    "spAttack": 40,
+    "hp": 50,
+    "attack": 50,
+    "levelAt": 28,
+    "defense": 95,
+    "type1": "Ground",
+    "levelTo": "potw-105",
+    "species": "Cubone",
+    "pokedex": "Because it never removes its skull helmet, no one has ever seen this Pokémon's real face."
+  },
+  "potw-105": {
+    "species": "Marowak",
+    "pokedex": "The bone it holds is its key weapon. It throws the bone skillfully like a boomerang to KO targets.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 45,
+    "eggBase": "potw-104",
+    "eggGroup": "Monster",
+    "move": "Bone Club",
+    "spAttack": 50,
+    "spDefense": 80,
+    "hp": 60,
+    "attack": 80,
+    "defense": 110,
+    "type1": "Ground"
+  },
+  "potw-106": {
+    "pokedex": "When in a hurry, its legs lengthen progressively. It runs smoothly with extra long, loping strides.",
+    "speed": 87,
+    "eggBase": "potw-236",
+    "eggGroup": "Human-Like",
+    "move": "High Jump Kick",
+    "spAttack": 35,
+    "spDefense": 110,
+    "hp": 50,
+    "attack": 120,
+    "defense": 53,
+    "type1": "Fighting",
+    "species": "Hitmonlee"
+  },
+  "potw-107": {
+    "move": "Sky Uppercut",
+    "spAttack": 35,
+    "spDefense": 110,
+    "hp": 50,
+    "attack": 105,
+    "defense": 79,
+    "type1": "Fighting",
+    "species": "Hitmonchan",
+    "pokedex": "While apparently doing nothing, it fires punches in lightning fast volleys that are impossible to see.",
+    "speed": 76,
+    "eggBase": "potw-236",
+    "eggGroup": "Human-Like"
+  },
+  "potw-108": {
+    "defense": 75,
+    "type1": "Normal",
+    "species": "Lickitung",
+    "pokedex": "Its tongue can be extended like a chameleon's. It leaves a tingling sensation when it licks enemies.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 30,
+    "eggBase": "potw-108",
+    "eggGroup": "Monster",
+    "move": "Slam",
+    "spAttack": 60,
+    "spDefense": 75,
+    "hp": 90,
+    "attack": 55
+  },
+  "potw-109": {
+    "hp": 40,
+    "attack": 65,
+    "levelAt": 35,
+    "defense": 95,
+    "type1": "Poison",
+    "levelTo": "potw-110",
+    "species": "Koffing",
+    "pokedex": "Because it stores several kinds of toxic gases in its body, it is prone to exploding without warning.",
+    "speed": 35,
+    "eggBase": "potw-109",
+    "eggGroup": "Amorphous",
+    "move": "Smog",
+    "spDefense": 45,
+    "spAttack": 60
+  },
+  "potw-110": {
+    "move": "Sludge Bomb",
+    "spAttack": 85,
+    "spDefense": 70,
+    "hp": 65,
+    "attack": 90,
+    "defense": 120,
+    "type1": "Poison",
+    "species": "Weezing",
+    "pokedex": "Where two kinds of poison gases meet, 2 Koffings can fuse into a Weezing over many years.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 60,
+    "eggBase": "potw-109",
+    "eggGroup": "Amorphous"
+  },
+  "potw-111": {
+    "attack": 85,
+    "levelAt": 42,
+    "defense": 95,
+    "type1": "Ground",
+    "levelTo": "potw-112",
+    "species": "Rhyhorn",
+    "pokedex": "Its massive bones are 1000 times harder than human bones. It can easily knock a trailer flying.",
+    "speed": 25,
+    "eggBase": "potw-111",
+    "eggGroup": ["Monster", "Field"],
+    "type2": "Rock",
+    "move": ["Magnitude", "Rollout"],
+    "spDefense": 30,
+    "spAttack": 30,
+    "hp": 80
+  },
+  "potw-112": {
+    "eggGroup": ["Monster", "Field"],
+    "type2": "Rock",
+    "move": ["Earthquake", "Rock Slide"],
+    "spAttack": 45,
+    "spDefense": 45,
+    "hp": 105,
+    "attack": 130,
+    "defense": 120,
+    "type1": "Ground",
+    "species": "Rhydon",
+    "pokedex": "Protected by an armor-like hide, it is capable of living in molten lava of 3,600 degrees.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 40,
+    "eggBase": "potw-111"
+  },
+  "potw-113": {
+    "move": "Hyper Beam",
+    "spAttack": 35,
+    "spDefense": 105,
+    "hp": 250,
+    "attack": 5,
+    "defense": 5,
+    "type1": "Normal",
+    "species": "Chansey",
+    "pokedex": "A rare and elusive Pokémon that is said to bring happiness to those who manage to get it.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 50,
+    "eggBase": "potw-113",
+    "eggGroup": "Fairy"
+  },
+  "potw-114": {
+    "eggGroup": "Grass",
+    "move": "Giga Drain",
+    "spAttack": 100,
+    "spDefense": 40,
+    "hp": 65,
+    "attack": 55,
+    "defense": 115,
+    "type1": "Grass",
+    "species": "Tangela",
+    "pokedex": "The whole body is swathed with wide vines that are similar to seaweed. Its vines shake as it walks.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 60,
+    "eggBase": "potw-114"
+  },
+  "potw-115": {
+    "move": "Double-Edge",
+    "spAttack": 40,
+    "spDefense": 80,
+    "hp": 105,
+    "attack": 95,
+    "defense": 80,
+    "type1": "Normal",
+    "species": "Kangaskhan",
+    "pokedex": "The infant rarely ventures out of its mother's protective pouch until it is 3 years old.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 90,
+    "eggBase": "potw-115",
+    "eggGroup": "Monster"
+  },
+  "potw-116": {
+    "eggGroup": ["Water 1", "Dragon"],
+    "move": "Water Pulse",
+    "spDefense": 25,
+    "spAttack": 70,
+    "hp": 30,
+    "attack": 40,
+    "levelAt": 32,
+    "defense": 70,
+    "type1": "Water",
+    "levelTo": "potw-117",
+    "species": "Horsea",
+    "pokedex": "Known to shoot down flying bugs with precision blasts of ink from the surface of the water.",
+    "speed": 60,
+    "eggBase": "potw-116"
+  },
+  "potw-117": {
+    "eggBase": "potw-116",
+    "eggGroup": ["Water 1", "Dragon"],
+    "move": "Water Pulse",
+    "spAttack": 95,
+    "spDefense": 45,
+    "hp": 55,
+    "attack": 65,
+    "defense": 95,
+    "type1": "Water",
+    "species": "Seadra",
+    "pokedex": "Capable of swimming backwards by rapidly flapping its wing-like pectoral fins and stout tail.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 85
+  },
+  "potw-118": {
+    "speed": 63,
+    "eggBase": "potw-118",
+    "eggGroup": "Water 2",
+    "move": "Waterfall",
+    "spDefense": 50,
+    "spAttack": 35,
+    "hp": 45,
+    "attack": 67,
+    "levelAt": 33,
+    "defense": 60,
+    "type1": "Water",
+    "levelTo": "potw-119",
+    "species": "Goldeen",
+    "pokedex": "Its tail fin billows like an elegant ballroom dress, giving it the nickname of the Water Queen."
+  },
+  "potw-119": {
+    "eggBase": "potw-119",
+    "eggGroup": "Water 2",
+    "move": "Waterfall",
+    "spAttack": 65,
+    "spDefense": 80,
+    "hp": 80,
+    "attack": 92,
+    "defense": 65,
+    "type1": "Water",
+    "species": "Seaking",
+    "pokedex": "In the autumn spawning season, they can be seen swimming powerfully up rivers and creeks.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 68
+  },
+  "potw-120": {
+    "move": "Water Pulse",
+    "spAttack": 70,
+    "spDefense": 55,
+    "hp": 30,
+    "attack": 45,
+    "defense": 55,
+    "type1": "Water",
+    "species": "Staryu",
+    "pokedex": "An enigmatic Pokémon that can effortlessly regenerate any appendage it loses in battle.",
+    "speed": 85,
+    "eggBase": "potw-120",
+    "eggGroup": "Water 3"
+  },
+  "potw-121": {
+    "pokedex": "Its central core glows with the seven colors of the rainbow. Some people value the core as a gem.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 115,
+    "eggBase": "potw-120",
+    "eggGroup": "Water 3",
+    "type2": "Psychic",
+    "move": ["Surf", "Psychic"],
+    "spAttack": 100,
+    "spDefense": 85,
+    "hp": 60,
+    "attack": 75,
+    "defense": 85,
+    "type1": "Water",
+    "species": "Starmie"
+  },
+  "potw-122": {
+    "speed": 90,
+    "eggBase": "potw-122",
+    "eggGroup": "Human-Like",
+    "type2": "Fairy",
+    "move": "Psychic",
+    "spAttack": 100,
+    "spDefense": 120,
+    "hp": 40,
+    "attack": 45,
+    "defense": 65,
+    "type1": "Psychic",
+    "species": "Mr. Mime",
+    "pokedex": "If interrupted while it is miming, it will slap around the offender with its broad hands.",
+    "moveTMs": ["Hyper Beam"]
+  },
+  "potw-123": {
+    "hp": 70,
+    "attack": 110,
+    "defense": 80,
+    "type1": "Bug",
+    "species": "Scyther",
+    "pokedex": "With ninja-like agility and speed, it can create the illusion that there is more than one.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 105,
+    "eggBase": "potw-123",
+    "eggGroup": "Bug",
+    "type2": "Flying",
+    "move": ["Fury Cutter", "Wing Attack"],
+    "spAttack": 55,
+    "spDefense": 80
+  },
+  "potw-124": {
+    "move": ["Blizzard", "Psychic"],
+    "spAttack": 115,
+    "spDefense": 95,
+    "hp": 65,
+    "attack": 50,
+    "defense": 35,
+    "type1": "Ice",
+    "species": "Jynx",
+    "pokedex": "It seductively wiggles its hips as it walks. It can cause people to dance in unison with it.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 95,
+    "eggBase": "potw-238",
+    "eggGroup": "Human-Like",
+    "type2": "Psychic"
+  },
+  "potw-125": {
+    "species": "Electabuzz",
+    "pokedex": "Normally found near power plants, they can wander away and cause major blackouts in cities.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 105,
+    "eggBase": "potw-239",
+    "eggGroup": "Human-Like",
+    "move": "Thunder",
+    "spAttack": 95,
+    "spDefense": 85,
+    "hp": 65,
+    "attack": 83,
+    "defense": 57,
+    "type1": "Electric"
+  },
+  "potw-126": {
+    "hp": 65,
+    "attack": 95,
+    "defense": 57,
+    "type1": "Fire",
+    "species": "Magmar",
+    "pokedex": "Its body always burns with an orange glow that enables it to hide perfectly among flames.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 93,
+    "eggBase": "potw-240",
+    "eggGroup": "Human-Like",
+    "move": "Fire Blast",
+    "spAttack": 100,
+    "spDefense": 85
+  },
+  "potw-127": {
+    "move": "X-Scissor",
+    "spAttack": 55,
+    "spDefense": 70,
+    "hp": 65,
+    "attack": 125,
+    "defense": 100,
+    "type1": "Bug",
+    "species": "Pinsir",
+    "pokedex": "If it fails to crush the victim in its pincers, it will swing it around and toss it hard.",
+    "moveTMs": ["Hyper Beam", "String Shot"],
+    "speed": 85,
+    "eggBase": "potw-127",
+    "eggGroup": "Bug"
+  },
+  "potw-128": {
+    "move": "Take Down",
+    "spAttack": 40,
+    "spDefense": 70,
+    "hp": 75,
+    "attack": 100,
+    "defense": 95,
+    "type1": "Normal",
+    "species": "Tauros",
+    "pokedex": "When it targets an enemy, it charges furiously while whipping its body with its long tails.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 110,
+    "eggBase": "potw-128",
+    "eggGroup": "Field"
+  },
+  "potw-129": {
+    "type1": "Water",
+    "levelTo": "potw-130",
+    "species": "Magikarp",
+    "pokedex": "In the distant past, it was somewhat stronger than the horribly weak descendants that exist today.",
+    "speed": 80,
+    "eggBase": "potw-129",
+    "eggGroup": ["Water 2", "Dragon"],
+    "move": "Tackle",
+    "spDefense": 20,
+    "spAttack": 15,
+    "hp": 20,
+    "attack": 10,
+    "levelAt": 20,
+    "defense": 55
+  },
+  "potw-130": {
+    "moveTMs": ["Hyper Beam"],
+    "speed": 81,
+    "eggBase": "potw-129",
+    "eggGroup": ["Water 2", "Dragon"],
+    "type2": "Flying",
+    "move": ["Waterfall", "Hurricane"],
+    "spAttack": 60,
+    "spDefense": 100,
+    "hp": 95,
+    "attack": 125,
+    "defense": 79,
+    "type1": "Water",
+    "species": "Gyarados",
+    "pokedex": "Rarely seen in the wild. Huge and vicious, it is capable of destroying entire cities in a rage."
+  },
+  "potw-131": {
+    "speed": 60,
+    "eggBase": "potw-131",
+    "eggGroup": ["Monster", "Water 1"],
+    "type2": "Ice",
+    "move": ["Waterfall", "Blizzard"],
+    "spAttack": 85,
+    "spDefense": 95,
+    "hp": 130,
+    "attack": 85,
+    "defense": 80,
+    "type1": "Water",
+    "species": "Lapras",
+    "pokedex": "A Pokémon that has been overhunted almost to extinction. It can ferry people across the water.",
+    "moveTMs": ["Hyper Beam"]
+  },
+  "potw-132": {
+    "hp": 48,
+    "attack": 48,
+    "defense": 48,
+    "type1": "Normal",
+    "species": "Ditto",
+    "pokedex": "Capable of copying an enemy's genetic code to instantly transform itself into a duplicate of the enemy.",
+    "speed": 48,
+    "eggBase": "null",
+    "eggGroup": "Ditto",
+    "move": "Transform",
+    "spAttack": 48,
+    "spDefense": 48
+  },
+  "potw-133": {
+    "move": "Return",
+    "spAttack": 45,
+    "spDefense": 65,
+    "hp": 55,
+    "attack": 55,
+    "defense": 50,
+    "type1": "Normal",
+    "species": "Eevee",
+    "pokedex": "Its genetic code is irregular. It may mutate if it is exposed to radiation from element Stones.",
+    "speed": 55,
+    "eggBase": "potw-133",
+    "eggGroup": "Field"
+  },
+  "potw-134": {
+    "move": "Hydro Pump",
+    "spAttack": 110,
+    "spDefense": 95,
+    "hp": 130,
+    "attack": 65,
+    "defense": 60,
+    "type1": "Water",
+    "species": "Vaporeon",
+    "pokedex": "Lives close to water. Its long tail is ridged with a fin which is often mistaken for a mermaid's.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 65,
+    "eggBase": "potw-133",
+    "eggGroup": "Field"
+  },
+  "potw-135": {
+    "eggBase": "potw-133",
+    "eggGroup": "Field",
+    "move": "Thunder",
+    "spAttack": 110,
+    "spDefense": 95,
+    "hp": 65,
+    "attack": 65,
+    "defense": 60,
+    "type1": "Electric",
+    "species": "Jolteon",
+    "pokedex": "It accumulates negative ions in the atmosphere to blast out 10000-lt lightning bolts.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 130
+  },
+  "potw-136": {
+    "pokedex": "When storing thermal energy in its body, its temperature could soar to over 1600 degrees.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 65,
+    "eggBase": "potw-133",
+    "eggGroup": "Field",
+    "move": "Flare Blitz",
+    "spAttack": 95,
+    "spDefense": 110,
+    "hp": 65,
+    "attack": 130,
+    "defense": 60,
+    "type1": "Fire",
+    "species": "Flareon"
+  },
+  "potw-137": {
+    "species": "Porygon",
+    "pokedex": "A Pokémon that consists entirely of programming code. Capable of moving freely in cyberspace.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 40,
+    "eggBase": "potw-137",
+    "eggGroup": "Mineral",
+    "move": "Tri Attack",
+    "spAttack": 85,
+    "spDefense": 75,
+    "hp": 65,
+    "attack": 60,
+    "defense": 70,
+    "type1": "Normal"
+  },
+  "potw-138": {
+    "pokedex": "Although long extinct, in rare cases, it can be genetically resurrected from fossils.",
+    "speed": 35,
+    "eggBase": "potw-138",
+    "eggGroup": ["Water 1", "Water 3"],
+    "type2": "Water",
+    "move": ["Ancient Power", "Brine"],
+    "spDefense": 55,
+    "spAttack": 90,
+    "hp": 35,
+    "attack": 40,
+    "levelAt": 40,
+    "defense": 100,
+    "type1": "Rock",
+    "levelTo": "potw-139",
+    "species": "Omanyte"
+  },
+  "potw-139": {
+    "defense": 125,
+    "type1": "Rock",
+    "species": "Omastar",
+    "pokedex": "A prehistoric Pokémon that died out when its heavy shell made it impossible to catch prey.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 55,
+    "eggBase": "potw-138",
+    "eggGroup": ["Water 1", "Water 3"],
+    "type2": "Water",
+    "move": ["Ancient Power", "Surf"],
+    "spAttack": 115,
+    "spDefense": 70,
+    "hp": 70,
+    "attack": 60
+  },
+  "potw-140": {
+    "speed": 55,
+    "eggBase": "potw-140",
+    "eggGroup": ["Water 1", "Water 3"],
+    "type2": "Water",
+    "move": ["Rock Slide", "Waterfall"],
+    "spDefense": 45,
+    "spAttack": 55,
+    "hp": 30,
+    "attack": 80,
+    "levelAt": 40,
+    "defense": 90,
+    "type1": "Rock",
+    "levelTo": "potw-141",
+    "species": "Kabuto",
+    "pokedex": "A Pokémon that was resurrected from a fossil found in what was once the ocean floor eons ago."
+  },
+  "potw-141": {
+    "eggGroup": ["Water 1", "Water 3"],
+    "type2": "Water",
+    "move": ["Rock Slide", "Waterfall"],
+    "spAttack": 65,
+    "spDefense": 70,
+    "hp": 60,
+    "attack": 115,
+    "defense": 105,
+    "type1": "Rock",
+    "species": "Kabutops",
+    "pokedex": "Its sleek shape is perfect for swimming. It slashes prey with its claws and drains the body fluids.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 80,
+    "eggBase": "potw-140"
+  },
+  "potw-142": {
+    "species": "Aerodactyl",
+    "pokedex": "A ferocious, prehistoric Pokémon that goes for the enemy's throat with its serrated saw-like fangs.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 130,
+    "eggBase": "potw-142",
+    "eggGroup": "Flying",
+    "type2": "Flying",
+    "move": ["Rock Slide", "Wing Attack"],
+    "spAttack": 60,
+    "spDefense": 75,
+    "hp": 80,
+    "attack": 105,
+    "defense": 65,
+    "type1": "Rock"
+  },
+  "potw-143": {
+    "move": "Body Slam",
+    "spAttack": 65,
+    "spDefense": 110,
+    "hp": 160,
+    "attack": 110,
+    "defense": 65,
+    "type1": "Normal",
+    "species": "Snorlax",
+    "pokedex": "Very lazy. Just eats and sleeps. As its rotund bulk builds, it becomes steadily more slothful.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 30,
+    "eggBase": "potw-143",
+    "eggGroup": "Monster"
+  },
+  "potw-144": {
+    "hp": 90,
+    "attack": 85,
+    "defense": 100,
+    "type1": "Ice",
+    "species": "Articuno",
+    "pokedex": "A legendary bird Pokémon that is said to appear to doomed people who are lost in icy mountains.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 85,
+    "type2": "Flying",
+    "move": ["Blizzard", "Hurricane"],
+    "spAttack": 95,
+    "spDefense": 125
+  },
+  "potw-145": {
+    "hp": 90,
+    "attack": 90,
+    "defense": 85,
+    "type1": "Electric",
+    "species": "Zapdos",
+    "pokedex": "A legendary bird Pokémon that is said to appear from clouds while dropping enormous lightning bolts.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 100,
+    "type2": "Flying",
+    "move": ["Thunder", "Drill Peck"],
+    "spAttack": 125,
+    "spDefense": 90
+  },
+  "potw-146": {
+    "species": "Moltres",
+    "pokedex": "Known as the legendary bird of fire. Every flap of its wings creates a dazzling flash of flames.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 90,
+    "type2": "Flying",
+    "move": ["Fire Blast", "Hurricane"],
+    "spAttack": 125,
+    "spDefense": 85,
+    "hp": 90,
+    "attack": 100,
+    "defense": 90,
+    "type1": "Fire"
+  },
+  "potw-147": {
+    "move": "Dragon Pulse",
+    "spAttack": 50,
+    "spDefense": 50,
+    "hp": 41,
+    "attack": 64,
+    "levelAt": 30,
+    "defense": 45,
+    "type1": "Dragon",
+    "levelTo": "potw-148",
+    "species": "Dratini",
+    "pokedex": "Long considered a mythical Pokémon until recently when a small colony was found living underwater.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 50,
+    "eggBase": "potw-147",
+    "eggGroup": ["Water 1", "Dragon"]
+  },
+  "potw-148": {
+    "hp": 61,
+    "attack": 84,
+    "levelAt": 55,
+    "defense": 65,
+    "type1": "Dragon",
+    "levelTo": "potw-149",
+    "species": "Dragonair",
+    "pokedex": "A mystical Pokémon that exudes a gentle aura. Has the ability to change climate conditions.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 70,
+    "eggBase": "potw-147",
+    "eggGroup": ["Water 1", "Dragon"],
+    "move": "Dragon Pulse",
+    "spDefense": 70,
+    "spAttack": 70
+  },
+  "potw-149": {
+    "type2": "Flying",
+    "move": ["Outrage", "Hurricane"],
+    "spAttack": 100,
+    "spDefense": 100,
+    "hp": 91,
+    "attack": 134,
+    "defense": 95,
+    "type1": "Dragon",
+    "species": "Dragonite",
+    "pokedex": "An extremely rarely seen marine Pokémon. Its intelligence is said to match that of humans.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 80,
+    "eggBase": "potw-147",
+    "eggGroup": ["Water 1", "Dragon"]
+  },
+  "potw-150": {
+    "species": "Mewtwo",
+    "pokedex": "It was created by a scientist after years of horrific gene splicing and DNA engineering experiments.",
+    "moveTMs": ["Hyper Beam"],
+    "spDefense": 90,
+    "spAttack": 154,
+    "move": "Psychic",
+    "speed": 130,
+    "hp": 106,
+    "attack": 110,
+    "defense": 90,
+    "type1": "Psychic"
+  },
+  "potw-151": {
+    "species": "Mew",
+    "pokedex": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
+    "moveTMs": ["Hyper Beam", "String Shot"],
+    "spDefense": 100,
+    "spAttack": 100,
+    "move": "Psychic",
+    "speed": 100,
+    "hp": 100,
+    "attack": 100,
+    "defense": 100,
+    "type1": "Psychic"
+  },
+  "potw-152": {
+    "species": "Chikorita",
+    "pokedex": "A sweet aroma gently wafts from the leaf on its head. It is docile and loves to soak up the sun's rays.",
+    "speed": 45,
+    "eggBase": "potw-152",
+    "eggGroup": ["Monster", "Grass"],
+    "move": "Razor Leaf",
+    "spDefense": 65,
+    "spAttack": 49,
+    "hp": 45,
+    "attack": 49,
+    "levelAt": 16,
+    "defense": 65,
+    "type1": "Grass",
+    "levelTo": "potw-153"
+  },
+  "potw-153": {
+    "speed": 60,
+    "eggBase": "potw-152",
+    "eggGroup": ["Monster", "Grass"],
+    "move": "Razor Leaf",
+    "spDefense": 80,
+    "spAttack": 63,
+    "hp": 60,
+    "attack": 62,
+    "levelAt": 32,
+    "defense": 80,
+    "type1": "Grass",
+    "levelTo": "potw-154",
+    "species": "Bayleef",
+    "pokedex": "The scent that wafts from the leaves on its neck causes anyone who smells it to become energetic."
+  },
+  "potw-154": {
+    "move": "Magical Leaf",
+    "spAttack": 83,
+    "spDefense": 100,
+    "hp": 80,
+    "attack": 82,
+    "defense": 100,
+    "type1": "Grass",
+    "species": "Meganium",
+    "pokedex": "Anyone who stands beside it becomes refreshed, just as if they were relaxing in a sunny forest.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 80,
+    "eggBase": "potw-152",
+    "eggGroup": ["Monster", "Grass"]
+  },
+  "potw-155": {
+    "eggBase": "potw-155",
+    "eggGroup": "Field",
+    "move": "Ember",
+    "spDefense": 50,
+    "spAttack": 60,
+    "hp": 39,
+    "attack": 52,
+    "levelAt": 14,
+    "defense": 43,
+    "type1": "Fire",
+    "levelTo": "potw-156",
+    "species": "Cyndaquil",
+    "pokedex": "The fire that spouts from its back burns hottest when it is angry. The flaring flames intimidate foes.",
+    "speed": 65
+  },
+  "potw-156": {
+    "move": "Flamethrower",
+    "spDefense": 65,
+    "spAttack": 80,
+    "hp": 58,
+    "attack": 64,
+    "levelAt": 36,
+    "defense": 58,
+    "type1": "Fire",
+    "levelTo": "potw-157",
+    "species": "Quilava",
+    "pokedex": "Before battle, it turns its back on its opponent to demonstrate how ferociously its fire blazes.",
+    "speed": 80,
+    "eggBase": "potw-155",
+    "eggGroup": "Field"
+  },
+  "potw-157": {
+    "eggBase": "potw-155",
+    "eggGroup": "Field",
+    "move": "Eruption",
+    "spAttack": 109,
+    "spDefense": 85,
+    "hp": 78,
+    "attack": 84,
+    "defense": 78,
+    "type1": "Fire",
+    "species": "Typhlosion",
+    "pokedex": "When heat from its body causes the air around it to shimmer, this is a sign that it is ready to battle.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 100
+  },
+  "potw-158": {
+    "hp": 50,
+    "attack": 65,
+    "levelAt": 18,
+    "defense": 64,
+    "type1": "Water",
+    "levelTo": "potw-159",
+    "species": "Totodile",
+    "pokedex": "This rough critter chomps at any moving object it sees. Turning your back on it is not recommended.",
+    "speed": 43,
+    "eggBase": "potw-158",
+    "eggGroup": ["Monster", "Water 1"],
+    "move": "Aqua Tail",
+    "spDefense": 48,
+    "spAttack": 44
+  },
+  "potw-159": {
+    "levelAt": 30,
+    "defense": 80,
+    "type1": "Water",
+    "levelTo": "potw-160",
+    "species": "Croconaw",
+    "pokedex": "The tips of its fangs are slanted backward. Once those fangs clamp down, the prey has no hope of escape.",
+    "speed": 58,
+    "eggBase": "potw-158",
+    "eggGroup": ["Monster", "Water 1"],
+    "move": "Aqua Tail",
+    "spDefense": 63,
+    "spAttack": 59,
+    "hp": 65,
+    "attack": 80
+  },
+  "potw-160": {
+    "move": "Aqua Tail",
+    "spAttack": 79,
+    "spDefense": 83,
+    "hp": 85,
+    "attack": 105,
+    "defense": 100,
+    "type1": "Water",
+    "species": "Feraligatr",
+    "pokedex": "Although it has a massive body, its powerful hind legs enable it to move quickly, even on the ground.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 78,
+    "eggBase": "potw-158",
+    "eggGroup": ["Monster", "Water 1"]
+  },
+  "potw-161": {
+    "move": "Tackle",
+    "spDefense": 45,
+    "spAttack": 35,
+    "hp": 35,
+    "attack": 46,
+    "levelAt": 15,
+    "defense": 34,
+    "type1": "Normal",
+    "levelTo": "potw-162",
+    "species": "Sentret",
+    "pokedex": "When acting as a lookout, it warns others of danger by screeching and hitting the ground with its tail.",
+    "speed": 20,
+    "eggBase": "potw-161",
+    "eggGroup": "Field"
+  },
+  "potw-162": {
+    "moveTMs": ["Hyper Beam"],
+    "speed": 90,
+    "eggBase": "potw-161",
+    "eggGroup": "Field",
+    "move": "Slam",
+    "spAttack": 45,
+    "spDefense": 55,
+    "hp": 85,
+    "attack": 76,
+    "defense": 64,
+    "type1": "Normal",
+    "species": "Furret",
+    "pokedex": "It lives in narrow burrows that fit its slim body. The deeper the nests go, the more maze-like they become."
+  },
+  "potw-163": {
+    "move": ["Tackle", "Peck"],
+    "spDefense": 56,
+    "spAttack": 36,
+    "hp": 60,
+    "attack": 30,
+    "levelAt": 20,
+    "defense": 30,
+    "type1": "Normal",
+    "levelTo": "potw-164",
+    "species": "Hoothoot",
+    "pokedex": "It begins to hoot at the same time every day. Some trainers use them in place of clocks.",
+    "speed": 50,
+    "eggBase": "potw-163",
+    "eggGroup": "Flying",
+    "type2": "Flying"
+  },
+  "potw-164": {
+    "species": "Noctowl",
+    "pokedex": "Its extremely soft feathers make no sound in flight. It silently sneaks up on prey without being detected.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 70,
+    "eggBase": "potw-163",
+    "eggGroup": "Flying",
+    "type2": "Flying",
+    "move": ["Uproar", "Air Slash"],
+    "spAttack": 86,
+    "spDefense": 96,
+    "hp": 100,
+    "attack": 50,
+    "defense": 50,
+    "type1": "Normal"
+  },
+  "potw-165": {
+    "pokedex": "It is timid and clusters together with others. The fluid secreted by its feet indicates its location.",
+    "moveTMs": ["String Shot"],
+    "speed": 55,
+    "eggBase": "potw-165",
+    "eggGroup": "Bug",
+    "type2": "Flying",
+    "move": ["Silver Wind", "Air Slash"],
+    "spDefense": 80,
+    "spAttack": 40,
+    "hp": 40,
+    "attack": 20,
+    "levelAt": 18,
+    "defense": 30,
+    "type1": "Bug",
+    "levelTo": "potw-166",
+    "species": "Ledyba"
+  },
+  "potw-166": {
+    "moveTMs": ["Hyper Beam", "String Shot"],
+    "speed": 85,
+    "eggBase": "potw-165",
+    "eggGroup": "Bug",
+    "type2": "Flying",
+    "move": ["Silver Wind", "Air Slash"],
+    "spAttack": 55,
+    "spDefense": 110,
+    "hp": 55,
+    "attack": 35,
+    "defense": 50,
+    "type1": "Bug",
+    "species": "Ledian",
+    "pokedex": "In the daytime when it gets warm, it curls up inside a big leaf and drifts off into a deep slumber."
+  },
+  "potw-167": {
+    "species": "Spinarak",
+    "pokedex": "If prey becomes ensnared in its nest of spun string, it waits motionlessly until it becomes dark.",
+    "moveTMs": ["String Shot"],
+    "speed": 30,
+    "eggBase": "potw-167",
+    "eggGroup": "Bug",
+    "type2": "Poison",
+    "move": ["Pin Missile", "Poison Sting"],
+    "spDefense": 40,
+    "spAttack": 40,
+    "hp": 40,
+    "attack": 60,
+    "levelAt": 22,
+    "defense": 40,
+    "type1": "Bug",
+    "levelTo": "potw-168"
+  },
+  "potw-168": {
+    "speed": 40,
+    "eggBase": "potw-167",
+    "eggGroup": "Bug",
+    "type2": "Poison",
+    "move": ["Fell Stinger", "Poison Fang"],
+    "spAttack": 60,
+    "spDefense": 70,
+    "hp": 70,
+    "attack": 90,
+    "defense": 70,
+    "type1": "Bug",
+    "species": "Ariados",
+    "pokedex": "Rather than making a nest in one specific spot, it wanders in search of food after darkness falls.",
+    "moveTMs": ["Hyper Beam", "String Shot"]
+  },
+  "potw-169": {
+    "move": ["Poison Fang", "Wing Attack"],
+    "spAttack": 70,
+    "spDefense": 80,
+    "hp": 85,
+    "attack": 90,
+    "defense": 80,
+    "type1": "Poison",
+    "species": "Crobat",
+    "pokedex": "As a result of its pursuit of faster, yet more silent flight, a new set of wings grew on its hind legs.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 130,
+    "eggBase": "potw-041",
+    "eggGroup": "Flying",
+    "type2": "Flying"
+  },
+  "potw-170": {
+    "defense": 38,
+    "type1": "Water",
+    "levelTo": "potw-171",
+    "species": "Chinchou",
+    "pokedex": "Its antennae, which evolved from a fin, have both positive and negative charges flowing through them.",
+    "speed": 67,
+    "eggBase": "potw-170",
+    "eggGroup": "Water 2",
+    "type2": "Electric",
+    "move": ["Bubble Beam", "Discharge"],
+    "spDefense": 56,
+    "spAttack": 56,
+    "hp": 75,
+    "attack": 38,
+    "levelAt": 27
+  },
+  "potw-171": {
+    "hp": 125,
+    "attack": 58,
+    "defense": 58,
+    "type1": "Water",
+    "species": "Lanturn",
+    "pokedex": "This Pokémon uses the bright part of its body, which changed from a dorsal fin, to lure prey.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 67,
+    "eggBase": "potw-170",
+    "eggGroup": "Water 2",
+    "type2": "Electric",
+    "move": ["Hydro Pump", "Thunderbolt"],
+    "spAttack": 76,
+    "spDefense": 76
+  },
+  "potw-172": {
+    "species": "Pichu",
+    "pokedex": "It is unskilled at storing electric power. Any kind of shock causes it to discharge energy spontaneously.",
+    "move": "Volt Tackle",
+    "spDefense": 35,
+    "spAttack": 35,
+    "speed": 60,
+    "hp": 20,
+    "attack": 40,
+    "defense": 15,
+    "type1": "Electric"
+  },
+  "potw-173": {
+    "species": "Cleffa",
+    "pokedex": "If the impact site of a meteorite is found, this Pokémon is certain to be within the immediate area.",
+    "move": "Draining Kiss",
+    "spDefense": 55,
+    "spAttack": 45,
+    "speed": 15,
+    "hp": 50,
+    "attack": 25,
+    "defense": 28,
+    "type1": "Fairy"
+  },
+  "potw-174": {
+    "type1": "Normal",
+    "type2": "Fairy",
+    "species": "Igglybuff",
+    "pokedex": "Instead of walking with its short legs, it moves around by bouncing on its soft, tender body.",
+    "move": ["Pound", "Disarming Voice"],
+    "spDefense": 20,
+    "spAttack": 40,
+    "speed": 15,
+    "hp": 90,
+    "attack": 30,
+    "defense": 15
+  },
+  "potw-175": {
+    "attack": 20,
+    "defense": 65,
+    "type1": "Fairy",
+    "species": "Togepi",
+    "pokedex": "It is considered to be a symbol of good luck. Its shell is said to be filled with happiness.",
+    "move": "Fairy Wind",
+    "spDefense": 65,
+    "spAttack": 40,
+    "speed": 20,
+    "hp": 35
+  },
+  "potw-176": {
+    "type2": "Flying",
+    "move": ["Dazzling Gleam", "Air Slash"],
+    "spAttack": 80,
+    "spDefense": 105,
+    "hp": 55,
+    "attack": 40,
+    "defense": 85,
+    "type1": "Fairy",
+    "species": "Togetic",
+    "pokedex": "Although it does not flap its wings very much, it can stay up in the air as it tags along after its trainer.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 40,
+    "eggBase": "potw-175",
+    "eggGroup": ["Flying", "Fairy"]
+  },
+  "potw-177": {
+    "move": ["Confusion", "Peck"],
+    "spDefense": 45,
+    "spAttack": 70,
+    "hp": 40,
+    "attack": 50,
+    "levelAt": 25,
+    "defense": 45,
+    "type1": "Psychic",
+    "levelTo": "potw-178",
+    "species": "Natu",
+    "pokedex": "It is extremely good at climbing tree trunks and likes to eat the new sprouts on the trees.",
+    "speed": 70,
+    "eggBase": "potw-177",
+    "eggGroup": "Flying",
+    "type2": "Flying"
+  },
+  "potw-178": {
+    "type2": "Flying",
+    "move": ["Psychic", "Air Cutter"],
+    "spAttack": 95,
+    "spDefense": 70,
+    "hp": 65,
+    "attack": 75,
+    "defense": 70,
+    "type1": "Psychic",
+    "species": "Xatu",
+    "pokedex": "Once it begins to meditate at sunrise, the entire day will pass before it will move again.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 95,
+    "eggBase": "potw-177",
+    "eggGroup": "Flying"
+  },
+  "potw-179": {
+    "eggGroup": ["Monster", "Field"],
+    "move": "Discharge",
+    "spDefense": 45,
+    "spAttack": 65,
+    "hp": 55,
+    "attack": 40,
+    "levelAt": 15,
+    "defense": 40,
+    "type1": "Electric",
+    "levelTo": "potw-180",
+    "species": "Mareep",
+    "pokedex": "It stores lots of air in its soft fur, allowing it to stay cool in summer and warm in winter.",
+    "speed": 35,
+    "eggBase": "potw-179"
+  },
+  "potw-180": {
+    "eggGroup": ["Monster", "Field"],
+    "move": "Discharge",
+    "spDefense": 60,
+    "spAttack": 80,
+    "hp": 70,
+    "attack": 55,
+    "levelAt": 30,
+    "defense": 55,
+    "type1": "Electric",
+    "levelTo": "potw-181",
+    "species": "Flaaffy",
+    "pokedex": "Because of its rubbery, electricity-resistant skin, it can store lots of electricity in its fur.",
+    "speed": 45,
+    "eggBase": "potw-179"
+  },
+  "potw-181": {
+    "defense": 85,
+    "type1": "Electric",
+    "species": "Ampharos",
+    "pokedex": "When it gets dark, the light from its bright, shiny tail can be seen from far away on the ocean's surface.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 55,
+    "eggBase": "potw-179",
+    "eggGroup": ["Monster", "Field"],
+    "move": "Thunder",
+    "spAttack": 115,
+    "spDefense": 90,
+    "hp": 90,
+    "attack": 75
+  },
+  "potw-182": {
+    "move": "Petal Dance",
+    "spAttack": 90,
+    "spDefense": 100,
+    "hp": 75,
+    "attack": 80,
+    "defense": 95,
+    "type1": "Grass",
+    "species": "Bellossom",
+    "pokedex": "When these dance together, their petals rub against each other, making pretty, relaxing sounds.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 50,
+    "eggBase": "potw-043",
+    "eggGroup": "Grass"
+  },
+  "potw-183": {
+    "hp": 70,
+    "attack": 20,
+    "levelAt": 18,
+    "defense": 50,
+    "type1": "Water",
+    "levelTo": "potw-184",
+    "species": "Marill",
+    "pokedex": "The fur on its body naturally repels water. It can stay dry, even when it plays in the water.",
+    "speed": 40,
+    "eggBase": "potw-183",
+    "eggGroup": ["Water 1", "Fairy"],
+    "type2": "Fairy",
+    "move": ["Aqua Tail", "Play Rough"],
+    "spDefense": 50,
+    "spAttack": 20
+  },
+  "potw-184": {
+    "pokedex": "The bubble-like pattern on its stomach helps it camouflage itself when it's in the water.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 50,
+    "eggBase": "potw-183",
+    "eggGroup": ["Water 1", "Fairy"],
+    "type2": "Fairy",
+    "move": ["Hydro Pump", "Play Rough"],
+    "spAttack": 60,
+    "spDefense": 80,
+    "hp": 100,
+    "attack": 50,
+    "defense": 80,
+    "type1": "Water",
+    "species": "Azumarill"
+  },
+  "potw-185": {
+    "speed": 30,
+    "eggBase": "potw-185",
+    "eggGroup": "Mineral",
+    "move": "Head Smash",
+    "spAttack": 30,
+    "spDefense": 65,
+    "hp": 70,
+    "attack": 100,
+    "defense": 115,
+    "type1": "Rock",
+    "species": "Sudowoodo",
+    "pokedex": "If a tree branch shakes when there is no wind, it's a Sudowoodo, not a tree. It hides from the rain."
+  },
+  "potw-186": {
+    "eggBase": "potw-060",
+    "eggGroup": "Water 1",
+    "move": "Surf",
+    "spAttack": 90,
+    "spDefense": 100,
+    "hp": 90,
+    "attack": 75,
+    "defense": 75,
+    "type1": "Water",
+    "species": "Politoed",
+    "pokedex": "When it expands its throat to croak out a tune, nearby Poliwag and Poliwhirl gather immediately.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 70
+  },
+  "potw-187": {
+    "move": ["Bullet Seed", "Acrobatics"],
+    "spDefense": 55,
+    "spAttack": 35,
+    "hp": 35,
+    "attack": 35,
+    "levelAt": 18,
+    "defense": 40,
+    "type1": "Grass",
+    "levelTo": "potw-188",
+    "species": "Hoppip",
+    "pokedex": "It can be carried away on even the gentlest breeze. It may even float all the way to the next town.",
+    "speed": 50,
+    "eggBase": "potw-187",
+    "eggGroup": ["Fairy", "Grass"],
+    "type2": "Flying"
+  },
+  "potw-188": {
+    "move": ["Bullet Seed", "Acrobatics"],
+    "spDefense": 65,
+    "spAttack": 45,
+    "hp": 55,
+    "attack": 45,
+    "levelAt": 27,
+    "defense": 50,
+    "type1": "Grass",
+    "levelTo": "potw-189",
+    "species": "Skiploom",
+    "pokedex": "As soon as it rains, it closes its flower and hides in the shade of a tree to avoid getting wet.",
+    "speed": 80,
+    "eggBase": "potw-187",
+    "eggGroup": ["Fairy", "Grass"],
+    "type2": "Flying"
+  },
+  "potw-189": {
+    "eggGroup": ["Fairy", "Grass"],
+    "type2": "Flying",
+    "move": ["Giga Drain", "Acrobatics"],
+    "spAttack": 55,
+    "spDefense": 85,
+    "hp": 75,
+    "attack": 55,
+    "defense": 70,
+    "type1": "Grass",
+    "species": "Jumpluff",
+    "pokedex": "Even in the fiercest wind, it can control its fluff to make its way to any place in the world it wants.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 110,
+    "eggBase": "potw-187"
+  },
+  "potw-190": {
+    "speed": 85,
+    "eggBase": "potw-190",
+    "eggGroup": "Field",
+    "move": "Slam",
+    "spAttack": 40,
+    "spDefense": 55,
+    "hp": 55,
+    "attack": 70,
+    "defense": 55,
+    "type1": "Normal",
+    "species": "Aipom",
+    "pokedex": "It uses its tail to hang on to tree branches. It uses its momentum to swing from one branch to another."
+  },
+  "potw-191": {
+    "eggBase": "potw-191",
+    "eggGroup": "Grass",
+    "move": "Razor Leaf",
+    "spAttack": 30,
+    "spDefense": 30,
+    "hp": 30,
+    "attack": 30,
+    "defense": 30,
+    "type1": "Grass",
+    "species": "Sunkern",
+    "pokedex": "It is very weak. Its only means of defense is to shake its leaves desperately at its attacker.",
+    "speed": 30
+  },
+  "potw-192": {
+    "eggGroup": "Grass",
+    "move": "Razor Leaf",
+    "spAttack": 105,
+    "spDefense": 85,
+    "hp": 75,
+    "attack": 75,
+    "defense": 55,
+    "type1": "Grass",
+    "species": "Sunflora",
+    "pokedex": "As the hot season approaches, the petals on this Pokémon's face become more vivid and lively.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 30,
+    "eggBase": "potw-191"
+  },
+  "potw-193": {
+    "hp": 65,
+    "attack": 65,
+    "defense": 45,
+    "type1": "Bug",
+    "species": "Yanma",
+    "pokedex": "It can see in all directions without moving its big eyes, helping it spot attackers and food right away.",
+    "moveTMs": ["String Shot"],
+    "speed": 95,
+    "eggBase": "potw-193",
+    "eggGroup": "Bug",
+    "type2": "Flying",
+    "move": ["Bug Buzz", "Air Cutter"],
+    "spAttack": 75,
+    "spDefense": 45
+  },
+  "potw-194": {
+    "eggGroup": ["Water 1", "Field"],
+    "type2": "Ground",
+    "move": ["Waterfall", "Earthquake"],
+    "spDefense": 25,
+    "spAttack": 25,
+    "hp": 55,
+    "attack": 45,
+    "levelAt": 20,
+    "defense": 45,
+    "type1": "Water",
+    "levelTo": "potw-195",
+    "species": "Wooper",
+    "pokedex": "A mucous membrane covers its body. Touching it barehanded will cause a shooting pain.",
+    "speed": 15,
+    "eggBase": "potw-194"
+  },
+  "potw-195": {
+    "moveTMs": ["Hyper Beam"],
+    "speed": 35,
+    "eggBase": "potw-194",
+    "eggGroup": ["Water 1", "Field"],
+    "type2": "Ground",
+    "move": ["Waterfall", "Earthquake"],
+    "spAttack": 65,
+    "spDefense": 65,
+    "hp": 95,
+    "attack": 85,
+    "defense": 85,
+    "type1": "Water",
+    "species": "Quagsire",
+    "pokedex": "Its body is always slimy. It often bangs its head on the river bottom as it swims but seems not to care."
+  },
+  "potw-196": {
+    "move": "Psychic",
+    "spAttack": 130,
+    "spDefense": 95,
+    "hp": 65,
+    "attack": 65,
+    "defense": 60,
+    "type1": "Psychic",
+    "species": "Espeon",
+    "pokedex": "The tip of its forked tail quivers when it is predicting its opponent's next move.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 110,
+    "eggBase": "potw-133",
+    "eggGroup": "Field"
+  },
+  "potw-197": {
+    "defense": 110,
+    "type1": "Dark",
+    "species": "Umbreon",
+    "pokedex": "On the night of a full moon, or when it gets excited, the ring patterns on its body glow yellow.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 65,
+    "eggBase": "potw-133",
+    "eggGroup": "Field",
+    "move": "Feint Attack",
+    "spAttack": 60,
+    "spDefense": 130,
+    "hp": 95,
+    "attack": 65
+  },
+  "potw-198": {
+    "hp": 60,
+    "attack": 85,
+    "defense": 42,
+    "type1": "Dark",
+    "species": "Murkrow",
+    "pokedex": "It hides any shiny object it finds in a secret location. Murkrow and Meowth loot one another's stashes.",
+    "speed": 91,
+    "eggBase": "potw-198",
+    "eggGroup": "Flying",
+    "type2": "Flying",
+    "move": ["Foul Play", "Wing Attack"],
+    "spAttack": 85,
+    "spDefense": 42
+  },
+  "potw-199": {
+    "species": "Slowking",
+    "pokedex": "Every time it yawns, Shellder injects more poison into it. The poison makes it more intelligent.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 30,
+    "eggBase": "potw-079",
+    "eggGroup": ["Monster", "Water 1"],
+    "type2": "Psychic",
+    "move": ["Water Pulse", "Psychic"],
+    "spAttack": 100,
+    "spDefense": 110,
+    "hp": 95,
+    "attack": 75,
+    "defense": 80,
+    "type1": "Water"
+  },
+  "potw-200": {
+    "move": "Shadow Ball",
+    "spAttack": 85,
+    "spDefense": 85,
+    "hp": 60,
+    "attack": 60,
+    "defense": 60,
+    "type1": "Ghost",
+    "species": "Misdreavus",
+    "pokedex": "It loves to watch people it's scared. It frightens them by screaming loudly or appearing suddenly.",
+    "speed": 85,
+    "eggBase": "potw-200",
+    "eggGroup": "Amorphous"
+  },
+  "potw-201": {
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 48,
+    "attack": 72
+  },
+  "potw-201-a": {
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic",
+    "eggGroup": "Undiscovered"
+  },
+  "potw-201-b": {
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown"
+  },
+  "potw-201-c": {
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic"
+  },
+  "potw-201-d": {
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48
+  },
+  "potw-201-e": {
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown"
+  },
+  "potw-201-f": {
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related."
+  },
+  "potw-201-g": {
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48
+  },
+  "potw-201-h": {
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic"
+  },
+  "potw-201-i": {
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72
+  },
+  "potw-201-j": {
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72
+  },
+  "potw-201-k": {
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related."
+  },
+  "potw-201-l": {
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72
+  },
+  "potw-201-m": {
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power"
+  },
+  "potw-201-n": {
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power"
+  },
+  "potw-201-o": {
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic"
+  },
+  "potw-201-p": {
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related."
+  },
+  "potw-201-q": {
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72
+  },
+  "potw-201-r": {
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related."
+  },
+  "potw-201-s": {
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power"
+  },
+  "potw-201-t": {
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic"
+  },
+  "potw-201-u": {
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48
+  },
+  "potw-201-v": {
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic"
+  },
+  "potw-201-w": {
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic"
+  },
+  "potw-201-x": {
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related."
+  },
+  "potw-201-y": {
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related."
+  },
+  "potw-201-z": {
+    "spDefense": 48,
+    "spAttack": 72,
+    "move": "Hidden Power",
+    "speed": 48,
+    "hp": 72,
+    "attack": 72,
+    "defense": 48,
+    "type1": "Psychic",
+    "species": "Unown",
+    "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related."
+  },
+  "potw-202": {
+    "move": "Mirror Coat",
+    "spAttack": 33,
+    "spDefense": 58,
+    "hp": 190,
+    "attack": 33,
+    "defense": 58,
+    "type1": "Psychic",
+    "species": "Wobbuffet",
+    "pokedex": "In order to conceal its black tail, it lives in a dark cave and only moves about at night.",
+    "speed": 33,
+    "eggBase": "potw-202",
+    "eggGroup": "Amorphous"
+  },
+  "potw-203": {
+    "speed": 85,
+    "eggBase": "potw-203",
+    "eggGroup": "Field",
+    "type2": "Psychic",
+    "move": ["Stomp", "Zen Headbutt"],
+    "spAttack": 90,
+    "spDefense": 65,
+    "hp": 70,
+    "attack": 80,
+    "defense": 65,
+    "type1": "Normal",
+    "species": "Girafarig",
+    "pokedex": "When it is in danger, its tail uses some sort of mysterious powers to drive away the enemy."
+  },
+  "potw-204": {
+    "levelAt": 31,
+    "defense": 90,
+    "type1": "Bug",
+    "levelTo": "potw-205",
+    "species": "Pineco",
+    "pokedex": "It spits out a fluid that it uses to glue tree bark to its body. The fluid hardens when it touches air.",
+    "moveTMs": ["String Shot"],
+    "speed": 15,
+    "eggBase": "potw-204",
+    "eggGroup": "Bug",
+    "move": "Bug Bite",
+    "spDefense": 35,
+    "spAttack": 35,
+    "hp": 50,
+    "attack": 65
+  },
+  "potw-205": {
+    "speed": 40,
+    "eggBase": "potw-204",
+    "eggGroup": "Bug",
+    "type2": "Steel",
+    "move": ["Bug Bite", "Gyro Ball"],
+    "spAttack": 60,
+    "spDefense": 60,
+    "hp": 75,
+    "attack": 90,
+    "defense": 140,
+    "type1": "Bug",
+    "species": "Forretress",
+    "pokedex": "Usually found hanging on to a fat tree trunk. It shoots out bits of its shell when it sees action.",
+    "moveTMs": ["Hyper Beam", "String Shot"]
+  },
+  "potw-206": {
+    "move": "Tackle",
+    "spAttack": 65,
+    "spDefense": 65,
+    "hp": 100,
+    "attack": 70,
+    "defense": 70,
+    "type1": "Normal",
+    "species": "Dunsparce",
+    "pokedex": "It hides deep inside caves where no light ever reaches it and remains virtually motionless there.",
+    "speed": 45,
+    "eggBase": "potw-206",
+    "eggGroup": "Field"
+  },
+  "potw-207": {
+    "move": ["Earthquake", "Wing Attack"],
+    "spAttack": 35,
+    "spDefense": 65,
+    "hp": 65,
+    "attack": 75,
+    "defense": 105,
+    "type1": "Ground",
+    "species": "Gligar",
+    "pokedex": "It builds its nest on a steep cliff. When it is done gliding, it hops along the ground back to its nest.",
+    "speed": 85,
+    "eggBase": "potw-207",
+    "eggGroup": "Bug",
+    "type2": "Flying"
+  },
+  "potw-208": {
+    "type2": "Ground",
+    "move": ["Iron Tail", "Earthquake"],
+    "spAttack": 55,
+    "spDefense": 65,
+    "hp": 75,
+    "attack": 85,
+    "defense": 200,
+    "type1": "Steel",
+    "species": "Steelix",
+    "pokedex": "The many small metal particles that cover this Pokémon's body reflect bright light well.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 30,
+    "eggBase": "potw-095",
+    "eggGroup": "Mineral"
+  },
+  "potw-209": {
+    "move": "Play Rough",
+    "spDefense": 40,
+    "spAttack": 40,
+    "hp": 60,
+    "attack": 80,
+    "levelAt": 23,
+    "defense": 50,
+    "type1": "Fairy",
+    "levelTo": "potw-210",
+    "species": "Snubbull",
+    "pokedex": "In truth, it is a cowardly Pokémon. It growls eagerly in order to hide its fear from its opponent.",
+    "speed": 30,
+    "eggBase": "potw-209",
+    "eggGroup": ["Field", "Fairy"]
+  },
+  "potw-210": {
+    "defense": 75,
+    "type1": "Fairy",
+    "species": "Granbull",
+    "pokedex": "It can make most any Pokémon run away simply by opening its mouth wide to reveal its big fangs.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 45,
+    "eggBase": "potw-209",
+    "eggGroup": ["Field", "Fairy"],
+    "move": "Play Rough",
+    "spAttack": 60,
+    "spDefense": 60,
+    "hp": 90,
+    "attack": 120
+  },
+  "potw-211": {
+    "species": "Qwilfish",
+    "pokedex": "When faced with a larger opponent, it swallows as much water as it can to match the opponent's size.",
+    "speed": 85,
+    "eggBase": "potw-211",
+    "eggGroup": "Water 2",
+    "type2": "Poison",
+    "move": ["Aqua Tail", "Poison Jab"],
+    "spAttack": 55,
+    "spDefense": 55,
+    "hp": 65,
+    "attack": 95,
+    "defense": 85,
+    "type1": "Water"
+  },
+  "potw-212": {
+    "type2": "Steel",
+    "move": ["X-Scissor", "Iron Head"],
+    "spAttack": 55,
+    "spDefense": 80,
+    "hp": 70,
+    "attack": 130,
+    "defense": 100,
+    "type1": "Bug",
+    "species": "Scizor",
+    "pokedex": "This Pokémon's pincers, which contain steel, can crush any hard object it gets a hold of into bits.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 65,
+    "eggBase": "potw-123",
+    "eggGroup": "Bug"
+  },
+  "potw-213": {
+    "eggGroup": "Bug",
+    "type2": "Rock",
+    "move": ["Bug Bite", "Ancient Power"],
+    "spAttack": 10,
+    "spDefense": 230,
+    "hp": 20,
+    "attack": 10,
+    "defense": 230,
+    "type1": "Bug",
+    "species": "Shuckle",
+    "pokedex": "The fluid secreted by its toes carves holes in rocks for nesting and can be mixed with Berries to make a drink.",
+    "moveTMs": ["String Shot"],
+    "speed": 5,
+    "eggBase": "potw-213"
+  },
+  "potw-214": {
+    "moveTMs": ["Hyper Beam"],
+    "speed": 85,
+    "eggBase": "potw-214",
+    "eggGroup": "Bug",
+    "type2": "Fighting",
+    "move": ["Megahorn", "Superpower"],
+    "spAttack": 40,
+    "spDefense": 95,
+    "hp": 80,
+    "attack": 125,
+    "defense": 75,
+    "type1": "Bug",
+    "species": "Heracross",
+    "pokedex": "With its Herculean powers, it can easily throw around an object that is 100 times its own weight."
+  },
+  "potw-215": {
+    "move": ["Feint Attack", "Ice Punch"],
+    "spAttack": 35,
+    "spDefense": 75,
+    "hp": 55,
+    "attack": 95,
+    "defense": 55,
+    "type1": "Dark",
+    "species": "Sneasel",
+    "pokedex": "This cunning Pokémon hides in the cover of darkness, waiting to attack its prey.",
+    "speed": 115,
+    "eggBase": "potw-215",
+    "eggGroup": "Field",
+    "type2": "Ice"
+  },
+  "potw-216": {
+    "eggGroup": "Field",
+    "spDefense": 50,
+    "spAttack": 50,
+    "hp": 60,
+    "attack": 80,
+    "levelAt": 30,
+    "defense": 50,
+    "type1": "Normal",
+    "levelTo": "potw-217",
+    "species": "Teddiursa",
+    "move": "Slash",
+    "pokedex": "It always licks honey. Its palm tastes sweet because of all the honey it has absorbed.",
+    "speed": 40,
+    "eggBase": "potw-216"
+  },
+  "potw-217": {
+    "moveTMs": ["Hyper Beam"],
+    "speed": 55,
+    "eggBase": "potw-216",
+    "eggGroup": "Field",
+    "move": "Thrash",
+    "spAttack": 75,
+    "spDefense": 75,
+    "hp": 90,
+    "attack": 130,
+    "defense": 75,
+    "type1": "Normal",
+    "species": "Ursaring",
+    "pokedex": "Although it has a large body, it is quite skilled at climbing trees. It eats and sleeps in the treetops."
+  },
+  "potw-218": {
+    "eggGroup": "Amorphous",
+    "move": "Ember",
+    "spDefense": 40,
+    "spAttack": 70,
+    "hp": 40,
+    "attack": 40,
+    "levelAt": 38,
+    "defense": 40,
+    "type1": "Fire",
+    "levelTo": "potw-219",
+    "species": "Slugma",
+    "pokedex": "These group together in areas that are hotter than normal. If it cools off, its skin hardens.",
+    "speed": 20,
+    "eggBase": "potw-218"
+  },
+  "potw-219": {
+    "species": "Magcargo",
+    "pokedex": "Its body is as hot as lava and is always billowing. Flames will occasionally burst from its shell.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 30,
+    "eggBase": "potw-218",
+    "eggGroup": "Amorphous",
+    "type2": "Rock",
+    "move": ["Lava Plume", "Rock Slide"],
+    "spAttack": 90,
+    "spDefense": 80,
+    "hp": 60,
+    "attack": 50,
+    "defense": 120,
+    "type1": "Fire"
+  },
+  "potw-220": {
+    "hp": 50,
+    "attack": 50,
+    "levelAt": 33,
+    "defense": 40,
+    "type1": "Ice",
+    "levelTo": "potw-221",
+    "species": "Swinub",
+    "pokedex": "It uses the tip of its nose to dig for food. Its nose is so tough that even frozen ground poses no problem.",
+    "speed": 50,
+    "eggBase": "potw-220",
+    "eggGroup": "Field",
+    "type2": "Ground",
+    "move": ["Icicle Crash", "Earthquake"],
+    "spDefense": 30,
+    "spAttack": 30
+  },
+  "potw-221": {
+    "species": "Piloswine",
+    "pokedex": "Although its legs are short, its rugged hooves prevent it from slipping, even on icy ground.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 50,
+    "eggBase": "potw-220",
+    "eggGroup": "Field",
+    "type2": "Ground",
+    "move": ["Ice Fang", "Earthquake"],
+    "spAttack": 60,
+    "spDefense": 60,
+    "hp": 100,
+    "attack": 100,
+    "defense": 80,
+    "type1": "Ice"
+  },
+  "potw-222": {
+    "species": "Corsola",
+    "pokedex": "The points on its head absorb nutrients from clear water. They cannot survive in polluted water.",
+    "speed": 35,
+    "eggBase": "potw-222",
+    "eggGroup": ["Water 1", "Water 3"],
+    "type2": "Rock",
+    "move": ["Brine", "Rock Slide"],
+    "spAttack": 65,
+    "spDefense": 95,
+    "hp": 65,
+    "attack": 55,
+    "defense": 95,
+    "type1": "Water"
+  },
+  "potw-223": {
+    "type1": "Water",
+    "levelTo": "potw-224",
+    "species": "Remoraid",
+    "pokedex": "To escape from an attacker, it may shoot water out of its mouth, then use that force to swim backward.",
+    "moveTMs": ["Hyper Beam", "String Shot"],
+    "speed": 65,
+    "eggBase": "potw-223",
+    "eggGroup": ["Water 1", "Water 2"],
+    "move": "Water Gun",
+    "spDefense": 35,
+    "spAttack": 65,
+    "hp": 35,
+    "attack": 65,
+    "levelAt": 25,
+    "defense": 35
+  },
+  "potw-224": {
+    "eggBase": "potw-223",
+    "eggGroup": ["Water 1", "Water 2"],
+    "move": "Octazooka",
+    "spAttack": 105,
+    "spDefense": 75,
+    "hp": 75,
+    "attack": 105,
+    "defense": 75,
+    "type1": "Water",
+    "species": "Octillery",
+    "pokedex": "Its instinct is to bury itself in holes. It often steals the nesting holes of others to sleep in them.",
+    "moveTMs": ["Hyper Beam", "String Shot"],
+    "speed": 45
+  },
+  "potw-225": {
+    "speed": 75,
+    "eggBase": "potw-225",
+    "eggGroup": ["Water 1", "Field"],
+    "type2": "Flying",
+    "move": ["Present", "Drill Peck"],
+    "spAttack": 65,
+    "spDefense": 45,
+    "hp": 45,
+    "attack": 55,
+    "defense": 45,
+    "type1": "Ice",
+    "species": "Delibird",
+    "pokedex": "It always carries its food with it, wherever it goes. If attacked, it throws its food at the opponent."
+  },
+  "potw-226": {
+    "defense": 70,
+    "type1": "Water",
+    "species": "Mantine",
+    "pokedex": "It swims along freely, eating things that swim into its mouth. Its whole body is very coarse.",
+    "moveTMs": ["Hyper Beam", "String Shot"],
+    "speed": 70,
+    "eggBase": "potw-226",
+    "eggGroup": "Water 1",
+    "type2": "Flying",
+    "move": ["Bubble Beam", "Air Slash"],
+    "spAttack": 80,
+    "spDefense": 140,
+    "hp": 85,
+    "attack": 40
+  },
+  "potw-227": {
+    "pokedex": "The feathers that it sheds are very sharp. It is said that people once used the feathers as swords.",
+    "speed": 70,
+    "eggBase": "potw-227",
+    "eggGroup": "Flying",
+    "type2": "Flying",
+    "move": ["Steel Wing", "Wing Attack"],
+    "spAttack": 40,
+    "spDefense": 70,
+    "hp": 65,
+    "attack": 80,
+    "defense": 140,
+    "type1": "Steel",
+    "species": "Skarmory"
+  },
+  "potw-228": {
+    "eggGroup": "Field",
+    "type2": "Fire",
+    "move": ["Snarl", "Flamethrower"],
+    "spDefense": 50,
+    "spAttack": 80,
+    "hp": 45,
+    "attack": 60,
+    "levelAt": 24,
+    "defense": 30,
+    "type1": "Dark",
+    "levelTo": "potw-229",
+    "species": "Houndour",
+    "pokedex": "Around dawn, its ominous howl echoes through the area to announce that this is its territory.",
+    "speed": 65,
+    "eggBase": "potw-228"
+  },
+  "potw-229": {
+    "move": ["Snarl", "Flamethrower"],
+    "spAttack": 110,
+    "spDefense": 80,
+    "hp": 75,
+    "attack": 90,
+    "defense": 50,
+    "type1": "Dark",
+    "species": "Houndoom",
+    "pokedex": "The pungent-smelling flame that shoots from its mouth results from toxins burning in its body.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 95,
+    "eggBase": "potw-228",
+    "eggGroup": "Field",
+    "type2": "Fire"
+  },
+  "potw-230": {
+    "defense": 95,
+    "type1": "Water",
+    "species": "Kingdra",
+    "pokedex": "It stores energy by sleeping at underwater depths at which no other life forms can survive.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 85,
+    "eggBase": "potw-116",
+    "eggGroup": ["Water 1", "Dragon"],
+    "type2": "Dragon",
+    "move": ["Waterfall", "Outrage"],
+    "spAttack": 95,
+    "spDefense": 95,
+    "hp": 75,
+    "attack": 95
+  },
+  "potw-231": {
+    "move": "Bulldoze",
+    "spDefense": 40,
+    "spAttack": 40,
+    "hp": 90,
+    "attack": 60,
+    "levelAt": 25,
+    "defense": 60,
+    "type1": "Ground",
+    "levelTo": "potw-232",
+    "species": "Phanpy",
+    "pokedex": "During the deserted morning hours, it comes ashore where it deftly uses its trunk to take a shower.",
+    "speed": 40,
+    "eggBase": "potw-231",
+    "eggGroup": "Field"
+  },
+  "potw-232": {
+    "pokedex": "Because this Pokémon's skin is so tough, a normal attack won't even leave a scratch on it.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 50,
+    "eggBase": "potw-231",
+    "eggGroup": "Field",
+    "move": "Bulldoze",
+    "spAttack": 60,
+    "spDefense": 60,
+    "hp": 90,
+    "attack": 120,
+    "defense": 120,
+    "type1": "Ground",
+    "species": "Donphan"
+  },
+  "potw-233": {
+    "move": "Tri Attack",
+    "spAttack": 105,
+    "spDefense": 95,
+    "hp": 85,
+    "attack": 80,
+    "defense": 90,
+    "type1": "Normal",
+    "species": "Porygon2",
+    "pokedex": "This manmade Pokémon evolved from the latest technology. It may have unprogrammed reactions.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 60,
+    "eggBase": "potw-137",
+    "eggGroup": "Mineral"
+  },
+  "potw-234": {
+    "eggBase": "potw-234",
+    "eggGroup": "Field",
+    "move": "Stomp",
+    "spAttack": 85,
+    "spDefense": 65,
+    "hp": 73,
+    "attack": 95,
+    "defense": 62,
+    "type1": "Normal",
+    "species": "Stantler",
+    "pokedex": "The round balls found on the fallen antlers can be ground into a powder that aids in sleeping.",
+    "speed": 85
+  },
+  "potw-235": {
+    "hp": 55,
+    "attack": 20,
+    "defense": 35,
+    "type1": "Normal",
+    "species": "Smeargle",
+    "pokedex": "The color of the mysterious fluid secreted from its tail is predetermined for each Smeargle.",
+    "speed": 75,
+    "eggBase": "potw-235",
+    "eggGroup": "Field",
+    "move": "Giga Impact",
+    "spAttack": 20,
+    "spDefense": 45
+  },
+  "potw-236": {
+    "species": "Tyrogue",
+    "pokedex": "To brush up on its fighting skills, it will challenge anyone. It has a very strong competitive spirit.",
+    "move": "Brick Break",
+    "spDefense": 35,
+    "spAttack": 35,
+    "speed": 35,
+    "hp": 35,
+    "attack": 35,
+    "defense": 35,
+    "type1": "Fighting"
+  },
+  "potw-237": {
+    "speed": 70,
+    "eggBase": "potw-236",
+    "eggGroup": "Human-Like",
+    "move": "Triple Kick",
+    "spAttack": 35,
+    "spDefense": 110,
+    "hp": 50,
+    "attack": 95,
+    "defense": 95,
+    "type1": "Fighting",
+    "species": "Hitmontop",
+    "pokedex": "After doing a handstand to throw off the opponent's timing, it presents its fancy kick moves."
+  },
+  "potw-238": {
+    "type2": "Psychic",
+    "move": ["Powder Snow", "Confusion"],
+    "spAttack": 85,
+    "spDefense": 65,
+    "hp": 45,
+    "attack": 30,
+    "levelAt": 30,
+    "defense": 15,
+    "type1": "Ice",
+    "levelTo": "potw-124",
+    "species": "Smoochum",
+    "pokedex": "The sensitivity of its lips develops most quickly. It uses them to try to identify unknown objects.",
+    "speed": 65
+  },
+  "potw-239": {
+    "move": "Discharge",
+    "spAttack": 65,
+    "spDefense": 55,
+    "hp": 45,
+    "attack": 63,
+    "levelAt": 30,
+    "defense": 37,
+    "type1": "Electric",
+    "levelTo": "potw-125",
+    "species": "Elekid",
+    "pokedex": "It loves violent thunder. The space between its horns flickers bluish-white when it is charging energy.",
+    "speed": 95
+  },
+  "potw-240": {
+    "move": "Ember",
+    "spAttack": 55,
+    "spDefense": 55,
+    "hp": 45,
+    "attack": 75,
+    "levelAt": 30,
+    "defense": 37,
+    "type1": "Fire",
+    "levelTo": "potw-126",
+    "species": "Magby",
+    "pokedex": "It naturally spits an 1100-degree flame. It is said when many appear, it heralds a volcanic eruption.",
+    "speed": 83
+  },
+  "potw-241": {
+    "defense": 105,
+    "type1": "Normal",
+    "species": "Miltank",
+    "pokedex": "In order to milk a Miltank, one must have a knack for rhythmically pulling up and down on its udders.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 100,
+    "eggBase": "potw-241",
+    "eggGroup": "Field",
+    "move": "Body Slam",
+    "spAttack": 40,
+    "spDefense": 70,
+    "hp": 95,
+    "attack": 80
+  },
+  "potw-242": {
+    "move": "Hyper Beam",
+    "spAttack": 75,
+    "spDefense": 135,
+    "hp": 255,
+    "attack": 10,
+    "defense": 10,
+    "type1": "Normal",
+    "species": "Blissey",
+    "pokedex": "Biting into one of the delicious eggs that Blissey provides will make everyone around smile with joy.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 55,
+    "eggBase": "potw-113",
+    "eggGroup": "Fairy"
+  },
+  "potw-243": {
+    "species": "Raikou",
+    "pokedex": "This rough Pokémon stores energy in its body, then sweeps across the land, shooting off electricity.",
+    "moveTMs": ["Hyper Beam"],
+    "spDefense": 100,
+    "spAttack": 115,
+    "move": "Thunder",
+    "speed": 115,
+    "hp": 90,
+    "attack": 85,
+    "defense": 75,
+    "type1": "Electric"
+  },
+  "potw-244": {
+    "attack": 115,
+    "defense": 85,
+    "type1": "Fire",
+    "species": "Entei",
+    "pokedex": "This brawny Pokémon courses around the earth, spouting flames hotter than a volcano's magma.",
+    "moveTMs": ["Hyper Beam"],
+    "spDefense": 75,
+    "spAttack": 90,
+    "move": "Fire Fang",
+    "speed": 100,
+    "hp": 115
+  },
+  "potw-245": {
+    "speed": 85,
+    "hp": 100,
+    "attack": 75,
+    "defense": 115,
+    "type1": "Water",
+    "species": "Suicune",
+    "pokedex": "This divine Pokémon blows around the world, always in search of a pure reservoir.",
+    "moveTMs": ["Hyper Beam"],
+    "spDefense": 115,
+    "spAttack": 90,
+    "move": "Hydro Pump"
+  },
+  "potw-246": {
+    "eggBase": "potw-246",
+    "eggGroup": "Monster",
+    "type2": "Ground",
+    "move": ["Stone Edge", "Earthquake"],
+    "spDefense": 50,
+    "spAttack": 45,
+    "hp": 50,
+    "attack": 64,
+    "levelAt": 30,
+    "defense": 50,
+    "type1": "Rock",
+    "levelTo": "potw-247",
+    "species": "Larvitar",
+    "pokedex": "Born deep underground, this Pokémon becomes a pupa after eating enough dirt to make a mountain.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 41
+  },
+  "potw-247": {
+    "species": "Pupitar",
+    "pokedex": "It will not stay still, even while it's a pupa. It already has arms and legs under its solid shell.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 51,
+    "eggBase": "potw-246",
+    "eggGroup": "Monster",
+    "type2": "Ground",
+    "move": ["Stone Edge", "Earthquake"],
+    "spDefense": 70,
+    "spAttack": 65,
+    "hp": 70,
+    "attack": 84,
+    "levelAt": 55,
+    "defense": 70,
+    "type1": "Rock",
+    "levelTo": "potw-248"
+  },
+  "potw-248": {
+    "species": "Tyranitar",
+    "pokedex": "In just one of its mighty hands, it has the power to make the ground shake and mountains crumble.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 61,
+    "eggBase": "potw-246",
+    "eggGroup": "Monster",
+    "type2": "Dark",
+    "move": ["Stone Edge", "Feint Attack"],
+    "spAttack": 95,
+    "spDefense": 100,
+    "hp": 100,
+    "attack": 134,
+    "defense": 110,
+    "type1": "Rock"
+  },
+  "potw-249": {
+    "species": "Lugia",
+    "pokedex": "It has an incredible ability to calm raging storms. It is said that Lugia appears when storms start.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 100,
+    "type2": "Flying",
+    "move": ["Extrasensory", "Aeroblast"],
+    "spAttack": 90,
+    "spDefense": 154,
+    "hp": 106,
+    "attack": 90,
+    "defense": 130,
+    "type1": "Psychic"
+  },
+  "potw-250": {
+    "species": "Ho-Oh",
+    "pokedex": "It will reveal itself before a pure-hearted trainer by shining its bright rainbow-colored wings.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 90,
+    "type2": "Flying",
+    "move": ["Sacred Fire", "Brave Bird"],
+    "spAttack": 110,
+    "spDefense": 154,
+    "hp": 106,
+    "attack": 130,
+    "defense": 90,
+    "type1": "Fire"
+  },
+  "potw-251": {
+    "species": "Celebi",
+    "pokedex": "Revered as a guardian of the forest, Celebi appears wherever beautiful forests exist.",
+    "moveTMs": ["Hyper Beam"],
+    "speed": 100,
+    "type2": "Grass",
+    "move": ["Psychic", "Energy Ball"],
+    "spAttack": 100,
+    "spDefense": 100,
+    "hp": 100,
+    "attack": 100,
+    "defense": 100,
+    "type1": "Psychic"
   }
-  const {eggs, currentBadges} = doc.data();
-
-  for (let i = 0; i < eggs.length; i++) {
-    const egg: Egg = eggs[i]
-    if (egg.species != key) continue
-    if (egg.laid) {
-      const eggDuration = 60 * 60 * 24 * 7; // 1 WEEK
-      const age = Math.floor((new Date().getTime()/1000) - egg.laid);
-      if (age < eggDuration) {
-        status = 'The egg is not moving much.'
-        continue
-      }
-    } else if (egg.hatch) {
-      if (Math.floor((new Date().getTime()/1000)) < egg.hatch) {
-        status = 'The egg is not moving much.'
-        continue
-      }
-    }
-  
-    eggs.splice(i, 1)
-    currentBadges.push(egg.species);
-    await db.collection('users').doc(userId).update({
-      eggs,
-      currentBadges
-    })
-    // Add an item to the items-history collection for stats
-    await db.collection('items-history').add({
-      userId,
-      item: 'incubator',
-      target: egg.species,
-      timestamp: FieldValue.serverTimestamp()
-    })
-    const badgesDoc = await db.collection('badges').doc(egg.species).get()
-    const {species} = badgesDoc.data();
-    const url = Sprite.pkmn(egg.species)
-    return {
-      html: `<img src="${url}" /><br>Your egg hatched into ${species}!`
-    }
-  }
-  throw new functions.https.HttpsError('failed-precondition', status);
-});
-
-exports.shiny_metadata = functions.https.onCall(async (_, __) => {
-  const shinyDoc = await db.collection('test').doc('shiny').get()
-  const {avgDex} = shinyDoc.data()
-  return {
-    avgDex,
-    count: SHINY_LIST.length
-  }
-})
-
-interface FunctionThrowData {pokeball: string, duplicates: boolean}
-
-exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) => {
-  const userId = context.auth.uid
-  const {pokeball, duplicates} = data
-  await gameConfigLoad
-  let currentBadges;
-  let items;
-
-  // Get encounter table
-  const group = ENCOUNTERS[pokeball]
-
-  if (!group) {
-    throw new functions.https.HttpsError('invalid-argument', `Category of Pokemon ${pokeball} is invalid`);
-  }
-
-  const {selectedPokemon, holdItem} = await db.runTransaction(async (transaction) => {
-    const doc = await transaction.get(db.collection('users').doc(userId))
-    if (!doc.exists) {
-      throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
-    }
-
-    const user = doc.data() as UserDoc
-
-    currentBadges = user.currentBadges
-    items = user.items
-    const hiddenItemsFound = user.hiddenItemsFound
-  
-    if (!items[pokeball] || items[pokeball] <= 0) {
-      console.error('No pokeballs found');
-      throw new functions.https.HttpsError('out-of-range', 'No Pokeballs found');
-    }
-    // Check that the player has not captured too many Pokemon.
-    // If they exceed the 1MB doc limit, bad things can happen.
-    if (duplicates && JSON.stringify(user).length > 500 * 1024) {
-      throw new functions.https.HttpsError('out-of-range',
-        'You have caught so many Pokemon, we are worried about them becoming endangered!')
-    }
-  
-    const location = await (async () => {
-      if (user.location) {
-        const doc = await db.collection('locations').doc(user.location).get()
-        return doc.data() as LocationDoc
-      }
-      return undefined
-    })()
-    const now = new Date()
-    const encounter = group(user, now, location)
-  
-    // Only make available Pokemon that the player does not currently have
-    const availablePokemon = duplicates ?
-      encounter.list :
-      encounter.list.filter(i => !currentBadges.includes(i))
-  
-    if (availablePokemon.length === 0) {
-      console.error('No pokemon left to find in this group')
-      throw new functions.https.HttpsError('out-of-range',
-        'Cannot find any Pokemon. Looks like you have caught them all.');
-    }
-  
-    let selectedPokemon = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
-    if (!selectedPokemon) {
-      throw new functions.https.HttpsError('internal', 'Selected Pokemon does not exist'); 
-    }
-    const guaranteedItem = encounter.guaranteedItem(selectedPokemon, now, location)
-
-    // Shiny checker
-    const shiny = SHINY_RATE(hiddenItemsFound) *
-      // Diamond Dust special encounters
-      (location && location.forecast === 'Diamond Dust' ? 3 : 1)
-    if (SHINY_LIST.includes(selectedPokemon) && Math.random() < shiny) {
-      // Oh wow it's a shiny!
-      const badge = Badge.toBadge(selectedPokemon)
-      badge.shiny = true
-      selectedPokemon = Badge.toString(badge)
-    }
-  
-    // Add to database
-    console.log(`Adding ${selectedPokemon}`);
-    currentBadges.push(selectedPokemon)
-  
-    // Remove current ball from inventory
-    console.log(`Remove 1 ${pokeball}`);
-    items[pokeball]--;
-  
-    // Check for random hidden items
-    let holdItem = guaranteedItem // Preload with guaranteed item if available from conditional logic
-    if (Math.random() < HOLD_ITEM_POKEBALL) {
-      // Pickup a Pokeball
-      holdItem = 'pokeball'
-    }
-    // 5% chance to get a hold item
-    if (HOLD_ITEMS[selectedPokemon] && Math.random() < HOLD_ITEM_RATE()) {
-      holdItem = HOLD_ITEMS[selectedPokemon]
-    }
-  
-    // If the user is suspected to be running a script, they will never get a held item
-    if (doc.data().releasedTimes) {
-      if (checkScripting(doc.data().releasedTimes)) {
-        holdItem = undefined
-      }
-    }
-  
-    // Add to bag
-    if (holdItem) {
-      // Hold item!
-      if (items[holdItem]) {
-        items[holdItem]++
-      } else {
-        items[holdItem] = 1
-      }
-    }
-  
-    await transaction.update(doc.ref, {
-      currentBadges,
-      items
-    })
-
-    return {selectedPokemon, holdItem}
-  })
-
-  
-
-  const url = Sprite.pkmn(selectedPokemon)
-  const details = await Utils.getPokemonDetails(selectedPokemon)
-  let html = `<img src="${url}" /><br>
-    You caught a wild ${details.species}!<br>`
-  if (holdItem) {
-    html += `<br>It was holding a <strong>${holdItem}</strong>! You placed it in your bag.<br><br>`
-  }
-  html += `${details.species} was sent to the PC!`
-  const pokedex = `${details.species}'s information was added to the Pokedex:<br>
-    <em>${details.pokedex}</em>
-    `
-  return {
-    html, pokedex
-  }
-})
-
-const MAX_LENGTH = 5
-const THRESHOLD = 60000 // 1 min
-export function checkScripting(releasedTimes) {
-  if (releasedTimes && releasedTimes.length >= MAX_LENGTH) {
-    const lastReleaseDate = new Date(releasedTimes[MAX_LENGTH - 1])
-    const now = new Date()
-    if ((lastReleaseDate.getTime() + 1000 * 60 * 60 * 24 * 7) < now.getTime()) {
-      return false // This is at least a week old, let them slide
-    }
-    let avg = (releasedTimes[MAX_LENGTH - 1] - releasedTimes[0]) / (releasedTimes.length - 1)
-    if (avg < THRESHOLD) {
-      return true
-    }
-  }
-  return false
 }
 
-const RELEASE_ULTRA = [ 'potw-003', 'potw-006', 'potw-009', 'potw-012', 'potw-015', 'potw-018',  'potw-031',
-            'potw-034', 'potw-065', 'potw-068', 'potw-071', 'potw-076', 'potw-094', 'potw-122', 'potw-123',
-            'potw-124', 'potw-125', 'potw-126', 'potw-144', 'potw-145', 'potw-146', 'potw-148', 'potw-149',
-            'potw-150', 'potw-151', 'potw-154', 'potw-157', 'potw-160', 'potw-181', 'potw-189', 'potw-242', 'potw-243',
-            'potw-244', 'potw-245', 'potw-248', 'potw-249', 'potw-250', 'potw-251',
-          ]
-
-const RELEASE_GREAT = [ 'potw-002', 'potw-005', 'potw-008', 'potw-011', 'potw-014', 'potw-017', 'potw-020', 'potw-022',
-            'potw-025', 'potw-026', 'potw-030', 'potw-033', 'potw-037', 'potw-044', 'potw-045', 'potw-047', 'potw-049',
-            'potw-053', 'potw-055', 'potw-059', 'potw-062', 'potw-064', 'potw-067', 'potw-070', 'potw-078', 'potw-080',
-            'potw-082', 'potw-083', 'potw-085', 'potw-091', 'potw-093', 'potw-097', 'potw-103', 'potw-105', 'potw-106',
-            'potw-107', 'potw-108', 'potw-112', 'potw-113', 'potw-114', 'potw-115', 'potw-119', 'potw-121', 'potw-130', 'potw-134',
-            'potw-135', 'potw-136', 'potw-137', 'potw-138', 'potw-139', 'potw-140', 'potw-141', 'potw-142', 'potw-143',
-            'potw-147', 'potw-153', 'potw-156', 'potw-159', 'potw-169', 'potw-171', 'potw-176', 'potw-180', 'potw-182', 'potw-185',
-            'potw-186', 'potw-188', 'potw-192', 'potw-195', 'potw-196', 'potw-197', 'potw-199', 'potw-205', 'potw-208',
-            'potw-210', 'potw-212', 'potw-217', 'potw-219', 'potw-221', 'potw-229', 'potw-230', 'potw-233', 'potw-237',
-            'potw-247',
-          ]
-
-const RELEASE_DEADLINE = 1000 * 60 * 60 // 1 Hour
-exports.release = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
-  const pokemon = data.pokemon
-
-  // if (data.pokemon.length > 500) {
-  //   throw new functions.https.HttpsError('failed-precondition',
-  //         `You are releasing >500 Pokemon at once! This can create issues. See b/148856653.`)
-  // }
-
-  return await db.runTransaction(async (t) => {
-    const receivedItems = []
-    const userRef = db.collection('users').doc(userId)
-    const doc = await t.get(userRef)
-    if (!doc.exists) {
-      throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
-    }
-
-    const releasedLog = await t.get(userRef.collection('adventureLog').doc('released'))
-    if (releasedLog.exists) {
-      const releasedDoc = releasedLog.data() as ReleasedDoc
-      const timeDiff = Date.now() - releasedDoc.releasedTime
-      const minutes = Math.ceil((RELEASE_DEADLINE - timeDiff) / (1000 * 60)) // MS -> Min
-      if (timeDiff < RELEASE_DEADLINE) {
-        throw new functions.https.HttpsError('failed-precondition',
-          `You should wait a bit longer before doing this, maybe in ${minutes} minutes.`)
-      }
-    }
-
-    const {currentBadges, items, releasedBadges} = doc.data() as UserDoc
-
-    for (const badgeId of pokemon) {
-      if (!currentBadges.includes(badgeId)) {
-        throw new functions.https.HttpsError('invalid-argument',
-          `User does not have Pokemon ${badgeId}`);
-      }
-      const spliceIndex = currentBadges.indexOf(badgeId)
-      currentBadges.splice(spliceIndex, 1)
-      const item = (() => {
-        const badgeString = Badge.toSimpleString(badgeId)
-        if (RELEASE_ULTRA.includes(badgeString)) {
-          return 'ultraball'
-        } 
-        if (RELEASE_GREAT.includes(badgeString)) {
-          return 'greatball'
-        }
-        return 'pokeball'
-      })()
-      if (item) {
-        receivedItems.push(item)
-        if (items[item]) {
-          items[item]++
-        } else {
-          items[item] = 1
-        }
-      }
-    }
-    console.log('Release', pokemon, receivedItems, items)
-    await t.update(userRef, {
-      currentBadges,
-      items
-    })
-
-    const uniqueReleases = new Set()
-    if (!releasedLog.exists && releasedBadges && releasedBadges.length) {
-      // Migration from old to new
-      releasedBadges.forEach(badge => {
-        uniqueReleases.add(badge)
-      })
-      await t.set(releasedLog.ref, {
-        count: releasedBadges.length,
-        releasedBadges: Array.from(uniqueReleases)
-      })
-      // Clear out user reference since we've migrated
-      await t.update(userRef, {
-        releasedBadges: []
-      })
-      console.log('Migrated releases to adventure log')
-    } else if (releasedLog.exists) {
-      // Append to current set
-      const releasedBadgeSet = releasedLog.data().releasedBadges
-      releasedBadgeSet.forEach(badge => {
-        uniqueReleases.add(badge)
-      })
-      for (const species of pokemon) {
-        uniqueReleases.add(species)
-      }
-      await t.update(releasedLog.ref, {
-        releasedBadges: Array.from(uniqueReleases),
-        count: FieldValue.increment(pokemon.length),
-        releasedTime: Date.now()
-      })
-    } else {
-      // Generate adventure log
-      for (const species of pokemon) {
-        uniqueReleases.add(species)
-      }
-      await t.set(releasedLog.ref, {
-        releasedBadges: Array.from(uniqueReleases),
-        count: FieldValue.increment(pokemon.length),
-        releasedTime: Date.now()
-      })
-    }
-
-    if (receivedItems.length) {
-      if (receivedItems.length === 1) {
-        const item = receivedItems[0]
-        return {
-          html: `${Sprite.img(Sprite.item(item))}<br>
-            You said good-bye to your Pokemon.
-            As you did, you found a <b>${item}</b> and placed it in your bag.`
-        }
-      } else if (receivedItems.length < 10) {
-        return {
-          html: `You said farewell to your Pokemon.
-            As you did, you found some treasure and placed the items in your bag.<br><br>
-            ${receivedItems.map(item => Sprite.img(Sprite.item(item))).join('')}`
-        }
-      } else {
-        // Create a Map of your items and their counts
-        const itemMap = new Map()
-        receivedItems.forEach(item => itemMap.has(item)
-            ? itemMap.set(item, itemMap.get(item) + 1) : itemMap.set(item, 1)
-        )
-        return {
-          html: `You thanked your Pokemon and let them move along.
-            As you stared off into the sunset, you found some treasure bag.<br><br>
-            ${Sprite.img(Sprite.item('pokeball'))} x${itemMap.get('pokeball') || 0}<br>
-            ${Sprite.img(Sprite.item('greatball'))} x${itemMap.get('greatball') || 0}<br>
-            ${Sprite.img(Sprite.item('ultraball'))} x${itemMap.get('ultraball') || 0}`
-        }
-      }
-    } else {
-      return {
-        html: `You said good-bye to your Pokemon.`
-      }
-    }
-  })
-})
+export const get = (id: string) => {
+  // const badge = Badge.toBadge(id)
+  const baseDoc = datastore[Badge.toSimpleString(id)]
+  return baseDoc
+}

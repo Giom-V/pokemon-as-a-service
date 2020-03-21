@@ -459,24 +459,14 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { randomItem } from './utils'
 import { Badge } from './badge';
+import * as Pkmn from './pokemon'
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 
 async function matchup(players: string[], heldItems: string[], opponents: string[], oppoHeld: string[]): Promise<ExecuteLog> {
-  const playerDocs: FirebaseFirestore.DocumentSnapshot[] = []
-  const oppoDocs: FirebaseFirestore.DocumentSnapshot[] = []
 
-  for (const player of players) {
-    const pkmn = await db.collection('badges').doc(player).get()
-    playerDocs.push(pkmn)
-  }
-  for (const oppo of opponents) {
-    const pkmn = await db.collection('badges').doc(oppo).get()
-    oppoDocs.push(pkmn)
-  }
-
-  const playerPokemon = playerDocs.map((doc, index) => {
-    const data = {...doc.data()} as PokemonDoc
+  const playerPokemon = players.map((id, index) => {
+    const data = {...Pkmn.get(id)} as PokemonDoc
     const pkmn: Pokemon = {...data,
       fainted: false,
       totalHp: (data.hp || 50) * 4,
@@ -497,8 +487,8 @@ async function matchup(players: string[], heldItems: string[], opponents: string
     return pkmn
   })
 
-  const opponentPokemon = oppoDocs.map((doc, index) => {
-    const data = {...doc.data()} as PokemonDoc
+  const opponentPokemon = opponents.map((id, index) => {
+    const data = {...Pkmn.get(id)} as PokemonDoc
     const pkmn: Pokemon = {...data,
       fainted: false,
       totalHp: (data.hp || 50) * 4,
@@ -949,8 +939,8 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
     console.log('Top Pkmn', topPokemon)
 
     for (let i = 0; i < topPokemon.length; i++) {
-      const doc = await db.collection('badges').doc(topPokemon[i]).get()
-      topPokemon[i] = doc.data().species
+      const {species} = Pkmn.get(topPokemon[i])
+      topPokemon[i] = species
     }
 
     winsWeekly[Symbol.iterator] = function* () {

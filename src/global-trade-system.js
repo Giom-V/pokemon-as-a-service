@@ -17,7 +17,7 @@ import '@polymer/paper-item/paper-item.js';
 import './shared-styles.js';
 import { Badge } from './badge.js'
 import './trade-card.js';
-import { getPokemonStorage } from './utils.js';
+import * as Pkmn from './pokemon'
 /**
  * IMPORTANT:
  *   When applying a new install of CEL,
@@ -295,9 +295,8 @@ class GlobalTradeSystem extends PolymerElement {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
-    this.pokemon = await getPokemonStorage(this.db)
     // Populate the datalist for autocomplete
-    this.availablePokemonList = this._createAvailablePokemonList(this.pokemon);
+    this.availablePokemonList = this._createAvailablePokemonList();
     this.$.listings.addEventListener('transaction complete', () => this._loadGts());
     this.$.listings.addEventListener('open trade card menu dialog',
         (e) => this._openTradeCardDialog(e));
@@ -315,7 +314,7 @@ class GlobalTradeSystem extends PolymerElement {
     if (data.settings && data.settings.pokeindex) {
       this.currentBadges.sort()
     }
-    this.$.pokemon.update(data, this.pokemon)
+    this.$.pokemon.update(data)
     this.$.bag.update(data)
   }
 
@@ -441,7 +440,7 @@ class GlobalTradeSystem extends PolymerElement {
       this.$['listings-cel'].style.display = 'none'
     }
 
-    this.set('pokemonList',  this._createPokemonList(this.currentBadges, this.pokemon));
+    this.set('pokemonList',  this._createPokemonList(this.currentBadges));
     this.gtsData = querySnapshot.map(gtsEntry => {
       const lfMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.data.lookingForId);
       const seekMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.data.speciesId);
@@ -470,9 +469,9 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   _createPokemonList(currentBadges, pokemon){
-    return currentBadges.map(id=>({
+    return currentBadges.map(id => ({
       id,
-      data: pokemon[id],
+      data: Pkmn.get(id),
     }));
   }
 
@@ -615,11 +614,17 @@ class GlobalTradeSystem extends PolymerElement {
     }
   }
 
-  _createAvailablePokemonList(pokemon) {
-    return Object.entries(pokemon).map(([id, data])=>({
-      id,
-      label: this._getSpeciesLabel(data.species, id),
-    }));
+  _createAvailablePokemonList() {
+    const list = []
+    Object.entries(Pkmn.datastore).forEach(([id, data]) => {
+      list.push({
+        id, label: this._getSpeciesLabel(data.species, id)
+      }, {
+        id: `${id}-shiny`,
+        label: `${this._getSpeciesLabel(data.species, id)} (shiny)`
+      })
+    })
+    return list
   }
 
   async connectedCallback() {

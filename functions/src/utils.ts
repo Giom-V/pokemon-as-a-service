@@ -1,10 +1,7 @@
-import * as admin from 'firebase-admin'
+import * as Pkmn from './pokemon'
 
-const db = admin.firestore()
-
-export const getPokemonDetails = async (key: string) => {
-  const doc = await db.collection('badges').doc(key).get()
-  const {species, pokedex} = doc.data();
+export const getPokemonDetails = (key: string) => {
+  const {species, pokedex} = Pkmn.get(key)
   return {species, pokedex}
 }
 

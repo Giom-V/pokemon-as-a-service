@@ -20,6 +20,7 @@ import {
 } from './game-config'
 import * as Utils from './utils'
 import * as Sprite from './sprites'
+import * as Pkmn from './pokemon'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -196,8 +197,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
         hiddenItemsFound,
         items
       })
-      const badgeDoc = await db.collection('badges').doc(pokemon).get()
-      const {species} = badgeDoc.data()
+      const {species} = Pkmn.get(pokemon)
       console.log(pokemon)
 
       // Come up with a nice visual to show the player

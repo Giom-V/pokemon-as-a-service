@@ -12,6 +12,7 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import {Badge} from './badge.js';
 import * as Sprite from './sprites.js';
+import * as Pkmn from './pokemon'
 
 class PokemonPicker extends PolymerElement {
   static get template() {
@@ -68,7 +69,7 @@ class PokemonPicker extends PolymerElement {
   }
 
   title(key) {
-    return this.pokemon[key].species
+    return Pkmn.get(key).species
   }
 
   handleClick(ev) {
@@ -114,15 +115,12 @@ class PokemonPicker extends PolymerElement {
     }
   }
 
-  update(data, pokemon) {
+  update(data) {
     const {currentBadges} = data;
-    this.pokemon = pokemon;
     this.currentBadges = []
     currentBadges.forEach(badge => {
-      if (!this.pokemon[badge]) {
+      if (!Pkmn.get(badge)) {
         console.warn(`Pokemon ${badge} does not exist`)
-        // If this happens, we should regenerate the local db cache
-        localStorage.dbCache = 0 // Resets the last date, forcing a resync
         return
       }
       this.currentBadges.push({

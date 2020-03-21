@@ -83,7 +83,7 @@ export interface PokemonDoc {
   spDefense: number
   speed: number
   move: string | string[]
-  moveSupport: string
+  moveSupport?: string
   moveTMs?: string[]
 }
 

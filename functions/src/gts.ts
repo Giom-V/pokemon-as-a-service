@@ -4,6 +4,7 @@ import { ItemEntry } from './items'
 import { Badge } from './badge'
 import { UserDoc } from './db-types';
 import { randomItem } from './utils';
+import * as Pkmn from './pokemon'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -278,12 +279,11 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', `Pokemon requires a speciesId`)
   }
 
-  const lookingForDoc = await db.collection('badges').doc(lookingForId).get()
-  if (!lookingForDoc.exists) {
+  if (!Pkmn.get(lookingForId)) {
     console.error('Looking for error')
     throw new functions.https.HttpsError('invalid-argument', `Pokemon ${lookingForId} does not exist`)
   }
-  const lookingFor = `${lookingForDoc.data().species} ${Badge.toExtraLabel(lookingForId)}`
+  const lookingFor = `${Pkmn.get(lookingForId).species} ${Badge.toExtraLabel(lookingForId)}`
 
   const doc = await db.collection('users').doc(userId).get()
   if (!doc.exists) {
@@ -293,12 +293,11 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
   const {currentBadges, items} = doc.data();
   console.log(userId, currentBadges, lookingFor)
 
-  const speciesDoc = await db.collection('badges').doc(speciesId).get()
-  if (!speciesDoc.exists) {
+  if (!Pkmn.get(speciesId)) {
     console.error('Offering error')
     throw new functions.https.HttpsError('invalid-argument', `Pokemon ${speciesId} does not exist`)
   }
-  const species = speciesDoc.data().species
+  const species = Pkmn.get(speciesId).species
 
   if (!currentBadges.includes(speciesId)) {
     console.error('User does not have mon')

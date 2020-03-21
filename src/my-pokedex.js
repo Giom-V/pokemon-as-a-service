@@ -11,9 +11,10 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import { Badge } from './badge.js';
-import { getPokemonStorage, openPokedex } from './utils.js';
+import { openPokedex } from './utils.js';
 import * as Sprite from './sprites.js';
 import { SHINY_KANTO, SHINY_JOHTO, SHINY_LIST_ALL } from './shiny';
+import * as Pkmn from './pokemon';
 
 class MyPokedex extends PolymerElement {
   static get template() {
@@ -103,12 +104,12 @@ class MyPokedex extends PolymerElement {
     this.$[`${region}-pokemon`].querySelector(`#badge-${badge}`).classList.remove('uncaught')
     this.$[`${region}-pokemon`].querySelector(`#badge-${badge}`).onclick = (event) => {
       if (event.path[1].classList.contains('uncaught')) return;
-      openPokedex(badge, this.pokemon, this.currentBadges);
+      openPokedex(badge, undefined, this.currentBadges);
     }
-    if (!this.pokemon[badge]) {
+    if (!Pkmn.get(badge)) {
       console.warn(`Pokemon ${badge} is not defined`)
     } else {
-      this.$[`${region}-pokemon`].querySelector(`#badge-${badge} img`).alt = this.pokemon[badge].species
+      this.$[`${region}-pokemon`].querySelector(`#badge-${badge} img`).alt = Pkmn.get(badge).species
     }
   }
 
@@ -125,7 +126,9 @@ class MyPokedex extends PolymerElement {
 
     if (invalidList !== undefined) {
       invalidList.forEach(badge => {
-        this.$[`card`].querySelector(`#badge-${badge}`).classList.remove('invalid')
+        window.requestAnimationFrame(() => {
+          this.$[`card`].querySelector(`#badge-${badge}`).classList.remove('invalid')
+        })
       })
     }
 
@@ -156,6 +159,11 @@ class MyPokedex extends PolymerElement {
     }
 
     if (data.settings.flagPokedex2) {
+      // Load living dex
+      this.updatePokedexDisplay(this.currentBadges.map(badgeId => {
+        return Badge.toBadge(badgeId).id
+      }))
+      // Prepare view
       this.$['dex-view'].style.display = 'initial'
       this.$['dex-view-label'].style.display = 'initial'
       this.$['living-dex-toggle'].style.display = 'none'
@@ -169,8 +177,10 @@ class MyPokedex extends PolymerElement {
 
           SHINY_LIST_ALL.forEach(badge => {
             const id = Badge.toBadge(badge).id.toString().padStart(3, '0')
-            this.$[`card`].querySelector(`#badge-${badge} img`).src =
-                Sprite.pkmn(`potw-${id}-shiny`)
+            window.requestAnimationFrame(() => {
+              this.$[`card`].querySelector(`#badge-${badge} img`).src =
+                  Sprite.pkmn(`potw-${id}-shiny`)
+            })
           })
           // Perform shiny dex read
           this.readShinydex()
@@ -180,8 +190,13 @@ class MyPokedex extends PolymerElement {
           this.$['total-johto'].innerText = 100
           SHINY_LIST_ALL.forEach(badge => {
             const id = Badge.toBadge(badge).id.toString().padStart(3, '0')
-            this.$[`card`].querySelector(`#badge-${badge} img`).src =
-                Sprite.pkmn(`potw-${id}`)
+            if (id === '139') {
+              console.log(id, this.$[`card`], this.$[`card`].querySelector(`#badge-${badge}`))
+            }
+            window.requestAnimationFrame(() => {
+              this.$[`card`].querySelector(`#badge-${badge} img`).src =
+                  Sprite.pkmn(`potw-${id}`)
+            })
           })
         }
 
@@ -234,11 +249,11 @@ class MyPokedex extends PolymerElement {
         `</div>`
 
       const badge = `potw-${id}`
-      if (!this.pokemon[badge]) {
+      if (!Pkmn.get(badge)) {
         console.warn(`Badge ${badge} DNE`)
       }
       window.requestAnimationFrame(() => {
-        this.$[`${region}-pokemon`].querySelector(`#badge-${badge} img`).alt = this.pokemon[badge].species
+        this.$[`${region}-pokemon`].querySelector(`#badge-${badge} img`).alt = Pkmn.get(badge).species
       })
     }
     this.$[`${region}-pokemon`].innerHTML = regionBadgeHtml;
@@ -248,7 +263,6 @@ class MyPokedex extends PolymerElement {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
-    this.pokemon = await getPokemonStorage(this.db)
 
     this.generatePokedexBadges('kanto', 1, 151)
     this.generatePokedexBadges('johto', 152, 251)

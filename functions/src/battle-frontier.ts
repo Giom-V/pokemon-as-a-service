@@ -7,6 +7,7 @@ import { typeMatchup } from './battle/matchup';
 import { Movepool } from './battle/movepool';
 import { BATTLE_TIERS } from './battle-tiers';
 import { PokemonDoc } from './db-types'
+import * as Pkmn from './pokemon'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -337,10 +338,8 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
   const lastMatch = querySnapshot.docs[0]
   const opponent = lastMatch.data().species
 
-  const speciesDoc = await db.collection('badges').doc(species).get()
-  const speciesPkmn = speciesDoc.data() as PokemonDoc
-  const opponentDoc = await db.collection('badges').doc(opponent).get()
-  const opponentPkmn = opponentDoc.data() as PokemonDoc
+  const speciesPkmn = Pkmn.get(species)
+  const opponentPkmn = Pkmn.get(opponent)
 
   if (speciesPkmn.move === 'Transform' && opponentPkmn.move === 'Transform') {
     // The move fails!
@@ -568,8 +567,8 @@ exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onR
     .map(entry => entry[0])
 
   for (let i = 0; i < topPokemon.length; i++) {
-    const doc = await db.collection('badges').doc(topPokemon[i]).get()
-    topPokemon[i] = doc.data().species
+    const {species} = Pkmn.get(topPokemon[i])
+    topPokemon[i] = species
   }
 
   winsWeekly[Symbol.iterator] = function* () {
