@@ -39,23 +39,37 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   // Get all locations
   const locations = await db.collection('locations').get()
   const todaySeason = season(new Date())
-  const promises = []
+  const locationMap = {}
   // For each weather, compute its forecast
   locations.docs.forEach(locDoc => {
+    if (locDoc.id === '_forecast') return
     const location = locDoc.data() as LocationDoc
     // Potential weather for today
     const weatherMap = location[`weather${todaySeason}`]
     // Weather prediction
     const forecast = getForecast(weatherMap)
+    locationMap[locDoc.id] = {
+      label: location.label,
+      terrain: location.terrain,
+      region: location.region,
+      forecast,
+      weather: {
+        spring: location.weatherSpring,
+        summer: location.weatherSummer,
+        autumn: location.weatherAutumn,
+        winter: location.weatherWinter,
+      }
+    }
     // Apply additional logic for niche events
-    // Update forecast
-    promises.push(locDoc.ref.update({ forecast }))
   })
-  return await promises
+  // Update forecast in a single doc for cache purposes
+  await db.collection('locations').doc('_forecasts').set(locationMap)
 })
 
-export const location_list = functions.https.onCall(async (data, context) => {
-  const locations = await db.collection('locations').get()
+export const location_list = functions.https.onCall(async (_, __) => {
+  const locations = await db.collection('locations').doc('_forecasts').get()
+  // const locations = await db.collection('locations').get()
+  const docs = Object.entries(locations.data())
   return {
     season: season(new Date()),
     events: {
@@ -63,10 +77,9 @@ export const location_list = functions.https.onCall(async (data, context) => {
       'Clefairy dancing': moonstoneEvent(),
       "It's Friday": new Date().getDay() === 5,
     },
-    locations: locations.docs.map(locationDoc => {
-      const data = locationDoc.data() as LocationDoc
+    locations: docs.map(([key, data]) => {
       return {
-        key: locationDoc.id,
+        key,
         label: data.label,
         terrain: data.terrain,
         region: data.region,
