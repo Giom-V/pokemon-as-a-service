@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { SHINY_LIST } from './shiny';
+import { SHINY_LIST, SHINY_LIST_ALL } from './shiny';
 import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, SHINY_CHARM } from './game-config';
 import { UserDoc, HiddenItemDoc } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
@@ -51,7 +51,6 @@ async function listMajors(auth) {
   const timestamp = new Date();
 
   const validBadges = [
-    'potw-012-shiny',
     'potw-201-a',
     'potw-201-b',
     'potw-201-c',
@@ -78,7 +77,7 @@ async function listMajors(auth) {
     'potw-201-x',
     'potw-201-y',
     'potw-201-z',
-    ...SHINY_LIST.map(simple => `${simple}-shiny`)
+    ...SHINY_LIST_ALL.map(simple => `${simple}-shiny`)
   ]
   for (let i = 1; i <= 251; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
@@ -447,8 +446,8 @@ exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 1-7 */1 
   return `OK, recycled for ${promises.length} users`
 })
 
-// Run every Friday
-exports.admin_shiny_charm_cron = functions.pubsub.schedule('0 0 * * 5').onRun(async (_) => {
+// Run every Friday, 3am
+exports.admin_shiny_charm_cron = functions.pubsub.schedule('0 3 * * 5').onRun(async (_) => {
   const users = await db.collection('users').get()
   let pokedexSum = 0
   let pokedexCount = 0
