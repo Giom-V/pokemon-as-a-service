@@ -24,6 +24,12 @@ export const SHINY_LIST_KANTO = [
   'potw-026',  // Raichu
   'potw-027',  // Sandshrew
   'potw-028',  // Sandslash
+  'potw-029',  // Nidoran F
+  'potw-030',  // Nidorina
+  'potw-031',  // Nidoqueen
+  'potw-032',  // Nidoran M
+  'potw-033',  // Nidorino
+  'potw-034',  // Nidoking
   'potw-035',  // Clefairy
   'potw-036',  // Clefable
   'potw-037',  // Vulpix
@@ -153,10 +159,12 @@ export const SHINY_LIST_JOHTO = [
   'potw-172',  // Pichu
   'potw-173',  // Cleffa
   'potw-174',  // Igglybuff
+  'potw-175', 'potw-176', 'potw-177', 'potw-178',
   'potw-179',  // Mareep
   'potw-180',  // Flaafy
   'potw-181',  // Ampharos
   'potw-182',  // Bellossom
+  'powt-183', 'potw-184',
   'potw-185',  // Sudowoodo
   'potw-186',  // Politoed
   'potw-187',  // Hoppip
@@ -180,17 +188,22 @@ export const SHINY_LIST_JOHTO = [
   'potw-206',  // Dunsparce
   'potw-207',  // Gligar
   'potw-208',  // Steelix
+  'potw-209', 'potw-210',
   'potw-211',  // Qwilfish
   'potw-212',  // Scizor
   'potw-213',  // Shuckle
   'potw-214',  // Heracross
   'potw-215',  // Sneasel
+  'potw-216', 'potw-217',
   'potw-218',  // Slugma
   'potw-219',  // Magcargo
+  'potw-220', 'potw-221',
   'potw-222',  // Corsola
+  'potw-223', 'potw-224',
   'potw-225',  // Delibird
   'potw-226',  // Mantine
   'potw-227',  // Skarmory
+  'potw-228', 'potw-229',
   'potw-230',  // Kingdra
   'potw-231',  // Phanpy
   'potw-232',  // Donphan
@@ -214,12 +227,19 @@ export const SHINY_LIST = [
   ...SHINY_LIST_JOHTO
 ]
 
-export const SHINY_KANTO = SHINY_LIST_KANTO.length + 3
-export const SHINY_JOHTO = SHINY_LIST_JOHTO.length
+export const SHINY_KANTO = SHINY_LIST_KANTO.length + 8
+export const SHINY_JOHTO = SHINY_LIST_JOHTO.length + 15
 
 export const SHINY_LIST_ALL = [
   ...SHINY_LIST,
   'potw-010',  // Caterpie
   'potw-011',  // Metapod
   'potw-012',  // Butterfree
+  'potw-144',  // Articuno
+  'potw-145',  // Zapdos
+  'potw-146',  // Moltres
+  'potw-150',  // Mewtwo
+  'potw-151',  // Mew
+  'potw-152', 'potw-153', 'potw-154', 'potw-155', 'potw-156', 'potw-157', 'potw-158', 'potw-159', 'potw-160',
+  'potw-243', 'potw-244', 'potw-245', 'potw-249', 'potw-250', 'potw-251',
 ]

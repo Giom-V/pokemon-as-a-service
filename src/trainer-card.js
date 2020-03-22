@@ -128,7 +128,7 @@ class TrainerCard extends PolymerElement {
           </paper-toggle-button>
 
           <paper-toggle-button id="flag-search2">
-            Filter with Common Expression Language (Highly Experimental)
+            Filter with Common Expression Language (Experimental)
           </paper-toggle-button>
         </p>
       </div>
