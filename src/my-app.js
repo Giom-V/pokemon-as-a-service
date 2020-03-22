@@ -131,6 +131,7 @@ class MyApp extends PolymerElement {
             <a name="daycare" href="[[rootPath]]daycare">Day Care</a>
             <a name="battle-box" href="[[rootPath]]battle-box">Battle Box</a>
             <a name="battle-stadium" href="[[rootPath]]battle-stadium">Battle Stadium</a>
+            <a name="raids" href="[[rootPath]]raids">Raids</a>
             <a name="trainer" href="[[rootPath]]trainer">Trainer Card</a>
             <!-- <a name="trainer-list" href="[[rootPath]]trainer-list">&emsp;Trainer List</a> -->
             <a name="about" href="[[rootPath]]about">About</a>
@@ -161,6 +162,7 @@ class MyApp extends PolymerElement {
             <game-corner-lottery id="page-lottery" name="lottery"></game-corner-lottery>
             <battle-frontier-box id="page-battle-box" name="battle-box"></battle-frontier-box>
             <battle-stadium id="page-battle-stadium" name="battle-stadium"></battle-stadium>
+            <battle-raids id="page-raids" name="raids"></battle-raids>
             <trainer-card id="page-trainer" name="trainer"></trainer-card>
             <trainer-list id="page-trainer-list" name="trainer-list"></trainer-list>
             <about-app name="about"></about-app>
@@ -219,6 +221,7 @@ class MyApp extends PolymerElement {
         'about',
         'dowsing',
         'daycare',
+        'raids',
       ].indexOf(page) !== -1) {
       this.page = page;
     } else if (!page.includes('__')) {
@@ -271,6 +274,9 @@ class MyApp extends PolymerElement {
         break;
       case 'battle-stadium':
         import('./battle-stadium.js');
+        break;
+      case 'raids':
+        import('./battle-raids.js');
         break;
       case 'pokedex':
         import('./my-pokedex.js');
@@ -361,6 +367,9 @@ class MyApp extends PolymerElement {
     }
     if (this.$['page-battle-stadium'].updatePokemon) {
       this.$['page-battle-stadium'].updatePokemon(data);
+    }
+    if (this.$['page-raids'].updatePokemon) {
+      this.$['page-raids'].updatePokemon(data);
     }
     if (this.$['page-day-care'].updatePokemon) {
       this.$['page-day-care'].updatePokemon(data);

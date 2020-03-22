@@ -1,0 +1,407 @@
+/**
+ * @license
+ * Copyright (c) 2016 The Polymer Project Authors. All rights reserved.
+ * This code may only be used under the BSD style license found at http://polymer.github.io/LICENSE.txt
+ * The complete set of authors may be found at http://polymer.github.io/AUTHORS.txt
+ * The complete set of contributors may be found at http://polymer.github.io/CONTRIBUTORS.txt
+ * Code distributed by Google as part of the polymer project is also
+ * subject to an additional IP rights grant found at http://polymer.github.io/PATENTS.txt
+ */
+
+import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
+import './shared-styles.js';
+import * as Sprite from './sprites.js'
+import * as Pkmn from './pokemon'
+import './hp-bar'
+
+class BattleRaids extends PolymerElement {
+  static get template() {
+    return html`
+      <style include="shared-styles">
+        :host {
+          display: block;
+          padding: 10px;
+        }
+
+        paper-button {
+            background-color: red;
+            color: white;
+            font-size: 10pt;
+        }
+
+        paper-button[disabled] {
+          background-color: #999;
+        }
+
+        .badge {
+            margin: 8px;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .selected {
+            border: solid 1px #555;
+        }
+
+        #match-species, #hpbar-species {
+          margin-right: 300px;
+        }
+
+        #hpbar-species, #hpbar-opponent {
+          display: inline-block;
+          border: solid 1px #555;
+          width: 48px;
+          height: 6px;
+        }
+
+        #hp-species, #hp-opponent {
+          background-color: green;
+          height: 6px;
+        }
+
+        #match-spoiler {
+          font-weight: bold;
+        }
+
+        #match-log {
+          margin-top: 48px;
+          font-size: 10pt;
+          font-family: monospace;
+          background: #efefef;
+          padding-top: 8px;
+          padding-left: 8px;
+          padding-bottom: 16px;
+          width: 400px;
+        }
+
+        #join, #results {
+          display: none;
+        }
+
+        :host(.complete) #join,
+        :host(.complete) #results
+        {
+          display: none;
+        }
+        :host(.create) #preliminary,
+        {
+          display: block;
+        }
+
+        :host(.join) #preliminary,
+        :host(.join) #results
+        {
+          display: none;
+        }
+        :host(.join) #join {
+          display: block;
+        }
+
+        :host(.complete) #preliminary,
+        :host(.complete) #join
+        {
+          display: none;
+        }
+        :host(.complete) #results
+        {
+          display: block;
+        }
+
+        .classified {
+          filter: contrast(0);
+          opacity: 1;
+          cursor: initial;
+          width: 120px;
+          margin-top: 12px;
+          margin-left: 8px;
+          image-rendering: pixelated;
+        }
+
+        .not-classified {
+          cursor: initial;
+          width: 120px;
+          margin-top: 12px;
+          margin-left: 8px;
+          image-rendering: pixelated;
+        }
+
+        img.small {
+          width: 24px;
+        }
+
+        #share {}
+
+        .uppercase {
+          text-transform: uppercase;
+        }
+
+        .center {
+          text-align: center;
+        }
+      </style>
+
+      <div>
+
+      <div class="card" id="preliminary">
+        <h1>Raid Battles</h1>
+        <p>
+            Raids are challenging battles where multiple trainers must cooperate
+            to defeat a powerful Pokemon, whose powers have been pushed to the
+            limit.
+        </p>
+        <p>
+            A host is able to create a raid and share it with others. All trainers
+            can then select a Pokemon to use against the boss. When everyone is
+            ready, the host is able to start the raid.
+        </p>
+        <p>
+            A host can only create one raid every so often, but anyone can participate
+            a number of times. Victors can receive a number of rewards and may
+            be able to catch the Pokemon. This Pokemon can often be rarer than
+            would be encountered in the wild.
+        </p>
+        <br><small>Good for 2-3 players</small><br>
+        <paper-button raised id="raid-create-1">Create a 1-Star Raid</paper-button>
+        <br><small>Good for 3-5 players</small><br>
+        <paper-button raised id="raid-create-2">Create a 2-Star Raid</paper-button>
+        <br><small>Good for 5-8 players</small><br>
+        <paper-button raised id="raid-create-3">Create a 3-Star Raid</paper-button>
+        <br><small>Good for 8-12 players</small><br>
+        <paper-button raised id="raid-create-4">Create a 4-Star Raid</paper-button>
+        <br><small>Good for 12-20 players</small><br>
+        <paper-button raised id="raid-create-5">Create a 5-Star Raid</paper-button>
+        
+        <div id="raid-create-msg"></div>
+      </div>
+
+      <div class="card" id="join">
+        <img class="classified" src="{{bossSprite}}" /><br>
+        <small>{{stars}} &emsp; &emsp; <b>Type</b>: {{types}}</small><br>
+        <small>You are in {{location}}</small>
+        <br><br>
+        A raid Pokemon has been found!<br><b id="share">Share</b> this with your teammates:<br>
+        <small><a href="/raids?{{raidId}}">
+          pokemon-of-the-week.firebaseapp.com/raids?{{raidId}}
+        </a></small>
+
+        <br><br>
+
+        <template is="dom-repeat" items="{{playerArray}}">
+          <small class='uppercase'>{{item.ldap}}@</small> -
+          <img class="small" src="{{item.speciesImg}}" title="{{item.species}}" alt="{{item.species}}" />
+          <template is="dom-if" if="{{item.item}}">
+            <img class="small" src="{{item.itemImg}}" title="{{item.item}}" alt="{{item.item}}" />
+          </template>
+          <br>
+        </template>
+        <br>
+        <paper-button id="raid-start" raised>Start Raid with Players</paper-button>
+
+        <pokemon-picker id="pokemon"></pokemon-picker>
+        <item-picker id="bag"></item-picker>
+        <paper-button raised id="raid-select">Select</paper-button>
+        <br><span id="picker-msg"></span>
+      </div>
+
+      <div class="card" id="results">
+        <h1>Match Results</h1>
+        <div id="match-spoiler"></div>
+        <div id="match-prize"></div>
+        <div>
+          <template is="dom-if" if="{{bossHp}}">
+            <hp-bar hp="{{bossHp}}" width="120"></hp-bar><br>
+          </template>
+          <img class="not-classified" src="{{bossSprite}}" />
+        </div>
+
+        <br><br>
+        <table id="results-table" class="center">
+        <tr>
+        <template is="dom-repeat" items="{{playerArray}}">
+          <td style="width: 40px">
+          <hp-bar hp="{{item.hp}}"></hp-bar><br>
+          <img src="{{item.speciesImg}}" title="{{item.species}}" alt="{{item.species}}" />
+          </td>
+        </template>
+        <tr>
+        </table>
+        <br>
+        <div id="match-log"></div>
+        <paper-button raised id="raid-reset">Reset</paper-button>
+      </div>
+
+      </div>
+    `;
+  }
+
+  updatePokemon(data) {
+    this.currentBadges = data.currentBadges;
+    this.items = data.items;
+
+    if (data.settings && data.settings.pokeindex) {
+      this.currentBadges.sort()
+    }
+    this.$.pokemon.update(data)
+    this.$.bag.update(data)
+
+    this.$['raid-reset'].style.display = 'inline-flex'
+  }
+
+  updateMsg() {
+    if (!this.$.pokemon.selected) {
+      this.$['picker-msg'].innerHTML = ''
+      return
+    }
+    const pkmns = (() => {
+      if (typeof this.$.pokemon.selected === 'string') {
+        return [this.$.pokemon.selected]
+      }
+      return this.$.pokemon.selected
+    })()
+    const items = (() => {
+      if (!this.$.bag.selected) return []
+      if (typeof this.$.bag.selected === 'string') {
+        return [this.$.bag.selected]
+      }
+      return this.$.bag.selected
+    })()
+    let html = ''
+    for (let i = 0; i < pkmns.length; i++) {
+      if (items && items[i]) html += `${pkmns[i]} holding ${items[i]}<br>`
+      else html += `${pkmns[i]}<br>`
+    }
+    this.$['picker-msg'].innerHTML = html
+  }
+  
+  join(raidId) {
+    // Joining the raid
+    this.raidId = raidId
+    this.classList.add('join')
+    console.log('Joined raid', raidId)
+    this.db.collection('raids').doc(raidId).onSnapshot(doc => {
+      const data = doc.data()
+      this.boss = data.boss
+      this.bossSprite = Sprite.pkmn(this.boss)
+      if (data.state === 0) {
+        const p = Pkmn.get(this.boss)
+        this.types = `${p.type1} ${p.type2 ? ` / ${p.type2}` : ''}`
+        this.stars = '☆'.repeat(data.rating)
+        this.location = data.locationLabel
+        this.playerArray = Object.values(data.players).map(player => ({
+          ...player,
+          speciesImg: Sprite.pkmn(player.species),
+          itemImg: Sprite.item(player.item),
+        }))
+        if (firebase.auth().getUid() !== data.host) {
+          this.$['raid-start'].style.display = 'none'
+        }
+      }
+      if (data.state === 1) {
+        this.classList.remove('join')
+        this.classList.add('complete')
+        this.$['match-log'].innerText = data.log
+        this.bossHp = data.matchState.opponentHps[0]
+        this.playerArray = Object.values(data.players).map((player, i) => ({
+          ...player,
+          speciesImg: Sprite.pkmn(player.species),
+          hp: data.matchState.playerHps[i]
+        }))
+        if (data.result === 1) {
+          this.$['match-spoiler'].innerText =
+            'The Pokemon was subdued! You captured it!'
+        } else if (data.result === 2) {
+          this.$['match-spoiler'].innerText =
+            'The Pokemon was too powerful and you were forced to flee!'
+        } else {
+          // 3
+          this.$['match-spoiler'].innerText =
+            `The wild Pokemon grew bored and fled!`
+        }
+        if (data.prizes) {
+          const myPrizes = data.prizes[firebase.auth().getUid()].join(', ')
+          this.$['match-prize'].innerHTML = `Prizes: <strong>${myPrizes}</strong>`
+        } else {
+          this.$['match-prize'].innerHTML = ''
+        }
+      }
+    })
+    this.$.share.onclick = () => {
+      if (navigator.share) {
+        navigator.share({
+          title: 'You have been invited to a raid',
+          text: 'A new raid is starting right now. Accept the invitation!',
+          url: `https://pokemon-of-the-week.firebaseapp.com/raids?${raidId}`,
+        })
+        .then(() => console.log('Successful share'))
+        .catch((error) => console.log('Error sharing', error));
+      } else {
+        console.warn('Sharing is not available on this platform')
+      }
+    }
+    this.$['raid-select'].onclick = async () => {
+      try {
+        this.$['raid-select'].disabled = true
+        await firebase.functions().httpsCallable('raid_select')({
+          species: this.$.pokemon.selected,
+          item: this.$.bag.selected,
+          raidId
+        })
+        this.$['raid-select'].disabled = false
+      } catch (e) {
+        alert(e.message)
+      }
+    }
+    this.$['raid-start'].onclick = async () => {
+      try {
+        this.$['raid-start'].disabled = true
+        await firebase.functions().httpsCallable('raid_start')({
+          raidId
+        })
+        this.$['raid-start'].disabled = false
+      } catch (e) {
+        alert(e.message)
+      }
+    }
+  }
+
+  async connectedCallback() {
+    super.connectedCallback();
+    this.db = firebase.firestore();
+    this.raidId = ''
+    this.types = ''
+
+    for (let i = 1; i <= 5; i++) {
+      this.$[`raid-create-${i}`].onclick = async () => {
+        try {
+          const res = await firebase.functions().httpsCallable('raid_create')({
+            rating: i
+          })
+          this.raidId = res.data.raidId
+          this.join(res.data.raidId)
+        } catch (e) {
+          this.$['raid-create-msg'].innerText = `Cannot create raid: ${e.message}`
+        }
+      }
+    }
+
+    this.$['raid-reset'].onclick = () => {
+      this.classList.add('create')
+      this.classList.remove('join')
+      this.classList.remove('complete')
+    }
+
+    const raidId = window.location.search.substr(1)
+    if (raidId) {
+      this.join(raidId)
+    }
+
+    this.$.pokemon.customListener = () => {
+      this.updateMsg()
+    }
+    this.$.bag.customListener = () => {
+      this.updateMsg()
+    }
+  }
+}
+
+window.customElements.define('battle-raids', BattleRaids);

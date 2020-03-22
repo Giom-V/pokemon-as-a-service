@@ -79,3 +79,8 @@ exports.user_dowsing = users.user_dowsing
 exports.user_pokedex = users.user_pokedex
 exports.user_adventurelog_clear = users.user_adventurelog_clear
 exports.user_location = users.user_location
+
+const raid = require('./battle-raid')
+exports.raid_create = raid.raid_create
+exports.raid_select = raid.raid_select
+exports.raid_start = raid.raid_start

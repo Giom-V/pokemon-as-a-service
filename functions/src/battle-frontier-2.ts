@@ -19,7 +19,7 @@ interface PokemonDoc {
   spDefense: number
   speed: number
   move: string | string[]
-  moveSupport: string
+  moveSupport?: string
   moveTMs?: string[]
 }
 
@@ -38,7 +38,7 @@ export interface Pokemon extends PokemonDoc {
   fainted: boolean
 }
 
-interface Log {
+export interface Log {
   msg: string[]
   add?: (msg: string) => Log
   push?: (log: Log) => Log
@@ -269,8 +269,10 @@ type BattlePosition = 'PRIMARY' | 'SECONDARY'
 function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition, prefix: 'Your' | 'Opposing'):
     MoveSelection {
   if (caster.currentHp <= 0) return {
+    // Fainted Pokemon cannot attack!
     msg: [], move: undefined, target: targets[0]
   }
+  const validTargets = targets.filter(target => !target.fainted)
   if (pos === 'PRIMARY') {
     console.log(caster.species, caster.movePrimary)
     const move = (() => {
@@ -278,7 +280,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
         let bestMove = caster.movePrimary[0]
         let bestMult = 0
         caster.movePrimary.forEach(move => {
-          const {mult} = typeMultiplier(targets[0], move.type)
+          const {mult} = typeMultiplier(validTargets[0], move.type)
           if (mult > bestMult) {
             bestMove = move
             bestMult = mult
@@ -294,7 +296,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
       // msg: [`${prefix} ${caster.species} used ${move.name}`],
       msg: [],
       move,
-      target: targets[0]
+      target: validTargets[0]
     }
   }
   const move = {...caster.moveSecondary}
@@ -302,7 +304,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     // msg: [`${prefix} ${caster.species} used ${move.name}`],
     msg: [],
     move,
-    target: targets[0]
+    target: validTargets[0]
   }
 }
 
@@ -314,7 +316,7 @@ function turn(players: Pokemon[], opponents: Pokemon[], field: Field): Log {
   const speedAlignedBattlers = [...players, ...opponents]
   speedAlignedBattlers.sort(bySpeed)
   speedAlignedBattlers.forEach(caster => {
-    if (players.indexOf(caster) === 0) {
+    if (players.includes(caster)) {
       const {move, target} = log.push(moveSelection(caster, players, opponents, 'PRIMARY', 'Your')) as MoveSelection
       log.push(attack(caster, target, move, field, 'Your'))
     } else if (players.includes(caster)) {
@@ -360,14 +362,14 @@ const RESULT_OPPONENT_VICTORY = 2
 const RESULT_MATCH_STALEMATE = 3
 type MatchResult = 1 | 2 | 3
 
-interface ExecuteLog extends Log {
+export interface ExecuteLog extends Log {
   playerHps: number[]
   playerHeldItemsConsumed: string[]
   opponentHps: number[]
   result: MatchResult
 }
 const MATCH_MAX_LENGTH = 20
-function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
+export function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
   const log = newLog() as ExecuteLog
   log.playerHeldItemsConsumed = []
 
@@ -449,6 +451,8 @@ function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
   players.forEach(player => {
     if (player.heldItemTotallyConsumed) {
       log.playerHeldItemsConsumed.push(player.heldItemKey)
+    } else {
+      log.playerHeldItemsConsumed.push(undefined)
     }
   })
 
@@ -522,29 +526,29 @@ const PRIZES_BALLS_B = [
   'heavyball', 'fastball', 'friendball'
 ]
 
-const PRIZES_BALLS_C = [
+export const PRIZES_BALLS_C = [
   'greatball', 'ultraball'
 ]
 
-const PRIZES_TYPE_ITEMS_A = [
+export const PRIZES_TYPE_ITEMS_A = [
   'blackbelt', 'blackglasses', 'dragonfang', 'hardstone', 'miracleseed',
   'mysticwater', 'nevermeltice', 'softsand', 'silkscarf', 'silverpowder'
 ]
 
-const PRIZES_TYPE_ITEMS_B = [
+export const PRIZES_TYPE_ITEMS_B = [
   'charcoal', 'magnet', 'poisonbarb', 'sharpbeak', 'twistedspoon', 'spelltag'
 ]
 
-const PRIZES_TYPE_GSC_HOLD = [
+export const PRIZES_TYPE_GSC_HOLD = [
   'brightpowder', 'focusband', 'kingsrock', 'luckypunch', 'leftovers', 'scopelens',
   'thickclub', 'leek', 'metalpowder', 'lightball'
 ]
 
-const PRIZES_TYPE_GSC_BERRY = [
+export const PRIZES_TYPE_GSC_BERRY = [
   'oran', 'pecha', 'aspear', 'rawst', 'pecha', 'cheri', 'chesto'
 ]
 
-const PRIZES_TYPE_GSC_BERRY_B = ['lum', 'sitrus']
+export const PRIZES_TYPE_GSC_BERRY_B = ['lum', 'sitrus']
 
 const PRIZES_TYPE_ITEMS = [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B]
 
