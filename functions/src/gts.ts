@@ -426,14 +426,15 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('failed-precondition', 'You cannot trade with yourself!');
     }
 
-    const speciesSearch = await db.collection('badges').where('species', '==', species).get()
-    if (!speciesSearch || speciesSearch.empty) {
+    const speciesSearch = Object.entries(Pkmn.datastore)
+      .filter(([key, value]) => value.species === species)
+    if (!speciesSearch || speciesSearch.length === 0) {
       throw new functions.https.HttpsError('not-found', 'Offered species does not exist');
     }
 
     // Grant you a badge, remove the previous one
     const seekingPkmn = lookingForId
-    const offeredPkmn = speciesId || speciesSearch.docs[0].id
+    const offeredPkmn = speciesId || speciesSearch[0][0] // Get `key` from first entry
     console.log(tradeId, seekingPkmn, offeredPkmn)
     if (!Badge.containsExactSpecies(merchantCurrentBadges, seekingPkmn)) {
       console.log(tradeId, seekingPkmn, merchantCurrentBadges)
