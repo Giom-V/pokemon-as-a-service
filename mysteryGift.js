@@ -4,14 +4,14 @@ admin.initializeApp({
   credential: admin.credential.cert(require('./service-key.json'))
 });
 
-const badge = 'potw-083'
+const badge = 'potw-084'
 const hiddemItemId = 'Kc9fX82hgpDCPtnL6k5p'
 
 const db = admin.firestore();
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
-db.collection("users").get().then(function(querySnapshot) {
+db.collection("users").get().then((querySnapshot) => {
   querySnapshot.forEach((doc) => {
     // console.log(doc.id);
     if (doc.id.indexOf('npc') > -1) {
