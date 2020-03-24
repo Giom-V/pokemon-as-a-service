@@ -203,6 +203,7 @@ class TrainerCard extends PolymerElement {
           // Populate user selection
           this.locations.forEach((loc, index) => {
             if (loc.key === this.userLocation) {
+              console.log('Synced!', loc.key, this.userLocation, index, this.locations[index])
               this.$['user-location-lb'].selected = index
               this.showWeather()
             }

@@ -11,6 +11,7 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js';
+import { SHINY_LIST } from './shiny';
 
 class PokeEncounters extends PolymerElement {
   static get template() {
@@ -352,12 +353,7 @@ class PokeEncounters extends PolymerElement {
       this.throwBall(this.selectedItem.title);
     }
 
-    firebase.functions().httpsCallable('shiny_metadata')()
-      .then(res => {
-        const {avgDex, count} = res.data
-        this.$['shiny-avgdex'].innerText = avgDex
-        this.$['shiny-count'].innerText = count
-      })
+    this.$['shiny-count'].innerText = SHINY_LIST.length
   }
 }
 

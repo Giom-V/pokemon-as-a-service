@@ -197,6 +197,7 @@ class BattleRaids extends PolymerElement {
         <br>
         <paper-button id="raid-start" raised>Start Raid with Players</paper-button>
 
+        <span>Species Clause is <b>ON</b></span>
         <pokemon-picker id="pokemon"></pokemon-picker>
         <item-picker id="bag"></item-picker>
         <paper-button raised id="raid-select">Select</paper-button>
@@ -295,6 +296,14 @@ class BattleRaids extends PolymerElement {
         if (firebase.auth().getUid() !== data.host) {
           this.$['raid-start'].style.display = 'none'
         }
+        // Enforce species clause
+        const usedSpecies = Object.values(data.players).map(plyr => plyr.species)
+        const speciesClause = Object.keys(Pkmn.datastore).filter(id =>
+          !usedSpecies.includes(id))
+        console.log(usedSpecies, speciesClause)
+        setTimeout(() => {
+          this.$.pokemon.useFilter(speciesClause)
+        }, 250)
       }
       if (data.state === 1) {
         this.classList.remove('join')

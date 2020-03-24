@@ -45,7 +45,6 @@ class HpBar extends PolymerElement {
   changeHp() {
     const sanitizedHp = Math.max(this.hp, 0)
     const innerWidth = Math.floor(this.width * sanitizedHp)
-    console.log(innerWidth)
     this.$.inner.style.width = `${innerWidth}px`
     if (this.hp > 0.5) {
       this.$.inner.style.backgroundColor = 'green'
