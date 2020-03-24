@@ -32,7 +32,7 @@ import { Movepool } from './battle/movepool';
 import { Inventory } from './battle/inventory';
 import {execute, ExecuteLog, Pokemon,
   PRIZES_BALLS_C, PRIZES_TYPE_GSC_BERRY, PRIZES_TYPE_GSC_BERRY_B,
-  PRIZES_TYPE_ITEMS_A,PRIZES_TYPE_ITEMS_B, PRIZES_TYPE_GSC_HOLD
+  PRIZES_TYPE_ITEMS_A,PRIZES_TYPE_ITEMS_B, PRIZES_TYPE_GSC_HOLD, BattleOptions
 } from './battle-frontier-2'
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -104,7 +104,10 @@ const bosses = [
   }, {
     species: 'potw-245', // Suicune
     novelMoves: ['Shadow Ball', 'Aurora Beam']
-  }]
+  },/* {
+    species: 'potw-010-shiny', // Caterpie
+    novelMoves: ['Electroweb']
+  } */]
 ]
 
 const getRaidBoss = (rating: number, location: LocationDoc, shiny: number): RaidBoss => {
@@ -112,7 +115,9 @@ const getRaidBoss = (rating: number, location: LocationDoc, shiny: number): Raid
   // TODO some location-based filtering
   const boss = randomItem(allBosses)
   if (Math.random() < shiny) {
-    boss.species = `${boss.species}-shiny`
+    const badge = Badge.toBadge(boss.species)
+    badge.shiny = true
+    boss.species = Badge.toString(badge)
   }
   return boss
 }
@@ -199,6 +204,13 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       `You don't have the item ${item}`)
   }
 
+  const activatedSpeciesClause = Object.values(raid.players)
+    .filter(plyr => plyr.species === species)
+  if (activatedSpeciesClause.length) {
+    throw new functions.https.HttpsError('failed-precondition',
+      `You cannot select species ${species} for this raid`)
+  }
+
   raid.players[userId] = {
     species, item, ldap: user.ldap
   }
@@ -232,6 +244,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
     return pkmn
   })
 
+  // FIXME for shinies
   const boss = randomItem(
     bosses[rating].filter(boss => boss.species === opponent)
   )
@@ -261,58 +274,61 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
   // Buff Raid Boss
   switch (rating) {
     case 1: {
-      opponentPokemon.totalHp *= 2
-      opponentPokemon.currentHp *= 2
-      opponentPokemon.attack *= 2
-      opponentPokemon.spAttack *= 2
-      opponentPokemon.defense *= 2
-      opponentPokemon.spDefense *= 2
-      opponentPokemon.speed *= 1.5
+      opponentPokemon.totalHp *= 3
+      opponentPokemon.currentHp *= 3
+      opponentPokemon.attack *= 3
+      opponentPokemon.spAttack *= 3
+      opponentPokemon.defense *= 3
+      opponentPokemon.spDefense *= 3
+      opponentPokemon.speed *= 2
       break;
     }
     case 2: {
-      opponentPokemon.totalHp *= 3.5
-      opponentPokemon.currentHp *= 3.5
-      opponentPokemon.attack *= 2.25
-      opponentPokemon.spAttack *= 2.25
-      opponentPokemon.defense *= 2.25
-      opponentPokemon.spDefense *= 2.25
-      opponentPokemon.speed *= 1.75
+      opponentPokemon.totalHp *= 4.5
+      opponentPokemon.currentHp *= 4.5
+      opponentPokemon.attack *= 3.5
+      opponentPokemon.spAttack *= 3.5
+      opponentPokemon.defense *= 3.5
+      opponentPokemon.spDefense *= 3.5
+      opponentPokemon.speed *= 2.25
       break;
     }
     case 3: {
-      opponentPokemon.totalHp *= 5
-      opponentPokemon.currentHp *= 5
-      opponentPokemon.attack *= 2.5
-      opponentPokemon.spAttack *= 2.5
-      opponentPokemon.defense *= 2.5
-      opponentPokemon.spDefense *= 2.5
-      opponentPokemon.speed *= 2
+      opponentPokemon.totalHp *= 4.5
+      opponentPokemon.currentHp *= 4.5
+      opponentPokemon.attack *= 3.5
+      opponentPokemon.spAttack *= 3.5
+      opponentPokemon.defense *= 3.5
+      opponentPokemon.spDefense *= 3.5
+      opponentPokemon.speed *= 2.5
       break;
     }
     case 4: {
       opponentPokemon.totalHp *= 7.5
       opponentPokemon.currentHp *= 7.5
-      opponentPokemon.attack *= 2.75
-      opponentPokemon.spAttack *= 3.5
-      opponentPokemon.defense *= 2.75
-      opponentPokemon.spDefense *= 3.5
-      opponentPokemon.speed *= 2.25
+      opponentPokemon.attack *= 3.75
+      opponentPokemon.spAttack *= 3.75
+      opponentPokemon.defense *= 3.75
+      opponentPokemon.spDefense *= 3.75
+      opponentPokemon.speed *= 2.75
       break;
     }
     case 5: {
       opponentPokemon.totalHp *= 10
       opponentPokemon.currentHp *= 10
-      opponentPokemon.attack *= 3
-      opponentPokemon.spAttack *= 5
-      opponentPokemon.defense *= 3
-      opponentPokemon.spDefense *= 5
-      opponentPokemon.speed *= 2.5
+      opponentPokemon.attack *= 3.75
+      opponentPokemon.spAttack *= 3.75
+      opponentPokemon.defense *= 3.75
+      opponentPokemon.spDefense *= 3.75
+      opponentPokemon.speed *= 2.75
       break;
     }
   }
 
-  return execute(playerPokemon, [opponentPokemon])
+  const options: BattleOptions = {
+    opponentMoves: Math.max(rating - 2, 1)
+  }
+  return execute(playerPokemon, [opponentPokemon], options)
 }
 
 // [star count]: ['prize 1', 'prize 2']

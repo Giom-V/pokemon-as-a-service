@@ -171,7 +171,10 @@ export const logDamage = (target: Pokemon, damage: number) => {
 export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Field, prefix: 'Your' | 'Opposing'): Log {
   const log = newLog()
   if (caster.currentHp <= 0) return log // Pokemon fainted. Exit now.
-
+  if (!target) {
+    console.warn('Target undefined', caster, move, prefix)
+    return log
+  }
   // Apply effects before attack occurs
   // Items
   const casterItem = caster.heldItem
@@ -272,7 +275,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     // Fainted Pokemon cannot attack!
     msg: [], move: undefined, target: targets[0]
   }
-  const validTargets = targets.filter(target => !target.fainted)
+  const validTargets = targets.filter(target => target.currentHp > 0)
   if (pos === 'PRIMARY') {
     console.log(caster.species, caster.movePrimary)
     const move = (() => {
@@ -309,7 +312,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
 }
 
 // The first element in each array will be the primary battler
-function turn(players: Pokemon[], opponents: Pokemon[], field: Field): Log {
+function turn(players: Pokemon[], opponents: Pokemon[], field: Field, options?: BattleOptions): Log {
   const log = newLog()
 
   // Turn starts
@@ -323,8 +326,15 @@ function turn(players: Pokemon[], opponents: Pokemon[], field: Field): Log {
       const {move, target} = log.push(moveSelection(caster, players, opponents, 'SECONDARY', 'Your')) as MoveSelection
       log.push(attack(caster, target, move, field, 'Your'))
     } else if (opponents.indexOf(caster) === 0) {
-      const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing')) as MoveSelection
-      log.push(attack(caster, target, move, field, 'Opposing'))
+      if (options && options.opponentMoves) {
+        for (let i = 0; i < options.opponentMoves; i++) {
+          const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing')) as MoveSelection
+          log.push(attack(caster, target, move, field, 'Opposing'))
+        }
+      } else {
+        const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing')) as MoveSelection
+        log.push(attack(caster, target, move, field, 'Opposing'))
+      }
     } else {
       const {move, target} = log.push(moveSelection(caster, opponents, players, 'SECONDARY', 'Opposing')) as MoveSelection
       log.push(attack(caster, target, move, field, 'Opposing'))
@@ -368,8 +378,11 @@ export interface ExecuteLog extends Log {
   opponentHps: number[]
   result: MatchResult
 }
-const MATCH_MAX_LENGTH = 20
-export function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
+export interface BattleOptions {
+  opponentMoves?: number
+}
+const MATCH_MAX_LENGTH = 30
+export function execute(players: Pokemon[], opponents: Pokemon[], options?: BattleOptions): ExecuteLog {
   const log = newLog() as ExecuteLog
   log.playerHeldItemsConsumed = []
 
@@ -406,7 +419,7 @@ export function execute(players: Pokemon[], opponents: Pokemon[]): ExecuteLog {
   }
 
   while (continueMatch && turnCount < MATCH_MAX_LENGTH) {
-    log.push(turn(players, opponents, field))
+    log.push(turn(players, opponents, field, options))
     log.add('==========')
     console.log('Turn results', players, 'v', opponents)
     let playerFaint = 0
