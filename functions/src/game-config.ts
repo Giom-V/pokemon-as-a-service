@@ -28,6 +28,13 @@ export const DITTOS = {
   'E37CUdJXNmD0EjHmv5BS': 'Totodile',
 }
 
+export const GROUP_BADGE_ID = 84 // Doduo
+
+export const MAIL_BADGES = {
+  'potw-083': `Farfetch'd`,
+  'potw-084': 'Doduo',
+}
+
 let _sudowoodoArray = []
 export const sudowoodoArray = () => {
   if (!_sudowoodoArray.length) {

@@ -1,7 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { SHINY_LIST, SHINY_LIST_ALL } from './shiny';
-import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, SHINY_CHARM } from './game-config';
+import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, SHINY_CHARM, GROUP_BADGE_ID, MAIL_BADGES } from './game-config';
 import { UserDoc, HiddenItemDoc } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
@@ -84,7 +84,7 @@ async function listMajors(auth) {
   }
 
   const defaultBadgesArray = []
-  for (let i = 1; i <= 83; i++) {
+  for (let i = 1; i <= GROUP_BADGE_ID; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -225,9 +225,9 @@ exports.admin_dispense_cron = functions.pubsub.schedule('0 0 */1 * 3').onRun(asy
     }
     const {items} = doc.data();
     if (items.pokeball) {
-      items.pokeball += 2
+      items.pokeball += 5
     } else {
-      items.pokeball = 2
+      items.pokeball = 5
     }
     if (isNaN(items.greatball)) {
       console.warn('  User has NaN Greatballs')
@@ -337,25 +337,8 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async 
   const gmail = google.gmail({version: 'v1', auth})
 
   let output = ''
-  const mailingListIds = {  // Update as needed
-    //'potw-069': 'Bellsprout',
-    //'potw-070': 'Weepinbell',
-    // 'potw-071': 'Victreebel',
-    // 'potw-072': 'Tentacool',
-    // 'potw-073': 'Tentacruel',
-    // 'potw-074': 'Geodude',
-    // 'potw-075': 'Graveler',
-    // 'potw-076': 'Golem',
-    // 'potw-077': 'Ponyta',
-    // 'potw-078': 'Rapidash',
-    // 'potw-079': 'Slowpoke',
-    // 'potw-080': 'Slowbro',
-    // 'potw-081': 'Magnemite',
-    // 'potw-082': 'Magneton',
-    'potw-083': `Farfetch'd`
-  }
-
-  for (const [mailingListId, mailingListSubject] of Object.entries(mailingListIds)) {
+  
+  for (const [mailingListId, mailingListSubject] of Object.entries(MAIL_BADGES)) {
     // Get Unown from email and store in DB
     const subject = `[Weekly Pokemon] ${mailingListSubject}`
     const ldaps = await getLdapsAndLetter(gmail, subject)
