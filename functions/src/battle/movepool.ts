@@ -568,6 +568,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop
   },
+  Electroweb: {
+    name: 'Electroweb',
+    accuracy: 0.95,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.9,
+    type: 'Electric',
+    onBeforeMove: nop,
+    onAfterMove: SPD_NERF
+  },
   Ember: {
     name: 'Ember',
     accuracy: 1,
