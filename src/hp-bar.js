@@ -9,10 +9,15 @@ class HpBar extends PolymerElement {
   static get template() {
     return html`
       <style include="shared-styles">
+        :host(.secret) #outer {
+          filter: contrast(0);
+          background-color: black;
+        }
         #outer {
           width: 40px;
           height: 8px;
           border: solid 1px black;
+          transition-duration: 0.5s;
         }
         #inner {
           height: 8px;
