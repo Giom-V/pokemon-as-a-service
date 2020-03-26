@@ -2,21 +2,22 @@ interface DbRaid {
   host: string
   players?: {
     [userId: string]: {
-      ldap: string,
-      species: string,
+      ldap: string
+      species: string
       item?: string
     }
   },
-  timestamp: FirebaseFirestore.FieldValue
+  timestamp: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
   boss: string
   rating: number
   result?: number
   location: string
   locationLabel: string
   log?: string
-  state: number,
+  state: number
+  shinyCharm?: boolean
   matchState?: {
-    playerHps: number[],
+    playerHps: number[]
     opponentHps: number[]
   }
 }
@@ -110,16 +111,17 @@ const bosses = [
   } */]
 ]
 
-const getRaidBoss = (rating: number, location: LocationDoc, shiny: number): RaidBoss => {
+const getRaidBoss = (rating: number, location: LocationDoc): RaidBoss => {
   const allBosses = bosses[rating]
   // TODO some location-based filtering
-  const boss = randomItem(allBosses)
-  if (Math.random() < shiny) {
-    const badge = Badge.toBadge(boss.species)
-    badge.shiny = true
-    boss.species = Badge.toString(badge)
+  return randomItem(allBosses)
+}
+
+const checkShiny = (raid) => {
+  if (raid.shinyCharm) {
+    return 3/256
   }
-  return boss
+  return 1/256
 }
 
 // STATES
@@ -147,32 +149,27 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     }
   }
 
-
   const hostDoc = await db.collection('users').doc(host).get()
   const hostData = hostDoc.data() as UserDoc
   if (!hostData.hiddenItemsFound.includes(POKEDOLL)) {
     throw new functions.https.HttpsError('failed-precondition',
       'To host raids you must first have a transit pass')
   }
-  const shiny = (() => {
-    if (hostData.hiddenItemsFound.includes(SHINY_CHARM)) {
-      // return 3/128
-    }
-    // return 1/128
-    return 0 // During balance tests
-  })()
 
-  const locationDoc = await db.collection('locations').doc(hostData.location).get()
+  // Get player current location
+  const hostLocation = hostData.location || 'US-MTV'
+  const locationDoc = await db.collection('locations').doc(hostLocation).get()
   const location = locationDoc.data() as LocationDoc
-  const boss = getRaidBoss(rating, location, shiny)
+  const boss = getRaidBoss(rating, location)
   const entry: DbRaid = {
     host,
     players: {},
     timestamp: FieldValue.serverTimestamp(),
     rating,
     boss: boss.species,
-    location: hostData.location,
+    location: hostLocation,
     locationLabel: location.label,
+    shinyCharm: hostData.hiddenItemsFound.includes(SHINY_CHARM),
     state: CREATED
   }
   const raidId = await db.collection('raids').add(entry)
@@ -182,6 +179,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   }
 })
 
+const EXPIRY_DAY = 1000 * 60 * 60 * 24
 exports.raid_select = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {species, item, raidId} = data
@@ -191,6 +189,11 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('failed-precondition',
       'Cannot join this raid')
   }
+  const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
+  if (timestamp.seconds < (Date.now() / 1000) - EXPIRY_DAY) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'This raid has expired')
+  } 
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as UserDoc
 
@@ -204,11 +207,28 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       `You don't have the item ${item}`)
   }
 
-  const activatedSpeciesClause = Object.values(raid.players)
-    .filter(plyr => plyr.species === species)
+  const activatedSpeciesClause = Object.entries(raid.players)
+    .filter(([key, plyr]) => plyr.species === species && key !== userId)
   if (activatedSpeciesClause.length) {
     throw new functions.https.HttpsError('failed-precondition',
-      `You cannot select species ${species} for this raid`)
+      `You cannot select species ${species} for this raid (Species Clause)`)
+  }
+
+  /**
+   * Set the room size as a function of rating
+   *   size = rating * 4
+   *  _______________
+   * | RATING | MAX |
+   * |    1   |   4 |
+   * |    2   |   8 |
+   * |    3   |  12 |
+   * |    4   |  16 |
+   * |    5   |  20 |
+   * |________|_____|
+   */
+  if (Object.values(raid.players).length > raid.rating * 4) {
+    throw new functions.https.HttpsError('failed-precondition',
+      `The raid cannot handle any more players`)
   }
 
   raid.players[userId] = {
@@ -286,40 +306,40 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
     case 2: {
       opponentPokemon.totalHp *= 4.5
       opponentPokemon.currentHp *= 4.5
-      opponentPokemon.attack *= 3.5
-      opponentPokemon.spAttack *= 3.5
-      opponentPokemon.defense *= 3.5
-      opponentPokemon.spDefense *= 3.5
+      opponentPokemon.attack *= 3.75
+      opponentPokemon.spAttack *= 3.75
+      opponentPokemon.defense *= 3.75
+      opponentPokemon.spDefense *= 3.75
       opponentPokemon.speed *= 2.25
       break;
     }
     case 3: {
-      opponentPokemon.totalHp *= 4.5
-      opponentPokemon.currentHp *= 4.5
-      opponentPokemon.attack *= 3.5
-      opponentPokemon.spAttack *= 3.5
-      opponentPokemon.defense *= 3.5
-      opponentPokemon.spDefense *= 3.5
+      opponentPokemon.totalHp *= 6
+      opponentPokemon.currentHp *= 6
+      opponentPokemon.attack *= 3.75
+      opponentPokemon.spAttack *= 3.75
+      opponentPokemon.defense *= 3.75
+      opponentPokemon.spDefense *= 3.75
       opponentPokemon.speed *= 2.5
       break;
     }
     case 4: {
       opponentPokemon.totalHp *= 7.5
       opponentPokemon.currentHp *= 7.5
-      opponentPokemon.attack *= 3.75
-      opponentPokemon.spAttack *= 3.75
-      opponentPokemon.defense *= 3.75
-      opponentPokemon.spDefense *= 3.75
+      opponentPokemon.attack *= 4
+      opponentPokemon.spAttack *= 4
+      opponentPokemon.defense *= 4
+      opponentPokemon.spDefense *= 4
       opponentPokemon.speed *= 2.75
       break;
     }
     case 5: {
       opponentPokemon.totalHp *= 10
       opponentPokemon.currentHp *= 10
-      opponentPokemon.attack *= 3.75
-      opponentPokemon.spAttack *= 3.75
-      opponentPokemon.defense *= 3.75
-      opponentPokemon.spDefense *= 3.75
+      opponentPokemon.attack *= 4
+      opponentPokemon.spAttack *= 4
+      opponentPokemon.defense *= 4
+      opponentPokemon.spDefense *= 4
       opponentPokemon.speed *= 2.75
       break;
     }
@@ -353,15 +373,23 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   const raid = doc.data() as DbRaid
   if (raid.state !== CREATED) {
     throw new functions.https.HttpsError('failed-precondition',
-      'Cannot start this raid')
+      'Cannot start this raid, already started')
   }
   if (userId !== raid.host) {
     throw new functions.https.HttpsError('failed-precondition',
-      'Cannot start this raid')
+      'You cannot start this raid')
   }
+  const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
+  if (timestamp.seconds < (Date.now() / 1000) - EXPIRY_DAY) {
+    // TODO add canonical raid db update
+    throw new functions.https.HttpsError('failed-precondition',
+      'This raid has expired')
+  } 
   /// Look at battle-frontier-2.ts
-  const players = Object.values(raid.players).map(player => player.species)
-  const playerItems = Object.values(raid.players).map(player => player.item)
+  const players = Object.keys(raid.players).sort()
+    .map(key => raid.players[key].species)
+  const playerItems = Object.keys(raid.players).sort()
+    .map(key => raid.players[key].item)
   const result = await matchup(players, playerItems, raid.boss, raid.rating)
 
   // Consume items
@@ -383,6 +411,14 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   }
   await Promise.all(itemConsumePromises)
 
+  // Determine shinyness for raid boss
+  let boss = raid.boss
+  if ((Math.random() / raid.rating) < checkShiny(raid)) {
+    const badge = Badge.toBadge(boss)
+    badge.shiny = true
+    boss = Badge.toString(badge)
+  }
+
   const prizesMap = {}
   if (result.result === 1) {
     // Award Prizes
@@ -395,15 +431,10 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
         if (!user.exists) return Promise.resolve()
         const {currentBadges, items} = user.data()
         // Get prizes
-        const prize = randomItem(potentialPrizes[raid.rating])
-        prizesMap[userId] = [prize]
-        if (items[prize] && items[prize] > 0) {
-          items[prize]++
-        } else {
-          items[prize] = 1
-        }
-        if (raid.rating >= 4) {
-          // One more prize
+        const amuletMult = raid.players[userId].item === 'amuletcoin' ? 2 : 1
+        const numPrizes = Math.max(raid.rating - 2, 1) * amuletMult
+        prizesMap[userId] = []
+        for (let i = 0; i < numPrizes; i++) {
           const prize = randomItem(potentialPrizes[raid.rating])
           prizesMap[userId].push(prize)
           if (items[prize] && items[prize] > 0) {
@@ -423,6 +454,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   // Post log for everyone
   console.log(prizesMap)
   await db.collection('raids').doc(raidId).update({
+    boss,
     log: result.msg.join('\n'),
     matchState: {
       playerHps: result.playerHps,

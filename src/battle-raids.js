@@ -107,7 +107,19 @@ class BattleRaids extends PolymerElement {
           display: block;
         }
 
-        .classified {
+        :host(.capacity) #join {
+          display: none;
+        }
+
+        #capacity {
+          display: none;
+        }
+
+        :host(.capacity) #capacity {
+          display: block;
+        }
+
+        .classified, .completed-boss {
           filter: contrast(0);
           opacity: 1;
           cursor: initial;
@@ -117,12 +129,52 @@ class BattleRaids extends PolymerElement {
           image-rendering: pixelated;
         }
 
-        .not-classified {
+        .classified.small {
+          width: 14pt;
+          margin-top: 0px;
+          margin-left: 0px;
+        }
+
+        .battler {
+          filter: contrast(0);
+        }
+
+        #match-spoiler, #match-prize {
+          opacity: 0;
+        }
+
+        .battler {
+          transition-delay: 0.5s;
+          transition-duration: 0.5s;
+        }
+
+        .completed-boss {
+          transition-delay: 1s;
+          transition-duration: 3s;
+        }
+
+        #match-spoiler,
+        #match-prize {
+          transition-delay: 3s;
+          transition-duration: 0.5s;
+        }
+
+        :host(.completed) .completed-boss {
           cursor: initial;
           width: 120px;
           margin-top: 12px;
           margin-left: 8px;
           image-rendering: pixelated;
+          filter: contrast(1);
+        }
+
+        :host(.completed) .battler {
+          filter: contrast(1);
+        }
+
+        :host(.completed) #match-spoiler,
+        :host(.completed) #match-prize {
+          opacity: 1;
         }
 
         img.small {
@@ -160,15 +212,31 @@ class BattleRaids extends PolymerElement {
             be able to catch the Pokemon. This Pokemon can often be rarer than
             would be encountered in the wild.
         </p>
-        <br><small>Good for 2-3 players</small><br>
+        <div id="my-raids">
+          <template is="dom-if" if="[[myRaids]]">
+            <h3>Current raids you are hosting</h3>
+            <ul id="my-raids-list">
+              <template is="dom-repeat" items="[[myRaids]]">
+                <li>
+                  <a href="https://pokemon-of-the-week.firebaseapp.com{{item.url}}">
+                    Versus
+                    <img src="{{item.boss}}" class="classified small" />
+                  </a>
+                </li>
+              </template>
+            </ul>
+          </template>
+        </div>
+
+        <br><small>Good for 2-4 players</small><br>
         <paper-button raised id="raid-create-1">Create a 1-Star Raid</paper-button>
-        <br><small>Good for 3-5 players</small><br>
+        <br><small>Good for 4-8 players</small><br>
         <paper-button raised id="raid-create-2">Create a 2-Star Raid</paper-button>
-        <br><small>Good for 5-8 players</small><br>
-        <paper-button raised id="raid-create-3">Create a 3-Star Raid</paper-button>
         <br><small>Good for 8-12 players</small><br>
+        <paper-button raised id="raid-create-3">Create a 3-Star Raid</paper-button>
+        <br><small>Good for 12-16 players</small><br>
         <paper-button raised id="raid-create-4">Create a 4-Star Raid</paper-button>
-        <br><small>Good for 12-20 players</small><br>
+        <br><small>Good for 16-20 players</small><br>
         <paper-button raised id="raid-create-5">Create a 5-Star Raid</paper-button>
         
         <div id="raid-create-msg"></div>
@@ -210,9 +278,9 @@ class BattleRaids extends PolymerElement {
         <div id="match-prize"></div>
         <div>
           <template is="dom-if" if="{{bossHp}}">
-            <hp-bar hp="{{bossHp}}" width="120"></hp-bar><br>
+            <hp-bar hp="{{bossHp}}" width="120" class="secret"></hp-bar><br>
           </template>
-          <img class="not-classified" src="{{bossSprite}}" />
+          <img class="completed-boss" src="{{bossSprite}}" />
         </div>
 
         <br><br>
@@ -220,8 +288,8 @@ class BattleRaids extends PolymerElement {
         <tr>
         <template is="dom-repeat" items="{{playerArray}}">
           <td style="width: 40px">
-          <hp-bar hp="{{item.hp}}"></hp-bar><br>
-          <img src="{{item.speciesImg}}" title="{{item.species}}" alt="{{item.species}}" />
+          <hp-bar hp="{{item.hp}}" class="secret"></hp-bar><br>
+          <img class="battler" src="{{item.speciesImg}}" title="{{item.species}}" alt="{{item.species}}" />
           </td>
         </template>
         <tr>
@@ -229,6 +297,10 @@ class BattleRaids extends PolymerElement {
         <br>
         <div id="match-log"></div>
         <paper-button raised id="raid-reset">Reset</paper-button>
+      </div>
+
+      <div class="card" id="capacity">
+        This raid is at max capacity. You cannot join.
       </div>
 
       </div>
@@ -297,22 +369,39 @@ class BattleRaids extends PolymerElement {
           this.$['raid-start'].style.display = 'none'
         }
         // Enforce species clause
-        const usedSpecies = Object.values(data.players).map(plyr => plyr.species)
-        const speciesClause = Object.keys(Pkmn.datastore).filter(id =>
-          !usedSpecies.includes(id))
-        console.log(usedSpecies, speciesClause)
-        setTimeout(() => {
-          this.$.pokemon.useFilter(speciesClause)
-        }, 250)
+        // const usedSpecies = Object.values(data.players).map(plyr => plyr.species)
+        // const speciesClause = Object.keys(Pkmn.datastore).filter(id =>
+        //   !usedSpecies.includes(id))
+        // console.log(usedSpecies, speciesClause)
+        // setTimeout(() => {
+          // this.$.pokemon.useFilter(speciesClause)
+        // }, 1000)
+        // Check room capacity
+        if (!data.players[firebase.auth().getUid()] &&
+          Object.values(data.players).length > data.rating * 4) {
+            this.classList.remove('join')
+            this.classList.add('capacity')
+        }
       }
       if (data.state === 1) {
         this.classList.remove('join')
         this.classList.add('complete')
+        setTimeout(() => {
+          console.log('Sprite')
+          this.classList.add('completed')
+        }, 100)
+        setTimeout(() => {
+          this.$.results.querySelectorAll('hp-bar.secret').forEach(el => {
+            el.classList.remove('secret')
+          })
+        }, 3000)
         this.$['match-log'].innerText = data.log
         this.bossHp = data.matchState.opponentHps[0]
-        this.playerArray = Object.values(data.players).map((player, i) => ({
-          ...player,
-          speciesImg: Sprite.pkmn(player.species),
+        const players = Object.keys(data.players).sort()
+        this.playerArray = players.map((_, i) => ({
+          key: players[i],
+          ...data.players[players[i]],
+          speciesImg: Sprite.pkmn(data.players[players[i]].species),
           hp: data.matchState.playerHps[i]
         }))
         if (data.result === 1) {
@@ -357,6 +446,7 @@ class BattleRaids extends PolymerElement {
         })
         this.$['raid-select'].disabled = false
       } catch (e) {
+        this.$['raid-select'].disabled = false
         alert(e.message)
       }
     }
@@ -386,6 +476,8 @@ class BattleRaids extends PolymerElement {
             rating: i
           })
           this.raidId = res.data.raidId
+          // Populate history
+          window.location.search = res.data.raidId
           this.join(res.data.raidId)
         } catch (e) {
           this.$['raid-create-msg'].innerText = `Cannot create raid: ${e.message}`
@@ -402,6 +494,29 @@ class BattleRaids extends PolymerElement {
     const raidId = window.location.search.substr(1)
     if (raidId) {
       this.join(raidId)
+    } else {
+      // Try to find a list of raids
+      firebase.auth().onAuthStateChanged(() => {
+        this.db.collection('raids')
+          .where('host', '==', firebase.auth().getUid())
+          .where('state', '==', 0) // Created
+          .get()
+          .then(search => {
+            console.log(search, firebase.auth().getUid())
+            if (!search.empty) {
+              console.log()
+              const myRaids = search.docs.map(doc => {
+                const data = doc.data()
+                return {
+                  url: `/raids?${doc.id}`,
+                  boss: Sprite.pkmn(data.boss)
+                }
+              })
+              console.log(this)
+              this.set('myRaids', myRaids)
+            }
+          })
+      })
     }
 
     this.$.pokemon.customListener = () => {

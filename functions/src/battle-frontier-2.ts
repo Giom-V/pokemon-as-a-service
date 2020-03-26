@@ -131,7 +131,7 @@ interface TypeMultiplier extends Log {
   mult: number
 }
 export const typeMultiplier = (target: Pokemon, type: Type): TypeMultiplier => {
-  // console.log('Type multiplier', type, target.type1, target.type2)
+  if (!target) return {msg:[], mult: 1}
   let mult = typeMatchup[type][target.type1]
   if (target.type2) {
     mult *= typeMatchup[type][target.type2]
@@ -271,17 +271,26 @@ interface MoveSelection extends Log {
 type BattlePosition = 'PRIMARY' | 'SECONDARY'
 function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition, prefix: 'Your' | 'Opposing'):
     MoveSelection {
-  if (caster.currentHp <= 0) return {
+  if (caster.currentHp <= 0) {
     // Fainted Pokemon cannot attack!
-    msg: [], move: undefined, target: targets[0]
+    console.log('Fainted Pokemon cannot attack')
+    return {
+      msg: [], move: undefined, target: targets[0]
+    }
   }
   const validTargets = targets.filter(target => target.currentHp > 0)
+  if (validTargets.length === 0) {
+    console.log('No valid targets, autofill')
+    validTargets.push(...targets) // Default to the first one
+  }
   if (pos === 'PRIMARY') {
     console.log(caster.species, caster.movePrimary)
     const move = (() => {
       if (Array.isArray(caster.movePrimary)) {
         let bestMove = caster.movePrimary[0]
         let bestMult = 0
+        console.log('Valid Targets')
+        console.log(validTargets)
         caster.movePrimary.forEach(move => {
           const {mult} = typeMultiplier(validTargets[0], move.type)
           if (mult > bestMult) {
