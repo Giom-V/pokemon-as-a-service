@@ -91,6 +91,14 @@ class GlobalTradeSystem extends PolymerElement {
           text-align: center;
           font-size: 14pt;
         }
+
+        #cel-filter input {
+          width: 95%;
+          padding-top: 4px;
+          padding-bottom: 4px;
+          padding-left: 8px;
+          color: #333;
+        }
       </style>
 
       <div class="card">
@@ -129,9 +137,11 @@ class GlobalTradeSystem extends PolymerElement {
         <p><b>Add one of your Pokemon below</b></p>
         <pokemon-picker id="pokemon"></pokemon-picker>
         <div>
-          Include an item in your trade. Some items cause Pokemon to evolve!<br>
+          Optionally include an item in your trade.
+          Some items cause Pokemon to evolve!<br>
           <item-picker id="bag"></item-picker>
         </div>
+        Select the Pokemon you want in return.<br>
         <input type="search" value="{{lookingForPokemon::input}}" list="available-pokemon" />
         <span class="error" hidden$="[[lookingForPokemonId]]">Pokemon cannot be found</span>
         <br>
@@ -590,8 +600,10 @@ class GlobalTradeSystem extends PolymerElement {
       const celSpec = new CelSpec()
       // Create CEL-compatible bindings
       const badge = Badge.toBadge(entry.data.speciesId)
+      // FIXME Hack for Nidoran X
+      const species = pkmn.species.replace(/[♀♂]/g, '')
       const bindings = {
-        species: `"${entry.data.species}"`,
+        species: `"${species}"`,
         id: `${badge.id}`,
         shiny: `${badge.shiny}`,
         form: `'${badge.form}'`,
