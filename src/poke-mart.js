@@ -531,6 +531,7 @@ class PokeMart extends PolymerElement {
           ctx.innerHTML = `In bag: <b>Pokeball x${this.items.pokeball}</b>
             - <b>${ITEMS[el.dataset.key].label} x${this.items[el.dataset.key]}</b>`
           button.onclick = () => {
+            button.disabled = true
             this.exchange(el.dataset.key)
               .then(() => {
                 ctx.innerHTML = `Bought!`
@@ -558,6 +559,7 @@ class PokeMart extends PolymerElement {
           <b>${ITEMS[el.dataset.key].label} x${this.items[el.dataset.key]}</b>
           - <b>Pokeball x${this.items.pokeball}</b>`
         button.onclick = () => {
+          button.disabled = true
           this.exchangeInverse(el.dataset.key)
             .then(() => {
               ctx.innerHTML = `Sold!`
