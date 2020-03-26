@@ -75,7 +75,7 @@ class MyPokemonDuplicates extends PolymerElement {
 
     document.getElementById('release-dialog').open();
     if (this.$.pokemon.selected.length === 1) {
-      document.getElementById('release-title').innerText = Pkmn.get(select).species;
+      document.getElementById('release-title').innerText = Pkmn.get(select[0]).species;
       document.getElementById('release-text').innerHTML = 'Release this Pokemon?';
       // Marie Kondo easter egg
       if (Math.random() < 0.5) { // 50% of the time
