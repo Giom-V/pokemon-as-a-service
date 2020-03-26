@@ -105,7 +105,17 @@ async function getTradeStats(date) {
     .where('timestampCompleted', '>', date)
     .get()
   return {
-    noTrades: gtsSnapshot.docs.length + 235 /* legacy */
+    noTrades: gtsSnapshot.docs.length
+  }
+}
+
+async function getRaidStats(date) {
+  const raidSnapshot = await db.collection('raids')
+    .where('state', '==', 1)
+    .where('timestamp', '>', date)
+    .get()
+  return {
+    noRaids: raidSnapshot.docs.length
   }
 }
 
@@ -271,6 +281,8 @@ exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
       console.log('Got release stats')
       const itemsData = await getItemHistoryStats(AFTER)
       console.log('Got item stats')
+      const raidData = await getRaidStats(AFTER)
+      console.log('Got raid stats')
 
       // Append to tab "Overview"
       await sheets.spreadsheets.values.append({
@@ -288,6 +300,7 @@ exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
             /* F2 */ overviewData.noHiddenItems,
             /* G2 */ itemsData.noEggs,
             /* H2 */ overviewData.pokedexAvg,
+            /* I2 */ raidData.noRaids,
           ]]
         }
       });
