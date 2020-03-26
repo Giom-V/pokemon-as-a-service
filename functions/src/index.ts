@@ -59,7 +59,7 @@ const mart = require('./mart')
 exports.exchange = mart.exchange
 exports.exchange_inverse = mart.exchange_inverse
 
-const pokemon = require('./pokemon')
+const pokemon = require('./collection')
 exports.hatch = pokemon.hatch
 exports.shiny_metadata = pokemon.shiny_metadata
 exports.throw = pokemon.throw
