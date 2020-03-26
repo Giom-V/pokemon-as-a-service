@@ -191,7 +191,7 @@ const ENCOUNTERS_UNCOMMON = (_, now: Date, location?: LocationDoc) => {
       list.push('potw-024', 'potw-024') // Arbok
     }
     if (location.region === 'Pacific Islands') {
-      list.push('potw-053', 'potw-053') // Persain
+      list.push('potw-053', 'potw-053') // Persian
     }
     if (location.region === 'South America') {
       list.push('potw-079', 'potw-079') // Slowpoke
@@ -235,7 +235,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     'potw-028',  // Sandslash
     'potw-030',  // Nidorina
     'potw-033',  // Nidorino
-    'potw-053',  // Persain
+    'potw-053',  // Persian
     'potw-055',  // Golduck
     'potw-064',  // Kadabra
     'potw-067',  // Machoke
@@ -374,7 +374,7 @@ const ENCOUNTERS_WHITE_APRICORN = () => {
   const list = [
     'potw-101', // Electrode
     'potw-051', // Dugtrio
-    'potw-053', // Persain
+    'potw-053', // Persian
     'potw-123', // Scyther
     'potw-064', // Kadabra
     'potw-078', // Rapidash

@@ -38,6 +38,7 @@ function getForecast(stats: {[weather: string]: number}): WeatherType {
 export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(async (_) => {
   // Get all locations
   const locations = await db.collection('locations').get()
+  const locationDocPromises: Promise<any>[] = []
   const todaySeason = season(new Date())
   const locationMap = {}
   // For each weather, compute its forecast
@@ -61,15 +62,21 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
       }
     }
     // Apply additional logic for niche events
+    // Update document
+    locationDocPromises.push(
+      db.collection('locations').doc(locDoc.id).update({ forecast })
+    )
   })
+  await Promise.all(locationDocPromises)
   // Update forecast in a single doc for cache purposes
   await db.collection('locations').doc('_forecasts').set(locationMap)
 })
 
 export const location_list = functions.https.onCall(async (_, __) => {
   const locations = await db.collection('locations').doc('_forecasts').get()
-  // const locations = await db.collection('locations').get()
-  const docs = Object.entries(locations.data())
+  const data = locations.data()
+  const keys = Object.keys(data).sort()
+  console.log('Ordered keys', keys)
   return {
     season: season(new Date()),
     events: {
@@ -77,18 +84,19 @@ export const location_list = functions.https.onCall(async (_, __) => {
       'Clefairy dancing': moonstoneEvent(),
       "It's Friday": new Date().getDay() === 5,
     },
-    locations: docs.map(([key, data]) => {
+    locations: keys.map(key => {
+      const loc = data[key]
       return {
         key,
-        label: data.label,
-        terrain: data.terrain,
-        region: data.region,
-        forecast: data.forecast,
+        label: loc.label,
+        terrain: loc.terrain,
+        region: loc.region,
+        forecast: loc.forecast,
         weather: {
-          spring: data.weatherSpring,
-          summer: data.weatherSummer,
-          autumn: data.weatherAutumn,
-          winter: data.weatherWinter
+          spring: loc.weatherSpring,
+          summer: loc.weatherSummer,
+          autumn: loc.weatherAutumn,
+          winter: loc.weatherWinter
         }
       }
     })
