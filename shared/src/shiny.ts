@@ -134,7 +134,7 @@ export const SHINY_LIST_KANTO = [
   'potw-136',  // Flareon
   'potw-137',  // Porygon
   'potw-138',  // Omanyte
-  'powt-139',  // Omastar
+  'potw-139',  // Omastar
   'potw-140',  // Kabuto
   'potw-141',  // Kabutops
   'potw-142',  // Aerodactyl
@@ -164,7 +164,7 @@ export const SHINY_LIST_JOHTO = [
   'potw-180',  // Flaafy
   'potw-181',  // Ampharos
   'potw-182',  // Bellossom
-  'powt-183', 'potw-184',
+  'potw-183', 'potw-184',
   'potw-185',  // Sudowoodo
   'potw-186',  // Politoed
   'potw-187',  // Hoppip

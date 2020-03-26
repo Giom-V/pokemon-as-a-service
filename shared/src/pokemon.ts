@@ -2097,7 +2097,7 @@ export const datastore: PokemonData = {
     "species": "Ditto",
     "pokedex": "Capable of copying an enemy's genetic code to instantly transform itself into a duplicate of the enemy.",
     "speed": 48,
-    "eggBase": "null",
+    "eggBase": "potw-132",
     "eggGroup": "Ditto",
     "move": "Transform",
     "spAttack": 48,
