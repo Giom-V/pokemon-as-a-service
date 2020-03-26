@@ -56,6 +56,9 @@ class PokemonPicker extends PolymerElement {
       <div id="pokemon">
         <input type="search" placeholder="Filter" id="filter" />
         <span id="filter-ctx"></span>
+        <template is="dom-if" if="[[useCel]]">
+          <button id="cel-help">Help</button>
+        </template>
         <br>
         <template is="dom-repeat" items="[[filterBadges]]">
           <img class="pokemon-badge" src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
@@ -146,6 +149,11 @@ class PokemonPicker extends PolymerElement {
       this.useCel = true
       this.classList.add('cel')
       this.$.filter.placeholder = 'Filter with CEL'
+      window.requestAnimationFrame(() => {
+        this.$.pokemon.querySelector('#cel-help').onclick = () => {
+          document.querySelector('#cel-dialog').open()
+        }
+      })
     }
   }
 
@@ -210,6 +218,9 @@ class PokemonPicker extends PolymerElement {
         shiny: `${badge.shiny}`,
         form: `'${badge.form}'`,
         gender: `'${badge.gender}'`,
+        types: pkmn.type2 ?
+          `["${pkmn.type1}", "${pkmn.type2}"]` :
+          `["${pkmn.type1}"]`
       }
       const ast = celSpec.toAST(expr, {});
       const bindingsAst = (() => {
@@ -229,9 +240,12 @@ class PokemonPicker extends PolymerElement {
         return true
       }
     })
-    .filter(entry =>
-      this.filterList.includes(Badge.toSimpleString(entry.key))
-    )
+    .filter(entry => {
+      if (this.filterList) {
+        return this.filterList.includes(Badge.toSimpleString(entry.key))
+      }
+      return true
+    })
     console.log(`Filtered ${filteredEntries.length} / ${this.currentBadges.length}`)
     this.$['filter-ctx'].innerText = ''
     this.set('filterBadges', filteredEntries)

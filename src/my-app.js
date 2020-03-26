@@ -595,6 +595,8 @@ class MyApp extends PolymerElement {
           document.querySelector('#egg-dialog').close()
         } else if (document.querySelector('#forbes-dialog').opened) {
           document.querySelector('#forbes-dialog').close()
+        } else if (document.querySelector('#cel-dialog').opened) {
+          document.querySelector('#cel-dialog').close()
         }
       } else if (key === 'Enter') {
         // Confirm dialogs
@@ -616,6 +618,8 @@ class MyApp extends PolymerElement {
           document.querySelector('#egg-dialog').close()
         } else if (document.querySelector('#forbes-dialog').opened) {
           document.querySelector('#forbes-dialog').close()
+        } else if (document.querySelector('#cel-dialog').opened) {
+          document.querySelector('#cel-dialog').close()
         }
       }
     });

@@ -322,6 +322,21 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
           content: "Water";
           color: #2196F3;
         }
+
+        paper-dialog#cel-dialog {
+          width: 90vw;
+        }
+
+        #cel-dialog td {
+          border: solid 1px #999;
+        }
+
+        #cel-dialog code {
+          font-family: monospace;
+          color: #555;
+          font-size: 8pt;
+          margin-left: 8px;
+        }
     </style>
   </head>
   <body>
@@ -394,6 +409,74 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       <small>Player net worth calculated from total items in bag</small>
       <div id="forbes-list"></div>
       <paper-button dialog-dismiss>Yay</paper-button>
+    </paper-dialog>
+
+    <paper-dialog id="cel-dialog" modal>
+      <h1>Common Expression Language</h1>
+      <p>
+        The CEL provides a standard way to create expressions that can
+        be evaluated in a safe way. This is used here for creating rich filter
+        systems.
+      </p>
+      <b>Quick Reference</b>
+      <table>
+        <thead>
+          <tr>
+            <td>Field Name</td>
+            <td>Field Type</td>
+            <td>Example</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>species</td>
+            <td>string</td>
+            <td>species == "Bulbasaur"</td>
+          </tr>
+          <tr>
+            <td>id</td>
+            <td>int64</td>
+            <td>id &lt;= 151</td>
+          </tr>
+          <tr>
+            <td>shiny</td>
+            <td>boolean</td>
+            <td>shiny</td>
+          </tr>
+          <tr>
+            <td>form</td>
+            <td>string</td>
+            <td>form == "a"</td>
+          </tr>
+          <!--<tr>
+            <td>gender</td>
+            <td>string</td>
+            <td>gender == "female"
+          </tr>-->
+          <tr>
+            <td>types</td>
+            <td>string[]</td>
+            <td>"Grass" in types</td>
+          </tr>
+        </tbody>
+      </table>
+      <b>Additional expression grammars</b>
+      <ul>
+        <li>Equivalent - <code>{value} == {value}</code></li>
+        <li>Not Equivalent - <code>{value} != {value}</code></li>
+        <li>Boolean AND - <code>{boolean} && {boolean}</code></li>
+        <li>Boolean OR - <code>{boolean} || {boolean}</code></li>
+        <li>Comparison - <code>{value} &gt;= {value}</code></li>
+        <li>List includes - <code>{value} in {list}</code></li>
+      </ul>
+      <small>
+        See
+        <a href="https://github.com/google/cel-spec" target="_blank">
+          the open source spec
+        </a>. Ported to JS for this project.
+      </small>
+      <br>
+      <paper-button dialog-dismiss>Done</paper-button>
     </paper-dialog>
 
     <noscript>

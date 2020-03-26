@@ -165,15 +165,9 @@ class GlobalTradeSystem extends PolymerElement {
         <paper-button on-click="_clearFilters">Clear filters</paper-button>
       </div>
       <div id="cel-filter">
-        <small>
-          species == 'Pikachu' &emsp;
-          id <= 151 &emsp;
-          shiny &emsp;
-          form == 'a' &emsp;
-          species == 'Unown' && form == 'z'
-        </small><br>
         <input value="{{celFilter::input}}" placeholder="Search using Common Expression Language" type="search" />
         <span id="cel-filter-ctx"></span>
+        <button id="cel-help">Help</button>
       </div>
       <span id="results-count">[[filteredEntries.length]] results found</span>
 
@@ -315,6 +309,9 @@ class GlobalTradeSystem extends PolymerElement {
     this.$['my-listing'].addEventListener('dom-change', () => this._calculateScrollOffset());
     this.$.bag.addEventListener('dom-change', () => this._calculateScrollOffset());
     this.$.pokemon.addEventListener('dom-change', () => this._calculateScrollOffset());
+    this.$['cel-help'].onclick = () => {
+      document.querySelector('#cel-dialog').open()
+    }
   }
 
   updatePokemon(data) {
@@ -599,6 +596,7 @@ class GlobalTradeSystem extends PolymerElement {
     const filteredEntries = this.gtsData.filter(entry => {
       const celSpec = new CelSpec()
       // Create CEL-compatible bindings
+      const pkmn = Pkmn.get(entry.data.speciesId)
       const badge = Badge.toBadge(entry.data.speciesId)
       // FIXME Hack for Nidoran X
       const species = pkmn.species.replace(/[♀♂]/g, '')
@@ -608,6 +606,9 @@ class GlobalTradeSystem extends PolymerElement {
         shiny: `${badge.shiny}`,
         form: `'${badge.form}'`,
         gender: `'${badge.gender}'`,
+        types: pkmn.type2 ?
+          `["${pkmn.type1}", "${pkmn.type2}"]` :
+          `["${pkmn.type1}"]`
       }
       const ast = celSpec.toAST(expr, {});
       const bindingsAst = (() => {
