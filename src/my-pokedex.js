@@ -163,6 +163,11 @@ class MyPokedex extends PolymerElement {
       this.updatePokedexDisplay(this.currentBadges.map(badgeId => {
         return Badge.toBadge(badgeId).id
       }))
+      this.$['dex-view'].selected = 'living'
+      // livingDex
+      this.updatePokedexDisplay(this.currentBadges.map(badgeId => {
+        return Badge.toBadge(badgeId).id
+      }))
       // Prepare view
       this.$['dex-view'].style.display = 'initial'
       this.$['dex-view-label'].style.display = 'initial'
