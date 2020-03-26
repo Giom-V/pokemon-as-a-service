@@ -3,23 +3,34 @@ export interface IBadge {
   form: string
   gender: 'male' | 'female' | ''
   shiny: boolean
+  variant?: number
 }
-  
+
 export class Badge implements IBadge {
   id: number
   form: string
   gender: 'male' | 'female' | ''
   shiny: boolean
+  variant?: number
 
   static toBadge(badgeString: string): IBadge {
     const [potw, id, ...params] = badgeString.split('-')
     const badge: IBadge = {
       id: parseInt(id),
       form: params.filter(param => { 
-        return param !== 'shiny' && param !== 'male' && param !== 'female'
+        return param !== 'shiny'
+            && param !== 'male'
+            && param !== 'female'
+            && param.substring(0, 3) !== 'var'
       })[0] || '',
       gender: params.includes('male') ? 'male' : params.includes('female') ? 'female' : '',
-      shiny: params.includes('shiny')
+      shiny: params.includes('shiny'),
+    }
+    const variations = params.filter(param => { 
+      return param.substring(0, 3) === 'var'
+    })[0]
+    if (variations) {
+      badge.variant = parseInt(variations.substring(3)) // "var0" -> 0
     }
     return badge
   }
@@ -46,6 +57,15 @@ export class Badge implements IBadge {
       + (badge.form ? `-${badge.form}` : '')
       + (badge.gender ? `-${badge.gender}` : '')
       + (badge.shiny ? `-shiny` : '')
+      + (badge.variant ? `-var${badge.variant}` : '')
+  }
+
+  static toSprite(id: string) {
+    const badge = Badge.toBadge(id)
+    return `potw-${badge.id.toString().padStart(3, '0')}`
+    + (badge.form ? `-${badge.form}` : '')
+    + (badge.gender ? `-${badge.gender}` : '')
+    + (badge.shiny ? `-shiny` : '')
   }
 
   static containsSpecies(badgeList: string[], speciesString: string): boolean {

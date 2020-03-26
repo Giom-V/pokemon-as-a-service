@@ -23,6 +23,8 @@ interface PokemonDoc {
   move: string | string[]
   moveSupport?: string
   moveTMs?: string[]
+  // For variations
+  novelMoves?: string[][]
   // Day Care
   eggBase?: string | string[]
   eggGroup?: EggGroup | EggGroup[]
@@ -2286,7 +2288,10 @@ export const datastore: PokemonData = {
     "type2": "Flying",
     "move": ["Blizzard", "Hurricane"],
     "spAttack": 95,
-    "spDefense": 125
+    "spDefense": 125,
+    "novelMoves": [[],
+      ["Hyper Beam", "Steel Wing"], // var1
+    ],
   },
   "potw-145": {
     "hp": 90,
@@ -2300,7 +2305,10 @@ export const datastore: PokemonData = {
     "type2": "Flying",
     "move": ["Thunder", "Drill Peck"],
     "spAttack": 125,
-    "spDefense": 90
+    "spDefense": 90,
+    "novelMoves": [[],
+      ["Hyper Beam", "Steel Wing"], // var1
+    ],
   },
   "potw-146": {
     "species": "Moltres",
@@ -2314,7 +2322,10 @@ export const datastore: PokemonData = {
     "hp": 90,
     "attack": 100,
     "defense": 90,
-    "type1": "Fire"
+    "type1": "Fire",
+    "novelMoves": [[],
+      ["Hyper Beam", "Ancient Power"], // var1
+    ],
   },
   "potw-147": {
     "move": "Dragon Pulse",
@@ -2364,7 +2375,10 @@ export const datastore: PokemonData = {
     "moveTMs": ["Hyper Beam"],
     "speed": 80,
     "eggBase": "potw-147",
-    "eggGroup": ["Water 1", "Dragon"]
+    "eggGroup": ["Water 1", "Dragon"],
+    "novelMoves": [[],
+      ["Flamethrower", "Thunder"], // var1
+    ],
   },
   "potw-150": {
     "species": "Mewtwo",
@@ -2406,7 +2420,10 @@ export const datastore: PokemonData = {
     "levelAt": 16,
     "defense": 65,
     "type1": "Grass",
-    "levelTo": "potw-153"
+    "levelTo": "potw-153",
+    "novelMoves": [[],
+      ["Earthquake"], // var1
+    ],
   },
   "potw-153": {
     "speed": 60,
@@ -2422,7 +2439,10 @@ export const datastore: PokemonData = {
     "type1": "Grass",
     "levelTo": "potw-154",
     "species": "Bayleef",
-    "pokedex": "The scent that wafts from the leaves on its neck causes anyone who smells it to become energetic."
+    "pokedex": "The scent that wafts from the leaves on its neck causes anyone who smells it to become energetic.",
+    "novelMoves": [[],
+      ["Earthquake"], // var1
+    ],
   },
   "potw-154": {
     "move": "Magical Leaf",
@@ -2437,7 +2457,10 @@ export const datastore: PokemonData = {
     "moveTMs": ["Hyper Beam"],
     "speed": 80,
     "eggBase": "potw-152",
-    "eggGroup": ["Monster", "Grass"]
+    "eggGroup": ["Monster", "Grass"],
+    "novelMoves": [[],
+      ["Earthquake"], // var1
+    ],
   },
   "potw-155": {
     "eggBase": "potw-155",
@@ -2453,7 +2476,10 @@ export const datastore: PokemonData = {
     "levelTo": "potw-156",
     "species": "Cyndaquil",
     "pokedex": "The fire that spouts from its back burns hottest when it is angry. The flaring flames intimidate foes.",
-    "speed": 65
+    "speed": 65,
+    "novelMoves": [[],
+      ["Rollout"], // var1
+    ],
   },
   "potw-156": {
     "move": "Flamethrower",
@@ -2469,7 +2495,10 @@ export const datastore: PokemonData = {
     "pokedex": "Before battle, it turns its back on its opponent to demonstrate how ferociously its fire blazes.",
     "speed": 80,
     "eggBase": "potw-155",
-    "eggGroup": "Field"
+    "eggGroup": "Field",
+    "novelMoves": [[],
+      ["Rollout"], // var1
+    ],
   },
   "potw-157": {
     "eggBase": "potw-155",
@@ -2484,7 +2513,10 @@ export const datastore: PokemonData = {
     "species": "Typhlosion",
     "pokedex": "When heat from its body causes the air around it to shimmer, this is a sign that it is ready to battle.",
     "moveTMs": ["Hyper Beam"],
-    "speed": 100
+    "speed": 100,
+    "novelMoves": [[],
+      ["Brick Break"], // var1
+    ],
   },
   "potw-158": {
     "hp": 50,
@@ -2500,7 +2532,10 @@ export const datastore: PokemonData = {
     "eggGroup": ["Monster", "Water 1"],
     "move": "Aqua Tail",
     "spDefense": 48,
-    "spAttack": 44
+    "spAttack": 44,
+    "novelMoves": [[],
+      ["Ice Fang"], // var1
+    ],
   },
   "potw-159": {
     "levelAt": 30,
@@ -2516,7 +2551,10 @@ export const datastore: PokemonData = {
     "spDefense": 63,
     "spAttack": 59,
     "hp": 65,
-    "attack": 80
+    "attack": 80,
+    "novelMoves": [[],
+      ["Ice Fang"], // var1
+    ],
   },
   "potw-160": {
     "move": "Aqua Tail",
@@ -2531,7 +2569,10 @@ export const datastore: PokemonData = {
     "moveTMs": ["Hyper Beam"],
     "speed": 78,
     "eggBase": "potw-158",
-    "eggGroup": ["Monster", "Water 1"]
+    "eggGroup": ["Monster", "Water 1"],
+    "novelMoves": [[],
+      ["Ice Fang"], // var1
+    ],
   },
   "potw-161": {
     "move": "Tackle",
@@ -4116,7 +4157,10 @@ export const datastore: PokemonData = {
     "hp": 90,
     "attack": 85,
     "defense": 75,
-    "type1": "Electric"
+    "type1": "Electric",
+    "novelMoves": [[],
+      ["Shadow Ball", "Snarl"], // var1
+    ],
   },
   "potw-244": {
     "attack": 115,
@@ -4129,7 +4173,10 @@ export const datastore: PokemonData = {
     "spAttack": 90,
     "move": "Fire Fang",
     "speed": 100,
-    "hp": 115
+    "hp": 115,
+    "novelMoves": [[],
+      ["Shadow Ball", "Extrasensory"], // var1
+    ],
   },
   "potw-245": {
     "speed": 85,
@@ -4142,7 +4189,10 @@ export const datastore: PokemonData = {
     "moveTMs": ["Hyper Beam"],
     "spDefense": 115,
     "spAttack": 90,
-    "move": "Hydro Pump"
+    "move": "Hydro Pump",
+    "novelMoves": [[],
+      ["Shadow Ball", "Aurora Beam"], // var1
+    ],
   },
   "potw-246": {
     "eggBase": "potw-246",
@@ -4194,7 +4244,10 @@ export const datastore: PokemonData = {
     "hp": 100,
     "attack": 134,
     "defense": 110,
-    "type1": "Rock"
+    "type1": "Rock",
+    "novelMoves": [[],
+      ["Earthquake", "Ice Fang"], // var1
+    ],
   },
   "potw-249": {
     "species": "Lugia",
@@ -4241,7 +4294,18 @@ export const datastore: PokemonData = {
 }
 
 export const get = (id: string) => {
-  // const badge = Badge.toBadge(id)
-  const baseDoc = datastore[Badge.toSimpleString(id)]
+  const badge = Badge.toBadge(id)
+  const baseDoc = {...datastore[Badge.toSimpleString(id)]} // Clone
+  if (badge.variant) {
+    if (Array.isArray(baseDoc.move)) {
+      baseDoc.move.push(...baseDoc.novelMoves[badge.variant])
+    } else {
+      baseDoc.move = [baseDoc.move, ...baseDoc.novelMoves[badge.variant]]
+    }
+  }
+  if (badge.id === 12 && badge.shiny) {
+    // Extra reward for Shiny Butterfree
+    baseDoc.move = ['Bug Buzz', 'Wing Attack', 'Electroweb', 'Confusion']
+  }
   return baseDoc
 }
