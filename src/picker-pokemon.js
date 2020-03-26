@@ -13,6 +13,7 @@ import './shared-styles.js';
 import {Badge} from './badge.js';
 import * as Sprite from './sprites.js';
 import * as Pkmn from './pokemon'
+import {CelSpec, TextFormatter} from 'cel-spec-js'
 
 class PokemonPicker extends PolymerElement {
   static get template() {
@@ -22,7 +23,15 @@ class PokemonPicker extends PolymerElement {
           display: block;
           padding: 10px;
         }
-        
+
+        :host(.cel) #filter {
+          min-width: 320px;
+          margin-bottom: 12px;
+          padding-top: 2px;
+          padding-bottom: 2px;
+          padding-left: 6px;
+        }
+
         /* Need fixed height and width to help with height calculations */
         .pokemon-badge {
             height: 40px;
@@ -45,7 +54,9 @@ class PokemonPicker extends PolymerElement {
       </style>
 
       <div id="pokemon">
-        <input type="search" placeholder="Filter" id="filter" /><br>
+        <input type="search" placeholder="Filter" id="filter" />
+        <span id="filter-ctx"></span>
+        <br>
         <template is="dom-repeat" items="[[filterBadges]]">
           <img class="pokemon-badge" src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
             on-tap="handleClick" data-key$="[[item.key]]" data-index$="[[index]]" />
@@ -116,7 +127,7 @@ class PokemonPicker extends PolymerElement {
   }
 
   update(data) {
-    const {currentBadges} = data;
+    const {currentBadges, settings} = data;
     this.currentBadges = []
     currentBadges.forEach(badge => {
       if (!Pkmn.get(badge)) {
@@ -131,6 +142,11 @@ class PokemonPicker extends PolymerElement {
       })
     })
     this.filterBadges = [...this.currentBadges]
+    if (settings.flagSearch2) {
+      this.useCel = true
+      this.classList.add('cel')
+      this.$.filter.placeholder = 'Filter with CEL'
+    }
   }
 
   runFilter(filterText) {
@@ -141,6 +157,8 @@ class PokemonPicker extends PolymerElement {
       } else if (filterText.length === 0) {
         this.filterBadges.push(badge)
       } else if (badge.title.toLowerCase().includes(filterText)) {
+        this.filterBadges.push(badge)
+      } else if (filterText === 'shiny' && badge.key.includes('shiny')) {
         this.filterBadges.push(badge)
       }
     })
@@ -157,6 +175,68 @@ class PokemonPicker extends PolymerElement {
     })
   }
 
+  renderCel() {
+    const localExpr = this.$.filter.value
+    this.$['filter-ctx'].innerText = '...'
+    setTimeout(() => {
+      if (this.$.filter.value === localExpr) {
+        // Debounced
+        this.$['filter-ctx'].innerText = '###'
+        console.log('render cel')
+        try {
+          this.__internal_render_cel(localExpr)
+        } catch (e) {
+          // Do not adjust filter if it failed
+          console.error(e.message)
+          this.$['filter-ctx'].innerText = '?!'
+        }
+      }
+    }, 1000)
+  }
+
+  __internal_render_cel(expr) {
+    const filteredEntries = this.currentBadges.filter(entry => {
+      const celSpec = new CelSpec()
+      // Create CEL-compatible bindings
+      const pkmn = Pkmn.get(entry.key)
+      const badge = Badge.toBadge(entry.key)
+
+      // FIXME Hack for Nidoran X
+      const species = pkmn.species.replace(/[♀♂]/g, '')
+
+      const bindings = {
+        species: `"${species}"`,
+        id: `${badge.id}`,
+        shiny: `${badge.shiny}`,
+        form: `'${badge.form}'`,
+        gender: `'${badge.gender}'`,
+      }
+      const ast = celSpec.toAST(expr, {});
+      const bindingsAst = (() => {
+        if (!bindings) return {}
+        const tf = new TextFormatter({}, bindings)
+        let res = {}
+        for (const [key, entry] of Object.entries(bindings)) {
+          const entryAst = celSpec.toAST(`${entry}`)
+          const entryCel = tf.format(entryAst)
+          res[key] = entryCel
+        }
+        return res
+      })()
+      const tf = new TextFormatter({}, bindingsAst)
+      const cel = tf.format(ast)
+      if (cel.bool_value) {
+        return true
+      }
+    })
+    .filter(entry =>
+      this.filterList.includes(Badge.toSimpleString(entry.key))
+    )
+    console.log(`Filtered ${filteredEntries.length} / ${this.currentBadges.length}`)
+    this.$['filter-ctx'].innerText = ''
+    this.set('filterBadges', filteredEntries)
+  }
+
   ready() {
     super.ready();
   }
@@ -166,8 +246,12 @@ class PokemonPicker extends PolymerElement {
     this.currentBadges = []
     this._selected = []
     this._selectedImg = []
-    this.$.filter.oninput = (ev) => {
-      this.runFilter(this.$.filter.value.toLowerCase())
+    this.$.filter.oninput = (_) => {
+      if (this.useCel) {
+        this.renderCel()
+      } else {
+        this.runFilter(this.$.filter.value.toLowerCase())
+      }
     }
     this.customClick
     this.customListener
