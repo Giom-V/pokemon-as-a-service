@@ -1,5 +1,7 @@
 import { Status, logDamage } from "../battle-frontier-2"
 
+const nop = () => { return { msg: [] }}
+
 interface StatusMap {
   [key: string]: Status
 }
@@ -20,7 +22,16 @@ export const StatusMap: StatusMap = {
         msg: [`${target.species} is fast asleep`]
       }
     },
-    onTurnEnd: () => { return { msg: [] }}
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  Biding: {
+    name: 'Biding',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: nop,
+    onTargetMove: nop,
   },
   Burn: {
     name: 'Burn',
@@ -29,7 +40,8 @@ export const StatusMap: StatusMap = {
       target.attack /= 1.5
       return { msg: [] }
     },
-    onTurnStart: () => { return { msg: [] }},
+    onTurnStart: nop,
+    onTargetMove: nop,
     onTurnEnd: (target) => {
       const log = logDamage(target, target.totalHp / 16)
       log.add(`${target.species} was damaged by the burn`)
@@ -55,12 +67,14 @@ export const StatusMap: StatusMap = {
       }
       return { msg: [] }
     },
-    onTurnEnd: () => { return { msg: [] }}
+    onTurnEnd: nop,
+    onTargetMove: nop,
   },
   Flinch: {
     name: 'Flinch',
     turnsActive: 0,
-    onActivation: () => { return { msg: [] }},
+    onActivation: nop,
+    onTargetMove: nop,
     onTurnStart: (target, move) => {
       target.tempStatus = undefined // Treat flinch
       move.failed = true
@@ -89,7 +103,8 @@ export const StatusMap: StatusMap = {
         msg: [`${target.species} is frozen solid`]
       }
     },
-    onTurnEnd: () => { return { msg: [] }}
+    onTurnEnd: nop,
+    onTargetMove: nop,
   },
   Paralyzed: {
     name: 'Paralyzed',
@@ -107,23 +122,39 @@ export const StatusMap: StatusMap = {
       }
       return { msg: [] }
     },
-    onTurnEnd: () => { return { msg: [] }}
+    onTurnEnd: nop,
+    onTargetMove: nop,
   },
   Poison: {
     name: 'Poison',
     turnsActive: 0,
-    onActivation: () => { return { msg: [] }},
-    onTurnStart: () => { return { msg: [] }},
+    onActivation: nop,
+    onTurnStart: nop,
     onTurnEnd: (target) => { 
       const log = logDamage(target, target.totalHp / 16)
       log.add(`${target.species} took some damage from poison`)
       return log
     },
+    onTargetMove: nop,
+  },
+  Protect: {
+    name: 'Protect',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: nop,
+    onTargetMove: (_, target, move) => {
+      target.tempStatus = undefined // End protection
+      move.failed = true // Move fails
+      return {
+        msg: [`${target.species} protected itself!`]
+      }
+    }
   },
   Recharge: {
     name: 'Recharge',
     turnsActive: 0,
-    onActivation: () => { return { msg: [] } },
+    onActivation: nop,
     onTurnStart: (target, move) => {
       target.tempStatus = undefined // Treat recharge
       move.failed = true
@@ -131,6 +162,7 @@ export const StatusMap: StatusMap = {
         msg: [`${target.species} must recharge!`]
       }
     },
-    onTurnEnd: () => { return { msg: [] }}
+    onTurnEnd: nop,
+    onTargetMove: nop,
   },
 }

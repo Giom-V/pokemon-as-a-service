@@ -22,6 +22,10 @@ const CONFUSE_25 = (_, target) => {
   }
   return { msg: [] }
 }
+const CONFUSE_100 = (_, target) => {
+  return APPLY_TEMP_STATUS(target, StatusMap.Confusion,
+    `${target.species} became confused!`)
+}
 const FLINCH_25 = (_, target) => {
   if (Math.random() < 0.25) {
     return APPLY_TEMP_STATUS(target, StatusMap.Flinch)
@@ -52,6 +56,13 @@ const PARALYZE_50 = (_, target) => {
       return APPLY_STATUS(target, StatusMap.Paralyzed,
         `${target.species} became paralyzed! It may be unable to move.`)
     }
+  }
+  return { msg: [] }
+}
+const PARALYZE_100 = (_, target) => {
+  if (target.type1 !== 'Electric' && target.type2 !== 'Electric') {
+    return APPLY_STATUS(target, StatusMap.Paralyzed,
+      `${target.species} became paralyzed! It may be unable to move.`)
   }
   return { msg: [] }
 }
@@ -111,6 +122,12 @@ const ATK_BUFF = (caster) => {
     msg: [`${caster.species}'s attack rose`]
   }
 }
+const ATK_BUFF_2X = (caster) => {
+  caster.attack *= 2.25
+  return {
+    msg: [`${caster.species}'s attack sharply rose`]
+  }
+}
 const ATK_NERF_25 = (_, target) => {
   if (Math.random() < 0.25) {
     target.attack /= 1.5
@@ -128,6 +145,12 @@ const DEF_BUFF_25 = (caster) => {
     }
   }
   return { msg: [] }
+}
+const DEF_BUFF_100 = (caster) => {
+  caster.defense *= 1.5
+  return {
+    msg: [`${caster.species}'s defense rose`]
+  }
 }
 const DEF_NERF_25 = (_, target) => {
   if (Math.random() < 0.25) {
@@ -303,6 +326,44 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: ATK_NERF_25
   },
+  Bide: {
+    name: 'Bide',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0,
+    type: 'Normal',
+    onBeforeMove: (caster, _, move) => {
+      if (caster.tempStatus.name === 'Biding' &&
+          caster.tempStatus.turnsActive === 2) {
+        // Make power proportional to current/total HP
+        const damage = caster.totalHp - caster.currentHp
+        const proportion = damage / caster.totalHp
+        // At 0%  - 0
+        // At 50% - 1.5
+        // At 99% - 2.97
+        move.power = 3 * proportion
+        // As a hack, we now cut down the total HP to reset.
+        // This probably won't be a problem.
+        caster.totalHp = caster.currentHp
+        return {
+          msg: [`${caster.species} unleashed its power!`]
+        }
+      } else if (caster.tempStatus.name === 'Biding' &&
+                caster.tempStatus.turnsActive < 2) {
+        move.failed = true
+        return {
+          msg: [`${caster.species} is biding its time...`]
+        }
+      } else {
+        move.failed = true
+        return APPLY_TEMP_STATUS(caster, StatusMap.Biding,
+          `${caster.species} has started concentrating`)
+      }
+    },
+    onAfterMove: nop,
+  },
   'Blizzard': {
     name: 'Blizzard',
     accuracy: 0.75,
@@ -421,7 +482,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0.70,
+    power: 0.8,
     type: 'Ground',
     onBeforeMove: nop,
     onAfterMove: SPD_NERF
@@ -472,6 +533,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
+  'Defense Curl': {
+    name: 'Defense Curl',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Flying', // Pass type multiplier
+    onBeforeMove: nop,
+    onAfterMove: DEF_BUFF_100
+  },
   'Disarming Voice': {
     name: 'Disarming Voice',
     accuracy: Infinity,
@@ -506,6 +578,17 @@ export const Movepool: Movepool = {
     onAfterMove: (caster) => {
       return RECOIL(caster, 8)
     }
+  },
+  'Dragon Breath': {
+    name: 'Dragon Breath',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.85,
+    type: 'Dragon',
+    onBeforeMove: nop,
+    onAfterMove: PARALYZE_25
   },
   'Dragon Pulse': {
     name: 'Dragon Pulse',
@@ -556,6 +639,17 @@ export const Movepool: Movepool = {
     type: 'Flying',
     onBeforeMove: nop,
     onAfterMove: nop,
+  },
+  DynamicPunch: {
+    name: 'DynamicPunch',
+    accuracy: 0.5,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.75,
+    type: 'Fighting',
+    onBeforeMove: nop,
+    onAfterMove: CONFUSE_100
   },
   'Earthquake': {
     name: 'Earthquake',
@@ -1006,6 +1100,21 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop
   },
+  'Mega Drain': {
+    name: 'Mega Drain',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.8,
+    type: 'Grass',
+    onBeforeMove: nop,
+    onAfterMove: (caster, target) => {
+      const log = logDamage(caster, -target.totalHp / 24)
+      log.add(`${target.species} had its energy drained`)
+      return log
+    }
+  },
   'Moonblast': {
     // Same as Bug Buzz
     name: 'Moonblast',
@@ -1017,6 +1126,17 @@ export const Movepool: Movepool = {
     type: 'Fairy',
     onBeforeMove: nop,
     onAfterMove: SPDEF_NERF_25
+  },
+  'Mud-Slap': {
+    name: 'Mud-Slap',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.85,
+    type: 'Ground',
+    onBeforeMove: nop,
+    onAfterMove: SPD_NERF
   },
   Noop: {
     name: 'Noop',
@@ -1212,6 +1332,20 @@ export const Movepool: Movepool = {
       return { msg: [] }
     }
   },
+  Protect: {
+    name: 'Protect',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Flying', // Pass type multiplier
+    onBeforeMove: nop,
+    onAfterMove: (caster, _, __) => {
+      return APPLY_TEMP_STATUS(caster, StatusMap.Protect,
+        `${caster.species} shielded itself!`)
+    }
+  },
   Psychic: {
     name: 'Psychic',
     accuracy: 1,
@@ -1222,6 +1356,21 @@ export const Movepool: Movepool = {
     type: 'Psychic',
     onBeforeMove: nop,
     onAfterMove: SPDEF_NERF_25
+  },
+  Psywave: {
+    name: 'Psywave',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Psychic',
+    onBeforeMove: function (_, __, move) {
+      // Make the power modifiable
+      move.power = Math.random() * 2
+      return { msg: [] }
+    },
+    onAfterMove: nop
   },
   'Razor Leaf': {
     name: 'Razor Leaf',
@@ -1311,6 +1460,23 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: BURN_25
   },
+  'Self-Destruct': {
+    name: 'Self-Destruct',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 2.25,
+    type: 'Normal',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      caster.currentHp = 0
+      caster.fainted = true
+      return {
+        msg: [`${caster.species} exploded!!`]
+      }
+    }
+  },
   'Shadow Ball': {
     name: 'Shadow Ball',
     accuracy: 1,
@@ -1365,6 +1531,17 @@ export const Movepool: Movepool = {
     type: 'Normal',
     onBeforeMove: nop,
     onAfterMove: nop
+  },
+  Sludge: {
+    name: 'Sludge',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.75,
+    type: 'Poison',
+    onBeforeMove: nop,
+    onAfterMove: POISON_50
   },
   'Sludge Bomb': {
     name: 'Sludge Bomb',
@@ -1517,6 +1694,32 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop
   },
+  Swagger: {
+    name: 'Swagger',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Flying', // Pass type multiplier
+    onBeforeMove: nop,
+    onAfterMove: (_, target, __) => {
+      target.attack *= 2
+      return APPLY_TEMP_STATUS(target, StatusMap.Confusion,
+        `${target.species} grew confused!`)
+    }
+  },
+  'Swords Dance': {
+    name: 'Swords Dance',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Flying', // Pass type multiplier
+    onBeforeMove: nop,
+    onAfterMove: ATK_BUFF_2X
+  },
   Tackle: {
     name: 'Tackle',
     accuracy: 1,
@@ -1574,6 +1777,17 @@ export const Movepool: Movepool = {
     type: 'Electric',
     onBeforeMove: nop,
     onAfterMove: PARALYZE_25
+  },
+  'Thunder Wave': {
+    name: 'Thunder Wave',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Electric',
+    onBeforeMove: nop,
+    onAfterMove: PARALYZE_100
   },
   Transform: {
     name: 'Transform',

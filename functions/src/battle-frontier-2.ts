@@ -79,6 +79,7 @@ export interface Status {
   turnsActive: number
   onActivation: (battler: Pokemon) => Log
   onTurnStart:  (battler: Pokemon, move: Move) => Log
+  onTargetMove: (caster: Pokemon, target: Pokemon, move: Move) => Log
   onTurnEnd:    (battler: Pokemon) => Log
 }
 
@@ -196,6 +197,14 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   if (caster.tempStatus) {
     caster.tempStatus.turnsActive++
     log.push(caster.tempStatus.onTurnStart(caster, move))
+  }
+  if (target.status) {
+    target.status.turnsActive++
+    log.push(target.status.onTargetMove(target, caster, move))
+  }
+  if (target.tempStatus) {
+    target.tempStatus.turnsActive++
+    log.push(target.tempStatus.onTargetMove(target, caster, move))
   }
   const casterAbility = caster.ability
   const targetAbility = target.ability
@@ -574,6 +583,16 @@ export const PRIZES_TYPE_GSC_BERRY_B = ['lum', 'sitrus']
 
 const PRIZES_TYPE_ITEMS = [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B]
 
+export const PRIZES_TMS_RB = [
+  'tm-Hyper Beam', 'tm-Bide', 'tm-Bubble Beam', 'tm-Thunderbolt',
+  'tm-Mega Drain', 'tm-Sludge', 'tm-Psywave', 'tm-Fire Blast',
+  'tm-Earthquake', 'tr-String Shot'
+]
+
+export const PRIZES_TMS_GS = [
+  'tr-Protect', 'tr-Swagger', 'tr-Defense Curl',
+]
+
 const PRIZES = [{
   wins: -1,
   items: ['pokeball']
@@ -603,7 +622,18 @@ const PRIZES = [{
 }, {
   wins: 432,
   items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
-    ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, 'quickclaw', 'amuletcoin']
+    ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, 
+    'quickclaw', 'amuletcoin']
+}, {
+  wins: 576,
+  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
+    ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, 
+    'quickclaw', 'amuletcoin', ...PRIZES_TMS_RB]
+}, {
+  wins: 744,
+  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
+    ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, 
+    'quickclaw', 'amuletcoin', ...PRIZES_TMS_RB, ...PRIZES_TMS_GS]
 }]
 
 const BATTLE_RULES = {
@@ -984,8 +1014,8 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
 
     // For each top weekly player, reward them with TM and TR
     const tmPromises = []
-    const TM_REWARD = 'tm-Hyper Beam'
-    const TR_REWARD = 'tr-String Shot'
+    const TM_REWARD = 'tm-Earthquake'
+    const TR_REWARD = 'tr-Thunder Wave'
     topWinsWeekly.forEach(winner => {
       const {uid} = winner
       tmPromises.push(db.runTransaction(async transaction => {

@@ -15,7 +15,7 @@ const itemTechnicalMachine = (move: string) => {
     name: `TM ${move}`,
     onBattleStart: (caster: Pokemon) => {
       // Check for TM compatibility
-      if (!caster.moveTMs || !caster.moveTMs.includes(move)) {
+      if (caster.moveTMs === undefined || !caster.moveTMs.includes(move)) {
         return {
           msg: [`${caster.species} cannot learn the move ${move}!`]
         }
@@ -576,5 +576,29 @@ export const Inventory: Inventory = {
   },
   /** TMs */
   'tm-Hyper Beam': itemTechnicalMachine('Hyper Beam'),
+  'tm-Bide': itemTechnicalMachine('Bide'),
+  'tm-Bubble Beam': itemTechnicalMachine('Bubble Beam'),
+  'tm-Thunderbolt': itemTechnicalMachine('Thunderbolt'),
+  'tm-Mega Drain': itemTechnicalMachine('Mega Drain'),
+  'tm-Sludge': itemTechnicalMachine('Sludge'),
+  'tm-Psywave': itemTechnicalMachine('Psywave'),
+  'tm-Fire Blast': itemTechnicalMachine('Fire Blast'),
+  'tm-Earthquake': itemTechnicalMachine('Earthquake'),
+  'tm-Mud Slap': itemTechnicalMachine('Mud Slap'),
+  'tm-Fury Cutter': itemTechnicalMachine('Fury Cutter'),
+  'tm-Rollout': itemTechnicalMachine('Rollout'),
+  'tm-Shadow Ball': itemTechnicalMachine('Shadow Ball'),
+  'tm-Dynamic Punch': itemTechnicalMachine('Dynamic Punch'),
+  'tm-Iron Tail': itemTechnicalMachine('Iron Tail'),
+  'tm-Icy Wind': itemTechnicalMachine('Icy Wind'),
+  'tm-Dragon Breath': itemTechnicalMachine('Dragon Breath'),
+  /** TRs */
   'tr-String Shot': itemTechnicalRecord('String Shot'),
+  'tr-Protect': itemTechnicalRecord('Protect'),
+  'tr-Swagger': itemTechnicalRecord('Swagger'),
+  'tr-Defense Curl': itemTechnicalRecord('Defense Curl'),
+  'tr-Swords Dance': itemTechnicalRecord('Swords Dance'),
+  'tr-Mimic': itemTechnicalRecord('Mimic'),
+  'tr-Self-Destruct': itemTechnicalRecord('Self-Destruct'),
+  'tr-Thunder Wave': itemTechnicalRecord('Thunder Wave'),
 }

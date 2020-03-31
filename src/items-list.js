@@ -249,12 +249,107 @@ const ITEMS_BATTLE = {
 };
 const ITEMS_MOVES = {
     'tm-Hyper Beam': {
-        label: 'TM-001 Hyper Beam',
+        label: 'TM-000 Hyper Beam',
+        category: 'tms',
+        buy: 30, sell: 15
+    },
+    'tm-Bide': {
+        label: 'TM-011 Bide',
+        category: 'tms',
+        buy: 0, sell: 15
+    },
+    'tm-Bubble Beam': {
+        label: 'TM-012 Bubble Beam',
+        category: 'tms',
+        buy: 0, sell: 15
+    },
+    'tm-Thunderbolt': {
+        label: 'TM-013 Thunderbolt',
+        category: 'tms',
+        buy: 0, sell: 15
+    },
+    'tm-Mega Drain': {
+        label: 'TM-014 Mega Drain',
         category: 'tms',
         buy: 0, sell: 20
     },
+    'tm-Sludge': {
+        label: 'TM-015 Sludge',
+        category: 'tms',
+        buy: 0, sell: 20
+    },
+    'tm-Psywave': {
+        label: 'TM-016 Psywave',
+        category: 'tms',
+        buy: 0, sell: 20
+    },
+    'tm-Fire Blast': {
+        label: 'TM-017 Fire Blast',
+        category: 'tms',
+        buy: 0, sell: 20
+    },
+    'tm-Earthquake': {
+        label: 'TM-018 Earthquake',
+        category: 'tms',
+        buy: 0, sell: 20
+    },
+    // 'tm-Mud Slap': {
+    //   label: 'TM-021 Mud Slap',
+    //   category: 'tms',
+    //   buy: 0, sell: 20
+    // },
+    // 'tm-Fury Cutter': {
+    //   label: 'TM-022 Fury Cutter',
+    //   category: 'tms',
+    //   buy: 0, sell: 20
+    // },
+    // 'tm-Rollout': {
+    //   label: 'TM-023 Rollout',
+    //   category: 'tms',
+    //   buy: 0, sell: 20
+    // },
+    // 'tm-Shadow Ball': {
+    //   label: 'TM-024 Shadow Ball',
+    //   category: 'tms',
+    //   buy: 0, sell: 20
+    // },
+    // 'tm-Dynamic Punch': {
+    //   label: 'TM-025 Dynamic Punch',
+    //   category: 'tms',
+    //   buy: 0, sell: 20
+    // },
+    // 'tm-Iron Tail': {
+    //   label: 'TM-026 Iron Tail',
+    //   category: 'tms',
+    //   buy: 0, sell: 20
+    // },
+    // 'tm-Icy Wind': {
+    //   label: 'TM-027 Icy Wind',
+    //   category: 'tms',
+    //   buy: 0, sell: 20
+    // },
+    // 'tm-Dragonbreath': {
+    //   label: 'TM-028 Dragonbreath',
+    //   category: 'tms',
+    //   buy: 0, sell: 20
+    // },
     'tr-String Shot': {
-        label: 'TR-001 String Shot',
+        label: 'TR-000 String Shot',
+        category: 'trs',
+        buy: 0, sell: 10
+    },
+    'tr-Protect': {
+        label: 'TR-001 Protect',
+        category: 'trs',
+        buy: 0, sell: 10
+    },
+    'tr-Swagger': {
+        label: 'TR-002 Swagger',
+        category: 'trs',
+        buy: 0, sell: 10
+    },
+    'tr-Defense Curl': {
+        label: 'TR-003 Defense Curl',
         category: 'trs',
         buy: 0, sell: 10
     },

@@ -33,7 +33,7 @@ import { Movepool } from './battle/movepool';
 import { Inventory } from './battle/inventory';
 import {execute, ExecuteLog, Pokemon,
   PRIZES_BALLS_C, PRIZES_TYPE_GSC_BERRY, PRIZES_TYPE_GSC_BERRY_B,
-  PRIZES_TYPE_ITEMS_A,PRIZES_TYPE_ITEMS_B, PRIZES_TYPE_GSC_HOLD, BattleOptions
+  PRIZES_TYPE_ITEMS_A,PRIZES_TYPE_ITEMS_B, PRIZES_TYPE_GSC_HOLD, BattleOptions, PRIZES_TMS_RB, PRIZES_TMS_GS
 } from './battle-frontier-2'
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -47,66 +47,66 @@ const bosses = [
   [],
   /* 1-Star */
   [{
-    species: 'potw-152', // Chikorita
+    species: 'potw-152-var1', // Chikorita
     novelMoves: ['Earthquake']
   }, {
-    species: 'potw-155', // Cyndaquil
+    species: 'potw-155-var1', // Cyndaquil
     novelMoves: ['Rollout']
   }, {
-    species: 'potw-158', // Totodile
+    species: 'potw-158-var1', // Totodile
     novelMoves: ['Ice Fang']
   }],
   /* 2-Star */
   [{
-    species: 'potw-153', // Bayleef
+    species: 'potw-153-var1', // Bayleef
     novelMoves: ['Earthquake']
   }, {
-    species: 'potw-156', // Quilava
+    species: 'potw-156-var1', // Quilava
     novelMoves: ['Rollout']
   }, {
-    species: 'potw-159', // Crocnaw
+    species: 'potw-159-var1', // Crocnaw
     novelMoves: ['Ice Fang']
   }],
   /* 3-Star */
   [{
-    species: 'potw-154', // Meganium
+    species: 'potw-154-var1', // Meganium
     novelMoves: ['Earthquake']
   }, {
-    species: 'potw-157', // Typhlosion
+    species: 'potw-157-var1', // Typhlosion
     novelMoves: ['Brick Break']
   }, {
-    species: 'potw-160', // Feraligatr
+    species: 'potw-160-var1', // Feraligatr
     novelMoves: ['Ice Fang']
   }],
   /* 4-Star */
   [{
-    species: 'potw-149', // Dragonite
+    species: 'potw-149-var1', // Dragonite
     novelMoves: ['Flamethrower', 'Thunder']
   }, {
-    species: 'potw-248', // Tyranitar
+    species: 'potw-248-var1', // Tyranitar
     novelMoves: ['Earthquake', 'Ice Fang']
   }],
   /* 5-Star */
   [{
-    species: 'potw-144', // Articuno
+    species: 'potw-144-var1', // Articuno
     novelMoves: ['Hyper Beam', 'Steel Wing']
   }, {
-    species: 'potw-145', // Zapdos
+    species: 'potw-145-var1', // Zapdos
     novelMoves: ['Hyper Beam', 'Steel Wing']
   }, {
-    species: 'potw-146', // Moltres
+    species: 'potw-146-var1', // Moltres
     novelMoves: ['Hyper Beam', 'Ancient Power']
   }, {
-    species: 'potw-243', // Raikou
+    species: 'potw-243-var1', // Raikou
     novelMoves: ['Shadow Ball', 'Snarl']
   }, {
-    species: 'potw-244', // Entei
+    species: 'potw-244-var1', // Entei
     novelMoves: ['Shadow Ball', 'Extrasensory']
   }, {
-    species: 'potw-245', // Suicune
+    species: 'potw-245-var1', // Suicune
     novelMoves: ['Shadow Ball', 'Aurora Beam']
   },/* {
-    species: 'potw-010-shiny', // Caterpie
+    species: 'potw-010', // Caterpie
     novelMoves: ['Electroweb']
   } */]
 ]
@@ -208,7 +208,8 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   }
 
   const activatedSpeciesClause = Object.entries(raid.players)
-    .filter(([key, plyr]) => plyr.species === species && key !== userId)
+    .filter(([key, plyr]) =>
+      Badge.toSprite(plyr.species) === Badge.toSprite(species) && key !== userId)
   if (activatedSpeciesClause.length) {
     throw new functions.https.HttpsError('failed-precondition',
       `You cannot select species ${species} for this raid (Species Clause)`)
@@ -296,10 +297,10 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
     case 1: {
       opponentPokemon.totalHp *= 3
       opponentPokemon.currentHp *= 3
-      opponentPokemon.attack *= 3
-      opponentPokemon.spAttack *= 3
-      opponentPokemon.defense *= 3
-      opponentPokemon.spDefense *= 3
+      opponentPokemon.attack *= 3.25
+      opponentPokemon.spAttack *= 3.25
+      opponentPokemon.defense *= 3.25
+      opponentPokemon.spDefense *= 3.25
       opponentPokemon.speed *= 2
       break;
     }
@@ -334,12 +335,12 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 5: {
-      opponentPokemon.totalHp *= 10
-      opponentPokemon.currentHp *= 10
+      opponentPokemon.totalHp *= 12
+      opponentPokemon.currentHp *= 12
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 4
-      opponentPokemon.spDefense *= 4
+      opponentPokemon.defense *= 4.25
+      opponentPokemon.spDefense *= 4.25
       opponentPokemon.speed *= 2.75
       break;
     }
@@ -363,7 +364,7 @@ const potentialPrizes = [
   /* 4-Star */
   [...PRIZES_TYPE_GSC_HOLD],
   /* 5-Star */
-  ['tm-Hyper Beam', 'tr-String Shot', ...PRIZES_TYPE_GSC_BERRY_B],
+  [...PRIZES_TYPE_GSC_BERRY_B, ...PRIZES_TMS_RB, ...PRIZES_TMS_GS],
 ]
 
 exports.raid_start = functions.https.onCall(async (data, context) => {
