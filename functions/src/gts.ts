@@ -24,18 +24,26 @@ interface TradeEvolutionMap {
   [key: string]: TradeEvolution
 }
 
+interface GtsQueryEntry {
+  lookingForId: string
+  speciesId: string
+  id: string
+  heldItem?: string
+  user: string
+}
+
 interface GtsEntry {
-  lookingFor: string,
+  lookingFor?: string,
   lookingForId: string,
-  species: string,
+  species?: string,
   speciesId: string,
   heldItem?: string,
   timestampInitiated: FirebaseFirestore.Timestamp | FirebaseFirestore.FieldValue | number,
   timestampCompleted?: FirebaseFirestore.Timestamp | FirebaseFirestore.FieldValue | number,
   user: string,
   user2?: string,
-  completed?: boolean,
-  stale?: boolean,
+  completed: boolean,
+  stale: boolean,
 }
 
 const tradeEvolutionsMap: TradeEvolutionMap = {
@@ -107,6 +115,34 @@ const tradeEvolutionsMap: TradeEvolutionMap = {
   },
 }
 
+const rebuildCache = async () => {
+  try {
+    const querySnapshot = await db.collection('gts')
+      .where('completed', '==', false)
+      .where('stale', '==', false)
+      .orderBy('timestampInitiated')
+      .get()
+    const entries = querySnapshot.docs.map(doc => {
+      const {speciesId, lookingForId, heldItem, user} = doc.data() as GtsEntry
+      const entry = {
+        id: doc.id,
+        speciesId,
+        lookingForId,
+        user
+      } as GtsQueryEntry
+      if (heldItem) {
+        entry.heldItem = heldItem
+      }
+      return entry
+    })
+    console.log('cache', entries)
+    await db.collection('gts').doc('_cache').set({ entries })
+  } catch (e) {
+    console.error(e)
+    throw new Error(e)
+  }
+}
+
 // Public function
 exports.gts_query = functions.https.onRequest(async (request, response) => {
   console.log('gts_query requested')
@@ -119,16 +155,17 @@ exports.gts_query = functions.https.onRequest(async (request, response) => {
   } catch (e) {
     console.warn(e, body)
   }
-  const entries = []
+  const queryEntries = []
 
   let querySnapshot
 
   console.log('db.collection requested')
   try {
-    querySnapshot = await dbx.collection('gts')
-      .where('completed', '==', false)
-      .orderBy('timestampInitiated')
+    querySnapshot = await dbx.collection('gts').doc('_cache')
       .get()
+    if (querySnapshot.empty) {
+      response.status(500).send(`GTS has no entries`)
+    }
   } catch (e) {
     console.error(`Cannot complete Firebase query: ${e}`)
     response.status(500).send(`Cannot complete Firebase query: ${e}`)
@@ -136,36 +173,32 @@ exports.gts_query = functions.https.onRequest(async (request, response) => {
   }
   console.log('db.collection obtained')
 
-  for (let i = 0; i < querySnapshot.docs.length; i++) {
-    const doc = querySnapshot.docs[i]
-    const data: GtsEntry = doc.data() as GtsEntry
-    if (data.stale) continue
-    // Search Pokemon ids
-    const {species, speciesId, lookingFor, lookingForId, heldItem} = data
+  const {entries} = querySnapshot.data()
 
+  for (let i = 0; i < entries.length; i++) {
+    const data = entries[i] as GtsQueryEntry
+    const badgeString = Badge.toSimpleString(data.speciesId)
     try {
-      entries.push({
-        id: doc.id,
-        data: {
-          species,
-          speciesId,
-          lookingFor,
-          lookingForId,
-          heldItem,
-          noteworthy: tradeEvolutionsMap[Badge.toSimpleString(speciesId)] ?
-            tradeEvolutionsMap[Badge.toSimpleString(speciesId)].valid(heldItem) ?
-              tradeEvolutionsMap[Badge.toSimpleString(speciesId)].name2 : false
-            : false,
-          user: userId == doc.data().user ? userId : undefined
-        }
+      queryEntries.push({
+        id: data.id,
+        species: `${Pkmn.get(data.speciesId).species} ${Badge.toExtraLabel(data.speciesId)}`,
+        speciesId: data.speciesId,
+        lookingFor: `${Pkmn.get(data.lookingForId).species} ${Badge.toExtraLabel(data.lookingForId)}`,
+        lookingForId: data.lookingForId,
+        heldItem: data.heldItem,
+        noteworthy: tradeEvolutionsMap[badgeString] ?
+          tradeEvolutionsMap[badgeString].valid(data.heldItem) ?
+            tradeEvolutionsMap[badgeString].name2 : false
+          : false,
+        user: userId == data.user ? userId : undefined
       })
     } catch (e) {
-      console.error(`Error generating datum: ${doc.id} ${e}`)
-      response.status(500).send(`Error generating datum: ${doc.id} ${e}`)
+      console.error(`Error generating datum: ${data.id} ${e}`)
+      response.status(500).send(`Error generating datum: ${data.id} ${e}`)
       return
     }
   }
-  response.status(200).send(entries)
+  response.status(200).send(queryEntries)
 })
 
 export async function getTradeHistory(userId) {
@@ -283,7 +316,6 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     console.error('Looking for error')
     throw new functions.https.HttpsError('invalid-argument', `Pokemon ${lookingForId} does not exist`)
   }
-  const lookingFor = `${Pkmn.get(lookingForId).species} ${Badge.toExtraLabel(lookingForId)}`
 
   const doc = await db.collection('users').doc(userId).get()
   if (!doc.exists) {
@@ -291,13 +323,12 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
   }
 
   const {currentBadges, items} = doc.data();
-  console.log(userId, currentBadges, lookingFor)
+  console.log(userId, currentBadges, lookingForId)
 
   if (!Pkmn.get(speciesId)) {
     console.error('Offering error')
     throw new functions.https.HttpsError('invalid-argument', `Pokemon ${speciesId} does not exist`)
   }
-  const species = Pkmn.get(speciesId).species
 
   if (!currentBadges.includes(speciesId)) {
     console.error('User does not have mon')
@@ -322,15 +353,15 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
 
   // Check no-op
   const validNoOps = [
-    'potw-201',
-    'potw-067',
-    'potw-093',
-    'potw-075',
-    'potw-064',
-    'potw-123',
-    'potw-095',
-    'potw-117',
-    'potw-137',
+    'potw-201', // Unown
+    'potw-067', // Machoke
+    'potw-093', // Haunter
+    'potw-075', // Graveler
+    'potw-064', // Kadabra
+    'potw-123', // Scyther
+    'potw-095', // Onix
+    'potw-117', // Seadra
+    'potw-137', // Porygon
   ]
 
   if (!validNoOps.includes(Badge.toSimpleString(speciesId)) &&
@@ -347,9 +378,7 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
   // Create listing
   const gtsEntry: GtsEntry = {
     user: userId,
-    species,
     speciesId,
-    lookingFor,
     lookingForId,
     completed: false,
     stale: false,
@@ -364,6 +393,8 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     items[heldItem]--
     await db.collection('users').doc(userId).update({ items })
   }
+
+  await rebuildCache()
 
   return {
     html: `OK ${docRef.id}`
@@ -642,6 +673,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       console.error(`Could not send email: ${e}`)
     }
 
+    await rebuildCache()
+
     return {
       html: `${html} Trade completed`
     }
@@ -721,6 +754,7 @@ exports.gts_prune_stale_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(as
       console.error(`Could not send email: ${e}`)
     }
   }
+  await rebuildCache()
   return 'Pruned old GTS entries:' + docs
 })
 
@@ -755,6 +789,7 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
   await db.runTransaction(async (transaction) => {
     return transaction.delete(tradeIdRef)
   })
+  await rebuildCache()
   return {
     html: 'Trade removed'
   }
@@ -781,5 +816,6 @@ exports.gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async 
     timestampInitiated: FieldValue.serverTimestamp()
   }
   await db.collection('gts').add(gtsEntry)
+  await rebuildCache()
   return `Created virtual trade - ${gtsEntry.species} for ${gtsEntry.lookingFor}`
 })

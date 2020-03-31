@@ -13,6 +13,7 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import {Badge} from './badge';
 import * as Sprite from './sprites'
+import * as Pkmn from './pokemon'
 
 class TradeCard extends PolymerElement {
   static get template() {
@@ -80,19 +81,21 @@ class TradeCard extends PolymerElement {
         </div>
         <div id="card-body">
           <img src$="[[entry.src]]"
-            alt$="[[entry.data.speciesId]]" title$="[[entry.data.speciesId]]" />
+            alt$="[[entry.speciesId]]" title$="[[entry.speciesId]]" />
           <br>
-          Offering <b>[[entry.speciesLabel]]</b><br>
-          Seeking <b>[[entry.data.lookingFor]]</b><br>
+          Offering <b>[[entry.species]]</b><br>
+          Seeking <b>[[entry.lookingFor]]</b><br>
           <br>
 
-          <template is="dom-if" if="[[entry.data.heldItem]]">
-            Holding <b>[[entry.data.heldItem]]</b><br>
+          <template is="dom-if" if="[[entry.heldItem]]">
+            Holding <b>[[entry.heldItem]]</b><br>
           </template>
 
-          <paper-button disabled$="[[entry.disabled]]" class$="[[entry.classList]]" on-click="_makeTrade" raised> Trade </paper-button>
+          <paper-button disabled$="[[entry.disabled]]" class$="[[entry.classList]]" on-click="_makeTrade" raised>
+            Trade
+          </paper-button>
 
-          <template is="dom-if" if="[[entry.data.noteworthy]]">
+          <template is="dom-if" if="[[entry.noteworthy]]">
             <img 
                 id="noteworthy" 
                 on-click="_openEvolutionDialog"
@@ -129,29 +132,29 @@ class TradeCard extends PolymerElement {
       bubbles: true,
       composed: true,
       detail: {
-        offeringId: this.entry.data.speciesId,
-        offeringLabel: this.entry.speciesLabel,
-        seekingId: this.entry.data.lookingForId,
-        seekingLabel: this.entry.data.lookingFor,
+        offeringId: this.entry.speciesId,
+        offeringLabel: Pkmn.get(this.entry.speciesId).species,
+        seekingId: this.entry.lookingForId,
+        seekingLabel: Pkmn.get(this.entry.lookingForId).species,
       }
     }));
   }
 
   // Show how trade entry relates to your current party
   _openPokedexDialog() {
-    const speciesCount = Badge.countOfExactSpecies(this.currentBadges, this.entry.data.speciesId);
-    const offerCount = Badge.countOfExactSpecies(this.currentBadges, this.entry.data.lookingForId);
+    const speciesCount = Badge.countOfExactSpecies(this.currentBadges, this.entry.speciesId);
+    const offerCount = Badge.countOfExactSpecies(this.currentBadges, this.entry.lookingForId);
     document.getElementById('gts-stats').open();
     document.getElementById('gts-stats-text').innerHTML =
-        `You have ${speciesCount} <strong>${this.entry.data.species}</strong>.<br>` +
-        `You have ${offerCount} <strong>${this.entry.data.lookingFor}</strong>.`
+        `You have ${speciesCount} <strong>${this.entry.species}</strong>.<br>` +
+        `You have ${offerCount} <strong>${this.entry.lookingFor}</strong>.`
   }
 
   // Show how this trade will be useful
   _openEvolutionDialog(){
     document.getElementById('gts-stats').open();
     document.getElementById('gts-stats-text').innerHTML =
-        `This Pokemon will evolve into <b>${this.entry.data.noteworthy}</b> when you receive it.`;
+        `This Pokemon will evolve into <b>${this.entry.noteworthy}</b> when you receive it.`;
   }
 
 
@@ -162,8 +165,8 @@ class TradeCard extends PolymerElement {
   }
 
   async _makeTransaction(tradeId) {
-    const trade = this.entry.data;
-    console.log("Going to trade away your", trade.lookingForId)
+    const trade = this.entry;
+    console.log("Going to trade away your", trade)
     const set = Badge.setOfSpecies(this.currentBadges, trade.lookingForId)
     if (set.length > 0) {
       document.getElementById('gts-disambiguation-dialog').open()

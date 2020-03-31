@@ -114,15 +114,15 @@ class GlobalTradeSystem extends PolymerElement {
               items="[[gtsData]]" 
               filter="_isMyEntry" 
               rendered-item-count="{{myListingsCount}}">
-            <img class="pokemon-badge" title="[[item.data.speciesId]]" src="[[item.src]]" /><br>
-            Looking for a <b>[[item.data.lookingFor]]</b><br>
+            <img class="pokemon-badge" title="[[item.speciesId]]" src="[[item.src]]" /><br>
+            Looking for a <b>[[item.lookingFor]]</b><br>
 
-            <template is="dom-if" if="[[item.data.heldItem]]">
-              Holding <b>[[item.data.heldItem]]</b><br>
+            <template is="dom-if" if="[[item.heldItem]]">
+              Holding <b>[[item.heldItem]]</b><br>
             </template>
 
-            <template is="dom-if" if="[[item.data.noteworthy]]">
-              This Pokemon will evolve into <b>[[item.data.noteworthy]]</b>
+            <template is="dom-if" if="[[item.noteworthy]]">
+              This Pokemon will evolve into <b>[[item.noteworthy]]</b>
               when someone receives it.
               <br>
             </template>
@@ -449,8 +449,8 @@ class GlobalTradeSystem extends PolymerElement {
 
     this.set('pokemonList',  this._createPokemonList(this.currentBadges));
     this.gtsData = querySnapshot.map(gtsEntry => {
-      const lfMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.data.lookingForId);
-      const seekMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.data.speciesId);
+      const lfMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.lookingForId);
+      const seekMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.speciesId);
       let classList = ''
       if (seekMatches === 0) {
         classList += 'newPkmn '
@@ -462,9 +462,9 @@ class GlobalTradeSystem extends PolymerElement {
           id: gtsEntry.id,
           newPkmn: seekMatches === 0,
           dupeMatch: lfMatches > 1,
-          mine: gtsEntry.data.user === userId,
-          speciesLabel: this._getSpeciesLabel(gtsEntry.data.species, gtsEntry.data.speciesId),
-          src: this._getPokemonBadge(gtsEntry.data.speciesId),
+          mine: gtsEntry.user === userId,
+          speciesLabel: this._getSpeciesLabel(gtsEntry.species, gtsEntry.speciesId),
+          src: this._getPokemonBadge(gtsEntry.speciesId),
           disabled: lfMatches === 0,
           classList: classList,
         }}
@@ -521,15 +521,17 @@ class GlobalTradeSystem extends PolymerElement {
     return entry.mine;
   }
 
-  _entryMatchesFilter(entry){
-    if (entry.mine){
+  _entryMatchesFilter(entry) {
+    if (entry.mine) {
       return false;
     }
-    if (!entry.speciesLabel.toLowerCase()
+    const offering = Pkmn.get(entry.speciesId).species
+    if (!offering.toLowerCase()
         .includes(this.filters.filterOfferingText.toLowerCase())) {
       return false;
     }
-    if(!entry.data.lookingFor.toLowerCase()
+    const lookingFor = Pkmn.get(entry.lookingForId).species
+    if(!lookingFor.toLowerCase()
         .includes(this.filters.filterSeekingText.toLowerCase())) {
       return false;
     }
@@ -543,16 +545,16 @@ class GlobalTradeSystem extends PolymerElement {
     if (!entry.newPkmn && this.filters.offerFilterChecked) {
       return false;
     }
-    if (!entry.data.heldItem && this.filters.holdFilterChecked) {
+    if (!entry.heldItem && this.filters.holdFilterChecked) {
       return false;
     }
-    if (!entry.data.noteworthy && this.filters.evoFilterChecked) {
+    if (!entry.noteworthy && this.filters.evoFilterChecked) {
       return false;
     }
-    if (this.filters.hideTradesOfferingList.includes(entry.data.speciesId)){
+    if (this.filters.hideTradesOfferingList.includes(entry.speciesId)){
       return false;
     }
-    if (this.filters.hideTradesSeekingList.includes(entry.data.lookingForId)){
+    if (this.filters.hideTradesSeekingList.includes(entry.lookingForId)){
       return false;
     }
     return true;
@@ -596,8 +598,8 @@ class GlobalTradeSystem extends PolymerElement {
     const filteredEntries = this.gtsData.filter(entry => {
       const celSpec = new CelSpec()
       // Create CEL-compatible bindings
-      const pkmn = Pkmn.get(entry.data.speciesId)
-      const badge = Badge.toBadge(entry.data.speciesId)
+      const pkmn = Pkmn.get(entry.speciesId)
+      const badge = Badge.toBadge(entry.speciesId)
       // FIXME Hack for Nidoran X
       const species = pkmn.species.replace(/[♀♂]/g, '')
       const bindings = {
