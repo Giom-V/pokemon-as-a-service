@@ -25,6 +25,10 @@ function getForecast(stats: {[weather: string]: number}): WeatherType {
   // Iterate through every potential weather.
   // If a weather is not defined at all for that season, it should
   // not throw an issue and should never happen.
+  if (!stats) {
+    console.info('Stats are not defined')
+    return 'Sunny'
+  }
   const p = Math.random();
   let cummulativeOdds = 0;
   for (const [weather, odds] of Object.entries(stats)) {
@@ -41,14 +45,16 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   const locationDocPromises: Promise<any>[] = []
   const todaySeason = season(new Date())
   const locationMap = {}
+  console.log(`Process ${locations.docs.length} weathers during ${todaySeason}`)
   // For each weather, compute its forecast
   locations.docs.forEach(locDoc => {
-    if (locDoc.id === '_forecast') return
+    if (locDoc.id === '_forecasts') return
     const location = locDoc.data() as LocationDoc
     // Potential weather for today
     const weatherMap = location[`weather${todaySeason}`]
     // Weather prediction
     const forecast = getForecast(weatherMap)
+    console.log(locDoc.id, forecast)
     locationMap[locDoc.id] = {
       label: location.label,
       terrain: location.terrain,
@@ -82,7 +88,7 @@ export const location_list = functions.https.onCall(async (_, __) => {
     events: {
       'Bug catching contest': bugcatchingContest(),
       'Clefairy dancing': moonstoneEvent(),
-      "It's Friday": new Date().getDay() === 5,
+      'Happy Friday': new Date().getDay() === 5,
     },
     locations: keys.map(key => {
       const loc = data[key]
@@ -93,10 +99,10 @@ export const location_list = functions.https.onCall(async (_, __) => {
         region: loc.region,
         forecast: loc.forecast,
         weather: {
-          spring: loc.weatherSpring,
-          summer: loc.weatherSummer,
-          autumn: loc.weatherAutumn,
-          winter: loc.weatherWinter
+          spring: loc.spring,
+          summer: loc.summer,
+          autumn: loc.autumn,
+          winter: loc.winter
         }
       }
     })
