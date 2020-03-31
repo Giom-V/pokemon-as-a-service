@@ -347,7 +347,12 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
   }
 
   const options: BattleOptions = {
-    opponentMoves: Math.max(rating - 2, 1)
+    opponentMoves: (() => {
+      if (rating <= 2) return 1
+      if (rating <= 4) return 2
+      if (rating === 5) return 3
+      return 4
+    })()
   }
   return execute(playerPokemon, [opponentPokemon], options)
 }
