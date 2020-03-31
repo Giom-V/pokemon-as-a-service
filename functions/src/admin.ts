@@ -77,6 +77,8 @@ async function listMajors(auth) {
     'potw-201-x',
     'potw-201-y',
     'potw-201-z',
+    'potw-201-?',
+    'potw-201-!',
     ...SHINY_LIST_ALL.map(simple => `${simple}-shiny`)
   ]
   for (let i = 1; i <= 251; i++) {
@@ -277,7 +279,18 @@ async function getLdapsAndLetter(gmail, subject) {
       if (!message.snippet || !message.snippet.match(/[A-Za-z]/)) {
         return console.error(`No snippet matching for ${message}`)
       }
-      const letter = message.snippet.match(/[A-Za-z]/)[0].toLowerCase()
+      const letter = (() => {
+        const alpha = message.snippet.match(/[A-Za-z]/)[0].toLowerCase()
+        if (message.snippet.includes('!') && Math.random() < 0.125) {
+          // 1/8 chance
+          return '!' // potw-201-!
+        }
+        if (message.snippet.includes('?') && Math.random() < 0.125) {
+          // 1/8 chance
+          return '?' // potw-201-?
+        }
+        return alpha
+      })()
       // Make sure that we are in the correct email, and it's not a similar one
       const msgSubject = message.payload.headers.filter(header => header.name === "Subject")[0].value
       if (!msgSubject.includes(subject)) {
