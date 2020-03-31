@@ -24,7 +24,15 @@ function getStats({hp, attack, defense, spAttack, spDefense, speed}) {
 export function openPokedex(badgeId, _, currentBadges) {
   document.getElementById('dex-dialog').open();
 
-  const {moveTMs, type1, type2, species, pokedex, move} = Pkmn.get(badgeId)
+  const {moveTMs, type1, type2, species, pokedex, move, novelMoves} = Pkmn.get(badgeId)
+
+  const altMoves = (() => {
+    if (novelMoves) {
+      const alts = novelMoves.flat()
+      return `<br>May also have: ${getMoves(alts)}`
+    }
+    return ``
+  })()
 
   const tmsList = (() => {
     if (moveTMs) {
@@ -44,6 +52,7 @@ export function openPokedex(badgeId, _, currentBadges) {
   document.getElementById('dex-img').src = Sprite.pkmn(badgeId)
   document.getElementById('dex-text').innerHTML = `${pokedex}<br><br>
       Known Moves: ${getMoves(move)}
+      ${altMoves}
       ${tmsList}<br><br>
       ${getStats(Pkmn.get(badgeId))}`
   
