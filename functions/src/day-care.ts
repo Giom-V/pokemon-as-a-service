@@ -85,7 +85,7 @@ interface ItemResponse {
 }
 
 interface ItemMap {
-  [item: string]: (speciesId) => ItemResponse | Promise<ItemResponse>
+  [item: string]: (speciesId) => ItemResponse
 }
 
 const DAY_S = 60 * 60 * 24
@@ -93,8 +93,7 @@ const WEEK_S = DAY_S * 7
 const COOLDOWN_S = 60 * 60 * 1 // 1 Hour
 
 const typeItemEffect = (type: Type) => {
-  return async (speciesId) => {
-    // TODO Remove this check
+  return (speciesId) => {
     const pkmn = Pkmn.get(speciesId)
     if (pkmn.type1 === type || pkmn.type2 === type) {
       // Should hatch in 2 days instead of a week
@@ -236,8 +235,8 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   const mother = Pkmn.get(motherSpeciesId)
   const father = Pkmn.get(speciesId)
 
-  const specials = await (async () => {
-    if (daycareItems[item]) return await daycareItems[item](speciesId)
+  const specials = (() => {
+    if (daycareItems[item]) return daycareItems[item](speciesId)
     return daycareItems['none'](speciesId)
   })()
 
