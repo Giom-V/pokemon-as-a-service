@@ -4,11 +4,20 @@ export class Badge {
         const badge = {
             id: parseInt(id),
             form: params.filter(param => {
-                return param !== 'shiny' && param !== 'male' && param !== 'female';
+                return param !== 'shiny'
+                    && param !== 'male'
+                    && param !== 'female'
+                    && param.substring(0, 3) !== 'var';
             })[0] || '',
             gender: params.includes('male') ? 'male' : params.includes('female') ? 'female' : '',
-            shiny: params.includes('shiny')
+            shiny: params.includes('shiny'),
         };
+        const variations = params.filter(param => {
+            return param.substring(0, 3) === 'var';
+        })[0];
+        if (variations) {
+            badge.variant = parseInt(variations.substring(3)); // "var0" -> 0
+        }
         return badge;
     }
     static toExtraLabel(id) {
@@ -33,7 +42,16 @@ export class Badge {
         return `potw-${badge.id.toString().padStart(3, '0')}`
             + (badge.form ? `-${badge.form}` : '')
             + (badge.gender ? `-${badge.gender}` : '')
-            + (badge.shiny ? `-shiny` : '');
+            + (badge.shiny ? `-shiny` : '')
+            + (badge.variant ? `-var${badge.variant}` : '');
+    }
+    static toSprite(id) {
+        const badge = Badge.toBadge(id);
+        // Encode to support `potw-201-?`
+        return encodeURIComponent(`potw-${badge.id.toString().padStart(3, '0')}`
+            + (badge.form ? `-${badge.form}` : '')
+            + (badge.gender ? `-${badge.gender}` : '')
+            + (badge.shiny ? `-shiny` : ''));
     }
     static containsSpecies(badgeList, speciesString) {
         const species = Badge.toBadge(speciesString);

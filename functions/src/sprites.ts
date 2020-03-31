@@ -12,8 +12,9 @@ export function item(item: string): string {
 }
 
 export function pkmn(pkmn: string): string {
+  const sprite = Badge.toSprite(pkmn)
   return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
-  `${pkmn}.png?alt=media`
+  `${sprite}.png?alt=media`
 }
 
 export function pkmnBadge(pkmn: Badge): string {

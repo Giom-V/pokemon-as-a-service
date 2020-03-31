@@ -62,10 +62,11 @@ export class Badge implements IBadge {
 
   static toSprite(id: string) {
     const badge = Badge.toBadge(id)
-    return `potw-${badge.id.toString().padStart(3, '0')}`
+    // Encode to support `potw-201-?`
+    return encodeURIComponent(`potw-${badge.id.toString().padStart(3, '0')}`
     + (badge.form ? `-${badge.form}` : '')
     + (badge.gender ? `-${badge.gender}` : '')
-    + (badge.shiny ? `-shiny` : '')
+    + (badge.shiny ? `-shiny` : ''))
   }
 
   static containsSpecies(badgeList: string[], speciesString: string): boolean {

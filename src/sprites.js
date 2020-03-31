@@ -8,8 +8,9 @@ export function item(item) {
         `potw-item-${item}.png?alt=media`;
 }
 export function pkmn(pkmn) {
+    const sprite = Badge.toSprite(pkmn);
     return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
-        `${pkmn}.png?alt=media`;
+        `${sprite}.png?alt=media`;
 }
 export function pkmnBadge(pkmn) {
     return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
