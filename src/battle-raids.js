@@ -194,6 +194,10 @@ class BattleRaids extends PolymerElement {
 
       <div>
 
+      <div class="card" id="capacity">
+        This raid is at max capacity. You cannot join.
+      </div>
+
       <div class="card" id="preliminary">
         <h1>Raid Battles</h1>
         <p>
@@ -218,7 +222,9 @@ class BattleRaids extends PolymerElement {
             <ul id="my-raids-list">
               <template is="dom-repeat" items="[[myRaids]]">
                 <li>
-                  <a href="https://pokemon-of-the-week.firebaseapp.com{{item.url}}">
+                  <a class="raid"
+                      data-raid="{{item.url}}"
+                      href="https://pokemon-of-the-week.firebaseapp.com{{item.url}}">
                     Versus
                     <img src="{{item.boss}}" class="classified small" />
                   </a>
@@ -297,10 +303,6 @@ class BattleRaids extends PolymerElement {
         <br>
         <div id="match-log"></div>
         <paper-button raised id="raid-reset">Reset</paper-button>
-      </div>
-
-      <div class="card" id="capacity">
-        This raid is at max capacity. You cannot join.
       </div>
 
       </div>
@@ -514,6 +516,12 @@ class BattleRaids extends PolymerElement {
               })
               console.log(this)
               this.set('myRaids', myRaids)
+              this.$['my-raids-list'].querySelectorAll('a.raid').forEach(el => {
+                // Add click listeners to jump into raid
+                el.onclick = () => {
+                  this.join(el.dataset.raid)
+                }
+              })
             }
           })
       })
