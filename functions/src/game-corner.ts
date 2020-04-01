@@ -10,7 +10,6 @@ const Utils = require('./utils')
 // All of thse are items
 const lotteryPrizesMap = {
   2: [
-    'greatball',
     'lureball',
     'heavyball',
     'moonball',
@@ -19,12 +18,14 @@ const lotteryPrizesMap = {
     'loveball',
     'friendball',
     'competitionball',
+    'safariball',
   ],
   3: [
-    // 'safariball',
-    'ultraball',
+    'pearl',
     'nugget',
     'bigmushroom',
+    'seaincense',
+    'laxincense',
   ],
   4: [
     'thunderstone',

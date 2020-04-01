@@ -220,12 +220,15 @@ export const SHINY_LIST_JOHTO = [
     'potw-247',
     'potw-248',
 ];
+export const SHINY_LIST_HOENN = [];
 export const SHINY_LIST = [
     ...SHINY_LIST_KANTO,
-    ...SHINY_LIST_JOHTO
+    ...SHINY_LIST_JOHTO,
+    ...SHINY_LIST_HOENN,
 ];
 export const SHINY_KANTO = SHINY_LIST_KANTO.length + 8;
 export const SHINY_JOHTO = SHINY_LIST_JOHTO.length + 15;
+export const SHINY_HOENN = SHINY_LIST_HOENN.length + 2;
 export const SHINY_LIST_ALL = [
     ...SHINY_LIST,
     'potw-010',
@@ -238,5 +241,6 @@ export const SHINY_LIST_ALL = [
     'potw-151',
     'potw-152', 'potw-153', 'potw-154', 'potw-155', 'potw-156', 'potw-157', 'potw-158', 'potw-159', 'potw-160',
     'potw-243', 'potw-244', 'potw-245', 'potw-249', 'potw-250', 'potw-251',
+    'potw-298', 'potw-360',
 ];
 //# sourceMappingURL=shiny.js.map

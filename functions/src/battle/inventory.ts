@@ -1,6 +1,8 @@
 import { Movepool } from "./movepool"
 import { logDamage, Item, Pokemon } from "../battle-frontier-2"
 import { StatusMap } from "./status"
+import { randomItem } from "../utils"
+import { Type } from "./matchup"
 
 interface Inventory {
   [name: string]: Item
@@ -22,9 +24,10 @@ const itemTechnicalMachine = (move: string) => {
       }
 
       if (Array.isArray(caster.movePrimary)) {
-        caster.movePrimary.push(Movepool[move])
+        // Prioritize this move
+        caster.movePrimary = [Movepool[move], ...caster.movePrimary]
       } else {
-        caster.movePrimary = [caster.movePrimary, Movepool[move]]
+        caster.movePrimary = [Movepool[move], caster.movePrimary]
       }
       return { msg: [] }
     },
@@ -38,12 +41,13 @@ const itemTechnicalRecord = (move) => {
   const breakages = [
     'The record snapped in half!',
     'The technical record broke!',
-    'The record is no longer usable!'
+    'The record is no longer usable!',
+    'The techical record is broken!'
   ]
   return {
     name: `TR ${move}`,
     onBattleStart: (caster, item) => {
-      if (!caster.moveTMs.includes(move)) {
+      if (caster.moveTMs === undefined || !caster.moveTMs.includes(move)) {
         return {
           msg: [`${caster.species} cannot use the move ${move}!`]
         }
@@ -68,9 +72,16 @@ const itemTechnicalRecord = (move) => {
           return Movepool[caster.move] || Movepool.Tackle
         }
       })()
-      const msg = [breakages[Math.floor(Math.random() * breakages.length)]]
+      const msg = [randomItem(breakages)]
       return { msg }
     },
+  }
+}
+
+const boostType = (type: Type) => {
+  return (_, __, move) => {
+    if (move.type === type) move.power *= 1.2
+    return { msg: [] }
   }
 }
 
@@ -81,170 +92,119 @@ export const Inventory: Inventory = {
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Fighting') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Fighting')
   },
   blackglasses: {
     name: 'Black Glasses',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Dark') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Dark')
   },
   charcoal: {
     name: 'Charcoal',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Fire') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Fire')
   },
   dragonfang: {
     name: 'Dragon Fang',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Dragon') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Dragon')
   },
   hardstone: {
     name: 'Hard Stone',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Rock') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Rock')
   },
   magnet: {
     name: 'Magnet',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Electric') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Electric')
   },
   metalcoat: {
     name: 'Metal Coat',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Steel') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Steel')
   },
   miracleseed: {
     name: 'Miracle Seed',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Grass') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Grass')
   },
   mysticwater: {
     name: 'Mystic Water',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Water') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Water')
   },
   nevermeltice: {
     name: 'Never-Melt Ice',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Ice') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Ice')
   },
   poisonbarb: {
     name: 'Poison Barb',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Poison') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Poison')
   },
   sharpbeak: {
     name: 'Sharp Beak',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Flying') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Flying')
   },
   silkscarf: {
     name: 'Silk Scarf',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Normal') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Normal')
   },
   silverpowder: {
     name: 'Silver Powder',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Bug') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Bug')
   },
   softsand: {
     name: 'Soft Sand',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Ground') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Ground')
   },
   spelltag: {
     name: 'Spell Tag',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Ghost') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Ghost')
   },
   twistedspoon: {
     name: 'Twisted Spoon',
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
-    onCasterMove: (_, __, move) => {
-      if (move.type === 'Psychic') move.power *= 1.2
-      return { msg: [] }
-    }
+    onCasterMove: boostType('Psychic')
   },
   /* BERRIES */
   pomeg: {
@@ -571,6 +531,25 @@ export const Inventory: Inventory = {
     name: 'Quick Claw',
     onBattleStart: nop,
     onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+  },
+  /** Held items, RSE */
+  seaincense: {
+    name: 'Sea Incense',
+    onCasterMove: boostType('Water'),
+    onTargetMove: nop,
+    onBattleStart: nop,
+    onTurnEnd: nop
+  },
+  laxincense: {
+    // Same as Brightpowder
+    name: 'Lax Incense',
+    onTargetMove: (_, __, move) => {
+      move.accuracy -= 0.1 // Remove 10% from accuracy
+      return { msg: [] }
+    },
+    onBattleStart: nop,
     onCasterMove: nop,
     onTurnEnd: nop,
   },

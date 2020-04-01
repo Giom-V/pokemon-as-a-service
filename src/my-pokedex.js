@@ -13,8 +13,23 @@ import './shared-styles.js';
 import { Badge } from './badge.js';
 import { openPokedex } from './utils.js';
 import * as Sprite from './sprites.js';
-import { SHINY_KANTO, SHINY_JOHTO, SHINY_LIST_ALL } from './shiny';
+import { SHINY_KANTO, SHINY_JOHTO, SHINY_HOENN, SHINY_LIST_ALL } from './shiny';
 import * as Pkmn from './pokemon';
+
+const RANGE = [
+  [],
+  [1, 151],
+  [152, 251],
+  [252, 386],
+  [387, 493],
+  [494, 649],
+  [650, 721],
+  [722, 807],
+  [808, 809], // Lost generation
+  [-1, -1]
+]
+
+const TOTAL = [0, 151, 100, 135, 107, 156, 72, 86, 2, -1]
 
 class MyPokedex extends PolymerElement {
   static get template() {
@@ -51,6 +66,14 @@ class MyPokedex extends PolymerElement {
           /* Hidden behind flag */
           display: none;
         }
+
+        img:hover {
+          background-color: rgba(0, 0, 0, 0.1)
+        }
+
+        img:active {
+          background-color: rgba(0, 0, 0, 0.25)
+        }
       </style>
 
       <div class="card" id="card">
@@ -68,7 +91,7 @@ class MyPokedex extends PolymerElement {
 
         <p><b>Kanto Pokedex:</b>
           <span id="count-kanto">?</span> /
-          <span id="total-kanto">151</span>
+          <span id="total-kanto"></span>
         </p>
         <div id='kanto-pokemon'>
           Collecting data from Professor Oak...
@@ -76,27 +99,23 @@ class MyPokedex extends PolymerElement {
         
         <p><b>Johto Pokedex:</b>
           <span id="count-johto">?</span> /
-          <span id="total-johto">100</span>
+          <span id="total-johto"></span>
         </p>
         <div id='johto-pokemon'>
           Collecting data from Professor Elm...
+        </div>
+        
+        <p><b>Hoenn Pokedex:</b>
+          <span id="count-hoenn">?</span> /
+          <span id="total-hoenn"></span>
+        </p>
+        <div id='hoenn-pokemon'>
+          Collecting data from Professor Birch...
         </div>
 
         <div id="api-messages"></div>
       </div>
     `;
-  }
-
-  getRegionalSet(pokemonList, regionStart, regionEnd) {
-    const regionalSet = new Set();
-    const filteredList = pokemonList.filter(badgeNo => {
-      return badgeNo >= regionStart && badgeNo <= regionEnd
-    })
-    filteredList.forEach(filteredBadgeNo => {
-      const badge = Badge.toString({ id: filteredBadgeNo })
-      regionalSet.add(badge)
-    })
-    return regionalSet
   }
 
   async unlockPokedexEntry(region, badge) {
@@ -132,22 +151,35 @@ class MyPokedex extends PolymerElement {
       })
     }
 
-    const kantoSet = this.getRegionalSet(pokemonList, 1, 151)
+    const kantoSet = this.getRegionalSet(pokemonList, RANGE[1])
     this.$['count-kanto'].innerText = kantoSet.size
-    if (kantoSet.size === 151) {
+    this.$['total-kanto'].innerText = TOTAL[1]
+
+    if (kantoSet.size === TOTAL[1]) {
       this.$['count-kanto'].innerText += ' 🎉'
     }
     for (const badge of kantoSet) {
       this.unlockPokedexEntry('kanto', badge)
     }
 
-    const johtoSet = this.getRegionalSet(pokemonList, 152, 251)
+    const johtoSet = this.getRegionalSet(pokemonList, RANGE[2])
     this.$['count-johto'].innerText = johtoSet.size
-    if (johtoSet.size === 100) {
+    this.$['total-johto'].innerText = TOTAL[2]
+    if (johtoSet.size === TOTAL[2]) {
       this.$['count-johto'].innerText += ' 🎉'
     }
     for (const badge of johtoSet) {
       this.unlockPokedexEntry('johto', badge)
+    }
+
+    const hoennSet = this.getRegionalSet(pokemonList, RANGE[3])
+    this.$['count-hoenn'].innerText = hoennSet.size
+    this.$['total-hoenn'].innerText = TOTAL[3]
+    if (hoennSet.size === TOTAL[3]) {
+      this.$['count-hoenn'].innerText += ' 🎉'
+    }
+    for (const badge of hoennSet) {
+      this.unlockPokedexEntry('hoenn', badge)
     }
   }
 
@@ -177,12 +209,13 @@ class MyPokedex extends PolymerElement {
         if (mode === 'shiny') {
           // Perform sprite replacement
           // See encounter.ts
-          this.$['total-kanto'].innerText = SHINY_KANTO
-          this.$['total-johto'].innerText = SHINY_JOHTO
 
           SHINY_LIST_ALL.forEach(badge => {
             const id = Badge.toBadge(badge).id.toString().padStart(3, '0')
             window.requestAnimationFrame(() => {
+              this.$['total-kanto'].innerText = SHINY_KANTO
+              this.$['total-johto'].innerText = SHINY_JOHTO
+              this.$['total-hoenn'].innerText = SHINY_HOENN
               this.$[`card`].querySelector(`#badge-${badge} img`).src =
                   Sprite.pkmn(`potw-${id}-shiny`)
             })
@@ -191,13 +224,11 @@ class MyPokedex extends PolymerElement {
           this.readShinydex()
         } else {
           // Perform non-shiny replacement
-          this.$['total-kanto'].innerText = 151
-          this.$['total-johto'].innerText = 100
+          this.$['total-kanto'].innerText = TOTAL[1]
+          this.$['total-johto'].innerText = TOTAL[2]
+          this.$['total-hoenn'].innerText = TOTAL[3]
           SHINY_LIST_ALL.forEach(badge => {
             const id = Badge.toBadge(badge).id.toString().padStart(3, '0')
-            if (id === '139') {
-              console.log(id, this.$[`card`], this.$[`card`].querySelector(`#badge-${badge}`))
-            }
             window.requestAnimationFrame(() => {
               this.$[`card`].querySelector(`#badge-${badge} img`).src =
                   Sprite.pkmn(`potw-${id}`)
@@ -226,7 +257,8 @@ class MyPokedex extends PolymerElement {
     }
     try {
       const res = await firebase.functions().httpsCallable('user_pokedex')()
-      this.pokedexBadges = [...res.data.kanto, ...res.data.johto]
+      const {kanto, johto} = res.data
+      this.pokedexBadges = [...kanto, ...johto]
       const mode = this.$['dex-view'].selected
       if (mode === 'register') {
         // Verify that we are still in this mode after async op
@@ -245,18 +277,35 @@ class MyPokedex extends PolymerElement {
     }), SHINY_LIST_ALL)
   }
 
-  async generatePokedexBadges(region, startNo, endNo) {
+  getRegionalSet(pokemonList, range) {
+    const [regionStart, regionEnd] = range
+    const regionalSet = new Set();
+    const filteredList = pokemonList.filter(badgeNo => {
+      return badgeNo >= regionStart && badgeNo <= regionEnd
+    })
+    filteredList.forEach(filteredBadgeNo => {
+      const badge = Badge.toString({ id: filteredBadgeNo })
+      regionalSet.add(badge)
+    })
+    return regionalSet
+  }
+
+  generatePokedexBadges(region, range) {
+    const [startNo, endNo] = range
     let regionBadgeHtml = '';
     for (let i = startNo; i <= endNo; i++) {
       const id = i.toString().padStart(3, '0')
-      regionBadgeHtml += `<div class="badge-${id} badge uncaught" id="badge-potw-${id}">` +
-        `<img src='${Sprite.pkmn(`potw-${id}`)}'/>` +
-        `</div>`
-
+      // Only show valid Pokemon
       const badge = `potw-${id}`
       if (!Pkmn.get(badge)) {
         console.warn(`Badge ${badge} DNE`)
+        continue
       }
+      regionBadgeHtml += `<div class="badge-${id} badge uncaught"
+          id="badge-potw-${id}">
+        <img src='${Sprite.pkmn(`potw-${id}`)}'/>
+      </div>`
+
       window.requestAnimationFrame(() => {
         this.$[`${region}-pokemon`].querySelector(`#badge-${badge} img`).alt = Pkmn.get(badge).species
       })
@@ -269,8 +318,9 @@ class MyPokedex extends PolymerElement {
     this.db = firebase.firestore();
     this.storage = firebase.storage();
 
-    this.generatePokedexBadges('kanto', 1, 151)
-    this.generatePokedexBadges('johto', 152, 251)
+    this.generatePokedexBadges('kanto', RANGE[1])
+    this.generatePokedexBadges('johto', RANGE[2])
+    this.generatePokedexBadges('hoenn', RANGE[3])
     this.readPokedex()
 
     this.$['living-dex-toggle'].onclick = () => {

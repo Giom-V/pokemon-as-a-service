@@ -40,6 +40,8 @@ interface DowsingHiddenItem {
   active: boolean
   badge: string
   ldaps: string[]
+  keyItem: boolean
+  noShare: boolean
 }
 
 export interface DowseEncounterDoc extends DowsingHiddenItem {

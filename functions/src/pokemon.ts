@@ -4487,15 +4487,42 @@ export const datastore: PokemonData = {
     "hp": 100,
     "attack": 100,
     "defense": 100,
+  },
+  'potw-298': {
+    species: 'Azurill',
+    type1: 'Normal',
+    type2: 'Fairy',
+    pokedex: 'AZURILL spins its tail as if it were a lasso, then hurls it far. The momentum of the throw sends its body flying, too. Using this unique action, one of these POKéMON managed to hurl itself a record 33 feet.',
+    hp: 50, attack: 20, defense: 40, spAttack: 20, spDefense: 40, speed: 20,
+    move: ['Tackle', 'Play Rough'],
+    moveTMs: [
+      'Mud-Slap',
+      'Rollout',
+      'Iron Tail',
+      'Protect',
+      'Swagger',
+      'Mimic',
+      'Defense Curl'
+    ]
+  },
+  'potw-360': {
+    species: 'Wynaut',
+    type1: 'Psychic',
+    pokedex: 'WYNAUT can always be seen with a big, happy smile on its face. Look at its tail to determine if it is angry. When angered, this POKéMON will be slapping the ground with its tail.',
+    hp: 95, attack: 23, defense: 48, spAttack: 23, spDefense: 48, speed: 23,
+    move: 'Mirror Coat',
+    moveTMs: []
   }
 }
 
 export const get = (id: string) => {
   const badge = Badge.toBadge(id)
-  const baseDoc = {...datastore[Badge.toSimpleString(id)]} // Clone
+  const lookup = Badge.toSimpleString(id)
+  if (!(lookup in datastore)) return undefined
+  const baseDoc = {...datastore[lookup]} // Clone
   if (badge.variant) {
     if (Array.isArray(baseDoc.move)) {
-      baseDoc.move.push(...baseDoc.novelMoves[badge.variant])
+      baseDoc.move = [...baseDoc.move, ...baseDoc.novelMoves[badge.variant]]
     } else {
       baseDoc.move = [baseDoc.move, ...baseDoc.novelMoves[badge.variant]]
     }

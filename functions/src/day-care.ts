@@ -104,13 +104,13 @@ const typeItemEffect = (type: Type) => {
 }
 
 const daycareItems: ItemMap = {
-  seaIncense: (speciesId) => {
+  seaincense: (speciesId) => {
     if (speciesId === 'potw-183' || speciesId === 'potw-184') {
       return {speciesId: 'potw-298', itemConsumed: false}
     }
     return {itemConsumed: false}
   },
-  laxIncense: (speciesId) => {
+  laxincense: (speciesId) => {
     if (speciesId === 'potw-202') {
       return {speciesId: 'potw-360', itemConsumed: false}
     }

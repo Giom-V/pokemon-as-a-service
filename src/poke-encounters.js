@@ -13,6 +13,11 @@ import './shared-styles.js';
 import * as Sprite from './sprites.js';
 import { SHINY_LIST } from './shiny';
 
+// See functions/src/game-config.ts
+const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
+const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
+const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
+
 class PokeEncounters extends PolymerElement {
   static get template() {
     return html`
@@ -70,17 +75,30 @@ class PokeEncounters extends PolymerElement {
         You can use a ball to capture a Pokemon you've never seen before.
         Select the one you want to use.
         </p>
-        <img id="shinycharm" />
-        <p id="shinycharm-info">
-          The Shiny Charm makes it more likely to find <b>Shiny Pokemon</b> in
-          the wild. There are currently <b id="shiny-count">?</b> species which may be shiny.
-          <span style="display:none">The average
-          player has
-          <a href="https://docs.google.com/spreadsheets/d/1Z51BqlYXeGizzw-UMSe8CIRO1_m83u66ZB60hUf9heY/#gid=0">
-            <b id="shiny-avgdex">?</b>
-          </a>
-          &nbsp;Pokemon registered in the Pokedex.</span>
-        </p>
+        <template is="dom-if" if="[[hasShinyCharm]]">
+          <img id="shinycharm" src="[[hasShinyCharm]]" title="Shiny Charm" />
+          <p id="shinycharm-info">
+            The Shiny Charm makes it more likely to find <b>Shiny Pokemon</b> in
+            the wild.<br>
+            There are currently <b id="shiny-count">[[shinys]]</b>
+            species which may be shiny.
+            <span style="display:none">
+              The average
+              player has
+              <a href="https://docs.google.com/spreadsheets/d/1Z51BqlYXeGizzw-UMSe8CIRO1_m83u66ZB60hUf9heY/#gid=0">
+                <b id="shiny-avgdex">?</b>
+              </a>
+              &nbsp;Pokemon registered in the Pokedex.
+            </span>
+          </p>
+        </template>
+
+        <template is="dom-if" if="[[hasCatchRby]]">
+          <img src="[[hasCatchRby]]" title="RBY Catching Charm" />
+        </template>
+        <template is="dom-if" if="[[hasCatchGsc]]">
+          <img src="[[hasCatchGsc]]" title="GSC Catching Charm" />
+        </template>
 
         <template is="dom-if" if="[[userLocation]]">
           <p>
@@ -248,11 +266,15 @@ class PokeEncounters extends PolymerElement {
       this.$['encounter-response-msg'].innerText = 'You have no Pokeballs, so you cannot catch any Pokemon.'
     }
 
-    if (hiddenItemsFound.includes('93Nj1QmwJlx8eGW9Vq18')) {
-      this.$['shinycharm'].src = Sprite.item('shinycharm')
-    } else {
-      this.$['shinycharm'].style.display = 'none'
-      this.$['shinycharm-info'].style.display = 'none'
+    if (hiddenItemsFound.includes(SHINY_CHARM)) {
+      this.hasShinyCharm = Sprite.item('shinycharm')
+      this.shinys = SHINY_LIST.length
+    }
+    if (hiddenItemsFound.includes(CATCH_CHARM_RBY)) {
+      this.hasCatchRby = Sprite.item('catchingcharm-rby')
+    }
+    if (hiddenItemsFound.includes(CATCH_CHARM_GSC)) {
+      this.hasCatchGsc = Sprite.item('catchingcharm-gsc')
     }
   }
 
@@ -352,8 +374,6 @@ class PokeEncounters extends PolymerElement {
     this.$['btn-throw'].onclick = () => {
       this.throwBall(this.selectedItem.title);
     }
-
-    this.$['shiny-count'].innerText = SHINY_LIST.length
   }
 }
 

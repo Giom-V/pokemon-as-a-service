@@ -4,7 +4,7 @@ import { getTradeHistory } from './gts';
 import { Badge } from './badge';
 import { getDayCareHistory } from './day-care';
 import { UserDoc } from './db-types';
-import { POKEDOLL } from './game-config';
+import { POKEDOLL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './game-config';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -246,12 +246,30 @@ function insertIntoSet(sets: PokedexSet, badge: string) {
     sets.kanto.add(id)
   } else if (id <= 251) {
     sets.johto.add(id)
+  } else if (id <= 386) {
+    sets.hoenn.add(id)
+  } else if (id <= 493) {
+    sets.sinnoh.add(id)
+  } else if (id <= 649) {
+    sets.unova.add(id)
+  } else if (id <= 721) {
+    sets.kalos.add(id)
+  } else if (id <= 807) {
+    sets.alola.add(id)
+  } else if (id <= 809) {
+    sets.lost.add(id)
   }
 }
 
 interface PokedexSet {
   kanto: Set<number>
   johto: Set<number>
+  hoenn: Set<number>
+  sinnoh: Set<number>
+  unova: Set<number>
+  kalos: Set<number>
+  alola: Set<number>
+  lost: Set<number>
 }
 
 exports.user_pokedex = functions.https.onCall(async (data, context) => {
@@ -260,6 +278,12 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
   const pokemonSet: PokedexSet = {
     kanto: new Set(),
     johto: new Set(),
+    hoenn: new Set(),
+    sinnoh: new Set(),
+    unova: new Set(),
+    kalos: new Set(),
+    alola: new Set(),
+    lost: new Set(),
   }
 
   const userDoc = await db.collection('users').doc(userId).get()
@@ -367,16 +391,63 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
 
   const kanto = Array.from(pokemonSet.kanto)
   const johto = Array.from(pokemonSet.johto)
+  const hoenn = Array.from(pokemonSet.hoenn)
+  const sinnoh = Array.from(pokemonSet.sinnoh)
+  const unova = Array.from(pokemonSet.unova)
+  const kalos = Array.from(pokemonSet.kalos)
+  const alola = Array.from(pokemonSet.alola)
+  const lost = Array.from(pokemonSet.lost)
 
   // Update user stats
-  await db.collection('users').doc(userId).update({
-    'pokedex.kanto': kanto.length,
-    'pokedex.johto': johto.length,
+  await db.runTransaction(async transaction => {
+    const user = await transaction.get(userDoc.ref)
+    const {ldap, hiddenItemsFound} = user.data()
+    const getShinyCharm =
+      kanto.length === 151 &&
+      johto.length === 100
+    // Shiny Charm Check
+    if (getShinyCharm && !hiddenItemsFound.includes(SHINY_CHARM)
+    ) {
+      hiddenItemsFound.push(SHINY_CHARM)
+      console.log(`Gave a shiny charm to ${ldap}@ ${userId}`)
+    } else if (!getShinyCharm && hiddenItemsFound.includes(SHINY_CHARM)) {
+      hiddenItemsFound.splice(hiddenItemsFound.indexOf(SHINY_CHARM), 1)
+      console.log(`Removed a shiny charm from ${ldap}@ ${userId}`)
+    }
+    // Catch Charm Check RBY -> GSC
+    if (kanto.length >= 60 && !hiddenItemsFound.includes(CATCH_CHARM_RBY)) {
+      hiddenItemsFound.push(CATCH_CHARM_RBY)
+      console.log(`Gave a RED catch charm to ${ldap}@ ${userId}`)
+    } else if (kanto.length < 60 && hiddenItemsFound.includes(CATCH_CHARM_RBY)) {
+      hiddenItemsFound.splice(hiddenItemsFound.indexOf(CATCH_CHARM_RBY), 1)
+      console.log(`Removed a RED catch charm from ${ldap}@ ${userId}`)
+    }
+    // Catch Charm Check GSC -> RSE
+    if (johto.length >= 40 && !hiddenItemsFound.includes(CATCH_CHARM_GSC)) {
+      hiddenItemsFound.push(CATCH_CHARM_GSC)
+      console.log(`Gave a GSC catch charm to ${ldap}@ ${userId}`)
+    } else if (johto.length < 40 && hiddenItemsFound.includes(CATCH_CHARM_GSC)) {
+      hiddenItemsFound.splice(hiddenItemsFound.indexOf(CATCH_CHARM_GSC), 1)
+      console.log(`Removed a GSC catch charm from ${ldap}@ ${userId}`)
+    }
+    // Update DB
+    await transaction.update(userDoc.ref, {
+      hiddenItemsFound,
+      pokedex: {
+        kanto: kanto.length,
+        johto: johto.length,
+        hoenn: hoenn.length,
+        sinnoh: sinnoh.length,
+        unova: unova.length,
+        kalos: kalos.length,
+        alola: alola.length,
+        lost: lost.length
+      }
+    })
   })
 
   return {
-    kanto,
-    johto,
+    kanto, johto, hoenn, sinnoh, unova, kalos, alola, lost,
   }
 })
 
