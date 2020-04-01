@@ -29,7 +29,12 @@ export function openPokedex(badgeId, _, currentBadges) {
   const altMoves = (() => {
     if (novelMoves) {
       const alts = novelMoves.flat()
-      return `<br>May also have: ${getMoves(alts)}`
+        .filter(m => !move.includes(m))
+      if (alts.length) {
+        return `<br>Variants may have: ${getMoves(alts)}`
+      } else {
+        return ``
+      }
     }
     return ``
   })()

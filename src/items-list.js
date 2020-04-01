@@ -153,6 +153,16 @@ const ITEMS_OTHER = {
         label: 'Iron',
         category: 'items',
         buy: 0, sell: 3
+    },
+    seaincense: {
+        label: 'Sea Incense',
+        category: 'items',
+        buy: 0, sell: 6
+    },
+    laxincense: {
+        label: 'Lax Incense',
+        category: 'items',
+        buy: 0, sell: 6
     }
 };
 const BERRY = (label) => {

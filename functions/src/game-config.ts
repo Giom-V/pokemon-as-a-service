@@ -15,6 +15,8 @@ export const LUGIA = 'nYMmUHukrSWQA6dKVhT9'
 export const HO_OH = 'acEfMaNcEAbk3ZHOUJUn'
 export const GS_BALL = 'uKy8bueq7RfB2Ia6akfq'
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
+export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
+export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
 
 // [key]: Species
 export const DITTOS = {

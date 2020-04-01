@@ -12,6 +12,7 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js'
 import * as Pkmn from './pokemon'
+import { ITEMS } from './items-list'
 import './hp-bar'
 
 class BattleRaids extends PolymerElement {
@@ -259,7 +260,11 @@ class BattleRaids extends PolymerElement {
         </a></small>
 
         <br><br>
-
+        <template is="dom-if" if="raidFull">
+          <p>
+            This raid will have the full number of players.
+          </p>
+        </template>
         <template is="dom-repeat" items="{{playerArray}}">
           <small class='uppercase'>{{item.ldap}}@</small> -
           <img class="small" src="{{item.speciesImg}}" title="{{item.species}}" alt="{{item.species}}" />
@@ -269,6 +274,7 @@ class BattleRaids extends PolymerElement {
           <br>
         </template>
         <br>
+        <paper-button id="raid-leave" raised>Leave Raid</paper-button>
         <paper-button id="raid-start" raised>Start Raid with Players</paper-button>
 
         <span>Species Clause is <b>ON</b></span>
@@ -290,16 +296,15 @@ class BattleRaids extends PolymerElement {
         </div>
 
         <br><br>
-        <table id="results-table" class="center">
-        <tr>
+        <div id="results-table" class="center">
         <template is="dom-repeat" items="{{playerArray}}">
-          <td style="width: 40px">
+          <div style="width: 40px; display: inline-grid;">
           <hp-bar hp="{{item.hp}}" class="secret"></hp-bar><br>
-          <img class="battler" src="{{item.speciesImg}}" title="{{item.species}}" alt="{{item.species}}" />
-          </td>
+          <img class="battler" src="{{item.speciesImg}}"
+            title="{{item.species}}" alt="{{item.species}}" />
+          </div>
         </template>
-        <tr>
-        </table>
+        </div>
         <br>
         <div id="match-log"></div>
         <paper-button raised id="raid-reset">Reset</paper-button>
@@ -384,6 +389,11 @@ class BattleRaids extends PolymerElement {
             this.classList.remove('join')
             this.classList.add('capacity')
         }
+        if (Object.values(data.players).length > data.rating * 4) {
+          this.raidFull = true
+        } else {
+          this.raidFull = false
+        }
       }
       if (data.state === 1) {
         this.classList.remove('join')
@@ -418,7 +428,9 @@ class BattleRaids extends PolymerElement {
             `The wild Pokemon grew bored and fled!`
         }
         if (data.prizes) {
-          const myPrizes = data.prizes[firebase.auth().getUid()].join(', ')
+          const myPrizes = data.prizes[firebase.auth().getUid()]
+            .map(prize => ITEMS[prize].label)
+            .join(', ')
           this.$['match-prize'].innerHTML = `Prizes: <strong>${myPrizes}</strong>`
         } else {
           this.$['match-prize'].innerHTML = ''
@@ -459,6 +471,17 @@ class BattleRaids extends PolymerElement {
           raidId
         })
         this.$['raid-start'].disabled = false
+      } catch (e) {
+        alert(e.message)
+      }
+    }
+    this.$['raid-leave'].onclick = async () => {
+      try {
+        this.$['raid-leave'].disabled = true
+        await firebase.functions().httpsCallable('raid_select')({
+          species: 'null' // To remove entry
+        })
+        this.$['raid-leave'].disabled = false
       } catch (e) {
         alert(e.message)
       }

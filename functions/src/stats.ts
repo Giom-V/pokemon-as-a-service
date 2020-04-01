@@ -46,16 +46,19 @@ const pokeColumns = []
 for (let i = 1; i <= 251; i++) {
   pokeColumns.push(`potw-${i.toString().padStart(3, '0')}`)
 }
+pokeColumns.push('potw-298', 'potw-360')
 for (let i = 97; i <= 122; i++) {
   // Unown A - Z
   pokeColumns.push(`potw-201-${String.fromCharCode(i)}`)
 }
+pokeColumns.push('potw-201-!', 'potw-201-?')
 
 const pokemonFormTypes = ['', '-shiny']
 for (let i = 97; i <= 122; i++) {
   // Unown A - Z
   pokemonFormTypes.push(`-${String.fromCharCode(i)}`)
 }
+pokemonFormTypes.push('-!', '-?')
 
 function getCurrentBadges(userDocs: FirebaseFirestore.QueryDocumentSnapshot<FirebaseFirestore.DocumentData>[]) {
   const pokeMap = new Map()

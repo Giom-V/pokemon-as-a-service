@@ -455,10 +455,10 @@ class PokeMart extends PolymerElement {
     }, {
       title: 'Battle Items',
       key: 'battle'
-    }, /* {
+    }, {
       title: 'TMs',
       key: 'tms'
-    }, {
+    }, /*{
       title: 'TRs',
       key: 'trs'
     } */]
