@@ -33,9 +33,7 @@ interface GtsQueryEntry {
 }
 
 interface GtsEntry {
-  lookingFor?: string,
   lookingForId: string,
-  species?: string,
   speciesId: string,
   heldItem?: string,
   timestampInitiated: FirebaseFirestore.Timestamp | FirebaseFirestore.FieldValue | number,
@@ -457,9 +455,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('failed-precondition', 'You cannot trade with yourself!');
     }
 
-    const speciesSearch = Object.entries(Pkmn.datastore)
-      .filter(([key, value]) => value.species === species)
-    if (!speciesSearch || speciesSearch.length === 0) {
+    const speciesSearch = Pkmn.get(speciesId)
+    if (!speciesSearch) {
       throw new functions.https.HttpsError('not-found', 'Offered species does not exist');
     }
 
@@ -643,7 +640,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     // Lookup ldap
     const merchantLdap = merchantDoc.data().ldap
     const sellerLdap = sellerDoc.data().ldap
-    return { merchantLdap, sellerLdap, lookingFor, species }
+    return { merchantLdap, sellerLdap, lookingForId, speciesId }
     })
     // Setup email
     // Email both users to inform them of the trade's completion
@@ -654,11 +651,13 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     })
     // Email the merchant, cc the seller
     const subject = `Pokemon Let's Google: GTS trade succeeded`
+    const species = `${Pkmn.get(data.speciesId).species} ${Badge.toExtraLabel(data.speciesId)}`
+    const lookingFor = `${Pkmn.get(data.lookingForId).species} ${Badge.toExtraLabel(data.lookingForId)}`
     const mailOptions = {
       from: 'gts-bot@pokemon-of-the-week.firebaseapp.com',
       to: `${e.sellerLdap}@google.com`,
       cc: `${e.merchantLdap}@google.com`,
-      html: `Your GTS trade, offering <b>${e.species}</b> and seeking <b>${e.lookingFor}</b>, has completed successfully.<br>` +
+      html: `Your GTS trade, offering <b>${species}</b> and seeking <b>${lookingFor}</b>, has completed successfully.<br>` +
         `${html}` +
         `To trade more Pokemon, you can visit <a href="http://pokemon-of-the-week.firebaseapp.com/gts">the Global Trade System</a> to create a new trade.<br><br>` +
         `-GTS Bot` +
@@ -699,7 +698,9 @@ exports.gts_prune_stale_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(as
   for (const doc of docs) {
     // Mark as completed and as stale
     console.log(doc.id)
-    const {species, lookingFor, user, heldItem} = doc.data()
+    const {speciesId, lookingForId, user, heldItem} = doc.data() as GtsEntry
+    const species = Pkmn.get(speciesId).species
+    const lookingFor = Pkmn.get(lookingForId).species
 
     // Update database
     await db.runTransaction(async (transaction) => {
@@ -800,9 +801,7 @@ exports.gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async 
   const userDoc = await db.collection('users').doc('npc-joey').get()
   const user = userDoc.data() as UserDoc
   const potentialTrades = [{
-    species: 'Machoke',
     speciesId: 'potw-067',
-    lookingFor: 'Kadabra',
     lookingForId: 'potw-064'
   }]
   const trade = randomItem(potentialTrades)
@@ -817,5 +816,5 @@ exports.gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async 
   }
   await db.collection('gts').add(gtsEntry)
   await rebuildCache()
-  return `Created virtual trade - ${gtsEntry.species} for ${gtsEntry.lookingFor}`
+  return `Created virtual trade - ${gtsEntry.speciesId} for ${gtsEntry.lookingForId}`
 })
