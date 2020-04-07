@@ -28,7 +28,7 @@ import { randomItem } from './utils'
 import { Badge } from './badge';
 import * as Pkmn from './pokemon'
 import { UserDoc, LocationDoc, PokemonDoc } from './db-types';
-import { MAGNETTRAIN_PASS, SHINY_CHARM, POKEDOLL } from './game-config';
+import { MAGNETTRAIN_PASS, SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './game-config';
 import { Movepool } from './battle/movepool';
 import { Inventory } from './battle/inventory';
 import {execute, ExecuteLog, Pokemon,
@@ -40,7 +40,6 @@ const FieldValue = admin.firestore.FieldValue
 
 interface RaidBoss {
   species: string
-  novelMoves: string[]
 }
 
 const bosses = [
@@ -48,72 +47,153 @@ const bosses = [
   /* 1-Star */
   [{
     species: 'potw-152-var1', // Chikorita
-    novelMoves: ['Earthquake']
   }, {
     species: 'potw-155-var1', // Cyndaquil
-    novelMoves: ['Rollout']
   }, {
     species: 'potw-158-var1', // Totodile
-    novelMoves: ['Ice Fang']
+  }, {
+    species: 'potw-138-var1', // Omanyte
+  }, {
+    species: 'potw-140-var1', // Kabuto
   }],
   /* 2-Star */
   [{
     species: 'potw-153-var1', // Bayleef
-    novelMoves: ['Earthquake']
   }, {
     species: 'potw-156-var1', // Quilava
-    novelMoves: ['Rollout']
   }, {
     species: 'potw-159-var1', // Crocnaw
-    novelMoves: ['Ice Fang']
+  }, {
+    species: 'potw-138-var1', // Omanyte
+  }, {
+    species: 'potw-140-var1', // Kabuto
   }],
   /* 3-Star */
   [{
     species: 'potw-154-var1', // Meganium
-    novelMoves: ['Earthquake']
   }, {
     species: 'potw-157-var1', // Typhlosion
-    novelMoves: ['Brick Break']
   }, {
     species: 'potw-160-var1', // Feraligatr
-    novelMoves: ['Ice Fang']
+  }, {
+    species: 'potw-139-var1', // Omastar
+  }, {
+    species: 'potw-141-var1', // Kabutops
   }],
   /* 4-Star */
   [{
     species: 'potw-149-var1', // Dragonite
-    novelMoves: ['Flamethrower', 'Thunder']
   }, {
     species: 'potw-248-var1', // Tyranitar
-    novelMoves: ['Earthquake', 'Ice Fang']
+  }, {
+    species: 'potw-142-var1', // Aerodactyl
   }],
   /* 5-Star */
   [{
     species: 'potw-144-var1', // Articuno
-    novelMoves: ['Hyper Beam', 'Steel Wing']
   }, {
     species: 'potw-145-var1', // Zapdos
-    novelMoves: ['Hyper Beam', 'Steel Wing']
   }, {
     species: 'potw-146-var1', // Moltres
-    novelMoves: ['Hyper Beam', 'Ancient Power']
   }, {
     species: 'potw-243-var1', // Raikou
-    novelMoves: ['Shadow Ball', 'Snarl']
   }, {
     species: 'potw-244-var1', // Entei
-    novelMoves: ['Shadow Ball', 'Extrasensory']
   }, {
     species: 'potw-245-var1', // Suicune
-    novelMoves: ['Shadow Ball', 'Aurora Beam']
   },/* {
     species: 'potw-010', // Caterpie
     novelMoves: ['Electroweb']
   } */]
 ]
 
-const getRaidBoss = (rating: number, location: LocationDoc): RaidBoss => {
+const regionBoss = {
+  'North America': [{
+    species: 'potw-204-var1', // Pineco
+  }],
+  'South America': [{
+    species: 'potw-079-var1', // Slowpoke
+  }],
+  'North Europe': [{
+    species: 'potw-122-var1', // Mr. Mime
+  }],
+  'Mediterranean': [{
+    species: 'potw-098-var1', // Krabby
+  }],
+  'Africa / Middle East': [{
+    species: 'potw-023-var1', // Ekans
+  }],
+  'Asia': [{
+    species: 'potw-118-var1', // Goldeen
+  }],
+  'Pacific Islands': [{
+    species: 'potw-171-var1', // Lanturn
+  }],
+  'Australia / New Zealand': [{
+    species: 'potw-115-var1', // Kangaskhan
+  }],
+}
+
+const forecastBoss = {
+  Cloudy: [{
+    species: 'potw-018-var1', // Pidgeot
+  }],
+  'Diamond Dust': [],
+  Fog: [{
+    species: 'potw-097-var1', // Hypno
+  }],
+  'Heat Wave': [{
+    species: 'potw-126-var1', // Magmar
+  }],
+  Rain: [{
+    species: 'potw-130-var1', // Magmar
+  }],
+  Sandstorm: [{
+    species: 'potw-112-var1', // Rhydon
+  }],
+  Snow: [{
+    species: 'potw-124-var1', // Jynx
+  }],
+  Thunderstorm: [{
+    species: 'potw-124-var1' // Electabuzz
+  }],
+  Sunny: []
+}
+
+const terrainBoss = {
+  Bay: [],
+  Beach: [],
+  Mountain: [],
+  Tropical: [],
+  Rural: [],
+  Desert: [],
+  Grasslands: [],
+  Gardens: [],
+  Forest: [],
+  Urban: [],
+  Rainforest: [],
+  Oceanic: []
+}
+
+const getRaidBoss = (rating: number, location: LocationDoc, charms: string[]): RaidBoss => {
   const allBosses = bosses[rating]
-  // TODO some location-based filtering
+  const johto = charms.includes(CATCH_CHARM_RBY)
+  const hoenn = charms.includes(CATCH_CHARM_GSC)
+  if (rating >= 1 && rating <= 3 && johto) {
+    // allBosses.push(...regionBoss[location.region])
+  }
+  if (rating === 3 || rating === 4) {
+    allBosses.push(...forecastBoss[location.forecast])
+  }
+  if (rating === 3 || rating === 4) {
+    allBosses.push(...terrainBoss[location.terrain])
+  }
+  if (!allBosses || !allBosses.length) {
+    console.error(`Error trying to get bosses for a ${rating}-star raid`)
+    return {
+      species: 'potw-129',
+    }
+  }
   return randomItem(allBosses)
 }
 
@@ -160,7 +240,12 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   const hostLocation = hostData.location || 'US-MTV'
   const locationDoc = await db.collection('locations').doc(hostLocation).get()
   const location = locationDoc.data() as LocationDoc
-  const boss = getRaidBoss(rating, location)
+  const boss = getRaidBoss(rating, location, hostData.hiddenItemsFound)
+  if (!boss || !boss.species) {
+    throw new functions.https.HttpsError('out-of-range',
+      `Unable to get a raid boss for a ${rating}-star raid. ` +
+      `Boss ${boss} does not exist.`)
+  }
   const entry: DbRaid = {
     host,
     players: {},
@@ -183,6 +268,7 @@ const EXPIRY_DAY = 1000 * 60 * 60 * 24
 exports.raid_select = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {species, item, raidId} = data
+
   const doc = await db.collection('raids').doc(raidId).get()
   const raid = doc.data() as DbRaid
   if (raid.state != CREATED) {
@@ -193,7 +279,17 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   if (timestamp.seconds < (Date.now() / 1000) - EXPIRY_DAY) {
     throw new functions.https.HttpsError('failed-precondition',
       'This raid has expired')
-  } 
+  }
+
+  if (species === 'null') {
+    // Leave room
+    delete raid.players[userId]
+    await db.collection('raids').doc(raidId).update({
+      'players': raid.players
+    })
+    return 'ok'
+  }
+
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as UserDoc
 
@@ -227,7 +323,8 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
    * |    5   |  20 |
    * |________|_____|
    */
-  if (Object.values(raid.players).length > raid.rating * 4) {
+  if (Object.values(raid.players).length > raid.rating * 4 &&
+      raid.players[userId] === undefined) {
     throw new functions.https.HttpsError('failed-precondition',
       `The raid cannot handle any more players`)
   }
@@ -265,16 +362,10 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
     return pkmn
   })
 
-  // FIXME for shinies
   const boss = randomItem(
     bosses[rating].filter(boss => boss.species === opponent)
   )
   const data = {...Pkmn.get(opponent)} as PokemonDoc
-  if (Array.isArray(data.move)) {
-    data.move.push(...boss.novelMoves)
-  } else {
-    data.move = [data.move, ...boss.novelMoves]
-  }
   const opponentPokemon = {
     ...Pkmn.get(opponent),
     fainted: false,
@@ -295,8 +386,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
   // Buff Raid Boss
   switch (rating) {
     case 1: {
-      opponentPokemon.totalHp *= 3
-      opponentPokemon.currentHp *= 3
+      opponentPokemon.totalHp *= 4
+      opponentPokemon.currentHp *= 4
       opponentPokemon.attack *= 3.25
       opponentPokemon.spAttack *= 3.25
       opponentPokemon.defense *= 3.25
@@ -305,8 +396,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 2: {
-      opponentPokemon.totalHp *= 4.5
-      opponentPokemon.currentHp *= 4.5
+      opponentPokemon.totalHp *= 5
+      opponentPokemon.currentHp *= 5
       opponentPokemon.attack *= 3.75
       opponentPokemon.spAttack *= 3.75
       opponentPokemon.defense *= 3.75
@@ -315,8 +406,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 3: {
-      opponentPokemon.totalHp *= 6
-      opponentPokemon.currentHp *= 6
+      opponentPokemon.totalHp *= 7
+      opponentPokemon.currentHp *= 7
       opponentPokemon.attack *= 3.75
       opponentPokemon.spAttack *= 3.75
       opponentPokemon.defense *= 3.75
@@ -325,8 +416,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 4: {
-      opponentPokemon.totalHp *= 7.5
-      opponentPokemon.currentHp *= 7.5
+      opponentPokemon.totalHp *= 8.5
+      opponentPokemon.currentHp *= 8.5
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
       opponentPokemon.defense *= 4
@@ -335,12 +426,12 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 5: {
-      opponentPokemon.totalHp *= 12
-      opponentPokemon.currentHp *= 12
+      opponentPokemon.totalHp *= 13
+      opponentPokemon.currentHp *= 13
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 4.25
-      opponentPokemon.spDefense *= 4.25
+      opponentPokemon.defense *= 4.5
+      opponentPokemon.spDefense *= 4.5
       opponentPokemon.speed *= 2.75
       break;
     }
@@ -391,6 +482,12 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('failed-precondition',
       'This raid has expired')
   } 
+
+  if (Object.values(raid.players).length === 0) {
+    throw new functions.https.HttpsError('not-found',
+      'You cannot start a raid without any Pokemon!')
+  }
+
   /// Look at battle-frontier-2.ts
   const players = Object.keys(raid.players).sort()
     .map(key => raid.players[key].species)
@@ -450,7 +547,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
           }
         }
         // Player then captures the Pokemon
-        currentBadges.push(raid.boss)
+        currentBadges.push(boss)
         await transaction.update(user.ref, { currentBadges, items })
       }))
     })
