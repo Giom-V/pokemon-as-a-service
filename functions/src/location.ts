@@ -92,19 +92,7 @@ export const location_list = functions.https.onCall(async (_, __) => {
     },
     locations: keys.map(key => {
       const loc = data[key]
-      return {
-        key,
-        label: loc.label,
-        terrain: loc.terrain,
-        region: loc.region,
-        forecast: loc.forecast,
-        weather: {
-          spring: loc.spring,
-          summer: loc.summer,
-          autumn: loc.autumn,
-          winter: loc.winter
-        }
-      }
+      return { key, ...loc }
     })
   }
 })
