@@ -17,6 +17,7 @@ interface Egg {
   laid?: number,
   hatch?: number,
 }
+
 // Gotta remove the egg, gotta add a new badge
 exports.hatch = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
@@ -57,23 +58,26 @@ exports.hatch = functions.https.onCall(async (data, context) => {
       target: egg.species,
       timestamp: FieldValue.serverTimestamp()
     })
+
     const hatchedPkmn = Pkmn.get(egg.species)
     const {species} = hatchedPkmn
     const url = Sprite.pkmn(egg.species)
+
     return {
       html: `<img src="${url}" /><br>Your egg hatched into ${species}!`
     }
   }
+
   throw new functions.https.HttpsError('failed-precondition', status);
 });
+
 exports.shiny_metadata = functions.https.onCall(async (_, __) => {
   const shinyDoc = await db.collection('test').doc('shiny').get()
   const {avgDex} = shinyDoc.data()
-  return {
-    avgDex,
-    count: SHINY_LIST.length
-  }
+  const count = SHINY_LIST.length
+  return { avgDex, count }
 })
+
 interface FunctionThrowData {pokeball: string, duplicates: boolean}
 exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) => {
   const userId = context.auth.uid
@@ -84,12 +88,14 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
   // Get encounter table
   const group = ENCOUNTERS[pokeball]
   if (!group) {
-    throw new functions.https.HttpsError('invalid-argument', `Category of Pokemon ${pokeball} is invalid`);
+    throw new functions.https.HttpsError('invalid-argument',
+      `Category of Pokemon ${pokeball} is invalid`);
   }
   const {selectedPokemon, holdItem} = await db.runTransaction(async (transaction) => {
     const doc = await transaction.get(db.collection('users').doc(userId))
     if (!doc.exists) {
-      throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
+      throw new functions.https.HttpsError('invalid-argument',
+        'User does not exist');
     }
     const user = doc.data() as UserDoc
     currentBadges = user.currentBadges
@@ -98,7 +104,8 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
   
     if (!items[pokeball] || items[pokeball] <= 0) {
       console.error('No pokeballs found');
-      throw new functions.https.HttpsError('out-of-range', 'No Pokeballs found');
+      throw new functions.https.HttpsError('out-of-range',
+        'No Pokeballs found');
     }
     // Check that the player has not captured too many Pokemon.
     // If they exceed the 1MB doc limit, bad things can happen.
@@ -118,25 +125,27 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     const encounter = group(user, now, location)
   
     // Only make available Pokemon that the player does not currently have
+    const simpleBadges = currentBadges.map(i => Badge.toSimpleString(i))
     const availablePokemon = duplicates ?
       encounter.list :
-      encounter.list.filter(i => !currentBadges.includes(i))
+      encounter.list.filter(i => !simpleBadges.includes(i))
   
     if (availablePokemon.length === 0) {
-      console.error('No pokemon left to find in this group')
       throw new functions.https.HttpsError('out-of-range',
         'Cannot find any Pokemon. Looks like you have caught them all.');
     }
   
     let selectedPokemon = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
     if (!selectedPokemon) {
-      throw new functions.https.HttpsError('internal', 'Selected Pokemon does not exist'); 
+      throw new functions.https.HttpsError('internal',
+        'Selected Pokemon does not exist'); 
     }
     const guaranteedItem = encounter.guaranteedItem(selectedPokemon, now, location)
     // Shiny checker
     const shiny = SHINY_RATE(hiddenItemsFound) *
       // Diamond Dust special encounters
       (location && location.forecast === 'Diamond Dust' ? 3 : 1)
+
     if (SHINY_LIST.includes(selectedPokemon) && Math.random() < shiny) {
       // Oh wow it's a shiny!
       const badge = Badge.toBadge(selectedPokemon)
@@ -202,6 +211,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     html, pokedex
   }
 })
+
 const MAX_LENGTH = 5
 const THRESHOLD = 60000 // 1 min
 export function checkScripting(releasedTimes) {
@@ -218,6 +228,7 @@ export function checkScripting(releasedTimes) {
   }
   return false
 }
+
 const RELEASE_ULTRA = [ 'potw-003', 'potw-006', 'potw-009', 'potw-012', 'potw-015', 'potw-018',  'potw-031',
             'potw-034', 'potw-065', 'potw-068', 'potw-071', 'potw-076', 'potw-094', 'potw-122', 'potw-123',
             'potw-124', 'potw-125', 'potw-126', 'potw-144', 'potw-145', 'potw-146', 'potw-148', 'potw-149',
@@ -235,6 +246,7 @@ const RELEASE_GREAT = [ 'potw-002', 'potw-005', 'potw-008', 'potw-011', 'potw-01
             'potw-210', 'potw-212', 'potw-217', 'potw-219', 'potw-221', 'potw-229', 'potw-230', 'potw-233', 'potw-237',
             'potw-247',
           ]
+
 const RELEASE_DEADLINE = 1000 * 60 * 60 // 1 Hour
 exports.release = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
