@@ -30,11 +30,10 @@ export const DITTOS = {
   'E37CUdJXNmD0EjHmv5BS': 'Totodile',
 }
 
-export const GROUP_BADGE_ID = 85 // Dodrio
+export const GROUP_BADGE_ID = 86 // Seel
 
 export const MAIL_BADGES = {
-  'potw-084': 'Doduo',
-  'potw-085': 'Dodrio',
+  'potw-086': 'Seel'
 }
 
 let _sudowoodoArray = []
