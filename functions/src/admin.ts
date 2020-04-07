@@ -5,6 +5,7 @@ import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, SHINY_CHARM, GROUP_BADGE_ID, MAIL_B
 import { UserDoc, HiddenItemDoc } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
+import { Badge } from './badge';
 const bucket = admin.storage().bucket()
 const db = admin.firestore();
 
@@ -111,8 +112,8 @@ async function listMajors(auth) {
 
       let ldapList = new Set()
       for (const badge of currentBadges) {
-        if (validBadges.includes(badge)) {
-          ldapList.add(badge)
+        if (validBadges.includes(Badge.toSprite(badge))) {
+          ldapList.add(Badge.toSprite(badge))
         } else {
           console.warn(`    ${ldap} (${doc.id}) has invalid badge ${badge}`)
         }
