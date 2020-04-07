@@ -47,6 +47,6 @@ export const BATTLE_TIERS = {
       'potw-155', 'potw-158', 'potw-161', 'potw-163', 'potw-165', 'potw-167', 'potw-170', 'potw-172',
       'potw-173', 'potw-174', 'potw-179', 'potw-187', 'potw-194', 'potw-204', 'potw-209', 'potw-216',
       'potw-218', 'potw-220', 'potw-223', 'potw-228', 'potw-236', 'potw-238', 'potw-239', 'potw-240',
-      'potw-246',
+      'potw-246', 'potw-298',
     ]
   }
