@@ -651,8 +651,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     })
     // Email the merchant, cc the seller
     const subject = `Pokemon Let's Google: GTS trade succeeded`
-    const species = `${Pkmn.get(data.speciesId).species} ${Badge.toExtraLabel(data.speciesId)}`
-    const lookingFor = `${Pkmn.get(data.lookingForId).species} ${Badge.toExtraLabel(data.lookingForId)}`
+    const species = `${Pkmn.get(e.speciesId).species} ${Badge.toExtraLabel(e.speciesId)}`
+    const lookingFor = `${Pkmn.get(e.lookingForId).species} ${Badge.toExtraLabel(e.lookingForId)}`
     const mailOptions = {
       from: 'gts-bot@pokemon-of-the-week.firebaseapp.com',
       to: `${e.sellerLdap}@google.com`,
@@ -678,9 +678,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       html: `${html} Trade completed`
     }
   } catch (err) {
-    return {
-      html: `Error: Cannot complete trade: ${err}`
-    }
+    throw err
   }
 });
 
