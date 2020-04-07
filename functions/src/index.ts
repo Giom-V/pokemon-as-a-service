@@ -15,7 +15,7 @@ exports.admin_dispense_cron = admins.admin_dispense_cron
 exports.admin_unown_cron = admins.admin_unown_cron
 exports.admin_recycle_legendaries_cron = admins.admin_recycle_legendaries_cron
 exports.admin_shiny_charm_cron = admins.admin_shiny_charm_cron
-exports.admin_forbes = admins.admin_forbes
+exports.admin_forbes_cron = admins.admin_forbes_cron
 exports.admin_hidden_id_cleanup = admins.admin_hidden_id_cleanup
 
 const battleFrontier = require('./battle-frontier')
