@@ -247,6 +247,13 @@ class PokeMart extends PolymerElement {
         div#bag > span {
           display: inline-block;
         }
+
+        #mart-buy-2 paper-input,
+        #mart-sell-2 paper-input {
+          width: 3em;
+          margin-top: -44px;
+          display: none;
+        }
       </style>
 
       <div id="base">
@@ -286,9 +293,11 @@ class PokeMart extends PolymerElement {
         <h1>Sell</h1>
         <template is="dom-repeat" items="[[sellPokeballs]]">
           <paper-button raised id$="mart-[[item.id]]-inv" disabled>
-            1 <img class$="[[item.id]]" />
+            1
+            <img class$="[[item.id]]" />
             &emsp; ➡ &emsp;
-            [[item.rate.price]] <img class='pokeball' />
+            [[item.rate.price]]
+            <img class='pokeball' />
           </paper-button>
           You have <span class$="count-[[item.id]]"></span> [[item.label]](s). You have [[pokeball]] Pokeball(s).
           <br>
@@ -497,8 +506,12 @@ class PokeMart extends PolymerElement {
           <span></span>
           <img src="${Sprite.item('pokeball')}" />
           &emsp; ➡ &emsp;
-          1 <img /> <span></span>
+          <span></span> <img /> <span></span>
         </paper-button><br>
+        <paper-input value="1" type="number" min="0" max="99"
+          data-cat="${cat.key}" class="buy inc"
+          id="mart-2-buy-${cat.key}-in">
+        </paper-input>
         <small id="mart-2-buy-${cat.key}-ctx"></small>`
     }
 
@@ -507,34 +520,43 @@ class PokeMart extends PolymerElement {
       this.$['mart-sell-2'].innerHTML += `<h2>${cat.title}</h2>
         ${htmlSell[cat.key]}<br>
         <paper-button raised id="mart-2-sell-${cat.key}">
-          1 <img /> <span></span>
+          <span></span> <img /> <span></span>
           &emsp; ➡ &emsp;
           <span></span>
           <img src="${Sprite.item('pokeball')}" />
         </paper-button><br>
+        <paper-input value="1" type="number" min="0" max="99"
+          data-cat="${cat.key}" class="sell inc"
+          id="mart-2-sell-${cat.key}-in">
+        </paper-input>
         <small id="mart-2-sell-${cat.key}-ctx"></small>`
     }
 
     window.requestAnimationFrame(() => {
+      this.mart2Buy = {}
       this.$.base.querySelectorAll('.mart-buy-item').forEach(el => {
         el.onclick = (() => {
           console.log(el.dataset.key)
           const button = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}`)
+          const input = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}-in`)
           const price = button.querySelectorAll('span')[0]
-          const label = button.querySelectorAll('span')[1]
+          const buying = button.querySelectorAll('span')[1]
+          const label = button.querySelectorAll('span')[2]
           const img = button.querySelectorAll('img')[1]
-          price.innerText = ITEMS[el.dataset.key].buy
+          price.innerText = ITEMS[el.dataset.key].buy * input.value
+          buying.innerText = input.value
+          this.mart2Buy[el.dataset.cat] = ITEMS[el.dataset.key].buy
           label.innerText = ITEMS[el.dataset.key].label
-          button.disabled = ITEMS[el.dataset.key].buy > this.items.pokeball
+          button.disabled = ITEMS[el.dataset.key].buy * input.value > this.items.pokeball
           img.src = Sprite.item(el.dataset.key)
           const ctx = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}-ctx`)
           ctx.innerHTML = `In bag: <b>Pokeball x${this.items.pokeball}</b>
             - <b>${ITEMS[el.dataset.key].label} x${this.items[el.dataset.key]}</b>`
           button.onclick = () => {
             button.disabled = true
-            this.exchange(el.dataset.key)
+            this.exchange(el.dataset.key, input.value)
               .then(() => {
-                ctx.innerHTML = `Bought!`
+                ctx.innerText = `Bought!`
               })
             // Forces a reset as the top-level update function is called again
             // As we've modified our bag
@@ -542,17 +564,38 @@ class PokeMart extends PolymerElement {
           }
         })
       })
+
+      this.$.base.querySelectorAll('paper-input.buy.inc').forEach(el => {
+        el.oninput = (() => {
+          console.log(el.dataset.cat)
+          const cost = this.mart2Buy[el.dataset.cat]
+          if (!cost) return
+          const button = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}`)
+          const input = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}-in`)
+          const price = button.querySelectorAll('span')[0]
+          const buying = button.querySelectorAll('span')[1]
+          price.innerText = cost * input.value
+          buying.innerText = input.value
+          button.disabled = cost * input.value > this.items.pokeball
+        })
+      })
     })
+
+    this.mart2Sell = {}
     this.$.base.querySelectorAll('.mart-sell-item').forEach(el => {
       el.onclick = (() => {
         console.log(el.dataset.key)
         const button = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}`)
-        const label = button.querySelectorAll('span')[0]
-        const price = button.querySelectorAll('span')[1]
+        const input = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}-in`)
+        const selling = button.querySelectorAll('span')[0]
+        const label = button.querySelectorAll('span')[1]
+        const price = button.querySelectorAll('span')[2]
         const img = button.querySelectorAll('img')[0]
+        selling.innerText = input.value
         label.innerText = ITEMS[el.dataset.key].label
-        price.innerText = ITEMS[el.dataset.key].sell
-        button.disabled = this.items[el.dataset.key] <= 0
+        price.innerText = ITEMS[el.dataset.key].sell * input.value
+        button.disabled = this.items[el.dataset.key] < input.value
+        this.mart2Sell[el.dataset.cat] = ITEMS[el.dataset.key].sell
         img.src = Sprite.item(el.dataset.key)
         const ctx = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}-ctx`)
           ctx.innerHTML = `In bag: 
@@ -560,7 +603,7 @@ class PokeMart extends PolymerElement {
           - <b>Pokeball x${this.items.pokeball}</b>`
         button.onclick = () => {
           button.disabled = true
-          this.exchangeInverse(el.dataset.key)
+          this.exchangeInverse(el.dataset.key, input.value)
             .then(() => {
               ctx.innerHTML = `Sold!`
             })
@@ -568,6 +611,20 @@ class PokeMart extends PolymerElement {
           // As we've modified our bag
           // This shouldn't happen later
         }
+      })
+    })
+
+    this.$.base.querySelectorAll('paper-input.sell.inc').forEach(el => {
+      el.oninput = (() => {
+        console.log(el.dataset.cat)
+        const cost = this.mart2Sell[el.dataset.cat]
+        if (!cost) return
+        const button = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}`)
+        const input = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}-in`)
+        const selling = button.querySelectorAll('span')[0]
+        const price = button.querySelectorAll('span')[2]
+        price.innerText = cost * input.value
+        selling.innerText = input.value
       })
     })
   }
@@ -603,13 +660,13 @@ class PokeMart extends PolymerElement {
     })
   }
 
-  exchange(type) {
-    return firebase.functions().httpsCallable('exchange')({ type })
+  exchange(type, count) {
+    return firebase.functions().httpsCallable('exchange')({ type, count })
       .then(() => { this.updateMartItems() })
   }
 
-  exchangeInverse(type) {
-    return firebase.functions().httpsCallable('exchange_inverse')({ type })
+  exchangeInverse(type, count) {
+    return firebase.functions().httpsCallable('exchange_inverse')({ type, count })
       .then(() => { this.updateMartItems() })
   }
 
