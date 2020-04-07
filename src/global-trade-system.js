@@ -16,6 +16,7 @@ import '@polymer/paper-item/paper-item.js';
 
 import './shared-styles.js';
 import { Badge } from './badge.js'
+import * as Sprite from './sprites.js'
 import './trade-card.js';
 import * as Pkmn from './pokemon'
 /**
@@ -395,10 +396,6 @@ class GlobalTradeSystem extends PolymerElement {
     }
   }
 
-  _getPokemonBadge(badgeId) {
-    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F${badgeId}.png?alt=media`;
-  }
-
   async _authenticate() {
     return new Promise((resolve, reject) => {
       firebase.auth().onAuthStateChanged((user) => {
@@ -464,7 +461,7 @@ class GlobalTradeSystem extends PolymerElement {
           dupeMatch: lfMatches > 1,
           mine: gtsEntry.user === userId,
           speciesLabel: this._getSpeciesLabel(gtsEntry.species, gtsEntry.speciesId),
-          src: this._getPokemonBadge(gtsEntry.speciesId),
+          src: Sprite.pkmn(gtsEntry.speciesId),
           disabled: lfMatches === 0,
           classList: classList,
         }}
