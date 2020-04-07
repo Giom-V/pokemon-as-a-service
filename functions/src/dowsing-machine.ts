@@ -545,7 +545,8 @@ async function runHaircutShop(t: FirebaseFirestore.Transaction,
 }
 
 async function runRadioQuiz(hiddenItem: string) {
-  const questionId = radioQuizQuestions()[Math.floor(Math.random() * radioQuizQuestions().length)]
+  const radioQuestions = await radioQuizQuestions()
+  const questionId = Utils.randomItem(radioQuestions)
   const doc = await db.collection('radioQuiz').doc(questionId).get()
   const question = doc.data() as RadioQuestion
 

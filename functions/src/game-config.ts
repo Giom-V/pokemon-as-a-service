@@ -62,9 +62,10 @@ export const radioQuizHiddenIds = () => {
 }
 
 let _radioQuizQuestionIds = []
-export const radioQuizQuestions = () => {
+export const radioQuizQuestions = async () => {
   if (!_radioQuizQuestionIds.length) {
-    throw new Error('Functions have not fully loaded keys')
+    const radioQuizQuestionIdsSnapshot = await db.collection('radioQuiz').get()
+    _radioQuizQuestionIds = radioQuizQuestionIdsSnapshot.docs.map(doc => doc.id)
   }
   return _radioQuizQuestionIds
 }
@@ -93,9 +94,6 @@ export const gameConfigLoad = (async () => {
     .where('badge', '==', 'potw-npc-radio')
     .get()
   _radioQuizHiddenIds = radioQuizHiddenIdsSnapshot.docs.map(doc => doc.id)
-
-  const radioQuizQuestionIdsSnapshot = await db.collection('radioQuiz').get()
-  _radioQuizQuestionIds = radioQuizQuestionIdsSnapshot.docs.map(doc => doc.id)
 
   const magnetTrainIdsSnapshot = await db.collection('hiddenItems')
     .where('magnet', '==', true)
