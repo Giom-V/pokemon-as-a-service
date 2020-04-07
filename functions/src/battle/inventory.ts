@@ -257,7 +257,7 @@ export const Inventory: Inventory = {
     name: 'Aspear Berry',
     onTurnEnd: (caster) => {
       if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.status.name === 'Frozen') {
+      if (caster.status && caster.status.name === 'Frozen') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         caster.status = undefined
@@ -275,7 +275,7 @@ export const Inventory: Inventory = {
     name: 'Rawst Berry',
     onTurnEnd: (caster) => {
       if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.status.name === 'Burn') {
+      if (caster.status && caster.status.name === 'Burn') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         caster.status = undefined
@@ -293,7 +293,7 @@ export const Inventory: Inventory = {
     name: 'Chesto Berry',
     onTurnEnd: (caster) => {
       if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.status.name === 'Asleep') {
+      if (caster.status && caster.status.name === 'Asleep') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         caster.status = undefined
@@ -311,7 +311,7 @@ export const Inventory: Inventory = {
     name: 'Lum Berry',
     onTurnEnd: (caster) => {
       if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.status.name) { // Any status condition
+      if (caster.status && caster.status.name) { // Any status condition
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         caster.status = undefined
@@ -329,7 +329,7 @@ export const Inventory: Inventory = {
     name: 'Cheri Berry',
     onTurnEnd: (caster) => {
       if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.status.name === 'Paralyzed') {
+      if (caster.status && caster.status.name === 'Paralyzed') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         caster.status = undefined
@@ -347,7 +347,7 @@ export const Inventory: Inventory = {
     name: 'Pecha Berry',
     onTurnEnd: (caster) => {
       if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.status.name === 'Poison') {
+      if (caster.status && caster.status.name === 'Poison') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         caster.status = undefined
