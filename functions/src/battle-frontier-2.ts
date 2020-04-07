@@ -913,17 +913,21 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
         userCollectionBattles.data().upToDate,
         userId)
     }
-    html += `- Your <img src="${Sprite.pkmn(battle.species)}"/>` +
-      ` versus <img src="${Sprite.pkmn(battle.opponent)}"/>` +
-      ` on ${dateString}`
-    if (battle.result === 1) {
-      html += ` (WIN)`
-    } else if (battle.result === 2) {
-      html += ` (LOSS)`
-    } else {
-      html += ` (DRAW)`
+    try {
+      html += `- Your <img src="${Sprite.pkmn(battle.species)}"/>` +
+        ` versus <img src="${Sprite.pkmn(battle.opponent)}"/>` +
+        ` on ${dateString}`
+      if (battle.result === 1) {
+        html += ` (WIN)`
+      } else if (battle.result === 2) {
+        html += ` (LOSS)`
+      } else {
+        html += ` (DRAW)`
+      }
+      html += '<br>'
+    } catch (e) {
+      html += `Cannot process record (${e}): ${JSON.stringify(battle)}`
     }
-    html += '<br>'
   }
 
   const record = `Your record: ${battleStadiumRecord[1]}-${battleStadiumRecord[2]}-${battleStadiumRecord[3]}<br>`
