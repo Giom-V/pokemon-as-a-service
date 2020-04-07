@@ -7,7 +7,7 @@ const Utils = require('./utils')
 
 exports.exchange = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {type} = data
+  const {type, count} = data
 
   if (!ITEMS[type]) {
     throw new functions.https.HttpsError('invalid-argument', 'Exchange rate is invalid')
@@ -24,12 +24,12 @@ exports.exchange = functions.https.onCall(async (data, context) => {
     }
 
     const {items} = doc.data()
-    if (items.pokeball >= ITEMS[type].buy) {
-      items.pokeball -= ITEMS[type].buy
+    if (items.pokeball >= ITEMS[type].buy * count) {
+      items.pokeball -= ITEMS[type].buy * count
       if (!items[type]) {
-        items[type] = 1
+        items[type] = count
       } else {
-        items[type] += 1
+        items[type] += count
       }
       await t.update(doc.ref, { items })
       return {
@@ -44,13 +44,13 @@ exports.exchange = functions.https.onCall(async (data, context) => {
 
 exports.exchange_inverse = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {type} = data
+  const {type, count} = data
 
   if (!ITEMS[type]) {
     throw new functions.https.HttpsError('invalid-argument', 'Exchange rate is invalid')
   }
 
-  if (ITEMS[type].sell <= 0) {
+  if (ITEMS[type].sell < count) {
     throw new functions.https.HttpsError('invalid-argument', 'You cannot do this')
   }
 
@@ -61,12 +61,12 @@ exports.exchange_inverse = functions.https.onCall(async (data, context) => {
     }
 
     const {items} = doc.data()
-    if (items[type] >= 1) {
-      items[type] -= 1;
+    if (items[type] >= count) {
+      items[type] -= count;
       if (!items.pokeball) {
-        items.pokeball = ITEMS[type].sell
+        items.pokeball = ITEMS[type].sell * count
       } else {
-        items.pokeball += ITEMS[type].sell
+        items.pokeball += ITEMS[type].sell * count
       }
     } else {
       console.error('Need more items')
