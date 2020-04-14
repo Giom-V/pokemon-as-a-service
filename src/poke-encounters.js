@@ -12,6 +12,7 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js';
 import { SHINY_LIST } from './shiny';
+import { ITEMS } from './items-list.js';
 
 // See functions/src/game-config.ts
 const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
@@ -34,7 +35,7 @@ class PokeEncounters extends PolymerElement {
 
         .item-icon {
           padding-right: 0px;
-          padding-left: 16px;
+          margin-left: 16px;
           cursor: pointer;
         }
 
@@ -64,8 +65,16 @@ class PokeEncounters extends PolymerElement {
           font-size: 9pt;
         }
 
+        img:hover {
+          background-color: rgba(0, 0, 0, 0.1) !important
+        }
+
+        img:active {
+          background-color: rgba(0, 0, 0, 0.25) !important
+        }
+
         div.pokeball {
-          display: none;
+          display: inline-block;
         }
       </style>
 
@@ -112,58 +121,20 @@ class PokeEncounters extends PolymerElement {
         </template>
 
         <div id="items-balls">
-          <div class="pokeball" id="group-pokeball">
-            <img id="item-icon-pokeball" class="item-icon" title="pokeball" />
-                x<span id="item-count-pokeball">[[pokeball]]</span>
-          </div>
-          <div class="pokeball" id="group-greatball">
-            <img id="item-icon-greatball" class="item-icon" title="greatball" />
-                x<span id="item-count-greatball">[[greatball]]</span>
-          </div>
-          <div class="pokeball" id="group-ultraball">
-            <img id="item-icon-ultraball" class="item-icon" title="ultraball" />
-                x<span id="item-count-ultraball">[[ultraball]]</span>
-          </div>
-          <div class="pokeball" id="group-masterball">
-            <img id="item-icon-masterball" class="item-icon" title="masterball" />
-                x<span id="item-count-masterball">[[masterball]]</span>
-          </div>
-          <div class="pokeball" id="group-safariball">
-            <img id="item-icon-safariball" class="item-icon" title="safariball" />
-                x<span id="item-count-safariball">[[safariball]]</span>
-          </div>
-          <div class="pokeball" id="group-fastball">
-            <img id="item-icon-fastball" class="item-icon" title="fastball" />
-                x<span id="item-count-fastball">[[fastball]]</span>
-          </div>
-          <div class="pokeball" id="group-friendball">
-            <img id="item-icon-friendball" class="item-icon" title="friendball" />
-                x<span id="item-count-friendball">[[friendball]]</span>
-          </div>
-          <div class="pokeball" id="group-heavyball">
-            <img id="item-icon-heavyball" class="item-icon" title="heavyball" />
-                x<span id="item-count-heavyball">[[heavyball]]</span>
-          </div>
-          <div class="pokeball" id="group-levelball">
-            <img id="item-icon-levelball" class="item-icon" title="levelball" />
-                x<span id="item-count-levelball">[[levelball]]</span>
-          </div>
-          <div class="pokeball" id="group-loveball">
-            <img id="item-icon-loveball" class="item-icon" title="loveball" />
-                x<span id="item-count-loveball">[[loveball]]</span>
-          </div>
-          <div class="pokeball" id="group-lureball">
-            <img id="item-icon-lureball" class="item-icon" title="lureball" />
-                x<span id="item-count-lureball">[[lureball]]</span>
-          </div>
-          <div class="pokeball" id="group-moonball">
-            <img id="item-icon-moonball" class="item-icon" title="moonball" />
-                x<span id="item-count-moonball">[[moonball]]</span>
-          </div>
-          <div class="pokeball" id="group-competitionball">
-            <img id="item-icon-competitionball" class="item-icon" title="competitionball" />
-                x<span id="item-count-competitionball">[[competitionball]]</span>
-          </div>
+          <template is="dom-repeat" items="{{balls}}">
+            <template is="dom-if" if="{{item.has}}">
+              <div class="pokeball" id$="group-[[item.key]]">
+                <img id$="item-icon-[[item.key]]"
+                  class="item-icon"
+                  title$="[[item.label]]"
+                  alt$="[[item.label]]"
+                  src$="{{item.src}}"
+                  on-tap="readyPokeball"
+                    />
+                  x<span>{{item.count}}</span>
+              </div>
+            </template>
+          </template>
         </div>
 
         <paper-toggle-button id="duplicates">Catch Pokemon you already have</paper-toggle-button>
@@ -184,58 +155,6 @@ class PokeEncounters extends PolymerElement {
 
   static get properties() {
     return {
-      pokeball: {
-        type: Number,
-        value: 0,
-      },
-      greatball: {
-        type: Number,
-        value: 0,
-      },
-      ultraball: {
-        type: Number,
-        value: 0,
-      },
-      masterball: {
-        type: Number,
-        value: 0
-      },
-      safariball: {
-        type: Number,
-        value: 0
-      },
-      fastball: {
-        type: Number,
-        value: 0
-      },
-      friendball: {
-        type: Number,
-        value: 0
-      },
-      heavyball: {
-        type: Number,
-        value: 0
-      },
-      levelball: {
-        type: Number,
-        value: 0
-      },
-      loveball: {
-        type: Number,
-        value: 0
-      },
-      lureball: {
-        type: Number,
-        value: 0
-      },
-      moonball: {
-        type: Number,
-        value: 0
-      },
-      competitionball: {
-        type: Number,
-        value: 0
-      },
       selectedItem: {
         type: Object,
         value: {
@@ -249,17 +168,20 @@ class PokeEncounters extends PolymerElement {
   updateBag(userData) {
     const {items, hiddenItemsFound} = userData;
     this.items = items;
-    this.summation = 0;
+    this.balls = []
+    this.summation = 0
 
-    for (const [key, value] of Object.entries(items)) {
-      if (this.$[`group-${key}`]) {
-        if (value > 0) {
-          this.$[`group-${key}`].style.display = 'inline-block';
-        }
-        this[key] = value
-        this.summation += value
-      }
-    }
+    Object.entries(ITEMS).forEach(([key, value]) => {
+      if (value.category !== 'balls') return
+      this.balls.push({
+        key,
+        label: value.label,
+        count: this.items[key] || 0,
+        has: this.items[key] && this.items[key] > 0,
+        src: Sprite.item(key)
+      })
+      this.summation += this.items[key] || 0
+    })
     
     if (!this.summation) {
       this.$['encounter-response-msg'].classList.remove('hidden');
@@ -308,36 +230,20 @@ class PokeEncounters extends PolymerElement {
     }
   }
 
-  loadPokeballIcons() {
-    this.$['item-icon-pokeball'].src = Sprite.item('pokeball');
-    this.$['item-icon-greatball'].src = Sprite.item('greatball');
-    this.$['item-icon-ultraball'].src = Sprite.item('ultraball');
-    this.$['item-icon-masterball'].src = Sprite.item('masterball');
-    this.$['item-icon-safariball'].src = Sprite.item('safariball');
-    this.$['item-icon-fastball'].src = Sprite.item('fastball');
-    this.$['item-icon-friendball'].src = Sprite.item('friendball');
-    this.$['item-icon-heavyball'].src = Sprite.item('heavyball');
-    this.$['item-icon-levelball'].src = Sprite.item('levelball');
-    this.$['item-icon-loveball'].src = Sprite.item('loveball');
-    this.$['item-icon-lureball'].src = Sprite.item('lureball');
-    this.$['item-icon-moonball'].src = Sprite.item('moonball');
-    this.$['item-icon-competitionball'].src = Sprite.item('competitionball');
-  }
-
-  readyPokeball(element) {
+  readyPokeball(event) {
+    const element = event.srcElement
+    const key = element.id.substring(10)
     this.selectedItem = {
-        src: element.src,
-        title: element.title,
-    };
-    this.$['btn-throw'].classList.remove('hidden');
-
-    this.$['btn-throw'].disabled = !(this[element.title] &&
-        this[element.title] > 0);
+      src: element.src,
+      title: element.title,
+      key
+    }
+    this.$['btn-throw'].classList.remove('hidden')
+    this.$['btn-throw'].disabled = !(this.items[key] && this.items[key] > 0)
   }
 
-  throwBall(pokeball) {
-    if (!pokeball) return;
-
+  throwBall() {
+    const pokeball = this.selectedItem.key
     this.$['encounter-response'].classList.remove('hidden');
     this.$['encounter-response'].innerHTML = 'Throwing into the grass...';
 
@@ -364,7 +270,6 @@ class PokeEncounters extends PolymerElement {
     this.db = firebase.firestore();
     this.storage = firebase.storage();
 
-    this.loadPokeballIcons();
     this.$['items-balls'].querySelectorAll('.item-icon').forEach(element => {
       element.onclick = () => {
         this.readyPokeball(element);
@@ -372,7 +277,7 @@ class PokeEncounters extends PolymerElement {
     });
 
     this.$['btn-throw'].onclick = () => {
-      this.throwBall(this.selectedItem.title);
+      this.throwBall();
     }
   }
 }
