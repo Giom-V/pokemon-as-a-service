@@ -1,5 +1,6 @@
 import { Pokemon, Move, logDamage, Status } from "../battle-frontier-2"
 import { StatusMap } from "./status"
+import * as Pkmn from '../pokemon'
 
 interface Movepool {
   [name: string]: Move
@@ -364,6 +365,17 @@ export const Movepool: Movepool = {
     },
     onAfterMove: nop,
   },
+  Bite: {
+    name: 'Bite',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.7,
+    type: 'Dark',
+    onBeforeMove: nop,
+    onAfterMove: FLINCH_25
+  },
   'Blizzard': {
     name: 'Blizzard',
     accuracy: 0.75,
@@ -521,6 +533,17 @@ export const Movepool: Movepool = {
     type: 'Water',
     onBeforeMove: nop,
     onAfterMove: nop,
+  },
+  Crunch: {
+    name: 'Crunch',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.9,
+    type: 'Dark',
+    onBeforeMove: nop,
+    onAfterMove: SPDEF_NERF_25,
   },
   'Dazzling Gleam': {
     name: 'Dazzling Gleam',
@@ -983,6 +1006,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: FLINCH_25
   },
+  'Ice Beam': {
+    name: 'Ice Beam',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.9,
+    type: 'Ice',
+    onBeforeMove: nop,
+    onAfterMove: FREEZE_25
+  },
   'Ice Fang': {
     name: 'Ice Fang',
     accuracy: 1,
@@ -1048,6 +1082,17 @@ export const Movepool: Movepool = {
     type: 'Fire',
     onBeforeMove: nop,
     onAfterMove: BURN_25
+  },
+  'Leaf Blade': {
+    name: 'Leaf Blade',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 2,
+    power: 1.05,
+    type: 'Grass',
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   Lick: {
     name: 'Lick',
@@ -1799,15 +1844,20 @@ export const Movepool: Movepool = {
     type: 'Normal',
     onBeforeMove: nop,
     onAfterMove: (caster, target) => {
-      caster.type1 = target.type1
-      caster.type2 = target.type2
-      caster.hp = target.hp
-      caster.attack = target.attack
-      caster.defense = target.defense
-      caster.spAttack = target.spAttack
-      caster.spDefense = target.spDefense
-      caster.speed = target.speed
+      const species = Pkmn.get(target.badge)
+      caster.type1 = species.type1
+      caster.type2 = species.type2
+      // Mirror opponent stats, but don't let Ditto get too OP
+      caster.attack = Math.min(target.attack, species.attack * 2)
+      caster.defense = Math.min(target.defense, species.defense * 2)
+      caster.spAttack = Math.min(target.spAttack, species.spAttack * 2)
+      caster.spDefense = Math.min(target.spDefense, species.spDefense * 2)
+      caster.speed = Math.min(target.speed, species.speed * 2)
       caster.movePrimary = target.movePrimary
+      // If Ditto transforms into Ditto, handle this
+      if (!Array.isArray(caster.movePrimary) && caster.movePrimary.name === 'Transform') {
+        caster.movePrimary = Movepool.Struggle // Use Struggle instead
+      }
       caster.moveTMs = target.moveTMs
       return {
         msg: [`${caster.species} has transformed ` +
@@ -1821,21 +1871,23 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.75,
+    power: 0.9,
     type: 'Normal',
     onBeforeMove: nop,
     onAfterMove: (_, target) => {
-      if (Math.random() < 0.2) {
+      if (Math.random() >= 0.8) return {msg: []};
+    
+      const p = Math.random();
+      if (p < 1/3) {
         return APPLY_STATUS(target, StatusMap.Frozen,
-          `${target.species} became frozen solid!`)
-      } else if (Math.random() < 0.2) {
+            `${target.species} became frozen solid!`);
+      } else if (p < 2/3) {
         return APPLY_STATUS(target, StatusMap.Burn,
-          `${target.species} was burned!`)
-      } else if (Math.random() < 0.2) {
+            `${target.species} was burned!`);
+      } else {
         return APPLY_STATUS(target, StatusMap.Paralyzed,
-          `${target.species} was paralyzed, it may be unable to move!`)
+            `${target.species} was paralyzed, it may be unable to move!`);
       }
-      return { msg: [] }
     }
   },
   'Triple Kick': {

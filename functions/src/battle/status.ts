@@ -117,7 +117,7 @@ export const StatusMap: StatusMap = {
       if (Math.random() < 0.33) {
         move.failed = true
         return {
-          msg: [`${target.species} is fully paralzed!`]
+          msg: [`${target.species} is fully paralyzed!`]
         }
       }
       return { msg: [] }
@@ -143,11 +143,11 @@ export const StatusMap: StatusMap = {
     onActivation: nop,
     onTurnStart: nop,
     onTurnEnd: nop,
-    onTargetMove: (_, target, move) => {
-      target.tempStatus = undefined // End protection
+    onTargetMove: (caster, _, move) => {
+      caster.tempStatus = undefined // End protection
       move.failed = true // Move fails
       return {
-        msg: [`${target.species} protected itself!`]
+        msg: [`${caster.species} protected itself!`]
       }
     }
   },
