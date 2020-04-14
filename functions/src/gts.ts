@@ -133,7 +133,7 @@ const rebuildCache = async () => {
       }
       return entry
     })
-    console.log('cache', entries)
+    console.log('cache', JSON.stringify(entries).length, 'bytes')
     await db.collection('gts').doc('_cache').set({ entries })
   } catch (e) {
     console.error(e)
@@ -179,9 +179,9 @@ exports.gts_query = functions.https.onRequest(async (request, response) => {
     try {
       queryEntries.push({
         id: data.id,
-        species: `${Pkmn.get(data.speciesId).species} ${Badge.toExtraLabel(data.speciesId)}`,
+        species: Badge.toLabel(data.speciesId),
         speciesId: data.speciesId,
-        lookingFor: `${Pkmn.get(data.lookingForId).species} ${Badge.toExtraLabel(data.lookingForId)}`,
+        lookingFor: Badge.toLabel(data.lookingForId),
         lookingForId: data.lookingForId,
         heldItem: data.heldItem,
         noteworthy: tradeEvolutionsMap[badgeString] ?
@@ -531,7 +531,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       merchantCurrentBadges.push(offeredPkmn)
     }
 
-    // Perform transactions to update the databas
+    // Perform transactions to update the database
     console.log(`${tradeId} - Updating buyer badges with ${offeredPkmn}`)
     if (merchantItemToAdd) {
       console.log(`${tradeId} - You have received an item ${merchantItemToAdd}`)
@@ -590,6 +590,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
     // Update the GTS entry to mark as completed
     const tradeIdRef = db.collection('gts').doc(tradeId)
+    console.log(`${tradeId} - Marking GTS entry as completed`)
     await transaction.update(tradeIdRef, {
       // Log this trade for posterity
       timestampCompleted: FieldValue.serverTimestamp(),
@@ -598,6 +599,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     })
 
     if (merchantAdventureLog.exists) {
+      console.log(`${tradeId} - Updating merchant adventure log`)
       await transaction.update(merchantRef.collection('adventureLog').doc('gts'), {
         upToDate: true,
         entriesCompleted: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
@@ -618,14 +620,40 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     }
 
     if (sellerAdventureLog.exists) {
-      await transaction.update(sellerRef.collection('adventureLog').doc('gts'), {
-        upToDate: true,
-        entriesCreated: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
+      console.log(`${tradeId} - Updating seller adventure log`)
+      // Check size and make amends
+      const {entriesCreated} = sellerAdventureLog.data()
+      if (entriesCreated.length > 2500) {
+        console.log(`${tradeId} - Amend ${sellerDoc.id} GTS for ${entriesCreated.length} created items`)
+        // Amend this
+        const speciesIds = []
+        const simpleLog = entriesCreated.filter(entry => {
+          if (speciesIds.includes(entry.speciesId)) {
+            return false
+          }
+          speciesIds.push(entry.speciesId)
+          return true
+        })
+        simpleLog.push(Object.assign(gtsDoc.data(), {
           timestampCompleted: new Date().getTime(),
           completed: true,
           user2: userId,
         }))
-      })
+        await transaction.update(sellerRef.collection('adventureLog').doc('gts'), {
+          upToDate: true,
+          entriesCreated: simpleLog
+        })
+      } else {
+        await transaction.update(sellerRef.collection('adventureLog').doc('gts'), {
+          upToDate: true,
+          entriesCreated: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
+            timestampCompleted: new Date().getTime(),
+            completed: true,
+            user2: userId,
+          }))
+        })
+      }
+
     } else {
       await transaction.set(sellerRef.collection('adventureLog').doc('gts'), {
         upToDate: true,
@@ -640,6 +668,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     // Lookup ldap
     const merchantLdap = merchantDoc.data().ldap
     const sellerLdap = sellerDoc.data().ldap
+    console.log(`${tradeId} - Return LDAPs ${merchantDoc.id} & ${sellerDoc.id}`)
     return { merchantLdap, sellerLdap, lookingForId, speciesId }
     })
     // Setup email
@@ -666,13 +695,16 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       subject,
     }
     try {
+      console.log(`${tradeId} - Sending email`)
       const info = await transporter.sendMail(mailOptions)
       console.log(`Message sent ${info.messageId}`)
     } catch (e) {
       console.error(`Could not send email: ${e}`)
     }
 
+    console.log(`${tradeId} - Rebuilding cache`)
     await rebuildCache()
+    console.log(`${tradeId} - Cache rebuild complete`)
 
     return {
       html: `${html} Trade completed`
