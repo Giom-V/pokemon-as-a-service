@@ -195,9 +195,23 @@ class BattleRaids extends PolymerElement {
 
       <div>
 
-      <div class="card" id="capacity">
-        This raid is at max capacity. You cannot join.
-      </div>
+      <template is="dom-if" if="{{raidFull}}">
+        <div class="card" id="capacity">
+          This raid is at max capacity. You cannot join.
+        </div>
+      </template>
+
+      <template is="dom-if" if="{{raidStateExpire}}">
+        <div class="card">
+          This raid has expired. You cannot join.
+        </div>
+      </template>
+
+      <template is="dom-if" if="{{raidStateInProgress}}">
+        <div class="card">
+          This raid is already in-progress. You cannot join.
+        </div>
+      </template>
 
       <div class="card" id="preliminary">
         <h1>Raid Battles</h1>
@@ -213,7 +227,7 @@ class BattleRaids extends PolymerElement {
         </p>
         <p>
             A host can only create one raid every so often, but anyone can participate
-            a number of times. Victors can receive a number of rewards and may
+            more frequently. Victors can receive a number of rewards and may
             be able to catch the Pokemon. This Pokemon can often be rarer than
             would be encountered in the wild.
         </p>
@@ -260,12 +274,23 @@ class BattleRaids extends PolymerElement {
         </a></small>
 
         <br><br>
-        <template is="dom-if" if="raidFull">
+        <template is="dom-if" if="{{raidFull}}">
           <p>
             This raid will have the full number of players.
           </p>
         </template>
+        <template is="dom-if" if="{{!raidFull}}">
+          <p>
+            {{raidPlayers}} / {{raidMax}} players have joined.
+          </p>
+        </template>
+        <template is="dom-if" if="{{notInRaid}}">
+          <paper-button id="raid-join" raised on-tap="raidJoin">Join Raid</paper-button>
+        </template>
         <template is="dom-repeat" items="{{playerArray}}">
+          <template is="dom-if" if="{{item.ready}}">
+          ✔️
+          </template>
           <small class='uppercase'>{{item.ldap}}@</small> -
           <img class="small" src="{{item.speciesImg}}" title="{{item.species}}" alt="{{item.species}}" />
           <template is="dom-if" if="{{item.item}}">
@@ -280,6 +305,7 @@ class BattleRaids extends PolymerElement {
         <span>Species Clause is <b>ON</b></span>
         <pokemon-picker id="pokemon"></pokemon-picker>
         <item-picker id="bag"></item-picker>
+        <paper-toggle-button id="ready">Ready</paper-toggle-button>
         <paper-button raised id="raid-select">Select</paper-button>
         <br><span id="picker-msg"></span>
       </div>
@@ -296,7 +322,7 @@ class BattleRaids extends PolymerElement {
         </div>
 
         <br><br>
-        <div id="results-table" class="center">
+        <div id="results-table">
         <template is="dom-repeat" items="{{playerArray}}">
           <div style="width: 40px; display: inline-grid;">
           <hp-bar hp="{{item.hp}}" class="secret"></hp-bar><br>
@@ -352,6 +378,23 @@ class BattleRaids extends PolymerElement {
     }
     this.$['picker-msg'].innerHTML = html
   }
+
+  async raidJoin() {
+    const join = this.$.join.querySelector('#raid-join')
+    try {
+      join.disabled = true
+      await firebase.functions().httpsCallable('raid_select')({
+        raidId: this.raidId,
+        ready: false,
+        item: null,
+        species: 'first' // To select first and lock in
+      })
+      join.disabled = false
+    } catch (e) {
+      alert(e.message)
+      join.disabled = false
+    }
+  }
   
   join(raidId) {
     // Joining the raid
@@ -362,7 +405,7 @@ class BattleRaids extends PolymerElement {
       const data = doc.data()
       this.boss = data.boss
       this.bossSprite = Sprite.pkmn(this.boss)
-      if (data.state === 0) {
+      if (data.state === 0 || data.state === 2) {
         const p = Pkmn.get(this.boss)
         this.types = `${p.type1} ${p.type2 ? ` / ${p.type2}` : ''}`
         this.stars = '☆'.repeat(data.rating)
@@ -372,6 +415,8 @@ class BattleRaids extends PolymerElement {
           speciesImg: Sprite.pkmn(player.species),
           itemImg: Sprite.item(player.item),
         }))
+        this.notInRaid = !data.players[firebase.auth().getUid()]
+
         if (firebase.auth().getUid() !== data.host) {
           this.$['raid-start'].style.display = 'none'
         }
@@ -385,17 +430,19 @@ class BattleRaids extends PolymerElement {
         // }, 1000)
         // Check room capacity
         if (!data.players[firebase.auth().getUid()] &&
-          Object.values(data.players).length > data.rating * 4) {
+          data.host !== firebase.auth().getUid() &&
+          Object.values(data.players).length > data.rating * 4 - 1) {
             this.classList.remove('join')
             this.classList.add('capacity')
         }
+        this.raidPlayers = Object.values(data.players).length
+        this.raidMax = data.rating * 4
         if (Object.values(data.players).length > data.rating * 4) {
           this.raidFull = true
         } else {
           this.raidFull = false
         }
-      }
-      if (data.state === 1) {
+      } else if (data.state === 1) {
         this.classList.remove('join')
         this.classList.add('complete')
         setTimeout(() => {
@@ -416,9 +463,11 @@ class BattleRaids extends PolymerElement {
           speciesImg: Sprite.pkmn(data.players[players[i]].species),
           hp: data.matchState.playerHps[i]
         }))
-        if (data.result === 1) {
+        if (data.result === 1 && data.players[firebase.auth().getUid()]) {
           this.$['match-spoiler'].innerText =
             'The Pokemon was subdued! You captured it!'
+        } else if (data.result === 1) {
+          this.$['match-spoiler'].innerText = 'The Pokemon was subdued!'
         } else if (data.result === 2) {
           this.$['match-spoiler'].innerText =
             'The Pokemon was too powerful and you were forced to flee!'
@@ -435,6 +484,16 @@ class BattleRaids extends PolymerElement {
         } else {
           this.$['match-prize'].innerHTML = ''
         }
+      } else if (data.state === 2) {
+        if (!data.players[firebase.auth().getUid()]) {
+          this.classList.remove('join')
+        }
+        this.raidStateInProgress = true
+        console.warn('Raid already in progress')
+      } else if (data.state === 3) {
+        this.classList.remove('join')
+        this.raidStateExpire = true
+        console.warn('Raid has expired')
       }
     })
     this.$.share.onclick = () => {
@@ -456,6 +515,7 @@ class BattleRaids extends PolymerElement {
         await firebase.functions().httpsCallable('raid_select')({
           species: this.$.pokemon.selected,
           item: this.$.bag.selected,
+          ready: this.$.ready.checked,
           raidId
         })
         this.$['raid-select'].disabled = false
@@ -464,21 +524,30 @@ class BattleRaids extends PolymerElement {
         alert(e.message)
       }
     }
-    this.$['raid-start'].onclick = async () => {
-      try {
-        this.$['raid-start'].disabled = true
-        await firebase.functions().httpsCallable('raid_start')({
-          raidId
-        })
-        this.$['raid-start'].disabled = false
-      } catch (e) {
-        alert(e.message)
+    this.$['raid-start'].onclick = () => {
+      document.getElementById('raid-dialog').open()
+      document.getElementById('raid-dialog-details').innerHTML = `
+        ${this.raidPlayers} / ${this.raidMax} players`
+      document.getElementById('raid-dialog-button').onclick = async _ => {
+        try {
+          this.$['raid-start'].disabled = true
+          document.getElementById('raid-dialog').close()
+          await firebase.functions().httpsCallable('raid_start')({
+            raidId
+          })
+          this.$['raid-start'].disabled = false
+        } catch (e) {
+          this.$['raid-start'].disabled = false
+          document.getElementById('raid-dialog').open()
+          document.getElementById('raid-dialog-details').innerText = e.message
+        }
       }
     }
     this.$['raid-leave'].onclick = async () => {
       try {
         this.$['raid-leave'].disabled = true
         await firebase.functions().httpsCallable('raid_select')({
+          raidId,
           species: 'null' // To remove entry
         })
         this.$['raid-leave'].disabled = false
