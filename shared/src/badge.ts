@@ -1,3 +1,5 @@
+import * as Pkmn from './pokemon'
+
 export interface IBadge {
   id: number
   form: string
@@ -34,16 +36,25 @@ export class Badge implements IBadge {
     }
     return badge
   }
-  
+
+  static toLabel(key: string) {
+    return `${Pkmn.get(key).species} ${Badge.toExtraLabel(key)}`
+  }
+
   static toExtraLabel(id: string) {
     const badge = Badge.toBadge(id)
-    if (badge.shiny) return '(Shiny)'
-    if (badge.gender === 'male') return 'Male'
-    if (badge.gender === 'female') return 'Female'
+    let res = ''
+    if (badge.shiny) res += '(Shiny)'
+    if (badge.gender === 'male') res += 'Male'
+    if (badge.gender === 'female') res += 'Female'
     if (badge.form) {
-      return badge.form.substring(0,1).toUpperCase() + badge.form.substring(1)
+      res += badge.form.substring(0,1).toUpperCase() + badge.form.substring(1)
     }
-    return ''
+    if (badge.variant) {
+      const superscripts = ['⁰', '¹', '²', '³', '⁴']
+      res += `${superscripts[badge.variant]}`
+    }
+    return res
   }
 
   static toSimpleString(badge: string) {
@@ -115,6 +126,9 @@ export class Badge implements IBadge {
       if (speciesString === badgeString) {
         return i
       }
+      if (Badge.toSprite(speciesString) === Badge.toSprite(badgeString)) {
+        return i
+      }
     }
     return -1
   }
@@ -141,6 +155,10 @@ export class Badge implements IBadge {
         continue; // Don't double count
       }
       if (speciesString === Badge.toSimpleString(badgeString)) {
+        count++
+        continue;
+      }
+      if (Badge.toSprite(speciesString) === Badge.toSprite(badgeString)) {
         count++
         continue;
       }
