@@ -361,6 +361,24 @@ export const Inventory: Inventory = {
     onCasterMove: nop,
     onTargetMove: nop,
   },
+  persim: {
+    name: 'Persim Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.tempStatus && caster.tempStatus.name === 'Confusion') {
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate a Persim Berry. It's no longer confused.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
   sitrus: {
     name: 'Sitrus Berry',
     onTurnEnd: (caster) => {
@@ -398,9 +416,9 @@ export const Inventory: Inventory = {
     name: 'Focus Band',
     onTurnEnd: (caster, _) => {
       // If the wielder of the item is about to faint, there is
-      // a 10% chance the focus band activates and the Pokemon
+      // a 20% chance the focus band activates and the Pokemon
       // survives with 1 hp
-      if (caster.currentHp <= 0 && Math.random() < 0.1) {
+      if (!caster.fainted && caster.currentHp <= 0 && Math.random() < 0.2) {
         caster.currentHp = 1
         return {
           msg: [`${caster.species} held on with the Focus Band!`]

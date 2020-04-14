@@ -2,7 +2,7 @@ const HELD_TYPE_ITEM = (label) => {
     return {
         label,
         category: 'battle',
-        buy: 4, sell: 3,
+        buy: 16, sell: 12,
     };
 };
 const APRICORN_BALL = (label) => {
@@ -43,6 +43,11 @@ const ITEMS_POKEBALLS = {
     lureball: APRICORN_BALL('Lure Ball'),
     moonball: APRICORN_BALL('Moon Ball'),
     competitionball: APRICORN_BALL('Competition Ball'),
+    premierball: {
+        label: 'Premier Ball',
+        category: 'balls',
+        buy: 0, sell: 0
+    }
 };
 const ITEMS_TREASURE = {
     tinymushroom: {
@@ -70,15 +75,45 @@ const ITEMS_TREASURE = {
         category: 'treasure',
         buy: 0, sell: 2
     },
-    // bigpearl: {
-    //   label: 'Big Pearl',
-    //   category: 'treasure',
-    //   buy: 0, sell: 4,
-    // },
+    bigpearl: {
+        label: 'Big Pearl',
+        category: 'treasure',
+        buy: 0, sell: 3,
+    },
     stardust: {
         label: 'Stardust',
         category: 'treasure',
         buy: 0, sell: 2
+    },
+    starpiece: {
+        label: 'Star Piece',
+        category: 'treasure',
+        buy: 0, sell: 2,
+    },
+    redshard: {
+        label: 'Red Shard',
+        category: 'treasure',
+        buy: 0, sell: 0
+    },
+    greenshard: {
+        label: 'Green Shard',
+        category: 'treasure',
+        buy: 0, sell: 0
+    },
+    blueshard: {
+        label: 'Blue Shard',
+        category: 'treasure',
+        buy: 0, sell: 0
+    },
+    yellowshard: {
+        label: 'Yellow Shard',
+        category: 'treasure',
+        buy: 0, sell: 0
+    },
+    heartscale: {
+        label: 'Heart Scale',
+        category: 'treasure',
+        buy: 0, sell: 0
     },
 };
 const ITEMS_HOLD = {
@@ -157,12 +192,12 @@ const ITEMS_OTHER = {
     seaincense: {
         label: 'Sea Incense',
         category: 'items',
-        buy: 0, sell: 6
+        buy: 0, sell: 12
     },
     laxincense: {
         label: 'Lax Incense',
         category: 'items',
-        buy: 0, sell: 6
+        buy: 0, sell: 12
     }
 };
 const BERRY = (label) => {
@@ -183,6 +218,8 @@ const ITEMS_BERRIES = {
     chesto: BERRY('Chesto Berry'),
     lum: BERRY('Lum Berry'),
     pecha: BERRY('Pecha Berry'),
+    leppa: BERRY('Leppa Berry'),
+    persim: BERRY('Persim Berry'),
 };
 const ITEMS_BATTLE = {
     blackbelt: HELD_TYPE_ITEM('Black Belt'),
@@ -204,12 +241,12 @@ const ITEMS_BATTLE = {
     brightpowder: {
         label: 'Bright Powder',
         category: 'battle',
-        buy: 10, sell: 5
+        buy: 18, sell: 9
     },
     focusband: {
         label: 'Focus Band',
         category: 'battle',
-        buy: 10, sell: 5
+        buy: 18, sell: 6
     },
     luckypunch: {
         label: 'Lucky Punch',
@@ -249,19 +286,19 @@ const ITEMS_BATTLE = {
     scopelens: {
         label: 'Scope Lens',
         category: 'battle',
-        buy: 24, sell: 12
+        buy: 36, sell: 18
     },
     amuletcoin: {
         label: 'Amulet Coin',
         category: 'battle',
-        buy: 24, sell: 12
+        buy: 36, sell: 18
     },
 };
 const ITEMS_MOVES = {
     'tm-Hyper Beam': {
         label: 'TM-000 Hyper Beam',
         category: 'tms',
-        buy: 30, sell: 15
+        buy: 40, sell: 20
     },
     'tm-Bide': {
         label: 'TM-011 Bide',
@@ -363,6 +400,26 @@ const ITEMS_MOVES = {
         category: 'trs',
         buy: 0, sell: 10
     },
+    // 'tr-Swords Dance': {
+    //   label: 'TR-004 Swords Dance',
+    //   category: 'trs',
+    //   buy: 0, sell: 10
+    // },
+    // 'tr-Mimic': {
+    //   label: 'TR-005 Mimic',
+    //   category: 'trs',
+    //   buy: 0, sell: 10
+    // },
+    // 'tr-Self-Destruct': {
+    //   label: 'TR-006 Selfdestruct',
+    //   category: 'trs',
+    //   buy: 0, sell: 10
+    // },
+    'tr-Thunder Wave': {
+        label: 'TR-007 Thunder Wave',
+        category: 'trs',
+        buy: 0, sell: 10
+    },
 };
-export const ITEMS = Object.assign({}, ITEMS_POKEBALLS, ITEMS_TREASURE, ITEMS_OTHER, ITEMS_HOLD, ITEMS_BERRIES, ITEMS_BATTLE, ITEMS_MOVES);
+export const ITEMS = Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({}, ITEMS_POKEBALLS), ITEMS_TREASURE), ITEMS_OTHER), ITEMS_HOLD), ITEMS_BERRIES), ITEMS_BATTLE), ITEMS_MOVES);
 //# sourceMappingURL=items-list.js.map
