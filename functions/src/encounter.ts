@@ -115,6 +115,7 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
   }
 
   return {
+    shinyMultipler: 1,
     list,
     guaranteedItem: (species) => {
       if (species === 'potw-035' && moonstoneEvent()) {
@@ -237,6 +238,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
     }
   }
   return {
+    shinyMultipler: 1,
     list,
     guaranteedItem: () => ''
   }
@@ -349,6 +351,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     }
   }
   return {
+    shinyMultipler: 1,
     list,
     guaranteedItem: () => ''
   }
@@ -376,6 +379,7 @@ const ENCOUNTERS_LEGENDARY = (user: UserDoc) => {
   }
 
   return {
+    shinyMultipler: 1,
     list,
     guaranteedItem: () => ''
   }
@@ -398,13 +402,15 @@ const ENCOUNTERS_SAFARI = () => {
   ]
 
   return {
+    shinyMultipler: 1,
     list,
     guaranteedItem: () => ''
   }
 }
 
 // Fast Ball
-const ENCOUNTERS_WHITE_APRICORN = () => {
+const ENCOUNTERS_WHITE_APRICORN = (user) => {
+  const hoenn = enableRse(user)
   const list = [
     'potw-101', // Electrode
     'potw-051', // Dugtrio
@@ -416,7 +422,14 @@ const ENCOUNTERS_WHITE_APRICORN = () => {
     'potw-215', // Sneasel
   ]
 
+  if (hoenn) {
+    list.push(
+      'potw-253', // Grovyle
+    )
+  }
+
   return {
+    shinyMultipler: 1,
     list,
     guaranteedItem: () => ''
   }
@@ -433,16 +446,19 @@ const ENCOUNTERS_GREEN_APRICORN = () => {
     'potw-035', // Clefairy
     'potw-039', // Jigglypuff
     'potw-176', // Togetic (exclusive*)
+    'potw-183', // Marill
   ]
 
   return {
+    shinyMultipler: 1,
     list,
     guaranteedItem: () => ''
   }
 }
 
 // Heavy Ball
-const ENCOUNTERS_BLACK_APRICORN = () => {
+const ENCOUNTERS_BLACK_APRICORN = (user) => {
+  const hoenn = enableRse(user)
   const list = [
     'potw-143', // Snorlax
     'potw-130', // Gyarados
@@ -455,14 +471,22 @@ const ENCOUNTERS_BLACK_APRICORN = () => {
     'potw-248', // Tyranitar
   ]
 
+  if (hoenn) {
+    list.push(
+      'potw-297', // Hariyama
+    )
+  }
+
   return {
+    shinyMultipler: 1,
     list,
     guaranteedItem: () => ''
   }
 }
 
 // Level Ball
-const ENCOUNTERS_RED_APRICORN = () => {
+const ENCOUNTERS_RED_APRICORN = (user) => {
+  const hoenn = enableRse(user)
   const list = [
     'potw-012', // Butterfree
     'potw-015', // Beedrill
@@ -474,14 +498,22 @@ const ENCOUNTERS_RED_APRICORN = () => {
     'potw-180', // Flaaffy (exclusive)
   ]
 
+  if (hoenn) {
+    list.push(
+      'potw-264', // Linoone
+    )
+  }
+
   return {
+    shinyMultipler: 1,
     list,
     guaranteedItem: () => ''
   }
 }
 
 // Love Ball
-const ENCOUNTERS_PINK_APRICORN = () => {
+const ENCOUNTERS_PINK_APRICORN = (user) => {
+  const hoenn = enableRse(user)
   const list = [
     'potw-029', // Nidoran F
     'potw-032', // Nidoran M
@@ -493,14 +525,23 @@ const ENCOUNTERS_PINK_APRICORN = () => {
     'potw-241', // Miltank (exclusive)
   ]
 
+  if (hoenn) {
+    list.push(
+      'potw-280', // Ralts
+      'potw-361', // Snorunt
+    )
+  }
+
   return {
+    shinyMultipler: 1,
     list,
     guaranteedItem: () => ''
   }
 }
 
 // Lure Ball
-const ENCOUNTERS_BLUE_APRICORN = () => {
+const ENCOUNTERS_BLUE_APRICORN = (user) => {
+  const hoenn = enableRse(user)
   const list = [
     'potw-118', // Goldeen
     'potw-129', // Magikarp
@@ -512,14 +553,22 @@ const ENCOUNTERS_BLUE_APRICORN = () => {
     'potw-226', // Mantine
   ]
 
+  if (hoenn) {
+    list.push(
+      'potw-370', // Luvdisc
+    )
+  }
+
   return {
+    shinyMultipler: 1,
     list,
     guaranteedItem: () => ''
   }
 }
 
 // Moon Ball
-const ENCOUNTERS_YELLOW_APRICORN = () => {
+const ENCOUNTERS_YELLOW_APRICORN = (user) => {
+  const hoenn = enableRse(user)
   const list = [
     'potw-133', // Eevee
     'potw-030', // Nidorina
@@ -531,7 +580,14 @@ const ENCOUNTERS_YELLOW_APRICORN = () => {
     'potw-228', // Houndour
   ]
 
+  if (hoenn) {
+    list.push(
+      'potw-300', // Skitty (exclusive*)
+    )
+  }
+
   return {
+    shinyMultipler: 1,
     list,
     guaranteedItem: () => ''
   }
@@ -571,6 +627,7 @@ const ENCOUNTERS_BUG_CATCHING = (_, now: Date, location?: LocationDoc) => {
   }
 
   return {
+    shinyMultipler: 1,
     list,
     guaranteedItem: (species, _, location) => {
       if (location && location.terrain === 'Rainforest' && species === 'potw-205') {
@@ -589,6 +646,7 @@ interface EncounterTable {
 }
 
 interface Encounter {
+  shinyMultipler: number
   list: string[]
   guaranteedItem: (species: string, time: Date, location?: LocationDoc) => string
 }
@@ -607,6 +665,14 @@ export const ENCOUNTERS: EncounterTable = {
   lureball: ENCOUNTERS_BLUE_APRICORN,
   moonball: ENCOUNTERS_YELLOW_APRICORN,
   competitionball: ENCOUNTERS_BUG_CATCHING,
+  premierball: (user, time, location) => {
+    const {list, guaranteedItem} = ENCOUNTERS_COMMON(user, time, location)
+    return {
+      shinyMultipler: 3,
+      list,
+      guaranteedItem
+    }
+  }
 }
 
 // 5% chance of finding an item
@@ -671,6 +737,45 @@ export const HOLD_ITEMS = {
   'potw-232': 'pomeg',
   'potw-233': 'upgrade',
   'potw-238': 'kelpsy',
+  'potw-261': 'pecha',
+  'potw-262': 'pecha',
+  'potw-263': 'oran',
+  'potw-264': 'aspear',
+  'potw-267': 'silverpowder',
+  'potw-269': 'silverpowder',
+  'potw-284': 'silverpowder',
+  'potw-293': 'chesto',
+  'potw-294': 'chesto',
+  'potw-295': 'chesto',
+  'potw-300': 'leppa',
+  'potw-301': 'leppa',
+  'potw-304': 'hardstone',
+  'potw-305': 'hardstone',
+  'potw-306': 'hardstone',
+  'potw-315': 'poisonbarb',
+  'potw-316': 'bigpearl',
+  'potw-317': 'bigpearl',
+  'potw-322': 'rawst',
+  'potw-323': 'rawst',
+  'potw-327': 'chesto',
+  'potw-328': 'softsand',
+  'potw-331': 'poisonbarb',
+  'potw-332': 'poisonbarb',
+  'potw-337': 'moonstone',
+  'potw-338': 'sunstone',
+  'potw-351': 'mysticwater',
+  'potw-352': 'persim',
+  'potw-353': 'spelltag',
+  'potw-354': 'spelltag',
+  'potw-355': 'spelltag',
+  'potw-356': 'spelltag',
+  'potw-362': 'nevermeltice',
+  'potw-366': 'blueshard',
+  'potw-369': 'greenshard',
+  'potw-370': 'heartscale',
+  'potw-373': 'dragonscale',
+  'potw-376': 'metalcoat',
+  'potw-385': 'starpiece',
 }
 
 export const HOLD_ITEM_RATE = () => 0.05
