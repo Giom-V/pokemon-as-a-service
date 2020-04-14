@@ -134,12 +134,13 @@ class MyPokedex extends PolymerElement {
 
   updatePokedexDisplay(pokemonList, invalidList) {
     if (!pokemonList) return;
-    this.$['count-kanto'].innerText = '?'
-    this.$['count-johto'].innerText = '?'
+
     this.$['card'].querySelectorAll('.badge').forEach(element => {
       element.classList.add('uncaught')
       if (invalidList !== undefined) {
         element.classList.add('invalid')
+      } else {
+        element.classList.remove('invalid')
       }
     })
 
@@ -191,25 +192,11 @@ class MyPokedex extends PolymerElement {
     }
 
     if (data.settings.flagPokedex2) {
-      // Load living dex
-      this.updatePokedexDisplay(this.currentBadges.map(badgeId => {
-        return Badge.toBadge(badgeId).id
-      }))
-      this.$['dex-view'].selected = 'living'
-      // livingDex
-      this.updatePokedexDisplay(this.currentBadges.map(badgeId => {
-        return Badge.toBadge(badgeId).id
-      }))
-      // Prepare view
-      this.$['dex-view'].style.display = 'initial'
-      this.$['dex-view-label'].style.display = 'initial'
-      this.$['living-dex-toggle'].style.display = 'none'
-      this.$['dex-view'].onclick = () => {
-        const mode = this.$['dex-view'].selected
-        if (mode === 'shiny') {
+      const mode = this.$['dex-view'].selected || 'living'
+      const dexLoad = {
+        shiny: () => {
           // Perform sprite replacement
           // See encounter.ts
-
           SHINY_LIST_ALL.forEach(badge => {
             const id = Badge.toBadge(badge).id.toString().padStart(3, '0')
             window.requestAnimationFrame(() => {
@@ -222,7 +209,28 @@ class MyPokedex extends PolymerElement {
           })
           // Perform shiny dex read
           this.readShinydex()
-        } else {
+        },
+        register: () => {
+          // readPokedex
+          this.readPokedex()
+        },
+        living: () => {
+          // livingDex
+          this.updatePokedexDisplay(this.currentBadges.map(badgeId => {
+            return Badge.toBadge(badgeId).id
+          }))
+        }
+      }
+
+      dexLoad[mode]()
+      // Prepare view
+      this.$['dex-view'].style.display = 'initial'
+      this.$['dex-view-label'].style.display = 'initial'
+      this.$['living-dex-toggle'].style.display = 'none'
+      this.$['dex-view'].onclick = () => {
+        const mode = this.$['dex-view'].selected
+        dexLoad[mode]()
+        if (mode !== 'shiny') {
           // Perform non-shiny replacement
           this.$['total-kanto'].innerText = TOTAL[1]
           this.$['total-johto'].innerText = TOTAL[2]
@@ -232,18 +240,10 @@ class MyPokedex extends PolymerElement {
             window.requestAnimationFrame(() => {
               this.$[`card`].querySelector(`#badge-${badge} img`).src =
                   Sprite.pkmn(`potw-${id}`)
+              this.$[`card`].querySelector(`#badge-${badge}`)
+                .classList.remove('invalid')
             })
           })
-        }
-
-        if (mode === 'register') {
-          // readPokedex
-          this.readPokedex()
-        } else if (mode === 'living') {
-          // livingDex
-          this.updatePokedexDisplay(this.currentBadges.map(badgeId => {
-            return Badge.toBadge(badgeId).id
-          }))
         }
       }
     }
@@ -257,8 +257,7 @@ class MyPokedex extends PolymerElement {
     }
     try {
       const res = await firebase.functions().httpsCallable('user_pokedex')()
-      const {kanto, johto} = res.data
-      this.pokedexBadges = [...kanto, ...johto]
+      this.pokedexBadges = [...Object.values(res.data).flat()]
       const mode = this.$['dex-view'].selected
       if (mode === 'register') {
         // Verify that we are still in this mode after async op
