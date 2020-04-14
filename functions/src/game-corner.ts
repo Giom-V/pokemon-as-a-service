@@ -2,6 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { getTradeHistory } from './gts';
 import * as Sprite from './sprites'
+import { ITEMS } from './items-list'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -162,28 +163,33 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
     case 2:
       item = Utils.randomItem(lotteryPrizesMap['2'])
       html += `${Sprite.img(Sprite.item(item))}<br>` +
-        `Congratulations! Two digits matched, so you've won a <b>${item}</b>.`
+        `Congratulations! Two digits matched, so you've won a ` +
+          `<b>${ITEMS[item].label}</b>.`
       break;
     case 3:
       item = Utils.randomItem(lotteryPrizesMap['3'])
       html += `${Sprite.img(Sprite.item(item))}<br>` +
-        `Wow! Three digits matched, so you've won a <b>${item}</b>.`
+        `Wow! Three digits matched, so you've won a ` +
+          `<b>${ITEMS[item].label}</b>.`
       break;
     case 4:
       item = Utils.randomItem(lotteryPrizesMap['4'])
       html += `${Sprite.img(Sprite.item(item))}<br>` +
-        `Incredible! Four digits matched, so you've won a <b>${item}</b>.`
+        `Incredible! Four digits matched, so you've won a ` +
+          `<b>${ITEMS[item].label}</b>.`
       break;
     case 5:
       item = Utils.randomItem(lotteryPrizesMap['5'])
       html += `${Sprite.img(Sprite.item(item))}<br>` +
-        `Amazing! Five digits matched, so you've won a <b>${item}</b>.`
+        `Amazing! Five digits matched, so you've won a ` +
+          `<b>${ITEMS[item].label}</b>.`
       break;
     case 6:
       item = Utils.randomItem(lotteryPrizesMap['6'])
       grandPrizes++
       html += `${Sprite.img(Sprite.item(item))}<br>` +
-        `Oh my goodness, all six digits matched! You've won the jackpot prize! You've won the <b>${item}</b>!`
+        `Oh my goodness, all six digits matched! You've won the jackpot prize! You've won the ` +
+          `<b>${ITEMS[item].label}</b>!`
       break;
   }
   html += `</p>`
@@ -374,7 +380,7 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
 
     return {
       html: `${Sprite.img(Sprite.item(prize))}<br>` +
-        `Correct! Here is a <strong>${prize}</strong>. I hope to see you play again next week.`
+        `Correct! Here is a <strong>${ITEMS[prize].label}</strong>. I hope to see you play again next week.`
     }
   }
 
