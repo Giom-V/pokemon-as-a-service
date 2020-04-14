@@ -39,7 +39,6 @@ class ItemPicker extends PolymerElement {
         <template is="dom-repeat" items="[[bag]]">
           <img src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
             on-tap="handleClick" data-key$="[[item.key]]" />
-          &emsp;
         </template>
       </div>
     `;
