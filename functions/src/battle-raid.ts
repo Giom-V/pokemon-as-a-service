@@ -4,10 +4,12 @@ interface DbRaid {
     [userId: string]: {
       ldap: string
       species: string
+      ready: boolean
       item?: string
     }
   },
   timestamp: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
+  timestampLastUpdated: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
   boss: string
   rating: number
   result?: number
@@ -146,7 +148,7 @@ const forecastBoss = {
     species: 'potw-126-var1', // Magmar
   }],
   Rain: [{
-    species: 'potw-130-var1', // Magmar
+    species: 'potw-130-var1', // Gyarados
   }],
   Sandstorm: [{
     species: 'potw-112-var1', // Rhydon
@@ -176,7 +178,7 @@ const terrainBoss = {
 }
 
 const getRaidBoss = (rating: number, location: LocationDoc, charms: string[]): RaidBoss => {
-  const allBosses = bosses[rating]
+  const allBosses = [...bosses[rating]]
   const johto = charms.includes(CATCH_CHARM_RBY)
   const hoenn = charms.includes(CATCH_CHARM_GSC)
   if (rating >= 1 && rating <= 3 && johto) {
@@ -186,7 +188,7 @@ const getRaidBoss = (rating: number, location: LocationDoc, charms: string[]): R
     allBosses.push(...forecastBoss[location.forecast])
   }
   if (rating === 3 || rating === 4) {
-    allBosses.push(...terrainBoss[location.terrain])
+    // allBosses.push(...terrainBoss[location.terrain])
   }
   if (!allBosses || !allBosses.length) {
     console.error(`Error trying to get bosses for a ${rating}-star raid`)
@@ -207,6 +209,8 @@ const checkShiny = (raid) => {
 // STATES
 const CREATED = 0
 const COMPLETED = 1
+const IN_PROGRESS = 2
+const EXPIRED = 3
 
 exports.raid_create = functions.https.onCall(async (data, context) => {
   const host = context.auth.uid
@@ -250,6 +254,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     host,
     players: {},
     timestamp: FieldValue.serverTimestamp(),
+    timestampLastUpdated: FieldValue.serverTimestamp(),
     rating,
     boss: boss.species,
     location: hostLocation,
@@ -267,7 +272,11 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
 const EXPIRY_DAY = 1000 * 60 * 60 * 24
 exports.raid_select = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {species, item, raidId} = data
+  const {item, raidId} = data
+  let {species, ready} = data
+  if (ready === undefined) {
+    ready = true
+  }
 
   const doc = await db.collection('raids').doc(raidId).get()
   const raid = doc.data() as DbRaid
@@ -277,6 +286,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   }
   const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
   if (timestamp.seconds < (Date.now() / 1000) - EXPIRY_DAY) {
+    await doc.ref.update({ state: EXPIRED })
     throw new functions.https.HttpsError('failed-precondition',
       'This raid has expired')
   }
@@ -290,8 +300,41 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     return 'ok'
   }
 
+  // Only check for raid passes if the user wants to join for the first time
+  if (!raid.players[userId]) {
+    // Check user-based cooldown
+    const userRaids = await db.collection('raids')
+      .where('timestamp', '<', raid.timestamp) // Do not get current raid
+      .where(`playerList`, 'array-contains', userId)
+      .orderBy('timestamp', 'desc')
+      .limit(1)
+      .get()
+  
+    if (!userRaids.empty) {
+      // Get last raid by player
+      const cooldown = 60 * 60 * raid.rating // X hours ago
+      const lastUserRaid = userRaids.docs[0]
+      const {host, timestamp} = lastUserRaid.data()
+      if (lastUserRaid.id !== raidId && host !== raid.host && userId !== raid.host) {
+        const timeDiff = new Date().getTime()/1000 - timestamp.seconds
+        if (timeDiff < cooldown) {
+          const minutes = Math.ceil((cooldown - timeDiff) / 60) // Seconds -> minutes
+          throw new functions.https.HttpsError('failed-precondition',
+            `You have no more raid passes. You can get another in ${minutes} minutes`)
+        }
+      }
+    }
+  }
+
+
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as UserDoc
+
+
+  if (species === 'first') {
+    // Join raid quickly
+    species = user.currentBadges[0]
+  }
 
   if (!user.currentBadges.includes(species)) {
     throw new functions.https.HttpsError('not-found',
@@ -323,17 +366,28 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
    * |    5   |  20 |
    * |________|_____|
    */
-  if (Object.values(raid.players).length > raid.rating * 4 &&
+  const roomSize = raid.rating * 4 -  1 // 3 normal players, 1 host
+  if (Object.values(raid.players).length > roomSize &&
+      raid.host !== userId &&
       raid.players[userId] === undefined) {
     throw new functions.https.HttpsError('failed-precondition',
       `The raid cannot handle any more players`)
   }
 
-  raid.players[userId] = {
-    species, item, ldap: user.ldap
+  if (item) {
+    raid.players[userId] = {
+      species, item, ready, ldap: user.ldap,
+    }
+  } else {
+    raid.players[userId] = {
+      species, ready, ldap: user.ldap,
+    }
   }
+  const playerList = Object.keys(raid.players)
   await db.collection('raids').doc(raidId).update({
-    'players': raid.players
+    'players': raid.players,
+    playerList,
+    timestampLastUpdated: FieldValue.serverTimestamp()
   })
   return raid.players[userId]
 })
@@ -343,6 +397,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
   const playerPokemon = players.map((id, index) => {
     const data = {...Pkmn.get(id)} as PokemonDoc
     const pkmn: Pokemon = {...data,
+      badge: id,
       fainted: false,
       totalHp: (data.hp || 50) * 4,
       currentHp: (data.hp || 50) * 4,
@@ -362,12 +417,10 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
     return pkmn
   })
 
-  const boss = randomItem(
-    bosses[rating].filter(boss => boss.species === opponent)
-  )
   const data = {...Pkmn.get(opponent)} as PokemonDoc
   const opponentPokemon = {
     ...Pkmn.get(opponent),
+    badge: opponent,
     fainted: false,
     totalHp: (data.hp || 50) * 4,
     currentHp: (data.hp || 50) * 4,
@@ -379,6 +432,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       }
     })(),
     moveSecondary: Movepool[data.moveSupport] || Movepool.Splash,
+    heldItem: Inventory.lum, // Hold Lum Berry
+    heldItemKey: 'lum',
     heldItemConsumed: false,
     heldItemTotallyConsumed: false,
   }
@@ -386,8 +441,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
   // Buff Raid Boss
   switch (rating) {
     case 1: {
-      opponentPokemon.totalHp *= 4
-      opponentPokemon.currentHp *= 4
+      opponentPokemon.totalHp *= 6
+      opponentPokemon.currentHp *= 6
       opponentPokemon.attack *= 3.25
       opponentPokemon.spAttack *= 3.25
       opponentPokemon.defense *= 3.25
@@ -396,8 +451,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 2: {
-      opponentPokemon.totalHp *= 5
-      opponentPokemon.currentHp *= 5
+      opponentPokemon.totalHp *= 7.5
+      opponentPokemon.currentHp *= 7.5
       opponentPokemon.attack *= 3.75
       opponentPokemon.spAttack *= 3.75
       opponentPokemon.defense *= 3.75
@@ -406,8 +461,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 3: {
-      opponentPokemon.totalHp *= 7
-      opponentPokemon.currentHp *= 7
+      opponentPokemon.totalHp *= 9
+      opponentPokemon.currentHp *= 9
       opponentPokemon.attack *= 3.75
       opponentPokemon.spAttack *= 3.75
       opponentPokemon.defense *= 3.75
@@ -416,8 +471,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 4: {
-      opponentPokemon.totalHp *= 8.5
-      opponentPokemon.currentHp *= 8.5
+      opponentPokemon.totalHp *= 10.5
+      opponentPokemon.currentHp *= 10.5
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
       opponentPokemon.defense *= 4
@@ -426,12 +481,12 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 5: {
-      opponentPokemon.totalHp *= 13
-      opponentPokemon.currentHp *= 13
+      opponentPokemon.totalHp *= 12
+      opponentPokemon.currentHp *= 12
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 4.5
-      opponentPokemon.spDefense *= 4.5
+      opponentPokemon.defense *= 4.75
+      opponentPokemon.spDefense *= 4.75
       opponentPokemon.speed *= 2.75
       break;
     }
@@ -443,7 +498,26 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       if (rating <= 4) return 2
       if (rating === 5) return 3
       return 4
-    })()
+    })(),
+    moveLogic: (turn, inTurn) => {
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        if (prob < 0.083) { // 1/12 chance, up to 1/6 a turn
+          return Movepool.Protect
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (turn, targets) => {
+      if (turn === 0) {
+        // Default on first turn
+        return targets[0]
+      }
+      // Otherwise choose a random target
+      return randomItem(targets)
+    }
   }
   return execute(playerPokemon, [opponentPokemon], options)
 }
@@ -468,25 +542,48 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   const {raidId} = data
   const doc = await db.collection('raids').doc(raidId).get()
   const raid = doc.data() as DbRaid
-  if (raid.state !== CREATED) {
+  if (raid.state !== CREATED && raid.state !== IN_PROGRESS) {
     throw new functions.https.HttpsError('failed-precondition',
-      'Cannot start this raid, already started')
+      'Cannot start this raid as it has already started')
   }
   if (userId !== raid.host) {
     throw new functions.https.HttpsError('failed-precondition',
       'You cannot start this raid')
   }
   const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
+  const timestampUpdated = raid.timestampLastUpdated as FirebaseFirestore.Timestamp
   if (timestamp.seconds < (Date.now() / 1000) - EXPIRY_DAY) {
-    // TODO add canonical raid db update
+    await doc.ref.update({ state: EXPIRED })
     throw new functions.https.HttpsError('failed-precondition',
       'This raid has expired')
-  } 
+  }
+
+  // Wait >1 min after creation
+  if (timestamp.seconds > Date.now() - 1000 * 60) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'This raid is still forming. Give it some time.')
+  }
+
+  // Wait >2s after last update
+  if (timestampUpdated.seconds > Date.now() - 1000 * 2) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'Players are still preparing. Give them a second.')
+  }
+
+  Object.values(raid.players).forEach(player => {
+    if (!player.ready) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'Not everyone is ready yet!')
+    }
+  })
 
   if (Object.values(raid.players).length === 0) {
     throw new functions.https.HttpsError('not-found',
       'You cannot start a raid without any Pokemon!')
   }
+
+  // Mark as in-progress to prevent last-minute submissions
+  await doc.ref.update({ state: IN_PROGRESS })
 
   /// Look at battle-frontier-2.ts
   const players = Object.keys(raid.players).sort()
@@ -535,7 +632,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
         const {currentBadges, items} = user.data()
         // Get prizes
         const amuletMult = raid.players[userId].item === 'amuletcoin' ? 2 : 1
-        const numPrizes = Math.max(raid.rating - 2, 1) * amuletMult
+        const numPrizes = Math.max(raid.rating - 3, 1) * amuletMult
         prizesMap[userId] = []
         for (let i = 0; i < numPrizes; i++) {
           const prize = randomItem(potentialPrizes[raid.rating])
@@ -566,6 +663,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
     prizes: prizesMap,
     state: COMPLETED,
     result: result.result,
+    timestampLastUpdated: FieldValue.serverTimestamp(),
   })
 
   return { result }

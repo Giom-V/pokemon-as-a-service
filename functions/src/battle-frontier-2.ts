@@ -24,6 +24,7 @@ interface PokemonDoc {
 }
 
 export interface Pokemon extends PokemonDoc {
+  badge: string
   ability?: Ability
   heldItem?: Item
   heldItemKey?: string
@@ -278,7 +279,7 @@ interface MoveSelection extends Log {
   target: Pokemon
 }
 type BattlePosition = 'PRIMARY' | 'SECONDARY'
-function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition, prefix: 'Your' | 'Opposing'):
+function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition, prefix: 'Your' | 'Opposing', turnCount: number, inTurnCount: number, options?: BattleOptions):
     MoveSelection {
   if (caster.currentHp <= 0) {
     // Fainted Pokemon cannot attack!
@@ -295,6 +296,13 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
   if (pos === 'PRIMARY') {
     console.log(caster.species, caster.movePrimary)
     const move = (() => {
+      if (options && options.moveLogic) {
+        const logicalMove = options.moveLogic(turnCount, inTurnCount)
+        if (logicalMove) {
+          // Otherwise use the default move logic
+          return logicalMove
+        }
+      }
       if (Array.isArray(caster.movePrimary)) {
         let bestMove = caster.movePrimary[0]
         let bestMult = 0
@@ -312,12 +320,18 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
         return {...caster.movePrimary}
       }
     })()
+
+    const target = (() => {
+      if (options && options.targetingLogic) {
+        return options.targetingLogic(turnCount, validTargets)
+      }
+      return validTargets[0]
+    })()
     
     return {
-      // msg: [`${prefix} ${caster.species} used ${move.name}`],
       msg: [],
       move,
-      target: validTargets[0]
+      target,
     }
   }
   const move = {...caster.moveSecondary}
@@ -330,7 +344,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
 }
 
 // The first element in each array will be the primary battler
-function turn(players: Pokemon[], opponents: Pokemon[], field: Field, options?: BattleOptions): Log {
+function turn(players: Pokemon[], opponents: Pokemon[], field: Field, turnCount: number, options?: BattleOptions): Log {
   const log = newLog()
 
   // Turn starts
@@ -338,23 +352,23 @@ function turn(players: Pokemon[], opponents: Pokemon[], field: Field, options?: 
   speedAlignedBattlers.sort(bySpeed)
   speedAlignedBattlers.forEach(caster => {
     if (players.includes(caster)) {
-      const {move, target} = log.push(moveSelection(caster, players, opponents, 'PRIMARY', 'Your')) as MoveSelection
+      const {move, target} = log.push(moveSelection(caster, players, opponents, 'PRIMARY', 'Your', turnCount, 1, options)) as MoveSelection
       log.push(attack(caster, target, move, field, 'Your'))
     } else if (players.includes(caster)) {
-      const {move, target} = log.push(moveSelection(caster, players, opponents, 'SECONDARY', 'Your')) as MoveSelection
+      const {move, target} = log.push(moveSelection(caster, players, opponents, 'SECONDARY', 'Your', turnCount, 1, options)) as MoveSelection
       log.push(attack(caster, target, move, field, 'Your'))
     } else if (opponents.indexOf(caster) === 0) {
       if (options && options.opponentMoves) {
         for (let i = 0; i < options.opponentMoves; i++) {
-          const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing')) as MoveSelection
+          const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, i, options)) as MoveSelection
           log.push(attack(caster, target, move, field, 'Opposing'))
         }
       } else {
-        const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing')) as MoveSelection
+        const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, 1, options)) as MoveSelection
         log.push(attack(caster, target, move, field, 'Opposing'))
       }
     } else {
-      const {move, target} = log.push(moveSelection(caster, opponents, players, 'SECONDARY', 'Opposing')) as MoveSelection
+      const {move, target} = log.push(moveSelection(caster, opponents, players, 'SECONDARY', 'Opposing', turnCount, 1, options)) as MoveSelection
       log.push(attack(caster, target, move, field, 'Opposing'))
     }
     log.add('---')
@@ -396,9 +410,13 @@ export interface ExecuteLog extends Log {
   opponentHps: number[]
   result: MatchResult
 }
+
 export interface BattleOptions {
   opponentMoves?: number
+  targetingLogic?: (turnCount: number, targets: Pokemon[]) => Pokemon
+  moveLogic?: (turnCount: number, inTurnCount: number) => Move | undefined
 }
+
 const MATCH_MAX_LENGTH = 30
 export function execute(players: Pokemon[], opponents: Pokemon[], options?: BattleOptions): ExecuteLog {
   const log = newLog() as ExecuteLog
@@ -437,24 +455,11 @@ export function execute(players: Pokemon[], opponents: Pokemon[], options?: Batt
   }
 
   while (continueMatch && turnCount < MATCH_MAX_LENGTH) {
-    log.push(turn(players, opponents, field, options))
+    log.push(turn(players, opponents, field, turnCount, options))
     log.add('==========')
     console.log('Turn results', players, 'v', opponents)
     let playerFaint = 0
     let opponentFaint = 0
-    players.forEach(pokemon => {
-      if (pokemon.currentHp <= 0 && !pokemon.fainted) {
-        pokemon.fainted = true
-      }
-      if (pokemon.fainted) playerFaint++
-    })
-    if (playerFaint >= players.length) {
-      continueMatch = false
-      log.add(`All your Pokemon fainted!`)
-      log.playerHps = players.map(player => player.currentHp / player.totalHp)
-      log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
-      log.result = RESULT_OPPONENT_VICTORY
-    }
 
     opponents.forEach(pokemon => {
       if (pokemon.currentHp <= 0 && !pokemon.fainted) {
@@ -467,7 +472,21 @@ export function execute(players: Pokemon[], opponents: Pokemon[], options?: Batt
       log.add(`The opposing trainer has no Pokemon left!`)
       log.playerHps = players.map(player => player.currentHp / player.totalHp)
       log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
-      log.result = RESULT_PLAYER_VICTORY
+      log.result = RESULT_PLAYER_VICTORY // May be overriden if player also lost
+    }
+
+    players.forEach(pokemon => {
+      if (pokemon.currentHp <= 0 && !pokemon.fainted) {
+        pokemon.fainted = true
+      }
+      if (pokemon.fainted) playerFaint++
+    })
+    if (playerFaint >= players.length) {
+      continueMatch = false
+      log.add(`All your Pokemon fainted!`)
+      log.playerHps = players.map(player => player.currentHp / player.totalHp)
+      log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
+      log.result = RESULT_OPPONENT_VICTORY
     }
 
     turnCount++
@@ -503,6 +522,7 @@ async function matchup(players: string[], heldItems: string[], opponents: string
   const playerPokemon = players.map((id, index) => {
     const data = {...Pkmn.get(id)} as PokemonDoc
     const pkmn: Pokemon = {...data,
+      badge: id,
       fainted: false,
       totalHp: (data.hp || 50) * 4,
       currentHp: (data.hp || 50) * 4,
@@ -525,6 +545,7 @@ async function matchup(players: string[], heldItems: string[], opponents: string
   const opponentPokemon = opponents.map((id, index) => {
     const data = {...Pkmn.get(id)} as PokemonDoc
     const pkmn: Pokemon = {...data,
+      badge: id,
       fainted: false,
       totalHp: (data.hp || 50) * 4,
       currentHp: (data.hp || 50) * 4,
@@ -880,7 +901,7 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
     .doc('battleStadium')
     .get()
 
-  let boxSnapshotDocs
+  let boxSnapshotDocs: BattleStadiumDoc[]
   if (userCollectionBattles.exists && userCollectionBattles.data().upToDate) {
     boxSnapshotDocs = userCollectionBattles.data().docs
   } else {
@@ -889,7 +910,7 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
       .where('userId', '==', userId)
       .orderBy('timestamp', 'asc')
       .get()
-    boxSnapshotDocs = boxSnapshot.docs.map(doc => doc.data())
+    boxSnapshotDocs = boxSnapshot.docs.map(doc => doc.data()) as BattleStadiumDoc[]
     await db.collection('users').doc(userId).collection('adventureLog').doc('battleStadium').set({
       docs: boxSnapshot.docs.map(doc => doc.data()),
       upToDate: true
@@ -900,12 +921,12 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
   // Move from old->new  =>  new->old
   for (const battle of boxSnapshotDocs.reverse()) {
     let dateString;
-    if (battle.timestamp._seconds) {
+    if (battle.timestamp['_seconds']) {
       // Type of Timestamp
-      dateString = new Date(battle.timestamp._seconds * 1000).toDateString()
+      dateString = new Date(battle.timestamp['_seconds'] * 1000).toDateString()
     } else if (battle.timestamp) {
       // Type of Number
-      dateString = new Date(battle.timestamp).toDateString()
+      dateString = new Date(battle.timestamp as number).toDateString()
     }
     if (!battle.timestamp) {
       console.warn('Something went weird with the battle timestamp',
@@ -914,8 +935,8 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
         userId)
     }
     try {
-      html += `- Your <img src="${Sprite.pkmn(battle.species)}"/>` +
-        ` versus <img src="${Sprite.pkmn(battle.opponent)}"/>` +
+      html += `- Your <img src="${Sprite.pkmn(battle.species[0])}"/>` +
+        ` versus <img src="${Sprite.pkmn(battle.opponent[0])}"/>` +
         ` on ${dateString}`
       if (battle.result === 1) {
         html += ` (WIN)`
@@ -943,6 +964,7 @@ import { typeMatchup, Type } from './battle/matchup'
 import { Movepool } from './battle/movepool'
 import { Inventory } from './battle/inventory'
 import { BATTLE_TIERS } from './battle-tiers'
+import { _objectWithOptions } from 'firebase-functions/lib/providers/storage'
 exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, response) => {
   Utils.middleware(response)
   const leaderboards = await db.collection('battleStadium').doc('record').get()
@@ -1018,7 +1040,7 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
 
     // For each top weekly player, reward them with TM and TR
     const tmPromises = []
-    const TM_REWARD = 'tm-Earthquake'
+    const TM_REWARD = 'tm-Fire Blast'
     const TR_REWARD = 'tr-Thunder Wave'
     topWinsWeekly.forEach(winner => {
       const {uid} = winner
@@ -1035,7 +1057,7 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
         } else {
           items[TR_REWARD] = 1
         }
-        transaction.update(db.collection('users').doc(uid), items)
+        transaction.update(db.collection('users').doc(uid), {items})
       }))
     })
     await Promise.all(tmPromises)
