@@ -7,6 +7,7 @@ import { Type } from './battle/matchup';
 import { ItemEntry } from './items';
 import * as Pkmn from './pokemon'
 import { EggGroup } from './pokemon'
+import { randomItem } from './utils';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -27,7 +28,7 @@ function merge(result1: BreedState, result2: BreedState): BreedState {
 
 function getEggBase(eggBase: string | string[]) {
   if (Array.isArray(eggBase)) {
-    return eggBase[Math.floor(Math.random() * eggBase.length)]
+    return randomItem(eggBase)
   }
   return eggBase
 }
@@ -218,7 +219,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   if (!currentBadges.includes(speciesId)) {
     throw new functions.https.HttpsError('not-found', 'You do not have that Pokemon.')
   }
-  if (item !== undefined) {
+  if (!!item) {
     if (!items[item] || items[item] <= 0) {
       throw new functions.https.HttpsError('not-found', 'You do not have that item.')
     }
