@@ -80,11 +80,40 @@ async function listMajors(auth) {
     'potw-201-z',
     'potw-201-?',
     'potw-201-!',
+    'potw-276',
+    'potw-277',
+    'potw-278',
+    'potw-279',
+    'potw-280',
+    'potw-281',
+    'potw-282',
+    'potw-285',
+    'potw-286',
+    'potw-296',
+    'potw-297',
     'potw-298',
+    'potw-299',
+    'potw-300',
+    'potw-301',
+    'potw-302',
+    'potw-304',
+    'potw-305',
+    'potw-306',
+    'potw-309',
+    'potw-310',
+    'potw-331',
+    'potw-332',
+    'potw-357',
     'potw-360',
+    'potw-361',
+    'potw-362',
+    'potw-363',
+    'potw-364',
+    'potw-365',
+    'potw-370',
     ...SHINY_LIST_ALL.map(simple => `${simple}-shiny`)
   ]
-  for (let i = 1; i <= 251; i++) {
+  for (let i = 1; i <= 264; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -395,11 +424,8 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async 
   return 'Synced Unown\n' + output
 })
 
-// Run the first Wednesday of every month (run all first week)
-exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 1-7 */1 *').onRun(async (_) => {
-  // Verify it is Wednesday (3).
-  if (new Date().getDay() != 3) return console.error('Today is not Wednesday');
-
+// Run the first day of each month
+exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 1 */1 *').onRun(async (_) => {
   const users = await db.collection('users').get()
   const promises = []
   for (let i = 0; i < users.docs.length; i++) {
@@ -433,8 +459,9 @@ exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 1-7 */1 
       needsUpdate = true
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(GS_BALL), 1)
     }
-
+    
     if (needsUpdate) {
+      console.info(hiddenItemsFound.includes(MEWTWO), hiddenItemsFound)
       promises.push(db.runTransaction(async (t) => {
         t.update(doc.ref, { hiddenItemsFound })
       }))
@@ -475,8 +502,8 @@ exports.admin_shiny_charm_cron = functions.pubsub.schedule('0 3 * * 5').onRun(as
 })
 
 // Run every Wednesday
+import {ITEMS} from './items-list'
 exports.admin_forbes_cron = functions.pubsub.schedule('0 0 * * 3').onRun(async() => {
-  const {RATES} = require('./mart')
   
   const querySnapshot = await db.collection('users').get()
   let priceList = []
@@ -486,9 +513,9 @@ exports.admin_forbes_cron = functions.pubsub.schedule('0 0 * * 3').onRun(async()
     if (!items) continue
     let netWorth = 0
     for (const [item, count] of Object.entries(items)) {
-      if (RATES[item]) {
-        const itemEntry = RATES[item]
-        netWorth += itemEntry.price * (count as number)
+      if (ITEMS[item]) {
+        const itemEntry = ITEMS[item]
+        netWorth += itemEntry.sell * (count as number)
       } else {
         console.warn(`${item} is priceless!`)
       }

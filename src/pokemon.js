@@ -351,6 +351,9 @@ export const datastore = {
         "type2": "Flying",
         "move": ["Return", "Wing Attack"],
         "moveTMs": ["Hyper Beam", 'Bide', 'Mud-Slap', 'Protect', 'Swagger'],
+        novelMoves: [[],
+            ['Steel Wing']
+        ],
         "spAttack": 70,
         "spDefense": 70
     },
@@ -434,6 +437,9 @@ export const datastore = {
         "eggGroup": ["Field", "Dragon"],
         "move": "Poison Fang",
         moveTMs: ['Bide', 'Mega Drain', 'Earthquake', 'Protect', 'Swagger'],
+        novelMoves: [[],
+            ['Rock Slide']
+        ],
         "spDefense": 54,
         "spAttack": 40
     },
@@ -1505,6 +1511,9 @@ export const datastore = {
         "type2": "Psychic",
         "move": ["Brine", "Confusion"],
         moveTMs: ['Bide', 'Bubble Beam', 'Psywave', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'DynamicPunch', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+        novelMoves: [[],
+            ['Shadow Ball']
+        ],
         "spDefense": 40,
         "spAttack": 40,
         "hp": 90,
@@ -1805,6 +1814,9 @@ export const datastore = {
         "pokedex": "When it locks eyes with an enemy, it will use a mix of PSI moves such as Hypnosis and Confusion.",
         "move": "Psychic",
         "moveTMs": ["Hyper Beam", 'Bide', 'Psywave', 'Shadow Ball', 'DynamicPunch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+        novelMoves: [[],
+            ['Shadow Ball'],
+        ],
         "speed": 67,
         "eggBase": "potw-096"
     },
@@ -1822,6 +1834,9 @@ export const datastore = {
         "eggGroup": "Water 3",
         "move": "Crabhammer",
         moveTMs: ['Bide', 'Bubble Beam', 'Mud-Slap', 'Fury Cutter', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Swords Dance'],
+        novelMoves: [[],
+            ['Brick Break']
+        ],
         "spDefense": 25,
         "spAttack": 25
     },
@@ -2085,6 +2100,9 @@ export const datastore = {
             'Icy Wind',
             'Protect', 'Swagger'
         ],
+        novelMoves: [[],
+            ['Megahorn']
+        ],
         "speed": 40,
         "eggBase": "potw-111"
     },
@@ -2161,6 +2179,9 @@ export const datastore = {
             'Icy Wind',
             'Protect', 'Swagger'
         ],
+        novelMoves: [[],
+            ['Fire Punch']
+        ],
         "speed": 90,
         "eggBase": "potw-115",
         "eggGroup": "Monster"
@@ -2203,6 +2224,9 @@ export const datastore = {
         "eggGroup": "Water 2",
         "move": "Waterfall",
         moveTMs: ['Bide', 'Bubble Beam', 'Icy Wind', 'Protect', 'Swagger'],
+        novelMoves: [[],
+            ['Megahorn']
+        ],
         "spDefense": 50,
         "spAttack": 35,
         "hp": 45,
@@ -2274,7 +2298,10 @@ export const datastore = {
         "species": "Mr. Mime",
         "pokedex": "If interrupted while it is miming, it will slap around the offender with its broad hands.",
         "move": "Psychic",
-        "moveTMs": ["Hyper Beam", 'Bide', 'Thunderbolt', 'Psywave', 'Mud-Slap', 'Shadow Ball', 'DynamicPunch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave']
+        "moveTMs": ["Hyper Beam", 'Bide', 'Thunderbolt', 'Psywave', 'Mud-Slap', 'Shadow Ball', 'DynamicPunch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+        novelMoves: [[],
+            ['Energy Ball']
+        ]
     },
     "potw-123": {
         "hp": 70,
@@ -2303,6 +2330,9 @@ export const datastore = {
         "pokedex": "It seductively wiggles its hips as it walks. It can cause people to dance in unison with it.",
         "move": ["Blizzard", "Psychic"],
         "moveTMs": ["Hyper Beam", 'Bide', 'Bubble Beam', 'Psywave', 'Mud-Slap', 'Shadow Ball', 'DynamicPunch', 'Icy Wind', 'Protect', 'Swagger'],
+        novelMoves: [[],
+            ['Draining Kiss']
+        ],
         "speed": 95,
         "eggBase": "potw-238",
         "eggGroup": "Human-Like",
@@ -2316,6 +2346,9 @@ export const datastore = {
         "eggGroup": "Human-Like",
         "move": "Thunder",
         "moveTMs": ["Hyper Beam", 'Bide', 'Thunderbolt', 'Psywave', 'Mud-Slap', 'DynamicPunch', 'Iron Tail', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+        novelMoves: [[],
+            ['Ice Punch']
+        ],
         "spAttack": 95,
         "spDefense": 85,
         "hp": 65,
@@ -2330,11 +2363,14 @@ export const datastore = {
         "type1": "Fire",
         "species": "Magmar",
         "pokedex": "Its body always burns with an orange glow that enables it to hide perfectly among flames.",
-        "moveTMs": ["Hyper Beam", 'Bide', 'Psywave', 'Fire Blast', 'Mud-Slap', 'DynamicPunch', 'Iron Tail', 'Protect', 'Swagger'],
         "speed": 93,
         "eggBase": "potw-240",
         "eggGroup": "Human-Like",
         "move": "Fire Blast",
+        "moveTMs": ["Hyper Beam", 'Bide', 'Psywave', 'Fire Blast', 'Mud-Slap', 'DynamicPunch', 'Iron Tail', 'Protect', 'Swagger'],
+        novelMoves: [[],
+            ['Thunder Punch']
+        ],
         "spAttack": 100,
         "spDefense": 85
     },
@@ -2377,6 +2413,7 @@ export const datastore = {
         "eggBase": "potw-129",
         "eggGroup": ["Water 2", "Dragon"],
         "move": "Tackle",
+        moveTMs: [],
         "spDefense": 20,
         "spAttack": 15,
         "hp": 20,
@@ -2391,6 +2428,9 @@ export const datastore = {
         "type2": "Flying",
         "move": ["Waterfall", "Hurricane"],
         "moveTMs": ["Hyper Beam", 'Bide', 'Bubble Beam', 'Thunderbolt', 'Fire Blast', 'Earthquake', 'Icy Wind', 'Dragon Breath', 'Protect', 'Swagger'],
+        novelMoves: [[],
+            ['Ice Fang']
+        ],
         "spAttack": 60,
         "spDefense": 100,
         "hp": 95,
@@ -2427,6 +2467,7 @@ export const datastore = {
         "eggBase": "potw-132",
         "eggGroup": "Ditto",
         "move": "Transform",
+        moveTMs: [],
         "spAttack": 48,
         "spDefense": 48
     },
@@ -2513,6 +2554,9 @@ export const datastore = {
         "type2": "Water",
         "move": ["Ancient Power", "Brine"],
         moveTMs: ['Bide', 'Bubble Beam', 'Rollout', 'Icy Wind', 'Protect', 'Swagger'],
+        novelMoves: [[],
+            ['Ice Beam']
+        ],
         "spDefense": 55,
         "spAttack": 90,
         "hp": 35,
@@ -2534,6 +2578,9 @@ export const datastore = {
         "type2": "Water",
         "move": ["Ancient Power", "Surf"],
         "moveTMs": ["Hyper Beam", 'Bide', 'Bubble Beam', 'Rollout', 'Icy Wind', 'Protect', 'Swagger'],
+        novelMoves: [[],
+            ['Ice Beam'],
+        ],
         "spAttack": 115,
         "spDefense": 70,
         "hp": 70,
@@ -2546,6 +2593,9 @@ export const datastore = {
         "type2": "Water",
         "move": ["Rock Slide", "Waterfall"],
         moveTMs: ['Bide', 'Bubble Beam', 'Mega Drain', 'Rollout', 'Icy Wind', 'Protect', 'Swagger'],
+        novelMoves: [[],
+            ['Ice Beam'],
+        ],
         "spDefense": 45,
         "spAttack": 55,
         "hp": 30,
@@ -2570,6 +2620,9 @@ export const datastore = {
         "pokedex": "Its sleek shape is perfect for swimming. It slashes prey with its claws and drains the body fluids.",
         "move": ["Rock Slide", "Waterfall"],
         "moveTMs": ["Hyper Beam", 'Bide', 'Bubble Beam', 'Mega Drain', 'Fury Cutter', 'Rollout', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Swords Dance'],
+        novelMoves: [[],
+            ['Ice Beam'],
+        ],
         "speed": 80,
         "eggBase": "potw-140"
     },
@@ -2582,6 +2635,10 @@ export const datastore = {
         "type2": "Flying",
         "move": ["Rock Slide", "Wing Attack"],
         "moveTMs": ["Hyper Beam", 'Bide', 'Fire Blast', 'Earthquake', 'Iron Tail', 'Dragon Breath', 'Protect', 'Swagger'],
+        novelMoves: [[],
+            ['Ice Fang', 'Fire Fang'],
+            ['Crunch', 'Iron Head'],
+        ],
         "spAttack": 60,
         "spDefense": 75,
         "hp": 80,
@@ -3127,6 +3184,9 @@ export const datastore = {
         "type2": "Electric",
         "move": ["Bubble Beam", "Discharge"],
         moveTMs: ['Thunderbolt', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+        novelMoves: [[],
+            ['Ice Beam']
+        ],
         "spDefense": 56,
         "spAttack": 56,
         "hp": 75,
@@ -3616,9 +3676,11 @@ export const datastore = {
         "spDefense": 48,
         "speed": 48,
         "move": "Hidden Power",
+        moveTMs: [],
     },
     "potw-202": {
         "move": "Mirror Coat",
+        moveTMs: [],
         "spAttack": 33,
         "spDefense": 58,
         "hp": 190,
@@ -3654,11 +3716,14 @@ export const datastore = {
         "levelTo": "potw-205",
         "species": "Pineco",
         "pokedex": "It spits out a fluid that it uses to glue tree bark to its body. The fluid hardens when it touches air.",
-        "moveTMs": ['Bide', 'Earthquake', 'Rollout', "String Shot", 'Protect', 'Swagger', 'Mimic', 'Defense Curl', 'Self-Destruct'],
         "speed": 15,
         "eggBase": "potw-204",
         "eggGroup": "Bug",
         "move": "Bug Bite",
+        "moveTMs": ['Bide', 'Earthquake', 'Rollout', "String Shot", 'Protect', 'Swagger', 'Mimic', 'Defense Curl', 'Self-Destruct'],
+        novelMoves: [[],
+            ['Rock Slide']
+        ],
         "spDefense": 35,
         "spAttack": 35,
         "hp": 50,
@@ -4177,6 +4242,7 @@ export const datastore = {
         "eggBase": "potw-235",
         "eggGroup": "Field",
         "move": "Giga Impact",
+        moveTMs: [],
         "spAttack": 20,
         "spDefense": 45
     },
@@ -4453,6 +4519,392 @@ export const datastore = {
         "attack": 100,
         "defense": 100,
     },
+    'potw-252': {
+        species: 'Treecko',
+        type1: 'Grass',
+        pokedex: 'TREECKO has small hooks on the bottom of its feet that enable it to scale vertical walls. This POKéMON attacks by slamming foes with its thick tail.',
+        eggBase: 'potw-252', eggGroup: ['Monster', 'Dragon'],
+        levelAt: 16, levelTo: 'potw-253',
+        hp: 40, attack: 45, defense: 35, spAttack: 65, spDefense: 55, speed: 70,
+        move: ['Mega Drain'],
+        moveTMs: [
+            'Mega Drain',
+            'Fury Cutter',
+            'Protect',
+            'Iron Tail',
+            'Earthquake',
+        ]
+    },
+    'potw-253': {
+        species: 'Grovyle',
+        type1: 'Grass',
+        pokedex: 'The leaves growing out of GROVYLE\'s body are convenient for camouflaging it from enemies in the forest. This POKéMON is a master at climbing trees in jungles.',
+        eggBase: 'potw-252', eggGroup: ['Monster', 'Dragon'],
+        levelAt: 36, levelTo: 'potw-254',
+        hp: 50, attack: 65, defense: 45, spAttack: 85, spDefense: 65, speed: 95,
+        move: ['Leaf Blade'],
+        moveTMs: [
+            'Mega Drain',
+            'Fury Cutter',
+            'Protect',
+            'Iron Tail',
+            'Earthquake',
+        ]
+    },
+    'potw-254': {
+        species: 'Sceptile',
+        type1: 'Grass',
+        pokedex: 'The leaves growing on SCEPTILE\'s body are very sharp edged. This POKéMON is very agile - it leaps all over the branches of trees and jumps on its foe from above or behind.',
+        eggBase: 'potw-252', eggGroup: ['Monster', 'Dragon'],
+        hp: 70, attack: 85, defense: 65, spAttack: 105, spDefense: 85, speed: 120,
+        move: ['Leaf Blade'],
+        moveTMs: [
+            'Hyper Beam',
+            'Mega Drain',
+            'Fury Cutter',
+            'Protect',
+            'Iron Tail',
+            'Earthquake',
+        ]
+    },
+    /*'potw-255': {
+      species: 'Torchic',
+      type1: 'Fire',
+      pokedex: 'TORCHIC sticks with its TRAINER, following behind with unsteady steps. This POKéMON breathes fire of over 1,800 degrees F, including fireballs that leave the foe scorched black.',
+      eggBase: 'potw-255', eggGroup: ['Field'],
+      levelAt: 16, levelTo: 'potw-256',
+      hp: 45, attack: 60, defense: 40, spAttack: 70, spDefense: 50, speed: 45,
+      move: ['Ember'],
+      moveTMs: [
+        'Fury Cutter',
+        'Protect',
+        'DynamicPunch',
+        'Swagger',
+        'Mud-Slap',
+        'Swords Dance',
+        'Earthquake',
+      ]
+    },
+    'potw-256': {
+      species: 'Combusken',
+      type1: 'Fire', type2: 'Fighting',
+      pokedex: 'COMBUSKEN toughens up its legs and thighs by running through fields and mountains. This POKéMON\'s legs possess both speed and power, enabling it to dole out ten kicks in one second.',
+      eggBase: 'potw-255', eggGroup: ['Field'],
+      levelAt: 36, levelTo: 'potw-257',
+      hp: 60, attack: 85, defense: 60, spAttack: 85, spDefense: 60, speed: 55,
+      move: ['Flamethrower', 'Sky Uppercut'],
+      moveTMs: [
+        'Fury Cutter',
+        'Protect',
+        'DynamicPunch',
+        'Swagger',
+        'Mud-Slap',
+        'Swords Dance',
+        'Earthquake',
+      ]
+    },
+    'potw-257': {
+      species: 'Blaziken',
+      type1: 'Fire', type2: 'Fighting',
+      pokedex: 'In battle, BLAZIKEN blows out intense flames from its wrists and attacks foes courageously. The stronger the foe, the more intensely this POKéMON\'s wrists burn.',
+      eggBase: 'potw-255', eggGroup: ['Field'],
+      hp: 80, attack: 120, defense: 70, spAttack: 110, spDefense: 70, speed: 80,
+      move: ['Fire Blast', 'Sky Uppercut'],
+      moveTMs: [
+        'Hyper Beam',
+        'Fury Cutter',
+        'Protect',
+        'DynamicPunch',
+        'Swagger',
+        'Mud-Slap',
+        'Swords Dance',
+        'Earthquake',
+      ]
+    }*/
+    /*'potw-258': {
+      species: 'Mudkip',
+      type1: 'Water',
+      pokedex: 'The fin on MUDKIP\'s head acts as highly sensitive radar. Using this fin to sense movements of water and air, this POKéMON can determine what is taking place around it without using its eyes.',
+      eggBase: 'potw-258', eggGroup: ['Monster', 'Water 1'],
+      levelAt: 16, levelTo: 'potw-259',
+      hp: 50, attack: 70, defense: 50, spAttack: 50, spDefense: 50, speed: 40,
+      move: ['Water Gun'],
+      moveTMs: [
+        'Defense Curl',
+        'Mud-Slap',
+        'Icy Wind',
+        'Rollout',
+        'DynamicPunch',
+        'Mimic',
+        'Iron Tail',
+        'Earthquake',
+        'Protect',
+      ]
+    },
+    'potw-259': {
+      species: 'Marshtomp',
+      type1: 'Water', type2: 'Ground',
+      pokedex: 'The surface of MARSHTOMP\'s body is enveloped by a thin, sticky film that enables it to live on land. This POKéMON plays in mud on beaches when the ocean tide is low.',
+      eggBase: 'potw-258', eggGroup: ['Monster', 'Water 1'],
+      levelAt: 36, levelTo: 'potw-260',
+      hp: 70, attack: 85, defense: 70, spAttack: 60, spDefense: 70, speed: 50,
+      move: ['Water Pulse', 'Bulldoze'],
+      moveTMs: [
+        'Defense Curl',
+        'Mud-Slap',
+        'Icy Wind',
+        'Rollout',
+        'DynamicPunch',
+        'Mimic',
+        'Iron Tail',
+        'Earthquake',
+        'Protect',
+      ]
+    },
+    'potw-260': {
+      species: 'Swampert',
+      type1: 'Water', type2: 'Ground',
+      pokedex: 'SWAMPERT is very strong. It has enough power to easily drag a boulder weighing more than a ton. This POKéMON also has powerful vision that lets it see even in murky water.',
+      eggBase: 'potw-258', eggGroup: ['Monster', 'Water 1'],
+      hp: 100, attack: 110, defense: 90, spAttack: 85, spDefense: 90, speed: 60,
+      move: ['Water Pulse', 'Earthquake'],
+      moveTMs: [
+        'Hyper Beam',
+        'Defense Curl',
+        'Mud-Slap',
+        'Icy Wind',
+        'Rollout',
+        'DynamicPunch',
+        'Mimic',
+        'Iron Tail',
+        'Earthquake',
+        'Protect',
+      ]
+    }*/
+    /*'potw-261': {
+      species: 'Poochyena',
+      type1: 'Dark',
+      pokedex: 'At first sight, POOCHYENA takes a bite at anything that moves. This POKéMON chases after prey until the victim becomes exhausted. However, it may turn tail if the prey strikes back.',
+      eggBase: 'potw-261', eggGroup: ['Field'],
+      levelAt: 18, levelTo: 'potw-262',
+      hp: 35, attack: 55, defense: 35, spAttack: 30, spDefense: 30, speed: 35,
+      move: ['Bite'],
+      moveTMs: [
+        'Mud-Slap',
+        'Swagger',
+        'Protect',
+        'Shadow Ball',
+      ]
+    },
+    'potw-262': {
+      species: 'Mightyena',
+      type1: 'Dark',
+      pokedex: 'MIGHTYENA gives obvious signals when it is preparing to attack. It starts to growl deeply and then flattens its body. This POKéMON will bite savagely with its sharply pointed fangs.',
+      eggBase: 'potw-261', eggGroup: ['Field'],
+      hp: 70, attack: 90, defense: 70, spAttack: 60, spDefense: 60, speed: 70,
+      move: ['Crunch'],
+      moveTMs: [
+        'Hyper Beam',
+        'Mud-Slap',
+        'Swagger',
+        'Protect',
+        'Shadow Ball',
+      ]
+    },*/
+    'potw-263': {
+        species: 'Zigzagoon',
+        type1: 'Normal',
+        pokedex: 'ZIGZAGOON restlessly wanders everywhere at all times. This POKéMON does so because it is very curious. It becomes interested in anything that it happens to see.',
+        eggBase: 'potw-263', eggGroup: 'Field',
+        levelAt: 20, levelTo: 'potw-264',
+        hp: 38, attack: 30, defense: 41, spAttack: 30, spDefense: 41, speed: 60,
+        move: ['Tackle'],
+        moveTMs: [
+            'Thunderbolt',
+            'Protect',
+            'Mimic',
+        ]
+    },
+    'potw-264': {
+        species: 'Linoone',
+        type1: 'Normal',
+        pokedex: 'LINOONE always runs full speed and only in straight lines. If facing an obstacle, it makes a right-angle turn to evade it. This POKéMON is very challenged by gently curving roads.',
+        eggBase: 'potw-263', eggGroup: 'Field',
+        hp: 78, attack: 70, defense: 61, spAttack: 50, spDefense: 61, speed: 100,
+        move: ['Double-Edge'],
+        moveTMs: [
+            'Hyper Beam',
+            'Thunderbolt',
+            'Protect',
+            'Mimic',
+        ]
+    },
+    /*'potw-276': {
+      species: 'Taillow',
+      type1: 'Normal', type2: 'Flying',
+      pokedex: 'TAILLOW courageously stands its ground against foes, however strong they may be. This gutsy POKéMON will remain defiant even after a loss. On the other hand, it cries loudly if it becomes hungry.',
+      eggBase: 'potw-276', eggGroup: ['Flying'],
+      levelAt: 22, levelTo: 'potw-277',
+      hp: 40, attack: 55, defense: 30, spAttack: 30, spDefense: 30, speed: 85,
+      move: ['Tackle', 'Peck'],
+      moveTMs: [
+        'Swagger',
+        'Mud-Slap',
+        'Protect',
+      ]
+    },
+    'potw-277': {
+      species: 'Swellow',
+      type1: 'Normal', type2: 'Flying',
+      pokedex: 'SWELLOW flies high above our heads, making graceful arcs in the sky. This POKéMON dives at a steep angle as soon as it spots its prey. The hapless prey is tightly grasped by SWELLOW\'s clawed feet, preventing escape.',
+      eggBase: 'potw-276', eggGroup: ['Flying'],
+      hp: 60, attack: 85, defense: 60, spAttack: 50, spDefense: 50, speed: 125,
+      move: ['Take Down', 'Wing Attack'],
+      moveTMs: [
+        'Hyper Beam',
+        'Swagger',
+        'Mud-Slap',
+        'Protect',
+      ]
+    }*/
+    /*'potw-278': {
+      species: 'Wingull',
+      type1: 'Water', type2: 'Flying',
+      pokedex: 'WINGULL has the habit of carrying prey and valuables in its beak and hiding them in all sorts of locations. This POKéMON rides the winds and flies as if it were skating across the sky.',
+      eggBase: 'potw-278', eggGroup: ['Water 1', 'Flying'],
+      levelAt: 25, levelTo: 'potw-279',
+      hp: 40, attack: 30, defense: 30, spAttack: 55, spDefense: 30, speed: 85,
+      move: ['Water Pulse', 'Wing Attack'],
+      moveTMs: [
+        'Protect',
+        'Icy Wind',
+        'Mimic',
+        'Swagger',
+        'Mud-Slap',
+      ]
+    },
+    'potw-279': {
+      species: 'Pelipper',
+      type1: 'Water', type2: 'Flying',
+      pokedex: 'PELIPPER is a flying transporter that carries small POKéMON and eggs inside its massive bill. This POKéMON builds its nest on steep cliffs facing the sea.',
+      eggBase: 'potw-278', eggGroup: ['Water 1', 'Flying'],
+      hp: 60, attack: 50, defense: 100, spAttack: 85, spDefense: 70, speed: 65,
+      move: ['Water Pulse', 'Air Slash'],
+      moveTMs: [
+        'Hyper Beam',
+        'Protect',
+        'Icy Wind',
+        'Mimic',
+        'Swagger',
+        'Mud-Slap',
+      ]
+    },*/
+    'potw-280': {
+        species: 'Ralts',
+        type1: 'Psychic', type2: 'Fairy',
+        pokedex: 'RALTS senses the emotions of people using the horns on its head. This POKéMON rarely appears before people. But when it does, it draws closer if it senses that the person has a positive disposition.',
+        eggBase: 'potw-280', eggGroup: ['Human-Like', 'Amorphous'],
+        levelAt: 20, levelTo: 'potw-281',
+        hp: 28, attack: 25, defense: 25, spAttack: 45, spDefense: 35, speed: 40,
+        move: ['Confusion', 'Fairy Wind'],
+        moveTMs: [
+            'Protect',
+            'Thunderbolt',
+            'Icy Wind',
+            'Thunder Wave',
+            'Shadow Ball',
+        ]
+    },
+    'potw-281': {
+        species: 'Kirlia',
+        type1: 'Psychic', type2: 'Fairy',
+        pokedex: 'It is said that a KIRLIA that is exposed to the positive emotions of its TRAINER grows beautiful. This POKéMON controls psychokinetic powers with its highly developed brain.',
+        eggBase: 'potw-280', eggGroup: ['Human-Like', 'Amorphous'],
+        levelAt: 30, levelTo: 'potw-282',
+        hp: 38, attack: 35, defense: 35, spAttack: 65, spDefense: 55, speed: 50,
+        move: ['Confusion', 'Fairy Wind'],
+        moveTMs: [
+            'Protect',
+            'Thunderbolt',
+            'Icy Wind',
+            'Thunder Wave',
+            'Shadow Ball',
+        ]
+    },
+    'potw-282': {
+        species: 'Gardevoir',
+        type1: 'Psychic', type2: 'Fairy',
+        pokedex: 'GARDEVOIR has the ability to read the future. If it senses impending danger to its TRAINER, this POKéMON is said to unleash its psychokinetic energy at full power.',
+        eggBase: 'potw-280', eggGroup: ['Human-Like', 'Amorphous'],
+        hp: 68, attack: 65, defense: 65, spAttack: 125, spDefense: 115, speed: 80,
+        move: ['Psychic', 'Moonblast'],
+        moveTMs: [
+            'Hyper Beam',
+            'Protect',
+            'Thunderbolt',
+            'Icy Wind',
+            'Thunder Wave',
+            'Shadow Ball',
+        ]
+    },
+    /*'potw-285': {
+      species: 'Shroomish',
+      type1: 'Grass',
+      pokedex: 'SHROOMISH live in damp soil in the dark depths of forests. They are often found keeping still under fallen leaves. This POKéMON feeds on compost that is made up of fallen, rotted leaves.',
+      eggBase: 'potw-285', eggGroup: ['Fairy', 'Grass'],
+      levelAt: 23, levelTo: 'potw-286',
+      hp: 60, attack: 40, defense: 60, spAttack: 40, spDefense: 60, speed: 35,
+      move: ['Bullet Seed'],
+      moveTMs: [
+        'Protect',
+        'Swagger',
+        'Mimic',
+        'Swords Dance',
+        'Mega Drain',
+      ]
+    },
+    'potw-286': {
+      species: 'Breloom',
+      type1: 'Grass', type2: 'Fighting',
+      pokedex: 'BRELOOM closes in on its foe with light and sprightly footwork, then throws punches with its stretchy arms. This POKéMON\'s fighting technique puts boxers to shame.',
+      eggBase: 'potw-285', eggGroup: ['Fairy', 'Grass'],
+      hp: 60, attack: 130, defense: 80, spAttack: 60, spDefense: 60, speed: 70,
+      move: ['Bullet Seed', 'Brick Break'],
+      moveTMs: [
+        'Hyper Beam',
+        'Protect',
+        'Swagger',
+        'Mimic',
+        'Swords Dance',
+        'Mega Drain',
+      ]
+    },*/
+    'potw-296': {
+        species: 'Makuhita',
+        type1: 'Fighting',
+        pokedex: 'MAKUHITA is tenacious - it will keep getting up and attacking its foe however many times it is knocked down. Every time it gets back up, this POKéMON stores more energy in its body for evolving.',
+        eggBase: 'potw-296', eggGroup: 'Human-Like',
+        levelAt: 24, levelTo: 'potw-297',
+        hp: 72, attack: 60, defense: 30, spAttack: 20, spDefense: 30, speed: 25,
+        move: ['Brick Break'],
+        moveTMs: [
+            'Earthquake',
+            'Protect'
+        ]
+    },
+    'potw-297': {
+        species: 'Hariyama',
+        type1: 'Fighting',
+        pokedex: 'HARIYAMA practices its straight-arm slaps in any number of locations. One hit of this POKéMON\'s powerful, openhanded, straight-arm punches could snap a telephone pole in two.',
+        eggBase: 'potw-296', eggGroup: 'Human-Like',
+        hp: 144, attack: 120, defense: 60, spAttack: 40, spDefense: 60, speed: 50,
+        move: ['Superpower'],
+        moveTMs: [
+            'Hyper Beam',
+            'Earthquake',
+            'Protect',
+        ]
+    },
     'potw-298': {
         species: 'Azurill',
         type1: 'Normal',
@@ -4470,6 +4922,229 @@ export const datastore = {
             'Defense Curl'
         ]
     },
+    /*'potw-299': {
+      species: 'Nosepass',
+      type1: 'Rock',
+      pokedex: 'NOSEPASS\'s magnetic nose is always pointed to the north. If two of these POKéMON meet, they cannot turn their faces to each other when they are close because their magnetic noses repel one another.',
+      eggBase: 'potw-299', eggGroup: ['Mineral'],
+      hp: 30, attack: 45, defense: 135, spAttack: 45, spDefense: 90, speed: 30,
+      move: ['Rock Slide'],
+      moveTMs: [
+        'Self-Destruct',
+        'Defense Curl',
+        'DynamicPunch',
+        'Rollout',
+        'Mimc',
+        'Thunder Wave',
+        'Earthquake',
+        'Protect',
+      ]
+    },*/
+    'potw-300': {
+        species: 'Skitty',
+        type1: 'Normal',
+        pokedex: 'SKITTY has the habit of becoming fascinated by moving objects and chasing them around. This POKéMON is known to chase after its own tail and become dizzy.',
+        hp: 50, attack: 45, defense: 45, spAttack: 35, spDefense: 35, speed: 50,
+        eggBase: 'potw-300', eggGroup: ['Field', 'Fairy'],
+        move: ['Tackle'],
+        moveTMs: [
+            'Iron Tail',
+            'Thunderbolt',
+            'Shadow Ball',
+            'Protect',
+            'Icy Wind',
+            'Thunder Wave',
+            'Rollout',
+            'Swagger',
+            'Defense Curl',
+            'Mud-Slap',
+        ]
+    },
+    'potw-301': {
+        species: 'Delcatty',
+        type1: 'Normal',
+        pokedex: 'DELCATTY prefers to live an unfettered existence in which it can do as it pleases at its own pace. Because this POKéMON eats and sleeps whenever it decides, its daily routines are completely random.',
+        hp: 70, attack: 65, defense: 65, spAttack: 55, spDefense: 55, speed: 70,
+        eggBase: 'potw-300', eggGroup: ['Field', 'Fairy'],
+        move: ['Take Down'],
+        moveTMs: [
+            'Iron Tail',
+            'Thunderbolt',
+            'Shadow Ball',
+            'Protect',
+            'Hyper Beam',
+            'Icy Wind',
+            'Thunder Wave',
+            'Rollout',
+            'Swagger',
+            'Defense Curl',
+            'Mud-Slap',
+        ]
+    },
+    /*'potw-302': {
+      species: 'Sableye',
+      type1: 'Dark', type2: 'Ghost',
+      pokedex: 'SABLEYE lead quiet lives deep inside caverns. They are feared, however, because these POKéMON are thought to steal the spirits of people when their eyes burn with a sinister glow in the darkness.',
+      eggBase: 'potw-302', eggGroup: ['Human-Like'],
+      hp: 50, attack: 75, defense: 75, spAttack: 65, spDefense: 65, speed: 50,
+      move: ['Feint Attack', 'Shadow Ball'],
+      moveTMs: [
+        'Shadow Ball',
+        'Protect',
+        'Mimic',
+        'DynamicPunch',
+        'Mud-Slap',
+        'Fury Cutter',
+        'Swagger',
+      ]
+    },
+    'potw-304': {
+      species: 'Aron',
+      type1: 'Steel', type2: 'Rock',
+      pokedex: 'This POKéMON has a body of steel. To make its body, ARON feeds on iron ore that it digs from mountains. Occasionally, it causes major trouble by eating bridges and rails.',
+      eggBase: 'potw-304', eggGroup: ['Monster'],
+      levelAt: 32, levelTo: 'potw-305',
+      hp: 50, attack: 70, defense: 100, spAttack: 40, spDefense: 40, speed: 30,
+      move: ['Iron Head', 'Rollout'],
+      moveTMs: [
+        'Protect',
+        'Fury Cutter',
+        'Defense Curl',
+        'Swagger',
+        'Mud-Slap',
+        'Rollout',
+        'DynamicPunch',
+        'Icy Wind',
+        'Iron Tail',
+      ]
+    },
+    'potw-305': {
+      species: 'Lairon',
+      type1: 'Steel', type2: 'Rock',
+      pokedex: 'LAIRON tempers its steel body by drinking highly nutritious mineral springwater until it is bloated. This POKéMON makes its nest close to springs of delicious water.',
+      eggBase: 'potw-304', eggGroup: ['Monster'],
+      levelAt: 42, levelTo: 'potw-306',
+      hp: 60, attack: 90, defense: 140, spAttack: 50, spDefense: 50, speed: 40,
+      move: ['Iron Head', 'Rock Slide'],
+      moveTMs: [
+        'Protect',
+        'Fury Cutter',
+        'Defense Curl',
+        'Swagger',
+        'Mud-Slap',
+        'Rollout',
+        'DynamicPunch',
+        'Icy Wind',
+        'Iron Tail',
+      ]
+    },
+    'potw-306': {
+      species: 'Aggron',
+      type1: 'Steel', type2: 'Rock',
+      pokedex: 'AGGRON claims an entire mountain as its own territory. It mercilessly beats up anything that violates its environment. This POKéMON vigilantly patrols its territory at all times.',
+      eggBase: 'potw-304', eggGroup: ['Monster'],
+      hp: 70, attack: 110, defense: 180, spAttack: 60, spDefense: 60, speed: 50,
+      move: ['Iron Tail', 'Rock Slide'],
+      moveTMs: [
+        'Hyper Beam',
+        'Protect',
+        'Fury Cutter',
+        'Defense Curl',
+        'Swagger',
+        'Mud-Slap',
+        'Rollout',
+        'DynamicPunch',
+        'Icy Wind',
+        'Iron Tail',
+      ]
+    },
+    'potw-309': {
+      species: 'Electrike',
+      type1: 'Electric',
+      pokedex: 'ELECTRIKE stores electricity in its long body hair. This POKéMON stimulates its leg muscles with electric charges. These jolts of power give its legs explosive acceleration performance.',
+      eggBase: 'potw-309', eggGroup: ['Field'],
+      levelAt: 26, levelTo: 'potw-310',
+      hp: 40, attack: 45, defense: 40, spAttack: 65, spDefense: 40, speed: 65,
+      move: ['Discharge'],
+      moveTMs: [
+        'Protect',
+        'Thunder Wave',
+        'Mimic',
+        'Mud-Slap',
+        'Swagger',
+      ]
+    },
+    'potw-310': {
+      species: 'Manectric',
+      type1: 'Electric',
+      pokedex: 'MANECTRIC is constantly discharging electricity from its mane. The sparks sometimes ignite forest fires. When it enters a battle, this POKéMON creates thunderclouds.',
+      eggBase: 'potw-309', eggGroup: ['Field'],
+      hp: 70, attack: 75, defense: 60, spAttack: 105, spDefense: 60, speed: 105,
+      move: ['Thunderbolt'],
+      moveTMs: [
+        'Hyper Beam',
+        'Protect',
+        'Thunder Wave',
+        'Mimic',
+        'Mud-Slap',
+        'Swagger',
+      ]
+    },
+    'potw-331': {
+      species: 'Cacnea',
+      type1: 'Grass',
+      pokedex: 'CACNEA lives in arid locations such as deserts. It releases a strong aroma from its flower to attract prey. When prey comes near, this POKéMON shoots sharp thorns from its body to bring the victim down.',
+      eggBase: 'potw-331', eggGroup: ['Grass', 'Human-Like'],
+      levelAt: 32, levelTo: 'potw-332',
+      hp: 50, attack: 85, defense: 40, spAttack: 85, spDefense: 40, speed: 35,
+      move: ['Bullet Seed'],
+      moveTMs: [
+        'DynamicPunch',
+        'Fury Cutter',
+        'Swagger',
+        'Mud-Slap',
+        'Mimic',
+        'Swords Dance',
+        'Mega Drain',
+      ]
+    },
+    'potw-332': {
+      species: 'Cacturne',
+      type1: 'Grass',
+      pokedex: 'During the daytime, CACTURNE remains unmoving so that it does not lose any moisture to the harsh desert sun. This POKéMON becomes active at night when the temperature drops.',
+      eggBase: 'potw-331', eggGroup: ['Grass', 'Human-Like'],
+      hp: 70, attack: 115, defense: 60, spAttack: 115, spDefense: 60, speed: 55,
+      move: ['Bullet Seed'],
+      moveTMs: [
+        'Hyper Beam',
+        'DynamicPunch',
+        'Fury Cutter',
+        'Swagger',
+        'Mud-Slap',
+        'Mimic',
+        'Swords Dance',
+        'Mega Drain',
+      ]
+    },
+    'potw-357': {
+      species: 'Tropius',
+      type1: 'Grass', type2: 'Flying',
+      pokedex: 'The bunches of fruit around TROPIUS\'s neck are very popular with children. This POKéMON loves fruit, and eats it continuously. Apparently, its love for fruit resulted in its own outgrowth of fruit.',
+      eggBase: 'potw-357', eggGroup: ['Monster', 'Grass'],
+      hp: 99, attack: 68, defense: 83, spAttack: 72, spDefense: 87, speed: 51,
+      move: ['Razor Leaf', 'Wing Attack'],
+      moveTMs: [
+        'Hyper Beam',
+        'Protect',
+        'Mud-Slap',
+        'Swagger',
+        'Fury Cutter',
+        'Mimic',
+        'Swords Dance',
+        'Mega Drain',
+        'Earthquake',
+      ]
+    },*/
     'potw-360': {
         species: 'Wynaut',
         type1: 'Psychic',
@@ -4477,11 +5152,129 @@ export const datastore = {
         hp: 95, attack: 23, defense: 48, spAttack: 23, spDefense: 48, speed: 23,
         move: 'Mirror Coat',
         moveTMs: []
+    },
+    'potw-361': {
+        species: 'Snorunt',
+        type1: 'Ice',
+        pokedex: '	SNORUNT live in regions with heavy snowfall. In seasons without snow, such as spring and summer, this POKéMON steals away to live quietly among stalactites and stalagmites deep in caverns.',
+        hp: 50, attack: 50, defense: 50, spAttack: 50, spDefense: 50, speed: 50,
+        eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'],
+        levelAt: 42, levelTo: 'potw-362',
+        move: 'Powder Snow',
+        moveTMs: [
+            'Earthquake',
+            'Shadow Ball',
+            'Icy Wind',
+            'Rollout',
+            'Protect',
+            'Defense Curl',
+            'Swagger',
+            'Mimic',
+        ],
+    },
+    'potw-362': {
+        species: 'Glalie',
+        type1: 'Ice',
+        pokedex: 'GLALIE has a body made of rock, which it hardens with an armor of ice. This POKéMON has the ability to freeze moisture in the atmosphere into any shape it desires.',
+        eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'],
+        hp: 80, attack: 80, defense: 80, spAttack: 80, spDefense: 80, speed: 80,
+        move: 'Blizzard',
+        moveTMs: [
+            'Hyper Beam',
+            'Earthquake',
+            'Shadow Ball',
+            'Icy Wind',
+            'Rollout',
+            'Protect',
+            'Defense Curl',
+            'Swagger',
+            'Mimic',
+        ]
+    },
+    /*'potw-363': {
+      species: 'Spheal',
+      type1: 'Ice', type2: 'Water',
+      pokedex: 'SPHEAL is much faster rolling than walking to get around. When groups of this POKéMON eat, they all clap at once to show their pleasure. Because of this, their mealtimes are noisy.',
+      eggBase: 'potw-363', eggGroup: ['Water 1', 'Field'],
+      levelAt: 32, levelTo: 'potw-364',
+      hp: 70, attack: 40, defense: 50, spAttack: 55, spDefense: 50, speed: 25,
+      move: ['Icy Wind', 'Water Pulse'],
+      moveTMs: [
+        'Protect',
+        'Icy Wind',
+        'Rollout',
+        'Swagger',
+        'Defense Curl',
+        'Mud-Slap',
+        'Mimic',
+        'Earthquake',
+        'Iron Tail',
+      ]
+    },
+    'potw-364': {
+      species: 'Sealeo',
+      type1: 'Ice', type2: 'Water',
+      pokedex: 'SEALEO has the habit of always juggling on the tip of its nose anything it sees for the first time. This POKéMON occasionally entertains itself by balancing and rolling a SPHEAL on its nose.',
+      eggBase: 'potw-363', eggGroup: ['Water 1', 'Field'],
+      levelAt: 44, levelTo: 'potw-365',
+      hp: 90, attack: 60, defense: 70, spAttack: 75, spDefense: 70, speed: 45,
+      move: ['Icy Wind', 'Water Pulse'],
+      moveTMs: [
+        'Protect',
+        'Icy Wind',
+        'Rollout',
+        'Swagger',
+        'Defense Curl',
+        'Mud-Slap',
+        'Mimic',
+        'Earthquake',
+        'Iron Tail',
+      ]
+    },
+    'potw-365': {
+      species: 'Walrein',
+      type1: 'Ice', type2: 'Water',
+      pokedex: 'WALREIN\'s two massively developed tusks can totally shatter blocks of ice weighing ten tons with one blow. This POKéMON\'s thick coat of blubber insulates it from subzero temperatures.',
+      eggBase: 'potw-363', eggGroup: ['Water 1', 'Field'],
+      hp: 110, attack: 80, defense: 90, spAttack: 95, spDefense: 90, speed: 65,
+      move: ['Blizzard', 'Brine'],
+      moveTMs: [
+        'Hyper Beam',
+        'Protect',
+        'Icy Wind',
+        'Rollout',
+        'Swagger',
+        'Defense Curl',
+        'Mud-Slap',
+        'Mimic',
+        'Earthquake',
+        'Iron Tail',
+      ]
+    },*/
+    'potw-370': {
+        species: 'Luvdisc',
+        type1: 'Water',
+        pokedex: 'LUVDISC live in shallow seas in the tropics. This heart-shaped POKéMON earned its name by swimming after loving couples it spotted in the ocean\'s waves.',
+        hp: 43, attack: 30, defense: 55, spAttack: 40, spDefense: 65, speed: 97,
+        eggBase: 'potw-370', eggGroup: 'Water 2',
+        move: 'Water Pulse',
+        moveTMs: [
+            'Icy Wind',
+            'Swagger',
+            'Mimic',
+            'Protect',
+        ]
     }
 };
+// Handle additional forms
+for (let i = 97; i <= 122; i++) {
+    datastore[`potw-201-${String.fromCharCode(i)}`] = datastore['potw-201'];
+}
+datastore['potw-201-!'] = datastore['potw-201'];
+datastore['potw-201-?'] = datastore['potw-201'];
 export const get = (id) => {
-    const badge = Badge.toBadge(id);
-    const lookup = Badge.toSimpleString(id);
+    const badge = Badge.toBadge(id.trim());
+    const lookup = Badge.toSimpleString(id.trim());
     if (!(lookup in datastore))
         return undefined;
     const baseDoc = Object.assign({}, datastore[lookup]); // Clone

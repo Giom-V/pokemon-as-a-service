@@ -13,7 +13,8 @@ const itemColumns = [
   'safariball', 'waterstone', 'thunderstone', 'firestone', 'moonstone',
   'leafstone', 'sunstone', 'kingsrock', 'metalcoat', 'dragonscale',
   'upgrade', 'protein', 'iron', 'carbos',
-  'stardust', 'pearl', 'nugget', 'tinymushroom', 'bigmushroom',
+  'stardust', 'pearl', 'bigpearl', 'starpiece', 'nugget',
+  'tinymushroom', 'bigmushroom', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'heartscale',
   'loveball', 'moonball', 'lureball', 'fastball', 'levelball', 'heavyball',
   'friendball', 'competitionball',
   'pomeg', 'kelpsy',
@@ -24,6 +25,8 @@ const itemColumns = [
   'leek', 'focusband', 'luckypunch', 'thickclub', 'metalpowder', 'lightball',
   'scopelens', 'brightpowder', 'leftovers', 'quickclaw', 'amuletcoin',
   'oran', 'sitrus', 'cheri', 'chesto', 'rawst', 'aspear', 'pecha', 'lum',
+  'leppa', 'persim',
+  'seaincense', 'laxincense',
   'tm-Hyper Beam', 'tr-String Shot',
 ]
 
@@ -43,10 +46,42 @@ function getItemStats(userDocs: FirebaseFirestore.QueryDocumentSnapshot<Firebase
 }
 
 const pokeColumns = []
-for (let i = 1; i <= 251; i++) {
+for (let i = 1; i <= 264; i++) {
   pokeColumns.push(`potw-${i.toString().padStart(3, '0')}`)
 }
-pokeColumns.push('potw-298', 'potw-360')
+pokeColumns.push(
+  'potw-276',
+  'potw-277',
+  'potw-278',
+  'potw-279',
+  'potw-280',
+  'potw-281',
+  'potw-282',
+  'potw-285',
+  'potw-286',
+  'potw-296',
+  'potw-297',
+  'potw-298',
+  'potw-299',
+  'potw-300',
+  'potw-301',
+  'potw-302',
+  'potw-304',
+  'potw-305',
+  'potw-306',
+  'potw-309',
+  'potw-310',
+  'potw-331',
+  'potw-332',
+  'potw-357',
+  'potw-360',
+  'potw-361',
+  'potw-362',
+  'potw-363',
+  'potw-364',
+  'potw-365',
+  'potw-370',
+)
 for (let i = 97; i <= 122; i++) {
   // Unown A - Z
   pokeColumns.push(`potw-201-${String.fromCharCode(i)}`)
