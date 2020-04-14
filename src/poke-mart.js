@@ -252,7 +252,8 @@ class PokeMart extends PolymerElement {
         #mart-sell-2 paper-input {
           width: 3em;
           margin-top: -44px;
-          display: none;
+          display: inline-block;
+          margin-left: 8px;
         }
       </style>
 
@@ -508,10 +509,11 @@ class PokeMart extends PolymerElement {
           &emsp; ➡ &emsp;
           <span></span> <img /> <span></span>
         </paper-button><br>
-        <paper-input value="1" type="number" min="0" max="99"
+        How many?
+        <paper-input value="1" type="number" min="1" max="99"
           data-cat="${cat.key}" class="buy inc"
           id="mart-2-buy-${cat.key}-in">
-        </paper-input>
+        </paper-input><br>
         <small id="mart-2-buy-${cat.key}-ctx"></small>`
     }
 
@@ -525,10 +527,11 @@ class PokeMart extends PolymerElement {
           <span></span>
           <img src="${Sprite.item('pokeball')}" />
         </paper-button><br>
-        <paper-input value="1" type="number" min="0" max="99"
+        How many?
+        <paper-input value="1" type="number" min="1" max="99"
           data-cat="${cat.key}" class="sell inc"
           id="mart-2-sell-${cat.key}-in">
-        </paper-input>
+        </paper-input><br>
         <small id="mart-2-sell-${cat.key}-ctx"></small>`
     }
 
@@ -557,6 +560,9 @@ class PokeMart extends PolymerElement {
             this.exchange(el.dataset.key, input.value)
               .then(() => {
                 ctx.innerText = `Bought!`
+              })
+              .catch(e => {
+                ctx.innerText = e.message
               })
             // Forces a reset as the top-level update function is called again
             // As we've modified our bag
@@ -606,6 +612,9 @@ class PokeMart extends PolymerElement {
           this.exchangeInverse(el.dataset.key, input.value)
             .then(() => {
               ctx.innerHTML = `Sold!`
+            })
+            .catch(e => {
+              ctx.innerText = e.message
             })
           // Forces a reset as the top-level update function is called again
           // As we've modified our bag
