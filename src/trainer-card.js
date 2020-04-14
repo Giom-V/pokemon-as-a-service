@@ -56,6 +56,10 @@ class TrainerCard extends PolymerElement {
           color: #777;
           padding-bottom: 6px;
         }
+
+        paper-dropdown-menu {
+          width: 220px;
+        }
       </style>
 
       <div class="card">

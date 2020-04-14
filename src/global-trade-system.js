@@ -19,6 +19,7 @@ import { Badge } from './badge.js'
 import * as Sprite from './sprites.js'
 import './trade-card.js';
 import * as Pkmn from './pokemon'
+import { ITEMS } from './items-list'
 /**
  * IMPORTANT:
  *   When applying a new install of CEL,
@@ -188,7 +189,7 @@ class GlobalTradeSystem extends PolymerElement {
         <template is="dom-if" if="[[!gtsData.length]]">
           <span id="listing-loading" class="loading">Loading data from server...</span>
         </template>
-        <iron-list items="[[filteredEntries2]]" grid scroll-target="[[scrollTarget]]" scroll-offset="[[scrollOffset]]">
+        <iron-list items="[[filteredEntries2]]" grid>
             <template>
               <trade-card entry="[[item]]" current-badges="[[currentBadges]]"></trade-card>
             </template>
@@ -455,21 +456,20 @@ class GlobalTradeSystem extends PolymerElement {
       if (lfMatches > 1) {
         classList += 'dupeMatches '
       }
+      const heldItemLabel = gtsEntry.heldItem ?
+        ITEMS[gtsEntry.heldItem].label : undefined
       return {...gtsEntry, ...{
           id: gtsEntry.id,
           newPkmn: seekMatches === 0,
           dupeMatch: lfMatches > 1,
           mine: gtsEntry.user === userId,
-          speciesLabel: this._getSpeciesLabel(gtsEntry.species, gtsEntry.speciesId),
+          speciesLabel: Badge.toLabel(gtsEntry.speciesId),
           src: Sprite.pkmn(gtsEntry.speciesId),
           disabled: lfMatches === 0,
           classList: classList,
+          heldItemLabel,
         }}
     });
-  }
-
-  _getSpeciesLabel(species, speciesId) {
-    return `${species} ${Badge.toExtraLabel(speciesId)}`.trim();
   }
 
   _createPokemonList(currentBadges, pokemon){
@@ -522,12 +522,12 @@ class GlobalTradeSystem extends PolymerElement {
     if (entry.mine) {
       return false;
     }
-    const offering = Pkmn.get(entry.speciesId).species
+    const offering = Badge.toLabel(entry.speciesId)
     if (!offering.toLowerCase()
         .includes(this.filters.filterOfferingText.toLowerCase())) {
       return false;
     }
-    const lookingFor = Pkmn.get(entry.lookingForId).species
+    const lookingFor = Badge.toLabel(entry.lookingForId)
     if(!lookingFor.toLowerCase()
         .includes(this.filters.filterSeekingText.toLowerCase())) {
       return false;
@@ -603,11 +603,17 @@ class GlobalTradeSystem extends PolymerElement {
         species: `"${species}"`,
         id: `${badge.id}`,
         shiny: `${badge.shiny}`,
-        form: `'${badge.form}'`,
+        // FIXME Hack for Unown
+        form: `'${badge.form.replace(/[?!]/, '')}'`,
         gender: `'${badge.gender}'`,
+        moves: Array.isArray(pkmn.move) ?
+          `[${pkmn.move.map(m => `"${m}", `).join('')}]` :
+          `["${pkmn.move}"]`,
+        tms: `[${pkmn.moveTMs.map(m => `"${m}", `).join('')}]`,
         types: pkmn.type2 ?
           `["${pkmn.type1}", "${pkmn.type2}"]` :
-          `["${pkmn.type1}"]`
+          `["${pkmn.type1}"]`,
+        var: `${badge.variant || 0}`,
       }
       const ast = celSpec.toAST(expr, {});
       const bindingsAst = (() => {
@@ -637,10 +643,10 @@ class GlobalTradeSystem extends PolymerElement {
     const list = []
     Object.entries(Pkmn.datastore).forEach(([id, data]) => {
       list.push({
-        id, label: this._getSpeciesLabel(data.species, id)
+        id, label: Badge.toLabel(id)
       }, {
         id: `${id}-shiny`,
-        label: `${this._getSpeciesLabel(data.species, id)} (shiny)`
+        label: Badge.toLabel(id)
       })
     })
     return list

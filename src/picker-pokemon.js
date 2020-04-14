@@ -32,12 +32,20 @@ class PokemonPicker extends PolymerElement {
           padding-left: 6px;
         }
 
+        iron-list div {
+          display: block;
+        }
+
         /* Need fixed height and width to help with height calculations */
         .pokemon-badge {
-            height: 40px;
-            width: 40px;
-            cursor: pointer;
-        } 
+          height: 40px;
+          width: 40px;
+          cursor: pointer;
+        }
+
+        .pokemon-badge.var1 {
+          background-color: rgba(255, 0, 0, 0.1);
+        }
 
         .selected {
           outline: solid 1px #555;
@@ -45,11 +53,11 @@ class PokemonPicker extends PolymerElement {
         }
 
         img:hover {
-          background-color: rgba(0, 0, 0, 0.1)
+          background-color: rgba(0, 0, 0, 0.1) !important
         }
 
         img:active {
-          background-color: rgba(0, 0, 0, 0.25)
+          background-color: rgba(0, 0, 0, 0.25) !important
         }
       </style>
 
@@ -61,9 +69,13 @@ class PokemonPicker extends PolymerElement {
         </template>
         <br>
         <template is="dom-repeat" items="[[filterBadges]]">
-          <img class="pokemon-badge" src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
-            on-tap="handleClick" data-key$="[[item.key]]" data-index$="[[index]]" />
-          &emsp;
+          <img class$="pokemon-badge var[[item.var]]"
+            src$="[[item.src]]"
+            alt$="[[item.title]]"
+            title$="[[item.title]]"
+            on-tap="handleClick"
+            data-key$="[[item.key]]"
+            data-index$="[[index]]" />
         </template>
       </div>
     `;
@@ -83,7 +95,7 @@ class PokemonPicker extends PolymerElement {
   }
 
   title(key) {
-    return Pkmn.get(key).species
+    return Badge.toLabel(key)
   }
 
   handleClick(ev) {
@@ -141,7 +153,8 @@ class PokemonPicker extends PolymerElement {
         id: badge,
         title: this.title(badge),
         src: Sprite.pkmn(badge),
-        key: badge
+        key: badge,
+        var: Badge.toBadge(badge).variant
       })
     })
     this.filterBadges = [...this.currentBadges]
@@ -153,6 +166,12 @@ class PokemonPicker extends PolymerElement {
         this.$.pokemon.querySelector('#cel-help').onclick = () => {
           document.querySelector('#cel-dialog').open()
         }
+      })
+      window.requestAnimationFrame(() => {
+        // Wait til after mapping GTS results
+        this.celFilter = localStorage['expr-picker']
+        this.$.filter.value = localStorage['expr-picker']
+        this.__internal_render_cel(this.celFilter)
       })
     }
   }
@@ -190,6 +209,7 @@ class PokemonPicker extends PolymerElement {
       if (this.$.filter.value === localExpr) {
         // Debounced
         this.$['filter-ctx'].innerText = '###'
+        localStorage['expr-picker'] = localExpr
         console.log('render cel')
         try {
           this.__internal_render_cel(localExpr)
@@ -197,6 +217,7 @@ class PokemonPicker extends PolymerElement {
           // Do not adjust filter if it failed
           console.error(e.message)
           this.$['filter-ctx'].innerText = '?!'
+          this.$['filter-ctx'].title = e.message
         }
       }
     }, 1000)
@@ -216,11 +237,17 @@ class PokemonPicker extends PolymerElement {
         species: `"${species}"`,
         id: `${badge.id}`,
         shiny: `${badge.shiny}`,
-        form: `'${badge.form}'`,
+        // FIXME Hack for Unown
+        form: `'${badge.form.replace(/[?!]/, '')}'`,
         gender: `'${badge.gender}'`,
+        moves: Array.isArray(pkmn.move) ?
+          `[${pkmn.move.map(m => `"${m}", `).join('')}]` :
+          `["${pkmn.move}"]`,
+        tms: `[${pkmn.moveTMs.map(m => `"${m}", `).join('')}]`,
         types: pkmn.type2 ?
           `["${pkmn.type1}", "${pkmn.type2}"]` :
-          `["${pkmn.type1}"]`
+          `["${pkmn.type1}"]`,
+        var: `${badge.variant || 0}`,
       }
       const ast = celSpec.toAST(expr, {});
       const bindingsAst = (() => {

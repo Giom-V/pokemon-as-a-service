@@ -88,7 +88,7 @@ class TradeCard extends PolymerElement {
           <br>
 
           <template is="dom-if" if="[[entry.heldItem]]">
-            Holding <b>[[entry.heldItem]]</b><br>
+            Holding <b>[[entry.heldItemLabel]]</b><br>
           </template>
 
           <paper-button disabled$="[[entry.disabled]]" class$="[[entry.classList]]" on-click="_makeTrade" raised>
@@ -127,15 +127,15 @@ class TradeCard extends PolymerElement {
     super.ready();
   }
 
-  _openMenuDialog(){
+  _openMenuDialog() {
     this.dispatchEvent(new CustomEvent('open trade card menu dialog', {
       bubbles: true,
       composed: true,
       detail: {
         offeringId: this.entry.speciesId,
-        offeringLabel: Pkmn.get(this.entry.speciesId).species,
+        offeringLabel: Badge.toLabel(this.entry.speciesId),
         seekingId: this.entry.lookingForId,
-        seekingLabel: Pkmn.get(this.entry.lookingForId).species,
+        seekingLabel: Badge.toLabel(this.entry.lookingForId),
       }
     }));
   }
