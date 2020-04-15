@@ -343,15 +343,15 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
     <div id="splash">
       <div id="bar"></div>
       <h1>Pokemon Let's Google</h1>
-      <img class='fire' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-243-shiny.png?alt=media'>
-      <img class='electric' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-244-shiny.png?alt=media'>
-      <img class='water' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-245-shiny.png?alt=media'>
+      <img class='silhouette grass' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-252-ditto.png?alt=media'>
+      <img class='silhouette fire' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-255-ditto.png?alt=media'>
+      <img class='silhouette water' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-258-ditto.png?alt=media'>
       <br>
-      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-charcoal.png?alt=media'>
-      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-magnet.png?alt=media'>
-      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-mysticwater.png?alt=media'>
+      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-premierball.png?alt=media'>
+      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-oran.png?alt=media'>
+      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-heartscale.png?alt=media'>
       <paper-button id='btn-login' raised style="display:none">Login to Start</paper-button>
-      <h3>v1.2.8.2</h3>
+      <h3>v1.3.0</h3>
       <h3>pokemon-of-the-week@google.com</h3>
     </div>
     <my-app></my-app>
@@ -411,6 +411,17 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       <paper-button dialog-dismiss>Yay</paper-button>
     </paper-dialog>
 
+    <paper-dialog id="raid-dialog" modal>
+      <h1>Start Raid?</h1>
+      <div id="raid-dialog-details"></div>
+      <paper-button dialog-dismiss>
+        Not Yet
+      </paper-button>
+      <paper-button id="raid-dialog-button">
+        Confirm
+      </paper-button>
+    </paper-dialog>
+
     <paper-dialog id="cel-dialog" modal>
       <h1>Common Expression Language</h1>
       <p>
@@ -457,6 +468,16 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
             <td>types</td>
             <td>string[]</td>
             <td>"Grass" in types</td>
+          </tr>
+          <tr>
+            <td>moves</td>
+            <td>string[]</td>
+            <td>"Razor Leaf" in moves</td>
+          </tr>
+          <tr>
+            <td>tms</td>
+            <td>string[]</td>
+            <td>"Thunderbolt" in tms</td>
           </tr>
         </tbody>
       </table>

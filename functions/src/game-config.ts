@@ -28,12 +28,15 @@ export const DITTOS = {
   '9pMpzklpko0uWo9LxXG6': 'Chikorita',
   'tv035IHt8ZXhiHbrcL9p': 'Cyndaquil',
   'E37CUdJXNmD0EjHmv5BS': 'Totodile',
+  'Wp3NrkugXF5oDtAA2x4R': 'Treecko',
+  'O6RiCJARLgrlcKFiIF9I': 'Torchic',
+  'NKWk2SSzfDR1GBuw5Gte': 'Mudkip',
 }
 
-export const GROUP_BADGE_ID = 86 // Seel
+export const GROUP_BADGE_ID = 87 // Dewgong
 
 export const MAIL_BADGES = {
-  'potw-086': 'Seel'
+  'potw-087': 'Dewgong'
 }
 
 let _sudowoodoArray = []
