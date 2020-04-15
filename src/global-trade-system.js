@@ -354,7 +354,7 @@ class GlobalTradeSystem extends PolymerElement {
     const target = e.target;
     target.disabled = true;
     console.log('to trade', this.$.pokemon.selected);
-    console.log('looking for', this.lookingForPokemon);
+    console.log('looking for', this.lookingForPokemon, this.lookingForPokemonId);
     console.log('held item', this.$.bag.selected);
     // Send to GTS
     const listing = {
@@ -646,7 +646,7 @@ class GlobalTradeSystem extends PolymerElement {
         id, label: Badge.toLabel(id)
       }, {
         id: `${id}-shiny`,
-        label: Badge.toLabel(id)
+        label: `${Badge.toLabel(id)} (Shiny)`
       })
     })
     return list
