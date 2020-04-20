@@ -224,10 +224,11 @@ export async function getTradeHistory(userId) {
     .get()
 
   userCreated.forEach(doc => {
-    const {species, lookingFor, lookingForId, timestampInitiated, user2} = doc.data()
+    const {species, speciesId, lookingFor, lookingForId, timestampInitiated, user2} = doc.data()
     entriesCreated.push({
-      species,
-      lookingFor,
+      species: species ? species : '',
+      speciesId: speciesId ? speciesId : '',
+      lookingFor: lookingFor ? lookingFor : '',
       lookingForId: lookingForId ? lookingForId : '',
       timestampInitiated,
       user2,
@@ -243,10 +244,11 @@ export async function getTradeHistory(userId) {
   .get()
 
   userIdCreated.forEach(doc => {
-    const {species, lookingFor, lookingForId, timestampInitiated, user2} = doc.data()
+    const {species, speciesId, lookingFor, lookingForId, timestampInitiated, user2} = doc.data()
     entriesCreated.push({
-      species,
-      lookingFor,
+      species: species ? species : '',
+      speciesId: speciesId ? speciesId : '',
+      lookingFor: lookingFor ? lookingFor : '',
       lookingForId: lookingForId ? lookingForId : '',
       timestampInitiated,
       user2,
@@ -262,11 +264,12 @@ export async function getTradeHistory(userId) {
     .get()
 
   userCompleted.forEach(doc => {
-    const {species, lookingFor, speciesId, timestampCompleted, user, userId} = doc.data()
+    const {species, speciesId, lookingFor, lookingForId, timestampCompleted, user, userId} = doc.data()
     entriesCompleted.push({
-      species,
+      species: species ? species : '',
       speciesId: speciesId ? speciesId : '',
-      lookingFor,
+      lookingFor: lookingFor ? lookingFor : '',
+      lookingForId: lookingForId ? lookingForId : '',
       timestampCompleted,
       user: user || userId,
       tradeId: doc.id
@@ -280,8 +283,10 @@ export async function getTradeHistory(userId) {
       upToDate: true
     })
   } catch (e) {
+    console.error(e)
     console.error(`For user ${userId} we cannot write ${entriesCompleted.length}` +
       ` and ${entriesCreated.length} data`)
+    console.log(JSON.stringify(entriesCreated[60]))
     if (entriesCompleted.length > 100) {
       // Splice this data
       await db.collection('users').doc(userId).collection('adventureLog').doc('gts').set({

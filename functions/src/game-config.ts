@@ -36,6 +36,7 @@ export const DITTOS = {
 export const GROUP_BADGE_ID = 87 // Dewgong
 
 export const MAIL_BADGES = {
+  'potw-086': 'Seel',
   'potw-087': 'Dewgong'
 }
 
