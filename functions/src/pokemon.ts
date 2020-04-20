@@ -4602,7 +4602,7 @@ export const datastore: PokemonData = {
       'Earthquake',
     ]
   },
-  /*'potw-255': {
+  'potw-255': {
     species: 'Torchic',
     type1: 'Fire',
     pokedex: 'TORCHIC sticks with its TRAINER, following behind with unsteady steps. This POKéMON breathes fire of over 1,800 degrees F, including fireballs that leave the foe scorched black.',
@@ -4655,8 +4655,8 @@ export const datastore: PokemonData = {
       'Swords Dance',
       'Earthquake',
     ]
-  }*/
-  /*'potw-258': {
+  },
+  'potw-258': {
     species: 'Mudkip',
     type1: 'Water',
     pokedex: 'The fin on MUDKIP\'s head acts as highly sensitive radar. Using this fin to sense movements of water and air, this POKéMON can determine what is taking place around it without using its eyes.',
@@ -4715,7 +4715,7 @@ export const datastore: PokemonData = {
       'Earthquake',
       'Protect',
     ]
-  }*/
+  },
   /*'potw-261': {
     species: 'Poochyena',
     type1: 'Dark',
@@ -5840,6 +5840,7 @@ export const datastore: PokemonData = {
       'Psywave',
     ]
   },
+  // https://bulbapedia.bulbagarden.net/wiki/Spinda_(Pok%C3%A9mon)#Sprites
   'potw-327': {
     species: 'Spinda',
     type1: 'Normal',

@@ -22,6 +22,7 @@ const enableRse = (user: UserDoc) => {
 
 const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => {
   const johto = enableGsc(user)
+  const hoenn = enableRse(user)
   const list = [
     'potw-010',  // Caterpie
     'potw-013',  // Weedle
@@ -71,6 +72,14 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
     )
   }
 
+  if (hoenn) {
+    list.push(
+      'potw-255',  // Torchic
+      'potw-258',  // Mudkip
+      'potw-280',  // Ralts
+    )
+  }
+
   if (moonstoneEvent()) {
     // Clefairy are available with a pokeball & moonstone on Monday nights 20:00 - 23:59
     list.push('potw-035', 'potw-035', 'potw-035', 'potw-035', 'potw-035')
@@ -84,6 +93,9 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
   if (location) {
     if (location.forecast === 'Sandstorm' && johto) {
       list.push('potw-207', 'potw-207') // Gligar
+    }
+    if (location.forecast === 'Snow' && hoenn) {
+      list.push('potw-361', 'potw-361') // Snorunt
     }
     if (location.region === 'Mediterranean') {
       list.push('potw-098', 'potw-098') // Krabby
@@ -128,6 +140,7 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
 
 const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
   const johto = enableGsc(user)
+  const hoenn = enableRse(user)
   const list = [
     'potw-001',  // Bulbasaur
     'potw-004',  // Charmander
@@ -186,6 +199,14 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
     )
   }
 
+  if (hoenn) {
+    list.push(
+      'potw-253',  // Grovyle
+      'potw-264',  // Linoone
+      'potw-281',  // Kirlia
+    )
+  }
+
   if (now.getDay() === 5) {
     // Lapras are available with a greatball or ultraball on Fridays
     list.push('potw-131')
@@ -194,17 +215,18 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
     if (location.forecast === 'Cloudy') {
       list.push('potw-044', 'potw-044') // Gloom
     }
+    if (location.forecast === 'Fog') {
+      list.push('potw-110', 'potw-110') // Weezing
+      list.push('potw-147', 'potw-147') // Dratini
+    }
     if (location.forecast === 'Heat Wave' && johto) {
       list.push('potw-219', 'potw-219') // Magcargo
     }
-    if (location.forecast === 'Fog') {
-      list.push('potw-110', 'potw-110') // Weezing
+    if (location.forecast === 'Snow' && hoenn) {
+      list.push('potw-362', 'potw-362') // Glalie
     }
     if (location.forecast === 'Thunderstorm') {
       list.push('potw-082', 'potw-082') // Magneton
-    }
-    if (location.forecast === 'Fog') {
-      list.push('potw-147', 'potw-147') // Dratini
     }
     if (location.forecast === 'Cloudy') {
       list.push('potw-055', 'potw-055') // Golduck
@@ -246,6 +268,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
 
 const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
   const johto = enableGsc(user)
+  const hoenn = enableRse(user)
   const list = [
     'potw-002',  // Ivysaur
     'potw-003',  // Venusaur
@@ -299,6 +322,13 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
       'potw-246',  // Larvitar
     )
   }
+
+  if (hoenn) {
+    list.push(
+      'potw-297',  // Hariyama
+    )
+  }
+
   if (user.battleBoxRecord && user.battleBoxRecord[1] > 6) {
     // If the player has won at least six times in the Battle Box,
     // Hitmonlee and Hitmonchan are available w/ ultraball.
