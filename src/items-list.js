@@ -17,22 +17,22 @@ const ITEMS_POKEBALLS = {
     pokeball: {
         label: 'Pokeball',
         category: 'balls',
-        buy: 1, sell: 1,
+        buy: 0, sell: 0,
     },
     greatball: {
         label: 'Greatball',
         category: 'balls',
-        buy: 3, sell: 3,
+        buy: 4, sell: 3,
     },
     ultraball: {
         label: 'Ultra Ball',
         category: 'balls',
-        buy: 8, sell: 8,
+        buy: 8, sell: 6,
     },
     masterball: {
         label: 'Master Ball',
         category: 'balls',
-        buy: 24, sell: 24,
+        buy: 24, sell: 20,
     },
     safariball: APRICORN_BALL('Safari Ball'),
     fastball: APRICORN_BALL('Fast Ball'),
@@ -340,46 +340,46 @@ const ITEMS_MOVES = {
         category: 'tms',
         buy: 0, sell: 20
     },
-    // 'tm-Mud Slap': {
-    //   label: 'TM-021 Mud Slap',
-    //   category: 'tms',
-    //   buy: 0, sell: 20
-    // },
-    // 'tm-Fury Cutter': {
-    //   label: 'TM-022 Fury Cutter',
-    //   category: 'tms',
-    //   buy: 0, sell: 20
-    // },
-    // 'tm-Rollout': {
-    //   label: 'TM-023 Rollout',
-    //   category: 'tms',
-    //   buy: 0, sell: 20
-    // },
-    // 'tm-Shadow Ball': {
-    //   label: 'TM-024 Shadow Ball',
-    //   category: 'tms',
-    //   buy: 0, sell: 20
-    // },
-    // 'tm-Dynamic Punch': {
-    //   label: 'TM-025 Dynamic Punch',
-    //   category: 'tms',
-    //   buy: 0, sell: 20
-    // },
-    // 'tm-Iron Tail': {
-    //   label: 'TM-026 Iron Tail',
-    //   category: 'tms',
-    //   buy: 0, sell: 20
-    // },
-    // 'tm-Icy Wind': {
-    //   label: 'TM-027 Icy Wind',
-    //   category: 'tms',
-    //   buy: 0, sell: 20
-    // },
-    // 'tm-Dragonbreath': {
-    //   label: 'TM-028 Dragonbreath',
-    //   category: 'tms',
-    //   buy: 0, sell: 20
-    // },
+    'tm-Mud-Slap': {
+        label: 'TM-021 Mud-Slap',
+        category: 'tms',
+        buy: 0, sell: 20
+    },
+    'tm-Fury Cutter': {
+        label: 'TM-022 Fury Cutter',
+        category: 'tms',
+        buy: 0, sell: 20
+    },
+    'tm-Rollout': {
+        label: 'TM-023 Rollout',
+        category: 'tms',
+        buy: 0, sell: 20
+    },
+    'tm-Shadow Ball': {
+        label: 'TM-024 Shadow Ball',
+        category: 'tms',
+        buy: 0, sell: 20
+    },
+    'tm-Dynamic Punch': {
+        label: 'TM-025 Dynamic Punch',
+        category: 'tms',
+        buy: 0, sell: 20
+    },
+    'tm-Iron Tail': {
+        label: 'TM-026 Iron Tail',
+        category: 'tms',
+        buy: 0, sell: 20
+    },
+    'tm-Icy Wind': {
+        label: 'TM-027 Icy Wind',
+        category: 'tms',
+        buy: 0, sell: 20
+    },
+    'tm-Dragon Breath': {
+        label: 'TM-028 Dragon Breath',
+        category: 'tms',
+        buy: 0, sell: 20
+    },
     'tr-String Shot': {
         label: 'TR-000 String Shot',
         category: 'trs',
@@ -400,21 +400,21 @@ const ITEMS_MOVES = {
         category: 'trs',
         buy: 0, sell: 10
     },
-    // 'tr-Swords Dance': {
-    //   label: 'TR-004 Swords Dance',
-    //   category: 'trs',
-    //   buy: 0, sell: 10
-    // },
-    // 'tr-Mimic': {
-    //   label: 'TR-005 Mimic',
-    //   category: 'trs',
-    //   buy: 0, sell: 10
-    // },
-    // 'tr-Self-Destruct': {
-    //   label: 'TR-006 Selfdestruct',
-    //   category: 'trs',
-    //   buy: 0, sell: 10
-    // },
+    'tr-Swords Dance': {
+        label: 'TR-004 Swords Dance',
+        category: 'trs',
+        buy: 0, sell: 10
+    },
+    'tr-Mimic': {
+        label: 'TR-005 Mimic',
+        category: 'trs',
+        buy: 0, sell: 10
+    },
+    'tr-Self-Destruct': {
+        label: 'TR-006 Selfdestruct',
+        category: 'trs',
+        buy: 0, sell: 10
+    },
     'tr-Thunder Wave': {
         label: 'TR-007 Thunder Wave',
         category: 'trs',

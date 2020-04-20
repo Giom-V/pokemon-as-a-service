@@ -33,22 +33,22 @@ const ITEMS_POKEBALLS: ItemList = {
   pokeball: {
     label: 'Pokeball',
     category: 'balls',
-    buy: 1, sell: 1,
+    buy: 0, sell: 0,
   },
   greatball: {
     label: 'Greatball',
     category: 'balls',
-    buy: 3, sell: 3,
+    buy: 4, sell: 3,
   },
   ultraball: {
     label: 'Ultra Ball',
     category: 'balls',
-    buy: 8, sell: 8,
+    buy: 8, sell: 6,
   },
   masterball: {
     label: 'Master Ball',
     category: 'balls',
-    buy: 24, sell: 24,
+    buy: 24, sell: 20,
   },
   safariball: APRICORN_BALL('Safari Ball'),
   fastball: APRICORN_BALL('Fast Ball'),
@@ -323,6 +323,56 @@ const ITEMS_MOVES: ItemList = {
     category: 'tms',
     buy: 40, sell: 20
   },
+  // 'tm-Solar Beam': {
+  //   label: 'TM-001 Solar Beam',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
+  // 'tm-Egg Bomb': {
+  //   label: 'TM-002 Egg Bomb',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
+  // 'tm-Swift': {
+  //   label: 'TM-003 Swift',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
+  // 'tm-Rock Slide': {
+  //   label: 'TM-004 Rock Slide',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
+  // 'tm-Dream Eater': {
+  //   label: 'TM-005 Dream Eater',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
+  // 'tm-Snore': {
+  //   label: 'TM-006 Snore',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
+  // 'tm-Tri-Attack': {
+  //   label: 'TM-007 Tri-Attack',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
+  // 'tm-Double-Edge': {
+  //   label: 'TM-008 Double-Edge',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
+  // 'tm-Dragon Rage': {
+  //   label: 'TM-009 Dragon Rage',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
+  // 'tm-Dig': {
+  //   label: 'TM-010 Dig',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
   'tm-Bide': {
     label: 'TM-011 Bide',
     category: 'tms',
@@ -363,45 +413,115 @@ const ITEMS_MOVES: ItemList = {
     category: 'tms',
     buy: 0, sell: 20
   },
-  // 'tm-Mud Slap': {
-  //   label: 'TM-021 Mud Slap',
+  // 'tm-Zap Cannon': {
+  //   label: 'TM-019 Zap Cannon',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
+  // 'tm-Steel Wing': {
+  //   label: 'TM-020 Steel Wing',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
+  'tm-Mud-Slap': {
+    label: 'TM-021 Mud-Slap',
+    category: 'tms',
+    buy: 0, sell: 20
+  },
+  'tm-Fury Cutter': {
+    label: 'TM-022 Fury Cutter',
+    category: 'tms',
+    buy: 0, sell: 20
+  },
+  'tm-Rollout': {
+    label: 'TM-023 Rollout',
+    category: 'tms',
+    buy: 0, sell: 20
+  },
+  'tm-Shadow Ball': {
+    label: 'TM-024 Shadow Ball',
+    category: 'tms',
+    buy: 0, sell: 20
+  },
+  'tm-Dynamic Punch': {
+    label: 'TM-025 Dynamic Punch',
+    category: 'tms',
+    buy: 0, sell: 20
+  },
+  'tm-Iron Tail': {
+    label: 'TM-026 Iron Tail',
+    category: 'tms',
+    buy: 0, sell: 20
+  },
+  'tm-Icy Wind': {
+    label: 'TM-027 Icy Wind',
+    category: 'tms',
+    buy: 0, sell: 20
+  },
+  'tm-Dragon Breath': {
+    label: 'TM-028 Dragon Breath',
+    category: 'tms',
+    buy: 0, sell: 20
+  },
+  // 'tm-Ice Punch': {
+  //   label: 'TM-029 Ice Punch',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
+  // 'tm-Thunder Punch': {
+  //   label: 'TM-030 Thunder Punch',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
+  // 'tm-Rock Tomb': {
+  //   label: 'TM-031 Rock Tomb',
   //   category: 'tms',
   //   buy: 0, sell: 20
   // },
-  // 'tm-Fury Cutter': {
-  //   label: 'TM-022 Fury Cutter',
+  // 'tm-Focus Punch': {
+  //   label: 'TM-032 Focus Punch',
   //   category: 'tms',
   //   buy: 0, sell: 20
   // },
-  // 'tm-Rollout': {
-  //   label: 'TM-023 Rollout',
+  // 'tm-Shock Wave': {
+  //   label: 'TM-033 Shock Wave',
   //   category: 'tms',
   //   buy: 0, sell: 20
   // },
-  // 'tm-Shadow Ball': {
-  //   label: 'TM-024 Shadow Ball',
+  // 'tm-Overheat': {
+  //   label: 'TM-034 Overheat',
   //   category: 'tms',
   //   buy: 0, sell: 20
   // },
-  // 'tm-Dynamic Punch': {
-  //   label: 'TM-025 Dynamic Punch',
+  // 'tm-Facade': {
+  //   label: 'TM-035 Facade',
   //   category: 'tms',
   //   buy: 0, sell: 20
   // },
-  // 'tm-Iron Tail': {
-  //   label: 'TM-026 Iron Tail',
+  // 'tm-Aerial Ace': {
+  //   label: 'TM-036 Aerial Ace',
   //   category: 'tms',
   //   buy: 0, sell: 20
   // },
-  // 'tm-Icy Wind': {
-  //   label: 'TM-027 Icy Wind',
+  // 'tm-Extrasensory': {
+  //   label: 'TM-037 Extrasensory',
   //   category: 'tms',
   //   buy: 0, sell: 20
   // },
-  // 'tm-Dragonbreath': {
-  //   label: 'TM-028 Dragonbreath',
+  // 'tm-Water Pulse': {
+  //   label: 'TM-038 Water Pulse',
   //   category: 'tms',
   //   buy: 0, sell: 20
+  // },
+  // 'tm-Fire Punch': {
+  //   label: 'TM-039 Fire Punch',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
+  // },
+  // 'tm-Volt Tackle': {
+  //   label: 'TM-040 Volt Tackle',
+  //   category: 'tms',
+  //   buy: 40, sell: 20
   // },
   'tr-String Shot': {
     label: 'TR-000 String Shot',
@@ -423,26 +543,141 @@ const ITEMS_MOVES: ItemList = {
     category: 'trs',
     buy: 0, sell: 10
   },
-  // 'tr-Swords Dance': {
-  //   label: 'TR-004 Swords Dance',
-  //   category: 'trs',
-  //   buy: 0, sell: 10
-  // },
-  // 'tr-Mimic': {
-  //   label: 'TR-005 Mimic',
-  //   category: 'trs',
-  //   buy: 0, sell: 10
-  // },
-  // 'tr-Self-Destruct': {
-  //   label: 'TR-006 Selfdestruct',
-  //   category: 'trs',
-  //   buy: 0, sell: 10
-  // },
+  'tr-Swords Dance': {
+    label: 'TR-004 Swords Dance',
+    category: 'trs',
+    buy: 0, sell: 10
+  },
+  'tr-Mimic': {
+    label: 'TR-005 Mimic',
+    category: 'trs',
+    buy: 0, sell: 10
+  },
+  'tr-Self-Destruct': {
+    label: 'TR-006 Self-Destruct',
+    category: 'trs',
+    buy: 0, sell: 10
+  },
   'tr-Thunder Wave': {
     label: 'TR-007 Thunder Wave',
     category: 'trs',
     buy: 0, sell: 10
   },
+  // 'tr-Metronome': {
+  //   label: 'TR-008 Metronome',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Hypnosis': {
+  //   label: 'TR-009 Hypnosis',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Will-o-wisp': {
+  //   label: 'TR-010 Will-o-wisp',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Poisonpowder': {
+  //   label: 'TR-011 Poisonpowder',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Endure': {
+  //   label: 'TR-012 Endure',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Bulk Up': {
+  //   label: 'TR-013 Bulk Up',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Calm Mind': {
+  //   label: 'TR-014 Calm Mind',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Fake Out': {
+  //   label: 'TR-015 Fake Out',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Dragon Dance': {
+  //   label: 'TR-016 Dragon Dance',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Frenzy Plant': {
+  //   label: 'TR-017 Frenzy Plant',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Blast Burn': {
+  //   label: 'TR-018 Blast Burn',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Hydro Cannon': {
+  //   label: 'TR-019 Hydro Cannon',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Iron Defense': {
+  //   label: 'TR-020 Iron Defense',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Agility': {
+  //   label: 'TR-021 Agility',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Tickle': {
+  //   label: 'TR-022 Tickle',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Fake Tears': {
+  //   label: 'TR-023 Fake Tears',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Featherdance': {
+  //   label: 'TR-024 Featherdance',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Endeavor': {
+  //   label: 'TR-025 Endeavor',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Ingrain': {
+  //   label: 'TR-026 Ingrain',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Knock Off': {
+  //   label: 'TR-027 Knock Off',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Imprison': {
+  //   label: 'TR-028 Imprison',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Wish': {
+  //   label: 'TR-029 Wish',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Flatter': {
+  //   label: 'TR-030 Flatter',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
 }
 
 export const ITEMS: ItemList = {
