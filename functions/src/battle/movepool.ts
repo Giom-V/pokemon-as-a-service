@@ -663,8 +663,8 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
-  DynamicPunch: {
-    name: 'DynamicPunch',
+  'Dynamic Punch': {
+    name: 'Dynamic Punch',
     accuracy: 0.5,
     attackKey: 'attack',
     defenseKey: 'defense',
