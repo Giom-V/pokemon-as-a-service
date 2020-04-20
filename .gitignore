@@ -14,3 +14,5 @@ yarn-error.log
 shared/lib
 yarn.lock
 scratch*
+ignore/
+**/*-credentials.json
