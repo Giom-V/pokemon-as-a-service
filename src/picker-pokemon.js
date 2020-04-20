@@ -220,7 +220,7 @@ class PokemonPicker extends PolymerElement {
           this.$['filter-ctx'].title = e.message
         }
       }
-    }, 1000)
+    }, 50)
   }
 
   __internal_render_cel(expr) {

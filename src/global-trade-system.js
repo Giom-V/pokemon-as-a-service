@@ -588,7 +588,7 @@ class GlobalTradeSystem extends PolymerElement {
           this.$['cel-filter-ctx'].innerText = '?!'
         }
       }
-    }, 1000)
+    }, 50)
   }
 
   __internal_render_cel(expr) {
