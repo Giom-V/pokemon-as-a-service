@@ -367,11 +367,23 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
    * |________|_____|
    */
   const roomSize = raid.rating * 4 -  1 // 3 normal players, 1 host
-  if (Object.values(raid.players).length > roomSize &&
-      raid.host !== userId &&
-      raid.players[userId] === undefined) {
-    throw new functions.https.HttpsError('failed-precondition',
-      `The raid cannot handle any more players`)
+  if (raid.players[raid.host]) {
+    // Max size = roomSize + 1
+    if (Object.values(raid.players).length >= roomSize + 1 &&
+        raid.host !== userId &&
+        raid.players[userId] === undefined) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `The raid cannot handle any more players`)
+    }
+  } else {
+    // Max size = roomSize
+    // Do not allow anyone else to join
+    if (Object.values(raid.players).length >= roomSize &&
+        raid.host !== userId &&
+        raid.players[userId] === undefined) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `The raid cannot handle any more players`)
+    }
   }
 
   if (item) {
@@ -539,7 +551,7 @@ const potentialPrizes = [
 
 exports.raid_start = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {raidId} = data
+  const {raidId, override} = data
   const doc = await db.collection('raids').doc(raidId).get()
   const raid = doc.data() as DbRaid
   if (raid.state !== CREATED && raid.state !== IN_PROGRESS) {
@@ -571,9 +583,9 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   }
 
   Object.values(raid.players).forEach(player => {
-    if (!player.ready) {
+    if (!player.ready && !override) {
       throw new functions.https.HttpsError('failed-precondition',
-        'Not everyone is ready yet!')
+        'Not everyone is ready yet. Do you want to start anyway?')
     }
   })
 

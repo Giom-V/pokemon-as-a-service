@@ -287,6 +287,7 @@ class BattleRaids extends PolymerElement {
         <template is="dom-if" if="{{notInRaid}}">
           <paper-button id="raid-join" raised on-tap="raidJoin">Join Raid</paper-button>
         </template>
+        <br>
         <template is="dom-repeat" items="{{playerArray}}">
           <template is="dom-if" if="{{item.ready}}">
           ✔️
@@ -533,11 +534,13 @@ class BattleRaids extends PolymerElement {
           this.$['raid-start'].disabled = true
           document.getElementById('raid-dialog').close()
           await firebase.functions().httpsCallable('raid_start')({
-            raidId
+            raidId,
+            override: this.override
           })
           this.$['raid-start'].disabled = false
         } catch (e) {
           this.$['raid-start'].disabled = false
+          this.override = true // 2-step override for readiness
           document.getElementById('raid-dialog').open()
           document.getElementById('raid-dialog-details').innerText = e.message
         }
