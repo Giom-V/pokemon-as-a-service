@@ -87,6 +87,11 @@ const itemTransformationMap: ItemTransformationMap = {
         name1: 'Exeggcute',
         name2: 'Exeggutor',
       },
+      'potw-274': {
+        badge: 'potw-275',
+        name1: 'Nuzleaf',
+        name2: 'Shiftry',
+      }
     }
   },
   thunderstone: {
@@ -141,6 +146,11 @@ const itemTransformationMap: ItemTransformationMap = {
         name1: 'Eevee',
         name2: 'Vaporeon',
       },
+      'potw-271': {
+        badge: 'potw-272',
+        name1: 'Lombre',
+        name2: 'Ludicolo',
+      }
     }
   },
   moonstone: {
