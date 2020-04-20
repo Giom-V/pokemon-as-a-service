@@ -293,6 +293,14 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     console.log('No valid targets, autofill')
     validTargets.push(...targets) // Default to the first one
   }
+
+  const target = (() => {
+    if (options && options.targetingLogic) {
+      return options.targetingLogic(turnCount, validTargets)
+    }
+    return validTargets[0]
+  })()
+
   if (pos === 'PRIMARY') {
     console.log(caster.species, caster.movePrimary)
     const move = (() => {
@@ -306,10 +314,8 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
       if (Array.isArray(caster.movePrimary)) {
         let bestMove = caster.movePrimary[0]
         let bestMult = 0
-        console.log('Valid Targets')
-        console.log(validTargets)
         caster.movePrimary.forEach(move => {
-          const {mult} = typeMultiplier(validTargets[0], move.type)
+          const {mult} = typeMultiplier(target, move.type)
           if (mult > bestMult) {
             bestMove = move
             bestMult = mult
@@ -319,13 +325,6 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
       } else {
         return {...caster.movePrimary}
       }
-    })()
-
-    const target = (() => {
-      if (options && options.targetingLogic) {
-        return options.targetingLogic(turnCount, validTargets)
-      }
-      return validTargets[0]
     })()
     
     return {
@@ -605,12 +604,16 @@ export const PRIZES_TYPE_GSC_BERRY_B = ['lum', 'sitrus']
 const PRIZES_TYPE_ITEMS = [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B]
 
 export const PRIZES_TMS_RB = [
-  'tm-Hyper Beam', 'tm-Bide', 'tm-Bubble Beam', 'tm-Thunderbolt',
-  'tm-Mega Drain', 'tm-Sludge', 'tm-Psywave', 'tm-Fire Blast',
-  'tm-Earthquake', 'tr-String Shot'
+  'tm-Hyper Beam',
+  'tm-Bide', 'tm-Bubble Beam', 'tm-Thunderbolt', 'tm-Mega Drain',
+  'tm-Sludge', 'tm-Psywave', 'tm-Fire Blast', 'tm-Earthquake',
+  'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
+  'tr-Thunder Wave',
 ]
 
 export const PRIZES_TMS_GS = [
+  'tm-Mud-Slap', 'tm-Fury Cutter', 'tm-Rollout', 'tm-Shadow Ball',
+  'tm-Dynamic Punch', 'tm-Iron Tail', 'tm-Icy Wind', 'tm-Dragon Breath',
   'tr-Protect', 'tr-Swagger', 'tr-Defense Curl',
 ]
 
@@ -1040,8 +1043,8 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
 
     // For each top weekly player, reward them with TM and TR
     const tmPromises = []
-    const TM_REWARD = 'tm-Fire Blast'
-    const TR_REWARD = 'tr-Thunder Wave'
+    const TM_REWARD = 'tm-Dragon Breath'
+    const TR_REWARD = 'tr-Swords Dance'
     topWinsWeekly.forEach(winner => {
       const {uid} = winner
       tmPromises.push(db.runTransaction(async transaction => {
