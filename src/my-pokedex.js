@@ -191,60 +191,58 @@ class MyPokedex extends PolymerElement {
       this.readPokedex()
     }
 
-    if (data.settings.flagPokedex2) {
-      const mode = this.$['dex-view'].selected || 'living'
-      const dexLoad = {
-        shiny: () => {
-          // Perform sprite replacement
-          // See encounter.ts
-          SHINY_LIST_ALL.forEach(badge => {
-            const id = Badge.toBadge(badge).id.toString().padStart(3, '0')
-            window.requestAnimationFrame(() => {
-              this.$['total-kanto'].innerText = SHINY_KANTO
-              this.$['total-johto'].innerText = SHINY_JOHTO
-              this.$['total-hoenn'].innerText = SHINY_HOENN
-              this.$[`card`].querySelector(`#badge-${badge} img`).src =
-                  Sprite.pkmn(`potw-${id}-shiny`)
-            })
+    const mode = this.$['dex-view'].selected || 'living'
+    const dexLoad = {
+      shiny: () => {
+        // Perform sprite replacement
+        // See encounter.ts
+        SHINY_LIST_ALL.forEach(badge => {
+          const id = Badge.toBadge(badge).id.toString().padStart(3, '0')
+          window.requestAnimationFrame(() => {
+            this.$['total-kanto'].innerText = SHINY_KANTO
+            this.$['total-johto'].innerText = SHINY_JOHTO
+            this.$['total-hoenn'].innerText = SHINY_HOENN
+            this.$[`card`].querySelector(`#badge-${badge} img`).src =
+                Sprite.pkmn(`potw-${id}-shiny`)
           })
-          // Perform shiny dex read
-          this.readShinydex()
-        },
-        register: () => {
-          // readPokedex
-          this.readPokedex()
-        },
-        living: () => {
-          // livingDex
-          this.updatePokedexDisplay(this.currentBadges.map(badgeId => {
-            return Badge.toBadge(badgeId).id
-          }))
-        }
+        })
+        // Perform shiny dex read
+        this.readShinydex()
+      },
+      register: () => {
+        // readPokedex
+        this.readPokedex()
+      },
+      living: () => {
+        // livingDex
+        this.updatePokedexDisplay(this.currentBadges.map(badgeId => {
+          return Badge.toBadge(badgeId).id
+        }))
       }
+    }
 
+    dexLoad[mode]()
+    // Prepare view
+    this.$['dex-view'].style.display = 'initial'
+    this.$['dex-view-label'].style.display = 'initial'
+    this.$['living-dex-toggle'].style.display = 'none'
+    this.$['dex-view'].onclick = () => {
+      const mode = this.$['dex-view'].selected
       dexLoad[mode]()
-      // Prepare view
-      this.$['dex-view'].style.display = 'initial'
-      this.$['dex-view-label'].style.display = 'initial'
-      this.$['living-dex-toggle'].style.display = 'none'
-      this.$['dex-view'].onclick = () => {
-        const mode = this.$['dex-view'].selected
-        dexLoad[mode]()
-        if (mode !== 'shiny') {
-          // Perform non-shiny replacement
-          this.$['total-kanto'].innerText = TOTAL[1]
-          this.$['total-johto'].innerText = TOTAL[2]
-          this.$['total-hoenn'].innerText = TOTAL[3]
-          SHINY_LIST_ALL.forEach(badge => {
-            const id = Badge.toBadge(badge).id.toString().padStart(3, '0')
-            window.requestAnimationFrame(() => {
-              this.$[`card`].querySelector(`#badge-${badge} img`).src =
-                  Sprite.pkmn(`potw-${id}`)
-              this.$[`card`].querySelector(`#badge-${badge}`)
-                .classList.remove('invalid')
-            })
+      if (mode !== 'shiny') {
+        // Perform non-shiny replacement
+        this.$['total-kanto'].innerText = TOTAL[1]
+        this.$['total-johto'].innerText = TOTAL[2]
+        this.$['total-hoenn'].innerText = TOTAL[3]
+        SHINY_LIST_ALL.forEach(badge => {
+          const id = Badge.toBadge(badge).id.toString().padStart(3, '0')
+          window.requestAnimationFrame(() => {
+            this.$[`card`].querySelector(`#badge-${badge} img`).src =
+                Sprite.pkmn(`potw-${id}`)
+            this.$[`card`].querySelector(`#badge-${badge}`)
+              .classList.remove('invalid')
           })
-        }
+        })
       }
     }
   }
