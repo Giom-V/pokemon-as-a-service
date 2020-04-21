@@ -113,6 +113,14 @@ class TrainerCard extends PolymerElement {
         <paper-toggle-button id="pokeindex">Sort by Pokedex number</paper-toggle-button>
         <p>Grids of your Pokemon will be sorted by Pokedex number instead of by date</p>
 
+        <paper-toggle-button id="disableRealtime">Disable realtime updates</paper-toggle-button>
+        <p>
+          This app automatically updates when you get new Pokemon or items.
+          Updates that happen too frequently can cause the game to slowdown
+          or become unstable. By turning this on, data is only retrieved when
+          the game first loads.
+        </p>
+
         <!-- <h2>Trainer Image</h2>
         <p>Select a trainer class. This will be displayed when interacting with other players.</p>
         <div id="trainer-classes"></div> -->
@@ -122,14 +130,6 @@ class TrainerCard extends PolymerElement {
         <h1>Feature Flags</h1>
         <p>
           Try out the latest features before they roll out to everyone.
-
-          <paper-toggle-button id="flag-pokedex2">
-            Use Pokedex v2
-          </paper-toggle-button>
-
-          <paper-toggle-button id="flag-mart2">
-            Use Mart v2
-          </paper-toggle-button>
 
           <paper-toggle-button id="flag-search2">
             Filter with Common Expression Language (Experimental)
@@ -182,12 +182,8 @@ class TrainerCard extends PolymerElement {
       this.$['pokeindex'].checked = this.settings.pokeindex
     }
 
-    if (this.settings.flagPokedex2) {
-      this.$['flag-pokedex2'].checked = this.settings.flagPokedex2
-    }
-
-    if (this.settings.flagMart2) {
-      this.$['flag-mart2'].checked = this.settings.flagMart2
+    if (this.settings.disableRealtime) {
+      this.$['disableRealtime'].checked = this.settings.disableRealtime
     }
 
     if (this.settings.flagSearch2) {
@@ -348,20 +344,10 @@ class TrainerCard extends PolymerElement {
       }
     }
 
-    this.$['flag-pokedex2'].onclick = async () => {
+    this.$['disableRealtime'].onclick = async () => {
       try {
         await firebase.functions().httpsCallable('settings')({
-          flagPokedex2: this.$['flag-pokedex2'].checked
-        })
-      } catch (e) {
-        console.error('Error')
-      }
-    }
-
-    this.$['flag-mart2'].onclick = async () => {
-      try {
-        await firebase.functions().httpsCallable('settings')({
-          flagMart2: this.$['flag-mart2'].checked
+          disableRealtime: this.$['disableRealtime'].checked
         })
       } catch (e) {
         console.error('Error')

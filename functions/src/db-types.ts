@@ -19,6 +19,7 @@ export interface UserDoc {
   settings?: {
     pokeindex: boolean
     union: boolean
+    disableRealtime: boolean
   }
 }
 

@@ -61,6 +61,7 @@ exports.settings = functions.https.onCall(async (data, context) => {
   const {
     union,
     pokeindex,
+    disableRealtime,
     flagMart2,
     flagPokedex2,
     flagSearch2,
@@ -157,6 +158,16 @@ exports.settings = functions.https.onCall(async (data, context) => {
   if (pokeindex !== undefined) {
     await usersRef.update({
       'settings.pokeindex': pokeindex
+    })
+
+    return {
+      html: 'ok'
+    }
+  }
+
+  if (disableRealtime !== undefined) {
+    await usersRef.update({
+      'settings.disableRealtime': disableRealtime
     })
 
     return {

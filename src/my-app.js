@@ -313,10 +313,15 @@ class MyApp extends PolymerElement {
       if (doc.exists) {
         // Cool
         console.info('Syncing user data');
-        this.db.collection('users').doc(userid).onSnapshot(doc => {
+        const unsubscribe = this.db.collection('users').doc(userid)
+        .onSnapshot(doc => {
           const data = doc.data();
           this.userData = data;
           this.rewriteUserData(data);
+          if (data.settings.disableRealtime) {
+            console.log('Unsubscribe')
+            unsubscribe() // Read only the first time
+          }
         });
       } else {
         // Create user
