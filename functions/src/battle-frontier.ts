@@ -464,14 +464,21 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
   if (userCollectionBattles.exists && userCollectionBattles.data().upToDate) {
     boxSnapshotDocs = userCollectionBattles.data().docs
   } else {
-    console.log('Need to regenerate battle box history')
+    console.log(`Need to regenerate battle box history for ${userId}`)
+    console.log(`Record: ${battleBoxRecord}`)
     const boxSnapshot = await db.collection('battleBox')
       .where('userId', '==', userId)
       .orderBy('timestamp', 'asc')
       .get()
     boxSnapshotDocs = boxSnapshot.docs.map(doc => doc.data())
+    if (boxSnapshotDocs.length > 1000) {
+      // We can only afford to limited number in Firestore
+      // Get most recent 1000
+      boxSnapshotDocs.splice(boxSnapshotDocs.length - 1000)
+    }
+    console.log(`Need to log ${boxSnapshotDocs.length} entries`)
     await db.collection('users').doc(userId).collection('adventureLog').doc('battleBox').set({
-      docs: boxSnapshot.docs.map(doc => doc.data()),
+      docs: boxSnapshotDocs,
       upToDate: true
     })
   }
