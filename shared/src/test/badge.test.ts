@@ -1,10 +1,7 @@
-import test from 'ava'
-import { Badge, IBadge } from '../badge';
+const test = require('ava')
+import { Badge } from '../badge'
 
-interface ExpectedMap {
-  [key: string]: IBadge
-}
-const expected: ExpectedMap = {
+const expected = {
   'potw-001': {id: 1, form: '', gender: '', shiny: false},
   'potw-012': {id: 12, form: '', gender: '', shiny: false},
   'potw-012-shiny': {id: 12, form: '', gender: '', shiny: true},
@@ -32,7 +29,7 @@ test('Badge.toExtraLabel', t => {
   t.is(Badge.toExtraLabel('potw-012-shiny'), '(Shiny)')
   t.is(Badge.toExtraLabel('potw-415-female'), 'Female')
   t.is(Badge.toExtraLabel('potw-201-a'), 'A')
-  t.is(Badge.toExtraLabel('potw-315-sunshine'), 'Sunshine')
+  t.is(Badge.toExtraLabel('potw-351-sunny'), 'Sunny')
 })
 
 test('Badge.toSimpleString', t => {
@@ -53,6 +50,8 @@ test('Badge.containsSpecies', t => {
 test('Badge.containsExactSpecies', t => {
   t.true(Badge.containsExactSpecies(['potw-001'], 'potw-001'))
   t.true(Badge.containsExactSpecies(['potw-201-a'], 'potw-201-a'))
+  t.true(Badge.containsExactSpecies(['potw-001-var1'], 'potw-001-var1'))
+  t.true(Badge.containsExactSpecies(['potw-001'], 'potw-001-var1'))
 
   t.false(Badge.containsExactSpecies(['potw-001'], 'potw-002'))
   t.false(Badge.containsExactSpecies(['potw-201'], 'potw-201-a'))

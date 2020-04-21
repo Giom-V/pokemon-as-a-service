@@ -3,17 +3,17 @@
   "description": "Shared files",
   "main": "lib/index.js",
   "engines": {
-    "node": ">=8"
+    "node": ">=10"
   },
   "dependencies": {},
   "private": true,
   "devDependencies": {
-    "ava": "^2.2.0",
-    "typescript": "^3.4.0"
+    "ava": "^3.6.0",
+    "typescript": "~3.7.5"
   },
   "scripts": {
-    "build": "./node_modules/.bin/tsc && cp ./lib/*.js ../src && cp ./src/*.ts ../functions/src/",
+    "build": "tsc && cp ./lib/*.js ../src && cp ./src/*.ts ../functions/src/",
     "deploy": "",
-    "test": "./node_modules/.bin/ava"
+    "test": "ava ./lib/test/badge.test.js"
   }
 }

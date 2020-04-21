@@ -1,16 +1,16 @@
 {
   "compilerOptions": {
     "lib": ["es2017"],
-    "module": "es2015",
+    "module": "None",
     "noImplicitReturns": true,
     "outDir": "lib",
     "sourceMap": true,
-    "target": "es2017",
+    "target": "es2015",
     "types": ["node"]
   },
   "compileOnSave": true,
   "allowJs": true,
   "include": [
-    "src/*.ts"
+    "src/*.ts", "src/test/badge.test.ts"
   ]
 }
