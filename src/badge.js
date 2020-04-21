@@ -76,6 +76,16 @@ export class Badge {
         // Prefers exact searches but will be fuzzy
         const species = Badge.toBadge(speciesString);
         for (const badgeString of badgeList) {
+            const badge = Badge.toBadge(badgeString);
+            if (species.form.length > 0 && species.form !== badge.form) {
+                return false;
+            }
+            if (badge.variant && species.variant !== badge.variant) {
+                return false;
+            }
+            if (species.id === badge.id && species.shiny === badge.shiny) {
+                return true;
+            }
             if (speciesString === Badge.toSimpleString(badgeString)) {
                 return true;
             }
