@@ -430,19 +430,16 @@ class BattleRaids extends PolymerElement {
           // this.$.pokemon.useFilter(speciesClause)
         // }, 1000)
         // Check room capacity
+        this.raidFull = false
         if (!data.players[firebase.auth().getUid()] &&
           data.host !== firebase.auth().getUid() &&
           Object.values(data.players).length > data.rating * 4 - 1) {
             this.classList.remove('join')
             this.classList.add('capacity')
+            this.raidFull = true
         }
         this.raidPlayers = Object.values(data.players).length
         this.raidMax = data.rating * 4
-        if (Object.values(data.players).length > data.rating * 4) {
-          this.raidFull = true
-        } else {
-          this.raidFull = false
-        }
       } else if (data.state === 1) {
         this.classList.remove('join')
         this.classList.add('complete')
