@@ -269,7 +269,8 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   }
 })
 
-const EXPIRY_DAY = 1000 * 60 * 60 * 24
+const EXPIRY_TIME = 1000 * 60 * 60 * 24 * 3 // Start within 3 days!
+
 exports.raid_select = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {item, raidId} = data
@@ -285,7 +286,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       'Cannot join this raid')
   }
   const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
-  if (timestamp.seconds < (Date.now() / 1000) - EXPIRY_DAY) {
+  if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
     await doc.ref.update({ state: EXPIRED })
     throw new functions.https.HttpsError('failed-precondition',
       'This raid has expired')
@@ -304,7 +305,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   if (!raid.players[userId]) {
     // Check user-based cooldown
     const userRaids = await db.collection('raids')
-      .where('timestamp', '<', raid.timestamp) // Do not get current raid
+      .where('timestamp', '<', raid.timestampLastUpdated) // Do not get current raid
       .where(`playerList`, 'array-contains', userId)
       .orderBy('timestamp', 'desc')
       .limit(1)
@@ -314,9 +315,9 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       // Get last raid by player
       const cooldown = 60 * 60 * raid.rating // X hours ago
       const lastUserRaid = userRaids.docs[0]
-      const {host, timestamp} = lastUserRaid.data()
+      const {host, timestampLastUpdated} = lastUserRaid.data()
       if (lastUserRaid.id !== raidId && host !== raid.host && userId !== raid.host) {
-        const timeDiff = new Date().getTime()/1000 - timestamp.seconds
+        const timeDiff = (Date.now() - timestampLastUpdated.toMillis()) / 1000
         if (timeDiff < cooldown) {
           const minutes = Math.ceil((cooldown - timeDiff) / 60) // Seconds -> minutes
           throw new functions.https.HttpsError('failed-precondition',
@@ -506,7 +507,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
 
   const options: BattleOptions = {
     opponentMoves: (() => {
-      if (rating <= 2) return 1
+      if (rating <= 2) return 2
       if (rating <= 4) return 2
       if (rating === 5) return 3
       return 4
@@ -515,7 +516,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       if (inTurn > 1) {
         // Use a random support move
         const prob = Math.random()
-        if (prob < 0.083) { // 1/12 chance, up to 1/6 a turn
+        if (prob < 0.083) { // 1/12 chance, up to 1/4 a turn
           return Movepool.Protect
         }
       }
@@ -564,20 +565,20 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   }
   const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
   const timestampUpdated = raid.timestampLastUpdated as FirebaseFirestore.Timestamp
-  if (timestamp.seconds < (Date.now() / 1000) - EXPIRY_DAY) {
+  if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
     await doc.ref.update({ state: EXPIRED })
     throw new functions.https.HttpsError('failed-precondition',
       'This raid has expired')
   }
 
   // Wait >1 min after creation
-  if (timestamp.seconds > Date.now() - 1000 * 60) {
+  if (timestamp.toMillis() > Date.now() - 1000 * 60) {
     throw new functions.https.HttpsError('failed-precondition',
       'This raid is still forming. Give it some time.')
   }
 
   // Wait >2s after last update
-  if (timestampUpdated.seconds > Date.now() - 1000 * 2) {
+  if (timestampUpdated.toMillis() > Date.now() - 1000 * 5) {
     throw new functions.https.HttpsError('failed-precondition',
       'Players are still preparing. Give them a second.')
   }
