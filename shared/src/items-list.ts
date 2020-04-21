@@ -31,12 +31,12 @@ interface ItemList {
 const ITEMS_POKEBALLS: ItemList = {
   // Pokeballs
   pokeball: {
-    label: 'Pokeball',
+    label: 'Poké Ball',
     category: 'balls',
     buy: 0, sell: 0,
   },
   greatball: {
-    label: 'Greatball',
+    label: 'Great Ball',
     category: 'balls',
     buy: 4, sell: 3,
   },
@@ -136,7 +136,7 @@ const ITEMS_TREASURE: ItemList = {
 
 const ITEMS_HOLD: ItemList = {
   kingsrock: {
-    label: 'Kings Rock',
+    label: `King's Rock`,
     category: 'hold',
     buy: 24, sell: 24
   },
@@ -179,7 +179,7 @@ const ITEMS_OTHER: ItemList = {
     buy: 24, sell: 6
   },
   thunderstone: {
-    label: 'Thunderstone',
+    label: 'Thunder Stone',
     category: 'items',
     buy: 24, sell: 6
   },
@@ -250,7 +250,7 @@ const ITEMS_BATTLE: ItemList = {
   hardstone: HELD_TYPE_ITEM('Hard Stone'),
   miracleseed: HELD_TYPE_ITEM('Miracle Seed'),
   mysticwater: HELD_TYPE_ITEM('Mystic Water'),
-  nevermeltice: HELD_TYPE_ITEM('Never Melt Ice'),
+  nevermeltice: HELD_TYPE_ITEM('Never-Melt Ice'),
   softsand: HELD_TYPE_ITEM('Soft Sand'),
   silkscarf: HELD_TYPE_ITEM('Silk Scarf'),
   silverpowder: HELD_TYPE_ITEM('Silver Powder'),
