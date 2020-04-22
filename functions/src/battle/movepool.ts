@@ -223,8 +223,8 @@ const SPDEF_NERF_25 = (_, target) => {
   return { msg: [] }
 }
 
-const RECOIL = (caster, rate) => {
-  const log = logDamage(caster, caster.totalHp / rate)
+const RECOIL = (caster, damage, rate) => {
+  const log = logDamage(caster, damage / rate)
   log.add(`${caster.species} took damage in recoil`)
   return log
 }
@@ -383,22 +383,23 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     onBeforeMove: (caster, _, move) => {
-      if (caster.tempStatus.name === 'Biding' &&
+      if (caster.tempStatus &&
+          caster.tempStatus.name === 'Biding' &&
           caster.tempStatus.turnsActive === 2) {
         // Make power proportional to current/total HP
-        const damage = caster.totalHp - caster.currentHp
+        const damage = caster['bideLastHp'] - caster.currentHp
         const proportion = damage / caster.totalHp
         // At 0%  - 0
         // At 50% - 1.5
         // At 99% - 2.97
         move.power = 3 * proportion
-        // As a hack, we now cut down the total HP to reset.
-        // This probably won't be a problem.
-        caster.totalHp = caster.currentHp
+        caster['bideLastHp'] = caster.currentHp
+        caster.tempStatus = undefined // Reset
         return {
           msg: [`${caster.species} unleashed its power!`]
         }
-      } else if (caster.tempStatus.name === 'Biding' &&
+      } else if (caster.tempStatus &&
+                caster.tempStatus.name === 'Biding' &&
                 caster.tempStatus.turnsActive < 2) {
         move.failed = true
         return {
@@ -406,8 +407,9 @@ export const Movepool: Movepool = {
         }
       } else {
         move.failed = true
+        caster['bideLastHp'] = caster.currentHp
         return APPLY_TEMP_STATUS(caster, StatusMap.Biding,
-          `${caster.species} has started concentrating`)
+          `${caster.species} has started concentrating...`)
       }
     },
     onAfterMove: nop,
@@ -465,8 +467,8 @@ export const Movepool: Movepool = {
     power: 1.5,
     type: 'Flying',
     onBeforeMove: nop,
-    onAfterMove: (caster) => {
-      return RECOIL(caster, 8)
+    onAfterMove: (caster, _, __, damage) => {
+      return RECOIL(caster, damage, 4)
     }
   },
   'Brick Break': {
@@ -570,6 +572,30 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: CONFUSE_25,
   },
+  Counter: {
+    name: 'Counter',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0,
+    type: 'Fighting',
+    onAfterMove: (caster, target, move) => {
+      if (!caster.moves.lastMove) {
+        return { msg: [] }
+      }
+      const lastMove = Movepool[caster.moves.lastMove]
+      if (lastMove.attackKey === 'spAttack') {
+        move.failed = true
+        return { msg: ['Nothing happened'] }
+      }
+      const hp = caster['counterLastHp'] || caster.totalHp
+      const delta = hp - caster.currentHp
+      caster['counterLastHp'] = caster.currentHp
+      return logDamage(target, delta * 2)
+    },
+    onBeforeMove: nop,
+  },
   Crabhammer: {
     name: 'Crabhammer',
     accuracy: 0.9,
@@ -667,8 +693,8 @@ export const Movepool: Movepool = {
     power: 1.5,
     type: 'Normal',
     onBeforeMove: nop,
-    onAfterMove: (caster) => {
-      return RECOIL(caster, 8)
+    onAfterMove: (caster, _, __, damage) => {
+      return RECOIL(caster, damage, 4)
     }
   },
   'Dragon Breath': {
@@ -895,7 +921,7 @@ export const Movepool: Movepool = {
     power: 1.5,
     type: 'Fire',
     onBeforeMove: nop,
-    onAfterMove: (caster, target) => {
+    onAfterMove: (caster, target, _, damage) => {
       const log = {
         msg: []
       }
@@ -903,7 +929,7 @@ export const Movepool: Movepool = {
         log.msg.push(...APPLY_STATUS(target, StatusMap.Burn,
           `${target.species} was burned!`).msg)
       }
-      log.msg.push(...RECOIL(caster, 8).msg)
+      log.msg.push(...RECOIL(caster, damage, 4).msg)
       return log
     }
   },
@@ -1018,8 +1044,8 @@ export const Movepool: Movepool = {
     power: 1.75,
     type: 'Rock',
     onBeforeMove: nop,
-    onAfterMove: (caster) => {
-      return RECOIL(caster, 8)
+    onAfterMove: (caster, _, __, damage) => {
+      return RECOIL(caster, damage, 4)
     }
   },
   'Hidden Power': {
@@ -1028,11 +1054,18 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1,
+    power: 1.2,
     type: 'Psychic',
-    onBeforeMove: function (_, __, move) {
-      // Since we cannot modify attack type by this point, make the power modifiable
-      move.power = Math.random() * 2
+    onBeforeMove: function (caster, __, move) {
+      // Randomly assign a type to the move
+      if (!caster['hiddenPowerType']) {
+        caster['hiddenPowerType'] = randomItem([
+          'Bug', 'Normal', 'Fighting', 'Flying', 'Fire', 'Poison', 'Fairy', 'Ghost',
+          'Psychic', 'Dark', 'Dragon', 'Steel', 'Water', 'Grass', 'Ice', 'Electric',
+          'Ground', 'Rock'
+        ])
+      }
+      move.type = caster['hiddenPowerType']
       return { msg: [] }
     },
     onAfterMove: nop
@@ -1156,6 +1189,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: FLINCH_25
   },
+  'Icy Wind': {
+    name: 'Icy Wind',
+    accuracy: 0.95,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.85,
+    type: 'Ice',
+    onBeforeMove: nop,
+    onAfterMove: SPD_NERF,
+  },
   'Iron Head': {
     name: 'Iron Head',
     accuracy: 1,
@@ -1220,7 +1264,7 @@ export const Movepool: Movepool = {
     power: 1,
     type: 'Psychic',
     onBeforeMove: nop,
-    onAfterMove: SPD_NERF_25,
+    onAfterMove: SPDEF_NERF_25,
   },
   'Magical Leaf': {
     name: 'Magical Leaf',
@@ -1327,6 +1371,30 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: SPATK_NERF_25,
   },
+  'Mirror Coat': {
+    name: 'Mirror Coat',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0,
+    type: 'Psychic',
+    onAfterMove: (caster, target, move) => {
+      if (!caster.moves.lastMove) {
+        return { msg: [] }
+      }
+      const lastMove = Movepool[caster.moves.lastMove]
+      if (lastMove.attackKey === 'attack') {
+        move.failed = true
+        return { msg: ['Nothing happened'] }
+      }
+      const hp = caster['mirrorCoatLastHp'] || caster.totalHp
+      const delta = hp - caster.currentHp
+      caster['mirrorCoatLastHp'] = caster.currentHp
+      return logDamage(target, delta * 2)
+    },
+    onBeforeMove: nop,
+  },
   'Moonblast': {
     // Same as Bug Buzz
     name: 'Moonblast',
@@ -1395,7 +1463,7 @@ export const Movepool: Movepool = {
     onAfterMove: (caster) => {
       caster.spAttack /= 2
       return {
-        msg: [`${caster.species}'s special defense fell sharply`]
+        msg: [`${caster.species}'s special attack fell sharply`]
       }
     }
   },
@@ -1555,10 +1623,11 @@ export const Movepool: Movepool = {
     type: 'Normal',
     onAfterMove: nop,
     onBeforeMove: function(_, target, move) {
-      if (Math.random() < 0.33) {
+      const p = Math.random()
+      if (p < 0.33) {
         // Much effective
         move.power *= 2.5
-      } else if (Math.random() < 0.33) {
+      } else if (p < 0.067) {
         // Meh
         move.power *= 0.67
       } else {
@@ -1602,13 +1671,13 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1.8,
+    power: 1.75,
     type: 'Psychic',
     onBeforeMove: nop,
     onAfterMove: (caster) => {
       caster.spAttack /= 2
       return {
-        msg: [`${caster.species}'s special defense fell sharply`]
+        msg: [`${caster.species}'s special attack fell sharply`]
       }
     }
   },
@@ -1949,8 +2018,8 @@ export const Movepool: Movepool = {
     power: 0.5,
     type: 'Normal',
     onBeforeMove: nop,
-    onAfterMove: (caster) => {
-      return RECOIL(caster, 24)
+    onAfterMove: (caster, _, __, damage) => {
+      return RECOIL(caster, damage, 8)
     }
   },
   Superpower: {
@@ -2030,8 +2099,8 @@ export const Movepool: Movepool = {
     power: 1.5,
     type: 'Normal',
     onBeforeMove: nop,
-    onAfterMove: (caster) => {
-      return RECOIL(caster, 8)
+    onAfterMove: (caster, _, __, damage) => {
+      return RECOIL(caster, damage, 4)
     }
   },
   Thrash: {
@@ -2177,8 +2246,8 @@ export const Movepool: Movepool = {
     power: 1.5,
     type: 'Electric',
     onBeforeMove: nop,
-    onAfterMove: (caster) => {
-      return RECOIL(caster, 8)
+    onAfterMove: (caster, _, __, damage) => {
+      return RECOIL(caster, damage, 4)
     }
   },
   'X-Scissor': {

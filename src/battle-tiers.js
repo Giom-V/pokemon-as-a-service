@@ -16,7 +16,7 @@ export const BATTLE_TIERS = {
         'potw-160', 'potw-162', 'potw-164', 'potw-166', 'potw-168', 'potw-169', 'potw-171', 'potw-176',
         'potw-178', 'potw-181', 'potw-182', 'potw-184', 'potw-185', 'potw-186', 'potw-189', 'potw-190',
         'potw-192', 'potw-193', 'potw-195', 'potw-196', 'potw-197', 'potw-198', 'potw-199', 'potw-200',
-        'potw-201', 'potw-203', 'potw-205', 'potw-206', 'potw-207', 'potw-208', 'potw-210', 'potw-211',
+        'potw-201', 'potw-202', 'potw-203', 'potw-205', 'potw-206', 'potw-207', 'potw-208', 'potw-210', 'potw-211',
         'potw-212', 'potw-213', 'potw-214', 'potw-215', 'potw-217', 'potw-219', 'potw-221', 'potw-222',
         'potw-224', 'potw-225', 'potw-226', 'potw-227', 'potw-229', 'potw-230', 'potw-232', 'potw-233',
         'potw-234', 'potw-235', 'potw-237', 'potw-241', 'potw-242', 'potw-243', 'potw-244', 'potw-245',
@@ -57,7 +57,7 @@ export const BATTLE_TIERS = {
         'potw-252', 'potw-255', 'potw-261',
         'potw-263', 'potw-265', 'potw-270', 'potw-273', 'potw-278', 'potw-280', 'potw-285', 'potw-296',
         'potw-298', 'potw-300', 'potw-304', 'potw-309', 'potw-316', 'potw-318',
-        'potw-331', 'potw-361', 'potw-363', 'potw-370',
+        'potw-331', 'potw-360', 'potw-361', 'potw-363', 'potw-370',
     ]
 };
 //# sourceMappingURL=battle-tiers.js.map

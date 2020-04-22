@@ -142,7 +142,6 @@ class BattleBox extends PolymerElement {
                 <li>Any Pokemon that has an evolution in its debut generation</li>
                 <li>Baby Pokemon</li>
                 <li>Mewtwo</li>
-                <li>Wobbuffet</li>
             </ul>
 
             This list may be expanded in the future in order to ensure a competitive battling environment.

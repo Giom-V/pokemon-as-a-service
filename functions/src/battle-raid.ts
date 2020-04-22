@@ -426,6 +426,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       heldItemKey: heldItems[index],
       heldItemConsumed: false,
       heldItemTotallyConsumed: false,
+      moves: {lastMove: ''}
     }
     return pkmn
   })
@@ -449,6 +450,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
     heldItemKey: 'lum',
     heldItemConsumed: false,
     heldItemTotallyConsumed: false,
+    moves: {lastMove: ''}
   }
 
   // Buff Raid Boss

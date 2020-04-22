@@ -37,6 +37,9 @@ export interface Pokemon extends PokemonDoc {
   movePrimary: Move | Move[]
   moveSecondary: Move
   fainted: boolean
+  moves: {
+    lastMove: string
+  }
 }
 
 export interface Log {
@@ -55,7 +58,7 @@ export interface Move {
   defenseKey: 'defense' | 'spDefense'
   failed?: boolean // Set `failed` to true if move will fail somehow
   onBeforeMove: (caster: Pokemon, target: Pokemon, move: Move) => Log
-  onAfterMove: (caster: Pokemon, target: Pokemon, move: Move) => Log
+  onAfterMove: (caster: Pokemon, target: Pokemon, move: Move, damage: number) => Log
 }
 
 export interface Item {
@@ -200,11 +203,9 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
     log.push(caster.tempStatus.onTurnStart(caster, move))
   }
   if (target.status) {
-    target.status.turnsActive++
     log.push(target.status.onTargetMove(target, caster, move))
   }
   if (target.tempStatus) {
-    target.tempStatus.turnsActive++
     log.push(target.tempStatus.onTargetMove(target, caster, move))
   }
   const casterAbility = caster.ability
@@ -239,7 +240,8 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   if (move.power > 0) {
     log.push(logDamage(target, dmg))
   }
-  log.push(move.onAfterMove(caster, target, move))
+  target.moves.lastMove = move.name
+  log.push(move.onAfterMove(caster, target, move, dmg))
   if (target.currentHp <= 0) {
     log.add(`${target.species} fainted!`)
   }
@@ -537,6 +539,7 @@ async function matchup(players: string[], heldItems: string[], opponents: string
       heldItemKey: heldItems[index],
       heldItemConsumed: false,
       heldItemTotallyConsumed: false,
+      moves: {lastMove: ''}
     }
     return pkmn
   })
@@ -559,6 +562,7 @@ async function matchup(players: string[], heldItems: string[], opponents: string
       heldItem: Inventory[oppoHeld[index]],
       heldItemConsumed: false,
       heldItemTotallyConsumed: false,
+      moves: {lastMove: ''}
     }
     return pkmn
   })
