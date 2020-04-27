@@ -428,7 +428,10 @@ export const datastore: PokemonData = {
     "eggGroup": "Flying",
     "type2": "Flying",
     "move": ["Tackle", "Wing Attack"],
-    moveTMs: ['Bide', 'Mud-Slap', 'Protect', 'Swagger'],
+    moveTMs: [
+      'Tri Attack',
+      'Bide', 'Mud-Slap', 'Protect', 'Swagger'
+    ],
     "spDefense": 31,
     "spAttack": 31,
     "hp": 40,
@@ -453,7 +456,11 @@ export const datastore: PokemonData = {
     "eggGroup": "Flying",
     "type2": "Flying",
     "move": ["Return", "Pluck"],
-    "moveTMs": ["Hyper Beam", 'Bide', 'Mud-Slap', 'Protect', 'Swagger'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Tri Attack',
+      'Bide', 'Mud-Slap', 'Protect', 'Swagger'
+    ],
     "spAttack": 61,
     "spDefense": 61,
     "hp": 65
@@ -738,6 +745,7 @@ export const datastore: PokemonData = {
     "eggGroup": "Fairy",
     "move": "Moonblast",
     moveTMs: [
+      'Tri Attack',
       'Bide',
       'Bubble Beam',
       'Thunderbolt',
@@ -752,6 +760,7 @@ export const datastore: PokemonData = {
       'Swagger', 'Mimic',
       'Defense Curl',
       'Thunder Wave',
+      'Metronome',
     ],
     "spAttack": 60,
     "spDefense": 65,
@@ -774,6 +783,7 @@ export const datastore: PokemonData = {
     "pokedex": "A timid fairy Pokémon that is rarely seen. It will run and hide the moment it senses people.",
     "moveTMs": [
       "Hyper Beam",
+      'Tri Attack',
       'Bide',
       'Bubble Beam',
       'Thunderbolt',
@@ -788,6 +798,7 @@ export const datastore: PokemonData = {
       'Swagger', 'Mimic',
       'Defense Curl',
       'Thunder Wave',
+      'Metronome',
     ],
     "speed": 60,
     "eggBase": "potw-173"
@@ -826,6 +837,7 @@ export const datastore: PokemonData = {
     "type2": "Fairy",
     "move": ["Return", "Moonblast"],
     moveTMs: [
+      'Tri Attack',
       'Bide',
       'Thunderbolt',
       'Psywave',
@@ -864,6 +876,7 @@ export const datastore: PokemonData = {
     "move": ["Return", "Moonblast"],
     "moveTMs": [
       "Hyper Beam",
+      'Tri Attack',
       'Bide',
       'Thunderbolt',
       'Psywave',
@@ -1054,7 +1067,15 @@ export const datastore: PokemonData = {
     "type1": "Ground",
     "species": "Dugtrio",
     "pokedex": "A team of Diglett triplets. It triggers huge earthquakes by burrowing 60 miles underground.",
-    "moveTMs": ["Hyper Beam", 'Bide', 'Earthquake', 'Mud-Slap', 'Protect', 'Swagger'],
+    "moveTMs": [
+      'Hyper Beam',
+      'Tri Attack',
+      'Bide',
+      'Earthquake',
+      'Mud-Slap',
+      'Protect',
+      'Swagger',
+    ],
     "speed": 120,
     "eggBase": "potw-050",
     "eggGroup": "Field",
@@ -1140,7 +1161,10 @@ export const datastore: PokemonData = {
     "eggBase": "potw-056",
     "eggGroup": ["Field"],
     "move": "Brick Break",
-    moveTMs: ['Bide', 'Thunderbolt', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Iron Tail', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    moveTMs: [
+      'Bide', 'Thunderbolt', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Iron Tail', 'Protect', 'Swagger', 'Mimic', 'Defense Curl',
+      'Metronome',
+    ],
     "spDefense": 45,
     "spAttack": 35,
     "hp": 40,
@@ -1153,7 +1177,10 @@ export const datastore: PokemonData = {
     "eggBase": "potw-056",
     "eggGroup": "Field",
     "move": "Brick Break",
-    "moveTMs": ["Hyper Beam", 'Bide', 'Thunderbolt', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Iron Tail', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    "moveTMs": [
+      "Hyper Beam", 'Bide', 'Thunderbolt', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Iron Tail', 'Protect', 'Swagger', 'Mimic', 'Defense Curl',
+      'Metronome',
+    ],
     "spAttack": 60,
     "spDefense": 70,
     "hp": 65,
@@ -1163,7 +1190,9 @@ export const datastore: PokemonData = {
   },
   "potw-058": {
     "move": "Flamethrower",
-    moveTMs: ['Bide', 'Fire Blast', 'Iron Tail', 'Dragon Breath', 'Protect', 'Swagger'],
+    moveTMs: [
+      'Bide', 'Fire Blast', 'Iron Tail', 'Dragon Breath', 'Protect', 'Swagger',
+    ],
     "spAttack": 70,
     "spDefense": 50,
     "hp": 55,
@@ -1213,7 +1242,10 @@ export const datastore: PokemonData = {
     "eggBase": "potw-060",
     "eggGroup": "Water 1",
     "move": "Bubble Beam",
-    moveTMs: ['Bide', 'Psywave', 'Earthquake', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    moveTMs: [
+      'Bide', 'Psywave', 'Earthquake', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Defense Curl',
+      'Metronome',
+    ],
     "spAttack": 50,
     "spDefense": 50,
     "hp": 65,
@@ -1235,7 +1267,10 @@ export const datastore: PokemonData = {
     "species": "Poliwrath",
     "pokedex": "An adept swimmer at both the front crawl and breast stroke. Easily overtakes the best human swimmers.",
     "move": ["Waterfall", "Brick Break"],
-    "moveTMs": ["Hyper Beam", 'Bide', 'Bubble Beam', 'Psywave', 'Dynamic Punch', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    "moveTMs": [
+      "Hyper Beam", 'Bide', 'Bubble Beam', 'Psywave', 'Dynamic Punch', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Defense Curl',
+      'Metronome',    
+    ],
     "speed": 70,
     "eggBase": "potw-060"
   },
@@ -1246,7 +1281,11 @@ export const datastore: PokemonData = {
     "eggBase": "potw-063",
     "eggGroup": "Human-Like",
     "move": "Confusion",
-    moveTMs: ['Bide', 'Psywave', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    moveTMs: [
+      'Tri Attack',
+      'Bide', 'Psywave', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave',
+      'Metronome',
+    ],
     "spDefense": 55,
     "spAttack": 105,
     "hp": 25,
@@ -1261,7 +1300,11 @@ export const datastore: PokemonData = {
     "eggBase": "potw-063",
     "eggGroup": "Human-Like",
     "move": "Confusion",
-    moveTMs: ['Bide', 'Psywave', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    moveTMs: [
+      'Tri Attack',
+      'Bide', 'Psywave', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave',
+      'Metronome',
+    ],
     "spAttack": 120,
     "spDefense": 70,
     "hp": 40,
@@ -1277,7 +1320,12 @@ export const datastore: PokemonData = {
     "eggBase": "potw-063",
     "eggGroup": "Human-Like",
     "move": "Psychic",
-    "moveTMs": ["Hyper Beam", 'Bide', 'Psywave', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Tri Attack',
+      'Bide', 'Psywave', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave',
+      'Metronome',
+    ],
     "spAttack": 135,
     "spDefense": 95,
     "hp": 55,
@@ -1293,7 +1341,10 @@ export const datastore: PokemonData = {
     "eggBase": "potw-066",
     "eggGroup": "Human-Like",
     "move": "Brick Break",
-    moveTMs: ['Bide', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Protect', 'Swagger'],
+    moveTMs: [
+      'Bide', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Protect', 'Swagger',
+      'Metronome',
+    ],
     "spDefense": 35,
     "spAttack": 35,
     "hp": 70,
@@ -1306,7 +1357,10 @@ export const datastore: PokemonData = {
   "potw-067": {
     "eggGroup": "Human-Like",
     "move": "Brick Break",
-    moveTMs: ['Bide', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Protect', 'Swagger'],
+    moveTMs: [
+      'Bide', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Protect', 'Swagger',
+      'Metronome',
+    ],
     "spAttack": 50,
     "spDefense": 60,
     "hp": 80,
@@ -1329,7 +1383,10 @@ export const datastore: PokemonData = {
     "species": "Machamp",
     "pokedex": "Using its heavy muscles, it throws powerful punches that can send the victim clear over the horizon.",
     "move": "Superpower",
-    "moveTMs": ["Hyper Beam", 'Bide', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Protect', 'Swagger'],
+    "moveTMs": [
+      "Hyper Beam", 'Bide', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Protect', 'Swagger',
+      'Metronome',
+    ],
     "speed": 55,
     "eggBase": "potw-066"
   },
@@ -1438,7 +1495,8 @@ export const datastore: PokemonData = {
       'Protect',
       'Swagger', 'Mimic',
       'Defense Curl',
-      'Self-Destruct'
+      'Self-Destruct',
+      'Metronome',
     ],
     "spDefense": 30,
     "spAttack": 30,
@@ -1461,7 +1519,8 @@ export const datastore: PokemonData = {
       'Protect',
       'Swagger', 'Mimic',
       'Defense Curl',
-      'Self-Destruct'
+      'Self-Destruct',
+      'Metronome',
     ],
     "spAttack": 45,
     "spDefense": 45,
@@ -1495,7 +1554,8 @@ export const datastore: PokemonData = {
       'Protect',
       'Swagger', 'Mimic',
       'Defense Curl',
-      'Self-Destruct'
+      'Self-Destruct',
+      'Metronome',
     ],
     "spAttack": 55,
     "spDefense": 65,
@@ -1545,7 +1605,10 @@ export const datastore: PokemonData = {
     "eggGroup": ["Monster", "Water 1"],
     "type2": "Psychic",
     "move": ["Brine", "Confusion"],
-    moveTMs: ['Bide', 'Bubble Beam', 'Psywave', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    moveTMs: [
+      'Tri Attack',
+      'Bide', 'Bubble Beam', 'Psywave', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'
+    ],
     novelMoves: [[],
       ['Shadow Ball']
     ],
@@ -1567,7 +1630,11 @@ export const datastore: PokemonData = {
     "eggGroup": ["Monster", "Water 1"],
     "type2": "Psychic",
     "move": ["Surf", "Psychic"],
-    "moveTMs": ["Hyper Beam", 'Bide', 'Bubble Beam', 'Psywave', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Tri Attack',
+      'Bide', 'Bubble Beam', 'Psywave', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'
+    ],
     "spAttack": 100,
     "spDefense": 80,
     "hp": 95,
@@ -1587,7 +1654,15 @@ export const datastore: PokemonData = {
     "spDefense": 55,
     "spAttack": 95,
     "move": ["Thunderbolt", "Flash Cannon"],
-    moveTMs: ['Bide', 'Thunderbolt', 'Rollout', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    moveTMs: [
+      'Bide',
+      'Thunderbolt',
+      'Rollout',
+      'Protect',
+      'Swagger',
+      'Mimic',
+      'Thunder Wave'
+    ],
     "hp": 25,
     "attack": 35
   },
@@ -1602,7 +1677,11 @@ export const datastore: PokemonData = {
     "species": "Magneton",
     "pokedex": "Formed by several Magnemites linked together. They frequently appear when sunspots flare up.",
     "move": ["Thunderbolt", "Flash Cannon"],
-    "moveTMs": ["Hyper Beam", 'Bide', 'Thunderbolt', 'Rollout', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    "moveTMs": [
+      'Hyper Beam',
+      'Tri Attack',
+      'Bide', 'Thunderbolt', 'Rollout', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'
+    ],
     "speed": 70,
     "eggBase": "potw-081",
     "eggGroup": "Mineral"
@@ -1651,7 +1730,11 @@ export const datastore: PokemonData = {
     "eggGroup": "Flying",
     "type2": "Flying",
     "move": ["Thrash", "Drill Peck"],
-    "moveTMs": ["Hyper Beam", 'Bide', 'Mud-Slap', 'Protect', 'Swagger'],
+    "moveTMs": [
+      'Hyper Beam',
+      'Tri Attack',
+      'Bide', 'Mud-Slap', 'Protect', 'Swagger'
+    ],
     "spAttack": 60,
     "spDefense": 60,
     "hp": 60,
@@ -1726,7 +1809,10 @@ export const datastore: PokemonData = {
   "potw-090": {
     "eggGroup": "Water 3",
     "move": ["Waterfall", "Icicle Crash"],
-    moveTMs: ['Bide', 'Bubble Beam', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Self-Destruct'],
+    moveTMs: [
+      'Tri Attack',
+      'Bide', 'Bubble Beam', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Self-Destruct'
+    ],
     "spAttack": 45,
     "spDefense": 25,
     "hp": 30,
@@ -1747,7 +1833,11 @@ export const datastore: PokemonData = {
     "eggGroup": "Water 3",
     "type2": "Ice",
     "move": ["Waterfall", "Icicle Crash"],
-    "moveTMs": ["Hyper Beam", 'Bide', 'Bubble Beam', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Self-Destruct'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Tri Attack',
+      'Bide', 'Bubble Beam', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Self-Destruct'
+    ],
     "spAttack": 85,
     "spDefense": 45,
     "hp": 50,
@@ -1799,7 +1889,10 @@ export const datastore: PokemonData = {
     "species": "Gengar",
     "pokedex": "Under a full moon, this Pokémon likes to mimic the shadows of people and laugh at their fright.",
     "move": ["Shadow Ball", "Poison Jab"],
-    "moveTMs": ["Hyper Beam", 'Bide', 'Thunderbolt', 'Mega Drain', 'Psywave', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Self-Destruct'],
+    "moveTMs": [
+      "Hyper Beam", 'Bide', 'Thunderbolt', 'Mega Drain', 'Psywave', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Self-Destruct',
+      'Metronome',
+    ],
     "speed": 110,
     "eggBase": "potw-092",
     "eggGroup": "Amorphous"
@@ -1826,7 +1919,11 @@ export const datastore: PokemonData = {
     "eggBase": "potw-096",
     "eggGroup": "Human-Like",
     "move": "Psychic",
-    moveTMs: ['Bide', 'Psywave', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    moveTMs: [
+      'Tri Attack',
+      'Bide', 'Psywave', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave',
+      'Metronome',
+    ],
     "spDefense": 90,
     "spAttack": 43,
     "hp": 60,
@@ -1848,7 +1945,12 @@ export const datastore: PokemonData = {
     "species": "Hypno",
     "pokedex": "When it locks eyes with an enemy, it will use a mix of PSI moves such as Hypnosis and Confusion.",
     "move": "Psychic",
-    "moveTMs": ["Hyper Beam", 'Bide', 'Psywave', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Tri Attack',
+      'Bide', 'Psywave', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave',
+      'Metronome',
+    ],
     novelMoves: [[],
       ['Shadow Ball'],
     ],
@@ -1992,7 +2094,10 @@ export const datastore: PokemonData = {
     "eggBase": "potw-236",
     "eggGroup": "Human-Like",
     "move": "High Jump Kick",
-    moveTMs: ['Bide', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Protect', 'Swagger'],
+    moveTMs: [
+      'Bide', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Protect', 'Swagger',
+      'Metronome',
+    ],
     "spAttack": 35,
     "spDefense": 110,
     "hp": 50,
@@ -2003,7 +2108,10 @@ export const datastore: PokemonData = {
   },
   "potw-107": {
     "move": "Sky Uppercut",
-    moveTMs: ['Bide', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Protect', 'Swagger'],
+    moveTMs: [
+      'Bide', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Protect', 'Swagger',
+      'Metronome',
+    ],
     "spAttack": 35,
     "spDefense": 110,
     "hp": 50,
@@ -2153,6 +2261,7 @@ export const datastore: PokemonData = {
     "pokedex": "A rare and elusive Pokémon that is said to bring happiness to those who manage to get it.",
     "moveTMs": [
       "Hyper Beam",
+      'Tri Attack',
       'Bide',
       'Bubble Beam',
       'Thunderbolt',
@@ -2169,6 +2278,7 @@ export const datastore: PokemonData = {
       'Swagger', 'Mimic',
       'Defense Curl',
       'Thunder Wave',
+      'Metronome',
     ],
     "speed": 50,
     "eggBase": "potw-113",
@@ -2290,7 +2400,10 @@ export const datastore: PokemonData = {
   },
   "potw-120": {
     "move": "Water Pulse",
-    moveTMs: ['Bide', 'Bubble Beam', 'Thunderbolt', 'Psywave', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    moveTMs: [
+      'Tri Attack',
+      'Bide', 'Bubble Beam', 'Thunderbolt', 'Psywave', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'
+    ],
     "spAttack": 70,
     "spDefense": 55,
     "hp": 30,
@@ -2305,7 +2418,11 @@ export const datastore: PokemonData = {
   },
   "potw-121": {
     "pokedex": "Its central core glows with the seven colors of the rainbow. Some people value the core as a gem.",
-    "moveTMs": ["Hyper Beam", 'Bide', 'Bubble Beam', 'Thunderbolt', 'Psywave', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Tri Attack',
+      'Bide', 'Bubble Beam', 'Thunderbolt', 'Psywave', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'
+    ],
     "speed": 115,
     "eggBase": "potw-120",
     "eggGroup": "Water 3",
@@ -2333,7 +2450,10 @@ export const datastore: PokemonData = {
     "species": "Mr. Mime",
     "pokedex": "If interrupted while it is miming, it will slap around the offender with its broad hands.",
     "move": "Psychic",
-    "moveTMs": ["Hyper Beam", 'Bide', 'Thunderbolt', 'Psywave', 'Mud-Slap', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    "moveTMs": [
+      "Hyper Beam", 'Bide', 'Thunderbolt', 'Psywave', 'Mud-Slap', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave',
+      'Metronome',
+    ],
     novelMoves: [[],
       ['Energy Ball']
     ]
@@ -2364,7 +2484,10 @@ export const datastore: PokemonData = {
     "species": "Jynx",
     "pokedex": "It seductively wiggles its hips as it walks. It can cause people to dance in unison with it.",
     "move": ["Blizzard", "Psychic"],
-    "moveTMs": ["Hyper Beam", 'Bide', 'Bubble Beam', 'Psywave', 'Mud-Slap', 'Shadow Ball', 'Dynamic Punch', 'Icy Wind', 'Protect', 'Swagger'],
+    "moveTMs": [
+      "Hyper Beam", 'Bide', 'Bubble Beam', 'Psywave', 'Mud-Slap', 'Shadow Ball', 'Dynamic Punch', 'Icy Wind', 'Protect', 'Swagger',
+      'Metronome',
+    ],
     novelMoves: [[],
       ['Draining Kiss']
     ],
@@ -2380,7 +2503,10 @@ export const datastore: PokemonData = {
     "eggBase": "potw-239",
     "eggGroup": "Human-Like",
     "move": "Thunder",
-    "moveTMs": ["Hyper Beam", 'Bide', 'Thunderbolt', 'Psywave', 'Mud-Slap', 'Dynamic Punch', 'Iron Tail', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    "moveTMs": [
+      "Hyper Beam", 'Bide', 'Thunderbolt', 'Psywave', 'Mud-Slap', 'Dynamic Punch', 'Iron Tail', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave',
+      'Metronome',
+    ],
     novelMoves: [[],
       ['Ice Punch']
     ],
@@ -2402,7 +2528,10 @@ export const datastore: PokemonData = {
     "eggBase": "potw-240",
     "eggGroup": "Human-Like",
     "move": "Fire Blast",
-    "moveTMs": ["Hyper Beam", 'Bide', 'Psywave', 'Fire Blast', 'Mud-Slap', 'Dynamic Punch', 'Iron Tail', 'Protect', 'Swagger'],
+    "moveTMs": [
+      "Hyper Beam", 'Bide', 'Psywave', 'Fire Blast', 'Mud-Slap', 'Dynamic Punch', 'Iron Tail', 'Protect', 'Swagger',
+      'Metronome',
+    ],
     novelMoves: [[],
       ['Thunder Punch']
     ],
@@ -2573,7 +2702,11 @@ export const datastore: PokemonData = {
     "eggBase": "potw-137",
     "eggGroup": "Mineral",
     "move": "Tri Attack",
-    "moveTMs": ["Hyper Beam", 'Bide', 'Thunderbolt', 'Psywave', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Tri Attack',
+      'Bide', 'Thunderbolt', 'Psywave', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'
+    ],
     "spAttack": 85,
     "spDefense": 75,
     "hp": 65,
@@ -2708,6 +2841,7 @@ export const datastore: PokemonData = {
       'Swagger', 'Mimic',
       'Protect',
       'Self-Destruct',
+      'Metronome',
     ],
     "speed": 30,
     "eggBase": "potw-143",
@@ -2836,7 +2970,12 @@ export const datastore: PokemonData = {
   "potw-150": {
     "species": "Mewtwo",
     "pokedex": "It was created by a scientist after years of horrific gene splicing and DNA engineering experiments.",
-    "moveTMs": ["Hyper Beam", 'Bide', 'Bubble Beam', 'Thunderbolt', 'Psywave', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Self-Destruct', 'Thunder Wave'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Tri Attack',
+      'Bide', 'Bubble Beam', 'Thunderbolt', 'Psywave', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Self-Destruct', 'Thunder Wave',
+      'Metronome',
+    ],
     "spDefense": 90,
     "spAttack": 154,
     "move": "Psychic",
@@ -2851,6 +2990,7 @@ export const datastore: PokemonData = {
     "pokedex": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
     "moveTMs": [
       "Hyper Beam",
+      'Tri Attack',
       'Bide',
       'Bubble Beam',
       'Thunderbolt',
@@ -2873,6 +3013,7 @@ export const datastore: PokemonData = {
       'Swords Dance',
       'Self-Destruct',
       'Thunder Wave',
+      'Metronome',
     ],
     "spDefense": 100,
     "spAttack": 100,
@@ -3268,7 +3409,10 @@ export const datastore: PokemonData = {
     "defense": 28,
     "type1": "Fairy",
     "move": "Draining Kiss",
-    moveTMs: ['Fire Blast', 'Mud-Slap', 'Rollout', 'Shadow Ball', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    moveTMs: [
+      'Fire Blast', 'Mud-Slap', 'Rollout', 'Shadow Ball', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Defense Curl',
+      'Metronome',
+    ],
   },
   "potw-174": {
     "type1": "Normal",
@@ -3291,7 +3435,17 @@ export const datastore: PokemonData = {
     "species": "Togepi",
     "pokedex": "It is considered to be a symbol of good luck. Its shell is said to be filled with happiness.",
     "move": "Fairy Wind",
-    moveTMs: ['Fire Blast', 'Mud-Slap', 'Rollout', 'Shadow Ball', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    moveTMs: [
+      'Fire Blast',
+      'Mud-Slap',
+      'Rollout',
+      'Shadow Ball',
+      'Protect',
+      'Swagger',
+      'Mimic',
+      'Defense Curl',
+      'Metronome',
+    ],
     "spDefense": 65,
     "spAttack": 40,
     "speed": 20,
@@ -3308,7 +3462,18 @@ export const datastore: PokemonData = {
     "species": "Togetic",
     "pokedex": "Although it does not flap its wings very much, it can stay up in the air as it tags along after its trainer.",
     "move": ["Dazzling Gleam", "Air Slash"],
-    "moveTMs": ["Hyper Beam", 'Fire Blast', 'Mud-Slap', 'Rollout', 'Shadow Ball', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Fire Blast',
+      'Mud-Slap',
+      'Rollout',
+      'Shadow Ball',
+      'Protect',
+      'Swagger',
+      'Mimic',
+      'Defense Curl',
+      'Metronome',
+    ],
     "speed": 40,
     "eggBase": "potw-175",
     "eggGroup": ["Flying", "Fairy"]
@@ -3472,7 +3637,12 @@ export const datastore: PokemonData = {
     "type1": "Water",
     "species": "Politoed",
     "pokedex": "When it expands its throat to croak out a tune, nearby Poliwag and Poliwhirl gather immediately.",
-    "moveTMs": ["Hyper Beam", 'Bubble Beam', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Tri Attack',
+      'Bubble Beam', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Defense Curl',
+      'Metronome',
+    ],
     "speed": 70
   },
   "potw-187": {
@@ -3539,7 +3709,10 @@ export const datastore: PokemonData = {
     "type1": "Normal",
     "species": "Aipom",
     "move": "Slam",
-    moveTMs: ['Thunderbolt', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    moveTMs: [
+      'Thunderbolt', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Protect', 'Swagger', 'Mimic', 'Defense Curl',
+      'Metronome',
+    ],
     "pokedex": "It uses its tail to hang on to tree branches. It uses its momentum to swing from one branch to another."
   },
   "potw-191": {
@@ -3676,7 +3849,11 @@ export const datastore: PokemonData = {
     "eggGroup": ["Monster", "Water 1"],
     "type2": "Psychic",
     "move": ["Water Pulse", "Psychic"],
-    "moveTMs": ["Hyper Beam", 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Tri Attack',
+      'Fire Blast', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger'
+    ],
     "spAttack": 100,
     "spDefense": 110,
     "hp": 95,
@@ -3829,7 +4006,10 @@ export const datastore: PokemonData = {
   },
   "potw-209": {
     "move": "Play Rough",
-    moveTMs: ['Thunderbolt', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    moveTMs: [
+      'Thunderbolt', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Defense Curl',
+      'Metronome',
+    ],
     "spDefense": 40,
     "spAttack": 40,
     "hp": 60,
@@ -3853,7 +4033,10 @@ export const datastore: PokemonData = {
     "eggBase": "potw-209",
     "eggGroup": ["Field", "Fairy"],
     "move": "Play Rough",
-    "moveTMs": ["Hyper Beam", 'Thunderbolt', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    "moveTMs": [
+      "Hyper Beam", 'Thunderbolt', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Defense Curl',
+      'Metronome',
+    ],
     "spAttack": 60,
     "spDefense": 60,
     "hp": 90,
@@ -3951,7 +4134,10 @@ export const datastore: PokemonData = {
     "levelTo": "potw-217",
     "species": "Teddiursa",
     "move": "Slash",
-    moveTMs: ['Earthquake', 'Mud-Slap', 'Fury Cutter', 'Rollout', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    moveTMs: [
+      'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Rollout', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Defense Curl',
+      'Metronome',
+    ],
     "pokedex": "It always licks honey. Its palm tastes sweet because of all the honey it has absorbed.",
     "speed": 40,
     "eggBase": "potw-216"
@@ -3961,7 +4147,10 @@ export const datastore: PokemonData = {
     "eggBase": "potw-216",
     "eggGroup": "Field",
     "move": "Thrash",
-    "moveTMs": ["Hyper Beam", 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Rollout', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    "moveTMs": [
+      "Hyper Beam", 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Rollout', 'Dynamic Punch', 'Protect', 'Swagger', 'Mimic', 'Defense Curl',
+      'Metronome',
+    ],
     "spAttack": 75,
     "spDefense": 75,
     "hp": 90,
@@ -4246,7 +4435,11 @@ export const datastore: PokemonData = {
     "type1": "Normal",
     "species": "Porygon2",
     "pokedex": "This manmade Pokémon evolved from the latest technology. It may have unprogrammed reactions.",
-    "moveTMs": ["Hyper Beam", 'Thunderbolt', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Tri Attack',
+      'Thunderbolt', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'
+    ],
     "speed": 60,
     "eggBase": "potw-137",
     "eggGroup": "Mineral"
@@ -4312,7 +4505,10 @@ export const datastore: PokemonData = {
   "potw-238": {
     "type2": "Psychic",
     "move": ["Powder Snow", "Confusion"],
-    moveTMs: ['Mud-Slap', 'Shadow Ball', 'Dynamic Punch', 'Icy Wind', 'Protect', 'Swagger'],
+    moveTMs: [
+      'Mud-Slap', 'Shadow Ball', 'Dynamic Punch', 'Icy Wind', 'Protect', 'Swagger',
+      'Metronome',
+    ],
     "spAttack": 85,
     "spDefense": 65,
     "hp": 45,
@@ -4364,7 +4560,10 @@ export const datastore: PokemonData = {
     "eggBase": "potw-241",
     "eggGroup": "Field",
     "move": "Body Slam",
-    "moveTMs": ["Hyper Beam", 'Bide', 'Thunderbolt', 'Earthquake', 'Mud-Slap', 'Rollout', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    "moveTMs": [
+      "Hyper Beam", 'Bide', 'Thunderbolt', 'Earthquake', 'Mud-Slap', 'Rollout', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Defense Curl',
+      'Metronome',
+    ],
     "spAttack": 40,
     "spDefense": 70,
     "hp": 95,
@@ -4382,6 +4581,7 @@ export const datastore: PokemonData = {
     "move": "Hyper Beam",
     "moveTMs": [
       "Hyper Beam",
+      'Tri Attack',
       'Thunderbolt',
       'Fire Blast',
       'Earthquake',
@@ -4392,7 +4592,8 @@ export const datastore: PokemonData = {
       'Icy Wind',
       'Protect',
       'Swagger', 'Mimic',
-      'Defense Curl'
+      'Defense Curl',
+      'Metronome',
     ],
     "speed": 55,
     "eggBase": "potw-113",
@@ -4547,7 +4748,10 @@ export const datastore: PokemonData = {
     "type1": "Psychic",
     "type2": "Grass",
     "move": ["Psychic", "Energy Ball"],
-    "moveTMs": ["Hyper Beam", 'Thunderbolt', 'Mud-Slap', 'Shadow Ball', 'Protect', 'Swagger', 'Mimic', 'Defense Curl'],
+    "moveTMs": [
+      "Hyper Beam", 'Thunderbolt', 'Mud-Slap', 'Shadow Ball', 'Protect', 'Swagger', 'Mimic', 'Defense Curl',
+      'Metronome',
+    ],
     "spAttack": 100,
     "spDefense": 100,
     "hp": 100,
@@ -4716,7 +4920,7 @@ export const datastore: PokemonData = {
       'Protect',
     ]
   },
-  /*'potw-261': {
+  'potw-261': {
     species: 'Poochyena',
     type1: 'Dark',
     pokedex: 'At first sight, POOCHYENA takes a bite at anything that moves. This POKéMON chases after prey until the victim becomes exhausted. However, it may turn tail if the prey strikes back.',
@@ -4745,7 +4949,7 @@ export const datastore: PokemonData = {
       'Protect',
       'Shadow Ball',
     ]
-  },*/
+  },
   'potw-263': {
     species: 'Zigzagoon',
     type1: 'Normal',
@@ -4895,6 +5099,7 @@ export const datastore: PokemonData = {
       'Dynamic Punch',
       'Mimic',
       'Swords Dance',
+      'Metronome',
     ]
   },*/
   /*'potw-273': {
@@ -4984,7 +5189,7 @@ export const datastore: PokemonData = {
       'Protect',
     ]
   }*/
-  /*'potw-278': {
+  'potw-278': {
     species: 'Wingull',
     type1: 'Water', type2: 'Flying',
     pokedex: 'WINGULL has the habit of carrying prey and valuables in its beak and hiding them in all sorts of locations. This POKéMON rides the winds and flies as if it were skating across the sky.',
@@ -5015,7 +5220,7 @@ export const datastore: PokemonData = {
       'Swagger',
       'Mud-Slap',
     ]
-  },*/
+  },
   'potw-280': {
     species: 'Ralts',
     type1: 'Psychic', type2: 'Fairy',
@@ -5096,7 +5301,7 @@ export const datastore: PokemonData = {
   //     'Mega Drain',
   //   ]
   // },
-  /*'potw-285': {
+  'potw-285': {
     species: 'Shroomish',
     type1: 'Grass',
     pokedex: 'SHROOMISH live in damp soil in the dark depths of forests. They are often found keeping still under fallen leaves. This POKéMON feeds on compost that is made up of fallen, rotted leaves.',
@@ -5127,7 +5332,7 @@ export const datastore: PokemonData = {
       'Swords Dance',
       'Mega Drain',
     ]
-  },*/
+  },
   /*'potw-287': {
     species: 'Slakoth',
     type1: 'Normal',
@@ -5303,7 +5508,8 @@ export const datastore: PokemonData = {
     move: ['Brick Break'],
     moveTMs: [
       'Earthquake',
-      'Protect'
+      'Protect',
+      'Metronome',
     ]
   },
   'potw-297': {
@@ -5317,6 +5523,7 @@ export const datastore: PokemonData = {
       'Hyper Beam',
       'Earthquake',
       'Protect',
+      'Metronome',
     ]
   },
   'potw-298': {
@@ -5410,6 +5617,7 @@ export const datastore: PokemonData = {
       'Mud-Slap',
       'Fury Cutter',
       'Swagger',
+      'Metronome',
     ]
   },
   'potw-303': {
@@ -5504,6 +5712,7 @@ export const datastore: PokemonData = {
       'Shadow Ball',
       'Protect',
       'Swagger',
+      'Metronome',
     ]
   },
   'potw-308': {
@@ -5522,6 +5731,7 @@ export const datastore: PokemonData = {
       'Shadow Ball',
       'Protect',
       'Swagger',
+      'Metronome',
     ]
   },
   'potw-309': {
@@ -5571,6 +5781,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Thunder Wave',
       'Iron Tail',
+      'Metronome',
     ]
   },
   'potw-312': {
@@ -5588,6 +5799,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Thunder Wave',
       'Iron Tail',
+      'Metronome',
     ]
   },
   'potw-313': {
@@ -5604,6 +5816,7 @@ export const datastore: PokemonData = {
       'Thunder Wave',
       'Mimic',
       'Shadow Ball',
+      'Metronome',
     ]
   },
   'potw-314': {
@@ -5620,13 +5833,14 @@ export const datastore: PokemonData = {
       'Thunder Wave',
       'Mimic',
       'Shadow Ball',
+      'Metronome',
     ]
-  },
+  },*/
   'potw-315': {
     species: 'Roselia',
     type1: 'Grass', type2: 'Poison',
     pokedex: `ROSELIA shoots sharp thorns as projectiles at any opponent that tries to steal the flowers on its arms. The aroma of this POKéMON brings serenity to living things.`,
-    eggBase: 'potw-315', eggGroup: ['Fairy', 'Plant'],
+    eggBase: 'potw-315', eggGroup: ['Fairy', 'Grass'],
     hp: 50, attack: 60, defense: 45, spAttack: 100, spDefense: 80, speed: 65,
     move: ['Petal Dance', 'Sludge Bomb'],
     moveTMs: [
@@ -5638,7 +5852,7 @@ export const datastore: PokemonData = {
       'Mega Drain',
       'Shadow Ball',
     ]
-  },
+  },/*
   'potw-316': {
     species: 'Gulpin',
     type1: 'Poison',
@@ -5856,6 +6070,7 @@ export const datastore: PokemonData = {
       'Dynamic Punch',
       'Mimic',
       'Shadow Ball',
+      'Metronome',
     ]
   },
   'potw-328': {
@@ -5911,7 +6126,7 @@ export const datastore: PokemonData = {
       'Protect',
     ]
   },
-  'potw-331': {
+  */'potw-331': {
     species: 'Cacnea',
     type1: 'Grass',
     pokedex: 'CACNEA lives in arid locations such as deserts. It releases a strong aroma from its flower to attract prey. When prey comes near, this POKéMON shoots sharp thorns from its body to bring the victim down.',
@@ -5946,7 +6161,7 @@ export const datastore: PokemonData = {
       'Swords Dance',
       'Mega Drain',
     ]
-  },
+  },/*
   'potw-333': {
     species: 'Swablu',
     type1: 'Normal', type2: 'Flying',
@@ -6357,6 +6572,7 @@ export const datastore: PokemonData = {
       'Shadow Ball',
       'Protect',
       'Iron Tail',
+      'Metronome',
     ]
   },
   'potw-353': {
@@ -6393,6 +6609,7 @@ export const datastore: PokemonData = {
       'Thunder Wave',
       'Shadow Ball',
       'Protect',
+      'Metronome',
     ]
   },
   'potw-355': {
@@ -6431,8 +6648,9 @@ export const datastore: PokemonData = {
       'Mimic',
       'Shadow Ball',
       'Earthquake',
+      'Metronome',
     ]
-  },
+  },*/
   'potw-357': {
     species: 'Tropius',
     type1: 'Grass', type2: 'Flying',
@@ -6451,7 +6669,7 @@ export const datastore: PokemonData = {
       'Mega Drain',
       'Earthquake',
     ]
-  },
+  },/*
   'potw-358': {
     species: 'Chimecho',
     type1: 'Psychic',
@@ -6978,6 +7196,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Shadow Ball',
       'Protect',
+      'Metronome',
     ]
   },
   'potw-386': {
