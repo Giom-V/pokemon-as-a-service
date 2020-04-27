@@ -250,6 +250,7 @@ const FORCE_CONSUME = (caster, target, move) => {
     target.heldItem.onCasterMove(caster, target, move)
     target.heldItem.onTargetMove(caster, target, move)
     target.heldItem.consumed = true
+    target.heldItemConsumed = true
     return {
       msg: [`${caster.species} ate the ${target.species}'s ${target.heldItem.name}!`]
     }
@@ -897,6 +898,17 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 1,
     power: 1,
+    type: 'Fire',
+    onBeforeMove: nop,
+    onAfterMove: BURN_25
+  },
+  'Fire Punch': {
+    name: 'Fire Punch',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.9,
     type: 'Fire',
     onBeforeMove: nop,
     onAfterMove: BURN_25
@@ -2133,6 +2145,17 @@ export const Movepool: Movepool = {
     defenseKey: 'spDefense',
     criticalHit: 1,
     power: 0.95,
+    type: 'Electric',
+    onBeforeMove: nop,
+    onAfterMove: PARALYZE_25
+  },
+  'Thunder Punch': {
+    name: 'Thunder Punch',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.9,
     type: 'Electric',
     onBeforeMove: nop,
     onAfterMove: PARALYZE_25
