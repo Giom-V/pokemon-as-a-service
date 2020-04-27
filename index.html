@@ -343,15 +343,15 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
     <div id="splash">
       <div id="bar"></div>
       <h1>Pokemon Let's Google</h1>
-      <img class='silhouette grass' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-252-ditto.png?alt=media'>
-      <img class='silhouette fire' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-255-ditto.png?alt=media'>
-      <img class='silhouette water' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-258-ditto.png?alt=media'>
+      <img class='grass' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-252.png?alt=media'>
+      <img class='fire' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-255.png?alt=media'>
+      <img class='water' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-258.png?alt=media'>
       <br>
       <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-premierball.png?alt=media'>
       <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-oran.png?alt=media'>
       <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-heartscale.png?alt=media'>
       <paper-button id='btn-login' raised style="display:none">Login to Start</paper-button>
-      <h3>v1.3.1</h3>
+      <h3>v1.3.2</h3>
       <h3>pokemon-of-the-week@google.com</h3>
     </div>
     <my-app></my-app>
@@ -412,7 +412,7 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
     </paper-dialog>
 
     <paper-dialog id="raid-dialog" modal>
-      <h1>Start Raid?</h1>
+      <h1 id="raid-dialog-head"></h1>
       <div id="raid-dialog-details"></div>
       <paper-button dialog-dismiss>
         Not Yet
