@@ -227,9 +227,14 @@ class BattleRaids extends PolymerElement {
         </p>
         <p>
             A host can only create one raid every so often, but anyone can participate
-            more frequently. Victors can receive a number of rewards and may
+            as long as they have raid passes.
+            Victors can receive a number of rewards and may
             be able to catch the Pokemon. This Pokemon can often be rarer than
             would be encountered in the wild.
+        </p>
+        <p>
+            Every player will receive 5 Raid Passes as day, and can hold up to 10 at
+            a time. They will also receive one pass when they create a raid.
         </p>
         <div id="my-raids">
           <template is="dom-if" if="[[myRaids]]">
@@ -285,7 +290,10 @@ class BattleRaids extends PolymerElement {
           </p>
         </template>
         <template is="dom-if" if="{{notInRaid}}">
-          <paper-button id="raid-join" raised on-tap="raidJoin">Join Raid</paper-button>
+          <paper-button id="raid-join" raised on-tap="raidJoin">Join Raid</paper-button><br>
+          <small>
+            This will cost {{passPrice}} passes. You have {{passCount}} passes.
+          </small>
         </template>
         <br>
         <template is="dom-repeat" items="{{playerArray}}">
@@ -301,13 +309,27 @@ class BattleRaids extends PolymerElement {
         </template>
         <br>
         <paper-button id="raid-leave" raised>Leave Raid</paper-button>
-        <paper-button id="raid-start" raised>Start Raid with Players</paper-button>
+        <template is="dom-if" if="{{hosting}}">
+          <paper-button id="raid-start" raised on-tap="raidStart">Start Raid with Players</paper-button><br>
+          <paper-button id="raid-wish" raised on-tap="raidWish">Use Wishing Piece &nbsp;&nbsp;
+            <img src$="{{wishsprite}}" width="16" />
+          </paper-button>
+          <small>
+            Use a Wishing Piece to change the encounter. You have {{wishingpiece}} pieces.
+          </small>
+          <br><br>
+        </template>
 
         <span>Species Clause is <b>ON</b></span>
         <pokemon-picker id="pokemon"></pokemon-picker>
         <item-picker id="bag"></item-picker>
         <paper-toggle-button id="ready">Ready</paper-toggle-button>
-        <paper-button raised id="raid-select">Select</paper-button>
+        <paper-button raised id="raid-select">Select</paper-button><br>
+        <template is="dom-if" if="{{notInRaid}}">
+          <small>
+            This will cost {{passPrice}} passes. You have {{passCount}} passes.
+          </small>
+        </template>
         <br><span id="picker-msg"></span>
       </div>
 
@@ -343,7 +365,8 @@ class BattleRaids extends PolymerElement {
 
   updatePokemon(data) {
     this.currentBadges = data.currentBadges;
-    this.items = data.items;
+    this.items = data.items
+    this.handlePasses()
 
     if (data.settings && data.settings.pokeindex) {
       this.currentBadges.sort()
@@ -396,6 +419,68 @@ class BattleRaids extends PolymerElement {
       join.disabled = false
     }
   }
+
+  handlePasses() {
+    if (!this.items) return
+    this.passPrice = Math.ceil(this.rating / 2)
+    this.passCount = ('raidpass' in this.items) ? this.items.raidpass : 5
+    this.wishingpiece = this.items['wishingpiece'] || 0
+    // Show pricing
+    if (this.$['raid-join']) {
+      this.$['raid-join'].disabled = this.passPrice > this.passCount
+    }
+    if (this.$['raid-wish']) {
+      this.$['raid-wish'].disabled = this.wishingpiece <= 0
+    }
+  }
+
+  raidStart() {
+    document.getElementById('raid-dialog').open()
+    document.getElementById('raid-dialog-details').innerHTML =
+      `Begin raid?`
+    document.getElementById('raid-dialog-details').innerHTML =
+      `${this.raidPlayers} / ${this.raidMax} players`
+    document.getElementById('raid-dialog-button').onclick = async _ => {
+      try {
+        this.$['raid-start'].disabled = true
+        document.getElementById('raid-dialog').close()
+        await firebase.functions().httpsCallable('raid_start')({
+          raidId: this.raidId,
+          override: this.override
+        })
+        this.$['raid-start'].disabled = false
+      } catch (e) {
+        this.$['raid-start'].disabled = false
+        this.override = true // 2-step override for readiness
+        document.getElementById('raid-dialog').open()
+        document.getElementById('raid-dialog-details').innerText = e.message
+      }
+    }
+  }
+
+  raidWish() {
+    document.getElementById('raid-dialog').open()
+    document.getElementById('raid-dialog-details').innerHTML =
+      `Use wishing piece?`
+    document.getElementById('raid-dialog-details').innerHTML =
+      `Do you want to change the encounter? This will mark all players
+      as unready and they may not be aware of this change.`
+    document.getElementById('raid-dialog-button').onclick = async _ => {
+      const raidWish = this.$.join.querySelector('#raid-wish')
+      try {
+        raidWish.disabled = true
+        document.getElementById('raid-dialog').close()
+        await firebase.functions().httpsCallable('raid_wish')({
+          raidId: this.raidId,
+        })
+        raidWish.disabled = false
+      } catch (e) {
+        raidWish.disabled = false
+        document.getElementById('raid-dialog').open()
+        document.getElementById('raid-dialog-details').innerText = e.message
+      }
+    }
+  }
   
   join(raidId) {
     // Joining the raid
@@ -409,7 +494,9 @@ class BattleRaids extends PolymerElement {
       if (data.state === 0 || data.state === 2) {
         const p = Pkmn.get(this.boss)
         this.types = `${p.type1} ${p.type2 ? ` / ${p.type2}` : ''}`
-        this.stars = '☆'.repeat(data.rating)
+        this.rating = data.rating
+        this.stars = '☆'.repeat(this.rating)
+
         this.location = data.locationLabel
         this.playerArray = Object.values(data.players).map(player => ({
           ...player,
@@ -417,10 +504,9 @@ class BattleRaids extends PolymerElement {
           itemImg: Sprite.item(player.item),
         }))
         this.notInRaid = !data.players[firebase.auth().getUid()]
+        this.hosting = firebase.auth().getUid() === data.host
+        this.handlePasses()
 
-        if (firebase.auth().getUid() !== data.host) {
-          this.$['raid-start'].style.display = 'none'
-        }
         // Enforce species clause
         // const usedSpecies = Object.values(data.players).map(plyr => plyr.species)
         // const speciesClause = Object.keys(Pkmn.datastore).filter(id =>
@@ -510,37 +596,23 @@ class BattleRaids extends PolymerElement {
     this.$['raid-select'].onclick = async () => {
       try {
         this.$['raid-select'].disabled = true
+        const ready = (() => {
+          const toggled = this.$.ready.checked
+          if (!toggled) {
+            return confirm('Are you ready for the raid?')
+          }
+          return toggled
+        })()
         await firebase.functions().httpsCallable('raid_select')({
           species: this.$.pokemon.selected,
           item: this.$.bag.selected,
-          ready: this.$.ready.checked,
+          ready,
           raidId
         })
         this.$['raid-select'].disabled = false
       } catch (e) {
         this.$['raid-select'].disabled = false
         alert(e.message)
-      }
-    }
-    this.$['raid-start'].onclick = () => {
-      document.getElementById('raid-dialog').open()
-      document.getElementById('raid-dialog-details').innerHTML = `
-        ${this.raidPlayers} / ${this.raidMax} players`
-      document.getElementById('raid-dialog-button').onclick = async _ => {
-        try {
-          this.$['raid-start'].disabled = true
-          document.getElementById('raid-dialog').close()
-          await firebase.functions().httpsCallable('raid_start')({
-            raidId,
-            override: this.override
-          })
-          this.$['raid-start'].disabled = false
-        } catch (e) {
-          this.$['raid-start'].disabled = false
-          this.override = true // 2-step override for readiness
-          document.getElementById('raid-dialog').open()
-          document.getElementById('raid-dialog-details').innerText = e.message
-        }
       }
     }
     this.$['raid-leave'].onclick = async () => {
@@ -562,6 +634,7 @@ class BattleRaids extends PolymerElement {
     this.db = firebase.firestore();
     this.raidId = ''
     this.types = ''
+    this.wishsprite = Sprite.item('wishingpiece')
 
     for (let i = 1; i <= 5; i++) {
       this.$[`raid-create-${i}`].onclick = async () => {

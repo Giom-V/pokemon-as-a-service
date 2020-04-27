@@ -37,6 +37,7 @@ import {execute, ExecuteLog, Pokemon,
   PRIZES_BALLS_C, PRIZES_TYPE_GSC_BERRY, PRIZES_TYPE_GSC_BERRY_B,
   PRIZES_TYPE_ITEMS_A,PRIZES_TYPE_ITEMS_B, PRIZES_TYPE_GSC_HOLD, BattleOptions, PRIZES_TMS_RB, PRIZES_TMS_GS
 } from './battle-frontier-2'
+import { RuntimeOptions } from 'firebase-functions';
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 
@@ -263,10 +264,80 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     state: CREATED
   }
   const raidId = await db.collection('raids').add(entry)
+  // Give raid pass
+  await db.runTransaction(async transaction => {
+    // Raid pass
+    const ref = db.collection('users').doc(host)
+    const user = await transaction.get(ref)
+    const {items} = user.data()
+    if (items.raidpass && items.raidpass > 10) {
+      items.raidpass++
+    } else if (items.raidpass) {
+      items.raidpass = Math.min(items.raidpass + 1, 10)
+    } else {
+      items.raidpass = 1
+    }
+    await transaction.update(ref, {items})
+  })
   return {
     raidId: raidId.id,
     boss
   }
+})
+
+exports.raid_wish = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {raidId} = data
+  const doc = await db.collection('raids').doc(raidId).get()
+  const raid = doc.data() as DbRaid
+
+  if (raid.host !== userId) {
+    throw new functions.https.HttpsError('failed-precondition',
+        `You cannot wish when it is not your raid`)
+  }
+
+  const ref = db.collection('users').doc(userId)
+  let user
+  // Check user wishing pieces and update
+  await db.runTransaction(async transaction => {
+    // Raid pass
+    user = await transaction.get(ref)
+    const {items} = user.data()
+    if (items.wishingpiece && items.wishingpiece > 0) {
+      items.wishingpiece--
+    } else {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You do not have a wishing piece`)
+    }
+    await transaction.update(ref, {items})
+  })
+
+  // Reselect boss
+  const {boss} = raid
+  // Get player current location
+  const hostLocation = user.data().location || 'US-MTV'
+  const locationDoc = await db.collection('locations').doc(hostLocation).get()
+  const location = locationDoc.data() as LocationDoc
+  const newboss = (() => {
+    let nextBoss: RaidBoss = {
+      species: boss
+    }
+    while (nextBoss.species === boss) {
+      nextBoss = getRaidBoss(raid.rating, location, user.data().hiddenItemsFound)
+    }
+    return nextBoss
+  })()
+
+  // Nobody is ready for this
+  Object.keys(raid.players).forEach(key => {
+    raid.players[key].ready = false
+  })
+  // Update raid
+  await db.collection('raids').doc(raidId).update({
+    boss: newboss.species,
+    players: raid.players,
+    timestampLastUpdated: FieldValue.serverTimestamp()
+  })
 })
 
 const EXPIRY_TIME = 1000 * 60 * 60 * 24 * 3 // Start within 3 days!
@@ -292,41 +363,28 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       'This raid has expired')
   }
 
+  const raidPrice = Math.ceil(raid.rating / 2)
   if (species === 'null') {
     // Leave room
     delete raid.players[userId]
     await db.collection('raids').doc(raidId).update({
       'players': raid.players
     })
+    // Return raid passes
+    await db.runTransaction(async transaction => {
+      // Raid pass
+      const ref = db.collection('users').doc(userId)
+      const user = await transaction.get(ref)
+      const {items} = user.data()
+      if (items.raidpass) {
+        items.raidpass += raidPrice
+      } else {
+        items.raidpass = raidPrice
+      }
+      await transaction.update(ref, {items})
+    })
     return 'ok'
   }
-
-  // Only check for raid passes if the user wants to join for the first time
-  if (!raid.players[userId]) {
-    // Check user-based cooldown
-    const userRaids = await db.collection('raids')
-      .where('timestamp', '<', raid.timestampLastUpdated) // Do not get current raid
-      .where(`playerList`, 'array-contains', userId)
-      .orderBy('timestamp', 'desc')
-      .limit(1)
-      .get()
-  
-    if (!userRaids.empty) {
-      // Get last raid by player
-      const cooldown = 60 * 60 * raid.rating // X hours ago
-      const lastUserRaid = userRaids.docs[0]
-      const {host, timestampLastUpdated} = lastUserRaid.data()
-      if (lastUserRaid.id !== raidId && host !== raid.host && userId !== raid.host) {
-        const timeDiff = (Date.now() - timestampLastUpdated.toMillis()) / 1000
-        if (timeDiff < cooldown) {
-          const minutes = Math.ceil((cooldown - timeDiff) / 60) // Seconds -> minutes
-          throw new functions.https.HttpsError('failed-precondition',
-            `You have no more raid passes. You can get another in ${minutes} minutes`)
-        }
-      }
-    }
-  }
-
 
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as UserDoc
@@ -385,6 +443,27 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('failed-precondition',
         `The raid cannot handle any more players`)
     }
+  }
+
+  // Check for raid passes - Final check
+  if (userId !== raid.host && !(userId in raid.players)) {
+    await db.runTransaction(async transaction => {
+      // Raid pass
+      const ref = db.collection('users').doc(userId)
+      const user = await transaction.get(ref)
+      const {items} = user.data()
+      if (!('raidpass' in items)) {
+        // This player has not even conceived of raid passes yet
+        // Allow them to participate with backwards compat
+        items.raidpass = 5 - raidPrice // Give them some to start with
+      } else if (items.raidpass >= raidPrice) {
+        items.raidpass -= raidPrice
+      } else {
+        throw new functions.https.HttpsError('failed-precondition',
+          `You do not have the necessary ${raidPrice} number of raid passes`)
+      }
+      await transaction.update(ref, {items})
+    })
   }
 
   if (item) {
@@ -682,4 +761,39 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   })
 
   return { result }
+})
+
+// Run daily
+const raidDispenseRuntime = {
+  timeoutSeconds: 540,
+  memory: '1GB'
+} as RuntimeOptions
+exports.raid_dispense = functions.runWith(raidDispenseRuntime)
+    .pubsub.schedule('0 0 */1 * *').onRun(async _ => {
+
+  const querySnapshot = await db.collection('users').get()
+  const itemUpdatePromises = []
+  for (const doc of querySnapshot.docs) {
+    if (doc.id.startsWith('npc')) {
+      // This is a virtual user, mostly used for testing and GTS
+      continue;
+    }
+    const {items} = doc.data();
+    if (items.raidpass && items.raidpass > 10) {
+      // Do not change, allowing one to theoretically have many
+    } else if (items.raidpass) {
+      // Do not let players get more than 10 in total
+      items.raidpass = Math.min(items.raidpass + 5, 10)
+    } else {
+      items.raidpass = 5
+    }
+    try {
+      const promise = db.collection('users').doc(doc.id).update({ items })
+      itemUpdatePromises.push(promise)
+    } catch (e) {
+      console.error(e)
+    }
+  }
+  await Promise.all(itemUpdatePromises)
+  return 'Dispensed Raid Passes'
 })
