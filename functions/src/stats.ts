@@ -27,6 +27,7 @@ const itemColumns = [
   'oran', 'sitrus', 'cheri', 'chesto', 'rawst', 'aspear', 'pecha', 'lum',
   'leppa', 'persim',
   'seaincense', 'laxincense',
+  'raidpass', 'wishingpiece',
   'tm-Hyper Beam', 'tr-String Shot',
 ]
 
@@ -36,9 +37,9 @@ function getItemStats(userDocs: FirebaseFirestore.QueryDocumentSnapshot<Firebase
     const {items} = user.data()
     Object.keys(items).forEach(item => {
       if (itemMap.has(item)) {
-        itemMap.set(item, itemMap.get(item) + items[item])
+        itemMap.set(item, parseInt(itemMap.get(item)) + parseInt(items[item]))
       } else {
-        itemMap.set(item, items[item])
+        itemMap.set(item, parseInt(items[item]))
       }
     })
   })
@@ -55,7 +56,7 @@ for (let i = 97; i <= 122; i++) {
 }
 pokeColumns.push('potw-201-!', 'potw-201-?')
 
-const pokemonFormTypes = ['', '-shiny']
+const pokemonFormTypes = ['', '-shiny', '-var1', '-shiny-var1']
 for (let i = 97; i <= 122; i++) {
   // Unown A - Z
   pokemonFormTypes.push(`-${String.fromCharCode(i)}`)
