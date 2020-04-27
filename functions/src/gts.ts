@@ -628,7 +628,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       console.log(`${tradeId} - Updating seller adventure log`)
       // Check size and make amends
       const {entriesCreated} = sellerAdventureLog.data()
-      if (entriesCreated.length > 2500) {
+      if (entriesCreated && entriesCreated.length > 2500) {
         console.log(`${tradeId} - Amend ${sellerDoc.id} GTS for ${entriesCreated.length} created items`)
         // Amend this
         const speciesIds = []
