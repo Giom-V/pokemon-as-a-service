@@ -103,11 +103,22 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
     if (location.region === 'North America' && johto) {
       list.push('potw-204', 'potw-204') // Pineco
     }
-    if (location.terrain === 'Forest' && johto) {
-      list.push('potw-234', 'potw-234') // Stantler
+    if ((location.terrain === 'Bay' || location.terrain === 'Beach') && hoenn) {
+      list.push('potw-278', 'potw-278') // Wingull
     }
-    if (location.terrain === 'Rainforest' && johto) {
-      list.push('potw-190', 'potw-190') // Aipom
+    if (location.terrain === 'Forest') {
+      if (johto) {
+        list.push('potw-234', 'potw-234') // Stantler
+      }
+      if (hoenn) {
+        list.push('potw-285', 'potw-285') // Shroomish
+      }
+    }
+    if (location.terrain === 'Gardens' && johto) {
+      list.push('potw-187', 'potw-187') // Hoppip
+    }
+    if (location.terrain === 'Grasslands' && johto) {
+      list.push('potw-179', 'potw-179') // Mareep
     }
     if (location.terrain === 'Mountain') {
       list.push('potw-081', 'potw-081') // Magnemite
@@ -115,11 +126,11 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
     if (location.terrain === 'Oceanic') {
       list.push('potw-086', 'potw-086') // Seel
     }
-    if (location.terrain === 'Grasslands' && johto) {
-      list.push('potw-179', 'potw-179') // Mareep
+    if (location.terrain === 'Rainforest' && johto) {
+      list.push('potw-190', 'potw-190') // Aipom
     }
-    if (location.terrain === 'Gardens' && johto) {
-      list.push('potw-187', 'potw-187') // Hoppip
+    if (location.terrain === 'Rural' && hoenn) {
+      list.push('potw-261', 'potw-261') // Poochyena
     }
     if (location.terrain === 'Urban') {
       list.push('potw-088', 'potw-088') // Grimer
@@ -243,20 +254,35 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
     if (location.region === 'Asia') {
       list.push('potw-119', 'potw-119') // Seaking
     }
-    if (location.terrain === 'Oceanic') {
-      list.push('potw-087', 'potw-087') // Dewgong
+    if ((location.terrain === 'Bay' || location.terrain === 'Beach') && hoenn) {
+      list.push('potw-279', 'potw-279') // Pelipper
     }
     if (location.terrain === 'Desert') {
       list.push('potw-028', 'potw-028') // Sandslash
+      if (hoenn) {
+        list.push('potw-331', 'potw-331') // Cacnea
+      }
+    }
+    if (location.terrain === 'Gardens' && hoenn) {
+      list.push('potw-315', 'potw-315') // Roselia
     }
     if (location.terrain === 'Forest') {
       list.push('potw-083', 'potw-083') // Farfetch'd
+      if (hoenn) {
+        list.push('potw-286', 'potw-286') // Breloom
+      }
+    }
+    if (location.terrain === 'Oceanic') {
+      list.push('potw-087', 'potw-087') // Dewgong
+      if (johto) {
+        list.push('potw-226', 'potw-226') // Mantine
+      }
+    }
+    if (location.terrain === 'Rural' && hoenn) {
+      list.push('potw-262', 'potw-262') // Mightyena
     }
     if (location.terrain === 'Tropical') {
       list.push('potw-012', 'potw-012') // Butterfree
-    }
-    if (location.terrain === 'Oceanic' && johto) {
-      list.push('potw-226', 'potw-226') // Mantine
     }
   }
   return {
@@ -343,14 +369,23 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     list.push('potw-225') // Delibird
   }
   if (location) {
+    if (location.forecast === 'Diamond Dust') {
+      list.push('potw-132', 'potw-132') // Ditto
+    }
     if (location.forecast === 'Heat Wave') {
       list.push('potw-126', 'potw-126') // Magmar
     }
     if (location.forecast === 'Snow') {
       list.push('potw-124', 'potw-124') // Jynx
     }
+    if (location.forecast === 'Snow' || location.forecast === 'Diamond Dust') {
+      list.push('potw-225', 'potw-225') // Delibird
+    }
     if (location.forecast === 'Thunderstorm') {
       list.push('potw-125', 'potw-125') // Electabuzz
+    }
+    if (location.region === 'Australia / New Zealand' && location.forecast === 'Cloudy') {
+      list.push('potw-115', 'potw-115') // Kangaskhan
     }
     if (location.region === 'North Europe') {
       list.push('potw-122', 'potw-122') // Mr. Mime
@@ -358,14 +393,11 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     if (location.region === 'Pacific Islands' && johto) {
       list.push('potw-171', 'potw-171') // Lanturn
     }
-    if (location.terrain === 'Rural' && johto) {
-      list.push('potw-200', 'potw-200') // Misdreavus
+    if (location.terrain === 'Desert' && hoenn) {
+      list.push('potw-332', 'potw-332') // Cacturne
     }
     if (location.terrain === 'Forest') {
       list.push('potw-123', 'potw-123') // Scyther
-    }
-    if (location.forecast === 'Snow' || location.forecast === 'Diamond Dust') {
-      list.push('potw-225', 'potw-225') // Delibird
     }
     if (location.terrain === 'Mountain' && location.forecast === 'Sandstorm' && johto) {
       list.push('potw-248', 'potw-248') // Tyranitar
@@ -373,11 +405,11 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     if (location.terrain === 'Oceanic' && location.forecast === 'Fog') {
       list.push('potw-149', 'potw-149') // Dragonite
     }
-    if (location.region === 'Australia / New Zealand' && location.forecast === 'Cloudy') {
-      list.push('potw-115', 'potw-115') // Kangaskhan
+    if (location.terrain === 'Rural' && johto) {
+      list.push('potw-200', 'potw-200') // Misdreavus
     }
-    if (location.forecast === 'Diamond Dust') {
-      list.push('potw-132', 'potw-132') // Ditto
+    if (location.terrain === 'Tropical' && hoenn) {
+      list.push('potw-357', 'potw-357') // Tropius
     }
   }
   return {
