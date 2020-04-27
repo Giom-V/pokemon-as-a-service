@@ -608,11 +608,11 @@ export const PRIZES_TYPE_GSC_BERRY_B = ['lum', 'sitrus']
 const PRIZES_TYPE_ITEMS = [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B]
 
 export const PRIZES_TMS_RB = [
-  'tm-Hyper Beam',
+  'tm-Hyper Beam', 'tm-Tri Attack',
   'tm-Bide', 'tm-Bubble Beam', 'tm-Thunderbolt', 'tm-Mega Drain',
   'tm-Sludge', 'tm-Psywave', 'tm-Fire Blast', 'tm-Earthquake',
   'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
-  'tr-Thunder Wave',
+  'tr-Thunder Wave', 'tr-Metronome',
 ]
 
 export const PRIZES_TMS_GS = [
