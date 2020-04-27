@@ -37,7 +37,7 @@ export class Badge {
             res += badge.form.substring(0, 1).toUpperCase() + badge.form.substring(1);
         }
         if (badge.variant) {
-            const superscripts = ['⁰', '¹', '²', '³', '⁴'];
+            const superscripts = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
             res += `${superscripts[badge.variant]}`;
         }
         return res;
@@ -78,10 +78,10 @@ export class Badge {
         for (const badgeString of badgeList) {
             const badge = Badge.toBadge(badgeString);
             if (species.form.length > 0 && species.form !== badge.form) {
-                return false;
+                continue;
             }
             if (badge.variant && species.variant !== badge.variant) {
-                return false;
+                continue;
             }
             if (species.id === badge.id && species.shiny === badge.shiny) {
                 return true;
