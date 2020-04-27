@@ -29,7 +29,7 @@ const itemTechnicalMachine = (move: string) => {
       } else {
         caster.movePrimary = [Movepool[move], caster.movePrimary]
       }
-      return { msg: [] }
+      return { msg: [`${caster.species} learned the move ${move}`] }
     },
     onCasterMove: nop,
     onTargetMove: nop,
@@ -54,16 +54,19 @@ const itemTechnicalRecord = (move) => {
       }
 
       // Overwrite the move
-      caster.heldItemConsumed = true
       caster.movePrimary = Movepool[move]
-      return { msg: [] }
+      return {
+        msg: [`${caster.species} learned the move ${move}`]
+      }
     },
     onCasterMove: nop,
     onTargetMove: nop,
     onTurnEnd: (caster) => {
-      if (!caster.heldItemConsumed) return { msg: [] }
+      console.log('Turn end for TM/R', move, caster.heldItemConsumed, caster.heldItemTotallyConsumed)
+      if (caster.heldItemConsumed) return { msg: [] }
       if (caster.heldItemTotallyConsumed) return { msg: [] }
       // Reset moves
+      caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
       caster.movePrimary = (() => {
         if (Array.isArray(caster.move)) {
@@ -72,6 +75,7 @@ const itemTechnicalRecord = (move) => {
           return Movepool[caster.move] || Movepool.Tackle
         }
       })()
+      console.log('Revert to moves', caster.movePrimary)
       const msg = [randomItem(breakages)]
       return { msg }
     },
@@ -573,6 +577,7 @@ export const Inventory: Inventory = {
   },
   /** TMs */
   'tm-Hyper Beam': itemTechnicalMachine('Hyper Beam'),
+  'tm-Tri Attack': itemTechnicalMachine('Tri Attack'),
   'tm-Bide': itemTechnicalMachine('Bide'),
   'tm-Bubble Beam': itemTechnicalMachine('Bubble Beam'),
   'tm-Thunderbolt': itemTechnicalMachine('Thunderbolt'),
@@ -598,4 +603,5 @@ export const Inventory: Inventory = {
   'tr-Mimic': itemTechnicalRecord('Mimic'),
   'tr-Self-Destruct': itemTechnicalRecord('Self-Destruct'),
   'tr-Thunder Wave': itemTechnicalRecord('Thunder Wave'),
+  'tr-Metronome': itemTechnicalRecord('Metronome'),
 }
