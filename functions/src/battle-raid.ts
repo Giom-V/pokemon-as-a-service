@@ -158,7 +158,7 @@ const forecastBoss = {
     species: 'potw-124-var1', // Jynx
   }],
   Thunderstorm: [{
-    species: 'potw-124-var1' // Electabuzz
+    species: 'potw-125-var1' // Electabuzz
   }],
   Sunny: []
 }
@@ -183,12 +183,12 @@ const getRaidBoss = (rating: number, location: LocationDoc, charms: string[]): R
   const johto = charms.includes(CATCH_CHARM_RBY)
   const hoenn = charms.includes(CATCH_CHARM_GSC)
   if (rating >= 1 && rating <= 3 && johto) {
-    // allBosses.push(...regionBoss[location.region])
+    allBosses.push(...regionBoss[location.region])
   }
   if (rating === 3 || rating === 4) {
     allBosses.push(...forecastBoss[location.forecast])
   }
-  if (rating === 3 || rating === 4) {
+  if (rating >= 3 && rating <= 4 && hoenn) {
     // allBosses.push(...terrainBoss[location.terrain])
   }
   if (!allBosses || !allBosses.length) {
@@ -370,48 +370,51 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     await db.collection('raids').doc(raidId).update({
       'players': raid.players
     })
-    // Return raid passes
-    await db.runTransaction(async transaction => {
-      // Raid pass
-      const ref = db.collection('users').doc(userId)
-      const user = await transaction.get(ref)
-      const {items} = user.data()
-      if (items.raidpass) {
-        items.raidpass += raidPrice
-      } else {
-        items.raidpass = raidPrice
-      }
-      await transaction.update(ref, {items})
-    })
+    if (userId !== raid.host) {
+      // Return raid passes
+      await db.runTransaction(async transaction => {
+        // Raid pass
+        const ref = db.collection('users').doc(userId)
+        const user = await transaction.get(ref)
+        const {items} = user.data()
+        if (items.raidpass) {
+          items.raidpass += raidPrice
+        } else {
+          items.raidpass = raidPrice
+        }
+        await transaction.update(ref, {items})
+      })
+    }
     return 'ok'
   }
 
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as UserDoc
 
-
   if (species === 'first') {
     // Join raid quickly
     species = user.currentBadges[0]
+  } else {
+    // User selected a real Pokemon, do checks
+    if (!user.currentBadges.includes(species)) {
+      throw new functions.https.HttpsError('not-found',
+        `You do not have that Pokemon ${species}`)
+    }
+    // Check items
+    if (item && (!user.items[item] || user.items[item] <= 0)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You don't have the item ${item}`)
+    }
+  
+    const activatedSpeciesClause = Object.entries(raid.players)
+      .filter(([key, plyr]) =>
+        Badge.toSprite(plyr.species) === Badge.toSprite(species) && key !== userId)
+    if (activatedSpeciesClause.length) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You cannot select species ${species} for this raid (Species Clause)`)
+    }
   }
 
-  if (!user.currentBadges.includes(species)) {
-    throw new functions.https.HttpsError('not-found',
-      `You do not have that Pokemon ${species}`)
-  }
-  // Check items
-  if (item && (!user.items[item] || user.items[item] <= 0)) {
-    throw new functions.https.HttpsError('failed-precondition',
-      `You don't have the item ${item}`)
-  }
-
-  const activatedSpeciesClause = Object.entries(raid.players)
-    .filter(([key, plyr]) =>
-      Badge.toSprite(plyr.species) === Badge.toSprite(species) && key !== userId)
-  if (activatedSpeciesClause.length) {
-    throw new functions.https.HttpsError('failed-precondition',
-      `You cannot select species ${species} for this raid (Species Clause)`)
-  }
 
   /**
    * Set the room size as a function of rating

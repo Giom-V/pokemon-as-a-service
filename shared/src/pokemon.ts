@@ -496,6 +496,9 @@ export const datastore: PokemonData = {
     "pokedex": "It is rumored that the ferocious warning markings on its belly differ from area to area.",
     "move": "Gunk Shot",
     "moveTMs": ["Hyper Beam", 'Bide', 'Mega Drain', 'Earthquake', 'Protect', 'Swagger'],
+    novelMoves: [[],
+      ['Rock Slide']
+    ],
     "speed": 80,
     "eggBase": "potw-023",
     "eggGroup": ["Field", "Dragon"]
@@ -1635,6 +1638,9 @@ export const datastore: PokemonData = {
       'Tri Attack',
       'Bide', 'Bubble Beam', 'Psywave', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'
     ],
+    novelMoves: [[],
+      ['Shadow Ball']
+    ],
     "spAttack": 100,
     "spDefense": 80,
     "hp": 95,
@@ -1983,6 +1989,9 @@ export const datastore: PokemonData = {
     "eggGroup": "Water 3",
     "move": "Crabhammer",
     "moveTMs": ["Hyper Beam", 'Bide', 'Bubble Beam', 'Mud-Slap', 'Fury Cutter', 'Icy Wind', 'Protect', 'Swagger', 'Mimic', 'Swords Dance'],
+    novelMoves: [[],
+      ['Brick Break']
+    ],
     "spAttack": 50,
     "spDefense": 50,
     "hp": 55,
@@ -2322,7 +2331,8 @@ export const datastore: PokemonData = {
       'Dynamic Punch',
       'Iron Tail',
       'Icy Wind',
-      'Protect', 'Swagger'
+      'Protect',
+      'Swagger',
     ],
     novelMoves: [[],
       ['Fire Punch']
@@ -2396,6 +2406,9 @@ export const datastore: PokemonData = {
     "species": "Seaking",
     "pokedex": "In the autumn spawning season, they can be seen swimming powerfully up rivers and creeks.",
     "moveTMs": ["Hyper Beam", 'Bide', 'Bubble Beam', 'Icy Wind', 'Protect', 'Swagger'],
+    novelMoves: [[],
+      ['Megahorn']
+    ],
     "speed": 68
   },
   "potw-120": {
@@ -3382,6 +3395,9 @@ export const datastore: PokemonData = {
     "type2": "Electric",
     "move": ["Hydro Pump", "Thunderbolt"],
     "moveTMs": ["Hyper Beam", 'Protect', 'Swagger', 'Mimic', 'Thunder Wave'],
+    novelMoves: [[],
+      ['Ice Beam']
+    ],
     "spAttack": 76,
     "spDefense": 76
   },
@@ -3854,6 +3870,9 @@ export const datastore: PokemonData = {
       'Tri Attack',
       'Fire Blast', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Protect', 'Swagger'
     ],
+    novelMoves: [[],
+      ['Shadow Ball']
+    ],
     "spAttack": 100,
     "spDefense": 110,
     "hp": 95,
@@ -3955,7 +3974,10 @@ export const datastore: PokemonData = {
     "species": "Forretress",
     "pokedex": "Usually found hanging on to a fat tree trunk. It shoots out bits of its shell when it sees action.",
     "move": ["Bug Bite", "Gyro Ball"],
-    "moveTMs": ["Hyper Beam", 'Bide', 'Earthquake', 'Rollout', "String Shot", 'Protect', 'Swagger', 'Mimic', 'Defense Curl', 'Self-Destruct']
+    "moveTMs": ["Hyper Beam", 'Bide', 'Earthquake', 'Rollout', "String Shot", 'Protect', 'Swagger', 'Mimic', 'Defense Curl', 'Self-Destruct'],
+    novelMoves: [[],
+      ['Rock Slide']
+    ],
   },
   "potw-206": {
     "move": "Tackle",
