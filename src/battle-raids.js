@@ -441,16 +441,17 @@ class BattleRaids extends PolymerElement {
     document.getElementById('raid-dialog-details').innerHTML =
       `${this.raidPlayers} / ${this.raidMax} players`
     document.getElementById('raid-dialog-button').onclick = async _ => {
+      const raidStart = this.$.join.querySelector('#raid-start')
       try {
-        this.$['raid-start'].disabled = true
+        raidStart.disabled = true
         document.getElementById('raid-dialog').close()
         await firebase.functions().httpsCallable('raid_start')({
           raidId: this.raidId,
           override: this.override
         })
-        this.$['raid-start'].disabled = false
+        raidStart.disabled = false
       } catch (e) {
-        this.$['raid-start'].disabled = false
+        raidStart.disabled = false
         this.override = true // 2-step override for readiness
         document.getElementById('raid-dialog').open()
         document.getElementById('raid-dialog-details').innerText = e.message
