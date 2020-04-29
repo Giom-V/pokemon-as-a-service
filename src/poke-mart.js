@@ -154,10 +154,10 @@ class PokeMart extends PolymerElement {
     }, {
       title: 'TMs',
       key: 'tms'
-    }, /*{
+    }, {
       title: 'TRs',
       key: 'trs'
-    } */]
+    }]
 
     const categoriesSell = [{
       title: 'Pokeballs',
@@ -240,7 +240,7 @@ class PokeMart extends PolymerElement {
           img.src = Sprite.item(el.dataset.key)
           const ctx = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}-ctx`)
           ctx.innerHTML = `In bag: <b>Pokeball x${this.items.pokeball}</b>
-            - <b>${ITEMS[el.dataset.key].label} x${this.items[el.dataset.key]}</b>`
+            - <b>${ITEMS[el.dataset.key].label} x${this.items[el.dataset.key] || 0}</b>`
           button.onclick = () => {
             button.disabled = true
             this.exchange(el.dataset.key, input.value)
@@ -291,7 +291,7 @@ class PokeMart extends PolymerElement {
         img.src = Sprite.item(el.dataset.key)
         const ctx = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}-ctx`)
           ctx.innerHTML = `In bag: 
-          <b>${ITEMS[el.dataset.key].label} x${this.items[el.dataset.key]}</b>
+          <b>${ITEMS[el.dataset.key].label} x${this.items[el.dataset.key] || 0}</b>
           - <b>Pokeball x${this.items.pokeball}</b>`
         button.onclick = () => {
           button.disabled = true
@@ -357,12 +357,12 @@ class PokeMart extends PolymerElement {
 
   exchange(type, count) {
     return firebase.functions().httpsCallable('exchange')({ type, count })
-      .then(() => { this.updateMartItems() })
+      .then(() => { })
   }
 
   exchangeInverse(type, count) {
     return firebase.functions().httpsCallable('exchange_inverse')({ type, count })
-      .then(() => { this.updateMartItems() })
+      .then(() => { })
   }
 
   ready() {
