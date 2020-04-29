@@ -217,7 +217,17 @@ const ITEMS_OTHER: ItemList = {
     label: 'Lax Incense',
     category: 'items',
     buy: 0, sell: 12
-  }
+  },
+  raidpass: {
+    label: 'Raid Pass',
+    category: 'items',
+    buy: 200, sell: 0,
+  },
+  wishingpiece: {
+    label: 'Wishing Piece',
+    category: 'items',
+    buy: 100, sell: 1,
+  },
 }
 
 const BERRY = (label): Item => {
@@ -328,18 +338,18 @@ const ITEMS_MOVES: ItemList = {
   //   category: 'tms',
   //   buy: 40, sell: 20
   // },
-  // 'tm-Egg Bomb': {
-  //   label: 'TM-002 Egg Bomb',
+  // 'tm-Ice Punch': {
+  //   label: 'TM-002 Ice Punch',
   //   category: 'tms',
   //   buy: 40, sell: 20
   // },
-  // 'tm-Swift': {
-  //   label: 'TM-003 Swift',
+  // 'tm-Thunder Punch': {
+  //   label: 'TM-003 Thunder Punch',
   //   category: 'tms',
   //   buy: 40, sell: 20
   // },
-  // 'tm-Rock Slide': {
-  //   label: 'TM-004 Rock Slide',
+  // 'tm-Fire Punch': {
+  //   label: 'TM-004 Fire Punch',
   //   category: 'tms',
   //   buy: 40, sell: 20
   // },
@@ -353,11 +363,11 @@ const ITEMS_MOVES: ItemList = {
   //   category: 'tms',
   //   buy: 40, sell: 20
   // },
-  // 'tm-Tri-Attack': {
-  //   label: 'TM-007 Tri-Attack',
-  //   category: 'tms',
-  //   buy: 40, sell: 20
-  // },
+  'tm-Tri Attack': {
+    label: 'TM-007 Tri Attack',
+    category: 'tms',
+    buy: 40, sell: 20
+  },
   // 'tm-Double-Edge': {
   //   label: 'TM-008 Double-Edge',
   //   category: 'tms',
@@ -463,13 +473,13 @@ const ITEMS_MOVES: ItemList = {
     category: 'tms',
     buy: 0, sell: 20
   },
-  // 'tm-Ice Punch': {
-  //   label: 'TM-029 Ice Punch',
+  // 'tm-Egg Bomb': {
+  //   label: 'TM-029 Egg Bomb',
   //   category: 'tms',
   //   buy: 40, sell: 20
   // },
-  // 'tm-Thunder Punch': {
-  //   label: 'TM-030 Thunder Punch',
+  // 'tm-Swift': {
+  //   label: 'TM-030 Swift',
   //   category: 'tms',
   //   buy: 40, sell: 20
   // },
@@ -513,8 +523,8 @@ const ITEMS_MOVES: ItemList = {
   //   category: 'tms',
   //   buy: 0, sell: 20
   // },
-  // 'tm-Fire Punch': {
-  //   label: 'TM-039 Fire Punch',
+  // 'tm-Rock Slide': {
+  //   label: 'TM-039 Rock Slide',
   //   category: 'tms',
   //   buy: 40, sell: 20
   // },
@@ -563,11 +573,11 @@ const ITEMS_MOVES: ItemList = {
     category: 'trs',
     buy: 0, sell: 10
   },
-  // 'tr-Metronome': {
-  //   label: 'TR-008 Metronome',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
+  'tr-Metronome': {
+    label: 'TR-008 Metronome',
+    category: 'trs',
+    buy: 16, sell: 8,
+  },
   // 'tr-Hypnosis': {
   //   label: 'TR-009 Hypnosis',
   //   category: 'trs',
@@ -675,6 +685,11 @@ const ITEMS_MOVES: ItemList = {
   // },
   // 'tr-Flatter': {
   //   label: 'TR-030 Flatter',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Nasty Plot': {
+  //   label: 'TR-031 Nasty Plot',
   //   category: 'trs',
   //   buy: 16, sell: 8,
   // },
