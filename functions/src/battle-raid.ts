@@ -8,6 +8,7 @@ interface DbRaid {
       item?: string
     }
   },
+  playerList: string[],
   timestamp: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
   timestampLastUpdated: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
   boss: string
@@ -30,10 +31,11 @@ import { randomItem } from './utils'
 import { Badge } from './badge';
 import * as Pkmn from './pokemon'
 import { UserDoc, LocationDoc, PokemonDoc } from './db-types';
-import { MAGNETTRAIN_PASS, SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './game-config';
+import { SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './game-config';
 import { Movepool } from './battle/movepool';
 import { Inventory } from './battle/inventory';
-import {execute, ExecuteLog, Pokemon,
+import {Pokemon} from './battle/types'
+import {execute, ExecuteLog,
   PRIZES_BALLS_C, PRIZES_TYPE_GSC_BERRY, PRIZES_TYPE_GSC_BERRY_B,
   PRIZES_TYPE_ITEMS_A,PRIZES_TYPE_ITEMS_B, PRIZES_TYPE_GSC_HOLD, BattleOptions, PRIZES_TMS_RB, PRIZES_TMS_GS
 } from './battle-frontier-2'
@@ -251,9 +253,18 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
       `Unable to get a raid boss for a ${rating}-star raid. ` +
       `Boss ${boss} does not exist.`)
   }
+  // Create a raid object
+  // Auto-enroll host
   const entry: DbRaid = {
     host,
-    players: {},
+    players: {
+      [host]: {
+        ldap: host,
+        ready: false,
+        species: hostData.currentBadges[0],
+      }
+    },
+    playerList: [host],
     timestamp: FieldValue.serverTimestamp(),
     timestampLastUpdated: FieldValue.serverTimestamp(),
     rating,
@@ -364,14 +375,17 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   }
 
   const raidPrice = Math.ceil(raid.rating / 2)
-  if (species === 'null') {
+  if (species === 'null' && raid.players[userId]) {
     // Leave room
     delete raid.players[userId]
+    const playerList = Object.keys(raid.players)
     await db.collection('raids').doc(raidId).update({
-      'players': raid.players
+      'players': raid.players,
+      playerList,
+      timestampLastUpdated: FieldValue.serverTimestamp()
     })
     if (userId !== raid.host) {
-      // Return raid passes
+      // Return raid passes if you are not hosting
       await db.runTransaction(async transaction => {
         // Raid pass
         const ref = db.collection('users').doc(userId)
@@ -386,6 +400,8 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       })
     }
     return 'ok'
+  } else if (species === 'null') {
+    return 'you are not in this raid but ok'
   }
 
   const userDoc = await db.collection('users').doc(userId).get()
@@ -469,20 +485,27 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     })
   }
 
-  if (item) {
-    raid.players[userId] = {
-      species, item, ready, ldap: user.ldap,
+  await db.runTransaction(async transaction => {
+    // Do this in a transaction to avoid race conditions
+    const doc = await transaction.get(db.collection('raids').doc(raidId))
+    const raid = doc.data() as DbRaid
+
+    if (item) {
+      raid.players[userId] = {
+        species, item, ready, ldap: user.ldap,
+      }
+    } else {
+      raid.players[userId] = {
+        species, ready, ldap: user.ldap,
+      }
     }
-  } else {
-    raid.players[userId] = {
-      species, ready, ldap: user.ldap,
-    }
-  }
-  const playerList = Object.keys(raid.players)
-  await db.collection('raids').doc(raidId).update({
-    'players': raid.players,
-    playerList,
-    timestampLastUpdated: FieldValue.serverTimestamp()
+    const playerList = Object.keys(raid.players)
+
+    await transaction.update(doc.ref, {
+      'players': raid.players,
+      playerList,
+      timestampLastUpdated: FieldValue.serverTimestamp()
+    })
   })
   return raid.players[userId]
 })
