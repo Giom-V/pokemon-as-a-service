@@ -352,36 +352,39 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     }
   }
 
-  // Create an egg
-  const egg: EggDoc = {
-    hatch: new Date().getTime() / 1000 + WEEK_S,
-    species: eggSpecies
-  }
-  if (specials.speciesId) {
-    egg.species = specials.speciesId
-  }
-  if (specials.hatchTime) {
-    egg.hatch = new Date().getTime() / 1000 + specials.hatchTime
-  }
-  if (specials.itemConsumed) {
-    items[item] -= 1
-  }
-  if (specials.shiny) {
-    const badge = Badge.toBadge(eggSpecies)
-    badge.shiny = true
-    egg.species = Badge.toString(badge)
-  }
-
   // Insert data back to user doc
-  await db.runTransaction(async transaction => {
+  const egg = await db.runTransaction(async transaction => {
+    const user = await transaction.get(userDoc.ref)
+    let {eggs, items} = user.data()
+
+    // Create an egg
+    const egg: EggDoc = {
+      hatch: new Date().getTime() / 1000 + WEEK_S,
+      species: eggSpecies
+    }
+    if (specials.speciesId) {
+      egg.species = specials.speciesId
+    }
+    if (specials.hatchTime) {
+      egg.hatch = new Date().getTime() / 1000 + specials.hatchTime
+    }
+    if (specials.itemConsumed) {
+      items[item]--
+    }
+    if (specials.shiny) {
+      const badge = Badge.toBadge(eggSpecies)
+      badge.shiny = true
+      egg.species = Badge.toString(badge)
+    }
+
     if (!eggs || !Array.isArray(eggs)) {
       eggs = [egg]
     } else {
       eggs.push(egg)
     }
-    await transaction.update(userRef, {
-      eggs, items
-    })
+
+    await transaction.update(userRef, { eggs, items })
+    return egg
   })
 
   // Insert record
