@@ -164,7 +164,7 @@ async function listMajors(auth) {
 
   // Also read in a current list of members to populate the spreadsheet
   // Right now this can be done from Firebase-hosted CSV file added manaully
-  const fileName = 'pokemon-of-the-week (11).csv';
+  const fileName = 'pokemon-of-the-week.csv';
   return new Promise((resolve, reject) => {
     bucket.file(fileName).download(function(err, contents) {
       if (err) {
@@ -289,12 +289,12 @@ async function getLdapsAndLetter(gmail, subject) {
       }
       const letter = (() => {
         const alpha = message.snippet.match(/[A-Za-z]/)[0].toLowerCase()
-        if (message.snippet.includes('!') && Math.random() < 0.125) {
-          // 1/8 chance
+        if (message.snippet.includes('!') && Math.random() < 0.17) {
+          // 1/6 chance
           return '!' // potw-201-!
         }
-        if (message.snippet.includes('?') && Math.random() < 0.125) {
-          // 1/8 chance
+        if (message.snippet.includes('?') && Math.random() < 0.17) {
+          // 1/6 chance
           return '?' // potw-201-?
         }
         return alpha
