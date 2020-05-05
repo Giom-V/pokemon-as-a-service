@@ -1,5 +1,5 @@
 import { Movepool } from "./movepool"
-import { logDamage, Item, Pokemon } from "../battle-frontier-2"
+import { logDamage, Item, Pokemon } from "./types"
 import { StatusMap } from "./status"
 import { randomItem } from "../utils"
 import { Type } from "./matchup"
@@ -577,7 +577,11 @@ export const Inventory: Inventory = {
   },
   /** TMs */
   'tm-Hyper Beam': itemTechnicalMachine('Hyper Beam'),
+  'tm-Dream Eater': itemTechnicalMachine('Dream Eater'),
+  'tm-Snore': itemTechnicalMachine('Snore'),
   'tm-Tri Attack': itemTechnicalMachine('Tri Attack'),
+  'tm-Double-Edge': itemTechnicalMachine('Double-Edge'),
+  'tm-Dragon Rage': itemTechnicalMachine('Dragon Rage'),
   'tm-Bide': itemTechnicalMachine('Bide'),
   'tm-Bubble Beam': itemTechnicalMachine('Bubble Beam'),
   'tm-Thunderbolt': itemTechnicalMachine('Thunderbolt'),
@@ -586,6 +590,7 @@ export const Inventory: Inventory = {
   'tm-Psywave': itemTechnicalMachine('Psywave'),
   'tm-Fire Blast': itemTechnicalMachine('Fire Blast'),
   'tm-Earthquake': itemTechnicalMachine('Earthquake'),
+  'tm-Zap Cannon': itemTechnicalMachine('Zap Cannon'),
   'tm-Mud Slap': itemTechnicalMachine('Mud Slap'),
   'tm-Fury Cutter': itemTechnicalMachine('Fury Cutter'),
   'tm-Rollout': itemTechnicalMachine('Rollout'),
@@ -594,6 +599,9 @@ export const Inventory: Inventory = {
   'tm-Iron Tail': itemTechnicalMachine('Iron Tail'),
   'tm-Icy Wind': itemTechnicalMachine('Icy Wind'),
   'tm-Dragon Breath': itemTechnicalMachine('Dragon Breath'),
+  'tm-Egg Bomb': itemTechnicalMachine('Egg Bomb'),
+  'tm-Swift': itemTechnicalMachine('Swift'),
+  'tm-Shock Wave': itemTechnicalMachine('Shock Wave'),
   /** TRs */
   'tr-String Shot': itemTechnicalRecord('String Shot'),
   'tr-Protect': itemTechnicalRecord('Protect'),
@@ -604,4 +612,7 @@ export const Inventory: Inventory = {
   'tr-Self-Destruct': itemTechnicalRecord('Self-Destruct'),
   'tr-Thunder Wave': itemTechnicalRecord('Thunder Wave'),
   'tr-Metronome': itemTechnicalRecord('Metronome'),
+  'tr-Hypnosis': itemTechnicalRecord('Hypnosis'),
+  'tr-Iron Defense': itemTechnicalRecord('Iron Defense'),
+  'tr-Flatter': itemTechnicalRecord('Flatter'),
 }

@@ -1,4 +1,4 @@
-import { Ability } from "../battle-frontier-2"
+import { Ability } from "./types"
 
 interface AbilityDex {
   [name: string]: Ability

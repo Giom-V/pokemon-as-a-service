@@ -1,4 +1,4 @@
-import { Status, logDamage } from "../battle-frontier-2"
+import { Status, logDamage } from "./types"
 
 const nop = () => { return { msg: [] }}
 

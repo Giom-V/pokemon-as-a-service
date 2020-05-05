@@ -1,4 +1,4 @@
-import { Pokemon, Move, logDamage, Status } from "../battle-frontier-2"
+import { Pokemon, Move, logDamage, Status } from "./types"
 import { StatusMap } from "./status"
 import * as Pkmn from '../pokemon'
 import { randomItem } from "../utils"
@@ -748,6 +748,25 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Dream Eater': {
+    name: 'Dream Eater',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1.35,
+    type: 'Psychic',
+    onBeforeMove: (caster, target, move) => {
+      if (!target.status || target.status.name !== 'Asleep') {
+        move.failed = true
+        return { msg: [] }
+      }
+      const log = logDamage(caster, -target.totalHp / 12)
+      log.add(`${target.species} had its dreams consumed`)
+      return log
+    },
+    onAfterMove: nop,
+  },
   'Drill Peck': {
     name: 'Drill Peck',
     accuracy: 1,
@@ -780,6 +799,17 @@ export const Movepool: Movepool = {
     type: 'Ground',
     onBeforeMove: nop,
     onAfterMove: nop
+  },
+  'Egg Bomb': {
+    name: 'Egg Bomb',
+    accuracy: 0.75,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.5,
+    type: 'Normal',
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   Electroweb: {
     name: 'Electroweb',
@@ -1157,6 +1187,20 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
+  Hypnosis: {
+    name: 'Hypnosis',
+    accuracy: 0.6,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Psychic',
+    onBeforeMove: nop,
+    onAfterMove: (_, target, __) => {
+      return APPLY_STATUS(target, StatusMap.Asleep,
+        `${target.species} fell into a deep sleep`)
+    }
+  },
   'Ice Beam': {
     name: 'Ice Beam',
     accuracy: 1,
@@ -1429,6 +1473,17 @@ export const Movepool: Movepool = {
     type: 'Ground',
     onBeforeMove: nop,
     onAfterMove: SPD_NERF
+  },
+  'Needle Arm': {
+    name: 'Needle Arm',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.1,
+    type: 'Grass',
+    onBeforeMove: nop,
+    onAfterMove: FLINCH_25
   },
   Noop: {
     name: 'Noop',
@@ -1835,6 +1890,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
+  'Shock Wave': {
+    name: 'Shock Wave',
+    accuracy: Infinity,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.9,
+    type: 'Electric',
+    onBeforeMove: nop,
+    onAfterMove: nop
+  },
   'Silver Wind': {
     name: 'Silver Wind',
     accuracy: 1,
@@ -1946,6 +2012,22 @@ export const Movepool: Movepool = {
     type: 'Dark',
     onBeforeMove: nop,
     onAfterMove: SPATK_NERF
+  },
+  Snore: {
+    name: 'Snore',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1.5,
+    type: 'Normal',
+    onBeforeMove: (caster, _, move) => {
+      if (!caster.status || caster.status.name !== 'Asleep') {
+        move.failed = true
+      }
+      return { msg: [] }
+    },
+    onAfterMove: nop,
   },
   Spark: {
     name: 'Spark',
@@ -2079,6 +2161,17 @@ export const Movepool: Movepool = {
       return APPLY_TEMP_STATUS(target, StatusMap.Confusion,
         `${target.species} grew confused!`)
     }
+  },
+  Swift: {
+    name: 'Swift',
+    accuracy: Infinity,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.9,
+    type: 'Normal',
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'Swords Dance': {
     name: 'Swords Dance',

@@ -1,122 +1,6 @@
-interface BattleBoxEntry {
-  species: string
-  opponent: string
-  result: 1 | 2 | 3 | number
-  timestamp: FirebaseFirestore.FieldValue | number
-  userId: string
-  docId?: string
-}
-
-interface PokemonDoc {
-  species: string
-  abilityName?: string
-  type1: Type
-  type2?: Type
-  hp: number
-  attack: number
-  defense: number
-  spAttack: number
-  spDefense: number
-  speed: number
-  move: string | string[]
-  moveSupport?: string
-  moveTMs?: string[]
-}
-
-export interface Pokemon extends PokemonDoc {
-  badge: string
-  ability?: Ability
-  heldItem?: Item
-  heldItemKey?: string
-  heldItemConsumed: boolean
-  heldItemTotallyConsumed: boolean
-  currentHp: number
-  totalHp: number
-  status?: Status
-  tempStatus?: Status // Things like Flinch aren't permanent in the same way
-  movePrimary: Move | Move[]
-  moveSecondary: Move
-  fainted: boolean
-  moves: {
-    lastMove: string
-  }
-}
-
-export interface Log {
-  msg: string[]
-  add?: (msg: string) => Log
-  push?: (log: Log) => Log
-}
-
-export interface Move {
-  name: string
-  type: Type
-  power: number // Percentage where 1 is the norm
-  accuracy: number // Percentage where 1 is the norm
-  criticalHit: number // Percentage where 1 is the norm
-  attackKey: 'attack' | 'spAttack'
-  defenseKey: 'defense' | 'spDefense'
-  failed?: boolean // Set `failed` to true if move will fail somehow
-  onBeforeMove: (caster: Pokemon, target: Pokemon, move: Move) => Log
-  onAfterMove: (caster: Pokemon, target: Pokemon, move: Move, damage: number) => Log
-}
-
-export interface Item {
-  name: string
-  onBattleStart: (caster: Pokemon, target: Pokemon, consumed: boolean) => Log
-  onCasterMove:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean) => Log
-  onTargetMove:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean) => Log
-  onTurnEnd:     (caster: Pokemon, consumed: boolean) => Log
-}
-
-interface WeatherEvent {
-  name: string
-  turnsActive: number
-  onActivation:   (caster: Pokemon, target: Pokemon) => Log
-  onDeactivation: (caster: Pokemon, target: Pokemon) => Log
-  onCasterMove:   (caster: Pokemon, target: Pokemon) => Log
-  onTurnEnd:      (battlers: Pokemon[]) => Log
-}
-
-export interface Status {
-  name: string
-  turnsActive: number
-  onActivation: (battler: Pokemon) => Log
-  onTurnStart:  (battler: Pokemon, move: Move) => Log
-  onTargetMove: (caster: Pokemon, target: Pokemon, move: Move) => Log
-  onTurnEnd:    (battler: Pokemon) => Log
-}
-
-export interface Ability {
-  name: string
-  turn: number
-  onBattleStart: (caster: Pokemon, target: Pokemon) => Log
-  onMoveUsed:    (caster: Pokemon, move: Move) => Log
-  onMoveHit:     (caster: Pokemon, target: Pokemon, move: Move) => Log
-  onTurnEnd:     (caster: Pokemon) => Log
-  onItemUsed:    (caster: Pokemon, item: Item) => Log
-}
-
-export interface Field {
-  trickRoom: boolean
-  weather?: WeatherEvent
-  terrain?: never
-  naturePower: Type
-}
-
-const newLog = () => { 
-  return {
-    msg: [],
-    add: function (msg: string) {
-      this.msg.push(msg)
-      return this
-    },
-    push: function (log: Log) {
-      this.msg.push(...log.msg)
-      return log
-    }
-  }
-}
+import { Log, newLog, logDamage,
+  Move, Pokemon, Field, PokemonDoc,
+} from './battle/types'
 
 interface CriticalHit extends Log {
   crit: boolean
@@ -162,15 +46,6 @@ export const typeMultiplier = (target: Pokemon, type: Type): TypeMultiplier => {
     msg: [],
     mult
   }
-}
-
-export const logDamage = (target: Pokemon, damage: number) => {
-  const log = newLog()
-  if (target.fainted) return log // Don't beat a dead horse
-  const hpCurrent = Math.floor(target.currentHp)
-  target.currentHp = Math.min(Math.max(Math.floor(target.currentHp - damage), 0), target.totalHp)
-  log.add(`${target.species}: ${hpCurrent} -> ${target.currentHp}`)
-  return log
 }
 
 export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Field, prefix: 'Your' | 'Opposing'): Log {
@@ -237,11 +112,12 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   const atkStat = caster[move.attackKey] || 50
   const defStat = target[move.defenseKey] || 50
   const dmg = atkStat * mult * stab * move.power * dmgRange / defStat * 50
+  const adjustedDmg = Math.min(dmg, target.currentHp)
   if (move.power > 0) {
-    log.push(logDamage(target, dmg))
+    log.push(logDamage(target, adjustedDmg))
   }
   target.moves.lastMove = move.name
-  log.push(move.onAfterMove(caster, target, move, dmg))
+  log.push(move.onAfterMove(caster, target, move, adjustedDmg))
   if (target.currentHp <= 0) {
     log.add(`${target.species} fainted!`)
   }
