@@ -195,7 +195,7 @@ class PokeMart extends PolymerElement {
           &emsp; ➡ &emsp;
           <span></span> <img /> <span></span>
         </paper-button><br>
-        How many?
+        Purchase how many?
         <paper-input value="1" type="number" min="1" max="99"
           data-cat="${cat.key}" class="buy inc"
           id="mart-2-buy-${cat.key}-in">
@@ -213,7 +213,7 @@ class PokeMart extends PolymerElement {
           <span></span>
           <img src="${Sprite.item('pokeball')}" />
         </paper-button><br>
-        How many?
+        Sell how many?
         <paper-input value="1" type="number" min="1" max="99"
           data-cat="${cat.key}" class="sell inc"
           id="mart-2-sell-${cat.key}-in">
