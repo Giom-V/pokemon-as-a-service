@@ -18,7 +18,9 @@
     "deploy": "yarn build && firebase deploy",
     "deploy:assistant": "yarn build && firebase deploy --only hosting && firebase deploy --only functions:assistantFulfillment",
     "stats": "node stats.js && node stats-advanced.js",
-    "mystery": "node mysteryGift.js"
+    "mystery": "node mysteryGift.js",
+    "dowse": "node dowsingAll.js list",
+    "dowse:deploy": "node dowsingAll.js"
   },
   "dependencies": {
     "@polymer/app-layout": "^3.0.1",
@@ -46,7 +48,7 @@
   },
   "devDependencies": {
     "@webcomponents/webcomponentsjs": "^2.0.0",
-    "firebase-admin": "^6.0.0",
+    "firebase-admin": "^8.1.0",
     "googleapis": "^40.0.0",
     "polymer-cli": "^1.7.1",
     "wct-browser-legacy": "^1.0.0"
