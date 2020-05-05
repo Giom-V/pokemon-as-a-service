@@ -99,7 +99,7 @@ export class Badge implements IBadge {
       if (species.form.length > 0 && species.form !== badge.form) {
         continue
       }
-      if (badge.variant && species.variant !== badge.variant) {
+      if (species.variant && species.variant !== badge.variant) {
         continue
       }
       if (species.id === badge.id && species.shiny === badge.shiny) {
@@ -128,15 +128,23 @@ export class Badge implements IBadge {
   }
 
   static indexOfExactSpecies(badgeList: string[], speciesString: string): number {
+    const species = Badge.toBadge(speciesString)
     for (let i = 0; i < badgeList.length; i++) {
       const badgeString = badgeList[i]
+      const badge = Badge.toBadge(badgeString)
+      if (species.form.length > 0 && species.form !== badge.form) {
+        continue
+      }
+      if (species.variant && species.variant !== badge.variant) {
+        continue
+      }
+      if (species.id === badge.id && species.shiny === badge.shiny) {
+        return i
+      }
       if (speciesString === Badge.toSimpleString(badgeString)) {
         return i
       }
       if (speciesString === badgeString) {
-        return i
-      }
-      if (Badge.toSprite(speciesString) === Badge.toSprite(badgeString)) {
         return i
       }
     }

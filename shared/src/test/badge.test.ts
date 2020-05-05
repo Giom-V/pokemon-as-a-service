@@ -51,17 +51,31 @@ test('Badge.containsExactSpecies', t => {
   t.true(Badge.containsExactSpecies(['potw-001'], 'potw-001'))
   t.true(Badge.containsExactSpecies(['potw-201-a'], 'potw-201-a'))
   t.true(Badge.containsExactSpecies(['potw-001-var1'], 'potw-001-var1'))
-  t.true(Badge.containsExactSpecies(['potw-001'], 'potw-001-var1'))
+  t.true(Badge.containsExactSpecies(['potw-001-var1'], 'potw-001'))
+  t.true(Badge.containsExactSpecies(
+    ['potw-001', 'potw-201-a', 'potw-001-var1-shiny', 'potw-001-shiny'],
+    'potw-001-shiny'
+  ))
+  t.true(Badge.containsExactSpecies(
+    ['potw-001', 'potw-201-a', 'potw-001-var1-shiny'],
+    'potw-001-shiny'
+  ))
 
   t.false(Badge.containsExactSpecies(['potw-001'], 'potw-002'))
   t.false(Badge.containsExactSpecies(['potw-201'], 'potw-201-a'))
   t.false(Badge.containsExactSpecies(['potw-201-j'], 'potw-201-a'))
+  t.false(Badge.containsExactSpecies(['potw-001-var1'], 'potw-001-shiny'))
+  t.false(Badge.containsExactSpecies(['potw-001'], 'potw-001-var1'))
 })
 
 test('Badge.indexOfSpecies', t => {
   t.is(0, Badge.indexOfSpecies(['potw-001'], 'potw-001'))
   t.is(1, Badge.indexOfSpecies(['potw-002', 'potw-001'], 'potw-001'))
   t.is(1, Badge.indexOfSpecies(['potw-002', 'potw-001-shiny'], 'potw-001'))
+  t.is(0, Badge.indexOfSpecies(
+    ['potw-001', 'potw-201-a', 'potw-001-var1-shiny', 'potw-001-shiny'],
+    'potw-001-shiny'
+  ))
 
   t.is(-1, Badge.indexOfSpecies(['potw-002', 'potw-002-shiny'], 'potw-001'))
 })
@@ -70,7 +84,11 @@ test('Badge.indexOfExactSpecies', t => {
   t.is(0, Badge.indexOfExactSpecies(['potw-001'], 'potw-001'))
   t.is(1, Badge.indexOfExactSpecies(['potw-002', 'potw-001'], 'potw-001'))
   t.is(1, Badge.indexOfExactSpecies(['potw-002', 'potw-001-shiny'], 'potw-001'))
-  
+  t.is(2, Badge.indexOfExactSpecies(
+    ['potw-001', 'potw-201-a', 'potw-001-var1-shiny', 'potw-001-shiny'],
+    'potw-001-shiny'
+  ))
+
   t.is(-1, Badge.indexOfExactSpecies(['potw-002', 'potw-001'], 'potw-001-shiny'))
   t.is(-1, Badge.indexOfExactSpecies(['potw-002', 'potw-002-shiny'], 'potw-001'))
 })
