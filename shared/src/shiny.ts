@@ -243,9 +243,12 @@ export const SHINY_LIST_ALL = [
   'potw-144',  // Articuno
   'potw-145',  // Zapdos
   'potw-146',  // Moltres
-  'potw-150',  // Mewtwo
-  'potw-151',  // Mew
-  'potw-152', 'potw-153', 'potw-154', 'potw-155', 'potw-156', 'potw-157', 'potw-158', 'potw-159', 'potw-160',
-  'potw-243', 'potw-244', 'potw-245', 'potw-249', 'potw-250', 'potw-251',
-  'potw-298', 'potw-360',
+  //'potw-150',  // Mewtwo
+  //'potw-151',  // Mew
+  'potw-152', 'potw-153', 'potw-154',
+  'potw-155', 'potw-156', 'potw-157',
+  'potw-158', 'potw-159', 'potw-160',
+  'potw-243', 'potw-244', 'potw-245',
+  //'potw-249', 'potw-250', 'potw-251',
+  //'potw-298', 'potw-360',
 ]
