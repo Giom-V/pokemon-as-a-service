@@ -271,7 +271,8 @@ class BattleRaids extends PolymerElement {
       <div class="card" id="join">
         <img class="classified" src="{{bossSprite}}" /><br>
         <small>{{stars}} &emsp; &emsp; <b>Type</b>: {{types}}</small><br>
-        <small>You are in {{location}}</small>
+        <small>You are in {{location}}</small><br>
+        <small>Hosted by {{host}}@</small>
         <br><br>
         A raid Pokemon has been found!<br><b id="share">Share</b> this with your teammates:<br>
         <small><a href="/raids?{{raidId}}">
@@ -491,6 +492,7 @@ class BattleRaids extends PolymerElement {
     this.db.collection('raids').doc(raidId).onSnapshot(doc => {
       const data = doc.data()
       this.boss = data.boss
+      this.host = data.host
       this.bossSprite = Sprite.pkmn(this.boss)
       if (data.state === 0 || data.state === 2) {
         const p = Pkmn.get(this.boss)
