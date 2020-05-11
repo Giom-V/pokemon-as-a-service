@@ -1,4 +1,5 @@
 import { Badge } from "./badge"
+import { MoveId } from "./type-move"
 
 export type Type = 'Bug' | 'Normal' | 'Fighting' | 'Flying' | 'Fire' | 'Poison' | 'Fairy' | 'Ghost' |
     'Psychic' | 'Dark' | 'Dragon' | 'Steel' | 'Water' | 'Grass' | 'Ice' | 'Electric' |
@@ -20,11 +21,11 @@ interface PokemonDoc {
   spAttack: number
   spDefense: number
   speed: number
-  move: string | string[]
-  moveSupport?: string
-  moveTMs: string[]
+  move: MoveId | MoveId[]
+  moveSupport?: MoveId
+  moveTMs: MoveId[]
   // For variations
-  novelMoves?: string[][]
+  novelMoves?: MoveId[][]
   // Day Care
   eggBase?: string | string[]
   eggGroup?: EggGroup | EggGroup[]
@@ -48,6 +49,7 @@ export const datastore: PokemonData = {
     "type2": "Poison",
     "move": ["Razor Leaf", "Sludge Bomb"],
     moveTMs: [
+      'Solar Beam',
       'Double-Edge',
       'Bide', 'Mega Drain', 'Sludge', 'Mud-Slap', 'Fury Cutter', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl', 'Swords Dance',
     ],
@@ -65,6 +67,7 @@ export const datastore: PokemonData = {
     "type2": "Poison",
     "move": ["Razor Leaf", "Sludge Bomb"],
     moveTMs: [
+      'Solar Beam',
       'Double-Edge',
       'Bide', 'Mega Drain', 'Sludge', 'Mud-Slap', 'Fury Cutter', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl', 'Swords Dance',
     ],
@@ -90,6 +93,7 @@ export const datastore: PokemonData = {
     "move": ["Energy Ball", "Sludge Bomb"],
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Double-Edge',
       'Bide', 'Mega Drain', 'Sludge', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl', 'Swords Dance'
     ],
@@ -176,6 +180,7 @@ export const datastore: PokemonData = {
     "move": ["Fire Blast", "Air Cutter"],
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Thunder Punch',
       'Fire Punch',
       'Dragon Rage',
@@ -328,6 +333,7 @@ export const datastore: PokemonData = {
     "pokedex": "In battle, it flaps its wings at high speed to release highly toxic dust into the air.",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Dream Eater',
       'Bide', 'Mega Drain', 'Psywave',
       'Aerial Ace',
@@ -395,6 +401,7 @@ export const datastore: PokemonData = {
     "move": ["Fell Stinger", "Poison Jab"],
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Bide',
       'Mega Drain',
       'Aerial Ace',
@@ -627,6 +634,7 @@ export const datastore: PokemonData = {
       'Dynamic Punch',
       'Iron Tail',
       'Shock Wave',
+      'Volt Tackle',
       'Protect', 'Snore', 'Facade',
       'Swagger', 'Mimic',
       'Defense Curl',
@@ -666,6 +674,7 @@ export const datastore: PokemonData = {
       'Dynamic Punch',
       'Iron Tail',
       'Shock Wave',
+      'Volt Tackle',
       'Protect', 'Snore', 'Facade',
       'Swagger', 'Mimic',
       'Defense Curl',
@@ -915,6 +924,7 @@ export const datastore: PokemonData = {
     "eggGroup": "Fairy",
     "move": "Moonblast",
     moveTMs: [
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -959,6 +969,7 @@ export const datastore: PokemonData = {
     "pokedex": "A timid fairy Pokémon that is rarely seen. It will run and hide the moment it senses people.",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -1014,6 +1025,7 @@ export const datastore: PokemonData = {
     "move": "Flamethrower",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Dream Eater',
       'Bide', 'Fire Blast', 'Iron Tail',
       'Overheat',
@@ -1033,6 +1045,7 @@ export const datastore: PokemonData = {
     "type2": "Fairy",
     "move": ["Return", "Moonblast"],
     moveTMs: [
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -1079,6 +1092,7 @@ export const datastore: PokemonData = {
     "move": ["Return", "Moonblast"],
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -1154,7 +1168,11 @@ export const datastore: PokemonData = {
   },
   "potw-043": {
     "move": ["Razor Leaf", "Sludge Bomb"],
-    moveTMs: ['Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+    moveTMs: [
+      'Solar Beam',
+      'Bide', 'Mega Drain',
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+    ],
     "spDefense": 65,
     "spAttack": 75,
     "hp": 45,
@@ -1177,7 +1195,11 @@ export const datastore: PokemonData = {
     "eggGroup": "Grass",
     "type2": "Poison",
     "move": ["Energy Ball", "Sludge Bomb"],
-    moveTMs: ['Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+    moveTMs: [
+      'Solar Beam',
+      'Bide', 'Mega Drain',
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+    ],
     "spAttack": 85,
     "spDefense": 75,
     "hp": 60,
@@ -1200,11 +1222,16 @@ export const datastore: PokemonData = {
     "species": "Vileplume",
     "pokedex": "The larger its petals, the more toxic pollen it contains. Its big head is heavy and hard to hold up.",
     "move": ["Petal Dance", "Sludge Bomb"],
-    "moveTMs": ["Hyper Beam", 'Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance']
+    "moveTMs": [
+      "Hyper Beam",
+      'Solar Beam',
+      'Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+    ]
   },
   "potw-046": {
     "move": ["X-Scissor", "Giga Drain"],
     moveTMs: [
+      'Solar Beam',
       'Bide', 'Mega Drain', 'Fury Cutter',
       'Aerial Ace',
       'String Shot', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
@@ -1235,7 +1262,9 @@ export const datastore: PokemonData = {
     "type2": "Grass",
     "move": ["X-Scissor", "Giga Drain"],
     "moveTMs": [
-      "Hyper Beam", 'Bide', 'Mega Drain', 'Fury Cutter',
+      "Hyper Beam",
+      'Solar Beam',
+      'Bide', 'Mega Drain', 'Fury Cutter',
       'Aerial Ace',
       "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
     ],
@@ -1251,7 +1280,11 @@ export const datastore: PokemonData = {
     "eggGroup": "Bug",
     "type2": "Poison",
     "move": ["Bug Buzz", "Poison Jab"],
-    "moveTMs": ['Bide', 'Mega Drain', 'Psywave', "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger'],
+    "moveTMs": [
+      'Solar Beam',
+      'Bide', 'Mega Drain', 'Psywave',
+      "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger'
+    ],
     "spDefense": 55,
     "spAttack": 40,
     "hp": 60,
@@ -1270,7 +1303,9 @@ export const datastore: PokemonData = {
     "type2": "Poison",
     "move": ["Bug Buzz", "Poison Fang"],
     "moveTMs": [
-      "Hyper Beam", 'Bide', 'Mega Drain', 'Psywave',
+      "Hyper Beam",
+      'Solar Beam',
+      'Bide', 'Mega Drain', 'Psywave',
       'Aerial Ace',
       "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger'
     ],
@@ -1505,6 +1540,7 @@ export const datastore: PokemonData = {
     "pokedex": "A Pokémon that has been admired since the past for its beauty. It runs agilely as if on wings.",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Double-Edge',
       'Bide', 'Fire Blast', 'Iron Tail', 'Dragon Breath',
       'Overheat',
@@ -1745,7 +1781,11 @@ export const datastore: PokemonData = {
   "potw-069": {
     "type2": "Poison",
     "move": ["Razor Leaf", "Acid"],
-    moveTMs: ['Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+    moveTMs: [
+      'Solar Beam',
+      'Bide', 'Mega Drain',
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+    ],
     "spDefense": 30,
     "spAttack": 70,
     "hp": 50,
@@ -1765,7 +1805,11 @@ export const datastore: PokemonData = {
     "eggGroup": "Grass",
     "type2": "Poison",
     "move": ["Razor Leaf", "Acid"],
-    moveTMs: ['Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+    moveTMs: [
+      'Solar Beam',
+      'Bide', 'Mega Drain',
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+    ],
     "spAttack": 85,
     "spDefense": 45,
     "hp": 65,
@@ -1789,7 +1833,12 @@ export const datastore: PokemonData = {
     "species": "Victreebel",
     "pokedex": "Said to live in huge colonies deep in jungles, although no one has ever returned from there.",
     "move": ["Power Whip", "Poison Jab"],
-    "moveTMs": ["Hyper Beam", 'Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Solar Beam',
+      'Bide', 'Mega Drain',
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+    ],
     "speed": 70
   },
   "potw-072": {
@@ -1950,6 +1999,7 @@ export const datastore: PokemonData = {
     "eggGroup": "Field",
     "move": "Flare Blitz",
     moveTMs: [
+      'Solar Beam',
       'Double-Edge',
       'Bide', 'Fire Blast', 'Iron Tail',
       'Overheat',
@@ -1971,6 +2021,7 @@ export const datastore: PokemonData = {
     "move": "Flare Blitz",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Double-Edge',
       'Bide', 'Fire Blast', 'Iron Tail',
       'Overheat',
@@ -2546,6 +2597,7 @@ export const datastore: PokemonData = {
     "type2": "Psychic",
     "move": ["Energy Ball", "Confusion"],
     moveTMs: [
+      'Solar Beam',
       'Dream Eater',
       'Bide', 'Psywave', 'Rollout',
       'Extrasensory',
@@ -2573,6 +2625,7 @@ export const datastore: PokemonData = {
     "move": ["Energy Ball", "Psychic"],
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Dream Eater',
       'Bide', 'Mega Drain', 'Psywave', 'Rollout',
       'Egg Bomb',
@@ -2689,6 +2742,7 @@ export const datastore: PokemonData = {
     "pokedex": "Its tongue can be extended like a chameleon's. It leaves a tingling sensation when it licks enemies.",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -2841,6 +2895,7 @@ export const datastore: PokemonData = {
     "pokedex": "A rare and elusive Pokémon that is said to bring happiness to those who manage to get it.",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -2885,7 +2940,9 @@ export const datastore: PokemonData = {
     "species": "Tangela",
     "pokedex": "The whole body is swathed with wide vines that are similar to seaweed. Its vines shake as it walks.",
     "moveTMs": [
-      "Hyper Beam", 'Bide', 'Mega Drain',
+      "Hyper Beam",
+      'Solar Beam',
+      'Bide', 'Mega Drain',
       'Shock Wave',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
     ],
@@ -2904,6 +2961,7 @@ export const datastore: PokemonData = {
     "pokedex": "The infant rarely ventures out of its mother's protective pouch until it is 3 years old.",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -3081,6 +3139,7 @@ export const datastore: PokemonData = {
     move: ['Psychic', 'Moonblast'],
     moveTMs: [
       "Hyper Beam",
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -3233,6 +3292,7 @@ export const datastore: PokemonData = {
     "pokedex": "When it targets an enemy, it charges furiously while whipping its body with its long tails.",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Double-Edge',
       'Bide', 'Thunderbolt', 'Fire Blast', 'Earthquake', 'Iron Tail', 'Icy Wind',
       'Rock Tomb',
@@ -3303,6 +3363,7 @@ export const datastore: PokemonData = {
     "move": ["Waterfall", "Blizzard"],
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Dream Eater',
       'Bide', 'Bubble Beam', 'Thunderbolt', 'Psywave', 'Iron Tail',
       'Icy Wind', 'Dragon Breath',
@@ -3413,6 +3474,7 @@ export const datastore: PokemonData = {
     "move": "Tri Attack",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Dream Eater',
       'Tri Attack',
       'Bide', 'Thunderbolt', 'Psywave', 'Iron Tail', 'Icy Wind',
@@ -3576,6 +3638,7 @@ export const datastore: PokemonData = {
     "pokedex": "Very lazy. Just eats and sleeps. As its rotund bulk builds, it becomes steadily more slothful.",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -3665,7 +3728,9 @@ export const datastore: PokemonData = {
     "defense": 90,
     "move": ["Fire Blast", "Hurricane"],
     "moveTMs": [
-      "Hyper Beam", 'Bide', 'Fire Blast',
+      "Hyper Beam",
+      'Solar Beam',
+      'Bide', 'Fire Blast',
       'Steel Wing',
       'Overheat',
       'Mud-Slap',
@@ -3766,6 +3831,7 @@ export const datastore: PokemonData = {
     ],
     "novelMoves": [[],
       ["Flamethrower", "Thunder"], // var1
+      ['Ice Beam'], // var2
     ],
   },
   "potw-150": {
@@ -3773,6 +3839,7 @@ export const datastore: PokemonData = {
     "pokedex": "It was created by a scientist after years of horrific gene splicing and DNA engineering experiments.",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -3801,6 +3868,7 @@ export const datastore: PokemonData = {
     "pokedex": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -3869,7 +3937,11 @@ export const datastore: PokemonData = {
     "type1": "Grass",
     "levelTo": "potw-153",
     "move": "Razor Leaf",
-    moveTMs: ['Mud-Slap', 'Fury Cutter', 'Iron Tail', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+    moveTMs: [
+      'Solar Beam',
+      'Mud-Slap', 'Fury Cutter', 'Iron Tail',
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+    ],
     "novelMoves": [[],
       ["Earthquake"], // var1
     ],
@@ -3889,7 +3961,11 @@ export const datastore: PokemonData = {
     "species": "Bayleef",
     "pokedex": "The scent that wafts from the leaves on its neck causes anyone who smells it to become energetic.",
     "move": "Razor Leaf",
-    moveTMs: ['Mud-Slap', 'Fury Cutter', 'Iron Tail', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+    moveTMs: [
+      'Solar Beam',
+      'Mud-Slap', 'Fury Cutter', 'Iron Tail',
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+    ],
     "novelMoves": [[],
       ["Earthquake"], // var1
     ],
@@ -3907,7 +3983,12 @@ export const datastore: PokemonData = {
     "eggBase": "potw-152",
     "eggGroup": ["Monster", "Grass"],
     "move": "Magical Leaf",
-    "moveTMs": ["Hyper Beam", 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Iron Tail', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Solar Beam',
+      'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Iron Tail',
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+    ],
     "novelMoves": [[],
       ["Earthquake"], // var1
     ],
@@ -3983,6 +4064,7 @@ export const datastore: PokemonData = {
     "move": "Eruption",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Thunder Punch',
       'Fire Punch',
       'Double-Edge',
@@ -4097,6 +4179,7 @@ export const datastore: PokemonData = {
     "eggGroup": "Field",
     "move": "Tackle",
     moveTMs: [
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -4122,6 +4205,7 @@ export const datastore: PokemonData = {
     "move": "Slam",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -4190,6 +4274,7 @@ export const datastore: PokemonData = {
     "type2": "Flying",
     "move": ["Silver Wind", "Air Slash"],
     "moveTMs": [
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Double-Edge',
@@ -4216,6 +4301,7 @@ export const datastore: PokemonData = {
     "move": ["Silver Wind", "Air Slash"],
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Double-Edge',
@@ -4241,7 +4327,10 @@ export const datastore: PokemonData = {
     "eggGroup": "Bug",
     "type2": "Poison",
     "move": ["Pin Missile", "Poison Sting"],
-    "moveTMs": ["String Shot", 'Protect', 'Snore', 'Facade', 'Swagger'],
+    "moveTMs": [
+      'Solar Beam',
+      "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger'
+    ],
     "spDefense": 40,
     "spAttack": 40,
     "hp": 40,
@@ -4265,7 +4354,11 @@ export const datastore: PokemonData = {
     "species": "Ariados",
     "pokedex": "Rather than making a nest in one specific spot, it wanders in search of food after darkness falls.",
     "move": ["Fell Stinger", "Poison Fang"],
-    "moveTMs": ["Hyper Beam", "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger']
+    "moveTMs": [
+      "Hyper Beam",
+      'Solar Beam',
+      "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger'
+    ]
   },
   "potw-169": {
     "move": ["Poison Fang", "Wing Attack"],
@@ -4351,6 +4444,7 @@ export const datastore: PokemonData = {
       'Thunder Punch',
       'Bide', 'Thunderbolt', 'Mud-Slap', 'Rollout', 'Iron Tail',
       'Shock Wave',
+      'Volt Tackle',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl', 'Thunder Wave'
     ],
     "spDefense": 35,
@@ -4373,6 +4467,7 @@ export const datastore: PokemonData = {
     "type1": "Fairy",
     "move": "Draining Kiss",
     moveTMs: [
+      'Solar Beam',
       'Dream Eater',
       'Fire Blast', 'Mud-Slap', 'Rollout', 'Shadow Ball', 'Iron Tail', 'Icy Wind',
       'Shock Wave',
@@ -4388,6 +4483,7 @@ export const datastore: PokemonData = {
     "pokedex": "Instead of walking with its short legs, it moves around by bouncing on its soft, tender body.",
     "move": ["Pound", "Disarming Voice"],
     moveTMs: [
+      'Solar Beam',
       'Dream Eater',
       'Fire Blast', 'Mud-Slap', 'Rollout', 'Shadow Ball', 'Icy Wind',
       'Shock Wave',
@@ -4409,6 +4505,7 @@ export const datastore: PokemonData = {
     "pokedex": "It is considered to be a symbol of good luck. Its shell is said to be filled with happiness.",
     "move": "Fairy Wind",
     moveTMs: [
+      'Solar Beam',
       'Dream Eater',
       'Double-Edge',
       'Fire Blast',
@@ -4442,6 +4539,7 @@ export const datastore: PokemonData = {
     "move": ["Dazzling Gleam", "Air Slash"],
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Dream Eater',
       'Double-Edge',
       'Fire Blast',
@@ -4466,6 +4564,7 @@ export const datastore: PokemonData = {
   "potw-177": {
     "move": ["Confusion", "Peck"],
     moveTMs: [
+      'Solar Beam',
       'Dream Eater',
       'Psywave',
       'Steel Wing',
@@ -4500,6 +4599,7 @@ export const datastore: PokemonData = {
     "pokedex": "Once it begins to meditate at sunrise, the entire day will pass before it will move again.",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Dream Eater',
       'Psywave',
       'Steel Wing',
@@ -4590,7 +4690,12 @@ export const datastore: PokemonData = {
     "type1": "Grass",
     "species": "Bellossom",
     "pokedex": "When these dance together, their petals rub against each other, making pretty, relaxing sounds.",
-    "moveTMs": ["Hyper Beam", 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+    "moveTMs": [
+      "Hyper Beam",
+      'Solar Beam',
+      'Mega Drain',
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+    ],
     "speed": 50,
     "eggBase": "potw-043",
     "eggGroup": "Grass"
@@ -4695,6 +4800,7 @@ export const datastore: PokemonData = {
   "potw-187": {
     "move": ["Bullet Seed", "Acrobatics"],
     moveTMs: [
+      'Solar Beam',
       'Double-Edge',
       'Mega Drain',
       'Aerial Ace',
@@ -4718,6 +4824,7 @@ export const datastore: PokemonData = {
   "potw-188": {
     "move": ["Bullet Seed", "Acrobatics"],
     moveTMs: [
+      'Solar Beam',
       'Double-Edge',
       'Mega Drain',
       'Aerial Ace',
@@ -4752,6 +4859,7 @@ export const datastore: PokemonData = {
     "move": ["Giga Drain", "Acrobatics"],
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Double-Edge',
       'Mega Drain',
       'Aerial Ace',
@@ -4773,6 +4881,7 @@ export const datastore: PokemonData = {
     "species": "Aipom",
     "move": "Slam",
     moveTMs: [
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -4792,6 +4901,7 @@ export const datastore: PokemonData = {
     "eggGroup": "Grass",
     "move": "Razor Leaf",
     moveTMs: [
+      'Solar Beam',
       'Double-Edge',
       'Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger'
     ],
@@ -4818,6 +4928,7 @@ export const datastore: PokemonData = {
     "move": "Razor Leaf",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Double-Edge',
       'Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger'
     ],
@@ -4837,6 +4948,7 @@ export const datastore: PokemonData = {
     "type2": "Flying",
     "move": ["Bug Buzz", "Air Cutter"],
     "moveTMs": [
+      'Solar Beam',
       'Dream Eater',
       'Double-Edge',
       'Steel Wing',
@@ -5069,6 +5181,7 @@ export const datastore: PokemonData = {
     "eggGroup": "Bug",
     "move": "Bug Bite",
     "moveTMs": [
+      'Solar Beam',
       'Double-Edge',
       'Bide', 'Earthquake', 'Rollout',
       'Swift',
@@ -5100,6 +5213,7 @@ export const datastore: PokemonData = {
     "move": ["Bug Bite", "Gyro Ball"],
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Double-Edge',
       'Bide', 'Earthquake', 'Rollout',
       'Zap Cannon',
@@ -5115,6 +5229,7 @@ export const datastore: PokemonData = {
   "potw-206": {
     "move": "Tackle",
     moveTMs: [
+      'Solar Beam',
       'Dream Eater',
       'Double-Edge',
       'Bide', 'Thunderbolt', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Rollout', 'Iron Tail',
@@ -5184,6 +5299,7 @@ export const datastore: PokemonData = {
   "potw-209": {
     "move": "Play Rough",
     moveTMs: [
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -5221,6 +5337,7 @@ export const datastore: PokemonData = {
     "move": "Play Rough",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -5436,7 +5553,9 @@ export const datastore: PokemonData = {
     "species": "Magcargo",
     "pokedex": "Its body is as hot as lava and is always billowing. Flames will occasionally burst from its shell.",
     "moveTMs": [
-      "Hyper Beam", 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Rollout',
+      "Hyper Beam",
+      'Solar Beam',
+      'Fire Blast', 'Earthquake', 'Mud-Slap', 'Rollout',
       'Rock Tomb',
       'Overheat',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
@@ -5651,6 +5770,7 @@ export const datastore: PokemonData = {
     "type2": "Fire",
     "move": ["Snarl", "Flamethrower"],
     moveTMs: [
+      'Solar Beam',
       'Dream Eater',
       'Fire Blast', 'Mud-Slap', 'Shadow Ball', 'Iron Tail',
       'Overheat',
@@ -5681,6 +5801,7 @@ export const datastore: PokemonData = {
     "move": ["Snarl", "Flamethrower"],
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Dream Eater',
       'Fire Blast', 'Mud-Slap', 'Shadow Ball', 'Iron Tail',
       'Overheat',
@@ -5769,6 +5890,7 @@ export const datastore: PokemonData = {
     "pokedex": "This manmade Pokémon evolved from the latest technology. It may have unprogrammed reactions.",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Dream Eater',
       'Tri Attack',
       'Thunderbolt', 'Iron Tail', 'Icy Wind',
@@ -5786,6 +5908,7 @@ export const datastore: PokemonData = {
     "eggGroup": "Field",
     "move": "Stomp",
     moveTMs: [
+      'Solar Beam',
       'Dream Eater',
       'Earthquake', 'Mud-Slap',
       'Shock Wave',
@@ -5928,6 +6051,7 @@ export const datastore: PokemonData = {
     "move": "Body Slam",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -5958,6 +6082,7 @@ export const datastore: PokemonData = {
     "move": "Hyper Beam",
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -6018,7 +6143,9 @@ export const datastore: PokemonData = {
     "hp": 115,
     "move": "Fire Fang",
     "moveTMs": [
-      "Hyper Beam", 'Fire Blast', 'Mud-Slap', 'Shadow Ball', 'Iron Tail',
+      "Hyper Beam",
+      'Solar Beam',
+      'Fire Blast', 'Mud-Slap', 'Shadow Ball', 'Iron Tail',
       'Overheat',
       'Extrasensory',
       'Protect', 'Snore', 'Facade', 'Swagger'
@@ -6131,6 +6258,7 @@ export const datastore: PokemonData = {
     ],
     "novelMoves": [[],
       ["Earthquake", "Ice Fang"], // var1
+      ['Fire Fang'], // var2
     ],
   },
   "potw-249": {
@@ -6166,6 +6294,7 @@ export const datastore: PokemonData = {
     "move": ["Sacred Fire", "Brave Bird"],
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Dream Eater',
       'Thunderbolt', 'Fire Blast', 'Earthquake',
       'Steel Wing',
@@ -6192,6 +6321,7 @@ export const datastore: PokemonData = {
     "move": ["Psychic", "Energy Ball"],
     "moveTMs": [
       "Hyper Beam",
+      'Solar Beam',
       'Dream Eater',
       'Thunderbolt', 'Mud-Slap', 'Shadow Ball',
       'Shock Wave',
@@ -6215,6 +6345,7 @@ export const datastore: PokemonData = {
     hp: 40, attack: 45, defense: 35, spAttack: 65, spDefense: 55, speed: 70,
     move: ['Mega Drain'],
     moveTMs: [
+      'Solar Beam',
       'Thunder Punch',
       'Mega Drain',
       'Fury Cutter',
@@ -6234,6 +6365,7 @@ export const datastore: PokemonData = {
     hp: 50, attack: 65, defense: 45, spAttack: 85, spDefense: 65, speed: 95,
     move: ['Leaf Blade'],
     moveTMs: [
+      'Solar Beam',
       'Thunder Punch',
       'Mega Drain',
       'Fury Cutter',
@@ -6252,8 +6384,9 @@ export const datastore: PokemonData = {
     hp: 70, attack: 85, defense: 65, spAttack: 105, spDefense: 85, speed: 120,
     move: ['Leaf Blade'],
     moveTMs: [
-      'Thunder Punch',
       'Hyper Beam',
+      'Solar Beam',
+      'Thunder Punch',
       'Mega Drain',
       'Fury Cutter',
       'Protect', 'Snore', 'Facade',
@@ -6316,6 +6449,7 @@ export const datastore: PokemonData = {
     move: ['Fire Punch', 'Sky Uppercut'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Thunder Punch',
       'Fire Punch',
       'Fury Cutter',
@@ -6429,6 +6563,9 @@ export const datastore: PokemonData = {
       'Swagger',
       'Protect', 'Snore', 'Facade',
       'Shadow Ball',
+    ],
+    novelMoves: [[],
+      ['Play Rough']
     ]
   },
   'potw-263': {
@@ -6499,6 +6636,7 @@ export const datastore: PokemonData = {
     move: ['Bug Buzz', 'Air Cutter'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'String Shot',
       'Swagger',
       'Mimic',
@@ -6530,6 +6668,7 @@ export const datastore: PokemonData = {
     move: ['Bug Buzz', 'Sludge Bomb'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'String Shot',
       'Swagger',
       'Mimic',
@@ -6547,6 +6686,7 @@ export const datastore: PokemonData = {
     hp: 40, attack: 30, defense: 30, spAttack: 40, spDefense: 50, speed: 30,
     move: ['Mega Drain', 'Water Gun'],
     moveTMs: [
+      'Solar Beam',
       'Protect', 'Snore', 'Facade',
       'Swagger',
       'Mud-Slap',
@@ -6565,6 +6705,7 @@ export const datastore: PokemonData = {
     hp: 60, attack: 50, defense: 50, spAttack: 60, spDefense: 70, speed: 50,
     move: ['Energy Ball', 'Water Pulse'],
     moveTMs: [
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -6587,6 +6728,7 @@ export const datastore: PokemonData = {
     move: ['Energy Ball', 'Water Pulse'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -6610,6 +6752,7 @@ export const datastore: PokemonData = {
     hp: 40, attack: 40, defense: 50, spAttack: 30, spDefense: 30, speed: 30,
     move: ['Bullet Seed'],
     moveTMs: [
+      'Solar Beam',
       'Protect', 'Snore', 'Facade',
       'Fury Cutter',
       'Defense Curl',
@@ -6630,6 +6773,7 @@ export const datastore: PokemonData = {
     hp: 70, attack: 70, defense: 40, spAttack: 60, spDefense: 40, speed: 60,
     move: ['Mega Drain', 'Foul Play'],
     moveTMs: [
+      'Solar Beam',
       'Protect', 'Snore', 'Facade',
       'Fury Cutter',
       'Defense Curl',
@@ -6652,6 +6796,7 @@ export const datastore: PokemonData = {
     move: ['Giga Drain', 'Feint Attack'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Protect', 'Snore', 'Facade',
       'Fury Cutter',
       'Defense Curl',
@@ -6736,6 +6881,9 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Mimic',
       'Swagger',
+    ],
+    novelMoves: [[],
+      ['Ice Beam']
     ]
   },
   'potw-280': {
@@ -6813,6 +6961,7 @@ export const datastore: PokemonData = {
   //   hp: 40, attack: 30, defense: 32, spAttack: 50, spDefense: 52, speed: 65,
   //   move: ['Bug Bite', 'Bubble Beam'],
   //   moveTMs: [
+      // 'Solar Beam',
   //     'Protect', 'Snore', 'Facade',
   //     'Bubble Beam',
   //     'Icy Wind',
@@ -6830,6 +6979,7 @@ export const datastore: PokemonData = {
   //   move: ['Bug Buzz', 'Air Slash'],
   //   moveTMs: [
   //     'Hyper Beam',
+      // 'Solar Beam',
   //     'Protect', 'Snore', 'Facade',
   //     'Bubble Beam',
   //     'Icy Wind',
@@ -6848,6 +6998,7 @@ export const datastore: PokemonData = {
     hp: 60, attack: 40, defense: 60, spAttack: 40, spDefense: 60, speed: 35,
     move: ['Bullet Seed'],
     moveTMs: [
+      'Solar Beam',
       'Protect', 'Snore', 'Facade',
       'Swagger',
       'Mimic',
@@ -6864,6 +7015,7 @@ export const datastore: PokemonData = {
     move: ['Bullet Seed', 'Brick Break'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Thunder Punch',
       'Protect', 'Snore', 'Facade',
       'Swagger',
@@ -6871,6 +7023,9 @@ export const datastore: PokemonData = {
       'Swords Dance',
       'Mega Drain',
       'Rock Tomb',
+    ],
+    novelMoves: [[],
+      ['Stone Edge']
     ]
   },
   'potw-287': {
@@ -6882,6 +7037,7 @@ export const datastore: PokemonData = {
     hp: 60, attack: 60/2, defense: 60, spAttack: 35/2, spDefense: 35, speed: 30,
     move: ['Slash'],
     moveTMs: [
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -6908,6 +7064,7 @@ export const datastore: PokemonData = {
     hp: 80, attack: 80, defense: 80, spAttack: 55, spDefense: 5, speed: 90,
     move: ['Slash'],
     moveTMs: [
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -6934,6 +7091,7 @@ export const datastore: PokemonData = {
     move: ['Body Slam'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -6949,6 +7107,9 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Mimic',
       'Swagger',
+    ],
+    novelMoves: [[],
+      ['Aerial Ace']
     ]
   },
   /*'potw-290': {
@@ -6960,6 +7121,7 @@ export const datastore: PokemonData = {
     hp: 31, attack: 45, defense: 90, spAttack: 30, spDefense: 30, speed: 40,
     move: ['Fury Cutter', 'Mud-Slap'],
     moveTMs: [
+      'Solar Beam',
       'Fury Cutter',
       'Shadow Ball',
       'Swagger',
@@ -6977,6 +7139,7 @@ export const datastore: PokemonData = {
     move: ['Fury Cutter', 'Air Slash'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Fury Cutter',
       'Shadow Ball',
       'Swagger',
@@ -6994,6 +7157,7 @@ export const datastore: PokemonData = {
     move: ['Fury Cutter', 'Shadow Ball'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Dream Eater',
       'Fury Cutter',
       'Shadow Ball',
@@ -7012,6 +7176,7 @@ export const datastore: PokemonData = {
     hp: 64, attack: 51, defense: 23, spAttack: 51, spDefense: 23, speed: 28,
     move: ['Uproar'],
     moveTMs: [
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -7039,6 +7204,7 @@ export const datastore: PokemonData = {
     hp: 84, attack: 71, defense: 43, spAttack: 71, spDefense: 43, speed: 48,
     move: ['Hyper Voice'],
     moveTMs: [
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -7067,6 +7233,7 @@ export const datastore: PokemonData = {
     move: ['Hyper Voice'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -7084,6 +7251,9 @@ export const datastore: PokemonData = {
       'Defense Curl',
       'Mimic',
       'Swagger',
+    ],
+    novelMoves: [[],
+      ['Extrasensory']
     ]
   },
   'potw-296': {
@@ -7174,6 +7344,7 @@ export const datastore: PokemonData = {
     eggBase: 'potw-300', eggGroup: ['Field', 'Fairy'],
     move: ['Tackle'],
     moveTMs: [
+      'Solar Beam',
       'Dream Eater',
       'Double-Edge',
       'Thunderbolt',
@@ -7199,6 +7370,7 @@ export const datastore: PokemonData = {
     move: ['Take Down'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Dream Eater',
       'Double-Edge',
       'Thunderbolt',
@@ -7251,6 +7423,7 @@ export const datastore: PokemonData = {
     move: ['Iron Head', 'Play Rough'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Swords Dance',
@@ -7324,6 +7497,7 @@ export const datastore: PokemonData = {
     move: ['Iron Tail', 'Rock Slide'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -7342,6 +7516,9 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Water Pulse',
       'Iron Defense',
+    ],
+    novelMoves: [[],
+      ['Outrage']
     ]
   },/*
   'potw-307': {
@@ -7478,6 +7655,7 @@ export const datastore: PokemonData = {
     hp: 65, attack: 73, defense: 55, spAttack: 47, spDefense: 75, speed: 85,
     move: ['Silver Wind'],
     moveTMs: [
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Double-Edge',
@@ -7501,6 +7679,7 @@ export const datastore: PokemonData = {
     hp: 65, attack: 47, defense: 55, spAttack: 73, spDefense: 75, speed: 85,
     move: ['Silver Wind'],
     moveTMs: [
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Mud-Slap',
@@ -7524,6 +7703,7 @@ export const datastore: PokemonData = {
     hp: 50, attack: 60, defense: 45, spAttack: 100, spDefense: 80, speed: 65,
     move: ['Petal Dance', 'Sludge Bomb'],
     moveTMs: [
+      'Solar Beam',
       'Fury Cutter',
       'Swagger',
       'Mud-Slap',
@@ -7531,6 +7711,9 @@ export const datastore: PokemonData = {
       'Swords Dance',
       'Mega Drain',
       'Shadow Ball',
+    ],
+    novelMoves: [[],
+      ['Shadow Ball']
     ]
   },/*
   'potw-316': {
@@ -7542,6 +7725,7 @@ export const datastore: PokemonData = {
     hp: 70, attack: 43, defense: 53, spAttack: 43, spDefense: 54, speed: 40,
     move: ['Acid'],
     moveTMs: [
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -7566,6 +7750,7 @@ export const datastore: PokemonData = {
     move: ['Sludge Bomb'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -7666,6 +7851,9 @@ export const datastore: PokemonData = {
       'Mimic',
       'Swagger',
       'Protect', 'Snore', 'Facade',
+    ],
+    novelMoves: [[],
+      ['Earthquake']
     ]
   },/*
   'potw-322': {
@@ -7698,6 +7886,7 @@ export const datastore: PokemonData = {
     move: ['Eruption', 'Earthquake'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Double-Edge',
       'Defense Curl',
       'Rollout',
@@ -7719,6 +7908,7 @@ export const datastore: PokemonData = {
     move: ['Overheat'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Swagger',
       'Mimic',
       'Iron Tail',
@@ -7814,6 +8004,7 @@ export const datastore: PokemonData = {
     hp: 45, attack: 100, defense: 45, spAttack: 45, spDefense: 45, speed: 10,
     move: ['Magnitude'],
     moveTMs: [
+      'Solar Beam',
       'Fury Cutter',
       'Swagger',
       'Mud-Slap',
@@ -7832,6 +8023,7 @@ export const datastore: PokemonData = {
     hp: 50, attack: 70, defense: 50, spAttack: 50, spDefense: 50, speed: 70,
     move: ['Magnitude', 'Dragon Breath'],
     moveTMs: [
+      'Solar Beam',
       'Earthquake',
       'Steel Wing',
       'Mud-Slap',
@@ -7852,6 +8044,7 @@ export const datastore: PokemonData = {
     move: ['Earthquake', 'Dragon Breath'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Thunder Punch',
       'Fire Punch',
       'Earthquake',
@@ -7875,6 +8068,7 @@ export const datastore: PokemonData = {
     hp: 50, attack: 85, defense: 40, spAttack: 85, spDefense: 40, speed: 35,
     move: ['Bullet Seed'],
     moveTMs: [
+      'Solar Beam',
       'Thunder Punch',
       'Dynamic Punch',
       'Fury Cutter',
@@ -7894,6 +8088,7 @@ export const datastore: PokemonData = {
     move: ['Needle Arm', 'Feint Attack'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Thunder Punch',
       'Dynamic Punch',
       'Fury Cutter',
@@ -7902,6 +8097,9 @@ export const datastore: PokemonData = {
       'Mimic',
       'Swords Dance',
       'Mega Drain',
+    ],
+    novelMoves: [[],
+      ['Poison Jab']
     ]
   },/*
   'potw-333': {
@@ -7912,6 +8110,7 @@ export const datastore: PokemonData = {
     hp: 45, attack: 40, defense: 60, spAttack: 40, spDefense: 75, speed: 50,
     move: ['Tackle', 'Wing Attack'],
     moveTMs: [
+      'Solar Beam',
       'Dream Eater',
       'Earthquake',
       'Steel Wing',
@@ -7932,6 +8131,7 @@ export const datastore: PokemonData = {
     move: ['Dragon Breath', 'Air Slash'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Dream Eater',
       'Earthquake',
       'Steel Wing',
@@ -7953,6 +8153,7 @@ export const datastore: PokemonData = {
     move: ['Crush Claw'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -8021,6 +8222,7 @@ export const datastore: PokemonData = {
     move: ['Rock Slide', 'Psychic'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Dream Eater',
       'Defense Curl',
       'Swagger',
@@ -8124,6 +8326,7 @@ export const datastore: PokemonData = {
     hp: 40, attack: 40, defense: 55, spAttack: 40, spDefense: 70, speed: 55,
     move: ['Magnitude', 'Confusion'],
     moveTMs: [
+      'Solar Beam',
       'Dream Eater',
       'Mud-Slap',
       'Swagger',
@@ -8146,6 +8349,7 @@ export const datastore: PokemonData = {
     move: ['Earthquake', 'Psychic'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Dream Eater',
       'Mud-Slap',
       'Swagger',
@@ -8168,6 +8372,7 @@ export const datastore: PokemonData = {
     hp: 66, attack: 41, defense: 77, spAttack: 61, spDefense: 87, speed: 23,
     move: ['Ancient Power', 'Mega Drain'],
     moveTMs: [
+      'Solar Beam',
       'Swagger',
       'Mud-Slap',
       'Mimic',
@@ -8186,6 +8391,7 @@ export const datastore: PokemonData = {
     move: ['Ancient Power', 'Giga Drain'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Swagger',
       'Mud-Slap',
       'Mimic',
@@ -8284,6 +8490,7 @@ export const datastore: PokemonData = {
     hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
     move: ['Weather Ball'],
     moveTMs: [
+      'Solar Beam',
       'Swagger',
       'Icy Wind',
       'Defense Curl',
@@ -8304,6 +8511,7 @@ export const datastore: PokemonData = {
     hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
     move: ['Weather Ball'],
     moveTMs: [
+      'Solar Beam',
       'Swagger',
       'Icy Wind',
       'Defense Curl',
@@ -8324,6 +8532,7 @@ export const datastore: PokemonData = {
     hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
     move: ['Weather Ball'],
     moveTMs: [
+      'Solar Beam',
       'Swagger',
       'Icy Wind',
       'Defense Curl',
@@ -8344,6 +8553,7 @@ export const datastore: PokemonData = {
     hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
     move: ['Weather Ball'],
     moveTMs: [
+      'Solar Beam',
       'Swagger',
       'Icy Wind',
       'Defense Curl',
@@ -8364,6 +8574,7 @@ export const datastore: PokemonData = {
     hp: 60, attack: 90, defense: 70, spAttack: 60, spDefense: 120, speed: 40,
     move: ['Slash'],
     moveTMs: [
+      'Solar Beam',
       'Thunder Punch',
       'Fire Punch',
       'Fury Cutter',
@@ -8480,6 +8691,7 @@ export const datastore: PokemonData = {
     move: ['Razor Leaf', 'Wing Attack'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Mega Drain',
       'Earthquake',
       'Steel Wing',
@@ -8490,6 +8702,9 @@ export const datastore: PokemonData = {
       'Swagger',
       'Mimic',
       'Swords Dance',
+    ],
+    novelMoves: [[],
+      ['Bulldoze']
     ]
   },/*
   'potw-358': {
@@ -8984,6 +9199,7 @@ export const datastore: PokemonData = {
     move: ['Dragon Breath', 'Mist Ball'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Dream Eater',
       'Fury Cutter',
       'Swagger',
@@ -9010,6 +9226,7 @@ export const datastore: PokemonData = {
     move: ['Dragon Breath', 'Luster Purge'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Dream Eater',
       'Fury Cutter',
       'Swagger',
@@ -9058,6 +9275,7 @@ export const datastore: PokemonData = {
     move: 'Earthquake',
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Thunder Punch',
       'Fire Punch',
       'Fury Cutter',
@@ -9087,6 +9305,7 @@ export const datastore: PokemonData = {
     move: ['Outrage', 'Air Slash'],
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Fury Cutter',
       'Swagger',
       'Mud-Slap',
@@ -9142,6 +9361,7 @@ export const datastore: PokemonData = {
     move: 'Psycho Boost',
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -9171,6 +9391,7 @@ export const datastore: PokemonData = {
     move: 'Psycho Boost',
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -9200,6 +9421,7 @@ export const datastore: PokemonData = {
     move: 'Psycho Boost',
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
@@ -9229,6 +9451,7 @@ export const datastore: PokemonData = {
     move: 'Psycho Boost',
     moveTMs: [
       'Hyper Beam',
+      'Solar Beam',
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',

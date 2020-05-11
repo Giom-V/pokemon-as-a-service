@@ -145,7 +145,9 @@ const forecastBoss = {
   Cloudy: [{
     species: 'potw-018-var1', // Pidgeot
   }],
-  'Diamond Dust': [],
+  'Diamond Dust': [{
+    species: 'potw-132'       // Ditto
+  }],
   Fog: [{
     species: 'potw-097-var1', // Hypno
   }],
@@ -164,22 +166,46 @@ const forecastBoss = {
   Thunderstorm: [{
     species: 'potw-125-var1' // Electabuzz
   }],
-  Sunny: []
+  Sunny: [] // TODO
 }
 
 const terrainBoss = {
-  Bay: [],
-  Beach: [],
-  Mountain: [],
-  Tropical: [],
-  Rural: [],
-  Desert: [],
-  Grasslands: [],
-  Gardens: [],
-  Forest: [],
-  Urban: [],
-  Rainforest: [],
-  Oceanic: []
+  Bay: [{
+    species: 'potw-279-var1' // Pelipper
+  }],
+  Beach: [{
+    species: 'potw-279-var1' // Pelipper
+  }],
+  Mountain: [{
+    species: 'potw-306-var1' // Aggron
+  }],
+  Tropical: [{
+    species: 'potw-357-var1' // Tropius
+  }],
+  Rural: [{
+    species: 'potw-262-var1' // Mightyena
+  }],
+  Desert: [{
+    species: 'potw-332-var1' // Cacturne
+  }],
+  Grasslands: [{
+    species: 'potw-315-var1' // Roselia
+  }],
+  Gardens: [{
+    species: 'potw-315-var1' // Roselia
+  }],
+  Forest: [{
+    species: 'potw-286-var1' // Breloom
+  }],
+  Urban: [{
+    species: 'potw-295-var1' // Exploud
+  }],
+  Rainforest: [{
+    species: 'potw-289-var1' // Slaking
+  }],
+  Oceanic: [{
+    species: 'potw-321-var1' // Wailord
+  }]
 }
 
 const getRaidBoss = (rating: number, location: LocationDoc, charms: string[]): RaidBoss => {
@@ -193,7 +219,7 @@ const getRaidBoss = (rating: number, location: LocationDoc, charms: string[]): R
     allBosses.push(...forecastBoss[location.forecast])
   }
   if (rating >= 3 && rating <= 4 && hoenn) {
-    // allBosses.push(...terrainBoss[location.terrain])
+    allBosses.push(...terrainBoss[location.terrain])
   }
   if (!allBosses || !allBosses.length) {
     console.error(`Error trying to get bosses for a ${rating}-star raid`)
