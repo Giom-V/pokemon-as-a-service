@@ -114,7 +114,6 @@ class PokeMart extends PolymerElement {
     const htmlBuy = {}
     const htmlSell = {}
     for (const [key, item] of Object.entries(ITEMS)) {
-      console.log(key, item)
       if (item.buy > 0) {
         if (!htmlBuy[item.category]) {
           htmlBuy[item.category] = ''
@@ -225,7 +224,6 @@ class PokeMart extends PolymerElement {
       this.mart2Buy = {}
       this.$.base.querySelectorAll('.mart-buy-item').forEach(el => {
         el.onclick = (() => {
-          console.log(el.dataset.key)
           const button = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}`)
           const input = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}-in`)
           const price = button.querySelectorAll('span')[0]
@@ -259,7 +257,6 @@ class PokeMart extends PolymerElement {
 
       this.$.base.querySelectorAll('paper-input.buy.inc').forEach(el => {
         el.oninput = (() => {
-          console.log(el.dataset.cat)
           const cost = this.mart2Buy[el.dataset.cat]
           if (!cost) return
           const button = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}`)
@@ -276,7 +273,6 @@ class PokeMart extends PolymerElement {
     this.mart2Sell = {}
     this.$.base.querySelectorAll('.mart-sell-item').forEach(el => {
       el.onclick = (() => {
-        console.log(el.dataset.key)
         const button = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}`)
         const input = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}-in`)
         const selling = button.querySelectorAll('span')[0]
@@ -311,7 +307,6 @@ class PokeMart extends PolymerElement {
 
     this.$.base.querySelectorAll('paper-input.sell.inc').forEach(el => {
       el.oninput = (() => {
-        console.log(el.dataset.cat)
         const cost = this.mart2Sell[el.dataset.cat]
         if (!cost) return
         const button = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}`)

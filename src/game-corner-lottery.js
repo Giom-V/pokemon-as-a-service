@@ -43,8 +43,7 @@ class GameCornerLottery extends PolymerElement {
             need to match the position.
         </p>
         <p>
-            For each trainer you trade with, a lottery number will be generated. The more trainers you trade
-            with, the more chances you have to win!
+            The more trainers you trade with, the better chance you have to win!
         </p>
         <paper-button id="draw" raised>Draw ticket</paper-button>
         <p id="results"></p>

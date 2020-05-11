@@ -8,6 +8,7 @@ import { UserDoc, ReleasedDoc, LocationDoc } from './db-types';
 import { gameConfigLoad } from './game-config';
 import { SHINY_LIST } from './shiny';
 import * as Pkmn from './pokemon'
+import { BadgeId } from './type-pokemon';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -151,7 +152,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       // Oh wow it's a shiny!
       const badge = Badge.toBadge(selectedPokemon)
       badge.shiny = true
-      selectedPokemon = Badge.toString(badge)
+      selectedPokemon = Badge.toString(badge) as BadgeId
     }
   
     // Add to database
