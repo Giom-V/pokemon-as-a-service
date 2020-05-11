@@ -439,7 +439,14 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
   }
 
   // Present value & log to user
-  const record = `Your record: ${battleBoxRecord[1]}-${battleBoxRecord[2]}-${battleBoxRecord[3]}`
+  const record = (() => {
+    if (battleBoxRecord) {
+      return `Your record: ` +
+        `${battleBoxRecord[1]}-${battleBoxRecord[2]}-${battleBoxRecord[3]}`
+    } else {
+      return 'No records set'
+    }
+  })()
   return {
     match,
     species,
@@ -471,10 +478,10 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
       .orderBy('timestamp', 'asc')
       .get()
     boxSnapshotDocs = boxSnapshot.docs.map(doc => doc.data())
-    if (boxSnapshotDocs.length > 1000) {
+    if (boxSnapshotDocs.length > 500) {
       // We can only afford to limited number in Firestore
-      // Get most recent 1000
-      boxSnapshotDocs.splice(boxSnapshotDocs.length - 1000)
+      // Get most recent 500
+      boxSnapshotDocs.splice(boxSnapshotDocs.length - 500)
     }
     console.log(`Need to log ${boxSnapshotDocs.length} entries`)
     await db.collection('users').doc(userId).collection('adventureLog').doc('battleBox').set({
@@ -513,7 +520,14 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
     html += '<br>'
   }
 
-  const record = `Your record: ${battleBoxRecord[1]}-${battleBoxRecord[2]}-${battleBoxRecord[3]}<br>`
+  const record = (() => {
+    if (battleBoxRecord) {
+      return `Your record: ` +
+        `${battleBoxRecord[1]}-${battleBoxRecord[2]}-${battleBoxRecord[3]}<br>`
+    } else {
+      return 'No records found'
+    }
+  })()
 
   return {
     html,
