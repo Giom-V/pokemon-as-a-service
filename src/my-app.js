@@ -106,6 +106,10 @@ class MyApp extends PolymerElement {
           font-size: 10pt;
           background-color: red;
         }
+
+        #refresh[disabled] {
+          color: #999;
+        }
       </style>
 
       <app-location id="app-location" route="{{route}}" url-space-regex="^[[rootPath]]">
@@ -145,6 +149,7 @@ class MyApp extends PolymerElement {
             <app-toolbar>
               <paper-icon-button icon="my-icons:menu" drawer-toggle="drawer" id="dwr-btn"></paper-icon-button>
               <div main-title="">Pokemon Let's Google</div>
+              <paper-icon-button icon="my-icons:refresh" id="refresh"></paper-icon-button>
               <paper-button id='btn-logout' raised>Logout</paper-button>
             </app-toolbar>
           </app-header>
@@ -314,15 +319,29 @@ class MyApp extends PolymerElement {
         // Cool
         console.info('Syncing user data');
         const unsubscribe = this.db.collection('users').doc(userid)
-        .onSnapshot(doc => {
-          const data = doc.data();
-          this.userData = data;
-          this.rewriteUserData(data);
-          if (data.settings.disableRealtime) {
-            console.log('Unsubscribe')
-            unsubscribe() // Read only the first time
-          }
-        });
+          .onSnapshot(doc => {
+            const data = doc.data();
+            this.userData = data;
+            this.rewriteUserData(data);
+            if (data.settings.disableRealtime) {
+              console.log('Unsubscribe')
+              unsubscribe() // Read only the first time
+              // Setup refresh
+              this.$['refresh'].style.display = 'initial'
+              this.$['refresh'].onclick = () => {
+                this.$['refresh'].disabled = true
+                this.db.collection('users').doc(userid).get()
+                  .then(doc => {
+                    this.$['refresh'].disabled = false
+                    const data = doc.data();
+                    this.userData = data;
+                    this.rewriteUserData(data);
+                  })
+              }
+            } else {
+              this.$['refresh'].style.display = 'none'
+            }
+          });
       } else {
         // Create user
         this.createFirestoreUser(userid, email);
