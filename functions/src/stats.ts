@@ -28,6 +28,7 @@ const itemColumns = [
   'leppa', 'persim',
   'seaincense', 'laxincense',
   'raidpass', 'wishingpiece',
+  'expcandyxs', 'expcandys', 'expcandym', 'expcandyl', 'expcandyxl', 'rarecandy',
   'tm-Hyper Beam', 'tr-String Shot',
 ]
 
