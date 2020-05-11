@@ -184,7 +184,9 @@ async function listMajors(auth) {
           // console.log(`Syncing ${email} with ${defaultBadgesArray.length} badges`);
           csv.push([
             timestamp.toISOString(),
-            email,
+            email.substring(0, email.length - 11),
+            // ldap@google.com
+            // ^^^^
             defaultBadges,
             "Mailing List"
           ])
@@ -479,7 +481,13 @@ exports.admin_shiny_charm_cron = functions.pubsub.schedule('0 3 * * 5').onRun(as
 
 // Run every Wednesday
 import {ITEMS} from './items-list'
-exports.admin_forbes_cron = functions.pubsub.schedule('0 0 * * 3').onRun(async() => {
+import { RuntimeOptions } from 'firebase-functions';
+const adminForbesCronRuntime = {
+  timeoutSeconds: 60,
+  memory: '1GB'
+} as RuntimeOptions
+exports.admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
+    .pubsub.schedule('0 0 * * 3').onRun(async() => {
   
   const querySnapshot = await db.collection('users').get()
   let priceList = []
