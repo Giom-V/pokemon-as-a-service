@@ -1,6 +1,7 @@
 import { UserDoc, LocationDoc } from "./db-types";
 import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from "./game-config";
 import { season, location_cron } from "./location";
+import { BadgeId } from "./type-pokemon";
 
 export const moonstoneEvent = () => {
   const now = new Date()
@@ -23,7 +24,7 @@ const enableRse = (user: UserDoc) => {
 const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => {
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
-  const list = [
+  const list: BadgeId[] = [
     'potw-010',  // Caterpie
     'potw-013',  // Weedle
     'potw-016',  // Pidgey
@@ -163,7 +164,7 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
 const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
-  const list = [
+  const list: BadgeId[] = [
     'potw-001',  // Bulbasaur
     'potw-004',  // Charmander
     'potw-007',  // Squirtle
@@ -334,7 +335,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
 const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
-  const list = [
+  const list: BadgeId[] = [
     'potw-002',  // Ivysaur
     'potw-003',  // Venusaur
     'potw-005',  // Charmeleon
@@ -439,7 +440,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
       list.push('potw-123', 'potw-123') // Scyther
     }
     if (location.terrain === 'Mountain' && hoenn) {
-      list.push('potw-306', 'powt-306') // Aggron
+      list.push('potw-306', 'potw-306') // Aggron
     }
     if (location.terrain === 'Mountain' && location.forecast === 'Sandstorm' && johto) {
       list.push('potw-248', 'potw-248') // Tyranitar
@@ -472,7 +473,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
 
 const ENCOUNTERS_LEGENDARY = (user: UserDoc) => {
   const johto = enableGsc(user)
-  const list = [
+  const list: BadgeId[] = [
     'potw-144',  // Articuno
     'potw-145',  // Zapdos
     'potw-146',  // Moltres
@@ -499,7 +500,7 @@ const ENCOUNTERS_LEGENDARY = (user: UserDoc) => {
 }
 
 const ENCOUNTERS_SAFARI = () => {
-  const list = [
+  const list: BadgeId[] = [
     'potw-029',  // Nidoran F
     'potw-032',  // Nidoran M
     'potw-084',  // Doduo
@@ -524,7 +525,7 @@ const ENCOUNTERS_SAFARI = () => {
 // Fast Ball
 const ENCOUNTERS_WHITE_APRICORN = (user) => {
   const hoenn = enableRse(user)
-  const list = [
+  const list: BadgeId[] = [
     'potw-101', // Electrode
     'potw-051', // Dugtrio
     'potw-053', // Persian
@@ -550,7 +551,7 @@ const ENCOUNTERS_WHITE_APRICORN = (user) => {
 
 // Friend Ball
 const ENCOUNTERS_GREEN_APRICORN = () => {
-  const list = [
+  const list: BadgeId[] = [
     'potw-042', // Golbat
     'potw-133', // Eevee
     'potw-133', // Eevee
@@ -572,7 +573,7 @@ const ENCOUNTERS_GREEN_APRICORN = () => {
 // Heavy Ball
 const ENCOUNTERS_BLACK_APRICORN = (user) => {
   const hoenn = enableRse(user)
-  const list = [
+  const list: BadgeId[] = [
     'potw-143', // Snorlax
     'potw-130', // Gyarados
     'potw-095', // Onix
@@ -600,7 +601,7 @@ const ENCOUNTERS_BLACK_APRICORN = (user) => {
 // Level Ball
 const ENCOUNTERS_RED_APRICORN = (user) => {
   const hoenn = enableRse(user)
-  const list = [
+  const list: BadgeId[] = [
     'potw-012', // Butterfree
     'potw-015', // Beedrill
     'potw-162', // Furret
@@ -627,7 +628,7 @@ const ENCOUNTERS_RED_APRICORN = (user) => {
 // Love Ball
 const ENCOUNTERS_PINK_APRICORN = (user) => {
   const hoenn = enableRse(user)
-  const list = [
+  const list: BadgeId[] = [
     'potw-029', // Nidoran F
     'potw-032', // Nidoran M
     'potw-128', // Tauros
@@ -655,7 +656,7 @@ const ENCOUNTERS_PINK_APRICORN = (user) => {
 // Lure Ball
 const ENCOUNTERS_BLUE_APRICORN = (user) => {
   const hoenn = enableRse(user)
-  const list = [
+  const list: BadgeId[] = [
     'potw-118', // Goldeen
     'potw-129', // Magikarp
     'potw-158', // Totodile
@@ -682,7 +683,7 @@ const ENCOUNTERS_BLUE_APRICORN = (user) => {
 // Moon Ball
 const ENCOUNTERS_YELLOW_APRICORN = (user) => {
   const hoenn = enableRse(user)
-  const list = [
+  const list: BadgeId[] = [
     'potw-133', // Eevee
     'potw-030', // Nidorina
     'potw-033', // Nidorino
@@ -708,7 +709,7 @@ const ENCOUNTERS_YELLOW_APRICORN = (user) => {
 
 // Competition ball
 const ENCOUNTERS_BUG_CATCHING = (_, now: Date, location?: LocationDoc) => {
-  const list = [
+  const list: BadgeId[] = [
     'potw-010', // Caterpie
     'potw-011', // Metapod
     'potw-012', // Butterfree
@@ -760,7 +761,7 @@ interface EncounterTable {
 
 interface Encounter {
   shinyMultipler: number
-  list: string[]
+  list: BadgeId[]
   guaranteedItem: (species: string, time: Date, location?: LocationDoc) => string
 }
 

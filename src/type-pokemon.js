@@ -1,0 +1,1 @@
+//# sourceMappingURL=type-pokemon.js.map
