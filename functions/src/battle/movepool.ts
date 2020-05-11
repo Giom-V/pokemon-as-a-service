@@ -2,9 +2,10 @@ import { Pokemon, Move, logDamage, Status } from "./types"
 import { StatusMap } from "./status"
 import * as Pkmn from '../pokemon'
 import { randomItem } from "../utils"
+import { MoveId } from "../type-move"
 
-interface Movepool {
-  [name: string]: Move
+type Movepool = {
+  [name in MoveId]: Move
 }
 
 const nop = () => { return { msg: [] }}
@@ -165,12 +166,22 @@ const DEF_BUFF_25 = (caster) => {
   }
   return { msg: [] }
 }
+
 const DEF_BUFF_100 = (caster) => {
   caster.defense *= 1.5
   return {
     msg: [`${caster.species}'s defense rose`]
   }
 }
+
+
+const DEF_BUFF2_100 = (caster) => {
+  caster.defense *= 2
+  return {
+    msg: [`${caster.species}'s defense rose`]
+  }
+}
+
 const DEF_NERF_25 = (_, target) => {
   if (Math.random() < 0.25) {
     target.defense /= 1.5
@@ -247,8 +258,10 @@ const POWER_BY_HP = (caster, _, move) => {
 }
 const FORCE_CONSUME = (caster, target, move) => {
   if (target.heldItem && !target.heldItem.consumed) {
+    // Nom nom
     target.heldItem.onCasterMove(caster, target, move)
     target.heldItem.onTargetMove(caster, target, move)
+    target.heldItem.onTurnEnd(caster)
     target.heldItem.consumed = true
     target.heldItemConsumed = true
     return {
@@ -296,6 +309,17 @@ export const Movepool: Movepool = {
     power: 0.85,
     type: 'Flying',
     onBeforeMove: DOUBLE_IF_ITEM,
+    onAfterMove: nop
+  },
+  'Aerial Ace': {
+    name: 'Aerial Ace',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.9,
+    type: 'Flying',
+    onBeforeMove: nop,
     onAfterMove: nop
   },
   Aeroblast: {
@@ -500,7 +524,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.8,
+    power: 0.7,
     type: 'Water',
     onBeforeMove: nop,
     onAfterMove: nop,
@@ -533,7 +557,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1,
+    power: 0.95,
     type: 'Bug',
     onBeforeMove: nop,
     onAfterMove: SPDEF_NERF_25
@@ -839,7 +863,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1,
+    power: 0.95,
     type: 'Grass',
     onBeforeMove: nop,
     onAfterMove: SPDEF_NERF_25
@@ -865,6 +889,25 @@ export const Movepool: Movepool = {
     type: 'Psychic',
     onBeforeMove: nop,
     onAfterMove: FLINCH_25
+  },
+  Facade: {
+    name: 'Facade',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.8,
+    type: 'Normal',
+    onBeforeMove: (caster, _, move) => {
+      const statuses = ['Burn', 'Paralyzed', 'Poison']
+      if (caster.status) {
+        if (statuses.includes(caster.status.name)) {
+          move.power *= 2 // Double power
+        }
+      }
+      return { msg: [] }
+    },
+    onAfterMove: nop,
   },
   'Fairy Wind': {
     name: 'Fairy Wind',
@@ -1083,7 +1126,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.75,
+    power: 1.6,
     type: 'Rock',
     onBeforeMove: nop,
     onAfterMove: (caster, _, __, damage) => {
@@ -1256,6 +1299,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: SPD_NERF,
   },
+  'Iron Defense': {
+    name: 'Iron Defense',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Steel',
+    onBeforeMove: nop,
+    onAfterMove: DEF_BUFF2_100
+  },
   'Iron Head': {
     name: 'Iron Head',
     accuracy: 1,
@@ -1415,6 +1469,23 @@ export const Movepool: Movepool = {
       }
     },
     onAfterMove: nop,
+  },
+  Mimic: {
+    name: 'Mimic',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Normal',
+    onBeforeMove: nop,
+    onAfterMove: (caster, target) => {
+      // Caster replaces moveset with target
+      caster.movePrimary = target.movePrimary
+      return {
+        msg: [`${caster.species} started mimicking ${target.species}`]
+      }
+    }
   },
   'Mist Ball': {
     name: 'Mist Ball',
@@ -1818,6 +1889,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: FLINCH_25
   },
+  'Rock Tomb': {
+    name: 'Rock Tomb',
+    accuracy: 0.95,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Rock',
+    onBeforeMove: nop,
+    onAfterMove: SPD_NERF_25,
+  },
   Rollout: {
     name: 'Rollout',
     accuracy: 0.85,
@@ -1951,7 +2033,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.75,
+    power: 0.8,
     type: 'Poison',
     onBeforeMove: nop,
     onAfterMove: POISON_50
@@ -2359,7 +2441,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.5,
+    power: 1.35,
     type: 'Electric',
     onBeforeMove: nop,
     onAfterMove: (caster, _, __, damage) => {
@@ -2394,7 +2476,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.8,
+    power: 0.7,
     type: 'Water',
     onBeforeMove: nop,
     onAfterMove: nop
@@ -2431,6 +2513,17 @@ export const Movepool: Movepool = {
     type: 'Flying',
     onBeforeMove: nop,
     onAfterMove: nop,
+  },
+  'Zap Cannon': {
+    name: 'Zap Cannon',
+    accuracy: 0.5,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1.85,
+    type: 'Electric',
+    onBeforeMove: nop,
+    onAfterMove: PARALYZE_100,
   },
   'Zen Headbutt': {
     name: 'Zen Headbutt',

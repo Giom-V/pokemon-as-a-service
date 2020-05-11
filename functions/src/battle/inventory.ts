@@ -3,6 +3,7 @@ import { logDamage, Item, Pokemon } from "./types"
 import { StatusMap } from "./status"
 import { randomItem } from "../utils"
 import { Type } from "./matchup"
+import { MoveId } from "../type-move"
 
 interface Inventory {
   [name: string]: Item
@@ -12,7 +13,7 @@ const nop = () => { return { msg: [] }}
 
 // Sprites:
 //   https://bulbapedia.bulbagarden.net/wiki/File:Bag_TM_Normal_Sprite.png
-const itemTechnicalMachine = (move: string) => {
+const itemTechnicalMachine = (move: MoveId) => {
   return {
     name: `TM ${move}`,
     onBattleStart: (caster: Pokemon) => {
@@ -37,7 +38,7 @@ const itemTechnicalMachine = (move: string) => {
   }
 }
 
-const itemTechnicalRecord = (move) => {
+const itemTechnicalRecord = (move: MoveId) => {
   const breakages = [
     'The record snapped in half!',
     'The technical record broke!',
@@ -418,7 +419,7 @@ export const Inventory: Inventory = {
   },
   focusband: {
     name: 'Focus Band',
-    onTurnEnd: (caster, _) => {
+    onAfterTargetMove: (caster, _) => {
       // If the wielder of the item is about to faint, there is
       // a 20% chance the focus band activates and the Pokemon
       // survives with 1 hp
@@ -430,6 +431,7 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
+    onTurnEnd: nop,
     onBattleStart: nop,
     onCasterMove: nop,
     onTargetMove: nop,
@@ -577,6 +579,9 @@ export const Inventory: Inventory = {
   },
   /** TMs */
   'tm-Hyper Beam': itemTechnicalMachine('Hyper Beam'),
+  'tm-Ice Punch': itemTechnicalMachine('Ice Punch'),
+  'tm-Thunder Punch': itemTechnicalMachine('Thunder Punch'),
+  'tm-Fire Punch': itemTechnicalMachine('Fire Punch'),
   'tm-Dream Eater': itemTechnicalMachine('Dream Eater'),
   'tm-Snore': itemTechnicalMachine('Snore'),
   'tm-Tri Attack': itemTechnicalMachine('Tri Attack'),
@@ -591,7 +596,8 @@ export const Inventory: Inventory = {
   'tm-Fire Blast': itemTechnicalMachine('Fire Blast'),
   'tm-Earthquake': itemTechnicalMachine('Earthquake'),
   'tm-Zap Cannon': itemTechnicalMachine('Zap Cannon'),
-  'tm-Mud Slap': itemTechnicalMachine('Mud Slap'),
+  'tm-Steel Wing': itemTechnicalMachine('Steel Wing'),
+  'tm-Mud-Slap': itemTechnicalMachine('Mud-Slap'),
   'tm-Fury Cutter': itemTechnicalMachine('Fury Cutter'),
   'tm-Rollout': itemTechnicalMachine('Rollout'),
   'tm-Shadow Ball': itemTechnicalMachine('Shadow Ball'),
@@ -601,7 +607,13 @@ export const Inventory: Inventory = {
   'tm-Dragon Breath': itemTechnicalMachine('Dragon Breath'),
   'tm-Egg Bomb': itemTechnicalMachine('Egg Bomb'),
   'tm-Swift': itemTechnicalMachine('Swift'),
+  'tm-Rock Tomb': itemTechnicalMachine('Rock Tomb'),
   'tm-Shock Wave': itemTechnicalMachine('Shock Wave'),
+  'tm-Overheat': itemTechnicalMachine('Overheat'),
+  'tm-Facade': itemTechnicalMachine('Facade'),
+  'tm-Aerial Ace': itemTechnicalMachine('Aerial Ace'),
+  'tm-Extrasensory': itemTechnicalMachine('Extrasensory'),
+  'tm-Water Pulse': itemTechnicalMachine('Water Pulse'),
   /** TRs */
   'tr-String Shot': itemTechnicalRecord('String Shot'),
   'tr-Protect': itemTechnicalRecord('Protect'),

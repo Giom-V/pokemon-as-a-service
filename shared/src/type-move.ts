@@ -1,0 +1,37 @@
+export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
+    'Air Cutter' | 'Air Slash' | 'Ancient Power' | 'Aqua Tail' | 'Astonish' |
+    'Aurora Beam' | 'Bide' | 'Bite' | 'Blizzard' | 'Body Slam' | 'Bone Club' |
+    'Brave Bird' | 'Brick Break' | 'Brine' | 'Bubble' | 'Bubble Beam' |
+    'Bug Bite' | 'Bug Buzz' | 'Bulldoze' | 'Bullet Seed' | 'Confusion' |
+    'Counter' | 'Crabhammer' | 'Crunch' | 'Crush Claw' | 'Dazzling Gleam' |
+    'Defense Curl' | 'Disarming Voice' | 'Discharge' | 'Dizzy Punch' |
+    'Double-Edge' | 'Dragon Breath' | 'Dragon Pulse' | 'Dragon Rage' |
+    'Draining Kiss' | 'Dream Eater' | 'Drill Peck' | 'Dynamic Punch' |
+    'Earthquake' | 'Egg Bomb' | 'Electroweb' | 'Ember' | 'Energy Ball' |
+    'Eruption' | 'Extrasensory' | 'Facade' | 'Fairy Wind' | 'Fake Out' |
+    'Feint Attack' | 'Fell Stinger' | 'Fire Blast' | 'Fire Fang' |
+    'Fire Punch' | 'Flamethrower' | 'Flare Blitz' | 'Flash Cannon' |
+    'Flatter' | 'Foul Play' | 'Fury Cutter' | 'Giga Drain' | 'Giga Impact' |
+    'Gunk Shot' | 'Gyro Ball' | 'Head Smash' | 'Hidden Power' |
+    'High Jump Kick' | 'Hurricane' | 'Hydro Pump' | 'Hyper Beam' |
+    'Hyper Fang' | 'Hyper Voice' | 'Hypnosis' | 'Ice Beam' | 'Ice Fang' |
+    'Ice Punch' | 'Icicle Crash' | 'Icy Wind' | 'Iron Defense' | 'Iron Head' |
+    'Iron Tail' | 'Lava Plume' | 'Leaf Blade' | 'Lick' | 'Luster Purge' |
+    'Magical Leaf' | 'Magnitude' | 'Megahorn' | 'Mega Drain' | 'Meteor Mash' |
+    'Metronome' | 'Mimic' | 'Mist Ball' | 'Mirror Coat' | 'Moonblast' |
+    'Mud-Slap' | 'Needle Arm' | 'Noop' | 'Octazooka' | 'Outrage' | 'Overheat' |
+    'Peck' | 'Petal Blizzard' | 'Petal Dance' | 'Pin Missile' |
+    'Play Rough' | 'Pluck' | 'Poison Fang' | 'Poison Jab' | 'Poison Sting' |
+    'Poison Tail' | 'Pound' | 'Powder Snow' | 'Power Whip' | 'Present' |
+    'Protect' | 'Psychic' | 'Psycho Boost' | 'Psywave' | 'Razor Leaf' |
+    'Return' | 'Rock Blast' | 'Rock Slide' | 'Rock Tomb' | 'Rollout' |
+    'Sacred Fire' | 'Scald' | 'Self-Destruct' | 'Shadow Ball' | 'Shadow Claw' |
+    'Shock Wave' | 'Silver Wind' | 'Sky Uppercut' | 'Slam' | 'Slash' |
+    'Sludge' | 'Sludge Bomb' | 'Smelling Salts' | 'Smog' | 'Snarl' | 'Snore' |
+    'Spark' | 'Splash' | 'Steel Wing' | 'Stomp' | 'Stone Edge' | 'String Shot' |
+    'Struggle' | 'Superpower' | 'Surf' | 'Swagger' | 'Swift' | 'Swords Dance' |
+    'Tackle' | 'Take Down' | 'Thrash' | 'Thunder' | 'Thunderbolt' |
+    'Thunder Punch' | 'Thunder Wave' | 'Transform' | 'Tri Attack' |
+    'Triple Kick' | 'Uproar' | 'Volt Tackle' | 'X-Scissor' | 'Waterfall' |
+    'Water Gun' | 'Water Pulse' | 'Water Spout' | 'Wing Attack' |
+    'Zap Cannon' | 'Zen Headbutt'
