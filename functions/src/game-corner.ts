@@ -41,6 +41,7 @@ const lotteryPrizesMap = {
     'metalcoat',
     'dragonscale',
     'upgrade',
+    'rarecandy',
   ],
   6: [
     'masterball',

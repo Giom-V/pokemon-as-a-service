@@ -104,6 +104,35 @@ const typeItemEffect = (type: Type) => {
   }
 }
 
+/**
+ * Candy balance rationale
+ *   Each candy reduces the `levelAt` field by a certain amount
+ *   This should make levelup easier
+ *
+ * |           | Caterpie (7) | Bulbasaur (16) | Croconaw (30) |  Larvesta (59) |
+ * | --        |    4/7 ~ 1/2 |     4/16 = 1/4 |    4/30 ~ 1/9 |    4/59 ~ 1/15 |
+ * | XS (0.75) | 4/5.25 ~ 3/4 |     4/12 = 1/3 |  4/22.5 ~ 1/6 | 4/44.25 ~ 1/10 |
+ * |  S (0.5)  |    4/3.5 > 1 |      4/8 = 1/2 |    4/15 ~ 2/7 |   4/29.5 ~ 1/7 |
+ * |  M (0.33) |            1 |    4/5.3 ~ 3/4 |    4/10 ~ 2/5 |   4/19.7 ~ 1/5 |
+ * |  L (0.25) |            1 |              1 |   4/7.5 ~ 1/2 |  4/14.75 ~ 2/7 |
+ * | XL (0.15) |            1 |              1 |   4/4.5 ~ 8/9 |  4/11.8 ~ 9/20 |
+ *
+ * @param levelMultipler Ratio to decrease multiplication chance
+ */
+const expcandy = (levelMultipler, stage) => {
+  return (speciesId) => {
+    const pkmn = Pkmn.get(speciesId)
+    if (pkmn.levelAt) {
+      return {
+        itemConsumed: true,
+        hatchTime: WEEK_S - DAY_S * stage,
+        levelMultipler
+      }
+    }
+    return {itemConsumed: false}
+  }
+}
+
 const daycareItems: ItemMap = {
   seaincense: (speciesId) => {
     if (speciesId === 'potw-183' || speciesId === 'potw-184') {
@@ -141,6 +170,12 @@ const daycareItems: ItemMap = {
   sharpbeak: typeItemEffect('Flying'),
   metalcoat: typeItemEffect('Steel'),
   twistedspoon: typeItemEffect('Psychic'),
+  expcandyxs: expcandy(0.75, 1),
+  expcandys: expcandy(0.5, 1),
+  expcandym: expcandy(0.33, 2),
+  expcandyl: expcandy(0.25, 2),
+  expcandyxl: expcandy(0.15, 3),
+  rarecandy: expcandy(0.04, 3),
   none: (_) => { return {itemConsumed: false} }
 }
 
@@ -297,7 +332,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
 
   if (!father.eggGroup) {
     html += 'Your Pokemon quickly returned to you. It did not want to play with others.\n'
-    return { html }
+    return { html, debug: specials }
   }
 
   const breedResult = compatibleEggGroup(mother.eggGroup, father.eggGroup)
@@ -328,6 +363,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
       })
     }
     return {
+      debug: specials,
       html: html + `Your Pokemon is doing well. It doesn't seem to like playing with the others though.`
     }
   }
@@ -348,6 +384,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   if (!eggSpecies) {
     console.error(`Egg Species is undefined for ${father.eggBase}, ${mother.eggBase}, ${breedResult}`)
     return {
+      debug: specials,
       html: html + 'Your Pokemon is doing well. It made a friend, but then they got into a fight.'
     }
   }
@@ -399,7 +436,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   if (item) {
     record.item = item
   }
-  await db.collection('dayCare').add(record)
+  const daycareId = await db.collection('dayCare').add(record)
   
   const adventureLog = await db.collection('users').doc(userId)
       .collection('adventureLog').doc('dayCare').get()
@@ -415,6 +452,8 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   }
 
   return {
+    debug: specials,
+    debugId: daycareId,
     html: html + 'Your Pokemon was playing and something amazing happened. An egg was found! ' +
       'We do not know how it got there, but you should probably hold onto it.'
   }

@@ -37,7 +37,9 @@ import { Inventory } from './battle/inventory';
 import {Pokemon} from './battle/types'
 import {execute, ExecuteLog,
   PRIZES_BALLS_C, PRIZES_TYPE_GSC_BERRY, PRIZES_TYPE_GSC_BERRY_B,
-  PRIZES_TYPE_ITEMS_A,PRIZES_TYPE_ITEMS_B, PRIZES_TYPE_GSC_HOLD, BattleOptions, PRIZES_TMS_RB, PRIZES_TMS_GS
+  PRIZES_TYPE_ITEMS_A,PRIZES_TYPE_ITEMS_B, PRIZES_TYPE_GSC_HOLD,
+  BattleOptions, PRIZES_TRS_RB, PRIZES_TRS_GS, PRIZES_TRS_RSE,
+  PRIZES_TREASURE, PRIZES_RAIDS_1, PRIZES_RAIDS_2,
 } from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
 const db = admin.firestore()
@@ -196,7 +198,7 @@ const getRaidBoss = (rating: number, location: LocationDoc, charms: string[]): R
   if (!allBosses || !allBosses.length) {
     console.error(`Error trying to get bosses for a ${rating}-star raid`)
     return {
-      species: 'potw-129',
+      species: 'potw-129'
     }
   }
   return randomItem(allBosses)
@@ -218,6 +220,12 @@ const EXPIRED = 3
 exports.raid_create = functions.https.onCall(async (data, context) => {
   const host = context.auth.uid
   const {rating} = data
+
+  // Consider six-star raids
+  if (rating < 1 || rating > 6) {
+    throw new functions.https.HttpsError('failed-precondition',
+        `You cannot create a ${raid.rating}-star raid`)
+  }
 
   // Check the last time for the host
   const cooldown = 60 * 60 * 24 * rating // Once per (day * rating)
@@ -259,7 +267,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     host,
     players: {
       [host]: {
-        ldap: host,
+        ldap: hostData.ldap,
         ready: false,
         species: hostData.currentBadges[0],
       }
@@ -301,6 +309,10 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
   const {raidId} = data
   const doc = await db.collection('raids').doc(raidId).get()
   const raid = doc.data() as DbRaid
+  if (raid.rating < 1 || raid.rating > 5) {
+    throw new functions.https.HttpsError('failed-precondition',
+        `You cannot wish about a ${raid.rating}-star raid`)
+  }
 
   if (raid.host !== userId) {
     throw new functions.https.HttpsError('failed-precondition',
@@ -565,8 +577,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       opponentPokemon.currentHp *= 6
       opponentPokemon.attack *= 3.25
       opponentPokemon.spAttack *= 3.25
-      opponentPokemon.defense *= 3.25
-      opponentPokemon.spDefense *= 3.25
+      opponentPokemon.defense *= 3.5
+      opponentPokemon.spDefense *= 3.5
       opponentPokemon.speed *= 2
       break;
     }
@@ -575,8 +587,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       opponentPokemon.currentHp *= 7.5
       opponentPokemon.attack *= 3.75
       opponentPokemon.spAttack *= 3.75
-      opponentPokemon.defense *= 3.75
-      opponentPokemon.spDefense *= 3.75
+      opponentPokemon.defense *= 4
+      opponentPokemon.spDefense *= 4
       opponentPokemon.speed *= 2.25
       break;
     }
@@ -585,29 +597,29 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       opponentPokemon.currentHp *= 9
       opponentPokemon.attack *= 3.75
       opponentPokemon.spAttack *= 3.75
-      opponentPokemon.defense *= 3.75
-      opponentPokemon.spDefense *= 3.75
+      opponentPokemon.defense *= 4
+      opponentPokemon.spDefense *= 4
       opponentPokemon.speed *= 2.5
       break;
     }
     case 4: {
-      opponentPokemon.totalHp *= 10.5
-      opponentPokemon.currentHp *= 10.5
+      opponentPokemon.totalHp *= 11
+      opponentPokemon.currentHp *= 11
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 4
-      opponentPokemon.spDefense *= 4
+      opponentPokemon.defense *= 4.25
+      opponentPokemon.spDefense *= 4.25
       opponentPokemon.speed *= 2.75
       break;
     }
     case 5: {
-      opponentPokemon.totalHp *= 12
-      opponentPokemon.currentHp *= 12
+      opponentPokemon.totalHp *= 13
+      opponentPokemon.currentHp *= 13
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 4.75
-      opponentPokemon.spDefense *= 4.75
-      opponentPokemon.speed *= 2.75
+      opponentPokemon.defense *= 5
+      opponentPokemon.spDefense *= 5
+      opponentPokemon.speed *= 3
       break;
     }
   }
@@ -644,19 +656,26 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
 
 // [star count]: ['prize 1', 'prize 2']
 const potentialPrizes = [
-  [],
+  ['pokeball'],
   /* 1-Star */
-  [...PRIZES_BALLS_C],
+  [...PRIZES_BALLS_C, ...PRIZES_TREASURE, ...PRIZES_RAIDS_1],
   /* 2-Star */
-  [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B],
+  [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B, ...PRIZES_TREASURE, ...PRIZES_RAIDS_1],
   /* 3-Star */
-  [...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B],
+  [...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, ...PRIZES_TREASURE,
+    ...PRIZES_TRS_RB, ...PRIZES_RAIDS_2],
   /* 4-Star */
-  [...PRIZES_TYPE_GSC_HOLD],
+  [...PRIZES_TYPE_GSC_HOLD, ...PRIZES_TYPE_GSC_BERRY_B,
+    ...PRIZES_TRS_RB, ...PRIZES_TRS_GS,
+    ...PRIZES_RAIDS_2],
   /* 5-Star */
-  [...PRIZES_TYPE_GSC_BERRY_B, ...PRIZES_TMS_RB, ...PRIZES_TMS_GS],
+  [...PRIZES_TYPE_GSC_BERRY_B,
+    ...PRIZES_TRS_RB, ...PRIZES_TRS_GS, ...PRIZES_TRS_RSE,
+    ...PRIZES_RAIDS_2
+  ],
 ]
 
+const allSettled = require('promise.allsettled');
 exports.raid_start = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {raidId, override} = data
@@ -755,7 +774,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
         const numPrizes = Math.max(raid.rating - 3, 1) * amuletMult
         prizesMap[userId] = []
         for (let i = 0; i < numPrizes; i++) {
-          const prize = randomItem(potentialPrizes[raid.rating])
+          const prize = randomItem(potentialPrizes[raid.rating]) || 'pokeball'
           prizesMap[userId].push(prize)
           if (items[prize] && items[prize] > 0) {
             items[prize]++
@@ -763,12 +782,13 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
             items[prize] = 1
           }
         }
+        console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
         // Player then captures the Pokemon
         currentBadges.push(boss)
         await transaction.update(user.ref, { currentBadges, items })
       }))
     })
-    await Promise.all(prizesPromises)
+    await allSettled(prizesPromises)
   }
 
   // Post log for everyone
@@ -794,8 +814,9 @@ const raidDispenseRuntime = {
   timeoutSeconds: 540,
   memory: '1GB'
 } as RuntimeOptions
+// Daily, 1AM GMT
 exports.raid_dispense = functions.runWith(raidDispenseRuntime)
-    .pubsub.schedule('0 0 */1 * *').onRun(async _ => {
+    .pubsub.schedule('0 1 */1 * *').onRun(async _ => {
 
   const querySnapshot = await db.collection('users').get()
   const itemUpdatePromises = []
