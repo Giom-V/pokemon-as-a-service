@@ -471,7 +471,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     console.log(tradeId, seekingPkmn, offeredPkmn)
     if (!Badge.containsExactSpecies(merchantCurrentBadges, seekingPkmn)) {
       console.log(tradeId, seekingPkmn, merchantCurrentBadges)
-      throw new functions.https.HttpsError('unavailable', `Buyer does not have this Pokemon ${seekingPkmn}`);
+      throw new functions.https.HttpsError('unavailable',
+        `Buyer does not have this Pokemon ${seekingPkmn}`);
     }
 
     const sellerRef = db.collection('users').doc(user)
@@ -483,7 +484,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         stale: true,
         timestampStale: FieldValue.serverTimestamp()
       })
-      throw new functions.https.HttpsError('unavailable', 'Seller does not have this Pokemon');
+      throw new functions.https.HttpsError('unavailable',
+        'Seller does not have this Pokemon');
     }
 
     // Get adventure logs
