@@ -224,6 +224,7 @@ class PokemonPicker extends PolymerElement {
   }
 
   __internal_render_cel(expr) {
+    if (!expr || !expr.length) expr = 'true'
     const filteredEntries = this.currentBadges.filter(entry => {
       const celSpec = new CelSpec()
       // Create CEL-compatible bindings

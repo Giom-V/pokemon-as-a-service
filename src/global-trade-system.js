@@ -458,6 +458,7 @@ class GlobalTradeSystem extends PolymerElement {
       }
       const heldItemLabel = gtsEntry.heldItem ?
         ITEMS[gtsEntry.heldItem].label : undefined
+      // Create tradeCard entry
       return {...gtsEntry, ...{
           id: gtsEntry.id,
           newPkmn: seekMatches === 0,
@@ -592,6 +593,7 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   __internal_render_cel(expr) {
+    if (!expr || !expr.length) expr = 'true'
     const filteredEntries = this.gtsData.filter(entry => {
       const celSpec = new CelSpec()
       // Create CEL-compatible bindings
