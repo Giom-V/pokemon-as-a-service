@@ -15,6 +15,11 @@ import {Badge} from './badge';
 import * as Sprite from './sprites'
 import * as Pkmn from './pokemon'
 
+const BG_COLOR = [
+  'rgba(0, 0, 0, 0)',
+  'rgba(255, 0, 0, 0.1)'
+]
+
 class TradeCard extends PolymerElement {
   static get template() {
     return html`
@@ -176,8 +181,11 @@ class TradeCard extends PolymerElement {
         const disambiguationImage = document.createElement("img")
         disambiguationImage.dataset.badgeId = badgeId
         disambiguationImage.src = Sprite.pkmn(badgeId)
+        disambiguationImage.title = badgeId
         disambiguationImage.style.cursor = "pointer"
         disambiguationImage.style.marginRight = "24px"
+        const variant = Badge.toBadge(badgeId).variant || 0
+        disambiguationImage.style.backgroundColor = BG_COLOR[variant]
         disambiguationImage.onclick = (event) => {
           document.getElementById('gts-disambiguation-text').innerHTML = 'Sending Pokemon...'
           const tradeSpeciesId = event.currentTarget.dataset.badgeId
