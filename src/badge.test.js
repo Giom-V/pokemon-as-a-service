@@ -1,0 +1,85 @@
+import test from 'ava';
+import { Badge } from '../badge';
+const expected = {
+    'potw-001': { id: 1, form: '', gender: '', shiny: false },
+    'potw-012': { id: 12, form: '', gender: '', shiny: false },
+    'potw-012-shiny': { id: 12, form: '', gender: '', shiny: true },
+    'potw-201-a': { id: 201, form: 'a', gender: '', shiny: false },
+    'potw-415-female': { id: 415, form: '', gender: 'female', shiny: false }
+};
+test('Deserialize correctly', t => {
+    for (const badgeId of Object.keys(expected)) {
+        const expectedBadge = expected[badgeId];
+        const badge = Badge.toBadge(badgeId);
+        t.deepEqual(expectedBadge, badge);
+    }
+});
+test('Serialize correctly', t => {
+    for (const badgeId of Object.keys(expected)) {
+        const badge = expected[badgeId];
+        const expectedId = Badge.toString(badge);
+        t.deepEqual(expectedId, badgeId);
+    }
+});
+test('Badge.toExtraLabel', t => {
+    t.is(Badge.toExtraLabel('potw-001'), '');
+    t.is(Badge.toExtraLabel('potw-012-shiny'), '(Shiny)');
+    t.is(Badge.toExtraLabel('potw-415-female'), 'Female');
+    t.is(Badge.toExtraLabel('potw-201-a'), 'A');
+    t.is(Badge.toExtraLabel('potw-315-sunshine'), 'Sunshine');
+});
+test('Badge.toSimpleString', t => {
+    t.is(Badge.toSimpleString('potw-001'), 'potw-001');
+    t.is(Badge.toSimpleString('potw-012-shiny'), 'potw-012');
+    t.is(Badge.toSimpleString('potw-415-female'), 'potw-415');
+    t.is(Badge.toSimpleString('potw-201-a'), 'potw-201');
+});
+test('Badge.containsSpecies', t => {
+    t.true(Badge.containsSpecies(['potw-001'], 'potw-001'));
+    t.true(Badge.containsSpecies(['potw-001-shiny'], 'potw-001'));
+    t.true(Badge.containsSpecies(['potw-201'], 'potw-201-a'));
+    t.false(Badge.containsSpecies(['potw-001'], 'potw-002'));
+});
+test('Badge.containsExactSpecies', t => {
+    t.true(Badge.containsExactSpecies(['potw-001'], 'potw-001'));
+    t.true(Badge.containsExactSpecies(['potw-201-a'], 'potw-201-a'));
+    t.true(Badge.containsExactSpecies(['potw-001-var1'], 'potw-001-var1'));
+    t.true(Badge.containsExactSpecies(['potw-001'], 'potw-001-var1'));
+    t.false(Badge.containsExactSpecies(['potw-001'], 'potw-002'));
+    t.false(Badge.containsExactSpecies(['potw-201'], 'potw-201-a'));
+    t.false(Badge.containsExactSpecies(['potw-201-j'], 'potw-201-a'));
+});
+test('Badge.indexOfSpecies', t => {
+    t.is(0, Badge.indexOfSpecies(['potw-001'], 'potw-001'));
+    t.is(1, Badge.indexOfSpecies(['potw-002', 'potw-001'], 'potw-001'));
+    t.is(1, Badge.indexOfSpecies(['potw-002', 'potw-001-shiny'], 'potw-001'));
+    t.is(-1, Badge.indexOfSpecies(['potw-002', 'potw-002-shiny'], 'potw-001'));
+});
+test('Badge.indexOfExactSpecies', t => {
+    t.is(0, Badge.indexOfExactSpecies(['potw-001'], 'potw-001'));
+    t.is(1, Badge.indexOfExactSpecies(['potw-002', 'potw-001'], 'potw-001'));
+    t.is(1, Badge.indexOfExactSpecies(['potw-002', 'potw-001-shiny'], 'potw-001'));
+    t.is(-1, Badge.indexOfExactSpecies(['potw-002', 'potw-001'], 'potw-001-shiny'));
+    t.is(-1, Badge.indexOfExactSpecies(['potw-002', 'potw-002-shiny'], 'potw-001'));
+});
+test('Badge.countOfSpecies', t => {
+    t.is(1, Badge.countOfSpecies(['potw-001'], 'potw-001'));
+    t.is(2, Badge.countOfSpecies(['potw-001', 'potw-001'], 'potw-001'));
+    t.is(2, Badge.countOfSpecies(['potw-001', 'potw-001-shiny'], 'potw-001'));
+    t.is(1, Badge.countOfSpecies(['potw-002', 'potw-001-shiny'], 'potw-001'));
+    t.is(0, Badge.countOfSpecies(['potw-002', 'potw-002-shiny'], 'potw-001'));
+});
+test('Badge.countOfExactSpecies', t => {
+    t.is(1, Badge.countOfExactSpecies(['potw-001'], 'potw-001'));
+    t.is(2, Badge.countOfExactSpecies(['potw-001', 'potw-001'], 'potw-001'));
+    t.is(2, Badge.countOfExactSpecies(['potw-001', 'potw-001-shiny'], 'potw-001'));
+    t.is(1, Badge.countOfExactSpecies(['potw-001', 'potw-001-shiny'], 'potw-001-shiny'));
+    t.is(0, Badge.countOfExactSpecies(['potw-002', 'potw-001'], 'potw-001-shiny'));
+    t.is(0, Badge.countOfExactSpecies(['potw-002', 'potw-002-shiny'], 'potw-001'));
+});
+test('Badge.setOfSpecies', t => {
+    t.deepEqual(['potw-001'], Badge.setOfSpecies(['potw-001', 'potw-001'], 'potw-001'));
+    t.deepEqual(['potw-001', 'potw-001-shiny'], Badge.setOfSpecies(['potw-001', 'potw-001', 'potw-001-shiny'], 'potw-001'));
+    t.deepEqual(['potw-201-a', 'potw-201-b'], Badge.setOfSpecies(['potw-201-a', 'potw-201-a', 'potw-201-b'], 'potw-201'));
+});
+//# sourceMappingURL=badge.test.js.map

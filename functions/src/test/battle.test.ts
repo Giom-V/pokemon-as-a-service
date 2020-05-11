@@ -3,13 +3,15 @@ const admin = require('firebase-admin');
 admin.initializeApp();
 
 import test from 'ava'
-import { criticalHit, Pokemon, typeMultiplier, bySpeed, Field, attack } from '../battle-frontier-2'
+import { criticalHit, typeMultiplier, bySpeed, attack } from '../battle-frontier-2'
 import { Movepool } from '../battle/movepool';
 import { Inventory } from '../battle/inventory';
 import { AbilityDex } from '../battle/ability';
+import { Pokemon, Field } from '../battle/types'
 
 const MAGIKARP: Pokemon = {
   species: 'Magikarp',
+  badge: 'potw-129',
   currentHp: 100,
   totalHp: 100,
   move: 'Splash',
@@ -26,10 +28,12 @@ const MAGIKARP: Pokemon = {
   speed: 1,
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
+  moves: {lastMove: ''}
 }
 
 const GOLEM: Pokemon = {
   species: 'Golem',
+  badge: 'potw-076',
   currentHp: 100,
   totalHp: 100,
   move: 'Tackle',
@@ -47,10 +51,12 @@ const GOLEM: Pokemon = {
   speed: 2,
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
+  moves: {lastMove: ''}
 }
 
 const ELECTRODE: Pokemon = {
   species: 'Electrode',
+  badge: 'potw-101',
   currentHp: 100,
   totalHp: 100,
   move: 'Tackle',
@@ -67,10 +73,12 @@ const ELECTRODE: Pokemon = {
   speed: 25,
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
+  moves: {lastMove: ''}
 }
 
 const CUBONE: Pokemon = {
   species: 'Cubone',
+  badge: 'potw-104',
   currentHp: 100,
   totalHp: 100,
   move: 'Tackle',
@@ -87,6 +95,7 @@ const CUBONE: Pokemon = {
   speed: 15,
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
+  moves: {lastMove: ''}
 }
 
 test('Critical Hits', t => {

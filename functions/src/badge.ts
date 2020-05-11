@@ -92,27 +92,7 @@ export class Badge implements IBadge {
   }
 
   static containsExactSpecies(badgeList: string[], speciesString: string) {
-    // Prefers exact searches but will be fuzzy
-    const species = Badge.toBadge(speciesString)
-    for (const badgeString of badgeList) {
-      const badge = Badge.toBadge(badgeString)
-      if (species.form.length > 0 && species.form !== badge.form) {
-        continue
-      }
-      if (species.variant && species.variant !== badge.variant) {
-        continue
-      }
-      if (species.id === badge.id && species.shiny === badge.shiny) {
-        return true
-      }
-      if (speciesString === Badge.toSimpleString(badgeString)) {
-        return true
-      }
-      if (speciesString === badgeString) {
-        return true
-      }
-    }
-    return false
+    return Badge.countOfExactSpecies(badgeList, speciesString) > 0
   }
 
   static indexOfSpecies(badgeList: string[], speciesString: string): number {
@@ -165,20 +145,25 @@ export class Badge implements IBadge {
   }
 
   static countOfExactSpecies(badgeList, speciesString) {
+    // Prefers exact searches but will be fuzzy
     let count = 0
-    for (let i = 0; i < badgeList.length; i++) {
-      const badgeString = badgeList[i]
-      if (speciesString === badgeString) {
+    const species = Badge.toBadge(speciesString)
+    for (const badgeString of badgeList) {
+      const badge = Badge.toBadge(badgeString)
+      if (species.form.length > 0 && species.form !== badge.form) {
+        continue
+      }
+      if (species.variant && species.variant !== badge.variant) {
+        continue
+      }
+      if (species.id === badge.id && species.shiny === badge.shiny) {
         count++
-        continue; // Don't double count
       }
       if (speciesString === Badge.toSimpleString(badgeString)) {
         count++
-        continue;
       }
-      if (Badge.toSprite(speciesString) === Badge.toSprite(badgeString)) {
+      if (speciesString === badgeString) {
         count++
-        continue;
       }
     }
     return count
