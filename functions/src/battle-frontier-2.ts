@@ -118,6 +118,9 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   }
   target.moves.lastMove = move.name
   log.push(move.onAfterMove(caster, target, move, adjustedDmg))
+  if (targetItem && !target.heldItemConsumed && targetItem.onAfterTargetMove) {
+    log.push(targetItem.onAfterTargetMove(caster, target, move, target.heldItemConsumed))
+  }
   if (target.currentHp <= 0) {
     log.add(`${target.species} fainted!`)
   }
@@ -484,9 +487,15 @@ export const PRIZES_TYPE_GSC_BERRY_B = ['lum', 'sitrus']
 const PRIZES_TYPE_ITEMS = [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B]
 
 export const PRIZES_TMS_RB = [
-  'tm-Hyper Beam', 'tm-Tri Attack',
+  'tm-Hyper Beam', 'tm-Ice Punch', 'tm-Thunder Punch', 'tm-Fire Punch',
+  'tm-Dream Eater', 'tm-Snore', 'tm-Tri Attack', 'tm-Double Edeg',
+  'tm-Dragon Rage', /*'tm-Dig', */
   'tm-Bide', 'tm-Bubble Beam', 'tm-Thunderbolt', 'tm-Mega Drain',
   'tm-Sludge', 'tm-Psywave', 'tm-Fire Blast', 'tm-Earthquake',
+  'tm-Egg Bomb',
+]
+
+export const PRIZES_TRS_RB = [
   'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
   'tr-Thunder Wave', 'tr-Metronome',
 ]
@@ -494,7 +503,34 @@ export const PRIZES_TMS_RB = [
 export const PRIZES_TMS_GS = [
   'tm-Mud-Slap', 'tm-Fury Cutter', 'tm-Rollout', 'tm-Shadow Ball',
   'tm-Dynamic Punch', 'tm-Iron Tail', 'tm-Icy Wind', 'tm-Dragon Breath',
-  'tr-Protect', 'tr-Swagger', 'tr-Defense Curl',
+  'tm-Zap Cannon', 'tm-Steel Wing', 'tm-Swift',
+]
+
+export const PRIZES_TMS_RSE = [
+  'tm-Rock Tomb', /*'tm-Focus Punch',*/ 'tm-Shock Wave', 'tm-Overheat',
+  'tm-Facade', 'tm-Aerial Ace', 'tm-Extrasensory', 'tm-Water Pulse',
+
+]
+
+export const PRIZES_TRS_GS = [
+  'tr-Protect', 'tr-Swagger', 'tr-Defense Curl', 'tr-Hypnosis',
+]
+
+export const PRIZES_TRS_RSE = [
+  'tr-Iron Defense', 'tr-Flatter',
+]
+
+export const PRIZES_TREASURE = [
+  'bigmushroom', 'bigpearl', 'nugget', 'redshard', 'greenshard', 'blueshard',
+  'yellowshard', 'heartscale',
+]
+
+export const PRIZES_RAIDS_1 = [
+  'expcandyxs', 'expcandys', 'expcandym',
+]
+
+export const PRIZES_RAIDS_2 = [
+  'wishingpiece', 'expcandym', 'expcandyl', 'expcandyxl',
 ]
 
 const PRIZES = [{
@@ -538,6 +574,12 @@ const PRIZES = [{
   items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
     ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, 
     'quickclaw', 'amuletcoin', ...PRIZES_TMS_RB, ...PRIZES_TMS_GS]
+}, {
+  wins: 936,
+  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
+    ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, 
+    'quickclaw', 'amuletcoin', ...PRIZES_TMS_RB, ...PRIZES_TMS_GS,
+    ...PRIZES_TMS_RSE]
 }]
 
 const BATTLE_RULES = {
@@ -857,6 +899,7 @@ exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, respons
 })
 
 // Run at midnight every Wednesday
+const allSettled = require('promise.allsettled');
 exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onRun(async (_) => {
   const today = new Date()
   const min = today.getTime() - (1000 * 60 * 60 * 24 * 7) // Calculated weekly
@@ -923,8 +966,8 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
 
     // For each top weekly player, reward them with TM and TR
     const tmPromises = []
-    const TM_REWARD = 'tm-Dragon Breath'
-    const TR_REWARD = 'tr-Swords Dance'
+    const TM_REWARD = 'tm-Rock Tomb'
+    const TR_REWARD = 'tr-Hypnosis'
     topWinsWeekly.forEach(winner => {
       const {uid} = winner
       tmPromises.push(db.runTransaction(async transaction => {
@@ -943,7 +986,8 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
         transaction.update(db.collection('users').doc(uid), {items})
       }))
     })
-    await Promise.all(tmPromises)
+    // If one transaction fails, don't takedown the whole leaderboard
+    await allSettled(tmPromises)
 
     // Next step is to get all-time records
     const recordWins = new Map()
