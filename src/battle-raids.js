@@ -492,7 +492,7 @@ class BattleRaids extends PolymerElement {
     this.db.collection('raids').doc(raidId).onSnapshot(doc => {
       const data = doc.data()
       this.boss = data.boss
-      this.host = data.host
+      this.host = data.players[data.host].ldap || 'undefined'
       this.bossSprite = Sprite.pkmn(this.boss)
       if (data.state === 0 || data.state === 2) {
         const p = Pkmn.get(this.boss)
