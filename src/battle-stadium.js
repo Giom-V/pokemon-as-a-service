@@ -12,6 +12,7 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js'
 import { BATTLE_TIERS } from './battle-tiers.js'
+import { ITEMS } from './items-list.js';
 
 const TIERS = BATTLE_TIERS
 
@@ -234,7 +235,8 @@ class BattleStadium extends PolymerElement {
       }
 
       if (res.data.prize) {
-        this.$['match-prize'].innerHTML = `You received a <strong>${res.data.prize}</strong> as a prize.`
+        const label = ITEMS[res.data.prize].label
+        this.$['match-prize'].innerHTML = `You received a <strong>${label}</strong> as a prize.`
       } else {
         this.$['match-prize'].innerHTML = ''
       }

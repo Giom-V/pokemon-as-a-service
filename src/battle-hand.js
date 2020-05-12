@@ -125,7 +125,7 @@ class BattleBox extends PolymerElement {
         </p>
         <p>
             When your Pokemon is sent to the box, it will start performing moves as fast as it can to
-            deplete the opponent's hit points. The move used will be based on the Pokemon's primary type.
+            deplete the opponent's hit points. It will only use one move, based on the Pokemon's primary type.
             Whichever Pokemon doesn't faint is declared the victor! After 20 turns, the match will be
             declared a draw. This can happen.
         </p>
@@ -232,7 +232,8 @@ class BattleBox extends PolymerElement {
       }
 
       if (res.data.prize) {
-        this.$['match-prize'].innerHTML = `You received a <strong>${res.data.prize}</strong> as a prize.`
+        const label = ITEMS[res.data.prize].label
+        this.$['match-prize'].innerHTML = `You received a <strong>${label}</strong> as a prize.`
       } else {
         this.$['match-prize'].innerHTML = ''
       }
