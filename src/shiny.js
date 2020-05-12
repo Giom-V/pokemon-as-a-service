@@ -221,27 +221,40 @@ export const SHINY_LIST_JOHTO = [
     'potw-248',
 ];
 export const SHINY_LIST_HOENN = [];
+// Generally available shiny Pokemon, for encounters and eggs and such
 export const SHINY_LIST = [
     ...SHINY_LIST_KANTO,
     ...SHINY_LIST_JOHTO,
     ...SHINY_LIST_HOENN,
 ];
-export const SHINY_KANTO = SHINY_LIST_KANTO.length + 8;
-export const SHINY_JOHTO = SHINY_LIST_JOHTO.length + 15;
-export const SHINY_HOENN = SHINY_LIST_HOENN.length + 2;
-export const SHINY_LIST_ALL = [
-    ...SHINY_LIST,
-    'potw-010',
-    'potw-011',
+// Additionally available shiny Pokemon in other situations
+// Need to be marked to show up in the Pokedex
+// Also used for syncing to Teams badges
+export const SHINY_KANTO_EXTRA = [
+    // 'potw-010',
+    // 'potw-011',
     'potw-012',
     'potw-144',
     'potw-145',
     'potw-146',
-    //'potw-150',  // Mewtwo
-    //'potw-151',  // Mew
+];
+export const SHINY_JOHTO_EXTRA = [
     'potw-152', 'potw-153', 'potw-154',
     'potw-155', 'potw-156', 'potw-157',
     'potw-158', 'potw-159', 'potw-160',
     'potw-243', 'potw-244', 'potw-245',
+];
+export const SHINY_HOENN_EXTRA = [
+    'potw-279', 'potw-306', 'potw-357', 'potw-262', 'potw-332',
+    'potw-315', 'potw-286', 'potw-295', 'potw-289', 'potw-321'
+];
+export const SHINY_KANTO = SHINY_LIST_KANTO.length + SHINY_KANTO_EXTRA.length;
+export const SHINY_JOHTO = SHINY_LIST_JOHTO.length + SHINY_JOHTO_EXTRA.length;
+export const SHINY_HOENN = SHINY_LIST_HOENN.length + SHINY_HOENN_EXTRA.length;
+export const SHINY_LIST_ALL = [
+    ...SHINY_LIST,
+    ...SHINY_KANTO_EXTRA,
+    ...SHINY_JOHTO_EXTRA,
+    ...SHINY_HOENN_EXTRA,
 ];
 //# sourceMappingURL=shiny.js.map

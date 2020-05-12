@@ -254,7 +254,10 @@ export const SHINY_JOHTO_EXTRA = [
   //'potw-249', 'potw-250', 'potw-251',
 ]
 
-export const SHINY_HOENN_EXTRA = []
+export const SHINY_HOENN_EXTRA = [
+  'potw-279', 'potw-306', 'potw-357', 'potw-262', 'potw-332',
+  'potw-315', 'potw-286', 'potw-295', 'potw-289', 'potw-321'
+]
 
 export const SHINY_KANTO = SHINY_LIST_KANTO.length + SHINY_KANTO_EXTRA.length
 export const SHINY_JOHTO = SHINY_LIST_JOHTO.length + SHINY_JOHTO_EXTRA.length
