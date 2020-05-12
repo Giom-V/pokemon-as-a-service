@@ -8,6 +8,7 @@ import { Movepool } from './battle/movepool';
 import { BATTLE_TIERS } from './battle-tiers';
 import { PokemonDoc } from './db-types'
 import * as Pkmn from './pokemon'
+import { RuntimeOptions } from 'firebase-functions';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -545,6 +546,49 @@ exports.battle_box_leaderboard = functions.https.onRequest(async (_, response) =
     topWinsWeekly,
     topRatio
   })
+})
+
+// Potentially expensive operation: O(2*N). Call sparingly.
+const allSettled = require('promise.allsettled')
+const battleBoxCaterpieRuntime = {
+  timeoutSeconds: 120,
+  memory: '1GB'
+} as RuntimeOptions
+exports.battle_box_caterpie = functions.runWith(battleBoxCaterpieRuntime)
+    .https.onRequest(async (req, res) => {
+  Utils.middleware(res)
+  const dbx = admin.firestore()
+  const allUsers = await dbx.collection('users').get()
+  console.log('Analyzing', allUsers.docs.length, 'entries')
+  const userPromises = []
+  for (const user of allUsers.docs) {
+    const promise = (async () => {
+      const history = await user.ref.collection('adventureLog').doc('battleBox').get()
+      let comboCount = 0
+      let maxCount = 0
+      for (const battle of history.data().docs) {
+        if (Badge.toBadge(battle.species).id === 10) { // Caterpie
+          comboCount++
+          if (comboCount > maxCount) {
+            maxCount = comboCount
+          }
+        } else {
+          comboCount = 0
+        }
+      }
+      if (maxCount >= 256) { // Caterpie achievement
+        console.log(user.data().ldap, maxCount)
+        return user.data().ldap
+      }
+    })()
+    userPromises.push(promise)
+  }
+  const results = await allSettled(userPromises)
+  const filteredResults = results
+    .filter(x => x.status === 'fulfilled')
+    .map(x => x.value)
+  console.log('Narrowed to', filteredResults.length, 'entries')
+  res.status(200).send(filteredResults.join('\n'))
 })
 
 // Run at midnight every Wednesday
