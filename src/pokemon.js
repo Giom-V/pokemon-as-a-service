@@ -13,6 +13,7 @@ export const datastore = {
         "type2": "Poison",
         "move": ["Razor Leaf", "Sludge Bomb"],
         moveTMs: [
+            'Solar Beam',
             'Double-Edge',
             'Bide', 'Mega Drain', 'Sludge', 'Mud-Slap', 'Fury Cutter', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl', 'Swords Dance',
         ],
@@ -30,6 +31,7 @@ export const datastore = {
         "type2": "Poison",
         "move": ["Razor Leaf", "Sludge Bomb"],
         moveTMs: [
+            'Solar Beam',
             'Double-Edge',
             'Bide', 'Mega Drain', 'Sludge', 'Mud-Slap', 'Fury Cutter', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl', 'Swords Dance',
         ],
@@ -55,6 +57,7 @@ export const datastore = {
         "move": ["Energy Ball", "Sludge Bomb"],
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Double-Edge',
             'Bide', 'Mega Drain', 'Sludge', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl', 'Swords Dance'
         ],
@@ -68,6 +71,7 @@ export const datastore = {
             'Thunder Punch',
             'Fire Punch',
             'Dragon Rage',
+            'Dig',
             'Bide',
             'Fire Blast',
             'Mud-Slap',
@@ -111,6 +115,7 @@ export const datastore = {
             'Thunder Punch',
             'Fire Punch',
             'Dragon Rage',
+            'Dig',
             'Bide',
             'Fire Blast',
             'Mud-Slap',
@@ -141,9 +146,11 @@ export const datastore = {
         "move": ["Fire Blast", "Air Cutter"],
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Thunder Punch',
             'Fire Punch',
             'Dragon Rage',
+            'Dig',
             'Bide',
             'Fire Blast',
             'Earthquake',
@@ -182,6 +189,7 @@ export const datastore = {
         "move": "Bubble",
         moveTMs: [
             'Ice Punch',
+            'Dig',
             'Bide', 'Bubble Beam', 'Mud-Slap', 'Rollout', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Rock Tomb',
             'Water Pulse',
@@ -198,6 +206,7 @@ export const datastore = {
         "move": "Bubble Beam",
         moveTMs: [
             'Ice Punch',
+            'Dig',
             'Bide', 'Bubble Beam', 'Mud-Slap', 'Rollout', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Rock Tomb',
             'Water Pulse',
@@ -233,6 +242,7 @@ export const datastore = {
         "moveTMs": [
             "Hyper Beam",
             'Ice Punch',
+            'Dig',
             'Bide', "Bubble Beam", 'Earthquake', 'Rollout', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Rock Tomb',
             'Water Pulse',
@@ -293,6 +303,7 @@ export const datastore = {
         "pokedex": "In battle, it flaps its wings at high speed to release highly toxic dust into the air.",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Dream Eater',
             'Bide', 'Mega Drain', 'Psywave',
             'Aerial Ace',
@@ -360,6 +371,7 @@ export const datastore = {
         "move": ["Fell Stinger", "Poison Jab"],
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Bide',
             'Mega Drain',
             'Aerial Ace',
@@ -451,6 +463,7 @@ export const datastore = {
         "move": "Hyper Fang",
         "moveTMs": [
             'Double-Edge',
+            'Dig',
             'Bide', "Bubble Beam", 'Thunderbolt', 'Mud-Slap', 'Shadow Ball', 'Iron Tail', 'Icy Wind',
             'Shock Wave',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl'
@@ -479,6 +492,7 @@ export const datastore = {
         "pokedex": "It uses its whiskers to maintain its balance. It apparently slows down if they are cut off.",
         "moveTMs": [
             'Double-Edge',
+            'Dig',
             'Bide', "Hyper Beam", "Bubble Beam", 'Thunderbolt', 'Mud-Slap', 'Shadow Ball', 'Iron Tail', 'Icy Wind',
             'Shock Wave',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl'
@@ -549,6 +563,7 @@ export const datastore = {
         "eggGroup": ["Field", "Dragon"],
         "move": "Poison Fang",
         moveTMs: [
+            'Dig',
             'Bide', 'Mega Drain', 'Earthquake',
             'Rock Tomb',
             'Protect', 'Snore', 'Facade', 'Swagger'
@@ -570,7 +585,9 @@ export const datastore = {
         "pokedex": "It is rumored that the ferocious warning markings on its belly differ from area to area.",
         "move": "Gunk Shot",
         "moveTMs": [
-            "Hyper Beam", 'Bide', 'Mega Drain', 'Earthquake',
+            "Hyper Beam",
+            'Dig',
+            'Bide', 'Mega Drain', 'Earthquake',
             'Rock Tomb',
             'Protect', 'Snore', 'Facade', 'Swagger'
         ],
@@ -585,6 +602,7 @@ export const datastore = {
         "move": "Thunderbolt",
         moveTMs: [
             'Thunder Punch',
+            'Dig',
             'Bide',
             'Thunderbolt',
             'Mud-Slap',
@@ -592,6 +610,7 @@ export const datastore = {
             'Dynamic Punch',
             'Iron Tail',
             'Shock Wave',
+            'Volt Tackle',
             'Protect', 'Snore', 'Facade',
             'Swagger', 'Mimic',
             'Defense Curl',
@@ -624,6 +643,7 @@ export const datastore = {
         "moveTMs": [
             "Hyper Beam",
             'Thunder Punch',
+            'Dig',
             'Bide',
             'Thunderbolt',
             'Mud-Slap',
@@ -631,6 +651,7 @@ export const datastore = {
             'Dynamic Punch',
             'Iron Tail',
             'Shock Wave',
+            'Volt Tackle',
             'Protect', 'Snore', 'Facade',
             'Swagger', 'Mimic',
             'Defense Curl',
@@ -642,6 +663,7 @@ export const datastore = {
         "eggGroup": "Field",
         "move": "Bulldoze",
         moveTMs: [
+            'Dig',
             'Bide',
             'Earthquake',
             'Mud-Slap',
@@ -683,6 +705,7 @@ export const datastore = {
         "move": "Earthquake",
         "moveTMs": [
             "Hyper Beam",
+            'Dig',
             'Bide',
             'Earthquake',
             'Mud-Slap',
@@ -708,6 +731,7 @@ export const datastore = {
         "eggGroup": ["Monster", "Field"],
         "move": ["Poison Sting"],
         moveTMs: [
+            'Dig',
             'Bide', 'Thunderbolt', 'Mud-Slap', 'Iron Tail',
             'Shock Wave',
             'Aerial Ace',
@@ -728,6 +752,7 @@ export const datastore = {
     "potw-030": {
         "move": ["Poison Jab"],
         "moveTMs": [
+            'Dig',
             'Bide', "Bubble Beam", 'Thunderbolt', 'Mud-Slap', 'Iron Tail',
             'Shock Wave',
             'Aerial Ace',
@@ -761,6 +786,7 @@ export const datastore = {
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
+            'Dig',
             'Bide',
             "Bubble Beam",
             'Thunderbolt',
@@ -790,6 +816,7 @@ export const datastore = {
         "eggGroup": ["Monster", "Field"],
         "move": "Poison Sting",
         moveTMs: [
+            'Dig',
             'Bide', 'Thunderbolt', 'Mud-Slap', 'Iron Tail',
             'Shock Wave',
             'Aerial Ace',
@@ -817,6 +844,7 @@ export const datastore = {
         "type2": "Ground",
         "move": "Poison Jab",
         moveTMs: [
+            'Dig',
             'Bide', 'Bubble Beam', 'Thunderbolt', 'Mud-Slap', 'Iron Tail',
             'Shock Wave',
             'Aerial Ace',
@@ -844,6 +872,7 @@ export const datastore = {
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
+            'Dig',
             'Bide',
             'Bubble Beam',
             'Thunderbolt',
@@ -880,11 +909,13 @@ export const datastore = {
         "eggGroup": "Fairy",
         "move": "Moonblast",
         moveTMs: [
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
             'Dream Eater',
             'Tri Attack',
+            'Dig',
             'Bide',
             'Bubble Beam',
             'Thunderbolt',
@@ -924,11 +955,13 @@ export const datastore = {
         "pokedex": "A timid fairy Pokémon that is rarely seen. It will run and hide the moment it senses people.",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
             'Dream Eater',
             'Tri Attack',
+            'Dig',
             'Bide',
             'Bubble Beam',
             'Thunderbolt',
@@ -956,6 +989,7 @@ export const datastore = {
         "eggGroup": "Field",
         "move": "Flamethrower",
         moveTMs: [
+            'Dig',
             'Bide', 'Fire Blast', 'Iron Tail',
             'Overheat',
             'Extrasensory',
@@ -979,7 +1013,9 @@ export const datastore = {
         "move": "Flamethrower",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Dream Eater',
+            'Dig',
             'Bide', 'Fire Blast', 'Iron Tail',
             'Overheat',
             'Extrasensory',
@@ -998,12 +1034,14 @@ export const datastore = {
         "type2": "Fairy",
         "move": ["Return", "Moonblast"],
         moveTMs: [
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
             'Dream Eater',
             'Tri Attack',
             'Double-Edge',
+            'Dig',
             'Bide',
             'Thunderbolt',
             'Psywave',
@@ -1044,12 +1082,14 @@ export const datastore = {
         "move": ["Return", "Moonblast"],
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
             'Dream Eater',
             'Tri Attack',
             'Double-Edge',
+            'Dig',
             'Bide',
             'Thunderbolt',
             'Psywave',
@@ -1119,7 +1159,11 @@ export const datastore = {
     },
     "potw-043": {
         "move": ["Razor Leaf", "Sludge Bomb"],
-        moveTMs: ['Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+        moveTMs: [
+            'Solar Beam',
+            'Bide', 'Mega Drain',
+            'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+        ],
         "spDefense": 65,
         "spAttack": 75,
         "hp": 45,
@@ -1142,7 +1186,11 @@ export const datastore = {
         "eggGroup": "Grass",
         "type2": "Poison",
         "move": ["Energy Ball", "Sludge Bomb"],
-        moveTMs: ['Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+        moveTMs: [
+            'Solar Beam',
+            'Bide', 'Mega Drain',
+            'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+        ],
         "spAttack": 85,
         "spDefense": 75,
         "hp": 60,
@@ -1165,11 +1213,17 @@ export const datastore = {
         "species": "Vileplume",
         "pokedex": "The larger its petals, the more toxic pollen it contains. Its big head is heavy and hard to hold up.",
         "move": ["Petal Dance", "Sludge Bomb"],
-        "moveTMs": ["Hyper Beam", 'Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance']
+        "moveTMs": [
+            "Hyper Beam",
+            'Solar Beam',
+            'Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+        ]
     },
     "potw-046": {
         "move": ["X-Scissor", "Giga Drain"],
         moveTMs: [
+            'Solar Beam',
+            'Dig',
             'Bide', 'Mega Drain', 'Fury Cutter',
             'Aerial Ace',
             'String Shot', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
@@ -1200,7 +1254,10 @@ export const datastore = {
         "type2": "Grass",
         "move": ["X-Scissor", "Giga Drain"],
         "moveTMs": [
-            "Hyper Beam", 'Bide', 'Mega Drain', 'Fury Cutter',
+            "Hyper Beam",
+            'Solar Beam',
+            'Dig',
+            'Bide', 'Mega Drain', 'Fury Cutter',
             'Aerial Ace',
             "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
         ],
@@ -1216,7 +1273,11 @@ export const datastore = {
         "eggGroup": "Bug",
         "type2": "Poison",
         "move": ["Bug Buzz", "Poison Jab"],
-        "moveTMs": ['Bide', 'Mega Drain', 'Psywave', "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger'],
+        "moveTMs": [
+            'Solar Beam',
+            'Bide', 'Mega Drain', 'Psywave',
+            "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger'
+        ],
         "spDefense": 55,
         "spAttack": 40,
         "hp": 60,
@@ -1235,7 +1296,9 @@ export const datastore = {
         "type2": "Poison",
         "move": ["Bug Buzz", "Poison Fang"],
         "moveTMs": [
-            "Hyper Beam", 'Bide', 'Mega Drain', 'Psywave',
+            "Hyper Beam",
+            'Solar Beam',
+            'Bide', 'Mega Drain', 'Psywave',
             'Aerial Ace',
             "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger'
         ],
@@ -1251,6 +1314,7 @@ export const datastore = {
         "eggGroup": "Field",
         "move": "Earthquake",
         moveTMs: [
+            'Dig',
             'Bide', 'Earthquake', 'Mud-Slap',
             'Rock Tomb',
             'Aerial Ace',
@@ -1275,6 +1339,7 @@ export const datastore = {
         "pokedex": "A team of Diglett triplets. It triggers huge earthquakes by burrowing 60 miles underground.",
         "moveTMs": [
             'Hyper Beam',
+            'Dig',
             'Tri Attack',
             'Bide',
             'Earthquake',
@@ -1305,6 +1370,7 @@ export const datastore = {
         "move": "Slash",
         moveTMs: [
             'Dream Eater',
+            'Dig',
             'Bide', 'Bubble Beam', 'Thunderbolt', 'Mud-Slap', 'Rollout', 'Iron Tail', 'Icy Wind',
             'Swift',
             'Shock Wave',
@@ -1333,6 +1399,7 @@ export const datastore = {
         "moveTMs": [
             "Hyper Beam",
             'Dream Eater',
+            'Dig',
             'Bide', 'Bubble Beam', 'Thunderbolt', 'Mud-Slap', 'Rollout', 'Iron Tail', 'Icy Wind',
             'Shock Wave',
             'Aerial Ace',
@@ -1349,6 +1416,7 @@ export const datastore = {
         "move": "Hydro Pump",
         moveTMs: [
             'Ice Punch',
+            'Dig',
             'Bide', 'Bubble Beam', 'Mud-Slap', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Aerial Ace',
             'Water Pulse',
@@ -1382,6 +1450,7 @@ export const datastore = {
         "moveTMs": [
             "Hyper Beam",
             'Ice Punch',
+            'Dig',
             'Bide', 'Bubble Beam', 'Mud-Slap', 'Fury Cutter', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Aerial Ace',
             'Water Pulse',
@@ -1406,6 +1475,7 @@ export const datastore = {
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
+            'Dig',
             'Bide', 'Thunderbolt', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Iron Tail',
             'Rock Tomb',
             'Overheat',
@@ -1430,6 +1500,7 @@ export const datastore = {
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
+            'Dig',
             'Bide', 'Thunderbolt', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Iron Tail',
             'Rock Tomb',
             'Overheat',
@@ -1448,6 +1519,7 @@ export const datastore = {
         "move": "Flamethrower",
         moveTMs: [
             'Double-Edge',
+            'Dig',
             'Bide', 'Fire Blast', 'Iron Tail', 'Dragon Breath',
             'Overheat',
             'Aerial Ace',
@@ -1470,7 +1542,9 @@ export const datastore = {
         "pokedex": "A Pokémon that has been admired since the past for its beauty. It runs agilely as if on wings.",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Double-Edge',
+            'Dig',
             'Bide', 'Fire Blast', 'Iron Tail', 'Dragon Breath',
             'Overheat',
             'Aerial Ace',
@@ -1494,6 +1568,7 @@ export const datastore = {
         "eggGroup": "Water 1",
         "move": "Bubble Beam",
         moveTMs: [
+            'Dig',
             'Bide', 'Psywave', 'Earthquake', 'Icy Wind',
             'Water Pulse',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
@@ -1516,6 +1591,7 @@ export const datastore = {
         "move": "Bubble Beam",
         moveTMs: [
             'Ice Punch',
+            'Dig',
             'Bide', 'Psywave', 'Earthquake', 'Icy Wind',
             'Water Pulse',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
@@ -1546,6 +1622,7 @@ export const datastore = {
         "moveTMs": [
             "Hyper Beam",
             'Ice Punch',
+            'Dig',
             'Bide', 'Bubble Beam', 'Psywave', 'Dynamic Punch', 'Icy Wind',
             'Rock Tomb',
             'Water Pulse',
@@ -1594,6 +1671,7 @@ export const datastore = {
             'Fire Punch',
             'Dream Eater',
             'Tri Attack',
+            'Dig',
             'Bide', 'Psywave', 'Shadow Ball', 'Dynamic Punch',
             'Shock Wave',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
@@ -1621,6 +1699,7 @@ export const datastore = {
             'Fire Punch',
             'Dream Eater',
             'Tri Attack',
+            'Dig',
             'Bide', 'Psywave', 'Shadow Ball', 'Dynamic Punch',
             'Shock Wave',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
@@ -1645,6 +1724,7 @@ export const datastore = {
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
+            'Dig',
             'Bide', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Dynamic Punch',
             'Rock Tomb',
             'Protect', 'Snore', 'Facade', 'Swagger',
@@ -1666,6 +1746,7 @@ export const datastore = {
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
+            'Dig',
             'Bide', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Dynamic Punch',
             'Rock Tomb',
             'Protect', 'Snore', 'Facade', 'Swagger',
@@ -1699,6 +1780,7 @@ export const datastore = {
             'Thunder Punch',
             'Fire Punch',
             'Double-Edge',
+            'Dig',
             'Bide', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Dynamic Punch',
             'Rock Tomb',
             'Protect', 'Snore', 'Facade', 'Swagger',
@@ -1710,7 +1792,11 @@ export const datastore = {
     "potw-069": {
         "type2": "Poison",
         "move": ["Razor Leaf", "Acid"],
-        moveTMs: ['Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+        moveTMs: [
+            'Solar Beam',
+            'Bide', 'Mega Drain',
+            'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+        ],
         "spDefense": 30,
         "spAttack": 70,
         "hp": 50,
@@ -1730,7 +1816,11 @@ export const datastore = {
         "eggGroup": "Grass",
         "type2": "Poison",
         "move": ["Razor Leaf", "Acid"],
-        moveTMs: ['Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+        moveTMs: [
+            'Solar Beam',
+            'Bide', 'Mega Drain',
+            'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+        ],
         "spAttack": 85,
         "spDefense": 45,
         "hp": 65,
@@ -1754,7 +1844,12 @@ export const datastore = {
         "species": "Victreebel",
         "pokedex": "Said to live in huge colonies deep in jungles, although no one has ever returned from there.",
         "move": ["Power Whip", "Poison Jab"],
-        "moveTMs": ["Hyper Beam", 'Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+        "moveTMs": [
+            "Hyper Beam",
+            'Solar Beam',
+            'Bide', 'Mega Drain',
+            'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+        ],
         "speed": 70
     },
     "potw-072": {
@@ -1813,6 +1908,7 @@ export const datastore = {
             'Thunder Punch',
             'Fire Punch',
             'Double-Edge',
+            'Dig',
             'Bide',
             'Fire Blast',
             'Earthquake',
@@ -1842,6 +1938,7 @@ export const datastore = {
             'Thunder Punch',
             'Fire Punch',
             'Double-Edge',
+            'Dig',
             'Bide',
             'Fire Blast',
             'Earthquake',
@@ -1882,6 +1979,7 @@ export const datastore = {
             'Thunder Punch',
             'Fire Punch',
             'Double-Edge',
+            'Dig',
             'Bide',
             'Fire Blast',
             'Earthquake',
@@ -1915,6 +2013,7 @@ export const datastore = {
         "eggGroup": "Field",
         "move": "Flare Blitz",
         moveTMs: [
+            'Solar Beam',
             'Double-Edge',
             'Bide', 'Fire Blast', 'Iron Tail',
             'Overheat',
@@ -1936,6 +2035,7 @@ export const datastore = {
         "move": "Flare Blitz",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Double-Edge',
             'Bide', 'Fire Blast', 'Iron Tail',
             'Overheat',
@@ -1961,6 +2061,7 @@ export const datastore = {
         moveTMs: [
             'Dream Eater',
             'Tri Attack',
+            'Dig',
             'Bide', 'Bubble Beam', 'Psywave', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Aerial Ace',
             'Water Pulse',
@@ -1992,6 +2093,7 @@ export const datastore = {
             'Ice Punch',
             'Dream Eater',
             'Tri Attack',
+            'Dig',
             'Bide', 'Bubble Beam', 'Psywave', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Water Pulse',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
@@ -2187,6 +2289,7 @@ export const datastore = {
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
+            'Dig',
             'Bide', 'Thunderbolt', 'Mega Drain', 'Sludge', 'Fire Blast', 'Mud-Slap', 'Dynamic Punch',
             'Rock Tomb',
             'Shock Wave',
@@ -2213,6 +2316,7 @@ export const datastore = {
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
+            'Dig',
             'Bide', 'Thunderbolt', 'Mega Drain', 'Sludge', 'Fire Blast', 'Mud-Slap', 'Dynamic Punch',
             'Rock Tomb',
             'Shock Wave',
@@ -2347,6 +2451,7 @@ export const datastore = {
         "move": ["Rock Slide", "Earthquake"],
         moveTMs: [
             'Double-Edge',
+            'Dig',
             'Bide', 'Earthquake', 'Mud-Slap', 'Iron Tail',
             'Rock Tomb',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct'
@@ -2428,6 +2533,7 @@ export const datastore = {
         "eggGroup": "Water 3",
         "move": "Crabhammer",
         moveTMs: [
+            'Dig',
             'Bide', 'Bubble Beam', 'Mud-Slap', 'Fury Cutter', 'Icy Wind',
             'Rock Tomb',
             'Water Pulse',
@@ -2446,7 +2552,9 @@ export const datastore = {
         "eggGroup": "Water 3",
         "move": "Crabhammer",
         "moveTMs": [
-            "Hyper Beam", 'Bide', 'Bubble Beam', 'Mud-Slap', 'Fury Cutter', 'Icy Wind',
+            "Hyper Beam",
+            'Dig',
+            'Bide', 'Bubble Beam', 'Mud-Slap', 'Fury Cutter', 'Icy Wind',
             'Rock Tomb',
             'Water Pulse',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
@@ -2511,6 +2619,7 @@ export const datastore = {
         "type2": "Psychic",
         "move": ["Energy Ball", "Confusion"],
         moveTMs: [
+            'Solar Beam',
             'Dream Eater',
             'Bide', 'Psywave', 'Rollout',
             'Extrasensory',
@@ -2538,6 +2647,7 @@ export const datastore = {
         "move": ["Energy Ball", "Psychic"],
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Dream Eater',
             'Bide', 'Mega Drain', 'Psywave', 'Rollout',
             'Egg Bomb',
@@ -2561,6 +2671,7 @@ export const datastore = {
             'Thunder Punch',
             'Fire Punch',
             'Double-Edge',
+            'Dig',
             'Bide', 'Bubble Beam', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Rock Tomb',
             'Aerial Ace',
@@ -2590,6 +2701,7 @@ export const datastore = {
             'Thunder Punch',
             'Fire Punch',
             'Double-Edge',
+            'Dig',
             'Bide', 'Bubble Beam', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Rock Tomb',
             'Aerial Ace',
@@ -2654,10 +2766,12 @@ export const datastore = {
         "pokedex": "Its tongue can be extended like a chameleon's. It leaves a tingling sensation when it licks enemies.",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
             'Dream Eater',
+            'Dig',
             'Bide',
             'Bubble Beam',
             'Thunderbolt',
@@ -2740,6 +2854,7 @@ export const datastore = {
         "type2": "Rock",
         "move": ["Magnitude", "Rollout"],
         moveTMs: [
+            'Dig',
             'Bide',
             'Thunderbolt',
             'Fire Blast',
@@ -2773,6 +2888,7 @@ export const datastore = {
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
+            'Dig',
             'Bide',
             'Bubble Beam',
             'Thunderbolt',
@@ -2806,6 +2922,7 @@ export const datastore = {
         "pokedex": "A rare and elusive Pokémon that is said to bring happiness to those who manage to get it.",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -2850,7 +2967,9 @@ export const datastore = {
         "species": "Tangela",
         "pokedex": "The whole body is swathed with wide vines that are similar to seaweed. Its vines shake as it walks.",
         "moveTMs": [
-            "Hyper Beam", 'Bide', 'Mega Drain',
+            "Hyper Beam",
+            'Solar Beam',
+            'Bide', 'Mega Drain',
             'Shock Wave',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
         ],
@@ -2869,10 +2988,12 @@ export const datastore = {
         "pokedex": "The infant rarely ventures out of its mother's protective pouch until it is 3 years old.",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
             'Double-Edge',
+            'Dig',
             'Bide',
             'Bubble Beam',
             'Thunderbolt',
@@ -3046,6 +3167,7 @@ export const datastore = {
         move: ['Psychic', 'Moonblast'],
         moveTMs: [
             "Hyper Beam",
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -3177,7 +3299,9 @@ export const datastore = {
         "species": "Pinsir",
         "pokedex": "If it fails to crush the victim in its pincers, it will swing it around and toss it hard.",
         "moveTMs": [
-            "Hyper Beam", 'Bide', 'Earthquake', 'Fury Cutter',
+            "Hyper Beam",
+            'Dig',
+            'Bide', 'Earthquake', 'Fury Cutter',
             'Rock Tomb',
             "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
             'Iron Defense',
@@ -3198,6 +3322,7 @@ export const datastore = {
         "pokedex": "When it targets an enemy, it charges furiously while whipping its body with its long tails.",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Double-Edge',
             'Bide', 'Thunderbolt', 'Fire Blast', 'Earthquake', 'Iron Tail', 'Icy Wind',
             'Rock Tomb',
@@ -3268,6 +3393,7 @@ export const datastore = {
         "move": ["Waterfall", "Blizzard"],
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Dream Eater',
             'Bide', 'Bubble Beam', 'Thunderbolt', 'Psywave', 'Iron Tail',
             'Icy Wind', 'Dragon Breath',
@@ -3295,6 +3421,7 @@ export const datastore = {
         "move": "Return",
         moveTMs: [
             'Double-Edge',
+            'Dig',
             'Bide', 'Mud-Slap', 'Shadow Ball', 'Iron Tail',
             'Swift',
             'Protect', 'Snore', 'Facade', 'Swagger'
@@ -3322,7 +3449,9 @@ export const datastore = {
         "species": "Vaporeon",
         "pokedex": "Lives close to water. Its long tail is ridged with a fin which is often mistaken for a mermaid's.",
         "moveTMs": [
-            "Hyper Beam", 'Bide', 'Bubble Beam', 'Mud-Slap', 'Shadow Ball',
+            "Hyper Beam",
+            'Dig',
+            'Bide', 'Bubble Beam', 'Mud-Slap', 'Shadow Ball',
             'Iron Tail', 'Icy Wind',
             'Water Pulse',
             'Protect', 'Snore', 'Facade', 'Swagger'
@@ -3344,7 +3473,9 @@ export const datastore = {
         "species": "Jolteon",
         "pokedex": "It accumulates negative ions in the atmosphere to blast out 10000-lt lightning bolts.",
         "moveTMs": [
-            "Hyper Beam", 'Bide', 'Thunderbolt', 'Mud-Slap', 'Shadow Ball', 'Iron Tail',
+            "Hyper Beam",
+            'Dig',
+            'Bide', 'Thunderbolt', 'Mud-Slap', 'Shadow Ball', 'Iron Tail',
             'Shock Wave',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave'
         ],
@@ -3353,7 +3484,9 @@ export const datastore = {
     "potw-136": {
         "pokedex": "When storing thermal energy in its body, its temperature could soar to over 1600 degrees.",
         "moveTMs": [
-            "Hyper Beam", 'Bide', 'Fire Blast', 'Mud-Slap', 'Shadow Ball', 'Iron Tail',
+            "Hyper Beam",
+            'Dig',
+            'Bide', 'Fire Blast', 'Mud-Slap', 'Shadow Ball', 'Iron Tail',
             'Overheat',
             'Protect', 'Snore', 'Facade', 'Swagger'
         ],
@@ -3378,6 +3511,7 @@ export const datastore = {
         "move": "Tri Attack",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Dream Eater',
             'Tri Attack',
             'Bide', 'Thunderbolt', 'Psywave', 'Iron Tail', 'Icy Wind',
@@ -3452,6 +3586,7 @@ export const datastore = {
         "type2": "Water",
         "move": ["Rock Slide", "Waterfall"],
         moveTMs: [
+            'Dig',
             'Bide', 'Bubble Beam', 'Mega Drain', 'Rollout', 'Icy Wind',
             'Rock Tomb',
             'Aerial Ace',
@@ -3486,7 +3621,10 @@ export const datastore = {
         "pokedex": "Its sleek shape is perfect for swimming. It slashes prey with its claws and drains the body fluids.",
         "move": ["Rock Slide", "Waterfall"],
         "moveTMs": [
-            "Hyper Beam", 'Bide', 'Bubble Beam', 'Mega Drain', 'Fury Cutter', 'Rollout', 'Icy Wind',
+            "Hyper Beam",
+            'Dig',
+            'Bide', 'Bubble Beam', 'Mega Drain', 'Fury Cutter',
+            'Rollout', 'Icy Wind',
             'Rock Tomb',
             'Aerial Ace',
             'Water Pulse',
@@ -3541,6 +3679,7 @@ export const datastore = {
         "pokedex": "Very lazy. Just eats and sleeps. As its rotund bulk builds, it becomes steadily more slothful.",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -3630,7 +3769,9 @@ export const datastore = {
         "defense": 90,
         "move": ["Fire Blast", "Hurricane"],
         "moveTMs": [
-            "Hyper Beam", 'Bide', 'Fire Blast',
+            "Hyper Beam",
+            'Solar Beam',
+            'Bide', 'Fire Blast',
             'Steel Wing',
             'Overheat',
             'Mud-Slap',
@@ -3731,6 +3872,7 @@ export const datastore = {
         ],
         "novelMoves": [[],
             ["Flamethrower", "Thunder"],
+            ['Ice Beam'],
         ],
     },
     "potw-150": {
@@ -3738,6 +3880,7 @@ export const datastore = {
         "pokedex": "It was created by a scientist after years of horrific gene splicing and DNA engineering experiments.",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -3766,6 +3909,7 @@ export const datastore = {
         "pokedex": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -3773,6 +3917,7 @@ export const datastore = {
             'Tri Attack',
             'Double-Edge',
             'Dragon Rage',
+            'Dig',
             'Bide',
             'Bubble Beam',
             'Thunderbolt',
@@ -3834,7 +3979,11 @@ export const datastore = {
         "type1": "Grass",
         "levelTo": "potw-153",
         "move": "Razor Leaf",
-        moveTMs: ['Mud-Slap', 'Fury Cutter', 'Iron Tail', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+        moveTMs: [
+            'Solar Beam',
+            'Mud-Slap', 'Fury Cutter', 'Iron Tail',
+            'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+        ],
         "novelMoves": [[],
             ["Earthquake"],
         ],
@@ -3854,7 +4003,11 @@ export const datastore = {
         "species": "Bayleef",
         "pokedex": "The scent that wafts from the leaves on its neck causes anyone who smells it to become energetic.",
         "move": "Razor Leaf",
-        moveTMs: ['Mud-Slap', 'Fury Cutter', 'Iron Tail', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+        moveTMs: [
+            'Solar Beam',
+            'Mud-Slap', 'Fury Cutter', 'Iron Tail',
+            'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+        ],
         "novelMoves": [[],
             ["Earthquake"],
         ],
@@ -3872,7 +4025,12 @@ export const datastore = {
         "eggBase": "potw-152",
         "eggGroup": ["Monster", "Grass"],
         "move": "Magical Leaf",
-        "moveTMs": ["Hyper Beam", 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Iron Tail', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+        "moveTMs": [
+            "Hyper Beam",
+            'Solar Beam',
+            'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Iron Tail',
+            'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+        ],
         "novelMoves": [[],
             ["Earthquake"],
         ],
@@ -3948,6 +4106,7 @@ export const datastore = {
         "move": "Eruption",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Thunder Punch',
             'Fire Punch',
             'Double-Edge',
@@ -4062,6 +4221,7 @@ export const datastore = {
         "eggGroup": "Field",
         "move": "Tackle",
         moveTMs: [
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -4087,6 +4247,7 @@ export const datastore = {
         "move": "Slam",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -4155,6 +4316,7 @@ export const datastore = {
         "type2": "Flying",
         "move": ["Silver Wind", "Air Slash"],
         "moveTMs": [
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Double-Edge',
@@ -4181,6 +4343,7 @@ export const datastore = {
         "move": ["Silver Wind", "Air Slash"],
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Double-Edge',
@@ -4206,7 +4369,10 @@ export const datastore = {
         "eggGroup": "Bug",
         "type2": "Poison",
         "move": ["Pin Missile", "Poison Sting"],
-        "moveTMs": ["String Shot", 'Protect', 'Snore', 'Facade', 'Swagger'],
+        "moveTMs": [
+            'Solar Beam',
+            "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger'
+        ],
         "spDefense": 40,
         "spAttack": 40,
         "hp": 40,
@@ -4230,7 +4396,11 @@ export const datastore = {
         "species": "Ariados",
         "pokedex": "Rather than making a nest in one specific spot, it wanders in search of food after darkness falls.",
         "move": ["Fell Stinger", "Poison Fang"],
-        "moveTMs": ["Hyper Beam", "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger']
+        "moveTMs": [
+            "Hyper Beam",
+            'Solar Beam',
+            "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger'
+        ]
     },
     "potw-169": {
         "move": ["Poison Fang", "Wing Attack"],
@@ -4316,6 +4486,7 @@ export const datastore = {
             'Thunder Punch',
             'Bide', 'Thunderbolt', 'Mud-Slap', 'Rollout', 'Iron Tail',
             'Shock Wave',
+            'Volt Tackle',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl', 'Thunder Wave'
         ],
         "spDefense": 35,
@@ -4338,6 +4509,7 @@ export const datastore = {
         "type1": "Fairy",
         "move": "Draining Kiss",
         moveTMs: [
+            'Solar Beam',
             'Dream Eater',
             'Fire Blast', 'Mud-Slap', 'Rollout', 'Shadow Ball', 'Iron Tail', 'Icy Wind',
             'Shock Wave',
@@ -4353,6 +4525,7 @@ export const datastore = {
         "pokedex": "Instead of walking with its short legs, it moves around by bouncing on its soft, tender body.",
         "move": ["Pound", "Disarming Voice"],
         moveTMs: [
+            'Solar Beam',
             'Dream Eater',
             'Fire Blast', 'Mud-Slap', 'Rollout', 'Shadow Ball', 'Icy Wind',
             'Shock Wave',
@@ -4374,6 +4547,7 @@ export const datastore = {
         "pokedex": "It is considered to be a symbol of good luck. Its shell is said to be filled with happiness.",
         "move": "Fairy Wind",
         moveTMs: [
+            'Solar Beam',
             'Dream Eater',
             'Double-Edge',
             'Fire Blast',
@@ -4407,6 +4581,7 @@ export const datastore = {
         "move": ["Dazzling Gleam", "Air Slash"],
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Dream Eater',
             'Double-Edge',
             'Fire Blast',
@@ -4431,6 +4606,7 @@ export const datastore = {
     "potw-177": {
         "move": ["Confusion", "Peck"],
         moveTMs: [
+            'Solar Beam',
             'Dream Eater',
             'Psywave',
             'Steel Wing',
@@ -4465,6 +4641,7 @@ export const datastore = {
         "pokedex": "Once it begins to meditate at sunrise, the entire day will pass before it will move again.",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Dream Eater',
             'Psywave',
             'Steel Wing',
@@ -4555,7 +4732,12 @@ export const datastore = {
         "type1": "Grass",
         "species": "Bellossom",
         "pokedex": "When these dance together, their petals rub against each other, making pretty, relaxing sounds.",
-        "moveTMs": ["Hyper Beam", 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'],
+        "moveTMs": [
+            "Hyper Beam",
+            'Solar Beam',
+            'Mega Drain',
+            'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
+        ],
         "speed": 50,
         "eggBase": "potw-043",
         "eggGroup": "Grass"
@@ -4660,6 +4842,7 @@ export const datastore = {
     "potw-187": {
         "move": ["Bullet Seed", "Acrobatics"],
         moveTMs: [
+            'Solar Beam',
             'Double-Edge',
             'Mega Drain',
             'Aerial Ace',
@@ -4683,6 +4866,7 @@ export const datastore = {
     "potw-188": {
         "move": ["Bullet Seed", "Acrobatics"],
         moveTMs: [
+            'Solar Beam',
             'Double-Edge',
             'Mega Drain',
             'Aerial Ace',
@@ -4717,6 +4901,7 @@ export const datastore = {
         "move": ["Giga Drain", "Acrobatics"],
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Double-Edge',
             'Mega Drain',
             'Aerial Ace',
@@ -4738,6 +4923,7 @@ export const datastore = {
         "species": "Aipom",
         "move": "Slam",
         moveTMs: [
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -4757,6 +4943,7 @@ export const datastore = {
         "eggGroup": "Grass",
         "move": "Razor Leaf",
         moveTMs: [
+            'Solar Beam',
             'Double-Edge',
             'Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger'
         ],
@@ -4783,6 +4970,7 @@ export const datastore = {
         "move": "Razor Leaf",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Double-Edge',
             'Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger'
         ],
@@ -4802,6 +4990,7 @@ export const datastore = {
         "type2": "Flying",
         "move": ["Bug Buzz", "Air Cutter"],
         "moveTMs": [
+            'Solar Beam',
             'Dream Eater',
             'Double-Edge',
             'Steel Wing',
@@ -4872,6 +5061,7 @@ export const datastore = {
         "moveTMs": [
             "Hyper Beam",
             'Dream Eater',
+            'Dig',
             'Mud-Slap', 'Shadow Ball', 'Iron Tail',
             'Swift',
             'Protect', 'Snore', 'Facade', 'Swagger'
@@ -4888,6 +5078,7 @@ export const datastore = {
         "moveTMs": [
             "Hyper Beam",
             'Dream Eater',
+            'Dig',
             'Mud-Slap', 'Shadow Ball', 'Iron Tail', 'Protect', 'Snore', 'Facade', 'Swagger'
         ],
         "speed": 65,
@@ -4935,8 +5126,11 @@ export const datastore = {
             'Ice Punch',
             'Dream Eater',
             'Tri Attack',
-            'Fire Blast', 'Earthquake', 'Mud-Slap', 'Fury Cutter',
-            'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
+            'Dig',
+            'Fire Blast', 'Earthquake',
+            'Mud-Slap', 'Fury Cutter',
+            'Shadow Ball', 'Dynamic Punch',
+            'Iron Tail', 'Icy Wind',
             'Water Pulse',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Iron Defense',
@@ -5034,6 +5228,7 @@ export const datastore = {
         "eggGroup": "Bug",
         "move": "Bug Bite",
         "moveTMs": [
+            'Solar Beam',
             'Double-Edge',
             'Bide', 'Earthquake', 'Rollout',
             'Swift',
@@ -5065,6 +5260,7 @@ export const datastore = {
         "move": ["Bug Bite", "Gyro Ball"],
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Double-Edge',
             'Bide', 'Earthquake', 'Rollout',
             'Zap Cannon',
@@ -5080,8 +5276,10 @@ export const datastore = {
     "potw-206": {
         "move": "Tackle",
         moveTMs: [
+            'Solar Beam',
             'Dream Eater',
             'Double-Edge',
+            'Dig',
             'Bide', 'Thunderbolt', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Rollout', 'Iron Tail',
             'Rock Tomb',
             'Shock Wave',
@@ -5138,6 +5336,7 @@ export const datastore = {
         "moveTMs": [
             "Hyper Beam",
             'Double-Edge',
+            'Dig',
             'Earthquake', 'Mud-Slap', 'Rollout', 'Iron Tail', 'Dragon Breath',
             'Rock Tomb',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl'
@@ -5149,6 +5348,7 @@ export const datastore = {
     "potw-209": {
         "move": "Play Rough",
         moveTMs: [
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -5186,6 +5386,7 @@ export const datastore = {
         "move": "Play Rough",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -5401,7 +5602,9 @@ export const datastore = {
         "species": "Magcargo",
         "pokedex": "Its body is as hot as lava and is always billowing. Flames will occasionally burst from its shell.",
         "moveTMs": [
-            "Hyper Beam", 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Rollout',
+            "Hyper Beam",
+            'Solar Beam',
+            'Fire Blast', 'Earthquake', 'Mud-Slap', 'Rollout',
             'Rock Tomb',
             'Overheat',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
@@ -5616,6 +5819,7 @@ export const datastore = {
         "type2": "Fire",
         "move": ["Snarl", "Flamethrower"],
         moveTMs: [
+            'Solar Beam',
             'Dream Eater',
             'Fire Blast', 'Mud-Slap', 'Shadow Ball', 'Iron Tail',
             'Overheat',
@@ -5646,6 +5850,7 @@ export const datastore = {
         "move": ["Snarl", "Flamethrower"],
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Dream Eater',
             'Fire Blast', 'Mud-Slap', 'Shadow Ball', 'Iron Tail',
             'Overheat',
@@ -5734,6 +5939,7 @@ export const datastore = {
         "pokedex": "This manmade Pokémon evolved from the latest technology. It may have unprogrammed reactions.",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Dream Eater',
             'Tri Attack',
             'Thunderbolt', 'Iron Tail', 'Icy Wind',
@@ -5751,6 +5957,7 @@ export const datastore = {
         "eggGroup": "Field",
         "move": "Stomp",
         moveTMs: [
+            'Solar Beam',
             'Dream Eater',
             'Earthquake', 'Mud-Slap',
             'Shock Wave',
@@ -5893,6 +6100,7 @@ export const datastore = {
         "move": "Body Slam",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -5923,6 +6131,7 @@ export const datastore = {
         "move": "Hyper Beam",
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -5983,7 +6192,9 @@ export const datastore = {
         "hp": 115,
         "move": "Fire Fang",
         "moveTMs": [
-            "Hyper Beam", 'Fire Blast', 'Mud-Slap', 'Shadow Ball', 'Iron Tail',
+            "Hyper Beam",
+            'Solar Beam',
+            'Fire Blast', 'Mud-Slap', 'Shadow Ball', 'Iron Tail',
             'Overheat',
             'Extrasensory',
             'Protect', 'Snore', 'Facade', 'Swagger'
@@ -6096,6 +6307,7 @@ export const datastore = {
         ],
         "novelMoves": [[],
             ["Earthquake", "Ice Fang"],
+            ['Fire Fang'],
         ],
     },
     "potw-249": {
@@ -6131,6 +6343,7 @@ export const datastore = {
         "move": ["Sacred Fire", "Brave Bird"],
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Dream Eater',
             'Thunderbolt', 'Fire Blast', 'Earthquake',
             'Steel Wing',
@@ -6157,6 +6370,7 @@ export const datastore = {
         "move": ["Psychic", "Energy Ball"],
         "moveTMs": [
             "Hyper Beam",
+            'Solar Beam',
             'Dream Eater',
             'Thunderbolt', 'Mud-Slap', 'Shadow Ball',
             'Shock Wave',
@@ -6180,6 +6394,7 @@ export const datastore = {
         hp: 40, attack: 45, defense: 35, spAttack: 65, spDefense: 55, speed: 70,
         move: ['Mega Drain'],
         moveTMs: [
+            'Solar Beam',
             'Thunder Punch',
             'Mega Drain',
             'Fury Cutter',
@@ -6199,6 +6414,7 @@ export const datastore = {
         hp: 50, attack: 65, defense: 45, spAttack: 85, spDefense: 65, speed: 95,
         move: ['Leaf Blade'],
         moveTMs: [
+            'Solar Beam',
             'Thunder Punch',
             'Mega Drain',
             'Fury Cutter',
@@ -6217,8 +6433,9 @@ export const datastore = {
         hp: 70, attack: 85, defense: 65, spAttack: 105, spDefense: 85, speed: 120,
         move: ['Leaf Blade'],
         moveTMs: [
-            'Thunder Punch',
             'Hyper Beam',
+            'Solar Beam',
+            'Thunder Punch',
             'Mega Drain',
             'Fury Cutter',
             'Protect', 'Snore', 'Facade',
@@ -6281,6 +6498,7 @@ export const datastore = {
         move: ['Fire Punch', 'Sky Uppercut'],
         moveTMs: [
             'Hyper Beam',
+            'Solar Beam',
             'Thunder Punch',
             'Fire Punch',
             'Fury Cutter',
@@ -6394,6 +6612,9 @@ export const datastore = {
             'Swagger',
             'Protect', 'Snore', 'Facade',
             'Shadow Ball',
+        ],
+        novelMoves: [[],
+            ['Play Rough']
         ]
     },
     'potw-263': {
@@ -6464,6 +6685,7 @@ export const datastore = {
       move: ['Bug Buzz', 'Air Cutter'],
       moveTMs: [
         'Hyper Beam',
+        'Solar Beam',
         'String Shot',
         'Swagger',
         'Mimic',
@@ -6495,6 +6717,7 @@ export const datastore = {
       move: ['Bug Buzz', 'Sludge Bomb'],
       moveTMs: [
         'Hyper Beam',
+        'Solar Beam',
         'String Shot',
         'Swagger',
         'Mimic',
@@ -6512,6 +6735,7 @@ export const datastore = {
       hp: 40, attack: 30, defense: 30, spAttack: 40, spDefense: 50, speed: 30,
       move: ['Mega Drain', 'Water Gun'],
       moveTMs: [
+        'Solar Beam',
         'Protect', 'Snore', 'Facade',
         'Swagger',
         'Mud-Slap',
@@ -6530,6 +6754,7 @@ export const datastore = {
       hp: 60, attack: 50, defense: 50, spAttack: 60, spDefense: 70, speed: 50,
       move: ['Energy Ball', 'Water Pulse'],
       moveTMs: [
+        'Solar Beam',
         'Ice Punch',
         'Thunder Punch',
         'Fire Punch',
@@ -6552,6 +6777,7 @@ export const datastore = {
       move: ['Energy Ball', 'Water Pulse'],
       moveTMs: [
         'Hyper Beam',
+        'Solar Beam',
         'Ice Punch',
         'Thunder Punch',
         'Fire Punch',
@@ -6575,6 +6801,7 @@ export const datastore = {
       hp: 40, attack: 40, defense: 50, spAttack: 30, spDefense: 30, speed: 30,
       move: ['Bullet Seed'],
       moveTMs: [
+        'Solar Beam',
         'Protect', 'Snore', 'Facade',
         'Fury Cutter',
         'Defense Curl',
@@ -6595,6 +6822,7 @@ export const datastore = {
       hp: 70, attack: 70, defense: 40, spAttack: 60, spDefense: 40, speed: 60,
       move: ['Mega Drain', 'Foul Play'],
       moveTMs: [
+        'Solar Beam',
         'Protect', 'Snore', 'Facade',
         'Fury Cutter',
         'Defense Curl',
@@ -6617,6 +6845,7 @@ export const datastore = {
       move: ['Giga Drain', 'Feint Attack'],
       moveTMs: [
         'Hyper Beam',
+        'Solar Beam',
         'Protect', 'Snore', 'Facade',
         'Fury Cutter',
         'Defense Curl',
@@ -6701,6 +6930,9 @@ export const datastore = {
             'Protect', 'Snore', 'Facade',
             'Mimic',
             'Swagger',
+        ],
+        novelMoves: [[],
+            ['Ice Beam']
         ]
     },
     'potw-280': {
@@ -6778,6 +7010,7 @@ export const datastore = {
     //   hp: 40, attack: 30, defense: 32, spAttack: 50, spDefense: 52, speed: 65,
     //   move: ['Bug Bite', 'Bubble Beam'],
     //   moveTMs: [
+    // 'Solar Beam',
     //     'Protect', 'Snore', 'Facade',
     //     'Bubble Beam',
     //     'Icy Wind',
@@ -6795,6 +7028,7 @@ export const datastore = {
     //   move: ['Bug Buzz', 'Air Slash'],
     //   moveTMs: [
     //     'Hyper Beam',
+    // 'Solar Beam',
     //     'Protect', 'Snore', 'Facade',
     //     'Bubble Beam',
     //     'Icy Wind',
@@ -6813,6 +7047,7 @@ export const datastore = {
         hp: 60, attack: 40, defense: 60, spAttack: 40, spDefense: 60, speed: 35,
         move: ['Bullet Seed'],
         moveTMs: [
+            'Solar Beam',
             'Protect', 'Snore', 'Facade',
             'Swagger',
             'Mimic',
@@ -6829,6 +7064,7 @@ export const datastore = {
         move: ['Bullet Seed', 'Brick Break'],
         moveTMs: [
             'Hyper Beam',
+            'Solar Beam',
             'Thunder Punch',
             'Protect', 'Snore', 'Facade',
             'Swagger',
@@ -6836,6 +7072,9 @@ export const datastore = {
             'Swords Dance',
             'Mega Drain',
             'Rock Tomb',
+        ],
+        novelMoves: [[],
+            ['Stone Edge']
         ]
     },
     'potw-287': {
@@ -6847,6 +7086,7 @@ export const datastore = {
         hp: 60, attack: 60 / 2, defense: 60, spAttack: 35 / 2, spDefense: 35, speed: 30,
         move: ['Slash'],
         moveTMs: [
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -6873,6 +7113,7 @@ export const datastore = {
         hp: 80, attack: 80, defense: 80, spAttack: 55, spDefense: 5, speed: 90,
         move: ['Slash'],
         moveTMs: [
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -6899,6 +7140,7 @@ export const datastore = {
         move: ['Body Slam'],
         moveTMs: [
             'Hyper Beam',
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -6914,6 +7156,9 @@ export const datastore = {
             'Protect', 'Snore', 'Facade',
             'Mimic',
             'Swagger',
+        ],
+        novelMoves: [[],
+            ['Aerial Ace']
         ]
     },
     /*'potw-290': {
@@ -6925,6 +7170,8 @@ export const datastore = {
       hp: 31, attack: 45, defense: 90, spAttack: 30, spDefense: 30, speed: 40,
       move: ['Fury Cutter', 'Mud-Slap'],
       moveTMs: [
+        'Solar Beam',
+        'Dig',
         'Fury Cutter',
         'Shadow Ball',
         'Swagger',
@@ -6942,6 +7189,8 @@ export const datastore = {
       move: ['Fury Cutter', 'Air Slash'],
       moveTMs: [
         'Hyper Beam',
+        'Solar Beam',
+        'Dig',
         'Fury Cutter',
         'Shadow Ball',
         'Swagger',
@@ -6959,7 +7208,9 @@ export const datastore = {
       move: ['Fury Cutter', 'Shadow Ball'],
       moveTMs: [
         'Hyper Beam',
+        'Solar Beam',
         'Dream Eater',
+        'Dig',
         'Fury Cutter',
         'Shadow Ball',
         'Swagger',
@@ -6977,6 +7228,7 @@ export const datastore = {
         hp: 64, attack: 51, defense: 23, spAttack: 51, spDefense: 23, speed: 28,
         move: ['Uproar'],
         moveTMs: [
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -7004,6 +7256,7 @@ export const datastore = {
         hp: 84, attack: 71, defense: 43, spAttack: 71, spDefense: 43, speed: 48,
         move: ['Hyper Voice'],
         moveTMs: [
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -7032,6 +7285,7 @@ export const datastore = {
         move: ['Hyper Voice'],
         moveTMs: [
             'Hyper Beam',
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -7049,6 +7303,9 @@ export const datastore = {
             'Defense Curl',
             'Mimic',
             'Swagger',
+        ],
+        novelMoves: [[],
+            ['Extrasensory']
         ]
     },
     'potw-296': {
@@ -7139,6 +7396,7 @@ export const datastore = {
         eggBase: 'potw-300', eggGroup: ['Field', 'Fairy'],
         move: ['Tackle'],
         moveTMs: [
+            'Solar Beam',
             'Dream Eater',
             'Double-Edge',
             'Thunderbolt',
@@ -7164,6 +7422,7 @@ export const datastore = {
         move: ['Take Down'],
         moveTMs: [
             'Hyper Beam',
+            'Solar Beam',
             'Dream Eater',
             'Double-Edge',
             'Thunderbolt',
@@ -7180,55 +7439,34 @@ export const datastore = {
             'Defense Curl',
         ]
     },
-    /*'potw-302': {
-      species: 'Sableye',
-      type1: 'Dark', type2: 'Ghost',
-      pokedex: 'SABLEYE lead quiet lives deep inside caverns. They are feared, however, because these POKéMON are thought to steal the spirits of people when their eyes burn with a sinister glow in the darkness.',
-      eggBase: 'potw-302', eggGroup: ['Human-Like'],
-      hp: 50, attack: 75, defense: 75, spAttack: 65, spDefense: 65, speed: 50,
-      move: ['Feint Attack', 'Shadow Ball'],
-      moveTMs: [
-        'Ice Punch',
-        'Thunder Punch',
-        'Fire Punch',
-        'Dream Eater',
-        'Mud-Slap',
-        'Fury Cutter',
-        'Shadow Ball',
-        'Dynamic Punch',
-        'Rock Tomb',
-        'Shock Wave',
-        'Aerial Ace',
-        'Water Pulse',
-        'Protect', 'Snore', 'Facade',
-        'Swagger',
-        'Mimic',
-        'Metronome',
-        'Flatter',
-      ]
+    'potw-302': {
+        species: 'Sableye',
+        type1: 'Dark', type2: 'Ghost',
+        pokedex: 'SABLEYE lead quiet lives deep inside caverns. They are feared, however, because these POKéMON are thought to steal the spirits of people when their eyes burn with a sinister glow in the darkness.',
+        eggBase: 'potw-302', eggGroup: ['Human-Like'],
+        hp: 50, attack: 75, defense: 75, spAttack: 65, spDefense: 65, speed: 50,
+        move: ['Feint Attack', 'Shadow Ball'],
+        moveTMs: [
+            'Ice Punch',
+            'Thunder Punch',
+            'Fire Punch',
+            'Dream Eater',
+            'Mud-Slap',
+            'Fury Cutter',
+            'Shadow Ball',
+            'Dynamic Punch',
+            'Rock Tomb',
+            'Shock Wave',
+            'Aerial Ace',
+            'Water Pulse',
+            'Protect', 'Snore', 'Facade',
+            'Swagger',
+            'Mimic',
+            'Metronome',
+            'Flatter',
+        ]
     },
-    'potw-303': {
-      species: 'Mawile',
-      type1: 'Steel', type2: 'Fairy',
-      pokedex: `MAWHILE's huge jaws are actually steel horns that have been transformed. Its docile-looking face serves to lull its foe into letting down its guard. When the foe least expects it, MAWHILE chomps it with its gaping jaws.`,
-      eggBase: 'potw-303', eggGroup: ['Field', 'Fairy'],
-      hp: 50, attack: 85, defense: 85, spAttack: 55, spDefense: 55, speed: 50,
-      move: ['Iron Head', 'Play Rough'],
-      moveTMs: [
-        'Hyper Beam',
-        'Ice Punch',
-        'Thunder Punch',
-        'Swords Dance',
-        'Swagger',
-        'Icy Wind',
-        'Dynamic Punch',
-        'Rock Tomb',
-        'Mimic',
-        'Protect', 'Snore', 'Facade',
-        'Iron Defense',
-      ]
-    },
-    */ 'potw-304': {
+    'potw-304': {
         species: 'Aron',
         type1: 'Steel', type2: 'Rock',
         pokedex: 'This POKéMON has a body of steel. To make its body, ARON feeds on iron ore that it digs from mountains. Occasionally, it causes major trouble by eating bridges and rails.',
@@ -7289,6 +7527,7 @@ export const datastore = {
         move: ['Iron Tail', 'Rock Slide'],
         moveTMs: [
             'Hyper Beam',
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Fire Punch',
@@ -7307,6 +7546,9 @@ export const datastore = {
             'Aerial Ace',
             'Water Pulse',
             'Iron Defense',
+        ],
+        novelMoves: [[],
+            ['Outrage']
         ]
     },
     'potw-311': {
@@ -7359,6 +7601,7 @@ export const datastore = {
         hp: 65, attack: 73, defense: 55, spAttack: 47, spDefense: 75, speed: 85,
         move: ['Silver Wind'],
         moveTMs: [
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Double-Edge',
@@ -7382,6 +7625,7 @@ export const datastore = {
         hp: 65, attack: 47, defense: 55, spAttack: 73, spDefense: 75, speed: 85,
         move: ['Silver Wind'],
         moveTMs: [
+            'Solar Beam',
             'Ice Punch',
             'Thunder Punch',
             'Mud-Slap',
@@ -7405,6 +7649,7 @@ export const datastore = {
         hp: 50, attack: 60, defense: 45, spAttack: 100, spDefense: 80, speed: 65,
         move: ['Petal Dance', 'Sludge Bomb'],
         moveTMs: [
+            'Solar Beam',
             'Fury Cutter',
             'Swagger',
             'Mud-Slap',
@@ -7412,6 +7657,52 @@ export const datastore = {
             'Swords Dance',
             'Mega Drain',
             'Shadow Ball',
+        ],
+        novelMoves: [[],
+            ['Shadow Ball']
+        ]
+    },
+    'potw-318': {
+        species: 'Carvanha',
+        type1: 'Water', type2: 'Dark',
+        pokedex: `CARVANHA's strongly developed jaws and its sharply pointed fangs pack the destructive power to rip out boat hulls. Many boats have been attacked and sunk by this POKéMON.`,
+        eggBase: 'potw-318', eggGroup: 'Water 2',
+        levelAt: 30, levelTo: 'potw-319',
+        hp: 45, attack: 90, defense: 20, spAttack: 65, spDefense: 20, speed: 65,
+        move: ['Water Pulse', 'Bite'],
+        moveTMs: [
+            'Double-Edge',
+            'Earthquake',
+            'Mud-Slap',
+            'Fury Cutter',
+            'Icy Wind',
+            'Swift',
+            'Water Pulse',
+            'Protect', 'Snore', 'Facade',
+            'Swagger',
+            'Mimic',
+        ]
+    },
+    'potw-319': {
+        species: 'Sharpedo',
+        type1: 'Water', type2: 'Dark',
+        pokedex: `Nicknamed "the bully of the sea," SHARPEDO is widely feared. Its cruel fangs grow back immediately if they snap off. Just one of these POKéMON can thoroughly tear apart a supertanker.`,
+        eggBase: 'potw-318', eggGroup: 'Water 2',
+        hp: 70, attack: 120, defense: 40, spAttack: 95, spDefense: 40, speed: 95,
+        move: ['Waterfall', 'Crunch'],
+        moveTMs: [
+            'Hyper Beam',
+            'Double-Edge',
+            'Earthquake',
+            'Mud-Slap',
+            'Fury Cutter',
+            'Icy Wind',
+            'Swift',
+            'Rock Tomb',
+            'Water Pulse',
+            'Protect', 'Snore', 'Facade',
+            'Swagger',
+            'Mimic',
         ]
     },
     'potw-320': {
@@ -7455,6 +7746,9 @@ export const datastore = {
             'Mimic',
             'Swagger',
             'Protect', 'Snore', 'Facade',
+        ],
+        novelMoves: [[],
+            ['Earthquake']
         ]
     },
     'potw-324': {
@@ -7466,6 +7760,7 @@ export const datastore = {
         move: ['Overheat'],
         moveTMs: [
             'Hyper Beam',
+            'Solar Beam',
             'Swagger',
             'Mimic',
             'Iron Tail',
@@ -7484,6 +7779,7 @@ export const datastore = {
         hp: 50, attack: 85, defense: 40, spAttack: 85, spDefense: 40, speed: 35,
         move: ['Bullet Seed'],
         moveTMs: [
+            'Solar Beam',
             'Thunder Punch',
             'Dynamic Punch',
             'Fury Cutter',
@@ -7503,6 +7799,7 @@ export const datastore = {
         move: ['Needle Arm', 'Feint Attack'],
         moveTMs: [
             'Hyper Beam',
+            'Solar Beam',
             'Thunder Punch',
             'Dynamic Punch',
             'Fury Cutter',
@@ -7511,6 +7808,89 @@ export const datastore = {
             'Mimic',
             'Swords Dance',
             'Mega Drain',
+        ],
+        novelMoves: [[],
+            ['Poison Jab']
+        ]
+    },
+    'potw-339': {
+        species: 'Barboach',
+        type1: 'Water', type2: 'Ground',
+        pokedex: `BARBOACH's sensitive whiskers serve as a superb radar system. This POKéMON hides in mud, leaving only its two whiskers exposed while it waits for prey to come along.`,
+        eggBase: 'potw-339', eggGroup: 'Water 2',
+        levelAt: 30, levelTo: 'potw-340',
+        hp: 50, attack: 48, defense: 43, spAttack: 46, spDefense: 41, speed: 60,
+        move: ['Water Gun', 'Magnitude'],
+        moveTMs: [
+            'Swagger',
+            'Mud-Slap',
+            'Icy Wind',
+            'Earthquake',
+            'Rock Tomb',
+            'Water Pulse',
+        ]
+    },
+    'potw-340': {
+        species: 'Whiscash',
+        type1: 'Water', type2: 'Ground',
+        pokedex: `WHISCASH is extremely territorial. Just one of these POKéMON will claim a large pond as its exclusive territory. If a foe approaches it, it thrashes about and triggers a massive earthquake.`,
+        eggBase: 'potw-339', eggGroup: 'Water 2',
+        hp: 110, attack: 78, defense: 73, spAttack: 76, spDefense: 71, speed: 60,
+        move: ['Brine', 'Earthquake'],
+        moveTMs: [
+            'Hyper Beam',
+            'Swagger',
+            'Mud-Slap',
+            'Icy Wind',
+            'Earthquake',
+            'Rock Tomb',
+            'Water Pulse',
+        ]
+    },
+    'potw-341': {
+        species: 'Corphish',
+        type1: 'Water',
+        pokedex: `CORPHISH were originally foreign POKéMON that were imported as pets. They eventually turned up in the wild. This POKéMON is very hardy and has greatly increased its population.`,
+        eggBase: 'potw-341', eggGroup: ['Water 1', 'Water 3'],
+        levelAt: 30, levelTo: 'potw-342',
+        hp: 43, attack: 80, defense: 65, spAttack: 50, spDefense: 35, speed: 35,
+        move: ['Bubble Beam'],
+        moveTMs: [
+            'Double-Edge',
+            'Fury Cutter',
+            'Swagger',
+            'Mud-Slap',
+            'Icy Wind',
+            'Swift',
+            'Rock Tomb',
+            'Aerial Ace',
+            'Water Pulse',
+            'Mimic',
+            'Swords Dance',
+            'Iron Defense',
+        ]
+    },
+    'potw-342': {
+        species: 'Crawdaunt',
+        type1: 'Water', type2: 'Dark',
+        pokedex: `CRAWDAUNT has an extremely violent nature that compels it to challenge other living things to battle. Other life-forms refuse to live in ponds inhabited by this POKéMON, making them desolate places.`,
+        eggBase: 'potw-341', eggGroup: ['Water 1', 'Water 3'],
+        hp: 63, attack: 120, defense: 85, spAttack: 90, spDefense: 55, speed: 55,
+        move: ['Crabhammer', 'Crunch'],
+        moveTMs: [
+            'Hyper Beam',
+            'Double-Edge',
+            'Fury Cutter',
+            'Swagger',
+            'Mud-Slap',
+            'Icy Wind',
+            'Swift',
+            'Rock Tomb',
+            'Aerial Ace',
+            'Water Pulse',
+            'Mimic',
+            'Swords Dance',
+            'Iron Defense',
         ]
     },
     'potw-357': {
@@ -7522,6 +7902,7 @@ export const datastore = {
         move: ['Razor Leaf', 'Wing Attack'],
         moveTMs: [
             'Hyper Beam',
+            'Solar Beam',
             'Mega Drain',
             'Earthquake',
             'Steel Wing',
@@ -7532,6 +7913,9 @@ export const datastore = {
             'Swagger',
             'Mimic',
             'Swords Dance',
+        ],
+        novelMoves: [[],
+            ['Bulldoze']
         ]
     },
     'potw-360': {
@@ -7975,6 +8359,7 @@ export const datastore = {
       move: ['Dragon Breath', 'Mist Ball'],
       moveTMs: [
         'Hyper Beam',
+        'Solar Beam',
         'Dream Eater',
         'Fury Cutter',
         'Swagger',
@@ -8001,6 +8386,7 @@ export const datastore = {
       move: ['Dragon Breath', 'Luster Purge'],
       moveTMs: [
         'Hyper Beam',
+        'Solar Beam',
         'Dream Eater',
         'Fury Cutter',
         'Swagger',
@@ -8049,6 +8435,7 @@ export const datastore = {
       move: 'Earthquake',
       moveTMs: [
         'Hyper Beam',
+        'Solar Beam',
         'Thunder Punch',
         'Fire Punch',
         'Fury Cutter',
@@ -8078,6 +8465,7 @@ export const datastore = {
       move: ['Outrage', 'Air Slash'],
       moveTMs: [
         'Hyper Beam',
+        'Solar Beam',
         'Fury Cutter',
         'Swagger',
         'Mud-Slap',
@@ -8133,6 +8521,7 @@ export const datastore = {
       move: 'Psycho Boost',
       moveTMs: [
         'Hyper Beam',
+        'Solar Beam',
         'Ice Punch',
         'Thunder Punch',
         'Fire Punch',
@@ -8162,6 +8551,7 @@ export const datastore = {
       move: 'Psycho Boost',
       moveTMs: [
         'Hyper Beam',
+        'Solar Beam',
         'Ice Punch',
         'Thunder Punch',
         'Fire Punch',
@@ -8191,6 +8581,7 @@ export const datastore = {
       move: 'Psycho Boost',
       moveTMs: [
         'Hyper Beam',
+        'Solar Beam',
         'Ice Punch',
         'Thunder Punch',
         'Fire Punch',
@@ -8220,6 +8611,7 @@ export const datastore = {
       move: 'Psycho Boost',
       moveTMs: [
         'Hyper Beam',
+        'Solar Beam',
         'Ice Punch',
         'Thunder Punch',
         'Fire Punch',
