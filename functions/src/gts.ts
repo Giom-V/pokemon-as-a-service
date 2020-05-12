@@ -484,6 +484,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         stale: true,
         timestampStale: FieldValue.serverTimestamp()
       })
+      await rebuildCache()
       throw new functions.https.HttpsError('unavailable',
         'Seller does not have this Pokemon');
     }
