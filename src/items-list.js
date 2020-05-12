@@ -123,22 +123,22 @@ const ITEMS_HOLD = {
     kingsrock: {
         label: `King's Rock`,
         category: 'hold',
-        buy: 24, sell: 24
+        buy: 24, sell: 22
     },
     metalcoat: {
         label: 'Metal Coat',
         category: 'hold',
-        buy: 24, sell: 24
+        buy: 24, sell: 22
     },
     dragonscale: {
         label: 'Dragon Scale',
         category: 'hold',
-        buy: 48, sell: 48
+        buy: 48, sell: 44
     },
     upgrade: {
         label: 'Upgrade',
         category: 'hold',
-        buy: 48, sell: 48
+        buy: 48, sell: 44
     }
 };
 const ITEMS_OTHER = {
@@ -247,7 +247,7 @@ const BERRY = (label) => {
     return {
         label,
         category: 'berry',
-        buy: 60, sell: 4,
+        buy: 8, sell: 4,
     };
 };
 const ITEMS_BERRIES = {
@@ -343,11 +343,11 @@ const ITEMS_MOVES = {
         category: 'tms',
         buy: 40, sell: 20
     },
-    // 'tm-Solar Beam': {
-    //   label: 'TM-001 Solar Beam',
-    //   category: 'tms',
-    //   buy: 40, sell: 20
-    // },
+    [TX('tm', 'Solar Beam')]: {
+        label: 'TM-001 Solar Beam',
+        category: 'tms',
+        buy: 40, sell: 20
+    },
     [TX('tm', 'Ice Punch')]: {
         label: 'TM-002 Ice Punch',
         category: 'tms',
@@ -388,11 +388,11 @@ const ITEMS_MOVES = {
         category: 'tms',
         buy: 20, sell: 10
     },
-    // 'tm-Dig': {
-    //   label: 'TM-010 Dig',
-    //   category: 'tms',
-    //   buy: 40, sell: 20
-    // },
+    [TX('tm', 'Dig')]: {
+        label: 'TM-010 Dig',
+        category: 'tms',
+        buy: 40, sell: 20
+    },
     [TX('tm', 'Bide')]: {
         label: 'TM-011 Bide',
         category: 'tms',
@@ -538,12 +538,13 @@ const ITEMS_MOVES = {
     //   category: 'tms',
     //   buy: 40, sell: 20
     // },
-    // 'tm-Volt Tackle': {
-    //   label: 'TM-040 Volt Tackle',
-    //   category: 'tms',
-    //   buy: 40, sell: 20
-    // },
+    [TX('tm', 'Volt Tackle')]: {
+        label: 'TM-040 Volt Tackle',
+        category: 'tms',
+        buy: 20, sell: 10
+    },
     // 'tm-Smelling Salts': {
+    // 
     // },
     // 'tm-Hyper Voice': {
     // }
