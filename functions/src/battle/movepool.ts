@@ -676,6 +676,27 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: DEF_BUFF_100
   },
+  'Dig': {
+    name: 'Dig',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.1,
+    type: 'Ground',
+    onBeforeMove: (caster, _, move) => {
+      if (!caster.tempStatus || caster.tempStatus.name !== 'Underground') {
+        move.failed = true
+        return APPLY_TEMP_STATUS(caster, StatusMap.Underground,
+          `${caster.species} burrowed a hole`)
+      }
+      caster.tempStatus = undefined // Reset
+      return {
+        msg: [`${caster.species} came up from the ground!`]
+      }
+    },
+    onAfterMove: nop,
+  },
   'Disarming Voice': {
     name: 'Disarming Voice',
     accuracy: Infinity,
@@ -2108,6 +2129,27 @@ export const Movepool: Movepool = {
         move.failed = true
       }
       return { msg: [] }
+    },
+    onAfterMove: nop,
+  },
+  'Solar Beam': {
+    name: 'Solar Beam',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 2.1,
+    type: 'Grass',
+    onBeforeMove: (caster, _, move) => {
+      if (!caster.tempStatus || caster.tempStatus.name !== 'Charging') {
+        move.failed = true
+        return APPLY_TEMP_STATUS(caster, StatusMap.Charging,
+          `${caster.species} began absorbing light`)
+      }
+      caster.tempStatus = undefined // Reset
+      return {
+        msg: ['The solar light burst forward!']
+      }
     },
     onAfterMove: nop,
   },

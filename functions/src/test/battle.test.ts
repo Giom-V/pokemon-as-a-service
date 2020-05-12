@@ -106,20 +106,20 @@ test('Critical Hits', t => {
   const tackleCrit = criticalHit(Movepool.Tackle)
   t.is(tackleCrit.chance, 0.1)
 
-  const razorLeafCrit = criticalHit(Movepool.RazorLeaf)
+  const razorLeafCrit = criticalHit(Movepool['Razor Leaf'])
   t.is(razorLeafCrit.chance, 0.2)
 
-  const razorLeafScope = {...Movepool.RazorLeaf}
+  const razorLeafScope = {...Movepool['Razor Leaf']}
   Inventory.scopelens.onCasterMove(MAGIKARP, MAGIKARP, razorLeafScope, false)
   const scopeCrit = criticalHit(razorLeafScope)
   t.is(scopeCrit.chance, 0.4)
 
-  const razorLeafLuck = {...Movepool.RazorLeaf}
+  const razorLeafLuck = {...Movepool['Razor Leaf']}
   AbilityDex.SuperLuck.onMoveUsed(MAGIKARP, razorLeafLuck)
   const superluckCrit = criticalHit(razorLeafLuck)
   t.is(superluckCrit.chance, 0.4)
 
-  const razorLeafLuckScope = {...Movepool.RazorLeaf}
+  const razorLeafLuckScope = {...Movepool['Razor Leaf']}
   Inventory.scopelens.onCasterMove(MAGIKARP, MAGIKARP, razorLeafLuckScope, false)
   AbilityDex.SuperLuck.onMoveUsed(MAGIKARP, razorLeafLuckScope)
   const superluckScopeCrit = criticalHit(razorLeafLuckScope)
@@ -186,7 +186,7 @@ test('Test attack flow - Move effect', t => {
   pkmn.sort(bySpeed)
   t.is(pkmn[0].species, 'Electrode')
   t.is(pkmn[1].species, 'Cubone')
-  const stringShot = {...Movepool.StringShot}
+  const stringShot = {...Movepool['String Shot']}
   const field: Field = {
     naturePower: 'Normal',
     trickRoom: false

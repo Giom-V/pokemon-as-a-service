@@ -46,7 +46,21 @@ export const StatusMap: StatusMap = {
       const log = logDamage(target, target.totalHp / 16)
       log.add(`${target.species} was damaged by the burn`)
       return log
+    },
+    onDeactivation: (target) => {
+      target.attack *= 1.5
+      return { msg: [] }
     }
+  },
+  // Charging for 2-turn moves
+  Charging: {
+    name: 'Charging',
+    turnsActive: 0,
+    onActivation: nop,
+    onTargetMove: nop,
+    onTurnStart: nop,
+    onTurnEnd: nop,
+    onDeactivation: nop,
   },
   Confusion: {
     name: 'Confusion',
@@ -124,6 +138,10 @@ export const StatusMap: StatusMap = {
     },
     onTurnEnd: nop,
     onTargetMove: nop,
+    onDeactivation: (target) => {
+      target.speed *= 1.5
+      return { msg: [] }
+    }
   },
   Poison: {
     name: 'Poison',
@@ -165,4 +183,19 @@ export const StatusMap: StatusMap = {
     onTurnEnd: nop,
     onTargetMove: nop,
   },
+  Underground: {
+    name: 'Underground',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: nop,
+    onTargetMove: (_, __, move) => {
+      if (move.name === 'Earthquake') {
+        move.power *= 2
+        return { msg: [] }
+      }
+      move.failed = true
+      return { msg: [] }
+    }
+  }
 }

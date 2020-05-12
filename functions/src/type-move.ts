@@ -34,4 +34,5 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Thunder Punch' | 'Thunder Wave' | 'Transform' | 'Tri Attack' |
     'Triple Kick' | 'Uproar' | 'Volt Tackle' | 'X-Scissor' | 'Waterfall' |
     'Water Gun' | 'Water Pulse' | 'Water Spout' | 'Wing Attack' |
-    'Zap Cannon' | 'Zen Headbutt'
+    'Zap Cannon' | 'Zen Headbutt' |
+    'Solar Beam' | 'Dig'

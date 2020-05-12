@@ -70,6 +70,7 @@ export interface Status {
   name: string
   turnsActive: number
   onActivation: (battler: Pokemon) => Log
+  onDeactivation?: (battler: Pokemon) => Log
   onTurnStart:  (battler: Pokemon, move: Move) => Log
   onTargetMove: (caster: Pokemon, target: Pokemon, move: Move) => Log
   onTurnEnd:    (battler: Pokemon) => Log

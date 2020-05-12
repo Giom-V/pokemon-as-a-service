@@ -283,6 +283,7 @@ export const Inventory: Inventory = {
       if (caster.status && caster.status.name === 'Burn') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
+        caster.status.onDeactivation!(caster)
         caster.status = undefined
         return {
           msg: [`${caster.species} ate a Rawst Berry. Its burn went away.`]
@@ -319,6 +320,9 @@ export const Inventory: Inventory = {
       if (caster.status && caster.status.name) { // Any status condition
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
+        if (caster.status.onDeactivation) {
+          caster.status.onDeactivation(caster)
+        }
         caster.status = undefined
         return {
           msg: [`${caster.species} ate a Lum Berry. It recovered.`]
@@ -337,6 +341,7 @@ export const Inventory: Inventory = {
       if (caster.status && caster.status.name === 'Paralyzed') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
+        caster.status.onDeactivation!(caster)
         caster.status = undefined
         return {
           msg: [`${caster.species} ate a Cheri Berry. The paralysis faded away.`]
@@ -467,6 +472,7 @@ export const Inventory: Inventory = {
     name: 'Leftovers',
     onTurnEnd: (caster) => {
       if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.currentHp === caster.totalHp) return { msg: [] }
       const log = logDamage(caster, -caster.totalHp / 16)
       log.add(`${caster.species} restored some health with leftovers`)
       return log
@@ -579,6 +585,7 @@ export const Inventory: Inventory = {
   },
   /** TMs */
   'tm-Hyper Beam': itemTechnicalMachine('Hyper Beam'),
+  'tm-Solar Beam': itemTechnicalMachine('Solar Beam'),
   'tm-Ice Punch': itemTechnicalMachine('Ice Punch'),
   'tm-Thunder Punch': itemTechnicalMachine('Thunder Punch'),
   'tm-Fire Punch': itemTechnicalMachine('Fire Punch'),
@@ -587,6 +594,7 @@ export const Inventory: Inventory = {
   'tm-Tri Attack': itemTechnicalMachine('Tri Attack'),
   'tm-Double-Edge': itemTechnicalMachine('Double-Edge'),
   'tm-Dragon Rage': itemTechnicalMachine('Dragon Rage'),
+  'tm-Dig': itemTechnicalMachine('Dig'),
   'tm-Bide': itemTechnicalMachine('Bide'),
   'tm-Bubble Beam': itemTechnicalMachine('Bubble Beam'),
   'tm-Thunderbolt': itemTechnicalMachine('Thunderbolt'),
@@ -614,6 +622,7 @@ export const Inventory: Inventory = {
   'tm-Aerial Ace': itemTechnicalMachine('Aerial Ace'),
   'tm-Extrasensory': itemTechnicalMachine('Extrasensory'),
   'tm-Water Pulse': itemTechnicalMachine('Water Pulse'),
+  'tm-Volt Tackle': itemTechnicalMachine('Volt Tackle'),
   /** TRs */
   'tr-String Shot': itemTechnicalRecord('String Shot'),
   'tr-Protect': itemTechnicalRecord('Protect'),
