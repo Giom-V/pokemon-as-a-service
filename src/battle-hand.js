@@ -12,6 +12,7 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js'
 import { BATTLE_TIERS } from './battle-tiers.js'
+import { ITEMS } from './items-list.js';
 
 class BattleBox extends PolymerElement {
   static get template() {
@@ -117,6 +118,18 @@ class BattleBox extends PolymerElement {
 
       <div>
 
+      <div class="card">
+        <strong>Notice</strong><br>
+        <p>
+          The Battle Box uses an old battle engine which has since been replaced
+          by the Battle Stadium. The limitations of this original engine have
+          caused people to believe the behavior is buggy.
+        </p>
+        <p>
+          The Battle Box is being deprecated and will be removed on
+          <strong>June 17</strong>.
+        </p>
+      </div>
       <div class="card" id="preliminary">
         <h1>Battle Box</h1>
         <p>
