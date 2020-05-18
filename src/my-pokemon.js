@@ -12,6 +12,7 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import { openPokedex } from './utils.js';
 import * as Sprite from './sprites.js';
+import * as Pkmn from './pokemon'
 
 class MyPokemon extends PolymerElement {
   static get template() {
@@ -148,7 +149,10 @@ class MyPokemon extends PolymerElement {
     document.getElementById('egg-dialog-text').innerHTML = "The egg is hatching..."
     try {
       const res = await firebase.functions().httpsCallable('hatch')({ key });
-      document.getElementById('egg-dialog-text').innerHTML = res.data.html;
+      const species = res.data.species
+      const html = `<img src="${Sprite.pkmn(species)}" /><br>
+        Your egg hatched into ${Pkmn.get(species).species}!`
+      document.getElementById('egg-dialog-text').innerHTML = html;
     } catch (err) {
       document.getElementById('egg-dialog-text').innerHTML = err;
     }

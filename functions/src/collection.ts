@@ -28,48 +28,45 @@ exports.hatch = functions.https.onCall(async (data, context) => {
   if (!doc.exists) {
     throw new functions.https.HttpsError('invalid-argument', 'User does not exist.');
   }
-  const {eggs, currentBadges} = doc.data();
-  for (let i = 0; i < eggs.length; i++) {
-    const egg: Egg = eggs[i]
-    if (egg.species != key) continue
-    if (egg.laid) {
-      const eggDuration = 60 * 60 * 24 * 7; // 1 WEEK
-      const age = Math.floor((new Date().getTime()/1000) - egg.laid);
-      if (age < eggDuration) {
-        status = 'The egg is not moving much.'
-        continue
+  return await db.runTransaction(async transaction => {
+    const doc = await transaction.get(db.collection('users').doc(userId))
+    const {eggs, currentBadges} = doc.data();
+
+    for (let i = 0; i < eggs.length; i++) {
+      const egg: Egg = eggs[i]
+      if (egg.species != key) continue
+      if (egg.laid) {
+        const eggDuration = 60 * 60 * 24 * 7; // 1 WEEK
+        const age = Math.floor((new Date().getTime()/1000) - egg.laid);
+        if (age < eggDuration) {
+          status = 'The egg is not moving much.'
+          continue
+        }
+      } else if (egg.hatch) {
+        if (Math.floor((new Date().getTime()/1000)) < egg.hatch) {
+          status = 'The egg is not moving much.'
+          continue
+        }
       }
-    } else if (egg.hatch) {
-      if (Math.floor((new Date().getTime()/1000)) < egg.hatch) {
-        status = 'The egg is not moving much.'
-        continue
+    
+      eggs.splice(i, 1)
+      currentBadges.push(egg.species)
+      await transaction.update(doc.ref, { eggs, currentBadges })
+
+      // Add an item to the items-history collection for stats
+      await db.collection('items-history').add({
+        userId,
+        item: 'incubator',
+        target: egg.species,
+        timestamp: FieldValue.serverTimestamp()
+      })
+
+      return {
+        species: egg.species,
       }
     }
-  
-    eggs.splice(i, 1)
-    currentBadges.push(egg.species);
-    await db.collection('users').doc(userId).update({
-      eggs,
-      currentBadges
-    })
-    // Add an item to the items-history collection for stats
-    await db.collection('items-history').add({
-      userId,
-      item: 'incubator',
-      target: egg.species,
-      timestamp: FieldValue.serverTimestamp()
-    })
-
-    const hatchedPkmn = Pkmn.get(egg.species)
-    const {species} = hatchedPkmn
-    const url = Sprite.pkmn(egg.species)
-
-    return {
-      html: `<img src="${url}" /><br>Your egg hatched into ${species}!`
-    }
-  }
-
-  throw new functions.https.HttpsError('failed-precondition', status);
+    throw new functions.https.HttpsError('failed-precondition', status);
+  })
 });
 
 exports.shiny_metadata = functions.https.onCall(async (_, __) => {
