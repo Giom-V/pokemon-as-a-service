@@ -1,4 +1,4 @@
-import { Type } from "./matchup"
+import { Type } from "../pokemon"
 
 export interface PokemonDoc {
   species: string

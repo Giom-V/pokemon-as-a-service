@@ -3,7 +3,7 @@ import * as admin from 'firebase-admin'
 import { Badge } from './badge';
 import { SHINY_LIST } from './shiny';
 import { SHINY_CHARM } from './game-config';
-import { Type } from './battle/matchup';
+import { Type } from './pokemon';
 import { ItemEntry } from './items';
 import * as Pkmn from './pokemon'
 import { EggGroup } from './pokemon'
@@ -83,6 +83,7 @@ interface ItemResponse {
   shiny?: boolean,
   levelMultiplier?: number,
   itemConsumed: boolean,
+  eggConsumed?: boolean,
 }
 
 interface ItemMap {
@@ -98,7 +99,7 @@ const typeItemEffect = (type: Type) => {
     const pkmn = Pkmn.get(speciesId)
     if (pkmn.type1 === type || pkmn.type2 === type) {
       // Should hatch in 2 days instead of a week
-      return {hatchTime: DAY_S * 2, itemConsumed: true}
+      return {hatchTime: DAY_S * 2, eggConsumed: true, itemConsumed: false}
     }
     return {itemConsumed: false}
   }
@@ -117,16 +118,16 @@ const typeItemEffect = (type: Type) => {
  * |  L (0.25) |            1 |              1 |   4/7.5 ~ 1/2 |  4/14.75 ~ 2/7 |
  * | XL (0.15) |            1 |              1 |   4/4.5 ~ 8/9 |  4/11.8 ~ 9/20 |
  *
- * @param levelMultipler Ratio to decrease multiplication chance
+ * @param levelMultiplier Ratio to decrease multiplication chance
  */
-const expcandy = (levelMultipler, stage) => {
+const expcandy = (levelMultiplier, stage) => {
   return (speciesId) => {
     const pkmn = Pkmn.get(speciesId)
     if (pkmn.levelAt) {
       return {
         itemConsumed: true,
         hatchTime: WEEK_S - DAY_S * stage,
-        levelMultipler
+        levelMultiplier
       }
     }
     return {itemConsumed: false}
@@ -148,10 +149,10 @@ const daycareItems: ItemMap = {
   },
   firestone: (_) => {
     // Hatch in half the time
-    return {hatchTime: WEEK_S / 2, itemConsumed: true}
+    return {hatchTime: WEEK_S / 2, itemConsumed: true, eggConsumed: true}
   },
   sunstone: (_) => {
-    return {hatchTime: WEEK_S / 2, itemConsumed: true}
+    return {hatchTime: WEEK_S / 2, itemConsumed: true, eggConsumed: true}
   },
   blackbelt: typeItemEffect('Fighting'),
   blackglasses: typeItemEffect('Dark'),
@@ -327,10 +328,27 @@ exports.daycare = functions.https.onCall(async (data, context) => {
           console.warn('User does not have an adventure log')
         }
       })
+    } else {
+      // This is a Pokemon that has evolved and needs to be logged
+      const itemEntry: ItemEntry = {
+        item: 'Rare Candy',
+        userId,
+        offeredPkmn: speciesId,
+        timestamp: Date.now() - DAY_S, // Throw back a day to avoid gate
+      }
+      await db.collection('items-history').add(itemEntry)
     }
   }
 
   if (!father.eggGroup) {
+    await db.runTransaction(async transaction => {
+      const user = await transaction.get(userDoc.ref)
+      const {items} = user.data()
+      if (specials.itemConsumed) {
+        items[item]--
+      }
+      await transaction.update(userRef, { items })
+    })
     html += 'Your Pokemon quickly returned to you. It did not want to play with others.\n'
     return { html, debug: specials }
   }
@@ -362,6 +380,14 @@ exports.daycare = functions.https.onCall(async (data, context) => {
         daycare: await getDayCareHistory(userId)
       })
     }
+    await db.runTransaction(async transaction => {
+      const user = await transaction.get(userDoc.ref)
+      const {items} = user.data()
+      if (specials.itemConsumed) {
+        items[item]--
+      }
+      await transaction.update(userRef, { items })
+    })
     return {
       debug: specials,
       html: html + `Your Pokemon is doing well. It doesn't seem to like playing with the others though.`
@@ -383,6 +409,14 @@ exports.daycare = functions.https.onCall(async (data, context) => {
 
   if (!eggSpecies) {
     console.error(`Egg Species is undefined for ${father.eggBase}, ${mother.eggBase}, ${breedResult}`)
+    await db.runTransaction(async transaction => {
+      const user = await transaction.get(userDoc.ref)
+      const {items} = user.data()
+      if (specials.itemConsumed) {
+        items[item]--
+      }
+      await transaction.update(userRef, { items })
+    })
     return {
       debug: specials,
       html: html + 'Your Pokemon is doing well. It made a friend, but then they got into a fight.'
@@ -405,7 +439,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     if (specials.hatchTime) {
       egg.hatch = new Date().getTime() / 1000 + specials.hatchTime
     }
-    if (specials.itemConsumed) {
+    if (specials.eggConsumed || specials.itemConsumed) {
       items[item]--
     }
     if (specials.shiny) {
@@ -453,7 +487,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
 
   return {
     debug: specials,
-    debugId: daycareId,
+    debugId: daycareId.id,
     html: html + 'Your Pokemon was playing and something amazing happened. An egg was found! ' +
       'We do not know how it got there, but you should probably hold onto it.'
   }

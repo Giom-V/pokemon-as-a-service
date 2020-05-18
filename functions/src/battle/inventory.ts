@@ -2,7 +2,7 @@ import { Movepool } from "./movepool"
 import { logDamage, Item, Pokemon } from "./types"
 import { StatusMap } from "./status"
 import { randomItem } from "../utils"
-import { Type } from "./matchup"
+import { Type } from "../pokemon"
 import { MoveId } from "../type-move"
 
 interface Inventory {
@@ -622,7 +622,9 @@ export const Inventory: Inventory = {
   'tm-Aerial Ace': itemTechnicalMachine('Aerial Ace'),
   'tm-Extrasensory': itemTechnicalMachine('Extrasensory'),
   'tm-Water Pulse': itemTechnicalMachine('Water Pulse'),
+  'tm-Rock Slide': itemTechnicalMachine('Rock Slide'),
   'tm-Volt Tackle': itemTechnicalMachine('Volt Tackle'),
+  'tm-Smelling Salts': itemTechnicalMachine('Smelling Salts'),
   /** TRs */
   'tr-String Shot': itemTechnicalRecord('String Shot'),
   'tr-Protect': itemTechnicalRecord('Protect'),

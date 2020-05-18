@@ -1,4 +1,4 @@
-import { Type } from "./battle/matchup"
+import { Type } from "./pokemon"
 
 export interface UserDoc {
   battleBoxRecord?: number[]
@@ -15,7 +15,7 @@ export interface UserDoc {
     johto: number
   }
   releasedBadges?: string[] // Deprecated
-  releasedTimes: number[]
+  releasedTimes?: number[] // Deprecated
   settings?: {
     pokeindex: boolean
     union: boolean

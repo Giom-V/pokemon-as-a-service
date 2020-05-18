@@ -1,10 +1,8 @@
-export type Type = 'Bug' | 'Normal' | 'Fighting' | 'Flying' | 'Fire' | 'Poison' | 'Fairy' | 'Ghost' |
-    'Psychic' | 'Dark' | 'Dragon' | 'Steel' | 'Water' | 'Grass' | 'Ice' | 'Electric' |
-    'Ground' | 'Rock'
+import { Type } from "../pokemon";
 
-interface MatchupChart {
-  [attackingType: string]: {
-    [defendingType: string]: number
+type MatchupChart = {
+  [attackingType in Type]: {
+    [defendingType in Type]: number
   }
 }
 
@@ -29,7 +27,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 1,
       Dragon: 1,
       Dark: 2,
-      Fairy: 0.5
+      Fairy: 0.5,
+      Status: 1,
     },
     Dark: {
       Normal: 1,
@@ -49,7 +48,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 1,
       Dragon: 1,
       Dark: 0.5,
-      Fairy: 0.5
+      Fairy: 0.5,
+      Status: 1,
     },
     Dragon: {
       Normal: 1,
@@ -69,7 +69,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 1,
       Dragon: 2,
       Dark: 1,
-      Fairy: 0
+      Fairy: 0,
+      Status: 1,
     },
     Electric: {
       Normal: 1,
@@ -89,7 +90,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 1,
       Dragon: 0.5,
       Dark: 1,
-      Fairy: 1
+      Fairy: 1,
+      Status: 1,
     },
     Fairy: {
       Normal: 1,
@@ -109,7 +111,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 1,
       Dragon: 2,
       Dark: 2,
-      Fairy: 1
+      Fairy: 1,
+      Status: 1,
     },
     Fighting: {
       Normal: 2,
@@ -129,7 +132,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 2,
       Dragon: 1,
       Dark: 2,
-      Fairy: 0.5
+      Fairy: 0.5,
+      Status: 1,
     },
     Fire: {
       Normal: 1,
@@ -149,7 +153,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 2,
       Dragon: 0.5,
       Dark: 1,
-      Fairy: 1
+      Fairy: 1,
+      Status: 1,
     },
     Flying: {
       Normal: 1,
@@ -169,7 +174,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 1,
       Dragon: 1,
       Dark: 1,
-      Fairy: 1
+      Fairy: 1,
+      Status: 1,
     },
     Ghost: {
       Normal: 0,
@@ -189,7 +195,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 1,
       Dragon: 1,
       Dark: 0.5,
-      Fairy: 1
+      Fairy: 1,
+      Status: 1,
     },
     Grass: {
       Normal: 1,
@@ -209,7 +216,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 1,
       Dragon: 0.5,
       Dark: 1,
-      Fairy: 1
+      Fairy: 1,
+      Status: 1,
     },
     Ground: {
       Normal: 1,
@@ -229,7 +237,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 1,
       Dragon: 1,
       Dark: 1,
-      Fairy: 1
+      Fairy: 1,
+      Status: 1,
     },
     Ice: {
       Normal: 1,
@@ -249,7 +258,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 0.5,
       Dragon: 2,
       Dark: 1,
-      Fairy: 1
+      Fairy: 1,
+      Status: 1,
     },
     Normal: {
       Normal: 1,
@@ -269,7 +279,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 1,
       Dragon: 1,
       Dark: 1,
-      Fairy: 1
+      Fairy: 1,
+      Status: 1,
     },
     Poison: {
       Normal: 1,
@@ -289,7 +300,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 1,
       Dragon: 1,
       Dark: 1,
-      Fairy: 2
+      Fairy: 2,
+      Status: 1,
     },
     Psychic: {
       Normal: 1,
@@ -309,7 +321,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 1,
       Dragon: 1,
       Dark: 0,
-      Fairy: 1
+      Fairy: 1,
+      Status: 1,
     },
     Rock: {
       Normal: 1,
@@ -329,7 +342,8 @@ export const typeMatchup: MatchupChart = {
       Ice: 2,
       Dragon: 1,
       Dark: 1,
-      Fairy: 1
+      Fairy: 1,
+      Status: 1,
     },
     Steel: {
       Normal: 1,
@@ -350,6 +364,7 @@ export const typeMatchup: MatchupChart = {
       Dragon: 1,
       Dark: 1,
       Fairy: 2,
+      Status: 1,
     },
     Water: {
       Normal: 1,
@@ -369,6 +384,28 @@ export const typeMatchup: MatchupChart = {
       Ice: 1,
       Dragon: 0.5,
       Dark: 1,
-      Fairy: 1
+      Fairy: 1,
+      Status: 1,
+    },
+    Status: {
+      Normal: 1,
+      Fighting: 1,
+      Flying: 1,
+      Poison: 1,
+      Ground: 1,
+      Rock: 1,
+      Bug: 1,
+      Ghost: 1,
+      Steel: 1,
+      Fire: 1,
+      Water: 1,
+      Grass: 1,
+      Electric: 1,
+      Psychic: 1,
+      Ice: 1,
+      Dragon: 1,
+      Dark: 1,
+      Fairy: 1,
+      Status: 1,
     }
   }
