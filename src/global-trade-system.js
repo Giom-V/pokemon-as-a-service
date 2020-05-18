@@ -429,7 +429,7 @@ class GlobalTradeSystem extends PolymerElement {
       this.currentBadges.sort()
     }
 
-    if (this.userData.settings.flagSearch2) {
+    if (this.userData.settings && this.userData.settings.flagSearch2) {
       if (localStorage['expr']) {
         window.requestAnimationFrame(() => {
           // Wait til after mapping GTS results

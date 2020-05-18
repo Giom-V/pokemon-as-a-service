@@ -24,7 +24,7 @@ exports.create_user = functions.https.onCall(async (_, context) => {
     throw new functions.https.HttpsError('already-exists',
       'You are not allowed to do this!!! >:|')
   }
-  await usersRef.set({
+  const defaultUser = {
     items: {
       pokeball: 5,
       greatball: 5,
@@ -46,10 +46,17 @@ exports.create_user = functions.https.onCall(async (_, context) => {
       'potw-004',
       'potw-007',
     ],
-    lastPokeball: FieldValue.serverTimestamp(),
+    lastPokeball: Date.now(),
     hiddenItemsFound: [],
-    eggs: []
-  })
+    eggs: [],
+    location: 'US-MTV',
+    settings: {
+      pokeindex: false,
+      union: false,
+      disableRealtime: false,
+    }
+  } as UserDoc
+  await usersRef.set(defaultUser)
 
   return {
     html: 'Welcome to the world of Pokemon!'
