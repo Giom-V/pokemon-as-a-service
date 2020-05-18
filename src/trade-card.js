@@ -17,7 +17,8 @@ import * as Pkmn from './pokemon'
 
 const BG_COLOR = [
   'rgba(0, 0, 0, 0)',
-  'rgba(255, 0, 0, 0.1)'
+  'rgba(255, 0, 0, 0.1)',
+  'rgba(0, 255, 0, 0.1)',
 ]
 
 class TradeCard extends PolymerElement {

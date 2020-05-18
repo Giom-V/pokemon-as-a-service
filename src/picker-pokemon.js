@@ -46,6 +46,9 @@ class PokemonPicker extends PolymerElement {
         .pokemon-badge.var1 {
           background-color: rgba(255, 0, 0, 0.1);
         }
+        .pokemon-badge.var2 {
+          background-color: rgba(0, 255, 0, 0.1);
+        }
 
         .selected {
           outline: solid 1px #555;
@@ -158,7 +161,7 @@ class PokemonPicker extends PolymerElement {
       })
     })
     this.filterBadges = [...this.currentBadges]
-    if (settings.flagSearch2) {
+    if (settings && settings.flagSearch2) {
       this.useCel = true
       this.classList.add('cel')
       this.$.filter.placeholder = 'Filter with CEL'
