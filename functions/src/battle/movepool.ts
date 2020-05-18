@@ -1,4 +1,4 @@
-import { Pokemon, Move, logDamage, Status } from "./types"
+import { Pokemon, Move, logDamage, Status, newLog } from "./types"
 import { StatusMap } from "./status"
 import * as Pkmn from '../pokemon'
 import { randomItem } from "../utils"
@@ -18,6 +18,15 @@ const BURN_25 = (_, target: Pokemon) => {
   }
   return { msg: [] }
 }
+
+const BURN_100 = (_, target: Pokemon) => {
+  if (target.type1 !== 'Fire' || target.type2 !== 'Fire') {
+    return APPLY_STATUS(target, StatusMap.Burn,
+      `${target.species} was burned!`)
+  }
+  return { msg: ['It had no effect.'] }
+}
+
 const CONFUSE_25 = (_, target) => {
   if (Math.random() < 0.25) {
     return APPLY_TEMP_STATUS(target, StatusMap.Confusion,
@@ -93,6 +102,15 @@ const POISON_50 = (_, target) => {
   }
   return { msg: [] }
 }
+
+const POISON_100 = (_, target) => {
+  if (target.type1 !== 'Poison' && target.type2 !== 'Poison') {
+    return APPLY_STATUS(target, StatusMap.Poison,
+      `${target.species} was poisoned!`)
+  }
+  return { msg: ['It had no effect'] }
+}
+
 const SELFCONFUSE_33 = (caster) => {
   // As we don't have turn counting, we do a random roll
   if (Math.random() < 0.33) {
@@ -273,16 +291,26 @@ const FORCE_CONSUME = (caster, target, move) => {
 const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
   if (!target.status) {
     target.status = {...status}
-    status.onActivation(target)
-    if (msg) return { msg: [msg] }
+    const log = newLog()
+    const activationLog = status.onActivation(target)
+    if (activationLog) {
+      log.push(activationLog)
+    }
+    log.add(msg)
+    return log
   }
   return { msg: [] }
 }
 const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string) => {
   if (!target.tempStatus) {
     target.tempStatus = {...status}
-    status.onActivation(target)
-    if (msg) return { msg: [msg] }
+    const log = newLog()
+    const activationLog = status.onActivation(target)
+    if (activationLog) {
+      log.push(activationLog)
+    }
+    log.add(msg)
+    return log
   }
   return { msg: [] }
 }
@@ -332,6 +360,22 @@ export const Movepool: Movepool = {
     type: 'Flying',
     onBeforeMove: nop,
     onAfterMove: nop
+  },
+  Agility: {
+    name: 'Agility',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      caster.speed *= 2
+      return {
+        msg: [`${caster.species} grew agile`]
+      }
+    }
   },
   'Air Cutter': {
     name: 'Air Cutter',
@@ -562,6 +606,21 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: SPDEF_NERF_25
   },
+  'Bulk Up': {
+    name: 'Bulk Up',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      caster.attack *= 1.5
+      caster.defense *= 1.5
+      return { msg: [`${caster.species} bulked up`] }
+    }
+  },
   Bulldoze: {
     name: 'Bulldoze',
     accuracy: 1,
@@ -585,6 +644,21 @@ export const Movepool: Movepool = {
       return HIT_MANY(move, 0.3, 2, 5)
     },
     onAfterMove: nop,
+  },
+  'Calm Mind': {
+    name: 'Calm Mind',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      caster.spAttack *= 1.5
+      caster.spDefense *= 1.5
+      return { msg: [`${caster.species}'s mind calmed down`] }
+    }
   },
   Confusion: {
     name: 'Confusion',
@@ -753,6 +827,21 @@ export const Movepool: Movepool = {
     type: 'Dragon',
     onBeforeMove: nop,
     onAfterMove: PARALYZE_25
+  },
+  'Dragon Dance': {
+    name: 'Dragon Dance',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      caster.attack *= 1.5
+      caster.speed *= 1.5
+      return { msg: [`${caster.species} danced draconically`] }
+    }
   },
   'Dragon Pulse': {
     name: 'Dragon Pulse',
@@ -1717,6 +1806,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: POISON_25
   },
+  'Poison Powder': {
+    name: 'Poison Powder',
+    accuracy: 0.8,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Poison',
+    onBeforeMove: nop,
+    onAfterMove: POISON_100
+  },
   'Poison Sting': {
     name: 'Poison Sting',
     accuracy: 1,
@@ -1806,7 +1906,7 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Flying', // Pass type multiplier
+    type: 'Status',
     onBeforeMove: nop,
     onAfterMove: (caster, _, __) => {
       return APPLY_TEMP_STATUS(caster, StatusMap.Protect,
@@ -1854,6 +1954,81 @@ export const Movepool: Movepool = {
       return { msg: [] }
     },
     onAfterMove: nop
+  },
+  'Raid Heal': {
+    name: 'Raid Heal',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      const log = logDamage(caster, caster.totalHp / 20)
+      if (caster.status) {
+        if (caster.status.onDeactivation) {
+          caster.status.onDeactivation(caster)
+        }
+        caster.status = undefined
+      }
+      log.add(`${caster.species} healed itself`)
+      return log
+    }
+  },
+  'Raid Protect': {
+    name: 'Raid Protect',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      return APPLY_TEMP_STATUS(caster, StatusMap.RaidProtect,
+        `${caster.species} grew a large shield around itself!`)
+    }
+  },
+  'Raid Sword': {
+    name: 'Raid Sword',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      caster.attack *= 1.5
+      caster.spAttack *= 1.5
+      return {
+        msg: [
+          `${caster.species} boosted its attack`,
+          `${caster.species} boosted its special attack`,
+        ]
+      }
+    }
+  },
+  'Raid Shield': {
+    name: 'Raid Shield',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      caster.defense *= 1.5
+      caster.spDefense *= 1.5
+      return {
+        msg: [
+          `${caster.species} boosted its defense`,
+          `${caster.species} boosted its special defense`,
+        ]
+      }
+    }
   },
   'Razor Leaf': {
     name: 'Razor Leaf',
@@ -2544,6 +2719,17 @@ export const Movepool: Movepool = {
     type: 'Water',
     onBeforeMove: POWER_BY_HP,
     onAfterMove: nop
+  },
+  'Will-O-Wisp': {
+    name: 'Will-O-Wisp',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Fire',
+    onBeforeMove: nop,
+    onAfterMove: BURN_100
   },
   'Wing Attack': {
     name: 'Wing Attack',

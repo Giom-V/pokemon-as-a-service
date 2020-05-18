@@ -198,7 +198,7 @@ const terrainBoss = {
     species: 'potw-286-var1' // Breloom
   }],
   Urban: [{
-    species: 'potw-295-var1' // Exploud
+    species: 'potw-295-var2' // Exploud
   }],
   Rainforest: [{
     species: 'potw-289-var1' // Slaking
@@ -609,8 +609,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 2: {
-      opponentPokemon.totalHp *= 7.5
-      opponentPokemon.currentHp *= 7.5
+      opponentPokemon.totalHp *= 9
+      opponentPokemon.currentHp *= 9
       opponentPokemon.attack *= 3.75
       opponentPokemon.spAttack *= 3.75
       opponentPokemon.defense *= 4
@@ -619,8 +619,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 3: {
-      opponentPokemon.totalHp *= 9
-      opponentPokemon.currentHp *= 9
+      opponentPokemon.totalHp *= 12
+      opponentPokemon.currentHp *= 12
       opponentPokemon.attack *= 3.75
       opponentPokemon.spAttack *= 3.75
       opponentPokemon.defense *= 4
@@ -629,8 +629,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 4: {
-      opponentPokemon.totalHp *= 11
-      opponentPokemon.currentHp *= 11
+      opponentPokemon.totalHp *= 14
+      opponentPokemon.currentHp *= 14
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
       opponentPokemon.defense *= 4.25
@@ -639,8 +639,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 5: {
-      opponentPokemon.totalHp *= 13
-      opponentPokemon.currentHp *= 13
+      opponentPokemon.totalHp *= 16
+      opponentPokemon.currentHp *= 16
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
       opponentPokemon.defense *= 5
@@ -658,11 +658,21 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       return 4
     })(),
     moveLogic: (turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        const prob = Math.random()
+        if (prob < 0.5) {
+          return Movepool['Raid Protect']
+        }
+      }
       if (inTurn > 1) {
         // Use a random support move
         const prob = Math.random()
         if (prob < 0.083) { // 1/12 chance, up to 1/4 a turn
-          return Movepool.Protect
+          return Movepool['Raid Sword']
+        } else if (prob < 0.167) { // 1/12 chance, up to 1/4 a turn
+          return Movepool['Raid Shield']
+        } else if (prob < 0.2) { // 1/30 chance, up to 1/10 a turn
+          return Movepool['Raid Heal']
         }
       }
       // Use default move logic

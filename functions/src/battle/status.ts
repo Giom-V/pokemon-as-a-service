@@ -1,4 +1,4 @@
-import { Status, logDamage } from "./types"
+import { Status, logDamage, newLog } from "./types"
 
 const nop = () => { return { msg: [] }}
 
@@ -167,6 +167,47 @@ export const StatusMap: StatusMap = {
       return {
         msg: [`${caster.species} protected itself!`]
       }
+    }
+  },
+  RaidProtect: {
+    name: 'Raid Protect',
+    turnsActive: 0,
+    onActivation: (caster) => {
+      /*
+       *   | Pkmn       | Defense | Boosted Defense | Turns |
+       *   --------------------------------------------
+       *   | Shuckle 3* |     230 |             920 |     9 |
+       *   | Aggron  4* |     180 |             765 |     7 |
+       *   | Suicune 5* |     115 |             575 |     5 |
+       */
+      const betterStat = Math.max(caster.defense, caster.spDefense)
+      const raidProtectTurns = Math.max(Math.floor(betterStat / 100), 2)
+      caster['raidProtectTurns'] = raidProtectTurns
+      return {
+        msg: [`The shield appears to have ${raidProtectTurns} layers`]
+      }
+    },
+    onTurnStart: nop,
+    onTurnEnd: nop,
+    onTargetMove: (caster, _, move) => {
+      const log = newLog()
+      if (move.power) {
+        caster['raidProtectTurns']--
+        if (move.power < 1) {
+          move.power = 0.1
+        } else {
+          move.power -= 1
+        }
+        log.add(`${caster.species} partially protected itself!`)
+        log.add(`The protective shielding lost a layer, ${caster['raidProtectTurns']} remain`)
+        if (caster['raidProtectTurns'] <= 0) {
+          caster.tempStatus = undefined
+          caster.defense /= 1.25
+          caster.spDefense /= 1.25
+          log.add(`${caster.species} lost its shield. Its defenses dropped.`)
+        }
+      }
+      return log
     }
   },
   Recharge: {
