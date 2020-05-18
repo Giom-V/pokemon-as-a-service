@@ -2,6 +2,8 @@ import { UserDoc, LocationDoc } from "./db-types";
 import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from "./game-config";
 import { season, location_cron } from "./location";
 import { BadgeId } from "./type-pokemon";
+import { SHINY_LIST } from "./shiny";
+import { Badge } from "./badge";
 
 export const moonstoneEvent = () => {
   const now = new Date()
@@ -75,8 +77,11 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
 
   if (hoenn) {
     list.push(
+      'potw-252',  // Treecko
       'potw-255',  // Torchic
       'potw-258',  // Mudkip
+      'potw-263',  // Zigzagoon
+      'potw-277',  // Taillow
       'potw-280',  // Ralts
     )
   }
@@ -225,7 +230,10 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
   if (hoenn) {
     list.push(
       'potw-253',  // Grovyle
+      'potw-256',  // Combusken
+      'potw-259',  // Marshtomp
       'potw-264',  // Linoone
+      'potw-277',  // Swellow
       'potw-281',  // Kirlia
     )
   }
@@ -755,6 +763,109 @@ const ENCOUNTERS_BUG_CATCHING = (_, now: Date, location?: LocationDoc) => {
   }
 }
 
+const ENCOUNTERS_DIVE = () => {
+  const list: BadgeId[] = [
+    'potw-319', // Sharpedo
+    'potw-369', // Relicanth
+    'potw-171', // Lanturn
+    'potw-222', // Corsola
+    'potw-116', // Horsea
+    'potw-120', // Staryu
+    'potw-369', // Luvdisc
+  ]
+
+  return {
+    shinyMultipler: 1,
+    list,
+    guaranteedItem: () => {
+      if (Math.random() < 0.05) {
+        return 'pearl'
+      }
+      return ''
+    }
+  }
+}
+
+const ENCOUNTERS_LUXURY = () => {
+  const list: BadgeId[] = [
+    'potw-300', // Skitty
+    'potw-113', // Chansey
+    'potw-042', // Golbat
+    'potw-039', // Jigglypuff
+    'potw-133', // Eevee
+    'potw-025', // Pikachu
+    'potw-035', // Clefairy
+    'potw-183', // Marill
+  ]
+
+  return {
+    shinyMultipler: 1,
+    list,
+    guaranteedItem: () => {
+      const p = Math.random()
+      if (p < 0.025) {
+        return 'kelpsy'
+      } else if (p < 0.05) {
+        return 'pomeg'
+      }
+      return ''
+    }
+  }
+}
+
+const ENCOUNTERS_NEST = () => {
+  const list: BadgeId[] = [
+    'potw-010', // Caterpie
+    'potw-013', // Weedle,
+    'potw-165', // Ledyba
+    'potw-167', // Spinarak
+    'potw-194', // Wooper
+    'potw-179', // Mareep
+    // 'potw-265', // Wurmple
+  ]
+
+  return {
+    shinyMultipler: 1,
+    list,
+    guaranteedItem: () => {
+      const p = Math.random()
+      if (p < 0.04) {
+        return 'oran'
+      } else if (p < 0.05) {
+        return 'sitrus'
+      }
+      return ''
+    }
+  }
+}
+
+const ENCOUNTERS_NET = () => {
+  const list: BadgeId[] = [
+    'potw-204', // Pineco
+    // 'potw-266', // Silcoon
+    // 'potw-268', // Cascoon
+    'potw-079', // Slowpoke
+    'potw-223', // Remoraid
+    'potw-118', // Goldeen
+    'potw-120', // Staryu
+    'potw-283', // Surskit
+  ]
+
+  return {
+    shinyMultipler: 1,
+    list,
+    guaranteedItem: () => {
+      const p = Math.random()
+      if (p < 0.025) {
+        return 'mysticwater'
+      } else if (p < 0.05) {
+        return 'silverpowder'
+      }
+      return ''
+    }
+  }
+}
+
 interface EncounterTable {
   [key: string]: (user: UserDoc, time: Date, location?: LocationDoc) => Encounter
 }
@@ -779,6 +890,21 @@ export const ENCOUNTERS: EncounterTable = {
   lureball: ENCOUNTERS_BLUE_APRICORN,
   moonball: ENCOUNTERS_YELLOW_APRICORN,
   competitionball: ENCOUNTERS_BUG_CATCHING,
+  diveball: ENCOUNTERS_DIVE,
+  luxuryball: ENCOUNTERS_LUXURY,
+  nestball: ENCOUNTERS_NEST,
+  netball: ENCOUNTERS_NET,
+  repeatball: (user) => {
+    // Don't allow _any_ Pokemon to be recaught
+    const validBadges = user.currentBadges.filter(
+      badge => SHINY_LIST.includes(Badge.toSimpleString(badge))
+    )
+    return {
+      shinyMultipler: 3,
+      list: validBadges as BadgeId[],
+      guaranteedItem: undefined,
+    }
+  },
   premierball: (user, time, location) => {
     const {list, guaranteedItem} = ENCOUNTERS_COMMON(user, time, location)
     return {
