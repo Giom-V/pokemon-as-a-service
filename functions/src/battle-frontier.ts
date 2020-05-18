@@ -482,7 +482,7 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
     if (boxSnapshotDocs.length > 500) {
       // We can only afford to limited number in Firestore
       // Get most recent 500
-      boxSnapshotDocs.splice(boxSnapshotDocs.length - 500)
+      boxSnapshotDocs.splice(0, boxSnapshotDocs.length - 500)
     }
     console.log(`Need to log ${boxSnapshotDocs.length} entries`)
     await db.collection('users').doc(userId).collection('adventureLog').doc('battleBox').set({
