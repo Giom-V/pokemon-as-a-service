@@ -19,7 +19,7 @@ export const criticalHit = (move: Move): CriticalHit => {
 interface TypeMultiplier extends Log {
   mult: number
 }
-export const typeMultiplier = (target: Pokemon, type: Type): TypeMultiplier => {
+export const typeMultiplier = (target: Pokemon, type: Pkmn.Type): TypeMultiplier => {
   if (!target) return {msg:[], mult: 1}
   let mult = typeMatchup[type][target.type1]
   if (target.type2) {
@@ -77,12 +77,6 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
     caster.tempStatus.turnsActive++
     log.push(caster.tempStatus.onTurnStart(caster, move))
   }
-  if (target.status) {
-    log.push(target.status.onTargetMove(target, caster, move))
-  }
-  if (target.tempStatus) {
-    log.push(target.tempStatus.onTargetMove(target, caster, move))
-  }
   const casterAbility = caster.ability
   const targetAbility = target.ability
 
@@ -91,6 +85,15 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   }
 
   log.push(move.onBeforeMove(caster, target, move))
+
+  let statusLog, tempStatusLog
+  if (target.status) {
+    statusLog = target.status.onTargetMove(target, caster, move)
+  }
+  if (target.tempStatus) {
+    tempStatusLog = target.tempStatus.onTargetMove(target, caster, move)
+  }
+
   if (move.failed) return log // No-op. Exit now.
 
   // Craete move
@@ -116,6 +119,15 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   if (move.power > 0) {
     log.push(logDamage(target, adjustedDmg))
   }
+
+  if (statusLog) {
+    log.push(statusLog)
+  }
+
+  if (tempStatusLog) {
+    log.push(tempStatusLog)
+  }
+
   target.moves.lastMove = move.name
   log.push(move.onAfterMove(caster, target, move, adjustedDmg))
   if (targetItem && !target.heldItemConsumed && targetItem.onAfterTargetMove) {
@@ -488,7 +500,7 @@ const PRIZES_TYPE_ITEMS = [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B]
 
 export const PRIZES_TMS_RB = [
   'tm-Hyper Beam', 'tm-Ice Punch', 'tm-Thunder Punch', 'tm-Fire Punch',
-  'tm-Dream Eater', 'tm-Snore', 'tm-Tri Attack', 'tm-Double Edeg',
+  'tm-Dream Eater', 'tm-Snore', 'tm-Tri Attack', 'tm-Double Edge',
   'tm-Dragon Rage', /*'tm-Dig', */
   'tm-Bide', 'tm-Bubble Beam', 'tm-Thunderbolt', 'tm-Mega Drain',
   'tm-Sludge', 'tm-Psywave', 'tm-Fire Blast', 'tm-Earthquake',
@@ -885,7 +897,7 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
 })
 
 import * as Utils from './utils'
-import { typeMatchup, Type } from './battle/matchup'
+import { typeMatchup } from './battle/matchup'
 import { Movepool } from './battle/movepool'
 import { Inventory } from './battle/inventory'
 import { BATTLE_TIERS } from './battle-tiers'
