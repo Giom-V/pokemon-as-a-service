@@ -140,7 +140,7 @@ class MyBag extends PolymerElement {
         continue;
       }
 
-      if (this.items[key]) {
+      if (this.items[key] && ITEMS[key]) {
         const category = ITEMS[key].category
         const label = ITEMS[key].label
         const id = key.replace(/ /g, '-')
@@ -148,7 +148,7 @@ class MyBag extends PolymerElement {
         htmlOuts[category] += `<div id="item-${key}" class="item" title="${label}">` +
           `<img id="item-icon-${id}" class="item-icon" src="${url}" alt="${label}" />` +
           `x${value}</div>`;
-      } else {
+      } else if (ITEMS[key]) {
         const category = ITEMS[key].category
         const label = ITEMS[key].label
         const id = key.replace(/ /g, '-')
@@ -165,6 +165,8 @@ class MyBag extends PolymerElement {
             console.error(e, key, category)
           }
         })
+      } else {
+        console.warn('You have an item', key, 'that is not a canonical item')
       }
     }
 
