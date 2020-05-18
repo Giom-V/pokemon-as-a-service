@@ -135,12 +135,15 @@ export class Badge {
             }
             if (species.id === badge.id && species.shiny === badge.shiny) {
                 count++;
+                continue;
             }
             if (speciesString === Badge.toSimpleString(badgeString)) {
                 count++;
+                continue;
             }
             if (speciesString === badgeString) {
                 count++;
+                continue;
             }
         }
         return count;
