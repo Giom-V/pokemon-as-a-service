@@ -11,6 +11,7 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js';
+import { ITEMS } from './items-list.js';
 
 class ItemPicker extends PolymerElement {
   static get template() {
@@ -33,12 +34,29 @@ class ItemPicker extends PolymerElement {
         img:active {
           background-color: rgba(0, 0, 0, 0.25)
         }
+
+        paper-toggle-button {
+          display: inline-block;
+        }
       </style>
 
       <div id="items">
-        <template is="dom-repeat" items="[[bag]]">
-          <img src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
-            on-tap="handleClick" data-key$="[[item.key]]" />
+        <paper-toggle-button id="list" on-tap="swapView">
+          List
+        </paper-toggle-button>
+        <input type="search" id="filter" placeholder="Filter" />
+        <br>
+        <template is="dom-if" if="{{viewList}}">
+          <template is="dom-repeat" items="[[filterBag]]">
+            <img src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
+              on-tap="handleClick" data-key$="[[item.key]]" /> [[item.title]]<br>
+          </template>
+        </template>
+        <template is="dom-if" if="{{!viewList}}">
+          <template is="dom-repeat" items="[[filterBag]]">
+            <img src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
+              on-tap="handleClick" data-key$="[[item.key]]" />
+          </template>
         </template>
       </div>
     `;
@@ -47,6 +65,10 @@ class ItemPicker extends PolymerElement {
   static get properties() {
     return {
       multiple: Boolean,
+      viewList: {
+        type: Boolean,
+        value: false,
+      },
     };
   }
 
@@ -57,11 +79,20 @@ class ItemPicker extends PolymerElement {
     return this._selected[0]
   }
 
-  title(key) {
-    const labels = {
-      pokeball: 'Pokeball'
+  getAttributes(key) {
+    if (!ITEMS[key]) {
+      console.warn('Item DNE', key)
+      return {
+        title: key,
+        battle: false,
+        daycare: false,
+      }
     }
-    return labels[key] || key
+    return {
+      title: ITEMS[key].label,
+      battle: ITEMS[key].battle,
+      daycare: ITEMS[key].daycare,
+    }
   }
 
   handleClick(ev) {
@@ -109,13 +140,35 @@ class ItemPicker extends PolymerElement {
     this.bag = []
     Object.entries(items).forEach(([key, count]) => {
       this.bag.push({
-        title: this.title(key),
+        ...this.getAttributes(key),
         src: Sprite.item(key),
         key,
-        count
+        count,
       })
     })
     this.bag = this.bag.filter(item => item.count > 0)
+    this.filterBag = [...this.bag]
+  }
+
+  swapView(ev) {
+    this.viewList = ev.target.checked
+  }
+
+  filter(text) {
+    this.filterBag = []
+    for (const item of this.bag) {
+      if (text === 'battle' && item.battle) {
+        this.filterBag.push(item)
+      } else if (text === 'daycare' && item.daycare) {
+        this.filterBag.push(item)
+      } else {
+        if (item.key.toLowerCase().includes(text) ||
+            item.title.toLowerCase().includes(text)) {
+          this.filterBag.push(item)
+          continue
+        }
+      }
+    }
   }
 
   ready() {
@@ -128,6 +181,9 @@ class ItemPicker extends PolymerElement {
     this._selected = []
     this.customClick
     this.customListener
+    this.$.filter.oninput = (ev) => {
+      this.filter(this.$.filter.value)
+    }
   }
 }
 

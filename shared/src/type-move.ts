@@ -35,4 +35,6 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Triple Kick' | 'Uproar' | 'Volt Tackle' | 'X-Scissor' | 'Waterfall' |
     'Water Gun' | 'Water Pulse' | 'Water Spout' | 'Wing Attack' |
     'Zap Cannon' | 'Zen Headbutt' |
-    'Solar Beam' | 'Dig'
+    'Solar Beam' | 'Dig' | 'Will-O-Wisp' | 'Poison Powder' | 'Bulk Up' |
+    'Calm Mind' | 'Dragon Dance' | 'Agility' |
+    'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield'

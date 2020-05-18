@@ -374,6 +374,7 @@ class BattleRaids extends PolymerElement {
     }
     this.$.pokemon.update(data)
     this.$.bag.update(data)
+    this.$.bag.filter('battle')
 
     this.$['raid-reset'].style.display = 'inline-flex'
   }

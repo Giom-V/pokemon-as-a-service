@@ -5,6 +5,8 @@ export interface Item {
   category: Category
   buy: number // buy: 0 => cannot buy
   sell: number // sell: 0 => cannot sell
+  battle: boolean // Useful for battle
+  daycare: boolean // Useful in daycare
 }
 
 export type Category = 'balls' | 'items' | 'hold' | 'treasure' | 'berry' |
@@ -15,6 +17,8 @@ const HELD_TYPE_ITEM = (label): Item => {
     label,
     category: 'battle',
     buy: 16, sell: 12,
+    battle: true,
+    daycare: true,
   }
 }
 
@@ -23,6 +27,18 @@ const APRICORN_BALL = (label): Item => {
     label,
     category: 'balls',
     buy: 0, sell: 2,
+    battle: false,
+    daycare: false,
+  }
+}
+
+const DEVON_BALL = (label): Item => {
+  return {
+    label,
+    category: 'balls',
+    buy: 4, sell: 3,
+    battle: false,
+    daycare: false,
   }
 }
 
@@ -40,21 +56,25 @@ const ITEMS_POKEBALLS: ItemList = {
     label: 'Poké Ball',
     category: 'balls',
     buy: 0, sell: 0,
+    battle: false, daycare: false,
   },
   greatball: {
     label: 'Great Ball',
     category: 'balls',
     buy: 4, sell: 3,
+    battle: false, daycare: false,
   },
   ultraball: {
     label: 'Ultra Ball',
     category: 'balls',
     buy: 8, sell: 6,
+    battle: false, daycare: false,
   },
   masterball: {
     label: 'Master Ball',
     category: 'balls',
     buy: 24, sell: 20,
+    battle: false, daycare: false,
   },
   safariball: APRICORN_BALL('Safari Ball'),
   fastball: APRICORN_BALL('Fast Ball'),
@@ -64,11 +84,17 @@ const ITEMS_POKEBALLS: ItemList = {
   loveball: APRICORN_BALL('Love Ball'),
   lureball: APRICORN_BALL('Lure Ball'),
   moonball: APRICORN_BALL('Moon Ball'),
-  competitionball: APRICORN_BALL('Competition Ball'),
+  competitionball: APRICORN_BALL('Sport Ball'),
+  diveball: DEVON_BALL('Dive Ball'),
+  luxuryball: DEVON_BALL('Luxury Ball'),
+  nestball: DEVON_BALL('Nest Ball'),
+  netball: DEVON_BALL('Net Ball'),
+  repeatball: DEVON_BALL('Repeat Ball'),
   premierball: {
     label: 'Premier Ball',
     category: 'balls',
-    buy: 0, sell: 0
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
   }
 }
 
@@ -77,16 +103,19 @@ const ITEMS_TREASURE: ItemList = {
     label: 'Tiny Mushroom',
     category: 'treasure',
     buy: 0, sell: 6,
+    battle: false, daycare: false,
   },
   bigmushroom: {
     label: 'Big Mushroom',
     category: 'treasure',
     buy: 0, sell: 10,
+    battle: false, daycare: false,
   },
   nugget: {
     label: 'Nugget',
     category: 'treasure',
     buy: 0, sell: 10,
+    battle: false, daycare: false,
   },
   // bignugget: {
   //   label: 'Big Nugget',
@@ -96,47 +125,56 @@ const ITEMS_TREASURE: ItemList = {
   pearl: {
     label: 'Pearl',
     category: 'treasure',
-    buy: 0, sell: 6
+    buy: 0, sell: 6,
+    battle: false, daycare: false,
   },
   bigpearl: {
     label: 'Big Pearl',
     category: 'treasure',
     buy: 0, sell: 10,
+    battle: false, daycare: false,
   },
   stardust: {
     label: 'Stardust',
     category: 'treasure',
-    buy: 0, sell: 6
+    buy: 0, sell: 6,
+    battle: false, daycare: false,
   },
   starpiece: {
     label: 'Star Piece',
     category: 'treasure',
     buy: 0, sell: 6,
+    battle: false, daycare: false,
   },
   redshard: {
     label: 'Red Shard',
     category: 'treasure',
-    buy: 0, sell: 0
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
   },
   greenshard: {
     label: 'Green Shard',
     category: 'treasure',
-    buy: 0, sell: 0
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
   },
   blueshard: {
     label: 'Blue Shard',
     category: 'treasure',
-    buy: 0, sell: 0
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
   },
   yellowshard: {
     label: 'Yellow Shard',
     category: 'treasure',
-    buy: 0, sell: 0
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
   },
   heartscale: {
     label: 'Heart Scale',
     category: 'treasure',
-    buy: 0, sell: 0
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
   },
 }
 
@@ -144,22 +182,26 @@ const ITEMS_HOLD: ItemList = {
   kingsrock: {
     label: `King's Rock`,
     category: 'hold',
-    buy: 24, sell: 22
+    buy: 24, sell: 22,
+    battle: true, daycare: false,
   },
   metalcoat: {
     label: 'Metal Coat',
     category: 'hold',
-    buy: 24, sell: 22
+    buy: 24, sell: 22,
+    battle: true, daycare: false,
   },
   dragonscale: {
     label: 'Dragon Scale',
     category: 'hold',
-    buy: 48, sell: 44
+    buy: 48, sell: 44,
+    battle: false, daycare: false,
   },
   upgrade: {
     label: 'Upgrade',
     category: 'hold',
-    buy: 48, sell: 44
+    buy: 48, sell: 44,
+    battle: false, daycare: false,
   }
 }
 
@@ -167,102 +209,122 @@ const ITEMS_OTHER: ItemList = {
   firestone: {
     label: 'Fire Stone',
     category: 'items',
-    buy: 24, sell: 6
+    buy: 24, sell: 6,
+    battle: false, daycare: false,
   },
   leafstone: {
     label: 'Leaf Stone',
     category: 'items',
-    buy: 24, sell: 6
+    buy: 24, sell: 6,
+    battle: false, daycare: false,
   },
   moonstone: {
     label: 'Moon Stone',
     category: 'items',
     buy: 24, sell: 6,
+    battle: true, daycare: false,
   },
   sunstone: {
     label: 'Sun Stone',
     category: 'items',
-    buy: 24, sell: 6
+    buy: 24, sell: 6,
+    battle: false, daycare: false,
   },
   thunderstone: {
     label: 'Thunder Stone',
     category: 'items',
-    buy: 24, sell: 6
+    buy: 24, sell: 6,
+    battle: false, daycare: false,
   },
   waterstone: {
     label: 'Water Stone',
     category: 'items',
-    buy: 24, sell: 6
+    buy: 24, sell: 6,
+    battle: false, daycare: false,
   },
   everstone: {
     label: 'Everstone',
     category: 'items',
-    buy: 6, sell: 6
+    buy: 6, sell: 6,
+    battle: false, daycare: false,
   },
   carbos: {
     label: 'Carbos',
     category: 'items',
-    buy: 0, sell: 3
+    buy: 0, sell: 3,
+    battle: false, daycare: false,
   },
   protein: {
     label: 'Protein',
     category: 'items',
-    buy: 0, sell: 3
+    buy: 0, sell: 3,
+    battle: false, daycare: false,
   },
   iron: {
     label: 'Iron',
     category: 'items',
-    buy: 0, sell: 3
+    buy: 0, sell: 3,
+    battle: false, daycare: false,
   },
   seaincense: {
     label: 'Sea Incense',
     category: 'items',
-    buy: 0, sell: 12
+    buy: 0, sell: 12,
+    battle: true, daycare: true,
   },
   laxincense: {
     label: 'Lax Incense',
     category: 'items',
-    buy: 0, sell: 12
+    buy: 0, sell: 12,
+    battle: true, daycare: true,
   },
   raidpass: {
     label: 'Raid Pass',
     category: 'items',
     buy: 150, sell: 0,
+    battle: false, daycare: false,
   },
   wishingpiece: {
     label: 'Wishing Piece',
     category: 'items',
     buy: 75, sell: 1,
+    battle: false, daycare: false,
   },
   expcandyxs: {
     label: 'Exp. Candy XS',
     category: 'items',
     buy: 0, sell: 1,
+    battle: false, daycare: true,
   },
   expcandys: {
     label: 'Exp. Candy S',
     category: 'items',
     buy: 0, sell: 2,
+    battle: false, daycare: true,
   },
   expcandym: {
     label: 'Exp. Candy M',
     category: 'items',
     buy: 0, sell: 4,
+    battle: false, daycare: true,
   },
   expcandyl: {
     label: 'Exp. Candy L',
     category: 'items',
     buy: 0, sell: 6,
+    battle: false, daycare: true,
   },
   expcandyxl: {
     label: 'Exp. Candy XL',
     category: 'items',
     buy: 0, sell: 8,
+    battle: false, daycare: true,
   },
   rarecandy: {
     label: 'Rare Candy',
     category: 'items',
     buy: 0, sell: 12,
+    battle: false, daycare: true,
   },
 }
 
@@ -271,6 +333,7 @@ const BERRY = (label): Item => {
     label,
     category: 'berry',
     buy: 8, sell: 4,
+    battle: true, daycare: false,
   }
 }
 
@@ -309,57 +372,68 @@ const ITEMS_BATTLE: ItemList = {
   brightpowder: {
     label: 'Bright Powder',
     category: 'battle',
-    buy: 18, sell: 9
+    buy: 18, sell: 9,
+    battle: true, daycare: false,
   },
   focusband: {
     label: 'Focus Band',
     category: 'battle',
-    buy: 18, sell: 6
+    buy: 18, sell: 6,
+    battle: true, daycare: false,
   },
   luckypunch: {
     label: 'Lucky Punch',
     category: 'battle',
-    buy: 12, sell: 6
+    buy: 12, sell: 6,
+    battle: true, daycare: false,
   },
   thickclub: {
     label: 'Thick Club',
     category: 'battle',
     buy: 12, sell: 6,
+    battle: true, daycare: false,
   },
   leek: {
     label: 'Leek',
     category: 'battle',
-    buy: 12, sell: 6
+    buy: 12, sell: 6,
+    battle: true, daycare: false,
   },
   metalpowder: {
     label: 'Metal Powder',
     category: 'battle',
-    buy: 12, sell: 6
+    buy: 12, sell: 6,
+    battle: true, daycare: false,
   },
   lightball: {
     label: 'Light Ball',
     category: 'battle',
     buy: 12, sell: 6,
+    battle: true, daycare: false,
   },
   leftovers: {
     label: 'Leftovers',
     category: 'battle',
-    buy: 24, sell: 12
+    buy: 24, sell: 12,
+    battle: true, daycare: false,
   },
   quickclaw: {
     label: 'Quick Claw',
     category: 'battle',
-    buy: 24, sell: 12
+    buy: 24, sell: 12,
+    battle: true, daycare: false,
   },
   scopelens: {
     label: 'Scope Lens',
     category: 'battle',
-    buy: 36, sell: 18
+    buy: 36, sell: 18,
+    battle: true, daycare: false,
   },
   amuletcoin: {
     label: 'Amulet Coin',
     category: 'battle',
-    buy: 36, sell: 18
+    buy: 36, sell: 18,
+    battle: true, daycare: false,
   },
 }
 
@@ -367,162 +441,194 @@ const ITEMS_MOVES: ItemList = {
   [TX('tm', 'Hyper Beam')]: {
     label: 'TM-000 Hyper Beam',
     category: 'tms',
-    buy: 40, sell: 20
+    buy: 40, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Solar Beam')]: {
     label: 'TM-001 Solar Beam',
     category: 'tms',
-    buy: 40, sell: 20
+    buy: 40, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Ice Punch')]: {
     label: 'TM-002 Ice Punch',
     category: 'tms',
-    buy: 40, sell: 20
+    buy: 40, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Thunder Punch')]: {
     label: 'TM-003 Thunder Punch',
     category: 'tms',
-    buy: 40, sell: 20
+    buy: 40, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Fire Punch')]: {
     label: 'TM-004 Fire Punch',
     category: 'tms',
-    buy: 40, sell: 20
+    buy: 40, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Dream Eater')]: {
     label: 'TM-005 Dream Eater',
     category: 'tms',
-    buy: 40, sell: 20
+    buy: 40, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Snore')]: {
     label: 'TM-006 Snore',
     category: 'tms',
-    buy: 40, sell: 20
+    buy: 40, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Tri Attack')]: {
     label: 'TM-007 Tri Attack',
     category: 'tms',
-    buy: 40, sell: 20
+    buy: 40, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Double-Edge')]: {
     label: 'TM-008 Double-Edge',
     category: 'tms',
-    buy: 40, sell: 20
+    buy: 40, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Dragon Rage')]: {
     label: 'TM-009 Dragon Rage',
     category: 'tms',
-    buy: 20, sell: 10
+    buy: 20, sell: 10,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Dig')]: {
     label: 'TM-010 Dig',
     category: 'tms',
-    buy: 40, sell: 20
+    buy: 40, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Bide')]: {
     label: 'TM-011 Bide',
     category: 'tms',
-    buy: 0, sell: 15
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Bubble Beam')]: {
     label: 'TM-012 Bubble Beam',
     category: 'tms',
-    buy: 0, sell: 15
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Thunderbolt')]: {
     label: 'TM-013 Thunderbolt',
     category: 'tms',
-    buy: 0, sell: 15
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Mega Drain')]: {
     label: 'TM-014 Mega Drain',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Sludge')]: {
     label: 'TM-015 Sludge',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Psywave')]: {
     label: 'TM-016 Psywave',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Fire Blast')]: {
     label: 'TM-017 Fire Blast',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Earthquake')]: {
     label: 'TM-018 Earthquake',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Zap Cannon')]: {
     label: 'TM-019 Zap Cannon',
     category: 'tms',
-    buy: 40, sell: 20
+    buy: 40, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Steel Wing')]: {
     label: 'TM-020 Steel Wing',
     category: 'tms',
-    buy: 40, sell: 20
+    buy: 40, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Mud-Slap')]: {
     label: 'TM-021 Mud-Slap',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Fury Cutter')]: {
     label: 'TM-022 Fury Cutter',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Rollout')]: {
     label: 'TM-023 Rollout',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Shadow Ball')]: {
     label: 'TM-024 Shadow Ball',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Dynamic Punch')]: {
     label: 'TM-025 Dynamic Punch',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Iron Tail')]: {
     label: 'TM-026 Iron Tail',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Icy Wind')]: {
     label: 'TM-027 Icy Wind',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Dragon Breath')]: {
     label: 'TM-028 Dragon Breath',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Egg Bomb')]: {
     label: 'TM-029 Egg Bomb',
     category: 'tms',
-    buy: 40, sell: 20
+    buy: 40, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Swift')]: {
     label: 'TM-030 Swift',
     category: 'tms',
-    buy: 40, sell: 20
+    buy: 40, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Rock Tomb')]: {
     label: 'TM-031 Rock Tomb',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   // 'tm-Focus Punch': {
   //   label: 'TM-032 Focus Punch',
@@ -532,138 +638,184 @@ const ITEMS_MOVES: ItemList = {
   [TX('tm', 'Shock Wave')]: {
     label: 'TM-033 Shock Wave',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Overheat')]: {
     label: 'TM-034 Overheat',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Facade')]: {
     label: 'TM-035 Facade',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Aerial Ace')]: {
     label: 'TM-036 Aerial Ace',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Extrasensory')]: {
     label: 'TM-037 Extrasensory',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
   [TX('tm', 'Water Pulse')]: {
     label: 'TM-038 Water Pulse',
     category: 'tms',
-    buy: 0, sell: 20
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
   },
-  // 'tm-Rock Slide': {
-  //   label: 'TM-039 Rock Slide',
-  //   category: 'tms',
-  //   buy: 40, sell: 20
-  // },
+  [TX('tm', 'Rock Slide')]: {
+    label: 'TM-039 Rock Slide',
+    category: 'tms',
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
+  },
   [TX('tm', 'Volt Tackle')]: {
     label: 'TM-040 Volt Tackle',
     category: 'tms',
-    buy: 20, sell: 10
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
   },
-  // 'tm-Smelling Salts': {
-  // 
-  // },
-  // 'tm-Hyper Voice': {
-  // }
-  // 'tm-Petal Blizzard': {
-  // }
-  // 'tm-Rock Blast': {
-  // }
-  // 'tm-Spark': {
-  // }
-  // 'tm-Giga Impact': {
-  // }
+  [TX('tm', 'Smelling Salts')]: {
+    label: 'TM-049 Smelling Salts',
+    category: 'tms',
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Hyper Voice')]: {
+    label: 'TM-050 Hyper Voice',
+    category: 'tms',
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Petal Blizzard')]: {
+    label: 'TM-059 Petal Blizzard',
+    category: 'tms',
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Rock Blast')]: {
+    label: 'TM-060 Rock Blast',
+    category: 'tms',
+    buy: 0, sell: 20 ,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Spark')]: {
+    label: 'TM-069 Spark',
+    category: 'tms',
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Giga Impact')]: {
+    label: 'TM-070 Giga Impact',
+    category: 'tms',
+    buy: 0, sell: 20,
+    battle: true, daycare: false,
+  },
   [TX('tr', 'String Shot')]: {
     label: 'TR-000 String Shot',
     category: 'trs',
-    buy: 0, sell: 10
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
   },
   [TX('tr', 'Protect')]: {
     label: 'TR-001 Protect',
     category: 'trs',
-    buy: 0, sell: 10
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
   },
   [TX('tr', 'Swagger')]: {
     label: 'TR-002 Swagger',
     category: 'trs',
-    buy: 0, sell: 10
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
   },
   [TX('tr', 'Defense Curl')]: {
     label: 'TR-003 Defense Curl',
     category: 'trs',
-    buy: 0, sell: 10
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
   },
   [TX('tr', 'Swords Dance')]: {
     label: 'TR-004 Swords Dance',
     category: 'trs',
-    buy: 0, sell: 10
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
   },
   [TX('tr', 'Mimic')]: {
     label: 'TR-005 Mimic',
     category: 'trs',
-    buy: 0, sell: 10
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
   },
   [TX('tr', 'Self-Destruct')]: {
     label: 'TR-006 Self-Destruct',
     category: 'trs',
-    buy: 0, sell: 10
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
   },
   [TX('tr', 'Thunder Wave')]: {
     label: 'TR-007 Thunder Wave',
     category: 'trs',
-    buy: 0, sell: 10
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
   },
   [TX('tr', 'Metronome')]: {
     label: 'TR-008 Metronome',
     category: 'trs',
     buy: 16, sell: 8,
+    battle: true, daycare: false,
   },
   [TX('tr', 'Hypnosis')]: {
     label: 'TR-009 Hypnosis',
     category: 'trs',
     buy: 16, sell: 8,
+    battle: true, daycare: false,
   },
-  // 'tr-Will-o-wisp': {
-  //   label: 'TR-010 Will-o-wisp',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
-  // 'tr-Poisonpowder': {
-  //   label: 'TR-011 Poisonpowder',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
+  [TX('tr', 'Will-O-Wisp')]: {
+    label: 'TR-010 Will-o-wisp',
+    category: 'trs',
+    buy: 16, sell: 8,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Poison Powder')]: {
+    label: 'TR-011 Poison Powder',
+    category: 'trs',
+    buy: 16, sell: 8,
+    battle: true, daycare: false,
+  },
   // 'tr-Endure': {
   //   label: 'TR-012 Endure',
   //   category: 'trs',
   //   buy: 16, sell: 8,
   // },
-  // 'tr-Bulk Up': {
-  //   label: 'TR-013 Bulk Up',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
-  // 'tr-Calm Mind': {
-  //   label: 'TR-014 Calm Mind',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
+  [TX('tr', 'Bulk Up')]: {
+    label: 'TR-013 Bulk Up',
+    category: 'trs',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Calm Mind')]: {
+    label: 'TR-014 Calm Mind',
+    category: 'trs',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Dragon Dance')]: {
+    label: 'TR-015 Dragon Dance',
+    category: 'trs',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
   // 'tr-Fake Out': {
-  //   label: 'TR-015 Fake Out',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
-  // 'tr-Dragon Dance': {
-  //   label: 'TR-016 Dragon Dance',
+  //   label: 'TR-016 Fake Out',
   //   category: 'trs',
   //   buy: 16, sell: 8,
   // },
@@ -682,16 +834,19 @@ const ITEMS_MOVES: ItemList = {
   //   category: 'trs',
   //   buy: 0, sell: 16,
   // },
+  // 'tr-Draco Meteor': {}
   [TX('tr', 'Iron Defense')]: {
-    label: 'TR-020 Iron Defense',
+    label: 'TR-021 Iron Defense',
     category: 'trs',
     buy: 16, sell: 8,
+    battle: true, daycare: false,
   },
-  // 'tr-Agility': {
-  //   label: 'TR-021 Agility',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
+  [TX('tr', 'Agility')]: {
+    label: 'TR-022 Agility',
+    category: 'trs',
+    buy: 16, sell: 8,
+    battle: true, daycare: false,
+  },
   // 'tr-Tickle': {
   //   label: 'TR-022 Tickle',
   //   category: 'trs',
@@ -736,13 +891,13 @@ const ITEMS_MOVES: ItemList = {
     label: 'TR-030 Flatter',
     category: 'trs',
     buy: 16, sell: 8,
+    battle: true, daycare: false,
   },
   // 'tr-Nasty Plot': {
   //   label: 'TR-031 Nasty Plot',
   //   category: 'trs',
   //   buy: 16, sell: 8,
   // },
-  // 'tr-Draco Meteor': {}
   // 'tr-Grasswhistle': {}
   // 'tr-Belly Drum': {}
   // 'tr-Safeguard': {}

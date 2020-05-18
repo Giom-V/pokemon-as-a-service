@@ -115,6 +115,7 @@ class DayCare extends PolymerElement {
     }
     this.$.pokemon.update(data)
     this.$.bag.update(data)
+    this.$.bag.filter('daycare')
   }
 
   async ready() {

@@ -187,6 +187,7 @@ class BattleStadium extends PolymerElement {
     this.$.pokemon.update(data)
     this.$.pokemon.useFilter(TIERS.Traditional)
     this.$.bag.update(data)
+    this.$.bag.filter('battle')
 
     this.$['match-reset'].style.display = 'inline-flex'
     this.$['leaderboard'].style.display = 'none'
