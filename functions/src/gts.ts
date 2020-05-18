@@ -141,33 +141,25 @@ const rebuildCache = async () => {
   }
 }
 
-// Public function
-exports.gts_query = functions.https.onRequest(async (request, response) => {
+exports.gts_query = functions.https.onCall(async (data, context) => {
   console.log('gts_query requested')
-  const dbx = admin.firestore()
-  Utils.middleware(response)
-  const body = request.body
-  let userId;
-  try {
-    userId = JSON.parse(body).userId
-  } catch (e) {
-    console.warn(e, body)
-  }
+  const userId = context.auth.uid
   const queryEntries = []
 
   let querySnapshot
 
   console.log('db.collection requested')
   try {
-    querySnapshot = await dbx.collection('gts').doc('_cache')
+    querySnapshot = await db.collection('gts').doc('_cache')
       .get()
     if (querySnapshot.empty) {
-      response.status(500).send(`GTS has no entries`)
+      throw new functions.https.HttpsError('not-found',
+        'No GTS documents found')
     }
   } catch (e) {
     console.error(`Cannot complete Firebase query: ${e}`)
-    response.status(500).send(`Cannot complete Firebase query: ${e}`)
-    return
+    throw new functions.https.HttpsError('unavailable',
+      `Cannot complete Firebase query: ${e}`)
   }
   console.log('db.collection obtained')
 
@@ -192,11 +184,11 @@ exports.gts_query = functions.https.onRequest(async (request, response) => {
       })
     } catch (e) {
       console.error(`Error generating datum: ${data.id} ${e}`)
-      response.status(500).send(`Error generating datum: ${data.id} ${e}`)
-      return
+      throw new functions.https.HttpsError('unavailable',
+        `Error generating datum: ${data.id} ${e}`)
     }
   }
-  response.status(200).send(queryEntries)
+  return queryEntries
 })
 
 export async function getTradeHistory(userId) {
@@ -392,9 +384,13 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
   }
   const docRef = await db.collection('gts').add(gtsEntry)
   if (heldItem) {
-    // Remove item from user list
-    items[heldItem]--
-    await db.collection('users').doc(userId).update({ items })
+    await db.runTransaction(async transaction => {
+      const user = await transaction.get(db.collection('users').doc(userId))
+      const {items} = user.data()
+      // Remove item from user list
+      items[heldItem]--
+      await transaction.update(user.ref, { items })
+    })
   }
 
   await rebuildCache()
@@ -813,15 +809,17 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
   }
 
   if (heldItem) {
-    // Recover held item
-    const userDoc = await db.collection('users').doc(userId).get()
-    const { items } = userDoc.data()
-    if (items[heldItem]) {
-      items[heldItem]++
-    } else {
-      items[heldItem] = 1
-    }
-    await db.collection('users').doc(userId).update({ items })
+    await db.runTransaction(async transaction => {
+      const user = await transaction.get(db.collection('users').doc(userId))
+      const {items} = user.data()
+      // Recover held item
+      if (items[heldItem]) {
+        items[heldItem]++
+      } else {
+        items[heldItem] = 1
+      }
+      await transaction.update(user.ref, { items })
+    })
   }
 
   const tradeIdRef = db.collection('gts').doc(tradeId)
