@@ -566,7 +566,12 @@ class BattleRaids extends PolymerElement {
         }
         if (data.prizes) {
           const myPrizes = data.prizes[firebase.auth().getUid()]
-            .map(prize => ITEMS[prize].label)
+            .map(prize => {
+              if(ITEMS[prize]) {
+                return ITEMS[prize].label
+              }
+              return prize
+            })
             .join(', ')
           this.$['match-prize'].innerHTML = `Prizes: <strong>${myPrizes}</strong>`
         } else {
