@@ -43,7 +43,7 @@ const itemTechnicalRecord = (move: MoveId) => {
     'The record snapped in half!',
     'The technical record broke!',
     'The record is no longer usable!',
-    'The techical record is broken!'
+    'The technical record is broken!'
   ]
   return {
     name: `TR ${move}`,
