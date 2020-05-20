@@ -86,22 +86,22 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
 
   log.push(move.onBeforeMove(caster, target, move))
 
-  let statusLog, tempStatusLog
-  if (target.status) {
-    statusLog = target.status.onTargetMove(target, caster, move)
-  }
-  if (target.tempStatus) {
-    tempStatusLog = target.tempStatus.onTargetMove(target, caster, move)
-  }
-
   if (move.failed) return log // No-op. Exit now.
 
-  // Craete move
+  // Create move
   log.add(`${prefix} ${caster.species} used ${move.name}`)
   // Check accuracy
   if (move.accuracy < Math.random()) return log.add('The attack missed!') // Miss. Exit now.
   const {mult} = log.push(typeMultiplier(target, move.type)) as TypeMultiplier
   if (!mult) return log // No effect. Exit now.
+
+  let statusLog, tempStatusLog;
+  if (move.power > 0 && target.status) {
+    statusLog = target.status.onTargetMove(target, caster, move)
+  }
+  if (move.power > 0 && target.tempStatus) {
+    tempStatusLog = target.tempStatus.onTargetMove(target, caster, move)
+  }
   
   // Apply damage
   // Critical Hit calculator
