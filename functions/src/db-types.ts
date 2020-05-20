@@ -1,7 +1,7 @@
 import { Type } from "./pokemon"
 
 export interface UserDoc {
-  battleBoxRecord?: number[]
+  battleBoxRecord?: number[] // Deprecated
   battleStadiumRecord?: number[]
   currentBadges: string[]
   items: {[key: string]: number},

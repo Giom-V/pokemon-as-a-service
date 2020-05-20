@@ -129,6 +129,10 @@ class BattleBox extends PolymerElement {
           The Battle Box is being deprecated and will be removed on
           <strong>June 17</strong>.
         </p>
+        <p>
+          Historical data will remain. Caterpie matches should be wrapped up or
+          restart in the Battle Stadium.
+        </p>
       </div>
       <div class="card" id="preliminary">
         <h1>Battle Box</h1>
