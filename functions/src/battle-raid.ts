@@ -822,9 +822,19 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
         // Player then captures the Pokemon
         currentBadges.push(boss)
         await transaction.update(user.ref, { currentBadges, items })
+        return user.id
       }))
     })
-    await allSettled(prizesPromises)
+    const responses = await allSettled(prizesPromises)
+    responses.forEach((res, i) => {
+      if (res.status === 'rejected') {
+        console.error('Transaction failed', res.reason)
+        prizesMap[playerIds[i]] = [
+          'Prize allocation failed',
+          res.reason
+        ]
+      }
+    })
   }
 
   // Post log for everyone
