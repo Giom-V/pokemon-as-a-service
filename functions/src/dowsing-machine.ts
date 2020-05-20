@@ -497,7 +497,6 @@ function captureCelebi(join: Date, currentBadges: string[], items: {[key: string
 
 async function runHaircutShop(t: FirebaseFirestore.Transaction, 
     user: FirebaseFirestore.DocumentSnapshot, hiddenItem: string): Promise<OptCapt> {
-  console.log('Haircut')
   const {hiddenItemsFound, items} = user.data()
   hiddenItemsFound.push(hiddenItem)
   const dayOfWeek = new Date().getDay()
@@ -560,12 +559,8 @@ async function runRadioQuiz(hiddenItem: string) {
 
 exports.trainer_list = functions.https.onRequest(async (request, response) => {
   Utils.middleware(response)
-  const querySnapshot = await db.collection('users').get()
-  const usersRegistered = querySnapshot.docs.filter(doc => doc.id.indexOf('npc') === -1)
+  // const querySnapshot = await db.collection('users').get()
+  // const usersRegistered = querySnapshot.docs.filter(doc => doc.id.indexOf('npc') === -1)
 
-  response.status(200).send(usersRegistered.map(doc => {
-    return {
-      ldap: doc.data().ldap
-    }
-  }))
+  response.status(200).send('Blocked')
 })
