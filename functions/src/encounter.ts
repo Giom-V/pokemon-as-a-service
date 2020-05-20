@@ -403,8 +403,8 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     )
   }
 
-  if (user.battleBoxRecord && user.battleBoxRecord[1] > 6) {
-    // If the player has won at least six times in the Battle Box,
+  if (user.battleStadiumRecord && user.battleStadiumRecord[1] > 6) {
+    // If the player has won at least six times in the Battle Stadium,
     // Hitmonlee and Hitmonchan are available w/ ultraball.
     list.push('potw-106')
     list.push('potw-107')
