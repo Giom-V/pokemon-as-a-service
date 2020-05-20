@@ -175,13 +175,13 @@ export const StatusMap: StatusMap = {
     onActivation: (caster) => {
       /*
        *   | Pkmn       | Defense | Boosted Defense | Turns |
-       *   --------------------------------------------
+       *    ------------------------------------------------
        *   | Shuckle 3* |     230 |             920 |     9 |
        *   | Aggron  4* |     180 |             765 |     7 |
        *   | Suicune 5* |     115 |             575 |     5 |
        */
       const betterStat = Math.max(caster.defense, caster.spDefense)
-      const raidProtectTurns = Math.max(Math.floor(betterStat / 100), 2)
+      const raidProtectTurns = Math.max(Math.floor(betterStat / 100), 3)
       caster['raidProtectTurns'] = raidProtectTurns
       return {
         msg: [`The shield appears to have ${raidProtectTurns} layers`]
@@ -193,10 +193,10 @@ export const StatusMap: StatusMap = {
       const log = newLog()
       if (move.power) {
         caster['raidProtectTurns']--
-        if (move.power < 1) {
-          move.power = 0.1
+        if (move.power <= 1) {
+          move.power = 0.01
         } else {
-          move.power -= 1
+          move.power -= 0.99
         }
         log.add(`${caster.species} partially protected itself!`)
         log.add(`The protective shielding lost a layer, ${caster['raidProtectTurns']} remain`)
