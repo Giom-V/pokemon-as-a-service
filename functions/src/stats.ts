@@ -394,14 +394,13 @@ exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
           values: [[
             undefined,
             ...SHINY_LIST_ALL.map(item =>
-              pokemonStats.get(`${item}-shiny`) || 0
+              (pokemonStats.get(`${item}-shiny`) || 0) +
+              (pokemonStats.get(`${item}-shiny-var1`) || 0) +
+              (pokemonStats.get(`${item}-shiny-var2`) || 0)
             )
           ]]
         }
       })
-      console.log(...SHINY_LIST_ALL.map(item =>
-        pokemonStats.get(`${item}-shiny`) || 0
-      ))
       console.log('Appended to Shiny Pokemon')
 
       // Append to tab "Battle Box"
