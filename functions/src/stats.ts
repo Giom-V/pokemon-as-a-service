@@ -17,6 +17,7 @@ const itemColumns = [
   'tinymushroom', 'bigmushroom', 'redshard', 'greenshard', 'blueshard', 'yellowshard', 'heartscale',
   'loveball', 'moonball', 'lureball', 'fastball', 'levelball', 'heavyball',
   'friendball', 'competitionball',
+  'premierball', 'diveball', 'netball', 'nestball', 'luxuryball', 'repeatball',
   'pomeg', 'kelpsy',
   'everstone', 'charcoal', 'mysticwater', 'magnet', 'hardstone', 'spelltag',
   'silverpowder', 'softsand', 'blackglasses', 'poisonbarb', 'silkscarf',
@@ -29,6 +30,7 @@ const itemColumns = [
   'seaincense', 'laxincense',
   'raidpass', 'wishingpiece',
   'expcandyxs', 'expcandys', 'expcandym', 'expcandyl', 'expcandyxl', 'rarecandy',
+  'prismscale', 'deepseatooth', 'deepseascale',
   'tm-Hyper Beam', 'tr-String Shot',
 ]
 
@@ -162,11 +164,15 @@ async function getLotteryStats() {
   let tMatches = 0
   let tSum = 0
   let tGrandPrizes = 0
+  const wauSet = new Set()
 
   lotterySnapshot.forEach((doc) => {
     const {draws, matches, sum, grandPrizes} = doc.data();
     if (draws) {
       tDraws += draws.length
+      draws.forEach(draw => {
+        wauSet.add(draw)
+      })
     }
     if (matches) {
       tMatches += matches
@@ -179,7 +185,7 @@ async function getLotteryStats() {
     }
   })
   return {
-    tDraws, tMatches, tSum, tGrandPrizes
+    tDraws, tMatches, tSum, tGrandPrizes, wauSet,
   }
 }
 
@@ -457,16 +463,17 @@ exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
       const lotteryStats = await getLotteryStats()
       await sheets.spreadsheets.values.append({
         spreadsheetId,
-        range: 'Lottery!A1:E1',
+        range: 'Lottery!A1:F1',
         valueInputOption: 'USER_ENTERED',
         requestBody: {
-          range: 'Lottery!A1:E1',
+          range: 'Lottery!A1:F1',
           values: [[
             /* A2 */ undefined,
             /* B2 */ lotteryStats.tDraws,
             /* C2 */ lotteryStats.tMatches,
             /* D2 */ lotteryStats.tSum,
-            /* E2 */ lotteryStats.tGrandPrizes
+            /* E2 */ lotteryStats.tGrandPrizes,
+            /* F2 */ lotteryStats.wauSet.size,
           ]]
         }
       });
