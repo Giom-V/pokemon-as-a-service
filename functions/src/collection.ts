@@ -123,7 +123,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     const encounter = group(user, now, location)
   
     // Only make available Pokemon that the player does not currently have
-    const simpleBadges = currentBadges.map(i => Badge.toSprite(i))
+    const simpleBadges = currentBadges
     const availablePokemon = duplicates ?
       encounter.list :
       encounter.list.filter(i => !simpleBadges.includes(i))
@@ -349,13 +349,21 @@ exports.release = functions.https.onCall(async (data, context) => {
         return {
           html: `${Sprite.img(Sprite.item(item))}<br>
             You said good-bye to your Pokemon.
-            As you did, you found a <b>${item}</b> and placed it in your bag.`
+            As you did, you found a <b>${item}</b> and placed it in your bag.`,
+          debug: {
+            receivedItems: 1,
+            string: '=1'
+          }
         }
       } else if (receivedItems.length < 10) {
         return {
           html: `You said farewell to your Pokemon.
             As you did, you found some treasure and placed the items in your bag.<br><br>
-            ${receivedItems.map(item => Sprite.img(Sprite.item(item))).join('')}`
+            ${receivedItems.map(item => Sprite.img(Sprite.item(item))).join('')}`,
+          debug: {
+            receivedItems: receivedItems.length,
+            string: '<10'
+          }
         }
       } else {
         // Create a Map of your items and their counts
@@ -368,7 +376,16 @@ exports.release = functions.https.onCall(async (data, context) => {
             As you stared off into the sunset, you found some treasure bag.<br><br>
             ${Sprite.img(Sprite.item('pokeball'))} x${itemMap.get('pokeball') || 0}<br>
             ${Sprite.img(Sprite.item('greatball'))} x${itemMap.get('greatball') || 0}<br>
-            ${Sprite.img(Sprite.item('ultraball'))} x${itemMap.get('ultraball') || 0}`
+            ${Sprite.img(Sprite.item('ultraball'))} x${itemMap.get('ultraball') || 0}`,
+          itemMap: {
+            pokeball: itemMap.get('pokeball'),
+            greatball: itemMap.get('greatball'),
+            ultraball: itemMap.get('ultraball')
+          },
+          debug: {
+            receivedItems: receivedItems.length,
+            string: 'else'
+          }
         }
       }
     } else {
