@@ -116,22 +116,22 @@ const bosses = [
 
 const regionBoss = {
   'North America': [{
-    species: 'potw-204-var1', // Pineco
+    species: 'potw-205-var1', // Forretress
   }],
   'South America': [{
-    species: 'potw-079-var1', // Slowpoke
+    species: 'potw-080-var1', // Slowpoke
   }],
   'North Europe': [{
     species: 'potw-122-var1', // Mr. Mime
   }],
   'Mediterranean': [{
-    species: 'potw-098-var1', // Krabby
+    species: 'potw-099-var1', // Kingler
   }],
   'Africa / Middle East': [{
-    species: 'potw-023-var1', // Ekans
+    species: 'potw-024-var1', // Arbok
   }],
   'Asia': [{
-    species: 'potw-118-var1', // Goldeen
+    species: 'potw-119-var1', // Seaking
   }],
   'Pacific Islands': [{
     species: 'potw-171-var1', // Lanturn
@@ -455,7 +455,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
         `You do not have that Pokemon ${species}`)
     }
     // Check items
-    if (item && (!user.items[item] || user.items[item] <= 0)) {
+    if (item && user.items[item] <= 0) {
       throw new functions.https.HttpsError('failed-precondition',
         `You don't have the item ${item}`)
     }
