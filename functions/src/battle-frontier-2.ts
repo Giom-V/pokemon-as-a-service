@@ -978,8 +978,8 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
 
     // For each top weekly player, reward them with TM and TR
     const tmPromises = []
-    const TM_REWARD = 'tm-Rock Tomb'
-    const TR_REWARD = 'tr-Hypnosis'
+    const TM_REWARD = 'tm-Shock Wave'
+    const TR_REWARD = 'tr-Will-O-Wisp'
     topWinsWeekly.forEach(winner => {
       const {uid} = winner
       tmPromises.push(db.runTransaction(async transaction => {

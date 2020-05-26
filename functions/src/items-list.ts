@@ -210,7 +210,7 @@ const ITEMS_OTHER: ItemList = {
     label: 'Fire Stone',
     category: 'items',
     buy: 24, sell: 6,
-    battle: false, daycare: false,
+    battle: false, daycare: true,
   },
   leafstone: {
     label: 'Leaf Stone',
@@ -222,13 +222,13 @@ const ITEMS_OTHER: ItemList = {
     label: 'Moon Stone',
     category: 'items',
     buy: 24, sell: 6,
-    battle: true, daycare: false,
+    battle: false, daycare: false,
   },
   sunstone: {
     label: 'Sun Stone',
     category: 'items',
     buy: 24, sell: 6,
-    battle: false, daycare: false,
+    battle: false, daycare: true,
   },
   thunderstone: {
     label: 'Thunder Stone',
@@ -246,7 +246,25 @@ const ITEMS_OTHER: ItemList = {
     label: 'Everstone',
     category: 'items',
     buy: 6, sell: 6,
+    battle: false, daycare: true,
+  },
+  prismscale: {
+    label: 'Prism Scale',
+    category: 'items',
+    buy: 0, sell: 10,
     battle: false, daycare: false,
+  },
+  deepseatooth: {
+    label: 'Deep Sea Tooth',
+    category: 'items',
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
+  },
+  deepseascale: {
+    label: 'Deep Sea Scale',
+    category: 'items',
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
   },
   carbos: {
     label: 'Carbos',
