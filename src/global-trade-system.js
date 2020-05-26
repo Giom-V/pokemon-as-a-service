@@ -16,7 +16,7 @@ import '@polymer/paper-item/paper-item.js';
 
 import './shared-styles.js';
 import { Badge } from './badge.js'
-import * as Sprite from './sprites.js'
+import * as Sprite from './sprites.js';
 import './trade-card.js';
 import * as Pkmn from './pokemon'
 import { ITEMS } from './items-list'
@@ -329,11 +329,13 @@ class GlobalTradeSystem extends PolymerElement {
 
   async _queryGts(userId) {
     try {
-      const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_query', {
-        method: 'POST',
-        body: JSON.stringify({ userId })
-      });
-      return res.json();
+      // const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/gts_query', {
+      //   method: 'POST',
+      //   body: JSON.stringify({ userId })
+      // });
+      // return res.json();
+      const res = await firebase.functions().httpsCallable('gts_query')()
+      return res.data
     } catch (e) {
       return e // String
     }
