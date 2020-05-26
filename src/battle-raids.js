@@ -191,6 +191,10 @@ class BattleRaids extends PolymerElement {
         .center {
           text-align: center;
         }
+
+        .underline {
+          border-bottom: dotted 1px #999;
+        }
       </style>
 
       <div>
@@ -268,16 +272,30 @@ class BattleRaids extends PolymerElement {
         <div id="raid-create-msg"></div>
       </div>
 
+      <template is="dom-if" if="{{raidBadId}}">
+        <div class="card">
+          This is awkward. No raid was found here.
+        </div>
+      </template>
+
       <div class="card" id="join">
         <img class="classified" src="{{bossSprite}}" /><br>
         <small>{{stars}} &emsp; &emsp; <b>Type</b>: {{types}}</small><br>
         <small>You are in {{location}}</small><br>
-        <small>Hosted by {{host}}@</small>
+        <small>Hosted by {{host}}@</small><br>
+        <small>Expires at <span class="underline">{{expireDate}}</span></small><br>
         <br><br>
         A raid Pokemon has been found!<br><b id="share">Share</b> this with your teammates:<br>
         <small><a href="/raids?{{raidId}}">
           pokemon-of-the-week.firebaseapp.com/raids?{{raidId}}
         </a></small>
+        <br>
+        <small>
+          Join the Raids <a href="https://chat.google.com/room/AAAA9pHq-00" target="_blank">
+            Google Chat
+          </a>
+        </small>
+        <br>
 
         <br><br>
         <template is="dom-if" if="{{raidFull}}">
@@ -294,6 +312,12 @@ class BattleRaids extends PolymerElement {
           <paper-button id="raid-join" raised on-tap="raidJoin">Join Raid</paper-button><br>
           <small>
             This will cost {{passPrice}} passes. You have {{passCount}} passes.
+          </small>
+          <small>
+            Need help picking? Visit the
+              <a href="https://docs.google.com/spreadsheets/d/1fNqPOewe7g9KyRb2rpuMyN_SgsQ65bYBm38MpOk4r0E/edit#gid=0" target="_blank">
+                community-managed spreadsheet.
+              </a>
           </small>
         </template>
         <br>
@@ -487,14 +511,31 @@ class BattleRaids extends PolymerElement {
   
   join(raidId) {
     // Joining the raid
-    this.raidId = raidId
+    // Remove tildes if Google Chat strikethrough leaves it in URL
+    this.raidId = raidId.replace('~', '')
     this.classList.add('join')
-    console.log('Joined raid', raidId)
-    this.db.collection('raids').doc(raidId).onSnapshot(doc => {
+    console.log('Joined raid', this.raidId)
+    this.db.collection('raids').doc(this.raidId).onSnapshot(doc => {
+      if (!doc.exists) {
+        this.raidBadId = true
+        return
+      }
       const data = doc.data()
       this.boss = data.boss
-      this.host = data.players[data.host].ldap || 'undefined'
+      this.host = (() => {
+        if (!data.players) {
+          return undefined
+        }
+        if (!data.host) {
+          return undefined
+        }
+        if (!data.players[data.host]) {
+          return undefined
+        }
+        return data.players[data.host].ldap
+      })()
       this.bossSprite = Sprite.pkmn(this.boss)
+      this.expireDate = new Date(data.timestamp.toMillis() + 1000 * 60 * 60 * 24 * 3).toISOString()
       if (data.state === 0 || data.state === 2) {
         const p = Pkmn.get(this.boss)
         this.types = `${p.type1} ${p.type2 ? ` / ${p.type2}` : ''}`
