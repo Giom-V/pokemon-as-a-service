@@ -793,6 +793,27 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: PARALYZE_50
   },
+  'Dive': {
+    name: 'Dive',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.1,
+    type: 'Water',
+    onBeforeMove: (caster, _, move) => {
+      if (!caster.tempStatus || caster.tempStatus.name !== 'Underwater') {
+        move.failed = true
+        return APPLY_TEMP_STATUS(caster, StatusMap.Underwater,
+          `${caster.species} dove into the water`)
+      }
+      caster.tempStatus = undefined // Reset
+      return {
+        msg: [`${caster.species} came up from the water!`]
+      }
+    },
+    onAfterMove: nop,
+  },
   'Dizzy Punch': {
     name: 'Dizzy Punch',
     accuracy: 1,
@@ -1277,8 +1298,11 @@ export const Movepool: Movepool = {
       if (Math.random() < 0.1) {
         // 90% accuracy
         move.failed = true
-        const log = logDamage(caster, caster.totalHp / 6)
+        const log = newLog()
+        log.add(`${caster.species} used High Jump Kick`)
+        log.add(`The attack missed!`)
         log.add(`${caster.species} kept going and crashed!`)
+        log.push(logDamage(caster, caster.totalHp / 6))
         return log
       }
       return { msg: [] }
@@ -1332,8 +1356,8 @@ export const Movepool: Movepool = {
   'Hyper Voice': {
     name: 'Hyper Voice',
     accuracy: 0.9,
-    attackKey: 'attack',
-    defenseKey: 'defense',
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
     criticalHit: 1,
     power: 1.15,
     type: 'Normal',
@@ -1965,7 +1989,7 @@ export const Movepool: Movepool = {
     type: 'Status',
     onBeforeMove: nop,
     onAfterMove: (caster) => {
-      const log = logDamage(caster, caster.totalHp / 20)
+      const log = logDamage(caster, -caster.totalHp / 20)
       if (caster.status) {
         if (caster.status.onDeactivation) {
           caster.status.onDeactivation(caster)

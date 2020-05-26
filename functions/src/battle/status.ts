@@ -238,5 +238,20 @@ export const StatusMap: StatusMap = {
       move.failed = true
       return { msg: [] }
     }
+  },
+  Underwater: {
+    name: 'Underwater',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: nop,
+    onTargetMove: (_, __, move) => {
+      if (move.name === 'Surf') {
+        move.power *= 2
+        return { msg: [] }
+      }
+      move.failed = true
+      return { msg: [] }
+    }
   }
 }
