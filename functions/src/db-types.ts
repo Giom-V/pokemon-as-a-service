@@ -110,4 +110,5 @@ export interface LocationDoc {
   weatherAutumn: Map<WeatherType, number>
   weatherWinter: Map<WeatherType, number>
   forecast: WeatherType // Changes daily
+  feebas: boolean // Changes daily
 }
