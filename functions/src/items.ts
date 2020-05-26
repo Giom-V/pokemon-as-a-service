@@ -449,6 +449,20 @@ const itemTransformationMap: ItemTransformationMap = {
       }
     }
   },
+  prismscale: {
+    usable: (badge) => {
+      return [
+        'potw-349'
+      ].includes(badge)
+    },
+    pokemon: {
+      'potw-349': {
+        badge: 'potw-350',
+        name1: 'Feebas',
+        name2: 'Milotic',
+      }
+    }
+  }
 }
 
 interface UseItemRequest {

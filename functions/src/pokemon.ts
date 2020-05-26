@@ -30,7 +30,7 @@ interface PokemonDoc {
   eggBase?: string | string[]
   eggGroup?: EggGroup | EggGroup[]
   levelAt?: number
-  levelTo?: string
+  levelTo?: string | string[]
 }
 
 type PokemonData = {[id: string]: PokemonDoc}
@@ -7083,12 +7083,12 @@ export const datastore: PokemonData = {
       'Mimic',
     ]
   },
-  /*'potw-265': {
+  'potw-265': {
     species: 'Wurmple',
     type1: 'Bug',
     pokedex: `Using the spikes on its rear end, WURMPLE peels the bark off trees and feeds on the sap that oozes out. This POKéMON's feet are tipped with suction pads that allow it to cling to glass without slipping.`,
     eggBase: 'potw-265', eggGroup: 'Bug',
-    levelAt: 7, levelTo: 'potw-266', // FIXME
+    levelAt: 7, levelTo: ['potw-266', 'potw-268'],
     hp: 45, attack: 45, defense: 35, spAttack: 20, spDefense: 30, speed: 20,
     move: ['Bug Bite'],
     moveTMs: [
@@ -7159,7 +7159,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Poison Powder',
     ]
-  },*/
+  },
   /*'potw-270': {
     species: 'Lotad',
     type1: 'Grass', type2: 'Water',
@@ -9060,7 +9060,7 @@ export const datastore: PokemonData = {
       'Iron Tail',
       'Iron Defense',
     ]
-  },
+  },*/
   'potw-349': {
     species: 'Feebas',
     type1: 'Water',
@@ -9096,7 +9096,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Hypnosis',
     ]
-  },
+  },/*
   'potw-351': {
     species: 'Castform',
     type1: 'Normal',
@@ -9505,7 +9505,7 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Rock Slide',
     ]
-  },
+  },*/
   'potw-366': {
     species: 'Clamperl',
     type1: 'Water',
@@ -9563,7 +9563,6 @@ export const datastore: PokemonData = {
       'Agility',
     ]
   },
-  */
   'potw-369': {
     species: 'Relicanth',
     type1: 'Water', type2: 'Rock',

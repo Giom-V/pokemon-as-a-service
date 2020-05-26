@@ -136,7 +136,7 @@ class MyBag extends PolymerElement {
       trs: '',
     }
     for (const [key, value] of Object.entries(items)) {
-      if (value <= 0) {
+      if (value <= 0 || isNaN(value)) {
         continue;
       }
 
@@ -298,6 +298,13 @@ class MyBag extends PolymerElement {
             ].includes(badge)
           },
         },
+        prismscale: {
+          usable: (badge) => {
+            return [
+              'potw-349'
+            ].includes(badge)
+          },
+        },
         // Berries that increase happiness
         pomeg: {
           usable: (badge) => {
@@ -396,6 +403,7 @@ class MyBag extends PolymerElement {
         'iron',
         'zinc',
         'calcium',
+        'prismscale',
       ].forEach(item => {
         try {
           this.$['items-items'].querySelector(`#item-icon-${item}`).onclick = () => {

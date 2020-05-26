@@ -180,15 +180,6 @@ const daycareItems: ItemMap = {
   none: (_) => { return {itemConsumed: false} }
 }
 
-interface PokemonDoc {
-  eggGroup: EggGroup | EggGroup[]
-  eggBase?: string
-  levelAt?: number
-  levelTo?: string
-  type1: Type
-  type2?: Type
-}
-
 interface EggDoc {
   hatch: number
   species: string
@@ -293,14 +284,26 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     // Insert data back to user doc
     await db.runTransaction(async transaction => {
       const userDoc = await transaction.get(userRef)
-      const {currentBadges} = userDoc.data()
+      const {currentBadges, items} = userDoc.data()
       const index = currentBadges.indexOf(speciesId)
       const badge = Badge.toBadge(speciesId)
-      const badgeNext = Badge.toBadge(father.levelTo)
+      const badgeNext = (() => {
+        if (typeof father.levelTo === 'string') {
+          return Badge.toBadge(father.levelTo)
+        }
+        return Badge.toBadge(randomItem(father.levelTo))
+      })()
       badge.id = badgeNext.id
       currentBadges[index] = Badge.toString(badge)
+      // Nincada evolution logic
+      if (father.species === 'Nincada') {
+        if (items.pokeball > 0) {
+          items.pokeball--
+          currentBadges.push('potw-292') // Add Shedinja
+        }
+      }
       await transaction.update(userRef, {
-        currentBadges
+        currentBadges, items
       })
     })
     if (!father.eggGroup) {
@@ -405,6 +408,14 @@ exports.daycare = functions.https.onCall(async (data, context) => {
       SHINY_LIST.includes(eggSpecies) &&
       Math.random() < SHINY_RATE(hiddenItemsFound)) {
     specials.shiny = true
+  }
+  // BREEDING CLUB SPECIAL - 3x increase to be shiny
+  // Cleffa and Igglybuff
+  if ((eggSpecies === 173 || eggSpecies === 174) &&
+      !specials.shiny &&
+      SHINY_LIST.includes(eggSpecies) &&
+      (Math.random() / 3) < SHINY_RATE(hiddenItemsFound)) {
+   specials.shiny = true
   }
 
   if (!eggSpecies) {
