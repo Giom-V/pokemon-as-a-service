@@ -17,8 +17,8 @@ import * as Pkmn from './pokemon'
 
 const BG_COLOR = [
   'rgba(0, 0, 0, 0)',
-  'rgba(255, 0, 0, 0.1)',
-  'rgba(0, 255, 0, 0.1)',
+  'url("https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/bgvar1.png?alt=media")',
+  'url("https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/bgvar2.png?alt=media")',
 ]
 
 class TradeCard extends PolymerElement {
@@ -186,7 +186,7 @@ class TradeCard extends PolymerElement {
         disambiguationImage.style.cursor = "pointer"
         disambiguationImage.style.marginRight = "24px"
         const variant = Badge.toBadge(badgeId).variant || 0
-        disambiguationImage.style.backgroundColor = BG_COLOR[variant]
+        disambiguationImage.style.background = BG_COLOR[variant]
         disambiguationImage.onclick = (event) => {
           document.getElementById('gts-disambiguation-text').innerHTML = 'Sending Pokemon...'
           const tradeSpeciesId = event.currentTarget.dataset.badgeId

@@ -44,10 +44,10 @@ class PokemonPicker extends PolymerElement {
         }
 
         .pokemon-badge.var1 {
-          background-color: rgba(255, 0, 0, 0.1);
+          background: url('https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/bgvar1.png?alt=media');
         }
         .pokemon-badge.var2 {
-          background-color: rgba(0, 255, 0, 0.1);
+          background: url('https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/bgvar2.png?alt=media');;
         }
 
         .selected {
