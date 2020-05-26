@@ -380,6 +380,7 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     'potw-095', // Onix
     'potw-117', // Seadra
     'potw-137', // Porygon
+    'potw-366', // Clampearl
   ]
 
   if (!validNoOps.includes(Badge.toSimpleString(speciesId)) &&

@@ -5,6 +5,8 @@ import { BadgeId } from "./type-pokemon";
 import { SHINY_LIST } from "./shiny";
 import { Badge } from "./badge";
 
+const nop = () => ''
+
 export const moonstoneEvent = () => {
   const now = new Date()
   return now.getDay() === 1 && now.getHours() >= 20
@@ -81,7 +83,7 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
       'potw-255',  // Torchic
       'potw-258',  // Mudkip
       'potw-263',  // Zigzagoon
-      'potw-277',  // Taillow
+      'potw-276',  // Taillow
       'potw-280',  // Ralts
     )
   }
@@ -233,6 +235,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
       'potw-256',  // Combusken
       'potw-259',  // Marshtomp
       'potw-264',  // Linoone
+      'potw-266',  // Silcoon
+      'potw-268',  // Cascoon
       'potw-277',  // Swellow
       'potw-281',  // Kirlia
     )
@@ -336,7 +340,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: () => ''
+    guaranteedItem: nop
   }
 }
 
@@ -466,7 +470,11 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
       list.push('potw-200', 'potw-200') // Misdreavus
     }
     if (location.terrain === 'Tropical' && hoenn) {
-      list.push('potw-357', 'potw-357') // Tropius
+      list.push(
+        'potw-357', 'potw-357', // Tropius
+        'potw-267', 'potw-267', // Beautifly
+        'potw-269', 'potw-269', // Dustox
+      )
     }
     if (location.terrain === 'Urban' && hoenn) {
       list.push('potw-295', 'potw-295') // Exploud
@@ -475,7 +483,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: () => ''
+    guaranteedItem: nop
   }
 }
 
@@ -503,7 +511,7 @@ const ENCOUNTERS_LEGENDARY = (user: UserDoc) => {
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: () => ''
+    guaranteedItem: nop
   }
 }
 
@@ -526,7 +534,7 @@ const ENCOUNTERS_SAFARI = () => {
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: () => ''
+    guaranteedItem: nop
   }
 }
 
@@ -553,7 +561,7 @@ const ENCOUNTERS_WHITE_APRICORN = (user) => {
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: () => ''
+    guaranteedItem: nop
   }
 }
 
@@ -574,7 +582,7 @@ const ENCOUNTERS_GREEN_APRICORN = () => {
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: () => ''
+    guaranteedItem: nop
   }
 }
 
@@ -602,7 +610,7 @@ const ENCOUNTERS_BLACK_APRICORN = (user) => {
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: () => ''
+    guaranteedItem: nop
   }
 }
 
@@ -629,7 +637,7 @@ const ENCOUNTERS_RED_APRICORN = (user) => {
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: () => ''
+    guaranteedItem: nop
   }
 }
 
@@ -657,7 +665,7 @@ const ENCOUNTERS_PINK_APRICORN = (user) => {
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: () => ''
+    guaranteedItem: nop
   }
 }
 
@@ -684,7 +692,7 @@ const ENCOUNTERS_BLUE_APRICORN = (user) => {
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: () => ''
+    guaranteedItem: nop
   }
 }
 
@@ -711,7 +719,7 @@ const ENCOUNTERS_YELLOW_APRICORN = (user) => {
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: () => ''
+    guaranteedItem: nop
   }
 }
 
@@ -771,15 +779,29 @@ const ENCOUNTERS_DIVE = () => {
     'potw-222', // Corsola
     'potw-116', // Horsea
     'potw-120', // Staryu
-    'potw-369', // Luvdisc
+    'potw-366', // Clampearl
+    'potw-370', // Luvdisc
   ]
 
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: () => {
-      if (Math.random() < 0.05) {
-        return 'pearl'
+    guaranteedItem: (species) => {
+      const p = Math.random()
+      if (species === 'potw-367') {
+        if (p < 0.125) {
+          return 'deepseatooth'
+        } else if (p < 0.25) {
+          return 'deepseascale'
+        }
+      } else {
+        if (p < 0.05) {
+          return 'pearl'
+        } else if (p < 0.075) {
+          return 'deepseatooth'
+        } else if (p < 0.1) {
+          return 'deepseascale'
+        }
       }
       return ''
     }
@@ -821,7 +843,7 @@ const ENCOUNTERS_NEST = () => {
     'potw-167', // Spinarak
     'potw-194', // Wooper
     'potw-179', // Mareep
-    // 'potw-265', // Wurmple
+    'potw-265', // Wurmple
   ]
 
   return {
@@ -839,11 +861,11 @@ const ENCOUNTERS_NEST = () => {
   }
 }
 
-const ENCOUNTERS_NET = () => {
+const ENCOUNTERS_NET = (_, __, location?: LocationDoc) => {
   const list: BadgeId[] = [
     'potw-204', // Pineco
-    // 'potw-266', // Silcoon
-    // 'potw-268', // Cascoon
+    'potw-266', // Silcoon
+    'potw-268', // Cascoon
     'potw-079', // Slowpoke
     'potw-223', // Remoraid
     'potw-118', // Goldeen
@@ -851,11 +873,18 @@ const ENCOUNTERS_NET = () => {
     'potw-283', // Surskit
   ]
 
+  if (location && location.feebas) {
+    list.push('potw-349') // Feebas
+  }
+
   return {
     shinyMultipler: 1,
     list,
-    guaranteedItem: () => {
+    guaranteedItem: (species) => {
       const p = Math.random()
+      if (species === 'potw-349' && p < 0.05) {
+        return 'prismscale'
+      }
       if (p < 0.025) {
         return 'mysticwater'
       } else if (p < 0.05) {
@@ -896,13 +925,22 @@ export const ENCOUNTERS: EncounterTable = {
   netball: ENCOUNTERS_NET,
   repeatball: (user) => {
     // Don't allow _any_ Pokemon to be recaught
+    const invalidList = [
+      'potw-144', 'potw-145', 'potw-146', 'potw-150', 'potw-151',
+      'potw-243', 'potw-244', 'potw-245', 'potw-249', 'potw-250',
+      'potw-251', 'potw-377', 'potw-378', 'potw-379', 'potw-380',
+      'potw-381', 'potw-382', 'potw-383', 'potw-384', 'potw-385',
+      'potw-386',
+    ]
     const validBadges = user.currentBadges.filter(
       badge => SHINY_LIST.includes(Badge.toSimpleString(badge))
+    ).filter(
+      badge => !invalidList.includes(Badge.toSimpleString(badge))
     )
     return {
       shinyMultipler: 3,
       list: validBadges as BadgeId[],
-      guaranteedItem: undefined,
+      guaranteedItem: nop,
     }
   },
   premierball: (user, time, location) => {
@@ -949,12 +987,13 @@ export const HOLD_ITEMS = {
   'potw-107': 'iron',
   'potw-113': 'luckypunch',
   'potw-117': 'dragonscale',
+  'potw-120': 'starpiece',
   'potw-122': 'brightpowder',
   'potw-123': 'silverpowder',
   'potw-124': 'nevermeltice',
   'potw-125': 'thunderstone',
   'potw-126': 'firestone',
-  'potw-130': 'waterstone',
+  'potw-130': 'deepseatooth',
   'potw-131': 'mysticwater',
   'potw-143': 'leftovers',
   'potw-149': 'dragonfang',
@@ -995,6 +1034,7 @@ export const HOLD_ITEMS = {
   'potw-315': 'poisonbarb',
   'potw-316': 'bigpearl',
   'potw-317': 'bigpearl',
+  'potw-319': 'deepseascale',
   'potw-322': 'rawst',
   'potw-323': 'rawst',
   'potw-327': 'chesto',
@@ -1011,6 +1051,7 @@ export const HOLD_ITEMS = {
   'potw-356': 'spelltag',
   'potw-362': 'nevermeltice',
   'potw-366': 'blueshard',
+  'potw-367': 'pearl',
   'potw-369': 'greenshard',
   'potw-370': 'heartscale',
   'potw-373': 'dragonscale',
