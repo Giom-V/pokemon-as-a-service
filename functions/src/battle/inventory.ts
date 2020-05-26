@@ -583,6 +583,32 @@ export const Inventory: Inventory = {
     onCasterMove: nop,
     onTurnEnd: nop,
   },
+  deepseatooth: {
+    name: 'Deep Sea Tooth',
+    onBattleStart: (caster) => {
+      // Doubles spattack stat of Cubone and Marowak
+      if (caster.species === 'Clampearl') {
+        caster.spAttack *= 2
+      }
+      return { msg: [] }
+    },
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+  },
+  deepseascale: {
+    name: 'Deep Sea Scale',
+    onBattleStart: (caster) => {
+      // Doubles spdef stat of Clampearl
+      if (caster.species === 'Clampearl') {
+        caster.spDefense *= 2
+      }
+      return { msg: [] }
+    },
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+  },
   /** TMs */
   'tm-Hyper Beam': itemTechnicalMachine('Hyper Beam'),
   'tm-Solar Beam': itemTechnicalMachine('Solar Beam'),
