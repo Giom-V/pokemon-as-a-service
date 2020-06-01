@@ -7228,11 +7228,11 @@ export const datastore: PokemonData = {
       'Metronome',
     ]
   },*/
-  /*'potw-273': {
+  'potw-273': {
     species: 'Seedot',
     type1: 'Grass',
     pokedex: `SEEDOT attaches itself to a tree branch using the top of its head. It sucks moisture from the tree while hanging off the branch. The more water it drinks, the glossier this POKéMON's body becomes.`,
-    eggBase: 'potw-273', eggGroup: ['Field', 'Plant'],
+    eggBase: 'potw-273', eggGroup: ['Field', 'Grass'],
     levelAt: 14, levelTo: 'potw-274',
     hp: 40, attack: 40, defense: 50, spAttack: 30, spDefense: 30, speed: 30,
     move: ['Bullet Seed'],
@@ -7254,7 +7254,7 @@ export const datastore: PokemonData = {
     species: 'Nuzleaf',
     type1: 'Grass', type2: 'Dark',
     pokedex: `NUZLEAF live in densely overgrown forests. They occasionally venture out of the forest to startle people. This POKéMON dislikes having its long nose pinched.`,
-    eggBase: 'potw-273', eggGroup: ['Field', 'Plant'],
+    eggBase: 'potw-273', eggGroup: ['Field', 'Grass'],
     hp: 70, attack: 70, defense: 40, spAttack: 60, spDefense: 40, speed: 60,
     move: ['Mega Drain', 'Foul Play'],
     moveTMs: [
@@ -7277,7 +7277,7 @@ export const datastore: PokemonData = {
     species: 'Shiftry',
     type1: 'Grass', type2: 'Dark',
     pokedex: `SHIFTRY is a mysterious POKéMON that is said to live atop towering trees dating back over a thousand years. It creates terrific windstorms with the fans it holds.`,
-    eggBase: 'potw-273', eggGroup: ['Field', 'Plant'],
+    eggBase: 'potw-273', eggGroup: ['Field', 'Grass'],
     hp: 90, attack: 100, defense: 60, spAttack: 90, spDefense: 60, speed: 80,
     move: ['Giga Drain', 'Feint Attack'],
     moveTMs: [
@@ -7297,7 +7297,7 @@ export const datastore: PokemonData = {
       'Extrasensory',
       'Rock Slide',
     ]
-  },*/
+  },
   'potw-276': {
     species: 'Taillow',
     type1: 'Normal', type2: 'Flying',
@@ -7537,7 +7537,7 @@ export const datastore: PokemonData = {
     species: 'Slakoth',
     type1: 'Normal',
     pokedex: `SLAKOTH lolls around for over twenty hours every day. Because it moves so little, it does not need much food. This POKéMON's sole daily meal consists of just three leaves.`,
-    eggBase: 'potw-297', eggGroup: 'Field',
+    eggBase: 'potw-287', eggGroup: 'Field',
     levelAt: 18, levelTo: 'potw-288',
     hp: 60, attack: 60/2, defense: 60, spAttack: 35/2, spDefense: 35, speed: 30,
     move: ['Slash'],
@@ -7566,7 +7566,7 @@ export const datastore: PokemonData = {
     species: 'Vigoroth',
     type1: 'Normal',
     pokedex: `VIGOROTH is always itching and agitated to go on a wild rampage. It simply can't tolerate sitting still for even a minute. This POKéMON's stress level rises if it can't be moving constantly.`,
-    eggBase: 'potw-297', eggGroup: 'Field',
+    eggBase: 'potw-287', eggGroup: 'Field',
     levelAt: 36, levelTo: 'potw-289',
     hp: 80, attack: 80, defense: 80, spAttack: 55, spDefense: 5, speed: 90,
     move: ['Slash'],
@@ -7595,7 +7595,7 @@ export const datastore: PokemonData = {
     species: 'Slaking',
     type1: 'Normal',
     pokedex: `SLAKING spends all day lying down and lolling about. It eats grass growing within its reach. If it eats all the grass it can reach, this POKéMON reluctantly moves to another spot.`,
-    eggBase: 'potw-297', eggGroup: 'Field',
+    eggBase: 'potw-287', eggGroup: 'Field',
     hp: 150, attack: 160/2, defense: 100, spAttack: 95/2, spDefense: 65, speed: 100,
     move: ['Body Slam'],
     moveTMs: [
@@ -8420,7 +8420,7 @@ export const datastore: PokemonData = {
     novelMoves: [[],
       ['Earthquake']
     ]
-  },/*
+  },
   'potw-322': {
     species: 'Numel',
     type1: 'Fire', type2: 'Ground',
@@ -8467,7 +8467,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Will-O-Wisp',
     ]
-  },*/
+  },
   'potw-324': {
     species: 'Torkoal',
     type1: 'Fire',
@@ -8686,7 +8686,7 @@ export const datastore: PokemonData = {
     novelMoves: [[],
       ['Poison Jab']
     ]
-  },/*
+  },
   'potw-333': {
     species: 'Swablu',
     type1: 'Normal', type2: 'Flying',
@@ -8733,7 +8733,7 @@ export const datastore: PokemonData = {
       'Dragon Dance',
       'Agility',
     ]
-  },
+  },/*
   'potw-335': {
     species: 'Zangoose',
     type1: 'Normal',
