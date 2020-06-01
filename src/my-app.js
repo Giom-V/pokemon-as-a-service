@@ -121,25 +121,27 @@ class MyApp extends PolymerElement {
       <app-drawer-layout fullbleed="" narrow="{{narrow}}">
         <!-- Drawer content -->
         <app-drawer id="drawer" slot="drawer" swipe-open="[[narrow]]">
-          <app-toolbar>Menu</app-toolbar>
-          <iron-selector selected="[[page]]" attr-for-selected="name" class="drawer-list" role="navigation">
-            <a name="box" href="[[rootPath]]box">Pokemon</a>
-            <a name="box-release" href="[[rootPath]]box-release">&emsp;Release</a>
-            <a name="pokedex" href="[[rootPath]]pokedex">Pokedex</a>
-            <a name="bag" href="[[rootPath]]bag">Bag</a>
-            <a name="mart" href="[[rootPath]]mart">Mart</a>
-            <a name="encounters" href="[[rootPath]]encounters">Encounters</a>
-            <a name="gts" href="[[rootPath]]gts">Global Trade System</a>
-            <a name="gts-history" href="[[rootPath]]gts-history">&emsp;My past trades</a>
-            <a name="lottery" href="[[rootPath]]lottery">Game Corner</a>
-            <a name="daycare" href="[[rootPath]]daycare">Day Care</a>
-            <a name="battle-box" href="[[rootPath]]battle-box">Battle Box</a>
-            <a name="battle-stadium" href="[[rootPath]]battle-stadium">Battle Stadium</a>
-            <a name="raids" href="[[rootPath]]raids">Raids</a>
-            <a name="trainer" href="[[rootPath]]trainer">Trainer Card</a>
-            <!-- <a name="trainer-list" href="[[rootPath]]trainer-list">&emsp;Trainer List</a> -->
-            <a name="about" href="[[rootPath]]about">About</a>
-          </iron-selector>
+          <div style="height: 100%; overflow: auto;">
+            <app-toolbar>Menu</app-toolbar>
+            <iron-selector selected="[[page]]" attr-for-selected="name" class="drawer-list" role="navigation">
+              <a name="box" href="[[rootPath]]box">Pokemon</a>
+              <a name="box-release" href="[[rootPath]]box-release">&emsp;Release</a>
+              <a name="pokedex" href="[[rootPath]]pokedex">Pokedex</a>
+              <a name="bag" href="[[rootPath]]bag">Bag</a>
+              <a name="mart" href="[[rootPath]]mart">Mart</a>
+              <a name="encounters" href="[[rootPath]]encounters">Encounters</a>
+              <a name="gts" href="[[rootPath]]gts">Global Trade System</a>
+              <a name="gts-history" href="[[rootPath]]gts-history">&emsp;My past trades</a>
+              <a name="lottery" href="[[rootPath]]lottery">Game Corner</a>
+              <a name="daycare" href="[[rootPath]]daycare">Day Care</a>
+              <a name="battle-box" href="[[rootPath]]battle-box">Battle Box</a>
+              <a name="battle-stadium" href="[[rootPath]]battle-stadium">Battle Stadium</a>
+              <a name="raids" href="[[rootPath]]raids">Raids</a>
+              <a name="trainer" href="[[rootPath]]trainer">Trainer Card</a>
+              <!-- <a name="trainer-list" href="[[rootPath]]trainer-list">&emsp;Trainer List</a> -->
+              <a name="about" href="[[rootPath]]about">About</a>
+            </iron-selector>
+          </div>
         </app-drawer>
 
         <!-- Main content -->
