@@ -159,7 +159,14 @@ async function getItemHistoryStats(date) {
 }
 
 async function getLotteryStats() {
-  const lotterySnapshot = await db.collection('lottery').get()
+  const lotterySnapshot = []
+  for (let i = 0; i < 7; i++) {
+    // Add each day of last week
+    const date = new Date(Date.now() - 1000 * 60 * 60 * 24 * i)
+    const lottoDbId = date.toISOString().substr(0, 10)
+    lotterySnapshot.push(db.collection('lottery').doc(lottoDbId).get())
+  }
+  await Promise.all(lotterySnapshot)
   let tDraws = 0
   let tMatches = 0
   let tSum = 0
