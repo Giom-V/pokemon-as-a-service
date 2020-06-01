@@ -30,6 +30,7 @@ import * as admin from 'firebase-admin'
 import { randomItem } from './utils'
 import { Badge } from './badge';
 import * as Pkmn from './pokemon'
+import * as P from './type-pokemon'
 import { UserDoc, LocationDoc, PokemonDoc } from './db-types';
 import { SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './game-config';
 import { Movepool } from './battle/movepool';
@@ -54,11 +55,11 @@ const bosses = [
   [],
   /* 1-Star */
   [{
-    species: 'potw-152-var1', // Chikorita
+    species: `${P.Treecko}-var1`,
   }, {
-    species: 'potw-155-var1', // Cyndaquil
+    species: `${P.Torchic}-var1`,
   }, {
-    species: 'potw-158-var1', // Totodile
+    species: `${P.Mudkip}-var1`,
   }, {
     species: 'potw-138-var1', // Omanyte
   }, {
@@ -66,11 +67,11 @@ const bosses = [
   }],
   /* 2-Star */
   [{
-    species: 'potw-153-var1', // Bayleef
+    species: `${P.Grovyle}-var1`,
   }, {
-    species: 'potw-156-var1', // Quilava
+    species: `${P.Combusken}-var1`,
   }, {
-    species: 'potw-159-var1', // Crocnaw
+    species: `${P.Marshtomp}-var1`,
   }, {
     species: 'potw-138-var1', // Omanyte
   }, {
@@ -78,11 +79,11 @@ const bosses = [
   }],
   /* 3-Star */
   [{
-    species: 'potw-154-var1', // Meganium
+    species: `${P.Sceptile}-var1`,
   }, {
-    species: 'potw-157-var1', // Typhlosion
+    species: `${P.Blaziken}-var1`,
   }, {
-    species: 'potw-160-var1', // Feraligatr
+    species: `${P.Swampert}-var1`,
   }, {
     species: 'potw-139-var1', // Omastar
   }, {
@@ -90,11 +91,11 @@ const bosses = [
   }],
   /* 4-Star */
   [{
-    species: 'potw-149-var1', // Dragonite
+    species: 'potw-149-var2', // Dragonite
   }, {
-    species: 'potw-248-var1', // Tyranitar
+    species: 'potw-248-var2', // Tyranitar
   }, {
-    species: 'potw-142-var1', // Aerodactyl
+    species: 'potw-142-var2', // Aerodactyl
   }],
   /* 5-Star */
   [{
@@ -117,57 +118,59 @@ const bosses = [
 
 const regionBoss = {
   'North America': [{
-    species: 'potw-205-var1', // Forretress
+    species: `${P.Pinsir}-var1`,
   }],
   'South America': [{
-    species: 'potw-080-var1', // Slowpoke
+    species: `${P.Tentacruel}-var1`
   }],
   'North Europe': [{
-    species: 'potw-122-var1', // Mr. Mime
+    species: `${P.Xatu}-var1`,
   }],
   'Mediterranean': [{
-    species: 'potw-099-var1', // Kingler
+    species: `${P.Lapras}-var1`
   }],
   'Africa / Middle East': [{
-    species: 'potw-024-var1', // Arbok
+    species: `${P.Donphan}-var1`
   }],
   'Asia': [{
-    species: 'potw-119-var1', // Seaking
+    species: `${P.Misdreavus}-var1`,
   }],
   'Pacific Islands': [{
-    species: 'potw-171-var1', // Lanturn
+    species: `${P.Octillery}-var1`,
   }],
   'Australia / New Zealand': [{
-    species: 'potw-115-var1', // Kangaskhan
+    species: `${P.Dodrio}-var1`
   }],
 }
 
 const forecastBoss = {
   Cloudy: [{
-    species: 'potw-018-var1', // Pidgeot
+    species: `${P.Fearow}-var1`,
   }],
   'Diamond Dust': [{
     species: 'potw-132'       // Ditto
   }],
   Fog: [{
-    species: 'potw-097-var1', // Hypno
+    species: `${P.Gardevoir}-var1`
   }],
   'Heat Wave': [{
-    species: 'potw-126-var1', // Magmar
+    species: `${P.Rapidash}-var1`,
   }],
   Rain: [{
-    species: 'potw-130-var1', // Gyarados
+    species: `${P.Azumarill}-var1`
   }],
   Sandstorm: [{
-    species: 'potw-112-var1', // Rhydon
+    species: `${P.Gligar}-var1`,
   }],
   Snow: [{
-    species: 'potw-124-var1', // Jynx
+    species: `${P.Glalie}-var1`,
   }],
   Thunderstorm: [{
-    species: 'potw-125-var1' // Electabuzz
+    species: `${P.Ampharos}-var1`,
   }],
-  Sunny: [] // TODO
+  Sunny: [{
+    species: `${P.Jumpluff}-var1`,
+  }]
 }
 
 const terrainBoss = {

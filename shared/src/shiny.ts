@@ -1,3 +1,5 @@
+import * as P from './type-pokemon'
+
 export const SHINY_LIST_KANTO = [
   'potw-001',  // Bulbasaur
   'potw-002',  // Ivysaur
@@ -255,6 +257,9 @@ export const SHINY_JOHTO_EXTRA = [
 ]
 
 export const SHINY_HOENN_EXTRA = [
+  P.Treecko, P.Grovyle, P.Sceptile, P.Torchic, P.Combusken,
+  P.Blaziken, P.Mudkip, P.Marshtomp, P.Swampert, P.Gardevoir,
+  P.Glalie,
   'potw-279', 'potw-306', 'potw-357', 'potw-262', 'potw-332',
   'potw-315', 'potw-286', 'potw-295', 'potw-289', 'potw-321'
 ]
