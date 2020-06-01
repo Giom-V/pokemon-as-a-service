@@ -71,11 +71,11 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   }
   if (caster.status) {
     caster.status.turnsActive++
-    log.push(caster.status.onTurnStart(caster, move))
+    log.push(caster.status.onTurnStart(caster.status, caster, move))
   }
   if (caster.tempStatus) {
     caster.tempStatus.turnsActive++
-    log.push(caster.tempStatus.onTurnStart(caster, move))
+    log.push(caster.tempStatus.onTurnStart(caster.tempStatus, caster, move))
   }
   const casterAbility = caster.ability
   const targetAbility = target.ability

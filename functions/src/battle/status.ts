@@ -10,8 +10,8 @@ export const StatusMap: StatusMap = {
     name: 'Asleep',
     turnsActive: 0,
     onActivation: () => { return { msg: [] }},
-    onTurnStart: (target, move) => {
-      if (this.turnsActive > 5 || Math.random() < 0.2) {
+    onTurnStart: (status, target, move) => {
+      if (status.turnsActive > 5 || Math.random() < 0.2) {
         target.status = undefined
         return {
           msg: [`${target.species} woke up`]
@@ -66,8 +66,8 @@ export const StatusMap: StatusMap = {
     name: 'Confusion',
     turnsActive: 0,
     onActivation: () => { return { msg: [] }},
-    onTurnStart: (target, move) => {
-      if (this.turnsActive > 5 || Math.random() < 0.2) {
+    onTurnStart: (status, target, move) => {
+      if (status.turnsActive > 5 || Math.random() < 0.2) {
         target.tempStatus = undefined
         return {
           msg: [`${target.species} snapped out of confusion`]
@@ -89,7 +89,7 @@ export const StatusMap: StatusMap = {
     turnsActive: 0,
     onActivation: nop,
     onTargetMove: nop,
-    onTurnStart: (target, move) => {
+    onTurnStart: (status, target, move) => {
       target.tempStatus = undefined // Treat flinch
       move.failed = true
       return {
@@ -105,8 +105,8 @@ export const StatusMap: StatusMap = {
     name: 'Frozen',
     turnsActive: 0,
     onActivation: () => { return { msg: [] }},
-    onTurnStart: (target, move) => {
-      if (this.turnsActive > 5 || Math.random() < 0.2) {
+    onTurnStart: (status, target, move) => {
+      if (status.turnsActive > 5 || Math.random() < 0.2) {
         target.status = undefined
         return {
           msg: [`${target.species} thawed out`]
@@ -127,7 +127,7 @@ export const StatusMap: StatusMap = {
       target.speed /= 1.5
       return { msg: [] }
     },
-    onTurnStart: (target, move) => {
+    onTurnStart: (status, target, move) => {
       if (Math.random() < 0.33) {
         move.failed = true
         return {
@@ -214,7 +214,7 @@ export const StatusMap: StatusMap = {
     name: 'Recharge',
     turnsActive: 0,
     onActivation: nop,
-    onTurnStart: (target, move) => {
+    onTurnStart: (status, target, move) => {
       target.tempStatus = undefined // Treat recharge
       move.failed = true
       return {

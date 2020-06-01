@@ -4,6 +4,8 @@ import { StatusMap } from "./status"
 import { randomItem } from "../utils"
 import { Type } from "../pokemon"
 import { MoveId } from "../type-move"
+import { Badge } from "../badge"
+import * as P from '../type-pokemon'
 
 interface Inventory {
   [name: string]: Item
@@ -229,11 +231,11 @@ export const Inventory: Inventory = {
   chilan: {
     name: 'Chilan Berry',
     onBattleStart: nop,
-    onTargetMove: function (caster, __, move) {
-      if (move.type === 'Normal' && !this.consumed) {
+    onTargetMove: function (_, target, move) {
+      if (move.type === 'Normal') {
         move.power /= 2
-        caster.heldItemConsumed = true
-        caster.heldItemTotallyConsumed = true
+        target.heldItemConsumed = true
+        target.heldItemTotallyConsumed = true
         return {
           msg: [`The move's power was weakened with the Chilan Berry`]
         }
@@ -586,8 +588,8 @@ export const Inventory: Inventory = {
   deepseatooth: {
     name: 'Deep Sea Tooth',
     onBattleStart: (caster) => {
-      // Doubles spattack stat of Cubone and Marowak
-      if (caster.species === 'Clampearl') {
+      // Doubles spattack stat of Clamperl
+      if (Badge.toSimpleString(caster.badge) === P.Clamperl) {
         caster.spAttack *= 2
       }
       return { msg: [] }
@@ -599,8 +601,8 @@ export const Inventory: Inventory = {
   deepseascale: {
     name: 'Deep Sea Scale',
     onBattleStart: (caster) => {
-      // Doubles spdef stat of Clampearl
-      if (caster.species === 'Clampearl') {
+      // Doubles spdef stat of Clamperl
+      if (Badge.toSimpleString(caster.badge) === P.Clamperl) {
         caster.spDefense *= 2
       }
       return { msg: [] }
