@@ -162,12 +162,12 @@ test('Test attack flow - Items', t => {
     trickRoom: false
   }
   const tackle = {...Movepool.Tackle}
-  t.is(tackle.power, 0.5)
+  t.is(tackle.power, 0.6)
   tackle.criticalHit = 0 // Prevent flaky critical hits
   attack(magikarp, golem, tackle, field, 'Your')
 
   t.is(magikarp.currentHp, 90, 'Magikarp did not take 10% damage with the Life Orb')
-  t.is(tackle.power, 0.3125, 'The power Tackle was not halved by Chilan Berry')
+  t.is(tackle.power, 0.375, 'The power Tackle was not halved by Chilan Berry')
   t.not(golem.currentHp, golem.totalHp, 'Golem did not take any damage')
   t.assert(golem.heldItemConsumed)
 
@@ -175,7 +175,7 @@ test('Test attack flow - Items', t => {
   const tackleTurn2 = {...Movepool.Tackle}
   attack(magikarp, golem, tackleTurn2, field, 'Your')
   t.is(magikarp.currentHp, 80, 'Magikarp did not take 10% damage with the Life Orb')
-  t.is(tackleTurn2.power, 0.625, 'The power Tackle was not just increased with the Life Orb')
+  t.is(tackleTurn2.power, 0.75, 'The power Tackle was not just increased with the Life Orb')
   t.not(golem.currentHp, golem.totalHp, 'Golem did not take any damage')
 })
 
