@@ -1,6 +1,7 @@
 /**
  * @fileoverview Description of this file.
  */
+const {Badge} = require('./src/badge')
 const validBadges = [
     // 'potw-201-a',
     // 'potw-201-b',
@@ -44,3 +45,16 @@ const validBadges = [
 
 console.log(`export type BadgeId =`)
 console.log(validBadges.map(badge => `'${badge}'`).join(' | '))
+
+validBadges.forEach(badge => {
+  if (Badge.toLabel(badge)) {
+    const label = Badge.toLabel(badge)
+      .replace('♂', 'M')
+      .replace('♀', 'F')
+      .replace(/ /, '_')
+      .replace('-', '_')
+      .replace('.', '')
+      .replace("'", '')
+    console.log(`export const ${label} = '${badge}'`)
+  }
+})
