@@ -24,6 +24,7 @@ export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: string
  * |    3   |  12 |
  * |    4   |  16 |
  * |    5   |  20 |
+ * |    6   |  24 |
  * |________|_____|
  */
 export const violatesRoomSize = (raid: DbRaid, userId: string) => {

@@ -43,6 +43,7 @@ import {execute, ExecuteLog,
   PRIZES_TREASURE, PRIZES_RAIDS_1, PRIZES_RAIDS_2,
 } from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
+import {captureMewtwo} from './dowsing-machine'
 import { violatesSpeciesClause, violatesRoomSize } from './battle-raid.utils';
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -210,6 +211,10 @@ const terrainBoss = {
   Oceanic: [{
     species: 'potw-321-var1' // Wailord
   }]
+}
+
+const bossConstraints = {
+  [`${P.Mewtwo}-var1`]: captureMewtwo
 }
 
 const getRaidBoss = (rating: number, location: LocationDoc, charms: string[]): RaidBoss => {
@@ -423,6 +428,19 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       'This raid has expired')
   }
 
+  const userDoc = await db.collection('users').doc(userId).get()
+  const user = userDoc.data() as UserDoc
+
+  if (bossConstraints[raid.boss]) {
+    // Check eligibility
+    const userJoin = new Date(user.lastPokeball['_seconds'] * 1000)
+    const notEligible = captureMewtwo(userJoin, user.currentBadges, userId)
+    if (notEligible) {
+      throw new functions.https.HttpsError('failed-precondition',
+        notEligible.html)
+    }
+  }
+
   const raidPrice = Math.ceil(raid.rating / 2)
   if (species === 'null' && raid.players[userId]) {
     // Leave room
@@ -452,9 +470,6 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   } else if (species === 'null') {
     return 'you are not in this raid but ok'
   }
-
-  const userDoc = await db.collection('users').doc(userId).get()
-  const user = userDoc.data() as UserDoc
 
   if (species === 'first') {
     // Join raid quickly

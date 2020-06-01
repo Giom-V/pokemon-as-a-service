@@ -315,7 +315,7 @@ interface OptCapt {
   html: string
 }
 
-function captureMewtwo(join: Date, badges: string[], userId: string): OptCapt | void {
+export function captureMewtwo(join: Date, badges: string[], userId: string): OptCapt | void {
   if (join > oneWeekAgo) {
     console.error(`User ID ${userId} is trying to get Mewtwo but is a noob.`)
     return {

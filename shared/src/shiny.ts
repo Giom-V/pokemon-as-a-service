@@ -240,11 +240,11 @@ export const SHINY_LIST = [
 export const SHINY_KANTO_EXTRA = [
   // 'potw-010',
   // 'potw-011',
-  'potw-012',
-  'potw-144',
-  'potw-145',
-  'potw-146',
-  // 'potw-150',
+  P.Butterfree,
+  P.Articuno,
+  P.Zapdos,
+  P.Moltres,
+  P.Mewtwo,
   // 'potw-151',
 ]
 
