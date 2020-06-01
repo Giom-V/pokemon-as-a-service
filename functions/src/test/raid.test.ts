@@ -1,0 +1,117 @@
+import test from 'ava'
+import {violatesSpeciesClause, violatesRoomSize} from '../battle-raid.utils'
+import { DbRaid } from '../battle-raid'
+
+// Placeholders,
+const boss = 'potw-001'
+const host = 'placeholder'
+const location = 'US-MTV'
+const locationLabel = 'Mountain View'
+
+const emptyRaid = () => {
+  const raid: DbRaid = {
+    boss,
+    host,
+    location,
+    locationLabel,
+    playerList: [],
+    timestamp: undefined,
+    rating: 1,
+    state: 0,
+    timestampLastUpdated: undefined,
+  }
+  return raid
+}
+
+test('Species Clause - Novel Pkmn', t => {
+  const raid = emptyRaid()
+  t.false(violatesSpeciesClause(raid, 'user123', 'potw-001'))
+})
+
+test('Species Clause - Shiny Pkmn', t => {
+  const raid = emptyRaid()
+  raid.players = {
+    user123: {
+      ldap: 'user123',
+      ready: false,
+      species: 'potw-001',
+    }
+  }
+  t.false(violatesSpeciesClause(raid, 'user456', 'potw-001-shiny'))
+})
+
+test('Species Clause - Replace Pkmn', t => {
+  const raid = emptyRaid()
+  raid.players = {
+    user123: {
+      ldap: 'user123',
+      ready: false,
+      species: 'potw-001',
+    }
+  }
+  t.false(violatesSpeciesClause(raid, 'user123', 'potw-001-var1'))
+})
+
+test('Species Clause - Same Pkmn', t => {
+  const raid = emptyRaid()
+  raid.players = {
+    user123: {
+      ldap: 'user123',
+      ready: false,
+      species: 'potw-001',
+    }
+  }
+  t.true(violatesSpeciesClause(raid, 'user456', 'potw-001'))
+})
+
+test('Species Clause - Variant Pkmn', t => {
+  const raid = emptyRaid()
+  raid.players = {
+    user123: {
+      ldap: 'user123',
+      ready: false,
+      species: 'potw-001',
+    }
+  }
+  t.true(violatesSpeciesClause(raid, 'user456', 'potw-001-var1'))
+})
+
+test('Room Size - First Player', t => {
+  const raid = emptyRaid()
+  t.false(violatesRoomSize(raid, 'user123'))
+})
+
+test('Room Size - Too many players', t => {
+  const raid = emptyRaid()
+  raid.players = {} // Make non-undefined for testing
+  raid.playerList = ['user123', 'user456', 'user789', 'userABC']
+  t.true(violatesRoomSize(raid, 'userDEF'))
+})
+
+test('Room Size - Too many players sans host', t => {
+  const raid = emptyRaid()
+  raid.host = 'user123'
+  raid.players = {} // Make non-undefined for testing
+  raid.playerList = ['user456', 'user789', 'userABC']
+  t.true(violatesRoomSize(raid, 'userDEF'))
+})
+
+test('Room Size - Update selection', t => {
+  const raid = emptyRaid()
+  raid.playerList = ['user123', 'user456', 'user789', 'userABC']
+  t.false(violatesRoomSize(raid, 'userABC'))
+})
+
+test('Room Size - Host updates selection', t => {
+  const raid = emptyRaid()
+  raid.host = 'user123'
+  raid.playerList = ['user123', 'user456', 'user789', 'userABC']
+  t.false(violatesRoomSize(raid, 'user123'))
+})
+
+test('Room Size - Host joins', t => {
+  const raid = emptyRaid()
+  raid.host = 'user123'
+  raid.playerList = ['user456', 'user789', 'userABC']
+  t.false(violatesRoomSize(raid, 'user123'))
+})

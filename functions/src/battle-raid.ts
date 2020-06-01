@@ -1,4 +1,4 @@
-interface DbRaid {
+export interface DbRaid {
   host: string
   players?: {
     [userId: string]: {
@@ -42,6 +42,7 @@ import {execute, ExecuteLog,
   PRIZES_TREASURE, PRIZES_RAIDS_1, PRIZES_RAIDS_2,
 } from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
+import { violatesSpeciesClause, violatesRoomSize } from './battle-raid.utils';
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 
@@ -250,7 +251,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   // Consider six-star raids
   if (rating < 1 || rating > 6) {
     throw new functions.https.HttpsError('failed-precondition',
-        `You cannot create a ${raid.rating}-star raid`)
+        `You cannot create a ${rating}-star raid`)
   }
 
   // Check the last time for the host
@@ -343,6 +344,13 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
   if (raid.host !== userId) {
     throw new functions.https.HttpsError('failed-precondition',
         `You cannot wish when it is not your raid`)
+  }
+
+  const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
+  if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
+    await doc.ref.update({ state: EXPIRED })
+    throw new functions.https.HttpsError('failed-precondition',
+      'This raid has expired')
   }
 
   const ref = db.collection('users').doc(userId)
@@ -460,45 +468,9 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
         `You don't have the item ${item}`)
     }
   
-    const activatedSpeciesClause = Object.entries(raid.players)
-      .filter(([key, plyr]) =>
-        Badge.toSprite(plyr.species) === Badge.toSprite(species) && key !== userId)
-    if (activatedSpeciesClause.length) {
+    if (violatesSpeciesClause(raid, userId, species)) {
       throw new functions.https.HttpsError('failed-precondition',
         `You cannot select species ${species} for this raid (Species Clause)`)
-    }
-  }
-
-
-  /**
-   * Set the room size as a function of rating
-   *   size = rating * 4
-   *  _______________
-   * | RATING | MAX |
-   * |    1   |   4 |
-   * |    2   |   8 |
-   * |    3   |  12 |
-   * |    4   |  16 |
-   * |    5   |  20 |
-   * |________|_____|
-   */
-  const roomSize = raid.rating * 4 -  1 // 3 normal players, 1 host
-  if (raid.players[raid.host]) {
-    // Max size = roomSize + 1
-    if (Object.values(raid.players).length >= roomSize + 1 &&
-        raid.host !== userId &&
-        raid.players[userId] === undefined) {
-      throw new functions.https.HttpsError('failed-precondition',
-        `The raid cannot handle any more players`)
-    }
-  } else {
-    // Max size = roomSize
-    // Do not allow anyone else to join
-    if (Object.values(raid.players).length >= roomSize &&
-        raid.host !== userId &&
-        raid.players[userId] === undefined) {
-      throw new functions.https.HttpsError('failed-precondition',
-        `The raid cannot handle any more players`)
     }
   }
 
@@ -538,6 +510,12 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       }
     }
     const playerList = Object.keys(raid.players)
+    
+    raid.playerList = playerList
+    if (violatesRoomSize(raid, userId)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `The raid cannot handle any more players`)
+    }
 
     await transaction.update(doc.ref, {
       'players': raid.players,
@@ -794,6 +772,9 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
     boss = Badge.toString(badge)
   }
 
+  // Mark as completed to prevent repeatedly running raid past this point
+  await doc.ref.update({ state: COMPLETED })
+
   const prizesMap = {}
   if (result.result === 1) {
     // Award Prizes
@@ -831,7 +812,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
         console.error('Transaction failed', res.reason)
         prizesMap[playerIds[i]] = [
           'Prize allocation failed',
-          res.reason
+          res.reason.toString()
         ]
       }
     })
