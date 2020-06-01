@@ -629,6 +629,16 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       opponentPokemon.speed *= 3
       break;
     }
+    case 6: {
+      opponentPokemon.totalHp *= 16
+      opponentPokemon.currentHp *= 16
+      opponentPokemon.attack *= 4
+      opponentPokemon.spAttack *= 4
+      opponentPokemon.defense *= 5.5
+      opponentPokemon.spDefense *= 5.5
+      opponentPokemon.speed *= 3
+      break;
+    }
   }
 
   const options: BattleOptions = {
@@ -686,6 +696,11 @@ const potentialPrizes = [
     ...PRIZES_TRS_RB, ...PRIZES_TRS_GS,
     ...PRIZES_RAIDS_2],
   /* 5-Star */
+  [...PRIZES_TYPE_GSC_BERRY_B,
+    ...PRIZES_TRS_RB, ...PRIZES_TRS_GS, ...PRIZES_TRS_RSE,
+    ...PRIZES_RAIDS_2
+  ],
+  /* 6-Star */
   [...PRIZES_TYPE_GSC_BERRY_B,
     ...PRIZES_TRS_RB, ...PRIZES_TRS_GS, ...PRIZES_TRS_RSE,
     ...PRIZES_RAIDS_2
