@@ -458,7 +458,7 @@ class GlobalTradeSystem extends PolymerElement {
       if (lfMatches > 1) {
         classList += 'dupeMatches '
       }
-      const heldItemLabel = gtsEntry.heldItem ?
+      const heldItemLabel = (gtsEntry.heldItem && ITEMS[gtsEntry.heldItem]) ?
         ITEMS[gtsEntry.heldItem].label : undefined
       // Create tradeCard entry
       return {...gtsEntry, ...{
