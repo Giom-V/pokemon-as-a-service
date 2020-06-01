@@ -283,7 +283,11 @@ class BattleRaids extends PolymerElement {
         <small>{{stars}} &emsp; &emsp; <b>Type</b>: {{types}}</small><br>
         <small>You are in {{location}}</small><br>
         <small>Hosted by {{host}}@</small><br>
-        <small>Expires at <span class="underline">{{expireDate}}</span></small><br>
+        <small>Expires at
+          <time class="underline" datetime="{{expireDateIso}}">
+            {{expireDate}}
+          </time>
+        </small><br>
         <br><br>
         A raid Pokemon has been found!<br><b id="share">Share</b> this with your teammates:<br>
         <small><a href="/raids?{{raidId}}">
@@ -535,7 +539,9 @@ class BattleRaids extends PolymerElement {
         return data.players[data.host].ldap
       })()
       this.bossSprite = Sprite.pkmn(this.boss)
-      this.expireDate = new Date(data.timestamp.toMillis() + 1000 * 60 * 60 * 24 * 3).toISOString()
+      const expirationDate = new Date(data.timestamp.toMillis() + 1000 * 60 * 60 * 24 * 3)
+      this.expireDate = expirationDate.toLocaleString()
+      this.expireDateIso = expirationDate.toISOString()
       if (data.state === 0 || data.state === 2) {
         const p = Pkmn.get(this.boss)
         this.types = `${p.type1} ${p.type2 ? ` / ${p.type2}` : ''}`
