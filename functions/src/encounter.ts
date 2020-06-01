@@ -2,6 +2,7 @@ import { UserDoc, LocationDoc } from "./db-types";
 import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from "./game-config";
 import { season, location_cron } from "./location";
 import { BadgeId } from "./type-pokemon";
+import * as P from './type-pokemon'
 import { SHINY_LIST } from "./shiny";
 import { Badge } from "./badge";
 
@@ -29,7 +30,7 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
   const list: BadgeId[] = [
-    'potw-010',  // Caterpie
+    P.Caterpie,
     'potw-013',  // Weedle
     'potw-016',  // Pidgey
     'potw-019',  // Rattata
@@ -85,6 +86,7 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
       'potw-263',  // Zigzagoon
       'potw-276',  // Taillow
       'potw-280',  // Ralts
+      P.Makuhita,
     )
   }
 
@@ -104,6 +106,9 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
     }
     if (location.forecast === 'Snow' && hoenn) {
       list.push('potw-361', 'potw-361') // Snorunt
+    }
+    if (location.forecast === 'Sunny' && hoenn) {
+      list.push(P.Seedot, P.Seedot)
     }
     if (location.region === 'Mediterranean') {
       list.push('potw-098', 'potw-098') // Krabby
@@ -244,7 +249,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
 
   if (now.getDay() === 5) {
     // Lapras are available with a greatball or ultraball on Fridays
-    list.push('potw-131')
+    list.push(P.Lapras)
   }
   if (location) {
     if (location.forecast === 'Cloudy') {
@@ -253,6 +258,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
     if (location.forecast === 'Fog') {
       list.push('potw-110', 'potw-110') // Weezing
       list.push('potw-147', 'potw-147') // Dratini
+      if (hoenn) {
+        list.push(P.Swablu, P.Swablu)
+      }
     }
     if (location.forecast === 'Heat Wave') {
       if (johto) {
@@ -265,6 +273,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
     if (location.forecast === 'Snow' && hoenn) {
       list.push('potw-362', 'potw-362') // Glalie
     }
+    if (location.forecast === 'Sunny' && hoenn) {
+      list.push(P.Nuzleaf, P.Nuzleaf)
+    }
     if (location.forecast === 'Thunderstorm') {
       list.push('potw-082', 'potw-082') // Magneton
     }
@@ -273,6 +284,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
     }
     if (location.region === 'Africa / Middle East') {
       list.push('potw-024', 'potw-024') // Arbok
+      if (hoenn) {
+        list.push(P.Numel, P.Numel)
+      }
     }
     if (location.region === 'North America' && hoenn) {
       list.push('potw-311', 'potw-311') // Plusle
@@ -424,6 +438,9 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     if (location.forecast === 'Diamond Dust') {
       list.push('potw-132', 'potw-132') // Ditto
     }
+    if (location.forecast === 'Fog' && hoenn) {
+      list.push(P.Altaria, P.Altaria)
+    }
     if (location.forecast === 'Heat Wave') {
       list.push('potw-126', 'potw-126') // Magmar
     }
@@ -435,6 +452,9 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     }
     if (location.forecast === 'Thunderstorm') {
       list.push('potw-125', 'potw-125') // Electabuzz
+    }
+    if (location.region === 'Africa / Middle East' && hoenn) {
+      list.push(P.Camerupt, P.Camerupt)
     }
     if (location.region === 'Australia / New Zealand' && location.forecast === 'Cloudy') {
       list.push('potw-115', 'potw-115') // Kangaskhan
@@ -773,14 +793,14 @@ const ENCOUNTERS_BUG_CATCHING = (_, now: Date, location?: LocationDoc) => {
 
 const ENCOUNTERS_DIVE = () => {
   const list: BadgeId[] = [
-    'potw-319', // Sharpedo
-    'potw-369', // Relicanth
-    'potw-171', // Lanturn
-    'potw-222', // Corsola
-    'potw-116', // Horsea
-    'potw-120', // Staryu
-    'potw-366', // Clampearl
-    'potw-370', // Luvdisc
+    P.Sharpedo,
+    P.Relicanth,
+    P.Lanturn,
+    P.Corsola,
+    P.Horsea,
+    P.Staryu,
+    P.Clamperl,
+    P.Luvdisc,
   ]
 
   return {
@@ -788,7 +808,7 @@ const ENCOUNTERS_DIVE = () => {
     list,
     guaranteedItem: (species) => {
       const p = Math.random()
-      if (species === 'potw-367') {
+      if (species === P.Clamperl) {
         if (p < 0.125) {
           return 'deepseatooth'
         } else if (p < 0.25) {
@@ -874,7 +894,7 @@ const ENCOUNTERS_NET = (_, __, location?: LocationDoc) => {
   ]
 
   if (location && location.feebas) {
-    list.push('potw-349') // Feebas
+    list.push(P.Feebas)
   }
 
   return {
@@ -882,7 +902,7 @@ const ENCOUNTERS_NET = (_, __, location?: LocationDoc) => {
     list,
     guaranteedItem: (species) => {
       const p = Math.random()
-      if (species === 'potw-349' && p < 0.05) {
+      if (species === P.Feebas && p < 0.05) {
         return 'prismscale'
       }
       if (p < 0.025) {
@@ -924,11 +944,11 @@ export const ENCOUNTERS: EncounterTable = {
   nestball: ENCOUNTERS_NEST,
   netball: ENCOUNTERS_NET,
   repeatball: (user) => {
-    // Don't allow _any_ Pokemon to be recaught
+    // Don't allow just _any_ Pokemon to be recaught
     const invalidList = [
-      'potw-144', 'potw-145', 'potw-146', 'potw-150', 'potw-151',
-      'potw-243', 'potw-244', 'potw-245', 'potw-249', 'potw-250',
-      'potw-251', 'potw-377', 'potw-378', 'potw-379', 'potw-380',
+      P.Articuno, P.Zapdos, P.Moltres, P.Mewtwo, P.Mew,
+      P.Raikou, P.Entei, P.Suicune, P.Lugia, P.Ho_Oh, P.Celebi,
+      'potw-377', 'potw-378', 'potw-379', 'potw-380',
       'potw-381', 'potw-382', 'potw-383', 'potw-384', 'potw-385',
       'potw-386',
     ]
@@ -936,7 +956,7 @@ export const ENCOUNTERS: EncounterTable = {
       badge => SHINY_LIST.includes(Badge.toSimpleString(badge))
     ).filter(
       badge => !invalidList.includes(Badge.toSimpleString(badge))
-    )
+    ).map(x => Badge.toSimpleString(x))
     return {
       shinyMultipler: 3,
       list: validBadges as BadgeId[],
@@ -955,7 +975,7 @@ export const ENCOUNTERS: EncounterTable = {
 
 // 5% chance of finding an item
 export const HOLD_ITEMS = {
-  'potw-007': 'blackglasses',
+  [P.Squirtle]: 'blackglasses',
   'potw-012': 'silverpowder',
   'potw-015': 'poisonbarb',
   'potw-022': 'sharpbeak',
@@ -1016,44 +1036,44 @@ export const HOLD_ITEMS = {
   'potw-232': 'pomeg',
   'potw-233': 'upgrade',
   'potw-238': 'kelpsy',
-  'potw-261': 'pecha',
-  'potw-262': 'pecha',
-  'potw-263': 'oran',
-  'potw-264': 'aspear',
-  'potw-267': 'silverpowder',
-  'potw-269': 'silverpowder',
-  'potw-284': 'silverpowder',
-  'potw-293': 'chesto',
-  'potw-294': 'chesto',
-  'potw-295': 'chesto',
-  'potw-300': 'leppa',
-  'potw-301': 'leppa',
-  'potw-304': 'hardstone',
-  'potw-305': 'hardstone',
-  'potw-306': 'hardstone',
-  'potw-315': 'poisonbarb',
+  [P.Poochyena]: 'pecha',
+  [P.Mightyena]: 'pecha',
+  [P.Zigzagoon]: 'oran',
+  [P.Linoone]: 'aspear',
+  [P.Beautifly]: 'silverpowder',
+  [P.Dustox]: 'silverpowder',
+  [P.Masquerain]: 'silverpowder',
+  [P.Whismur]: 'chesto',
+  [P.Loudred]: 'chesto',
+  [P.Exploud]: 'chesto',
+  [P.Skitty]: 'leppa',
+  [P.Delcatty]: 'leppa',
+  [P.Aron]: 'hardstone',
+  [P.Lairon]: 'hardstone',
+  [P.Aggron]: 'hardstone',
+  [P.Roselia]: 'poisonbarb',
   'potw-316': 'bigpearl',
   'potw-317': 'bigpearl',
-  'potw-319': 'deepseascale',
-  'potw-322': 'rawst',
-  'potw-323': 'rawst',
+  [P.Sharpedo]: 'deepseascale',
+  [P.Numel]: 'rawst',
+  [P.Camerupt]: 'rawst',
   'potw-327': 'chesto',
   'potw-328': 'softsand',
-  'potw-331': 'poisonbarb',
-  'potw-332': 'poisonbarb',
+  [P.Cacnea]: 'poisonbarb',
+  [P.Cacturne]: 'poisonbarb',
   'potw-337': 'moonstone',
   'potw-338': 'sunstone',
-  'potw-351': 'mysticwater',
+  [P.Milotic]: 'mysticwater',
   'potw-352': 'persim',
   'potw-353': 'spelltag',
   'potw-354': 'spelltag',
   'potw-355': 'spelltag',
   'potw-356': 'spelltag',
-  'potw-362': 'nevermeltice',
-  'potw-366': 'blueshard',
-  'potw-367': 'pearl',
-  'potw-369': 'greenshard',
-  'potw-370': 'heartscale',
+  [P.Glalie]: 'nevermeltice',
+  // 'potw-366': 'blueshard',
+  [P.Clamperl]: 'pearl',
+  [P.Relicanth]: 'greenshard',
+  [P.Luvdisc]: 'heartscale',
   'potw-373': 'dragonscale',
   'potw-376': 'metalcoat',
   'potw-385': 'starpiece',
