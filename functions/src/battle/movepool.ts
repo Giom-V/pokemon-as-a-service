@@ -1907,20 +1907,23 @@ export const Movepool: Movepool = {
     onAfterMove: nop,
     onBeforeMove: function(_, target, move) {
       const p = Math.random()
-      if (p < 0.33) {
-        // Much effective
-        move.power *= 2.5
-      } else if (p < 0.067) {
-        // Meh
-        move.power *= 0.67
+      if (p < 0.4) {
+        // Bad
+        move.power *= 0.5;
+      } else if (p < 0.7) {
+        // Mediocre
+        move.power *= 1;
+      } else if (p < 0.8) {
+        // Good
+        move.power *= 1.5;
       } else {
         // Whoops
-        move.failed = true
-        const log = logDamage(target, -target.totalHp / 8)
-        log.add(`${target.species} was healed from the present`)
-        return log
+        move.failed = true;
+        const log = logDamage(target, -target.totalHp / 4);
+        log.add(`${target.species} was healed from the present`);
+        return log;
       }
-      return { msg: [] }
+      return {msg: []};
     }
   },
   Protect: {
