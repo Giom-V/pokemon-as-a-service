@@ -5,26 +5,10 @@ import { Badge } from './badge'
 import { UserDoc } from './db-types';
 import { randomItem } from './utils';
 import * as Pkmn from './pokemon'
+import { tradeEvolutionsMap, validNoOps, tradeEvolution } from './gts.utils';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
-const Utils = require('./utils')
-
-const MAX_USER_TRADES = 4
-
-type ItemBasedFunction = (item: string) => string
-
-interface TradeEvolution {
-  badge: string | ItemBasedFunction,
-  name1: string,
-  name2: string | ItemBasedFunction,
-  consumesItem?: boolean,
-  valid: (item: string, time?: number) => boolean
-}
-
-interface TradeEvolutionMap {
-  [key: string]: TradeEvolution
-}
 
 interface GtsQueryEntry {
   lookingForId: string
@@ -46,93 +30,7 @@ interface GtsEntry {
   stale: boolean,
 }
 
-const tradeEvolutionsMap: TradeEvolutionMap = {
-  'potw-061': {
-    badge: 'potw-186',
-    name1: 'Poliwhirl',
-    name2: 'Politoed',
-    consumesItem: true,
-    valid: (item) => {return item === 'kingsrock'}
-  },
-  'potw-064': {
-    badge: 'potw-065',
-    name1: 'Kadabra',
-    name2: 'Alakazam',
-    valid: (item) => {return item !== 'everstone'}
-  },
-  'potw-067': {
-    badge: 'potw-068',
-    name1: 'Machoke',
-    name2: 'Machamp',
-    valid: (item) => {return item !== 'everstone'}
-  },
-  'potw-075': {
-    badge: 'potw-076',
-    name1: 'Graveler',
-    name2: 'Golem',
-    valid: (item) => {return item !== 'everstone'}
-  },
-  'potw-079': {
-    badge: 'potw-199',
-    name1: 'Slowpoke',
-    name2: 'Slowking',
-    consumesItem: true,
-    valid: (item) => {return item === 'kingsrock'}
-  },
-  'potw-093': {
-    badge: 'potw-094',
-    name1: 'Haunter',
-    name2: 'Gengar',
-    valid: (item) => {return item !== 'everstone'}
-  },
-  'potw-095': {
-    badge: 'potw-208',
-    name1: 'Onix',
-    name2: 'Steelix',
-    consumesItem: true,
-    valid: (item) => {return item === 'metalcoat'}
-  },
-  'potw-117': {
-    badge: 'potw-230',
-    name1: 'Seadra',
-    name2: 'Kingdra',
-    consumesItem: true,
-    valid: (item) => {return item === 'dragonscale'}
-  },
-  'potw-123': {
-    badge: 'potw-212',
-    name1: 'Scyther',
-    name2: 'Scizor',
-    consumesItem: true,
-    valid: (item) => {return item === 'metalcoat'}
-  },
-  'potw-137': {
-    badge: 'potw-233',
-    name1: 'Porygon',
-    name2: 'Porygon2',
-    consumesItem: true,
-    valid: (item) => {return item === 'upgrade'}
-  },
-  'potw-366': {
-    badge: (item) => {
-      if (item === 'deepseatooth') {
-        return 'potw-367'
-      }
-      return 'potw-368'
-    },
-    name1: 'Clampearl',
-    name2: (item) => {
-      if (item === 'deepseatooth') {
-        return 'Huntail'
-      }
-      return 'Gorebyss'
-    },
-    consumesItem: true,
-    valid: (item) => {
-      return item === 'deepseatooth' || item === 'deepseascale'
-    }
-  },
-}
+const MAX_USER_TRADES = 4
 
 const rebuildCache = async () => {
   try {
@@ -367,22 +265,6 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
       `User already has ${MAX_USER_TRADES} open trades`)
   }
 
-  // Check no-op
-  const validNoOps = [
-    'potw-201', // Unown
-    'potw-067', // Machoke
-    'potw-093', // Haunter
-    'potw-075', // Graveler
-    'potw-064', // Kadabra
-    'potw-061', // Poliwhirl
-    'potw-079', // Slowpoke
-    'potw-123', // Scyther
-    'potw-095', // Onix
-    'potw-117', // Seadra
-    'potw-137', // Porygon
-    'potw-366', // Clampearl
-  ]
-
   if (!validNoOps.includes(Badge.toSimpleString(speciesId)) &&
       Badge.toSimpleString(speciesId) === Badge.toSimpleString(lookingForId)) {
     // No-op trade
@@ -514,39 +396,27 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     const sellerAdventureLog = await transaction.get(sellerRef.collection('adventureLog').doc('gts'))
 
     let merchantItemToAdd = heldItem
-    const merchantIndex = Badge.indexOfExactSpecies(merchantCurrentBadges, seekingPkmn)
+    // const merchantIndex = Badge.indexOfExactSpecies(merchantCurrentBadges, seekingPkmn)
+    const merchantIndex = merchantCurrentBadges.indexOf(tradeSpeciesId)
     if (merchantIndex <= -1) {
-      console.log(tradeId, seekingPkmn, merchantCurrentBadges)
+      console.log(tradeId, tradeSpeciesId, seekingPkmn, merchantCurrentBadges)
       throw new functions.https.HttpsError('unavailable', `Buyer does not have this Pokemon ${seekingPkmn}, -1`);
     }
     const [merchantBadgeId] = merchantCurrentBadges.splice(merchantIndex, 1)
-    if (tradeEvolutionsMap[Badge.toSimpleString(offeredPkmn)] &&
-        tradeEvolutionsMap[Badge.toSimpleString(offeredPkmn)].valid(heldItem)) {
+    const buyerEvolution = tradeEvolution(offeredPkmn, heldItem)
+    if (buyerEvolution) {
       // Evolve Pokemon first
-      const tradeEvoDetails = tradeEvolutionsMap[Badge.toSimpleString(offeredPkmn)]
-      const merchantBadge = (() => {
-        if (typeof tradeEvoDetails.badge === 'string') {
-          return Badge.toBadge(tradeEvoDetails.badge)
-        }
-        return Badge.toBadge(tradeEvoDetails.badge(heldItem))
-      })()
-      const merchantBadgeName = (() => {
-        if (typeof tradeEvoDetails.name2 === 'string') {
-          return Badge.toBadge(tradeEvoDetails.name2)
-        }
-        return Badge.toBadge(tradeEvoDetails.name2(heldItem))
-      })()
       const offeredBadge = Badge.toBadge(offeredPkmn)
-      offeredBadge.id = merchantBadge.id
+      offeredBadge.id = buyerEvolution.badgeId
       merchantCurrentBadges.push(Badge.toString(offeredBadge))
-      html += `Instead of receiving ${tradeEvoDetails.name1}, a ${merchantBadgeName} arrived.<br>`
-      if (tradeEvoDetails.consumesItem) {
+      html += `Instead of receiving ${buyerEvolution.name1}, a ${buyerEvolution.name2} arrived.<br>`
+      if (buyerEvolution.consumesItem) {
         merchantItemToAdd = undefined
       }
       console.log(`${tradeId} - Evolving other Pokemon as it arrives`)
       // Push to items database
       const itemEntry: ItemEntry = {
-        item: tradeEvoDetails.consumesItem ? heldItem : 'Link Cable',
+        item: buyerEvolution.consumesItem ? heldItem : 'Link Cable',
         userId,
         offeredPkmn,
         timestamp: FieldValue.serverTimestamp(),
@@ -562,10 +432,6 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       } catch (e) {
         console.warn('User does not have an adventure log')
       }
-    } else if (tradeEvolutionsMap[Badge.toSimpleString(offeredPkmn)]) {
-      console.log(`${tradeId} - ${offeredPkmn} is in the evolution map, ` +
-        `but is not a candidate to evolve. (${heldItem})`)
-      merchantCurrentBadges.push(offeredPkmn)
     } else {
       merchantCurrentBadges.push(offeredPkmn)
     }
@@ -588,27 +454,12 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
     // Grant the other user a badge
     sellerCurrentBadges.splice(sellerCurrentBadges.indexOf(offeredPkmn), 1)
-
-    if (tradeEvolutionsMap[Badge.toSimpleString(seekingPkmn)] &&
-        tradeEvolutionsMap[Badge.toSimpleString(seekingPkmn)].valid(undefined)) {
-      // Evolve Pokemon first
-      const tradeEvoDetails = tradeEvolutionsMap[Badge.toSimpleString(seekingPkmn)]
-      const sellerBadge = (() => {
-        if (typeof tradeEvoDetails.badge === 'string') {
-          return Badge.toBadge(tradeEvoDetails.badge)
-        }
-        return Badge.toBadge(tradeEvoDetails.badge(heldItem))
-      })()
-      const sellerBadgeName = (() => {
-        if (typeof tradeEvoDetails.name2 === 'string') {
-          return Badge.toBadge(tradeEvoDetails.name2)
-        }
-        return Badge.toBadge(tradeEvoDetails.name2(heldItem))
-      })()
+    const sellerEvolution = tradeEvolution(seekingPkmn, undefined)
+    if (sellerEvolution) {
       const seekingBadge = Badge.toBadge(seekingPkmn)
-      seekingBadge.id = sellerBadge.id
+      seekingBadge.id = sellerEvolution.badgeId
       sellerCurrentBadges.push(Badge.toString(seekingBadge))
-      html += `While you sent a ${tradeEvoDetails.name1}, ${sellerBadgeName} arrived instead.<br>`
+      html += `While you sent a ${sellerEvolution.name1}, ${sellerEvolution.name2} arrived instead.<br>`
       console.log(`${tradeId} Evolving your Pokemon as it leaves`)
       // Push to items database
       const itemEntry: ItemEntry = {
