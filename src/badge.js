@@ -22,7 +22,15 @@ export class Badge {
         return badge;
     }
     static toLabel(key) {
-        return `${Pkmn.get(key).species} ${Badge.toExtraLabel(key)}`;
+        const species = Pkmn.get(key);
+        if (!species) {
+            return undefined;
+        }
+        let speciesName = Pkmn.get(key).species;
+        if (Badge.toExtraLabel(key)) {
+            speciesName += ` ${Badge.toExtraLabel(key)}`;
+        }
+        return speciesName;
     }
     static toExtraLabel(id) {
         const badge = Badge.toBadge(id);
@@ -73,7 +81,7 @@ export class Badge {
         return false;
     }
     static containsExactSpecies(badgeList, speciesString) {
-        return Badge.countOfExactSpecies(badgeList, speciesString) > 0;
+        return Badge.exactSpecies(badgeList, speciesString).length > 0;
     }
     static indexOfSpecies(badgeList, speciesString) {
         const species = Badge.toBadge(speciesString);
@@ -86,26 +94,37 @@ export class Badge {
         }
         return -1;
     }
-    static indexOfExactSpecies(badgeList, speciesString) {
+    static exactSpecies(badgeList, speciesString) {
+        // Prefers exact searches but will be fuzzy
+        let count = [];
         const species = Badge.toBadge(speciesString);
-        for (let i = 0; i < badgeList.length; i++) {
-            const badgeString = badgeList[i];
+        badgeList.forEach((badgeString, index) => {
             const badge = Badge.toBadge(badgeString);
             if (species.form.length > 0 && species.form !== badge.form) {
-                continue;
+                return;
             }
             if (species.variant && species.variant !== badge.variant) {
-                continue;
+                return;
             }
             if (species.id === badge.id && species.shiny === badge.shiny) {
-                return i;
+                count.push(index);
+                return;
             }
             if (speciesString === Badge.toSimpleString(badgeString)) {
-                return i;
+                count.push(index);
+                return;
             }
             if (speciesString === badgeString) {
-                return i;
+                count.push(index);
+                return;
             }
+        });
+        return count;
+    }
+    static indexOfExactSpecies(badgeList, speciesString) {
+        const speciesIndices = Badge.exactSpecies(badgeList, speciesString);
+        if (speciesIndices.length) {
+            return speciesIndices[0];
         }
         return -1;
     }
@@ -122,31 +141,7 @@ export class Badge {
         return count;
     }
     static countOfExactSpecies(badgeList, speciesString) {
-        // Prefers exact searches but will be fuzzy
-        let count = 0;
-        const species = Badge.toBadge(speciesString);
-        for (const badgeString of badgeList) {
-            const badge = Badge.toBadge(badgeString);
-            if (species.form.length > 0 && species.form !== badge.form) {
-                continue;
-            }
-            if (species.variant && species.variant !== badge.variant) {
-                continue;
-            }
-            if (species.id === badge.id && species.shiny === badge.shiny) {
-                count++;
-                continue;
-            }
-            if (speciesString === Badge.toSimpleString(badgeString)) {
-                count++;
-                continue;
-            }
-            if (speciesString === badgeString) {
-                count++;
-                continue;
-            }
-        }
-        return count;
+        return Badge.exactSpecies(badgeList, speciesString).length;
     }
     static setOfSpecies(badgeList, speciesString) {
         const set = new Set();

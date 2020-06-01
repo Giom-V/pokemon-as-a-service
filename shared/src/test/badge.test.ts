@@ -97,6 +97,14 @@ test('Badge.indexOfExactSpecies', t => {
     ['potw-145', 'potw-145-shiny-var1', 'potw-145-var1', 'potw-146'],
     'potw-145-shiny'
   ))
+  t.is(2, Badge.indexOfExactSpecies(
+    ['potw-184', 'potw-185', 'potw-185-shiny', 'potw-185-var1', 'potw-185-shiny'],
+    'potw-185-shiny'
+  ))
+  t.is(1, Badge.indexOfExactSpecies(
+    ['potw-184', 'potw-185-shiny', 'potw-185', 'potw-185-var1', 'potw-185-shiny'],
+    'potw-185'
+  ))
 
   t.is(-1, Badge.indexOfExactSpecies(['potw-002', 'potw-001'], 'potw-001-shiny'))
   t.is(-1, Badge.indexOfExactSpecies(['potw-002', 'potw-002-shiny'], 'potw-001'))
