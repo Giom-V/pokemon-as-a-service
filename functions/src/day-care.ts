@@ -242,7 +242,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
 
   const userRef = db.collection('users').doc(userId)
   const userDoc = await userRef.get()
-  let {items, currentBadges, eggs, hiddenItemsFound} = userDoc.data()
+  let {items, currentBadges, hiddenItemsFound} = userDoc.data()
   if (!currentBadges.includes(speciesId)) {
     throw new functions.https.HttpsError('not-found', 'You do not have that Pokemon.')
   }
@@ -375,13 +375,21 @@ exports.daycare = functions.https.onCall(async (data, context) => {
       .collection('adventureLog').doc('dayCare').get()
     record.timestamp = new Date().getTime()
     if (adventureLog.exists) {
-      await adventureLog.ref.update({
-        daycare: FieldValue.arrayUnion(record)
-      })
+      try {
+        await adventureLog.ref.update({
+          daycare: FieldValue.arrayUnion(record)
+        })
+      } catch (e) {
+        html += `Cannot update adventure log: ${e}<br>`
+      }
     } else {
-      await adventureLog.ref.set({
-        daycare: await getDayCareHistory(userId)
-      })
+      try {
+        await adventureLog.ref.set({
+          daycare: await getDayCareHistory(userId)
+        })
+      } catch (e) {
+        html += `Cannot set adventure log: ${e}<br>`
+      }
     }
     await db.runTransaction(async transaction => {
       const user = await transaction.get(userDoc.ref)
