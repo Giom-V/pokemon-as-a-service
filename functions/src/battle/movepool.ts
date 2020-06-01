@@ -1246,7 +1246,9 @@ export const Movepool: Movepool = {
     power: 1,
     type: 'Steel',
     onBeforeMove: function(caster, target, move) {
-      move.power *= target.speed / caster.speed / 1.5
+      // Cannot exceed 3x
+      const multiplier = Math.min(target.speed / caster.speed / 1.5, 3)
+      move.power *= multiplier
       return { msg: [] }
     },
     onAfterMove: nop,
