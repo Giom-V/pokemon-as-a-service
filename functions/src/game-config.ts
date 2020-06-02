@@ -33,11 +33,12 @@ export const DITTOS = {
   'NKWk2SSzfDR1GBuw5Gte': 'Mudkip',
 }
 
-export const GROUP_BADGE_ID = 93 // Haunter
+export const GROUP_BADGE_ID = 94 // Gengar
 
 export const MAIL_BADGES = {
   'potw-092': 'Gastly',
   'potw-093': 'Haunter',
+  'potw-094': 'Gengar',
 }
 
 let _sudowoodoArray = []

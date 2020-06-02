@@ -8,6 +8,7 @@ import { ItemEntry } from './items';
 import * as Pkmn from './pokemon'
 import { EggGroup } from './pokemon'
 import { randomItem } from './utils';
+import * as P from './type-pokemon'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -26,7 +27,7 @@ function merge(result1: BreedState, result2: BreedState): BreedState {
   return 'MOTHER-LIKE'
 }
 
-function getEggBase(eggBase: string | string[]) {
+function getEggBase(eggBase: string | string[]): string {
   if (Array.isArray(eggBase)) {
     return randomItem(eggBase)
   }
@@ -220,6 +221,10 @@ export async function getDayCareHistory(userId) {
 
 exports.daycare = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
+  if (!data) {
+    throw new functions.https.HttpsError('not-found',
+      'No data was provided')
+  }
   const {speciesId} = data
   const item = data.heldItem
   let html = ''
@@ -412,18 +417,18 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     return getEggBase(mother.eggBase)
   })()
 
-  if (!specials.shiny &&
-      SHINY_LIST.includes(eggSpecies) &&
-      Math.random() < SHINY_RATE(hiddenItemsFound)) {
-    specials.shiny = true
-  }
-  // BREEDING CLUB SPECIAL - 3x increase to be shiny
-  // Cleffa and Igglybuff
-  if ((eggSpecies === 173 || eggSpecies === 174) &&
-      !specials.shiny &&
-      SHINY_LIST.includes(eggSpecies) &&
-      (Math.random() / 3) < SHINY_RATE(hiddenItemsFound)) {
-   specials.shiny = true
+  if (!specials.shiny && SHINY_LIST.includes(eggSpecies)) {
+    // BREEDING CLUB SPECIAL - 3x increase to be shiny
+    // Togepi and Pichu
+    if (eggSpecies === P.Togepi || eggSpecies === P.Pichu) {
+      if ((Math.random() / 3) < SHINY_RATE(hiddenItemsFound)) {
+        specials.shiny = true
+      }
+    } else {
+      if (Math.random() < SHINY_RATE(hiddenItemsFound)) {
+        specials.shiny = true
+      }
+    }
   }
 
   if (!eggSpecies) {
