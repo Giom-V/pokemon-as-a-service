@@ -5051,7 +5051,7 @@ export const datastore: PokemonData = {
     ],
     novelMoves: [[],
       ['Iron Tail'],
-    ]
+    ],
     "spAttack": 115,
     "spDefense": 90,
     "hp": 90,
@@ -5126,7 +5126,7 @@ export const datastore: PokemonData = {
     ],
     novelMoves: [[],
       ['Superpower']
-    ]
+    ],
     "spAttack": 60,
     "spDefense": 80,
     "hp": 100,
@@ -5698,7 +5698,7 @@ export const datastore: PokemonData = {
     ],
     novelMoves: [[],
       ['X-Scissor']
-    ]
+    ],
     "spAttack": 35,
     "spDefense": 65,
     "hp": 65,

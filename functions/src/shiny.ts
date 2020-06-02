@@ -1,3 +1,5 @@
+import * as P from './type-pokemon'
+
 export const SHINY_LIST_KANTO = [
   'potw-001',  // Bulbasaur
   'potw-002',  // Ivysaur
@@ -145,6 +147,9 @@ export const SHINY_LIST_KANTO = [
 ]
 
 export const SHINY_LIST_JOHTO = [
+  P.Chikorita, P.Bayleef, P.Meganium,
+  P.Cyndaquil, P.Quilava, P.Typhlosion,
+  P.Totodile, P.Croconaw, P.Feraligatr,
   'potw-161',  // Sentret
   'potw-162',  // Furret
   'potw-163',  // Hoothoot
@@ -236,25 +241,21 @@ export const SHINY_LIST = [
 // Need to be marked to show up in the Pokedex
 // Also used for syncing to Teams badges
 export const SHINY_KANTO_EXTRA = [
-  // 'potw-010',
-  // 'potw-011',
-  'potw-012',
-  'potw-144',
-  'potw-145',
-  'potw-146',
-  // 'potw-150',
-  // 'potw-151',
+  // 'potw-010', // 'potw-011',
+  P.Butterfree,
+  P.Articuno, P.Zapdos, P.Moltres,
+  P.Mewtwo, // 'potw-151',
 ]
 
 export const SHINY_JOHTO_EXTRA = [
-  'potw-152', 'potw-153', 'potw-154',
-  'potw-155', 'potw-156', 'potw-157',
-  'potw-158', 'potw-159', 'potw-160',
   'potw-243', 'potw-244', 'potw-245',
   //'potw-249', 'potw-250', 'potw-251',
 ]
 
 export const SHINY_HOENN_EXTRA = [
+  P.Treecko, P.Grovyle, P.Sceptile, P.Torchic, P.Combusken,
+  P.Blaziken, P.Mudkip, P.Marshtomp, P.Swampert, P.Gardevoir,
+  P.Glalie,
   'potw-279', 'potw-306', 'potw-357', 'potw-262', 'potw-332',
   'potw-315', 'potw-286', 'potw-295', 'potw-289', 'potw-321'
 ]
