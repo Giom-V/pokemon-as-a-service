@@ -4133,6 +4133,9 @@ export const datastore = {
             'Calm Mind',
             'Agility',
         ],
+        novelMoves: [[],
+            ['Brick Break', 'Thunder', 'Shadow Ball']
+        ],
         "spDefense": 90,
         "spAttack": 154,
         "move": "Psychic",
@@ -9449,11 +9452,14 @@ export const get = (id) => {
         return undefined;
     const baseDoc = Object.assign({}, datastore[lookup]); // Clone
     if (badge.variant) {
-        if (Array.isArray(baseDoc.move)) {
+        if (baseDoc.novelMoves && Array.isArray(baseDoc.move)) {
             baseDoc.move = [...baseDoc.move, ...baseDoc.novelMoves[badge.variant]];
         }
-        else {
+        else if (baseDoc.novelMoves && typeof baseDoc.move === 'string') {
             baseDoc.move = [baseDoc.move, ...baseDoc.novelMoves[badge.variant]];
+        }
+        else {
+            console.error('No novel moves for', id);
         }
     }
     if (badge.id === 12 && badge.shiny) {
