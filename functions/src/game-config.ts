@@ -116,3 +116,11 @@ export const gameConfigLoad = (async () => {
 
   console.log('Database keys loaded into function configuration')
 })()
+
+export const adminIds = [
+  'veXJXuNwZ7RsUXV6tQqWjboQOy03' // fleker@
+]
+
+export const isAdmin = (uid: string) => {
+  return adminIds.includes(uid)
+}

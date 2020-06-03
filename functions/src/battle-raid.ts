@@ -32,7 +32,7 @@ import { Badge } from './badge';
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
 import { UserDoc, LocationDoc, PokemonDoc } from './db-types';
-import { SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './game-config';
+import { SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, isAdmin } from './game-config';
 import { Movepool } from './battle/movepool';
 import { Inventory } from './battle/inventory';
 import {Pokemon} from './battle/types'
@@ -114,7 +114,7 @@ const bosses = [
   },/* {
     species: 'potw-010', // Caterpie
     novelMoves: ['Electroweb']
-  } */]
+  } */],
 ]
 
 const regionBoss = {
@@ -214,7 +214,7 @@ const terrainBoss = {
 }
 
 const bossConstraints = {
-  [`${P.Mewtwo}-var1`]: captureMewtwo
+  [`${P.Mewtwo}-shiny-var1`]: captureMewtwo
 }
 
 const getRaidBoss = (rating: number, location: LocationDoc, charms: string[]): RaidBoss => {
@@ -256,10 +256,17 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   const host = context.auth.uid
   const {rating} = data
 
-  // Consider six-star raids
-  if (rating < 1 || rating > 6) {
-    throw new functions.https.HttpsError('failed-precondition',
-        `You cannot create a ${rating}-star raid`)
+  if (isAdmin(host)) {
+    // Consider special six-star raids
+    if (rating < 1 || rating > 6) {
+      throw new functions.https.HttpsError('failed-precondition',
+          `You cannot create a ${rating}-star raid`)
+    }
+  } else {
+    if (rating < 1 || rating > 5) {
+      throw new functions.https.HttpsError('failed-precondition',
+          `You, yes you specifically, cannot create a ${rating}-star raid`)
+    }
   }
 
   // Check the last time for the host
@@ -434,7 +441,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   if (bossConstraints[raid.boss]) {
     // Check eligibility
     const userJoin = new Date(user.lastPokeball['_seconds'] * 1000)
-    const notEligible = captureMewtwo(userJoin, user.currentBadges, userId)
+    const notEligible = bossConstraints[raid.boss](userJoin, user.currentBadges, userId)
     if (notEligible) {
       throw new functions.https.HttpsError('failed-precondition',
         notEligible.html)
@@ -469,6 +476,11 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     return 'ok'
   } else if (species === 'null') {
     return 'you are not in this raid but ok'
+  }
+
+  if (violatesRoomSize(raid, userId)) {
+    throw new functions.https.HttpsError('failed-precondition',
+      `Precheck: The raid cannot handle any more players`)
   }
 
   if (species === 'first') {
@@ -518,6 +530,16 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     const doc = await transaction.get(db.collection('raids').doc(raidId))
     const raid = doc.data() as DbRaid
 
+    // Check room size in transaction
+    const playerList = Object.keys(raid.players)
+    raid.playerList = playerList
+
+    if (violatesRoomSize(raid, userId)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `The raid cannot handle any more players`)
+    }
+
+    // Join the room!
     if (item) {
       raid.players[userId] = {
         species, item, ready, ldap: user.ldap,
@@ -526,13 +548,6 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       raid.players[userId] = {
         species, ready, ldap: user.ldap,
       }
-    }
-    const playerList = Object.keys(raid.players)
-    
-    raid.playerList = playerList
-    if (violatesRoomSize(raid, userId)) {
-      throw new functions.https.HttpsError('failed-precondition',
-        `The raid cannot handle any more players`)
     }
 
     await transaction.update(doc.ref, {
