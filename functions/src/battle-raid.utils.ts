@@ -31,7 +31,13 @@ export const violatesRoomSize = (raid: DbRaid, userId: string) => {
   if (raid.host === userId) return false
   if (raid.players === undefined) return false
   if (raid.players[userId] !== undefined) return false
-  const roomSize = raid.rating * 4 - 1
+  const roomSize = (() => {
+    if (raid.playerList.includes(raid.host)) {
+      return raid.rating * 4 // Enable last slot
+    } else {
+      return raid.rating * 4 - 1 // Prevent taking of last slot
+    }
+  })()
   if (raid.playerList.length >= roomSize) return true
   return false
 }

@@ -96,6 +96,14 @@ test('Room Size - Too many players sans host', t => {
   t.true(violatesRoomSize(raid, 'userDEF'))
 })
 
+test('Room Size - Too many players but there is the host', t => {
+  const raid = emptyRaid()
+  raid.host = 'user123'
+  raid.players = {} // Make non-undefined for testing
+  raid.playerList = ['user123', 'user456', 'user789']
+  t.false(violatesRoomSize(raid, 'userABC'))
+})
+
 test('Room Size - Update selection', t => {
   const raid = emptyRaid()
   raid.playerList = ['user123', 'user456', 'user789', 'userABC']
