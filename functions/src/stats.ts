@@ -159,21 +159,21 @@ async function getItemHistoryStats(date) {
 }
 
 async function getLotteryStats() {
-  const lotterySnapshot = []
+  const lotterySnapshot: Promise<FirebaseFirestore.DocumentSnapshot<FirebaseFirestore.DocumentData>>[] = []
   for (let i = 0; i < 7; i++) {
     // Add each day of last week
     const date = new Date(Date.now() - 1000 * 60 * 60 * 24 * i)
     const lottoDbId = date.toISOString().substr(0, 10)
     lotterySnapshot.push(db.collection('lottery').doc(lottoDbId).get())
   }
-  await Promise.all(lotterySnapshot)
+  const lotteryData = await Promise.all(lotterySnapshot)
   let tDraws = 0
   let tMatches = 0
   let tSum = 0
   let tGrandPrizes = 0
   const wauSet = new Set()
 
-  lotterySnapshot.forEach((doc) => {
+  lotteryData.forEach((doc) => {
     const {draws, matches, sum, grandPrizes} = doc.data();
     if (draws) {
       tDraws += draws.length
