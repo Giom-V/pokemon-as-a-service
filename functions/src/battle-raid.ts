@@ -290,7 +290,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   const hostData = hostDoc.data() as UserDoc
   if (!hostData.hiddenItemsFound.includes(POKEDOLL)) {
     throw new functions.https.HttpsError('failed-precondition',
-      'To host raids you must first have a transit pass')
+    'To host raids you must first have a transit pass')
   }
 
   // Get player current location
@@ -324,12 +324,23 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     shinyCharm: hostData.hiddenItemsFound.includes(SHINY_CHARM),
     state: CREATED
   }
-  const raidId = await db.collection('raids').add(entry)
   // Give raid pass
   await db.runTransaction(async transaction => {
     // Raid pass
     const ref = db.collection('users').doc(host)
     const user = await transaction.get(ref)
+
+    // Check against a `lastRaidDate` field to prevent someone from
+    // creating too many raids at the same time
+    if (user.data().lastRaidDate) {
+      const timeDiff = Date.now() - hostData.lastRaidDate
+      const minutes = Math.ceil((cooldown - timeDiff) / 60) // Seconds -> minutes
+      if (timeDiff < cooldown) {
+        throw new functions.https.HttpsError('failed-precondition', 
+          `You've been raiding too much. Try again later: ${minutes} minutes difference.`)
+      }
+    }
+
     const {items} = user.data()
     if (items.raidpass && items.raidpass > 10) {
       items.raidpass++
@@ -338,8 +349,12 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     } else {
       items.raidpass = 1
     }
-    await transaction.update(ref, {items})
+    const lastRaidDate = Date.now()
+    await transaction.update(ref, {items, lastRaidDate})
   })
+
+  const raidId = await db.collection('raids').add(entry)
+
   return {
     raidId: raidId.id,
     boss
@@ -483,6 +498,13 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       `Precheck: The raid cannot handle any more players`)
   }
 
+  if (userId !== raid.host && !(userId in raid.players)) {
+    if ('raidpass' in user.items && items.raidpass < raidPrice) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `Precheck - You do not have the necessary ${raidPrice} number of raid passes`)
+    }
+  }
+
   if (species === 'first') {
     // Join raid quickly
     species = user.currentBadges[0]
@@ -502,27 +524,6 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('failed-precondition',
         `You cannot select species ${species} for this raid (Species Clause)`)
     }
-  }
-
-  // Check for raid passes - Final check
-  if (userId !== raid.host && !(userId in raid.players)) {
-    await db.runTransaction(async transaction => {
-      // Raid pass
-      const ref = db.collection('users').doc(userId)
-      const user = await transaction.get(ref)
-      const {items} = user.data()
-      if (!('raidpass' in items)) {
-        // This player has not even conceived of raid passes yet
-        // Allow them to participate with backwards compat
-        items.raidpass = 5 - raidPrice // Give them some to start with
-      } else if (items.raidpass >= raidPrice) {
-        items.raidpass -= raidPrice
-      } else {
-        throw new functions.https.HttpsError('failed-precondition',
-          `You do not have the necessary ${raidPrice} number of raid passes`)
-      }
-      await transaction.update(ref, {items})
-    })
   }
 
   await db.runTransaction(async transaction => {
@@ -556,6 +557,43 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       timestampLastUpdated: FieldValue.serverTimestamp()
     })
   })
+
+  // Check for raid passes - Final check
+  // Note: It might be possible that a player can join a raid for free
+  //   if they lose all their raid passes and throw the error
+  //   below but they're already in the list (or if they throw)
+  //   a transaction error.
+  if (userId !== raid.host && !(userId in raid.players)) {
+    await db.runTransaction(async transaction => {
+      // Raid pass
+      const ref = db.collection('users').doc(userId)
+      const user = await transaction.get(ref)
+      const {items} = user.data()
+      if (!('raidpass' in items)) {
+        // This player has not even conceived of raid passes yet
+        // Allow them to participate with backwards compat
+        items.raidpass = 5 - raidPrice // Give them some to start with
+      } else if (items.raidpass >= raidPrice) {
+        items.raidpass -= raidPrice
+      } else {
+        // Remove player because they somehow ran out of passes
+        const raidDoc = await transaction.get(db.collection('raids').doc(raidId))
+        const raid = raidDoc.data() as DbRaid
+        delete raid.players[userId]
+        const playerList = Object.keys(raid.players)
+        await transaction.update(raidDoc.ref, {
+          'players': raid.players,
+          playerList,
+          timestampLastUpdated: FieldValue.serverTimestamp()
+        })
+
+        throw new functions.https.HttpsError('failed-precondition',
+          `You do not have the necessary ${raidPrice} number of raid passes`)
+      }
+      await transaction.update(ref, {items})
+    })
+  }
+
   return raid.players[userId]
 })
 
@@ -580,7 +618,10 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       heldItemKey: heldItems[index],
       heldItemConsumed: false,
       heldItemTotallyConsumed: false,
-      moves: {lastMove: ''}
+      moves: {lastMove: ''},
+      statBuffs: {
+        attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+      },
     }
     return pkmn
   })
@@ -604,7 +645,10 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
     heldItemKey: 'lum',
     heldItemConsumed: false,
     heldItemTotallyConsumed: false,
-    moves: {lastMove: ''}
+    moves: {lastMove: ''},
+    statBuffs: {
+      attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+    },
   }
 
   // Buff Raid Boss
@@ -821,7 +865,10 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   }
 
   // Mark as completed to prevent repeatedly running raid past this point
-  await doc.ref.update({ state: COMPLETED })
+  await db.runTransaction(async transaction => {
+    const doc = transaction.get(db.collection('raids').doc(raidId))
+    await transaction.update((await doc).ref, {state: COMPLETED})
+  })
 
   const prizesMap = {}
   if (result.result === 1) {

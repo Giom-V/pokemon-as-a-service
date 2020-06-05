@@ -8,6 +8,7 @@ export interface UserDoc {
   eggs: EggDoc[]
   hiddenItemsFound: string[]
   lastPokeball: Date | number
+  lastRaidDate?: number
   location?: string // For The Real World
   ldap: string
   pokedex?: {
