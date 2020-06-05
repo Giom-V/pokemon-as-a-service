@@ -4,7 +4,7 @@ admin.initializeApp();
 
 import test from 'ava'
 import { criticalHit, typeMultiplier, bySpeed, attack } from '../battle-frontier-2'
-import { Movepool } from '../battle/movepool';
+import { Movepool, BUFF_STAT } from '../battle/movepool';
 import { Inventory } from '../battle/inventory';
 import { AbilityDex } from '../battle/ability';
 import { Pokemon, Field } from '../battle/types'
@@ -28,7 +28,10 @@ const MAGIKARP: Pokemon = {
   speed: 1,
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: ''}
+  moves: {lastMove: ''},
+  statBuffs: {
+    attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+  },
 }
 
 const GOLEM: Pokemon = {
@@ -51,7 +54,10 @@ const GOLEM: Pokemon = {
   speed: 2,
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: ''}
+  moves: {lastMove: ''},
+  statBuffs: {
+    attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+  },
 }
 
 const ELECTRODE: Pokemon = {
@@ -73,7 +79,10 @@ const ELECTRODE: Pokemon = {
   speed: 25,
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: ''}
+  moves: {lastMove: ''},
+  statBuffs: {
+    attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+  },
 }
 
 const CUBONE: Pokemon = {
@@ -92,10 +101,13 @@ const CUBONE: Pokemon = {
   defense: 1,
   spAttack: 1,
   spDefense: 1,
-  speed: 15,
+  speed: 20,
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: ''}
+  moves: {lastMove: ''},
+  statBuffs: {
+    attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+  },
 }
 
 test('Critical Hits', t => {
@@ -152,6 +164,17 @@ test('Sort by speed', t => {
   t.is(pkmn[3].species, 'Magikarp')
 })
 
+test('Sort by speed with stat boosts', t => {
+  const cubone = {...CUBONE}
+  BUFF_STAT(cubone, 'speed', 1) // Base 20 versus Electrode's 25, now doubled
+  const pkmn = [cubone, ELECTRODE, MAGIKARP, GOLEM]
+  pkmn.sort(bySpeed)
+  t.is(pkmn[0].species, 'Cubone')
+  t.is(pkmn[1].species, 'Electrode')
+  t.is(pkmn[2].species, 'Golem')
+  t.is(pkmn[3].species, 'Magikarp')
+})
+
 test('Test attack flow - Items', t => {
   const magikarp = {...MAGIKARP}
   magikarp.heldItem = {...Inventory.lifeorb}
@@ -182,6 +205,7 @@ test('Test attack flow - Items', t => {
 test('Test attack flow - Move effect', t => {
   const electrode = {...ELECTRODE}
   const cubone = {...CUBONE}
+  cubone.statBuffs.speed = 0
   const pkmn = [electrode, cubone]
   pkmn.sort(bySpeed)
   t.is(pkmn[0].species, 'Electrode')
@@ -193,7 +217,7 @@ test('Test attack flow - Move effect', t => {
   }
   
   attack(cubone, electrode, stringShot, field, 'Your')
-  t.is(electrode.speed, 12.5, 'Electrode did not half speed')
+  t.is(electrode.statBuffs.speed, -1, 'Electrode did not half speed')
   t.is(electrode.currentHp, electrode.totalHp, 'Electrode took damage from a non-damaging move')
   pkmn.sort(bySpeed)
   t.is(pkmn[0].species, 'Cubone')
@@ -226,4 +250,30 @@ test('Test attack flow - Miss', t => {
   const log = attack(magikarp, golem, noop, field, 'Your')
   t.is(golem.currentHp, golem.totalHp, 'Golem took damage with Noop')
   t.is(log.msg[log.msg.length - 1], 'The attack missed!')
+})
+
+test('Stat buffing and clamps', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const field: Field = {
+    naturePower: 'Normal',
+    trickRoom: false
+  }
+
+  const log = BUFF_STAT(magikarp, 'attack', 1)
+  t.is(log.msg[0], `Magikarp's attack rose`)
+
+  const log2 = BUFF_STAT(magikarp, 'attack', 3)
+  t.is(log2.msg[0], `Magikarp's attack rose dramatically`)
+  BUFF_STAT(magikarp, 'attack', 2)
+  t.is(magikarp.statBuffs.attack, 6)
+
+  const log3 = BUFF_STAT(magikarp, 'attack', 3)
+  t.is(log3.msg[0], `Magikarp's attack won't go any higher!`)
+
+  BUFF_STAT(golem, 'defense', -3)
+  BUFF_STAT(golem, 'defense', -3)
+  const waterfall = {...Movepool.Waterfall}
+  attack(magikarp, golem, waterfall, field, 'Your')
+  t.is(golem.currentHp, 0, 'Golem did not faint!')
 })

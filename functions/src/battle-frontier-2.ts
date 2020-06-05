@@ -1,5 +1,5 @@
 import { Log, newLog, logDamage,
-  Move, Pokemon, Field, PokemonDoc,
+  Move, Pokemon, Field, PokemonDoc, statBuff,
 } from './battle/types'
 
 interface CriticalHit extends Log {
@@ -112,8 +112,8 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   }
   const stab = (caster.type1 === move.type || caster.type2 === move.type) ? 1.5 : 1
   const dmgRange = Math.random() * 0.1 + 0.95 // Random float 0.95x - 1.05x
-  const atkStat = caster[move.attackKey] || 50
-  const defStat = target[move.defenseKey] || 50
+  const atkStat = (caster[move.attackKey] || 50) * statBuff(caster.statBuffs[move.attackKey])
+  const defStat = (target[move.defenseKey] || 50) * statBuff(target.statBuffs[move.defenseKey])
   const dmg = atkStat * mult * stab * move.power * dmgRange / defStat * 50
   const adjustedDmg = Math.min(dmg, target.currentHp)
   if (move.power > 0) {
@@ -163,8 +163,10 @@ export function bySpeed(pkmn1: Pokemon, pkmn2: Pokemon) {
   }
 
   // Nominal behavior
-  if (pkmn2.speed === pkmn1.speed) return Math.random() < 0.5 ? 1 : -1
-  return (pkmn2.speed || 50) - (pkmn1.speed || 50)
+  const pkmn1Speed = pkmn1.speed * statBuff(pkmn1.statBuffs.speed)
+  const pkmn2Speed = pkmn2.speed * statBuff(pkmn2.statBuffs.speed)
+  if (pkmn2Speed === pkmn1Speed) return Math.random() < 0.5 ? 1 : -1
+  return (pkmn2Speed || 50) - (pkmn1Speed || 50)
 }
 
 interface MoveSelection extends Log {
@@ -430,7 +432,10 @@ async function matchup(players: string[], heldItems: string[], opponents: string
       heldItemKey: heldItems[index],
       heldItemConsumed: false,
       heldItemTotallyConsumed: false,
-      moves: {lastMove: ''}
+      moves: {lastMove: ''},
+      statBuffs: {
+        attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+      },
     }
     return pkmn
   })
@@ -453,7 +458,10 @@ async function matchup(players: string[], heldItems: string[], opponents: string
       heldItem: Inventory[oppoHeld[index]],
       heldItemConsumed: false,
       heldItemTotallyConsumed: false,
-      moves: {lastMove: ''}
+      moves: {lastMove: ''},
+      statBuffs: {
+        attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+      },
     }
     return pkmn
   })

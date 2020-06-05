@@ -1,4 +1,4 @@
-import { Pokemon, Move, logDamage, Status, newLog } from "./types"
+import { Pokemon, Move, logDamage, Status, newLog, Stat, Log } from "./types"
 import { StatusMap } from "./status"
 import * as Pkmn from '../pokemon'
 import { randomItem } from "../utils"
@@ -130,13 +130,43 @@ const HIT_MANY = (move, mult, min, max) => {
     msg: [`Hit ${times} times!`]
   }
 }
+
+export const BUFF_STAT = (caster: Pokemon, stat: Stat, stages = 1): Log => {
+  if (caster.statBuffs[stat] >= 6 && stages > 0) {
+    return {
+      msg: [`${caster.species}'s ${stat} won't go any higher!`]
+    }
+  }
+  if (caster.statBuffs[stat] <= -6 && stages < 0) {
+    return {
+      msg: [`${caster.species}'s ${stat} won't go any lower!`]
+    }
+  }
+  caster.statBuffs[stat] += stages
+  // Clamp -6 <= stat <= 6
+  caster.statBuffs[stat] = Math.max(-6, Math.min(6, caster.statBuffs[stat]))
+  const statMgs = {
+    [-3]: 'dropped severely',
+    [-2]: 'dropped sharply',
+    [-1]: 'fell',
+    0: '',
+    1: 'rose',
+    2: 'rose sharply',
+    3: 'rose dramatically',
+  }
+  return {
+    msg: [`${caster.species}'s ${stat} ${statMgs[stages]}`]
+  }
+}
+
 const BUFF_ALL = (caster) => {
   if (Math.random() < 0.17) {
-    caster.attack *= 1.5
-    caster.defense *= 1.5
-    caster.spAttack *= 1.5
-    caster.spDefense *= 1.5
-    caster.speed *= 1.5
+    // Do not create a message for every stat
+    BUFF_STAT(caster, 'attack')
+    BUFF_STAT(caster, 'defense')
+    BUFF_STAT(caster, 'spAttack')
+    BUFF_STAT(caster, 'spDefense')
+    BUFF_STAT(caster, 'speed')
     return {
       msg: [`All of ${caster.species}'s stats rose!`]
     }
@@ -146,108 +176,49 @@ const BUFF_ALL = (caster) => {
 
 const ATK_BUFF_25 = (caster) => {
   if (Math.random() < 0.25) {
-    caster.attack *= 1.5
-    return {
-      msg: [`${caster.species}'s attack rose`]
-    }
+    return BUFF_STAT(caster, 'attack')
   }
   return { msg: [] }
 }
 
-const ATK_BUFF = (caster) => {
-  caster.attack *= 1.5
-  return {
-    msg: [`${caster.species}'s attack rose`]
-  }
-}
-const ATK_BUFF_2X = (caster) => {
-  caster.attack *= 2.25
-  return {
-    msg: [`${caster.species}'s attack sharply rose`]
-  }
-}
 const ATK_NERF_25 = (_, target) => {
   if (Math.random() < 0.25) {
-    target.attack /= 1.5
-    return {
-      msg: [`${target.species}'s attack fell`]
-    }
+    return BUFF_STAT(target, 'attack', -1)
   }
   return { msg: [] }
 }
+
 const DEF_BUFF_25 = (caster) => {
   if (Math.random() < 0.25) {
-    caster.defense *= 1.5
-    return {
-      msg: [`${caster.species}'s defense rose`]
-    }
+    return BUFF_STAT(caster, 'defense')
   }
   return { msg: [] }
-}
-
-const DEF_BUFF_100 = (caster) => {
-  caster.defense *= 1.5
-  return {
-    msg: [`${caster.species}'s defense rose`]
-  }
-}
-
-
-const DEF_BUFF2_100 = (caster) => {
-  caster.defense *= 2
-  return {
-    msg: [`${caster.species}'s defense rose`]
-  }
 }
 
 const DEF_NERF_25 = (_, target) => {
   if (Math.random() < 0.25) {
-    target.defense /= 1.5
-    return {
-      msg: [`${target.species}'s defense fell`]
-    }
+    return BUFF_STAT(target, 'defense', -1)
   }
   return { msg: [] }
 }
+
 const SPD_NERF_25 = (_, target) => {
   if (Math.random() < 0.25) {
-    target.speed /= 1.5
-    return {
-      msg: [`${target.species}'s speed fell`]
-    }
+    return BUFF_STAT(target, 'speed', -1)
   }
   return { msg: [] }
-}
-const SPD_NERF = (_, target) => {
-  target.speed /= 1.5
-  return {
-    msg: [`${target.species}'s speed fell`]
-  }
 }
 
 const SPATK_NERF_25 = (_, target) => {
   if (Math.random() < 0.25) {
-    target.spAttack /= 1.5
-    return {
-      msg: [`${target.species}'s special attack fell`]
-    }
+    return BUFF_STAT(target, 'spAttack', -1)
   }
   return { msg: [] }
 }
 
-const SPATK_NERF = (_, target) => {
-  target.spAttack /= 1.5
-  return {
-    msg: [`${target.species}'s special attack fell`]
-  }
-}
-
 const SPDEF_NERF_25 = (_, target) => {
   if (Math.random() < 0.25) {
-    target.spDefense /= 1.5
-    return {
-      msg: [`${target.species}'s special defense fell`]
-    }
+    return BUFF_STAT(target, 'spDefense', -1)
   }
   return { msg: [] }
 }
@@ -257,23 +228,27 @@ const RECOIL = (caster, damage, rate) => {
   log.add(`${caster.species} took damage in recoil`)
   return log
 }
+
 const DOUBLE_IF_ITEM = (_, target, move) => {
   if (!target.heldItem || target.heldItem.consumed) {
     move.power *= 2
   }
   return { msg: [] }
 }
+
 const DOUBLE_IF_PINCH = (caster, _, move) => {
   if (caster.currentHp * 2 <= caster.totalHp) {
     move.power *= 2
   }
   return { msg: [] }
 }
+
 const POWER_BY_HP = (caster, _, move) => {
   const ratio = caster.currentHp / caster.totalHp
   move.power = 1.5 * ratio
   return { msg: [] }
 }
+
 const FORCE_CONSUME = (caster, target, move) => {
   if (target.heldItem && !target.heldItem.consumed) {
     // Nom nom
@@ -288,6 +263,7 @@ const FORCE_CONSUME = (caster, target, move) => {
   }
   return { msg: [] }
 }
+
 const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
   if (!target.status) {
     target.status = {...status}
@@ -301,6 +277,7 @@ const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
   }
   return { msg: [] }
 }
+
 const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string) => {
   if (!target.tempStatus) {
     target.tempStatus = {...status}
@@ -315,7 +292,7 @@ const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string) => {
   return { msg: [] }
 }
 
-// 99 moves
+// 99+ moves
 export const Movepool: Movepool = {
   Acid: {
     name: 'Acid',
@@ -616,8 +593,8 @@ export const Movepool: Movepool = {
     type: 'Status',
     onBeforeMove: nop,
     onAfterMove: (caster) => {
-      caster.attack *= 1.5
-      caster.defense *= 1.5
+      BUFF_STAT(caster, 'attack')
+      BUFF_STAT(caster, 'defense')
       return { msg: [`${caster.species} bulked up`] }
     }
   },
@@ -630,7 +607,7 @@ export const Movepool: Movepool = {
     power: 0.8,
     type: 'Ground',
     onBeforeMove: nop,
-    onAfterMove: SPD_NERF
+    onAfterMove: (_, target) => BUFF_STAT(target, 'speed', -1)
   },
   'Bullet Seed': {
     name: 'Bullet Seed',
@@ -655,8 +632,8 @@ export const Movepool: Movepool = {
     type: 'Status',
     onBeforeMove: nop,
     onAfterMove: (caster) => {
-      caster.spAttack *= 1.5
-      caster.spDefense *= 1.5
+      BUFF_STAT(caster, 'spAttack')
+      BUFF_STAT(caster, 'spDefense')
       return { msg: [`${caster.species}'s mind calmed down`] }
     }
   },
@@ -748,7 +725,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Flying', // Pass type multiplier
     onBeforeMove: nop,
-    onAfterMove: DEF_BUFF_100
+    onAfterMove: (caster) => BUFF_STAT(caster, 'defense')
   },
   'Dig': {
     name: 'Dig',
@@ -859,8 +836,8 @@ export const Movepool: Movepool = {
     type: 'Status',
     onBeforeMove: nop,
     onAfterMove: (caster) => {
-      caster.attack *= 1.5
-      caster.speed *= 1.5
+      BUFF_STAT(caster, 'attack')
+      BUFF_STAT(caster, 'speed')
       return { msg: [`${caster.species} danced draconically`] }
     }
   },
@@ -975,7 +952,7 @@ export const Movepool: Movepool = {
     power: 0.9,
     type: 'Electric',
     onBeforeMove: nop,
-    onAfterMove: SPD_NERF
+    onAfterMove: (_, target) => BUFF_STAT(target, 'speed', -1)
   },
   Ember: {
     name: 'Ember',
@@ -1082,7 +1059,7 @@ export const Movepool: Movepool = {
     power: 0.75,
     type: 'Bug',
     onBeforeMove: nop,
-    onAfterMove: ATK_BUFF
+    onAfterMove: (caster) => BUFF_STAT(caster, 'attack')
   },
   'Fire Blast': {
     name: 'Fire Blast',
@@ -1170,7 +1147,7 @@ export const Movepool: Movepool = {
     type: 'Flying', // Pass type multiplier
     onBeforeMove: nop,
     onAfterMove: (_, target, __) => {
-      target.spAttack *= 2
+      BUFF_STAT(target, 'spAttack', 2)
       return APPLY_TEMP_STATUS(target, StatusMap.Confusion,
         `${target.species} grew confused!`)
     }
@@ -1184,7 +1161,9 @@ export const Movepool: Movepool = {
     power: 0.9,
     type: 'Dark',
     onBeforeMove: function(_, target, move) {
-      move.power *= target.attack / 100
+      // Cannot exceed 3x
+      const multiplier = Math.min(target.attack / 100, 3)
+      move.power *= multiplier
       return { msg: [] }
     },
     onAfterMove: nop,
@@ -1198,7 +1177,7 @@ export const Movepool: Movepool = {
     power: 0.4,
     type: 'Bug',
     onBeforeMove: nop,
-    onAfterMove: ATK_BUFF
+    onAfterMove: (caster) => BUFF_STAT(caster, 'attack')
   },
   'Giga Drain': {
     name: 'Giga Drain',
@@ -1433,7 +1412,7 @@ export const Movepool: Movepool = {
     power: 0.85,
     type: 'Ice',
     onBeforeMove: nop,
-    onAfterMove: SPD_NERF,
+    onAfterMove: (_, target) => BUFF_STAT(target, 'speed', -1),
   },
   'Iron Defense': {
     name: 'Iron Defense',
@@ -1444,7 +1423,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Steel',
     onBeforeMove: nop,
-    onAfterMove: DEF_BUFF2_100
+    onAfterMove: (caster) => BUFF_STAT(caster, 'defense', 2)
   },
   'Iron Head': {
     name: 'Iron Head',
@@ -1679,7 +1658,7 @@ export const Movepool: Movepool = {
     power: 0.85,
     type: 'Ground',
     onBeforeMove: nop,
-    onAfterMove: SPD_NERF
+    onAfterMove: (_, target) => BUFF_STAT(target, 'speed', -1)
   },
   'Needle Arm': {
     name: 'Needle Arm',
@@ -1735,7 +1714,7 @@ export const Movepool: Movepool = {
     type: 'Fire',
     onBeforeMove: nop,
     onAfterMove: (caster) => {
-      caster.spAttack /= 2
+      BUFF_STAT(caster, 'spAttack', -2)
       return {
         msg: [`${caster.species}'s special attack fell sharply`]
       }
@@ -1963,7 +1942,7 @@ export const Movepool: Movepool = {
     type: 'Psychic',
     onBeforeMove: nop,
     onAfterMove: (caster) => {
-      caster.spAttack /= 2
+      BUFF_STAT(caster, 'spAttack', -2)
       return {
         msg: [`${caster.species}'s special attack fell sharply`]
       }
@@ -2029,8 +2008,8 @@ export const Movepool: Movepool = {
     type: 'Status',
     onBeforeMove: nop,
     onAfterMove: (caster) => {
-      caster.attack *= 1.5
-      caster.spAttack *= 1.5
+      BUFF_STAT(caster, 'attack', 1)
+      BUFF_STAT(caster, 'spAttack', 1)
       return {
         msg: [
           `${caster.species} boosted its attack`,
@@ -2049,8 +2028,8 @@ export const Movepool: Movepool = {
     type: 'Status',
     onBeforeMove: nop,
     onAfterMove: (caster) => {
-      caster.defense *= 1.5
-      caster.spDefense *= 1.5
+      BUFF_STAT(caster, 'defense', 1)
+      BUFF_STAT(caster, 'spDefense', 1)
       return {
         msg: [
           `${caster.species} boosted its defense`,
@@ -2134,7 +2113,7 @@ export const Movepool: Movepool = {
     power: 0.6,
     type: 'Rock',
     onBeforeMove: nop,
-    onAfterMove: ATK_BUFF
+    onAfterMove: (caster) => BUFF_STAT(caster, 'attack', 1)
   },
   'Sacred Fire': {
     name: 'Sacred Fire',
@@ -2318,7 +2297,7 @@ export const Movepool: Movepool = {
     power: 0.75,
     type: 'Dark',
     onBeforeMove: nop,
-    onAfterMove: SPATK_NERF
+    onAfterMove: (_, target) => BUFF_STAT(target, 'spAttack', -1)
   },
   Snore: {
     name: 'Snore',
@@ -2425,7 +2404,7 @@ export const Movepool: Movepool = {
     type: 'Bug',
     onBeforeMove: nop,
     onAfterMove: (_, target) => {
-      target.speed /= 2
+      BUFF_STAT(target, 'speed', -1)
       return {
         msg: [`Target's speed fell`]
       }
@@ -2454,8 +2433,8 @@ export const Movepool: Movepool = {
     type: 'Fighting',
     onBeforeMove: nop,
     onAfterMove: (caster) => {
-      caster.attack /= 1.5
-      caster.defense /= 1.5
+      BUFF_STAT(caster, 'attack', -1)
+      BUFF_STAT(caster, 'defense', -1)
       return {
         msg: [
           `${caster.species}'s attack fell`,
@@ -2485,7 +2464,7 @@ export const Movepool: Movepool = {
     type: 'Flying', // Pass type multiplier
     onBeforeMove: nop,
     onAfterMove: (_, target, __) => {
-      target.attack *= 2
+      BUFF_STAT(target, 'attack', 2)
       return APPLY_TEMP_STATUS(target, StatusMap.Confusion,
         `${target.species} grew confused!`)
     }
@@ -2510,7 +2489,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Flying', // Pass type multiplier
     onBeforeMove: nop,
-    onAfterMove: ATK_BUFF_2X
+    onAfterMove: (caster) => BUFF_STAT(caster, 'attack', 2)
   },
   Tackle: {
     name: 'Tackle',
@@ -2611,6 +2590,7 @@ export const Movepool: Movepool = {
       caster.spAttack = Math.min(target.spAttack, species.spAttack * 2)
       caster.spDefense = Math.min(target.spDefense, species.spDefense * 2)
       caster.speed = Math.min(target.speed, species.speed * 2)
+      caster.statBuffs = {...target.statBuffs}
       caster.movePrimary = target.movePrimary
       // If Ditto transforms into Ditto, handle this
       if (!Array.isArray(caster.movePrimary) && caster.movePrimary.name === 'Transform') {
@@ -2669,16 +2649,13 @@ export const Movepool: Movepool = {
     type: 'Normal',
     onBeforeMove: nop,
     onAfterMove: (caster, target) => {
-      const msg = []
-      caster.spAttack *= 1.5
-      msg.push(`${caster.species}'s special attack rose`)
+      const msg = BUFF_STAT(caster, 'spAttack', 1)
+      msg.add(`${caster.species}'s special attack rose`)
       if (target.status && target.status.name === 'Asleep') {
         target.status = undefined
-        msg.push(`${target.species} woke up`)
+        msg.add(`${target.species} woke up`)
       }
-      return {
-        msg
-      }
+      return msg
     }
   },
   'Volt Tackle': {
