@@ -355,6 +355,7 @@ class MyApp extends PolymerElement {
     firebase.functions().httpsCallable('create_user')()
       .then(res => {
         console.log(res)
+        document.getElementById('welcome-dialog').open()
         this.setupFirebaseListeners(userid);
       }).catch(err => {
         console.error(err)

@@ -342,19 +342,41 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
   <body>
     <div id="splash">
       <div id="bar"></div>
-      <h1>Pokemon Let's Google</h1>
-      <img class='grass' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-253.png?alt=media'>
-      <img class='fire' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-256.png?alt=media'>
-      <img class='water' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-259.png?alt=media'>
+      <h1>Pokémon Let's Google</h1>
+      <img class='fairy' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-349.png?alt=media'>
+      <img class='water' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-366.png?alt=media'>
+      <img class='dark' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-318.png?alt=media'>
       <br>
-      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-premierball.png?alt=media'>
-      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-sitrus.png?alt=media'>
-      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-heartscale.png?alt=media'>
+      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-prismscale.png?alt=media'>
+      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-deepseatooth.png?alt=media'>
+      <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-deepseascale.png?alt=media'>
       <paper-button id='btn-login' raised style="display:none">Login to Start</paper-button>
-      <h3>v1.3.4</h3>
+      <h3>v1.3.5</h3>
       <h3>pokemon-of-the-week@google.com</h3>
     </div>
     <my-app></my-app>
+
+    <paper-dialog id="welcome-dialog" modal>
+      <h2>Welcome to the world of Pokémon</h2>
+      <p>
+        This game allows you to catch, trade, and battle with Pokémon. Visit
+        the <b>Encounters</b> section to catch, <b>Global Trade System</b> to
+        create and complete trades, and <b>Battle Stadium</b> to use them
+        in challenges.
+      </p>
+      <p>
+        There are additional modes that you can discover and use as well.
+      </p>
+      <p>
+        You can visit
+        <a href="https://docs.google.com/document/d/1SqSu0oBwJ1JJdQ67rNE3CJTVq6Oqo1H2P1vKE89BNRM/edit#">
+          this community doc
+        </a>
+        for more tips to get started.
+      </p>
+      <paper-button dialog-confirm>Okay</paper-button>
+    </paper-dialog>
+
     <paper-dialog id="dex-dialog" modal>
       <h1 id="dex-title">Missingno</h1>
       <h2 id="dex-subtitle">Bird/Bird</h2>
