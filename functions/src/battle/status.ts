@@ -1,4 +1,5 @@
 import { Status, logDamage, newLog } from "./types"
+import { BUFF_STAT } from "./movepool"
 
 const nop = () => { return { msg: [] }}
 
@@ -202,8 +203,8 @@ export const StatusMap: StatusMap = {
         log.add(`The protective shielding lost a layer, ${caster['raidProtectTurns']} remain`)
         if (caster['raidProtectTurns'] <= 0) {
           caster.tempStatus = undefined
-          caster.defense /= 1.25
-          caster.spDefense /= 1.25
+          BUFF_STAT(caster, 'defense', -1)
+          BUFF_STAT(caster, 'spDefense', -1)
           log.add(`${caster.species} lost its shield. Its defenses dropped.`)
         }
       }
