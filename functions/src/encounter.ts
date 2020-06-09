@@ -101,6 +101,9 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
   }
 
   if (location) {
+    if (location.forecast === 'Thunderstorm' && location.terrain === 'Rural' && hoenn) {
+      list.push(P.Electrike, P.Electrike)
+    }
     if (location.forecast === 'Sandstorm' && johto) {
       list.push('potw-207', 'potw-207') // Gligar
     }
@@ -279,6 +282,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
     if (location.forecast === 'Thunderstorm') {
       list.push('potw-082', 'potw-082') // Magneton
     }
+    if (location.forecast === 'Thunderstorm' && location.terrain === 'Rural' && hoenn) {
+      list.push(P.Electrike, P.Electrike)
+    }
     if (location.forecast === 'Cloudy') {
       list.push('potw-055', 'potw-055') // Golduck
     }
@@ -288,8 +294,12 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
         list.push(P.Numel, P.Numel)
       }
     }
+    if (location.region === 'Asia' && hoenn) {
+      list.push(P.Meditite, P.Meditite)
+    }
     if (location.region === 'North America' && hoenn) {
-      list.push('potw-311', 'potw-311') // Plusle
+      list.push('potw-311', 'potw-311', // Plusle
+        P.Nincada, P.Nincada)
     }
     if (location.region === 'North Europe' && hoenn) {
       list.push('potw-313', 'potw-313', // Volbeat
@@ -348,7 +358,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
       list.push('potw-012', 'potw-012') // Butterfree
     }
     if (location.terrain === 'Urban' && hoenn) {
-      list.push('potw-294', 'potw-294') // Loudred
+      list.push('potw-294', 'potw-294', // Loudred
+        P.Gulpin, P.Gulpin)
     }
   }
   return {
@@ -456,6 +467,9 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     if (location.region === 'Africa / Middle East' && hoenn) {
       list.push(P.Camerupt, P.Camerupt)
     }
+    if (location.region === 'Asia' && hoenn) {
+      list.push(P.Medicham, P.Medicham)
+    }
     if (location.region === 'Australia / New Zealand' && location.forecast === 'Cloudy') {
       list.push('potw-115', 'potw-115') // Kangaskhan
     }
@@ -497,7 +511,8 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
       )
     }
     if (location.terrain === 'Urban' && hoenn) {
-      list.push('potw-295', 'potw-295') // Exploud
+      list.push('potw-295', 'potw-295', // Exploud
+        P.Swalot, P.Swalot)
     }
   }
   return {

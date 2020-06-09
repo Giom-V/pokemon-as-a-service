@@ -7742,7 +7742,7 @@ export const datastore: PokemonData = {
       ['Aerial Ace']
     ]
   },
-  /*'potw-290': {
+  'potw-290': {
     species: 'Nincada',
     type1: 'Bug', type2: 'Ground',
     pokedex: `NINCADA lives underground for many years in complete darkness. This POKéMON absorbs nutrients from the roots of trees. It stays motionless as it waits for evolution.`,
@@ -7801,7 +7801,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Will-O-Wisp',
     ]
-  },*/
+  },
   'potw-293': {
     species: 'Whismur',
     type1: 'Normal',
@@ -8187,14 +8187,15 @@ export const datastore: PokemonData = {
     novelMoves: [[],
       ['Outrage']
     ]
-  },/*
+  },
   'potw-307': {
     species: 'Meditite',
     type1: 'Fighting', type2: 'Psychic',
     pokedex: `MEDITITE undertakes rigorous mental training deep in the mountains. However, whenever it meditates, this POKéMON always loses its concentration and focus. As a result, its training never ends.`,
     eggBase: 'potw-307', eggGroup: 'Human-Like',
     levelAt: 37, levelTo: 'potw-308',
-    move: ['Hi Jump Kick', 'Confusion'],
+    hp: 30, attack: 40, defense: 55, spAttack: 40, spDefense: 55, speed: 60,
+    move: ['High Jump Kick', 'Confusion'],
     moveTMs: [
       'Ice Punch',
       'Thunder Punch',
@@ -8220,7 +8221,7 @@ export const datastore: PokemonData = {
     pokedex: `It is said that through meditation, MEDICHAM heightens energy inside its body and sharpens its sixth sense. This POKéMON hides its presence by merging itself with fields and mountains.`,
     eggBase: 'potw-307', eggGroup: 'Human-Like',
     hp: 60, attack: 60, defense: 75, spAttack: 60, spDefense: 75, speed: 80,
-    move: ['Hi Jump Kick', 'Psychic'],
+    move: ['High Jump Kick', 'Psychic'],
     moveTMs: [
       'Hyper Beam', 'Giga Impact',
       'Ice Punch',
@@ -8279,7 +8280,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Swagger',
     ]
-  },*/
+  },
   'potw-311': {
     species: 'Plusle',
     type1: 'Electric',
@@ -8395,12 +8396,12 @@ export const datastore: PokemonData = {
     novelMoves: [[],
       ['Shadow Ball']
     ]
-  },/*
+  },
   'potw-316': {
     species: 'Gulpin',
     type1: 'Poison',
     pokedex: `Virtually all of GULPIN's body is its stomach. As a result, it can swallow something its own size. This POKéMON's stomach contains a special fluid that digests anything.`,
-    eggBase: 'potw-316', eggGroup: 'Indeterminate',
+    eggBase: 'potw-316', eggGroup: 'Amorphous',
     levelAt: 26, levelTo: 'potw-317',
     hp: 70, attack: 43, defense: 53, spAttack: 43, spDefense: 54, speed: 40,
     move: ['Acid'],
@@ -8425,7 +8426,7 @@ export const datastore: PokemonData = {
     species: 'Swalot',
     type1: 'Poison',
     pokedex: `When SWALOT spots prey, it spurts out a hideously toxic fluid from its pores and sprays the target. Once the prey has weakened, this POKéMON gulps it down whole with its cavernous mouth.`,
-    eggBase: 'potw-316', eggGroup: 'Indeterminate',
+    eggBase: 'potw-316', eggGroup: 'Amorphous',
     hp: 100, attack: 73, defense: 83, spAttack: 73, spDefense: 83, speed: 55,
     move: ['Sludge Bomb'],
     moveTMs: [
@@ -8446,7 +8447,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Sludge',
     ]
-  },*/
+  },
   'potw-318': {
     species: 'Carvanha',
     type1: 'Water', type2: 'Dark',
