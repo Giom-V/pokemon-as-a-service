@@ -10,7 +10,7 @@ type Movepool = {
 
 const nop = () => { return { msg: [] }}
 const BURN_25 = (_, target: Pokemon) => {
-  if (target.type1 !== 'Fire' || target.type2 !== 'Fire') {
+  if (target.type1 !== 'Fire' && target.type2 !== 'Fire') {
     if (Math.random() < 0.25) {
       return APPLY_STATUS(target, StatusMap.Burn,
         `${target.species} was burned!`)
@@ -20,7 +20,7 @@ const BURN_25 = (_, target: Pokemon) => {
 }
 
 const BURN_100 = (_, target: Pokemon) => {
-  if (target.type1 !== 'Fire' || target.type2 !== 'Fire') {
+  if (target.type1 !== 'Fire' && target.type2 !== 'Fire') {
     return APPLY_STATUS(target, StatusMap.Burn,
       `${target.species} was burned!`)
   }
