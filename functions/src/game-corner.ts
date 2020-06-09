@@ -379,9 +379,13 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
       console.error('Cannot update quiz correctness', e)
     }
 
+    const label = ITEMS[prize] ? ITEMS[prize].label : prize
+    if (!ITEMS[prize]) {
+      console.error(`Prize ${prize} is not a canonical prize`)
+    }
     return {
       html: `${Sprite.img(Sprite.item(prize))}<br>` +
-        `Correct! Here is a <strong>${ITEMS[prize].label}</strong>. I hope to see you play again next week.`
+        `Correct! Here is a <strong>${label}</strong>. I hope to see you play again next week.`
     }
   }
 
