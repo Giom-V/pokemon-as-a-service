@@ -5,7 +5,7 @@ import { Badge } from './badge'
 import { UserDoc } from './db-types';
 import { randomItem } from './utils';
 import * as Pkmn from './pokemon'
-import { tradeEvolutionsMap, validNoOps, tradeEvolution } from './gts.utils';
+import { tradeEvolutionsMap, validNoOps, tradeEvolution, ItemBasedFunction } from './gts.utils';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -88,6 +88,19 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
     const data = entries[i] as GtsQueryEntry
     const badgeString = Badge.toSimpleString(data.speciesId)
     try {
+      const noteworthy = (() => {
+        if (tradeEvolutionsMap[badgeString]) {
+          if (tradeEvolutionsMap[badgeString].valid(data.heldItem)) {
+            if (typeof tradeEvolutionsMap[badgeString].name2 === 'string') {
+              return tradeEvolutionsMap[badgeString].name2
+            } else {
+              return (tradeEvolutionsMap[badgeString].name2 as ItemBasedFunction)(data.heldItem)
+            }
+          }
+          return false
+        }
+        return false
+      })()
       queryEntries.push({
         id: data.id,
         species: Badge.toLabel(data.speciesId),
@@ -95,10 +108,7 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
         lookingFor: Badge.toLabel(data.lookingForId),
         lookingForId: data.lookingForId,
         heldItem: data.heldItem,
-        noteworthy: tradeEvolutionsMap[badgeString] ?
-          tradeEvolutionsMap[badgeString].valid(data.heldItem) ?
-            tradeEvolutionsMap[badgeString].name2 : false
-          : false,
+        noteworthy,
         user: userId == data.user ? userId : undefined
       })
     } catch (e) {
