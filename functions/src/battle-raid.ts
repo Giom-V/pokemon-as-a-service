@@ -499,7 +499,8 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   }
 
   if (userId !== raid.host && !(userId in raid.players)) {
-    if ('raidpass' in user.items && items.raidpass < raidPrice) {
+    const {items} = user
+    if ('raidpass' in items && items.raidpass < raidPrice) {
       throw new functions.https.HttpsError('failed-precondition',
         `Precheck - You do not have the necessary ${raidPrice} number of raid passes`)
     }
@@ -543,15 +544,17 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     // Raid pass
     const userDoc = await transaction.get(db.collection('users').doc(userId))
     const {items, ldap} = userDoc.data()
-    if (!('raidpass' in items)) {
-      // This player has not even conceived of raid passes yet
-      // Allow them to participate with backwards compat
-      items.raidpass = 5 - raidPrice // Give them some to start with
-    } else if (items.raidpass >= raidPrice) {
-      items.raidpass -= raidPrice
-    } else {
-      throw new functions.https.HttpsError('failed-precondition',
-        `You do not have the necessary ${raidPrice} number of raid passes`)
+    if (userId !== raid.host && !(userId in raid.players)) {
+      if (!('raidpass' in items)) {
+        // This player has not even conceived of raid passes yet
+        // Allow them to participate with backwards compat
+        items.raidpass = 5 - raidPrice // Give them some to start with
+      } else if (items.raidpass >= raidPrice) {
+        items.raidpass -= raidPrice
+      } else {
+        throw new functions.https.HttpsError('failed-precondition',
+          `You do not have the necessary ${raidPrice} number of raid passes`)
+      }
     }
 
     // Join the room!
