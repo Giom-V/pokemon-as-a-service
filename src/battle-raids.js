@@ -539,7 +539,7 @@ class BattleRaids extends PolymerElement {
         return data.players[data.host].ldap
       })()
       this.bossSprite = Sprite.pkmn(this.boss)
-      const expirationDate = new Date(data.timestamp.toMillis() + 1000 * 60 * 60 * 24 * 3)
+      const expirationDate = new Date(data.timestamp.toMillis() + 1000 * 60 * 60 * 24 * 3.25)
       this.expireDate = expirationDate.toLocaleString()
       this.expireDateIso = expirationDate.toISOString()
       if (data.state === 0 || data.state === 2) {
