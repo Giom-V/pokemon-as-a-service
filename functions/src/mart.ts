@@ -7,8 +7,11 @@ const Utils = require('./utils')
 
 exports.exchange = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {type} = data
-  const count = parseInt(data.count || 1)
+  const {count, type} = data
+  if (!Number.isInteger(count)) {
+    throw new functions.https.HttpsError('failed-precondition',
+      `You cannot do this`)
+  }
 
   if (!ITEMS[type]) {
     throw new functions.https.HttpsError('invalid-argument',
@@ -63,8 +66,12 @@ exports.exchange = functions.https.onCall(async (data, context) => {
 
 exports.exchange_inverse = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {type} = data
-  const count = parseInt(data.count || 1)
+  const {count, type} = data
+
+  if (!Number.isInteger(count)) {
+    throw new functions.https.HttpsError('failed-precondition',
+      `You cannot do this`)
+  }
 
   if (!ITEMS[type]) {
     throw new functions.https.HttpsError('invalid-argument',
