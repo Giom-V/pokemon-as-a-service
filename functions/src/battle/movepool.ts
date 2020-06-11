@@ -667,6 +667,11 @@ export const Movepool: Movepool = {
       }
       const hp = caster['counterLastHp'] || caster.totalHp
       const delta = hp - caster.currentHp
+      if (delta < 0) {
+        // Healed
+        move.failed = true
+        return { msg: ['Nothing happened'] }
+      }
       caster['counterLastHp'] = caster.currentHp
       return logDamage(target, delta * 2)
     },
@@ -1632,6 +1637,11 @@ export const Movepool: Movepool = {
       }
       const hp = caster['mirrorCoatLastHp'] || caster.totalHp
       const delta = hp - caster.currentHp
+      if (delta < 0) {
+        // Healed
+        move.failed = true
+        return { msg: ['Nothing happened'] }
+      }
       caster['mirrorCoatLastHp'] = caster.currentHp
       return logDamage(target, delta * 2)
     },
