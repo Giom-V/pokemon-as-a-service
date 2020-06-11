@@ -283,7 +283,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
       list.push('potw-082', 'potw-082') // Magneton
     }
     if (location.forecast === 'Thunderstorm' && location.terrain === 'Rural' && hoenn) {
-      list.push(P.Electrike, P.Electrike)
+      list.push(P.Manectric, P.Manectric)
     }
     if (location.forecast === 'Cloudy') {
       list.push('potw-055', 'potw-055') // Golduck
