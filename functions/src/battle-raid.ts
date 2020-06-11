@@ -256,6 +256,11 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   const host = context.auth.uid
   const {rating} = data
 
+  if (!Number.isInteger(rating)) {
+    throw new functions.https.HttpsError('failed-precondition',
+      `You cannot create a raid with this condition`)
+  }
+
   if (isAdmin(host)) {
     // Consider special six-star raids
     if (rating < 1 || rating > 6) {
@@ -827,7 +832,20 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
     .map(key => raid.players[key].species)
   const playerItems = Object.keys(raid.players).sort()
     .map(key => raid.players[key].item)
+
+  // Run the battle
   const result = await matchup(players, playerItems, raid.boss, raid.rating)
+
+  // Mark as completed to prevent repeatedly running raid past this point
+  await db.runTransaction(async transaction => {
+    const doc = await transaction.get(db.collection('raids').doc(raidId))
+    const raid = doc.data() as DbRaid
+    if (raid.state === COMPLETED) {
+      throw new functions.https.HttpsError('invalid-argument',
+        'This raid already completed. It cannot be completed again')
+    }
+    await transaction.update(doc.ref, {state: COMPLETED})
+  })
 
   // Consume items
   const playerIds = Object.keys(raid.players)
@@ -855,17 +873,6 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
     badge.shiny = true
     boss = Badge.toString(badge)
   }
-
-  // Mark as completed to prevent repeatedly running raid past this point
-  await db.runTransaction(async transaction => {
-    const doc = await transaction.get(db.collection('raids').doc(raidId))
-    const raid = doc.data() as DbRaid
-    if (raid.state === COMPLETED) {
-      throw new functions.https.HttpsError('invalid-argument',
-        'This raid already completed. It cannot be completed again')
-    }
-    await transaction.update(doc.ref, {state: COMPLETED})
-  })
 
   const prizesMap = {}
   if (result.result === 1) {
