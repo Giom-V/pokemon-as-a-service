@@ -254,14 +254,14 @@ exports.release = functions.https.onCall(async (data, context) => {
   //   throw new functions.https.HttpsError('failed-precondition',
   //         `You are releasing >500 Pokemon at once! This can create issues. See b/148856653.`)
   // }
-  return await db.runTransaction(async (t) => {
+  const receivedItems = await db.runTransaction(async (t) => {
     const receivedItems = []
-    const userRef = db.collection('users').doc(userId)
-    const doc = await t.get(userRef)
-    if (!doc.exists) {
+    const userDoc = await t.get(db.collection('users').doc(userId))
+    if (!userDoc.exists) {
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
-    const releasedLog = await t.get(userRef.collection('adventureLog').doc('released'))
+
+    const releasedLog = await t.get(userDoc.ref.collection('adventureLog').doc('released'))
     if (releasedLog.exists) {
       const releasedDoc = releasedLog.data() as ReleasedDoc
       const timeDiff = Date.now() - releasedDoc.releasedTime
@@ -271,7 +271,9 @@ exports.release = functions.https.onCall(async (data, context) => {
           `You should wait a bit longer before doing this, maybe in ${minutes} minutes.`)
       }
     }
-    const {currentBadges, items, releasedBadges} = doc.data() as UserDoc
+
+    const {currentBadges, items} = userDoc.data() as UserDoc
+
     for (const badgeId of pokemon) {
       if (!currentBadges.includes(badgeId)) {
         throw new functions.https.HttpsError('invalid-argument',
@@ -298,100 +300,96 @@ exports.release = functions.https.onCall(async (data, context) => {
         }
       }
     }
-    console.log('Release', pokemon, receivedItems, items)
-    await t.update(userRef, {
+
+    console.log('Release', userId, pokemon, receivedItems, items)
+
+    await t.update(userDoc.ref, {
       currentBadges,
       items
     })
-    const uniqueReleases = new Set()
-    if (!releasedLog.exists && releasedBadges && releasedBadges.length) {
-      // Migration from old to new
-      releasedBadges.forEach(badge => {
-        uniqueReleases.add(badge)
-      })
-      await t.set(releasedLog.ref, {
-        count: releasedBadges.length,
-        releasedBadges: Array.from(uniqueReleases)
-      })
-      // Clear out user reference since we've migrated
-      await t.update(userRef, {
-        releasedBadges: []
-      })
-      console.log('Migrated releases to adventure log')
-    } else if (releasedLog.exists) {
-      // Append to current set
-      const releasedBadgeSet = releasedLog.data().releasedBadges
-      releasedBadgeSet.forEach(badge => {
-        uniqueReleases.add(badge)
-      })
-      for (const species of pokemon) {
-        uniqueReleases.add(species)
-      }
-      await t.update(releasedLog.ref, {
-        releasedBadges: Array.from(uniqueReleases),
-        count: FieldValue.increment(pokemon.length),
-        releasedTime: Date.now()
-      })
-    } else {
-      // Generate adventure log
-      for (const species of pokemon) {
-        uniqueReleases.add(species)
-      }
-      await t.set(releasedLog.ref, {
-        releasedBadges: Array.from(uniqueReleases),
-        count: FieldValue.increment(pokemon.length),
-        releasedTime: Date.now()
-      })
-    }
-    if (receivedItems.length) {
-      if (receivedItems.length === 1) {
-        const item = receivedItems[0]
-        return {
-          html: `${Sprite.img(Sprite.item(item))}<br>
-            You said good-bye to your Pokemon.
-            As you did, you found a <b>${item}</b> and placed it in your bag.`,
-          debug: {
-            receivedItems: 1,
-            string: '=1'
-          }
-        }
-      } else if (receivedItems.length < 10) {
-        return {
-          html: `You said farewell to your Pokemon.
-            As you did, you found some treasure and placed the items in your bag.<br><br>
-            ${receivedItems.map(item => Sprite.img(Sprite.item(item))).join('')}`,
-          debug: {
-            receivedItems: receivedItems.length,
-            string: '<10'
-          }
-        }
-      } else {
-        // Create a Map of your items and their counts
-        const itemMap = new Map()
-        receivedItems.forEach(item => itemMap.has(item)
-            ? itemMap.set(item, itemMap.get(item) + 1) : itemMap.set(item, 1)
-        )
-        return {
-          html: `You thanked your Pokemon and let them move along.
-            As you stared off into the sunset, you found some treasure bag.<br><br>
-            ${Sprite.img(Sprite.item('pokeball'))} x${itemMap.get('pokeball') || 0}<br>
-            ${Sprite.img(Sprite.item('greatball'))} x${itemMap.get('greatball') || 0}<br>
-            ${Sprite.img(Sprite.item('ultraball'))} x${itemMap.get('ultraball') || 0}`,
-          itemMap: {
-            pokeball: itemMap.get('pokeball'),
-            greatball: itemMap.get('greatball'),
-            ultraball: itemMap.get('ultraball')
-          },
-          debug: {
-            receivedItems: receivedItems.length,
-            string: 'else'
-          }
-        }
-      }
-    } else {
-      return {
-        html: `You said good-bye to your Pokemon.`
-      }
-    }
+
+    return receivedItems
   })
+
+  const releasedLog = await db.collection('users').doc(userId).
+    collection('adventureLog')
+    .doc('released')
+    .get()
+  const uniqueReleases = new Set()
+  if (releasedLog.exists) {
+    // Append to current set
+    const releasedBadgeSet = releasedLog.data().releasedBadges
+    releasedBadgeSet.forEach(badge => {
+      uniqueReleases.add(badge)
+    })
+    for (const species of pokemon) {
+      uniqueReleases.add(species)
+    }
+    await releasedLog.ref.update({
+      releasedBadges: Array.from(uniqueReleases),
+      count: FieldValue.increment(pokemon.length),
+      releasedTime: Date.now()
+    })
+  } else {
+    // Generate adventure log
+    for (const species of pokemon) {
+      uniqueReleases.add(species)
+    }
+    await releasedLog.ref.set({
+      releasedBadges: Array.from(uniqueReleases),
+      count: FieldValue.increment(pokemon.length),
+      releasedTime: Date.now()
+    })
+  }
+
+  if (receivedItems.length) {
+    if (receivedItems.length === 1) {
+      const item = receivedItems[0]
+      return {
+        html: `${Sprite.img(Sprite.item(item))}<br>
+          You said good-bye to your Pokemon.
+          As you did, you found a <b>${item}</b> and placed it in your bag.`,
+        debug: {
+          receivedItems: 1,
+          string: '=1'
+        }
+      }
+    } else if (receivedItems.length < 10) {
+      return {
+        html: `You said farewell to your Pokemon.
+          As you did, you found some treasure and placed the items in your bag.<br><br>
+          ${receivedItems.map(item => Sprite.img(Sprite.item(item))).join('')}`,
+        debug: {
+          receivedItems: receivedItems.length,
+          string: '<10'
+        }
+      }
+    } else {
+      // Create a Map of your items and their counts
+      const itemMap = new Map()
+      receivedItems.forEach(item => itemMap.has(item)
+          ? itemMap.set(item, itemMap.get(item) + 1) : itemMap.set(item, 1)
+      )
+      return {
+        html: `You thanked your Pokemon and let them move along.
+          As you stared off into the sunset, you found some treasure bag.<br><br>
+          ${Sprite.img(Sprite.item('pokeball'))} x${itemMap.get('pokeball') || 0}<br>
+          ${Sprite.img(Sprite.item('greatball'))} x${itemMap.get('greatball') || 0}<br>
+          ${Sprite.img(Sprite.item('ultraball'))} x${itemMap.get('ultraball') || 0}`,
+        itemMap: {
+          pokeball: itemMap.get('pokeball'),
+          greatball: itemMap.get('greatball'),
+          ultraball: itemMap.get('ultraball')
+        },
+        debug: {
+          receivedItems: receivedItems.length,
+          string: 'else'
+        }
+      }
+    }
+  } else {
+    return {
+      html: `You said good-bye to your Pokemon.`
+    }
+  }
 })

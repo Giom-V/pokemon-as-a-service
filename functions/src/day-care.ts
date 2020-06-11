@@ -60,6 +60,27 @@ export function compatibleEggGroup(mother: EggGroup | EggGroup[], father: EggGro
   return 'INVALID'
 }
 
+// Subset of DayCareDoc
+export interface DayCareAdventureLog {
+  fatherSpeciesId: string
+}
+
+export const genAdventureLog = (docs: DayCareDoc[]) => {
+  // Design it to be in a single doc
+  // Primarily this is used for Pokedex registration,
+  //   so no other information needs to be here
+  const fatherDocSet = new Set<DayCareAdventureLog>()
+  docs.forEach(doc => {
+    fatherDocSet.add({
+      fatherSpeciesId: doc.fatherSpeciesId
+    })
+  })
+  const adventureDoc = {
+    daycare: [...fatherDocSet]
+  }
+  return adventureDoc
+}
+
 /**
  * Whether a Pokemon evolves is dependent on its level, divided by a
  * particular ratio. What should this ratio be?
@@ -210,9 +231,9 @@ export async function getDayCareHistory(userId) {
     .orderBy('timestamp', 'asc')
     .get()
 
-  const daycare = daycareCollection.docs.map(doc => {
-    return {...doc.data(), id: doc.id}
-  })
+  const entries = daycareCollection.docs.map(doc => doc.data()) as DayCareDoc[]
+
+  const daycare = genAdventureLog(entries)
 
   // Update db
   await userCollection.ref.set({ daycare })
