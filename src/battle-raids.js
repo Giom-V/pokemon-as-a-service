@@ -572,6 +572,7 @@ class BattleRaids extends PolymerElement {
           data.host !== firebase.auth().getUid() &&
           Object.values(data.players).length > data.rating * 4 - 1) {
             this.classList.remove('join')
+            this.$['preliminary'].style.display = 'none'
             this.classList.add('capacity')
             this.raidFull = true
         }
@@ -694,6 +695,7 @@ class BattleRaids extends PolymerElement {
 
     for (let i = 1; i <= 5; i++) {
       this.$[`raid-create-${i}`].onclick = async () => {
+        this.$[`raid-create-${i}`].disabled = true
         try {
           const res = await firebase.functions().httpsCallable('raid_create')({
             rating: i
@@ -705,6 +707,7 @@ class BattleRaids extends PolymerElement {
         } catch (e) {
           this.$['raid-create-msg'].innerText = `Cannot create raid: ${e.message}`
         }
+        this.$[`raid-create-${i}`].disabled = false
       }
     }
 
