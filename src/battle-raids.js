@@ -258,6 +258,10 @@ class BattleRaids extends PolymerElement {
           </template>
         </div>
 
+        <template is="dom-if" if="[[lastRaidDate]]">
+          Last raid was created on {{lastRaidDate}}
+        </template>
+
         <br><small>Good for 2-4 players</small><br>
         <paper-button raised id="raid-create-1">Create a 1-Star Raid</paper-button>
         <br><small>Good for 4-8 players</small><br>
@@ -399,6 +403,9 @@ class BattleRaids extends PolymerElement {
 
     if (data.settings && data.settings.pokeindex) {
       this.currentBadges.sort()
+    }
+    if (data.lastRaidDate) {
+      this.lastRaidDate = new Date(data.lastRaidDate).toLocaleString()
     }
     this.$.pokemon.update(data)
     this.$.bag.update(data)
