@@ -60,7 +60,14 @@ class MyPokemonDuplicates extends PolymerElement {
       const select = this.$.pokemon.selected
       this.$['btn-release'].disabled = select.length === 0
       const text = select.map(badge => Pkmn.get(badge).species)
-      this.$['release-txt'].innerHTML = `Release <b>${text.join(', ')}</b>`
+      this.$['release-txt'].innerHTML = (() => {
+        let mainText = `Release <b>${text.join(', ')}</b>`
+        const shinies = select.filter(badge => badge.includes('shiny'))
+        if (shinies.length) {
+          mainText += `<br>And <b>${shinies.length} shiny Pokemon</b>`
+        }
+        return mainText
+      })()
     }
   }
 
