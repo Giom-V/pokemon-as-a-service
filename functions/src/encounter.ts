@@ -1,6 +1,6 @@
 import { UserDoc, LocationDoc } from "./db-types";
 import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from "./game-config";
-import { season, location_cron } from "./location";
+import { season, location_cron, hemiNorth, hemiSouth } from "./location";
 import { BadgeId } from "./type-pokemon";
 import * as P from './type-pokemon'
 import { SHINY_LIST } from "./shiny";
@@ -87,6 +87,7 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
       'potw-276',  // Taillow
       'potw-280',  // Ralts
       P.Makuhita,
+      P.Spoink,
     )
   }
 
@@ -273,6 +274,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
         list.push('potw-324', 'potw-324') // Torkoal
       }
     }
+    if (location.forecast === 'Sandstorm' && hoenn) {
+      list.push(P.Trapinch, P.Trapinch)
+    }
     if (location.forecast === 'Snow' && hoenn) {
       list.push('potw-362', 'potw-362') // Glalie
     }
@@ -429,6 +433,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
   if (hoenn) {
     list.push(
       'potw-297',  // Hariyama
+      P.Grumpig,
     )
   }
 
@@ -446,6 +451,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     list.push('potw-225') // Delibird
   }
   if (location) {
+    const nowSeason = season(now)
     if (location.forecast === 'Diamond Dust') {
       list.push('potw-132', 'potw-132') // Ditto
     }
@@ -454,6 +460,9 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     }
     if (location.forecast === 'Heat Wave') {
       list.push('potw-126', 'potw-126') // Magmar
+    }
+    if (location.forecast === 'Sandstorm' && hoenn) {
+      list.push(P.Vibrava, P.Vibrava)
     }
     if (location.forecast === 'Snow') {
       list.push('potw-124', 'potw-124') // Jynx
@@ -478,6 +487,20 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     }
     if (location.region === 'Pacific Islands' && johto) {
       list.push('potw-171', 'potw-171') // Lanturn
+    }
+    if (nowSeason === 'Spring' || nowSeason === 'Summer') {
+      if (hemiNorth.includes(location.region)) {
+        list.push(P.Solrock, P.Solrock)
+      } else if (hemiSouth.includes(location.region)) {
+        list.push(P.Lunatone, P.Lunatone)
+      }
+    }
+    if (nowSeason === 'Autumn' || nowSeason === 'Winter') {
+      if (hemiNorth.includes(location.region)) {
+        list.push(P.Lunatone, P.Lunatone)
+      } else if (hemiSouth.includes(location.region)) {
+        list.push(P.Solrock, P.Solrock)
+      }
     }
     if (location.terrain === 'Desert' && hoenn) {
       list.push('potw-332', 'potw-332') // Cacturne
@@ -524,6 +547,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
 
 const ENCOUNTERS_LEGENDARY = (user: UserDoc) => {
   const johto = enableGsc(user)
+  const hoenn = enableRse(user)
   const list: BadgeId[] = [
     'potw-144',  // Articuno
     'potw-145',  // Zapdos
@@ -537,6 +561,12 @@ const ENCOUNTERS_LEGENDARY = (user: UserDoc) => {
       'potw-244',  // Entei
       'potw-248',  // Tyranitar
     )
+  }
+
+  if (location) {
+    if (location.forecast === 'Sandstorm' && hoenn) {
+      list.push(P.Flygon, P.Flygon)
+    }
   }
 
   if (user.hiddenItemsFound.includes(CLEAR_BELL)) {

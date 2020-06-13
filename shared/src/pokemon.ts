@@ -7830,6 +7830,10 @@ export const datastore: PokemonData = {
       'Mimic',
       'Protect', 'Snore', 'Facade',
       'Swagger',
+    ],
+    novelMoves: [[],
+      ['Extrasensory'],
+      ['Disarming Voice'],
     ]
   },
   'potw-294': {
@@ -7862,6 +7866,10 @@ export const datastore: PokemonData = {
       'Defense Curl',
       'Mimic',
       'Swagger',
+    ],
+    novelMoves: [[],
+      ['Extrasensory'],
+      ['Disarming Voice'],
     ]
   },
   'potw-295': {
@@ -8607,7 +8615,7 @@ export const datastore: PokemonData = {
       'Will-O-Wisp',
       'Iron Defense',
     ]
-  },/*
+  },
   'potw-325': {
     species: 'Spoink',
     type1: 'Psychic',
@@ -8633,7 +8641,7 @@ export const datastore: PokemonData = {
     ]
   },
   'potw-326': {
-    species: Grumpig,
+    species: 'Grumpig',
     type1: 'Psychic',
     pokedex: `GRUMPIG uses the black pearls on its body to amplify its psychic power waves for gaining total control over its foe. When this POKéMON uses its special power, its snorting breath grows labored.`,
     eggBase: 'potw-325', eggGroup: 'Field',
@@ -8658,7 +8666,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Calm Mind',
     ]
-  },
+  },/*
   // https://bulbapedia.bulbagarden.net/wiki/Spinda_(Pok%C3%A9mon)#Sprites
   'potw-327': {
     species: 'Spinda',
@@ -8690,7 +8698,7 @@ export const datastore: PokemonData = {
       'Hypnosis',
       'Calm Mind',
     ]
-  },
+  },*/
   'potw-328': {
     species: 'Trapinch',
     type1: 'Ground',
@@ -8762,7 +8770,7 @@ export const datastore: PokemonData = {
       'Dragon Dance',
     ]
   },
-  */'potw-331': {
+  'potw-331': {
     species: 'Cacnea',
     type1: 'Grass',
     pokedex: 'CACNEA lives in arid locations such as deserts. It releases a strong aroma from its flower to attract prey. When prey comes near, this POKéMON shoots sharp thorns from its body to bring the victim down.',
@@ -8901,7 +8909,7 @@ export const datastore: PokemonData = {
       'Iron Tail',
       'Protect', 'Snore', 'Facade',
     ]
-  },
+  },*/
   'potw-337': {
     species: 'Lunatone',
     type1: 'Rock', type2: 'Psychic',
@@ -8952,7 +8960,7 @@ export const datastore: PokemonData = {
       'Calm Mind',
       'Iron Defense',
     ]
-  },*/
+  },
   'potw-339': {
     species: 'Barboach',
     type1: 'Water', type2: 'Ground',
