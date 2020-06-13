@@ -259,7 +259,11 @@ class BattleRaids extends PolymerElement {
         </div>
 
         <template is="dom-if" if="[[lastRaidDate]]">
-          Last raid was created on {{lastRaidDate}}
+          <small>
+          Last raid was created on {{lastRaidDateStr}}.
+          You have {{wishingpiece}} wishing pieces you can use
+          at any time.
+          </small>
         </template>
 
         <br><small>Good for 2-4 players</small><br>
@@ -327,6 +331,12 @@ class BattleRaids extends PolymerElement {
                 community-managed spreadsheet.
               </a>
           </small>
+          <template is="dom-if" if="{{needToBuyRaidPass}}">
+            <paper-button raised on-tap="buyRaidPass" id="buyRaidPassBtn">
+              Buy <span id="buyRaidPassCount">?</span> raid pass(es) - <img src$="{{pokeball}}" /> x
+              <span id="buyRaidPassCost">?</span>
+            </paper-button>
+          </template>
         </template>
         <br>
         <template is="dom-repeat" items="{{playerArray}}">
@@ -405,7 +415,8 @@ class BattleRaids extends PolymerElement {
       this.currentBadges.sort()
     }
     if (data.lastRaidDate) {
-      this.lastRaidDate = new Date(data.lastRaidDate).toLocaleString()
+      this.lastRaidDate = data.lastRaidDate
+      this.lastRaidDateStr = new Date(data.lastRaidDate).toLocaleString()
     }
     this.$.pokemon.update(data)
     this.$.bag.update(data)
@@ -462,6 +473,16 @@ class BattleRaids extends PolymerElement {
     this.passPrice = Math.ceil(this.rating / 2)
     this.passCount = ('raidpass' in this.items) ? this.items.raidpass : 5
     this.wishingpiece = this.items['wishingpiece'] || 0
+    this.needToBuyRaidPass = this.passPrice > this.passCount
+    // Hope UI loads in
+    window.requestAnimationFrame(() => {
+      const raidPassCount = this.$.join.querySelector('#buyRaidPassCount')
+      if (!raidPassCount) return;
+      raidPassCount.innerText = ` ${this.passPrice} `
+
+      const raidPassCost = this.$.join.querySelector('#buyRaidPassCost')
+      raidPassCost.innerText = `${ITEMS.raidpass.buy * this.passPrice}`
+    })
     // Show pricing
     if (this.$['raid-join']) {
       this.$['raid-join'].disabled = this.passPrice > this.passCount
@@ -469,6 +490,17 @@ class BattleRaids extends PolymerElement {
     if (this.$['raid-wish']) {
       this.$['raid-wish'].disabled = this.wishingpiece <= 0
     }
+  }
+
+  buyRaidPass() {
+    const raidPassButton = this.$.join.querySelector('#buyRaidPassBtn')
+    raidPassButton.disabled = true
+    return firebase.functions().httpsCallable('exchange')({
+      type: 'raidpass',
+      count: this.passPrice
+    })
+    .then(() => { })
+    .catch((e) => { alert(e.message) })
   }
 
   raidStart() {
@@ -501,7 +533,9 @@ class BattleRaids extends PolymerElement {
     document.getElementById('raid-dialog-details').innerHTML =
       `Use wishing piece?`
     document.getElementById('raid-dialog-details').innerHTML =
-      `Do you want to change the encounter? This will mark all players
+      `Do you want to change the encounter with a wishing piece?
+      <img src="${Sprite.item('wishingpiece')}" /><br><br>
+      This will mark all players
       as unready and they may not be aware of this change.`
     document.getElementById('raid-dialog-button').onclick = async _ => {
       const raidWish = this.$.join.querySelector('#raid-wish')
@@ -566,13 +600,16 @@ class BattleRaids extends PolymerElement {
         this.handlePasses()
 
         // Enforce species clause
-        // const usedSpecies = Object.values(data.players).map(plyr => plyr.species)
-        // const speciesClause = Object.keys(Pkmn.datastore).filter(id =>
-        //   !usedSpecies.includes(id))
+        const notYouPlayers = Object.entries(data.players)
+          .filter(([pid, _]) => pid !== firebase.auth().getUid())
+        const usedSpecies = notYouPlayers.map(([_, plyr])  => plyr.species)
+        const speciesClause = Object.keys(Pkmn.datastore).filter(id =>
+          !usedSpecies.includes(id))
         // console.log(usedSpecies, speciesClause)
-        // setTimeout(() => {
-          // this.$.pokemon.useFilter(speciesClause)
-        // }, 1000)
+        setTimeout(() => {
+          this.$.pokemon.useFilter(speciesClause)
+        }, 1000)
+
         // Check room capacity
         this.raidFull = false
         if (!data.players[firebase.auth().getUid()] &&
@@ -597,6 +634,10 @@ class BattleRaids extends PolymerElement {
             el.classList.remove('secret')
           })
         }, 3000)
+        if (!data.log) {
+          this.$['match-log'].innerText = 'The battle is in progress!'
+          return // Exit listener now, wait for next cycle
+        }
         this.$['match-log'].innerText = data.log
         this.bossHp = data.matchState.opponentHps[0]
         const players = Object.keys(data.players).sort()
@@ -693,28 +734,55 @@ class BattleRaids extends PolymerElement {
     }
   }
 
+  async create(i) {
+    this.$[`raid-create-${i}`].disabled = true
+    try {
+      const res = await firebase.functions().httpsCallable('raid_create')({
+        rating: i
+      })
+      this.raidId = res.data.raidId
+      // Populate history
+      window.location.search = res.data.raidId
+      this.join(res.data.raidId)
+    } catch (e) {
+      this.$['raid-create-msg'].innerText = `Cannot create raid: ${e.message}`
+    }
+    this.$[`raid-create-${i}`].disabled = false
+  }
+
   async connectedCallback() {
     super.connectedCallback();
     this.db = firebase.firestore();
     this.raidId = ''
     this.types = ''
     this.wishsprite = Sprite.item('wishingpiece')
+    this.pokeball = Sprite.item('pokeball')
 
     for (let i = 1; i <= 5; i++) {
       this.$[`raid-create-${i}`].onclick = async () => {
-        this.$[`raid-create-${i}`].disabled = true
-        try {
-          const res = await firebase.functions().httpsCallable('raid_create')({
-            rating: i
-          })
-          this.raidId = res.data.raidId
-          // Populate history
-          window.location.search = res.data.raidId
-          this.join(res.data.raidId)
-        } catch (e) {
-          this.$['raid-create-msg'].innerText = `Cannot create raid: ${e.message}`
+        document.getElementById('raid-dialog').open()
+        // In cooldown or through wishing piece?
+        const cooldown = 1000 * 60 * 60 * 24 * i
+
+        document.getElementById('raid-dialog-details').innerHTML =
+          `Create a ${i}-star raid?
+            You will not be able to create a new raid for another
+            ${i} day(s) unless you use a wishing piece.`
+
+        if (this.lastRaidDate) {
+          const timeDiff = Date.now() - this.lastRaidDate
+          if (timeDiff < cooldown) {
+            document.getElementById('raid-dialog-details').innerHTML =
+              `Use ${i} wishing piece(s) to create a ${i}-star raid?
+              <img src="${Sprite.item('wishingpiece')}" /><br>
+              You have ${this.wishingpiece} in your bag.`
+          }
         }
-        this.$[`raid-create-${i}`].disabled = false
+        
+        document.getElementById('raid-dialog-button').onclick = () => {
+          this.create(i)
+          document.getElementById('raid-dialog').close()
+        }
       }
     }
 

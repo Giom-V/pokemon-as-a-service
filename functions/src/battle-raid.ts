@@ -275,21 +275,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   }
 
   // Check the last time for the host
-  const cooldown = 60 * 60 * 24 * rating // Once per (day * rating)
-  const userLastSnapshot = await db.collection('raids')
-      .where('host', '==', host)
-      .orderBy('timestamp', 'desc')
-      .limit(1)
-      .get()
-  if (userLastSnapshot.docs && userLastSnapshot.docs[0]) {
-    const userLastTimestamp = userLastSnapshot.docs[0].data().timestamp.seconds
-    const timeDiff = new Date().getTime()/1000 - userLastTimestamp
-    const minutes = Math.ceil((cooldown - timeDiff) / 60) // Seconds -> minutes
-    if (timeDiff < cooldown) {
-      throw new functions.https.HttpsError('failed-precondition', 
-        `You've been playing too much. Try again later: ${minutes} minutes difference.`)
-    }
-  }
+  const cooldown = 1000 * 60 * 60 * 24 * rating // Once per (day * rating)
 
   const hostDoc = await db.collection('users').doc(host).get()
   const hostData = hostDoc.data() as UserDoc
@@ -335,18 +321,30 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     const ref = db.collection('users').doc(host)
     const user = await transaction.get(ref)
 
+    const {items} = user.data()
+    const hasWishingPieces = Number.isInteger(items.wishingpiece) && items.wishingpiece >= rating
     // Check against a `lastRaidDate` field to prevent someone from
     // creating too many raids at the same time
     if (user.data().lastRaidDate) {
       const timeDiff = Date.now() - hostData.lastRaidDate
-      const minutes = Math.ceil((cooldown - timeDiff) / 60) // Seconds -> minutes
-      if (timeDiff < cooldown) {
+      const minutes = Math.ceil((cooldown - timeDiff) / 1000 / 60) // Seconds -> minutes
+      const minCooldown = 1000 * 60 * 60 // 1 hour
+      const minMinutes = Math.ceil((minCooldown - timeDiff) / 1000 / 60) // Seconds -> minutes
+      if (timeDiff < cooldown && !hasWishingPieces) {
         throw new functions.https.HttpsError('failed-precondition', 
           `You've been raiding too much. Try again later: ${minutes} minutes difference.`)
+      } else if (timeDiff < minCooldown) {
+        throw new functions.https.HttpsError('failed-precondition', 
+          `You've been raiding far too much. Try again later: ${minMinutes} minutes difference.`)
+      } else if (hasWishingPieces) {
+        // Wishing piece deduction behavior
+        items.wishingpiece -= rating
+      } else {
+        throw new functions.https.HttpsError('failed-precondition', 
+          `You cannot create this raid as you do not have enough wishing pieces.`)
       }
     }
 
-    const {items} = user.data()
     if (items.raidpass && items.raidpass > 10) {
       items.raidpass++
     } else if (items.raidpass) {
@@ -959,6 +957,15 @@ exports.raid_dispense = functions.runWith(raidDispenseRuntime)
       items.raidpass = Math.min(items.raidpass + 5, 10)
     } else {
       items.raidpass = 5
+    }
+
+    if (items.wishingpiece && items.wishingpiece > 5) {
+      // Do not change, allowing one to theoretically have many
+    } else if (items.wishingpiece) {
+      // Do not let players get more than 5 in total
+      items.wishingpiece = Math.min(items.wishingpiece + 1, 5)
+    } else {
+      items.wishingpiece = 1
     }
     try {
       const promise = db.collection('users').doc(doc.id).update({ items })
