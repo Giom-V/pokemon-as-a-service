@@ -1557,7 +1557,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0.95,
+    power: 1,
     type: 'Steel',
     onBeforeMove: nop,
     onAfterMove: ATK_BUFF_25,
@@ -1778,14 +1778,14 @@ export const Movepool: Movepool = {
   },
   'Play Rough': {
     name: 'Play Rough',
-    accuracy: 1,
+    accuracy: 0.9,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
     power: 1,
     type: 'Fairy',
     onBeforeMove: nop,
-    onAfterMove: nop
+    onAfterMove: ATK_NERF_25
   },
   'Pluck': {
     // Same as Bug Bite
