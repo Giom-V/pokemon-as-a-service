@@ -9,6 +9,7 @@ import * as Pkmn from './pokemon'
 import { EggGroup } from './pokemon'
 import { randomItem } from './utils';
 import * as P from './type-pokemon'
+import { Pokemon } from './battle/types';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -200,6 +201,43 @@ const daycareItems: ItemMap = {
   expcandyxl: expcandy(0.15, 3),
   rarecandy: expcandy(0.04, 3),
   none: (_) => { return {itemConsumed: false} }
+}
+
+// In this function we assume that the egg groups align
+export function getEggMoveVariation(mother: string, father: string, baby: string) {
+  // The output of this should be the correct badge ID for a variation,
+  // if applicable.
+  // Match the father's moves against the mother's novelMoves.
+  // If there's a match, attach that variant to the baby badge.
+  const motherPkmn = Pkmn.get(mother)
+  const fatherPkmn = Pkmn.get(father)
+  if (!motherPkmn.novelMoves) {
+    return baby // No variation
+  }
+  const variation = (() => {
+    for (const [index, moves] of motherPkmn.novelMoves.entries()) {
+      // Check each of father's moves
+      if (typeof fatherPkmn.move === 'string') {
+        if (moves.includes(fatherPkmn.move)) {
+          return index
+        }
+      } else {
+        for (const move of fatherPkmn.move) {
+          if (moves.includes(move)) {
+            return index
+          }
+        }
+      }
+    }
+    return undefined
+  })()
+  if (variation === undefined) {
+    return baby
+  }
+  // This baby is going to be a variation
+  const badge = Badge.toBadge(baby)
+  badge.variant = variation
+  return Badge.toString(badge)
 }
 
 interface EggDoc {
@@ -452,6 +490,9 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     }
   }
 
+  // Compute the egg move variation here
+  const variationBadge = Badge.toBadge(getEggMoveVariation(motherSpeciesId, speciesId, eggSpecies))
+
   if (!eggSpecies) {
     console.error(`Egg Species is undefined for ${father.eggBase}, ${mother.eggBase}, ${breedResult}`)
     await db.runTransaction(async transaction => {
@@ -487,11 +528,15 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     if (specials.eggConsumed || specials.itemConsumed) {
       items[item]--
     }
+    const badge = Badge.toBadge(eggSpecies)
     if (specials.shiny) {
-      const badge = Badge.toBadge(eggSpecies)
       badge.shiny = true
-      egg.species = Badge.toString(badge)
     }
+    if (variationBadge.variant) {
+      // Apply variation
+      badge.variant = variationBadge.variant
+    }
+    egg.species = Badge.toString(badge)
 
     if (!eggs || !Array.isArray(eggs)) {
       eggs = [egg]
