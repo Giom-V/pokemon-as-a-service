@@ -134,6 +134,7 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
     log.push(targetItem.onAfterTargetMove(caster, target, move, target.heldItemConsumed))
   }
   if (target.currentHp <= 0) {
+    target.fainted = true
     log.add(`${target.species} fainted!`)
   }
 
@@ -237,9 +238,19 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
   }
 }
 
+// Targets here are the Pokemon being attacked, checking that they fainted
+function endOfGame(targets: Pokemon[]) {
+  targets.filter(target => target.currentHp > 0)
+  return targets.length === 0
+}
+
+interface TurnLog extends Log {
+  matchEnd?: 'opponent' | 'player' // Who won?
+}
+
 // The first element in each array will be the primary battler
-function turn(players: Pokemon[], opponents: Pokemon[], field: Field, turnCount: number, options?: BattleOptions): Log {
-  const log = newLog()
+function turn(players: Pokemon[], opponents: Pokemon[], field: Field, turnCount: number, options?: BattleOptions): TurnLog {
+  const log = newLog() as TurnLog
 
   // Turn starts
   const speedAlignedBattlers = [...players, ...opponents]
@@ -248,9 +259,15 @@ function turn(players: Pokemon[], opponents: Pokemon[], field: Field, turnCount:
     if (players.includes(caster)) {
       const {move, target} = log.push(moveSelection(caster, players, opponents, 'PRIMARY', 'Your', turnCount, 1, options)) as MoveSelection
       log.push(attack(caster, target, move, field, 'Your'))
+      if (endOfGame(opponents)) {
+        log.matchEnd = 'player'
+      }
     } else if (players.includes(caster)) {
       const {move, target} = log.push(moveSelection(caster, players, opponents, 'SECONDARY', 'Your', turnCount, 1, options)) as MoveSelection
       log.push(attack(caster, target, move, field, 'Your'))
+      if (endOfGame(opponents)) {
+        log.matchEnd = 'player'
+      }
     } else if (opponents.indexOf(caster) === 0) {
       if (options && options.opponentMoves) {
         for (let i = 0; i < options.opponentMoves; i++) {
@@ -261,9 +278,15 @@ function turn(players: Pokemon[], opponents: Pokemon[], field: Field, turnCount:
         const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, 1, options)) as MoveSelection
         log.push(attack(caster, target, move, field, 'Opposing'))
       }
+      if (endOfGame(players)) {
+        log.matchEnd = 'opponent'
+      }
     } else {
       const {move, target} = log.push(moveSelection(caster, opponents, players, 'SECONDARY', 'Opposing', turnCount, 1, options)) as MoveSelection
       log.push(attack(caster, target, move, field, 'Opposing'))
+      if (endOfGame(players)) {
+        log.matchEnd = 'opponent'
+      }
     }
     log.add('---')
   })
@@ -281,6 +304,16 @@ function turn(players: Pokemon[], opponents: Pokemon[], field: Field, turnCount:
     }
     if (caster.ability) {
       log.push(caster.ability.onTurnEnd(caster))
+    }
+    if (caster.currentHp < 0 && !caster.fainted) {
+      // Caster fainted! But whose side are they on?
+      caster.fainted = true
+      if (players.includes(caster) && endOfGame(players)) {
+        log.matchEnd = 'opponent'
+      }
+      if (opponents.includes(caster) && endOfGame(opponents)) {
+        log.matchEnd = 'player'
+      }
     }
   })
 
@@ -349,39 +382,59 @@ export function execute(players: Pokemon[], opponents: Pokemon[], options?: Batt
   }
 
   while (continueMatch && turnCount < MATCH_MAX_LENGTH) {
-    log.push(turn(players, opponents, field, turnCount, options))
+    const turnLog = turn(players, opponents, field, turnCount, options)
+    log.push(turnLog)
     log.add('==========')
     console.log('Turn results', players, 'v', opponents)
     let playerFaint = 0
     let opponentFaint = 0
 
-    opponents.forEach(pokemon => {
-      if (pokemon.currentHp <= 0 && !pokemon.fainted) {
-        pokemon.fainted = true
+    if (turnLog.matchEnd) {
+      // Copy behavior for end of game
+      if (turnLog.matchEnd === 'player') {
+        continueMatch = false
+        log.add(`The opposing trainer has no Pokemon left!`)
+        log.playerHps = players.map(player => player.currentHp / player.totalHp)
+        log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
+        log.result = RESULT_PLAYER_VICTORY
+      } else {
+        continueMatch = false
+        log.add(`All your Pokemon fainted!`)
+        log.playerHps = players.map(player => player.currentHp / player.totalHp)
+        log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
+        log.result = RESULT_OPPONENT_VICTORY
       }
-      if (pokemon.fainted) opponentFaint++
-    })
-    if (opponentFaint >= opponents.length) {
-      continueMatch = false
-      log.add(`The opposing trainer has no Pokemon left!`)
-      log.playerHps = players.map(player => player.currentHp / player.totalHp)
-      log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
-      log.result = RESULT_PLAYER_VICTORY // May be overriden if player also lost
+    } else {
+      // Default, lets scan all players
+      opponents.forEach(pokemon => {
+        if (pokemon.currentHp <= 0 && !pokemon.fainted) {
+          pokemon.fainted = true
+        }
+        if (pokemon.fainted) opponentFaint++
+      })
+      if (opponentFaint >= opponents.length) {
+        continueMatch = false
+        log.add(`The opposing trainer has no Pokemon left!`)
+        log.playerHps = players.map(player => player.currentHp / player.totalHp)
+        log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
+        log.result = RESULT_PLAYER_VICTORY // May be overriden if player also lost
+      }
+  
+      players.forEach(pokemon => {
+        if (pokemon.currentHp <= 0 && !pokemon.fainted) {
+          pokemon.fainted = true
+        }
+        if (pokemon.fainted) playerFaint++
+      })
+      if (playerFaint >= players.length) {
+        continueMatch = false
+        log.add(`All your Pokemon fainted!`)
+        log.playerHps = players.map(player => player.currentHp / player.totalHp)
+        log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
+        log.result = RESULT_OPPONENT_VICTORY
+      }
     }
 
-    players.forEach(pokemon => {
-      if (pokemon.currentHp <= 0 && !pokemon.fainted) {
-        pokemon.fainted = true
-      }
-      if (pokemon.fainted) playerFaint++
-    })
-    if (playerFaint >= players.length) {
-      continueMatch = false
-      log.add(`All your Pokemon fainted!`)
-      log.playerHps = players.map(player => player.currentHp / player.totalHp)
-      log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
-      log.result = RESULT_OPPONENT_VICTORY
-    }
 
     turnCount++
   }
