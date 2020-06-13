@@ -3,7 +3,7 @@ const admin = require('firebase-admin');
 admin.initializeApp();
 
 import test from 'ava'
-import { compatibleEggGroup } from '../day-care'
+import { compatibleEggGroup, getEggMoveVariation } from '../day-care'
 
 test('Test one mother and one father egg group', t => {
   const result = compatibleEggGroup('Monster', 'Monster')
@@ -49,4 +49,30 @@ test('Test INVALID', t => {
 test('Test unpopulated data', t => {
   const undefinedFather = compatibleEggGroup('Bug', undefined)
   t.is(undefinedFather, 'INVALID')
+})
+
+test('Egg moves', t => {
+  // Pidgey w/o egg move
+  const pidgeyPlain = getEggMoveVariation('potw-018', 'potw-018', 'potw-016')
+  t.is('potw-016', pidgeyPlain)
+
+  // Skarmory breeds Steel Wing
+  const pidgeySteelWing = getEggMoveVariation('potw-018', 'potw-227', 'potw-016')
+  t.is('potw-016-var1', pidgeySteelWing)
+
+  // Donphan's `move` is a string
+  const phanpyPlayRough = getEggMoveVariation('potw-231', 'potw-303', 'potw-230')
+  t.is('potw-230-var1', phanpyPlayRough)
+
+  // Breed variant Pokemon from variant Pokemon
+  const roseliaShadowBall = getEggMoveVariation('potw-315', 'potw-315-var1', 'potw-315')
+  t.is('potw-315-var1', roseliaShadowBall)
+
+  // Check var2 works as well
+  const whismurDisarmingVoice = getEggMoveVariation('potw-295', 'potw-174', 'potw-293')
+  t.is('potw-293-var2', whismurDisarmingVoice)
+
+  // Ensure shiny Pokemon do not break
+  const shinyWhismur = getEggMoveVariation('potw-295', 'potw-174', 'potw-293-shiny')
+  t.is('potw-293-shiny-var2', shinyWhismur)
 })
