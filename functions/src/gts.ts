@@ -275,16 +275,16 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
       `User already has ${MAX_USER_TRADES} open trades`)
   }
 
-  if (!validNoOps.includes(Badge.toSimpleString(speciesId)) &&
-      Badge.toSimpleString(speciesId) === Badge.toSimpleString(lookingForId)) {
-    // No-op trade
-    console.warn(`No-op trade ${speciesId} and ${lookingForId}`)
-    if (activeTrades.docs.length > 0) {
-      // Block multiple active trades if they'll all just be no-ops
-      throw new functions.https.HttpsError('failed-precondition',
-        'Try looking for a different Pokemon instead of the same one')
-    }
-  }
+  // if (!validNoOps.includes(Badge.toSimpleString(speciesId)) &&
+  //     Badge.toSimpleString(speciesId) === Badge.toSimpleString(lookingForId)) {
+  //   // No-op trade
+  //   console.warn(`No-op trade ${speciesId} and ${lookingForId}`)
+  //   if (activeTrades.docs.length > 0) {
+  //     // Block multiple active trades if they'll all just be no-ops
+  //     throw new functions.https.HttpsError('failed-precondition',
+  //       'Try looking for a different Pokemon instead of the same one')
+  //   }
+  // }
 
   // Create listing
   const gtsEntry: GtsEntry = {
