@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { LocationDoc, WeatherType } from './db-types'
+import { LocationDoc, WeatherType, RegionType } from './db-types'
 import { moonstoneEvent, bugcatchingContest } from './encounter'
 import { randomItem } from './utils'
 
@@ -21,6 +21,16 @@ export const season = (date: Date) => {
   else if (compareDates(date, new Date('Dec 21')) < 0) return 'Autumn'
   else return 'Winter'
 }
+
+export const hemiNorth: RegionType[] = [
+  'North America',
+  'North Europe',
+]
+
+export const hemiSouth: RegionType[] = [
+  'South America',
+  'Australia / New Zealand'
+]
 
 function getForecast(stats: {[weather: string]: number}): WeatherType {
   // Iterate through every potential weather.
