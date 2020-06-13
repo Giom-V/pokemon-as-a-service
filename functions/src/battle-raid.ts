@@ -176,40 +176,44 @@ const forecastBoss = {
 
 const terrainBoss = {
   Bay: [{
-    species: 'potw-279-var1' // Pelipper
+    species: `${P.Crawdaunt}-var1`
   }],
   Beach: [{
-    species: 'potw-279-var1' // Pelipper
+    species: `${P.Crawdaunt}-var1`
   }],
   Mountain: [{
-    species: 'potw-306-var1' // Aggron
+    species: `${P.Glalie}-var1`
   }],
   Tropical: [{
-    species: 'potw-357-var1' // Tropius
+    species: `${P.Beautifly}-var1`
   }],
   Rural: [{
-    species: 'potw-262-var1' // Mightyena
+    species: `${P.Linoone}-var1`
   }],
   Desert: [{
-    species: 'potw-332-var1' // Cacturne
+    species: `${P.Flygon}-var1`
   }],
   Grasslands: [{
-    species: 'potw-315-var1' // Roselia
+    species: `${P.Volbeat}-var1`
+  }, {
+    species: `${P.Illumise}-var1`
   }],
   Gardens: [{
-    species: 'potw-315-var1' // Roselia
+    species: `${P.Volbeat}-var1`
+  }, {
+    species: `${P.Illumise}-var1`
   }],
   Forest: [{
-    species: 'potw-286-var1' // Breloom
+    species: `${P.Swellow}-var1`
   }],
   Urban: [{
-    species: 'potw-295-var2' // Exploud
+    species: `${P.Swalot}-var1`
   }],
   Rainforest: [{
-    species: 'potw-289-var1' // Slaking
+    species: `${P.Shiftry}-var1`
   }],
   Oceanic: [{
-    species: 'potw-321-var1' // Wailord
+    species: `${P.Whiscash}-var1`
   }]
 }
 
