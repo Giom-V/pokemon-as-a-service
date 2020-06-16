@@ -561,7 +561,7 @@ const PRIZES_TYPE_ITEMS = [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B]
 
 export const PRIZES_TMS_RB = [
   'tm-Hyper Beam', 'tm-Ice Punch', 'tm-Thunder Punch', 'tm-Fire Punch',
-  'tm-Dream Eater', 'tm-Snore', 'tm-Tri Attack', 'tm-Double Edge',
+  'tm-Dream Eater', 'tm-Snore', 'tm-Tri Attack', 'tm-Double-Edge',
   'tm-Dragon Rage', /*'tm-Dig', */
   'tm-Bide', 'tm-Bubble Beam', 'tm-Thunderbolt', 'tm-Mega Drain',
   'tm-Sludge', 'tm-Psywave', 'tm-Fire Blast', 'tm-Earthquake',
