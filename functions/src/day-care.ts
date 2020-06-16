@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from './badge';
 import { SHINY_LIST } from './shiny';
-import { SHINY_CHARM } from './game-config';
+import { SHINY_CHARM, BREEDING_CLUB } from './game-config';
 import { Type } from './pokemon';
 import { ItemEntry } from './items';
 import * as Pkmn from './pokemon'
@@ -478,8 +478,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
 
   if (!specials.shiny && SHINY_LIST.includes(eggSpecies)) {
     // BREEDING CLUB SPECIAL - 3x increase to be shiny
-    // Togepi and Pichu
-    if (eggSpecies === P.Togepi || eggSpecies === P.Pichu) {
+    if (BREEDING_CLUB.includes(eggSpecies)) {
       if ((Math.random() / 3) < SHINY_RATE(hiddenItemsFound)) {
         specials.shiny = true
       }
