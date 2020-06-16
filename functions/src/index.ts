@@ -85,5 +85,6 @@ const raid = require('./battle-raid')
 exports.raid_create = raid.raid_create
 exports.raid_select = raid.raid_select
 exports.raid_start = raid.raid_start
+exports.raid_claim = raid.raid_claim
 exports.raid_wish = raid.raid_wish
 exports.raid_dispense = raid.raid_dispense
