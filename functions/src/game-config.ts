@@ -1,4 +1,5 @@
 import * as admin from 'firebase-admin'
+import * as P from './type-pokemon'
 
 const db = admin.firestore();
 
@@ -33,11 +34,15 @@ export const DITTOS = {
   'NKWk2SSzfDR1GBuw5Gte': 'Mudkip',
 }
 
-export const GROUP_BADGE_ID = 95 // Onix
+export const GROUP_BADGE_ID = 96 // Drowzee
 
 export const MAIL_BADGES = {
-  'potw-095': 'Onix',
+  'potw-096': 'Drowzee',
 }
+
+export const BREEDING_CLUB = [
+  P.Tyrogue, P.Elekid
+]
 
 let _sudowoodoArray = []
 export const sudowoodoArray = () => {
