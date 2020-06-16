@@ -5,6 +5,7 @@ import { BadgeId } from "./type-pokemon";
 import * as P from './type-pokemon'
 import { SHINY_LIST } from "./shiny";
 import { Badge } from "./badge";
+import { RELEASE_ULTRA } from "./collection";
 
 const nop = () => ''
 
@@ -991,6 +992,7 @@ export const ENCOUNTERS: EncounterTable = {
   repeatball: (user) => {
     // Don't allow just _any_ Pokemon to be recaught
     const invalidList = [
+      ...RELEASE_ULTRA,
       P.Articuno, P.Zapdos, P.Moltres, P.Mewtwo, P.Mew,
       P.Raikou, P.Entei, P.Suicune, P.Lugia, P.Ho_Oh, P.Celebi,
       'potw-377', 'potw-378', 'potw-379', 'potw-380',
@@ -1003,7 +1005,7 @@ export const ENCOUNTERS: EncounterTable = {
       badge => !invalidList.includes(Badge.toSimpleString(badge))
     ).map(x => Badge.toSimpleString(x))
     return {
-      shinyMultipler: 3,
+      shinyMultipler: 2,
       list: validBadges as BadgeId[],
       guaranteedItem: nop,
     }
