@@ -7137,6 +7137,9 @@ export const datastore = {
             'Hyper Voice',
             'Protect', 'Snore', 'Facade',
             'Mimic',
+        ],
+        novelMoves: [[],
+            ['Play Rough']
         ]
     },
     'potw-264': {
@@ -7155,6 +7158,9 @@ export const datastore = {
             'Hyper Voice',
             'Protect', 'Snore', 'Facade',
             'Mimic',
+        ],
+        novelMoves: [[],
+            ['Play Rough']
         ]
     },
     'potw-265': {
@@ -7199,6 +7205,9 @@ export const datastore = {
             'Shadow Ball',
             'Aerial Ace',
             'Protect', 'Snore', 'Facade',
+        ],
+        novelMoves: [[],
+            ['Giga Drain']
         ]
     },
     'potw-268': {
@@ -7345,6 +7354,9 @@ export const datastore = {
             'Rock Tomb',
             'Extrasensory',
             'Rock Slide',
+        ],
+        novelMoves: [[],
+            ['Aerial Ace']
         ]
     },
     'potw-275': {
@@ -7370,6 +7382,9 @@ export const datastore = {
             'Aerial Ace',
             'Extrasensory',
             'Rock Slide',
+        ],
+        novelMoves: [[],
+            ['Hurricane']
         ]
     },
     'potw-276': {
@@ -7387,6 +7402,9 @@ export const datastore = {
             'Swagger',
             'Protect', 'Snore', 'Facade',
             'Agility',
+        ],
+        novelMoves: [[],
+            ['Steel Wing']
         ]
     },
     'potw-277': {
@@ -7404,6 +7422,9 @@ export const datastore = {
             'Swagger',
             'Protect', 'Snore', 'Facade',
             'Agility',
+        ],
+        novelMoves: [[],
+            ['Steel Wing']
         ]
     },
     'potw-278': {
@@ -8303,7 +8324,7 @@ export const datastore = {
         species: 'Volbeat',
         type1: 'Bug',
         pokedex: `With the arrival of night, VOLBEAT emits light from its tail. It communicates with others by adjusting the intensity and flashing of its light. This POKéMON is attracted by the sweet aroma of ILLUMISE.`,
-        eggBase: 'potw-313', eggGroup: ['Bug', 'Human-Like'],
+        eggBase: ['potw-313', 'potw-314'], eggGroup: ['Bug', 'Human-Like'],
         hp: 65, attack: 73, defense: 55, spAttack: 47, spDefense: 75, speed: 85,
         move: ['Silver Wind'],
         moveTMs: [
@@ -8321,13 +8342,16 @@ export const datastore = {
             'Mimic',
             'Thunder Wave',
             'Metronome',
+        ],
+        novelMoves: [[],
+            ['Zen Headbutt']
         ]
     },
     'potw-314': {
         species: 'Illumise',
         type1: 'Bug',
         pokedex: `ILLUMISE attracts a swarm of VOLBEAT using a sweet fragrance. Once the VOLBEAT have gathered, this POKéMON leads the lit-up swarm in drawing geometric designs on the canvas of the night sky.`,
-        eggBase: 'potw-314', eggGroup: ['Bug', 'Human-Like'],
+        eggBase: ['potw-313', 'potw-314'], eggGroup: ['Bug', 'Human-Like'],
         hp: 65, attack: 47, defense: 55, spAttack: 73, spDefense: 75, speed: 85,
         move: ['Silver Wind'],
         moveTMs: [
@@ -8345,6 +8369,9 @@ export const datastore = {
             'Water Pulse',
             'Metronome',
             'Flatter',
+        ],
+        novelMoves: [[],
+            ['Thunderbolt']
         ]
     },
     'potw-315': {
@@ -8392,6 +8419,9 @@ export const datastore = {
             'Water Pulse',
             'Protect', 'Snore', 'Facade',
             'Sludge',
+        ],
+        novelMoves: [[],
+            ['Shadow Ball']
         ]
     },
     'potw-317': {
@@ -8418,6 +8448,9 @@ export const datastore = {
             'Water Pulse',
             'Protect', 'Snore', 'Facade',
             'Sludge',
+        ],
+        novelMoves: [[],
+            ['Shadow Ball']
         ]
     },
     'potw-318': {
@@ -8650,6 +8683,9 @@ export const datastore = {
             'Rock Tomb',
             'Rock Slide',
             'Protect', 'Snore', 'Facade',
+        ],
+        novelMoves: [[],
+            ['Ember'],
         ]
     },
     'potw-329': {
@@ -8673,6 +8709,9 @@ export const datastore = {
             'Swagger',
             'Mimic',
             'Protect', 'Snore', 'Facade',
+        ],
+        novelMoves: [[],
+            ['Flamethrower'],
         ]
     },
     'potw-330': {
@@ -8700,6 +8739,9 @@ export const datastore = {
             'Swagger',
             'Protect', 'Snore', 'Facade',
             'Dragon Dance',
+        ],
+        novelMoves: [[],
+            ['Flamethrower'],
         ]
     },
     'potw-331': {
@@ -8862,6 +8904,9 @@ export const datastore = {
             'Water Pulse',
             'Spark',
             'Dragon Dance',
+        ],
+        novelMoves: [[],
+            ['Icy Wind']
         ]
     },
     'potw-340': {
@@ -8882,6 +8927,9 @@ export const datastore = {
             'Rock Slide',
             'Spark',
             'Dragon Dance',
+        ],
+        novelMoves: [[],
+            ['Zen Headbutt']
         ]
     },
     'potw-341': {
@@ -8907,6 +8955,9 @@ export const datastore = {
             'Swords Dance',
             'Dragon Dance',
             'Iron Defense',
+        ],
+        novelMoves: [[],
+            ['Sludge']
         ]
     },
     'potw-342': {
@@ -8932,6 +8983,9 @@ export const datastore = {
             'Swords Dance',
             'Dragon Dance',
             'Iron Defense',
+        ],
+        novelMoves: [[],
+            ['Sludge Bomb']
         ]
     },
     'potw-349': {
@@ -9024,7 +9078,7 @@ export const datastore = {
             'Mimic',
         ],
         novelMoves: [[],
-            ['Crunch'],
+            ['Bite'],
         ]
     },
     'potw-362': {

@@ -254,7 +254,9 @@ export const SHINY_JOHTO_EXTRA = [
 
 export const SHINY_HOENN_EXTRA = [
   P.Treecko, P.Grovyle, P.Sceptile, P.Torchic, P.Combusken,
-  P.Blaziken, P.Mudkip, P.Marshtomp, P.Swampert, P.Gardevoir,
+  P.Blaziken, P.Mudkip, P.Marshtomp, P.Swampert, P.Beautifly,
+  P.Linoone, P.Swellow, P.Shiftry, P.Gardevoir, P.Volbeat,
+  P.Illumise, P.Flygon, P.Crawdaunt, P.Swalot, P.Whiscash,
   P.Glalie,
   'potw-279', 'potw-306', 'potw-357', 'potw-262', 'potw-332',
   'potw-315', 'potw-286', 'potw-295', 'potw-289', 'potw-321'
