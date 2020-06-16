@@ -19,6 +19,9 @@ export interface DbRaid {
   log?: string
   state: number
   shinyCharm?: boolean
+  prizes?: {
+    [userId: string]: string[]
+  }
   matchState?: {
     playerHps: number[]
     opponentHps: number[]
@@ -319,6 +322,16 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     shinyCharm: hostData.hiddenItemsFound.includes(SHINY_CHARM),
     state: CREATED
   }
+
+  if (!hostData.lastRaidDate) {
+    // Add this field before the following transaction
+    await db.runTransaction(async transaction => {
+      const ref = db.collection('users').doc(host)
+      const lastRaidDate = 0
+      await transaction.update(ref, {lastRaidDate})
+    })
+  }
+
   // Give raid pass
   await db.runTransaction(async transaction => {
     // Raid pass
@@ -332,7 +345,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     if (user.data().lastRaidDate) {
       const timeDiff = Date.now() - hostData.lastRaidDate
       const minutes = Math.ceil((cooldown - timeDiff) / 1000 / 60) // Seconds -> minutes
-      const minCooldown = 1000 * 60 * 60 // 1 hour
+      const minCooldown = 1000 * 60 * 60 * 2 // 2 hours
       const minMinutes = Math.ceil((minCooldown - timeDiff) / 1000 / 60) // Seconds -> minutes
       if (timeDiff < cooldown && !hasWishingPieces) {
         throw new functions.https.HttpsError('failed-precondition', 
@@ -349,13 +362,13 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
       }
     }
 
-    if (items.raidpass && items.raidpass > 10) {
-      items.raidpass++
-    } else if (items.raidpass) {
-      items.raidpass = Math.min(items.raidpass + 1, 10)
-    } else {
-      items.raidpass = 1
-    }
+    // if (items.raidpass && items.raidpass > 10) {
+    //   items.raidpass++
+    // } else if (items.raidpass) {
+    //   items.raidpass = Math.min(items.raidpass + 1, 10)
+    // } else {
+    //   items.raidpass = 1
+    // }
     const lastRaidDate = Date.now()
     await transaction.update(ref, {items, lastRaidDate})
   })
@@ -911,10 +924,10 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
     responses.forEach((res, i) => {
       if (res.status === 'rejected') {
         console.error('Transaction failed', res.reason)
-        prizesMap[playerIds[i]] = [
-          'Prize allocation failed',
+        prizesMap[playerIds[i]].unshift(
+          'Prize allocation failed: ' +
           res.reason.toString()
-        ]
+        )
       }
     })
   }
@@ -935,6 +948,53 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   })
 
   return { result }
+})
+
+exports.raid_claim = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {raidId} = data
+  const prizes = await db.runTransaction(async transaction => {
+    const raidDoc = await transaction.get(db.collection('raids').doc(raidId))
+    const {boss, prizes, playerList} = raidDoc.data() as DbRaid
+    if (!playerList.includes(userId)) {
+      throw new functions.https.HttpsError('not-found',
+        'You cannot claim prizes')
+    }
+    if (!prizes[userId]) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'Prize cannot be allocated')
+    }
+    if (!prizes[userId][0].includes('Prize allocation failed')) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'Prize already allocated')
+    }
+    const prizesToAllocate = prizes[userId].slice(1)
+
+    const user = await transaction.get(db.collection('users').doc(userId))
+    if (!user.exists) return Promise.resolve()
+    const {currentBadges, items} = user.data()
+    // Get prizes
+    prizesToAllocate.forEach(prize => {
+      if (items[prize] && items[prize] > 0) {
+        items[prize]++
+      } else {
+        items[prize] = 1
+      }
+    })
+    console.log('Player', userId, 'gets', prizesToAllocate, raidId)
+    // Player then captures the Pokemon
+    currentBadges.push(boss)
+    await transaction.update(user.ref, { currentBadges, items })
+    // Mark that the prize has been given to prevent duplicate awards
+    await transaction.update(raidDoc.ref, {
+      [`prizes.${userId}`]: prizesToAllocate
+    })
+    // Mark raid as having allocated prize
+    return prizesToAllocate
+  })
+  return {
+    prizes
+  }
 })
 
 // Run daily
@@ -967,9 +1027,9 @@ exports.raid_dispense = functions.runWith(raidDispenseRuntime)
       // Do not change, allowing one to theoretically have many
     } else if (items.wishingpiece) {
       // Do not let players get more than 5 in total
-      items.wishingpiece = Math.min(items.wishingpiece + 1, 5)
+      items.wishingpiece = Math.min(items.wishingpiece + 2, 5)
     } else {
-      items.wishingpiece = 1
+      items.wishingpiece = 2
     }
     try {
       const promise = db.collection('users').doc(doc.id).update({ items })

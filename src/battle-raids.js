@@ -238,7 +238,7 @@ class BattleRaids extends PolymerElement {
         </p>
         <p>
             Every player will receive 5 Raid Passes as day, and can hold up to 10 at
-            a time. They will also receive one pass when they create a raid.
+            a time.
         </p>
         <div id="my-raids">
           <template is="dom-if" if="[[myRaids]]">
@@ -252,6 +252,10 @@ class BattleRaids extends PolymerElement {
                     Versus
                     <img src="{{item.boss}}" class="classified small" />
                   </a>
+                  &emsp;
+                  {{item.rating}} ☆
+                  &emsp;
+                  {{item.players}}/{{item.playerMax}}
                 </li>
               </template>
             </ul>
@@ -669,7 +673,18 @@ class BattleRaids extends PolymerElement {
               return prize
             })
             .join(', ')
-          this.$['match-prize'].innerHTML = `Prizes: <strong>${myPrizes}</strong>`
+          if (myPrizes.includes('Prize allocation failed')) {
+            const claimButton = document.createElement('paper-button')
+            claimButton.raised = true
+            claimButton.onclick = () => {
+              this.claimPrizes()
+            }
+            claimButton.innerText = 'Claim prizes'
+            this.$['match-prize'].innerHTML = ''
+            this.$['match-prize'].appendChild(claimButton)
+          } else {
+            this.$['match-prize'].innerHTML = `Prizes: <strong>${myPrizes}</strong>`
+          }
         } else {
           this.$['match-prize'].innerHTML = ''
         }
@@ -750,6 +765,17 @@ class BattleRaids extends PolymerElement {
     this.$[`raid-create-${i}`].disabled = false
   }
 
+  async claimPrizes() {
+    try {
+      const res = await firebase.functions().httpsCallable('raid_claim')({
+        raidId: this.raidId
+      })
+      this.$['match-prize'].innerHTML = `${res.data.prizes}`
+    } catch (e) {
+      this.$['match-prize'].innerHTML = `Prize allocation failed: ${e}`
+    }
+  }
+
   async connectedCallback() {
     super.connectedCallback();
     this.db = firebase.firestore();
@@ -810,7 +836,10 @@ class BattleRaids extends PolymerElement {
                 const data = doc.data()
                 return {
                   url: `/raids?${doc.id}`,
-                  boss: Sprite.pkmn(data.boss)
+                  boss: Sprite.pkmn(data.boss),
+                  rating: data.rating,
+                  players: Object.keys(data.players).length,
+                  playerMax: data.rating * 4,
                 }
               })
               console.log(this)
