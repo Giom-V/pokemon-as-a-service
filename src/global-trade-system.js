@@ -101,6 +101,14 @@ class GlobalTradeSystem extends PolymerElement {
           padding-left: 8px;
           color: #333;
         }
+
+        span.collapse {
+          font-size: 10pt;
+          font-family: monospace;
+          margin-left: 24px;
+          cursor: pointer;
+          float: right;
+        }
       </style>
 
       <div class="card">
@@ -109,12 +117,13 @@ class GlobalTradeSystem extends PolymerElement {
         Pokemon that they would like in return. If two trainers find a match, your Pokemon are traded!
       </div>
 
-        <div id="my-listing" class="card" hidden$="[[!myListingsCount]]">
-          <h2>Your current entries in the GTS</h2>
-          <template 
-              is="dom-repeat" 
-              items="[[gtsData]]" 
-              filter="_isMyEntry" 
+      <div id="my-listing" class="card" hidden$="[[!myListingsCount]]">
+        <h2>
+          Your current entries in the GTS
+          <span class='collapse' id="hide-my-listing">^</span>
+        </h2>
+        <div id="more-my-listing">
+          <template is="dom-repeat" items="[[gtsData]]" filter="_isMyEntry"
               rendered-item-count="{{myListingsCount}}">
             <img class="pokemon-badge" title="[[item.speciesId]]" src="[[item.src]]" /><br>
             Looking for a <b>[[item.lookingFor]]</b><br>
@@ -134,25 +143,29 @@ class GlobalTradeSystem extends PolymerElement {
             <br><br>
           </template>
         </div>
+      </div>
 
       <div class="card">
-        <p><b>Add one of your Pokemon below</b></p>
-        <pokemon-picker id="pokemon"></pokemon-picker>
-        <div>
-          Optionally include an item in your trade.
-          Some items cause Pokemon to evolve!<br>
-          <item-picker id="bag"></item-picker>
+        <span class='collapse' id="hide-my-collection">^</span>
+        <div id="more-my-collection">
+          <p><b>Add one of your Pokemon below</b></p>
+          <pokemon-picker id="pokemon"></pokemon-picker>
+          <div>
+            Optionally include an item in your trade.
+            Some items cause Pokemon to evolve!<br>
+            <item-picker id="bag"></item-picker>
+          </div>
+          Select the Pokemon you want in return.<br>
+          <input type="search" value="{{lookingForPokemon::input}}" list="available-pokemon" />
+          <span class="error" hidden$="[[lookingForPokemonId]]">Pokemon cannot be found</span>
+          <br>
+          <span id="pokemon-listing" hidden$="[[!lookingForPokemonId]]">
+            Trade <b>[[species]]</b> for <b>[[lookingForPokemon]]</b>
+          </span><br>
+          <template is="dom-if" if="[[lookingForPokemonId]]">
+            <paper-button raised id="btn-push" on-click="createListing">Create listing</paper-button>
+          </template>
         </div>
-        Select the Pokemon you want in return.<br>
-        <input type="search" value="{{lookingForPokemon::input}}" list="available-pokemon" />
-        <span class="error" hidden$="[[lookingForPokemonId]]">Pokemon cannot be found</span>
-        <br>
-        <span id="pokemon-listing" hidden$="[[!lookingForPokemonId]]">
-          Trade <b>[[species]]</b> for <b>[[lookingForPokemon]]</b>
-        </span><br>
-        <template is="dom-if" if="[[lookingForPokemonId]]">
-          <paper-button raised id="btn-push" on-click="createListing">Create listing</paper-button>
-        </template>
       </div>
 
       <strong>Filter</strong>
@@ -662,6 +675,29 @@ class GlobalTradeSystem extends PolymerElement {
     // Add a clear-out feature to GTS dialog
     document.getElementById('gts-dialog-dismiss').onclick = () => {
       document.getElementById('gts-dialog-text').innerHTML = '...'
+    }
+
+    // Collapsible sections
+    this.$['hide-my-listing'].onclick = () => {
+      const state = this.$['hide-my-listing'].innerText === '^'
+      if (state) {
+        this.$['more-my-listing'].style.display = 'none'
+        this.$['hide-my-listing'].innerText = 'v'
+      } else {
+        this.$['more-my-listing'].style.display = 'initial'
+        this.$['hide-my-listing'].innerText = '^'
+      }
+    }
+
+    this.$['hide-my-collection'].onclick = () => {
+      const state = this.$['hide-my-collection'].innerText === '^'
+      if (state) {
+        this.$['more-my-collection'].style.display = 'none'
+        this.$['hide-my-collection'].innerText = 'v'
+      } else {
+        this.$['more-my-collection'].style.display = 'initial'
+        this.$['hide-my-collection'].innerText = '^'
+      }
     }
   }
 }
