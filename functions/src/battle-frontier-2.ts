@@ -240,8 +240,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
 
 // Targets here are the Pokemon being attacked, checking that they fainted
 function endOfGame(targets: Pokemon[]) {
-  targets.filter(target => target.currentHp > 0)
-  return targets.length === 0
+  return targets.filter(target => target.currentHp > 0).length === 0
 }
 
 interface TurnLog extends Log {
@@ -662,6 +661,9 @@ const BATTLE_RULES = {
   'Red Cup': {
     PokemonSlots: 1
   },
+  /*'Emerald Cup': {
+    PokemonSlots: 2,
+  },*/
   'Tiny Cup': {
     PokemonSlots: 1
   },
@@ -689,25 +691,29 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
   const {species, heldItems, tier, practice}: BattleStadiumRequest = data
 
-  // Check the last time for the player
-  const cooldown = 60 * 60 // 1 Hour
-  const userLastSnapshot = await db.collection('battleStadium')
-      .where('userId', '==', userId)
-      .orderBy('timestamp', 'desc')
-      .limit(1)
-      .get()
-  if (userLastSnapshot.docs && userLastSnapshot.docs[0] && !practice) {
-    const userLastTimestamp = userLastSnapshot.docs[0].data().timestamp.seconds
-    const timeDiff = new Date().getTime()/1000 - userLastTimestamp
-    const minutes = Math.ceil((cooldown - timeDiff) / 60) // Seconds -> minutes
-    if (timeDiff < cooldown) {
-      throw new functions.https.HttpsError('failed-precondition', 
-        `You've been playing too much. Try again later: ${minutes} minutes difference.`)
-    }
-  }
+  const userRef = db.collection('users').doc(userId)
+  let {
+    battleStadiumRecord,
+    items,
+    currentBadges,
+  } = await db.runTransaction(async transaction => {
+    const userDoc = await transaction.get(userRef)
+    const userData = userDoc.data() as UserDoc
 
-  const userDoc = await db.collection('users').doc(userId).get()
-  let {battleStadiumRecord, items, currentBadges} = userDoc.data()
+    // Check the last time for the player
+    const cooldown = 60 * 60 * 1000 // 1 Hour
+    if (userData.lastBattleStadiumDate && !practice) {
+      const timeDiff = Date.now() - userData.lastBattleStadiumDate
+      const minutes = Math.ceil((cooldown - timeDiff) / 60 / 1000) // Milliseconds -> minutes
+      if (timeDiff < cooldown) {
+        throw new functions.https.HttpsError('failed-precondition', 
+          `You've been playing too much. Try again later: ${minutes} minutes difference.`)
+      }
+    }
+    // Update transaction
+    await transaction.update(userDoc.ref, {lastBattleStadiumDate: Date.now()})
+    return userData
+  })
 
   if (!BATTLE_TIERS[tier]) {
     throw new functions.https.HttpsError('failed-precondition',
@@ -815,7 +821,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   if (match.playerHeldItemsConsumed.length) {
     // Remove these items from the player's bag
     await db.runTransaction(async (transaction) => {
-      const user = await transaction.get(userDoc.ref)
+      const user = await transaction.get(userRef)
       const {items} = user.data()
       match.playerHeldItemsConsumed.forEach(item => {
         if (item === undefined) return;
@@ -842,7 +848,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     }
   }
   await db.runTransaction(async (transaction) => {
-    const user = await transaction.get(userDoc.ref)
+    const user = await transaction.get(userRef)
     const {items} = user.data()
     // Double the reward with an Amulet Coin
     if (heldItems.includes('amuletcoin')) {
@@ -963,6 +969,8 @@ import { Movepool } from './battle/movepool'
 import { Inventory } from './battle/inventory'
 import { BATTLE_TIERS } from './battle-tiers'
 import { _objectWithOptions } from 'firebase-functions/lib/providers/storage'
+import { UserDoc } from './db-types'
+import { User } from 'actions-on-google/dist/service/actionssdk/conversation/user'
 exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, response) => {
   Utils.middleware(response)
   const leaderboards = await db.collection('battleStadium').doc('record').get()
