@@ -2,9 +2,10 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from './badge';
 import { SHINY_LIST } from './shiny';
-import { SHINY_CHARM, BREEDING_CLUB } from './game-config';
+import { BREEDING_CLUB } from './game-config';
+import {SHINY_CHARM} from './quests'
 import { Type } from './pokemon';
-import { ItemEntry } from './items';
+import { ItemEntry, ItemEntryAdventureLog } from './items';
 import * as Pkmn from './pokemon'
 import { EggGroup } from './pokemon'
 import { randomItem } from './utils';
@@ -386,10 +387,13 @@ exports.daycare = functions.https.onCall(async (data, context) => {
       // Add to adventure log
       await db.runTransaction(async (transaction) => {
         try {
-          itemEntry.timestamp = new Date().getTime()
           await transaction.update(userDoc.ref.collection('adventureLog').doc('itemHistory'), {
             upToDate: true,
-            items: FieldValue.arrayUnion(itemEntry)
+            items: FieldValue.arrayUnion({
+              timestamp: Date.now(),
+              item: 'rarecandy',
+              target: speciesId
+            } as ItemEntryAdventureLog)
           })
         } catch (e) {
           console.warn('User does not have an adventure log')
@@ -566,7 +570,9 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   record.timestamp = new Date().getTime()
   if (adventureLog.exists) {
     await adventureLog.ref.update({
-      daycare: FieldValue.arrayUnion(record)
+      daycare: FieldValue.arrayUnion({
+        fatherSpeciesId: speciesId
+      })
     })
   } else {
     await adventureLog.ref.set({

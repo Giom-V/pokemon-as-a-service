@@ -1,5 +1,5 @@
 import { UserDoc, LocationDoc } from "./db-types";
-import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from "./game-config";
+import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from "./quests";
 import { season, location_cron, hemiNorth, hemiSouth } from "./location";
 import { BadgeId } from "./type-pokemon";
 import * as P from './type-pokemon'
@@ -546,7 +546,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
   }
 }
 
-const ENCOUNTERS_LEGENDARY = (user: UserDoc) => {
+const ENCOUNTERS_LEGENDARY = (user: UserDoc, now: Date, location?: LocationDoc) => {
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
   const list: BadgeId[] = [
