@@ -303,6 +303,8 @@ function matchup(pkmn1: PokemonDoc, pkmn2: PokemonDoc) {
 const validPokemon = BATTLE_TIERS.Traditional
 
 exports.battle_box = functions.https.onCall(async (data, context) => {
+  throw new functions.https.HttpsError('failed-precondition',
+    'The Battle Box has been closed and taped up.')
   const userId = context.auth.uid;
   const {species} = data
   if (!Badge.containsSpecies(validPokemon, species)) {
@@ -461,6 +463,7 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
   const userSnapshot = await db.collection('users').doc(userId).get()
   const {battleBoxRecord} = userSnapshot.data()
+  const speciesUsed: number[] = []
 
   const userCollectionBattles = await db.collection('users')
     .doc(userId)
@@ -508,6 +511,9 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
         userCollectionBattles.data().upToDate,
         userId)
     }
+    const speciesId = Badge.toBadge(battle.species).id
+    speciesUsed.push(speciesId)
+
     html += `- Your <img src="${Sprite.pkmn(battle.species)}"/>` +
       ` versus <img src="${Sprite.pkmn(battle.opponent)}"/>` +
       ` on ${dateString}`
@@ -532,7 +538,8 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
 
   return {
     html,
-    record
+    record,
+    speciesUsed
   }
 })
 
