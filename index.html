@@ -235,6 +235,11 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         cursor: pointer;
       }
 
+      #quest-dialog-head {
+        color: black;
+        text-decoration: none;
+      }
+
       span.type.Bug::before {
           content: "Bug";
           color: #7CB342;
@@ -441,6 +446,14 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       </paper-button>
       <paper-button id="raid-dialog-button">
         Confirm
+      </paper-button>
+    </paper-dialog>
+
+    <paper-dialog id="quest-dialog" modal>
+      <h1><a id="quest-dialog-head"></a></h1>
+      <div id="quest-dialog-details"></div>
+      <paper-button id="quest-dialog-button" dialog-dismiss>
+        Okay
       </paper-button>
     </paper-dialog>
 
