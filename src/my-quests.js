@@ -1,0 +1,304 @@
+/**
+ * @license
+ * Copyright (c) 2016 The Polymer Project Authors. All rights reserved.
+ * This code may only be used under the BSD style license found at http://polymer.github.io/LICENSE.txt
+ * The complete set of authors may be found at http://polymer.github.io/AUTHORS.txt
+ * The complete set of contributors may be found at http://polymer.github.io/CONTRIBUTORS.txt
+ * Code distributed by Google as part of the polymer project is also
+ * subject to an additional IP rights grant found at http://polymer.github.io/PATENTS.txt
+ */
+
+import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
+import './shared-styles.js';
+import * as Sprite from './sprites.js';
+import * as Q from './quests'
+import * as Pkmn from './pokemon'
+
+class MyQuests extends PolymerElement {
+  static get template() {
+    return html`
+      <style include="shared-styles">
+        :host {
+          display: block;
+          padding: 10px;
+        }
+
+        .badge {
+          padding: 8px;
+          cursor: pointer;
+          display: inline-block;
+          width: 40px;
+          height: 40px;
+          image-rendering: pixelated;
+        }
+
+        paper-button {
+          background-color: red;
+          color: white;
+          font-size: 10pt;
+        }
+
+        paper-button[disabled] {
+          background-color: #999;
+        }
+
+        #items-found img, #key-items-found img {
+          width: 40px;
+          height:40px;
+          margin-right:24px;
+          margin-top: 4px;
+          image-rendering: pixelated;
+        }
+
+        img.unfound {
+          filter: grayscale(100%);
+          opacity: 0.5;
+        }
+        
+        paper-input {
+          width: 3em;
+        }
+      </style>
+
+      <div class="card">
+        <h1>My Quests</h1>
+        <p>
+          All your completed and incompleted quests will show up here.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Dowsing Machine</h2>
+        <p>
+          Use the dowsing machine to find things. Many items change weekly.
+        </p>
+
+        <b>Items Found:</b>
+        <div id="items-found"></div>
+        <div id="items-found-note"></div>
+
+        <h3>Key Items Found</h3>
+        <div id="key-items-found"></div>
+
+        <h3>Ditto Collector</h3>
+        <div id="ditto-items-found"></div>
+      </div>
+
+      <div class="card">
+        <h2>Research Tasks</h2>
+        <p>Complete a rotating set of tasks for Professor Birch.</p>
+
+        <ul>
+            <li>Research tasks coming soon</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Pokedex Quests</h2>
+        <template is="dom-if" if="[[exampleLocation]]">
+          <p>
+            <small>
+              Different Pokemon may appear in various locations based on weather.
+            </small><br>
+            <paper-icon-button icon="my-icons:refresh" id="refresh" on-tap="locationRefresh">
+            </paper-icon-button>
+            The weather is <b>[[locationForecast]]</b>
+            in <b>[[locationLabel]]</b>.
+          </p>
+        </template>
+        <div id="pokedex-items-found"></div>
+      </div>
+
+      <div class="card">
+        <h2>Legendary Quests</h2>
+        <div id="legendary-items-found"></div>
+      </div>
+
+      <div class="card">
+        <h2>Global Quests</h2>
+        <p>A single quest that requires group cooperation.</p>
+        <div id="global-items-found"></div>
+        <paper-button raised on-tap="donate" id="donate-button">
+          <img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media" />
+          Donate
+        </paper-button>
+        <paper-input id="donate-counter" min="1" type="number"></paper-input>
+        <span id="donate-current"></span>
+      </div>
+
+      <div class="card">
+        <h2>Achievements</h2>
+        <div id="achievement-items-found"></div>
+
+        <h3>Community Achievements</h3>
+        <p>Many community-created achievements can be found here.</p>
+        <div id="community-items-found"></div>
+      </div>
+    `;
+  }
+
+  async donate() {
+    const donations = parseInt(this.$['donate-counter'].value)
+    this.$['donate-button'].disabled = true
+    try {
+      const res = await firebase.functions().httpsCallable('quest_donate')({donations})
+      this.$['donate-current'].innerText = `${res.data.total} donations`
+    } catch (e) {
+      alert(e)
+    }
+    this.$['donate-button'].disabled = false
+  }
+
+  generateQuestBadge(quest, complete) {
+    const badge = document.createElement('img')
+    badge.src = Sprite.badge(quest.badge)
+    badge.title = quest.title
+    badge.alt = `Badge icon for quest ${quest.title}`
+    badge.classList.add('badge')
+
+    if (!complete) {
+      badge.classList.add('unfound')
+    }
+    badge.onclick = () => {
+      document.getElementById('quest-dialog').open()
+      document.getElementById('quest-dialog-head').innerText = quest.title
+      document.getElementById('quest-dialog-details').innerText = ''
+      if (complete) {
+        document.getElementById('quest-dialog-head').href = `/dowsing?${quest.docId}`
+        document.getElementById('quest-dialog-details').innerHTML =
+          '<b>QUEST COMPLETE!</b><br>'
+      } else {
+        document.getElementById('quest-dialog-head').href = '/quests'
+      }
+      document.getElementById('quest-dialog-details').innerHTML +=
+        quest.hint.join('<br>')
+    }
+    return badge
+  }
+
+  postWeather() {
+    if (document.querySelector('my-app').$['page-trainer'].locations &&
+        document.querySelector('my-app').$['page-trainer'].locations.length) {
+      // Get locations already loaded locally
+      this.locations = document.querySelector('my-app').$['page-trainer'].locations
+      this.interestingLocations = this.locations.filter(location => location.forecast !== 'Sunny')
+      this.locationRefresh()
+    } else if (this.locations === undefined) {
+      // Do it manually
+      firebase.functions().httpsCallable('location_list')().then(res => {
+        this.locations = res.data.locations
+        this.interestingLocations = this.locations.filter(location => location.forecast !== 'Sunny')
+        this.locationRefresh()
+      })
+    }
+  }
+
+  locationRefresh() {
+    const index = Math.floor(this.interestingLocations.length * Math.random())
+    this.exampleLocation = this.interestingLocations[index]
+    this.locationLabel = this.exampleLocation.label
+    this.locationForecast = this.exampleLocation.forecast
+  }
+
+  async updateData(data) {
+    const {hiddenItemsFound} = data
+
+    const keyItemsDiv = this.$['key-items-found']
+    keyItemsDiv.innerHTML = ''
+    for (const quest of Q.KEY_ITEM_QUESTS) {
+      keyItemsDiv.appendChild(this.generateQuestBadge(quest, hiddenItemsFound.includes(quest.docId)))
+    }
+
+    const dittoItemsDiv = this.$['ditto-items-found']
+    dittoItemsDiv.innerHTML = ''
+    for (const [docId, title] of Object.entries(Q.DITTOS)) {
+      const badge = Object.entries(Pkmn.datastore).filter(([id, species]) => species.species === title)[0][0]
+      const quest = {
+        docId,
+        badge: `${badge}-ditto`,
+        title: `Capture ${title} Ditto`,
+        hint: [`There is a ${title} that does not look like the others.`]
+      }
+      dittoItemsDiv.appendChild(this.generateQuestBadge(quest, hiddenItemsFound.includes(quest.docId)))
+    }
+
+    const pokedexItemsDiv = this.$['pokedex-items-found']
+    this.postWeather()
+    pokedexItemsDiv.innerHTML = ''
+    for (const quest of Q.POKEDEX_QUESTS) {
+      pokedexItemsDiv.appendChild(this.generateQuestBadge(quest, hiddenItemsFound.includes(quest.docId)))
+    }
+
+    const legendaryItemsDiv = this.$['legendary-items-found']
+    legendaryItemsDiv.innerHTML = ''
+    for (const quest of Q.LEGENDARY_ITEM_QUESTS) {
+      legendaryItemsDiv.appendChild(this.generateQuestBadge(quest, hiddenItemsFound.includes(quest.docId)))
+    }
+
+    const globalItemsDiv = this.$['global-items-found']
+    globalItemsDiv.innerHTML = ''
+    for (const quest of Q.GLOBAL_QUESTS) {
+      globalItemsDiv.appendChild(this.generateQuestBadge(quest, hiddenItemsFound.includes(quest.docId)))
+    }
+
+    try {
+      const res = await firebase.functions().httpsCallable('battle_box_history')()
+      const battleSpecies = res.data.speciesUsed
+      const {currentBadges} = data
+
+      const achievementItemsFound = this.$['achievement-items-found']
+      achievementItemsFound.innerHTML = ''
+      for (const quest of Q.ONEP_ACHIEVEMENTS) {
+        achievementItemsFound.appendChild(this.generateQuestBadge(quest, quest.condition({battleSpecies, currentBadges})))
+      }
+
+      const communityItemsDiv = this.$['community-items-found']
+      communityItemsDiv.innerHTML = ''
+      for (const quest of Q.COMMUNITY_ACHIEVEMENTS) {
+        communityItemsDiv.appendChild(this.generateQuestBadge(quest, quest.condition({battleSpecies, currentBadges})))
+      }
+    } catch (e) {
+      console.error('Cannot get community achievements', e)
+    }
+
+    try {
+      const res = await firebase.functions().httpsCallable('user_dowsing')()
+      this.$['items-found'].innerHTML = 'Found these items:<br>'
+      const items = res.data.data
+        .filter(item => item.badge !== null)
+        .sort((itemA, itemB) => {
+          return itemA.badge.localeCompare(itemB.badge)
+        })
+      items.forEach(hiddenItem => {
+        const htmlOut = `<a href='/dowsing?${hiddenItem.id}'>` +
+          `<img src='${Sprite.badge(hiddenItem.badge)}' />` +
+          `</a>`
+        if (!hiddenItem.keyItem) {
+          this.$['items-found'].innerHTML += htmlOut
+        }
+      })
+
+      // FIXME this total may include key items
+      if (res.data.data.length >= res.data.totalItemsCount) {
+        this.$['items-found-note'].innerText = "Wow, you've found all of the hidden items this week."
+      } else {
+        this.$['items-found-note'].innerHTML = `You have not found ` +
+          `<strong>${res.data.totalItemsCount - res.data.data.length}</strong> item(s).`
+      }
+    } catch(e) {
+      this.$['items-found'].innerHTML = 'Error gathering hidden items.'
+      console.error('Error', e)
+    }
+  }
+
+  async ready() {
+    super.ready();
+    this.db = firebase.firestore();
+
+    const global = await this.db.collection('test').doc('global').get()
+    const {shinyMewtwo} = global.data()
+    this.$['donate-current'].innerText = `${shinyMewtwo} donations`
+  }
+}
+
+window.customElements.define('my-quests', MyQuests);

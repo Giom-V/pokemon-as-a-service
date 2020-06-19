@@ -137,6 +137,7 @@ class MyApp extends PolymerElement {
               <a name="battle-box" href="[[rootPath]]battle-box">Battle Box</a>
               <a name="battle-stadium" href="[[rootPath]]battle-stadium">Battle Stadium</a>
               <a name="raids" href="[[rootPath]]raids">Raids</a>
+              <a name="quests" href="[[rootPath]]quests">Quests</a>
               <a name="trainer" href="[[rootPath]]trainer">Trainer Card</a>
               <!-- <a name="trainer-list" href="[[rootPath]]trainer-list">&emsp;Trainer List</a> -->
               <a name="about" href="[[rootPath]]about">About</a>
@@ -175,6 +176,7 @@ class MyApp extends PolymerElement {
             <about-app name="about"></about-app>
             <dowsing-machine name="dowsing"></dowsing-machine>
             <day-care id="page-day-care" name="daycare"></day-care>
+            <my-quests id="page-quests" name="quests"></my-quests>
             <my-view404 name="view404"></my-view404>
           </iron-pages>
         </app-header-layout>
@@ -229,6 +231,7 @@ class MyApp extends PolymerElement {
         'dowsing',
         'daycare',
         'raids',
+        'quests',
       ].indexOf(page) !== -1) {
       this.page = page;
     } else if (!page.includes('__')) {
@@ -302,6 +305,9 @@ class MyApp extends PolymerElement {
         break;
       case 'daycare':
         import('./pokemon-daycare.js');
+        break;
+      case 'quests':
+        import('./my-quests.js');
         break;
       case 'view404':
         import('./my-view404.js');
@@ -400,6 +406,9 @@ class MyApp extends PolymerElement {
     }
     if (this.$['page-day-care'].updatePokemon) {
       this.$['page-day-care'].updatePokemon(data);
+    }
+    if (this.$['page-quests'].updateData) {
+      this.$['page-quests'].updateData(data);
     }
   }
 
@@ -624,6 +633,8 @@ class MyApp extends PolymerElement {
           document.querySelector('#forbes-dialog').close()
         } else if (document.querySelector('#cel-dialog').opened) {
           document.querySelector('#cel-dialog').close()
+        } else if (document.querySelector('#quest-dialog').opened) {
+          document.querySelector('#quest-dialog').close()
         }
       } else if (key === 'Enter') {
         // Confirm dialogs
@@ -647,6 +658,8 @@ class MyApp extends PolymerElement {
           document.querySelector('#forbes-dialog').close()
         } else if (document.querySelector('#cel-dialog').opened) {
           document.querySelector('#cel-dialog').close()
+        } else if (document.querySelector('#quest-dialog').opened) {
+          document.querySelector('#quest-dialog').close()
         }
       }
     });

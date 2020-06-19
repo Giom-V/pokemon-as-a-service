@@ -1,7 +1,8 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { SHINY_LIST, SHINY_LIST_ALL } from './shiny';
-import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, SHINY_CHARM, GROUP_BADGE_ID, MAIL_BADGES } from './game-config';
+import { GROUP_BADGE_ID, MAIL_BADGES } from './game-config';
+import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, SHINY_CHARM, } from './quests'
 import { UserDoc, HiddenItemDoc } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
@@ -111,7 +112,12 @@ async function listMajors(auth) {
           return;
       }
       // doc.data() is never undefined for query doc snapshots
-      const {ldap, currentBadges, pokedex} = doc.data();
+      const {ldap, currentBadges, pokedex, settings} = doc.data() as UserDoc
+      // Check settings
+      if (settings.disableSyncTeams) {
+        // User said explicitly to turn off this feature
+        return
+      }
       letsGooglePlayers.add(`${ldap}@google.com`);
       // console.log(`Syncing ${ldap}@ with ${currentBadges.length} badges`);
 
@@ -482,6 +488,7 @@ exports.admin_shiny_charm_cron = functions.pubsub.schedule('0 3 * * 5').onRun(as
 // Run every Wednesday
 import {ITEMS} from './items-list'
 import { RuntimeOptions } from 'firebase-functions';
+import { User } from 'actions-on-google/dist/service/actionssdk/conversation/user';
 const adminForbesCronRuntime = {
   timeoutSeconds: 60,
   memory: '1GB'
@@ -504,6 +511,7 @@ exports.admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
         console.warn(`${item} is priceless!`)
       }
     }
+    netWorth += items.pokeball // Add Pokeballs though they sell for 0
     priceList.push({ldap, netWorth})
   }
   // Sort to get the wealthiest

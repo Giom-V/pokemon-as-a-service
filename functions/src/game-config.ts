@@ -3,37 +3,6 @@ import * as P from './type-pokemon'
 
 const db = admin.firestore();
 
-export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
-export const SQUIRTBOTTLE = 's233iymSHWm4HxT3Q2M4'
-export const POKEDOLL = '36NAlRfdNYXVi0Nh2Xvz'
-export const MAGNETTRAIN_PASS = 'C4Nkyuy7Dsdpoutsv3K9'
-export const MEW = 'RDYwoV8ZGOpBSdrp7vUc' // Truck
-export const MEWTWO = 'mKB5KRO0zXgdYRX5IT9u' // Air Mail
-export const FAB_MAIL = 'Xv6mAuwg9cnNykghYYEl'
-export const DREAM_MAIL = 'geEzpCyuSiPxeaVUuCen'
-export const BEAD_MAIL = 'hDcDXWmJgszg2w01NsYT'
-export const LUGIA = 'nYMmUHukrSWQA6dKVhT9'
-export const HO_OH = 'acEfMaNcEAbk3ZHOUJUn'
-export const GS_BALL = 'uKy8bueq7RfB2Ia6akfq'
-export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
-export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
-export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
-
-// [key]: Species
-export const DITTOS = {
-  'eumLWmbJz5bTJtP3g9d1': 'Bulbasaur',
-  'fkRVdArfT9Ar6LSBf9UO': 'Charmander',
-  'jPtqR5h7bhZCQCWS0qdk': 'Squirtle',
-  'ZgfdGOEsnr5Xa7DIjFBB': 'Caterpie',
-  'i6JxFNB0vflDn6EVCzCK': 'Weedle',
-  '9pMpzklpko0uWo9LxXG6': 'Chikorita',
-  'tv035IHt8ZXhiHbrcL9p': 'Cyndaquil',
-  'E37CUdJXNmD0EjHmv5BS': 'Totodile',
-  'Wp3NrkugXF5oDtAA2x4R': 'Treecko',
-  'O6RiCJARLgrlcKFiIF9I': 'Torchic',
-  'NKWk2SSzfDR1GBuw5Gte': 'Mudkip',
-}
-
 export const GROUP_BADGE_ID = 96 // Drowzee
 
 export const MAIL_BADGES = {
@@ -50,6 +19,14 @@ export const sudowoodoArray = () => {
     throw new Error('Functions have not fully loaded keys')
   }
   return _sudowoodoArray
+}
+
+let _kecleonArray = []
+export const kecleonArray = () => {
+  if (!_kecleonArray.length) {
+    throw new Error('Functions have not fully loaded keys')
+  }
+  return _kecleonArray
 }
 
 let _haircutBrosArray = []
@@ -89,21 +66,31 @@ export const magnetTrainIds = () => {
 export const gameConfigLoad = (async () => {
   const sudowoodoArraySnapshot = await db.collection('hiddenItems')
     .where('encounter', '==', 'potw-185')
+    .where('active', '==', true)
     .get()
   _sudowoodoArray = sudowoodoArraySnapshot.docs.map(doc => doc.id)
 
+  const kecleonArraySnapshot = await db.collection('hiddenItems')
+    .where('encounter', '==', 'potw-185')
+    .where('active', '==', true)
+    .get()
+  _kecleonArray = kecleonArraySnapshot.docs.map(doc => doc.id)
+
   const haircutBrosArraySnapshot = await db.collection('hiddenItems')
     .where('badge', '==', 'potw-npc-haircutbros')
+    .where('active', '==', true)
     .get()
   _haircutBrosArray = haircutBrosArraySnapshot.docs.map(doc => doc.id)
 
   const radioQuizHiddenIdsSnapshot = await db.collection('hiddenItems')
     .where('badge', '==', 'potw-npc-radio')
+    .where('active', '==', true)
     .get()
   _radioQuizHiddenIds = radioQuizHiddenIdsSnapshot.docs.map(doc => doc.id)
 
   const magnetTrainIdsSnapshot = await db.collection('hiddenItems')
     .where('magnet', '==', true)
+    .where('active', '==', true)
     .get()
   _magnetTrainIds = {}
   magnetTrainIdsSnapshot.docs.forEach(doc => {

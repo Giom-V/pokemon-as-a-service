@@ -1,0 +1,174 @@
+import { Badge } from "./badge"
+
+// https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
+export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
+export const SQUIRTBOTTLE = 's233iymSHWm4HxT3Q2M4'
+export const POKEDOLL = '36NAlRfdNYXVi0Nh2Xvz'
+export const DEVONSCOPE = 'anOUNkH5HIfmTJJW0gbU'
+export const MAGNETTRAIN_PASS = 'C4Nkyuy7Dsdpoutsv3K9'
+export const MEW = 'RDYwoV8ZGOpBSdrp7vUc' // Truck
+export const MEWTWO = 'mKB5KRO0zXgdYRX5IT9u' // Air Mail
+export const FAB_MAIL = 'Xv6mAuwg9cnNykghYYEl'
+export const DREAM_MAIL = 'geEzpCyuSiPxeaVUuCen'
+export const BEAD_MAIL = 'hDcDXWmJgszg2w01NsYT'
+export const LUGIA = 'nYMmUHukrSWQA6dKVhT9'
+export const HO_OH = 'acEfMaNcEAbk3ZHOUJUn'
+export const GS_BALL = 'uKy8bueq7RfB2Ia6akfq'
+export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
+export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
+export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
+
+export interface Quest {
+  docId: string
+  badge: string
+  title: string
+  hint: string[]
+}
+
+interface Condition {
+  currentBadges: string[]
+  battleSpecies: number[] // IDs only
+}
+
+export interface Achivement {
+  badge: string
+  condition: (payload: Condition) => boolean
+  title: string
+  hint: string[]
+}
+
+export const KEY_ITEM_QUESTS: Quest[] = [{
+  docId: SQUIRTBOTTLE,
+  badge: 'potw-item-squirtbottle',
+  title: 'Encountering a Weird Tree',
+  hint: ['A weird tree stands in your way. Looks like it needs water.']
+}, {
+  docId: POKEDOLL,
+  badge: 'potw-item-pokedoll',
+  title: 'Finding a Lost Doll',
+  hint: ['A little girl has put up a poster for a missing doll near the train station.']
+}, {
+  docId: DEVONSCOPE,
+  badge: 'potw-item-devonscope',
+  title: 'Seeing the Unseeable',
+  hint: ['Can you identify the invisible force blocking your path?']
+}]
+
+export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
+  docId: MEWTWO,
+  badge: 'potw-item-airmail',
+  title: 'Cinnabar Island Journals',
+  hint: ['There are lost pages from an old journal. Can they all be recovered?']
+}, {
+  docId: MEW,
+  badge: 'potw-encounter-truck',
+  title: 'Mysterious Truck',
+  hint: ['Is something underneath the truck? May need to push it out of the way.']
+}, {
+  docId: CLEAR_BELL,
+  badge: 'potw-item-clearbell',
+  title: 'Collect the Clear Bell',
+  hint: ['Try your luck at trivia knowledge on the radio.']
+}, {
+  docId: LUGIA,
+  badge: 'potw-item-silverwing',
+  title: 'The Pristine Silver Wing',
+  hint: ['It has been said that a mysterious creature will present itself to strong trainers holding the wing.']
+}, {
+  docId: HO_OH,
+  badge: 'potw-item-rainbowwing',
+  title: 'The Brilliant Rainbow Wing',
+  hint: ['Myths state that a strong creature will show itself to trainers who are strong while holding the wing.']
+}, {
+  docId: GS_BALL,
+  badge: 'potw-item-gsball',
+  title: 'The Foresty Shrine',
+  hint: ['You want to build a small wooden shrine in the woods. You will need to collect some materials.']
+}]
+
+export const POKEDEX_QUESTS: Quest[] = [{
+  docId: CATCH_CHARM_RBY,
+  badge: 'potw-item-catchingcharm-rby',
+  title: 'Kanto Catching Charm',
+  hint: ['Professor Oak will award you this charm when you catch 60 or more Pokemon from Kanto.'],
+}, {
+  docId: CATCH_CHARM_GSC,
+  badge: 'potw-item-catchingcharm-gsc',
+  title: 'Johto Catching Charm',
+  hint: ['Professor Elm will award you this charm when you catch 40 or more Pokemon from Johto.']
+}, {
+  docId: SHINY_CHARM,
+  badge: 'potw-item-shinycharm',
+  title: 'Shiny Charm',
+  hint: ['You will receive this charm when you have registered every Pokemon in your Pokedex.']
+}]
+
+export const GLOBAL_QUESTS: Quest[] = [{
+  docId: 'notavailable',
+  badge: 'potw-150-shiny',
+  title: 'Shiny Mewtwo Raids',
+  hint: ['A global pot of 500,000 Pokeballs will unlock a day of Shiny Mewtwo raids.']
+}]
+
+export const ONEP_ACHIEVEMENTS: Achivement[] = [{
+  badge: 'potw-201-a',
+  title: 'The Mysterious Ways of the Unown',
+  condition: ({currentBadges}) => {
+    const unownSet = new Set<string>()
+    currentBadges.forEach(id => {
+      const badge = Badge.toBadge(id)
+      const isUnown = badge.id === 201 // Unown
+      if (isUnown) {
+        unownSet.add(badge.form)
+      }
+    })
+    return unownSet.size === 28
+  },
+  hint: ['Can you find all of the Unown?']
+}]
+
+export const COMMUNITY_ACHIEVEMENTS: Achivement[] = [{
+  badge: 'potw-010',
+  title: 'Bug Catcher',
+  condition: ({battleSpecies}) => {
+    let comboCount = 0
+    let maxCount = 0
+    for (const species of battleSpecies) {
+      if (species === 10) { // Caterpie
+        comboCount++
+        if (comboCount > maxCount) {
+          maxCount = comboCount
+        }
+      } else {
+        comboCount = 0
+      }
+    }
+    if (maxCount >= 256) { // Caterpie achievement
+      return true
+    }
+    return false
+  },
+  hint: ['Send 255+ Caterpie to the Battle Stadium']
+}, {
+  badge: 'potw-152',
+  title: 'Chonkorita',
+  condition: ({currentBadges}) => {
+    return currentBadges.filter(pkmn => Badge.toBadge(pkmn).id === 152).length >= 255
+  },
+  hint: ['Collect 255+ Chikorita']
+}]
+
+// [key]: Species
+export const DITTOS = {
+  'eumLWmbJz5bTJtP3g9d1': 'Bulbasaur',
+  'fkRVdArfT9Ar6LSBf9UO': 'Charmander',
+  'jPtqR5h7bhZCQCWS0qdk': 'Squirtle',
+  'ZgfdGOEsnr5Xa7DIjFBB': 'Caterpie',
+  'i6JxFNB0vflDn6EVCzCK': 'Weedle',
+  '9pMpzklpko0uWo9LxXG6': 'Chikorita',
+  'tv035IHt8ZXhiHbrcL9p': 'Cyndaquil',
+  'E37CUdJXNmD0EjHmv5BS': 'Totodile',
+  'Wp3NrkugXF5oDtAA2x4R': 'Treecko',
+  'O6RiCJARLgrlcKFiIF9I': 'Torchic',
+  'NKWk2SSzfDR1GBuw5Gte': 'Mudkip',
+}

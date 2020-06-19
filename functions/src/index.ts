@@ -33,6 +33,7 @@ exports.battle_stadium_leaderboard_cron = battleStadium.battle_stadium_leaderboa
 
 const dowsingMachine = require('./dowsing-machine')
 exports.dowse = dowsingMachine.dowse
+exports.quest_donate = dowsingMachine.quest_donate
 exports.trainer_list = dowsingMachine.trainer_list
 
 const gameCorner = require('./game-corner')
@@ -58,6 +59,7 @@ exports.location_list = location.location_list
 
 const mart = require('./mart')
 exports.exchange = mart.exchange
+exports.exchange_bazaar = mart.exchange_bazaar
 exports.exchange_inverse = mart.exchange_inverse
 
 const pokemon = require('./collection')

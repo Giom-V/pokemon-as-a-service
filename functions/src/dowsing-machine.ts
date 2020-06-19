@@ -2,8 +2,8 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import {
   MEW, 
-  sudowoodoArray,
   SQUIRTBOTTLE,
+  DEVONSCOPE,
   POKEDOLL,
   MAGNETTRAIN_PASS,
   DITTOS,
@@ -11,12 +11,16 @@ import {
   BEAD_MAIL,
   DREAM_MAIL,
   FAB_MAIL,
-  magnetTrainIds,
   LUGIA,
   HO_OH,
   GS_BALL,
-  gameConfigLoad,
   SHINY_CHARM
+} from './quests'
+import {
+  sudowoodoArray,
+  magnetTrainIds,
+  gameConfigLoad,
+  kecleonArray,
 } from './game-config'
 import * as Utils from './utils'
 import * as Sprite from './sprites'
@@ -176,6 +180,9 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       if (cap) { return cap }
     } else if (sudowoodoArray().includes(hiddenItem)) {
       const cap = captureSudowoodo(hiddenItemsFound)
+      if (cap) { return cap }
+    } else if (kecleonArray().includes(hiddenItem)) {
+      const cap = captureKecleon(hiddenItemsFound)
       if (cap) { return cap }
     }
 
@@ -393,6 +400,17 @@ function captureSudowoodo(hiddenItems: string[]): OptCapt | void {
   }
 }
 
+function captureKecleon(hiddenItems: string[]): OptCapt | void {
+  // Kecleon & devon scope
+  if (!hiddenItems.includes(DEVONSCOPE)) {
+    // You do not have a devon scope
+    return {
+      html: `<img src="${Sprite.badge('potw-encounter-nothing')}" /><br>` +
+        'You see nothing front of you. It is blocking your path.'
+    }
+  }
+}
+
 function captureLugiaHoOh(join: Date, which: 'Lugia' | 'HoOh', hiddenItems: string[], userData: any): OptCapt | void {
   const msgMap = {
     Lugia: 'You pick up the wing. It has a metallic look. You can sense it came from something ' +
@@ -556,6 +574,34 @@ async function runRadioQuiz(hiddenItem: string) {
     options: question.options
   }
 }
+
+exports.quest_donate = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {donations} = data
+  if (!Number.isInteger(donations) || donations <= 0) {
+    throw new functions.https.HttpsError('invalid-argument', 'Do not do this please')
+  }
+
+  // Get our global counter for *SHINY MEWTWO*
+  const total = await db.runTransaction(async transaction => {
+    const globalDoc = await transaction.get(db.collection('test').doc('global'))
+    const user = await transaction.get(db.collection('users').doc(userId))
+    const {items} = user.data()
+    if (items.pokeball < donations) {
+      throw new functions.https.HttpsError('invalid-argument', 'You are donating too much')
+    }
+    items.pokeball -= donations
+    let {shinyMewtwo} = globalDoc.data()
+    shinyMewtwo += donations
+    transaction.update(globalDoc.ref, {shinyMewtwo})
+    transaction.update(user.ref, {items})
+    return shinyMewtwo
+  })
+
+  return {
+    total
+  }
+})
 
 exports.trainer_list = functions.https.onRequest(async (request, response) => {
   Utils.middleware(response)
