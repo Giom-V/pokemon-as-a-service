@@ -908,7 +908,7 @@ const ITEMS_MOVES: ItemList = {
   [TX('tr', 'Flatter')]: {
     label: 'TR-030 Flatter',
     category: 'trs',
-    buy: 16, sell: 8,
+    buy: 0, sell: 10,
     battle: true, daycare: false,
   },
   // 'tr-Nasty Plot': {
@@ -930,4 +930,120 @@ export const ITEMS: ItemList = {
   ...ITEMS_BERRIES,
   ...ITEMS_BATTLE,
   ...ITEMS_MOVES,
+}
+
+export interface Bazaar {
+  [bazaarId: string]: {
+    name: string
+    isOpen: (date: number, items: {[key: string]: number}) => boolean
+    currency: 'pokeball' | 'heartscale' | 'redshard' | 'greenshard' | 'blueshard' | 'yellowshard',
+    items: {
+      name: string
+      rate: number
+    }[]
+  }
+}
+
+const generalMoveTutors = [{
+  name: 'tm-Rock Slide',
+  rate: 5
+}, {
+  name: 'tm-Smelling Salts',
+  rate: 5
+}, {
+  name: 'tm-Hyper Voice',
+  rate: 5
+}, {
+  name: 'tm-Petal Blizzard',
+  rate: 5
+}, {
+  name: 'tm-Rock Blast',
+  rate: 5
+}, {
+  name: 'tm-Spark',
+  rate: 5
+}, {
+  name: 'tm-Giga Impact',
+  rate: 5
+}, {
+  name: 'tr-Bulk Up',
+  rate: 3
+}, {
+  name: 'tr-Calm Mind',
+  rate: 3
+}, {
+  name: 'tr-Dragon Dance',
+  rate: 3
+}]
+
+export const BAZAAR: Bazaar = {
+  moveTutorLance: {
+    name: 'Lance, the move expert',
+    isOpen: (date) => {
+      return new Date(date).getDay() === 1 // Monday
+    },
+    currency: 'redshard',
+    items: generalMoveTutors
+  },
+  moveTutorLance2: {
+    name: 'Lance, the move expert',
+    isOpen: (date) => {
+      return new Date(date).getDay() === 5 // Friday
+    },
+    currency: 'yellowshard',
+    items: generalMoveTutors
+  },
+  moveTutorSteven: {
+    name: 'Steven, the move expert',
+    isOpen: (date) => {
+      return new Date(date).getDay() === 2 // Tuesday
+    },
+    currency: 'greenshard',
+    items: generalMoveTutors
+  },
+  moveTutorCynthia: {
+    name: 'Cynthia, the move expert',
+    isOpen: (date) => {
+      return new Date(date).getDay() === 3 // Wednesday
+    },
+    currency: 'heartscale',
+    items: generalMoveTutors
+  },
+  moveTutorAlder: {
+    name: 'Alder, the move expert',
+    isOpen: (date) => {
+      return new Date(date).getDay() === 4 // Thursday
+    },
+    currency: 'blueshard',
+    items: generalMoveTutors
+  },
+  moveTutorHayley: {
+    name: 'Hayley, the expert breeder',
+    isOpen: (date) => {
+      return new Date(date).getDay() === 3 // Wednesday
+    },
+    currency: 'heartscale',
+    items: [{
+      name: 'tm-Volt Tackle',
+      rate: 4
+    }, {
+      name: 'tr-Protect',
+      rate: 2
+    }, {
+      name: 'tr-Defense Curl',
+      rate: 2
+    }, {
+      name: 'tr-Swagger',
+      rate: 2
+    }, {
+      name: 'tr-Flatter',
+      rate: 2
+    }]
+  },
+  // apricornDudeKurt: {
+  //   name: 'Kurt, the expert Pokeball maker',
+  //   isOpen: (date, items) => {
+
+  //   }
+  // }
 }
