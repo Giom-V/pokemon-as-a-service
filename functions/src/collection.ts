@@ -9,6 +9,7 @@ import { gameConfigLoad } from './game-config';
 import { SHINY_LIST } from './shiny';
 import * as Pkmn from './pokemon'
 import { BadgeId } from './type-pokemon';
+import * as P from './type-pokemon'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -233,6 +234,7 @@ export const RELEASE_ULTRA = [ 'potw-003', 'potw-006', 'potw-009', 'potw-012', '
             'potw-124', 'potw-125', 'potw-126', 'potw-144', 'potw-145', 'potw-146', 'potw-148', 'potw-149',
             'potw-150', 'potw-151', 'potw-154', 'potw-157', 'potw-160', 'potw-181', 'potw-189', 'potw-242', 'potw-243',
             'potw-244', 'potw-245', 'potw-248', 'potw-249', 'potw-250', 'potw-251',
+            P.Kingdra, P.Steelix, P.Scizor, P.Porygon2, P.Slowking, P.Politoed,
           ]
 const RELEASE_GREAT = [ 'potw-002', 'potw-005', 'potw-008', 'potw-011', 'potw-014', 'potw-017', 'potw-020', 'potw-022',
             'potw-025', 'potw-026', 'potw-030', 'potw-033', 'potw-037', 'potw-044', 'potw-045', 'potw-047', 'potw-049',
@@ -241,8 +243,8 @@ const RELEASE_GREAT = [ 'potw-002', 'potw-005', 'potw-008', 'potw-011', 'potw-01
             'potw-107', 'potw-108', 'potw-112', 'potw-113', 'potw-114', 'potw-115', 'potw-119', 'potw-121', 'potw-130', 'potw-134',
             'potw-135', 'potw-136', 'potw-137', 'potw-138', 'potw-139', 'potw-140', 'potw-141', 'potw-142', 'potw-143',
             'potw-147', 'potw-153', 'potw-156', 'potw-159', 'potw-169', 'potw-171', 'potw-176', 'potw-180', 'potw-182', 'potw-185',
-            'potw-186', 'potw-188', 'potw-192', 'potw-195', 'potw-196', 'potw-197', 'potw-199', 'potw-205', 'potw-208',
-            'potw-210', 'potw-212', 'potw-217', 'potw-219', 'potw-221', 'potw-229', 'potw-230', 'potw-233', 'potw-237',
+            'potw-188', 'potw-192', 'potw-195', 'potw-196', 'potw-197','potw-205',
+            'potw-210', 'potw-217', 'potw-219', 'potw-221', 'potw-229', 'potw-237',
             'potw-247',
           ]
 

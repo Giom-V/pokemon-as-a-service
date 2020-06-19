@@ -1,3 +1,4 @@
+import * as P from './type-pokemon';
 export const BATTLE_TIERS = {
     Traditional: [
         'potw-003', 'potw-006', 'potw-009', 'potw-010', 'potw-012', 'potw-015', 'potw-018', 'potw-020',
@@ -25,7 +26,7 @@ export const BATTLE_TIERS = {
         'potw-264', 'potw-267', 'potw-269', 'potw-272', 'potw-275',
         'potw-279', 'potw-282', 'potw-286', 'potw-297', 'potw-299', 'potw-301', 'potw-302',
         'potw-306', 'potw-310', 'potw-311', 'potw-312', 'potw-313', 'potw-314',
-        'potw-317', 'potw-319', 'potw-321',
+        'potw-317', 'potw-319', 'potw-321', P.Camerupt, P.Torkoal, P.Grumpig, P.Flygon,
         'potw-332', 'potw-357', 'potw-362', 'potw-365', 'potw-370',
     ],
     'Red Cup': [
@@ -42,6 +43,25 @@ export const BATTLE_TIERS = {
         'potw-134', 'potw-135', 'potw-136', 'potw-137', 'potw-139', 'potw-141',
         'potw-142', 'potw-143', 'potw-144', 'potw-145', 'potw-146', 'potw-149', 'potw-151',
     ],
+    'Emerald Cup': [
+        P.Sceptile, P.Blaziken, P.Swampert, P.Mightyena, P.Linoone, P.Beautifly,
+        P.Dustox, /* P.Ludicolo, */ , P.Swellow, P.Pelipper, P.Gardevoir, P.Masquerain,
+        P.Breloom, P.Slaking, P.Alakazam, P.Ninjask, P.Shedinja, P.Exploud,
+        P.Hariyama, P.Seaking, P.Gyarados, P.Azumarill, P.Golem,
+        P.Delcatty, P.Crobat, P.Tentacruel, P.Sableye, P.Mawile, P.Aggron,
+        P.Machamp, P.Medicham, P.Manectric, P.Plusle, P.Minun, P.Magneton,
+        P.Electrode, P.Volbeat, P.Illumise, P.Vileplume, P.Bellossom, P.Dodrio,
+        P.Roselia, P.Swalot, P.Sharpedo, P.Wailord, P.Camerupt, P.Magcargo,
+        P.Torkoal, P.Muk, P.Weezing, P.Grumpig, P.Sandslash,
+        P.Skarmory, P.Flygon, P.Cacturne, P.Altaria,
+        P.Lunatone, P.Solrock, P.Whiscash, P.Crawdaunt,
+        /* P.Cradily, P.Armaldo, */ P.Wigglytuff, P.Milotic,
+        P.Starmie, /* P.Kecleon, P.Banette, P.Dusclops, */ P.Tropius,
+        /* P.Absol, */ P.Ninetales, P.Raichu, P.Golduck, P.Wobbuffet, P.Xatu,
+        P.Girafarig, P.Donphan, P.Pinsir, P.Heracross, P.Rhydon, P.Glalie,
+        /* P.Walrein, */ P.Huntail, P.Gorebyss, P.Relicanth, P.Corsola, P.Lanturn,
+        P.Luvdisc, P.Kingdra,
+    ],
     'Tiny Cup': [
         'potw-001', 'potw-004', 'potw-007', 'potw-010', 'potw-013', 'potw-016', 'potw-019', 'potw-021',
         'potw-023', 'potw-025', 'potw-027', 'potw-029', 'potw-032', 'potw-035', 'potw-037', 'potw-039',
@@ -56,7 +76,7 @@ export const BATTLE_TIERS = {
         'potw-246',
         'potw-252', 'potw-255', 'potw-261',
         'potw-263', 'potw-265', 'potw-270', 'potw-273', 'potw-278', 'potw-280', 'potw-285', 'potw-296',
-        'potw-298', 'potw-300', 'potw-304', 'potw-309', 'potw-316', 'potw-318',
+        'potw-298', 'potw-300', 'potw-304', 'potw-309', 'potw-316', 'potw-318', P.Wailmer,
         'potw-331', 'potw-360', 'potw-361', 'potw-363', 'potw-370',
     ]
 };
