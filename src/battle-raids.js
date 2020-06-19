@@ -230,15 +230,15 @@ class BattleRaids extends PolymerElement {
             ready, the host is able to start the raid.
         </p>
         <p>
-            A host can only create one raid every so often, but anyone can participate
+            A host can use a Wishing Piece to create a raid, and anyone can participate
             as long as they have raid passes.
             Victors can receive a number of rewards and may
             be able to catch the Pokemon. This Pokemon can often be rarer than
             would be encountered in the wild.
         </p>
         <p>
-            Every player will receive 5 Raid Passes as day, and can hold up to 10 at
-            a time.
+            Every player will receive 5 Raid Passes and 2 Wishing Pieces per day, and can hold up to 10 at
+            a time of each.
         </p>
         <div id="my-raids">
           <template is="dom-if" if="[[myRaids]]">
@@ -335,9 +335,11 @@ class BattleRaids extends PolymerElement {
                 community-managed spreadsheet.
               </a>
           </small>
+          <br>
           <template is="dom-if" if="{{needToBuyRaidPass}}">
             <paper-button raised on-tap="buyRaidPass" id="buyRaidPassBtn">
-              Buy <span id="buyRaidPassCount">?</span> raid pass(es) - <img src$="{{pokeball}}" /> x
+              <span id="buyRaidPassCount">?</span> -
+              <img src$="{{pokeball}}" /> x
               <span id="buyRaidPassCost">?</span>
             </paper-button>
           </template>
@@ -482,7 +484,11 @@ class BattleRaids extends PolymerElement {
     window.requestAnimationFrame(() => {
       const raidPassCount = this.$.join.querySelector('#buyRaidPassCount')
       if (!raidPassCount) return;
-      raidPassCount.innerText = ` ${this.passPrice} `
+      if (this.passPrice > 1) {
+        raidPassCount.innerText = `Buy ${this.passPrice} raid pass`
+      } else {
+        raidPassCount.innerText = `Buy ${this.passPrice} raid passes`
+      }
 
       const raidPassCost = this.$.join.querySelector('#buyRaidPassCost')
       raidPassCost.innerText = `${ITEMS.raidpass.buy * this.passPrice}`
@@ -604,15 +610,15 @@ class BattleRaids extends PolymerElement {
         this.handlePasses()
 
         // Enforce species clause
-        const notYouPlayers = Object.entries(data.players)
-          .filter(([pid, _]) => pid !== firebase.auth().getUid())
-        const usedSpecies = notYouPlayers.map(([_, plyr])  => plyr.species)
-        const speciesClause = Object.keys(Pkmn.datastore).filter(id =>
-          !usedSpecies.includes(id))
-        // console.log(usedSpecies, speciesClause)
-        setTimeout(() => {
-          this.$.pokemon.useFilter(speciesClause)
-        }, 1000)
+        // const notYouPlayers = Object.entries(data.players)
+        //   .filter(([pid, _]) => pid !== firebase.auth().getUid())
+        // const usedSpecies = notYouPlayers.map(([_, plyr])  => plyr.species)
+        // const speciesClause = Object.keys(Pkmn.datastore).filter(id =>
+        //   !usedSpecies.includes(id))
+        // // console.log(usedSpecies, speciesClause)
+        // setTimeout(() => {
+        //   this.$.pokemon.useFilter(speciesClause)
+        // }, 1000)
 
         // Check room capacity
         this.raidFull = false
@@ -727,7 +733,7 @@ class BattleRaids extends PolymerElement {
           species: this.$.pokemon.selected,
           item: this.$.bag.selected,
           ready,
-          raidId
+          raidId: this.raidId
         })
         this.$['raid-select'].disabled = false
       } catch (e) {
