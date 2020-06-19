@@ -35,7 +35,8 @@ import { Badge } from './badge';
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
 import { UserDoc, LocationDoc, PokemonDoc } from './db-types';
-import { SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, isAdmin } from './game-config';
+import { SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './quests';
+import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
 import { Inventory } from './battle/inventory';
 import {Pokemon} from './battle/types'
@@ -353,13 +354,13 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
       } else if (timeDiff < minCooldown) {
         throw new functions.https.HttpsError('failed-precondition', 
           `You've been raiding far too much. Try again later: ${minMinutes} minutes difference.`)
-      } else if (hasWishingPieces) {
+      } else if (timeDiff < cooldown && hasWishingPieces) {
         // Wishing piece deduction behavior
         items.wishingpiece -= rating
-      } else {
+      } else if (!hasWishingPieces) {
         throw new functions.https.HttpsError('failed-precondition', 
           `You cannot create this raid as you do not have enough wishing pieces.`)
-      }
+      } // Else we are in the cooldown period
     }
 
     // if (items.raidpass && items.raidpass > 10) {
@@ -1027,7 +1028,7 @@ exports.raid_dispense = functions.runWith(raidDispenseRuntime)
       // Do not change, allowing one to theoretically have many
     } else if (items.wishingpiece) {
       // Do not let players get more than 5 in total
-      items.wishingpiece = Math.min(items.wishingpiece + 2, 5)
+      items.wishingpiece = Math.min(items.wishingpiece + 2, 10)
     } else {
       items.wishingpiece = 2
     }
