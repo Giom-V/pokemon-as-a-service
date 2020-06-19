@@ -463,6 +463,9 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Agility',
     ],
+    novelMoves: [[],
+      ['Steel Wing']
+    ],
     "spDefense": 35,
     "spAttack": 35
   },
@@ -479,6 +482,9 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Agility',
+    ],
+    novelMoves: [[],
+      ['Steel Wing']
     ],
     "spDefense": 50,
     "spAttack": 50,
@@ -2665,6 +2671,9 @@ export const datastore: PokemonData = {
       'Calm Mind',
       'Flatter',
     ],
+    novelMoves: [[],
+      ['Shadow Ball']
+    ],
     "spDefense": 90,
     "spAttack": 43,
     "hp": 60,
@@ -3075,6 +3084,9 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Rock Blast',
       'Protect', 'Snore', 'Facade', 'Swagger'
+    ],
+    novelMoves: [[],
+      ['Megahorn']
     ],
     "spDefense": 30,
     "spAttack": 30,
@@ -4066,6 +4078,10 @@ export const datastore: PokemonData = {
       'Dragon Dance',
       'Agility',
     ],
+    novelMoves: [[],
+      ['Ember', 'Thunderbolt'],
+      ['Icy Wind']
+    ],
     "speed": 50,
     "eggBase": "potw-147",
     "eggGroup": ["Water 1", "Dragon"]
@@ -4092,6 +4108,10 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
       'Dragon Dance',
       'Agility',
+    ],
+    novelMoves: [[],
+      ['Flamethrower', 'Thunderbolt'],
+      ['Ice Beam']
     ],
     "spDefense": 70,
     "spAttack": 70
@@ -6498,6 +6518,9 @@ export const datastore: PokemonData = {
       'Metronome',
       'Calm Mind',
     ],
+    novelMoves: [[],
+      ['Draining Kiss']
+    ],
     "spAttack": 85,
     "spDefense": 65,
     "hp": 45,
@@ -6532,6 +6555,9 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Protect', 'Snore', 'Facade', 'Swagger'
     ],
+    novelMoves: [[],
+      ['Ice Punch']
+    ]
   },
   "potw-240": {
     "move": "Ember",
@@ -6542,6 +6568,9 @@ export const datastore: PokemonData = {
       'Overheat',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Will-O-Wisp',
+    ],
+    novelMoves: [[],
+      ['Thunder Punch']
     ],
     "spAttack": 55,
     "spDefense": 55,
@@ -6723,6 +6752,10 @@ export const datastore: PokemonData = {
       'Dragon Dance',
       'Iron Defense',
     ],
+    novelMoves: [[],
+      ['Bulldoze', 'Ice Fang'],
+      ['Fire Fang']
+    ],
     "speed": 41
   },
   "potw-247": {
@@ -6740,6 +6773,10 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Dragon Dance',
       'Iron Defense',
+    ],
+    novelMoves: [[],
+      ['Bulldoze', 'Ice Fang'],
+      ['Fire Fang']
     ],
     "spDefense": 70,
     "spAttack": 65,
@@ -7137,6 +7174,9 @@ export const datastore: PokemonData = {
       'Hyper Voice',
       'Swagger',
       'Protect', 'Snore', 'Facade',
+    ],
+    novelMoves: [[],
+      ['Play Rough']
     ]
   },
   'potw-262': {
@@ -7209,7 +7249,7 @@ export const datastore: PokemonData = {
     move: ['Bug Bite'],
     moveTMs: [
       'String Shot',
-    ]
+    ],
   },
   'potw-266': {
     species: 'Silcoon',
@@ -7482,7 +7522,10 @@ export const datastore: PokemonData = {
       'Mimic',
       'Swagger',
       'Agility',
-    ]
+    ],
+    novelMoves: [[],
+      ['Icy Wind']
+    ],
   },
   'potw-279': {
     species: 'Pelipper',
@@ -7700,6 +7743,9 @@ export const datastore: PokemonData = {
       'Mimic',
       'Swagger',
       'Bulk Up',
+    ],
+    novelMoves: [[],
+      ['Aerial Ace']
     ]
   },
   'potw-288': {
@@ -7729,6 +7775,9 @@ export const datastore: PokemonData = {
       'Mimic',
       'Swagger',
       'Bulk Up',
+    ],
+    novelMoves: [[],
+      ['Aerial Ace']
     ]
   },
   'potw-289': {
@@ -8555,6 +8604,9 @@ export const datastore: PokemonData = {
       'Mimic',
       'Swagger',
       'Protect', 'Snore', 'Facade',
+    ],
+    novelMoves: [[],
+      ['Earthquake']
     ]
   },
   'potw-321': {
@@ -8831,6 +8883,9 @@ export const datastore: PokemonData = {
       'Swords Dance',
       'Mega Drain',
       'Smelling Salts',
+    ],
+    novelMoves: [[],
+      ['Poison Jab']
     ]
   },
   'potw-332': {
