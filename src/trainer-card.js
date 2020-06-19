@@ -84,14 +84,6 @@ class TrainerCard extends PolymerElement {
           Add new location
         </a></small>
 
-        <h2>Items found this week</h2>
-        <!--Use the dowsing machine to find things.-->
-
-        <div id="items-found"></div>
-        <div id="key-items-found"></div>
-        <div id="items-found-note"></div>
-
-
         <h2>Stats</h2>
 
         <span>Battle Box Record: {{battleBoxRecord}}</span>
@@ -119,6 +111,13 @@ class TrainerCard extends PolymerElement {
           Updates that happen too frequently can cause the game to slowdown
           or become unstable. By turning this on, data is only retrieved when
           the game first loads.
+        </p>
+
+        <paper-toggle-button id="disableSyncTeams">Disable badge sync to Teams</paper-toggle-button>
+        <p>
+          By default, collected Pokemon appear as badges to your Teams page.
+          This setting will disable that. Note it may take a while for this change
+          to be reflected.
         </p>
 
         <!-- <h2>Trainer Image</h2>
@@ -186,6 +185,10 @@ class TrainerCard extends PolymerElement {
       this.$['disableRealtime'].checked = this.settings.disableRealtime
     }
 
+    if (this.settings.disableRealtime) {
+      this.$['disableSyncTeams'].checked = this.settings.disableSyncTeams
+    }
+
     if (this.settings.flagSearch2) {
       this.$['flag-search2'].checked = this.settings.flagSearch2
     }
@@ -239,37 +242,6 @@ class TrainerCard extends PolymerElement {
     if (data.battleStadiumRecord) {
       this.battleStadiumRecord = data.battleStadiumRecord[1] + "-" +
         data.battleStadiumRecord[2] + "-" + data.battleStadiumRecord[3];
-    }
-
-    try {
-      const res = await firebase.functions().httpsCallable('user_dowsing')()
-      this.$['items-found'].innerHTML = 'Found these items:<br>'
-      this.$['key-items-found'].innerHTML = 'Key Items:<br>'
-      const items = res.data.data
-        .filter(item => item.badge !== null)
-        .sort((itemA, itemB) => {
-          return itemA.badge.localeCompare(itemB.badge)
-        })
-      items.forEach(hiddenItem => {
-        const htmlOut = `<a href='/dowsing?${hiddenItem.id}'>` +
-          `<img src='${Sprite.badge(hiddenItem.badge)}' />` +
-          `</a>`
-        if (hiddenItem.keyItem) {
-          this.$['key-items-found'].innerHTML += htmlOut
-        } else {
-          this.$['items-found'].innerHTML += htmlOut
-        }
-      })
-
-      if (res.data.data.length >= res.data.totalItemsCount) {
-        this.$['items-found-note'].innerText = "Wow, you've found all of the hidden items this week."
-      } else {
-        this.$['items-found-note'].innerHTML = `You have not found ` +
-          `<strong>${res.data.totalItemsCount - res.data.data.length}</strong> item(s).`
-      }
-    } catch(e) {
-      this.$['items-found'].innerHTML = 'Error gathering hidden items.'
-      console.error('Error', e)
     }
   }
 
@@ -348,6 +320,16 @@ class TrainerCard extends PolymerElement {
       try {
         await firebase.functions().httpsCallable('settings')({
           disableRealtime: this.$['disableRealtime'].checked
+        })
+      } catch (e) {
+        console.error('Error')
+      }
+    }
+
+    this.$['disableSyncTeams'].onclick = async () => {
+      try {
+        await firebase.functions().httpsCallable('settings')({
+          disableSyncTeams: this.$['disableSyncTeams'].checked
         })
       } catch (e) {
         console.error('Error')

@@ -9,6 +9,7 @@ export interface UserDoc {
   hiddenItemsFound: string[]
   lastPokeball: Date | number
   lastRaidDate?: number
+  lastBattleStadiumDate?: number
   location?: string // For The Real World
   ldap: string
   pokedex?: {
@@ -21,6 +22,7 @@ export interface UserDoc {
     pokeindex: boolean
     union: boolean
     disableRealtime: boolean
+    disableSyncTeams: boolean
   }
 }
 

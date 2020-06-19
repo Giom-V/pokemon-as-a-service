@@ -4,7 +4,8 @@ import { getTradeHistory } from './gts';
 import { Badge } from './badge';
 import { getDayCareHistory } from './day-care';
 import { UserDoc } from './db-types';
-import { POKEDOLL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './game-config';
+import { POKEDOLL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './quests';
+import { genAdventureLog, ItemEntry } from './items';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -54,6 +55,7 @@ exports.create_user = functions.https.onCall(async (_, context) => {
       pokeindex: false,
       union: false,
       disableRealtime: false,
+      disableSyncTeams: false,
     }
   } as UserDoc
   await usersRef.set(defaultUser)
@@ -69,6 +71,7 @@ exports.settings = functions.https.onCall(async (data, context) => {
     union,
     pokeindex,
     disableRealtime,
+    disableSyncTeams,
     flagMart2,
     flagPokedex2,
     flagSearch2,
@@ -78,79 +81,6 @@ exports.settings = functions.https.onCall(async (data, context) => {
   if (union !== undefined) {
     const doc = await usersRef.get()
     const {currentBadges, hiddenItemsFound} = doc.data()
-    // const mailingBadges = [
-    //   {'potw-010': 'SjJ2qGhv793FmQ9Kg97D'},
-    //   {'potw-011': 'RSdXKGl6o5kaCdkiCG3N'},
-    //   {'potw-012': '37nU4XwKiXb4wKmKXEgA'},
-    //   {'potw-013': 'K9UPG0XVsnkLaWvwmc4y'},
-    //   {'potw-014': '4jGiSTQEdXLXccIFw5jX'},
-    //   {'potw-015': 'inZolT7nsMaqVVrGNCIL'},
-    //   {'potw-016': '0oYVDrMheVgHRtv6CnQJ'},
-    //   {'potw-017': 'aQFJCRCNvov3Jls96fWy'},
-    //   {'potw-018': 'mv38OVP3ijpUDcQ3dGKV'},
-    //   {'potw-019': 'Qp5dpFLePpg0i6J9R4Hs'},
-    //   {'potw-020': 'zbakYuUTv1M8gNxnYXxh'},
-    //   {'potw-021': 'N308QRurAKqkWb02XLny'},
-    //   {'potw-022': 'JqNuY67CiTKjBNAtzZkC'},
-    //   {'potw-023': 'n89XJFUPTdtnGRglU5jw'},
-    //   {'potw-024': '8RIuQ1HTjCpZWt6CDu7r'},
-    //   {'potw-025': 'lrxq6eKpisAlzsv9WjFo'},
-    //   {'potw-026': 'HBZ3TjQ0jAG2uBI634gq'},
-    //   {'potw-027': 'SyjNwlD95bCgWVeG2J9t'},
-    //   {'potw-028': 'kUndfTV2YTvP3y7x2ODE'},
-    //   {'potw-029': 'dSyHTlecjgFdHMjQOGpQ'},
-    //   {'potw-030': 'Iq8pIjsrhS499rvzrAzR'},
-    //   {'potw-031': 'ZI8VzFf08F5QF99Ia3v8'},
-    //   {'potw-032': 'Picz6tJQ5JclaJ59KVY2'},
-    //   {'potw-033': 'eMhCa34X0nuWfxYQYOIJ'},
-    //   {'potw-034': '6MCMxER3DK07tRS9yux3'},
-    //   {'potw-035': 'KvoRvFVBaeiNWzh9eh9d'},
-    //   {'potw-036': 'cpPxiZ0t60eW3IKYALNm'},
-    //   {'potw-037': 's3zS6mtCWf6s3dtQMcq3'},
-    //   {'potw-038': 'iQCcaObmLUtIsIftPM1u'},
-    //   {'potw-039': 'yt8IwHr1K4ZEQ3BzAD2z'},
-    //   {'potw-040': 'T4bEhKdRWh6LY14ZDbIf'},
-    //   {'potw-041': 'EB5rPKFHZHSoIhX7JKav'},
-    //   {'potw-042': 'Yth8knD5gTyg3swTkgpW'},
-    //   {'potw-043': 'nJal8vqZGLkeviLtOLRI'},
-    //   {'potw-044': 'eL63U9db8DZ5XezG3IhA'},
-    //   {'potw-045': 'xLGEF2Q8FiS1JHpITmUh'},
-    //   {'potw-046': 'aRyldTWkmcBLpAuMZfAL'},
-    //   {'potw-047': 'Owd0nuO1wlXCQkkWnUer'},
-    //   {'potw-048': 'GVKghcrdyHlbrDs9C67w'},
-    //   {'potw-049': 'B4QOruGeCaLb9jMblYgQ'},
-    //   {'potw-050': 'EGmmSsusogVg3cVEEVgH'},
-    //   {'potw-051': 'wIbeGsE92IFCDGQTcePx'},
-    //   {'potw-052': 'QaHIjIE2OF6V7H4SmzcV'},
-    //   {'potw-053': 'vnRKAXe0jvJjfo3Ptcuk'},
-    //   {'potw-054': 'ZTCx58zghNtpmSnPZbU0'},
-    //   {'potw-055': 'FQh2bWY6H0lzejfesAn5'},
-    //   {'potw-056': 'n2XMyFIILYPDI0RkcDJz'},
-    //   {'potw-057': '1lf88RdTfrETKfVYT4vK'},
-    //   {'potw-058': 'ulCywHTZRbijEv8tITYT'},
-    //   {'potw-059': 'Qe73RXyipdSAwkn6IUi0'},
-    //   {'potw-060': 'bMlVKd28Jdp24yF3m6JX'},
-    //   {'potw-062': '3HXUg6Ou0Nk8jKXomdvv'},
-    //   {'potw-063': '5vm2rgahG429A7GSmQFs'},
-    //   {'potw-064': 'SblZ7Mn1ZLDjBEPbc7Qv'},
-    //   {'potw-065': '0zbKujRs5plcig9UDPIK'},
-    //   {'potw-066': '6Vw2OVVyEBYV2lpXgufj'},
-    //   {'potw-067': 'Mh7EOaGHm4iorqAHr6MV'},
-    //   {'potw-068': 'u55cIQQUN1z74tfgmmsi'},
-    //   {'potw-070': 'HukSr3a6E9wxuAv21EW9'},
-    //   {'potw-073': 'skmhCsagjbXcNYqWE8Vx'},
-    // ]
-    // if (union) {
-      // mailingBadges.forEach(badge => {
-      //   const key = Object.keys(badge)[0] // potw-010
-      //   const value = Object.values(badge)[0] // SjJ2qGhv793FmQ9Kg97D
-      //   if (!hiddenItemsFound.includes(value)) {
-      //     currentBadges.push(key)
-      //     hiddenItemsFound.push(value)
-      //   }
-      // })
-    // }
-
     await usersRef.update({
       'settings.union': union,
       hiddenItemsFound,
@@ -175,6 +105,16 @@ exports.settings = functions.https.onCall(async (data, context) => {
   if (disableRealtime !== undefined) {
     await usersRef.update({
       'settings.disableRealtime': disableRealtime
+    })
+
+    return {
+      html: 'ok'
+    }
+  }
+
+  if (disableSyncTeams !== undefined) {
+    await usersRef.update({
+      'settings.disableSyncTeams': disableSyncTeams
     })
 
     return {
@@ -233,6 +173,7 @@ exports.user_dowsing = functions.https.onCall(async (data, context) => {
 
   const hiddenItems = await db.collection('hiddenItems')
     .where('active', '==', true)
+    .where('keyItem', '==', false) // Key Items are now separate
     .get()
 
   const itemsFound = []
@@ -249,7 +190,8 @@ exports.user_dowsing = functions.https.onCall(async (data, context) => {
 
   return {
     data: itemsFound,
-    totalItemsCount: hiddenItems.docs.length
+    // Only count regular dowsing items
+    totalItemsCount: hiddenItems.docs.filter(item => !item.data().keyItem).length
   }
 });
 
@@ -383,7 +325,8 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
     const itemsUsedSnapshots = await db.collection('items-history')
       .where('userId', '==', userId)
       .get()
-    itemsUsedArray = itemsUsedSnapshots.docs.map(doc => doc.data())
+    const data: ItemEntry[] = itemsUsedSnapshots.docs.map(doc => doc.data() as ItemEntry)
+    itemsUsedArray = genAdventureLog(data)
     await db.collection('users')
       .doc(userId)
       .collection('adventureLog')
