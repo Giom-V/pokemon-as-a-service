@@ -13,7 +13,13 @@ export interface ItemEntry {
   target?: string
   seekingPkmn?: string
   offeredPkmn?: string
-  timestamp: FirebaseFirestore.FieldValue | number
+  timestamp: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp | number
+}
+
+export interface ItemEntryAdventureLog {
+  timestamp: number
+  item: string
+  target: string
 }
 
 interface EvolutionEntry {
@@ -31,6 +37,38 @@ export interface ItemTransformationMap {
       [pkmnId: string]: EvolutionEntry | EvolutionEntryFunction
     }
   }
+}
+
+export const genAdventureLog = (docs: ItemEntry[]) => {
+  // Design it to be a single doc
+  // Primarily used for Pokedex registration
+  //   also includes some historical information
+  const adventureLogSet = new Set<any>()
+  const timestamps: number[] = []
+  docs.forEach(doc => {
+    const payload = {
+      target: doc.target || doc.offeredPkmn,
+      item: doc.item
+    }
+    if (!adventureLogSet.has(payload)) {
+      // Only keep important entries in adventure log
+      // Silently drop others
+      adventureLogSet.add(payload)
+      if (typeof doc.timestamp === 'number') {
+        timestamps.unshift(doc.timestamp)
+      } else {
+        const time = doc.timestamp as FirebaseFirestore.Timestamp
+        timestamps.unshift(time.toMillis())
+      }
+    }
+  })
+  const adventureDoc: ItemEntryAdventureLog[] = [...adventureLogSet].map(entry => {
+    return {
+      ...entry,
+      timestamp: timestamps.pop() // Get timestamps from reverse order
+    }
+  })
+  return adventureDoc
 }
 
 const itemTransformationMap: ItemTransformationMap = {
@@ -529,10 +567,14 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
     await db.collection('items-history').add(itemEntry)
 
     try {
-      itemEntry.timestamp = new Date().getTime()
+      const simpleItemEntry: ItemEntryAdventureLog = {
+        timestamp: Date.now(),
+        target,
+        item,
+      }
       await db.collection('users').doc(userId).collection('adventureLog').doc('itemHistory').update({
         upToDate: true,
-        items: FieldValue.arrayUnion(itemEntry)
+        items: FieldValue.arrayUnion(simpleItemEntry)
       })
     } catch (e) {
       console.warn('Items - User does not have an adventure log', e)
