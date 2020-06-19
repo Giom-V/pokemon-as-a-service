@@ -226,7 +226,7 @@ class PokeMart extends PolymerElement {
       <p>The open bazaar features traveling merchants from all over.</p>
     `
     for (const [key, merchant] of Object.entries(BAZAAR)) {
-      if (merchant.isOpen(Date.now(), this.items) &&
+      if (!merchant.isOpen(Date.now(), this.items) &&
           this.items[merchant.currency] && this.items[merchant.currency] > 0)
       {
         this.$['mart-bazaar'].innerHTML += `<h3>${merchant.name}</h3><br>`

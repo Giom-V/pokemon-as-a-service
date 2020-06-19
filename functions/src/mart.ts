@@ -101,9 +101,15 @@ exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
 
     const {items} = doc.data()
 
-    if (!BAZAAR[bazaarId].isOpen(Date.now(), items)) {
+    const openState = BAZAAR[bazaarId].isOpen(Date.now(), items)
+    if (openState === BAZAAR_CLOSED) {
       throw new functions.https.HttpsError('invalid-argument',
         'This stall has closed')
+    }
+
+    if (openState === BAZAAR_SOLDOUT) {
+      throw new functions.https.HttpsError('invalid-argument',
+        'This stall has sold all of its goods')
     }
 
     if (items[currency] >= rate * count) {
