@@ -1,6 +1,7 @@
 import { Log, newLog, logDamage,
   Move, Pokemon, Field, PokemonDoc, statBuff,
 } from './battle/types'
+import {ItemId} from './type-item'
 
 interface CriticalHit extends Log {
   crit: boolean
@@ -524,41 +525,41 @@ async function matchup(players: string[], heldItems: string[], opponents: string
 const TIERS = [/*7872, 7272, 6696*/, 6144, 5616, 5112, 4632, 4176, 3744, 3336, 2952,
     2592, 2256, 1944, 1656, 1392, 1152, 936, 744, 576, 432, 312, 216, 144, 96, 48, 24, 6, -1]
 
-const PRIZES_BALLS_A = [
+const PRIZES_BALLS_A: ItemId[] = [
   'pokeball', 'lureball', 'levelball', 'loveball', 'moonball'
 ]
 
-const PRIZES_BALLS_B = [
+const PRIZES_BALLS_B: ItemId[] = [
   'heavyball', 'fastball', 'friendball'
 ]
 
-export const PRIZES_BALLS_C = [
+export const PRIZES_BALLS_C: ItemId[] = [
   'greatball', 'ultraball'
 ]
 
-export const PRIZES_TYPE_ITEMS_A = [
+export const PRIZES_TYPE_ITEMS_A: ItemId[] = [
   'blackbelt', 'blackglasses', 'dragonfang', 'hardstone', 'miracleseed',
   'mysticwater', 'nevermeltice', 'softsand', 'silkscarf', 'silverpowder'
 ]
 
-export const PRIZES_TYPE_ITEMS_B = [
+export const PRIZES_TYPE_ITEMS_B: ItemId[] = [
   'charcoal', 'magnet', 'poisonbarb', 'sharpbeak', 'twistedspoon', 'spelltag'
 ]
 
-export const PRIZES_TYPE_GSC_HOLD = [
+export const PRIZES_TYPE_GSC_HOLD: ItemId[] = [
   'brightpowder', 'focusband', 'kingsrock', 'luckypunch', 'leftovers', 'scopelens',
   'thickclub', 'leek', 'metalpowder', 'lightball'
 ]
 
-export const PRIZES_TYPE_GSC_BERRY = [
+export const PRIZES_TYPE_GSC_BERRY: ItemId[] = [
   'oran', 'pecha', 'aspear', 'rawst', 'pecha', 'cheri', 'chesto'
 ]
 
-export const PRIZES_TYPE_GSC_BERRY_B = ['lum', 'sitrus']
+export const PRIZES_TYPE_GSC_BERRY_B: ItemId[] = ['lum', 'sitrus']
 
 const PRIZES_TYPE_ITEMS = [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B]
 
-export const PRIZES_TMS_RB = [
+export const PRIZES_TMS_RB: ItemId[] = [
   'tm-Hyper Beam', 'tm-Ice Punch', 'tm-Thunder Punch', 'tm-Fire Punch',
   'tm-Dream Eater', 'tm-Snore', 'tm-Tri Attack', 'tm-Double-Edge',
   'tm-Dragon Rage', /*'tm-Dig', */
@@ -567,41 +568,41 @@ export const PRIZES_TMS_RB = [
   'tm-Egg Bomb',
 ]
 
-export const PRIZES_TRS_RB = [
+export const PRIZES_TRS_RB: ItemId[] = [
   'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
   'tr-Thunder Wave', 'tr-Metronome',
 ]
 
-export const PRIZES_TMS_GS = [
+export const PRIZES_TMS_GS: ItemId[] = [
   'tm-Mud-Slap', 'tm-Fury Cutter', 'tm-Rollout', 'tm-Shadow Ball',
   'tm-Dynamic Punch', 'tm-Iron Tail', 'tm-Icy Wind', 'tm-Dragon Breath',
   'tm-Zap Cannon', 'tm-Steel Wing', 'tm-Swift',
 ]
 
-export const PRIZES_TMS_RSE = [
+export const PRIZES_TMS_RSE: ItemId[] = [
   'tm-Rock Tomb', /*'tm-Focus Punch',*/ 'tm-Shock Wave', 'tm-Overheat',
   'tm-Facade', 'tm-Aerial Ace', 'tm-Extrasensory', 'tm-Water Pulse',
 
 ]
 
-export const PRIZES_TRS_GS = [
+export const PRIZES_TRS_GS: ItemId[] = [
   'tr-Protect', 'tr-Swagger', 'tr-Defense Curl', 'tr-Hypnosis',
 ]
 
-export const PRIZES_TRS_RSE = [
+export const PRIZES_TRS_RSE: ItemId[] = [
   'tr-Iron Defense', 'tr-Flatter',
 ]
 
-export const PRIZES_TREASURE = [
+export const PRIZES_TREASURE: ItemId[] = [
   'bigmushroom', 'bigpearl', 'nugget', 'redshard', 'greenshard', 'blueshard',
   'yellowshard', 'heartscale',
 ]
 
-export const PRIZES_RAIDS_1 = [
+export const PRIZES_RAIDS_1: ItemId[] = [
   'expcandyxs', 'expcandys', 'expcandym',
 ]
 
-export const PRIZES_RAIDS_2 = [
+export const PRIZES_RAIDS_2: ItemId[] = [
   'wishingpiece', 'expcandym', 'expcandyl', 'expcandyxl',
 ]
 
@@ -702,16 +703,18 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
 
     // Check the last time for the player
     const cooldown = 60 * 60 * 1000 // 1 Hour
-    if (userData.lastBattleStadiumDate && !practice) {
-      const timeDiff = Date.now() - userData.lastBattleStadiumDate
-      const minutes = Math.ceil((cooldown - timeDiff) / 60 / 1000) // Milliseconds -> minutes
-      if (timeDiff < cooldown) {
-        throw new functions.https.HttpsError('failed-precondition', 
-          `You've been playing too much. Try again later: ${minutes} minutes difference.`)
+    if (!practice) {
+      if (userData.lastBattleStadiumDate) {
+        const timeDiff = Date.now() - userData.lastBattleStadiumDate
+        const minutes = Math.ceil((cooldown - timeDiff) / 60 / 1000) // Milliseconds -> minutes
+        if (timeDiff < cooldown) {
+          throw new functions.https.HttpsError('failed-precondition', 
+            `You've been playing too much. Try again later: ${minutes} minutes difference.`)
+        }
       }
+      // Update transaction
+      await transaction.update(userDoc.ref, {lastBattleStadiumDate: Date.now()})
     }
-    // Update transaction
-    await transaction.update(userDoc.ref, {lastBattleStadiumDate: Date.now()})
     return userData
   })
 
