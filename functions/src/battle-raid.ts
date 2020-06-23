@@ -49,6 +49,7 @@ import {execute, ExecuteLog,
 import { RuntimeOptions } from 'firebase-functions';
 import {captureMewtwo} from './dowsing-machine'
 import { violatesSpeciesClause, violatesRoomSize } from './battle-raid.utils';
+import { ITEMS } from './items-list';
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 
@@ -537,7 +538,8 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
         `You do not have that Pokemon ${species}`)
     }
     // Check items
-    if (item && user.items[item] <= 0) {
+    if (item) {
+      if (!user.items[item] || !ITEMS[item] || user.items[item] <= 0)
       throw new functions.https.HttpsError('failed-precondition',
         `You don't have the item ${item}`)
     }
@@ -853,15 +855,20 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   const result = await matchup(players, playerItems, raid.boss, raid.rating)
 
   // Mark as completed to prevent repeatedly running raid past this point
-  await db.runTransaction(async transaction => {
-    const doc = await transaction.get(db.collection('raids').doc(raidId))
-    const raid = doc.data() as DbRaid
-    if (raid.state === COMPLETED) {
-      throw new functions.https.HttpsError('invalid-argument',
-        'This raid already completed. It cannot be completed again')
-    }
-    await transaction.update(doc.ref, {state: COMPLETED})
-  })
+  try {
+    await db.runTransaction(async transaction => {
+      const doc = await transaction.get(db.collection('raids').doc(raidId))
+      const raid = doc.data() as DbRaid
+      if (raid.state === COMPLETED) {
+        throw new functions.https.HttpsError('invalid-argument',
+          'This raid already completed. It cannot be completed again')
+      }
+      await transaction.update(doc.ref, {state: COMPLETED})
+    })
+  } catch (e) {
+    throw new functions.https.HttpsError('unavailable',
+      'Cannot mark raid as completed for some reason: ' + e)
+  }
 
   // Consume items
   const playerIds = Object.keys(raid.players)
@@ -869,18 +876,25 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   if (result.playerHeldItemsConsumed.length) {
     // Remove these items from the player's bag
     playerIds.forEach((userId, i) => {
+      const item = result.playerHeldItemsConsumed[i]
+      // Only remove items if the item has been consumed
+      if (item === undefined) return;
       itemConsumePromises.push(db.runTransaction(async transaction => {
         const user = await transaction.get(db.collection('users').doc(userId))
         if (!user.exists) return Promise.resolve()
         const {items} = user.data()
-        const item = result.playerHeldItemsConsumed[i]
-        if (item === undefined) return;
         items[item]--
         await transaction.update(user.ref, { items })
       }))
     })
   }
-  await Promise.all(itemConsumePromises)
+  try {
+    await Promise.all(itemConsumePromises)
+  } catch (e) {
+    await db.collection('raids').doc(raidId).update({state: IN_PROGRESS})
+    throw new functions.https.HttpsError('data-loss',
+      'Player documents are unavailable to manage item removal; try again soon: ' + e)
+  }
 
   // Determine shinyness for raid boss
   let boss = raid.boss
