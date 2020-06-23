@@ -14,6 +14,7 @@ import { Badge } from './badge.js';
 import * as Sprite from './sprites.js';
 import { ITEMS } from './items-list.js'
 import * as Pkmn from './pokemon'
+import * as Quests from './quests'
 
 class MyBag extends PolymerElement {
   static get template() {
@@ -112,9 +113,13 @@ class MyBag extends PolymerElement {
       keyItems: {
         type: Object,
         value: {
-          s233iymSHWm4HxT3Q2M4: {
+          [Quests.SQUIRTBOTTLE]: {
             label: 'Squirtbottle',
-            badge: 'potw-item-squirtbottle'
+            badge: 'potw-item-squirtbottle',
+          },
+          [Quests.DEVONSCOPE]: {
+            label: 'Devon Scope',
+            badge: 'potw-item-devonscope',
           }
         }
       }
