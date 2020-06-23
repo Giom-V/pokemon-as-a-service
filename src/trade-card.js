@@ -173,7 +173,7 @@ class TradeCard extends PolymerElement {
   async _makeTransaction(tradeId) {
     const trade = this.entry;
     console.log("Going to trade away your", trade)
-    const set = Badge.setOfSpecies(this.currentBadges, trade.lookingForId)
+    const set = Badge.setOfExactSpecies(this.currentBadges, trade.lookingForId)
     if (set.length > 0) {
       document.getElementById('gts-disambiguation-dialog').open()
       document.getElementById('gts-disambiguation-title').innerText = 'Choose a Pokemon'

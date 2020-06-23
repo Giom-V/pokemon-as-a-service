@@ -156,5 +156,13 @@ export class Badge {
         }
         return [...set];
     }
+    static setOfExactSpecies(badgeList, speciesString) {
+        const set = new Set();
+        const exactSpecies = Badge.exactSpecies(badgeList, speciesString);
+        for (let i = 0; i < exactSpecies.length; i++) {
+            set.add(badgeList[exactSpecies[i]]);
+        }
+        return [...set];
+    }
 }
 //# sourceMappingURL=badge.js.map
