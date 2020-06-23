@@ -1,4 +1,5 @@
 import { MoveId } from "./type-move"
+import {ItemId} from './type-item'
 
 export interface Item {
   label: string
@@ -368,6 +369,12 @@ const ITEMS_BERRIES: ItemList = {
   pecha: BERRY('Pecha Berry'), 
   leppa: BERRY('Leppa Berry'),
   persim: BERRY('Persim Berry'),
+  chilan: {
+    label: 'Chilan Berry',
+    category: 'berry',
+    buy: 0, sell: 0,
+    battle: true, daycare: false,
+  },
 }
 
 const ITEMS_BATTLE: ItemList = {
@@ -453,6 +460,12 @@ const ITEMS_BATTLE: ItemList = {
     buy: 36, sell: 18,
     battle: true, daycare: false,
   },
+  lifeorb: {
+    label: 'Life Orb',
+    category: 'battle',
+    buy: 0, sell: 0,
+    battle: true, daycare: false,
+  }
 }
 
 const ITEMS_MOVES: ItemList = {
@@ -737,6 +750,8 @@ const ITEMS_MOVES: ItemList = {
     buy: 0, sell: 20,
     battle: true, daycare: false,
   },
+  //
+  /* TRs */
   [TX('tr', 'String Shot')]: {
     label: 'TR-000 String Shot',
     category: 'trs',
@@ -942,13 +957,13 @@ export interface Bazaar {
     isOpen: (date: number, items: {[key: string]: number}) => 0 | 1 | 2
     currency: 'pokeball' | 'heartscale' | 'redshard' | 'greenshard' | 'blueshard' | 'yellowshard',
     items: {
-      name: string
+      name: ItemId
       rate: number
     }[]
   }
 }
 
-const generalMoveTutors = [{
+const generalMoveTutors: {name: ItemId, rate: number}[] = [{
   name: 'tm-Rock Slide',
   rate: 5
 }, {
@@ -1063,13 +1078,13 @@ export const BAZAAR: Bazaar = {
         // Appears every three days otherwise
         return BAZAAR_CLOSED
       }
-      if (items.fastball >= 10 &&
-          items.friendball >= 10 &&
-          items.heavyball >= 10 &&
-          items.levelball >= 10 &&
-          items.loveball >= 10 &&
-          items.lureball >= 10 &&
-          items.moonball >= 10
+      if (items.fastball >= 5 &&
+          items.friendball >= 5 &&
+          items.heavyball >= 5 &&
+          items.levelball >= 5 &&
+          items.loveball >= 5 &&
+          items.lureball >= 5 &&
+          items.moonball >= 5
       ) {
         return BAZAAR_SOLDOUT
       }
@@ -1107,7 +1122,7 @@ export const BAZAAR: Bazaar = {
         // Mondays and Wednesdays only
         return BAZAAR_CLOSED
       }
-      if (items.competitionball >= 20) {
+      if (items.competitionball >= 10) {
         return BAZAAR_SOLDOUT
       }
       return BAZAAR_OPEN

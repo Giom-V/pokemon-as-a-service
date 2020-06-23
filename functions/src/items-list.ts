@@ -1,4 +1,5 @@
 import { MoveId } from "./type-move"
+import {ItemId} from './type-item'
 
 export interface Item {
   label: string
@@ -26,7 +27,7 @@ const APRICORN_BALL = (label): Item => {
   return {
     label,
     category: 'balls',
-    buy: 0, sell: 2,
+    buy: 0, sell: 3,
     battle: false,
     daycare: false,
   }
@@ -368,6 +369,12 @@ const ITEMS_BERRIES: ItemList = {
   pecha: BERRY('Pecha Berry'), 
   leppa: BERRY('Leppa Berry'),
   persim: BERRY('Persim Berry'),
+  chilan: {
+    label: 'Chilan Berry',
+    category: 'berry',
+    buy: 0, sell: 0,
+    battle: true, daycare: false,
+  },
 }
 
 const ITEMS_BATTLE: ItemList = {
@@ -453,6 +460,12 @@ const ITEMS_BATTLE: ItemList = {
     buy: 36, sell: 18,
     battle: true, daycare: false,
   },
+  lifeorb: {
+    label: 'Life Orb',
+    category: 'battle',
+    buy: 0, sell: 0,
+    battle: true, daycare: false,
+  }
 }
 
 const ITEMS_MOVES: ItemList = {
@@ -737,6 +750,8 @@ const ITEMS_MOVES: ItemList = {
     buy: 0, sell: 20,
     battle: true, daycare: false,
   },
+  //
+  /* TRs */
   [TX('tr', 'String Shot')]: {
     label: 'TR-000 String Shot',
     category: 'trs',
@@ -932,19 +947,23 @@ export const ITEMS: ItemList = {
   ...ITEMS_MOVES,
 }
 
+export const BAZAAR_OPEN = 0
+export const BAZAAR_CLOSED = 1
+export const BAZAAR_SOLDOUT = 2
+
 export interface Bazaar {
   [bazaarId: string]: {
     name: string
-    isOpen: (date: number, items: {[key: string]: number}) => boolean
+    isOpen: (date: number, items: {[key: string]: number}) => 0 | 1 | 2
     currency: 'pokeball' | 'heartscale' | 'redshard' | 'greenshard' | 'blueshard' | 'yellowshard',
     items: {
-      name: string
+      name: ItemId
       rate: number
     }[]
   }
 }
 
-const generalMoveTutors = [{
+const generalMoveTutors: {name: ItemId, rate: number}[] = [{
   name: 'tm-Rock Slide',
   rate: 5
 }, {
@@ -980,7 +999,8 @@ export const BAZAAR: Bazaar = {
   moveTutorLance: {
     name: 'Lance, the move expert',
     isOpen: (date) => {
-      return new Date(date).getDay() === 1 // Monday
+      // Monday
+      return new Date(date).getDay() === 1 ? BAZAAR_OPEN : BAZAAR_CLOSED
     },
     currency: 'redshard',
     items: generalMoveTutors
@@ -988,7 +1008,8 @@ export const BAZAAR: Bazaar = {
   moveTutorLance2: {
     name: 'Lance, the move expert',
     isOpen: (date) => {
-      return new Date(date).getDay() === 5 // Friday
+      // Friday
+      return new Date(date).getDay() === 5 ? BAZAAR_OPEN : BAZAAR_CLOSED
     },
     currency: 'yellowshard',
     items: generalMoveTutors
@@ -996,7 +1017,8 @@ export const BAZAAR: Bazaar = {
   moveTutorSteven: {
     name: 'Steven, the move expert',
     isOpen: (date) => {
-      return new Date(date).getDay() === 2 // Tuesday
+      // Tuesday
+      return new Date(date).getDay() === 2 ? BAZAAR_OPEN : BAZAAR_CLOSED
     },
     currency: 'greenshard',
     items: generalMoveTutors
@@ -1004,7 +1026,8 @@ export const BAZAAR: Bazaar = {
   moveTutorCynthia: {
     name: 'Cynthia, the move expert',
     isOpen: (date) => {
-      return new Date(date).getDay() === 3 // Wednesday
+      // Wednesday
+      return new Date(date).getDay() === 3 ? BAZAAR_OPEN : BAZAAR_CLOSED
     },
     currency: 'heartscale',
     items: generalMoveTutors
@@ -1012,7 +1035,8 @@ export const BAZAAR: Bazaar = {
   moveTutorAlder: {
     name: 'Alder, the move expert',
     isOpen: (date) => {
-      return new Date(date).getDay() === 4 // Thursday
+      // Thursday
+      return new Date(date).getDay() === 4 ? BAZAAR_OPEN : BAZAAR_CLOSED
     },
     currency: 'blueshard',
     items: generalMoveTutors
@@ -1020,7 +1044,8 @@ export const BAZAAR: Bazaar = {
   moveTutorHayley: {
     name: 'Hayley, the expert breeder',
     isOpen: (date) => {
-      return new Date(date).getDay() === 3 // Wednesday
+      // Wednesday
+      return new Date(date).getDay() === 3 ? BAZAAR_OPEN : BAZAAR_CLOSED
     },
     currency: 'heartscale',
     items: [{
@@ -1040,10 +1065,75 @@ export const BAZAAR: Bazaar = {
       rate: 2
     }]
   },
-  // apricornDudeKurt: {
-  //   name: 'Kurt, the expert Pokeball maker',
-  //   isOpen: (date, items) => {
-
-  //   }
-  // }
+  apricornDudeKurt: {
+    name: 'Kurt, the expert Pokeball maker',
+    isOpen: (date, items) => {
+      const now = new Date(date)
+      const dow = now.getDay()
+      if (dow === 0 || dow === 6) {
+        // The weekend
+        return BAZAAR_CLOSED
+      }
+      if (now.getDate() % 3 !== 0) {
+        // Appears every three days otherwise
+        return BAZAAR_CLOSED
+      }
+      if (items.fastball >= 5 &&
+          items.friendball >= 5 &&
+          items.heavyball >= 5 &&
+          items.levelball >= 5 &&
+          items.loveball >= 5 &&
+          items.lureball >= 5 &&
+          items.moonball >= 5
+      ) {
+        return BAZAAR_SOLDOUT
+      }
+      return BAZAAR_OPEN
+    },
+    currency: 'pokeball',
+    items: [{
+      name: 'fastball',
+      rate: 4,
+    }, {
+      name: 'friendball',
+      rate: 4
+    }, {
+      name: 'heavyball',
+      rate: 4
+    }, {
+      name: 'levelball',
+      rate: 4
+    }, {
+      name: 'loveball',
+      rate: 4
+    }, {
+      name: 'lureball',
+      rate: 4
+    }, {
+      name: 'moonball',
+      rate: 4
+    }]
+  },
+  bugcatcher: {
+    name: 'Bugcatcher Arnie',
+    isOpen: (date, items) => {
+      const dow = new Date(date).getDay()
+      if (dow !== 1 && dow !== 3) {
+        // Mondays and Wednesdays only
+        return BAZAAR_CLOSED
+      }
+      if (items.competitionball >= 10) {
+        return BAZAAR_SOLDOUT
+      }
+      return BAZAAR_OPEN
+    },
+    currency: 'pokeball',
+    items: [{
+      name: 'silverpowder',
+      rate: 13
+    }, {
+      name: 'competitionball',
+      rate: 4
+    }]
+  },
 }
