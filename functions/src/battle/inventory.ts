@@ -6,9 +6,10 @@ import { Type } from "../pokemon"
 import { MoveId } from "../type-move"
 import { Badge } from "../badge"
 import * as P from '../type-pokemon'
+import {ItemId} from '../type-item'
 
-interface Inventory {
-  [name: string]: Item
+type Inventory = {
+  [name in ItemId]?: Item
 }
 
 const nop = () => { return { msg: [] }}
@@ -89,6 +90,16 @@ const boostType = (type: Type) => {
   return (_, __, move) => {
     if (move.type === type) move.power *= 1.2
     return { msg: [] }
+  }
+}
+
+const nothing = () => {
+  return {
+    name: '',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: nop
   }
 }
 

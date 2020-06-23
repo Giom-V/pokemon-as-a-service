@@ -6,6 +6,7 @@ import * as P from './type-pokemon'
 import { SHINY_LIST } from "./shiny";
 import { Badge } from "./badge";
 import { RELEASE_ULTRA } from "./collection";
+import {ItemId} from './type-item'
 
 const nop = () => ''
 
@@ -89,6 +90,8 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
       'potw-280',  // Ralts
       P.Makuhita,
       P.Spoink,
+      P.Shuppet,
+      P.Duskull,
     )
   }
 
@@ -249,6 +252,10 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
       'potw-268',  // Cascoon
       'potw-277',  // Swellow
       'potw-281',  // Kirlia
+      P.Banette,
+      P.Dusclops,
+      P.Chimecho,
+      P.Absol,
     )
   }
 
@@ -968,7 +975,7 @@ interface EncounterTable {
 interface Encounter {
   shinyMultipler: number
   list: BadgeId[]
-  guaranteedItem: (species: string, time: Date, location?: LocationDoc) => string
+  guaranteedItem: (species: string, time: Date, location?: LocationDoc) => (ItemId | string)
 }
 
 export const ENCOUNTERS: EncounterTable = {
@@ -1021,7 +1028,7 @@ export const ENCOUNTERS: EncounterTable = {
 }
 
 // 5% chance of finding an item
-export const HOLD_ITEMS = {
+export const HOLD_ITEMS: {[pid in BadgeId]?: ItemId} = {
   [P.Squirtle]: 'blackglasses',
   'potw-012': 'silverpowder',
   'potw-015': 'poisonbarb',

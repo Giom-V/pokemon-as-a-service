@@ -9,7 +9,7 @@ const FieldValue = admin.firestore.FieldValue;
 const Utils = require('./utils')
 
 // All of thse are items
-const lotteryPrizesMap = {
+const lotteryPrizesMap: {[matches: number]: ItemId[]} = {
   2: [
     'lureball',
     'heavyball',
@@ -265,7 +265,7 @@ exports.draw_lotto_debug = functions.https.onCall(async (data, context) => {
   }
 })
 
-const radioQuizRewards = [
+const radioQuizRewards: ItemId[][] = [
   // Sunday
   [
     'pokeball',
@@ -326,6 +326,7 @@ interface RadioQuizDoc {
 // Mirror from dowsing-machine.ts
 import { radioQuizHiddenIds, gameConfigLoad, radioQuizQuestions } from './game-config'
 import {CLEAR_BELL} from './quests'
+import { ItemId } from './type-item';
 
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid

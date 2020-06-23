@@ -11,6 +11,7 @@ import { EggGroup } from './pokemon'
 import { randomItem } from './utils';
 import * as P from './type-pokemon'
 import { Pokemon } from './battle/types';
+import { ItemId } from './type-item';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -110,8 +111,8 @@ interface ItemResponse {
   eggConsumed?: boolean,
 }
 
-interface ItemMap {
-  [item: string]: (speciesId) => ItemResponse
+type ItemMap = {
+  [item in ItemId]?: (speciesId) => ItemResponse
 }
 
 const DAY_S = 60 * 60 * 24
@@ -201,7 +202,6 @@ const daycareItems: ItemMap = {
   expcandyl: expcandy(0.25, 2),
   expcandyxl: expcandy(0.15, 3),
   rarecandy: expcandy(0.04, 3),
-  none: (_) => { return {itemConsumed: false} }
 }
 
 // In this function we assume that the egg groups align
@@ -330,7 +330,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
 
   const specials = (() => {
     if (daycareItems[item]) return daycareItems[item](speciesId)
-    return daycareItems['none'](speciesId)
+    return {itemConsumed: false} // Default
   })()
 
   if (specials.levelMultiplier && father.levelAt) {
