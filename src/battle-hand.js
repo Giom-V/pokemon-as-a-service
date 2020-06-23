@@ -126,43 +126,11 @@ class BattleBox extends PolymerElement {
           caused people to believe the behavior is buggy.
         </p>
         <p>
-          The Battle Box is being deprecated and will be removed on
-          <strong>June 17</strong>.
-        </p>
-        <p>
-          Historical data will remain. Caterpie matches should be wrapped up or
-          restart in the Battle Stadium.
+          The Battle Box has closed. Historical data remains.
+          Caterpie matches should restart in the Battle Stadium.
         </p>
       </div>
       <div class="card" id="preliminary">
-        <h1>Battle Box</h1>
-        <p>
-            The Battle Box is a fast-paced battle between you and a random trainer. Select a Pokemon
-            below. They will be sent to the box to battle. If your Pokemon wins, you will get a prize!
-        </p>
-        <p>
-            When your Pokemon is sent to the box, it will start performing moves as fast as it can to
-            deplete the opponent's hit points. It will only use one move, based on the Pokemon's primary type.
-            Whichever Pokemon doesn't faint is declared the victor! After 20 turns, the match will be
-            declared a draw. This can happen.
-        </p>
-        <p>
-            Note: Not every Pokemon is able to compete. See the Ban List below.
-        </p>
-
-        <pokemon-picker id="pokemon"></pokemon-picker>
-        <paper-button raised id="start-battle">Battle</paper-button>
-        <h1>Ban List</h1>
-        <p>
-            The following Pokemon are ineligible to compete:
-            <ul>
-                <li>Any Pokemon that has an evolution in its debut generation</li>
-                <li>Baby Pokemon</li>
-                <li>Mewtwo</li>
-            </ul>
-
-            This list may be expanded in the future in order to ensure a competitive battling environment.
-        </p>
         <paper-button raised id="my-record">Get my battle history</paper-button>
       </div>
 
@@ -202,14 +170,6 @@ class BattleBox extends PolymerElement {
   }
 
   updatePokemon(data) {
-    this.currentBadges = data.currentBadges;
-    if (data.settings && data.settings.pokeindex) {
-      this.currentBadges.sort()
-    }
-    this.$.pokemon.update(data)
-    this.$.pokemon.useFilter(this.validPokemon)
-    this.$['match-reset'].style.display = 'inline-flex'
-    this.loadLeaderboard()
   }
 
   getRecord() {
@@ -224,63 +184,6 @@ class BattleBox extends PolymerElement {
         this.$['card-record-record'].innerHTML = `Unable to retrieve record`
         this.$['card-record-list'].innerHTML = err
       })
-  }
-
-  performBattle() {
-    if (!this.$.pokemon.selected) return
-
-    this.$['start-battle'].disabled = true
-    this.$['start-battle'].innerText = 'Sending...'
-    console.log(`Sending ${this.$.pokemon.selected}`)
-    firebase.functions().httpsCallable('battle_box')({
-      species: this.$.pokemon.selected
-    })
-    .then(res => {
-      this.classList.add('battle-complete')
-      this.$['start-battle'].innerText = 'Results Below'
-
-      if (res.data.match.matchResult === 1) {
-        this.$['match-spoiler'].innerText = 'You were victorious!'
-      } else if (res.data.match.matchResult === 2) {
-        this.$['match-spoiler'].innerText = 'You whited out!'
-      } else {
-        // 3
-        this.$['match-spoiler'].innerText = 'You and the other trainer run out of time!'
-      }
-
-      if (res.data.prize) {
-        const label = ITEMS[res.data.prize].label
-        this.$['match-prize'].innerHTML = `You received a <strong>${label}</strong> as a prize.`
-      } else {
-        this.$['match-prize'].innerHTML = ''
-      }
-
-      this.$['hp-species'].style.width = `${Math.max(res.data.match.trainerHp, 0) * 48}px`
-      if (res.data.match.trainerHp < 0.25) {
-        this.$['hp-species'].style.backgroundColor = 'red'
-      } else if (res.data.match.trainerHp < 0.5) {
-        this.$['hp-species'].style.backgroundColor = 'orange'
-      }
-      this.$['hp-opponent'].style.width = `${Math.max(res.data.match.targetHp, 0) * 48}px`
-      if (res.data.match.targetHp < 0.25) {
-        this.$['hp-opponent'].style.backgroundColor = 'red'
-      } else if (res.data.match.targetHp < 0.5) {
-        this.$['hp-opponent'].style.backgroundColor = 'orange'
-      }
-
-      this.$['match-species'].src = Sprite.pkmn(res.data.species)
-      this.$['match-opponent'].src = Sprite.pkmn(res.data.opponent)
-      this.$['match-log'].innerText = res.data.match.matchLog
-      this.$['match-record'].innerText = res.data.record
-      console.log(res.data)
-      this.$['start-battle'].disabled = false
-    }).catch(err => {
-      this.classList.remove('battle-complete')
-      this.classList.add('battle-fail')
-      this.$['start-battle'].innerText = 'Error'
-      this.$['match-spoiler'].innerText = err
-      this.$['start-battle'].disabled = false
-    })
   }
 
   async loadLeaderboard() {
@@ -320,18 +223,9 @@ class BattleBox extends PolymerElement {
     this.$['my-record'].onclick = () => {
       this.getRecord()
     }
-    this.$['start-battle'].onclick = () => {
-      this.performBattle()
-    }
-
-    this.$['match-reset'].onclick = () => {
-      this.classList.remove('battle-complete')
-      this.classList.remove('battle-fail')
-      this.$['pokemon'].reset()
-      this.$['start-battle'].innerText = 'Battle'
-    }
 
     this.validPokemon = BATTLE_TIERS.Traditional
+    this.loadLeaderboard()
   }
 }
 
