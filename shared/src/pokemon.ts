@@ -2613,14 +2613,17 @@ export const datastore: PokemonData = {
     "type1": "Ghost",
     "species": "Gengar",
     "pokedex": "Under a full moon, this Pokémon likes to mimic the shadows of people and laugh at their fright.",
-    "move": ["Shadow Ball", "Poison Jab"],
+    "move": ["Shadow Ball", "Sludge Bomb"],
     "moveTMs": [
       "Hyper Beam",
       'Ice Punch',
       'Thunder Punch',
       'Fire Punch',
       'Dream Eater',
-      'Bide', 'Thunderbolt', 'Mega Drain', 'Psywave', 'Shadow Ball', 'Dynamic Punch', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
+      'Bide', 'Thunderbolt', 'Mega Drain',
+      'Sludge',
+      'Psywave', 'Shadow Ball', 'Dynamic Punch',
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
       'Metronome',
       'Hypnosis',
       'Will-O-Wisp',
@@ -9417,7 +9420,7 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Protect', 'Snore', 'Facade',
     ]
-  },
+  },*/
   'potw-352': {
     species: 'Kecleon',
     type1: 'Normal',
@@ -9453,7 +9456,7 @@ export const datastore: PokemonData = {
     species: 'Shuppet',
     type1: 'Ghost',
     pokedex: `SHUPPET is attracted by feelings of jealousy and vindictiveness. If someone develops strong feelings of vengeance, this POKéMON will appear in a swarm and line up beneath the eaves of that person's home.`,
-    eggBase: 'potw-353', eggGroup: 'Indeterminate',
+    eggBase: 'potw-353', eggGroup: 'Amorphous',
     levelAt: 37, levelTo: 'potw-354',
     hp: 44, attack: 75, defense: 35, spAttack: 63, spDefense: 33, speed: 45,
     move: ['Astonish'],
@@ -9475,7 +9478,7 @@ export const datastore: PokemonData = {
     species: 'Banette',
     type1: 'Ghost',
     pokedex: `BANETTE generates energy for laying strong curses by sticking pins into its own body. This POKéMON was originally a pitiful plush doll that was thrown away.`,
-    eggBase: 'potw-353', eggGroup: 'Indeterminate',
+    eggBase: 'potw-353', eggGroup: 'Amorphous',
     hp: 64, attack: 115, defense: 65, spAttack: 83, spDefense: 63, speed: 65,
     move: 'Shadow Claw',
     moveTMs: [
@@ -9498,7 +9501,7 @@ export const datastore: PokemonData = {
     species: 'Duskull',
     type1: 'Ghost',
     pokedex: `DUSKULL can pass through any wall no matter how thick it may be. Once this POKéMON chooses a target, it will doggedly pursue the intended victim until the break of dawn.`,
-    eggBase: 'potw-355', eggGroup: 'Indeterminate',
+    eggBase: 'potw-355', eggGroup: 'Amorphous',
     levelAt: 37, levelTo: 'potw-356',
     hp: 20, attack: 40, defense: 90, spAttack: 30, spDefense: 90, speed: 25,
     move: ['Shadow Ball'],
@@ -9520,7 +9523,7 @@ export const datastore: PokemonData = {
     species: 'Dusclops',
     type1: 'Ghost',
     pokedex: `DUSCLOPS's body is completely hollow - there is nothing at all inside. It is said that its body is like a black hole. This POKéMON will absorb anything into its body, but nothing will ever come back out.`,
-    eggBase: 'potw-355', eggGroup: 'Indeterminate',
+    eggBase: 'potw-355', eggGroup: 'Amorphous',
     hp: 40, attack: 70, defense: 130, spAttack: 60, spDefense: 130, speed: 25,
     move: ['Shadow Ball'],
     moveTMs: [
@@ -9543,7 +9546,7 @@ export const datastore: PokemonData = {
       'Will-O-Wisp',
       'Calm Mind',
     ]
-  },*/
+  },
   'potw-357': {
     species: 'Tropius',
     type1: 'Grass', type2: 'Flying',
@@ -9569,12 +9572,12 @@ export const datastore: PokemonData = {
     novelMoves: [[],
       ['Bulldoze']
     ]
-  },/*
+  },
   'potw-358': {
     species: 'Chimecho',
     type1: 'Psychic',
     pokedex: `CHIMECHO makes its cries echo inside its hollow body. When this POKéMON becomes enraged, its cries result in ultrasonic waves that have the power to knock foes flying.`,
-    eggBase: 'potw-358', eggGroup: 'Indeterminate',
+    eggBase: 'potw-358', eggGroup: 'Amorphous',
     hp: 65, attack: 50, defense: 70, spAttack: 95, spDefense: 80, speed: 65,
     move: 'Psychic',
     moveTMs: [
@@ -9625,7 +9628,6 @@ export const datastore: PokemonData = {
       'Calm Mind',
     ]
   },
-  */
   'potw-360': {
     species: 'Wynaut',
     type1: 'Psychic',
