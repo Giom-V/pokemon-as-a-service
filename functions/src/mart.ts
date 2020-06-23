@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { ITEMS, BAZAAR } from './items-list'
+import { ITEMS, BAZAAR, BAZAAR_CLOSED, BAZAAR_SOLDOUT } from './items-list'
 
 const db = admin.firestore()
 const Utils = require('./utils')
