@@ -122,7 +122,7 @@ class MyQuests extends PolymerElement {
           <img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media" />
           Donate
         </paper-button>
-        <paper-input id="donate-counter" min="1" type="number"></paper-input>
+        <paper-input id="donate-counter" min="1" type="number">1</paper-input>
         <span id="donate-current"></span>
       </div>
 
@@ -244,18 +244,22 @@ class MyQuests extends PolymerElement {
     try {
       const res = await firebase.functions().httpsCallable('battle_box_history')()
       const battleSpecies = res.data.speciesUsed
-      const {currentBadges} = data
+      const {currentBadges, pokedex} = data
 
       const achievementItemsFound = this.$['achievement-items-found']
       achievementItemsFound.innerHTML = ''
       for (const quest of Q.ONEP_ACHIEVEMENTS) {
-        achievementItemsFound.appendChild(this.generateQuestBadge(quest, quest.condition({battleSpecies, currentBadges})))
+        achievementItemsFound.appendChild(
+          this.generateQuestBadge(quest, quest.condition({battleSpecies, currentBadges, pokedex}))
+        )
       }
 
       const communityItemsDiv = this.$['community-items-found']
       communityItemsDiv.innerHTML = ''
       for (const quest of Q.COMMUNITY_ACHIEVEMENTS) {
-        communityItemsDiv.appendChild(this.generateQuestBadge(quest, quest.condition({battleSpecies, currentBadges})))
+        communityItemsDiv.appendChild(
+          this.generateQuestBadge(quest, quest.condition({battleSpecies, currentBadges, pokedex}))
+        )
       }
     } catch (e) {
       console.error('Cannot get community achievements', e)

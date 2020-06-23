@@ -28,6 +28,10 @@ export interface Quest {
 interface Condition {
   currentBadges: string[]
   battleSpecies: number[] // IDs only
+  pokedex: {
+    kanto: number
+    johto: number
+  }
 }
 
 export interface Achivement {
@@ -111,6 +115,20 @@ export const GLOBAL_QUESTS: Quest[] = [{
 }]
 
 export const ONEP_ACHIEVEMENTS: Achivement[] = [{
+  badge: 'potw-dex-kanto',
+  title: `Oak's Evaluation`,
+  condition: ({pokedex}) => {
+    return pokedex.kanto >= 151
+  },
+  hint: ['Professor Oak wants you to find all the Pokemon in Kanto'],
+}, {
+  badge: 'potw-dex-johto',
+  title: `Elm's Evaluation`,
+  condition: ({pokedex}) => {
+    return pokedex.johto >= 100
+  },
+  hint: ['Professor Elm wants you to find all the Pokemon in Johto'],
+}, {
   badge: 'potw-201-a',
   title: 'The Mysterious Ways of the Unown',
   condition: ({currentBadges}) => {
