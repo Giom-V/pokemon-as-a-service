@@ -208,7 +208,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     <em>${details.pokedex}</em>
     `
   return {
-    html, pokedex
+    html, pokedex, selectedPokemon, duplicates, holdItem
   }
 })
 
@@ -256,6 +256,16 @@ exports.release = functions.https.onCall(async (data, context) => {
   //   throw new functions.https.HttpsError('failed-precondition',
   //         `You are releasing >500 Pokemon at once! This can create issues. See b/148856653.`)
   // }
+
+  // Some cron tasks that manipulate items run at the top of the hour.
+  // It is possible that these override the transaction that runs.
+  // Let's check it.
+  const now = new Date()
+  if (now.getMinutes() < 5) {
+    throw new functions.https.HttpsError('unavailable',
+      'Please try this again at 5 minutes past the hour.')
+  }
+
   const receivedItems = await db.runTransaction(async (t) => {
     const receivedItems = []
     const userDoc = await t.get(db.collection('users').doc(userId))
