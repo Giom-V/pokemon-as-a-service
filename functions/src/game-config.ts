@@ -3,10 +3,11 @@ import * as P from './type-pokemon'
 
 const db = admin.firestore();
 
-export const GROUP_BADGE_ID = 96 // Drowzee
+export const GROUP_BADGE_ID = 97 // Drowzee
 
 export const MAIL_BADGES = {
   'potw-096': 'Drowzee',
+  'potw-097': 'Hypno',
 }
 
 export const BREEDING_CLUB = [
