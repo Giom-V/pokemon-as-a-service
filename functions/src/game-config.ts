@@ -3,7 +3,7 @@ import * as P from './type-pokemon'
 
 const db = admin.firestore();
 
-export const GROUP_BADGE_ID = 97 // Drowzee
+export const GROUP_BADGE_ID = 97 // Hypno
 
 export const MAIL_BADGES = {
   'potw-096': 'Drowzee',
