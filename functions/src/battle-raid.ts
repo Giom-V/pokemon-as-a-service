@@ -843,7 +843,20 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   }
 
   // Mark as in-progress to prevent last-minute submissions
-  await doc.ref.update({ state: IN_PROGRESS })
+  try {
+    await db.runTransaction(async transaction => {
+      const doc = await transaction.get(db.collection('raids').doc(raidId))
+      const raid = doc.data() as DbRaid
+      if (raid.state === COMPLETED) {
+        throw new functions.https.HttpsError('invalid-argument',
+          'This raid already completed. It cannot be started again')
+      }
+      await transaction.update(doc.ref, {state: IN_PROGRESS})
+    })
+  } catch (e) {
+    throw new functions.https.HttpsError('unavailable',
+      'Cannot mark raid as in-progress for some reason: ' + e)
+  }
 
   /// Look at battle-frontier-2.ts
   const players = Object.keys(raid.players).sort()
