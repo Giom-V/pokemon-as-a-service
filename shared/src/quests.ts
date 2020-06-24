@@ -161,7 +161,7 @@ export const COMMUNITY_ACHIEVEMENTS: Achivement[] = [{
         comboCount = 0
       }
     }
-    if (maxCount >= 256) { // Caterpie achievement
+    if (maxCount >= 255) { // Caterpie achievement
       return true
     }
     return false

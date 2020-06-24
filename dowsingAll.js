@@ -154,6 +154,7 @@ const active = [
     // itemGift: 'metalcoat',
     // itemGift: 'dragonscale',
     itemGift: 'upgrade',
+    magnet: true,
 }
 
 // {

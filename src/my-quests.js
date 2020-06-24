@@ -122,7 +122,9 @@ class MyQuests extends PolymerElement {
           <img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media" />
           Donate
         </paper-button>
-        <paper-input id="donate-counter" min="1" type="number">1</paper-input>
+        <br>
+        Donate how many?
+        <paper-input id="donate-counter" min="1" type="number" value="1"></paper-input>
         <span id="donate-current"></span>
       </div>
 

@@ -72,7 +72,7 @@ export const gameConfigLoad = (async () => {
   _sudowoodoArray = sudowoodoArraySnapshot.docs.map(doc => doc.id)
 
   const kecleonArraySnapshot = await db.collection('hiddenItems')
-    .where('encounter', '==', 'potw-185')
+    .where('encounter', '==', P.Kecleon)
     .where('active', '==', true)
     .get()
   _kecleonArray = kecleonArraySnapshot.docs.map(doc => doc.id)

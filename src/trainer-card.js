@@ -185,7 +185,7 @@ class TrainerCard extends PolymerElement {
       this.$['disableRealtime'].checked = this.settings.disableRealtime
     }
 
-    if (this.settings.disableRealtime) {
+    if (this.settings.disableSyncTeams) {
       this.$['disableSyncTeams'].checked = this.settings.disableSyncTeams
     }
 

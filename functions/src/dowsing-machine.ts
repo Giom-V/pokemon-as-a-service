@@ -260,7 +260,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
         return {
           html: `You found a wild ${species}! Looks like it wants to stay with you.<br>
             <img src="${url}" title="${species}" /><br>
-            It is holding a <strong>${magnetTrainIds()[hiddenItem]}</strong>`
+            It is holding a <strong>${magnetTrainIds()[hiddenItem].itemGift}</strong>`
         }
       }
       return {
@@ -381,7 +381,7 @@ function captureMagnetTrainPass(id: string, hiddenItems: string[], items: {[key:
       html: 'You do not have a ticket to board the train.'
     }
   }
-  const itemGift = magnetTrainIds()[id]
+  const {itemGift} = magnetTrainIds()[id]
   if (items[magnetTrainIds()[id]]) {
     items[itemGift]++
   } else {

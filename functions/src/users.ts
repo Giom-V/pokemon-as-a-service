@@ -166,24 +166,24 @@ exports.npc = functions.https.onCall(async (data, context) => {
 });
 
 exports.user_dowsing = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid 
+  const userId = context.auth.uid
 
   const doc = await db.collection('users').doc(userId).get()
   const {hiddenItemsFound} = doc.data()
 
   const hiddenItems = await db.collection('hiddenItems')
     .where('active', '==', true)
-    .where('keyItem', '==', false) // Key Items are now separate
     .get()
 
   const itemsFound = []
 
   hiddenItems.forEach(snapshot => {
     if (hiddenItemsFound.includes(snapshot.id)) {
+      const {badge, keyItem} = snapshot.data()
+      if (keyItem) return // Key Items are now separate
       itemsFound.push({
         id: snapshot.id,
-        badge: snapshot.data().badge,
-        keyItem: snapshot.data().keyItem,
+        badge,
       })
     }
   })
