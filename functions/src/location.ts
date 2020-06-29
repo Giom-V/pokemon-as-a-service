@@ -56,7 +56,11 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   const locationDocPromises: Promise<any>[] = []
   const todaySeason = season(new Date())
   const locationMap = {}
+
   const thunderstormLocations = []
+  const sandstormLocations = []
+  const snowLocations = []
+
   console.log(`Process ${locations.docs.length} weathers during ${todaySeason}`)
   // For each weather, compute its forecast
   locations.docs.forEach(locDoc => {
@@ -68,6 +72,12 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
     const forecast = getForecast(weatherMap)
     if (forecast === 'Thunderstorm') {
       thunderstormLocations.push(locDoc.id)
+    }
+    if (forecast === 'Sandstorm') {
+      sandstormLocations.push(locDoc.id)
+    }
+    if (forecast === 'Snow') {
+      snowLocations.push(locDoc.id)
     }
     console.log(locDoc.id, forecast)
     locationMap[locDoc.id] = {
@@ -85,12 +95,30 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
     // Apply additional logic for niche events
     // Update document
     locationDocPromises.push(
-      db.collection('locations').doc(locDoc.id).update({ forecast, feebas: false })
+      db.collection('locations').doc(locDoc.id).update({
+        forecast,
+        feebas: false,
+        registeel: false,
+        regirock: false,
+        regice: false,
+      })
     )
   })
   const feebasLocation = randomItem(thunderstormLocations)
+  const registeelLocation = randomItem(thunderstormLocations)
+  const regiceLocation = randomItem(snowLocations)
+  const regirockLocation = randomItem(sandstormLocations)
   locationDocPromises.push(
     db.collection('locations').doc(feebasLocation).update({ feebas: true })
+  )
+  locationDocPromises.push(
+    db.collection('locations').doc(registeelLocation).update({ registeel: true })
+  )
+  locationDocPromises.push(
+    db.collection('locations').doc(regiceLocation).update({ regice: true })
+  )
+  locationDocPromises.push(
+    db.collection('locations').doc(regirockLocation).update({ regirock: true })
   )
   await Promise.all(locationDocPromises)
   // Update forecast in a single doc for cache purposes

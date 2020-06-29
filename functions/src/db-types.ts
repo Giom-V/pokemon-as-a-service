@@ -114,4 +114,7 @@ export interface LocationDoc {
   weatherWinter: Map<WeatherType, number>
   forecast: WeatherType // Changes daily
   feebas: boolean // Changes daily
+  regice: boolean // Changes daily
+  regirock: boolean // Changes daily
+  registeel: boolean // Changes daily
 }

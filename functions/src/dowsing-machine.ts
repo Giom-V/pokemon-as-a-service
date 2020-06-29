@@ -14,8 +14,10 @@ import {
   LUGIA,
   HO_OH,
   GS_BALL,
-  SHINY_CHARM
+  SHINY_CHARM,
+  GLOBAL_QUESTS
 } from './quests'
+import * as Q from './quests'
 import {
   sudowoodoArray,
   magnetTrainIds,
@@ -156,8 +158,15 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   return db.runTransaction(async (t) => {
     const user = await t.get(userRef)
-    const {currentBadges, hiddenItemsFound, items, lastPokeball} = user.data();
+    const {hiddenItemsFound, items, lastPokeball, location} = user.data();
+    const currentBadges = user.data().currentBadges.map(badge => Badge.toSimpleString(badge))
     const userJoin = new Date(lastPokeball._seconds * 1000)
+    const locationDoc = (await (async () => {
+      if (location) {
+        return (await db.collection('locations').doc(location).get()).data()
+      }
+      return (await db.collection('locations').doc('US-MTV').get()).data()
+    })()).data()
 
     // Conditional capture
     if (hiddenItem === MEWTWO) {
@@ -183,6 +192,39 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       if (cap) { return cap }
     } else if (kecleonArray().includes(hiddenItem)) {
       const cap = captureKecleon(hiddenItemsFound)
+      if (cap) { return cap }
+    } else if (hiddenItem === Q.GROUDON) {
+      const cap = captureGroudon(userJoin, currentBadges, hiddenItemsFound, locationDoc)
+      if (cap) { return cap }
+    } else if (hiddenItem === Q.KYOGRE) {
+      const cap = captureKyogre(userJoin, currentBadges, hiddenItemsFound, locationDoc)
+      if (cap) { return cap }
+    } else if (hiddenItem === Q.RAYQUAZA) {
+      const cap = captureRayquaza(userJoin, currentBadges, hiddenItemsFound, locationDoc)
+      if (cap) { return cap }
+    } else if (hiddenItem === Q.JIRACHI) {
+      const cap = captureJirachi(userJoin, [], currentBadges)
+      if (cap) { return cap }
+    } else if (hiddenItem === Q.DEOXYS) {
+      const cap = captureDeoxys(userJoin, [], currentBadges)
+      if (cap) { return cap }
+    } else if (hiddenItem === Q.DEOXYS_ATK) {
+      const cap = captureDeoxys(userJoin, [], currentBadges)
+      if (cap) { return cap }
+    } else if (hiddenItem === Q.DEOXYS_DEF) {
+      const cap = captureDeoxys(userJoin, [], currentBadges)
+      if (cap) { return cap }
+    } else if (hiddenItem === Q.DEOXYS_SPE) {
+      const cap = captureDeoxys(userJoin, [], currentBadges)
+      if (cap) { return cap }
+    } else if (hiddenItem === Q.REGICE) {
+      const cap = captureRegice(userJoin, currentBadges, items, locationDoc)
+      if (cap) { return cap }
+    } else if (hiddenItem === Q.REGIROCK) {
+      const cap = captureRegirock(userJoin, currentBadges, items, locationDoc)
+      if (cap) { return cap }
+    } else if (hiddenItem === Q.REGISTEEL) {
+      const cap = captureRegisteel(userJoin, currentBadges, items, locationDoc)
       if (cap) { return cap }
     }
 
@@ -249,6 +291,11 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
             'shrine and land on top. It seems to appreciate your handiwork.'
         }
       }
+      if (hiddenItem === Q.GROUDON) {
+        return {
+          html: `TODO`
+        }
+      }
       if (DITTOS[hiddenItem]) {
         const disguise = DITTOS[hiddenItem]
         return {
@@ -257,10 +304,12 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
         }
       }
       if (magnetTrainIds()[hiddenItem]) {
+        const item = magnetTrainIds()[hiddenItem].itemGift
+        const itemLabel = ITEMS[item].label
         return {
           html: `You found a wild ${species}! Looks like it wants to stay with you.<br>
             <img src="${url}" title="${species}" /><br>
-            It is holding a <strong>${magnetTrainIds()[hiddenItem].itemGift}</strong>`
+            It is holding a <strong>${itemLabel}</strong>`
         }
       }
       return {
@@ -281,6 +330,9 @@ interface RadioQuestion {
 import { haircutBrosArray, radioQuizHiddenIds, radioQuizQuestions } from './game-config'
 import { SHINY_LIST } from './shiny';
 import { Badge } from './badge';
+import { ITEMS } from './items-list'
+import { captureKyogre, captureGroudon, captureRayquaza, captureJirachi, captureDeoxys, captureRegice, captureRegirock, captureRegisteel } from './secret-quests'
+import { Quagsire } from './type-pokemon'
 
 const foundHiddenItem = async (userId: string, hiddenItem: string) => {
   console.log('Found hidden item', hiddenItem)
@@ -318,7 +370,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
 
 const oneWeekAgo = new Date(new Date().getTime() - 1000 * 60 * 60 * 24 * 7)
 
-interface OptCapt {
+export interface OptCapt {
   html: string
 }
 
@@ -375,14 +427,14 @@ function captureMew(join: Date, badges: string[], hiddenItems: string[]): OptCap
 
 function captureMagnetTrainPass(id: string, hiddenItems: string[], items: {[key:string]: number}): OptCapt | void {
   // Pokedoll/Magnet train pass
-  if (!hiddenItems.includes(MAGNETTRAIN_PASS)) {
+  if (!hiddenItems.includes(POKEDOLL)) {
     // You do not have the train pass
     return {
       html: 'You do not have a ticket to board the train.'
     }
   }
   const {itemGift} = magnetTrainIds()[id]
-  if (items[magnetTrainIds()[id]]) {
+  if (items[itemGift]) {
     items[itemGift]++
   } else {
     items[itemGift] = 1
@@ -590,9 +642,14 @@ exports.quest_donate = functions.https.onCall(async (data, context) => {
     if (items.pokeball < donations) {
       throw new functions.https.HttpsError('invalid-argument', 'You are donating too much')
     }
-    items.pokeball -= donations
     let {shinyMewtwo} = globalDoc.data()
-    shinyMewtwo += donations
+    const total = GLOBAL_QUESTS[0].count
+    if (shinyMewtwo > total) {
+      throw new functions.https.HttpsError('invalid-argument', 'The goal has already been met!')
+    }
+    const toDonate = Math.min(total - shinyMewtwo, donations)
+    items.pokeball -= toDonate
+    shinyMewtwo += toDonate
     transaction.update(globalDoc.ref, {shinyMewtwo})
     transaction.update(user.ref, {items})
     return shinyMewtwo

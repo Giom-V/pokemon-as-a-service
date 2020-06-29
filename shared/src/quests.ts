@@ -14,6 +14,21 @@ export const BEAD_MAIL = 'hDcDXWmJgszg2w01NsYT'
 export const LUGIA = 'nYMmUHukrSWQA6dKVhT9'
 export const HO_OH = 'acEfMaNcEAbk3ZHOUJUn'
 export const GS_BALL = 'uKy8bueq7RfB2Ia6akfq'
+
+export const RED_ORB = 'JuCHMym4GZdwCHJeq9bw'
+export const GROUDON = 'vf0sLO0DvvXFDvb23mlf'
+export const BLUE_ORB = 'VGYhxusMAeeqQHuOW3Ew'
+export const KYOGRE = 'oscgmHCCtAgoVD15KG1e'
+export const RAYQUAZA = 'KT67Urw7EtzXitZ4KFa0'
+export const JIRACHI = 'BZNDy1Hccc6xO03MdStA'
+export const DEOXYS = 'Xv1vMdFBFFqitJNgmPrU'
+export const DEOXYS_ATK = 'BillPRwi517H2SsXdXk6'
+export const DEOXYS_DEF = 'aCSab2jD3CkpIKUqmMp7'
+export const DEOXYS_SPE = 'xdDzQkmHNctK2tLbGwd7'
+export const REGICE = 'ggJHm8iE2YI0bxlyXxjo'
+export const REGIROCK = '4rIca77rI58p349pgWEK'
+export const REGISTEEL = 'u77F1gEHfRe5kbMN5hP5'
+
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
 export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
@@ -23,6 +38,10 @@ export interface Quest {
   badge: string
   title: string
   hint: string[]
+}
+
+export interface GlobalQuest extends Quest {
+  count: number
 }
 
 interface Condition {
@@ -107,10 +126,11 @@ export const POKEDEX_QUESTS: Quest[] = [{
   hint: ['You will receive this charm when you have registered every Pokemon in your Pokedex.']
 }]
 
-export const GLOBAL_QUESTS: Quest[] = [{
+export const GLOBAL_QUESTS: GlobalQuest[] = [{
   docId: 'notavailable',
   badge: 'potw-150-shiny',
   title: 'Shiny Mewtwo Raids',
+  count: 500_000,
   hint: ['A global pot of 500,000 Pokeballs will unlock a day of Shiny Mewtwo raids.']
 }]
 
