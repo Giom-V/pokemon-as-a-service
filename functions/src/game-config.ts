@@ -60,7 +60,7 @@ export const magnetTrainIds = () => {
   if (!Object.keys(_magnetTrainIds).length) {
     throw new Error('Functions have not fully loaded keys')
   }
-  return _magnetTrainIds
+  return _magnetTrainIds as {[key: string]: {itemGift: string}}
 }
 
 // Initialize constants when functions first load
