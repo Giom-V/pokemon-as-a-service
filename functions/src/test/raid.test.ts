@@ -7,6 +7,7 @@ const boss = 'potw-001'
 const host = 'placeholder'
 const location = 'US-MTV'
 const locationLabel = 'Mountain View'
+const locationWeather = 'Rain'
 
 const emptyRaid = () => {
   const raid: DbRaid = {
@@ -14,6 +15,7 @@ const emptyRaid = () => {
     host,
     location,
     locationLabel,
+    locationWeather,
     playerList: [],
     timestamp: undefined,
     rating: 1,

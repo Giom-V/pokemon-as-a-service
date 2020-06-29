@@ -8,6 +8,7 @@ import { Movepool, BUFF_STAT } from '../battle/movepool';
 import { Inventory } from '../battle/inventory';
 import { AbilityDex } from '../battle/ability';
 import { Pokemon, Field } from '../battle/types'
+import { Weathers } from '../battle/weather';
 
 const MAGIKARP: Pokemon = {
   species: 'Magikarp',
@@ -182,6 +183,7 @@ test('Test attack flow - Items', t => {
   golem.heldItem = {...Inventory.chilan}
   const field: Field = {
     naturePower: 'Normal',
+    weather: Weathers.Cloudy,
     trickRoom: false
   }
   const tackle = {...Movepool.Tackle}
@@ -213,6 +215,7 @@ test('Test attack flow - Move effect', t => {
   const stringShot = {...Movepool['String Shot']}
   const field: Field = {
     naturePower: 'Normal',
+    weather: Weathers.Cloudy,
     trickRoom: false
   }
   
@@ -229,6 +232,7 @@ test('Test attack flow - No effect', t => {
   const golem = {...GOLEM}
   const field: Field = {
     naturePower: 'Normal',
+    weather: Weathers.Cloudy,
     trickRoom: false
   }
   const spark = {...Movepool.Spark}
@@ -243,6 +247,7 @@ test('Test attack flow - Miss', t => {
   const golem = {...GOLEM}
   const field: Field = {
     naturePower: 'Normal',
+    weather: Weathers.Cloudy,
     trickRoom: false
   }
   const noop = {...Movepool.Noop}
@@ -257,6 +262,7 @@ test('Stat buffing and clamps', t => {
   const golem = {...GOLEM}
   const field: Field = {
     naturePower: 'Normal',
+    weather: Weathers.Cloudy,
     trickRoom: false
   }
 
@@ -276,4 +282,43 @@ test('Stat buffing and clamps', t => {
   const waterfall = {...Movepool.Waterfall}
   attack(magikarp, golem, waterfall, field, 'Your')
   t.is(golem.currentHp, 0, 'Golem did not faint!')
+})
+
+test('Solar Beam instant', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const field: Field = {
+    naturePower: 'Normal',
+    weather: Weathers["Heat Wave"],
+    trickRoom: false
+  }
+
+  const solarBeam = {...Movepool["Solar Beam"]}
+  attack(magikarp, golem, solarBeam, field, 'Your')
+  t.not(golem.currentHp, golem.totalHp, 'Golem did not take damage!')
+})
+
+test('Weather activation', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const field: Field = {
+    naturePower: 'Normal',
+    weather: Weathers.Sandstorm,
+    trickRoom: false
+  }
+  field.weather.onActivation([magikarp, golem])
+  t.is(golem.spDefense, 1.5, 'Golem did not get a sandstorm boost!')
+})
+
+test('Weather damage', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const field: Field = {
+    naturePower: 'Normal',
+    weather: Weathers.Sandstorm,
+    trickRoom: false
+  }
+  field.weather.onTurnEnd([magikarp, golem])
+  t.is(golem.currentHp, golem.totalHp, 'Golem did took sandstorm damage!')
+  t.not(magikarp.currentHp, magikarp.totalHp, 'Magikarp did not take sandstorm damage!')
 })
