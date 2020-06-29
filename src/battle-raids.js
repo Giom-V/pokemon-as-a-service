@@ -293,7 +293,7 @@ class BattleRaids extends PolymerElement {
       <div class="card" id="join">
         <img class="classified" src="{{bossSprite}}" /><br>
         <small>{{stars}} &emsp; &emsp; <b>Type</b>: {{types}}</small><br>
-        <small>You are in {{location}}</small><br>
+        <small>You are in {{location}}. The weather is {{weather}}.</small><br>
         <small>Hosted by {{host}}@</small><br>
         <small>Expires at
           <time class="underline" datetime="{{expireDateIso}}">
@@ -600,6 +600,7 @@ class BattleRaids extends PolymerElement {
         this.stars = '☆'.repeat(this.rating)
 
         this.location = data.locationLabel
+        this.weather = data.locationWeather || 'Sunny'
         this.playerArray = Object.values(data.players).map(player => ({
           ...player,
           speciesImg: Sprite.pkmn(player.species),
@@ -790,7 +791,12 @@ class BattleRaids extends PolymerElement {
     this.wishsprite = Sprite.item('wishingpiece')
     this.pokeball = Sprite.item('pokeball')
 
-    for (let i = 1; i <= 5; i++) {
+    const legendaryRaidDate = new Date()
+    // Only on July 1st UTC
+    const supportLegendaryRaid = legendaryRaidDate.getUTCMonth() === 6 &&
+      legendaryRaidDate.getUTCDate() === 1
+    const maxRaidRating = supportLegendaryRaid ? 6 : 5
+    for (let i = 1; i <= maxRaidRating; i++) {
       this.$[`raid-create-${i}`].onclick = async () => {
         document.getElementById('raid-dialog').open()
         // In cooldown or through wishing piece?

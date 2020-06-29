@@ -10,6 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
+import './hp-bar'
 import * as Sprite from './sprites.js'
 import { BATTLE_TIERS } from './battle-tiers.js'
 import { ITEMS } from './items-list.js';
@@ -53,15 +54,8 @@ class BattleStadium extends PolymerElement {
           font-weight: bold;
         }
 
-        #match-species, #hpbar-species {
-          margin-right: 300px;
-        }
-
-        #hpbar-species, #hpbar-opponent {
-          display: inline-block;
-          border: solid 1px #555;
-          width: 48px;
-          height: 6px;
+        .opposing-side {
+          padding-left: 300px;
         }
 
         #hp-species, #hp-opponent {
@@ -128,9 +122,17 @@ class BattleStadium extends PolymerElement {
             eligible Pokemon may change. At some point we should make this list available.
         </p>
 
+        <template is="dom-if" if="[[userLocation]]">
+          <p>
+            You are currently in <b>[[locationsLabel]]</b>.
+            The weather is <b>[[locationsForecast]]</b>.<br>
+          </p>
+        </template>
+
         <paper-radio-group selected="Traditional" id="tiers">
           <paper-radio-button name="Traditional">Traditional</paper-radio-button>
           <paper-radio-button name="Red Cup">Red Cup</paper-radio-button>
+          <paper-radio-button name="Emerald Cup">Emerald Cup</paper-radio-button>
           <paper-radio-button name="Tiny Cup">Tiny Cup</paper-radio-button>
         </paper-radio-group>
 
@@ -154,15 +156,22 @@ class BattleStadium extends PolymerElement {
         <h1>Match Results</h1>
         <div id="match-spoiler"></div>
         <div id="match-prize"></div>
-        <div id="hpbar-species">
-          <div id="hp-species"></div>
-        </div>
-        <div id="hpbar-opponent">
-          <div id="hp-opponent"></div>
-        </div>
-        <br>
-        <img class="badge" id="match-species" />
-        <img class="badge" id="match-opponent" />
+
+        <table><tr>
+        <td>
+          <template is="dom-repeat" items="{{battleSpecies}}">
+            <hp-bar hp="{{item.hp}}"></hp-bar><br>
+            <img class="badge" src="{{item.sprite}}" />
+          </template>
+        </td>
+        <td class="opposing-side">
+          <template is="dom-repeat" items="{{battleOpponents}}">
+            <hp-bar hp="{{item.hp}}"></hp-bar><br>
+            <img class="badge" src="{{item.sprite}}" />
+          </template>
+        </td>
+        </tr></table>
+
         <div id="match-log"></div>
         <span id="match-record"></span>
         <paper-button raised id="match-reset">Reset</paper-button>
@@ -193,6 +202,35 @@ class BattleStadium extends PolymerElement {
     this.$['leaderboard'].style.display = 'none'
     this.loadLeaderboard()
     this.$['my-record'].style.display = 'inline-block'
+
+    // Locations
+    if (document.querySelector('my-app').$['page-trainer'].locations &&
+        document.querySelector('my-app').$['page-trainer'].locations.length) {
+      // Get locations already loaded locally
+      this.locations = document.querySelector('my-app').$['page-trainer'].locations
+      this.userLocation = document.querySelector('my-app').$['page-trainer'].userLocation
+      this.currentLocation = this.locations.filter(loc => loc.key === this.userLocation)[0]
+      this.locationsLabel = this.currentLocation.label
+      this.locationsForecast = this.currentLocation.forecast
+      this.season = document.querySelector('my-app').$['page-trainer'].season
+      this.eventsString = document.querySelector('my-app').$['page-trainer'].eventsString
+      this.set('locations', this.locations)
+    } else if (this.locations === undefined) {
+      // Do it manually
+      firebase.functions().httpsCallable('location_list')().then(res => {
+        this.locations = res.data.locations
+        this.userLocation = data.location
+        this.currentLocation = this.locations.filter(loc => loc.key === this.userLocation)[0]
+        this.locationsLabel = this.currentLocation.label
+        this.locationsForecast = this.currentLocation.forecast
+        this.season = res.data.season
+        this.eventsString = Object.entries(res.data.events)
+          .filter(([k, v]) => v)
+          .map(([k, v]) => k)
+          .join(', ')
+        this.set('locations', this.locations)
+      })
+    }
   }
 
   performBattle() {
@@ -242,21 +280,14 @@ class BattleStadium extends PolymerElement {
         this.$['match-prize'].innerHTML = ''
       }
 
-      this.$['hp-species'].style.width = `${Math.max(res.data.match.playerHps[0], 0) * 48}px`
-      if (res.data.match.trainerHp < 0.25) {
-        this.$['hp-species'].style.backgroundColor = 'red'
-      } else if (res.data.match.trainerHp < 0.5) {
-        this.$['hp-species'].style.backgroundColor = 'orange'
-      }
-      this.$['hp-opponent'].style.width = `${Math.max(res.data.match.opponentHps[0], 0) * 48}px`
-      if (res.data.match.targetHp < 0.25) {
-        this.$['hp-opponent'].style.backgroundColor = 'red'
-      } else if (res.data.match.targetHp < 0.5) {
-        this.$['hp-opponent'].style.backgroundColor = 'orange'
-      }
+      const battleSpecies = res.data.species.map((species, i) =>
+        ({sprite: Sprite.pkmn(species), hp: res.data.match.playerHps[i]}))
+      this.set('battleSpecies', battleSpecies)
 
-      this.$['match-species'].src = Sprite.pkmn(res.data.species[0])
-      this.$['match-opponent'].src = Sprite.pkmn(res.data.opponent[0])
+      const battleOpponents = res.data.opponent.map((species, i) =>
+        ({sprite: Sprite.pkmn(species), hp: res.data.match.opponentHps[i]}))
+      this.set('battleOpponents', battleOpponents)
+
       this.$['match-log'].innerText = res.data.match.msg.join('\n')
       if (res.data.record) {
         this.$['match-record'].style.display = 'block'
@@ -371,13 +402,16 @@ class BattleStadium extends PolymerElement {
       this.populateLeaderboardTier(tier)
     }
 
+    this.$.pokemon.multiple = true // Emerald tier
+    this.$.bag.multiple = true // Emerald tier
+
     this.$['toggle-practice'].onclick = () => {
       if (this.$['toggle-practice'].checked) {
         this.$.pokemon.multiple = true
         this.$.bag.multiple = true
       } else {
-        this.$.pokemon.multiple = false
-        this.$.bag.multiple = false
+        this.$.pokemon.multiple = true // Emerald tier
+        this.$.bag.multiple = true // Emerald tier
       }
     }
 
