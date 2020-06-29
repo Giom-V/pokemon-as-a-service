@@ -11,7 +11,7 @@ export const MAIL_BADGES = {
 }
 
 export const BREEDING_CLUB = [
-  P.Tyrogue, P.Elekid
+  P.Dratini, P.Charmander
 ]
 
 let _sudowoodoArray = []
