@@ -49,7 +49,10 @@ export const typeMultiplier = (target: Pokemon, type: Pkmn.Type): TypeMultiplier
   }
 }
 
-export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Field, prefix: 'Your' | 'Opposing'): Log {
+export function attack(
+  caster: Pokemon, target: Pokemon, move: Move,
+  field: Field, prefix: 'Your' | 'Opposing'
+): Log {
   const log = newLog()
   if (caster.currentHp <= 0) return log // Pokemon fainted. Exit now.
   if (!target) {
@@ -68,7 +71,7 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
     log.push(targetItem.onTargetMove(caster, target, move, target.heldItemConsumed))
   }
   if (field.weather) {
-    log.push(field.weather.onCasterMove(caster, target))
+    log.push(field.weather.onCasterMove(caster, target, move))
   }
   if (caster.status) {
     caster.status.turnsActive++
@@ -85,7 +88,7 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
     log.push(casterAbility.onMoveUsed(caster, move))
   }
 
-  log.push(move.onBeforeMove(caster, target, move))
+  log.push(move.onBeforeMove(caster, target, move, field))
 
   if (move.failed) return log // No-op. Exit now.
 
@@ -130,7 +133,7 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move, field: Fiel
   }
 
   target.moves.lastMove = move.name
-  log.push(move.onAfterMove(caster, target, move, adjustedDmg))
+  log.push(move.onAfterMove(caster, target, move, adjustedDmg, field))
   if (targetItem && !target.heldItemConsumed && targetItem.onAfterTargetMove) {
     log.push(targetItem.onAfterTargetMove(caster, target, move, target.heldItemConsumed))
   }
@@ -198,7 +201,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     return validTargets[0]
   })()
 
-  if (pos === 'PRIMARY') {
+  if (pos === 'PRIMARY' || !caster.moveSecondary) {
     console.log(caster.species, caster.movePrimary)
     const move = (() => {
       if (options && options.moveLogic) {
@@ -345,16 +348,28 @@ export interface BattleOptions {
 }
 
 const MATCH_MAX_LENGTH = 30
-export function execute(players: Pokemon[], opponents: Pokemon[], options?: BattleOptions): ExecuteLog {
+export function execute(
+  players: Pokemon[], opponents: Pokemon[],
+  options: BattleOptions, weatherEffect: WeatherType
+): ExecuteLog {
   const log = newLog() as ExecuteLog
   log.playerHeldItemsConsumed = []
 
   let continueMatch = true
   let turnCount = 0
+  const weather = (() => {
+    if (Weathers[weatherEffect]) {
+      return Weathers[weatherEffect]
+    }
+    return Weathers.Cloudy // Generic
+  })()
   const field: Field = {
     naturePower: 'Grass',
+    weather,
     trickRoom: false
   }
+
+  log.push(weather.onActivation([...players, ...opponents]))
 
   for (const pkmn of players) {
     if (pkmn.ability) {
@@ -464,7 +479,11 @@ import * as Pkmn from './pokemon'
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 
-async function matchup(players: string[], heldItems: string[], opponents: string[], oppoHeld: string[]): Promise<ExecuteLog> {
+async function matchup(
+  players: string[], heldItems: string[],
+  opponents: string[], oppoHeld: string[],
+  weatherEffect: WeatherType
+): Promise<ExecuteLog> {
 
   const playerPokemon = players.map((id, index) => {
     const data = {...Pkmn.get(id)} as PokemonDoc
@@ -480,7 +499,7 @@ async function matchup(players: string[], heldItems: string[], opponents: string
           return Movepool[data.move] || Movepool.Tackle
         }
       })(),
-      moveSecondary: Movepool[data.moveSupport] || Movepool.Splash,
+      moveSecondary: Movepool[data.moveSupport],
       heldItem: Inventory[heldItems[index]],
       heldItemKey: heldItems[index],
       heldItemConsumed: false,
@@ -507,7 +526,7 @@ async function matchup(players: string[], heldItems: string[], opponents: string
           return Movepool[data.move] || Movepool.Tackle
         }
       })(),
-      moveSecondary: Movepool[data.moveSupport] || Movepool.Splash,
+      moveSecondary: Movepool[data.moveSupport],
       heldItem: Inventory[oppoHeld[index]],
       heldItemConsumed: false,
       heldItemTotallyConsumed: false,
@@ -518,7 +537,7 @@ async function matchup(players: string[], heldItems: string[], opponents: string
     }
     return pkmn
   })
-  return execute(playerPokemon, opponentPokemon)
+  return execute(playerPokemon, opponentPokemon, undefined, weatherEffect)
 }
 
 // DEPRECATED LIST - but keep numbers
@@ -562,7 +581,7 @@ const PRIZES_TYPE_ITEMS = [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B]
 export const PRIZES_TMS_RB: ItemId[] = [
   'tm-Hyper Beam', 'tm-Ice Punch', 'tm-Thunder Punch', 'tm-Fire Punch',
   'tm-Dream Eater', 'tm-Snore', 'tm-Tri Attack', 'tm-Double-Edge',
-  'tm-Dragon Rage', /*'tm-Dig', */
+  'tm-Dragon Rage', 'tm-Dig',
   'tm-Bide', 'tm-Bubble Beam', 'tm-Thunderbolt', 'tm-Mega Drain',
   'tm-Sludge', 'tm-Psywave', 'tm-Fire Blast', 'tm-Earthquake',
   'tm-Egg Bomb',
@@ -595,7 +614,7 @@ export const PRIZES_TRS_RSE: ItemId[] = [
 
 export const PRIZES_TREASURE: ItemId[] = [
   'bigmushroom', 'bigpearl', 'nugget', 'redshard', 'greenshard', 'blueshard',
-  'yellowshard', 'heartscale',
+  'yellowshard', 'heartscale', 'shoalsalt', 'shoalshell',
 ]
 
 export const PRIZES_RAIDS_1: ItemId[] = [
@@ -655,6 +674,7 @@ const PRIZES = [{
     ...PRIZES_TMS_RSE]
 }]
 
+import {BLUE_ORB, RED_ORB} from './quests'
 const BATTLE_RULES = {
   Traditional: {
     PokemonSlots: 1
@@ -662,9 +682,16 @@ const BATTLE_RULES = {
   'Red Cup': {
     PokemonSlots: 1
   },
-  /*'Emerald Cup': {
+  'Emerald Cup': {
     PokemonSlots: 2,
-  },*/
+    Gift: [{
+      label: 'redorb',
+      giftId: RED_ORB
+    }, {
+      label: 'blueorb',
+      giftId: BLUE_ORB
+    }]
+  },
   'Tiny Cup': {
     PokemonSlots: 1
   },
@@ -690,13 +717,16 @@ interface BattleStadiumRequest {
 
 exports.battle_stadium = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
-  const {species, heldItems, tier, practice}: BattleStadiumRequest = data
+  const {heldItems, tier, practice}: BattleStadiumRequest = data
+  let {species}: BattleStadiumRequest = data
 
   const userRef = db.collection('users').doc(userId)
   let {
     battleStadiumRecord,
     items,
     currentBadges,
+    location,
+    hiddenItemsFound,
   } = await db.runTransaction(async transaction => {
     const userDoc = await transaction.get(userRef)
     const userData = userDoc.data() as UserDoc
@@ -722,7 +752,14 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('failed-precondition',
         `Tier ${tier} does not seem to exist`)
   }
- 
+
+  const SLICE = BATTLE_RULES[tier].PokemonSlots
+
+  if (species.length < SLICE) {
+    throw new functions.https.HttpsError('not-found',
+      `Battles require ${SLICE} Pokemon to be selected in the ${tier}.`)
+  }
+
   for (const pkmn of species) {
     const simple = Badge.toSimpleString(pkmn)
     if (!BATTLE_TIERS[tier].includes(simple)) {
@@ -745,13 +782,13 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   const {opponent, oppoHeldItems} = await (async () => {
     if (practice) {
       // FIXME at some point improve the slicing
-      if (species.length < 2) {
+      if (species.length < SLICE * 2) {
         throw new functions.https.HttpsError('not-found',
           'Practice battles now require you to select both your Pokemon and ' +
           'your opponent from your collection.')
       }
-      const opponent = [species[1]]
-      const oppoHeldItems = [heldItems[1]]
+      const opponent = [...species.slice(SLICE)]
+      const oppoHeldItems = [...heldItems.slice(SLICE)]
       return {opponent, oppoHeldItems}
     } else {
         const querySnapshot = await db.collection('battleStadium')
@@ -780,12 +817,23 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     }
   })()
 
+  // Slice species
+  species = species.slice(0, SLICE)
 
   console.log('Matchup', species, 'v', opponent)
-  const SLICE = BATTLE_RULES[tier].PokemonSlots
+  const weatherEffect = await (async () => {
+    if (!location) {
+      return 'Cloudy'
+    }
+    const locationDoc = await db.collection('locations').doc(location).get()
+    const {forecast} = locationDoc.data()
+    return forecast
+  })()
+
   const match = await matchup(
     species.slice(0, SLICE), heldItems,
-    opponent.slice(0, SLICE), oppoHeldItems
+    opponent.slice(0, SLICE), oppoHeldItems,
+    'Cloudy', /* weatherEffect */
   )
   console.log('Match result', match.msg)
   if (practice) {
@@ -834,44 +882,62 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     })
   }
 
-  let prize
-  if (match.result === RESULT_PLAYER_VICTORY) {
-    // Award a prize to the user based on their total win count
-    let userWins = battleStadiumRecord[RESULT_PLAYER_VICTORY]
-    // Check if amulet coin is being used
-    if (heldItems.includes('amuletcoin')) {
-      userWins *= 2
-    }
-
-    for (const prizeTier of PRIZES) {
-      if (userWins >= prizeTier.wins) {
-        prize = randomItem(prizeTier.items)
-        console.log(`${battleRef.id} ${userId} ${userWins} => ${prize} for ${prizeTier.wins}`)
+  const prize = (() => {
+    if (match.result === RESULT_PLAYER_VICTORY) {
+      if (BATTLE_RULES[tier].Gift) {
+        const filteredGifts = BATTLE_RULES[tier].Gift.filter(gift =>
+          !hiddenItemsFound.includes(gift.giftId))
+        if (filteredGifts.length > 0) {
+          return filteredGifts[0]
+        }
+      }
+      // Award a prize to the user based on their total win count
+      let userWins = battleStadiumRecord[RESULT_PLAYER_VICTORY]
+      // Check if amulet coin is being used
+      if (heldItems.includes('amuletcoin')) {
+        userWins *= 2
+      }
+  
+      for (const prizeTier of PRIZES) {
+        if (userWins >= prizeTier.wins) {
+          console.log(`${battleRef.id} ${userId} ${userWins} => ${prize} for ${prizeTier.wins}`)
+          return randomItem(prizeTier.items)
+        }
       }
     }
-  }
+  })()
   await db.runTransaction(async (transaction) => {
     const user = await transaction.get(userRef)
-    const {items} = user.data()
-    // Double the reward with an Amulet Coin
-    if (heldItems.includes('amuletcoin')) {
-      if (prize) {
-        if (items[prize] && items[prize] > 0) {
-          items[prize] += 2
-        } else {
-          items[prize] = 2
-        }
+    if (!ITEMS[prize]) {
+      const {hiddenItemsFound} = user.data()
+      if (prize === 'redorb') {
+        hiddenItemsFound.push(RED_ORB)
+      } else if (prize === 'blueorb') {
+        hiddenItemsFound.push(BLUE_ORB)
       }
+      await transaction.update(user.ref, { battleStadiumRecord, hiddenItemsFound })
     } else {
-      if (prize) {
-        if (items[prize] && items[prize] > 0) {
-          items[prize]++
-        } else {
-          items[prize] = 1
+      const {items} = user.data()
+      // Double the reward with an Amulet Coin
+      if (heldItems.includes('amuletcoin')) {
+        if (prize) {
+          if (items[prize] && items[prize] > 0) {
+            items[prize] += 2
+          } else {
+            items[prize] = 2
+          }
+        }
+      } else {
+        if (prize) {
+          if (items[prize] && items[prize] > 0) {
+            items[prize]++
+          } else {
+            items[prize] = 1
+          }
         }
       }
+      await transaction.update(user.ref, { battleStadiumRecord, items })
     }
-    await transaction.update(user.ref, { battleStadiumRecord, items })
   })
   try {
     battleEntry['docId'] = battleRef.id
@@ -972,8 +1038,11 @@ import { Movepool } from './battle/movepool'
 import { Inventory } from './battle/inventory'
 import { BATTLE_TIERS } from './battle-tiers'
 import { _objectWithOptions } from 'firebase-functions/lib/providers/storage'
-import { UserDoc } from './db-types'
+import { UserDoc, WeatherType } from './db-types'
 import { User } from 'actions-on-google/dist/service/actionssdk/conversation/user'
+import { Weathers } from './battle/weather'
+import { GLOBAL_QUESTS } from './quests'
+import { ITEMS } from './items-list'
 exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, response) => {
   Utils.middleware(response)
   const leaderboards = await db.collection('battleStadium').doc('record').get()

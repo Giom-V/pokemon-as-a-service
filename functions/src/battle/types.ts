@@ -1,4 +1,5 @@
 import { Type } from "../pokemon"
+import { WeatherEvent } from "./weather"
 
 export interface PokemonDoc {
   species: string
@@ -28,7 +29,7 @@ export interface Pokemon extends PokemonDoc {
   status?: Status
   tempStatus?: Status // Things like Flinch aren't permanent in the same way
   movePrimary: Move | Move[]
-  moveSecondary: Move
+  moveSecondary?: Move
   fainted: boolean
   moves: {
     lastMove: string
@@ -71,8 +72,8 @@ export interface Move {
   attackKey: 'attack' | 'spAttack'
   defenseKey: 'defense' | 'spDefense'
   failed?: boolean // Set `failed` to true if move will fail somehow
-  onBeforeMove: (caster: Pokemon, target: Pokemon, move: Move) => Log
-  onAfterMove: (caster: Pokemon, target: Pokemon, move: Move, damage: number) => Log
+  onBeforeMove: (caster: Pokemon, target: Pokemon, move: Move, field: Field) => Log
+  onAfterMove: (caster: Pokemon, target: Pokemon, move: Move, damage: number, field: Field) => Log
 }
 
 export interface Item {
@@ -80,17 +81,8 @@ export interface Item {
   onBattleStart: (caster: Pokemon, target: Pokemon, consumed: boolean) => Log
   onCasterMove:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean) => Log
   onTargetMove:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean) => Log
-  onAfterTargetMove?:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean) => Log
+  onAfterTargetMove?:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean, damage: number) => Log
   onTurnEnd:     (caster: Pokemon, consumed: boolean) => Log
-}
-
-interface WeatherEvent {
-  name: string
-  turnsActive: number
-  onActivation:   (caster: Pokemon, target: Pokemon) => Log
-  onDeactivation: (caster: Pokemon, target: Pokemon) => Log
-  onCasterMove:   (caster: Pokemon, target: Pokemon) => Log
-  onTurnEnd:      (battlers: Pokemon[]) => Log
 }
 
 export interface Status {
@@ -115,7 +107,7 @@ export interface Ability {
 
 export interface Field {
   trickRoom: boolean
-  weather?: WeatherEvent
+  weather: WeatherEvent
   terrain?: never
   naturePower: Type
 }

@@ -16,6 +16,7 @@ export interface DbRaid {
   result?: number
   location: string
   locationLabel: string
+  locationWeather: WeatherType
   log?: string
   state: number
   shinyCharm?: boolean
@@ -34,7 +35,7 @@ import { randomItem } from './utils'
 import { Badge } from './badge';
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
-import { UserDoc, LocationDoc, PokemonDoc } from './db-types';
+import { UserDoc, LocationDoc, PokemonDoc, WeatherType } from './db-types';
 import { SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './quests';
 import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
@@ -91,9 +92,9 @@ const bosses = [
   }, {
     species: `${P.Swampert}-var1`,
   }, {
-    species: 'potw-139-var1', // Omastar
+    species: `${P.Cradily}-var1`,
   }, {
-    species: 'potw-141-var1', // Kabutops
+    species: `${P.Armaldo}-var1`,
   }],
   /* 4-Star */
   [{
@@ -120,6 +121,10 @@ const bosses = [
     species: 'potw-010', // Caterpie
     novelMoves: ['Electroweb']
   } */],
+  /* 6-Star */
+  [{
+    species: `${P.Mewtwo}-shiny-var1`
+  }]
 ]
 
 const regionBoss = {
@@ -277,7 +282,12 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
           `You cannot create a ${rating}-star raid`)
     }
   } else {
-    if (rating < 1 || rating > 5) {
+    const legendaryRaidDate = new Date()
+    // Only on July 1st UTC
+    const supportLegendaryRaid = legendaryRaidDate.getUTCMonth() === 6 &&
+      legendaryRaidDate.getUTCDate() === 1
+    const maxRaidRating = supportLegendaryRaid ? 6 : 5
+    if (rating < 1 || rating > maxRaidRating) {
       throw new functions.https.HttpsError('failed-precondition',
           `You, yes you specifically, cannot create a ${rating}-star raid`)
     }
@@ -321,6 +331,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     boss: boss.species,
     location: hostLocation,
     locationLabel: location.label,
+    locationWeather: location.forecast,
     shinyCharm: hostData.hiddenItemsFound.includes(SHINY_CHARM),
     state: CREATED
   }
@@ -358,9 +369,6 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
       } else if (timeDiff < cooldown && hasWishingPieces) {
         // Wishing piece deduction behavior
         items.wishingpiece -= rating
-      } else if (!hasWishingPieces) {
-        throw new functions.https.HttpsError('failed-precondition', 
-          `You cannot create this raid as you do not have enough wishing pieces.`)
       } // Else we are in the cooldown period
     }
 
@@ -400,7 +408,7 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
 
   const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
   if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
-    await doc.ref.update({ state: EXPIRED })
+    // await doc.ref.update({ state: EXPIRED })
     throw new functions.https.HttpsError('failed-precondition',
       'This raid has expired')
   }
@@ -467,7 +475,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   }
   const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
   if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
-    await doc.ref.update({ state: EXPIRED })
+    // await doc.ref.update({ state: EXPIRED })
     throw new functions.https.HttpsError('failed-precondition',
       'This raid has expired')
   }
@@ -602,7 +610,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   return raid.players[userId]
 })
 
-async function matchup(players: string[], heldItems: string[], opponent: string, rating: number): Promise<ExecuteLog> {
+async function matchup(players: string[], heldItems: string[], opponent: string, rating: number, weather: WeatherType): Promise<ExecuteLog> {
 
   const playerPokemon = players.map((id, index) => {
     const data = {...Pkmn.get(id)} as PokemonDoc
@@ -757,7 +765,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       return randomItem(targets)
     }
   }
-  return execute(playerPokemon, [opponentPokemon], options)
+  return execute(playerPokemon, [opponentPokemon], options, weather)
 }
 
 // [star count]: ['prize 1', 'prize 2']
@@ -863,9 +871,10 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
     .map(key => raid.players[key].species)
   const playerItems = Object.keys(raid.players).sort()
     .map(key => raid.players[key].item)
+  const weather = raid.locationWeather
 
   // Run the battle
-  const result = await matchup(players, playerItems, raid.boss, raid.rating)
+  const result = await matchup(players, playerItems, raid.boss, raid.rating, 'Cloudy' /* weather */)
 
   // Mark as completed to prevent repeatedly running raid past this point
   try {
