@@ -161,14 +161,16 @@ const expcandy = (levelMultiplier, stage) => {
 
 const daycareItems: ItemMap = {
   seaincense: (speciesId) => {
-    if (speciesId === 'potw-183' || speciesId === 'potw-184') {
-      return {speciesId: 'potw-298', itemConsumed: false}
+    const id = Badge.toSimpleString(speciesId)
+    if (id === P.Marill || id === P.Azumarill) {
+      return {speciesId: P.Azurill, itemConsumed: false}
     }
     return {itemConsumed: false}
   },
   laxincense: (speciesId) => {
-    if (speciesId === 'potw-202') {
-      return {speciesId: 'potw-360', itemConsumed: false}
+    const id = Badge.toSimpleString(speciesId)
+    if (id === P.Wobbuffet) {
+      return {speciesId: P.Wynaut, itemConsumed: false}
     }
     return {itemConsumed: false}
   },
