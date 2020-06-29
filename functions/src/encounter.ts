@@ -7,6 +7,7 @@ import { SHINY_LIST } from "./shiny";
 import { Badge } from "./badge";
 import { RELEASE_ULTRA } from "./collection";
 import {ItemId} from './type-item'
+import { RED_ORB, BLUE_ORB } from "./quests";
 
 const nop = () => ''
 
@@ -443,6 +444,12 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
       'potw-297',  // Hariyama
       P.Grumpig,
     )
+    if (user.currentBadges.includes(P.Seviper)) {
+      list.push(P.Zangoose)
+    }
+    if (user.currentBadges.includes(P.Zangoose)) {
+      list.push(P.Seviper)
+    }
   }
 
   if (user.battleStadiumRecord && user.battleStadiumRecord[1] > 6) {
@@ -580,6 +587,14 @@ const ENCOUNTERS_LEGENDARY = (user: UserDoc, now: Date, location?: LocationDoc) 
   if (user.hiddenItemsFound.includes(CLEAR_BELL)) {
     list.push('potw-245')  // Suicune
   }
+
+  /*if (user.hiddenItemsFound.includes(RED_ORB)) {
+    list.push(P.Latias)
+  }
+
+  if (user.hiddenItemsFound.includes(BLUE_ORB)) {
+    list.push(P.Latios)
+  }*/
 
   return {
     shinyMultipler: 1,

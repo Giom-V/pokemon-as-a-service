@@ -1,5 +1,7 @@
-import { Badge } from "./badge";
-export const datastore = {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const badge_1 = require("./badge");
+exports.datastore = {
     "potw-001": {
         "levelAt": 16,
         "defense": 49,
@@ -8894,6 +8896,54 @@ export const datastore = {
             'Agility',
         ]
     },
+    'potw-335': {
+        species: 'Zangoose',
+        type1: 'Normal',
+        pokedex: `Memories of battling its arch-rival SEVIPER are etched into every cell of ZANGOOSE's body. This POKéMON adroitly dodges attacks with incredible agility.`,
+        eggBase: 'potw-335', eggGroup: 'Field',
+        hp: 75, attack: 115, defense: 60, spAttack: 60, spDefense: 60, speed: 90,
+        move: ['Crush Claw'],
+        moveTMs: [
+            'Hyper Beam', 'Giga Impact',
+            'Solar Beam',
+            'Ice Punch',
+            'Thunder Punch',
+            'Fire Punch',
+            'Fury Cutter',
+            'Swagger',
+            'Mud-Slap',
+            'Icy Wind',
+            'Rollout',
+            'Dynamic Punch',
+            'Thunder Wave',
+            'Swords Dance',
+            'Shadow Ball',
+            'Iron Tail',
+            'Rock Tomb',
+            'Shock Wave',
+            'Aerial Ace',
+            'Water Pulse',
+            'Rock Slide',
+            'Protect', 'Snore', 'Facade',
+        ]
+    },
+    'potw-336': {
+        species: 'Seviper',
+        type1: 'Poison',
+        pokedex: `SEVIPER shares a generations-long feud with ZANGOOSE. The scars on its body are evidence of vicious battles. This POKéMON attacks using its sword- edged tail.`,
+        eggBase: 'potw-336', eggGroup: ['Field', 'Dragon'],
+        hp: 73, attack: 100, defense: 60, spAttack: 10, spDefense: 60, speed: 65,
+        move: ['Poison Tail'],
+        moveTMs: [
+            'Fury Cutter',
+            'Swagger',
+            'Mud-Slap',
+            'Mimic',
+            'Earthquake',
+            'Iron Tail',
+            'Protect', 'Snore', 'Facade',
+        ]
+    },
     'potw-337': {
         species: 'Lunatone',
         type1: 'Rock', type2: 'Psychic',
@@ -9044,6 +9094,107 @@ export const datastore = {
         ],
         novelMoves: [[],
             ['Sludge Bomb']
+        ]
+    },
+    'potw-345': {
+        species: 'Lileep',
+        type1: 'Rock', type2: 'Grass',
+        pokedex: `LILEEP became extinct approximately a hundred million years ago. This ancient POKéMON attaches itself to a rock on the seafloor and catches approaching prey using tentacles shaped like flower petals.`,
+        eggBase: 'potw-345', eggGroup: 'Water 3',
+        levelAt: 40, levelTo: 'potw-346',
+        hp: 66, attack: 41, defense: 77, spAttack: 61, spDefense: 87, speed: 23,
+        move: ['Ancient Power', 'Mega Drain'],
+        moveTMs: [
+            'Solar Beam',
+            'Swagger',
+            'Mud-Slap',
+            'Mimic',
+            'Protect', 'Snore', 'Facade',
+            'Mega Drain',
+            'Earthquake',
+            'Rock Tomb',
+            'Rock Slide',
+        ],
+        novelMoves: [[],
+            ['Brine']
+        ]
+    },
+    'potw-346': {
+        species: 'Cradily',
+        type1: 'Rock', type2: 'Grass',
+        pokedex: `CRADILY roams around the ocean floor in search of food. This POKéMON freely extends its tree trunk-like neck and captures unwary prey using its eight tentacles.`,
+        eggBase: 'potw-345', eggGroup: 'Water 3',
+        hp: 86, attack: 81, defense: 97, spAttack: 81, spDefense: 107, speed: 43,
+        move: ['Ancient Power', 'Giga Drain'],
+        moveTMs: [
+            'Hyper Beam', 'Giga Impact',
+            'Solar Beam',
+            'Swagger',
+            'Mud-Slap',
+            'Mimic',
+            'Protect', 'Snore', 'Facade',
+            'Mega Drain',
+            'Earthquake',
+            'Rock Tomb',
+            'Rock Slide',
+        ],
+        novelMoves: [[],
+            ['Brine']
+        ]
+    },
+    'potw-347': {
+        species: 'Anorith',
+        type1: 'Bug', type2: 'Rock',
+        pokedex: `ANORITH was regenerated from a prehistoric fossil. This primitive POKéMON once lived in warm seas. It grips its prey firmly between its two large claws.`,
+        eggBase: 'potw-347', eggGroup: 'Water 3',
+        levelAt: 40, levelTo: 'potw-348',
+        hp: 45, attack: 95, defense: 50, spAttack: 40, spDefense: 80, speed: 75,
+        move: ['Ancient Power', 'Bug Bite'],
+        moveTMs: [
+            'Swords Dance',
+            'Fury Cutter',
+            'Swagger',
+            'Mud-Slap',
+            'Mimic',
+            'Earthquake',
+            'Rock Tomb',
+            'Aerial Ace',
+            'Water Pulse',
+            'Rock Slide',
+            'Rock Blast',
+            'Protect', 'Snore', 'Facade',
+            'Iron Defense',
+        ],
+        novelMoves: [[],
+            ['Brine']
+        ]
+    },
+    'potw-348': {
+        species: 'Armaldo',
+        type1: 'Bug', type2: 'Rock',
+        pokedex: `ARMALDO's tough armor makes all attacks bounce off. This POKéMON's two enormous claws can be freely extended or contracted. They have the power to punch right through a steel slab.`,
+        eggBase: 'potw-347', eggGroup: 'Water 3',
+        hp: 75, attack: 125, defense: 100, spAttack: 70, spDefense: 80, speed: 45,
+        move: ['Ancient Power', 'Fury Cutter'],
+        moveTMs: [
+            'Hyper Beam', 'Giga Impact',
+            'Swords Dance',
+            'Fury Cutter',
+            'Swagger',
+            'Mud-Slap',
+            'Mimic',
+            'Earthquake',
+            'Rock Tomb',
+            'Aerial Ace',
+            'Water Pulse',
+            'Rock Slide',
+            'Rock Blast',
+            'Protect', 'Snore', 'Facade',
+            'Iron Tail',
+            'Iron Defense',
+        ],
+        novelMoves: [[],
+            ['Brine']
         ]
     },
     'potw-349': {
@@ -10059,16 +10210,16 @@ export const datastore = {
 };
 // Handle additional forms
 for (let i = 97; i <= 122; i++) {
-    datastore[`potw-201-${String.fromCharCode(i)}`] = datastore['potw-201'];
+    exports.datastore[`potw-201-${String.fromCharCode(i)}`] = exports.datastore['potw-201'];
 }
-datastore['potw-201-!'] = datastore['potw-201'];
-datastore['potw-201-?'] = datastore['potw-201'];
-export const get = (id) => {
-    const badge = Badge.toBadge(id.trim());
-    const lookup = Badge.toSimpleString(id.trim());
-    if (!(lookup in datastore))
+exports.datastore['potw-201-!'] = exports.datastore['potw-201'];
+exports.datastore['potw-201-?'] = exports.datastore['potw-201'];
+exports.get = (id) => {
+    const badge = badge_1.Badge.toBadge(id.trim());
+    const lookup = badge_1.Badge.toSimpleString(id.trim());
+    if (!(lookup in exports.datastore))
         return undefined;
-    const baseDoc = Object.assign({}, datastore[lookup]); // Clone
+    const baseDoc = Object.assign({}, exports.datastore[lookup]); // Clone
     if (badge.variant) {
         if (baseDoc.novelMoves && Array.isArray(baseDoc.move)) {
             baseDoc.move = [...baseDoc.move, ...baseDoc.novelMoves[badge.variant]];

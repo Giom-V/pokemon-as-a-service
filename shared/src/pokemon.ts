@@ -8961,7 +8961,7 @@ export const datastore: PokemonData = {
       'Dragon Dance',
       'Agility',
     ]
-  },/*
+  },
   'potw-335': {
     species: 'Zangoose',
     type1: 'Normal',
@@ -9009,7 +9009,7 @@ export const datastore: PokemonData = {
       'Iron Tail',
       'Protect', 'Snore', 'Facade',
     ]
-  },*/
+  },
   'potw-337': {
     species: 'Lunatone',
     type1: 'Rock', type2: 'Psychic',
@@ -9211,7 +9211,7 @@ export const datastore: PokemonData = {
       'Self-Destruct',
       'Calm Mind',
     ]
-  },
+  },*/
   'potw-345': {
     species: 'Lileep',
     type1: 'Rock', type2: 'Grass',
@@ -9231,6 +9231,9 @@ export const datastore: PokemonData = {
       'Rock Tomb',
       'Rock Slide',
     ],
+    novelMoves: [[],
+      ['Brine']
+    ]
   },
   'potw-346': {
     species: 'Cradily',
@@ -9251,6 +9254,9 @@ export const datastore: PokemonData = {
       'Rock Tomb',
       'Rock Slide',
     ],
+    novelMoves: [[],
+      ['Brine']
+    ]
   },
   'potw-347': {
     species: 'Anorith',
@@ -9274,6 +9280,9 @@ export const datastore: PokemonData = {
       'Rock Blast',
       'Protect', 'Snore', 'Facade',
       'Iron Defense',
+    ],
+    novelMoves: [[],
+      ['Brine']
     ]
   },
   'potw-348': {
@@ -9299,8 +9308,11 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Iron Tail',
       'Iron Defense',
+    ],
+    novelMoves: [[],
+      ['Brine']
     ]
-  },*/
+  },
   'potw-349': {
     species: 'Feebas',
     type1: 'Water',
