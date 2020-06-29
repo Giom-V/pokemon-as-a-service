@@ -69,7 +69,7 @@ exports.exchange = functions.https.onCall(async (data, context) => {
 exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {type, bazaarId} = data
-  const count = parseInt(data.count)
+  let count = parseInt(data.count)
   if (!Number.isInteger(count)) {
     throw new functions.https.HttpsError('failed-precondition',
       `You cannot do this`)
@@ -80,7 +80,10 @@ exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
       'Exchange rate is invalid')
   }
 
-  const {currency} = BAZAAR[bazaarId]
+  const {currency, maxItems} = BAZAAR[bazaarId]
+  if (maxItems) {
+    count = Math.min(count, maxItems) // Limit the actual number
+  }
   const {rate} = BAZAAR[bazaarId].items.filter(item => item.name === type)[0]
   if (rate <= 0) {
     throw new functions.https.HttpsError('invalid-argument',
