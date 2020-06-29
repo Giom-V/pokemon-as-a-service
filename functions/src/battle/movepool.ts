@@ -50,7 +50,10 @@ const FLINCH_100 = (_, target) => {
   return APPLY_TEMP_STATUS(target, StatusMap.Flinch)
 }
 
-const FREEZE_25 = (_, target: Pokemon) => {
+const FREEZE_25 = (_, target: Pokemon, __, ___, field) => {
+  if (field.weather.name === 'Heat Wave') {
+    return {msg: []} // Cannot freeze in harsh sunlight
+  }
   if (target.type1 !== 'Ice' && target.type2 !== 'Ice') {
     if (Math.random() < 0.25) {
       return APPLY_STATUS(target, StatusMap.Frozen,
@@ -479,7 +482,12 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.5,
     type: 'Ice',
-    onBeforeMove: nop,
+    onBeforeMove: (_, __, move, field) => {
+      if (field.weather.name === 'Hail') {
+        move.accuracy = Infinity
+      }
+      return {msg: []}
+    },
     onAfterMove: FREEZE_25
   },
   'Body Slam': {
@@ -1157,6 +1165,27 @@ export const Movepool: Movepool = {
         `${target.species} grew confused!`)
     }
   },
+  'Fly': {
+    name: 'Fly',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.1,
+    type: 'Flying',
+    onBeforeMove: (caster, _, move) => {
+      if (!caster.tempStatus || caster.tempStatus.name !== 'InAir') {
+        move.failed = true
+        return APPLY_TEMP_STATUS(caster, StatusMap.InAir,
+          `${caster.species} flew to the skies`)
+      }
+      caster.tempStatus = undefined // Reset
+      return {
+        msg: [`${caster.species} came down from the sky!`]
+      }
+    },
+    onAfterMove: nop,
+  },
   'Foul Play': {
     name: 'Foul Play',
     accuracy: 1,
@@ -1303,7 +1332,14 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.5,
     type: 'Flying',
-    onBeforeMove: nop,
+    onBeforeMove: (_, __, move, field) => {
+      if (field.weather.name === 'Rain') {
+        move.accuracy = Infinity
+      } else if (field.weather.name === 'Heat Wave') {
+        move.accuracy /= 0.7/0.5
+      }
+      return {msg: []}
+    },
     onAfterMove: CONFUSE_25
   },
   'Hydro Pump': {
@@ -2333,13 +2369,21 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 2.1,
     type: 'Grass',
-    onBeforeMove: (caster, _, move) => {
-      if (!caster.tempStatus || caster.tempStatus.name !== 'Charging') {
-        move.failed = true
-        return APPLY_TEMP_STATUS(caster, StatusMap.Charging,
-          `${caster.species} began absorbing light`)
+    onBeforeMove: (caster, _, move, field) => {
+      if (field.weather.name !== 'Heat Wave') {
+        if (!caster.tempStatus || caster.tempStatus.name !== 'Charging') {
+          move.failed = true
+          return APPLY_TEMP_STATUS(caster, StatusMap.Charging,
+            `${caster.species} began absorbing light`)
+        }
       }
       caster.tempStatus = undefined // Reset
+      if (field.weather.name === 'Sandstorm' ||
+          field.weather.name === 'Hail' ||
+          field.weather.name === 'Fog' ||
+          field.weather.name === 'Rain') {
+        move.power /= 2
+      }
       return {
         msg: ['The solar light burst forward!']
       }
@@ -2359,17 +2403,16 @@ export const Movepool: Movepool = {
   },
   Splash: {
     name: 'Splash',
-    accuracy: 1,
+    accuracy: Infinity,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Water',
-    onBeforeMove: (_, __, move) => {
-      move.failed = true
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: () => {
       return { msg: ['Nothing happened'] } 
-    },
-    onAfterMove: nop
+    }
   },
   'Steel Wing': {
     name: 'Steel Wing',
@@ -2545,7 +2588,14 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.3,
     type: 'Electric',
-    onBeforeMove: nop,
+    onBeforeMove: (_, __, move, field) => {
+      if (field.weather.name === 'Rain') {
+        move.accuracy = Infinity
+      } else if (field.weather.name === 'Heat Wave') {
+        move.accuracy /= 0.7/0.5
+      }
+      return {msg: []}
+    },
     onAfterMove: PARALYZE_25
   },
   Thunderbolt: {
@@ -2734,6 +2784,27 @@ export const Movepool: Movepool = {
     power: 1,
     type: 'Water',
     onBeforeMove: POWER_BY_HP,
+    onAfterMove: nop
+  },
+  'Weather Ball': {
+    name: 'Weather Ball',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.6,
+    type: 'Normal',
+    onBeforeMove: (_, __, move, field) => {
+      const newType = field.weather.weatherBall
+      if (newType !== 'Normal') {
+        move.power *= 2
+        move.type = newType
+      }
+      if (field.weather.name === 'Fog') {
+        move.power *= 2 // Double even though type same
+      }
+      return {msg: []}
+    },
     onAfterMove: nop
   },
   'Will-O-Wisp': {

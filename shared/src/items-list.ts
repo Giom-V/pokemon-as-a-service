@@ -11,7 +11,7 @@ export interface Item {
 }
 
 export type Category = 'balls' | 'items' | 'hold' | 'treasure' | 'berry' |
-  'battle' | 'tms' | 'trs'
+  'battle' | 'tms' | 'trs' | 'key'
 
 const HELD_TYPE_ITEM = (label): Item => {
   return {
@@ -173,6 +173,18 @@ const ITEMS_TREASURE: ItemList = {
   },
   heartscale: {
     label: 'Heart Scale',
+    category: 'treasure',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  shoalsalt: {
+    label: 'Shoal Salt',
+    category: 'treasure',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  shoalshell: {
+    label: 'Shoal Shell',
     category: 'treasure',
     buy: 0, sell: 0,
     battle: false, daycare: false,
@@ -465,7 +477,19 @@ const ITEMS_BATTLE: ItemList = {
     category: 'battle',
     buy: 0, sell: 0,
     battle: true, daycare: false,
-  }
+  },
+  shellbell: {
+    label: 'Shell Bell',
+    category: 'battle',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
+  souldew: {
+    label: 'Soul Dew',
+    category: 'battle',
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
+  },
 }
 
 const ITEMS_MOVES: ItemList = {
@@ -523,8 +547,8 @@ const ITEMS_MOVES: ItemList = {
     buy: 40, sell: 20,
     battle: true, daycare: false,
   },
-  [TX('tm', 'Dragon Rage')]: {
-    label: 'TM-009 Dragon Rage',
+  [TX('tm', 'Dive')]: {
+    label: 'TM-009 Dive',
     category: 'tms',
     buy: 20, sell: 10,
     battle: true, daycare: false,
@@ -750,6 +774,18 @@ const ITEMS_MOVES: ItemList = {
     buy: 0, sell: 20,
     battle: true, daycare: false,
   },
+  [TX('tm', 'Dragon Rage')]: {
+    label: 'TM-078 Dragon Rage',
+    category: 'tms',
+    buy: 20, sell: 10,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Fly')]: {
+    label: 'TM-079 Fly',
+    category: 'tms',
+    buy: 0, sell: 8,
+    battle: true, daycare: false,
+  },
   //
   /* TRs */
   [TX('tr', 'String Shot')]: {
@@ -955,7 +991,9 @@ export interface Bazaar {
   [bazaarId: string]: {
     name: string
     isOpen: (date: number, items: {[key: string]: number}) => 0 | 1 | 2
-    currency: 'pokeball' | 'heartscale' | 'redshard' | 'greenshard' | 'blueshard' | 'yellowshard',
+    maxItems?: number // Max to buy at a time
+    currency: 'pokeball' | 'heartscale' | 'redshard' | 'greenshard' |
+      'blueshard' | 'yellowshard' | 'shoalsalt' | 'shoalshell',
     items: {
       name: ItemId
       rate: number
@@ -984,6 +1022,9 @@ const generalMoveTutors: {name: ItemId, rate: number}[] = [{
 }, {
   name: 'tm-Giga Impact',
   rate: 5
+}, {
+  name: 'tm-Fly',
+  rate: 3
 }, {
   name: 'tr-Bulk Up',
   rate: 3
@@ -1090,6 +1131,7 @@ export const BAZAAR: Bazaar = {
       }
       return BAZAAR_OPEN
     },
+    maxItems: 5,
     currency: 'pokeball',
     items: [{
       name: 'fastball',
@@ -1127,6 +1169,7 @@ export const BAZAAR: Bazaar = {
       }
       return BAZAAR_OPEN
     },
+    maxItems: 10,
     currency: 'pokeball',
     items: [{
       name: 'silverpowder',
@@ -1136,4 +1179,36 @@ export const BAZAAR: Bazaar = {
       rate: 4
     }]
   },
+  shellcollectorLow: {
+    name: 'Low Tide Shell Merchant',
+    isOpen: (date) => {
+      const hours = new Date(date).getHours()
+      // Low
+      if (hours < 3 || (hours < 15 && hours >= 9) || hours > 21) {
+        return BAZAAR_CLOSED
+      }
+      return BAZAAR_OPEN
+    },
+    currency: 'shoalsalt',
+    items: [{
+      name: 'shellbell',
+      rate: 4
+    }]
+  },
+  shellcollectorHigh: {
+    name: 'High Tide Shell Merchant',
+    isOpen: (date) => {
+      const hours = new Date(date).getHours()
+      // Low
+      if ((hours >= 3 && hours < 9) || (hours >= 15 && hours < 21)) {
+        return BAZAAR_CLOSED
+      }
+      return BAZAAR_OPEN
+    },
+    currency: 'shoalshell',
+    items: [{
+      name: 'shellbell',
+      rate: 4
+    }]
+  }
 }

@@ -254,5 +254,20 @@ export const StatusMap: StatusMap = {
       move.failed = true
       return { msg: [] }
     }
+  },
+  InAir: {
+    name: 'InAir',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: nop,
+    onTargetMove: (_, __, move) => {
+      if (move.name === 'Thunder') {
+        move.power *= 2
+        return { msg: [] }
+      }
+      move.failed = true
+      return { msg: [] }
+    }
   }
 }

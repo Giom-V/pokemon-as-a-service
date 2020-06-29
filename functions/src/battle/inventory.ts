@@ -577,6 +577,31 @@ export const Inventory: Inventory = {
     onCasterMove: nop,
     onTurnEnd: nop,
   },
+  shellbell: {
+    name: 'Shell Bell',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+    onAfterTargetMove: (caster, __, ___, ____, damage: number) => {
+      return logDamage(caster, -damage / 8)
+    }
+  },
+  souldew: {
+    name: 'Soul Dew',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: (caster, _, move) => {
+      // Increases Psychic/Dragon type moves
+      if (caster.species === 'Latias' || caster.species === 'Latios') {
+        if (move.type === 'Dragon' || move.type === 'Psychic') {
+          move.power *= 1.2
+        }
+      }
+      return {msg: []}
+    },
+    onTurnEnd: nop,
+  },
   /** Held items, RSE */
   seaincense: {
     name: 'Sea Incense',
@@ -669,6 +694,8 @@ export const Inventory: Inventory = {
   'tm-Rock Blast': itemTechnicalMachine('Rock Blast'),
   'tm-Spark': itemTechnicalMachine('Spark'),
   'tm-Giga Impact': itemTechnicalMachine('Giga Impact'),
+  'tm-Dive': itemTechnicalMachine('Dive'),
+  'tm-Fly': itemTechnicalMachine('Fly'),
   /** TRs */
   'tr-String Shot': itemTechnicalRecord('String Shot'),
   'tr-Protect': itemTechnicalRecord('Protect'),
