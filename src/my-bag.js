@@ -341,7 +341,9 @@ class MyBag extends PolymerElement {
 
       const buildHtml = (item) => {
         this.useItem = item
-        document.getElementById('use-item-on-title').innerText = item
+        const {label} = ITEMS[item]
+        document.getElementById('use-item-on-title').innerText =
+          `Use ${label} on who?`
         let html = '';
         const usableBadges = this.currentBadges
           .filter(badge => itemsMap[this.useItem].usable(Badge.toSimpleString(badge)))
