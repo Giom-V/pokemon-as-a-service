@@ -135,7 +135,7 @@ export function attack(
   target.moves.lastMove = move.name
   log.push(move.onAfterMove(caster, target, move, adjustedDmg, field))
   if (targetItem && !target.heldItemConsumed && targetItem.onAfterTargetMove) {
-    log.push(targetItem.onAfterTargetMove(caster, target, move, target.heldItemConsumed))
+    log.push(targetItem.onAfterTargetMove(caster, target, move, target.heldItemConsumed, adjustedDmg))
   }
   if (target.currentHp <= 0) {
     target.fainted = true
