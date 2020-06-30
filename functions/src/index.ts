@@ -90,3 +90,5 @@ exports.raid_start = raid.raid_start
 exports.raid_claim = raid.raid_claim
 exports.raid_wish = raid.raid_wish
 exports.raid_dispense = raid.raid_dispense
+exports.raid_publicize = raid.raid_publicize
+exports.raid_list = raid.raid_list

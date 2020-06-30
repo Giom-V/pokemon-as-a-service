@@ -17,12 +17,14 @@ export interface DbRaid {
   location: string
   locationLabel: string
   locationWeather: WeatherType
+  isPublic: boolean
   log?: string
   state: number
   shinyCharm?: boolean
   prizes?: {
     [userId: string]: string[]
   }
+  claimUsers?: string[]
   matchState?: {
     playerHps: number[]
     opponentHps: number[]
@@ -228,7 +230,7 @@ const terrainBoss = {
 }
 
 const bossConstraints = {
-  [`${P.Mewtwo}-shiny-var1`]: captureMewtwo
+  // [`${P.Mewtwo}-shiny-var1`]: captureMewtwo
 }
 
 const getRaidBoss = (rating: number, location: LocationDoc, charms: string[]): RaidBoss => {
@@ -333,7 +335,8 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     locationLabel: location.label,
     locationWeather: location.forecast,
     shinyCharm: hostData.hiddenItemsFound.includes(SHINY_CHARM),
-    state: CREATED
+    state: CREATED,
+    isPublic: false,
   }
 
   if (!hostData.lastRaidDate) {
@@ -389,6 +392,30 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     raidId: raidId.id,
     boss
   }
+})
+
+exports.raid_publicize = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {raidId} = data
+  const doc = await db.collection('raids').doc(raidId).get()
+  const raid = doc.data() as DbRaid
+  if (raid.host !== userId) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'Only the host can publish a new raid')
+  }
+
+  await db.collection('raids').doc(raidId).update({isPublic: true})
+
+  await db.runTransaction(async transaction => {
+    const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
+    const {list} = publicDoc.data()
+    list.unshift({
+      boss: raid.boss,
+      id: raidId,
+      rating: raid.rating
+    })
+    await transaction.update(publicDoc.ref, {list})
+  })
 })
 
 exports.raid_wish = functions.https.onCall(async (data, context) => {
@@ -455,6 +482,16 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
     players: raid.players,
     timestampLastUpdated: FieldValue.serverTimestamp()
   })
+
+  if (raid.isPublic) {
+    await db.runTransaction(async transaction => {
+      const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
+      const {list} = publicDoc.data() as {list: any[]}
+      const listIndex = list.findIndex(value => value.id === raidId)
+      list[listIndex].boss = newboss.species
+      await transaction.update(publicDoc.ref, {list})
+    })
+  }
 })
 
 const EXPIRY_TIME = 1000 * 60 * 60 * 24 * 3.25 // Start within ~3 days!
@@ -568,6 +605,16 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     raid.playerList = playerList
 
     if (violatesRoomSize(raid, userId)) {
+      if (raid.isPublic) {
+        // At this point we should remove from the public list
+        await db.runTransaction(async transaction => {
+          const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
+          const {list} = publicDoc.data() as {list: any[]}
+          const listIndex = list.findIndex(value => value.id === raidId)
+          delete list[listIndex]
+          await transaction.update(publicDoc.ref, {list})
+        })
+      }
       throw new functions.https.HttpsError('failed-precondition',
         `The raid cannot handle any more players`)
     }
@@ -602,7 +649,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     await transaction.update(userDoc.ref, {items})
     await transaction.update(raidDoc.ref, {
       'players': raid.players,
-      playerList,
+      playerList: Object.keys(raid.players),
       timestampLastUpdated: FieldValue.serverTimestamp()
     })
   })
@@ -812,6 +859,15 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   const timestampUpdated = raid.timestampLastUpdated as FirebaseFirestore.Timestamp
   if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
     await doc.ref.update({ state: EXPIRED })
+    if (raid.isPublic) {
+      await db.runTransaction(async transaction => {
+        const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
+        const {list} = publicDoc.data() as {list: any[]}
+        const listIndex = list.findIndex(value => value.id === raidId)
+        delete list[listIndex]
+        await transaction.update(publicDoc.ref, {list})
+      })
+    }
     // Return all of the user passes that they had put into it
     await allSettled(raid.playerList.map(async (userId) => {
       return await db.runTransaction(async transaction => {
@@ -887,6 +943,15 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
       }
       await transaction.update(doc.ref, {state: COMPLETED})
     })
+    if (raid.isPublic) {
+      await db.runTransaction(async transaction => {
+        const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
+        const {list} = publicDoc.data() as {list: any[]}
+        const listIndex = list.findIndex(value => value.id === raidId)
+        delete list[listIndex]
+        await transaction.update(publicDoc.ref, {list})
+      })
+    }
   } catch (e) {
     throw new functions.https.HttpsError('unavailable',
       'Cannot mark raid as completed for some reason: ' + e)
@@ -927,6 +992,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   }
 
   const prizesMap = {}
+  const claimUsers = []
   if (result.result === 1) {
     // Award Prizes
     // Do we do one prize per person? Do we add more based on difficulty?
@@ -965,6 +1031,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
           'Prize allocation failed: ' +
           res.reason.toString()
         )
+        claimUsers.push(playerIds[i])
       }
     })
   }
@@ -981,6 +1048,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
     prizes: prizesMap,
     state: COMPLETED,
     result: result.result,
+    claimUsers,
     timestampLastUpdated: FieldValue.serverTimestamp(),
   })
 
@@ -992,7 +1060,7 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
   const {raidId} = data
   const prizes = await db.runTransaction(async transaction => {
     const raidDoc = await transaction.get(db.collection('raids').doc(raidId))
-    const {boss, prizes, playerList} = raidDoc.data() as DbRaid
+    const {boss, prizes, playerList, claimUsers} = raidDoc.data() as DbRaid
     if (!playerList.includes(userId)) {
       throw new functions.https.HttpsError('not-found',
         'You cannot claim prizes')
@@ -1023,8 +1091,10 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
     currentBadges.push(boss)
     await transaction.update(user.ref, { currentBadges, items })
     // Mark that the prize has been given to prevent duplicate awards
+    const updatedClaimUsers = claimUsers.filter(id => id !== userId)
     await transaction.update(raidDoc.ref, {
-      [`prizes.${userId}`]: prizesToAllocate
+      [`prizes.${userId}`]: prizesToAllocate,
+      claimUsers: updatedClaimUsers
     })
     // Mark raid as having allocated prize
     return prizesToAllocate
@@ -1032,6 +1102,41 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
   return {
     prizes
   }
+})
+
+exports.raid_list = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  // Do a list query with the smallest number of document reads
+  const raids = []
+  // A list of raids that have not finished
+  const unfinishedDocs = await db.collection('raids')
+    .where('state', '<=', 1)
+    .where('playerList', 'array-contains', userId)
+    .get()
+  unfinishedDocs.docs.forEach(doc => {
+    const {boss, rating} = doc.data() as DbRaid
+    raids.push({
+      id: doc.id,
+      boss,
+      rating,
+      reason: 'Not started'
+    })
+  })
+  // A list of raids that need to be claimed
+  const toClaimDocs = await db.collection('raids')
+    .where('state', '==', 2)
+    .where('claimUsers', 'array-contains', userId)
+    .get()
+  toClaimDocs.docs.forEach(doc => {
+    const {boss, rating} = doc.data() as DbRaid
+    raids.unshift({
+      id: doc.id,
+      boss,
+      rating,
+      reason: 'Claim prize'
+    })
+  })
+  return raids
 })
 
 // Run daily
