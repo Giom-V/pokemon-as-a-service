@@ -127,7 +127,7 @@ export const POKEDEX_QUESTS: Quest[] = [{
 }]
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'notavailable',
+  docId: 'available',
   badge: 'potw-150-shiny',
   title: 'Shiny Mewtwo Raids',
   count: 500_000,

@@ -25,9 +25,9 @@ export const DEOXYS = 'Xv1vMdFBFFqitJNgmPrU'
 export const DEOXYS_ATK = 'BillPRwi517H2SsXdXk6'
 export const DEOXYS_DEF = 'aCSab2jD3CkpIKUqmMp7'
 export const DEOXYS_SPE = 'xdDzQkmHNctK2tLbGwd7'
-export const REGICE = ''
-export const REGIROCK = ''
-export const REGISTEEL = ''
+export const REGICE = 'ggJHm8iE2YI0bxlyXxjo'
+export const REGIROCK = '4rIca77rI58p349pgWEK'
+export const REGISTEEL = 'u77F1gEHfRe5kbMN5hP5'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
@@ -127,7 +127,7 @@ export const POKEDEX_QUESTS: Quest[] = [{
 }]
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'notavailable',
+  docId: 'available',
   badge: 'potw-150-shiny',
   title: 'Shiny Mewtwo Raids',
   count: 500_000,

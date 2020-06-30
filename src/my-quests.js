@@ -126,6 +126,7 @@ class MyQuests extends PolymerElement {
         Donate how many?
         <paper-input id="donate-counter" min="1" type="number" value="1"></paper-input>
         <span id="donate-current"></span>
+        &emsp;<span>You have {{pokeball}} Pokeballs.</span>
       </div>
 
       <div class="card">
@@ -145,6 +146,7 @@ class MyQuests extends PolymerElement {
     try {
       const res = await firebase.functions().httpsCallable('quest_donate')({donations})
       this.$['donate-current'].innerText = `${res.data.total} donations`
+      this.$['donate-counter'].value = '1'
     } catch (e) {
       alert(e)
     }
@@ -158,7 +160,7 @@ class MyQuests extends PolymerElement {
     badge.alt = `Badge icon for quest ${quest.title}`
     badge.classList.add('badge')
 
-    if (!complete) {
+    if (!complete && quest.docId !== 'available') {
       badge.classList.add('unfound')
     }
     badge.onclick = () => {
@@ -203,7 +205,8 @@ class MyQuests extends PolymerElement {
   }
 
   async updateData(data) {
-    const {hiddenItemsFound} = data
+    const {hiddenItemsFound, items} = data
+    this.pokeball = items.pokeball
 
     const keyItemsDiv = this.$['key-items-found']
     keyItemsDiv.innerHTML = ''
