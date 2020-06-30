@@ -236,6 +236,11 @@ class PokeMart extends PolymerElement {
               class="mart-bazaar-item" data-key="${item.name}" data-merchantid="${key}" />`
         }
 
+        const max = (() => {
+          if (merchant.maxItems) return merchant.maxItems
+          return 99
+        })()
+
         this.$['mart-bazaar'].innerHTML += `
           <br>
           <paper-button raised id="mart-bazaar-${key}">
@@ -245,8 +250,9 @@ class PokeMart extends PolymerElement {
             <span></span> <img /> <span></span>
           </paper-button><br>
           Swap items for how many?
-          <paper-input value="1" type="number" min="1" max="99"
+          <paper-input value="1" type="number" min="1" max="${max}"
             data-merchantid="${key}" class="merchant inc"
+            value="1"
             id="mart-bazaar-${key}-in">
           </paper-input><br>
           <small id="mart-bazaar-${key}-ctx"></small>`
