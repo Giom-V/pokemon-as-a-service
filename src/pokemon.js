@@ -1,7 +1,5 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-const badge_1 = require("./badge");
-exports.datastore = {
+import { Badge } from "./badge";
+export const datastore = {
     "potw-001": {
         "levelAt": 16,
         "defense": 49,
@@ -10210,16 +10208,16 @@ exports.datastore = {
 };
 // Handle additional forms
 for (let i = 97; i <= 122; i++) {
-    exports.datastore[`potw-201-${String.fromCharCode(i)}`] = exports.datastore['potw-201'];
+    datastore[`potw-201-${String.fromCharCode(i)}`] = datastore['potw-201'];
 }
-exports.datastore['potw-201-!'] = exports.datastore['potw-201'];
-exports.datastore['potw-201-?'] = exports.datastore['potw-201'];
-exports.get = (id) => {
-    const badge = badge_1.Badge.toBadge(id.trim());
-    const lookup = badge_1.Badge.toSimpleString(id.trim());
-    if (!(lookup in exports.datastore))
+datastore['potw-201-!'] = datastore['potw-201'];
+datastore['potw-201-?'] = datastore['potw-201'];
+export const get = (id) => {
+    const badge = Badge.toBadge(id.trim());
+    const lookup = Badge.toSimpleString(id.trim());
+    if (!(lookup in datastore))
         return undefined;
-    const baseDoc = Object.assign({}, exports.datastore[lookup]); // Clone
+    const baseDoc = Object.assign({}, datastore[lookup]); // Clone
     if (badge.variant) {
         if (baseDoc.novelMoves && Array.isArray(baseDoc.move)) {
             baseDoc.move = [...baseDoc.move, ...baseDoc.novelMoves[badge.variant]];
