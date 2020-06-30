@@ -40,6 +40,12 @@ class BattleRaids extends PolymerElement {
             display: inline-block;
         }
 
+        #public-raids-list {
+          max-height: 100px;
+          overflow-y: auto;
+          width: 200px;
+        }
+
         .selected {
             border: solid 1px #555;
         }
@@ -262,6 +268,44 @@ class BattleRaids extends PolymerElement {
           </template>
         </div>
 
+        <div id="joined-raids">
+          <template is="dom-if" if="[[joinedRaids]]">
+            <h3>Joined raids (BETA)</h3>
+            <ul id="joined-raids-list">
+              <template is="dom-repeat" items="[[joinedRaids]]">
+                <li>
+                  <a href="https://pokemon-of-the-week.firebaseapp.com/raids?{{item.id}}">
+                    Versus
+                    <img src="{{item.boss}}" class="classified small" />
+                  </a>
+                  &emsp;
+                  {{item.rating}} ☆
+                  &nbsp;-&nbsp;
+                  {{item.reason}}
+                </li>
+              </template>
+            </ul>
+          </template>
+        </div>
+
+        <div id="public-raids">
+          <template is="dom-if" if="[[publicRaids]]">
+            <h3>Public raids (BETA)</h3>
+            <ul id="public-raids-list">
+              <template is="dom-repeat" items="[[publicRaids]]">
+                <li>
+                  <a href="https://pokemon-of-the-week.firebaseapp.com/raids?{{item.id}}">
+                    Versus
+                    <img src="{{item.boss}}" class="classified small" />
+                  </a>
+                  &emsp;
+                  {{item.rating}} ☆
+                </li>
+              </template>
+            </ul>
+          </template>
+        </div>
+
         <template is="dom-if" if="[[lastRaidDate]]">
           <small>
           Last raid was created on {{lastRaidDateStr}}.
@@ -359,6 +403,7 @@ class BattleRaids extends PolymerElement {
         <br>
         <paper-button id="raid-leave" raised>Leave Raid</paper-button>
         <template is="dom-if" if="{{hosting}}">
+          <paper-button id="raid-publish" raised on-tap="raidPublish">Make raid public</paper-button><br>
           <paper-button id="raid-start" raised on-tap="raidStart">Start Raid with Players</paper-button><br>
           <paper-button id="raid-wish" raised on-tap="raidWish">Use Wishing Piece &nbsp;&nbsp;
             <img src$="{{wishsprite}}" width="16" />
@@ -511,6 +556,27 @@ class BattleRaids extends PolymerElement {
     })
     .then(() => { })
     .catch((e) => { alert(e.message) })
+  }
+
+  raidPublish() {
+    document.getElementById('raid-dialog').open()
+    document.getElementById('raid-dialog-details').innerHTML =
+      `Make public? Once this is done, you cannot take it back.`
+    document.getElementById('raid-dialog-button').onclick = async _ => {
+      const raidPublish = this.$.join.querySelector('#raid-publish')
+      try {
+        raidPublish.disabled = true
+        document.getElementById('raid-dialog').close()
+        await firebase.functions().httpsCallable('raid_publicize')({
+          raidId: this.raidId
+        })
+        raidPublish.disabled = false
+      } catch (e) {
+        raidPublish.disabled = false
+        document.getElementById('raid-dialog').open()
+        document.getElementById('raid-dialog-details').innerText = e.message
+      }
+    }
   }
 
   raidStart() {
@@ -835,35 +901,57 @@ class BattleRaids extends PolymerElement {
       this.join(raidId)
     } else {
       // Try to find a list of raids
-      firebase.auth().onAuthStateChanged(() => {
-        this.db.collection('raids')
+      firebase.auth().onAuthStateChanged(async () => {
+        const search = await this.db.collection('raids')
           .where('host', '==', firebase.auth().getUid())
           .where('state', '==', 0) // Created
           .get()
-          .then(search => {
-            console.log(search, firebase.auth().getUid())
-            if (!search.empty) {
-              console.log()
-              const myRaids = search.docs.map(doc => {
-                const data = doc.data()
-                return {
-                  url: `/raids?${doc.id}`,
-                  boss: Sprite.pkmn(data.boss),
-                  rating: data.rating,
-                  players: Object.keys(data.players).length,
-                  playerMax: data.rating * 4,
-                }
-              })
-              console.log(this)
-              this.set('myRaids', myRaids)
-              this.$['my-raids-list'].querySelectorAll('a.raid').forEach(el => {
-                // Add click listeners to jump into raid
-                el.onclick = () => {
-                  this.join(el.dataset.raid)
-                }
-              })
+        if (!search.empty) {
+          console.log()
+          const myRaids = search.docs.map(doc => {
+            const data = doc.data()
+            return {
+              url: `/raids?${doc.id}`,
+              boss: Sprite.pkmn(data.boss),
+              rating: data.rating,
+              players: Object.keys(data.players).length,
+              playerMax: data.rating * 4,
             }
           })
+          console.log(this)
+          this.set('myRaids', myRaids)
+          // this.$['my-raids-list'].querySelectorAll('a.raid').forEach(el => {
+          //   // Add click listeners to jump into raid
+          //   el.onclick = () => {
+          //     this.join(el.dataset.raid)
+          //   }
+          // })
+        }
+
+        // Get public raids
+        const publicSearch = await this.db.collection('raids').doc('_public').get()
+        const publicRaids = publicSearch.data().list.map(data => {
+          return {
+            url: `/raids?${data.id}`,
+            id: data.id,
+            boss: Sprite.pkmn(data.boss),
+            rating: data.rating,
+          }
+        })
+        this.set('publicRaids', publicRaids)
+
+        // Get joined raids
+        const raidList = await firebase.functions().httpsCallable('raid_list')()
+        const joinedRaids = raidList.data.map(data => {
+          return {
+            url: `/raids?${data.id}`,
+            id: data.id,
+            boss: Sprite.pkmn(data.boss),
+            rating: data.rating,
+            reason: data.reason,
+          }
+        })
+        this.set('joinedRaids', joinedRaids)
       })
     }
 
