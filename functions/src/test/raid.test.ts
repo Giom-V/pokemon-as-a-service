@@ -21,6 +21,7 @@ const emptyRaid = () => {
     rating: 1,
     state: 0,
     timestampLastUpdated: undefined,
+    isPublic: false,
   }
   return raid
 }
