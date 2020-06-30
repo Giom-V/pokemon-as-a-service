@@ -611,8 +611,10 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
           const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
           const {list} = publicDoc.data() as {list: any[]}
           const listIndex = list.findIndex(value => value.id === raidId)
-          delete list[listIndex]
-          await transaction.update(publicDoc.ref, {list})
+          if (listIndex > -1) {
+            list.splice(listIndex, 1)
+            await transaction.update(publicDoc.ref, {list})
+          }
         })
       }
       throw new functions.https.HttpsError('failed-precondition',
@@ -864,8 +866,10 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
         const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
         const {list} = publicDoc.data() as {list: any[]}
         const listIndex = list.findIndex(value => value.id === raidId)
-        delete list[listIndex]
-        await transaction.update(publicDoc.ref, {list})
+        if (listIndex > -1) {
+          list.splice(listIndex, 1)
+          await transaction.update(publicDoc.ref, {list})
+        }
       })
     }
     // Return all of the user passes that they had put into it
@@ -943,18 +947,21 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
       }
       await transaction.update(doc.ref, {state: COMPLETED})
     })
-    if (raid.isPublic) {
-      await db.runTransaction(async transaction => {
-        const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
-        const {list} = publicDoc.data() as {list: any[]}
-        const listIndex = list.findIndex(value => value.id === raidId)
-        delete list[listIndex]
-        await transaction.update(publicDoc.ref, {list})
-      })
-    }
   } catch (e) {
     throw new functions.https.HttpsError('unavailable',
       'Cannot mark raid as completed for some reason: ' + e)
+  }
+
+  if (raid.isPublic) {
+    await db.runTransaction(async transaction => {
+      const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
+      const {list} = publicDoc.data() as {list: any[]}
+      const listIndex = list.findIndex(value => value.id === raidId)
+      if (listIndex > -1) {
+        list.splice(listIndex, 1)
+        await transaction.update(publicDoc.ref, {list})
+      }
+    })
   }
 
   // Consume items
@@ -1091,11 +1098,18 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
     currentBadges.push(boss)
     await transaction.update(user.ref, { currentBadges, items })
     // Mark that the prize has been given to prevent duplicate awards
-    const updatedClaimUsers = claimUsers.filter(id => id !== userId)
-    await transaction.update(raidDoc.ref, {
-      [`prizes.${userId}`]: prizesToAllocate,
-      claimUsers: updatedClaimUsers
-    })
+    if (claimUsers) {
+      const updatedClaimUsers = claimUsers.filter(id => id !== userId)
+      await transaction.update(raidDoc.ref, {
+        [`prizes.${userId}`]: prizesToAllocate,
+        claimUsers: updatedClaimUsers
+      })
+    } else {
+      // Fix in 3 days
+      await transaction.update(raidDoc.ref, {
+        [`prizes.${userId}`]: prizesToAllocate,
+      })
+    }
     // Mark raid as having allocated prize
     return prizesToAllocate
   })
@@ -1110,7 +1124,7 @@ exports.raid_list = functions.https.onCall(async (data, context) => {
   const raids = []
   // A list of raids that have not finished
   const unfinishedDocs = await db.collection('raids')
-    .where('state', '<=', 1)
+    .where('state', '==', CREATED)
     .where('playerList', 'array-contains', userId)
     .get()
   unfinishedDocs.docs.forEach(doc => {
@@ -1124,7 +1138,7 @@ exports.raid_list = functions.https.onCall(async (data, context) => {
   })
   // A list of raids that need to be claimed
   const toClaimDocs = await db.collection('raids')
-    .where('state', '==', 2)
+    .where('state', '==', COMPLETED)
     .where('claimUsers', 'array-contains', userId)
     .get()
   toClaimDocs.docs.forEach(doc => {
