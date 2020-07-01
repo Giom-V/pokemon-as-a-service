@@ -84,6 +84,7 @@ exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
   if (maxItems) {
     count = Math.min(count, maxItems) // Limit the actual number
   }
+
   const {rate} = BAZAAR[bazaarId].items.filter(item => item.name === type)[0]
   if (rate <= 0) {
     throw new functions.https.HttpsError('invalid-argument',
@@ -114,6 +115,13 @@ exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('invalid-argument',
         'This stall has sold all of its goods')
     }
+
+    if (items[type] >= maxItems) {
+      throw new functions.https.HttpsError('invalid-argument',
+        `There are no more ${type} for sale`)
+    }
+
+    count = maxItems - items[type] // eg. 10 - 8 = 2 remaining
 
     if (items[currency] >= rate * count) {
       items[currency] -= rate * count
