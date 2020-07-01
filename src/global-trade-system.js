@@ -13,6 +13,7 @@ import '@polymer/iron-list/iron-list.js';
 import '@polymer/paper-dialog/paper-dialog.js';
 import '@polymer/paper-listbox/paper-listbox.js';
 import '@polymer/paper-item/paper-item.js';
+import './collapsible-card'
 
 import './shared-styles.js';
 import { Badge } from './badge.js'
@@ -117,56 +118,50 @@ class GlobalTradeSystem extends PolymerElement {
         Pokemon that they would like in return. If two trainers find a match, your Pokemon are traded!
       </div>
 
-      <div id="my-listing" class="card" hidden$="[[!myListingsCount]]">
+      <collapsible-card id="my-listing" hidden$="[[!myListingsCount]]">
         <h2>
           Your current entries in the GTS
-          <span class='collapse' id="hide-my-listing">^</span>
         </h2>
-        <div id="more-my-listing">
-          <template is="dom-repeat" items="[[gtsData]]" filter="_isMyEntry"
-              rendered-item-count="{{myListingsCount}}">
-            <img class="pokemon-badge" title="[[item.speciesId]]" src="[[item.src]]" /><br>
-            Looking for a <b>[[item.lookingFor]]</b><br>
+        <template is="dom-repeat" items="[[gtsData]]" filter="_isMyEntry"
+            rendered-item-count="{{myListingsCount}}">
+          <img class="pokemon-badge" title="[[item.speciesId]]" src="[[item.src]]" /><br>
+          Looking for a <b>[[item.lookingFor]]</b><br>
 
-            <template is="dom-if" if="[[item.heldItem]]">
-              Holding <b>[[item.heldItem]]</b><br>
-            </template>
+          <template is="dom-if" if="[[item.heldItem]]">
+            Holding <b>[[item.heldItem]]</b><br>
+          </template>
 
-            <template is="dom-if" if="[[item.noteworthy]]">
-              This Pokemon will evolve into <b>[[item.noteworthy]]</b>
-              when someone receives it.
-              <br>
-            </template>
-
+          <template is="dom-if" if="[[item.noteworthy]]">
+            This Pokemon will evolve into <b>[[item.noteworthy]]</b>
+            when someone receives it.
             <br>
-            <paper-button on-click="_cancelListing">Cancel</paper-button>
-            <br><br>
           </template>
-        </div>
-      </div>
 
-      <div class="card">
-        <span class='collapse' id="hide-my-collection">^</span>
-        <div id="more-my-collection">
-          <p><b>Add one of your Pokemon below</b></p>
-          <pokemon-picker id="pokemon"></pokemon-picker>
-          <div>
-            Optionally include an item in your trade.
-            Some items cause Pokemon to evolve!<br>
-            <item-picker id="bag"></item-picker>
-          </div>
-          Select the Pokemon you want in return.<br>
-          <input type="search" value="{{lookingForPokemon::input}}" list="available-pokemon" />
-          <span class="error" hidden$="[[lookingForPokemonId]]">Pokemon cannot be found</span>
           <br>
-          <span id="pokemon-listing" hidden$="[[!lookingForPokemonId]]">
-            Trade <b>[[species]]</b> for <b>[[lookingForPokemon]]</b>
-          </span><br>
-          <template is="dom-if" if="[[lookingForPokemonId]]">
-            <paper-button raised id="btn-push" on-click="createListing">Create listing</paper-button>
-          </template>
+          <paper-button on-click="_cancelListing">Cancel</paper-button>
+          <br><br>
+        </template>
+      </collapsible-card>
+
+      <collapsible-card>
+        <p><b>Add one of your Pokemon below</b></p>
+        <pokemon-picker id="pokemon"></pokemon-picker>
+        <div>
+          Optionally include an item in your trade.
+          Some items cause Pokemon to evolve!<br>
+          <item-picker id="bag"></item-picker>
         </div>
-      </div>
+        Select the Pokemon you want in return.<br>
+        <input type="search" value="{{lookingForPokemon::input}}" list="available-pokemon" />
+        <span class="error" hidden$="[[lookingForPokemonId]]">Pokemon cannot be found</span>
+        <br>
+        <span id="pokemon-listing" hidden$="[[!lookingForPokemonId]]">
+          Trade <b>[[species]]</b> for <b>[[lookingForPokemon]]</b>
+        </span><br>
+        <template is="dom-if" if="[[lookingForPokemonId]]">
+          <paper-button raised id="btn-push" on-click="createListing">Create listing</paper-button>
+        </template>
+      </collapsible-card>
 
       <strong>Filter</strong>
       <div id="legacy-filters">
@@ -675,29 +670,6 @@ class GlobalTradeSystem extends PolymerElement {
     // Add a clear-out feature to GTS dialog
     document.getElementById('gts-dialog-dismiss').onclick = () => {
       document.getElementById('gts-dialog-text').innerHTML = '...'
-    }
-
-    // Collapsible sections
-    this.$['hide-my-listing'].onclick = () => {
-      const state = this.$['hide-my-listing'].innerText === '^'
-      if (state) {
-        this.$['more-my-listing'].style.display = 'none'
-        this.$['hide-my-listing'].innerText = 'v'
-      } else {
-        this.$['more-my-listing'].style.display = 'initial'
-        this.$['hide-my-listing'].innerText = '^'
-      }
-    }
-
-    this.$['hide-my-collection'].onclick = () => {
-      const state = this.$['hide-my-collection'].innerText === '^'
-      if (state) {
-        this.$['more-my-collection'].style.display = 'none'
-        this.$['hide-my-collection'].innerText = 'v'
-      } else {
-        this.$['more-my-collection'].style.display = 'initial'
-        this.$['hide-my-collection'].innerText = '^'
-      }
     }
   }
 }
