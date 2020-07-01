@@ -114,7 +114,7 @@ async function listMajors(auth) {
       // doc.data() is never undefined for query doc snapshots
       const {ldap, currentBadges, pokedex, settings} = doc.data() as UserDoc
       // Check settings
-      if (settings.disableSyncTeams) {
+      if (settings && settings.disableSyncTeams) {
         // User said explicitly to turn off this feature
         return
       }
