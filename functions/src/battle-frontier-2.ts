@@ -562,7 +562,7 @@ export const PRIZES_TYPE_ITEMS_A: ItemId[] = [
 ]
 
 export const PRIZES_TYPE_ITEMS_B: ItemId[] = [
-  'charcoal', 'magnet', 'poisonbarb', 'sharpbeak', 'twistedspoon', 'spelltag'
+  'charcoal', 'magnet', 'poisonbarb', 'sharpbeak', 'twistedspoon', 'spelltag',
 ]
 
 export const PRIZES_TYPE_GSC_HOLD: ItemId[] = [
@@ -884,13 +884,13 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
 
   const prize = (() => {
     if (match.result === RESULT_PLAYER_VICTORY) {
-      if (BATTLE_RULES[tier].Gift) {
-        const filteredGifts = BATTLE_RULES[tier].Gift.filter(gift =>
-          !hiddenItemsFound.includes(gift.giftId))
-        if (filteredGifts.length > 0) {
-          return filteredGifts[0]
-        }
-      }
+      // if (BATTLE_RULES[tier].Gift) {
+      //   const filteredGifts = BATTLE_RULES[tier].Gift.filter(gift =>
+      //     !hiddenItemsFound.includes(gift.giftId))
+      //   if (filteredGifts.length > 0) {
+      //     return filteredGifts[0]
+      //   }
+      // }
       // Award a prize to the user based on their total win count
       let userWins = battleStadiumRecord[RESULT_PLAYER_VICTORY]
       // Check if amulet coin is being used
@@ -900,8 +900,9 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   
       for (const prizeTier of PRIZES) {
         if (userWins >= prizeTier.wins) {
-          console.log(`${battleRef.id} ${userId} ${userWins} => ${prize} for ${prizeTier.wins}`)
-          return randomItem(prizeTier.items)
+          const userPrize = randomItem(prizeTier.items)
+          console.log(`${battleRef.id} ${userId} ${userWins} => ${userPrize} for ${prizeTier.wins}`)
+          return userPrize
         }
       }
     }
@@ -1008,9 +1009,15 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
         userId)
     }
     try {
-      html += `- Your <img src="${Sprite.pkmn(battle.species[0])}"/>` +
-        ` versus <img src="${Sprite.pkmn(battle.opponent[0])}"/>` +
-        ` on ${dateString}`
+      html += `- Your`
+      for (let i = 0; i < BATTLE_TIERS[battle.tier].PokemonSlots; i++) {
+        html += `<img src="${Sprite.pkmn(battle.species[i])}"/>`
+      }
+      html += ` versus `
+      for (let i = 0; i < BATTLE_TIERS[battle.tier].PokemonSlots; i++) {
+        html += `<img src="${Sprite.pkmn(battle.opponent[i])}"/>`
+      }
+      html += ` on ${dateString}`
       if (battle.result === 1) {
         html += ` (WIN)`
       } else if (battle.result === 2) {
