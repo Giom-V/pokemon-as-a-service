@@ -10,6 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
+import './collapsible-card.js';
 import './hp-bar'
 import * as Sprite from './sprites.js'
 import { BATTLE_TIERS } from './battle-tiers.js'
@@ -106,7 +107,7 @@ class BattleStadium extends PolymerElement {
 
       <div>
 
-      <div class="card" id="preliminary">
+      <collapsible-card id="preliminary">
         <h1>Battle Stadium</h1>
         <p>
             The Battle Stadium is a challenging battle location where you compete with opponents
@@ -141,8 +142,9 @@ class BattleStadium extends PolymerElement {
         <paper-toggle-button id="toggle-practice">Practice (No time limit)</paper-toggle-button><br>
         <paper-button raised id="start-battle">Battle</paper-button>
         <br><span id="picker-msg"></span>
-        <paper-button raised id="my-record">Get my battle history</paper-button>
-      </div>
+        <paper-button raised id="my-record">Battle Stadium history</paper-button>
+        <paper-button raised id="my-record-legacy">Battle Box history</paper-button>
+      </collapsible-card>
 
       <div class="card" id="leaderboard">
         <h1>Leaderboard</h1>
@@ -177,10 +179,10 @@ class BattleStadium extends PolymerElement {
         <paper-button raised id="match-reset">Reset</paper-button>
       </div>
 
-      <div class="card" id="card-record">
+      <collapsible-card id="card-record">
         <h2 id="card-record-record"></h2>
         <p id="card-record-list"></p>
-      </div>
+      </collapsible-card>
 
       </div>
     `;
@@ -343,6 +345,20 @@ class BattleStadium extends PolymerElement {
       })
   }
 
+  getRecordLegacy() {
+    this.$['my-record-legacy'].disabled = true
+    firebase.functions().httpsCallable('battle_box_history')()
+      .then(res => {
+        this.$['card-record'].style.display = 'block'
+        this.$['card-record-record'].innerHTML = res.data.record
+        this.$['card-record-list'].innerHTML = res.data.html
+      }).catch(err => {
+        this.$['card-record'].style.display = 'block'
+        this.$['card-record-record'].innerHTML = `Unable to retrieve record`
+        this.$['card-record-list'].innerHTML = err
+      })
+  }
+
   async loadLeaderboard() {
     this.$['leaderboard'].style.display = 'block'
     const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/battle_stadium_leaderboard', {
@@ -390,6 +406,9 @@ class BattleStadium extends PolymerElement {
 
     this.$['my-record'].onclick = () => {
       this.getRecord()
+    }
+    this.$['my-record-legacy'].onclick = () => {
+      this.getRecordLegacy()
     }
 
     this.$['start-battle'].onclick = () => {

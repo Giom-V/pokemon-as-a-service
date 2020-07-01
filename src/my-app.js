@@ -134,7 +134,6 @@ class MyApp extends PolymerElement {
               <a name="gts-history" href="[[rootPath]]gts-history">&emsp;My past trades</a>
               <a name="lottery" href="[[rootPath]]lottery">Game Corner</a>
               <a name="daycare" href="[[rootPath]]daycare">Day Care</a>
-              <a name="battle-box" href="[[rootPath]]battle-box">Battle Box</a>
               <a name="battle-stadium" href="[[rootPath]]battle-stadium">Battle Stadium</a>
               <a name="raids" href="[[rootPath]]raids">Raids</a>
               <a name="quests" href="[[rootPath]]quests">Quests</a>
