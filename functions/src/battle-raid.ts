@@ -50,7 +50,7 @@ import {execute, ExecuteLog,
   PRIZES_TREASURE, PRIZES_RAIDS_1, PRIZES_RAIDS_2,
 } from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
-import {captureMewtwo} from './dowsing-machine'
+import {captureMewtwo} from './dowsing-machine.types'
 import { violatesSpeciesClause, violatesRoomSize } from './battle-raid.utils';
 import { ITEMS } from './items-list';
 const db = admin.firestore()
@@ -403,12 +403,22 @@ exports.raid_publicize = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('failed-precondition',
       'Only the host can publish a new raid')
   }
+  if (raid.state !== CREATED) {
+    throw new functions.https.HttpsError('failed-precondition',
+      `The raid cannot be published in its current state ${raid.state}`)
+  }
 
   await db.collection('raids').doc(raidId).update({isPublic: true})
 
   await db.runTransaction(async transaction => {
     const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
-    const {list} = publicDoc.data()
+    const {list} = publicDoc.data() as {list: any[]}
+
+    if (list.filter(entry => entry.id === raidId).length) {
+      throw new functions.https.HttpsError('already-exists',
+        'This raid is already marked as public.')
+    }
+
     list.unshift({
       boss: raid.boss,
       id: raidId,
@@ -595,7 +605,8 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     }
   }
 
-  await db.runTransaction(async transaction => {
+  try {
+    await db.runTransaction(async transaction => {
     // Do this in a transaction to avoid race conditions
     const raidDoc = await transaction.get(db.collection('raids').doc(raidId))
     const raid = raidDoc.data() as DbRaid
@@ -654,7 +665,11 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       playerList: Object.keys(raid.players),
       timestampLastUpdated: FieldValue.serverTimestamp()
     })
-  })
+    })
+  } catch (e) {
+    throw new functions.https.HttpsError('deadline-exceeded',
+      'Too many people are doing this right now. Please give it a second: ' + e)
+  }
 
   return raid.players[userId]
 })
