@@ -135,15 +135,14 @@ const HIT_MANY = (move, mult, min, max) => {
 }
 
 export const BUFF_STAT = (caster: Pokemon, stat: Stat, stages = 1): Log => {
+  const log = newLog()
   if (caster.statBuffs[stat] >= 6 && stages > 0) {
-    return {
-      msg: [`${caster.species}'s ${stat} won't go any higher!`]
-    }
+    log.add(`${caster.species}'s ${stat} won't go any higher!`)
+    return log
   }
   if (caster.statBuffs[stat] <= -6 && stages < 0) {
-    return {
-      msg: [`${caster.species}'s ${stat} won't go any lower!`]
-    }
+    log.add(`${caster.species}'s ${stat} won't go any lower!`)
+    return log
   }
   caster.statBuffs[stat] += stages
   // Clamp -6 <= stat <= 6
@@ -157,9 +156,8 @@ export const BUFF_STAT = (caster: Pokemon, stat: Stat, stages = 1): Log => {
     2: 'rose sharply',
     3: 'rose dramatically',
   }
-  return {
-    msg: [`${caster.species}'s ${stat} ${statMgs[stages]}`]
-  }
+  log.add(`${caster.species}'s ${stat} ${statMgs[stages]}`)
+  return log
 }
 
 const BUFF_ALL = (caster) => {
@@ -1606,8 +1604,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Normal',
-    onBeforeMove: (caster, target, move) => {
-      const newmove = randomItem(Object.values(Movepool))
+    onBeforeMove: (caster, target, move, field) => {
+      const newmove = randomItem(Object.values(Movepool)) as Move
       move.name = newmove.name
       move.accuracy = newmove.accuracy
       move.attackKey = newmove.attackKey
@@ -1620,7 +1618,7 @@ export const Movepool: Movepool = {
         msg: [
           `${caster.species} wagged its fingers`,
           `${caster.species} used ${move.name}`,
-          ...newmove.onBeforeMove(caster, target, move).msg
+          ...newmove.onBeforeMove(caster, target, move, field).msg
         ]
       }
     },
@@ -2710,7 +2708,6 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (caster, target) => {
       const msg = BUFF_STAT(caster, 'spAttack', 1)
-      msg.add(`${caster.species}'s special attack rose`)
       if (target.status && target.status.name === 'Asleep') {
         target.status = undefined
         msg.add(`${target.species} woke up`)
