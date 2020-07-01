@@ -14,6 +14,8 @@ import * as Sprite from './sprites.js'
 import * as Pkmn from './pokemon'
 import { ITEMS } from './items-list'
 import './hp-bar'
+import './collapsible-card'
+import { Badge } from './badge.js';
 
 class BattleRaids extends PolymerElement {
   static get template() {
@@ -38,12 +40,6 @@ class BattleRaids extends PolymerElement {
             margin: 8px;
             cursor: pointer;
             display: inline-block;
-        }
-
-        #public-raids-list {
-          max-height: 100px;
-          overflow-y: auto;
-          width: 200px;
         }
 
         .selected {
@@ -223,7 +219,7 @@ class BattleRaids extends PolymerElement {
         </div>
       </template>
 
-      <div class="card" id="preliminary">
+      <collapsible-card id="preliminary">
         <h1>Raid Battles</h1>
         <p>
             Raids are challenging battles where multiple trainers must cooperate
@@ -246,6 +242,32 @@ class BattleRaids extends PolymerElement {
             Every player will receive 5 Raid Passes and 2 Wishing Pieces per day, and can hold up to 10 at
             a time of each.
         </p>
+
+        <template is="dom-if" if="[[lastRaidDate]]">
+          <small>
+          Last raid was created on {{lastRaidDateStr}}.
+          You have {{wishingpiece}} wishing pieces you can use
+          at any time.
+          </small>
+        </template>
+
+        <br><small>Good for 2-4 players</small><br>
+        <paper-button raised id="raid-create-1">Create a 1-Star Raid</paper-button>
+        <br><small>Good for 4-8 players</small><br>
+        <paper-button raised id="raid-create-2">Create a 2-Star Raid</paper-button>
+        <br><small>Good for 8-12 players</small><br>
+        <paper-button raised id="raid-create-3">Create a 3-Star Raid</paper-button>
+        <br><small>Good for 12-16 players</small><br>
+        <paper-button raised id="raid-create-4">Create a 4-Star Raid</paper-button>
+        <br><small>Good for 16-20 players</small><br>
+        <paper-button raised id="raid-create-5">Create a 5-Star Raid</paper-button>
+        <br><small>Good for up to 24 players</small><br>
+        <paper-button raised id="raid-create-6">Create a 6-Star Raid</paper-button>
+        
+        <div id="raid-create-msg"></div>
+      </collapsible-card>
+
+      <collapsible-card>
         <div id="my-raids">
           <template is="dom-if" if="[[myRaids]]">
             <h3>Current raids you are hosting</h3>
@@ -270,7 +292,7 @@ class BattleRaids extends PolymerElement {
 
         <div id="joined-raids">
           <template is="dom-if" if="[[joinedRaids]]">
-            <h3>Joined raids (BETA)</h3>
+            <h3>Joined raids</h3>
             <ul id="joined-raids-list">
               <template is="dom-repeat" items="[[joinedRaids]]">
                 <li>
@@ -296,7 +318,10 @@ class BattleRaids extends PolymerElement {
                 <li>
                   <a href="https://pokemon-of-the-week.firebaseapp.com/raids?{{item.id}}">
                     Versus
-                    <img src="{{item.boss}}" class="classified small" />
+                    <img src="{{item.boss}}"
+                      alt="{{item.title}}"
+                      title="{{item.title}}"
+                      class="classified small" />
                   </a>
                   &emsp;
                   {{item.rating}} ☆
@@ -305,28 +330,7 @@ class BattleRaids extends PolymerElement {
             </ul>
           </template>
         </div>
-
-        <template is="dom-if" if="[[lastRaidDate]]">
-          <small>
-          Last raid was created on {{lastRaidDateStr}}.
-          You have {{wishingpiece}} wishing pieces you can use
-          at any time.
-          </small>
-        </template>
-
-        <br><small>Good for 2-4 players</small><br>
-        <paper-button raised id="raid-create-1">Create a 1-Star Raid</paper-button>
-        <br><small>Good for 4-8 players</small><br>
-        <paper-button raised id="raid-create-2">Create a 2-Star Raid</paper-button>
-        <br><small>Good for 8-12 players</small><br>
-        <paper-button raised id="raid-create-3">Create a 3-Star Raid</paper-button>
-        <br><small>Good for 12-16 players</small><br>
-        <paper-button raised id="raid-create-4">Create a 4-Star Raid</paper-button>
-        <br><small>Good for 16-20 players</small><br>
-        <paper-button raised id="raid-create-5">Create a 5-Star Raid</paper-button>
-        
-        <div id="raid-create-msg"></div>
-      </div>
+      </collapsible-card>
 
       <template is="dom-if" if="{{raidBadId}}">
         <div class="card">
@@ -523,20 +527,21 @@ class BattleRaids extends PolymerElement {
     if (!this.items) return
     this.passPrice = Math.ceil(this.rating / 2)
     this.passCount = ('raidpass' in this.items) ? this.items.raidpass : 5
+    this.passDebt = this.passPrice - this.passCount
     this.wishingpiece = this.items['wishingpiece'] || 0
     this.needToBuyRaidPass = this.passPrice > this.passCount
     // Hope UI loads in
     window.requestAnimationFrame(() => {
       const raidPassCount = this.$.join.querySelector('#buyRaidPassCount')
       if (!raidPassCount) return;
-      if (this.passPrice > 1) {
-        raidPassCount.innerText = `Buy ${this.passPrice} raid pass`
+      if (this.passDebt === 1) {
+        raidPassCount.innerText = `Buy ${this.passDebt} raid pass`
       } else {
-        raidPassCount.innerText = `Buy ${this.passPrice} raid passes`
+        raidPassCount.innerText = `Buy ${this.passDebt} raid passes`
       }
 
       const raidPassCost = this.$.join.querySelector('#buyRaidPassCost')
-      raidPassCost.innerText = `${ITEMS.raidpass.buy * this.passPrice}`
+      raidPassCost.innerText = `${ITEMS.raidpass.buy * this.passDebt}`
     })
     // Show pricing
     if (this.$['raid-join']) {
@@ -552,7 +557,7 @@ class BattleRaids extends PolymerElement {
     raidPassButton.disabled = true
     return firebase.functions().httpsCallable('exchange')({
       type: 'raidpass',
-      count: this.passPrice
+      count: this.passDebt
     })
     .then(() => { })
     .catch((e) => { alert(e.message) })
@@ -561,7 +566,9 @@ class BattleRaids extends PolymerElement {
   raidPublish() {
     document.getElementById('raid-dialog').open()
     document.getElementById('raid-dialog-details').innerHTML =
-      `Make public? Once this is done, you cannot take it back.`
+      `Make this raid public? Once this is done, any player will be able to
+      manually or automatically find this raid ID.
+      You cannot take it back.`
     document.getElementById('raid-dialog-button').onclick = async _ => {
       const raidPublish = this.$.join.querySelector('#raid-publish')
       try {
@@ -570,7 +577,6 @@ class BattleRaids extends PolymerElement {
         await firebase.functions().httpsCallable('raid_publicize')({
           raidId: this.raidId
         })
-        raidPublish.disabled = false
       } catch (e) {
         raidPublish.disabled = false
         document.getElementById('raid-dialog').open()
@@ -861,6 +867,9 @@ class BattleRaids extends PolymerElement {
     // Only on July 1st UTC
     const supportLegendaryRaid = legendaryRaidDate.getUTCMonth() === 6 &&
       legendaryRaidDate.getUTCDate() === 1
+    if (!supportLegendaryRaid) {
+      this.$['raid-create-6'].style.display = 'none'
+    }
     const maxRaidRating = supportLegendaryRaid ? 6 : 5
     for (let i = 1; i <= maxRaidRating; i++) {
       this.$[`raid-create-${i}`].onclick = async () => {
@@ -934,9 +943,16 @@ class BattleRaids extends PolymerElement {
           return {
             url: `/raids?${data.id}`,
             id: data.id,
+            bossId: data.boss,
             boss: Sprite.pkmn(data.boss),
+            title: Badge.toLabel(data.boss),
             rating: data.rating,
           }
+        }).sort((a, b) => {
+          if (a.bossId === b.bossId) {
+            return a.rating - b.rating
+          }
+          return a.bossId > b.bossId  ? 1 : -1 // Sort by ID
         })
         this.set('publicRaids', publicRaids)
 
