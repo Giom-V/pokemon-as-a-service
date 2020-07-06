@@ -120,6 +120,14 @@ class MyBag extends PolymerElement {
           [Quests.DEVONSCOPE]: {
             label: 'Devon Scope',
             badge: 'potw-item-devonscope',
+          },
+          [Quests.RED_ORB]: {
+            label: 'Red Orb',
+            badge: 'potw-item-redorb'
+          },
+          [Quests.BLUE_ORB]: {
+            label: 'Blue Orb',
+            badge: 'potw-item-blueorb'
           }
         }
       }
@@ -180,6 +188,7 @@ class MyBag extends PolymerElement {
         const url = Sprite.badge(value.badge)
         htmlOuts.key += `<div id="item-${value.label}" class="item" title="${value.label}">` +
           `<img id="item-icon-${value.label}" class="item-icon" src="${url}" alt="${value.label}" />` +
+          value.label +
           `</div>`;
       }
     }
