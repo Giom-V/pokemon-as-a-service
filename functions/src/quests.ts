@@ -127,11 +127,11 @@ export const POKEDEX_QUESTS: Quest[] = [{
 }]
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  badge: 'potw-150-shiny',
-  title: 'Shiny Mewtwo Raids',
-  count: 500_000,
-  hint: ['A global pot of 500,000 Pokeballs will unlock a day of Shiny Mewtwo raids.']
+  docId: 'unavailable',
+  badge: 'potw-151-shiny',
+  title: 'Shiny Mew Raids',
+  count: 750_000,
+  hint: ['A global pot of 750,000 Pokeballs will unlock a day of Shiny Mew raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Achivement[] = [{

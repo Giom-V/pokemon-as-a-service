@@ -305,8 +305,8 @@ class MyQuests extends PolymerElement {
     this.db = firebase.firestore();
 
     const global = await this.db.collection('test').doc('global').get()
-    const {shinyMewtwo} = global.data()
-    this.$['donate-current'].innerText = `${shinyMewtwo} donations`
+    const {shinyMew} = global.data()
+    this.$['donate-current'].innerText = `${shinyMew} donations`
   }
 }
 
