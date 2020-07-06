@@ -833,7 +833,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   const match = await matchup(
     species.slice(0, SLICE), heldItems,
     opponent.slice(0, SLICE), oppoHeldItems,
-    'Cloudy', /* weatherEffect */
+    weatherEffect,
   )
   console.log('Match result', match.msg)
   if (practice) {
@@ -884,13 +884,13 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
 
   const prize = (() => {
     if (match.result === RESULT_PLAYER_VICTORY) {
-      // if (BATTLE_RULES[tier].Gift) {
-      //   const filteredGifts = BATTLE_RULES[tier].Gift.filter(gift =>
-      //     !hiddenItemsFound.includes(gift.giftId))
-      //   if (filteredGifts.length > 0) {
-      //     return filteredGifts[0]
-      //   }
-      // }
+      if (BATTLE_RULES[tier].Gift) {
+        const filteredGifts = BATTLE_RULES[tier].Gift.filter(gift =>
+          !hiddenItemsFound.includes(gift.giftId))
+        if (filteredGifts.length > 0) {
+          return filteredGifts[0]
+        }
+      }
       // Award a prize to the user based on their total win count
       let userWins = battleStadiumRecord[RESULT_PLAYER_VICTORY]
       // Check if amulet coin is being used
@@ -898,24 +898,22 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
         userWins *= 2
       }
   
+      let awardedPrize: ItemId = 'pokeball'
       for (const prizeTier of PRIZES) {
         if (userWins >= prizeTier.wins) {
           const userPrize = randomItem(prizeTier.items)
           console.log(`${battleRef.id} ${userId} ${userWins} => ${userPrize} for ${prizeTier.wins}`)
-          return userPrize
+          awardedPrize = userPrize
         }
       }
+      return awardedPrize
     }
   })()
   await db.runTransaction(async (transaction) => {
     const user = await transaction.get(userRef)
-    if (!ITEMS[prize]) {
+    if (typeof prize !== 'string') {
       const {hiddenItemsFound} = user.data()
-      if (prize === 'redorb') {
-        hiddenItemsFound.push(RED_ORB)
-      } else if (prize === 'blueorb') {
-        hiddenItemsFound.push(BLUE_ORB)
-      }
+      hiddenItemsFound.push(prize.giftId)
       await transaction.update(user.ref, { battleStadiumRecord, hiddenItemsFound })
     } else {
       const {items} = user.data()
