@@ -1182,7 +1182,7 @@ export const BAZAAR: Bazaar = {
   shellcollectorLow: {
     name: 'Low Tide Shell Merchant',
     isOpen: (date) => {
-      const hours = new Date(date).getHours()
+      const hours = new Date(date).getUTCHours()
       // Low
       if (hours < 3 || (hours < 15 && hours >= 9) || hours > 21) {
         return BAZAAR_CLOSED
@@ -1198,7 +1198,7 @@ export const BAZAAR: Bazaar = {
   shellcollectorHigh: {
     name: 'High Tide Shell Merchant',
     isOpen: (date) => {
-      const hours = new Date(date).getHours()
+      const hours = new Date(date).getUTCHours()
       // Low
       if ((hours >= 3 && hours < 9) || (hours >= 15 && hours < 21)) {
         return BAZAAR_CLOSED
@@ -1210,5 +1210,31 @@ export const BAZAAR: Bazaar = {
       name: 'shellbell',
       rate: 4
     }]
-  }
+  },
+  vitaminClerk: {
+    name: 'Vitamin Clerk',
+    isOpen: (date, items) => {
+      const hours = new Date(date).getUTCHours()
+      // Open at seedy hours
+      if (hours > 3 && hours < 21) {
+        return BAZAAR_CLOSED
+      }
+      if (items.protein >= 5 && items.iron >= 5 && items.carbos >= 5) {
+        return BAZAAR_SOLDOUT
+      }
+      return BAZAAR_OPEN
+    },
+    maxItems: 5,
+    currency: 'pokeball',
+    items: [{
+      name: 'carbos',
+      rate: 3,
+    }, {
+      name: 'protein',
+      rate: 3,
+    }, {
+      name: 'iron',
+      rate: 3,
+    }]
+  },
 }
