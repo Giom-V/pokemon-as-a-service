@@ -69,7 +69,9 @@ export function openPokedex(badgeId, _, currentBadges) {
       document.getElementById('dex-text').innerHTML += "<br><br><b>Current Forms</b><br>"
       set.forEach(badge => {
         document.getElementById('dex-text').innerHTML +=
-          `<img src="${Sprite.pkmn(badge)}" />`
+          `<img src="${Sprite.pkmn(badge)}"
+              title="${badge}"
+              alt="${badge}" />&emsp;`
       })
     }
   }
