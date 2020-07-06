@@ -186,7 +186,7 @@ export const COMMUNITY_ACHIEVEMENTS: Achivement[] = [{
     }
     return false
   },
-  hint: ['Send 255+ Caterpie to the Battle Stadium']
+  hint: ['Send 255+ Caterpie in a row to the Battle Stadium']
 }, {
   badge: 'potw-152',
   title: 'Chonkorita',
