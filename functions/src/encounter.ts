@@ -93,6 +93,7 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
       P.Spoink,
       P.Shuppet,
       P.Duskull,
+      P.Baltoy,
     )
   }
 
@@ -107,6 +108,9 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
   }
 
   if (location) {
+    if (location.forecast === 'Rain' && hoenn) {
+      list.push(P.Lotad, P.Lotad)
+    }
     if (location.forecast === 'Thunderstorm' && location.terrain === 'Rural' && hoenn) {
       list.push(P.Electrike, P.Electrike)
     }
@@ -257,6 +261,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
       P.Dusclops,
       P.Chimecho,
       P.Absol,
+      P.Claydol,
     )
   }
 
@@ -267,12 +272,15 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
   if (location) {
     if (location.forecast === 'Cloudy') {
       list.push('potw-044', 'potw-044') // Gloom
+      if (hoenn) {
+        list.push(P.Castform)
+      }
     }
     if (location.forecast === 'Fog') {
       list.push('potw-110', 'potw-110') // Weezing
       list.push('potw-147', 'potw-147') // Dratini
       if (hoenn) {
-        list.push(P.Swablu, P.Swablu)
+        list.push(P.Swablu, P.Swablu, P.Castform)
       }
     }
     if (location.forecast === 'Heat Wave') {
@@ -280,17 +288,20 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
         list.push('potw-219', 'potw-219') // Magcargo
       }
       if (hoenn) {
-        list.push('potw-324', 'potw-324') // Torkoal
+        list.push(P.Torkoal, P.Torkoal, P.Castform_Sunny)
       }
+    }
+    if (location.forecast === 'Rain' && hoenn) {
+      list.push(P.Castform_Rainy)
     }
     if (location.forecast === 'Sandstorm' && hoenn) {
       list.push(P.Trapinch, P.Trapinch)
     }
     if (location.forecast === 'Snow' && hoenn) {
-      list.push('potw-362', 'potw-362') // Glalie
+      list.push(P.Glalie, P.Glalie, P.Castform_Snowy)
     }
     if (location.forecast === 'Sunny' && hoenn) {
-      list.push(P.Nuzleaf, P.Nuzleaf)
+      list.push(P.Nuzleaf, P.Nuzleaf, P.Castform_Sunny)
     }
     if (location.forecast === 'Thunderstorm') {
       list.push('potw-082', 'potw-082') // Magneton
@@ -310,6 +321,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
     if (location.region === 'Asia' && hoenn) {
       list.push(P.Meditite, P.Meditite)
     }
+    if (location.region === 'Mediterranean' && hoenn) {
+      list.push(P.Corphish, P.Corphish)
+    }
     if (location.region === 'North America' && hoenn) {
       list.push('potw-311', 'potw-311', // Plusle
         P.Nincada, P.Nincada)
@@ -320,6 +334,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
     }
     if (location.region === 'Pacific Islands') {
       list.push('potw-053', 'potw-053') // Persian
+      if (hoenn) {
+        list.push(P.Nosepass, P.Nosepass)
+      }
     }
     if (location.region === 'South America') {
       list.push('potw-079', 'potw-079') // Slowpoke
@@ -443,6 +460,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     list.push(
       'potw-297',  // Hariyama
       P.Grumpig,
+      P.Gardevoir,
     )
     if (user.currentBadges.includes(P.Seviper)) {
       list.push(P.Zangoose)
@@ -475,6 +493,9 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     }
     if (location.forecast === 'Heat Wave') {
       list.push('potw-126', 'potw-126') // Magmar
+    }
+    if (location.forecast === 'Rain' && hoenn) {
+      list.push(P.Lombre, P.Lombre)
     }
     if (location.forecast === 'Sandstorm' && hoenn) {
       list.push(P.Vibrava, P.Vibrava)
