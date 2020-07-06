@@ -15,9 +15,9 @@ export const BREEDING_CLUB = [
 
 let _sudowoodoArray = []
 export const sudowoodoArray = () => {
-  if (!_sudowoodoArray.length) {
-    throw new Error('Functions have not fully loaded keys')
-  }
+  // if (!_sudowoodoArray.length) {
+  //   throw new Error('Functions have not fully loaded keys')
+  // }
   return _sudowoodoArray
 }
 
