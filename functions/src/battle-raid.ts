@@ -64,35 +64,39 @@ const bosses = [
   [],
   /* 1-Star */
   [{
-    species: `${P.Treecko}-var1`,
+    species: `${P.Bulbasaur}-var1`,
   }, {
-    species: `${P.Torchic}-var1`,
+    species: `${P.Charmander}-var1`,
   }, {
-    species: `${P.Mudkip}-var1`,
+    species: `${P.Squirtle}-var1`,
   }, {
-    species: 'potw-138-var1', // Omanyte
+    species: `${P.Omanyte}-var2`
   }, {
-    species: 'potw-140-var1', // Kabuto
+    species: `${P.Kabuto}-var2`
+  }, {
+    species: `${P.Pikachu}-var1s`
   }],
   /* 2-Star */
   [{
-    species: `${P.Grovyle}-var1`,
+    species: `${P.Ivysaur}-var1`,
   }, {
-    species: `${P.Combusken}-var1`,
+    species: `${P.Charmeleon}-var1`,
   }, {
-    species: `${P.Marshtomp}-var1`,
+    species: `${P.Wartortle}-var1`,
   }, {
-    species: 'potw-138-var1', // Omanyte
+    species: `${P.Omanyte}-var2`
   }, {
-    species: 'potw-140-var1', // Kabuto
+    species: `${P.Kabuto}-var2`
+  }, {
+    species: `${P.Pikachu}-var1`,
   }],
   /* 3-Star */
   [{
-    species: `${P.Sceptile}-var1`,
+    species: `${P.Venusaur}-var1`,
   }, {
-    species: `${P.Blaziken}-var1`,
+    species: `${P.Charizard}-var1`,
   }, {
-    species: `${P.Swampert}-var1`,
+    species: `${P.Blastoise}-var1`,
   }, {
     species: `${P.Cradily}-var1`,
   }, {
@@ -105,20 +109,22 @@ const bosses = [
     species: 'potw-248-var2', // Tyranitar
   }, {
     species: 'potw-142-var2', // Aerodactyl
+  }, {
+    speciies: `${P.Blissey}-var1`
   }],
   /* 5-Star */
   [{
-    species: 'potw-144-var1', // Articuno
+    species: `${P.Articuno}-var2`
   }, {
-    species: 'potw-145-var1', // Zapdos
+    species: `${P.Zapdos}-var2`
   }, {
-    species: 'potw-146-var1', // Moltres
+    species: `${P.Moltres}-var2`
   }, {
-    species: 'potw-243-var1', // Raikou
+    species: `${P.Raikou}-var2`
   }, {
-    species: 'potw-244-var1', // Entei
+    species: `${P.Entei}-var2`
   }, {
-    species: 'potw-245-var1', // Suicune
+    species: `${P.Suicune}-var2`
   },/* {
     species: 'potw-010', // Caterpie
     novelMoves: ['Electroweb']
@@ -131,101 +137,155 @@ const bosses = [
 
 const regionBoss = {
   'North America': [{
-    species: `${P.Pinsir}-var1`,
+    species: `${P.Raticate}-var1`,
+  }, {
+    species: `${P.Noctowl}-var1`
   }],
   'South America': [{
-    species: `${P.Tentacruel}-var1`
+    species: `${P.Victreebel}-var1`
+  }, {
+    species: `${P.Venomoth}-var1`
   }],
   'North Europe': [{
-    species: `${P.Xatu}-var1`,
+    species: `${P.Sandslash}-var1`,
+  }, {
+    species: `${P.Sandslash}-var2`
   }],
   'Mediterranean': [{
-    species: `${P.Lapras}-var1`
+    species: `${P.Qwilfish}-var1`
+  }, {
+    species: `${P.Kingler}-var2`
   }],
   'Africa / Middle East': [{
-    species: `${P.Donphan}-var1`
+    species: `${P.Girafarig}-var1`
+  }, {
+    species: `${P.Mightyena}-var2`
   }],
   'Asia': [{
-    species: `${P.Misdreavus}-var1`,
+    species: `${P.Medicham}-var1`,
+  }, {
+    species: `${P.Gyarados}-var2`
   }],
   'Pacific Islands': [{
-    species: `${P.Octillery}-var1`,
+    species: `${P.Corsola}-var1`,
+  }, {
+    species: `${P.Mantine}-var1`
   }],
   'Australia / New Zealand': [{
-    species: `${P.Dodrio}-var1`
+    species: `${P.Corsola}-var1`
+  }, {
+    species: `${P.Kangaskhan}-var2`
   }],
 }
 
 const forecastBoss = {
   Cloudy: [{
-    species: `${P.Fearow}-var1`,
+    species: `${P.Haunter}-var1`,
+  }, {
+    species: `${P.Gengar}-var1`
   }],
   'Diamond Dust': [{
-    species: 'potw-132'       // Ditto
+    species: `${P.Cloyster}-var1`,
+  }, {
+    species: `${P.Sneasel}-var1`
   }],
   Fog: [{
-    species: `${P.Gardevoir}-var1`
+    species: `${P.Kadabra}-var1`
+  }, {
+    species: `${P.Alakazam}-var1`
   }],
   'Heat Wave': [{
-    species: `${P.Rapidash}-var1`,
+    species: `${P.Flareon}-var1`,
+  }, {
+    species: `${P.Ninetales}-var1`
   }],
   Rain: [{
-    species: `${P.Azumarill}-var1`
+    species: `${P.Poliwrath}-var1`
+  }, {
+    species: `${P.Mantine}-var1`
   }],
   Sandstorm: [{
-    species: `${P.Gligar}-var1`,
+    species: `${P.Skarmory}-var1`,
+  }, {
+    species: `${P.Pupitar}-var1`
   }],
   Snow: [{
-    species: `${P.Glalie}-var1`,
+    species: `${P.Cloyster}-var1`,
+  }, {
+    species: `${P.Sneasel}-var1`
   }],
   Thunderstorm: [{
-    species: `${P.Ampharos}-var1`,
+    species: `${P.Manectric}-var1`,
+  }, {
+    species: `${P.Jolteon}-var1`
   }],
   Sunny: [{
-    species: `${P.Jumpluff}-var1`,
+    species: `${P.Snorlax}-var1`,
+  }, {
+    species: `${P.Exeggutor}-var1`
   }]
 }
 
 const terrainBoss = {
   Bay: [{
-    species: `${P.Crawdaunt}-var1`
+    species: `${P.Shuckle}-var1`
+  }, {
+    species: `${P.Vaporeon}-var1`
   }],
   Beach: [{
-    species: `${P.Crawdaunt}-var1`
+    species: `${P.Shuckle}-var1`
+  }, {
+    species: `${P.Corsola}-var1`
   }],
   Mountain: [{
-    species: `${P.Glalie}-var1`
+    species: `${P.Graveler}-var1`
+  }, {
+    species: `${P.Golem}-var1`
   }],
   Tropical: [{
-    species: `${P.Beautifly}-var1`
+    species: `${P.Victreebel}-var1`
+  }, {
+    species: `${P.Exeggutor}-var1`
   }],
   Rural: [{
-    species: `${P.Linoone}-var1`
+    species: `${P.Zangoose}-var1`
+  }, {
+    species: `${P.Seviper}-var1`
   }],
   Desert: [{
-    species: `${P.Flygon}-var1`
+    species: `${P.Skarmory}-var1`
+  }, {
+    species: `${P.Gligar}-var1`
   }],
   Grasslands: [{
-    species: `${P.Volbeat}-var1`
+    species: `${P.Vileplume}-var1`
   }, {
-    species: `${P.Illumise}-var1`
+    species: `${P.Arcanine}-var1`
   }],
   Gardens: [{
-    species: `${P.Volbeat}-var1`
+    species: `${P.Smeargle}-var1`
   }, {
-    species: `${P.Illumise}-var1`
+    species: `${P.Weepinbell}-var1`
   }],
   Forest: [{
-    species: `${P.Swellow}-var1`
+    species: `${P.Weepinbell}-var1`
+  }, {
+    species: `${P.Ariados}-var1`
   }],
   Urban: [{
-    species: `${P.Swalot}-var1`
+    species: `${P.Machoke}-var1`
+  }, {
+    species: `${P.Machamp}-var1`
   }],
   Rainforest: [{
-    species: `${P.Shiftry}-var1`
+    species: `${P.Heracross}-var1`
+  }, {
+    species: `${P.Ursaring}-var1`
   }],
   Oceanic: [{
-    species: `${P.Whiscash}-var1`
+    species: `${P.Starmie}-var1`
+  }, {
+    species: `${P.Lapras}-var1`
   }]
 }
 
@@ -950,7 +1010,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   const weather = raid.locationWeather
 
   // Run the battle
-  const result = await matchup(players, playerItems, raid.boss, raid.rating, 'Cloudy' /* weather */)
+  const result = await matchup(players, playerItems, raid.boss, raid.rating, weather)
 
   // Mark as completed to prevent repeatedly running raid past this point
   try {
