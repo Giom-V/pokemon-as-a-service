@@ -15,6 +15,7 @@ import './hp-bar'
 import * as Sprite from './sprites.js'
 import { BATTLE_TIERS } from './battle-tiers.js'
 import { ITEMS } from './items-list.js';
+import { RED_ORB, BLUE_ORB } from './quests.js';
 
 const TIERS = BATTLE_TIERS
 
@@ -276,8 +277,14 @@ class BattleStadium extends PolymerElement {
       }
 
       if (res.data.prize) {
-        const label = ITEMS[res.data.prize].label
-        this.$['match-prize'].innerHTML = `You received a <strong>${label}</strong> as a prize.`
+        if (ITEMS[res.data.prize]) {
+          const label = ITEMS[res.data.prize].label
+          this.$['match-prize'].innerHTML = `You received a <strong>${label}</strong> as a prize.`
+        } else if (res.data.prize === RED_ORB) {
+          this.$['match-prize'].innerHTML = `You received a glowing <strong>Red Orb</strong> as a prize.`
+        } else if (res.data.prize === BLUE_ORB) {
+          this.$['match-prize'].innerHTML = `You received a glistening <strong>Blue Orb</strong> as a prize.`
+        }
       } else {
         this.$['match-prize'].innerHTML = ''
       }
