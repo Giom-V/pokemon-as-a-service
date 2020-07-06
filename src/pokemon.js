@@ -1,5 +1,7 @@
-import { Badge } from "./badge";
-export const datastore = {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const badge_1 = require("./badge");
+exports.datastore = {
     "potw-001": {
         "levelAt": 16,
         "defense": 49,
@@ -19,6 +21,9 @@ export const datastore = {
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
             'Swords Dance',
             'Poison Powder',
+        ],
+        novelMoves: [[],
+            ['Mud-Slap']
         ],
         "spDefense": 65,
         "spAttack": 65,
@@ -40,6 +45,9 @@ export const datastore = {
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
             'Swords Dance',
             'Poison Powder',
+        ],
+        novelMoves: [[],
+            ['Mud-Slap']
         ],
         "spDefense": 80,
         "spAttack": 80,
@@ -72,6 +80,9 @@ export const datastore = {
             'Defense Curl', 'Swords Dance',
             'Poison Powder',
         ],
+        novelMoves: [[],
+            ['Earthquake']
+        ],
         "speed": 80,
         "eggBase": "potw-001",
         "eggGroup": ["Monster", "Grass"]
@@ -100,6 +111,9 @@ export const datastore = {
             'Swords Dance',
             'Will-O-Wisp',
             'Dragon Dance',
+        ],
+        novelMoves: [[],
+            ['Dragon Rage']
         ],
         "spDefense": 50,
         "spAttack": 60,
@@ -148,6 +162,9 @@ export const datastore = {
             'Will-O-Wisp',
             'Dragon Dance',
         ],
+        novelMoves: [[],
+            ['Dragon Breath']
+        ],
         "spDefense": 65,
         "spAttack": 80,
         "hp": 58,
@@ -181,12 +198,16 @@ export const datastore = {
             'Overheat',
             'Aerial Ace',
             'Rock Slide',
+            'Fly',
             'Protect', 'Snore', 'Facade',
             'Swagger', 'Mimic',
             'Defense Curl',
             'Swords Dance',
             'Will-O-Wisp',
             'Dragon Dance',
+        ],
+        novelMoves: [[],
+            ['Dragon Breath']
         ],
         "spAttack": 109,
         "spDefense": 85,
@@ -213,8 +234,12 @@ export const datastore = {
             'Bide', 'Bubble Beam', 'Mud-Slap', 'Rollout', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Rock Tomb',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
             'Iron Defense',
+        ],
+        novelMoves: [[],
+            ['Ice Punch']
         ],
         "spDefense": 64,
         "spAttack": 50,
@@ -230,8 +255,12 @@ export const datastore = {
             'Bide', 'Bubble Beam', 'Mud-Slap', 'Rollout', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Rock Tomb',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
             'Iron Defense',
+        ],
+        novelMoves: [[],
+            ['Ice Punch']
         ],
         "spDefense": 80,
         "spAttack": 65,
@@ -267,9 +296,13 @@ export const datastore = {
             'Rock Tomb',
             'Water Pulse',
             'Rock Slide',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
             'Iron Defense',
-        ]
+        ],
+        novelMoves: [[],
+            ['Ice Beam']
+        ],
     },
     "potw-010": {
         "move": "Bug Bite",
@@ -424,6 +457,7 @@ export const datastore = {
             'Steel Wing',
             'Mud-Slap',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Agility',
         ],
@@ -444,6 +478,7 @@ export const datastore = {
             'Steel Wing',
             'Mud-Slap',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Agility',
         ],
@@ -479,6 +514,7 @@ export const datastore = {
             'Steel Wing',
             'Mud-Slap',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Agility',
         ],
@@ -499,6 +535,9 @@ export const datastore = {
             'Bide', "Bubble Beam", 'Thunderbolt', 'Mud-Slap', 'Shadow Ball', 'Iron Tail', 'Icy Wind',
             'Shock Wave',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl'
+        ],
+        novelMoves: [[],
+            ['Bite']
         ],
         "spDefense": 35,
         "spAttack": 25,
@@ -529,6 +568,9 @@ export const datastore = {
             'Shock Wave',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl'
         ],
+        novelMoves: [[],
+            ['Crunch']
+        ],
         "speed": 97,
         "eggBase": "potw-019"
     },
@@ -542,6 +584,7 @@ export const datastore = {
             'Steel Wing',
             'Mud-Slap',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Agility',
         ],
@@ -579,6 +622,7 @@ export const datastore = {
             'Steel Wing',
             'Mud-Slap',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Agility',
         ],
@@ -660,6 +704,9 @@ export const datastore = {
             'Thunder Wave',
             'Agility',
         ],
+        novelMoves: [[],
+            ['Iron Tail']
+        ],
         "spAttack": 50,
         "spDefense": 40,
         "hp": 35,
@@ -703,6 +750,9 @@ export const datastore = {
             'Thunder Wave',
             'Agility',
         ],
+        novelMoves: [[],
+            ['Iron Tail']
+        ],
         "speed": 110
     },
     "potw-027": {
@@ -725,6 +775,10 @@ export const datastore = {
             'Swagger', 'Mimic',
             'Defense Curl',
             'Swords Dance'
+        ],
+        novelMoves: [[],
+            ['Poison Sting'],
+            ['Gyro Ball']
         ],
         "spDefense": 30,
         "spAttack": 20,
@@ -768,6 +822,10 @@ export const datastore = {
             'Swagger', 'Mimic',
             'Defense Curl',
             'Swords Dance'
+        ],
+        novelMoves: [[],
+            ['Poison Jab'],
+            ['Gyro Ball'],
         ],
         "speed": 65,
         "eggBase": "potw-027"
@@ -1051,6 +1109,9 @@ export const datastore = {
             'Hypnosis',
             'Will-O-Wisp',
         ],
+        novelMoves: [[],
+            ['Extrasensory']
+        ],
         "spAttack": 50,
         "spDefense": 65,
         "hp": 38,
@@ -1078,6 +1139,9 @@ export const datastore = {
             'Hypnosis',
             'Will-O-Wisp',
             'Calm Mind',
+        ],
+        novelMoves: [[],
+            ['Extrasensory']
         ],
         "spAttack": 81,
         "spDefense": 100,
@@ -1175,6 +1239,7 @@ export const datastore = {
             'Steel Wing',
             'Swift',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Hypnosis',
         ],
@@ -1211,6 +1276,7 @@ export const datastore = {
             'Steel Wing',
             'Swift',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Hypnosis',
         ],
@@ -1223,6 +1289,9 @@ export const datastore = {
             'Bide', 'Mega Drain',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
             'Poison Powder',
+        ],
+        novelMoves: [[],
+            ['Moonblast']
         ],
         "spDefense": 65,
         "spAttack": 75,
@@ -1253,6 +1322,9 @@ export const datastore = {
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
             'Poison Powder',
         ],
+        novelMoves: [[],
+            ['Moonblast']
+        ],
         "spAttack": 85,
         "spDefense": 75,
         "hp": 60,
@@ -1282,6 +1354,9 @@ export const datastore = {
             'Petal Blizzard',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
             'Poison Powder',
+        ],
+        novelMoves: [[],
+            ['Moonblast']
         ]
     },
     "potw-046": {
@@ -1351,6 +1426,9 @@ export const datastore = {
             'Poison Powder',
             'Agility',
         ],
+        novelMoves: [[],
+            ['Confusion']
+        ],
         "spDefense": 55,
         "spAttack": 40,
         "hp": 60,
@@ -1376,6 +1454,9 @@ export const datastore = {
             "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
             'Poison Powder',
             'Agility',
+        ],
+        novelMoves: [[],
+            ['Psychic']
         ],
         "spAttack": 90,
         "spDefense": 75,
@@ -1501,6 +1582,7 @@ export const datastore = {
             'Bide', 'Bubble Beam', 'Mud-Slap', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Aerial Ace',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Hypnosis',
             'Calm Mind',
@@ -1536,6 +1618,7 @@ export const datastore = {
             'Bide', 'Bubble Beam', 'Mud-Slap', 'Fury Cutter', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Aerial Ace',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Hypnosis',
             'Calm Mind',
@@ -1616,6 +1699,9 @@ export const datastore = {
             'Will-O-Wisp',
             'Agility',
         ],
+        novelMoves: [[],
+            ['Play Rough']
+        ],
         "spAttack": 70,
         "spDefense": 50,
         "hp": 55,
@@ -1643,6 +1729,9 @@ export const datastore = {
             'Will-O-Wisp',
             'Agility',
         ],
+        novelMoves: [[],
+            ['Play Rough']
+        ],
         "speed": 95,
         "eggBase": "potw-058",
         "eggGroup": "Field",
@@ -1664,6 +1753,7 @@ export const datastore = {
             'Dig',
             'Bide', 'Psywave', 'Earthquake', 'Icy Wind',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
             'Hypnosis',
         ],
@@ -1687,9 +1777,13 @@ export const datastore = {
             'Dig',
             'Bide', 'Psywave', 'Earthquake', 'Icy Wind',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
             'Metronome',
             'Hypnosis',
+        ],
+        novelMoves: [[],
+            ['Ice Punch']
         ],
         "spAttack": 50,
         "spDefense": 50,
@@ -1719,11 +1813,15 @@ export const datastore = {
             'Bide', 'Bubble Beam', 'Psywave', 'Dynamic Punch', 'Icy Wind',
             'Rock Tomb',
             'Water Pulse',
+            'Dive',
             'Rock Slide',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
             'Metronome',
             'Hypnosis',
             'Bulk Up',
+        ],
+        novelMoves: [[],
+            ['Ice Punch']
         ],
         "speed": 70,
         "eggBase": "potw-060"
@@ -1774,6 +1872,9 @@ export const datastore = {
             'Metronome',
             'Calm Mind',
         ],
+        novelMoves: [[],
+            ['Focus Blast']
+        ],
         "spAttack": 120,
         "spDefense": 70,
         "hp": 40,
@@ -1803,6 +1904,9 @@ export const datastore = {
             'Metronome',
             'Calm Mind',
         ],
+        novelMoves: [[],
+            ['Focus Blast']
+        ],
         "spAttack": 135,
         "spDefense": 95,
         "hp": 55,
@@ -1831,6 +1935,9 @@ export const datastore = {
             'Metronome',
             'Bulk Up',
         ],
+        novelMoves: [[],
+            ['Knock Off'],
+        ],
         "spDefense": 35,
         "spAttack": 35,
         "hp": 70,
@@ -1855,6 +1962,9 @@ export const datastore = {
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Metronome',
             'Bulk Up',
+        ],
+        novelMoves: [[],
+            ['Knock Off'],
         ],
         "spAttack": 50,
         "spDefense": 60,
@@ -1893,6 +2003,9 @@ export const datastore = {
             'Metronome',
             'Bulk Up',
         ],
+        novelMoves: [[],
+            ['Knock Off'],
+        ],
         "speed": 55,
         "eggBase": "potw-066"
     },
@@ -1904,6 +2017,9 @@ export const datastore = {
             'Bide', 'Mega Drain',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
             'Poison Powder',
+        ],
+        novelMoves: [[],
+            ['Knock Off']
         ],
         "spDefense": 30,
         "spAttack": 70,
@@ -1929,6 +2045,9 @@ export const datastore = {
             'Bide', 'Mega Drain',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
             'Poison Powder',
+        ],
+        novelMoves: [[],
+            ['Knock Off']
         ],
         "spAttack": 85,
         "spDefense": 45,
@@ -1960,6 +2079,9 @@ export const datastore = {
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
             'Poison Powder',
         ],
+        novelMoves: [[],
+            ['Knock Off']
+        ],
         "speed": 70
     },
     "potw-072": {
@@ -1970,6 +2092,7 @@ export const datastore = {
         moveTMs: [
             'Bide', 'Mega Drain', 'Bubble Beam', 'Icy Wind',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
         ],
         novelMoves: [[],
@@ -1997,6 +2120,7 @@ export const datastore = {
         "moveTMs": [
             "Hyper Beam", 'Bide', 'Mega Drain', 'Bubble Beam', 'Icy Wind',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance'
         ],
         novelMoves: [[],
@@ -2042,6 +2166,9 @@ export const datastore = {
             'Metronome',
             'Iron Defense',
         ],
+        novelMoves: [[],
+            ['Fire Punch']
+        ],
         "spDefense": 30,
         "spAttack": 30,
         "hp": 40,
@@ -2073,6 +2200,9 @@ export const datastore = {
             'Self-Destruct',
             'Metronome',
             'Iron Defense',
+        ],
+        novelMoves: [[],
+            ['Fire Punch']
         ],
         "spAttack": 45,
         "spDefense": 45,
@@ -2116,6 +2246,9 @@ export const datastore = {
             'Self-Destruct',
             'Metronome',
             'Iron Defense',
+        ],
+        novelMoves: [[],
+            ['Fire Punch']
         ],
         "spAttack": 55,
         "spDefense": 65,
@@ -2197,6 +2330,7 @@ export const datastore = {
             'Bide', 'Bubble Beam', 'Psywave', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Aerial Ace',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
             'Calm Mind',
         ],
@@ -2229,6 +2363,7 @@ export const datastore = {
             'Dig',
             'Bide', 'Bubble Beam', 'Psywave', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
             'Calm Mind',
             'Iron Defense',
@@ -2304,6 +2439,7 @@ export const datastore = {
             'Steel Wing',
             'Mud-Slap', 'Iron Tail',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
             'Agility',
         ],
@@ -2324,6 +2460,7 @@ export const datastore = {
             'Steel Wing',
             'Mud-Slap',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Agility',
         ],
@@ -2362,6 +2499,7 @@ export const datastore = {
             'Steel Wing',
             'Mud-Slap',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Agility',
         ],
@@ -2381,6 +2519,7 @@ export const datastore = {
             'Double-Edge',
             'Bide', 'Bubble Beam', 'Icy Wind',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger'
         ],
         "spDefense": 45,
@@ -2407,6 +2546,7 @@ export const datastore = {
             'Double-Edge',
             'Bide', 'Bubble Beam', 'Icy Wind',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger'
         ],
         "spAttack": 70,
@@ -2479,8 +2619,12 @@ export const datastore = {
             'Bide', 'Bubble Beam', 'Icy Wind',
             'Water Pulse',
             'Rock Blast',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
             'Iron Defense',
+        ],
+        novelMoves: [[],
+            ['Rock Blast']
         ],
         "spAttack": 45,
         "spDefense": 25,
@@ -2508,8 +2652,12 @@ export const datastore = {
             'Bide', 'Bubble Beam', 'Icy Wind',
             'Water Pulse',
             'Rock Blast',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
             'Iron Defense',
+        ],
+        novelMoves: [[],
+            ['Rock Blast']
         ],
         "spAttack": 85,
         "spDefense": 45,
@@ -2527,6 +2675,9 @@ export const datastore = {
             'Bide', 'Thunderbolt', 'Mega Drain', 'Psywave', 'Shadow Ball', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
             'Hypnosis',
             'Will-O-Wisp',
+        ],
+        novelMoves: [[],
+            ['Mega Drain']
         ],
         "spDefense": 35,
         "spAttack": 100,
@@ -2555,6 +2706,9 @@ export const datastore = {
             'Bide', 'Thunderbolt', 'Mega Drain', 'Psywave', 'Shadow Ball', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
             'Hypnosis',
             'Will-O-Wisp',
+        ],
+        novelMoves: [[],
+            ['Mega Drain']
         ],
         "spAttack": 115,
         "spDefense": 55,
@@ -2591,6 +2745,9 @@ export const datastore = {
             'Metronome',
             'Hypnosis',
             'Will-O-Wisp',
+        ],
+        novelMoves: [[],
+            ['Giga Drain']
         ],
         "speed": 110,
         "eggBase": "potw-092",
@@ -2700,12 +2857,14 @@ export const datastore = {
             'Rock Tomb',
             'Water Pulse',
             'Rock Slide',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
             'Iron Defense',
             'Agility',
         ],
         novelMoves: [[],
-            ['Brick Break']
+            ['Brick Break'],
+            ['Rock Tomb']
         ],
         "spDefense": 25,
         "spAttack": 25
@@ -2722,12 +2881,14 @@ export const datastore = {
             'Rock Tomb',
             'Water Pulse',
             'Rock Slide',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
             'Iron Defense',
             'Agility',
         ],
         novelMoves: [[],
-            ['Brick Break']
+            ['Brick Break'],
+            ['Rock Slide']
         ],
         "spAttack": 50,
         "spDefense": 50,
@@ -2797,6 +2958,9 @@ export const datastore = {
             'Hypnosis',
             'Poison Powder',
         ],
+        novelMoves: [[],
+            ['Sludge Bomb']
+        ],
         "spAttack": 60,
         "spDefense": 45,
         "hp": 60,
@@ -2826,6 +2990,9 @@ export const datastore = {
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
             'Hypnosis',
             'Poison Powder',
+        ],
+        novelMoves: [[],
+            ['Sludge Bomb']
         ],
         "spAttack": 125,
         "spDefense": 75,
@@ -3144,6 +3311,9 @@ export const datastore = {
             'Metronome',
             'Calm Mind',
         ],
+        novelMoves: [[],
+            ['Psychic', 'Thunderbolt']
+        ],
         "speed": 50,
         "eggBase": "potw-113",
         "eggGroup": "Fairy"
@@ -3208,7 +3378,8 @@ export const datastore = {
             'Swagger',
         ],
         novelMoves: [[],
-            ['Fire Punch']
+            ['Fire Punch'],
+            ['Ice Punch']
         ],
         "speed": 90,
         "eggBase": "potw-115",
@@ -3221,6 +3392,7 @@ export const datastore = {
             'Dragon Rage',
             'Bide', 'Bubble Beam', 'Icy Wind', 'Dragon Breath',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Dragon Dance',
             'Agility',
@@ -3255,6 +3427,7 @@ export const datastore = {
             'Dragon Rage',
             'Bide', 'Bubble Beam', 'Icy Wind', 'Dragon Breath',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Dragon Dance',
             'Agility',
@@ -3269,6 +3442,7 @@ export const datastore = {
         moveTMs: [
             'Bide', 'Bubble Beam', 'Icy Wind',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Agility',
         ],
@@ -3301,6 +3475,7 @@ export const datastore = {
         "moveTMs": [
             "Hyper Beam", 'Bide', 'Bubble Beam', 'Icy Wind',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Agility',
         ],
@@ -3316,7 +3491,11 @@ export const datastore = {
             'Bide', 'Bubble Beam', 'Thunderbolt', 'Psywave', 'Icy Wind',
             'Swift',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave'
+        ],
+        novelMoves: [[],
+            ['Thunderbolt']
         ],
         "spAttack": 70,
         "spDefense": 55,
@@ -3339,7 +3518,11 @@ export const datastore = {
             'Bide', 'Bubble Beam', 'Thunderbolt', 'Psywave', 'Icy Wind',
             'Swift',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave'
+        ],
+        novelMoves: [[],
+            ['Thunderbolt']
         ],
         "speed": 115,
         "eggBase": "potw-120",
@@ -3577,11 +3760,13 @@ export const datastore = {
             'Bide', 'Bubble Beam', 'Thunderbolt', 'Fire Blast',
             'Earthquake', 'Icy Wind', 'Dragon Breath',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Dragon Dance',
         ],
         novelMoves: [[],
-            ['Ice Fang']
+            ['Ice Fang'],
+            ['Crunch'],
         ],
         "spAttack": 60,
         "spDefense": 100,
@@ -3615,6 +3800,7 @@ export const datastore = {
             'Shock Wave',
             'Water Pulse',
             'Hyper Voice',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Dragon Dance',
         ],
@@ -3676,7 +3862,11 @@ export const datastore = {
             'Iron Tail', 'Icy Wind',
             'Water Pulse',
             'Hyper Voice',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger'
+        ],
+        novelMoves: [[],
+            ['Ice Beam']
         ],
         "speed": 65,
         "eggBase": "potw-133",
@@ -3703,6 +3893,9 @@ export const datastore = {
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
             'Agility',
         ],
+        novelMoves: [[],
+            ['Weather Ball']
+        ],
         "speed": 130
     },
     "potw-136": {
@@ -3715,6 +3908,9 @@ export const datastore = {
             'Hyper Voice',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Will-O-Wisp',
+        ],
+        novelMoves: [[],
+            ['Superpower']
         ],
         "speed": 65,
         "eggBase": "potw-133",
@@ -3771,7 +3967,8 @@ export const datastore = {
             'Iron Defense',
         ],
         novelMoves: [[],
-            ['Ice Beam']
+            ['Ice Beam'],
+            ['Earth Power']
         ],
         "spDefense": 55,
         "spAttack": 90,
@@ -3804,6 +4001,7 @@ export const datastore = {
         ],
         novelMoves: [[],
             ['Ice Beam'],
+            ['Earth Power']
         ],
         "spAttack": 115,
         "spDefense": 70,
@@ -3828,6 +4026,7 @@ export const datastore = {
         ],
         novelMoves: [[],
             ['Ice Beam'],
+            ['Mega Drain']
         ],
         "spDefense": 45,
         "spAttack": 55,
@@ -3866,6 +4065,7 @@ export const datastore = {
         ],
         novelMoves: [[],
             ['Ice Beam'],
+            ['Giga Drain']
         ],
         "speed": 80,
         "eggBase": "potw-140"
@@ -3888,6 +4088,7 @@ export const datastore = {
             'Rock Tomb',
             'Aerial Ace',
             'Rock Slide',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Agility',
         ],
@@ -3940,6 +4141,9 @@ export const datastore = {
             'Self-Destruct',
             'Metronome',
         ],
+        novelMoves: [[],
+            ['Hammer Arm', 'Crunch']
+        ],
         "speed": 30,
         "eggBase": "potw-143",
         "eggGroup": "Monster"
@@ -3962,11 +4166,13 @@ export const datastore = {
             'Mud-Slap', 'Icy Wind',
             'Aerial Ace',
             'Water Pulse',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Agility',
         ],
         "novelMoves": [[],
             ["Hyper Beam", "Steel Wing"],
+            ['Ancient Power', 'Water Pulse']
         ],
     },
     "potw-145": {
@@ -3988,11 +4194,13 @@ export const datastore = {
             'Zap Cannon',
             'Shock Wave',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
             'Agility',
         ],
         "novelMoves": [[],
             ["Hyper Beam", "Steel Wing"],
+            ['Ancient Power', 'Heat Wave']
         ],
     },
     "potw-146": {
@@ -4015,12 +4223,14 @@ export const datastore = {
             'Overheat',
             'Mud-Slap',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Will-O-Wisp',
             'Agility',
         ],
         "novelMoves": [[],
             ["Hyper Beam", "Ancient Power"],
+            ['Ancient Power', 'Solar Beam'],
         ],
     },
     "potw-147": {
@@ -4120,6 +4330,7 @@ export const datastore = {
             'Aerial Ace',
             'Water Pulse',
             'Rock Slide',
+            'Fly',
             'Protect', 'Snore', 'Facade',
             'Swagger', 'Mimic',
             'Thunder Wave',
@@ -4142,6 +4353,7 @@ export const datastore = {
             'Fire Punch',
             'Dream Eater',
             'Tri Attack',
+            'Dive',
             'Bide', 'Bubble Beam', 'Thunderbolt', 'Psywave', 'Fire Blast', 'Earthquake', 'Mud-Slap', 'Shadow Ball', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
             'Swift',
             'Rock Tomb',
@@ -4182,6 +4394,7 @@ export const datastore = {
             'Double-Edge',
             'Dragon Rage',
             'Dig',
+            'Dive',
             'Bide',
             'Bubble Beam',
             'Thunderbolt',
@@ -4209,6 +4422,7 @@ export const datastore = {
             'Water Pulse',
             'Rock Slide',
             'Hyper Voice',
+            'Fly',
             'String Shot',
             'Protect', 'Snore',
             'Swagger', 'Mimic',
@@ -4555,9 +4769,13 @@ export const datastore = {
             'Aerial Ace',
             'Extrasensory',
             'Hyper Voice',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Hypnosis',
             'Agility',
+        ],
+        novelMoves: [[],
+            ['Confusion']
         ],
         "spDefense": 56,
         "spAttack": 36,
@@ -4585,9 +4803,13 @@ export const datastore = {
             'Aerial Ace',
             'Extrasensory',
             'Hyper Voice',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Hypnosis',
             'Agility',
+        ],
+        novelMoves: [[],
+            ['Extrasensory']
         ],
         "speed": 70,
         "eggBase": "potw-163",
@@ -4669,6 +4891,9 @@ export const datastore = {
             "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
             'Agility',
         ],
+        novelMoves: [[],
+            ['Mega Drain']
+        ],
         "spDefense": 40,
         "spAttack": 40,
         "hp": 40,
@@ -4697,6 +4922,9 @@ export const datastore = {
             'Solar Beam',
             "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
             'Agility',
+        ],
+        novelMoves: [[],
+            ['Giga Drain']
         ]
     },
     "potw-169": {
@@ -4716,6 +4944,7 @@ export const datastore = {
             'Steel Wing',
             'Swift',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Hypnosis',
         ],
@@ -4740,6 +4969,7 @@ export const datastore = {
             'Shock Wave',
             'Water Pulse',
             'Spark',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
             'Agility',
         ],
@@ -4770,6 +5000,7 @@ export const datastore = {
             'Shock Wave',
             'Water Pulse',
             'Spark',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
             'Agility',
         ],
@@ -4789,6 +5020,9 @@ export const datastore = {
             'Shock Wave',
             'Volt Tackle',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl', 'Thunder Wave'
+        ],
+        novelMoves: [[],
+            ['Iron Tail']
         ],
         "spDefense": 35,
         "spAttack": 35,
@@ -4898,6 +5132,7 @@ export const datastore = {
             'Extrasensory',
             'Water Pulse',
             'Hyper Voice',
+            'Fly',
             'Protect', 'Snore', 'Facade',
             'Swagger',
             'Mimic',
@@ -4955,6 +5190,7 @@ export const datastore = {
             'Psywave',
             'Steel Wing',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Calm Mind',
         ],
@@ -5089,6 +5325,7 @@ export const datastore = {
             'Iron Tail', 'Icy Wind',
             'Water Pulse',
             'Hyper Voice',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl'
         ],
         novelMoves: [[],
@@ -5112,6 +5349,7 @@ export const datastore = {
             'Iron Tail', 'Icy Wind',
             'Water Pulse',
             'Hyper Voice',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl'
         ],
         novelMoves: [[],
@@ -5171,6 +5409,7 @@ export const datastore = {
             'Icy Wind',
             'Water Pulse',
             'Hyper Voice',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
             'Metronome',
             'Hypnosis',
@@ -5363,6 +5602,7 @@ export const datastore = {
             'Earthquake', 'Mud-Slap', 'Rollout', 'Dynamic Punch',
             'Iron Tail',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger'
         ],
         "spDefense": 25,
@@ -5391,6 +5631,7 @@ export const datastore = {
             'Rock Tomb',
             'Water Pulse',
             'Rock Slide',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger'
         ],
         "spAttack": 65,
@@ -5465,6 +5706,7 @@ export const datastore = {
             'Steel Wing',
             'Mud-Slap', 'Shadow Ball', 'Icy Wind',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Calm Mind',
             'Flatter',
@@ -5491,6 +5733,7 @@ export const datastore = {
             'Shadow Ball', 'Dynamic Punch',
             'Iron Tail', 'Icy Wind',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Calm Mind',
             'Iron Defense',
@@ -5550,6 +5793,9 @@ export const datastore = {
     "potw-202": {
         "move": "Mirror Coat",
         moveTMs: [],
+        novelMoves: [[],
+            ['Counter']
+        ],
         "spAttack": 33,
         "spDefense": 58,
         "hp": 190,
@@ -5576,6 +5822,9 @@ export const datastore = {
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Calm Mind',
             'Agility',
+        ],
+        novelMoves: [[],
+            ['Energy Ball']
         ],
         "spAttack": 90,
         "spDefense": 65,
@@ -5687,7 +5936,8 @@ export const datastore = {
             'Agility',
         ],
         novelMoves: [[],
-            ['X-Scissor']
+            ['X-Scissor'],
+            ['Poison Jab']
         ],
         "spAttack": 35,
         "spDefense": 65,
@@ -5806,7 +6056,11 @@ export const datastore = {
             'Bubble Beam', 'Rollout', 'Icy Wind',
             'Shock Wave',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl'
+        ],
+        novelMoves: [[],
+            ['Fell Stinger']
         ],
         "spAttack": 55,
         "spDefense": 55,
@@ -5859,6 +6113,9 @@ export const datastore = {
             "String Shot", 'Protect', 'Snore',
             'Facade', 'Swagger', 'Mimic', 'Defense Curl'
         ],
+        novelMoves: [[],
+            ['Earthquake']
+        ],
         "speed": 5,
         "eggBase": "potw-213"
     },
@@ -5887,6 +6144,9 @@ export const datastore = {
             'Bulk Up',
             'Iron Defense',
         ],
+        novelMoves: [[],
+            ['Aerial Ace']
+        ],
         "spAttack": 40,
         "spDefense": 95,
         "hp": 80,
@@ -5906,6 +6166,9 @@ export const datastore = {
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
             'Calm Mind',
             'Agility',
+        ],
+        novelMoves: [[],
+            ['X-Scissor']
         ],
         "spAttack": 35,
         "spDefense": 75,
@@ -5946,6 +6209,9 @@ export const datastore = {
             'Metronome',
             'Bulk Up',
         ],
+        novelMoves: [[],
+            ['Brick Break']
+        ],
         "pokedex": "It always licks honey. Its palm tastes sweet because of all the honey it has absorbed.",
         "speed": 40,
         "eggBase": "potw-216"
@@ -5969,6 +6235,9 @@ export const datastore = {
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
             'Metronome',
             'Bulk Up',
+        ],
+        novelMoves: [[],
+            ['Hammer Arm']
         ],
         "spAttack": 75,
         "spDefense": 75,
@@ -6095,6 +6364,9 @@ export const datastore = {
             'Calm Mind',
             'Iron Defense',
         ],
+        novelMoves: [[],
+            ['Icy Wind']
+        ],
         "spAttack": 65,
         "spDefense": 95,
         "hp": 65,
@@ -6121,6 +6393,7 @@ export const datastore = {
             'Water Pulse',
             'Rock Blast',
             "String Shot",
+            'Dive',
             'Protect', 'Snore', 'Facade',
             'Swagger', 'Mimic',
             'Defense Curl'
@@ -6157,6 +6430,7 @@ export const datastore = {
             'Water Pulse',
             'Rock Blast',
             "String Shot",
+            'Dive',
             'Protect', 'Snore', 'Facade',
             'Swagger', 'Mimic',
             'Defense Curl'
@@ -6177,6 +6451,7 @@ export const datastore = {
             'Mud-Slap', 'Icy Wind',
             'Aerial Ace',
             'Water Pulse',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger'
         ],
         "spAttack": 65,
@@ -6204,8 +6479,12 @@ export const datastore = {
             'Aerial Ace',
             'Water Pulse',
             'Rock Slide',
+            'Dive',
             "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
             'Agility',
+        ],
+        novelMoves: [[],
+            ['Icy Wind']
         ],
         "spAttack": 80,
         "spDefense": 140,
@@ -6226,10 +6505,14 @@ export const datastore = {
             'Rock Tomb',
             'Aerial Ace',
             'Rock Slide',
+            'Fly',
             'Protect', 'Snore', 'Facade',
             'Swagger',
             'Iron Defense',
             'Agility',
+        ],
+        novelMoves: [[],
+            ['Rock Slide']
         ],
         "spAttack": 40,
         "spDefense": 70,
@@ -6305,6 +6588,7 @@ export const datastore = {
             'Dragon Rage',
             'Icy Wind', 'Dragon Breath',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Dragon Dance',
             'Agility',
@@ -6430,6 +6714,9 @@ export const datastore = {
         "eggGroup": "Field",
         "move": "Giga Impact",
         moveTMs: [],
+        novelMoves: [[],
+            ['Blizzard', 'Thunder', 'Fire Blast'],
+        ],
         "spAttack": 20,
         "spDefense": 45
     },
@@ -6621,6 +6908,9 @@ export const datastore = {
             'Metronome',
             'Calm Mind',
         ],
+        novelMoves: [[],
+            ['Psychic', 'Shock Wave']
+        ],
         "speed": 55,
         "eggBase": "potw-113",
         "eggGroup": "Fairy"
@@ -6646,6 +6936,7 @@ export const datastore = {
         ],
         "novelMoves": [[],
             ["Shadow Ball", "Snarl"],
+            ['Extrasensory', 'Hidden Power'],
         ],
     },
     "potw-244": {
@@ -6671,6 +6962,7 @@ export const datastore = {
         ],
         "novelMoves": [[],
             ["Shadow Ball", "Extrasensory"],
+            ['Snarl', 'Hidden Power'],
         ],
     },
     "potw-245": {
@@ -6694,6 +6986,7 @@ export const datastore = {
         ],
         "novelMoves": [[],
             ["Shadow Ball", "Aurora Beam"],
+            ['Signal Beam', 'Hidden Power']
         ],
     },
     "potw-246": {
@@ -6812,6 +7105,7 @@ export const datastore = {
             'Extrasensory',
             'Water Pulse',
             'Hyper Voice',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Calm Mind',
         ],
@@ -6840,6 +7134,7 @@ export const datastore = {
             'Aerial Ace',
             'Extrasensory',
             'Hyper Voice',
+            'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Will-O-Wisp',
             'Calm Mind',
@@ -7162,7 +7457,8 @@ export const datastore = {
             'Protect', 'Snore', 'Facade',
         ],
         novelMoves: [[],
-            ['Play Rough']
+            ['Play Rough'],
+            ['Fire Fang']
         ]
     },
     'potw-263': {
@@ -7286,74 +7582,76 @@ export const datastore = {
             'Poison Powder',
         ]
     },
-    /*'potw-270': {
-      species: 'Lotad',
-      type1: 'Grass', type2: 'Water',
-      pokedex: 'LOTAD live in ponds and lakes, where they float on the surface. It grows weak if its broad leaf dies. On rare occasions, this POKéMON travels on land in search of clean water.',
-      eggBase: 'potw-270', eggGroup: ['Water 1', 'Plant'],
-      levelt: 14, levelTo: 'potw-271',
-      hp: 40, attack: 30, defense: 30, spAttack: 40, spDefense: 50, speed: 30,
-      move: ['Mega Drain', 'Water Gun'],
-      moveTMs: [
-        'Solar Beam',
-        'Protect', 'Snore', 'Facade',
-        'Swagger',
-        'Mud-Slap',
-        'Icy Wind',
-        'Dynamic Punch',
-        'Water Pulse',
-        'Mimic',
-        'Swords Dance',
-      ]
+    'potw-270': {
+        species: 'Lotad',
+        type1: 'Grass', type2: 'Water',
+        pokedex: 'LOTAD live in ponds and lakes, where they float on the surface. It grows weak if its broad leaf dies. On rare occasions, this POKéMON travels on land in search of clean water.',
+        eggBase: 'potw-270', eggGroup: ['Water 1', 'Grass'],
+        levelAt: 14, levelTo: 'potw-271',
+        hp: 40, attack: 30, defense: 30, spAttack: 40, spDefense: 50, speed: 30,
+        move: ['Mega Drain', 'Water Gun'],
+        moveTMs: [
+            'Solar Beam',
+            'Protect', 'Snore', 'Facade',
+            'Swagger',
+            'Mud-Slap',
+            'Icy Wind',
+            'Dynamic Punch',
+            'Water Pulse',
+            'Mimic',
+            'Swords Dance',
+        ]
     },
     'potw-271': {
-      species: 'Lombre',
-      type1: 'Grass', type2: 'Water',
-      pokedex: 'LOMBRE is nocturnal - it will get active after dusk. It is also a mischief-maker. When this POKéMON spots anglers, it tugs on their fishing lines from beneath the surface and enjoys their consternation.',
-      eggBase: 'potw-270', eggGroup: ['Water 1', 'Plant'],
-      hp: 60, attack: 50, defense: 50, spAttack: 60, spDefense: 70, speed: 50,
-      move: ['Energy Ball', 'Water Pulse'],
-      moveTMs: [
-        'Solar Beam',
-        'Ice Punch',
-        'Thunder Punch',
-        'Fire Punch',
-        'Protect', 'Snore', 'Facade',
-        'Swagger',
-        'Mud-Slap',
-        'Icy Wind',
-        'Dynamic Punch',
-        'Water Pulse',
-        'Hyper Voice',
-        'Mimic',
-        'Swords Dance',
-      ]
+        species: 'Lombre',
+        type1: 'Grass', type2: 'Water',
+        pokedex: 'LOMBRE is nocturnal - it will get active after dusk. It is also a mischief-maker. When this POKéMON spots anglers, it tugs on their fishing lines from beneath the surface and enjoys their consternation.',
+        eggBase: 'potw-270', eggGroup: ['Water 1', 'Grass'],
+        hp: 60, attack: 50, defense: 50, spAttack: 60, spDefense: 70, speed: 50,
+        move: ['Energy Ball', 'Water Pulse'],
+        moveTMs: [
+            'Solar Beam',
+            'Ice Punch',
+            'Thunder Punch',
+            'Fire Punch',
+            'Protect', 'Snore', 'Facade',
+            'Swagger',
+            'Mud-Slap',
+            'Icy Wind',
+            'Dynamic Punch',
+            'Water Pulse',
+            'Hyper Voice',
+            'Dive',
+            'Mimic',
+            'Swords Dance',
+        ]
     },
     'potw-272': {
-      species: 'Ludicolo',
-      type1: 'Grass', type2: 'Water',
-      pokedex: 'LUDICOLO begins dancing as soon as it hears cheerful, festive music. This POKéMON is said to appear when it hears the singing of children on hiking outings.',
-      eggBase: 'potw-270', eggGroup: ['Water 1', 'Plant'],
-      hp: 80, attack: 70, defense: 70, spAttack: 90, spDefense: 100, speed: 70,
-      move: ['Energy Ball', 'Water Pulse'],
-      moveTMs: [
-        'Hyper Beam', 'Giga Impact',
-        'Solar Beam',
-        'Ice Punch',
-        'Thunder Punch',
-        'Fire Punch',
-        'Protect', 'Snore', 'Facade',
-        'Swagger',
-        'Mud-Slap',
-        'Icy Wind',
-        'Dynamic Punch',
-        'Water Pulse',
-        'Hyper Voice',
-        'Mimic',
-        'Swords Dance',
-        'Metronome',
-      ]
-    },*/
+        species: 'Ludicolo',
+        type1: 'Grass', type2: 'Water',
+        pokedex: 'LUDICOLO begins dancing as soon as it hears cheerful, festive music. This POKéMON is said to appear when it hears the singing of children on hiking outings.',
+        eggBase: 'potw-270', eggGroup: ['Water 1', 'Grass'],
+        hp: 80, attack: 70, defense: 70, spAttack: 90, spDefense: 100, speed: 70,
+        move: ['Energy Ball', 'Water Pulse'],
+        moveTMs: [
+            'Hyper Beam', 'Giga Impact',
+            'Solar Beam',
+            'Ice Punch',
+            'Thunder Punch',
+            'Fire Punch',
+            'Protect', 'Snore', 'Facade',
+            'Swagger',
+            'Mud-Slap',
+            'Icy Wind',
+            'Dynamic Punch',
+            'Water Pulse',
+            'Hyper Voice',
+            'Dive',
+            'Mimic',
+            'Swords Dance',
+            'Metronome',
+        ]
+    },
     'potw-273': {
         species: 'Seedot',
         type1: 'Grass',
@@ -7442,6 +7740,7 @@ export const datastore = {
             'Steel Wing',
             'Mud-Slap',
             'Aerial Ace',
+            'Fly',
             'Swagger',
             'Protect', 'Snore', 'Facade',
             'Agility',
@@ -7462,6 +7761,7 @@ export const datastore = {
             'Steel Wing',
             'Mud-Slap',
             'Aerial Ace',
+            'Fly',
             'Swagger',
             'Protect', 'Snore', 'Facade',
             'Agility',
@@ -7485,6 +7785,7 @@ export const datastore = {
             'Shock Wave',
             'Aerial Ace',
             'Water Pulse',
+            'Fly',
             'Protect', 'Snore', 'Facade',
             'Mimic',
             'Swagger',
@@ -7509,6 +7810,7 @@ export const datastore = {
             'Shock Wave',
             'Aerial Ace',
             'Water Pulse',
+            'Fly',
             'Protect', 'Snore', 'Facade',
             'Mimic',
             'Swagger',
@@ -8006,35 +8308,35 @@ export const datastore = {
             'Defense Curl'
         ]
     },
-    /*'potw-299': {
-      species: 'Nosepass',
-      type1: 'Rock',
-      pokedex: 'NOSEPASS\'s magnetic nose is always pointed to the north. If two of these POKéMON meet, they cannot turn their faces to each other when they are close because their magnetic noses repel one another.',
-      eggBase: 'potw-299', eggGroup: ['Mineral'],
-      hp: 30, attack: 45, defense: 135, spAttack: 45, spDefense: 90, speed: 30,
-      move: ['Rock Slide'],
-      moveTMs: [
-        'Ice Punch',
-        'Thunder Punch',
-        'Fire Punch',
-        'Double-Edge',
-        'Earthquake',
-        'Zap Cannon',
-        'Rollout',
-        'Dynamic Punch',
-        'Rock Tomb',
-        'Shock Wave',
-        'Rock Slide',
-        'Rock Blast',
-        'Spark',
-        'Protect', 'Snore', 'Facade',
-        'Mimc',
-        'Thunder Wave',
-        'Self-Destruct',
-        'Defense Curl',
-        'Iron Defense',
-      ]
-    },*/
+    'potw-299': {
+        species: 'Nosepass',
+        type1: 'Rock',
+        pokedex: 'NOSEPASS\'s magnetic nose is always pointed to the north. If two of these POKéMON meet, they cannot turn their faces to each other when they are close because their magnetic noses repel one another.',
+        eggBase: 'potw-299', eggGroup: ['Mineral'],
+        hp: 30, attack: 45, defense: 135, spAttack: 45, spDefense: 90, speed: 30,
+        move: ['Rock Slide'],
+        moveTMs: [
+            'Ice Punch',
+            'Thunder Punch',
+            'Fire Punch',
+            'Double-Edge',
+            'Earthquake',
+            'Zap Cannon',
+            'Rollout',
+            'Dynamic Punch',
+            'Rock Tomb',
+            'Shock Wave',
+            'Rock Slide',
+            'Rock Blast',
+            'Spark',
+            'Protect', 'Snore', 'Facade',
+            'Mimic',
+            'Thunder Wave',
+            'Self-Destruct',
+            'Defense Curl',
+            'Iron Defense',
+        ]
+    },
     'potw-300': {
         species: 'Skitty',
         type1: 'Normal',
@@ -8258,6 +8560,9 @@ export const datastore = {
             'Metronome',
             'Bulk Up',
             'Calm Mind',
+        ],
+        novelMoves: [[],
+            ['Thunder Punch']
         ]
     },
     'potw-308': {
@@ -8285,6 +8590,9 @@ export const datastore = {
             'Metronome',
             'Bulk Up',
             'Calm Mind',
+        ],
+        novelMoves: [[],
+            ['Thunder Punch']
         ]
     },
     'potw-309': {
@@ -8304,6 +8612,9 @@ export const datastore = {
             'Thunder Wave',
             'Mimic',
             'Swagger',
+        ],
+        novelMoves: [[],
+            ['Bite']
         ]
     },
     'potw-310': {
@@ -8324,6 +8635,9 @@ export const datastore = {
             'Thunder Wave',
             'Mimic',
             'Swagger',
+        ],
+        novelMoves: [[],
+            ['Snarl']
         ]
     },
     'potw-311': {
@@ -8521,10 +8835,14 @@ export const datastore = {
             'Icy Wind',
             'Swift',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade',
             'Swagger',
             'Mimic',
             'Agility',
+        ],
+        novelMoves: [[],
+            ['Ice Fang']
         ]
     },
     'potw-319': {
@@ -8544,10 +8862,14 @@ export const datastore = {
             'Swift',
             'Rock Tomb',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade',
             'Swagger',
             'Mimic',
             'Agility',
+        ],
+        novelMoves: [[],
+            ['Ice Fang']
         ]
     },
     'potw-320': {
@@ -8567,6 +8889,7 @@ export const datastore = {
             'Rock Tomb',
             'Water Pulse',
             'Hyper Voice',
+            'Dive',
             'Defense Curl',
             'Mimic',
             'Swagger',
@@ -8592,6 +8915,7 @@ export const datastore = {
             'Rock Tomb',
             'Water Pulse',
             'Hyper Voice',
+            'Dive',
             'Defense Curl',
             'Mimic',
             'Swagger',
@@ -8761,6 +9085,7 @@ export const datastore = {
             'Iron Tail',
             'Rock Tomb',
             'Rock Slide',
+            'Fly',
             'Swagger',
             'Mimic',
             'Protect', 'Snore', 'Facade',
@@ -8790,6 +9115,7 @@ export const datastore = {
             'Rock Tomb',
             'Aerial Ace',
             'Rock Slide',
+            'Fly',
             'Mimic',
             'Swagger',
             'Protect', 'Snore', 'Facade',
@@ -8863,6 +9189,7 @@ export const datastore = {
             'Iron Tail',
             'Aerial Ace',
             'Hyper Voice',
+            'Fly',
             'Swagger',
             'Mimic',
             'Protect', 'Snore', 'Facade',
@@ -8887,6 +9214,7 @@ export const datastore = {
             'Dragon Breath',
             'Aerial Ace',
             'Hyper Voice',
+            'Fly',
             'Swagger',
             'Mimic',
             'Protect', 'Snore', 'Facade',
@@ -8923,6 +9251,9 @@ export const datastore = {
             'Water Pulse',
             'Rock Slide',
             'Protect', 'Snore', 'Facade',
+        ],
+        novelMoves: [[],
+            ['X-Scissor']
         ]
     },
     'potw-336': {
@@ -8940,6 +9271,9 @@ export const datastore = {
             'Earthquake',
             'Iron Tail',
             'Protect', 'Snore', 'Facade',
+        ],
+        novelMoves: [[],
+            ['Crunch']
         ]
     },
     'potw-337': {
@@ -9009,6 +9343,7 @@ export const datastore = {
             'Rock Tomb',
             'Water Pulse',
             'Spark',
+            'Dive',
             'Dragon Dance',
         ],
         novelMoves: [[],
@@ -9032,6 +9367,7 @@ export const datastore = {
             'Water Pulse',
             'Rock Slide',
             'Spark',
+            'Dive',
             'Dragon Dance',
         ],
         novelMoves: [[],
@@ -9085,6 +9421,7 @@ export const datastore = {
             'Aerial Ace',
             'Water Pulse',
             'Rock Slide',
+            'Dive',
             'Mimic',
             'Swords Dance',
             'Dragon Dance',
@@ -9092,6 +9429,56 @@ export const datastore = {
         ],
         novelMoves: [[],
             ['Sludge Bomb']
+        ]
+    },
+    'potw-343': {
+        species: 'Baltoy',
+        type1: 'Ground', type2: 'Psychic',
+        pokedex: `BALTOY moves while spinning around on its one foot. Primitive wall paintings depicting this POKéMON living among people were discovered in some ancient ruins.`,
+        eggBase: 'potw-343', eggGroup: 'Mineral',
+        levelAt: 36, levelTo: 'potw-344',
+        hp: 40, attack: 40, defense: 55, spAttack: 40, spDefense: 70, speed: 55,
+        move: ['Magnitude', 'Confusion'],
+        moveTMs: [
+            'Solar Beam',
+            'Dream Eater',
+            'Mud-Slap',
+            'Swagger',
+            'Mimic',
+            'Psywave',
+            'Shadow Ball',
+            'Earthquake',
+            'Rock Tomb',
+            'Extrasensory',
+            'Rock Slide',
+            'Protect', 'Snore', 'Facade',
+            'Self-Destruct',
+            'Calm Mind',
+        ]
+    },
+    'potw-344': {
+        species: 'Claydol',
+        type1: 'Ground', type2: 'Psychic',
+        pokedex: `CLAYDOL are said to be dolls of mud made by primitive humans and brought to life by exposure to a mysterious ray. This POKéMON moves about while levitating.`,
+        eggBase: 'potw-343', eggGroup: 'Mineral',
+        hp: 60, attack: 70, defense: 105, spAttack: 70, spDefense: 120, speed: 70,
+        move: ['Earthquake', 'Psychic'],
+        moveTMs: [
+            'Hyper Beam', 'Giga Impact',
+            'Solar Beam',
+            'Dream Eater',
+            'Mud-Slap',
+            'Swagger',
+            'Mimic',
+            'Psywave',
+            'Shadow Ball',
+            'Earthquake',
+            'Rock Tomb',
+            'Extrasensory',
+            'Rock Slide',
+            'Protect', 'Snore', 'Facade',
+            'Self-Destruct',
+            'Calm Mind',
         ]
     },
     'potw-345': {
@@ -9206,6 +9593,7 @@ export const datastore = {
             'Swagger',
             'Icy Wind',
             'Water Pulse',
+            'Dive',
             'Mimic',
             'Protect', 'Snore', 'Facade',
             'Hypnosis',
@@ -9223,12 +9611,97 @@ export const datastore = {
             'Swagger',
             'Mud-Slap',
             'Icy Wind',
+            'Dive',
             'Mimic',
             'Iron Tail',
             'Dragon Breath',
             'Water Pulse',
             'Protect', 'Snore', 'Facade',
             'Hypnosis',
+        ]
+    },
+    'potw-351': {
+        species: 'Castform',
+        type1: 'Normal',
+        pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
+        eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
+        hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
+        move: ['Weather Ball'],
+        moveTMs: [
+            'Solar Beam',
+            'Swagger',
+            'Icy Wind',
+            'Defense Curl',
+            'Thunder Wave',
+            'Mimic',
+            'Fire Blast',
+            'Shadow Ball',
+            'Shock Wave',
+            'Water Pulse',
+            'Protect', 'Snore', 'Facade',
+        ]
+    },
+    'potw-351-sunny': {
+        species: 'Castform',
+        type1: 'Fire',
+        pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
+        eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
+        hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
+        move: ['Weather Ball'],
+        moveTMs: [
+            'Solar Beam',
+            'Swagger',
+            'Icy Wind',
+            'Defense Curl',
+            'Thunder Wave',
+            'Mimic',
+            'Fire Blast',
+            'Shadow Ball',
+            'Shock Wave',
+            'Water Pulse',
+            'Protect', 'Snore', 'Facade',
+        ]
+    },
+    'potw-351-rainy': {
+        species: 'Castform',
+        type1: 'Water',
+        pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
+        eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
+        hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
+        move: ['Weather Ball'],
+        moveTMs: [
+            'Solar Beam',
+            'Swagger',
+            'Icy Wind',
+            'Defense Curl',
+            'Thunder Wave',
+            'Mimic',
+            'Fire Blast',
+            'Shadow Ball',
+            'Shock Wave',
+            'Water Pulse',
+            'Protect', 'Snore', 'Facade',
+        ]
+    },
+    'potw-351-snowy': {
+        species: 'Castform',
+        type1: 'Ice',
+        pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
+        eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
+        hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
+        move: ['Weather Ball'],
+        moveTMs: [
+            'Solar Beam',
+            'Swagger',
+            'Icy Wind',
+            'Defense Curl',
+            'Thunder Wave',
+            'Mimic',
+            'Fire Blast',
+            'Shadow Ball',
+            'Shock Wave',
+            'Water Pulse',
+            'Protect', 'Snore', 'Facade',
         ]
     },
     'potw-352': {
@@ -9373,6 +9846,7 @@ export const datastore = {
             'Mud-Slap',
             'Fury Cutter',
             'Aerial Ace',
+            'Fly',
             'Protect', 'Snore', 'Facade',
             'Swagger',
             'Mimic',
@@ -9444,7 +9918,10 @@ export const datastore = {
         pokedex: 'WYNAUT can always be seen with a big, happy smile on its face. Look at its tail to determine if it is angry. When angered, this POKéMON will be slapping the ground with its tail.',
         hp: 95, attack: 23, defense: 48, spAttack: 23, spDefense: 48, speed: 23,
         move: 'Mirror Coat',
-        moveTMs: []
+        moveTMs: [],
+        novelMoves: [[],
+            ['Counter']
+        ],
     },
     'potw-361': {
         species: 'Snorunt',
@@ -9593,6 +10070,7 @@ export const datastore = {
             'Icy Wind',
             'Rock Tomb',
             'Water Pulse',
+            'Dive',
             'Mimic',
             'Protect', 'Snore', 'Facade',
             'Iron Defense',
@@ -9613,6 +10091,7 @@ export const datastore = {
             'Icy Wind',
             'Shadow Ball',
             'Water Pulse',
+            'Dive',
             'Protect', 'Snore', 'Facade',
             'Iron Defense',
             'Agility',
@@ -9633,6 +10112,7 @@ export const datastore = {
             'Rock Tomb',
             'Water Pulse',
             'Rock Slide',
+            'Dive',
             'Protect', 'Snore', 'Facade',
             'Mimic',
             'Swagger',
@@ -9736,6 +10216,7 @@ export const datastore = {
         'Aerial Ace',
         'Rock Slide',
         'Hyper Voice',
+        'Fly',
         'Defense Curl',
         'Swagger',
         'Mimic',
@@ -9920,6 +10401,7 @@ export const datastore = {
         'Earthquake',
         'Aerial Ace',
         'Water Pulse',
+        'Fly',
         'Protect', 'Snore', 'Facade',
         'Dragon Breath',
         'Shock Wave',
@@ -9948,6 +10430,7 @@ export const datastore = {
         'Earthquake',
         'Aerial Ace',
         'Water Pulse',
+        'Fly',
         'Protect', 'Snore', 'Facade',
         'Dragon Breath',
         'Shock Wave',
@@ -10025,6 +10508,7 @@ export const datastore = {
         'Mud-Slap',
         'Icy Wind',
         'Thunder Wave',
+        'Fly',
         'Mimic',
         'Fire Blast',
         'Earthquake',
@@ -10208,16 +10692,16 @@ export const datastore = {
 };
 // Handle additional forms
 for (let i = 97; i <= 122; i++) {
-    datastore[`potw-201-${String.fromCharCode(i)}`] = datastore['potw-201'];
+    exports.datastore[`potw-201-${String.fromCharCode(i)}`] = exports.datastore['potw-201'];
 }
-datastore['potw-201-!'] = datastore['potw-201'];
-datastore['potw-201-?'] = datastore['potw-201'];
-export const get = (id) => {
-    const badge = Badge.toBadge(id.trim());
-    const lookup = Badge.toSimpleString(id.trim());
-    if (!(lookup in datastore))
+exports.datastore['potw-201-!'] = exports.datastore['potw-201'];
+exports.datastore['potw-201-?'] = exports.datastore['potw-201'];
+exports.get = (id) => {
+    const badge = badge_1.Badge.toBadge(id.trim());
+    const lookup = badge_1.Badge.toSimpleString(id.trim());
+    if (!(lookup in exports.datastore))
         return undefined;
-    const baseDoc = Object.assign({}, datastore[lookup]); // Clone
+    const baseDoc = Object.assign({}, exports.datastore[lookup]); // Clone
     if (badge.variant) {
         if (baseDoc.novelMoves && Array.isArray(baseDoc.move)) {
             baseDoc.move = [...baseDoc.move, ...baseDoc.novelMoves[badge.variant]];

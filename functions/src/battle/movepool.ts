@@ -943,6 +943,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop
   },
+  'Earth Power': {
+    name: 'Earth Power',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.95,
+    type: 'Ground',
+    onBeforeMove: nop,
+    onAfterMove: SPDEF_NERF_25
+  },
   'Egg Bomb': {
     name: 'Egg Bomb',
     accuracy: 0.75,
@@ -1184,6 +1195,17 @@ export const Movepool: Movepool = {
     },
     onAfterMove: nop,
   },
+  'Focus Blast': {
+    name: 'Focus Blast',
+    accuracy: 0.7,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1.3,
+    type: 'Fighting',
+    onBeforeMove: nop,
+    onAfterMove: SPDEF_NERF_25,
+  },
   'Foul Play': {
     name: 'Foul Play',
     accuracy: 1,
@@ -1264,6 +1286,19 @@ export const Movepool: Movepool = {
     },
     onAfterMove: nop,
   },
+  'Hammer Arm': {
+    name: 'Hammer Arm',
+    accuracy: 0.9,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.3,
+    type: 'Fighting',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      return BUFF_STAT(caster, 'speed', -1)
+    }
+  },
   'Head Smash': {
     name: 'Head Smash',
     accuracy: 0.85,
@@ -1276,6 +1311,17 @@ export const Movepool: Movepool = {
     onAfterMove: (caster, _, __, damage) => {
       return RECOIL(caster, damage, 4)
     }
+  },
+  'Heat Wave': {
+    name: 'Heat Wave',
+    accuracy: 0.9,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1.15,
+    type: 'Fire',
+    onBeforeMove: nop,
+    onAfterMove: BURN_25
   },
   'Hidden Power': {
     name: 'Hidden Power',
@@ -1485,6 +1531,27 @@ export const Movepool: Movepool = {
     type: 'Steel',
     onBeforeMove: nop,
     onAfterMove: DEF_NERF_25
+  },
+  'Knock Off': {
+    name: 'Knock Off',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.75,
+    type: 'Dark',
+    onBeforeMove: (_, target, move) => {
+      if (target.heldItem && !target.heldItemConsumed) {
+        move.power *= 2
+      }
+      return nop()
+    },
+    onAfterMove: (_, target) => {
+      if (target.heldItem && !target.heldItemConsumed) {
+        target.heldItemConsumed = true
+      }
+      return nop()
+    }
   },
   'Lava Plume': {
     name: 'Lava Plume',
@@ -2230,6 +2297,17 @@ export const Movepool: Movepool = {
     type: 'Electric',
     onBeforeMove: nop,
     onAfterMove: nop
+  },
+  'Signal Beam': {
+    name: 'Signal Beam',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.9,
+    type: 'Bug',
+    onBeforeMove: nop,
+    onAfterMove: CONFUSE_25
   },
   'Silver Wind': {
     name: 'Silver Wind',
