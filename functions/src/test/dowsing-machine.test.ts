@@ -1,5 +1,5 @@
 import test from 'ava'
-import { PokemonQuestArgs, captureMewtwo, OptCapt } from '../dowsing-machine.types'
+import { PokemonQuestArgs, captureMewtwo, OptCapt } from '../dowsing-machine.utils'
 import { MEWTWO, MEW } from '../quests'
 import { PLACEHOLDER_SANDSTORM } from './location.test'
 import * as P from '../type-pokemon'

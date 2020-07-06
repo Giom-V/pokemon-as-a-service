@@ -50,7 +50,7 @@ import {execute, ExecuteLog,
   PRIZES_TREASURE, PRIZES_RAIDS_1, PRIZES_RAIDS_2,
 } from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
-import {captureMewtwo} from './dowsing-machine.types'
+import {captureMewtwo} from './dowsing-machine.utils'
 import { violatesSpeciesClause, violatesRoomSize } from './battle-raid.utils';
 import { ITEMS } from './items-list';
 const db = admin.firestore()
@@ -467,11 +467,12 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
   })
 
   // Reselect boss
-  const {boss} = raid
+  const {boss, locationWeather} = raid
   // Get player current location
   const hostLocation = user.data().location || 'US-MTV'
   const locationDoc = await db.collection('locations').doc(hostLocation).get()
   const location = locationDoc.data() as LocationDoc
+  location.forecast = locationWeather // Static weather
   const newboss = (() => {
     let nextBoss: RaidBoss = {
       species: boss

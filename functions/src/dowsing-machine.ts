@@ -19,6 +19,15 @@ import {
 import * as Utils from './utils'
 import * as Sprite from './sprites'
 import * as Pkmn from './pokemon'
+import { haircutBrosArray, radioQuizHiddenIds, radioQuizQuestions } from './game-config'
+import { SHINY_LIST } from './shiny';
+import { Badge } from './badge';
+import { ITEMS } from './items-list'
+import { captureKyogre, captureGroudon, captureRayquaza, captureJirachi, captureDeoxys, captureRegice, captureRegirock, captureRegisteel } from './secret-quests'
+import { LocationDoc } from './db-types'
+import { ItemId } from './type-item'
+import { captureMewtwo, PokemonQuestArgs, OptCapt, oneWeekAgo } from './dowsing-machine.utils'
+
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -312,16 +321,6 @@ interface RadioQuestion {
   answer: string,
   options: string[]
 }
-
-
-import { haircutBrosArray, radioQuizHiddenIds, radioQuizQuestions } from './game-config'
-import { SHINY_LIST } from './shiny';
-import { Badge } from './badge';
-import { ITEMS } from './items-list'
-import { captureKyogre, captureGroudon, captureRayquaza, captureJirachi, captureDeoxys, captureRegice, captureRegirock, captureRegisteel } from './secret-quests'
-import { LocationDoc } from './db-types'
-import { ItemId } from './type-item'
-import { captureMewtwo, PokemonQuestArgs, OptCapt, oneWeekAgo } from './dowsing-machine.types'
 
 const foundHiddenItem = async (userId: string, hiddenItem: string) => {
   console.log('Found hidden item', hiddenItem)
