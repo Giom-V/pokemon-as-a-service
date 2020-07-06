@@ -938,15 +938,20 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
     await doc.ref.update({ state: EXPIRED })
     if (raid.isPublic) {
-      await db.runTransaction(async transaction => {
-        const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
-        const {list} = publicDoc.data() as {list: any[]}
-        const listIndex = list.findIndex(value => value.id === raidId)
-        if (listIndex > -1) {
-          list.splice(listIndex, 1)
-          await transaction.update(publicDoc.ref, {list})
-        }
-      })
+      try {
+        await db.runTransaction(async transaction => {
+          const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
+          const {list} = publicDoc.data() as {list: any[]}
+          const listIndex = list.findIndex(value => value.id === raidId)
+          if (listIndex > -1) {
+            list.splice(listIndex, 1)
+            await transaction.update(publicDoc.ref, {list})
+          }
+        })
+      } catch (e) {
+        throw new functions.https.HttpsError('data-loss',
+          'Cannot splice public raid list for expired raid: ' + e)
+      }
     }
     // Return all of the user passes that they had put into it
     await allSettled(raid.playerList.map(async (userId) => {
@@ -1029,15 +1034,20 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   }
 
   if (raid.isPublic) {
-    await db.runTransaction(async transaction => {
-      const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
-      const {list} = publicDoc.data() as {list: any[]}
-      const listIndex = list.findIndex(value => value.id === raidId)
-      if (listIndex > -1) {
-        list.splice(listIndex, 1)
-        await transaction.update(publicDoc.ref, {list})
-      }
-    })
+    try {
+      await db.runTransaction(async transaction => {
+        const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
+        const {list} = publicDoc.data() as {list: any[]}
+        const listIndex = list.findIndex(value => value.id === raidId)
+        if (listIndex > -1) {
+          list.splice(listIndex, 1)
+          await transaction.update(publicDoc.ref, {list})
+        }
+      })
+    } catch (e) {
+      throw new functions.https.HttpsError('data-loss',
+        'Cannot splice completed public raid: ' + e)
+    }
   }
 
   // Consume items
