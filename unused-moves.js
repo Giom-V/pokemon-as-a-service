@@ -21,9 +21,13 @@ Object.values(pokemon.datastore).forEach(pokemon => {
     })
     if (pokemon.novelMoves) {
         pokemon.novelMoves.forEach(moveset => {
-            moveset.forEach(move => {
-                usedSet.add(move)
-            })
+            if (moveset) {
+                moveset.forEach(move => {
+                    usedSet.add(move)
+                })
+            } else {
+                console.log('No moveset for ', pokemon.species)
+            }
         })
     }
 })
