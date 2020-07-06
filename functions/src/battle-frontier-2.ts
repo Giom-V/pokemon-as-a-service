@@ -956,7 +956,8 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     match,
     species,
     opponent,
-    prize,
+    // {label: 'redorb'} => 'redorb' OR 'pokeball'
+    prize: prize.label ? prize.label : prize,
     record
   }
 })
