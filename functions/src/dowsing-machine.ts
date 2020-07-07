@@ -57,7 +57,7 @@ interface DowseEggDoc {
 exports.dowse = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {hiddenId} = data
-  await gameConfigLoad
+  await gameConfigLoad()
 
   const doc = await db.collection('hiddenItems').doc(hiddenId).get()
   if (doc.exists) {
@@ -79,6 +79,7 @@ exports.dowse = functions.https.onCall(async (data, context) => {
       return await foundHiddenItem(userId, hiddenItem);
     }
   } else {
+    console.error('Hidden ID doc', hiddenId, 'does not exist')
     throw new functions.https.HttpsError('not-found', 'Nothing was found nearby.');
   }
 })
@@ -232,7 +233,8 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     })
   }) as OptCapt | undefined
 
-  if (typeof transactionResult !== undefined) {
+  if (transactionResult !== undefined) {
+    console.info('Transaction result', transactionResult)
     return transactionResult // OptCapt value directly
   }
 
@@ -310,6 +312,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
   }
 
+  console.info('Base case, finding wild', species)
   return {
     html: `You found a wild ${species}! Looks like it wants to stay with you.<br>
       <img src="${url}" title="${species}" />`
