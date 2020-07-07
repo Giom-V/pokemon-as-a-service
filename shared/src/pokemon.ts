@@ -3495,7 +3495,7 @@ export const datastore: PokemonData = {
     "pokedex": "Its tail fin billows like an elegant ballroom dress, giving it the nickname of the Water Queen."
   },
   "potw-119": {
-    "eggBase": "potw-119",
+    "eggBase": "potw-118",
     "eggGroup": "Water 2",
     "move": "Waterfall",
     "spAttack": 65,
