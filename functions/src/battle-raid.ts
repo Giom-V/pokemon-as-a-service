@@ -270,7 +270,7 @@ const terrainBoss = {
   Forest: [{
     species: `${P.Weepinbell}-var1`
   }, {
-    species: `${P.Ariados}-var1`
+    species: `${P.Ariados}-var1`b
   }],
   Urban: [{
     species: `${P.Machoke}-var1`
@@ -1076,6 +1076,31 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
       'Player documents are unavailable to manage item removal; try again soon: ' + e)
   }
 
+  // Update adventure logs
+  const doAdventureLogs = false // Not ready yet
+  if (doAdventureLogs) {
+    const adventureLogUpdates = playerIds.map(async (userId) => {
+      const adventureLog = await db.collection('users').doc(userId)
+        .collection('adventureLog')
+        .doc('raids')
+        .get()
+      if (adventureLog.exists) {
+        const loggedRaid = {
+          id: doc.id,
+          time: raid.timestampLastUpdated,
+          boss: raid.boss,
+          rating: raid.rating,
+          result: raid.result,
+          host: raid.host
+        }
+        const {raids} = adventureLog.data()
+        raids.push(loggedRaid)
+        await adventureLog.ref.update({raids})
+      }
+    })
+    await Promise.all(adventureLogUpdates)
+  }
+
   // Determine shinyness for raid boss
   let boss = raid.boss
   if ((Math.random() / raid.rating) < checkShiny(raid)) {
@@ -1212,6 +1237,7 @@ exports.raid_list = functions.https.onCall(async (data, context) => {
   const unfinishedDocs = await db.collection('raids')
     .where('state', '==', CREATED)
     .where('playerList', 'array-contains', userId)
+    .limit(3)
     .get()
   unfinishedDocs.docs.forEach(doc => {
     const {boss, rating} = doc.data() as DbRaid
@@ -1226,6 +1252,7 @@ exports.raid_list = functions.https.onCall(async (data, context) => {
   const toClaimDocs = await db.collection('raids')
     .where('state', '==', COMPLETED)
     .where('claimUsers', 'array-contains', userId)
+    .limit(3)
     .get()
   toClaimDocs.docs.forEach(doc => {
     const {boss, rating} = doc.data() as DbRaid
@@ -1282,4 +1309,40 @@ exports.raid_dispense = functions.runWith(raidDispenseRuntime)
   }
   await Promise.all(itemUpdatePromises)
   return 'Dispensed Raid Passes'
+})
+
+exports.raid_history = functions.https.onCall(async (_, context) => {
+  const userId = context.auth.uid
+  throw new functions.https.HttpsError('aborted',
+    'Not ready yet. Please be patient.')
+
+  const adventureLog = await db.collection('users')
+    .doc(userId)
+    .collection('adventureLog')
+    .doc('raids')
+    .get()
+  
+  if (adventureLog.exists) {
+    return adventureLog.data().raids
+  }
+
+  const raids = []
+  const userParticipant = await db.collection('raids')
+    .where('playerList', 'array-contains', userId)
+    .where('state', '==', COMPLETED)
+    .get()
+  userParticipant.docs.forEach(doc => {
+    const raid = doc.data() as DbRaid
+    raids.push({
+      id: doc.id,
+      time: raid.timestampLastUpdated,
+      boss: raid.boss,
+      rating: raid.rating,
+      result: raid.result,
+      host: raid.host
+    })
+  })
+
+  await adventureLog.ref.set({raids})
+  return raids
 })
