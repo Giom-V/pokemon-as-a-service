@@ -83,6 +83,7 @@ exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
   const {currency, maxItems} = BAZAAR[bazaarId]
   if (maxItems) {
     count = Math.min(count, maxItems) // Limit the actual number
+    console.log('Limit count to', count)
   }
 
   const {rate} = BAZAAR[bazaarId].items.filter(item => item.name === type)[0]
@@ -121,7 +122,10 @@ exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
         `There are no more ${type} for sale`)
     }
 
-    count = maxItems - items[type] // eg. 10 - 8 = 2 remaining
+    if (items[type]) {
+      count = maxItems - items[type] // eg. 10 - 8 = 2 remaining
+      console.log('Limit count more to', maxItems, type, items[type], count)
+    }
 
     if (items[currency] >= rate * count) {
       items[currency] -= rate * count
