@@ -2,6 +2,51 @@
 A web-based game for collectors
 
 ## Setup
+* Install dependencies with `yarn`
+* Install Firebase `yarn global add firebase-tools`
+* Run emulators: `firebase emulators:start`
+* Open http://localhost:5000
+    * You can browse data at http://localhost:4000
+* Run `yarn build:hosting` to update client
+* Run `yarn build:functions` to update functions
+* Shared data is in `shared/`. Navigate to that directory and run `yarn build` to compile and copy files.
+
+### Testing
+
+#### Copy and paste user data
+* In the Chrome developer console, manipulate values locally:
+
+`firebase.firestore().collection...`
+
+To copy your user data to the local emulator, start from production:
+
+`JSON.stringify(document.getElementsByTagName('my-app')[0].userData)`
+
+Copy this response and open the emulator.
+
+`var user = (paste value in-between backticks)`
+
+Then run
+
+`firebase.firestore().collection('users').doc(firebase.auth().getUid()).set(user)`
+
+Your data will now be available locally to manipulate. Other commands can similarly be run to simulate different conditions.
+
+NOTE: This data will persist until the emulator ends. Then, you will need to populate it again.
+
+NOTE: Any changes that occur locally will not be available in production.
+
+### Populate database with dummy data
+
+During debugging, sample data can be quickly inserted into the database.
+
+Run `document.getElementsByTagName('my-app')[0].localDatabasePopulate(style)`
+
+Where style is one of:
+
+* `location`
+
+## Deploy
 * `yarn`
 * `yarn start`
 * `yarn build` or `yarn build:functions` or `yarn build:hosting`
@@ -26,4 +71,5 @@ Modify `mysteryGift.js`
 ## Dowsing
 Modify `dowsingAll.js`
 
-`node dowsingAll.js`
+`yarn dowse`
+`yarn dowse:deploy`

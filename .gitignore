@@ -16,3 +16,7 @@ yarn.lock
 scratch*
 ignore/
 **/*-credentials.json
+
+# Local emulation logs
+firestore-debug.log
+ui-debug.log

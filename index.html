@@ -87,11 +87,11 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
     <script src="node_modules/@webcomponents/webcomponentsjs/webcomponents-loader.js"></script>
 
     <!-- Load Firebase -->
-    <script src="https://www.gstatic.com/firebasejs/5.5.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/5.5.0/firebase-auth.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/5.5.0/firebase-firestore.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/5.5.0/firebase-functions.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/5.5.0/firebase-storage.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.15.5/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.15.5/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.15.5/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.15.5/firebase-functions.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.15.5/firebase-storage.js"></script>
     <script>
       // https://github.com/cdiggins/myna-parser/issues/15
     var exports = {}
@@ -156,6 +156,10 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         height: 48px;
         width: 100vw;
         background-color: #2196F3;
+      }
+
+      .bug {
+        border-color: #7CB342 !important;
       }
 
       .grass {
@@ -357,15 +361,15 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
     <div id="splash">
       <div id="bar"></div>
       <h1>Pokémon Let's Google</h1>
-      <img class='fairy' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-349.png?alt=media'>
-      <img class='water' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-366.png?alt=media'>
-      <img class='dark' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-318.png?alt=media'>
+      <img class='grass' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-346.png?alt=media'>
+      <img class='flying' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-351.png?alt=media'>
+      <img class='bug' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-348.png?alt=media'>
       <br>
       <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-wishingpiece.png?alt=media'>
       <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-rarecandy.png?alt=media'>
       <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-raidpass.png?alt=media'>
       <paper-button id='btn-login' raised style="display:none">Login to Start</paper-button>
-      <h3>v1.3.7</h3>
+      <h3>v1.3.8</h3>
       <h3>pokemon-of-the-week@google.com</h3>
     </div>
     <my-app></my-app>

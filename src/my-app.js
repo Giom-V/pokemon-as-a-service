@@ -328,6 +328,9 @@ class MyApp extends PolymerElement {
         const unsubscribe = this.db.collection('users').doc(userid)
           .onSnapshot(doc => {
             const data = doc.data();
+            if (window.debuggingLocally) {
+              console.debug(data)
+            }
             this.userData = data;
             this.rewriteUserData(data);
             if (data.settings.disableRealtime) {
@@ -509,8 +512,15 @@ class MyApp extends PolymerElement {
     };
     firebase.initializeApp(config);
     this.db = firebase.firestore();
-    const settings = {timestampsInSnapshots: true};
-    this.db.settings(settings);
+    if (location.hostname === 'localhost') {
+      console.info('Looks like you are debugging locally')
+      this.db.settings({
+        host: 'localhost:8080',
+        ssl: false
+      });
+      window.debuggingLocally = true
+      firebase.functions().useFunctionsEmulator("http://localhost:5001")
+    }
 
     // Immersive canvas
     // Register assistant canvas callbacks
@@ -668,6 +678,46 @@ class MyApp extends PolymerElement {
     super.connectedCallback();
     this.processDom();
     this.setKeyEvents();
+  }
+
+  async localDatabasePopulate(style, key, data) {
+    if (location.hostname !== 'localhost') {
+      throw new Error('This function is only going to work locally, so do not bother.')
+    }
+    let payload = data
+    const db = firebase.firestore()
+    switch (style) {
+      case 'location': {
+        await db.collection('locations').doc('US-MTV').set({
+          label: 'Mountain View',
+          terrain: 'Bay',
+          region: 'North America',
+          forecast: 'Sunny',
+          weatherSpring: {},
+          weatherSummer: {},
+          weatherAutumn: {},
+          weatherWinter: {},
+        })
+        await db.collection('locations').doc('_forecasts').set({
+          'US-MTV': {
+            label: 'Mountain View',
+            terrain: 'Bay',
+            region: 'North America',
+            forecast: 'Sunny',
+            weather: {
+              spring: {},
+              summer: {},
+              autumn: {},
+              winter: {}
+            }
+          }
+        })
+      }
+      case 'hiddenItem': {
+        await db.collection('hiddenItems').doc(key).set(data)
+      }
+    }
+    console.log('Data population for', style)
   }
 }
 
