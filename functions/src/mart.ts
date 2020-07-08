@@ -123,7 +123,10 @@ exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
     }
 
     if (items[type]) {
-      count = maxItems - items[type] // eg. 10 - 8 = 2 remaining
+      // If I want '3' items, own '8', and max is '10'
+      // Get '2' only
+      // min(10 - 8, 3)
+      count = Math.min(maxItems - items[type], count)
       console.log('Limit count more to', maxItems, type, items[type], count)
     }
 
