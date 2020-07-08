@@ -914,6 +914,7 @@ class BattleRaids extends PolymerElement {
         const search = await this.db.collection('raids')
           .where('host', '==', firebase.auth().getUid())
           .where('state', '==', 0) // Created
+          .limit(10) // Limit number of documents read
           .get()
         if (!search.empty) {
           console.log()
