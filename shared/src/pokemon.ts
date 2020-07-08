@@ -10200,8 +10200,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Agility',
     ]
-  }
-  /*
+  },
   'potw-371': {
     species: 'Bagon',
     type1: 'Dragon',
@@ -10289,7 +10288,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Dragon Dance',
     ]
-  }
+  },/*
   'potw-374': {
     species: 'Beldum',
     type1: 'Steel', type2: 'Psychic',
@@ -10503,7 +10502,7 @@ export const datastore: PokemonData = {
       'Calm Mind',
       'Dragon Dance',
     ]
-  },
+  },*/
   'potw-382': {
     species: 'Kyogre',
     type1: 'Water',
@@ -10559,7 +10558,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Bulk Up',
     ]
-  },
+  },/*
   'potw-384': {
     species: 'Rayquaza',
     type1: 'Dragon', type2: 'Flying',

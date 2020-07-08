@@ -262,6 +262,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
       P.Chimecho,
       P.Absol,
       P.Claydol,
+      P.Bagon,
     )
   }
 
@@ -461,6 +462,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
       'potw-297',  // Hariyama
       P.Grumpig,
       P.Gardevoir,
+      P.Shelgon,
     )
     const simpleBadges = user.currentBadges.map(badge => Badge.toSimpleString(badge))
     if (simpleBadges.includes(P.Seviper)) {
@@ -586,17 +588,23 @@ const ENCOUNTERS_LEGENDARY = (user: UserDoc, now: Date, location?: LocationDoc) 
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
   const list: BadgeId[] = [
-    'potw-144',  // Articuno
-    'potw-145',  // Zapdos
-    'potw-146',  // Moltres
-    'potw-149',  // Dragonite
+    P.Articuno,
+    P.Zapdos,
+    P.Moltres,
+    P.Dragonite,
   ]
 
   if (johto) {
     list.push(
-      'potw-243',  // Raikou
-      'potw-244',  // Entei
-      'potw-248',  // Tyranitar
+      P.Raikou,
+      P.Entei,
+      P.Tyranitar,
+    )
+  }
+
+  if (hoenn) {
+    list.push(
+      P.Salamence,
     )
   }
 
@@ -607,7 +615,7 @@ const ENCOUNTERS_LEGENDARY = (user: UserDoc, now: Date, location?: LocationDoc) 
   }
 
   if (user.hiddenItemsFound.includes(CLEAR_BELL)) {
-    list.push('potw-245')  // Suicune
+    list.push(P.Suicune)  // Suicune
   }
 
   /*if (user.hiddenItemsFound.includes(RED_ORB)) {
