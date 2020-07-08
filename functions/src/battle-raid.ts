@@ -37,7 +37,7 @@ import { randomItem } from './utils'
 import { Badge } from './badge';
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
-import { UserDoc, LocationDoc, PokemonDoc, WeatherType } from './db-types';
+import { UserDoc, LocationDoc, PokemonDoc, WeatherType, RegionType, TerrainType } from './db-types';
 import { SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './quests';
 import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
@@ -60,7 +60,7 @@ interface RaidBoss {
   species: string
 }
 
-const bosses = [
+const bosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
@@ -74,7 +74,7 @@ const bosses = [
   }, {
     species: `${P.Kabuto}-var2`
   }, {
-    species: `${P.Pikachu}-var1s`
+    species: `${P.Pikachu}-var1`
   }],
   /* 2-Star */
   [{
@@ -110,7 +110,7 @@ const bosses = [
   }, {
     species: 'potw-142-var2', // Aerodactyl
   }, {
-    speciies: `${P.Blissey}-var1`
+    species: `${P.Blissey}-var1`
   }],
   /* 5-Star */
   [{
@@ -135,7 +135,7 @@ const bosses = [
   }]
 ]
 
-const regionBoss = {
+const regionBoss: {[key in RegionType]: RaidBoss[]} = {
   'North America': [{
     species: `${P.Raticate}-var1`,
   }, {
@@ -178,7 +178,7 @@ const regionBoss = {
   }],
 }
 
-const forecastBoss = {
+const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
   Cloudy: [{
     species: `${P.Haunter}-var1`,
   }, {
@@ -226,7 +226,7 @@ const forecastBoss = {
   }]
 }
 
-const terrainBoss = {
+const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
   Bay: [{
     species: `${P.Shuckle}-var1`
   }, {
@@ -270,7 +270,7 @@ const terrainBoss = {
   Forest: [{
     species: `${P.Weepinbell}-var1`
   }, {
-    species: `${P.Ariados}-var1`b
+    species: `${P.Ariados}-var1`
   }],
   Urban: [{
     species: `${P.Machoke}-var1`
