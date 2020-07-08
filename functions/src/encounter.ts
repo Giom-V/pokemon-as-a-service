@@ -462,10 +462,11 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
       P.Grumpig,
       P.Gardevoir,
     )
-    if (user.currentBadges.includes(P.Seviper)) {
+    const simpleBadges = user.currentBadges.map(badge => Badge.toSimpleString(badge))
+    if (simpleBadges.includes(P.Seviper)) {
       list.push(P.Zangoose)
     }
-    if (user.currentBadges.includes(P.Zangoose)) {
+    if (simpleBadges.includes(P.Zangoose)) {
       list.push(P.Seviper)
     }
   }
