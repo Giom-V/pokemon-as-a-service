@@ -1380,7 +1380,7 @@ export const Movepool: Movepool = {
       if (field.weather.name === 'Rain') {
         move.accuracy = Infinity
       } else if (field.weather.name === 'Heat Wave') {
-        move.accuracy /= 0.7/0.5
+        move.accuracy *= 0.5/0.75
       }
       return {msg: []}
     },
@@ -1540,11 +1540,13 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.75,
     type: 'Dark',
-    onBeforeMove: (_, target, move) => {
+    onBeforeMove: (caster, target, move) => {
       if (target.heldItem && !target.heldItemConsumed) {
         move.power *= 2
       }
-      return nop()
+      const log = newLog()
+      log.add(`${caster} knocked off ${target}'s ${target.heldItem.name}`)
+      return log
     },
     onAfterMove: (_, target) => {
       if (target.heldItem && !target.heldItemConsumed) {

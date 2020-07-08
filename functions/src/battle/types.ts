@@ -81,6 +81,7 @@ export interface Item {
   onBattleStart: (caster: Pokemon, target: Pokemon, consumed: boolean) => Log
   onCasterMove:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean) => Log
   onTargetMove:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean) => Log
+  onAfterCasterMove?:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean, damage: number) => Log
   onAfterTargetMove?:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean, damage: number) => Log
   onTurnEnd:     (caster: Pokemon, consumed: boolean) => Log
 }

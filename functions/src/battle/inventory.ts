@@ -583,7 +583,7 @@ export const Inventory: Inventory = {
     onTargetMove: nop,
     onCasterMove: nop,
     onTurnEnd: nop,
-    onAfterTargetMove: (caster, __, ___, ____, damage: number) => {
+    onAfterCasterMove: (caster, __, ___, ____, damage: number) => {
       return logDamage(caster, -damage / 8)
     }
   },
