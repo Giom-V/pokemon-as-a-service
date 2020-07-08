@@ -533,7 +533,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     if (specials.eggConsumed || specials.itemConsumed) {
       items[item]--
     }
-    const badge = Badge.toBadge(eggSpecies)
+    const badge = Badge.toBadge(egg.species)
     if (specials.shiny) {
       badge.shiny = true
     }
