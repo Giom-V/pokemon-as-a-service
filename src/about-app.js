@@ -48,8 +48,16 @@ class AboutApp extends PolymerElement {
           <a href='https://buganizer.corp.google.com/issues?q=status:open%20componentid:554511'>
             Buganizer component
           </a>.
-          If you responsibly dislose a vulnerability or a significant bug, instead of exploting it,
-          you will receive a <b>shiny Butterfree</b>.
+          Major bugs, where sharing it publicly or not disclosing it would break the game
+          in some way (quickly gaining/losing infinite resources,
+            blocking other players from fair play,
+            or another significant vulnerability
+          ),
+          can be responsibly disclosed via
+          (1) email or chat with the game creator, or
+          (2) through a bug.
+          Rather than exploiting the bug, those that responsibly disclose it will receive
+          a <b>shiny Butterfree</b>.
         </p>
       </div>
     `;
