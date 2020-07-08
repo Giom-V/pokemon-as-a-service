@@ -134,6 +134,9 @@ export function attack(
 
   target.moves.lastMove = move.name
   log.push(move.onAfterMove(caster, target, move, adjustedDmg, field))
+  if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMove) {
+    log.push(casterItem.onAfterCasterMove(caster, target, move, caster.heldItemConsumed, adjustedDmg))
+  }
   if (targetItem && !target.heldItemConsumed && targetItem.onAfterTargetMove) {
     log.push(targetItem.onAfterTargetMove(caster, target, move, target.heldItemConsumed, adjustedDmg))
   }
@@ -697,6 +700,11 @@ const BATTLE_RULES = {
   },
 }
 
+interface Gift {
+  label: string
+  giftId: string
+}
+
 interface BattleStadiumDoc {
   species: string[]
   opponent: string[]
@@ -882,7 +890,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     })
   }
 
-  const prize = (() => {
+  const prize: Gift | string | undefined = (() => {
     if (match.result === RESULT_PLAYER_VICTORY) {
       if (BATTLE_RULES[tier].Gift) {
         const filteredGifts = BATTLE_RULES[tier].Gift.filter(gift =>
@@ -911,11 +919,11 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   })()
   await db.runTransaction(async (transaction) => {
     const user = await transaction.get(userRef)
-    if (typeof prize !== 'string') {
+    if (typeof prize !== 'string' && prize !== undefined) {
       const {hiddenItemsFound} = user.data()
       hiddenItemsFound.push(prize.giftId)
       await transaction.update(user.ref, { battleStadiumRecord, hiddenItemsFound })
-    } else {
+    } else if (typeof prize === 'string') {
       const {items} = user.data()
       // Double the reward with an Amulet Coin
       if (heldItems.includes('amuletcoin')) {
@@ -952,12 +960,20 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   }
   // Present value & log to user
   const record = `Your record: ${battleStadiumRecord[1]}-${battleStadiumRecord[2]}-${battleStadiumRecord[3]}`
+  const returnedPrize: string | undefined = (() => {
+    if (typeof prize === 'string') {
+      return prize
+    } else if (prize !== undefined) {
+      return prize.giftId
+    }
+    return undefined
+  })()
   return {
     match,
     species,
     opponent,
     // {label: 'redorb'} => 'redorb' OR 'pokeball'
-    prize: prize.giftId ? prize.giftId : prize,
+    prize: returnedPrize,
     record
   }
 })
@@ -1009,12 +1025,16 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
     }
     try {
       html += `- Your`
-      for (let i = 0; i < BATTLE_TIERS[battle.tier].PokemonSlots; i++) {
-        html += `<img src="${Sprite.pkmn(battle.species[i])}"/>`
+      for (let i = 0; i < BATTLE_RULES[battle.tier].PokemonSlots; i++) {
+        if (battle.species[i]) {
+          html += `<img src="${Sprite.pkmn(battle.species[i])}"/>`
+        }
       }
       html += ` versus `
-      for (let i = 0; i < BATTLE_TIERS[battle.tier].PokemonSlots; i++) {
-        html += `<img src="${Sprite.pkmn(battle.opponent[i])}"/>`
+      for (let i = 0; i < BATTLE_RULES[battle.tier].PokemonSlots; i++) {
+        if (battle.opponent[i]) {
+          html += `<img src="${Sprite.pkmn(battle.opponent[i])}"/>`
+        }
       }
       html += ` on ${dateString}`
       if (battle.result === 1) {
@@ -1034,6 +1054,7 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
 
   return {
     html,
+    debug: boxSnapshotDocs.reverse(),
     record
   }
 })
