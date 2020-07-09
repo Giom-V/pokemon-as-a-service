@@ -567,6 +567,26 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
 
 const EXPIRY_TIME = 1000 * 60 * 60 * 24 * 3.25 // Start within ~3 days!
 
+/**
+ * Closes raid in a transaction in a 'best case' approach.
+ * If the transaction fails, don't do anything about it.
+ * This may result in stale public raids.
+ *
+ * @param raidId /raids/<doc-id>
+ */
+async function closeRaid(raidId) {
+  const transaction = db.runTransaction(async transaction => {
+    const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
+    const {list} = publicDoc.data() as {list: any[]}
+    const listIndex = list.findIndex(value => value.id === raidId)
+    if (listIndex > -1) {
+      list.splice(listIndex, 1)
+      await transaction.update(publicDoc.ref, {list})
+    }
+  })
+  await allSettled([transaction])
+}
+
 exports.raid_select = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {item, raidId} = data
@@ -679,15 +699,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     if (violatesRoomSize(raid, userId)) {
       if (raid.isPublic) {
         // At this point we should remove from the public list
-        await db.runTransaction(async transaction => {
-          const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
-          const {list} = publicDoc.data() as {list: any[]}
-          const listIndex = list.findIndex(value => value.id === raidId)
-          if (listIndex > -1) {
-            list.splice(listIndex, 1)
-            await transaction.update(publicDoc.ref, {list})
-          }
-        })
+        await closeRaid(raidId)
       }
       throw new functions.https.HttpsError('failed-precondition',
         `The raid cannot handle any more players`)
@@ -939,15 +951,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
     await doc.ref.update({ state: EXPIRED })
     if (raid.isPublic) {
       try {
-        await db.runTransaction(async transaction => {
-          const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
-          const {list} = publicDoc.data() as {list: any[]}
-          const listIndex = list.findIndex(value => value.id === raidId)
-          if (listIndex > -1) {
-            list.splice(listIndex, 1)
-            await transaction.update(publicDoc.ref, {list})
-          }
-        })
+        await closeRaid(raidId)
       } catch (e) {
         throw new functions.https.HttpsError('data-loss',
           'Cannot splice public raid list for expired raid: ' + e)
@@ -1035,15 +1039,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
 
   if (raid.isPublic) {
     try {
-      await db.runTransaction(async transaction => {
-        const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
-        const {list} = publicDoc.data() as {list: any[]}
-        const listIndex = list.findIndex(value => value.id === raidId)
-        if (listIndex > -1) {
-          list.splice(listIndex, 1)
-          await transaction.update(publicDoc.ref, {list})
-        }
-      })
+      await closeRaid(raidId)
     } catch (e) {
       throw new functions.https.HttpsError('data-loss',
         'Cannot splice completed public raid: ' + e)
@@ -1345,4 +1341,39 @@ exports.raid_history = functions.https.onCall(async (_, context) => {
 
   await adventureLog.ref.set({raids})
   return raids
+})
+
+// Periodically, 1AM GMT
+export const raid_public_remove = functions.pubsub.schedule('0 1 */7 * *').onRun(async _ => {
+  const publicRaids = await db.collection('raids').doc('_public').get()
+  const {list} = publicRaids.data() as {list: any[]}
+  const staleRaids = []
+  const listedRaids = list.map(raid => db.collection('raids').doc(raid.id).get())
+  const raidDocs = await Promise.all(listedRaids)
+  raidDocs.forEach(raidDoc => {
+    const {timestamp, state} = raidDoc.data() as DbRaid
+    const timestampStamp = timestamp as FirebaseFirestore.Timestamp
+    if (timestampStamp.toMillis() < Date.now() - EXPIRY_TIME) {
+      staleRaids.push(raidDoc.id)
+    }
+    if (state === COMPLETED || state === EXPIRED) {
+      staleRaids.push(raidDoc.id)
+    }
+  })
+
+  const transaction = db.runTransaction(async transaction => {
+    const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
+    const {list} = publicDoc.data() as {list: any[]}
+    for (const raidId of staleRaids) {
+      // Iterate through all the invalid raids and prune them
+      const listIndex = list.findIndex(value => value.id === raidId)
+      if (listIndex > -1) {
+        list.splice(listIndex, 1)
+      }
+    }
+    // Update our public list
+    await transaction.update(publicDoc.ref, {list})
+  })
+  await transaction
+  console.info(`Removed ${staleRaids.length} raids from the public list`)
 })
