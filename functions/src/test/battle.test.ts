@@ -3,12 +3,13 @@ const admin = require('firebase-admin');
 admin.initializeApp();
 
 import test from 'ava'
-import { criticalHit, typeMultiplier, bySpeed, attack } from '../battle-frontier-2'
+import { criticalHit, typeMultiplier, bySpeed, attack, turn } from '../battle-frontier-2'
 import { Movepool, BUFF_STAT } from '../battle/movepool';
 import { Inventory } from '../battle/inventory';
 import { AbilityDex } from '../battle/ability';
 import { Pokemon, Field } from '../battle/types'
 import { Weathers } from '../battle/weather';
+import { StatusMap } from '../battle/status';
 
 const MAGIKARP: Pokemon = {
   species: 'Magikarp',
@@ -321,4 +322,83 @@ test('Weather damage', t => {
   field.weather.onTurnEnd([magikarp, golem])
   t.is(golem.currentHp, golem.totalHp, 'Golem did took sandstorm damage!')
   t.not(magikarp.currentHp, magikarp.totalHp, 'Magikarp did not take sandstorm damage!')
+})
+
+test('Protection', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const field: Field = {
+    naturePower: 'Normal',
+    weather: Weathers.Sunny,
+    trickRoom: false
+  }
+  magikarp.conditions = [{...StatusMap.Protect}]
+  const log = attack(golem, magikarp, Movepool.Tackle, field, 'Your')
+  t.is(magikarp.currentHp, magikarp.totalHp, 'Magikarp did not protect itself')
+  t.true(log.msg.includes('Magikarp protected itself!'))
+})
+
+test('Knock Off', t => {
+  const magikarp = {...MAGIKARP}
+  magikarp.heldItem = {...Inventory.amuletcoin}
+  const golem = {...GOLEM}
+  const field: Field = {
+    naturePower: 'Normal',
+    weather: Weathers.Sunny,
+    trickRoom: false
+  }
+  const knockOffMsg = `Golem knocked off Magikarp's Amulet Coin!`
+
+  const knockOff = {...Movepool["Knock Off"]}
+  const log = attack(golem, magikarp, knockOff, field, 'Your')
+  t.is(knockOff.power, 1.5)
+  t.not(magikarp.currentHp, magikarp.totalHp, 'Magikarp did not take damage')
+  t.true(log.msg.includes(knockOffMsg))
+  t.is(magikarp.heldItemConsumed, true)
+  // Check that during the second time the move has changed effect
+  const knockOff2 = {...Movepool["Knock Off"]}
+  const log2 = attack(golem, magikarp, knockOff2, field, 'Your')
+  t.is(knockOff2.power, 0.75)
+  t.false(log2.msg.includes(knockOffMsg)) 
+})
+
+test('Technical Record replacement', t => {
+  const magikarp = {...MAGIKARP}
+  magikarp.heldItem = {...Inventory["tr-Agility"]}
+  magikarp.movePrimary = Movepool.Agility // Force replace
+  magikarp.conditions = [{...StatusMap.Encore}]
+  const golem = {...GOLEM}
+  const field: Field = {
+    naturePower: 'Normal',
+    weather: Weathers.Sunny,
+    trickRoom: false
+  }
+
+  const log = turn([magikarp], [golem], field, 0)
+  t.true(log.msg.includes('Your Magikarp used Agility'))
+  // Verify that the move returns at the end of the turn
+  t.is(magikarp.movePrimary.name, 'Splash')
+})
+
+test('Technical Record plucked', t => {
+  // Using the move Pluck. Also applicable to moves like
+  //   Bug Bite and Knock Off.
+  const magikarp = {...MAGIKARP}
+  magikarp.heldItem = {...Inventory["tr-Agility"]}
+  magikarp.movePrimary = {...Movepool.Agility} // Force replace
+  magikarp.conditions = [{...StatusMap.Encore}]
+  const golem = {...GOLEM}
+  golem.movePrimary = {...Movepool.Pluck}
+  const field: Field = {
+    naturePower: 'Normal',
+    weather: Weathers.Sunny,
+    trickRoom: false
+  }
+
+  const log = turn([magikarp], [golem], field, 0)
+  console.log(log.msg)
+  t.true(log.msg.includes('Your Magikarp used Agility'))
+  t.true(log.msg.includes(`Golem plucked the Magikarp's TR Agility!`))
+  // Verify that the move returns at the end of the turn
+  // t.is(magikarp.movePrimary.name, 'Splash')
 })

@@ -1,4 +1,4 @@
-import { Movepool } from "./movepool"
+import { Movepool, getCondition, APPLY_TEMP_STATUS } from "./movepool"
 import { logDamage, Item, Pokemon } from "./types"
 import { StatusMap } from "./status"
 import { randomItem } from "../utils"
@@ -42,15 +42,9 @@ const itemTechnicalMachine = (move: MoveId) => {
 }
 
 const itemTechnicalRecord = (move: MoveId) => {
-  const breakages = [
-    'The record snapped in half!',
-    'The technical record broke!',
-    'The record is no longer usable!',
-    'The technical record is broken!'
-  ]
   return {
     name: `TR ${move}`,
-    onBattleStart: (caster, item) => {
+    onBattleStart: (caster: Pokemon) => {
       if (caster.moveTMs === undefined || !caster.moveTMs.includes(move)) {
         return {
           msg: [`${caster.species} cannot use the move ${move}!`]
@@ -59,30 +53,14 @@ const itemTechnicalRecord = (move: MoveId) => {
 
       // Overwrite the move
       caster.movePrimary = Movepool[move]
+      APPLY_TEMP_STATUS(caster, StatusMap.Encore)
       return {
         msg: [`${caster.species} learned the move ${move}`]
       }
     },
     onCasterMove: nop,
     onTargetMove: nop,
-    onTurnEnd: (caster) => {
-      console.log('Turn end for TM/R', move, caster.heldItemConsumed, caster.heldItemTotallyConsumed)
-      if (caster.heldItemConsumed) return { msg: [] }
-      if (caster.heldItemTotallyConsumed) return { msg: [] }
-      // Reset moves
-      caster.heldItemConsumed = true
-      caster.heldItemTotallyConsumed = true
-      caster.movePrimary = (() => {
-        if (Array.isArray(caster.move)) {
-          return caster.move.map(move => Movepool[move] || Movepool.Tackle)
-        } else {
-          return Movepool[caster.move] || Movepool.Tackle
-        }
-      })()
-      console.log('Revert to moves', caster.movePrimary)
-      const msg = [randomItem(breakages)]
-      return { msg }
-    },
+    onTurnEnd: nop,
   }
 }
 
@@ -388,7 +366,8 @@ export const Inventory: Inventory = {
     name: 'Persim Berry',
     onTurnEnd: (caster) => {
       if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.tempStatus && caster.tempStatus.name === 'Confusion') {
+      const confusion = getCondition(caster, 'Confusion')
+      if (confusion) {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         caster.status = undefined
@@ -459,7 +438,7 @@ export const Inventory: Inventory = {
     onCasterMove: (_, target) => {
       if (Math.random() < 0.1) {
         // Activate flinch
-        target.tempStatus = StatusMap.Flinch
+        APPLY_TEMP_STATUS(target, StatusMap.Flinch)
       }
       return { msg: [] }
     },

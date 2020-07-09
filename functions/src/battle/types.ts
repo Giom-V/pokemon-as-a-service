@@ -27,7 +27,7 @@ export interface Pokemon extends PokemonDoc {
   currentHp: number
   totalHp: number
   status?: Status
-  tempStatus?: Status // Things like Flinch aren't permanent in the same way
+  conditions?: Status[] // Things like Flinch aren't permanent in the same way
   movePrimary: Move | Move[]
   moveSecondary?: Move
   fainted: boolean

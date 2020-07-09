@@ -250,16 +250,14 @@ const POWER_BY_HP = (caster, _, move) => {
   return { msg: [] }
 }
 
-const FORCE_CONSUME = (caster, target, move) => {
-  if (target.heldItem && !target.heldItem.consumed) {
+const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move, msg: string) => {
+  if (target.heldItem && !target.heldItemConsumed) {
     // Nom nom
-    target.heldItem.onCasterMove(caster, target, move)
-    target.heldItem.onTargetMove(caster, target, move)
-    target.heldItem.onTurnEnd(caster)
-    target.heldItem.consumed = true
+    target.heldItem.onCasterMove(caster, target, move, false)
+    target.heldItem.onTargetMove(caster, target, move, false)
     target.heldItemConsumed = true
     return {
-      msg: [`${caster.species} ate the ${target.species}'s ${target.heldItem.name}!`]
+      msg: [`${caster.species} ${msg} ${target.species}'s ${target.heldItem.name}!`]
     }
   }
   return { msg: [] }
@@ -279,9 +277,18 @@ const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
   return { msg: [] }
 }
 
-const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string) => {
-  if (!target.tempStatus) {
-    target.tempStatus = {...status}
+export const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string) => {
+  if (!target.conditions) {
+    // New array
+    target.conditions = [{...status}]
+  } else {
+    // Check if we have this condition
+    const index = target.conditions
+        .findIndex(condition => condition.name === status.name)
+    if (index !== -1) {
+      return { msg: [] }
+    }
+    target.conditions.push(status)
     const log = newLog()
     const activationLog = status.onActivation(target)
     if (activationLog) {
@@ -291,6 +298,30 @@ const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string) => {
     return log
   }
   return { msg: [] }
+}
+
+export const getCondition = (target: Pokemon, status: string) => {
+  if (!target.conditions) {
+    return undefined
+  }
+  const index = target.conditions
+      .findIndex(condition => condition.name === status)
+  if (index !== -1) {
+    return target.conditions[index]
+  }
+  return undefined
+}
+
+export const removeCondition = (target: Pokemon, status: string) => {
+  if (!target.conditions) {
+    return
+  }
+  const index = target.conditions
+      .findIndex(condition => condition.name === status)
+  if (index !== -1) {
+    target.conditions.splice(index, 1)
+  }
+  return
 }
 
 // 99+ moves
@@ -349,10 +380,7 @@ export const Movepool: Movepool = {
     type: 'Status',
     onBeforeMove: nop,
     onAfterMove: (caster) => {
-      caster.speed *= 2
-      return {
-        msg: [`${caster.species} grew agile`]
-      }
+      return BUFF_STAT(caster, 'speed', 2)
     }
   },
   'Air Cutter': {
@@ -430,9 +458,8 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     onBeforeMove: (caster, _, move) => {
-      if (caster.tempStatus &&
-          caster.tempStatus.name === 'Biding' &&
-          caster.tempStatus.turnsActive === 2) {
+      const condition = getCondition(caster, 'Biding')
+      if (condition && condition.turnsActive === 2) {
         // Make power proportional to current/total HP
         const damage = caster['bideLastHp'] - caster.currentHp
         const proportion = damage / caster.totalHp
@@ -441,13 +468,11 @@ export const Movepool: Movepool = {
         // At 99% - 2.97
         move.power = 3 * proportion
         caster['bideLastHp'] = caster.currentHp
-        caster.tempStatus = undefined // Reset
+        removeCondition(caster, 'Biding') // Reset
         return {
           msg: [`${caster.species} unleashed its power!`]
         }
-      } else if (caster.tempStatus &&
-                caster.tempStatus.name === 'Biding' &&
-                caster.tempStatus.turnsActive < 2) {
+      } else if (condition && condition.turnsActive < 2) {
         move.failed = true
         return {
           msg: [`${caster.species} is biding its time...`]
@@ -576,7 +601,9 @@ export const Movepool: Movepool = {
     power: 0.75,
     type: 'Bug',
     onBeforeMove: nop,
-    onAfterMove: FORCE_CONSUME
+    onAfterMove: (caster, target, move) => {
+      return FORCE_CONSUME(caster, target, move, 'ate the')
+    }
   },
   'Bug Buzz': {
     name: 'Bug Buzz',
@@ -747,12 +774,13 @@ export const Movepool: Movepool = {
     power: 1.1,
     type: 'Ground',
     onBeforeMove: (caster, _, move) => {
-      if (!caster.tempStatus || caster.tempStatus.name !== 'Underground') {
+      const underground = getCondition(caster, 'Underground')
+      if (!underground) {
         move.failed = true
         return APPLY_TEMP_STATUS(caster, StatusMap.Underground,
           `${caster.species} burrowed a hole`)
       }
-      caster.tempStatus = undefined // Reset
+      removeCondition(caster, 'Underground')
       return {
         msg: [`${caster.species} came up from the ground!`]
       }
@@ -790,12 +818,13 @@ export const Movepool: Movepool = {
     power: 1.1,
     type: 'Water',
     onBeforeMove: (caster, _, move) => {
-      if (!caster.tempStatus || caster.tempStatus.name !== 'Underwater') {
+      const dive = getCondition(caster, 'Underwater')
+      if (!dive) {
         move.failed = true
         return APPLY_TEMP_STATUS(caster, StatusMap.Underwater,
           `${caster.species} dove into the water`)
       }
-      caster.tempStatus = undefined // Reset
+      removeCondition(caster, 'Underwater') // Reset
       return {
         msg: [`${caster.species} came up from the water!`]
       }
@@ -1183,12 +1212,13 @@ export const Movepool: Movepool = {
     power: 1.1,
     type: 'Flying',
     onBeforeMove: (caster, _, move) => {
-      if (!caster.tempStatus || caster.tempStatus.name !== 'InAir') {
+      const inAir = getCondition(caster, 'InAir')
+      if (!inAir) {
         move.failed = true
         return APPLY_TEMP_STATUS(caster, StatusMap.InAir,
           `${caster.species} flew to the skies`)
       }
-      caster.tempStatus = undefined // Reset
+      removeCondition(caster, 'InAir') // Reset
       return {
         msg: [`${caster.species} came down from the sky!`]
       }
@@ -1541,16 +1571,15 @@ export const Movepool: Movepool = {
     power: 0.75,
     type: 'Dark',
     onBeforeMove: (caster, target, move) => {
+      const log = newLog()
       if (target.heldItem && !target.heldItemConsumed) {
         move.power *= 2
       }
-      const log = newLog()
-      log.add(`${caster} knocked off ${target}'s ${target.heldItem.name}`)
       return log
     },
-    onAfterMove: (_, target) => {
+    onAfterMove: (caster, target, move) => {
       if (target.heldItem && !target.heldItemConsumed) {
-        target.heldItemConsumed = true
+        return FORCE_CONSUME(caster, target, move, 'knocked off')
       }
       return nop()
     }
@@ -1900,7 +1929,9 @@ export const Movepool: Movepool = {
     power: 0.75,
     type: 'Flying',
     onBeforeMove: nop,
-    onAfterMove: FORCE_CONSUME
+    onAfterMove: (caster, target, move) => {
+      return FORCE_CONSUME(caster, target, move, 'plucked the')
+    }
   },
   'Poison Fang': {
     name: 'Poison Fang',
@@ -2449,13 +2480,14 @@ export const Movepool: Movepool = {
     type: 'Grass',
     onBeforeMove: (caster, _, move, field) => {
       if (field.weather.name !== 'Heat Wave') {
-        if (!caster.tempStatus || caster.tempStatus.name !== 'Charging') {
+        const charging = getCondition(caster, 'Charging')
+        if (!charging) {
           move.failed = true
           return APPLY_TEMP_STATUS(caster, StatusMap.Charging,
             `${caster.species} began absorbing light`)
         }
       }
-      caster.tempStatus = undefined // Reset
+      removeCondition(caster, 'Charging') // Reset
       if (field.weather.name === 'Sandstorm' ||
           field.weather.name === 'Hail' ||
           field.weather.name === 'Fog' ||

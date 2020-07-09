@@ -1,12 +1,13 @@
 import { Status, logDamage, newLog } from "./types"
-import { BUFF_STAT } from "./movepool"
+import { BUFF_STAT, Movepool } from "./movepool"
+import { randomItem } from "../utils"
 
 const nop = () => { return { msg: [] }}
 
-interface StatusMap {
+interface IStatusMap {
   [key: string]: Status
 }
-export const StatusMap: StatusMap = {
+export const StatusMap: IStatusMap = {
   Asleep: {
     name: 'Asleep',
     turnsActive: 0,
@@ -69,7 +70,9 @@ export const StatusMap: StatusMap = {
     onActivation: () => { return { msg: [] }},
     onTurnStart: (status, target, move) => {
       if (status.turnsActive > 5 || Math.random() < 0.2) {
-        target.tempStatus = undefined
+        const index = target.conditions
+          .findIndex(condition => condition.name === 'Confusion')
+        target.conditions.splice(index, 1)
         return {
           msg: [`${target.species} snapped out of confusion`]
         }
@@ -85,20 +88,56 @@ export const StatusMap: StatusMap = {
     onTurnEnd: nop,
     onTargetMove: nop,
   },
+  Encore: {
+    name: 'Encore',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: (target) => {
+      console.log('Encore')
+      const breakages = [
+        'The record snapped in half!',
+        'The technical record broke!',
+        'The record is no longer usable!',
+        'The technical record is broken!'
+      ]
+
+      if (target.heldItemTotallyConsumed) return { msg: [] }
+      // Reset moves
+      target.heldItemConsumed = true
+      target.heldItemTotallyConsumed = true
+      target.movePrimary = (() => {
+        if (Array.isArray(target.move)) {
+          console.log('Revert to moves', target.move[0])
+          return target.move.map(move => Movepool[move] || Movepool.Tackle)
+        } else {
+          console.log('Revert to moves', target.move)
+          return Movepool[target.move] || Movepool.Tackle
+        }
+      })()
+      const msg = [randomItem(breakages)]
+      return { msg }
+    }
+  },
   Flinch: {
     name: 'Flinch',
     turnsActive: 0,
     onActivation: nop,
     onTargetMove: nop,
     onTurnStart: (status, target, move) => {
-      target.tempStatus = undefined // Treat flinch
+      const index = target.conditions
+          .findIndex(condition => condition.name === 'Flinch')
+      target.conditions.splice(index, 1)
       move.failed = true
       return {
         msg: [`${target.species} flinched!`]
       }
     },
     onTurnEnd: (target) => {
-      target.tempStatus = undefined // Treat flinch
+      const index = target.conditions
+          .findIndex(condition => condition.name === 'Flinch')
+      target.conditions.splice(index, 1) // Treat flinch
       return { msg: [] }
     }
   },
@@ -161,9 +200,13 @@ export const StatusMap: StatusMap = {
     turnsActive: 0,
     onActivation: nop,
     onTurnStart: nop,
-    onTurnEnd: nop,
-    onTargetMove: (caster, _, move) => {
-      caster.tempStatus = undefined // End protection
+    onTurnEnd: (caster) => {
+      const index = caster.conditions
+        .findIndex(condition => condition.name === 'Protect')
+      caster.conditions.splice(index, 1)
+      return nop()
+    },
+    onTargetMove: (caster, __, move) => {
       move.failed = true // Move fails
       return {
         msg: [`${caster.species} protected itself!`]
@@ -202,7 +245,9 @@ export const StatusMap: StatusMap = {
         log.add(`${caster.species} partially protected itself!`)
         log.add(`The protective shielding lost a layer, ${caster['raidProtectTurns']} remain`)
         if (caster['raidProtectTurns'] <= 0) {
-          caster.tempStatus = undefined
+          const index = caster.conditions
+              .findIndex(condition => condition.name === 'Raid Protect')
+          caster.conditions.splice(index, 1)
           BUFF_STAT(caster, 'defense', -1)
           BUFF_STAT(caster, 'spDefense', -1)
           log.add(`${caster.species} lost its shield. Its defenses dropped.`)
@@ -216,7 +261,9 @@ export const StatusMap: StatusMap = {
     turnsActive: 0,
     onActivation: nop,
     onTurnStart: (status, target, move) => {
-      target.tempStatus = undefined // Treat recharge
+      const index = target.conditions
+          .findIndex(condition => condition.name === 'Recharge')
+      target.conditions.splice(index, 1) // Treat recharge
       move.failed = true
       return {
         msg: [`${target.species} must recharge!`]
