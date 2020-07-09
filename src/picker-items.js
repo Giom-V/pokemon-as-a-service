@@ -12,6 +12,7 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js';
 import { ITEMS } from './items-list.js';
+import { ObjectEntries } from './utils';
 
 class ItemPicker extends PolymerElement {
   static get template() {
@@ -138,7 +139,7 @@ class ItemPicker extends PolymerElement {
   update(data) {
     const {items} = data;
     this.bag = []
-    Object.entries(items).forEach(([key, count]) => {
+    ObjectEntries(items).forEach(([key, count]) => {
       this.bag.push({
         ...this.getAttributes(key),
         src: Sprite.item(key),

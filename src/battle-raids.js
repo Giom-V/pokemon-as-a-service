@@ -16,6 +16,7 @@ import { ITEMS } from './items-list'
 import './hp-bar'
 import './collapsible-card'
 import { Badge } from './badge.js';
+import { ObjectEntries } from './utils.js';
 
 class BattleRaids extends PolymerElement {
   static get template() {
@@ -673,7 +674,7 @@ class BattleRaids extends PolymerElement {
 
         this.location = data.locationLabel
         this.weather = data.locationWeather || 'Sunny'
-        this.playerArray = Object.values(data.players).map(player => ({
+        this.playerArray = ObjectEntries(data.players).map(([_, player]) => ({
           ...player,
           speciesImg: Sprite.pkmn(player.species),
           itemImg: Sprite.item(player.item),
