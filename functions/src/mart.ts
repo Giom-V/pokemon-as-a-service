@@ -1,6 +1,9 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { ITEMS, BAZAAR, BAZAAR_CLOSED, BAZAAR_SOLDOUT } from './items-list'
+import { UserItems } from './db-types'
+import { ItemId } from './type-item'
+import { getMaxItemsToBuy } from './mart.utils'
 
 const db = admin.firestore()
 const Utils = require('./utils')
@@ -81,10 +84,6 @@ exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
   }
 
   const {currency, maxItems} = BAZAAR[bazaarId]
-  if (maxItems) {
-    count = Math.min(count, maxItems) // Limit the actual number
-    console.log('Limit count to', count)
-  }
 
   const {rate} = BAZAAR[bazaarId].items.filter(item => item.name === type)[0]
   if (rate <= 0) {
@@ -117,18 +116,12 @@ exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
         'This stall has sold all of its goods')
     }
 
-    if (items[type] >= maxItems) {
+    if (maxItems && items[type] >= maxItems) {
       throw new functions.https.HttpsError('invalid-argument',
         `There are no more ${type} for sale`)
     }
 
-    if (items[type]) {
-      // If I want '3' items, own '8', and max is '10'
-      // Get '2' only
-      // min(10 - 8, 3)
-      count = Math.min(maxItems - items[type], count)
-      console.log('Limit count more to', maxItems, type, items[type], count)
-    }
+    count = getMaxItemsToBuy(items, type, count, maxItems)
 
     if (items[currency] >= rate * count) {
       items[currency] -= rate * count
