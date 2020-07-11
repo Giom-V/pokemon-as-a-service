@@ -1094,7 +1094,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
         await adventureLog.ref.update({raids})
       }
     })
-    await Promise.all(adventureLogUpdates)
+    await allSettled(adventureLogUpdates)
   }
 
   // Determine shinyness for raid boss
@@ -1278,32 +1278,32 @@ exports.raid_dispense = functions.runWith(raidDispenseRuntime)
       // This is a virtual user, mostly used for testing and GTS
       continue;
     }
-    const {items} = doc.data();
-    if (items.raidpass && items.raidpass > 10) {
-      // Do not change, allowing one to theoretically have many
-    } else if (items.raidpass) {
-      // Do not let players get more than 10 in total
-      items.raidpass = Math.min(items.raidpass + 5, 10)
-    } else {
-      items.raidpass = 5
-    }
+    const transaction = db.runTransaction(async transaction => {
+      const user = await transaction.get(doc.ref)
+      const {items} = user.data() as UserDoc;
 
-    if (items.wishingpiece && items.wishingpiece > 5) {
-      // Do not change, allowing one to theoretically have many
-    } else if (items.wishingpiece) {
-      // Do not let players get more than 5 in total
-      items.wishingpiece = Math.min(items.wishingpiece + 2, 10)
-    } else {
-      items.wishingpiece = 2
-    }
-    try {
-      const promise = db.collection('users').doc(doc.id).update({ items })
-      itemUpdatePromises.push(promise)
-    } catch (e) {
-      console.error(e)
-    }
+      if (items.raidpass && items.raidpass > 10) {
+        // Do not change, allowing one to theoretically have many
+      } else if (items.raidpass) {
+        // Do not let players get more than 10 in total
+        items.raidpass = Math.min(items.raidpass + 5, 10)
+      } else {
+        items.raidpass = 5
+      }
+
+      if (items.wishingpiece && items.wishingpiece > 5) {
+        // Do not change, allowing one to theoretically have many
+      } else if (items.wishingpiece) {
+        // Do not let players get more than 5 in total
+        items.wishingpiece = Math.min(items.wishingpiece + 2, 10)
+      } else {
+        items.wishingpiece = 2
+      }
+      await transaction.update(doc.ref, {items})
+    })
+    itemUpdatePromises.push(transaction)
   }
-  await Promise.all(itemUpdatePromises)
+  await allSettled(itemUpdatePromises)
   return 'Dispensed Raid Passes'
 })
 
