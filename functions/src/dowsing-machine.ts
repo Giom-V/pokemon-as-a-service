@@ -26,6 +26,7 @@ import { ITEMS } from './items-list'
 import { captureKyogre, captureGroudon, captureRayquaza, captureJirachi, captureDeoxys, captureRegice, captureRegirock, captureRegisteel } from './secret-quests'
 import { LocationDoc } from './db-types'
 import { ItemId } from './type-item'
+import * as P from './type-pokemon'
 import { captureMewtwo, PokemonQuestArgs, OptCapt, oneWeekAgo } from './dowsing-machine.utils'
 
 
@@ -41,16 +42,19 @@ const SHINY_RATE = (hiddenItemsFound: string[]) => {
 
 interface DowseItemDoc {
   active: boolean
+  noShare?: boolean
   item: string
 }
 
 interface DowsePokemonDoc {
   active: boolean
+  noShare?: boolean
   encounter: string
 }
 
 interface DowseEggDoc {
   active: boolean
+  noShare?: boolean
   egg: string
 }
 
@@ -66,7 +70,7 @@ exports.dowse = functions.https.onCall(async (data, context) => {
     if (!data.active) {
       throw new functions.https.HttpsError('failed-precondition', 'There is nothing here.');
     }
-    if (data['noShare']) {
+    if (data.noShare) {
       throw new functions.https.HttpsError('failed-precondition', 'There is nothing here.');
     }
     if (data['item']) {
@@ -122,7 +126,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
     const {hiddenItemsFound} = user.data()
     if (SHINY_LIST.includes(egg) && Math.random() < SHINY_RATE(hiddenItemsFound)) {
       // It is shiny!!
-      const badge = Badge.toBadge(pokemon)
+      const badge = Badge.toBadge(egg)
       badge.shiny = true
       egg = Badge.toString(badge)
     }
@@ -162,17 +166,23 @@ export const LEGENDARY_QUESTS = {
   [Q.KYOGRE]: captureKyogre,
   [Q.GROUDON]: captureGroudon,
   [Q.RAYQUAZA]: captureRayquaza,
-  [Q.REGIROCK]: captureRegirock,
+  /*[Q.REGIROCK]: captureRegirock,
   [Q.REGICE]: captureRegice,
   [Q.REGISTEEL]: captureRegisteel,
   [Q.JIRACHI]: captureJirachi,
-  [Q.DEOXYS]: captureDeoxys,
+  [Q.DEOXYS]: captureDeoxys,*/
 }
 
 const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: string) => {
   // Check if the user has already gotten this Pokemon
   const userRef = db.collection('users').doc(userId)
   let pokemon = data.encounter
+
+  const encounteredPokemon = Pkmn.get(pokemon)
+  if (!encounteredPokemon) {
+    throw new functions.https.HttpsError('not-found',
+      `There is something here that should be a Pokemon but is not: ${pokemon}`)
+  }
 
   const transactionResult = await db.runTransaction(async (t) => {
     const user = await t.get(userRef)
@@ -183,8 +193,13 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
         'You return to the area. You spot the footprints where the Pokemon once was.');
     } 
 
-    const simpleBadges = currentBadges.map(badge => Badge.toSimpleString(badge))
-    const userJoin = (lastPokeball as FirebaseFirestore.Timestamp).toMillis()
+    const userJoin = (() => {
+      if (lastPokeball.toMillis) {
+        return lastPokeball.toMillis()
+      }
+      console.info('lastPokeball not a timestamp', lastPokeball)
+      return lastPokeball
+    })()
     const locationDoc = await (async () => {
       if (location) {
         return (await db.collection('locations').doc(location).get()).data()
@@ -195,7 +210,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     const questArgs: PokemonQuestArgs = {
       userJoinedDate: userJoin,
       location: locationDoc,
-      simpleBadges,
+      currentBadges,
       items,
       hiddenItemsFound,
       battleStadiumRecord,
@@ -238,7 +253,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     return transactionResult // OptCapt value directly
   }
 
-  const {species} = Pkmn.get(pokemon)
+  const {species} = encounteredPokemon
   console.log(pokemon)
 
   // Come up with a nice visual to show the player
@@ -290,7 +305,26 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === Q.GROUDON) {
     return {
-      html: `TODO`
+      html: `<img src="${Sprite.pkmn(P.Groudon)}" /><br>
+        A giant beast emerges from the volcanic lava and appears attracted
+        to the ruby luster of the Red Orb.`
+    }
+  }
+
+  if (hiddenItem === Q.KYOGRE) {
+    return {
+      html: `<img src="${Sprite.pkmn(P.Kyogre)}" /><br>
+        A large creature emerges from the raging sea and appears attracted
+        to the sapphire glow of the Blue Orb.`
+    }
+  }
+
+  if (hiddenItem === Q.RAYQUAZA) {
+    return {
+      // TODO Fix Sprite
+      html: `<img src="${Sprite.pkmn(P.Kyogre)}" /><br>
+        From the peak of Sky Pillar you see a dragon descending to meet you.
+        As it hovers above you, you can feel its breath. It seems drawn to you.`
     }
   }
 
@@ -360,14 +394,14 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
 }
 
 function captureMew(quest: PokemonQuestArgs): OptCapt | void {
-  const {userJoinedDate, hiddenItemsFound, simpleBadges} = quest
+  const {userJoinedDate, hiddenItemsFound, currentBadges} = quest
   // Mew
   if (userJoinedDate > oneWeekAgo) {
     return {
       html: 'There is a truck.'
     }
   }
-  if (!simpleBadges.includes('potw-068')) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Machamp)) {
     return {
       html: 'There is a truck. It is too heavy to move. If only you had a ' +
         'strong Pokemon that could use its Strength...'
@@ -475,7 +509,7 @@ function captureLugiaHoOh(quest: PokemonQuestArgs, which: 'Lugia' | 'HoOh'): Opt
 }
 
 function captureCelebi(quest: PokemonQuestArgs): OptCapt | void {
-  const {userJoinedDate, simpleBadges, items} = quest
+  const {userJoinedDate, currentBadges, items} = quest
   if (userJoinedDate > oneWeekAgo) {
     return {
       html: 'You want to craft something, but you do not know how. ' +
@@ -484,14 +518,14 @@ function captureCelebi(quest: PokemonQuestArgs): OptCapt | void {
   }
 
   // Check that we have a Farfetch'd
-  if (!simpleBadges.includes('potw-083')) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Farfetchd)) {
     return {
       html: 'You want to build something out of wood, but you will need some help cutting down trees.'
     }
   }
 
   // Check that we have a Heracross, proxy for headbutting
-  if (!simpleBadges.includes('potw-214')) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Heracross)) {
     return {
       html: 'As you approach the trees, you hear something buzzing inside. You should probably find ' +
         'out what is hiding in the trees.'
@@ -499,17 +533,22 @@ function captureCelebi(quest: PokemonQuestArgs): OptCapt | void {
   }
 
   // Check that we have caught Apricorn-exclusive Pokemon
-  if (!simpleBadges.includes('potw-189') || !simpleBadges.includes('potw-176') ||
-      !simpleBadges.includes('potw-247') || !simpleBadges.includes('potw-180') ||
-      !simpleBadges.includes('potw-241') || !simpleBadges.includes('potw-170') ||
-      !simpleBadges.includes('potw-211') || !simpleBadges.includes('potw-198')) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Jumpluff) ||
+      !Badge.containsExactSpecies(currentBadges, P.Togetic) ||
+      !Badge.containsExactSpecies(currentBadges, P.Pupitar) ||
+      !Badge.containsExactSpecies(currentBadges, P.Flaaffy) ||
+      !Badge.containsExactSpecies(currentBadges, P.Miltank) ||
+      !Badge.containsExactSpecies(currentBadges, P.Chinchou) ||
+      !Badge.containsExactSpecies(currentBadges, P.Qwilfish) ||
+      !Badge.containsExactSpecies(currentBadges, P.Murkrow)
+  ) {
     return {
       html: 'The tree dropped several apricorns. These may be good to turn into Pokeballs.'
     }
   }
 
   // Check that we have Yanma, proxy for bug catching
-  if (!simpleBadges.includes('potw-193')) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Yanma)) {
     return {
       html: 'You take a step back. You have finished the woodwork on your shrine. It is a good ' +
         'time to take a break. The park is close.'

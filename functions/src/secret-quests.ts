@@ -1,23 +1,21 @@
-import { LocationDoc } from "./db-types";
 import {OptCapt, PokemonQuestArgs} from './dowsing-machine.utils'
 import * as P from './type-pokemon'
-import {ItemId} from './type-item'
 
 const oneWeekAgo = new Date(new Date().getTime() - 1000 * 60 * 60 * 24 * 7).getTime()
 
 export async function captureRegice(quest: PokemonQuestArgs): Promise<OptCapt | void> {
-  const {userJoinedDate, simpleBadges, items, location} = quest
+  const {userJoinedDate, currentBadges, items, location} = quest
   if (userJoinedDate > oneWeekAgo) {
     return {
       html: `You feel a powerful force around you. It doesn't seem to think you're worthy.`
     }
   }
-  if (!simpleBadges.includes(P.Relicanth)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Relicanth))) {
     return {
       html: 'There are rumors of an ancient fish that has not actually gone extinct.'
     }
   }
-  if (!simpleBadges.includes(P.Wailord)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Wailord))) {
     return {
       html: 'There seems to be something hidden under the water that only the largest Pokemon can reach.'
     }
@@ -50,18 +48,18 @@ export async function captureRegice(quest: PokemonQuestArgs): Promise<OptCapt | 
 }
 
 export function captureRegirock(quest: PokemonQuestArgs): OptCapt | void {
-  const {userJoinedDate, simpleBadges, items, location} = quest
+  const {userJoinedDate, currentBadges, items, location} = quest
   if (userJoinedDate > oneWeekAgo) {
     return {
       html: `You feel a powerful force around you. It doesn't seem to think you're worthy.`
     }
   }
-  if (!simpleBadges.includes(P.Relicanth)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Relicanth))) {
     return {
       html: 'There are rumors of an ancient fish that has not actually gone extinct.'
     }
   }
-  if (!simpleBadges.includes(P.Wailord)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Wailord))) {
     return {
       html: 'There seems to be something hidden under the water that only the largest Pokemon can reach.'
     }
@@ -85,7 +83,7 @@ export function captureRegirock(quest: PokemonQuestArgs): OptCapt | void {
       html: 'You feel an earthquake around you. Nothing seems to happen after that.'
     }
   }
-  if (!simpleBadges.includes(P.Machamp)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Machamp))) {
     return {
       html: 'The wall has an inscription: Be sure to use your strength.'
     }
@@ -93,18 +91,18 @@ export function captureRegirock(quest: PokemonQuestArgs): OptCapt | void {
 }
 
 export function captureRegisteel(quest: PokemonQuestArgs): OptCapt | void {
-  const {userJoinedDate, simpleBadges, items, location} = quest
+  const {userJoinedDate, currentBadges, items, location} = quest
   if (userJoinedDate > oneWeekAgo) {
     return {
       html: `You feel a powerful force around you. It doesn't seem to think you're worthy.`
     }
   }
-  if (!simpleBadges.includes(P.Relicanth)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Relicanth))) {
     return {
       html: 'There are rumors of an ancient fish that has not actually gone extinct.'
     }
   }
-  if (!simpleBadges.includes(P.Wailord)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Wailord))) {
     return {
       html: 'There seems to be something hidden under the water that only the largest Pokemon can reach.'
     }
@@ -136,9 +134,10 @@ export function captureRegisteel(quest: PokemonQuestArgs): OptCapt | void {
 }
 
 import {BLUE_ORB, RED_ORB} from './quests'
+import { Badge } from './badge'
 
 export function captureGroudon(quest: PokemonQuestArgs): OptCapt | void {
-  const {userJoinedDate, simpleBadges, location, hiddenItemsFound} = quest
+  const {userJoinedDate, currentBadges, location, hiddenItemsFound} = quest
   if (userJoinedDate > oneWeekAgo) {
     return {
       html: `You feel a powerful force around you. It doesn't seem to think you're worthy.`
@@ -154,32 +153,32 @@ export function captureGroudon(quest: PokemonQuestArgs): OptCapt | void {
       html: 'You have found a large volcanic cavern. The entrance seems to be sealed.'
     }
   }
-  if (!simpleBadges.includes(P.Camerupt)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Camerupt))) {
     return {
       html: 'The environment is dry and warm. Quaraped Pokemon are grazing nearby.'
     }
   }
-  if (!simpleBadges.includes(P.Wynaut)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Wynaut))) {
     return {
       html: 'The environment is dry and warm. You feel relaxed. It would be a good place to hatch an egg.'
     }
   }
-  /*if (!currentBadges.includes(P.Castform_Sun)) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Castform_Sunny)) {
     return {
       html: 'The environment is dry and warm. It may cause a Pokemon to change its form.'
     }
-  }*/
-  if (!simpleBadges.includes(P.Shiftry)) {
+  }
+  if (!Badge.containsExactSpecies(currentBadges, (P.Shiftry))) {
     return {
       html: 'The environment is dry and warm. It may help a forest guardian grow.'
     }
   }
-  if (!simpleBadges.includes(P.Mawile)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Mawile))) {
     return {
       html: 'The environment is dry and warm. There seems to be a scary Pokemon near the entrance of the cave. It has two heads?!'
     }
   }
-  if (!simpleBadges.includes(P.Solrock)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Solrock))) {
     return {
       html: 'The environment is very sunny. It reminds you of a certain Pokemon.'
     }
@@ -187,7 +186,7 @@ export function captureGroudon(quest: PokemonQuestArgs): OptCapt | void {
 }
 
 export function captureKyogre(quest: PokemonQuestArgs): OptCapt | void {
-  const {userJoinedDate, simpleBadges, hiddenItemsFound, location} = quest
+  const {userJoinedDate, currentBadges, hiddenItemsFound, location} = quest
   if (userJoinedDate > oneWeekAgo) {
     return {
       html: `You feel a powerful force around you. It doesn't seem to think you're worthy.`
@@ -203,32 +202,32 @@ export function captureKyogre(quest: PokemonQuestArgs): OptCapt | void {
       html: 'You have found a large underwater cavern. The entrance seems to be blocked.'
     }
   }
-  if (!simpleBadges.includes(P.Sharpedo)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Sharpedo))) {
     return {
       html: 'The environment is wet and cool. Razor-toothed Pokemon are lurking nearby.'
     }
   }
-  if (!simpleBadges.includes(P.Wynaut)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Wynaut))) {
     return {
       html: 'The environment is wet and cool. You feel one with the sea. It would be a nice spot to hatch an egg.'
     }
   }
-  /*if (!currentBadges.includes(P.Castform_Rain)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Castform_Rainy))) {
     return {
       html: 'The environment is wet and cool. It may cause a Pokemon to change its form.'
     }
-  }*/
-  /*if (!currentBadges.includes(P.Ludicolo)) {
+  }
+  if (!Badge.containsExactSpecies(currentBadges, (P.Ludicolo))) {
     return {
-      html: 'The environment is wet and cool. It may help a certain water plants to grow.'
+      html: 'The environment is wet and cool. It may help certain water plants to grow.'
     }
-  }*/
-  if (!simpleBadges.includes(P.Sableye)) {
+  }
+  if (!Badge.containsExactSpecies(currentBadges, (P.Sableye))) {
     return {
       html: 'The environment is wet and cool. There seems to be an unusual Pokemon near the entrance of the cave. It is guarding the treasure on its body.'
     }
   }
-  if (!simpleBadges.includes(P.Lunatone)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Lunatone))) {
     return {
       html: 'The light of the moon reflects on the water. It reminds you of a certain Pokemon.'
     }
@@ -236,38 +235,40 @@ export function captureKyogre(quest: PokemonQuestArgs): OptCapt | void {
 }
 
 export function captureRayquaza(quest: PokemonQuestArgs): OptCapt | void {
-  const {userJoinedDate, simpleBadges, hiddenItemsFound, location} = quest
+  const {userJoinedDate, currentBadges, hiddenItemsFound, location} = quest
   if (userJoinedDate > oneWeekAgo) {
     return {
       html: `You feel a powerful force around you. It doesn't seem to think you're worthy.`
     }
   }
-  /*if (!currentBadges.includes(P.Ludicolo)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Ludicolo))) {
     return {
       html: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the rain!'
     }
-  }*/
-  if (!simpleBadges.includes(P.Manectric)) {
+  }
+  if (!Badge.containsExactSpecies(currentBadges, (P.Manectric))) {
     return {
       html: 'Professor Birch has said Pokemon can be found in many weather conditions, even in a thunderstorm!'
     }
   }
-  if (!simpleBadges.includes(P.Torkoal)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Torkoal))) {
     return {
       html: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the bright sun!'
     }
   }
-  if (!simpleBadges.includes(P.Glalie)) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Glalie) ||
+      !Badge.containsExactSpecies(currentBadges, P.Castform_Snowy)
+  ) {
     return {
       html: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the snow!'
     }
   }
-  if (!simpleBadges.includes(P.Flygon)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Flygon))) {
     return {
       html: 'Professor Birch has said Pokemon can be found in many weather conditions, even in a sandstorm!'
     }
   }
-  if (!simpleBadges.includes(P.Altaria)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Altaria))) {
     return {
       html: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the fog!'
     }
@@ -287,17 +288,17 @@ export function captureRayquaza(quest: PokemonQuestArgs): OptCapt | void {
       html: 'In the distance you see a cavern underwater.'
     }
   }
-  if (!simpleBadges.includes(P.Sceptile)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Sceptile))) {
     return {
       html: 'You see old logs blocking the entrance to a large pillar in the sky. It seems like they could be cut by a blade made of leaves.'
     }
   }
-  if (!simpleBadges.includes(P.Blaziken)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Blaziken))) {
     return {
       html: 'You see old logs blocking the entrance to a large pillar in the sky. It seems like they could be crushed by a blazing kick.'
     }
   }
-  if (!simpleBadges.includes(P.Swampert)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Swampert))) {
     return {
       html: 'You see old logs blocking the entrance to a large pillar in the sky. It seems like they could be washed out to sea with some muddy water.'
     }
@@ -305,7 +306,7 @@ export function captureRayquaza(quest: PokemonQuestArgs): OptCapt | void {
 }
 
 export function captureJirachi(quest: PokemonQuestArgs): OptCapt | void {
-  const {userJoinedDate, simpleBadges} = quest
+  const {userJoinedDate, currentBadges} = quest
   if (userJoinedDate > oneWeekAgo) {
     return {
       html: `You feel a powerful force around you. It doesn't seem to think you're worthy.`
@@ -316,67 +317,67 @@ export function captureJirachi(quest: PokemonQuestArgs): OptCapt | void {
       html: 'Professor Birch has a secret task, but wants to get to know you better first.'
     }
   }
-  if (!simpleBadges.includes(P.Milotic)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Milotic))) {
     return {
       html: 'Professor Birch has spoken at length about the most beautiful Pokemon in the world.'
     }
   }
-  if (!simpleBadges.includes(P.Gorebyss)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Gorebyss))) {
     return {
       html: 'Professor Birch has said a scale at the bottom of the sea may make a certain Pokemon evolve!'
     }
   }
-  if (!simpleBadges.includes(P.Pelipper)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Pelipper))) {
     return {
       html: 'People all over the world like to make wishes, even at the beach!'
     }
   }
-  if (!simpleBadges.includes(P.Aggron)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Aggron))) {
     return {
       html: 'People all over the world like to make wishes, even in the mountains!'
     }
   }
-  if (!simpleBadges.includes(P.Tropius)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Tropius))) {
     return {
       html: 'People all over the world like to make wishes, even in tropical climates!'
     }
   }
-  if (!simpleBadges.includes(P.Mightyena)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Mightyena))) {
     return {
       html: 'People all over the world like to make wishes, even in rural areas!'
     }
   }
-  if (!simpleBadges.includes(P.Cacturne)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Cacturne))) {
     return {
       html: 'People all over the world like to make wishes, even in the desert!'
     }
   }
-  if (!simpleBadges.includes(P.Roselia)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Roselia))) {
     return {
       html: 'People all over the world like to make wishes, even in grassy lands!'
     }
   }
-  if (!simpleBadges.includes(P.Breloom)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Breloom))) {
     return {
       html: 'People all over the world like to make wishes, even in the forest!'
     }
   }
-  if (!simpleBadges.includes(P.Swalot)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Swalot))) {
     return {
       html: 'People all over the world like to make wishes, even in cities!'
     }
   }
-  if (!simpleBadges.includes(P.Slaking)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Slaking))) {
     return {
       html: 'People all over the world like to make wishes, even in the rainforest!'
     }
   }
-  if (!simpleBadges.includes(P.Wailord)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Wailord))) {
     return {
       html: 'People all over the world like to make wishes, even alongside the ocean!'
     }
   }
-  /*if (!currentBadges.includes(P.Rayquaza)) {
+  /*if (!currentBadges.includes(P.Rayquaza))) {
     return {
       html: 'Professor Birch has said spoken about a Pokemon at the top of a large pillar in the sky!'
     }
@@ -384,7 +385,7 @@ export function captureJirachi(quest: PokemonQuestArgs): OptCapt | void {
 }
 
 export function captureDeoxys(quest: PokemonQuestArgs): OptCapt | void {
-  const {userJoinedDate, simpleBadges} = quest
+  const {userJoinedDate, currentBadges} = quest
   if (userJoinedDate > oneWeekAgo) {
     return {
       html: `You feel a powerful force around you. It doesn't seem to think you're worthy.`
@@ -395,62 +396,62 @@ export function captureDeoxys(quest: PokemonQuestArgs): OptCapt | void {
       html: 'Professor Birch has a secret task, but wants to get to know you better first.'
     }
   }
-  if (!simpleBadges.includes(P.Lunatone)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Lunatone))) {
     return {
       html: 'Astronomers have looked up at the moon in wonder for centuries.'
     }
   }
-  if (!simpleBadges.includes(P.Solrock)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Solrock))) {
     return {
       html: 'Astronomers have long looked at the many stars in the sky in wonder.'
     }
   }
-  if (!simpleBadges.includes(P.Huntail)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Huntail))) {
     return {
       html: 'Professor Birch has said a tooth at the bottom of the sea may make a certain Pokemon evolve!'
     }
   }
-  if (!simpleBadges.includes(P.Ninjask)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Ninjask))) {
     return {
       html: 'Sightings of meteorites have been reported all over the world, even in North America!'
     }
   }
-  if (!simpleBadges.includes(P.Plusle)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Plusle))) {
     return {
       html: 'Sightings of meteorites have been reported all over the world, even in South America!'
     }
   }
-  if (!simpleBadges.includes(P.Volbeat)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Volbeat))) {
     return {
       html: 'Sightings of meteorites have been reported all over the world, even in Northern Europe!'
     }
   }
-  if (!simpleBadges.includes(P.Crawdaunt)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Crawdaunt))) {
     return {
       html: 'Sightings of meteorites have been reported all over the world, even in the Mediterranean!'
     }
   }
-  if (!simpleBadges.includes(P.Camerupt)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Camerupt))) {
     return {
       html: 'Sightings of meteorites have been reported all over the world, even in Africa and the Middle East!'
     }
   }
-  if (!simpleBadges.includes(P.Medicham)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Medicham))) {
     return {
       html: 'Sightings of meteorites have been reported all over the world, even in Asia!'
     }
   }
-  /*if (!currentBadges.includes(P.Nosepass)) {
+  if (!Badge.containsExactSpecies(currentBadges, (P.Nosepass))) {
     return {
       html: 'Sightings of meteorites have been reported all over the world, even in the Pacific Islands!'
     }
-  }*/
-  if (!simpleBadges.includes(P.Kangaskhan)) {
+  }
+  if (!Badge.containsExactSpecies(currentBadges, (P.Kangaskhan))) {
     return {
       html: 'Sightings of meteorites have been reported all over the world, even in Australia and New Zealand!'
     }
   }
-  /*if (!currentBadges.includes(P.Rayquaza)) {
+  /*if (!currentBadges.includes(P.Rayquaza))) {
     return {
       html: 'Professor Birch has said spoken about a Pokemon at the top of a large pillar in the sky!'
     }

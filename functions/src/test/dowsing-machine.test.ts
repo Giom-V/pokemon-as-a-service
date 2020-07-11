@@ -12,7 +12,7 @@ test('Dowse Mewtwo', t => {
     id: MEWTWO,
     items: {},
     location: PLACEHOLDER_SANDSTORM,
-    simpleBadges: [],
+    currentBadges: [],
     userJoinedDate: Date.now()
   }
   const mewtwoCapture = captureMewtwo(newb)
@@ -26,7 +26,8 @@ test('Dowse Mewtwo', t => {
     id: MEWTWO,
     items: {},
     location: PLACEHOLDER_SANDSTORM,
-    simpleBadges: [P.Onix, P.Starmie, P.Raichu, P.Vileplume],
+    currentBadges: [P.Onix, `${P.Starmie}-var1` as P.BadgeId,
+      `${P.Raichu}-shiny` as P.BadgeId, `${P.Vileplume}-var1-shiny` as P.BadgeId],
     userJoinedDate: 0
   }
   const mewtwoCapture2 = captureMewtwo(pro)
@@ -40,7 +41,7 @@ test('Cannot dowse Regirock', t => {
     id: MEWTWO,
     items: {},
     location: PLACEHOLDER_SANDSTORM,
-    simpleBadges: [],
+    currentBadges: [],
     userJoinedDate: 0
   }
 
