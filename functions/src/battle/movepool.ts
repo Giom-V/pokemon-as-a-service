@@ -2580,8 +2580,12 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 1,
     power: 0.5,
-    type: 'Normal',
-    onBeforeMove: nop,
+    type: 'Status',
+    onBeforeMove: (caster: Pokemon) => {
+      const log = newLog()
+      log.add(`${caster.species} has no usable moves.`)
+      return log
+    },
     onAfterMove: (caster, _, __, damage) => {
       return RECOIL(caster, damage, 8)
     }
