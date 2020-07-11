@@ -2,16 +2,16 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { SHINY_LIST, SHINY_LIST_ALL } from './shiny';
 import { GROUP_BADGE_ID, MAIL_BADGES } from './game-config';
-import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, SHINY_CHARM, } from './quests'
+import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, SHINY_CHARM, GROUDON, KYOGRE, } from './quests'
 import { UserDoc, HiddenItemDoc } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
 import { Badge } from './badge';
+import * as P from './type-pokemon'
 const bucket = admin.storage().bucket()
 const db = admin.firestore();
 
-const fs = require('fs');
-const readline = require('readline');
+const allSettled = require('promise.allsettled');
 
 // If modifying these scopes, delete token.json.
 const SCOPES = ['https://www.googleapis.com/auth/spreadsheets'];
@@ -241,44 +241,42 @@ exports.admin_dispense_cron = functions.pubsub.schedule('0 0 */1 * 3').onRun(asy
       // This is a virtual user, mostly used for testing and GTS
       continue;
     }
-    const {items} = doc.data();
-    if (items.pokeball) {
-      items.pokeball += 5
-    } else {
-      items.pokeball = 5
-    }
-    if (isNaN(items.greatball)) {
-      console.warn('  User has NaN Greatballs')
-      items.greatball = 1
-    }
-    if (items.greatball < 0) {
-      console.warn('  User has -n Greatballs')
-      items.greatball = 0
-    }
-    if (isNaN(items.ultraball)) {
-      console.warn('  User has NaN Ultraballs')
-      items.ultraball = 1
-    }
-    if (items.ultraball < 0) {
-      console.warn('  User has -n Ultraballs')
-      items.ultraball = 0
-    }
-    if (isNaN(items.masterball)) {
-      console.warn('  User has NaN Masterballs')
-      items.masterball = 1
-    }
-    if (items.masterball < 0) {
-      console.warn('  User has -n Masterballs')
-      items.masterball = 0
-    }
-
-    try {
-      itemUpdatePromises.push(db.collection('users').doc(doc.id).update({ items }))
-    } catch (e) {
-      console.error(e)
-    }
+    itemUpdatePromises.push(db.runTransaction(async transaction => {
+      const user = await transaction.get(doc.ref)
+      const {items} = user.data() as UserDoc
+      if (items.pokeball) {
+        items.pokeball += 5
+      } else {
+        items.pokeball = 5
+      }
+      if (isNaN(items.greatball)) {
+        console.warn('  User has NaN Greatballs')
+        items.greatball = 1
+      }
+      if (items.greatball < 0) {
+        console.warn('  User has -n Greatballs')
+        items.greatball = 0
+      }
+      if (isNaN(items.ultraball)) {
+        console.warn('  User has NaN Ultraballs')
+        items.ultraball = 1
+      }
+      if (items.ultraball < 0) {
+        console.warn('  User has -n Ultraballs')
+        items.ultraball = 0
+      }
+      if (isNaN(items.masterball)) {
+        console.warn('  User has NaN Masterballs')
+        items.masterball = 1
+      }
+      if (items.masterball < 0) {
+        console.warn('  User has -n Masterballs')
+        items.masterball = 0
+      }
+      await transaction.update(doc.ref, {items})
+    }))
   }
-  await Promise.all(itemUpdatePromises)
+  await allSettled(itemUpdatePromises)
   return 'Dispensed Pokeballs'
 })
 
@@ -414,44 +412,53 @@ exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 1 */1 *'
   const promises = []
   for (let i = 0; i < users.docs.length; i++) {
     const doc = users.docs[i]
-    let needsUpdate = false
-    const {currentBadges, hiddenItemsFound, ldap} = doc.data() as UserDoc
-    if (!hiddenItemsFound || !currentBadges) continue;
+    promises.push(db.runTransaction(async (t) => {
+      let needsUpdate = false
+      const user = await t.get(doc.ref)
+      const {currentBadges, hiddenItemsFound, ldap} = user.data() as UserDoc
+      if (!hiddenItemsFound || !currentBadges) return;
 
-    if (!currentBadges.includes('potw-150') && hiddenItemsFound.includes(MEWTWO)) {
-      console.info(`User ${doc.id} (${ldap}) got rid of Mewtwo: ${MEWTWO}`)
-      needsUpdate = true
-      hiddenItemsFound.splice(hiddenItemsFound.indexOf(MEWTWO), 1)
-    }
-    if (!currentBadges.includes('potw-151') && hiddenItemsFound.includes(MEW)) {
-      console.info(`User ${doc.id} (${ldap}) got rid of Mew: ${MEW}`)
-      needsUpdate = true
-      hiddenItemsFound.splice(hiddenItemsFound.indexOf(MEW), 1)
-    }
-    if (!currentBadges.includes('potw-249') && hiddenItemsFound.includes(LUGIA)) {
-      console.info(`User ${doc.id} (${ldap}) got rid of Lugia: ${LUGIA}`)
-      needsUpdate = true
-      hiddenItemsFound.splice(hiddenItemsFound.indexOf(LUGIA), 1)
-    }
-    if (!currentBadges.includes('potw-250') && hiddenItemsFound.includes(HO_OH)) {
-      console.info(`User ${doc.id} (${ldap}) got rid of Ho-Oh: ${HO_OH}`)
-      needsUpdate = true
-      hiddenItemsFound.splice(hiddenItemsFound.indexOf(HO_OH), 1)
-    }
-    if (!currentBadges.includes('potw-251') && hiddenItemsFound.includes(GS_BALL)) {
-      console.info(`User ${doc.id} (${ldap}) got rid of Celebi: ${GS_BALL}`)
-      needsUpdate = true
-      hiddenItemsFound.splice(hiddenItemsFound.indexOf(GS_BALL), 1)
-    }
-    
-    if (needsUpdate) {
-      console.info(hiddenItemsFound.includes(MEWTWO), hiddenItemsFound)
-      promises.push(db.runTransaction(async (t) => {
-        t.update(doc.ref, { hiddenItemsFound })
-      }))
-    }
+      if (!currentBadges.includes('potw-150') && hiddenItemsFound.includes(MEWTWO)) {
+        console.info(`User ${doc.id} (${ldap}) got rid of Mewtwo: ${MEWTWO}`)
+        needsUpdate = true
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(MEWTWO), 1)
+      }
+      if (!currentBadges.includes('potw-151') && hiddenItemsFound.includes(MEW)) {
+        console.info(`User ${doc.id} (${ldap}) got rid of Mew: ${MEW}`)
+        needsUpdate = true
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(MEW), 1)
+      }
+      if (!currentBadges.includes('potw-249') && hiddenItemsFound.includes(LUGIA)) {
+        console.info(`User ${doc.id} (${ldap}) got rid of Lugia: ${LUGIA}`)
+        needsUpdate = true
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(LUGIA), 1)
+      }
+      if (!currentBadges.includes('potw-250') && hiddenItemsFound.includes(HO_OH)) {
+        console.info(`User ${doc.id} (${ldap}) got rid of Ho-Oh: ${HO_OH}`)
+        needsUpdate = true
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(HO_OH), 1)
+      }
+      if (!currentBadges.includes('potw-251') && hiddenItemsFound.includes(GS_BALL)) {
+        console.info(`User ${doc.id} (${ldap}) got rid of Celebi: ${GS_BALL}`)
+        needsUpdate = true
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(GS_BALL), 1)
+      }
+      if (!currentBadges.includes(P.Groudon) && hiddenItemsFound.includes(GROUDON)) {
+        console.info(`User ${doc.id} (${ldap}) got rid of Groudon: ${GROUDON}`)
+        needsUpdate = true
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(GROUDON), 1)
+      }
+      if (!currentBadges.includes(P.Kyogre) && hiddenItemsFound.includes(KYOGRE)) {
+        console.info(`User ${doc.id} (${ldap}) got rid of Kyogre: ${KYOGRE}`)
+        needsUpdate = true
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(KYOGRE), 1)
+      }
+      if (needsUpdate) {
+        await t.update(doc.ref, { hiddenItemsFound })
+      }
+    }))
   }
-  await Promise.all(promises)
+  await allSettled(promises)
   console.log(`OK, recycled for ${promises.length} users`)
   return `OK, recycled for ${promises.length} users`
 })
@@ -488,7 +495,6 @@ exports.admin_shiny_charm_cron = functions.pubsub.schedule('0 3 * * 5').onRun(as
 // Run every Wednesday
 import {ITEMS} from './items-list'
 import { RuntimeOptions } from 'firebase-functions';
-import { User } from 'actions-on-google/dist/service/actionssdk/conversation/user';
 const adminForbesCronRuntime = {
   timeoutSeconds: 60,
   memory: '1GB'

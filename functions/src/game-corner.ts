@@ -109,17 +109,21 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   // Check that the user hasn't down this today already
   const lottoDbId = new Date().toISOString().substr(0, 10)
-  const lottoDoc = await db.collection('lottery').doc(lottoDbId).get()
-  let ticket = getUserLotto()
-  let grandPrizes = 0
-  if (lottoDoc.exists) {
-    const {draws} = lottoDoc.data()
-    ticket = lottoDoc.data().ticket
-    grandPrizes = lottoDoc.data().grandPrizes
-    if (draws.includes(userId)) {
-      throw new functions.https.HttpsError('permission-denied', 'You already drew a ticket today')
+  
+  const {ticket, grandPrizes, lottoDoc} = await db.runTransaction(async transaction => {
+    const lottoDoc = await transaction.get(db.collection('lottery').doc(lottoDbId))
+    let ticket = getUserLotto()
+    let grandPrizes = 0
+    if (lottoDoc.exists) {
+      const {draws} = lottoDoc.data()
+      ticket = lottoDoc.data().ticket
+      grandPrizes = lottoDoc.data().grandPrizes
+      if (draws.includes(userId)) {
+        throw new functions.https.HttpsError('permission-denied', 'You already drew a ticket today')
+      }
     }
-  }
+    return {ticket, grandPrizes, lottoDoc}
+  })
 
   let matchCountMax = -1 // This way, we always grab the first ticket
   let bestTicket = ''
@@ -187,7 +191,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
       break;
     case 6:
       item = Utils.randomItem(lotteryPrizesMap['6'])
-      grandPrizes++
+      //grandPrizes++
       html += `${Sprite.img(Sprite.item(item))}<br>` +
         `Oh my goodness, all six digits matched! You've won the jackpot prize! You've won the ` +
           `<b>${ITEMS[item].label}</b>!`
