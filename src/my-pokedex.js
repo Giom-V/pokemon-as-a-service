@@ -11,7 +11,7 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import { Badge } from './badge.js';
-import { openPokedex } from './utils.js';
+import { openPokedex, ObjectEntries } from './utils.js';
 import * as Sprite from './sprites.js';
 import { SHINY_KANTO, SHINY_JOHTO, SHINY_HOENN, SHINY_LIST_ALL } from './shiny';
 import * as Pkmn from './pokemon';
@@ -30,6 +30,15 @@ const RANGE = [
 ]
 
 const TOTAL = [0, 151, 100, 135, 107, 156, 72, 86, 2, -1]
+
+const DEX_LISTS = ['standard', 'unown', 'variants']
+const DEX_LISTING = {
+  living: 'standard',
+  register: 'standard',
+  shiny: 'standard',
+  unown: 'unown',
+  variants: 'variants',
+}
 
 class MyPokedex extends PolymerElement {
   static get template() {
@@ -58,10 +67,6 @@ class MyPokedex extends PolymerElement {
           cursor: initial;
         }
 
-        #shiny-dex-toggle {
-          display: none;
-        }
-
         #dex-view-label, #dex-view {
           /* Hidden behind flag */
           display: none;
@@ -74,43 +79,73 @@ class MyPokedex extends PolymerElement {
         img:active {
           background-color: rgba(0, 0, 0, 0.25)
         }
+
+        #dex-unown, #dex-view-unown {
+          display: none;
+        }
+
+        #dex-variant, #dex-view-variants {
+          display: none;
+        }
       </style>
 
       <div class="card" id="card">
         <h1>Registered Pokemon</h1>
         <p>All of these Pokemon have been registered in your Pokedex. Tap on a Pokemon to view their Pokedex entry.</p>
-        <paper-toggle-button id="living-dex-toggle">Living Dex</paper-toggle-button>
-        <paper-toggle-button id="shiny-dex-toggle">Shiny Dex</paper-toggle-button>
 
         <label id="dex-view-label">Pokemon View</label>
         <paper-radio-group id="dex-view" selected="living" aria-labelledby="dex-view-label">
           <paper-radio-button name="living">Living Dex</paper-radio-button>
           <paper-radio-button name="register">Registered Dex</paper-radio-button>
           <paper-radio-button name="shiny">Shiny Dex</paper-radio-button>
+          <paper-radio-button name="unown" id="dex-view-unown">Unown Dex</paper-radio-button>
+          <paper-radio-button name="variants" id="dex-view-variants">Variants Dex</paper-radio-button>
         </paper-radio-group>
 
-        <p><b>Kanto Pokedex:</b>
-          <span id="count-kanto">?</span> /
-          <span id="total-kanto"></span>
-        </p>
-        <div id='kanto-pokemon'>
-          Collecting data from Professor Oak...
+        <div id="dex-standard">
+          <p><b>Kanto Pokedex:</b>
+            <span id="count-kanto">?</span> /
+            <span id="total-kanto"></span>
+          </p>
+          <div id='kanto-pokemon'>
+            Collecting data from Professor Oak...
+          </div>
+          
+          <p><b>Johto Pokedex:</b>
+            <span id="count-johto">?</span> /
+            <span id="total-johto"></span>
+          </p>
+          <div id='johto-pokemon'>
+            Collecting data from Professor Elm...
+          </div>
+          
+          <p><b>Hoenn Pokedex:</b>
+            <span id="count-hoenn">?</span> /
+            <span id="total-hoenn"></span>
+          </p>
+          <div id='hoenn-pokemon'>
+            Collecting data from Professor Birch...
+          </div>
         </div>
         
-        <p><b>Johto Pokedex:</b>
-          <span id="count-johto">?</span> /
-          <span id="total-johto"></span>
-        </p>
-        <div id='johto-pokemon'>
-          Collecting data from Professor Elm...
+        <div id="dex-unown">
+          <p><b>Unown:</b>
+            <span id="count-unown">?</span> /
+            <span id="total-unown">28</span>
+          </p>
+          <div id='unown-pokemon'>
+            Collecting data from Professor Hale...
+          </div>
         </div>
-        
-        <p><b>Hoenn Pokedex:</b>
-          <span id="count-hoenn">?</span> /
-          <span id="total-hoenn"></span>
-        </p>
-        <div id='hoenn-pokemon'>
-          Collecting data from Professor Birch...
+
+        <div id="dex-variants">
+          <p><b>Variants:</b>
+            <span id="count-variants">?</span> /
+            <span id="total-variants"></span>
+          </p>
+          <div id="variants-pokemon">
+            Collecting data from Professor Willow...
+          </div>
         </div>
 
         <div id="api-messages"></div>
@@ -119,23 +154,30 @@ class MyPokedex extends PolymerElement {
   }
 
   async unlockPokedexEntry(region, badge) {
-    if (!this.$[`${region}-pokemon`].querySelector(`#badge-${badge}`)) return;
-    this.$[`${region}-pokemon`].querySelector(`#badge-${badge}`).classList.remove('uncaught')
-    this.$[`${region}-pokemon`].querySelector(`#badge-${badge}`).onclick = (event) => {
+    const selector = `#badge-${badge.replace('!', 'exc').replace('?', 'que')}`
+
+    if (!this.$[`${region}-pokemon`].querySelector(selector)) return;
+    this.$[`${region}-pokemon`].querySelector(selector).classList.remove('uncaught')
+    this.$[`${region}-pokemon`].querySelector(selector).onclick = (event) => {
       if (event.path[1].classList.contains('uncaught')) return;
       openPokedex(badge, undefined, this.currentBadges);
     }
     if (!Pkmn.get(badge)) {
       console.warn(`Pokemon ${badge} is not defined`)
     } else {
-      this.$[`${region}-pokemon`].querySelector(`#badge-${badge} img`).alt = Pkmn.get(badge).species
+      const element = this.$[`${region}-pokemon`].querySelector(`${selector} img`)
+      if (element) {
+        element.alt = Pkmn.get(badge).species
+      } else {
+        console.error('Failed to perform selector for', selector)
+      }
     }
   }
 
   updatePokedexDisplay(pokemonList, invalidList) {
     if (!pokemonList) return;
 
-    this.$['card'].querySelectorAll('.badge').forEach(element => {
+    this.$['dex-standard'].querySelectorAll('.badge').forEach(element => {
       element.classList.add('uncaught')
       if (invalidList !== undefined) {
         element.classList.add('invalid')
@@ -147,7 +189,8 @@ class MyPokedex extends PolymerElement {
     if (invalidList !== undefined) {
       invalidList.forEach(badge => {
         window.requestAnimationFrame(() => {
-          this.$[`card`].querySelector(`#badge-${badge}`).classList.remove('invalid')
+          const selector = `#badge-${badge.replace('!', 'exc').replace('?', 'que')}`
+          this.$[`card`].querySelector(selector).classList.remove('invalid')
         })
       })
     }
@@ -184,11 +227,48 @@ class MyPokedex extends PolymerElement {
     }
   }
 
+  updatePokemonFormDisplay(currentBadges) {
+    // Unown
+    const unownSet = new Set()
+    for (const badgeId of currentBadges) {
+      const badge = Badge.toBadge(badgeId)
+      if (badge.id === 201) {
+        unownSet.add(`potw-201-${badge.form}`)
+      }
+    }
+    this.$['count-unown'].innerText = unownSet.size
+    this.$['total-unown'].innerText = 28
+    if (unownSet.size === 28) {
+      this.$['count-unown'].innerText += ' 🎉'
+    }
+    for (const badge of unownSet) {
+      this.unlockPokedexEntry('unown', badge)
+    }
+    
+    // Variants
+    const variantsSet = new Set()
+    for (const badgeId of currentBadges) {
+      const badge = Badge.toBadge(badgeId)
+      if (badge.variant) {
+        variantsSet.add(`${Badge.toSimpleString(badgeId)}-var${badge.variant}`)
+      }
+    }
+    this.$['count-variants'].innerText = variantsSet.size
+    if (this.$['count-variants'].innerText === this.$['total-variants'].innerText) {
+      this.$['count-variants'].innerText += ' 🎉'
+    }
+    for (const badge of variantsSet) {
+      this.unlockPokedexEntry('variants', badge)
+    }
+  }
+
   updatePokemon(data) {
     this.currentBadges = data.currentBadges
-
-    if (!this.$['living-dex-toggle'].checked) {
-      this.readPokedex()
+    if (Badge.containsExactSpecies(this.currentBadges, 'potw-201')) {
+      this.$['dex-view-unown'].style.display = 'initial'
+    }
+    if (data.lastRaidDate) {
+      this.$['dex-view-variants'].style.display = 'initial'
     }
 
     const mode = this.$['dex-view'].selected || 'living'
@@ -218,6 +298,12 @@ class MyPokedex extends PolymerElement {
         this.updatePokedexDisplay(this.currentBadges.map(badgeId => {
           return Badge.toBadge(badgeId).id
         }))
+      },
+      unown: () => {
+        this.updatePokemonFormDisplay(this.currentBadges)
+      },
+      variants: () => {
+        this.updatePokemonFormDisplay(this.currentBadges)
       }
     }
 
@@ -225,7 +311,6 @@ class MyPokedex extends PolymerElement {
     // Prepare view
     this.$['dex-view'].style.display = 'initial'
     this.$['dex-view-label'].style.display = 'initial'
-    this.$['living-dex-toggle'].style.display = 'none'
     this.$['dex-view'].onclick = () => {
       const mode = this.$['dex-view'].selected
       dexLoad[mode]()
@@ -244,6 +329,11 @@ class MyPokedex extends PolymerElement {
           })
         })
       }
+
+      for (const dexList of DEX_LISTS) {
+        this.$[`dex-${dexList}`].style.display = 'none'
+      }
+      this.$[`dex-${DEX_LISTING[mode]}`].style.display = 'initial'
     }
   }
 
@@ -310,6 +400,68 @@ class MyPokedex extends PolymerElement {
     this.$[`${region}-pokemon`].innerHTML = regionBadgeHtml;
   }
 
+  generateUnownBadges() {
+    let regionBadgeHtml = '';
+    for (let i = 97; i <= 122; i++) {
+      const id = `201-${String.fromCharCode(i)}`
+      regionBadgeHtml += `<div class="badge-${id} badge uncaught"
+          id="badge-potw-${id}">
+        <img src='${Sprite.pkmn(`potw-${id}`)}'/>
+      </div>`
+
+      const badge = `potw-${id}`
+      window.requestAnimationFrame(() => {
+        this.$[`unown-pokemon`].querySelector(`#badge-${badge} img`).alt = Pkmn.get(badge).species
+      })
+    }
+
+    // unown !
+    regionBadgeHtml += `<div class="badge-201-exc badge uncaught"
+        id="badge-potw-201-exc">
+      <img src='${Sprite.pkmn(`potw-201-!`)}'/>
+    </div>`
+
+    window.requestAnimationFrame(() => {
+      this.$[`unown-pokemon`].querySelector(`#badge-potw-201-exc img`).alt = Pkmn.get('potw-201-!').species
+    })
+
+    // unown ?
+    regionBadgeHtml += `<div class="badge-201-que badge uncaught"
+        id="badge-potw-201-que">
+      <img src='${Sprite.pkmn(`potw-201-?`)}'/>
+    </div>`
+
+    window.requestAnimationFrame(() => {
+      this.$[`unown-pokemon`].querySelector(`#badge-potw-201-que img`).alt = Pkmn.get('potw-201-?').species
+    })
+    this.$[`unown-pokemon`].innerHTML = regionBadgeHtml;
+  }
+
+  generateVariantsBadges() {
+    let regionBadgeHtml = '';
+    let count = 0
+    for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
+      if (!pokemon.novelMoves || !pokemon.novelMoves.length) continue;
+      for (let i = 1; i < pokemon.novelMoves.length; i++) {
+        // Skip var0 Pokemon
+        const badge = `${badgeId}-var${i}`
+        count++
+
+        regionBadgeHtml += `<div class="badge-${badge.substr(5)} badge uncaught"
+            id="badge-${badge}">
+          <img src='${Sprite.pkmn(badge)}'/>
+        </div>`
+
+        window.requestAnimationFrame(() => {
+          this.$[`variants-pokemon`].querySelector(`#badge-${badge} img`).alt = Badge.toLabel(badge)
+        })
+      }
+    }
+
+    this.$[`variants-pokemon`].innerHTML = regionBadgeHtml;
+    this.$[`total-variants`].innerText = count;
+  }
+
   async ready() {
     super.ready();
     this.db = firebase.firestore();
@@ -318,21 +470,9 @@ class MyPokedex extends PolymerElement {
     this.generatePokedexBadges('kanto', RANGE[1])
     this.generatePokedexBadges('johto', RANGE[2])
     this.generatePokedexBadges('hoenn', RANGE[3])
+    this.generateUnownBadges()
+    this.generateVariantsBadges()
     this.readPokedex()
-
-    this.$['living-dex-toggle'].onclick = () => {
-      if (this.$['living-dex-toggle'].checked) {
-        this.updatePokedexDisplay(this.currentBadges.map(badgeId => {
-          return Badge.toBadge(badgeId).id
-        }))
-      } else {
-        this.updatePokedexDisplay(this.pokedexBadges)
-      }
-    }
-
-    this.$['shiny-dex-toggle'].onclick = () => {
-      this.readShinydex()
-    }
   }
 }
 
