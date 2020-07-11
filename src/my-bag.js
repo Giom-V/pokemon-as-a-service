@@ -15,6 +15,7 @@ import * as Sprite from './sprites.js';
 import { ITEMS } from './items-list.js'
 import * as Pkmn from './pokemon'
 import * as Quests from './quests'
+import { ObjectEntries, ItemEntries } from './utils.js';
 
 class MyBag extends PolymerElement {
   static get template() {
@@ -148,7 +149,7 @@ class MyBag extends PolymerElement {
       tms: '',
       trs: '',
     }
-    for (const [key, value] of Object.entries(items)) {
+    for (const [key, value] of ItemEntries(items)) {
       if (value <= 0 || isNaN(value)) {
         continue;
       }
@@ -163,12 +164,13 @@ class MyBag extends PolymerElement {
           `x${value}</div>`;
       } else if (ITEMS[key]) {
         const category = ITEMS[key].category
-        const label = ITEMS[key].label
+        const {label, description} = ITEMS[key]
         const id = key.replace(/ /g, '-')
         if (!category) continue
-        htmlOuts[category] += `<div id="item-${key}" class="item" title="${label}">` +
-          `<img id="item-icon-${id}" class="item-icon" src="#" alt="${label}" />` +
-          `x${value} <small>${label}</small></div>`;
+        htmlOuts[category] += `<div id="item-${key}" class="item" title="${label}">
+          <img id="item-icon-${id}" class="item-icon" src="#" alt="${label}" />
+          x${value} <small>${label} ${description ? `- ${description}` : ''}</small>
+        </div>`;
 
         const url = Sprite.item(key)
         window.requestAnimationFrame(() => {

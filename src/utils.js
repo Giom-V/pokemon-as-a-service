@@ -1,6 +1,7 @@
 import { Badge } from "./badge";
 import * as Sprite from './sprites'
 import * as Pkmn from './pokemon'
+import { ITEMS } from "./items-list";
 
 function getMoves(moves) {
   if (!moves) return 'None'
@@ -85,4 +86,19 @@ export function openPokedex(badgeId, _, currentBadges) {
 export function ObjectEntries(obj) {
   const sortedKeys = Object.keys(obj).sort()
   return sortedKeys.map(key => [key, obj[key]])
+}
+
+/**
+ * Iterator for an item map but in the right order
+ * @param obj Object in key-value pairs
+ * @returns Items in a sorted order
+ */
+export function ItemEntries(obj) {
+  const sortedKeys = Object.keys(obj).sort()
+  const itemLabelMap = {}
+  sortedKeys.forEach(key => {
+    itemLabelMap[ITEMS[key].label] = key
+  })
+  const sortedLabels = Object.keys(itemLabelMap).sort()
+  return sortedLabels.map(label => [itemLabelMap[label], obj[itemLabelMap[label]]])
 }
