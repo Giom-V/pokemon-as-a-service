@@ -40,11 +40,12 @@ NOTE: Any changes that occur locally will not be available in production.
 
 During debugging, sample data can be quickly inserted into the database.
 
-Run `document.getElementsByTagName('my-app')[0].localDatabasePopulate(style)`
+Run `document.getElementsByTagName('my-app')[0].localDatabasePopulate(docType, key, data)`
 
 Where style is one of:
 
-* `location`
+* `location` - `/locations/US-MTV`
+* `hiddenItem` - `/hiddenItems/<key>` <- `data`
 
 ## Deploy
 * `yarn`
