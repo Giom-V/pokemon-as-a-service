@@ -75,6 +75,16 @@ export const LEGENDARY_ITEM_QUESTS = [{
         badge: 'potw-item-gsball',
         title: 'The Foresty Shrine',
         hint: ['You want to build a small wooden shrine in the woods. You will need to collect some materials.']
+    }, {
+        docId: GROUDON,
+        badge: 'potw-item-redorb',
+        title: 'The Mystery of the Red Orb',
+        hint: ['A trainer may give you a Red Orb if you prove yourself. What does it do?']
+    }, {
+        docId: KYOGRE,
+        badge: 'potw-item-blueorb',
+        title: 'The Legend of the Blue ORb',
+        hint: ['A trainer may give you a Blue Orb if you prove yourself. What does it do?']
     }];
 export const POKEDEX_QUESTS = [{
         docId: CATCH_CHARM_RBY,

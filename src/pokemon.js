@@ -10298,7 +10298,7 @@ export const get = (id) => {
             baseDoc.move = [baseDoc.move, ...baseDoc.novelMoves[badge.variant]];
         }
         else {
-            console.error('No novel moves for', id);
+            console.warn('No novel moves for', id);
         }
     }
     if (badge.id === 12 && badge.shiny) {
