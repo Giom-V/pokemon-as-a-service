@@ -77,9 +77,11 @@ export function attack(
     caster.status.turnsActive++
     log.push(caster.status.onTurnStart(caster.status, caster, move))
   }
-  if (caster.tempStatus) {
-    caster.tempStatus.turnsActive++
-    log.push(caster.tempStatus.onTurnStart(caster.tempStatus, caster, move))
+  if (caster.conditions) {
+    caster.conditions.forEach(condition => {
+      condition.turnsActive++
+      log.push(condition.onTurnStart(condition, caster, move))
+    })
   }
   const casterAbility = caster.ability
   const targetAbility = target.ability
@@ -103,8 +105,21 @@ export function attack(
   if (move.power > 0 && target.status) {
     statusLog = target.status.onTargetMove(target, caster, move)
   }
-  if (move.power > 0 && target.tempStatus) {
-    tempStatusLog = target.tempStatus.onTargetMove(target, caster, move)
+  if (move.power > 0 && target.conditions) {
+    target.conditions.forEach(condition => {
+      tempStatusLog = condition.onTargetMove(target, caster, move)
+    })
+  }
+
+  if (move.failed) {
+    if (statusLog) {
+      log.push(statusLog)
+    }
+  
+    if (tempStatusLog) {
+      log.push(tempStatusLog)
+    }
+    return log // Second no-op. Exit now.
   }
   
   // Apply damage
@@ -224,8 +239,20 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
             bestMult = mult
           }
         })
+        console.log('Best move', bestMult, bestMove)
+        if (bestMult === 0) {
+          // If all of a Pokemon's moves are not
+          // available, provide some sort of default.
+          return {...Movepool.Struggle}
+        }
         return {...bestMove}
       } else {
+        const {mult} = typeMultiplier(target, caster.movePrimary.type)
+        if (mult === 0) {
+          // If all of a Pokemon's moves are not
+          // available, provide some sort of default.
+          return {...Movepool.Struggle}
+        }
         return {...caster.movePrimary}
       }
     })()
@@ -255,7 +282,7 @@ interface TurnLog extends Log {
 }
 
 // The first element in each array will be the primary battler
-function turn(players: Pokemon[], opponents: Pokemon[], field: Field, turnCount: number, options?: BattleOptions): TurnLog {
+export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, turnCount: number, options?: BattleOptions): TurnLog {
   const log = newLog() as TurnLog
 
   // Turn starts
@@ -305,8 +332,11 @@ function turn(players: Pokemon[], opponents: Pokemon[], field: Field, turnCount:
     if (caster.status) {
       log.push(caster.status.onTurnEnd(caster))
     }
-    if (caster.tempStatus) {
-      log.push(caster.tempStatus.onTurnEnd(caster))
+    console.log(caster.species, caster.conditions)
+    if (caster.conditions) {
+      caster.conditions.forEach(condition => {
+        log.push(condition.onTurnEnd(caster))
+      })
     }
     if (caster.ability) {
       log.push(caster.ability.onTurnEnd(caster))
@@ -398,6 +428,8 @@ export function execute(
       }
     }
   }
+
+  log.add('==========')
 
   while (continueMatch && turnCount < MATCH_MAX_LENGTH) {
     const turnLog = turn(players, opponents, field, turnCount, options)
