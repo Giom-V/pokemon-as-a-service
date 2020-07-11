@@ -2021,7 +2021,7 @@ export const datastore: PokemonData = {
     "type1": "Fighting",
     "species": "Machamp",
     "pokedex": "Using its heavy muscles, it throws powerful punches that can send the victim clear over the horizon.",
-    "move": "Superpower",
+    "move": "Brick Break",
     "moveTMs": [
       "Hyper Beam",
       'Ice Punch',
@@ -4403,7 +4403,7 @@ export const datastore: PokemonData = {
       'Agility',
     ],
     novelMoves: [[],
-      ['Brick Break', 'Thunder', 'Shadow Ball']
+      ['Focus Blast', 'Thunder', 'Shadow Ball']
     ],
     "spDefense": 90,
     "spAttack": 154,
@@ -6158,7 +6158,7 @@ export const datastore: PokemonData = {
     "eggBase": "potw-214",
     "eggGroup": "Bug",
     "type2": "Fighting",
-    "move": ["Megahorn", "Superpower"],
+    "move": ["Megahorn", "Brick Break"],
     "moveTMs": [
       "Hyper Beam",
       'Double-Edge',
@@ -8308,7 +8308,7 @@ export const datastore: PokemonData = {
     pokedex: 'HARIYAMA practices its straight-arm slaps in any number of locations. One hit of this POKéMON\'s powerful, openhanded, straight-arm punches could snap a telephone pole in two.',
     eggBase: 'potw-296', eggGroup: 'Human-Like',
     hp: 144, attack: 120, defense: 60, spAttack: 40, spDefense: 60, speed: 50,
-    move: ['Superpower'],
+    move: ['Brick Break'],
     moveTMs: [
       'Hyper Beam', 'Giga Impact',
       'Ice Punch',
@@ -10774,7 +10774,7 @@ export const get = (id: string) => {
     } else if (baseDoc.novelMoves && typeof baseDoc.move === 'string') {
       baseDoc.move = [baseDoc.move, ...baseDoc.novelMoves[badge.variant]]
     } else {
-      console.error('No novel moves for', id)
+      console.warn('No novel moves for', id)
     }
   }
   if (badge.id === 12 && badge.shiny) {
