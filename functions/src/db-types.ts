@@ -1,10 +1,13 @@
 import { Type } from "./pokemon"
+import { ItemId } from "./type-item"
+
+export type UserItems = {[key in ItemId]?: number}
 
 export interface UserDoc {
   battleBoxRecord?: number[] // Deprecated
   battleStadiumRecord?: number[]
   currentBadges: string[]
-  items: {[key: string]: number},
+  items: UserItems,
   eggs: EggDoc[]
   hiddenItemsFound: string[]
   lastPokeball: Date | number
