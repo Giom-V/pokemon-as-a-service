@@ -13,6 +13,7 @@ import './shared-styles.js';
 import * as Sprite from './sprites.js';
 
 import { ITEMS, BAZAAR } from './items-list'
+import { ObjectEntries } from './utils.js';
 
 class PokeMart extends PolymerElement {
   static get template() {
@@ -92,7 +93,7 @@ class PokeMart extends PolymerElement {
   updateBag(userData) {
     this.items = userData.items;
     this.$.bag.innerHTML = ''
-    Object.entries(this.items).forEach(([key, count]) => {
+    ObjectEntries(this.items).forEach(([key, count]) => {
       if (count > 0) {
         // Have item
         this.$.bag.innerHTML +=
@@ -226,8 +227,7 @@ class PokeMart extends PolymerElement {
       <p>The open bazaar features traveling merchants from all over.</p>
     `
     for (const [key, merchant] of Object.entries(BAZAAR)) {
-      if (!merchant.isOpen(Date.now(), this.items) &&
-          this.items[merchant.currency] && this.items[merchant.currency] > 0)
+      if (!merchant.isOpen(Date.now(), this.items))
       {
         this.$['mart-bazaar'].innerHTML += `<h3>${merchant.name}</h3><br>`
         for (const item of merchant.items) {
@@ -375,7 +375,7 @@ class PokeMart extends PolymerElement {
         button.disabled = ITEMS[el.dataset.key].buy * input.value > this.items.pokeball
         img.src = Sprite.item(el.dataset.key)
         const ctx = this.$.base.querySelector(`#mart-bazaar-${merchant}-ctx`)
-        ctx.innerHTML = `In bag: <b>${BAZAAR[merchant].currency} x${this.items[BAZAAR[merchant].currency]}</b>
+        ctx.innerHTML = `In bag: <b>${BAZAAR[merchant].currency} x${this.items[BAZAAR[merchant].currency] || 0}</b>
           - <b>${ITEMS[el.dataset.key].label} x${this.items[el.dataset.key] || 0}</b>`
         button.onclick = () => {
           button.disabled = true
