@@ -664,28 +664,6 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     }
   }
 
-  if (species === 'first') {
-    // Join raid quickly
-    species = user.currentBadges[0]
-  } else {
-    // User selected a real Pokemon, do checks
-    if (!user.currentBadges.includes(species)) {
-      throw new functions.https.HttpsError('not-found',
-        `You do not have that Pokemon ${species}`)
-    }
-    // Check items
-    if (item) {
-      if (!user.items[item] || !ITEMS[item] || user.items[item] <= 0)
-      throw new functions.https.HttpsError('failed-precondition',
-        `You don't have the item ${item}`)
-    }
-  
-    if (violatesSpeciesClause(raid, userId, species)) {
-      throw new functions.https.HttpsError('failed-precondition',
-        `You cannot select species ${species} for this raid (Species Clause)`)
-    }
-  }
-
   try {
     await db.runTransaction(async transaction => {
     // Do this in a transaction to avoid race conditions
@@ -707,7 +685,30 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
 
     // Raid pass
     const userDoc = await transaction.get(db.collection('users').doc(userId))
-    const {items, ldap} = userDoc.data()
+    const {items, ldap, currentBadges} = userDoc.data()
+
+    if (species === 'first') {
+      // Join raid quickly
+      species = currentBadges[0]
+    } else {
+      // User selected a real Pokemon, do checks
+      if (!currentBadges.includes(species)) {
+        throw new functions.https.HttpsError('not-found',
+          `You do not have that Pokemon ${species}`)
+      }
+      // Check items
+      if (item) {
+        if (!items[item] || !ITEMS[item] || items[item] <= 0)
+        throw new functions.https.HttpsError('failed-precondition',
+          `You don't have the item ${item}`)
+      }
+    
+      if (violatesSpeciesClause(raid, userId, species)) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `You cannot select species ${species} for this raid (Species Clause)`)
+      }
+    }
+
     if (userId !== raid.host && !(userId in raid.players)) {
       if (!('raidpass' in items)) {
         // This player has not even conceived of raid passes yet
