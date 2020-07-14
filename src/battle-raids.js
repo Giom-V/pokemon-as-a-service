@@ -277,7 +277,7 @@ class BattleRaids extends PolymerElement {
                 <li>
                   <a class="raid"
                       data-raid="{{item.url}}"
-                      href="https://pokemon-of-the-week.firebaseapp.com{{item.url}}">
+                      href="/{{item.url}}">
                     Versus
                     <img src="{{item.boss}}" class="classified small" />
                   </a>
@@ -297,7 +297,7 @@ class BattleRaids extends PolymerElement {
             <ul id="joined-raids-list">
               <template is="dom-repeat" items="[[joinedRaids]]">
                 <li>
-                  <a href="https://pokemon-of-the-week.firebaseapp.com/raids?{{item.id}}">
+                  <a href="/raids?{{item.id}}">
                     Versus
                     <img src="{{item.boss}}" class="classified small" />
                   </a>
@@ -317,7 +317,7 @@ class BattleRaids extends PolymerElement {
             <ul id="public-raids-list">
               <template is="dom-repeat" items="[[publicRaids]]">
                 <li>
-                  <a href="https://pokemon-of-the-week.firebaseapp.com/raids?{{item.id}}">
+                  <a href="/raids?{{item.id}}">
                     Versus
                     <img src="{{item.boss}}"
                       alt="{{item.title}}"
@@ -664,7 +664,7 @@ class BattleRaids extends PolymerElement {
       })()
       this.bossSprite = Sprite.pkmn(this.boss)
       const expirationDate = new Date(data.timestamp.toMillis() + 1000 * 60 * 60 * 24 * 3.25)
-      this.expireDate = expirationDate.toLocaleString()
+      this.expireDate = `${expirationDate.toLocaleString()} local time`
       this.expireDateIso = expirationDate.toISOString()
       if (data.state === 0 || data.state === 2) {
         const p = Pkmn.get(this.boss)
