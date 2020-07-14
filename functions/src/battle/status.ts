@@ -227,9 +227,9 @@ export const StatusMap: IStatusMap = {
       const betterStat = Math.max(caster.defense, caster.spDefense)
       const raidProtectTurns = Math.max(Math.floor(betterStat / 100), 3)
       caster['raidProtectTurns'] = raidProtectTurns
-      return {
-        msg: [`The shield appears to have ${raidProtectTurns} layers`]
-      }
+      const log = newLog()
+      log.add(`The shield appears to have ${raidProtectTurns} layers`)
+      return log
     },
     onTurnStart: nop,
     onTurnEnd: nop,

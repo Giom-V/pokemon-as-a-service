@@ -3686,13 +3686,10 @@ export const datastore: PokemonData = {
     "type1": "Electric"
   },
   "potw-126": {
-    "hp": 65,
-    "attack": 95,
-    "defense": 57,
+    "hp": 65, "attack": 95, "defense": 57, "spAttack": 100, "spDefense": 85, "speed": 93,
     "type1": "Fire",
     "species": "Magmar",
     "pokedex": "Its body always burns with an orange glow that enables it to hide perfectly among flames.",
-    "speed": 93,
     "eggBase": "potw-240",
     "eggGroup": "Human-Like",
     "move": "Fire Blast",
@@ -3709,8 +3706,6 @@ export const datastore: PokemonData = {
     novelMoves: [[],
       ['Thunder Punch']
     ],
-    "spAttack": 100,
-    "spDefense": 85
   },
   "potw-127": {
     "move": "X-Scissor",

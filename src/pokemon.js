@@ -1985,7 +1985,7 @@ export const datastore = {
         "type1": "Fighting",
         "species": "Machamp",
         "pokedex": "Using its heavy muscles, it throws powerful punches that can send the victim clear over the horizon.",
-        "move": "Superpower",
+        "move": "Brick Break",
         "moveTMs": [
             "Hyper Beam",
             'Ice Punch',
@@ -3650,13 +3650,10 @@ export const datastore = {
         "type1": "Electric"
     },
     "potw-126": {
-        "hp": 65,
-        "attack": 95,
-        "defense": 57,
+        "hp": 65, "attack": 95, "defense": 57, "spAttack": 100, "spDefense": 85, "speed": 93,
         "type1": "Fire",
         "species": "Magmar",
         "pokedex": "Its body always burns with an orange glow that enables it to hide perfectly among flames.",
-        "speed": 93,
         "eggBase": "potw-240",
         "eggGroup": "Human-Like",
         "move": "Fire Blast",
@@ -3673,8 +3670,6 @@ export const datastore = {
         novelMoves: [[],
             ['Thunder Punch']
         ],
-        "spAttack": 100,
-        "spDefense": 85
     },
     "potw-127": {
         "move": "X-Scissor",
@@ -4367,7 +4362,7 @@ export const datastore = {
             'Agility',
         ],
         novelMoves: [[],
-            ['Brick Break', 'Thunder', 'Shadow Ball']
+            ['Focus Blast', 'Thunder', 'Shadow Ball']
         ],
         "spDefense": 90,
         "spAttack": 154,
@@ -6122,7 +6117,7 @@ export const datastore = {
         "eggBase": "potw-214",
         "eggGroup": "Bug",
         "type2": "Fighting",
-        "move": ["Megahorn", "Superpower"],
+        "move": ["Megahorn", "Brick Break"],
         "moveTMs": [
             "Hyper Beam",
             'Double-Edge',
@@ -8272,7 +8267,7 @@ export const datastore = {
         pokedex: 'HARIYAMA practices its straight-arm slaps in any number of locations. One hit of this POKéMON\'s powerful, openhanded, straight-arm punches could snap a telephone pole in two.',
         eggBase: 'potw-296', eggGroup: 'Human-Like',
         hp: 144, attack: 120, defense: 60, spAttack: 40, spDefense: 60, speed: 50,
-        move: ['Superpower'],
+        move: ['Brick Break'],
         moveTMs: [
             'Hyper Beam', 'Giga Impact',
             'Ice Punch',

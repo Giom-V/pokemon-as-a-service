@@ -853,6 +853,7 @@ const ITEMS_MOVES: ItemList = {
     battle: true, daycare: false,
   },
   // TM Nature Power
+  // TM Superpower
   /* TRs */
   [TX('tr', 'String Shot')]: {
     label: 'TR-000 String Shot',
