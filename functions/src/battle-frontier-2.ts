@@ -760,6 +760,18 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   const {heldItems, tier, practice}: BattleStadiumRequest = data
   let {species}: BattleStadiumRequest = data
 
+  if (!BATTLE_TIERS[tier]) {
+    throw new functions.https.HttpsError('failed-precondition',
+        `Tier ${tier} does not seem to exist`)
+  }
+
+  const SLICE = BATTLE_RULES[tier].PokemonSlots
+
+  if (species.length < SLICE) {
+    throw new functions.https.HttpsError('not-found',
+      `Battles require ${SLICE} Pokemon to be selected in the ${tier}.`)
+  }
+
   const userRef = db.collection('users').doc(userId)
   let {
     battleStadiumRecord,
@@ -782,24 +794,32 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
             `You've been playing too much. Try again later: ${minutes} minutes difference.`)
         }
       }
+
+      // Check you have valid Pokemon
+      for (const pkmn of species) {
+        const simple = Badge.toSimpleString(pkmn)
+        if (!BATTLE_TIERS[tier].includes(simple)) {
+          throw new functions.https.HttpsError('failed-precondition',
+            `${pkmn} is not allowed to compete (Tier ${tier})`)
+        }
+        if (!currentBadges.includes(pkmn)) {
+          throw new functions.https.HttpsError('not-found', `You do not have that Pokemon ${pkmn}`)
+        }
+      }
+      // Check items
+      for (const item of heldItems) {
+        if (item && (!items[item] || items[item] <= 0)) {
+          throw new functions.https.HttpsError('failed-precondition',
+            `You don't have the item ${item}`)
+        }
+      }
       // Update transaction
       await transaction.update(userDoc.ref, {lastBattleStadiumDate: Date.now()})
     }
     return userData
   })
 
-  if (!BATTLE_TIERS[tier]) {
-    throw new functions.https.HttpsError('failed-precondition',
-        `Tier ${tier} does not seem to exist`)
-  }
-
-  const SLICE = BATTLE_RULES[tier].PokemonSlots
-
-  if (species.length < SLICE) {
-    throw new functions.https.HttpsError('not-found',
-      `Battles require ${SLICE} Pokemon to be selected in the ${tier}.`)
-  }
-
+  // Check you have valid Pokemon
   for (const pkmn of species) {
     const simple = Badge.toSimpleString(pkmn)
     if (!BATTLE_TIERS[tier].includes(simple)) {
