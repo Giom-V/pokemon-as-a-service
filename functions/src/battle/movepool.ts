@@ -280,24 +280,22 @@ const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
 export const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string) => {
   if (!target.conditions) {
     // New array
-    target.conditions = [{...status}]
-  } else {
-    // Check if we have this condition
-    const index = target.conditions
-        .findIndex(condition => condition.name === status.name)
-    if (index !== -1) {
-      return { msg: [] }
-    }
-    target.conditions.push(status)
-    const log = newLog()
-    const activationLog = status.onActivation(target)
-    if (activationLog) {
-      log.push(activationLog)
-    }
-    log.add(msg)
-    return log
+    target.conditions = []
   }
-  return { msg: [] }
+  // Check if we have this condition
+  const index = target.conditions
+      .findIndex(condition => condition.name === status.name)
+  if (index !== -1) {
+    return { msg: [] }
+  }
+  target.conditions.push(status)
+  const log = newLog()
+  const activationLog = status.onActivation(target)
+  if (activationLog) {
+    log.push(activationLog)
+  }
+  log.add(msg)
+  return log
 }
 
 export const getCondition = (target: Pokemon, status: string) => {
@@ -2786,11 +2784,11 @@ export const Movepool: Movepool = {
     power: 0.9,
     type: 'Normal',
     onBeforeMove: nop,
-    onAfterMove: (_, target) => {
+    onAfterMove: (_, target, __, ___, field) => {
       if (Math.random() >= 0.8) return {msg: []};
     
       const p = Math.random();
-      if (p < 1/3) {
+      if (p < 1/3 && field.weather.name !== 'Heat Wave') {
         return APPLY_STATUS(target, StatusMap.Frozen,
             `${target.species} became frozen solid!`);
       } else if (p < 2/3) {
