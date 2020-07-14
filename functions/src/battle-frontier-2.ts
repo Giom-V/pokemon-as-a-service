@@ -782,12 +782,13 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   } = await db.runTransaction(async transaction => {
     const userDoc = await transaction.get(userRef)
     const userData = userDoc.data() as UserDoc
+    const {lastBattleStadiumDate, currentBadges} = userData
 
     // Check the last time for the player
     const cooldown = 60 * 60 * 1000 // 1 Hour
     if (!practice) {
-      if (userData.lastBattleStadiumDate) {
-        const timeDiff = Date.now() - userData.lastBattleStadiumDate
+      if (lastBattleStadiumDate) {
+        const timeDiff = Date.now() - lastBattleStadiumDate
         const minutes = Math.ceil((cooldown - timeDiff) / 60 / 1000) // Milliseconds -> minutes
         if (timeDiff < cooldown) {
           throw new functions.https.HttpsError('failed-precondition', 
