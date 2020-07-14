@@ -482,7 +482,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     return getEggBase(mother.eggBase)
   })()
 
-  if (!specials.shiny && SHINY_LIST.includes(eggSpecies)) {
+  if (!specials.shiny && [...SHINY_LIST, P.Meditite].includes(eggSpecies)) {
     // BREEDING CLUB SPECIAL - 3x increase to be shiny
     if (BREEDING_CLUB.includes(eggSpecies)) {
       if ((Math.random() / 3) < SHINY_RATE(hiddenItemsFound)) {
