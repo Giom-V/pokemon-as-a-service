@@ -1531,7 +1531,7 @@ export const Movepool: Movepool = {
   },
   'Iron Defense': {
     name: 'Iron Defense',
-    accuracy: 1,
+    accuracy: Infinity,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 0,
