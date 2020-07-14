@@ -419,7 +419,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     // Check against a `lastRaidDate` field to prevent someone from
     // creating too many raids at the same time
     if (user.data().lastRaidDate) {
-      const timeDiff = Date.now() - hostData.lastRaidDate
+      const timeDiff = Date.now() - user.data().lastRaidDate
       const minutes = Math.ceil((cooldown - timeDiff) / 1000 / 60) // Seconds -> minutes
       const minCooldown = 1000 * 60 * 60 * 2 // 2 hours
       const minMinutes = Math.ceil((minCooldown - timeDiff) / 1000 / 60) // Seconds -> minutes
@@ -1291,7 +1291,7 @@ exports.raid_dispense = functions.runWith(raidDispenseRuntime)
         items.raidpass = 5
       }
 
-      if (items.wishingpiece && items.wishingpiece > 5) {
+      if (items.wishingpiece && items.wishingpiece > 10) {
         // Do not change, allowing one to theoretically have many
       } else if (items.wishingpiece) {
         // Do not let players get more than 5 in total
