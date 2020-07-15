@@ -666,79 +666,85 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
 
   try {
     await db.runTransaction(async transaction => {
-    // Do this in a transaction to avoid race conditions
-    const raidDoc = await transaction.get(db.collection('raids').doc(raidId))
-    const raid = raidDoc.data() as DbRaid
+      // Do this in a transaction to avoid race conditions
+      const raidDoc = await transaction.get(db.collection('raids').doc(raidId))
+      const raid = raidDoc.data() as DbRaid
 
-    // Check room size in transaction
-    const playerList = Object.keys(raid.players)
-    raid.playerList = playerList
+      // Check room size in transaction
+      const playerList = Object.keys(raid.players)
+      raid.playerList = playerList
 
-    if (violatesRoomSize(raid, userId)) {
-      if (raid.isPublic) {
-        // At this point we should remove from the public list
-        await closeRaid(raidId)
+      if (violatesRoomSize(raid, userId)) {
+        if (raid.isPublic) {
+          // At this point we should remove from the public list
+          await closeRaid(raidId)
+        }
+        throw new functions.https.HttpsError('failed-precondition',
+          `The raid cannot handle any more players`)
       }
-      throw new functions.https.HttpsError('failed-precondition',
-        `The raid cannot handle any more players`)
-    }
 
-    // Raid pass
-    const userDoc = await transaction.get(db.collection('users').doc(userId))
-    const {items, ldap, currentBadges} = userDoc.data()
+      // Raid pass
+      const userDoc = await transaction.get(db.collection('users').doc(userId))
+      const {items, ldap, currentBadges} = userDoc.data()
 
-    if (species === 'first') {
-      // Join raid quickly
-      species = currentBadges[0]
-    } else {
-      // User selected a real Pokemon, do checks
-      if (!currentBadges.includes(species)) {
-        throw new functions.https.HttpsError('not-found',
-          `You do not have that Pokemon ${species}`)
-      }
       // Check items
       if (item) {
         if (!items[item] || !ITEMS[item] || items[item] <= 0)
         throw new functions.https.HttpsError('failed-precondition',
           `You don't have the item ${item}`)
       }
-    
-      if (violatesSpeciesClause(raid, userId, species)) {
-        throw new functions.https.HttpsError('failed-precondition',
-          `You cannot select species ${species} for this raid (Species Clause)`)
-      }
-    }
 
-    if (userId !== raid.host && !(userId in raid.players)) {
-      if (!('raidpass' in items)) {
-        // This player has not even conceived of raid passes yet
-        // Allow them to participate with backwards compat
-        items.raidpass = 5 - raidPrice // Give them some to start with
-      } else if (items.raidpass >= raidPrice) {
-        items.raidpass -= raidPrice
+      const speciesToJoin = (() => {
+        if (species === 'first') {
+          // Join raid quickly
+          return currentBadges[0]
+        } else {
+          // User selected a real Pokemon, do checks
+          if (!currentBadges.includes(species)) {
+            throw new functions.https.HttpsError('not-found',
+              `You do not have that Pokemon ${species}`)
+          }
+
+          if (violatesSpeciesClause(raid, userId, species)) {
+            throw new functions.https.HttpsError('failed-precondition',
+              `You cannot select species ${species} for this raid (Species Clause)`)
+          }
+          return species
+        }
+      })()
+
+      if (userId !== raid.host && !(userId in raid.players)) {
+        if (!('raidpass' in items)) {
+          // This player has not even conceived of raid passes yet
+          // Allow them to participate with backwards compat
+          items.raidpass = 5 - raidPrice // Give them some to start with
+        } else if (items.raidpass >= raidPrice) {
+          items.raidpass -= raidPrice
+        } else {
+          throw new functions.https.HttpsError('failed-precondition',
+            `You do not have the necessary ${raidPrice} number of raid passes`)
+        }
+      }
+
+      // Join the room!
+      if (item) {
+        raid.players[userId] = {
+          species: speciesToJoin,
+          item, ready, ldap,
+        }
       } else {
-        throw new functions.https.HttpsError('failed-precondition',
-          `You do not have the necessary ${raidPrice} number of raid passes`)
+        raid.players[userId] = {
+          species: speciesToJoin,
+          ready, ldap,
+        }
       }
-    }
 
-    // Join the room!
-    if (item) {
-      raid.players[userId] = {
-        species, item, ready, ldap,
-      }
-    } else {
-      raid.players[userId] = {
-        species, ready, ldap,
-      }
-    }
-
-    await transaction.update(userDoc.ref, {items})
-    await transaction.update(raidDoc.ref, {
-      'players': raid.players,
-      playerList: Object.keys(raid.players),
-      timestampLastUpdated: FieldValue.serverTimestamp()
-    })
+      await transaction.update(userDoc.ref, {items})
+      await transaction.update(raidDoc.ref, {
+        'players': raid.players,
+        playerList: Object.keys(raid.players),
+        timestampLastUpdated: FieldValue.serverTimestamp()
+      })
     })
   } catch (e) {
     throw new functions.https.HttpsError('deadline-exceeded',

@@ -782,7 +782,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   } = await db.runTransaction(async transaction => {
     const userDoc = await transaction.get(userRef)
     const userData = userDoc.data() as UserDoc
-    const {lastBattleStadiumDate, currentBadges} = userData
+    const {lastBattleStadiumDate, currentBadges, items} = userData
 
     // Check the last time for the player
     const cooldown = 60 * 60 * 1000 // 1 Hour
