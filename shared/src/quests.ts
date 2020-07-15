@@ -1,4 +1,5 @@
 import { Badge } from "./badge"
+import * as P from './type-pokemon'
 
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
@@ -46,7 +47,8 @@ export interface GlobalQuest extends Quest {
 
 interface Condition {
   currentBadges: string[]
-  battleSpecies: number[] // IDs only
+  battleBoxSpecies: number[] // IDs only
+  battleStadiumSpecies: number[] // IDs only
   pokedex: {
     kanto: number
     johto: number
@@ -178,11 +180,12 @@ export const ONEP_ACHIEVEMENTS: Achivement[] = [{
 export const COMMUNITY_ACHIEVEMENTS: Achivement[] = [{
   badge: 'potw-010',
   title: 'Bug Catcher',
-  condition: ({battleSpecies}) => {
+  condition: ({battleBoxSpecies, battleStadiumSpecies}) => {
     let comboCount = 0
     let maxCount = 0
-    for (const species of battleSpecies) {
-      if (species === 10) { // Caterpie
+    const CATERPIE = Badge.toBadge(P.Caterpie).id
+    for (const species of battleBoxSpecies) {
+      if (species === CATERPIE) { // Caterpie
         comboCount++
         if (comboCount > maxCount) {
           maxCount = comboCount
@@ -194,6 +197,23 @@ export const COMMUNITY_ACHIEVEMENTS: Achivement[] = [{
     if (maxCount >= 255) { // Caterpie achievement
       return true
     }
+
+    comboCount = 0
+    maxCount = 0
+    for (const species of battleStadiumSpecies) {
+      if (species === CATERPIE) { // Caterpie
+        comboCount++
+        if (comboCount > maxCount) {
+          maxCount = comboCount
+        }
+      } else {
+        comboCount = 0
+      }
+    }
+    if (maxCount >= 255) { // Caterpie achievement
+      return true
+    }
+
     return false
   },
   hint: ['Send 255+ Caterpie to the Battle Stadium']
