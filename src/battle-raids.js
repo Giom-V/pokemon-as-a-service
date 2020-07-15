@@ -268,7 +268,7 @@ class BattleRaids extends PolymerElement {
         <div id="raid-create-msg"></div>
       </collapsible-card>
 
-      <collapsible-card>
+      <collapsible-card id="raid-list-card">
         <div id="my-raids">
           <template is="dom-if" if="[[myRaids]]">
             <h3>Current raids you are hosting</h3>
@@ -276,8 +276,8 @@ class BattleRaids extends PolymerElement {
               <template is="dom-repeat" items="[[myRaids]]">
                 <li>
                   <a class="raid"
-                      data-raid="{{item.url}}"
-                      href="/{{item.url}}">
+                      data-raid$="{{item.id}}"
+                      href="/raids?{{item.id}}">
                     Versus
                     <img src="{{item.boss}}" class="classified small" />
                   </a>
@@ -297,7 +297,9 @@ class BattleRaids extends PolymerElement {
             <ul id="joined-raids-list">
               <template is="dom-repeat" items="[[joinedRaids]]">
                 <li>
-                  <a href="/raids?{{item.id}}">
+                  <a class="raid"
+                      data-raid$="{{item.id}}"
+                      href="/raids?{{item.id}}">
                     Versus
                     <img src="{{item.boss}}" class="classified small" />
                   </a>
@@ -317,7 +319,9 @@ class BattleRaids extends PolymerElement {
             <ul id="public-raids-list">
               <template is="dom-repeat" items="[[publicRaids]]">
                 <li>
-                  <a href="/raids?{{item.id}}">
+                  <a class="raid"
+                      data-raid$="{{item.id}}"
+                      href="/raids?{{item.id}}">
                     Versus
                     <img src="{{item.boss}}"
                       alt="{{item.title}}"
@@ -922,6 +926,7 @@ class BattleRaids extends PolymerElement {
           const myRaids = search.docs.map(doc => {
             const data = doc.data()
             return {
+              id: doc.id,
               url: `/raids?${doc.id}`,
               boss: Sprite.pkmn(data.boss),
               rating: data.rating,
@@ -929,14 +934,8 @@ class BattleRaids extends PolymerElement {
               playerMax: data.rating * 4,
             }
           })
-          console.log(this)
           this.set('myRaids', myRaids)
-          // this.$['my-raids-list'].querySelectorAll('a.raid').forEach(el => {
-          //   // Add click listeners to jump into raid
-          //   el.onclick = () => {
-          //     this.join(el.dataset.raid)
-          //   }
-          // })
+          this.linkListener()
         }
 
         // Get public raids
@@ -970,6 +969,7 @@ class BattleRaids extends PolymerElement {
           }
         })
         this.set('joinedRaids', joinedRaids)
+        this.linkListener()
       })
     }
 
@@ -979,6 +979,19 @@ class BattleRaids extends PolymerElement {
     this.$.bag.customListener = () => {
       this.updateMsg()
     }
+  }
+
+  linkListener() {
+    console.log('Link listner')
+    window.requestAnimationFrame(() => {
+      this.$['raid-list-card'].querySelectorAll('a.raid').forEach(el => {
+        // Add click listeners to jump into raid
+        console.log('raid', el, el.dataset.raid)
+        el.onclick = () => {
+          this.join(el.dataset.raid)
+        }
+      })
+    })
   }
 }
 
