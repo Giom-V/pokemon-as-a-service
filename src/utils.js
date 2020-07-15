@@ -97,6 +97,11 @@ export function ItemEntries(obj) {
   const sortedKeys = Object.keys(obj).sort()
   const itemLabelMap = {}
   sortedKeys.forEach(key => {
+    if (!ITEMS[key]) {
+      console.warn(`You have an item ${key} that should not exist`)
+      itemLabelMap[key] = key // Dummy
+      return
+    }
     itemLabelMap[ITEMS[key].label] = key
   })
   const sortedLabels = Object.keys(itemLabelMap).sort()
