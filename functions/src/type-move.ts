@@ -38,5 +38,6 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Solar Beam' | 'Dig' | 'Will-O-Wisp' | 'Poison Powder' | 'Bulk Up' |
     'Calm Mind' | 'Dragon Dance' | 'Agility' | 'Dive' | 'Weather Ball' | 'Fly' |
     'Focus Blast' | 'Knock Off' | 'Hammer Arm' | 'Heat Wave' | 'Signal Beam' |
-    'Earth Power' |
+    'Earth Power' | 'Double Kick' | 'Double Slap' | 'Wake-Up Slap' | 'Leech Life' |
+    'Cross Poison' | 'Night Slash' | 'Power Gem' | 'Focus Punch' |
     'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield'

@@ -719,6 +719,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
+  'Cross Poison': {
+    name: 'Cross Poison',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 2,
+    power: 0.9,
+    type: 'Poison',
+    onBeforeMove: nop,
+    onAfterMove: nop
+  },
   Crunch: {
     name: 'Crunch',
     accuracy: 1,
@@ -851,6 +862,36 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (caster, _, __, damage) => {
       return RECOIL(caster, damage, 4)
+    }
+  },
+  'Double Kick': {
+    name: 'Double Kick',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.8,
+    type: 'Fighting',
+    onBeforeMove: nop,
+    onAfterMove: () => {
+      const log = newLog()
+      log.add('Hit two times')
+      return log
+    }
+  },
+  'Double Slap': {
+    name: 'Double Slap',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.8,
+    type: 'Normal',
+    onBeforeMove: nop,
+    onAfterMove: () => {
+      const log = newLog()
+      log.add('Hit two times')
+      return log
     }
   },
   'Dragon Breath': {
@@ -1234,6 +1275,28 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: SPDEF_NERF_25,
   },
+  'Focus Punch': {
+    name: 'Focus Punch',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 2.5,
+    type: 'Fighting',
+    onBeforeMove: (caster, _, move) => {
+      console.log('Focus', caster.conditions)
+      const focusing = getCondition(caster, 'Focused')
+      const log = newLog()
+      if (!focusing) {
+        move.failed = true
+        return APPLY_TEMP_STATUS(caster, StatusMap.Focused)
+      }
+      log.add(`${caster.species} released its focus`)
+      removeCondition(caster, 'Focused')
+      return log
+    },
+    onAfterMove: nop,
+  },
   'Foul Play': {
     name: 'Foul Play',
     accuracy: 1,
@@ -1267,7 +1330,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.85,
+    power: 0.9,
     type: 'Grass',
     onBeforeMove: nop,
     onAfterMove: (caster, target) => {
@@ -1604,6 +1667,21 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop
   },
+  'Leech Life': {
+    name: 'Leech Life',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.9,
+    type: 'Bug',
+    onBeforeMove: nop,
+    onAfterMove: (caster, target) => {
+      const log = logDamage(caster, -target.totalHp / 16)
+      log.add(`${target.species} had its energy drained`)
+      return log
+    }
+  },
   Lick: {
     name: 'Lick',
     accuracy: 1,
@@ -1811,6 +1889,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: FLINCH_25
   },
+  'Night Slash': {
+    name: 'Night Slash',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 2,
+    power: 0.9,
+    type: 'Dark',
+    onBeforeMove: nop,
+    onAfterMove: nop
+  },
   Noop: {
     name: 'Noop',
     accuracy: 0,
@@ -2007,6 +2096,17 @@ export const Movepool: Movepool = {
     type: 'Ice',
     onBeforeMove: nop,
     onAfterMove: FREEZE_25
+  },
+  'Power Gem': {
+    name: 'Power Gem',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Rock',
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   'Power Whip': {
     name: 'Power Whip',
@@ -2852,6 +2952,30 @@ export const Movepool: Movepool = {
     type: 'Bug',
     onBeforeMove: nop,
     onAfterMove: nop,
+  },
+  'Wake-Up Slap': {
+    name: 'Wake-Up Slap',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.85,
+    type: 'Fighting',
+    onBeforeMove: (caster, target, move) => {
+      if (target.status && target.status.name === 'Sleep') {
+        move.power *= 2
+      }
+      return { msg: [] }
+    },
+    onAfterMove: (caster, target) => {
+      if (target.status && target.status.name === 'Sleep') {
+        target.status = undefined
+        return {
+          msg: [`${target.species} woke up!`]
+        }
+      }
+      return { msg: [] }
+    }
   },
   Waterfall: {
     name: 'Waterfall',

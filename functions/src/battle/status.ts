@@ -1,5 +1,5 @@
 import { Status, logDamage, newLog } from "./types"
-import { BUFF_STAT, Movepool } from "./movepool"
+import { BUFF_STAT, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
 
 const nop = () => { return { msg: [] }}
@@ -141,6 +141,26 @@ export const StatusMap: IStatusMap = {
       return { msg: [] }
     }
   },
+  Focused: {
+    name: 'Focused',
+    turnsActive: 0,
+    onActivation: (caster) => {
+      const log = newLog()
+      log.add(`${caster.species} began tightening its focus`)
+      return log
+    },
+    onTurnStart: nop,
+    onTurnEnd: nop,
+    onTargetMove: (caster, _, move) => {
+      const log = newLog()
+      if (move.power >= 0) {
+        // Break focus
+        log.add(`${caster.species} lost its focus`)
+        removeCondition(caster, 'Focused')
+      }
+      return log
+    }
+  },
   Frozen: {
     name: 'Frozen',
     turnsActive: 0,
@@ -201,9 +221,7 @@ export const StatusMap: IStatusMap = {
     onActivation: nop,
     onTurnStart: nop,
     onTurnEnd: (caster) => {
-      const index = caster.conditions
-        .findIndex(condition => condition.name === 'Protect')
-      caster.conditions.splice(index, 1)
+      removeCondition(caster, 'Protect')
       return nop()
     },
     onTargetMove: (caster, __, move) => {

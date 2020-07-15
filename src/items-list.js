@@ -720,11 +720,12 @@ const ITEMS_MOVES = {
         buy: 0, sell: 20,
         battle: true, daycare: false,
     },
-    // 'tm-Focus Punch': {
-    //   label: 'TM-032 Focus Punch',
-    //   category: 'tms',
-    //   buy: 0, sell: 20
-    // },
+    [TX('tm', 'Focus Punch')]: {
+        label: 'TM-032 Focus Punch',
+        category: 'tms',
+        buy: 0, sell: 20,
+        battle: true, daycare: false,
+    },
     [TX('tm', 'Shock Wave')]: {
         label: 'TM-033 Shock Wave',
         category: 'tms',
