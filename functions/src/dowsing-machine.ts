@@ -166,10 +166,10 @@ export const LEGENDARY_QUESTS = {
   [Q.KYOGRE]: captureKyogre,
   [Q.GROUDON]: captureGroudon,
   [Q.RAYQUAZA]: captureRayquaza,
-  /*[Q.REGIROCK]: captureRegirock,
+  [Q.REGIROCK]: captureRegirock,
   [Q.REGICE]: captureRegice,
   [Q.REGISTEEL]: captureRegisteel,
-  [Q.JIRACHI]: captureJirachi,
+  /*[Q.JIRACHI]: captureJirachi,
   [Q.DEOXYS]: captureDeoxys,*/
 }
 
