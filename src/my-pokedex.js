@@ -84,7 +84,7 @@ class MyPokedex extends PolymerElement {
           display: none;
         }
 
-        #dex-variant, #dex-view-variants {
+        #dex-variants, #dex-view-variants {
           display: none;
         }
       </style>
