@@ -1,4 +1,4 @@
-import { Movepool, getCondition, APPLY_TEMP_STATUS } from "./movepool"
+import { Movepool, getCondition, APPLY_TEMP_STATUS, removeCondition } from "./movepool"
 import { logDamage, Item, Pokemon } from "./types"
 import { StatusMap } from "./status"
 import { randomItem } from "../utils"
@@ -370,7 +370,7 @@ export const Inventory: Inventory = {
       if (confusion) {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
-        caster.status = undefined
+        removeCondition(caster, 'Confusion')
         return {
           msg: [`${caster.species} ate a Persim Berry. It's no longer confused.`]
         }
@@ -659,6 +659,7 @@ export const Inventory: Inventory = {
   'tm-Egg Bomb': itemTechnicalMachine('Egg Bomb'),
   'tm-Swift': itemTechnicalMachine('Swift'),
   'tm-Rock Tomb': itemTechnicalMachine('Rock Tomb'),
+  'tm-Focus Punch': itemTechnicalMachine('Focus Punch'),
   'tm-Shock Wave': itemTechnicalMachine('Shock Wave'),
   'tm-Overheat': itemTechnicalMachine('Overheat'),
   'tm-Facade': itemTechnicalMachine('Facade'),
