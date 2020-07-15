@@ -131,6 +131,9 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
     }
     if ((location.terrain === 'Bay' || location.terrain === 'Beach') && hoenn) {
       list.push('potw-278', 'potw-278') // Wingull
+      if (location.forecast === 'Snow') {
+        list.push(P.Spheal, P.Spheal)
+      }
     }
     if (location.terrain === 'Forest') {
       if (johto) {
@@ -262,7 +265,6 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
       P.Chimecho,
       P.Absol,
       P.Claydol,
-      P.Bagon,
     )
   }
 
@@ -351,6 +353,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
     }
     if ((location.terrain === 'Bay' || location.terrain === 'Beach') && hoenn) {
       list.push('potw-279', 'potw-279') // Pelipper
+      if (location.forecast === 'Snow') {
+        list.push(P.Sealeo, P.Sealeo)
+      }
     }
     if (location.terrain === 'Desert') {
       list.push('potw-028', 'potw-028') // Sandslash
@@ -368,7 +373,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
       }
     }
     if (location.terrain === 'Mountain' && hoenn) {
-      list.push('potw-305', 'potw-305') // Lairon
+      list.push(P.Lairon, P.Lairon,
+        P.Bagon, P.Bagon)
     }
     if (location.terrain === 'Oceanic') {
       list.push('potw-087', 'potw-087') // Dewgong
@@ -541,6 +547,10 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
         list.push(P.Solrock, P.Solrock)
       }
     }
+    if ((location.terrain === 'Bay' || location.terrain === 'Beach')
+        && location.forecast === 'Snow' && hoenn) {
+      list.push(P.Walrein, P.Walrein)
+    }
     if (location.terrain === 'Desert' && hoenn) {
       list.push('potw-332', 'potw-332') // Cacturne
     }
@@ -548,7 +558,8 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
       list.push('potw-123', 'potw-123') // Scyther
     }
     if (location.terrain === 'Mountain' && hoenn) {
-      list.push('potw-306', 'potw-306') // Aggron
+      list.push(P.Aggron, P.Aggron,
+        P.Shelgon, P.Shelgon)
     }
     if (location.terrain === 'Mountain' && location.forecast === 'Sandstorm' && johto) {
       list.push('potw-248', 'potw-248') // Tyranitar
@@ -602,15 +613,12 @@ const ENCOUNTERS_LEGENDARY = (user: UserDoc, now: Date, location?: LocationDoc) 
     )
   }
 
-  if (hoenn) {
-    list.push(
-      P.Salamence,
-    )
-  }
-
   if (location) {
     if (location.forecast === 'Sandstorm' && hoenn) {
       list.push(P.Flygon, P.Flygon)
+    }
+    if (location.terrain === 'Mountain') {
+      list.push(P.Salamence, P.Salamence)
     }
   }
 
@@ -618,13 +626,13 @@ const ENCOUNTERS_LEGENDARY = (user: UserDoc, now: Date, location?: LocationDoc) 
     list.push(P.Suicune)  // Suicune
   }
 
-  /*if (user.hiddenItemsFound.includes(RED_ORB)) {
-    list.push(P.Latias)
+  if (user.hiddenItemsFound.includes(RED_ORB)) {
+    list.push(P.Latios)
   }
 
   if (user.hiddenItemsFound.includes(BLUE_ORB)) {
-    list.push(P.Latios)
-  }*/
+    list.push(P.Latias)
+  }
 
   return {
     shinyMultipler: 1,
