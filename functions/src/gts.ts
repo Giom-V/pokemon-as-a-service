@@ -715,8 +715,10 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('permission-denied', 'Cannot cancel this GTS listing');
   }
 
-  if (heldItem) {
-    await db.runTransaction(async transaction => {
+  const tradeIdRef = db.collection('gts').doc(tradeId)
+
+  await db.runTransaction(async transaction => {
+    if (heldItem) {
       const user = await transaction.get(db.collection('users').doc(userId))
       const {items} = user.data()
       // Recover held item
@@ -726,13 +728,10 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
         items[heldItem] = 1
       }
       await transaction.update(user.ref, { items })
-    })
-  }
-
-  const tradeIdRef = db.collection('gts').doc(tradeId)
-  await db.runTransaction(async (transaction) => {
-    return transaction.delete(tradeIdRef)
+    }
+    await transaction.delete(tradeIdRef)
   })
+
   await rebuildCache()
   return {
     html: 'Trade removed'
