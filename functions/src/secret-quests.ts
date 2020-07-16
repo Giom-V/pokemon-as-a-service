@@ -306,13 +306,13 @@ export function captureRayquaza(quest: PokemonQuestArgs): OptCapt | void {
 }
 
 export function captureJirachi(quest: PokemonQuestArgs): OptCapt | void {
-  const {userJoinedDate, currentBadges} = quest
+  const {userJoinedDate, researchCompleted, currentBadges} = quest
   if (userJoinedDate > oneWeekAgo) {
     return {
       html: `You feel a powerful force around you. It doesn't seem to think you're worthy.`
     }
   }
-  if ([].length < 8) { // TODO quests
+  if (researchCompleted && researchCompleted < 4) {
     return {
       html: 'Professor Birch has a secret task, but wants to get to know you better first.'
     }

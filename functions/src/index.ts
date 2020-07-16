@@ -93,3 +93,7 @@ exports.raid_dispense = raid.raid_dispense
 exports.raid_publicize = raid.raid_publicize
 exports.raid_list = raid.raid_list
 exports.raid_public_remove = raid.raid_public_remove
+
+import * as research from './research-quests'
+export const research_claim = research.research_claim
+export const research_get = research.research_get

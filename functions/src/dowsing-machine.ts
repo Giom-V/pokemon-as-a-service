@@ -24,7 +24,7 @@ import { SHINY_LIST } from './shiny';
 import { Badge } from './badge';
 import { ITEMS } from './items-list'
 import { captureKyogre, captureGroudon, captureRayquaza, captureJirachi, captureDeoxys, captureRegice, captureRegirock, captureRegisteel } from './secret-quests'
-import { LocationDoc } from './db-types'
+import { LocationDoc, UserDoc } from './db-types'
 import { ItemId } from './type-item'
 import * as P from './type-pokemon'
 import { captureMewtwo, PokemonQuestArgs, OptCapt, oneWeekAgo } from './dowsing-machine.utils'
@@ -90,7 +90,7 @@ exports.dowse = functions.https.onCall(async (data, context) => {
 
 const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string) => {
   // Check if the user has already gotten this item
-  const item = data.item
+  const item = data.item as ItemId
   const userRef = db.collection('users').doc(userId)
 
   return await db.runTransaction(async (t) => {
@@ -176,7 +176,7 @@ export const LEGENDARY_QUESTS = {
 const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: string) => {
   // Check if the user has already gotten this Pokemon
   const userRef = db.collection('users').doc(userId)
-  let pokemon = data.encounter
+  let pokemon = data.encounter as P.BadgeId
 
   const encounteredPokemon = Pkmn.get(pokemon)
   if (!encounteredPokemon) {
@@ -186,7 +186,11 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   const transactionResult = await db.runTransaction(async (t) => {
     const user = await t.get(userRef)
-    const {currentBadges, hiddenItemsFound, items, lastPokeball, location, battleStadiumRecord} = user.data();
+    const {
+      currentBadges, hiddenItemsFound, items,
+      lastPokeball, location, battleStadiumRecord,
+      researchCompleted
+    } = user.data()
 
     if (hiddenItemsFound.includes(hiddenItem)) {
       throw new functions.https.HttpsError('already-exists', 
@@ -215,6 +219,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       hiddenItemsFound,
       battleStadiumRecord,
       id: hiddenItem,
+      researchCompleted,
     }
 
     // Conditional capture
@@ -236,7 +241,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       // It is shiny!!
       const badge = Badge.toBadge(pokemon)
       badge.shiny = true
-      pokemon = Badge.toString(badge)
+      pokemon = Badge.toString(badge) as P.BadgeId
     }
     currentBadges.push(pokemon)
     hiddenItemsFound.push(hiddenItem)

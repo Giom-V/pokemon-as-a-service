@@ -10,6 +10,8 @@ import { SHINY_LIST } from './shiny';
 import * as Pkmn from './pokemon'
 import { BadgeId } from './type-pokemon';
 import * as P from './type-pokemon'
+import { accomodateResearch } from './research-quests';
+import { ItemId } from './type-item';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -77,11 +79,11 @@ exports.shiny_metadata = functions.https.onCall(async (_, __) => {
   return { avgDex, count }
 })
 
-interface FunctionThrowData {pokeball: string, duplicates: boolean}
+interface FunctionThrowData {pokeball: ItemId, duplicates: boolean}
 exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) => {
   const userId = context.auth.uid
   const {pokeball, duplicates} = data
-  await gameConfigLoad
+  await gameConfigLoad()
   let currentBadges;
   let items;
   // Get encounter table
@@ -188,10 +190,13 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         items[holdItem] = 1
       }
     }
-  
+ 
+    const {researchCurrent} = accomodateResearch(user, selectedPokemon, pokeball)
+
     await transaction.update(doc.ref, {
       currentBadges,
-      items
+      items,
+      researchCurrent,
     })
     return {selectedPokemon, holdItem}
   })

@@ -13,6 +13,7 @@ import './shared-styles.js';
 import * as Sprite from './sprites.js';
 import * as Q from './quests'
 import * as Pkmn from './pokemon'
+import * as R from './research'
 
 class MyQuests extends PolymerElement {
   static get template() {
@@ -58,6 +59,14 @@ class MyQuests extends PolymerElement {
         paper-input {
           width: 3em;
         }
+
+        td {
+          text-align: center;
+        }
+
+        td > paper-button {
+          display: inline-block;
+        }
       </style>
 
       <div class="card">
@@ -88,9 +97,37 @@ class MyQuests extends PolymerElement {
         <h2>Research Tasks</h2>
         <p>Complete a rotating set of tasks for Professor Birch.</p>
 
-        <ul>
-            <li>Research tasks coming soon</li>
-        </ul>
+        <template is="dom-if" if="{{research}}">
+          <table><tr>
+            <template is="dom-repeat" items="{{research}}">
+              <template is="dom-if" if="{{item.complete}}">
+                <td>
+                  <paper-button raised on-tap="researchClaim" data-research$="{{item.id}}">
+                    <img src="{{item.icon}}" alt="Arbitrary research icon" />
+                    <br>
+                    <small>{{item.title}}</small>
+                  </paper-button>
+                </td>
+              </template>
+              <template is="dom-if" if="{{!item.complete}}">
+                <td>
+                  ({{item.step}} / {{item.steps}})
+                  <br>
+                  <small>{{item.title}}</small>
+                </td>
+                </template>
+            </template>
+          </tr></table>
+
+          <!--<paper-button raised on-tap="researchGet">Get some</paper-button>-->
+        </template>
+
+        <template is="dom-if" if="{{!research}}">
+          You have no quests assigned to you.
+
+          <paper-button raised on-tap="researchGet">Get some</paper-button>
+        </template>
+
       </div>
 
       <div class="card">
@@ -198,14 +235,16 @@ class MyQuests extends PolymerElement {
   }
 
   locationRefresh() {
-    const index = Math.floor(this.interestingLocations.length * Math.random())
-    this.exampleLocation = this.interestingLocations[index]
-    this.locationLabel = this.exampleLocation.label
-    this.locationForecast = this.exampleLocation.forecast
+    if (this.interestingLocations.length) {
+      const index = Math.floor(this.interestingLocations.length * Math.random())
+      this.exampleLocation = this.interestingLocations[index]
+      this.locationLabel = this.exampleLocation.label
+      this.locationForecast = this.exampleLocation.forecast
+    }
   }
 
   async updateData(data) {
-    const {hiddenItemsFound, items} = data
+    const {hiddenItemsFound, researchCurrent, items} = data
     this.pokeball = items.pokeball
 
     const keyItemsDiv = this.$['key-items-found']
@@ -246,7 +285,21 @@ class MyQuests extends PolymerElement {
       globalItemsDiv.appendChild(this.generateQuestBadge(quest, hiddenItemsFound.includes(quest.docId)))
     }
 
+    if (researchCurrent) {
+      const tempResearch = Object.entries(researchCurrent).map(([research, step]) => {
+        const researchQuest = R[research]
+        return {
+          ...researchQuest,
+          id: research,
+          step,
+          complete: step >= researchQuest.steps
+        }
+      })
+      this.set('research', tempResearch)
+    }
+
     try {
+      // TODO How many times do we want to call this? Every data update?
       const boxRes = await firebase.functions().httpsCallable('battle_box_history')()
       const battleBoxSpecies = boxRes.data.speciesUsed
       const stadiumRes = await firebase.functions().httpsCallable('battle_stadium_history')()
@@ -300,6 +353,30 @@ class MyQuests extends PolymerElement {
       this.$['items-found'].innerHTML = 'Error gathering hidden items.'
       console.error('Error', e)
     }
+  }
+
+  async researchGet(ev) {
+    ev.target.disabled = true
+    try {
+      await firebase.functions().httpsCallable('research_get')()
+    } catch (e) {
+      alert(e)
+    }
+    ev.target.disabled = false
+    // App should trigger a refresh
+  }
+
+  async researchClaim(ev) {
+    ev.target.disabled = true
+    const researchId = ev.path.filter(p =>
+        p.dataset && p.dataset.research)[0].dataset.research
+    try {
+      await firebase.functions().httpsCallable('research_claim')({researchId})
+    } catch (e) {
+      alert(e)
+    }
+    ev.target.disabled = false
+    // App should trigger a refresh
   }
 
   async ready() {

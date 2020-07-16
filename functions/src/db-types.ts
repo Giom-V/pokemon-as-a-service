@@ -13,7 +13,7 @@ export interface UserDoc {
   lastPokeball: Date | number
   lastRaidDate?: number
   lastBattleStadiumDate?: number
-  location?: string // For The Real World
+  location?: string // For locations
   ldap: string
   pokedex?: {
     kanto: number
@@ -27,6 +27,10 @@ export interface UserDoc {
     disableRealtime: boolean
     disableSyncTeams: boolean
   }
+  // For research
+  researchCurrent?: {[research: string]: number}
+  researchCompleted?: number
+  researchLastClaim?: number // Timestamp
 }
 
 export interface EggDoc {
