@@ -189,7 +189,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     const {
       currentBadges, hiddenItemsFound, items,
       lastPokeball, location, battleStadiumRecord,
-      researchCompleted
+      researchCompleted, raidsWon,
     } = user.data()
 
     if (hiddenItemsFound.includes(hiddenItem)) {
@@ -220,6 +220,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       battleStadiumRecord,
       id: hiddenItem,
       researchCompleted,
+      raidsWon,
     }
 
     // Conditional capture

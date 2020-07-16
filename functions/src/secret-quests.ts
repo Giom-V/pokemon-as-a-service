@@ -312,7 +312,7 @@ export function captureJirachi(quest: PokemonQuestArgs): OptCapt | void {
       html: `You feel a powerful force around you. It doesn't seem to think you're worthy.`
     }
   }
-  if (researchCompleted && researchCompleted < 4) {
+  if (!researchCompleted || researchCompleted < 4) {
     return {
       html: 'Professor Birch has a secret task, but wants to get to know you better first.'
     }
@@ -385,15 +385,15 @@ export function captureJirachi(quest: PokemonQuestArgs): OptCapt | void {
 }
 
 export function captureDeoxys(quest: PokemonQuestArgs): OptCapt | void {
-  const {userJoinedDate, currentBadges} = quest
+  const {userJoinedDate, currentBadges, raidsWon} = quest
   if (userJoinedDate > oneWeekAgo) {
     return {
       html: `You feel a powerful force around you. It doesn't seem to think you're worthy.`
     }
   }
-  if ([].length < 8) {
+  if (!raidsWon || raidsWon < 4) {
     return {
-      html: 'Professor Birch has a secret task, but wants to get to know you better first.'
+      html: 'Professor Birch has a secret task, but wants to ensure you can handle the challenge.'
     }
   }
   if (!Badge.containsExactSpecies(currentBadges, (P.Lunatone))) {

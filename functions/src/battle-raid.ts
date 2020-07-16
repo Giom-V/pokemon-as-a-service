@@ -978,8 +978,8 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
       'This raid has expired')
   }
 
-  // Wait >1 min after creation
-  if (timestamp.toMillis() > Date.now() - 1000 * 60) {
+  // Wait >15 sec after creation
+  if (timestamp.toMillis() > Date.now() - 1000 * 15) {
     throw new functions.https.HttpsError('failed-precondition',
       'This raid is still forming. Give it some time.')
   }
@@ -1080,29 +1080,26 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   }
 
   // Update adventure logs
-  const doAdventureLogs = false // Not ready yet
-  if (doAdventureLogs) {
-    const adventureLogUpdates = playerIds.map(async (userId) => {
-      const adventureLog = await db.collection('users').doc(userId)
-        .collection('adventureLog')
-        .doc('raids')
-        .get()
-      if (adventureLog.exists) {
-        const loggedRaid = {
-          id: doc.id,
-          time: raid.timestampLastUpdated,
-          boss: raid.boss,
-          rating: raid.rating,
-          result: raid.result,
-          host: raid.host
-        }
-        const {raids} = adventureLog.data()
-        raids.push(loggedRaid)
-        await adventureLog.ref.update({raids})
+  const adventureLogUpdates = playerIds.map(async (userId) => {
+    const adventureLog = await db.collection('users').doc(userId)
+      .collection('adventureLog')
+      .doc('raids')
+      .get()
+    if (adventureLog.exists) {
+      const loggedRaid = {
+        id: doc.id,
+        time: raid.timestampLastUpdated,
+        boss: raid.boss,
+        rating: raid.rating,
+        result: raid.result,
+        host: raid.host
       }
-    })
-    await allSettled(adventureLogUpdates)
-  }
+      const {raids} = adventureLog.data()
+      raids.push(loggedRaid)
+      await adventureLog.ref.update({raids})
+    }
+  })
+  await allSettled(adventureLogUpdates)
 
   // Determine shinyness for raid boss
   let boss = raid.boss
@@ -1123,7 +1120,8 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
       prizesPromises.push(db.runTransaction(async transaction => {
         const user = await transaction.get(db.collection('users').doc(userId))
         if (!user.exists) return Promise.resolve()
-        const {currentBadges, items} = user.data()
+        const {currentBadges, items} = user.data() as UserDoc
+        let {raidsWon} = user.data() as UserDoc
         // Get prizes
         const amuletMult = raid.players[userId].item === 'amuletcoin' ? 2 : 1
         const numPrizes = Math.max(raid.rating - 3, 1) * amuletMult
@@ -1137,10 +1135,15 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
             items[prize] = 1
           }
         }
+        if (raidsWon) {
+          raidsWon++
+        } else {
+          raidsWon = 1
+        }
         console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
         // Player then captures the Pokemon
         currentBadges.push(boss)
-        await transaction.update(user.ref, { currentBadges, items })
+        await transaction.update(user.ref, { currentBadges, items, raidsWon })
         return user.id
       }))
     })
@@ -1198,7 +1201,8 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
 
     const user = await transaction.get(db.collection('users').doc(userId))
     if (!user.exists) return Promise.resolve()
-    const {currentBadges, items} = user.data()
+    const {currentBadges, items} = user.data() as UserDoc
+    let {raidsWon} = user.data() as UserDoc
     // Get prizes
     prizesToAllocate.forEach(prize => {
       if (items[prize] && items[prize] > 0) {
@@ -1207,6 +1211,11 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
         items[prize] = 1
       }
     })
+    if (raidsWon) {
+      raidsWon++
+    } else {
+      raidsWon = 1
+    }
     console.log('Player', userId, 'gets', prizesToAllocate, raidId)
     // Player then captures the Pokemon
     currentBadges.push(boss)
@@ -1240,6 +1249,7 @@ exports.raid_list = functions.https.onCall(async (data, context) => {
   const unfinishedDocs = await db.collection('raids')
     .where('state', '==', CREATED)
     .where('playerList', 'array-contains', userId)
+    .where('timestamp', '>', Date.now() - EXPIRY_TIME)
     .limit(3)
     .get()
   unfinishedDocs.docs.forEach(doc => {
@@ -1314,17 +1324,13 @@ exports.raid_dispense = functions.runWith(raidDispenseRuntime)
   return 'Dispensed Raid Passes'
 })
 
-exports.raid_history = functions.https.onCall(async (_, context) => {
-  const userId = context.auth.uid
-  throw new functions.https.HttpsError('aborted',
-    'Not ready yet. Please be patient.')
-
+export const getAdventureLog = async (userId: string) => {
   const adventureLog = await db.collection('users')
     .doc(userId)
     .collection('adventureLog')
     .doc('raids')
     .get()
-  
+
   if (adventureLog.exists) {
     return adventureLog.data().raids
   }
@@ -1348,6 +1354,19 @@ exports.raid_history = functions.https.onCall(async (_, context) => {
 
   await adventureLog.ref.set({raids})
   return raids
+}
+
+exports.raid_history = functions.https.onCall(async (_, context) => {
+  const userId = context.auth.uid
+  const raids = await getAdventureLog(userId)
+  const raidsWon = raids.filter(raid => raid.result === 1).length
+  await db.collection('users').doc(userId).update({
+    raidsWon, // Update this just in case we missed one
+  })
+  return {
+    raids,
+    raidsWon,
+  }
 })
 
 // Periodically, 1AM GMT

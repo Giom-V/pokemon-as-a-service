@@ -92,6 +92,7 @@ exports.raid_wish = raid.raid_wish
 exports.raid_dispense = raid.raid_dispense
 exports.raid_publicize = raid.raid_publicize
 exports.raid_list = raid.raid_list
+exports.raid_history = raid.raid_history
 exports.raid_public_remove = raid.raid_public_remove
 
 import * as research from './research-quests'

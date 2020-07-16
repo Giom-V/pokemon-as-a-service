@@ -19,6 +19,7 @@ export interface PokemonQuestArgs {
   battleStadiumRecord: number[]
   id: string
   researchCompleted: number
+  raidsWon: number
 }
 
 export function captureMewtwo(quest: PokemonQuestArgs): OptCapt | void {
