@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { SHINY_LIST, SHINY_LIST_ALL } from './shiny';
 import { GROUP_BADGE_ID, MAIL_BADGES } from './game-config';
-import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, SHINY_CHARM, GROUDON, KYOGRE, } from './quests'
+import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, SHINY_CHARM, GROUDON, KYOGRE, REGIROCK, REGICE, } from './quests'
 import { UserDoc, HiddenItemDoc } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
@@ -452,6 +452,21 @@ exports.admin_recycle_legendaries_cron = functions.pubsub.schedule('0 0 1 */1 *'
         console.info(`User ${doc.id} (${ldap}) got rid of Kyogre: ${KYOGRE}`)
         needsUpdate = true
         hiddenItemsFound.splice(hiddenItemsFound.indexOf(KYOGRE), 1)
+      }
+      if (!currentBadges.includes(P.Regirock) && hiddenItemsFound.includes(REGIROCK)) {
+        console.info(`User ${doc.id} (${ldap}) got rid of Regirock: ${REGIROCK}`)
+        needsUpdate = true
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(REGIROCK), 1)
+      }
+      if (!currentBadges.includes(P.Regice) && hiddenItemsFound.includes(REGICE)) {
+        console.info(`User ${doc.id} (${ldap}) got rid of Regice: ${REGICE}`)
+        needsUpdate = true
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(REGICE), 1)
+      }
+      if (!currentBadges.includes(P.Registeel) && hiddenItemsFound.includes(REGIROCK)) {
+        console.info(`User ${doc.id} (${ldap}) got rid of Registeel: ${REGIROCK}`)
+        needsUpdate = true
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(REGIROCK), 1)
       }
       if (needsUpdate) {
         await t.update(doc.ref, { hiddenItemsFound })
