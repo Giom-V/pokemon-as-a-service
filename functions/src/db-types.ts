@@ -14,6 +14,7 @@ export interface UserDoc {
   lastRaidDate?: number
   raidsWon?: number
   lastBattleStadiumDate?: number
+  lastDayCareDate?: number
   location?: string // For locations
   ldap: string
   pokedex?: {

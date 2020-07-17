@@ -12,6 +12,7 @@ import { randomItem } from './utils';
 import * as P from './type-pokemon'
 import { Pokemon } from './battle/types';
 import { ItemId } from './type-item';
+import { UserDoc } from './db-types';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -292,24 +293,23 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   let html = ''
 
   // Check the last time for the player
-  const userLastSnapshot = await db.collection('dayCare')
-      .where('userId', '==', userId)
-      .orderBy('timestamp', 'desc')
-      .limit(1)
-      .get()
-  if (userLastSnapshot.docs && userLastSnapshot.docs[0]) {
-    const userLastTimestamp = userLastSnapshot.docs[0].data().timestamp.seconds
-    const timeDiff = new Date().getTime()/1000 - userLastTimestamp
-    const minutes = Math.ceil((COOLDOWN_S - timeDiff) / 60) // Seconds -> minutes
-    if (timeDiff < COOLDOWN_S) {
-      throw new functions.https.HttpsError('failed-precondition', 
-        `You've been playing too much. Try again later: ${minutes} minutes difference.`)
-    }
-  }
-
   const userRef = db.collection('users').doc(userId)
-  const userDoc = await userRef.get()
-  let {items, currentBadges, hiddenItemsFound} = userDoc.data()
+  const user = await db.runTransaction(async transaction => {
+    const userDoc = await transaction.get(userRef)
+    const {lastDayCareDate} = userDoc.data() as UserDoc
+    if (lastDayCareDate) {
+      const timeDiff = new Date().getTime()/1000 - lastDayCareDate
+      const minutes = Math.ceil((COOLDOWN_S - timeDiff) / 60) // Seconds -> minutes
+      if (timeDiff < COOLDOWN_S) {
+        throw new functions.https.HttpsError('failed-precondition', 
+          `You've been playing too much. Try again later: ${minutes} minutes difference.`)
+      }
+    }
+    await transaction.update(userRef, {lastDayCareDate: Date.now()})
+    return userDoc.data() as UserDoc
+  })
+
+  let {items, currentBadges, hiddenItemsFound} = user
   if (!currentBadges.includes(speciesId)) {
     throw new functions.https.HttpsError('not-found', 'You do not have that Pokemon.')
   }
@@ -389,7 +389,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
       // Add to adventure log
       await db.runTransaction(async (transaction) => {
         try {
-          await transaction.update(userDoc.ref.collection('adventureLog').doc('itemHistory'), {
+          await transaction.update(userRef.collection('adventureLog').doc('itemHistory'), {
             upToDate: true,
             items: FieldValue.arrayUnion({
               timestamp: Date.now(),
@@ -415,7 +415,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
 
   if (!father.eggGroup) {
     await db.runTransaction(async transaction => {
-      const user = await transaction.get(userDoc.ref)
+      const user = await transaction.get(userRef)
       const {items} = user.data()
       if (specials.itemConsumed) {
         items[item]--
@@ -462,7 +462,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
       }
     }
     await db.runTransaction(async transaction => {
-      const user = await transaction.get(userDoc.ref)
+      const user = await transaction.get(userRef)
       const {items} = user.data()
       if (specials.itemConsumed) {
         items[item]--
@@ -501,7 +501,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
   if (!eggSpecies) {
     console.error(`Egg Species is undefined for ${father.eggBase}, ${mother.eggBase}, ${breedResult}`)
     await db.runTransaction(async transaction => {
-      const user = await transaction.get(userDoc.ref)
+      const user = await transaction.get(userRef)
       const {items} = user.data()
       if (specials.itemConsumed) {
         items[item]--
@@ -516,7 +516,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
 
   // Insert data back to user doc
   const egg = await db.runTransaction(async transaction => {
-    const user = await transaction.get(userDoc.ref)
+    const user = await transaction.get(userRef)
     let {eggs, items} = user.data()
 
     // Create an egg
