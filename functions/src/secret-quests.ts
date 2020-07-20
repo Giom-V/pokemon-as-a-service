@@ -155,7 +155,7 @@ export function captureGroudon(quest: PokemonQuestArgs): OptCapt | void {
   }
   if (!Badge.containsExactSpecies(currentBadges, (P.Camerupt))) {
     return {
-      html: 'The environment is dry and warm. Quaraped Pokemon are grazing nearby.'
+      html: 'The environment is dry and warm. Quadruped Pokemon are grazing nearby.'
     }
   }
   if (!Badge.containsExactSpecies(currentBadges, (P.Wynaut))) {
