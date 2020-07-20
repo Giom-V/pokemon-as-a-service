@@ -1,4 +1,6 @@
 import { Badge } from './badge';
+import { BadgeId } from './type-pokemon';
+import { ItemId } from './type-item';
 
 export const DOWSING_MCHN = 'https://firebasestorage.googleapis.com/v0/b/' +
   'pokemon-of-the-week.appspot.com/o/Key_Dowsing_MCHN_Sprite.png?alt=media'
@@ -6,12 +8,12 @@ export const DOWSING_MCHN = 'https://firebasestorage.googleapis.com/v0/b/' +
 export const EGG = 'https://firebasestorage.googleapis.com/v0/b/' +
   'pokemon-of-the-week.appspot.com/o/badges%2Fpotw-egg-g2.png?alt=media'
 
-export function item(item: string): string {
+export function item(item: ItemId): string {
   return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
       `potw-item-${item}.png?alt=media`
 }
 
-export function pkmn(pkmn: string): string {
+export function pkmn(pkmn: BadgeId): string {
   const sprite = Badge.toSprite(pkmn)
   return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
   `${sprite}.png?alt=media`
