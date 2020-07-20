@@ -1,4 +1,4 @@
-import { Pokemon, Move, logDamage, Status, newLog, Stat, Log } from "./types"
+import { Pokemon, Move, logDamage, Status, newLog, Stat, Log, Field } from "./types"
 import { StatusMap } from "./status"
 import * as Pkmn from '../pokemon'
 import { randomItem } from "../utils"
@@ -27,30 +27,30 @@ const BURN_100 = (_, target: Pokemon) => {
   return { msg: ['It had no effect.'] }
 }
 
-const CONFUSE_25 = (_, target) => {
+const CONFUSE_25 = (_, target: Pokemon) => {
   if (Math.random() < 0.25) {
     return APPLY_TEMP_STATUS(target, StatusMap.Confusion,
       `${target.species} became confused!`)
   }
   return { msg: [] }
 }
-const CONFUSE_100 = (_, target) => {
+const CONFUSE_100 = (_, target: Pokemon) => {
   return APPLY_TEMP_STATUS(target, StatusMap.Confusion,
     `${target.species} became confused!`)
 }
 
-const FLINCH_25 = (_, target) => {
+const FLINCH_25 = (_, target: Pokemon) => {
   if (Math.random() < 0.25) {
     return APPLY_TEMP_STATUS(target, StatusMap.Flinch)
   }
   return { msg: [] }
 }
 
-const FLINCH_100 = (_, target) => {
+const FLINCH_100 = (_, target: Pokemon) => {
   return APPLY_TEMP_STATUS(target, StatusMap.Flinch)
 }
 
-const FREEZE_25 = (_, target: Pokemon, __, ___, field) => {
+const FREEZE_25 = (_, target: Pokemon, __, ___, field: Field) => {
   if (field.weather.name === 'Heat Wave') {
     return {msg: []} // Cannot freeze in harsh sunlight
   }
@@ -62,7 +62,7 @@ const FREEZE_25 = (_, target: Pokemon, __, ___, field) => {
   }
   return { msg: [] }
 }
-const PARALYZE_25 = (_, target) => {
+const PARALYZE_25 = (_, target: Pokemon) => {
   if (target.type1 !== 'Electric' && target.type2 !== 'Electric') {
     if (Math.random() < 0.25) {
       return APPLY_STATUS(target, StatusMap.Paralyzed,
@@ -71,7 +71,7 @@ const PARALYZE_25 = (_, target) => {
   }
   return { msg: [] }
 }
-const PARALYZE_50 = (_, target) => {
+const PARALYZE_50 = (_, target: Pokemon) => {
   if (target.type1 !== 'Electric' && target.type2 !== 'Electric') {
     if (Math.random() < 0.50) {
       return APPLY_STATUS(target, StatusMap.Paralyzed,
@@ -80,7 +80,7 @@ const PARALYZE_50 = (_, target) => {
   }
   return { msg: [] }
 }
-const PARALYZE_100 = (_, target) => {
+const PARALYZE_100 = (_, target: Pokemon) => {
   if (target.type1 !== 'Electric' && target.type2 !== 'Electric') {
     return APPLY_STATUS(target, StatusMap.Paralyzed,
       `${target.species} became paralyzed! It may be unable to move.`)
@@ -96,7 +96,7 @@ const POISON_25 = (_, target: Pokemon) => {
   }
   return { msg: [] }
 }
-const POISON_50 = (_, target) => {
+const POISON_50 = (_, target: Pokemon) => {
   if (target.type1 !== 'Poison' && target.type2 !== 'Poison') {
     if (Math.random() < 0.5) {
       return APPLY_STATUS(target, StatusMap.Poison,
@@ -106,7 +106,7 @@ const POISON_50 = (_, target) => {
   return { msg: [] }
 }
 
-const POISON_100 = (_, target) => {
+const POISON_100 = (_, target: Pokemon) => {
   if (target.type1 !== 'Poison' && target.type2 !== 'Poison') {
     return APPLY_STATUS(target, StatusMap.Poison,
       `${target.species} was poisoned!`)
@@ -114,7 +114,7 @@ const POISON_100 = (_, target) => {
   return { msg: ['It had no effect'] }
 }
 
-const SELFCONFUSE_33 = (caster) => {
+const SELFCONFUSE_33 = (caster: Pokemon): Log => {
   // As we don't have turn counting, we do a random roll
   if (Math.random() < 0.33) {
     return APPLY_TEMP_STATUS(caster, StatusMap.Confusion,
@@ -122,11 +122,11 @@ const SELFCONFUSE_33 = (caster) => {
   }
   return { msg: [] }
 }
-const RECHARGE = (caster) => {
-  caster.tempStatus = StatusMap.Recharge
+const RECHARGE = (caster: Pokemon): Log => {
+  return APPLY_TEMP_STATUS(caster, StatusMap.Recharge, '')
   return { msg: [] }
 }
-const HIT_MANY = (move, mult, min, max) => {
+const HIT_MANY = (move: Move, mult: number, min: number, max: number): Log => {
   const times = Math.floor(Math.random() * (max - min)) + min
   move.power = mult * times
   return {
@@ -160,7 +160,7 @@ export const BUFF_STAT = (caster: Pokemon, stat: Stat, stages = 1): Log => {
   return log
 }
 
-const BUFF_ALL = (caster) => {
+const BUFF_ALL = (caster: Pokemon): Log => {
   if (Math.random() < 0.17) {
     // Do not create a message for every stat
     BUFF_STAT(caster, 'attack')
@@ -175,76 +175,76 @@ const BUFF_ALL = (caster) => {
   return { msg: [] }
 }
 
-const ATK_BUFF_25 = (caster) => {
+const ATK_BUFF_25 = (caster: Pokemon): Log => {
   if (Math.random() < 0.25) {
     return BUFF_STAT(caster, 'attack')
   }
   return { msg: [] }
 }
 
-const ATK_NERF_25 = (_, target) => {
+const ATK_NERF_25 = (_, target: Pokemon): Log => {
   if (Math.random() < 0.25) {
     return BUFF_STAT(target, 'attack', -1)
   }
   return { msg: [] }
 }
 
-const DEF_BUFF_25 = (caster) => {
+const DEF_BUFF_25 = (caster: Pokemon): Log => {
   if (Math.random() < 0.25) {
     return BUFF_STAT(caster, 'defense')
   }
   return { msg: [] }
 }
 
-const DEF_NERF_25 = (_, target) => {
+const DEF_NERF_25 = (_, target: Pokemon): Log => {
   if (Math.random() < 0.25) {
     return BUFF_STAT(target, 'defense', -1)
   }
   return { msg: [] }
 }
 
-const SPD_NERF_25 = (_, target) => {
+const SPD_NERF_25 = (_, target: Pokemon): Log => {
   if (Math.random() < 0.25) {
     return BUFF_STAT(target, 'speed', -1)
   }
   return { msg: [] }
 }
 
-const SPATK_NERF_25 = (_, target) => {
+const SPATK_NERF_25 = (_, target: Pokemon): Log => {
   if (Math.random() < 0.25) {
     return BUFF_STAT(target, 'spAttack', -1)
   }
   return { msg: [] }
 }
 
-const SPDEF_NERF_25 = (_, target) => {
+const SPDEF_NERF_25 = (_, target: Pokemon): Log => {
   if (Math.random() < 0.25) {
     return BUFF_STAT(target, 'spDefense', -1)
   }
   return { msg: [] }
 }
 
-const RECOIL = (caster, damage, rate) => {
+const RECOIL = (caster: Pokemon, damage: number, rate: number): Log => {
   const log = logDamage(caster, damage / rate)
   log.add(`${caster.species} took damage in recoil`)
   return log
 }
 
-const DOUBLE_IF_ITEM = (_, target, move) => {
-  if (!target.heldItem || target.heldItem.consumed) {
+const DOUBLE_IF_ITEM = (_, target: Pokemon, move: Move) => {
+  if (!target.heldItem || target.heldItemConsumed) {
     move.power *= 2
   }
   return { msg: [] }
 }
 
-const DOUBLE_IF_PINCH = (caster, _, move) => {
+const DOUBLE_IF_PINCH = (caster: Pokemon, _, move: Move) => {
   if (caster.currentHp * 2 <= caster.totalHp) {
     move.power *= 2
   }
   return { msg: [] }
 }
 
-const POWER_BY_HP = (caster, _, move) => {
+const POWER_BY_HP = (caster: Pokemon, _, move: Move) => {
   const ratio = caster.currentHp / caster.totalHp
   move.power = 1.5 * ratio
   return { msg: [] }
