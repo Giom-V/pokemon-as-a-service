@@ -984,7 +984,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
       'This raid is still forming. Give it some time.')
   }
 
-  // Wait >2s after last update
+  // Wait >5s after last update
   if (timestampUpdated.toMillis() > Date.now() - 1000 * 5) {
     throw new functions.https.HttpsError('failed-precondition',
       'Players are still preparing. Give them a second.')
@@ -1040,8 +1040,9 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
       await transaction.update(doc.ref, {state: COMPLETED})
     })
   } catch (e) {
+    await doc.ref.update({ state: CREATED })
     throw new functions.https.HttpsError('unavailable',
-      'Cannot mark raid as completed for some reason: ' + e)
+      'Cannot mark raid as completed for some reason. You can start the battle from the start: ' + e)
   }
 
   if (raid.isPublic) {
@@ -1074,9 +1075,10 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   try {
     await Promise.all(itemConsumePromises)
   } catch (e) {
-    await db.collection('raids').doc(raidId).update({state: IN_PROGRESS})
+    await doc.ref.update({ state: CREATED })
     throw new functions.https.HttpsError('data-loss',
-      'Player documents are unavailable to manage item removal; try again soon: ' + e)
+      'Player documents are unavailable to manage item removal. ' +
+      'You can start the battle from the beginning: ' + e)
   }
 
   // Update adventure logs
@@ -1282,7 +1284,7 @@ exports.raid_list = functions.https.onCall(async (data, context) => {
 // Run daily
 const raidDispenseRuntime = {
   timeoutSeconds: 540,
-  memory: '1GB'
+  memory: '2GB'
 } as RuntimeOptions
 // Daily, 1AM GMT
 exports.raid_dispense = functions.runWith(raidDispenseRuntime)
