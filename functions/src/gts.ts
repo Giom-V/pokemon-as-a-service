@@ -6,6 +6,7 @@ import { UserDoc } from './db-types';
 import { randomItem } from './utils';
 import * as Pkmn from './pokemon'
 import { tradeEvolutionsMap, validNoOps, tradeEvolution, ItemBasedFunction } from './gts.utils';
+import { ITEMS } from './items-list';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -241,26 +242,8 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', `Pokemon ${lookingForId} does not exist`)
   }
 
-  const doc = await db.collection('users').doc(userId).get()
-  if (!doc.exists) {
-    throw new functions.https.HttpsError('invalid-argument', 'User does not exist')
-  }
-
-  const {currentBadges, items} = doc.data();
-  console.log(userId, currentBadges, lookingForId)
-
-  if (!Pkmn.get(speciesId)) {
-    console.error('Offering error')
-    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${speciesId} does not exist`)
-  }
-
-  if (!currentBadges.includes(speciesId)) {
-    console.error('User does not have mon')
-    throw new functions.https.HttpsError('invalid-argument', `User does not have Pokemon ${speciesId}`)
-  }
-
-  if (heldItem && (items[heldItem] <= 0 || isNaN(items[heldItem]))) {
-    throw new functions.https.HttpsError('invalid-argument', `User does not have item ${heldItem}`)
+  if (heldItem && !ITEMS[heldItem]) {
+    throw new functions.https.HttpsError('invalid-argument', `You cannot include a non-item ${heldItem}`)
   }
 
   const activeTrades = await db.collection('gts')
@@ -275,16 +258,40 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
       `User already has ${MAX_USER_TRADES} open trades`)
   }
 
-  // if (!validNoOps.includes(Badge.toSimpleString(speciesId)) &&
-  //     Badge.toSimpleString(speciesId) === Badge.toSimpleString(lookingForId)) {
-  //   // No-op trade
-  //   console.warn(`No-op trade ${speciesId} and ${lookingForId}`)
-  //   if (activeTrades.docs.length > 0) {
-  //     // Block multiple active trades if they'll all just be no-ops
-  //     throw new functions.https.HttpsError('failed-precondition',
-  //       'Try looking for a different Pokemon instead of the same one')
-  //   }
-  // }
+  if (heldItem) {
+    try {
+      await db.runTransaction(async transaction => {
+        const user = await transaction.get(db.collection('users').doc(userId))
+  
+        if (!user.exists) {
+          throw new functions.https.HttpsError('invalid-argument', 'User does not exist')
+        }
+  
+        const {currentBadges, items} = user.data() as UserDoc
+        console.debug(userId, currentBadges, lookingForId)
+  
+        if (!Pkmn.get(speciesId)) {
+          console.error('Offering error')
+          throw new functions.https.HttpsError('invalid-argument', `Pokemon ${speciesId} does not exist`)
+        }
+  
+        if (!currentBadges.includes(speciesId)) {
+          console.error('User does not have mon')
+          throw new functions.https.HttpsError('invalid-argument', `User does not have Pokemon ${speciesId}`)
+        }
+  
+        if (heldItem && (items[heldItem] <= 0 || isNaN(items[heldItem]))) {
+          throw new functions.https.HttpsError('invalid-argument', `User does not have item ${heldItem}`)
+        }
+  
+        // Remove item from user list
+        items[heldItem]--
+        await transaction.update(user.ref, { items })
+      })
+    } catch (e) {
+      throw new functions.https.HttpsError('data-loss', `Cannot process upload validation: ${e}`)
+    }
+  }
 
   // Create listing
   const gtsEntry: GtsEntry = {
@@ -295,24 +302,18 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     stale: false,
     timestampInitiated: FieldValue.serverTimestamp(),
   }
+
   if (heldItem) {
     gtsEntry.heldItem = heldItem
   }
+
   const docRef = await db.collection('gts').add(gtsEntry)
-  if (heldItem) {
-    await db.runTransaction(async transaction => {
-      const user = await transaction.get(db.collection('users').doc(userId))
-      const {items} = user.data()
-      // Remove item from user list
-      items[heldItem]--
-      await transaction.update(user.ref, { items })
-    })
-  }
 
   await rebuildCache()
 
   return {
-    html: `OK ${docRef.id}`
+    html: `OK ${docRef.id}`,
+    gtsDoc: docRef.id,
   }
 });
 
