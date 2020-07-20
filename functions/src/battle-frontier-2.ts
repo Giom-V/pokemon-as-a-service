@@ -622,11 +622,6 @@ export const PRIZES_TMS_RB: ItemId[] = [
   'tm-Egg Bomb',
 ]
 
-export const PRIZES_TRS_RB: ItemId[] = [
-  'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
-  'tr-Thunder Wave', 'tr-Metronome',
-]
-
 export const PRIZES_TMS_GS: ItemId[] = [
   'tm-Mud-Slap', 'tm-Fury Cutter', 'tm-Rollout', 'tm-Shadow Ball',
   'tm-Dynamic Punch', 'tm-Iron Tail', 'tm-Icy Wind', 'tm-Dragon Breath',
@@ -634,9 +629,15 @@ export const PRIZES_TMS_GS: ItemId[] = [
 ]
 
 export const PRIZES_TMS_RSE: ItemId[] = [
-  'tm-Rock Tomb', /*'tm-Focus Punch',*/ 'tm-Shock Wave', 'tm-Overheat',
+  'tm-Rock Tomb', 'tm-Focus Punch', 'tm-Shock Wave', 'tm-Overheat',
   'tm-Facade', 'tm-Aerial Ace', 'tm-Extrasensory', 'tm-Water Pulse',
+  'tm-Dive',
+]
 
+export const PRIZES_TRS_RB: ItemId[] = [
+  'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
+  'tr-Thunder Wave', 'tr-Metronome', 'tr-Agility', 'tr-Mimic',
+  'tr-Poison Powder'
 ]
 
 export const PRIZES_TRS_GS: ItemId[] = [
@@ -644,7 +645,8 @@ export const PRIZES_TRS_GS: ItemId[] = [
 ]
 
 export const PRIZES_TRS_RSE: ItemId[] = [
-  'tr-Iron Defense', 'tr-Flatter',
+  'tr-Iron Defense', 'tr-Flatter', 'tr-Bulk Up', 'tr-Calm Mind',
+  'tr-Dragon Dance',
 ]
 
 export const PRIZES_TREASURE: ItemId[] = [
@@ -969,7 +971,10 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
       }
       return awardedPrize
     }
+
+    return undefined
   })()
+
   await db.runTransaction(async (transaction) => {
     const user = await transaction.get(userRef)
     if (typeof prize !== 'string' && prize !== undefined) {
@@ -997,6 +1002,9 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
         }
       }
       await transaction.update(user.ref, { battleStadiumRecord, items })
+    } else {
+      // Prize is undefined, so just updated record
+      await transaction.update(user.ref, { battleStadiumRecord })
     }
   })
   try {
@@ -1036,6 +1044,7 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
   const userId = context.auth.uid;
   const userSnapshot = await db.collection('users').doc(userId).get()
   const {battleStadiumRecord} = userSnapshot.data()
+  const speciesUsed: number[] = []
 
   const userCollectionBattles = await db.collection('users')
     .doc(userId)
@@ -1080,13 +1089,15 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
       html += `- Your`
       for (let i = 0; i < BATTLE_RULES[battle.tier].PokemonSlots; i++) {
         if (battle.species[i]) {
-          html += `<img src="${Sprite.pkmn(battle.species[i])}"/>`
+          html += `<img src="${Sprite.pkmn(battle.species[i] as BadgeId)}"/>`
         }
+        const speciesId = Badge.toBadge(battle.species[i]).id
+        speciesUsed.push(speciesId)
       }
       html += ` versus `
       for (let i = 0; i < BATTLE_RULES[battle.tier].PokemonSlots; i++) {
         if (battle.opponent[i]) {
-          html += `<img src="${Sprite.pkmn(battle.opponent[i])}"/>`
+          html += `<img src="${Sprite.pkmn(battle.opponent[i] as BadgeId)}"/>`
         }
       }
       html += ` on ${dateString}`
@@ -1108,6 +1119,7 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
   return {
     html,
     debug: boxSnapshotDocs.reverse(),
+    speciesUsed,
     record
   }
 })
@@ -1123,6 +1135,7 @@ import { User } from 'actions-on-google/dist/service/actionssdk/conversation/use
 import { Weathers } from './battle/weather'
 import { GLOBAL_QUESTS } from './quests'
 import { ITEMS } from './items-list'
+import { BadgeId } from './type-pokemon'
 exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, response) => {
   Utils.middleware(response)
   const leaderboards = await db.collection('battleStadium').doc('record').get()
@@ -1233,7 +1246,10 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
       yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
     }
 
-    const userSnapshot = await db.collection('users').get()
+    const userSnapshot = await db.collection('users')
+      .where('lastBattleStadiumDate', '>', 0) // Hide old, non-active users
+      .get()
+    console.log(`Found ${userSnapshot.docs.length} users in snapshot`)
     userSnapshot.forEach((doc) => {
       const {battleStadiumRecord, ldap} = doc.data()
       if (!battleStadiumRecord) return
