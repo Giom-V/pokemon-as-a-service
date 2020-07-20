@@ -335,7 +335,7 @@ import { ItemId } from './type-item';
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {question, answer, hiddenItem} = data
-  await gameConfigLoad
+  await gameConfigLoad()
 
   const userDoc = await db.collection('users').doc(userId).get()
   const {items, hiddenItemsFound} = userDoc.data()
@@ -390,7 +390,8 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
       console.error(`Prize ${prize} is not a canonical prize`)
     }
     return {
-      html: `${Sprite.img(Sprite.item(prize))}<br>` +
+      prize,
+      html: `${Sprite.img(Sprite.item(prize as ItemId))}<br>` +
         `Correct! Here is a <strong>${label}</strong>. I hope to see you play again next week.`
     }
   }
