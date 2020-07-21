@@ -31,42 +31,34 @@ export const CATCHERPIE = {
         return capturedPokemon === P.Caterpie;
     },
 };
-export const CATCH_FIRE = {
-    title: 'Catch a Fire-type Pokemon',
-    steps: 1,
-    icon: Sprite.pkmn(P.Torchic),
-    prize: PRIZES_SIMPLE,
-    completedStep: ({ capturedPokemon }) => {
-        const pkmn = Pkmn.get(capturedPokemon);
-        return pkmn.type1 === 'Fire' || pkmn.type2 === 'Fire';
-    }
-};
-export const CATCH_GRASS = {
-    title: 'Catch a Grass-type Pokemon',
-    steps: 1,
-    icon: Sprite.pkmn(P.Treecko),
-    prize: PRIZES_SIMPLE,
-    completedStep: ({ capturedPokemon }) => {
-        const pkmn = Pkmn.get(capturedPokemon);
-        return pkmn.type1 === 'Grass' || pkmn.type2 === 'Grass';
-    }
-};
-export const CATCH_WATER = {
-    title: 'Catch a Water-type Pokemon',
-    steps: 1,
-    icon: Sprite.pkmn(P.Mudkip),
-    prize: PRIZES_SIMPLE,
-    completedStep: ({ capturedPokemon }) => {
-        const pkmn = Pkmn.get(capturedPokemon);
-        return pkmn.type1 === 'Water' || pkmn.type2 === 'Water';
-    }
-};
-// TODO At least four more
+function catchSpecificType(type, _) {
+    return {
+        title: `Catch a ${type}-type Pokemon`,
+        steps: 1,
+        icon: Sprite.item('premierball'),
+        prize: PRIZES_SIMPLE,
+        completedStep: ({ capturedPokemon }) => {
+            const pkmn = Pkmn.get(capturedPokemon);
+            return pkmn.type1 === type || pkmn.type2 === type;
+        }
+    };
+}
+export const CATCH_BUG = catchSpecificType('Bug', P.Wurmple);
+export const CATCH_DARK = catchSpecificType('Dark', P.Poochyena);
+export const CATCH_ELECTRIC = catchSpecificType('Electric', P.Electrike);
+export const CATCH_FIRE = catchSpecificType('Fire', P.Torchic);
+export const CATCH_FLYING = catchSpecificType('Flying', P.Taillow);
+export const CATCH_GRASS = catchSpecificType('Grass', P.Treecko);
+export const CATCH_NORMAL = catchSpecificType('Normal', P.Zigzagoon);
+export const CATCH_POISON = catchSpecificType('Poison', P.Gulpin);
+export const CATCH_WATER = catchSpecificType('Water', P.Mudkip);
 // Makes it easy to get one at random, also allows for retiring/too soon quests
 // Maybe one day have specially timed research (one week)
 // Maybe one day have advanced research based on number completed
 export const ACTIVE_RESEARCH = [
     'CATCH3', 'CATCHERPIE', 'CATCH_GREAT',
+    'CATCH_BUG', 'CATCH_DARK', 'CATCH_FLYING',
+    'CATCH_NORMAL', 'CATCH_ELECTRIC', 'CATCH_POISON',
     'CATCH_FIRE', 'CATCH_GRASS', 'CATCH_WATER'
 ];
 // export const CATCH_SNOW (location is in function only)

@@ -1200,7 +1200,7 @@ export const BAZAAR = {
         name: 'High Tide Shell Merchant',
         isOpen: (date) => {
             const hours = new Date(date).getUTCHours();
-            // Low
+            // High
             if ((hours >= 3 && hours < 9) || (hours >= 15 && hours < 21)) {
                 return BAZAAR_CLOSED;
             }

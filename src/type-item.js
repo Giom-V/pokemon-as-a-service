@@ -133,6 +133,7 @@ export const tm_Dragon_Breath = 'tm-Dragon Breath';
 export const tm_Egg_Bomb = 'tm-Egg Bomb';
 export const tm_Swift = 'tm-Swift';
 export const tm_Rock_Tomb = 'tm-Rock Tomb';
+export const tm_Focus_Punch = 'tm-Focus Punch';
 export const tm_Shock_Wave = 'tm-Shock Wave';
 export const tm_Overheat = 'tm-Overheat';
 export const tm_Facade = 'tm-Facade';
