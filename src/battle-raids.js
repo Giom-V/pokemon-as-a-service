@@ -869,9 +869,9 @@ class BattleRaids extends PolymerElement {
     this.pokeball = Sprite.item('pokeball')
 
     const legendaryRaidDate = new Date()
-    // Only on July 1st UTC
+    // Only on July 29th UTC
     const supportLegendaryRaid = legendaryRaidDate.getUTCMonth() === 6 &&
-      legendaryRaidDate.getUTCDate() === 1
+      legendaryRaidDate.getUTCDate() === 29
     if (!supportLegendaryRaid) {
       this.$['raid-create-6'].style.display = 'none'
     }
