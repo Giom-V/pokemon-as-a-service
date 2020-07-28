@@ -61,9 +61,10 @@ interface DowseEggDoc {
 exports.dowse = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {hiddenId} = data
+  console.info(`Hidden Id ${hiddenId}`)
   await gameConfigLoad()
 
-  const doc = await db.collection('hiddenItems').doc(hiddenId).get()
+  const doc = await db.collection('hiddenItems').doc(hiddenId.replace('?', '')).get()
   if (doc.exists) {
     const hiddenItem = doc.id;
     const data = doc.data() as DowseItemDoc | DowsePokemonDoc | DowseEggDoc
@@ -73,14 +74,20 @@ exports.dowse = functions.https.onCall(async (data, context) => {
     if (data.noShare) {
       throw new functions.https.HttpsError('failed-precondition', 'There is nothing here.');
     }
-    if (data['item']) {
-      return await foundItem(userId, data as DowseItemDoc, hiddenItem);
-    } else if (data['egg']) {
-      return await foundEgg(userId, data as DowseEggDoc, hiddenItem);
-    } else if (data['encounter']) {
-      return await foundPokemon(userId, data as DowsePokemonDoc, hiddenItem);
-    } else {
-      return await foundHiddenItem(userId, hiddenItem);
+    try {
+      if (data['item']) {
+        return await foundItem(userId, data as DowseItemDoc, hiddenItem);
+      } else if (data['egg']) {
+        return await foundEgg(userId, data as DowseEggDoc, hiddenItem);
+      } else if (data['encounter']) {
+        return await foundPokemon(userId, data as DowsePokemonDoc, hiddenItem);
+      } else {
+        return await foundHiddenItem(userId, hiddenItem);
+      }
+    } catch (e) {
+      return {
+        html: `Error: ${e}`
+      }
     }
   } else {
     console.error('Hidden ID doc', hiddenId, 'does not exist')
@@ -169,8 +176,11 @@ export const LEGENDARY_QUESTS = {
   [Q.REGIROCK]: captureRegirock,
   [Q.REGICE]: captureRegice,
   [Q.REGISTEEL]: captureRegisteel,
-  /*[Q.JIRACHI]: captureJirachi,
-  [Q.DEOXYS]: captureDeoxys,*/
+  [Q.JIRACHI]: captureJirachi,
+  [Q.DEOXYS]: captureDeoxys,
+  [Q.DEOXYS_ATK]: captureDeoxys,
+  [Q.DEOXYS_DEF]: captureDeoxys,
+  [Q.DEOXYS_SPE]: captureDeoxys,
 }
 
 const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: string) => {
@@ -327,10 +337,51 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === Q.RAYQUAZA) {
     return {
-      // TODO Fix Sprite
-      html: `<img src="${Sprite.pkmn(P.Kyogre)}" /><br>
+      html: `<img src="${Sprite.pkmn(P.Rayquaza)}" /><br>
         From the peak of Sky Pillar you see a dragon descending to meet you.
         As it hovers above you, you can feel its breath. It seems drawn to you.`
+    }
+  }
+
+  if (hiddenItem === Q.JIRACHI) {
+    return {
+      html: `<img src="${Sprite.pkmn(P.Jirachi)}" /><br>
+        A shooting star flies overhead. As you begin to make a wish, it stops
+        and descends in front of you. The star unfurls itself to reveal a small
+        being with its three eyes closed. It wakes up and stares at you quietly.`
+    }
+  }
+
+  if (hiddenItem === Q.DEOXYS) {
+    return {
+      html: `<img src="${Sprite.pkmn(P.Deoxys)}" /><br>
+        A burst of light shoots out of the meteorite and a lifeform assembles itself.
+        It looks around at its surroundings with an air of curiosity. It seems to find you
+        to be the most curious.`
+    }
+  }
+
+  if (hiddenItem === Q.DEOXYS_ATK) {
+    return {
+      html: `<img src="${Sprite.pkmn(P.Deoxys_Attack)}" /><br>
+        Through the chaos of its attacks, it stops when it spots you. The
+        lifeform appears to be intimidated by you, and it calms down.`
+    }
+  }
+
+  if (hiddenItem === Q.DEOXYS_DEF) {
+    return {
+      html: `<img src="${Sprite.pkmn(P.Deoxys_Defense)}" /><br>
+        The lifeform's barriers seem impenetrable. Yet, when it sees you nearby,
+        the barriers go away and it seems to await your response.`
+    }
+  }
+
+  if (hiddenItem === Q.DEOXYS_SPE) {
+    return {
+      html: `<img src="${Sprite.pkmn(P.Deoxys_Speed)}" /><br>
+        While others search far and wide for the missing lifeform, it appears to
+        have retreated into the meteorite. It reforms as it detects your presence.`
     }
   }
 
