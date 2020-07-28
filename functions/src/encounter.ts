@@ -130,10 +130,8 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
       list.push('potw-204', 'potw-204') // Pineco
     }
     if ((location.terrain === 'Bay' || location.terrain === 'Beach') && hoenn) {
-      list.push('potw-278', 'potw-278') // Wingull
-      if (location.forecast === 'Snow') {
-        list.push(P.Spheal, P.Spheal)
-      }
+      list.push('potw-278', 'potw-278',
+        P.Spheal, P.Spheal) // Wingull
     }
     if (location.terrain === 'Forest') {
       if (johto) {
@@ -308,9 +306,12 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
     }
     if (location.forecast === 'Thunderstorm') {
       list.push('potw-082', 'potw-082') // Magneton
-    }
-    if (location.forecast === 'Thunderstorm' && location.terrain === 'Rural' && hoenn) {
-      list.push(P.Manectric, P.Manectric)
+      if (hoenn) {
+        if (location.terrain === 'Rural') {
+          list.push(P.Manectric, P.Manectric)
+        }
+        list.push(P.Beldum, P.Beldum)
+      }
     }
     if (location.forecast === 'Cloudy') {
       list.push('potw-055', 'potw-055') // Golduck
@@ -352,10 +353,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
       list.push('potw-119', 'potw-119') // Seaking
     }
     if ((location.terrain === 'Bay' || location.terrain === 'Beach') && hoenn) {
-      list.push('potw-279', 'potw-279') // Pelipper
-      if (location.forecast === 'Snow') {
-        list.push(P.Sealeo, P.Sealeo)
-      }
+      list.push('potw-279', 'potw-279',
+        P.Sealeo, P.Sealeo) // Pelipper
     }
     if (location.terrain === 'Desert') {
       list.push('potw-028', 'potw-028') // Sandslash
@@ -517,6 +516,9 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
     }
     if (location.forecast === 'Thunderstorm') {
       list.push('potw-125', 'potw-125') // Electabuzz
+      if (hoenn) {
+        list.push(P.Metang, P.Metang)
+      }
     }
     if (location.region === 'Africa / Middle East' && hoenn) {
       list.push(P.Camerupt, P.Camerupt)
@@ -547,8 +549,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
         list.push(P.Solrock, P.Solrock)
       }
     }
-    if ((location.terrain === 'Bay' || location.terrain === 'Beach')
-        && location.forecast === 'Snow' && hoenn) {
+    if ((location.terrain === 'Bay' || location.terrain === 'Beach') && hoenn) {
       list.push(P.Walrein, P.Walrein)
     }
     if (location.terrain === 'Desert' && hoenn) {
@@ -617,13 +618,16 @@ const ENCOUNTERS_LEGENDARY = (user: UserDoc, now: Date, location?: LocationDoc) 
     if (location.forecast === 'Sandstorm' && hoenn) {
       list.push(P.Flygon, P.Flygon)
     }
-    if (location.terrain === 'Mountain') {
+    if (location.forecast === 'Thunderstorm' && hoenn) {
+      list.push(P.Metagross, P.Metagross)
+    }
+    if (location.terrain === 'Mountain' && hoenn) {
       list.push(P.Salamence, P.Salamence)
     }
   }
 
   if (user.hiddenItemsFound.includes(CLEAR_BELL)) {
-    list.push(P.Suicune)  // Suicune
+    list.push(P.Suicune)
   }
 
   if (user.hiddenItemsFound.includes(RED_ORB)) {
@@ -1166,24 +1170,27 @@ export const HOLD_ITEMS: {[pid in BadgeId]?: ItemId} = {
   [P.Camerupt]: 'rawst',
   'potw-327': 'chesto',
   'potw-328': 'softsand',
+  [P.Flygon]: 'softsand',
   [P.Cacnea]: 'poisonbarb',
   [P.Cacturne]: 'poisonbarb',
-  'potw-337': 'moonstone',
-  'potw-338': 'sunstone',
+  [P.Lunatone]: 'moonstone',
+  [P.Solrock]: 'sunstone',
   [P.Milotic]: 'mysticwater',
-  'potw-352': 'persim',
-  'potw-353': 'spelltag',
-  'potw-354': 'spelltag',
-  'potw-355': 'spelltag',
-  'potw-356': 'spelltag',
+  [P.Kecleon]: 'persim',
+  [P.Shuppet]: 'spelltag',
+  [P.Banette]: 'spelltag',
+  [P.Duskull]: 'spelltag',
+  [P.Dusclops]: 'spelltag',
   [P.Glalie]: 'nevermeltice',
-  // 'potw-366': 'blueshard',
+  [P.Walrein]: 'blueshard',
   [P.Clamperl]: 'pearl',
   [P.Relicanth]: 'greenshard',
   [P.Luvdisc]: 'heartscale',
-  'potw-373': 'dragonscale',
-  'potw-376': 'metalcoat',
-  'potw-385': 'starpiece',
+  [P.Salamence]: 'dragonscale',
+  [P.Metagross]: 'metalcoat',
+  [P.Latias]: 'souldew',
+  [P.Latios]: 'souldew',
+  [P.Jirachi]: 'starpiece',
 }
 
 export const HOLD_ITEM_RATE = () => 0.05
