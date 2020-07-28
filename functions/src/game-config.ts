@@ -3,15 +3,14 @@ import * as P from './type-pokemon'
 
 const db = admin.firestore();
 
-export const GROUP_BADGE_ID = 101 // Electrode
+export const GROUP_BADGE_ID = 102 // Exeggcute
 
 export const MAIL_BADGES = {
-  'potw-100': 'Voltorb',
-  'potw-101': 'Electrode',
+  'potw-102': 'Exeggcute',
 }
 
 export const BREEDING_CLUB = [
-  P.Meditite, P.Magby
+  P.Growlithe, P.Phanpy, P.Poochyena, P.Zigzagoon,
 ]
 
 let _sudowoodoArray = []

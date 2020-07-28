@@ -4,8 +4,8 @@ admin.initializeApp({
   credential: admin.credential.cert(require('./service-key.json'))
 });
 
-const badge = 'potw-100'
-const hiddemItemId = 'HPWnvlDdBYAPW7oCaDmt'
+const badge = 'potw-102'
+const hiddemItemId = 'kK3pA7fSwWiHqMWnBOk2'
 
 const db = admin.firestore();
 const settings = {timestampsInSnapshots: true};
