@@ -981,7 +981,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   const raid = doc.data() as DbRaid
   if (raid.state !== CREATED && raid.state !== IN_PROGRESS) {
     throw new functions.https.HttpsError('failed-precondition',
-      'Cannot start this raid as it has already started')
+      'Cannot start this raid as it has already started: (' + raid.state + ')')
   }
   if (userId !== raid.host) {
     throw new functions.https.HttpsError('failed-precondition',
@@ -1136,7 +1136,12 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
       await adventureLog.ref.update({raids})
     }
   })
-  await allSettled(adventureLogUpdates)
+  try {
+    await allSettled(adventureLogUpdates)
+  } catch (e) {
+    throw new functions.https.HttpsError('data-loss',
+      `Cannot update adventure logs for players: ${e}`)
+  }
 
   // Determine shinyness for raid boss
   let boss = raid.boss
@@ -1199,7 +1204,8 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
 
   // Post log for everyone
   console.log(prizesMap)
-  await db.collection('raids').doc(raidId).update({
+  try {
+    await db.collection('raids').doc(raidId).update({
     boss,
     log: result.msg.join('\n'),
     matchState: {
@@ -1211,7 +1217,11 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
     result: result.result,
     claimUsers,
     timestampLastUpdated: FieldValue.serverTimestamp(),
-  })
+    })
+  } catch (e) {
+    throw new functions.https.HttpsError('aborted',
+      `Cannot update raid result data: ${e}`)
+  }
 
   return { result }
 })
