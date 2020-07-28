@@ -108,27 +108,29 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   const registeelLocation = randomItem(thunderstormLocations)
   const regiceLocation = randomItem(snowLocations)
   const regirockLocation = randomItem(sandstormLocations)
+  const specialLocationDocPromises: Promise<any>[] = []
   if (feebasLocation) {
-    locationDocPromises.push(
+    specialLocationDocPromises.push(
       db.collection('locations').doc(feebasLocation).update({ feebas: true })
     )
   }
   if (registeelLocation) {
-    locationDocPromises.push(
+    specialLocationDocPromises.push(
       db.collection('locations').doc(registeelLocation).update({ registeel: true })
     )
   }
   if (regiceLocation) {
-    locationDocPromises.push(
+    specialLocationDocPromises.push(
       db.collection('locations').doc(regiceLocation).update({ regice: true })
     )
   }
   if (regirockLocation) {
-    locationDocPromises.push(
+    specialLocationDocPromises.push(
       db.collection('locations').doc(regirockLocation).update({ regirock: true })
     )
   }
   await Promise.all(locationDocPromises)
+  await Promise.all(specialLocationDocPromises)
   // Update forecast in a single doc for cache purposes
   await db.collection('locations').doc('_forecasts').set(locationMap)
 })
