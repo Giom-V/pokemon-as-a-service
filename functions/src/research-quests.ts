@@ -29,6 +29,19 @@ export const accomodateResearch = (
         user.researchCurrent[research]++
       }
     })
+  } else {
+    // Copied code
+    const researchCurrent = {}
+    for (let i = 0; i < MAX_QUESTS; i++) {
+      const newResearchId = getNewResearch(researchCurrent)
+      if (newResearchId) {
+        researchCurrent[newResearchId] = 0 // Init
+      } else {
+        throw new functions.https.HttpsError('deadline-exceeded',
+          'Cannot get any more tasks for you at this time.')
+      }
+    }
+    user.researchCurrent = researchCurrent
   }
   // Pass-through modifier
   // Put in a transaction
