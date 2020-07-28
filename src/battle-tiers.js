@@ -48,7 +48,7 @@ export const BATTLE_TIERS = {
     ],
     'Emerald Cup': [
         P.Sceptile, P.Blaziken, P.Swampert, P.Mightyena, P.Linoone, P.Beautifly,
-        P.Dustox, P.Ludicolo, , P.Swellow, P.Pelipper, P.Gardevoir, P.Masquerain,
+        P.Dustox, P.Ludicolo, P.Shiftry, P.Swellow, P.Pelipper, P.Gardevoir, P.Masquerain,
         P.Breloom, P.Slaking, P.Alakazam, P.Ninjask, P.Shedinja, P.Exploud,
         P.Hariyama, P.Seaking, P.Gyarados, P.Azumarill, P.Golem, P.Nosepass,
         P.Delcatty, P.Crobat, P.Tentacruel, P.Sableye, P.Mawile, P.Aggron,
@@ -63,8 +63,9 @@ export const BATTLE_TIERS = {
         P.Absol, P.Ninetales, P.Raichu, P.Golduck, P.Wobbuffet, P.Xatu,
         P.Girafarig, P.Donphan, P.Pinsir, P.Heracross, P.Rhydon, P.Glalie,
         P.Walrein, P.Huntail, P.Gorebyss, P.Relicanth, P.Corsola, P.Lanturn,
-        P.Luvdisc, P.Kingdra, P.Salamence, /*P.Metagross,*/ P.Regirock, P.Regice,
-        P.Registeel, P.Latias, P.Latios, P.Kyogre, P.Groudon,
+        P.Luvdisc, P.Kingdra, P.Salamence, P.Metagross, P.Regirock, P.Regice,
+        P.Registeel, P.Latias, P.Latios, P.Kyogre, P.Groudon, P.Rayquaza,
+        P.Jirachi, P.Deoxys
     ],
     'Tiny Cup': [
         'potw-001', 'potw-004', 'potw-007', 'potw-010', 'potw-013', 'potw-016', 'potw-019', 'potw-021',

@@ -49,14 +49,14 @@ export const BATTLE_TIERS = {
     ],
     'Emerald Cup': [
       P.Sceptile, P.Blaziken, P.Swampert, P.Mightyena, P.Linoone, P.Beautifly,
-      P.Dustox, P.Ludicolo,, P.Swellow, P.Pelipper, P.Gardevoir, P.Masquerain,
+      P.Dustox, P.Ludicolo, P.Shiftry, P.Swellow, P.Pelipper, P.Gardevoir, P.Masquerain,
       P.Breloom, P.Slaking, P.Alakazam, P.Ninjask, P.Shedinja, P.Exploud,
       P.Hariyama, P.Seaking, P.Gyarados, P.Azumarill, P.Golem, P.Nosepass,
       P.Delcatty, P.Crobat, P.Tentacruel, P.Sableye, P.Mawile, P.Aggron,
       P.Machamp, P.Medicham, P.Manectric, P.Plusle, P.Minun, P.Magneton,
       P.Electrode, P.Volbeat, P.Illumise, P.Vileplume, P.Bellossom, P.Dodrio,
       P.Roselia, P.Swalot, P.Sharpedo, P.Wailord, P.Camerupt, P.Magcargo,
-      P.Torkoal, P.Muk, P.Weezing, P.Grumpig, P.Sandslash, /* P.Spinda, */
+      P.Torkoal, P.Muk, P.Weezing, P.Grumpig, P.Sandslash, P.Spinda,
       P.Skarmory, P.Flygon, P.Cacturne, P.Altaria, P.Zangoose, P.Seviper,
       P.Lunatone, P.Solrock, P.Whiscash, P.Crawdaunt, P.Claydol,
       P.Cradily, P.Armaldo, P.Wigglytuff, P.Milotic, P.Castform,
@@ -64,9 +64,9 @@ export const BATTLE_TIERS = {
       P.Absol, P.Ninetales, P.Raichu, P.Golduck, P.Wobbuffet, P.Xatu,
       P.Girafarig, P.Donphan, P.Pinsir, P.Heracross, P.Rhydon, P.Glalie,
       P.Walrein, P.Huntail, P.Gorebyss, P.Relicanth, P.Corsola, P.Lanturn,
-      P.Luvdisc, P.Kingdra, P.Salamence, /*P.Metagross,*/ P.Regirock, P.Regice,
-      P.Registeel, P.Latias, P.Latios, P.Kyogre, P.Groudon, /*P.Rayquaza, */
-      /* P.Jirachi, P.Deoxys */
+      P.Luvdisc, P.Kingdra, P.Salamence, P.Metagross, P.Regirock, P.Regice,
+      P.Registeel, P.Latias, P.Latios, P.Kyogre, P.Groudon, P.Rayquaza,
+      P.Jirachi, P.Deoxys
     ],
     'Tiny Cup': [
       'potw-001', 'potw-004', 'potw-007', 'potw-010', 'potw-013', 'potw-016', 'potw-019', 'potw-021',
