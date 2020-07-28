@@ -401,8 +401,7 @@ export const datastore: PokemonData = {
     ],
     "speed": 70,
     "eggBase": "potw-010",
-    "novelMoves": [
-      ['Electroweb', 'Confusion'] // Hidden var0,
+    "novelMoves": [[],
       ['Electroweb']
     ]
   },
@@ -4567,6 +4566,9 @@ export const datastore: PokemonData = {
       'Iron Defense',
       'Agility',
       'Flatter',
+    ],
+    novelMoves: [[],
+      ['Flamethrower', 'Thunderbolt', 'Ice Beam']
     ],
     "spDefense": 100,
     "spAttack": 100,
@@ -9216,7 +9218,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Calm Mind',
     ]
-  },/*
+  },
   // https://bulbapedia.bulbagarden.net/wiki/Spinda_(Pok%C3%A9mon)#Sprites
   'potw-327': {
     species: 'Spinda',
@@ -9248,8 +9250,11 @@ export const datastore: PokemonData = {
       'Metronome',
       'Hypnosis',
       'Calm Mind',
-    ]
-  },*/
+    ],
+    novelMoves: [[],
+      ['Ice Punch'],
+    ],
+  },
   'potw-328': {
     species: 'Trapinch',
     type1: 'Ground',
@@ -10434,7 +10439,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Dragon Dance',
     ]
-  },/*
+  },
   'potw-374': {
     species: 'Beldum',
     type1: 'Steel', type2: 'Psychic',
@@ -10508,7 +10513,7 @@ export const datastore: PokemonData = {
       'Iron Defense',
       'Agility',
     ]
-  },*/
+  },
   'potw-377': {
     species: 'Regirock',
     type1: 'Rock',
@@ -10707,7 +10712,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Bulk Up',
     ]
-  },/*
+  },
   'potw-384': {
     species: 'Rayquaza',
     type1: 'Dragon', type2: 'Flying',
@@ -10836,7 +10841,10 @@ export const datastore: PokemonData = {
       'Calm Mind',
       'Iron Defense',
       'Agility',
-    ]
+    ],
+    novelMoves: [[],
+      ['Focus Blast']
+    ],
   },
   'potw-386-defense': {
     species: 'Deoxys',
@@ -10870,7 +10878,10 @@ export const datastore: PokemonData = {
       'Calm Mind',
       'Iron Defense',
       'Agility',
-    ]
+    ],
+    novelMoves: [[],
+      ['Energy Ball']
+    ],
   },
   'potw-386-speed': {
     species: 'Deoxys',
@@ -10904,17 +10915,24 @@ export const datastore: PokemonData = {
       'Calm Mind',
       'Iron Defense',
       'Agility',
-    ]
+    ],
+    novelMoves: [[],
+      ['Thunderbolt']
+    ],
   },
-  */
 }
 
 // Handle additional forms
+// Unown
 for (let i = 97; i <= 122; i++) {
   datastore[`potw-201-${String.fromCharCode(i)}`] = datastore['potw-201']
 }
 datastore['potw-201-!'] = datastore['potw-201']
 datastore['potw-201-?'] = datastore['potw-201']
+// Spinda
+for (let i = 97; i <= 97; i++) { // Spinda (A)
+  datastore[`potw-327-${String.fromCharCode(i)}`] = datastore['potw-327']
+}
 
 export const get = (id: string) => {
   const badge = Badge.toBadge(id.trim())
@@ -10922,9 +10940,9 @@ export const get = (id: string) => {
   if (!(lookup in datastore)) return undefined
   const baseDoc = {...datastore[lookup]} // Clone
   if (badge.variant) {
-    if (baseDoc.novelMoves && Array.isArray(baseDoc.move)) {
+    if (baseDoc.novelMoves && baseDoc.novelMoves[badge.variant] && Array.isArray(baseDoc.move)) {
       baseDoc.move = [...baseDoc.move, ...baseDoc.novelMoves[badge.variant]]
-    } else if (baseDoc.novelMoves && typeof baseDoc.move === 'string') {
+    } else if (baseDoc.novelMoves && baseDoc.novelMoves[badge.variant] && typeof baseDoc.move === 'string') {
       baseDoc.move = [baseDoc.move, ...baseDoc.novelMoves[badge.variant]]
     } else {
       console.warn('No novel moves for', id)
