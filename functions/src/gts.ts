@@ -237,6 +237,10 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', `Pokemon requires a speciesId`)
   }
 
+  if (!Pkmn.get(speciesId)) {
+    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${speciesId} does not exist`)
+  }
+
   if (!Pkmn.get(lookingForId)) {
     console.error('Looking for error')
     throw new functions.https.HttpsError('invalid-argument', `Pokemon ${lookingForId} does not exist`)
