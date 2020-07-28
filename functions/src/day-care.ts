@@ -118,7 +118,7 @@ type ItemMap = {
 
 const DAY_S = 60 * 60 * 24
 const WEEK_S = DAY_S * 7
-const COOLDOWN_S = 60 * 60 * 1 // 1 Hour
+const COOLDOWN_MS = 1000 * 60 * 60 * 1 // 1 Hour
 
 const typeItemEffect = (type: Type) => {
   return (speciesId) => {
@@ -298,9 +298,9 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     const userDoc = await transaction.get(userRef)
     const {lastDayCareDate} = userDoc.data() as UserDoc
     if (lastDayCareDate) {
-      const timeDiff = new Date().getTime()/1000 - lastDayCareDate
-      const minutes = Math.ceil((COOLDOWN_S - timeDiff) / 60) // Seconds -> minutes
-      if (timeDiff < COOLDOWN_S) {
+      const timeDiff = Date.now() - lastDayCareDate
+      const minutes = Math.ceil((COOLDOWN_MS - timeDiff) / 1000 / 60) // ms -> min
+      if (timeDiff < COOLDOWN_MS) {
         throw new functions.https.HttpsError('failed-precondition', 
           `You've been playing too much. Try again later: ${minutes} minutes difference.`)
       }
