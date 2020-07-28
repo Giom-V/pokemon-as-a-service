@@ -30,11 +30,15 @@ export async function captureRegice(quest: PokemonQuestArgs): Promise<OptCapt | 
       html: 'You have reached the top of the temple, but you will need a way to burrow into it.'
     }
   }
-  if (!location.regice && location.forecast === 'Snow') {
+  if (location && !location.regice && location.forecast === 'Snow') {
     return {
       html: 'You feel an earthquake around you as the snow quietly falls. Nothing seems to happen after that. The temple is empty.'
     }
-  } else if (!location.regice) {
+  } else if (location && !location.regice) {
+    return {
+      html: 'You feel an earthquake around you. Nothing seems to happen after that.'
+    }
+  } else if (!location) {
     return {
       html: 'You feel an earthquake around you. Nothing seems to happen after that.'
     }
@@ -74,11 +78,15 @@ export function captureRegirock(quest: PokemonQuestArgs): OptCapt | void {
       html: 'You have reached the top of the temple, but you will need a way to burrow into it.'
     }
   }
-  if (!location.regirock && location.forecast === 'Sandstorm') {
+  if (location && !location.regirock && location.forecast === 'Sandstorm') {
     return {
       html: 'You feel an earthquake around you as the sand blows past. Nothing seems to happen after that. The temple is empty.'
     }
-  } else if (!location.regirock) {
+  } else if (location && !location.regirock) {
+    return {
+      html: 'You feel an earthquake around you. Nothing seems to happen after that.'
+    }
+  } else if (!location) {
     return {
       html: 'You feel an earthquake around you. Nothing seems to happen after that.'
     }
@@ -117,11 +125,15 @@ export function captureRegisteel(quest: PokemonQuestArgs): OptCapt | void {
       html: 'You have reached the top of the temple, but you will need a way to burrow into it.'
     }
   }
-  if (!location.registeel && location.forecast === 'Thunderstorm') {
+  if (location && !location.registeel && location.forecast === 'Thunderstorm') {
     return {
       html: 'You feel an earthquake around you as the storm cracks and wails. Nothing seems to happen after that. The temple is empty.'
     }
-  } else if (!location.registeel) {
+  } else if (location && !location.registeel) {
+    return {
+      html: 'You feel an earthquake around you. Nothing seems to happen after that.'
+    }
+  } else if (!location) {
     return {
       html: 'You feel an earthquake around you. Nothing seems to happen after that.'
     }
@@ -256,19 +268,17 @@ export function captureRayquaza(quest: PokemonQuestArgs): OptCapt | void {
       html: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the bright sun!'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, P.Glalie) ||
-      !Badge.containsExactSpecies(currentBadges, P.Castform_Snowy)
-  ) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Glalie)) {
     return {
       html: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the snow!'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Flygon))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Flygon)) {
     return {
       html: 'Professor Birch has said Pokemon can be found in many weather conditions, even in a sandstorm!'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Altaria))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Altaria)) {
     return {
       html: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the fog!'
     }
@@ -317,71 +327,71 @@ export function captureJirachi(quest: PokemonQuestArgs): OptCapt | void {
       html: 'Professor Birch has a secret task, but wants to get to know you better first.'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Milotic))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Milotic)) {
     return {
       html: 'Professor Birch has spoken at length about the most beautiful Pokemon in the world.'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Gorebyss))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Gorebyss)) {
     return {
       html: 'Professor Birch has said a scale at the bottom of the sea may make a certain Pokemon evolve!'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Pelipper))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Pelipper)) {
     return {
       html: 'People all over the world like to make wishes, even at the beach!'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Aggron))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Aggron)) {
     return {
       html: 'People all over the world like to make wishes, even in the mountains!'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Tropius))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Tropius)) {
     return {
       html: 'People all over the world like to make wishes, even in tropical climates!'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Mightyena))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Mightyena)) {
     return {
       html: 'People all over the world like to make wishes, even in rural areas!'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Cacturne))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Cacturne)) {
     return {
       html: 'People all over the world like to make wishes, even in the desert!'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Roselia))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Roselia)) {
     return {
       html: 'People all over the world like to make wishes, even in grassy lands!'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Breloom))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Breloom)) {
     return {
       html: 'People all over the world like to make wishes, even in the forest!'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Swalot))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Swalot)) {
     return {
       html: 'People all over the world like to make wishes, even in cities!'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Slaking))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Slaking)) {
     return {
       html: 'People all over the world like to make wishes, even in the rainforest!'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Wailord))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Wailord)) {
     return {
       html: 'People all over the world like to make wishes, even alongside the ocean!'
     }
   }
-  /*if (!currentBadges.includes(P.Rayquaza))) {
+  if (!currentBadges.includes(P.Rayquaza)) {
     return {
       html: 'Professor Birch has said spoken about a Pokemon at the top of a large pillar in the sky!'
     }
-  }*/
+  }
 }
 
 export function captureDeoxys(quest: PokemonQuestArgs): OptCapt | void {
@@ -396,14 +406,14 @@ export function captureDeoxys(quest: PokemonQuestArgs): OptCapt | void {
       html: 'Professor Birch has a secret task, but wants to ensure you can handle the challenge.'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Lunatone))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Lunatone)) {
     return {
       html: 'Astronomers have looked up at the moon in wonder for centuries.'
     }
   }
-  if (!Badge.containsExactSpecies(currentBadges, (P.Solrock))) {
+  if (!Badge.containsExactSpecies(currentBadges, P.Solrock)) {
     return {
-      html: 'Astronomers have long looked at the many stars in the sky in wonder.'
+      html: 'Astronomers have long looked at the many stars in the sky in wonder. They are billions of suns.'
     }
   }
   if (!Badge.containsExactSpecies(currentBadges, (P.Huntail))) {
@@ -451,9 +461,9 @@ export function captureDeoxys(quest: PokemonQuestArgs): OptCapt | void {
       html: 'Sightings of meteorites have been reported all over the world, even in Australia and New Zealand!'
     }
   }
-  /*if (!currentBadges.includes(P.Rayquaza))) {
+  if (!currentBadges.includes(P.Rayquaza)) {
     return {
       html: 'Professor Birch has said spoken about a Pokemon at the top of a large pillar in the sky!'
     }
-  }*/
+  }
 }

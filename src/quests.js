@@ -24,8 +24,8 @@ export const DEOXYS = 'Xv1vMdFBFFqitJNgmPrU';
 export const DEOXYS_ATK = 'BillPRwi517H2SsXdXk6';
 export const DEOXYS_DEF = 'aCSab2jD3CkpIKUqmMp7';
 export const DEOXYS_SPE = 'xdDzQkmHNctK2tLbGwd7';
-export const REGICE = 'ggJHm8iE2YI0bxlyXxjo';
 export const REGIROCK = '4rIca77rI58p349pgWEK';
+export const REGICE = 'ggJHm8iE2YI0bxlyXxjo';
 export const REGISTEEL = 'u77F1gEHfRe5kbMN5hP5';
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18';
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9';
@@ -86,6 +86,51 @@ export const LEGENDARY_ITEM_QUESTS = [{
         badge: 'potw-item-blueorb',
         title: 'The Legend of the Blue ORb',
         hint: ['A trainer may give you a Blue Orb if you prove yourself. What does it do?']
+    }, {
+        docId: REGIROCK,
+        badge: 'potw-encounter-regir',
+        title: 'Rocky Cavern',
+        hint: ['A rocky cavern is rumored to appear in the midst of a sandstorm.']
+    }, {
+        docId: REGICE,
+        badge: 'potw-encounter-regii',
+        title: 'Icy Cavern',
+        hint: ['The mirage of an ice cave is said to show up in the snow.']
+    }, {
+        docId: REGISTEEL,
+        badge: 'potw-encounter-regis',
+        title: 'Iron Cavern',
+        hint: ['Intimidating bolts of lightning are said to strike a cave made of metal.']
+    }, {
+        docId: RAYQUAZA,
+        badge: 'potw-encounter-skypillar',
+        title: 'Entering Sky Pillar',
+        hint: ['There is a pillar that appears to touch the sky while in the middle of the ocean. Who built it?']
+    }, {
+        docId: JIRACHI,
+        badge: 'potw-encounter-wish',
+        title: 'Wishing Star',
+        hint: ['Professor Birch has spoken about shooting stars at night and a comet that comes once a millennium!']
+    }, {
+        docId: DEOXYS,
+        badge: 'potw-encounter-meteorite',
+        title: 'A strange lifeform',
+        hint: ['A strange lifeform has been identified in the middle of a meteorite from outer space!']
+    }, {
+        docId: DEOXYS_ATK,
+        badge: 'potw-encounter-meteorite',
+        title: 'The strange lifeform attacks!',
+        hint: ['The strange lifeform is growing to an intimidating size!']
+    }, {
+        docId: DEOXYS_DEF,
+        badge: 'potw-encounter-meteorite',
+        title: 'The strange lifeform protects!',
+        hint: ['Attempts to subdue the lifeform are being nullified with its shielding!']
+    }, {
+        docId: DEOXYS_SPE,
+        badge: 'potw-encounter-meteorite',
+        title: 'The strange lifeform vanishes!',
+        hint: ['During the encounter with the lifeform, it has quickly vanished into the unknown!']
     }];
 export const POKEDEX_QUESTS = [{
         docId: CATCH_CHARM_RBY,
@@ -104,7 +149,7 @@ export const POKEDEX_QUESTS = [{
         hint: ['You will receive this charm when you have registered every Pokemon in your Pokedex.']
     }];
 export const GLOBAL_QUESTS = [{
-        docId: 'unavailable',
+        docId: 'available',
         badge: 'potw-151-shiny',
         title: 'Shiny Mew Raids',
         count: 750000,
