@@ -50,9 +50,10 @@ import {execute, ExecuteLog,
   PRIZES_TREASURE, PRIZES_RAIDS_1, PRIZES_RAIDS_2,
 } from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
-import {captureMewtwo} from './dowsing-machine.utils'
+import {PokemonQuestArgs} from './dowsing-machine.utils'
 import { violatesSpeciesClause, violatesRoomSize } from './battle-raid.utils';
 import { ITEMS } from './items-list';
+import { captureDeoxys } from './secret-quests';
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 
@@ -75,6 +76,8 @@ const bosses: RaidBoss[][] = [
     species: `${P.Kabuto}-var2`
   }, {
     species: `${P.Pikachu}-var1`
+  }, {
+    species: `${P.Zubat}-var1`
   }],
   /* 2-Star */
   [{
@@ -89,6 +92,10 @@ const bosses: RaidBoss[][] = [
     species: `${P.Kabuto}-var2`
   }, {
     species: `${P.Pikachu}-var1`,
+  }, {
+    species: `${P.Meowth}-var1`
+  }, {
+    species: `${P.Spinda}-a-var1`
   }],
   /* 3-Star */
   [{
@@ -101,6 +108,8 @@ const bosses: RaidBoss[][] = [
     species: `${P.Cradily}-var1`,
   }, {
     species: `${P.Armaldo}-var1`,
+  }, {
+    species: `${P.Spinda}-a-var1`
   }],
   /* 4-Star */
   [{
@@ -125,13 +134,17 @@ const bosses: RaidBoss[][] = [
     species: `${P.Entei}-var2`
   }, {
     species: `${P.Suicune}-var2`
-  },/* {
+  }, { // Deoxys! :O
+    species: `${P.Deoxys_Attack}-var1`
+  }, {
+    species: `${P.Deoxys_Defense}-var1`
+  }, /* {
     species: 'potw-010', // Caterpie
     novelMoves: ['Electroweb']
   } */],
   /* 6-Star */
   [{
-    species: `${P.Mewtwo}-shiny-var1`
+    species: `${P.Mew}-shiny-var1`
   }]
 ]
 
@@ -290,7 +303,9 @@ const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
 }
 
 const bossConstraints = {
-  // [`${P.Mewtwo}-shiny-var1`]: captureMewtwo
+  [`${P.Deoxys_Attack}-var1`]: captureDeoxys,
+  [`${P.Deoxys_Defense}-var1`]: captureDeoxys,
+  [`${P.Deoxys_Speed}-var1`]: captureDeoxys,
 }
 
 const getRaidBoss = (rating: number, location: LocationDoc, charms: string[]): RaidBoss => {
@@ -345,9 +360,9 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     }
   } else {
     const legendaryRaidDate = new Date()
-    // Only on July 1st UTC
+    // Only on July 29th UTC
     const supportLegendaryRaid = legendaryRaidDate.getUTCMonth() === 6 &&
-      legendaryRaidDate.getUTCDate() === 1
+      legendaryRaidDate.getUTCDate() === 29
     const maxRaidRating = supportLegendaryRaid ? 6 : 5
     if (rating < 1 || rating > maxRaidRating) {
       throw new functions.https.HttpsError('failed-precondition',
@@ -613,8 +628,28 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
 
   if (bossConstraints[raid.boss]) {
     // Check eligibility
-    const userJoin = new Date(user.lastPokeball['_seconds'] * 1000)
-    const notEligible = bossConstraints[raid.boss](userJoin, user.currentBadges, userId)
+    const {lastPokeball} = user
+    const locationDoc = await db.collection('locations').doc(raid.location).get()
+    const location = locationDoc.data() as LocationDoc
+    const userJoin = (() => {
+      if (lastPokeball['toMillis']) {
+        return lastPokeball['toMillis']()
+      }
+      console.info('lastPokeball not a timestamp', lastPokeball)
+      return lastPokeball
+    })()
+    const questArgs: PokemonQuestArgs = {
+      battleStadiumRecord: user.battleStadiumRecord,
+      currentBadges: user.currentBadges as P.BadgeId[],
+      hiddenItemsFound: user.hiddenItemsFound,
+      id: '', // Don't need this
+      items: user.items,
+      location,
+      raidsWon: user.raidsWon,
+      researchCompleted: user.researchCompleted,
+      userJoinedDate: userJoin,
+    }
+    const notEligible = bossConstraints[raid.boss](questArgs)
     if (notEligible) {
       throw new functions.https.HttpsError('failed-precondition',
         notEligible.html)
