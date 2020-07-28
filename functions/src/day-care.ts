@@ -319,7 +319,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     }
   }
 
-  // Grab the last player's Pokemon to use as the mother (sans-Ditto)
+  // Grab the last player's Pokemon to use as the mother (or father if it's a Ditto)
   const querySnapshot = await db.collection('dayCare')
     .orderBy('timestamp', 'desc')
     .limit(1)
