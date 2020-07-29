@@ -249,8 +249,9 @@ class MyPokedex extends PolymerElement {
     const variantsSet = new Set()
     for (const badgeId of currentBadges) {
       const badge = Badge.toBadge(badgeId)
+      badge.shiny = false
       if (badge.variant) {
-        variantsSet.add(`${Badge.toSimpleString(badgeId)}-var${badge.variant}`)
+        variantsSet.add(`${Badge.toString(badge)}`)
       }
     }
     this.$['count-variants'].innerText = variantsSet.size
@@ -319,13 +320,16 @@ class MyPokedex extends PolymerElement {
         this.$['total-kanto'].innerText = TOTAL[1]
         this.$['total-johto'].innerText = TOTAL[2]
         this.$['total-hoenn'].innerText = TOTAL[3]
-        SHINY_LIST_ALL.forEach(badge => {
-          const id = Badge.toBadge(badge).id.toString().padStart(3, '0')
+        SHINY_LIST_ALL.forEach(badgeId => {
+          const badge = Badge.toBadge(badgeId)
+          const id = badge.id.toString().padStart(3, '0')
           window.requestAnimationFrame(() => {
-            this.$[`card`].querySelector(`#badge-${badge} img`).src =
-                Sprite.pkmn(`potw-${id}`)
-            this.$[`card`].querySelector(`#badge-${badge}`)
-              .classList.remove('invalid')
+            const cardImg = this.$[`card`].querySelector(`#badge-${badgeId} img`)
+            if (cardImg) {
+              cardImg.src = Sprite.pkmn(`potw-${id}`)
+              this.$[`card`].querySelector(`#badge-${badgeId}`)
+                .classList.remove('invalid')
+            }
           })
         })
       }
