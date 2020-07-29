@@ -171,27 +171,6 @@ class TrainerCard extends PolymerElement {
     this.docPercent = Math.ceil(this.docSize / 1024 * 100)
     this.settings = data.settings
     this.userLocation = data.location || DEFAULT_LOCATION
-    if (!this.settings) return;
-
-    if (this.settings.union) {
-      this.$['union'].checked = this.settings.union
-    }
-
-    if (this.settings.pokeindex) {
-      this.$['pokeindex'].checked = this.settings.pokeindex
-    }
-
-    if (this.settings.disableRealtime) {
-      this.$['disableRealtime'].checked = this.settings.disableRealtime
-    }
-
-    if (this.settings.disableSyncTeams) {
-      this.$['disableSyncTeams'].checked = this.settings.disableSyncTeams
-    }
-
-    if (this.settings.flagSearch2) {
-      this.$['flag-search2'].checked = this.settings.flagSearch2
-    }
 
     // Populate dropdown menu
     if (!this.locations.length) {
@@ -228,6 +207,28 @@ class TrainerCard extends PolymerElement {
             this.$['user-location-weather'].innerHTML = `Error in transit: ${e}.`
           })
       })
+    }
+
+    if (!this.settings) return;
+
+    if (this.settings.union) {
+      this.$['union'].checked = this.settings.union
+    }
+
+    if (this.settings.pokeindex) {
+      this.$['pokeindex'].checked = this.settings.pokeindex
+    }
+
+    if (this.settings.disableRealtime) {
+      this.$['disableRealtime'].checked = this.settings.disableRealtime
+    }
+
+    if (this.settings.disableSyncTeams) {
+      this.$['disableSyncTeams'].checked = this.settings.disableSyncTeams
+    }
+
+    if (this.settings.flagSearch2) {
+      this.$['flag-search2'].checked = this.settings.flagSearch2
     }
 
     if (this.settings.trainerClass) {

@@ -712,9 +712,11 @@ class MyApp extends PolymerElement {
             }
           }
         })
+        break;
       }
       case 'hiddenItem': {
         await db.collection('hiddenItems').doc(key).set(data)
+        break;
       }
     }
     console.log('Data population for', style)
