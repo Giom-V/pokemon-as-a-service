@@ -134,11 +134,7 @@ const bosses: RaidBoss[][] = [
     species: `${P.Entei}-var2`
   }, {
     species: `${P.Suicune}-var2`
-  }, { // Deoxys! :O
-    species: `${P.Deoxys_Attack}-var1`
-  }, {
-    species: `${P.Deoxys_Defense}-var1`
-  }, /* {
+  },/* {
     species: 'potw-010', // Caterpie
     novelMoves: ['Electroweb']
   } */],
@@ -308,7 +304,7 @@ const bossConstraints = {
   [`${P.Deoxys_Speed}-var1`]: captureDeoxys,
 }
 
-const getRaidBoss = (rating: number, location: LocationDoc, charms: string[]): RaidBoss => {
+const getRaidBoss = (rating: number, location: LocationDoc, charms: string[], questArgs: PokemonQuestArgs): RaidBoss => {
   const allBosses = [...bosses[rating]]
   const johto = charms.includes(CATCH_CHARM_RBY)
   const hoenn = charms.includes(CATCH_CHARM_GSC)
@@ -320,6 +316,13 @@ const getRaidBoss = (rating: number, location: LocationDoc, charms: string[]): R
   }
   if (rating >= 3 && rating <= 4 && hoenn) {
     allBosses.push(...terrainBoss[location.terrain])
+  }
+  if (rating === 5 && !captureDeoxys(questArgs)) {
+    allBosses.push( { // Deoxys! :O
+      species: `${P.Deoxys_Attack}-var1`
+    }, {
+      species: `${P.Deoxys_Defense}-var1`
+    })
   }
   if (!allBosses || !allBosses.length) {
     console.error(`Error trying to get bosses for a ${rating}-star raid`)
@@ -384,7 +387,27 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   const hostLocation = hostData.location || 'US-MTV'
   const locationDoc = await db.collection('locations').doc(hostLocation).get()
   const location = locationDoc.data() as LocationDoc
-  const boss = getRaidBoss(rating, location, hostData.hiddenItemsFound)
+  // Check eligibility
+  const {lastPokeball} = hostData
+  const userJoin = (() => {
+    if (lastPokeball['toMillis']) {
+      return lastPokeball['toMillis']()
+    }
+    console.info('lastPokeball not a timestamp', lastPokeball)
+    return lastPokeball
+  })()
+  const questArgs: PokemonQuestArgs = {
+    battleStadiumRecord: hostData.battleStadiumRecord,
+    currentBadges: hostData.currentBadges as P.BadgeId[],
+    hiddenItemsFound: hostData.hiddenItemsFound,
+    id: '', // Don't need this
+    items: hostData.items,
+    location,
+    raidsWon: hostData.raidsWon,
+    researchCompleted: hostData.researchCompleted,
+    userJoinedDate: userJoin,
+  }
+  const boss = getRaidBoss(rating, location, hostData.hiddenItemsFound, questArgs)
   if (!boss || !boss.species) {
     throw new functions.https.HttpsError('out-of-range',
       `Unable to get a raid boss for a ${rating}-star raid. ` +
@@ -544,16 +567,38 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
   // Reselect boss
   const {boss, locationWeather} = raid
   // Get player current location
-  const hostLocation = user.data().location || 'US-MTV'
+  const hostData = user.data() as UserDoc
+  const hostLocation = hostData.location || 'US-MTV'
   const locationDoc = await db.collection('locations').doc(hostLocation).get()
   const location = locationDoc.data() as LocationDoc
   location.forecast = locationWeather // Static weather
+  // Check eligibility
+  const {lastPokeball} = hostData
+  const userJoin = (() => {
+    if (lastPokeball['toMillis']) {
+      return lastPokeball['toMillis']()
+    }
+    console.info('lastPokeball not a timestamp', lastPokeball)
+    return lastPokeball
+  })()
+  const questArgs: PokemonQuestArgs = {
+    battleStadiumRecord: hostData.battleStadiumRecord,
+    currentBadges: hostData.currentBadges as P.BadgeId[],
+    hiddenItemsFound: hostData.hiddenItemsFound,
+    id: '', // Don't need this
+    items: hostData.items,
+    location,
+    raidsWon: hostData.raidsWon,
+    researchCompleted: hostData.researchCompleted,
+    userJoinedDate: userJoin,
+  }
+
   const newboss = (() => {
     let nextBoss: RaidBoss = {
       species: boss
     }
     while (nextBoss.species === boss) {
-      nextBoss = getRaidBoss(raid.rating, location, user.data().hiddenItemsFound)
+      nextBoss = getRaidBoss(raid.rating, location, user.data().hiddenItemsFound, questArgs)
     }
     return nextBoss
   })()
