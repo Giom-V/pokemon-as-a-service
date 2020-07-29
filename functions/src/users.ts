@@ -365,16 +365,18 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
     const {ldap, hiddenItemsFound} = user.data()
     const getShinyCharm =
       kanto.length === 151 &&
-      johto.length === 100
+      johto.length === 100 &&
+      hoenn.length === 135
+
     // Shiny Charm Check
-    if (getShinyCharm && !hiddenItemsFound.includes(SHINY_CHARM)
-    ) {
+    if (getShinyCharm && !hiddenItemsFound.includes(SHINY_CHARM)) {
       hiddenItemsFound.push(SHINY_CHARM)
       console.log(`Gave a shiny charm to ${ldap}@ ${userId}`)
     } else if (!getShinyCharm && hiddenItemsFound.includes(SHINY_CHARM)) {
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(SHINY_CHARM), 1)
       console.log(`Removed a shiny charm from ${ldap}@ ${userId}`)
     }
+
     // Catch Charm Check RBY -> GSC
     if (kanto.length >= 60 && !hiddenItemsFound.includes(CATCH_CHARM_RBY)) {
       hiddenItemsFound.push(CATCH_CHARM_RBY)
@@ -383,6 +385,7 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(CATCH_CHARM_RBY), 1)
       console.log(`Removed a RED catch charm from ${ldap}@ ${userId}`)
     }
+
     // Catch Charm Check GSC -> RSE
     if (johto.length >= 40 && !hiddenItemsFound.includes(CATCH_CHARM_GSC)) {
       hiddenItemsFound.push(CATCH_CHARM_GSC)
@@ -391,6 +394,7 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(CATCH_CHARM_GSC), 1)
       console.log(`Removed a GSC catch charm from ${ldap}@ ${userId}`)
     }
+
     // Update DB
     await transaction.update(userDoc.ref, {
       hiddenItemsFound,

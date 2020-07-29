@@ -52,6 +52,7 @@ interface Condition {
   pokedex: {
     kanto: number
     johto: number
+    hoenn: number
   }
 }
 
@@ -205,6 +206,13 @@ export const ONEP_ACHIEVEMENTS: Achivement[] = [{
     return pokedex.johto >= 100
   },
   hint: ['Professor Elm wants you to find all the Pokemon in Johto'],
+}, {
+  badge: 'potw-dex-hoenn',
+  title: `Birch's Evaluation`,
+  condition: ({pokedex}) => {
+    return pokedex.hoenn >= 135
+  },
+  hint: ['Professor Birch wants you to find all the Pokemon in Hoenn'],
 }, {
   badge: 'potw-201-a',
   title: 'The Mysterious Ways of the Unown',

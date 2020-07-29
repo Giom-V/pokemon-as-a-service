@@ -137,6 +137,9 @@ async function listMajors(auth) {
       if (pokedex && pokedex.johto === 100) {
         ldapList.add('potw-dex-johto')
       }
+      if (pokedex && pokedex.johto === 135) {
+        ldapList.add('potw-dex-hoenn')
+      }
 
       // Each cell cannot be more than 50K chars (5000 Pkmn?)
       csv.push([
