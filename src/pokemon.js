@@ -10898,10 +10898,17 @@ for (let i = 97; i <= 97; i++) { // Spinda (A)
 }
 export const get = (id) => {
     const badge = Badge.toBadge(id.trim());
-    const lookup = Badge.toSimpleString(id.trim());
-    if (!(lookup in datastore))
-        return undefined;
-    const baseDoc = Object.assign({}, datastore[lookup]); // Clone
+    const simpleId = Badge.toSimpleString(id.trim());
+    const lookupId = `${simpleId}-${badge.form}`;
+    const baseDoc = (() => {
+        if (!(lookupId in datastore)) {
+            if (!(simpleId in datastore)) {
+                return undefined;
+            }
+            return Object.assign({}, datastore[simpleId]);
+        }
+        return Object.assign({}, datastore[lookupId]);
+    })();
     if (badge.variant) {
         if (baseDoc.novelMoves && baseDoc.novelMoves[badge.variant] && Array.isArray(baseDoc.move)) {
             baseDoc.move = [...baseDoc.move, ...baseDoc.novelMoves[badge.variant]];
