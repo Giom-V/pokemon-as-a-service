@@ -403,7 +403,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     id: '', // Don't need this
     items: hostData.items,
     location,
-    raidsWon: hostData.raidsWon,
+    raidRecord: hostData.raidRecord,
     researchCompleted: hostData.researchCompleted,
     userJoinedDate: userJoin,
   }
@@ -588,7 +588,7 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
     id: '', // Don't need this
     items: hostData.items,
     location,
-    raidsWon: hostData.raidsWon,
+    raidRecord: hostData.raidRecord,
     researchCompleted: hostData.researchCompleted,
     userJoinedDate: userJoin,
   }
@@ -690,7 +690,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       id: '', // Don't need this
       items: user.items,
       location,
-      raidsWon: user.raidsWon,
+      raidRecord: user.raidRecord,
       researchCompleted: user.researchCompleted,
       userJoinedDate: userJoin,
     }
@@ -1208,7 +1208,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
         const user = await transaction.get(db.collection('users').doc(userId))
         if (!user.exists) return Promise.resolve()
         const {currentBadges, items} = user.data() as UserDoc
-        let {raidsWon} = user.data() as UserDoc
+        let {raidRecord} = user.data() as UserDoc
         // Get prizes
         const amuletMult = raid.players[userId].item === 'amuletcoin' ? 2 : 1
         const numPrizes = Math.max(raid.rating - 3, 1) * amuletMult
@@ -1222,15 +1222,15 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
             items[prize] = 1
           }
         }
-        if (raidsWon) {
-          raidsWon++
+        if (raidRecord) {
+          raidRecord[1]++
         } else {
-          raidsWon = 1
+          raidRecord = [0, 1, 0, 0]
         }
         console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
         // Player then captures the Pokemon
         currentBadges.push(boss)
-        await transaction.update(user.ref, { currentBadges, items, raidsWon })
+        await transaction.update(user.ref, { currentBadges, items, raidRecord })
         return user.id
       }))
     })
@@ -1251,17 +1251,17 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   console.log(prizesMap)
   try {
     await db.collection('raids').doc(raidId).update({
-    boss,
-    log: result.msg.join('\n'),
-    matchState: {
-      playerHps: result.playerHps,
-      opponentHps: result.opponentHps,
-    },
-    prizes: prizesMap,
-    state: COMPLETED,
-    result: result.result,
-    claimUsers,
-    timestampLastUpdated: FieldValue.serverTimestamp(),
+      boss,
+      log: result.msg.join('\n'),
+      matchState: {
+        playerHps: result.playerHps,
+        opponentHps: result.opponentHps,
+      },
+      prizes: prizesMap,
+      state: COMPLETED,
+      result: result.result,
+      claimUsers,
+      timestampLastUpdated: FieldValue.serverTimestamp(),
     })
   } catch (e) {
     throw new functions.https.HttpsError('aborted',
@@ -1294,7 +1294,7 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
     const user = await transaction.get(db.collection('users').doc(userId))
     if (!user.exists) return Promise.resolve()
     const {currentBadges, items} = user.data() as UserDoc
-    let {raidsWon} = user.data() as UserDoc
+    let {raidRecord} = user.data() as UserDoc
     // Get prizes
     prizesToAllocate.forEach(prize => {
       if (items[prize] && items[prize] > 0) {
@@ -1303,10 +1303,10 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
         items[prize] = 1
       }
     })
-    if (raidsWon) {
-      raidsWon++
+    if (raidRecord) {
+      raidRecord[1]++
     } else {
-      raidsWon = 1
+      raidRecord = [0, 1, 0, 0]
     }
     console.log('Player', userId, 'gets', prizesToAllocate, raidId)
     // Player then captures the Pokemon
@@ -1452,12 +1452,15 @@ exports.raid_history = functions.https.onCall(async (_, context) => {
   const userId = context.auth.uid
   const raids = await getAdventureLog(userId)
   const raidsWon = raids.filter(raid => raid.result === 1).length
+  const raidsLost = raids.filter(raid => raid.result === 2).length
+  const raidsTie = raids.filter(raid => raid.result === 3).length
+  const raidRecord = [0, raidsWon, raidsLost, raidsTie]
   await db.collection('users').doc(userId).update({
-    raidsWon, // Update this just in case we missed one
+    raidRecord,
   })
   return {
     raids,
-    raidsWon,
+    raidRecord,
   }
 })
 

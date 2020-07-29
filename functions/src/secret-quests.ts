@@ -395,13 +395,13 @@ export function captureJirachi(quest: PokemonQuestArgs): OptCapt | void {
 }
 
 export function captureDeoxys(quest: PokemonQuestArgs): OptCapt | void {
-  const {userJoinedDate, currentBadges, raidsWon} = quest
+  const {userJoinedDate, currentBadges, raidRecord} = quest
   if (userJoinedDate > oneWeekAgo) {
     return {
       html: `You feel a powerful force around you. It doesn't seem to think you're worthy.`
     }
   }
-  if (!raidsWon || raidsWon < 4) {
+  if (!raidRecord || raidRecord[1] < 4) {
     return {
       html: 'Professor Birch has a secret task, but wants to ensure you can handle the challenge.'
     }

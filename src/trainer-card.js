@@ -86,13 +86,24 @@ class TrainerCard extends PolymerElement {
 
         <h2>Stats</h2>
 
-        <span>Battle Box Record: {{battleBoxRecord}}</span>
+        <template is="dom-if" if="{{battleBoxRecord}}">
+          <span>Battle Box Record: {{battleBoxRecord}}</span>
+          <br>
+        </template>
 
-        <p></p>
-        <span>Battle Stadium Record: {{battleStadiumRecord}}</span>
+        <template is="dom-if" if="{{battleStadiumRecord}}">
+          <span>Battle Stadium Record: {{battleStadiumRecord}}</span>
+          <br>
+        </template>
 
-        <p></p>
-        <span>Trainer doc size ~{{docSize}} KB ({{docPercent}}% of limit)</span>
+        <template is="dom-if" if="{{raidRecord}}">
+          <span>Raid Record: {{raidRecord}}</span>
+          <br>
+        </template>
+
+        <span>
+          Trainer doc size: ~{{docSize}} KB ({{docPercent}}% of limit)
+        </span>
 
         <h2>Settings</h2>
         <paper-toggle-button id="union">Enable Mystery Gift</paper-toggle-button>
@@ -243,6 +254,11 @@ class TrainerCard extends PolymerElement {
     if (data.battleStadiumRecord) {
       this.battleStadiumRecord = data.battleStadiumRecord[1] + "-" +
         data.battleStadiumRecord[2] + "-" + data.battleStadiumRecord[3];
+    }
+
+    if (data.raidRecord) {
+      this.raidRecord = data.raidRecord[1] + "-" +
+        data.raidRecord[2] + "-" + data.raidRecord[3];
     }
   }
 

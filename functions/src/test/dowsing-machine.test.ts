@@ -15,7 +15,7 @@ test('Dowse Mewtwo', t => {
     currentBadges: [],
     userJoinedDate: Date.now(),
     researchCompleted: 0,
-    raidsWon: 0,
+    raidRecord: [0, 0, 0, 0],
   }
   const mewtwoCapture = captureMewtwo(newb)
   t.not(mewtwoCapture, undefined) // Has some HTML
@@ -32,7 +32,7 @@ test('Dowse Mewtwo', t => {
       `${P.Raichu}-shiny` as P.BadgeId, `${P.Vileplume}-var1-shiny` as P.BadgeId],
     userJoinedDate: 0,
     researchCompleted: 0,
-    raidsWon: 0,
+    raidRecord: [0, 0, 0, 0],
   }
   const mewtwoCapture2 = captureMewtwo(pro)
   t.is(mewtwoCapture2, undefined)
@@ -48,7 +48,7 @@ test('Cannot dowse Regirock', t => {
     currentBadges: [],
     userJoinedDate: 0,
     researchCompleted: 0,
-    raidsWon: 0,
+    raidRecord: [0, 0, 0, 0],
   }
 
   const regirockCapture = captureRegirock(pro)

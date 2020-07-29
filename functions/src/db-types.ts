@@ -12,7 +12,7 @@ export interface UserDoc {
   hiddenItemsFound: string[]
   lastPokeball: Date | number
   lastRaidDate?: number
-  raidsWon?: number
+  raidRecord?: number[]
   lastBattleStadiumDate?: number
   lastDayCareDate?: number
   location?: string // For locations
