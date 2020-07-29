@@ -92,45 +92,27 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
         winter: location.weatherWinter,
       }
     }
-    // Apply additional logic for niche events
-    // Update document
-    locationDocPromises.push(
-      db.collection('locations').doc(locDoc.id).update({
-        forecast,
-        feebas: false,
-        registeel: false,
-        regirock: false,
-        regice: false,
-      })
-    )
   })
+
   const feebasLocation = randomItem(thunderstormLocations)
   const registeelLocation = randomItem(thunderstormLocations)
   const regiceLocation = randomItem(snowLocations)
   const regirockLocation = randomItem(sandstormLocations)
-  const specialLocationDocPromises: Promise<any>[] = []
-  if (feebasLocation) {
-    specialLocationDocPromises.push(
-      db.collection('locations').doc(feebasLocation).update({ feebas: true })
-    )
-  }
-  if (registeelLocation) {
-    specialLocationDocPromises.push(
-      db.collection('locations').doc(registeelLocation).update({ registeel: true })
-    )
-  }
-  if (regiceLocation) {
-    specialLocationDocPromises.push(
-      db.collection('locations').doc(regiceLocation).update({ regice: true })
-    )
-  }
-  if (regirockLocation) {
-    specialLocationDocPromises.push(
-      db.collection('locations').doc(regirockLocation).update({ regirock: true })
+  for (const [locId, locData] of Object.entries(locationMap)) {
+    // Apply additional logic for niche events
+    // Update document
+    const {forecast} = locData as {forecast: WeatherType}
+    locationDocPromises.push(
+      db.collection('locations').doc(locId).update({
+        forecast,
+        feebas: locId === feebasLocation,
+        registeel: locId === registeelLocation,
+        regirock: locId === regirockLocation,
+        regice: locId === regiceLocation,
+      })
     )
   }
   await Promise.all(locationDocPromises)
-  await Promise.all(specialLocationDocPromises)
   // Update forecast in a single doc for cache purposes
   await db.collection('locations').doc('_forecasts').set(locationMap)
 })
