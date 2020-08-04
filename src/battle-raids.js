@@ -337,6 +337,17 @@ class BattleRaids extends PolymerElement {
         </div>
       </collapsible-card>
 
+      <collapsible-card style="display: none">
+        <h2>Raid History</h2>
+        <paper-button id="raidHistoryButton" on-tap="getRaidHistory">Get raid history</paper-button>
+        <br><br>
+        <strong>My record:</strong> {{raidRecord}}
+        <template is="dom-repeat" items="{{raidHistory}}">
+          {{item}}
+          <br>
+        </template>
+      </collapsible-card>
+
       <template is="dom-if" if="{{raidBadId}}">
         <div class="card">
           This is awkward. No raid was found here.
@@ -858,6 +869,19 @@ class BattleRaids extends PolymerElement {
     } catch (e) {
       this.$['match-prize'].innerHTML = `Prize allocation failed: ${e}`
     }
+  }
+
+  async getRaidHistory() {
+    this.$['raidHistoryButton'].disabled = true
+    try {
+      const res = await firebase.functions().httpsCallable('raid_history')()
+      const { raids, raidRecord } = res
+      this.raidRecord = `${raidRecord[1]}-${raidRecord[2]}-${raidRecord[3]}`
+      this.set('raidHistory', raids)
+    } catch (e) {
+      alert(e)
+    }
+    this.$['raidHistoryButton'].disabled = true
   }
 
   async connectedCallback() {
