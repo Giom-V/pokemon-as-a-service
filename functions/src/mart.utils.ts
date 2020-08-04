@@ -5,5 +5,6 @@ export function getMaxItemsToBuy(playerItems: UserItems, item: ItemId, toBuy: nu
   if (!maxItems) {
     return toBuy
   }
-  return Math.max(Math.min(maxItems - playerItems[item], toBuy), 0)
+  const ownedItems = playerItems[item] || 0
+  return Math.max(Math.min(maxItems - ownedItems, toBuy), 0)
 }

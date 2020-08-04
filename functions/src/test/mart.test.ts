@@ -9,6 +9,14 @@ test('Bazaar Max - No maxItems', t => {
   t.is(5, maxItems) 
 })
 
+test('Bazaar Max - No maxItems for undefined item', t => {
+  const bag = {
+    pokeball: 5
+  }
+  const maxItems = getMaxItemsToBuy(bag, 'greatball', 5)
+  t.is(5, maxItems) 
+})
+
 test('Bazaar Max - Under maxItems', t => {
   const bag = {
     pokeball: 5,
