@@ -78,6 +78,10 @@ const bosses: RaidBoss[][] = [
     species: `${P.Pikachu}-var1`
   }, {
     species: `${P.Zubat}-var1`
+  }, {
+    species: `${P.Mankey}-var1`
+  }, {
+    species: `${P.Diglett}-var1`
   }],
   /* 2-Star */
   [{
@@ -96,6 +100,10 @@ const bosses: RaidBoss[][] = [
     species: `${P.Meowth}-var1`
   }, {
     species: `${P.Spinda}-a-var1`
+  }, {
+    species: `${P.Nidorina}-var1`
+  }, {
+    species: `${P.Nidorino}-var1`
   }],
   /* 3-Star */
   [{
@@ -110,6 +118,10 @@ const bosses: RaidBoss[][] = [
     species: `${P.Armaldo}-var1`,
   }, {
     species: `${P.Spinda}-a-var1`
+  }, {
+    species: `${P.Golbat}-var1`
+  }, {
+    species: `${P.Golduck}-var1`
   }],
   /* 4-Star */
   [{
@@ -120,6 +132,10 @@ const bosses: RaidBoss[][] = [
     species: 'potw-142-var2', // Aerodactyl
   }, {
     species: `${P.Blissey}-var1`
+  }, {
+    species: `${P.Nidoking}-var1`
+  }, {
+    species: `${P.Nidoqueen}-var1`
   }],
   /* 5-Star */
   [{
@@ -317,13 +333,13 @@ const getRaidBoss = (rating: number, location: LocationDoc, charms: string[], qu
   if (rating >= 3 && rating <= 4 && hoenn) {
     allBosses.push(...terrainBoss[location.terrain])
   }
-  if (rating === 5 && !captureDeoxys(questArgs)) {
-    allBosses.push( { // Deoxys! :O
-      species: `${P.Deoxys_Attack}-var1`
-    }, {
-      species: `${P.Deoxys_Defense}-var1`
-    })
-  }
+  // if (rating === 5 && !captureDeoxys(questArgs)) {
+  //   allBosses.push( { // Deoxys! :O
+  //     species: `${P.Deoxys_Attack}-var1`
+  //   }, {
+  //     species: `${P.Deoxys_Defense}-var1`
+  //   })
+  // }
   if (!allBosses || !allBosses.length) {
     console.error(`Error trying to get bosses for a ${rating}-star raid`)
     return {
@@ -921,32 +937,32 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 4: {
-      opponentPokemon.totalHp *= 14
-      opponentPokemon.currentHp *= 14
+      opponentPokemon.totalHp *= 15
+      opponentPokemon.currentHp *= 15
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 4.25
-      opponentPokemon.spDefense *= 4.25
+      opponentPokemon.defense *= 4.5
+      opponentPokemon.spDefense *= 4.5
       opponentPokemon.speed *= 2.75
       break;
     }
     case 5: {
-      opponentPokemon.totalHp *= 16
-      opponentPokemon.currentHp *= 16
+      opponentPokemon.totalHp *= 18
+      opponentPokemon.currentHp *= 18
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 5
-      opponentPokemon.spDefense *= 5
+      opponentPokemon.defense *= 5.25
+      opponentPokemon.spDefense *= 5.25
       opponentPokemon.speed *= 3
       break;
     }
     case 6: {
-      opponentPokemon.totalHp *= 16
-      opponentPokemon.currentHp *= 16
+      opponentPokemon.totalHp *= 21
+      opponentPokemon.currentHp *= 21
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 5.5
-      opponentPokemon.spDefense *= 5.5
+      opponentPokemon.defense *= 5.75
+      opponentPokemon.spDefense *= 5.75
       opponentPokemon.speed *= 3
       break;
     }
@@ -1106,7 +1122,9 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   const weather = raid.locationWeather
 
   // Run the battle
+  console.log(`${raidId} - Preconditions complete`)
   const result = await matchup(players, playerItems, raid.boss, raid.rating, weather)
+  console.log(`${raidId} - Match complete`)
 
   // Mark as completed to prevent repeatedly running raid past this point
   try {
@@ -1122,8 +1140,10 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   } catch (e) {
     await doc.ref.update({ state: CREATED })
     throw new functions.https.HttpsError('unavailable',
-      'Cannot mark raid as completed for some reason. You can start the battle from the start: ' + e)
+      'Cannot mark raid as completed for some reason. ' +
+        'You can start the battle from the start: ' + e)
   }
+  console.log(`${raidId} - Mark as complete`)
 
   if (raid.isPublic) {
     try {
@@ -1132,6 +1152,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('data-loss',
         'Cannot splice completed public raid: ' + e)
     }
+    console.log(`${raidId} - Splice public raid complete`)
   }
 
   // Consume items
@@ -1160,6 +1181,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
       'Player documents are unavailable to manage item removal. ' +
       'You can start the battle from the beginning: ' + e)
   }
+  console.log(`${raidId} - Item consumption complete`)
 
   // Update adventure logs
   const adventureLogUpdates = playerIds.map(async (userId) => {
@@ -1178,15 +1200,30 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
       }
       const {raids} = adventureLog.data()
       raids.push(loggedRaid)
+      console.info('Pushing raid to userId', raids)
       await adventureLog.ref.update({raids})
+    } else {
+      const loggedRaid = {
+        id: doc.id,
+        time: raid.timestampLastUpdated,
+        boss: raid.boss,
+        rating: raid.rating,
+        result: raid.result,
+        host: raid.host
+      }
+      await adventureLog.ref.set({
+        raids: [loggedRaid]
+      })
     }
   })
+
   try {
     await allSettled(adventureLogUpdates)
   } catch (e) {
     throw new functions.https.HttpsError('data-loss',
       `Cannot update adventure logs for players: ${e}`)
   }
+  console.log(`${raidId} - Adventure logging complete`)
 
   // Determine shinyness for raid boss
   let boss = raid.boss
@@ -1235,6 +1272,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
       }))
     })
     const responses = await allSettled(prizesPromises)
+    console.log(`${raidId} - Prize allocation complete`)
     responses.forEach((res, i) => {
       if (res.status === 'rejected') {
         console.error('Transaction failed', res.reason)
@@ -1267,6 +1305,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('aborted',
       `Cannot update raid result data: ${e}`)
   }
+  console.log(`${raidId} - Result compilations complete`)
 
   return { result }
 })
@@ -1341,8 +1380,8 @@ exports.raid_list = functions.https.onCall(async (data, context) => {
   const unfinishedDocs = await db.collection('raids')
     .where('state', '==', CREATED)
     .where('playerList', 'array-contains', userId)
-    .where('timestamp', '>', Date.now() - EXPIRY_TIME)
-    .limit(3)
+    .where('timestamp', '>', new Date(Date.now() - EXPIRY_TIME))
+    .limit(5)
     .get()
   unfinishedDocs.docs.forEach(doc => {
     const {boss, rating} = doc.data() as DbRaid
@@ -1357,7 +1396,7 @@ exports.raid_list = functions.https.onCall(async (data, context) => {
   const toClaimDocs = await db.collection('raids')
     .where('state', '==', COMPLETED)
     .where('claimUsers', 'array-contains', userId)
-    .limit(3)
+    .limit(5)
     .get()
   toClaimDocs.docs.forEach(doc => {
     const {boss, rating} = doc.data() as DbRaid
