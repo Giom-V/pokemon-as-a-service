@@ -262,39 +262,40 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
       `User already has ${MAX_USER_TRADES} open trades`)
   }
 
-  if (heldItem) {
-    try {
-      await db.runTransaction(async transaction => {
-        const user = await transaction.get(db.collection('users').doc(userId))
-  
-        if (!user.exists) {
-          throw new functions.https.HttpsError('invalid-argument', 'User does not exist')
-        }
-  
-        const {currentBadges, items} = user.data() as UserDoc
-        console.debug(userId, currentBadges, lookingForId)
-  
-        if (!Pkmn.get(speciesId)) {
-          console.error('Offering error')
-          throw new functions.https.HttpsError('invalid-argument', `Pokemon ${speciesId} does not exist`)
-        }
-  
-        if (!currentBadges.includes(speciesId)) {
-          console.error('User does not have mon')
-          throw new functions.https.HttpsError('invalid-argument', `User does not have Pokemon ${speciesId}`)
-        }
-  
-        if (heldItem && (items[heldItem] <= 0 || isNaN(items[heldItem]))) {
+  try {
+    await db.runTransaction(async transaction => {
+      const user = await transaction.get(db.collection('users').doc(userId))
+
+      if (!user.exists) {
+        throw new functions.https.HttpsError('invalid-argument', 'User does not exist')
+      }
+
+      const {currentBadges, items} = user.data() as UserDoc
+      console.debug(userId, currentBadges, lookingForId)
+
+      if (!Pkmn.get(speciesId)) {
+        console.error('Offering error')
+        throw new functions.https.HttpsError('invalid-argument', `Pokemon ${speciesId} does not exist`)
+      }
+
+      if (!currentBadges.includes(speciesId)) {
+        console.error('User does not have mon')
+        throw new functions.https.HttpsError('invalid-argument', `User does not have Pokemon ${speciesId}`)
+      }
+
+      if (heldItem) {
+        if (items[heldItem] <= 0 || isNaN(items[heldItem])) {
           throw new functions.https.HttpsError('invalid-argument', `User does not have item ${heldItem}`)
         }
   
         // Remove item from user list
         items[heldItem]--
         await transaction.update(user.ref, { items })
-      })
-    } catch (e) {
-      throw new functions.https.HttpsError('data-loss', `Cannot process upload validation: ${e}`)
-    }
+      }
+
+    })
+  } catch (e) {
+    throw new functions.https.HttpsError('data-loss', `Cannot process upload validation: ${e}`)
   }
 
   // Create listing
