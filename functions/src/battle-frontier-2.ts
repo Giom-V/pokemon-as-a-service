@@ -646,7 +646,12 @@ export const PRIZES_TRS_GS: ItemId[] = [
 
 export const PRIZES_TRS_RSE: ItemId[] = [
   'tr-Iron Defense', 'tr-Flatter', 'tr-Bulk Up', 'tr-Calm Mind',
-  'tr-Dragon Dance',
+  'tr-Dragon Dance', 'tr-Grass Whistle', 'tr-Charm', 'tr-Feather Dance',
+  'tr-Knock Off', 'tr-Fake Tears', 'tr-Tickle',
+]
+
+export const PRIZES_TRS_DPPt: ItemId[] = [
+  'tr-Nasty Plot',
 ]
 
 export const PRIZES_TREASURE: ItemId[] = [
@@ -1212,8 +1217,8 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
 
     // For each top weekly player, reward them with TM and TR
     const tmPromises = []
-    const TM_REWARD = 'tm-Shock Wave'
-    const TR_REWARD = 'tr-Will-O-Wisp'
+    const TM_REWARD = 'tm-Focus Punch'
+    const TR_REWARD = 'tr-Knock Off'
     topWinsWeekly.forEach(winner => {
       const {uid} = winner
       tmPromises.push(db.runTransaction(async transaction => {

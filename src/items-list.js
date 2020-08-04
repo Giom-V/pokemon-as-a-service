@@ -925,21 +925,24 @@ const ITEMS_MOVES = {
     //   category: 'trs',
     //   buy: 16, sell: 8,
     // },
-    // 'tr-Frenzy Plant': {
-    //   label: 'TR-017 Frenzy Plant',
-    //   category: 'trs',
-    //   buy: 0, sell: 16,
-    // },
-    // 'tr-Blast Burn': {
-    //   label: 'TR-018 Blast Burn',
-    //   category: 'trs',
-    //   buy: 0, sell: 16,
-    // },
-    // 'tr-Hydro Cannon': {
-    //   label: 'TR-019 Hydro Cannon',
-    //   category: 'trs',
-    //   buy: 0, sell: 16,
-    // },
+    [TX('tr', 'Frenzy Plant')]: {
+        label: 'TR-017 Frenzy Plant',
+        category: 'trs',
+        buy: 0, sell: 16,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Blast Burn')]: {
+        label: 'TR-018 Blast Burn',
+        category: 'trs',
+        buy: 0, sell: 16,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Hydro Cannon')]: {
+        label: 'TR-019 Hydro Cannon',
+        category: 'trs',
+        buy: 0, sell: 16,
+        battle: true, daycare: false,
+    },
     // 'tr-Draco Meteor': {}
     [TX('tr', 'Iron Defense')]: {
         label: 'TR-021 Iron Defense',
@@ -953,36 +956,46 @@ const ITEMS_MOVES = {
         buy: 16, sell: 8,
         battle: true, daycare: false,
     },
-    // 'tr-Tickle': {
-    //   label: 'TR-022 Tickle',
-    //   category: 'trs',
-    //   buy: 16, sell: 8,
-    // },
-    // 'tr-Fake Tears': {
-    //   label: 'TR-023 Fake Tears',
-    //   category: 'trs',
-    //   buy: 16, sell: 8,
-    // },
-    // 'tr-Featherdance': {
-    //   label: 'TR-024 Featherdance',
-    //   category: 'trs',
-    //   buy: 16, sell: 8,
-    // },
+    [TX('tr', 'Tickle')]: {
+        label: 'TR-023 Tickle',
+        category: 'trs',
+        buy: 16, sell: 8,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Fake Tears')]: {
+        label: 'TR-024 Fake Tears',
+        category: 'trs',
+        buy: 16, sell: 8,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Feather Dance')]: {
+        label: 'TR-025 Feather Dance',
+        category: 'trs',
+        buy: 16, sell: 8,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Charm')]: {
+        label: 'TR-026 Charm',
+        category: 'trs',
+        buy: 16, sell: 8,
+        battle: true, daycare: false,
+    },
     // 'tr-Endeavor': {
-    //   label: 'TR-025 Endeavor',
+    //   label: 'TR-02X Endeavor',
     //   category: 'trs',
     //   buy: 16, sell: 8,
     // },
     // 'tr-Ingrain': {
-    //   label: 'TR-026 Ingrain',
+    //   label: 'TR-02X Ingrain',
     //   category: 'trs',
     //   buy: 16, sell: 8,
     // },
-    // 'tr-Knock Off': {
-    //   label: 'TR-027 Knock Off',
-    //   category: 'trs',
-    //   buy: 16, sell: 8,
-    // },
+    [TX('tr', 'Knock Off')]: {
+        label: 'TR-027 Knock Off',
+        category: 'trs',
+        buy: 16, sell: 8,
+        battle: true, daycare: false,
+    },
     // 'tr-Imprison': {
     //   label: 'TR-028 Imprison',
     //   category: 'trs',
@@ -997,6 +1010,18 @@ const ITEMS_MOVES = {
         label: 'TR-030 Flatter',
         category: 'trs',
         buy: 0, sell: 10,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Nasty Plot')]: {
+        label: 'TR-031 Nasty Plot',
+        category: 'trs',
+        buy: 16, sell: 8,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Grass Whistle')]: {
+        label: 'TR-032 Grass Whistle',
+        category: 'trs',
+        buy: 16, sell: 8,
         battle: true, daycare: false,
     },
 };
@@ -1106,6 +1131,15 @@ export const BAZAAR = {
             }, {
                 name: 'tr-Flatter',
                 rate: 2
+            }, {
+                name: 'tr-Frenzy Plant',
+                rate: 4,
+            }, {
+                name: 'tr-Blast Burn',
+                rate: 4
+            }, {
+                name: 'tr-Hydro Cannon',
+                rate: 4,
             }]
     },
     apricornDudeKurt: {

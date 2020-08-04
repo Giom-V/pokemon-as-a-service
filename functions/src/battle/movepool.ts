@@ -1,4 +1,4 @@
-import { Pokemon, Move, logDamage, Status, newLog, Stat, Log, Field } from "./types"
+import { Pokemon, Move, logDamage, Status, newLog, Stat, Log, Field, statBuff } from "./types"
 import { StatusMap } from "./status"
 import * as Pkmn from '../pokemon'
 import { randomItem } from "../utils"
@@ -237,8 +237,8 @@ const DOUBLE_IF_ITEM = (_, target: Pokemon, move: Move) => {
   return { msg: [] }
 }
 
-const DOUBLE_IF_PINCH = (caster: Pokemon, _, move: Move) => {
-  if (caster.currentHp * 2 <= caster.totalHp) {
+const DOUBLE_IF_PINCH = (_, target: Pokemon, move: Move) => {
+  if (target.currentHp * 2 <= target.totalHp) {
     move.power *= 2
   }
   return { msg: [] }
@@ -288,7 +288,8 @@ export const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string)
   if (index !== -1) {
     return { msg: [] }
   }
-  target.conditions.push(status)
+  status.turnsActive = 0
+  target.conditions.push({...status})
   const log = newLog()
   const activationLog = status.onActivation(target)
   if (activationLog) {
@@ -495,6 +496,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: FLINCH_25
   },
+  'Blast Burn': {
+    name: 'Blast Burn',
+    accuracy: 0.9,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 2.3,
+    type: 'Fire',
+    onBeforeMove: nop,
+    onAfterMove: RECHARGE
+  },
   'Blizzard': {
     name: 'Blizzard',
     accuracy: 0.75,
@@ -666,6 +678,19 @@ export const Movepool: Movepool = {
       BUFF_STAT(caster, 'spAttack')
       BUFF_STAT(caster, 'spDefense')
       return { msg: [`${caster.species}'s mind calmed down`] }
+    }
+  },
+  'Charm': {
+    name: 'Charm',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Fairy',
+    onBeforeMove: nop,
+    onAfterMove: (_, target: Pokemon) => {
+      return BUFF_STAT(target, 'attack', -2)
     }
   },
   Confusion: {
@@ -1129,6 +1154,32 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: FLINCH_100,
   },
+  'Fake Tears': {
+    name: 'Fake Tears',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Dark',
+    onBeforeMove: nop,
+    onAfterMove: (_, target: Pokemon) => {
+      return BUFF_STAT(target, 'spDefense', -2)
+    }
+  },
+  'Feather Dance': {
+    name: 'Feather Dance',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Flying',
+    onBeforeMove: nop,
+    onAfterMove: (_, target: Pokemon) => {
+      return BUFF_STAT(target, 'attack', -2)
+    }
+  },
   'Feint Attack': {
     name: 'Feint Attack',
     accuracy: Infinity,
@@ -1313,6 +1364,17 @@ export const Movepool: Movepool = {
     },
     onAfterMove: nop,
   },
+  'Frenzy Plant': {
+    name: 'Frenzy Plant',
+    accuracy: 0.9,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 2.3,
+    type: 'Grass',
+    onBeforeMove: nop,
+    onAfterMove: RECHARGE
+  },
   'Fury Cutter': {
     name: 'Fury Cutter',
     accuracy: 1,
@@ -1349,6 +1411,20 @@ export const Movepool: Movepool = {
     type: 'Normal',
     onBeforeMove: nop,
     onAfterMove: RECHARGE
+  },
+  'Grass Whistle': {
+    name: 'Grass Whistle',
+    accuracy: 0.55,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Grass',
+    onBeforeMove: nop,
+    onAfterMove: (_, target, __) => {
+      return APPLY_STATUS(target, StatusMap.Asleep,
+        `${target.species} fell into a deep sleep`)
+    }
   },
   'Gunk Shot': {
     name: 'Gunk Shot',
@@ -1476,6 +1552,17 @@ export const Movepool: Movepool = {
       return {msg: []}
     },
     onAfterMove: CONFUSE_25
+  },
+  'Hydro Cannon': {
+    name: 'Hydro Cannon',
+    accuracy: 0.9,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 2.3,
+    type: 'Water',
+    onBeforeMove: nop,
+    onAfterMove: RECHARGE
   },
   'Hydro Pump': {
     name: 'Hydro Pump',
@@ -1877,6 +1964,19 @@ export const Movepool: Movepool = {
     type: 'Ground',
     onBeforeMove: nop,
     onAfterMove: (_, target) => BUFF_STAT(target, 'speed', -1)
+  },
+  'Nasty Plot': {
+    name: 'Nasty Plot',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Dark',
+    onBeforeMove: nop,
+    onAfterMove: (caster: Pokemon) => {
+      return BUFF_STAT(caster, 'spAttack', 2)
+    }
   },
   'Needle Arm': {
     name: 'Needle Arm',
@@ -2842,6 +2942,21 @@ export const Movepool: Movepool = {
     type: 'Electric',
     onBeforeMove: nop,
     onAfterMove: PARALYZE_100
+  },
+  Tickle: {
+    name: 'Tickle',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Normal',
+    onBeforeMove: nop,
+    onAfterMove: (_, target: Pokemon) => {
+      const log = newLog()
+      log.push(BUFF_STAT(target, 'attack', -1))
+      log.push(BUFF_STAT(target, 'defense', -1))
+    }
   },
   Transform: {
     name: 'Transform',
