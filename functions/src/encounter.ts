@@ -1057,11 +1057,12 @@ export const ENCOUNTERS: EncounterTable = {
     // Don't allow just _any_ Pokemon to be recaught
     const invalidList = [
       ...RELEASE_ULTRA,
+      P.Graveler, P.Kadabra, P.Haunter, P.Machoke, // Too easy to spam-create trades for ultra balls
       P.Articuno, P.Zapdos, P.Moltres, P.Mewtwo, P.Mew,
       P.Raikou, P.Entei, P.Suicune, P.Lugia, P.Ho_Oh, P.Celebi,
-      'potw-377', 'potw-378', 'potw-379', 'potw-380',
-      'potw-381', 'potw-382', 'potw-383', 'potw-384', 'potw-385',
-      'potw-386',
+      P.Regirock, P.Regice, P.Registeel, P.Latias, P.Latios,
+      P.Kyogre, P.Groudon, P.Rayquaza, P.Jirachi, P.Deoxys,
+      P.Deoxys_Attack, P.Deoxys_Defense, P.Deoxys_Speed,
     ]
     const validBadges = user.currentBadges.filter(
       badge => SHINY_LIST.includes(Badge.toSimpleString(badge))
