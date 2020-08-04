@@ -482,19 +482,6 @@ exports.daycare = functions.https.onCall(async (data, context) => {
     return getEggBase(mother.eggBase)
   })()
 
-  if (!specials.shiny && [...SHINY_LIST, P.Poochyena, P.Zigzagoon].includes(eggSpecies)) {
-    // BREEDING CLUB SPECIAL - 3x increase to be shiny
-    if (BREEDING_CLUB.includes(eggSpecies)) {
-      if ((Math.random() / 3) < SHINY_RATE(hiddenItemsFound)) {
-        specials.shiny = true
-      }
-    } else {
-      if (Math.random() < SHINY_RATE(hiddenItemsFound)) {
-        specials.shiny = true
-      }
-    }
-  }
-
   // Compute the egg move variation here
   const variationBadge = Badge.toBadge(getEggMoveVariation(motherSpeciesId, speciesId, eggSpecies))
 
@@ -534,6 +521,20 @@ exports.daycare = functions.https.onCall(async (data, context) => {
       items[item]--
     }
     const badge = Badge.toBadge(egg.species)
+
+    if (!specials.shiny && [...SHINY_LIST, P.Poochyena, P.Zigzagoon].includes(egg.species)) {
+      // BREEDING CLUB SPECIAL - 3x increase to be shiny
+      if (BREEDING_CLUB.includes(egg.species)) {
+        if ((Math.random() / 3) < SHINY_RATE(hiddenItemsFound)) {
+          badge.shiny = true
+        }
+      } else {
+        if (Math.random() < SHINY_RATE(hiddenItemsFound)) {
+          badge.shiny = true
+        }
+      }
+    }
+
     if (specials.shiny) {
       badge.shiny = true
     }
