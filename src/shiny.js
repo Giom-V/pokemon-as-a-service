@@ -224,7 +224,17 @@ export const SHINY_LIST_JOHTO = [
     'potw-247',
     'potw-248',
 ];
-export const SHINY_LIST_HOENN = [];
+export const SHINY_LIST_HOENN = [
+    P.Treecko, P.Grovyle, P.Sceptile,
+    P.Torchic, P.Combusken, P.Blaziken,
+    P.Mudkip, P.Marshtomp, P.Swampert, P.Beautifly,
+    P.Linoone, P.Swellow, P.Shiftry, P.Gardevoir, P.Volbeat,
+    P.Illumise, P.Flygon, P.Crawdaunt, P.Swalot, P.Whiscash,
+    P.Glalie, P.Cradily, P.Armaldo, P.Zangoose, P.Seviper,
+    P.Mightyena, P.Meditite, P.Medicham, P.Manectric,
+    P.Deoxys, P.Deoxys_Attack, P.Deoxys_Defense, P.Deoxys_Speed,
+    P.Spinda,
+];
 // Generally available shiny Pokemon, for encounters and eggs and such
 export const SHINY_LIST = [
     ...SHINY_LIST_KANTO,
@@ -238,20 +248,12 @@ export const SHINY_KANTO_EXTRA = [
     // 'potw-010', // 'potw-011',
     P.Butterfree,
     P.Articuno, P.Zapdos, P.Moltres,
-    P.Mewtwo,
+    P.Mewtwo, P.Mew,
 ];
 export const SHINY_JOHTO_EXTRA = [
     'potw-243', 'potw-244', 'potw-245',
 ];
 export const SHINY_HOENN_EXTRA = [
-    P.Treecko, P.Grovyle, P.Sceptile, P.Torchic, P.Combusken,
-    P.Blaziken, P.Mudkip, P.Marshtomp, P.Swampert, P.Beautifly,
-    P.Linoone, P.Swellow, P.Shiftry, P.Gardevoir, P.Volbeat,
-    P.Illumise, P.Flygon, P.Crawdaunt, P.Swalot, P.Whiscash,
-    P.Glalie, P.Cradily, P.Armaldo, P.Zangoose, P.Seviper,
-    P.Mightyena, P.Meditite, P.Medicham, P.Manectric,
-    P.Deoxys, P.Deoxys_Attack, P.Deoxys_Defense, P.Deoxys_Speed,
-    P.Spinda,
     'potw-279', 'potw-306', 'potw-357', 'potw-332',
     'potw-315', 'potw-286', 'potw-295', 'potw-289', 'potw-321'
 ];
