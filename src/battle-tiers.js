@@ -55,7 +55,7 @@ export const BATTLE_TIERS = {
         P.Machamp, P.Medicham, P.Manectric, P.Plusle, P.Minun, P.Magneton,
         P.Electrode, P.Volbeat, P.Illumise, P.Vileplume, P.Bellossom, P.Dodrio,
         P.Roselia, P.Swalot, P.Sharpedo, P.Wailord, P.Camerupt, P.Magcargo,
-        P.Torkoal, P.Muk, P.Weezing, P.Grumpig, P.Sandslash,
+        P.Torkoal, P.Muk, P.Weezing, P.Grumpig, P.Sandslash, P.Spinda,
         P.Skarmory, P.Flygon, P.Cacturne, P.Altaria, P.Zangoose, P.Seviper,
         P.Lunatone, P.Solrock, P.Whiscash, P.Crawdaunt, P.Claydol,
         P.Cradily, P.Armaldo, P.Wigglytuff, P.Milotic, P.Castform,
