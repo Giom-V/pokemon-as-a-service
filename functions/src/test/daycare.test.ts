@@ -45,6 +45,13 @@ test('Test INVALID', t => {
   const fatherInvalid = compatibleEggGroup('Bug', 'Undiscovered')
   t.is(fatherInvalid, 'INVALID')
 })
+test('Test INVALID for single-element arrays', t => {
+  const incompatible = compatibleEggGroup(['Water 1'], ['Amorphous'])
+  t.is(incompatible, 'INVALID')
+
+  const compatible = compatibleEggGroup(['Bug'], ['Bug'])
+  t.is(compatible, 'MOTHER-LIKE')
+})
 
 test('Test unpopulated data', t => {
   const undefinedFather = compatibleEggGroup('Bug', undefined)

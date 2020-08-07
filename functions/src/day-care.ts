@@ -55,6 +55,8 @@ export function compatibleEggGroup(mother: EggGroup | EggGroup[], father: EggGro
     return merge(compatibleEggGroup(mother, father[0]), compatibleEggGroup(mother, father[1]))
   }
 
+  if (mother === undefined || father === undefined) return 'INVALID'
+
   if (mother === 'Undiscovered' || father === 'Undiscovered') return 'INVALID'
   if (mother === 'Ditto' && father === 'Ditto') return 'INVALID'
   if (mother === 'Ditto') return 'FATHER-LIKE'
