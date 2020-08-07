@@ -62,12 +62,14 @@ export const genAdventureLog = (docs: ItemEntry[]) => {
       }
     }
   })
-  const adventureDoc: ItemEntryAdventureLog[] = [...adventureLogSet].map(entry => {
-    return {
-      ...entry,
-      timestamp: timestamps.pop() // Get timestamps from reverse order
-    }
-  })
+  const adventureDoc: ItemEntryAdventureLog[] = [...adventureLogSet]
+    .filter(entry => entry.target)
+    .map(entry => {
+      return {
+        ...entry,
+        timestamp: timestamps.pop() // Get timestamps from reverse order
+      }
+    })
   return adventureDoc
 }
 
