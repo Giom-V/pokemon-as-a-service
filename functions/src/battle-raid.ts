@@ -40,7 +40,7 @@ import {PokemonDoc} from './pokemon'
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
 import { UserDoc, LocationDoc, WeatherType, RegionType, TerrainType } from './db-types';
-import { SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './quests';
+import { SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, RED_ORB, BLUE_ORB } from './quests';
 import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
 import { Inventory } from './battle/inventory';
@@ -67,41 +67,33 @@ const bosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: `${P.Bulbasaur}-var1`,
+    species: `${P.Chikorita}-var1`,
   }, {
-    species: `${P.Charmander}-var1`,
+    species: `${P.Cyndaquil}-var1`
   }, {
-    species: `${P.Squirtle}-var1`,
+    species: `${P.Totodile}-var1`
   }, {
-    species: `${P.Omanyte}-var2`
+    species: `${P.Lileep}-var1`
   }, {
-    species: `${P.Kabuto}-var2`
+    species: `${P.Anorith}-var1`
   }, {
-    species: `${P.Pikachu}-var1`
+    species: `${P.Nidoran_F}-var1`
   }, {
-    species: `${P.Zubat}-var1`
-  }, {
-    species: `${P.Mankey}-var1`
-  }, {
-    species: `${P.Diglett}-var1`
+    species: `${P.Nidoran_M}-var1`
   }],
   /* 2-Star */
   [{
-    species: `${P.Ivysaur}-var1`,
+    species: `${P.Bayleef}-var1`,
   }, {
-    species: `${P.Charmeleon}-var1`,
+    species: `${P.Quilava}-var1`,
   }, {
-    species: `${P.Wartortle}-var1`,
+    species: `${P.Typhlosion}-var1`,
   }, {
-    species: `${P.Omanyte}-var2`
+    species: `${P.Lileep}-var1`
   }, {
-    species: `${P.Kabuto}-var2`
+    species: `${P.Anorith}-var1`
   }, {
-    species: `${P.Pikachu}-var1`,
-  }, {
-    species: `${P.Meowth}-var1`
-  }, {
-    species: `${P.Spinda}-a-var1`
+    species: `${P.Spinda}-b-var1`
   }, {
     species: `${P.Nidorina}-var1`
   }, {
@@ -109,31 +101,31 @@ const bosses: RaidBoss[][] = [
   }],
   /* 3-Star */
   [{
-    species: `${P.Venusaur}-var1`,
+    species: `${P.Meganium}-var1`,
   }, {
-    species: `${P.Charizard}-var1`,
+    species: `${P.Typhlosion}-var1`,
   }, {
-    species: `${P.Blastoise}-var1`,
+    species: `${P.Feraligatr}-var1`,
   }, {
     species: `${P.Cradily}-var1`,
   }, {
     species: `${P.Armaldo}-var1`,
   }, {
-    species: `${P.Spinda}-a-var1`
+    species: `${P.Spinda}-b-var1`
   }, {
-    species: `${P.Golbat}-var1`
+    species: `${P.Nidorina}-var1`
   }, {
-    species: `${P.Golduck}-var1`
+    species: `${P.Nidorino}-var1`
   }],
   /* 4-Star */
   [{
-    species: 'potw-149-var2', // Dragonite
+    species: `${P.Dragonite}-var1`
   }, {
-    species: 'potw-248-var2', // Tyranitar
+    species: `${P.Tyranitar}-var1`
   }, {
-    species: 'potw-142-var2', // Aerodactyl
+    species: `${P.Salamence}-var1`
   }, {
-    species: `${P.Blissey}-var1`
+    species: `${P.Wobbuffet}-var1`
   }, {
     species: `${P.Nidoking}-var1`
   }, {
@@ -141,18 +133,12 @@ const bosses: RaidBoss[][] = [
   }],
   /* 5-Star */
   [{
-    species: `${P.Articuno}-var2`
+    species: `${P.Articuno}-var1`
   }, {
-    species: `${P.Zapdos}-var2`
+    species: `${P.Zapdos}-var1`
   }, {
-    species: `${P.Moltres}-var2`
-  }, {
-    species: `${P.Raikou}-var2`
-  }, {
-    species: `${P.Entei}-var2`
-  }, {
-    species: `${P.Suicune}-var2`
-  },/* {
+    species: `${P.Moltres}-var1`
+  }, /* {
     species: 'potw-010', // Caterpie
     novelMoves: ['Electroweb']
   } */],
@@ -164,155 +150,155 @@ const bosses: RaidBoss[][] = [
 
 const regionBoss: {[key in RegionType]: RaidBoss[]} = {
   'North America': [{
-    species: `${P.Raticate}-var1`,
+    species: `${P.Ledian}-var1`,
   }, {
-    species: `${P.Noctowl}-var1`
+    species: `${P.Beedrill}-var1`
   }],
   'South America': [{
-    species: `${P.Victreebel}-var1`
+    species: `${P.Lanturn}-var1`
   }, {
-    species: `${P.Venomoth}-var1`
+    species: `${P.Muk}-var1`
   }],
   'North Europe': [{
-    species: `${P.Sandslash}-var1`,
+    species: `${P.Gligar}-var1`,
   }, {
-    species: `${P.Sandslash}-var2`
+    species: `${P.Camerupt}-var1`
   }],
   'Mediterranean': [{
-    species: `${P.Qwilfish}-var1`
+    species: `${P.Crawdaunt}-var1`
   }, {
-    species: `${P.Kingler}-var2`
+    species: `${P.Sudowoodo}-var1`
   }],
   'Africa / Middle East': [{
-    species: `${P.Girafarig}-var1`
+    species: `${P.Murkrow}-var1`
   }, {
-    species: `${P.Mightyena}-var2`
+    species: `${P.Stantler}-var1`
   }],
   'Asia': [{
-    species: `${P.Medicham}-var1`,
+    species: `${P.Hariyama}-var1`,
   }, {
-    species: `${P.Gyarados}-var2`
+    species: `${P.Slowbro}-var1`
   }],
   'Pacific Islands': [{
-    species: `${P.Corsola}-var1`,
+    species: `${P.Rapidash}-var1`,
   }, {
-    species: `${P.Mantine}-var1`
+    species: `${P.Dewgong}-var1`
   }],
   'Australia / New Zealand': [{
-    species: `${P.Corsola}-var1`
+    species: `${P.Donphan}-var1`
   }, {
-    species: `${P.Kangaskhan}-var2`
+    species: `${P.Weezing}-var1`
   }],
 }
 
 const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
   Cloudy: [{
-    species: `${P.Haunter}-var1`,
+    species: `${P.Misdreavus}-var1`,
   }, {
-    species: `${P.Gengar}-var1`
+    species: `${P.Farfetchd}-var1`
   }],
   'Diamond Dust': [{
-    species: `${P.Cloyster}-var1`,
+    species: `${P.Jynx}-var1`,
   }, {
-    species: `${P.Sneasel}-var1`
+    species: `${P.Piloswine}-var1`
   }],
   Fog: [{
-    species: `${P.Kadabra}-var1`
+    species: `${P.Clefable}-var1`
   }, {
-    species: `${P.Alakazam}-var1`
+    species: `${P.Wigglytuff}-var1`
   }],
   'Heat Wave': [{
-    species: `${P.Flareon}-var1`,
+    species: `${P.Magmar}-var1`,
   }, {
-    species: `${P.Ninetales}-var1`
+    species: `${P.Sunflora}-var1`
   }],
   Rain: [{
-    species: `${P.Poliwrath}-var1`
+    species: `${P.Huntail}-var1`
   }, {
-    species: `${P.Mantine}-var1`
+    species: `${P.Gorebyss}-var1`
   }],
   Sandstorm: [{
-    species: `${P.Skarmory}-var1`,
+    species: `${P.Marowak}-var1`,
   }, {
-    species: `${P.Pupitar}-var1`
+    species: `${P.Steelix}-var1`
   }],
   Snow: [{
-    species: `${P.Cloyster}-var1`,
+    species: `${P.Jynx}-var1`,
   }, {
-    species: `${P.Sneasel}-var1`
+    species: `${P.Piloswine}-var1`
   }],
   Thunderstorm: [{
-    species: `${P.Manectric}-var1`,
+    species: `${P.Electabuzz}-var1`,
   }, {
-    species: `${P.Jolteon}-var1`
+    species: `${P.Magneton}-var1`
   }],
   Sunny: [{
-    species: `${P.Snorlax}-var1`,
+    species: `${P.Jumpluff}-var1`,
   }, {
-    species: `${P.Exeggutor}-var1`
+    species: `${P.Furret}-var1`
   }]
 }
 
 const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
   Bay: [{
-    species: `${P.Shuckle}-var1`
+    species: `${P.Golduck}-var1`
   }, {
-    species: `${P.Vaporeon}-var1`
+    species: `${P.Pelipper}-var1`
   }],
   Beach: [{
-    species: `${P.Shuckle}-var1`
+    species: `${P.Walrein}-var1`
   }, {
-    species: `${P.Corsola}-var1`
+    species: `${P.Octillery}-var2`
   }],
   Mountain: [{
-    species: `${P.Graveler}-var1`
+    species: `${P.Golbat}-var1`
   }, {
-    species: `${P.Golem}-var1`
+    species: `${P.Metagross}-var1`
   }],
   Tropical: [{
-    species: `${P.Victreebel}-var1`
+    species: `${P.Tropius}-var1`
   }, {
-    species: `${P.Exeggutor}-var1`
+    species: `${P.Pinsir}-var2`
   }],
   Rural: [{
-    species: `${P.Zangoose}-var1`
+    species: `${P.Persian}-var1`
   }, {
-    species: `${P.Seviper}-var1`
+    species: `${P.Dodrio}-var1`
   }],
   Desert: [{
-    species: `${P.Skarmory}-var1`
+    species: `${P.Dugtrio}-var1`
   }, {
-    species: `${P.Gligar}-var1`
+    species: `${P.Flygon}-var1`
   }],
   Grasslands: [{
-    species: `${P.Vileplume}-var1`
+    species: `${P.Tauros}-var1`
   }, {
-    species: `${P.Arcanine}-var1`
+    species: `${P.Miltank}-var1`
   }],
   Gardens: [{
-    species: `${P.Smeargle}-var1`
+    species: `${P.Mawile}-var1`
   }, {
-    species: `${P.Weepinbell}-var1`
+    species: `${P.Ludicolo}-var1`
   }],
   Forest: [{
-    species: `${P.Weepinbell}-var1`
+    species: `${P.Forretress}-var1`
   }, {
-    species: `${P.Ariados}-var1`
+    species: `${P.Yanma}-var1`
   }],
   Urban: [{
-    species: `${P.Machoke}-var1`
+    species: `${P.Exploud}-var1`
   }, {
-    species: `${P.Machamp}-var1`
+    species: `${P.Dustox}-var1`
   }],
   Rainforest: [{
-    species: `${P.Heracross}-var1`
+    species: `${P.Tangela}-var1`
   }, {
-    species: `${P.Ursaring}-var1`
+    species: `${P.Scizor}-var1`
   }],
   Oceanic: [{
-    species: `${P.Starmie}-var1`
+    species: `${P.Milotic}-var1`
   }, {
-    species: `${P.Lapras}-var1`
+    species: `${P.Kingdra}-var1`
   }]
 }
 
@@ -335,11 +321,19 @@ const getRaidBoss = (rating: number, location: LocationDoc, charms: string[], qu
   if (rating >= 3 && rating <= 4 && hoenn) {
     allBosses.push(...terrainBoss[location.terrain])
   }
-  // if (rating === 5 && !captureDeoxys(questArgs)) {
-  //   allBosses.push( { // Deoxys! :O
-  //     species: `${P.Deoxys_Attack}-var1`
-  //   }, {
-  //     species: `${P.Deoxys_Defense}-var1`
+  if (rating === 5 && !captureDeoxys(questArgs)) {
+    allBosses.push({
+      species: `${P.Deoxys_Speed}-var1`
+    })
+  }
+  // if (rating === 5 && questArgs.hiddenItemsFound.includes(RED_ORB)) {
+  //   allBosses.push({
+  //     species: `${P.Latios}-var1`
+  //   })
+  // }
+  // if (rating === 5 && questArgs.hiddenItemsFound.includes(BLUE_ORB)) {
+  //   allBosses.push({
+  //     species: `${P.Latias}-var1`
   //   })
   // }
   if (!allBosses || !allBosses.length) {
