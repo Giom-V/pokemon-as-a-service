@@ -224,7 +224,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
 
   const move: Move = (() => {
     // Custom move logic
-    if (options && options.moveLogic) {
+    if (options?.moveLogic) {
       const logicalMove = options.moveLogic(turnCount, inTurnCount)
       if (logicalMove) {
         // Otherwise use the default move logic
@@ -233,9 +233,11 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     }
 
     // Secondary move logic
-    console.log(caster.species, caster.moveSecondary, turnCount, inTurnCount)
     if (caster.moveSecondary?.length > 0 && turnCount === 0 && inTurnCount === 0) {
       return randomItem(caster.moveSecondary)
+    }
+    if (caster.moveSecondary?.length > 0 && !(turnCount % 3) && inTurnCount === 1) {
+      return randomItem(caster.moveSecondary) // Use once every 3 turns in a second slot
     }
 
     // Default move logic
