@@ -1,6 +1,7 @@
 import { Log, newLog, logDamage,
-  Move, Pokemon, Field, PokemonDoc, statBuff,
+  Move, Pokemon, Field, statBuff,
 } from './battle/types'
+import {PokemonDoc} from './pokemon'
 import {ItemId} from './type-item'
 
 interface CriticalHit extends Log {
@@ -208,8 +209,10 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
   }
   const validTargets = targets.filter(target => target.currentHp > 0)
   if (validTargets.length === 0) {
-    console.log('No valid targets, autofill')
-    validTargets.push(...targets) // Default to the first one
+    console.log('No valid targets')
+    return {
+      msg: [], move: undefined, target: targets[0]
+    }
   }
 
   const target = (() => {
@@ -219,56 +222,55 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     return validTargets[0]
   })()
 
-  if (pos === 'PRIMARY' || !caster.moveSecondary) {
-    console.log(caster.species, caster.movePrimary)
-    const move = (() => {
-      if (options && options.moveLogic) {
-        const logicalMove = options.moveLogic(turnCount, inTurnCount)
-        if (logicalMove) {
-          // Otherwise use the default move logic
-          return logicalMove
-        }
+  const move: Move = (() => {
+    // Custom move logic
+    if (options && options.moveLogic) {
+      const logicalMove = options.moveLogic(turnCount, inTurnCount)
+      if (logicalMove) {
+        // Otherwise use the default move logic
+        return logicalMove
       }
-      if (Array.isArray(caster.movePrimary)) {
-        let bestMove = caster.movePrimary[0]
-        let bestMult = 0
-        caster.movePrimary.forEach(move => {
-          const {mult} = typeMultiplier(target, move.type)
-          if (mult > bestMult) {
-            bestMove = move
-            bestMult = mult
-          }
-        })
-        console.log('Best move', bestMult, bestMove)
-        if (bestMult === 0) {
-          // If all of a Pokemon's moves are not
-          // available, provide some sort of default.
-          return {...Movepool.Struggle}
-        }
-        return {...bestMove}
-      } else {
-        const {mult} = typeMultiplier(target, caster.movePrimary.type)
-        if (mult === 0) {
-          // If all of a Pokemon's moves are not
-          // available, provide some sort of default.
-          return {...Movepool.Struggle}
-        }
-        return {...caster.movePrimary}
-      }
-    })()
-    
-    return {
-      msg: [],
-      move,
-      target,
     }
-  }
-  const move = {...caster.moveSecondary}
+
+    // Secondary move logic
+    console.log(caster.species, caster.moveSecondary, turnCount, inTurnCount)
+    if (caster.moveSecondary?.length > 0 && turnCount === 0 && inTurnCount === 0) {
+      return randomItem(caster.moveSecondary)
+    }
+
+    // Default move logic
+    if (Array.isArray(caster.movePrimary)) {
+      let bestMove = caster.movePrimary[0]
+      let bestMult = 0
+      caster.movePrimary.forEach(move => {
+        const {mult} = typeMultiplier(target, move.type)
+        if (mult > bestMult) {
+          bestMove = move
+          bestMult = mult
+        }
+      })
+      console.log('Best move', bestMult, bestMove)
+      if (bestMult === 0) {
+        // If all of a Pokemon's moves are not
+        // available, provide some sort of default.
+        return {...Movepool.Struggle}
+      }
+      return {...bestMove}
+    } else {
+      const {mult} = typeMultiplier(target, caster.movePrimary.type)
+      if (mult === 0) {
+        // If all of a Pokemon's moves are not
+        // available, provide some sort of default.
+        return {...Movepool.Struggle}
+      }
+      return {...caster.movePrimary}
+    }
+  })()
+  
   return {
-    // msg: [`${prefix} ${caster.species} used ${move.name}`],
     msg: [],
     move,
-    target: validTargets[0]
+    target,
   }
 }
 
@@ -290,13 +292,13 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
   speedAlignedBattlers.sort(bySpeed)
   speedAlignedBattlers.forEach(caster => {
     if (players.includes(caster)) {
-      const {move, target} = log.push(moveSelection(caster, players, opponents, 'PRIMARY', 'Your', turnCount, 1, options)) as MoveSelection
+      const {move, target} = log.push(moveSelection(caster, players, opponents, 'PRIMARY', 'Your', turnCount, 0, options)) as MoveSelection
       log.push(attack(caster, target, move, field, 'Your'))
       if (endOfGame(opponents)) {
         log.matchEnd = 'player'
       }
     } else if (players.includes(caster)) {
-      const {move, target} = log.push(moveSelection(caster, players, opponents, 'SECONDARY', 'Your', turnCount, 1, options)) as MoveSelection
+      const {move, target} = log.push(moveSelection(caster, players, opponents, 'SECONDARY', 'Your', turnCount, 0, options)) as MoveSelection
       log.push(attack(caster, target, move, field, 'Your'))
       if (endOfGame(opponents)) {
         log.matchEnd = 'player'
@@ -308,14 +310,14 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
           log.push(attack(caster, target, move, field, 'Opposing'))
         }
       } else {
-        const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, 1, options)) as MoveSelection
+        const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, 0, options)) as MoveSelection
         log.push(attack(caster, target, move, field, 'Opposing'))
       }
       if (endOfGame(players)) {
         log.matchEnd = 'opponent'
       }
     } else {
-      const {move, target} = log.push(moveSelection(caster, opponents, players, 'SECONDARY', 'Opposing', turnCount, 1, options)) as MoveSelection
+      const {move, target} = log.push(moveSelection(caster, opponents, players, 'SECONDARY', 'Opposing', turnCount, 0, options)) as MoveSelection
       log.push(attack(caster, target, move, field, 'Opposing'))
       if (endOfGame(players)) {
         log.matchEnd = 'opponent'
@@ -534,7 +536,7 @@ async function matchup(
           return Movepool[data.move] || Movepool.Tackle
         }
       })(),
-      moveSecondary: Movepool[data.moveSupport],
+      moveSecondary: (data.moveSupport ? data.moveSupport.map(m => Movepool[m]) : undefined),
       heldItem: Inventory[heldItems[index]],
       heldItemKey: heldItems[index],
       heldItemConsumed: false,
@@ -561,7 +563,7 @@ async function matchup(
           return Movepool[data.move] || Movepool.Tackle
         }
       })(),
-      moveSecondary: Movepool[data.moveSupport],
+      moveSecondary: (data.moveSupport ? data.moveSupport.map(m => Movepool[m]) : undefined),
       heldItem: Inventory[oppoHeld[index]],
       heldItemConsumed: false,
       heldItemTotallyConsumed: false,
@@ -1141,6 +1143,7 @@ import { Weathers } from './battle/weather'
 import { GLOBAL_QUESTS } from './quests'
 import { ITEMS } from './items-list'
 import { BadgeId } from './type-pokemon'
+import { MoveId } from './type-move'
 exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, response) => {
   Utils.middleware(response)
   const leaderboards = await db.collection('battleStadium').doc('record').get()

@@ -1,3 +1,5 @@
+import { Type } from "./pokemon"
+
 export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Air Cutter' | 'Air Slash' | 'Ancient Power' | 'Aqua Tail' | 'Astonish' |
     'Aurora Beam' | 'Bide' | 'Bite' | 'Blizzard' | 'Body Slam' | 'Bone Club' |
@@ -42,5 +44,40 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Cross Poison' | 'Night Slash' | 'Power Gem' | 'Focus Punch' |
     'Frenzy Plant' | 'Blast Burn' | 'Hydro Cannon' |
     'Tickle' | 'Fake Tears' | 'Feather Dance' | 'Knock Off' | 'Nasty Plot' |
-    'Grass Whistle' | 'Charm' |
+    'Grass Whistle' | 'Charm' | 'Sing' | 'Thunder Fang' | 'Shadow Punch' |
+    'Amnesia' | 'Submission' | 'Quiver Dance' |
     'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield'
+
+// This is a hack to get pokemon.ts to work correctly
+// At some point this should be merged with 'movepool.ts'
+interface IMoveTypeMap {
+    type: Type
+}
+export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
+    // For Murkrow
+    'Wing Attack': { type: 'Flying' },
+    'Brave Bird': { type: 'Flying' },
+    // For Dewgong
+    'Aurora Beam': { type: 'Ice' },
+    'Ice Beam': { type: 'Ice' },
+    // For Magneton
+    'Thunderbolt': { type: 'Electric' },
+    'Electroweb': { type: 'Electric' },
+    // For Ludicolo
+    'Energy Ball': { type: 'Grass' },
+    'Giga Drain': { type: 'Grass' },
+    // For Kingdra
+    'Waterfall': { type: 'Water' },
+    'Hydro Pump': { type: 'Water' },
+    'Outrage': { type: 'Dragon' },
+    'Dragon Breath': { type: 'Dragon' },
+}
+
+export const SupportMoves: MoveId[] = [
+    'Will-O-Wisp', // Weezing
+    'Sing', // Wigglytuff
+    'Grass Whistle', // Sunflora
+    'Amnesia', // Furret
+    'Quiver Dance', // Dustox
+    'Poison Powder', // Tangela
+]

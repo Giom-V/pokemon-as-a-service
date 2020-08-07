@@ -6,6 +6,7 @@ export interface DbRaid {
       species: string
       ready: boolean
       item?: string
+      tank?: boolean
     }
   },
   playerList: string[],
@@ -35,9 +36,10 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { randomItem } from './utils'
 import { Badge } from './badge';
+import {PokemonDoc} from './pokemon'
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
-import { UserDoc, LocationDoc, PokemonDoc, WeatherType, RegionType, TerrainType } from './db-types';
+import { UserDoc, LocationDoc, WeatherType, RegionType, TerrainType } from './db-types';
 import { SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './quests';
 import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
@@ -866,7 +868,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
           return Movepool[data.move] || Movepool.Tackle
         }
       })(),
-      moveSecondary: Movepool[data.moveSupport] || Movepool.Splash,
+      moveSecondary: (data.moveSupport ? data.moveSupport.map(m => Movepool[m]) : undefined),
       heldItem: Inventory[heldItems[index]],
       heldItemKey: heldItems[index],
       heldItemConsumed: false,
@@ -893,7 +895,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
         return Movepool[data.move] || Movepool.Tackle
       }
     })(),
-    moveSecondary: Movepool[data.moveSupport] || Movepool.Splash,
+    moveSecondary: (data.moveSupport ? data.moveSupport.map(m => Movepool[m]) : undefined),
     heldItem: Inventory.lum, // Hold Lum Berry
     heldItemKey: 'lum',
     heldItemConsumed: false,
@@ -1115,10 +1117,24 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   }
 
   /// Look at battle-frontier-2.ts
-  const players = Object.keys(raid.players).sort()
-    .map(key => raid.players[key].species)
-  const playerItems = Object.keys(raid.players).sort()
-    .map(key => raid.players[key].item)
+  const players = [
+    ...Object.keys(raid.players).sort()
+      .filter(key => raid.players[key].tank)
+      .map(key => raid.players[key].species),
+    ...Object.keys(raid.players).sort()
+      .filter(key => !raid.players[key].tank)
+      .map(key => raid.players[key].species),
+  ]
+
+  const playerItems = [
+    ...Object.keys(raid.players).sort()
+      .filter(key => raid.players[key].tank)
+      .map(key => raid.players[key].item),
+    ...Object.keys(raid.players).sort()
+      .filter(key => !raid.players[key].tank)
+      .map(key => raid.players[key].item),
+  ]
+
   const weather = raid.locationWeather
 
   // Run the battle
@@ -1271,22 +1287,28 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
         return user.id
       }))
     })
-    const responses = await allSettled(prizesPromises)
-    console.log(`${raidId} - Prize allocation complete`)
-    responses.forEach((res, i) => {
-      if (res.status === 'rejected') {
-        console.error('Transaction failed', res.reason)
-        prizesMap[playerIds[i]].unshift(
-          'Prize allocation failed: ' +
-          res.reason.toString()
-        )
-        claimUsers.push(playerIds[i])
-      }
-    })
+    try {
+      const responses = await allSettled(prizesPromises)
+      console.log(`${raidId} - Prize allocation complete`)
+      responses.forEach((res, i) => {
+        if (res.status === 'rejected') {
+          console.error(`${raidId} - Transaction failed: ${res.reason}`)
+          prizesMap[playerIds[i]].unshift(
+            'Prize allocation failed: ' +
+            res.reason.toString()
+          )
+          claimUsers.push(playerIds[i])
+        }
+      })
+    } catch (e) {
+      console.error(`${raidId} cannot complete allSettled(prizesPromises)`, e)
+      throw new functions.https.HttpsError('cancelled',
+        `Cannot allocate prizes to all players for some reason, freezing raid: ${e}`)
+    }
   }
 
   // Post log for everyone
-  console.log(prizesMap)
+  console.log(`${raidId} - Prizes Map: ${prizesMap}`)
   try {
     await db.collection('raids').doc(raidId).update({
       boss,
@@ -1370,6 +1392,29 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
   return {
     prizes
   }
+})
+
+exports.raid_tank = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  const {raidId, playerId, isTank} = data
+  const doc = await db.collection('raids').doc(raidId).get()
+  const raid = doc.data() as DbRaid
+  if (raid.state !== CREATED) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'You cannot change this for as the raid is set in stone.')
+  }
+  if (raid.host !== userId) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'Only the host can do this.')
+  }
+  if (!isTank || !playerId) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'Failed precondition.')
+  }
+
+  await db.collection('raids').doc(raidId).update({
+    [`players.${playerId}.tank`]: isTank === true
+  })
 })
 
 exports.raid_list = functions.https.onCall(async (data, context) => {

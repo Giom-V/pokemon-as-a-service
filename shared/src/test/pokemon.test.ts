@@ -1,0 +1,36 @@
+import test from 'ava'
+import * as Pkmn from '../pokemon'
+import * as P from '../type-pokemon'
+
+test('Get default Pokemon if form', t => {
+  const unownAny = Pkmn.get(P.Unown)
+  t.is(unownAny.hp, 48)
+
+  const unownA = Pkmn.get('potw-201-a')
+  t.is(unownA.hp, 48)
+
+  const spindaA = Pkmn.get('potw-327-a')
+  t.is(spindaA.hp, 60)
+
+  // Test inverse
+  const castformSun = Pkmn.get(P.Castform_Sunny)
+  t.is(castformSun.type1, 'Fire')
+
+  const castformRain = Pkmn.get(P.Castform_Rainy)
+  t.is(castformRain.type1, 'Water')
+})
+
+test('Replace moves in variant', t => {
+  const murkrow = Pkmn.get(P.Murkrow)
+  t.deepEqual(murkrow.move, ['Foul Play', 'Wing Attack'])
+
+  const murkrow1 = Pkmn.get(`${P.Murkrow}-var1`)
+  // Should replace Wing Attack; and add Heat Wave
+  t.deepEqual(murkrow1.move, ['Foul Play', 'Brave Bird', 'Heat Wave'])
+})
+
+test('Support moves go into secondary slot', t => {
+  const weezing1 = Pkmn.get(`${P.Weezing}-var1`)
+  t.deepEqual(weezing1.move, ['Sludge Bomb', 'Flamethrower'])
+  t.deepEqual(weezing1.moveSupport, ['Will-O-Wisp'])
+})

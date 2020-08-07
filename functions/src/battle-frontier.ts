@@ -6,7 +6,7 @@ import * as Sprite from './sprites'
 import { typeMatchup } from './battle/matchup';
 import { Movepool } from './battle/movepool';
 import { BATTLE_TIERS } from './battle-tiers';
-import { PokemonDoc } from './db-types'
+import { PokemonDoc } from './pokemon'
 import * as Pkmn from './pokemon'
 import { RuntimeOptions } from 'firebase-functions';
 

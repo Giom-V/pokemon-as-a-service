@@ -14,6 +14,6 @@
   "scripts": {
     "build": "tsc && cp ./lib/*.js ../src && cp ./src/*.ts ../functions/src/",
     "deploy": "",
-    "test": "ava ./lib/test/badge.test.js"
+    "test": "yarn build && ava"
   }
 }
