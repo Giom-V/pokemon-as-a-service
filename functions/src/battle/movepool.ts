@@ -404,6 +404,19 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: FLINCH_25
   },
+  Amnesia: {
+    name: 'Amnesia',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      return BUFF_STAT(caster, 'spDefense', 2)
+    }
+  },
   'Ancient Power': {
     name: 'Ancient Power',
     accuracy: 1,
@@ -1878,7 +1891,6 @@ export const Movepool: Movepool = {
       return {
         msg: [
           `${caster.species} wagged its fingers`,
-          `${caster.species} used ${move.name}`,
           ...newmove.onBeforeMove(caster, target, move, field).msg
         ]
       }
@@ -2305,6 +2317,23 @@ export const Movepool: Movepool = {
     },
     onAfterMove: nop
   },
+  'Quiver Dance': {
+    name: 'Quiver Dance',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      const log = newLog()
+      log.push(BUFF_STAT(caster, 'spAttack', 1))
+      log.push(BUFF_STAT(caster, 'spDefense', 1))
+      log.push(BUFF_STAT(caster, 'speed', 1))
+      return log
+    }
+  },
   'Raid Heal': {
     name: 'Raid Heal',
     accuracy: Infinity,
@@ -2518,6 +2547,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
+  'Shadow Punch': {
+    name: 'Shadow Punch',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.9,
+    type: 'Ghost',
+    onBeforeMove: nop,
+    onAfterMove: nop
+  },
   'Shock Wave': {
     name: 'Shock Wave',
     accuracy: Infinity,
@@ -2550,6 +2590,20 @@ export const Movepool: Movepool = {
     type: 'Bug',
     onBeforeMove: nop,
     onAfterMove: BUFF_ALL
+  },
+  'Sing': {
+    name: 'Sing',
+    accuracy: 0.55,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Normal',
+    onBeforeMove: nop,
+    onAfterMove: (_, target, __) => {
+      return APPLY_STATUS(target, StatusMap.Asleep,
+        `${target.species} fell into a deep sleep`)
+    }
   },
   'Sky Uppercut': {
     name: 'Sky Uppercut',
@@ -2788,6 +2842,19 @@ export const Movepool: Movepool = {
       return RECOIL(caster, damage, 8)
     }
   },
+  Submission: {
+    name: 'Submission',
+    accuracy: 0.8,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.6,
+    type: 'Fighting',
+    onBeforeMove: nop,
+    onAfterMove: (caster, _, __, damage) => {
+      return RECOIL(caster, damage, 4)
+    }
+  },
   Superpower: {
     name: 'Superpower',
     accuracy: 1,
@@ -2921,6 +2988,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: PARALYZE_25
   },
+  'Thunder Fang': {
+    name: 'Thunder Fang',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Electric',
+    onBeforeMove: nop,
+    onAfterMove: PARALYZE_25
+  },
   'Thunder Punch': {
     name: 'Thunder Punch',
     accuracy: 1,
@@ -2956,6 +3034,7 @@ export const Movepool: Movepool = {
       const log = newLog()
       log.push(BUFF_STAT(target, 'attack', -1))
       log.push(BUFF_STAT(target, 'defense', -1))
+      return log
     }
   },
   Transform: {
