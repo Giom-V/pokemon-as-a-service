@@ -1,21 +1,5 @@
-import { Type } from "../pokemon"
+import { Type, PokemonDoc } from "../pokemon"
 import { WeatherEvent } from "./weather"
-
-export interface PokemonDoc {
-  species: string
-  abilityName?: string
-  type1: Type
-  type2?: Type
-  hp: number
-  attack: number
-  defense: number
-  spAttack: number
-  spDefense: number
-  speed: number
-  move: string | string[]
-  moveSupport?: string
-  moveTMs?: string[]
-}
 
 export interface Pokemon extends PokemonDoc {
   badge: string
@@ -29,7 +13,7 @@ export interface Pokemon extends PokemonDoc {
   status?: Status
   conditions?: Status[] // Things like Flinch aren't permanent in the same way
   movePrimary: Move | Move[]
-  moveSecondary?: Move
+  moveSecondary?: Move[]
   fainted: boolean
   moves: {
     lastMove: string
