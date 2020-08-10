@@ -95,6 +95,7 @@ export interface Field {
   weather: WeatherEvent
   terrain?: never
   naturePower: Type
+  mudSport: number
 }
 
 export interface Log {

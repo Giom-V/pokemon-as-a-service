@@ -134,6 +134,11 @@ export function attack(
   const dmgRange = Math.random() * 0.1 + 0.95 // Random float 0.95x - 1.05x
   const atkStat = (caster[move.attackKey] || 50) * statBuff(caster.statBuffs[move.attackKey])
   const defStat = (target[move.defenseKey] || 50) * statBuff(target.statBuffs[move.defenseKey])
+
+  if (field.mudSport && move.type === 'Electric') {
+    move.power /= 2 // Halve the base power of Electric-type moves
+  }
+
   const dmg = atkStat * mult * stab * move.power * dmgRange / defStat * 50
   const adjustedDmg = Math.min(dmg, target.currentHp)
   if (move.power > 0) {
@@ -360,6 +365,9 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
   if (field.weather) {
     log.push(field.weather.onTurnEnd(speedAlignedBattlers))
   }
+  if (field.mudSport) {
+    field.mudSport--
+  }
 
   console.log('Turn ends')
 
@@ -403,7 +411,8 @@ export function execute(
   const field: Field = {
     naturePower: 'Grass',
     weather,
-    trickRoom: false
+    trickRoom: false,
+    mudSport: 0
   }
 
   log.push(weather.onActivation([...players, ...opponents]))
@@ -646,12 +655,13 @@ export const PRIZES_TRS_RB: ItemId[] = [
 
 export const PRIZES_TRS_GS: ItemId[] = [
   'tr-Protect', 'tr-Swagger', 'tr-Defense Curl', 'tr-Hypnosis',
+  'tr-Confuse Ray',
 ]
 
 export const PRIZES_TRS_RSE: ItemId[] = [
   'tr-Iron Defense', 'tr-Flatter', 'tr-Bulk Up', 'tr-Calm Mind',
   'tr-Dragon Dance', 'tr-Grass Whistle', 'tr-Charm', 'tr-Feather Dance',
-  'tr-Knock Off', 'tr-Fake Tears', 'tr-Tickle',
+  'tr-Knock Off', 'tr-Fake Tears', 'tr-Tickle', 'tr-Mud Sport',
 ]
 
 export const PRIZES_TRS_DPPt: ItemId[] = [

@@ -3,6 +3,7 @@ import { StatusMap } from "./status"
 import * as Pkmn from '../pokemon'
 import { randomItem } from "../utils"
 import { MoveId } from "../type-move"
+import { Weathers } from "./weather"
 
 type Movepool = {
   [name in MoveId]: Move
@@ -705,6 +706,17 @@ export const Movepool: Movepool = {
     onAfterMove: (_, target: Pokemon) => {
       return BUFF_STAT(target, 'attack', -2)
     }
+  },
+  'Confuse Ray': {
+    name: 'Confuse Ray',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Ghost',
+    onBeforeMove: nop,
+    onAfterMove: CONFUSE_100,
   },
   Confusion: {
     name: 'Confusion',
@@ -1466,6 +1478,22 @@ export const Movepool: Movepool = {
     },
     onAfterMove: nop,
   },
+  Hail: {
+    name: 'Hail',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (_, __, ___, ____, field: Field) => {
+      const log = newLog()
+      field.weather = {...Weathers.Snow}
+      log.add('Hail began falling.')
+      return log
+    }
+  },
   'Hammer Arm': {
     name: 'Hammer Arm',
     accuracy: 0.9,
@@ -1976,6 +2004,22 @@ export const Movepool: Movepool = {
     type: 'Ground',
     onBeforeMove: nop,
     onAfterMove: (_, target) => BUFF_STAT(target, 'speed', -1)
+  },
+  'Mud Sport': {
+    name: 'Mud Sport',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (_, __, ___, ____, field: Field) => {
+      const log = newLog()
+      field.mudSport = 5
+      log.add('A layer of mud covered the field.')
+      return log
+    }
   },
   'Nasty Plot': {
     name: 'Nasty Plot',
@@ -2496,6 +2540,22 @@ export const Movepool: Movepool = {
     type: 'Fire',
     onBeforeMove: nop,
     onAfterMove: BURN_25
+  },
+  Sandstorm: {
+    name: 'Sandstorm',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (_, __, ___, ____, field: Field) => {
+      const log = newLog()
+      field.weather = {...Weathers.Sandstorm}
+      log.add('Strong sands began blowing.')
+      return log
+    }
   },
   Scald: {
     name: 'Scald',
