@@ -903,8 +903,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
   // Buff Raid Boss
   switch (rating) {
     case 1: {
-      opponentPokemon.totalHp *= 6
-      opponentPokemon.currentHp *= 6
+      opponentPokemon.totalHp *= 6.5
+      opponentPokemon.currentHp *= 6.5
       opponentPokemon.attack *= 3.25
       opponentPokemon.spAttack *= 3.25
       opponentPokemon.defense *= 3.5
@@ -913,52 +913,52 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       break;
     }
     case 2: {
-      opponentPokemon.totalHp *= 9
-      opponentPokemon.currentHp *= 9
+      opponentPokemon.totalHp *= 10
+      opponentPokemon.currentHp *= 10
       opponentPokemon.attack *= 3.75
       opponentPokemon.spAttack *= 3.75
-      opponentPokemon.defense *= 4
-      opponentPokemon.spDefense *= 4
+      opponentPokemon.defense *= 4.25
+      opponentPokemon.spDefense *= 4.25
       opponentPokemon.speed *= 2.25
       break;
     }
     case 3: {
-      opponentPokemon.totalHp *= 12
-      opponentPokemon.currentHp *= 12
+      opponentPokemon.totalHp *= 13
+      opponentPokemon.currentHp *= 13
       opponentPokemon.attack *= 3.75
       opponentPokemon.spAttack *= 3.75
-      opponentPokemon.defense *= 4
-      opponentPokemon.spDefense *= 4
+      opponentPokemon.defense *= 4.25
+      opponentPokemon.spDefense *= 4.25
       opponentPokemon.speed *= 2.5
       break;
     }
     case 4: {
-      opponentPokemon.totalHp *= 15
-      opponentPokemon.currentHp *= 15
+      opponentPokemon.totalHp *= 16
+      opponentPokemon.currentHp *= 16
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 4.5
-      opponentPokemon.spDefense *= 4.5
+      opponentPokemon.defense *= 4.75
+      opponentPokemon.spDefense *= 4.75
       opponentPokemon.speed *= 2.75
       break;
     }
     case 5: {
-      opponentPokemon.totalHp *= 18
-      opponentPokemon.currentHp *= 18
+      opponentPokemon.totalHp *= 19
+      opponentPokemon.currentHp *= 19
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 5.25
-      opponentPokemon.spDefense *= 5.25
+      opponentPokemon.defense *= 5.5
+      opponentPokemon.spDefense *= 5.5
       opponentPokemon.speed *= 3
       break;
     }
     case 6: {
-      opponentPokemon.totalHp *= 21
-      opponentPokemon.currentHp *= 21
+      opponentPokemon.totalHp *= 22.5
+      opponentPokemon.currentHp *= 22.5
       opponentPokemon.attack *= 4
       opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 5.75
-      opponentPokemon.spDefense *= 5.75
+      opponentPokemon.defense *= 6
+      opponentPokemon.spDefense *= 6
       opponentPokemon.speed *= 3
       break;
     }
