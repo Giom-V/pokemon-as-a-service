@@ -16,7 +16,7 @@ function getStats({hp, attack, defense, spAttack, spDefense, speed}) {
       <td>HP</td><td>ATK</td><td>DEF</td><td>SpA</td><td>SpD</td><td>SPE</td>
     </tr>
     <tr>
-      <td>${hp}</td><td>${attack}</td><td>${defense}</td>
+      <td>${Math.ceil(hp)}</td><td>${attack}</td><td>${defense}</td>
       <td>${spAttack}</td><td>${spDefense}</td><td>${speed}</td>
     </tr>
   </table>`
@@ -25,19 +25,20 @@ function getStats({hp, attack, defense, spAttack, spDefense, speed}) {
 export function openPokedex(badgeId, _, currentBadges) {
   document.getElementById('dex-dialog').open();
 
-  const {moveTMs, type1, type2, species, pokedex, move, novelMoves} = Pkmn.get(badgeId)
+  const {
+    moveTMs, type1, type2, species, pokedex, moveAll, move, moveSupport
+  } = Pkmn.get(badgeId)
+
+  const badgeMoves = [...move, ...moveSupport]
 
   const altMoves = (() => {
-    if (novelMoves) {
-      const alts = novelMoves.flat()
-        .filter(m => !move.includes(m))
-      if (alts.length) {
-        return `<br>Variants may have: ${getMoves(alts)}`
-      } else {
-        return ``
-      }
+    const alts = moveAll
+      .filter(m => !badgeMoves.includes(m))
+    if (alts.length) {
+      return `<br>Variants may have: ${getMoves(alts)}`
+    } else {
+      return ``
     }
-    return ``
   })()
 
   const tmsList = (() => {
@@ -57,7 +58,7 @@ export function openPokedex(badgeId, _, currentBadges) {
     `} <small>#${badgeNumber}</small>`;
   document.getElementById('dex-img').src = Sprite.pkmn(badgeId)
   document.getElementById('dex-text').innerHTML = `${pokedex}<br><br>
-      Known Moves: ${getMoves(move)}
+      Known Moves: ${getMoves(badgeMoves)}
       ${altMoves}
       ${tmsList}<br><br>
       ${getStats(Pkmn.get(badgeId))}`
