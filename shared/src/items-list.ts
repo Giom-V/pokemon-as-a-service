@@ -1026,32 +1026,13 @@ const ITEMS_MOVES: ItemList = {
     buy: 20, sell: 10,
     battle: true, daycare: false,
   },
-  // 'tr-Endeavor': {
-  //   label: 'TR-02X Endeavor',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
-  // 'tr-Ingrain': {
-  //   label: 'TR-02X Ingrain',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
+  ///
   [TX('tr', 'Knock Off')]: {
     label: 'TR-031 Knock Off',
     category: 'trs',
     buy: 16, sell: 8,
     battle: true, daycare: false,
   },
-  // 'tr-Imprison': {
-  //   label: 'TR-028 Imprison',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
-  // 'tr-Wish': {
-  //   label: 'TR-029 Wish',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
   [TX('tr', 'Flatter')]: {
     label: 'TR-032 Flatter',
     category: 'trs',
@@ -1073,11 +1054,8 @@ const ITEMS_MOVES: ItemList = {
   // 'tr-Belly Drum': {}
   // 'tr-Safeguard': {}
   // 'tr-Cotton Spore': {}
-  // ^tr-Mud Sport
-  // ^tr-Hail
   // tr-Sunny Day
   // tr-Rain Dance
-  // ^tr-Sandstorm
   // tr-Haze
   // tr-Reflect
   // tr-Light Screen
@@ -1088,6 +1066,26 @@ const ITEMS_MOVES: ItemList = {
   // },
   // 'tr-Fake Out': {
   //   label: 'TR-016 Fake Out',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Endeavor': {
+  //   label: 'TR-02X Endeavor',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Ingrain': {
+  //   label: 'TR-02X Ingrain',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Imprison': {
+  //   label: 'TR-028 Imprison',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Wish': {
+  //   label: 'TR-029 Wish',
   //   category: 'trs',
   //   buy: 16, sell: 8,
   // },

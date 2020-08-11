@@ -1,5 +1,6 @@
 import { MoveId } from "./type-move"
 import {ItemId} from './type-item'
+import { Treecko } from "./type-pokemon"
 
 export interface Item {
   label: string
@@ -928,11 +929,12 @@ const ITEMS_MOVES: ItemList = {
     buy: 16, sell: 8,
     battle: true, daycare: false,
   },
-  // 'tr-Endure': {
-  //   label: 'TR-012 Endure',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
+  [TX('tr', 'Confuse Ray')]: {
+    label: 'TR-012 Confuse Ray',
+    category: 'trs',
+    buy: 16, sell: 8,
+    battle: true, daycare: false,
+  },
   [TX('tr', 'Bulk Up')]: {
     label: 'TR-013 Bulk Up',
     category: 'trs',
@@ -951,11 +953,12 @@ const ITEMS_MOVES: ItemList = {
     buy: 0, sell: 5,
     battle: true, daycare: false,
   },
-  // 'tr-Fake Out': {
-  //   label: 'TR-016 Fake Out',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
+  [TX('tr', 'Mud Sport')]: {
+    label: 'TR-016 Mud Sport',
+    category: 'trs',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
   [TX('tr', 'Frenzy Plant')]: {
     label: 'TR-017 Frenzy Plant',
     category: 'trs',
@@ -1011,6 +1014,61 @@ const ITEMS_MOVES: ItemList = {
     buy: 16, sell: 8,
     battle: true, daycare: false,
   },
+  [TX('tr', 'Hail')]: {
+    label: 'TR-027 Hail',
+    category: 'trs',
+    buy: 20, sell: 10,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Sandstorm')]: {
+    label: 'TR-028 Sandstorm',
+    category: 'trs',
+    buy: 20, sell: 10,
+    battle: true, daycare: false,
+  },
+  ///
+  [TX('tr', 'Knock Off')]: {
+    label: 'TR-031 Knock Off',
+    category: 'trs',
+    buy: 16, sell: 8,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Flatter')]: {
+    label: 'TR-032 Flatter',
+    category: 'trs',
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Nasty Plot')]: {
+    label: 'TR-033 Nasty Plot',
+    category: 'trs',
+    buy: 16, sell: 8,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Grass Whistle')]: {
+    label: 'TR-034 Grass Whistle',
+    category: 'trs',
+    buy: 16, sell: 8,
+    battle: true, daycare: false,
+  },
+  // 'tr-Belly Drum': {}
+  // 'tr-Safeguard': {}
+  // 'tr-Cotton Spore': {}
+  // tr-Sunny Day
+  // tr-Rain Dance
+  // tr-Haze
+  // tr-Reflect
+  // tr-Light Screen
+  // 'tr-Endure': {
+  //   label: 'TR-0XX Endure',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
+  // 'tr-Fake Out': {
+  //   label: 'TR-016 Fake Out',
+  //   category: 'trs',
+  //   buy: 16, sell: 8,
+  // },
   // 'tr-Endeavor': {
   //   label: 'TR-02X Endeavor',
   //   category: 'trs',
@@ -1021,12 +1079,6 @@ const ITEMS_MOVES: ItemList = {
   //   category: 'trs',
   //   buy: 16, sell: 8,
   // },
-  [TX('tr', 'Knock Off')]: {
-    label: 'TR-027 Knock Off',
-    category: 'trs',
-    buy: 16, sell: 8,
-    battle: true, daycare: false,
-  },
   // 'tr-Imprison': {
   //   label: 'TR-028 Imprison',
   //   category: 'trs',
@@ -1037,36 +1089,6 @@ const ITEMS_MOVES: ItemList = {
   //   category: 'trs',
   //   buy: 16, sell: 8,
   // },
-  [TX('tr', 'Flatter')]: {
-    label: 'TR-030 Flatter',
-    category: 'trs',
-    buy: 0, sell: 10,
-    battle: true, daycare: false,
-  },
-  [TX('tr', 'Nasty Plot')]: {
-    label: 'TR-031 Nasty Plot',
-    category: 'trs',
-    buy: 16, sell: 8,
-    battle: true, daycare: false,
-  },
-  [TX('tr', 'Grass Whistle')]: {
-    label: 'TR-032 Grass Whistle',
-    category: 'trs',
-    buy: 16, sell: 8,
-    battle: true, daycare: false,
-  },
-  // 'tr-Belly Drum': {}
-  // 'tr-Safeguard': {}
-  // 'tr-Cotton Spore': {}
-  // ^tr-Confuse Ray
-  // ^tr-Mud Sport
-  // ^tr-Hail
-  // tr-Sunny Day
-  // tr-Rain Dance
-  // ^tr-Sandstorm
-  // tr-Haze
-  // tr-Reflect
-  // tr-Light Screen
 }
 
 export const ITEMS: ItemList = {
@@ -1130,6 +1152,9 @@ const generalMoveTutors: {name: ItemId, rate: number}[] = [{
 }, {
   name: 'tr-Dragon Dance',
   rate: 3
+}, {
+  name: 'tr-Mud Sport',
+  rate: 3,
 }]
 
 export const BAZAAR: Bazaar = {
