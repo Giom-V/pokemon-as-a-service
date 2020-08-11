@@ -160,6 +160,7 @@ class MyPokedex extends PolymerElement {
     this.$[`${region}-pokemon`].querySelector(selector).classList.remove('uncaught')
     this.$[`${region}-pokemon`].querySelector(selector).onclick = (event) => {
       if (event.path[1].classList.contains('uncaught')) return;
+      console.info(`Opening Pokedex entry ${badge}`)
       openPokedex(badge, undefined, this.currentBadges);
     }
     if (!Pkmn.get(badge)) {
@@ -203,7 +204,7 @@ class MyPokedex extends PolymerElement {
       this.$['count-kanto'].innerText += ' 🎉'
     }
     for (const badge of kantoSet) {
-      this.unlockPokedexEntry('kanto', badge)
+      this.unlockPokedexEntry('kanto', Badge.toSimpleString(badge))
     }
 
     const johtoSet = this.getRegionalSet(pokemonList, RANGE[2])
@@ -213,7 +214,7 @@ class MyPokedex extends PolymerElement {
       this.$['count-johto'].innerText += ' 🎉'
     }
     for (const badge of johtoSet) {
-      this.unlockPokedexEntry('johto', badge)
+      this.unlockPokedexEntry('johto', Badge.toSimpleString(badge))
     }
 
     const hoennSet = this.getRegionalSet(pokemonList, RANGE[3])
@@ -223,7 +224,7 @@ class MyPokedex extends PolymerElement {
       this.$['count-hoenn'].innerText += ' 🎉'
     }
     for (const badge of hoennSet) {
-      this.unlockPokedexEntry('hoenn', badge)
+      this.unlockPokedexEntry('hoenn', Badge.toSimpleString(badge))
     }
   }
 
