@@ -24,7 +24,11 @@
           }
         ]
       }
-    ]
+    ],
+    "redirects": [{
+      "source": "**",
+      "destination": "index.html"
+    }]
   },
   "emulators": {
     "functions": {
