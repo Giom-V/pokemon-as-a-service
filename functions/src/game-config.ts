@@ -1,5 +1,6 @@
 import * as admin from 'firebase-admin'
 import * as P from './type-pokemon'
+import { ItemId } from './type-item';
 
 const db = admin.firestore();
 
@@ -13,6 +14,11 @@ export const MAIL_BADGES = {
 export const BREEDING_CLUB = [
   P.Growlithe, P.Phanpy, P.Poochyena, P.Zigzagoon,
 ]
+
+export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
+  tm: 'tm-Focus Punch',
+  tr: 'tr-Confuse Ray',
+}
 
 let _sudowoodoArray = []
 export const sudowoodoArray = () => {

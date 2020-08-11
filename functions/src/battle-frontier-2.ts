@@ -1156,6 +1156,7 @@ import { GLOBAL_QUESTS } from './quests'
 import { ITEMS } from './items-list'
 import { BadgeId } from './type-pokemon'
 import { MoveId } from './type-move'
+import { STADIUM_REWARDS } from './game-config'
 exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, response) => {
   Utils.middleware(response)
   const leaderboards = await db.collection('battleStadium').doc('record').get()
@@ -1232,22 +1233,21 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
 
     // For each top weekly player, reward them with TM and TR
     const tmPromises = []
-    const TM_REWARD = 'tm-Focus Punch'
-    const TR_REWARD = 'tr-Knock Off'
+
     topWinsWeekly.forEach(winner => {
       const {uid} = winner
       tmPromises.push(db.runTransaction(async transaction => {
         const user = await transaction.get(db.collection('users').doc(uid))
         const {items} = user.data()
-        if (items[TM_REWARD]) {
-          items[TM_REWARD]++
+        if (items[STADIUM_REWARDS.tm]) {
+          items[STADIUM_REWARDS.tm]++
         } else {
-          items[TM_REWARD] = 1
+          items[STADIUM_REWARDS.tm] = 1
         }
-        if (items[TR_REWARD]) {
-          items[TR_REWARD]++
+        if (items[STADIUM_REWARDS.tr]) {
+          items[STADIUM_REWARDS.tr]++
         } else {
-          items[TR_REWARD] = 1
+          items[STADIUM_REWARDS.tr] = 1
         }
         transaction.update(db.collection('users').doc(uid), {items})
       }))
