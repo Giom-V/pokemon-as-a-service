@@ -8,8 +8,9 @@
   "dependencies": {},
   "private": true,
   "devDependencies": {
+    "@ava/typescript": "^1.1.1",
     "ava": "^3.6.0",
-    "typescript": "~3.7.5"
+    "typescript": "~3.9.7"
   },
   "scripts": {
     "build": "tsc && cp ./lib/*.js ../src && cp ./src/*.ts ../functions/src/",

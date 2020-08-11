@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
     "lib": ["es2017"],
-    "module": "commonjs",
+    "module": "es6",
+    "moduleResolution": "node",
     "noImplicitReturns": true,
     "outDir": "lib",
     "sourceMap": true,
