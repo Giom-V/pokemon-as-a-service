@@ -2453,6 +2453,22 @@ export const Movepool: Movepool = {
       }
     }
   },
+  'Rain Dance': {
+    name: 'Rain Dance',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (_, __, ___, ____, field: Field) => {
+      const log = newLog()
+      field.weather = {...Weathers.Rain}
+      log.add('It started to rain.')
+      return log
+    }
+  },
   'Razor Leaf': {
     name: 'Razor Leaf',
     accuracy: 0.95,
@@ -2913,6 +2929,22 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (caster, _, __, damage) => {
       return RECOIL(caster, damage, 4)
+    }
+  },
+  'Sunny Day': {
+    name: 'Sunny Day',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (_, __, ___, ____, field: Field) => {
+      const log = newLog()
+      field.weather = {...Weathers.Sunny}
+      log.add('The sky grew bright and warm.')
+      return log
     }
   },
   Superpower: {
