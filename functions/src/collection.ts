@@ -3,7 +3,7 @@ import * as admin from 'firebase-admin'
 import { Badge } from './badge';
 import * as Utils from './utils';
 import * as Sprite from './sprites';
-import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS, HOLD_ITEM_RATE } from './encounter'
+import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS_5, HOLD_ITEMS_15, } from './encounter'
 import { UserDoc, ReleasedDoc, LocationDoc } from './db-types';
 import { gameConfigLoad } from './game-config';
 import { SHINY_LIST } from './shiny';
@@ -170,8 +170,12 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       holdItem = 'pokeball'
     }
     // 5% chance to get a hold item
-    if (HOLD_ITEMS[selectedPokemon] && Math.random() < HOLD_ITEM_RATE()) {
-      holdItem = HOLD_ITEMS[selectedPokemon]
+    if (HOLD_ITEMS_5[selectedPokemon] && Math.random() < 0.05  /* 5% */) {
+      holdItem = HOLD_ITEMS_5[selectedPokemon]
+    }
+    // 15% chance to get a hold item
+    if (HOLD_ITEMS_15[selectedPokemon] && Math.random() < 0.15 /* 15% */) {
+      holdItem = HOLD_ITEMS_15[selectedPokemon]
     }
   
     // If the user is suspected to be running a script, they will never get a held item

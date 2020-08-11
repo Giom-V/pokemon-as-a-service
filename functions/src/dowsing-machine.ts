@@ -35,9 +35,9 @@ const FieldValue = admin.firestore.FieldValue
 
 const SHINY_RATE = (hiddenItemsFound: string[]) => {
   if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/256
+    return 3/64
   }
-  return 1/256
+  return 1/64
 }
 
 interface DowseItemDoc {

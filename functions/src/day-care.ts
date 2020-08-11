@@ -18,9 +18,9 @@ const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 const SHINY_RATE = (hiddenItemsFound: string[]) => {
   if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/512
+    return 3/128
   }
-  return 1/512
+  return 1/128
 }
 
 export type BreedState = 'MOTHER-LIKE' | 'FATHER-LIKE' | 'INVALID'
