@@ -7,6 +7,7 @@ import { randomItem } from './utils';
 import * as Pkmn from './pokemon'
 import { tradeEvolutionsMap, validNoOps, tradeEvolution, ItemBasedFunction } from './gts.utils';
 import { ITEMS } from './items-list';
+import { user } from 'firebase-functions/lib/providers/auth';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -64,6 +65,11 @@ const rebuildCache = async () => {
 exports.gts_query = functions.https.onCall(async (data, context) => {
   console.log('gts_query requested')
   const userId = context.auth.uid
+
+  if (!userId) {
+    throw new functions.https.HttpsError('not-found', 'Not found')
+  }
+
   const queryEntries = []
 
   let querySnapshot

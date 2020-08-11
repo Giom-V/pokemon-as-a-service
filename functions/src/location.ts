@@ -117,7 +117,11 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   await db.collection('locations').doc('_forecasts').set(locationMap)
 })
 
-export const location_list = functions.https.onCall(async (_, __) => {
+export const location_list = functions.https.onCall(async (_, context) => {
+  if (!context.auth.uid) {
+    throw new functions.https.HttpsError('not-found', 'Not found')
+  }
+
   const locations = await db.collection('locations').doc('_forecasts').get()
   const data = locations.data()
   const keys = Object.keys(data).sort()
