@@ -181,7 +181,8 @@ test('Test attack flow - Items', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Cloudy,
-    trickRoom: false
+    trickRoom: false,
+    mudSport: 0,
   }
   const tackle = {...Movepool.Tackle}
   t.is(tackle.power, 0.6)
@@ -213,7 +214,8 @@ test('Test attack flow - Move effect', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Cloudy,
-    trickRoom: false
+    trickRoom: false,
+    mudSport: 0,
   }
   
   attack(cubone, electrode, stringShot, field, 'Your')
@@ -230,7 +232,8 @@ test('Test attack flow - No effect', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Cloudy,
-    trickRoom: false
+    trickRoom: false,
+    mudSport: 0,
   }
   const spark = {...Movepool.Spark}
 
@@ -245,7 +248,8 @@ test('Test attack flow - Miss', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Cloudy,
-    trickRoom: false
+    trickRoom: false,
+    mudSport: 0,
   }
   const noop = {...Movepool.Noop}
 
@@ -260,7 +264,8 @@ test('Stat buffing and clamps', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Cloudy,
-    trickRoom: false
+    trickRoom: false,
+    mudSport: 0,
   }
 
   const log = BUFF_STAT(magikarp, 'attack', 1)
@@ -287,7 +292,8 @@ test('Solar Beam instant', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers["Heat Wave"],
-    trickRoom: false
+    trickRoom: false,
+    mudSport: 0,
   }
 
   const solarBeam = {...Movepool["Solar Beam"]}
@@ -301,7 +307,8 @@ test('Weather activation', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Sandstorm,
-    trickRoom: false
+    trickRoom: false,
+    mudSport: 0,
   }
   field.weather.onActivation([magikarp, golem])
   t.is(golem.spDefense, 1.5, 'Golem did not get a sandstorm boost!')
@@ -313,7 +320,8 @@ test('Weather damage', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Sandstorm,
-    trickRoom: false
+    trickRoom: false,
+    mudSport: 0,
   }
   field.weather.onTurnEnd([magikarp, golem])
   t.is(golem.currentHp, golem.totalHp, 'Golem did took sandstorm damage!')
@@ -326,7 +334,8 @@ test('Protection', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Sunny,
-    trickRoom: false
+    trickRoom: false,
+    mudSport: 0,
   }
   magikarp.conditions = [{...StatusMap.Protect}]
   const log = attack(golem, magikarp, Movepool.Tackle, field, 'Your')
@@ -341,7 +350,8 @@ test('Knock Off', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Sunny,
-    trickRoom: false
+    trickRoom: false,
+    mudSport: 0,
   }
   const knockOffMsg = `Golem knocked off Magikarp's Amulet Coin!`
 
@@ -367,7 +377,8 @@ test('Technical Record replacement', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Sunny,
-    trickRoom: false
+    trickRoom: false,
+    mudSport: 0,
   }
 
   const log = turn([magikarp], [golem], field, 0)
@@ -388,7 +399,8 @@ test('Technical Record plucked', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Sunny,
-    trickRoom: false
+    trickRoom: false,
+    mudSport: 0,
   }
 
   const log = turn([magikarp], [golem], field, 0)
