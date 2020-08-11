@@ -47,6 +47,15 @@ class BattleRaids extends PolymerElement {
             border: solid 1px #555;
         }
 
+        span.tank {
+          cursor: pointer;
+        }
+
+        .grayed {
+          filter: grayscale(1);
+          opacity: 0.6;
+        }
+
         #match-species, #hpbar-species {
           margin-right: 300px;
         }
@@ -93,7 +102,8 @@ class BattleRaids extends PolymerElement {
         }
 
         :host(.join) #preliminary,
-        :host(.join) #results
+        :host(.join) #results,
+        :host(.join) #raid-list-card
         {
           display: none;
         }
@@ -102,7 +112,8 @@ class BattleRaids extends PolymerElement {
         }
 
         :host(.complete) #preliminary,
-        :host(.complete) #join
+        :host(.complete) #join,
+        :host(.complete) #raid-list-card
         {
           display: none;
         }
@@ -413,6 +424,16 @@ class BattleRaids extends PolymerElement {
           <template is="dom-if" if="{{item.ready}}">
           ✔️
           </template>
+          <template is="dom-if" if="{{item.tank}}">
+            <span class="tank" on-tap="tank" data-player$="{{item.key}}" data-istank="false" title="Player has high position">
+              🥇
+            </span>
+          </template>
+          <template is="dom-if" if="{{!item.tank}}">
+            <span class="tank grayed" on-tap="tank" data-player$="{{item.key}}" data-istank="true" title="Player has normal position">
+              🥇
+            </span>
+          </template>
           <small class='uppercase'>{{item.ldap}}@</small> -
           <img class="small" src="{{item.speciesImg}}" title="{{item.species}}" alt="{{item.species}}" />
           <template is="dom-if" if="{{item.item}}">
@@ -445,6 +466,8 @@ class BattleRaids extends PolymerElement {
           </small>
         </template>
         <br><span id="picker-msg"></span>
+        <br><br>
+        <paper-button raised on-tap="raidReturn">Return to raid list</paper-button>
       </div>
 
       <div class="card" id="results">
@@ -689,8 +712,9 @@ class BattleRaids extends PolymerElement {
 
         this.location = data.locationLabel
         this.weather = data.locationWeather || 'Sunny'
-        this.playerArray = ObjectEntries(data.players).map(([_, player]) => ({
+        this.playerArray = ObjectEntries(data.players).map(([key, player]) => ({
           ...player,
+          key,
           speciesImg: Sprite.pkmn(player.species),
           itemImg: Sprite.item(player.item),
         }))
@@ -884,6 +908,91 @@ class BattleRaids extends PolymerElement {
     this.$['raidHistoryButton'].disabled = true
   }
 
+  async tank(ev) {
+    const {istank, player} = ev.target.dataset
+    try {
+      await firebase.functions().httpsCallable('raid_tank')({
+        playerId: player,
+        isTank: istank === 'true', // string -> boolean
+        raidId: this.raidId,
+      })
+      // Update page asynchronously
+    } catch (e) {
+      alert(e)
+    }
+  }
+
+  async populateRaidsList() {
+    // Try to find a list of raids
+    firebase.auth().onAuthStateChanged(async () => {
+      const search = await this.db.collection('raids')
+        .where('host', '==', firebase.auth().getUid())
+        .where('state', '==', 0) // Created
+        .limit(10) // Limit number of documents read
+        .get()
+      if (!search.empty) {
+        console.log()
+        const myRaids = search.docs.map(doc => {
+          const data = doc.data()
+          return {
+            id: doc.id,
+            url: `/raids?${doc.id}`,
+            boss: Sprite.pkmn(data.boss),
+            rating: data.rating,
+            players: Object.keys(data.players).length,
+            playerMax: data.rating * 4,
+          }
+        })
+        this.set('myRaids', myRaids)
+        this.linkListener()
+      }
+
+      // Get public raids
+      const publicSearch = await this.db.collection('raids').doc('_public').get()
+      const publicRaids = publicSearch.data().list.map(data => {
+        return {
+          url: `/raids?${data.id}`,
+          id: data.id,
+          bossId: data.boss,
+          boss: Sprite.pkmn(data.boss),
+          title: Badge.toLabel(data.boss),
+          rating: data.rating,
+        }
+      }).sort((a, b) => {
+        if (a.bossId === b.bossId) {
+          return a.rating - b.rating
+        }
+        return a.bossId > b.bossId  ? 1 : -1 // Sort by ID
+      })
+      this.set('publicRaids', publicRaids)
+
+      // Get joined raids
+      const raidList = await firebase.functions().httpsCallable('raid_list')()
+      const joinedRaids = raidList.data.map(data => {
+        return {
+          url: `/raids?${data.id}`,
+          id: data.id,
+          boss: Sprite.pkmn(data.boss),
+          rating: data.rating,
+          reason: data.reason,
+        }
+      })
+      this.set('joinedRaids', joinedRaids)
+      this.linkListener()
+    })
+  }
+
+  raidReturn() {
+    // Return to main page
+    this.classList.add('create')
+    this.classList.remove('join')
+    this.classList.remove('complete')
+
+    // window.location.search = '' // Reset URL forces page load
+
+    this.populateRaidsList()
+  }
+
   async connectedCallback() {
     super.connectedCallback();
     this.db = firebase.firestore();
@@ -897,7 +1006,7 @@ class BattleRaids extends PolymerElement {
     const supportLegendaryRaid = legendaryRaidDate.getUTCMonth() === 6 &&
       legendaryRaidDate.getUTCDate() === 29
     if (!supportLegendaryRaid) {
-      this.$['raid-create-6'].style.display = 'none'
+      this.$['raid-create-6'].disabled = true
     }
     const maxRaidRating = supportLegendaryRaid ? 6 : 5
     for (let i = 1; i <= maxRaidRating; i++) {
@@ -929,72 +1038,14 @@ class BattleRaids extends PolymerElement {
     }
 
     this.$['raid-reset'].onclick = () => {
-      this.classList.add('create')
-      this.classList.remove('join')
-      this.classList.remove('complete')
+      this.raidReturn()
     }
 
     const raidId = window.location.search.substr(1)
     if (raidId) {
       this.join(raidId)
     } else {
-      // Try to find a list of raids
-      firebase.auth().onAuthStateChanged(async () => {
-        const search = await this.db.collection('raids')
-          .where('host', '==', firebase.auth().getUid())
-          .where('state', '==', 0) // Created
-          .limit(10) // Limit number of documents read
-          .get()
-        if (!search.empty) {
-          console.log()
-          const myRaids = search.docs.map(doc => {
-            const data = doc.data()
-            return {
-              id: doc.id,
-              url: `/raids?${doc.id}`,
-              boss: Sprite.pkmn(data.boss),
-              rating: data.rating,
-              players: Object.keys(data.players).length,
-              playerMax: data.rating * 4,
-            }
-          })
-          this.set('myRaids', myRaids)
-          this.linkListener()
-        }
-
-        // Get public raids
-        const publicSearch = await this.db.collection('raids').doc('_public').get()
-        const publicRaids = publicSearch.data().list.map(data => {
-          return {
-            url: `/raids?${data.id}`,
-            id: data.id,
-            bossId: data.boss,
-            boss: Sprite.pkmn(data.boss),
-            title: Badge.toLabel(data.boss),
-            rating: data.rating,
-          }
-        }).sort((a, b) => {
-          if (a.bossId === b.bossId) {
-            return a.rating - b.rating
-          }
-          return a.bossId > b.bossId  ? 1 : -1 // Sort by ID
-        })
-        this.set('publicRaids', publicRaids)
-
-        // Get joined raids
-        const raidList = await firebase.functions().httpsCallable('raid_list')()
-        const joinedRaids = raidList.data.map(data => {
-          return {
-            url: `/raids?${data.id}`,
-            id: data.id,
-            boss: Sprite.pkmn(data.boss),
-            rating: data.rating,
-            reason: data.reason,
-          }
-        })
-        this.set('joinedRaids', joinedRaids)
-        this.linkListener()
-      })
+      this.populateRaidsList()
     }
 
     this.$.pokemon.customListener = () => {
