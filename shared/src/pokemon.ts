@@ -11600,7 +11600,9 @@ export const get = (id: string) => {
   baseDoc.moveAll = [...baseDoc.move]
   if (baseDoc.novelMoves) {
     baseDoc.novelMoves.forEach(variant => {
-      baseDoc.moveAll = [...baseDoc.moveAll, ...variant]
+      if (variant) {
+        baseDoc.moveAll = [...baseDoc.moveAll, ...variant]
+      }
     })
   }
 
