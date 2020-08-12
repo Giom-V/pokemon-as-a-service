@@ -56,6 +56,7 @@ export function attack(
 ): Log {
   const log = newLog()
   if (caster.currentHp <= 0) return log // Pokemon fainted. Exit now.
+  if (move === undefined) return log // No move is used. Exit now.
   if (!target) {
     console.warn('Target undefined', caster, move, prefix)
     return log
@@ -229,7 +230,8 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
 
   const move: Move = (() => {
     // Custom move logic
-    if (options?.moveLogic) {
+    // FIXME something weird is happening here
+    if (options?.moveLogic && prefix === 'Opposing') {
       const logicalMove = options.moveLogic(turnCount, inTurnCount)
       if (logicalMove) {
         // Otherwise use the default move logic

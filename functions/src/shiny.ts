@@ -9,7 +9,8 @@ function gen(min: number, max: number) {
 }
 
 export const SHINY_LIST_KANTO = [
-  ...gen(1, 143),
+  ...gen(1, 9),
+  ...gen(13, 143),
   ...gen(147, 149),
 ]
 

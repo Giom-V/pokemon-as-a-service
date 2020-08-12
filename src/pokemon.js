@@ -5413,7 +5413,8 @@ export const datastore = {
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
             'Metronome', 'Tickle', 'Fake Tears', 'Charm',
         ],
-        novelMoves: [[]['Metronome'],
+        novelMoves: [[],
+            ['Metronome'],
             ['Double Slap']
         ],
     },

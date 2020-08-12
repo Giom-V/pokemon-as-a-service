@@ -7,7 +7,8 @@ function gen(min, max) {
     return arr;
 }
 export const SHINY_LIST_KANTO = [
-    ...gen(1, 143),
+    ...gen(1, 9),
+    ...gen(13, 143),
     ...gen(147, 149),
 ];
 export const SHINY_LIST_JOHTO = [

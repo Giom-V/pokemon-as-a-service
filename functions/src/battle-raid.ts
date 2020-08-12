@@ -87,7 +87,7 @@ const bosses: RaidBoss[][] = [
   }, {
     species: `${P.Quilava}-var1`,
   }, {
-    species: `${P.Typhlosion}-var1`,
+    species: `${P.Croconaw}-var1`,
   }, {
     species: `${P.Lileep}-var1`
   }, {
@@ -1295,7 +1295,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
         }
       })
     } catch (e) {
-      console.error(`${raidId} cannot complete allSettled(prizesPromises)`, e)
+      console.error(`${raidId} cannot complete allSettled(prizesPromises): ${e}`)
       throw new functions.https.HttpsError('cancelled',
         `Cannot allocate prizes to all players for some reason, freezing raid: ${e}`)
     }

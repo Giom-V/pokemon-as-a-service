@@ -5449,7 +5449,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Metronome', 'Tickle', 'Fake Tears', 'Charm',
     ],
-    novelMoves: [[]
+    novelMoves: [[],
       ['Metronome'],
       ['Double Slap']
     ],
