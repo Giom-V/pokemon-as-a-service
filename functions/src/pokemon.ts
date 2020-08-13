@@ -55,7 +55,7 @@ export const datastore: PokemonData = {
       'Bide', 'Mega Drain', 'Sludge', 'Mud-Slap', 'Fury Cutter',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Swords Dance',
-      'Poison Powder', 'Knock Off', 'Grass Whistle', 'Charm',
+      'Poison Powder', 'Knock Off', 'Grass Whistle', 'Charm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Mud-Slap']
@@ -79,7 +79,7 @@ export const datastore: PokemonData = {
       'Bide', 'Mega Drain', 'Sludge', 'Mud-Slap', 'Fury Cutter',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Swords Dance',
-      'Poison Powder', 'Knock Off', 'Grass Whistle', 'Charm',
+      'Poison Powder', 'Knock Off', 'Grass Whistle', 'Charm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Mud-Slap']
@@ -114,7 +114,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic',
       'Defense Curl', 'Swords Dance',
       'Poison Powder', 'Frenzy Plant', 'Knock Off',
-      'Grass Whistle', 'Charm',
+      'Grass Whistle', 'Charm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Earthquake']
@@ -147,6 +147,7 @@ export const datastore: PokemonData = {
       'Swords Dance',
       'Will-O-Wisp',
       'Dragon Dance',
+      'Sunny Day',
     ],
     novelMoves: [[],
       ['Dragon Rage']
@@ -197,6 +198,7 @@ export const datastore: PokemonData = {
       'Swords Dance',
       'Will-O-Wisp',
       'Dragon Dance',
+      'Sunny Day',
     ],
     novelMoves: [[],
       ['Dragon Breath']
@@ -242,6 +244,7 @@ export const datastore: PokemonData = {
       'Will-O-Wisp',
       'Dragon Dance',
       'Blast Burn',
+      'Sunny Day',
     ],
     novelMoves: [[],
       ['Dragon Breath']
@@ -275,7 +278,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Mud Sport',
       'Iron Defense',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Punch']
@@ -298,7 +301,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Mud Sport',
       'Iron Defense',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Punch']
@@ -342,7 +345,7 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Hydro Cannon',
       'Iron Defense',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Beam']
@@ -362,6 +365,9 @@ export const datastore: PokemonData = {
     "pokedex": "Its short feet are tipped with suction pads that enable it to tirelessly climb slopes and walls.",
     "moveTMs": [
       "String Shot",
+    ],
+    novelMoves: [[],
+      ['Electroweb']
     ],
     "speed": 45,
     "eggBase": "potw-010",
@@ -408,10 +414,11 @@ export const datastore: PokemonData = {
       "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
       'Poison Powder',
       'Iron Defense',
+      'Sunny Day', 'Rain Dance',
     ],
     "speed": 70,
     "eggBase": "potw-010",
-    "novelMoves": [[],
+    "novelMoves": [['Electroweb', 'Confusion'],
       ['Electroweb']
     ]
   },
@@ -481,6 +488,7 @@ export const datastore: PokemonData = {
       'Iron Defense',
       'Knock Off',
       'Agility',
+      'Sunny Day',
     ],
     novelMoves: [[],
       ['Aerial Ace']
@@ -509,6 +517,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Feather Dance',
       'Agility',
+      'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Steel Wing']
@@ -531,6 +540,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Feather Dance',
       'Agility',
+      'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Steel Wing']
@@ -568,6 +578,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Feather Dance',
       'Agility',
+      'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Steel Wing']
@@ -585,7 +596,8 @@ export const datastore: PokemonData = {
       'Dig',
       'Bide', "Bubble Beam", 'Thunderbolt', 'Mud-Slap', 'Shadow Ball', 'Iron Tail', 'Icy Wind',
       'Shock Wave',
-      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl'
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
+      'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Bite']
@@ -617,7 +629,8 @@ export const datastore: PokemonData = {
       'Dig',
       'Bide', "Hyper Beam", "Bubble Beam", 'Thunderbolt', 'Mud-Slap', 'Shadow Ball', 'Iron Tail', 'Icy Wind',
       'Shock Wave',
-      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl'
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
+      'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Crunch']
@@ -638,7 +651,7 @@ export const datastore: PokemonData = {
       'Fly',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Feather Dance',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Steel Wing']
@@ -677,7 +690,7 @@ export const datastore: PokemonData = {
       'Fly',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Feather Dance',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Steel Wing']
@@ -704,7 +717,7 @@ export const datastore: PokemonData = {
       'Bide', 'Mega Drain', 'Earthquake',
       'Rock Tomb',
       'Rock Slide',
-      'Protect', 'Snore', 'Facade', 'Swagger'
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Rock Slide']
@@ -728,7 +741,7 @@ export const datastore: PokemonData = {
       'Bide', 'Mega Drain', 'Earthquake',
       'Rock Tomb',
       'Rock Slide',
-      'Protect', 'Snore', 'Facade', 'Swagger'
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Rock Slide']
@@ -760,7 +773,7 @@ export const datastore: PokemonData = {
       'Knock Off',
       'Agility',
       'Nasty Plot',
-      'Charm',
+      'Charm', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Iron Tail']
@@ -811,7 +824,7 @@ export const datastore: PokemonData = {
       'Knock Off',
       'Agility',
       'Nasty Plot',
-      'Charm',
+      'Charm', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Iron Tail']
@@ -840,6 +853,7 @@ export const datastore: PokemonData = {
       'Defense Curl',
       'Swords Dance',
       'Sandstorm',
+      'Sunny Day',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -890,6 +904,7 @@ export const datastore: PokemonData = {
       'Defense Curl',
       'Swords Dance',
       'Sandstorm',
+      'Sunny Day',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -912,7 +927,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Water Pulse',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Flatter', 'Charm',
+      'Flatter', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Bite']
@@ -937,7 +952,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Water Pulse',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Flatter', 'Charm',
+      'Flatter', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Bite']
@@ -993,6 +1008,7 @@ export const datastore: PokemonData = {
       'Flatter',
       'Charm',
       'Sandstorm',
+      'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Crunch']
@@ -1011,7 +1027,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Water Pulse',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Flatter',
+      'Flatter', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Double Kick']
@@ -1033,7 +1049,6 @@ export const datastore: PokemonData = {
     "speed": 65,
     "eggBase": ["potw-032", "potw-029"],
     "eggGroup": ["Monster", "Field"],
-    "type2": "Ground",
     "move": "Poison Jab",
     moveTMs: [
       'Dig',
@@ -1042,7 +1057,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Water Pulse',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Flatter',
+      'Flatter', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Double Kick']
@@ -1089,6 +1104,7 @@ export const datastore: PokemonData = {
       'Swagger', 'Mimic',
       'Defense Curl',
       'Sandstorm',
+      'Sunny Day', 'Rain Dance',
       'Flatter',
     ],
     novelMoves: [[],
@@ -1141,6 +1157,7 @@ export const datastore: PokemonData = {
       'Knock Off',
       'Calm Mind',
       'Charm',
+      'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Metronome'],
@@ -1198,6 +1215,7 @@ export const datastore: PokemonData = {
       'Knock Off',
       'Calm Mind',
       'Charm',
+      'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Metronome'],
@@ -1220,6 +1238,7 @@ export const datastore: PokemonData = {
       'Hypnosis',
       'Will-O-Wisp',
       'Confuse Ray',
+      'Sunny Day',
     ],
     novelMoves: [[],
       ['Extrasensory']
@@ -1252,6 +1271,7 @@ export const datastore: PokemonData = {
       'Will-O-Wisp',
       'Confuse Ray',
       'Calm Mind', 'Nasty Plot',
+      'Sunny Day',
     ],
     novelMoves: [[],
       ['Extrasensory']
@@ -1295,6 +1315,7 @@ export const datastore: PokemonData = {
       'Knock Off',
       'Thunder Wave',
       'Charm',
+      'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Sing']
@@ -1351,6 +1372,7 @@ export const datastore: PokemonData = {
       'Knock Off',
       'Thunder Wave',
       'Charm',
+      'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Sing']
@@ -1369,7 +1391,7 @@ export const datastore: PokemonData = {
       'Fly',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Hypnosis', 'Nasty Plot',
-      'Confuse Ray',
+      'Confuse Ray', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Leech Life'],
@@ -1410,7 +1432,7 @@ export const datastore: PokemonData = {
       'Fly',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Hypnosis', 'Nasty Plot',
-      'Confuse Ray',
+      'Confuse Ray', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Leech Life'],
@@ -1423,7 +1445,7 @@ export const datastore: PokemonData = {
       'Solar Beam',
       'Bide', 'Mega Drain',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
-      'Poison Powder', 'Tickle', 'Charm',
+      'Poison Powder', 'Tickle', 'Charm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Moonblast']
@@ -1455,7 +1477,7 @@ export const datastore: PokemonData = {
       'Bide', 'Mega Drain',
       'Petal Blizzard',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
-      'Poison Powder', 'Tickle', 'Charm',
+      'Poison Powder', 'Tickle', 'Charm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Moonblast']
@@ -1488,7 +1510,7 @@ export const datastore: PokemonData = {
       'Bide', 'Mega Drain',
       'Petal Blizzard',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
-      'Poison Powder', 'Tickle', 'Charm',
+      'Poison Powder', 'Tickle', 'Charm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Moonblast']
@@ -1506,6 +1528,7 @@ export const datastore: PokemonData = {
       'Poison Powder',
       'Knock Off',
       'Agility',
+      'Sunny Day',
     ],
     novelMoves: [[],
       ['Cross Poison']
@@ -1546,6 +1569,7 @@ export const datastore: PokemonData = {
       'Poison Powder',
       'Knock Off',
       'Agility',
+      'Sunny Day',
     ],
     novelMoves: [[],
       ['Cross Poison']
@@ -1567,7 +1591,7 @@ export const datastore: PokemonData = {
       'Bide', 'Mega Drain', 'Psywave',
       "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
       'Poison Powder',
-      'Agility',
+      'Agility', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Confusion']
@@ -1596,7 +1620,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
       'Poison Powder',
-      'Agility',
+      'Agility', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Psychic']
@@ -1621,6 +1645,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Agility',
       'Sandstorm',
+      'Sunny Day',
     ],
     novelMoves: [[],
       ['Rock Tomb']
@@ -1655,7 +1680,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Swagger',
       'Agility',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Rock Slide']
@@ -1689,7 +1714,7 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Hypnosis', 'Knock Off', 'Nasty Plot', 'Charm',
+      'Hypnosis', 'Knock Off', 'Nasty Plot', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Night Slash'],
@@ -1722,7 +1747,7 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Hypnosis', 'Knock Off', 'Nasty Plot', 'Charm',
+      'Hypnosis', 'Knock Off', 'Nasty Plot', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Night Slash'],
@@ -1747,7 +1772,7 @@ export const datastore: PokemonData = {
       'Hypnosis',
       'Confuse Ray',
       'Calm Mind',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Confusion']
@@ -1789,7 +1814,7 @@ export const datastore: PokemonData = {
       'Hypnosis',
       'Confuse Ray',
       'Calm Mind',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Psychic']
@@ -1821,7 +1846,7 @@ export const datastore: PokemonData = {
       'Smelling Salts',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Metronome',
-      'Bulk Up',
+      'Bulk Up', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Outrage']
@@ -1852,7 +1877,7 @@ export const datastore: PokemonData = {
       'Smelling Salts',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Metronome',
-      'Bulk Up',
+      'Bulk Up', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Outrage']
@@ -1874,7 +1899,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Will-O-Wisp',
-      'Agility',
+      'Agility', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Play Rough']
@@ -1904,7 +1929,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Will-O-Wisp',
-      'Agility',
+      'Agility', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Play Rough']
@@ -1933,7 +1958,7 @@ export const datastore: PokemonData = {
       'Dive',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Hypnosis',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Icy Wind']
@@ -1962,7 +1987,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Metronome',
       'Hypnosis',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Punch']
@@ -2001,7 +2026,7 @@ export const datastore: PokemonData = {
       'Metronome',
       'Hypnosis',
       'Bulk Up',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Punch']
@@ -2026,7 +2051,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
       'Metronome',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     "spDefense": 55,
@@ -2054,7 +2079,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
       'Metronome',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -2087,7 +2112,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
       'Metronome',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -2119,7 +2144,7 @@ export const datastore: PokemonData = {
       'Smelling Salts',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Metronome', 'Tickle', 'Knock Off',
-      'Bulk Up',
+      'Bulk Up', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Knock Off'],
@@ -2147,7 +2172,7 @@ export const datastore: PokemonData = {
       'Smelling Salts',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Metronome', 'Tickle',
-      'Bulk Up', 'Knock Off',
+      'Bulk Up', 'Knock Off', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Knock Off'],
@@ -2187,7 +2212,7 @@ export const datastore: PokemonData = {
       'Smelling Salts',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Metronome', 'Tickle',
-      'Bulk Up', 'Knock Off',
+      'Bulk Up', 'Knock Off', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Knock Off'],
@@ -2202,7 +2227,7 @@ export const datastore: PokemonData = {
       'Solar Beam',
       'Bide', 'Mega Drain',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
-      'Poison Powder', 'Tickle', 'Knock Off',
+      'Poison Powder', 'Tickle', 'Knock Off', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Knock Off']
@@ -2230,7 +2255,7 @@ export const datastore: PokemonData = {
       'Solar Beam',
       'Bide', 'Mega Drain',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
-      'Poison Powder', 'Tickle', 'Knock Off',
+      'Poison Powder', 'Tickle', 'Knock Off', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Knock Off']
@@ -2263,7 +2288,7 @@ export const datastore: PokemonData = {
       'Solar Beam',
       'Bide', 'Mega Drain',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
-      'Poison Powder', 'Tickle', 'Knock Off',
+      'Poison Powder', 'Tickle', 'Knock Off', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Knock Off']
@@ -2282,7 +2307,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
       'Confuse Ray',
       'Tickle', 'Knock Off',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Mega Drain'],
@@ -2313,7 +2338,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
       'Confuse Ray',
       'Tickle', 'Knock Off',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Giga Drain'],
@@ -2358,7 +2383,7 @@ export const datastore: PokemonData = {
       'Metronome',
       'Mud Sport',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Fire Punch']
@@ -2395,7 +2420,7 @@ export const datastore: PokemonData = {
       'Metronome',
       'Mud Sport',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Fire Punch']
@@ -2443,7 +2468,7 @@ export const datastore: PokemonData = {
       'Metronome',
       'Mud Sport',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Fire Punch']
@@ -2474,7 +2499,7 @@ export const datastore: PokemonData = {
       'Hypnosis',
       'Will-O-Wisp',
       'Agility',
-      'Charm',
+      'Charm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Solar Beam'],
@@ -2502,7 +2527,7 @@ export const datastore: PokemonData = {
       'Hypnosis',
       'Will-O-Wisp',
       'Agility',
-      'Charm',
+      'Charm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Megahorn'],
@@ -2534,7 +2559,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
       'Mud Sport',
       'Calm Mind',
-      'Hail',
+      'Hail', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Shadow Ball']
@@ -2571,7 +2596,7 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Calm Mind',
       'Iron Defense',
-      'Hail',
+      'Hail', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Shadow Ball']
@@ -2605,7 +2630,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Swagger',
       'Mimic',
-      'Thunder Wave',
+      'Thunder Wave', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Swift']
@@ -2631,7 +2656,8 @@ export const datastore: PokemonData = {
       'Zap Cannon',
       'Shock Wave',
       'Spark',
-      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave'
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
+      'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Electroweb', 'Swift']
@@ -2653,7 +2679,7 @@ export const datastore: PokemonData = {
       'Fly',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
       'Feather Dance', 'Knock Off',
-      'Agility',
+      'Agility', 'Sunny Day',
     ],
     "spAttack": 58,
     "spDefense": 62,
@@ -2677,7 +2703,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Fly',
       'Protect', 'Snore', 'Facade', 'Swagger',
-      'Knock Off', 'Agility',
+      'Knock Off', 'Agility', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Feint Attack']
@@ -2716,7 +2742,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Fly',
       'Protect', 'Snore', 'Facade', 'Swagger',
-      'Knock Off', 'Agility',
+      'Knock Off', 'Agility', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Feint Attack']
@@ -2736,7 +2762,7 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Dive',
       'Protect', 'Snore', 'Facade', 'Swagger',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Beam', 'Signal Beam']
@@ -2767,7 +2793,7 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Dive',
       'Protect', 'Snore', 'Facade', 'Swagger',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Beam', 'Signal Beam']
@@ -2802,7 +2828,8 @@ export const datastore: PokemonData = {
       'Rock Tomb',
       'Shock Wave',
       'Rock Slide',
-      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct'
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
+      'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Shadow Punch']
@@ -2833,7 +2860,8 @@ export const datastore: PokemonData = {
       'Rock Tomb', 'Focus Punch',
       'Shock Wave',
       'Rock Slide',
-      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct'
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
+      'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Shadow Punch']
@@ -2851,7 +2879,7 @@ export const datastore: PokemonData = {
       'Dive',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
       'Iron Defense',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Rock Blast']
@@ -2885,7 +2913,7 @@ export const datastore: PokemonData = {
       'Dive',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
       'Iron Defense',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Rock Blast']
@@ -2906,7 +2934,7 @@ export const datastore: PokemonData = {
       'Bide', 'Thunderbolt', 'Mega Drain', 'Psywave', 'Shadow Ball', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
       'Hypnosis',
       'Will-O-Wisp',
-      'Confuse Ray',
+      'Confuse Ray', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -2939,7 +2967,7 @@ export const datastore: PokemonData = {
       'Bide', 'Thunderbolt', 'Mega Drain', 'Psywave', 'Shadow Ball', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
       'Hypnosis',
       'Will-O-Wisp',
-      'Confuse Ray',
+      'Confuse Ray', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -2980,7 +3008,7 @@ export const datastore: PokemonData = {
       'Metronome',
       'Hypnosis',
       'Will-O-Wisp',
-      'Confuse Ray',
+      'Confuse Ray', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -3007,7 +3035,7 @@ export const datastore: PokemonData = {
       'Rock Blast',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
       'Mud Sport',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     "spAttack": 30,
     "spDefense": 45,
@@ -3033,7 +3061,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
       'Metronome',
       'Hypnosis',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
       'Flatter',
       'Nasty Plot',
     ],
@@ -3073,7 +3101,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
       'Metronome',
       'Hypnosis',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
       'Flatter',
       'Nasty Plot',
     ],
@@ -3107,7 +3135,7 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Iron Defense', 'Tickle',
       'Agility', 'Knock Off',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Brick Break'],
@@ -3132,8 +3160,8 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
       'Mud Sport',
       'Iron Defense', 'Tickle',
+      'Hail', 'Rain Dance',
       'Agility', 'Knock Off',
-      'Hail',
     ],
     novelMoves: [[],
       ['Brick Break'],
@@ -3161,7 +3189,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Spark',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic',
-      'Self-Destruct', 'Thunder Wave'
+      'Self-Destruct', 'Thunder Wave', 'Rain Dance',
     ],
     "spDefense": 55,
     "spAttack": 55,
@@ -3188,7 +3216,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Spark',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic',
-      'Self-Destruct', 'Thunder Wave'
+      'Self-Destruct', 'Thunder Wave', 'Rain Dance',
     ],
     "speed": 150,
     "eggBase": "potw-100",
@@ -3205,7 +3233,7 @@ export const datastore: PokemonData = {
       'Extrasensory',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
       'Hypnosis',
-      'Poison Powder',
+      'Poison Powder', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Sludge Bomb']
@@ -3238,7 +3266,7 @@ export const datastore: PokemonData = {
       'Extrasensory',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
       'Hypnosis',
-      'Poison Powder',
+      'Poison Powder', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Sludge Bomb']
@@ -3266,7 +3294,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -3302,7 +3330,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -3327,7 +3355,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Metronome',
-      'Bulk Up',
+      'Bulk Up', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     "spAttack": 35,
@@ -3350,7 +3378,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Metronome',
-      'Bulk Up',
+      'Bulk Up', 'Sunny Day', 'Rain Dance',
       'Agility',
     ],
     "spAttack": 35,
@@ -3399,7 +3427,7 @@ export const datastore: PokemonData = {
       'Swagger', 'Mimic',
       'Defense Curl',
       'Swords Dance',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     "speed": 30,
@@ -3428,7 +3456,7 @@ export const datastore: PokemonData = {
       'Bide', 'Thunderbolt', 'Sludge', 'Psywave', 'Fire Blast', 'Rollout',
       'Shock Wave',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
-      'Will-O-Wisp',
+      'Will-O-Wisp', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Flamethrower', 'Will-O-Wisp']
@@ -3450,7 +3478,7 @@ export const datastore: PokemonData = {
       "Hyper Beam", 'Bide', 'Thunderbolt', 'Sludge', 'Psywave', 'Fire Blast', 'Rollout',
       'Shock Wave',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Self-Destruct',
-      'Will-O-Wisp',
+      'Will-O-Wisp', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Flamethrower', 'Will-O-Wisp']
@@ -3487,7 +3515,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Rock Blast',
       'Protect', 'Snore', 'Facade', 'Swagger',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Megahorn']
@@ -3531,7 +3559,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Rock Blast',
       'Protect', 'Snore', 'Facade', 'Swagger',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Megahorn']
@@ -3583,8 +3611,7 @@ export const datastore: PokemonData = {
       'Thunder Wave',
       'Metronome',
       'Calm Mind',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Psychic', 'Thunderbolt']
@@ -3610,7 +3637,7 @@ export const datastore: PokemonData = {
       'Bide', 'Mega Drain',
       'Shock Wave',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
-      'Poison Powder', 'Tickle', 'Knock Off',
+      'Poison Powder', 'Tickle', 'Sunny Day', 'Knock Off',
     ],
     novelMoves: [[],
       ['Poison Powder', 'Knock Off']
@@ -3654,8 +3681,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade',
       'Swagger',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Fire Punch'],
@@ -3676,7 +3702,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Dragon Dance',
       'Agility',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Dragon Breath']
@@ -3715,7 +3741,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Dragon Dance',
       'Agility',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Dragon Breath']
@@ -3734,7 +3760,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Knock Off', 'Agility',
       'Mud Sport',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Megahorn']
@@ -3769,7 +3795,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Knock Off', 'Agility',
       'Mud Sport',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Megahorn']
@@ -3786,7 +3812,7 @@ export const datastore: PokemonData = {
       'Dive',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
       'Confuse Ray',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Thunderbolt']
@@ -3815,7 +3841,7 @@ export const datastore: PokemonData = {
       'Dive',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
       'Confuse Ray',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Thunderbolt']
@@ -3862,7 +3888,7 @@ export const datastore: PokemonData = {
       'Confuse Ray',
       'Calm Mind',
       'Iron Defense',
-      'Nasty Plot',
+      'Nasty Plot', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Energy Ball']
@@ -3882,7 +3908,7 @@ export const datastore: PokemonData = {
       'Fury Cutter',
       'Aerial Ace',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
-      'Knock Off', 'Agility',
+      'Sunny Day', 'Rain Dance', 'Knock Off', 'Agility',
     ],
     novelMoves: [[],
       ['Night Slash']
@@ -3917,7 +3943,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Metronome', 'Fake Tears',
       'Calm Mind',
-      'Hail',
+      'Hail', 'Rain Dance',
       'Nasty Plot',
     ],
     novelMoves: [[],
@@ -3944,7 +3970,7 @@ export const datastore: PokemonData = {
       'Swift', 'Focus Punch',
       'Shock Wave',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
-      'Metronome',
+      'Metronome', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Punch']
@@ -3975,6 +4001,7 @@ export const datastore: PokemonData = {
       'Metronome',
       'Will-O-Wisp',
       'Confuse Ray',
+      'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Thunder Punch']
@@ -3999,7 +4026,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
       'Iron Defense',
-      'Bulk Up', 'Knock Off',
+      'Bulk Up', 'Sunny Day', 'Rain Dance', 'Knock Off',
     ],
     novelMoves: [[],
       ['Rock Slide'],
@@ -4030,7 +4057,7 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Rock Slide',
       'Protect', 'Snore', 'Facade', 'Swagger',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Zen Headbutt']
@@ -4071,8 +4098,7 @@ export const datastore: PokemonData = {
       'Dive',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Dragon Dance',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Fang'],
@@ -4114,7 +4140,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Dragon Dance', 'Tickle',
       'Confuse Ray',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Thunderbolt']
@@ -4145,7 +4171,7 @@ export const datastore: PokemonData = {
       'Hyper Voice',
       'Protect', 'Snore',
       'Fake Tears',
-      'Facade', 'Swagger', 'Charm',
+      'Facade', 'Swagger', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     "spAttack": 45,
     "spDefense": 65,
@@ -4180,7 +4206,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Fake Tears',
       'Tickle', 'Swagger', 'Charm',
-      'Hail',
+      'Hail', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Beam']
@@ -4208,7 +4234,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
-      'Agility', 'Tickle', 'Fake Tears', 'Charm',
+      'Agility', 'Tickle', 'Fake Tears', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Weather Ball']
@@ -4224,7 +4250,7 @@ export const datastore: PokemonData = {
       'Overheat',
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger',
-      'Will-O-Wisp', 'Tickle', 'Fake Tears', 'Charm',
+      'Will-O-Wisp', 'Tickle', 'Fake Tears', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Superpower']
@@ -4258,7 +4284,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Aerial Ace',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
     ],
     "spAttack": 85,
     "spDefense": 75,
@@ -4282,8 +4308,7 @@ export const datastore: PokemonData = {
       'Rock Blast',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Iron Defense', 'Tickle', 'Knock Off',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Beam'],
@@ -4317,8 +4342,7 @@ export const datastore: PokemonData = {
       'Rock Blast',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Iron Defense', 'Tickle', 'Knock Off',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Beam'],
@@ -4345,8 +4369,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Confuse Ray',
       'Iron Defense', 'Knock Off',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Beam'],
@@ -4387,8 +4410,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
       'Iron Defense', 'Knock Off',
       'Confuse Ray',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Beam'],
@@ -4417,8 +4439,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Fly',
       'Protect', 'Snore', 'Facade', 'Swagger',
-      'Agility',
-      'Sandstorm',
+      'Agility', 'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Fang', 'Fire Fang'],
@@ -4470,7 +4491,7 @@ export const datastore: PokemonData = {
       'Self-Destruct',
       'Metronome',
       'Charm',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Hammer Arm', 'Crunch']
@@ -4500,8 +4521,7 @@ export const datastore: PokemonData = {
       'Fly',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Agility',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     "novelMoves": [[],
       ["Hyper Beam", "Steel Wing"], // var1
@@ -4529,8 +4549,7 @@ export const datastore: PokemonData = {
         'Aerial Ace',
         'Fly',
         'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
-        'Agility',
-        'Sandstorm',
+        'Agility', 'Sandstorm', 'Sunny Day', 'Rain Dance',
       ],
       "novelMoves": [[],
         ["Hyper Beam", "Steel Wing"], // var1
@@ -4561,7 +4580,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Will-O-Wisp',
       'Agility',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     "novelMoves": [[],
       ["Hyper Beam", "Ancient Power"], // var1
@@ -4589,7 +4608,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
       'Dragon Dance',
       'Agility',
-      'Hail',
+      'Hail', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ember', 'Thunderbolt'],
@@ -4621,7 +4640,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
       'Dragon Dance',
       'Agility',
-      'Hail',
+      'Hail', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Flamethrower', 'Thunderbolt'],
@@ -4674,8 +4693,7 @@ export const datastore: PokemonData = {
       'Thunder Wave',
       'Dragon Dance',
       'Agility',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     "novelMoves": [[],
       ["Flamethrower", "Thunder"], // var1
@@ -4709,8 +4727,7 @@ export const datastore: PokemonData = {
       'Bulk Up',
       'Calm Mind',
       'Agility',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Focus Blast', 'Thunder', 'Shadow Ball']
@@ -4789,6 +4806,7 @@ export const datastore: PokemonData = {
       'Charm',
       'Hail',
       'Sandstorm',
+      'Sunny Day', 'Rain Dance',
       'Knock Off',
       'Charm',
       'Agility',
@@ -4827,7 +4845,7 @@ export const datastore: PokemonData = {
       'Solar Beam',
       'Mud-Slap', 'Fury Cutter', 'Iron Tail',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
-      'Poison Powder', 'Grass Whistle',
+      'Poison Powder', 'Grass Whistle', 'Sunny Day',
     ],
     "novelMoves": [[],
       ["Earthquake"], // var1
@@ -4852,7 +4870,7 @@ export const datastore: PokemonData = {
       'Solar Beam',
       'Mud-Slap', 'Fury Cutter', 'Iron Tail',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
-      'Poison Powder', 'Grass Whistle',
+      'Poison Powder', 'Grass Whistle', 'Sunny Day',
     ],
     "novelMoves": [[],
       ["Earthquake"], // var1
@@ -4877,7 +4895,7 @@ export const datastore: PokemonData = {
       'Earthquake', 'Mud-Slap', 'Fury Cutter', 'Iron Tail',
       'Petal Blizzard',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
-      'Poison Powder', 'Frenzy Plant', 'Grass Whistle',
+      'Poison Powder', 'Frenzy Plant', 'Grass Whistle', 'Sunny Day',
     ],
     "novelMoves": [[],
       ["Earthquake"], // var1
@@ -4906,7 +4924,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Extrasensory',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Will-O-Wisp',
+      'Will-O-Wisp', 'Sunny Day',
     ],
     "novelMoves": [[],
       ["Rollout"], // var1
@@ -4936,7 +4954,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Extrasensory',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Will-O-Wisp',
+      'Will-O-Wisp', 'Sunny Day',
     ],
     "novelMoves": [[],
       ["Rollout"], // var1
@@ -4970,7 +4988,7 @@ export const datastore: PokemonData = {
       'Extrasensory',
       'Rock Slide',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Will-O-Wisp', 'Blast Burn',
+      'Will-O-Wisp', 'Blast Burn', 'Sunny Day',
     ],
     "novelMoves": [[],
       ["Brick Break"], // var1
@@ -5002,7 +5020,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Dragon Dance',
       'Mud Sport',
-      'Flatter', 'Fake Tears',
+      'Flatter', 'Fake Tears', 'Rain Dance',
     ],
     "novelMoves": [[],
       ["Ice Fang"], // var1
@@ -5035,7 +5053,7 @@ export const datastore: PokemonData = {
       'Dragon Dance',
       'Mud Sport',
       'Flatter', 'Fake Tears',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     "novelMoves": [[],
       ["Ice Fang"], // var1
@@ -5068,7 +5086,7 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Agility', 'Hydro Cannon',
       'Flatter', 'Fake Tears',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     "novelMoves": [[],
       ["Ice Fang"], // var1
@@ -5101,7 +5119,7 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Knock Off', 'Charm', 'Hail',
+      'Knock Off', 'Charm', 'Hail', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Brick Break', 'Amnesia']
@@ -5133,7 +5151,7 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Knock Off', 'Agility', 'Charm',
+      'Knock Off', 'Agility', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Brick Break', 'Amnesia']
@@ -5151,7 +5169,7 @@ export const datastore: PokemonData = {
       'Fly',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Hypnosis', 'Feather Dance',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Confusion']
@@ -5185,7 +5203,7 @@ export const datastore: PokemonData = {
       'Fly',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Hypnosis', 'Feather Dance',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Extrasensory']
@@ -5218,8 +5236,8 @@ export const datastore: PokemonData = {
       'Swift', 'Focus Punch',
       'Aerial Ace',
       "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
+      'Agility', 'Sunny Day',
       'Knock Off',
-      'Agility',
     ],
     novelMoves: [[],
       ['Focus Punch']
@@ -5250,8 +5268,8 @@ export const datastore: PokemonData = {
       'Swift', 'Focus Punch',
       'Aerial Ace',
       "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
+      'Agility', 'Sunny Day',
       'Knock Off',
-      'Agility',
     ],
     novelMoves: [[],
       ['Focus Blast']
@@ -5276,7 +5294,7 @@ export const datastore: PokemonData = {
     "moveTMs": [
       'Solar Beam',
       "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
-      'Agility',
+      'Agility', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Mega Drain']
@@ -5308,7 +5326,7 @@ export const datastore: PokemonData = {
       "Hyper Beam",
       'Solar Beam',
       "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
-      'Agility',
+      'Agility', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Giga Drain']
@@ -5334,7 +5352,7 @@ export const datastore: PokemonData = {
       'Fly',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Hypnosis', 'Nasty Plot',
-      'Confuse Ray',
+      'Confuse Ray', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Leech Life'],
@@ -5364,7 +5382,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
       'Agility',
       'Confuse Ray',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Beam']
@@ -5397,7 +5415,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
       'Agility',
       'Confuse Ray',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Beam']
@@ -5414,8 +5432,9 @@ export const datastore: PokemonData = {
       'Bide', 'Thunderbolt', 'Mud-Slap', 'Rollout', 'Iron Tail',
       'Shock Wave',
       'Volt Tackle',
-      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl', 'Thunder Wave',
-      'Tickle', 'Nasty Plot', 'Charm',
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic',
+      'Defense Curl', 'Thunder Wave',
+      'Tickle', 'Nasty Plot', 'Charm', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Iron Tail']
@@ -5447,11 +5466,11 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Metronome', 'Tickle', 'Fake Tears', 'Charm',
+      'Metronome', 'Tickle', 'Fake Tears', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Metronome'],
-      ['Double Slap']
+      ['Double Slap'],
     ],
   },
   "potw-174": {
@@ -5468,7 +5487,7 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic',
-      'Defense Curl', 'Fake Tears', 'Charm',
+      'Defense Curl', 'Fake Tears', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Sing']
@@ -5505,7 +5524,7 @@ export const datastore: PokemonData = {
       'Defense Curl',
       'Metronome',
       'Nasty Plot',
-      'Charm',
+      'Charm', 'Sunny Day', 'Rain Dance',
     ],
     "spDefense": 65,
     "spAttack": 40,
@@ -5545,7 +5564,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Defense Curl',
       'Metronome',
-      'Charm',
+      'Charm', 'Sunny Day', 'Rain Dance',
       'Nasty Plot',
     ],
     "speed": 40,
@@ -5562,7 +5581,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Calm Mind', 'Feather Dance',
-      'Confuse Ray',
+      'Confuse Ray', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Steel Wing'],
@@ -5603,7 +5622,7 @@ export const datastore: PokemonData = {
       'Fly',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Calm Mind', 'Feather Dance',
-      'Confuse Ray',
+      'Confuse Ray', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Steel Wing'],
@@ -5621,7 +5640,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl', 'Thunder Wave',
       'Agility',
       'Confuse Ray',
-      'Flatter',
+      'Flatter', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Iron Tail'],
@@ -5651,7 +5670,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl', 'Thunder Wave',
       'Agility',
       'Confuse Ray',
-      'Flatter',
+      'Flatter', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Iron Tail'],
@@ -5689,7 +5708,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl', 'Thunder Wave',
       'Agility',
       'Confuse Ray',
-      'Flatter',
+      'Flatter', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Iron Tail'],
@@ -5715,7 +5734,7 @@ export const datastore: PokemonData = {
       'Mega Drain',
       'Petal Blizzard',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
-      'Tickle', 'Charm',
+      'Tickle', 'Charm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Moonblast']
@@ -5749,7 +5768,7 @@ export const datastore: PokemonData = {
       'Dive',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Charm',
-      'Hail',
+      'Hail', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -5777,7 +5796,7 @@ export const datastore: PokemonData = {
       'Dive',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Charm',
-      'Hail',
+      'Hail', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -5808,7 +5827,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Self-Destruct',
       'Calm Mind',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Thunder Punch', 'Ice Punch']
@@ -5847,7 +5866,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Metronome',
       'Hypnosis',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Punch']
@@ -5862,7 +5881,7 @@ export const datastore: PokemonData = {
       'Mega Drain',
       'Aerial Ace',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Poison Powder',
+      'Poison Powder', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Fairy Wind']
@@ -5890,7 +5909,7 @@ export const datastore: PokemonData = {
       'Mega Drain',
       'Aerial Ace',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Poison Powder',
+      'Poison Powder', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Dazzling Gleam']
@@ -5929,7 +5948,7 @@ export const datastore: PokemonData = {
       'Mega Drain',
       'Aerial Ace',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Poison Powder',
+      'Poison Powder', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Dazzling Gleam']
@@ -5963,7 +5982,7 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Metronome', 'Tickle',
-      'Agility', 'Nasty Plot',
+      'Agility', 'Nasty Plot', 'Sunny Day', 'Rain Dance',
     ],
     "pokedex": "It uses its tail to hang on to tree branches. It uses its momentum to swing from one branch to another."
   },
@@ -5975,7 +5994,7 @@ export const datastore: PokemonData = {
       'Solar Beam',
       'Double-Edge',
       'Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger',
-      'Grass Whistle',
+      'Grass Whistle', 'Sunny Day',
     ],
     "spAttack": 30,
     "spDefense": 30,
@@ -6005,7 +6024,7 @@ export const datastore: PokemonData = {
       'Bide', 'Mega Drain',
       'Petal Blizzard',
       'Protect', 'Snore', 'Facade', 'Swagger',
-      'Grass Whistle',
+      'Grass Whistle', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Earth Power', 'Grass Whistle']
@@ -6031,8 +6050,8 @@ export const datastore: PokemonData = {
       'Double-Edge',
       'Steel Wing',
       'Aerial Ace',
-      "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
-      'Hypnosis',
+      'String Shot', 'Protect', 'Snore', 'Facade', 'Swagger',
+      'Hypnosis', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Giga Drain']
@@ -6052,8 +6071,7 @@ export const datastore: PokemonData = {
       'Dive',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Mud Sport',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Rain Dance',
     ],
     "spDefense": 25,
     "spAttack": 25,
@@ -6085,8 +6103,7 @@ export const datastore: PokemonData = {
       'Dive',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Mud Sport',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Rain Dance',
     ],
     "spAttack": 65,
     "spDefense": 65,
@@ -6115,7 +6132,7 @@ export const datastore: PokemonData = {
       'Swift',
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Tickle', 'Fake Tears',
-      'Calm Mind', 'Charm',
+      'Calm Mind', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     "speed": 110,
     "eggBase": "potw-133",
@@ -6135,7 +6152,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Confuse Ray',
       'Swagger', 'Tickle', 'Fake Tears',
-      'Charm',
+      'Charm', 'Sunny Day', 'Rain Dance',
     ],
     "speed": 65,
     "eggBase": "potw-133",
@@ -6167,7 +6184,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Confuse Ray',
       'Calm Mind', 'Feather Dance',
-      'Flatter',
+      'Flatter', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Brave Bird', 'Heat Wave']
@@ -6200,7 +6217,7 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Calm Mind',
       'Iron Defense', 'Nasty Plot',
-      'Hail',
+      'Hail', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Shadow Ball']
@@ -6224,7 +6241,7 @@ export const datastore: PokemonData = {
       'Will-O-Wisp',
       'Confuse Ray',
       'Calm Mind',
-      'Nasty Plot',
+      'Nasty Plot', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Psychic']
@@ -6290,7 +6307,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Calm Mind',
       'Agility',
-      'Nasty Plot',
+      'Nasty Plot', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Energy Ball']
@@ -6325,7 +6342,7 @@ export const datastore: PokemonData = {
       'String Shot', 'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic',
       'Defense Curl', 'Self-Destruct',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Rock Slide']
@@ -6361,7 +6378,7 @@ export const datastore: PokemonData = {
       'String Shot', 'Protect', 'Snore', 'Facade', 'Swagger',
       'Mimic', 'Defense Curl', 'Self-Destruct',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Rock Slide']
@@ -6381,7 +6398,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Calm Mind',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
     ],
     "spAttack": 65,
     "spDefense": 65,
@@ -6407,7 +6424,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Knock Off',
       'Agility',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['X-Scissor'],
@@ -6447,7 +6464,7 @@ export const datastore: PokemonData = {
       'Rock Blast',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Mud Sport',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Thunder Fang']
@@ -6473,7 +6490,7 @@ export const datastore: PokemonData = {
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Metronome',
-      'Bulk Up', 'Fake Tears', 'Charm',
+      'Bulk Up', 'Fake Tears', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     "spDefense": 40,
     "spAttack": 40,
@@ -6516,7 +6533,7 @@ export const datastore: PokemonData = {
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Metronome',
-      'Bulk Up', 'Fake Tears', 'Charm',
+      'Bulk Up', 'Fake Tears', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     "spAttack": 60,
     "spDefense": 60,
@@ -6537,7 +6554,7 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Dive',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Fell Stinger']
@@ -6569,7 +6586,7 @@ export const datastore: PokemonData = {
       'Iron Defense',
       'Knock Off',
       'Agility',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Night Slash']
@@ -6597,7 +6614,7 @@ export const datastore: PokemonData = {
       'Rock Blast',
       "String Shot", 'Protect', 'Snore',
       'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -6630,7 +6647,7 @@ export const datastore: PokemonData = {
       'Defense Curl',
       'Bulk Up',
       'Knock Off',
-      'Iron Defense',
+      'Iron Defense', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Aerial Ace']
@@ -6656,7 +6673,7 @@ export const datastore: PokemonData = {
       'Calm Mind',
       'Knock Off',
       'Agility',
-      'Hail',
+      'Hail', 'Sunny Day','Rain Dance',
     ],
     novelMoves: [[],
       ['X-Scissor']
@@ -6699,7 +6716,7 @@ export const datastore: PokemonData = {
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Metronome', 'Fake Tears',
-      'Bulk Up', 'Charm',
+      'Bulk Up', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Brick Break']
@@ -6727,7 +6744,7 @@ export const datastore: PokemonData = {
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Metronome', 'Fake Tears',
-      'Bulk Up', 'Charm',
+      'Bulk Up', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Hammer Arm']
@@ -6751,7 +6768,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Will-O-Wisp',
-      'Iron Defense',
+      'Iron Defense', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Amnesia']
@@ -6782,7 +6799,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Will-O-Wisp',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Solar Beam', 'Amnesia']
@@ -6820,8 +6837,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Mud Sport',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Rock Tomb']
@@ -6845,8 +6861,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Mud Sport',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Stone Edge']
@@ -6876,8 +6891,7 @@ export const datastore: PokemonData = {
       'Confuse Ray',
       'Calm Mind',
       'Iron Defense',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Icy Wind']
@@ -6907,11 +6921,11 @@ export const datastore: PokemonData = {
       'Swift',
       'Water Pulse',
       'Rock Blast',
-      "String Shot",
+      'String Shot',
       'Dive',
       'Protect', 'Snore', 'Facade',
       'Swagger', 'Mimic',
-      'Defense Curl'
+      'Defense Curl', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Poison Sting'],
@@ -6937,7 +6951,7 @@ export const datastore: PokemonData = {
     "pokedex": "Its instinct is to bury itself in holes. It often steals the nesting holes of others to sleep in them.",
     "move": "Octazooka",
     "moveTMs": [
-      "Hyper Beam",
+      'Hyper Beam',
       'Bubble Beam',
       'Fire Blast',
       'Mud-Slap',
@@ -6945,11 +6959,11 @@ export const datastore: PokemonData = {
       'Swift',
       'Water Pulse',
       'Rock Blast',
-      "String Shot",
+      'String Shot',
       'Dive',
       'Protect', 'Snore', 'Facade',
       'Swagger', 'Mimic',
-      'Defense Curl'
+      'Defense Curl', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Gunk Shot'],
@@ -6971,7 +6985,7 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Fly',
       'Protect', 'Snore', 'Facade', 'Swagger',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     "spAttack": 65,
     "spDefense": 45,
@@ -6999,11 +7013,11 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Rock Slide',
       'Dive',
-      "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
+      'String Shot', 'Protect', 'Snore', 'Facade', 'Swagger',
       'Confuse Ray',
       'Mud Sport',
       'Agility',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Icy Wind']
@@ -7032,7 +7046,7 @@ export const datastore: PokemonData = {
       'Swagger',
       'Iron Defense',
       'Agility',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Rock Slide']
@@ -7057,7 +7071,7 @@ export const datastore: PokemonData = {
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Will-O-Wisp',
-      'Nasty Plot',
+      'Nasty Plot', 'Sunny Day',
     ],
     "spDefense": 50,
     "spAttack": 80,
@@ -7091,7 +7105,7 @@ export const datastore: PokemonData = {
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Will-O-Wisp',
-      'Nasty Plot',
+      'Nasty Plot', 'Sunny Day',
     ],
     "speed": 95,
     "eggBase": "potw-228",
@@ -7117,7 +7131,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Dragon Dance',
       'Agility',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Hydro Pump', 'Dragon Breath']
@@ -7137,7 +7151,7 @@ export const datastore: PokemonData = {
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Knock Off', 'Charm',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Play Rough'],
@@ -7171,7 +7185,7 @@ export const datastore: PokemonData = {
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Iron Defense', 'Knock Off', 'Charm',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Play Rough'],
@@ -7204,7 +7218,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Aerial Ace',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
     ],
     "speed": 60,
     "eggBase": "potw-137",
@@ -7224,7 +7238,7 @@ export const datastore: PokemonData = {
       'Hypnosis',
       'Confuse Ray',
       'Mud Sport',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Extrasensory']
@@ -7265,7 +7279,7 @@ export const datastore: PokemonData = {
       'Earthquake', 'Mud-Slap',
       'Rock Slide',
       'Protect', 'Snore', 'Facade', 'Swagger',
-      'Bulk Up',
+      'Bulk Up', 'Sunny Day', 'Rain Dance',
     ],
     "spDefense": 35,
     "spAttack": 35,
@@ -7287,7 +7301,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Bulk Up',
       'Agility',
-      'Sandstorm',
+      'Sandstorm', 'Rain Dance',
     ],
     "spAttack": 35,
     "spDefense": 110,
@@ -7309,7 +7323,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Metronome', 'Fake Tears',
       'Calm Mind', 'Nasty Plot',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Draining Kiss']
@@ -7346,7 +7360,7 @@ export const datastore: PokemonData = {
       'Thunderbolt', 'Mud-Slap', 'Dynamic Punch',
       'Swift', 'Focus Punch',
       'Shock Wave',
-      'Protect', 'Snore', 'Facade', 'Swagger'
+      'Protect', 'Snore', 'Facade', 'Swagger', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Punch']
@@ -7363,6 +7377,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Will-O-Wisp',
       'Confuse Ray',
+      'Sunny Day',
     ],
     novelMoves: [[],
       ['Thunder Punch']
@@ -7405,7 +7420,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Metronome',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Rollout']
@@ -7454,8 +7469,7 @@ export const datastore: PokemonData = {
       'Defense Curl',
       'Metronome',
       'Calm Mind',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Psychic', 'Shock Wave']
@@ -7482,7 +7496,7 @@ export const datastore: PokemonData = {
       'Spark',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Calm Mind',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     "novelMoves": [[],
       ["Shadow Ball", "Snarl"], // var1
@@ -7509,7 +7523,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Will-O-Wisp',
       'Calm Mind',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     "novelMoves": [[],
       ["Shadow Ball", "Extrasensory"], // var1
@@ -7535,7 +7549,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Calm Mind',
       'Hail',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     "novelMoves": [[],
       ["Shadow Ball", "Aurora Beam"], // var1
@@ -7564,7 +7578,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Dragon Dance',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Bulldoze', 'Ice Fang'],
@@ -7587,7 +7601,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Dragon Dance',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Bulldoze', 'Ice Fang'],
@@ -7638,7 +7652,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic',
       'Dragon Dance',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     "novelMoves": [[],
       ["Earthquake", "Ice Fang"], // var1
@@ -7666,7 +7680,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Calm Mind',
       'Hail',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     "spAttack": 90,
     "spDefense": 154,
@@ -7698,6 +7712,7 @@ export const datastore: PokemonData = {
       'Will-O-Wisp',
       'Calm Mind',
       'Sandstorm',
+      'Sunny Day', 'Sunny Day', 'Rain Dance',
     ],
     "spAttack": 110,
     "spDefense": 154,
@@ -7723,7 +7738,7 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Metronome',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     "spAttack": 100,
     "spDefense": 100,
@@ -7753,7 +7768,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Mud Sport',
       'Agility',
-      'Grass Whistle',
+      'Grass Whistle', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Rock Slide']
@@ -7781,7 +7796,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Mud Sport',
       'Agility',
-      'Grass Whistle',
+      'Grass Whistle', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Rock Slide']
@@ -7809,7 +7824,7 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Frenzy Plant',
       'Agility',
-      'Grass Whistle',
+      'Grass Whistle', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Rock Slide']
@@ -7839,7 +7854,7 @@ export const datastore: PokemonData = {
       'Smelling Salts',
       'Will-O-Wisp',
       'Feather Dance',
-      'Agility',
+      'Agility', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Fury Cutter']
@@ -7873,7 +7888,7 @@ export const datastore: PokemonData = {
       'Will-O-Wisp',
       'Feather Dance',
       'Bulk Up',
-      'Agility',
+      'Agility', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Thunder Punch']
@@ -7909,7 +7924,7 @@ export const datastore: PokemonData = {
       'Bulk Up',
       'Blast Burn',
       'Feather Dance',
-      'Agility',
+      'Agility', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Thunder Punch']
@@ -7938,7 +7953,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade',
       'Mud Sport',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Icy Wind']
@@ -7968,7 +7983,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade',
       'Mud Sport',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Punch']
@@ -8000,7 +8015,7 @@ export const datastore: PokemonData = {
       'Hydro Cannon',
       'Protect', 'Snore', 'Facade',
       'Mud Sport',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Punch']
@@ -8019,7 +8034,7 @@ export const datastore: PokemonData = {
       'Shadow Ball',
       'Hyper Voice',
       'Swagger',
-      'Protect', 'Snore', 'Facade',
+      'Protect', 'Snore', 'Facade', 'Sunny Day','Rain Dance',
     ],
     novelMoves: [[],
       ['Play Rough']
@@ -8038,7 +8053,7 @@ export const datastore: PokemonData = {
       'Shadow Ball',
       'Hyper Voice',
       'Swagger',
-      'Protect', 'Snore', 'Facade',
+      'Protect', 'Snore', 'Facade', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Play Rough'],
@@ -8060,7 +8075,7 @@ export const datastore: PokemonData = {
       'Hyper Voice',
       'Protect', 'Snore', 'Facade',
       'Mimic', 'Tickle', 'Charm',
-      'Mud Sport',
+      'Mud Sport', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Play Rough']
@@ -8082,7 +8097,7 @@ export const datastore: PokemonData = {
       'Hyper Voice',
       'Protect', 'Snore', 'Facade',
       'Mimic', 'Tickle', 'Charm',
-      'Mud Sport',
+      'Mud Sport', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Play Rough']
@@ -8129,7 +8144,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Shadow Ball',
       'Aerial Ace',
-      'Protect', 'Snore', 'Facade',
+      'Protect', 'Snore', 'Facade', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Giga Drain']
@@ -8165,7 +8180,7 @@ export const datastore: PokemonData = {
       'Shadow Ball',
       'Aerial Ace',
       'Protect', 'Snore', 'Facade',
-      'Poison Powder',
+      'Poison Powder', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Psychic', 'Quiver Dance']
@@ -8189,8 +8204,8 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Mimic',
       'Swords Dance',
-      'Hail',
       'Tickle',
+      'Hail', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Icy Wind']
@@ -8218,8 +8233,8 @@ export const datastore: PokemonData = {
       'Dive',
       'Mimic',
       'Swords Dance',
-      'Hail',
       'Tickle',
+      'Hail', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -8251,8 +8266,8 @@ export const datastore: PokemonData = {
       'Mimic',
       'Swords Dance',
       'Metronome',
-      'Hail',
       'Tickle',
+      'Hail', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -8280,6 +8295,7 @@ export const datastore: PokemonData = {
       'Mega Drain',
       'Rock Tomb',
       'Nasty Plot',
+      'Sunny Day',
     ]
   },
   'potw-274': {
@@ -8304,6 +8320,7 @@ export const datastore: PokemonData = {
       'Extrasensory',
       'Rock Slide',
       'Nasty Plot',
+      'Sunny Day',
     ],
     novelMoves: [[],
       ['Aerial Ace']
@@ -8334,6 +8351,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Knock Off',
       'Nasty Plot',
+      'Sunny Day',
     ],
     novelMoves: [[],
       ['Hurricane']
@@ -8354,7 +8372,7 @@ export const datastore: PokemonData = {
       'Fly',
       'Swagger',
       'Protect', 'Snore', 'Facade',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Steel Wing']
@@ -8375,7 +8393,7 @@ export const datastore: PokemonData = {
       'Fly',
       'Swagger',
       'Protect', 'Snore', 'Facade',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Steel Wing']
@@ -8400,7 +8418,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Mimic',
       'Swagger',
-      'Hail',
+      'Hail', 'Rain Dance',
       'Knock Off',
       'Agility',
     ],
@@ -8427,7 +8445,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Mimic',
       'Swagger',
-      'Hail',
+      'Hail', 'Rain Dance',
       'Knock Off',
       'Agility',
     ],
@@ -8459,7 +8477,7 @@ export const datastore: PokemonData = {
       'Will-O-Wisp',
       'Confuse Ray',
       'Calm Mind',
-      'Charm',
+      'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Magical Leaf']
@@ -8489,7 +8507,7 @@ export const datastore: PokemonData = {
       'Will-O-Wisp',
       'Confuse Ray',
       'Calm Mind',
-      'Charm',
+      'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Magical Leaf']
@@ -8519,7 +8537,7 @@ export const datastore: PokemonData = {
       'Will-O-Wisp',
       'Confuse Ray',
       'Calm Mind',
-      'Charm',
+      'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Magical Leaf']
@@ -8541,7 +8559,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Mega Drain',
       'Water Pulse',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-284': {
@@ -8560,7 +8578,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Mega Drain',
       'Aerial Ace',
-      'Water Pulse',
+      'Water Pulse', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-285': {
@@ -8581,7 +8599,7 @@ export const datastore: PokemonData = {
       'Swords Dance',
       'Poison Powder',
       'Fake Tears',
-      'Charm',
+      'Charm', 'Sunny Day',
     ]
   },
   'potw-286': {
@@ -8605,7 +8623,7 @@ export const datastore: PokemonData = {
       'Poison Powder',
       'Fake Tears',
       'Bulk Up',
-      'Charm',
+      'Charm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Stone Edge']
@@ -8639,7 +8657,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Swagger',
       'Tickle',
-      'Bulk Up',
+      'Bulk Up', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Aerial Ace']
@@ -8672,7 +8690,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Swagger',
       'Tickle',
-      'Bulk Up',
+      'Bulk Up', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Aerial Ace']
@@ -8706,7 +8724,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Swagger',
       'Tickle',
-      'Bulk Up',
+      'Bulk Up', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Aerial Ace']
@@ -8729,7 +8747,7 @@ export const datastore: PokemonData = {
       'Mud-Slap',
       'Aerial Ace',
       'Mimic',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ]
   },
   'potw-291': {
@@ -8750,7 +8768,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Mimic',
       'Agility',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ]
   },
   'potw-292': {
@@ -8773,7 +8791,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Will-O-Wisp',
       'Confuse Ray',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ]
   },
   'potw-293': {
@@ -8804,7 +8822,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Protect', 'Snore', 'Facade',
       'Fake Tears',
-      'Swagger',
+      'Swagger', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Extrasensory'],
@@ -8841,7 +8859,7 @@ export const datastore: PokemonData = {
       'Defense Curl',
       'Mimic',
       'Fake Tears',
-      'Swagger',
+      'Swagger', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Extrasensory'],
@@ -8878,7 +8896,7 @@ export const datastore: PokemonData = {
       'Defense Curl',
       'Mimic',
       'Fake Tears',
-      'Swagger',
+      'Swagger', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Extrasensory'],
@@ -8904,7 +8922,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Metronome',
       'Bulk Up',
-      'Knock Off',
+      'Knock Off', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Knock Off']
@@ -8929,7 +8947,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Metronome',
       'Bulk Up',
-      'Knock Off',
+      'Knock Off', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Knock Off']
@@ -8955,7 +8973,7 @@ export const datastore: PokemonData = {
       'Tickle',
       'Fake Tears',
       'Charm',
-      'Hail',
+      'Hail', 'Rain Dance',
     ]
   },
   'potw-299': {
@@ -8985,7 +9003,7 @@ export const datastore: PokemonData = {
       'Self-Destruct',
       'Defense Curl',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ]
   },
   'potw-300': {
@@ -9014,7 +9032,7 @@ export const datastore: PokemonData = {
       'Defense Curl',
       'Tickle',
       'Calm Mind',
-      'Fake Tears',
+      'Fake Tears', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-301': {
@@ -9044,7 +9062,7 @@ export const datastore: PokemonData = {
       'Defense Curl',
       'Tickle',
       'Fake Tears',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-302': {
@@ -9077,7 +9095,7 @@ export const datastore: PokemonData = {
       'Calm Mind',
       'Knock Off',
       'Flatter',
-      'Nasty Plot',
+      'Nasty Plot', 'Sunny Day', 'Rain Dance',
     ],
   },
   'potw-303': {
@@ -9102,7 +9120,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Protect', 'Snore', 'Facade',
       'Iron Defense',
-      'Tickle', 'Fake Tears', 'Sandstorm',
+      'Tickle', 'Fake Tears', 'Sandstorm', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -9135,7 +9153,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Smelling Salts',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-305': {
@@ -9164,7 +9182,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Smelling Salts',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-306': {
@@ -9198,7 +9216,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Smelling Salts',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Outrage']
@@ -9229,7 +9247,7 @@ export const datastore: PokemonData = {
       'Swagger',
       'Metronome',
       'Bulk Up',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Thunder Punch']
@@ -9260,7 +9278,7 @@ export const datastore: PokemonData = {
       'Swagger',
       'Metronome',
       'Bulk Up',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Thunder Punch']
@@ -9282,7 +9300,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Thunder Wave',
       'Mimic',
-      'Swagger',
+      'Swagger', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Bite']
@@ -9305,7 +9323,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Thunder Wave',
       'Mimic',
-      'Swagger',
+      'Swagger', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Snarl']
@@ -9334,7 +9352,7 @@ export const datastore: PokemonData = {
       'Fake Tears',
       'Agility',
       'Nasty Plot',
-      'Charm',
+      'Charm', 'Rain Dance',
     ]
   },
   'potw-312': {
@@ -9360,7 +9378,7 @@ export const datastore: PokemonData = {
       'Fake Tears',
       'Agility',
       'Nasty Plot',
-      'Charm',
+      'Charm', 'Rain Dance',
     ]
   },
   'potw-313': {
@@ -9386,7 +9404,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Thunder Wave',
       'Metronome',
-      'Confuse Ray',
+      'Confuse Ray', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Zen Headbutt']
@@ -9417,7 +9435,7 @@ export const datastore: PokemonData = {
       'Confuse Ray',
       'Fake Tears',
       'Flatter',
-      'Charm',
+      'Charm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Thunderbolt']
@@ -9440,7 +9458,7 @@ export const datastore: PokemonData = {
       'Mega Drain',
       'Shadow Ball',
       'Petal Blizzard',
-      'Grass Whistle',
+      'Grass Whistle', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Shadow Ball']
@@ -9468,7 +9486,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Water Pulse',
       'Protect', 'Snore', 'Facade',
-      'Sludge',
+      'Sludge', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Shadow Ball']
@@ -9497,7 +9515,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Water Pulse',
       'Protect', 'Snore', 'Facade',
-      'Sludge',
+      'Sludge', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Shadow Ball']
@@ -9524,7 +9542,7 @@ export const datastore: PokemonData = {
       'Swagger',
       'Mimic',
       'Agility',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Fang']
@@ -9552,7 +9570,7 @@ export const datastore: PokemonData = {
       'Swagger',
       'Mimic',
       'Agility',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Fang']
@@ -9581,7 +9599,7 @@ export const datastore: PokemonData = {
       'Swagger',
       'Protect', 'Snore', 'Facade',
       'Tickle',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Earthquake']
@@ -9609,7 +9627,7 @@ export const datastore: PokemonData = {
       'Swagger',
       'Protect', 'Snore', 'Facade',
       'Tickle',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Earthquake']
@@ -9636,7 +9654,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade',
       'Will-O-Wisp',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Rock Tomb']
@@ -9664,7 +9682,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade',
       'Will-O-Wisp',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Stone Edge']
@@ -9687,7 +9705,7 @@ export const datastore: PokemonData = {
       'Overheat',
       'Protect', 'Snore', 'Facade',
       'Will-O-Wisp',
-      'Iron Defense',
+      'Iron Defense', 'Sunny Day',
     ]
   },
   'potw-325': {
@@ -9712,7 +9730,7 @@ export const datastore: PokemonData = {
       'Psywave',
       'Shock Wave',
       'Confuse Ray',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-326': {
@@ -9741,7 +9759,7 @@ export const datastore: PokemonData = {
       'Psywave',
       'Shock Wave',
       'Confuse Ray',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
     ]
   },
   // https://bulbapedia.bulbagarden.net/wiki/Spinda_(Pok%C3%A9mon)#Sprites
@@ -9775,7 +9793,7 @@ export const datastore: PokemonData = {
       'Metronome',
       'Hypnosis',
       'Calm Mind',
-      'Fake Tears',
+      'Fake Tears', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Ice Punch'],
@@ -9800,7 +9818,7 @@ export const datastore: PokemonData = {
       'Rock Tomb',
       'Rock Slide',
       'Protect', 'Snore', 'Facade',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Ember'],
@@ -9828,7 +9846,7 @@ export const datastore: PokemonData = {
       'Swagger',
       'Mimic',
       'Protect', 'Snore', 'Facade',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Flamethrower'],
@@ -9860,7 +9878,7 @@ export const datastore: PokemonData = {
       'Swagger',
       'Protect', 'Snore', 'Facade',
       'Dragon Dance',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Flamethrower'],
@@ -9888,7 +9906,7 @@ export const datastore: PokemonData = {
       'Smelling Salts',
       'Nasty Plot',
       'Grass Whistle',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Poison Jab']
@@ -9916,7 +9934,7 @@ export const datastore: PokemonData = {
       'Smelling Salts',
       'Nasty Plot',
       'Grass Whistle',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Poison Jab']
@@ -9943,7 +9961,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Protect', 'Snore', 'Facade',
       'Feather Dance',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-334': {
@@ -9970,7 +9988,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Dragon Dance',
       'Feather Dance',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-335': {
@@ -10002,7 +10020,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Water Pulse',
       'Rock Slide',
-      'Protect', 'Snore', 'Facade',
+      'Protect', 'Snore', 'Facade', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -10023,7 +10041,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Earthquake',
       'Iron Tail',
-      'Protect', 'Snore', 'Facade',
+      'Protect', 'Snore', 'Facade', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -10052,7 +10070,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Hypnosis',
       'Calm Mind',
-      'Sandstorm',
+      'Sandstorm', 'Rain Dance',
     ]
   },
   'potw-338': {
@@ -10080,7 +10098,7 @@ export const datastore: PokemonData = {
       'Will-O-Wisp',
       'Calm Mind',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ]
   },
   'potw-339': {
@@ -10102,8 +10120,7 @@ export const datastore: PokemonData = {
       'Dive',
       'Dragon Dance',
       'Mud Sport',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Icy Wind']
@@ -10129,8 +10146,7 @@ export const datastore: PokemonData = {
       'Dive',
       'Dragon Dance', 'Tickle',
       'Mud Sport',
-      'Hail',
-      'Sandstorm',
+      'Hail', 'Sandstorm', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Zen Headbutt']
@@ -10161,7 +10177,7 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Iron Defense',
       'Knock Off',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Sludge']
@@ -10193,7 +10209,7 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Iron Defense',
       'Knock Off',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Sludge Bomb']
@@ -10222,7 +10238,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Self-Destruct',
       'Calm Mind',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-344': {
@@ -10248,7 +10264,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Self-Destruct',
       'Calm Mind',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-345': {
@@ -10271,7 +10287,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Confuse Ray',
       'Tickle',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Brine']
@@ -10297,7 +10313,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Confuse Ray',
       'Tickle',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Brine']
@@ -10327,7 +10343,7 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Iron Defense',
       'Sandstorm',
-      'Knock Off',
+      'Knock Off', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Brine']
@@ -10357,7 +10373,7 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Iron Tail',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -10382,7 +10398,7 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Hypnosis',
       'Tickle',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Dragon Breath']
@@ -10410,7 +10426,7 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Hypnosis',
       'Tickle',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Dragon Breath']
@@ -10435,7 +10451,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Water Pulse',
       'Protect', 'Snore', 'Facade',
-      'Hail', 'Sandstorm',
+      'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
   },
   'potw-351-sunny': {
@@ -10457,7 +10473,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Water Pulse',
       'Protect', 'Snore', 'Facade',
-      'Hail', 'Sandstorm',
+      'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-351-rainy': {
@@ -10479,7 +10495,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Water Pulse',
       'Protect', 'Snore', 'Facade',
-      'Hail', 'Sandstorm',
+      'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-351-snowy': {
@@ -10501,7 +10517,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Water Pulse',
       'Protect', 'Snore', 'Facade',
-      'Hail', 'Sandstorm',
+      'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-352': {
@@ -10535,7 +10551,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Metronome',
       'Knock Off',
-      'Nasty Plot',
+      'Nasty Plot', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-353': {
@@ -10558,7 +10574,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Will-O-Wisp',
       'Confuse Ray',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ]
   },
@@ -10583,7 +10599,7 @@ export const datastore: PokemonData = {
       'Metronome',
       'Will-O-Wisp',
       'Confuse Ray',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ]
   },
@@ -10607,7 +10623,7 @@ export const datastore: PokemonData = {
       'Earthquake',
       'Will-O-Wisp',
       'Confuse Ray',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-356': {
@@ -10637,7 +10653,7 @@ export const datastore: PokemonData = {
       'Metronome',
       'Will-O-Wisp',
       'Confuse Ray',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-357': {
@@ -10661,7 +10677,7 @@ export const datastore: PokemonData = {
       'Swagger',
       'Mimic',
       'Swords Dance',
-      'Dragon Dance',
+      'Dragon Dance', 'Sunny Day',
     ],
     novelMoves: [[],
       ['Bulldoze']
@@ -10689,7 +10705,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Extrasensory',
       'Hypnosis',
-      'Calm Mind',
+      'Calm Mind', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ]
   },
@@ -10721,7 +10737,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Will-O-Wisp',
       'Calm Mind',
-      'Hail', 'Sandstorm',
+      'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ]
   },
@@ -10756,7 +10772,7 @@ export const datastore: PokemonData = {
       'Defense Curl',
       'Swagger',
       'Mimic',
-      'Hail',
+      'Hail', 'Rain Dance',
       'Fake Tears',
     ],
     novelMoves: [[],
@@ -10781,7 +10797,7 @@ export const datastore: PokemonData = {
       'Defense Curl',
       'Swagger',
       'Mimic',
-      'Hail',
+      'Hail', 'Rain Dance',
       'Fake Tears',
     ],
     novelMoves: [[],
@@ -10809,7 +10825,7 @@ export const datastore: PokemonData = {
       'Rock Tomb',
       'Water Pulse',
       'Rock Slide',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Signal Beam']
@@ -10836,7 +10852,7 @@ export const datastore: PokemonData = {
       'Rock Tomb',
       'Water Pulse',
       'Rock Slide',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Signal Beam']
@@ -10863,7 +10879,7 @@ export const datastore: PokemonData = {
       'Rock Tomb',
       'Water Pulse',
       'Rock Slide',
-      'Hail',
+      'Hail', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Signal Beam']
@@ -10886,6 +10902,7 @@ export const datastore: PokemonData = {
       'Confuse Ray',
       'Mud Sport',
       'Iron Defense',
+      'Rain Dance',
     ],
     novelMoves: [[],
       ['Icy Wind']
@@ -10911,7 +10928,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Confuse Ray',
       'Mud Sport',
-      'Iron Defense',
+      'Iron Defense', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Crunch']
@@ -10937,7 +10954,7 @@ export const datastore: PokemonData = {
       'Confuse Ray',
       'Mud Sport',
       'Iron Defense',
-      'Agility',
+      'Agility', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Psychic']
@@ -10964,7 +10981,7 @@ export const datastore: PokemonData = {
       'Swagger',
       'Mud Sport',
       'Calm Mind',
-      'Hail', 'Sandstorm',
+      'Hail', 'Sandstorm', 'Rain Dance',
     ]
   },  
   'potw-370': {
@@ -10984,6 +11001,7 @@ export const datastore: PokemonData = {
       'Hail',
       'Agility',
       'Charm',
+      'Rain Dance',
     ]
   },
   'potw-371': {
@@ -11011,7 +11029,7 @@ export const datastore: PokemonData = {
       'Hyper Voice',
       'Protect', 'Snore', 'Facade',
       'Dragon Breath',
-      'Dragon Dance',
+      'Dragon Dance', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-372': {
@@ -11040,7 +11058,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Dragon Breath',
       'Dragon Dance',
-      'Iron Defense',
+      'Iron Defense', 'Sunny Day', 'Rain Dance',
     ],
   },
   'potw-373': {
@@ -11071,7 +11089,7 @@ export const datastore: PokemonData = {
       'Swagger',
       'Mimic',
       'Protect', 'Snore', 'Facade',
-      'Dragon Dance',
+      'Dragon Dance', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Iron Tail']
@@ -11118,7 +11136,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Iron Defense',
       'Agility',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Hammer Arm']
@@ -11153,7 +11171,7 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Iron Defense',
       'Agility',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
       ['Hammer Arm']
@@ -11185,7 +11203,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ]
   },
   'potw-378': {
@@ -11213,7 +11231,7 @@ export const datastore: PokemonData = {
       'Thunder Wave',
       'Self-Destruct',
       'Protect', 'Snore', 'Facade',
-      'Hail', 'Sandstorm',
+      'Hail', 'Sandstorm', 'Rain Dance',
     ]
   },
   'potw-379': {
@@ -11242,7 +11260,7 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Rock Slide',
       'Protect', 'Snore', 'Facade',
-      'Iron Defense',
+      'Iron Defense', 'Sunny Day',
     ]
   },
   'potw-380': {
@@ -11273,7 +11291,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Calm Mind',
       'Charm',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-381': {
@@ -11304,7 +11322,7 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Calm Mind',
       'Dragon Dance',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-382': {
@@ -11329,7 +11347,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade',
       'Calm Mind',
-      'Hail',
+      'Hail', 'Rain Dance',
     ]
   },
   'potw-383': {
@@ -11362,7 +11380,7 @@ export const datastore: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade',
       'Bulk Up',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day',
     ]
   },
   'potw-384': {
@@ -11394,7 +11412,7 @@ export const datastore: PokemonData = {
       'Hyper Voice',
       'Bulk Up',
       'Dragon Dance',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-385': {
@@ -11426,7 +11444,7 @@ export const datastore: PokemonData = {
       'Metronome',
       'Calm Mind',
       'Iron Defense',
-      'Sandstorm',
+      'Sandstorm', 'Sunny Day', 'Rain Dance',
     ]
   },
   'potw-386': {
@@ -11460,7 +11478,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Calm Mind',
       'Iron Defense',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ]
   },
@@ -11495,7 +11513,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Calm Mind',
       'Iron Defense',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -11533,7 +11551,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Calm Mind',
       'Iron Defense',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -11571,7 +11589,7 @@ export const datastore: PokemonData = {
       'Mimic',
       'Calm Mind',
       'Iron Defense',
-      'Agility',
+      'Agility', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
@@ -11648,10 +11666,6 @@ export const get = (id: string) => {
         }
       })
     }
-  }
-  if (badge.id === 12 && badge.shiny) {
-    // Extra reward for Shiny Butterfree
-    baseDoc.move = ['Bug Buzz', 'Wing Attack', 'Electroweb', 'Confusion']
   }
   return baseDoc
 }

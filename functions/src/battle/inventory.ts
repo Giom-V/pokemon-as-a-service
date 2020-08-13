@@ -704,6 +704,8 @@ export const Inventory: Inventory = {
   'tr-Charm': itemTechnicalRecord('Charm'),
   'tr-Hail': itemTechnicalRecord('Hail'),
   'tr-Sandstorm': itemTechnicalRecord('Sandstorm'),
+  'tr-Sunny Day': itemTechnicalRecord('Sunny Day'),
+  'tr-Rain Dance': itemTechnicalRecord('Rain Dance'),
   'tr-Knock Off': itemTechnicalRecord('Knock Off'),
   'tr-Agility': itemTechnicalRecord('Agility'),
   'tr-Flatter': itemTechnicalRecord('Flatter'),

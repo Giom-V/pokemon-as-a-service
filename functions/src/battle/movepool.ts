@@ -2942,7 +2942,7 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (_, __, ___, ____, field: Field) => {
       const log = newLog()
-      field.weather = {...Weathers.Sunny}
+      field.weather = {...Weathers['Heat Wave']}
       log.add('The sky grew bright and warm.')
       return log
     }
