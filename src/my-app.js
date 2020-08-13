@@ -150,7 +150,7 @@ class MyApp extends PolymerElement {
           <app-header slot="header" condenses="" reveals="" effects="waterfall">
             <app-toolbar>
               <paper-icon-button icon="my-icons:menu" drawer-toggle="drawer" id="dwr-btn"></paper-icon-button>
-              <div main-title="">Pokemon Let's Google</div>
+              <div main-title="">Pokemon of the Week</div>
               <paper-icon-button icon="my-icons:refresh" id="refresh"></paper-icon-button>
               <paper-button id='btn-logout' raised>Logout</paper-button>
             </app-toolbar>
@@ -420,9 +420,6 @@ class MyApp extends PolymerElement {
       console.log(event)
       // Login the user
       const provider = new firebase.auth.GoogleAuthProvider();
-      // provider.setCustomParameters({
-        // 'login_hint': 'username@google.com'
-      // });
 
       firebase.auth().signInWithPopup(provider).then(function(result) {
         // This gives you a Google Access Token. You can use it to access the Google API.
@@ -469,15 +466,6 @@ class MyApp extends PolymerElement {
         // User is signed in.
         this.$['btn-logout'].innerText = `Logout`;
         this.$['btn-logout'].style.display = 'block';
-
-        var email = user.email;
-        if (!email.includes('@google.com')) {
-          // Google-only!
-          document.getElementById('btn-login').style.display = 'block';
-          document.getElementById('btn-login').innerText = `Switch accounts`;
-          return;
-        }
-
         console.log('Logged in', user.email)
         document.getElementById('btn-login').style.display = 'none';
 
