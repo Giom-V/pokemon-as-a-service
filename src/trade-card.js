@@ -13,10 +13,9 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import {Badge} from './badge';
 import * as Sprite from './sprites'
-import * as Pkmn from './pokemon'
 
 const BG_COLOR = [
-  'rgba(0, 0, 0, 0)',
+  'url("https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/bgvar0.png?alt=media")',
   'url("https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/bgvar1.png?alt=media")',
   'url("https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/bgvar2.png?alt=media")',
 ]

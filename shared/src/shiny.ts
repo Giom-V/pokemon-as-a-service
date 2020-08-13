@@ -9,8 +9,7 @@ function gen(min: number, max: number) {
 }
 
 export const SHINY_LIST_KANTO = [
-  ...gen(1, 9),
-  ...gen(13, 143),
+  ...gen(1, 143),
   ...gen(147, 149),
 ]
 
@@ -22,7 +21,7 @@ export const SHINY_LIST_JOHTO = [
 
 export const SHINY_LIST_HOENN = [
   ...gen(252, 376),
-  'potw-386', 'potw-386-attack', 'potw-386-defense', 'potw-386-speed',
+  P.Deoxys,
 ]
 
 // Generally available shiny Pokemon, for encounters and eggs and such
@@ -43,7 +42,7 @@ export const SHINY_KANTO_EXTRA = [
 ]
 
 export const SHINY_JOHTO_EXTRA = [
-  'potw-243', 'potw-244', 'potw-245',
+  P.Raikou, P.Entei, P.Suicune
   //'potw-249', 'potw-250', 'potw-251',
 ]
 

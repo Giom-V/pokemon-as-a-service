@@ -43,6 +43,9 @@ class PokemonPicker extends PolymerElement {
           cursor: pointer;
         }
 
+        .pokemon-badge.var0 {
+          background: url('https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/bgvar0.png?alt=media');;
+        }
         .pokemon-badge.var1 {
           background: url('https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/bgvar1.png?alt=media');
         }

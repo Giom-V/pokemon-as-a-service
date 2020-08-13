@@ -57,7 +57,8 @@ class AboutApp extends PolymerElement {
           (1) email or chat with the game creator, or
           (2) through a bug.
           Rather than exploiting the bug, those that responsibly disclose it will receive
-          a <b>shiny Butterfree</b>.
+          a <b>shiny Pokemon of your choice</b>. It will be a <i>var0</i>, and can have
+          a custom legal movepool of your choice if it has not been defined already.
         </p>
       </div>
     `;
