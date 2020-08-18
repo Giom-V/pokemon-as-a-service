@@ -763,7 +763,14 @@ class BattleRaids extends PolymerElement {
         }
         this.$['match-log'].innerText = data.log
         this.bossHp = data.matchState.opponentHps[0]
-        const players = Object.keys(data.players).sort()
+        const players = [
+          ...Object.keys(data.players).sort()
+            .filter(key => data.players[key].tank)
+            .map(key => data.players[key].species),
+          ...Object.keys(data.players).sort()
+            .filter(key => !data.players[key].tank)
+            .map(key => data.players[key].species),
+        ]
         this.playerArray = players.map((_, i) => ({
           key: players[i],
           ...data.players[players[i]],
