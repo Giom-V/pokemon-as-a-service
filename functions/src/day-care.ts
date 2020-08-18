@@ -18,9 +18,9 @@ const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 const SHINY_RATE = (hiddenItemsFound: string[]) => {
   if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/128
+    return 3/512
   }
-  return 1/128
+  return 1/512
 }
 
 export type BreedState = 'MOTHER-LIKE' | 'FATHER-LIKE' | 'INVALID'
@@ -365,10 +365,12 @@ exports.daycare = functions.https.onCall(async (data, context) => {
       badge.id = badgeNext.id
       currentBadges[index] = Badge.toString(badge)
       // Nincada evolution logic
-      if (father.species === 'Nincada') {
+      if (badge.id === 290) { // Nincada
         if (items.pokeball > 0) {
           items.pokeball--
-          currentBadges.push('potw-292') // Add Shedinja
+          const shedinja = Badge.toBadge(Badge.toString(badge))
+          shedinja.id = 292 // Shedinja
+          currentBadges.push(Badge.toString(shedinja)) // Add Shedinja
         }
       }
       await transaction.update(userRef, {

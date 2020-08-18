@@ -390,9 +390,6 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
     if (location.terrain === 'Rural' && hoenn) {
       list.push('potw-262', 'potw-262') // Mightyena
     }
-    if (location.terrain === 'Tropical') {
-      list.push('potw-012', 'potw-012') // Butterfree
-    }
     if (location.terrain === 'Urban' && hoenn) {
       list.push('potw-294', 'potw-294', // Loudred
         P.Gulpin, P.Gulpin)
@@ -464,6 +461,9 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
 
   if (hoenn) {
     list.push(
+      P.Sceptile,
+      P.Blaziken,
+      P.Swampert,
       'potw-297',  // Hariyama
       P.Grumpig,
       P.Gardevoir,
@@ -1259,7 +1259,7 @@ export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
 
 export const SHINY_RATE = (hiddenItemsFound: string[]) => {
   if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/256 // FIXME
+    return 3/1024
   }
-  return 1/256
+  return 1/1024
 }
