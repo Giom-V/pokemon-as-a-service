@@ -42,10 +42,15 @@ During debugging, sample data can be quickly inserted into the database.
 
 Run `document.getElementsByTagName('my-app')[0].localDatabasePopulate(docType, key, data)`
 
-Where style is one of:
+Where docType is one of:
 
 * `location` - `/locations/US-MTV`
 * `hiddenItem` - `/hiddenItems/<key>` <- `data`
+
+### End emulators forcibly
+`lsof -i -P -n | grep cloud-fir`
+
+Then `kill -9` that PID.
 
 ## Deploy
 * `yarn`
