@@ -529,14 +529,14 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
 
   if (itemTransformationMap[item] && itemTransformationMap[item].usable(simpleTarget, currentBadges)) {
     if (!items[item] || items[item] <= 0) {
-      console.error(item, 'is not available for this user')
+      console.error(`${item} is not available for this user`)
       throw new functions.https.HttpsError('invalid-argument', 
         `Item ${item} cannot be found`);
     }
     items[item]-- // Remove item from your bag
 
     if (!currentBadges.includes(target)) {
-      console.error('User does not have', target)
+      console.error(`User does not have ${target}`)
       throw new functions.https.HttpsError('invalid-argument', 
         `Pokemon ${target} cannot be found`);
     }

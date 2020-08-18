@@ -146,10 +146,11 @@ async function getReleaseStats(userIds) {
   }
 }
 
-async function getItemHistoryStats(date) {
+async function getItemHistoryStats(date: Date) {
   const itemsHistorySnapshot = await db.collection('items-history')
     .where('timestamp', '>', date)
     .get()
+  console.log('Complete item history get')
   return {
     noEggs: itemsHistorySnapshot.docs
       .filter(doc => doc.data().item === 'incubator')
@@ -280,7 +281,7 @@ async function getDayCareStats(after) {
 // Run every Wednesday
 const adminStatsCronRuntime = {
   timeoutSeconds: 540,
-  memory: '1GB'
+  memory: '2GB'
 } as RuntimeOptions
 exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
     .pubsub.schedule('0 0 */1 * 3').onRun(async _ => {

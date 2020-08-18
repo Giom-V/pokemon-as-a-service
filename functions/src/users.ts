@@ -8,15 +8,15 @@ import { POKEDOLL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './quest
 import { genAdventureLog, ItemEntry } from './items';
 
 const db = admin.firestore()
-const FieldValue = admin.firestore.FieldValue;
 
 exports.create_user = functions.https.onCall(async (_, context) => {
   const userId = context.auth.uid
   const email = context.auth.token.email
 
   if (!email || !email.includes('@google.com')) {
+    console.error(`User ${userId} is trying to create an account with ${email}.`)
     throw new functions.https.HttpsError('unauthenticated',
-      `Sorry, only Googlers can do this... :'(`)
+      `Sorry, you cannot do this... :'(`)
   }
 
   const usersRef = db.collection('users').doc(userId);

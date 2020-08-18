@@ -1,6 +1,6 @@
 {
-  "name": "Pokemon Let's Google",
-  "short_name": "Let's Google",
+  "name": "Pokemon of the Week",
+  "short_name": "PotW",
   "description": "Collect and discover Pokemon",
   "icons": [
     {
