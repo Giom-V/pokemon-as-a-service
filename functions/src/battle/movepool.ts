@@ -944,6 +944,22 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Draco Meteor': {
+    name: 'Draco Meteor',
+    accuracy: 0.9,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1.85,
+    type: 'Dragon',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      BUFF_STAT(caster, 'spAttack', -2)
+      return {
+        msg: [`${caster.species}'s special attack fell sharply`]
+      }
+    }
+  },
   'Dragon Breath': {
     name: 'Dragon Breath',
     accuracy: 1,
