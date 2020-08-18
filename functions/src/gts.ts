@@ -618,9 +618,9 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       subject,
     }
     try {
-      console.log(`${tradeId} - Sending email`)
-      const info = await transporter.sendMail(mailOptions)
-      console.log(`Message sent ${info.messageId}`)
+      console.log(`${tradeId} - Sending email*`)
+      // const info = await transporter.sendMail(mailOptions)
+      // console.log(`Message sent ${info.messageId}`)
     } catch (e) {
       console.error(`Could not send email: ${e}`)
     }
@@ -702,8 +702,8 @@ exports.gts_prune_stale_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(as
       subject,
     }
     try {
-      const info = await transporter.sendMail(mailOptions)
-      console.log(`Message sent ${info.messageId}`)
+      // const info = await transporter.sendMail(mailOptions)
+      // console.log(`Message sent* ${info.messageId}`)
     } catch (e) {
       console.error(`Could not send email: ${e}`)
     }
