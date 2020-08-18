@@ -86,9 +86,13 @@ export const research_claim = functions.https.onCall(async (data, context) => {
     }
 
     delete researchCurrent[researchId]
-    const newResearchId = getNewResearch(researchCurrent)
-    if (newResearchId) {
-      researchCurrent[newResearchId] = 0 // Init
+    while (Object.keys(researchCurrent).length < MAX_QUESTS) {
+      const newResearchId = getNewResearch(researchCurrent)
+      if (newResearchId) {
+        researchCurrent[newResearchId] = 0 // Init
+      } else {
+        break; // Exit loop
+      }
     }
 
     await transaction.update(user.ref, {
