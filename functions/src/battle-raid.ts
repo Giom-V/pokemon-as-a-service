@@ -138,10 +138,9 @@ const bosses: RaidBoss[][] = [
     species: `${P.Zapdos}-var1`
   }, {
     species: `${P.Moltres}-var1`
-  }, /* {
-    species: 'potw-010', // Caterpie
-    novelMoves: ['Electroweb']
-  } */],
+  }, {
+    species: `${P.Caterpie}-var1`
+  }],
   /* 6-Star */
   [{
     species: `${P.Mew}-shiny-var1`
@@ -303,9 +302,29 @@ const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
 }
 
 const bossConstraints = {
-  [`${P.Deoxys_Attack}-var1`]: captureDeoxys,
-  [`${P.Deoxys_Defense}-var1`]: captureDeoxys,
+  // [`${P.Deoxys_Attack}-var1`]: captureDeoxys,
+  // [`${P.Deoxys_Defense}-var1`]: captureDeoxys,
   [`${P.Deoxys_Speed}-var1`]: captureDeoxys,
+  // [`${P.Latias}-var1`]: captureLatias,
+  // [`${P.Latios}-var1`]: captureLatios,
+}
+
+function captureLatias(args: PokemonQuestArgs) {
+  if (args.hiddenItemsFound.includes(RED_ORB)) {
+    return {
+      html: ''
+    }
+  }
+  return undefined
+}
+
+function captureLatios(args: PokemonQuestArgs) {
+  if (args.hiddenItemsFound.includes(BLUE_ORB)) {
+    return {
+      html: ''
+    }
+  }
+  return undefined
 }
 
 const getRaidBoss = (rating: number, location: LocationDoc, charms: string[], questArgs: PokemonQuestArgs): RaidBoss => {
@@ -321,21 +340,16 @@ const getRaidBoss = (rating: number, location: LocationDoc, charms: string[], qu
   if (rating >= 3 && rating <= 4 && hoenn) {
     allBosses.push(...terrainBoss[location.terrain])
   }
-  if (rating === 5 && !captureDeoxys(questArgs)) {
-    allBosses.push({
-      species: `${P.Deoxys_Speed}-var1`
-    })
+  if (rating === 5) {
+    for (const [species, checker] of Object.entries(bossConstraints)) {
+      if (!checker(questArgs)) {
+        allBosses.push({
+          species
+        })
+      }
+    }
   }
-  // if (rating === 5 && questArgs.hiddenItemsFound.includes(RED_ORB)) {
-  //   allBosses.push({
-  //     species: `${P.Latios}-var1`
-  //   })
-  // }
-  // if (rating === 5 && questArgs.hiddenItemsFound.includes(BLUE_ORB)) {
-  //   allBosses.push({
-  //     species: `${P.Latias}-var1`
-  //   })
-  // }
+
   if (!allBosses || !allBosses.length) {
     console.error(`Error trying to get bosses for a ${rating}-star raid`)
     return {
@@ -357,6 +371,7 @@ const CREATED = 0
 const COMPLETED = 1
 const IN_PROGRESS = 2
 const EXPIRED = 3
+const NEARLY_COMPLETED = 4 // Before submitting full results
 
 exports.raid_create = functions.https.onCall(async (data, context) => {
   const host = context.auth.uid
@@ -405,7 +420,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     if (lastPokeball['toMillis']) {
       return lastPokeball['toMillis']()
     }
-    console.info('lastPokeball not a timestamp', lastPokeball)
+    console.info(`lastPokeball not a timestamp ${lastPokeball}`)
     return lastPokeball
   })()
   const questArgs: PokemonQuestArgs = {
@@ -420,6 +435,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     userJoinedDate: userJoin,
   }
   const boss = getRaidBoss(rating, location, hostData.hiddenItemsFound, questArgs)
+  console.info(`Select boss ${boss.species}`)
   if (!boss || !boss.species) {
     throw new functions.https.HttpsError('out-of-range',
       `Unable to get a raid boss for a ${rating}-star raid. ` +
@@ -427,7 +443,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   }
   // Create a raid object
   // Auto-enroll host
-  const entry: DbRaid = {
+  const entry: any = {
     host,
     players: {
       [host]: {
@@ -692,7 +708,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       if (lastPokeball['toMillis']) {
         return lastPokeball['toMillis']()
       }
-      console.info('lastPokeball not a timestamp', lastPokeball)
+      console.info(`lastPokeball not a timestamp: ${lastPokeball}`)
       return lastPokeball
     })()
     const questArgs: PokemonQuestArgs = {
@@ -718,11 +734,6 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     // Leave room
     delete raid.players[userId]
     const playerList = Object.keys(raid.players)
-    await db.collection('raids').doc(raidId).update({
-      'players': raid.players,
-      playerList,
-      timestampLastUpdated: FieldValue.serverTimestamp()
-    })
     if (userId !== raid.host) {
       // Return raid passes if you are not hosting
       await db.runTransaction(async transaction => {
@@ -738,6 +749,11 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
         await transaction.update(ref, {items})
       })
     }
+    await db.collection('raids').doc(raidId).update({
+      'players': raid.players,
+      playerList,
+      timestampLastUpdated: FieldValue.serverTimestamp()
+    })
     return 'ok'
   } else if (species === 'null') {
     return 'you are not in this raid but ok'
@@ -840,7 +856,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     })
   } catch (e) {
     throw new functions.https.HttpsError('deadline-exceeded',
-      'Too many people are doing this right now. Please give it a second: ' + e)
+      `Too many people are doing this right now. Please give it a second: ${e}`)
   }
 
   return raid.players[userId]
@@ -1030,6 +1046,40 @@ const potentialPrizes = [
   ],
 ]
 
+function prizesPromise(raidId: string, raid: DbRaid, prizesMap: any, userId: string) {
+  // Do we do one prize per person? Do we add more based on difficulty?
+  // Make prizes change for each person
+  return db.runTransaction(async transaction => {
+    const user = await transaction.get(db.collection('users').doc(userId))
+    if (!user.exists) return Promise.resolve()
+    const {currentBadges, items} = user.data() as UserDoc
+    let {raidRecord} = user.data() as UserDoc
+    // Get prizes
+    const amuletMult = raid.players[userId].item === 'amuletcoin' ? 2 : 1
+    const numPrizes = Math.max(raid.rating - 3, 1) * amuletMult
+    prizesMap[userId] = []
+    for (let i = 0; i < numPrizes; i++) {
+      const prize = randomItem(potentialPrizes[raid.rating]) || 'pokeball'
+      prizesMap[userId].push(prize)
+      if (items[prize] && items[prize] > 0) {
+        items[prize]++
+      } else {
+        items[prize] = 1
+      }
+    }
+    if (raidRecord) {
+      raidRecord[1]++
+    } else {
+      raidRecord = [0, 1, 0, 0]
+    }
+    console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
+    // Player then captures the Pokemon
+    currentBadges.push(raid.boss)
+    await transaction.update(user.ref, { currentBadges, items, raidRecord })
+    return user.id
+  })
+}
+
 const allSettled = require('promise.allsettled');
 exports.raid_start = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
@@ -1145,7 +1195,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
         throw new functions.https.HttpsError('invalid-argument',
           'This raid already completed. It cannot be completed again')
       }
-      await transaction.update(doc.ref, {state: COMPLETED})
+      await transaction.update(doc.ref, {state: NEARLY_COMPLETED})
     })
   } catch (e) {
     await doc.ref.update({ state: CREATED })
@@ -1247,42 +1297,9 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   const claimUsers = []
   if (result.result === 1) {
     // Award Prizes
-    // Do we do one prize per person? Do we add more based on difficulty?
-    // Make prizes change for each person
-    const prizesPromises = []
-    playerIds.forEach(userId => {
-      prizesPromises.push(db.runTransaction(async transaction => {
-        const user = await transaction.get(db.collection('users').doc(userId))
-        if (!user.exists) return Promise.resolve()
-        const {currentBadges, items} = user.data() as UserDoc
-        let {raidRecord} = user.data() as UserDoc
-        // Get prizes
-        const amuletMult = raid.players[userId].item === 'amuletcoin' ? 2 : 1
-        const numPrizes = Math.max(raid.rating - 3, 1) * amuletMult
-        prizesMap[userId] = []
-        for (let i = 0; i < numPrizes; i++) {
-          const prize = randomItem(potentialPrizes[raid.rating]) || 'pokeball'
-          prizesMap[userId].push(prize)
-          if (items[prize] && items[prize] > 0) {
-            items[prize]++
-          } else {
-            items[prize] = 1
-          }
-        }
-        if (raidRecord) {
-          raidRecord[1]++
-        } else {
-          raidRecord = [0, 1, 0, 0]
-        }
-        console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
-        // Player then captures the Pokemon
-        currentBadges.push(boss)
-        await transaction.update(user.ref, { currentBadges, items, raidRecord })
-        return user.id
-      }))
-    })
     try {
-      const responses = await allSettled(prizesPromises)
+      const responses = await allSettled(playerIds.map(userId =>
+        prizesPromise(raidId, raid, prizesMap, userId)))
       console.log(`${raidId} - Prize allocation complete`)
       responses.forEach((res, i) => {
         if (res.status === 'rejected') {
@@ -1363,7 +1380,7 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
     } else {
       raidRecord = [0, 1, 0, 0]
     }
-    console.log('Player', userId, 'gets', prizesToAllocate, raidId)
+    console.log('Player', userId, 'claims', prizesToAllocate, raidId)
     // Player then captures the Pokemon
     currentBadges.push(boss)
     await transaction.update(user.ref, { currentBadges, items })
@@ -1401,9 +1418,13 @@ exports.raid_tank = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('failed-precondition',
       'Only the host can do this.')
   }
-  if (!isTank || !playerId) {
+  if (isTank === undefined || !playerId) {
     throw new functions.https.HttpsError('failed-precondition',
       'Failed precondition.')
+  }
+  if (!raid.playerList.includes(playerId)) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'Failed precondition 2.')
   }
 
   await db.collection('raids').doc(raidId).update({
