@@ -46,7 +46,7 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Tickle' | 'Fake Tears' | 'Feather Dance' | 'Knock Off' | 'Nasty Plot' |
     'Grass Whistle' | 'Charm' | 'Sing' | 'Thunder Fang' | 'Shadow Punch' |
     'Amnesia' | 'Submission' | 'Quiver Dance' | 'Confuse Ray' | 'Mud Sport' |
-    'Hail' | 'Sandstorm' | 'Sunny Day' | 'Rain Dance' |
+    'Hail' | 'Sandstorm' | 'Sunny Day' | 'Rain Dance' | 'Draco Meteor' |
     'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield'
 
 // This is a hack to get pokemon.ts to work correctly
