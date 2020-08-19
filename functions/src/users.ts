@@ -8,6 +8,7 @@ import { POKEDOLL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './quest
 import { genAdventureLog, ItemEntry } from './items';
 
 const db = admin.firestore()
+require("firebase-functions/lib/logger/compat") // Log compat
 
 exports.create_user = functions.https.onCall(async (_, context) => {
   const userId = context.auth.uid
@@ -235,6 +236,8 @@ interface PokedexSet {
 exports.user_pokedex = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
 
+  console.log(`${userId} - Init...`)
+
   const pokemonSet: PokedexSet = {
     kanto: new Set(),
     johto: new Set(),
@@ -258,6 +261,8 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
     })
   }
 
+  console.log(`${userId} - CurrentBadges tracked`)
+
   const releasedDoc = await db.collection('users').doc(userId)
     .collection('adventureLog')
     .doc('released')
@@ -269,6 +274,8 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
       insertIntoSet(pokemonSet, badge)
     })
   }
+
+  console.log(`${userId} - Releases tracked`)
 
   const {entriesCreated, entriesCompleted} = await getTradeHistory(userId)
   if (entriesCompleted) {
@@ -312,6 +319,8 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
     console.warn('GTS trades will not be factored into the Pokedex computation')
   }
 
+  console.log(`${userId} - GTS entries tracked`)
+
   const itemsUsed = await db.collection('users')
     .doc(userId)
     .collection('adventureLog')
@@ -324,6 +333,7 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
   } else {
     const itemsUsedSnapshots = await db.collection('items-history')
       .where('userId', '==', userId)
+      .limit(500)
       .get()
     const data: ItemEntry[] = itemsUsedSnapshots.docs.map(doc => doc.data() as ItemEntry)
     itemsUsedArray = genAdventureLog(data)
@@ -341,6 +351,8 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
     if (seekingPkmn) insertIntoSet(pokemonSet, seekingPkmn)
   })
 
+  console.log(`${userId} - Item history tracked`)
+
   const {daycare} = await getDayCareHistory(userId)
   if (daycare && daycare.length) {
     daycare.forEach(momentcare => {
@@ -348,7 +360,9 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
     })
   }
 
-  console.log(pokemonSet)
+  console.log(`${userId} - Daycare tracked`)
+
+  console.log(userId, pokemonSet)
 
   const kanto = Array.from(pokemonSet.kanto)
   const johto = Array.from(pokemonSet.johto)
@@ -360,56 +374,68 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
   const lost = Array.from(pokemonSet.lost)
 
   // Update user stats
-  await db.runTransaction(async transaction => {
-    const user = await transaction.get(userDoc.ref)
-    const {ldap, hiddenItemsFound} = user.data()
-    const getShinyCharm =
-      kanto.length === 151 &&
-      johto.length === 100 &&
-      hoenn.length === 135
+  try {
+    await db.runTransaction(async transaction => {
+      const user = await transaction.get(userDoc.ref)
+      const {ldap, hiddenItemsFound} = user.data()
+      const getShinyCharm =
+        kanto.length === 151 &&
+        johto.length === 100 &&
+        hoenn.length === 135
 
-    // Shiny Charm Check
-    if (getShinyCharm && !hiddenItemsFound.includes(SHINY_CHARM)) {
-      hiddenItemsFound.push(SHINY_CHARM)
-      console.log(`Gave a shiny charm to ${ldap}@ ${userId}`)
-    } else if (!getShinyCharm && hiddenItemsFound.includes(SHINY_CHARM)) {
-      hiddenItemsFound.splice(hiddenItemsFound.indexOf(SHINY_CHARM), 1)
-      console.log(`Removed a shiny charm from ${ldap}@ ${userId}`)
-    }
+      console.log(`${userId} - Shiny Charm ${getShinyCharm}`)
 
-    // Catch Charm Check RBY -> GSC
-    if (kanto.length >= 60 && !hiddenItemsFound.includes(CATCH_CHARM_RBY)) {
-      hiddenItemsFound.push(CATCH_CHARM_RBY)
-      console.log(`Gave a RED catch charm to ${ldap}@ ${userId}`)
-    } else if (kanto.length < 60 && hiddenItemsFound.includes(CATCH_CHARM_RBY)) {
-      hiddenItemsFound.splice(hiddenItemsFound.indexOf(CATCH_CHARM_RBY), 1)
-      console.log(`Removed a RED catch charm from ${ldap}@ ${userId}`)
-    }
-
-    // Catch Charm Check GSC -> RSE
-    if (johto.length >= 40 && !hiddenItemsFound.includes(CATCH_CHARM_GSC)) {
-      hiddenItemsFound.push(CATCH_CHARM_GSC)
-      console.log(`Gave a GSC catch charm to ${ldap}@ ${userId}`)
-    } else if (johto.length < 40 && hiddenItemsFound.includes(CATCH_CHARM_GSC)) {
-      hiddenItemsFound.splice(hiddenItemsFound.indexOf(CATCH_CHARM_GSC), 1)
-      console.log(`Removed a GSC catch charm from ${ldap}@ ${userId}`)
-    }
-
-    // Update DB
-    await transaction.update(userDoc.ref, {
-      hiddenItemsFound,
-      pokedex: {
-        kanto: kanto.length,
-        johto: johto.length,
-        hoenn: hoenn.length,
-        sinnoh: sinnoh.length,
-        unova: unova.length,
-        kalos: kalos.length,
-        alola: alola.length,
-        lost: lost.length
+      // Shiny Charm Check
+      if (getShinyCharm && !hiddenItemsFound.includes(SHINY_CHARM)) {
+        hiddenItemsFound.push(SHINY_CHARM)
+        console.log(`Gave a shiny charm to ${ldap}@ ${userId}`)
+      } else if (!getShinyCharm && hiddenItemsFound.includes(SHINY_CHARM)) {
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(SHINY_CHARM), 1)
+        console.log(`Removed a shiny charm from ${ldap}@ ${userId}`)
       }
+
+      // Catch Charm Check RBY -> GSC
+      if (kanto.length >= 60 && !hiddenItemsFound.includes(CATCH_CHARM_RBY)) {
+        hiddenItemsFound.push(CATCH_CHARM_RBY)
+        console.log(`Gave a RED catch charm to ${ldap}@ ${userId}`)
+      } else if (kanto.length < 60 && hiddenItemsFound.includes(CATCH_CHARM_RBY)) {
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(CATCH_CHARM_RBY), 1)
+        console.log(`Removed a RED catch charm from ${ldap}@ ${userId}`)
+      }
+
+      // Catch Charm Check GSC -> RSE
+      if (johto.length >= 40 && !hiddenItemsFound.includes(CATCH_CHARM_GSC)) {
+        hiddenItemsFound.push(CATCH_CHARM_GSC)
+        console.log(`Gave a GSC catch charm to ${ldap}@ ${userId}`)
+      } else if (johto.length < 40 && hiddenItemsFound.includes(CATCH_CHARM_GSC)) {
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(CATCH_CHARM_GSC), 1)
+        console.log(`Removed a GSC catch charm from ${ldap}@ ${userId}`)
+      }
+
+      // Update DB
+      console.log(`${userId} - Updating DB entry...`)
+      await transaction.update(userDoc.ref, {
+        hiddenItemsFound,
+        pokedex: {
+          kanto: kanto.length,
+          johto: johto.length,
+          hoenn: hoenn.length,
+          sinnoh: sinnoh.length,
+          unova: unova.length,
+          kalos: kalos.length,
+          alola: alola.length,
+          lost: lost.length
+        }
+      })
+      console.log(`${userId} - Updated DB entry`)
     })
-  })
+  } catch (e) {
+    console.error(e)
+    throw new functions.https.HttpsError('cancelled',
+      `Cannot update Pokedex: ${e}`)
+  }
+
+  console.log(`${userId} - Updated Pokedex data`)
 
   return {
     kanto, johto, hoenn, sinnoh, unova, kalos, alola, lost,
