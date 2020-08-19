@@ -35,8 +35,6 @@ export const SHINY_LIST = [
 // Need to be marked to show up in the Pokedex
 // Also used for syncing to Teams badges
 export const SHINY_KANTO_EXTRA = [
-  // 'potw-010', // 'potw-011',
-  P.Butterfree,
   P.Articuno, P.Zapdos, P.Moltres,
   P.Mewtwo, P.Mew,
 ]

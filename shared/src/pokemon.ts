@@ -11625,7 +11625,7 @@ export const get = (id: string) => {
     })
   }
 
-  if (badge.variant) {
+  if (badge.variant !== undefined) {
     if (baseDoc.novelMoves && baseDoc.novelMoves[badge.variant]) {
       baseDoc.novelMoves[badge.variant].forEach(move => {
         const moveDetails = MoveTypeMap[move]
