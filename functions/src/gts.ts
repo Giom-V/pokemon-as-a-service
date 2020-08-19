@@ -175,6 +175,7 @@ export async function getTradeHistory(userId) {
     .where('user', '==', userId)
     .where('completed', '==', true)
     .orderBy('timestampInitiated')
+    .limit(1000)
     .get()
 
   userCreated.forEach(doc => {
@@ -195,6 +196,7 @@ export async function getTradeHistory(userId) {
   .where('userId', '==', userId)
   .where('completed', '==', true)
   .orderBy('timestampInitiated')
+  .limit(1000)
   .get()
 
   userIdCreated.forEach(doc => {
@@ -215,6 +217,7 @@ export async function getTradeHistory(userId) {
     .where('user2', '==', userId)
     .where('completed', '==', true)
     .orderBy('timestampCompleted')
+    .limit(1000)
     .get()
 
   userCompleted.forEach(doc => {
