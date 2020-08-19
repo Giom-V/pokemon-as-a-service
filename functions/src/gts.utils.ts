@@ -1,5 +1,7 @@
 import { Badge } from "./badge"
 import * as P from './type-pokemon'
+import { UserDoc } from "./db-types"
+import { ItemId } from "./type-item"
 
 export type ItemBasedFunction = (item: string) => string
 
@@ -148,4 +150,64 @@ export const tradeEvolution = (pkmn, item) => {
     }
   }
   return undefined
+}
+
+export const trainerVerify = (user: UserDoc, species: P.BadgeId, item?: ItemId) => {
+  const {currentBadges, items} = user
+  if (!Badge.containsExactSpecies(currentBadges, species)) {
+    throw new Error(`Trainer does not have exact Pokemon ${species}`)
+  }
+  if (item !== undefined) {
+    if (items[item] === undefined || items[item] <= 0) {
+      throw new Error(`Trainer does not have hold item ${item}`)
+    }
+  }
+  return true
+}
+
+export const swap = (origin: UserDoc, destination: UserDoc, destinationId: string, badge: P.BadgeId, item?: ItemId) => {
+  let html = ''
+  let itemEntry = undefined
+
+  const index = origin.currentBadges.indexOf(badge)
+  if (index <= -1) {
+    throw new Error(`Buyer does not have Pokemon ${badge}: -1`)
+  }
+  const [badgeId] = origin.currentBadges.splice(index, 1)
+  const tradeEffects = tradeEvolution(badge, item)
+  if (tradeEffects) {
+    const swapBadge = Badge.toBadge(badgeId)
+    swapBadge.id = tradeEffects.badgeId
+    destination.currentBadges.push(Badge.toString(swapBadge))
+    html += `Instead of receiving ${tradeEffects.name1}, a ${tradeEffects.name2} arrived.<br>`
+
+    itemEntry = {
+      item: tradeEffects.consumesItem ? item : 'Link Cable',
+      userId: destinationId,
+      target: badge,
+      timestamp: Date.now(),
+    }
+
+    if (tradeEffects.consumesItem) {
+      origin.items[item]--
+    }
+  } else {
+    destination.currentBadges.push(badgeId)
+  }
+
+  if (!tradeEffects || !tradeEffects.consumesItem) {
+    html += `You receive one ${item} as an extra gift.<br>`
+    // Grant item to `destination`
+    if (destination.items[item]) {
+      destination.items[item]++
+    } else {
+      destination.items[item] = 1
+    }
+    origin.items[item]--
+  }
+
+  return {
+    html,
+    itemEntry,
+  }
 }

@@ -5,46 +5,51 @@ import { Badge } from './badge'
 import { UserDoc } from './db-types';
 import { randomItem } from './utils';
 import * as Pkmn from './pokemon'
-import { tradeEvolutionsMap, validNoOps, tradeEvolution, ItemBasedFunction } from './gts.utils';
+import { tradeEvolutionsMap, ItemBasedFunction, trainerVerify, swap } from './gts.utils';
 import { ITEMS } from './items-list';
-import { user } from 'firebase-functions/lib/providers/auth';
+import { ItemId } from './type-item';
+import { BadgeId } from './type-pokemon';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
 
 interface GtsQueryEntry {
+  id?: string
   lookingForId: string
   speciesId: string
-  id: string
   heldItem?: string
   user: string
 }
 
 interface GtsEntry {
-  lookingForId: string,
-  speciesId: string,
-  heldItem?: string,
+  speciesId: BadgeId,
+  heldItem?: ItemId,
+  lookingForId: BadgeId,
+  lookingForItem?: ItemId,
   timestampInitiated: FirebaseFirestore.Timestamp | FirebaseFirestore.FieldValue | number,
   timestampCompleted?: FirebaseFirestore.Timestamp | FirebaseFirestore.FieldValue | number,
   user: string,
   user2?: string,
   completed: boolean,
   stale: boolean,
+  private: boolean
 }
+
+type GtsCache = {[id: string]: GtsQueryEntry}
 
 const MAX_USER_TRADES = 4
 
-const rebuildCache = async () => {
+const cacheRebuild = async () => {
   try {
     const querySnapshot = await db.collection('gts')
       .where('completed', '==', false)
       .where('stale', '==', false)
       .orderBy('timestampInitiated')
       .get()
-    const entries = querySnapshot.docs.map(doc => {
+    const entries: GtsCache = {}
+    querySnapshot.docs.forEach(doc => {
       const {speciesId, lookingForId, heldItem, user} = doc.data() as GtsEntry
       const entry = {
-        id: doc.id,
         speciesId,
         lookingForId,
         user
@@ -52,14 +57,28 @@ const rebuildCache = async () => {
       if (heldItem) {
         entry.heldItem = heldItem
       }
-      return entry
+      entries[doc.id] = entry
     })
     console.log('cache', JSON.stringify(entries).length, 'bytes')
-    await db.collection('gts').doc('_cache').set({ entries })
+    await db.collection('gts').doc('_cache').set(entries)
   } catch (e) {
     console.error(e)
     throw new Error(e)
   }
+}
+
+const cacheAdd = async (tradeId: string, entry: GtsQueryEntry) => {
+  const cacheRef = db.collection('gts').doc('_cache')
+  await cacheRef.update({
+    [tradeId]: entry
+  })
+}
+
+const cacheRemove = async (tradeId: string) => {
+  const cacheRef = db.collection('gts').doc('_cache')
+  await cacheRef.update({
+    [tradeId]: FieldValue.delete()
+  })
 }
 
 exports.gts_query = functions.https.onCall(async (data, context) => {
@@ -89,7 +108,14 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
   }
   console.log('db.collection obtained')
 
-  const {entries} = querySnapshot.data()
+  const entryMap = querySnapshot.data()
+  // Convert map to array
+  const entries = Object.entries(entryMap).map(([id, entry]) => {
+    return {
+      ...(entry as object),
+      id,
+    }
+  }) as unknown as GtsQueryEntry[]
 
   for (let i = 0; i < entries.length; i++) {
     const data = entries[i] as GtsQueryEntry
@@ -277,7 +303,7 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
       }
 
       const {currentBadges, items} = user.data() as UserDoc
-      console.debug(userId, currentBadges, lookingForId)
+      console.debug(userId, lookingForId)
 
       if (!Pkmn.get(speciesId)) {
         console.error('Offering error')
@@ -293,10 +319,6 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
         if (items[heldItem] <= 0 || isNaN(items[heldItem])) {
           throw new functions.https.HttpsError('invalid-argument', `User does not have item ${heldItem}`)
         }
-  
-        // Remove item from user list
-        items[heldItem]--
-        await transaction.update(user.ref, { items })
       }
 
     })
@@ -312,21 +334,72 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     completed: false,
     stale: false,
     timestampInitiated: FieldValue.serverTimestamp(),
+    private: false,
   }
 
   if (heldItem) {
     gtsEntry.heldItem = heldItem
   }
-
+  console.debug('gtsEntry created!')
   const docRef = await db.collection('gts').add(gtsEntry)
 
-  await rebuildCache()
+  await cacheAdd(docRef.id, gtsEntry)
 
   return {
     html: `OK ${docRef.id}`,
     gtsDoc: docRef.id,
   }
-});
+})
+
+async function updateAdventureLog(
+    transaction: FirebaseFirestore.Transaction, tradeId: string, userId: string,
+    adventureLog: FirebaseFirestore.DocumentSnapshot,
+    gtsDoc: FirebaseFirestore.DocumentSnapshot) {
+  if (adventureLog.exists) {
+    console.log(`${tradeId} - Updating seller adventure log`)
+    // Check size and make amends
+    const {entriesCreated} = adventureLog.data()
+    if (entriesCreated && entriesCreated.length > 2500) {
+      console.log(`${tradeId} - Amend GTS for ${entriesCreated.length} created items`)
+      // Amend this
+      const speciesIds = []
+      const simpleLog = entriesCreated.filter(entry => {
+        if (speciesIds.includes(entry.speciesId)) {
+          return false
+        }
+        speciesIds.push(entry.speciesId)
+        return true
+      })
+      simpleLog.push(Object.assign(gtsDoc.data(), {
+        timestampCompleted: new Date().getTime(),
+        completed: true,
+        tradeId,
+      }))
+      await transaction.update(adventureLog.ref, {
+        upToDate: true,
+        entriesCreated: simpleLog
+      })
+    } else {
+      await transaction.update(adventureLog.ref, {
+        upToDate: true,
+        entriesCreated: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
+          timestampCompleted: new Date().getTime(),
+          completed: true,
+          user2: userId,
+        }))
+      })
+    }
+  } else {
+    await transaction.set(adventureLog.ref, {
+      upToDate: true,
+      entriesCreated: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
+        timestampCompleted: new Date().getTime(),
+        completed: true,
+        user2: userId,
+      }))
+    })
+  }
+}
 
 exports.gts_trade = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
@@ -339,261 +412,160 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
   // The MERCHANT actively trades the SEEKING pokemon
   // with the SELLER, who has the OFFERED pokemon
   try {
-  const e = await db.runTransaction(async (transaction) => {
-    // Reset HTML output so that multiple transaction attempts
-    // do not duplicate output
-    html = ''
-    const merchantRef = db.collection('users').doc(userId)
-    const merchantDoc = await transaction.get(merchantRef)
-    if (!merchantDoc.exists) {
-      throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
-    }
-    const merchantCurrentBadges = merchantDoc.data().currentBadges
-    const merchantItems = merchantDoc.data().items
-
-    const gtsRef = db.collection('gts').doc(tradeId)
-    const gtsDoc = await transaction.get(gtsRef)
-    if (!gtsDoc.exists) {
-      throw new functions.https.HttpsError('not-found', 'Trade does not exist');
-    }
-    const {species, speciesId, lookingFor, completed, stale, user2, heldItem} = gtsDoc.data();
-    let {lookingForId} = gtsDoc.data()
-    if (completed) {
-      throw new functions.https.HttpsError('failed-precondition', 'Trade has already been done');
-    }
-    if (stale) {
-      throw new functions.https.HttpsError('failed-precondition', 'Trade has expired');
-    }
-    if (tradeSpeciesId && Badge.containsExactSpecies([tradeSpeciesId], lookingForId)) {
-      lookingForId = tradeSpeciesId // User disambiguates with an exact Pokemon
-    } else if (tradeSpeciesId) {
-      throw new functions.https.HttpsError('failed-precondition',
-        `${tradeSpeciesId} does not match trade precondition for ${lookingForId}`);
-    }
-    let {user} = gtsDoc.data()
-    if (!user) {
-      user = gtsDoc.data().userId // Compat
-    }
-
-    if (user === user2 || user === userId) {
-      // Update database
-      await transaction.update(gtsRef, {
-        stale: true,
-        timestampStale: FieldValue.serverTimestamp()
-      })
-      throw new functions.https.HttpsError('failed-precondition', 'You cannot trade with yourself!');
-    }
-
-    const speciesSearch = Pkmn.get(speciesId)
-    if (!speciesSearch) {
-      throw new functions.https.HttpsError('not-found', 'Offered species does not exist');
-    }
-
-    // Grant you a badge, remove the previous one
-    const seekingPkmn = lookingForId
-    const offeredPkmn = speciesId || speciesSearch[0][0] // Get `key` from first entry
-    console.log(tradeId, seekingPkmn, offeredPkmn)
-    if (!Badge.containsExactSpecies(merchantCurrentBadges, seekingPkmn)) {
-      console.log(tradeId, seekingPkmn, merchantCurrentBadges)
-      throw new functions.https.HttpsError('unavailable',
-        `Buyer does not have this exact Pokemon ${seekingPkmn}`);
-    }
-
-    const sellerRef = db.collection('users').doc(user)
-    const sellerDoc = await transaction.get(sellerRef)
-    const sellerCurrentBadges = sellerDoc.data().currentBadges
-    if (!sellerCurrentBadges.includes(offeredPkmn)) {
-      // Update database
-      await transaction.update(gtsRef, {
-        stale: true,
-        timestampStale: FieldValue.serverTimestamp()
-      })
-      await rebuildCache()
-      throw new functions.https.HttpsError('unavailable',
-        'Seller does not have this Pokemon');
-    }
-
-    // Get adventure logs
-    const merchantAdventureLog = await transaction.get(merchantRef.collection('adventureLog').doc('gts'))
-    const sellerAdventureLog = await transaction.get(sellerRef.collection('adventureLog').doc('gts'))
-
-    let merchantItemToAdd = heldItem
-    // const merchantIndex = Badge.indexOfExactSpecies(merchantCurrentBadges, seekingPkmn)
-    const merchantIndex = merchantCurrentBadges.indexOf(tradeSpeciesId)
-    if (merchantIndex <= -1) {
-      console.log(tradeId, tradeSpeciesId, seekingPkmn, merchantCurrentBadges)
-      throw new functions.https.HttpsError('unavailable', `Buyer does not have this Pokemon ${seekingPkmn}, -1`);
-    }
-    const [merchantBadgeId] = merchantCurrentBadges.splice(merchantIndex, 1)
-    const buyerEvolution = tradeEvolution(offeredPkmn, heldItem)
-    if (buyerEvolution) {
-      // Evolve Pokemon first
-      const offeredBadge = Badge.toBadge(offeredPkmn)
-      offeredBadge.id = buyerEvolution.badgeId
-      merchantCurrentBadges.push(Badge.toString(offeredBadge))
-      html += `Instead of receiving ${buyerEvolution.name1}, a ${buyerEvolution.name2} arrived.<br>`
-      if (buyerEvolution.consumesItem) {
-        merchantItemToAdd = undefined
+    const e = await db.runTransaction(async (transaction) => {
+      // Reset HTML output so that multiple transaction attempts
+      // do not duplicate output
+      html = ''
+      const merchantRef = db.collection('users').doc(userId)
+      const merchantDoc = await transaction.get(merchantRef)
+      if (!merchantDoc.exists) {
+        throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
       }
-      console.log(`${tradeId} - Evolving other Pokemon as it arrives`)
-      // Push to items database
-      const itemEntry: ItemEntry = {
-        item: buyerEvolution.consumesItem ? heldItem : 'Link Cable',
-        userId,
-        offeredPkmn,
-        timestamp: FieldValue.serverTimestamp(),
+      const merchant = merchantDoc.data() as UserDoc
+
+      const gtsRef = db.collection('gts').doc(tradeId)
+      const gtsDoc = await transaction.get(gtsRef)
+      if (!gtsDoc.exists) {
+        throw new functions.https.HttpsError('not-found', 'Trade does not exist');
       }
-      await db.collection('items-history').add(itemEntry)
-      // As a temporary measure, invalidate the adventureLog
+      const {speciesId, completed, stale, user2, heldItem} = gtsDoc.data();
+      if (completed) {
+        throw new functions.https.HttpsError('failed-precondition', 'Trade has already been done');
+      }
+      if (stale) {
+        throw new functions.https.HttpsError('failed-precondition', 'Trade has expired');
+      }
+
+      const lookingForId = (() => {
+        const lookingForOriginal = gtsDoc.data().lookingForId
+        if (tradeSpeciesId && Badge.containsExactSpecies([tradeSpeciesId], lookingForOriginal)) {
+          return tradeSpeciesId
+        } else if (!tradeSpeciesId) {
+          return lookingForOriginal
+        } else {
+          throw new functions.https.HttpsError('failed-precondition',
+          `${tradeSpeciesId} does not match trade precondition for ${lookingForId}`)
+        }
+      })()
+
+      const user = (() => {
+        if (gtsDoc.data().user) {
+          return gtsDoc.data().user
+        }
+        return gtsDoc.data().userId // Compat with original data format
+      })()
+
+      if (user === user2 || user === userId) {
+        // Update database
+        await transaction.update(gtsRef, {
+          stale: true,
+          timestampStale: FieldValue.serverTimestamp()
+        })
+        throw new functions.https.HttpsError('failed-precondition', 'You cannot trade with yourself!');
+      }
+
+      if (!Pkmn.get(speciesId)) {
+        throw new functions.https.HttpsError('not-found', 'Offered species does not exist');
+      }
+      if (!Pkmn.get(lookingForId)) {
+        throw new functions.https.HttpsError('not-found', 'Seeking species does not exist');
+      }
+
+      // Grant you a badge, remove the previous one
       try {
-        itemEntry.timestamp = new Date().getTime()
-        await transaction.update(merchantRef.collection('adventureLog').doc('itemHistory'), {
-          upToDate: true,
-          items: FieldValue.arrayUnion(itemEntry)
-        })
+        trainerVerify(merchant, lookingForId, /*tradeHeldItem*/) // May throw if not valid
       } catch (e) {
-        console.warn('User does not have an adventure log')
+        throw new functions.https.HttpsError('failed-precondition',
+          'Merchant does not have this Pokemon')
       }
-    } else {
-      merchantCurrentBadges.push(offeredPkmn)
-    }
 
-    // Perform transactions to update the database
-    console.log(`${tradeId} - Updating buyer badges with ${offeredPkmn}`)
-    if (merchantItemToAdd) {
-      console.log(`${tradeId} - You have received an item ${merchantItemToAdd}`)
-      html += `You receive a ${merchantItemToAdd} as an extra gift.<br>`
-      if (merchantItems[merchantItemToAdd]) {
-        merchantItems[merchantItemToAdd]++
-      } else {
-        merchantItems[merchantItemToAdd] = 1
-      }
-    }
-    await transaction.update(merchantRef, {
-      currentBadges: merchantCurrentBadges,
-      items: merchantItems
-    })
-
-    // Grant the other user a badge
-    sellerCurrentBadges.splice(sellerCurrentBadges.indexOf(offeredPkmn), 1)
-    const sellerEvolution = tradeEvolution(seekingPkmn, undefined)
-    if (sellerEvolution) {
-      const seekingBadge = Badge.toBadge(seekingPkmn)
-      seekingBadge.id = sellerEvolution.badgeId
-      sellerCurrentBadges.push(Badge.toString(seekingBadge))
-      html += `While you sent a ${sellerEvolution.name1}, ${sellerEvolution.name2} arrived instead.<br>`
-      console.log(`${tradeId} Evolving your Pokemon as it leaves`)
-      // Push to items database
-      const itemEntry: ItemEntry = {
-        item: 'Link Cable',
-        userId: user,
-        seekingPkmn,
-        timestamp: FieldValue.serverTimestamp(),
-      }
-      await db.collection('items-history').add(itemEntry)
-      // As a temporary measure, invalidate the adventureLog
+      const sellerRef = db.collection('users').doc(user)
+      const sellerDoc = await transaction.get(sellerRef)
+      const seller = sellerDoc.data() as UserDoc
       try {
-        itemEntry.timestamp = new Date().getTime()
-        await transaction.update(merchantRef.collection('adventureLog').doc('itemHistory'), {
-          upToDate: true,
-          items: FieldValue.arrayUnion(itemEntry)
+        trainerVerify(seller, speciesId, heldItem)
+      } catch(e) {
+        // Update database
+        await transaction.update(gtsRef, {
+          stale: true,
+          timestampStale: FieldValue.serverTimestamp()
         })
-      } catch (e) {
-        console.warn('GTS/itemHistory - User does not have an adventure log', e)
-      }
-    } else {
-      sellerCurrentBadges.push(merchantBadgeId)
-    }
-
-    // Perform transactions to update the database
-    console.log(`${tradeId} - Updating seller badges with ${merchantBadgeId}`)
-    await transaction.update(sellerRef, {
-      currentBadges: sellerCurrentBadges
-    })
-
-    // Update the GTS entry to mark as completed
-    const tradeIdRef = db.collection('gts').doc(tradeId)
-    console.log(`${tradeId} - Marking GTS entry as completed`)
-    await transaction.update(tradeIdRef, {
-      // Log this trade for posterity
-      timestampCompleted: FieldValue.serverTimestamp(),
-      completed: true,
-      user2: userId,
-    })
-
-    if (merchantAdventureLog.exists) {
-      console.log(`${tradeId} - Updating merchant adventure log`)
-      await transaction.update(merchantRef.collection('adventureLog').doc('gts'), {
-        upToDate: true,
-        entriesCompleted: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
-          timestampCompleted: new Date().getTime(),
-          completed: true,
-          user2: userId,
-        }))
-      })
-    } else {
-      await transaction.set(merchantRef.collection('adventureLog').doc('gts'), {
-        upToDate: true,
-        entriesCompleted: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
-          timestampCompleted: new Date().getTime(),
-          completed: true,
-          user2: userId,
-        }))
-      })
-    }
-
-    if (sellerAdventureLog.exists) {
-      console.log(`${tradeId} - Updating seller adventure log`)
-      // Check size and make amends
-      const {entriesCreated} = sellerAdventureLog.data()
-      if (entriesCreated && entriesCreated.length > 2500) {
-        console.log(`${tradeId} - Amend ${sellerDoc.id} GTS for ${entriesCreated.length} created items`)
-        // Amend this
-        const speciesIds = []
-        const simpleLog = entriesCreated.filter(entry => {
-          if (speciesIds.includes(entry.speciesId)) {
-            return false
-          }
-          speciesIds.push(entry.speciesId)
-          return true
-        })
-        simpleLog.push(Object.assign(gtsDoc.data(), {
-          timestampCompleted: new Date().getTime(),
-          completed: true,
-          user2: userId,
-        }))
-        await transaction.update(sellerRef.collection('adventureLog').doc('gts'), {
-          upToDate: true,
-          entriesCreated: simpleLog
-        })
-      } else {
-        await transaction.update(sellerRef.collection('adventureLog').doc('gts'), {
-          upToDate: true,
-          entriesCreated: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
-            timestampCompleted: new Date().getTime(),
-            completed: true,
-            user2: userId,
-          }))
-        })
+        await cacheRemove(gtsRef.id)
+        throw new functions.https.HttpsError('unavailable',
+          'Seller does not have this Pokemon')
       }
 
-    } else {
-      await transaction.set(sellerRef.collection('adventureLog').doc('gts'), {
-        upToDate: true,
-        entriesCreated: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
-          timestampCompleted: new Date().getTime(),
-          completed: true,
-          user2: userId,
-        }))
-      })
-    }
+      // Get adventure logs
+      const merchantAdventureLog = await transaction.get(merchantRef.collection('adventureLog').doc('gts'))
+      const sellerAdventureLog = await transaction.get(sellerRef.collection('adventureLog').doc('gts'))
 
-    // Lookup ldap
-    const merchantLdap = merchantDoc.data().ldap
-    const sellerLdap = sellerDoc.data().ldap
-    console.log(`${tradeId} - Return LDAPs ${merchantDoc.id} & ${sellerDoc.id}`)
-    return { merchantLdap, sellerLdap, lookingForId, speciesId }
+      const merchantTradeNotes = swap(seller, merchant, merchantDoc.id, speciesId, heldItem)
+      const sellerTradeNotes = swap(merchant, seller, sellerDoc.id, lookingForId, /*tradeHeldItem*/)
+
+      if (merchantTradeNotes.html) {
+        html += merchantTradeNotes.html
+      }
+      if (merchantTradeNotes.itemEntry) {
+        await db.collection('items-history').add(merchantTradeNotes.itemEntry)
+        // As a temporary measure, invalidate the adventureLog
+        try {
+          await transaction.update(merchantRef.collection('adventureLog').doc('itemHistory'), {
+            upToDate: true,
+            items: FieldValue.arrayUnion(merchantTradeNotes.itemEntry)
+          })
+        } catch (e) {
+          console.warn('User does not have an adventure log')
+        }
+      }
+      if (sellerTradeNotes.html) {
+        html += sellerTradeNotes.html
+      }
+      if (sellerTradeNotes.itemEntry) {
+        await db.collection('items-history').add(sellerTradeNotes.itemEntry)
+        // As a temporary measure, invalidate the adventureLog
+        try {
+          await transaction.update(merchantRef.collection('adventureLog').doc('itemHistory'), {
+            upToDate: true,
+            items: FieldValue.arrayUnion(sellerTradeNotes.itemEntry)
+          })
+        } catch (e) {
+          console.warn('User does not have an adventure log')
+        }
+      }
+
+      console.log(`${tradeId} - Updating merchant badges with ${speciesId}`)
+      await transaction.update(merchantRef, {
+        currentBadges: merchant.currentBadges,
+        items: merchant.items,
+      })
+
+      // Perform transactions to update the database
+      console.log(`${tradeId} - Updating seller badges with ${lookingForId}`)
+      await transaction.update(sellerRef, {
+        currentBadges: seller.currentBadges,
+        items: seller.items,
+      })
+
+      // Update the GTS entry to mark as completed
+      const tradeIdRef = db.collection('gts').doc(tradeId)
+      console.log(`${tradeId} - Marking GTS entry as completed`)
+      await transaction.update(tradeIdRef, {
+        // Log this trade for posterity
+        timestampCompleted: FieldValue.serverTimestamp(),
+        completed: true,
+        user2: userId,
+      })
+
+      await updateAdventureLog(transaction, tradeId, sellerDoc.id, merchantAdventureLog, gtsDoc)
+      await updateAdventureLog(transaction, tradeId, merchantDoc.id, sellerAdventureLog, gtsDoc)
+
+      // Lookup ldap
+      const merchantLdap = merchantDoc.data().ldap
+      const sellerLdap = sellerDoc.data().ldap
+      console.log(`${tradeId} - Return LDAPs ${merchantDoc.id} & ${sellerDoc.id}`)
+      return { merchantLdap, sellerLdap, lookingForId, speciesId }
     })
+
     // Setup email
     // Email both users to inform them of the trade's completion
     const nodemailer = require('nodemailer')
@@ -601,6 +573,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       service: 'gmail',
       auth: require('./mail-credentials.json')
     })
+
     // Email the merchant, cc the seller
     const subject = `Pokemon Let's Google: GTS trade succeeded`
     const species = `${Pkmn.get(e.speciesId).species} ${Badge.toExtraLabel(e.speciesId)}`
@@ -626,7 +599,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
     }
 
     console.log(`${tradeId} - Rebuilding cache`)
-    await rebuildCache()
+    await cacheRemove(tradeId)
     console.log(`${tradeId} - Cache rebuild complete`)
 
     return {
@@ -708,7 +681,7 @@ exports.gts_prune_stale_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(as
       console.error(`Could not send email: ${e}`)
     }
   }
-  await rebuildCache()
+  await cacheRebuild()
   return 'Pruned old GTS entries:' + docs
 })
 
@@ -730,21 +703,10 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
   const tradeIdRef = db.collection('gts').doc(tradeId)
 
   await db.runTransaction(async transaction => {
-    if (heldItem) {
-      const user = await transaction.get(db.collection('users').doc(userId))
-      const {items} = user.data()
-      // Recover held item
-      if (items[heldItem]) {
-        items[heldItem]++
-      } else {
-        items[heldItem] = 1
-      }
-      await transaction.update(user.ref, { items })
-    }
     await transaction.delete(tradeIdRef)
   })
 
-  await rebuildCache()
+  await cacheRemove(tradeId)
   return {
     html: 'Trade removed'
   }
@@ -768,7 +730,7 @@ exports.gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async 
     stale: false,
     timestampInitiated: FieldValue.serverTimestamp()
   }
-  await db.collection('gts').add(gtsEntry)
-  await rebuildCache()
+  const gtsRef = await db.collection('gts').add(gtsEntry)
+  await cacheAdd(gtsRef.id, gtsEntry)
   return `Created virtual trade - ${gtsEntry.speciesId} for ${gtsEntry.lookingForId}`
 })

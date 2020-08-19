@@ -423,7 +423,7 @@ class GlobalTradeSystem extends PolymerElement {
     const user = await this._authenticate();
     const userId = user.uid;
 
-    const querySnapshot = await this._queryGts(userId);
+    const querySnapshot = await this._queryGts(userId)
     if (!Array.isArray(querySnapshot)) {
       // Failure to query
       console.log('Failure to query')
