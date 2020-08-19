@@ -1086,7 +1086,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   const {raidId, override} = data
   const doc = await db.collection('raids').doc(raidId).get()
   const raid = doc.data() as DbRaid
-  if (raid.state !== CREATED && raid.state !== IN_PROGRESS) {
+  if (raid.state !== CREATED && raid.state !== IN_PROGRESS && raid.state !== NEARLY_COMPLETED) {
     throw new functions.https.HttpsError('failed-precondition',
       'Cannot start this raid as it has already started: (' + raid.state + ')')
   }
@@ -1200,7 +1200,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   } catch (e) {
     await doc.ref.update({ state: CREATED })
     throw new functions.https.HttpsError('unavailable',
-      'Cannot mark raid as completed for some reason. ' +
+      'Cannot mark raid as nearly completed for some reason. ' +
         'You can start the battle from the start: ' + e)
   }
   console.log(`${raidId} - Mark as complete`)
@@ -1286,11 +1286,10 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   console.log(`${raidId} - Adventure logging complete`)
 
   // Determine shinyness for raid boss
-  let boss = raid.boss
   if ((Math.random() / raid.rating) < checkShiny(raid)) {
-    const badge = Badge.toBadge(boss)
+    const badge = Badge.toBadge(raid.boss)
     badge.shiny = true
-    boss = Badge.toString(badge)
+    raid.boss = Badge.toString(badge)
   }
 
   const prizesMap = {}
@@ -1317,12 +1316,30 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
         `Cannot allocate prizes to all players for some reason, freezing raid: ${e}`)
     }
   }
+  console.log(`${raidId} - Prizes Map: ${prizesMap}`)
+
+  try {
+    await db.runTransaction(async transaction => {
+      const doc = await transaction.get(db.collection('raids').doc(raidId))
+      const raid = doc.data() as DbRaid
+      if (raid.state === COMPLETED) {
+        throw new functions.https.HttpsError('invalid-argument',
+          'This raid already completed. It cannot be completed again')
+      }
+      await transaction.update(doc.ref, {state: COMPLETED})
+    })
+  } catch (e) {
+    await doc.ref.update({ state: CREATED })
+    throw new functions.https.HttpsError('unavailable',
+      'Cannot mark raid as completed for some reason. ' +
+        'You can start the battle from the start: ' + e)
+  }
+  console.log(`${raidId} - Final stretch`)
 
   // Post log for everyone
-  console.log(`${raidId} - Prizes Map: ${prizesMap}`)
   try {
     await db.collection('raids').doc(raidId).update({
-      boss,
+      boss: raid.boss,
       log: result.msg.join('\n'),
       matchState: {
         playerHps: result.playerHps,

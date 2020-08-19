@@ -644,7 +644,8 @@ class BattleRaids extends PolymerElement {
         raidStart.disabled = false
         this.override = true // 2-step override for readiness
         document.getElementById('raid-dialog').open()
-        document.getElementById('raid-dialog-details').innerText = e.message
+        document.getElementById('raid-dialog-details').innerText = e.message +
+          '\n You may be able to run this raid again now if things were not settled originally.'
       }
     }
   }
@@ -704,7 +705,7 @@ class BattleRaids extends PolymerElement {
       const expirationDate = new Date(data.timestamp.toMillis() + 1000 * 60 * 60 * 24 * 3.25)
       this.expireDate = `${expirationDate.toLocaleString()} local time`
       this.expireDateIso = expirationDate.toISOString()
-      if (data.state === 0 || data.state === 2) {
+      if (data.state === 0 || data.state === 2 || data.state === 4) {
         const p = Pkmn.get(this.boss)
         this.types = `${p.type1} ${p.type2 ? ` / ${p.type2}` : ''}`
         this.rating = data.rating
@@ -765,11 +766,9 @@ class BattleRaids extends PolymerElement {
         this.bossHp = data.matchState.opponentHps[0]
         const players = [
           ...Object.keys(data.players).sort()
-            .filter(key => data.players[key].tank)
-            .map(key => data.players[key].species),
+            .filter(key => data.players[key].tank),
           ...Object.keys(data.players).sort()
-            .filter(key => !data.players[key].tank)
-            .map(key => data.players[key].species),
+            .filter(key => !data.players[key].tank),
         ]
         this.playerArray = players.map((_, i) => ({
           key: players[i],
