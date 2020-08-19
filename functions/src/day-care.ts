@@ -10,7 +10,6 @@ import * as Pkmn from './pokemon'
 import { EggGroup } from './pokemon'
 import { randomItem } from './utils';
 import * as P from './type-pokemon'
-import { Pokemon } from './battle/types';
 import { ItemId } from './type-item';
 import { UserDoc } from './db-types';
 
@@ -217,7 +216,10 @@ export function getEggMoveVariation(mother: string, father: string, baby: string
   // If there's a match, attach that variant to the baby badge.
   const motherPkmn = Pkmn.get(mother)
   const fatherPkmn = Pkmn.get(father)
-  if (!motherPkmn.novelMoves) {
+  const motherBadge = Badge.toBadge(mother)
+  const fatherBadge = Badge.toBadge(father)
+  if (!motherPkmn.novelMoves || fatherBadge.variant === 0 || motherBadge.variant === 0) {
+    // Ignore var0
     return baby // No variation
   }
   const variation = (() => {
