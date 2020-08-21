@@ -147,13 +147,15 @@ class BattleStadium extends PolymerElement {
         <paper-button raised id="my-record-legacy">Battle Box history</paper-button>
       </collapsible-card>
 
-      <div class="card" id="leaderboard">
-        <h1>Leaderboard</h1>
-        <div id="leaderboardData">Reading data from server...</div>
-        <small>
-          Leaderboard data is updated every week. Top Pokemon based on last week of usage only.
-        </small>
-      </div>
+      <collapsible-card id="leaderboard">
+        <pagination-container id="leaderboard-pagination">
+          <h1>{{leaderboardCup}} Leaderboard</h1>
+          <div id="leaderboardData">Reading data from server...</div>
+          <small>
+            Leaderboard data is updated every week. Top Pokemon based on last week of usage only.
+          </small>
+        </pagination-container>
+      </collapsible-card>
 
       <div class="card" id="results">
         <h1>Match Results</h1>
@@ -378,6 +380,7 @@ class BattleStadium extends PolymerElement {
   }
 
   populateLeaderboardTier(tier) {
+    this.leaderboardCup = tier
     if (!this.leaderboardData[tier]) {
       this.$['leaderboardData'].innerHTML =
         'There is no leaderboard data for this tier.'
@@ -425,7 +428,6 @@ class BattleStadium extends PolymerElement {
     this.$['tiers'].onclick = () => {
       const tier = this.$['tiers'].selected
       this.$.pokemon.useFilter(TIERS[tier])
-      this.populateLeaderboardTier(tier)
     }
 
     this.$.pokemon.multiple = true // Emerald tier
@@ -454,6 +456,12 @@ class BattleStadium extends PolymerElement {
     }
     this.$.bag.customListener = () => {
       this.updateMsg()
+    }
+
+    this.$['leaderboard-pagination'].size = 4
+    this.$['leaderboard-pagination'].onPage = (index) => {
+      const cup = ['Traditional', 'Red Cup', 'Emerald Cup', 'Tiny Cup'][index]
+      this.populateLeaderboardTier(cup)
     }
   }
 }
