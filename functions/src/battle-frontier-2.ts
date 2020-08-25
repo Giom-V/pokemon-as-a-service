@@ -204,7 +204,7 @@ interface MoveSelection extends Log {
   target: Pokemon
 }
 type BattlePosition = 'PRIMARY' | 'SECONDARY'
-function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition, prefix: 'Your' | 'Opposing', turnCount: number, inTurnCount: number, options?: BattleOptions):
+function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition, prefix: 'Your' | 'Opposing', turnCount: number, inTurnCount: number, field: Field, options?: BattleOptions):
     MoveSelection {
   if (caster.currentHp <= 0) {
     // Fainted Pokemon cannot attack!
@@ -253,9 +253,15 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
       let bestMult = 0
       caster.movePrimary.forEach(move => {
         const {mult} = typeMultiplier(target, move.type)
-        if (mult > bestMult) {
+        const multUnderTest = mult *
+          ((move.type === 'Fire' && field.weather.name === 'Heat Wave') ? 1.5 : 1) *
+          ((move.type === 'Water' && field.weather.name === 'Heat Wave') ? 0.5 : 1) *
+          ((move.type === 'Fire' && field.weather.name === 'Rain') ? 0.5 : 1) *
+          ((move.type === 'Water' && field.weather.name === 'Rain') ? 1.5 : 1) *
+          ((move.type === 'Electric' && field.mudSport) ? 0.5 : 1)
+        if (multUnderTest > bestMult) {
           bestMove = move
-          bestMult = mult
+          bestMult = multUnderTest
         }
       })
       console.log('Best move', bestMult, bestMove)
@@ -301,13 +307,13 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
   speedAlignedBattlers.sort(bySpeed)
   speedAlignedBattlers.forEach(caster => {
     if (players.includes(caster)) {
-      const {move, target} = log.push(moveSelection(caster, players, opponents, 'PRIMARY', 'Your', turnCount, 0, options)) as MoveSelection
+      const {move, target} = log.push(moveSelection(caster, players, opponents, 'PRIMARY', 'Your', turnCount, 0, field, options)) as MoveSelection
       log.push(attack(caster, target, move, field, 'Your'))
       if (endOfGame(opponents)) {
         log.matchEnd = 'player'
       }
     } else if (players.includes(caster)) {
-      const {move, target} = log.push(moveSelection(caster, players, opponents, 'SECONDARY', 'Your', turnCount, 0, options)) as MoveSelection
+      const {move, target} = log.push(moveSelection(caster, players, opponents, 'SECONDARY', 'Your', turnCount, 0, field, options)) as MoveSelection
       log.push(attack(caster, target, move, field, 'Your'))
       if (endOfGame(opponents)) {
         log.matchEnd = 'player'
@@ -315,18 +321,18 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
     } else if (opponents.indexOf(caster) === 0) {
       if (options && options.opponentMoves) {
         for (let i = 0; i < options.opponentMoves; i++) {
-          const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, i, options)) as MoveSelection
+          const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, i, field, options)) as MoveSelection
           log.push(attack(caster, target, move, field, 'Opposing'))
         }
       } else {
-        const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, 0, options)) as MoveSelection
+        const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, 0, field, options)) as MoveSelection
         log.push(attack(caster, target, move, field, 'Opposing'))
       }
       if (endOfGame(players)) {
         log.matchEnd = 'opponent'
       }
     } else {
-      const {move, target} = log.push(moveSelection(caster, opponents, players, 'SECONDARY', 'Opposing', turnCount, 0, options)) as MoveSelection
+      const {move, target} = log.push(moveSelection(caster, opponents, players, 'SECONDARY', 'Opposing', turnCount, 0, field, options)) as MoveSelection
       log.push(attack(caster, target, move, field, 'Opposing'))
       if (endOfGame(players)) {
         log.matchEnd = 'opponent'
@@ -340,11 +346,11 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
     if (caster.heldItem && !caster.heldItemConsumed) {
       log.push(caster.heldItem.onTurnEnd(caster, caster.heldItemConsumed))
     }
-    if (caster.status) {
+    if (caster.status && caster.currentHp > 0) {
       log.push(caster.status.onTurnEnd(caster))
     }
     console.log(caster.species, caster.conditions)
-    if (caster.conditions) {
+    if (caster.conditions && caster.currentHp > 0) {
       caster.conditions.forEach(condition => {
         log.push(condition.onTurnEnd(caster))
       })
@@ -390,6 +396,7 @@ export interface ExecuteLog extends Log {
 
 export interface BattleOptions {
   opponentMoves?: number
+  victoryMsg?: string
   targetingLogic?: (turnCount: number, targets: Pokemon[]) => Pokemon
   moveLogic?: (turnCount: number, inTurnCount: number) => Move | undefined
 }
@@ -458,7 +465,7 @@ export function execute(
       // Copy behavior for end of game
       if (turnLog.matchEnd === 'player') {
         continueMatch = false
-        log.add(`The opposing trainer has no Pokemon left!`)
+        log.add(options?.victoryMsg || 'The opposing trainer has no Pokemon left!')
         log.playerHps = players.map(player => player.currentHp / player.totalHp)
         log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
         log.result = RESULT_PLAYER_VICTORY
@@ -626,6 +633,10 @@ export const PRIZES_TYPE_GSC_BERRY: ItemId[] = [
 
 export const PRIZES_TYPE_GSC_BERRY_B: ItemId[] = ['lum', 'sitrus']
 
+export const PRIZES_TYPE_RSE_BERRY: ItemId[] = [
+  'oran', 'pecha', 'aspear', 'rawst', 'pecha', 'cheri', 'chesto', 'lum', 'sitrus', 'figy'
+]
+
 const PRIZES_TYPE_ITEMS = [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B]
 
 export const PRIZES_TMS_RB: ItemId[] = [
@@ -712,22 +723,22 @@ const PRIZES = [{
 }, {
   wins: 432,
   items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
-    ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, 
+    ...PRIZES_TYPE_RSE_BERRY,
     'quickclaw', 'amuletcoin']
 }, {
   wins: 576,
   items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
-    ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, 
+    ...PRIZES_TYPE_RSE_BERRY,
     'quickclaw', 'amuletcoin', ...PRIZES_TMS_RB]
 }, {
   wins: 744,
   items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
-    ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, 
+    ...PRIZES_TYPE_RSE_BERRY,
     'quickclaw', 'amuletcoin', ...PRIZES_TMS_RB, ...PRIZES_TMS_GS]
 }, {
   wins: 936,
   items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
-    ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, 
+    ...PRIZES_TYPE_RSE_BERRY,
     'quickclaw', 'amuletcoin', ...PRIZES_TMS_RB, ...PRIZES_TMS_GS,
     ...PRIZES_TMS_RSE]
 }]
