@@ -434,6 +434,13 @@ const ITEMS_BERRIES: ItemList = {
   pecha: BERRY('Pecha Berry'), 
   leppa: BERRY('Leppa Berry'),
   persim: BERRY('Persim Berry'),
+  figy: {
+    label: 'Figy Berry',
+    category: 'berry',
+    description: 'A berry that can be held which greatly heals in a pinch. However, it will cause confusion.',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
   chilan: {
     label: 'Chilan Berry',
     category: 'berry',

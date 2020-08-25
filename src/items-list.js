@@ -404,6 +404,13 @@ const ITEMS_BERRIES = {
     pecha: BERRY('Pecha Berry'),
     leppa: BERRY('Leppa Berry'),
     persim: BERRY('Persim Berry'),
+    figy: {
+        label: 'Figy Berry',
+        category: 'berry',
+        description: 'A berry that can be held which greatly heals in a pinch. However, it will cause confusion.',
+        buy: 0, sell: 5,
+        battle: true, daycare: false,
+    },
     chilan: {
         label: 'Chilan Berry',
         category: 'berry',
@@ -945,7 +952,7 @@ const ITEMS_MOVES = {
         buy: 0, sell: 12,
         battle: true, daycare: false,
     },
-    // 'tr-Draco Meteor': {}
+    // [TX('tr', 'Draco Meteor')]
     [TX('tr', 'Iron Defense')]: {
         label: 'TR-021 Iron Defense',
         category: 'trs',

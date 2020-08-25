@@ -1,7 +1,6 @@
 import { Movepool, getCondition, APPLY_TEMP_STATUS, removeCondition } from "./movepool"
-import { logDamage, Item, Pokemon } from "./types"
+import { logHeal, Item, Pokemon } from "./types"
 import { StatusMap } from "./status"
-import { randomItem } from "../utils"
 import { Type } from "../pokemon"
 import { MoveId } from "../type-move"
 import { Badge } from "../badge"
@@ -239,7 +238,7 @@ export const Inventory: Inventory = {
     onTurnEnd: (caster) => {
       if (caster.currentHp <= 0) return { msg: [] }
       if (caster.currentHp / caster.totalHp > 0.5) return { msg: [] }
-      const log = logDamage(caster, -10)
+      const log = logHeal(caster, 10)
       log.add(`${caster.species} ate an Oran Berry. It recovered some health.`)
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
@@ -386,8 +385,25 @@ export const Inventory: Inventory = {
     onTurnEnd: (caster) => {
       if (caster.currentHp <= 0) return { msg: [] }
       if (caster.currentHp / caster.totalHp > 0.5) return { msg: [] }
-      const log = logDamage(caster, -caster.totalHp / 4)
+      const log = logHeal(caster, caster.totalHp / 4)
       log.add(`${caster.species} ate a Sitrus Berry. It recovered some health.`)
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      return log
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  figy: {
+    name:'Figy Berry',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.currentHp / caster.totalHp > 0.5) return { msg: [] }
+      const log = logHeal(caster, caster.totalHp / 3)
+      log.add(`${caster.species} ate a Figy Berry. It recovered some health.`)
+      log.push(APPLY_TEMP_STATUS(caster, StatusMap.Confusion,
+          `${caster.species} became confused.`))
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
       return log
@@ -465,7 +481,7 @@ export const Inventory: Inventory = {
     onTurnEnd: (caster) => {
       if (caster.currentHp <= 0) return { msg: [] }
       if (caster.currentHp === caster.totalHp) return { msg: [] }
-      const log = logDamage(caster, -caster.totalHp / 16)
+      const log = logHeal(caster, caster.totalHp / 16)
       log.add(`${caster.species} restored some health with leftovers`)
       return log
     },
@@ -563,7 +579,7 @@ export const Inventory: Inventory = {
     onCasterMove: nop,
     onTurnEnd: nop,
     onAfterCasterMove: (caster, __, ___, ____, damage: number) => {
-      return logDamage(caster, -damage / 8)
+      return logHeal(caster, damage / 8)
     }
   },
   souldew: {
