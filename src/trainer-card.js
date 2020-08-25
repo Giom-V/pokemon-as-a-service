@@ -144,6 +144,10 @@ class TrainerCard extends PolymerElement {
           <paper-toggle-button id="flag-search2">
             Filter with Common Expression Language (Experimental)
           </paper-toggle-button>
+
+          <paper-toggle-button id="flag-picker3" style="display:none">
+            Picker dialogs
+          </paper-toggle-button>
         </p>
       </div>
 
@@ -240,6 +244,10 @@ class TrainerCard extends PolymerElement {
 
     if (this.settings.flagSearch2) {
       this.$['flag-search2'].checked = this.settings.flagSearch2
+    }
+
+    if (this.settings.flagPicker3) {
+      this.$['flag-picker3'].checked = this.settings.flagPicker3
     }
 
     if (this.settings.trainerClass) {
@@ -357,6 +365,16 @@ class TrainerCard extends PolymerElement {
       try {
         await firebase.functions().httpsCallable('settings')({
           flagSearch2: this.$['flag-search2'].checked
+        })
+      } catch (e) {
+        console.error('Error')
+      }
+    }
+
+    this.$['flag-picker3'].onclick = async () => {
+      try {
+        await firebase.functions().httpsCallable('settings')({
+          flagPicker3: this.$['flag-picker3'].checked
         })
       } catch (e) {
         console.error('Error')

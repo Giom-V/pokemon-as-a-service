@@ -28,11 +28,15 @@ import '@polymer/paper-listbox/paper-listbox.js';
 import '@polymer/paper-icon-button/paper-icon-button.js';
 import '@polymer/paper-radio-button/paper-radio-button.js';
 import '@polymer/paper-radio-group/paper-radio-group.js';
+import '@polymer/paper-tabs/paper-tabs.js';
 import '@polymer/paper-toggle-button/paper-toggle-button.js';
 
 import './my-icons.js';
+import './pagination-container'
 import './picker-items';
+import './picker-items-dialog';
 import './picker-pokemon';
+import './picker-pokemon-dialog';
 // import { afterNextRender } from '@polymer/polymer/lib/utils/render-status';
 
 // Gesture events like tap and track generated from touch will not be

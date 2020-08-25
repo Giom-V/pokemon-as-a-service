@@ -106,6 +106,8 @@ class MyBag extends PolymerElement {
         <paper-button raised id="btn-history">See Item History</paper-button>
         <div id="res-history"></div>
       </div>
+
+      <pokemon-dialog id="pokemon"></pokemon-dialog>
     `;
   }
 
@@ -138,6 +140,7 @@ class MyBag extends PolymerElement {
   async updateBag(userData) {
     const {currentBadges, items, hiddenItemsFound} = userData;
     this.currentBadges = currentBadges; // Save Pokemon for later
+    this.$['pokemon'].update(userData)
     let htmlOuts = {
       balls: '',
       items: '',
@@ -207,204 +210,111 @@ class MyBag extends PolymerElement {
 
     window.requestAnimationFrame(async () => {
       const itemsMap = {
-        firestone: {
-          usable: (badge) => {
-            return [
-              'potw-037',
-              'potw-058',
-              'potw-133',
-              'potw-513',
-            ].indexOf(badge) > -1
-          }
-        },
-        leafstone: {
-          usable: (badge) => {
-            return [
-              'potw-044',
-              'potw-070',
-              'potw-102',
-              'potw-274',
-              'potw-511',
-            ].indexOf(badge) > -1
-          }
-        },
-        thunderstone: {
-          usable: (badge) => {
-            return [
-              'potw-025',
-              'potw-133',
-              'potw-603',
-            ].indexOf(badge) > -1
-          }
-        },
-        waterstone: {
-          usable: (badge) => {
-            return [
-              'potw-061',
-              'potw-090',
-              'potw-120',
-              'potw-133',
-              'potw-271',
-              'potw-515',
-            ].indexOf(badge) > -1
-          }
-        },
-        moonstone: {
-          usable: (badge) => {
-            return [
-              'potw-030',
-              'potw-033',
-              'potw-035',
-              'potw-039',
-              'potw-300',
-              'potw-517',
-            ].indexOf(badge) > -1
-          }
-        },
-        sunstone: {
-          usable: (badge) => {
-            return [
-              'potw-044',
-              'potw-191',
-              'potw-546',
-              'potw-548',
-              'potw-694',
-            ].includes(badge)
-          },
-        },
-        protein: {
-          usable: (badge) => {
-            return [
-              'potw-236'
-            ].includes(badge)
-          },
-        },
-        calcium: {
-          usable: (badge) => {
-            return [
-              'potw-236'
-            ].includes(badge)
-          },
-        },
-        iron: {
-          usable: (badge) => {
-            return [
-              'potw-236'
-            ].includes(badge)
-          },
-        },
-        zinc: {
-          usable: (badge) => {
-            return [
-              'potw-236'
-            ].includes(badge)
-          },
-        },
-        hpup: {
-          usable: (badge) => {
-            return [
-              'potw-236'
-            ].includes(badge)
-          },
-        },
-        carbos: {
-          usable: (badge) => {
-            return [
-              'potw-236'
-            ].includes(badge)
-          },
-        },
-        prismscale: {
-          usable: (badge) => {
-            return [
-              'potw-349'
-            ].includes(badge)
-          },
-        },
+        firestone: [
+            'potw-037',
+            'potw-058',
+            'potw-133',
+            'potw-513',
+        ],
+        leafstone: [
+          'potw-044',
+          'potw-070',
+          'potw-102',
+          'potw-274',
+          'potw-511',
+        ],
+        thunderstone: [
+          'potw-025',
+          'potw-133',
+          'potw-603',
+        ],
+        waterstone: [
+          'potw-061',
+          'potw-090',
+          'potw-120',
+          'potw-133',
+          'potw-271',
+          'potw-515',
+        ],
+        moonstone: [
+          'potw-030',
+          'potw-033',
+          'potw-035',
+          'potw-039',
+          'potw-300',
+          'potw-517',
+        ],
+        sunstone: [
+          'potw-044',
+          'potw-191',
+          'potw-546',
+          'potw-548',
+          'potw-694',
+        ],
+        protein: [
+          'potw-236'
+        ],
+        calcium: [
+          'potw-236'
+        ],
+        iron: [
+          'potw-236'
+        ],
+        zinc: [
+          'potw-236'
+        ],
+        hpup: [
+          'potw-236'
+        ],
+        carbos: [
+          'potw-236'
+        ],
+        prismscale: [
+          'potw-349'
+        ],
         // Berries that increase happiness
-        pomeg: {
-          usable: (badge) => {
-            return [
-              'potw-042',
-              'potw-113',
-              'potw-133',
-              'potw-172',
-              'potw-173',
-              'potw-174',
-              'potw-175',
-            ].includes(badge)
-          },
-        },
-        kelpsy: {
-          usable: (badge) => {
-            return [
-              'potw-042',
-              'potw-113',
-              'potw-133',
-              'potw-172',
-              'potw-173',
-              'potw-174',
-              'potw-175',
-            ].includes(badge)
-          },
-        },
+        pomeg: [
+          'potw-042',
+          'potw-113',
+          'potw-133',
+          'potw-172',
+          'potw-173',
+          'potw-174',
+          'potw-175',
+        ],
+        kelpsy: [
+          'potw-042',
+          'potw-113',
+          'potw-133',
+          'potw-172',
+          'potw-173',
+          'potw-174',
+          'potw-175',
+        ],
       }
-
-      const buildHtml = (item) => {
-        this.useItem = item
-        const {label} = ITEMS[item]
-        document.getElementById('use-item-on-title').innerText =
-          `Use ${label} on who?`
-        let html = '';
-        const usableBadges = this.currentBadges
-          .filter(badge => itemsMap[this.useItem].usable(Badge.toSimpleString(badge)))
-        if (!usableBadges.length) {
-          return `There is nothing you can do with this.`
-        }
-        // Array -> Map <badge, count>
-        const usableMap = new Map();
-        usableBadges.forEach(badge => {
-          if (usableMap.has(badge)) {
-            usableMap.set(badge, usableMap.get(badge) + 1);
-          } else {
-            usableMap.set(badge, 1);
+      const handleDialog = (item) => {
+        this.$['pokemon'].openDialog()
+        this.$['pokemon'].useFilter(itemsMap[item])
+        this.$['pokemon'].onConfirm = async (target) => {
+          try {
+            const res = await firebase.functions().httpsCallable('use_item')({
+              item,
+              target: target[0],
+              hours: new Date().getHours(),
+            })
+    
+            document.getElementById('use-item-on').open()
+            document.getElementById('use-item-on-list').style.display = 'none'
+            document.getElementById('use-item-on-cancel').style.display = 'none'
+            document.getElementById('use-item-on-button').style.display = 'none'
+            document.getElementById('use-item-on-cool-beans').style.display = 'block'
+            document.getElementById('use-item-on-msg').innerHTML = res.data.html
+          } catch (e) {
+            document.getElementById('use-item-on').open()
+            document.getElementById('use-item-on-msg').innerText = 'An error occurred when using item' + e
+            console.error('Error using item', e)
           }
-        });
-        usableMap.forEach((count, badge) => {
-          html += `<div class="badge"><img data-badge="${badge}" src="${Sprite.pkmn(badge)}"/>` +
-            `&emsp;x${count}</div>`
-        });
-        return html
-      }
-
-      const handleDialog = (html) => {
-        document.getElementById('use-item-on-list').innerHTML = html;
-        document.getElementById('use-item-on').open();
-
-        if (html === 'There is nothing you can do with this.') {
-          document.getElementById('use-item-on-msg').innerText = ''
-        } else {
-          document.getElementById('use-item-on-msg').innerText = 'Select a Pokemon.'
         }
-        document.getElementById('use-item-on-list').style.display = 'block'
-        document.getElementById('use-item-on-cancel').style.display = 'block'
-        document.getElementById('use-item-on-button').style.display = 'none'
-        document.getElementById('use-item-on-cool-beans').style.display = 'none'
-
-        window.requestAnimationFrame(() => {
-          // Add listeners to list items
-          document.getElementById('use-item-on-list').querySelectorAll('img').forEach(element => {
-            element.onclick = () => {
-              document.getElementById('use-item-on-button').style.display = 'block'
-              document.getElementById('use-item-on-msg').innerText = 'Use on this Pokemon?'
-              document.getElementById('use-item-on-list').querySelectorAll('img').forEach(el => {
-                el.style.border = 'none'
-              });
-              element.style.border = 'solid 1px #333';
-              this.useItemOn = element.dataset['badge']
-            }
-          });
-        });
       };
 
       // Add item listeners
@@ -425,7 +335,7 @@ class MyBag extends PolymerElement {
       ].forEach(item => {
         try {
           this.$['items-items'].querySelector(`#item-icon-${item}`).onclick = () => {
-            handleDialog(buildHtml(item))
+            handleDialog(item)
           };
         } catch (e) {}
       });
@@ -436,34 +346,11 @@ class MyBag extends PolymerElement {
       ].forEach(item => {
         try {
           this.$['items-berry'].querySelector(`#item-icon-${item}`).onclick = () => {
-            handleDialog(buildHtml(item))
+            handleDialog(item)
           };
         } catch (e) {}
       });
     });
-
-    document.getElementById('use-item-on-button').onclick = async () => {
-      if (!this.useItem || !this.useItemOn) return;
-
-      document.getElementById('use-item-on-button').style.display = 'none'
-      document.getElementById('use-item-on-msg').innerText = 'Using...'
-      try {
-        const res = await firebase.functions().httpsCallable('use_item')({
-          item: this.useItem,
-          target: this.useItemOn,
-          hours: new Date().getHours(),
-        })
-
-        document.getElementById('use-item-on-list').style.display = 'none'
-        document.getElementById('use-item-on-cancel').style.display = 'none'
-        document.getElementById('use-item-on-button').style.display = 'none'
-        document.getElementById('use-item-on-cool-beans').style.display = 'block'
-        document.getElementById('use-item-on-msg').innerHTML = res.data.html
-      } catch (e) {
-        document.getElementById('use-item-on-msg').innerText = 'An error occurred when using item' + e
-        console.error('Error using item')
-      }
-    };
   }
 
   async ready() {
