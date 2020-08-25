@@ -49,7 +49,7 @@ import {execute, ExecuteLog,
   PRIZES_BALLS_C, PRIZES_TYPE_GSC_BERRY, PRIZES_TYPE_GSC_BERRY_B,
   PRIZES_TYPE_ITEMS_A,PRIZES_TYPE_ITEMS_B, PRIZES_TYPE_GSC_HOLD,
   BattleOptions, PRIZES_TRS_RB, PRIZES_TRS_GS, PRIZES_TRS_RSE,
-  PRIZES_TREASURE, PRIZES_RAIDS_1, PRIZES_RAIDS_2,
+  PRIZES_TREASURE, PRIZES_RAIDS_1, PRIZES_RAIDS_2, PRIZES_TYPE_RSE_BERRY,
 } from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
 import {PokemonQuestArgs} from './dowsing-machine.utils'
@@ -305,8 +305,8 @@ const bossConstraints = {
   // [`${P.Deoxys_Attack}-var1`]: captureDeoxys,
   // [`${P.Deoxys_Defense}-var1`]: captureDeoxys,
   [`${P.Deoxys_Speed}-var1`]: captureDeoxys,
-  // [`${P.Latias}-var1`]: captureLatias,
-  // [`${P.Latios}-var1`]: captureLatios,
+  [`${P.Latias}-var1`]: captureLatias,
+  [`${P.Latios}-var1`]: captureLatios,
 }
 
 function captureLatias(args: PokemonQuestArgs) {
@@ -987,6 +987,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       if (rating === 5) return 3
       return 4
     })(),
+    victoryMsg: `The ${opponentPokemon.species} was defeated! It reverted to normal size!`,
     moveLogic: (turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
         const prob = Math.random()
@@ -1035,7 +1036,7 @@ const potentialPrizes = [
     ...PRIZES_TRS_RB, ...PRIZES_TRS_GS,
     ...PRIZES_RAIDS_2],
   /* 5-Star */
-  [...PRIZES_TYPE_GSC_BERRY_B,
+  [...PRIZES_TYPE_RSE_BERRY,
     ...PRIZES_TRS_RB, ...PRIZES_TRS_GS, ...PRIZES_TRS_RSE,
     ...PRIZES_RAIDS_2
   ],
@@ -1086,7 +1087,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   const {raidId, override} = data
   const doc = await db.collection('raids').doc(raidId).get()
   const raid = doc.data() as DbRaid
-  if (raid.state !== CREATED && raid.state !== IN_PROGRESS && raid.state !== NEARLY_COMPLETED) {
+  if (raid.state !== CREATED) {
     throw new functions.https.HttpsError('failed-precondition',
       'Cannot start this raid as it has already started: (' + raid.state + ')')
   }
@@ -1195,7 +1196,7 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
         throw new functions.https.HttpsError('invalid-argument',
           'This raid already completed. It cannot be completed again')
       }
-      await transaction.update(doc.ref, {state: NEARLY_COMPLETED})
+      await transaction.update(doc.ref, {state: COMPLETED})
     })
   } catch (e) {
     await doc.ref.update({ state: CREATED })
@@ -1216,7 +1217,13 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   }
 
   // Consume items
-  const playerIds = Object.keys(raid.players)
+  const playerIds = [
+    ...Object.keys(raid.players).sort()
+      .filter(key => raid.players[key].tank),
+    ...Object.keys(raid.players).sort()
+      .filter(key => !raid.players[key].tank),
+  ]
+  // If this runs multiple times we can lose too many items
   const itemConsumePromises = []
   if (result.playerHeldItemsConsumed.length) {
     // Remove these items from the player's bag
@@ -1318,22 +1325,22 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   }
   console.log(`${raidId} - Prizes Map: ${prizesMap}`)
 
-  try {
-    await db.runTransaction(async transaction => {
-      const doc = await transaction.get(db.collection('raids').doc(raidId))
-      const raid = doc.data() as DbRaid
-      if (raid.state === COMPLETED) {
-        throw new functions.https.HttpsError('invalid-argument',
-          'This raid already completed. It cannot be completed again')
-      }
-      await transaction.update(doc.ref, {state: COMPLETED})
-    })
-  } catch (e) {
-    await doc.ref.update({ state: CREATED })
-    throw new functions.https.HttpsError('unavailable',
-      'Cannot mark raid as completed for some reason. ' +
-        'You can start the battle from the start: ' + e)
-  }
+  // try {
+  //   await db.runTransaction(async transaction => {
+  //     const doc = await transaction.get(db.collection('raids').doc(raidId))
+  //     const raid = doc.data() as DbRaid
+  //     if (raid.state === COMPLETED) {
+  //       throw new functions.https.HttpsError('invalid-argument',
+  //         'This raid already completed. It cannot be completed again')
+  //     }
+  //     await transaction.update(doc.ref, {state: COMPLETED})
+  //   })
+  // } catch (e) {
+  //   await doc.ref.update({ state: CREATED })
+  //   throw new functions.https.HttpsError('unavailable',
+  //     'Cannot mark raid as completed for some reason. ' +
+  //       'You can start the battle from the start: ' + e)
+  // }
   console.log(`${raidId} - Final stretch`)
 
   // Post log for everyone
