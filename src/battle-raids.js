@@ -368,7 +368,10 @@ class BattleRaids extends PolymerElement {
       <div class="card" id="join">
         <img class="classified" src="{{bossSprite}}" /><br>
         <small>{{stars}} &emsp; &emsp; <b>Type</b>: {{types}}</small><br>
-        <small>You are in {{location}}. The weather is {{weather}}.</small><br>
+        <small>
+          You are in <b>{{location}}</b>. The weather is <b>{{weather}}</b>.
+        </small>
+        <br>
         <small>Hosted by {{host}}@</small><br>
         <small>Expires at
           <time class="underline" datetime="{{expireDateIso}}">
