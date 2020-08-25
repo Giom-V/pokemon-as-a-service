@@ -76,6 +76,7 @@ exports.settings = functions.https.onCall(async (data, context) => {
     flagMart2,
     flagPokedex2,
     flagSearch2,
+    flagPicker3,
   } = data
 
   const usersRef = db.collection('users').doc(userId);
@@ -140,6 +141,13 @@ exports.settings = functions.https.onCall(async (data, context) => {
   if (flagSearch2 !== undefined) {
     await usersRef.update({
       'settings.flagSearch2': flagSearch2
+    })
+    return { html: 'ok' }
+  }
+
+  if (flagPicker3 !== undefined) {
+    await usersRef.update({
+      'settings.flagPicker3': flagPicker3
     })
     return { html: 'ok' }
   }
