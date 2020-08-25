@@ -301,27 +301,28 @@ const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
   }]
 }
 
+// Additional T5 raids
 const bossConstraints = {
   // [`${P.Deoxys_Attack}-var1`]: captureDeoxys,
   // [`${P.Deoxys_Defense}-var1`]: captureDeoxys,
-  [`${P.Deoxys_Speed}-var1`]: captureDeoxys,
+  // [`${P.Deoxys_Speed}-var1`]: captureDeoxys,
   [`${P.Latias}-var1`]: captureLatias,
   [`${P.Latios}-var1`]: captureLatios,
 }
 
 function captureLatias(args: PokemonQuestArgs) {
-  if (args.hiddenItemsFound.includes(RED_ORB)) {
+  if (!args.hiddenItemsFound.includes(RED_ORB)) {
     return {
-      html: ''
+      html: 'Missing something of a ruby hue'
     }
   }
   return undefined
 }
 
 function captureLatios(args: PokemonQuestArgs) {
-  if (args.hiddenItemsFound.includes(BLUE_ORB)) {
+  if (!args.hiddenItemsFound.includes(BLUE_ORB)) {
     return {
-      html: ''
+      html: 'Missing something of a sapphire tint'
     }
   }
   return undefined
@@ -725,7 +726,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     const notEligible = bossConstraints[raid.boss](questArgs)
     if (notEligible) {
       throw new functions.https.HttpsError('failed-precondition',
-        notEligible.html)
+        `Not eligible to join this raid: ${notEligible.html}`)
     }
   }
 
@@ -1303,44 +1304,23 @@ exports.raid_start = functions.https.onCall(async (data, context) => {
   const claimUsers = []
   if (result.result === 1) {
     // Award Prizes
-    try {
-      const responses = await allSettled(playerIds.map(userId =>
-        prizesPromise(raidId, raid, prizesMap, userId)))
-      console.log(`${raidId} - Prize allocation complete`)
-      responses.forEach((res, i) => {
-        if (res.status === 'rejected') {
-          console.error(`${raidId} - Transaction failed: ${res.reason}`)
-          prizesMap[playerIds[i]].unshift(
-            'Prize allocation failed: ' +
-            res.reason.toString()
-          )
-          claimUsers.push(playerIds[i])
-        }
-      })
-    } catch (e) {
-      console.error(`${raidId} cannot complete allSettled(prizesPromises): ${e}`)
-      throw new functions.https.HttpsError('cancelled',
-        `Cannot allocate prizes to all players for some reason, freezing raid: ${e}`)
+    // Run in sequence as there seems to be a larger issue happening when this
+    // runs in parallel. The function seems to just stop and timeout.
+    for (const userId of playerIds) {
+      try {
+        await prizesPromise(raidId, raid, prizesMap, userId)
+        console.log(`${raidId} - Prize allocation complete for ${userId}`)
+      } catch (e) {
+        console.error(`${raidId} - Transaction failed for ${userId}: ${e}`)
+        prizesMap[userId].unshift(
+          'Prize allocation failed: ' +
+          e.toString()
+        )
+        claimUsers.push(userId)
+      }
     }
+    console.log(`${raidId} - Prizes Map: ${prizesMap}`)
   }
-  console.log(`${raidId} - Prizes Map: ${prizesMap}`)
-
-  // try {
-  //   await db.runTransaction(async transaction => {
-  //     const doc = await transaction.get(db.collection('raids').doc(raidId))
-  //     const raid = doc.data() as DbRaid
-  //     if (raid.state === COMPLETED) {
-  //       throw new functions.https.HttpsError('invalid-argument',
-  //         'This raid already completed. It cannot be completed again')
-  //     }
-  //     await transaction.update(doc.ref, {state: COMPLETED})
-  //   })
-  // } catch (e) {
-  //   await doc.ref.update({ state: CREATED })
-  //   throw new functions.https.HttpsError('unavailable',
-  //     'Cannot mark raid as completed for some reason. ' +
-  //       'You can start the battle from the start: ' + e)
-  // }
   console.log(`${raidId} - Final stretch`)
 
   // Post log for everyone
