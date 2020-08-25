@@ -195,15 +195,17 @@ export const swap = (origin: UserDoc, destination: UserDoc, destinationId: strin
     destination.currentBadges.push(badgeId)
   }
 
-  if (!tradeEffects || !tradeEffects.consumesItem) {
-    html += `You receive one ${item} as an extra gift.<br>`
-    // Grant item to `destination`
-    if (destination.items[item]) {
-      destination.items[item]++
-    } else {
-      destination.items[item] = 1
+  if (item !== undefined) {
+    if (!tradeEffects || !tradeEffects.consumesItem) {
+      html += `You receive one ${item} as an extra gift.<br>`
+      // Grant item to `destination`
+      if (destination.items[item]) {
+        destination.items[item]++
+      } else {
+        destination.items[item] = 1
+      }
+      origin.items[item]--
     }
-    origin.items[item]--
   }
 
   return {
