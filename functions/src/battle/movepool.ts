@@ -1,4 +1,4 @@
-import { Pokemon, Move, logDamage, Status, newLog, Stat, Log, Field, statBuff } from "./types"
+import { Pokemon, Move, logDamage, Status, newLog, Stat, Log, Field, statBuff, logHeal } from "./types"
 import { StatusMap } from "./status"
 import * as Pkmn from '../pokemon'
 import { randomItem } from "../utils"
@@ -322,6 +322,17 @@ export const removeCondition = (target: Pokemon, status: string) => {
     target.conditions.splice(index, 1)
   }
   return
+}
+
+const applyStaticDamage = (caster: Pokemon, target: Pokemon, damage) => {
+  if (getCondition(target, 'Raid Protect')) {
+    const log = logDamage(target, 2) /* Hard-coded 2pt dmg */
+    // Placeholder move to break a shield layer
+    log.push(getCondition(target, 'Raid Protect').onTargetMove(target, caster, {...Movepool.Acid}))
+    return log
+  } else {
+    return logDamage(target, damage)
+  }
 }
 
 // 99+ moves
@@ -754,7 +765,7 @@ export const Movepool: Movepool = {
         return { msg: ['Nothing happened'] }
       }
       caster['counterLastHp'] = caster.currentHp
-      return logDamage(target, delta * 2)
+      return applyStaticDamage(caster, target, delta * 2)
     },
     onBeforeMove: nop,
   },
@@ -1006,8 +1017,8 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Dragon',
     onBeforeMove: nop,
-    onAfterMove: (_, target) => {
-      return logDamage(target, 40)
+    onAfterMove: (caster, target) => {
+      return applyStaticDamage(caster, target, 40)
     }
   },
   'Draining Kiss': {
@@ -1020,7 +1031,7 @@ export const Movepool: Movepool = {
     type: 'Fairy',
     onBeforeMove: nop,
     onAfterMove: (caster, target) => {
-      const log = logDamage(caster, -target.totalHp / 16)
+      const log = logHeal(caster, target.totalHp / 16)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -1038,7 +1049,7 @@ export const Movepool: Movepool = {
         move.failed = true
         return { msg: [] }
       }
-      const log = logDamage(caster, -target.totalHp / 12)
+      const log = logHeal(caster, -target.totalHp / 12)
       log.add(`${target.species} had its dreams consumed`)
       return log
     },
@@ -1433,11 +1444,11 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.9,
+    power: 0.95,
     type: 'Grass',
     onBeforeMove: nop,
     onAfterMove: (caster, target) => {
-      const log = logDamage(caster, -target.totalHp / 16)
+      const log = logHeal(caster, target.totalHp / 16)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -1817,11 +1828,11 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0.9,
+    power: 0.95,
     type: 'Bug',
     onBeforeMove: nop,
     onAfterMove: (caster, target) => {
-      const log = logDamage(caster, -target.totalHp / 16)
+      const log = logHeal(caster, target.totalHp / 16)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -1898,7 +1909,7 @@ export const Movepool: Movepool = {
     type: 'Grass',
     onBeforeMove: nop,
     onAfterMove: (caster, target) => {
-      const log = logDamage(caster, -target.totalHp / 24)
+      const log = logHeal(caster, target.totalHp / 24)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -1994,7 +2005,7 @@ export const Movepool: Movepool = {
         return { msg: ['Nothing happened'] }
       }
       caster['mirrorCoatLastHp'] = caster.currentHp
-      return logDamage(target, delta * 2)
+      return applyStaticDamage(caster, target, delta * 2)
     },
     onBeforeMove: nop,
   },
@@ -2314,7 +2325,7 @@ export const Movepool: Movepool = {
       } else {
         // Whoops
         move.failed = true;
-        const log = logDamage(target, -target.totalHp / 4);
+        const log = logHeal(target, target.totalHp / 4);
         log.add(`${target.species} was healed from the present`);
         return log;
       }
@@ -2404,7 +2415,7 @@ export const Movepool: Movepool = {
     type: 'Status',
     onBeforeMove: nop,
     onAfterMove: (caster) => {
-      const log = logDamage(caster, -caster.totalHp / 20)
+      const log = logHeal(caster, caster.totalHp / 20)
       if (caster.status) {
         if (caster.status.onDeactivation) {
           caster.status.onDeactivation(caster)

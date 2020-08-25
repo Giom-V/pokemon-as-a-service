@@ -2834,7 +2834,7 @@ export const datastore = {
     },
     "potw-090": {
         "eggGroup": "Water 3",
-        "move": ["Waterfall", "Icicle Crash"],
+        "move": ["Waterfall"],
         moveTMs: [
             'Tri Attack',
             'Bide', 'Bubble Beam', 'Icy Wind',
@@ -11257,7 +11257,10 @@ export const datastore = {
             'Calm Mind',
             'Charm', 'Draco Meteor',
             'Sandstorm', 'Sunny Day', 'Rain Dance',
-        ]
+        ],
+        novelMoves: [[],
+            ['Energy Ball', 'Dragon Dance']
+        ],
     },
     'potw-381': {
         species: 'Latios',
@@ -11288,7 +11291,10 @@ export const datastore = {
             'Calm Mind',
             'Dragon Dance', 'Draco Meteor',
             'Sandstorm', 'Sunny Day', 'Rain Dance',
-        ]
+        ],
+        novelMoves: [[],
+            ['Thunderbolt', 'Dragon Dance']
+        ],
     },
     'potw-382': {
         species: 'Kyogre',
@@ -11346,6 +11352,8 @@ export const datastore = {
             'Protect', 'Snore', 'Facade',
             'Bulk Up',
             'Sandstorm', 'Sunny Day',
+        ],
+        novelMoves: [['Dynamic Punch', 'Rock Slide', 'Thunder Punch'],
         ]
     },
     'potw-384': {

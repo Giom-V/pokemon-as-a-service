@@ -81,4 +81,5 @@ export const SupportMoves: MoveId[] = [
     'Amnesia', // Furret
     'Quiver Dance', // Dustox
     'Poison Powder', // Tangela
+    'Dragon Dance', // Lati@s
 ]
