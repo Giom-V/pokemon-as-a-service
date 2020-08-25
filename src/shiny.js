@@ -17,7 +17,7 @@ export const SHINY_LIST_JOHTO = [
 ];
 export const SHINY_LIST_HOENN = [
     ...gen(252, 376),
-    P.Deoxys,
+    P.Latias, P.Latios, P.Deoxys,
 ];
 // Generally available shiny Pokemon, for encounters and eggs and such
 export const SHINY_LIST = [
