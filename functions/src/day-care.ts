@@ -364,8 +364,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
         }
         return Badge.toBadge(randomItem(father.levelTo))
       })()
-      badge.id = badgeNext.id
-      currentBadges[index] = Badge.toString(badge)
+
       // Nincada evolution logic
       if (badge.id === 290) { // Nincada
         if (items.pokeball > 0) {
@@ -375,6 +374,9 @@ exports.daycare = functions.https.onCall(async (data, context) => {
           currentBadges.push(Badge.toString(shedinja)) // Add Shedinja
         }
       }
+
+      badge.id = badgeNext.id
+      currentBadges[index] = Badge.toString(badge)
       await transaction.update(userRef, {
         currentBadges, items
       })
