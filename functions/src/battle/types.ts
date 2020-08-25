@@ -126,3 +126,7 @@ export const logDamage = (target: Pokemon, damage: number) => {
   log.add(`${target.species}: ${hpCurrent} -> ${target.currentHp}`)
   return log
 }
+
+export const logHeal = (target: Pokemon, damage: number) => {
+  return logDamage(target, -damage)
+}
