@@ -359,6 +359,7 @@ class MyQuests extends PolymerElement {
     ev.target.disabled = true
     try {
       await firebase.functions().httpsCallable('research_get')()
+      alert('Thanks for helping with my research!')
     } catch (e) {
       alert(e)
     }
