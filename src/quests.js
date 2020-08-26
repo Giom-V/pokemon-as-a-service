@@ -150,10 +150,10 @@ export const POKEDEX_QUESTS = [{
     }];
 export const GLOBAL_QUESTS = [{
         docId: 'available',
-        badge: 'potw-151-shiny',
-        title: 'Shiny Mew Raids',
-        count: 750000,
-        hint: ['A global pot of 750,000 Pokeballs will unlock a day of Shiny Mew raids.']
+        badge: 'potw-249-shiny',
+        title: 'Shiny Lugia Raids',
+        count: 1000000,
+        hint: ['A global pot of 1,000,000 Pokeballs will unlock a day of Shiny Lugia raids.']
     }];
 export const ONEP_ACHIEVEMENTS = [{
         badge: 'potw-dex-kanto',

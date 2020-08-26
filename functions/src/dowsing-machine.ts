@@ -705,17 +705,17 @@ exports.quest_donate = functions.https.onCall(async (data, context) => {
     if (items.pokeball < donations) {
       throw new functions.https.HttpsError('invalid-argument', 'You are donating too much')
     }
-    let {shinyMew} = globalDoc.data()
+    let {shinyLugia} = globalDoc.data()
     const total = GLOBAL_QUESTS[0].count
-    if (shinyMew > total) {
+    if (shinyLugia > total) {
       throw new functions.https.HttpsError('invalid-argument', 'The goal has already been met!')
     }
-    const toDonate = Math.min(total - shinyMew, donations)
+    const toDonate = Math.min(total - shinyLugia, donations)
     items.pokeball -= toDonate
-    shinyMew += toDonate
-    transaction.update(globalDoc.ref, {shinyMew})
+    shinyLugia += toDonate
+    transaction.update(globalDoc.ref, {shinyLugia})
     transaction.update(user.ref, {items})
-    return shinyMew
+    return shinyLugia
   })
 
   return {
