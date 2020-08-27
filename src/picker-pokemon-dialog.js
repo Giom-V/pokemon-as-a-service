@@ -133,9 +133,10 @@ class PokemonPickerDialog extends PolymerElement {
               <br>
               <small>{{hoverType}}</small>
               <br><br>
-              <canvas id="hoverStats" width="60" height="60"
-                  title="{{hoverStatsTable}}" alt="{{hoverStatsTable}}">
-              </canvas>
+              <stats-hexagon id="hexagon" hp="{{hoverHp}}" attack="{{hoverAttack}}"
+                  defense="{{hoverDefense}}" spattack="{{hoverSpAttack}}"
+                  spdefense="{{hoverSpDefense}}" speed="{{speed}}">
+              </stats-hexagon>
               <br>
               <small id="moveset">
               - {{hoverMoves}}
@@ -216,57 +217,14 @@ class PokemonPickerDialog extends PolymerElement {
     this.hoverImg = Sprite.pkmn(selection)
     this.hoverName = Badge.toLabel(selection)
     this.hoverType = `${pokemon.type1}${pokemon.type2 ? ` / ${pokemon.type2}` : ``}`
-    this.handleStats(pokemon.hp, pokemon.attack, pokemon.defense,
-        pokemon.spAttack, pokemon.spDefense, pokemon.speed)
+    this.hoverHp = pokemon.hp
+    this.hoverAttack = pokemon.attack
+    this.hoverDefense = pokemon.defense
+    this.hoverSpAttack = pokemon.spAttack
+    this.hoverSpDefense = pokemon.spDefense
+    this.hoverSpeed = pokemon.speed
     this.hoverMoves = Array.isArray(pokemon.move) ?
         pokemon.move.join('\n- ') : pokemon.move
-  }
-
-  handleStats(hp, attack, defense, spAttack, spDefense, speed) {
-    this.hoverStatsTable = [hp, attack, defense, spAttack, spDefense, speed].join(' | ')
-
-    const ctx = this.$['hoverStats'].getContext('2d');
-    ctx.fillStyle = '#fdd';
-    ctx.beginPath();
-    ctx.moveTo(15, 0);
-    ctx.lineTo(45, 0);
-    ctx.lineTo(60, 25);
-    ctx.lineTo(45, 50);
-    ctx.lineTo(15, 50);
-    ctx.lineTo(0, 25);
-    ctx.lineTo(15, 0);
-    ctx.closePath();
-    ctx.fill();
-
-    // Text
-    ctx.fillStyle = '#333'
-    ctx.font = "6px monospace";
-    ctx.fillText("ATK", 4, 6);
-    ctx.fillText("DEF", 45, 6);
-    ctx.fillText("HP", 0, 28);
-    ctx.fillText("SPE", 47, 28);
-    ctx.fillText("SPA", 4, 55);
-    ctx.fillText("SPD", 45, 55);
-
-    // Smaller hexagon
-    const divisor = 180
-    const hpp = Math.min(15 * (hp/divisor), 15)
-    const attackp = Math.min(15 * (attack/divisor), 15)
-    const defensep = Math.min(15 * (defense/divisor), 15)
-    const spAttackp = Math.min(15 * (spAttack/divisor), 15)
-    const spDefensep = Math.min(15 * (spDefense/divisor), 15)
-    const speedp = Math.min(15 * (speed/divisor), 15)
-    ctx.fillStyle = '#09f';
-    ctx.beginPath();
-    ctx.moveTo(30 - attackp, 15 - attackp);
-    ctx.lineTo(30 + defensep, 15 - defensep);
-    ctx.lineTo(45 + speedp, 25);
-    ctx.lineTo(30 + spDefensep, 35 + spDefensep);
-    ctx.lineTo(30 - spAttackp, 35 + spAttackp);
-    ctx.lineTo(15 - hpp, 25);
-    ctx.lineTo(30 - attackp, 15 - attackp);
-    ctx.closePath();
-    ctx.fill();
   }
 
   confirm() {
@@ -306,7 +264,9 @@ class PokemonPickerDialog extends PolymerElement {
         var: Badge.toBadge(badge).variant
       })
     })
-    this.filterBadges = [...this.currentBadges]
+    if (settings && settings.pokeindex) {
+      this.currentBadges.sort()
+    }
     this.$.pagination.size = Math.ceil(this.filterBadges.length / 30)
     this.filterPageBadges = this.filterBadges.slice(0, 30)
     if (settings && settings.flagSearch2) {
@@ -325,6 +285,7 @@ class PokemonPickerDialog extends PolymerElement {
         this.__internal_render_cel(this.celFilter)
       })
     }
+    this.filterBadges = [...this.currentBadges]
   }
 
   runFilter(filterText) {

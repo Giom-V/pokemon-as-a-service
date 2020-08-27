@@ -161,6 +161,7 @@ class MyPokedex extends PolymerElement {
     this.$[`${region}-pokemon`].querySelector(selector).onclick = (event) => {
       if (event.path[1].classList.contains('uncaught')) return;
       console.info(`Opening Pokedex entry ${badge}`)
+      document.getElementById('dex-pagination').current = 0 // Reset counter
       openPokedex(badge, undefined, this.currentBadges);
     }
     if (!Pkmn.get(badge)) {

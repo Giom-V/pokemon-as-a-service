@@ -2,6 +2,7 @@ import { Badge } from "./badge";
 import * as Sprite from './sprites'
 import * as Pkmn from './pokemon'
 import { ITEMS } from "./items-list";
+import { datastore } from "./pokemon";
 
 function getMoves(moves) {
   if (!moves) return 'None'
@@ -11,7 +12,12 @@ function getMoves(moves) {
 
 function getStats({hp, attack, defense, spAttack, spDefense, speed}) {
   if (!attack) return ``
-  return `<table class='stats'>
+  return `
+  <stats-hexagon hp="${Math.ceil(hp)}" attack="${attack}" defense="${defense}"
+    spattack="${spAttack}" spdefense="${spDefense}" speed="${speed}">
+  </stats-hexagon>
+  <br>
+  <table class='stats'>
     <tr>
       <td>HP</td><td>ATK</td><td>DEF</td><td>SpA</td><td>SpD</td><td>SPE</td>
     </tr>
@@ -62,6 +68,7 @@ export function openPokedex(badgeId, _, currentBadges) {
       ${altMoves}
       ${tmsList}<br><br>
       ${getStats(Pkmn.get(badgeId))}`
+  document.getElementById('dex-pagination').size = 1
   
   if (currentBadges) {
     const set = Badge.setOfSpecies(currentBadges, badgeId)
@@ -75,6 +82,16 @@ export function openPokedex(badgeId, _, currentBadges) {
               title="${badge}"
               alt="${badge}" />&emsp;`
       })
+    }
+
+    // Also include a pagination iff more than one form (TODO)
+    const matchingBadges = Object.keys(datastore).filter(badge =>
+        Badge.toSimpleString(badge) === Badge.toSimpleString(badgeId))
+    if (matchingBadges.length > 1) {
+      document.getElementById('dex-pagination').size = matchingBadges.length
+      document.getElementById('dex-pagination').onPage = (index) => {
+        openPokedex(matchingBadges[index], _, currentBadges)
+      }
     }
   }
 }

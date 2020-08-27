@@ -37,6 +37,7 @@ import './picker-items';
 import './picker-items-dialog';
 import './picker-pokemon';
 import './picker-pokemon-dialog';
+import './stats-hexagon';
 // import { afterNextRender } from '@polymer/polymer/lib/utils/render-status';
 
 // Gesture events like tap and track generated from touch will not be

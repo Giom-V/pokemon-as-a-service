@@ -38,7 +38,6 @@ class PaginationContainer extends PolymerElement {
     this._size = newSize
     // Re-layout
     this.set('sizeArray', Array(newSize).fill(0, 0, newSize))
-    console.log(this.sizeArray)
   }
 
   _isCurrent(index, _) {
