@@ -8,6 +8,7 @@ const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
 const admins = require('./admin')
+import * as admins2 from './admin'
 const stats = require('./stats')
 exports.admin_sync_cron = admins.admin_sync_cron
 exports.admin_stats_cron = stats.admin_stats_cron
@@ -17,6 +18,7 @@ exports.admin_recycle_legendaries_cron = admins.admin_recycle_legendaries_cron
 exports.admin_shiny_charm_cron = admins.admin_shiny_charm_cron
 exports.admin_forbes_cron = admins.admin_forbes_cron
 exports.admin_hidden_id_cleanup = admins.admin_hidden_id_cleanup
+export const about_info = admins2.about_info
 
 const battleFrontier = require('./battle-frontier')
 exports.battle_box = battleFrontier.battle_box

@@ -24,7 +24,7 @@ class AboutApp extends PolymerElement {
       <div class="card">
         <h1>About Pokemon of the Week</h1>
         <p>
-          The <a href='http://g/pokemon-of-the-week'>Pokemon of the Week club</a> 
+          The <a href$="{{mailing.url}}">Pokemon of the Week club</a> 
           is a group dedicated to the exploration and collection of creatures called Pokemon.
         </p>
         <p>
@@ -36,17 +36,17 @@ class AboutApp extends PolymerElement {
           and new Pokemon.
         </p>
         <p>
-          Visit <a href="https://sites.google.com/corp/google.com/pokemon-lets-google/">the game guide</a>
+          Visit <a href$="{{guide.url}}">the game guide</a>
           to learn more.
         </p>
         <p>
           Questions? Comments? Email 
-          <a href='mailto:felker+pokemonoftheweek@google.com'>Googler Nick</a>.
+          <a href$="mailto:{{contact.email}}">{{contact.label}}</a>.
         </p>
         <p>
           You can also file bugs to the 
-          <a href='https://buganizer.corp.google.com/issues?q=status:open%20componentid:554511'>
-            Buganizer component
+          <a href$="{{bugs.url}}">
+            {{bugs.label}}
           </a>.
           Major bugs, where sharing it publicly or not disclosing it would break the game
           in some way (quickly gaining/losing infinite resources,
@@ -62,6 +62,16 @@ class AboutApp extends PolymerElement {
         </p>
       </div>
     `;
+  }
+
+  async connectedCallback() {
+    super.connectedCallback()
+
+    const res = await firebase.functions().httpsCallable('about_info')()
+    this.bugs = res.data.bugs
+    this.contact = res.data.contact
+    this.guide = res.data.guide
+    this.mailing = res.data.mailing
   }
 }
 

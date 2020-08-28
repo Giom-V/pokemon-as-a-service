@@ -604,3 +604,27 @@ exports.admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').onRun(a
   console.log(res)
   return res
 })
+
+export const about_info = functions.https.onCall(async (data, context) => {
+  const {uid} = context.auth
+  if (!uid) {
+    throw new functions.https.HttpsError('not-found', '')
+  }
+
+  return {
+    bugs: {
+      url: 'https://buganizer.corp.google.com/issues?q=status:open%20componentid:554511',
+      label: 'Buganizer component'
+    },
+    contact: {
+      email: 'felker+pokemonoftheweek@google.com',
+      label: 'Googler Nick'
+    },
+    guide: {
+      url: 'https://sites.google.com/corp/google.com/pokemon-lets-google/'
+    },
+    mailing: {
+      url: 'http://g/pokemon-of-the-week'
+    }
+  }
+})
