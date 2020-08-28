@@ -874,7 +874,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.7,
+    power: 0.8,
     type: 'Electric',
     onBeforeMove: nop,
     onAfterMove: PARALYZE_50
@@ -1049,7 +1049,7 @@ export const Movepool: Movepool = {
         move.failed = true
         return { msg: [] }
       }
-      const log = logHeal(caster, -target.totalHp / 12)
+      const log = logHeal(caster, target.totalHp / 12)
       log.add(`${target.species} had its dreams consumed`)
       return log
     },
@@ -1762,7 +1762,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0.9,
+    power: 0.925,
     type: 'Steel',
     onBeforeMove: nop,
     onAfterMove: FLINCH_25
@@ -1806,7 +1806,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1,
+    power: 0.95,
     type: 'Fire',
     onBeforeMove: nop,
     onAfterMove: BURN_25
@@ -2907,7 +2907,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.5,
+    power: 1.4,
     type: 'Rock',
     onBeforeMove: nop,
     onAfterMove: nop
