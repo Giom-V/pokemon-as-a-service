@@ -44,7 +44,7 @@ export class Badge {
         if (badge.form) {
             res += badge.form.substring(0, 1).toUpperCase() + badge.form.substring(1);
         }
-        if (badge.variant) {
+        if (badge.variant !== undefined) {
             const superscripts = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
             res += `${superscripts[badge.variant]}`;
         }
