@@ -10,6 +10,8 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
+import { Badge } from './badge.js';
+import { ITEMS } from './items-list.js'
 
 class DayCare extends PolymerElement {
   static get template() {
@@ -69,13 +71,15 @@ class DayCare extends PolymerElement {
 
       <div id="my-collection" class="card">
         <p><b>Add one of your Pokemon below</b></p>
+        <pokemon-dialog id="pokemon2"></pokemon-dialog>
         <pokemon-picker id="pokemon"></pokemon-picker>
         <div>
           Include an item. Some items will have specific reactions to a Pokemon!<br>
+          <item-dialog id="bag2"></item-dialog>
           <item-picker id="bag"></item-picker>
-         </div>
+        </div>
         <span id="pokemon-listing"></span><br>
-        <paper-button raised id="btn-push" on-tap="createListing">Send to Day Care</paper-button>
+        <paper-button raised id="btn-push" on-tap="createListing">Send {{selection}} to Day Care {{heldItem}}</paper-button>
         <br>
         <span id="result"></span>
       </div>
@@ -83,14 +87,14 @@ class DayCare extends PolymerElement {
   }
   async createListing() {
     this.$['btn-push'].disabled = true;
-    console.log('to send', this.$.pokemon.selected, 'with', this.$.bag.selected);
+    console.log('to send', this.elPokemon.selected, 'with', this.elBag.selected);
 
     // Send to GTS
     const listing = {
-      speciesId: this.$.pokemon.selected,
+      speciesId: this.elPokemon.selected,
     }
-    if (this.$.bag.selected) {
-      listing.heldItem = this.$.bag.selected
+    if (this.elBag.selected) {
+      listing.heldItem = this.elBag.selected
     }
     try {
       const res = await firebase.functions().httpsCallable('daycare')(listing)
@@ -102,8 +106,8 @@ class DayCare extends PolymerElement {
     }
     this.$['btn-push'].disabled = false;
     // Reset our globals
-    this.$.pokemon.reset()
-    this.$.bag.reset()
+    this.elPokemon.reset()
+    this.elBag.reset()
   }
 
   updatePokemon(data) {
@@ -113,14 +117,37 @@ class DayCare extends PolymerElement {
     if (data.settings && data.settings.pokeindex) {
       this.currentBadges.sort()
     }
-    this.$.pokemon.update(data)
-    this.$.bag.update(data)
-    this.$.bag.filter('daycare')
+    if (data.settings && data.settings.flagPicker3) {
+      this.flagPicker3 = data.settings.flagPicker3
+      this.elPokemon = this.$['my-collection'].querySelector('#pokemon2')
+      this.elBag = this.$['my-collection'].querySelector('#bag2')
+      this.$['my-collection'].querySelector('#bag').style.display = 'none'
+      this.$['my-collection'].querySelector('#pokemon').style.display = 'none'
+    } else {
+      this.elPokemon = this.$['my-collection'].querySelector('#pokemon')
+      this.elBag = this.$['my-collection'].querySelector('#bag')
+      this.$['my-collection'].querySelector('#pokemon2').style.display = 'none'
+      this.$['my-collection'].querySelector('#bag2').style.display = 'none'
+    }
+    this.elPokemon.update(data)
+    this.elPokemon.customClick = (id) => {
+      this.selection = Badge.toLabel(id)
+    }
+    this.elBag.update(data)
+    this.elBag.filter('daycare')
+    this.elBag.customClick = (id) => {
+      if (id) {
+        this.heldItem = `with ${ITEMS[id].label}`
+      } else {
+        this.heldItem = ''
+      }
+    }
   }
 
   async ready() {
     super.ready();
     this.db = firebase.firestore();
+    this.picker3 = false
   }
 
   connectedCallback() {

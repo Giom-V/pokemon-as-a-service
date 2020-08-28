@@ -135,7 +135,7 @@ class PokemonPickerDialog extends PolymerElement {
               <br><br>
               <stats-hexagon id="hexagon" hp="{{hoverHp}}" attack="{{hoverAttack}}"
                   defense="{{hoverDefense}}" spattack="{{hoverSpAttack}}"
-                  spdefense="{{hoverSpDefense}}" speed="{{speed}}">
+                  spdefense="{{hoverSpDefense}}" speed="{{hoverSpeed}}">
               </stats-hexagon>
               <br>
               <small id="moveset">
@@ -267,8 +267,6 @@ class PokemonPickerDialog extends PolymerElement {
     if (settings && settings.pokeindex) {
       this.currentBadges.sort()
     }
-    this.$.pagination.size = Math.ceil(this.filterBadges.length / 30)
-    this.filterPageBadges = this.filterBadges.slice(0, 30)
     if (settings && settings.flagSearch2) {
       this.useCel = true
       this.classList.add('cel')
@@ -286,6 +284,8 @@ class PokemonPickerDialog extends PolymerElement {
       })
     }
     this.filterBadges = [...this.currentBadges]
+    this.$.pagination.size = Math.ceil(this.filterBadges.length / 30)
+    this.filterPageBadges = this.filterBadges.slice(0, 30)
   }
 
   runFilter(filterText) {
