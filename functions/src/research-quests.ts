@@ -59,7 +59,7 @@ export const research_claim = functions.https.onCall(async (data, context) => {
     const {items, researchLastClaim, researchCurrent} = user.data() as UserDoc
     let {researchCompleted} = user.data()
     console.log(researchId, researchCurrent[researchId])
-    if (!researchCurrent[researchId]) {
+    if (researchCurrent[researchId] === undefined) {
       throw new functions.https.HttpsError('not-found',
         'You cannot complete a task you do not have')
     }
