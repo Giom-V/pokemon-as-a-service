@@ -24,6 +24,7 @@ export const SupportMoves = [
     'Amnesia',
     'Quiver Dance',
     'Poison Powder',
-    'Dragon Dance',
+    'Calm Mind',
+    'Hail',
 ];
 //# sourceMappingURL=type-move.js.map

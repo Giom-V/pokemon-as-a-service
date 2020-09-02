@@ -372,11 +372,11 @@ export const Movepool: Movepool = {
   },
   Aeroblast: {
     name: 'Aeroblast',
-    accuracy: 0.9,
+    accuracy: 0.95,
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 2,
-    power: 1.25,
+    power: 1.15,
     type: 'Flying',
     onBeforeMove: nop,
     onAfterMove: nop
