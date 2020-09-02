@@ -229,8 +229,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
   })()
 
   const move: Move = (() => {
-    // Custom move logic
-    // FIXME something weird is happening here
+    // Custom move logic for opponents
     if (options?.moveLogic && prefix === 'Opposing') {
       const logicalMove = options.moveLogic(turnCount, inTurnCount)
       if (logicalMove) {
@@ -241,10 +240,27 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
 
     // Secondary move logic
     if (caster.moveSecondary?.length > 0 && turnCount === 0 && inTurnCount === 0) {
-      return randomItem(caster.moveSecondary)
+      return {...randomItem(caster.moveSecondary)}
     }
     if (caster.moveSecondary?.length > 0 && !(turnCount % 3) && inTurnCount === 1) {
-      return randomItem(caster.moveSecondary) // Use once every 3 turns in a second slot
+      return {...randomItem(caster.moveSecondary)} // Use once every 3 turns in a second slot
+    }
+
+    // Locked-in moves
+    if (getCondition(caster, 'Biding')) {
+      return {...Movepool.Bide}
+    }
+    if (getCondition(caster, 'Focused')) {
+      return {...Movepool['Focus Punch']}
+    }
+    if (getCondition(caster, 'InAir')) {
+      return {...Movepool.Fly}
+    }
+    if (getCondition(caster, 'Underground')) {
+      return {...Movepool.Dig}
+    }
+    if (getCondition(caster, 'Underwater')) {
+      return {...Movepool.Dive}
     }
 
     // Default move logic
@@ -1158,7 +1174,7 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
 
 import * as Utils from './utils'
 import { typeMatchup } from './battle/matchup'
-import { Movepool } from './battle/movepool'
+import { Movepool, getCondition } from './battle/movepool'
 import { Inventory } from './battle/inventory'
 import { BATTLE_TIERS } from './battle-tiers'
 import { _objectWithOptions } from 'firebase-functions/lib/providers/storage'
