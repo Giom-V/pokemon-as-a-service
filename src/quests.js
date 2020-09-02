@@ -148,8 +148,14 @@ export const POKEDEX_QUESTS = [{
         title: 'Shiny Charm',
         hint: ['You will receive this charm when you have registered every Pokemon in your Pokedex.']
     }];
+export const GLOBAL_QUEST_DATE = (() => {
+    const legendaryDate = new Date();
+    return legendaryDate.getUTCMonth() === 8 && // September (8)
+        legendaryDate.getUTCDate() === 2; // September 2nd
+});
 export const GLOBAL_QUESTS = [{
         docId: 'available',
+        // docId: 'unavailable',
         badge: 'potw-249-shiny',
         title: 'Shiny Lugia Raids',
         count: 1000000,

@@ -40,7 +40,9 @@ import {PokemonDoc} from './pokemon'
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
 import { UserDoc, LocationDoc, WeatherType, RegionType, TerrainType } from './db-types';
-import { SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, RED_ORB, BLUE_ORB } from './quests';
+import {
+  SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, RED_ORB, BLUE_ORB, GLOBAL_QUEST_DATE,
+} from './quests';
 import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
 import { Inventory } from './battle/inventory';
@@ -58,6 +60,7 @@ import { ITEMS } from './items-list';
 import { captureDeoxys } from './secret-quests';
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
+const allSettled = require('promise.allsettled');
 
 interface RaidBoss {
   species: string
@@ -143,7 +146,7 @@ const bosses: RaidBoss[][] = [
   }],
   /* 6-Star */
   [{
-    species: `${P.Mew}-shiny-var1`
+    species: `${P.Lugia}-shiny-var1`
   }]
 ]
 
@@ -390,10 +393,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
           `You cannot create a ${rating}-star raid`)
     }
   } else {
-    const legendaryRaidDate = new Date()
-    // Only on July 29th UTC
-    const supportLegendaryRaid = legendaryRaidDate.getUTCMonth() === 6 &&
-      legendaryRaidDate.getUTCDate() === 29
+    const supportLegendaryRaid = GLOBAL_QUEST_DATE()
     const maxRaidRating = supportLegendaryRaid ? 6 : 5
     if (rating < 1 || rating > maxRaidRating) {
       throw new functions.https.HttpsError('failed-precondition',
@@ -993,18 +993,18 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       if (turn % 5 === 0 && inTurn === 0) {
         const prob = Math.random()
         if (prob < 0.5) {
-          return Movepool['Raid Protect']
+          return {...Movepool['Raid Protect']}
         }
       }
       if (inTurn > 1) {
         // Use a random support move
         const prob = Math.random()
         if (prob < 0.083) { // 1/12 chance, up to 1/4 a turn
-          return Movepool['Raid Sword']
+          return {...Movepool['Raid Sword']}
         } else if (prob < 0.167) { // 1/12 chance, up to 1/4 a turn
-          return Movepool['Raid Shield']
+          return {...Movepool['Raid Shield']}
         } else if (prob < 0.2) { // 1/30 chance, up to 1/10 a turn
-          return Movepool['Raid Heal']
+          return {...Movepool['Raid Heal']}
         }
       }
       // Use default move logic
@@ -1082,8 +1082,10 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: any, userId: str
   })
 }
 
-const allSettled = require('promise.allsettled');
-exports.raid_start = functions.https.onCall(async (data, context) => {
+const raidStartRuntime = {
+  timeoutSeconds: 120,
+} as RuntimeOptions
+exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {raidId, override} = data
   const doc = await db.collection('raids').doc(raidId).get()
