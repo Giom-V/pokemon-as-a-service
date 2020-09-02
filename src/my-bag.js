@@ -10,12 +10,11 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import { Badge } from './badge.js';
 import * as Sprite from './sprites.js';
 import { ITEMS } from './items-list.js'
 import * as Pkmn from './pokemon'
 import * as Quests from './quests'
-import { ObjectEntries, ItemEntries } from './utils.js';
+import { ItemEntries } from './utils.js';
 
 class MyBag extends PolymerElement {
   static get template() {

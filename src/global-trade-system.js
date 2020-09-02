@@ -114,7 +114,7 @@ class GlobalTradeSystem extends PolymerElement {
 
       <div class="card">
         The <b>Global Trade System</b> allows you to trade your Pokemon with trainers all around the world.
-        Each trainer can list one of their Pokemon in the GTS at a time. They can then specify which
+        Each trainer can list several of their Pokemon in the GTS at a time. They can then specify which
         Pokemon that they would like in return. If two trainers find a match, your Pokemon are traded!
       </div>
 
@@ -432,7 +432,7 @@ class GlobalTradeSystem extends PolymerElement {
       return
     }
 
-    this.currentBadges = this.userData.currentBadges;
+    this.currentBadges = this.userData.currentBadges
     this.$.bag.update(this.userData)
 
     if (this.userData.settings && this.userData.settings.pokeindex) {

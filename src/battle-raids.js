@@ -17,6 +17,7 @@ import './hp-bar'
 import './collapsible-card'
 import { Badge } from './badge.js';
 import { ObjectEntries } from './utils.js';
+import { GLOBAL_QUEST_DATE } from './quests.js';
 
 class BattleRaids extends PolymerElement {
   static get template() {
@@ -919,6 +920,7 @@ class BattleRaids extends PolymerElement {
 
   async tank(ev) {
     const {istank, player} = ev.target.dataset
+    if (!this.hosting) return; // Save a trip
     try {
       await firebase.functions().httpsCallable('raid_tank')({
         playerId: player,
@@ -1010,10 +1012,7 @@ class BattleRaids extends PolymerElement {
     this.wishsprite = Sprite.item('wishingpiece')
     this.pokeball = Sprite.item('pokeball')
 
-    const legendaryRaidDate = new Date()
-    // Only on July 29th UTC
-    const supportLegendaryRaid = legendaryRaidDate.getUTCMonth() === 6 &&
-      legendaryRaidDate.getUTCDate() === 29
+    const supportLegendaryRaid = GLOBAL_QUEST_DATE()
     if (!supportLegendaryRaid) {
       this.$['raid-create-6'].disabled = true
     }

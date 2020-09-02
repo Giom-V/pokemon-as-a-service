@@ -75,7 +75,7 @@ class PokeMart extends PolymerElement {
       </style>
 
       <div id="base">
-        <collapsible-card class="card">
+        <collapsible-card>
           <h1>My Bag</h1>
           <div id="bag"></div>
         </collapsible-card>

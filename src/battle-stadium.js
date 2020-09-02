@@ -138,7 +138,9 @@ class BattleStadium extends PolymerElement {
           <paper-radio-button name="Tiny Cup">Tiny Cup</paper-radio-button>
         </paper-radio-group>
 
+        <pokemon-dialog id="pokemon2"></pokemon-dialog>
         <pokemon-picker id="pokemon"></pokemon-picker>
+        <item-dialog id="bag2"></item-dialog>
         <item-picker id="bag"></item-picker>
         <paper-toggle-button id="toggle-practice">Practice (No time limit)</paper-toggle-button><br>
         <paper-button raised id="start-battle">Battle</paper-button>
@@ -198,10 +200,30 @@ class BattleStadium extends PolymerElement {
     if (data.settings && data.settings.pokeindex) {
       this.currentBadges.sort()
     }
-    this.$.pokemon.update(data)
-    this.$.pokemon.useFilter(TIERS.Traditional)
-    this.$.bag.update(data)
-    this.$.bag.filter('battle')
+
+    if (data.settings && data.settings.flagPicker3) {
+      this.flagPicker3 = data.settings.flagPicker3
+      this.elPokemon = this.$['preliminary'].querySelector('#pokemon2')
+      this.elBag = this.$['preliminary'].querySelector('#bag2')
+      this.$['preliminary'].querySelector('#bag').style.display = 'none'
+      this.$['preliminary'].querySelector('#pokemon').style.display = 'none'
+    } else {
+      this.elPokemon = this.$['preliminary'].querySelector('#pokemon')
+      this.elBag = this.$['preliminary'].querySelector('#bag')
+      this.$['preliminary'].querySelector('#pokemon2').style.display = 'none'
+      this.$['preliminary'].querySelector('#bag2').style.display = 'none'
+    }
+
+    this.elPokemon.update(data)
+    this.elPokemon.useFilter(TIERS.Traditional)
+    this.elBag.update(data)
+    this.elBag.filter('battle')
+    this.elPokemon.customListener = () => {
+      this.updateMsg()
+    }
+    this.elBag.customListener = () => {
+      this.updateMsg()
+    }
 
     this.$['match-reset'].style.display = 'inline-flex'
     this.$['leaderboard'].style.display = 'none'
@@ -239,23 +261,23 @@ class BattleStadium extends PolymerElement {
   }
 
   performBattle() {
-    if (!this.$.pokemon.selected) return
+    if (!this.elPokemon.selected) return
     this.$['start-battle'].disabled = true
     this.$['start-battle'].innerText = 'Sending...'
-    console.log(`Sending ${this.$.pokemon.selected}`)
+    console.log(`Sending ${this.elPokemon.selected}`)
 
     const requestData = (() => {
-      if (typeof this.$.pokemon.selected === 'string') {
+      if (typeof this.elPokemon.selected === 'string') {
         return {
-          species: [this.$.pokemon.selected],
-          heldItems: [this.$.bag.selected],
+          species: [this.elPokemon.selected],
+          heldItems: [this.elBag.selected],
           tier: this.$.tiers.selectedItem.innerText,
           practice: this.$['toggle-practice'].checked
         }
       } else {
         return {
-          species: this.$.pokemon.selected,
-          heldItems: this.$.bag.selected,
+          species: this.elPokemon.selected,
+          heldItems: this.elBag.selected,
           tier: this.$.tiers.selectedItem.innerText,
           practice: this.$['toggle-practice'].checked
         }
@@ -315,22 +337,22 @@ class BattleStadium extends PolymerElement {
   }
 
   updateMsg() {
-    if (!this.$.pokemon.selected) {
+    if (!this.elPokemon.selected) {
       this.$['picker-msg'].innerHTML = ''
       return
     }
     const pkmns = (() => {
-      if (typeof this.$.pokemon.selected === 'string') {
-        return [this.$.pokemon.selected]
+      if (typeof this.elPokemon.selected === 'string') {
+        return [this.elPokemon.selected]
       }
-      return this.$.pokemon.selected
+      return this.elPokemon.selected
     })()
     const items = (() => {
-      if (!this.$.bag.selected) return []
-      if (typeof this.$.bag.selected === 'string') {
-        return [this.$.bag.selected]
+      if (!this.elBag.selected) return []
+      if (typeof this.elBag.selected === 'string') {
+        return [this.elBag.selected]
       }
-      return this.$.bag.selected
+      return this.elBag.selected
     })()
     let html = ''
     for (let i = 0; i < pkmns.length; i++) {
@@ -427,19 +449,18 @@ class BattleStadium extends PolymerElement {
 
     this.$['tiers'].onclick = () => {
       const tier = this.$['tiers'].selected
-      this.$.pokemon.useFilter(TIERS[tier])
+      this.elPokemon.useFilter(TIERS[tier])
+      this.elPokemon.multiple = true // Emerald tier
+      this.elBag.multiple = true // Emerald tier
     }
-
-    this.$.pokemon.multiple = true // Emerald tier
-    this.$.bag.multiple = true // Emerald tier
 
     this.$['toggle-practice'].onclick = () => {
       if (this.$['toggle-practice'].checked) {
-        this.$.pokemon.multiple = true
-        this.$.bag.multiple = true
+        this.elPokemon.multiple = true
+        this.elBag.multiple = true
       } else {
-        this.$.pokemon.multiple = true // Emerald tier
-        this.$.bag.multiple = true // Emerald tier
+        this.elPokemon.multiple = true // Emerald tier
+        this.elBag.multiple = true // Emerald tier
       }
     }
 
@@ -449,13 +470,6 @@ class BattleStadium extends PolymerElement {
       this.$['pokemon'].reset()
       this.$['bag'].reset()
       this.$['start-battle'].innerText = 'Battle'
-    }
-
-    this.$.pokemon.customListener = () => {
-      this.updateMsg()
-    }
-    this.$.bag.customListener = () => {
-      this.updateMsg()
     }
 
     this.$['leaderboard-pagination'].size = 4

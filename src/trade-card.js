@@ -96,6 +96,10 @@ class TradeCard extends PolymerElement {
             Holding <b>[[entry.heldItemLabel]]</b><br>
           </template>
 
+          <template is="dom-if" if="[[entry.lookingForItem]]">
+            Seeking a <b>[[entry.lookingForItem]]</b><br>
+          </template>
+
           <paper-button disabled$="[[entry.disabled]]" class$="[[entry.classList]]" on-click="_makeTrade" raised>
             Trade
           </paper-button>
@@ -141,6 +145,8 @@ class TradeCard extends PolymerElement {
         offeringLabel: Badge.toLabel(this.entry.speciesId),
         seekingId: this.entry.lookingForId,
         seekingLabel: Badge.toLabel(this.entry.lookingForId),
+        lookingForItemId: this.entry.lookingForItem,
+        lookingForItemlabel: ITEMS[this.entry.lookingForItem].label,
       }
     }));
   }
@@ -184,8 +190,12 @@ class TradeCard extends PolymerElement {
         disambiguationImage.title = badgeId
         disambiguationImage.style.cursor = "pointer"
         disambiguationImage.style.marginRight = "24px"
-        const variant = Badge.toBadge(badgeId).variant || 0
-        disambiguationImage.style.background = BG_COLOR[variant]
+        const variant = Badge.toBadge(badgeId).variant
+        if (variant !== undefined) {
+          disambiguationImage.style.background = BG_COLOR[variant]
+        } else {
+          disambiguationImage.style.background = 'none'
+        }
         disambiguationImage.onclick = (event) => {
           document.getElementById('gts-disambiguation-text').innerHTML = 'Sending Pokemon...'
           const tradeSpeciesId = event.currentTarget.dataset.badgeId

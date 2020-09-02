@@ -109,8 +109,7 @@ class TrainerCard extends PolymerElement {
         <paper-toggle-button id="union">Enable Mystery Gift</paper-toggle-button>
         <p>
           When this is enabled, you will earn badges each week from the mailing list in addition
-          to the game. <!-- All Pokemon that have previously been available through the mailing list will be
-          added to your box. When this is disabled, those Pokemon will be removed from your box. -->
+          to the game.
         </p>
 
         <paper-toggle-button id="pokeindex">Sort by Pokedex number</paper-toggle-button>
@@ -145,8 +144,8 @@ class TrainerCard extends PolymerElement {
             Filter with Common Expression Language (Experimental)
           </paper-toggle-button>
 
-          <paper-toggle-button id="flag-picker3" style="display:none">
-            Picker dialogs
+          <paper-toggle-button id="flag-picker3">
+            Use Dialog-based pickers for items and Pokemon (Alpha)
           </paper-toggle-button>
         </p>
       </div>
@@ -312,7 +311,7 @@ class TrainerCard extends PolymerElement {
           firebase.functions().httpsCallable('npc')()
             .then(_ => {
               // Okay.
-              window.location.href = 'http://google.com'
+              window.location.href = 'http://pokemon.com'
             }).catch(() => {
               console.error('Error')
               alert('Error')
