@@ -7651,7 +7651,10 @@ export const datastore = {
         "hp": 106,
         "attack": 90,
         "defense": 130,
-        "type1": "Psychic"
+        "type1": "Psychic",
+        novelMoves: [[],
+            ['Hydro Pump', 'Signal Beam']
+        ],
     },
     "potw-250": {
         "species": "Ho-Oh",
@@ -11259,7 +11262,7 @@ export const datastore = {
             'Sandstorm', 'Sunny Day', 'Rain Dance',
         ],
         novelMoves: [[],
-            ['Energy Ball', 'Dragon Dance']
+            ['Energy Ball', 'Calm Mind']
         ],
     },
     'potw-381': {
@@ -11293,7 +11296,7 @@ export const datastore = {
             'Sandstorm', 'Sunny Day', 'Rain Dance',
         ],
         novelMoves: [[],
-            ['Thunderbolt', 'Dragon Dance']
+            ['Thunderbolt', 'Calm Mind']
         ],
     },
     'potw-382': {
@@ -11304,7 +11307,7 @@ export const datastore = {
         move: 'Water Spout',
         moveTMs: [
             'Hyper Beam', 'Giga Impact',
-            'Double-Edge',
+            'Double-Edge', 'Thunderbolt',
             'Swagger',
             'Defense Curl',
             'Mud-Slap',
@@ -11319,7 +11322,9 @@ export const datastore = {
             'Protect', 'Snore', 'Facade',
             'Calm Mind',
             'Hail', 'Rain Dance',
-        ]
+        ],
+        novelMoves: [['Blizzard', 'Signal Beam', 'Hail',],
+        ],
     },
     'potw-383': {
         species: 'Groudon',
@@ -11386,7 +11391,9 @@ export const datastore = {
             'Bulk Up',
             'Dragon Dance', 'Draco Meteor',
             'Sandstorm', 'Sunny Day', 'Rain Dance',
-        ]
+        ],
+        novelMoves: [['Thunderbolt', 'Surf'],
+        ],
     },
     'potw-385': {
         species: 'Jirachi',
