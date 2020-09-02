@@ -82,4 +82,12 @@ test('Egg moves', t => {
   // Ensure shiny Pokemon do not break
   const shinyWhismur = getEggMoveVariation('potw-295', 'potw-174', 'potw-293-shiny')
   t.is('potw-293-shiny-var2', shinyWhismur)
+
+  // Ensure var0 Pokemon cannot be passed
+  const caterpieSimple = getEggMoveVariation('potw-012-var0', 'potw-012-var0', 'potw-010')
+  t.is('potw-010', caterpieSimple)
+
+  // Ensure support moves (stored in `.moveAll` get passed along)
+  const igglybuffSing = getEggMoveVariation('potw-040-var1', 'potw-040-var1', 'potw-174')
+  t.is('potw-174-var1', igglybuffSing)
 })

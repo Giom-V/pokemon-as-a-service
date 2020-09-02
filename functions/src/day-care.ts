@@ -12,6 +12,7 @@ import { randomItem } from './utils';
 import * as P from './type-pokemon'
 import { ItemId } from './type-item';
 import { UserDoc } from './db-types';
+import { MoveId } from './type-move';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -218,19 +219,25 @@ export function getEggMoveVariation(mother: string, father: string, baby: string
   const fatherPkmn = Pkmn.get(father)
   const motherBadge = Badge.toBadge(mother)
   const fatherBadge = Badge.toBadge(father)
-  if (!motherPkmn.novelMoves || fatherBadge.variant === 0 || motherBadge.variant === 0) {
+  if (!motherPkmn.novelMoves) {
+    return baby // No variation
+  }
+  if (fatherBadge.variant === 0 || motherBadge.variant === 0) {
     // Ignore var0
     return baby // No variation
   }
   const variation = (() => {
     for (const [index, moves] of motherPkmn.novelMoves.entries()) {
       // Check each of father's moves
-      if (typeof fatherPkmn.move === 'string') {
-        if (moves.includes(fatherPkmn.move)) {
+      const fatherMoves = fatherPkmn.move as MoveId[] // Cast
+      for (const move of fatherMoves) {
+        if (moves.includes(move)) {
           return index
         }
-      } else {
-        for (const move of fatherPkmn.move) {
+      }
+      const fatherSupport = fatherPkmn.moveSupport
+      if (fatherSupport.length) {
+        for (const move of fatherSupport) {
           if (moves.includes(move)) {
             return index
           }
