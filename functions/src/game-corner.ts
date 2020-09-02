@@ -119,7 +119,8 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
       ticket = lottoDoc.data().ticket
       grandPrizes = lottoDoc.data().grandPrizes
       if (draws.includes(userId)) {
-        throw new functions.https.HttpsError('permission-denied', 'You already drew a ticket today')
+        throw new functions.https.HttpsError('permission-denied',
+          'You already drew a ticket today')
       }
     }
     return {ticket, grandPrizes, lottoDoc}
@@ -206,7 +207,11 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
     let matches = (matchCountMax >= 2) ? 1 : 0
     let sum = matchCountMax
     if (lottoDoc.exists) {
-      draws = lottoDoc.data().draws
+      const {draws} = lottoDoc.data()
+      if (draws.includes(userId)) {
+        throw new functions.https.HttpsError('permission-denied',
+          'You already drew a ticket today')
+      }
       draws.push(userId)
       matches += lottoDoc.data().matches
       sum += lottoDoc.data().sum
