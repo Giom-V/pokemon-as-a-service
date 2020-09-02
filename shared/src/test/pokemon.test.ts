@@ -34,3 +34,8 @@ test('Support moves go into secondary slot', t => {
   t.deepEqual(weezing1.move, ['Sludge Bomb', 'Flamethrower'])
   t.deepEqual(weezing1.moveSupport, ['Will-O-Wisp'])
 })
+
+test('var0 get novel moves', t => {
+  const butterfree0 = Pkmn.get(`${P.Butterfree}-var0`)
+  t.deepEqual(butterfree0.move, ['Bug Buzz', 'Wing Attack', 'Electroweb', 'Confusion'])
+})

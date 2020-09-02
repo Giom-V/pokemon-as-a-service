@@ -30,6 +30,7 @@ test('Badge.toExtraLabel', t => {
   t.is(Badge.toExtraLabel('potw-415-female'), 'Female')
   t.is(Badge.toExtraLabel('potw-201-a'), 'A')
   t.is(Badge.toExtraLabel('potw-351-sunny'), 'Sunny')
+  t.is(Badge.toExtraLabel('potw-012-var0'), '⁰')
 })
 
 test('Badge.toSimpleString', t => {
