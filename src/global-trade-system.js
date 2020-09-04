@@ -155,6 +155,9 @@ class GlobalTradeSystem extends PolymerElement {
         <input type="search" value="{{lookingForPokemon::input}}" list="available-pokemon" />
         <span class="error" hidden$="[[lookingForPokemonId]]">Pokemon cannot be found</span>
         <br>
+        Optionally request an item in return (Alpha - Must provide internal item id)
+        <input type="search" placeholder="Request an item" id="lookingforitem" />
+        <br>
         <span id="pokemon-listing" hidden$="[[!lookingForPokemonId]]">
           Trade <b>[[species]]</b> for <b>[[lookingForPokemon]]</b>
         </span><br>
@@ -363,8 +366,9 @@ class GlobalTradeSystem extends PolymerElement {
   async createListing(e) {
     const target = e.target;
     target.disabled = true;
+    const lookingforitemEl = this.$.lookingforitem
     console.log('to trade', this.$.pokemon.selected);
-    console.log('looking for', this.lookingForPokemon, this.lookingForPokemonId);
+    console.log('looking for', this.lookingForPokemon, this.lookingForPokemonId, lookingforitemEl.value);
     console.log('held item', this.$.bag.selected);
     // Send to GTS
     const listing = {
@@ -373,6 +377,9 @@ class GlobalTradeSystem extends PolymerElement {
     };
     if (this.$.bag.selected) {
       listing.heldItem = this.$.bag.selected
+    }
+    if (lookingforitemEl.value) {
+      listing.lookingorItem = lookingforitemEl.value
     }
     try {
       const res = await firebase.functions().httpsCallable('gts_upload')(listing)

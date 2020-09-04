@@ -9,6 +9,7 @@ import { tradeEvolutionsMap, ItemBasedFunction, trainerVerify, swap } from './gt
 import { ITEMS } from './items-list';
 import { ItemId } from './type-item';
 import { BadgeId } from './type-pokemon';
+import * as P from './type-pokemon'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -18,6 +19,7 @@ interface GtsQueryEntry {
   lookingForId: string
   speciesId: string
   heldItem?: string
+  lookingForItem?: string
   user: string
 }
 
@@ -48,7 +50,7 @@ const cacheRebuild = async () => {
       .get()
     const entries: GtsCache = {}
     querySnapshot.docs.forEach(doc => {
-      const {speciesId, lookingForId, heldItem, user} = doc.data() as GtsEntry
+      const {speciesId, lookingForId, heldItem, lookingForItem, user} = doc.data() as GtsEntry
       const entry = {
         speciesId,
         lookingForId,
@@ -57,8 +59,12 @@ const cacheRebuild = async () => {
       if (heldItem) {
         entry.heldItem = heldItem
       }
+      if (lookingForItem) {
+        entry.lookingForItem = lookingForItem
+      }
       entries[doc.id] = entry
     })
+    console.log('GTS cache rebuild')
     console.log('cache', JSON.stringify(entries).length, 'bytes')
     await db.collection('gts').doc('_cache').set(entries)
   } catch (e) {
@@ -69,6 +75,7 @@ const cacheRebuild = async () => {
 
 const cacheAdd = async (tradeId: string, entry: GtsQueryEntry) => {
   const cacheRef = db.collection('gts').doc('_cache')
+  console.log(`GTS cache add ${tradeId}`)
   await cacheRef.update({
     [tradeId]: entry
   })
@@ -76,6 +83,7 @@ const cacheAdd = async (tradeId: string, entry: GtsQueryEntry) => {
 
 const cacheRemove = async (tradeId: string) => {
   const cacheRef = db.collection('gts').doc('_cache')
+  console.log(`GTS cache remove ${tradeId}`)
   await cacheRef.update({
     [tradeId]: FieldValue.delete()
   })
@@ -267,7 +275,7 @@ exports.gts_history = functions.https.onCall(async (_, context) => {
 
 exports.gts_upload = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {speciesId, lookingForId, heldItem} = data
+  const {speciesId, heldItem, lookingForId, lookingForItem} = data
   if (!speciesId) {
     throw new functions.https.HttpsError('invalid-argument', `Pokemon requires a speciesId`)
   }
@@ -285,6 +293,10 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', `You cannot include a non-item ${heldItem}`)
   }
 
+  if (lookingForItem && !ITEMS[lookingForItem]) {
+    throw new functions.https.HttpsError('invalid-argument', `You cannot include a non-item ${lookingForItem}`)
+  }
+
   const activeTrades = await db.collection('gts')
     .where('completed', '==', false)
     .where('stale', '==', false)
@@ -293,6 +305,7 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     .limit(MAX_USER_TRADES)
     .get()
   if (activeTrades.docs.length >= MAX_USER_TRADES) {
+    console.error(`User already has ${MAX_USER_TRADES} - ${activeTrades.docs.map(doc => doc.id).join(',')}`)
     throw new functions.https.HttpsError('failed-precondition',
       `User already has ${MAX_USER_TRADES} open trades`)
   }
@@ -342,6 +355,9 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
 
   if (heldItem) {
     gtsEntry.heldItem = heldItem
+  }
+  if (lookingForItem) {
+    gtsEntry.lookingForItem = lookingForItem
   }
   console.debug('gtsEntry created!')
   const docRef = await db.collection('gts').add(gtsEntry)
@@ -431,7 +447,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       if (!gtsDoc.exists) {
         throw new functions.https.HttpsError('not-found', 'Trade does not exist');
       }
-      const {speciesId, completed, stale, user2, heldItem} = gtsDoc.data();
+      const {speciesId, completed, stale, user2, heldItem, lookingForItem} = gtsDoc.data();
       if (completed) {
         throw new functions.https.HttpsError('failed-precondition', 'Trade has already been done');
       }
@@ -503,7 +519,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       const sellerAdventureLog = await transaction.get(sellerRef.collection('adventureLog').doc('gts'))
 
       const merchantTradeNotes = swap(seller, merchant, merchantDoc.id, speciesId, heldItem)
-      const sellerTradeNotes = swap(merchant, seller, sellerDoc.id, lookingForId, /*tradeHeldItem*/)
+      const sellerTradeNotes = swap(merchant, seller, sellerDoc.id, lookingForId, lookingForItem)
 
       if (merchantTradeNotes.html) {
         html += merchantTradeNotes.html
@@ -613,10 +629,10 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
   }
 });
 
-exports.gts_prune_stale_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async (_) => {
-  const now = new Date()
-  const pruneDate = new Date(now.getTime() - 1000 * 60 * 60 * 24 * 7 * 1.5) // 1.5 weeks
-  const pruneDateFar = new Date(now.getTime() - 1000 * 60 * 60 * 24 * 7 * 4) // 4 weeks
+exports.gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onRun(async (_) => {
+  const now = Date.now()
+  const pruneDate = new Date(now - 1000 * 60 * 60 * 24 * 10.5) // 10.5 days
+  const pruneDateFar = new Date(now - 1000 * 60 * 60 * 24 * 12) // 12 days
   const staleGtsDocs = await db.collection('gts')
     .where('timestampInitiated', '<', pruneDate)
     .where('timestampInitiated', '>', pruneDateFar)
@@ -649,17 +665,6 @@ exports.gts_prune_stale_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(as
     if (!ldap) {
       console.warn('User', user, 'does not have an LDAP')
       continue // User has no email address?
-    }
-
-    if (heldItem) {
-      // Recover held item
-      const { items } = userDoc.data()
-      if (items[heldItem]) {
-        items[heldItem]++
-      } else {
-        items[heldItem] = 1
-      }
-      await userDoc.ref.update({ items })
     }
 
     // Email the user
@@ -720,8 +725,11 @@ exports.gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async 
   const userDoc = await db.collection('users').doc('npc-joey').get()
   const user = userDoc.data() as UserDoc
   const potentialTrades = [{
-    speciesId: 'potw-067',
-    lookingForId: 'potw-064'
+    speciesId: P.Machoke,
+    lookingForId: P.Kadabra,
+  }, {
+    speciesId: P.Graveler,
+    lookingForId: P.Machoke,
   }]
   const trade = randomItem(potentialTrades)
   user.currentBadges.push(trade.speciesId)
