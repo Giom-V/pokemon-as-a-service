@@ -39,7 +39,8 @@ import { Badge } from './badge';
 import {PokemonDoc} from './pokemon'
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
-import { UserDoc, LocationDoc, WeatherType, RegionType, TerrainType } from './db-types';
+import { UserDoc } from './db-types';
+import { Location, WeatherType, RegionType, TerrainType } from './locations-list'
 import {
   SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, RED_ORB, BLUE_ORB, GLOBAL_QUEST_DATE,
 } from './quests';
@@ -58,6 +59,7 @@ import {PokemonQuestArgs} from './dowsing-machine.utils'
 import { violatesSpeciesClause, violatesRoomSize } from './battle-raid.utils';
 import { ITEMS } from './items-list';
 import { captureDeoxys } from './secret-quests';
+import { getLocation } from './location';
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 const allSettled = require('promise.allsettled');
@@ -331,7 +333,7 @@ function captureLatios(args: PokemonQuestArgs) {
   return undefined
 }
 
-const getRaidBoss = (rating: number, location: LocationDoc, charms: string[], questArgs: PokemonQuestArgs): RaidBoss => {
+const getRaidBoss = (rating: number, location: Location, charms: string[], questArgs: PokemonQuestArgs): RaidBoss => {
   const allBosses = [...bosses[rating]]
   const johto = charms.includes(CATCH_CHARM_RBY)
   const hoenn = charms.includes(CATCH_CHARM_GSC)
@@ -413,8 +415,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
 
   // Get player current location
   const hostLocation = hostData.location || 'US-MTV'
-  const locationDoc = await db.collection('locations').doc(hostLocation).get()
-  const location = locationDoc.data() as LocationDoc
+  const location = await getLocation(hostLocation)
   // Check eligibility
   const {lastPokeball} = hostData
   const userJoin = (() => {
@@ -598,8 +599,7 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
   // Get player current location
   const hostData = user.data() as UserDoc
   const hostLocation = hostData.location || 'US-MTV'
-  const locationDoc = await db.collection('locations').doc(hostLocation).get()
-  const location = locationDoc.data() as LocationDoc
+  const location = await getLocation(hostLocation)
   location.forecast = locationWeather // Static weather
   // Check eligibility
   const {lastPokeball} = hostData
@@ -703,8 +703,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   if (bossConstraints[raid.boss]) {
     // Check eligibility
     const {lastPokeball} = user
-    const locationDoc = await db.collection('locations').doc(raid.location).get()
-    const location = locationDoc.data() as LocationDoc
+    const location = await getLocation(raid.location)
     const userJoin = (() => {
       if (lastPokeball['toMillis']) {
         return lastPokeball['toMillis']()

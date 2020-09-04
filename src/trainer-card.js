@@ -11,6 +11,7 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './sprites.js';
+import { getForecasts } from './utils.js';
 
 const DEFAULT_LOCATION = 'US-MTV'
 
@@ -188,23 +189,18 @@ class TrainerCard extends PolymerElement {
 
     // Populate dropdown menu
     if (!this.locations.length) {
-      firebase.functions().httpsCallable('location_list')()
-        .then(res => {
-          this.locations = res.data.locations
-          this.season = res.data.season
-          this.eventsString = Object.entries(res.data.events)
-            .filter(([k, v]) => v)
-            .map(([k, v]) => k)
-            .join(', ')
-          // Populate user selection
-          this.locations.forEach((loc, index) => {
-            if (loc.key === this.userLocation) {
-              console.log('Synced!', loc.key, this.userLocation, index, this.locations[index])
-              this.$['user-location-lb'].selected = index
-              this.showWeather()
-            }
-          })
-        })
+      const locationsList = await getForecasts(firebase)
+      this.locations = locationsList.locations
+      this.season = locationsList.season
+      this.eventsString = locationsList.eventsString
+      // Populate user selection
+      this.locations.forEach((loc, index) => {
+        if (loc.key === this.userLocation) {
+          this.$['user-location-lb'].selected = index
+          this.showWeather()
+        }
+      })
+
       // Add handlers
       this.$['user-location-lb'].addEventListener('tap', () => {
         this.$['user-location-weather'].innerHTML = 'Traveling...'

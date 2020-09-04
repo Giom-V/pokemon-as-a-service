@@ -1,16 +1,16 @@
-import { LocationDoc } from "../db-types";
+import { Location } from "../locations-list";
 import test from "ava";
 
-export const PLACEHOLDER_SANDSTORM: LocationDoc = {
+export const PLACEHOLDER_SANDSTORM: Location = {
   feebas: false,
   forecast: 'Sandstorm',
   label: 'Placeholder',
   region: 'Asia', terrain: 'Bay',
   regice: false, regirock: false, registeel: false,
-  weatherSpring: new Map(),
-  weatherSummer: new Map(),
-  weatherAutumn: new Map(),
-  weatherWinter: new Map(),
+  weatherSpring: {},
+  weatherSummer: {},
+  weatherAutumn: {},
+  weatherWinter: {},
 }
 
 test('Placeholder', t => {

@@ -1,6 +1,6 @@
-import { UserDoc, LocationDoc } from "./db-types";
+import { UserDoc } from "./db-types";
 import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from "./quests";
-import { season, location_cron, hemiNorth, hemiSouth } from "./location";
+import { season, hemiNorth, hemiSouth } from "./location";
 import { BadgeId } from "./type-pokemon";
 import * as P from './type-pokemon'
 import { SHINY_LIST } from "./shiny";
@@ -8,6 +8,7 @@ import { Badge } from "./badge";
 import { RELEASE_ULTRA } from "./collection";
 import {ItemId} from './type-item'
 import { RED_ORB, BLUE_ORB } from "./quests";
+import { Location } from './locations-list'
 
 const nop = () => ''
 
@@ -29,7 +30,7 @@ const enableRse = (user: UserDoc) => {
   return user.hiddenItemsFound.includes(CATCH_CHARM_GSC)
 }
 
-const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => {
+const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
   const list: BadgeId[] = [
@@ -187,7 +188,7 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: LocationDoc) => 
   }
 }
 
-const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
+const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
   const list: BadgeId[] = [
@@ -402,7 +403,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: LocationDoc) => {
   }
 }
 
-const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
+const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
   const list: BadgeId[] = [
@@ -596,7 +597,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: LocationDoc) => {
   }
 }
 
-const ENCOUNTERS_LEGENDARY = (user: UserDoc, now: Date, location?: LocationDoc) => {
+const ENCOUNTERS_LEGENDARY = (user: UserDoc, now: Date, location?: Location) => {
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
   const list: BadgeId[] = [
@@ -854,7 +855,7 @@ const ENCOUNTERS_YELLOW_APRICORN = (user) => {
 }
 
 // Competition ball
-const ENCOUNTERS_BUG_CATCHING = (_, now: Date, location?: LocationDoc) => {
+const ENCOUNTERS_BUG_CATCHING = (_, now: Date, location?: Location) => {
   const list: BadgeId[] = [
     'potw-010', // Caterpie
     'potw-011', // Metapod
@@ -991,7 +992,7 @@ const ENCOUNTERS_NEST = () => {
   }
 }
 
-const ENCOUNTERS_NET = (_, __, location?: LocationDoc) => {
+const ENCOUNTERS_NET = (_, __, location?: Location) => {
   const list: BadgeId[] = [
     'potw-204', // Pineco
     'potw-266', // Silcoon
@@ -1026,13 +1027,13 @@ const ENCOUNTERS_NET = (_, __, location?: LocationDoc) => {
 }
 
 interface EncounterTable {
-  [key: string]: (user: UserDoc, time: Date, location?: LocationDoc) => Encounter
+  [key: string]: (user: UserDoc, time: Date, location?: Location) => Encounter
 }
 
 interface Encounter {
   shinyMultipler: number
   list: BadgeId[]
-  guaranteedItem: (species: string, time: Date, location?: LocationDoc) => (ItemId | string)
+  guaranteedItem: (species: string, time: Date, location?: Location) => (ItemId | string)
 }
 
 export const ENCOUNTERS: EncounterTable = {

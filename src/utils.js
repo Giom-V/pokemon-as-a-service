@@ -125,3 +125,36 @@ export function ItemEntries(obj) {
   const sortedLabels = Object.keys(itemLabelMap).sort()
   return sortedLabels.map(label => [itemLabelMap[label], obj[itemLabelMap[label]]])
 }
+
+const DAY = 1000 * 60 * 60 * 24
+
+const lastDayTimestamp = () => {
+  return Date.now() - Date.now() % DAY
+}
+
+const locationCache = {
+  lastDay: 0,
+  forecasts: {},
+  eventsString: '',
+  season: 'Spring'
+}
+
+export async function getForecasts(firebase) {
+  if (locationCache.lastDay === lastDayTimestamp()) {
+    // Check cache
+    if (locationCache) {
+      return locationCache
+    }
+  }
+  // Refresh cached data
+  const locationsList = await firebase.functions().httpsCallable('location_list')()
+  const {locations, season, events} = locationsList.data
+  locationCache.forecasts = locations
+  locationCache.season = season
+  locationCache.eventsString = Object.entries(events)
+    .filter(([k, v]) => v)
+    .map(([k, v]) => k)
+    .join(', ')
+  locationCache.lastDay = lastDayTimestamp()
+  return locationCache
+}

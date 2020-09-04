@@ -16,6 +16,8 @@ import * as Sprite from './sprites.js'
 import { BATTLE_TIERS } from './battle-tiers.js'
 import { ITEMS } from './items-list.js';
 import { RED_ORB, BLUE_ORB } from './quests.js';
+import { getForecasts } from './utils'
+import { Globe } from './locations-list'
 
 const TIERS = BATTLE_TIERS
 
@@ -124,12 +126,10 @@ class BattleStadium extends PolymerElement {
             eligible Pokemon may change. At some point we should make this list available.
         </p>
 
-        <template is="dom-if" if="[[userLocation]]">
-          <p>
-            You are currently in <b>[[locationsLabel]]</b>.
-            The weather is <b>[[locationsForecast]]</b>.<br>
-          </p>
-        </template>
+        <p>
+          You are currently in <b>[[locationsLabel]]</b>.
+          The weather is <b>[[locationsForecast]]</b>.<br>
+        </p>
 
         <paper-radio-group selected="Traditional" id="tiers">
           <paper-radio-button name="Traditional">Traditional</paper-radio-button>
@@ -193,7 +193,7 @@ class BattleStadium extends PolymerElement {
     `;
   }
 
-  updatePokemon(data) {
+  async updatePokemon(data) {
     this.currentBadges = data.currentBadges;
     this.items = data.items;
 
@@ -231,33 +231,13 @@ class BattleStadium extends PolymerElement {
     this.$['my-record'].style.display = 'inline-block'
 
     // Locations
-    if (document.querySelector('my-app').$['page-trainer'].locations &&
-        document.querySelector('my-app').$['page-trainer'].locations.length) {
-      // Get locations already loaded locally
-      this.locations = document.querySelector('my-app').$['page-trainer'].locations
-      this.userLocation = document.querySelector('my-app').$['page-trainer'].userLocation
-      this.currentLocation = this.locations.filter(loc => loc.key === this.userLocation)[0]
-      this.locationsLabel = this.currentLocation.label
-      this.locationsForecast = this.currentLocation.forecast
-      this.season = document.querySelector('my-app').$['page-trainer'].season
-      this.eventsString = document.querySelector('my-app').$['page-trainer'].eventsString
-      this.set('locations', this.locations)
-    } else if (this.locations === undefined) {
-      // Do it manually
-      firebase.functions().httpsCallable('location_list')().then(res => {
-        this.locations = res.data.locations
-        this.userLocation = data.location
-        this.currentLocation = this.locations.filter(loc => loc.key === this.userLocation)[0]
-        this.locationsLabel = this.currentLocation.label
-        this.locationsForecast = this.currentLocation.forecast
-        this.season = res.data.season
-        this.eventsString = Object.entries(res.data.events)
-          .filter(([k, v]) => v)
-          .map(([k, v]) => k)
-          .join(', ')
-        this.set('locations', this.locations)
-      })
-    }
+    const {location} = data
+    this.userLocation = location || 'US-MTV'
+    const locationList = await getForecasts(firebase)
+    this.locationsLabel = Globe[this.userLocation].label
+    this.locationsForecast = locationList.forecasts[this.userLocation].forecast
+    this.season = locationList.season
+    this.eventsString = locationList.eventsString
   }
 
   performBattle() {

@@ -24,10 +24,11 @@ import { SHINY_LIST } from './shiny';
 import { Badge } from './badge';
 import { ITEMS } from './items-list'
 import { captureKyogre, captureGroudon, captureRayquaza, captureJirachi, captureDeoxys, captureRegice, captureRegirock, captureRegisteel } from './secret-quests'
-import { LocationDoc, UserDoc } from './db-types'
 import { ItemId } from './type-item'
 import * as P from './type-pokemon'
 import { captureMewtwo, PokemonQuestArgs, OptCapt, oneWeekAgo } from './dowsing-machine.utils'
+import { getLocation } from './location'
+import { Location } from './locations-list'
 
 
 const db = admin.firestore()
@@ -215,10 +216,10 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     })()
     const locationDoc = await (async () => {
       if (location) {
-        return (await db.collection('locations').doc(location).get()).data()
+        return await getLocation(location)
       }
-      return (await db.collection('locations').doc('US-MTV').get()).data()
-    })() as LocationDoc
+      return await getLocation('US-MTV')
+    })() as Location
 
     const questArgs: PokemonQuestArgs = {
       userJoinedDate: userJoin,

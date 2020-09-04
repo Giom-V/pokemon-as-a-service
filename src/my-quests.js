@@ -14,6 +14,8 @@ import * as Sprite from './sprites.js';
 import * as Q from './quests'
 import * as Pkmn from './pokemon'
 import * as R from './research'
+import { getForecasts } from './utils'
+import { Globe } from './locations-list.js';
 
 class MyQuests extends PolymerElement {
   static get template() {
@@ -217,21 +219,12 @@ class MyQuests extends PolymerElement {
     return badge
   }
 
-  postWeather() {
-    if (document.querySelector('my-app').$['page-trainer'].locations &&
-        document.querySelector('my-app').$['page-trainer'].locations.length) {
-      // Get locations already loaded locally
-      this.locations = document.querySelector('my-app').$['page-trainer'].locations
-      this.interestingLocations = this.locations.filter(location => location.forecast !== 'Sunny')
-      this.locationRefresh()
-    } else if (this.locations === undefined) {
-      // Do it manually
-      firebase.functions().httpsCallable('location_list')().then(res => {
-        this.locations = res.data.locations
-        this.interestingLocations = this.locations.filter(location => location.forecast !== 'Sunny')
-        this.locationRefresh()
-      })
-    }
+  async postWeather() {
+    const locationList = await getForecasts(firebase)
+    this.interestingLocations = Object.entries(locationList.forecasts)
+      .map(([locId, locData]) => ({...locData, label: Globe[locId].label}))
+      .filter(location => location.forecast !== 'Sunny')
+    this.locationRefresh()
   }
 
   locationRefresh() {

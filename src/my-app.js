@@ -682,27 +682,15 @@ class MyApp extends PolymerElement {
     switch (style) {
       case 'location': {
         await db.collection('locations').doc('US-MTV').set({
-          label: 'Mountain View',
-          terrain: 'Bay',
-          region: 'North America',
           forecast: 'Sunny',
-          weatherSpring: {},
-          weatherSummer: {},
-          weatherAutumn: {},
-          weatherWinter: {},
+          feebas: true,
+          regice: true,
+          regirock: true,
+          registeel: true,
         })
         await db.collection('locations').doc('_forecasts').set({
           'US-MTV': {
-            label: 'Mountain View',
-            terrain: 'Bay',
-            region: 'North America',
             forecast: 'Sunny',
-            weather: {
-              spring: {},
-              summer: {},
-              autumn: {},
-              winter: {}
-            }
           }
         })
         break;

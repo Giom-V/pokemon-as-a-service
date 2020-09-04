@@ -1,8 +1,8 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { LocationDoc, WeatherType, RegionType } from './db-types'
 import { moonstoneEvent, bugcatchingContest } from './encounter'
 import { randomItem } from './utils'
+import { Location, WeatherType, RegionType, Globe } from './locations-list'
 
 const db = admin.firestore()
 
@@ -32,7 +32,44 @@ export const hemiSouth: RegionType[] = [
   'Australia / New Zealand'
 ]
 
-function getForecast(stats: {[weather: string]: number}): WeatherType {
+const DAY = 1000 * 60 * 60 * 24
+
+const lastDayTimestamp = () => {
+  return Date.now() - Date.now() % DAY
+}
+
+interface ILocationCache {
+  lastDay: number
+  forecasts: {[locId: string]: Location}
+}
+
+const locationCache: ILocationCache = {
+  lastDay: 0,
+  forecasts: {}
+}
+
+export const getLocation = async (locId: string): Promise<Location> => {
+  const staticData = Globe[locId]
+  if (locationCache.lastDay === lastDayTimestamp()) {
+    // Check cache
+    if (locationCache.forecasts[locId]) {
+      return {...staticData, ...locationCache.forecasts[locId]} as Location
+    }
+  }
+  // Refresh cached data
+  const location = await db.collection('locations').doc(locId).get()
+  const locData = location.data() as Location
+  locationCache.forecasts[locId] = locData
+  locationCache.lastDay = lastDayTimestamp()
+  return {...staticData, ...locData} as Location
+}
+
+export const getForecast = async (locId: string): Promise<WeatherType> => {
+  const location = await getLocation(locId)
+  return location.forecast
+}
+
+const genForecast = (stats: {[weather: string]: number}): WeatherType => {
   // Iterate through every potential weather.
   // If a weather is not defined at all for that season, it should
   // not throw an issue and should never happen.
@@ -52,7 +89,7 @@ function getForecast(stats: {[weather: string]: number}): WeatherType {
 // Run every night overnight (3am)
 export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(async (_) => {
   // Get all locations
-  const locations = await db.collection('locations').get()
+  const locations = Object.entries(Globe)
   const locationDocPromises: Promise<any>[] = []
   const todaySeason = season(new Date())
   const locationMap = {}
@@ -61,37 +98,27 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   const sandstormLocations = []
   const snowLocations = []
 
-  console.log(`Process ${locations.docs.length} weathers during ${todaySeason}`)
+  console.log(`Process ${locations.length} weathers during ${todaySeason}`)
   // For each weather, compute its forecast
-  locations.docs.forEach(locDoc => {
-    if (locDoc.id === '_forecasts') return
-    const location = locDoc.data() as LocationDoc
+  locations.forEach(([locId, locDoc]) => {
+    if (locId === '_forecasts') return
+    const location = locDoc as Location
+    locationCache.forecasts[locId] = {...location}
     // Potential weather for today
     const weatherMap = location[`weather${todaySeason}`]
     // Weather prediction
-    const forecast = getForecast(weatherMap)
+    const forecast = genForecast(weatherMap)
     if (forecast === 'Thunderstorm') {
-      thunderstormLocations.push(locDoc.id)
+      thunderstormLocations.push(locId)
     }
     if (forecast === 'Sandstorm') {
-      sandstormLocations.push(locDoc.id)
+      sandstormLocations.push(locId)
     }
     if (forecast === 'Snow') {
-      snowLocations.push(locDoc.id)
+      snowLocations.push(locId)
     }
-    console.log(locDoc.id, forecast)
-    locationMap[locDoc.id] = {
-      label: location.label,
-      terrain: location.terrain,
-      region: location.region,
-      forecast,
-      weather: {
-        spring: location.weatherSpring,
-        summer: location.weatherSummer,
-        autumn: location.weatherAutumn,
-        winter: location.weatherWinter,
-      }
-    }
+    console.log(locId, forecast)
+    locationMap[locId] = { forecast }
   })
 
   const feebasLocation = randomItem(thunderstormLocations)
@@ -102,6 +129,13 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
     // Apply additional logic for niche events
     // Update document
     const {forecast} = locData as {forecast: WeatherType}
+
+    locationCache.forecasts[locId].forecast = forecast
+    locationCache.forecasts[locId].feebas = locId === feebasLocation,
+    locationCache.forecasts[locId].registeel = locId === registeelLocation,
+    locationCache.forecasts[locId].regirock = locId === regirockLocation,
+    locationCache.forecasts[locId].regice = locId === regiceLocation,
+
     locationDocPromises.push(
       db.collection('locations').doc(locId).update({
         forecast,
@@ -122,9 +156,18 @@ export const location_list = functions.https.onCall(async (_, context) => {
     throw new functions.https.HttpsError('not-found', 'Not found')
   }
 
-  const locations = await db.collection('locations').doc('_forecasts').get()
-  const data = locations.data()
+  const forecasts = await db.collection('locations').doc('_forecasts').get()
+  const data = forecasts.data()
   const keys = Object.keys(data).sort()
+  const locations = {}
+  keys.forEach(key => {
+    locations[key] = {
+      forecast: data[key],
+      terrain: Globe[key].terrain,
+      region: Globe[key].region,
+      label: Globe[key].label,
+    }
+  })
   console.log('Ordered keys', keys)
   return {
     season: season(new Date()),
@@ -133,9 +176,6 @@ export const location_list = functions.https.onCall(async (_, context) => {
       'Clefairy dancing': moonstoneEvent(),
       'Happy Friday': new Date().getDay() === 5,
     },
-    locations: keys.map(key => {
-      const loc = data[key]
-      return { key, ...loc }
-    })
+    locations: keys.map(key => )
   }
 })

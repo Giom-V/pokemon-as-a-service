@@ -13,6 +13,8 @@ import './shared-styles.js';
 import * as Sprite from './sprites.js';
 import { SHINY_LIST } from './shiny';
 import { ITEMS } from './items-list.js';
+import { getForecasts } from './utils.js';
+import { Globe } from './locations-list'
 
 // See functions/src/game-config.ts
 const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
@@ -109,16 +111,14 @@ class PokeEncounters extends PolymerElement {
           <img src="[[hasCatchGsc]]" title="GSC Catching Charm" />
         </template>
 
-        <template is="dom-if" if="[[userLocation]]">
-          <p>
-            You are currently in <b>[[locationsLabel]]</b>.
-            The weather is <b>[[locationsForecast]]</b>.<br>
-            <small>It is currently <i>[[season]]</i>.</small>
-            <template is="dom-if" if="[[eventsString]]">
-              <small>There are some events nearby: <i>[[eventsString]]</i></small> 
-            </template>
-          </p>
-        </template>
+        <p>
+          You are currently in <b>[[locationsLabel]]</b>.
+          The weather is <b>[[locationsForecast]]</b>.<br>
+          <small>It is currently <i>[[season]]</i>.</small>
+          <template is="dom-if" if="[[eventsString]]">
+            <small>There are some events nearby: <i>[[eventsString]]</i></small> 
+          </template>
+        </p>
 
         <div id="items-balls">
           <template is="dom-repeat" items="{{balls}}">
@@ -200,34 +200,14 @@ class PokeEncounters extends PolymerElement {
     }
   }
 
-  updatePokemon(userData) {
-    if (document.querySelector('my-app').$['page-trainer'].locations &&
-        document.querySelector('my-app').$['page-trainer'].locations.length) {
-      // Get locations already loaded locally
-      this.locations = document.querySelector('my-app').$['page-trainer'].locations
-      this.userLocation = document.querySelector('my-app').$['page-trainer'].userLocation
-      this.currentLocation = this.locations.filter(loc => loc.key === this.userLocation)[0]
-      this.locationsLabel = this.currentLocation.label
-      this.locationsForecast = this.currentLocation.forecast
-      this.season = document.querySelector('my-app').$['page-trainer'].season
-      this.eventsString = document.querySelector('my-app').$['page-trainer'].eventsString
-      this.set('locations', this.locations)
-    } else if (this.locations === undefined) {
-      // Do it manually
-      firebase.functions().httpsCallable('location_list')().then(res => {
-        this.locations = res.data.locations
-        this.userLocation = userData.location
-        this.currentLocation = this.locations.filter(loc => loc.key === this.userLocation)[0]
-        this.locationsLabel = this.currentLocation.label
-        this.locationsForecast = this.currentLocation.forecast
-        this.season = res.data.season
-        this.eventsString = Object.entries(res.data.events)
-          .filter(([k, v]) => v)
-          .map(([k, v]) => k)
-          .join(', ')
-        this.set('locations', this.locations)
-      })
-    }
+  async updatePokemon(userData) {
+    const {location} = userData
+    this.userLocation = location || 'US-MTV'
+    const locationList = await getForecasts(firebase)
+    this.locationsLabel = Globe[this.userLocation].label
+    this.locationsForecast = locationList.forecasts[this.userLocation].forecast
+    this.season = locationList.season
+    this.eventsString = locationList.eventsString
   }
 
   readyPokeball(event) {

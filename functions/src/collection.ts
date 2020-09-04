@@ -4,7 +4,7 @@ import { Badge } from './badge';
 import * as Utils from './utils';
 import * as Sprite from './sprites';
 import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS_5, HOLD_ITEMS_15, } from './encounter'
-import { UserDoc, ReleasedDoc, LocationDoc } from './db-types';
+import { UserDoc, ReleasedDoc } from './db-types';
 import { gameConfigLoad } from './game-config';
 import { SHINY_LIST } from './shiny';
 import * as Pkmn from './pokemon'
@@ -12,6 +12,7 @@ import { BadgeId } from './type-pokemon';
 import * as P from './type-pokemon'
 import { accomodateResearch } from './research-quests';
 import { ItemId } from './type-item';
+import { getLocation } from './location';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -117,8 +118,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
   
     const location = await (async () => {
       if (user.location) {
-        const doc = await db.collection('locations').doc(user.location).get()
-        return doc.data() as LocationDoc
+        return getLocation(location)
       }
       return undefined
     })()

@@ -1,6 +1,6 @@
 import { Pokemon, Log, newLog, logDamage, Move } from "./types";
 import { Type } from "../pokemon";
-import { WeatherType } from "../db-types";
+import { WeatherType } from "../locations-list";
 
 const nop = () => { return { msg: [] }}
 

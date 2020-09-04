@@ -1,4 +1,4 @@
-import { LocationDoc } from "./db-types"
+import { Location } from "./locations-list"
 import { BadgeId } from "./type-pokemon"
 import * as P from './type-pokemon'
 import { ItemId } from "./type-item"
@@ -12,7 +12,7 @@ export interface OptCapt {
 
 export interface PokemonQuestArgs {
   userJoinedDate: number // Timestamp
-  location: LocationDoc
+  location: Location
   currentBadges: BadgeId[]
   items: {[item in ItemId]?: number}
   hiddenItemsFound: string[]

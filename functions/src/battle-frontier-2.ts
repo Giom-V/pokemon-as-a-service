@@ -3,6 +3,16 @@ import { Log, newLog, logDamage,
 } from './battle/types'
 import {PokemonDoc} from './pokemon'
 import {ItemId} from './type-item'
+import * as Utils from './utils'
+import { typeMatchup } from './battle/matchup'
+import { Movepool, getCondition } from './battle/movepool'
+import { Inventory } from './battle/inventory'
+import { BATTLE_TIERS } from './battle-tiers'
+import { _objectWithOptions } from 'firebase-functions/lib/providers/storage'
+import { UserDoc } from './db-types'
+import { Weathers } from './battle/weather'
+import { BadgeId } from './type-pokemon'
+import { STADIUM_REWARDS } from './game-config'
 
 interface CriticalHit extends Log {
   crit: boolean
@@ -936,8 +946,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     if (!location) {
       return 'Cloudy'
     }
-    const locationDoc = await db.collection('locations').doc(location).get()
-    const {forecast} = locationDoc.data()
+    const forecast = await getForecast(location)
     return forecast
   })()
 
@@ -1088,6 +1097,8 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
 })
 
 import * as Sprite from './sprites'
+import { WeatherType } from './locations-list'
+import { getForecast } from './location'
 exports.battle_stadium_history = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
   const userSnapshot = await db.collection('users').doc(userId).get()
@@ -1172,20 +1183,6 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
   }
 })
 
-import * as Utils from './utils'
-import { typeMatchup } from './battle/matchup'
-import { Movepool, getCondition } from './battle/movepool'
-import { Inventory } from './battle/inventory'
-import { BATTLE_TIERS } from './battle-tiers'
-import { _objectWithOptions } from 'firebase-functions/lib/providers/storage'
-import { UserDoc, WeatherType } from './db-types'
-import { User } from 'actions-on-google/dist/service/actionssdk/conversation/user'
-import { Weathers } from './battle/weather'
-import { GLOBAL_QUESTS } from './quests'
-import { ITEMS } from './items-list'
-import { BadgeId } from './type-pokemon'
-import { MoveId } from './type-move'
-import { STADIUM_REWARDS } from './game-config'
 exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, response) => {
   Utils.middleware(response)
   const leaderboards = await db.collection('battleStadium').doc('record').get()
