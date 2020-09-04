@@ -123,6 +123,16 @@ class DayCare extends PolymerElement {
       this.elBag = this.$['my-collection'].querySelector('#bag2')
       this.$['my-collection'].querySelector('#bag').style.display = 'none'
       this.$['my-collection'].querySelector('#pokemon').style.display = 'none'
+      this.elPokemon.customClick = (id) => {
+        this.selection = Badge.toLabel(id)
+      }
+      this.elBag.customClick = (id) => {
+        if (id) {
+          this.heldItem = `with ${ITEMS[id].label}`
+        } else {
+          this.heldItem = ''
+        }
+      }
     } else {
       this.elPokemon = this.$['my-collection'].querySelector('#pokemon')
       this.elBag = this.$['my-collection'].querySelector('#bag')
@@ -130,18 +140,8 @@ class DayCare extends PolymerElement {
       this.$['my-collection'].querySelector('#bag2').style.display = 'none'
     }
     this.elPokemon.update(data)
-    this.elPokemon.customClick = (id) => {
-      this.selection = Badge.toLabel(id)
-    }
     this.elBag.update(data)
     this.elBag.filter('daycare')
-    this.elBag.customClick = (id) => {
-      if (id) {
-        this.heldItem = `with ${ITEMS[id].label}`
-      } else {
-        this.heldItem = ''
-      }
-    }
   }
 
   async ready() {
