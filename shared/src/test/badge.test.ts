@@ -6,7 +6,9 @@ const expected = {
   'potw-012': {id: 12, form: '', gender: '', shiny: false},
   'potw-012-shiny': {id: 12, form: '', gender: '', shiny: true},
   'potw-201-a': {id: 201, form: 'a', gender: '', shiny: false},
-  'potw-415-female': {id: 415, form: '', gender: 'female', shiny: false}
+  'potw-415-female': {id: 415, form: '', gender: 'female', shiny: false},
+  'potw-004-var0': {id: 4, form: '', gender: '', shiny: false, variant: 0},
+  'potw-007-var1': {id: 7, form: '', gender: '', shiny: false, variant: 1},
 }
 test('Deserialize correctly', t => {
   for (const badgeId of Object.keys(expected)) {

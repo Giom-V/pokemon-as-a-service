@@ -76,7 +76,7 @@ export class Badge implements IBadge {
       + (badge.form ? `-${badge.form}` : '')
       + (badge.gender ? `-${badge.gender}` : '')
       + (badge.shiny ? `-shiny` : '')
-      + (badge.variant ? `-var${badge.variant}` : '')
+      + (badge.variant !== undefined ? `-var${badge.variant}` : '')
   }
 
   static toSprite(id: string) {
@@ -124,7 +124,7 @@ export class Badge implements IBadge {
       if (species.form.length > 0 && species.form !== badge.form) {
         return
       }
-      if (species.variant && species.variant !== badge.variant) {
+      if (species.variant !== undefined && species.variant !== badge.variant) {
         return
       }
       if (species.id === badge.id && species.shiny === badge.shiny) {
