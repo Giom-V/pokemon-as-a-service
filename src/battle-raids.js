@@ -460,7 +460,9 @@ class BattleRaids extends PolymerElement {
         </template>
 
         <span>Species Clause is <b>ON</b></span>
+        <pokemon-dialog id="pokemon2"></pokemon-dialog>
         <pokemon-picker id="pokemon"></pokemon-picker>
+        <item-dialog id="bag2"></item-dialog>
         <item-picker id="bag"></item-picker>
         <paper-toggle-button id="ready">Ready</paper-toggle-button>
         <paper-button raised id="raid-select">Select</paper-button><br>
@@ -516,30 +518,50 @@ class BattleRaids extends PolymerElement {
       this.lastRaidDate = data.lastRaidDate
       this.lastRaidDateStr = new Date(data.lastRaidDate).toLocaleString()
     }
-    this.$.pokemon.update(data)
-    this.$.bag.update(data)
-    this.$.bag.filter('battle')
+
+    if (data.settings && data.settings.flagPicker3) {
+      this.flagPicker3 = data.settings.flagPicker3
+      this.elPokemon = this.$['join'].querySelector('#pokemon2')
+      this.elBag = this.$['join'].querySelector('#bag2')
+      this.$['join'].querySelector('#bag').style.display = 'none'
+      this.$['join'].querySelector('#pokemon').style.display = 'none'
+    } else {
+      this.elPokemon = this.$['join'].querySelector('#pokemon')
+      this.elBag = this.$['join'].querySelector('#bag')
+      this.$['join'].querySelector('#pokemon2').style.display = 'none'
+      this.$['join'].querySelector('#bag2').style.display = 'none'
+    }
+
+    this.elPokemon.update(data)
+    this.elBag.update(data)
+    this.elBag.filter('battle')
+    this.elPokemon.customListener = () => {
+      this.updateMsg()
+    }
+    this.elBag.customListener = () => {
+      this.updateMsg()
+    }
 
     this.$['raid-reset'].style.display = 'inline-flex'
   }
 
   updateMsg() {
-    if (!this.$.pokemon.selected) {
+    if (!this.elPokemon.selected) {
       this.$['picker-msg'].innerHTML = ''
       return
     }
     const pkmns = (() => {
-      if (typeof this.$.pokemon.selected === 'string') {
-        return [this.$.pokemon.selected]
+      if (typeof this.elPokemon.selected === 'string') {
+        return [this.elPokemon.selected]
       }
-      return this.$.pokemon.selected
+      return this.elPokemon.selected
     })()
     const items = (() => {
-      if (!this.$.bag.selected) return []
-      if (typeof this.$.bag.selected === 'string') {
-        return [this.$.bag.selected]
+      if (!this.elBag.selected) return []
+      if (typeof this.elBag.selected === 'string') {
+        return [this.elBag.selected]
       }
-      return this.$.bag.selected
+      return this.elBag.selected
     })()
     let html = ''
     for (let i = 0; i < pkmns.length; i++) {
@@ -853,8 +875,8 @@ class BattleRaids extends PolymerElement {
           return toggled
         })()
         await firebase.functions().httpsCallable('raid_select')({
-          species: this.$.pokemon.selected,
-          item: this.$.bag.selected,
+          species: this.elPokemon.selected,
+          item: this.elBag.selected,
           ready,
           raidId: this.raidId
         })
@@ -1054,13 +1076,6 @@ class BattleRaids extends PolymerElement {
       this.join(raidId)
     } else {
       this.populateRaidsList()
-    }
-
-    this.$.pokemon.customListener = () => {
-      this.updateMsg()
-    }
-    this.$.bag.customListener = () => {
-      this.updateMsg()
     }
   }
 
