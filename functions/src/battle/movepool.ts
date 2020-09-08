@@ -435,7 +435,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.75,
+    power: 0.8,
     type: 'Rock',
     onBeforeMove: nop,
     onAfterMove: BUFF_ALL
@@ -472,6 +472,17 @@ export const Movepool: Movepool = {
     type: 'Ice',
     onBeforeMove: nop,
     onAfterMove: ATK_NERF_25
+  },
+  'Barrier': {
+    name: 'Barrier',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Psychic',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => BUFF_STAT(caster, 'defense', 2)
   },
   Bide: {
     name: 'Bide',
@@ -531,6 +542,17 @@ export const Movepool: Movepool = {
     type: 'Fire',
     onBeforeMove: nop,
     onAfterMove: RECHARGE
+  },
+  'Blaze Kick': {
+    name: 'Blaze Kick',
+    accuracy: 0.9,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 2,
+    power: 0.95,
+    type: 'Fire',
+    onBeforeMove: nop,
+    onAfterMove: BURN_25,
   },
   'Blizzard': {
     name: 'Blizzard',
@@ -1914,6 +1936,17 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Metal Claw': {
+    name: 'Metal Claw',
+    accuracy: 0.95,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Steel',
+    onBeforeMove: nop,
+    onAfterMove: ATK_BUFF_25,
+  },
   'Meteor Mash': {
     name: 'Meteor Mash',
     accuracy: 0.9,
@@ -2104,6 +2137,17 @@ export const Movepool: Movepool = {
     type: 'Water',
     onBeforeMove: nop,
     onAfterMove: nop
+  },
+  'Ominous Wind': {
+    name: 'Ominous Wind',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.8,
+    type: 'Ghost',
+    onBeforeMove: nop,
+    onAfterMove: BUFF_ALL
   },
   Outrage: {
     name: 'Outrage',
@@ -2373,6 +2417,17 @@ export const Movepool: Movepool = {
       }
     }
   },
+  'Psycho Cut': {
+    name: 'Psycho Cut',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 2,
+    power: 0.95,
+    type: 'Psychic',
+    onBeforeMove: nop,
+    onAfterMove: nop,
+  },
   Psywave: {
     name: 'Psywave',
     accuracy: 1,
@@ -2526,6 +2581,36 @@ export const Movepool: Movepool = {
       return { msg: [] }
     },
     onAfterMove: nop
+  },
+  Reversal: {
+    name: 'Reversal',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Fighting',
+    onBeforeMove: (caster, _, move) => {
+      const hpPercent = caster.currentHp / caster.targetHp
+      // Calculate power based on user HP
+      // Modify powers a bit to fit into game balance
+      // See https://bulbapedia.bulbagarden.net/wiki/Reversal_(move)
+      if (hpPercent > 0.6875) {
+        move.power = 0.25
+      } else if (hpPercent > 0.3542) {
+        move.power = 0.5
+      } else if (hpPercent > 0.2083) {
+        move.power = 0.9
+      } else if (hpPercent > 0.1042) {
+        move.power = 1.05
+      } else if (hpPercent > 0.0417) {
+        move.power = 1.3
+      } else {
+        move.power = 1.75
+      }
+      return newLog()
+    },
+    onAfterMove: nop,
   },
   'Rock Blast': {
     name: 'Rock Blast',
@@ -2762,6 +2847,17 @@ export const Movepool: Movepool = {
     type: 'Poison',
     onBeforeMove: nop,
     onAfterMove: POISON_25
+  },
+  'Smart Strike': {
+    name: 'Smart Strike',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.9,
+    type: 'Steel',
+    onBeforeMove: nop,
+    onAfterMove: nop
   },
   'Smelling Salts': {
     name: 'Smelling Salts',
@@ -3078,6 +3174,19 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: SELFCONFUSE_33
   },
+  'Throat Chop': {
+    name: 'Throat Chop',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.95,
+    type: 'Dark',
+    onBeforeMove: nop,
+    onAfterMove: (_, target) => {
+      APPLY_TEMP_STATUS(target, StatusMap.Speechless)
+    },
+  },
   Thunder: {
     name: 'Thunder',
     accuracy: 0.7,
@@ -3153,6 +3262,21 @@ export const Movepool: Movepool = {
       const log = newLog()
       log.push(BUFF_STAT(target, 'attack', -1))
       log.push(BUFF_STAT(target, 'defense', -1))
+      return log
+    }
+  },
+  'Toxic Thread': {
+    name: 'Toxic Thread',
+    accuracy: 1,
+    attackKey: 'attack',
+    defense: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Poison',
+    onBeforeMove: nop,
+    onAfterMove: (_, target) => {
+      const log = BUFF_STAT(target, 'speed', -1)
+      log.push(APPLY_STATUS(target, StatusMap.Poison, `${target.species} was poisoned`))
       return log
     }
   },
@@ -3375,6 +3499,22 @@ export const Movepool: Movepool = {
     power: 1,
     type: 'Flying',
     onBeforeMove: nop,
+    onAfterMove: nop,
+  },
+  // Same logic as Crush Grip
+  'Wring Out': {
+    name: 'Wring Out',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Normal',
+    onBeforeMove: (_, target, move) => {
+      // Move power between 0 -> 1.5
+      move.power = 1.5 * (target.currentHp / target.totalHp)
+      return newLog()
+    },
     onAfterMove: nop,
   },
   'Zap Cannon': {

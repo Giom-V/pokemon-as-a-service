@@ -1,4 +1,4 @@
-import { Status, logDamage, newLog } from "./types"
+import { Status, logDamage, newLog, Pokemon } from "./types"
 import { BUFF_STAT, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
 
@@ -288,6 +288,27 @@ export const StatusMap: IStatusMap = {
       }
     },
     onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  Speechless: {
+    name: 'Speechless',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: (status, _, move) => {
+      if (move.sound) {
+        move.failed = true
+      }
+      return { msg: [] }
+    },
+    onTurnEnd: (caster: Pokemon, status: Status) => {
+      // Lasts two turns
+      if (status.turnsActive >= 2) {
+        const index = caster.conditions
+          .findIndex(condition => condition.name === 'Speechless')
+          caster.conditions.splice(index, 1) // Treat condition
+      }
+      return { msg: [] }
+    },
     onTargetMove: nop,
   },
   Underground: {

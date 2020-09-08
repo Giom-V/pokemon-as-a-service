@@ -47,6 +47,8 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Grass Whistle' | 'Charm' | 'Sing' | 'Thunder Fang' | 'Shadow Punch' |
     'Amnesia' | 'Submission' | 'Quiver Dance' | 'Confuse Ray' | 'Mud Sport' |
     'Hail' | 'Sandstorm' | 'Sunny Day' | 'Rain Dance' | 'Draco Meteor' |
+    'Wring Out' | 'Barrier' | 'Blaze Kick' | 'Throat Chop' | 'Smart Strike' |
+    'Toxic Thread' | 'Reversal' | 'Ominous Wind' | 'Metal Claw' | 'Psycho Cut' |
     'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield'
 
 // This is a hack to get pokemon.ts to work correctly
@@ -72,6 +74,27 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
     'Hydro Pump': { type: 'Water' },
     'Outrage': { type: 'Dragon' },
     'Dragon Breath': { type: 'Dragon' },
+    // For Armaldo
+    'Fury Cutter': { type: 'Bug' },
+    'X-Scissor': { type: 'Bug' },
+    // For Ariados
+    'Poison Fang': { type: 'Poison' },
+    'Cross Poison': { type: 'Poison' },
+    // For Tangela
+    'Power Whip': { type: 'Grass' },
+    // For Vileplume
+    'Petal Dance': { type: 'Grass' },
+    'Solar Beam': { type: 'Grass' },
+    // For Whiscash
+    'Brine': { type: 'Water' },
+    'Aqua Tail': { type: 'Water' },
+    'Water Gun': { type: 'Water' },
+    // For Dunsparce
+    'Tackle': { type: 'Normal' },
+    'Double-Edge': { type: 'Normal' },
+    // For Torkoal
+    'Overheat': { type: 'Fire' },
+    'Flamethrower': { type: 'Fire' },
 }
 
 export const SupportMoves: MoveId[] = [
@@ -83,4 +106,14 @@ export const SupportMoves: MoveId[] = [
     'Poison Powder', // Tangela
     'Calm Mind', // Lati@s
     'Hail', // Kyogre
+    'Swords Dance', // Armaldo
+    'Barrier', // Tentacruel
+    'Toxic Thread', // Ariados
+    'Sunny Day', // Vileplume
+    'Iron Defense', // Corsola
+    'Thunder Wave', // Qwilfish
+    'Rain Dance', // Ampharos
+    'Sandstorm', // Rhydon
+    'Nasty Plot', // Ninetales
+    'Hypnosis', // Exeggutor
 ]

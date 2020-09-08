@@ -56,6 +56,7 @@ export interface Move {
   attackKey: 'attack' | 'spAttack'
   defenseKey: 'defense' | 'spDefense'
   failed?: boolean // Set `failed` to true if move will fail somehow
+  sound?: boolean // Use with 'Throat Chop' or sound spray
   onBeforeMove: (caster: Pokemon, target: Pokemon, move: Move, field: Field) => Log
   onAfterMove: (caster: Pokemon, target: Pokemon, move: Move, damage: number, field: Field) => Log
 }
@@ -77,7 +78,7 @@ export interface Status {
   onDeactivation?: (battler: Pokemon) => Log
   onTurnStart:  (status: Status, battler: Pokemon, move: Move) => Log
   onTargetMove: (caster: Pokemon, target: Pokemon, move: Move) => Log
-  onTurnEnd:    (battler: Pokemon) => Log
+  onTurnEnd:    (battler: Pokemon, status: Status) => Log
 }
 
 export interface Ability {
