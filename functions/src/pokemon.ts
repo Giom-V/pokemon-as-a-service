@@ -392,6 +392,9 @@ export const datastore: PokemonData = {
       "String Shot",
       'Iron Defense',
     ]
+    novelMoves: [[],
+      ['Electroweb']
+    ],
   },
   "potw-012": {
     "eggGroup": "Bug",
