@@ -952,7 +952,12 @@ const ITEMS_MOVES = {
         buy: 0, sell: 12,
         battle: true, daycare: false,
     },
-    // [TX('tr', 'Draco Meteor')]
+    [TX('tr', 'Draco Meteor')]: {
+        label: 'TR-020 Draco Meteor',
+        category: 'trs',
+        buy: 0, sell: 12,
+        battle: true, daycare: false,
+    },
     [TX('tr', 'Iron Defense')]: {
         label: 'TR-021 Iron Defense',
         category: 'trs',
@@ -1155,6 +1160,9 @@ export const BAZAAR = {
                 rate: 4
             }, {
                 name: 'tr-Hydro Cannon',
+                rate: 4,
+            }, {
+                name: 'tr-Draco Meteor',
                 rate: 4,
             }]
     },

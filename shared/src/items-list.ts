@@ -984,7 +984,12 @@ const ITEMS_MOVES: ItemList = {
     buy: 0, sell: 12,
     battle: true, daycare: false,
   },
-  // [TX('tr', 'Draco Meteor')]
+  [TX('tr', 'Draco Meteor')]: {
+    label: 'TR-020 Draco Meteor',
+    category: 'trs',
+    buy: 0, sell: 12,
+    battle: true, daycare: false,
+  },
   [TX('tr', 'Iron Defense')]: {
     label: 'TR-021 Iron Defense',
     category: 'trs',
@@ -1072,8 +1077,6 @@ const ITEMS_MOVES: ItemList = {
   // 'tr-Belly Drum': {}
   // 'tr-Safeguard': {}
   // 'tr-Cotton Spore': {}
-  // tr-Sunny Day
-  // tr-Rain Dance
   // tr-Haze
   // tr-Reflect
   // tr-Light Screen
@@ -1251,6 +1254,9 @@ export const BAZAAR: Bazaar = {
       rate: 4
     }, {
       name: 'tr-Hydro Cannon',
+      rate: 4,
+    }, {
+      name: 'tr-Draco Meteor',
       rate: 4,
     }]
   },
