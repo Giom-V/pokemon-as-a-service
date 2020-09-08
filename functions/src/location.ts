@@ -176,6 +176,6 @@ export const location_list = functions.https.onCall(async (_, context) => {
       'Clefairy dancing': moonstoneEvent(),
       'Happy Friday': new Date().getDay() === 5,
     },
-    locations: keys.map(key => )
+    locations,
   }
 })
