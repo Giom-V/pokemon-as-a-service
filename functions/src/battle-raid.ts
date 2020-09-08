@@ -1196,6 +1196,10 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
         throw new functions.https.HttpsError('invalid-argument',
           'This raid already completed. It cannot be completed again')
       }
+      if (raid.state !== IN_PROGRESS) {
+        throw new functions.https.HttpsError('invalid-argument',
+          'How did you get to this point? I am very confused.')
+      }
       await transaction.update(doc.ref, {state: COMPLETED})
     })
   } catch (e) {
