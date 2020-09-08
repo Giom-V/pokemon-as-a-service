@@ -287,6 +287,9 @@ class PokeMart extends PolymerElement {
               .catch(e => {
                 ctx.innerText = e.message
               })
+              .finally(() => {
+                button.disabled = false
+              })
             // Forces a reset as the top-level update function is called again
             // As we've modified our bag
             // This shouldn't happen later
@@ -337,6 +340,9 @@ class PokeMart extends PolymerElement {
             .catch(e => {
               ctx.innerText = e.message
             })
+            .finally(() => {
+              button.disabled = false
+            })
           // Forces a reset as the top-level update function is called again
           // As we've modified our bag
           // This shouldn't happen later
@@ -385,6 +391,9 @@ class PokeMart extends PolymerElement {
             })
             .catch(e => {
               ctx.innerText = e.message
+            })
+            .finally(() => {
+              button.disabled = false
             })
           // Forces a reset as the top-level update function is called again
           // As we've modified our bag
