@@ -72,79 +72,75 @@ const bosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: `${P.Chikorita}-var1`,
+    species: `${P.Treecko}-var1`,
   }, {
-    species: `${P.Cyndaquil}-var1`
+    species: `${P.Torchic}-var1`
   }, {
-    species: `${P.Totodile}-var1`
+    species: `${P.Mudkip}-var1`
   }, {
-    species: `${P.Lileep}-var1`
+    species: `${P.Lileep}-var2`
   }, {
-    species: `${P.Anorith}-var1`
+    species: `${P.Anorith}-var2`
   }, {
-    species: `${P.Nidoran_F}-var1`
+    species: `${P.Plusle}-var1`
   }, {
-    species: `${P.Nidoran_M}-var1`
+    species: `${P.Minun}-var1`
   }],
   /* 2-Star */
   [{
-    species: `${P.Bayleef}-var1`,
+    species: `${P.Grovyle}-var1`,
   }, {
-    species: `${P.Quilava}-var1`,
+    species: `${P.Combusken}-var1`,
   }, {
-    species: `${P.Croconaw}-var1`,
+    species: `${P.Marshtomp}-var1`,
   }, {
-    species: `${P.Lileep}-var1`
+    species: `${P.Lileep}-var2`
   }, {
-    species: `${P.Anorith}-var1`
+    species: `${P.Anorith}-var2`
   }, {
-    species: `${P.Spinda}-b-var1`
+    species: `${P.Spinda}-c-var1`
   }, {
-    species: `${P.Nidorina}-var1`
+    species: `${P.Plusle}-var1`
   }, {
-    species: `${P.Nidorino}-var1`
+    species: `${P.Minun}-var1`
   }],
   /* 3-Star */
   [{
-    species: `${P.Meganium}-var1`,
+    species: `${P.Sceptile}-var1`,
   }, {
-    species: `${P.Typhlosion}-var1`,
+    species: `${P.Blaziken}-var1`,
   }, {
-    species: `${P.Feraligatr}-var1`,
+    species: `${P.Swampert}-var1`,
   }, {
-    species: `${P.Cradily}-var1`,
+    species: `${P.Cradily}-var2`,
   }, {
-    species: `${P.Armaldo}-var1`,
+    species: `${P.Armaldo}-var2`,
   }, {
-    species: `${P.Spinda}-b-var1`
+    species: `${P.Spinda}-c-var1`
   }, {
-    species: `${P.Nidorina}-var1`
+    species: `${P.Porygon}-var1`
   }, {
-    species: `${P.Nidorino}-var1`
+    species: `${P.Clefable}-var2`
   }],
   /* 4-Star */
   [{
-    species: `${P.Dragonite}-var1`
+    species: `${P.Dragonite}-var2`
   }, {
-    species: `${P.Tyranitar}-var1`
+    species: `${P.Tyranitar}-var2`
   }, {
-    species: `${P.Salamence}-var1`
+    species: `${P.Salamence}-var2`
   }, {
-    species: `${P.Wobbuffet}-var1`
+    species: `${P.Porygon2}-var2`
   }, {
-    species: `${P.Nidoking}-var1`
-  }, {
-    species: `${P.Nidoqueen}-var1`
+    species: `${P.Clefable}-var2`
   }],
   /* 5-Star */
   [{
-    species: `${P.Articuno}-var1`
+    species: `${P.Raikou}-var1`
   }, {
-    species: `${P.Zapdos}-var1`
+    species: `${P.Entei}-var1`
   }, {
-    species: `${P.Moltres}-var1`
-  }, {
-    species: `${P.Caterpie}-var1`
+    species: `${P.Suicune}-var1`
   }],
   /* 6-Star */
   [{
@@ -154,155 +150,157 @@ const bosses: RaidBoss[][] = [
 
 const regionBoss: {[key in RegionType]: RaidBoss[]} = {
   'North America': [{
-    species: `${P.Ledian}-var1`,
+    species: `${P.Masquerain}-var1`,
   }, {
-    species: `${P.Beedrill}-var1`
+    species: `${P.Ninjask}-var1`
   }],
   'South America': [{
-    species: `${P.Lanturn}-var1`
+    species: `${P.Tentacruel}-var2`
   }, {
-    species: `${P.Muk}-var1`
+    species: `${P.Ariados}-var2`
   }],
   'North Europe': [{
-    species: `${P.Gligar}-var1`,
+    species: `${P.Tangela}-var2`,
   }, {
-    species: `${P.Camerupt}-var1`
+    species: `${P.Vileplume}-var2`
   }],
   'Mediterranean': [{
-    species: `${P.Crawdaunt}-var1`
+    species: `${P.Corsola}-var2`
   }, {
-    species: `${P.Sudowoodo}-var1`
+    species: `${P.Azumarill}-var1`
   }],
   'Africa / Middle East': [{
-    species: `${P.Murkrow}-var1`
+    species: `${P.Houndoom}-var1`
   }, {
-    species: `${P.Stantler}-var1`
+    species: `${P.Raticate}-var1`
   }],
   'Asia': [{
-    species: `${P.Hariyama}-var1`,
+    species: `${P.Hitmonlee}-var1`,
   }, {
-    species: `${P.Slowbro}-var1`
+    species: `${P.Hitmonchan}-var1`
   }],
   'Pacific Islands': [{
-    species: `${P.Rapidash}-var1`,
+    species: `${P.Quagsire}-var1`,
   }, {
-    species: `${P.Dewgong}-var1`
+    species: `${P.Nosepass}-var1`
   }],
   'Australia / New Zealand': [{
-    species: `${P.Donphan}-var1`
+    species: `${P.Gligar}-var2`
   }, {
-    species: `${P.Weezing}-var1`
+    species: `${P.Qwilfish}-var2`
   }],
 }
 
 const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
   Cloudy: [{
-    species: `${P.Misdreavus}-var1`,
+    species: `${P.Castform}-var1`,
   }, {
-    species: `${P.Farfetchd}-var1`
+    species: `${P.Altaria}-var1`
   }],
   'Diamond Dust': [{
-    species: `${P.Jynx}-var1`,
+    species: `${P.Castform_Snowy}-var1`,
   }, {
-    species: `${P.Piloswine}-var1`
+    species: `${P.Delibird}-var1`
   }],
   Fog: [{
-    species: `${P.Clefable}-var1`
+    species: `${P.Grumpig}-var1`
   }, {
-    species: `${P.Wigglytuff}-var1`
+    species: `${P.Alakazam}-var1`
   }],
   'Heat Wave': [{
-    species: `${P.Magmar}-var1`,
+    species: `${P.Castform_Sunny}-var1`,
   }, {
-    species: `${P.Sunflora}-var1`
+    species: `${P.Torkoal}-var1`
   }],
   Rain: [{
-    species: `${P.Huntail}-var1`
+    species: `${P.Castform_Rainy}-var1`
   }, {
-    species: `${P.Gorebyss}-var1`
+    species: `${P.Starmie}-var1`
   }],
   Sandstorm: [{
-    species: `${P.Marowak}-var1`,
+    species: `${P.Golem}-var1`,
   }, {
-    species: `${P.Steelix}-var1`
+    species: `${P.Whiscash}-var2`
   }],
   Snow: [{
-    species: `${P.Jynx}-var1`,
+    species: `${P.Castform_Snowy}-var1`,
   }, {
-    species: `${P.Piloswine}-var1`
+    species: `${P.Delibird}-var1`
   }],
   Thunderstorm: [{
-    species: `${P.Electabuzz}-var1`,
+    species: `${P.Electrode}-var1`,
   }, {
-    species: `${P.Magneton}-var1`
+    species: `${P.Ampharos}-var2`
   }],
   Sunny: [{
-    species: `${P.Jumpluff}-var1`,
+    species: `${P.Delcatty}-var1`,
   }, {
-    species: `${P.Furret}-var1`
+    species: `${P.Sunflora}-var1`
   }]
 }
 
 const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
   Bay: [{
-    species: `${P.Golduck}-var1`
+    species: `${P.Luvdisc}-var1`
   }, {
-    species: `${P.Pelipper}-var1`
+    species: `${P.Cloyster}-var1`
   }],
   Beach: [{
-    species: `${P.Walrein}-var1`
+    species: `${P.Lapras}-var1`
   }, {
-    species: `${P.Octillery}-var2`
+    species: `${P.Rhydon}-var2`
   }],
   Mountain: [{
-    species: `${P.Golbat}-var1`
+    species: `${P.Aggron}-var1`
   }, {
-    species: `${P.Metagross}-var1`
+    species: `${P.Lunatone}-var1`
+  }, {
+    species: `${P.Solrock}-var1`
   }],
   Tropical: [{
-    species: `${P.Tropius}-var1`
+    species: `${P.Bellossom}-var1`
   }, {
-    species: `${P.Pinsir}-var2`
+    species: `${P.Ninetales}-var2`
   }],
   Rural: [{
-    species: `${P.Persian}-var1`
+    species: `${P.Absol}-var1`
   }, {
-    species: `${P.Dodrio}-var1`
+    species: `${P.Kecleon}-var1`
   }],
   Desert: [{
-    species: `${P.Dugtrio}-var1`
+    species: `${P.Claydol}-var1`
   }, {
-    species: `${P.Flygon}-var1`
+    species: `${P.Cacturne}-var1`
   }],
   Grasslands: [{
-    species: `${P.Tauros}-var1`
+    species: `${P.Lickitung}-var1`
   }, {
-    species: `${P.Miltank}-var1`
+    species: `${P.Dunsparce}-var1`
   }],
   Gardens: [{
-    species: `${P.Mawile}-var1`
+    species: `${P.Granbull}-var1`
   }, {
-    species: `${P.Ludicolo}-var1`
+    species: `${P.Roselia}-var1`
   }],
   Forest: [{
-    species: `${P.Forretress}-var1`
+    species: `${P.Aipom}-var1`
   }, {
-    species: `${P.Yanma}-var1`
+    species: `${P.Parasect}-var1`
   }],
   Urban: [{
-    species: `${P.Exploud}-var1`
+    species: `${P.Gengar}-var1`
   }, {
-    species: `${P.Dustox}-var1`
+    species: `${P.Chimecho}-var1`
   }],
   Rainforest: [{
-    species: `${P.Tangela}-var1`
-  }, {
     species: `${P.Scizor}-var1`
+  }, {
+    species: `${P.Exeggutor}-var2`
   }],
   Oceanic: [{
-    species: `${P.Milotic}-var1`
+    species: `${P.Relicanth}-var1`
   }, {
-    species: `${P.Kingdra}-var1`
+    species: `${P.Seaking}-var1`
   }]
 }
 

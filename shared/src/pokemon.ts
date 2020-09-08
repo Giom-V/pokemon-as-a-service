@@ -1241,7 +1241,8 @@ export const datastore: PokemonData = {
       'Sunny Day',
     ],
     novelMoves: [[],
-      ['Extrasensory']
+      ['Extrasensory'],
+      ['Energy Ball', 'Nasty Plot']
     ],
     "spAttack": 50,
     "spDefense": 65,
@@ -1274,7 +1275,8 @@ export const datastore: PokemonData = {
       'Sunny Day',
     ],
     novelMoves: [[],
-      ['Extrasensory']
+      ['Extrasensory'],
+      ['Energy Ball', 'Nasty Plot']
     ],
     "spAttack": 81,
     "spDefense": 100,
@@ -1448,7 +1450,8 @@ export const datastore: PokemonData = {
       'Poison Powder', 'Tickle', 'Charm', 'Sunny Day',
     ],
     novelMoves: [[],
-      ['Moonblast']
+      ['Moonblast'],
+      ['Solar Beam', 'Sunny Day']
     ],
     "spDefense": 65,
     "spAttack": 75,
@@ -1480,7 +1483,8 @@ export const datastore: PokemonData = {
       'Poison Powder', 'Tickle', 'Charm', 'Sunny Day',
     ],
     novelMoves: [[],
-      ['Moonblast']
+      ['Moonblast'],
+      ['Solar Beam', 'Sunny Day']
     ],
     "spAttack": 85,
     "spDefense": 75,
@@ -1513,7 +1517,8 @@ export const datastore: PokemonData = {
       'Poison Powder', 'Tickle', 'Charm', 'Sunny Day',
     ],
     novelMoves: [[],
-      ['Moonblast']
+      ['Moonblast'],
+      ['Solar Beam', 'Hyper Beam', 'Sunny Day']
     ]
   },
   "potw-046": {
@@ -2311,6 +2316,7 @@ export const datastore: PokemonData = {
     ],
     novelMoves: [[],
       ['Mega Drain'],
+      ['Wring Out', 'Barrier'],
     ],
     "spDefense": 100,
     "spAttack": 50,
@@ -2342,6 +2348,7 @@ export const datastore: PokemonData = {
     ],
     novelMoves: [[],
       ['Giga Drain'],
+      ['Wring Out', 'Barrier'],
     ],
     "speed": 100,
     "eggBase": "potw-072",
@@ -3037,6 +3044,9 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Sandstorm', 'Sunny Day',
     ],
+    novelMoves: [[],
+      ['Iron Tail']
+    ],
     "spAttack": 30,
     "spDefense": 45,
     "hp": 35,
@@ -3198,7 +3208,10 @@ export const datastore: PokemonData = {
     "levelAt": 30,
     "defense": 50,
     "type1": "Electric",
-    "levelTo": "potw-101"
+    "levelTo": "potw-101",
+    novelMoves: [[],
+      ['Rollout']
+    ],
   },
   "potw-101": {
     "move": "Thunderbolt",
@@ -3220,7 +3233,10 @@ export const datastore: PokemonData = {
     ],
     "speed": 150,
     "eggBase": "potw-100",
-    "eggGroup": "Mineral"
+    "eggGroup": "Mineral",
+    novelMoves: [[],
+      ['Rollout']
+    ],
   },
   "potw-102": {
     "eggGroup": "Grass",
@@ -3236,7 +3252,8 @@ export const datastore: PokemonData = {
       'Poison Powder', 'Sunny Day',
     ],
     novelMoves: [[],
-      ['Sludge Bomb']
+      ['Sludge Bomb'],
+      ['Egg Bomb', 'Hypnosis']
     ],
     "spAttack": 60,
     "spDefense": 45,
@@ -3269,7 +3286,8 @@ export const datastore: PokemonData = {
       'Poison Powder', 'Sunny Day',
     ],
     novelMoves: [[],
-      ['Sludge Bomb']
+      ['Sludge Bomb'],
+      ['Egg Bomb', 'Hypnosis']
     ],
     "spAttack": 125,
     "spDefense": 75,
@@ -3358,6 +3376,9 @@ export const datastore: PokemonData = {
       'Bulk Up', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
+    novelMoves: [[],
+      ['Blaze Kick']
+    ],
     "spAttack": 35,
     "spDefense": 110,
     "hp": 50,
@@ -3380,6 +3401,9 @@ export const datastore: PokemonData = {
       'Metronome',
       'Bulk Up', 'Sunny Day', 'Rain Dance',
       'Agility',
+    ],
+    novelMoves: [[],
+      ['Throat Chop']
     ],
     "spAttack": 35,
     "spDefense": 110,
@@ -3429,6 +3453,9 @@ export const datastore: PokemonData = {
       'Swords Dance',
       'Sandstorm', 'Sunny Day', 'Rain Dance',
       'Knock Off',
+    ],
+    novelMoves: [[],
+      ['Power Whip']
     ],
     "speed": 30,
     "eggBase": "potw-108",
@@ -3518,7 +3545,8 @@ export const datastore: PokemonData = {
       'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
-      ['Megahorn']
+      ['Megahorn'],
+      ['Surf', 'Sandstorm']
     ],
     "spDefense": 30,
     "spAttack": 30,
@@ -3562,7 +3590,8 @@ export const datastore: PokemonData = {
       'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
-      ['Megahorn']
+      ['Megahorn'],
+      ['Surf', 'Sandstorm']
     ],
     "speed": 40,
     "eggBase": "potw-111"
@@ -3640,7 +3669,8 @@ export const datastore: PokemonData = {
       'Poison Powder', 'Tickle', 'Sunny Day', 'Knock Off',
     ],
     novelMoves: [[],
-      ['Poison Powder', 'Knock Off']
+      ['Knock Off', 'Poison Powder'],
+      ['Power Whip', 'Shock Wave', 'Tickle']
     ],
     "speed": 60,
     "eggBase": "potw-114"
@@ -4076,6 +4106,9 @@ export const datastore: PokemonData = {
     "eggGroup": ["Water 2", "Dragon"],
     "move": "Tackle",
     moveTMs: [],
+    novelMoves: [[],
+      ['Hydro Pump']
+    ],
     "spDefense": 20,
     "spAttack": 15,
     "hp": 20,
@@ -4172,6 +4205,9 @@ export const datastore: PokemonData = {
       'Protect', 'Snore',
       'Fake Tears',
       'Facade', 'Swagger', 'Charm', 'Sunny Day', 'Rain Dance',
+    ],
+    novelMoves: [[],
+      ['Bite']
     ],
     "spAttack": 45,
     "spDefense": 65,
@@ -4285,6 +4321,9 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Thunder Wave',
       'Agility', 'Sunny Day', 'Rain Dance',
+    ],
+    novelMoves: [[],
+      ['Ice Beam']
     ],
     "spAttack": 85,
     "spDefense": 75,
@@ -5329,7 +5368,8 @@ export const datastore: PokemonData = {
       'Agility', 'Sunny Day',
     ],
     novelMoves: [[],
-      ['Giga Drain']
+      ['Giga Drain'],
+      ['Cross Poison', 'Smart Strike', 'Toxic Thread']
     ]
   },
   "potw-169": {
@@ -5526,6 +5566,9 @@ export const datastore: PokemonData = {
       'Nasty Plot',
       'Charm', 'Sunny Day', 'Rain Dance',
     ],
+    novelMoves: [[],
+      ['Ancient Power']
+    ],
     "spDefense": 65,
     "spAttack": 40,
     "speed": 20,
@@ -5566,6 +5609,9 @@ export const datastore: PokemonData = {
       'Metronome',
       'Charm', 'Sunny Day', 'Rain Dance',
       'Nasty Plot',
+    ],
+    novelMoves: [[],
+      ['Ancient Power']
     ],
     "speed": 40,
     "eggBase": "potw-175",
@@ -5644,6 +5690,7 @@ export const datastore: PokemonData = {
     ],
     novelMoves: [[],
       ['Iron Tail'],
+      ['Dragon Pulse', 'Rain Dance']
     ],
     "spDefense": 45,
     "spAttack": 65,
@@ -5674,6 +5721,7 @@ export const datastore: PokemonData = {
     ],
     novelMoves: [[],
       ['Iron Tail'],
+      ['Dragon Pulse', 'Rain Dance']
     ],
     "spDefense": 60,
     "spAttack": 80,
@@ -5712,6 +5760,7 @@ export const datastore: PokemonData = {
     ],
     novelMoves: [[],
       ['Iron Tail'],
+      ['Dragon Pulse', 'Rain Dance']
     ],
     "spAttack": 115,
     "spDefense": 90,
@@ -5737,7 +5786,8 @@ export const datastore: PokemonData = {
       'Tickle', 'Charm', 'Sunny Day',
     ],
     novelMoves: [[],
-      ['Moonblast']
+      ['Moonblast'],
+      ['Solar Beam', 'Hyper Beam', 'Sunny Day']
     ],
     "speed": 50,
     "eggBase": "potw-043",
@@ -5984,6 +6034,9 @@ export const datastore: PokemonData = {
       'Metronome', 'Tickle',
       'Agility', 'Nasty Plot', 'Sunny Day', 'Rain Dance',
     ],
+    novelMoves: [[],
+      ['Thunder Punch', 'Ice Punch']
+    ],
     "pokedex": "It uses its tail to hang on to tree branches. It uses its momentum to swing from one branch to another."
   },
   "potw-191": {
@@ -5995,6 +6048,9 @@ export const datastore: PokemonData = {
       'Double-Edge',
       'Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger',
       'Grass Whistle', 'Sunny Day',
+    ],
+    novelMoves: [[],
+      ['Double-Edge']
     ],
     "spAttack": 30,
     "spDefense": 30,
@@ -6073,6 +6129,9 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Hail', 'Sandstorm', 'Rain Dance',
     ],
+    novelMoves: [[],
+      ['Double Kick']
+    ],
     "spDefense": 25,
     "spAttack": 25,
     "hp": 55,
@@ -6104,6 +6163,9 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Mud Sport',
       'Hail', 'Sandstorm', 'Rain Dance',
+    ],
+    novelMoves: [[],
+      ['Brick Break']
     ],
     "spAttack": 65,
     "spDefense": 65,
@@ -6400,6 +6462,9 @@ export const datastore: PokemonData = {
       'Calm Mind',
       'Agility', 'Sunny Day', 'Rain Dance',
     ],
+    novelMoves: [[],
+      ['Double-Edge', 'Rollout']
+    ],
     "spAttack": 65,
     "spDefense": 65,
     "hp": 100,
@@ -6492,6 +6557,9 @@ export const datastore: PokemonData = {
       'Metronome',
       'Bulk Up', 'Fake Tears', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
+    novelMoves: [[],
+      ['Bite']
+    ],
     "spDefense": 40,
     "spAttack": 40,
     "hp": 60,
@@ -6535,6 +6603,9 @@ export const datastore: PokemonData = {
       'Metronome',
       'Bulk Up', 'Fake Tears', 'Charm', 'Sunny Day', 'Rain Dance',
     ],
+    novelMoves: [[],
+      ['Crunch']
+    ],
     "spAttack": 60,
     "spDefense": 60,
     "hp": 90,
@@ -6554,10 +6625,11 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Dive',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
-      'Hail', 'Rain Dance',
+      'Hail', 'Rain Dance', 'Thunder Wave'
     ],
     novelMoves: [[],
-      ['Fell Stinger']
+      ['Fell Stinger'],
+      ['Rollout', 'Thunder Wave']
     ],
     "spAttack": 55,
     "spDefense": 55,
@@ -6894,7 +6966,8 @@ export const datastore: PokemonData = {
       'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
-      ['Icy Wind']
+      ['Icy Wind'],
+      ['Earth Power', 'Iron Defense']
     ],
     "spAttack": 65,
     "spDefense": 95,
@@ -6987,6 +7060,9 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Hail', 'Rain Dance',
     ],
+    novelMoves: [[],
+      ['Gunk Shot']
+    ],
     "spAttack": 65,
     "spDefense": 45,
     "hp": 45,
@@ -7073,6 +7149,9 @@ export const datastore: PokemonData = {
       'Will-O-Wisp',
       'Nasty Plot', 'Sunny Day',
     ],
+    novelMoves: [[],
+      ['Reversal']
+    ],
     "spDefense": 50,
     "spAttack": 80,
     "hp": 45,
@@ -7106,6 +7185,9 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Will-O-Wisp',
       'Nasty Plot', 'Sunny Day',
+    ],
+    novelMoves: [[],
+      ['Reversal']
     ],
     "speed": 95,
     "eggBase": "potw-228",
@@ -7219,6 +7301,9 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Agility', 'Sunny Day', 'Rain Dance',
+    ],
+    novelMoves: [[],
+      ['Ice Beam']
     ],
     "speed": 60,
     "eggBase": "potw-137",
@@ -7903,7 +7988,7 @@ export const datastore: PokemonData = {
     pokedex: 'In battle, BLAZIKEN blows out intense flames from its wrists and attacks foes courageously. The stronger the foe, the more intensely this POKéMON\'s wrists burn.',
     eggBase: 'potw-255', eggGroup: ['Field'],
     hp: 80, attack: 120, defense: 70, spAttack: 110, spDefense: 70, speed: 80,
-    move: ['Fire Punch', 'Sky Uppercut'],
+    move: ['Blaze Kick', 'Sky Uppercut'],
     moveTMs: [
       'Hyper Beam', 'Giga Impact',
       'Solar Beam',
@@ -8563,7 +8648,10 @@ export const datastore: PokemonData = {
       'Mega Drain',
       'Water Pulse',
       'Agility', 'Sunny Day', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Shadow Ball']
+    ],
   },
   'potw-284': {
     species: 'Masquerain',
@@ -8582,7 +8670,10 @@ export const datastore: PokemonData = {
       'Mega Drain',
       'Aerial Ace',
       'Water Pulse', 'Sunny Day', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Ominous Wind']
+    ],
   },
   'potw-285': {
     species: 'Shroomish',
@@ -8603,7 +8694,10 @@ export const datastore: PokemonData = {
       'Poison Powder',
       'Fake Tears',
       'Charm', 'Sunny Day',
-    ]
+    ],
+    novelMoves: [[],
+      ['Focus Punch']
+    ],
   },
   'potw-286': {
     species: 'Breloom',
@@ -8751,7 +8845,10 @@ export const datastore: PokemonData = {
       'Aerial Ace',
       'Mimic',
       'Sandstorm', 'Sunny Day',
-    ]
+    ],
+    novelMoves: [[],
+      ['Metal Claw']
+    ],
   },
   'potw-291': {
     species: 'Ninjask',
@@ -8772,7 +8869,10 @@ export const datastore: PokemonData = {
       'Mimic',
       'Agility',
       'Sandstorm', 'Sunny Day',
-    ]
+    ],
+    novelMoves: [[],
+      ['Night Slash']
+    ],
   },
   'potw-292': {
     species: 'Shedinja',
@@ -8780,7 +8880,7 @@ export const datastore: PokemonData = {
     pokedex: `SHEDINJA's hard body doesn't move - not even a twitch. In fact, its body appears to be merely a hollow shell. It is believed that this POKéMON will steal the spirit of anyone peering into its hollow body from its back.`,
     eggBase: 'potw-290', eggGroup: 'Mineral',
     hp: 0.25, attack: 90, defense: 45, spAttack: 30, spDefense: 30, speed: 40,
-    move: ['Fury Cutter', 'Shadow Ball'],
+    move: ['Fury Cutter', 'Shadow Claw'],
     moveTMs: [
       'Hyper Beam', 'Giga Impact',
       'Solar Beam',
@@ -8795,7 +8895,10 @@ export const datastore: PokemonData = {
       'Will-O-Wisp',
       'Confuse Ray',
       'Sandstorm', 'Sunny Day',
-    ]
+    ],
+    novelMoves: [[],
+      ['Night Slash']
+    ],
   },
   'potw-293': {
     species: 'Whismur',
@@ -8977,7 +9080,10 @@ export const datastore: PokemonData = {
       'Fake Tears',
       'Charm',
       'Hail', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Water Pulse']
+    ],
   },
   'potw-299': {
     species: 'Nosepass',
@@ -9007,7 +9113,10 @@ export const datastore: PokemonData = {
       'Defense Curl',
       'Iron Defense',
       'Sandstorm', 'Sunny Day',
-    ]
+    ],
+    novelMoves: [[],
+      ['Thunderbolt']
+    ],
   },
   'potw-300': {
     species: 'Skitty',
@@ -9036,7 +9145,10 @@ export const datastore: PokemonData = {
       'Tickle',
       'Calm Mind',
       'Fake Tears', 'Sunny Day', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Play Rough']
+    ],
   },
   'potw-301': {
     species: 'Delcatty',
@@ -9066,7 +9178,10 @@ export const datastore: PokemonData = {
       'Tickle',
       'Fake Tears',
       'Calm Mind', 'Sunny Day', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Play Rough']
+    ],
   },
   'potw-302': {
     species: 'Sableye',
@@ -9157,7 +9272,10 @@ export const datastore: PokemonData = {
       'Smelling Salts',
       'Iron Defense',
       'Sandstorm', 'Sunny Day', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Mud-Slap']
+    ],
   },
   'potw-305': {
     species: 'Lairon',
@@ -9186,7 +9304,10 @@ export const datastore: PokemonData = {
       'Smelling Salts',
       'Iron Defense',
       'Sandstorm', 'Sunny Day', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Earthquake']
+    ],
   },
   'potw-306': {
     species: 'Aggron',
@@ -9356,7 +9477,10 @@ export const datastore: PokemonData = {
       'Agility',
       'Nasty Plot',
       'Charm', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Signal Beam'],
+    ],
   },
   'potw-312': {
     species: 'Minun',
@@ -9382,7 +9506,10 @@ export const datastore: PokemonData = {
       'Agility',
       'Nasty Plot',
       'Charm', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Signal Beam']
+    ],
   },
   'potw-313': {
     species: 'Volbeat',
@@ -9709,7 +9836,10 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Will-O-Wisp',
       'Iron Defense', 'Sunny Day',
-    ]
+    ],
+    novelMoves: [[],
+      ['Flamethrower', 'Solar Beam']
+    ],
   },
   'potw-325': {
     species: 'Spoink',
@@ -9734,7 +9864,10 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Confuse Ray',
       'Calm Mind', 'Sunny Day', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Power Gem']
+    ],
   },
   'potw-326': {
     species: 'Grumpig',
@@ -9763,7 +9896,10 @@ export const datastore: PokemonData = {
       'Shock Wave',
       'Confuse Ray',
       'Calm Mind', 'Sunny Day', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Power Gem']
+    ],
   },
   // https://bulbapedia.bulbagarden.net/wiki/Spinda_(Pok%C3%A9mon)#Sprites
   'potw-327': {
@@ -9800,6 +9936,7 @@ export const datastore: PokemonData = {
     ],
     novelMoves: [[],
       ['Ice Punch'],
+      ['Fire Punch']
     ],
   },
   'potw-328': {
@@ -9966,7 +10103,10 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Feather Dance',
       'Agility', 'Sunny Day', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Disarming Voice']
+    ],
   },
   'potw-334': {
     species: 'Altaria',
@@ -9993,7 +10133,10 @@ export const datastore: PokemonData = {
       'Dragon Dance',
       'Feather Dance',
       'Agility', 'Sunny Day', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Moonblast']
+    ],
   },
   'potw-335': {
     species: 'Zangoose',
@@ -10075,7 +10218,10 @@ export const datastore: PokemonData = {
       'Hypnosis',
       'Calm Mind',
       'Sandstorm', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Moonblast']
+    ],
   },
   'potw-338': {
     species: 'Solrock',
@@ -10103,7 +10249,10 @@ export const datastore: PokemonData = {
       'Calm Mind',
       'Iron Defense',
       'Sandstorm', 'Sunny Day',
-    ]
+    ],
+    novelMoves: [[],
+      ['Flare Blitz']
+    ],
   },
   'potw-339': {
     species: 'Barboach',
@@ -10127,7 +10276,8 @@ export const datastore: PokemonData = {
       'Hail', 'Sandstorm', 'Rain Dance',
     ],
     novelMoves: [[],
-      ['Icy Wind']
+      ['Icy Wind'],
+      ['Aqua Tail', 'Rock Tomb', 'Amnesia']
     ]
   },
   'potw-340': {
@@ -10153,7 +10303,8 @@ export const datastore: PokemonData = {
       'Hail', 'Sandstorm', 'Rain Dance',
     ],
     novelMoves: [[],
-      ['Zen Headbutt']
+      ['Zen Headbutt'],
+      ['Aqua Tail', 'Stone Edge', 'Amnesia']
     ]
   },
   'potw-341': {
@@ -10243,7 +10394,10 @@ export const datastore: PokemonData = {
       'Self-Destruct',
       'Calm Mind',
       'Sandstorm', 'Sunny Day', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Ancient Power']
+    ],
   },
   'potw-344': {
     species: 'Claydol',
@@ -10269,7 +10423,10 @@ export const datastore: PokemonData = {
       'Self-Destruct',
       'Calm Mind',
       'Sandstorm', 'Sunny Day', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Ancient Power']
+    ],
   },
   'potw-345': {
     species: 'Lileep',
@@ -10294,7 +10451,8 @@ export const datastore: PokemonData = {
       'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
-      ['Brine']
+      ['Brine'],
+      ['Acid', 'Amnesia']
     ]
   },
   'potw-346': {
@@ -10320,7 +10478,8 @@ export const datastore: PokemonData = {
       'Sandstorm', 'Sunny Day',
     ],
     novelMoves: [[],
-      ['Brine']
+      ['Brine'],
+      ['Sludge Bomb', 'Amnesia']
     ]
   },
   'potw-347': {
@@ -10350,7 +10509,8 @@ export const datastore: PokemonData = {
       'Knock Off', 'Sunny Day',
     ],
     novelMoves: [[],
-      ['Brine']
+      ['Brine'],
+      ['X-Scissor', 'Metal Claw', 'Swords Dance']
     ]
   },
   'potw-348': {
@@ -10381,7 +10541,8 @@ export const datastore: PokemonData = {
       'Knock Off',
     ],
     novelMoves: [[],
-      ['Brine']
+      ['Brine'],
+      ['X-Scissor', 'Metal Claw', 'Swords Dance']
     ]
   },
   'potw-349': {
@@ -10457,6 +10618,9 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
     ],
+    novelMoves: [[],
+      ['Hurricane']
+    ],
   },
   'potw-351-sunny': {
     species: 'Castform',
@@ -10478,6 +10642,9 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Protect', 'Snore', 'Facade',
       'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
+    ],
+    novelMoves: [[],
+      ['Sunny Day', 'Solar Beam']
     ]
   },
   'potw-351-rainy': {
@@ -10500,6 +10667,9 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Protect', 'Snore', 'Facade',
       'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
+    ],
+    novelMoves: [[],
+      ['Rain Dance', 'Thunder']
     ]
   },
   'potw-351-snowy': {
@@ -10522,6 +10692,9 @@ export const datastore: PokemonData = {
       'Water Pulse',
       'Protect', 'Snore', 'Facade',
       'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
+    ],
+    novelMoves: [[],
+      ['Hail', 'Blizzard']
     ]
   },
   'potw-352': {
@@ -10556,7 +10729,10 @@ export const datastore: PokemonData = {
       'Metronome',
       'Knock Off',
       'Nasty Plot', 'Sunny Day', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Shadow Claw']
+    ],
   },
   'potw-353': {
     species: 'Shuppet',
@@ -10711,7 +10887,10 @@ export const datastore: PokemonData = {
       'Hypnosis',
       'Calm Mind', 'Sunny Day', 'Rain Dance',
       'Knock Off',
-    ]
+    ],
+    novelMoves: [[],
+      ['Signal Beam']
+    ],
   },
   'potw-359': {
     species: 'Absol',
@@ -10743,7 +10922,10 @@ export const datastore: PokemonData = {
       'Calm Mind',
       'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
       'Knock Off',
-    ]
+    ],
+    novelMoves: [[],
+      ['Psycho Cut']
+    ],
   },
   'potw-360': {
     species: 'Wynaut',
@@ -10970,7 +11152,7 @@ export const datastore: PokemonData = {
     pokedex: `RELICANTH is a POKéMON species that existed for a hundred million years without ever changing its form. This ancient POKéMON feeds on microscopic organisms with its toothless mouth.`,
     eggBase: 'potw-369', eggGroup: ['Water 1', 'Water 2'],
     hp: 100, attack: 90, defense: 130, spAttack: 45, spDefense: 65, speed: 55,
-    move: ['Water Pulse', 'Ancient Power'],
+    move: ['Waterfall', 'Rock Slide'],
     moveTMs: [
       'Double-Edge',
       'Earthquake',
@@ -10986,7 +11168,10 @@ export const datastore: PokemonData = {
       'Mud Sport',
       'Calm Mind',
       'Hail', 'Sandstorm', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Zen Headbutt']
+    ],
   },  
   'potw-370': {
     species: 'Luvdisc',
@@ -11006,7 +11191,10 @@ export const datastore: PokemonData = {
       'Agility',
       'Charm',
       'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Draining Kiss']
+    ],
   },
   'potw-371': {
     species: 'Bagon',
@@ -11034,7 +11222,11 @@ export const datastore: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Dragon Breath',
       'Dragon Dance', 'Draco Meteor', 'Sunny Day', 'Rain Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Zen Headbutt'],
+      ['Flamethrower'],
+    ],
   },
   'potw-372': {
     species: 'Shelgon',
@@ -11063,6 +11255,10 @@ export const datastore: PokemonData = {
       'Dragon Breath',
       'Dragon Dance',
       'Iron Defense', 'Draco Meteor', 'Sunny Day', 'Rain Dance',
+    ],
+    novelMoves: [[],
+      ['Zen Headbutt'],
+      ['Flamethrower'],
     ],
   },
   'potw-373': {
@@ -11096,7 +11292,8 @@ export const datastore: PokemonData = {
       'Dragon Dance', 'Draco Meteor', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
-      ['Iron Tail']
+      ['Iron Tail'],
+      ['Flamethrower']
     ],
   },
   'potw-374': {
@@ -11394,7 +11591,7 @@ export const datastore: PokemonData = {
       'Bulk Up',
       'Sandstorm', 'Sunny Day',
     ],
-    novelMoves: [['Dynamic Punch', 'Rock Slide', 'Thunder Punch'],
+    novelMoves: [['Rollout', 'Solar Beam', 'Brick Break'],
     ]
   },
   'potw-384': {
