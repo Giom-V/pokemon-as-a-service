@@ -379,7 +379,7 @@ class GlobalTradeSystem extends PolymerElement {
       listing.heldItem = this.$.bag.selected
     }
     if (lookingforitemEl.value) {
-      listing.lookingorItem = lookingforitemEl.value
+      listing.lookingForItem = lookingforitemEl.value
     }
     try {
       const res = await firebase.functions().httpsCallable('gts_upload')(listing)
