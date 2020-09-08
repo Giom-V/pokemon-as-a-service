@@ -373,12 +373,12 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
       log.push(caster.heldItem.onTurnEnd(caster, caster.heldItemConsumed))
     }
     if (caster.status && caster.currentHp > 0) {
-      log.push(caster.status.onTurnEnd(caster))
+      log.push(caster.status.onTurnEnd(caster, caster.status))
     }
     console.log(caster.species, caster.conditions)
     if (caster.conditions && caster.currentHp > 0) {
       caster.conditions.forEach(condition => {
-        log.push(condition.onTurnEnd(caster))
+        log.push(condition.onTurnEnd(caster, condition))
       })
     }
     if (caster.ability) {
