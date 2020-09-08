@@ -16,6 +16,8 @@ exports.create_user = functions.https.onCall(async (_, context) => {
 
   if (!email || !email.includes('@google.com')) {
     console.error(`User ${userId} is trying to create an account with ${email}.`)
+    // Bye
+    await admin.auth().deleteUser(userId)
     throw new functions.https.HttpsError('unauthenticated',
       `Sorry, you cannot do this... :'(`)
   }
