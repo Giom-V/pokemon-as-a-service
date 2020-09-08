@@ -2591,7 +2591,7 @@ export const Movepool: Movepool = {
     power: 1,
     type: 'Fighting',
     onBeforeMove: (caster, _, move) => {
-      const hpPercent = caster.currentHp / caster.targetHp
+      const hpPercent = caster.currentHp / caster.totalHp
       // Calculate power based on user HP
       // Modify powers a bit to fit into game balance
       // See https://bulbapedia.bulbagarden.net/wiki/Reversal_(move)
@@ -3184,7 +3184,7 @@ export const Movepool: Movepool = {
     type: 'Dark',
     onBeforeMove: nop,
     onAfterMove: (_, target) => {
-      APPLY_TEMP_STATUS(target, StatusMap.Speechless)
+      return APPLY_TEMP_STATUS(target, StatusMap.Speechless)
     },
   },
   Thunder: {
@@ -3269,7 +3269,7 @@ export const Movepool: Movepool = {
     name: 'Toxic Thread',
     accuracy: 1,
     attackKey: 'attack',
-    defense: 'defense',
+    defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
     type: 'Poison',
