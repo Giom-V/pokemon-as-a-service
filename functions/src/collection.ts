@@ -118,7 +118,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
   
     const location = await (async () => {
       if (user.location) {
-        return getLocation(location)
+        return await getLocation(user.location)
       }
       return undefined
     })()
