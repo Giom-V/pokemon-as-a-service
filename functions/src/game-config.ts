@@ -11,7 +11,7 @@ export const MAIL_BADGES = {
 }
 
 export const BREEDING_CLUB = [
-  P.Eevee, P.Seel,
+  P.Pichu, P.Mareep,
 ]
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
