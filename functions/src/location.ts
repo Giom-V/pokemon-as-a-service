@@ -162,7 +162,7 @@ export const location_list = functions.https.onCall(async (_, context) => {
   const locations = {}
   keys.forEach(key => {
     locations[key] = {
-      forecast: data[key],
+      forecast: data[key].forecast,
       terrain: Globe[key].terrain,
       region: Globe[key].region,
       label: Globe[key].label,
