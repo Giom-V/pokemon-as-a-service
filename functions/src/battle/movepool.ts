@@ -2057,8 +2057,8 @@ export const Movepool: Movepool = {
   'Mud-Slap': {
     name: 'Mud-Slap',
     accuracy: 1,
-    attackKey: 'attack',
-    defenseKey: 'defense',
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
     criticalHit: 1,
     power: 0.85,
     type: 'Ground',
@@ -2638,14 +2638,16 @@ export const Movepool: Movepool = {
   },
   'Rock Tomb': {
     name: 'Rock Tomb',
-    accuracy: 0.95,
+    accuracy: 0.9,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
     power: 1,
     type: 'Rock',
     onBeforeMove: nop,
-    onAfterMove: SPD_NERF_25,
+    onAfterMove: (_, target) => {
+      return BUFF_STAT(target, 'speed', -1)
+    },
   },
   Rollout: {
     name: 'Rollout',
