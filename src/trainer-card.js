@@ -190,7 +190,8 @@ class TrainerCard extends PolymerElement {
     // Populate dropdown menu
     if (!this.locations.length) {
       const locationsList = await getForecasts(firebase)
-      this.locations = locationsList.locations
+      this.locations = Object.entries(locationsList.forecasts)
+        .map(([key, value]) => ({label: value.label, key}))
       this.season = locationsList.season
       this.eventsString = locationsList.eventsString
       // Populate user selection
@@ -287,13 +288,9 @@ class TrainerCard extends PolymerElement {
     if (!this.userLocation) {
       this.userLocation = DEFAULT_LOCATION
     }
-    this.locations.forEach(loc => {
-      if (loc.key === this.userLocation) {
-        const {forecast} = loc
-        // Show weather
-        this.$['user-location-weather'].innerHTML = forecast
-      }
-    })
+    const locationList = await getForecasts(firebase)
+    this.locationsForecast = locationList.forecasts[this.userLocation].forecast
+    this.$['user-location-weather'].innerHTML = this.locationsForecast
   }
 
   ready() {
