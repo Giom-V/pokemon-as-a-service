@@ -149,6 +149,7 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
         lookingFor: Badge.toLabel(data.lookingForId),
         lookingForId: data.lookingForId,
         heldItem: data.heldItem,
+        lookingForItem: data.lookingForItem,
         noteworthy,
         user: userId == data.user ? userId : undefined
       })
