@@ -1,5 +1,6 @@
 import { Type } from "./pokemon"
 import { ItemId } from "./type-item"
+import { WeatherType } from "./locations-list"
 
 export type UserItems = {[key in ItemId]?: number}
 
@@ -100,4 +101,38 @@ export interface PokemonDoc {
   move: string | string[]
   moveSupport?: string
   moveTMs?: string[]
+}
+
+export interface DbRaid {
+  host: string
+  players?: {
+    [userId: string]: {
+      ldap: string
+      species: string
+      ready: boolean
+      item?: string
+      tank?: boolean
+    }
+  },
+  playerList: string[],
+  timestamp: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
+  timestampLastUpdated: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
+  boss: string
+  rating: number
+  result?: number
+  location: string
+  locationLabel: string
+  locationWeather: WeatherType
+  isPublic: boolean
+  log?: string
+  state: number
+  shinyCharm?: boolean
+  prizes?: {
+    [userId: string]: string[]
+  }
+  claimUsers?: string[]
+  matchState?: {
+    playerHps: number[]
+    opponentHps: number[]
+  }
 }

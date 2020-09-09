@@ -1,6 +1,6 @@
 import test from 'ava'
 import {violatesSpeciesClause, violatesRoomSize} from '../battle-raid.utils'
-import { DbRaid } from '../battle-raid'
+import { DbRaid } from '../db-types'
 
 // Placeholders,
 const boss = 'potw-001'

@@ -1,5 +1,5 @@
 import { Badge } from "./badge"
-import { DbRaid } from './battle-raid'
+import { DbRaid } from './db-types'
 
 export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: string) => {
   const sprite = Badge.toSprite(pkmn)

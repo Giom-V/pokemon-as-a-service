@@ -1,37 +1,3 @@
-export interface DbRaid {
-  host: string
-  players?: {
-    [userId: string]: {
-      ldap: string
-      species: string
-      ready: boolean
-      item?: string
-      tank?: boolean
-    }
-  },
-  playerList: string[],
-  timestamp: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
-  timestampLastUpdated: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
-  boss: string
-  rating: number
-  result?: number
-  location: string
-  locationLabel: string
-  locationWeather: WeatherType
-  isPublic: boolean
-  log?: string
-  state: number
-  shinyCharm?: boolean
-  prizes?: {
-    [userId: string]: string[]
-  }
-  claimUsers?: string[]
-  matchState?: {
-    playerHps: number[]
-    opponentHps: number[]
-  }
-}
-
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { randomItem } from './utils'
@@ -39,8 +5,8 @@ import { Badge } from './badge';
 import {PokemonDoc} from './pokemon'
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
-import { UserDoc } from './db-types';
-import { Location, WeatherType, RegionType, TerrainType } from './locations-list'
+import { UserDoc, DbRaid } from './db-types';
+import { Location, WeatherType } from './locations-list'
 import {
   SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, RED_ORB, BLUE_ORB, GLOBAL_QUEST_DATE,
 } from './quests';
@@ -48,291 +14,21 @@ import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
 import { Inventory } from './battle/inventory';
 import {Pokemon} from './battle/types'
-import {execute, ExecuteLog,
-  PRIZES_BALLS_C, PRIZES_TYPE_GSC_BERRY, PRIZES_TYPE_GSC_BERRY_B,
-  PRIZES_TYPE_ITEMS_A,PRIZES_TYPE_ITEMS_B, PRIZES_TYPE_GSC_HOLD,
-  BattleOptions, PRIZES_TRS_RB, PRIZES_TRS_GS, PRIZES_TRS_RSE,
-  PRIZES_TREASURE, PRIZES_RAIDS_1, PRIZES_RAIDS_2, PRIZES_TYPE_RSE_BERRY,
-} from './battle-frontier-2'
+import {execute, ExecuteLog, BattleOptions} from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
 import {PokemonQuestArgs} from './dowsing-machine.utils'
 import { violatesSpeciesClause, violatesRoomSize } from './battle-raid.utils';
 import { ITEMS } from './items-list';
-import { captureDeoxys } from './secret-quests';
 import { getLocation } from './location';
+import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses } from './raid/bosses';
+import {potentialPrizes} from './raid/prizes'
+
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 const allSettled = require('promise.allsettled');
 
-interface RaidBoss {
-  species: string
-}
-
-const bosses: RaidBoss[][] = [
-  [],
-  /* 1-Star */
-  [{
-    species: `${P.Treecko}-var1`,
-  }, {
-    species: `${P.Torchic}-var1`
-  }, {
-    species: `${P.Mudkip}-var1`
-  }, {
-    species: `${P.Lileep}-var2`
-  }, {
-    species: `${P.Anorith}-var2`
-  }, {
-    species: `${P.Plusle}-var1`
-  }, {
-    species: `${P.Minun}-var1`
-  }],
-  /* 2-Star */
-  [{
-    species: `${P.Grovyle}-var1`,
-  }, {
-    species: `${P.Combusken}-var1`,
-  }, {
-    species: `${P.Marshtomp}-var1`,
-  }, {
-    species: `${P.Lileep}-var2`
-  }, {
-    species: `${P.Anorith}-var2`
-  }, {
-    species: `${P.Spinda}-c-var1`
-  }, {
-    species: `${P.Plusle}-var1`
-  }, {
-    species: `${P.Minun}-var1`
-  }],
-  /* 3-Star */
-  [{
-    species: `${P.Sceptile}-var1`,
-  }, {
-    species: `${P.Blaziken}-var1`,
-  }, {
-    species: `${P.Swampert}-var1`,
-  }, {
-    species: `${P.Cradily}-var2`,
-  }, {
-    species: `${P.Armaldo}-var2`,
-  }, {
-    species: `${P.Spinda}-c-var1`
-  }, {
-    species: `${P.Porygon}-var1`
-  }, {
-    species: `${P.Clefable}-var2`
-  }],
-  /* 4-Star */
-  [{
-    species: `${P.Dragonite}-var2`
-  }, {
-    species: `${P.Tyranitar}-var2`
-  }, {
-    species: `${P.Salamence}-var2`
-  }, {
-    species: `${P.Porygon2}-var2`
-  }, {
-    species: `${P.Clefable}-var2`
-  }],
-  /* 5-Star */
-  [{
-    species: `${P.Raikou}-var1`
-  }, {
-    species: `${P.Entei}-var1`
-  }, {
-    species: `${P.Suicune}-var1`
-  }],
-  /* 6-Star */
-  [{
-    species: `${P.Lugia}-shiny-var1`
-  }]
-]
-
-const regionBoss: {[key in RegionType]: RaidBoss[]} = {
-  'North America': [{
-    species: `${P.Masquerain}-var1`,
-  }, {
-    species: `${P.Ninjask}-var1`
-  }],
-  'South America': [{
-    species: `${P.Tentacruel}-var2`
-  }, {
-    species: `${P.Ariados}-var2`
-  }],
-  'North Europe': [{
-    species: `${P.Tangela}-var2`,
-  }, {
-    species: `${P.Vileplume}-var2`
-  }],
-  'Mediterranean': [{
-    species: `${P.Corsola}-var2`
-  }, {
-    species: `${P.Azumarill}-var1`
-  }],
-  'Africa / Middle East': [{
-    species: `${P.Houndoom}-var1`
-  }, {
-    species: `${P.Raticate}-var1`
-  }],
-  'Asia': [{
-    species: `${P.Hitmonlee}-var1`,
-  }, {
-    species: `${P.Hitmonchan}-var1`
-  }],
-  'Pacific Islands': [{
-    species: `${P.Quagsire}-var1`,
-  }, {
-    species: `${P.Nosepass}-var1`
-  }],
-  'Australia / New Zealand': [{
-    species: `${P.Gligar}-var2`
-  }, {
-    species: `${P.Qwilfish}-var2`
-  }],
-}
-
-const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
-  Cloudy: [{
-    species: `${P.Castform}-var1`,
-  }, {
-    species: `${P.Altaria}-var1`
-  }],
-  'Diamond Dust': [{
-    species: `${P.Castform_Snowy}-var1`,
-  }, {
-    species: `${P.Delibird}-var1`
-  }],
-  Fog: [{
-    species: `${P.Grumpig}-var1`
-  }, {
-    species: `${P.Alakazam}-var1`
-  }],
-  'Heat Wave': [{
-    species: `${P.Castform_Sunny}-var1`,
-  }, {
-    species: `${P.Torkoal}-var1`
-  }],
-  Rain: [{
-    species: `${P.Castform_Rainy}-var1`
-  }, {
-    species: `${P.Starmie}-var1`
-  }],
-  Sandstorm: [{
-    species: `${P.Golem}-var1`,
-  }, {
-    species: `${P.Whiscash}-var2`
-  }],
-  Snow: [{
-    species: `${P.Castform_Snowy}-var1`,
-  }, {
-    species: `${P.Delibird}-var1`
-  }],
-  Thunderstorm: [{
-    species: `${P.Electrode}-var1`,
-  }, {
-    species: `${P.Ampharos}-var2`
-  }],
-  Sunny: [{
-    species: `${P.Delcatty}-var1`,
-  }, {
-    species: `${P.Sunflora}-var1`
-  }]
-}
-
-const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
-  Bay: [{
-    species: `${P.Luvdisc}-var1`
-  }, {
-    species: `${P.Cloyster}-var1`
-  }],
-  Beach: [{
-    species: `${P.Lapras}-var1`
-  }, {
-    species: `${P.Rhydon}-var2`
-  }],
-  Mountain: [{
-    species: `${P.Aggron}-var1`
-  }, {
-    species: `${P.Lunatone}-var1`
-  }, {
-    species: `${P.Solrock}-var1`
-  }],
-  Tropical: [{
-    species: `${P.Bellossom}-var1`
-  }, {
-    species: `${P.Ninetales}-var2`
-  }],
-  Rural: [{
-    species: `${P.Absol}-var1`
-  }, {
-    species: `${P.Kecleon}-var1`
-  }],
-  Desert: [{
-    species: `${P.Claydol}-var1`
-  }, {
-    species: `${P.Cacturne}-var1`
-  }],
-  Grasslands: [{
-    species: `${P.Lickitung}-var1`
-  }, {
-    species: `${P.Dunsparce}-var1`
-  }],
-  Gardens: [{
-    species: `${P.Granbull}-var1`
-  }, {
-    species: `${P.Roselia}-var1`
-  }],
-  Forest: [{
-    species: `${P.Aipom}-var1`
-  }, {
-    species: `${P.Parasect}-var1`
-  }],
-  Urban: [{
-    species: `${P.Gengar}-var1`
-  }, {
-    species: `${P.Chimecho}-var1`
-  }],
-  Rainforest: [{
-    species: `${P.Scizor}-var1`
-  }, {
-    species: `${P.Exeggutor}-var2`
-  }],
-  Oceanic: [{
-    species: `${P.Relicanth}-var1`
-  }, {
-    species: `${P.Seaking}-var1`
-  }]
-}
-
-// Additional T5 raids
-const bossConstraints = {
-  // [`${P.Deoxys_Attack}-var1`]: captureDeoxys,
-  // [`${P.Deoxys_Defense}-var1`]: captureDeoxys,
-  // [`${P.Deoxys_Speed}-var1`]: captureDeoxys,
-  [`${P.Latias}-var1`]: captureLatias,
-  [`${P.Latios}-var1`]: captureLatios,
-}
-
-function captureLatias(args: PokemonQuestArgs) {
-  if (!args.hiddenItemsFound.includes(RED_ORB)) {
-    return {
-      html: 'Missing something of a ruby hue'
-    }
-  }
-  return undefined
-}
-
-function captureLatios(args: PokemonQuestArgs) {
-  if (!args.hiddenItemsFound.includes(BLUE_ORB)) {
-    return {
-      html: 'Missing something of a sapphire tint'
-    }
-  }
-  return undefined
-}
-
 const getRaidBoss = (rating: number, location: Location, charms: string[], questArgs: PokemonQuestArgs): RaidBoss => {
-  const allBosses = [...bosses[rating]]
+  const allBosses = [...standardBosses[rating]]
   const johto = charms.includes(CATCH_CHARM_RBY)
   const hoenn = charms.includes(CATCH_CHARM_GSC)
   if (rating >= 1 && rating <= 3 && johto) {
@@ -341,11 +37,11 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
   if (rating === 3 || rating === 4) {
     allBosses.push(...forecastBoss[location.forecast])
   }
-  if (rating >= 3 && rating <= 4 && hoenn) {
+  if (rating >= 2 && rating <= 4 && hoenn) {
     allBosses.push(...terrainBoss[location.terrain])
   }
   if (rating === 5) {
-    for (const [species, checker] of Object.entries(bossConstraints)) {
+    for (const [species, checker] of Object.entries(conditionalBosses)) {
       if (!checker(questArgs)) {
         allBosses.push({
           species
@@ -698,7 +394,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as UserDoc
 
-  if (bossConstraints[raid.boss]) {
+  if (conditionalBosses[raid.boss]) {
     // Check eligibility
     const {lastPokeball} = user
     const location = await getLocation(raid.location)
@@ -720,7 +416,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       researchCompleted: user.researchCompleted,
       userJoinedDate: userJoin,
     }
-    const notEligible = bossConstraints[raid.boss](questArgs)
+    const notEligible = conditionalBosses[raid.boss](questArgs)
     if (notEligible) {
       throw new functions.https.HttpsError('failed-precondition',
         `Not eligible to join this raid: ${notEligible.html}`)
@@ -1018,32 +714,6 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
   }
   return execute(playerPokemon, [opponentPokemon], options, weather)
 }
-
-// [star count]: ['prize 1', 'prize 2']
-const potentialPrizes = [
-  ['pokeball'],
-  /* 1-Star */
-  [...PRIZES_BALLS_C, ...PRIZES_TREASURE, ...PRIZES_RAIDS_1],
-  /* 2-Star */
-  [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B, ...PRIZES_TREASURE, ...PRIZES_RAIDS_1],
-  /* 3-Star */
-  [...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B, ...PRIZES_TREASURE,
-    ...PRIZES_TRS_RB, ...PRIZES_RAIDS_2],
-  /* 4-Star */
-  [...PRIZES_TYPE_GSC_HOLD, ...PRIZES_TYPE_GSC_BERRY_B,
-    ...PRIZES_TRS_RB, ...PRIZES_TRS_GS,
-    ...PRIZES_RAIDS_2],
-  /* 5-Star */
-  [...PRIZES_TYPE_RSE_BERRY,
-    ...PRIZES_TRS_RB, ...PRIZES_TRS_GS, ...PRIZES_TRS_RSE,
-    ...PRIZES_RAIDS_2
-  ],
-  /* 6-Star */
-  [...PRIZES_TYPE_GSC_BERRY_B,
-    ...PRIZES_TRS_RB, ...PRIZES_TRS_GS, ...PRIZES_TRS_RSE,
-    ...PRIZES_RAIDS_2
-  ],
-]
 
 function prizesPromise(raidId: string, raid: DbRaid, prizesMap: any, userId: string) {
   // Do we do one prize per person? Do we add more based on difficulty?

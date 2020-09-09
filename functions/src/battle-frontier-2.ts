@@ -623,152 +623,6 @@ async function matchup(
   return execute(playerPokemon, opponentPokemon, undefined, weatherEffect)
 }
 
-// DEPRECATED LIST - but keep numbers
-const TIERS = [/*7872, 7272, 6696*/, 6144, 5616, 5112, 4632, 4176, 3744, 3336, 2952,
-    2592, 2256, 1944, 1656, 1392, 1152, 936, 744, 576, 432, 312, 216, 144, 96, 48, 24, 6, -1]
-
-const PRIZES_BALLS_A: ItemId[] = [
-  'pokeball', 'lureball', 'levelball', 'loveball', 'moonball'
-]
-
-const PRIZES_BALLS_B: ItemId[] = [
-  'heavyball', 'fastball', 'friendball'
-]
-
-export const PRIZES_BALLS_C: ItemId[] = [
-  'greatball', 'ultraball'
-]
-
-export const PRIZES_TYPE_ITEMS_A: ItemId[] = [
-  'blackbelt', 'blackglasses', 'dragonfang', 'hardstone', 'miracleseed',
-  'mysticwater', 'nevermeltice', 'softsand', 'silkscarf', 'silverpowder'
-]
-
-export const PRIZES_TYPE_ITEMS_B: ItemId[] = [
-  'charcoal', 'magnet', 'poisonbarb', 'sharpbeak', 'twistedspoon', 'spelltag',
-]
-
-export const PRIZES_TYPE_GSC_HOLD: ItemId[] = [
-  'brightpowder', 'focusband', 'kingsrock', 'luckypunch', 'leftovers', 'scopelens',
-  'thickclub', 'leek', 'metalpowder', 'lightball'
-]
-
-export const PRIZES_TYPE_GSC_BERRY: ItemId[] = [
-  'oran', 'pecha', 'aspear', 'rawst', 'pecha', 'cheri', 'chesto'
-]
-
-export const PRIZES_TYPE_GSC_BERRY_B: ItemId[] = ['lum', 'sitrus']
-
-export const PRIZES_TYPE_RSE_BERRY: ItemId[] = [
-  'oran', 'pecha', 'aspear', 'rawst', 'pecha', 'cheri', 'chesto', 'lum', 'sitrus', 'figy'
-]
-
-const PRIZES_TYPE_ITEMS = [...PRIZES_TYPE_ITEMS_A, ...PRIZES_TYPE_ITEMS_B]
-
-export const PRIZES_TMS_RB: ItemId[] = [
-  'tm-Hyper Beam', 'tm-Ice Punch', 'tm-Thunder Punch', 'tm-Fire Punch',
-  'tm-Dream Eater', 'tm-Snore', 'tm-Tri Attack', 'tm-Double-Edge',
-  'tm-Dragon Rage', 'tm-Dig',
-  'tm-Bide', 'tm-Bubble Beam', 'tm-Thunderbolt', 'tm-Mega Drain',
-  'tm-Sludge', 'tm-Psywave', 'tm-Fire Blast', 'tm-Earthquake',
-  'tm-Egg Bomb',
-]
-
-export const PRIZES_TMS_GS: ItemId[] = [
-  'tm-Mud-Slap', 'tm-Fury Cutter', 'tm-Rollout', 'tm-Shadow Ball',
-  'tm-Dynamic Punch', 'tm-Iron Tail', 'tm-Icy Wind', 'tm-Dragon Breath',
-  'tm-Zap Cannon', 'tm-Steel Wing', 'tm-Swift',
-]
-
-export const PRIZES_TMS_RSE: ItemId[] = [
-  'tm-Rock Tomb', 'tm-Focus Punch', 'tm-Shock Wave', 'tm-Overheat',
-  'tm-Facade', 'tm-Aerial Ace', 'tm-Extrasensory', 'tm-Water Pulse',
-  'tm-Dive',
-]
-
-export const PRIZES_TRS_RB: ItemId[] = [
-  'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
-  'tr-Thunder Wave', 'tr-Metronome', 'tr-Agility', 'tr-Mimic',
-  'tr-Poison Powder'
-]
-
-export const PRIZES_TRS_GS: ItemId[] = [
-  'tr-Protect', 'tr-Swagger', 'tr-Defense Curl', 'tr-Hypnosis',
-  'tr-Confuse Ray',
-]
-
-export const PRIZES_TRS_RSE: ItemId[] = [
-  'tr-Iron Defense', 'tr-Flatter', 'tr-Bulk Up', 'tr-Calm Mind',
-  'tr-Dragon Dance', 'tr-Grass Whistle', 'tr-Charm', 'tr-Feather Dance',
-  'tr-Knock Off', 'tr-Fake Tears', 'tr-Tickle', 'tr-Mud Sport',
-]
-
-export const PRIZES_TRS_DPPt: ItemId[] = [
-  'tr-Nasty Plot',
-]
-
-export const PRIZES_TREASURE: ItemId[] = [
-  'bigmushroom', 'bigpearl', 'nugget', 'redshard', 'greenshard', 'blueshard',
-  'yellowshard', 'heartscale', 'shoalsalt', 'shoalshell',
-]
-
-export const PRIZES_RAIDS_1: ItemId[] = [
-  'expcandyxs', 'expcandys', 'expcandym',
-]
-
-export const PRIZES_RAIDS_2: ItemId[] = [
-  'wishingpiece', 'expcandym', 'expcandyl', 'expcandyxl',
-]
-
-const PRIZES = [{
-  wins: -1,
-  items: ['pokeball']
-}, {
-  wins: 6,
-  items: ['pokeball', ...PRIZES_TYPE_ITEMS_A]
-}, {
-  wins: 24,
-  items: [...PRIZES_BALLS_A, ...PRIZES_TYPE_ITEMS]
-}, {
-  wins: 48,
-  items: [...PRIZES_BALLS_A, ...PRIZES_BALLS_B, ...PRIZES_TYPE_ITEMS]
-}, {
-  wins: 96,
-  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS]
-}, {
-  wins: 144,
-  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD]
-}, {
-  wins: 216,
-  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
-    ...PRIZES_TYPE_GSC_BERRY]
-}, {
-  wins: 312,
-  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
-    ...PRIZES_TYPE_GSC_BERRY, ...PRIZES_TYPE_GSC_BERRY_B]
-}, {
-  wins: 432,
-  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
-    ...PRIZES_TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin']
-}, {
-  wins: 576,
-  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
-    ...PRIZES_TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...PRIZES_TMS_RB]
-}, {
-  wins: 744,
-  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
-    ...PRIZES_TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...PRIZES_TMS_RB, ...PRIZES_TMS_GS]
-}, {
-  wins: 936,
-  items: [...PRIZES_BALLS_C, ...PRIZES_TYPE_ITEMS, ...PRIZES_TYPE_GSC_HOLD,
-    ...PRIZES_TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...PRIZES_TMS_RB, ...PRIZES_TMS_GS,
-    ...PRIZES_TMS_RSE]
-}]
-
 import {BLUE_ORB, RED_ORB} from './quests'
 const BATTLE_RULES = {
   Traditional: {
@@ -1019,7 +873,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
       }
   
       let awardedPrize: ItemId = 'pokeball'
-      for (const prizeTier of PRIZES) {
+      for (const prizeTier of PRIZE_TIERS) {
         if (userWins >= prizeTier.wins) {
           const userPrize = randomItem(prizeTier.items)
           console.log(`${battleRef.id} ${userId} ${userWins} => ${userPrize} for ${prizeTier.wins}`)
@@ -1099,6 +953,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
 import * as Sprite from './sprites'
 import { WeatherType } from './locations-list'
 import { getForecast } from './location'
+import { PRIZE_TIERS } from './battle/prizes'
 exports.battle_stadium_history = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
   const userSnapshot = await db.collection('users').doc(userId).get()
