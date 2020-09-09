@@ -355,7 +355,10 @@ export const datastore = {
         "moveTMs": [
             "String Shot",
             'Iron Defense',
-        ]
+        ],
+        novelMoves: [[],
+            ['Electroweb']
+        ],
     },
     "potw-012": {
         "eggGroup": "Bug",

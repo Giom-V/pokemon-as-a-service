@@ -391,7 +391,10 @@ export const datastore: PokemonData = {
     "moveTMs": [
       "String Shot",
       'Iron Defense',
-    ]
+    ],
+    novelMoves: [[],
+      ['Electroweb']
+    ],
   },
   "potw-012": {
     "eggGroup": "Bug",

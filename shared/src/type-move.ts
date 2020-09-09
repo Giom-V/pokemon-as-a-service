@@ -116,4 +116,5 @@ export const SupportMoves: MoveId[] = [
     'Sandstorm', // Rhydon
     'Nasty Plot', // Ninetales
     'Hypnosis', // Exeggutor
+    'Tickle', // Tangela
 ]

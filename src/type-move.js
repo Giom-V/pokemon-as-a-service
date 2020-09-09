@@ -57,5 +57,6 @@ export const SupportMoves = [
     'Sandstorm',
     'Nasty Plot',
     'Hypnosis',
+    'Tickle',
 ];
 //# sourceMappingURL=type-move.js.map
