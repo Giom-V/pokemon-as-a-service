@@ -284,7 +284,8 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
           ((move.type === 'Water' && field.weather.name === 'Heat Wave') ? 0.5 : 1) *
           ((move.type === 'Fire' && field.weather.name === 'Rain') ? 0.5 : 1) *
           ((move.type === 'Water' && field.weather.name === 'Rain') ? 1.5 : 1) *
-          ((move.type === 'Electric' && field.mudSport) ? 0.5 : 1)
+          ((move.type === 'Electric' && field.mudSport) ? 0.5 : 1) *
+          ((move.sound && getCondition(caster, 'Speechless')) ? 0 : 1)
         if (multUnderTest > bestMult) {
           bestMove = move
           bestMult = multUnderTest

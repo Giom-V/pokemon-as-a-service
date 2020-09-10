@@ -247,7 +247,7 @@ const DOUBLE_IF_PINCH = (_, target: Pokemon, move: Move) => {
 
 const POWER_BY_HP = (caster: Pokemon, _, move: Move) => {
   const ratio = caster.currentHp / caster.totalHp
-  move.power = 1.5 * ratio
+  move.power = 1.75 * ratio
   return { msg: [] }
 }
 
@@ -670,6 +670,7 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.95,
     type: 'Bug',
+    sound: true,
     onBeforeMove: nop,
     onAfterMove: SPDEF_NERF_25
   },
@@ -819,10 +820,10 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0.9,
+    power: 0.95,
     type: 'Dark',
     onBeforeMove: nop,
-    onAfterMove: SPDEF_NERF_25,
+    onAfterMove: DEF_NERF_25,
   },
   'Crush Claw': {
     name: 'Crush Claw',
@@ -830,7 +831,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0.9,
+    power: 0.95,
     type: 'Normal',
     onBeforeMove: nop,
     onAfterMove: DEF_NERF_25,
@@ -887,6 +888,7 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.85,
     type: 'Fairy',
+    sound: true,
     onBeforeMove: nop,
     onAfterMove: nop,
   },
@@ -1494,6 +1496,7 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Grass',
+    sound: true,
     onBeforeMove: nop,
     onAfterMove: (_, target, __) => {
       return APPLY_STATUS(target, StatusMap.Asleep,
@@ -1695,6 +1698,7 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.15,
     type: 'Normal',
+    sound: true,
     onBeforeMove: nop,
     onAfterMove: nop,
   },
@@ -2781,7 +2785,7 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: BUFF_ALL
   },
-  'Sing': {
+  Sing: {
     name: 'Sing',
     accuracy: 0.55,
     attackKey: 'attack',
@@ -2789,6 +2793,7 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Normal',
+    sound: true,
     onBeforeMove: nop,
     onAfterMove: (_, target, __) => {
       return APPLY_STATUS(target, StatusMap.Asleep,
@@ -2904,6 +2909,7 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.75,
     type: 'Dark',
+    sound: true,
     onBeforeMove: nop,
     onAfterMove: (_, target) => BUFF_STAT(target, 'spAttack', -1)
   },
@@ -2913,8 +2919,9 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1.5,
+    power: 1.25,
     type: 'Normal',
+    sound: true,
     onBeforeMove: (caster, _, move) => {
       if (!caster.status || caster.status.name !== 'Asleep') {
         move.failed = true
@@ -3358,6 +3365,7 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.5,
     type: 'Normal',
+    sound: true,
     onBeforeMove: nop,
     onAfterMove: (caster, target) => {
       const msg = BUFF_STAT(caster, 'spAttack', 1)
