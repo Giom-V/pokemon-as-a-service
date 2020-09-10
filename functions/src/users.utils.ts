@@ -1,0 +1,39 @@
+import { UserDoc } from "./db-types"
+import { ItemId } from "./type-item"
+import { ITEMS } from "./items-list"
+
+export const hasItem = (user: UserDoc, item: ItemId, count: number = 1) => {
+  if (!ITEMS.hasOwnProperty(item)) {
+    return false
+  }
+  if (!user.items.hasOwnProperty(item)) {
+    return false
+  }
+  if (isNaN(user.items[item]) || user.items[item] < count) {
+    return false
+  }
+  return true
+}
+
+export const awardItem = (user: UserDoc, item: ItemId, count: number = 1) => {
+  if (hasItem(user, item, count)) {
+    user.items[item] += count
+  } else {
+    user.items[item] = count
+  }
+}
+
+export const calculateNetWorth = (user: UserDoc) => {
+  const {items} = user
+  let netWorth = 0
+  for (const [item, count] of Object.entries(items)) {
+    if (ITEMS[item]) {
+      const itemEntry = ITEMS[item]
+      netWorth += itemEntry.sell * (count as number)
+    } else {
+      console.warn(`${item} is priceless!`)
+    }
+  }
+  netWorth += items.pokeball // Add Pokeballs though they sell for 0
+  return netWorth
+}

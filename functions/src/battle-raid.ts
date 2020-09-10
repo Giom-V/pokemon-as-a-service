@@ -22,6 +22,8 @@ import { ITEMS } from './items-list';
 import { getLocation } from './location';
 import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses } from './raid/bosses';
 import {potentialPrizes} from './raid/prizes'
+import { hasItem, awardItem, calculateNetWorth } from './users.utils';
+import { ItemId } from './type-item';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -487,13 +489,15 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
 
       // Raid pass
       const userDoc = await transaction.get(db.collection('users').doc(userId))
-      const {items, ldap, currentBadges} = userDoc.data()
+      const user = userDoc.data() as UserDoc
+      const {items, ldap, currentBadges} = user
 
       // Check items
       if (item) {
-        if (!items[item] || !ITEMS[item] || items[item] <= 0)
-        throw new functions.https.HttpsError('failed-precondition',
-          `You don't have the item ${item}`)
+        if (!hasItem(user, item)) {
+          throw new functions.https.HttpsError('failed-precondition',
+            `You don't have the item ${item}`)
+        }
       }
 
       const speciesToJoin = (() => {
@@ -719,22 +723,22 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: any, userId: str
   // Do we do one prize per person? Do we add more based on difficulty?
   // Make prizes change for each person
   return db.runTransaction(async transaction => {
-    const user = await transaction.get(db.collection('users').doc(userId))
-    if (!user.exists) return Promise.resolve()
-    const {currentBadges, items} = user.data() as UserDoc
-    let {raidRecord} = user.data() as UserDoc
+    const userDoc = await transaction.get(db.collection('users').doc(userId))
+    if (!userDoc.exists) return Promise.resolve()
+    const user = userDoc.data() as UserDoc
+    const {currentBadges, items} = user
+    let {raidRecord} = user
     // Get prizes
     const amuletMult = raid.players[userId].item === 'amuletcoin' ? 2 : 1
-    const numPrizes = Math.max(raid.rating - 3, 1) * amuletMult
+    const netWorth = calculateNetWorth(user)
+    const netMult = netWorth < 1000 ? 2 : 1
+    const numPrizes = Math.max(raid.rating - 3, 1) * amuletMult * netMult
+
     prizesMap[userId] = []
     for (let i = 0; i < numPrizes; i++) {
       const prize = randomItem(potentialPrizes[raid.rating]) || 'pokeball'
       prizesMap[userId].push(prize)
-      if (items[prize] && items[prize] > 0) {
-        items[prize]++
-      } else {
-        items[prize] = 1
-      }
+      awardItem(user, prize)
     }
     if (raidRecord) {
       raidRecord[1]++
@@ -744,8 +748,8 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: any, userId: str
     console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
     // Player then captures the Pokemon
     currentBadges.push(raid.boss)
-    await transaction.update(user.ref, { currentBadges, items, raidRecord })
-    return user.id
+    await transaction.update(userDoc.ref, { currentBadges, items, raidRecord })
+    return userDoc.id
   })
 }
 
@@ -873,10 +877,8 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       await transaction.update(doc.ref, {state: COMPLETED})
     })
   } catch (e) {
-    await doc.ref.update({ state: CREATED })
     throw new functions.https.HttpsError('unavailable',
-      'Cannot mark raid as nearly completed for some reason. ' +
-        'You can start the battle from the start: ' + e)
+      'Cannot mark raid as nearly completed for some reason: ' + e)
   }
   console.log(`${raidId} - Mark as complete`)
 
@@ -917,10 +919,9 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
   try {
     await Promise.all(itemConsumePromises)
   } catch (e) {
-    await doc.ref.update({ state: CREATED })
+    // await doc.ref.update({ state: CREATED })
     throw new functions.https.HttpsError('data-loss',
-      'Player documents are unavailable to manage item removal. ' +
-      'You can start the battle from the beginning: ' + e)
+      'Player documents are unavailable to manage item removal: ' + e)
   }
   console.log(`${raidId} - Item consumption complete`)
 
@@ -1040,17 +1041,14 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
     }
     const prizesToAllocate = prizes[userId].slice(1)
 
-    const user = await transaction.get(db.collection('users').doc(userId))
-    if (!user.exists) return Promise.resolve()
-    const {currentBadges, items} = user.data() as UserDoc
-    let {raidRecord} = user.data() as UserDoc
+    const userRef = await transaction.get(db.collection('users').doc(userId))
+    if (!userRef.exists) return Promise.resolve()
+    const user = userRef.data() as UserDoc
+    const {currentBadges, items} = user
+    let {raidRecord} = user
     // Get prizes
     prizesToAllocate.forEach(prize => {
-      if (items[prize] && items[prize] > 0) {
-        items[prize]++
-      } else {
-        items[prize] = 1
-      }
+      awardItem(user, prize as ItemId)
     })
     if (raidRecord) {
       raidRecord[1]++

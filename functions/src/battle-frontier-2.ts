@@ -857,7 +857,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     })
   }
 
-  const prize: Gift | string | undefined = (() => {
+  const prize: Gift | ItemId | undefined = (() => {
     if (match.result === RESULT_PLAYER_VICTORY) {
       if (BATTLE_RULES[tier].Gift) {
         const filteredGifts = BATTLE_RULES[tier].Gift.filter(gift =>
@@ -888,35 +888,31 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   })()
 
   await db.runTransaction(async (transaction) => {
-    const user = await transaction.get(userRef)
+    const userTransRef = await transaction.get(userRef)
+    const user = userTransRef.data() as UserDoc
     if (typeof prize !== 'string' && prize !== undefined) {
-      const {hiddenItemsFound} = user.data()
+      const {hiddenItemsFound} = user
       hiddenItemsFound.push(prize.giftId)
-      await transaction.update(user.ref, { battleStadiumRecord, hiddenItemsFound })
+      await transaction.update(userTransRef.ref, { battleStadiumRecord, hiddenItemsFound })
     } else if (typeof prize === 'string') {
-      const {items} = user.data()
+      const {items} = user
+      const netWorth = calculateNetWorth(user)
+      // Improve prize output for newer users
+      const prizeMultiplier = netWorth < 1000 ? 2 : 1
       // Double the reward with an Amulet Coin
       if (heldItems.includes('amuletcoin')) {
         if (prize) {
-          if (items[prize] && items[prize] > 0) {
-            items[prize] += 2
-          } else {
-            items[prize] = 2
-          }
+          awardItem(user, prize, 2 * prizeMultiplier)
         }
       } else {
         if (prize) {
-          if (items[prize] && items[prize] > 0) {
-            items[prize]++
-          } else {
-            items[prize] = 1
-          }
+          awardItem(user, prize, 1 * prizeMultiplier)
         }
       }
-      await transaction.update(user.ref, { battleStadiumRecord, items })
+      await transaction.update(userTransRef.ref, { battleStadiumRecord, items })
     } else {
       // Prize is undefined, so just updated record
-      await transaction.update(user.ref, { battleStadiumRecord })
+      await transaction.update(userTransRef.ref, { battleStadiumRecord })
     }
   })
   try {
@@ -955,6 +951,7 @@ import * as Sprite from './sprites'
 import { WeatherType } from './locations-list'
 import { getForecast } from './location'
 import { PRIZE_TIERS } from './battle/prizes'
+import { awardItem, calculateNetWorth } from './users.utils'
 exports.battle_stadium_history = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
   const userSnapshot = await db.collection('users').doc(userId).get()

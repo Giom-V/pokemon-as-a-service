@@ -10,6 +10,7 @@ import { ITEMS } from './items-list';
 import { ItemId } from './type-item';
 import { BadgeId } from './type-pokemon';
 import * as P from './type-pokemon'
+import { hasItem } from './users.utils';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -313,13 +314,13 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
 
   try {
     await db.runTransaction(async transaction => {
-      const user = await transaction.get(db.collection('users').doc(userId))
-
-      if (!user.exists) {
+      const userRef = await transaction.get(db.collection('users').doc(userId))
+      if (!userRef.exists) {
         throw new functions.https.HttpsError('invalid-argument', 'User does not exist')
       }
 
-      const {currentBadges, items} = user.data() as UserDoc
+      const user = userRef.data() as UserDoc
+      const {currentBadges} = user
       console.debug(userId, lookingForId)
 
       if (!Pkmn.get(speciesId)) {
@@ -333,11 +334,10 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
       }
 
       if (heldItem) {
-        if (items[heldItem] <= 0 || isNaN(items[heldItem])) {
+        if (!hasItem(user, heldItem)) {
           throw new functions.https.HttpsError('invalid-argument', `User does not have item ${heldItem}`)
         }
       }
-
     })
   } catch (e) {
     throw new functions.https.HttpsError('data-loss', `Cannot process upload validation: ${e}`)

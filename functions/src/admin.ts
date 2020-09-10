@@ -8,6 +8,7 @@ import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
 import { Badge } from './badge';
 import * as P from './type-pokemon'
+import { calculateNetWorth } from './users.utils'
 const bucket = admin.storage().bucket()
 const db = admin.firestore();
 
@@ -507,18 +508,10 @@ exports.admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
   let priceList = []
 
   for (let i = 0; i < querySnapshot.docs.length; i++) {
-    const {ldap, items} = querySnapshot.docs[i].data()
+    const user = querySnapshot.docs[i].data() as UserDoc
+    const {ldap, items} = user
     if (!items) continue
-    let netWorth = 0
-    for (const [item, count] of Object.entries(items)) {
-      if (ITEMS[item]) {
-        const itemEntry = ITEMS[item]
-        netWorth += itemEntry.sell * (count as number)
-      } else {
-        console.warn(`${item} is priceless!`)
-      }
-    }
-    netWorth += items.pokeball // Add Pokeballs though they sell for 0
+    const netWorth = calculateNetWorth(user)
     priceList.push({ldap, netWorth})
   }
   // Sort to get the wealthiest

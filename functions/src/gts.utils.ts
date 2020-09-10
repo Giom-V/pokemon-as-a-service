@@ -2,6 +2,7 @@ import { Badge } from "./badge"
 import * as P from './type-pokemon'
 import { UserDoc } from "./db-types"
 import { ItemId } from "./type-item"
+import { hasItem, awardItem } from "./users.utils"
 
 export type ItemBasedFunction = (item: string) => string
 
@@ -158,7 +159,7 @@ export const trainerVerify = (user: UserDoc, species: P.BadgeId, item?: ItemId) 
     throw new Error(`Trainer does not have exact Pokemon ${species}`)
   }
   if (item !== undefined) {
-    if (items[item] === undefined || items[item] <= 0) {
+    if (!hasItem(user, item)) {
       throw new Error(`Trainer does not have hold item ${item}`)
     }
   }
@@ -199,11 +200,7 @@ export const swap = (origin: UserDoc, destination: UserDoc, destinationId: strin
     if (!tradeEffects || !tradeEffects.consumesItem) {
       html += `You receive one ${item} as an extra gift.<br>`
       // Grant item to `destination`
-      if (destination.items[item]) {
-        destination.items[item]++
-      } else {
-        destination.items[item] = 1
-      }
+      awardItem(destination, item)
       origin.items[item]--
     }
   }
