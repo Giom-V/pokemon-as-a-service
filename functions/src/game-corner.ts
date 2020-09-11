@@ -336,77 +336,77 @@ interface RadioQuizDoc {
 import { radioQuizHiddenIds, gameConfigLoad, radioQuizQuestions } from './game-config'
 import {CLEAR_BELL} from './quests'
 import { ItemId } from './type-item';
+import { UserDoc } from './db-types';
+import { awardItem } from './users.utils';
 
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {question, answer, hiddenItem} = data
   await gameConfigLoad()
 
-  const userDoc = await db.collection('users').doc(userId).get()
-  const {items, hiddenItemsFound} = userDoc.data()
-  if (hiddenItemsFound.includes(hiddenItem)) {
-    return {
-      html: `Sorry, you have already played this week.`
-    }
-  }
-  if (!radioQuizHiddenIds().includes(hiddenItem)) {
-    return {
-      html: `You try to call in the answer, but the show has already ended.`
-    }
-  }
-
-  const doc = await db.collection('radioQuiz').doc(question).get()
-  const docData = doc.data() as RadioQuizDoc
-  console.log(`User selected ${answer} and the real answer is ${docData.answer}`)
-
-  if (answer === docData.answer) {
-    // Mark hidden item
-    hiddenItemsFound.push(hiddenItem)
-
-    // The prizes you may win depend on the day of the week
-    const prize = (() => {
-      if (!hiddenItemsFound.includes(CLEAR_BELL)) {
-        hiddenItemsFound.push(CLEAR_BELL)
-        return 'Clear Bell'
-      } else {
-        const prizePool = radioQuizRewards[new Date().getDay()]
-        const randomPrize = prizePool[Math.floor(Math.random() * prizePool.length)]
-        if (items[randomPrize]) {
-          items[randomPrize]++
-        } else {
-          items[randomPrize] = 1
-        }
-        return randomPrize
+  return await db.runTransaction(async t => {
+    const userRef = await t.get(db.collection('users').doc(userId))
+    const user = userRef.data() as UserDoc
+    const {items, hiddenItemsFound} = user
+    if (hiddenItemsFound.includes(hiddenItem)) {
+      return {
+        html: `Sorry, you have already played this week.`
       }
-    })()
-    try {
-      await db.collection('users').doc(userId).update({ items, hiddenItemsFound })
-    } catch (e) {
-      console.error(`Cannot give prize to ${userId}`, e)
     }
-    try {
-      await doc.ref.update({ correct: docData.correct + 1 })
-    } catch (e) {
-      console.error('Cannot update quiz correctness', e)
+    if (!radioQuizHiddenIds().includes(hiddenItem)) {
+      return {
+        html: `You try to call in the answer, but the show has already ended.`
+      }
+    }
+    const doc = await db.collection('radioQuiz').doc(question).get()
+    const docData = doc.data() as RadioQuizDoc
+    console.log(`User selected ${answer} and the real answer is ${docData.answer}`)
+    if (answer === docData.answer) {
+      // Mark hidden item
+      hiddenItemsFound.push(hiddenItem)
+  
+      // The prizes you may win depend on the day of the week
+      const prize = (() => {
+        if (!hiddenItemsFound.includes(CLEAR_BELL)) {
+          hiddenItemsFound.push(CLEAR_BELL)
+          return 'Clear Bell'
+        } else {
+          const prizePool = radioQuizRewards[new Date().getDay()]
+          const randomPrize = prizePool[Math.floor(Math.random() * prizePool.length)]
+          awardItem(user, randomPrize)
+          return randomPrize
+        }
+      })()
+      try {
+        await t.update(userRef.ref, { items, hiddenItemsFound })
+      } catch (e) {
+        console.error(`Cannot give prize to ${userId}`, e)
+      }
+      try {
+        await doc.ref.update({ correct: docData.correct + 1 })
+      } catch (e) {
+        console.error('Cannot update quiz correctness', e)
+      }
+  
+      const label = ITEMS[prize] ? ITEMS[prize].label : prize
+      if (!ITEMS[prize]) {
+        console.error(`Prize ${prize} is not a canonical prize`)
+      }
+      return {
+        prize,
+        html: `${Sprite.img(Sprite.item(prize as ItemId))}<br>` +
+          `Correct! Here is a <strong>${label}</strong>. I hope to see you play again next week.`
+      }
     }
 
-    const label = ITEMS[prize] ? ITEMS[prize].label : prize
-    if (!ITEMS[prize]) {
-      console.error(`Prize ${prize} is not a canonical prize`)
+    try {
+      await doc.ref.update({ wrong: docData.wrong + 1 })
+    } catch (e) {
+      console.error('Cannot update quiz wrongness', e)
     }
+
     return {
-      prize,
-      html: `${Sprite.img(Sprite.item(prize as ItemId))}<br>` +
-        `Correct! Here is a <strong>${label}</strong>. I hope to see you play again next week.`
+      html: `Sorry, that was the wrong answer! That's all the time we have this week. Try again next time.`
     }
-  }
-
-  try {
-    await doc.ref.update({ wrong: docData.wrong + 1 })
-  } catch (e) {
-    console.error('Cannot update quiz wrongness', e)
-  }
-  return {
-    html: `Sorry, that was the wrong answer! That's all the time we have this week. Try again next time.`
-  }
+  })
 })
