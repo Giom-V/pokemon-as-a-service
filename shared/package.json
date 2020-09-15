@@ -13,7 +13,9 @@
     "typescript": "~3.9.7"
   },
   "scripts": {
-    "build": "tsc && cp ./lib/*.js ../src && cp ./src/*.ts ../functions/src/",
+    "build": "yarn build:only && yarn copy",
+    "build:only": "tsc",
+    "copy": "cp ./lib/*.js ../src && cp ./src/*.ts ../functions/src/ && cp ./lib/pokemon/*.js ../src/pokemon && cp ./src/pokemon/*.ts ../functions/src/pokemon",
     "deploy": "",
     "test": "yarn build && ava"
   }
