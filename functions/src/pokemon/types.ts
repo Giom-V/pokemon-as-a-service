@@ -1,0 +1,36 @@
+import { MoveId } from "../type-move"
+
+export type Type = 'Bug' | 'Normal' | 'Fighting' | 'Flying' | 'Fire' | 'Poison' | 'Fairy' | 'Ghost' |
+    'Psychic' | 'Dark' | 'Dragon' | 'Steel' | 'Water' | 'Grass' | 'Ice' | 'Electric' |
+    'Ground' | 'Rock' | 'Status'
+
+export type EggGroup = 'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Field' | 'Fairy' | 'Grass'
+    | 'Human-Like' | 'Water 3' | 'Mineral' | 'Amorphous' | 'Water 2' | 'Ditto' | 'Dragon'
+    | 'Undiscovered'
+
+export interface PokemonDoc {
+  species: string
+  pokedex: string
+  abilityName?: string
+  type1: Type
+  type2?: Type
+  hp: number
+  attack: number
+  defense: number
+  spAttack: number
+  spDefense: number
+  speed: number
+  move: MoveId | MoveId[]
+  moveSupport?: MoveId[]
+  moveTMs: MoveId[]
+  moveAll?: MoveId[]
+  // For variations
+  novelMoves?: MoveId[][]
+  // Day Care
+  eggBase?: string | string[]
+  eggGroup?: EggGroup | EggGroup[]
+  levelAt?: number
+  levelTo?: string | string[]
+}
+
+export type PokemonData = {[id: string]: PokemonDoc}

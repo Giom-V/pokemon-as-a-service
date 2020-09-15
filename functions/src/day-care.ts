@@ -4,10 +4,9 @@ import { Badge } from './badge';
 import { SHINY_LIST } from './shiny';
 import { BREEDING_CLUB } from './game-config';
 import {SHINY_CHARM} from './quests'
-import { Type } from './pokemon';
+import { EggGroup, Type } from './pokemon/types';
 import { ItemEntry, ItemEntryAdventureLog } from './items';
 import * as Pkmn from './pokemon'
-import { EggGroup } from './pokemon'
 import { randomItem } from './utils';
 import * as P from './type-pokemon'
 import { ItemId } from './type-item';

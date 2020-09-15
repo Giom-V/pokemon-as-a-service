@@ -1,25 +1,24 @@
-import { Location } from "./locations-list"
-import { BadgeId } from "./type-pokemon"
 import * as P from './type-pokemon'
-import { ItemId } from "./type-item"
 import { Badge } from "./badge"
+import { Location } from './locations-list'
+import { ItemId } from './type-item'
 
 export const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
-
-export interface OptCapt {
-  html: string
-}
 
 export interface PokemonQuestArgs {
   userJoinedDate: number // Timestamp
   location: Location
-  currentBadges: BadgeId[]
+  currentBadges: P.BadgeId[]
   items: {[item in ItemId]?: number}
   hiddenItemsFound: string[]
   battleStadiumRecord: number[]
   id: string
   researchCompleted: number
   raidRecord: number[]
+}
+
+export interface OptCapt {
+  html: string
 }
 
 export function captureMewtwo(quest: PokemonQuestArgs): OptCapt | void {

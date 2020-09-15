@@ -1,7 +1,7 @@
 import { Log, newLog, logDamage,
   Move, Pokemon, Field, statBuff,
 } from './battle/types'
-import {PokemonDoc} from './pokemon'
+import {PokemonDoc, Type} from './pokemon/types'
 import {ItemId} from './type-item'
 import * as Utils from './utils'
 import { typeMatchup } from './battle/matchup'
@@ -31,7 +31,7 @@ export const criticalHit = (move: Move): CriticalHit => {
 interface TypeMultiplier extends Log {
   mult: number
 }
-export const typeMultiplier = (target: Pokemon, type: Pkmn.Type): TypeMultiplier => {
+export const typeMultiplier = (target: Pokemon, type: Type): TypeMultiplier => {
   if (!target) return {msg:[], mult: 1}
   let mult = typeMatchup[type][target.type1]
   if (target.type2) {
@@ -154,6 +154,7 @@ export function attack(
   const adjustedDmg = Math.min(dmg, target.currentHp)
   if (move.power > 0) {
     log.push(logDamage(target, adjustedDmg))
+    target.moves.lastMove = move.name
   }
 
   if (statusLog) {
@@ -164,7 +165,6 @@ export function attack(
     log.push(tempStatusLog)
   }
 
-  target.moves.lastMove = move.name
   log.push(move.onAfterMove(caster, target, move, adjustedDmg, field))
   if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMove) {
     log.push(casterItem.onAfterCasterMove(caster, target, move, caster.heldItemConsumed, adjustedDmg))

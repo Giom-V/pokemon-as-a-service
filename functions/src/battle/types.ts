@@ -1,4 +1,4 @@
-import { Type, PokemonDoc } from "../pokemon"
+import { Type, PokemonDoc } from "../pokemon/types"
 import { WeatherEvent } from "./weather"
 
 export interface Pokemon extends PokemonDoc {

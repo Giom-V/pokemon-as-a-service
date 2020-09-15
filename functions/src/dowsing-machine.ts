@@ -354,7 +354,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === Q.DEOXYS) {
     return {
-      html: `<img src="${Sprite.pkmn(P.Deoxys)}" /><br>
+      html: `<img src="${Sprite.pkmn(pokemon)}" /><br>
         A burst of light shoots out of the meteorite and a lifeform assembles itself.
         It looks around at its surroundings with an air of curiosity. It seems to find you
         to be the most curious.`
@@ -363,7 +363,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === Q.DEOXYS_ATK) {
     return {
-      html: `<img src="${Sprite.pkmn(P.Deoxys_Attack)}" /><br>
+      html: `<img src="${Sprite.pkmn(pokemon)}" /><br>
         Through the chaos of its attacks, it stops when it spots you. The
         lifeform appears to be intimidated by you, and it calms down.`
     }
@@ -371,7 +371,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === Q.DEOXYS_DEF) {
     return {
-      html: `<img src="${Sprite.pkmn(P.Deoxys_Defense)}" /><br>
+      html: `<img src="${Sprite.pkmn(pokemon)}" /><br>
         The lifeform's barriers seem impenetrable. Yet, when it sees you nearby,
         the barriers go away and it seems to await your response.`
     }
@@ -379,7 +379,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   if (hiddenItem === Q.DEOXYS_SPE) {
     return {
-      html: `<img src="${Sprite.pkmn(P.Deoxys_Speed)}" /><br>
+      html: `<img src="${Sprite.pkmn(pokemon)}" /><br>
         While others search far and wide for the missing lifeform, it appears to
         have retreated into the meteorite. It reforms as it detects your presence.`
     }
@@ -698,7 +698,10 @@ exports.quest_donate = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', 'Do not do this please')
   }
 
-  // Get our global counter for *SHINY MEWTWO*
+  const quest = GLOBAL_QUESTS[0]
+  const {dbKey} = quest
+
+  // Get our global counter
   const total = await db.runTransaction(async transaction => {
     const globalDoc = await transaction.get(db.collection('test').doc('global'))
     const user = await transaction.get(db.collection('users').doc(userId))
@@ -706,17 +709,17 @@ exports.quest_donate = functions.https.onCall(async (data, context) => {
     if (items.pokeball < donations) {
       throw new functions.https.HttpsError('invalid-argument', 'You are donating too much')
     }
-    let {shinyLugia} = globalDoc.data()
-    const total = GLOBAL_QUESTS[0].count
-    if (shinyLugia > total) {
+    let current = globalDoc.data()[dbKey]
+    const total = quest.count
+    if (current > total) {
       throw new functions.https.HttpsError('invalid-argument', 'The goal has already been met!')
     }
-    const toDonate = Math.min(total - shinyLugia, donations)
+    const toDonate = Math.min(total - current, donations)
     items.pokeball -= toDonate
-    shinyLugia += toDonate
-    transaction.update(globalDoc.ref, {shinyLugia})
+    current += toDonate
+    transaction.update(globalDoc.ref, {[dbKey]: current})
     transaction.update(user.ref, {items})
-    return shinyLugia
+    return current
   })
 
   return {

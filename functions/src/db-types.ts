@@ -1,4 +1,4 @@
-import { Type } from "./pokemon"
+import { Type } from "./pokemon/types"
 import { ItemId } from "./type-item"
 import { WeatherType } from "./locations-list"
 
@@ -21,6 +21,13 @@ export interface UserDoc {
   pokedex?: {
     kanto: number
     johto: number
+    hoenn: number
+    sinnoh: number
+    unova: number
+    kalos: number
+    alola: number
+    lost: number
+    galar: number
   }
   releasedBadges?: string[] // Deprecated
   releasedTimes?: number[] // Deprecated

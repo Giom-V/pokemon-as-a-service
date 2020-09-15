@@ -80,7 +80,7 @@ async function listMajors(auth) {
     'potw-201-x',
     'potw-201-y',
     'potw-201-z',
-    'potw-201-?',
+    'potw-201-%3F',
     'potw-201-!',
     'potw-327-a',
     'potw-327-b',
@@ -139,7 +139,7 @@ async function listMajors(auth) {
       if (pokedex && pokedex.johto === 100) {
         ldapList.add('potw-dex-johto')
       }
-      if (pokedex && pokedex.johto === 135) {
+      if (pokedex && pokedex.hoenn === 135) {
         ldapList.add('potw-dex-hoenn')
       }
 

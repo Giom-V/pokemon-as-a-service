@@ -1,7 +1,7 @@
 import { Movepool, getCondition, APPLY_TEMP_STATUS, removeCondition } from "./movepool"
 import { logHeal, Item, Pokemon } from "./types"
 import { StatusMap } from "./status"
-import { Type } from "../pokemon"
+import { Type } from "../pokemon/types"
 import { MoveId } from "../type-move"
 import { Badge } from "../badge"
 import * as P from '../type-pokemon'

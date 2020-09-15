@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { randomItem } from './utils'
 import { Badge } from './badge';
-import {PokemonDoc} from './pokemon'
+import {PokemonDoc} from './pokemon/types'
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
 import { UserDoc, DbRaid } from './db-types';
@@ -828,7 +828,10 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
         throw new functions.https.HttpsError('invalid-argument',
           'This raid already completed. It cannot be started again')
       }
-      await transaction.update(doc.ref, {state: IN_PROGRESS})
+      await transaction.update(doc.ref, {
+        state: IN_PROGRESS,
+        timestampUpdated: Date.now()
+      })
     })
   } catch (e) {
     throw new functions.https.HttpsError('unavailable',
@@ -1058,7 +1061,7 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
     console.log('Player', userId, 'claims', prizesToAllocate, raidId)
     // Player then captures the Pokemon
     currentBadges.push(boss)
-    await transaction.update(user.ref, { currentBadges, items })
+    await transaction.update(userRef.ref, { currentBadges, items })
     // Mark that the prize has been given to prevent duplicate awards
     if (claimUsers) {
       const updatedClaimUsers = claimUsers.filter(id => id !== userId)
