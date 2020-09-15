@@ -1,5 +1,6 @@
 import { Badge } from "./badge";
 import * as P from './type-pokemon';
+import * as L from "./legendary-quests";
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE';
 export const SQUIRTBOTTLE = 's233iymSHWm4HxT3Q2M4';
@@ -50,7 +51,8 @@ export const LEGENDARY_ITEM_QUESTS = [{
         docId: MEWTWO,
         badge: 'potw-item-airmail',
         title: 'Cinnabar Island Journals',
-        hint: ['There are lost pages from an old journal. Can they all be recovered?']
+        hint: ['There are lost pages from an old journal. Can they all be recovered?'],
+        quest: L.Mewtwo,
     }, {
         docId: MEW,
         badge: 'potw-encounter-truck',
@@ -154,12 +156,13 @@ export const GLOBAL_QUEST_DATE = (() => {
         legendaryDate.getUTCDate() === 2; // September 2nd
 });
 export const GLOBAL_QUESTS = [{
-        docId: 'available',
-        // docId: 'unavailable',
-        badge: 'potw-249-shiny',
-        title: 'Shiny Lugia Raids',
+        // docId: 'available',
+        docId: 'unavailable',
+        dbKey: 'shinyHoOh',
+        badge: 'potw-250-shiny',
+        title: 'Shiny Ho-Oh Raids',
         count: 1000000,
-        hint: ['A global pot of 1,000,000 Pokeballs will unlock a day of Shiny Lugia raids.']
+        hint: ['A global pot of 1,000,000 Pokeballs will unlock a day of Shiny Ho-Oh raids.']
     }];
 export const ONEP_ACHIEVEMENTS = [{
         badge: 'potw-dex-kanto',

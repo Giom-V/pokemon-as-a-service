@@ -219,6 +219,56 @@ class MyQuests extends PolymerElement {
     return badge
   }
 
+  generateLQuestBadge(quest, complete) {
+    const badge = document.createElement('img')
+    badge.src = Sprite.badge(quest.badge)
+    badge.title = quest.title
+    badge.alt = `Badge icon for quest ${quest.title}`
+    badge.classList.add('badge')
+
+    if (!complete && quest.docId !== 'available') {
+      badge.classList.add('unfound')
+    }
+    badge.onclick = () => {
+      document.getElementById('quest-dialog').open()
+      document.getElementById('quest-dialog-head').innerText = quest.title
+      document.getElementById('quest-dialog-details').innerText = ''
+      const legendaryQuest = quest.quest
+
+      document.getElementById('quest-dialog-head').href = `/dowsing?${quest.docId}`
+
+      document.getElementById('quest-dialog-details').innerHTML +=
+        `${quest.hint[0]}<br><br>`
+
+      if (complete) {
+        document.getElementById('quest-dialog-details').innerHTML +=
+          '<b>QUEST COMPLETE!</b><br><br>'
+        legendaryQuest.hints.forEach(hint => {
+          document.getElementById('quest-dialog-details').innerHTML +=
+            `<small>✔️ ${hint.msg}</small><br>`
+        })
+      } else {
+        let endOf = false
+        legendaryQuest.hints.forEach(hint => {
+          if (endOf) return
+          if (hint.completed(this.questArgs)) {
+            document.getElementById('quest-dialog-details').innerHTML +=
+              `<small>✔️ ${hint.msg}</small><br>`
+          } else {
+            endOf = true
+            document.getElementById('quest-dialog-details').innerHTML +=
+              `<small>${hint.msg}</small><br>`
+          }
+        })
+        if (!endOf) {
+          document.getElementById('quest-dialog-details').innerHTML +=
+            `<a href="/dowsing?${quest.docId}">All tasks have been completed!</a>`
+        }
+      }
+    }
+    return badge
+  }
+
   async postWeather() {
     const locationList = await getForecasts(firebase)
     this.interestingLocations = Object.entries(locationList.forecasts)
@@ -237,7 +287,19 @@ class MyQuests extends PolymerElement {
   }
 
   async updateData(data) {
+    this.userData = data
     const {hiddenItemsFound, researchCurrent, items} = data
+    this.questArgs = {
+      userJoinedDate: data.lastPokeball,
+      // location: locationDoc, // No way to reliably get secret location data
+      currentBadges: data.currentBadges,
+      items: data.items,
+      hiddenItemsFound: data.hiddenItemsFound,
+      battleStadiumRecord: data.battleStadiumRecord,
+      // id: hiddenItem,
+      researchCompleted: data.researchCompleted,
+      raidRecord: data.raidRecord,
+    }
     this.pokeball = items.pokeball
 
     const keyItemsDiv = this.$['key-items-found']
@@ -269,7 +331,11 @@ class MyQuests extends PolymerElement {
     const legendaryItemsDiv = this.$['legendary-items-found']
     legendaryItemsDiv.innerHTML = ''
     for (const quest of Q.LEGENDARY_ITEM_QUESTS) {
-      legendaryItemsDiv.appendChild(this.generateQuestBadge(quest, hiddenItemsFound.includes(quest.docId)))
+      if (quest.quest) {
+        legendaryItemsDiv.appendChild(this.generateLQuestBadge(quest, hiddenItemsFound.includes(quest.docId)))
+      } else {
+        legendaryItemsDiv.appendChild(this.generateQuestBadge(quest, hiddenItemsFound.includes(quest.docId)))
+      }
     }
 
     const globalItemsDiv = this.$['global-items-found']
@@ -378,8 +444,9 @@ class MyQuests extends PolymerElement {
     this.db = firebase.firestore();
 
     const global = await this.db.collection('test').doc('global').get()
-    const {shinyLugia} = global.data()
-    this.$['donate-current'].innerText = `${shinyLugia} donations`
+    const quest = Q.GLOBAL_QUESTS[0].dbKey
+    const current = global.data()[quest.dbKey]
+    this.$['donate-current'].innerText = `${current} donations`
   }
 }
 

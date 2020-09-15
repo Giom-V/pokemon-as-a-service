@@ -1,5 +1,7 @@
 import { Badge } from "./badge"
 import * as P from './type-pokemon'
+import { LegendaryQuest } from "./legendary-quests"
+import * as L from "./legendary-quests"
 
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
@@ -39,10 +41,12 @@ export interface Quest {
   badge: string
   title: string
   hint: string[]
+  quest?: LegendaryQuest
 }
 
 export interface GlobalQuest extends Quest {
   count: number
+  dbKey: string
 }
 
 interface Condition {
@@ -84,7 +88,8 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   docId: MEWTWO,
   badge: 'potw-item-airmail',
   title: 'Cinnabar Island Journals',
-  hint: ['There are lost pages from an old journal. Can they all be recovered?']
+  hint: ['There are lost pages from an old journal. Can they all be recovered?'],
+  quest: L.Mewtwo,
 }, {
   docId: MEW,
   badge: 'potw-encounter-truck',
@@ -191,12 +196,13 @@ export const GLOBAL_QUEST_DATE = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  badge: 'potw-249-shiny',
-  title: 'Shiny Lugia Raids',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'shinyHoOh',
+  badge: 'potw-250-shiny',
+  title: 'Shiny Ho-Oh Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Pokeballs will unlock a day of Shiny Lugia raids.']
+  hint: ['A global pot of 1,000,000 Pokeballs will unlock a day of Shiny Ho-Oh raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Achivement[] = [{
