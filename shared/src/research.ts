@@ -3,6 +3,7 @@ import * as P from './type-pokemon'
 import * as Pkmn from './pokemon'
 import * as Sprite from './sprites'
 import { ItemId } from "./type-item";
+import { Type } from "./pokemon/types";
 
 export interface ResearchParams {
   capturedPokemon?: BadgeId
@@ -50,7 +51,7 @@ export const CATCHERPIE: ResearchQuest = {
   },
 }
 
-function catchSpecificType(type: Pkmn.Type, _: BadgeId): ResearchQuest {
+function catchSpecificType(type: Type, _: BadgeId): ResearchQuest {
   return {
     title: `Catch a ${type}-type Pokemon`,
     steps: 1,

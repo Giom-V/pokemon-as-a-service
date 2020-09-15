@@ -21,7 +21,9 @@ export const SHINY_LIST_JOHTO = [
 
 export const SHINY_LIST_HOENN = [
   ...gen(252, 376),
+  P.Castform_Sunny, P.Castform_Snowy, P.Castform_Rainy,
   P.Latias, P.Latios, P.Deoxys,
+  P.Deoxys_Attack, P.Deoxys_Defense, P.Deoxys_Speed,
 ]
 
 // Generally available shiny Pokemon, for encounters and eggs and such
@@ -40,11 +42,16 @@ export const SHINY_KANTO_EXTRA = [
 ]
 
 export const SHINY_JOHTO_EXTRA = [
-  P.Raikou, P.Entei, P.Suicune
+  P.Raikou, P.Entei, P.Suicune,
+  P.Lugia,
   //'potw-249', 'potw-250', 'potw-251',
 ]
 
-export const SHINY_HOENN_EXTRA = []
+export const SHINY_HOENN_EXTRA = [
+  `${P.Spinda}-a-shiny`,
+  `${P.Spinda}-b-shiny`,
+  `${P.Spinda}-c-shiny`,
+]
 
 export const SHINY_KANTO = SHINY_LIST_KANTO.length + SHINY_KANTO_EXTRA.length
 export const SHINY_JOHTO = SHINY_LIST_JOHTO.length + SHINY_JOHTO_EXTRA.length
