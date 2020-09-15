@@ -769,7 +769,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0,
+    power: 1,
     type: 'Fighting',
     onAfterMove: (caster, target, move) => {
       if (!caster.moves.lastMove) {
@@ -790,7 +790,10 @@ export const Movepool: Movepool = {
       caster['counterLastHp'] = caster.currentHp
       return applyStaticDamage(caster, target, delta * 2)
     },
-    onBeforeMove: nop,
+    onBeforeMove: (_, __, move) => {
+      move.power = 0
+      return nop()
+    },
   },
   Crabhammer: {
     name: 'Crabhammer',
@@ -1038,9 +1041,12 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0,
+    power: 1,
     type: 'Dragon',
-    onBeforeMove: nop,
+    onBeforeMove: (_, __, move) => {
+      move.power = 0
+      return nop()
+    },
     onAfterMove: (caster, target) => {
       return applyStaticDamage(caster, target, 40)
     }
@@ -2023,7 +2029,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0,
+    power: 1,
     type: 'Psychic',
     onAfterMove: (caster, target, move) => {
       if (!caster.moves.lastMove) {
@@ -2044,7 +2050,10 @@ export const Movepool: Movepool = {
       caster['mirrorCoatLastHp'] = caster.currentHp
       return applyStaticDamage(caster, target, delta * 2)
     },
-    onBeforeMove: nop,
+    onBeforeMove: (_, __, move) => {
+      move.power = 0
+      return nop()
+    },
   },
   'Moonblast': {
     // Same as Bug Buzz
