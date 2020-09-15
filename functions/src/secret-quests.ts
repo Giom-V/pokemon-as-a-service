@@ -290,7 +290,7 @@ export function captureRayquaza(quest: PokemonQuestArgs): OptCapt | void {
   }
   if (!hiddenItemsFound.includes(RED_ORB)) {
     return {
-      html: 'In the distance you see a large volanic cave.'
+      html: 'In the distance you see a large volcanic cave.'
     }
   }
   if (!hiddenItemsFound.includes(BLUE_ORB)) {
