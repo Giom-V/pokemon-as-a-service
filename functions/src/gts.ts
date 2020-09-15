@@ -374,16 +374,25 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
 async function updateAdventureLog(
     transaction: FirebaseFirestore.Transaction, tradeId: string, userId: string,
     adventureLog: FirebaseFirestore.DocumentSnapshot,
-    gtsDoc: FirebaseFirestore.DocumentSnapshot) {
+    gtsDoc: FirebaseFirestore.DocumentSnapshot,
+    created: boolean) {
+
+  const tag = (() => {
+    if (created) {
+      return 'entriesCreated'
+    }
+    return 'entriesCompleted'
+  })()
+
   if (adventureLog.exists) {
     console.log(`${tradeId} - Updating seller adventure log`)
     // Check size and make amends
-    const {entriesCreated} = adventureLog.data()
-    if (entriesCreated && entriesCreated.length > 2500) {
-      console.log(`${tradeId} - Amend GTS for ${entriesCreated.length} created items`)
+    const entries = adventureLog.data()[tag]
+    if (entries && entries.length > 2500) {
+      console.log(`${tradeId} - Amend GTS for ${entries.length} created(${created}) items`)
       // Amend this
       const speciesIds = []
-      const simpleLog = entriesCreated.filter(entry => {
+      const simpleLog = entries.filter(entry => {
         if (speciesIds.includes(entry.speciesId)) {
           return false
         }
@@ -397,12 +406,12 @@ async function updateAdventureLog(
       }))
       await transaction.update(adventureLog.ref, {
         upToDate: true,
-        entriesCreated: simpleLog
+        [tag]: simpleLog
       })
     } else {
       await transaction.update(adventureLog.ref, {
         upToDate: true,
-        entriesCreated: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
+        [tag]: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
           timestampCompleted: new Date().getTime(),
           completed: true,
           user2: userId,
@@ -412,7 +421,7 @@ async function updateAdventureLog(
   } else {
     await transaction.set(adventureLog.ref, {
       upToDate: true,
-      entriesCreated: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
+      [tag]: FieldValue.arrayUnion(Object.assign(gtsDoc.data(), {
         timestampCompleted: new Date().getTime(),
         completed: true,
         user2: userId,
@@ -493,7 +502,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
       // Grant you a badge, remove the previous one
       try {
-        trainerVerify(merchant, lookingForId, /*tradeHeldItem*/) // May throw if not valid
+        trainerVerify(merchant, lookingForId, lookingForItem) // May throw if not valid
       } catch (e) {
         throw new functions.https.HttpsError('failed-precondition',
           'Merchant does not have this Pokemon')
@@ -576,8 +585,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         user2: userId,
       })
 
-      await updateAdventureLog(transaction, tradeId, sellerDoc.id, merchantAdventureLog, gtsDoc)
-      await updateAdventureLog(transaction, tradeId, merchantDoc.id, sellerAdventureLog, gtsDoc)
+      await updateAdventureLog(transaction, tradeId, sellerDoc.id, merchantAdventureLog, gtsDoc, true)
+      await updateAdventureLog(transaction, tradeId, merchantDoc.id, sellerAdventureLog, gtsDoc, false)
 
       // Lookup ldap
       const merchantLdap = merchantDoc.data().ldap

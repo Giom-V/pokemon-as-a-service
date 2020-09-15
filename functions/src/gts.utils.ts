@@ -198,7 +198,7 @@ export const swap = (origin: UserDoc, destination: UserDoc, destinationId: strin
 
   if (item !== undefined) {
     if (!tradeEffects || !tradeEffects.consumesItem) {
-      html += `You receive one ${item} as an extra gift.<br>`
+      // html += `You receive one ${item} as an extra gift.<br>`
       // Grant item to `destination`
       awardItem(destination, item)
       origin.items[item]--
