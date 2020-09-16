@@ -16,7 +16,7 @@ export const hasItem = (user: UserDoc, item: ItemId, count: number = 1) => {
 }
 
 export const awardItem = (user: UserDoc, item: ItemId, count: number = 1) => {
-  if (hasItem(user, item, count)) {
+  if (hasItem(user, item)) {
     user.items[item] += count
   } else {
     user.items[item] = count
