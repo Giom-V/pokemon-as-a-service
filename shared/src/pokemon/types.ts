@@ -34,3 +34,5 @@ export interface PokemonDoc {
 }
 
 export type PokemonData = {[id: string]: PokemonDoc}
+
+export const generalTms: MoveId[] = ['Protect', 'Swagger', 'Secret Power', 'Facade']
