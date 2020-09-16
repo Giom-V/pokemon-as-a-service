@@ -9,14 +9,6 @@ export const SQUIRTBOTTLE = 's233iymSHWm4HxT3Q2M4'
 export const POKEDOLL = '36NAlRfdNYXVi0Nh2Xvz'
 export const DEVONSCOPE = 'anOUNkH5HIfmTJJW0gbU'
 export const MAGNETTRAIN_PASS = 'C4Nkyuy7Dsdpoutsv3K9'
-export const MEW = 'RDYwoV8ZGOpBSdrp7vUc' // Truck
-export const MEWTWO = 'mKB5KRO0zXgdYRX5IT9u' // Air Mail
-export const FAB_MAIL = 'Xv6mAuwg9cnNykghYYEl'
-export const DREAM_MAIL = 'geEzpCyuSiPxeaVUuCen'
-export const BEAD_MAIL = 'hDcDXWmJgszg2w01NsYT'
-export const LUGIA = 'nYMmUHukrSWQA6dKVhT9'
-export const HO_OH = 'acEfMaNcEAbk3ZHOUJUn'
-export const GS_BALL = 'uKy8bueq7RfB2Ia6akfq'
 
 export const RED_ORB = 'JuCHMym4GZdwCHJeq9bw'
 export const GROUDON = 'vf0sLO0DvvXFDvb23mlf'
@@ -28,9 +20,6 @@ export const DEOXYS = 'Xv1vMdFBFFqitJNgmPrU'
 export const DEOXYS_ATK = 'BillPRwi517H2SsXdXk6'
 export const DEOXYS_DEF = 'aCSab2jD3CkpIKUqmMp7'
 export const DEOXYS_SPE = 'xdDzQkmHNctK2tLbGwd7'
-export const REGIROCK = '4rIca77rI58p349pgWEK'
-export const REGICE = 'ggJHm8iE2YI0bxlyXxjo'
-export const REGISTEEL = 'u77F1gEHfRe5kbMN5hP5'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
@@ -42,6 +31,7 @@ export interface Quest {
   title: string
   hint: string[]
   quest?: LegendaryQuest
+  gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' | 'Xv1vMdFBFFqitJNgmPrU'
 }
 
 export interface GlobalQuest extends Quest {
@@ -81,94 +71,117 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   docId: DEVONSCOPE,
   badge: 'potw-item-devonscope',
   title: 'Seeing the Unseeable',
+  gate: CATCH_CHARM_GSC,
   hint: ['Can you identify the invisible force blocking your path?']
 }]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
-  docId: MEWTWO,
+  docId: L.MEWTWO,
   badge: 'potw-item-airmail',
   title: 'Cinnabar Island Journals',
   hint: ['There are lost pages from an old journal. Can they all be recovered?'],
   quest: L.Mewtwo,
 }, {
-  docId: MEW,
+  docId: L.MEW,
   badge: 'potw-encounter-truck',
   title: 'Mysterious Truck',
-  hint: ['Is something underneath the truck? May need to push it out of the way.']
+  hint: ['Is something underneath the truck? May need to push it out of the way.'],
+  quest: L.Mew,
 }, {
   docId: CLEAR_BELL,
   badge: 'potw-item-clearbell',
   title: 'Collect the Clear Bell',
+  gate: CATCH_CHARM_RBY,
   hint: ['Try your luck at trivia knowledge on the radio.']
 }, {
-  docId: LUGIA,
+  docId: L.LUGIA,
+  quest: L.captureLugia,
   badge: 'potw-item-silverwing',
   title: 'The Pristine Silver Wing',
+  gate: CATCH_CHARM_RBY,
   hint: ['It has been said that a mysterious creature will present itself to strong trainers holding the wing.']
 }, {
-  docId: HO_OH,
+  docId: L.HO_OH,
+  quest: L.captureHoOh,
   badge: 'potw-item-rainbowwing',
   title: 'The Brilliant Rainbow Wing',
+  gate: CATCH_CHARM_RBY,
   hint: ['Myths state that a strong creature will show itself to trainers who are strong while holding the wing.']
 }, {
-  docId: GS_BALL,
+  docId: L.GS_BALL,
+  quest: L.captureCelebi,
   badge: 'potw-item-gsball',
   title: 'The Foresty Shrine',
+  gate: CATCH_CHARM_RBY,
   hint: ['You want to build a small wooden shrine in the woods. You will need to collect some materials.']
 }, {
   docId: GROUDON,
   badge: 'potw-item-redorb',
   title: 'The Mystery of the Red Orb',
+  gate: CATCH_CHARM_GSC,
   hint: ['A trainer may give you a Red Orb if you prove yourself. What does it do?']
 }, {
   docId: KYOGRE,
   badge: 'potw-item-blueorb',
-  title: 'The Legend of the Blue ORb',
+  title: 'The Legend of the Blue Orb',
+  gate: CATCH_CHARM_GSC,
   hint: ['A trainer may give you a Blue Orb if you prove yourself. What does it do?']
 }, {
-  docId: REGIROCK,
+  docId: L.REGIROCK,
+  quest: L.captureRegirock,
   badge: 'potw-encounter-regir',
   title: 'Rocky Cavern',
+  gate: CATCH_CHARM_GSC,
   hint: ['A rocky cavern is rumored to appear in the midst of a sandstorm.']
 }, {
-  docId: REGICE,
+  docId: L.REGICE,
+  quest: L.captureRegice,
   badge: 'potw-encounter-regii',
   title: 'Icy Cavern',
+  gate: CATCH_CHARM_GSC,
   hint: ['The mirage of an ice cave is said to show up in the snow.']
 }, {
-  docId: REGISTEEL,
+  docId: L.REGISTEEL,
+  quest: L.captureRegisteel,
   badge: 'potw-encounter-regis',
   title: 'Iron Cavern',
+  gate: CATCH_CHARM_GSC,
   hint: ['Intimidating bolts of lightning are said to strike a cave made of metal.']
 }, {
   docId: RAYQUAZA,
   badge: 'potw-encounter-skypillar',
   title: 'Entering Sky Pillar',
+  gate: CATCH_CHARM_GSC,
   hint: ['There is a pillar that appears to touch the sky while in the middle of the ocean. Who built it?']
 }, {
   docId: JIRACHI,
   badge: 'potw-encounter-wish',
   title: 'Wishing Star',
+  gate: CATCH_CHARM_GSC,
   hint: ['Professor Birch has spoken about shooting stars at night and a comet that comes once a millennium!']
 }, {
   docId: DEOXYS,
   badge: 'potw-encounter-meteorite',
   title: 'A strange lifeform',
+  gate: CATCH_CHARM_GSC,
   hint: ['A strange lifeform has been identified in the middle of a meteorite from outer space!']
 }, {
   docId: DEOXYS_ATK,
   badge: 'potw-encounter-meteorite',
   title: 'The strange lifeform attacks!',
+  gate: DEOXYS,
   hint: ['The strange lifeform is growing to an intimidating size!']
 }, {
   docId: DEOXYS_DEF,
   badge: 'potw-encounter-meteorite',
   title: 'The strange lifeform protects!',
+  gate: DEOXYS,
   hint: ['Attempts to subdue the lifeform are being nullified with its shielding!']
 }, {
   docId: DEOXYS_SPE,
   badge: 'potw-encounter-meteorite',
   title: 'The strange lifeform vanishes!',
+  gate: DEOXYS,
   hint: ['During the encounter with the lifeform, it has quickly vanished into the unknown!']
 }]
 

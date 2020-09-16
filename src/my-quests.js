@@ -170,10 +170,13 @@ class MyQuests extends PolymerElement {
 
       <div class="card">
         <h2>Achievements</h2>
+
         <div id="achievement-items-found"></div>
 
         <h3>Community Achievements</h3>
-        <p>Many community-created achievements can be found here.</p>
+        <p>Many community-created achievements can be found here.</p><br>
+        <small><a href$="{{achievementsFr}}" target="_blank">Request new community achievement</a></small><br>
+
         <div id="community-items-found"></div>
       </div>
     `;
@@ -257,7 +260,7 @@ class MyQuests extends PolymerElement {
           } else {
             endOf = true
             document.getElementById('quest-dialog-details').innerHTML +=
-              `<small>${hint.msg}</small><br>`
+              `<small>☐ ${hint.msg}</small><br>`
           }
         })
         if (!endOf) {
@@ -305,6 +308,9 @@ class MyQuests extends PolymerElement {
     const keyItemsDiv = this.$['key-items-found']
     keyItemsDiv.innerHTML = ''
     for (const quest of Q.KEY_ITEM_QUESTS) {
+      if (quest.gate && !hiddenItemsFound.includes(quest.gate)) {
+        continue // Do not show this in the list
+      }
       keyItemsDiv.appendChild(this.generateQuestBadge(quest, hiddenItemsFound.includes(quest.docId)))
     }
 
@@ -331,6 +337,9 @@ class MyQuests extends PolymerElement {
     const legendaryItemsDiv = this.$['legendary-items-found']
     legendaryItemsDiv.innerHTML = ''
     for (const quest of Q.LEGENDARY_ITEM_QUESTS) {
+      if (quest.gate && !hiddenItemsFound.includes(quest.gate)) {
+        continue // Do not show this in the list
+      }
       if (quest.quest) {
         legendaryItemsDiv.appendChild(this.generateLQuestBadge(quest, hiddenItemsFound.includes(quest.docId)))
       } else {
@@ -447,6 +456,9 @@ class MyQuests extends PolymerElement {
     const quest = Q.GLOBAL_QUESTS[0].dbKey
     const current = global.data()[quest.dbKey]
     this.$['donate-current'].innerText = `${current} donations`
+
+    const about = await firebase.functions().httpsCallable('about_info')()
+    this.achievementsFr = about.data.templates.achievements
   }
 }
 
