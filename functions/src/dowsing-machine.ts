@@ -23,12 +23,13 @@ import { haircutBrosArray, radioQuizHiddenIds, radioQuizQuestions } from './game
 import { SHINY_LIST } from './shiny';
 import { Badge } from './badge';
 import { ITEMS } from './items-list'
-import { captureKyogre, captureGroudon, captureRayquaza, captureJirachi, captureDeoxys, captureRegice, captureRegirock, captureRegisteel } from './secret-quests'
+import { captureKyogre, captureGroudon, captureRayquaza, captureJirachi, captureDeoxys } from './secret-quests'
 import { ItemId } from './type-item'
 import * as P from './type-pokemon'
-import { captureMewtwo, PokemonQuestArgs, OptCapt, oneWeekAgo } from './dowsing-machine.utils'
+import { PokemonQuestArgs, OptCapt } from './dowsing-machine.utils'
 import { getLocation } from './location'
 import { Location } from './locations-list'
+import * as L from './legendary-quests'
 
 
 const db = admin.firestore()
@@ -164,23 +165,26 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
   })
 }
 
-export const LEGENDARY_QUESTS = {
-  [Q.MEWTWO]: captureMewtwo,
-  [Q.MEW]: captureMew,
-  [Q.LUGIA]: captureLugia,
-  [Q.HO_OH]: captureHoOh,
-  [Q.GS_BALL]: captureCelebi,
+export const LEGACY_LEGENDARY_QUESTS = {
   [Q.KYOGRE]: captureKyogre,
   [Q.GROUDON]: captureGroudon,
   [Q.RAYQUAZA]: captureRayquaza,
-  [Q.REGIROCK]: captureRegirock,
-  [Q.REGICE]: captureRegice,
-  [Q.REGISTEEL]: captureRegisteel,
   [Q.JIRACHI]: captureJirachi,
   [Q.DEOXYS]: captureDeoxys,
   [Q.DEOXYS_ATK]: captureDeoxys,
   [Q.DEOXYS_DEF]: captureDeoxys,
   [Q.DEOXYS_SPE]: captureDeoxys,
+}
+
+export const LEGENDARY_QUESTS = {
+  [L.MEWTWO]: L.Mewtwo,
+  [L.MEW]: L.Mew,
+  [L.LUGIA]: L.captureLugia,
+  [L.HO_OH]: L.captureHoOh,
+  [L.GS_BALL]: L.captureCelebi,
+  [L.REGIROCK]: L.captureRegirock,
+  [L.REGICE]: L.captureRegice,
+  [L.REGISTEEL]: L.captureRegisteel,
 }
 
 const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: string) => {
@@ -235,7 +239,17 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
     // Conditional capture
     if (hiddenItem in LEGENDARY_QUESTS) {
-      const cap = await LEGENDARY_QUESTS[hiddenItem](questArgs)
+      const {hints} = LEGENDARY_QUESTS[hiddenItem] as L.LegendaryQuest
+      for (const hint of hints) {
+        const hintCompleted = await hint.completed(questArgs)
+        if (!hintCompleted) {
+          return {
+            html: hint.msg
+          }
+        }
+      }
+    } else if (hiddenItem in LEGACY_LEGENDARY_QUESTS) {
+      const cap = await LEGACY_LEGENDARY_QUESTS[hiddenItem](questArgs)
       if (cap) { return cap }
     } else if (magnetTrainIds()[hiddenItem]) {
       const cap = captureMagnetTrainPass(questArgs, items)
@@ -450,29 +464,6 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
   })
 }
 
-function captureMew(quest: PokemonQuestArgs): OptCapt | void {
-  const {userJoinedDate, hiddenItemsFound, currentBadges} = quest
-  // Mew
-  if (userJoinedDate > oneWeekAgo) {
-    return {
-      html: 'There is a truck.'
-    }
-  }
-  if (!Badge.containsExactSpecies(currentBadges, P.Machamp)) {
-    return {
-      html: 'There is a truck. It is too heavy to move. If only you had a ' +
-        'strong Pokemon that could use its Strength...'
-    }
-  }
-  if (!hiddenItemsFound.includes(Q.MEWTWO) || !hiddenItemsFound.includes(Q.BEAD_MAIL) ||
-      !hiddenItemsFound.includes(Q.DREAM_MAIL) || !hiddenItemsFound.includes(Q.FAB_MAIL)) {
-    // You have not unlocked Mew yet.
-    return {
-      html: 'The truck was pushed forward. There is nothing under the truck.'
-    }
-  }
-}
-
 function captureMagnetTrainPass(quest: PokemonQuestArgs, items: {[item in ItemId]: number}): OptCapt | void {
   const {hiddenItemsFound, id} = quest
   // Pokedoll/Magnet train pass
@@ -508,123 +499,6 @@ function captureKecleon(hiddenItems: string[]): OptCapt | void {
     return {
       html: `<img src="${Sprite.badge('potw-encounter-nothing')}" /><br>` +
         'You see nothing front of you. It is blocking your path.'
-    }
-  }
-}
-
-function captureLugia(quest: PokemonQuestArgs) {
-  return captureLugiaHoOh(quest, 'Lugia')
-}
-
-function captureHoOh(quest: PokemonQuestArgs) {
-  return captureLugiaHoOh(quest, 'HoOh')
-}
-
-function captureLugiaHoOh(quest: PokemonQuestArgs, which: 'Lugia' | 'HoOh'): OptCapt | void {
-  const msgMap = {
-    Lugia: 'You pick up the wing. It has a metallic look. You can sense it came from something ' +
-      `mysterious, although it doesn't seem to think you're very strong.`,
-    HoOh: 'You pick up the feather. It has a magnificient glow. You know it was dropped by a ' +
-      'strong Pokemon. However, it seems to be ignoring you.'
-  }
-  const humilityMap = {
-    Lugia: 'You feel a powerful being hovering above you. It seems intrigued by you, but sees you as ' +
-      'overconfident.',
-    HoOh: 'You notice a large presence flying in front of you. It looks with some interest, but ' +
-      'does not know whether you are humble.'
-  }
-
-  const {userJoinedDate, battleStadiumRecord, hiddenItemsFound} = quest
-  if (userJoinedDate > oneWeekAgo) {
-    return {
-      html: msgMap[which]
-    }
-  }
-
-  if (!battleStadiumRecord) {
-    return { html: msgMap[which] }
-  }
-
-  // Check battle stadium record, with two tiers depending on which you get first
-  if ((which === 'Lugia' && hiddenItemsFound.includes(Q.HO_OH)) ||
-      (which === 'HoOh' && hiddenItemsFound.includes(Q.LUGIA))) {
-    // Tier 2 - 18 wins
-    if (battleStadiumRecord[1] < 18) {
-      return { html: msgMap[which] }
-    }
-  } else {
-    // Tier 1 - 6 wins
-    if (battleStadiumRecord[1] < 6) {
-      return { html: msgMap[which] }
-    }
-  }
-
-  if (battleStadiumRecord[2] < 1) {
-    // Be humble. Lose once.
-    return { html: humilityMap[which] }
-  }
-}
-
-function captureCelebi(quest: PokemonQuestArgs): OptCapt | void {
-  const {userJoinedDate, currentBadges, items} = quest
-  if (userJoinedDate > oneWeekAgo) {
-    return {
-      html: 'You want to craft something, but you do not know how. ' +
-        'You may need to visit a library and read for a while.'
-    }
-  }
-
-  // Check that we have a Farfetch'd
-  if (!Badge.containsExactSpecies(currentBadges, P.Farfetchd)) {
-    return {
-      html: 'You want to build something out of wood, but you will need some help cutting down trees.'
-    }
-  }
-
-  // Check that we have a Heracross, proxy for headbutting
-  if (!Badge.containsExactSpecies(currentBadges, P.Heracross)) {
-    return {
-      html: 'As you approach the trees, you hear something buzzing inside. You should probably find ' +
-        'out what is hiding in the trees.'
-    }
-  }
-
-  // Check that we have caught Apricorn-exclusive Pokemon
-  if (!Badge.containsExactSpecies(currentBadges, P.Jumpluff) ||
-      !Badge.containsExactSpecies(currentBadges, P.Togetic) ||
-      !Badge.containsExactSpecies(currentBadges, P.Pupitar) ||
-      !Badge.containsExactSpecies(currentBadges, P.Flaaffy) ||
-      !Badge.containsExactSpecies(currentBadges, P.Miltank) ||
-      !Badge.containsExactSpecies(currentBadges, P.Chinchou) ||
-      !Badge.containsExactSpecies(currentBadges, P.Qwilfish) ||
-      !Badge.containsExactSpecies(currentBadges, P.Murkrow)
-  ) {
-    return {
-      html: 'The tree dropped several apricorns. These may be good to turn into Pokeballs.'
-    }
-  }
-
-  // Check that we have Yanma, proxy for bug catching
-  if (!Badge.containsExactSpecies(currentBadges, P.Yanma)) {
-    return {
-      html: 'You take a step back. You have finished the woodwork on your shrine. It is a good ' +
-        'time to take a break. The park is close.'
-    }
-  }
-
-  // Check that we have a bigmushroom
-  if (!items.bigmushroom || items.bigmushroom <= 0) {
-    return {
-      html: 'Your shrine looks good, but a bit sparse. It may be good to add a decoration to ' +
-        'give it more of a forest-y aesthetic.'
-    }
-  }
-  
-  // Check that we have charcoal
-  if (!items.charcoal || items.charcoal <= 0) {
-    return {
-      html: 'You are happy with how the shrine looks. You shiver. It is getting pretty cold. You ' +
-        'should find some way to keep warm.'
     }
   }
 }
