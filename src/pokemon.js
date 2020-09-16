@@ -31,16 +31,12 @@ export const get = (id) => {
     if (badge.variant !== undefined) {
         if (baseDoc.novelMoves && baseDoc.novelMoves[badge.variant]) {
             baseDoc.novelMoves[badge.variant].forEach(move => {
-                const moveDetails = MoveTypeMap[move];
-                if (!moveDetails) {
-                    console.error(`${id} has unexpected move ${move}`);
-                    return; // Fail
-                }
                 if (SupportMoves.includes(move)) {
                     // This is a support move, add there instead
                     baseDoc.moveSupport = [...baseDoc.moveSupport, move];
                 }
                 else {
+                    const moveDetails = MoveTypeMap[move];
                     if (Array.isArray(baseDoc.move)) {
                         const oldMove0 = MoveTypeMap[baseDoc.move[0]];
                         const oldMove1 = MoveTypeMap[baseDoc.move[1]];

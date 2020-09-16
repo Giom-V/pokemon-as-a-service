@@ -35,6 +35,18 @@ test('Support moves go into secondary slot', t => {
   t.deepEqual(weezing1.moveSupport, ['Will-O-Wisp'])
 })
 
+test('Support moves that are status', t => {
+  const latias1 = Pkmn.get(`${P.Latias}-var1`)
+  t.deepEqual(latias1.move, ['Dragon Breath', 'Mist Ball', 'Energy Ball'])
+  t.deepEqual(latias1.moveSupport, ['Calm Mind'])
+  t.deepEqual(latias1.moveAll, [
+    'Dragon Breath',
+    'Mist Ball',
+    'Energy Ball',
+    'Calm Mind'
+  ])
+})
+
 test('var0 get novel moves', t => {
   const butterfree0 = Pkmn.get(`${P.Butterfree}-var0`)
   t.deepEqual(butterfree0.move, ['Bug Buzz', 'Wing Attack', 'Electroweb', 'Confusion'])
