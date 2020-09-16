@@ -81,7 +81,7 @@ class TrainerCard extends PolymerElement {
         </paper-dropdown-menu>
         <span id="user-location-weather"></span>
         <br>
-        <small id="user-location-fr"><a href="https://b.corp.google.com/issues/new?component=554511&template=1397489" target="_blank">
+        <small id="user-location-fr"><a href$="{{locationFr}}" target="_blank">
           Add new location
         </a></small>
 
@@ -293,7 +293,7 @@ class TrainerCard extends PolymerElement {
     this.$['user-location-weather'].innerHTML = this.locationsForecast
   }
 
-  ready() {
+  async ready() {
     super.ready();
     this.db = firebase.firestore();
     this.locations = []
@@ -417,6 +417,9 @@ class TrainerCard extends PolymerElement {
       document.querySelector('#forbes-list').innerHTML = html
       document.querySelector('#forbes-dialog').open()
     }
+
+    const about = await firebase.functions().httpsCallable('about_info')()
+    this.locationFr = about.data.templates.location
 
     // this.populateTrainerClasses()
     // this.$['trainer-classes'].querySelectorAll('img').forEach(element => {

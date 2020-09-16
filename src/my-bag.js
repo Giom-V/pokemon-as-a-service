@@ -85,13 +85,15 @@ class MyBag extends PolymerElement {
 
       <div class="card">
         <h1>TMs</h1>
-        <i>Let your Pokemon learn a new move <a href='/battle-stadium'>while battling</a> to get an advantage</i>
+        <i>Let your Pokemon learn a new move <a href='/battle-stadium'>while battling</a> to get an advantage</i><br>
+        <small><a href$="{{movesFr}}" target="_blank">Request new TM</a></small><br>
         <div id='items-tms'></div>
       </div>
 
       <div class="card">
         <h1>TRs</h1>
-        <i>Let your Pokemon use a new move <b>once</b> <a href='/battle-stadium'>while battling</a> to get an advantage</i>
+        <i>Let your Pokemon use a new move <b>once</b> <a href='/battle-stadium'>while battling</a> to get an advantage</i><br>
+        <small><a href$="{{movesFr}}" target="_blank">Request new TR</a></small><br>
         <div id='items-trs'></div>
       </div>
 
@@ -401,6 +403,9 @@ class MyBag extends PolymerElement {
       })
       this.$['res-history'].innerHTML = html
     }
+
+    const about = await firebase.functions().httpsCallable('about_info')()
+    this.movesFr = about.data.templates.moves
   }
 }
 

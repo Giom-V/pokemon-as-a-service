@@ -618,6 +618,12 @@ export const about_info = functions.https.onCall(async (data, context) => {
     },
     mailing: {
       url: 'http://g/pokemon-of-the-week'
+    },
+    templates: {
+      location: 'https://b.corp.google.com/issues/new?component=554511&template=1397489',
+      variants: 'https://b.corp.google.com/issues/new?component=554511&template=1505676',
+      moves: 'https://b.corp.google.com/issues/new?component=554511&template=1505883',
+      achievements: 'https://b.corp.google.com/issues/new?component=554511&template=1505547',
     }
   }
 })

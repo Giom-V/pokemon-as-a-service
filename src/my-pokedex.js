@@ -139,6 +139,7 @@ class MyPokedex extends PolymerElement {
         </div>
 
         <div id="dex-variants">
+          <small><a href$="{{variantsFr}}" target="_blank">Request new variant</a></small><br>
           <p><b>Variants:</b>
             <span id="count-variants">?</span> /
             <span id="total-variants"></span>
@@ -479,6 +480,9 @@ class MyPokedex extends PolymerElement {
     this.generateUnownBadges()
     this.generateVariantsBadges()
     this.readPokedex()
+
+    const about = await firebase.functions().httpsCallable('about_info')()
+    this.variantsFr = about.data.templates.variants
   }
 }
 
