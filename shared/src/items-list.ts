@@ -861,7 +861,26 @@ const ITEMS_MOVES: ItemList = {
     buy: 0, sell: 10,
     battle: true, daycare: false,
   },
+  [TX('tm', 'Dazzling Gleam')]: {
+    label: 'TM-080 Dazzling Gleam',
+    category: 'tms',
+    buy: 20, sell: 10,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Nature Power')]: {
+    label: 'TM-089 Nature Power',
+    category: 'tms',
+    buy: 20, sell: 10,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Secret Power')]: {
+    label: 'TM-090 Secret Power',
+    category: 'tms',
+    buy: 20, sell: 10,
+    battle: true, daycare: false,
+  },
   // TM Nature Power
+  // TM Secret Power
   // TM Superpower
   /* TRs */
   [TX('tr', 'String Shot')]: {
@@ -1074,12 +1093,38 @@ const ITEMS_MOVES: ItemList = {
     buy: 16, sell: 8,
     battle: true, daycare: false,
   },
-  // 'tr-Belly Drum': {}
+  [TX('tr', 'Reflect')]: {
+    label: 'TR-035 Reflect',
+    category: 'trs',
+    buy: 16, sell: 8,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Light Screen')]: {
+    label: 'TR-036 Light Screen',
+    category: 'trs',
+    buy: 16, sell: 8,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Belly Drum')]: {
+    label: 'TR-037 Belly Drum',
+    category: 'trs',
+    buy: 10, sell: 5,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Cotton Spore')]: {
+    label: 'TR-038 Cotton Spore',
+    category: 'trs',
+    buy: 10, sell: 5,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Haze')]: {
+    label: 'TR-039 Haze',
+    category: 'trs',
+    buy: 10, sell: 5,
+    battle: true, daycare: false,
+  }
   // 'tr-Safeguard': {}
-  // 'tr-Cotton Spore': {}
   // tr-Haze
-  // tr-Reflect
-  // tr-Light Screen
   // 'tr-Endure': {
   //   label: 'TR-0XX Endure',
   //   category: 'trs',

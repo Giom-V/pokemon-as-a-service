@@ -692,6 +692,9 @@ export const Inventory: Inventory = {
   'tm-Giga Impact': itemTechnicalMachine('Giga Impact'),
   'tm-Dive': itemTechnicalMachine('Dive'),
   'tm-Fly': itemTechnicalMachine('Fly'),
+  'tm-Dazzling Gleam': itemTechnicalMachine('Dazzling Gleam'),
+  'tm-Nature Power': itemTechnicalMachine('Nature Power'),
+  'tm-Secret Power': itemTechnicalMachine('Secret Power'),
   /** TRs */
   'tr-String Shot': itemTechnicalRecord('String Shot'),
   'tr-Protect': itemTechnicalRecord('Protect'),
@@ -727,4 +730,9 @@ export const Inventory: Inventory = {
   'tr-Flatter': itemTechnicalRecord('Flatter'),
   'tr-Nasty Plot': itemTechnicalRecord('Nasty Plot'),
   'tr-Grass Whistle': itemTechnicalRecord('Grass Whistle'),
+  'tr-Reflect': itemTechnicalRecord('Reflect'),
+  'tr-Light Screen': itemTechnicalRecord('Light Screen'),
+  'tr-Belly Drum': itemTechnicalRecord('Belly Drum'),
+  'tr-Cotton Spore': itemTechnicalRecord('Cotton Spore'),
+  'tr-Haze': itemTechnicalRecord('Haze'),
 }

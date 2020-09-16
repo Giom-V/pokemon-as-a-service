@@ -150,6 +150,14 @@ export function attack(
     move.power /= 2 // Halve the base power of Electric-type moves
   }
 
+  if (field.reflect && move.attackKey === 'attack') {
+    move.power /= 2 // Halve the base power of physical attacks
+  }
+
+  if (field.lightScreen && move.attackKey === 'spAttack') {
+    move.power /= 2 // Halve the base power of special attacks
+  }
+
   const dmg = atkStat * mult * stab * move.power * dmgRange / defStat * 50
   const adjustedDmg = Math.min(dmg, target.currentHp)
   if (move.power > 0) {
@@ -403,6 +411,12 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
   if (field.mudSport) {
     field.mudSport--
   }
+  if (field.reflect) {
+    field.reflect--
+  }
+  if (field.lightScreen) {
+    field.lightScreen--
+  }
 
   console.log('Turn ends')
 
@@ -448,7 +462,9 @@ export function execute(
     naturePower: 'Grass',
     weather,
     trickRoom: false,
-    mudSport: 0
+    mudSport: 0,
+    reflect: 0,
+    lightScreen: 0,
   }
 
   log.push(weather.onActivation([...players, ...opponents]))

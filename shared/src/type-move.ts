@@ -47,5 +47,6 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Hail' | 'Sandstorm' | 'Sunny Day' | 'Rain Dance' | 'Draco Meteor' |
     'Wring Out' | 'Barrier' | 'Blaze Kick' | 'Throat Chop' | 'Smart Strike' |
     'Toxic Thread' | 'Reversal' | 'Ominous Wind' | 'Metal Claw' | 'Psycho Cut' |
+    'Reflect' | 'Light Screen' | 'Belly Drum' | 'Cotton Spore' |
+    'Nature Power' | 'Secret Power' | 'Haze' |
     'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield'
-

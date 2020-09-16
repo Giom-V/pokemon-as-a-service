@@ -60,18 +60,19 @@ export const TMS_GS: ItemId[] = [
 export const TMS_RSE: ItemId[] = [
   'tm-Rock Tomb', 'tm-Focus Punch', 'tm-Shock Wave', 'tm-Overheat',
   'tm-Facade', 'tm-Aerial Ace', 'tm-Extrasensory', 'tm-Water Pulse',
-  'tm-Dive',
+  'tm-Dive', 'tm-Nature Power', 'tm-Secret Power',
 ]
 
 export const TRS_RB: ItemId[] = [
   'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
   'tr-Thunder Wave', 'tr-Metronome', 'tr-Agility', 'tr-Mimic',
-  'tr-Poison Powder'
+  'tr-Poison Powder', 'tr-Haze',
 ]
 
 export const TRS_GS: ItemId[] = [
   'tr-Protect', 'tr-Swagger', 'tr-Defense Curl', 'tr-Hypnosis',
-  'tr-Confuse Ray',
+  'tr-Confuse Ray', 'tr-Reflect', 'tr-Light Screen', 'tr-Belly Drum',
+  'tr-Cotton Spore',
 ]
 
 export const TRS_RSE: ItemId[] = [

@@ -4,6 +4,7 @@ import * as Pkmn from '../pokemon'
 import { randomItem } from "../utils"
 import { MoveId } from "../type-move"
 import { Weathers } from "./weather"
+import { TerrainType } from "../locations-list"
 
 type Movepool = {
   [name in MoveId]: Move
@@ -60,6 +61,13 @@ const FREEZE_25 = (_, target: Pokemon, __, ___, field: Field) => {
       return APPLY_STATUS(target, StatusMap.Frozen,
         `${target.species} became frozen!`)
     }
+  }
+  return { msg: [] }
+}
+const SLEEP_25 = (_, target: Pokemon) => {
+  if (Math.random() < 0.25) {
+    return APPLY_STATUS(target, StatusMap.Sleep,
+      `${target.species} fell asleep!`)
   }
   return { msg: [] }
 }
@@ -484,6 +492,27 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (caster) => BUFF_STAT(caster, 'defense', 2)
   },
+  'Belly Drum': {
+    name: 'Belly Drum',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: (caster, _, move) => {
+      if (caster.currentHp <= caster.totalHp / 2) {
+        move.failed = true
+      }
+      return newLog()
+    },
+    onAfterMove: (caster) => {
+      caster.statBuffs.attack = 6
+      const log = logDamage(caster, caster.totalHp / 2)
+      log.add(`${caster.species} cut its HP and maximized its attack`)
+      return log
+    }
+  }
   Bide: {
     name: 'Bide',
     accuracy: 1,
@@ -762,6 +791,17 @@ export const Movepool: Movepool = {
     type: 'Psychic',
     onBeforeMove: nop,
     onAfterMove: CONFUSE_25,
+  },
+  'Cotton Spore': {
+    name: 'Cotton Spore',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Grass',
+    onBeforeMove: nop,
+    onAfterMove: (_, target) => BUFF_STAT(target, 'speed', -2)
   },
   Counter: {
     name: 'Counter',
@@ -1565,6 +1605,34 @@ export const Movepool: Movepool = {
       return BUFF_STAT(caster, 'speed', -1)
     }
   },
+  // Due to targeting restrictions, this only hits one Pokemon
+  'Haze': {
+    name: 'Haze',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Ice',
+    onBeforeMove: nop,
+    onAfterMove: (caster, target) => {
+      caster.statBuffs.attack = 0
+      caster.statBuffs.defense = 0
+      caster.statBuffs.spAttack = 0
+      caster.statBuffs.spDefense = 0
+      caster.statBuffs.speed = 0
+
+      target.statBuffs.attack = 0
+      target.statBuffs.defense = 0
+      target.statBuffs.spAttack = 0
+      target.statBuffs.spDefense = 0
+      target.statBuffs.speed = 0
+
+      const log = newLog()
+      log.add(`The stat changes of ${caster.species} and ${target.species} were reset`)
+      return log
+    }
+  },
   'Head Smash': {
     name: 'Head Smash',
     accuracy: 0.85,
@@ -1880,6 +1948,22 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: PARALYZE_25,
   },
+  'Light Screen': {
+    name: 'Light Screen',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (_, __, ___, ____, field) => {
+      field.lightScreen = 5
+      const log = newLog()
+      log.add('A screen of light surrounded the Pokemon and its allies')
+      return log
+    }
+  },
   'Luster Purge': {
     name: 'Luster Purge',
     accuracy: 1,
@@ -2106,6 +2190,42 @@ export const Movepool: Movepool = {
     onAfterMove: (caster: Pokemon) => {
       return BUFF_STAT(caster, 'spAttack', 2)
     }
+  },
+  'Nature Power': {
+    name: 'Nature Power',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Status',
+    onBeforeMove: (caster, target, move, field) => {
+      const terrainToMove: {[terrain: TerrainType]: MoveId} = {
+        Bay: 'Hydro Pump',
+        Beach: 'Hydro Pump',
+        Mountain: 'Power Gem',
+        Tropical: 'Energy Ball',
+        Rural: 'Energy Ball',
+        Desert: 'Mud Bomb',
+        Grasslands: 'Energy Ball',
+        Gardens: 'Energy Ball',
+        Forest: 'Energy Ball',
+        Urban: 'Tri Attack',
+        Rainforest: 'Energy Ball',
+        Oceanic: 'Hydro Pump',
+      }
+      const updatedMove = {...Movepool[terrainToMove[field.locationTerrain]]}
+      move.name = updatedMove.name
+      move.accuracy = updatedMove.accuracy
+      move.attackKey = updatedMove.attackKey
+      move.defenseKey = updatedMove.defenseKey
+      move.criticalHit = updatedMove.criticalHit
+      move.power = updatedMove.power
+      move.type = updatedMove.type
+      move.onAfterMove = updatedMove.onAfterMove
+      return move.onBeforeMove(caster, target, move, field)
+    },
+    onAfterMove: nop,
   },
   'Needle Arm': {
     name: 'Needle Arm',
@@ -2575,6 +2695,22 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop
   },
+  Reflect: {
+    name: 'Reflect',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (_, __, ___, ____, field) => {
+      field.reflect = 5
+      const log = newLog()
+      log.add('A reflective screen protects the Pokemon and its allies')
+      return log
+    }
+  },
   Return: {
     name: 'Return',
     accuracy: 1,
@@ -2710,6 +2846,34 @@ export const Movepool: Movepool = {
     type: 'Water',
     onBeforeMove: nop,
     onAfterMove: BURN_25
+  },
+  'Secret Power': {
+    name: 'Secret Power',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.1,
+    type: 'Normal',
+    onBeforeMove: nop,
+    onAfterMove: (caster, target, move, field) => {
+      const terrainToEffect: {[terrain: TerrainType]: MoveId} = {
+        Bay: ATK_NERF_25,
+        Beach: ATK_NERF_25,
+        Mountain: FLINCH_25,
+        Tropical: SLEEP_25,
+        Rural: SLEEP_25,
+        Desert: SPD_NERF_25, // No accuracy
+        Grasslands: SLEEP_25,
+        Gardens: SLEEP_25,
+        Forest: SLEEP_25,
+        Urban: PARALYZE_25,
+        Rainforest: SLEEP_25,
+        Oceanic: ATK_NERF_25,
+      }
+      const effect = terrainToEffect[field.locationTerrain]
+      return effect(caster, target, move, field)
+    },
   },
   'Self-Destruct': {
     name: 'Self-Destruct',

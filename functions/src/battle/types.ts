@@ -1,5 +1,6 @@
 import { Type, PokemonDoc } from "../pokemon/types"
 import { WeatherEvent } from "./weather"
+import { TerrainType } from "../locations-list"
 
 export interface Pokemon extends PokemonDoc {
   badge: string
@@ -94,9 +95,12 @@ export interface Ability {
 export interface Field {
   trickRoom: boolean
   weather: WeatherEvent
+  locationTerrain: TerrainType
   terrain?: never
   naturePower: Type
   mudSport: number
+  reflect: number
+  lightScreen: number
 }
 
 export interface Log {
