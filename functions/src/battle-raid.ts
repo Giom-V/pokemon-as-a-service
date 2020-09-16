@@ -613,6 +613,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     },
   }
+  opponentPokemon['raidBoss'] = true
 
   // Buff Raid Boss
   switch (rating) {
