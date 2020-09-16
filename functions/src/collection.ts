@@ -13,6 +13,7 @@ import * as P from './type-pokemon'
 import { accomodateResearch } from './research-quests';
 import { ItemId } from './type-item';
 import { getLocation } from './location';
+import { ITEMS } from './items-list';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -210,7 +211,8 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
   let html = `<img src="${url}" /><br>
     You caught a wild ${details.species}!<br>`
   if (holdItem) {
-    html += `<br>It was holding a <strong>${holdItem}</strong>! You placed it in your bag.<br><br>`
+    const label = ITEMS[holdItem].label
+    html += `<br>It was holding a <strong>${label}</strong>! You placed it in your bag.<br><br>`
   }
   html += `${details.species} was sent to the PC!`
   const pokedex = `${details.species}'s information was added to the Pokedex:<br>
