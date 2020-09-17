@@ -84,6 +84,7 @@ async function listMajors(auth) {
     'potw-201-!',
     'potw-327-a',
     'potw-327-b',
+    'potw-327-c',
     'potw-351-sunny',
     'potw-351-rainy',
     'potw-351-snowy',
