@@ -890,6 +890,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
+  'Dark Pulse': {
+    name: 'Dark Pulse',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.95,
+    type: 'Dark',
+    onBeforeMove: nop,
+    onAfterMove: FLINCH_25
+  },
   'Defense Curl': {
     name: 'Defense Curl',
     accuracy: Infinity,
@@ -3258,7 +3269,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.5,
+    power: 1.6,
     type: 'Fighting',
     onBeforeMove: nop,
     onAfterMove: (caster) => {

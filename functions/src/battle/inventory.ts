@@ -695,6 +695,8 @@ export const Inventory: Inventory = {
   'tm-Dazzling Gleam': itemTechnicalMachine('Dazzling Gleam'),
   'tm-Nature Power': itemTechnicalMachine('Nature Power'),
   'tm-Secret Power': itemTechnicalMachine('Secret Power'),
+  'tm-Dark Pulse': itemTechnicalMachine('Dark Pulse'),
+  'tm-Superpower': itemTechnicalMachine('Superpower'),
   /** TRs */
   'tr-String Shot': itemTechnicalRecord('String Shot'),
   'tr-Protect': itemTechnicalRecord('Protect'),

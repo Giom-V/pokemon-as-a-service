@@ -879,9 +879,18 @@ const ITEMS_MOVES: ItemList = {
     buy: 20, sell: 10,
     battle: true, daycare: false,
   },
-  // TM Nature Power
-  // TM Secret Power
-  // TM Superpower
+  [TX('tm', 'Dark Pulse')]: {
+    label: 'TM-091 Dark Pulse',
+    category: 'tms',
+    buy: 20, sell: 10,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Superpower')]: {
+    label: 'TM-092 Superpower',
+    category: 'tms',
+    buy: 20, sell: 10,
+    battle: true, daycare: false,
+  },
   /* TRs */
   [TX('tr', 'String Shot')]: {
     label: 'TR-000 String Shot',
