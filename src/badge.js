@@ -26,28 +26,21 @@ export class Badge {
         if (!species) {
             return undefined;
         }
-        let speciesName = Pkmn.get(key).species;
-        if (Badge.toExtraLabel(key)) {
-            speciesName += ` ${Badge.toExtraLabel(key)}`;
-        }
-        return speciesName;
-    }
-    static toExtraLabel(id) {
-        const badge = Badge.toBadge(id);
-        let res = '';
-        if (badge.shiny)
-            res += '(Shiny)';
-        if (badge.gender === 'male')
-            res += 'Male';
-        if (badge.gender === 'female')
-            res += 'Female';
+        const badge = Badge.toBadge(key);
+        let res = Pkmn.get(key).species;
         if (badge.form) {
-            res += badge.form.substring(0, 1).toUpperCase() + badge.form.substring(1);
+            res += ' ' + badge.form.substring(0, 1).toUpperCase() + badge.form.substring(1);
         }
         if (badge.variant !== undefined) {
             const superscripts = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
             res += `${superscripts[badge.variant]}`;
         }
+        if (badge.gender === 'male')
+            res += ' Male';
+        if (badge.gender === 'female')
+            res += ' Female';
+        if (badge.shiny)
+            res += ' (Shiny)';
         return res;
     }
     static toSimpleString(badge) {
