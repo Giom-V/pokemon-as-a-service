@@ -31,6 +31,8 @@ export interface PokemonDoc {
   eggGroup?: EggGroup | EggGroup[]
   levelAt?: number
   levelTo?: string | string[]
+  // Other metadata
+  forms?: string[]
 }
 
 export type PokemonData = {[id: string]: PokemonDoc}

@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge } from './badge';
+import { Badge, IBadge } from './badge';
 import { SHINY_LIST } from './shiny';
 import { BREEDING_CLUB } from './game-config';
 import {SHINY_CHARM} from './quests'
@@ -254,6 +254,16 @@ export function getEggMoveVariation(mother: string, father: string, baby: string
   return Badge.toString(badge)
 }
 
+export function updateEggBadge(mother: string, badge: IBadge) {
+  const {forms} = Pkmn.get(mother)
+  if (forms) {
+    // For Pokemon like Spinda, their bred form is random
+    const randomForm = randomItem(forms)
+    badge.form = randomForm
+  }
+  // No return, update in-place
+}
+
 interface EggDoc {
   hatch: number
   species: string
@@ -498,6 +508,7 @@ exports.daycare = functions.https.onCall(async (data, context) => {
 
   // Compute the egg move variation here
   const variationBadge = Badge.toBadge(getEggMoveVariation(motherSpeciesId, speciesId, eggSpecies))
+  updateEggBadge(motherSpeciesId, variationBadge)
 
   if (!eggSpecies) {
     console.error(`Egg Species is undefined for ${father.eggBase}, ${mother.eggBase}, ${breedResult}`)

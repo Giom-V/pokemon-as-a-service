@@ -3,7 +3,9 @@ const admin = require('firebase-admin');
 admin.initializeApp();
 
 import test from 'ava'
-import { compatibleEggGroup, getEggMoveVariation } from '../day-care'
+import { Badge } from '../badge';
+import { compatibleEggGroup, getEggMoveVariation, updateEggBadge } from '../day-care'
+import * as P from '../type-pokemon'
 
 test('Test one mother and one father egg group', t => {
   const result = compatibleEggGroup('Monster', 'Monster')
@@ -90,4 +92,13 @@ test('Egg moves', t => {
   // Ensure support moves (stored in `.moveAll` get passed along)
   const igglybuffSing = getEggMoveVariation('potw-040-var1', 'potw-040-var1', 'potw-174')
   t.is('potw-174-var1', igglybuffSing)
+})
+
+test('Spinda baby has random form', t => {
+  const spindaUnobtainable = `${P.Spinda}-form`
+  const spindaBadge = Badge.toBadge(spindaUnobtainable)
+  t.is(spindaBadge.form, 'form')
+  const spindaBaby = Badge.toBadge(spindaUnobtainable)
+  updateEggBadge(P.Spinda, spindaBaby)
+  t.true(['a', 'b', 'c'].includes(spindaBaby.form))
 })
