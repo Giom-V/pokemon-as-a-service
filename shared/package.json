@@ -17,6 +17,6 @@
     "build:only": "tsc",
     "copy": "cp ./lib/*.js ../src && cp ./src/*.ts ../functions/src/ && cp ./lib/pokemon/*.js ../src/pokemon && cp ./src/pokemon/*.ts ../functions/src/pokemon",
     "deploy": "",
-    "test": "yarn build && ava"
+    "test": "tsc --build tsconfig-testing.json && ava"
   }
 }
