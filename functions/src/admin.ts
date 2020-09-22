@@ -2,7 +2,8 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { SHINY_LIST, SHINY_LIST_ALL } from './shiny';
 import { GROUP_BADGE_ID, MAIL_BADGES } from './game-config';
-import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, SHINY_CHARM, GROUDON, KYOGRE, REGIROCK, REGICE, REGISTEEL, RAYQUAZA, JIRACHI, DEOXYS, DEOXYS_SPE, DEOXYS_ATK, DEOXYS_DEF, } from './quests'
+import { SHINY_CHARM, GROUDON, KYOGRE, RAYQUAZA, JIRACHI, DEOXYS, DEOXYS_SPE, DEOXYS_ATK, DEOXYS_DEF, } from './quests'
+import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, REGIROCK, REGICE, REGISTEEL, } from './legendary-quests'
 import { UserDoc, HiddenItemDoc } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
@@ -239,49 +240,73 @@ exports.admin_sync_cron = functions.pubsub.schedule('0 */23 * * *').onRun(async 
 
 // Run every Wednesday
 exports.admin_dispense_cron = functions.pubsub.schedule('0 0 */1 * 3').onRun(async (_) => {
-  const querySnapshot = await db.collection('users').get()
-  const itemUpdatePromises = []
-  for (const doc of querySnapshot.docs) {
-    if (doc.id.startsWith('npc')) {
-      // This is a virtual user, mostly used for testing and GTS
-      continue;
-    }
-    itemUpdatePromises.push(db.runTransaction(async transaction => {
-      const user = await transaction.get(doc.ref)
-      const {items} = user.data() as UserDoc
-      if (items.pokeball) {
-        items.pokeball += 5
+  // Function has 1 GB memory, so can hold a limited number of users at a time
+  const LIMIT = 300
+  let lastDoc
+  while (true) {
+    const querySnapshot = await (async () => {
+      if (lastDoc) {
+        return await db.collection('users')
+          .limit(LIMIT)
+          .startAfter(lastDoc)
+          .get()
       } else {
-        items.pokeball = 5
+        return await db.collection('users')
+        .limit(LIMIT)
+        .get()
       }
-      if (isNaN(items.greatball)) {
-        console.warn('  User has NaN Greatballs')
-        items.greatball = 1
+    })()
+
+    // Update token
+    lastDoc = querySnapshot.docs[querySnapshot.docs.length-1];
+
+    const itemUpdatePromises = []
+    for (const doc of querySnapshot.docs) {
+      if (doc.id.startsWith('npc')) {
+        // This is a virtual user, mostly used for testing and GTS
+        continue;
       }
-      if (items.greatball < 0) {
-        console.warn('  User has -n Greatballs')
-        items.greatball = 0
-      }
-      if (isNaN(items.ultraball)) {
-        console.warn('  User has NaN Ultraballs')
-        items.ultraball = 1
-      }
-      if (items.ultraball < 0) {
-        console.warn('  User has -n Ultraballs')
-        items.ultraball = 0
-      }
-      if (isNaN(items.masterball)) {
-        console.warn('  User has NaN Masterballs')
-        items.masterball = 1
-      }
-      if (items.masterball < 0) {
-        console.warn('  User has -n Masterballs')
-        items.masterball = 0
-      }
-      await transaction.update(doc.ref, {items})
-    }))
+      itemUpdatePromises.push(db.runTransaction(async transaction => {
+        const user = await transaction.get(doc.ref)
+        const {items} = user.data() as UserDoc
+        if (items.pokeball) {
+          items.pokeball += 5
+        } else {
+          items.pokeball = 5
+        }
+        if (isNaN(items.greatball)) {
+          console.warn('  User has NaN Greatballs')
+          items.greatball = 1
+        }
+        if (items.greatball < 0) {
+          console.warn('  User has -n Greatballs')
+          items.greatball = 0
+        }
+        if (isNaN(items.ultraball)) {
+          console.warn('  User has NaN Ultraballs')
+          items.ultraball = 1
+        }
+        if (items.ultraball < 0) {
+          console.warn('  User has -n Ultraballs')
+          items.ultraball = 0
+        }
+        if (isNaN(items.masterball)) {
+          console.warn('  User has NaN Masterballs')
+          items.masterball = 1
+        }
+        if (items.masterball < 0) {
+          console.warn('  User has -n Masterballs')
+          items.masterball = 0
+        }
+        await transaction.update(doc.ref, {items})
+      }))
+    }  
+    await allSettled(itemUpdatePromises)
+
+    if (querySnapshot.docs.length < LIMIT) {
+      break // Exit loop once we've iterated through everyone
+    }
   }
-  await allSettled(itemUpdatePromises)
   return 'Dispensed Pokeballs'
 })
 
