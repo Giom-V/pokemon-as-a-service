@@ -475,6 +475,8 @@ class GlobalTradeSystem extends PolymerElement {
       }
       const heldItemLabel = (gtsEntry.heldItem && ITEMS[gtsEntry.heldItem]) ?
         ITEMS[gtsEntry.heldItem].label : undefined
+      const lookingForItemLabel = (gtsEntry.lookingForItem && ITEMS[gtsEntry.lookingForItem]) ?
+        ITEMS[gtsEntry.lookingForItem].label : undefined
       // Create tradeCard entry
       return {...gtsEntry, ...{
           id: gtsEntry.id,
@@ -486,6 +488,7 @@ class GlobalTradeSystem extends PolymerElement {
           disabled: lfMatches === 0,
           classList: classList,
           heldItemLabel,
+          lookingForItemLabel,
         }}
     });
   }

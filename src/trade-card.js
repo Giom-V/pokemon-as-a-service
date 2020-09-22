@@ -97,7 +97,7 @@ class TradeCard extends PolymerElement {
           </template>
 
           <template is="dom-if" if="[[entry.lookingForItem]]">
-            <i>Seeking <b>[[entry.lookingForItem]]</b> from you!</i><br>
+            <i>Seeking <b>[[entry.lookingForItemLabel]]</b> from you!</i><br>
           </template>
 
           <paper-button disabled$="[[entry.disabled]]" class$="[[entry.classList]]" on-click="_makeTrade" raised>
