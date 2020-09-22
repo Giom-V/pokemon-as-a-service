@@ -512,7 +512,7 @@ export const Movepool: Movepool = {
       log.add(`${caster.species} cut its HP and maximized its attack`)
       return log
     }
-  }
+  },
   Bide: {
     name: 'Bide',
     accuracy: 1,
@@ -2173,6 +2173,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (_, target) => BUFF_STAT(target, 'speed', -1)
   },
+  'Mud Bomb': {
+    name: 'Mud Bomb',
+    accuracy: 0.85,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1.1,
+    type: 'Ground',
+    onBeforeMove: nop,
+    onAfterMove: SPD_NERF_25,
+  },
   'Mud Sport': {
     name: 'Mud Sport',
     accuracy: Infinity,
@@ -2211,7 +2222,7 @@ export const Movepool: Movepool = {
     power: 1,
     type: 'Status',
     onBeforeMove: (caster, target, move, field) => {
-      const terrainToMove: {[terrain: TerrainType]: MoveId} = {
+      const terrainToMove: {[terrain in TerrainType]: MoveId} = {
         Bay: 'Hydro Pump',
         Beach: 'Hydro Pump',
         Mountain: 'Power Gem',
@@ -2867,8 +2878,8 @@ export const Movepool: Movepool = {
     power: 1.1,
     type: 'Normal',
     onBeforeMove: nop,
-    onAfterMove: (caster, target, move, field) => {
-      const terrainToEffect: {[terrain: TerrainType]: MoveId} = {
+    onAfterMove: (caster, target, move, _, field) => {
+      const terrainToEffect: {[terrain in TerrainType]: any} = {
         Bay: ATK_NERF_25,
         Beach: ATK_NERF_25,
         Mountain: FLINCH_25,

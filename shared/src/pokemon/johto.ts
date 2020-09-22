@@ -2518,6 +2518,9 @@ export const johto: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Bulk Up', 'Sunny Day', 'Rain Dance',
     ],
+    novelMoves: [[],
+      ['Facade']
+    ],
     "spDefense": 35,
     "spAttack": 35,
     "speed": 35,

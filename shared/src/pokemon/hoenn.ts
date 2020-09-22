@@ -369,6 +369,9 @@ export const hoenn: PokemonData = {
     moveTMs: [
       'String Shot',
     ],
+    novelMoves: [[],
+      ['Poison Sting']
+    ],
   },
   'potw-266': {
     species: 'Silcoon',
@@ -382,7 +385,10 @@ export const hoenn: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'String Shot',
       'Iron Defense',
-    ]
+    ],
+    novelMoves: [[],
+      ['Poison Sting']
+    ],
   },
   'potw-267': {
     species: 'Beautifly',
@@ -417,6 +423,9 @@ export const hoenn: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'String Shot',
       'Iron Defense',
+    ],
+    novelMoves: [[],
+      ['Poison Sting']
     ]
   },
   'potw-269': {
@@ -552,7 +561,10 @@ export const hoenn: PokemonData = {
       'Nature Power',
       'Nasty Plot',
       'Sunny Day',
-    ]
+    ],
+    novelMoves: [[],
+      ['Mega Drain', 'Bide']
+    ],
   },
   'potw-274': {
     species: 'Nuzleaf',
@@ -3476,6 +3488,9 @@ export const hoenn: PokemonData = {
     move: 'Take Down',
     moveTMs: [
       'Iron Defense',
+    ],
+    novelMoves: [[],
+      ['Iron Head']
     ],
   },
   'potw-375': {

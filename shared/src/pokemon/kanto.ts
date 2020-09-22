@@ -405,6 +405,9 @@ export const kanto: PokemonData = {
     "eggGroup": "Bug",
     "type2": "Poison",
     "move": "Poison Sting",
+    novelMoves: [[],
+      ['String Shot']
+    ],
     "spDefense": 20,
     "spAttack": 20,
     "hp": 40,
@@ -433,6 +436,9 @@ export const kanto: PokemonData = {
     "moveTMs": [
       "String Shot",
       'Iron Defense',
+    ],
+    novelMoves: [[],
+      ['String Shot']
     ],
     "speed": 35
   },
@@ -2039,6 +2045,9 @@ export const kanto: PokemonData = {
       'Metronome',
       'Calm Mind', 'Sunny Day', 'Rain Dance',
       'Knock Off', 'Reflect', 'Light Screen',
+    ],
+    novelMoves: [[],
+      ['Light Screen']
     ],
     "spDefense": 55,
     "spAttack": 105,
