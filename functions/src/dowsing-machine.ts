@@ -9,6 +9,7 @@ import {
   SHINY_CHARM,
   GLOBAL_QUESTS
 } from './quests'
+import * as L from './legendary-quests'
 import * as Q from './quests'
 import {
   sudowoodoArray,
@@ -29,7 +30,6 @@ import * as P from './type-pokemon'
 import { PokemonQuestArgs, OptCapt } from './dowsing-machine.utils'
 import { getLocation } from './location'
 import { Location } from './locations-list'
-import * as L from './legendary-quests'
 
 
 const db = admin.firestore()
@@ -288,7 +288,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
   // Come up with a nice visual to show the player
   const url = Sprite.pkmn(pokemon)
-  if (hiddenItem === Q.MEWTWO) {
+  if (hiddenItem === L.MEWTWO) {
     // Mewtwo
     return {
       html: `<img src="${Sprite.badge('potw-mail-mewtwo')}" /><br>` +
@@ -297,7 +297,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
   }
 
-  if (hiddenItem === Q.MEW) {
+  if (hiddenItem === L.MEW) {
     // Mew
     return {
       html: `<img src="${Sprite.pkmn('potw-151')}" /><br>` + 
@@ -306,7 +306,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
   }
 
-  if (hiddenItem === Q.LUGIA) {
+  if (hiddenItem === L.LUGIA) {
     return {
       html: `<img src="${Sprite.pkmn('potw-249')}" /><br>` + 
       'A gust of wind blows past you, and you look up to find the source. ' +
@@ -315,7 +315,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
   }
 
-  if (hiddenItem === Q.HO_OH) {
+  if (hiddenItem === L.HO_OH) {
     return {
       html: `<img src="${Sprite.pkmn('potw-250')}" /><br>` + 
       'You see a shadow as a large being flies above a rainbow. It turns around and returns ' +
@@ -323,7 +323,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
   }
 
-  if (hiddenItem === Q.GS_BALL) {
+  if (hiddenItem === L.GS_BALL) {
     return {
       html: `<img src="${Sprite.pkmn('potw-251')}" /><br>` + 
       'The gold and silver ball is placed neatly in the center of the shrine you have built. ' +
