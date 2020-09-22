@@ -605,8 +605,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
     // Email the merchant, cc the seller
     const subject = `Pokemon Let's Google: GTS trade succeeded`
-    const species = `${Pkmn.get(e.speciesId).species} ${Badge.toExtraLabel(e.speciesId)}`
-    const lookingFor = `${Pkmn.get(e.lookingForId).species} ${Badge.toExtraLabel(e.lookingForId)}`
+    const species = Badge.toLabel(e.speciesId)
+    const lookingFor = Badge.toLabel(e.lookingForId)
     const mailOptions = {
       from: 'gts-bot@pokemon-of-the-week.firebaseapp.com',
       to: `${e.sellerLdap}@google.com`,
