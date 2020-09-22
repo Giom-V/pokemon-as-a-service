@@ -6,9 +6,9 @@ import {PokemonDoc} from './pokemon/types'
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
 import { UserDoc, DbRaid } from './db-types';
-import { Location, WeatherType } from './locations-list'
+import { Location } from './locations-list'
 import {
-  SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, RED_ORB, BLUE_ORB, GLOBAL_QUEST_DATE,
+  SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, GLOBAL_QUEST_DATE,
 } from './quests';
 import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
@@ -20,10 +20,12 @@ import {PokemonQuestArgs} from './dowsing-machine.utils'
 import { violatesSpeciesClause, violatesRoomSize } from './battle-raid.utils';
 import { ITEMS } from './items-list';
 import { getLocation } from './location';
-import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses } from './raid/bosses';
+import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses, timeBoss } from './raid/bosses';
 import {potentialPrizes} from './raid/prizes'
 import { hasItem, awardItem, calculateNetWorth } from './users.utils';
 import { ItemId } from './type-item';
+import { timeOfDay } from './location.utils';
+import spacetime from 'spacetime'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -41,6 +43,10 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
   }
   if (rating >= 2 && rating <= 4 && hoenn) {
     allBosses.push(...terrainBoss[location.terrain])
+  }
+  if (rating <= 2) {
+    const tod = timeOfDay(spacetime(new Date(), location.timezone))
+    allBosses.push(...timeBoss[tod])
   }
   if (rating === 5) {
     for (const [species, checker] of Object.entries(conditionalBosses)) {
@@ -396,6 +402,14 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as UserDoc
 
+  if (raid.isPublic &&
+      Date.now() - timestamp.toMillis() < 1000 * 60 * 5 &&
+      calculateNetWorth(user) > 5000) {
+    throw new functions.https.HttpsError('out-of-range',
+      'Let someone else have a chance to join this raid first. You can join ' +
+      '5 minutes after the raid was created.')
+  }
+
   if (conditionalBosses[raid.boss]) {
     // Check eligibility
     const {lastPokeball} = user
@@ -560,7 +574,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   return raid.players[userId]
 })
 
-async function matchup(players: string[], heldItems: string[], opponent: string, rating: number, weather: WeatherType): Promise<ExecuteLog> {
+async function matchup(players: string[], heldItems: string[], opponent: string, rating: number, location: Location): Promise<ExecuteLog> {
 
   const playerPokemon = players.map((id, index) => {
     const data = {...Pkmn.get(id)} as PokemonDoc
@@ -717,7 +731,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       return randomItem(targets)
     }
   }
-  return execute(playerPokemon, [opponentPokemon], options, weather)
+  return execute(playerPokemon, [opponentPokemon], options, location)
 }
 
 function prizesPromise(raidId: string, raid: DbRaid, prizesMap: any, userId: string) {
@@ -831,7 +845,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       }
       await transaction.update(doc.ref, {
         state: IN_PROGRESS,
-        timestampUpdated: Date.now()
+        timestampLastUpdated: FieldValue.serverTimestamp()
       })
     })
   } catch (e) {
@@ -862,7 +876,8 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
 
   // Run the battle
   console.log(`${raidId} - Preconditions complete`)
-  const result = await matchup(players, playerItems, raid.boss, raid.rating, weather)
+  const location = await getLocation(raid.location)
+  const result = await matchup(players, playerItems, raid.boss, raid.rating, location)
   console.log(`${raidId} - Match complete`)
 
   // Mark as completed to prevent repeatedly running raid past this point

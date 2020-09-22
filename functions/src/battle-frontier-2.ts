@@ -377,6 +377,10 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
   })
 
   // Turn ends
+  if (field.weather) {
+    log.push(field.weather.onTurnEnd(speedAlignedBattlers))
+  }
+
   speedAlignedBattlers.forEach(caster => {
     if (caster.heldItem && !caster.heldItemConsumed) {
       log.push(caster.heldItem.onTurnEnd(caster, caster.heldItemConsumed))
@@ -390,9 +394,9 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
         log.push(condition.onTurnEnd(caster, condition))
       })
     }
-    if (caster.ability) {
-      log.push(caster.ability.onTurnEnd(caster))
-    }
+    // if (caster.ability) {
+    //   log.push(caster.ability.onTurnEnd(caster))
+    // }
     if (caster.currentHp < 0 && !caster.fainted) {
       // Caster fainted! But whose side are they on?
       caster.fainted = true
@@ -405,9 +409,6 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
     }
   })
 
-  if (field.weather) {
-    log.push(field.weather.onTurnEnd(speedAlignedBattlers))
-  }
   if (field.mudSport) {
     field.mudSport--
   }
@@ -445,7 +446,7 @@ export interface BattleOptions {
 const MATCH_MAX_LENGTH = 30
 export function execute(
   players: Pokemon[], opponents: Pokemon[],
-  options: BattleOptions, weatherEffect: WeatherType
+  options: BattleOptions, location: Location,
 ): ExecuteLog {
   const log = newLog() as ExecuteLog
   log.playerHeldItemsConsumed = []
@@ -453,8 +454,8 @@ export function execute(
   let continueMatch = true
   let turnCount = 0
   const weather = (() => {
-    if (Weathers[weatherEffect]) {
-      return Weathers[weatherEffect]
+    if (Weathers[location.forecast]) {
+      return Weathers[location.forecast]
     }
     return Weathers.Cloudy // Generic
   })()
@@ -465,6 +466,7 @@ export function execute(
     mudSport: 0,
     reflect: 0,
     lightScreen: 0,
+    locationTerrain: location.terrain
   }
 
   log.push(weather.onActivation([...players, ...opponents]))
@@ -582,7 +584,7 @@ const FieldValue = admin.firestore.FieldValue
 async function matchup(
   players: string[], heldItems: string[],
   opponents: string[], oppoHeld: string[],
-  weatherEffect: WeatherType
+  location: Location
 ): Promise<ExecuteLog> {
 
   const playerPokemon = players.map((id, index) => {
@@ -637,7 +639,7 @@ async function matchup(
     }
     return pkmn
   })
-  return execute(playerPokemon, opponentPokemon, undefined, weatherEffect)
+  return execute(playerPokemon, opponentPokemon, undefined, location)
 }
 
 import {BLUE_ORB, RED_ORB} from './quests'
@@ -813,18 +815,18 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   species = species.slice(0, SLICE)
 
   console.log('Matchup', species, 'v', opponent)
-  const weatherEffect = await (async () => {
+  const locationDoc = await (async () => {
     if (!location) {
-      return 'Cloudy'
+      return await getLocation('US-MTV')
     }
-    const forecast = await getForecast(location)
+    const forecast = await getLocation(location)
     return forecast
   })()
 
   const match = await matchup(
     species.slice(0, SLICE), heldItems,
     opponent.slice(0, SLICE), oppoHeldItems,
-    weatherEffect,
+    locationDoc,
   )
   console.log('Match result', match.msg)
   if (practice) {
@@ -964,8 +966,8 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
 })
 
 import * as Sprite from './sprites'
-import { WeatherType } from './locations-list'
-import { getForecast } from './location'
+import { Location, WeatherType } from './locations-list'
+import { getForecast, getLocation } from './location'
 import { PRIZE_TIERS } from './battle/prizes'
 import { awardItem, calculateNetWorth } from './users.utils'
 exports.battle_stadium_history = functions.https.onCall(async (data, context) => {
