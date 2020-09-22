@@ -6,7 +6,8 @@
     "outDir": "lib",
     "sourceMap": true,
     "target": "es2017",
-    "types": ["node"]
+    "types": ["node"],
+    "esModuleInterop": true
   },
   "compileOnSave": true,
   "allowJs": true,

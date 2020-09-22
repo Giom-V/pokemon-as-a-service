@@ -87,6 +87,16 @@ export const standardBosses: RaidBoss[][] = [
   }]
 ]
 
+// 1-2*
+export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
+  'Day': [{
+    species: `${P.Pidgeotto}-var1`
+  }],
+  'Night': [{
+    species: `${P.Golbat}-var1`
+  }]
+}
+
 // 1-3*
 export const regionBoss: {[key in RegionType]: RaidBoss[]} = {
   'North America': [{

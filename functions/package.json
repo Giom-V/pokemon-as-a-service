@@ -12,7 +12,8 @@
     "firebase-functions": "^3.9.1",
     "googleapis": "^47.0.0",
     "promise.allsettled": "1.0.2",
-    "nodemailer": "^6.4.2"
+    "nodemailer": "^6.4.2",
+    "spacetime": "^6.6.4"
   },
   "private": true,
   "devDependencies": {
