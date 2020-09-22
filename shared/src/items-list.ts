@@ -1133,7 +1133,6 @@ const ITEMS_MOVES: ItemList = {
     battle: true, daycare: false,
   }
   // 'tr-Safeguard': {}
-  // tr-Haze
   // 'tr-Endure': {
   //   label: 'TR-0XX Endure',
   //   category: 'trs',

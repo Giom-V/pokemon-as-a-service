@@ -829,8 +829,36 @@ const ITEMS_MOVES = {
         buy: 0, sell: 10,
         battle: true, daycare: false,
     },
-    // TM Nature Power
-    // TM Superpower
+    [TX('tm', 'Dazzling Gleam')]: {
+        label: 'TM-080 Dazzling Gleam',
+        category: 'tms',
+        buy: 20, sell: 10,
+        battle: true, daycare: false,
+    },
+    [TX('tm', 'Nature Power')]: {
+        label: 'TM-089 Nature Power',
+        category: 'tms',
+        buy: 20, sell: 10,
+        battle: true, daycare: false,
+    },
+    [TX('tm', 'Secret Power')]: {
+        label: 'TM-090 Secret Power',
+        category: 'tms',
+        buy: 20, sell: 10,
+        battle: true, daycare: false,
+    },
+    [TX('tm', 'Dark Pulse')]: {
+        label: 'TM-091 Dark Pulse',
+        category: 'tms',
+        buy: 20, sell: 10,
+        battle: true, daycare: false,
+    },
+    [TX('tm', 'Superpower')]: {
+        label: 'TM-092 Superpower',
+        category: 'tms',
+        buy: 20, sell: 10,
+        battle: true, daycare: false,
+    },
     /* TRs */
     [TX('tr', 'String Shot')]: {
         label: 'TR-000 String Shot',
@@ -1042,6 +1070,67 @@ const ITEMS_MOVES = {
         buy: 16, sell: 8,
         battle: true, daycare: false,
     },
+    [TX('tr', 'Reflect')]: {
+        label: 'TR-035 Reflect',
+        category: 'trs',
+        buy: 16, sell: 8,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Light Screen')]: {
+        label: 'TR-036 Light Screen',
+        category: 'trs',
+        buy: 16, sell: 8,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Belly Drum')]: {
+        label: 'TR-037 Belly Drum',
+        category: 'trs',
+        buy: 10, sell: 5,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Cotton Spore')]: {
+        label: 'TR-038 Cotton Spore',
+        category: 'trs',
+        buy: 10, sell: 5,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Haze')]: {
+        label: 'TR-039 Haze',
+        category: 'trs',
+        buy: 10, sell: 5,
+        battle: true, daycare: false,
+    }
+    // 'tr-Safeguard': {}
+    // 'tr-Endure': {
+    //   label: 'TR-0XX Endure',
+    //   category: 'trs',
+    //   buy: 16, sell: 8,
+    // },
+    // 'tr-Fake Out': {
+    //   label: 'TR-016 Fake Out',
+    //   category: 'trs',
+    //   buy: 16, sell: 8,
+    // },
+    // 'tr-Endeavor': {
+    //   label: 'TR-02X Endeavor',
+    //   category: 'trs',
+    //   buy: 16, sell: 8,
+    // },
+    // 'tr-Ingrain': {
+    //   label: 'TR-02X Ingrain',
+    //   category: 'trs',
+    //   buy: 16, sell: 8,
+    // },
+    // 'tr-Imprison': {
+    //   label: 'TR-028 Imprison',
+    //   category: 'trs',
+    //   buy: 16, sell: 8,
+    // },
+    // 'tr-Wish': {
+    //   label: 'TR-029 Wish',
+    //   category: 'trs',
+    //   buy: 16, sell: 8,
+    // },
 };
 export const ITEMS = Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({}, ITEMS_POKEBALLS), ITEMS_TREASURE), ITEMS_OTHER), ITEMS_HOLD), ITEMS_BERRIES), ITEMS_BATTLE), ITEMS_MOVES);
 export const BAZAAR_OPEN = 0;

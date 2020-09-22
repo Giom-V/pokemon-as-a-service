@@ -31,6 +31,10 @@ export interface PokemonDoc {
   eggGroup?: EggGroup | EggGroup[]
   levelAt?: number
   levelTo?: string | string[]
+  // Other metadata
+  forms?: string[]
 }
 
 export type PokemonData = {[id: string]: PokemonDoc}
+
+export const generalTms: MoveId[] = ['Protect', 'Swagger', 'Secret Power', 'Facade']
