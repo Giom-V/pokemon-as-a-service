@@ -670,8 +670,9 @@ class BattleRaids extends PolymerElement {
         raidStart.disabled = false
         this.override = true // 2-step override for readiness
         document.getElementById('raid-dialog').open()
-        document.getElementById('raid-dialog-details').innerText = e.message +
-          '\n You may be able to run this raid again now if things were not settled originally.'
+        document.getElementById('raid-dialog-details').innerText = e.message
+          // +
+          // '\n You may be able to run this raid again now if things were not settled originally.'
       }
     }
   }
@@ -693,6 +694,7 @@ class BattleRaids extends PolymerElement {
         await firebase.functions().httpsCallable('raid_wish')({
           raidId: this.raidId,
         })
+        this.bossSprite = '' // Reset image
         raidWish.disabled = false
       } catch (e) {
         raidWish.disabled = false
