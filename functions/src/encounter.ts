@@ -1,6 +1,5 @@
 import { UserDoc } from "./db-types";
 import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from "./quests";
-import { season, hemiNorth, hemiSouth } from "./location";
 import { BadgeId } from "./type-pokemon";
 import * as P from './type-pokemon'
 import { SHINY_LIST } from "./shiny";
@@ -8,7 +7,9 @@ import { Badge } from "./badge";
 import { RELEASE_ULTRA } from "./collection";
 import {ItemId} from './type-item'
 import { RED_ORB, BLUE_ORB } from "./quests";
-import { Location } from './locations-list'
+import { season, Location } from './locations-list'
+import spacetime from 'spacetime'
+import { timeOfDay } from "./location.utils";
 
 const nop = () => ''
 
@@ -101,6 +102,11 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
   if (moonstoneEvent()) {
     // Clefairy are available with a pokeball & moonstone on Monday nights 20:00 - 23:59
     list.push('potw-035', 'potw-035', 'potw-035', 'potw-035', 'potw-035')
+  }
+
+  const time = timeOfDay(spacetime(now, location.timezone))
+  if (time === 'Night') {
+    list.push(P.Zubat)
   }
 
   if (now.getMonth() === 11) {
@@ -265,6 +271,11 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
       P.Absol,
       P.Claydol,
     )
+  }
+
+  const time = timeOfDay(spacetime(now, location.timezone))
+  if (time === 'Night') {
+    list.push(P.Golbat)
   }
 
   if (now.getDay() === 5) {
@@ -537,16 +548,16 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
       list.push('potw-171', 'potw-171') // Lanturn
     }
     if (nowSeason === 'Spring' || nowSeason === 'Summer') {
-      if (hemiNorth.includes(location.region)) {
+      if (location.hemiLat === 'North') {
         list.push(P.Solrock, P.Solrock)
-      } else if (hemiSouth.includes(location.region)) {
+      } else {
         list.push(P.Lunatone, P.Lunatone)
       }
     }
     if (nowSeason === 'Autumn' || nowSeason === 'Winter') {
-      if (hemiNorth.includes(location.region)) {
+      if (location.hemiLat === 'North') {
         list.push(P.Lunatone, P.Lunatone)
-      } else if (hemiSouth.includes(location.region)) {
+      } else {
         list.push(P.Solrock, P.Solrock)
       }
     }

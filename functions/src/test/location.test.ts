@@ -1,5 +1,7 @@
-import { Location } from "../locations-list";
+import { season, Location, Globe } from "../locations-list";
 import test from "ava";
+import spacetime from 'spacetime'
+import { timeOfDay, isDusk } from "../location.utils";
 
 export const PLACEHOLDER_SANDSTORM: Location = {
   feebas: false,
@@ -7,6 +9,7 @@ export const PLACEHOLDER_SANDSTORM: Location = {
   label: 'Placeholder',
   region: 'Asia', terrain: 'Bay',
   regice: false, regirock: false, registeel: false,
+  hemiLat: 'North', hemiLong: 'East', timezone: 'America/New_York',
   weatherSpring: {},
   weatherSummer: {},
   weatherAutumn: {},
@@ -15,4 +18,26 @@ export const PLACEHOLDER_SANDSTORM: Location = {
 
 test('Placeholder', t => {
   t.false(PLACEHOLDER_SANDSTORM.feebas)
+})
+
+test('Timezones', t => {
+  // Verify my priors
+  const morning = spacetime('2020-01-01T08:00:00', 'America/New_York')
+  const earlyMorning = morning.goto('America/Los_Angeles')
+  t.is(earlyMorning.time().toString(), '5:00am')
+  t.is(season(morning.toLocalDate()), 'Winter')
+})
+
+test('Globe Timezones', t => {
+  const nowKinda = spacetime('2020-01-01T00:00:00', 'Etc/GMT') // Default
+  const locationWest = nowKinda.goto(Globe['US-NYC'].timezone)
+  t.is(locationWest.date(), 31) // December 31st
+  t.is(locationWest.hour(), 19) // 7pm
+  t.true(isDusk(locationWest))
+  t.is(timeOfDay(locationWest), 'Night')
+
+  const locationEast = nowKinda.goto(Globe['JP-TOK'].timezone)
+  t.is(locationEast.date(), 1) // January 1st
+  t.is(locationEast.hour(), 9) // 9:00am
+  t.is(timeOfDay(locationEast), 'Day')
 })
