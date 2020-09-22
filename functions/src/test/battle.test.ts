@@ -183,6 +183,9 @@ test('Test attack flow - Items', t => {
     weather: Weathers.Cloudy,
     trickRoom: false,
     mudSport: 0,
+    lightScreen: 0,
+    locationTerrain: 'Bay',
+    reflect: 0,
   }
   const tackle = {...Movepool.Tackle}
   t.is(tackle.power, 0.6)
@@ -196,6 +199,7 @@ test('Test attack flow - Items', t => {
 
   // Verify that the Chilan Berry was consumed
   const tackleTurn2 = {...Movepool.Tackle}
+  tackleTurn2.power = 0.6 // Reset
   attack(magikarp, golem, tackleTurn2, field, 'Your')
   t.is(magikarp.currentHp, 80, 'Magikarp did not take 10% damage with the Life Orb')
   t.is(tackleTurn2.power, 0.75, 'The power Tackle was not just increased with the Life Orb')
@@ -216,6 +220,9 @@ test('Test attack flow - Move effect', t => {
     weather: Weathers.Cloudy,
     trickRoom: false,
     mudSport: 0,
+    lightScreen: 0,
+    locationTerrain: 'Bay',
+    reflect: 0,
   }
   
   attack(cubone, electrode, stringShot, field, 'Your')
@@ -234,6 +241,9 @@ test('Test attack flow - No effect', t => {
     weather: Weathers.Cloudy,
     trickRoom: false,
     mudSport: 0,
+    lightScreen: 0,
+    locationTerrain: 'Bay',
+    reflect: 0,
   }
   const spark = {...Movepool.Spark}
 
@@ -250,6 +260,9 @@ test('Test attack flow - Miss', t => {
     weather: Weathers.Cloudy,
     trickRoom: false,
     mudSport: 0,
+    lightScreen: 0,
+    locationTerrain: 'Bay',
+    reflect: 0,
   }
   const noop = {...Movepool.Noop}
 
@@ -266,6 +279,9 @@ test('Stat buffing and clamps', t => {
     weather: Weathers.Cloudy,
     trickRoom: false,
     mudSport: 0,
+    lightScreen: 0,
+    locationTerrain: 'Bay',
+    reflect: 0,
   }
 
   const log = BUFF_STAT(magikarp, 'attack', 1)
@@ -294,6 +310,9 @@ test('Solar Beam instant', t => {
     weather: Weathers["Heat Wave"],
     trickRoom: false,
     mudSport: 0,
+    lightScreen: 0,
+    locationTerrain: 'Bay',
+    reflect: 0,
   }
 
   const solarBeam = {...Movepool["Solar Beam"]}
@@ -309,6 +328,9 @@ test('Weather activation', t => {
     weather: Weathers.Sandstorm,
     trickRoom: false,
     mudSport: 0,
+    lightScreen: 0,
+    locationTerrain: 'Bay',
+    reflect: 0,
   }
   field.weather.onActivation([magikarp, golem])
   t.is(golem.spDefense, 1.5, 'Golem did not get a sandstorm boost!')
@@ -322,6 +344,9 @@ test('Weather damage', t => {
     weather: Weathers.Sandstorm,
     trickRoom: false,
     mudSport: 0,
+    lightScreen: 0,
+    locationTerrain: 'Bay',
+    reflect: 0,
   }
   field.weather.onTurnEnd([magikarp, golem])
   t.is(golem.currentHp, golem.totalHp, 'Golem did took sandstorm damage!')
@@ -336,6 +361,9 @@ test('Protection', t => {
     weather: Weathers.Sunny,
     trickRoom: false,
     mudSport: 0,
+    lightScreen: 0,
+    locationTerrain: 'Bay',
+    reflect: 0,
   }
   magikarp.conditions = [{...StatusMap.Protect}]
   const log = attack(golem, magikarp, Movepool.Tackle, field, 'Your')
@@ -343,6 +371,7 @@ test('Protection', t => {
   t.true(log.msg.includes('Magikarp protected itself!'))
 })
 
+// This test is flaky. It resolves itself after running a second time.
 test('Knock Off', t => {
   const magikarp = {...MAGIKARP}
   magikarp.heldItem = {...Inventory.amuletcoin}
@@ -352,10 +381,14 @@ test('Knock Off', t => {
     weather: Weathers.Sunny,
     trickRoom: false,
     mudSport: 0,
+    lightScreen: 0,
+    locationTerrain: 'Bay',
+    reflect: 0,
   }
   const knockOffMsg = `Golem knocked off Magikarp's Amulet Coin!`
 
   const knockOff = {...Movepool["Knock Off"]}
+  knockOff.power = 0.75 // Reset
   const log = attack(golem, magikarp, knockOff, field, 'Your')
   t.is(knockOff.power, 1.5)
   t.not(magikarp.currentHp, magikarp.totalHp, 'Magikarp did not take damage')
@@ -363,6 +396,7 @@ test('Knock Off', t => {
   t.is(magikarp.heldItemConsumed, true)
   // Check that during the second time the move has changed effect
   const knockOff2 = {...Movepool["Knock Off"]}
+  knockOff2.power = 0.75 // Reset
   const log2 = attack(golem, magikarp, knockOff2, field, 'Your')
   t.is(knockOff2.power, 0.75)
   t.false(log2.msg.includes(knockOffMsg)) 
@@ -379,6 +413,9 @@ test('Technical Record replacement', t => {
     weather: Weathers.Sunny,
     trickRoom: false,
     mudSport: 0,
+    lightScreen: 0,
+    locationTerrain: 'Bay',
+    reflect: 0,
   }
 
   const log = turn([magikarp], [golem], field, 0)
@@ -401,6 +438,9 @@ test('Technical Record plucked', t => {
     weather: Weathers.Sunny,
     trickRoom: false,
     mudSport: 0,
+    lightScreen: 0,
+    locationTerrain: 'Bay',
+    reflect: 0,
   }
 
   const log = turn([magikarp], [golem], field, 0)
