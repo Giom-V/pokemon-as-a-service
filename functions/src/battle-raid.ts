@@ -877,6 +877,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
   // Run the battle
   console.log(`${raidId} - Preconditions complete`)
   const location = await getLocation(raid.location)
+  location.forecast = raid.locationWeather // Static weather
   const result = await matchup(players, playerItems, raid.boss, raid.rating, location)
   console.log(`${raidId} - Match complete`)
 
