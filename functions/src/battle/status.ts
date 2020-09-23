@@ -4,8 +4,28 @@ import { randomItem } from "../utils"
 
 const nop = () => { return { msg: [] }}
 
-interface IStatusMap {
-  [key: string]: Status
+export type TStatus =
+  'Asleep' |
+  'Biding' |
+  'Burn' |
+  'Charging' |
+  'Confusion' |
+  'Encore' |
+  'Flinch' |
+  'Focused' |
+  'Frozen' |
+  'Paralyzed' |
+  'Poison' |
+  'Protect' |
+  'RaidProtect' |
+  'Recharge' |
+  'Speechless' |
+  'Underground' |
+  'Underwater' |
+  'InAir'
+
+type IStatusMap = {
+  [key in TStatus]: Status
 }
 export const StatusMap: IStatusMap = {
   Asleep: {

@@ -66,7 +66,7 @@ const FREEZE_25 = (_, target: Pokemon, __, ___, field: Field) => {
 }
 const SLEEP_25 = (_, target: Pokemon) => {
   if (Math.random() < 0.25) {
-    return APPLY_STATUS(target, StatusMap.Sleep,
+    return APPLY_STATUS(target, StatusMap.Asleep,
       `${target.species} fell asleep!`)
   }
   return { msg: [] }
