@@ -567,6 +567,10 @@ exports.daycare = functions.https.onCall(async (data, context) => {
       // Apply variation
       badge.variant = variationBadge.variant
     }
+    if (variationBadge.form) {
+      // Apply form
+      badge.form = variationBadge.form
+    }
     egg.species = Badge.toString(badge)
 
     if (!eggs || !Array.isArray(eggs)) {
