@@ -2222,6 +2222,7 @@ export const Movepool: Movepool = {
     power: 1,
     type: 'Status',
     onBeforeMove: (caster, target, move, field) => {
+      const log = newLog()
       const terrainToMove: {[terrain in TerrainType]: MoveId} = {
         Bay: 'Hydro Pump',
         Beach: 'Hydro Pump',
@@ -2238,6 +2239,7 @@ export const Movepool: Movepool = {
       }
       const updatedMove = {...Movepool[terrainToMove[field.locationTerrain]]}
       move.name = updatedMove.name
+      log.add(`Nature Power became ${move.name}!`)
       move.accuracy = updatedMove.accuracy
       move.attackKey = updatedMove.attackKey
       move.defenseKey = updatedMove.defenseKey
@@ -2245,7 +2247,8 @@ export const Movepool: Movepool = {
       move.power = updatedMove.power
       move.type = updatedMove.type
       move.onAfterMove = updatedMove.onAfterMove
-      return move.onBeforeMove(caster, target, move, field)
+      log.push(updatedMove.onBeforeMove(caster, target, move, field))
+      return log
     },
     onAfterMove: nop,
   },
@@ -2646,7 +2649,7 @@ export const Movepool: Movepool = {
     type: 'Status',
     onBeforeMove: nop,
     onAfterMove: (caster) => {
-      return APPLY_TEMP_STATUS(caster, StatusMap.RaidProtect,
+      return APPLY_TEMP_STATUS(caster, StatusMap['Raid Protect'],
         `${caster.species} grew a large shield around itself!`)
     }
   },
@@ -2841,6 +2844,22 @@ export const Movepool: Movepool = {
     type: 'Fire',
     onBeforeMove: nop,
     onAfterMove: BURN_25
+  },
+  Safeguard: {
+    name: 'Safeguard',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      const log = newLog()
+      APPLY_TEMP_STATUS(caster, StatusMap.Safeguard)
+      log.add(`${caster.species} covered itself in a mystical veil`)
+      return log
+    }
   },
   Sandstorm: {
     name: 'Sandstorm',
@@ -3604,13 +3623,13 @@ export const Movepool: Movepool = {
     power: 0.85,
     type: 'Fighting',
     onBeforeMove: (caster, target, move) => {
-      if (target.status && target.status.name === 'Sleep') {
+      if (target.status && target.status.name === 'Asleep') {
         move.power *= 2
       }
       return { msg: [] }
     },
     onAfterMove: (caster, target) => {
-      if (target.status && target.status.name === 'Sleep') {
+      if (target.status && target.status.name === 'Asleep') {
         target.status = undefined
         return {
           msg: [`${target.species} woke up!`]

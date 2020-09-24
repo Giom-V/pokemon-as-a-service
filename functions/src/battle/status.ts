@@ -1,28 +1,8 @@
-import { Status, logDamage, newLog, Pokemon } from "./types"
+import { Status, logDamage, newLog, Pokemon, TStatus } from "./types"
 import { BUFF_STAT, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
 
 const nop = () => { return { msg: [] }}
-
-export type TStatus =
-  'Asleep' |
-  'Biding' |
-  'Burn' |
-  'Charging' |
-  'Confusion' |
-  'Encore' |
-  'Flinch' |
-  'Focused' |
-  'Frozen' |
-  'Paralyzed' |
-  'Poison' |
-  'Protect' |
-  'RaidProtect' |
-  'Recharge' |
-  'Speechless' |
-  'Underground' |
-  'Underwater' |
-  'InAir'
 
 type IStatusMap = {
   [key in TStatus]: Status
@@ -46,6 +26,8 @@ export const StatusMap: IStatusMap = {
     },
     onTurnEnd: nop,
     onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
   },
   Biding: {
     name: 'Biding',
@@ -54,6 +36,8 @@ export const StatusMap: IStatusMap = {
     onTurnStart: nop,
     onTurnEnd: nop,
     onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
   },
   Burn: {
     name: 'Burn',
@@ -64,6 +48,7 @@ export const StatusMap: IStatusMap = {
     },
     onTurnStart: nop,
     onTargetMove: nop,
+    onAfterTargetMove: nop,
     onTurnEnd: (target) => {
       const log = logDamage(target, target.totalHp / 16)
       log.add(`${target.species} was damaged by the burn`)
@@ -83,6 +68,7 @@ export const StatusMap: IStatusMap = {
     onTurnStart: nop,
     onTurnEnd: nop,
     onDeactivation: nop,
+    onAfterTargetMove: nop,
   },
   Confusion: {
     name: 'Confusion',
@@ -107,6 +93,8 @@ export const StatusMap: IStatusMap = {
     },
     onTurnEnd: nop,
     onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
   },
   Encore: {
     name: 'Encore',
@@ -114,6 +102,7 @@ export const StatusMap: IStatusMap = {
     onActivation: nop,
     onTurnStart: nop,
     onTargetMove: nop,
+    onAfterTargetMove: nop,
     onTurnEnd: (target) => {
       console.log('Encore')
       const breakages = [
@@ -138,13 +127,15 @@ export const StatusMap: IStatusMap = {
       })()
       const msg = [randomItem(breakages)]
       return { msg }
-    }
+    },
+    onDeactivation: nop,
   },
   Flinch: {
     name: 'Flinch',
     turnsActive: 0,
     onActivation: nop,
     onTargetMove: nop,
+    onAfterTargetMove: nop,
     onTurnStart: (status, target, move) => {
       const index = target.conditions
           .findIndex(condition => condition.name === 'Flinch')
@@ -159,7 +150,8 @@ export const StatusMap: IStatusMap = {
           .findIndex(condition => condition.name === 'Flinch')
       target.conditions.splice(index, 1) // Treat flinch
       return { msg: [] }
-    }
+    },
+    onDeactivation: nop,
   },
   Focused: {
     name: 'Focused',
@@ -171,6 +163,7 @@ export const StatusMap: IStatusMap = {
     },
     onTurnStart: nop,
     onTurnEnd: nop,
+    onAfterTargetMove: nop,
     onTargetMove: (caster, _, move) => {
       const log = newLog()
       if (move.power >= 0) {
@@ -179,7 +172,8 @@ export const StatusMap: IStatusMap = {
         removeCondition(caster, 'Focused')
       }
       return log
-    }
+    },
+    onDeactivation: nop,
   },
   Frozen: {
     name: 'Frozen',
@@ -199,6 +193,8 @@ export const StatusMap: IStatusMap = {
     },
     onTurnEnd: nop,
     onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
   },
   Paralyzed: {
     name: 'Paralyzed',
@@ -218,6 +214,7 @@ export const StatusMap: IStatusMap = {
     },
     onTurnEnd: nop,
     onTargetMove: nop,
+    onAfterTargetMove: nop,
     onDeactivation: (target) => {
       target.speed *= 1.5
       return { msg: [] }
@@ -234,6 +231,8 @@ export const StatusMap: IStatusMap = {
       return log
     },
     onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
   },
   Protect: {
     name: 'Protect',
@@ -249,9 +248,11 @@ export const StatusMap: IStatusMap = {
       return {
         msg: [`${caster.species} protected itself!`]
       }
-    }
+    },
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
   },
-  RaidProtect: {
+  'Raid Protect': {
     name: 'Raid Protect',
     turnsActive: 0,
     onActivation: (caster) => {
@@ -292,7 +293,9 @@ export const StatusMap: IStatusMap = {
         }
       }
       return log
-    }
+    },
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
   },
   Recharge: {
     name: 'Recharge',
@@ -309,6 +312,34 @@ export const StatusMap: IStatusMap = {
     },
     onTurnEnd: nop,
     onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+  },
+  Safeguard: {
+    name: 'Safeguard',
+    turnsActive: 0,
+    onActivation: nop,
+    onTargetMove: nop,
+    onTurnStart: nop,
+    onTurnEnd: (caster: Pokemon, status: Status) => {
+      // Lasts five turns
+      if (status.turnsActive >= 5) {
+        const index = caster.conditions
+          .findIndex(condition => condition.name === 'Safeguard')
+          caster.conditions.splice(index, 1) // Treat condition
+      }
+      return { msg: [] }
+    },
+    onAfterTargetMove: (_, target: Pokemon) => {
+      const log = newLog()
+      if (target.status) {
+        log.push(target.status.onDeactivation(target))
+        target.status = undefined
+        log.add(`${target.species} shrugged off the status effect`)
+      }
+      return log
+    },
+    onDeactivation: nop,
   },
   Speechless: {
     name: 'Speechless',
@@ -330,6 +361,8 @@ export const StatusMap: IStatusMap = {
       return { msg: [] }
     },
     onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
   },
   Underground: {
     name: 'Underground',
@@ -344,7 +377,9 @@ export const StatusMap: IStatusMap = {
       }
       move.failed = true
       return { msg: [] }
-    }
+    },
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
   },
   Underwater: {
     name: 'Underwater',
@@ -359,7 +394,9 @@ export const StatusMap: IStatusMap = {
       }
       move.failed = true
       return { msg: [] }
-    }
+    },
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
   },
   InAir: {
     name: 'InAir',
@@ -374,6 +411,8 @@ export const StatusMap: IStatusMap = {
       }
       move.failed = true
       return { msg: [] }
-    }
+    },
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
   }
 }

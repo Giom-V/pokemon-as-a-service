@@ -72,13 +72,35 @@ export interface Item {
   onTurnEnd:     (caster: Pokemon, consumed: boolean) => Log
 }
 
+export type TStatus =
+  'Asleep' |
+  'Biding' |
+  'Burn' |
+  'Charging' |
+  'Confusion' |
+  'Encore' |
+  'Flinch' |
+  'Focused' |
+  'Frozen' |
+  'Paralyzed' |
+  'Poison' |
+  'Protect' |
+  'Raid Protect' |
+  'Recharge' |
+  'Safeguard' |
+  'Speechless' |
+  'Underground' |
+  'Underwater' |
+  'InAir'
+
 export interface Status {
-  name: string
+  name: TStatus
   turnsActive: number
   onActivation: (battler: Pokemon) => Log
-  onDeactivation?: (battler: Pokemon) => Log
+  onDeactivation: (battler: Pokemon) => Log
   onTurnStart:  (status: Status, battler: Pokemon, move: Move) => Log
   onTargetMove: (caster: Pokemon, target: Pokemon, move: Move) => Log
+  onAfterTargetMove: (caster: Pokemon, target: Pokemon, move: Move) => Log
   onTurnEnd:    (battler: Pokemon, status: Status) => Log
 }
 
