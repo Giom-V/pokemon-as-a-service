@@ -6,6 +6,7 @@ import { getDayCareHistory } from './day-care';
 import { UserDoc } from './db-types';
 import { POKEDOLL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './quests';
 import { genAdventureLog, ItemEntry } from './items';
+import { Globe } from './locations-list';
 
 const db = admin.firestore()
 require("firebase-functions/lib/logger/compat") // Log compat
@@ -303,6 +304,7 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
         badgeId = pokemonLookup.docs[0].id
       }
       if (badgeId) {
+        console.info(`${userId} - Completed for ${badgeId}`)
         insertIntoSet(pokemonSet, badgeId)
       }
     }
@@ -322,6 +324,7 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
         badgeId = pokemonLookup.docs[0].id
       } 
       if (badgeId) {
+        console.info(`${userId} - Created for ${badgeId}`)
         insertIntoSet(pokemonSet, badgeId)
       }
     }
@@ -466,6 +469,10 @@ exports.user_adventurelog_clear = functions.https.onCall(async (data, context) =
 exports.user_location = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {location} = data
+  if (!Globe[location].label) {
+    throw new functions.https.HttpsError('not-found',
+      `I don't know where ${location} is. Did you find it on a map?`)
+  }
   const user = await db.collection('users').doc(userId).get()
   const {hiddenItemsFound} = user.data() as UserDoc
   if (!hiddenItemsFound.includes(POKEDOLL)) {
