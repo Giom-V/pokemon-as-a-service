@@ -2,6 +2,7 @@ import * as P from '../type-pokemon'
 import { WeatherType, RegionType, TerrainType } from '../locations-list'
 import { PokemonQuestArgs } from '../dowsing-machine.utils'
 import * as L from '../legendary-quests'
+import { ItemId } from '../type-item'
 
 export interface RaidBoss {
   species: string
@@ -281,4 +282,9 @@ function captureLatios(args: PokemonQuestArgs) {
     }
   }
   return undefined
+}
+
+export const bossPrizes: {[badge: string]: ItemId[]} = {
+  [`${P.Pidgeotto}-var1`]: ['sharpbeak'],
+  [`${P.Golbat}-var1`]: ['poisonbarb'],
 }
