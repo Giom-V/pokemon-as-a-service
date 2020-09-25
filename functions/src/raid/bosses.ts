@@ -1,7 +1,7 @@
 import * as P from '../type-pokemon'
 import { WeatherType, RegionType, TerrainType } from '../locations-list'
 import { PokemonQuestArgs } from '../dowsing-machine.utils'
-import * as Q from '../quests'
+import * as L from '../legendary-quests'
 
 export interface RaidBoss {
   species: string
@@ -146,27 +146,27 @@ export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
   Cloudy: [{
     species: `${P.Castform}-var1`,
   }, {
-    species: `${P.Altaria}-var1`
+    species: `${P.Fearow}-var2`
   }],
   'Diamond Dust': [{
-    species: `${P.Castform_Snowy}-var1`,
+    species: `${P.Piloswine}-var1`,
   }, {
-    species: `${P.Delibird}-var1`
+    species: `${P.Sneasel}-var2`
   }],
   Fog: [{
-    species: `${P.Grumpig}-var1`
+    species: `${P.Banette}-var1`
   }, {
-    species: `${P.Alakazam}-var1`
+    species: `${P.Dusclops}-var1`
   }],
   'Heat Wave': [{
-    species: `${P.Castform_Sunny}-var1`,
+    species: `${P.Sunflora}-var1`,
   }, {
-    species: `${P.Torkoal}-var1`
+    species: `${P.Arcanine}-var2`
   }],
   Rain: [{
     species: `${P.Castform_Rainy}-var1`
   }, {
-    species: `${P.Starmie}-var1`
+    species: `${P.Slowbro}-var2`
   }],
   Sandstorm: [{
     species: `${P.Golem}-var1`,
@@ -174,19 +174,19 @@ export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
     species: `${P.Whiscash}-var2`
   }],
   Snow: [{
-    species: `${P.Castform_Snowy}-var1`,
+    species: `${P.Piloswine}-var1`,
   }, {
-    species: `${P.Delibird}-var1`
+    species: `${P.Sneasel}-var2`
   }],
   Thunderstorm: [{
     species: `${P.Electrode}-var1`,
   }, {
-    species: `${P.Ampharos}-var2`
+    species: `${P.Manectric}-var2`
   }],
   Sunny: [{
-    species: `${P.Delcatty}-var1`,
+    species: `${P.Lickitung}-var2`,
   }, {
-    species: `${P.Sunflora}-var1`
+    species: `${P.Aipom}-var2`
   }]
 }
 
@@ -266,7 +266,7 @@ export const conditionalBosses = {
 }
 
 function captureLatias(args: PokemonQuestArgs) {
-  if (!args.hiddenItemsFound.includes(Q.RED_ORB)) {
+  if (!args.hiddenItemsFound.includes(L.RED_ORB)) {
     return {
       html: 'Missing something of a ruby hue'
     }
@@ -275,7 +275,7 @@ function captureLatias(args: PokemonQuestArgs) {
 }
 
 function captureLatios(args: PokemonQuestArgs) {
-  if (!args.hiddenItemsFound.includes(Q.BLUE_ORB)) {
+  if (!args.hiddenItemsFound.includes(L.BLUE_ORB)) {
     return {
       html: 'Missing something of a sapphire tint'
     }

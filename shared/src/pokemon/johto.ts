@@ -21,7 +21,7 @@ export const johto: PokemonData = {
       'Mud-Slap', 'Fury Cutter', 'Iron Tail', 'Nature Power',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
       'Poison Powder', 'Grass Whistle', 'Sunny Day', 'Reflect',
-      'Light Screen',
+      'Light Screen', 'Safeguard',
     ],
     "novelMoves": [[],
       ["Earthquake"], // var1
@@ -47,7 +47,7 @@ export const johto: PokemonData = {
       'Mud-Slap', 'Fury Cutter', 'Iron Tail', 'Nature Power',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
       'Poison Powder', 'Grass Whistle', 'Sunny Day', 'Reflect',
-      'Light Screen',
+      'Light Screen', 'Safeguard',
     ],
     "novelMoves": [[],
       ["Earthquake"], // var1
@@ -73,7 +73,7 @@ export const johto: PokemonData = {
       'Petal Blizzard', 'Nature Power',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
       'Poison Powder', 'Frenzy Plant', 'Grass Whistle', 'Sunny Day',
-      'Reflect', 'Light Screen',
+      'Reflect', 'Light Screen', 'Safeguard',
     ],
     "novelMoves": [[],
       ["Earthquake"], // var1
@@ -415,7 +415,7 @@ export const johto: PokemonData = {
       'Aerial Ace',
       "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
       'Agility', 'Sunny Day',
-      'Knock Off', 'Reflect', 'Light Screen',
+      'Knock Off', 'Reflect', 'Light Screen', 'Safeguard',
     ],
     novelMoves: [[],
       ['Focus Punch']
@@ -447,7 +447,7 @@ export const johto: PokemonData = {
       'Aerial Ace',
       "String Shot", 'Protect', 'Snore', 'Facade', 'Swagger',
       'Agility', 'Sunny Day',
-      'Knock Off', 'Reflect', 'Light Screen',
+      'Knock Off', 'Reflect', 'Light Screen', 'Safeguard',
     ],
     novelMoves: [[],
       ['Focus Blast']
@@ -646,7 +646,7 @@ export const johto: PokemonData = {
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Metronome', 'Tickle', 'Fake Tears', 'Charm', 'Sunny Day', 'Rain Dance',
-      'Reflect', 'Light Screen', 'Belly Drum',
+      'Reflect', 'Light Screen', 'Belly Drum', 'Safeguard',
     ],
     novelMoves: [[],
       ['Metronome'],
@@ -668,7 +668,7 @@ export const johto: PokemonData = {
       'Hyper Voice',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic',
       'Defense Curl', 'Fake Tears', 'Charm', 'Sunny Day', 'Rain Dance',
-      'Reflect', 'Light Screen',
+      'Reflect', 'Light Screen', 'Safeguard',
     ],
     novelMoves: [[],
       ['Sing']
@@ -706,6 +706,7 @@ export const johto: PokemonData = {
       'Metronome',
       'Nasty Plot',
       'Charm', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Ancient Power']
@@ -749,7 +750,7 @@ export const johto: PokemonData = {
       'Defense Curl',
       'Metronome',
       'Charm', 'Sunny Day', 'Rain Dance',
-      'Nasty Plot', 'Reflect', 'Light Screen',
+      'Nasty Plot', 'Reflect', 'Light Screen', 'Safeguard',
     ],
     novelMoves: [[],
       ['Ancient Power']
@@ -830,6 +831,7 @@ export const johto: PokemonData = {
       'Agility',
       'Confuse Ray',
       'Flatter', 'Rain Dance', 'Light Screen', 'Cotton Spore',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Iron Tail'],
@@ -861,6 +863,7 @@ export const johto: PokemonData = {
       'Agility',
       'Confuse Ray',
       'Flatter', 'Rain Dance', 'Light Screen', 'Cotton Spore',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Iron Tail'],
@@ -900,6 +903,7 @@ export const johto: PokemonData = {
       'Agility',
       'Confuse Ray',
       'Flatter', 'Rain Dance', 'Light Screen', 'Cotton Spore',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Iron Tail'],
@@ -926,7 +930,7 @@ export const johto: PokemonData = {
       'Mega Drain',
       'Petal Blizzard', 'Dazzling Gleam', 'Nature Power', 'Secret Power',
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
-      'Tickle', 'Charm', 'Sunny Day',
+      'Tickle', 'Charm', 'Sunny Day', 'Safeguard',
     ],
     novelMoves: [[],
       ['Moonblast'],
@@ -1178,7 +1182,8 @@ export const johto: PokemonData = {
       'Agility', 'Nasty Plot', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
-      ['Thunder Punch', 'Ice Punch']
+      ['Thunder Punch', 'Ice Punch'],
+      ['Facade', 'Fury Cutter', 'Tickle']
     ],
     "pokedex": "It uses its tail to hang on to tree branches. It uses its momentum to swing from one branch to another."
   },
@@ -1191,6 +1196,7 @@ export const johto: PokemonData = {
       'Double-Edge', 'Nature Power',
       'Bide', 'Mega Drain', 'Protect', 'Snore', 'Facade', 'Swagger',
       'Grass Whistle', 'Sunny Day', 'Light Screen',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Double-Edge']
@@ -1224,6 +1230,7 @@ export const johto: PokemonData = {
       'Petal Blizzard', 'Nature Power',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Grass Whistle', 'Sunny Day', 'Light Screen',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Earth Power', 'Grass Whistle']
@@ -1271,6 +1278,7 @@ export const johto: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Mud Sport',
       'Hail', 'Sandstorm', 'Rain Dance', 'Haze',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Double Kick']
@@ -1306,6 +1314,7 @@ export const johto: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Mud Sport',
       'Hail', 'Sandstorm', 'Rain Dance', 'Haze',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Brick Break']
@@ -1424,10 +1433,11 @@ export const johto: PokemonData = {
       'Calm Mind',
       'Iron Defense', 'Nasty Plot',
       'Hail', 'Sunny Day', 'Rain Dance', 'Light Screen',
-      'Belly Drum',
+      'Belly Drum', 'Safeguard',
     ],
     novelMoves: [[],
-      ['Shadow Ball']
+      ['Shadow Ball'],
+      ['Scald', 'Focus Blast', 'Calm Mind'],
     ],
     "spAttack": 100,
     "spDefense": 110,
@@ -1483,7 +1493,7 @@ export const johto: PokemonData = {
   "potw-202": {
     "move": "Mirror Coat",
     moveTMs: [
-      'Charm',
+      'Charm', 'Safeguard',
     ],
     novelMoves: [[],
       ['Counter']
@@ -1807,6 +1817,7 @@ export const johto: PokemonData = {
       'Knock Off',
       'Agility',
       'Sandstorm', 'Sunny Day', 'Rain Dance', 'Light Screen',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Night Slash']
@@ -1835,7 +1846,7 @@ export const johto: PokemonData = {
       "String Shot", 'Protect', 'Snore',
       'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Sandstorm', 'Sunny Day',
-      'Knock Off',
+      'Knock Off', 'Safeguard',
     ],
     novelMoves: [[],
       ['Earthquake']
@@ -1896,7 +1907,8 @@ export const johto: PokemonData = {
       'Hail', 'Sunny Day','Rain Dance', 'Reflect',
     ],
     novelMoves: [[],
-      ['X-Scissor']
+      ['X-Scissor'],
+      ['Metal Claw', 'Screech'],
     ],
     "spAttack": 35,
     "spDefense": 75,
@@ -2114,7 +2126,7 @@ export const johto: PokemonData = {
       'Calm Mind',
       'Iron Defense',
       'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance', 'Reflect',
-      'Light Screen',
+      'Light Screen', 'Safeguard',
     ],
     novelMoves: [[],
       ['Icy Wind'],
@@ -2711,7 +2723,7 @@ export const johto: PokemonData = {
       'Metronome',
       'Calm Mind',
       'Hail', 'Sandstorm', 'Sunny Day', 'Rain Dance',
-      'Reflect', 'Light Screen',
+      'Reflect', 'Light Screen', 'Safeguard',
     ],
     novelMoves: [[],
       ['Psychic', 'Shock Wave']
@@ -2924,7 +2936,7 @@ export const johto: PokemonData = {
       'Calm Mind',
       'Hail',
       'Sandstorm', 'Sunny Day', 'Rain Dance', 'Reflect',
-      'Light Screen',
+      'Light Screen', 'Safeguard',
     ],
     "spAttack": 90,
     "spDefense": 154,
@@ -2960,7 +2972,7 @@ export const johto: PokemonData = {
       'Calm Mind',
       'Sandstorm',
       'Sunny Day', 'Sunny Day', 'Rain Dance', 'Reflect',
-      'Light Screen',
+      'Light Screen', 'Safeguard',
     ],
     "spAttack": 110,
     "spDefense": 154,
@@ -2987,7 +2999,7 @@ export const johto: PokemonData = {
       'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Defense Curl',
       'Metronome',
       'Sandstorm', 'Sunny Day', 'Rain Dance', 'Reflect',
-      'Light Screen',
+      'Light Screen', 'Safeguard',
     ],
     "spAttack": 100,
     "spDefense": 100,

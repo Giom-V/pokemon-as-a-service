@@ -23,7 +23,7 @@ export const hoenn: PokemonData = {
       'Rock Slide', 'Nature Power',
       'Mud Sport',
       'Agility',
-      'Grass Whistle', 'Sunny Day',
+      'Grass Whistle', 'Sunny Day', 'Safeguard',
     ],
     novelMoves: [[],
       ['Rock Slide']
@@ -51,7 +51,7 @@ export const hoenn: PokemonData = {
       'Rock Slide', 'Nature Power',
       'Mud Sport',
       'Agility',
-      'Grass Whistle', 'Sunny Day',
+      'Grass Whistle', 'Sunny Day', 'Safeguard',
     ],
     novelMoves: [[],
       ['Rock Slide']
@@ -79,7 +79,7 @@ export const hoenn: PokemonData = {
       'Mud Sport',
       'Frenzy Plant',
       'Agility',
-      'Grass Whistle', 'Sunny Day',
+      'Grass Whistle', 'Sunny Day', 'Safeguard',
     ],
     novelMoves: [[],
       ['Rock Slide']
@@ -405,7 +405,7 @@ export const hoenn: PokemonData = {
       'Mimic',
       'Shadow Ball',
       'Aerial Ace',
-      'Protect', 'Snore', 'Facade', 'Sunny Day',
+      'Protect', 'Snore', 'Facade', 'Sunny Day', 'Safeguard',
     ],
     novelMoves: [[],
       ['Giga Drain']
@@ -748,6 +748,7 @@ export const hoenn: PokemonData = {
       'Confuse Ray',
       'Calm Mind',
       'Charm', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Magical Leaf']
@@ -778,6 +779,7 @@ export const hoenn: PokemonData = {
       'Confuse Ray',
       'Calm Mind',
       'Charm', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Magical Leaf']
@@ -808,6 +810,7 @@ export const hoenn: PokemonData = {
       'Confuse Ray',
       'Calm Mind',
       'Charm', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Magical Leaf']
@@ -875,7 +878,7 @@ export const hoenn: PokemonData = {
       'Swords Dance',
       'Poison Powder',
       'Fake Tears',
-      'Charm', 'Sunny Day',
+      'Charm', 'Sunny Day', 'Safeguard',
     ],
     novelMoves: [[],
       ['Focus Punch']
@@ -902,7 +905,7 @@ export const hoenn: PokemonData = {
       'Poison Powder',
       'Fake Tears',
       'Bulk Up',
-      'Charm', 'Sunny Day',
+      'Charm', 'Sunny Day', 'Safeguard',
     ],
     novelMoves: [[],
       ['Stone Edge']
@@ -1327,6 +1330,7 @@ export const hoenn: PokemonData = {
       'Tickle',
       'Calm Mind',
       'Fake Tears', 'Sunny Day', 'Rain Dance',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Play Rough']
@@ -1360,6 +1364,7 @@ export const hoenn: PokemonData = {
       'Tickle',
       'Fake Tears',
       'Calm Mind', 'Sunny Day', 'Rain Dance',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Play Rough']
@@ -1609,7 +1614,8 @@ export const hoenn: PokemonData = {
       'Swagger', 'Rain Dance', 'Light Screen',
     ],
     novelMoves: [[],
-      ['Bite']
+      ['Bite'],
+      ['Flamethrower', 'Confide'],
     ]
   },
   'potw-310': {
@@ -1632,7 +1638,8 @@ export const hoenn: PokemonData = {
       'Swagger', 'Rain Dance', 'Light Screen',
     ],
     novelMoves: [[],
-      ['Snarl']
+      ['Snarl'],
+      ['Thunder', 'Flamethrower', 'Confide'],
     ]
   },
   'potw-311': {
@@ -2116,6 +2123,7 @@ export const hoenn: PokemonData = {
       'Hypnosis',
       'Calm Mind',
       'Fake Tears', 'Sunny Day', 'Rain Dance',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Ice Punch'],
@@ -2286,6 +2294,7 @@ export const hoenn: PokemonData = {
       'Protect', 'Snore', 'Facade',
       'Feather Dance',
       'Agility', 'Sunny Day', 'Rain Dance', 'Haze',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Disarming Voice']
@@ -2316,6 +2325,7 @@ export const hoenn: PokemonData = {
       'Dragon Dance',
       'Feather Dance',
       'Agility', 'Sunny Day', 'Rain Dance', 'Haze',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Moonblast']
@@ -2401,6 +2411,7 @@ export const hoenn: PokemonData = {
       'Hypnosis',
       'Calm Mind',
       'Sandstorm', 'Rain Dance', 'Reflect', 'Light Screen',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Moonblast']
@@ -2432,6 +2443,7 @@ export const hoenn: PokemonData = {
       'Calm Mind',
       'Iron Defense',
       'Sandstorm', 'Sunny Day', 'Reflect', 'Light Screen',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Flare Blitz']
@@ -2577,6 +2589,7 @@ export const hoenn: PokemonData = {
       'Self-Destruct',
       'Calm Mind',
       'Sandstorm', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Ancient Power']
@@ -2606,6 +2619,7 @@ export const hoenn: PokemonData = {
       'Self-Destruct',
       'Calm Mind',
       'Sandstorm', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Ancient Power']
@@ -2774,7 +2788,7 @@ export const hoenn: PokemonData = {
       'Mud Sport',
       'Hypnosis',
       'Tickle',
-      'Hail', 'Rain Dance', 'Light Screen', 'Haze',
+      'Hail', 'Rain Dance', 'Light Screen', 'Haze', 'Safeguard',
     ],
     novelMoves: [[],
       ['Dragon Breath']
@@ -2939,7 +2953,10 @@ export const hoenn: PokemonData = {
       'Confuse Ray',
       'Calm Mind', 'Sunny Day', 'Rain Dance',
       'Knock Off',
-    ]
+    ],
+    novelMoves: [[],
+      ['Dazzling Gleam']
+    ],
   },
   'potw-354': {
     species: 'Banette',
@@ -2964,7 +2981,10 @@ export const hoenn: PokemonData = {
       'Confuse Ray',
       'Calm Mind', 'Sunny Day', 'Rain Dance',
       'Knock Off',
-    ]
+    ],
+    novelMoves: [[],
+      ['Dazzling Gleam'],
+    ],
   },
   'potw-355': {
     species: 'Duskull',
@@ -2987,7 +3007,10 @@ export const hoenn: PokemonData = {
       'Will-O-Wisp',
       'Confuse Ray',
       'Calm Mind', 'Sunny Day', 'Rain Dance', 'Haze',
-    ]
+    ],
+    novelMoves: [[],
+      ['Icy Wind']
+    ],
   },
   'potw-356': {
     species: 'Dusclops',
@@ -3017,7 +3040,10 @@ export const hoenn: PokemonData = {
       'Will-O-Wisp',
       'Confuse Ray',
       'Calm Mind', 'Sunny Day', 'Rain Dance', 'Haze',
-    ]
+    ],
+    novelMoves: [[],
+      ['Ice Punch'],
+    ],
   },
   'potw-357': {
     species: 'Tropius',
@@ -3040,7 +3066,7 @@ export const hoenn: PokemonData = {
       'Swagger',
       'Mimic',
       'Swords Dance',
-      'Dragon Dance', 'Sunny Day',
+      'Dragon Dance', 'Sunny Day', 'Safeguard',
     ],
     novelMoves: [[],
       ['Bulldoze']
@@ -3069,7 +3095,7 @@ export const hoenn: PokemonData = {
       'Extrasensory', 'Dazzling Gleam',
       'Hypnosis',
       'Calm Mind', 'Sunny Day', 'Rain Dance',
-      'Knock Off', 'Light Screen',
+      'Knock Off', 'Light Screen', 'Safeguard',
     ],
     novelMoves: [[],
       ['Signal Beam']
@@ -3117,7 +3143,7 @@ export const hoenn: PokemonData = {
     hp: 95, attack: 23, defense: 48, spAttack: 23, spDefense: 48, speed: 23,
     move: 'Mirror Coat',
     moveTMs: [
-      'Charm',
+      'Charm', 'Safeguard',
     ],
     novelMoves: [[],
       ['Counter']
@@ -3142,7 +3168,7 @@ export const hoenn: PokemonData = {
       'Swagger',
       'Mimic',
       'Hail', 'Rain Dance',
-      'Fake Tears', 'Light Screen',
+      'Fake Tears', 'Light Screen', 'Safeguard',
     ],
     novelMoves: [[],
       ['Bite'],
@@ -3167,7 +3193,7 @@ export const hoenn: PokemonData = {
       'Swagger',
       'Mimic',
       'Hail', 'Rain Dance',
-      'Fake Tears', 'Light Screen',
+      'Fake Tears', 'Light Screen', 'Safeguard',
     ],
     novelMoves: [[],
       ['Crunch'],
@@ -3323,7 +3349,7 @@ export const hoenn: PokemonData = {
       'Confuse Ray',
       'Mud Sport',
       'Iron Defense',
-      'Agility', 'Rain Dance',
+      'Agility', 'Rain Dance', 'Safeguard',
     ],
     novelMoves: [[],
       ['Psychic']
@@ -3350,7 +3376,7 @@ export const hoenn: PokemonData = {
       'Swagger',
       'Mud Sport',
       'Calm Mind',
-      'Hail', 'Sandstorm', 'Rain Dance',
+      'Hail', 'Sandstorm', 'Rain Dance', 'Safeguard',
     ],
     novelMoves: [[],
       ['Zen Headbutt']
@@ -3373,7 +3399,7 @@ export const hoenn: PokemonData = {
       'Hail',
       'Agility',
       'Charm',
-      'Rain Dance',
+      'Rain Dance', 'Safeguard',
     ],
     novelMoves: [[],
       ['Draining Kiss']
@@ -3590,7 +3616,7 @@ export const hoenn: PokemonData = {
       'Rock Slide', 'Superpower',
       'Protect', 'Snore', 'Facade',
       'Iron Defense',
-      'Sandstorm', 'Sunny Day',
+      'Sandstorm', 'Sunny Day', 'Safeguard',
     ]
   },
   'potw-378': {
@@ -3618,8 +3644,10 @@ export const hoenn: PokemonData = {
       'Thunder Wave',
       'Self-Destruct',
       'Protect', 'Snore', 'Facade',
-      'Hail', 'Sandstorm', 'Rain Dance',
-    ]
+      'Hail', 'Sandstorm', 'Rain Dance', 'Safeguard',
+    ],
+    novelMoves: [['Ancient Power', 'Mud-Slap', 'Thunderbolt'],
+    ],
   },
   'potw-379': {
     species: 'Registeel',
@@ -3647,7 +3675,7 @@ export const hoenn: PokemonData = {
       'Aerial Ace',
       'Rock Slide', 'Superpower',
       'Protect', 'Snore', 'Facade',
-      'Iron Defense', 'Sunny Day',
+      'Iron Defense', 'Sunny Day', 'Safeguard',
     ]
   },
   'potw-380': {
@@ -3679,6 +3707,7 @@ export const hoenn: PokemonData = {
       'Calm Mind',
       'Charm', 'Draco Meteor',
       'Sandstorm', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Energy Ball', 'Calm Mind']
@@ -3713,6 +3742,7 @@ export const hoenn: PokemonData = {
       'Calm Mind',
       'Dragon Dance', 'Draco Meteor',
       'Sandstorm', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen',
+      'Safeguard',
     ],
     novelMoves: [[],
       ['Thunderbolt', 'Calm Mind']
@@ -3740,7 +3770,7 @@ export const hoenn: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade',
       'Calm Mind',
-      'Hail', 'Rain Dance',
+      'Hail', 'Rain Dance', 'Safeguard',
     ],
     novelMoves: [['Blizzard', 'Signal Beam', 'Hail',],
     ],
@@ -3775,7 +3805,7 @@ export const hoenn: PokemonData = {
       'Rock Slide',
       'Protect', 'Snore', 'Facade',
       'Bulk Up',
-      'Sandstorm', 'Sunny Day',
+      'Sandstorm', 'Sunny Day', 'Safeguard',
     ],
     novelMoves: [['Rollout', 'Solar Beam', 'Brick Break'],
     ]
@@ -3844,7 +3874,7 @@ export const hoenn: PokemonData = {
       'Calm Mind',
       'Iron Defense',
       'Sandstorm', 'Sunny Day', 'Rain Dance', 'Reflect',
-      'Light Screen',
+      'Light Screen', 'Safeguard',
     ],
     novelMoves: [['Iron Head', 'Zen Headbutt', 'Water Pulse', 'Dynamic Punch']],
   },
@@ -3880,7 +3910,7 @@ export const hoenn: PokemonData = {
       'Calm Mind',
       'Iron Defense',
       'Agility', 'Sunny Day', 'Rain Dance',
-      'Knock Off', 'Reflect', 'Light Screen',
+      'Knock Off', 'Reflect', 'Light Screen', 'Safeguard',
     ]
   },
   'potw-386-attack': {
@@ -3915,7 +3945,7 @@ export const hoenn: PokemonData = {
       'Calm Mind',
       'Iron Defense',
       'Agility', 'Sunny Day', 'Rain Dance',
-      'Knock Off', 'Reflect', 'Light Screen',
+      'Knock Off', 'Reflect', 'Light Screen', 'Safeguard',
     ],
     novelMoves: [[],
       ['Focus Blast']
@@ -3953,7 +3983,7 @@ export const hoenn: PokemonData = {
       'Calm Mind',
       'Iron Defense',
       'Agility', 'Sunny Day', 'Rain Dance',
-      'Knock Off', 'Reflect', 'Light Screen',
+      'Knock Off', 'Reflect', 'Light Screen', 'Safeguard',
     ],
     novelMoves: [[],
       ['Energy Ball']
@@ -3991,7 +4021,7 @@ export const hoenn: PokemonData = {
       'Calm Mind',
       'Iron Defense',
       'Agility', 'Sunny Day', 'Rain Dance',
-      'Knock Off', 'Reflect', 'Light Screen',
+      'Knock Off', 'Reflect', 'Light Screen', 'Safeguard',
     ],
     novelMoves: [[],
       ['Thunderbolt']

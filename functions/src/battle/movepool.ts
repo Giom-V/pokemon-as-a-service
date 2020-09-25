@@ -791,6 +791,17 @@ export const Movepool: Movepool = {
       return BUFF_STAT(target, 'attack', -2)
     }
   },
+  Confide: {
+    name: 'Confide',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Normal',
+    onBeforeMove: nop,
+    onAfterMove: (_, target) => BUFF_STAT(target, 'spAttack', -1)
+  },
   'Confuse Ray': {
     name: 'Confuse Ray',
     accuracy: 1,
@@ -1165,6 +1176,17 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Flying',
+    onBeforeMove: nop,
+    onAfterMove: nop,
+  },
+  'Drill Run': {
+    name: 'Drill Run',
+    accuracy: 0.95,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 2,
+    power: 1,
+    type: 'Ground',
     onBeforeMove: nop,
     onAfterMove: nop,
   },
@@ -1733,6 +1755,17 @@ export const Movepool: Movepool = {
       return { msg: [] }
     },
     onAfterMove: nop
+  },
+  Howl: {
+    name: 'Howl',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => BUFF_STAT(caster, 'attack', 1)
   },
   Hurricane: {
     name: 'Hurricane',
@@ -2908,6 +2941,18 @@ export const Movepool: Movepool = {
     type: 'Water',
     onBeforeMove: nop,
     onAfterMove: BURN_25
+  },
+  Screech: {
+    name: 'Screech',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Normal',
+    sound: true,
+    onBeforeMove: nop,
+    onAfterMove: (_, target) => BUFF_STAT(target, 'defense', -2)
   },
   'Secret Power': {
     name: 'Secret Power',
