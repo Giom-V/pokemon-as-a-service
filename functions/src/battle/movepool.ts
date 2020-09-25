@@ -642,8 +642,29 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Fighting',
-    onBeforeMove: nop,
-    onAfterMove: nop
+    onBeforeMove: (_, __, move, field) => {
+      if (field.reflect) {
+        // If reflect is up, this move will break it
+        // But first we need to wait after damage is done
+        // So let's just double the move power to simulate
+        // the reflect breaking
+        move.power *= 2
+      }
+      return newLog()
+    },
+    onAfterMove: (_, __, ___, ____, field) => {
+      // Break screens
+      const log = newLog()
+      if (field.reflect) {
+        log.add('The reflected barrier shattered')
+        field.reflect = 0
+      }
+      if (field.lightScreen) {
+        log.add('The light screen shattered')
+        field.lightScreen = 0
+      }
+      return log
+    }
   },
   'Brine': {
     name: 'Brine',
@@ -3495,11 +3516,15 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Poison',
+    type: 'Status',
     onBeforeMove: nop,
     onAfterMove: (_, target) => {
       const log = BUFF_STAT(target, 'speed', -1)
-      log.push(APPLY_STATUS(target, StatusMap.Poison, `${target.species} was poisoned`))
+      if (target.type1 !== 'Poison' && target.type2 !== 'Poison') {
+        if (target.type1 !== 'Steel' && target.type2 !== 'Steel') {
+          log.push(APPLY_STATUS(target, StatusMap.Poison, `${target.species} was poisoned`))
+        }
+      }
       return log
     }
   },
