@@ -27,13 +27,14 @@ export const calculateNetWorth = (user: UserDoc) => {
   const {items} = user
   let netWorth = 0
   for (const [item, count] of Object.entries(items)) {
-    if (ITEMS[item]) {
+    if (ITEMS[item] && !isNaN(count)) {
       const itemEntry = ITEMS[item]
       netWorth += itemEntry.sell * (count as number)
     } else {
       console.warn(`${item} is priceless!`)
     }
   }
-  netWorth += items.pokeball // Add Pokeballs though they sell for 0
+  netWorth += items.pokeball || 0 // Add Pokeballs though they sell for 0
+  netWorth += items.raidpass || 0 // Add Raid Passes though they sell for 0
   return netWorth
 }
