@@ -20,7 +20,7 @@ import {PokemonQuestArgs} from './dowsing-machine.utils'
 import { violatesSpeciesClause, violatesRoomSize } from './battle-raid.utils';
 import { ITEMS } from './items-list';
 import { getLocation } from './location';
-import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses, timeBoss } from './raid/bosses';
+import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses, timeBoss, bossPrizes } from './raid/bosses';
 import {potentialPrizes} from './raid/prizes'
 import { hasItem, awardItem, calculateNetWorth } from './users.utils';
 import { ItemId } from './type-item';
@@ -751,7 +751,11 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: any, userId: str
 
     prizesMap[userId] = []
     for (let i = 0; i < numPrizes; i++) {
-      const prize = randomItem(potentialPrizes[raid.rating]) || 'pokeball'
+      const prizesArr = [...potentialPrizes[raid.rating]]
+      if (bossPrizes[raid.boss]) {
+        prizesArr.push(...bossPrizes[raid.boss])
+      }
+      const prize = randomItem(prizesArr) || 'pokeball'
       prizesMap[userId].push(prize)
       awardItem(user, prize)
     }
