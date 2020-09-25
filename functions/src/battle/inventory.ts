@@ -737,4 +737,5 @@ export const Inventory: Inventory = {
   'tr-Belly Drum': itemTechnicalRecord('Belly Drum'),
   'tr-Cotton Spore': itemTechnicalRecord('Cotton Spore'),
   'tr-Haze': itemTechnicalRecord('Haze'),
+  'tr-Safeguard': itemTechnicalRecord('Safeguard'),
 }

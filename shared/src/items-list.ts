@@ -1131,7 +1131,13 @@ const ITEMS_MOVES: ItemList = {
     category: 'trs',
     buy: 10, sell: 5,
     battle: true, daycare: false,
-  }
+  },
+  [TX('tr', 'Safeguard')]: {
+    label: 'TR-040 Safeguard',
+    category: 'trs',
+    buy: 10, sell: 5,
+    battle: true, daycare: false,
+  },
   // 'tr-Safeguard': {}
   // 'tr-Endure': {
   //   label: 'TR-0XX Endure',
