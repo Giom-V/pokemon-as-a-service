@@ -14,7 +14,9 @@ import * as Sprite from './sprites.js';
 import { ITEMS } from './items-list.js'
 import * as Pkmn from './pokemon'
 import * as Quests from './quests'
+import * as L from './legendary-quests'
 import { ItemEntries } from './utils.js';
+import {ItemAvailability} from './items-availablity'
 
 class MyBag extends PolymerElement {
   static get template() {
@@ -125,11 +127,11 @@ class MyBag extends PolymerElement {
             label: 'Devon Scope',
             badge: 'potw-item-devonscope',
           },
-          [Quests.RED_ORB]: {
+          [L.RED_ORB]: {
             label: 'Red Orb',
             badge: 'potw-item-redorb'
           },
-          [Quests.BLUE_ORB]: {
+          [L.BLUE_ORB]: {
             label: 'Blue Orb',
             badge: 'potw-item-blueorb'
           }
@@ -210,92 +212,9 @@ class MyBag extends PolymerElement {
     this.$['items-trs'].innerHTML = htmlOuts['trs'];
 
     window.requestAnimationFrame(async () => {
-      const itemsMap = {
-        firestone: [
-            'potw-037',
-            'potw-058',
-            'potw-133',
-            'potw-513',
-        ],
-        leafstone: [
-          'potw-044',
-          'potw-070',
-          'potw-102',
-          'potw-274',
-          'potw-511',
-        ],
-        thunderstone: [
-          'potw-025',
-          'potw-133',
-          'potw-603',
-        ],
-        waterstone: [
-          'potw-061',
-          'potw-090',
-          'potw-120',
-          'potw-133',
-          'potw-271',
-          'potw-515',
-        ],
-        moonstone: [
-          'potw-030',
-          'potw-033',
-          'potw-035',
-          'potw-039',
-          'potw-300',
-          'potw-517',
-        ],
-        sunstone: [
-          'potw-044',
-          'potw-191',
-          'potw-546',
-          'potw-548',
-          'potw-694',
-        ],
-        protein: [
-          'potw-236'
-        ],
-        calcium: [
-          'potw-236'
-        ],
-        iron: [
-          'potw-236'
-        ],
-        zinc: [
-          'potw-236'
-        ],
-        hpup: [
-          'potw-236'
-        ],
-        carbos: [
-          'potw-236'
-        ],
-        prismscale: [
-          'potw-349'
-        ],
-        // Berries that increase happiness
-        pomeg: [
-          'potw-042',
-          'potw-113',
-          'potw-133',
-          'potw-172',
-          'potw-173',
-          'potw-174',
-          'potw-175',
-        ],
-        kelpsy: [
-          'potw-042',
-          'potw-113',
-          'potw-133',
-          'potw-172',
-          'potw-173',
-          'potw-174',
-          'potw-175',
-        ],
-      }
       const handleDialog = (item) => {
         this.$['pokemon'].openDialog()
-        this.$['pokemon'].useFilter(itemsMap[item])
+        this.$['pokemon'].useFilter(ItemAvailability[item].filter)
         this.$['pokemon'].onConfirm = async (target) => {
           try {
             const res = await firebase.functions().httpsCallable('use_item')({
@@ -333,6 +252,12 @@ class MyBag extends PolymerElement {
         'zinc',
         'calcium',
         'prismscale',
+        'expcandyxs',
+        'expcandys',
+        'expcandym',
+        'expcandyl',
+        'expcandyxl',
+        'rarecandy',
       ].forEach(item => {
         try {
           this.$['items-items'].querySelector(`#item-icon-${item}`).onclick = () => {
