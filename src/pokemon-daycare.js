@@ -61,13 +61,21 @@ class DayCare extends PolymerElement {
         #pokemon-listing {
           font-size: 10pt;
         }
+
+        #api-res {
+          display: none;
+        }
       </style>
 
-      <div class="card">
+      <collapsible-card>
         The <b>Day Care</b> allows you to send one of your Pokemon for some special training.
         They may come back stronger than before, even evolve. You may also
         find eggs from time to time.
-      </div>
+      </collapsible-card>
+
+      <collapsible-card id="api-res">
+        <span id="result"></span>
+      </collapsible-card>
 
       <div id="my-collection" class="card">
         <p><b>Add one of your Pokemon below</b></p>
@@ -81,8 +89,6 @@ class DayCare extends PolymerElement {
         <span id="pokemon-listing"></span><br>
         <paper-toggle-button id="toggle-private">Private (Limited shiny chances, but pick mother and then father)</paper-toggle-button>
         <paper-button raised id="btn-push" on-tap="createListing">Send {{selection}} to Day Care {{heldItem}}</paper-button>
-        <br>
-        <span id="result"></span>
       </div>
     `;
   }
@@ -105,6 +111,8 @@ class DayCare extends PolymerElement {
     } catch (e) {
       console.error(e)
       this.$['result'].innerText = e
+    } finally {
+      this.$['api-res'].style.display = 'block'
     }
     this.$['btn-push'].disabled = false;
     // Reset our globals
