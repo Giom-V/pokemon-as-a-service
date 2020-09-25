@@ -1,9 +1,9 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { SHINY_LIST, SHINY_LIST_ALL } from './shiny';
+import { SHINY_LIST_ALL } from './shiny';
 import { GROUP_BADGE_ID, MAIL_BADGES } from './game-config';
-import { SHINY_CHARM, GROUDON, KYOGRE, RAYQUAZA, JIRACHI, DEOXYS, DEOXYS_SPE, DEOXYS_ATK, DEOXYS_DEF, } from './quests'
-import { MEWTWO, MEW, LUGIA, HO_OH, GS_BALL, REGIROCK, REGICE, REGISTEEL, } from './legendary-quests'
+import { SHINY_CHARM, } from './quests'
+import * as L from './legendary-quests'
 import { UserDoc, HiddenItemDoc } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
@@ -105,11 +105,30 @@ async function listMajors(auth) {
 
   const defaultBadges = defaultBadgesArray.join(';;')
 
-  const querySnapshot = await db.collection("users").get()
   // Read all the data from Firestore to populate CSV
   const csv = [];
   const letsGooglePlayers = new Set();
-  querySnapshot.forEach((doc) => {
+
+  // Function has limited memory, so hold a limited number of users at a time
+  const LIMIT = 300
+  let lastDoc
+  while (true) {
+    const querySnapshot = await (async () => {
+      if (lastDoc) {
+        return await db.collection('users')
+          .limit(LIMIT)
+          .startAfter(lastDoc)
+          .get()
+      } else {
+        return await db.collection('users')
+        .limit(LIMIT)
+        .get()
+      }
+    })()
+    // Update token
+    lastDoc = querySnapshot.docs[querySnapshot.docs.length-1];
+
+    querySnapshot.forEach((doc) => {
       // console.log(doc.id);
       if (doc.id.indexOf('npc') > -1) {
           // This is a virtual user, mostly used for testing and GTS
@@ -152,7 +171,19 @@ async function listMajors(auth) {
         Array.from(ldapList).join(';;'),
         'Let\'s Google'
       ])
-  });
+
+      // Perform backup (async -- don't await (TODO))
+      db.collection('backups')
+        .doc(new Date().toDateString())
+        .collection('users')
+        .doc(doc.id)
+        .set(doc.data())
+    });
+
+    if (querySnapshot.docs.length < LIMIT) {
+      break // Exit loop once we've iterated through everyone
+    }
+  }
 
   const hiddenItemsSnapshot = await db.collection('hiddenItems')
     .where('active', '==', true)
@@ -240,7 +271,11 @@ exports.admin_sync_cron = functions.pubsub.schedule('0 */23 * * *').onRun(async 
 })
 
 // Run every Wednesday
-exports.admin_dispense_cron = functions.pubsub.schedule('0 0 */1 * 3').onRun(async (_) => {
+const adminDispenseCron = {
+  timeoutSeconds: 360,
+  memory: '1GB'
+} as RuntimeOptions
+exports.admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedule('0 0 */1 * 3').onRun(async (_) => {
   // Function has 1 GB memory, so can hold a limited number of users at a time
   const LIMIT = 300
   let lastDoc
@@ -439,22 +474,22 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async 
 
 // Run the first day of each month
 const legendarySpeciesKeyMap: {[key in P.BadgeId]?: string} = {
-  [P.Mewtwo]: MEWTWO,
-  [P.Mew]: MEW,
-  [P.Lugia]: LUGIA,
-  [P.Ho_Oh]: HO_OH,
-  [P.Celebi]: GS_BALL,
-  [P.Kyogre]: KYOGRE,
-  [P.Groudon]: GROUDON,
-  [P.Regirock]: REGIROCK,
-  [P.Regice]: REGICE,
-  [P.Registeel]: REGISTEEL,
-  [P.Rayquaza]: RAYQUAZA,
-  [P.Jirachi]: JIRACHI,
-  [P.Deoxys]: DEOXYS,
-  [P.Deoxys_Attack]: DEOXYS_ATK,
-  [P.Deoxys_Defense]: DEOXYS_DEF,
-  [P.Deoxys_Speed]: DEOXYS_SPE,
+  [P.Mewtwo]: L.MEWTWO,
+  [P.Mew]: L.MEW,
+  [P.Lugia]: L.LUGIA,
+  [P.Ho_Oh]: L.HO_OH,
+  [P.Celebi]: L.GS_BALL,
+  [P.Kyogre]: L.KYOGRE,
+  [P.Groudon]: L.GROUDON,
+  [P.Regirock]: L.REGIROCK,
+  [P.Regice]: L.REGICE,
+  [P.Registeel]: L.REGISTEEL,
+  [P.Rayquaza]: L.RAYQUAZA,
+  [P.Jirachi]: L.JIRACHI,
+  [P.Deoxys]: L.DEOXYS,
+  [P.Deoxys_Attack]: L.DEOXYS_ATK,
+  [P.Deoxys_Defense]: L.DEOXYS_DEF,
+  [P.Deoxys_Speed]: L.DEOXYS_SPE,
 }
 
 const adminRecycleLegendariesCron = {
