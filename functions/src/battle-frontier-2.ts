@@ -180,6 +180,11 @@ export function attack(
   if (targetItem && !target.heldItemConsumed && targetItem.onAfterTargetMove) {
     log.push(targetItem.onAfterTargetMove(caster, target, move, target.heldItemConsumed, adjustedDmg))
   }
+  if (target.conditions) {
+    target.conditions.forEach(condition => {
+      log.push(condition.onAfterTargetMove(caster, target, move))
+    })
+  }
   if (target.currentHp <= 0) {
     target.fainted = true
     log.add(`${target.species} fainted!`)
@@ -642,7 +647,7 @@ async function matchup(
   return execute(playerPokemon, opponentPokemon, undefined, location)
 }
 
-import {BLUE_ORB, RED_ORB} from './quests'
+import {BLUE_ORB, RED_ORB} from './legendary-quests'
 const BATTLE_RULES = {
   Traditional: {
     PokemonSlots: 1
