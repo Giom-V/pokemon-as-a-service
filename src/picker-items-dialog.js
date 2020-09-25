@@ -91,6 +91,7 @@ class ItemDialog extends PolymerElement {
             {{hoverDescription}}
           </small>
         </div>
+        <span on-tap="reset">×</span>
         <span id="bag-selected"></span>
         <br>
         <paper-button dialog-dismiss>Cancel</paper-button>
@@ -196,6 +197,7 @@ class ItemDialog extends PolymerElement {
     if (this.customListener) {
       this.customListener()
     }
+    this.$['bag-selected'].innerText = ''
   }
 
   update(data) {

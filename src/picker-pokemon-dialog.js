@@ -144,6 +144,7 @@ class PokemonPickerDialog extends PolymerElement {
             </td>
           </tr></table>
         </div>
+        <span on-tap="reset">×</span>
         <span id="pokemon-selected"></span>
         <br>
         <paper-button dialog-dismiss>Cancel</paper-button>
@@ -246,6 +247,7 @@ class PokemonPickerDialog extends PolymerElement {
     if (this.customClick) {
       this.customClick(undefined)
     }
+    this.$['pokemon-selected'].innerText = ''
   }
 
   update(data) {
