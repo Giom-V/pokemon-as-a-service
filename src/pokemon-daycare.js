@@ -79,6 +79,7 @@ class DayCare extends PolymerElement {
           <item-picker id="bag"></item-picker>
         </div>
         <span id="pokemon-listing"></span><br>
+        <paper-toggle-button id="toggle-private">Private (Limited shiny chances, but pick mother and then father)</paper-toggle-button>
         <paper-button raised id="btn-push" on-tap="createListing">Send {{selection}} to Day Care {{heldItem}}</paper-button>
         <br>
         <span id="result"></span>
@@ -91,7 +92,8 @@ class DayCare extends PolymerElement {
 
     // Send to GTS
     const listing = {
-      speciesId: this.elPokemon.selected,
+      species: (typeof this.elPokemon.selected === 'string') ?
+        [this.elPokemon.selected] : this.elPokemon.selected,
     }
     if (this.elBag.selected) {
       listing.heldItem = this.elBag.selected
@@ -148,6 +150,16 @@ class DayCare extends PolymerElement {
     super.ready();
     this.db = firebase.firestore();
     this.picker3 = false
+
+    this.$['toggle-private'].onclick = () => {
+      if (this.$['toggle-private'].checked) {
+        this.elPokemon.multiple = true
+        this.elBag.multiple = false // No need to send multiple
+      } else {
+        this.elPokemon.multiple = false
+        this.elBag.multiple = false
+      }
+    }
   }
 
   connectedCallback() {
