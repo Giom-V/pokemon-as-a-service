@@ -402,14 +402,6 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as UserDoc
 
-  if (raid.isPublic &&
-      Date.now() - timestamp.toMillis() < 1000 * 60 * 5 &&
-      calculateNetWorth(user) > 5000) {
-    throw new functions.https.HttpsError('out-of-range',
-      'Let someone else have a chance to join this raid first. You can join ' +
-      '5 minutes after the raid was created.')
-  }
-
   if (conditionalBosses[raid.boss]) {
     // Check eligibility
     const {lastPokeball} = user
@@ -479,6 +471,13 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     if ('raidpass' in items && items.raidpass < raidPrice) {
       throw new functions.https.HttpsError('failed-precondition',
         `Precheck - You do not have the necessary ${raidPrice} number of raid passes`)
+    }
+    if (raid.isPublic &&
+        Date.now() - timestamp.toMillis() < 1000 * 60 * 5 &&
+        calculateNetWorth(user) > 5000) {
+      throw new functions.https.HttpsError('out-of-range',
+        'Let someone else have a chance to join this raid first. You can join ' +
+        '5 minutes after the raid was created.')
     }
   }
 
