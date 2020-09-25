@@ -12,6 +12,9 @@ Object.values(pokemon.datastore).forEach(pokemon => {
     }
 })
 
+console.log('Raid Boss Sheet: https://docs.google.com/spreadsheets/d/1wOuobwahhZE46u9VLXYZsYpILSiVVONAcPmA_s48nJk/edit#gid=0')
+console.log('Consult community sheet: https://docs.google.com/spreadsheets/d/1fNqPOewe7g9KyRb2rpuMyN_SgsQ65bYBm38MpOk4r0E/edit#gid=1003675223')
+
 unusedSet.forEach(pkmn => {
     console.log(`${pkmn.species} var1 (${pkmn.type1} / ${pkmn.type2})`)
 })
