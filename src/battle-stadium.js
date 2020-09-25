@@ -15,7 +15,7 @@ import './hp-bar'
 import * as Sprite from './sprites.js'
 import { BATTLE_TIERS } from './battle-tiers.js'
 import { ITEMS } from './items-list.js';
-import { RED_ORB, BLUE_ORB } from './quests.js';
+import { RED_ORB, BLUE_ORB } from './legendary-quests.js';
 import { getForecasts } from './utils'
 import { Globe } from './locations-list'
 
