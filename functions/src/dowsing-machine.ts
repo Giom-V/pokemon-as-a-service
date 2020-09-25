@@ -24,7 +24,6 @@ import { haircutBrosArray, radioQuizHiddenIds, radioQuizQuestions } from './game
 import { SHINY_LIST } from './shiny';
 import { Badge } from './badge';
 import { ITEMS } from './items-list'
-import { captureKyogre, captureGroudon, captureRayquaza, captureJirachi, captureDeoxys } from './secret-quests'
 import { ItemId } from './type-item'
 import * as P from './type-pokemon'
 import { PokemonQuestArgs, OptCapt } from './dowsing-machine.utils'
@@ -165,17 +164,6 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
   })
 }
 
-export const LEGACY_LEGENDARY_QUESTS = {
-  [Q.KYOGRE]: captureKyogre,
-  [Q.GROUDON]: captureGroudon,
-  [Q.RAYQUAZA]: captureRayquaza,
-  [Q.JIRACHI]: captureJirachi,
-  [Q.DEOXYS]: captureDeoxys,
-  [Q.DEOXYS_ATK]: captureDeoxys,
-  [Q.DEOXYS_DEF]: captureDeoxys,
-  [Q.DEOXYS_SPE]: captureDeoxys,
-}
-
 export const LEGENDARY_QUESTS = {
   [L.MEWTWO]: L.Mewtwo,
   [L.MEW]: L.Mew,
@@ -185,6 +173,14 @@ export const LEGENDARY_QUESTS = {
   [L.REGIROCK]: L.captureRegirock,
   [L.REGICE]: L.captureRegice,
   [L.REGISTEEL]: L.captureRegisteel,
+  [L.KYOGRE]: L.captureKyogre,
+  [L.GROUDON]: L.captureGroudon,
+  [L.RAYQUAZA]: L.captureRayquaza,
+  [L.JIRACHI]: L.captureJirachi,
+  [L.DEOXYS]: L.captureDeoxys,
+  [L.DEOXYS_ATK]: L.captureDeoxysAtk,
+  [L.DEOXYS_DEF]: L.captureDeoxysDef,
+  [L.DEOXYS_SPE]: L.captureDeoxysSpe,
 }
 
 const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: string) => {
@@ -248,9 +244,6 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
           }
         }
       }
-    } else if (hiddenItem in LEGACY_LEGENDARY_QUESTS) {
-      const cap = await LEGACY_LEGENDARY_QUESTS[hiddenItem](questArgs)
-      if (cap) { return cap }
     } else if (magnetTrainIds()[hiddenItem]) {
       const cap = captureMagnetTrainPass(questArgs, items)
       if (cap) { return cap }
@@ -276,6 +269,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       hiddenItemsFound,
       items
     })
+    return undefined
   }) as OptCapt | undefined
 
   if (transactionResult !== undefined) {
@@ -333,7 +327,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
   }
 
-  if (hiddenItem === Q.GROUDON) {
+  if (hiddenItem === L.GROUDON) {
     return {
       html: `<img src="${Sprite.pkmn(P.Groudon)}" /><br>
         A giant beast emerges from the volcanic lava and appears attracted
@@ -341,7 +335,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
   }
 
-  if (hiddenItem === Q.KYOGRE) {
+  if (hiddenItem === L.KYOGRE) {
     return {
       html: `<img src="${Sprite.pkmn(P.Kyogre)}" /><br>
         A large creature emerges from the raging sea and appears attracted
@@ -349,7 +343,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
   }
 
-  if (hiddenItem === Q.RAYQUAZA) {
+  if (hiddenItem === L.RAYQUAZA) {
     return {
       html: `<img src="${Sprite.pkmn(P.Rayquaza)}" /><br>
         From the peak of Sky Pillar you see a dragon descending to meet you.
@@ -357,7 +351,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
   }
 
-  if (hiddenItem === Q.JIRACHI) {
+  if (hiddenItem === L.JIRACHI) {
     return {
       html: `<img src="${Sprite.pkmn(P.Jirachi)}" /><br>
         A shooting star flies overhead. As you begin to make a wish, it stops
@@ -366,7 +360,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
   }
 
-  if (hiddenItem === Q.DEOXYS) {
+  if (hiddenItem === L.DEOXYS) {
     return {
       html: `<img src="${Sprite.pkmn(pokemon)}" /><br>
         A burst of light shoots out of the meteorite and a lifeform assembles itself.
@@ -375,7 +369,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
   }
 
-  if (hiddenItem === Q.DEOXYS_ATK) {
+  if (hiddenItem === L.DEOXYS_ATK) {
     return {
       html: `<img src="${Sprite.pkmn(pokemon)}" /><br>
         Through the chaos of its attacks, it stops when it spots you. The
@@ -383,7 +377,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
   }
 
-  if (hiddenItem === Q.DEOXYS_DEF) {
+  if (hiddenItem === L.DEOXYS_DEF) {
     return {
       html: `<img src="${Sprite.pkmn(pokemon)}" /><br>
         The lifeform's barriers seem impenetrable. Yet, when it sees you nearby,
@@ -391,7 +385,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
   }
 
-  if (hiddenItem === Q.DEOXYS_SPE) {
+  if (hiddenItem === L.DEOXYS_SPE) {
     return {
       html: `<img src="${Sprite.pkmn(pokemon)}" /><br>
         While others search far and wide for the missing lifeform, it appears to

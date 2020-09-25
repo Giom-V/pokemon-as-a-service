@@ -1,7 +1,7 @@
 import { Location } from "./locations-list";
 import { BadgeId } from "./type-pokemon";
 import * as P from './type-pokemon'
-import { ItemId } from "./type-item";
+import { ItemId, tm_Dig, tm_Dive, tm_Fly, tm_Volt_Tackle, tr_Agility, tr_Iron_Defense } from "./type-item";
 import { Badge } from "./badge";
 
 // Gen 1 DB IDs
@@ -20,6 +20,16 @@ export const GS_BALL = 'uKy8bueq7RfB2Ia6akfq'
 export const REGIROCK = '4rIca77rI58p349pgWEK'
 export const REGICE = 'ggJHm8iE2YI0bxlyXxjo'
 export const REGISTEEL = 'u77F1gEHfRe5kbMN5hP5'
+export const RED_ORB = 'JuCHMym4GZdwCHJeq9bw'
+export const GROUDON = 'vf0sLO0DvvXFDvb23mlf'
+export const BLUE_ORB = 'VGYhxusMAeeqQHuOW3Ew'
+export const KYOGRE = 'oscgmHCCtAgoVD15KG1e'
+export const RAYQUAZA = 'KT67Urw7EtzXitZ4KFa0'
+export const JIRACHI = 'BZNDy1Hccc6xO03MdStA'
+export const DEOXYS = 'Xv1vMdFBFFqitJNgmPrU'
+export const DEOXYS_ATK = 'BillPRwi517H2SsXdXk6'
+export const DEOXYS_DEF = 'aCSab2jD3CkpIKUqmMp7'
+export const DEOXYS_SPE = 'xdDzQkmHNctK2tLbGwd7'
 
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 
@@ -46,21 +56,29 @@ export interface LegendaryQuest {
 
 const ONE_WEEK_ERR = `You sense a powerful force. It doesn't seem to think you have proven yourself yet.`
 
+function requirePokemon(badge: BadgeId) {
+  return (req: Requirements) => Badge.containsExactSpecies(req.currentBadges, badge)
+}
+
+function requireItem(item: ItemId) {
+  return (req: Requirements) => req.items[item] && req.items[item] > 0
+}
+
 export const Mewtwo: LegendaryQuest = {
   hints: [{
     completed: (r) => r.userJoinedDate <= oneWeekAgo,
     msg: ONE_WEEK_ERR
   }, {
-    completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Onix),
+    completed: requirePokemon(P.Onix),
     msg: 'Have you battled the Gym Leader Brock? He has a powerful <b>Onix</b>.'
   }, {
-    completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Starmie),
+    completed: requirePokemon(P.Starmie),
     msg: 'Have you battled the Gym Leader Misty? She has a strong <b>Starmie</b>.'
   }, {
-    completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Raichu),
+    completed: requirePokemon(P.Raichu),
     msg: 'Have you battled the Gym Leader Lt. Surge? He has a capable <b>Raichu</b>.'
   }, {
-    completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Vileplume),
+    completed: requirePokemon(P.Vileplume),
     msg: 'Have you battled the Gym Leader Erika? She has an intimidating <b>Vileplume</b>.'
   }]
 }
@@ -70,7 +88,7 @@ export const Mew: LegendaryQuest = {
     completed: (r) => r.userJoinedDate <= oneWeekAgo,
     msg: 'You see a truck on a platform.'
   }, {
-    completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Machamp),
+    completed: requirePokemon(P.Machamp),
     msg: 'There is a truck. It is too heavy to move. If only you had a strong ' +
       'Pokemon that could use its strength...'
   }, {
@@ -132,11 +150,11 @@ export const captureCelebi: LegendaryQuest = {
     msg: 'You want to craft something, but you do not know how. ' +
     'You may need to visit a library and read for a while.'
   }, {
-    completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Farfetchd),
+    completed: requirePokemon(P.Farfetchd),
     msg: 'You want to build something out of wood, but you will need some help cutting down trees.'
   }, {
     // Check that we have a Heracross, proxy for headbutting
-    completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Heracross),
+    completed: requirePokemon(P.Heracross),
     msg: 'As you approach the trees, you hear something buzzing inside. You should probably find ' +
     'out what is hiding in the trees.'
   }, {
@@ -152,17 +170,17 @@ export const captureCelebi: LegendaryQuest = {
     msg: 'The tree dropped several apricorns. These may be good to turn into Pokeballs.'
   }, {
     // Check that we have Yanma, proxy for bug catching
-    completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Yanma),
+    completed: requirePokemon(P.Yanma),
     msg: 'You take a step back. You have finished the woodwork on your shrine. It is a good ' +
       'time to take a break. The park is close.'
   }, {
     // Check that we have a bigmushroom
-    completed: (r) => r.items.bigmushroom && r.items.bigmushroom > 0,
+    completed: requireItem('bigmushroom'),
     msg: 'Your shrine looks good, but a bit sparse. It may be good to add a decoration to ' +
     'give it more of a forest-y aesthetic.'
   }, {
     // Check that we have charcoal
-    completed: (r) => r.items.charcoal && r.items.charcoal > 0,
+    completed: requireItem('charcoal'),
     msg: 'You are happy with how the shrine looks. You shiver. It is getting pretty cold. You ' +
     'should find some way to keep warm.'
   }]
@@ -172,16 +190,16 @@ const commonRegi: Task[] = [{
   completed: (r) => r.userJoinedDate <= oneWeekAgo,
   msg: ONE_WEEK_ERR
 }, {
-  completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Relicanth),
+  completed: requirePokemon(P.Relicanth),
   msg: 'There are rumors of an ancient fish that has not actually gone extinct.'
 }, {
-  completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Wailord),
+  completed: requirePokemon(P.Wailord),
   msg: 'There seems to be something hidden under the water that only the largest Pokemon can reach.'
 }, {
-  completed: (r) => r.items['tm-Dive'] && r.items['tm-Dive'] > 0,
+  completed: requireItem(tm_Dive),
   msg: 'You can tell there is an ancient temple at the bottom of the sea. Your Pokemon will need to learn a way to reach it.'
 }, {
-  completed: (r) => r.items['tm-Dig'] && r.items['tm-Dig'] > 0,
+  completed: requireItem(tm_Dig),
   msg: 'You have reached the top of the temple, but you will need a way to burrow into it.'
 }]
 
@@ -207,7 +225,7 @@ export const captureRegirock: LegendaryQuest = {
   hints: [
     ...commonRegi,
     {
-      completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Machamp),
+      completed: requirePokemon(P.Machamp),
       msg: 'Artifacts from the ancient wall hold an inscription: Be sure to use your strength.'
     },
     {
@@ -221,7 +239,7 @@ export const captureRegisteel: LegendaryQuest = {
   hints: [
     ...commonRegi,
     {
-      completed: (r) => r.items['tm-Fly'] && r.items['tm-Fly'] > 0,
+      completed: requireItem(tm_Fly),
       msg: 'An inscription is on the wall: The sky will one day clear, then you can aim to the sky.'
     },
     {
@@ -229,4 +247,228 @@ export const captureRegisteel: LegendaryQuest = {
       msg: 'You must find the hidden temple in a location where as the storm cracks and flashes.'
     }
   ]
+}
+
+export const captureGroudon: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.userJoinedDate <= oneWeekAgo,
+    msg: ONE_WEEK_ERR
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes(RED_ORB),
+    msg: 'You have found a large volcanic cavern. The entrance seems to be sealed.'
+  }, {
+    completed: requirePokemon(P.Camerupt),
+    msg: 'The environment is dry and warm. Quadruped Pokemon are grazing nearby.'
+  }, {
+    completed: requirePokemon(P.Wynaut),
+    msg: 'The environment is dry and warm. You feel relaxed. It would be a good place to hatch an egg.'
+  }, {
+    completed: requirePokemon(P.Castform_Sunny),
+    msg: 'The environment is dry and warm. It may cause a Pokemon to change its form.'
+  }, {
+    completed: requirePokemon(P.Shiftry),
+    msg: 'The environment is dry and warm. It may help a forest guardian grow.'
+  }, {
+    completed: requirePokemon(P.Mawile),
+    msg: 'The environment is dry and warm. There seems to be a scary Pokemon near the entrance of the cave. It has two heads?!'
+  }, {
+    completed: requirePokemon(P.Solrock),
+    msg: 'The environment is very sunny. It reminds you of a certain Pokemon.'
+  }, {
+    completed: (r) => r.location.forecast === 'Sandstorm' || r.location.forecast === 'Heat Wave',
+    msg: 'The weather is fairly mild. There is nothing to report.'
+  }]
+}
+
+export const captureKyogre: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.userJoinedDate <= oneWeekAgo,
+    msg: ONE_WEEK_ERR
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes(BLUE_ORB),
+    msg: 'You have found a large underwater cavern. The entrance seems to be blocked.'
+  }, {
+    completed: requirePokemon(P.Sharpedo),
+    msg: 'The environment is wet and cool. Razor-toothed Pokemon are lurking nearby.'
+  }, {
+    completed: requirePokemon(P.Azurill),
+    msg: 'The environment is wet and cool. You feel one with the sea. It would be a nice spot to hatch an egg.'
+  }, {
+    completed: requirePokemon(P.Castform_Rainy),
+    msg: 'The environment is wet and cool. It may cause a Pokemon to change its form.'
+  }, {
+    completed: requirePokemon(P.Ludicolo),
+    msg: 'The environment is wet and cool. It may help certain water plants to grow.'
+  }, {
+    completed: requirePokemon(P.Sableye),
+    msg: 'The environment is wet and cool. There seems to be an unusual Pokemon near the entrance of the cave. It is guarding the treasure on its body.'
+  }, {
+    completed: requirePokemon(P.Lunatone),
+    msg: 'The light of the moon reflects on the water. It reminds you of a certain Pokemon.'
+  }, {
+    completed: (r) => r.location.forecast === 'Rain' || r.location.forecast === 'Thunderstorm',
+    msg: 'The weather is fairly arid. There is nothing of note.'
+  }]
+}
+
+export const captureRayquaza: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.userJoinedDate <= oneWeekAgo,
+    msg: ONE_WEEK_ERR
+  }, {
+    completed: requirePokemon(P.Ludicolo),
+    msg: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the rain!'
+  }, {
+    completed: requirePokemon(P.Manectric),
+    msg: 'Professor Birch has said Pokemon can be found in many weather conditions, even in a thunderstorm!'
+  }, {
+    completed: requirePokemon(P.Torkoal),
+    msg: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the bright sun!'
+  }, {
+    completed: requirePokemon(P.Glalie),
+    msg: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the snow!'
+  }, {
+    completed: requirePokemon(P.Flygon),
+    msg: 'Professor Birch has said Pokemon can be found in many weather conditions, even in a sandstorm!'
+  }, {
+    completed: requirePokemon(P.Altaria),
+    msg: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the fog!'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes(RED_ORB),
+    msg: 'In the distance you see a large volcanic cave.'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes(BLUE_ORB),
+    msg: 'In the distance you see a cavern underwater.'
+  }, {
+    completed: requirePokemon(P.Sceptile),
+    msg: 'You see old logs blocking the entrance to a large pillar in the sky. It seems like they could be cut by a blade made of leaves.'
+  }, {
+    completed: requirePokemon(P.Blaziken),
+    msg: 'You see old logs blocking the entrance to a large pillar in the sky. It seems like they could be crushed by a blazing kick.'
+  }, {
+    completed: requirePokemon(P.Swampert),
+    msg: 'You see old logs blocking the entrance to a large pillar in the sky. It seems like they could be washed out to sea with some muddy water.'
+  }, {
+    completed: (r) => r.location.forecast === 'Fog' || r.location.forecast === 'Cloudy',
+    msg: 'The weather is clear, without a cloud in the sky. It is a quiet day.'
+  }]
+}
+
+export const captureJirachi: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.userJoinedDate <= oneWeekAgo,
+    msg: ONE_WEEK_ERR
+  }, {
+    completed: (r) => r.researchCompleted > 4,
+    msg: 'Professor Birch has a secret task, but wants to get to know you better first.'
+  }, {
+    completed: requirePokemon(P.Milotic),
+    msg:  'Professor Birch has spoken at length about the most beautiful Pokemon in the world.'
+  }, {
+    completed: requirePokemon(P.Gorebyss),
+    msg: 'Professor Birch has said a scale at the bottom of the sea may make a certain Pokemon evolve!'
+  }, {
+    completed: requirePokemon(P.Pelipper),
+    msg: 'People all over the world like to make wishes, even at the beach!'
+  }, {
+    completed: requirePokemon(P.Aggron),
+    msg: 'People all over the world like to make wishes, even in the mountains!'
+  }, {
+    completed: requirePokemon(P.Tropius),
+    msg: 'People all over the world like to make wishes, even in tropical climates!'
+  }, {
+    completed: requirePokemon(P.Mightyena),
+    msg: 'People all over the world like to make wishes, even in rural areas!'
+  }, {
+    completed: requirePokemon(P.Cacturne),
+    msg: 'People all over the world like to make wishes, even in the desert!'
+  }, {
+    completed: requirePokemon(P.Roselia),
+    msg: 'People all over the world like to make wishes, even in grassy lands!'
+  }, {
+    completed: requirePokemon(P.Breloom),
+    msg: 'People all over the world like to make wishes, even in the forest!'
+  }, {
+    completed: requirePokemon(P.Swalot),
+    msg: 'People all over the world like to make wishes, even in cities!'
+  }, {
+    completed: requirePokemon(P.Slaking),
+    msg: 'People all over the world like to make wishes, even in the rainforest!'
+  }, {
+    completed: requirePokemon(P.Wailord),
+    msg: 'People all over the world like to make wishes, even alongside the ocean!'
+  }, {
+    completed: requirePokemon(P.Rayquaza),
+    msg: 'Professor Birch has said spoken about a Pokemon at the top of a large pillar in the sky!'
+  }]
+}
+
+export const captureDeoxys: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.userJoinedDate <= oneWeekAgo,
+    msg: ONE_WEEK_ERR
+  }, {
+    completed: (r) => r.raidRecord && r.raidRecord[1] > 4,
+    msg: 'Professor Birch has a secret task, but wants to ensure you can handle the challenge.'
+  }, {
+    completed: requirePokemon(P.Lunatone),
+    msg: 'Astronomers have looked up at the moon in wonder for centuries.'
+  }, {
+    completed: requirePokemon(P.Solrock),
+    msg: 'Astronomers have long looked at the many stars in the sky in wonder. They are billions of suns.'
+  }, {
+    completed: requirePokemon(P.Huntail),
+    msg: 'Professor Birch has said a tooth at the bottom of the sea may make a certain Pokemon evolve!'
+  }, {
+    completed: requirePokemon(P.Ninjask),
+    msg: 'Sightings of meteorites have been reported all over the world, even in North America!'
+  }, {
+    completed: requirePokemon(P.Plusle),
+    msg: 'Sightings of meteorites have been reported all over the world, even in South America!'
+  }, {
+    completed: requirePokemon(P.Volbeat),
+    msg: 'Sightings of meteorites have been reported all over the world, even in Northern Europe!'
+  }, {
+    completed: requirePokemon(P.Crawdaunt),
+    msg: 'Sightings of meteorites have been reported all over the world, even in the Mediterranean!'
+  }, {
+    completed: requirePokemon(P.Camerupt),
+    msg: 'Sightings of meteorites have been reported all over the world, even in Africa and the Middle East!'
+  }, {
+    completed: requirePokemon(P.Medicham),
+    msg: 'Sightings of meteorites have been reported all over the world, even in Asia!'
+  }, {
+    completed: requirePokemon(P.Nosepass),
+    msg: 'Sightings of meteorites have been reported all over the world, even in the Pacific Islands!'
+  }, {
+    completed: requirePokemon(P.Kangaskhan),
+    msg: 'Sightings of meteorites have been reported all over the world, even in Australia and New Zealand!'
+  }, {
+    completed: requirePokemon(P.Rayquaza),
+    msg: 'Professor Birch has said spoken about a Pokemon at the top of a large pillar in the sky!'
+  }]
+}
+
+export const captureDeoxysAtk: LegendaryQuest = {
+  hints: [...captureDeoxys.hints, {
+    completed: requireItem('tm-Superpower'),
+    msg: 'You are looking for a Superpowerful Pokemon.'
+  }]
+}
+
+export const captureDeoxysDef: LegendaryQuest = {
+  hints: [...captureDeoxys.hints, {
+    completed: requireItem(tr_Iron_Defense),
+    msg: 'You are looking for a Pokemon as defensive as Iron.'
+  }]
+}
+
+export const captureDeoxysSpe: LegendaryQuest = {
+  hints: [...captureDeoxys.hints, {
+    completed: requireItem(tm_Volt_Tackle),
+    msg: 'The breeder Hayley knows of Pikachus with a special move. She may be able to help.'
+  }, {
+    completed: requireItem(tr_Agility),
+    msg: 'You are looking for a Pokemon that is very Agile.'
+  }]
 }

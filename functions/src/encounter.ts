@@ -6,7 +6,7 @@ import { SHINY_LIST } from "./shiny";
 import { Badge } from "./badge";
 import { RELEASE_ULTRA } from "./collection";
 import {ItemId} from './type-item'
-import { RED_ORB, BLUE_ORB } from "./quests";
+import { RED_ORB, BLUE_ORB } from "./legendary-quests";
 import { season, Location } from './locations-list'
 import spacetime from 'spacetime'
 import { timeOfDay } from "./location.utils";
@@ -104,17 +104,16 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
     list.push('potw-035', 'potw-035', 'potw-035', 'potw-035', 'potw-035')
   }
 
-  const time = timeOfDay(spacetime(now, location.timezone))
-  if (time === 'Night') {
-    list.push(P.Zubat)
-  }
-
   if (now.getMonth() === 11) {
     // Holiday bird in December
     list.push('potw-225', 'potw-225')
   }
 
   if (location) {
+    const time = timeOfDay(spacetime(now, location.timezone))
+    if (time === 'Night') {
+      list.push(P.Zubat)
+    }
     if (location.forecast === 'Rain' && hoenn) {
       list.push(P.Lotad, P.Lotad)
     }
@@ -273,16 +272,15 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
     )
   }
 
-  const time = timeOfDay(spacetime(now, location.timezone))
-  if (time === 'Night') {
-    list.push(P.Golbat)
-  }
-
   if (now.getDay() === 5) {
     // Lapras are available with a greatball or ultraball on Fridays
     list.push(P.Lapras)
   }
   if (location) {
+    const time = timeOfDay(spacetime(now, location.timezone))
+    if (time === 'Night') {
+      list.push(P.Golbat)
+    }
     if (location.forecast === 'Cloudy') {
       list.push('potw-044', 'potw-044') // Gloom
       if (hoenn) {
