@@ -73,6 +73,7 @@ export interface Item {
 }
 
 export type TStatus =
+  'Aqua Rung' |
   'Asleep' |
   'Biding' |
   'Burn' |
@@ -82,6 +83,7 @@ export type TStatus =
   'Flinch' |
   'Focused' |
   'Frozen' |
+  'Ingrained' |
   'Paralyzed' |
   'Poison' |
   'Protect' |
@@ -91,7 +93,8 @@ export type TStatus =
   'Speechless' |
   'Underground' |
   'Underwater' |
-  'InAir'
+  'InAir' |
+  'Wishful'
 
 export interface Status {
   name: TStatus
@@ -123,6 +126,7 @@ export interface Field {
   mudSport: number
   reflect: number
   lightScreen: number
+  mist: number
 }
 
 export interface Log {

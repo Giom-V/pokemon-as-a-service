@@ -1,4 +1,4 @@
-import { Status, logDamage, newLog, Pokemon, TStatus } from "./types"
+import { Status, logDamage, logHeal, newLog, Pokemon, TStatus } from "./types"
 import { BUFF_STAT, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
 
@@ -8,6 +8,20 @@ type IStatusMap = {
   [key in TStatus]: Status
 }
 export const StatusMap: IStatusMap = {
+  'Aqua Rung': {
+    name: 'Aqua Rung',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: (target) => { 
+      const log = logHeal(target, target.totalHp / 16)
+      log.add(`${target.species} healed some health from its aqua ring`)
+      return log
+    },
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+  },
   Asleep: {
     name: 'Asleep',
     turnsActive: 0,
@@ -193,6 +207,20 @@ export const StatusMap: IStatusMap = {
     },
     onTurnEnd: nop,
     onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+  },
+  Ingrained: {
+    name: 'Ingrained',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: (target) => { 
+      const log = logHeal(target, target.totalHp / 16)
+      log.add(`${target.species} healed some health from its roots`)
+      return log
+    },
     onAfterTargetMove: nop,
     onDeactivation: nop,
   },
@@ -414,5 +442,23 @@ export const StatusMap: IStatusMap = {
     },
     onAfterTargetMove: nop,
     onDeactivation: nop,
-  }
+  },
+  Wishful: {
+    name: 'Wishful',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: (target, status) => {
+      const log = newLog()
+      if (status.turnsActive === 2) {
+        log.push(logHeal(target, target.totalHp / 2))
+        log.add(`${target.species}'s wish came true`)
+        removeCondition(target, 'Wishful')
+      }
+      return log
+    },
+    onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+  },
 }
