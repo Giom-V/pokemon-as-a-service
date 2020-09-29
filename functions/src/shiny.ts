@@ -48,9 +48,9 @@ export const SHINY_JOHTO_EXTRA = [
 ]
 
 export const SHINY_HOENN_EXTRA = [
-  `${P.Spinda}-a`,
-  `${P.Spinda}-b`,
-  `${P.Spinda}-c`,
+  `${P.Spinda}-a-shiny`,
+  `${P.Spinda}-b-shiny`,
+  `${P.Spinda}-c-shiny`,
 ]
 
 export const SHINY_KANTO = SHINY_LIST_KANTO.length + SHINY_KANTO_EXTRA.length

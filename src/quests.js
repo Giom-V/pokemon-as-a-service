@@ -7,16 +7,6 @@ export const SQUIRTBOTTLE = 's233iymSHWm4HxT3Q2M4';
 export const POKEDOLL = '36NAlRfdNYXVi0Nh2Xvz';
 export const DEVONSCOPE = 'anOUNkH5HIfmTJJW0gbU';
 export const MAGNETTRAIN_PASS = 'C4Nkyuy7Dsdpoutsv3K9';
-export const RED_ORB = 'JuCHMym4GZdwCHJeq9bw';
-export const GROUDON = 'vf0sLO0DvvXFDvb23mlf';
-export const BLUE_ORB = 'VGYhxusMAeeqQHuOW3Ew';
-export const KYOGRE = 'oscgmHCCtAgoVD15KG1e';
-export const RAYQUAZA = 'KT67Urw7EtzXitZ4KFa0';
-export const JIRACHI = 'BZNDy1Hccc6xO03MdStA';
-export const DEOXYS = 'Xv1vMdFBFFqitJNgmPrU';
-export const DEOXYS_ATK = 'BillPRwi517H2SsXdXk6';
-export const DEOXYS_DEF = 'aCSab2jD3CkpIKUqmMp7';
-export const DEOXYS_SPE = 'xdDzQkmHNctK2tLbGwd7';
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18';
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9';
 export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx';
@@ -77,13 +67,13 @@ export const LEGENDARY_ITEM_QUESTS = [{
         gate: CATCH_CHARM_RBY,
         hint: ['You want to build a small wooden shrine in the woods. You will need to collect some materials.']
     }, {
-        docId: GROUDON,
+        docId: L.GROUDON,
         badge: 'potw-item-redorb',
         title: 'The Mystery of the Red Orb',
         gate: CATCH_CHARM_GSC,
         hint: ['A trainer may give you a Red Orb if you prove yourself. What does it do?']
     }, {
-        docId: KYOGRE,
+        docId: L.KYOGRE,
         badge: 'potw-item-blueorb',
         title: 'The Legend of the Blue Orb',
         gate: CATCH_CHARM_GSC,
@@ -110,40 +100,46 @@ export const LEGENDARY_ITEM_QUESTS = [{
         gate: CATCH_CHARM_GSC,
         hint: ['Intimidating bolts of lightning are said to strike a cave made of metal.']
     }, {
-        docId: RAYQUAZA,
+        docId: L.RAYQUAZA,
+        quest: L.captureRayquaza,
         badge: 'potw-encounter-skypillar',
         title: 'Entering Sky Pillar',
         gate: CATCH_CHARM_GSC,
         hint: ['There is a pillar that appears to touch the sky while in the middle of the ocean. Who built it?']
     }, {
-        docId: JIRACHI,
+        docId: L.JIRACHI,
+        quest: L.captureJirachi,
         badge: 'potw-encounter-wish',
         title: 'Wishing Star',
         gate: CATCH_CHARM_GSC,
         hint: ['Professor Birch has spoken about shooting stars at night and a comet that comes once a millennium!']
     }, {
-        docId: DEOXYS,
+        docId: L.DEOXYS,
+        quest: L.captureDeoxys,
         badge: 'potw-encounter-meteorite',
         title: 'A strange lifeform',
         gate: CATCH_CHARM_GSC,
         hint: ['A strange lifeform has been identified in the middle of a meteorite from outer space!']
     }, {
-        docId: DEOXYS_ATK,
+        docId: L.DEOXYS_ATK,
+        quest: L.captureDeoxysAtk,
         badge: 'potw-encounter-meteorite',
         title: 'The strange lifeform attacks!',
-        gate: DEOXYS,
+        gate: L.DEOXYS,
         hint: ['The strange lifeform is growing to an intimidating size!']
     }, {
-        docId: DEOXYS_DEF,
+        docId: L.DEOXYS_DEF,
+        quest: L.captureDeoxysDef,
         badge: 'potw-encounter-meteorite',
         title: 'The strange lifeform protects!',
-        gate: DEOXYS,
+        gate: L.DEOXYS,
         hint: ['Attempts to subdue the lifeform are being nullified with its shielding!']
     }, {
-        docId: DEOXYS_SPE,
+        docId: L.DEOXYS_SPE,
+        quest: L.captureDeoxysSpe,
         badge: 'potw-encounter-meteorite',
         title: 'The strange lifeform vanishes!',
-        gate: DEOXYS,
+        gate: L.DEOXYS,
         hint: ['During the encounter with the lifeform, it has quickly vanished into the unknown!']
     }];
 export const POKEDEX_QUESTS = [{

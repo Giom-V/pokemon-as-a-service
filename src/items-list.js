@@ -847,14 +847,14 @@ const ITEMS_MOVES = {
         buy: 20, sell: 10,
         battle: true, daycare: false,
     },
-    [TX('tm', 'Dark Pulse')]: {
-        label: 'TM-091 Dark Pulse',
+    [TX('tm', 'Superpower')]: {
+        label: 'TM-092 Superpower',
         category: 'tms',
         buy: 20, sell: 10,
         battle: true, daycare: false,
     },
-    [TX('tm', 'Superpower')]: {
-        label: 'TM-092 Superpower',
+    [TX('tm', 'Dark Pulse')]: {
+        label: 'TM-093 Dark Pulse',
         category: 'tms',
         buy: 20, sell: 10,
         battle: true, daycare: false,
@@ -1099,38 +1099,13 @@ const ITEMS_MOVES = {
         category: 'trs',
         buy: 10, sell: 5,
         battle: true, daycare: false,
-    }
-    // 'tr-Safeguard': {}
-    // 'tr-Endure': {
-    //   label: 'TR-0XX Endure',
-    //   category: 'trs',
-    //   buy: 16, sell: 8,
-    // },
-    // 'tr-Fake Out': {
-    //   label: 'TR-016 Fake Out',
-    //   category: 'trs',
-    //   buy: 16, sell: 8,
-    // },
-    // 'tr-Endeavor': {
-    //   label: 'TR-02X Endeavor',
-    //   category: 'trs',
-    //   buy: 16, sell: 8,
-    // },
-    // 'tr-Ingrain': {
-    //   label: 'TR-02X Ingrain',
-    //   category: 'trs',
-    //   buy: 16, sell: 8,
-    // },
-    // 'tr-Imprison': {
-    //   label: 'TR-028 Imprison',
-    //   category: 'trs',
-    //   buy: 16, sell: 8,
-    // },
-    // 'tr-Wish': {
-    //   label: 'TR-029 Wish',
-    //   category: 'trs',
-    //   buy: 16, sell: 8,
-    // },
+    },
+    [TX('tr', 'Safeguard')]: {
+        label: 'TR-040 Safeguard',
+        category: 'trs',
+        buy: 10, sell: 5,
+        battle: true, daycare: false,
+    },
 };
 export const ITEMS = Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({}, ITEMS_POKEBALLS), ITEMS_TREASURE), ITEMS_OTHER), ITEMS_HOLD), ITEMS_BERRIES), ITEMS_BATTLE), ITEMS_MOVES);
 export const BAZAAR_OPEN = 0;

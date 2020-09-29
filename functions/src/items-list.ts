@@ -879,14 +879,14 @@ const ITEMS_MOVES: ItemList = {
     buy: 20, sell: 10,
     battle: true, daycare: false,
   },
-  [TX('tm', 'Dark Pulse')]: {
-    label: 'TM-091 Dark Pulse',
+  [TX('tm', 'Superpower')]: {
+    label: 'TM-092 Superpower',
     category: 'tms',
     buy: 20, sell: 10,
     battle: true, daycare: false,
   },
-  [TX('tm', 'Superpower')]: {
-    label: 'TM-092 Superpower',
+  [TX('tm', 'Dark Pulse')]: {
+    label: 'TM-093 Dark Pulse',
     category: 'tms',
     buy: 20, sell: 10,
     battle: true, daycare: false,
@@ -1131,8 +1131,13 @@ const ITEMS_MOVES: ItemList = {
     category: 'trs',
     buy: 10, sell: 5,
     battle: true, daycare: false,
-  }
-  // 'tr-Safeguard': {}
+  },
+  [TX('tr', 'Safeguard')]: {
+    label: 'TR-040 Safeguard',
+    category: 'trs',
+    buy: 10, sell: 5,
+    battle: true, daycare: false,
+  },
   // 'tr-Endure': {
   //   label: 'TR-0XX Endure',
   //   category: 'trs',
@@ -1163,6 +1168,9 @@ const ITEMS_MOVES: ItemList = {
   //   category: 'trs',
   //   buy: 16, sell: 8,
   // },
+  // https://serebii.net/attackdex-sm/screech.shtml
+  // tr-Screech
+  // tr-Mist
 }
 
 export const ITEMS: ItemList = {
