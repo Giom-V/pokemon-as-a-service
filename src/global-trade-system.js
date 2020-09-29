@@ -131,6 +131,10 @@ class GlobalTradeSystem extends PolymerElement {
             Holding <b>[[item.heldItem]]</b><br>
           </template>
 
+          <template is="dom-if" if="[[item.lookingForItem]]">
+            Seeking <b>[[item.lookingForItem]]</b><br>
+          </template>
+
           <template is="dom-if" if="[[item.noteworthy]]">
             This Pokemon will evolve into <b>[[item.noteworthy]]</b>
             when someone receives it.
