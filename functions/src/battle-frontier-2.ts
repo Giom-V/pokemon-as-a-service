@@ -225,8 +225,8 @@ export function bySpeed(pkmn1: Pokemon, pkmn2: Pokemon) {
 // Sort at a higher level than just Pokemon speed. Factor the 'priority' of a move
 // in as well.
 export function byPriority(action1: SpeedAlignedAction, action2: SpeedAlignedAction) {
-  const p1 = action1.move.priority || 0
-  const p2 = action2.move.priority || 0
+  const p1 = action1.move?.priority ?? 0
+  const p2 = action2.move?.priority ?? 0
   if (p1 > p2) {
     return -1
   } else if (p1 < p2) {

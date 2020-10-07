@@ -215,6 +215,27 @@ test('Sort by move priority', t => {
   t.is(actions[4].move.name, 'Mirror Coat')
 })
 
+test('Sort by move priority with fainted Pokemon', t => {
+  const cubone = {...CUBONE}
+  const electrode = {...ELECTRODE}
+  electrode.fainted = true
+  const actions: SpeedAlignedAction[] = [{
+    caster: electrode,
+    target: cubone,
+    move: undefined, // Get undefined move selection
+    label: 'Your',
+  }, {
+    caster: cubone,
+    target: electrode,
+    move: {...Movepool["Mirror Coat"]}, // Move with negative priority
+    label: 'Your',
+  }]
+
+  actions.sort(byPriority)
+  t.is(actions[0].move?.name, undefined)
+  t.is(actions[1].move.name, 'Mirror Coat')
+})
+
 test('Test attack flow - Items', t => {
   const magikarp = {...MAGIKARP}
   magikarp.heldItem = {...Inventory.lifeorb}
