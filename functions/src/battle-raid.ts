@@ -18,7 +18,6 @@ import {execute, ExecuteLog, BattleOptions} from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
 import {PokemonQuestArgs} from './dowsing-machine.utils'
 import { violatesSpeciesClause, violatesRoomSize } from './battle-raid.utils';
-import { ITEMS } from './items-list';
 import { getLocation } from './location';
 import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses, timeBoss, bossPrizes } from './raid/bosses';
 import {potentialPrizes} from './raid/prizes'
@@ -49,8 +48,17 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
     allBosses.push(...timeBoss[tod])
   }
   if (rating === 5) {
-    for (const [species, checker] of Object.entries(conditionalBosses)) {
-      if (!checker(questArgs)) {
+    for (const [species, quest] of Object.entries(conditionalBosses)) {
+      let includeBoss = true
+      const {hints} = quest
+      for (const hint of hints) {
+        const hintCompleted = hint.completed(questArgs) as boolean
+        if (!hintCompleted) {
+          includeBoss = false
+          break
+        }
+      }
+      if (includeBoss) {
         allBosses.push({
           species
         })
@@ -424,10 +432,18 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       researchCompleted: user.researchCompleted,
       userJoinedDate: userJoin,
     }
-    const notEligible = conditionalBosses[raid.boss](questArgs)
-    if (notEligible) {
+    let conditionalErr = ''
+    const {hints} = conditionalBosses[raid.boss]
+    for (const hint of hints) {
+      const hintCompleted = hint.completed(questArgs) as boolean
+      if (!hintCompleted) {
+        conditionalErr = hint.msg
+        break
+      }
+    }
+    if (conditionalErr) {
       throw new functions.https.HttpsError('failed-precondition',
-        `Not eligible to join this raid: ${notEligible.html}`)
+        `Not eligible to join this raid: ${conditionalErr}`)
     }
   }
 
@@ -800,17 +816,17 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       }
     }
     // Return all of the user passes that they had put into it
-    await allSettled(raid.playerList.map(async (userId) => {
-      return await db.runTransaction(async transaction => {
-        const doc = await transaction.get(db.collection('users').doc(userId))
-        const {items} = doc.data() as UserDoc
-        const raidPrice = Math.ceil(raid.rating / 2)
-        items.raidpass += raidPrice
-        await transaction.update(doc.ref, {items})
-      })
-    }))
+    // await allSettled(raid.playerList.map(async (userId) => {
+    //   return await db.runTransaction(async transaction => {
+    //     const doc = await transaction.get(db.collection('users').doc(userId))
+    //     const {items} = doc.data() as UserDoc
+    //     const raidPrice = Math.ceil(raid.rating / 2)
+    //     items.raidpass += raidPrice
+    //     await transaction.update(doc.ref, {items})
+    //   })
+    // }))
     throw new functions.https.HttpsError('failed-precondition',
-      'This raid has expired')
+      'This raid has expired. Raid passes are returned once a day.')
   }
 
   // Wait >15 sec after creation
@@ -890,16 +906,19 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       const doc = await transaction.get(db.collection('raids').doc(raidId))
       const raid = doc.data() as DbRaid
       if (raid.state === COMPLETED) {
+        console.error(`${raidId} - Already completed`)
         throw new functions.https.HttpsError('invalid-argument',
           'This raid already completed. It cannot be completed again')
       }
       if (raid.state !== IN_PROGRESS) {
+        console.error(`${raidId} - State is not in-progress`)
         throw new functions.https.HttpsError('invalid-argument',
           'How did you get to this point? I am very confused.')
       }
       await transaction.update(doc.ref, {state: COMPLETED})
     })
   } catch (e) {
+    console.error(`${raidId} - Cannot mark as completed: ${e}`)
     throw new functions.https.HttpsError('unavailable',
       'Cannot mark raid as nearly completed for some reason: ' + e)
   }
@@ -1262,7 +1281,28 @@ exports.raid_history = functions.https.onCall(async (_, context) => {
 })
 
 // Periodically, 1AM GMT
-export const raid_public_remove = functions.pubsub.schedule('0 1 */7 * *').onRun(async _ => {
+export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun(async _ => {
+  // Run through all expired raids, refund
+  const expiredRaids = await db.collection('raids')
+    .where('timestamp', '<', Date.now() - EXPIRY_TIME)
+    .where('state', '==', CREATED)
+    .get()
+  for (const doc of expiredRaids.docs) {
+    console.log(`Expire raid ${doc.id}`)
+    const raid = doc.data() as DbRaid
+    // Return all of the user passes that they had put into it
+    await allSettled(raid.playerList.map(async (userId) => {
+      return await db.runTransaction(async transaction => {
+        const doc = await transaction.get(db.collection('users').doc(userId))
+        const {items} = doc.data() as UserDoc
+        const raidPrice = Math.ceil(raid.rating / 2)
+        items.raidpass += raidPrice
+        await transaction.update(doc.ref, {items})
+      })
+    }))
+    await doc.ref.update({state: EXPIRED})
+  }
+
   const publicRaids = await db.collection('raids').doc('_public').get()
   const {list} = publicRaids.data() as {list: any[]}
   const staleRaids = []
