@@ -110,7 +110,7 @@ class MyBag extends PolymerElement {
         <div id="res-history"></div>
       </div>
 
-      <pokemon-dialog id="pokemon"></pokemon-dialog>
+      <pokemon-dialog id="pokemon" hidebutton="true"></pokemon-dialog>
     `;
   }
 

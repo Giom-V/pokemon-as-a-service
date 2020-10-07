@@ -100,7 +100,9 @@ class PokemonPickerDialog extends PolymerElement {
         }
       </style>
 
-      <paper-button raised on-tap="openDialog">Select Pokemon</paper-button>
+      <template is="dom-if" if="[[!hidebutton]]">
+        <paper-button raised on-tap="openDialog">Select Pokemon</paper-button>
+      </template>
 
       <paper-dialog id="collection-dialog">
         <h3>My Boxes</h3>
@@ -121,6 +123,7 @@ class PokemonPickerDialog extends PolymerElement {
                     title$="[[item.title]]"
                     on-tap="handleClick"
                     on-mouseover="handleHover"
+                    on-mouseout="handleUnhover"
                     data-key$="[[item.key]]"
                     data-index$="[[index]]" />
                 </template>
@@ -157,6 +160,12 @@ class PokemonPickerDialog extends PolymerElement {
   static get properties() {
     return {
       multiple: Boolean,
+      hidebutton: {
+        type: Boolean,
+        value: false,
+        reflectToAttribute: true,
+        notify: true,
+      },
     };
   }
 
@@ -171,6 +180,9 @@ class PokemonPickerDialog extends PolymerElement {
     this.$['collection-dialog'].open()
     this._selected = [] // Reset
     this.$['pokemon-selected'].innerText = ''
+    window.requestAnimationFrame(() => {
+      this.$['filter'].select()
+    })
   }
 
   title(key) {
@@ -228,6 +240,19 @@ class PokemonPickerDialog extends PolymerElement {
         pokemon.move.join('\n- ') : pokemon.move
   }
 
+  handleUnhover(ev) {
+    this.hoverImg = ''
+    this.hoverName = ''
+    this.hoverType = ''
+    this.hoverHp = 0
+    this.hoverAttack = 0
+    this.hoverDefense = 0
+    this.hoverSpAttack = 0
+    this.hoverSpDefense = 0
+    this.hoverSpeed = 0
+    this.hoverMoves = ''
+  }
+
   confirm() {
     if (this.onConfirm) {
       this.onConfirm(this._selected)
@@ -245,7 +270,7 @@ class PokemonPickerDialog extends PolymerElement {
       this.customListener()
     }
     if (this.customClick) {
-      this.customClick(undefined)
+      this.customClick()
     }
     this.$['pokemon-selected'].innerText = ''
   }

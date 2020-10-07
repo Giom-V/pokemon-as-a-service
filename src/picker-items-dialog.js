@@ -80,7 +80,9 @@ class ItemDialog extends PolymerElement {
           <div id="bag-list">
             <template is="dom-repeat" items="[[filterBag]]">
               <img src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
-                on-tap="handleClick" on-mouseover="handleHover"
+                on-tap="handleClick"
+                on-mouseover="handleHover"
+                on-mouseout="handleUnhover"
                 data-key$="[[item.key]]" />
             </template>
           </div>
@@ -121,6 +123,7 @@ class ItemDialog extends PolymerElement {
     this.$['bag-dialog'].open()
     this._selected = [] // Reset
     this.$['bag-selected'].innerText = ''
+    this.$['filter'].select()
   }
 
   getAttributes(key) {
@@ -180,6 +183,13 @@ class ItemDialog extends PolymerElement {
     this.hoverName = ITEMS[selection].label
     this.hoverDescription = ITEMS[selection].description
     this.hoverCount = this.items[selection]
+  }
+
+  handleUnhover(ev) {
+    this.hoverImg = ''
+    this.hoverName = ''
+    this.hoverDescription = ''
+    this.hoverCount = 0
   }
 
   confirm() {
