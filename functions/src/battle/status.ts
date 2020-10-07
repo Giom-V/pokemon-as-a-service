@@ -1,5 +1,5 @@
 import { Status, logDamage, logHeal, newLog, Pokemon, TStatus } from "./types"
-import { BUFF_STAT, Movepool, removeCondition } from "./movepool"
+import { APPLY_TEMP_STATUS, BUFF_STAT, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
 
 const nop = () => { return { msg: [] }}
@@ -222,6 +222,23 @@ export const StatusMap: IStatusMap = {
       return log
     },
     onAfterTargetMove: nop,
+    onDeactivation: nop,
+  },
+  Outraged: {
+    name: 'Outraged',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: (caster, status) => {
+      if (status.turnsActive === 2 && Math.random() < 0.5 || status.turnsActive > 2) {
+        removeCondition(caster, 'Outraged')
+        return APPLY_TEMP_STATUS(caster, StatusMap.Confusion,
+          `${caster.species} grew confused from exhaustion`)
+      }
+      return nop()
+    },
+    onAfterTargetMove: nop,
+    onTargetMove: nop,
     onDeactivation: nop,
   },
   Paralyzed: {
