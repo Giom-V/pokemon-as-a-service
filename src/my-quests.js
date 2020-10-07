@@ -454,7 +454,7 @@ class MyQuests extends PolymerElement {
 
     const global = await this.db.collection('test').doc('global').get()
     const quest = Q.GLOBAL_QUESTS[0].dbKey
-    const current = global.data()[quest.dbKey]
+    const current = global.data()[quest]
     this.$['donate-current'].innerText = `${current} donations`
 
     const about = await firebase.functions().httpsCallable('about_info')()
