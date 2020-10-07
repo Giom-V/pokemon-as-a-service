@@ -222,6 +222,21 @@ export function bySpeed(pkmn1: Pokemon, pkmn2: Pokemon) {
   return (pkmn2Speed || 50) - (pkmn1Speed || 50)
 }
 
+// Sort at a higher level than just Pokemon speed. Factor the 'priority' of a move
+// in as well.
+export function byPriority(action1: SpeedAlignedAction, action2: SpeedAlignedAction) {
+  const p1 = action1.move.priority || 0
+  const p2 = action2.move.priority || 0
+  if (p1 > p2) {
+    return -1
+  } else if (p1 < p2) {
+    return 1
+  } else {
+    console.log(`Neutral p, compare ${action1.caster.species} @ ${action1.caster.speed} w/ ${action2.caster.species} @ ${action2.caster.speed}`)
+    return bySpeed(action2.caster, action1.caster)
+  }
+}
+
 interface MoveSelection extends Log {
   move: Move
   target: Pokemon
@@ -278,6 +293,9 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     }
     if (getCondition(caster, 'InAir')) {
       return {...Movepool.Fly}
+    }
+    if (getCondition(caster, 'Outraged')) {
+      return {...Movepool.Outrage}
     }
     if (getCondition(caster, 'Underground')) {
       return {...Movepool.Dig}
@@ -338,42 +356,72 @@ interface TurnLog extends Log {
   matchEnd?: 'opponent' | 'player' // Who won?
 }
 
+export interface SpeedAlignedAction {
+  caster: Pokemon
+  target: Pokemon
+  move: Move
+  label: 'Your' | 'Opposing'
+}
+
 // The first element in each array will be the primary battler
 export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, turnCount: number, options?: BattleOptions): TurnLog {
   const log = newLog() as TurnLog
 
   // Turn starts
-  const speedAlignedBattlers = [...players, ...opponents]
-  speedAlignedBattlers.sort(bySpeed)
-  speedAlignedBattlers.forEach(caster => {
+  const battlers = [...players, ...opponents]
+  battlers.sort(bySpeed)
+  const speedAlignedActions: SpeedAlignedAction[] = []
+
+  // Perform move selection first
+  battlers.forEach(caster => {
     if (players.includes(caster)) {
       const {move, target} = log.push(moveSelection(caster, players, opponents, 'PRIMARY', 'Your', turnCount, 0, field, options)) as MoveSelection
-      log.push(attack(caster, target, move, field, 'Your'))
-      if (endOfGame(opponents)) {
-        log.matchEnd = 'player'
-      }
-    } else if (players.includes(caster)) {
-      const {move, target} = log.push(moveSelection(caster, players, opponents, 'SECONDARY', 'Your', turnCount, 0, field, options)) as MoveSelection
-      log.push(attack(caster, target, move, field, 'Your'))
-      if (endOfGame(opponents)) {
-        log.matchEnd = 'player'
-      }
+      speedAlignedActions.push({
+        label: 'Your',
+        caster,
+        target,
+        move,
+      })
     } else if (opponents.indexOf(caster) === 0) {
       if (options && options.opponentMoves) {
         for (let i = 0; i < options.opponentMoves; i++) {
           const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, i, field, options)) as MoveSelection
-          log.push(attack(caster, target, move, field, 'Opposing'))
+          speedAlignedActions.push({
+            label: 'Opposing',
+            caster,
+            target,
+            move,
+          })
         }
       } else {
         const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, 0, field, options)) as MoveSelection
-        log.push(attack(caster, target, move, field, 'Opposing'))
-      }
-      if (endOfGame(players)) {
-        log.matchEnd = 'opponent'
+        speedAlignedActions.push({
+          label: 'Opposing',
+          caster,
+          target,
+          move,
+        })
       }
     } else {
       const {move, target} = log.push(moveSelection(caster, opponents, players, 'SECONDARY', 'Opposing', turnCount, 0, field, options)) as MoveSelection
-      log.push(attack(caster, target, move, field, 'Opposing'))
+      speedAlignedActions.push({
+        label: 'Opposing',
+        caster,
+        target,
+        move,
+      })
+    }
+  })
+
+  speedAlignedActions.sort(byPriority)
+  speedAlignedActions.forEach(action => {
+    if (players.includes(action.caster)) {
+      log.push(attack(action.caster, action.target, action.move, field, action.label))
+      if (endOfGame(opponents)) {
+        log.matchEnd = 'player'
+      }
+    } else {
+      log.push(attack(action.caster, action.target, action.move, field, action.label))
       if (endOfGame(players)) {
         log.matchEnd = 'opponent'
       }
@@ -383,10 +431,10 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
 
   // Turn ends
   if (field.weather) {
-    log.push(field.weather.onTurnEnd(speedAlignedBattlers))
+    log.push(field.weather.onTurnEnd(battlers))
   }
 
-  speedAlignedBattlers.forEach(caster => {
+  battlers.forEach(caster => {
     if (caster.heldItem && !caster.heldItemConsumed) {
       log.push(caster.heldItem.onTurnEnd(caster, caster.heldItemConsumed))
     }

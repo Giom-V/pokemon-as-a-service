@@ -58,6 +58,7 @@ export interface Move {
   defenseKey: 'defense' | 'spDefense'
   failed?: boolean // Set `failed` to true if move will fail somehow
   sound?: boolean // Use with 'Throat Chop' or sound spray
+  priority?: number // Can move faster
   onBeforeMove: (caster: Pokemon, target: Pokemon, move: Move, field: Field) => Log
   onAfterMove: (caster: Pokemon, target: Pokemon, move: Move, damage: number, field: Field) => Log
 }
@@ -84,6 +85,7 @@ export type TStatus =
   'Focused' |
   'Frozen' |
   'Ingrained' |
+  'Outraged' |
   'Paralyzed' |
   'Poison' |
   'Protect' |
@@ -126,7 +128,7 @@ export interface Field {
   mudSport: number
   reflect: number
   lightScreen: number
-  mist: number
+  mist?: number
 }
 
 export interface Log {

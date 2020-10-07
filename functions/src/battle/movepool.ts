@@ -912,6 +912,7 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Fighting',
+    priority: -5,
     onAfterMove: (caster, target, move) => {
       if (!caster.moves.lastMove) {
         return { msg: [] }
@@ -1431,6 +1432,18 @@ export const Movepool: Movepool = {
     type: 'Psychic',
     onBeforeMove: nop,
     onAfterMove: FLINCH_25
+  },
+  'Extreme Speed': {
+    name: 'Extreme Speed',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Normal',
+    priority: 2,
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   Facade: {
     name: 'Facade',
@@ -2055,6 +2068,18 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: FREEZE_25
   },
+  'Ice Shard': {
+    name: 'Ice Shard',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.6,
+    type: 'Ice',
+    priority: 1,
+    onBeforeMove: nop,
+    onAfterMove: nop,
+  },
   'Icicle Crash': {
     name: 'Icicle Crash',
     accuracy: 1,
@@ -2391,6 +2416,7 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Psychic',
+    priority: -5,
     onAfterMove: (caster, target, move) => {
       if (!caster.moves.lastMove) {
         return { msg: [] }
@@ -2467,12 +2493,12 @@ export const Movepool: Movepool = {
   },
   'Nasty Plot': {
     name: 'Nasty Plot',
-    accuracy: 1,
+    accuracy: Infinity,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Dark',
+    type: 'Status',
     onBeforeMove: nop,
     onAfterMove: (caster: Pokemon) => {
       return BUFF_STAT(caster, 'spAttack', 2)
@@ -2846,6 +2872,7 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Status',
+    priority: 4,
     onBeforeMove: nop,
     onAfterMove: (caster, _, __) => {
       return APPLY_TEMP_STATUS(caster, StatusMap.Protect,
@@ -2900,6 +2927,18 @@ export const Movepool: Movepool = {
       return { msg: [] }
     },
     onAfterMove: nop
+  },
+  'Quick Attack': {
+    name: 'Quick Attack',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.6,
+    type: 'Normal',
+    priority: 1,
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   'Quiver Dance': {
     name: 'Quiver Dance',

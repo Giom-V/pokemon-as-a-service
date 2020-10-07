@@ -3,7 +3,7 @@ const admin = require('firebase-admin');
 admin.initializeApp();
 
 import test from 'ava'
-import { criticalHit, typeMultiplier, bySpeed, attack, turn } from '../battle-frontier-2'
+import { criticalHit, typeMultiplier, bySpeed, attack, turn, SpeedAlignedAction, byPriority } from '../battle-frontier-2'
 import { Movepool, BUFF_STAT } from '../battle/movepool';
 import { Inventory } from '../battle/inventory';
 import { AbilityDex } from '../battle/ability';
@@ -171,6 +171,48 @@ test('Sort by speed with stat boosts', t => {
   t.is(pkmn[1].species, 'Electrode')
   t.is(pkmn[2].species, 'Golem')
   t.is(pkmn[3].species, 'Magikarp')
+})
+
+test('Sort by move priority', t => {
+  const cubone = {...CUBONE}
+  const electrode = {...ELECTRODE}
+  const actions: SpeedAlignedAction[] = [{
+    caster: electrode,
+    target: cubone,
+    move: {...Movepool.Counter}, // Move with a negative priority
+    label: 'Your',
+  }, {
+    caster: electrode,
+    target: cubone,
+    move: {...Movepool.Acid}, // Move with a neutral priority
+    label: 'Your',
+  }, {
+    caster: cubone,
+    target: electrode,
+    move: {...Movepool["Mirror Coat"]}, // Move with negative priority
+    label: 'Your',
+  }, {
+    caster: cubone,
+    target: electrode,
+    move: {...Movepool["Bone Club"]}, // Move with neutral priority
+    label: 'Your',
+  }, {
+    caster: cubone,
+    target: electrode,
+    move: {...Movepool["Ice Shard"]}, // Move with positive priority
+    label: 'Your',
+  }]
+
+  // Electrode is faster than Cubone, so it should win speed ties
+  actions.sort(byPriority)
+  t.log(actions.map(action => action.move.name))
+  t.log(actions.map(action => action.caster.species))
+  t.log(actions.map(action => action.caster.speed))
+  t.is(actions[0].move.name, 'Ice Shard')
+  t.is(actions[1].move.name, 'Acid')
+  t.is(actions[2].move.name, 'Bone Club')
+  t.is(actions[3].move.name, 'Counter')
+  t.is(actions[4].move.name, 'Mirror Coat')
 })
 
 test('Test attack flow - Items', t => {
