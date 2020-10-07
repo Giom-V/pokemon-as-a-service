@@ -50,4 +50,8 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Reflect' | 'Light Screen' | 'Belly Drum' | 'Cotton Spore' |
     'Nature Power' | 'Secret Power' | 'Haze' | 'Dark Pulse' | 'Mud Bomb' |
     'Safeguard' | 'Screech' | 'Howl' | 'Drill Run' | 'Confide' |
+    'Leaf Storm' | 'Close Combat' | 'Charge Beam' | 'Double Hit' | 'Defog' |
+    'Acupressure' | 'Embargo' | 'Power Trick' | 'Power Swap' | 'Guard Swap' |
+    'Aqua Ring' | 'Rock Polish' | 'Switcheroo' | 'Ingrain' | 'Endeavor' |
+    'Mist' | 'Wish' | 'Ice Shard' | 'Quick Attack' | 'Extreme Speed' |
     'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield'
