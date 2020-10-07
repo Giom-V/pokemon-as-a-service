@@ -572,7 +572,11 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       await transaction.update(userRef, { items })
     })
     html += 'Your Pokemon quickly returned to you. It did not want to play with others.\n'
-    return { html, debug: specials }
+    return {
+      html,
+      debug: specials,
+      evolution: performEvolution,
+    }
   }
 
   const breedResult = compatibleEggGroup(mother.eggGroup, father.eggGroup)
@@ -619,6 +623,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       await transaction.update(userRef, { items })
     })
     return {
+      evolution: performEvolution,
       debug: specials,
       html: html + `Your Pokemon is doing well. It doesn't seem to like playing with the others though.`
     }
@@ -647,6 +652,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     })
     return {
       debug: specials,
+      evolution: performEvolution,
       html: html + 'Your Pokemon is doing well. It made a friend, but then they got into a fight.'
     }
   }

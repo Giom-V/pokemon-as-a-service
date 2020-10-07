@@ -100,6 +100,7 @@ class DayCare extends PolymerElement {
     const listing = {
       species: (typeof this.elPokemon.selected === 'string') ?
         [this.elPokemon.selected] : this.elPokemon.selected,
+      isPrivate: this.$['toggle-private'].checked,
     }
     if (this.elBag.selected) {
       listing.heldItem = this.elBag.selected
