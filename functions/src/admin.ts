@@ -86,6 +86,7 @@ async function listMajors(auth) {
     'potw-327-a',
     'potw-327-b',
     'potw-327-c',
+    'potw-327-d',
     'potw-351-sunny',
     'potw-351-rainy',
     'potw-351-snowy',
@@ -136,12 +137,12 @@ async function listMajors(auth) {
       }
       // doc.data() is never undefined for query doc snapshots
       const {ldap, currentBadges, pokedex, settings} = doc.data() as UserDoc
+      letsGooglePlayers.add(`${ldap}@google.com`);
       // Check settings
       if (settings && settings.disableSyncTeams) {
         // User said explicitly to turn off this feature
         return
       }
-      letsGooglePlayers.add(`${ldap}@google.com`);
       // console.log(`Syncing ${ldap}@ with ${currentBadges.length} badges`);
 
       let ldapList = new Set()

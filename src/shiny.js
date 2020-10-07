@@ -37,11 +37,14 @@ export const SHINY_KANTO_EXTRA = [
 export const SHINY_JOHTO_EXTRA = [
     P.Raikou, P.Entei, P.Suicune,
     P.Lugia,
+    `${P.Unown}-a`
+    //'potw-249', 'potw-250', 'potw-251',
 ];
 export const SHINY_HOENN_EXTRA = [
-    `${P.Spinda}-a-shiny`,
-    `${P.Spinda}-b-shiny`,
-    `${P.Spinda}-c-shiny`,
+    `${P.Spinda}-a`,
+    `${P.Spinda}-b`,
+    `${P.Spinda}-c`,
+    `${P.Spinda}-d`,
 ];
 export const SHINY_KANTO = SHINY_LIST_KANTO.length + SHINY_KANTO_EXTRA.length;
 export const SHINY_JOHTO = SHINY_LIST_JOHTO.length + SHINY_JOHTO_EXTRA.length;

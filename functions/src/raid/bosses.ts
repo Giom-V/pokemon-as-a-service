@@ -3,6 +3,7 @@ import { WeatherType, RegionType, TerrainType } from '../locations-list'
 import { PokemonQuestArgs } from '../dowsing-machine.utils'
 import * as L from '../legendary-quests'
 import { ItemId } from '../type-item'
+import { Badge } from '../badge'
 
 export interface RaidBoss {
   species: string
@@ -12,75 +13,65 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: `${P.Treecko}-var1`,
+    species: `${P.Bulbasaur}-var1`,
   }, {
-    species: `${P.Torchic}-var1`
+    species: `${P.Charmander}-var1`
   }, {
-    species: `${P.Mudkip}-var1`
+    species: `${P.Squirtle}-var1`
   }, {
-    species: `${P.Lileep}-var2`
+    species: `${P.Kabuto}-var1`
   }, {
-    species: `${P.Anorith}-var2`
+    species: `${P.Omanyte}-var1`
   }, {
-    species: `${P.Plusle}-var1`
-  }, {
-    species: `${P.Minun}-var1`
+    species: `${P.Eevee}-var1`
   }],
   /* 2-Star */
   [{
-    species: `${P.Grovyle}-var1`,
+    species: `${P.Ivysaur}-var1`,
   }, {
-    species: `${P.Combusken}-var1`,
+    species: `${P.Charmeleon}-var1`,
   }, {
-    species: `${P.Marshtomp}-var1`,
+    species: `${P.Wartortle}-var1`,
   }, {
-    species: `${P.Lileep}-var2`
+    species: `${P.Kabuto}-var1`
   }, {
-    species: `${P.Anorith}-var2`
+    species: `${P.Omanyte}-var1`
   }, {
-    species: `${P.Spinda}-c-var1`
+    species: `${P.Spinda}-d-var1`
   }, {
-    species: `${P.Plusle}-var1`
-  }, {
-    species: `${P.Minun}-var1`
+    species: `${P.Eevee}-var1`
   }],
   /* 3-Star */
   [{
-    species: `${P.Sceptile}-var1`,
+    species: `${P.Venusaur}-var1`,
   }, {
-    species: `${P.Blaziken}-var1`,
+    species: `${P.Charizard}-var1`,
   }, {
-    species: `${P.Swampert}-var1`,
+    species: `${P.Blastoise}-var1`,
   }, {
-    species: `${P.Cradily}-var2`,
+    species: `${P.Omastar}-var1`,
   }, {
-    species: `${P.Armaldo}-var2`,
+    species: `${P.Kabutops}-var1`,
   }, {
-    species: `${P.Spinda}-c-var1`
-  }, {
-    species: `${P.Porygon}-var1`
-  }, {
-    species: `${P.Clefable}-var2`
+    species: `${P.Spinda}-d-var1`
   }],
   /* 4-Star */
   [{
-    species: `${P.Dragonite}-var2`
+    species: `${P.Lapras}-var2`
   }, {
-    species: `${P.Tyranitar}-var2`
+    species: `${P.Metagross}-var1`
   }, {
-    species: `${P.Salamence}-var2`
+    species: `${P.Flygon}-var2`
   }, {
-    species: `${P.Porygon2}-var1`
-  }, {
-    species: `${P.Clefable}-var2`
+    species: `${P.Snorlax}-var2`
   }],
   /* 5-Star */
   [{
-    species: `${P.Raikou}-var1`
+    species: `${P.Articuno}-var2`
   }, {
-    species: `${P.Entei}-var1`
+    species: `${P.Zapdos}-var2`
   }, {
-    species: `${P.Suicune}-var1`
+    species: `${P.Moltres}-var2`
   }],
   /* 6-Star */
   [{
@@ -92,9 +83,13 @@ export const standardBosses: RaidBoss[][] = [
 export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
   'Day': [{
     species: `${P.Pidgeotto}-var1`
+  }, {
+    species: `${P.Espeon}-var1`
   }],
   'Night': [{
     species: `${P.Golbat}-var1`
+  }, {
+    species: `${P.Umbreon}-var1`
   }]
 }
 
@@ -259,12 +254,39 @@ export const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
 
 // Additional T5 raids
 export const conditionalBosses = {
-  // [`${P.Deoxys_Attack}-var1`]: captureDeoxys,
+  [`${P.Deoxys_Attack}-var1`]: L.captureDeoxysAtk,
   // [`${P.Deoxys_Defense}-var1`]: captureDeoxys,
   // [`${P.Deoxys_Speed}-var1`]: captureDeoxys,
-  [`${P.Latias}-var1`]: captureLatias,
-  [`${P.Latios}-var1`]: captureLatios,
+  // [`${P.Latias}-var1`]: captureLatias,
+  // [`${P.Latios}-var1`]: captureLatios,
 }
+
+const captureUnown: L.LegendaryQuest = {
+  hints: [{
+    completed: (r) => {
+      const {currentBadges} = r
+      const unownSet = new Set<string>()
+      currentBadges.forEach(id => {
+        const badge = Badge.toBadge(id)
+        const isUnown = badge.id === 201 // Unown
+        if (isUnown) {
+          unownSet.add(badge.form)
+        }
+      })
+      return unownSet.size === 28
+    },
+    msg: 'The quick fox jumps over the lazy dog?!'
+  }]
+}
+
+// Will be reset upon importing, which may not directly align with days
+const dayOfMonth = new Date().getDate()
+// a-z => days 1-26 (and day 0)
+// !-? => days 27-31 (up to 31 days/month)
+const unownForm = ['a', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k',
+  'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
+  '!', '?', '!', '?', '!']
+conditionalBosses[`${P.Unown}-${unownForm[dayOfMonth]}`] = captureUnown
 
 function captureLatias(args: PokemonQuestArgs) {
   if (!args.hiddenItemsFound.includes(L.RED_ORB)) {
@@ -287,4 +309,6 @@ function captureLatios(args: PokemonQuestArgs) {
 export const bossPrizes: {[badge: string]: ItemId[]} = {
   [`${P.Pidgeotto}-var1`]: ['sharpbeak'],
   [`${P.Golbat}-var1`]: ['poisonbarb'],
+  [`${P.Espeon}-var1`]: ['sunstone'],
+  [`${P.Umbreon}-var1`]: ['moonstone'],
 }
