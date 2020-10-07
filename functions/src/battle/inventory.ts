@@ -81,6 +81,20 @@ const nothing = () => {
   }
 }
 
+function halvingBerry(type: Type, name: string) {
+  return (_, target, move) => {
+    if (move.type === type) {
+      move.power /= 2
+      target.heldItemConsumed = true
+      target.heldItemTotallyConsumed = true
+      return {
+        msg: [`The move's power was weakened with the ${name}`]
+      }
+    }
+    return { msg: [] }
+  }
+}
+
 export const Inventory: Inventory = {
   /* TYPE-BOOSTING ITEMS */
   blackbelt: {
@@ -220,17 +234,7 @@ export const Inventory: Inventory = {
   chilan: {
     name: 'Chilan Berry',
     onBattleStart: nop,
-    onTargetMove: function (_, target, move) {
-      if (move.type === 'Normal') {
-        move.power /= 2
-        target.heldItemConsumed = true
-        target.heldItemTotallyConsumed = true
-        return {
-          msg: [`The move's power was weakened with the Chilan Berry`]
-        }
-      }
-      return { msg: [] }
-    },
+    onTargetMove: halvingBerry('Normal', 'Chilan Berry'),
     onCasterMove: nop,
     onTurnEnd: nop
   },
