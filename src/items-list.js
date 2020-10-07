@@ -1106,6 +1106,12 @@ const ITEMS_MOVES = {
         buy: 10, sell: 5,
         battle: true, daycare: false,
     },
+    [TX('tr', 'Screech')]: {
+        label: 'TR-041 Screech',
+        category: 'trs',
+        buy: 10, sell: 5,
+        battle: true, daycare: false,
+    },
 };
 export const ITEMS = Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({}, ITEMS_POKEBALLS), ITEMS_TREASURE), ITEMS_OTHER), ITEMS_HOLD), ITEMS_BERRIES), ITEMS_BATTLE), ITEMS_MOVES);
 export const BAZAAR_OPEN = 0;
