@@ -174,7 +174,7 @@ export const captureRegice = {
             completed: async (r) => new Promise((res, rej) => {
                 setTimeout(() => {
                     // Wait a long time
-                    res();
+                    res(true);
                 }, 45 * 1000);
             }),
             msg: 'It is good to have patience.'
