@@ -110,6 +110,10 @@ class GlobalTradeSystem extends PolymerElement {
           cursor: pointer;
           float: right;
         }
+
+        #gts-history {
+          display: none;
+        }
       </style>
 
       <div class="card">
@@ -145,6 +149,32 @@ class GlobalTradeSystem extends PolymerElement {
           <paper-button on-click="_cancelListing">Cancel</paper-button>
           <br><br>
         </template>
+      </collapsible-card>
+
+      <collapsible-card>
+        <paper-button raised on-click="showHistory" id="btn-history">Query trade history</paper-button>
+        <div id="gts-history">
+          <h2>My Trades</h2>
+          <b>My Created Trades</b>
+          <ul>
+            <template is="dom-repeat" items="{{historyTradesCreated}}">
+              <li>
+                My <b>{{item.species}}</b> for <b>{{item.lookingFor}}</b>
+                on {{item.date}}
+              </li>
+            </template>
+          </ul>
+
+          <b>My Completed Trades</b>
+          <ul>
+            <template is="dom-repeat" items="{{historyTradesCompleted}}">
+              <li>
+                A <b>{{item.species}}</b> for my <b>{{item.lookingFor}}</b>
+                on {{item.date}}
+              </li>
+            </template>
+          </ul>
+        </div>
       </collapsible-card>
 
       <collapsible-card>
@@ -676,6 +706,60 @@ class GlobalTradeSystem extends PolymerElement {
       })
     })
     return list
+  }
+
+  async showHistory() {
+    this.$['btn-history'].disabled = true
+    const res = await firebase.functions().httpsCallable('gts_history')()
+    this.$['btn-history'].disabled = false
+    this.$['gts-history'].style.display = 'block'
+    const {entriesCreated, entriesCompleted} = res.data
+    this.historyTradesCreated = entriesCreated.map(entry => {
+      const {species, lookingFor, speciesId, lookingForId, timestampInitiated} = entry
+      let date
+      if (timestampInitiated && timestampInitiated._seconds) {
+        date = new Date(timestampInitiated._seconds * 1000).toDateString()
+      } else if (timestampInitiated) {
+        date = new Date(timestampInitiated).toDateString()
+      } else {
+        date = "Date unknown"
+      }
+      if (species === undefined && speciesId === undefined) {
+        console.error('Broken trade', entry)
+        return
+      }
+      const speciesLabel = species ? species : Pkmn.get(speciesId).species
+      const seekingLabel = lookingFor ? lookingFor : Pkmn.get(lookingForId).species
+
+      return {
+        species: speciesLabel,
+        lookingFor: seekingLabel,
+        date
+      }
+    })
+
+    this.historyTradesCompleted = entriesCompleted.map(entry => {
+      const {species, lookingFor, speciesId, lookingForId, timestampCompleted} = entry;
+      let date
+      if (timestampCompleted && timestampCompleted._seconds) {
+        date = new Date(timestampCompleted._seconds * 1000).toDateString()
+      } else if (timestampCompleted) {
+        date = new Date(timestampCompleted).toDateString()
+      } else {
+        date = "Date unknown"
+      }
+      if (species === undefined && speciesId === undefined) {
+        console.error('Broken trade', entry)
+        return
+      }
+      const speciesLabel = species ? species : Pkmn.get(speciesId).species
+      const seekingLabel = lookingFor ? lookingFor : Pkmn.get(lookingForId).species
+      return {
+        species: speciesLabel,
+        lookingFor: seekingLabel,
+        date
+      }
+    })
   }
 
   async connectedCallback() {

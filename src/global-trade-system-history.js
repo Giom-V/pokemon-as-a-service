@@ -29,26 +29,7 @@ class GlobalTradeSystemHistory extends PolymerElement {
       </div>
 
       <div class="card">
-        <h2>My Trades</h2>
-        <b>My Created Trades</b>
-        <ul>
-          <template is="dom-repeat" items="{{tradesCreated}}">
-            <li>
-              My <b>{{item.species}}</b> for <b>{{item.lookingFor}}</b>
-              on {{item.date}}
-            </li>
-          </template>
-        </ul>
-
-        <b>My Completed Trades</b>
-        <ul>
-          <template is="dom-repeat" items="{{tradesCompleted}}">
-            <li>
-              A <b>{{item.species}}</b> for my <b>{{item.lookingFor}}</b>
-              on {{item.date}}
-            </li>
-          </template>
-        </ul>
+        
       </div>
     `;
   }
