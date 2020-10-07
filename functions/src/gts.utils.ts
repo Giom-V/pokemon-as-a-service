@@ -172,7 +172,7 @@ export const swap = (origin: UserDoc, destination: UserDoc, destinationId: strin
 
   const index = origin.currentBadges.indexOf(badge)
   if (index <= -1) {
-    throw new Error(`Buyer does not have Pokemon ${badge}: -1`)
+    throw new Error(`Origin does not have Pokemon ${badge}: -1`)
   }
   const [badgeId] = origin.currentBadges.splice(index, 1)
   const tradeEffects = tradeEvolution(badge, item)

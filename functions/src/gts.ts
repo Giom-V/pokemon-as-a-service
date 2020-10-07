@@ -528,8 +528,13 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       const merchantAdventureLog = await transaction.get(merchantRef.collection('adventureLog').doc('gts'))
       const sellerAdventureLog = await transaction.get(sellerRef.collection('adventureLog').doc('gts'))
 
-      const merchantTradeNotes = swap(seller, merchant, merchantDoc.id, speciesId, heldItem)
-      const sellerTradeNotes = swap(merchant, seller, sellerDoc.id, lookingForId, lookingForItem)
+      let merchantTradeNotes, sellerTradeNotes
+      try {
+        merchantTradeNotes = swap(seller, merchant, merchantDoc.id, speciesId, heldItem)
+        sellerTradeNotes = swap(merchant, seller, sellerDoc.id, lookingForId, lookingForItem)
+      } catch (e) {
+        throw new functions.https.HttpsError('failed-precondition', `Swap error ${e}`)
+      }
 
       if (merchantTradeNotes.html) {
         html += merchantTradeNotes.html
