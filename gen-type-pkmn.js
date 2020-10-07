@@ -1,7 +1,7 @@
 /**
  * @fileoverview Description of this file.
  */
-const {Badge} = require('./src/badge')
+const {Badge} = require('./functions/lib/badge')
 const validBadges = [
     // 'potw-201-a',
     // 'potw-201-b',

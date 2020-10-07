@@ -1,7 +1,7 @@
 /**
  * @fileoverview Description of this file.
  */
-const {ITEMS} = require('./src/items-list')
+const {ITEMS} = require('./functions/lib/items-list')
 
 const validItems = Object.keys(ITEMS)
 

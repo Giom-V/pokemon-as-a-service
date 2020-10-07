@@ -32,3 +32,16 @@ var1set.forEach(pkmn => {
     console.log(`${pkmn.species} var2 (${pkmn.type1} / ${pkmn.type2})`)
 })
 console.log(`One variant: ${var1set.size} / ${Object.keys(pokemon.datastore).length}`)
+
+const var2set = new Set()
+Object.values(pokemon.datastore).forEach(pokemon => {
+    if (pokemon.novelMoves && pokemon.novelMoves.length === 3) {
+        var2set.add(pokemon)
+    }
+})
+
+// var1set.forEach(pkmn => {
+//     console.log(`${pkmn.species} var2 (${pkmn.type1} / ${pkmn.type2})`)
+// })
+console.log(`Two variants: ${var2set.size} / ${Object.keys(pokemon.datastore).length}`)
+console.log(`Total variants #: ${var1set.size + var2set.size}`)
