@@ -175,7 +175,9 @@ test('Sort by speed with stat boosts', t => {
 
 test('Sort by move priority', t => {
   const cubone = {...CUBONE}
+  cubone.statBuffs.speed = 0
   const electrode = {...ELECTRODE}
+  electrode.statBuffs.speed = 0
   const actions: SpeedAlignedAction[] = [{
     caster: electrode,
     target: cubone,
@@ -203,8 +205,10 @@ test('Sort by move priority', t => {
     label: 'Your',
   }]
 
-  // Electrode is faster than Cubone, so it should win speed ties
+  // Electrode is faster than Cubone, so it should win priority ties
   actions.sort(byPriority)
+  t.log(cubone)
+  t.log(electrode)
   t.log(actions.map(action => action.move.name))
   t.log(actions.map(action => action.caster.species))
   t.log(actions.map(action => action.caster.speed))

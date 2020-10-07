@@ -233,7 +233,7 @@ export function byPriority(action1: SpeedAlignedAction, action2: SpeedAlignedAct
     return 1
   } else {
     console.log(`Neutral p, compare ${action1.caster.species} @ ${action1.caster.speed} w/ ${action2.caster.species} @ ${action2.caster.speed}`)
-    return bySpeed(action2.caster, action1.caster)
+    return bySpeed(action1.caster, action2.caster)
   }
 }
 
