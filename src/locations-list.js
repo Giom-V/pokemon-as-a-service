@@ -418,10 +418,10 @@ export const Globe = {
     'IL-HFA': {
         label: "Haifa", region: "Africa / Middle East", terrain: "Desert",
         hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Jerusalem',
-        weatherSpring: { "Sandstorm": 0.1, "Fog": 0.025, "Cloudy": 0.05, "Rain": 0.025 },
-        weatherSummer: { "Cloudy": 0.05, "Sandstorm": 0.1, "Fog": 0.025, "Thunderstorm": 0.05, "Rain": 0.01, "Heat Wave": 0.05 },
-        weatherAutumn: { "Sandstorm": 0.1, "Cloudy": 0.05, "Rain": 0.025, "Fog": 0.025, "Heat Wave": 0.025 },
-        weatherWinter: { "Fog": 0.025, "Rain": 0.025, "Cloudy": 0.05, "Sandstorm": 0.1 }
+        weatherSpring: { "Sandstorm": 0.125, "Fog": 0.025, "Cloudy": 0.05, "Rain": 0.025 },
+        weatherSummer: { "Cloudy": 0.05, "Sandstorm": 0.125, "Fog": 0.025, "Thunderstorm": 0.05, "Rain": 0.01, "Heat Wave": 0.05 },
+        weatherAutumn: { "Sandstorm": 0.125, "Cloudy": 0.05, "Rain": 0.025, "Fog": 0.025, "Heat Wave": 0.025 },
+        weatherWinter: { "Fog": 0.025, "Rain": 0.025, "Cloudy": 0.05, "Sandstorm": 0.125 }
     },
     'IL-TLV': {
         label: "Tel Aviv", region: "Africa / Middle East", terrain: "Desert",
@@ -818,10 +818,10 @@ export const Globe = {
     'US-AUS': {
         label: "Austin", region: "North America", terrain: "Grasslands",
         hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
-        weatherSpring: { "Heat Wave": 0.025, "Cloudy": 0.1, "Sandstorm": 0.05, "Rain": 0.05 },
-        weatherSummer: { "Thunderstorm": 0.075, "Sandstorm": 0.05, "Heat Wave": 0.125, "Rain": 0.025, "Cloudy": 0.1 },
-        weatherAutumn: { "Rain": 0.05, "Thunderstorm": 0.025, "Heat Wave": 0.025, "Sandstorm": 0.05, "Cloudy": 0.1 },
-        weatherWinter: { "Cloudy": 0.15, "Snow": 0.05, "Sandstorm": 0.05, "Rain": 0.05 },
+        weatherSpring: { "Heat Wave": 0.025, "Cloudy": 0.1, "Sandstorm": 0.1, "Rain": 0.05 },
+        weatherSummer: { "Thunderstorm": 0.075, "Sandstorm": 0.1, "Heat Wave": 0.125, "Rain": 0.025, "Cloudy": 0.1 },
+        weatherAutumn: { "Rain": 0.05, "Thunderstorm": 0.025, "Heat Wave": 0.025, "Sandstorm": 0.1, "Cloudy": 0.1 },
+        weatherWinter: { "Cloudy": 0.15, "Snow": 0.05, "Sandstorm": 0.1, "Rain": 0.05 },
     },
     'US-BEV': {
         label: "Beverly Hills", region: "North America", terrain: "Mountain",
@@ -962,10 +962,10 @@ export const Globe = {
     'US-HEN': {
         label: "Henderson", region: "North America", terrain: "Urban",
         hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
-        weatherSpring: { "Sandstorm": 0.075, "Rain": 0.025, "Cloudy": 0.075, "Heat Wave": 0.05, "Thunderstorm": 0.025 },
-        weatherSummer: { "Cloudy": 0.075, "Heat Wave": 0.1, "Thunderstorm": 0.05, "Sandstorm": 0.075 },
-        weatherAutumn: { "Sandstorm": 0.075, "Heat Wave": 0.075, "Cloudy": 0.075, "Thunderstorm": 0.025, "Rain": 0.025 },
-        weatherWinter: { "Heat Wave": 0.075, "Cloudy": 0.075, "Rain": 0.075, "Sandstorm": 0.075 },
+        weatherSpring: { "Sandstorm": 0.1, "Rain": 0.025, "Cloudy": 0.075, "Heat Wave": 0.05, "Thunderstorm": 0.025 },
+        weatherSummer: { "Cloudy": 0.075, "Heat Wave": 0.1, "Thunderstorm": 0.05, "Sandstorm": 0.1 },
+        weatherAutumn: { "Sandstorm": 0.1, "Heat Wave": 0.075, "Cloudy": 0.075, "Thunderstorm": 0.025, "Rain": 0.025 },
+        weatherWinter: { "Heat Wave": 0.075, "Cloudy": 0.075, "Rain": 0.075, "Sandstorm": 0.1 },
     },
     'US-IAD': {
         label: "Ashburn, Leesburg, Sterling", region: "North America", terrain: "Rural",
