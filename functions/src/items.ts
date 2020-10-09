@@ -110,6 +110,16 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
       currentBadge.id = transformBadge.id
       currentBadges[index] = Badge.toString(currentBadge)
 
+      // Nincada evolution logic
+      if (currentBadge.id === 290) { // Nincada
+        if (items.pokeball > 0) {
+          items.pokeball--
+          const shedinja = Badge.toBadge(Badge.toString(currentBadge))
+          shedinja.id = 292 // Shedinja
+          currentBadges.push(Badge.toString(shedinja)) // Add Shedinja
+        }
+      }
+
       await t.update(doc.ref, {
         items,
         currentBadges
