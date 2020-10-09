@@ -1,6 +1,7 @@
 import { Type } from "./pokemon/types"
 import { ItemId } from "./type-item"
 import { WeatherType } from "./locations-list"
+import { BadgeId } from "./type-pokemon"
 
 export type UserItems = {[key in ItemId]?: number}
 
@@ -41,6 +42,8 @@ export interface UserDoc {
   researchCurrent?: {[research: string]: number}
   researchCompleted?: number
   researchLastClaim?: number // Timestamp
+  // Related to private trades
+  trainersTraded?: number
 }
 
 export interface EggDoc {
@@ -142,4 +145,19 @@ export interface DbRaid {
     playerHps: number[]
     opponentHps: number[]
   }
+}
+
+interface DbTradeRoomParticipant {
+  id: string
+  hiddenItems: string[]
+  offerSpecies?: BadgeId
+  offerItem?: ItemId
+  offerConfirmed: boolean
+}
+
+export interface DbTradeRoom {
+  host: DbTradeRoomParticipant
+  player?: DbTradeRoomParticipant
+  active: boolean
+  timestamp: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
 }

@@ -24,7 +24,7 @@ interface GtsQueryEntry {
   user: string
 }
 
-interface GtsEntry {
+export interface GtsEntry {
   speciesId: BadgeId,
   heldItem?: ItemId,
   lookingForId: BadgeId,
