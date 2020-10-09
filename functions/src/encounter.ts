@@ -498,11 +498,11 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
     // Lapras are available with a greatball or ultraball on Fridays
     list.push('potw-131')
   }
-  if (season(now) === 'Winter') {
-    list.push('potw-225') // Delibird
-  }
   if (location) {
-    const nowSeason = season(now)
+    const nowSeason = season(location, now)
+    if (nowSeason === 'Winter') {
+      list.push('potw-225') // Delibird
+    }
     if (location.forecast === 'Diamond Dust') {
       list.push('potw-132', 'potw-132') // Ditto
     }

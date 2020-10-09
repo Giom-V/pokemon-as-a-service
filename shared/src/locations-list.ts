@@ -73,7 +73,22 @@ export type Timezone =
   'Pacific/Auckland' |
   'US/Mountain'
 
-export const season = (date: Date) => {
+const qToSeason = {
+  North: {
+    Q1: 'Winter',
+    Q2: 'Spring',
+    Q3: 'Summer',
+    Q4: 'Autumn',
+  },
+  South: {
+    Q1: 'Summer',
+    Q2: 'Autumn',
+    Q3: 'Winter',
+    Q4: 'Spring',
+  },
+}
+
+export const season = (location: Location, date: Date) => {
   const compareDates = (date1, date2) => {
     if (date1.getMonth() < date2.getMonth()) return -1
     else if (date1.getMonth() > date2.getMonth()) return 1
@@ -81,12 +96,16 @@ export const season = (date: Date) => {
     else if (date1.getDate() > date2.getDate()) return 1
     else return 0;
   }
-    
-  if (compareDates(date, new Date('Mar 20')) < 0) return 'Winter'
-  else if (compareDates(date, new Date('Jun 21')) < 0) return 'Spring'
-  else if (compareDates(date, new Date('Sep 22')) < 0) return 'Summer'
-  else if (compareDates(date, new Date('Dec 21')) < 0) return 'Autumn'
-  else return 'Winter'
+
+  const quarter = (() => {
+    if (compareDates(date, new Date('Mar 20')) < 0) return 'Q1'
+    else if (compareDates(date, new Date('Jun 21')) < 0) return 'Q2'
+    else if (compareDates(date, new Date('Sep 22')) < 0) return 'Q3'
+    else if (compareDates(date, new Date('Dec 21')) < 0) return 'Q4'
+    else return 'Q1'
+  })()
+
+  return qToSeason[location.hemiLat][quarter]
 }
 
 export const Globe: {[locId: string]: Location} = {
