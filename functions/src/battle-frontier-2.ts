@@ -232,7 +232,6 @@ export function byPriority(action1: SpeedAlignedAction, action2: SpeedAlignedAct
   } else if (p1 < p2) {
     return 1
   } else {
-    console.log(`Neutral p, compare ${action1.caster.species} @ ${action1.caster.speed} w/ ${action2.caster.species} @ ${action2.caster.speed}`)
     return bySpeed(action1.caster, action2.caster)
   }
 }
@@ -278,10 +277,35 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
 
     // Secondary move logic
     if (caster.moveSecondary?.length > 0 && turnCount === 0 && inTurnCount === 0) {
-      return {...randomItem(caster.moveSecondary)}
+      const supportMove = {...randomItem(caster.moveSecondary)} as Move
+      if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
+        return supportMove
+      }
+      if (supportMove.name === 'Hail' && field.weather.name !== 'Hail') {
+        return supportMove
+      }
+      if (supportMove.name === 'Sandstorm' && field.weather.name !== 'Sandstorm') {
+        return supportMove
+      }
+      if (supportMove.name === 'Sunny Day' && field.weather.name !== 'Heat Wave') {
+        return supportMove
+      }
     }
     if (caster.moveSecondary?.length > 0 && !(turnCount % 3) && inTurnCount === 1) {
-      return {...randomItem(caster.moveSecondary)} // Use once every 3 turns in a second slot
+      // Use once every 3 turns in a second slot
+      const supportMove = {...randomItem(caster.moveSecondary)} as Move
+      if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
+        return supportMove
+      }
+      if (supportMove.name === 'Hail' && field.weather.name !== 'Hail') {
+        return supportMove
+      }
+      if (supportMove.name === 'Sandstorm' && field.weather.name !== 'Sandstorm') {
+        return supportMove
+      }
+      if (supportMove.name === 'Sunny Day' && field.weather.name !== 'Heat Wave') {
+        return supportMove
+      }
     }
 
     // Locked-in moves
