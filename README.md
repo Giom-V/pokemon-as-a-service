@@ -4,7 +4,7 @@ A web-based game for collectors
 ## Setup
 * Install dependencies with `yarn`
 * Install Firebase `yarn global add firebase-tools`
-* Run emulators: `firebase emulators:start`
+* Run emulators: `firebase emulators:start --import=./firestore --export-on-exit`
 * Open http://localhost:5000
     * You can browse data at http://localhost:4000
 * Run `yarn build:hosting` to update client
