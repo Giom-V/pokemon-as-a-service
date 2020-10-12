@@ -25,7 +25,7 @@ test('Timezones', t => {
   const morning = spacetime('2020-01-01T08:00:00', 'America/New_York')
   const earlyMorning = morning.goto('America/Los_Angeles')
   t.is(earlyMorning.time().toString(), '5:00am')
-  t.is(season(morning.toLocalDate()), 'Winter')
+  t.is(season(Globe['US-MTV'], morning.toLocalDate()), 'Winter')
 })
 
 test('Globe Timezones', t => {

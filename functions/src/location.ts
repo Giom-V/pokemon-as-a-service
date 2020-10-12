@@ -65,20 +65,20 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   // Get all locations
   const locations = Object.entries(Globe)
   const locationDocPromises: Promise<any>[] = []
-  const todaySeason = season(new Date())
   const locationMap = {}
 
   const thunderstormLocations = []
   const sandstormLocations = []
   const snowLocations = []
 
-  console.log(`Process ${locations.length} weathers during ${todaySeason}`)
+  console.log(`Process ${locations.length} weathers`)
   // For each weather, compute its forecast
   locations.forEach(([locId, locDoc]) => {
     if (locId === '_forecasts') return
     const location = locDoc as Location
     locationCache.forecasts[locId] = {...location}
     // Potential weather for today
+    const todaySeason = season(locDoc, new Date())
     const weatherMap = location[`weather${todaySeason}`]
     // Weather prediction
     const forecast = genForecast(weatherMap)
@@ -144,7 +144,7 @@ export const location_list = functions.https.onCall(async (_, context) => {
   })
   console.log('Ordered keys', keys)
   return {
-    season: season(new Date()),
+    season: season(Globe['US-MTV'], new Date()),
     events: {
       'Bug catching contest': bugcatchingContest(),
       'Clefairy dancing': moonstoneEvent(),
