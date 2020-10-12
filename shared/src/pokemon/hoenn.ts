@@ -566,7 +566,8 @@ export const hoenn: PokemonData = {
       'Sunny Day', 'Defog', 'Power Swap', 'Quick Attack',
     ],
     novelMoves: [[],
-      ['Mega Drain', 'Bide']
+      ['Mega Drain', 'Bide'],
+      ['Nature Power', 'Growth']
     ],
   },
   'potw-274': {
@@ -595,7 +596,8 @@ export const hoenn: PokemonData = {
       'Sunny Day', 'Defog', 'Embargo', 'Power Swap', 'Quick Attack',
     ],
     novelMoves: [[],
-      ['Aerial Ace']
+      ['Aerial Ace'],
+      ['Leaf Blade', 'Rock Slide', 'Swords Dance']
     ]
   },
   'potw-275': {
@@ -627,7 +629,8 @@ export const hoenn: PokemonData = {
       'Sunny Day', 'Defog', 'Embargo', 'Power Swap', 'Quick Attack',
     ],
     novelMoves: [[],
-      ['Hurricane']
+      ['Hurricane'],
+      ['Leaf Blade', 'Rock Slide', 'Swords Dance']
     ]
   },
   'potw-276': {
@@ -948,7 +951,8 @@ export const hoenn: PokemonData = {
       'Bulk Up', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
-      ['Aerial Ace']
+      ['Aerial Ace'],
+      ['Night Slash', 'Bulk Up'],
     ]
   },
   'potw-288': {
@@ -981,7 +985,8 @@ export const hoenn: PokemonData = {
       'Bulk Up', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
-      ['Aerial Ace']
+      ['Aerial Ace'],
+      ['Night Slash', 'Bulk Up'],
     ]
   },
   'potw-289': {
@@ -1015,7 +1020,8 @@ export const hoenn: PokemonData = {
       'Bulk Up', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
-      ['Aerial Ace']
+      ['Aerial Ace'],
+      ['Night Slash', 'Bulk Up'],
     ]
   },
   'potw-290': {
@@ -1306,7 +1312,8 @@ export const hoenn: PokemonData = {
       'Sandstorm', 'Sunny Day', 'Rock Polish',
     ],
     novelMoves: [[],
-      ['Thunderbolt']
+      ['Thunderbolt'],
+      ['Stone Edge', 'Ice Punch', 'Sandstorm'],
     ],
   },
   'potw-300': {
@@ -1407,6 +1414,10 @@ export const hoenn: PokemonData = {
       'Knock Off',
       'Flatter',
       'Nasty Plot', 'Sunny Day', 'Rain Dance', 'Embargo',
+    ],
+    novelMoves: [[],
+      ['Zen Headbutt', 'Confuse Ray'],
+      ['Foul Play', 'Shadow Claw', 'Flatter']
     ],
   },
   'potw-303': {
@@ -2042,7 +2053,8 @@ export const hoenn: PokemonData = {
       'Iron Defense', 'Sunny Day',
     ],
     novelMoves: [[],
-      ['Flamethrower', 'Solar Beam']
+      ['Flamethrower', 'Solar Beam', 'Sunny Day'],
+      ['Stone Edge', 'Shell Smash']
     ],
   },
   'potw-325': {
@@ -2610,7 +2622,8 @@ export const hoenn: PokemonData = {
       'Safeguard', 'Power Trick', 'Rock Polish',
     ],
     novelMoves: [[],
-      ['Ancient Power']
+      ['Ancient Power'],
+      ['Dazzling Gleam', 'Cosmic Power']
     ],
   },
   'potw-344': {
@@ -2640,7 +2653,8 @@ export const hoenn: PokemonData = {
       'Safeguard', 'Power Trick', 'Rock Polish',
     ],
     novelMoves: [[],
-      ['Ancient Power']
+      ['Ancient Power'],
+      ['Dazzling Gleam', 'Cosmic Power']
     ],
   },
   'potw-345': {

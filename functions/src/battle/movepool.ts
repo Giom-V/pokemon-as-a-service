@@ -893,6 +893,22 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: CONFUSE_25,
   },
+  'Cosmic Power': {
+    name: 'Cosmic Power',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      const log = newLog()
+      log.push(BUFF_STAT(caster, 'defense', 1))
+      log.push(BUFF_STAT(caster, 'spDefense', 1))
+      return log
+    }
+  },
   'Cotton Spore': {
     name: 'Cotton Spore',
     accuracy: 1,
@@ -1325,6 +1341,18 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: SPDEF_NERF_25
   },
+  'Echoed Voice': {
+    name: 'Echoed Voice',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.4,
+    type: 'Normal',
+    sound: true,
+    onBeforeMove: nop,
+    onAfterMove: (caster) => BUFF_STAT(caster, 'spAttack')
+  },
   'Egg Bomb': {
     name: 'Egg Bomb',
     accuracy: 0.75,
@@ -1755,6 +1783,22 @@ export const Movepool: Movepool = {
     onAfterMove: (_, target, __) => {
       return APPLY_STATUS(target, StatusMap.Asleep,
         `${target.species} fell into a deep sleep`)
+    }
+  },
+  'Growth': {
+    name: 'Growth',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      const log = newLog()
+      log.push(BUFF_STAT(caster, 'attack', 1))
+      log.push(BUFF_STAT(caster, 'spAttack', 1))
+      return log
     }
   },
   'Guard Swap': {
@@ -2260,6 +2304,18 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: SPDEF_NERF_25,
   },
+  'Mach Punch': {
+    name: 'Mach Punch',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.6,
+    type: 'Fighting',
+    priority: 1,
+    onBeforeMove: nop,
+    onAfterMove: nop,
+  },
   'Magical Leaf': {
     name: 'Magical Leaf',
     accuracy: Infinity,
@@ -2325,6 +2381,19 @@ export const Movepool: Movepool = {
     type: 'Steel',
     onBeforeMove: nop,
     onAfterMove: ATK_BUFF_25,
+  },
+  'Metal Sound': {
+    name: 'Metal Sound',
+    accuracy: 0.85,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Steel',
+    onBeforeMove: nop,
+    onAfterMove: (_, target) => {
+      return BUFF_STAT(target, 'spDefense', -2)
+    }
   },
   'Meteor Mash': {
     name: 'Meteor Mash',
@@ -3230,6 +3299,19 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: BURN_25
   },
+  'Scary Face': {
+    name: 'Scary Face',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (_, target) => {
+      return BUFF_STAT(target, 'speed', -2)
+    }
+  },
   Screech: {
     name: 'Screech',
     accuracy: 1,
@@ -3319,6 +3401,25 @@ export const Movepool: Movepool = {
     type: 'Ghost',
     onBeforeMove: nop,
     onAfterMove: nop
+  },
+  'Shell Smash': {
+    name: 'Shell Smash',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (caster) => {
+      const log = newLog()
+      log.push(BUFF_STAT(caster, 'defense', -1))
+      log.push(BUFF_STAT(caster, 'spDefense', -1))
+      log.push(BUFF_STAT(caster, 'attack', 2))
+      log.push(BUFF_STAT(caster, 'spAttack', 2))
+      log.push(BUFF_STAT(caster, 'speed', 2))
+      return log
+    }
   },
   'Shock Wave': {
     name: 'Shock Wave',
@@ -3550,6 +3651,20 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: () => {
       return { msg: ['Nothing happened'] } 
+    }
+  },
+  Spore: {
+    name: 'Spore',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Grass',
+    onBeforeMove: nop,
+    onAfterMove: (_, target, __) => {
+      return APPLY_STATUS(target, StatusMap.Asleep,
+        `${target.species} fell into a deep sleep`)
     }
   },
   'Steel Wing': {
