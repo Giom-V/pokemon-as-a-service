@@ -204,8 +204,8 @@ export const GLOBAL_QUEST_DATE = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyHoOh',
   badge: 'potw-250-shiny',
   title: 'Shiny Ho-Oh Raids',

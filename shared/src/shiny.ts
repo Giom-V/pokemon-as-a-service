@@ -43,8 +43,8 @@ export const SHINY_KANTO_EXTRA = [
 
 export const SHINY_JOHTO_EXTRA = [
   P.Raikou, P.Entei, P.Suicune,
-  P.Lugia,
-  `${P.Unown}-a`
+  P.Lugia, P.Ho_Oh,
+  `${P.Unown}-a`,
   //'potw-249', 'potw-250', 'potw-251',
 ]
 
