@@ -189,66 +189,64 @@ export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
 // 2-4*
 export const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
   Bay: [{
-    species: `${P.Luvdisc}-var1`
+    species: `${P.Poliwrath}-var2`
   }, {
-    species: `${P.Cloyster}-var1`
+    species: `${P.Ledian}-var2`
   }],
   Beach: [{
-    species: `${P.Lapras}-var1`
+    species: `${P.Politoed}-var2`
   }, {
-    species: `${P.Rhydon}-var2`
+    species: `${P.Donphan}-var2`
   }],
   Mountain: [{
-    species: `${P.Aggron}-var1`
+    species: `${P.Skarmory}-var2`
   }, {
-    species: `${P.Lunatone}-var1`
-  }, {
-    species: `${P.Solrock}-var1`
+    species: `${P.Nosepass}-var2`
   }],
   Tropical: [{
-    species: `${P.Bellossom}-var1`
+    species: `${P.Victreebel}-var2`
   }, {
-    species: `${P.Ninetales}-var2`
+    species: `${P.Torkoal}-var2`
   }],
   Rural: [{
-    species: `${P.Absol}-var1`
+    species: `${P.Persian}-var2`
   }, {
-    species: `${P.Kecleon}-var1`
+    species: `${P.Claydol}-var2`
   }],
   Desert: [{
-    species: `${P.Claydol}-var1`
+    species: `${P.Dugtrio}-var2`
   }, {
-    species: `${P.Cacturne}-var1`
+    species: `${P.Magneton}-var2`
   }],
   Grasslands: [{
-    species: `${P.Lickitung}-var1`
+    species: `${P.Jumpluff}-var2`
   }, {
-    species: `${P.Dunsparce}-var1`
+    species: `${P.Wigglytuff}-var2`
   }],
   Gardens: [{
-    species: `${P.Granbull}-var1`
+    species: `${P.Mr_Mime}-var2`
   }, {
-    species: `${P.Roselia}-var1`
+    species: `${P.Sunflora}-var2`
   }],
   Forest: [{
-    species: `${P.Aipom}-var1`
+    species: `${P.Shiftry}-var2`
   }, {
-    species: `${P.Parasect}-var1`
+    species: `${P.Ariados}-var2`
   }],
   Urban: [{
-    species: `${P.Gengar}-var1`
+    species: `${P.Sableye}-var1`
   }, {
-    species: `${P.Chimecho}-var1`
+    species: `${P.Sableye}-var2`
   }],
   Rainforest: [{
-    species: `${P.Scizor}-var1`
+    species: `${P.Slaking}-var2`
   }, {
-    species: `${P.Exeggutor}-var2`
+    species: `${P.Parasect}-var2`
   }],
   Oceanic: [{
-    species: `${P.Relicanth}-var1`
+    species: `${P.Golduck}-var2`
   }, {
-    species: `${P.Seaking}-var1`
+    species: `${P.Dewgong}-var2`
   }]
 }
 
