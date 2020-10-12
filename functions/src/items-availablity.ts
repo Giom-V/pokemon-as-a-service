@@ -61,12 +61,22 @@ function getPokemonLevel(level) {
   }).map(([key, _]) => key as P.BadgeId)
 }
 
+const randomItem = (array: any[]) => {
+  return array[Math.floor(array.length * Math.random())]
+}
+
 function getPokemonMap(level) {
   const map: EvolutionMap = {}
   Object.entries(datastore).forEach(([key, value]) => {
     if (value.levelAt <= level) {
-      map[key] = {
-        badge: value.levelTo
+      if (Array.isArray(value.levelTo)) {
+        map[key] = {
+          badge: randomItem(value.levelTo)
+        }
+      } else {
+        map[key] = {
+          badge: value.levelTo
+        }
       }
     }
   })

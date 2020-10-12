@@ -73,7 +73,22 @@ export type Timezone =
   'Pacific/Auckland' |
   'US/Mountain'
 
-export const season = (date: Date) => {
+const qToSeason = {
+  North: {
+    Q1: 'Winter',
+    Q2: 'Spring',
+    Q3: 'Summer',
+    Q4: 'Autumn',
+  },
+  South: {
+    Q1: 'Summer',
+    Q2: 'Autumn',
+    Q3: 'Winter',
+    Q4: 'Spring',
+  },
+}
+
+export const season = (location: Location, date: Date) => {
   const compareDates = (date1, date2) => {
     if (date1.getMonth() < date2.getMonth()) return -1
     else if (date1.getMonth() > date2.getMonth()) return 1
@@ -81,12 +96,16 @@ export const season = (date: Date) => {
     else if (date1.getDate() > date2.getDate()) return 1
     else return 0;
   }
-    
-  if (compareDates(date, new Date('Mar 20')) < 0) return 'Winter'
-  else if (compareDates(date, new Date('Jun 21')) < 0) return 'Spring'
-  else if (compareDates(date, new Date('Sep 22')) < 0) return 'Summer'
-  else if (compareDates(date, new Date('Dec 21')) < 0) return 'Autumn'
-  else return 'Winter'
+
+  const quarter = (() => {
+    if (compareDates(date, new Date('Mar 20')) < 0) return 'Q1'
+    else if (compareDates(date, new Date('Jun 21')) < 0) return 'Q2'
+    else if (compareDates(date, new Date('Sep 22')) < 0) return 'Q3'
+    else if (compareDates(date, new Date('Dec 21')) < 0) return 'Q4'
+    else return 'Q1'
+  })()
+
+  return qToSeason[location.hemiLat][quarter]
 }
 
 export const Globe: {[locId: string]: Location} = {
@@ -101,10 +120,10 @@ export const Globe: {[locId: string]: Location} = {
   'AR-BUE': {
     label: 'Buenos Aires', region: 'South America', terrain: 'Oceanic',
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Argentina/Buenos_Aires',
-    weatherSpring: {"Cloudy":0.175, "Heat Wave":0.025, "Rain":0.1, "Fog":0.125, "Thunderstorm":0.05, "Snow":0.01},
-    weatherSummer: {"Cloudy":0.2, "Diamond Dust":0.0015, "Snow":0.175, "Fog":0.15, "Rain":0.125},
-    weatherAutumn: {"Cloudy":0.175, "Rain":0.1, "Snow":0.025, "Thunderstorm":0.05, "Fog":0.125, "Heat Wave":0.025},
-    weatherWinter: {"Cloudy":0.175, "Heat Wave":0.1, "Thunderstorm":0.1, "Fog":0.1, "Rain":0.075},
+    weatherAutumn: {"Cloudy":0.175, "Heat Wave":0.025, "Rain":0.1, "Fog":0.125, "Thunderstorm":0.05, "Snow":0.01},
+    weatherWinter: {"Cloudy":0.2, "Diamond Dust":0.0015, "Snow":0.175, "Fog":0.15, "Rain":0.125},
+    weatherSpring: {"Cloudy":0.175, "Rain":0.1, "Snow":0.025, "Thunderstorm":0.05, "Fog":0.125, "Heat Wave":0.025},
+    weatherSummer: {"Cloudy":0.175, "Heat Wave":0.1, "Thunderstorm":0.1, "Fog":0.1, "Rain":0.075},
   },
   'AT-VIE': {
     label:"Vienna", region:"North Europe", terrain:"Urban",
@@ -117,18 +136,18 @@ export const Globe: {[locId: string]: Location} = {
   'AU-MEL': {
     label:"Melbourne", region:"Australia / New Zealand", terrain:"Oceanic",
     hemiLat: 'South', hemiLong: 'East', timezone: 'Australia/Melbourne',
-    weatherSpring:{"Heat Wave":0.025,"Thunderstorm":0.05,"Fog":0.1,"Cloudy":0.1,"Rain":0.05},
-    weatherSummer:{"Fog":0.15,"Diamond Dust":0.005,"Snow":0.1,"Rain":0.075,"Cloudy":0.15},
-    weatherAutumn:{"Rain":0.1,"Fog":0.1,"Thunderstorm":0.05,"Cloudy":0.1},
-    weatherWinter:{"Heat Wave":0.05,"Cloudy":0.075,"Fog":0.075,"Thunderstorm":0.125,"Rain":0.025},
+    weatherAutumn:{"Heat Wave":0.025,"Thunderstorm":0.05,"Fog":0.1,"Cloudy":0.1,"Rain":0.05},
+    weatherWinter:{"Fog":0.15,"Diamond Dust":0.005,"Snow":0.1,"Rain":0.075,"Cloudy":0.15},
+    weatherSpring:{"Rain":0.1,"Fog":0.1,"Thunderstorm":0.05,"Cloudy":0.1},
+    weatherSummer:{"Heat Wave":0.05,"Cloudy":0.075,"Fog":0.075,"Thunderstorm":0.125,"Rain":0.025},
   },
   'AU-SYD': {
     label:"Sydney", region:"Australia / New Zealand", terrain:"Oceanic",
     hemiLat: 'South', hemiLong: 'East', timezone: 'Australia/Sydney',
-    weatherSpring:{"Fog":0.1,"Cloudy":0.15,"Rain":0.1,"Thunderstorm":0.1},
-    weatherSummer:{"Rain":0.05,"Thunderstorm":0.05,"Fog":0.1,"Snow":0.15,"Cloudy":0.15},
-    weatherAutumn:{"Rain":0.1,"Thunderstorm":0.1,"Snow":0.025,"Fog":0.1,"Cloudy":0.15},
-    weatherWinter:{"Fog":0.1,"Rain":0.1,"Cloudy":0.15,"Heat Wave":0.15,"Thunderstorm":0.2},
+    weatherAutumn:{"Fog":0.1,"Cloudy":0.15,"Rain":0.1,"Thunderstorm":0.1},
+    weatherWinter:{"Rain":0.05,"Thunderstorm":0.05,"Fog":0.1,"Snow":0.15,"Cloudy":0.15},
+    weatherSpring:{"Rain":0.1,"Thunderstorm":0.1,"Snow":0.025,"Fog":0.1,"Cloudy":0.15},
+    weatherSummer:{"Fog":0.1,"Rain":0.1,"Cloudy":0.15,"Heat Wave":0.15,"Thunderstorm":0.2},
   },
   'BE-BRU': {
     label:"Brussels", region:"North Europe", terrain:"Urban",
@@ -149,42 +168,42 @@ export const Globe: {[locId: string]: Location} = {
   'BR-BHZ': {
     label:"Belo Horizonte", region:"South America", terrain:"Rainforest", mossyRock: true,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo',
-    weatherSpring:{"Cloudy":0.1,"Thunderstorm":0.1,"Rain":0.1,"Fog":0.1},
-    weatherSummer:{"Rain":0.175,"Cloudy":0.1,"Thunderstorm":0.025,"Fog":0.1},
-    weatherAutumn:{"Thunderstorm":0.05,"Rain":0.125,"Heat Wave":0.025,"Cloudy":0.1},
-    weatherWinter:{"Heat Wave":0.1,"Thunderstorm":0.15,"Cloudy":0.1,"Rain":0.05},
+    weatherAutumn:{"Cloudy":0.1,"Thunderstorm":0.1,"Rain":0.1,"Fog":0.1},
+    weatherWinter:{"Rain":0.175,"Cloudy":0.1,"Thunderstorm":0.025,"Fog":0.1},
+    weatherSpring:{"Thunderstorm":0.05,"Rain":0.125,"Heat Wave":0.025,"Cloudy":0.1},
+    weatherSummer:{"Heat Wave":0.1,"Thunderstorm":0.15,"Cloudy":0.1,"Rain":0.05},
   },
   'BR-GRU': {
     label:"Sao Paulo", region:"South America", terrain:"Rainforest", mossyRock: true,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo',
-    weatherSpring:{"Fog":0.15,"Rain":0.125,"Thunderstorm":0.125,"Heat Wave":0.025,"Cloudy":0.225},
-    weatherSummer:{"Thunderstorm":0.025,"Rain":0.175,"Fog":0.175,"Cloudy":0.225},
-    weatherAutumn:{"Cloudy":0.225,"Heat Wave":0.025,"Thunderstorm":0.1,"Fog":0.15,"Rain":0.15},
-    weatherWinter:{"Rain":0.1,"Cloudy":0.225,"Thunderstorm":0.15,"Fog":0.125,"Heat Wave":0.125},
+    weatherAutumn:{"Fog":0.15,"Rain":0.125,"Thunderstorm":0.125,"Heat Wave":0.025,"Cloudy":0.225},
+    weatherWinter:{"Thunderstorm":0.025,"Rain":0.175,"Fog":0.175,"Cloudy":0.225},
+    weatherSpring:{"Cloudy":0.225,"Heat Wave":0.025,"Thunderstorm":0.1,"Fog":0.15,"Rain":0.15},
+    weatherSummer:{"Rain":0.1,"Cloudy":0.225,"Thunderstorm":0.15,"Fog":0.125,"Heat Wave":0.125},
   },
   'BR-PRA': {
     label:"Praja Grande", region:"South America", terrain:"Rainforest", mossyRock: true,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo',
-    weatherSpring:{"Fog":0.15,"Cloudy":0.225,"Rain":0.125,"Heat Wave":0.05,"Thunderstorm":0.125},
-    weatherSummer:{"Cloudy":0.225,"Thunderstorm":0.05,"Fog":0.175,"Rain":0.175},
-    weatherAutumn:{"Thunderstorm":0.1,"Fog":0.15,"Rain":0.15,"Cloudy":0.225,"Heat Wave":0.025},
-    weatherWinter:{"Cloudy":0.225,"Heat Wave":0.1,"Rain":0.1,"Fog":0.125,"Thunderstorm":0.175},
+    weatherAutumn:{"Fog":0.15,"Cloudy":0.225,"Rain":0.125,"Heat Wave":0.05,"Thunderstorm":0.125},
+    weatherWinter:{"Cloudy":0.225,"Thunderstorm":0.05,"Fog":0.175,"Rain":0.175},
+    weatherSpring:{"Thunderstorm":0.1,"Fog":0.15,"Rain":0.15,"Cloudy":0.225,"Heat Wave":0.025},
+    weatherSummer:{"Cloudy":0.225,"Heat Wave":0.1,"Rain":0.1,"Fog":0.125,"Thunderstorm":0.175},
   },
   'BR-RIO': {
     label:"Rio de Janeiro", region:"South America", terrain:"Rainforest", mossyRock: true,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo',
-    weatherSpring:{"Cloudy":0.225,"Heat Wave":0.025,"Fog":0.075,"Rain":0.175,"Thunderstorm":0.125},
-    weatherSummer:{"Cloudy":0.225,"Fog":0.1,"Thunderstorm":0.05,"Rain":0.2},
-    weatherAutumn:{"Thunderstorm":0.125,"Fog":0.075,"Cloudy":0.225,"Rain":0.175,"Heat Wave":0.025},
-    weatherWinter:{"Fog":0.05,"Heat Wave":0.125,"Thunderstorm":0.175,"Cloudy":0.2,"Rain":0.1}
+    weatherAutumn:{"Cloudy":0.225,"Heat Wave":0.025,"Fog":0.075,"Rain":0.175,"Thunderstorm":0.125},
+    weatherWinter:{"Cloudy":0.225,"Fog":0.1,"Thunderstorm":0.05,"Rain":0.2},
+    weatherSpring:{"Thunderstorm":0.125,"Fog":0.075,"Cloudy":0.225,"Rain":0.175,"Heat Wave":0.025},
+    weatherSummer:{"Fog":0.05,"Heat Wave":0.125,"Thunderstorm":0.175,"Cloudy":0.2,"Rain":0.1}
   },
   'BR-SAO': {
     label:"Sao Paulo", region:"South America", terrain:"Rainforest", mossyRock: true,
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo',
-    weatherSpring:{"Rain":0.15,"Cloudy":0.15,"Fog":0.1},
-    weatherSummer:{"Cloudy":0.15,"Snow":0.025,"Fog":0.1,"Rain":0.125},
-    weatherAutumn:{"Rain":0.125,"Fog":0.1,"Heat Wave":0.025,"Thunderstorm":0.025,"Cloudy":0.15},
-    weatherWinter:{"Cloudy":0.15,"Rain":0.075,"Thunderstorm":0.125,"Fog":0.1,"Heat Wave":0.1},
+    weatherAutumn:{"Rain":0.15,"Cloudy":0.15,"Fog":0.1},
+    weatherWinter:{"Cloudy":0.15,"Snow":0.025,"Fog":0.1,"Rain":0.125},
+    weatherSpring:{"Rain":0.125,"Fog":0.1,"Heat Wave":0.025,"Thunderstorm":0.025,"Cloudy":0.15},
+    weatherSummer:{"Cloudy":0.15,"Rain":0.075,"Thunderstorm":0.125,"Fog":0.1,"Heat Wave":0.1},
   },
   'CA-CAL': {
     label:"Calgary", region:"North America", terrain:"Mountain", magneticField: true,
@@ -253,10 +272,10 @@ export const Globe: {[locId: string]: Location} = {
   'CL-SCL': {
     label:"Santiago", region:"South America", terrain:"Mountain",
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Santiago',
-    weatherSpring:{"Fog":0.125,"Rain":0.1,"Thunderstorm":0.05,"Cloudy":0.2, Snow: 0.01},
-    weatherSummer:{"Snow":0.125,"Rain":0.075,"Fog":0.15,"Diamond Dust":0.001,"Cloudy":0.225},
-    weatherAutumn:{"Snow":0.025,"Cloudy":0.15,"Rain":0.125,"Fog":0.125,"Heat Wave":0.01},
-    weatherWinter:{"Rain":0.075,"Fog":0.1,"Cloudy":0.175,"Heat Wave":0.075,"Thunderstorm":0.15},
+    weatherAutumn:{"Fog":0.125,"Rain":0.1,"Thunderstorm":0.05,"Cloudy":0.2, Snow: 0.01},
+    weatherWinter:{"Snow":0.125,"Rain":0.075,"Fog":0.15,"Diamond Dust":0.001,"Cloudy":0.225},
+    weatherSpring:{"Snow":0.025,"Cloudy":0.15,"Rain":0.125,"Fog":0.125,"Heat Wave":0.01},
+    weatherSummer:{"Rain":0.075,"Fog":0.1,"Cloudy":0.175,"Heat Wave":0.075,"Thunderstorm":0.15},
   },
   'CN-GUA': {
     label:"Guangzhou", region:"Asia", terrain:"Urban",
@@ -293,10 +312,10 @@ export const Globe: {[locId: string]: Location} = {
   'CO-BOG': {
     label:"Bogota", region:"South America", terrain:"Rainforest",
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Bogota',
-    weatherSpring:{"Rain":0.1,"Cloudy":0.15,"Thunderstorm":0.2,"Sunny":0.5},
-    weatherSummer:{"Thunderstorm":0.25,"Sunny":0.5,"Rain":0.05,"Snow":0.01},
-    weatherAutumn:{"Rain":0.1,"Sunny":0.5,"Heat Wave":0.05,"Thunderstorm":0.2,"Cloudy":0.1},
-    weatherWinter:{"Thunderstorm":0.25,"Heat Wave":0.2,"Rain":0.1,"Cloudy":0.1,"Sunny":0.35},
+    weatherAutumn:{"Rain":0.1,"Cloudy":0.15,"Thunderstorm":0.2,"Sunny":0.5},
+    weatherWinter:{"Thunderstorm":0.25,"Sunny":0.5,"Rain":0.05,"Snow":0.01},
+    weatherSpring:{"Rain":0.1,"Sunny":0.5,"Heat Wave":0.05,"Thunderstorm":0.2,"Cloudy":0.1},
+    weatherSummer:{"Thunderstorm":0.25,"Heat Wave":0.2,"Rain":0.1,"Cloudy":0.1,"Sunny":0.35},
   },
   'CZ-PRG': {
     label:"Prague", region: "North Europe", terrain:"Grasslands",
@@ -469,10 +488,10 @@ export const Globe: {[locId: string]: Location} = {
   'ID-CGK': {
     label:"Jakarta", region:"Pacific Islands", terrain:"Tropical",
     hemiLat: 'South', hemiLong: 'East', timezone: 'Asia/Jakarta',
-    weatherSpring:{"Cloudy":0.1,"Heat Wave":0.1,"Fog":0.15,"Thunderstorm":0.05,"Rain":0.15},
-    weatherSummer:{"Thunderstorm":0.05,"Fog":0.15,"Cloudy":0.1,"Rain":0.2},
-    weatherAutumn:{"Rain":0.15,"Fog":0.15,"Heat Wave":0.05,"Cloudy":0.1,"Thunderstorm":0.1},
-    weatherWinter:{"Rain":0.1,"Heat Wave":0.15,"Thunderstorm":0.2,"Cloudy":0.1,"Fog":0.15},
+    weatherAutumn:{"Cloudy":0.1,"Heat Wave":0.1,"Fog":0.15,"Thunderstorm":0.05,"Rain":0.15},
+    weatherWinter:{"Thunderstorm":0.05,"Fog":0.15,"Cloudy":0.1,"Rain":0.2},
+    weatherSpring:{"Rain":0.15,"Fog":0.15,"Heat Wave":0.05,"Cloudy":0.1,"Thunderstorm":0.1},
+    weatherSummer:{"Rain":0.1,"Heat Wave":0.15,"Thunderstorm":0.2,"Cloudy":0.1,"Fog":0.15},
   },
   'IE-DUB': {
     label:"Dublin", region:"North Europe", terrain:"Grasslands",
@@ -565,10 +584,10 @@ export const Globe: {[locId: string]: Location} = {
   'KE-NBO': {
     label:"Nairobi", region:"Africa / Middle East", terrain:"Grasslands",
     hemiLat: 'South', hemiLong: 'East', timezone: 'Africa/Nairobi',
-    weatherSpring:{"Thunderstorm":0.075,"Rain":0.1,"Cloudy":0.15,"Heat Wave":0.025},
-    weatherSummer:{"Thunderstorm":0.125,"Cloudy":0.2,"Heat Wave":0.1,"Rain":0.075},
-    weatherAutumn:{"Cloudy":0.175,"Heat Wave":0.025,"Rain":0.1,"Thunderstorm":0.025},
-    weatherWinter:{"Cloudy":0.2,"Rain":0.1,"Snow":0.05},
+    weatherAutumn:{"Thunderstorm":0.075,"Rain":0.1,"Cloudy":0.15,"Heat Wave":0.025},
+    weatherWinter:{"Thunderstorm":0.125,"Cloudy":0.2,"Heat Wave":0.1,"Rain":0.075},
+    weatherSpring:{"Cloudy":0.175,"Heat Wave":0.025,"Rain":0.1,"Thunderstorm":0.025},
+    weatherSummer:{"Cloudy":0.2,"Rain":0.1,"Snow":0.05},
   },
   'KR-ICN': {
     label:"Anyang-Si", region:"Asia", terrain:"Beach",
@@ -637,26 +656,26 @@ export const Globe: {[locId: string]: Location} = {
   'NZ-AKL': {
     label:"Auckland", region:"Australia / New Zealand", terrain:"Oceanic",
     hemiLat: 'South', hemiLong: 'East', timezone: 'Pacific/Auckland',
-    weatherSpring:{"Fog":0.125,"Thunderstorm":0.075,"Cloudy":0.15,"Rain":0.125},
-    weatherSummer:{"Fog":0.15,"Rain":0.075,"Snow":0.05,"Diamond Dust":0.001,"Cloudy":0.175},
-    weatherAutumn:{"Rain":0.15,"Fog":0.125,"Cloudy":0.15,"Thunderstorm":0.025},
-    weatherWinter:{"Thunderstorm":0.1,"Cloudy":0.15,"Fog":0.1,"Rain":0.1},
+    weatherAutumn:{"Fog":0.125,"Thunderstorm":0.075,"Cloudy":0.15,"Rain":0.125},
+    weatherWinter:{"Fog":0.15,"Rain":0.075,"Snow":0.05,"Diamond Dust":0.001,"Cloudy":0.175},
+    weatherSpring:{"Rain":0.15,"Fog":0.125,"Cloudy":0.15,"Thunderstorm":0.025},
+    weatherSummer:{"Thunderstorm":0.1,"Cloudy":0.15,"Fog":0.1,"Rain":0.1},
   },
   'NZ-WLG': {
     label:"Wellington", region:"Australia / New Zealand", terrain:"Oceanic",
     hemiLat: 'South', hemiLong: 'East', timezone: 'Pacific/Auckland',
-    weatherSpring:{"Fog":0.15,"Cloudy":0.125,"Thunderstorm":0.05,"Rain":0.1},
-    weatherSummer:{"Fog":0.175,"Diamond Dust":0.002,"Snow":0.075,"Cloudy":0.15,"Rain":0.075},
-    weatherAutumn:{"Cloudy":0.125,"Thunderstorm":0.025,"Rain":0.125,"Snow":0.01,"Fog":0.15},
-    weatherWinter:{"Thunderstorm":0.1,"Cloudy":0.125,"Rain":0.075,"Fog":0.125},
+    weatherAutumn:{"Fog":0.15,"Cloudy":0.125,"Thunderstorm":0.05,"Rain":0.1},
+    weatherWinter:{"Fog":0.175,"Diamond Dust":0.002,"Snow":0.075,"Cloudy":0.15,"Rain":0.075},
+    weatherSpring:{"Cloudy":0.125,"Thunderstorm":0.025,"Rain":0.125,"Snow":0.01,"Fog":0.15},
+    weatherSummer:{"Thunderstorm":0.1,"Cloudy":0.125,"Rain":0.075,"Fog":0.125},
   },
   'PE-LIM': {
     label:"Lima", region:"South America", terrain:"Mountain",
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Lima',
-    weatherSpring:{"Heat Wave":0.05,"Rain":0.2,"Thunderstorm":0.1,"Cloudy":0.2,"Fog":0.15},
-    weatherSummer:{"Snow":0.025,"Cloudy":0.225,"Thunderstorm":0.025,"Fog":0.1,"Rain":0.2},
-    weatherAutumn:{"Cloudy":0.225,"Fog":0.125,"Heat Wave":0.025,"Rain":0.15,"Thunderstorm":0.1},
-    weatherWinter:{"Heat Wave":0.125,"Fog":0.125,"Rain":0.1,"Thunderstorm":0.2,"Cloudy":0.225},
+    weatherAutumn:{"Heat Wave":0.05,"Rain":0.2,"Thunderstorm":0.1,"Cloudy":0.2,"Fog":0.15},
+    weatherWinter:{"Snow":0.025,"Cloudy":0.225,"Thunderstorm":0.025,"Fog":0.1,"Rain":0.2},
+    weatherSpring:{"Cloudy":0.225,"Fog":0.125,"Heat Wave":0.025,"Rain":0.15,"Thunderstorm":0.1},
+    weatherSummer:{"Heat Wave":0.125,"Fog":0.125,"Rain":0.1,"Thunderstorm":0.2,"Cloudy":0.225},
   },
   'PH-CEB': {
     label:"Cebu City", region:"Pacific Islands", terrain:"Beach",
@@ -741,10 +760,10 @@ export const Globe: {[locId: string]: Location} = {
   'SG-SIN': {
     label:"Singapore", region:"Pacific Islands", terrain:"Tropical",
     hemiLat: 'South', hemiLong: 'East', timezone: 'Asia/Singapore',
-    weatherSpring:{"Rain":0.15,"Thunderstorm":0.15,"Fog":0.15,"Cloudy":0.15},
-    weatherSummer:{"Heat Wave":0.2,"Rain":0.1,"Fog":0.15,"Cloudy":0.15,"Thunderstorm":0.2},
-    weatherAutumn:{"Fog":0.15,"Cloudy":0.15,"Thunderstorm":0.15,"Heat Wave":0.05,"Rain":0.15},
-    weatherWinter:{"Rain":0.2,"Thunderstorm":0.2,"Fog":0.15,"Cloudy":0.15},
+    weatherAutumn:{"Rain":0.15,"Thunderstorm":0.15,"Fog":0.15,"Cloudy":0.15},
+    weatherWinter:{"Heat Wave":0.2,"Rain":0.1,"Fog":0.15,"Cloudy":0.15,"Thunderstorm":0.2},
+    weatherSpring:{"Fog":0.15,"Cloudy":0.15,"Thunderstorm":0.15,"Heat Wave":0.05,"Rain":0.15},
+    weatherSummer:{"Rain":0.2,"Thunderstorm":0.2,"Fog":0.15,"Cloudy":0.15},
   },
   'SK-BTS': {
     label:"Bratislava", region:"North Europe", terrain:"Rural",
@@ -1277,9 +1296,9 @@ export const Globe: {[locId: string]: Location} = {
   'ZA-JNB': {
     label:"Johannesburg", region:"Africa / Middle East", terrain:"Grasslands",
     hemiLat: 'South', hemiLong: 'East', timezone: 'Africa/Johannesburg',
-    weatherSpring:{"Cloudy":0.2,"Heat Wave":0.025,"Rain":0.125,"Thunderstorm":0.025},
-    weatherSummer: {"Snow":0.075,"Rain":0.15,"Cloudy":0.2},
-    weatherAutumn:{"Rain":0.1,"Cloudy":0.2,"Heat Wave":0.05,"Thunderstorm":0.1},
-    weatherWinter:{"Thunderstorm":0.125,"Cloudy":0.2,"Rain":0.075,"Heat Wave":0.125},
+    weatherAutumn:{"Cloudy":0.2,"Heat Wave":0.025,"Rain":0.125,"Thunderstorm":0.025},
+    weatherWinter: {"Snow":0.075,"Rain":0.15,"Cloudy":0.2},
+    weatherSpring:{"Rain":0.1,"Cloudy":0.2,"Heat Wave":0.05,"Thunderstorm":0.1},
+    weatherSummer:{"Thunderstorm":0.125,"Cloudy":0.2,"Rain":0.075,"Heat Wave":0.125},
   },
 }

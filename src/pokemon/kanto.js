@@ -1308,7 +1308,8 @@ export const kanto = {
             'Safeguard', 'Endeavor', 'Wish',
         ],
         novelMoves: [[],
-            ['Sing']
+            ['Sing'],
+            ['Echoed Voice', 'Charm']
         ],
         "spAttack": 45,
         "spDefense": 25,
@@ -1332,7 +1333,7 @@ export const kanto = {
         "type1": "Normal",
         "species": "Wigglytuff",
         "pokedex": "The body is soft and rubbery. When angered, it will suck in air and inflate itself to an enormous size.",
-        "move": ["Return", "Moonblast"],
+        move: ['Return', 'Moonblast'],
         "moveTMs": [
             "Hyper Beam",
             'Solar Beam',
@@ -1366,7 +1367,8 @@ export const kanto = {
             'Safeguard', 'Endeavor', 'Wish',
         ],
         novelMoves: [[],
-            ['Sing']
+            ['Sing'],
+            ['Hyper Voice', 'Charm']
         ],
         "speed": 45,
         "eggBase": "potw-174",
@@ -1528,7 +1530,8 @@ export const kanto = {
             'Sunny Day', 'Reflect', 'Light Screen', 'Screech',
         ],
         novelMoves: [[],
-            ['Cross Poison']
+            ['Cross Poison'],
+            ['Leech Life', 'Metal Claw', 'Spore'],
         ],
         "spDefense": 55,
         "spAttack": 45,
@@ -1569,7 +1572,8 @@ export const kanto = {
             'Sunny Day', 'Reflect', 'Light Screen', 'Screech',
         ],
         novelMoves: [[],
-            ['Cross Poison']
+            ['Cross Poison'],
+            ['Leech Life', 'Metal Claw', 'Spore'],
         ],
         "spAttack": 60,
         "spDefense": 80,
@@ -1645,7 +1649,8 @@ export const kanto = {
             'Sunny Day', 'Screech',
         ],
         novelMoves: [[],
-            ['Rock Tomb']
+            ['Rock Tomb'],
+            ['Shadow Claw', 'Screech'],
         ],
         "spDefense": 45,
         "spAttack": 35,
@@ -1680,7 +1685,8 @@ export const kanto = {
             'Sandstorm', 'Sunny Day', 'Screech',
         ],
         novelMoves: [[],
-            ['Rock Slide']
+            ['Rock Slide'],
+            ['Night Slash', 'Screech'],
         ],
         "speed": 120,
         "eggBase": "potw-050",
@@ -1760,7 +1766,7 @@ export const kanto = {
     },
     "potw-054": {
         "eggGroup": ["Water 1", "Field"],
-        "move": "Hydro Pump",
+        move: ['Water Gun'],
         moveTMs: [
             'Ice Punch',
             'Dig',
@@ -1776,7 +1782,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Light Screen', 'Screech',
         ],
         novelMoves: [[],
-            ['Confusion']
+            ['Confusion'],
+            ['Water Pulse', 'Signal Beam', 'Amnesia'],
         ],
         "spDefense": 50,
         "spAttack": 65,
@@ -1793,7 +1800,6 @@ export const kanto = {
     },
     "potw-055": {
         "eggGroup": ["Water 1", "Field"],
-        "move": "Hydro Pump",
         "spAttack": 95,
         "spDefense": 80,
         "hp": 80,
@@ -1802,8 +1808,9 @@ export const kanto = {
         "type1": "Water",
         "species": "Golduck",
         "pokedex": "Often seen swimming elegantly by lake shores. It is often mistaken for the Japanese monster, Kappa.",
-        "moveTMs": [
-            "Hyper Beam",
+        move: ['Hydro Pump'],
+        moveTMs: [
+            'Hyper Beam',
             'Ice Punch',
             'Dig',
             'Bide', 'Bubble Beam', 'Mud-Slap', 'Fury Cutter', 'Dynamic Punch', 'Iron Tail', 'Icy Wind',
@@ -1818,7 +1825,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Light Screen', 'Screech',
         ],
         novelMoves: [[],
-            ['Psychic']
+            ['Psychic'],
+            ['Water Pulse', 'Signal Beam', 'Amnesia'],
         ],
         "speed": 85,
         "eggBase": "potw-054"
@@ -1964,7 +1972,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Belly Drum', 'Haze', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Icy Wind']
+            ['Icy Wind'],
+            ['Belly Drum']
         ],
         "spDefense": 40,
         "spAttack": 40,
@@ -1993,7 +2002,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Belly Drum', 'Haze', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Ice Punch']
+            ['Ice Punch'],
+            ['Rock Slide', 'Belly Drum']
         ],
         "spAttack": 50,
         "spDefense": 50,
@@ -2032,7 +2042,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Belly Drum', 'Haze', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Ice Punch']
+            ['Ice Punch'],
+            ['Superpower', 'Rock Slide', 'Belly Drum']
         ],
         "speed": 70,
         "eggBase": "potw-060"
@@ -2242,7 +2253,8 @@ export const kanto = {
             'Reflect', 'Ingrain',
         ],
         novelMoves: [[],
-            ['Knock Off']
+            ['Knock Off'],
+            ['Leech Life', 'Poison Powder']
         ],
         "spDefense": 30,
         "spAttack": 70,
@@ -2271,7 +2283,8 @@ export const kanto = {
             'Reflect', 'Ingrain',
         ],
         novelMoves: [[],
-            ['Knock Off']
+            ['Knock Off'],
+            ['Leech Life', 'Poison Powder']
         ],
         "spAttack": 85,
         "spDefense": 45,
@@ -2295,9 +2308,9 @@ export const kanto = {
         "type1": "Grass",
         "species": "Victreebel",
         "pokedex": "Said to live in huge colonies deep in jungles, although no one has ever returned from there.",
-        "move": ["Power Whip", "Poison Jab"],
-        "moveTMs": [
-            "Hyper Beam",
+        move: ['Power Whip', 'Poison Jab'],
+        moveTMs: [
+            'Hyper Beam',
             'Solar Beam',
             'Bide', 'Mega Drain', 'Leaf Storm', 'Nature Power',
             'Protect', 'Snore', 'Facade', 'Swagger', 'Mimic', 'Swords Dance',
@@ -2305,7 +2318,8 @@ export const kanto = {
             'Reflect', 'Ingrain',
         ],
         novelMoves: [[],
-            ['Knock Off']
+            ['Knock Off'],
+            ['Leaf Blade', 'Leech Life', 'Poison Powder']
         ],
         "speed": 70
     },
@@ -2658,7 +2672,8 @@ export const kanto = {
             'Reflect', 'Light Screen', 'Screech',
         ],
         novelMoves: [[],
-            ['Swift']
+            ['Swift'],
+            ['Zap Cannon', 'Facade', 'Metal Sound']
         ],
         "hp": 25,
         "attack": 35
@@ -2673,8 +2688,8 @@ export const kanto = {
         "type1": "Electric",
         "species": "Magneton",
         "pokedex": "Formed by several Magnemites linked together. They frequently appear when sunspots flare up.",
-        "move": ["Thunderbolt", "Flash Cannon"],
-        "moveTMs": [
+        move: ['Thunderbolt', 'Flash Cannon'],
+        moveTMs: [
             'Hyper Beam', 'Giga Impact',
             'Tri Attack',
             'Bide', 'Thunderbolt', 'Rollout',
@@ -2686,7 +2701,8 @@ export const kanto = {
             'Reflect', 'Light Screen', 'Screech',
         ],
         novelMoves: [[],
-            ['Electroweb', 'Swift']
+            ['Electroweb', 'Swift'],
+            ['Zap Cannon', 'Tri Attack', 'Metal Sound']
         ],
         "speed": 70,
         "eggBase": "potw-081",
@@ -2793,7 +2809,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Safeguard', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Ice Beam', 'Signal Beam']
+            ['Ice Beam', 'Signal Beam'],
+            ['Ice Shard', 'Double-Edge', 'Aqua Ring'],
         ],
         "spDefense": 45,
         "spAttack": 45,
@@ -2813,8 +2830,8 @@ export const kanto = {
         "eggBase": "potw-086",
         "eggGroup": ["Water 1", "Field"],
         "type2": "Ice",
-        "move": ["Waterfall", "Aurora Beam"],
-        "moveTMs": [
+        move: ['Waterfall', 'Aurora Beam'],
+        moveTMs: [
             "Hyper Beam",
             'Double-Edge',
             'Bide', 'Bubble Beam', 'Icy Wind',
@@ -2824,7 +2841,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Safeguard', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Ice Beam', 'Signal Beam']
+            ['Ice Beam', 'Signal Beam'],
+            ['Ice Shard', 'Double-Edge', 'Aqua Ring'],
         ],
         "spAttack": 70,
         "spDefense": 95,
@@ -3959,7 +3977,8 @@ export const kanto = {
             'Reflect', 'Light Screen', 'Safeguard', 'Power Swap', 'Guard Swap',
         ],
         novelMoves: [[],
-            ['Energy Ball']
+            ['Energy Ball'],
+            ['Light Screen', 'Reflect']
         ]
     },
     "potw-123": {

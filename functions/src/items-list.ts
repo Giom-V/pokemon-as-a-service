@@ -1144,6 +1144,18 @@ const ITEMS_MOVES: ItemList = {
     buy: 10, sell: 5,
     battle: true, daycare: false,
   },
+  [TX('tr', 'Aqua Ring')]: {
+    label: 'TR-042 Aqua Ring',
+    category: 'trs',
+    buy: 12, sell: 6,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Ingrain')]: {
+    label: 'TR-043 Ingrain',
+    category: 'trs',
+    buy: 12, sell: 6,
+    battle: true, daycare: false,
+  },
   // 'tr-Endure': {
   //   label: 'TR-0XX Endure',
   //   category: 'trs',
@@ -1159,23 +1171,11 @@ const ITEMS_MOVES: ItemList = {
   //   category: 'trs',
   //   buy: 16, sell: 8,
   // },
-  // 'tr-Ingrain': {
-  //   label: 'TR-02X Ingrain',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
   // 'tr-Imprison': {
   //   label: 'TR-028 Imprison',
   //   category: 'trs',
   //   buy: 16, sell: 8,
   // },
-  // 'tr-Wish': {
-  //   label: 'TR-029 Wish',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
-  // https://serebii.net/attackdex-sm/screech.shtml
-  // tr-Screech
   // tr-Mist
 }
 

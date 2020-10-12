@@ -164,8 +164,8 @@ export const GLOBAL_QUEST_DATE = (() => {
         legendaryDate.getUTCDate() === 2; // September 2nd
 });
 export const GLOBAL_QUESTS = [{
-        // docId: 'available',
-        docId: 'unavailable',
+        docId: 'available',
+        // docId: 'unavailable',
         dbKey: 'shinyHoOh',
         badge: 'potw-250-shiny',
         title: 'Shiny Ho-Oh Raids',

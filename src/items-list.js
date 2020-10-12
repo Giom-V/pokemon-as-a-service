@@ -1112,6 +1112,18 @@ const ITEMS_MOVES = {
         buy: 10, sell: 5,
         battle: true, daycare: false,
     },
+    [TX('tr', 'Aqua Ring')]: {
+        label: 'TR-042 Aqua Ring',
+        category: 'trs',
+        buy: 12, sell: 6,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Ingrain')]: {
+        label: 'TR-043 Ingrain',
+        category: 'trs',
+        buy: 12, sell: 6,
+        battle: true, daycare: false,
+    },
 };
 export const ITEMS = Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({}, ITEMS_POKEBALLS), ITEMS_TREASURE), ITEMS_OTHER), ITEMS_HOLD), ITEMS_BERRIES), ITEMS_BATTLE), ITEMS_MOVES);
 export const BAZAAR_OPEN = 0;

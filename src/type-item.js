@@ -198,4 +198,6 @@ export const tr_Cotton_Spore = 'tr-Cotton Spore';
 export const tr_Haze = 'tr-Haze';
 export const tr_Safeguard = 'tr-Safeguard';
 export const tr_Screech = 'tr-Screech';
+export const tr_Aqua_Ring = 'tr-Aqua Ring';
+export const tr_Ingrain = 'tr-Ingrain';
 //# sourceMappingURL=type-item.js.map
