@@ -181,26 +181,31 @@ test('Sort by move priority', t => {
   const actions: SpeedAlignedAction[] = [{
     caster: electrode,
     target: cubone,
+    targets: [cubone],
     move: {...Movepool.Counter}, // Move with a negative priority
     label: 'Your',
   }, {
     caster: electrode,
     target: cubone,
+    targets: [cubone],
     move: {...Movepool.Acid}, // Move with a neutral priority
     label: 'Your',
   }, {
     caster: cubone,
     target: electrode,
+    targets: [electrode],
     move: {...Movepool["Mirror Coat"]}, // Move with negative priority
     label: 'Your',
   }, {
     caster: cubone,
     target: electrode,
+    targets: [electrode],
     move: {...Movepool["Bone Club"]}, // Move with neutral priority
     label: 'Your',
   }, {
     caster: cubone,
     target: electrode,
+    targets: [electrode],
     move: {...Movepool["Ice Shard"]}, // Move with positive priority
     label: 'Your',
   }]
@@ -226,11 +231,13 @@ test('Sort by move priority with fainted Pokemon', t => {
   const actions: SpeedAlignedAction[] = [{
     caster: electrode,
     target: cubone,
+    targets: [cubone],
     move: undefined, // Get undefined move selection
     label: 'Your',
   }, {
     caster: cubone,
     target: electrode,
+    targets: [electrode],
     move: {...Movepool["Mirror Coat"]}, // Move with negative priority
     label: 'Your',
   }]

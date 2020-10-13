@@ -340,7 +340,25 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
           ((move.type === 'Fire' && field.weather.name === 'Rain') ? 0.5 : 1) *
           ((move.type === 'Water' && field.weather.name === 'Rain') ? 1.5 : 1) *
           ((move.type === 'Electric' && field.mudSport) ? 0.5 : 1) *
-          ((move.sound && getCondition(caster, 'Speechless')) ? 0 : 1)
+          ((move.sound && getCondition(caster, 'Speechless')) ? 0 : 1) *
+          ((move.type === 'Fighting' && caster.heldItem.name === 'Black Belt') ? 1.2 : 1) *
+          ((move.type === 'Dark' && caster.heldItem.name === 'Black Glasses') ? 1.2 : 1) *
+          ((move.type === 'Fire' && caster.heldItem.name === 'Charcoal') ? 1.2 : 1) *
+          ((move.type === 'Dragon' && caster.heldItem.name === 'Dragon Fang') ? 1.2 : 1) *
+          ((move.type === 'Rock' && caster.heldItem.name === 'Hard Stone') ? 1.2 : 1) *
+          ((move.type === 'Electric' && caster.heldItem.name === 'Magnet') ? 1.2 : 1) *
+          ((move.type === 'Steel' && caster.heldItem.name === 'Metal Coat') ? 1.2 : 1) *
+          ((move.type === 'Grass' && caster.heldItem.name === 'Miracle Seed') ? 1.2 : 1) *
+          ((move.type === 'Water' && caster.heldItem.name === 'Mystic Water') ? 1.2 : 1) *
+          ((move.type === 'Ice' && caster.heldItem.name === 'Never-Melt Ice') ? 1.2 : 1) *
+          ((move.type === 'Poison' && caster.heldItem.name === 'Poison Barb') ? 1.2 : 1) *
+          ((move.type === 'Flying' && caster.heldItem.name === 'Sharp Beak') ? 1.2 : 1) *
+          ((move.type === 'Normal' && caster.heldItem.name === 'Silk Scarf') ? 1.2 : 1) *
+          ((move.type === 'Bug' && caster.heldItem.name === 'Silver Powder') ? 1.2 : 1) *
+          ((move.type === 'Ground' && caster.heldItem.name === 'Soft Sand') ? 1.2 : 1) *
+          ((move.type === 'Ghost' && caster.heldItem.name === 'Spell Tag') ? 1.2 : 1) *
+          ((move.type === 'Psychic' && caster.heldItem.name === 'Twisted Spoon') ? 1.2 : 1) *
+          1
         if (multUnderTest > bestMult) {
           bestMove = move
           bestMult = multUnderTest
@@ -383,6 +401,7 @@ interface TurnLog extends Log {
 export interface SpeedAlignedAction {
   caster: Pokemon
   target: Pokemon
+  targets: Pokemon[]
   move: Move
   label: 'Your' | 'Opposing'
 }
@@ -402,6 +421,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
       const {move, target} = log.push(moveSelection(caster, players, opponents, 'PRIMARY', 'Your', turnCount, 0, field, options)) as MoveSelection
       speedAlignedActions.push({
         label: 'Your',
+        targets: opponents,
         caster,
         target,
         move,
@@ -412,6 +432,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
           const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, i, field, options)) as MoveSelection
           speedAlignedActions.push({
             label: 'Opposing',
+            targets: players,
             caster,
             target,
             move,
@@ -421,6 +442,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
         const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, 0, field, options)) as MoveSelection
         speedAlignedActions.push({
           label: 'Opposing',
+          targets: players,
           caster,
           target,
           move,
@@ -430,6 +452,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
       const {move, target} = log.push(moveSelection(caster, opponents, players, 'SECONDARY', 'Opposing', turnCount, 0, field, options)) as MoveSelection
       speedAlignedActions.push({
         label: 'Opposing',
+        targets: players,
         caster,
         target,
         move,
@@ -439,13 +462,20 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
 
   speedAlignedActions.sort(byPriority)
   speedAlignedActions.forEach(action => {
+    let target = action.target
+    if (action.target.currentHp === 0 || action.target.fainted) {
+      target = randomItem(
+        action.targets.filter(t => t.currentHp > 0)
+      )
+    }
+
     if (players.includes(action.caster)) {
-      log.push(attack(action.caster, action.target, action.move, field, action.label))
+      log.push(attack(action.caster, target, action.move, field, action.label))
       if (endOfGame(opponents)) {
         log.matchEnd = 'player'
       }
     } else {
-      log.push(attack(action.caster, action.target, action.move, field, action.label))
+      log.push(attack(action.caster, target, action.move, field, action.label))
       if (endOfGame(players)) {
         log.matchEnd = 'opponent'
       }
@@ -515,6 +545,8 @@ export interface ExecuteLog extends Log {
 
 export interface BattleOptions {
   opponentMoves?: number
+  startMsg?: string
+  lossMsg?: string
   victoryMsg?: string
   targetingLogic?: (turnCount: number, targets: Pokemon[]) => Pokemon
   moveLogic?: (turnCount: number, inTurnCount: number) => Move | undefined
@@ -526,6 +558,9 @@ export function execute(
   options: BattleOptions, location: Location,
 ): ExecuteLog {
   const log = newLog() as ExecuteLog
+  if (options?.startMsg) {
+    log.add(options.startMsg)
+  }
   log.playerHeldItemsConsumed = []
 
   let continueMatch = true
@@ -593,7 +628,7 @@ export function execute(
         log.result = RESULT_PLAYER_VICTORY
       } else {
         continueMatch = false
-        log.add(`All your Pokemon fainted!`)
+        log.add(options?.lossMsg || 'All your Pokemon fainted!')
         log.playerHps = players.map(player => player.currentHp / player.totalHp)
         log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
         log.result = RESULT_OPPONENT_VICTORY
