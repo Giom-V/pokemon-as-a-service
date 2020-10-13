@@ -761,7 +761,8 @@ export const kanto = {
             'Charm', 'Rain Dance', 'Reflect', 'Light Screen', 'Wish', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Iron Tail']
+            ['Iron Tail'],
+            ['Surf', 'Fly'],
         ],
         "spAttack": 50,
         "spDefense": 40,
@@ -812,7 +813,8 @@ export const kanto = {
             'Charm', 'Rain Dance', 'Reflect', 'Light Screen', 'Wish', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Iron Tail']
+            ['Iron Tail'],
+            ['Surf', 'Fly'],
         ],
         "speed": 110
     },

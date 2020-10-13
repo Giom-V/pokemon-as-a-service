@@ -624,7 +624,8 @@ export const johto: PokemonData = {
       'Tickle', 'Nasty Plot', 'Charm', 'Rain Dance', 'Light Screen', 'Wish',
     ],
     novelMoves: [[],
-      ['Iron Tail']
+      ['Iron Tail'],
+      ['Surf', 'Fly'],
     ],
     "spDefense": 35,
     "spAttack": 35,

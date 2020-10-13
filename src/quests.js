@@ -160,8 +160,8 @@ export const POKEDEX_QUESTS = [{
     }];
 export const GLOBAL_QUEST_DATE = (() => {
     const legendaryDate = new Date();
-    return legendaryDate.getUTCMonth() === 8 && // September (8)
-        legendaryDate.getUTCDate() === 2; // September 2nd
+    return legendaryDate.getUTCMonth() === 9 && // October (9)
+        legendaryDate.getUTCDate() === 14; // October 14th
 });
 export const GLOBAL_QUESTS = [{
         docId: 'available',

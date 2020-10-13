@@ -89,6 +89,10 @@ export const StatusMap: IStatusMap = {
     turnsActive: 0,
     onActivation: () => { return { msg: [] }},
     onTurnStart: (status, target, move) => {
+      if (target.status) {
+        status.turnsActive--
+        return { msg: [] }
+      }
       if (status.turnsActive > 5 || Math.random() < 0.2) {
         const index = target.conditions
           .findIndex(condition => condition.name === 'Confusion')

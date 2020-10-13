@@ -2,6 +2,7 @@ import { datastore } from "./pokemon";
 import * as P from './type-pokemon';
 const friendshipList = [
     P.Golbat, P.Chansey, P.Eevee, P.Pichu, P.Cleffa, P.Igglybuff, P.Togepi,
+    P.Azurill,
 ];
 const friendshipPokemon = {
     [P.Golbat]: {
@@ -33,6 +34,9 @@ const friendshipPokemon = {
     },
     [P.Togepi]: {
         badge: P.Togetic,
+    },
+    [P.Azurill]: {
+        badge: P.Marill
     },
 };
 function getPokemonLevel(level) {

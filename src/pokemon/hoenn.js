@@ -1668,6 +1668,7 @@ export const hoenn = {
         type1: 'Electric',
         pokedex: `PLUSLE always acts as a cheerleader for its partners. Whenever a teammate puts out a good effort in battle, this POKéMON shorts out its body to create the crackling noises of sparks to show its joy.`,
         hp: 60, attack: 50, defense: 40, spAttack: 85, spDefense: 75, speed: 95,
+        eggBase: 'potw-311', eggGroup: ['Fairy'],
         move: ['Thunderbolt'],
         moveTMs: [
             'Thunder Punch',
@@ -1697,6 +1698,7 @@ export const hoenn = {
         type1: 'Electric',
         pokedex: `MINUN is more concerned about cheering on its partners than its own safety. It shorts out the electricity in its body to create brilliant showers of sparks to cheer on its teammates.`,
         hp: 60, attack: 40, defense: 50, spAttack: 75, spDefense: 85, speed: 95,
+        eggBase: 'potw-311', eggGroup: ['Fairy'],
         move: ['Thunderbolt'],
         moveTMs: [
             'Thunder Punch',
@@ -3172,6 +3174,7 @@ export const hoenn = {
         type1: 'Psychic',
         pokedex: 'WYNAUT can always be seen with a big, happy smile on its face. Look at its tail to determine if it is angry. When angered, this POKéMON will be slapping the ground with its tail.',
         hp: 95, attack: 23, defense: 48, spAttack: 23, spDefense: 48, speed: 23,
+        levelAt: 15, levelTo: 'potw-202',
         move: 'Mirror Coat',
         moveTMs: [
             'Charm', 'Safeguard',

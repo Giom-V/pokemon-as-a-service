@@ -18,6 +18,7 @@ export interface Availability {
 
 const friendshipList: P.BadgeId[] = [
   P.Golbat, P.Chansey, P.Eevee, P.Pichu, P.Cleffa, P.Igglybuff, P.Togepi,
+  P.Azurill,
 ]
 
 const friendshipPokemon: EvolutionMap = {
@@ -49,6 +50,9 @@ const friendshipPokemon: EvolutionMap = {
   },
   [P.Togepi]: {
     badge: P.Togetic,
+  },
+  [P.Azurill]: {
+    badge: P.Marill
   },
 }
 
