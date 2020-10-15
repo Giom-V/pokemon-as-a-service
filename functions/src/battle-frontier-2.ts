@@ -1,5 +1,5 @@
 import { Log, newLog, logDamage,
-  Move, Pokemon, Field, statBuff,
+  Move, Pokemon, Field, statBuff, Prefix, MoveInput
 } from './battle/types'
 import {PokemonDoc, Type} from './pokemon/types'
 import {ItemId} from './type-item'
@@ -60,9 +60,20 @@ export const typeMultiplier = (target: Pokemon, type: Type): TypeMultiplier => {
   }
 }
 
-export function attack(
-  caster: Pokemon, target: Pokemon, move: Move,
-  field: Field, prefix: 'Your' | 'Opposing'
+function invPrefix(prefix: Prefix) {
+  return prefix === 'Your' ? 'Opposing' : 'Your'
+}
+
+function applyReflect(field: Field, prefix: Prefix) {
+  return field.sides[invPrefix(prefix)].reflect
+}
+
+function applyLightScreen(field: Field, prefix: Prefix) {
+  return field.sides[invPrefix(prefix)].lightscreen
+}
+
+export function attack(caster: Pokemon, target: Pokemon, move: Move,
+    field: Field, prefix: Prefix
 ): Log {
   const log = newLog()
   if (caster.currentHp <= 0) return log // Pokemon fainted. Exit now.
@@ -102,7 +113,12 @@ export function attack(
     log.push(casterAbility.onMoveUsed(caster, move))
   }
 
-  log.push(move.onBeforeMove(caster, target, move, field))
+  const targetPrefix = invPrefix(prefix)
+  const moveInput: MoveInput = {
+    caster, target, move, field, prefix, targetPrefix
+  }
+
+  log.push(move.onBeforeMove(moveInput))
 
   if (move.failed) return log // No-op. Exit now.
 
@@ -115,11 +131,11 @@ export function attack(
 
   let statusLog, tempStatusLog;
   if (move.power > 0 && target.status) {
-    statusLog = target.status.onTargetMove(target, caster, move)
+    statusLog = target.status.onTargetMove(moveInput)
   }
   if (move.power > 0 && target.conditions) {
     target.conditions.forEach(condition => {
-      tempStatusLog = condition.onTargetMove(target, caster, move)
+      tempStatusLog = condition.onTargetMove(moveInput)
     })
   }
 
@@ -150,11 +166,11 @@ export function attack(
     move.power /= 2 // Halve the base power of Electric-type moves
   }
 
-  if (field.reflect && move.attackKey === 'attack') {
+  if (applyReflect(field, prefix) && move.attackKey === 'attack') {
     move.power /= 2 // Halve the base power of physical attacks
   }
 
-  if (field.lightScreen && move.attackKey === 'spAttack') {
+  if (applyLightScreen(field, prefix) && move.attackKey === 'spAttack') {
     move.power /= 2 // Halve the base power of special attacks
   }
 
@@ -173,7 +189,9 @@ export function attack(
     log.push(tempStatusLog)
   }
 
-  log.push(move.onAfterMove(caster, target, move, adjustedDmg, field))
+  moveInput.damage = adjustedDmg
+
+  log.push(move.onAfterMove(moveInput))
   if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMove) {
     log.push(casterItem.onAfterCasterMove(caster, target, move, caster.heldItemConsumed, adjustedDmg))
   }
@@ -182,7 +200,7 @@ export function attack(
   }
   if (target.conditions) {
     target.conditions.forEach(condition => {
-      log.push(condition.onAfterTargetMove(caster, target, move))
+      log.push(condition.onAfterTargetMove(moveInput))
     })
   }
   if (target.currentHp <= 0) {
@@ -241,7 +259,7 @@ interface MoveSelection extends Log {
   target: Pokemon
 }
 type BattlePosition = 'PRIMARY' | 'SECONDARY'
-function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition, prefix: 'Your' | 'Opposing', turnCount: number, inTurnCount: number, field: Field, options?: BattleOptions):
+function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition, prefix: Prefix, turnCount: number, inTurnCount: number, field: Field, options?: BattleOptions):
     MoveSelection {
   if (caster.currentHp <= 0) {
     // Fainted Pokemon cannot attack!
@@ -290,8 +308,15 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
       if (supportMove.name === 'Sunny Day' && field.weather.name !== 'Heat Wave') {
         return supportMove
       }
+      if (supportMove.name !== 'Rain Dance' &&
+          supportMove.name !== 'Hail' &&
+          supportMove.name !== 'Sandstorm' &&
+          supportMove.name !== 'Sunny Day') {
+            return supportMove
+      }
     }
     if (caster.moveSecondary?.length > 0 && !(turnCount % 3) && inTurnCount === 1) {
+      console.debug(`${caster.moveSecondary[0].name} - ${caster.species} - OK`)
       // Use once every 3 turns in a second slot
       const supportMove = {...randomItem(caster.moveSecondary)} as Move
       if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
@@ -305,6 +330,12 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
       }
       if (supportMove.name === 'Sunny Day' && field.weather.name !== 'Heat Wave') {
         return supportMove
+      }
+      if (supportMove.name !== 'Rain Dance' &&
+          supportMove.name !== 'Hail' &&
+          supportMove.name !== 'Sandstorm' &&
+          supportMove.name !== 'Sunny Day') {
+            return supportMove
       }
     }
 
@@ -320,6 +351,12 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     }
     if (getCondition(caster, 'Outraged')) {
       return {...Movepool.Outrage}
+    }
+    if (getCondition(caster, 'Petal Dancing')) {
+      return {...Movepool["Petal Dance"]}
+    }
+    if (getCondition(caster, 'Thrashing')) {
+      return {...Movepool.Thrash}
     }
     if (getCondition(caster, 'Underground')) {
       return {...Movepool.Dig}
@@ -519,11 +556,29 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
   if (field.mudSport) {
     field.mudSport--
   }
-  if (field.reflect) {
-    field.reflect--
+  if (field.sides.Your.reflect) {
+    field.sides.Your.reflect--
   }
-  if (field.lightScreen) {
-    field.lightScreen--
+  if (field.sides.Opposing.reflect) {
+    field.sides.Opposing.reflect--
+  }
+  if (field.sides.Your.lightscreen) {
+    field.sides.Your.lightscreen--
+  }
+  if (field.sides.Opposing.lightscreen) {
+    field.sides.Opposing.lightscreen--
+  }
+  if (field.sides.Your.mist) {
+    field.sides.Your.mist--
+  }
+  if (field.sides.Opposing.mist) {
+    field.sides.Opposing.mist--
+  }
+  if (field.sides.Your.tailwind) {
+    field.sides.Your.tailwind--
+  }
+  if (field.sides.Opposing.tailwind) {
+    field.sides.Opposing.tailwind--
   }
 
   console.log('Turn ends')
@@ -574,10 +629,22 @@ export function execute(
   const field: Field = {
     naturePower: 'Grass',
     weather,
-    trickRoom: false,
+    trickRoom: 0,
     mudSport: 0,
-    reflect: 0,
-    lightScreen: 0,
+    sides: {
+      Your: {
+        reflect: 0,
+        lightscreen: 0,
+        mist: 0,
+        tailwind: 0,
+      },
+      Opposing: {
+        reflect: 0,
+        lightscreen: 0,
+        mist: 0,
+        tailwind: 0,
+      },
+    },
     locationTerrain: location.terrain
   }
 

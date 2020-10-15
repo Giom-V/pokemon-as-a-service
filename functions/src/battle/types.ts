@@ -48,6 +48,16 @@ export const statBuff = (counter: number) => {
 
 export type Stat = 'attack' | 'defense' | 'spAttack' | 'spDefense' | 'speed'
 
+export interface MoveInput {
+  caster: Pokemon
+  target: Pokemon
+  move: Move
+  field: Field
+  prefix: Prefix
+  targetPrefix: Prefix
+  damage?: number
+}
+
 export interface Move {
   name: string
   type: Type
@@ -59,8 +69,8 @@ export interface Move {
   failed?: boolean // Set `failed` to true if move will fail somehow
   sound?: boolean // Use with 'Throat Chop' or sound spray
   priority?: number // Can move faster
-  onBeforeMove: (caster: Pokemon, target: Pokemon, move: Move, field: Field) => Log
-  onAfterMove: (caster: Pokemon, target: Pokemon, move: Move, damage: number, field: Field) => Log
+  onBeforeMove: (input: MoveInput) => Log
+  onAfterMove: (input: MoveInput) => Log
 }
 
 export interface Item {
@@ -87,12 +97,15 @@ export type TStatus =
   'Ingrained' |
   'Outraged' |
   'Paralyzed' |
+  'Petal Dancing' |
   'Poison' |
   'Protect' |
+  'Raid' |
   'Raid Protect' |
   'Recharge' |
   'Safeguard' |
   'Speechless' |
+  'Thrashing' |
   'Underground' |
   'Underwater' |
   'InAir' |
@@ -104,8 +117,8 @@ export interface Status {
   onActivation: (battler: Pokemon) => Log
   onDeactivation: (battler: Pokemon) => Log
   onTurnStart:  (status: Status, battler: Pokemon, move: Move) => Log
-  onTargetMove: (caster: Pokemon, target: Pokemon, move: Move) => Log
-  onAfterTargetMove: (caster: Pokemon, target: Pokemon, move: Move) => Log
+  onTargetMove: (input: MoveInput) => Log
+  onAfterTargetMove: (input: MoveInput) => Log
   onTurnEnd:    (battler: Pokemon, status: Status) => Log
 }
 
@@ -119,16 +132,25 @@ export interface Ability {
   onItemUsed:    (caster: Pokemon, item: Item) => Log
 }
 
+export type Prefix = 'Your' | 'Opposing'
+
+export interface SideField {
+  reflect: number
+  lightscreen: number
+  mist: number
+  tailwind: number
+}
+
 export interface Field {
-  trickRoom: boolean
   weather: WeatherEvent
   locationTerrain: TerrainType
   terrain?: never
   naturePower: Type
   mudSport: number
-  reflect: number
-  lightScreen: number
-  mist?: number
+  trickRoom: number
+  sides: {
+    [key in Prefix]: SideField
+  }
 }
 
 export interface Log {

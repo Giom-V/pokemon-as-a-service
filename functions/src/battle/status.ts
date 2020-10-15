@@ -182,7 +182,7 @@ export const StatusMap: IStatusMap = {
     onTurnStart: nop,
     onTurnEnd: nop,
     onAfterTargetMove: nop,
-    onTargetMove: (caster, _, move) => {
+    onTargetMove: ({caster, move}) => {
       const log = newLog()
       if (move.power >= 0) {
         // Break focus
@@ -245,6 +245,40 @@ export const StatusMap: IStatusMap = {
     onTargetMove: nop,
     onDeactivation: nop,
   },
+  Thrashing: {
+    name: 'Thrashing',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: (caster, status) => {
+      if (status.turnsActive === 2 && Math.random() < 0.5 || status.turnsActive > 2) {
+        removeCondition(caster, 'Thrashing')
+        return APPLY_TEMP_STATUS(caster, StatusMap.Confusion,
+          `${caster.species} grew confused from exhaustion`)
+      }
+      return nop()
+    },
+    onAfterTargetMove: nop,
+    onTargetMove: nop,
+    onDeactivation: nop,
+  },
+  'Petal Dancing': {
+    name: 'Petal Dancing',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: (caster, status) => {
+      if (status.turnsActive === 2 && Math.random() < 0.5 || status.turnsActive > 2) {
+        removeCondition(caster, 'Petal Dancing')
+        return APPLY_TEMP_STATUS(caster, StatusMap.Confusion,
+          `${caster.species} grew confused from exhaustion`)
+      }
+      return nop()
+    },
+    onAfterTargetMove: nop,
+    onTargetMove: nop,
+    onDeactivation: nop,
+  },
   Paralyzed: {
     name: 'Paralyzed',
     turnsActive: 0,
@@ -292,7 +326,7 @@ export const StatusMap: IStatusMap = {
       removeCondition(caster, 'Protect')
       return nop()
     },
-    onTargetMove: (caster, __, move) => {
+    onTargetMove: ({caster, move}) => {
       move.failed = true // Move fails
       return {
         msg: [`${caster.species} protected itself!`]
@@ -300,6 +334,16 @@ export const StatusMap: IStatusMap = {
     },
     onAfterTargetMove: nop,
     onDeactivation: nop,
+  },
+  Raid: {
+    name: 'Raid',
+    turnsActive: 0,
+    onActivation: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onTurnStart: nop,
   },
   'Raid Protect': {
     name: 'Raid Protect',
@@ -321,8 +365,10 @@ export const StatusMap: IStatusMap = {
     },
     onTurnStart: nop,
     onTurnEnd: nop,
-    onTargetMove: (caster, _, move) => {
+    onTargetMove: (input) => {
       const log = newLog()
+      const {caster, move} = input
+
       if (move.power) {
         caster['raidProtectTurns']--
         if (move.power <= 1) {
@@ -336,8 +382,8 @@ export const StatusMap: IStatusMap = {
           const index = caster.conditions
               .findIndex(condition => condition.name === 'Raid Protect')
           caster.conditions.splice(index, 1)
-          BUFF_STAT(caster, 'defense', -1)
-          BUFF_STAT(caster, 'spDefense', -1)
+          BUFF_STAT(caster, input, 'defense', -1)
+          BUFF_STAT(caster, input, 'spDefense', -1)
           log.add(`${caster.species} lost its shield. Its defenses dropped.`)
         }
       }
@@ -379,7 +425,7 @@ export const StatusMap: IStatusMap = {
       }
       return { msg: [] }
     },
-    onAfterTargetMove: (_, target: Pokemon) => {
+    onAfterTargetMove: ({target}) => {
       const log = newLog()
       if (target.status) {
         log.push(target.status.onDeactivation(target))
@@ -419,7 +465,7 @@ export const StatusMap: IStatusMap = {
     onActivation: nop,
     onTurnStart: nop,
     onTurnEnd: nop,
-    onTargetMove: (_, __, move) => {
+    onTargetMove: ({move}) => {
       if (move.name === 'Earthquake') {
         move.power *= 2
         return { msg: [] }
@@ -436,7 +482,7 @@ export const StatusMap: IStatusMap = {
     onActivation: nop,
     onTurnStart: nop,
     onTurnEnd: nop,
-    onTargetMove: (_, __, move) => {
+    onTargetMove: ({move}) => {
       if (move.name === 'Surf') {
         move.power *= 2
         return { msg: [] }
@@ -453,7 +499,7 @@ export const StatusMap: IStatusMap = {
     onActivation: nop,
     onTurnStart: nop,
     onTurnEnd: nop,
-    onTargetMove: (_, __, move) => {
+    onTargetMove: ({move}) => {
       if (move.name === 'Thunder') {
         move.power *= 2
         return { msg: [] }
