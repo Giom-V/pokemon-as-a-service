@@ -3123,7 +3123,8 @@ export const kanto = {
             'Safeguard', 'Guard Swap',
         ],
         novelMoves: [[],
-            ['Shadow Ball']
+            ['Shadow Ball'],
+            ['Psyshock', 'Wake-Up Slap', 'Hypnosis'],
         ],
         "spDefense": 90,
         "spAttack": 43,
@@ -3165,6 +3166,7 @@ export const kanto = {
         ],
         novelMoves: [[],
             ['Shadow Ball'],
+            ['Psyshock', 'Wake-Up Slap', 'Hypnosis'],
         ],
         "speed": 67,
         "eggBase": "potw-096"
@@ -3368,7 +3370,8 @@ export const kanto = {
             'Knock Off', 'Belly Drum', 'Screech', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Rock Tomb']
+            ['Rock Tomb'],
+            ['Brick Break', 'Confide'],
         ],
         "spDefense": 50,
         "spAttack": 40,
@@ -3405,7 +3408,8 @@ export const kanto = {
             'Knock Off', 'Belly Drum', 'Screech', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Rock Slide']
+            ['Rock Slide'],
+            ['Earthquake', 'Brick Break', 'Confide'],
         ],
         "spAttack": 50,
         "spDefense": 80,
@@ -3850,7 +3854,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Haze', 'Aqua Ring', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Megahorn']
+            ['Megahorn'],
+            ['Poison Jab', 'Aqua Ring'],
         ],
         "spDefense": 50,
         "spAttack": 35,
@@ -3885,7 +3890,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Haze', 'Aqua Ring', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Megahorn']
+            ['Megahorn'],
+            ['Poison Jab', 'Aqua Ring'],
         ],
         "speed": 68
     },
@@ -3902,7 +3908,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Reflect', 'Light Screen',
         ],
         novelMoves: [[],
-            ['Thunderbolt']
+            ['Thunderbolt'],
+            ['Power Gem', 'Cosmic Power'],
         ],
         "spAttack": 70,
         "spDefense": 55,
@@ -3931,7 +3938,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Reflect', 'Light Screen',
         ],
         novelMoves: [[],
-            ['Thunderbolt']
+            ['Thunderbolt'],
+            ['Hydro Pump', 'Power Gem', 'Cosmic Power'],
         ],
         "speed": 115,
         "eggBase": "potw-120",

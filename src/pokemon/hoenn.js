@@ -915,8 +915,9 @@ export const hoenn = {
             'Charm', 'Sunny Day', 'Safeguard',
         ],
         novelMoves: [[],
-            ['Stone Edge']
-        ]
+            ['Stone Edge'],
+            ['Seed Bomb', 'Sky Uppercut', 'Safeguard', 'Bulk Up'],
+        ],
     },
     'potw-287': {
         species: 'Slakoth',
@@ -1751,7 +1752,8 @@ export const hoenn = {
             'Quick Attack',
         ],
         novelMoves: [[],
-            ['Zen Headbutt']
+            ['Zen Headbutt'],
+            ['Play Rough', 'Tail Glow'],
         ]
     },
     'potw-314': {
@@ -1783,7 +1785,8 @@ export const hoenn = {
             'Quick Attack',
         ],
         novelMoves: [[],
-            ['Thunderbolt']
+            ['Thunderbolt'],
+            ['Dazzling Gleam', 'Wish'],
         ]
     },
     'potw-315': {
@@ -2394,7 +2397,8 @@ export const hoenn = {
             'Knock Off', 'Belly Drum', 'Embargo', 'Endeavor', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['X-Scissor']
+            ['X-Scissor'],
+            ['Close Combat', 'Swords Dance'],
         ]
     },
     'potw-336': {
@@ -2402,7 +2406,7 @@ export const hoenn = {
         type1: 'Poison',
         pokedex: `SEVIPER shares a generations-long feud with ZANGOOSE. The scars on its body are evidence of vicious battles. This POKéMON attacks using its sword- edged tail.`,
         eggBase: 'potw-336', eggGroup: ['Field', 'Dragon'],
-        hp: 73, attack: 100, defense: 60, spAttack: 10, spDefense: 60, speed: 65,
+        hp: 73, attack: 100, defense: 60, spAttack: 100, spDefense: 60, speed: 65,
         move: ['Poison Tail'],
         moveTMs: [
             'Fury Cutter',
@@ -2415,7 +2419,8 @@ export const hoenn = {
             'Knock Off', 'Haze', 'Screech', 'Switcheroo',
         ],
         novelMoves: [[],
-            ['Crunch']
+            ['Crunch'],
+            ['Wring Out', 'Swords Dance'],
         ]
     },
     'potw-337': {
@@ -3166,7 +3171,8 @@ export const hoenn = {
             'Knock Off', 'Reflect', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Psycho Cut']
+            ['Psycho Cut'],
+            ['Night Slash', 'Quick Attack', 'Swords Dance'],
         ],
     },
     'potw-360': {

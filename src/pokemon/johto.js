@@ -302,7 +302,8 @@ export const johto = {
             'Knock Off', 'Charm', 'Hail', 'Sunny Day', 'Rain Dance', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Brick Break', 'Amnesia']
+            ['Brick Break', 'Amnesia'],
+            ['Shadow Claw', 'Agility'],
         ],
     },
     "potw-162": {
@@ -334,7 +335,8 @@ export const johto = {
             'Knock Off', 'Agility', 'Charm', 'Sunny Day', 'Rain Dance', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Brick Break', 'Amnesia']
+            ['Brick Break', 'Amnesia'],
+            ['Shadow Claw', 'Agility'],
         ],
     },
     "potw-163": {
@@ -784,6 +786,7 @@ export const johto = {
         ],
         novelMoves: [[],
             ['Steel Wing'],
+            ['Ominous Wind', 'Wish']
         ],
         "spDefense": 45,
         "spAttack": 70,
@@ -827,6 +830,7 @@ export const johto = {
         ],
         novelMoves: [[],
             ['Steel Wing'],
+            ['Ominous Wind', 'Wish']
         ],
         "speed": 95,
         "eggBase": "potw-177",
@@ -1883,7 +1887,8 @@ export const johto = {
             'Knock Off', 'Safeguard', 'Acupressure', 'Power Trick', 'Rock Polish',
         ],
         novelMoves: [[],
-            ['Earthquake']
+            ['Earthquake'],
+            ['Stone Edge', 'Gyro Ball', 'Power Trick'],
         ],
         "speed": 5,
         "eggBase": "potw-213"
@@ -1915,7 +1920,8 @@ export const johto = {
             'Iron Defense', 'Sunny Day', 'Rain Dance',
         ],
         novelMoves: [[],
-            ['Aerial Ace']
+            ['Aerial Ace'],
+            ['Close Combat', 'Night Slash', 'Swords Dance']
         ],
         "spAttack": 40,
         "spDefense": 95,
@@ -2041,7 +2047,8 @@ export const johto = {
             'Iron Defense', 'Sunny Day', 'Reflect', 'Light Screen', 'Guard Swap',
         ],
         novelMoves: [[],
-            ['Amnesia']
+            ['Amnesia'],
+            ['Earth Power'],
         ],
         "spDefense": 40,
         "spAttack": 70,
@@ -2073,7 +2080,8 @@ export const johto = {
             'Rock Polish',
         ],
         novelMoves: [[],
-            ['Solar Beam', 'Amnesia']
+            ['Solar Beam', 'Amnesia'],
+            ['Earth Power', 'Shell Smash'],
         ],
         "speed": 30,
         "eggBase": "potw-218",

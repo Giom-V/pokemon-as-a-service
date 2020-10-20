@@ -55,5 +55,6 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Aqua Ring' | 'Rock Polish' | 'Switcheroo' | 'Ingrain' | 'Endeavor' |
     'Mist' | 'Wish' | 'Ice Shard' | 'Quick Attack' | 'Extreme Speed' |
     'Mach Punch' | 'Scary Face' | 'Metal Sound' | 'Spore' | 'Shell Smash' |
-    'Cosmic Power' | 'Echoed Voice' | 'Growth' |
+    'Cosmic Power' | 'Echoed Voice' | 'Growth' | 'Tail Glow' | 'Seed Bomb' |
+    'Psyshock' |
     'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield'

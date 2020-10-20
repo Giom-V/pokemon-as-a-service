@@ -200,4 +200,5 @@ export const tr_Safeguard = 'tr-Safeguard';
 export const tr_Screech = 'tr-Screech';
 export const tr_Aqua_Ring = 'tr-Aqua Ring';
 export const tr_Ingrain = 'tr-Ingrain';
+export const tr_Quick_Attack = 'tr-Quick Attack';
 //# sourceMappingURL=type-item.js.map

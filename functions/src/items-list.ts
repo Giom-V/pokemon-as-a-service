@@ -1156,6 +1156,12 @@ const ITEMS_MOVES: ItemList = {
     buy: 12, sell: 6,
     battle: true, daycare: false,
   },
+  [TX('tr', 'Quick Attack')]: {
+    label: 'TR-044 Quick Attack',
+    category: 'trs',
+    buy: 12, sell: 6,
+    battle: true, daycare: false,
+  }
   // 'tr-Endure': {
   //   label: 'TR-0XX Endure',
   //   category: 'trs',

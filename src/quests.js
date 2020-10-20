@@ -168,6 +168,7 @@ export const GLOBAL_QUESTS = [{
         // docId: 'unavailable',
         dbKey: 'shinyHoOh',
         badge: 'potw-250-shiny',
+        boss: 'potw-250-shiny-var1',
         title: 'Shiny Ho-Oh Raids',
         count: 1000000,
         hint: ['A global pot of 1,000,000 Pokeballs will unlock a day of Shiny Ho-Oh raids.']
