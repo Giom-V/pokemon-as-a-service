@@ -294,7 +294,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     }
 
     // Secondary move logic
-    if (caster.moveSecondary?.length > 0 && turnCount === 0 && inTurnCount === 0) {
+    if (!getCondition(caster, 'Raid') && caster.moveSecondary?.length > 0 && turnCount === 0 && inTurnCount === 0) {
       const supportMove = {...randomItem(caster.moveSecondary)} as Move
       if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
         return supportMove
@@ -315,7 +315,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
             return supportMove
       }
     }
-    if (caster.moveSecondary?.length > 0 && !(turnCount % 3) && inTurnCount === 1) {
+    if (getCondition(caster, 'Raid') && caster.moveSecondary?.length > 0 && !(turnCount % 3) && inTurnCount === 1) {
       console.debug(`${caster.moveSecondary[0].name} - ${caster.species} - OK`)
       // Use once every 3 turns in a second slot
       const supportMove = {...randomItem(caster.moveSecondary)} as Move
