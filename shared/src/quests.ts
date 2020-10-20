@@ -26,6 +26,7 @@ export interface Quest {
 export interface GlobalQuest extends Quest {
   count: number
   dbKey: string
+  boss: P.BadgeId
 }
 
 interface Condition {
@@ -204,10 +205,11 @@ export const GLOBAL_QUEST_DATE = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'shinyHoOh',
   badge: 'potw-250-shiny',
+  boss: 'potw-250-shiny-var1' as P.BadgeId,
   title: 'Shiny Ho-Oh Raids',
   count: 1_000_000,
   hint: ['A global pot of 1,000,000 Pokeballs will unlock a day of Shiny Ho-Oh raids.']
