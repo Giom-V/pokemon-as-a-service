@@ -367,24 +367,24 @@ export const StatusMap: IStatusMap = {
     onTurnEnd: nop,
     onTargetMove: (input) => {
       const log = newLog()
-      const {caster, move} = input
+      const {target, move} = input
 
       if (move.power) {
-        caster['raidProtectTurns']--
+        target['raidProtectTurns']--
         if (move.power <= 1) {
           move.power = 0.01
         } else {
           move.power -= 0.99
         }
-        log.add(`${caster.species} partially protected itself!`)
-        log.add(`The protective shielding lost a layer, ${caster['raidProtectTurns']} remain`)
-        if (caster['raidProtectTurns'] <= 0) {
-          const index = caster.conditions
+        log.add(`${target.species} partially protected itself!`)
+        log.add(`The protective shielding lost a layer, ${target['raidProtectTurns']} remain`)
+        if (target['raidProtectTurns'] <= 0) {
+          const index = target.conditions
               .findIndex(condition => condition.name === 'Raid Protect')
-          caster.conditions.splice(index, 1)
-          BUFF_STAT(caster, input, 'defense', -1)
-          BUFF_STAT(caster, input, 'spDefense', -1)
-          log.add(`${caster.species} lost its shield. Its defenses dropped.`)
+          target.conditions.splice(index, 1)
+          BUFF_STAT(target, input, 'defense', -1)
+          BUFF_STAT(target, input, 'spDefense', -1)
+          log.add(`${target.species} lost its shield. Its defenses dropped.`)
         }
       }
       return log
