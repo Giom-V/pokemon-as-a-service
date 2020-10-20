@@ -491,7 +491,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     }
     if (raid.isPublic &&
         Date.now() - timestamp.toMillis() < 1000 * 60 * 5 &&
-        calculateNetWorth(user) > 5000) {
+        calculateNetWorth(user) > 1_000_000) {
       throw new functions.https.HttpsError('out-of-range',
         'Let someone else have a chance to join this raid first. You can join ' +
         '5 minutes after the raid was created.')
