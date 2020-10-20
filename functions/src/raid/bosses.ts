@@ -4,6 +4,7 @@ import { PokemonQuestArgs } from '../dowsing-machine.utils'
 import * as L from '../legendary-quests'
 import { ItemId } from '../type-item'
 import { Badge } from '../badge'
+import * as Q from '../quests'
 
 export interface RaidBoss {
   species: string
@@ -75,7 +76,7 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 6-Star */
   [{
-    species: `${P.Lugia}-shiny-var1`
+    species: Q.GLOBAL_QUESTS[0].boss,
   }]
 ]
 
@@ -96,44 +97,44 @@ export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
 // 1-3*
 export const regionBoss: {[key in RegionType]: RaidBoss[]} = {
   'North America': [{
-    species: `${P.Masquerain}-var1`,
+    species: `${P.Heracross}-var2`,
   }, {
-    species: `${P.Ninjask}-var1`
+    species: `${P.Xatu}-var2`
   }],
   'South America': [{
-    species: `${P.Tentacruel}-var2`
+    species: `${P.Volbeat}-var2`
   }, {
-    species: `${P.Ariados}-var2`
+    species: `${P.Illumise}-var2`
   }],
   'North Europe': [{
-    species: `${P.Tangela}-var2`,
+    species: `${P.Marowak}-var2`,
   }, {
-    species: `${P.Vileplume}-var2`
+    species: `${P.Breloom}-var2`
   }],
   'Mediterranean': [{
-    species: `${P.Corsola}-var2`
+    species: `${P.Seaking}-var2`
   }, {
-    species: `${P.Azumarill}-var1`
+    species: `${P.Shuckle}-var2`
   }],
   'Africa / Middle East': [{
-    species: `${P.Houndoom}-var1`
+    species: `${P.Absol}-var2`
   }, {
-    species: `${P.Raticate}-var1`
+    species: `${P.Furret}-var2`
   }],
   'Asia': [{
-    species: `${P.Hitmonlee}-var1`,
+    species: `${P.Hitmontop}-var1`,
   }, {
-    species: `${P.Hitmonchan}-var1`
+    species: `${P.Hypno}-var2`
   }],
   'Pacific Islands': [{
-    species: `${P.Quagsire}-var1`,
+    species: `${P.Starmie}-var2`,
   }, {
-    species: `${P.Nosepass}-var1`
+    species: `${P.Magcargo}-var2`
   }],
   'Australia / New Zealand': [{
-    species: `${P.Gligar}-var2`
+    species: `${P.Seviper}-var2`
   }, {
-    species: `${P.Qwilfish}-var2`
+    species: `${P.Zangoose}-var2`
   }],
 }
 
