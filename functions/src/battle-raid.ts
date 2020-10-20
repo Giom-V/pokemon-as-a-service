@@ -25,6 +25,7 @@ import { hasItem, awardItem, calculateNetWorth } from './users.utils';
 import { ItemId } from './type-item';
 import { timeOfDay } from './location.utils';
 import spacetime from 'spacetime'
+import { StatusMap } from './battle/status';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -619,7 +620,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
   })
 
   const data = {...Pkmn.get(opponent)} as PokemonDoc
-  const opponentPokemon = {
+  const opponentPokemon: Pokemon = {
     ...Pkmn.get(opponent),
     badge: opponent,
     fainted: false,
@@ -641,8 +642,8 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
     statBuffs: {
       attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     },
+    conditions: [StatusMap.Raid],
   }
-  opponentPokemon['raidBoss'] = true
 
   // Buff Raid Boss
   switch (rating) {
@@ -956,7 +957,11 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
         if (!user.exists) return Promise.resolve()
         const {items} = user.data()
         items[item]--
-        await transaction.update(user.ref, { items })
+        const result = ['Unknown', 'Victory', 'Loss', 'Tie']
+        await transaction.update(user.ref, {
+          items,
+          notifications: FieldValue.arrayUnion(`Raid completed - ${raid.boss} - ${result}`)
+        })
       }))
     })
   }

@@ -552,7 +552,9 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         }
       }
       if (sellerTradeNotes.html) {
-        html += sellerTradeNotes.html
+        await sellerRef.update({
+          notifications: FieldValue.arrayUnion(sellerTradeNotes.html)
+        })
       }
       if (sellerTradeNotes.itemEntry) {
         await db.collection('items-history').add(sellerTradeNotes.itemEntry)

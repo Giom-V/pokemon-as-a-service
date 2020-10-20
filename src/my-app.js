@@ -38,6 +38,8 @@ import './picker-items-dialog';
 import './picker-pokemon';
 import './picker-pokemon-dialog';
 import './stats-hexagon';
+import { Globe } from './locations-list.js';
+import { getForecasts } from './utils.js';
 // import { afterNextRender } from '@polymer/polymer/lib/utils/render-status';
 
 // Gesture events like tap and track generated from touch will not be
@@ -155,7 +157,10 @@ class MyApp extends PolymerElement {
             <app-toolbar>
               <paper-icon-button icon="my-icons:menu" drawer-toggle="drawer" id="dwr-btn"></paper-icon-button>
               <div main-title="">Pokemon of the Week</div>
+              <paper-icon-button icon="my-icons:place" id="location"></paper-icon-button>
+              <paper-icon-button icon="my-icons:notifications-none" id="notifications"></paper-icon-button>
               <paper-icon-button icon="my-icons:refresh" id="refresh"></paper-icon-button>
+              &emsp;
               <paper-button id='btn-logout' raised>Logout</paper-button>
             </app-toolbar>
           </app-header>
@@ -374,7 +379,7 @@ class MyApp extends PolymerElement {
       })
   }
 
-  rewriteUserData(data) {
+  async rewriteUserData(data) {
     if (!data) return;
     if (this.$['page-box'].updatePokemon) {
       this.$['page-box'].updatePokemon(data);
@@ -415,6 +420,63 @@ class MyApp extends PolymerElement {
     }
     if (this.$['page-quests'].updateData) {
       this.$['page-quests'].updateData(data);
+    }
+    if (data.notifications) {
+      this.$.notifications.icon = "my-icons:notifications-active"
+      this.$.notifications.onclick = () => {
+        this.$.notifications.icon = "my-icons:notifications"
+        const dialog = document.getElementById('notifications-dialog')
+        dialog.querySelector('#notifications-dialog-details').innerHTML =
+          `<ul><li>${data.notifications.join('</li><li>')}</li></ul
+            <p>
+              At this time, notifications cannot be cleared. This will be resolved
+              in a future update.
+            </p>
+          `
+        dialog.open()
+      }
+    }
+    const forecasts = await getForecasts(firebase)
+    const {forecast} = forecasts.forecasts[data.location]
+    const forecastIconMap = {
+      Cloudy: 'wb-cloudy', // image:
+      'Diamond Dust': 'flare', // image:
+      Fog: 'reorder', // icons:
+      'Heat Wave': 'whatshot', // social:
+      Rain: 'invert-colors', // icons:
+      Sandstorm: 'blur-on', // image:
+      Snow: 'ac-unit', // place:
+      Sunny: 'wb-sunny', // image:
+      Thunderstorm: 'flash-on', // image:
+    }
+    this.$.location.icon = `my-icons:${forecastIconMap[forecast]}`
+
+    this.$.location.onclick = async () => {
+      const dialog = document.getElementById('location-dialog')
+      const mylocation = Globe[data.location]
+      dialog.querySelector('#location-dialog-head').innerText = mylocation.label
+      dialog.querySelector('#location-dialog-details').innerHTML = `
+        <small>${data.location} -- ${mylocation.timezone}</small>
+        <br><br>
+        <b>Current Forecast:</b> ${forecast}<br>
+        <b>Region:</b> ${mylocation.region}</br>
+        <b>Terrain:</b> ${mylocation.terrain}</br>
+        <b>Geolocation:</b> ${mylocation.hemiLat} / ${mylocation.hemiLong}<br>
+        ${mylocation.magneticField ?
+          `<i>This area seems to have an unusually strong magnetic field.</i><br>`
+          : ''}
+        ${mylocation.mossyRock ?
+          `<i>The rocks nearby are covered in a thick moss.</i><br>`
+          : ''}
+        ${mylocation.icyRock ?
+          `<i>This rocks nearby are covered in a thick layer of ice.</i><br>`
+          : ''}
+        <p>
+          You can change your location by visiting your Trainer Card once you
+          have obtained the trasit pass.
+        </p>
+      `
+      dialog.open()
     }
   }
 

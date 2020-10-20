@@ -44,6 +44,8 @@ export interface UserDoc {
   researchLastClaim?: number // Timestamp
   // Related to private trades
   trainersTraded?: number
+  // Notifications - v1
+  notifications?: string[]
 }
 
 export interface EggDoc {
