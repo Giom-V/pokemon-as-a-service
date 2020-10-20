@@ -312,11 +312,11 @@ export const removeCondition = (target: Pokemon, status: TStatus) => {
   return
 }
 
-const applyStaticDamage = (caster: Pokemon, target: Pokemon, damage) => {
+const applyStaticDamage = (target: Pokemon, damage: number, input: MoveInput) => {
   if (getCondition(target, 'Raid Protect')) {
     const log = logDamage(target, 2) /* Hard-coded 2pt dmg */
     // Placeholder move to break a shield layer
-    log.push(getCondition(target, 'Raid Protect').onTargetMove(target, caster, {...Movepool.Acid}))
+    log.push(getCondition(target, 'Raid Protect').onTargetMove(input))
     return log
   } else {
     return logDamage(target, damage)
@@ -893,7 +893,8 @@ export const Movepool: Movepool = {
     power: 1,
     type: 'Fighting',
     priority: -5,
-    onAfterMove: ({caster, target, move}) => {
+    onAfterMove: (input) => {
+      const {caster, move, target} = input
       if (!caster.moves.lastMove) {
         return { msg: [] }
       }
@@ -910,7 +911,7 @@ export const Movepool: Movepool = {
         return { msg: ['Nothing happened'] }
       }
       caster['counterLastHp'] = caster.currentHp
-      return applyStaticDamage(caster, target, delta * 2)
+      return applyStaticDamage(target, delta * 2, input)
     },
     onBeforeMove: ({move}) => {
       move.power = 0
@@ -1218,8 +1219,9 @@ export const Movepool: Movepool = {
       move.power = 0
       return nop()
     },
-    onAfterMove: ({caster, target}) => {
-      return applyStaticDamage(caster, target, 40)
+    onAfterMove: (input) => {
+      const {target} = input
+      return applyStaticDamage(target, 40, input)
     }
   },
   'Draining Kiss': {
@@ -1246,7 +1248,7 @@ export const Movepool: Movepool = {
     power: 1.35,
     type: 'Psychic',
     onBeforeMove: ({caster, target, move}) => {
-      if (!target.status || target.status.name !== 'Asleep') {
+      if (target.status?.name !== 'Asleep') {
         move.failed = true
         return { msg: [] }
       }
@@ -1385,7 +1387,7 @@ export const Movepool: Movepool = {
     onBeforeMove: ({caster, target, move}) => {
       // Reset power
       move.power = 0
-      if (target['raid']) {
+      if (getCondition(target, 'Raid')) {
         move.failed = true
       }
       if (caster.currentHp >= target.currentHp) {
@@ -1774,7 +1776,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     onBeforeMove: ({target, move}) => {
-      if (target['raid']) {
+      if (getCondition(target, 'Raid')) {
         move.failed = true
       }
       return newLog()
@@ -2441,7 +2443,8 @@ export const Movepool: Movepool = {
     power: 1,
     type: 'Psychic',
     priority: -5,
-    onAfterMove: ({caster, target, move}) => {
+    onAfterMove: (input) => {
+      const {caster, target, move} = input
       if (!caster.moves.lastMove) {
         return { msg: [] }
       }
@@ -2458,7 +2461,7 @@ export const Movepool: Movepool = {
         return { msg: ['Nothing happened'] }
       }
       caster['mirrorCoatLastHp'] = caster.currentHp
-      return applyStaticDamage(caster, target, delta * 2)
+      return applyStaticDamage(target, delta * 2, input)
     },
     onBeforeMove: ({move}) => {
       move.power = 0
@@ -2931,6 +2934,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
+  Psyshock: {
+    name: 'Psyshock',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.1,
+    type: 'Psychic',
+    onBeforeMove: nop,
+    onAfterMove: nop,
+  },
   Psywave: {
     name: 'Psywave',
     accuracy: 1,
@@ -3303,6 +3317,17 @@ export const Movepool: Movepool = {
       }
     },
   },
+  'Seed Bomb': {
+    name: 'Seed Bomb',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.1,
+    type: 'Grass',
+    onBeforeMove: nop,
+    onAfterMove: nop,
+  },
   'Self-Destruct': {
     name: 'Self-Destruct',
     accuracy: 1,
@@ -3492,13 +3517,13 @@ export const Movepool: Movepool = {
     power: 0.85,
     type: 'Normal',
     onBeforeMove: ({target, move}) => {
-      if (target.status && target.status.name === 'Paralyzed') {
+      if (target.status?.name === 'Paralyzed') {
         move.power *= 2
       }
       return { msg: [] }
     },
     onAfterMove: ({target}) => {
-      if (target.status && target.status.name === 'Paralyzed') {
+      if (target.status?.name === 'Paralyzed') {
         target.status = undefined
         return {
           msg: [`${target.species} is no longer paralyzed!`]
@@ -3540,7 +3565,7 @@ export const Movepool: Movepool = {
     type: 'Normal',
     sound: true,
     onBeforeMove: ({caster, move}) => {
-      if (!caster.status || caster.status.name !== 'Asleep') {
+      if (caster.status?.name !== 'Asleep') {
         move.failed = true
       }
       return { msg: [] }
@@ -3795,6 +3820,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop
   },
+  'Tail Glow': {
+    name: 'Tail Glow',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spAttack', 3),
+  },
   'Take Down': {
     name: 'Take Down',
     accuracy: 1,
@@ -4008,7 +4044,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       const {target} = inp
       const msg = BUFF_STAT(inp.caster, inp, 'spAttack', 1)
-      if (target.status && target.status.name === 'Asleep') {
+      if (target.status?.name === 'Asleep') {
         target.status = undefined
         msg.add(`${target.species} woke up`)
       }
@@ -4046,13 +4082,13 @@ export const Movepool: Movepool = {
     power: 0.85,
     type: 'Fighting',
     onBeforeMove: ({target, move}) => {
-      if (target.status && target.status.name === 'Asleep') {
+      if (target.status?.name === 'Asleep') {
         move.power *= 2
       }
       return { msg: [] }
     },
     onAfterMove: ({target}) => {
-      if (target.status && target.status.name === 'Asleep') {
+      if (target.status?.name === 'Asleep') {
         target.status = undefined
         return {
           msg: [`${target.species} woke up!`]

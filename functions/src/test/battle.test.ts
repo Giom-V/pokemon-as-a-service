@@ -7,7 +7,7 @@ import { criticalHit, typeMultiplier, bySpeed, attack, turn, SpeedAlignedAction,
 import { Movepool, BUFF_STAT } from '../battle/movepool';
 import { Inventory } from '../battle/inventory';
 import { AbilityDex } from '../battle/ability';
-import { Pokemon, Field } from '../battle/types'
+import { Pokemon, Field, MoveInput, Move } from '../battle/types'
 import { Weathers } from '../battle/weather';
 import { StatusMap } from '../battle/status';
 
@@ -164,7 +164,16 @@ test('Sort by speed', t => {
 
 test('Sort by speed with stat boosts', t => {
   const cubone = {...CUBONE}
-  BUFF_STAT(cubone, 'speed', 1) // Base 20 versus Electrode's 25, now doubled
+  const moveInput: MoveInput = {
+    caster: cubone,
+    target: undefined,
+    field: undefined,
+    move: undefined,
+    prefix: 'Your',
+    targetPrefix: 'Your',
+    damage: 0,
+  }
+  BUFF_STAT(cubone, moveInput, 'speed', 1) // Base 20 versus Electrode's 25, now doubled
   const pkmn = [cubone, ELECTRODE, MAGIKARP, GOLEM]
   pkmn.sort(bySpeed)
   t.is(pkmn[0].species, 'Cubone')
@@ -255,11 +264,23 @@ test('Test attack flow - Items', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Cloudy,
-    trickRoom: false,
+    trickRoom: 0,
     mudSport: 0,
-    lightScreen: 0,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+    },
     locationTerrain: 'Bay',
-    reflect: 0,
   }
   const tackle = {...Movepool.Tackle}
   t.is(tackle.power, 0.6)
@@ -292,11 +313,23 @@ test('Test attack flow - Move effect', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Cloudy,
-    trickRoom: false,
+    trickRoom: 0,
     mudSport: 0,
-    lightScreen: 0,
     locationTerrain: 'Bay',
-    reflect: 0,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+    },
   }
   
   attack(cubone, electrode, stringShot, field, 'Your')
@@ -313,11 +346,23 @@ test('Test attack flow - No effect', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Cloudy,
-    trickRoom: false,
+    trickRoom: 0,
     mudSport: 0,
-    lightScreen: 0,
     locationTerrain: 'Bay',
-    reflect: 0,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+    },
   }
   const spark = {...Movepool.Spark}
 
@@ -332,11 +377,23 @@ test('Test attack flow - Miss', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Cloudy,
-    trickRoom: false,
+    trickRoom: 0,
     mudSport: 0,
-    lightScreen: 0,
     locationTerrain: 'Bay',
-    reflect: 0,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+    },
   }
   const noop = {...Movepool.Noop}
 
@@ -351,26 +408,48 @@ test('Stat buffing and clamps', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Cloudy,
-    trickRoom: false,
+    trickRoom: 0,
     mudSport: 0,
-    lightScreen: 0,
     locationTerrain: 'Bay',
-    reflect: 0,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+    },
   }
 
-  const log = BUFF_STAT(magikarp, 'attack', 1)
+  const placeholderInput: MoveInput = {
+    caster: magikarp,
+    target: golem,
+    field,
+    move: undefined,
+    prefix: 'Opposing',
+    targetPrefix: 'Opposing',
+    damage: 0,
+  }
+
+  const log = BUFF_STAT(magikarp, placeholderInput, 'attack', 1)
   t.is(log.msg[0], `Magikarp's attack rose`)
 
-  const log2 = BUFF_STAT(magikarp, 'attack', 3)
+  const log2 = BUFF_STAT(magikarp, placeholderInput, 'attack', 3)
   t.is(log2.msg[0], `Magikarp's attack rose dramatically`)
-  BUFF_STAT(magikarp, 'attack', 2)
+  BUFF_STAT(magikarp, placeholderInput, 'attack', 2)
   t.is(magikarp.statBuffs.attack, 6)
 
-  const log3 = BUFF_STAT(magikarp, 'attack', 3)
+  const log3 = BUFF_STAT(magikarp, placeholderInput, 'attack', 3)
   t.is(log3.msg[0], `Magikarp's attack won't go any higher!`)
 
-  BUFF_STAT(golem, 'defense', -3)
-  BUFF_STAT(golem, 'defense', -3)
+  BUFF_STAT(golem, placeholderInput, 'defense', -3)
+  BUFF_STAT(golem, placeholderInput, 'defense', -3)
   const waterfall = {...Movepool.Waterfall}
   attack(magikarp, golem, waterfall, field, 'Your')
   t.is(golem.currentHp, 0, 'Golem did not faint!')
@@ -382,11 +461,23 @@ test('Solar Beam instant', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers["Heat Wave"],
-    trickRoom: false,
+    trickRoom: 0,
     mudSport: 0,
-    lightScreen: 0,
     locationTerrain: 'Bay',
-    reflect: 0,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+    },
   }
 
   const solarBeam = {...Movepool["Solar Beam"]}
@@ -400,11 +491,23 @@ test('Weather activation', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Sandstorm,
-    trickRoom: false,
+    trickRoom: 0,
     mudSport: 0,
-    lightScreen: 0,
     locationTerrain: 'Bay',
-    reflect: 0,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+    },
   }
   field.weather.onActivation([magikarp, golem])
   t.is(golem.spDefense, 1.5, 'Golem did not get a sandstorm boost!')
@@ -416,11 +519,23 @@ test('Weather damage', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Sandstorm,
-    trickRoom: false,
+    trickRoom: 0,
     mudSport: 0,
-    lightScreen: 0,
     locationTerrain: 'Bay',
-    reflect: 0,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+    },
   }
   field.weather.onTurnEnd([magikarp, golem])
   t.is(golem.currentHp, golem.totalHp, 'Golem did took sandstorm damage!')
@@ -433,11 +548,23 @@ test('Protection', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Sunny,
-    trickRoom: false,
+    trickRoom: 0,
     mudSport: 0,
-    lightScreen: 0,
     locationTerrain: 'Bay',
-    reflect: 0,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+    },
   }
   magikarp.conditions = [{...StatusMap.Protect}]
   const log = attack(golem, magikarp, Movepool.Tackle, field, 'Your')
@@ -453,11 +580,23 @@ test('Knock Off', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Sunny,
-    trickRoom: false,
+    trickRoom: 0,
     mudSport: 0,
-    lightScreen: 0,
     locationTerrain: 'Bay',
-    reflect: 0,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+    },
   }
   const knockOffMsg = `Golem knocked off Magikarp's Amulet Coin!`
 
@@ -485,11 +624,23 @@ test('Technical Record replacement', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Sunny,
-    trickRoom: false,
+    trickRoom: 0,
     mudSport: 0,
-    lightScreen: 0,
     locationTerrain: 'Bay',
-    reflect: 0,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+    },
   }
 
   const log = turn([magikarp], [golem], field, 0)
@@ -510,11 +661,23 @@ test('Technical Record plucked', t => {
   const field: Field = {
     naturePower: 'Normal',
     weather: Weathers.Sunny,
-    trickRoom: false,
+    trickRoom: 0,
     mudSport: 0,
-    lightScreen: 0,
     locationTerrain: 'Bay',
-    reflect: 0,
+    sides: {
+      Opposing: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+      Your: {
+        lightscreen: 0,
+        mist: 0,
+        reflect: 0,
+        tailwind: 0,
+      },
+    },
   }
 
   const log = turn([magikarp], [golem], field, 0)
