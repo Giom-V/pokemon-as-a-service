@@ -423,8 +423,8 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       await db.runTransaction(async transaction => {
         const userDoc = await transaction.get(userRef)
         const {currentBadges, items} = userDoc.data()
-        const index = currentBadges.indexOf(speciesId)
-        const badge = Badge.toBadge(speciesId)
+        const index = currentBadges.indexOf(motherSpeciesId)
+        const badge = Badge.toBadge(motherSpeciesId)
         const badgeNext = (() => {
           if (typeof mother.levelTo === 'string') {
             return Badge.toBadge(mother.levelTo)
