@@ -152,6 +152,8 @@ class GlobalTradeSystem extends PolymerElement {
       </collapsible-card>
 
       <collapsible-card>
+        <!--<paper-button raised on-click="newTradeRoom" id="btn-traderoom">Create Private Trade Room</paper-button>
+        <br>-->
         <paper-button raised on-click="showHistory" id="btn-history">Query trade history</paper-button>
         <div id="gts-history">
           <h2>My Trades</h2>
@@ -760,6 +762,15 @@ class GlobalTradeSystem extends PolymerElement {
         date
       }
     })
+  }
+
+  async newTradeRoom() {
+    this.$['btn-traderoom'].disabled = true
+    const res = await firebase.functions().httpsCallable('trade_room_create')()
+    const {roomId} = res.data
+    // Just redirect
+    window.location.href = `/trade?${roomId}`
+    this.$['btn-traderoom'].disabled = false
   }
 
   async connectedCallback() {
