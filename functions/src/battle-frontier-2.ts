@@ -216,7 +216,13 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move,
 }
 
 const QUICK_CLAW_ACTIVATION_RATE = 0.2
-export function bySpeed(pkmn1: Pokemon, pkmn2: Pokemon) {
+
+interface SortablePokemon extends Pokemon {
+  field?: Field
+  prefix?: Prefix
+}
+
+export function bySpeed(pkmn1: SortablePokemon, pkmn2: SortablePokemon) {
   // Quick Claw logic
   const pkmn1QuickClawActivated =
     (pkmn1.heldItem !== undefined &&
@@ -233,11 +239,25 @@ export function bySpeed(pkmn1: Pokemon, pkmn2: Pokemon) {
     return 1
   }
 
+  const speed = (pkmn: SortablePokemon) => {
+    if (pkmn.field) {
+      return pkmn.speed *
+        statBuff(pkmn.statBuffs.speed) *
+        pkmn.field.sides[pkmn.prefix].tailwind ? 2 : 1
+    }
+    return pkmn.speed * statBuff(pkmn.statBuffs.speed)
+  }
+
   // Nominal behavior
-  const pkmn1Speed = pkmn1.speed * statBuff(pkmn1.statBuffs.speed)
-  const pkmn2Speed = pkmn2.speed * statBuff(pkmn2.statBuffs.speed)
+  const pkmn1Speed = speed(pkmn1)
+  const pkmn2Speed = speed(pkmn2)
   if (pkmn2Speed === pkmn1Speed) return Math.random() < 0.5 ? 1 : -1
-  return (pkmn2Speed || 50) - (pkmn1Speed || 50)
+  if (!pkmn1.field?.trickRoom) {
+    // Normal
+    return (pkmn2Speed || 50) - (pkmn1Speed || 50)
+  } else {
+    return (pkmn1Speed || 50) - (pkmn2Speed || 50)
+  }
 }
 
 // Sort at a higher level than just Pokemon speed. Factor the 'priority' of a move
@@ -436,8 +456,8 @@ interface TurnLog extends Log {
 }
 
 export interface SpeedAlignedAction {
-  caster: Pokemon
-  target: Pokemon
+  caster: SortablePokemon
+  target: SortablePokemon
   targets: Pokemon[]
   move: Move
   label: 'Your' | 'Opposing'
@@ -454,44 +474,57 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
 
   // Perform move selection first
   battlers.forEach(caster => {
+    caster['field'] = field
     if (players.includes(caster)) {
       const {move, target} = log.push(moveSelection(caster, players, opponents, 'PRIMARY', 'Your', turnCount, 0, field, options)) as MoveSelection
+      caster['prefix'] = 'Your'
+      target['field'] = field
+      target['prefix'] = 'Opposing'
       speedAlignedActions.push({
         label: 'Your',
         targets: opponents,
-        caster,
-        target,
+        caster: (caster as SortablePokemon),
+        target: (target as SortablePokemon),
         move,
       })
     } else if (opponents.indexOf(caster) === 0) {
       if (options && options.opponentMoves) {
         for (let i = 0; i < options.opponentMoves; i++) {
           const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, i, field, options)) as MoveSelection
+          caster['prefix'] = 'Opposing'
+          target['field'] = field
+          target['prefix'] = 'Your'
           speedAlignedActions.push({
             label: 'Opposing',
             targets: players,
-            caster,
-            target,
+            caster: (caster as SortablePokemon),
+            target: (target as SortablePokemon),
             move,
           })
         }
       } else {
         const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, 0, field, options)) as MoveSelection
+        caster['prefix'] = 'Opposing'
+        target['field'] = field
+        target['prefix'] = 'Your'
         speedAlignedActions.push({
           label: 'Opposing',
           targets: players,
-          caster,
-          target,
+          caster: (caster as SortablePokemon),
+          target: (target as SortablePokemon),
           move,
         })
       }
     } else {
       const {move, target} = log.push(moveSelection(caster, opponents, players, 'SECONDARY', 'Opposing', turnCount, 0, field, options)) as MoveSelection
+      caster['prefix'] = 'Opposing'
+      target['field'] = field
+      target['prefix'] = 'Your'
       speedAlignedActions.push({
         label: 'Opposing',
         targets: players,
-        caster,
-        target,
+        caster: (caster as SortablePokemon),
+        target: (target as SortablePokemon),
         move,
       })
     }
@@ -555,6 +588,9 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
 
   if (field.mudSport) {
     field.mudSport--
+  }
+  if (field.trickRoom) {
+    field.trickRoom--
   }
   if (field.sides.Your.reflect) {
     field.sides.Your.reflect--
