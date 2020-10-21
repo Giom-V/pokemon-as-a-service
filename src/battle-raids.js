@@ -258,7 +258,6 @@ class BattleRaids extends PolymerElement {
 
         <template is="dom-if" if="[[lastRaidDate]]">
           <small>
-          Last raid was created on {{lastRaidDateStr}}.
           You have {{wishingpiece}} wishing pieces you can use
           at any time.
           </small>
@@ -516,7 +515,6 @@ class BattleRaids extends PolymerElement {
     }
     if (data.lastRaidDate) {
       this.lastRaidDate = data.lastRaidDate
-      this.lastRaidDateStr = new Date(data.lastRaidDate).toLocaleString()
     }
 
     if (data.settings && data.settings.flagPicker3) {
@@ -600,7 +598,7 @@ class BattleRaids extends PolymerElement {
       const raidPassCount = this.$.join.querySelector('#buyRaidPassCount')
       if (!raidPassCount) return;
       if (this.passDebt === 1) {
-        raidPassCount.innerText = `Buy ${this.passDebt} raid pass`
+        raidPassCount.innerText = `Buy 1 raid pass`
       } else {
         raidPassCount.innerText = `Buy ${this.passDebt} raid passes`
       }
@@ -1048,19 +1046,9 @@ class BattleRaids extends PolymerElement {
         const cooldown = 1000 * 60 * 60 * 24 * i
 
         document.getElementById('raid-dialog-details').innerHTML =
-          `Create a ${i}-star raid?
-            You will not be able to create a new raid for another
-            ${i} day(s) unless you use a wishing piece.`
-
-        if (this.lastRaidDate) {
-          const timeDiff = Date.now() - this.lastRaidDate
-          if (timeDiff < cooldown) {
-            document.getElementById('raid-dialog-details').innerHTML =
               `Use ${i} wishing piece(s) to create a ${i}-star raid?
               <img src="${Sprite.item('wishingpiece')}" /><br>
               You have ${this.wishingpiece} in your bag.`
-          }
-        }
         
         document.getElementById('raid-dialog-button').onclick = () => {
           this.create(i)
@@ -1082,7 +1070,6 @@ class BattleRaids extends PolymerElement {
   }
 
   linkListener() {
-    console.log('Link listner')
     window.requestAnimationFrame(() => {
       this.$['raid-list-card'].querySelectorAll('a.raid').forEach(el => {
         // Add click listeners to jump into raid

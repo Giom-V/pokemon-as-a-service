@@ -191,36 +191,28 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   await db.runTransaction(async transaction => {
     // Raid pass
     const ref = db.collection('users').doc(host)
-    const user = await transaction.get(ref)
+    const userDoc = await transaction.get(ref)
+    const user = userDoc.data() as UserDoc
+    const {items} = user
 
-    const {items} = user.data()
-    const hasWishingPieces = Number.isInteger(items.wishingpiece) && items.wishingpiece >= rating
+    const hasWishingPieces = hasItem(user, 'wishingpiece', rating)
     // Check against a `lastRaidDate` field to prevent someone from
     // creating too many raids at the same time
-    if (user.data().lastRaidDate) {
-      const timeDiff = Date.now() - user.data().lastRaidDate
-      const minutes = Math.ceil((cooldown - timeDiff) / 1000 / 60) // Seconds -> minutes
+    if (user.lastRaidDate) {
+      const timeDiff = Date.now() - user.lastRaidDate
       const minCooldown = 1000 * 60 * 60 * 2 // 2 hours
       const minMinutes = Math.ceil((minCooldown - timeDiff) / 1000 / 60) // Seconds -> minutes
-      if (timeDiff < cooldown && !hasWishingPieces) {
+      if (!hasWishingPieces) {
         throw new functions.https.HttpsError('failed-precondition', 
-          `You've been raiding too much. Try again later: ${minutes} minutes difference.`)
-      } else if (timeDiff < minCooldown) {
+          `You do not have enough wishing pieces to do this.`)
+      }
+      if (timeDiff < minCooldown) {
         throw new functions.https.HttpsError('failed-precondition', 
           `You've been raiding far too much. Try again later: ${minMinutes} minutes difference.`)
-      } else if (timeDiff < cooldown && hasWishingPieces) {
-        // Wishing piece deduction behavior
-        items.wishingpiece -= rating
-      } // Else we are in the cooldown period
+      }
+      // Wishing piece deduction behavior
+      items.wishingpiece -= rating
     }
-
-    // if (items.raidpass && items.raidpass > 10) {
-    //   items.raidpass++
-    // } else if (items.raidpass) {
-    //   items.raidpass = Math.min(items.raidpass + 1, 10)
-    // } else {
-    //   items.raidpass = 1
-    // }
     const lastRaidDate = Date.now()
     await transaction.update(ref, {items, lastRaidDate})
   })
