@@ -473,7 +473,7 @@ class MyApp extends PolymerElement {
           : ''}
         <p>
           You can change your location by visiting your Trainer Card once you
-          have obtained the trasit pass.
+          have obtained the transit pass.
         </p>
       `
       dialog.open()
