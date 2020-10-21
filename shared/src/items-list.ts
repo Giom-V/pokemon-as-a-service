@@ -318,6 +318,13 @@ const ITEMS_OTHER: ItemList = {
     buy: 0, sell: 10,
     battle: true, daycare: false,
   },
+  reapercloth: {
+    label: 'Reaper Cloth',
+    category: 'items',
+    description: `A shredded piece of cloth that gives off bad vibes. A certain Pokemon seems to enjoy it, oddly enough.`,
+    buy: 0, sell: 10,
+    battle: false, daycare: false,
+  },
   carbos: {
     label: 'Carbos',
     category: 'items',

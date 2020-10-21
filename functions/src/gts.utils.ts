@@ -124,6 +124,13 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
       return item === 'deepseatooth' || item === 'deepseascale'
     }
   },
+  [P.Dusclops]: {
+    badge: P.Dusknoir,
+    name1: 'Dusclops',
+    name2: 'Dusknoir',
+    consumesItem: true,
+    valid: (item) => item === 'reapercloth',
+  },
 }
 
 // Abstract away trade evolution management

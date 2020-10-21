@@ -251,9 +251,26 @@ export const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
   }]
 }
 
+const isHalloweenish = () => {
+  const date = new Date()
+  return date.getMonth() === 9 && // October
+    date.getDate() >= 30 // October 30th/31st
+}
+
+const captureSpiritomb: L.LegendaryQuest = {
+  hints: [{
+    completed: (r) => isHalloweenish(),
+    msg: 'The souls are not restless',
+  }, {
+    completed: (r) => r.currentBadges.length >= 108,
+    msg: 'You need to have connected with 108 souls',
+  }]
+}
+
 // Additional T5 raids
 export const conditionalBosses = {
   [`${P.Deoxys_Attack}-var1`]: L.captureDeoxysAtk,
+  [`${P.Spiritomb}-var1`]: captureSpiritomb,
   // [`${P.Deoxys_Defense}-var1`]: captureDeoxys,
   // [`${P.Deoxys_Speed}-var1`]: captureDeoxys,
   // [`${P.Latias}-var1`]: captureLatias,
@@ -310,4 +327,5 @@ export const bossPrizes: {[badge: string]: ItemId[]} = {
   [`${P.Golbat}-var1`]: ['poisonbarb'],
   [`${P.Espeon}-var1`]: ['sunstone'],
   [`${P.Umbreon}-var1`]: ['moonstone'],
+  [`${P.Spiritomb}-var1`]: ['reapercloth'],
 }
