@@ -792,10 +792,10 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1.05,
+    power: 0.9,
     type: 'Electric',
     onBeforeMove: nop,
-    onAfterMove: (inp) => SpaNerf(inp.target, inp, 0.25)
+    onAfterMove: (inp) => SpaBuff(inp.caster, inp, 0.7)
   },
   'Charm': {
     name: 'Charm',
@@ -3377,6 +3377,18 @@ export const Movepool: Movepool = {
     type: 'Ghost',
     onBeforeMove: nop,
     onAfterMove: nop
+  },
+  'Shadow Sneak': {
+    name: 'Shadow Sneak',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.6,
+    type: 'Ghost',
+    priority: 1,
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   'Shell Smash': {
     name: 'Shell Smash',

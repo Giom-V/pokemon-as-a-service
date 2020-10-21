@@ -199,6 +199,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    'Shadow Ball': { type: 'Ghost'},
    'Shadow Claw': { type: 'Ghost'},
    'Shadow Punch': { type: 'Ghost'},
+   'Shadow Sneak': { type: 'Ghost'},
    'Shock Wave': { type: 'Electric'},
    'Signal Beam': { type: 'Bug'},
    'Silver Wind': { type: 'Bug'},
