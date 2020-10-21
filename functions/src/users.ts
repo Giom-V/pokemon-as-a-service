@@ -11,7 +11,7 @@ import { Globe } from './locations-list';
 const db = admin.firestore()
 require("firebase-functions/lib/logger/compat") // Log compat
 
-exports.create_user = functions.https.onCall(async (_, context) => {
+export const create_user = functions.https.onCall(async (_, context) => {
   const userId = context.auth.uid
   const email = context.auth.token.email
 
@@ -69,7 +69,7 @@ exports.create_user = functions.https.onCall(async (_, context) => {
   }
 })
 
-exports.settings = functions.https.onCall(async (data, context) => {
+export const settings = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {
     union,
@@ -158,7 +158,7 @@ exports.settings = functions.https.onCall(async (data, context) => {
   throw new functions.https.HttpsError('invalid-argument', 'That is not a valid setting');
 })
 
-exports.npc = functions.https.onCall(async (data, context) => {
+export const npc = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
 
   const doc = await db.collection('users').doc(userId).get()
@@ -177,7 +177,7 @@ exports.npc = functions.https.onCall(async (data, context) => {
   }
 });
 
-exports.user_dowsing = functions.https.onCall(async (data, context) => {
+export const user_dowsing = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
 
   const doc = await db.collection('users').doc(userId).get()
@@ -244,7 +244,7 @@ interface PokedexSet {
   lost: Set<number>
 }
 
-exports.user_pokedex = functions.https.onCall(async (data, context) => {
+export const user_pokedex = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
 
   console.log(`${userId} - Init...`)
@@ -455,7 +455,7 @@ exports.user_pokedex = functions.https.onCall(async (data, context) => {
   }
 })
 
-exports.user_adventurelog_clear = functions.https.onCall(async (data, context) => {
+export const user_adventurelog_clear = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {field} = data
   const validFields = ['battleBox', 'gts', 'itemHistory']
@@ -466,7 +466,7 @@ exports.user_adventurelog_clear = functions.https.onCall(async (data, context) =
   return {}
 })
 
-exports.user_location = functions.https.onCall(async (data, context) => {
+export const user_location = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {location} = data
   if (!Globe[location].label) {
@@ -482,5 +482,13 @@ exports.user_location = functions.https.onCall(async (data, context) => {
   // Update DB
   return await db.collection('users').doc(userId).update({
     location
+  })
+})
+
+export const notifications_clear = functions.https.onCall(async (_, context) => {
+  const userId = context.auth.uid
+
+  return await db.collection('users').doc(userId).update({
+    notifications: [],
   })
 })
