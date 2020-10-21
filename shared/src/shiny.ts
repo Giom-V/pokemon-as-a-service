@@ -8,60 +8,86 @@ function gen(min: number, max: number) {
   return arr
 }
 
-export const SHINY_LIST_KANTO = [
-  ...gen(1, 143),
-  ...gen(147, 149),
-]
+const shinyMap = {
+  kanto: {
+    wild: [
+      ...gen(1, 143),
+      ...gen(147, 149),
+    ],
+    syncable: [
+      P.Articuno, P.Zapdos, P.Moltres,
+      P.Mewtwo, P.Mew,
+    ],
+  },
+  johto: {
+    wild: [
+      ...gen(152, 242),
+      ...gen(246, 248),
+    ],
+    syncable: [
+      P.Raikou, P.Entei, P.Suicune,
+      P.Lugia, P.Ho_Oh,
+      `${P.Unown}-a`, `${P.Unown}-b`, `${P.Unown}-c`, `${P.Unown}-d`,
+      `${P.Unown}-e`, `${P.Unown}-f`, `${P.Unown}-g`, `${P.Unown}-h`,
+      `${P.Unown}-i`, `${P.Unown}-j`, `${P.Unown}-k`, `${P.Unown}-l`,
+      `${P.Unown}-m`, `${P.Unown}-n`, `${P.Unown}-o`, `${P.Unown}-p`,
+      `${P.Unown}-q`, `${P.Unown}-r`, `${P.Unown}-s`, `${P.Unown}-t`,
+      `${P.Unown}-u`, `${P.Unown}-v`, `${P.Unown}-w`, `${P.Unown}-x`,
+      `${P.Unown}-y`, `${P.Unown}-z`, `${P.Unown}-!`, `${P.Unown}-?`,
+    ],
+  },
+  hoenn: {
+    wild: [
+      ...gen(252, 376),
+      P.Castform_Sunny, P.Castform_Snowy, P.Castform_Rainy,
+      P.Latias, P.Latios, P.Deoxys,
+      P.Deoxys_Attack, P.Deoxys_Defense, P.Deoxys_Speed,
+    ],
+    syncable: [
+      `${P.Spinda}-a`,
+      `${P.Spinda}-b`,
+      `${P.Spinda}-c`,
+      `${P.Spinda}-d`,
+    ],
+  },
+  sinnoh: {
+    wild: [],
+    syncable: [
+      P.Spiritomb, P.Dusknoir,
+    ]
+  },
+}
 
-export const SHINY_LIST_JOHTO = [
-  ...gen(152, 200),
-  ...gen(202, 242),
-  ...gen(246, 248),
-]
-
-export const SHINY_LIST_HOENN = [
-  ...gen(252, 376),
-  P.Castform_Sunny, P.Castform_Snowy, P.Castform_Rainy,
-  P.Latias, P.Latios, P.Deoxys,
-  P.Deoxys_Attack, P.Deoxys_Defense, P.Deoxys_Speed,
-]
+export const SHINY_LIST_KANTO = shinyMap.kanto.wild
+export const SHINY_LIST_JOHTO = shinyMap.johto.wild
+export const SHINY_LIST_HOENN = shinyMap.hoenn.wild
+export const SHINY_LIST_SINNOH = shinyMap.sinnoh.wild
 
 // Generally available shiny Pokemon, for encounters and eggs and such
 export const SHINY_LIST = [
   ...SHINY_LIST_KANTO,
   ...SHINY_LIST_JOHTO,
   ...SHINY_LIST_HOENN,
+  ...SHINY_LIST_SINNOH,
 ]
 
 // Additionally available shiny Pokemon in other situations
 // Need to be marked to show up in the Pokedex
 // Also used for syncing to Teams badges
-export const SHINY_KANTO_EXTRA = [
-  P.Articuno, P.Zapdos, P.Moltres,
-  P.Mewtwo, P.Mew,
-]
-
-export const SHINY_JOHTO_EXTRA = [
-  P.Raikou, P.Entei, P.Suicune,
-  P.Lugia, P.Ho_Oh,
-  `${P.Unown}-a`,
-  //'potw-249', 'potw-250', 'potw-251',
-]
-
-export const SHINY_HOENN_EXTRA = [
-  `${P.Spinda}-a`,
-  `${P.Spinda}-b`,
-  `${P.Spinda}-c`,
-  `${P.Spinda}-d`,
-]
+export const SHINY_KANTO_EXTRA = shinyMap.kanto.syncable
+export const SHINY_JOHTO_EXTRA = shinyMap.johto.syncable
+export const SHINY_HOENN_EXTRA = shinyMap.hoenn.syncable
+export const SHINY_SINNOH_EXTRA = shinyMap.sinnoh.syncable
 
 export const SHINY_KANTO = SHINY_LIST_KANTO.length + SHINY_KANTO_EXTRA.length
 export const SHINY_JOHTO = SHINY_LIST_JOHTO.length + SHINY_JOHTO_EXTRA.length
 export const SHINY_HOENN = SHINY_LIST_HOENN.length + SHINY_HOENN_EXTRA.length
+export const SHINY_SINNOH = SHINY_LIST_SINNOH.length + SHINY_SINNOH_EXTRA.length
 
 export const SHINY_LIST_ALL = [
   ...SHINY_LIST,
   ...SHINY_KANTO_EXTRA,
   ...SHINY_JOHTO_EXTRA,
   ...SHINY_HOENN_EXTRA,
+  ...SHINY_SINNOH_EXTRA,
 ]

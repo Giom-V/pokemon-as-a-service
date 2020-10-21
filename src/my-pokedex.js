@@ -13,7 +13,7 @@ import './shared-styles.js';
 import { Badge } from './badge.js';
 import { openPokedex, ObjectEntries } from './utils.js';
 import * as Sprite from './sprites.js';
-import { SHINY_KANTO, SHINY_JOHTO, SHINY_HOENN, SHINY_LIST_ALL } from './shiny';
+import { SHINY_KANTO, SHINY_JOHTO, SHINY_HOENN, SHINY_SINNOH, SHINY_LIST_ALL } from './shiny';
 import * as Pkmn from './pokemon';
 
 const RANGE = [
@@ -103,6 +103,13 @@ class MyPokedex extends PolymerElement {
         </paper-radio-group>
 
         <div id="dex-standard">
+          <!--<p>
+            <a href="/pokedex#kanto-pokemon">Kanto</a> &emsp;
+            <a href="/pokedex#johto-pokemon">Johto</a> &emsp;
+            <a href="/pokedex#hoenn-pokemon">Hoenn</a> &emsp;
+            <a href="/pokedex#sinnoh-pokemon">Sinnoh</a> &emsp;
+          </p>-->
+
           <p><b>Kanto Pokedex:</b>
             <span id="count-kanto">?</span> /
             <span id="total-kanto"></span>
@@ -125,6 +132,14 @@ class MyPokedex extends PolymerElement {
           </p>
           <div id='hoenn-pokemon'>
             Collecting data from Professor Birch...
+          </div>
+          
+          <p><b>Sinnoh Pokedex:</b>
+            <span id="count-sinnoh">?</span> /
+            <span id="total-sinnoh"></span>
+          </p>
+          <div id='sinnoh-pokemon'>
+            Collecting data from Professor Rowan...
           </div>
         </div>
         
@@ -228,6 +243,17 @@ class MyPokedex extends PolymerElement {
     for (const badge of hoennSet) {
       this.unlockPokedexEntry('hoenn', Badge.toSimpleString(badge))
     }
+
+    const sinnohSet = this.getRegionalSet(pokemonList, RANGE[4])
+    console.log(sinnohSet)
+    this.$['count-sinnoh'].innerText = sinnohSet.size
+    this.$['total-sinnoh'].innerText = TOTAL[3]
+    if (sinnohSet.size === TOTAL[3]) {
+      this.$['count-sinnoh'].innerText += ' 🎉'
+    }
+    for (const badge of sinnohSet) {
+      this.unlockPokedexEntry('sinnoh', Badge.toSimpleString(badge))
+    }
   }
 
   updatePokemonFormDisplay(currentBadges) {
@@ -286,6 +312,7 @@ class MyPokedex extends PolymerElement {
             this.$['total-kanto'].innerText = SHINY_KANTO
             this.$['total-johto'].innerText = SHINY_JOHTO
             this.$['total-hoenn'].innerText = SHINY_HOENN
+            this.$['total-sinnoh'].innerText = SHINY_SINNOH
             this.$[`card`].querySelector(`#badge-${badge} img`).src =
                 Sprite.pkmn(`potw-${id}-shiny`)
           })
@@ -323,6 +350,7 @@ class MyPokedex extends PolymerElement {
         this.$['total-kanto'].innerText = TOTAL[1]
         this.$['total-johto'].innerText = TOTAL[2]
         this.$['total-hoenn'].innerText = TOTAL[3]
+        this.$['total-sinnoh'].innerText = TOTAL[4]
         SHINY_LIST_ALL.forEach(badgeId => {
           const badge = Badge.toBadge(badgeId)
           const id = badge.id.toString().padStart(3, '0')
@@ -477,6 +505,7 @@ class MyPokedex extends PolymerElement {
     this.generatePokedexBadges('kanto', RANGE[1])
     this.generatePokedexBadges('johto', RANGE[2])
     this.generatePokedexBadges('hoenn', RANGE[3])
+    this.generatePokedexBadges('sinnoh', RANGE[4])
     this.generateUnownBadges()
     this.generateVariantsBadges()
     this.readPokedex()
