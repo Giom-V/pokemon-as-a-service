@@ -244,7 +244,7 @@ export const captureRegisteel: LegendaryQuest = {
     },
     {
       completed: (r) => r.location.forecast === 'Thunderstorm' && r.location.registeel,
-      msg: 'You must find the hidden temple in a location where as the storm cracks and flashes.'
+      msg: 'You must find the hidden temple in a location where the sky cracks and flashes.'
     }
   ]
 }
