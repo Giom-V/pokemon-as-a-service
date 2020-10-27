@@ -291,10 +291,13 @@ class MyQuests extends PolymerElement {
 
   async updateData(data) {
     this.userData = data
-    const {hiddenItemsFound, researchCurrent, items} = data
+    const {hiddenItemsFound, researchCurrent, items, location} = data
+    const locationList = await getForecasts(firebase)
+    const userLocation = Globe[location]
+    userLocation.forecast = locationList.forecasts[location].forecast
     this.questArgs = {
       userJoinedDate: data.lastPokeball,
-      // location: locationDoc, // No way to reliably get secret location data
+      location: userLocation, // No way to reliably get secret location data
       currentBadges: data.currentBadges,
       items: data.items,
       hiddenItemsFound: data.hiddenItemsFound,
