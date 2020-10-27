@@ -2372,21 +2372,12 @@ export const Movepool: Movepool = {
     type: 'Normal',
     onBeforeMove: (input) => {
       const {caster, move} = input
-      const newmove = randomItem(Object.values(Movepool)) as Move
-      move.name = newmove.name
-      move.accuracy = newmove.accuracy
-      move.attackKey = newmove.attackKey
-      move.defenseKey = newmove.defenseKey
-      move.criticalHit = newmove.criticalHit
-      move.power = newmove.power
-      move.type = newmove.type
-      move.onAfterMove = newmove.onAfterMove
-      return {
-        msg: [
-          `${caster.species} wagged its fingers`,
-          ...newmove.onBeforeMove(input).msg
-        ]
-      }
+      const log = newLog()
+      const newMove = randomItem(Object.values(Movepool)) as Move
+      Object.assign(move, newMove)
+      log.add(`${caster.species} wagged its fingers`)
+      log.push(newMove.onBeforeMove(input))
+      return log
     },
     onAfterMove: nop,
   },
@@ -4030,6 +4021,26 @@ export const Movepool: Movepool = {
         return APPLY_STATUS(target, StatusMap.Paralyzed,
             `${target.species} was paralyzed, it may be unable to move!`);
       }
+    }
+  },
+  'Trick Room': {
+    name: 'Trick Room',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: ({field}) => {
+      const log = newLog()
+      if (field.trickRoom) {
+        field.trickRoom = 0
+      } else {
+        field.trickRoom = 5
+      }
+      log.add('The dimensions have been warped')
+      return log
     }
   },
   'Triple Kick': {
