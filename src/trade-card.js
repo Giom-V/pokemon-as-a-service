@@ -12,6 +12,7 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 
 import './shared-styles.js';
 import {Badge} from './badge';
+import {ITEMS} from './items-list.js';
 import * as Sprite from './sprites'
 
 const BG_COLOR = [
