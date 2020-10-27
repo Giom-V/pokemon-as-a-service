@@ -14,6 +14,7 @@ import '@polymer/paper-dialog/paper-dialog.js';
 import '@polymer/paper-listbox/paper-listbox.js';
 import '@polymer/paper-item/paper-item.js';
 import './collapsible-card'
+import * as Sprite from './sprites.js'
 
 import './shared-styles.js';
 import './trade-card.js';
@@ -65,11 +66,13 @@ class TradeRoom extends PolymerElement {
         <item-picker id="bag"></item-picker>
 
         <br>
+        <b>My Offer</b>
+        <br>
         <img id="selectedPokemon" />
         <img id="selectedItem" />
         <br>
 
-        <paper-button raised>Confirm</paper-button>
+        <paper-button raised id="btn-confirm" on-tap="confirm" disabled>Confirm</paper-button>
       </div>
 
       <div class="card">
@@ -77,8 +80,8 @@ class TradeRoom extends PolymerElement {
         <br>
         <div id="ldap-hidden"></div>
         <br>
-        <img id="selectedPokemon" />
-        <img id="selectedItem" />
+        <img id="ldap-pokemon" />
+        <img id="ldap-item" />
         <br>
 
         <span id="ldap-confirmed"></span>
@@ -142,8 +145,24 @@ class TradeRoom extends PolymerElement {
     // Get a 'role'
   }
 
-  updateMsg() {
-    // Update msg
+  async updateMsg() {
+    if (!this.elPokemon.selected) return
+
+    this.$['btn-confirm'].disabled = false
+    const species = this.elPokemon.selected
+    const item = this.elBag.selected
+    this.$.selectedPokemon.src = Sprite.pkmn(species)
+    if (item) {
+      this.$.selectedItem.src = Sprite.item(item)
+    }
+
+    try {
+      await firebase.functions().httpsCallable('trade_offer')({
+        species, item, roomId: this.roomId,
+      })
+    } catch (e) {
+      alert(e)
+    }
   }
 
   async connectedCallback() {

@@ -185,6 +185,7 @@ class MyApp extends PolymerElement {
             <dowsing-machine name="dowsing"></dowsing-machine>
             <day-care id="page-day-care" name="daycare"></day-care>
             <my-quests id="page-quests" name="quests"></my-quests>
+            <trade-room id="page-trade-room" name="trade"></my-quests>
             <my-view404 name="view404"></my-view404>
           </iron-pages>
         </app-header-layout>
@@ -240,6 +241,7 @@ class MyApp extends PolymerElement {
         'daycare',
         'raids',
         'quests',
+        'trade',
       ].indexOf(page) !== -1) {
       this.page = page;
     } else if (!page.includes('__')) {
@@ -316,6 +318,9 @@ class MyApp extends PolymerElement {
         break;
       case 'quests':
         import('./my-quests.js');
+        break;
+      case 'trade':
+        import('./trade-room.js');
         break;
       case 'view404':
         import('./my-view404.js');
@@ -420,6 +425,9 @@ class MyApp extends PolymerElement {
     }
     if (this.$['page-quests'].updateData) {
       this.$['page-quests'].updateData(data);
+    }
+    if (this.$['page-trade-room'].updateData) {
+      this.$['page-trade-room'].updateData(data);
     }
     if (data.notifications) {
       this.$.notifications.icon = "my-icons:notifications-active"
