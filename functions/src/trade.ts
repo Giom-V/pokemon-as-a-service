@@ -113,9 +113,11 @@ export const trade_offer = functions.https.onCall(async (data, context) => {
   if (room.host.id === userId) {
     room.host.offerSpecies = species
     room.host.offerItem = item
+    room.host.offerConfirmed = false
   } else if (room.player.id === userId) {
     room.player.offerSpecies = species
     room.player.offerItem = item
+    room.player.offerConfirmed = false
   } else {
     throw new functions.https.HttpsError('failed-precondition', 'Who are you?')
   }
