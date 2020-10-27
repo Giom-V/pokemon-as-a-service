@@ -262,7 +262,11 @@ async function listMajors(auth) {
 }
 
 // Run every day roughly
-exports.admin_sync_cron = functions.pubsub.schedule('0 */23 * * *').onRun(async (_) => {
+const adminSyncCron = {
+  timeoutSeconds: 360,
+  memory: '1GB'
+} as RuntimeOptions
+exports.admin_sync_cron = functions.runWith(adminSyncCron).pubsub.schedule('0 */23 * * *').onRun(async (_) => {
   try {
     await authorize(require('./sheets-credentials.json'), listMajors);
   } catch (e) {
