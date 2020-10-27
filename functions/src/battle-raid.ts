@@ -910,7 +910,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
         throw new functions.https.HttpsError('invalid-argument',
           'How did you get to this point? I am very confused.')
       }
-      await transaction.update(doc.ref, {state: COMPLETED})
+      await transaction.update(doc.ref, {state: COMPLETED, log: ''})
     })
   } catch (e) {
     console.error(`${raidId} - Cannot mark as completed: ${e}`)
@@ -1300,6 +1300,24 @@ export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun
       })
     }))
     await doc.ref.update({state: EXPIRED})
+  }
+
+  const stalledRaids = await db.collection('raids')
+    .where('state', '==', COMPLETED)
+    .where('log', '==', '') // Empty string
+    .get()
+  for (const doc of stalledRaids.docs) {
+    const raid = doc.data() as DbRaid
+    // Reset them
+    await doc.ref.update({
+      state: CREATED,
+      timestamp: FieldValue.serverTimestamp(),
+    })
+    await db.collection('users').doc(raid.host).update({
+      notifications: FieldValue.arrayUnion(
+        `Your ${raid.boss} raid was automatically reset after getting stuck somehow.`
+      ),
+    })
   }
 
   const publicRaids = await db.collection('raids').doc('_public').get()
