@@ -324,6 +324,7 @@ export const SupportMoves: MoveId[] = [
    'Tickle',
    'Toxic Thread',
    'Transform',
+   'Trick Room',
    'Will-O-Wisp',
    'Wish',
 ]
