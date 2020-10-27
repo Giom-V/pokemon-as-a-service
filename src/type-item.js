@@ -41,6 +41,7 @@ export const everstone = 'everstone';
 export const prismscale = 'prismscale';
 export const deepseatooth = 'deepseatooth';
 export const deepseascale = 'deepseascale';
+export const reapercloth = 'reapercloth';
 export const carbos = 'carbos';
 export const protein = 'protein';
 export const iron = 'iron';

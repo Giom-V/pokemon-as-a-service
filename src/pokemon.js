@@ -3,7 +3,8 @@ import { MoveTypeMap, SupportMoves } from "./type-move-meta";
 import { kanto } from "./pokemon/kanto";
 import { johto } from "./pokemon/johto";
 import { hoenn } from "./pokemon/hoenn";
-export const datastore = Object.assign(Object.assign(Object.assign({}, kanto), johto), hoenn);
+import { sinnoh } from "./pokemon/sinnoh";
+export const datastore = Object.assign(Object.assign(Object.assign(Object.assign({}, kanto), johto), hoenn), sinnoh);
 export const get = (id) => {
     const badge = Badge.toBadge(id.trim());
     const simpleId = Badge.toSimpleString(id.trim());
@@ -17,6 +18,8 @@ export const get = (id) => {
         }
         return Object.assign({}, datastore[lookupId]);
     })();
+    if (!baseDoc)
+        return undefined;
     // Now we are guaranteeing baseDoc.move is an array
     baseDoc.move = [...(Array.isArray(baseDoc.move) ? [...baseDoc.move] : [baseDoc.move])];
     baseDoc.moveSupport = []; // Reset

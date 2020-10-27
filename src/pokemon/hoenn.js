@@ -3053,7 +3053,7 @@ export const hoenn = {
         species: 'Dusclops',
         type1: 'Ghost',
         pokedex: `DUSCLOPS's body is completely hollow - there is nothing at all inside. It is said that its body is like a black hole. This POKéMON will absorb anything into its body, but nothing will ever come back out.`,
-        eggBase: 'potw-355', eggGroup: 'Amorphous',
+        eggBase: 'potw-355', eggGroup: 'Amorphous', levelTo: 'potw-477',
         hp: 40, attack: 70, defense: 130, spAttack: 60, spDefense: 130, speed: 25,
         move: ['Shadow Ball'],
         moveTMs: [

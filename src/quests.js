@@ -164,8 +164,8 @@ export const GLOBAL_QUEST_DATE = (() => {
         legendaryDate.getUTCDate() === 14; // October 14th
 });
 export const GLOBAL_QUESTS = [{
-        docId: 'available',
-        // docId: 'unavailable',
+        // docId: 'available',
+        docId: 'unavailable',
         dbKey: 'shinyHoOh',
         badge: 'potw-250-shiny',
         boss: 'potw-250-shiny-var1',
