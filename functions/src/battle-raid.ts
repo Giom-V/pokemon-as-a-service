@@ -1315,7 +1315,7 @@ export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun
     })
     await db.collection('users').doc(raid.host).update({
       notifications: FieldValue.arrayUnion(
-        `Your ${raid.boss} raid was automatically reset after getting stuck somehow.`
+        `Your ${Badge.toLabel(raid.boss)} raid was automatically reset after getting stuck somehow.`
       ),
     })
   }
