@@ -1048,7 +1048,9 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     return {
       match,
       species,
-      opponent
+      heldItems,
+      opponent,
+      oppoHeldItems,
       // No prize, no record
     }
   }
@@ -1173,7 +1175,9 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   return {
     match,
     species,
+    heldItems,
     opponent,
+    oppoHeldItems,
     // {label: 'redorb'} => 'redorb' OR 'pokeball'
     prize: returnedPrize,
     record
