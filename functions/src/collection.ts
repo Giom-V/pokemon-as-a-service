@@ -14,6 +14,7 @@ import { accomodateResearch } from './research-quests';
 import { ItemId } from './type-item';
 import { getLocation } from './location';
 import { ITEMS } from './items-list';
+import { awardItem, calculateNetWorth } from './users.utils';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -94,7 +95,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     throw new functions.https.HttpsError('invalid-argument',
       `Category of Pokemon ${pokeball} is invalid`);
   }
-  const {selectedPokemon, holdItem} = await db.runTransaction(async (transaction) => {
+  const {selectedPokemon, holdItem, userWorth} = await db.runTransaction(async (transaction) => {
     const doc = await transaction.get(db.collection('users').doc(userId))
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument',
@@ -185,14 +186,14 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         holdItem = undefined
       }
     }
-  
+ 
+    
     // Add to bag
     if (holdItem) {
-      // Hold item!
-      if (items[holdItem]) {
-        items[holdItem]++
-      } else {
-        items[holdItem] = 1
+      if (items[holdItem] && items[holdItem] < 1_000) {
+        awardItem(user, holdItem as ItemId)
+      } else if (!items[holdItem]) {
+        awardItem(user, holdItem as ItemId)
       }
     }
  
@@ -203,7 +204,8 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       items,
       researchCurrent,
     })
-    return {selectedPokemon, holdItem}
+    const userWorth = calculateNetWorth(user)
+    return {selectedPokemon, holdItem, userWorth}
   })
   
   const url = Sprite.pkmn(selectedPokemon)
@@ -218,6 +220,16 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
   const pokedex = `${details.species}'s information was added to the Pokedex:<br>
     <em>${details.pokedex}</em>
     `
+
+  if (userWorth > 1_000_000) {
+    // Are there certain players who are catching too much via scripts?
+    // This may result in database transactions failing elsewhere due to
+    // contention.
+    await Utils.delay(1000) // Add a second to each function call
+    // Hopefully this will be sufficient in creating enough of a buffer
+    // to allow database events elsewhere to proceed.
+  }
+
   return {
     html, pokedex, selectedPokemon, duplicates, holdItem
   }
@@ -273,6 +285,7 @@ const RELEASE_GREAT = [ 'potw-002', 'potw-005', 'potw-008', 'potw-011', 'potw-01
   P.Claydol, P.Cradily, P.Armaldo, P.Milotic, P.Banette,
   P.Dusclops, P.Tropius, P.Chimecho, P.Absol, P.Glalie,
   P.Sealeo, P.Relicanth, P.Shelgon, P.Metang,
+  P.Spiritomb, P.Dusknoir,
 ]
 
 const RELEASE_DEADLINE = 1000 * 60 * 60 // 1 Hour
