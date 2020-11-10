@@ -882,7 +882,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Grass',
     onBeforeMove: nop,
-    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'speed', -2)
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -2)
   },
   Counter: {
     name: 'Counter',
