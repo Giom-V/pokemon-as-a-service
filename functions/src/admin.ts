@@ -82,6 +82,7 @@ async function listMajors(auth) {
     'potw-201-y',
     'potw-201-z',
     'potw-201-%3F',
+    'potw-201-%3F-shiny',
     'potw-201-!',
     'potw-327-a',
     'potw-327-b',
@@ -93,6 +94,7 @@ async function listMajors(auth) {
     'potw-386-attack',
     'potw-386-defense',
     'potw-386-speed',
+    P.Spiritomb,
     ...SHINY_LIST_ALL.map(simple => `${simple}-shiny`)
   ]
   for (let i = 1; i <= 386; i++) {
