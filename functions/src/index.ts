@@ -76,7 +76,7 @@ exports.daycare = daycare.daycare
 const assistant = require('./assistant')
 exports.assistantFulfillment = assistant.fulfillment
 
-const users = require('./users')
+import * as users from './users'
 exports.create_user = users.create_user
 exports.settings = users.settings
 exports.npc = users.npc
@@ -84,6 +84,7 @@ exports.user_dowsing = users.user_dowsing
 exports.user_pokedex = users.user_pokedex
 exports.user_adventurelog_clear = users.user_adventurelog_clear
 exports.user_location = users.user_location
+export const notifications_clear = users.notifications_clear
 
 const raid = require('./battle-raid')
 exports.raid_create = raid.raid_create
@@ -101,3 +102,8 @@ exports.raid_tank = raid.raid_tank
 import * as research from './research-quests'
 export const research_claim = research.research_claim
 export const research_get = research.research_get
+
+import * as trade from './trade'
+export const trade_room_create = trade.trade_room_create
+export const trade_offer = trade.trade_offer
+export const trade_close = trade.trade_close

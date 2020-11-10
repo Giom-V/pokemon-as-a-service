@@ -429,7 +429,7 @@ class MyApp extends PolymerElement {
     if (this.$['page-trade-room'].updateData) {
       this.$['page-trade-room'].updateData(data);
     }
-    if (data.notifications) {
+    if (data.notifications?.length) {
       this.$.notifications.icon = "my-icons:notifications-active"
       this.$.notifications.onclick = () => {
         this.$.notifications.icon = "my-icons:notifications"
