@@ -1,13 +1,13 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { ItemEntry } from './items'
-import { Badge } from './badge'
+import { Badge, pokemonForms } from './badge'
 import { UserDoc } from './db-types';
 import { randomItem } from './utils';
 import * as Pkmn from './pokemon'
 import { tradeEvolutionsMap, ItemBasedFunction, trainerVerify, swap } from './gts.utils';
 import { ITEMS } from './items-list';
-import { ItemId } from './type-item';
+import { ItemId, pokeball } from './type-item';
 import { BadgeId } from './type-pokemon';
 import * as P from './type-pokemon'
 import { hasItem } from './users.utils';
@@ -289,6 +289,14 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
   if (!Pkmn.get(lookingForId)) {
     console.error('Looking for error')
     throw new functions.https.HttpsError('invalid-argument', `Pokemon ${lookingForId} does not exist`)
+  }
+
+  if (!pokemonForms.includes(Badge.toBadge(speciesId).form)) {
+    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${speciesId} cannot exist`)
+  }
+
+  if (!pokemonForms.includes(Badge.toBadge(lookingForId).form)) {
+    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${lookingForId} cannot exist`)
   }
 
   if (heldItem && !ITEMS[heldItem]) {
@@ -592,8 +600,17 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         user2: userId,
       })
 
-      await updateAdventureLog(transaction, tradeId, sellerDoc.id, merchantAdventureLog, gtsDoc, true)
-      await updateAdventureLog(transaction, tradeId, merchantDoc.id, sellerAdventureLog, gtsDoc, false)
+      try {
+        await updateAdventureLog(transaction, tradeId, sellerDoc.id, merchantAdventureLog, gtsDoc, true)
+      } catch (e) {
+        console.error(`${tradeId} - Adventure log merchant: ${e}`)
+      }
+
+      try {
+        await updateAdventureLog(transaction, tradeId, merchantDoc.id, sellerAdventureLog, gtsDoc, false)
+      } catch (e) {
+        console.error(`${tradeId} - Adventure log seller: ${e}`)
+      }
 
       // Lookup ldap
       const merchantLdap = merchantDoc.data().ldap
