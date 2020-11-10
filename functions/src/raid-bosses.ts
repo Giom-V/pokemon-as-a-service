@@ -1,10 +1,9 @@
-import * as P from '../type-pokemon'
-import { WeatherType, RegionType, TerrainType } from '../locations-list'
-import { PokemonQuestArgs } from '../dowsing-machine.utils'
-import * as L from '../legendary-quests'
-import { ItemId } from '../type-item'
-import { Badge } from '../badge'
-import * as Q from '../quests'
+import * as P from './type-pokemon'
+import { WeatherType, RegionType, TerrainType } from './locations-list'
+import * as L from './legendary-quests'
+import { ItemId } from './type-item'
+import { Badge } from './badge'
+import * as Q from './quests'
 
 export interface RaidBoss {
   species: string
@@ -270,7 +269,7 @@ const captureSpiritomb: L.LegendaryQuest = {
 // Additional T5 raids
 export const conditionalBosses = {
   [`${P.Deoxys_Attack}-var1`]: L.captureDeoxysAtk,
-  [`${P.Spiritomb}-var1`]: captureSpiritomb,
+  // [`${P.Spiritomb}-var1`]: captureSpiritomb,
   // [`${P.Deoxys_Defense}-var1`]: captureDeoxys,
   // [`${P.Deoxys_Speed}-var1`]: captureDeoxys,
   // [`${P.Latias}-var1`]: captureLatias,
@@ -289,7 +288,7 @@ const captureUnown: L.LegendaryQuest = {
           unownSet.add(badge.form)
         }
       })
-      return unownSet.size === 28
+      return unownSet.size >= 28
     },
     msg: 'The quick fox jumps over the lazy dog?!'
   }]
@@ -303,24 +302,6 @@ const unownForm = ['a', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k',
   'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
   '!', '?', '!', '?', '!']
 conditionalBosses[`${P.Unown}-${unownForm[dayOfMonth]}`] = captureUnown
-
-function captureLatias(args: PokemonQuestArgs) {
-  if (!args.hiddenItemsFound.includes(L.RED_ORB)) {
-    return {
-      html: 'Missing something of a ruby hue'
-    }
-  }
-  return undefined
-}
-
-function captureLatios(args: PokemonQuestArgs) {
-  if (!args.hiddenItemsFound.includes(L.BLUE_ORB)) {
-    return {
-      html: 'Missing something of a sapphire tint'
-    }
-  }
-  return undefined
-}
 
 export const bossPrizes: {[badge: string]: ItemId[]} = {
   [`${P.Pidgeotto}-var1`]: ['sharpbeak'],
