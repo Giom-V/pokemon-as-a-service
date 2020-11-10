@@ -21,7 +21,8 @@ const shinyMap = {
   },
   johto: {
     wild: [
-      ...gen(152, 242),
+      ...gen(152, 200),
+      ...gen(202, 242),
       ...gen(246, 248),
     ],
     syncable: [
