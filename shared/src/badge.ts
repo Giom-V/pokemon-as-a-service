@@ -1,8 +1,18 @@
 import * as Pkmn from './pokemon'
 
+export type PokemonForm = '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' |
+  'i' | 'j' | 'k' | 'l' | 'm' | 'n' | 'o' | 'p' | 'q' | 'r' | 's' | 't' | 'u' |
+  'v' | 'w' | 'x' | 'y' | 'z' | '?' | '!' | 'sunny' | 'rainy' | 'snowy' |
+  'attack' | 'defense' | 'speed'
+
+export const pokemonForms = ['', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
+  'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u',
+  'v', 'w', 'x', 'y', 'z', '?', '!', 'sunny', 'rainy', 'snowy',
+  'attack', 'defense', 'speed']
+
 export interface IBadge {
   id: number
-  form: string
+  form: PokemonForm
   gender: 'male' | 'female' | ''
   shiny: boolean
   variant?: number
@@ -10,7 +20,7 @@ export interface IBadge {
 
 export class Badge implements IBadge {
   id: number
-  form: string
+  form: PokemonForm
   gender: 'male' | 'female' | ''
   shiny: boolean
   variant?: number
@@ -24,7 +34,7 @@ export class Badge implements IBadge {
             && param !== 'male'
             && param !== 'female'
             && param.substring(0, 3) !== 'var'
-      })[0] || '',
+      })[0] as PokemonForm || '',
       gender: params.includes('male') ? 'male' : params.includes('female') ? 'female' : '',
       shiny: params.includes('shiny'),
     }
@@ -44,7 +54,7 @@ export class Badge implements IBadge {
     }
     const badge = Badge.toBadge(key)
     let res = Pkmn.get(key).species
-    if (badge.form) {
+    if (badge.form && pokemonForms.includes(badge.form)) {
       res += ' ' + badge.form.substring(0,1).toUpperCase() + badge.form.substring(1)
     }
     if (badge.variant !== undefined) {
