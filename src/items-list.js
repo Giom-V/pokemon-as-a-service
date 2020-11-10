@@ -415,7 +415,7 @@ const ITEMS_BERRIES = {
         label: 'Figy Berry',
         category: 'berry',
         description: 'A berry that can be held which greatly heals in a pinch. However, it will cause confusion.',
-        buy: 0, sell: 5,
+        buy: 10, sell: 5,
         battle: true, daycare: false,
     },
     chilan: {

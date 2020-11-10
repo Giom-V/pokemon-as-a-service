@@ -1,4 +1,8 @@
 import * as Pkmn from './pokemon';
+export const pokemonForms = ['', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
+    'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u',
+    'v', 'w', 'x', 'y', 'z', '?', '!', 'sunny', 'rainy', 'snowy',
+    'attack', 'defense', 'speed'];
 export class Badge {
     static toBadge(badgeString) {
         const [potw, id, ...params] = badgeString.split('-');
@@ -28,7 +32,7 @@ export class Badge {
         }
         const badge = Badge.toBadge(key);
         let res = Pkmn.get(key).species;
-        if (badge.form) {
+        if (badge.form && pokemonForms.includes(badge.form)) {
             res += ' ' + badge.form.substring(0, 1).toUpperCase() + badge.form.substring(1);
         }
         if (badge.variant !== undefined) {
