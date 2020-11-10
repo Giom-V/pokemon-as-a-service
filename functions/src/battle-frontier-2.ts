@@ -243,7 +243,7 @@ export function bySpeed(pkmn1: SortablePokemon, pkmn2: SortablePokemon) {
     if (pkmn.field) {
       return pkmn.speed *
         statBuff(pkmn.statBuffs.speed) *
-        pkmn.field.sides[pkmn.prefix].tailwind ? 2 : 1
+        (pkmn.field.sides[pkmn.prefix].tailwind ? 2 : 1)
     }
     return pkmn.speed * statBuff(pkmn.statBuffs.speed)
   }
