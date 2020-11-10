@@ -1,5 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
+import spacetime from 'spacetime'
+
 import { randomItem } from './utils'
 import { Badge } from './badge';
 import {PokemonDoc} from './pokemon/types'
@@ -19,12 +21,11 @@ import { RuntimeOptions } from 'firebase-functions';
 import {PokemonQuestArgs} from './dowsing-machine.utils'
 import { violatesSpeciesClause, violatesRoomSize } from './battle-raid.utils';
 import { getLocation } from './location';
-import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses, timeBoss, bossPrizes } from './raid/bosses';
+import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses, timeBoss, bossPrizes } from './raid-bosses';
 import {potentialPrizes} from './raid/prizes'
 import { hasItem, awardItem, calculateNetWorth } from './users.utils';
 import { ItemId } from './type-item';
 import { timeOfDay } from './location.utils';
-import spacetime from 'spacetime'
 import { StatusMap } from './battle/status';
 
 const db = admin.firestore()
@@ -403,7 +404,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as UserDoc
 
-  if (conditionalBosses[raid.boss]) {
+  if (species !== 'null' && conditionalBosses[raid.boss]) {
     // Check eligibility
     const {lastPokeball} = user
     const location = await getLocation(raid.location)
@@ -442,29 +443,37 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
 
   const raidPrice = Math.ceil(raid.rating / 2)
   if (species === 'null' && raid.players[userId]) {
-    // Leave room
-    delete raid.players[userId]
-    const playerList = Object.keys(raid.players)
     if (userId !== raid.host) {
       // Return raid passes if you are not hosting
       await db.runTransaction(async transaction => {
         // Raid pass
-        const ref = db.collection('users').doc(userId)
-        const user = await transaction.get(ref)
-        const {items} = user.data()
+        const userDoc = await transaction.get(db.collection('users').doc(userId))
+        const raidDoc = await transaction.get(db.collection('raids').doc(raidId))
+        const raid = raidDoc.data() as DbRaid
+        if (!raid.playerList.includes(userId)) {
+          throw new functions.https.HttpsError('failed-precondition',
+            'You are not in this raid. Sorry.')
+        }
+
+        // Leave room
+        delete raid.players[userId]
+        const playerList = Object.keys(raid.players)
+
+        const {items} = userDoc.data()
         if (items.raidpass) {
           items.raidpass += raidPrice
         } else {
           items.raidpass = raidPrice
         }
-        await transaction.update(ref, {items})
+
+        await transaction.update(userDoc.ref, {items})
+        await transaction.update(raidDoc.ref, {
+          'players': raid.players,
+          playerList,
+          timestampLastUpdated: FieldValue.serverTimestamp()
+        })
       })
     }
-    await db.collection('raids').doc(raidId).update({
-      'players': raid.players,
-      playerList,
-      timestampLastUpdated: FieldValue.serverTimestamp()
-    })
     return 'ok'
   } else if (species === 'null') {
     return 'you are not in this raid but ok'
@@ -831,10 +840,10 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
   }
 
   // Wait >5s after last update
-  if (timestampUpdated.toMillis() > Date.now() - 1000 * 5) {
-    throw new functions.https.HttpsError('failed-precondition',
-      'Players are still preparing. Give them a second.')
-  }
+  // if (timestampUpdated.toMillis() > Date.now() - 1000 * 5) {
+  //   throw new functions.https.HttpsError('failed-precondition',
+  //     'Players are still preparing. Give them a second.')
+  // }
 
   Object.values(raid.players).forEach(player => {
     if (!player.ready && !override) {
@@ -1283,7 +1292,7 @@ exports.raid_history = functions.https.onCall(async (_, context) => {
 export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun(async _ => {
   // Run through all expired raids, refund
   const expiredRaids = await db.collection('raids')
-    .where('timestamp', '<', Date.now() - EXPIRY_TIME)
+    .where('timestamp', '<', new Date(Date.now() - EXPIRY_TIME))
     .where('state', '==', CREATED)
     .get()
   for (const doc of expiredRaids.docs) {
