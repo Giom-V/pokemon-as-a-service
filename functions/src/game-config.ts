@@ -12,7 +12,7 @@ export const MAIL_BADGES = {
 }
 
 export const BREEDING_CLUB = [
-  P.Bagon,
+  P.Seedot, P.Slakoth
 ]
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
