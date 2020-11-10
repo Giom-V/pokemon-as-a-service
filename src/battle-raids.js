@@ -659,7 +659,9 @@ class BattleRaids extends PolymerElement {
       try {
         raidStart.disabled = true
         document.getElementById('raid-dialog').close()
-        await firebase.functions().httpsCallable('raid_start')({
+        await firebase.functions().httpsCallable('raid_start', {
+          timeout: 180, // 3 min
+        })({
           raidId: this.raidId,
           override: this.override
         })
