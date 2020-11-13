@@ -424,6 +424,7 @@ class GlobalTradeSystem extends PolymerElement {
       this.$.bag.reset()
       console.log(res.data)
       this._loadGts();
+      this.$['pokemon-listing'].innerText = ''
     } catch (e) {
       this.$['pokemon-listing'].innerText = e
     }
