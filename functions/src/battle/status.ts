@@ -326,10 +326,10 @@ export const StatusMap: IStatusMap = {
       removeCondition(caster, 'Protect')
       return nop()
     },
-    onTargetMove: ({caster, move}) => {
+    onTargetMove: ({target, move}) => {
       move.failed = true // Move fails
       return {
-        msg: [`${caster.species} protected itself!`]
+        msg: [`${target.species} protected itself!`]
       }
     },
     onAfterTargetMove: nop,
