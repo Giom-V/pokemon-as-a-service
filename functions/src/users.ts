@@ -7,6 +7,8 @@ import { UserDoc } from './db-types';
 import { POKEDOLL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './quests';
 import { genAdventureLog, ItemEntry } from './items';
 import { Globe } from './locations-list';
+import { readPokedex } from './adventure-log';
+import { badge } from './sprites';
 
 const db = admin.firestore()
 require("firebase-functions/lib/logger/compat") // Log compat
@@ -288,51 +290,14 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
 
   console.log(`${userId} - Releases tracked`)
 
-  const {entriesCreated, entriesCompleted} = await getTradeHistory(userId)
-  if (entriesCompleted) {
-    for (const doc of entriesCompleted) {
-      const {lookingFor} = doc
-      let badgeId = doc.lookingForId
-      if (!badgeId && lookingFor) {
-        const pokemonLookup = await db.collection('badges')
-          .where('species', '==', lookingFor.trim())
-          .get()
-        if (pokemonLookup.empty) {
-          console.error(`Error! LF Species "${lookingFor}" DNE`)
-          continue;
-        }
-        badgeId = pokemonLookup.docs[0].id
-      }
-      if (badgeId) {
-        console.info(`${userId} - Completed for ${badgeId}`)
-        insertIntoSet(pokemonSet, badgeId)
-      }
-    }
-  }
-  if (entriesCreated) {
-    for (const doc of entriesCreated) {
-      const {species} = doc
-      let badgeId = doc.speciesId
-      if (!badgeId && species) {
-        const pokemonLookup = await db.collection('badges')
-          .where('species', '==', species.trim())
-          .get()
-        if (pokemonLookup.empty) {
-          console.error(`Error! S Species "${species}" DNE`)
-          continue;
-        }
-        badgeId = pokemonLookup.docs[0].id
-      } 
-      if (badgeId) {
-        console.info(`${userId} - Created for ${badgeId}`)
-        insertIntoSet(pokemonSet, badgeId)
-      }
-    }
-  } else {
-    console.warn('GTS trades will not be factored into the Pokedex computation')
-  }
+  const badgesArrs = await readPokedex(userId, {limit: 1})
+  badgesArrs.forEach(badgesArr => {
+    badgesArr.badges.forEach(badge => {
+      insertIntoSet(pokemonSet, badge)
+    })
+  })
 
-  console.log(`${userId} - GTS entries tracked`)
+  console.log(`${userId} - Pokedex entries tracked`)
 
   const itemsUsed = await db.collection('users')
     .doc(userId)

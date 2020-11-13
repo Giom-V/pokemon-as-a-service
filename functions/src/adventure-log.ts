@@ -1,0 +1,219 @@
+import { meta } from 'ava'
+import * as admin from 'firebase-admin'
+import { Badge } from './badge'
+import { AbilityDex } from './battle/ability'
+
+import { GtsEntry } from "./gts"
+import { BadgeId } from './type-pokemon'
+
+const db = admin.firestore()
+const FieldValue = admin.firestore.FieldValue
+
+export interface DocMeta {
+  battlebox: string[]
+  countBattlebox: number
+
+  daycare: string[]
+  countDaycare: number
+
+  gts: string[]
+  countGts: number
+
+  items: string[]
+  countItems: number
+
+  pokedex: string[]
+  countPokedex: number
+
+  raids: string[]
+  countRaids: number
+
+  stadium: string[]
+  countStadium: number
+}
+
+async function getMetaDoc(userId: string) {
+  const adventureLog = db.collection('users').doc(userId).collection('adventureLog')
+  console.debug(`Get Metadoc`)
+  // let meta = await t.get(adventureLog.doc('meta'))
+  const meta = await adventureLog.doc('meta').get()
+  console.debug(`Got Metadoc`)
+  let metadata = meta.data() as DocMeta
+  if (!meta.exists) {
+    console.debug(`Todo: create Adventure Log metadata for ${userId}`)
+    const doc: DocMeta = {
+      battlebox: [],
+      countBattlebox: 0,    
+      daycare: [],
+      countDaycare: 0,    
+      gts: [],
+      countGts: 0,
+      items: [],
+      countItems: 0,
+      pokedex: [],
+      countPokedex: 0,    
+      raids: [],
+      countRaids: 0,    
+      stadium: [],
+      countStadium: 0,
+    }
+
+    await adventureLog.doc('meta').set(doc)
+    // meta = await t.set(adventureLog.doc('meta'), doc)
+    metadata = doc
+  }
+  return {
+    adventureLog,
+    meta,
+    metadata,
+  }
+}
+
+interface GtsAdventureLogObject {
+  partner: string // 28 bytes
+  timestamp: number // 13 bytes?
+  offer: string // >=8 bytes
+  seeking: string // >=8 bytes
+}
+
+// Let's say each can fit up to 1000
+export interface GtsAdventureLog {
+  created: {
+    [tradeId: string]: GtsAdventureLogObject // >=85 bytes
+  }
+  completed: {
+    [tradeId: string]: GtsAdventureLogObject // >=85 bytes
+  }
+}
+
+export interface GtsAdventureLogOptions {
+  userId: string
+  created: boolean
+  tradeId: string
+  gtsDoc: GtsEntry
+}
+
+async function getRef(t: FirebaseFirestore.Transaction, adventureLog: FirebaseFirestore.CollectionReference, metadata: DocMeta, arr: string, cnt: string, max: number, defVal: any) {
+  const array = metadata[arr] || []
+  const count = metadata[cnt] || 0
+  const index = Math.ceil(count / max)
+  if (array.length <= index) {
+    // Add entry
+    console.log(`Create a new adventure log doc for ${arr}`)
+    await t.set(adventureLog.doc(`${arr}${index}`), defVal)
+    array.push(`${arr}${index}`)
+    // Update metadata
+    await adventureLog.doc('meta').update({
+      [arr]: array
+    })
+  }
+
+  const currLogId = array[array.length - 1]
+  const ref = adventureLog.doc(currLogId)
+
+  return {
+    ref,
+    [arr]: array,
+  }
+}
+
+interface ReadOptions {
+  limit?: number
+}
+
+export async function updateGts(
+  t: FirebaseFirestore.Transaction,
+  opt: GtsAdventureLogOptions
+) {
+  const {created, userId} = opt
+  const {adventureLog, meta, metadata} = await getMetaDoc(userId)
+  
+  const {ref, gts} = await getRef(t, adventureLog, metadata, 'gts', 'countGts', 1000, {
+    created: {},
+    completed: {}
+  })
+  console.debug(`Update GTS - ${JSON.stringify(opt)}`)
+  if (created) {
+    await t.update(ref, {
+      created: {
+        [opt.tradeId]: {
+          partner: opt.gtsDoc.user2,
+          timestamp: opt.gtsDoc.timestampCompleted,
+          offer: opt.gtsDoc.speciesId,
+          seeking: opt.gtsDoc.lookingForId,
+        }
+      }
+    })
+  } else {
+    await t.update(ref, {
+      completed: {
+        [opt.tradeId]: {
+          partner: opt.gtsDoc.user2,
+          timestamp: opt.gtsDoc.timestampCompleted,
+          offer: opt.gtsDoc.speciesId,
+          seeking: opt.gtsDoc.lookingForId,
+        }
+      }
+    })
+  }
+
+  await t.update(meta.ref, {
+    gts,
+    countGts: FieldValue.increment(1),
+  })
+}
+
+export async function adventureLogNumber(userId: string, cnt: string) {
+  const {metadata} = await getMetaDoc(userId)
+  return metadata[cnt]
+}
+
+export async function readGts(userId: string, opts: ReadOptions) {
+  const {adventureLog, meta, metadata} = await getMetaDoc(userId)
+  const docs = metadata.gts.slice(0, opts.limit || metadata.gts.length)
+  // Read each doc
+  const response = []
+  for (const docId of docs) {
+    const ref = await adventureLog.doc(docId).get()
+    response.push(ref.data())
+  }
+  return response
+}
+
+export interface PokedexOptions {
+  userId: string
+  speciesId: BadgeId
+}
+
+export async function updatePokedex(
+  t: FirebaseFirestore.Transaction,
+  opts: PokedexOptions
+) {
+  const {userId} = opts
+  console.debug(`Update Pokedex: ${JSON.stringify(opts)}`)
+  const {adventureLog, meta, metadata} = await getMetaDoc(userId)
+  
+  // We should never have more than one Pokedex doc
+  const {ref, pokedex} = await getRef(t, adventureLog, metadata, 'pokedex', 'countPokedex', 10_000, {
+    badges: []
+  })
+  await t.update(ref, {
+    badges: FieldValue.arrayUnion(Badge.toSimpleString(opts.speciesId))
+  })
+  await t.update(meta.ref, {
+    pokedex,
+    countPokedex: 0 // We don't really have a good way to assess this, and it's not necessary to have it right now.
+  })
+}
+
+export async function readPokedex(userId: string, opts: ReadOptions) {
+  const {adventureLog, metadata} = await getMetaDoc(userId)
+  const docs = metadata.pokedex.slice(0, opts.limit || metadata.pokedex.length)
+  // Read each doc
+  const response = []
+  for (const docId of docs) {
+    const ref = await adventureLog.doc(docId).get()
+    response.push(ref.data())
+  }
+  return response
+}
