@@ -18,6 +18,7 @@ import './collapsible-card'
 import { Badge } from './badge.js';
 import { ObjectEntries } from './utils.js';
 import { GLOBAL_QUEST_DATE } from './quests.js';
+import * as RB from './raid-bosses'
 
 class BattleRaids extends PolymerElement {
   static get template() {
@@ -254,6 +255,9 @@ class BattleRaids extends PolymerElement {
         <p>
             Every player will receive 5 Raid Passes and 2 Wishing Pieces per day, and can hold up to 10 at
             a time of each.
+        </p>
+        <p>
+          <paper-button raised on-tap="bossDialog">View Bosses</paper-button>
         </p>
 
         <template is="dom-if" if="[[lastRaidDate]]">
@@ -660,7 +664,7 @@ class BattleRaids extends PolymerElement {
         raidStart.disabled = true
         document.getElementById('raid-dialog').close()
         await firebase.functions().httpsCallable('raid_start', {
-          timeout: 180, // 3 min
+          timeout: 180 * 1000, // 3 min
         })({
           raidId: this.raidId,
           override: this.override
@@ -1026,6 +1030,77 @@ class BattleRaids extends PolymerElement {
     // window.location.search = '' // Reset URL forces page load
 
     this.populateRaidsList()
+  }
+
+  bossDialog() {
+    // Use quest dialog
+
+    // Subroutine
+    const bossList = (arr) => {
+      return arr.map(x => x.species)
+        .map(badgeId => Badge.toLabel(badgeId))
+        .join(', ')
+    }
+
+    document.getElementById('quest-dialog-head').innerText = 'Current Bosses'
+    document.getElementById('quest-dialog-details').innerHTML = `
+      <strong>Standard (Changes first week of each month)</strong><br>
+      <strong>1-Star</strong><br>
+      ${bossList(RB.standardBosses[1])}<br>
+      <strong>2-Star</strong><br>
+      ${bossList(RB.standardBosses[2])}
+      <br><strong>3-Star</strong><br>
+      ${bossList(RB.standardBosses[3])}
+      <br><strong>4-Star</strong><br>
+      ${bossList(RB.standardBosses[4])}
+      <br><strong>5-Star</strong><br>
+      ${bossList(RB.standardBosses[5])}
+      <br>
+      <strong>Time of Day (1-2*) (Changes first week of each month)</strong><br>
+      ${bossList([...RB.timeBoss.Day, ...RB.timeBoss.Night])}
+      <br>
+      <strong>Terrain (2-4*) (Changes second week of each month)</strong><br>
+      ${bossList([
+        ...RB.terrainBoss.Bay,
+        ...RB.terrainBoss.Beach,
+        ...RB.terrainBoss.Desert,
+        ...RB.terrainBoss.Forest,
+        ...RB.terrainBoss.Gardens,
+        ...RB.terrainBoss.Grasslands,
+        ...RB.terrainBoss.Mountain,
+        ...RB.terrainBoss.Oceanic,
+        ...RB.terrainBoss.Rainforest,
+        ...RB.terrainBoss.Rural,
+        ...RB.terrainBoss.Tropical,
+        ...RB.terrainBoss.Urban,
+      ])}
+      <br>
+      <strong>Region (1-3*) (Changes third week of each month)</strong><br>
+      ${bossList([
+        ...RB.regionBoss["Africa / Middle East"],
+        ...RB.regionBoss.Asia,
+        ...RB.regionBoss["Australia / New Zealand"],
+        ...RB.regionBoss.Mediterranean,
+        ...RB.regionBoss["North America"],
+        ...RB.regionBoss["North Europe"],
+        ...RB.regionBoss["Pacific Islands"],
+        ...RB.regionBoss["South America"],
+      ])}
+      <strong>Weather (3-4*) (Changes fourth week of each month)</strong><br>
+      ${bossList([
+        ...RB.forecastBoss.Cloudy,
+        ...RB.forecastBoss["Diamond Dust"],
+        ...RB.forecastBoss.Fog,
+        ...RB.forecastBoss["Heat Wave"],
+        ...RB.forecastBoss.Rain,
+        ...RB.forecastBoss.Sandstorm,
+        ...RB.forecastBoss.Snow,
+        ...RB.forecastBoss.Sunny,
+        ...RB.forecastBoss.Thunderstorm,
+      ])}
+      <br>
+    `
+    document.getElementById('quest-dialog').open()
   }
 
   async connectedCallback() {
