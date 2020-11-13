@@ -647,6 +647,21 @@ export const Inventory: Inventory = {
     onCasterMove: nop,
     onTurnEnd: nop,
   },
+  /** Held items, DPPt */
+  rockincense: {
+    name: 'Rock Incense',
+    onCasterMove: boostType('Rock'),
+    onTargetMove: nop,
+    onBattleStart: nop,
+    onTurnEnd: nop
+  },
+  oddincense: {
+    name: 'Odd Incense',
+    onCasterMove: boostType('Psychic'),
+    onTargetMove: nop,
+    onBattleStart: nop,
+    onTurnEnd: nop
+  },
 }
 
 // Add in all TM/TRs

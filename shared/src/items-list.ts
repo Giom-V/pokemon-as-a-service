@@ -360,6 +360,20 @@ const ITEMS_OTHER: ItemList = {
     buy: 0, sell: 12,
     battle: true, daycare: true,
   },
+  rockincense: {
+    label: 'Rock Incense',
+    category: 'items',
+    description: 'An item that may be held. Its aroma boosts the power of Rock-type moves.',
+    buy: 0, sell: 12,
+    battle: true, daycare: true,
+  },
+  oddincense: {
+    label: 'Odd Incense',
+    category: 'items',
+    description: 'An item that may be held. Its aroma boosts the power of Psychic-type moves.',
+    buy: 0, sell: 12,
+    battle: true, daycare: true,
+  },
   raidpass: {
     label: 'Raid Pass',
     category: 'items',
@@ -1168,7 +1182,7 @@ const ITEMS_MOVES: ItemList = {
     category: 'trs',
     buy: 12, sell: 6,
     battle: true, daycare: false,
-  }
+  },
   // 'tr-Endure': {
   //   label: 'TR-0XX Endure',
   //   category: 'trs',

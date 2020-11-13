@@ -180,6 +180,20 @@ const daycareItems: ItemMap = {
     }
     return {itemConsumed: false}
   },
+  rockincense: (speciesId) => {
+    const id = Badge.toSimpleString(speciesId)
+    if (id === P.Sudowoodo) {
+      return {speciesId: P.Bonsly, itemConsumed: false}
+    }
+    return {itemConsumed: false}
+  },
+  oddincense: (speciesId) => {
+    const id = Badge.toSimpleString(speciesId)
+    if (id === P.Mr_Mime) {
+      return {speciesId: P.Mime_Jr, itemConsumed: false}
+    }
+    return {itemConsumed: false}
+  },
   firestone: (_) => {
     // Hatch in half the time
     return {hatchTime: WEEK_S / 2, itemConsumed: true, eggConsumed: true}
