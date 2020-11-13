@@ -291,7 +291,8 @@ class MyQuests extends PolymerElement {
 
   async updateData(data) {
     this.userData = data
-    const {hiddenItemsFound, researchCurrent, items, location} = data
+    const {hiddenItemsFound, researchCurrent, items} = data
+    const location = data.location || 'US-MTV'
     const locationList = await getForecasts(firebase)
     const userLocation = Globe[location]
     userLocation.forecast = locationList.forecasts[location].forecast
