@@ -22,13 +22,13 @@ export const potentialPrizes: ItemId[][] = [
   [
     ...Prizes.TYPE_GSC_HOLD, ...Prizes.TYPE_GSC_BERRY_B,
     ...Prizes.TRS_RB, ...Prizes.TRS_GS,
-    ...Prizes.RAIDS_2
+    ...Prizes.RAIDS_2, ...Prizes.DPP_EVOS,
   ],
   /* 5-Star */
   [
     ...Prizes.TYPE_RSE_BERRY,
     ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE,
-    ...Prizes.RAIDS_2
+    ...Prizes.RAIDS_2,
   ],
   /* 6-Star */
   [

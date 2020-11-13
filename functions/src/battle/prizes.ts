@@ -1,9 +1,5 @@
 import { ItemId } from "../type-item"
 
-// DEPRECATED LIST - but keep numbers
-const TIERS = [/*7872, 7272, 6696*/, 6144, 5616, 5112, 4632, 4176, 3744, 3336, 2952,
-    2592, 2256, 1944, 1656, 1392, 1152, 936, 744, 576, 432, 312, 216, 144, 96, 48, 24, 6, -1]
-
 const BALLS_A: ItemId[] = [
   'pokeball', 'lureball', 'levelball', 'loveball', 'moonball'
 ]
@@ -98,6 +94,13 @@ export const RAIDS_2: ItemId[] = [
   'wishingpiece', 'expcandym', 'expcandyl', 'expcandyxl',
 ]
 
+export const DPP_EVOS: ItemId[] = [
+  'reapercloth', 'tm-Rollout', 'tr-Mimic',
+]
+
+// Pattern:
+//   Wins = Wins(T-1) + X
+//   where X = X(T-1) + 24
 export const PRIZE_TIERS = [{
   wins: -1,
   items: ['pokeball']
@@ -145,4 +148,10 @@ export const PRIZE_TIERS = [{
     ...TYPE_RSE_BERRY,
     'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
     ...TMS_RSE]
+}, {
+  wins: 1152,
+  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
+    ...TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
+    ...TMS_RSE, ...DPP_EVOS]
 }]

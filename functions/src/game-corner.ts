@@ -1,6 +1,5 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { getTradeHistory } from './gts';
 import * as Sprite from './sprites'
 import { ITEMS } from './items-list'
 
@@ -27,6 +26,8 @@ const lotteryPrizesMap: {[matches: number]: ItemId[]} = {
     'bigmushroom',
     'seaincense',
     'laxincense',
+    'rockincense',
+    'oddincense',
   ],
   4: [
     'thunderstone',
@@ -75,24 +76,12 @@ function getUserLotto() {
 }
 
 async function getUniqueUserTrades(userId): Promise<Set<String>> {
-  const {entriesCreated, entriesCompleted} = await getTradeHistory(userId)
+  const noTrades = await adventureLogNumber(userId, 'countGts')
 
   // You will always have one
   const uniqueTradeIds = new Set(['me'])
-
-  if (entriesCreated) {
-    for (const entry of entriesCreated) {
-      if (entry.user2) {
-        uniqueTradeIds.add(entry.user2)
-      }
-    }
-  }
-  if (entriesCompleted) {
-    for (const entry of entriesCompleted) {
-      if (entry.user) {
-        uniqueTradeIds.add(entry.user)
-      }
-    }
+  for (let i = 0; i < noTrades; i++) {
+    uniqueTradeIds.add(`Trade ${i}`)
   }
 
   if (uniqueTradeIds.size === 1) console.log(`User ${userId} has no logged trades`)
@@ -338,6 +327,7 @@ import {CLEAR_BELL} from './quests'
 import { ItemId } from './type-item';
 import { UserDoc } from './db-types';
 import { awardItem } from './users.utils';
+import { adventureLogNumber } from './adventure-log';
 
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
