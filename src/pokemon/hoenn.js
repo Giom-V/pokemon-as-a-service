@@ -757,7 +757,8 @@ export const hoenn = {
             'Safeguard',
         ],
         novelMoves: [[],
-            ['Magical Leaf']
+            ['Magical Leaf'],
+            ['Draining Kiss', 'Charm'],
         ]
     },
     'potw-281': {
@@ -788,7 +789,8 @@ export const hoenn = {
             'Safeguard',
         ],
         novelMoves: [[],
-            ['Magical Leaf']
+            ['Magical Leaf'],
+            ['Draining Kiss', 'Charm'],
         ]
     },
     'potw-282': {
@@ -819,7 +821,8 @@ export const hoenn = {
             'Safeguard', 'Wish',
         ],
         novelMoves: [[],
-            ['Magical Leaf']
+            ['Magical Leaf'],
+            ['Draining Kiss', 'Focus Blast', 'Charm'],
         ]
     },
     'potw-283': {
@@ -1809,7 +1812,8 @@ export const hoenn = {
             'Grass Whistle', 'Sunny Day', 'Rain Dance', 'Cotton Spore', 'Ingrain',
         ],
         novelMoves: [[],
-            ['Shadow Ball']
+            ['Shadow Ball'],
+            ['Dazzling Gleam', 'Grass Whistle'],
         ]
     },
     'potw-316': {
@@ -3046,7 +3050,8 @@ export const hoenn = {
             'Calm Mind', 'Sunny Day', 'Rain Dance', 'Haze', 'Embargo',
         ],
         novelMoves: [[],
-            ['Icy Wind']
+            ['Icy Wind'],
+            ['Charge Beam', 'Embargo'],
         ],
     },
     'potw-356': {
@@ -3080,6 +3085,7 @@ export const hoenn = {
         ],
         novelMoves: [[],
             ['Ice Punch'],
+            ['Thunder Punch', 'Embargo'],
         ],
     },
     'potw-357': {
@@ -3212,6 +3218,7 @@ export const hoenn = {
         ],
         novelMoves: [[],
             ['Bite'],
+            ['Water Pulse', 'Hail'],
         ]
     },
     'potw-362': {
@@ -3237,6 +3244,7 @@ export const hoenn = {
         ],
         novelMoves: [[],
             ['Crunch'],
+            ['Water Pulse', 'Hail'],
         ]
     },
     'potw-363': {

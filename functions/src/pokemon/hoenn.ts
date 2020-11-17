@@ -759,7 +759,8 @@ export const hoenn: PokemonData = {
       'Safeguard',
     ],
     novelMoves: [[],
-      ['Magical Leaf']
+      ['Magical Leaf'],
+      ['Draining Kiss', 'Charm'],
     ]
   },
   'potw-281': {
@@ -790,7 +791,8 @@ export const hoenn: PokemonData = {
       'Safeguard',
     ],
     novelMoves: [[],
-      ['Magical Leaf']
+      ['Magical Leaf'],
+      ['Draining Kiss', 'Charm'],
     ]
   },
   'potw-282': {
@@ -821,7 +823,8 @@ export const hoenn: PokemonData = {
       'Safeguard', 'Wish',
     ],
     novelMoves: [[],
-      ['Magical Leaf']
+      ['Magical Leaf'],
+      ['Draining Kiss', 'Focus Blast', 'Charm'],
     ]
   },
   'potw-283': {
@@ -1811,7 +1814,8 @@ export const hoenn: PokemonData = {
       'Grass Whistle', 'Sunny Day', 'Rain Dance', 'Cotton Spore', 'Ingrain',
     ],
     novelMoves: [[],
-      ['Shadow Ball']
+      ['Shadow Ball'],
+      ['Dazzling Gleam', 'Grass Whistle'],
     ]
   },
   'potw-316': {
@@ -3048,7 +3052,8 @@ export const hoenn: PokemonData = {
       'Calm Mind', 'Sunny Day', 'Rain Dance', 'Haze', 'Embargo',
     ],
     novelMoves: [[],
-      ['Icy Wind']
+      ['Icy Wind'],
+      ['Charge Beam', 'Embargo'],
     ],
   },
   'potw-356': {
@@ -3082,6 +3087,7 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Ice Punch'],
+      ['Thunder Punch', 'Embargo'],
     ],
   },
   'potw-357': {
@@ -3214,6 +3220,7 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Bite'],
+      ['Water Pulse', 'Hail'],
     ]
   },
   'potw-362': {
@@ -3239,6 +3246,7 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Crunch'],
+      ['Water Pulse', 'Hail'],
     ]
   },
   'potw-363': {

@@ -52,7 +52,8 @@ const shinyMap = {
     sinnoh: {
         wild: [],
         syncable: [
-            P.Spiritomb, P.Dusknoir,
+            P.Bonsly, P.Mime_Jr,
+            P.Spiritomb, P.Lickilicky, P.Dusknoir,
         ]
     },
 };

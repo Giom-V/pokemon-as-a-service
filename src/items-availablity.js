@@ -263,6 +263,27 @@ export const ItemAvailability = {
         },
         usable: () => true,
     },
+    'tm-Rollout': {
+        filter: [P.Lickitung],
+        pokemon: {
+            [P.Lickitung]: {
+                badge: P.Lickilicky,
+            }
+        },
+        usable: () => true,
+    },
+    'tr-Mimic': {
+        filter: [P.Bonsly, P.Mime_Jr],
+        pokemon: {
+            [P.Bonsly]: {
+                badge: P.Sudowoodo,
+            },
+            [P.Mime_Jr]: {
+                badge: P.Mr_Mime,
+            }
+        },
+        usable: () => true
+    },
     expcandyxs: {
         // 4/(x * .75) <= 1/2, x ~ 12
         filter: getPokemonLevel(12),

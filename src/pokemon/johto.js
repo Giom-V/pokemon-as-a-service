@@ -719,7 +719,8 @@ export const johto = {
             'Safeguard', 'Endeavor', 'Wish',
         ],
         novelMoves: [[],
-            ['Ancient Power']
+            ['Ancient Power'],
+            ['Metronome'],
         ],
         "spDefense": 65,
         "spAttack": 40,
@@ -764,7 +765,8 @@ export const johto = {
             'Endeavor', 'Wish',
         ],
         novelMoves: [[],
-            ['Ancient Power']
+            ['Ancient Power'],
+            ['Metronome', 'Steel Wing'],
         ],
         "speed": 40,
         "eggBase": "potw-175",
@@ -1027,9 +1029,11 @@ export const johto = {
         "species": "Azumarill"
     },
     "potw-185": {
-        "speed": 30,
-        "eggBase": "potw-185",
-        "eggGroup": "Mineral",
+        "species": "Sudowoodo",
+        "type1": "Rock",
+        "pokedex": "If a tree branch shakes when there is no wind, it's a Sudowoodo, not a tree. It hides from the rain.",
+        "hp": 70, "attack": 100, "defense": 115, "spAttack": 30, "spDefense": 65, "speed": 30,
+        "eggBase": "potw-185", "eggGroup": "Mineral",
         "move": "Head Smash",
         moveTMs: [
             'Ice Punch',
@@ -1046,16 +1050,9 @@ export const johto = {
             'Sandstorm', 'Sunny Day', 'Rock Polish',
         ],
         novelMoves: [[],
-            ['Thunder Punch', 'Ice Punch']
+            ['Thunder Punch', 'Ice Punch'],
+            ['Hammer Arm', 'Rock Polish'],
         ],
-        "spAttack": 30,
-        "spDefense": 65,
-        "hp": 70,
-        "attack": 100,
-        "defense": 115,
-        "type1": "Rock",
-        "species": "Sudowoodo",
-        "pokedex": "If a tree branch shakes when there is no wind, it's a Sudowoodo, not a tree. It hides from the rain."
     },
     "potw-186": {
         "eggBase": "potw-060",
@@ -1286,7 +1283,8 @@ export const johto = {
             'Hypnosis', 'Sunny Day', 'Defog', 'Screech', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Giga Drain']
+            ['Giga Drain'],
+            ['Air Slash', 'Shadow Ball', 'Screech'],
         ],
         "spAttack": 75,
         "spDefense": 45
@@ -1436,7 +1434,8 @@ export const johto = {
             'Screech',
         ],
         novelMoves: [[],
-            ['Brave Bird', 'Heat Wave']
+            ['Brave Bird', 'Heat Wave'],
+            ['Drill Peck', 'Steel Wing', 'Haze'],
         ],
         "spAttack": 85,
         "spDefense": 42
@@ -1495,8 +1494,8 @@ export const johto = {
             'Nasty Plot', 'Sunny Day', 'Rain Dance', 'Embargo', 'Screech',
         ],
         novelMoves: [[],
-            ['Psychic']
-            // ['Power Gem'],
+            ['Psychic'],
+            ['Power Gem', 'Thunder Wave'],
         ],
         "spAttack": 85,
         "spDefense": 85,
@@ -2119,7 +2118,8 @@ export const johto = {
             'Hail', 'Sandstorm', 'Rain Dance', 'Reflect', 'Light Screen', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Rock Tomb']
+            ['Rock Tomb'],
+            ['Superpower', 'Amnesia'],
         ],
         "spDefense": 30,
         "spAttack": 30
@@ -2143,7 +2143,8 @@ export const johto = {
             'Hail', 'Sandstorm', 'Rain Dance', 'Reflect', 'Light Screen', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Stone Edge']
+            ['Stone Edge'],
+            ['Superpower', 'Amnesia'],
         ],
         "spAttack": 60,
         "spDefense": 60,
@@ -2305,7 +2306,8 @@ export const johto = {
             'Hail', 'Rain Dance', 'Haze', 'Defog', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Icy Wind']
+            ['Icy Wind'],
+            ['Hydro Pump', 'Signal Beam', 'Aqua Ring']
         ],
         "spAttack": 80,
         "spDefense": 140,
@@ -2777,7 +2779,8 @@ export const johto = {
             'Reflect', 'Light Screen', 'Safeguard', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Psychic', 'Shock Wave']
+            ['Psychic', 'Shock Wave'],
+            ['Egg Bomb', 'Ice Beam', 'Reflect'],
         ],
         "speed": 55,
         "eggBase": "potw-113",

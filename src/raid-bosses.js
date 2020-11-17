@@ -6,65 +6,61 @@ export const standardBosses = [
     [],
     /* 1-Star */
     [{
-            species: `${P.Bulbasaur}-var1`,
+            species: `${P.Chikorita}-var1`,
         }, {
-            species: `${P.Charmander}-var1`
+            species: `${P.Cyndaquil}-var1`
         }, {
-            species: `${P.Squirtle}-var1`
+            species: `${P.Totodile}-var1`
         }, {
-            species: `${P.Kabuto}-var1`
+            species: `${P.Kabuto}-var2`
         }, {
-            species: `${P.Omanyte}-var1`
-        }, {
-            species: `${P.Eevee}-var1`
+            species: `${P.Omanyte}-var2`
         }],
     /* 2-Star */
     [{
-            species: `${P.Ivysaur}-var1`,
+            species: `${P.Bayleef}-var1`,
         }, {
-            species: `${P.Charmeleon}-var1`,
+            species: `${P.Quilava}-var1`,
         }, {
-            species: `${P.Wartortle}-var1`,
+            species: `${P.Croconaw}-var1`,
         }, {
-            species: `${P.Kabuto}-var1`
+            species: `${P.Kabuto}-var2`
         }, {
-            species: `${P.Omanyte}-var1`
+            species: `${P.Omanyte}-var2`
         }, {
-            species: `${P.Spinda}-d-var1`
-        }, {
-            species: `${P.Eevee}-var1`
+            species: `${P.Spinda}-e-var1`
         }],
     /* 3-Star */
     [{
-            species: `${P.Venusaur}-var1`,
+            species: `${P.Meganium}-var1`,
         }, {
-            species: `${P.Charizard}-var1`,
+            species: `${P.Typhlosion}-var1`,
         }, {
-            species: `${P.Blastoise}-var1`,
+            species: `${P.Feraligatr}-var1`,
         }, {
-            species: `${P.Omastar}-var1`,
+            species: `${P.Omastar}-var2`,
         }, {
-            species: `${P.Kabutops}-var1`,
+            species: `${P.Kabutops}-var2`,
         }, {
-            species: `${P.Spinda}-d-var1`
+            species: `${P.Spinda}-e-var1`
         }],
     /* 4-Star */
     [{
-            species: `${P.Lapras}-var2`
+            species: `${P.Dragonite}-var1`
         }, {
-            species: `${P.Metagross}-var1`
+            species: `${P.Tyranitar}-var1`
         }, {
-            species: `${P.Flygon}-var2`
+            species: `${P.Salamence}-var1`
         }, {
-            species: `${P.Snorlax}-var2`
+            species: `${P.Wobbuffet}-var1`
         }],
     /* 5-Star */
     [{
-            species: `${P.Articuno}-var2`
+            species: `${P.Suicune}-var2`
         }, {
-            species: `${P.Zapdos}-var2`
+            species: `${P.Entei}-var2`
         }, {
-            species: `${P.Moltres}-var2`
+            species: `${P.Raikou}-var2`
         }],
     /* 6-Star */
     [{
@@ -74,12 +70,12 @@ export const standardBosses = [
 // 1-2*
 export const timeBoss = {
     'Day': [{
-            species: `${P.Pidgeotto}-var1`
+            species: `${P.Clefable}-var2`
         }, {
             species: `${P.Espeon}-var1`
         }],
     'Night': [{
-            species: `${P.Golbat}-var1`
+            species: `${P.Gengar}-var2`
         }, {
             species: `${P.Umbreon}-var1`
         }]
@@ -87,44 +83,44 @@ export const timeBoss = {
 // 1-3*
 export const regionBoss = {
     'North America': [{
-            species: `${P.Heracross}-var2`,
+            species: `${P.Yanma}-var2`,
         }, {
-            species: `${P.Xatu}-var2`
+            species: `${P.Ledian}-var1`
         }],
     'South America': [{
-            species: `${P.Volbeat}-var2`
+            species: `${P.Muk}-var1`
         }, {
-            species: `${P.Illumise}-var2`
+            species: `${P.Tentacruel}-var1`
         }],
     'North Europe': [{
-            species: `${P.Marowak}-var2`,
+            species: `${P.Gligar}-var2`,
         }, {
-            species: `${P.Breloom}-var2`
+            species: `${P.Tangela}-var2`
         }],
     'Mediterranean': [{
-            species: `${P.Seaking}-var2`
+            species: `${P.Mantine}-var2`
         }, {
-            species: `${P.Shuckle}-var2`
+            species: `${P.Rhydon}-var1`
         }],
     'Africa / Middle East': [{
-            species: `${P.Absol}-var2`
+            species: `${P.Blissey}-var2`
         }, {
-            species: `${P.Furret}-var2`
+            species: `${P.Murkrow}-var2`
         }],
     'Asia': [{
-            species: `${P.Hitmontop}-var1`,
+            species: `${P.Gardevoir}-var2`,
         }, {
-            species: `${P.Hypno}-var2`
+            species: `${P.Hariyama}-var1`
         }],
     'Pacific Islands': [{
-            species: `${P.Starmie}-var2`,
+            species: `${P.Dewgong}-var1`,
         }, {
-            species: `${P.Magcargo}-var2`
+            species: `${P.Quagsire}-var1`
         }],
     'Australia / New Zealand': [{
-            species: `${P.Seviper}-var2`
+            species: `${P.Weezing}-var1`
         }, {
-            species: `${P.Zangoose}-var2`
+            species: `${P.Qwilfish}-var2`
         }],
 };
 // 3-4*
@@ -178,70 +174,76 @@ export const forecastBoss = {
 // 2-4*
 export const terrainBoss = {
     Bay: [{
-            species: `${P.Poliwrath}-var2`
+            species: `${P.Golduck}-var1`
         }, {
-            species: `${P.Ledian}-var2`
+            species: `${P.Luvdisc}-var1`
         }],
     Beach: [{
-            species: `${P.Politoed}-var2`
+            species: `${P.Walrein}-var1`
         }, {
-            species: `${P.Donphan}-var2`
+            species: `${P.Octillery}-var1`
         }],
     Mountain: [{
-            species: `${P.Skarmory}-var2`
+            species: `${P.Aggron}-var1`
         }, {
             species: `${P.Nosepass}-var2`
         }],
     Tropical: [{
-            species: `${P.Victreebel}-var2`
+            species: `${P.Magmar}-var2`
         }, {
-            species: `${P.Torkoal}-var2`
+            species: `${P.Pinsir}-var2`
         }],
     Rural: [{
-            species: `${P.Persian}-var2`
+            species: `${P.Persian}-var1`
         }, {
-            species: `${P.Claydol}-var2`
+            species: `${P.Kecleon}-var1`
         }],
     Desert: [{
-            species: `${P.Dugtrio}-var2`
+            species: `${P.Cacturne}-var1`
         }, {
             species: `${P.Magneton}-var2`
         }],
     Grasslands: [{
-            species: `${P.Jumpluff}-var2`
+            species: `${P.Tauros}-var1`
         }, {
-            species: `${P.Wigglytuff}-var2`
+            species: `${P.Miltank}-var1`
         }],
     Gardens: [{
-            species: `${P.Mr_Mime}-var2`
+            species: `${P.Mawile}-var1`
         }, {
-            species: `${P.Sunflora}-var2`
+            species: `${P.Granbull}-var1`
         }],
     Forest: [{
-            species: `${P.Shiftry}-var2`
+            species: `${P.Parasect}-var1`
         }, {
-            species: `${P.Ariados}-var2`
+            species: `${P.Forretress}-var1`
         }],
     Urban: [{
-            species: `${P.Sableye}-var1`
+            species: `${P.Dustox}-var1`
         }, {
-            species: `${P.Sableye}-var2`
+            species: `${P.Chimecho}-var1`
         }],
     Rainforest: [{
-            species: `${P.Slaking}-var2`
+            species: `${P.Scizor}-var1`
         }, {
-            species: `${P.Parasect}-var2`
+            species: `${P.Exeggutor}-var2`
         }],
     Oceanic: [{
-            species: `${P.Golduck}-var2`
+            species: `${P.Glalie}-var2`
         }, {
-            species: `${P.Dewgong}-var2`
+            species: `${P.Relicanth}-var1`
         }]
 };
 const isHalloweenish = () => {
     const date = new Date();
     return date.getMonth() === 9 && // October
         date.getDate() >= 30; // October 30th/31st
+};
+const isThanksgivingish = () => {
+    const date = new Date();
+    return date.getMonth() === 10 && // November
+        date.getDate() >= 23 && // November 23rd
+        date.getDate() <= 30; // November 30th
 };
 const captureSpiritomb = {
     hints: [{
@@ -254,7 +256,8 @@ const captureSpiritomb = {
 };
 // Additional T5 raids
 export const conditionalBosses = {
-    [`${P.Deoxys_Attack}-var1`]: L.captureDeoxysAtk,
+    // [`${P.Deoxys_Attack}-var1`]: L.captureDeoxysAtk,
+    [`${P.Deoxys_Defense}-var1`]: L.captureDeoxysDef,
 };
 const captureUnown = {
     hints: [{
@@ -283,7 +286,9 @@ const unownForm = ['a', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k',
 conditionalBosses[`${P.Unown}-${unownForm[dayOfMonth]}`] = captureUnown;
 export const bossPrizes = {
     [`${P.Pidgeotto}-var1`]: ['sharpbeak'],
+    [`${P.Clefable}-var2`]: ['moonstone'],
     [`${P.Golbat}-var1`]: ['poisonbarb'],
+    [`${P.Gengar}-var2`]: ['sunstone'],
     [`${P.Espeon}-var1`]: ['sunstone'],
     [`${P.Umbreon}-var1`]: ['moonstone'],
     [`${P.Spiritomb}-var1`]: ['reapercloth'],

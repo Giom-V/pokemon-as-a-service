@@ -31,7 +31,7 @@ export const BATTLE_TIERS = {
         'potw-332', P.Altaria, P.Lunatone, P.Solrock, P.Whiscash, P.Crawdaunt,
         P.Milotic, 'potw-357', 'potw-362', 'potw-365', P.Huntail, P.Gorebyss, P.Relicanth,
         'potw-370', P.Salamence, P.Kyogre, P.Groudon,
-        P.Spiritomb, P.Dusknoir,
+        P.Spiritomb, P.Lickilicky, P.Dusknoir,
     ],
     'Red Cup': [
         'potw-003', 'potw-006', 'potw-009', 'potw-010', 'potw-012', 'potw-015', 'potw-018', 'potw-020',
@@ -83,7 +83,7 @@ export const BATTLE_TIERS = {
         P.Girafarig, /*P.Hippowdon,*/ P.Azumarill,
         /*P.Toxicroak, P.Carnivine,*/ P.Octillery,
         P.Tentacruel, P.Milotic, P.Mantine,
-        P.Gardevoir,
+        P.Gardevoir, /* P.Gallade,*/ P.Lickilicky,
         P.Vaporeon, P.Jolteon, P.Flareon, P.Espeon, P.Umbreon,
         P.Altaria, /*P.Togekiss,*/ P.Houndoom,
         P.Tropius, /*P.Rhyperior*/ P.Dusknoir, /*P.PorygonZ*/ , P.Scizor,
@@ -105,8 +105,8 @@ export const BATTLE_TIERS = {
         'potw-252', 'potw-255', 'potw-261',
         'potw-263', 'potw-265', 'potw-270', 'potw-273', 'potw-278', 'potw-280', 'potw-285', 'potw-296',
         'potw-298', 'potw-300', 'potw-304', 'potw-309', 'potw-316', 'potw-318', P.Wailmer,
-        'potw-331', 'potw-360', 'potw-361', 'potw-363', 'potw-370',
-        P.Bagon,
+        'potw-331', 'potw-360', 'potw-361', 'potw-363', 'potw-370', P.Bagon,
+        P.Bonsly, P.Mime_Jr,
     ]
 };
 //# sourceMappingURL=battle-tiers.js.map

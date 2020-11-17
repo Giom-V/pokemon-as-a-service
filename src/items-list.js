@@ -332,6 +332,20 @@ const ITEMS_OTHER = {
         buy: 0, sell: 12,
         battle: true, daycare: true,
     },
+    rockincense: {
+        label: 'Rock Incense',
+        category: 'items',
+        description: 'An item that may be held. Its aroma boosts the power of Rock-type moves.',
+        buy: 0, sell: 12,
+        battle: true, daycare: true,
+    },
+    oddincense: {
+        label: 'Odd Incense',
+        category: 'items',
+        description: 'An item that may be held. Its aroma boosts the power of Psychic-type moves.',
+        buy: 0, sell: 12,
+        battle: true, daycare: true,
+    },
     raidpass: {
         label: 'Raid Pass',
         category: 'items',
@@ -1136,28 +1150,7 @@ const ITEMS_MOVES = {
         category: 'trs',
         buy: 12, sell: 6,
         battle: true, daycare: false,
-    }
-    // 'tr-Endure': {
-    //   label: 'TR-0XX Endure',
-    //   category: 'trs',
-    //   buy: 16, sell: 8,
-    // },
-    // 'tr-Fake Out': {
-    //   label: 'TR-016 Fake Out',
-    //   category: 'trs',
-    //   buy: 16, sell: 8,
-    // },
-    // 'tr-Endeavor': {
-    //   label: 'TR-02X Endeavor',
-    //   category: 'trs',
-    //   buy: 16, sell: 8,
-    // },
-    // 'tr-Imprison': {
-    //   label: 'TR-028 Imprison',
-    //   category: 'trs',
-    //   buy: 16, sell: 8,
-    // },
-    // tr-Mist
+    },
 };
 export const ITEMS = Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({}, ITEMS_POKEBALLS), ITEMS_TREASURE), ITEMS_OTHER), ITEMS_HOLD), ITEMS_BERRIES), ITEMS_BATTLE), ITEMS_MOVES);
 export const BAZAAR_OPEN = 0;
