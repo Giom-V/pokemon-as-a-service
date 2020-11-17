@@ -178,15 +178,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     // 15% chance to get a hold item
     if (HOLD_ITEMS_15[selectedPokemon] && Math.random() < 0.15 /* 15% */) {
       holdItem = HOLD_ITEMS_15[selectedPokemon]
-    }
-  
-    // If the user is suspected to be running a script, they will never get a held item
-    if (doc.data().releasedTimes) {
-      if (checkScripting(doc.data().releasedTimes)) {
-        holdItem = undefined
-      }
-    }
- 
+    } 
     
     // Add to bag
     if (holdItem) {
@@ -225,7 +217,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     // Are there certain players who are catching too much via scripts?
     // This may result in database transactions failing elsewhere due to
     // contention.
-    await Utils.delay(1000) // Add a second to each function call
+    // await Utils.delay(1000) // Add a second to each function call
     // Hopefully this will be sufficient in creating enough of a buffer
     // to allow database events elsewhere to proceed.
   }
@@ -264,6 +256,7 @@ export const RELEASE_ULTRA = [ 'potw-003', 'potw-006', 'potw-009', 'potw-012', '
   P.Registeel, P.Latias, P.Latios, P.Kyogre, P.Groudon,
   P.Rayquaza, P.Jirachi, P.Deoxys, P.Deoxys_Attack,
   P.Deoxys_Defense, P.Deoxys_Speed,
+  P.Lickilicky,
 ]
 
 const RELEASE_GREAT = [ 'potw-002', 'potw-005', 'potw-008', 'potw-011', 'potw-014', 'potw-017', 'potw-020', 'potw-022',
