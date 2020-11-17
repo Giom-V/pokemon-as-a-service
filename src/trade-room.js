@@ -14,6 +14,7 @@ import '@polymer/paper-dialog/paper-dialog.js';
 import '@polymer/paper-listbox/paper-listbox.js';
 import '@polymer/paper-item/paper-item.js';
 import './collapsible-card'
+import * as Badge from './badge.js'
 import * as Sprite from './sprites.js'
 
 import './shared-styles.js';
@@ -68,20 +69,33 @@ class TradeRoom extends PolymerElement {
         <br>
         <b>My Offer</b>
         <br>
-        <img id="selectedPokemon" />
-        <img id="selectedItem" />
+        <img id="selectedPokemon" src$="{{yourOfferSpeciesSprite}}" /><br>
+        <small>{{yourOfferSpeciesLabel}}</small><br>
+        <img id="selectedItem" src$="{{yourOfferItemSprite}}" />
+        <br>
+        <template is="dom-if" if="{{yourConfirmed}}">
+        CHECKMARK
+        </template>
         <br>
 
         <paper-button raised id="btn-confirm" on-tap="confirm" disabled>Confirm</paper-button>
+        <br><br>
+        <paper-button raised id="btn-close" on-tap="close" disabled>Close Trade Room</paper-button>
       </div>
 
       <div class="card">
-        LDAP@
+        {{otherLdap}}@
         <br>
-        <div id="ldap-hidden"></div>
+        <div id="ldap-hidden">{{otherHidden}}</div>
         <br>
-        <img id="ldap-pokemon" />
-        <img id="ldap-item" />
+        <img id="selectedPokemon" src$="{{otherOfferSpeciesSprite}}" /><br>
+        <small>{{otherOfferSpeciesLabel}}</small>
+        <br>
+        <img id="selectedItem" src$="{{otherOfferItemSprite}}" />
+        <br>
+        <template is="dom-if" if="{{otherConfirmed}}">
+        CHECKMARK
+        </template>
         <br>
 
         <span id="ldap-confirmed"></span>
@@ -99,12 +113,14 @@ class TradeRoom extends PolymerElement {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
-    // Populate the datalist for autocomplete
   }
 
   async close() {
-    // TODO
-    await firebase.functions().httpsCallable('trade_close')({roomId: this.roomId})
+    try { 
+      await firebase.functions().httpsCallable('trade_close')({roomId: this.roomId})
+    } catch (e) {
+      alert(e)
+    }
   }
 
   updateData(data) {
@@ -141,8 +157,57 @@ class TradeRoom extends PolymerElement {
 
   hostOrJoin(roomId) {
     // Either you're the host or you can join (or you cannot join)
-    // Do some stuff here
-    // Get a 'role'
+    this.db.collection('trades').doc(roomId).onSnapshot(doc => {
+      if (!doc.exists) {
+        alert('ERRNO 1')
+        return
+      }
+      const data = doc.data()
+      if (!data.active) {
+        alert('ERRNO 3')
+        return
+      }
+      // Get a 'role'
+      if (data.host.id === firebase.auth().getUid()) {
+        this.role = 'host'
+        this.otherRole = 'player'
+      } else if (data.player === undefined) {
+        this.role = 'player'
+        this.otherRole = 'host'
+        this.joinTradeRoom(roomId)
+      } else {
+        this.role = 'INVALID'
+        alert('ERRNO 2')
+        return
+      }
+
+      this.tradeRoom = data
+      this.otherLdap = data[this.otherRole] !== undefined ?
+        data[this.otherRole].ldap : 'Waiting...'
+
+      const yourOfferSpecies = data[this.role].offerSpecies
+      this.yourOfferSpeciesLabel = Badge.toLabel(yourOfferSpecies)
+      this.yourOfferSpeciesSprite = Sprite.pkmn(yourOfferSpecies)
+      this.yourOfferItemSprite = Sprite.pkmn(data[this.role].offerItem)
+      this.yourConfirmed = data[this.role].offerConfirmed
+      
+      const otherOfferSpecies = data[this.otherRole].offerSpecies
+      this.otherOfferSpeciesLabel = Badge.toLabel(otherOfferSpecies)
+      this.otherOfferSpeciesSprite = Sprite.pkmn(otherOfferSpecies)
+      this.otherOfferItemSprite = Sprite.pkmn(data[this.otherRole].offerItem)
+      this.otherConfirmed = data[this.otherRole].offerConfirmed
+      this.otherHidden = data[this.otherRole].hiddenItems
+    })
+  }
+
+  async joinTradeRoom(roomId) {
+    try {
+      await firebase.functions().httpsCallable('trade_room_join')({
+        roomId,
+      })
+    } catch (e) {
+      alert(e)
+    }
   }
 
   async updateMsg() {

@@ -45,7 +45,7 @@ export interface UserDoc {
   // Related to private trades
   trainersTraded?: number
   // Notifications - v1
-  notifications?: string[]
+  notifications?: string[] | Notification[]
 }
 
 export interface EggDoc {
@@ -151,6 +151,7 @@ export interface DbRaid {
 
 interface DbTradeRoomParticipant {
   id: string
+  ldap: string
   hiddenItems: string[]
   offerSpecies?: BadgeId
   offerItem?: ItemId
@@ -162,4 +163,16 @@ export interface DbTradeRoom {
   player?: DbTradeRoomParticipant
   active: boolean
   timestamp: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
+}
+
+export type NotificationType =
+  'GTS_COMPLETE' |
+  'RAID_RESET' |
+  'RAID_EXPIRE'
+
+export interface Notification {
+  msg: string
+  link: string
+  timestamp: number
+  cat: NotificationType
 }

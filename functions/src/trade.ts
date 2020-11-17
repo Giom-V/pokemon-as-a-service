@@ -23,6 +23,7 @@ export const trade_room_create = functions.https.onCall(async (_, context) => {
   const tradeRoom: DbTradeRoom = {
     host: {
       id: userId,
+      ldap: user.ldap,
       hiddenItems: user.hiddenItemsFound,
       offerConfirmed: false,
     },
@@ -60,6 +61,7 @@ export const trade_room_join = functions.https.onCall(async (data, context) => {
 
   room.player = {
     id: userId,
+    ldap: user.ldap,
     hiddenItems: user.hiddenItemsFound,
     offerConfirmed: false,
   }
