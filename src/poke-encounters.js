@@ -15,11 +15,7 @@ import { SHINY_LIST } from './shiny';
 import { ITEMS } from './items-list.js';
 import { getForecasts } from './utils.js';
 import { Globe } from './locations-list'
-
-// See functions/src/game-config.ts
-const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
-const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
-const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
+import * as Q from './quests'
 
 class PokeEncounters extends PolymerElement {
   static get template() {
@@ -110,6 +106,9 @@ class PokeEncounters extends PolymerElement {
         <template is="dom-if" if="[[hasCatchGsc]]">
           <img src="[[hasCatchGsc]]" title="GSC Catching Charm" />
         </template>
+        <template is="dom-if" if="[[hasCatchRse]]">
+          <img src="[[hasCatchRse]]" title="RSE Catching Charm" />
+        </template>
 
         <p>
           You are currently in <b>[[locationsLabel]]</b>.
@@ -188,15 +187,18 @@ class PokeEncounters extends PolymerElement {
       this.$['encounter-response-msg'].innerText = 'You have no Pokeballs, so you cannot catch any Pokemon.'
     }
 
-    if (hiddenItemsFound.includes(SHINY_CHARM)) {
+    if (hiddenItemsFound.includes(Q.SHINY_CHARM)) {
       this.hasShinyCharm = Sprite.item('shinycharm')
       this.shinys = SHINY_LIST.length
     }
-    if (hiddenItemsFound.includes(CATCH_CHARM_RBY)) {
+    if (hiddenItemsFound.includes(Q.CATCH_CHARM_RBY)) {
       this.hasCatchRby = Sprite.item('catchingcharm-rby')
     }
-    if (hiddenItemsFound.includes(CATCH_CHARM_GSC)) {
+    if (hiddenItemsFound.includes(Q.CATCH_CHARM_GSC)) {
       this.hasCatchGsc = Sprite.item('catchingcharm-gsc')
+    }
+    if (hiddenItemsFound.includes(Q.CATCH_CHARM_RSE)) {
+      this.hasCatchRse = Sprite.item('catchingcharm-rse')
     }
   }
 

@@ -13,6 +13,7 @@ export const MAGNETTRAIN_PASS = 'C4Nkyuy7Dsdpoutsv3K9'
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
 export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
+export const CATCH_CHARM_RSE = 'vJHZReab8dpsCgz6ixJy'
 
 export interface Quest {
   docId: string
@@ -20,7 +21,8 @@ export interface Quest {
   title: string
   hint: string[]
   quest?: LegendaryQuest
-  gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' | 'Xv1vMdFBFFqitJNgmPrU'
+  gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
+    'Xv1vMdFBFFqitJNgmPrU' | 'vJHZReab8dpsCgz6ixJy'
 }
 
 export interface GlobalQuest extends Quest {
@@ -192,6 +194,11 @@ export const POKEDEX_QUESTS: Quest[] = [{
   title: 'Johto Catching Charm',
   hint: ['Professor Elm will award you this charm when you catch 40 or more Pokemon from Johto.']
 }, {
+  docId: CATCH_CHARM_RSE,
+  badge: 'potw-item-catchingcharm-rse',
+  title: 'Hoenn Catching Charm',
+  hint: ['Professor Birch will award you this charm when you catch 54 or more Pokemon from Hoenn.']
+}, {
   docId: SHINY_CHARM,
   badge: 'potw-item-shinycharm',
   title: 'Shiny Charm',
@@ -207,12 +214,12 @@ export const GLOBAL_QUEST_DATE = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'shinyHoOh',
-  badge: 'potw-250-shiny',
-  boss: 'potw-250-shiny-var1' as P.BadgeId,
-  title: 'Shiny Ho-Oh Raids',
+  dbKey: 'shinyCelebi',
+  badge: 'potw-251-shiny',
+  boss: 'potw-251-shiny-var1' as P.BadgeId,
+  title: 'Shiny Celebi Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Pokeballs will unlock a day of Shiny Ho-Oh raids.']
+  hint: ['A global pot of 1,000,000 Pokeballs will unlock a day of Shiny Celebi raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Achivement[] = [{

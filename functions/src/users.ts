@@ -390,6 +390,15 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
         console.log(`Removed a GSC catch charm from ${ldap}@ ${userId}`)
       }
 
+      // Catch Charm Check RSE -> DPPt
+      if (hoenn.length >= 54 && !hiddenItemsFound.includes(CATCH_CHARM_RSE)) {
+        hiddenItemsFound.push(CATCH_CHARM_RSE)
+        console.log(`Gave a RSE catch charm to ${ldap}@ ${userId}`)
+      } else if (hoenn.length < 54 && hiddenItemsFound.includes(CATCH_CHARM_RSE)) {
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(CATCH_CHARM_RSE), 1)
+        console.log(`Removed a RSE catch charm from ${ldap}@ ${userId}`)
+      }
+
       // Update DB
       console.log(`${userId} - Updating DB entry...`)
       await transaction.update(userDoc.ref, {
