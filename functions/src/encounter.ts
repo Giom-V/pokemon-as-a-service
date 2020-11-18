@@ -1035,6 +1035,17 @@ const ENCOUNTERS_NET = (_, __, location?: Location) => {
   }
 }
 
+// repeatball: Don't allow just _any_ Pokemon to be recaught
+const invalidList = [
+  ...RELEASE_ULTRA,
+  P.Graveler, P.Kadabra, P.Haunter, P.Machoke, // Too easy to spam-create trades for ultra balls
+  P.Articuno, P.Zapdos, P.Moltres, P.Mewtwo, P.Mew,
+  P.Raikou, P.Entei, P.Suicune, P.Lugia, P.Ho_Oh, P.Celebi,
+  P.Regirock, P.Regice, P.Registeel, P.Latias, P.Latios,
+  P.Kyogre, P.Groudon, P.Rayquaza, P.Jirachi, P.Deoxys,
+  P.Deoxys_Attack, P.Deoxys_Defense, P.Deoxys_Speed,
+]
+
 interface EncounterTable {
   [key: string]: (user: UserDoc, time: Date, location?: Location) => Encounter
 }
@@ -1064,21 +1075,11 @@ export const ENCOUNTERS: EncounterTable = {
   nestball: ENCOUNTERS_NEST,
   netball: ENCOUNTERS_NET,
   repeatball: (user) => {
-    // Don't allow just _any_ Pokemon to be recaught
-    const invalidList = [
-      ...RELEASE_ULTRA,
-      P.Graveler, P.Kadabra, P.Haunter, P.Machoke, // Too easy to spam-create trades for ultra balls
-      P.Articuno, P.Zapdos, P.Moltres, P.Mewtwo, P.Mew,
-      P.Raikou, P.Entei, P.Suicune, P.Lugia, P.Ho_Oh, P.Celebi,
-      P.Regirock, P.Regice, P.Registeel, P.Latias, P.Latios,
-      P.Kyogre, P.Groudon, P.Rayquaza, P.Jirachi, P.Deoxys,
-      P.Deoxys_Attack, P.Deoxys_Defense, P.Deoxys_Speed,
-    ]
-    const validBadges = user.currentBadges.filter(
-      badge => SHINY_LIST.includes(Badge.toSimpleString(badge))
+    const validBadges = user.currentBadges.map(
+      x => Badge.toSimpleString(x)
     ).filter(
-      badge => !invalidList.includes(Badge.toSimpleString(badge))
-    ).map(x => Badge.toSimpleString(x))
+      badge => SHINY_LIST.includes(badge) && !invalidList.includes(badge)
+    )
     return {
       shinyMultipler: 2,
       list: validBadges as BadgeId[],
