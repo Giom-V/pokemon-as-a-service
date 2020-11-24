@@ -325,6 +325,13 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
   let html = ''
   // throw new functions.https.HttpsError('invalid-argument', 'GTS is borked right now :\\');
 
+  await A.verify(userId, ['gts', 'pokedex'])
+
+  // AAAHHH
+  const intermediateGts = await db.collection('gts').doc(tradeId).get()
+  const intermediateUser = intermediateGts.data().user
+  await A.verify(intermediateUser, ['gts', 'pokedex'])
+
   // Wrap the entire operation in a single transaction
   // The MERCHANT actively trades the SEEKING pokemon
   // with the SELLER, who has the OFFERED pokemon
@@ -411,7 +418,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
           stale: true,
           timestampStale: FieldValue.serverTimestamp()
         })
-        await cacheRemove(gtsRef.id)
+        await cacheRemove(gtsRef.id) 
         throw new functions.https.HttpsError('unavailable',
           'Seller does not have this Pokemon')
       }
@@ -426,15 +433,19 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       }
       console.debug(`${tradeId} - Swap occurred`)
 
-      await A.updatePokedex(transaction, {
-        userId: merchantDoc.id,
-        speciesId: lookingForId,
-      })
-      await A.updatePokedex(transaction, {
-        userId: sellerDoc.id,
-        speciesId: speciesId,
-      })
-      console.debug(`${tradeId} - Updated adventure logs`)
+      try {
+        await A.updatePokedex(transaction, {
+          userId: merchantDoc.id,
+          speciesId: lookingForId,
+        })
+        await A.updatePokedex(transaction, {
+          userId: sellerDoc.id,
+          speciesId: speciesId,
+        })
+        console.debug(`${tradeId} - Updated adventure logs`)
+      } catch (e) {
+        console.warn('AAAAHHHH')
+      }
 
       if (merchantTradeNotes.html) {
         html += merchantTradeNotes.html

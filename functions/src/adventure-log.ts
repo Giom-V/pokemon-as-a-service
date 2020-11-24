@@ -134,27 +134,54 @@ export async function updateGts(
   })
   console.debug(`Update GTS - ${JSON.stringify(opt)}`)
   if (created) {
-    await t.update(ref, {
-      created: {
-        [opt.tradeId]: {
-          partner: opt.gtsDoc.user2,
-          timestamp: opt.gtsDoc.timestampCompleted,
-          offer: opt.gtsDoc.speciesId,
-          seeking: opt.gtsDoc.lookingForId,
+    try {
+      await t.update(ref, {
+        created: {
+          [opt.tradeId]: {
+            partner: opt.gtsDoc.user2,
+            timestamp: opt.gtsDoc.timestampCompleted,
+            offer: opt.gtsDoc.speciesId,
+            seeking: opt.gtsDoc.lookingForId,
+          }
         }
-      }
-    })
+      })
+    } catch (e) {
+      console.log(`Shoot - GTS AL fail ${e}`)
+      await t.set(ref, {
+        created: {
+          [opt.tradeId]: {
+            partner: opt.gtsDoc.user2,
+            timestamp: opt.gtsDoc.timestampCompleted,
+            offer: opt.gtsDoc.speciesId,
+            seeking: opt.gtsDoc.lookingForId,
+          }
+        }
+      })
+    }
   } else {
-    await t.update(ref, {
-      completed: {
-        [opt.tradeId]: {
-          partner: opt.gtsDoc.user2,
-          timestamp: opt.gtsDoc.timestampCompleted,
-          offer: opt.gtsDoc.speciesId,
-          seeking: opt.gtsDoc.lookingForId,
+    try {
+      await t.update(ref, {
+        completed: {
+          [opt.tradeId]: {
+            partner: opt.gtsDoc.user2,
+            timestamp: opt.gtsDoc.timestampCompleted,
+            offer: opt.gtsDoc.speciesId,
+            seeking: opt.gtsDoc.lookingForId,
+          }
         }
-      }
-    })
+      })
+    } catch (e) {
+      await t.set(ref, {
+        completed: {
+          [opt.tradeId]: {
+            partner: opt.gtsDoc.user2,
+            timestamp: opt.gtsDoc.timestampCompleted,
+            offer: opt.gtsDoc.speciesId,
+            seeking: opt.gtsDoc.lookingForId,
+          }
+        }
+      })
+    }
   }
 
   await t.update(meta.ref, {
@@ -197,12 +224,19 @@ export async function updatePokedex(
   const {ref, pokedex} = await getRef(t, adventureLog, metadata, 'pokedex', 'countPokedex', 10_000, {
     badges: []
   })
-  await t.update(ref, {
-    badges: FieldValue.arrayUnion(Badge.toSimpleString(opts.speciesId))
-  })
+  try {
+    await t.update(ref, {
+      badges: FieldValue.arrayUnion(Badge.toSimpleString(opts.speciesId))
+    })
+  } catch (e) {
+    console.log(`Shoot - Pokedex AL fail ${e}`)
+    await t.set(ref, {
+      badges: [Badge.toSimpleString(opts.speciesId)]
+    })
+  }
   await t.update(meta.ref, {
     pokedex,
-    countPokedex: 0 // We don't really have a good way to assess this, and it's not necessary to have it right now.
+    countPokedex: 1 // We don't really have a good way to assess this, and it's not necessary to have it right now.
   })
 }
 
@@ -216,4 +250,56 @@ export async function readPokedex(userId: string, opts: ReadOptions) {
     response.push(ref.data())
   }
   return response
+}
+
+/**
+ * Forcefully sets non-existent docs in Adventure Log
+ *
+ * @param userId User ID
+ * @param keys Types of docs to verify
+ */
+export async function verify(userId: string, keys: string[]) {
+  console.info(`${userId} - Verify keys ${keys} exist`)
+  const {adventureLog, meta, metadata} = await getMetaDoc(userId)
+  for (const key of keys) {
+    if (metadata[key] && metadata[key].length) {
+      const id = metadata[key][metadata[key].length - 1]
+      const doc = await adventureLog.doc(id).get()
+      if (!doc.exists) {
+        console.log(`${userId} - Need to set ${id}`)
+        await doc.ref.set({}) // Empty
+      } else {
+        console.info(`${userId} - Doc ${id} exists`)
+      }
+    } else {
+      const id = `${key}0`
+      const counter = `count${key.substring(0, 1).toUpperCase()}${key.substring(1)}`
+      const doc = await adventureLog.doc(id).get()
+      console.log(`${userId} - Need to set originally set ${id}`)
+      await doc.ref.set({}) // Empty set
+      await meta.ref.update({
+        [key]: [id],
+        [counter]: 0,
+      })
+    }
+    console.info(`${userId} - Verified AL ${key}`)
+  }
+}
+
+/**
+ * Delete all adventure log entries for a given type
+ * @param userId User ID to delete for
+ * @param key Adventure log key
+ */
+export async function clear(userId: string, key: string) {
+  const counter = `count${key.substring(0, 1).toUpperCase()}${key.substring(1)}`
+
+  const {adventureLog, meta, metadata} = await getMetaDoc(userId)
+  for (const docId of metadata[key]) {
+    await adventureLog.doc(docId).delete()
+  }
+  await meta.ref.update({
+    [key]: [],
+    [counter]: 0,
+  })
 }
