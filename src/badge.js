@@ -3,6 +3,12 @@ export const pokemonForms = ['', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
     'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u',
     'v', 'w', 'x', 'y', 'z', '?', '!', 'sunny', 'rainy', 'snowy',
     'attack', 'defense', 'speed'];
+export function Pokemon(id, other) {
+    const pkmn = Badge.toBadge(id);
+    pkmn.gender = other.gender;
+    pkmn.variant = other.var;
+    return Badge.toString(pkmn);
+}
 export class Badge {
     static toBadge(badgeString) {
         const [potw, id, ...params] = badgeString.split('-');

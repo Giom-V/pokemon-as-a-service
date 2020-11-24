@@ -1,6 +1,6 @@
 import * as P from './type-pokemon';
 import * as L from './legendary-quests';
-import { Badge } from './badge';
+import { Badge, Pokemon } from './badge';
 import * as Q from './quests';
 export const standardBosses = [
     [],
@@ -254,10 +254,31 @@ const captureSpiritomb = {
             msg: 'You need to have connected with 108 souls',
         }]
 };
+const captureStaraptor = {
+    hints: [{
+            completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Pidgeot),
+            msg: 'Have you seen a large Pigeon?',
+        }, {
+            completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Noctowl),
+            msg: 'Have you seen a hypnotic owl?',
+        }, {
+            completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Swellow),
+            msg: 'Have you seen an intimidating swallow?',
+        }, {
+            completed: (r) => isThanksgivingish(),
+            msg: 'Are you feeling thankful?',
+        }]
+};
 // Additional T5 raids
 export const conditionalBosses = {
     // [`${P.Deoxys_Attack}-var1`]: L.captureDeoxysAtk,
     [`${P.Deoxys_Defense}-var1`]: L.captureDeoxysDef,
+    // [`${P.Deoxys_Speed}-var1`]: captureDeoxys,
+    // [`${P.Latias}-var1`]: captureLatias,
+    // [`${P.Latios}-var1`]: captureLatios,
+    // [`${P.Spiritomb}-var1`]: captureSpiritomb,
+    [Pokemon(P.Staraptor, { var: 1, gender: 'male' })]: captureStaraptor,
+    [Pokemon(P.Staraptor, { var: 1, gender: 'female' })]: captureStaraptor,
 };
 const captureUnown = {
     hints: [{

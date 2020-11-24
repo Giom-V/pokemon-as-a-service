@@ -1495,7 +1495,7 @@ export const johto = {
         ],
         novelMoves: [[],
             ['Psychic'],
-            ['Power Gem', 'Thunder Wave'],
+            ['Thunderbolt', 'Thunder Wave'],
         ],
         "spAttack": 85,
         "spDefense": 85,

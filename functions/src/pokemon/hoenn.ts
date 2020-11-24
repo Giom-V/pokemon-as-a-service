@@ -336,7 +336,8 @@ export const hoenn: PokemonData = {
       'Mud Sport', 'Sunny Day', 'Rain Dance', 'Belly Drum',
     ],
     novelMoves: [[],
-      ['Play Rough']
+      ['Play Rough'],
+      ['Shadow Claw', 'Belly Drum'],
     ]
   },
   'potw-264': {
@@ -358,7 +359,8 @@ export const hoenn: PokemonData = {
       'Mud Sport', 'Sunny Day', 'Rain Dance', 'Belly Drum', 'Switcheroo',
     ],
     novelMoves: [[],
-      ['Play Rough']
+      ['Play Rough'],
+      ['Shadow Claw', 'Belly Drum'],
     ]
   },
   'potw-265': {
@@ -1484,7 +1486,8 @@ export const hoenn: PokemonData = {
       'Endeavor',
     ],
     novelMoves: [[],
-      ['Mud-Slap']
+      ['Mud-Slap'],
+      ['Endeavor'],
     ],
   },
   'potw-305': {
@@ -1517,7 +1520,8 @@ export const hoenn: PokemonData = {
       'Endeavor',
     ],
     novelMoves: [[],
-      ['Earthquake']
+      ['Earthquake'],
+      ['Endeavor'],
     ],
   },
   'potw-306': {
@@ -1555,7 +1559,8 @@ export const hoenn: PokemonData = {
       'Endeavor',
     ],
     novelMoves: [[],
-      ['Outrage']
+      ['Outrage'],
+      ['Endeavor'],
     ]
   },
   'potw-307': {
@@ -3674,6 +3679,7 @@ export const hoenn: PokemonData = {
       'Sandstorm', 'Sunny Day', 'Safeguard', 'Rock Polish',
     ],
     novelMoves: [['Dig', 'Thunder Punch', 'Ice Punch'],
+      ['Thunder Punch', 'Sandstorm'],
     ],
   },
   'potw-378': {
@@ -3704,6 +3710,7 @@ export const hoenn: PokemonData = {
       'Hail', 'Sandstorm', 'Rain Dance', 'Safeguard', 'Rock Polish',
     ],
     novelMoves: [['Ancient Power', 'Mud-Slap', 'Thunderbolt'],
+      ['Earthquake', 'Hail'],
     ],
   },
   'potw-379': {
@@ -3736,6 +3743,7 @@ export const hoenn: PokemonData = {
       'Iron Defense', 'Sunny Day', 'Safeguard', 'Rock Polish',
     ],
     novelMoves: [['Thunder Punch', 'Rock Tomb', 'Counter'],
+      ['Earthquake', 'Sandstorm'],
     ],
   },
   'potw-380': {

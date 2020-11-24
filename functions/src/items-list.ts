@@ -888,6 +888,12 @@ const ITEMS_MOVES: ItemList = {
     buy: 20, sell: 10,
     battle: true, daycare: false,
   },
+  [TX('tm', 'Double Hit')]: {
+    label: 'TM-081 Double Hit',
+    category: 'tms',
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
+  },
   [TX('tm', 'Nature Power')]: {
     label: 'TM-089 Nature Power',
     category: 'tms',
@@ -1181,6 +1187,12 @@ const ITEMS_MOVES: ItemList = {
     label: 'TR-044 Quick Attack',
     category: 'trs',
     buy: 12, sell: 6,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Embargo')]: {
+    label: 'TR-045 Embargo',
+    category: 'trs',
+    buy: 0, sell: 6,
     battle: true, daycare: false,
   },
   // 'tr-Endure': {
