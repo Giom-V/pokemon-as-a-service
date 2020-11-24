@@ -1,4 +1,6 @@
 import * as Pkmn from './pokemon'
+import { PokemonGender } from './pokemon/types'
+import { BadgeId } from './type-pokemon'
 
 export type PokemonForm = '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' |
   'i' | 'j' | 'k' | 'l' | 'm' | 'n' | 'o' | 'p' | 'q' | 'r' | 's' | 't' | 'u' |
@@ -13,9 +15,21 @@ export const pokemonForms = ['', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
 export interface IBadge {
   id: number
   form: PokemonForm
-  gender: 'male' | 'female' | ''
+  gender: PokemonGender
   shiny: boolean
   variant?: number
+}
+
+interface PokemonParts {
+  gender?: PokemonGender,
+  var?: number
+}
+
+export function Pokemon(id: BadgeId, other: PokemonParts) {
+  const pkmn = Badge.toBadge(id)
+  pkmn.gender = other.gender
+  pkmn.variant = other.var
+  return Badge.toString(pkmn)
 }
 
 export class Badge implements IBadge {
