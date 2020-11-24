@@ -714,55 +714,56 @@ class GlobalTradeSystem extends PolymerElement {
   async showHistory() {
     this.$['btn-history'].disabled = true
     const res = await firebase.functions().httpsCallable('gts_history')()
-    this.$['btn-history'].disabled = false
     this.$['gts-history'].style.display = 'block'
-    const {entriesCreated, entriesCompleted} = res.data
-    this.historyTradesCreated = entriesCreated.map(entry => {
-      const {species, lookingFor, speciesId, lookingForId, timestampInitiated} = entry
-      let date
-      if (timestampInitiated && timestampInitiated._seconds) {
-        date = new Date(timestampInitiated._seconds * 1000).toDateString()
-      } else if (timestampInitiated) {
-        date = new Date(timestampInitiated).toDateString()
-      } else {
-        date = "Date unknown"
-      }
-      if (species === undefined && speciesId === undefined) {
-        console.error('Broken trade', entry)
-        return
-      }
-      const speciesLabel = species ? species : Pkmn.get(speciesId).species
-      const seekingLabel = lookingFor ? lookingFor : Pkmn.get(lookingForId).species
+    const historyArray = res.data
 
-      return {
-        species: speciesLabel,
-        lookingFor: seekingLabel,
-        date
-      }
-    })
+    this.set('historyTradesCreated', [])
+    this.set('historyTradesCompleted', [])
+    for (const history of historyArray) {
+      const {created, completed} = history
+      const entriesCreated = Object.values(created)
+      const entriesCompleted = Object.values(completed)
+      entriesCreated.forEach(entry => {
+        const {seeking, offer, timestamp} = entry
+        let date
+        if (timestamp && timestamp._seconds) {
+          date = new Date(timestamp._seconds * 1000).toDateString()
+        } else if (timestamp) {
+          date = new Date(timestamp).toDateString()
+        } else {
+          date = "Date unknown"
+        }
+        const speciesLabel = Badge.toLabel(offer)
+        const seekingLabel = Badge.toLabel(seeking)
 
-    this.historyTradesCompleted = entriesCompleted.map(entry => {
-      const {species, lookingFor, speciesId, lookingForId, timestampCompleted} = entry;
-      let date
-      if (timestampCompleted && timestampCompleted._seconds) {
-        date = new Date(timestampCompleted._seconds * 1000).toDateString()
-      } else if (timestampCompleted) {
-        date = new Date(timestampCompleted).toDateString()
-      } else {
-        date = "Date unknown"
-      }
-      if (species === undefined && speciesId === undefined) {
-        console.error('Broken trade', entry)
-        return
-      }
-      const speciesLabel = species ? species : Pkmn.get(speciesId).species
-      const seekingLabel = lookingFor ? lookingFor : Pkmn.get(lookingForId).species
-      return {
-        species: speciesLabel,
-        lookingFor: seekingLabel,
-        date
-      }
-    })
+        const entryDatum = {
+          species: speciesLabel,
+          lookingFor: seekingLabel,
+          date
+        }
+        this.push('historyTradesCreated', entryDatum)
+      })
+      entriesCompleted.forEach(entry => {
+        const {seeking, offer, timestamp} = entry
+        let date
+        if (timestamp && timestamp._seconds) {
+          date = new Date(timestamp._seconds * 1000).toDateString()
+        } else if (timestamp) {
+          date = new Date(timestamp).toDateString()
+        } else {
+          date = "Date unknown"
+        }
+        const speciesLabel = Badge.toLabel(offer)
+        const seekingLabel = Badge.toLabel(seeking)
+
+        const entryDatum = {
+          species: speciesLabel,
+          lookingFor: seekingLabel,
+          date
+        }
+        this.push('historyTradesCompleted', entryDatum)
+      })
+    }
   }
 
   async newTradeRoom() {
