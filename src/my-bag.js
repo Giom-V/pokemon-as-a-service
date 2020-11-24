@@ -252,10 +252,6 @@ class MyBag extends PolymerElement {
         'zinc',
         'calcium',
         'prismscale',
-        'tm-Rollout',
-        'tm-Ancient Power',
-        'tm-Double Hit',
-        'tr-Mimic',
         'expcandyxs',
         'expcandys',
         'expcandym',
@@ -276,6 +272,28 @@ class MyBag extends PolymerElement {
       ].forEach(item => {
         try {
           this.$['items-berry'].querySelector(`#item-icon-${item}`).onclick = () => {
+            handleDialog(item)
+          };
+        } catch (e) {}
+      });
+
+      [
+        'tm-Rollout',
+        'tm-Ancient Power',
+        'tm-Double Hit',
+      ].forEach(item => {
+        try {
+          this.$['items-tms'].querySelector(`#item-icon-${item}`).onclick = () => {
+            handleDialog(item)
+          };
+        } catch (e) {}
+      });
+
+      [
+        'tr-Mimic',
+      ].forEach(item => {
+        try {
+          this.$['items-trs'].querySelector(`#item-icon-${item}`).onclick = () => {
             handleDialog(item)
           };
         } catch (e) {}
