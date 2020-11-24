@@ -8,6 +8,8 @@ export type EggGroup = 'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Field' | 'Fai
     | 'Human-Like' | 'Water 3' | 'Mineral' | 'Amorphous' | 'Water 2' | 'Ditto' | 'Dragon'
     | 'Undiscovered'
 
+export type PokemonGender = 'male' | 'female' | ''
+
 export interface PokemonDoc {
   species: string
   pokedex: string
@@ -33,6 +35,7 @@ export interface PokemonDoc {
   levelTo?: string | string[]
   // Other metadata
   forms?: string[]
+  gender?: PokemonGender[]
 }
 
 export type PokemonData = {[id: string]: PokemonDoc}
