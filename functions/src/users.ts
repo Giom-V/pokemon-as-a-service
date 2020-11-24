@@ -4,10 +4,10 @@ import { getTradeHistory } from './gts';
 import { Badge } from './badge';
 import { getDayCareHistory } from './day-care';
 import { UserDoc } from './db-types';
-import { POKEDOLL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from './quests';
+import { POKEDOLL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE } from './quests';
 import { genAdventureLog, ItemEntry } from './items';
 import { Globe } from './locations-list';
-import { readPokedex } from './adventure-log';
+import { clear, readPokedex } from './adventure-log';
 import { badge } from './sprites';
 
 const db = admin.firestore()
@@ -292,9 +292,11 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
 
   const badgesArrs = await readPokedex(userId, {limit: 1})
   badgesArrs.forEach(badgesArr => {
-    badgesArr.badges.forEach(badge => {
-      insertIntoSet(pokemonSet, badge)
-    })
+    if (badgesArr) {
+      badgesArr.badges.forEach(badge => {
+        insertIntoSet(pokemonSet, badge)
+      })
+    }
   })
 
   console.log(`${userId} - Pokedex entries tracked`)
@@ -437,6 +439,7 @@ export const user_adventurelog_clear = functions.https.onCall(async (data, conte
     throw new functions.https.HttpsError('invalid-argument', 'What are you even doing?')
   }
   await db.collection('users').doc(userId).collection('adventureLog').doc(field).delete()
+  await clear(userId, field)
   return {}
 })
 

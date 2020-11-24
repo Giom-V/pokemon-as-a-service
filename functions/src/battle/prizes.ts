@@ -59,6 +59,10 @@ export const TMS_RSE: ItemId[] = [
   'tm-Dive', 'tm-Nature Power', 'tm-Secret Power',
 ]
 
+export const TMS_DPPt: ItemId[] = [
+  'tm-Double Hit',
+]
+
 export const TRS_RB: ItemId[] = [
   'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
   'tr-Thunder Wave', 'tr-Metronome', 'tr-Agility', 'tr-Mimic',
@@ -78,7 +82,7 @@ export const TRS_RSE: ItemId[] = [
 ]
 
 export const TRS_DPPt: ItemId[] = [
-  'tr-Nasty Plot',
+  'tr-Nasty Plot', 'tr-Embargo',
 ]
 
 export const TREASURE: ItemId[] = [
@@ -95,12 +99,17 @@ export const RAIDS_2: ItemId[] = [
 ]
 
 export const DPP_EVOS: ItemId[] = [
-  'reapercloth', 'tm-Rollout', 'tr-Mimic',
+  'reapercloth', 'tm-Rollout', 'tr-Mimic', 'tm-Double Hit',
 ]
+
+function winTier(tier: number) {
+  return 12 * (Math.pow(tier, 2) - tier + 6)
+}
 
 // Pattern:
 //   Wins = Wins(T-1) + X
 //   where X = X(T-1) + 24
+// Use https://docs.google.com/spreadsheets/d/1sq3WUxgAUupwLsM_0rSCwi8xN1Q6lrH3By-1nTFYUOU/edit?resourcekey=0-3zN2s_RGiJCKS6BxYkYWqg
 export const PRIZE_TIERS = [{
   wins: -1,
   items: ['pokeball']
@@ -111,47 +120,53 @@ export const PRIZE_TIERS = [{
   wins: 24,
   items: [...BALLS_A, ...TYPE_ITEMS]
 }, {
-  wins: 48,
+  wins: winTier(0),
   items: [...BALLS_A, ...BALLS_B, ...TYPE_ITEMS]
 }, {
-  wins: 96,
+  wins: winTier(1),
   items: [...BALLS_C, ...TYPE_ITEMS]
 }, {
-  wins: 144,
+  wins: winTier(2),
   items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD]
 }, {
-  wins: 216,
+  wins: winTier(3),
   items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
     ...TYPE_GSC_BERRY]
 }, {
-  wins: 312,
+  wins: winTier(4),
   items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
     ...TYPE_GSC_BERRY, ...TYPE_GSC_BERRY_B]
 }, {
-  wins: 432,
+  wins: winTier(5),
   items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
     ...TYPE_RSE_BERRY,
     'quickclaw', 'amuletcoin']
 }, {
-  wins: 576,
+  wins: winTier(6),
   items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
     ...TYPE_RSE_BERRY,
     'quickclaw', 'amuletcoin', ...TMS_RB]
 }, {
-  wins: 744,
+  wins: winTier(7),
   items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
     ...TYPE_RSE_BERRY,
     'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS]
 }, {
-  wins: 936,
+  wins: winTier(8),
   items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
     ...TYPE_RSE_BERRY,
     'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
     ...TMS_RSE]
 }, {
-  wins: 1152,
+  wins: winTier(9),
   items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
     ...TYPE_RSE_BERRY,
     'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
     ...TMS_RSE, ...DPP_EVOS]
+}, {
+  wins: winTier(10),
+  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
+    ...TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
+    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS]
 }]
