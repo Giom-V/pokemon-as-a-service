@@ -126,44 +126,44 @@ export const regionBoss = {
 // 3-4*
 export const forecastBoss = {
     Cloudy: [{
-            species: `${P.Castform}-var1`,
+            species: Pokemon(P.Misdreavus, { var: 2 }),
         }, {
-            species: `${P.Fearow}-var2`
+            species: Pokemon(P.Farfetchd, { var: 1 })
         }],
     'Diamond Dust': [{
-            species: `${P.Piloswine}-var1`,
+            species: Pokemon(P.Piloswine, { var: 2 }),
         }, {
-            species: `${P.Sneasel}-var2`
+            species: Pokemon(P.Sneasel, { var: 2 })
         }],
     Fog: [{
-            species: `${P.Banette}-var1`
+            species: Pokemon(P.Togetic, { var: 2 })
         }, {
-            species: `${P.Dusclops}-var1`
+            species: Pokemon(P.Dusclops, { var: 2 })
         }],
     'Heat Wave': [{
-            species: `${P.Sunflora}-var1`,
+            species: Pokemon(P.Roselia, { var: 2 })
         }, {
-            species: `${P.Arcanine}-var2`
+            species: Pokemon(P.Sunflora, { var: 1 })
         }],
     Rain: [{
-            species: `${P.Castform_Rainy}-var1`
+            species: Pokemon(P.Huntail, { var: 1 })
         }, {
-            species: `${P.Slowbro}-var2`
+            species: Pokemon(P.Gorebyss, { var: 1 })
         }],
     Sandstorm: [{
-            species: `${P.Golem}-var1`,
+            species: Pokemon(P.Sudowoodo, { var: 2 })
         }, {
-            species: `${P.Whiscash}-var2`
+            species: Pokemon(P.Marowak, { var: 1 })
         }],
     Snow: [{
-            species: `${P.Piloswine}-var1`,
+            species: Pokemon(P.Piloswine, { var: 2 }),
         }, {
-            species: `${P.Sneasel}-var2`
+            species: Pokemon(P.Sneasel, { var: 2 })
         }],
     Thunderstorm: [{
-            species: `${P.Electrode}-var1`,
+            species: Pokemon(P.Electabuzz, { var: 1 })
         }, {
-            species: `${P.Manectric}-var2`
+            species: Pokemon(P.Electrode, { var: 1 })
         }],
     Sunny: [{
             species: `${P.Lickitung}-var2`,
