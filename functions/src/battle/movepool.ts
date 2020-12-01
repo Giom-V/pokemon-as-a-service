@@ -478,6 +478,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Flinch(inp, 0.25),
   },
+  'Aura Sphere': {
+    name: 'Aura Sphere',
+    accuracy: Infinity,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Fighting',
+    onBeforeMove: nop,
+    onAfterMove: nop
+  },
   'Aurora Beam': {
     name: 'Aurora Beam',
     accuracy: 1,
