@@ -1298,6 +1298,7 @@ export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun
   for (const doc of expiredRaids.docs) {
     console.log(`Expire raid ${doc.id}`)
     const raid = doc.data() as DbRaid
+    if (!raid.playerList) continue // Don't continue with bad raid
     // Return all of the user passes that they had put into it
     await allSettled(raid.playerList.map(async (userId) => {
       return await db.runTransaction(async transaction => {
