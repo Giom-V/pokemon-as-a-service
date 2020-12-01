@@ -28,6 +28,10 @@ const lotteryPrizesMap: {[matches: number]: ItemId[]} = {
     'laxincense',
     'rockincense',
     'oddincense',
+    'waveincense',
+    'pureincense',
+    'fullincense',
+    'luckincense',
   ],
   4: [
     'thunderstone',
@@ -36,6 +40,8 @@ const lotteryPrizesMap: {[matches: number]: ItemId[]} = {
     'moonstone',
     'leafstone',
     'sunstone',
+    'duskstone',
+    'shinystone',
   ],
   5: [
     'kingsrock',

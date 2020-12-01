@@ -50,7 +50,7 @@ export const TMS_RB: ItemId[] = [
 export const TMS_GS: ItemId[] = [
   'tm-Mud-Slap', 'tm-Fury Cutter', 'tm-Rollout', 'tm-Shadow Ball',
   'tm-Dynamic Punch', 'tm-Iron Tail', 'tm-Icy Wind', 'tm-Dragon Breath',
-  'tm-Zap Cannon', 'tm-Steel Wing', 'tm-Swift',
+  'tm-Zap Cannon', 'tm-Steel Wing', 'tm-Swift', 'tm-Ancient Power',
 ]
 
 export const TMS_RSE: ItemId[] = [
@@ -99,7 +99,8 @@ export const RAIDS_2: ItemId[] = [
 ]
 
 export const DPP_EVOS: ItemId[] = [
-  'reapercloth', 'tm-Rollout', 'tr-Mimic', 'tm-Double Hit',
+  'reapercloth', 'tm-Rollout', 'tr-Mimic', 'tm-Double Hit', 'tm-Ancient Power',
+  'razorclaw', 'razorfang', 'duskstone', 'shinystone', 'ovalstone',
 ]
 
 function winTier(tier: number) {

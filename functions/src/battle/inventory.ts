@@ -662,6 +662,55 @@ export const Inventory: Inventory = {
     onBattleStart: nop,
     onTurnEnd: nop
   },
+  fullincense: {
+    name: 'Full Incense',
+    onTargetMove: nop,
+    onBattleStart: (caster) => {
+      // Should make the caster last in the priority tier
+      // But let's just cut the speed to be simpler
+      caster.speed /= 2 
+      return nop()
+    },
+    onCasterMove: nop,
+    onTurnEnd: nop,
+  },
+  roseincense: {
+    name: 'Rose Incense',
+    onCasterMove: boostType('Grass'),
+    onTargetMove: nop,
+    onBattleStart: nop,
+    onTurnEnd: nop
+  },
+  waveincense: {
+    name: 'Wave Incense',
+    onCasterMove: boostType('Water'),
+    onTargetMove: nop,
+    onBattleStart: nop,
+    onTurnEnd: nop
+  },
+  razorfang: {
+    name: 'Razor Fang',
+    onCasterMove: (_, target) => {
+      if (Math.random() < 0.1) {
+        // Activate flinch
+        APPLY_TEMP_STATUS(target, StatusMap.Flinch)
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  razorclaw: {
+    name: 'Razor Claw',
+    onCasterMove: (_, __, move) => {
+      move.criticalHit *= 2
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop
+  },
 }
 
 // Add in all TM/TRs

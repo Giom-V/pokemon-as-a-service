@@ -82,7 +82,7 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
     const {items, currentBadges} = doc.data()
 
     const availablity: Availability = ItemAvailability[item]
-    if (availablity && availablity.filter.includes(simpleTarget) && availablity.usable(simpleTarget, currentBadges)) {
+    if (availablity && availablity.filter.includes(simpleTarget) && availablity.usable(simpleTarget, currentBadges, hours)) {
       if (!items[item] || items[item] <= 0) {
         console.error(`${item} is not available for this user`)
         throw new functions.https.HttpsError('invalid-argument', 
