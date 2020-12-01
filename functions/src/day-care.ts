@@ -194,6 +194,42 @@ const daycareItems: ItemMap = {
     }
     return {itemConsumed: false}
   },
+  fullincense: (speciesId) => {
+    const id = Badge.toSimpleString(speciesId)
+    if (id === P.Snorlax) {
+      return {speciesId: P.Munchlax, itemConsumed: false}
+    }
+    return {itemConsumed: false}
+  },
+  roseincense: (speciesId) => {
+    const id = Badge.toSimpleString(speciesId)
+    if (id === P.Roselia || id === P.Roserade) {
+      return {speciesId: P.Budew, itemConsumed: false}
+    }
+    return {itemConsumed: false}
+  },
+  pureincense: (speciesId) => {
+    const id = Badge.toSimpleString(speciesId)
+    if (id === P.Chimecho) {
+      return {speciesId: P.Chingling, itemConsumed: false}
+    }
+    return {itemConsumed: false}
+  },
+  luckincense: (speciesId) => {
+    const id = Badge.toSimpleString(speciesId)
+    if (id === P.Chansey || id === P.Blissey) {
+      return {speciesId: P.Happiny, itemConsumed: false}
+    }
+    return {itemConsumed: false}
+  },
+  waveincense: (speciesId) => {
+    const id = Badge.toSimpleString(speciesId)
+    if (id === P.Mantine) {
+      return {speciesId: P.Mantyke, itemConsumed: false}
+    }
+    return {itemConsumed: false}
+  },
+
   firestone: (_) => {
     // Hatch in half the time
     return {hatchTime: WEEK_S / 2, itemConsumed: true, eggConsumed: true}
