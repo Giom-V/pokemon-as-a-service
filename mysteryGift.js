@@ -1,18 +1,27 @@
+const badge = 'potw-120'
+
+///
 const admin = require('firebase-admin');
 
 admin.initializeApp({
   credential: admin.credential.cert(require('./service-key.json'))
 });
 
-const badge = 'potw-118'
-const hiddemItemId = 'DJxGm4HKzsx9s03mlkFM'
-
 const db = admin.firestore();
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
-db.collection("users").get().then((querySnapshot) => {
-  querySnapshot.forEach((doc) => {
+(async () => {
+  const ref = await db.collection('hiddenItems').add({
+    encounter: badge,
+    mystery: true
+  })
+  const hiddenItemId = ref.id
+  console.log(`Granting a MYSTERYGIFT: ${badge} (${hiddenItemId})`)
+
+  const querySnapshot = await db.collection('users').get()
+
+  for (const doc of querySnapshot.docs) {
     // console.log(doc.id);
     if (doc.id.indexOf('npc') > -1) {
       // This is a virtual user, mostly used for testing and GTS
@@ -22,15 +31,15 @@ db.collection("users").get().then((querySnapshot) => {
     const {ldap, currentBadges, settings, hiddenItemsFound} = doc.data();
 
     if (settings && settings.union) {
-      console.log(`Updating ${ldap} with ${badge}`);
       currentBadges.push(badge);
-      hiddenItemsFound.push(hiddemItemId);
-      db.collection('users').doc(doc.id).update({
+      hiddenItemsFound.push(hiddenItemId);
+      await db.collection('users').doc(doc.id).update({
         currentBadges,
         hiddenItemsFound
-      }).then(() => {
-        console.log(`    ${ldap} OK`)
       })
+      console.log(`Updated ${ldap}`)
     }
-  });
-});
+  }
+
+  console.log('OK')
+})()
