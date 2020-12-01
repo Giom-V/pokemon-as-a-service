@@ -10,6 +10,7 @@ export const MoveTypeMap = {
     'Aqua Ring': { type: 'Water' },
     'Aqua Tail': { type: 'Water' },
     'Astonish': { type: 'Ghost' },
+    'Aura Sphere': { type: 'Fighting' },
     'Aurora Beam': { type: 'Ice' },
     'Barrier': { type: 'Psychic' },
     'Bide': { type: 'Normal' },

@@ -1686,7 +1686,7 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['X-Scissor'],
-      ['Poison Jab']
+      ['Poison Jab', 'Swords Dance']
     ],
     "spAttack": 35,
     "spDefense": 65,
@@ -3061,6 +3061,9 @@ export const johto: PokemonData = {
       'Metronome',
       'Sandstorm', 'Sunny Day', 'Rain Dance', 'Reflect',
       'Light Screen', 'Safeguard',
+    ],
+    novelMoves: [[],
+      ['Aura Sphere', 'Earth Power'],
     ],
     "spAttack": 100,
     "spDefense": 100,

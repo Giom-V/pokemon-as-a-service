@@ -166,12 +166,12 @@ export const POKEDEX_QUESTS = [{
     }];
 export const GLOBAL_QUEST_DATE = (() => {
     const legendaryDate = new Date();
-    return legendaryDate.getUTCMonth() === 9 && // October (9)
-        legendaryDate.getUTCDate() === 14; // October 14th
+    return legendaryDate.getUTCMonth() === 11 && // December (11)
+        legendaryDate.getUTCDate() === 2; // December 2nd
 });
 export const GLOBAL_QUESTS = [{
-        // docId: 'available',
-        docId: 'unavailable',
+        docId: 'available',
+        // docId: 'unavailable',
         dbKey: 'shinyCelebi',
         badge: 'potw-251-shiny',
         boss: 'potw-251-shiny-var1',

@@ -2,7 +2,7 @@ import { datastore } from "./pokemon";
 import * as P from './type-pokemon';
 const friendshipList = [
     P.Golbat, P.Chansey, P.Eevee, P.Pichu, P.Cleffa, P.Igglybuff, P.Togepi,
-    P.Azurill,
+    P.Azurill, P.Budew, P.Chingling, P.Munchlax,
 ];
 const friendshipPokemon = {
     [P.Golbat]: {
@@ -38,6 +38,33 @@ const friendshipPokemon = {
     [P.Azurill]: {
         badge: P.Marill
     },
+    [P.Budew]: (hours) => {
+        if (hours > 6 && hours < 18) {
+            return {
+                badge: P.Roselia,
+            };
+        }
+        else {
+            return {
+                badge: P.Budew,
+            };
+        }
+    },
+    [P.Chingling]: (hours) => {
+        if (hours > 6 && hours < 18) {
+            return {
+                badge: P.Chingling,
+            };
+        }
+        else {
+            return {
+                badge: P.Chimecho,
+            };
+        }
+    },
+    [P.Munchlax]: {
+        badge: P.Snorlax,
+    }
 };
 function getPokemonLevel(level) {
     return Object.entries(datastore).filter(([key, value]) => {
@@ -195,6 +222,36 @@ export const ItemAvailability = {
         },
         usable: () => true,
     },
+    duskstone: {
+        filter: [
+            P.Murkrow,
+            P.Misdreavus,
+        ],
+        pokemon: {
+            [P.Murkrow]: {
+                badge: P.Honchkrow,
+            },
+            [P.Misdreavus]: {
+                badge: P.Mismagius,
+            }
+        },
+        usable: () => true,
+    },
+    shinystone: {
+        filter: [
+            P.Togetic,
+            P.Roselia,
+        ],
+        pokemon: {
+            [P.Togetic]: {
+                badge: P.Togekiss,
+            },
+            [P.Roselia]: {
+                badge: P.Roserade,
+            }
+        },
+        usable: () => true,
+    },
     protein: {
         filter: [
             P.Tyrogue
@@ -263,11 +320,75 @@ export const ItemAvailability = {
         },
         usable: () => true,
     },
+    razorclaw: {
+        filter: [P.Sneasel],
+        pokemon: {
+            [P.Sneasel]: {
+                badge: P.Weavile,
+            }
+        },
+        usable: (target, currentBadges, hours) => {
+            // Do this at night
+            return hours >= 18 && hours < 6;
+        }
+    },
+    razorfang: {
+        filter: [P.Gligar],
+        pokemon: {
+            [P.Gligar]: {
+                badge: P.Gliscor,
+            }
+        },
+        usable: (target, currentBadges, hours) => {
+            // Do this at night
+            return hours >= 18 && hours < 6;
+        }
+    },
+    ovalstone: {
+        filter: [P.Happiny],
+        pokemon: {
+            [P.Happiny]: {
+                badge: P.Chansey,
+            }
+        },
+        usable: (target, currentBadges, hours) => {
+            // Do this at night
+            return hours < 18 && hours >= 6;
+        }
+    },
     'tm-Rollout': {
         filter: [P.Lickitung],
         pokemon: {
             [P.Lickitung]: {
                 badge: P.Lickilicky,
+            }
+        },
+        usable: () => true,
+    },
+    'tm-Double Hit': {
+        filter: [P.Aipom],
+        pokemon: {
+            [P.Aipom]: {
+                badge: P.Ambipom,
+            }
+        },
+        usable: () => true,
+    },
+    'tm-Ancient Power': {
+        filter: [
+            P.Tangela,
+            P.Yanma,
+            P.Piloswine,
+        ],
+        pokemon: {
+            [P.Tangela]: {
+                badge: P.Tangrowth,
+            },
+            [P.Yanma]: {
+                badge: P.Yanmega,
+            },
+            [P.Piloswine]: {
+                badge: P.Mamoswine,
             }
         },
         usable: () => true,

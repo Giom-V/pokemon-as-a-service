@@ -25,7 +25,7 @@ const shinyMap = {
         ],
         syncable: [
             P.Raikou, P.Entei, P.Suicune,
-            P.Lugia, P.Ho_Oh,
+            P.Lugia, P.Ho_Oh, P.Celebi,
             `${P.Unown}-a`, `${P.Unown}-b`, `${P.Unown}-c`, `${P.Unown}-d`,
             `${P.Unown}-e`, `${P.Unown}-f`, `${P.Unown}-g`, `${P.Unown}-h`,
             `${P.Unown}-i`, `${P.Unown}-j`, `${P.Unown}-k`, `${P.Unown}-l`,
@@ -47,6 +47,7 @@ const shinyMap = {
             `${P.Spinda}-b`,
             `${P.Spinda}-c`,
             `${P.Spinda}-d`,
+            `${P.Spinda}-e`,
         ],
     },
     sinnoh: {

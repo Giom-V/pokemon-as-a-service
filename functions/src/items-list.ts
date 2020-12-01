@@ -1,6 +1,7 @@
 import { MoveId } from "./type-move"
-import {ItemId} from './type-item'
+import {ItemId, pureincense, tr_Iron_Defense} from './type-item'
 import { Treecko } from "./type-pokemon"
+import { item } from "./sprites"
 
 export interface Item {
   label: string
@@ -297,6 +298,34 @@ const ITEMS_OTHER: ItemList = {
     buy: 6, sell: 6,
     battle: false, daycare: true,
   },
+  duskstone: {
+    label: 'Dusk Stone',
+    category: 'items',
+    description: 'A dark stone that has a duskly effect on certain Pokemon.',
+    buy: 0, sell: 6,
+    battle: false, daycare: false,
+  },
+  shinystone: {
+    label: 'Shiny Stone',
+    category: 'items',
+    description: 'A dark stone that has a bright effect on certain Pokemon.',
+    buy: 0, sell: 6,
+    battle: false, daycare: false,
+  },
+  dawnstone: {
+    label: 'Dawn Stone',
+    category: 'items',
+    description: 'A dark stone that has a novel effect on certain Pokemon.',
+    buy: 0, sell: 6,
+    battle: false, daycare: false,
+  },
+  ovalstone: {
+    label: 'Oval Stone',
+    category: 'items',
+    description: 'A stone that looks like an egg. A certain Pokemon enjoys carrying it around.',
+    buy: 0, sell: 4,
+    battle: false, daycare: false,
+  },
   prismscale: {
     label: 'Prism Scale',
     category: 'items',
@@ -324,6 +353,20 @@ const ITEMS_OTHER: ItemList = {
     description: `A shredded piece of cloth that gives off bad vibes. A certain Pokemon seems to enjoy it, oddly enough.`,
     buy: 0, sell: 10,
     battle: false, daycare: false,
+  },
+  razorfang: {
+    label: 'Razor Fang',
+    category: 'items',
+    description: 'A sharp fang that a certain Pokemon enjoys. It boosts the chance of flinching if held.',
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
+  },
+  razorclaw: {
+    label: 'Razor Claw',
+    category: 'items',
+    description: 'A hooked claw that a certain Pokemon enjoys. It boosts the chance of critical hits if held.',
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
   },
   carbos: {
     label: 'Carbos',
@@ -371,6 +414,43 @@ const ITEMS_OTHER: ItemList = {
     label: 'Odd Incense',
     category: 'items',
     description: 'An item that may be held. Its aroma boosts the power of Psychic-type moves.',
+    buy: 0, sell: 12,
+    battle: true, daycare: true,
+  },
+  fullincense: {
+    label: 'Full Incense',
+    category: 'items',
+    description: 'An item that may be held. Its aroma makes the holder bloated and slow moving.',
+    buy: 0, sell: 12,
+    battle: true, daycare: true,
+  },
+  roseincense: {
+    label: 'Rose Incense',
+    category: 'items',
+    description: 'An item that may be held. Its aroma boosts the power of Grass-type moves.',
+    buy: 0, sell: 12,
+    battle: true, daycare: true,
+  },
+  pureincense: {
+    label: 'Pure Incense',
+    category: 'items',
+    // In video games it repels Pokemon. Can this effect be implemented here?
+    description: 'An item that may be held. Its aroma is sweet.',
+    buy: 0, sell: 12,
+    battle: false, daycare: true,
+  },
+  luckincense: {
+    label: 'Luck Incense',
+    category: 'items',
+    // May one day have something to do with amulet coin?
+    description: 'An item that may be held. Its aroma is citrusy.',
+    buy: 0, sell: 12,
+    battle: false, daycare: true,
+  },
+  waveincense: {
+    label: 'Wave Incense',
+    category: 'items',
+    description: 'An item to be held. Its aroma boosts the power of Water-type moves.',
     buy: 0, sell: 12,
     battle: true, daycare: true,
   },
@@ -906,6 +986,12 @@ const ITEMS_MOVES: ItemList = {
     buy: 20, sell: 10,
     battle: true, daycare: false,
   },
+  [TX('tm', 'Ancient Power')]: {
+    label: 'TM-091 Ancient Power',
+    category: 'tms',
+    buy: 0, sell: 10,
+    battle: true, daycare: false,
+  },
   [TX('tm', 'Superpower')]: {
     label: 'TM-092 Superpower',
     category: 'tms',
@@ -1284,6 +1370,11 @@ const generalMoveTutors: {name: ItemId, rate: number}[] = [{
   rate: 3,
 }]
 
+// Treasure changes every day
+const platinumTreasure: ItemId[] = [
+  'nugget', 'razorclaw', 'razorfang', 'reapercloth', 'ovalstone',
+]
+
 export const BAZAAR: Bazaar = {
   moveTutorLance: {
     name: 'Lance, the move expert',
@@ -1319,7 +1410,22 @@ export const BAZAAR: Bazaar = {
       return new Date(date).getDay() === 3 ? BAZAAR_OPEN : BAZAAR_CLOSED
     },
     currency: 'heartscale',
-    items: generalMoveTutors
+    items: [
+      ...generalMoveTutors,
+      {
+        name: 'tm-Double Hit',
+        rate: 5,
+      }, {
+        name: 'tm-Ancient Power',
+        rate: 5,
+      }, {
+        name: 'tm-Rollout',
+        rate: 5,
+      }, {
+        name: 'tr-Mimic',
+        rate: 3,
+      }
+    ]
   },
   moveTutorAlder: {
     name: 'Alder, the move expert',
@@ -1496,5 +1602,99 @@ export const BAZAAR: Bazaar = {
       name: 'iron',
       rate: 3,
     }]
+  },
+  incenseClerk: {
+    name: 'Pokémon Breeder Isaac',
+    isOpen: (date, items) => {
+      const timestamp = new Date(date)
+      const dow = timestamp.getUTCDay()
+      const hours = timestamp.getUTCHours()
+      // Tuesdays, Thursdays b/w 12-4pm
+      if ((dow === 2 || dow === 4) && (hours >= 12 && hours <= 15)) {
+        return BAZAAR_CLOSED
+      }
+      if (items.laxincense >= 3 && items.seaincense >= 3) {
+        return BAZAAR_SOLDOUT
+      }
+      return BAZAAR_OPEN
+    },
+    currency: 'pokeball',
+    maxItems: 3,
+    items: [{
+      name: 'laxincense',
+      rate: 15,
+    }, {
+      name: 'seaincense',
+      rate: 15,
+    }]
+  },
+  incenseClerkDppt: {
+    name: 'Pokémon Breeder Amber',
+    isOpen: (date, items) => {
+      const timestamp = new Date(date)
+      const dow = timestamp.getUTCDay()
+      const hours = timestamp.getUTCHours()
+      // Wednesdays, Fridays b/w 1-3pm
+      if ((dow === 3 || dow === 5) && (hours >= 13 && hours <= 14)) {
+        return BAZAAR_CLOSED
+      }
+      if (items.rockincense >= 3 && items.oddincense >= 3 &&
+          items.fullincense >= 3 && items.roseincense >= 3 &&
+          items.pureincense >= 3 && items.luckincense >= 3 &&
+          items.waveincense >= 3) {
+        return BAZAAR_SOLDOUT
+      }
+      return BAZAAR_OPEN
+    },
+    currency: 'pokeball',
+    maxItems: 3,
+    items: [{
+      name: 'rockincense',
+      rate: 20,
+    }, {
+      name: 'oddincense',
+      rate: 20,
+    }, {
+      name: 'fullincense',
+      rate: 20,
+    }, {
+      name: 'roseincense',
+      rate: 20,
+    }, {
+      name: 'pureincense',
+      rate: 20,
+    }, {
+      name: 'luckincense',
+      rate: 20,
+    }, {
+      name: 'waveincense',
+      rate: 20,
+    }]
+  },
+  platinumTreasureHunter: {
+    name: 'Platinum Treasure Hunter',
+    isOpen: (date, items) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      const treasure = platinumTreasure[timestamp.getUTCDate() % platinumTreasure.length]
+      if (items[treasure] >= 1) {
+        return BAZAAR_SOLDOUT
+      }
+      // Daily b/w 9-5pm
+      if (hours >= 9 && hours <= 17) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'heartscale',
+    maxItems: 1,
+    items: (() => {
+      const timestamp = new Date()
+      const treasure = platinumTreasure[timestamp.getUTCDate() % platinumTreasure.length]
+      return [{
+        name: treasure,
+        rate: 3,
+      }]
+    })()
   },
 }

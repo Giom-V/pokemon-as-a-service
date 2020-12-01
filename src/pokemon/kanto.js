@@ -581,7 +581,8 @@ export const kanto = {
             'Sunny Day', 'Rain Dance', 'Screech', 'Endeavor', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Bite']
+            ['Bite'],
+            ['Quick Attack', 'Endeavor'],
         ],
         "spDefense": 35,
         "spAttack": 25,
@@ -615,7 +616,8 @@ export const kanto = {
             'Sunny Day', 'Rain Dance', 'Screech', 'Endeavor', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Crunch']
+            ['Crunch'],
+            ['Quick Attack', 'Endeavor'],
         ],
         "speed": 97,
         "eggBase": "potw-019"
@@ -2749,7 +2751,7 @@ export const kanto = {
             'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Knock Off', 'Agility', 'Sunny Day', 'Reflect',
-            'Haze', 'Acupressure', 'Endeavor', 'Endeavor', 'Quick Attack',
+            'Haze', 'Acupressure', 'Endeavor', 'Quick Attack',
         ],
         novelMoves: [[],
             ['Feint Attack']
@@ -2789,7 +2791,7 @@ export const kanto = {
             'Fly',
             'Protect', 'Snore', 'Facade', 'Swagger',
             'Knock Off', 'Agility', 'Sunny Day', 'Reflect',
-            'Haze', 'Acupressure', 'Endeavor', 'Endeavor', 'Quick Attack',
+            'Haze', 'Acupressure', 'Endeavor', 'Quick Attack',
         ],
         novelMoves: [[],
             ['Feint Attack']
@@ -3265,7 +3267,8 @@ export const kanto = {
         "type1": "Electric",
         "levelTo": "potw-101",
         novelMoves: [[],
-            ['Rollout']
+            ['Rollout'],
+            ['Shock Wave', 'Self-Destruct', 'Screech'],
         ],
     },
     "potw-101": {
@@ -3291,7 +3294,8 @@ export const kanto = {
         "eggBase": "potw-100",
         "eggGroup": "Mineral",
         novelMoves: [[],
-            ['Rollout']
+            ['Rollout'],
+            ['Shock Wave', 'Self-Destruct', 'Screech'],
         ],
     },
     "potw-102": {
