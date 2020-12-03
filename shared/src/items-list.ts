@@ -914,6 +914,12 @@ const ITEMS_MOVES: ItemList = {
     buy: 0, sell: 15,
     battle: true, daycare: false,
   },
+  [TX('tm', 'Stone Edge')]: {
+    label: 'TM-041 Stone Edge',
+    category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
   [TX('tm', 'Smelling Salts')]: {
     label: 'TM-049 Smelling Salts',
     category: 'tms',
@@ -1281,6 +1287,12 @@ const ITEMS_MOVES: ItemList = {
     buy: 0, sell: 6,
     battle: true, daycare: false,
   },
+  [TX('tr', 'Defog')]: {
+    label: 'TR-046 Defog',
+    category: 'trs',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
   // 'tr-Endure': {
   //   label: 'TR-0XX Endure',
   //   category: 'trs',
@@ -1610,7 +1622,10 @@ export const BAZAAR: Bazaar = {
       const dow = timestamp.getUTCDay()
       const hours = timestamp.getUTCHours()
       // Tuesdays, Thursdays b/w 12-4pm
-      if ((dow === 2 || dow === 4) && (hours >= 12 && hours <= 15)) {
+      if (dow !== 2 && dow !== 4) {
+        return BAZAAR_CLOSED
+      }
+      if (hours < 12 || hours > 15) {
         return BAZAAR_CLOSED
       }
       if (items.laxincense >= 3 && items.seaincense >= 3) {
@@ -1635,7 +1650,10 @@ export const BAZAAR: Bazaar = {
       const dow = timestamp.getUTCDay()
       const hours = timestamp.getUTCHours()
       // Wednesdays, Fridays b/w 1-3pm
-      if ((dow === 3 || dow === 5) && (hours >= 13 && hours <= 14)) {
+      if (dow !== 3 && dow !== 5) {
+        return BAZAAR_CLOSED
+      }
+      if (hours < 13 || hours > 14) {
         return BAZAAR_CLOSED
       }
       if (items.rockincense >= 3 && items.oddincense >= 3 &&
