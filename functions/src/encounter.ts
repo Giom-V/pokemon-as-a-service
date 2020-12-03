@@ -1,5 +1,5 @@
 import { UserDoc } from "./db-types";
-import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC } from "./quests";
+import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE } from "./quests";
 import { BadgeId } from "./type-pokemon";
 import * as P from './type-pokemon'
 import { SHINY_LIST } from "./shiny";
@@ -31,9 +31,14 @@ const enableRse = (user: UserDoc) => {
   return user.hiddenItemsFound.includes(CATCH_CHARM_GSC)
 }
 
+const enableDppt = (user: UserDoc) => {
+  return user.hiddenItemsFound.includes(CATCH_CHARM_RSE)
+}
+
 const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
+  const sinnoh = enableDppt(user)
   const list: BadgeId[] = [
     P.Caterpie,
     'potw-013',  // Weedle
@@ -179,6 +184,15 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
         list.push('potw-293', 'potw-293') // Whismur
       }
     }
+    if (location.mossyRock && sinnoh) {
+      list.push(P.Turtwig, P.Turtwig)
+    }
+    if (location.magneticField && sinnoh) {
+      list.push(P.Chimchar, P.Chimchar)
+    }
+    if (location.icyRock && sinnoh) {
+      list.push(P.Piplup, P.Piplup)
+    }
   }
 
   return {
@@ -196,6 +210,7 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
 const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
+  const sinnoh = enableDppt(user)
   const list: BadgeId[] = [
     'potw-001',  // Bulbasaur
     'potw-004',  // Charmander
@@ -404,6 +419,15 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
       list.push('potw-294', 'potw-294', // Loudred
         P.Gulpin, P.Gulpin)
     }
+    if (location.mossyRock && sinnoh) {
+      list.push(P.Grotle, P.Grotle)
+    }
+    if (location.magneticField && sinnoh) {
+      list.push(P.Monferno, P.Monferno)
+    }
+    if (location.icyRock && sinnoh) {
+      list.push(P.Prinplup, P.Prinplup)
+    }
   }
   return {
     shinyMultipler: 1,
@@ -415,6 +439,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
 const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
+  const sinnoh = enableDppt(user)
   const list: BadgeId[] = [
     'potw-002',  // Ivysaur
     'potw-003',  // Venusaur
@@ -597,6 +622,15 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
     if (location.terrain === 'Urban' && hoenn) {
       list.push('potw-295', 'potw-295', // Exploud
         P.Swalot, P.Swalot)
+    }
+    if (location.mossyRock && sinnoh) {
+      list.push(P.Torterra, P.Torterra)
+    }
+    if (location.magneticField && sinnoh) {
+      list.push(P.Infernape, P.Infernape)
+    }
+    if (location.icyRock && sinnoh) {
+      list.push(P.Empoleon, P.Empoleon)
     }
   }
   return {

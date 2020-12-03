@@ -56,5 +56,5 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Mist' | 'Wish' | 'Ice Shard' | 'Quick Attack' | 'Extreme Speed' |
     'Mach Punch' | 'Scary Face' | 'Metal Sound' | 'Spore' | 'Shell Smash' |
     'Cosmic Power' | 'Echoed Voice' | 'Growth' | 'Tail Glow' | 'Seed Bomb' |
-    'Psyshock' | 'Shadow Sneak' | 'Trick Room' | 'Aura Sphere' |
+    'Psyshock' | 'Shadow Sneak' | 'Trick Room' | 'Aura Sphere' | 'Wood Hammer' |
     'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield'
