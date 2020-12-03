@@ -109,30 +109,30 @@ const CUBONE: Pokemon = {
 }
 
 test('Critical Hits', t => {
-  const splashCrit = criticalHit(Movepool.Splash)
+  const splashCrit = criticalHit(CUBONE, Movepool.Splash)
   t.is(splashCrit.crit, false)
   t.is(splashCrit.chance, 0)
 
-  const tackleCrit = criticalHit(Movepool.Tackle)
+  const tackleCrit = criticalHit(CUBONE, Movepool.Tackle)
   t.is(tackleCrit.chance, 0.1)
 
-  const razorLeafCrit = criticalHit(Movepool['Razor Leaf'])
+  const razorLeafCrit = criticalHit(CUBONE, Movepool['Razor Leaf'])
   t.is(razorLeafCrit.chance, 0.2)
 
   const razorLeafScope = {...Movepool['Razor Leaf']}
   Inventory.scopelens.onCasterMove(MAGIKARP, MAGIKARP, razorLeafScope, false)
-  const scopeCrit = criticalHit(razorLeafScope)
+  const scopeCrit = criticalHit(CUBONE, razorLeafScope)
   t.is(scopeCrit.chance, 0.4)
 
   const razorLeafLuck = {...Movepool['Razor Leaf']}
   AbilityDex.SuperLuck.onMoveUsed(MAGIKARP, razorLeafLuck)
-  const superluckCrit = criticalHit(razorLeafLuck)
+  const superluckCrit = criticalHit(CUBONE, razorLeafLuck)
   t.is(superluckCrit.chance, 0.4)
 
   const razorLeafLuckScope = {...Movepool['Razor Leaf']}
   Inventory.scopelens.onCasterMove(MAGIKARP, MAGIKARP, razorLeafLuckScope, false)
   AbilityDex.SuperLuck.onMoveUsed(MAGIKARP, razorLeafLuckScope)
-  const superluckScopeCrit = criticalHit(razorLeafLuckScope)
+  const superluckScopeCrit = criticalHit(CUBONE, razorLeafLuckScope)
   t.is(superluckScopeCrit.chance, 0.8)
 })
 
@@ -569,6 +569,7 @@ test('Protection', t => {
   magikarp.conditions = [{...StatusMap.Protect}]
   const log = attack(golem, magikarp, Movepool.Tackle, field, 'Your')
   t.is(magikarp.currentHp, magikarp.totalHp, 'Magikarp did not protect itself')
+  t.log(log.msg)
   t.true(log.msg.includes('Magikarp protected itself!'))
 })
 
