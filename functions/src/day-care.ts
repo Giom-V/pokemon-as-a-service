@@ -165,7 +165,7 @@ const expcandy = (levelMultiplier, stage) => {
   }
 }
 
-const daycareItems: ItemMap = {
+export const daycareItems: ItemMap = {
   seaincense: (speciesId) => {
     const id = Badge.toSimpleString(speciesId)
     if (id === P.Marill || id === P.Azumarill) {

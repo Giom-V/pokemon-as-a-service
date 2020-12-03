@@ -4,7 +4,7 @@ admin.initializeApp();
 
 import test from 'ava'
 import { Badge } from '../badge';
-import { compatibleEggGroup, getEggMoveVariation, updateEggBadge } from '../day-care'
+import { compatibleEggGroup, getEggMoveVariation, updateEggBadge, daycareItems } from '../day-care'
 import * as P from '../type-pokemon'
 
 test('Test one mother and one father egg group', t => {
@@ -101,4 +101,13 @@ test('Spinda baby has random form', t => {
   const spindaBaby = Badge.toBadge(spindaUnobtainable)
   updateEggBadge(P.Spinda, spindaBaby)
   t.true(['a', 'b', 'c', 'd'].includes(spindaBaby.form))
+})
+
+test('Happiny through Incense', t => {
+  const speciesId = P.Blissey
+  const randomItem = daycareItems.charcoal(speciesId)
+  t.is(randomItem.speciesId, undefined) // No special effect
+
+  const incense = daycareItems.luckincense(speciesId)
+  t.is(incense.speciesId, P.Happiny)
 })
