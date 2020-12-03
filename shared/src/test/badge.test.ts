@@ -33,7 +33,8 @@ test('Badge.toLabel', t => {
   t.is(Badge.toLabel('potw-001-a'), 'Bulbasaur A')
   t.is(Badge.toLabel('potw-001-sunny'), 'Bulbasaur Sunny')
   t.is(Badge.toLabel('potw-001-var0'), 'Bulbasaur⁰')
-  t.is(Badge.toLabel('potw-001-cloudy-male-shiny-var1'), 'Bulbasaur Cloudy¹ Male (Shiny)')
+  t.is(Badge.toLabel('potw-001-cloudy-male-shiny-var1'), 'Bulbasaur¹ Male (Shiny)')
+  t.is(Badge.toLabel('potw-001-sunny-male-shiny-var1'), 'Bulbasaur Sunny¹ Male (Shiny)')
 })
 
 test('Badge.toSimpleString', t => {
