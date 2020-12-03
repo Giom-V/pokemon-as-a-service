@@ -1,5 +1,5 @@
 import { Status, logDamage, logHeal, newLog, Pokemon, TStatus } from "./types"
-import { APPLY_TEMP_STATUS, BUFF_STAT, Movepool, removeCondition } from "./movepool"
+import { APPLY_TEMP_STATUS, BUFF_STAT, getCondition, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
 
 const nop = () => { return { msg: [] }}
@@ -64,7 +64,12 @@ export const StatusMap: IStatusMap = {
     onTargetMove: nop,
     onAfterTargetMove: nop,
     onTurnEnd: (target) => {
-      const log = logDamage(target, target.totalHp / 16)
+      const log = newLog()
+      if (getCondition(target, 'Raid')) {
+        log.push(logDamage(target, target.totalHp / 32))
+      } else {
+        log.push(logDamage(target, target.totalHp / 16))
+      }
       log.add(`${target.species} was damaged by the burn`)
       return log
     },
@@ -309,7 +314,12 @@ export const StatusMap: IStatusMap = {
     onActivation: nop,
     onTurnStart: nop,
     onTurnEnd: (target) => { 
-      const log = logDamage(target, target.totalHp / 16)
+      const log = newLog()
+      if (getCondition(target, 'Raid')) {
+        log.push(logDamage(target, target.totalHp / 32))
+      } else {
+        log.push(logDamage(target, target.totalHp / 16))
+      }
       log.add(`${target.species} took some damage from poison`)
       return log
     },

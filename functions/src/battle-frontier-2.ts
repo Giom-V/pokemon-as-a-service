@@ -19,8 +19,8 @@ interface CriticalHit extends Log {
   chance: number
 }
 // https://bulbapedia.bulbagarden.net/wiki/Critical_hit
-export const criticalHit = (move: Move): CriticalHit => {
-  let chance = 0.1 * move.criticalHit
+export const criticalHit = (caster: Pokemon, move: Move): CriticalHit => {
+  let chance = 0.1 * move.criticalHit * (getCondition(caster, 'Raid') ? 2 : 1)
   return {
     msg: [],
     crit: Math.random() < chance,
@@ -152,7 +152,7 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move,
   
   // Apply damage
   // Critical Hit calculator
-  const {crit} = log.push(criticalHit(move)) as CriticalHit
+  const {crit} = log.push(criticalHit(caster, move)) as CriticalHit
   if (move.power > 0 && crit) {
     log.add('A critical hit!')
     move.power *= 1.5
