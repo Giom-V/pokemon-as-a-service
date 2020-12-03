@@ -4234,6 +4234,17 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Wood Hammer': {
+    name: 'Wood Hammer',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.5,
+    type: 'Grass',
+    onBeforeMove: nop,
+    onAfterMove: (inp) => RECOIL(inp, 4),
+  },
   // Same logic as Crush Grip
   'Wring Out': {
     name: 'Wring Out',

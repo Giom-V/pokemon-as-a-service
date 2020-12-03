@@ -60,7 +60,7 @@ export const TMS_RSE: ItemId[] = [
 ]
 
 export const TMS_DPPt: ItemId[] = [
-  'tm-Double Hit',
+  'tm-Double Hit', 'tm-Stone Edge',
 ]
 
 export const TRS_RB: ItemId[] = [
@@ -82,7 +82,7 @@ export const TRS_RSE: ItemId[] = [
 ]
 
 export const TRS_DPPt: ItemId[] = [
-  'tr-Nasty Plot', 'tr-Embargo',
+  'tr-Nasty Plot', 'tr-Embargo', 'tr-Defog',
 ]
 
 export const TREASURE: ItemId[] = [
