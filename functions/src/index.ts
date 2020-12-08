@@ -107,3 +107,5 @@ import * as trade from './trade'
 export const trade_room_create = trade.trade_room_create
 export const trade_offer = trade.trade_offer
 export const trade_close = trade.trade_close
+export const trade_room_join = trade.trade_room_join
+export const trade_confirm = trade.trade_confirm
