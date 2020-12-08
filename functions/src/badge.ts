@@ -81,18 +81,19 @@ export class Badge implements IBadge {
     return res
   }
 
-  static toSimpleString(badge: string) {
+  static toSimpleString(badge: string): BadgeId {
     // potw-201-a
     // ^^^^^^^^
-    return badge.substring(0, 8)
+    return badge.substring(0, 8) as BadgeId
   }
 
-  static toString(badge: IBadge) {
-    return `potw-${badge.id.toString().padStart(3, '0')}`
+  static toString(badge: IBadge): BadgeId {
+    const string = `potw-${badge.id.toString().padStart(3, '0')}`
       + (badge.form ? `-${badge.form}` : '')
       + (badge.gender ? `-${badge.gender}` : '')
       + (badge.shiny ? `-shiny` : '')
       + (badge.variant !== undefined ? `-var${badge.variant}` : '')
+    return string as BadgeId
   }
 
   static toSprite(id: string) {

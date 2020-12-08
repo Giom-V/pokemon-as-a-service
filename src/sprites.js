@@ -7,14 +7,13 @@ export function item(item) {
     return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
         `potw-item-${item}.png?alt=media`;
 }
-export function pkmn(pkmn) {
-    const sprite = Badge.toSprite(pkmn);
+export function pkmn(poke) {
+    const sprite = Badge.toSprite(poke);
     return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
         `${sprite}.png?alt=media`;
 }
-export function pkmnBadge(pkmn) {
-    return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
-        `${Badge.toString(pkmn)}.png?alt=media`;
+export function pkmnBadge(poke) {
+    return pkmn(Badge.toString(poke));
 }
 export function badge(badgeId) {
     return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +

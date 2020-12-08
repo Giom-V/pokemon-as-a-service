@@ -253,6 +253,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    'Weather Ball': { type: 'Normal'},
    'Will-O-Wisp': { type: 'Fire'},
    'Wing Attack': { type: 'Flying'},
+   'Wood Hammer': { type: 'Grass'},
    'Wring Out': { type: 'Normal'},
    'Zap Cannon': { type: 'Electric'},
    'Zen Headbutt': { type: 'Psychic'},

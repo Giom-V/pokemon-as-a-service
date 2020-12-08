@@ -482,28 +482,37 @@ const ITEMS_OTHER = {
         battle: false, daycare: true,
     },
 };
-const BERRY = (label) => {
+const BERRY = (label, description) => {
     return {
         label,
         category: 'berry',
-        description: 'A fruit that may have certain effects when consumed.',
+        description,
         buy: 8, sell: 4,
         battle: true, daycare: false,
     };
 };
+const BERRY_TYPE = (label, type) => {
+    return {
+        label,
+        category: 'berry',
+        description: `A berry that reduces the damage done by a ${type}-Type move once.`,
+        buy: 10, sell: 5,
+        battle: true, daycare: false,
+    };
+};
 const ITEMS_BERRIES = {
-    pomeg: BERRY('Pomeg Berry'),
-    kelpsy: BERRY('Kelpsy Berry'),
-    oran: BERRY('Oran Berry'),
-    sitrus: BERRY('Sitrus Berry'),
-    aspear: BERRY('Aspear Berry'),
-    cheri: BERRY('Cheri Berry'),
-    rawst: BERRY('Rawst Berry'),
-    chesto: BERRY('Chesto Berry'),
-    lum: BERRY('Lum Berry'),
-    pecha: BERRY('Pecha Berry'),
-    leppa: BERRY('Leppa Berry'),
-    persim: BERRY('Persim Berry'),
+    pomeg: BERRY('Pomeg Berry', 'A berry that improves the bond between trainer and Pokemon.'),
+    kelpsy: BERRY('Kelpsy Berry', 'A berry that improves the bond between trainer and Pokemon.'),
+    oran: BERRY('Oran Berry', 'A berry that heals some health in a pinch.'),
+    sitrus: BERRY('Sitrus Berry', 'A berry that heals health in a pinch.'),
+    aspear: BERRY('Aspear Berry', 'A berry that treats freezing when eaten.'),
+    cheri: BERRY('Cheri Berry', 'A berry that treats paralysis when eaten.'),
+    rawst: BERRY('Rawst Berry', 'A berry that treats burns when eaten.'),
+    chesto: BERRY('Chesto Berry', 'A berry that treats sleep when eaten.'),
+    lum: BERRY('Lum Berry', 'A berry that heals any status condition when eaten.'),
+    pecha: BERRY('Pecha Berry', 'A berry that treats poison when eaten.'),
+    leppa: BERRY('Leppa Berry', 'A berry that admittedly does not really do anything when eaten.'),
+    persim: BERRY('Persim Berry', 'A berry that treats confusion when eaten.'),
     figy: {
         label: 'Figy Berry',
         category: 'berry',
@@ -616,7 +625,7 @@ const ITEMS_BATTLE = {
         label: 'Life Orb',
         category: 'battle',
         description: 'A mysterious orb that increases the power of moves, but exacts a cost each time.',
-        buy: 0, sell: 0,
+        buy: 36, sell: 18,
         battle: true, daycare: false,
     },
     shellbell: {
@@ -631,6 +640,41 @@ const ITEMS_BATTLE = {
         category: 'battle',
         description: 'An item to be held by Latias or Latios. It increases the power of their moves.',
         buy: 0, sell: 10,
+        battle: true, daycare: false,
+    },
+    widelens: {
+        label: 'Wide Lens',
+        category: 'battle',
+        description: 'An item that boosts the accuracy of using moves when held.',
+        buy: 36, sell: 18,
+        battle: true, daycare: false,
+    },
+    pewtercrunchies: {
+        label: 'Pewter Crunchies',
+        category: 'battle',
+        description: 'A crunchy snack from Kanto that will heal the status condition when held.',
+        buy: 4, sell: 2,
+        battle: true, daycare: false,
+    },
+    ragecandybar: {
+        label: 'Rage Candy Bar',
+        category: 'battle',
+        description: 'A chocolate bar from Johto that will heal the status condition when held.',
+        buy: 4, sell: 2,
+        battle: true, daycare: false,
+    },
+    lavacookie: {
+        label: 'Lava Cookie',
+        category: 'battle',
+        description: 'A spicy baked good from Hoenn that will heal the status condition when held.',
+        buy: 4, sell: 2,
+        battle: true, daycare: false,
+    },
+    oldgateau: {
+        label: 'Old Gateau',
+        category: 'battle',
+        description: 'A sticky candy from Sinnoh that will heal the status condition when held.',
+        buy: 4, sell: 2,
         battle: true, daycare: false,
     },
 };
@@ -877,6 +921,12 @@ const ITEMS_MOVES = {
     },
     [TX('tm', 'Volt Tackle')]: {
         label: 'TM-040 Volt Tackle',
+        category: 'tms',
+        buy: 0, sell: 15,
+        battle: true, daycare: false,
+    },
+    [TX('tm', 'Stone Edge')]: {
+        label: 'TM-041 Stone Edge',
         category: 'tms',
         buy: 0, sell: 15,
         battle: true, daycare: false,
@@ -1248,6 +1298,12 @@ const ITEMS_MOVES = {
         buy: 0, sell: 6,
         battle: true, daycare: false,
     },
+    [TX('tr', 'Defog')]: {
+        label: 'TR-046 Defog',
+        category: 'trs',
+        buy: 0, sell: 6,
+        battle: true, daycare: false,
+    },
 };
 export const ITEMS = Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({}, ITEMS_POKEBALLS), ITEMS_TREASURE), ITEMS_OTHER), ITEMS_HOLD), ITEMS_BERRIES), ITEMS_BATTLE), ITEMS_MOVES);
 export const BAZAAR_OPEN = 0;
@@ -1528,7 +1584,10 @@ export const BAZAAR = {
             const dow = timestamp.getUTCDay();
             const hours = timestamp.getUTCHours();
             // Tuesdays, Thursdays b/w 12-4pm
-            if ((dow === 2 || dow === 4) && (hours >= 12 && hours <= 15)) {
+            if (dow !== 2 && dow !== 4) {
+                return BAZAAR_CLOSED;
+            }
+            if (hours < 12 || hours > 15) {
                 return BAZAAR_CLOSED;
             }
             if (items.laxincense >= 3 && items.seaincense >= 3) {
@@ -1553,7 +1612,10 @@ export const BAZAAR = {
             const dow = timestamp.getUTCDay();
             const hours = timestamp.getUTCHours();
             // Wednesdays, Fridays b/w 1-3pm
-            if ((dow === 3 || dow === 5) && (hours >= 13 && hours <= 14)) {
+            if (dow !== 3 && dow !== 5) {
+                return BAZAAR_CLOSED;
+            }
+            if (hours < 13 || hours > 14) {
                 return BAZAAR_CLOSED;
             }
             if (items.rockincense >= 3 && items.oddincense >= 3 &&

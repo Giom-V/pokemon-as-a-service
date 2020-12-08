@@ -329,7 +329,7 @@ export const ItemAvailability = {
         },
         usable: (target, currentBadges, hours) => {
             // Do this at night
-            return hours >= 18 && hours < 6;
+            return hours >= 18 || hours < 6;
         }
     },
     razorfang: {
@@ -341,7 +341,7 @@ export const ItemAvailability = {
         },
         usable: (target, currentBadges, hours) => {
             // Do this at night
-            return hours >= 18 && hours < 6;
+            return hours >= 18 || hours < 6;
         }
     },
     ovalstone: {
@@ -352,8 +352,8 @@ export const ItemAvailability = {
             }
         },
         usable: (target, currentBadges, hours) => {
-            // Do this at night
-            return hours < 18 && hours >= 6;
+            // Do this at day
+            return hours < 18 || hours >= 6;
         }
     },
     'tm-Rollout': {

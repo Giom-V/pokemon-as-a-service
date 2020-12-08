@@ -59,11 +59,12 @@ export class Badge {
         return badge.substring(0, 8);
     }
     static toString(badge) {
-        return `potw-${badge.id.toString().padStart(3, '0')}`
+        const string = `potw-${badge.id.toString().padStart(3, '0')}`
             + (badge.form ? `-${badge.form}` : '')
             + (badge.gender ? `-${badge.gender}` : '')
             + (badge.shiny ? `-shiny` : '')
             + (badge.variant !== undefined ? `-var${badge.variant}` : '');
+        return string;
     }
     static toSprite(id) {
         const badge = Badge.toBadge(id);
