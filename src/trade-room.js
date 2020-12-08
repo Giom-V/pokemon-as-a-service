@@ -14,7 +14,7 @@ import '@polymer/paper-dialog/paper-dialog.js';
 import '@polymer/paper-listbox/paper-listbox.js';
 import '@polymer/paper-item/paper-item.js';
 import './collapsible-card'
-import * as Badge from './badge.js'
+import {Badge} from './badge.js'
 import * as Sprite from './sprites.js'
 
 import './shared-styles.js';
@@ -55,11 +55,11 @@ class TradeRoom extends PolymerElement {
           Note that this feature is in a very early state and you can expect
           many more improvements over time.
         </p>
-        <paper-button raised on-tap="close">Close Room</paper-button>
+        <paper-button id="btn-close" raised on-tap="close">Close Room</paper-button>
       </collapsible-card>
 
-      <div class="card">
-        Loading your account...
+      <div class="card" id="host">
+        <!--Loading your account...-->
 
         <pokemon-dialog id="pokemon2"></pokemon-dialog>
         <pokemon-picker id="pokemon"></pokemon-picker>
@@ -69,32 +69,38 @@ class TradeRoom extends PolymerElement {
         <br>
         <b>My Offer</b>
         <br>
-        <img id="selectedPokemon" src$="{{yourOfferSpeciesSprite}}" /><br>
-        <small>{{yourOfferSpeciesLabel}}</small><br>
-        <img id="selectedItem" src$="{{yourOfferItemSprite}}" />
-        <br>
+        <template is="dom-if" if="{{yourOfferSpeciesSprite}}">
+          <img src$="{{yourOfferSpeciesSprite}}" /><br>
+          <small>{{yourOfferSpeciesLabel}}</small>
+        </template>
+        <template is="dom-if" if="{{yourOfferItemSprite}}">
+          <img id="selectedItem" src$="{{yourOfferItemSprite}}" />
+          <br>
+        </template>
         <template is="dom-if" if="{{yourConfirmed}}">
-        CHECKMARK
+        ✓ Confirmed
         </template>
         <br>
 
         <paper-button raised id="btn-confirm" on-tap="confirm" disabled>Confirm</paper-button>
-        <br><br>
-        <paper-button raised id="btn-close" on-tap="close" disabled>Close Trade Room</paper-button>
       </div>
 
       <div class="card">
         {{otherLdap}}@
         <br>
-        <div id="ldap-hidden">{{otherHidden}}</div>
+        <div id="ldap-hidden"><!-- {{otherHidden}} --></div>
         <br>
-        <img id="selectedPokemon" src$="{{otherOfferSpeciesSprite}}" /><br>
-        <small>{{otherOfferSpeciesLabel}}</small>
+        <template is="dom-if" if="{{otherOfferSpeciesSprite}}">
+          <img src$="{{otherOfferSpeciesSprite}}" /><br>
+          <small>{{otherOfferSpeciesLabel}}</small>
+        </template>
         <br>
-        <img id="selectedItem" src$="{{otherOfferItemSprite}}" />
-        <br>
+        <template is="dom-if" if="{{otherOfferItemSprite}}">
+          <img src$="{{otherOfferItemSprite}}" />
+          <br>
+        </template>
         <template is="dom-if" if="{{otherConfirmed}}">
-        CHECKMARK
+        ✓ Confirmed
         </template>
         <br>
 
@@ -116,6 +122,7 @@ class TradeRoom extends PolymerElement {
   }
 
   async close() {
+    this.$['btn-close'].disabled = true
     try { 
       await firebase.functions().httpsCallable('trade_close')({roomId: this.roomId})
     } catch (e) {
@@ -186,15 +193,33 @@ class TradeRoom extends PolymerElement {
         data[this.otherRole].ldap : 'Waiting...'
 
       const yourOfferSpecies = data[this.role].offerSpecies
-      this.yourOfferSpeciesLabel = Badge.toLabel(yourOfferSpecies)
-      this.yourOfferSpeciesSprite = Sprite.pkmn(yourOfferSpecies)
-      this.yourOfferItemSprite = Sprite.pkmn(data[this.role].offerItem)
+      if (yourOfferSpecies) {
+        this.yourOfferSpeciesLabel = Badge.toLabel(yourOfferSpecies)
+        this.yourOfferSpeciesSprite = Sprite.pkmn(yourOfferSpecies)
+      } else {
+        this.yourOfferSpeciesSprite = null
+        this.yourOfferSpeciesLabel = ''
+      }
+      if (data[this.role].offerItem) {
+        this.yourOfferItemSprite = Sprite.item(data[this.role].offerItem)
+      } else {
+        this.yourOfferItemSprite = null
+      }
       this.yourConfirmed = data[this.role].offerConfirmed
       
       const otherOfferSpecies = data[this.otherRole].offerSpecies
-      this.otherOfferSpeciesLabel = Badge.toLabel(otherOfferSpecies)
-      this.otherOfferSpeciesSprite = Sprite.pkmn(otherOfferSpecies)
-      this.otherOfferItemSprite = Sprite.pkmn(data[this.otherRole].offerItem)
+      if (otherOfferSpecies) {
+        this.otherOfferSpeciesLabel = Badge.toLabel(otherOfferSpecies)
+        this.otherOfferSpeciesSprite = Sprite.pkmn(otherOfferSpecies)
+      } else {
+        this.otherOfferSpeciesLabel = ''
+        this.otherOfferSpeciesSprite = null
+      }
+      if (data[this.otherRole].offerItem) {
+        this.otherOfferItemSprite = Sprite.item(data[this.otherRole].offerItem)
+      } else {
+        this.otherOfferItemSprite = null
+      }
       this.otherConfirmed = data[this.otherRole].offerConfirmed
       this.otherHidden = data[this.otherRole].hiddenItems
     })
@@ -210,18 +235,35 @@ class TradeRoom extends PolymerElement {
     }
   }
 
+  async confirm() {
+    if (!this.elPokemon.selected) return
+
+    this.$['btn-confirm'].disabled = true
+
+    try {
+      await firebase.functions().httpsCallable('trade_confirm')({
+        confirmed: true, roomId: this.roomId,
+      })
+    } catch (e) {
+      // Error in confirm/trade
+      alert(e)
+    }
+  }
+
   async updateMsg() {
     if (!this.elPokemon.selected) return
 
     this.$['btn-confirm'].disabled = false
     const species = this.elPokemon.selected
     const item = this.elBag.selected
-    this.$.selectedPokemon.src = Sprite.pkmn(species)
+
+    this.yourOfferSpeciesSprite = Sprite.pkmn(species)
     if (item) {
-      this.$.selectedItem.src = Sprite.item(item)
+      this.yourOfferItemSprite = Sprite.item(item)
     }
 
     try {
+      // TODO throttle this by waiting until picker closes
       await firebase.functions().httpsCallable('trade_offer')({
         species, item, roomId: this.roomId,
       })

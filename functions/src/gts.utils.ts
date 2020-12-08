@@ -165,7 +165,7 @@ export const trainerVerify = (user: UserDoc, species: P.BadgeId, item?: ItemId) 
   if (!Badge.containsExactSpecies(currentBadges, species)) {
     throw new Error(`Trainer does not have exact Pokemon ${species}`)
   }
-  if (item !== undefined) {
+  if (item !== undefined && item !== null) {
     if (!hasItem(user, item)) {
       throw new Error(`Trainer does not have hold item ${item}`)
     }
@@ -203,11 +203,11 @@ export const swap = (origin: UserDoc, destination: UserDoc, destinationId: strin
     destination.currentBadges.push(badgeId)
   }
 
-  if (item !== undefined) {
+  if (item !== undefined && item !== null) {
     if (!hasItem(origin, item) && !tradeEffects.consumesItem) {
       throw new Error(`Origin does not have item ${item}`)
     }
-    if (!tradeEffects || !tradeEffects.consumesItem) {
+    if (!tradeEffects?.consumesItem) {
       // html += `You receive one ${item} as an extra gift.<br>`
       // Grant item to `destination`
       awardItem(destination, item)

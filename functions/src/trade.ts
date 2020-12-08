@@ -8,6 +8,7 @@ import * as Pkmn from './pokemon'
 import { ITEMS } from './items-list';
 import { hasItem } from './users.utils';
 import { swap } from './gts.utils';
+import * as A from './adventure-log'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -83,7 +84,7 @@ export const trade_offer = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('out-of-range',
       'This room is not available')
   }
-  if (room.player.id === room.host.id) {
+  if (room.player?.id === room.host.id) {
     throw new functions.https.HttpsError('failed-precondition',
       'You are yourself')
   }
@@ -106,7 +107,7 @@ export const trade_offer = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('failed-precondition',
         `No item ${item}`)
     }
-    if (hasItem(user, item)) {
+    if (!hasItem(user, item)) {
       throw new functions.https.HttpsError('failed-precondition',
         `You do not have item ${item}`)
     }
@@ -116,7 +117,7 @@ export const trade_offer = functions.https.onCall(async (data, context) => {
     room.host.offerSpecies = species
     room.host.offerItem = item
     room.host.offerConfirmed = false
-  } else if (room.player.id === userId) {
+  } else if (room.player?.id === userId) {
     room.player.offerSpecies = species
     room.player.offerItem = item
     room.player.offerConfirmed = false
@@ -137,23 +138,28 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('out-of-range',
       'This room is not available')
   }
-  if (room.player.id === room.host.id) {
+  if (room.player?.id === room.host.id) {
     throw new functions.https.HttpsError('failed-precondition',
       'You are yourself')
   }
 
-  const performSwap = (async (room) => {
+  const performSwap = (async (room: DbTradeRoom) => {
     return await db.runTransaction(async t => {
-      const traderADoc = await t.get(db.collection('users').doc(room.host.id))
-      const traderA = traderADoc.data() as UserDoc
-      const traderBDoc = await t.get(db.collection('users').doc(room.player.id))
-      const traderB = traderBDoc.data() as UserDoc
+      const hostDoc = await t.get(db.collection('users').doc(room.host.id))
+      const host = hostDoc.data() as UserDoc
+      const playerDoc = await t.get(db.collection('users').doc(room.player.id))
+      const player = playerDoc.data() as UserDoc
 
-      const dataP = swap(traderA, traderB, room.player.id, room.host.offerPkmn, room.host.offerItem)
-      const dataH = swap(traderB, traderA, room.host.id, room.player.offerPkmn, room.player.offerItem)
+      const dataP = swap(host, player, room.player.id, room.host.offerSpecies, room.host.offerItem)
+      const dataH = swap(player, host, room.host.id, room.player.offerSpecies, room.player.offerItem)
     
-      t.update(traderADoc.ref, traderA)
-      t.update(traderBDoc.ref, traderB)
+      t.update(hostDoc.ref, host)
+      t.update(playerDoc.ref, player)
+
+      // Update GTS / trade adventure log at some point
+
+      A.updatePokedex(t, { speciesId: room.host.offerSpecies, userId: room.host.id })
+      A.updatePokedex(t, { speciesId: room.player.offerSpecies, userId: room.player.id })
 
       return {
         roomId,
@@ -167,14 +173,14 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
   if (room.host.id === userId) {
     room.host.offerConfirmed = confirmed
     await roomDoc.ref.update(room)
-    if (room.player.id === userId) {
+    if (room.player?.offerConfirmed) {
       try {
         const swap = await performSwap(room)
-        room.host.offerSpecies = undefined
-        room.host.offerItem = undefined
+        room.host.offerSpecies = null
+        room.host.offerItem = null
         room.host.offerConfirmed = false
-        room.player.offerSpecies = undefined
-        room.player.offerItem = undefined
+        room.player.offerSpecies = null
+        room.player.offerItem = null
         room.player.offerConfirmed = false
         await roomDoc.ref.update(room)
         return swap
@@ -183,17 +189,17 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
           `Error swapping ${e} 1`)
       }
     }
-  } else if (room.player.id === userId) {
+  } else if (room.player?.id === userId) {
     room.player.offerConfirmed = confirmed
     await roomDoc.ref.update(room)
-    if (room.host.id === userId) {
+    if (room.host.offerConfirmed) {
       try {
         const swap = await performSwap(room)
-        room.host.offerSpecies = undefined
-        room.host.offerItem = undefined
+        room.host.offerSpecies = null
+        room.host.offerItem = null
         room.host.offerConfirmed = false
-        room.player.offerSpecies = undefined
-        room.player.offerItem = undefined
+        room.player.offerSpecies = null
+        room.player.offerItem = null
         room.player.offerConfirmed = false
         await roomDoc.ref.update(room)
         return swap
