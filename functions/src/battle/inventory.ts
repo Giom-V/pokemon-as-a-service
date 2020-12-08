@@ -497,7 +497,7 @@ export const Inventory: Inventory = {
   lifeorb: {
     name: 'Life Orb',
     onCasterMove: (caster, _, move) => {
-      move.power *= 1.25
+      move.power *= 1.3
       caster.currentHp -= caster.totalHp / 10
       return { msg: [] }
     },
@@ -710,6 +710,100 @@ export const Inventory: Inventory = {
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop
+  },
+  widelens: {
+    name: 'Wide Lens',
+    onCasterMove: (_, __, move) => {
+      move.accuracy *= 1.1
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop
+  },
+  pewtercrunchies: {
+    name: 'Pewter Crunchies',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status && caster.status.name) { // Any status condition
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        if (caster.status.onDeactivation) {
+          caster.status.onDeactivation(caster)
+        }
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate Pewter Crunchies. It recovered.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  ragecandybar: {
+    name: 'Rage Candy Bar',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status && caster.status.name) { // Any status condition
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        if (caster.status.onDeactivation) {
+          caster.status.onDeactivation(caster)
+        }
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate a Rage Candy Bar. It recovered.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  lavacookie: {
+    name: 'Lava Cookie',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status && caster.status.name) { // Any status condition
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        if (caster.status.onDeactivation) {
+          caster.status.onDeactivation(caster)
+        }
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate a Lava Cookie. It recovered.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  oldgateau: {
+    name: 'Old Gateau',
+    onTurnEnd: (caster) => {
+      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.status && caster.status.name) { // Any status condition
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        if (caster.status.onDeactivation) {
+          caster.status.onDeactivation(caster)
+        }
+        caster.status = undefined
+        return {
+          msg: [`${caster.species} ate an Old Gateau. It recovered.`]
+        }
+      }
+      return { msg: [] }
+    },
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
   },
 }
 

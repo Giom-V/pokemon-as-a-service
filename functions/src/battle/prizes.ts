@@ -23,7 +23,7 @@ export const TYPE_ITEMS_B: ItemId[] = [
 
 export const TYPE_GSC_HOLD: ItemId[] = [
   'brightpowder', 'focusband', 'kingsrock', 'luckypunch', 'leftovers', 'scopelens',
-  'thickclub', 'leek', 'metalpowder', 'lightball'
+  'thickclub', 'leek', 'metalpowder', 'lightball',
 ]
 
 export const TYPE_GSC_BERRY: ItemId[] = [
@@ -34,6 +34,10 @@ export const TYPE_GSC_BERRY_B: ItemId[] = ['lum', 'sitrus']
 
 export const TYPE_RSE_BERRY: ItemId[] = [
   'oran', 'pecha', 'aspear', 'rawst', 'pecha', 'cheri', 'chesto', 'lum', 'sitrus', 'figy'
+]
+
+export const TYPE_DPPT_HOLD: ItemId[] = [
+  'scopelens', 'widelens', 'lifeorb'
 ]
 
 const TYPE_ITEMS = [...TYPE_ITEMS_A, ...TYPE_ITEMS_B]
@@ -170,4 +174,10 @@ export const PRIZE_TIERS = [{
     ...TYPE_RSE_BERRY,
     'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
     ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS]
+}, {
+  wins: winTier(11),
+  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
+    ...TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
+    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD]
 }]
