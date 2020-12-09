@@ -12,6 +12,7 @@ export const BEAD_MAIL = 'hDcDXWmJgszg2w01NsYT'
 export const MEW = 'RDYwoV8ZGOpBSdrp7vUc' // Truck
 
 // Gen 2 DB IDs
+export const GYARADOS = 'GqkJ38ATL8BF4ltkTGEO'
 export const LUGIA = 'nYMmUHukrSWQA6dKVhT9'
 export const HO_OH = 'acEfMaNcEAbk3ZHOUJUn'
 export const GS_BALL = 'uKy8bueq7RfB2Ia6akfq'
@@ -97,6 +98,37 @@ export const Mew: LegendaryQuest = {
       r.hiddenItemsFound.includes(DREAM_MAIL) &&
       r.hiddenItemsFound.includes(FAB_MAIL),
     msg: 'The truck was pushed forward. There is nothing under the truck.'
+  }]
+}
+
+export const captureGyarados: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.currentBadges.filter(b => b.includes('shiny')).length > 0,
+    msg: 'Have you seen a Pokemon with unusual colors?'
+  }, {
+    completed: requirePokemon(P.Pidgeotto),
+    msg: `Falkner of Violet City has an impressive Pidgeotto.`
+  }, {
+    completed: requirePokemon(P.Scyther),
+    msg: `Bugsy of Azalea Town has a formidable Scyther.`
+  }, {
+    completed: requirePokemon(P.Miltank),
+    msg: `Whitney of Goldenrod City has a scary Miltank.`
+  }, {
+    completed: requirePokemon(P.Gengar),
+    msg: `Morty of Ecruteak City has a spooky Gengar.`
+  }, {
+    completed: requirePokemon(P.Poliwrath),
+    msg: `Chuck of Cianwood City has a strong Poliwrath.`,
+  }, {
+    completed: requirePokemon(P.Steelix),
+    msg: `Jasmine of Olivine City has a polished Steelix.`
+  }, {
+    completed: requirePokemon(P.Piloswine),
+    msg: `Pryce of Mahogany Town has a cold-hearted Piloswine.`
+  }, {
+    completed: requirePokemon(P.Kingdra),
+    msg: `Clair of Blackthorn City has an intimidating Kingdra.`
   }]
 }
 

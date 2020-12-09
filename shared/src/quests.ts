@@ -86,6 +86,13 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_RBY,
   hint: ['Try your luck at trivia knowledge on the radio.']
 }, {
+  docId: L.GYARADOS,
+  quest: L.captureGyarados,
+  badge: 'potw-130',
+  title: 'The beast in the Lake of Rage',
+  gate: CATCH_CHARM_RBY,
+  hint: [`Something is stirring in the lake.`]
+}, {
   docId: L.LUGIA,
   quest: L.captureLugia,
   badge: 'potw-item-silverwing',
