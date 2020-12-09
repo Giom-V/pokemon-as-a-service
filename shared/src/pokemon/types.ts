@@ -1,3 +1,4 @@
+import { PokemonForm } from "../badge"
 import { MoveId } from "../type-move"
 
 export type Type = 'Bug' | 'Normal' | 'Fighting' | 'Flying' | 'Fire' | 'Poison' | 'Fairy' | 'Ghost' |
@@ -34,7 +35,7 @@ export interface PokemonDoc {
   levelAt?: number
   levelTo?: string | string[]
   // Other metadata
-  forms?: string[]
+  forms?: PokemonForm[]
   gender?: PokemonGender[]
 }
 
