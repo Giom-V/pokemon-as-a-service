@@ -1,6 +1,7 @@
 import { Status, logDamage, logHeal, newLog, Pokemon, TStatus } from "./types"
 import { APPLY_TEMP_STATUS, BUFF_STAT, getCondition, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
+import { Status } from "actions-on-google/dist/service/actionssdk"
 
 const nop = () => { return { msg: [] }}
 
@@ -150,6 +151,30 @@ export const StatusMap: IStatusMap = {
       })()
       const msg = [randomItem(breakages)]
       return { msg }
+    },
+    onDeactivation: nop,
+  },
+  'Fire Trap': {
+    name: 'Fire Trap',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onTurnEnd: (target, status) => {
+      const log = newLog()
+      if (getCondition(target, 'Raid')) {
+        log.push(logDamage(target, target.totalHp / 32))
+      } else {
+        log.push(logDamage(target, target.totalHp / 16))
+      }
+      log.add(`${target.species} was damaged by the magma`)
+      if (status.turnsActive === 4 && Math.random() < 0.5) {
+        removeCondition(target, 'Fire Trap')
+      } else if (status.turnsActive >= 5) {
+        removeCondition(target, 'Fire Trap')
+      }
+      return log
     },
     onDeactivation: nop,
   },
@@ -514,6 +539,19 @@ export const StatusMap: IStatusMap = {
         move.power *= 2
         return { msg: [] }
       }
+      move.failed = true
+      return { msg: [] }
+    },
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+  },
+  AShadow: {
+    name: 'AShadow',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: nop,
+    onTargetMove: ({move}) => {
       move.failed = true
       return { msg: [] }
     },

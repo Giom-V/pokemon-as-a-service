@@ -5,6 +5,8 @@ import { randomItem } from "../utils"
 import { MoveId } from "../type-move"
 import { Weathers } from "./weather"
 import { TerrainType } from "../locations-list"
+import { CATCH_FLYING } from "../research"
+import { Status } from "actions-on-google/dist/service/actionssdk"
 
 type Movepool = {
   [name in MoveId]: Move
@@ -456,6 +458,18 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Aqua Jet': {
+    name: 'Aqua Jet',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.6,
+    type: 'Water',
+    priority: 1,
+    onBeforeMove: nop,
+    onAfterMove: nop,
+  },
   'Aqua Tail': {
     name: 'Aqua Tail',
     accuracy: 0.9,
@@ -477,6 +491,17 @@ export const Movepool: Movepool = {
     type: 'Ghost',
     onBeforeMove: nop,
     onAfterMove: (inp) => Flinch(inp, 0.25),
+  },
+  'Attack Order': {
+    name: 'Attack Order',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 2,
+    power: 1,
+    type: 'Bug',
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   'Aura Sphere': {
     name: 'Aura Sphere',
@@ -819,6 +844,13 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'attack', -2),
   },
+  Chatter: {
+    name: 'Chatter', type: 'Flying',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => Confuse(inp, 1)
+  },
   'Close Combat': {
     name: 'Close Combat',
     accuracy: 1,
@@ -973,6 +1005,21 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => DefNerf(inp.target, inp, 0.25),
   },
+  'Crush Grip': {
+    name: 'Crush Grip',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Normal',
+    onBeforeMove: ({target, move}) => {
+      // Move power between 0 -> 1.5
+      move.power = 1.5 * (target.currentHp / target.totalHp)
+      return newLog()
+    },
+    onAfterMove: nop,
+  },
   'Dazzling Gleam': {
     name: 'Dazzling Gleam',
     accuracy: 1,
@@ -995,6 +1042,13 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Flinch(inp, 0.25)
   },
+  'Dark Void': {
+    name: 'Dark Void', type: 'Dark',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 0.8, criticalHit: 0,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => Sleep(inp, 1),
+  },
   'Defense Curl': {
     name: 'Defense Curl',
     accuracy: Infinity,
@@ -1005,6 +1059,22 @@ export const Movepool: Movepool = {
     type: 'Status',
     onBeforeMove: nop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'defense')
+  },
+  'Defense Order': {
+    name: 'Defense Order',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: (inp) => {
+      const log = newLog()
+      log.push(BUFF_STAT(inp.caster, inp, 'defense'))
+      log.push(BUFF_STAT(inp.caster, inp, 'spDefense'))
+      return log
+    }
   },
   Defog: {
     name: 'Defog',
@@ -1234,6 +1304,16 @@ export const Movepool: Movepool = {
       const {target} = input
       return applyStaticDamage(target, 40, input)
     }
+  },
+  'Dragon Rush': {
+    name: 'Dragon Rush',
+    accuracy: 0.75,
+    attackKey: 'attack', defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.3,
+    type: 'Dragon',
+    onBeforeMove: nop,
+    onAfterMove: (inp) => Flinch(inp, 0.2),
   },
   'Draining Kiss': {
     name: 'Draining Kiss',
@@ -1686,6 +1766,16 @@ export const Movepool: Movepool = {
     },
     onAfterMove: nop,
   },
+  'Force Palm': {
+    name: 'Force Palm',
+    accuracy: 1,
+    attackKey: 'attack', defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.95,
+    type: 'Fighting',
+    onBeforeMove: nop,
+    onAfterMove: (inp) => Paralyze(inp, 0.3)
+  },
   'Foul Play': {
     name: 'Foul Play',
     accuracy: 1,
@@ -1815,6 +1905,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Poison(inp, 0.25),
   },
+  Gust: {
+    name: 'Gust',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.5,
+    type: 'Flying',
+    onBeforeMove: nop,
+    onAfterMove: nop,
+  },
   'Gyro Ball': {
     name: 'Gyro Ball',
     accuracy: 1,
@@ -1896,6 +1997,21 @@ export const Movepool: Movepool = {
     type: 'Rock',
     onBeforeMove: nop,
     onAfterMove: (inp) => RECOIL(inp, 4),
+  },
+  'Heal Order': {
+    name: 'Heal Order',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Status',
+    onBeforeMove: nop,
+    onAfterMove: ({caster}) => {
+      const log = logHeal(caster, caster.totalHp / 2)
+      log.add(`${caster.species} healed itself`)
+      return log
+    }
   },
   'Heat Wave': {
     name: 'Heat Wave',
@@ -2165,6 +2281,23 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => DefNerf(inp.target, inp, 0.25),
   },
+  Judgment: {
+    name: 'Judgment', type: 'Normal',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.2, accuracy: 1, criticalHit: 1,
+    onBeforeMove: ({caster, move}) => {
+      // TODO
+      const plateToMove = {
+      }
+      if (caster.heldItem && !caster.heldItemConsumed) {
+        if (plateToMove[caster.heldItemKey]) {
+          move.type = plateToMove[caster.heldItemKey]
+        }
+      }
+      return newLog()
+    },
+    onAfterMove: nop,
+  },
   'Knock Off': {
     name: 'Knock Off',
     accuracy: 1,
@@ -2296,6 +2429,20 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop
   },
+  'Magma Storm': {
+    name: 'Magma Storm', type: 'Fire',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.2, accuracy: 0.75, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, StatusMap['Fire Trap'])
+  },
+  'Magnet Bomb': {
+    name: 'Magnet Bomb', type: 'Steel',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.8, accuracy: Infinity, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: nop,
+  },
   Magnitude: {
     name: 'Magnitude',
     accuracy: 0.95,
@@ -2339,6 +2486,34 @@ export const Movepool: Movepool = {
       log.add(`${target.species} had its energy drained`)
       return log
     }
+  },
+  'Metal Burst': {
+    name: 'Metal Burst',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Steel',
+    onAfterMove: (input) => {
+      const {caster, move, target} = input
+      if (!caster.moves.lastMove) {
+        return { msg: [] }
+      }
+      const hp = caster['metalBurstLastHp'] || caster.totalHp
+      const delta = hp - caster.currentHp
+      if (delta < 0) {
+        // Healed
+        move.failed = true
+        return { msg: ['Nothing happened'] }
+      }
+      caster['metalBurstLastHp'] = caster.currentHp
+      return applyStaticDamage(target, delta * 1.5, input)
+    },
+    onBeforeMove: ({move}) => {
+      move.power = 0
+      return nop()
+    },
   },
   'Metal Claw': {
     name: 'Metal Claw',
@@ -3149,6 +3324,13 @@ export const Movepool: Movepool = {
     },
     onAfterMove: nop,
   },
+  'Roar of Time': {
+    name: 'Roar of Time', type: 'Dragon',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 2.3, accuracy: 0.9, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: RECHARGE,
+  },
   'Rock Blast': {
     name: 'Rock Blast',
     accuracy: 1,
@@ -3192,6 +3374,13 @@ export const Movepool: Movepool = {
     type: 'Rock',
     onBeforeMove: nop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1),
+  },
+  'Rock Wrecker': {
+    name: 'Rock Wrecker', type: 'Rock',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 2.15, accuracy: 0.9, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: RECHARGE,
   },
   Rollout: {
     name: 'Rollout',
@@ -3330,6 +3519,18 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
+  'Seed Flare': {
+    name: 'Seed Flare', type: 'Grass',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.4, accuracy: 0.85, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => {
+      if (Math.random() < 0.4) {
+        return BUFF_STAT(inp.target, inp, 'spDefense', -2)
+      }
+      return newLog()
+    }
+  },
   'Self-Destruct': {
     name: 'Self-Destruct',
     accuracy: 1,
@@ -3367,6 +3568,24 @@ export const Movepool: Movepool = {
     power: 0.85,
     type: 'Ghost',
     onBeforeMove: nop,
+    onAfterMove: nop,
+  },
+  'Shadow Force': {
+    name: 'Shadow Force', type: 'Ghost',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.4, accuracy: 1, criticalHit: 1,
+    onBeforeMove: ({caster, move}) => {
+      const ashadow = getCondition(caster, 'AShadow')
+      if (!ashadow) {
+        move.failed = true
+        return APPLY_TEMP_STATUS(caster, StatusMap.AShadow,
+          `${caster.species} dissolved into the ground`)
+      }
+      removeCondition(caster, 'AShadow') // Reset
+      return {
+        msg: [`${caster.species} appeared from the shadows!`]
+      }
+    },
     onAfterMove: nop,
   },
   'Shadow Punch': {
@@ -3616,6 +3835,13 @@ export const Movepool: Movepool = {
     },
     onAfterMove: nop,
   },
+  'Spacial Rend': {
+    name: 'Spacial Rend', type: 'Dragon',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.1, accuracy: 0.95, criticalHit: 3,
+    onAfterMove: nop,
+    onBeforeMove: nop,
+  },
   Spark: {
     name: 'Spark',
     accuracy: 1,
@@ -3833,6 +4059,18 @@ export const Movepool: Movepool = {
     type: 'Normal',
     onBeforeMove: nop,
     onAfterMove: nop
+  },
+  Tailwind: {
+    name: 'Tailwind', type: 'Status',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    onBeforeMove: nop,
+    onAfterMove: ({caster, prefix, field}) => {
+      const log = newLog()
+      log.add(`${caster.species} kicked up a tailwind behind them.`)
+      field.sides[prefix].tailwind = 5
+      return log
+    }
   },
   'Tail Glow': {
     name: 'Tail Glow',

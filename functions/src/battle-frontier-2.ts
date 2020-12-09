@@ -369,6 +369,9 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     if (getCondition(caster, 'InAir')) {
       return {...Movepool.Fly}
     }
+    if (getCondition(caster, 'AShadow')) {
+      return {...Movepool['Shadow Force']}
+    }
     if (getCondition(caster, 'Outraged')) {
       return {...Movepool.Outrage}
     }
