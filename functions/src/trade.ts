@@ -52,7 +52,7 @@ export const trade_room_join = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('failed-precondition',
       'You are unable to join this room')
   }
-  if (room.player.id === room.host.id) {
+  if (room.player?.id === room.host.id) {
     throw new functions.https.HttpsError('failed-precondition',
       'You are yourself')
   }
@@ -170,12 +170,31 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
     })
   })
 
+  const addGtsEntry = (async (room: DbTradeRoom) => {
+    const gtsEntry: GtsEntry = {
+      completed: true,
+      speciesId: room.host.offerSpecies,
+      lookingForId: room.player.offerSpecies,
+      timestampInitiated: room.timestamp,
+      private: true,
+      stale: false,
+      user: room.host.id,
+      user2: room.player.id,
+      heldItem: room.host.offerItem || null,
+      lookingForItem: room.player.offerItem || null,
+      timestampCompleted: FieldValue.serverTimestamp(),
+    }
+
+    await db.collection('gts').add(gtsEntry)
+  })
+
   if (room.host.id === userId) {
     room.host.offerConfirmed = confirmed
     await roomDoc.ref.update(room)
     if (room.player?.offerConfirmed) {
       try {
         const swap = await performSwap(room)
+        await addGtsEntry(room)
         room.host.offerSpecies = null
         room.host.offerItem = null
         room.host.offerConfirmed = false
@@ -195,6 +214,7 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
     if (room.host.offerConfirmed) {
       try {
         const swap = await performSwap(room)
+        await addGtsEntry(room)
         room.host.offerSpecies = null
         room.host.offerItem = null
         room.host.offerConfirmed = false

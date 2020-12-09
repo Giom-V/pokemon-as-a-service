@@ -182,6 +182,10 @@ class TradeRoom extends PolymerElement {
         this.role = 'player'
         this.otherRole = 'host'
         this.joinTradeRoom(roomId)
+        return // Wait for join and then update data
+      } else if (data.player.id === firebase.auth().getUid()) {
+        this.role = 'player'
+        this.otherRole = 'host'
       } else {
         this.role = 'INVALID'
         alert('ERRNO 2')
