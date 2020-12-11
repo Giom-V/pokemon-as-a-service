@@ -13,61 +13,61 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: `${P.Chikorita}-var1`,
+    species: Pokemon(P.Treecko, {var: 1}),
   }, {
-    species: `${P.Cyndaquil}-var1`
+    species: Pokemon(P.Torchic, {var: 1})
   }, {
-    species: `${P.Totodile}-var1`
+    species: Pokemon(P.Mudkip, {var: 1})
   }, {
-    species: `${P.Kabuto}-var2`
+    species: Pokemon(P.Lileep, {var: 2})
   }, {
-    species: `${P.Omanyte}-var2`
+    species: Pokemon(P.Anorith, {var: 2})
   }],
   /* 2-Star */
   [{
-    species: `${P.Bayleef}-var1`,
+    species: Pokemon(P.Grovyle, {var: 1})
   }, {
-    species: `${P.Quilava}-var1`,
+    species: Pokemon(P.Combusken, {var: 1})
   }, {
-    species: `${P.Croconaw}-var1`,
+    species: Pokemon(P.Marshtomp, {var: 1})
   }, {
-    species: `${P.Kabuto}-var2`
+    species: Pokemon(P.Lileep, {var: 2})
   }, {
-    species: `${P.Omanyte}-var2`
+    species: Pokemon(P.Anorith, {var: 2})
   }, {
-    species: `${P.Spinda}-e-var1`
+    species: Pokemon(P.Delibird, {var: 2})
   }],
   /* 3-Star */
   [{
-    species: `${P.Meganium}-var1`,
+    species: Pokemon(P.Sceptile, {var: 1})
   }, {
-    species: `${P.Typhlosion}-var1`,
+    species: Pokemon(P.Blaziken, {var: 1})
   }, {
-    species: `${P.Feraligatr}-var1`,
+    species: Pokemon(P.Swampert, {var: 1})
   }, {
-    species: `${P.Omastar}-var2`,
+    species: Pokemon(P.Cradily, {var: 2})
   }, {
-    species: `${P.Kabutops}-var2`,
+    species: Pokemon(P.Armaldo, {var: 2})
   }, {
-    species: `${P.Spinda}-e-var1`
+    species: Pokemon(P.Delibird, {var: 2})
   }],
   /* 4-Star */
   [{
-    species: `${P.Dragonite}-var1`
+    species: Pokemon(P.Metagross, {var: 2})
   }, {
-    species: `${P.Tyranitar}-var1`
+    species: Pokemon(P.Raichu, {var: 2})
   }, {
-    species: `${P.Salamence}-var1`
+    species: Pokemon(P.Togetic, {var: 1})
   }, {
-    species: `${P.Wobbuffet}-var1`
+    species: Pokemon(P.Alakazam, {var: 1})
   }],
   /* 5-Star */
   [{
-    species: `${P.Suicune}-var2`
+    species: Pokemon(P.Zapdos, {var: 2})
   }, {
-    species: `${P.Entei}-var2`
+    species: Pokemon(P.Articuno, {var: 2})
   }, {
-    species: `${P.Raikou}-var2`
+    species: Pokemon(P.Moltres, {var: 2})
   }],
   /* 6-Star */
   [{
@@ -78,171 +78,171 @@ export const standardBosses: RaidBoss[][] = [
 // 1-2*
 export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
   'Day': [{
-    species: `${P.Clefable}-var2`
+    species: Pokemon(P.Nidoran_M, {var: 1})
   }, {
-    species: `${P.Espeon}-var1`
+    species: Pokemon(P.Exeggutor, {var: 1})
   }],
   'Night': [{
-    species: `${P.Gengar}-var2`
+    species: Pokemon(P.Zubat, {var: 1})
   }, {
-    species: `${P.Umbreon}-var1`
+    species: Pokemon(P.Murkrow, {var: 1})
   }]
 }
 
 // 1-3*
 export const regionBoss: {[key in RegionType]: RaidBoss[]} = {
   'North America': [{
-    species: `${P.Yanma}-var2`,
+    species: Pokemon(P.Breloom, {var: 1})
   }, {
-    species: `${P.Ledian}-var1`
+    species: Pokemon(P.Camerupt, {var: 1})
   }],
   'South America': [{
-    species: `${P.Muk}-var1`
+    species: Pokemon(P.Shuckle, {var: 1})
   }, {
-    species: `${P.Tentacruel}-var1`
+    species: Pokemon(P.Ariados, {var: 1})
   }],
   'North Europe': [{
-    species: `${P.Gligar}-var2`,
+    species: Pokemon(P.Mr_Mime, {var: 1})
   }, {
-    species: `${P.Tangela}-var2`
+    species: Pokemon(P.Sandslash, {var: 1})
   }],
   'Mediterranean': [{
-    species: `${P.Mantine}-var2`
+    species: Pokemon(P.Kingler, {var: 1})
   }, {
-    species: `${P.Rhydon}-var1`
+    species: Pokemon(P.Poliwrath, {var: 1})
   }],
   'Africa / Middle East': [{
-    species: `${P.Blissey}-var2`
+    species: Pokemon(P.Arbok, {var: 1})
   }, {
-    species: `${P.Murkrow}-var2`
+    species: Pokemon(P.Fearow, {var: 1})
   }],
   'Asia': [{
-    species: `${P.Gardevoir}-var2`,
+    species: Pokemon(P.Goldeen, {var: 1})
   }, {
-    species: `${P.Hariyama}-var1`
+    species: Pokemon(P.Meowth, {var: 1})
   }],
   'Pacific Islands': [{
-    species: `${P.Dewgong}-var1`,
+    species: Pokemon(P.Mantine, {var: 1})
   }, {
-    species: `${P.Quagsire}-var1`
+    species: Pokemon(P.Gyarados, {var: 2})
   }],
   'Australia / New Zealand': [{
-    species: `${P.Weezing}-var1`
+    species: Pokemon(P.Kangaskhan, {var: 1})
   }, {
-    species: `${P.Qwilfish}-var2`
+    species: Pokemon(P.Kangaskhan, {var: 2})
   }],
 }
 
 // 3-4*
 export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
   Cloudy: [{
-    species: Pokemon(P.Misdreavus, {var: 2}),
+    species: Pokemon(P.Swellow, {var: 1})
   }, {
-    species: Pokemon(P.Farfetchd, {var: 1})
+    species: Pokemon(P.Volbeat, {var: 1})
   }],
   'Diamond Dust': [{
-    species: Pokemon(P.Piloswine, {var: 2}),
+    species: Pokemon(P.Sneasel, {var: 1}),
   }, {
-    species: Pokemon(P.Sneasel, {var: 2})
+    species: Pokemon(P.Castform_Snowy, {var: 1})
   }],
   Fog: [{
-    species: Pokemon(P.Togetic, {var: 2})
+    species: Pokemon(P.Hypno, {var: 1})
   }, {
-    species: Pokemon(P.Dusclops, {var: 2})
+    species: Pokemon(P.Kadabra, {var: 1})
   }],
   'Heat Wave': [{
-    species: Pokemon(P.Roselia, {var: 2})
+    species: Pokemon(P.Castform_Sunny, {var: 1})
   }, {
-    species: Pokemon(P.Sunflora, {var: 1})
+    species: Pokemon(P.Magmar, {var: 1})
   }],
   Rain: [{
-    species: Pokemon(P.Huntail, {var: 1})
+    species: Pokemon(P.Mightyena, {var: 1})
   }, {
-    species: Pokemon(P.Gorebyss, {var: 1})
+    species: Pokemon(P.Xatu, {var: 1})
   }],
   Sandstorm: [{
-    species: Pokemon(P.Sudowoodo, {var: 2})
+    species: Pokemon(P.Graveler, {var: 1})
   }, {
-    species: Pokemon(P.Marowak, {var: 1})
+    species: Pokemon(P.Sudowoodo, {var: 1})
   }],
   Snow: [{
-    species: Pokemon(P.Piloswine, {var: 2}),
+    species: Pokemon(P.Sneasel, {var: 1})
   }, {
-    species: Pokemon(P.Sneasel, {var: 2})
+    species: Pokemon(P.Castform_Snowy, {var: 1})
   }],
   Thunderstorm: [{
-    species: Pokemon(P.Electabuzz, {var: 1})
+    species: Pokemon(P.Magneton, {var: 1})
   }, {
-    species: Pokemon(P.Electrode, {var: 1})
+    species: Pokemon(P.Nosepass, {var: 1})
   }],
   Sunny: [{
-    species: `${P.Lickitung}-var2`,
+    species: Pokemon(P.Ninetales, {var: 2})
   }, {
-    species: `${P.Aipom}-var2`
+    species: Pokemon(P.Lickitung, {var: 1})
   }]
 }
 
 // 2-4*
 export const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
   Bay: [{
-    species: `${P.Golduck}-var1`
+    species: Pokemon(P.Kingler, {var: 2})
   }, {
-    species: `${P.Luvdisc}-var1`
+    species: Pokemon(P.Qwilfish, {var: 1})
   }],
   Beach: [{
-    species: `${P.Walrein}-var1`
+    species: Pokemon(P.Slowpoke, {var: 1})
   }, {
-    species: `${P.Octillery}-var1`
+    species: Pokemon(P.Krabby, {var: 1})
   }],
   Mountain: [{
-    species: `${P.Aggron}-var1`
+    species: Pokemon(P.Magcargo, {var: 1})
   }, {
-    species: `${P.Nosepass}-var2`
+    species: Pokemon(P.Skarmory, {var: 1})
   }],
   Tropical: [{
-    species: `${P.Magmar}-var2`
+    species: Pokemon(P.Heracross, {var: 1})
   }, {
-    species: `${P.Pinsir}-var2`
+    species: Pokemon(P.Beautifly, {var: 1})
   }],
   Rural: [{
-    species: `${P.Persian}-var1`
+    species: Pokemon(P.Mankey, {var: 1})
   }, {
-    species: `${P.Kecleon}-var1`
+    species: Pokemon(P.Linoone, {var: 1})
   }],
   Desert: [{
-    species: `${P.Cacturne}-var1`
+    species: Pokemon(P.Torkoal, {var: 1})
   }, {
-    species: `${P.Magneton}-var2`
+    species: Pokemon(P.Diglett, {var: 1})
   }],
   Grasslands: [{
-    species: `${P.Tauros}-var1`
+    species: Pokemon(P.Tangela, {var: 1})
   }, {
-    species: `${P.Miltank}-var1`
+    species: Pokemon(P.Ursaring, {var: 1})
   }],
   Gardens: [{
-    species: `${P.Mawile}-var1`
+    species: Pokemon(P.Smeargle, {var: 1})
   }, {
-    species: `${P.Granbull}-var1`
+    species: Pokemon(P.Ekans, {var: 1})
   }],
   Forest: [{
-    species: `${P.Parasect}-var1`
+    species: Pokemon(P.Noctowl, {var: 1})
   }, {
-    species: `${P.Forretress}-var1`
+    species: Pokemon(P.Yanma, {var: 1})
   }],
   Urban: [{
-    species: `${P.Dustox}-var1`
+    species: Pokemon(P.Exploud, {var: 2})
   }, {
-    species: `${P.Chimecho}-var1`
+    species: Pokemon(P.Machoke, {var: 1})
   }],
   Rainforest: [{
-    species: `${P.Scizor}-var1`
+    species: Pokemon(P.Venomoth, {var: 1})
   }, {
-    species: `${P.Exeggutor}-var2`
+    species: Pokemon(P.Victreebel, {var: 1})
   }],
   Oceanic: [{
-    species: `${P.Glalie}-var2`
+    species: Pokemon(P.Wailord, {var: 1})
   }, {
-    species: `${P.Relicanth}-var1`
+    species: Pokemon(P.Pelipper, {var: 1})
   }]
 }
 
@@ -326,8 +326,12 @@ conditionalBosses[`${P.Unown}-${unownForm[dayOfMonth]}`] = captureUnown
 
 export const bossPrizes: {[badge: string]: ItemId[]} = {
   [`${P.Pidgeotto}-var1`]: ['sharpbeak'],
+  [`${P.Raichu}-var2`]: ['lightball'],
+  [`${P.Nidoran_M}-var1`]: ['moonstone'],
   [`${P.Clefable}-var2`]: ['moonstone'],
   [`${P.Golbat}-var1`]: ['poisonbarb'],
+  [`${P.Weepinbell}-var1`]: ['leafstone'],
+  [`${P.Graveler}-var1`]: ['pewtercrunchies'],
   [`${P.Gengar}-var2`]: ['sunstone'],
   [`${P.Lickitung}-var1`]: ['tm-Rollout'],
   [`${P.Lickitung}-var2`]: ['tm-Rollout'],
@@ -349,13 +353,16 @@ export const bossPrizes: {[badge: string]: ItemId[]} = {
   [`${P.Murkrow}-var2`]: ['duskstone'],
   [`${P.Misdreavus}-var1`]: ['moonstone'],
   [`${P.Misdreavus}-var2`]: ['moonstone'],
+  [`${P.Sneasel}-var1`]: ['razorclaw'],
   [`${P.Piloswine}-var1`]: ['tm-Ancient Power'],
   [`${P.Piloswine}-var2`]: ['tm-Ancient Power'],
   [`${P.Mantine}-var1`]: ['waveincense'],
   [`${P.Mantine}-var2`]: ['waveincense'],
+  [`${P.Smeargle}-var1`]: ['ragecandybar'],
   [`${P.Blissey}-var1`]: ['luckincense', 'ovalstone'],
   [`${P.Blissey}-var2`]: ['luckincense', 'ovalstone'],
   [`${P.Roselia}-var1`]: ['shinystone', 'roseincense'],
   [`${P.Roselia}-var2`]: ['shinystone', 'roseincense'],
+  [`${P.Camerupt}-var1`]: ['lavacookie'],
   [`${P.Spiritomb}-var1`]: ['reapercloth'],
 }
