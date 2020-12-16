@@ -86,6 +86,13 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_RBY,
   hint: ['Try your luck at trivia knowledge on the radio.']
 }, {
+  docId: L.GYARADOS,
+  quest: L.captureGyarados,
+  badge: 'potw-130',
+  title: 'The beast in the Lake of Rage',
+  gate: CATCH_CHARM_RBY,
+  hint: [`Something is stirring in the lake.`]
+}, {
   docId: L.LUGIA,
   quest: L.captureLugia,
   badge: 'potw-item-silverwing',
@@ -108,12 +115,14 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['You want to build a small wooden shrine in the woods. You will need to collect some materials.']
 }, {
   docId: L.GROUDON,
+  quest: L.captureGroudon,
   badge: 'potw-item-redorb',
   title: 'The Mystery of the Red Orb',
   gate: CATCH_CHARM_GSC,
   hint: ['A trainer may give you a Red Orb if you prove yourself. What does it do?']
 }, {
   docId: L.KYOGRE,
+  quest: L.captureKyogre,
   badge: 'potw-item-blueorb',
   title: 'The Legend of the Blue Orb',
   gate: CATCH_CHARM_GSC,
