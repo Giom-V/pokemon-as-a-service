@@ -429,18 +429,13 @@ class MyApp extends PolymerElement {
     if (this.$['page-trade-room'].updateData) {
       this.$['page-trade-room'].updateData(data);
     }
-    if (data.notifications?.length) {
+    if (data.notifications && data.notifications.length) {
       this.$.notifications.icon = "my-icons:notifications-active"
       this.$.notifications.onclick = () => {
         this.$.notifications.icon = "my-icons:notifications"
         const dialog = document.getElementById('notifications-dialog')
         dialog.querySelector('#notifications-dialog-details').innerHTML =
-          `<ul><li>${data.notifications.join('</li><li>')}</li></ul
-            <p>
-              At this time, notifications cannot be cleared. This will be resolved
-              in a future update.
-            </p>
-          `
+          `<ul><li>${data.notifications.join('</li><li>')}</li></ul>`
         dialog.open()
       }
     }
@@ -558,6 +553,10 @@ class MyApp extends PolymerElement {
         this.$['btn-logout'].style.display = 'none';
       }
     });
+
+    document.getElementById('notifications-clear').onclick = async () => {
+      await firebase.functions().httpsCallable('notifications_clear')()
+    }
   }
 
   ready() {
