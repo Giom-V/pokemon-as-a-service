@@ -85,12 +85,14 @@ export interface Item {
 
 export type TStatus =
   'Aqua Rung' |
+  'AShadow' |
   'Asleep' |
   'Biding' |
   'Burn' |
   'Charging' |
   'Confusion' |
   'Encore' |
+  'Fire Trap' |
   'Flinch' |
   'Focused' |
   'Frozen' |
