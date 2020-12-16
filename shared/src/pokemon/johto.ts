@@ -2273,7 +2273,8 @@ export const johto: PokemonData = {
       'Hail', 'Rain Dance', 'Defog', 'Quick Attack',
     ],
     novelMoves: [[],
-      ['Gunk Shot']
+      ['Gunk Shot'],
+      ['Ice Shard', 'Hail']
     ],
     "spAttack": 65,
     "spDefense": 45,
