@@ -5,8 +5,6 @@ import { randomItem } from "../utils"
 import { MoveId } from "../type-move"
 import { Weathers } from "./weather"
 import { TerrainType } from "../locations-list"
-import { CATCH_FLYING } from "../research"
-import { Status } from "actions-on-google/dist/service/actionssdk"
 
 type Movepool = {
   [name in MoveId]: Move
