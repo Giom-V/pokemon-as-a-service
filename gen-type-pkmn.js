@@ -38,8 +38,6 @@ const validBadges = [
     'potw-386-attack',
     'potw-386-defense',
     'potw-386-speed',
-    'potw-396', 'potw-397', 'potw-398',
-    'potw-406', 'potw-407',
     'potw-424', 'potw-429', 'potw-430',
     'potw-433', 'potw-440', 'potw-446',
     'potw-458', 'potw-461', 'potw-465',
@@ -48,7 +46,7 @@ const validBadges = [
     'potw-438', 'potw-439', 'potw-463',
     'potw-442', 'potw-477',
   ]
-  for (let i = 1; i <= 386; i++) {
+  for (let i = 1; i <= 419; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
