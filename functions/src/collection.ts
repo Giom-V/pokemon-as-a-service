@@ -150,12 +150,16 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       (location && location.forecast === 'Diamond Dust' ? 3 : 1) *
       encounter.shinyMultipler // Some balls may have a higher shiny rate
 
+    const badge = Badge.toBadge(selectedPokemon)
     if (SHINY_LIST.includes(selectedPokemon) && Math.random() < shiny) {
       // Oh wow it's a shiny!
-      const badge = Badge.toBadge(selectedPokemon)
       badge.shiny = true
-      selectedPokemon = Badge.toString(badge) as BadgeId
     }
+    if (Pkmn.get(selectedPokemon).gender) {
+      // Give them a random gender if possible
+      badge.gender = Utils.randomItem(Pkmn.get(selectedPokemon).gender)
+    }
+    selectedPokemon = Badge.toString(badge) as BadgeId
   
     // Add to database
     console.log(`Adding ${selectedPokemon}`);

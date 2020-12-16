@@ -752,6 +752,10 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       // Apply form
       badge.form = variationBadge.form
     }
+    if (Pkmn.get(egg.species).gender) {
+      // Give them a random gender if possible
+      badge.gender = randomItem(Pkmn.get(egg.species).gender)
+    }
     egg.species = Badge.toString(badge)
 
     if (!eggs || !Array.isArray(eggs)) {
