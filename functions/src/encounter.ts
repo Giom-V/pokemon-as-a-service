@@ -689,7 +689,8 @@ const ENCOUNTERS_LEGENDARY = (user: UserDoc, now: Date, location?: Location) => 
   }
 }
 
-const ENCOUNTERS_SAFARI = () => {
+const ENCOUNTERS_SAFARI = (user) => {
+  const sinnoh = enableDppt(user)
   const list: BadgeId[] = [
     'potw-029',  // Nidoran F
     'potw-032',  // Nidoran M
@@ -704,6 +705,10 @@ const ENCOUNTERS_SAFARI = () => {
     'potw-128',  // Tauros (exclusive)
     'potw-147',  // Dratini
   ]
+
+  if (sinnoh) {
+    list.push(P.Staravia, P.Yanma, P.Budew, /* P.Bidoof, */ /* P.Skorupi, */ /* P.Croagunk, */ /* P.Carnivine, */)
+  }
 
   return {
     shinyMultipler: 1,
@@ -1069,6 +1074,38 @@ const ENCOUNTERS_NET = (_, __, location?: Location) => {
   }
 }
 
+const ENCOUNTERS_DUSK = (user) => {
+  const hoenn =  enableRse(user)
+  const sinnoh =  enableDppt(user)
+  const list: BadgeId[] = [
+    P.Zubat, P.Sneasel, P.Houndour, P.Gligar, P.Murkrow, P.Misdreavus,
+  ]
+  if (hoenn) {
+    list.push(P.Duskull)
+  }
+  if (sinnoh) {
+    list.push(P.Chingling, /* P.Kricketune,*/ /*P.Skuntank*/)
+  }
+
+  return {
+    shinyMultipler: 1.5,
+    list,
+    guaranteedItem: nop
+  }
+}
+
+const ENCOUNTERS_QUICK = (user) => {
+  const hoenn =  enableRse(user)
+  const list: BadgeId[] = [
+    P.Electabuzz, P.Magmar, P.Tangela, P.Yanma, P.Lickitung, P.Aipom,
+    P.Gligar, P.Sneasel, P.Magneton, P.Rhyhorn, P.Porygon, P.Murkrow,
+    P.Misdreavus,
+  ]
+  if (hoenn) {
+    list.push(P.Nosepass, P.Duskull, P.Roselia, P.Ralts, P.Snorunt)
+  }
+}
+
 // repeatball: Don't allow just _any_ Pokemon to be recaught
 const invalidList = [
   ...RELEASE_ULTRA,
@@ -1080,9 +1117,9 @@ const invalidList = [
   P.Deoxys_Attack, P.Deoxys_Defense, P.Deoxys_Speed,
 ]
 
-interface EncounterTable {
-  [key: string]: (user: UserDoc, time: Date, location?: Location) => Encounter
-}
+type EncounterTable = {
+  [key in ItemId]?: (user: UserDoc, time: Date, location?: Location) => Encounter;
+};
 
 interface Encounter {
   shinyMultipler: number
@@ -1108,6 +1145,7 @@ export const ENCOUNTERS: EncounterTable = {
   luxuryball: ENCOUNTERS_LUXURY,
   nestball: ENCOUNTERS_NEST,
   netball: ENCOUNTERS_NET,
+  duskball: ENCOUNTERS_DUSK,
   repeatball: (user) => {
     const validBadges = user.currentBadges.map(
       x => Badge.toSimpleString(x)
@@ -1127,7 +1165,7 @@ export const ENCOUNTERS: EncounterTable = {
       list,
       guaranteedItem
     }
-  }
+  },
 }
 
 // 5% chance of finding an item
