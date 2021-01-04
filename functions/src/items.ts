@@ -5,6 +5,10 @@ import * as Sprite from './sprites';
 import {Availability, ItemAvailability, EvolutionEntryFunction} from './items-availablity'
 import { BadgeId } from './type-pokemon';
 import * as Pkmn from './pokemon'
+import { UserDoc } from './db-types';
+import { Globe } from './locations-list';
+import * as P from './type-pokemon'
+import { user } from 'firebase-functions/lib/providers/auth';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -64,6 +68,8 @@ interface UseItemRequest {
   hours: number
 }
 
+const locationSpecificPokemon = [P.Magneton, P.Nosepass, P.Eevee]
+
 exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) => {
   const userId = context.auth.uid
   const {item, target, hours} = data
@@ -79,15 +85,18 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
-    const {items, currentBadges} = doc.data()
+    const {items, currentBadges, location} = doc.data() as UserDoc
+
+    const userLocation = Globe[location || 'US-MTV']
 
     const availablity: Availability = ItemAvailability[item]
-    if (availablity && availablity.filter.includes(simpleTarget) && availablity.usable(simpleTarget, currentBadges, hours)) {
+    if (availablity && availablity.filter.includes(simpleTarget) && availablity.usable(simpleTarget, currentBadges as BadgeId[], hours)) {
       if (!items[item] || items[item] <= 0) {
         console.error(`${item} is not available for this user`)
         throw new functions.https.HttpsError('invalid-argument', 
           `Item ${item} cannot be found`);
       }
+
       items[item]-- // Remove item from your bag
 
       if (!currentBadges.includes(target)) {
@@ -98,7 +107,32 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
 
       const index = currentBadges.indexOf(target)
       let transform;
-      if (typeof availablity.pokemon[simpleTarget] === 'object') {
+
+      // Add in location-specific evolutions here
+      if (locationSpecificPokemon.includes(simpleTarget)) {
+        // eg. If you have a Magneton and it is not in a magnetic field, do nothing here
+        if (simpleTarget === P.Magneton && !userLocation.magneticField) {
+          throw new functions.https.HttpsError('invalid-argument',
+            `Item ${item} cannot be used in this location`);
+        } else if (simpleTarget === P.Magneton) {
+          transform = P.Magnezone
+        }
+        if (simpleTarget === P.Nosepass && !userLocation.magneticField) {
+          throw new functions.https.HttpsError('invalid-argument',
+            `Item ${item} cannot be used in this location`);
+        } else if (simpleTarget === P.Nosepass) {
+          transform = P.Probopass
+        }
+        if (simpleTarget === P.Eevee && userLocation.mossyRock) {
+          transform = P.Leafeon
+        } else if (userLocation.icyRock) {
+          transform = P.Glaceon
+        } else {
+          throw new functions.https.HttpsError('invalid-argument',
+            `Item ${item} cannot be used in this location`);
+        }
+      }
+      else if (typeof availablity.pokemon[simpleTarget] === 'object') {
         transform = availablity.pokemon[simpleTarget]
       } else if (typeof availablity.pokemon[simpleTarget] === 'function') {
         // Evaluate based on the time.

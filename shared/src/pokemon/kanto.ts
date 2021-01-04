@@ -2694,6 +2694,7 @@ export const kanto: PokemonData = {
     "type1": "Electric",
     "species": "Magneton",
     "pokedex": "Formed by several Magnemites linked together. They frequently appear when sunspots flare up.",
+    levelAt: 0, levelTo: 'potw-462',
     move: ['Thunderbolt', 'Flash Cannon'],
     moveTMs: [
       'Hyper Beam', 'Giga Impact',
@@ -4245,6 +4246,7 @@ export const kanto: PokemonData = {
   },
   "potw-133": {
     "move": "Return",
+    levelAt: 0,
     moveTMs: [
       'Double-Edge',
       'Dig',

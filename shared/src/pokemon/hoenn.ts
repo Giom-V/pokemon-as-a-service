@@ -1293,6 +1293,7 @@ export const hoenn: PokemonData = {
     type1: 'Rock',
     pokedex: 'NOSEPASS\'s magnetic nose is always pointed to the north. If two of these POKéMON meet, they cannot turn their faces to each other when they are close because their magnetic noses repel one another.',
     eggBase: 'potw-299', eggGroup: ['Mineral'],
+    levelAt: 0, levelTo: 'potw-476',
     hp: 30, attack: 45, defense: 135, spAttack: 45, spDefense: 90, speed: 30,
     move: ['Rock Slide'],
     moveTMs: [

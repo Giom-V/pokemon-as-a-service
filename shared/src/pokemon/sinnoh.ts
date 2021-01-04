@@ -387,13 +387,35 @@ export const sinnoh: PokemonData = {
       'Mud-Slap', 'Screech', 'Rock Blast',
     ]
   },*//*
-  'potw-412-female': {
+  'potw-412-plant-female': {
     species: 'Burmy',
     type1: 'Bug',
     pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
     eggBase: 'potw-412', eggGroup: 'Bug',
     forms: ['plant', 'sandy', 'trash'],
-    levelAt: 20, levelTo: 'potw-413',
+    levelAt: 20, levelTo: 'potw-413-plant',
+    hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
+    move: ['Bug Bite'],
+    moveTMs: ['Protect', 'Snore', 'String Shot'],
+  },
+  'potw-412-sandy-female': {
+    species: 'Burmy',
+    type1: 'Bug',
+    pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
+    eggBase: 'potw-412', eggGroup: 'Bug',
+    forms: ['plant', 'sandy', 'trash'],
+    levelAt: 20, levelTo: 'potw-413-sandy',
+    hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
+    move: ['Bug Bite'],
+    moveTMs: ['Protect', 'Snore', 'String Shot'],
+  },
+  'potw-412-trash-female': {
+    species: 'Burmy',
+    type1: 'Bug',
+    pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
+    eggBase: 'potw-412', eggGroup: 'Bug',
+    forms: ['plant', 'sandy', 'trash'],
+    levelAt: 20, levelTo: 'potw-413-trash',
     hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
     move: ['Bug Bite'],
     moveTMs: ['Protect', 'Snore', 'String Shot'],
@@ -1212,6 +1234,7 @@ export const sinnoh: PokemonData = {
     type1: 'Water', type2: 'Flying',
     pokedex: `A friendly Pokemon that captures the subtle flows of seawater using its two antennae.`,
     eggBase: 'potw-226', eggGroup: 'Undiscovered',
+    levelAt: 101, /* Impossible */ levelTo: 'potw-226',
     hp: 45, attack: 20, defense: 50, spAttack: 60, spDefense: 120, speed: 50,
     move: ['Bubble Beam', 'Wing Attack'],
     moveTMs: [
@@ -1287,7 +1310,7 @@ export const sinnoh: PokemonData = {
       ['X-Scissor'],
       ['Metal Claw', 'Screech'],
     ],
-  },/*
+  },
   'potw-462': {
     species: 'Magnezone',
     type1: 'Electric', type2: 'Steel',
@@ -1300,7 +1323,11 @@ export const sinnoh: PokemonData = {
       'Light Screen', 'Thunderbolt', 'Reflect', 'Shock Wave', 'Charge Beam',
       'Self-Destruct', 'Flash Cannon', 'Swift', 'Iron Defense', 'Rollout', 'Tri Attack',
     ],
-  },*/
+    novelMoves: [[],
+      ['Electroweb', 'Swift'],
+      ['Zap Cannon', 'Tri Attack', 'Metal Sound']
+    ],
+  },
   'potw-463': {
     species: 'Lickilicky',
     type1: 'Normal',
@@ -1322,7 +1349,7 @@ export const sinnoh: PokemonData = {
       ['Power Whip'],
       ['Wring Out', 'Knock Off', 'Screech'],
     ],
-  },/*
+  },
   'potw-464': {
     species: 'Rhyperior',
     type1: 'Rock', type2: 'Ground',
@@ -1342,7 +1369,7 @@ export const sinnoh: PokemonData = {
       ['Megahorn'],
       ['Surf', 'Sandstorm']
     ],
-  },*/
+  },
   'potw-465': {
     species: 'Tangrowth',
     type1: 'Grass',
@@ -1358,11 +1385,11 @@ export const sinnoh: PokemonData = {
       'Poison Powder', 'Tickle', 'Sunny Day', 'Knock Off',
       'Reflect', 'Power Swap', 'Ingrain', 'Endeavor'
     ],
-    novelMoves: [
+    novelMoves: [[],
       ['Knock Off', 'Poison Powder'],
       ['Power Whip', 'Shock Wave', 'Tickle'],
     ]
-  },/*
+  },
   'potw-466': {
     species: 'Electivire',
     type1: 'Electric',
@@ -1397,7 +1424,7 @@ export const sinnoh: PokemonData = {
       ['Thunder Punch'],
       ['Solar Beam', 'Sunny Day'],
     ],
-  },*/
+  },
   'potw-468': {
     species: 'Togekiss',
     type1: 'Fairy', type2: 'Flying',
@@ -1456,7 +1483,7 @@ export const sinnoh: PokemonData = {
       ['Giga Drain'],
       ['Screech'],
     ],
-  },/*
+  },
   'potw-470': {
     species: 'Leafeon',
     type1: 'Grass',
@@ -1489,7 +1516,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Water Pulse'],
     ],
-  },*/
+  },
   'potw-472': {
     species: 'Gliscor',
     type1: 'Ground', type2: 'Flying',
@@ -1535,7 +1562,7 @@ export const sinnoh: PokemonData = {
       ['Stone Edge'],
       ['Amnesia'],
     ],
-  },/*
+  },
   'potw-474': {
     species: 'Porygon-Z',
     type1: 'Normal',
@@ -1553,7 +1580,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Ice Beam']
     ],
-  },*//*
+  },/*
   'potw-475': {
     species: 'Gallade',
     type1: 'Psychic', type2: 'Fighting',
@@ -1574,7 +1601,7 @@ export const sinnoh: PokemonData = {
       ['Leaf Blade'],
       ['Thunder Punch', 'Charm'],
     ]
-  },*//*
+  },*/
   'potw-476': {
     species: 'Probopass',
     type1: 'Rock', type2: 'Steel',
@@ -1593,7 +1620,7 @@ export const sinnoh: PokemonData = {
       ['Thunderbolt', 'Thunder Wave'],
       ['Ancient Power', 'Ice Punch', 'Sandstorm'],
     ],
-  },*/
+  },
   'potw-477': {
     species: 'Dusknoir',
     type1: 'Ghost',
@@ -1810,7 +1837,7 @@ export const sinnoh: PokemonData = {
       'Rock Slide', 'Ancient Power', 'Mud-Slap', 'Icy Wind',
     ]
   },
-  'potw-487': {
+  'potw-487-altered': {
     species: 'Girantina',
     type1: 'Ghost', type2: 'Dragon',
     pokedex: `A Pokémon that is said to live in a world on the reverse side of ours. It appears in an ancient cemetery.`,
