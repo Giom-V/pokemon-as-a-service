@@ -143,28 +143,34 @@ export const Weathers: WeathersMapType = {
     turnsActive: 0,
     weatherBall: 'Rock',
     onActivation: (battlers) => {
-      battlers.forEach(battler => {
-        if (battler.type1 === 'Rock' || battler.type2 === 'Rock') {
-          // Boost SpDef
-          battler.spDefense *= 1.5
-        }
-      })
+      // battlers.forEach(battler => {
+      //   if (battler.type1 === 'Rock' || battler.type2 === 'Rock') {
+      //     // Boost SpDef
+      //     battler.spDefense *= 1.5
+      //   }
+      // })
       return {
         msg: ['A sandstorm has started']
       }
     },
     onDeactivation: (battlers) => {
-      battlers.forEach(battler => {
-        if (battler.type1 === 'Rock' || battler.type2 === 'Rock') {
-          // Debuff
-          battler.spDefense /= 1.5
-        }
-      })
-      return {
-        msg: ['A sandstorm has started']
-      }
+      // battlers.forEach(battler => {
+      //   if (battler.type1 === 'Rock' || battler.type2 === 'Rock') {
+      //     // Debuff
+      //     battler.spDefense /= 1.5
+      //   }
+      // })
+      return newLog()
     },
-    onCasterMove: nop,
+    onCasterMove: (_, target, move) => {
+      if (target.type1 === 'Rock' || target.type2 === 'Rock') {
+        // Boost SpDef by lowering the power of a move
+        if (move.defenseKey === 'spDefense') {
+          move.power /= 1.5
+        }
+      }
+      return newLog()
+    },
     onTurnEnd: (battlers) => {
       const log = newLog()
       battlers.forEach(battler => {
