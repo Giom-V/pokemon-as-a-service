@@ -161,6 +161,12 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
       A.updatePokedex(t, { speciesId: room.host.offerSpecies, userId: room.host.id })
       A.updatePokedex(t, { speciesId: room.player.offerSpecies, userId: room.player.id })
 
+      // Reset confirmations
+      await t.update(roomDoc.ref, {
+        'host.offerConfirmed': false,
+        'player.offerConfirmed': false,
+      })
+
       return {
         roomId,
         dataP,
