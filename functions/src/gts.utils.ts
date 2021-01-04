@@ -11,7 +11,7 @@ export interface TradeEvolution {
   name1: string,
   name2: string | ItemBasedFunction,
   consumesItem: boolean,
-  valid: (item: string, time?: number) => boolean
+  valid: (item: ItemId, time?: number) => boolean
 }
 
 export interface TradeEvolutionMap {
@@ -84,6 +84,13 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
     consumesItem: true,
     valid: (item) => {return item === 'metalcoat'}
   },
+  [P.Rhydon]: {
+    badge: P.Rhyperior,
+    name1: 'Rhydon',
+    name2: 'Rhyperior',
+    consumesItem: true,
+    valid: (item) => {return item === 'protector'},
+  },
   'potw-117': {
     badge: 'potw-230',
     name1: 'Seadra',
@@ -98,12 +105,33 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
     consumesItem: true,
     valid: (item) => {return item === 'metalcoat'}
   },
+  [P.Electabuzz]: {
+    badge: P.Electivire,
+    name1: 'Electabuzz',
+    name2: 'Electivire',
+    consumesItem: true,
+    valid: (item) => {return item === 'electirizer'}
+  },
+  [P.Magmar]: {
+    badge: P.Magmortar,
+    name1: 'Magmar',
+    name2: 'Magmortar',
+    consumesItem: true,
+    valid: (item) => {return item === 'magmarizer'}
+  },
   [P.Porygon]: {
     badge: P.Porygon2,
     name1: 'Porygon',
     name2: 'Porygon2',
     consumesItem: true,
     valid: (item) => {return item === 'upgrade'}
+  },
+  [P.Porygon2]: {
+    badge: P.Porygon_Z,
+    name1: 'Porygon2',
+    name2: 'Porygon-Z',
+    consumesItem: true,
+    valid: (item) => {return item === 'dubiousdisc'}
   },
   [P.Clamperl]: {
     badge: (item) => {

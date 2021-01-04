@@ -132,7 +132,7 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
     try {
       const noteworthy = (() => {
         if (tradeEvolutionsMap[badgeString]) {
-          if (tradeEvolutionsMap[badgeString].valid(data.heldItem)) {
+          if (tradeEvolutionsMap[badgeString].valid(data.heldItem as ItemId)) {
             if (typeof tradeEvolutionsMap[badgeString].name2 === 'string') {
               return tradeEvolutionsMap[badgeString].name2
             } else {
