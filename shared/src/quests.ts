@@ -190,6 +190,13 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   title: 'The strange lifeform vanishes!',
   gate: L.DEOXYS,
   hint: ['During the encounter with the lifeform, it has quickly vanished into the unknown!']
+}, {
+  docId: L.SPIRITOMB,
+  quest: L.captureSpiritomb,
+  badge: 'potw-item-oddkeystone',
+  title: 'The eerie voice',
+  gate: CATCH_CHARM_RSE,
+  hint: ['An eerie voice calls out to you at night.']
 }]
 
 export const POKEDEX_QUESTS: Quest[] = [{
