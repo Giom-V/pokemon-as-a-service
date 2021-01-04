@@ -318,6 +318,13 @@ export function updateEggBadge(mother: string, badge: IBadge) {
   // No return, update in-place
 }
 
+export function mantykeMethod(mother: P.BadgeId, father: P.BadgeId) {
+  if (mother === P.Remoraid && father === P.Mantyke) {
+    return true
+  }
+  return false
+}
+
 interface EggDoc {
   hatch: number
   species: string
@@ -539,7 +546,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     }
   }
 
-  const performEvolution = willEvolve(father.levelAt)
+  const performEvolution = willEvolve(father.levelAt) || mantykeMethod(motherSpeciesId, speciesId)
   if (performEvolution && heldItem !== 'everstone') {
     // Do an evolution quick
     html += 'Your Pokemon evolved!!\n'
