@@ -1,5 +1,5 @@
-import { Movepool, getCondition, APPLY_TEMP_STATUS, removeCondition } from "./movepool"
-import { logHeal, Item, Pokemon } from "./types"
+import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeCondition } from "./movepool"
+import { logHeal, Item, Pokemon, newLog, logDamage } from "./types"
 import { StatusMap } from "./status"
 import { Type } from "../pokemon/types"
 import { MoveId } from "../type-move"
@@ -7,6 +7,7 @@ import { Badge } from "../badge"
 import * as P from '../type-pokemon'
 import {ItemId} from '../type-item'
 import { ITEMS } from "../items-list"
+import { typeMultiplier } from "../battle-frontier-2"
 
 type Inventory = {
   [name in ItemId]?: Item
@@ -804,6 +805,183 @@ export const Inventory: Inventory = {
     onBattleStart: nop,
     onCasterMove: nop,
     onTargetMove: nop,
+  },
+  choiceband: {
+    name: 'Choice Band',
+    onBattleStart: (caster) => {
+      if (Array.isArray(caster.movePrimary)) {
+        if (caster.movePrimary.length) {
+          caster.movePrimary.splice(1, caster.movePrimary.length - 1)
+          caster.attack *= 1.5
+        }
+      }
+      return newLog()
+      // It would not be fair to boost attack if there was only one usable move
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  choicespecs: {
+    name: 'Choice Specs',
+    onBattleStart: (caster) => {
+      if (Array.isArray(caster.movePrimary)) {
+        if (caster.movePrimary.length) {
+          caster.movePrimary.splice(1, caster.movePrimary.length - 1)
+          caster.spAttack *= 1.5
+        }
+      }
+      return newLog()
+      // It would not be fair to boost if there was only one usable move
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  choicescarf: {
+    name: 'Choice Scarf',
+    onBattleStart: (caster) => {
+      if (Array.isArray(caster.movePrimary)) {
+        if (caster.movePrimary.length) {
+          caster.movePrimary.splice(1, caster.movePrimary.length - 1)
+          caster.speed *= 1.5
+        }
+      }
+      return newLog()
+      // It would not be fair to boost if there was only one usable move
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  expertbelt: {
+    name: 'Expert Belt',
+    onCasterMove: (caster, target, move) => {
+      const typeEffective = typeMultiplier(target, move.type)
+      if (typeEffective.mult > 1) {
+        move.power *= 1.2
+      }
+      return newLog()
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  blacksludge: {
+    name: 'Black Sludge',
+    onTurnEnd: (caster) => {
+      if (caster.type1 === 'Poison' || caster.type2 === 'Poison') {
+        return logHeal(caster, caster.totalHp / 16)
+      }
+      return logDamage(caster, caster.totalHp / 16)
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+  },
+  flameorb: {
+    name: 'Flame Orb',
+    onTurnEnd: (caster) => {
+      if (!caster.status) {
+        return APPLY_STATUS(caster, StatusMap.Burn, `${caster.species} burned themselves!`)
+      }
+      return newLog()
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+  },
+  toxicorb: {
+    name: 'Toxic Orb',
+    onTurnEnd: (caster) => {
+      if (!caster.status) {
+        return APPLY_STATUS(caster, StatusMap.Poison, `${caster.species} poisoned themselves!`)
+      }
+      return newLog()
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+  },
+  metronome: {
+    name: 'Metronome',
+    onBattleStart: (caster) => {
+      if (Array.isArray(caster.movePrimary)) {
+        if (caster.movePrimary.length) {
+          caster.movePrimary.splice(1, caster.movePrimary.length - 1)
+        }
+      }
+      return newLog()
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: (caster) => {
+      caster.attack *= 1.1
+      caster.spAttack *= 1.1
+      return newLog()
+    },
+  },
+  stickybarb: {
+    name: 'Sticky barb',
+    onTurnEnd: (caster) => {
+      return logDamage(caster, caster.totalHp / 8)
+    },
+    onBattleStart: nop,
+    onTargetMove: (caster, target, move) => {
+      const log = newLog()
+      if (move.contact) {
+        log.push(logDamage(caster, caster.totalHp / 8))
+      }
+      if (!caster.heldItem) {
+        caster.heldItem = target.heldItem
+        target.heldItem = undefined
+        log.add(`The sticky barb detached from ${target.species} and clung to ${caster.species}.`)
+      }
+      return log
+    },
+    onCasterMove: nop,
+  },
+  adamantorb: {
+    name: 'Adamant Orb',
+    onCasterMove: (caster, _, move) => {
+      if (caster.species === 'Dialga') {
+        if (move.type === 'Steel' || move.type === 'Dragon') {
+          move.power *= 1.2
+        }
+      }
+      return newLog()
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  griseousorb: {
+    name: 'Griseous Orb',
+    onCasterMove: (caster, _, move) => {
+      if (caster.species === 'Girantina') {
+        if (move.type === 'Ghost' || move.type === 'Dragon') {
+          move.power *= 1.2
+        }
+      }
+      return newLog()
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  lustrousorb: {
+    name: 'Lustrous Orb',
+    onCasterMove: (caster, _, move) => {
+      if (caster.species === 'Palkia') {
+        if (move.type === 'Water' || move.type === 'Dragon') {
+          move.power *= 1.2
+        }
+      }
+      return newLog()
+    },
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
   },
 }
 
