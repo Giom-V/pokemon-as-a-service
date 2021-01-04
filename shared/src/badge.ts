@@ -6,14 +6,14 @@ export type PokemonForm = '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' |
   'i' | 'j' | 'k' | 'l' | 'm' | 'n' | 'o' | 'p' | 'q' | 'r' | 's' | 't' | 'u' |
   'v' | 'w' | 'x' | 'y' | 'z' | '?' | '!' | 'sunny' | 'rainy' | 'snowy' |
   'attack' | 'defense' | 'speed' | 'plant' | 'sandy' | 'trash' |
-  'overcast' | 'sunshine' | 'westsea' | 'eastsea' | 'origin' | 'land' | 'sky' |
+  'overcast' | 'sunshine' | 'westsea' | 'eastsea' | 'altered' | 'origin' | 'land' | 'sky' |
   'fan' | 'frost' | 'heat' | 'mow' | 'wash'
 
 export const pokemonForms = ['', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u',
   'v', 'w', 'x', 'y', 'z', '?', '!', 'sunny', 'rainy', 'snowy',
   'attack', 'defense', 'speed', 'plant', 'sandy', 'trash',
-  'overcast', 'sunshine', 'westsea', 'eastsea', 'origin', 'land', 'sky',
+  'overcast', 'sunshine', 'westsea', 'eastsea', 'altered', 'origin', 'land', 'sky',
   'fan', 'frost', 'heat', 'mow', 'wash']
 
 export interface IBadge {
