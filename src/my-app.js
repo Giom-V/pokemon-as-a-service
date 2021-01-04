@@ -141,6 +141,7 @@ class MyApp extends PolymerElement {
               <a name="lottery" href="[[rootPath]]lottery">Game Corner</a>
               <a name="daycare" href="[[rootPath]]daycare">Day Care</a>
               <a name="battle-stadium" href="[[rootPath]]battle-stadium">Battle Stadium</a>
+              <a name="farm" href="[[rootPath]]farm">Berry Farm</a>
               <a name="raids" href="[[rootPath]]raids">Raids</a>
               <a name="quests" href="[[rootPath]]quests">Quests</a>
               <a name="trainer" href="[[rootPath]]trainer">Trainer Card</a>
@@ -185,7 +186,8 @@ class MyApp extends PolymerElement {
             <dowsing-machine name="dowsing"></dowsing-machine>
             <day-care id="page-day-care" name="daycare"></day-care>
             <my-quests id="page-quests" name="quests"></my-quests>
-            <trade-room id="page-trade-room" name="trade"></my-quests>
+            <trade-room id="page-trade-room" name="trade"></trade-room>
+            <my-farm id="page-farm" name="farm"></my-farm>
             <my-view404 name="view404"></my-view404>
           </iron-pages>
         </app-header-layout>
@@ -242,6 +244,7 @@ class MyApp extends PolymerElement {
         'raids',
         'quests',
         'trade',
+        'farm',
       ].indexOf(page) !== -1) {
       this.page = page;
     } else if (!page.includes('__')) {
@@ -321,6 +324,9 @@ class MyApp extends PolymerElement {
         break;
       case 'trade':
         import('./trade-room.js');
+        break;
+      case 'farm':
+        import('./my-farm.js');
         break;
       case 'view404':
         import('./my-view404.js');
@@ -428,6 +434,9 @@ class MyApp extends PolymerElement {
     }
     if (this.$['page-trade-room'].updateData) {
       this.$['page-trade-room'].updateData(data);
+    }
+    if (this.$['page-farm'].updateBag) {
+      this.$['page-farm'].updateBag(data);
     }
     if (data.notifications && data.notifications.length) {
       this.$.notifications.icon = "my-icons:notifications-active"
