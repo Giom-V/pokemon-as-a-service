@@ -46,6 +46,19 @@ export interface UserDoc {
   trainersTraded?: number
   // Notifications - v1
   notifications?: string[] | Notification[]
+  // Berry Farming
+  /**
+   * Total number of berries planted.
+   */
+  berryGrown?: number
+  /**
+   * Total number of plots upgrades owned.
+   */
+  berryPlots?: number
+  /**
+   * Array of active berry plots.
+   */
+  berryPlanted?: BerryPlot[]
 }
 
 export interface EggDoc {
@@ -175,4 +188,18 @@ export interface Notification {
   link: string
   timestamp: number
   cat: NotificationType
+}
+
+export type BasicBerryPlot = {
+  /**
+   * Timestamp when berry was planted.
+   */
+  [berry in ItemId]?: number
+}
+
+export type BerryPlot = BasicBerryPlot & {
+  /**
+   * Item ID for attached fertilizer, if applicable.
+   */
+  fertilizer?: ItemId
 }
