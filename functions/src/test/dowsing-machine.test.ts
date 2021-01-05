@@ -16,6 +16,7 @@ test.skip('Dowse Mewtwo', t => {
     userJoinedDate: Date.now(),
     researchCompleted: 0,
     raidRecord: [0, 0, 0, 0],
+    berryGrown: 0,
   }
   const mewtwoCapture = captureMewtwo(newb)
   t.not(mewtwoCapture, undefined) // Has some HTML
@@ -33,6 +34,7 @@ test.skip('Dowse Mewtwo', t => {
     userJoinedDate: 0,
     researchCompleted: 0,
     raidRecord: [0, 0, 0, 0],
+    berryGrown: 0,
   }
   const mewtwoCapture2 = captureMewtwo(pro)
   t.is(mewtwoCapture2, undefined)
@@ -49,6 +51,7 @@ test.skip('Cannot dowse Regirock', t => {
     userJoinedDate: 0,
     researchCompleted: 0,
     raidRecord: [0, 0, 0, 0],
+    berryGrown: 0,
   }
 
   // const regirockCapture = captureRegirock(pro)
