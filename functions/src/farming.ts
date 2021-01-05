@@ -37,7 +37,7 @@ export function getNextPlotCost(berryPlots: number = 0) {
 export function getHarvestTime(berry: ItemId, harvestTime: number, fertilizer: ItemId = 'oran') {
   const berryMeta = ITEMS[berry] as Berry
   // Check on effect on mulch
-  const timeDiff = fertilizerGrowth[fertilizer || 'oran'](harvestTime + berryMeta.growTime)
+  const timeDiff = fertilizerGrowth[fertilizer || 'oran'](berryMeta.growTime * HOUR)
   return timeDiff + harvestTime
 }
 
