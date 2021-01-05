@@ -15,6 +15,7 @@ export interface PokemonQuestArgs {
   id: string
   researchCompleted: number
   raidRecord: number[]
+  berryGrown: number
 }
 
 export interface OptCapt {

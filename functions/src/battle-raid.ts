@@ -147,6 +147,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     raidRecord: hostData.raidRecord,
     researchCompleted: hostData.researchCompleted,
     userJoinedDate: userJoin,
+    berryGrown: hostData.berryGrown,
   }
   const boss = getRaidBoss(rating, location, hostData.hiddenItemsFound, questArgs)
   console.info(`Select boss ${boss.species}`)
@@ -324,6 +325,7 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
     raidRecord: hostData.raidRecord,
     researchCompleted: hostData.researchCompleted,
     userJoinedDate: userJoin,
+    berryGrown: hostData.berryGrown,
   }
 
   const newboss = (() => {
@@ -425,6 +427,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       raidRecord: user.raidRecord,
       researchCompleted: user.researchCompleted,
       userJoinedDate: userJoin,
+      berryGrown: user.berryGrown,
     }
     let conditionalErr = ''
     const {hints} = conditionalBosses[raid.boss]

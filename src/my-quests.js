@@ -306,6 +306,7 @@ class MyQuests extends PolymerElement {
       // id: hiddenItem,
       researchCompleted: data.researchCompleted,
       raidRecord: data.raidRecord,
+      berryGrown: data.berryGrown,
     }
     this.pokeball = items.pokeball
 

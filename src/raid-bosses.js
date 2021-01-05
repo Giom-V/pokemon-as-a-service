@@ -6,61 +6,59 @@ export const standardBosses = [
     [],
     /* 1-Star */
     [{
-            species: Pokemon(P.Treecko, { var: 1 }),
+            species: Pokemon(P.Bulbasaur, { var: 2 }),
         }, {
-            species: Pokemon(P.Torchic, { var: 1 })
+            species: Pokemon(P.Charmander, { var: 2 })
         }, {
-            species: Pokemon(P.Mudkip, { var: 1 })
+            species: Pokemon(P.Squirtle, { var: 2 })
         }, {
-            species: Pokemon(P.Lileep, { var: 2 })
+            species: Pokemon(P.Pikachu, { var: 1 })
         }, {
-            species: Pokemon(P.Anorith, { var: 2 })
+            species: Pokemon(P.Meowth, { var: 1 })
         }],
     /* 2-Star */
     [{
-            species: Pokemon(P.Grovyle, { var: 1 })
+            species: Pokemon(P.Ivysaur, { var: 2 })
         }, {
-            species: Pokemon(P.Combusken, { var: 1 })
+            species: Pokemon(P.Charmeleon, { var: 2 })
         }, {
-            species: Pokemon(P.Marshtomp, { var: 1 })
+            species: Pokemon(P.Wartortle, { var: 2 })
         }, {
-            species: Pokemon(P.Lileep, { var: 2 })
+            species: Pokemon(P.Kabuto, { var: 1 })
         }, {
-            species: Pokemon(P.Anorith, { var: 2 })
+            species: Pokemon(P.Omanyte, { var: 1 })
         }, {
-            species: Pokemon(P.Delibird, { var: 2 })
+            species: `${P.Spinda}-f-var1`
         }],
     /* 3-Star */
     [{
-            species: Pokemon(P.Sceptile, { var: 1 })
+            species: Pokemon(P.Charizard, { var: 2 })
         }, {
-            species: Pokemon(P.Blaziken, { var: 1 })
+            species: Pokemon(P.Venusaur, { var: 2 })
         }, {
-            species: Pokemon(P.Swampert, { var: 1 })
+            species: Pokemon(P.Blastoise, { var: 2 })
         }, {
-            species: Pokemon(P.Cradily, { var: 2 })
+            species: Pokemon(P.Omastar, { var: 1 })
         }, {
-            species: Pokemon(P.Armaldo, { var: 2 })
+            species: Pokemon(P.Kabutops, { var: 1 })
         }, {
-            species: Pokemon(P.Delibird, { var: 2 })
+            species: `${P.Spinda}-f-var1`
         }],
     /* 4-Star */
     [{
-            species: Pokemon(P.Metagross, { var: 2 })
+            species: Pokemon(P.Altaria, { var: 2 })
         }, {
-            species: Pokemon(P.Raichu, { var: 2 })
+            species: Pokemon(P.Chimecho, { var: 2 })
         }, {
-            species: Pokemon(P.Togetic, { var: 1 })
+            species: Pokemon(P.Wailord, { var: 2 })
         }, {
-            species: Pokemon(P.Alakazam, { var: 1 })
+            species: Pokemon(P.Walrein, { var: 2 })
         }],
     /* 5-Star */
     [{
-            species: Pokemon(P.Zapdos, { var: 2 })
+            species: Pokemon(P.Latias, { var: 1 })
         }, {
-            species: Pokemon(P.Articuno, { var: 2 })
-        }, {
-            species: Pokemon(P.Moltres, { var: 2 })
+            species: Pokemon(P.Latios, { var: 1 })
         }],
     /* 6-Star */
     [{
@@ -70,14 +68,10 @@ export const standardBosses = [
 // 1-2*
 export const timeBoss = {
     'Day': [{
-            species: Pokemon(P.Nidoran_M, { var: 1 })
-        }, {
-            species: Pokemon(P.Exeggutor, { var: 1 })
+            species: Pokemon(P.Pidgeot, { var: 2 })
         }],
     'Night': [{
-            species: Pokemon(P.Zubat, { var: 1 })
-        }, {
-            species: Pokemon(P.Murkrow, { var: 1 })
+            species: Pokemon(P.Raticate, { var: 2 })
         }]
 };
 // 1-3*
@@ -316,10 +310,18 @@ export const bossPrizes = {
     [`${P.Gengar}-var2`]: ['sunstone'],
     [`${P.Lickitung}-var1`]: ['tm-Rollout'],
     [`${P.Lickitung}-var2`]: ['tm-Rollout'],
+    [`${P.Rhydon}-var1`]: ['protector'],
+    [`${P.Rhydon}-var2`]: ['protector'],
     [`${P.Tangela}-var1`]: ['tm-Ancient Power'],
     [`${P.Tangela}-var2`]: ['tm-Ancient Power'],
     [`${P.Mr_Mime}-var1`]: ['oddincense'],
     [`${P.Mr_Mime}-var2`]: ['oddincense'],
+    [`${P.Electabuzz}-var1`]: ['electirizer'],
+    [`${P.Electabuzz}-var2`]: ['electirizer'],
+    [`${P.Magmar}-var1`]: ['magmarizer'],
+    [`${P.Magmar}-var2`]: ['magmarizer'],
+    [`${P.Porygon}-var1`]: ['upgrade'],
+    [`${P.Porygon}-var2`]: ['upgrade'],
     [`${P.Snorlax}-var1`]: ['fullincense'],
     [`${P.Snorlax}-var2`]: ['fullincense'],
     [`${P.Togetic}-var1`]: ['shinystone'],
@@ -339,6 +341,8 @@ export const bossPrizes = {
     [`${P.Piloswine}-var2`]: ['tm-Ancient Power'],
     [`${P.Mantine}-var1`]: ['waveincense'],
     [`${P.Mantine}-var2`]: ['waveincense'],
+    [`${P.Porygon2}-var1`]: ['dubiousdisc'],
+    [`${P.Porygon2}-var2`]: ['dubiousdisc'],
     [`${P.Smeargle}-var1`]: ['ragecandybar'],
     [`${P.Blissey}-var1`]: ['luckincense', 'ovalstone'],
     [`${P.Blissey}-var2`]: ['luckincense', 'ovalstone'],
