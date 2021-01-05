@@ -348,7 +348,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
   const args = await db.runTransaction(async t => {
     const userDoc = await t.get(db.collection('users').doc(userId))
     const user = userDoc.data() as UserDoc
-    const {berryPlanted, items, currentBadges} = user
+    const {berryPlanted, currentBadges} = user
     if (!berryPlanted[data.index]) {
       throw new functions.https.HttpsError('failed-precondition', `No berry plot at index ${data.index}`)
     }
@@ -401,7 +401,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
     await t.update(userDoc.ref, {
       currentBadges,
       berryPlanted,
-      items,
+      items: user.items,
       berryGrown: FieldValue.increment(1),
     })
 
