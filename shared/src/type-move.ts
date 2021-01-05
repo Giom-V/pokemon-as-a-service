@@ -61,4 +61,7 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Metal Burst' | 'Force Palm' | 'Dragon Rush' | 'Rock Wrecker' | 'Magnet Bomb' |
     'Chatter' | 'Judgment' | 'Roar of Time' | 'Spacial Rend' | 'Crush Grip' |
     'Tailwind' | 'Magma Storm' | 'Dark Void' | 'Seed Flare' | 'Shadow Force' |
+    'Acid Spray' | 'Autotomize' | 'Rototiller' | 'Liquidation' | 'Inferno' |
+    'Eerie Impulse' | 'Heart Stamp' | 'Bullet Punch' | 'Synchronoise' | 'Glare' |
+    'Venom Drench' | 'Coil' |
     'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield'
