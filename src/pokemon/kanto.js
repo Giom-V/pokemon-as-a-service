@@ -23,7 +23,8 @@ export const kanto = {
             'Reflect', 'Light Screen', 'Safeguard', 'Ingrain',
         ],
         novelMoves: [[],
-            ['Mud-Slap']
+            ['Mud-Slap'],
+            ['Echoed Voice', 'Growth'],
         ],
         "spDefense": 65,
         "spAttack": 65,
@@ -49,7 +50,8 @@ export const kanto = {
             'Reflect', 'Light Screen', 'Safeguard', 'Ingrain',
         ],
         novelMoves: [[],
-            ['Mud-Slap']
+            ['Mud-Slap'],
+            ['Echoed Voice', 'Growth'],
         ],
         "spDefense": 80,
         "spAttack": 80,
@@ -85,7 +87,8 @@ export const kanto = {
             'Reflect', 'Light Screen', 'Safeguard', 'Ingrain',
         ],
         novelMoves: [[],
-            ['Earthquake']
+            ['Earthquake'],
+            ['Frenzy Plant', 'Echoed Voice', 'Growth']
         ],
         "speed": 80,
         "eggBase": "potw-001",
@@ -119,7 +122,8 @@ export const kanto = {
             'Reflect', 'Belly Drum',
         ],
         novelMoves: [[],
-            ['Dragon Rage']
+            ['Dragon Rage'],
+            ['Solar Beam', 'Will-O-Wisp'],
         ],
         "spDefense": 50,
         "spAttack": 60,
@@ -171,7 +175,8 @@ export const kanto = {
             'Reflect', 'Belly Drum',
         ],
         novelMoves: [[],
-            ['Dragon Breath']
+            ['Dragon Breath'],
+            ['Solar Beam', 'Will-O-Wisp'],
         ],
         "spDefense": 65,
         "spAttack": 80,
@@ -217,8 +222,9 @@ export const kanto = {
             'Sunny Day',
             'Reflect', 'Belly Drum', 'Defog',
         ],
-        novelMoves: [[],
-            ['Dragon Breath']
+        novelMoves: [['Fire Blast', 'Air Cutter', 'Reflect', 'Ancient Power'],
+            ['Dragon Breath'],
+            ['Blast Burn', 'Air Slash', 'Solar Beam', 'Tailwind']
         ],
         "spAttack": 109,
         "spDefense": 85,
@@ -252,7 +258,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Reflect', 'Haze', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Ice Punch']
+            ['Ice Punch'],
+            ['Mud-Slap', 'Aqua Ring'],
         ],
         "spDefense": 64,
         "spAttack": 50,
@@ -275,7 +282,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Reflect', 'Haze', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Ice Punch']
+            ['Ice Punch'],
+            ['Earthquake', 'Aqua Ring'],
         ],
         "spDefense": 80,
         "spAttack": 65,
@@ -319,7 +327,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Reflect', 'Haze', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Ice Beam']
+            ['Ice Beam'],
+            ['Hydro Cannon', 'Flash Cannon', 'Aqua Ring'],
         ],
     },
     "potw-010": {
@@ -338,7 +347,8 @@ export const kanto = {
             "String Shot",
         ],
         novelMoves: [[],
-            ['Electroweb']
+            ['Electroweb'],
+            ['String Shot'],
         ],
         "speed": 45,
         "eggBase": "potw-010",
@@ -364,7 +374,8 @@ export const kanto = {
             'Iron Defense',
         ],
         novelMoves: [[],
-            ['Electroweb']
+            ['Electroweb'],
+            ['Iron Defense'],
         ],
     },
     "potw-012": {
@@ -393,7 +404,8 @@ export const kanto = {
         "speed": 70,
         "eggBase": "potw-010",
         "novelMoves": [['Electroweb', 'Confusion'],
-            ['Electroweb']
+            ['Electroweb'],
+            ['Air Slash', 'Draining Kiss', 'Tailwind']
         ]
     },
     "potw-013": {
@@ -405,7 +417,8 @@ export const kanto = {
         "type2": "Poison",
         "move": "Poison Sting",
         novelMoves: [[],
-            ['String Shot']
+            ['String Shot'],
+            ['String Shot'],
         ],
         "spDefense": 20,
         "spAttack": 20,
@@ -437,7 +450,8 @@ export const kanto = {
             'Iron Defense',
         ],
         novelMoves: [[],
-            ['String Shot']
+            ['String Shot'],
+            ['Iron Defense'],
         ],
         "speed": 35
     },
@@ -471,7 +485,8 @@ export const kanto = {
             'Sunny Day', 'Reflect', 'Defog', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Aerial Ace']
+            ['Aerial Ace'],
+            ['Brick Break', 'Swords Dance'],
         ],
     },
     "potw-016": {
@@ -500,7 +515,8 @@ export const kanto = {
             'Sunny Day', 'Rain Dance', 'Reflect', 'Defog', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Steel Wing']
+            ['Steel Wing'],
+            ['Quick Attack', 'Mud-Slap', 'Feather Dance']
         ],
         "spDefense": 35,
         "spAttack": 35
@@ -523,7 +539,8 @@ export const kanto = {
             'Sunny Day', 'Rain Dance', 'Reflect', 'Defog', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Steel Wing']
+            ['Steel Wing'],
+            ['Quick Attack', 'Mud-Slap', 'Feather Dance'],
         ],
         "spDefense": 50,
         "spAttack": 50,
@@ -561,7 +578,8 @@ export const kanto = {
             'Sunny Day', 'Rain Dance', 'Reflect', 'Defog', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Steel Wing']
+            ['Steel Wing'],
+            ['Brave Bird', 'Feint Attack', 'Tailwind'],
         ],
         "spAttack": 70,
         "spDefense": 70
@@ -707,7 +725,8 @@ export const kanto = {
             'Haze', 'Screech', 'Switcheroo',
         ],
         novelMoves: [[],
-            ['Rock Slide']
+            ['Rock Slide'],
+            ['Acid Spray', 'Aqua Tail', 'Screech'],
         ],
         "spDefense": 54,
         "spAttack": 40
@@ -732,7 +751,8 @@ export const kanto = {
             'Haze', 'Screech', 'Switcheroo',
         ],
         novelMoves: [[],
-            ['Rock Slide']
+            ['Rock Slide'],
+            ['Aqua Tail', 'Screech'],
         ],
         "speed": 80,
         "eggBase": "potw-023",
@@ -920,7 +940,8 @@ export const kanto = {
             'Flatter', 'Charm', 'Sunny Day', 'Rain Dance', 'Reflect',
         ],
         novelMoves: [[],
-            ['Bite']
+            ['Bite'],
+            ['Iron Tail', 'Sandstorm'],
         ],
         "spDefense": 40,
         "spAttack": 40,
@@ -945,7 +966,8 @@ export const kanto = {
             'Flatter', 'Charm', 'Sunny Day', 'Rain Dance', 'Reflect',
         ],
         novelMoves: [[],
-            ['Bite']
+            ['Bite'],
+            ['Iron Tail', 'Sandstorm'],
         ],
         "spDefense": 55,
         "spAttack": 55,
@@ -1001,7 +1023,8 @@ export const kanto = {
             'Sunny Day', 'Rain Dance', 'Reflect',
         ],
         novelMoves: [[],
-            ['Crunch']
+            ['Crunch'],
+            ['Outrage', 'Sandstorm'],
         ],
         "spAttack": 75,
         "spDefense": 85,
@@ -1020,7 +1043,8 @@ export const kanto = {
             'Flatter', 'Sunny Day', 'Rain Dance', 'Reflect',
         ],
         novelMoves: [[],
-            ['Double Kick']
+            ['Double Kick'],
+            ['Poison Tail', 'Smart Strike', 'Sandstorm'],
         ],
         "spDefense": 40,
         "spAttack": 40,
@@ -1050,7 +1074,8 @@ export const kanto = {
             'Flatter', 'Sunny Day', 'Rain Dance', 'Reflect',
         ],
         novelMoves: [[],
-            ['Double Kick']
+            ['Double Kick'],
+            ['Poison Tail', 'Smart Strike', 'Sandstorm'],
         ],
         "spAttack": 55,
         "spDefense": 55,
@@ -1098,7 +1123,8 @@ export const kanto = {
             'Flatter', 'Reflect',
         ],
         novelMoves: [[],
-            ['Dynamic Punch']
+            ['Dynamic Punch'],
+            ['Outrage', 'Sandstorm'],
         ],
         "spAttack": 85,
         "spDefense": 75,
@@ -1394,6 +1420,7 @@ export const kanto = {
         ],
         novelMoves: [[],
             ['Leech Life'],
+            ['Steel Wing', 'Haze'],
         ],
         "spDefense": 40,
         "spAttack": 30,
@@ -1436,6 +1463,7 @@ export const kanto = {
         ],
         novelMoves: [[],
             ['Leech Life'],
+            ['Brave Bird', 'Steel Wing', 'Haze'],
         ],
         "speed": 90
     },
@@ -1600,7 +1628,8 @@ export const kanto = {
             'Agility', 'Sunny Day', 'Reflect', 'Screech',
         ],
         novelMoves: [[],
-            ['Confusion']
+            ['Confusion'],
+            ['Leech Life', 'Mega Drain', 'Poison Powder'],
         ],
         "spDefense": 55,
         "spAttack": 40,
@@ -1629,7 +1658,8 @@ export const kanto = {
             'Agility', 'Sunny Day', 'Reflect', 'Defog', 'Screech',
         ],
         novelMoves: [[],
-            ['Psychic']
+            ['Psychic'],
+            ['Sludge Bomb', 'Giga Drain', 'Poison Powder'],
         ],
         "spAttack": 90,
         "spDefense": 75,
@@ -1863,7 +1893,8 @@ export const kanto = {
             'Bulk Up', 'Sunny Day', 'Rain Dance', 'Screech', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Outrage']
+            ['Outrage'],
+            ['Thunder Punch', 'Bulk Up'],
         ],
         "spDefense": 45,
         "spAttack": 35,
@@ -1894,7 +1925,8 @@ export const kanto = {
             'Bulk Up', 'Sunny Day', 'Rain Dance', 'Screech', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Outrage']
+            ['Outrage'],
+            ['Close Combat', 'Thunder Punch', 'Bulk Up'],
         ],
         "spAttack": 60,
         "spDefense": 70,
@@ -2075,7 +2107,8 @@ export const kanto = {
             'Power Trick', 'Guard Swap',
         ],
         novelMoves: [[],
-            ['Light Screen']
+            ['Light Screen'],
+            ['Psyshock', 'Safeguard'],
         ],
         "spDefense": 55,
         "spAttack": 105,
@@ -2107,7 +2140,8 @@ export const kanto = {
             'Power Trick', 'Guard Swap',
         ],
         novelMoves: [[],
-            ['Focus Blast']
+            ['Focus Blast'],
+            ['Psyshock', 'Energy Ball', 'Embargo'],
         ],
         "spAttack": 120,
         "spDefense": 70,
@@ -2141,7 +2175,8 @@ export const kanto = {
             'Power Trick', 'Guard Swap',
         ],
         novelMoves: [[],
-            ['Focus Blast']
+            ['Focus Blast'],
+            ['Psyshock', 'Energy Ball', 'Embargo'],
         ],
         "spAttack": 135,
         "spDefense": 95,
@@ -2173,6 +2208,7 @@ export const kanto = {
         ],
         novelMoves: [[],
             ['Knock Off'],
+            ['Bullet Punch', 'Bulk Up'],
         ],
         "spDefense": 35,
         "spAttack": 35,
@@ -2202,6 +2238,7 @@ export const kanto = {
         ],
         novelMoves: [[],
             ['Knock Off'],
+            ['Close Combat', 'Bullet Punch', 'Bulk Up'],
         ],
         "spAttack": 50,
         "spDefense": 60,
@@ -2243,6 +2280,7 @@ export const kanto = {
         ],
         novelMoves: [[],
             ['Knock Off'],
+            ['Close Combat', 'Bullet Punch', 'Stone Edge', 'Bulk Up'],
         ],
         "speed": 55,
         "eggBase": "potw-066"
@@ -2423,7 +2461,8 @@ export const kanto = {
             'Sandstorm', 'Sunny Day', 'Rock Polish',
         ],
         novelMoves: [[],
-            ['Fire Punch']
+            ['Fire Punch'],
+            ['Thunder Punch', 'Autotomize']
         ],
         "spDefense": 30,
         "spAttack": 30,
@@ -2460,7 +2499,8 @@ export const kanto = {
             'Sandstorm', 'Sunny Day', 'Rock Polish',
         ],
         novelMoves: [[],
-            ['Fire Punch']
+            ['Fire Punch'],
+            ['Thunder Punch', 'Autotomize'],
         ],
         "spAttack": 45,
         "spDefense": 45,
@@ -2509,7 +2549,8 @@ export const kanto = {
             'Sandstorm', 'Sunny Day', 'Rock Polish',
         ],
         novelMoves: [[],
-            ['Fire Punch']
+            ['Fire Punch'],
+            ['Stone Edge', 'Thunder Punch', 'Autotomize'],
         ],
         "spAttack": 55,
         "spDefense": 65,
@@ -2541,6 +2582,7 @@ export const kanto = {
         ],
         novelMoves: [[],
             ['Solar Beam'],
+            ['Throat Chop', 'Agility'],
         ],
         "spDefense": 65,
         "spAttack": 65,
@@ -2569,6 +2611,7 @@ export const kanto = {
         ],
         novelMoves: [[],
             ['Megahorn'],
+            ['Throat Chop', 'Agility'],
         ],
         "spAttack": 80,
         "spDefense": 80,
@@ -2693,6 +2736,7 @@ export const kanto = {
         "type1": "Electric",
         "species": "Magneton",
         "pokedex": "Formed by several Magnemites linked together. They frequently appear when sunspots flare up.",
+        levelAt: 0, levelTo: 'potw-462',
         move: ['Thunderbolt', 'Flash Cannon'],
         moveTMs: [
             'Hyper Beam', 'Giga Impact',
@@ -2738,7 +2782,8 @@ export const kanto = {
         "pokedex": "The sprig of green onions it holds is its weapon. It is used much like a metal sword.",
         "speed": 60,
         novelMoves: [[],
-            ['Knock Off']
+            ['Knock Off'],
+            ['Quick Attack', 'Brave Bird', 'Leaf Blade', 'Swords Dance'],
         ]
     },
     "potw-084": {
@@ -2754,7 +2799,8 @@ export const kanto = {
             'Haze', 'Acupressure', 'Endeavor', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Feint Attack']
+            ['Feint Attack'],
+            ['Quick Attack', 'High Jump Kick', 'Acupressure'],
         ],
         "spDefense": 35,
         "spAttack": 35,
@@ -2794,7 +2840,8 @@ export const kanto = {
             'Haze', 'Acupressure', 'Endeavor', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Feint Attack']
+            ['Feint Attack'],
+            ['Take Down', 'High Jump Kick', 'Acupressure'],
         ],
         "spAttack": 60,
         "spDefense": 60,
@@ -2883,7 +2930,8 @@ export const kanto = {
             'Sunny Day', 'Rain Dance', 'Haze', 'Screech',
         ],
         novelMoves: [[],
-            ['Shadow Punch']
+            ['Shadow Punch'],
+            ['Dynamic Punch', 'Screech'],
         ],
         "spDefense": 50,
         "spAttack": 40,
@@ -2915,7 +2963,8 @@ export const kanto = {
             'Sunny Day', 'Rain Dance', 'Haze', 'Screech',
         ],
         novelMoves: [[],
-            ['Shadow Punch']
+            ['Shadow Punch'],
+            ['Dynamic Punch', 'Screech'],
         ],
         "speed": 50
     },
@@ -2933,7 +2982,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Reflect', 'Aqua Ring', 'Screech',
         ],
         novelMoves: [[],
-            ['Rock Blast']
+            ['Rock Blast'],
+            ['Liquidation', 'Ice Shard', 'Reflect'],
         ],
         "spAttack": 45,
         "spDefense": 25,
@@ -2967,7 +3017,8 @@ export const kanto = {
             'Hail', 'Rain Dance', 'Reflect', 'Aqua Ring', 'Screech',
         ],
         novelMoves: [[],
-            ['Rock Blast']
+            ['Rock Blast'],
+            ['Liquidation', 'Smart Strike', 'Reflect'],
         ],
         "spAttack": 85,
         "spDefense": 45,
@@ -3524,7 +3575,8 @@ export const kanto = {
             'Will-O-Wisp', 'Sunny Day', 'Rain Dance', 'Haze', 'Screech',
         ],
         novelMoves: [[],
-            ['Flamethrower', 'Will-O-Wisp']
+            ['Flamethrower', 'Will-O-Wisp'],
+            ['Gyro Ball', 'Haze'],
         ],
         "spDefense": 45,
         "spAttack": 60
@@ -3547,7 +3599,8 @@ export const kanto = {
             'Will-O-Wisp', 'Sunny Day', 'Rain Dance', 'Haze', 'Screech',
         ],
         novelMoves: [[],
-            ['Flamethrower', 'Will-O-Wisp']
+            ['Flamethrower', 'Will-O-Wisp'],
+            ['Gyro Ball', 'Haze'],
         ],
         "speed": 60,
         "eggBase": "potw-109",
@@ -3777,7 +3830,8 @@ export const kanto = {
             'Hail', 'Rain Dance',
         ],
         novelMoves: [[],
-            ['Dragon Breath']
+            ['Dragon Breath'],
+            ['Octazooka', 'Signal Beam', 'Dragon Dance'],
         ],
         "spDefense": 25,
         "spAttack": 70,
@@ -3816,7 +3870,8 @@ export const kanto = {
             'Hail', 'Rain Dance',
         ],
         novelMoves: [[],
-            ['Dragon Breath']
+            ['Dragon Breath'],
+            ['Octazooka', 'Signal Beam', 'Dragon Dance'],
         ],
         "speed": 85
     },
@@ -3985,7 +4040,8 @@ export const kanto = {
             'Safeguard', 'Defog', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Night Slash']
+            ['Night Slash'],
+            ['X-Scissor', 'Quick Attack', 'Tailwind'],
         ],
         "speed": 105,
         "eggBase": "potw-123",
@@ -4021,7 +4077,8 @@ export const kanto = {
             'Nasty Plot', 'Reflect', 'Light Screen', 'Screech', 'Wish',
         ],
         novelMoves: [[],
-            ['Draining Kiss']
+            ['Draining Kiss'],
+            ['Heart Stamp', 'Water Pulse', 'Hail'],
         ],
         "speed": 95,
         "eggBase": "potw-238",
@@ -4137,7 +4194,8 @@ export const kanto = {
             'Sandstorm', 'Sunny Day', 'Rain Dance', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Zen Headbutt']
+            ['Zen Headbutt'],
+            ['Iron Head', 'Outrage', 'Confide'],
         ],
         "speed": 110,
         "eggBase": "potw-128",
@@ -4244,6 +4302,7 @@ export const kanto = {
     },
     "potw-133": {
         "move": "Return",
+        levelAt: 0,
         moveTMs: [
             'Double-Edge',
             'Dig',

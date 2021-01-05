@@ -1,4 +1,4 @@
-import { Location } from "./locations-list";
+import { Globe, Location } from "./locations-list";
 import { BadgeId } from "./type-pokemon";
 import * as P from './type-pokemon'
 import { ItemId, tm_Dig, tm_Dive, tm_Fly, tm_Volt_Tackle, tr_Agility, tr_Iron_Defense } from "./type-item";
@@ -32,6 +32,9 @@ export const DEOXYS_ATK = 'BillPRwi517H2SsXdXk6'
 export const DEOXYS_DEF = 'aCSab2jD3CkpIKUqmMp7'
 export const DEOXYS_SPE = 'xdDzQkmHNctK2tLbGwd7'
 
+// Gen 4 DB IDs
+export const SPIRITOMB = 'GZejp1VvyFQ9jGAv2fTS'
+
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 
 export interface Requirements {
@@ -44,6 +47,7 @@ export interface Requirements {
   id: string
   researchCompleted: number
   raidRecord: number[]
+  berryGrown: number
 }
 
 export interface Task {
@@ -502,5 +506,27 @@ export const captureDeoxysSpe: LegendaryQuest = {
   }, {
     completed: requireItem(tr_Agility),
     msg: 'You are looking for a Pokemon that is very Agile.'
+  }]
+}
+
+export const captureSpiritomb: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.currentBadges.length >= 108,
+    msg: 'An eerie voice seeks 108 souls.'
+  }, {
+    completed: (r) => Object.values(r.items).reduce((prev, curr) => prev + curr) >= 108,
+    msg: 'An eerie voice seeks 108 things.'
+  }, {
+    completed: (r) => r.battleStadiumRecord[1] >= 108,
+    msg: 'An eerie voice seeks 108 victories.'
+  }, {
+    completed: (r) => r.raidRecord[1] >= 108,
+    msg: 'An eerie voice seeks 108 significant victories.'
+  }, {
+    completed: (r) => r.berryGrown >= 108,
+    msg: 'An eerie voice seeks the growth of 108.'
+  }, {
+    completed: (r) => r.location.terrain === 'Rural' && r.location.region === 'Asia',
+    msg: 'An eerie voice comes from an old shrine.'
   }]
 }

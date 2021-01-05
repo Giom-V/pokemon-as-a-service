@@ -373,7 +373,8 @@ export const hoenn = {
             'String Shot',
         ],
         novelMoves: [[],
-            ['Poison Sting']
+            ['Poison Sting'],
+            ['String Shot'],
         ],
     },
     'potw-266': {
@@ -390,7 +391,8 @@ export const hoenn = {
             'Iron Defense',
         ],
         novelMoves: [[],
-            ['Poison Sting']
+            ['Poison Sting'],
+            ['Iron Defense'],
         ],
     },
     'potw-267': {
@@ -411,7 +413,8 @@ export const hoenn = {
             'Protect', 'Snore', 'Facade', 'Sunny Day', 'Safeguard', 'Defog',
         ],
         novelMoves: [[],
-            ['Giga Drain']
+            ['Giga Drain'],
+            ['Electroweb', 'Quiver Dance']
         ]
     },
     'potw-268': {
@@ -428,7 +431,8 @@ export const hoenn = {
             'Iron Defense',
         ],
         novelMoves: [[],
-            ['Poison Sting']
+            ['Poison Sting'],
+            ['Iron Defense'],
         ]
     },
     'potw-269': {
@@ -450,7 +454,8 @@ export const hoenn = {
             'Poison Powder', 'Sunny Day', 'Light Screen', 'Defog',
         ],
         novelMoves: [[],
-            ['Psychic', 'Quiver Dance']
+            ['Psychic', 'Quiver Dance'],
+            ['Giga Drain', 'Light Screen'],
         ],
     },
     'potw-270': {
@@ -475,7 +480,8 @@ export const hoenn = {
             'Hail', 'Sunny Day', 'Rain Dance',
         ],
         novelMoves: [[],
-            ['Icy Wind']
+            ['Icy Wind'],
+            ['Rain Dance'],
         ],
     },
     'potw-271': {
@@ -505,7 +511,8 @@ export const hoenn = {
             'Knock Off',
         ],
         novelMoves: [[],
-            ['Mega Drain', 'Ice Beam']
+            ['Mega Drain', 'Ice Beam'],
+            ['Focus Blast', 'Rain Dance'],
         ],
     },
     'potw-272': {
@@ -538,7 +545,8 @@ export const hoenn = {
             'Knock Off',
         ],
         novelMoves: [[],
-            ['Giga Drain', 'Ice Beam']
+            ['Giga Drain', 'Ice Beam'],
+            ['Focus Blast', 'Rain Dance'],
         ],
     },
     'potw-273': {
@@ -652,7 +660,8 @@ export const hoenn = {
             'Quick Attack',
         ],
         novelMoves: [[],
-            ['Steel Wing']
+            ['Steel Wing'],
+            ['Heat Wave', 'Defog'],
         ]
     },
     'potw-277': {
@@ -674,7 +683,8 @@ export const hoenn = {
             'Quick Attack',
         ],
         novelMoves: [[],
-            ['Steel Wing']
+            ['Steel Wing'],
+            ['Heat Wave', 'Defog'],
         ]
     },
     'potw-278': {
@@ -701,7 +711,8 @@ export const hoenn = {
             'Agility', 'Defog', 'Aqua Ring', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Icy Wind']
+            ['Icy Wind'],
+            ['Shock Wave', 'Rain Dance'],
         ],
     },
     'potw-279': {
@@ -728,7 +739,8 @@ export const hoenn = {
             'Agility', 'Defog', 'Aqua Ring', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Ice Beam']
+            ['Ice Beam'],
+            ['Shock Wave', 'Rain Dance'],
         ]
     },
     'potw-280': {
@@ -846,7 +858,8 @@ export const hoenn = {
             'Agility', 'Sunny Day', 'Rain Dance', 'Haze', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Shadow Ball']
+            ['Shadow Ball'],
+            ['Signal Beam', 'Quick Attack', 'Quiver Dance'],
         ],
     },
     'potw-284': {
@@ -869,7 +882,8 @@ export const hoenn = {
             'Quick Attack',
         ],
         novelMoves: [[],
-            ['Ominous Wind']
+            ['Ominous Wind'],
+            ['Hydro Pump', 'Quiver Dance'],
         ],
     },
     'potw-285': {
@@ -893,7 +907,8 @@ export const hoenn = {
             'Charm', 'Sunny Day', 'Safeguard',
         ],
         novelMoves: [[],
-            ['Focus Punch']
+            ['Focus Punch'],
+            ['Seed Bomb', 'Facade', 'Poison Powder'],
         ],
     },
     'potw-286': {
@@ -1048,7 +1063,8 @@ export const hoenn = {
             'Sandstorm', 'Sunny Day',
         ],
         novelMoves: [[],
-            ['Metal Claw']
+            ['Metal Claw'],
+            ['Night Slash', 'String Shot'],
         ],
     },
     'potw-291': {
@@ -1062,7 +1078,7 @@ export const hoenn = {
             'Hyper Beam', 'Giga Impact',
             'Solar Beam',
             'Dig',
-            'Fury Cutter',
+            'Fury Cutter', 'Double-Edge',
             'Shadow Ball',
             'Swagger',
             'Mud-Slap',
@@ -1072,7 +1088,8 @@ export const hoenn = {
             'Sandstorm', 'Sunny Day', 'Defog', 'Screech',
         ],
         novelMoves: [[],
-            ['Night Slash']
+            ['Night Slash'],
+            ['Leech Life', 'Double-Edge', 'Screech'],
         ],
     },
     'potw-292': {
@@ -1087,7 +1104,7 @@ export const hoenn = {
             'Solar Beam',
             'Dream Eater',
             'Dig',
-            'Fury Cutter',
+            'Fury Cutter', 'Double-Edge',
             'Shadow Ball', 'Shadow Claw',
             'Swagger',
             'Mud-Slap',
@@ -1098,7 +1115,8 @@ export const hoenn = {
             'Sandstorm', 'Sunny Day',
         ],
         novelMoves: [[],
-            ['Night Slash']
+            ['Night Slash'],
+            ['Leech Life', 'Double-Edge', 'Will-O-Wisp'],
         ],
     },
     'potw-293': {
@@ -1283,7 +1301,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Light Screen',
         ],
         novelMoves: [[],
-            ['Water Pulse']
+            ['Water Pulse'],
+            ['Tickle'],
         ],
     },
     'potw-299': {
@@ -1291,6 +1310,7 @@ export const hoenn = {
         type1: 'Rock',
         pokedex: 'NOSEPASS\'s magnetic nose is always pointed to the north. If two of these POKéMON meet, they cannot turn their faces to each other when they are close because their magnetic noses repel one another.',
         eggBase: 'potw-299', eggGroup: ['Mineral'],
+        levelAt: 0, levelTo: 'potw-476',
         hp: 30, attack: 45, defense: 135, spAttack: 45, spDefense: 90, speed: 30,
         move: ['Rock Slide'],
         moveTMs: [
@@ -1350,7 +1370,8 @@ export const hoenn = {
             'Safeguard', 'Wish',
         ],
         novelMoves: [[],
-            ['Play Rough']
+            ['Play Rough'],
+            ['Iron Tail', 'Fake Tears'],
         ],
     },
     'potw-301': {
@@ -1384,7 +1405,8 @@ export const hoenn = {
             'Safeguard', 'Wish',
         ],
         novelMoves: [[],
-            ['Play Rough']
+            ['Play Rough'],
+            ['Iron Tail', 'Fake Tears'],
         ],
     },
     'potw-302': {
@@ -1451,7 +1473,8 @@ export const hoenn = {
             'Knock Off', 'Embargo', 'Guard Swap',
         ],
         novelMoves: [[],
-            ['Crunch']
+            ['Crunch'],
+            ['Ice Fang', 'Iron Defense']
         ],
     },
     'potw-304': {
@@ -1700,6 +1723,7 @@ export const hoenn = {
         ],
         novelMoves: [[],
             ['Signal Beam'],
+            ['Swift', 'Charm'],
         ],
     },
     'potw-312': {
@@ -1730,7 +1754,8 @@ export const hoenn = {
             'Quick Attack',
         ],
         novelMoves: [[],
-            ['Signal Beam']
+            ['Signal Beam'],
+            ['Swift', 'Thunder Wave'],
         ],
     },
     'potw-313': {
@@ -1846,7 +1871,8 @@ export const hoenn = {
             'Sludge', 'Sunny Day', 'Rain Dance',
         ],
         novelMoves: [[],
-            ['Shadow Ball']
+            ['Shadow Ball'],
+            ['Sludge Bomb', 'Mud-Slap', 'Venom Drench'],
         ]
     },
     'potw-317': {
@@ -1875,7 +1901,8 @@ export const hoenn = {
             'Sludge', 'Sunny Day', 'Rain Dance',
         ],
         novelMoves: [[],
-            ['Shadow Ball']
+            ['Shadow Ball'],
+            ['Gunk Shot', 'Earthquake', 'Venom Drench'],
         ]
     },
     'potw-318': {
@@ -1902,7 +1929,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Screech',
         ],
         novelMoves: [[],
-            ['Ice Fang']
+            ['Ice Fang'],
+            ['Aqua Jet', 'Poison Fang', 'Agility'],
         ]
     },
     'potw-319': {
@@ -1930,7 +1958,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Screech',
         ],
         novelMoves: [[],
-            ['Ice Fang']
+            ['Ice Fang'],
+            ['Night Slash', 'Poison Fang', 'Agility'],
         ]
     },
     'potw-320': {
@@ -1959,7 +1988,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Earthquake']
+            ['Earthquake'],
+            ['Ice Beam', 'Mist'],
         ]
     },
     'potw-321': {
@@ -1987,7 +2017,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Earthquake']
+            ['Earthquake'],
+            ['Ice Beam', 'Mist'],
         ]
     },
     'potw-322': {
@@ -2014,7 +2045,8 @@ export const hoenn = {
             'Sandstorm', 'Sunny Day',
         ],
         novelMoves: [[],
-            ['Rock Tomb']
+            ['Rock Tomb'],
+            ['Solar Beam', 'Sunny Day'],
         ],
     },
     'potw-323': {
@@ -2042,7 +2074,8 @@ export const hoenn = {
             'Sandstorm', 'Sunny Day', 'Rock Polish',
         ],
         novelMoves: [[],
-            ['Stone Edge']
+            ['Stone Edge'],
+            ['Solar Beam', 'Sunny Day'],
         ],
     },
     'potw-324': {
@@ -2094,7 +2127,8 @@ export const hoenn = {
             'Calm Mind', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen',
         ],
         novelMoves: [[],
-            ['Power Gem']
+            ['Power Gem'],
+            ['Mud-Slap', 'Confuse Ray'],
         ],
     },
     'potw-326': {
@@ -2126,7 +2160,8 @@ export const hoenn = {
             'Calm Mind', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen',
         ],
         novelMoves: [[],
-            ['Power Gem']
+            ['Power Gem'],
+            ['Focus Blast', 'Confuse Ray'],
         ],
     },
     // https://bulbapedia.bulbagarden.net/wiki/Spinda_(Pok%C3%A9mon)#Sprites
@@ -2135,7 +2170,7 @@ export const hoenn = {
         type1: 'Normal',
         pokedex: `All the SPINDA that exist in the world are said to have utterly unique spot patterns. The shaky, tottering steps of this POKéMON give it the appearance of dancing.`,
         eggBase: 'potw-327-a', eggGroup: ['Field', 'Human-Like'],
-        forms: ['a', 'b', 'c', 'd'],
+        forms: ['a', 'b', 'c', 'd', 'e', 'f'],
         hp: 60, attack: 60, defense: 60, spAttack: 60, spDefense: 60, speed: 60,
         move: 'Dizzy Punch',
         moveTMs: [
@@ -2281,7 +2316,8 @@ export const hoenn = {
             'Sandstorm', 'Sunny Day', 'Cotton Spore', 'Switcheroo', 'Ingrain',
         ],
         novelMoves: [[],
-            ['Poison Jab']
+            ['Poison Jab'],
+            ['Thunder Punch', 'Rototiller'],
         ]
     },
     'potw-332': {
@@ -2310,7 +2346,8 @@ export const hoenn = {
             'Ingrain',
         ],
         novelMoves: [[],
-            ['Poison Jab']
+            ['Poison Jab'],
+            ['Thunder Punch', 'Rototiller']
         ]
     },
     'potw-333': {
@@ -2339,7 +2376,8 @@ export const hoenn = {
             'Safeguard', 'Power Swap',
         ],
         novelMoves: [[],
-            ['Disarming Voice']
+            ['Disarming Voice'],
+            ['Heat Wave', 'Feather Dance'],
         ],
     },
     'potw-334': {
@@ -2370,7 +2408,8 @@ export const hoenn = {
             'Safeguard', 'Defog', 'Power Swap',
         ],
         novelMoves: [[],
-            ['Moonblast']
+            ['Moonblast'],
+            ['Heat Wave', 'Feather Dance'],
         ],
     },
     'potw-335': {
@@ -2574,7 +2613,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Switcheroo', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Sludge']
+            ['Sludge'],
+            ['Rock Tomb', 'Switcheroo'],
         ]
     },
     'potw-342': {
@@ -2606,7 +2646,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Switcheroo', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Sludge Bomb']
+            ['Sludge Bomb'],
+            ['Night Slash', 'Rock Slide', 'Switcheroo'],
         ]
     },
     'potw-343': {
@@ -2809,7 +2850,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Light Screen', 'Haze',
         ],
         novelMoves: [[],
-            ['Dragon Breath']
+            ['Dragon Breath'],
+            ['Icy Wind', 'Rain Dance'],
         ],
     },
     'potw-350': {
@@ -2837,7 +2879,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Light Screen', 'Haze', 'Safeguard', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Dragon Breath']
+            ['Dragon Breath'],
+            ['Weather Ball', 'Rain Dance'],
         ],
     },
     'potw-351': {
@@ -2974,7 +3017,8 @@ export const hoenn = {
             'Nasty Plot', 'Sunny Day', 'Rain Dance', 'Screech',
         ],
         novelMoves: [[],
-            ['Shadow Claw']
+            ['Shadow Claw'],
+            ['Iron Tail', 'Screech'],
         ],
     },
     'potw-353': {
@@ -3001,7 +3045,8 @@ export const hoenn = {
             'Knock Off', 'Embargo', 'Screech',
         ],
         novelMoves: [[],
-            ['Dazzling Gleam']
+            ['Dazzling Gleam'],
+            ['Shadow Sneak', 'Knock Off', 'Embargo'],
         ],
     },
     'potw-354': {
@@ -3030,6 +3075,7 @@ export const hoenn = {
         ],
         novelMoves: [[],
             ['Dazzling Gleam'],
+            ['Knock Off', 'Embargo'],
         ],
     },
     'potw-355': {
@@ -3117,7 +3163,8 @@ export const hoenn = {
             'Dragon Dance', 'Sunny Day', 'Safeguard', 'Defog',
         ],
         novelMoves: [[],
-            ['Bulldoze']
+            ['Bulldoze'],
+            ['Leaf Blade', 'Outrage', 'Dragon Dance']
         ]
     },
     'potw-358': {
@@ -3146,7 +3193,8 @@ export const hoenn = {
             'Knock Off', 'Light Screen', 'Safeguard', 'Defog', 'Wish',
         ],
         novelMoves: [[],
-            ['Signal Beam']
+            ['Signal Beam'],
+            ['Charge Beam', 'Switcheroo'],
         ],
     },
     'potw-359': {
@@ -3276,7 +3324,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Belly Drum', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Signal Beam']
+            ['Signal Beam'],
+            ['Iron Head', 'Belly Drum'],
         ]
     },
     'potw-364': {
@@ -3303,7 +3352,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Belly Drum', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Signal Beam']
+            ['Signal Beam'],
+            ['Iron Head', 'Belly Drum'],
         ]
     },
     'potw-365': {
@@ -3330,7 +3380,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Belly Drum', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Signal Beam']
+            ['Signal Beam'],
+            ['Echoed Voice', 'Hail'],
         ]
     },
     'potw-366': {
@@ -3353,7 +3404,8 @@ export const hoenn = {
             'Rain Dance', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Icy Wind']
+            ['Icy Wind'],
+            ['Double-Edge', 'Shell Smash'],
         ],
     },
     'potw-367': {
@@ -3379,7 +3431,8 @@ export const hoenn = {
             'Iron Defense', 'Rain Dance', 'Aqua Ring', 'Screech',
         ],
         novelMoves: [[],
-            ['Crunch']
+            ['Crunch'],
+            ['Rock Tomb', 'Coil'],
         ],
     },
     'potw-368': {
@@ -3405,7 +3458,8 @@ export const hoenn = {
             'Agility', 'Rain Dance', 'Safeguard', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Psychic']
+            ['Psychic'],
+            ['Signal Beam', 'Amnesia'],
         ],
     },
     'potw-369': {
@@ -3432,7 +3486,8 @@ export const hoenn = {
             'Hail', 'Sandstorm', 'Rain Dance', 'Safeguard', 'Rock Polish',
         ],
         novelMoves: [[],
-            ['Zen Headbutt']
+            ['Zen Headbutt'],
+            ['Head Smash', 'Take Down', 'Amnesia'],
         ],
     },
     'potw-370': {
@@ -4013,7 +4068,7 @@ export const hoenn = {
             'Agility', 'Sunny Day', 'Rain Dance',
             'Knock Off', 'Reflect', 'Light Screen', 'Safeguard',
         ],
-        novelMoves: [[],
+        novelMoves: [['Thunder', 'Ice Beam', 'Superpower'],
             ['Focus Blast']
         ],
     },

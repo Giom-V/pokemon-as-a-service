@@ -26,6 +26,8 @@ export const DEOXYS = 'Xv1vMdFBFFqitJNgmPrU';
 export const DEOXYS_ATK = 'BillPRwi517H2SsXdXk6';
 export const DEOXYS_DEF = 'aCSab2jD3CkpIKUqmMp7';
 export const DEOXYS_SPE = 'xdDzQkmHNctK2tLbGwd7';
+// Gen 4 DB IDs
+export const SPIRITOMB = 'GZejp1VvyFQ9jGAv2fTS';
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime();
 const ONE_WEEK_ERR = `You sense a powerful force. It doesn't seem to think you have proven yourself yet.`;
 function requirePokemon(badge) {
@@ -452,6 +454,27 @@ export const captureDeoxysSpe = {
         }, {
             completed: requireItem(tr_Agility),
             msg: 'You are looking for a Pokemon that is very Agile.'
+        }]
+};
+export const captureSpiritomb = {
+    hints: [{
+            completed: (r) => r.currentBadges.length >= 108,
+            msg: 'An eerie voice seeks 108 souls.'
+        }, {
+            completed: (r) => Object.values(r.items).reduce((prev, curr) => prev + curr) >= 108,
+            msg: 'An eerie voice seeks 108 things.'
+        }, {
+            completed: (r) => r.battleStadiumRecord[1] >= 108,
+            msg: 'An eerie voice seeks 108 victories.'
+        }, {
+            completed: (r) => r.raidRecord[1] >= 108,
+            msg: 'An eerie voice seeks 108 significant victories.'
+        }, {
+            completed: (r) => r.berryGrown >= 108,
+            msg: 'An eerie voice seeks the growth of 108.'
+        }, {
+            completed: (r) => r.location.terrain === 'Rural' && r.location.region === 'Asia',
+            msg: 'An eerie voice comes from an old shrine.'
         }]
 };
 //# sourceMappingURL=legendary-quests.js.map

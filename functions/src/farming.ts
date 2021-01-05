@@ -1,7 +1,6 @@
 import { Berry, ITEMS } from "./items-list"
 import { ItemId } from "./type-item"
 
-
 type FertilizerGrowth = {
   [fertilizer in ItemId]?: (count: number) => number
 }
@@ -31,17 +30,17 @@ export function getTotalPlots(berryPlots: number = 0) {
   return 6 * berryPlots
 }
   
-export function getNextPlotCost(berryPlots: number = 1) {
+export function getNextPlotCost(berryPlots: number = 0) {
   return 50 * Math.pow(2, berryPlots + 1)
 }
 
-export function isBerryHarvestable(berry: ItemId, harvestTime: number, fertilizer: ItemId = 'oran') {
+export function getHarvestTime(berry: ItemId, harvestTime: number, fertilizer: ItemId = 'oran') {
   const berryMeta = ITEMS[berry] as Berry
-  const now = Date.now()
   // Check on effect on mulch
   const timeDiff = fertilizerGrowth[fertilizer || 'oran'](harvestTime + berryMeta.growTime)
-  if (now < timeDiff) {
-    return false
-  }
-  return true
+  return timeDiff + harvestTime
+}
+
+export function isBerryHarvestable(berry: ItemId, harvestTime: number, fertilizer: ItemId = 'oran') {
+  return getHarvestTime(berry, harvestTime, fertilizer) <= Date.now()
 }

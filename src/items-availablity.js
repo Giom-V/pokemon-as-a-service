@@ -1,3 +1,4 @@
+import { Badge } from "./badge";
 import { datastore } from "./pokemon";
 import * as P from './type-pokemon';
 const friendshipList = [
@@ -251,6 +252,31 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+    },
+    dawnstone: {
+        filter: [
+            P.Snorunt, P.Kirlia,
+        ],
+        pokemon: {
+            [P.Snorunt]: {
+                // badge: P.Froslass
+                badge: P.Snorunt
+            },
+            [P.Kirlia]: {
+                // badge: P.Gallade,
+                badge: P.Kirlia,
+            }
+        },
+        usable: (target) => {
+            const badge = Badge.toBadge(target);
+            if (badge.id === 361 && badge.gender === 'female') {
+                return true;
+            }
+            if (badge.id === 281 && badge.gender === 'male') {
+                return true;
+            }
+            return false;
+        }
     },
     protein: {
         filter: [

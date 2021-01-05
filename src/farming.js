@@ -21,17 +21,16 @@ const fertilizerGrowth = {
 export function getTotalPlots(berryPlots = 0) {
     return 6 * berryPlots;
 }
-export function getNextPlotCost(berryPlots = 1) {
+export function getNextPlotCost(berryPlots = 0) {
     return 50 * Math.pow(2, berryPlots + 1);
 }
-export function isBerryHarvestable(berry, harvestTime, fertilizer = 'oran') {
+export function getHarvestTime(berry, harvestTime, fertilizer = 'oran') {
     const berryMeta = ITEMS[berry];
-    const now = Date.now();
     // Check on effect on mulch
     const timeDiff = fertilizerGrowth[fertilizer || 'oran'](harvestTime + berryMeta.growTime);
-    if (now < timeDiff) {
-        return false;
-    }
-    return true;
+    return timeDiff + harvestTime;
+}
+export function isBerryHarvestable(berry, harvestTime, fertilizer = 'oran') {
+    return getHarvestTime(berry, harvestTime, fertilizer) <= Date.now();
 }
 //# sourceMappingURL=farming.js.map

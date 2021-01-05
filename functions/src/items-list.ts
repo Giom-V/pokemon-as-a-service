@@ -1,7 +1,8 @@
 import { MoveId } from "./type-move"
-import {ItemId, pureincense, tr_Iron_Defense} from './type-item'
+import {fastball, ItemId, pureincense, tr_Iron_Defense} from './type-item'
 import { Treecko } from "./type-pokemon"
 import { item } from "./sprites"
+import { Type } from "./pokemon/types"
 
 export interface Item {
   label: string
@@ -13,8 +14,22 @@ export interface Item {
   daycare: boolean // Useful in daycare
 }
 
+export interface Berry extends Item {
+  /**
+   * Time to maturation, in hours.
+   */
+  growTime: number
+  /**
+   * Number of berries on a mature plant, from `min` to `max`.
+   */
+  yield: {
+    min: number
+    max: number
+  }
+}
+
 export type Category = 'balls' | 'items' | 'hold' | 'treasure' | 'berry' |
-  'battle' | 'tms' | 'trs' | 'key'
+  'battle' | 'tms' | 'trs' | 'key' | 'fertilizer'
 
 const HELD_TYPE_ITEM = (label, type): Item => {
   return {
@@ -55,6 +70,10 @@ const TX = (cat: 'tm' | 'tr', move: MoveId): string => {
 
 interface ItemList {
   [key: string]: Item
+}
+
+interface BerryList {
+  [key: string]: Berry
 }
 
 const ITEMS_POKEBALLS: ItemList = {
@@ -107,7 +126,21 @@ const ITEMS_POKEBALLS: ItemList = {
     description: 'A Pokeball to commemorate a special occasion. It can catch common Pokemon.',
     buy: 0, sell: 0,
     battle: false, daycare: false,
-  }
+  },
+  duskball: {
+    label: 'Dusk Ball',
+    category: 'balls',
+    description: 'A Pokeball that catches Pokemon well during the night.',
+    buy: 0, sell: 4,
+    battle: false, daycare: false,
+  },
+  quickball: {
+    label: 'Quick Ball',
+    category: 'balls',
+    description: 'A Pokeball that catches certain Pokemon.',
+    buy: 0, sell: 4,
+    battle: false, daycare: false,
+  },
 }
 
 const ITEMS_TREASURE: ItemList = {
@@ -368,6 +401,34 @@ const ITEMS_OTHER: ItemList = {
     buy: 0, sell: 10,
     battle: true, daycare: false,
   },
+  protector: {
+    label: 'Protector',
+    category: 'items',
+    description: 'A protective item that a certain Pokemon enjoys.',
+    buy: 0, sell: 12,
+    battle: false, daycare: false,
+  },
+  dubiousdisc: {
+    label: 'Dubious Disc',
+    category: 'items',
+    description: 'A clear disc that contains malware. A certain Pokemon enjoys it.',
+    buy: 0, sell: 12,
+    battle: false, daycare: false,
+  },
+  electirizer: {
+    label: 'Electirizer',
+    category: 'items',
+    description: 'A box that contains high voltage. A certain Pokemon enjoys it.',
+    buy: 0, sell: 12,
+    battle: false, daycare: false,
+  },
+  magmarizer: {
+    label: 'Magmarizer',
+    category: 'items',
+    description: 'A box that contains a boiling furnace. A certain Pokemon enjoys it.',
+    buy: 0, sell: 12,
+    battle: false, daycare: false,
+  },
   carbos: {
     label: 'Carbos',
     category: 'items',
@@ -512,52 +573,157 @@ const ITEMS_OTHER: ItemList = {
   },
 }
 
-const BERRY = (label, description): Item => {
+const BERRY_SIMPLE = (label, description): Berry => {
   return {
-    label,
-    category: 'berry',
+    label, category: 'berry',
     description,
     buy: 8, sell: 4,
     battle: true, daycare: false,
+    growTime: 24, yield: {min: 4, max: 12},
   }
 }
 
-const BERRY_TYPE = (label, type): Item => {
+const BERRY_TYPE = (label: string, type: Type): Berry => {
   return {
     label,
     category: 'berry',
     description: `A berry that reduces the damage done by a ${type}-Type move once.`,
-    buy: 10, sell: 5,
+    buy: 0, sell: 5,
     battle: true, daycare: false,
+    growTime: 48, yield: {min: 2, max: 6},
   }
 }
 
-const ITEMS_BERRIES: ItemList = {
-  pomeg: BERRY('Pomeg Berry', 'A berry that improves the bond between trainer and Pokemon.'),
-  kelpsy: BERRY('Kelpsy Berry', 'A berry that improves the bond between trainer and Pokemon.'),
-  oran: BERRY('Oran Berry', 'A berry that heals some health in a pinch.'),
-  sitrus: BERRY('Sitrus Berry', 'A berry that heals health in a pinch.'),
-  aspear: BERRY('Aspear Berry', 'A berry that treats freezing when eaten.'),
-  cheri: BERRY('Cheri Berry', 'A berry that treats paralysis when eaten.'),
-  rawst: BERRY('Rawst Berry', 'A berry that treats burns when eaten.'),
-  chesto: BERRY('Chesto Berry', 'A berry that treats sleep when eaten.'),
-  lum: BERRY('Lum Berry', 'A berry that heals any status condition when eaten.'),
-  pecha: BERRY('Pecha Berry', 'A berry that treats poison when eaten.'), 
-  leppa: BERRY('Leppa Berry', 'A berry that admittedly does not really do anything when eaten.'),
-  persim: BERRY('Persim Berry', 'A berry that treats confusion when eaten.'),
+const BERRY_FRIENDSHIP = (label): Berry => {
+  return {
+    label, category: 'berry',
+    description: 'A berry that improves the bond between trainer and Pokemon.',
+    battle: true, daycare: false,
+    buy: 10, sell: 5,
+    growTime: 48, yield: {min: 5, max: 14},
+  }
+}
+
+const ITEMS_BERRIES: BerryList = {
+  oran: BERRY_SIMPLE('Oran Berry', 'A berry that heals some health in a pinch.'),
+  aspear: BERRY_SIMPLE('Aspear Berry', 'A berry that treats freezing when eaten.'),
+  cheri: BERRY_SIMPLE('Cheri Berry', 'A berry that treats paralysis when eaten.'),
+  rawst: BERRY_SIMPLE('Rawst Berry', 'A berry that treats burns when eaten.'),
+  chesto: BERRY_SIMPLE('Chesto Berry', 'A berry that treats sleep when eaten.'),
+  lum: BERRY_SIMPLE('Lum Berry', 'A berry that heals any status condition when eaten.'),
+  pecha: BERRY_SIMPLE('Pecha Berry', 'A berry that treats poison when eaten.'), 
+  leppa: BERRY_SIMPLE('Leppa Berry', 'A berry that admittedly does not really do anything when eaten.'),
+  persim: BERRY_SIMPLE('Persim Berry', 'A berry that treats confusion when eaten.'),
+  pomeg: BERRY_FRIENDSHIP('Pomeg Berry'),
+  kelpsy: BERRY_FRIENDSHIP('Kelpsy Berry'),
+  sitrus: {
+    label: 'Sitrus Berry', category: 'berry',
+    description: 'A berry that heals health in a pinch.',
+    buy: 10, sell: 5,
+    battle: true, daycare: false,
+    growTime: 48, yield: {min: 5, max: 15},
+  },
   figy: {
-    label: 'Figy Berry',
-    category: 'berry',
+    label: 'Figy Berry', category: 'berry',
     description: 'A berry that can be held which greatly heals in a pinch. However, it will cause confusion.',
     buy: 10, sell: 5,
     battle: true, daycare: false,
+    growTime: 24, yield: {min: 3, max: 9},
   },
-  chilan: {
-    label: 'Chilan Berry',
-    category: 'berry',
+  chilan: BERRY_TYPE('Chilan Berry', 'Normal'),
+}
+
+const ITEMS_FERTILIZER: ItemList = {
+  growthmulch: {
+    label: 'Growth Mulch', category: 'fertilizer',
+    description: 'A mulch that decreases growth time and yield',
     buy: 0, sell: 0,
-    battle: true, daycare: false,
+    battle: false, daycare: false,
   },
+  dampmulch: {
+    label: 'Damp Mulch', category: 'fertilizer',
+    description: 'A mulch that increases growth time and yield',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  stablemulch: {
+    label: 'Stable Mulch', category: 'fertilizer',
+    description: 'A mulch that removes the chance of mutations',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  gooeymulch: {
+    label: 'Gooey Mulch', category: 'fertilizer',
+    description: 'A mulch that slightly increases mutation rate and yield',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  amazemulch: {
+    label: 'Amaze Mulch', category: 'fertilizer',
+    description: 'A mulch that doubles the chance of mutation',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  boostmulch: {
+    label: 'Boost Mulch', category: 'fertilizer',
+    description: 'A mulch that decreases growth time',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  richmulch: {
+    label: 'Rich Mulch', category: 'fertilizer',
+    description: 'A mulch that increases yield',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  surprisemulch: {
+    label: 'Surprise Mulch', category: 'fertilizer',
+    description: 'A mulch that guarantees mutations',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  honey: {
+    label: 'Sweet Honey', category: 'fertilizer',
+    description: 'A mulch that triples the chance of mutations',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  apricorncompost: {
+    label: 'Apricorn Compost', category: 'fertilizer',
+    description: 'A nutty compost that decreases the time and increases the yield for apricorns',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  featheredmulch: {
+    label: 'Feathered Mulch', category: 'fertilizer',
+    description: 'A mulch that seems to have loose feathers. It increases growth time and yield.',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  classicmulch: {
+    label: 'Classic Mulch', category: 'fertilizer',
+    description: 'A mulch that smells unpleasant. It decreases growth time.',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  pokefood: {
+    label: 'Pokefood', category: 'fertilizer',
+    description: 'Shreds of food that increase yield slightly.',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  berrymulch: {
+    label: 'Berry Mulch', category: 'fertilizer',
+    description: 'A mulch made from berries that increases yield slightly.',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  },
+  pokebeans: {
+    label: 'Beans', category: 'fertilizer',
+    description: 'A mulch made of ground-up beans. It decreases growth time.',
+    buy: 0, sell: 0,
+    battle: false, daycare: false,
+  }
 }
 
 const ITEMS_BATTLE: ItemList = {
@@ -710,6 +876,90 @@ const ITEMS_BATTLE: ItemList = {
     buy: 4, sell: 2,
     battle: true, daycare: false,
   },
+  choiceband: {
+    label: 'Choice Band',
+    category: 'battle',
+    description: 'An item that boosts physical prowess, but locks the holder into their first move.',
+    buy: 0, sell: 12,
+    battle: true, daycare: false,
+  },
+  choicespecs: {
+    label: 'Choice Specs',
+    category: 'battle',
+    description: 'An item that boosts special stength, but locks the holder into their first move.',
+    buy: 0, sell: 12,
+    battle: true, daycare: false,
+  },
+  choicescarf: {
+    label: 'Choice Scarf',
+    category: 'battle',
+    description: 'An item that increases speed, but locks the holder into their first move.',
+    buy: 0, sell: 12,
+    battle: true, daycare: false,
+  },
+  expertbelt: {
+    label: 'Expert Belt',
+    category: 'battle',
+    description: 'An item that, when worn, boosts the damage by super-effective moves.',
+    buy: 0, sell: 12,
+    battle: true, daycare: false,
+  },
+  blacksludge: {
+    label: 'Black Sludge',
+    category: 'battle',
+    description: 'An item that, if held by a Poison-type, heals damage each turn.',
+    buy: 0, sell: 12,
+    battle: true, daycare: false,
+  },
+  flameorb: {
+    label: 'Flame Orb',
+    category: 'battle',
+    description: 'An item that will burn whoever holds it.',
+    buy: 0, sell: 12,
+    battle: true, daycare: false,
+  },
+  toxicorb: {
+    label: 'Toxic Orb',
+    category: 'battle',
+    description: 'An item that will poison whoever holds it.',
+    buy: 0, sell: 12,
+    battle: true, daycare: false,
+  },
+  metronome: {
+    label: 'Metronome',
+    category: 'battle',
+    description: 'An item that will gradually increase the power of moves, but locks the holder into their first move.',
+    buy: 0, sell: 12,
+    battle: true, daycare: false,
+  },
+  stickybarb: {
+    label: 'Sticky Barb',
+    category: 'battle',
+    description: 'Cannot implement this until contact moves are a detail that is tracked.',
+    buy: 0, sell: 12,
+    battle: true, daycare: false,
+  },
+  adamantorb: {
+    label: 'Adamant Orb',
+    category: 'battle',
+    description: 'A crystalline orb that should be held by Dialga to boost its power.',
+    buy: 0, sell: 0,
+    battle: true, daycare: false,
+  },
+  griseousorb: {
+    label: 'Greseous Orb',
+    category: 'battle',
+    description: 'A glowing orb that should be held by Girantina to boost its power.',
+    buy: 0, sell: 0,
+    battle: true, daycare: false,
+  },
+  lustrousorb: {
+    label: 'Lustrous Orb',
+    category: 'battle',
+    description: 'A smooth orb that should be held by Palkia to boost its power.',
+    buy: 0, sell: 0,
+    battle: true, daycare: false,
+  }
 }
 
 const ITEMS_MOVES: ItemList = {
@@ -1361,14 +1611,55 @@ const ITEMS_MOVES: ItemList = {
   // tr-Mist
 }
 
+const ITEMS_KEY: ItemList = {
+  brokenmicrowave: {
+    label: 'Broken Microwave', category: 'key',
+    description: 'A broken appliance. Maybe a Pokemon can get into it.',
+    battle: false, daycare: false,
+    buy: 0, sell: 0,
+  },
+  brokenfan: {
+    label: 'Broken Fan', category: 'key',
+    description: 'A broken appliance. Maybe a Pokemon can get into it.',
+    battle: false, daycare: false,
+    buy: 0, sell: 0,
+  },
+  brokenfridge: {
+    label: 'Broken Refrigerator', category: 'key',
+    description: 'A broken appliance. Maybe a Pokemon can get into it.',
+    battle: false, daycare: false,
+    buy: 0, sell: 0,
+  },
+  brokenwasher: {
+    label: 'Broken Washer', category: 'key',
+    description: 'A broken appliance. Maybe a Pokemon can get into it.',
+    battle: false, daycare: false,
+    buy: 0, sell: 0,
+  },
+  brokenmower: {
+    label: 'Broken Lawn Mower', category: 'key',
+    description: 'A broken appliance. Maybe a Pokemon can get into it.',
+    battle: false, daycare: false,
+    buy: 0, sell: 0,
+  },
+  brokenlight: {
+    label: 'Broken Lightbulb', category: 'key',
+    description: 'A broken appliance. Maybe a Pokemon can get into it.',
+    battle: false, daycare: false,
+    buy: 0, sell: 0,
+  }
+}
+
 export const ITEMS: ItemList = {
   ...ITEMS_POKEBALLS,
   ...ITEMS_TREASURE,
   ...ITEMS_OTHER,
   ...ITEMS_HOLD,
   ...ITEMS_BERRIES,
+  ...ITEMS_FERTILIZER,
   ...ITEMS_BATTLE,
   ...ITEMS_MOVES,
+  ...ITEMS_KEY,
 }
 
 export const BAZAAR_OPEN = 0
@@ -1430,6 +1721,7 @@ const generalMoveTutors: {name: ItemId, rate: number}[] = [{
 // Treasure changes every day
 const platinumTreasure: ItemId[] = [
   'nugget', 'razorclaw', 'razorfang', 'reapercloth', 'ovalstone',
+  'electirizer', 'dubiousdisc', 'protector', 'magmarizer',
 ]
 
 export const BAZAAR: Bazaar = {
@@ -1756,7 +2048,7 @@ export const BAZAAR: Bazaar = {
       const treasure = platinumTreasure[timestamp.getUTCDate() % platinumTreasure.length]
       return [{
         name: treasure,
-        rate: 3,
+        rate: 4,
       }]
     })()
   },

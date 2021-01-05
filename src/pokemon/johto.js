@@ -354,7 +354,8 @@ export const johto = {
             'Agility', 'Sunny Day', 'Rain Dance', 'Reflect', 'Defog',
         ],
         novelMoves: [[],
-            ['Confusion']
+            ['Confusion'],
+            ['Moonblast', 'Hypnosis'],
         ],
         "spDefense": 56,
         "spAttack": 36,
@@ -388,7 +389,8 @@ export const johto = {
             'Agility', 'Sunny Day', 'Rain Dance', 'Reflect', 'Defog',
         ],
         novelMoves: [[],
-            ['Extrasensory']
+            ['Extrasensory'],
+            ['Take Down', 'Moonblast', 'Hypnosis'],
         ],
         "speed": 70,
         "eggBase": "potw-163",
@@ -543,6 +545,7 @@ export const johto = {
         ],
         novelMoves: [[],
             ['Leech Life'],
+            ['Brave Bird', 'Steel Wing', 'Haze'],
         ],
         "speed": 130,
         "eggBase": "potw-041",
@@ -572,7 +575,8 @@ export const johto = {
             'Hail', 'Rain Dance', 'Aqua Ring', 'Screech',
         ],
         novelMoves: [[],
-            ['Ice Beam']
+            ['Ice Beam'],
+            ['Dazzling Gleam', 'Eerie Impulse'],
         ],
         "spDefense": 56,
         "spAttack": 56,
@@ -605,7 +609,8 @@ export const johto = {
             'Hail', 'Rain Dance', 'Aqua Ring', 'Screech',
         ],
         novelMoves: [[],
-            ['Ice Beam']
+            ['Ice Beam'],
+            ['Dazzling Gleam', 'Eerie Impulse'],
         ],
         "spAttack": 76,
         "spDefense": 76
@@ -990,7 +995,8 @@ export const johto = {
             'Knock Off', 'Light Screen', 'Belly Drum', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Superpower']
+            ['Superpower'],
+            ['Ice Punch', 'Belly Drum'],
         ],
         "spDefense": 50,
         "spAttack": 20
@@ -1018,7 +1024,8 @@ export const johto = {
             'Knock Off', 'Light Screen', 'Belly Drum', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Superpower']
+            ['Superpower'],
+            ['Ice Punch', 'Belly Drum'],
         ],
         "spAttack": 60,
         "spDefense": 80,
@@ -1305,7 +1312,8 @@ export const johto = {
             'Safeguard', 'Guard Swap',
         ],
         novelMoves: [[],
-            ['Double Kick']
+            ['Double Kick'],
+            ['Rock Tomb', 'Eerie Impulse'],
         ],
         "spDefense": 25,
         "spAttack": 25,
@@ -1341,7 +1349,8 @@ export const johto = {
             'Safeguard', 'Guard Swap',
         ],
         novelMoves: [[],
-            ['Brick Break']
+            ['Brick Break'],
+            ['Stone Edge', 'Eerie Impulse'],
         ],
         "spAttack": 65,
         "spDefense": 65,
@@ -1561,7 +1570,8 @@ export const johto = {
             'Light Screen', 'Power Swap', 'Guard Swap', 'Wish',
         ],
         novelMoves: [[],
-            ['Energy Ball']
+            ['Energy Ball'],
+            ['Crunch', 'Wish'],
         ],
         "spAttack": 90,
         "spDefense": 65,
@@ -1596,7 +1606,8 @@ export const johto = {
             'Sandstorm', 'Sunny Day', 'Reflect', 'Light Screen', 'Power Trick',
         ],
         novelMoves: [[],
-            ['Rock Slide']
+            ['Rock Slide'],
+            ['Giga Drain', 'Power Trick'],
         ],
         "spDefense": 35,
         "spAttack": 35,
@@ -1633,7 +1644,8 @@ export const johto = {
             'Rock Polish',
         ],
         novelMoves: [[],
-            ['Rock Slide']
+            ['Rock Slide'],
+            ['Giga Drain', 'Power Trick'],
         ],
     },
     "potw-206": {
@@ -1653,7 +1665,8 @@ export const johto = {
             'Agility', 'Sunny Day', 'Rain Dance', 'Screech', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Double-Edge', 'Rollout']
+            ['Double-Edge', 'Rollout'],
+            ['Take Down', 'Drill Run', 'Glare'],
         ],
         "spAttack": 65,
         "spDefense": 65,
@@ -1857,7 +1870,8 @@ export const johto = {
             'Safeguard', 'Defog', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Night Slash']
+            ['Night Slash'],
+            ['Bullet Punch', 'Brick Break', 'Tailwind'],
         ],
         "speed": 65,
         "eggBase": "potw-123",
@@ -1993,7 +2007,8 @@ export const johto = {
             'Belly Drum',
         ],
         novelMoves: [[],
-            ['Brick Break']
+            ['Brick Break'],
+            ['Play Rough', 'Belly Drum'],
         ],
         "pokedex": "It always licks honey. Its palm tastes sweet because of all the honey it has absorbed.",
         "speed": 40,
@@ -2022,7 +2037,8 @@ export const johto = {
             'Belly Drum',
         ],
         novelMoves: [[],
-            ['Hammer Arm']
+            ['Hammer Arm'],
+            ['Play Rough', 'Belly Drum'],
         ],
         "spAttack": 75,
         "spDefense": 75,
@@ -2363,7 +2379,8 @@ export const johto = {
             'Nasty Plot', 'Sunny Day', 'Embargo',
         ],
         novelMoves: [[],
-            ['Reversal']
+            ['Reversal'],
+            ['Shadow Ball', 'Will-O-Wisp'],
         ],
         "spDefense": 50,
         "spAttack": 80,
@@ -2400,7 +2417,8 @@ export const johto = {
             'Nasty Plot', 'Sunny Day', 'Embargo',
         ],
         novelMoves: [[],
-            ['Reversal']
+            ['Reversal'],
+            ['Inferno', 'Shadow Ball', 'Nasty Plot'],
         ],
         "speed": 95,
         "eggBase": "potw-228",
@@ -2429,7 +2447,8 @@ export const johto = {
             'Hail', 'Rain Dance',
         ],
         novelMoves: [[],
-            ['Hydro Pump', 'Dragon Breath']
+            ['Hydro Pump', 'Dragon Breath'],
+            ['Octazooka', 'Signal Beam', 'Dragon Dance'],
         ],
         "spAttack": 95,
         "spDefense": 95,
@@ -2541,7 +2560,8 @@ export const johto = {
             'Light Screen',
         ],
         novelMoves: [[],
-            ['Extrasensory']
+            ['Extrasensory'],
+            ['Take Down', 'High Jump Kick', 'Confuse Ray'],
         ],
         "spAttack": 85,
         "spDefense": 65,
@@ -2632,7 +2652,8 @@ export const johto = {
             'Hail', 'Rain Dance', 'Reflect', 'Light Screen', 'Wish',
         ],
         novelMoves: [[],
-            ['Draining Kiss']
+            ['Draining Kiss'],
+            ['Heart Stamp', 'Water Pulse', 'Hail'],
         ],
         "spAttack": 85,
         "spDefense": 65,
@@ -2730,7 +2751,8 @@ export const johto = {
             'Sandstorm', 'Sunny Day', 'Rain Dance',
         ],
         novelMoves: [[],
-            ['Rollout']
+            ['Rollout'],
+            ['Hammer Arm', 'Heart Stamp', 'Confide'],
         ],
         "spAttack": 40,
         "spDefense": 70,
