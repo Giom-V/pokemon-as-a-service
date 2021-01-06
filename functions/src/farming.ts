@@ -29,7 +29,7 @@ const fertilizerGrowth: FertilizerGrowth = {
 export function getTotalPlots(berryPlots: number = 0) {
   return 6 * berryPlots
 }
-  
+
 export function getNextPlotCost(berryPlots: number = 0) {
   return 50 * Math.pow(2, berryPlots + 1)
 }
