@@ -111,22 +111,14 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
       // Add in location-specific evolutions here
       if (locationSpecificPokemon.includes(simpleTarget)) {
         // eg. If you have a Magneton and it is not in a magnetic field, do nothing here
-        if (simpleTarget === P.Magneton && !userLocation.magneticField) {
-          throw new functions.https.HttpsError('invalid-argument',
-            `Item ${item} cannot be used in this location`);
-        } else if (simpleTarget === P.Magneton) {
-          transform = P.Magnezone
-        }
-        if (simpleTarget === P.Nosepass && !userLocation.magneticField) {
-          throw new functions.https.HttpsError('invalid-argument',
-            `Item ${item} cannot be used in this location`);
-        } else if (simpleTarget === P.Nosepass) {
-          transform = P.Probopass
-        }
-        if (simpleTarget === P.Eevee && userLocation.mossyRock) {
-          transform = P.Leafeon
-        } else if (userLocation.icyRock) {
-          transform = P.Glaceon
+        if (simpleTarget === P.Magneton && userLocation.magneticField) {
+          transform = { badge: P.Magnezone }
+        } else if (simpleTarget === P.Nosepass && userLocation.magneticField) {
+          transform = { badge: P.Probopass }
+        } else if (simpleTarget === P.Eevee && userLocation.mossyRock) {
+          transform = { badge: P.Leafeon }
+        } else if (simpleTarget === P.Eevee && userLocation.icyRock) {
+          transform = { badge: P.Glaceon }
         } else {
           throw new functions.https.HttpsError('invalid-argument',
             `Item ${item} cannot be used in this location`);
