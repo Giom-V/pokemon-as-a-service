@@ -68,9 +68,15 @@ class DayCare extends PolymerElement {
       </style>
 
       <collapsible-card>
-        The <b>Day Care</b> allows you to send one of your Pokemon for some special training.
-        They may come back stronger than before, even evolve. You may also
-        find eggs from time to time.
+        <p>
+          The <b>Day Care</b> allows you to send one of your Pokemon for some special training.
+          They may come back stronger than before, even evolve. You may also
+          find eggs from time to time.
+        </p>
+        <p>
+          The <b>Day Care breeding club</b> currently is accepting
+          <em>Granbull¹</em> and <em>Granbull²</em>.
+        </p>
       </collapsible-card>
 
       <collapsible-card id="api-res">
