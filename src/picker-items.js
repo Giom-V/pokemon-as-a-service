@@ -162,9 +162,9 @@ class ItemPicker extends PolymerElement {
         this.filterBag.push(item)
       } else if (text === 'daycare' && item.daycare) {
         this.filterBag.push(item)
-      }else {
+      } else {
         if (item.key.toLowerCase().includes(text) ||
-            item.category.toLowerCase().includes(text) ||
+            (item.category && item.category.toLowerCase().includes(text)) ||
             item.title.toLowerCase().includes(text)) {
           this.filterBag.push(item)
           continue
