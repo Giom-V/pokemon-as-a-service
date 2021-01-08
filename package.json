@@ -21,7 +21,8 @@
     "stats": "node stats.js && node stats-advanced.js",
     "mystery": "node mysteryGift.js",
     "dowse": "node dowsingAll.js list",
-    "dowse:deploy": "node dowsingAll.js"
+    "dowse:deploy": "node dowsingAll.js",
+    "mailing-list": "expn -a pokemon-of-the-week"
   },
   "dependencies": {
     "@polymer/app-layout": "^3.0.1",
