@@ -365,7 +365,6 @@ export async function getDayCareHistory(userId) {
 
 interface DaycareParams {
   species: P.BadgeId[]
-  speciesId?: P.BadgeId // Deprecated
   heldItem: ItemId | ItemId[],
   isPrivate: boolean
 }
@@ -377,7 +376,16 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       'No data was provided')
   }
   const {species, isPrivate} = data
-  let {speciesId, heldItem} = data
+  let {heldItem} = data
+  let speciesId
+  if (species.length !== 1 && !isPrivate) {
+    throw new functions.https.HttpsError('invalid-argument',
+      `Public day care requires 1 item, found ${species.length}`)
+  }
+  if (species.length !== 2 && !isPrivate) {
+    throw new functions.https.HttpsError('invalid-argument',
+      `Public day care requires 2 items, found ${species.length}`)
+  }
   let html = ''
 
   // Check the last time for the player
@@ -405,12 +413,6 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       }
     })
     speciesId = species[0] // Compat
-  } else if (speciesId) {
-    if (!currentBadges.includes(speciesId)) {
-      throw new functions.https.HttpsError('not-found', `You do not have that Pokemon ${speciesId}`)
-    }
-  } else {
-    throw new functions.https.HttpsError('failed-precondition', 'Nothing to send.')
   }
 
   if (typeof heldItem === 'string') {
@@ -430,10 +432,6 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
 
   let motherSpeciesId
   if (isPrivate) {
-    if (species.length < 2) {
-      throw new functions.https.HttpsError('failed-precondition',
-        'You need to send two Pokemon to the day care.')
-    }
     motherSpeciesId = species[0]
     speciesId = species[1]
   } else {
