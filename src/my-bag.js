@@ -36,7 +36,7 @@ class MyBag extends PolymerElement {
         }
 
         #items-items .item-icon, #items-berry .item-icon {
-          cursor: pointer;
+          /*cursor: pointer;*/
         }
 
         .card i {
@@ -266,6 +266,7 @@ class MyBag extends PolymerElement {
         'rarecandy',
       ].forEach(item => {
         try {
+          this.$['items-items'].querySelector(`#item-icon-${item}`).style.cursor = 'pointer'
           this.$['items-items'].querySelector(`#item-icon-${item}`).onclick = () => {
             handleDialog(item)
           };
@@ -277,6 +278,7 @@ class MyBag extends PolymerElement {
         'kelpsy',
       ].forEach(item => {
         try {
+          this.$['items-berry'].querySelector(`#item-icon-${item}`).style.cursor = 'pointer'
           this.$['items-berry'].querySelector(`#item-icon-${item}`).onclick = () => {
             handleDialog(item)
           };
@@ -289,7 +291,9 @@ class MyBag extends PolymerElement {
         'tm-Double Hit',
       ].forEach(item => {
         try {
-          this.$['items-tms'].querySelector(`#item-icon-${item}`).onclick = () => {
+          const selector = item.split(' ')[0] // "Ancient Power" to "Ancient"
+          this.$['items-tms'].querySelector(`#item-icon-${selector}`).style.cursor = 'pointer'
+          this.$['items-tms'].querySelector(`#item-icon-${selector}`).onclick = () => {
             handleDialog(item)
           };
         } catch (e) {}
@@ -299,6 +303,7 @@ class MyBag extends PolymerElement {
         'tr-Mimic',
       ].forEach(item => {
         try {
+          this.$['items-trs'].querySelector(`#item-icon-${item}`).style.cursor = 'pointer'
           this.$['items-trs'].querySelector(`#item-icon-${item}`).onclick = () => {
             handleDialog(item)
           };
