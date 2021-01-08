@@ -168,8 +168,17 @@ class MyFarm extends PolymerElement {
 
   plant(ev) {
     console.log(ev)
-    const button = ev.path[0]
-    const index = ev.path[0].dataIndex
+    let button, index
+    for (let i = 0; i < ev.path.length; i++) {
+      if (ev.path[i].dataIndex) {
+        button = ev.path[i]
+        index = ev.path[i].dataIndex
+      }
+    }
+    if (!button) {
+      // Hacky error message
+      alert('Not able to find the button')
+    }
     console.log(index)
     this.$['items'].filter('berry')
     this.$['items'].openDialog()
@@ -192,8 +201,17 @@ class MyFarm extends PolymerElement {
   }
 
   async harvest(ev) {
-    const button = ev.path[0]
-    const index = ev.path[0].dataIndex
+    let button, index
+    for (let i = 0; i < ev.path.length; i++) {
+      if (ev.path[i].dataIndex) {
+        button = ev.path[i]
+        index = ev.path[i].dataIndex
+      }
+    }
+    if (!button) {
+      // Hacky error message
+      alert('Not able to find the button')
+    }
     button.disabled = true
     try {
       const res = await firebase.functions().httpsCallable('berry_harvest')({ index })
