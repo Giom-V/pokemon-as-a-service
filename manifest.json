@@ -1,7 +1,7 @@
 {
-  "name": "Pokemon of the Week",
+  "name": "Pokémon of the Week",
   "short_name": "PotW",
-  "description": "Collect and discover Pokemon",
+  "description": "Collect and discover Pokémon",
   "icons": [
     {
       "src": "images/null144.png",

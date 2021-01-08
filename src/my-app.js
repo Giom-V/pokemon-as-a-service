@@ -131,9 +131,9 @@ class MyApp extends PolymerElement {
           <div style="height: 100%; overflow: auto;">
             <app-toolbar>Menu</app-toolbar>
             <iron-selector selected="[[page]]" attr-for-selected="name" class="drawer-list" role="navigation">
-              <a name="box" href="[[rootPath]]box">Pokemon</a>
+              <a name="box" href="[[rootPath]]box">Pokémon</a>
               <a name="box-release" href="[[rootPath]]box-release">&emsp;Release</a>
-              <a name="pokedex" href="[[rootPath]]pokedex">Pokedex</a>
+              <a name="pokedex" href="[[rootPath]]pokedex">Pokédex</a>
               <a name="bag" href="[[rootPath]]bag">Bag</a>
               <a name="mart" href="[[rootPath]]mart">Mart</a>
               <a name="encounters" href="[[rootPath]]encounters">Encounters</a>
@@ -157,7 +157,7 @@ class MyApp extends PolymerElement {
           <app-header slot="header" condenses="" reveals="" effects="waterfall">
             <app-toolbar>
               <paper-icon-button icon="my-icons:menu" drawer-toggle="drawer" id="dwr-btn"></paper-icon-button>
-              <div main-title="">Pokemon of the Week</div>
+              <div main-title="">Pokémon of the Week</div>
               <paper-icon-button icon="my-icons:place" id="location"></paper-icon-button>
               <paper-icon-button icon="my-icons:notifications-none" id="notifications"></paper-icon-button>
               <paper-icon-button icon="my-icons:refresh" id="refresh"></paper-icon-button>
