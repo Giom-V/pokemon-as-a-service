@@ -128,7 +128,11 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     const encounter = group(user, now, location)
   
     // Only make available Pokemon that the player does not currently have
-    const simpleBadges = currentBadges
+    const simpleBadges = currentBadges.map(badgeId => {
+      const badge = Badge.toBadge(badgeId)
+      badge.gender = '' // Staravia-F -> Staravia
+      return Badge.toString(badge)
+    })
     const availablePokemon = duplicates ?
       encounter.list :
       encounter.list.filter(i => !simpleBadges.includes(i))
