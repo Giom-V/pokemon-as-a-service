@@ -19,7 +19,10 @@ const Burn = (input: MoveInput, odds: number = 1) => {
         `${input.target.species} was burned!`)
     }
   }
-  return { msg: ['It had no effect.'] }
+  if (odds === 1) {
+    return { msg: ['It had no effect.'] }
+  }
+  return { msg: [] }
 }
 
 const Confuse = (input: MoveInput, odds: number = 1) => {
@@ -4180,16 +4183,12 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack', defenseKey: 'spDefense',
     criticalHit: 1, accuracy: 1, power: 1.5,
     onBeforeMove: (inp) => {
-      if (
-        inp.caster.type1 === inp.target.type1 ||
-        inp.caster.type2 === inp.target.type1 ||
-        inp.caster.type1 === inp.target.type2 ||
-        inp.caster.type2 === inp.target.type2
-      ) {
-        return newLog() // Success
+      const casterTypes = [inp.caster.type1, inp.caster.type2].filter(Boolean);
+      const targetTypes = [inp.target.type1, inp.target.type2].filter(Boolean);
+      if (!casterTypes.some((type) => targetTypes.includes(type))) {
+        inp.move.failed = true;
       }
-      inp.move.failed = true
-      return newLog()
+      return newLog();
     },
     onAfterMove: nop,
   },
