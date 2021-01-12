@@ -86,14 +86,14 @@ const ITEMS_POKEBALLS = {
         label: 'Dusk Ball',
         category: 'balls',
         description: 'A Pokeball that catches Pokemon well during the night.',
-        buy: 0, sell: 4,
+        buy: 6, sell: 4,
         battle: false, daycare: false,
     },
     quickball: {
         label: 'Quick Ball',
         category: 'balls',
         description: 'A Pokeball that catches certain Pokemon.',
-        buy: 0, sell: 4,
+        buy: 6, sell: 4,
         battle: false, daycare: false,
     },
 };
@@ -1851,17 +1851,20 @@ export const BAZAAR = {
             const timestamp = new Date(date);
             const dow = timestamp.getUTCDay();
             const hours = timestamp.getUTCHours();
-            // Tuesdays, Thursdays b/w 12-4pm
+            // Tuesdays, Thursdays b/w 12-4[ap]m
             if (dow !== 2 && dow !== 4) {
-                return BAZAAR_CLOSED;
-            }
-            if (hours < 12 || hours > 15) {
                 return BAZAAR_CLOSED;
             }
             if (items.laxincense >= 3 && items.seaincense >= 3) {
                 return BAZAAR_SOLDOUT;
             }
-            return BAZAAR_OPEN;
+            if (hours >= 0 && hours <= 4) {
+                return BAZAAR_OPEN;
+            }
+            if (hours >= 12 && hours <= 15) {
+                return BAZAAR_OPEN;
+            }
+            return BAZAAR_CLOSED;
         },
         currency: 'pokeball',
         maxItems: 3,
@@ -1879,11 +1882,8 @@ export const BAZAAR = {
             const timestamp = new Date(date);
             const dow = timestamp.getUTCDay();
             const hours = timestamp.getUTCHours();
-            // Wednesdays, Fridays b/w 1-3pm
+            // Wednesdays, Fridays b/w 1-3[ap]m
             if (dow !== 3 && dow !== 5) {
-                return BAZAAR_CLOSED;
-            }
-            if (hours < 13 || hours > 14) {
                 return BAZAAR_CLOSED;
             }
             if (items.rockincense >= 3 && items.oddincense >= 3 &&
@@ -1892,7 +1892,13 @@ export const BAZAAR = {
                 items.waveincense >= 3) {
                 return BAZAAR_SOLDOUT;
             }
-            return BAZAAR_OPEN;
+            if (hours <= 1 || hours >= 3) {
+                return BAZAAR_OPEN;
+            }
+            if (hours <= 13 || hours >= 15) {
+                return BAZAAR_OPEN;
+            }
+            return BAZAAR_CLOSED;
         },
         currency: 'pokeball',
         maxItems: 3,
@@ -1928,8 +1934,12 @@ export const BAZAAR = {
             if (items[treasure] >= 1) {
                 return BAZAAR_SOLDOUT;
             }
-            // Daily b/w 9-5pm
+            // Daily b/w 9-5am
             if (hours >= 9 && hours <= 17) {
+                return BAZAAR_OPEN;
+            }
+            // Daily between 1-4am
+            if (hours >= 1 && hours <= 4) {
                 return BAZAAR_OPEN;
             }
             return BAZAAR_CLOSED;
