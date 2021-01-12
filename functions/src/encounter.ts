@@ -151,12 +151,20 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
       if (hoenn) {
         list.push('potw-285', 'potw-285') // Shroomish
       }
+      if (sinnoh) {
+        list.push(P.Bidoof, P.Bidoof)
+      }
     }
     if (location.terrain === 'Gardens' && johto) {
       list.push('potw-187', 'potw-187') // Hoppip
     }
-    if (location.terrain === 'Grasslands' && johto) {
-      list.push('potw-179', 'potw-179') // Mareep
+    if (location.terrain === 'Grasslands') {
+      if (johto) {
+        list.push('potw-179', 'potw-179') // Mareep
+      }
+      if (sinnoh) {
+        list.push(P.Kricketot, P.Kricketot)
+      }
     }
     if (location.terrain === 'Mountain') {
       list.push('potw-081', 'potw-081') // Magnemite
@@ -394,6 +402,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
       list.push('potw-083', 'potw-083') // Farfetch'd
       if (hoenn) {
         list.push('potw-286', 'potw-286') // Breloom
+      }
+      if (sinnoh) {
+        list.push(P.Bibarel, P.Bibarel)
       }
     }
     if (location.terrain === 'Mountain' && hoenn) {
@@ -640,7 +651,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
   }
 }
 
-const ENCOUNTERS_LEGENDARY = (user: UserDoc, now: Date, location?: Location) => {
+function ENCOUNTERS_LEGENDARY(user: UserDoc, _, location): Encounter {
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
   const list: BadgeId[] = [
@@ -680,6 +691,12 @@ const ENCOUNTERS_LEGENDARY = (user: UserDoc, now: Date, location?: Location) => 
 
   if (user.hiddenItemsFound.includes(BLUE_ORB)) {
     list.push(P.Latias)
+  }
+
+  if (user.currentBadges.includes(P.Azelf) &&
+      user.currentBadges.includes(P.Uxie) &&
+      !user.currentBadges.includes(P.Mesprit)) {
+    list.push(P.Mesprit)
   }
 
   return {
@@ -1074,7 +1091,7 @@ const ENCOUNTERS_NET = (_, __, location?: Location) => {
   }
 }
 
-const ENCOUNTERS_DUSK = (user) => {
+const ENCOUNTERS_DUSK = (user, _, location: Location) => {
   const hoenn =  enableRse(user)
   const sinnoh =  enableDppt(user)
   const list: BadgeId[] = [
@@ -1085,6 +1102,13 @@ const ENCOUNTERS_DUSK = (user) => {
   }
   if (sinnoh) {
     list.push(P.Chingling, /* P.Kricketune,*/ /*P.Skuntank*/)
+  }
+  if (location) {
+    if (location.terrain === 'Grasslands') {
+      if (sinnoh) {
+        list.push(P.Kricketune)
+      }
+    }
   }
 
   return {
