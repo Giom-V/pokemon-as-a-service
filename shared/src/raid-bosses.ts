@@ -179,64 +179,64 @@ export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
 // 2-4*
 export const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
   Bay: [{
-    species: Pokemon(P.Kingler, {var: 2})
+    species: Pokemon(P.Ludicolo, {var: 2})
   }, {
-    species: Pokemon(P.Qwilfish, {var: 1})
+    species: Pokemon(P.Swellow, {var: 2})
   }],
   Beach: [{
-    species: Pokemon(P.Slowpoke, {var: 1})
+    species: Pokemon(P.Sharpedo, {var: 2})
   }, {
-    species: Pokemon(P.Krabby, {var: 1})
+    species: Pokemon(P.Lanturn, {var: 2})
   }],
   Mountain: [{
-    species: Pokemon(P.Magcargo, {var: 1})
+    species: Pokemon(P.Forretress, {var: 2})
   }, {
-    species: Pokemon(P.Skarmory, {var: 1})
+    species: Pokemon(P.Machamp, {var: 2})
   }],
   Tropical: [{
-    species: Pokemon(P.Heracross, {var: 1})
+    species: Pokemon(P.Scizor, {var: 2})
   }, {
-    species: Pokemon(P.Beautifly, {var: 1})
+    species: Pokemon(P.Crawdaunt, {var: 2})
   }],
   Rural: [{
-    species: Pokemon(P.Mankey, {var: 1})
+    species: Pokemon(P.Stantler, {var: 2})
   }, {
-    species: Pokemon(P.Linoone, {var: 1})
+    species: Pokemon(P.Ursaring, {var: 2})
   }],
   Desert: [{
-    species: Pokemon(P.Torkoal, {var: 1})
+    species: Pokemon(P.Ninjask, {var: 2})
   }, {
-    species: Pokemon(P.Diglett, {var: 1})
+    species: Pokemon(P.Kecleon, {var: 2})
   }],
   Grasslands: [{
-    species: Pokemon(P.Tangela, {var: 1})
+    species: Pokemon(P.Girafarig, {var: 2})
   }, {
-    species: Pokemon(P.Ursaring, {var: 1})
+    species: Pokemon(P.Dunsparce, {var: 2})
   }],
   Gardens: [{
-    species: Pokemon(P.Smeargle, {var: 1})
+    species: Pokemon(P.Delcatty, {var: 2})
   }, {
-    species: Pokemon(P.Ekans, {var: 1})
+    species: Pokemon(P.Azumarill, {var: 2})
   }],
   Forest: [{
-    species: Pokemon(P.Noctowl, {var: 1})
+    species: Pokemon(P.Noctowl, {var: 2})
   }, {
-    species: Pokemon(P.Yanma, {var: 1})
+    species: Pokemon(P.Golbat, {var: 2})
   }],
   Urban: [{
-    species: Pokemon(P.Exploud, {var: 2})
+    species: Pokemon(P.Swalot, {var: 2})
   }, {
-    species: Pokemon(P.Machoke, {var: 1})
+    species: Pokemon(P.Weezing, {var: 2})
   }],
   Rainforest: [{
-    species: Pokemon(P.Venomoth, {var: 1})
+    species: Pokemon(P.Beautifly, {var: 2})
   }, {
-    species: Pokemon(P.Victreebel, {var: 1})
+    species: Pokemon(P.Dustox, {var: 2})
   }],
   Oceanic: [{
-    species: Pokemon(P.Wailord, {var: 1})
+    species: Pokemon(P.Huntail, {var: 2})
   }, {
-    species: Pokemon(P.Pelipper, {var: 1})
+    species: Pokemon(P.Gorebyss, {var: 2})
   }]
 }
 
