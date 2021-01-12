@@ -83,8 +83,8 @@ function getPokemonMap(level) {
     Object.entries(datastore).forEach(([key, value]) => {
         if (value.levelAt <= level) {
             if (Array.isArray(value.levelTo)) {
-                map[key] = {
-                    badge: randomItem(value.levelTo)
+                map[key] = (_, value) => {
+                    return { badge: randomItem(value.levelTo) };
                 };
             }
             else {

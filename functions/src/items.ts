@@ -129,7 +129,7 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
       } else if (typeof availablity.pokemon[simpleTarget] === 'function') {
         // Evaluate based on the time.
         const evoFunction = availablity.pokemon[simpleTarget] as EvolutionEntryFunction
-        transform = evoFunction(hours)
+        transform = evoFunction(hours, Pkmn.get(simpleTarget))
       }
       const transformBadge = Badge.toBadge(transform.badge)
       const currentBadge = Badge.toBadge(currentBadges[index])

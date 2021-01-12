@@ -1,5 +1,6 @@
 import { Badge } from "./badge";
 import { datastore } from "./pokemon";
+import { PokemonData, PokemonDoc } from "./pokemon/types";
 import { ItemId } from "./type-item";
 import * as P from './type-pokemon'
 
@@ -7,7 +8,7 @@ export interface EvolutionEntry {
   badge: string
 }
 
-export type EvolutionEntryFunction = (hours: number) => EvolutionEntry
+export type EvolutionEntryFunction = (hours: number, value: PokemonDoc) => EvolutionEntry
 
 type EvolutionMap = {[pkmnId in P.BadgeId]?: EvolutionEntry | EvolutionEntryFunction}
 
@@ -100,8 +101,8 @@ function getPokemonMap(level) {
   Object.entries(datastore).forEach(([key, value]) => {
     if (value.levelAt <= level) {
       if (Array.isArray(value.levelTo)) {
-        map[key] = {
-          badge: randomItem(value.levelTo)
+        map[key] = (_, value) => {
+          return { badge: randomItem(value.levelTo) }
         }
       } else {
         map[key] = {
