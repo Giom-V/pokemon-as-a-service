@@ -197,6 +197,11 @@ class BattleStadium extends PolymerElement {
     this.currentBadges = data.currentBadges;
     this.items = data.items;
 
+    this.$['match-reset'].style.display = 'inline-flex'
+    this.$['leaderboard'].style.display = 'none'
+    this.loadLeaderboard()
+    this.$['my-record'].style.display = 'inline-block'
+
     if (data.settings && data.settings.pokeindex) {
       this.currentBadges.sort()
     }
@@ -224,11 +229,6 @@ class BattleStadium extends PolymerElement {
     this.elBag.customListener = () => {
       this.updateMsg()
     }
-
-    this.$['match-reset'].style.display = 'inline-flex'
-    this.$['leaderboard'].style.display = 'none'
-    this.loadLeaderboard()
-    this.$['my-record'].style.display = 'inline-block'
 
     // Locations
     const {location} = data
