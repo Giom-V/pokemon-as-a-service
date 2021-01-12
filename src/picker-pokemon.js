@@ -73,6 +73,7 @@ class PokemonPicker extends PolymerElement {
         <template is="dom-if" if="[[useCel]]">
           <button id="cel-help">Help</button>
         </template>
+        {{count}}
         <br>
         <template is="dom-repeat" items="[[filterBadges]]">
           <img class$="pokemon-badge var[[item.var]]"
@@ -164,6 +165,7 @@ class PokemonPicker extends PolymerElement {
       })
     })
     this.filterBadges = [...this.currentBadges]
+    this.count = this.filterBadges.length
     if (settings && settings.flagSearch2) {
       this.useCel = true
       this.classList.add('cel')
@@ -195,7 +197,7 @@ class PokemonPicker extends PolymerElement {
         this.filterBadges.push(badge)
       }
     })
-    
+    this.count = this.filterBadges.length
   }
 
   useFilter(filterList) {
@@ -206,6 +208,7 @@ class PokemonPicker extends PolymerElement {
         this.filterBadges.push(badge)
       }
     })
+    this.count = this.filterBadges.length
   }
 
   renderCel() {
@@ -283,6 +286,7 @@ class PokemonPicker extends PolymerElement {
     console.log(`Filtered ${filteredEntries.length} / ${this.currentBadges.length}`)
     this.$['filter-ctx'].innerText = ''
     this.set('filterBadges', filteredEntries)
+    this.count = this.filterBadges.length
   }
 
   ready() {

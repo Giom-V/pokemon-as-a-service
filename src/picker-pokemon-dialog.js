@@ -112,6 +112,7 @@ class PokemonPickerDialog extends PolymerElement {
           <template is="dom-if" if="[[useCel]]">
             <button id="cel-help">Help</button>
           </template>
+          {{count}}
           <br><br>
           <table><tr>
             <td id="grid">
@@ -312,6 +313,7 @@ class PokemonPickerDialog extends PolymerElement {
     this.filterBadges = [...this.currentBadges]
     this.$.pagination.size = Math.ceil(this.filterBadges.length / 30)
     this.filterPageBadges = this.filterBadges.slice(0, 30)
+    this.count = this.filterBadges.length
   }
 
   runFilter(filterText) {
@@ -329,6 +331,7 @@ class PokemonPickerDialog extends PolymerElement {
     })
     this.$.pagination.size = Math.ceil(this.filterBadges.length / 30)
     this.set('filterPageBadges', this.filterBadges.slice(0, 30))
+    this.count = this.filterBadges.length
   }
 
   useFilter(filterList) {
@@ -341,6 +344,7 @@ class PokemonPickerDialog extends PolymerElement {
     })
     this.$.pagination.size = Math.ceil(this.filterBadges.length / 30)
     this.set('filterPageBadges', this.filterBadges.slice(0, 30))
+    this.count = this.filterBadges.length
   }
 
   renderCel() {
@@ -420,6 +424,7 @@ class PokemonPickerDialog extends PolymerElement {
     this.set('filterBadges', filteredEntries)
     this.$.pagination.size = Math.ceil(this.filterBadges.length / 30)
     this.set('filterPageBadges', this.filterBadges.slice(0, 30))
+    this.count = this.filterBadges.length
   }
 
   ready() {
