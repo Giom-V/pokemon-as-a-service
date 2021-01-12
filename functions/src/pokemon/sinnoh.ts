@@ -180,7 +180,7 @@ export const sinnoh: PokemonData = {
       ['Close Combat'],
     ],
   },
-  /*'potw-399': {
+  'potw-399': {
     species: 'Bidoof',
     gender: ['male', 'female'],
     type1: 'Normal',
@@ -234,7 +234,7 @@ export const sinnoh: PokemonData = {
       'Bide', 'Mud-Slap', 'Snore', 'Endeavor', 'String Shot', 'Fury Cutter',
       'Screech', 'Sunny Day', 'Rain Dance', 'Swords Dance', 'Knock Off',
     ],
-  },*//*
+  },/*
   'potw-403': {
     species: 'Shinx',
     gender: ['male', 'female'],
@@ -1497,7 +1497,7 @@ export const sinnoh: PokemonData = {
       'Swords Dance', 'Fury Cutter', 'Knock Off', 'Swift', 'Mud-Slap', 'Seed Bomb',
       'Charm', 'Tickle', 'Wish', 'Fake Tears',
     ],
-    novelMoves: [
+    novelMoves: [[],
       ['Dig']
     ]
   },
@@ -1735,7 +1735,7 @@ export const sinnoh: PokemonData = {
       'Swift', 'Thunderbolt', 'Shadow Ball', 'Hyper Voice', 'Dark Pulse',
       'Nasty Plot',
     ]
-  },*//*
+  },*/
   'potw-480': {
     species: 'Uxie',
     type1: 'Psychic',
@@ -1780,7 +1780,7 @@ export const sinnoh: PokemonData = {
       'Fire Punch', 'Ice Punch', 'Knock Off', 'Switcheroo', 'Thunder Punch',
       'Swift', 'Mud-Slap',
     ]
-  },*//*
+  },/*
   'potw-483': {
     species: 'Dialga',
     type1: 'Steel', type2: 'Dragon',

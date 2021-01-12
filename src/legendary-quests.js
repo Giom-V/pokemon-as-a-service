@@ -34,6 +34,9 @@ function requirePokemon(badge) {
     return (req) => Badge.containsExactSpecies(req.currentBadges, badge);
 }
 function requireItem(item) {
+    if (Array.isArray(item)) {
+        return (req) => item.filter(i => req.items[i] && req.items[i]).length === item.length;
+    }
     return (req) => req.items[item] && req.items[item] > 0;
 }
 export const Mewtwo = {
@@ -461,7 +464,7 @@ export const captureSpiritomb = {
             completed: (r) => r.currentBadges.length >= 108,
             msg: 'An eerie voice seeks 108 souls.'
         }, {
-            completed: (r) => Object.values(r.items).reduce((prev, curr) => prev + curr) >= 108,
+            completed: (r) => Object.values(r.items).reduce((prev, curr) => prev + (curr || 0)) >= 108,
             msg: 'An eerie voice seeks 108 things.'
         }, {
             completed: (r) => r.battleStadiumRecord[1] >= 108,
@@ -475,6 +478,54 @@ export const captureSpiritomb = {
         }, {
             completed: (r) => r.location.terrain === 'Rural' && r.location.region === 'Asia',
             msg: 'An eerie voice comes from an old shrine.'
+        }]
+};
+export const captureAzelf = {
+    hints: [{
+            completed: (r) => r.location.terrain === 'Bay',
+            msg: 'Odd sightings are coming from a nearby lake.'
+        }, {
+            completed: (r) => r.berryGrown >= 10,
+            msg: 'The strange sighting may enjoy berries.'
+        }, {
+            completed: (r) => r.raidRecord[1] >= 10,
+            msg: 'The strange sighting may be looking for strong trainers.'
+        }, {
+            completed: (r) => false,
+            msg: 'This step cannot be completed at this time.'
+        }, {
+            completed: (r) => false,
+            msg: 'This step cannot be completed at this time.'
+        }, {
+            completed: requireItem(['waveincense', 'fullincense', 'roseincense', 'rockincense', 'oddincense', 'pureincense', 'seaincense']),
+            msg: 'The strange sighting may be looking for a strong smoke scent.'
+        }, {
+            completed: (r) => false,
+            msg: 'This step cannot be completed at this time.'
+        }]
+};
+export const captureUxie = {
+    hints: [{
+            completed: (r) => r.location.terrain === 'Bay',
+            msg: 'Odd sightings are coming from a nearby lake.'
+        }, {
+            completed: (r) => r.berryGrown >= 10,
+            msg: 'The strange sighting may enjoy berries.'
+        }, {
+            completed: (r) => r.raidRecord[1] >= 10,
+            msg: 'The strange sighting may be looking for strong trainers.'
+        }, {
+            completed: (r) => false,
+            msg: 'This step cannot be completed at this time.'
+        }, {
+            completed: (r) => false,
+            msg: 'This step cannot be completed at this time.'
+        }, {
+            completed: requireItem(['tm-Rollout', 'tm-Ancient Power', 'tm-Double Hit', 'tr-Mimic']),
+            msg: 'There are some moves that can cause a Pokemon to evolve.'
+        }, {
+            completed: (r) => false,
+            msg: 'This step cannot be completed at this time.'
         }]
 };
 //# sourceMappingURL=legendary-quests.js.map
