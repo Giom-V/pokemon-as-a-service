@@ -631,6 +631,9 @@ const ITEMS_BERRIES: BerryList = {
     growTime: 24, yield: {min: 3, max: 9},
   },
   chilan: BERRY_TYPE('Chilan Berry', 'Normal'),
+  wacan: BERRY_TYPE('Wacan Berry', 'Electric'),
+  passho: BERRY_TYPE('Passho Berry', 'Water'),
+  occa: BERRY_TYPE('Occa Berry', 'Fire'),
 }
 
 const ITEMS_FERTILIZER: ItemList = {
@@ -962,7 +965,7 @@ const ITEMS_BATTLE: ItemList = {
   }
 }
 
-const ITEMS_MOVES: ItemList = {
+const ITEMS_TMS: ItemList = {
   [TX('tm', 'Hyper Beam')]: {
     label: 'TM-000 Hyper Beam',
     category: 'tms',
@@ -1215,6 +1218,18 @@ const ITEMS_MOVES: ItemList = {
     buy: 0, sell: 15,
     battle: true, daycare: false,
   },
+  [TX('tm', 'Leaf Storm')]: {
+    label: 'TM-042 Leaf Storm',
+    category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
+  // [TX('tm', 'Close Combat')]: {
+  //   label: 'TM-042 Leaf Storm',
+  //   category: 'tms',
+  //   buy: 0, sell: 15,
+  //   battle: true, daycare: false,
+  // },
   [TX('tm', 'Smelling Salts')]: {
     label: 'TM-049 Smelling Salts',
     category: 'tms',
@@ -1305,6 +1320,9 @@ const ITEMS_MOVES: ItemList = {
     buy: 20, sell: 10,
     battle: true, daycare: false,
   },
+}
+
+const ITEMS_TRS: ItemList = {
   /* TRs */
   [TX('tr', 'String Shot')]: {
     label: 'TR-000 String Shot',
@@ -1588,6 +1606,12 @@ const ITEMS_MOVES: ItemList = {
     buy: 0, sell: 6,
     battle: true, daycare: false,
   },
+  [TX('tr', 'Rock Polish')]: {
+    label: 'TR-047 Rock Polish',
+    category: 'trs',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  }
   // 'tr-Endure': {
   //   label: 'TR-0XX Endure',
   //   category: 'trs',
@@ -1658,7 +1682,8 @@ export const ITEMS: ItemList = {
   ...ITEMS_BERRIES,
   ...ITEMS_FERTILIZER,
   ...ITEMS_BATTLE,
-  ...ITEMS_MOVES,
+  ...ITEMS_TMS,
+  ...ITEMS_TRS,
   ...ITEMS_KEY,
 }
 
