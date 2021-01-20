@@ -125,6 +125,9 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
     if (location.forecast === 'Thunderstorm' && location.terrain === 'Rural' && hoenn) {
       list.push(P.Electrike, P.Electrike)
     }
+    if (location.forecast === 'Thunderstorm' && sinnoh) {
+      list.push(P.Shinx, P.Shinx)
+    }
     if (location.forecast === 'Sandstorm' && johto) {
       list.push('potw-207', 'potw-207') // Gligar
     }
@@ -140,9 +143,14 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
     if (location.region === 'North America' && johto) {
       list.push('potw-204', 'potw-204') // Pineco
     }
-    if ((location.terrain === 'Bay' || location.terrain === 'Beach') && hoenn) {
-      list.push('potw-278', 'potw-278',
-        P.Spheal, P.Spheal) // Wingull
+    if (location.terrain === 'Bay' || location.terrain === 'Beach') {
+      if (hoenn) {
+        list.push(P.Wingull, P.Wingull,
+          P.Spheal, P.Spheal)
+      }
+      if (sinnoh) {
+        list.push(P.Buizel, P.Buizel)
+      }
     }
     if (location.terrain === 'Forest') {
       if (johto) {
@@ -298,6 +306,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
   if (now.getDay() === 5) {
     // Lapras are available with a greatball or ultraball on Fridays
     list.push(P.Lapras)
+    if (sinnoh) {
+      // list.push(P.Dri)
+    }
   }
   if (location) {
     const time = timeOfDay(spacetime(now, location.timezone))
@@ -345,6 +356,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
         }
         list.push(P.Beldum, P.Beldum)
       }
+      if (sinnoh) {
+        list.push(P.Luxio, P.Luxio)
+      }
     }
     if (location.forecast === 'Cloudy') {
       list.push('potw-055', 'potw-055') // Golduck
@@ -361,9 +375,14 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
     if (location.region === 'Mediterranean' && hoenn) {
       list.push(P.Corphish, P.Corphish)
     }
-    if (location.region === 'North America' && hoenn) {
-      list.push('potw-311', 'potw-311', // Plusle
-        P.Nincada, P.Nincada)
+    if (location.region === 'North America') {
+      if (hoenn) {
+        list.push(P.Plusle, P.Plusle,
+          P.Nincada, P.Nincada)
+      }
+      if (sinnoh) {
+        list.push(P.Pachirisu, P.Pachirisu)
+      }
     }
     if (location.region === 'North Europe' && hoenn) {
       list.push('potw-313', 'potw-313', // Volbeat
@@ -385,9 +404,14 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
     if (location.region === 'Asia') {
       list.push('potw-119', 'potw-119') // Seaking
     }
-    if ((location.terrain === 'Bay' || location.terrain === 'Beach') && hoenn) {
-      list.push('potw-279', 'potw-279',
-        P.Sealeo, P.Sealeo) // Pelipper
+    if (location.terrain === 'Bay' || location.terrain === 'Beach') {
+      if (hoenn) {
+        list.push(P.Pelipper, P.Pelipper,
+          P.Sealeo, P.Sealeo)
+      }
+      if (sinnoh) {
+        list.push(P.Floatzel, P.Floatzel)
+      }
     }
     if (location.terrain === 'Desert') {
       list.push('potw-028', 'potw-028') // Sandslash
@@ -564,6 +588,9 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
       list.push('potw-125', 'potw-125') // Electabuzz
       if (hoenn) {
         list.push(P.Metang, P.Metang)
+      }
+      if (sinnoh) {
+        list.push(P.Luxray, P.Luxray)
       }
     }
     if (location.region === 'Africa / Middle East' && hoenn) {
@@ -1118,7 +1145,7 @@ const ENCOUNTERS_DUSK = (user, _, location: Location) => {
   }
 }
 
-const ENCOUNTERS_QUICK = (user) => {
+function ENCOUNTERS_QUICK(user): Encounter {
   const hoenn =  enableRse(user)
   const list: BadgeId[] = [
     P.Electabuzz, P.Magmar, P.Tangela, P.Yanma, P.Lickitung, P.Aipom,
@@ -1127,6 +1154,12 @@ const ENCOUNTERS_QUICK = (user) => {
   ]
   if (hoenn) {
     list.push(P.Nosepass, P.Duskull, P.Roselia, P.Ralts, P.Snorunt)
+  }
+
+  return {
+    list,
+    shinyMultipler: 1.5,
+    guaranteedItem: nop,
   }
 }
 
@@ -1170,6 +1203,7 @@ export const ENCOUNTERS: EncounterTable = {
   nestball: ENCOUNTERS_NEST,
   netball: ENCOUNTERS_NET,
   duskball: ENCOUNTERS_DUSK,
+  quickball: ENCOUNTERS_QUICK,
   repeatball: (user) => {
     const validBadges = user.currentBadges.map(
       x => Badge.toSimpleString(x)

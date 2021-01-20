@@ -200,7 +200,7 @@ export const sinnoh: PokemonData = {
     species: 'Bibarel',
     gender: ['male', 'female'],
     type1: 'Normal', type2: 'Water',
-    pokedex: `With nerves of steel, nothing can perturb it. It is more agile and active than it appears.`,
+    pokedex: `It makes its nest by damming streams with bark and mud. It is known as an industrious worker.`,
     eggBase: 'potw-399', eggGroup: ['Water 1', 'Field'],
     hp: 79, attack: 85, defense: 60, spAttack: 55, spDefense: 60, speed: 71,
     move: ['Hyper Fang', 'Water Pulse'],
@@ -234,7 +234,7 @@ export const sinnoh: PokemonData = {
       'Bide', 'Mud-Slap', 'Snore', 'Endeavor', 'String Shot', 'Fury Cutter',
       'Screech', 'Sunny Day', 'Rain Dance', 'Swords Dance', 'Knock Off',
     ],
-  },/*
+  },
   'potw-403': {
     species: 'Shinx',
     gender: ['male', 'female'],
@@ -278,7 +278,7 @@ export const sinnoh: PokemonData = {
       'Shock Wave', 'Charge Beam', 'Thunder Wave', 'Fury Cutter', 'Swift',
       'Mud-Slap', 'Superpower', 'Quick Attack',
     ]
-  },*/
+  },
   'potw-406': {
     species: 'Budew',
     type1: 'Grass', type2: 'Poison',
@@ -518,7 +518,7 @@ export const sinnoh: PokemonData = {
       'Rain Dance', 'Sludge', 'Aerial Ace', 'Defog', 'Swift', 'Endeavor',
       'Mud-Slap', 'String Shot',
     ],
-  },*//*
+  },*/
   'potw-417': {
     species: 'Pachirisu', gender: ['male', 'female'],
     type1: 'Electric',
@@ -532,7 +532,7 @@ export const sinnoh: PokemonData = {
       'Thunder Wave', 'Thunder Punch', 'Mud-Slap', 'Rollout', 'Fake Tears',
       'Defense Curl',
     ]
-  },*//*
+  },
   'potw-418': {
     species: 'Buizel',
     type1: 'Water',
@@ -561,7 +561,7 @@ export const sinnoh: PokemonData = {
       'Rock Tomb', 'Ice Punch', 'Icy Wind', 'Mud-Slap', 'Fury Cutter', 'Dive',
       'Brine',
     ]
-  },*//*
+  },/*
   'potw-420': {
     species: 'Cherubi',
     type1: 'Grass',
@@ -632,7 +632,7 @@ export const sinnoh: PokemonData = {
       ['Thunder Punch', 'Ice Punch'],
       ['Facade', 'Fury Cutter', 'Tickle'],
     ],
-  },/*
+  },
   'potw-425': {
     species: 'Drifloon',
     type1: 'Ghost', type2: 'Flying',
@@ -663,7 +663,7 @@ export const sinnoh: PokemonData = {
       'Knock Off', 'Switcheroo', 'Swift', 'Mud-Slap', 'Rollout', 'Tailwind',
       'Hypnosis',
     ]
-  },*//*
+  },
   'potw-427': {
     species: 'Buneary',
     type1: 'Normal',
@@ -694,7 +694,7 @@ export const sinnoh: PokemonData = {
       'Thunder Wave', 'Swift', 'Mud-Slap', 'Endeavor', 'Fake Tears',
       'Double Hit', 'Switcheroo', 'Thunder Punch', 'Ice Punch', 'Fire Punch',
     ],
-  },*/
+  },
   'potw-429': {
     species: 'Mismagius',
     type1: 'Ghost',
@@ -742,7 +742,7 @@ export const sinnoh: PokemonData = {
       ['Brave Bird', 'Heat Wave'],
       ['Steel Wing', 'Haze'],
     ],
-  },/*
+  },
   'potw-431': {
     species: 'Glameow',
     type1: 'Normal',
@@ -771,7 +771,7 @@ export const sinnoh: PokemonData = {
       'Aerial Ace', 'Shadow Claw', 'Dream Eater', 'Fury Cutter', 'Knock Off',
       'Swift', 'Mud-Slap', 'Quick Attack', 'Fake Tears',
     ],
-  },*/
+  },
   'potw-433': {
     species: 'Chingling',
     type1: 'Psychic',
