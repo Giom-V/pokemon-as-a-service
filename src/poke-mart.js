@@ -151,6 +151,9 @@ class PokeMart extends PolymerElement {
       title: 'Berries',
       key: 'berry'
     }, {
+      title: 'Fertilizer',
+      key: 'fertilizer'
+    }, {
       title: 'Battle Items',
       key: 'battle'
     }, {
@@ -176,6 +179,9 @@ class PokeMart extends PolymerElement {
     }, {
       title: 'Berries',
       key: 'berry'
+    }, {
+      title: 'Fertilizer',
+      key: 'fertilizer'
     }, {
       title: 'Battle Items',
       key: 'battle'
