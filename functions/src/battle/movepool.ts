@@ -5,12 +5,20 @@ import { randomItem } from "../utils"
 import { MoveId } from "../type-move"
 import { Weathers } from "./weather"
 import { TerrainType, WeatherType } from "../locations-list"
+import { Type } from "../pokemon/types"
 
 type Movepool = {
   [name in MoveId]: Move
 }
 
-const nop = () => { return { msg: [] }}
+const nop = () => {
+  return newLog()
+}
+
+const noop = (input: MoveInput) => {
+  input.move.type = 'Status'
+  return newLog()
+}
 
 const Burn = (input: MoveInput, odds: number = 1) => {
   if (input.target.type1 !== 'Fire' && input.target.type2 !== 'Fire') {
@@ -415,8 +423,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Psychic',
+    onBeforeMove: noop,
     onAfterMove: (input) => BUFF_STAT(input.caster, input, 'speed', 2),
   },
   'Air Cutter': {
@@ -425,7 +433,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 2,
-    power: 0.75,
+    power: 0.9,
     type: 'Flying',
     onBeforeMove: nop,
     onAfterMove: nop
@@ -436,7 +444,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.85,
+    power: 0.9,
     type: 'Flying',
     onBeforeMove: nop,
     onAfterMove: (inp) => Flinch(inp, 0.25)
@@ -448,8 +456,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Psychic',
+    onBeforeMove: noop,
     onAfterMove: (input) => BUFF_STAT(input.caster, input, 'spDefense', 2),
   },
   'Ancient Power': {
@@ -553,8 +561,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Steel',
+    onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'speed', 2),
   },
   'Barrier': {
@@ -575,8 +583,9 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
+    type: 'Normal',
     onBeforeMove: ({caster, move}) => {
+      move.type = 'Status'
       if (caster.currentHp <= caster.totalHp / 2) {
         move.failed = true
       }
@@ -805,8 +814,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Fighting',
+    onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = newLog()
       log.push(BUFF_STAT(input.caster, input, 'attack'))
@@ -857,8 +866,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Psychic',
+    onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = newLog()
       log.push(BUFF_STAT(input.caster, input, 'spAttack'))
@@ -912,10 +921,10 @@ export const Movepool: Movepool = {
     }
   },
   Coil: {
-    name: 'Coil', type: 'Status',
+    name: 'Coil', type: 'Poison',
     attackKey: 'attack', defenseKey: 'defense',
     criticalHit: 0, accuracy: Infinity, power: 0,
-    onBeforeMove: nop,
+    onBeforeMove: noop,
     onAfterMove: (inp) => {
       // No accuracy stat
       const log = newLog()
@@ -964,8 +973,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Psychic',
+    onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = newLog()
       log.push(BUFF_STAT(input.caster, input, 'defense', 1))
@@ -1113,8 +1122,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Normal',
+    onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'defense')
   },
   'Defense Order': {
@@ -1124,8 +1133,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Bug',
+    onBeforeMove: noop,
     onAfterMove: (inp) => {
       const log = newLog()
       log.push(BUFF_STAT(inp.caster, inp, 'defense'))
@@ -1325,8 +1334,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Dragon',
+    onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = newLog()
       log.push(BUFF_STAT(input.caster, input, 'attack'))
@@ -1936,8 +1945,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Grass',
+    onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = newLog()
       log.push(BUFF_STAT(input.caster, input, 'attack', 1))
@@ -2016,8 +2025,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Ice',
+    onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = newLog()
       field.weather = {...Weathers.Snow}
@@ -2082,8 +2091,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Bug',
+    onBeforeMove: noop,
     onAfterMove: ({caster}) => {
       const log = logHeal(caster, caster.totalHp / 2)
       log.add(`${caster.species} healed itself`)
@@ -2160,8 +2169,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Dark',
+    onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'attack', 1)
   },
   Hurricane: {
@@ -2481,8 +2490,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Psychic',
+    onBeforeMove: noop,
     onAfterMove: ({field, prefix}) => {
       field.sides[prefix].lightscreen = 5
       const log = newLog()
@@ -2792,8 +2801,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 1,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Ground',
+    onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = newLog()
       field.mudSport = 5
@@ -2808,8 +2817,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Dark',
+    onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spAttack', 2),
   },
   'Nature Power': {
@@ -2819,7 +2828,7 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 1,
     power: 1,
-    type: 'Status',
+    type: 'Normal',
     onBeforeMove: (input) => {
       const log = newLog()
       const {field, move} = input
@@ -3178,9 +3187,9 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
+    type: 'Normal',
     priority: 4,
-    onBeforeMove: nop,
+    onBeforeMove: noop,
     onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, StatusMap.Protect,
         `${caster.species} shielded itself!`)
   },
@@ -3262,8 +3271,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Bug',
+    onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = newLog()
       log.push(BUFF_STAT(input.caster, input, 'spAttack', 1))
@@ -3344,8 +3353,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Water',
+    onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = newLog()
       field.weather = {...Weathers.Rain}
@@ -3371,8 +3380,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Psychic',
+    onBeforeMove: noop,
     onAfterMove: ({field, prefix}) => {
       field.sides[prefix].reflect = 5
       const log = newLog()
@@ -3455,8 +3464,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Rock',
+    onBeforeMove: noop,
     onAfterMove: (input) => BUFF_STAT(input.caster, input, 'speed', 2)
   },
   'Rock Slide': {
@@ -3506,8 +3515,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Steel',
+    onBeforeMove: noop,
     onAfterMove: (inp) => {
       // TODO Make this apply to all battlers on the field
       const log = newLog()
@@ -3540,8 +3549,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Psychic',
+    onBeforeMove: noop,
     onAfterMove: ({caster}) => {
       const log = newLog()
       APPLY_TEMP_STATUS(caster, StatusMap.Safeguard)
@@ -3556,8 +3565,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Ground',
+    onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = newLog()
       field.weather = {...Weathers.Sandstorm}
@@ -3583,8 +3592,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Normal',
+    onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -2),
   },
   Screech: {
@@ -3747,8 +3756,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Normal',
+    onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = newLog()
       log.push(BUFF_STAT(input.caster, input, 'defense', -1))
@@ -3989,8 +3998,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Normal',
+    onBeforeMove: noop,
     onAfterMove: () => {
       return { msg: ['Nothing happened'] } 
     }
@@ -4083,8 +4092,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Fire',
+    onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = newLog()
       field.weather = {...Weathers['Heat Wave']}
@@ -4204,10 +4213,10 @@ export const Movepool: Movepool = {
     onAfterMove: nop
   },
   Tailwind: {
-    name: 'Tailwind', type: 'Status',
+    name: 'Tailwind', type: 'Flying',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
-    onBeforeMove: nop,
+    onBeforeMove: noop,
     onAfterMove: ({caster, prefix, field}) => {
       const log = newLog()
       log.add(`${caster.species} kicked up a tailwind behind them.`)
@@ -4222,8 +4231,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Bug',
+    onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spAttack', 3),
   },
   'Take Down': {
@@ -4345,8 +4354,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Poison',
+    onBeforeMove: noop,
     onAfterMove: (inp) => {
       const {target} = inp
       const log = BUFF_STAT(target, inp, 'speed', -1)
@@ -4422,8 +4431,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Psychic',
+    onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = newLog()
       if (field.trickRoom) {
@@ -4619,8 +4628,8 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Status',
-    onBeforeMove: nop,
+    type: 'Normal',
+    onBeforeMove: noop,
     onAfterMove: ({caster}) => {
       const log = newLog()
       log.add(`${caster.species} spotted a wishing star`)

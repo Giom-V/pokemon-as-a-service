@@ -14,3 +14,14 @@ test('Generate img tag', t => {
     S.img(S.item('pokeball'))
   )
 })
+
+test('Get tm/tr correct with indirection', t => {
+  t.is(
+    'https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-tm-Grass.png?alt=media',
+    S.item('tm-Leaf Storm')
+  )
+  t.is(
+    'https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-tr-Electric.png?alt=media',
+    S.item('tr-Thunder Wave')
+  )
+})
