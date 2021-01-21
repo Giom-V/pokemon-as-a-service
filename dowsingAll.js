@@ -11,30 +11,28 @@ db.settings(settings);
 // --- Here are the constants ---
 const inactive = [
   // '3NyZMYjXK5Ac8kog7PY8', // potw-fossil-root          potw-345
-  'CWXPHVKgY492haZJmRn2', // potw-location-cave          potw-050
-  'GqkJ38ATL8BF4ltkTGEO', // potw-130-shiny          potw-130-shiny
-  'JvGTeoXoNDSEbdeLXtMh', // potw-encounter-fishing          potw-318
-  'LBxBYYI56CqpTYtFJQuJ', // potw-item-pokeball          pokeball
-  'NrE6ydUB0dPZYRDFhX7f', // potw-encounter-grass          potw-320
-  'O4oYJIx01zhJrPWB3cYQ', // potw-npc-haircutbros          undefined
-  'VNw9Pe9FCycMMTKxmjzK', // potw-encounter-egg          undefined
+  '9HTchuUuDADU19bxFXiZ', // potw-encounter-fishing          potw-339
+  'ApEjHU1VUzaNXmnfkEjN', // potw-item-yellowapricorn          moonball
+  'CqAbucvaKXgEh53ZDGfA', // potw-encounter-headbutt          potw-015
+  'GPpQ9FletFiaryPxjnNL', // potw-npc-steven          thunderstone
+  // 'GZejp1VvyFQ9jGAv2fTS', // potw-item-oddkeystone          potw-442
+  'Tejw16NLLfY1iD7rkYyb', // potw-encounter-rocksmash          potw-074
   // 'WI9IosSnGCAe5gEhXILJ', // potw-item-magnettrainpass          potw-113
-  'ZnXmxEmKogDgLcTXw3t1', // potw-encounter-rocksmash          potw-222
-  'cYZsMTCafkqM2Uungl7l', // potw-npc-radio          undefined
+  'aKLXEvdyES7sCudpu5A6', // potw-item-pokeball          pokeball
+  'dLtUNKihuJATzNe87leV', // potw-encounter-surfing          potw-339
+  'dhnbPIabe9cbhbsKChJy', // potw-npc-radio          undefined
   // 'fSdfNsOlqfUvVExJPYDJ', // potw-fossil-claw          potw-347
-  'filg9RDwI6B7dW3B8Tlx', // potw-item-blueapricorn          lureball
-  'g6an4oe3xnkz4XHvLYLT', // potw-encounter-surfing          potw-226
-  'jDNBaUzucmhc18rq4CF3', // potw-npc-steven          thunderstone
-  'unown-potw-123', // undefined          undefined
-  'unown-potw-124', // undefined          undefined
-  'unown-potw-125', // undefined          undefined
-  'usTGRyLZErZd0B533xke', // potw-encounter-headbutt          potw-012
+  'ioBlU5KXJgs88k6fnfak', // potw-encounter-egg          undefined
+  'mHaLMYcsWwNEiEDVnKKi', // potw-encounter-grass          potw-322
+  'p6DaK0hmUhimHM2VKoRA', // potw-location-cave          potw-075
+  'unown-potw-126', // undefined          undefined
+  'wNcFy6lsTbZ88rXxGrhw', // potw-npc-haircutbros          undefined
 ];
 
 const active = [
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-322', // Wailmer
+  encounter: 'potw-325', // spoink
 }, {
   badge: 'potw-encounter-fishing',
   // encounter: 'potw-116', // Horsea
