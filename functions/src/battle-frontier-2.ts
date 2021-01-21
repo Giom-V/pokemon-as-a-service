@@ -878,6 +878,9 @@ const BATTLE_RULES = {
       giftId: BLUE_ORB
     }]
   },
+  'Platnium Cup': {
+    PokemonSlots: 2,
+  },
   'Tiny Cup': {
     PokemonSlots: 1
   },

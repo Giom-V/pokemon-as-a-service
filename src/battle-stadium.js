@@ -135,6 +135,7 @@ class BattleStadium extends PolymerElement {
           <paper-radio-button name="Traditional">Traditional</paper-radio-button>
           <paper-radio-button name="Red Cup">Red Cup</paper-radio-button>
           <paper-radio-button name="Emerald Cup">Emerald Cup</paper-radio-button>
+          <paper-radio-button name="Platinum Cup">Platinum Cup</paper-radio-button>
           <paper-radio-button name="Tiny Cup">Tiny Cup</paper-radio-button>
         </paper-radio-group>
 
