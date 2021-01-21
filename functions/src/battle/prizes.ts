@@ -36,6 +36,11 @@ export const TYPE_RSE_BERRY: ItemId[] = [
   'oran', 'pecha', 'aspear', 'rawst', 'pecha', 'cheri', 'chesto', 'lum', 'sitrus', 'figy'
 ]
 
+export const TYPE_ELEMENTAL_BERRY: ItemId[] = [
+  'occa', 'passho', 'wacan', 'rindo', 'yache', 'chople',
+  'growthmulch',
+]
+
 export const TYPE_DPPT_HOLD: ItemId[] = [
   'scopelens', 'widelens', 'lifeorb'
 ]
@@ -64,7 +69,7 @@ export const TMS_RSE: ItemId[] = [
 ]
 
 export const TMS_DPPt: ItemId[] = [
-  'tm-Double Hit', 'tm-Stone Edge',
+  'tm-Double Hit', 'tm-Stone Edge', 'tm-Leaf Storm', 'tm-Close Combat'
 ]
 
 export const TRS_RB: ItemId[] = [
@@ -86,7 +91,7 @@ export const TRS_RSE: ItemId[] = [
 ]
 
 export const TRS_DPPt: ItemId[] = [
-  'tr-Nasty Plot', 'tr-Embargo', 'tr-Defog',
+  'tr-Nasty Plot', 'tr-Embargo', 'tr-Defog', 'tr-Rock Polish', 'tr-Acupressure'
 ]
 
 export const TREASURE: ItemId[] = [
@@ -104,7 +109,8 @@ export const RAIDS_2: ItemId[] = [
 
 export const DPP_EVOS: ItemId[] = [
   'reapercloth', 'tm-Rollout', 'tr-Mimic', 'tm-Double Hit', 'tm-Ancient Power',
-  'razorclaw', 'razorfang', 'duskstone', 'shinystone', 'ovalstone',
+  'razorclaw', 'razorfang', 'duskstone', 'shinystone', 'ovalstone', 'electirizer',
+  'protector', 'dubiousdisc', 'magmarizer',
 ]
 
 function winTier(tier: number) {
@@ -180,4 +186,10 @@ export const PRIZE_TIERS = [{
     ...TYPE_RSE_BERRY,
     'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
     ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD]
+}, {
+  wins: winTier(11),
+  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
+    ...TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
+    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD, ...TYPE_ELEMENTAL_BERRY]
 }]
