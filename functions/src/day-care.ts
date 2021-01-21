@@ -382,7 +382,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     throw new functions.https.HttpsError('invalid-argument',
       `Public day care requires 1 item, found ${species.length}`)
   }
-  if (species.length !== 2 && !isPrivate) {
+  if (species.length !== 2 && isPrivate) {
     throw new functions.https.HttpsError('invalid-argument',
       `Public day care requires 2 items, found ${species.length}`)
   }
