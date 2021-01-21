@@ -86,44 +86,44 @@ export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
 // 1-3*
 export const regionBoss: {[key in RegionType]: RaidBoss[]} = {
   'North America': [{
-    species: Pokemon(P.Breloom, {var: 1})
+    species: Pokemon(P.Butterfree, {var: 2})
   }, {
-    species: Pokemon(P.Camerupt, {var: 1})
+    species: Pokemon(P.Beedrill, {var: 2})
   }],
   'South America': [{
-    species: Pokemon(P.Shuckle, {var: 1})
+    species: Pokemon(P.Arbok, {var: 2})
   }, {
-    species: Pokemon(P.Ariados, {var: 1})
+    species: Pokemon(P.Venomoth, {var: 2})
   }],
   'North Europe': [{
-    species: Pokemon(P.Mr_Mime, {var: 1})
+    species: Pokemon(P.Golem, {var: 2})
   }, {
-    species: Pokemon(P.Sandslash, {var: 1})
+    species: Pokemon(P.Cacturne, {var: 2})
   }],
   'Mediterranean': [{
-    species: Pokemon(P.Kingler, {var: 1})
+    species: Pokemon(P.Cloyster, {var: 2})
   }, {
-    species: Pokemon(P.Poliwrath, {var: 1})
+    species: Pokemon(P.Relicanth, {var: 2})
   }],
   'Africa / Middle East': [{
-    species: Pokemon(P.Arbok, {var: 1})
+    species: Pokemon(P.Dodrio, {var: 2})
   }, {
-    species: Pokemon(P.Fearow, {var: 1})
+    species: Pokemon(P.Houndoom, {var: 2})
   }],
   'Asia': [{
-    species: Pokemon(P.Goldeen, {var: 1})
+    species: Pokemon(P.Primeape, {var: 2})
   }, {
-    species: Pokemon(P.Meowth, {var: 1})
+    species: Pokemon(P.Alakazam, {var: 2})
   }],
   'Pacific Islands': [{
-    species: Pokemon(P.Mantine, {var: 1})
+    species: Pokemon(P.Kingdra, {var: 2})
   }, {
-    species: Pokemon(P.Gyarados, {var: 2})
+    species: Pokemon(P.Camerupt, {var: 2})
   }],
   'Australia / New Zealand': [{
-    species: Pokemon(P.Kangaskhan, {var: 1})
+    species: Pokemon(P.Quagsire, {var: 2})
   }, {
-    species: Pokemon(P.Kangaskhan, {var: 2})
+    species: Pokemon(P.Muk, {var: 2})
   }],
 }
 
