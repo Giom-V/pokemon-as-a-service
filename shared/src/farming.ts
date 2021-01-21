@@ -62,11 +62,11 @@ const feritilizerPokemon: FertilizerEncounters = {
   oran: [],
   miracleseed: [P.Bulbasaur], // For testing purposes
   growthmulch: [
-    P.Starly, /* P.Kricketot,*/ P.Roselia, /* P.Burmy */, P.Wurmple,
-    /*P.Combee,*/ /*P.Pachirisu,*/ /*P.Cherubi,*/ P.Tangela,
+    P.Starly, P.Kricketot, P.Roselia, /* P.Burmy */, P.Wurmple,
+    /*P.Combee,*/ P.Pachirisu, P.Cherubi, P.Tangela,
   ],
   dampmulch: [
-    P.Psyduck, /*P.Buizel,*/ /*P.Shellos,*/ P.Goldeen, P.Barboach,
+    P.Psyduck, P.Buizel, /*P.Shellos,*/ P.Goldeen, P.Barboach,
     P.Wooper, P.Wingull, P.Marill, P.Remoraid, P.Tentacool, P.Mantyke,
   ],
   stablemulch: [
