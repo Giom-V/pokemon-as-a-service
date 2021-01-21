@@ -119,6 +119,11 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
     if (time === 'Night') {
       list.push(P.Zubat)
     }
+    if (location.forecast === 'Heat Wave') {
+      if (sinnoh) {
+        list.push(P.Cherubi, P.Cherubi)
+      }
+    }
     if (location.forecast === 'Rain' && hoenn) {
       list.push(P.Lotad, P.Lotad)
     }
@@ -191,13 +196,21 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
         list.push('potw-287', 'potw-287') // Slakoth
       }
     }
-    if (location.terrain === 'Rural' && hoenn) {
-      list.push('potw-261', 'potw-261') // Poochyena
+    if (location.terrain === 'Rural') {
+      if (hoenn) {
+        list.push('potw-261', 'potw-261') // Poochyena
+      }
+      if (sinnoh) {
+        list.push(P.Buneary, P.Buneary)
+      }
     }
     if (location.terrain === 'Urban') {
       list.push('potw-088', 'potw-088') // Grimer
       if (hoenn) {
         list.push('potw-293', 'potw-293') // Whismur
+      }
+      if (sinnoh) {
+        list.push(P.Glameow, P.Glameow)
       }
     }
     if (location.mossyRock && sinnoh) {
@@ -307,7 +320,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
     // Lapras are available with a greatball or ultraball on Fridays
     list.push(P.Lapras)
     if (sinnoh) {
-      // list.push(P.Dri)
+      list.push(P.Drifloon)
     }
   }
   if (location) {
@@ -447,12 +460,19 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
     if (location.terrain === 'Rainforest' && hoenn) {
       list.push('potw-288', 'potw-288') // Vigoroth
     }
-    if (location.terrain === 'Rural' && hoenn) {
-      list.push('potw-262', 'potw-262') // Mightyena
+    if (location.terrain === 'Rural') {
+      if (hoenn) {
+        list.push('potw-262', 'potw-262') // Mightyena
+      }
     }
-    if (location.terrain === 'Urban' && hoenn) {
-      list.push('potw-294', 'potw-294', // Loudred
-        P.Gulpin, P.Gulpin)
+    if (location.terrain === 'Urban') {
+      if (hoenn) {
+        list.push(P.Loudred, P.Loudred,
+          P.Gulpin, P.Gulpin)
+      }
+      if (sinnoh) {
+        list.push(P.Purugly, P.Purugly)
+      }
     }
     if (location.mossyRock && sinnoh) {
       list.push(P.Grotle, P.Grotle)
@@ -557,11 +577,19 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
   if (now.getDay() === 5) {
     // Lapras are available with a greatball or ultraball on Fridays
     list.push('potw-131')
+    if (sinnoh) {
+      list.push(P.Drifblim)
+    }
   }
   if (location) {
     const nowSeason = season(location, now)
     if (nowSeason === 'Winter') {
       list.push('potw-225') // Delibird
+    }
+    if (location.forecast === 'Cloudy') {
+      if (sinnoh) {
+        list.push(`${P.Cherrim}-overcast` as BadgeId, `${P.Cherrim}-overcast` as BadgeId)
+      }
     }
     if (location.forecast === 'Diamond Dust') {
       list.push('potw-132', 'potw-132') // Ditto
@@ -571,6 +599,9 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
     }
     if (location.forecast === 'Heat Wave') {
       list.push('potw-126', 'potw-126') // Magmar
+      if (sinnoh) {
+        list.push(`${P.Cherrim}-sunshine` as BadgeId, `${P.Cherrim}-sunshine` as BadgeId)
+      }
     }
     if (location.forecast === 'Rain' && hoenn) {
       list.push(P.Lombre, P.Lombre)

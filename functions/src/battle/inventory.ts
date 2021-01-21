@@ -239,6 +239,48 @@ export const Inventory: Inventory = {
     onCasterMove: nop,
     onTurnEnd: nop
   },
+  occa: {
+    name: 'Occa Berry',
+    onBattleStart: nop,
+    onTargetMove: halvingBerry('Fire', 'Occa Berry'),
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  passho: {
+    name: 'Passho Berry',
+    onBattleStart: nop,
+    onTargetMove: halvingBerry('Water', 'Passho Berry'),
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  wacan: {
+    name: 'Wacan Berry',
+    onBattleStart: nop,
+    onTargetMove: halvingBerry('Electric', 'Wacan Berry'),
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  rindo: {
+    name: 'Rindo Berry',
+    onBattleStart: nop,
+    onTargetMove: halvingBerry('Grass', 'Rindo Berry'),
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  yache: {
+    name: 'Yache Berry',
+    onBattleStart: nop,
+    onTargetMove: halvingBerry('Ice', 'Yache Berry'),
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  chople: {
+    name: 'Chople Berry',
+    onBattleStart: nop,
+    onTargetMove: halvingBerry('Fighting', 'Chople Berry'),
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
   oran: {
     name: 'Oran Berry',
     onTurnEnd: (caster) => {
@@ -498,9 +540,9 @@ export const Inventory: Inventory = {
   lifeorb: {
     name: 'Life Orb',
     onCasterMove: (caster, _, move) => {
+      if (getCondition(caster, 'Raid')) return newLog()
       move.power *= 1.3
-      caster.currentHp -= caster.totalHp / 10
-      return { msg: [] }
+      return logDamage(caster, caster.totalHp / 10)
     },
     onBattleStart: nop,
     onTargetMove: nop,
@@ -882,6 +924,9 @@ export const Inventory: Inventory = {
   flameorb: {
     name: 'Flame Orb',
     onTurnEnd: (caster) => {
+      if (caster.type1 === 'Fire' || caster.type2 === 'Fire') {
+        return newLog()
+      }
       if (!caster.status) {
         return APPLY_STATUS(caster, StatusMap.Burn, `${caster.species} burned themselves!`)
       }
@@ -894,6 +939,10 @@ export const Inventory: Inventory = {
   toxicorb: {
     name: 'Toxic Orb',
     onTurnEnd: (caster) => {
+      if (caster.type1 === 'Poison' || caster.type1 === 'Steel' ||
+          caster.type2 === 'Poison' || caster.type2 === 'Steel') {
+            return newLog()
+      }
       if (!caster.status) {
         return APPLY_STATUS(caster, StatusMap.Poison, `${caster.species} poisoned themselves!`)
       }

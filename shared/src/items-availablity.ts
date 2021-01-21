@@ -20,7 +20,7 @@ export interface Availability {
 
 const friendshipList: P.BadgeId[] = [
   P.Golbat, P.Chansey, P.Eevee, P.Pichu, P.Cleffa, P.Igglybuff, P.Togepi,
-  P.Azurill, P.Budew, P.Chingling, P.Munchlax,
+  P.Azurill, P.Budew, P.Chingling, P.Munchlax, P.Buneary,
 ]
 
 const friendshipPokemon: EvolutionMap = {
@@ -66,6 +66,9 @@ const friendshipPokemon: EvolutionMap = {
         badge: P.Budew, // Kinda hacky
       }
     }
+  },
+  [P.Buneary]: {
+    badge: P.Lopunny,
   },
   [P.Chingling]: (hours) => {
     if (hours > 6 && hours < 18) {

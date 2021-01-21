@@ -634,13 +634,16 @@ const ITEMS_BERRIES: BerryList = {
   wacan: BERRY_TYPE('Wacan Berry', 'Electric'),
   passho: BERRY_TYPE('Passho Berry', 'Water'),
   occa: BERRY_TYPE('Occa Berry', 'Fire'),
+  rindo: BERRY_TYPE('Rindo Berry', 'Grass'),
+  yache: BERRY_TYPE('Yache Berry', 'Ice'),
+  chople: BERRY_TYPE('Chople Berry', 'Fighting'),
 }
 
 const ITEMS_FERTILIZER: ItemList = {
   growthmulch: {
     label: 'Growth Mulch', category: 'fertilizer',
     description: 'A mulch that decreases growth time and yield',
-    buy: 0, sell: 0,
+    buy: 3, sell: 1,
     battle: false, daycare: false,
   },
   dampmulch: {
@@ -1224,12 +1227,12 @@ const ITEMS_TMS: ItemList = {
     buy: 0, sell: 15,
     battle: true, daycare: false,
   },
-  // [TX('tm', 'Close Combat')]: {
-  //   label: 'TM-042 Leaf Storm',
-  //   category: 'tms',
-  //   buy: 0, sell: 15,
-  //   battle: true, daycare: false,
-  // },
+  [TX('tm', 'Close Combat')]: {
+    label: 'TM-043 Close Combat',
+    category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
   [TX('tm', 'Smelling Salts')]: {
     label: 'TM-049 Smelling Salts',
     category: 'tms',
@@ -1611,7 +1614,13 @@ const ITEMS_TRS: ItemList = {
     category: 'trs',
     buy: 0, sell: 6,
     battle: true, daycare: false,
-  }
+  },
+  [TX('tr', 'Acupressure')]: {
+    label: 'TR-048 Acupressure',
+    category: 'trs',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
   // 'tr-Endure': {
   //   label: 'TR-0XX Endure',
   //   category: 'trs',

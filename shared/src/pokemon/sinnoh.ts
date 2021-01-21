@@ -561,7 +561,7 @@ export const sinnoh: PokemonData = {
       'Rock Tomb', 'Ice Punch', 'Icy Wind', 'Mud-Slap', 'Fury Cutter', 'Dive',
       'Brine',
     ]
-  },/*
+  },
   'potw-420': {
     species: 'Cherubi',
     type1: 'Grass',
@@ -586,7 +586,7 @@ export const sinnoh: PokemonData = {
       'Growth', 'Sunny Day', 'Solar Beam', 'Mega Drain', 'Safeguard',
       'Swords Dance', 'Rollout', 'Tickle', 'Nature Power', 'Grass Whistle',
     ],
-  },*//*
+  },/*
   'potw-422': {
     species: 'Shellos', forms: ['westsea', 'eastsea'],
     type1: 'Water',
