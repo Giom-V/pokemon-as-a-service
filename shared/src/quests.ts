@@ -14,6 +14,7 @@ export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
 export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
 export const CATCH_CHARM_RSE = 'vJHZReab8dpsCgz6ixJy'
+export const CATCH_CHARM_DPPT = 'drIVxbAeXnuVuWCYWTf5'
 
 export interface Quest {
   docId: string
@@ -214,6 +215,11 @@ export const POKEDEX_QUESTS: Quest[] = [{
   badge: 'potw-item-catchingcharm-rse',
   title: 'Hoenn Catching Charm',
   hint: ['Professor Birch will award you this charm when you catch 54 or more Pokemon from Hoenn.']
+}, {
+  docId: CATCH_CHARM_DPPT,
+  badge: 'potw-item-catchingcharm-dppt',
+  title: 'Sinnoh Catching Charm',
+  hint: ['Professor Rowan will award you this charm when you catch 43 or more Pokemon from Hoenn.']
 }, {
   docId: SHINY_CHARM,
   badge: 'potw-item-shinycharm',
