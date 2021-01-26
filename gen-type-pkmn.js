@@ -1,5 +1,5 @@
 /**
- * @fileoverview Description of this file.
+ * @fileoverview Generator for Pokemon constants
  */
 const {Badge} = require('./functions/lib/badge')
 const validBadges = [
@@ -46,6 +46,9 @@ const validBadges = [
     'potw-438', 'potw-439', 'potw-463',
     'potw-442', 'potw-477', 'potw-466', 'potw-464', 'potw-467', 'potw-474',
     'potw-470', 'potw-471', 'potw-462', 'potw-476', 'potw-475', 'potw-478',
+    'potw-480', 'potw-481', 'potw-482',
+    'potw-420', 'potw-421',  'potw-425', 'potw-426', 'potw-427', 'potw-428',
+    'potw-431', 'potw-432',
   ]
   for (let i = 1; i <= 419; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)

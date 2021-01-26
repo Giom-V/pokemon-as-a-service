@@ -1086,6 +1086,7 @@ class BattleRaids extends PolymerElement {
         ...RB.regionBoss["Pacific Islands"],
         ...RB.regionBoss["South America"],
       ])}
+      <br>
       <strong>Weather (3-4*) (Changes fourth week of each month)</strong><br>
       ${bossList([
         ...RB.forecastBoss.Cloudy,
