@@ -79,7 +79,7 @@ export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
     species: Pokemon(P.Pidgeot, {var: 2})
   }],
   'Night': [{
-    species: Pokemon(P.Raticate, {var: 2})
+    species: Pokemon(P.Golbat, {var: 2})
   }]
 }
 
@@ -130,49 +130,49 @@ export const regionBoss: {[key in RegionType]: RaidBoss[]} = {
 // 3-4*
 export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
   Cloudy: [{
-    species: Pokemon(P.Swellow, {var: 1})
+    species: Pokemon(P.Banette, {var: 2})
   }, {
-    species: Pokemon(P.Volbeat, {var: 1})
+    species: Pokemon(P.Farfetchd, {var: 2})
   }],
   'Diamond Dust': [{
-    species: Pokemon(P.Sneasel, {var: 1}),
+    species: Pokemon(P.Jynx, {var: 2}),
   }, {
-    species: Pokemon(P.Castform_Snowy, {var: 1})
+    species: Pokemon(P.Milotic, {var: 2})
   }],
   Fog: [{
-    species: Pokemon(P.Hypno, {var: 1})
+    species: Pokemon(P.Grumpig, {var: 2})
   }, {
-    species: Pokemon(P.Kadabra, {var: 1})
+    species: Pokemon(P.Mawile, {var: 2})
   }],
   'Heat Wave': [{
-    species: Pokemon(P.Castform_Sunny, {var: 1})
+    species: Pokemon(P.Rapidash, {var: 2})
   }, {
-    species: Pokemon(P.Magmar, {var: 1})
+    species: Pokemon(P.Tropius, {var: 2})
   }],
   Rain: [{
-    species: Pokemon(P.Mightyena, {var: 1})
+    species: Pokemon(P.Pelipper, {var: 2})
   }, {
-    species: Pokemon(P.Xatu, {var: 1})
+    species: Pokemon(P.Masquerain, {var: 2})
   }],
   Sandstorm: [{
-    species: Pokemon(P.Graveler, {var: 1})
+    species: Pokemon(P.Nidoqueen, {var: 2})
   }, {
-    species: Pokemon(P.Sudowoodo, {var: 1})
+    species: Pokemon(P.Nidoking, {var: 2})
   }],
   Snow: [{
-    species: Pokemon(P.Sneasel, {var: 1})
+    species: Pokemon(P.Jynx, {var: 2})
   }, {
-    species: Pokemon(P.Castform_Snowy, {var: 1})
+    species: Pokemon(P.Milotic, {var: 2})
   }],
   Thunderstorm: [{
-    species: Pokemon(P.Magneton, {var: 1})
+    species: Pokemon(P.Plusle, {var: 2})
   }, {
-    species: Pokemon(P.Nosepass, {var: 1})
+    species: Pokemon(P.Minun, {var: 2})
   }],
   Sunny: [{
-    species: Pokemon(P.Ninetales, {var: 2})
+    species: Pokemon(P.Tauros, {var: 2})
   }, {
-    species: Pokemon(P.Lickitung, {var: 1})
+    species: Pokemon(P.Miltank, {var: 2})
   }]
 }
 
