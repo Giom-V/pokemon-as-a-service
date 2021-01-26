@@ -163,7 +163,7 @@ export function getTotalPlots(berryPlots: number = 0) {
 }
 
 export function getNextPlotCost(berryPlots: number = 0) {
-  return 50 * Math.pow(2, berryPlots + 1)
+  return 50 * Math.pow(2, berryPlots)
 }
 
 export function getHarvestTime(berry: ItemId, harvestTime: number, fertilizer: ItemId = 'oran') {
@@ -208,7 +208,7 @@ export function getYield(berry: Berry, fertilizer: ItemId = 'oran') {
 
 // =1/A2*POW(2,(A2-10)/10)
 export function encounterRate(berryPlots: number = 1) {
-  return Math.pow(2, (berryPlots - 20) / 20)
+  return Math.pow(2, (berryPlots - 20) / 20) / 5
 }
 
 export function randomVariant(pkmn: PokemonDoc) {
