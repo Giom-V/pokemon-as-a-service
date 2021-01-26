@@ -13,6 +13,7 @@ import './shared-styles.js';
 import * as Sprite from './sprites.js';
 import { ITEMS } from './items-list.js'
 import {getNextPlotCost, getTotalPlots, isBerryHarvestable} from './farming'
+import { Badge } from './badge.js';
 
 class MyFarm extends PolymerElement {
   static get template() {
@@ -48,6 +49,7 @@ class MyFarm extends PolymerElement {
           margin-bottom: 24px;
           padding-left: 4px;
           padding-top: 4px;
+          text-align: center;
         }
       </style>
 
@@ -98,6 +100,12 @@ class MyFarm extends PolymerElement {
             </template>
             <template is="dom-if" if="{{!item.ready}}">
               <img src="{{item.sprite}}" style="opacity:0.7" />
+              <template is="dom-if" if="{{item.canFertilize}}">
+                <br>
+                <paper-button raised data-index="{{index}}" on-tap="fertilize">
+                  Add Fertilizer
+                </paper-button>
+              </template>
             </template>
           </template>
         </div>
@@ -132,6 +140,7 @@ class MyFarm extends PolymerElement {
             berry,
             sprite: Sprite.item(berry),
             fertilizer,
+            canFertilize: fertilizer === undefined,
             empty: false,
             ready: isBerryHarvestable(berry, harvest, fertilizer),
           })
@@ -166,20 +175,24 @@ class MyFarm extends PolymerElement {
     }
   }
 
-  plant(ev) {
-    console.log(ev)
+  parseEvent(ev) {
     let button, index
     for (let i = 0; i < ev.path.length; i++) {
-      if (ev.path[i].dataIndex) {
+      if (ev.path[i].dataIndex !== undefined) {
         button = ev.path[i]
         index = ev.path[i].dataIndex
       }
     }
-    if (!button) {
+    if (button === undefined) {
       // Hacky error message
-      alert('Not able to find the button')
+      throw new Error('Cannot find button nor index from', ev)
     }
-    console.log(index)
+    return {button, index}
+  }
+
+  plant(ev) {
+    const {button, index} = this.parseEvent(ev)
+    button.disabled = true
     this.$['items'].filter('berry')
     this.$['items'].openDialog()
     this.$['items'].onConfirm = async (berry) => {
@@ -200,26 +213,47 @@ class MyFarm extends PolymerElement {
     }
   }
 
-  async harvest(ev) {
-    let button, index
-    for (let i = 0; i < ev.path.length; i++) {
-      if (ev.path[i].dataIndex) {
-        button = ev.path[i]
-        index = ev.path[i].dataIndex
+  fertilize(ev) {
+    const {button, index} = this.parseEvent(ev)
+    button.disabled = true
+    this.$['items'].filter('fertilizer')
+    this.$['items'].openDialog()
+    this.$['items'].onConfirm = async (fertilizer) => {
+      if (fertilizer) {
+        console.log(`Fertilize ${fertilizer} in plot ${index}`)
+        button.disabled = true
+        try {
+          await firebase.functions().httpsCallable('berry_fertilize')({
+            fertilizer,
+            index
+          })
+        } catch (e) {
+          alert(e)
+        } finally {
+          button.disabled = false
+        }
       }
     }
-    if (!button) {
-      // Hacky error message
-      alert('Not able to find the button')
-    }
+  }
+
+  async harvest(ev) {
+    const {button, index} = this.parseEvent(ev)
     button.disabled = true
     try {
       const res = await firebase.functions().httpsCallable('berry_harvest')({ index })
-      if (res.data.weed) {
-        alert(`Received ${res.data.berryYield} ${res.data.berry} berries and one ${res.data.weed}.`)
-      } else {
-        alert(`Received ${res.data.berryYield} ${res.data.berry} berries.`)
+      const {badge, berry, berryYield, weed} = res.data
+      document.getElementById('quest-dialog-head').innerText = `You plucked some ${berry} berries`
+      let msg = `You received <b>${berryYield} ${berry}</b> berries from the plot. `
+      if (weed) {
+        msg += `There were some weeds growing. You pulled them out and obtained a <b>${weed}</b>. `
       }
+      if (badge) {
+        const label = Badge.toLabel(badge)
+        msg += `A wild ${label} was attracted to the berries. It's decided to stay with you.
+          <br><br><img src="${Sprite.pkmn(badge)}" />`
+      }
+      document.getElementById('quest-dialog-details').innerHTML = msg
+      document.getElementById('quest-dialog').open()
     } catch (e) {
       alert(e)
     } finally {
