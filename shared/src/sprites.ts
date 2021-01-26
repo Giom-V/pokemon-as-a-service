@@ -11,17 +11,25 @@ export const EGG = 'https://firebasestorage.googleapis.com/v0/b/' +
 
 export function item(item: ItemId): string {
   const sprite = (() => {
-    if (item.startsWith('tm-')) {
+    if (item?.startsWith('tm-')) {
       // Lookup type
       // tm-Leaf Storm
       //    ^^^^^^^^^^
+      if (!MoveTypeMap[item.substr(3)]) {
+        console.error(`${item} DNE`)
+        return `tm-Normal`
+      }
       const {type} = MoveTypeMap[item.substr(3)]
       return `tm-${type}`
     }
-    if (item.startsWith('tr-')) {
+    if (item?.startsWith('tr-')) {
       // Lookup type
       // tr-Rock Polish
       //    ^^^^^^^^^^^
+      if (!MoveTypeMap[item.substr(3)]) {
+        console.error(`${item} DNE`)
+        return `tr-Normal`
+      }
       const {type} = MoveTypeMap[item.substr(3)]
       return `tr-${type}`
     }
