@@ -167,7 +167,7 @@ class MyBag extends PolymerElement {
         const url = Sprite.item(key)
         htmlOuts[category] += `<div id="item-${key}" class="item" title="${label}">` +
           `<img id="item-icon-${id}" class="item-icon" src="${url}" alt="${label}" />` +
-          `x${value}</div>`;
+          `x${value.toLocaleString()}</div>`;
       } else if (ITEMS[key]) {
         const category = ITEMS[key].category
         const {label, description} = ITEMS[key]
@@ -175,7 +175,8 @@ class MyBag extends PolymerElement {
         if (!category) continue
         htmlOuts[category] += `<div id="item-${key}" class="item" title="${label}">
           <img id="item-icon-${id}" class="item-icon" src="#" alt="${label}" />
-          x${value} <small>${label} ${description ? `- ${description}` : ''}</small>
+          x${value.toLocaleString()} <small>${label} ${description ? `- ${description}` : ''}
+          </small>
         </div>`;
 
         const url = Sprite.item(key)
@@ -291,7 +292,7 @@ class MyBag extends PolymerElement {
         'tm-Double Hit',
       ].forEach(item => {
         try {
-          const selector = item.split(' ')[0] // "Ancient Power" to "Ancient"
+          const selector = item.replace(' ', '-') // "Ancient Power" to "Ancient-Power"
           this.$['items-tms'].querySelector(`#item-icon-${selector}`).style.cursor = 'pointer'
           this.$['items-tms'].querySelector(`#item-icon-${selector}`).onclick = () => {
             handleDialog(item)
@@ -301,6 +302,10 @@ class MyBag extends PolymerElement {
 
       [
         'tr-Mimic',
+        'tr-Sunny Day',
+        'tr-Rain Dance',
+        'tr-Hail',
+        'tr-Defog',
       ].forEach(item => {
         try {
           this.$['items-trs'].querySelector(`#item-icon-${item}`).style.cursor = 'pointer'

@@ -99,7 +99,7 @@ class PokeMart extends PolymerElement {
         this.$.bag.innerHTML +=
           `<span>
             <img src="${Sprite.item(key)}" title="${key}" alt="${key}"/>
-            <small>x${count}</small>&emsp;
+            <small>x${count.toLocaleString()}</small>&emsp;
           </span>`
       }
     })

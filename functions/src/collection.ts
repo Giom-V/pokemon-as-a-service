@@ -419,16 +419,19 @@ exports.release = functions.https.onCall(async (data, context) => {
       }
     } else {
       // Create a Map of your items and their counts
-      const itemMap = new Map()
+      const itemMap: Map<string, number> = new Map()
       receivedItems.forEach(item => itemMap.has(item)
           ? itemMap.set(item, itemMap.get(item) + 1) : itemMap.set(item, 1)
       )
+      const cPokeball = itemMap.get('pokeball') || 0
+      const cGreatball = itemMap.get('pokeball') || 0
+      const cUltraball = itemMap.get('pokeball') || 0
       return {
         html: `You thanked your Pokemon and let them move along.
           As you stared off into the sunset, you found some treasure bag.<br><br>
-          ${Sprite.img(Sprite.item('pokeball'))} x${itemMap.get('pokeball') || 0}<br>
-          ${Sprite.img(Sprite.item('greatball'))} x${itemMap.get('greatball') || 0}<br>
-          ${Sprite.img(Sprite.item('ultraball'))} x${itemMap.get('ultraball') || 0}`,
+          ${Sprite.img(Sprite.item('pokeball'))} x${cPokeball.toLocaleString()}<br>
+          ${Sprite.img(Sprite.item('greatball'))} x${cGreatball.toLocaleString()}<br>
+          ${Sprite.img(Sprite.item('ultraball'))} x${cUltraball.toLocaleString()}`,
         itemMap: {
           pokeball: itemMap.get('pokeball'),
           greatball: itemMap.get('greatball'),
