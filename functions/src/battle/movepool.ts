@@ -1548,11 +1548,9 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1,
+    power: 0,
     type: 'Normal',
     onBeforeMove: ({caster, target, move}) => {
-      // Reset power
-      move.power = 0
       if (getCondition(target, 'Raid')) {
         move.failed = true
       }

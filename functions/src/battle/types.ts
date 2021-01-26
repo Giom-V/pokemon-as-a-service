@@ -1,6 +1,7 @@
 import { Type, PokemonDoc } from "../pokemon/types"
 import { WeatherEvent } from "./weather"
 import { TerrainType } from "../locations-list"
+import { getCondition } from "./movepool"
 
 export interface Pokemon extends PokemonDoc {
   badge: string
@@ -69,6 +70,7 @@ export interface Move {
   failed?: boolean // Set `failed` to true if move will fail somehow
   sound?: boolean // Use with 'Throat Chop' or sound spray
   priority?: number // Can move faster
+  contact?: boolean
   onBeforeMove: (input: MoveInput) => Log
   onAfterMove: (input: MoveInput) => Log
 }
@@ -178,6 +180,7 @@ export const newLog = () => {
 export const logDamage = (target: Pokemon, damage: number) => {
   const log = newLog()
   if (target.fainted) return log // Don't beat a dead horse
+  if (getCondition(target, 'Protect')) return log // Can't deal damage while protected
   const hpCurrent = Math.floor(target.currentHp)
   target.currentHp = Math.min(Math.max(Math.floor(target.currentHp - damage), 0), target.totalHp)
   log.add(`${target.species}: ${hpCurrent} -> ${target.currentHp}`)
