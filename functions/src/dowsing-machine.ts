@@ -560,21 +560,27 @@ async function runRadioQuiz(hiddenItem: string) {
   }
 }
 
-exports.quest_donate = functions.https.onCall(async (data, context) => {
+interface QuestDonateParams {
+  donations: number
+  anonymous?: boolean
+}
+
+exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, context) => {
   const userId = context.auth.uid
-  const {donations} = data
+  const {donations, anonymous} = data
   if (!Number.isInteger(donations) || donations <= 0) {
     throw new functions.https.HttpsError('invalid-argument', 'Do not do this please')
   }
 
   const quest = GLOBAL_QUESTS[0]
   const {dbKey} = quest
+  const leaderboard = `${dbKey}-list`
 
   // Get our global counter
-  const total = await db.runTransaction(async transaction => {
+  const res = await db.runTransaction(async transaction => {
     const globalDoc = await transaction.get(db.collection('test').doc('global'))
     const user = await transaction.get(db.collection('users').doc(userId))
-    const {items} = user.data()
+    const {ldap, items} = user.data()
     if (items.pokeball < donations) {
       throw new functions.https.HttpsError('invalid-argument', 'You are donating too much')
     }
@@ -587,13 +593,21 @@ exports.quest_donate = functions.https.onCall(async (data, context) => {
     items.pokeball -= toDonate
     current += toDonate
     transaction.update(globalDoc.ref, {[dbKey]: current})
+    let list = globalDoc.data()[leaderboard]
+    if (!list) {
+      list = []
+    }
+    if (anonymous) {
+      list.push(`Anonymous - ${toDonate}`)
+    } else {
+      list.push(`${ldap} - ${toDonate}`)
+    }
+    transaction.update(globalDoc.ref, {[leaderboard]: list})
     transaction.update(user.ref, {items})
-    return current
+    return {current, list}
   })
 
-  return {
-    total
-  }
+  return res
 })
 
 exports.trainer_list = functions.https.onRequest(async (request, response) => {

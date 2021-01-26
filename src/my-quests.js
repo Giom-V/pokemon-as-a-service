@@ -162,6 +162,11 @@ class MyQuests extends PolymerElement {
           Donate
         </paper-button>
         <br>
+        <paper-button raised on-tap="donateAnon" id="donate-anon-button">
+          <img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media" />
+          Anonymous Donation
+        </paper-button>
+        <br>
         Donate how many?
         <paper-input id="donate-counter" min="1" type="number" value="1"></paper-input>
         <span id="donate-current"></span>
@@ -189,10 +194,31 @@ class MyQuests extends PolymerElement {
       const res = await firebase.functions().httpsCallable('quest_donate')({donations})
       this.$['donate-current'].innerText = `${res.data.total} donations`
       this.$['donate-counter'].value = '1'
+      this.showDonationsDialog(res.list)
     } catch (e) {
       alert(e)
     }
     this.$['donate-button'].disabled = false
+  }
+
+  async donateAnon() {
+    const donations = parseInt(this.$['donate-counter'].value)
+    this.$['donate-anon-button'].disabled = true
+    try {
+      const res = await firebase.functions().httpsCallable('quest_donate')({donations, anonymous: true})
+      this.$['donate-current'].innerText = `${res.data.total} donations`
+      this.$['donate-counter'].value = '1'
+      this.showDonationsDialog(res.list)
+    } catch (e) {
+      alert(e)
+    }
+    this.$['donate-anon-button'].disabled = false
+  }
+
+  showDonationsDialog(list) {
+    document.getElementById('quest-dialog').open()
+    document.getElementById('quest-dialog-head').innerText = 'Donations'
+    document.getElementById('quest-dialog-details').innerHTML = list.join('<br>')
   }
 
   generateQuestBadge(quest, complete) {
@@ -460,7 +486,7 @@ class MyQuests extends PolymerElement {
     const global = await this.db.collection('test').doc('global').get()
     const quest = Q.GLOBAL_QUESTS[0].dbKey
     const current = global.data()[quest]
-    this.$['donate-current'].innerText = `${current} donations`
+    this.$['donate-current'].innerText = `${current.toLocaleString()} donations`
 
     const about = await firebase.functions().httpsCallable('about_info')()
     this.achievementsFr = about.data.templates.achievements
