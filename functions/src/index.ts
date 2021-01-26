@@ -114,3 +114,4 @@ import * as farm from './berry-farm'
 export const berry_plot = farm.berry_plot
 export const berry_plant = farm.berry_plant
 export const berry_harvest = farm.berry_harvest
+export const berry_fertilize = farm.berry_fertilize

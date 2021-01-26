@@ -9,7 +9,8 @@ const db = admin.firestore()
 const DAY = 1000 * 60 * 60 * 24
 
 const lastDayTimestamp = () => {
-  return Date.now() - Date.now() % DAY
+  const now = Date.now()
+  return now - (now % DAY)
 }
 
 interface ILocationCache {
@@ -123,6 +124,7 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   await Promise.all(locationDocPromises)
   // Update forecast in a single doc for cache purposes
   await db.collection('locations').doc('_forecasts').set(locationMap)
+  locationCache.lastDay = 0 // Reset
 })
 
 export const location_list = functions.https.onCall(async (_, context) => {

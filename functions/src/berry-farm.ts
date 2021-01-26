@@ -225,10 +225,13 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
     const willEncounter = Math.random() < encounterRate(user.berryPlots)
     let badge
     if (willEncounter) {
+      console.log('Will create an encounter')
       badge = getFertilizerPokemon(fertilizer)
+      console.log('Got badge', badge)
       if (badge) {
         if (Math.random() < SHINY_RATE(user.hiddenItemsFound)) {
           badge.shiny = true
+          console.log('Is shiny', badge)
         }
         currentBadges.push(Badge.toString(badge))
       }
@@ -254,7 +257,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
     // TODO AdventureLog update
 
     return {
-      badge,
+      badge: badge ? Badge.toString(badge) : undefined,
       berryYield,
       berry,
       weed,
@@ -265,26 +268,32 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
 
 interface BerryFertilizeParams {
   index: number
-  fertilizer: ItemId
+  fertilizer: ItemId | ItemId[]
 }
 
 export const berry_fertilize = functions.https.onCall(async (data: BerryFertilizeParams, context) => {
   const userId = context.auth.uid
+  const fertilizer: ItemId = (() => {
+    if (Array.isArray(data.fertilizer)) {
+      return data.fertilizer[0]
+    }
+    return data.fertilizer
+  })()
   const args = await db.runTransaction(async t => {
     const userDoc = await t.get(db.collection('users').doc(userId))
     const user = userDoc.data() as UserDoc
     const {berryPlanted, items} = user
-    if (!ITEMS[data.fertilizer]?.label) {
-      throw new functions.https.HttpsError('failed-precondition', `Cannot use fertilizer ${data.fertilizer}`)
+    if (!ITEMS[fertilizer]?.label) {
+      throw new functions.https.HttpsError('failed-precondition', `Cannot use fertilizer ${fertilizer}`)
     }
-    if (ITEMS[data.fertilizer].category !== 'fertilizer') {
-      throw new functions.https.HttpsError('failed-precondition', `Is not a fertilizer ${data.fertilizer}`)
+    if (ITEMS[fertilizer].category !== 'fertilizer') {
+      throw new functions.https.HttpsError('failed-precondition', `Is not a fertilizer ${fertilizer}`)
     }
-    if (!hasItem(user, data.fertilizer)) {
-      throw new functions.https.HttpsError('failed-precondition', `Do not have ${data.fertilizer}`)
+    if (!hasItem(user, fertilizer)) {
+      throw new functions.https.HttpsError('failed-precondition', `Do not have ${fertilizer}`)
     }
-    items[data.fertilizer]--
-    berryPlanted[data.index].fertilizer = data.fertilizer
+    items[fertilizer]--
+    berryPlanted[data.index].fertilizer = fertilizer
 
     await t.update(userDoc.ref, {
       berryPlanted,
@@ -294,7 +303,7 @@ export const berry_fertilize = functions.https.onCall(async (data: BerryFertiliz
     // TODO AdventureLog update
 
     return {
-      fertilizer: data.fertilizer,
+      fertilizer,
       berryPlanted,
     }
   })
