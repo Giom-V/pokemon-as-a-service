@@ -472,6 +472,66 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     },
     usable: () => true
   },
+  'tr-Sunny Day': {
+    filter: [P.Castform, P.Castform_Rainy, P.Castform_Snowy],
+    pokemon: {
+      [P.Castform]: {
+        badge: P.Castform_Sunny
+      },
+      [P.Castform_Rainy]: {
+        badge: P.Castform_Sunny
+      },
+      [P.Castform_Snowy]: {
+        badge: P.Castform_Sunny
+      },
+    },
+    usable: () => true,
+  },
+  'tr-Rain Dance': {
+    filter: [P.Castform, P.Castform_Sunny, P.Castform_Snowy],
+    pokemon: {
+      [P.Castform]: {
+        badge: P.Castform_Rainy
+      },
+      [P.Castform_Sunny]: {
+        badge: P.Castform_Rainy
+      },
+      [P.Castform_Snowy]: {
+        badge: P.Castform_Rainy
+      },
+    },
+    usable: () => true,
+  },
+  'tr-Hail': {
+    filter: [P.Castform, P.Castform_Rainy, P.Castform_Sunny],
+    pokemon: {
+      [P.Castform]: {
+        badge: P.Castform_Snowy
+      },
+      [P.Castform_Rainy]: {
+        badge: P.Castform_Snowy
+      },
+      [P.Castform_Sunny]: {
+        badge: P.Castform_Snowy
+      },
+    },
+    usable: () => true,
+  },
+  'tr-Defog': {
+    filter: [P.Castform_Sunny, P.Castform_Rainy, P.Castform_Snowy],
+    pokemon: {
+      [P.Castform_Sunny]: {
+        badge: P.Castform
+      },
+      [P.Castform_Rainy]: {
+        badge: P.Castform
+      },
+      [P.Castform_Snowy]: {
+        badge: P.Castform
+      },
+    },
+    usable: () => true,
+  },
   expcandyxs: {
     // 4/(x * .75) <= 1/2, x ~ 12
     filter: getPokemonLevel(12),
