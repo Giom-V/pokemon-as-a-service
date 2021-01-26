@@ -45,7 +45,7 @@ export interface UserDoc {
   // Related to private trades
   trainersTraded?: number
   // Notifications - v1
-  notifications?: string[] | Notification[]
+  notifications?: Notification[]
   // Berry Farming
   /**
    * Total number of berries planted.
@@ -59,6 +59,10 @@ export interface UserDoc {
    * Array of active berry plots.
    */
   berryPlanted?: BerryPlot[]
+  /**
+   * A counter of strikes this account has accumulated.
+   */
+  strikes?: number
 }
 
 export interface EggDoc {
@@ -181,6 +185,7 @@ export interface DbTradeRoom {
 export type NotificationType =
   'GTS_COMPLETE' |
   'RAID_RESET' |
+  'RAID_COMPLETE' |
   'RAID_EXPIRE'
 
 export interface Notification {
