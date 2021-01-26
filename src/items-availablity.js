@@ -3,7 +3,7 @@ import { datastore } from "./pokemon";
 import * as P from './type-pokemon';
 const friendshipList = [
     P.Golbat, P.Chansey, P.Eevee, P.Pichu, P.Cleffa, P.Igglybuff, P.Togepi,
-    P.Azurill, P.Budew, P.Chingling, P.Munchlax,
+    P.Azurill, P.Budew, P.Chingling, P.Munchlax, P.Buneary,
 ];
 const friendshipPokemon = {
     [P.Golbat]: {
@@ -50,6 +50,9 @@ const friendshipPokemon = {
                 badge: P.Budew,
             };
         }
+    },
+    [P.Buneary]: {
+        badge: P.Lopunny,
     },
     [P.Chingling]: (hours) => {
         if (hours > 6 && hours < 18) {
@@ -430,6 +433,66 @@ export const ItemAvailability = {
             }
         },
         usable: () => true
+    },
+    'tr-Sunny Day': {
+        filter: [P.Castform, P.Castform_Rainy, P.Castform_Snowy],
+        pokemon: {
+            [P.Castform]: {
+                badge: P.Castform_Sunny
+            },
+            [P.Castform_Rainy]: {
+                badge: P.Castform_Sunny
+            },
+            [P.Castform_Snowy]: {
+                badge: P.Castform_Sunny
+            },
+        },
+        usable: () => true,
+    },
+    'tr-Rain Dance': {
+        filter: [P.Castform, P.Castform_Sunny, P.Castform_Snowy],
+        pokemon: {
+            [P.Castform]: {
+                badge: P.Castform_Rainy
+            },
+            [P.Castform_Sunny]: {
+                badge: P.Castform_Rainy
+            },
+            [P.Castform_Snowy]: {
+                badge: P.Castform_Rainy
+            },
+        },
+        usable: () => true,
+    },
+    'tr-Hail': {
+        filter: [P.Castform, P.Castform_Rainy, P.Castform_Sunny],
+        pokemon: {
+            [P.Castform]: {
+                badge: P.Castform_Snowy
+            },
+            [P.Castform_Rainy]: {
+                badge: P.Castform_Snowy
+            },
+            [P.Castform_Sunny]: {
+                badge: P.Castform_Snowy
+            },
+        },
+        usable: () => true,
+    },
+    'tr-Defog': {
+        filter: [P.Castform_Sunny, P.Castform_Rainy, P.Castform_Snowy],
+        pokemon: {
+            [P.Castform_Sunny]: {
+                badge: P.Castform
+            },
+            [P.Castform_Rainy]: {
+                badge: P.Castform
+            },
+            [P.Castform_Snowy]: {
+                badge: P.Castform
+            },
+        },
+        usable: () => true,
     },
     expcandyxs: {
         // 4/(x * .75) <= 1/2, x ~ 12

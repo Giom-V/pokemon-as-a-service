@@ -32,7 +32,13 @@ export const BATTLE_TIERS = {
       'potw-332', P.Altaria, P.Lunatone, P.Solrock, P.Whiscash, P.Crawdaunt,
       P.Milotic, 'potw-357', 'potw-362', 'potw-365', P.Huntail, P.Gorebyss, P.Relicanth,
       'potw-370', P.Salamence, P.Kyogre, P.Groudon,
-      P.Spiritomb, P.Lickilicky, P.Dusknoir,
+      P.Torterra, P.Infernape, P.Empoleon, P.Staraptor, P.Bibarel, P.Kricketune,
+      P.Luxray, P.Roserade, P.Pachirisu, P.Floatzel, P.Ambipom, P.Mismagius,
+      P.Honchkrow, P.Spiritomb, P.Weavile, P.Magnezone, P.Lickilicky,
+      P.Rhyperior, P.Tangrowth, P.Electivire, P.Magmortar,
+      P.Togekiss, P.Yanmega, P.Leafeon, P.Glaceon, P.Gliscor,
+      P.Mamoswine, P.Porygon_Z, P.Probopass, P.Dusknoir, P.Uxie,
+      P.Mesprit, P.Azelf,
     ],
     'Red Cup': [
       'potw-003', 'potw-006', 'potw-009', 'potw-010', 'potw-012', 'potw-015', 'potw-018', 'potw-020',
@@ -70,25 +76,25 @@ export const BATTLE_TIERS = {
       P.Jirachi, P.Deoxys
     ],
     'Platinum Cup': [
-      /*P.Torterra, P.Infernape, P.Empoleon, P.Staraptor, P.Bibarel,
-      P.Kricketune, P.Luxray,*/ P.Alakazam, P.Gyarados, /*P.Roserade*/
+      P.Torterra, P.Infernape, P.Empoleon, P.Staraptor, P.Bibarel,
+      P.Kricketune, P.Luxray, P.Alakazam, P.Gyarados, P.Roserade,
       P.Crobat, P.Golem, P.Steelix, P.Machamp, P.Golduck, /*P.Wormadam, P.Mothim,*/
-      P.Beautifly, P.Dustox, /* P.Vespiquen, P.Pachirisu, P.Floatzel, P.Cherrim,*/
-      /*P.Gastrodon,*/ P.Heracross, /*P.Ambipom, P.Drifblim, P.Lopunny,*/
-      P.Gengar, /* P.Mismagius, P.Honchkrow, P.Purugly,*/ P.Seaking,
+      P.Beautifly, P.Dustox, /* P.Vespiquen, */ P.Pachirisu, P.Floatzel, /* P.Cherrim,*/
+      /*P.Gastrodon,*/ P.Heracross, P.Ambipom, /*P.Drifblim, P.Lopunny,*/
+      P.Gengar, P.Mismagius, P.Honchkrow,/* P.Purugly,*/ P.Seaking,
       P.Whiscash, P.Chimecho, /*P.Skuntank,*/ P.Medicham, /*P.Bronzong,*/
       P.Rapidash, P.Sudowoodo, P.Mr_Mime, P.Blissey, P.Clefable,
       /*P.Chatot*/, P.Raichu, P.Noctowl, P.Spiritomb, /*P.Garchomp,*/
       P.Snorlax, P.Unown, /*P.Lucario,*/ P.Quagsire, P.Pelipper,
       P.Girafarig, /*P.Hippowdon,*/ P.Azumarill, /*P.Drapion,*/
       /*P.Toxicroak, P.Carnivine,*/ P.Octillery, /*P.Lumineon,*/
-      P.Tentacruel, P.Milotic, P.Mantine,/*P.Abomasnow, P.Weavile,
-      P.Uxie, P.Mesprit, P.Azelf, P.Diala, P.Palkia, P.Manaphy, P.Rotom,
-      P.Gliscor, P.Probopass,*/ P.Gardevoir, /* P.Gallade,*/ P.Lickilicky,
-      P.Vaporeon, P.Jolteon, P.Flareon, P.Espeon, P.Umbreon, /*P.Leafeon, P.Glaceon,*/
-      P.Altaria, /*P.Togekiss,*/ P.Houndoom, /*P.Magnezone, P.Tangrowth, P.Yanmega*/
-      P.Tropius, /*P.Rhyperior*/ P.Dusknoir, /*P.PorygonZ*/, P.Scizor,
-      /*P.Electivire, P.Magmortar, P.Mamoswine,*/ P.Glalie, /*P.Froslass*/
+      P.Tentacruel, P.Milotic, P.Mantine,/*P.Abomasnow,*/ P.Weavile,
+      P.Uxie, P.Mesprit, P.Azelf, /*P.Diala, P.Palkia, P.Manaphy, P.Rotom,*/
+      P.Gliscor, P.Probopass, P.Gardevoir, /* P.Gallade,*/ P.Lickilicky,
+      P.Vaporeon, P.Jolteon, P.Flareon, P.Espeon, P.Umbreon, P.Leafeon, P.Glaceon,
+      P.Altaria, P.Togekiss, P.Houndoom, P.Magnezone, P.Tangrowth, P.Yanmega,
+      P.Tropius, P.Rhyperior, P.Dusknoir, P.Porygon_Z, P.Scizor,
+      P.Electivire, P.Magmortar, P.Mamoswine, P.Glalie, /*P.Froslass*/
       P.Absol, /*P.Girantina*/
     ],
     'Tiny Cup': [
@@ -107,6 +113,8 @@ export const BATTLE_TIERS = {
       'potw-263', 'potw-265', 'potw-270', 'potw-273', 'potw-278', 'potw-280', 'potw-285', 'potw-296',
       'potw-298', 'potw-300', 'potw-304', 'potw-309', 'potw-316', 'potw-318', P.Wailmer,
       'potw-331', 'potw-360', 'potw-361', 'potw-363', 'potw-370', P.Bagon,
-      P.Bonsly, P.Mime_Jr,
+      P.Turtwig, P.Chimchar, P.Piplup, P.Starly, P.Bidoof, P.Kricketot,
+      P.Shinx, P.Budew, P.Buizel, P.Chingling,
+      P.Bonsly, P.Mime_Jr, P.Happiny, P.Munchlax, P.Mantyke,
     ]
   }

@@ -61,14 +61,18 @@ export interface LegendaryQuest {
 
 const ONE_WEEK_ERR = `You sense a powerful force. It doesn't seem to think you have proven yourself yet.`
 
-function requirePokemon(badge: BadgeId) {
+function requirePokemon(badge: BadgeId | BadgeId[]) {
+  if (Array.isArray(badge)) {
+    return (req: Requirements) =>
+      badge.filter(i => Badge.containsExactSpecies(req.currentBadges, i)).length === badge.length
+  }
   return (req: Requirements) => Badge.containsExactSpecies(req.currentBadges, badge)
 }
 
 function requireItem(item: ItemId | ItemId[]) {
   if (Array.isArray(item)) {
     return (req: Requirements) =>
-      item.filter(i => req.items[i] && req.items[i]).length === item.length
+      item.filter(i => req.items[i] && req.items[i] > 0).length === item.length
   }
   return (req: Requirements) => req.items[item] && req.items[item] > 0
 }
@@ -582,5 +586,138 @@ export const captureUxie: LegendaryQuest = {
   }, {
     completed: (r) => false,
     msg: 'This step cannot be completed at this time.'
+  }]
+}
+
+export const captureDialga: LegendaryQuest = {
+  hints: [{
+    completed: requireItem('adamantorb'),
+    msg: 'Find something made of diamond.'
+  }, {
+    completed: requirePokemon([P.Azelf, P.Uxie, P.Mesprit]),
+    msg: 'Have you ever looked at the lakes?'
+  }, {
+    completed: requirePokemon(P.Dewgong),
+    msg: 'There are seal-like Pokemon reportedly found near lakes.'
+  }, {
+    completed: requirePokemon(P.Scizor),
+    msg: 'There are reportedly beatle-like Pokemon with sharp metallic claws.'
+  }, {
+    completed: requirePokemon(P.Honchkrow),
+    msg: 'There are reportedly large crow-like Pokemon flying towards the mountains.'
+  }, {
+    completed: (r) => false,
+    msg: 'This step cannot be completed at this time.'
+  }, {
+    completed: (r) => false,
+    msg: 'This step cannot be completed at this time.'
+  }, {
+    completed: requirePokemon('potw-201-!' as BadgeId),
+    msg: 'A certain legend is seen in carvings of the mountain cliffside!'
+  }, {
+    completed: (r) => r.berryGrown >= 64,
+    msg: 'The journey through the mountains looks tough. You may need to prepare some food first.'
+  }, {
+    completed: requireItem('choiceband'),
+    msg: 'You will need to choose lot of strength.'
+  }, {
+    completed: (r) => false,
+    msg: 'N/A'
+  }]
+}
+
+export const capturePalkia: LegendaryQuest = {
+  hints: [{
+    completed: requireItem('lustrousorb'),
+    msg: 'Find something made of diamond.'
+  }, {
+    completed: requirePokemon([P.Azelf, P.Uxie, P.Mesprit]),
+    msg: 'Have you ever looked at the lakes?'
+  }, {
+    completed: requirePokemon(P.Slowbro),
+    msg: 'There are slow-moving Pokemon reportedly found near lakes.'
+  }, {
+    completed: requirePokemon(P.Pinsir),
+    msg: 'There are reportedly beatle-like Pokemon with sharp jaws.'
+  }, {
+    completed: requirePokemon(P.Mismagius),
+    msg: 'There are reportedly large witch-like Pokemon flying towards the mountains.'
+  }, {
+    completed: (r) => false,
+    msg: 'This step cannot be completed at this time.'
+  }, {
+    completed: (r) => false,
+    msg: 'This step cannot be completed at this time.'
+  }, {
+    completed: requirePokemon('potw-201-?' as BadgeId),
+    msg: 'A certain legend is seen in carvings. What do they mean?'
+  }, {
+    completed: (r) => r.berryGrown >= 64,
+    msg: 'The journey through the mountains looks tough. You may need to prepare some food first.'
+  }, {
+    completed: requireItem('choicespecs'),
+    msg: 'You will need to choose to see new things.'
+  }, {
+    completed: (r) => false,
+    msg: 'N/A'
+  }]
+}
+
+export const captureGirantina: LegendaryQuest = {
+  hints: [{
+    completed: requirePokemon([]),
+    msg: 'Before you can leave reality, you must have a grasp over time and space.'
+  }, {
+    completed: requireItem('choicescarf'),
+    msg: 'It may be cold on the other side, so you should choose something warm.'
+  }, {
+    completed: requirePokemon([]),
+    msg: 'N/A'
+  }, {
+    completed: requirePokemon([]),
+    msg: 'Gym Leader Roark has a hardy Cranidos.'
+  }, {
+    completed: requirePokemon(P.Roserade),
+    msg: 'Gym Leader Gardenia has a modest Roserade.'
+  }, {
+    completed: requirePokemon(P.Mismagius),
+    msg: 'Gym Leader Fantina has a spooky Mismagius.'
+  }, {
+    completed: requirePokemon([]),
+    msg: 'Gym Leader Maylene has an adamant Lucario.'
+  }, {
+    completed: requirePokemon(P.Floatzel),
+    msg: 'Gym Leader Crasher Wake has a swift Floatzel.'
+  }, {
+    completed: requirePokemon([]),
+    msg: 'Gym Leader Byron has a sturdy Bastiodon.'
+  }, {
+    completed: requirePokemon([]),
+    msg: 'Gym Leader Candice has a haunted Froslass.'
+  }, {
+    completed: requirePokemon(P.Electivire),
+    msg: 'Gym Leader Volkner has a relaxed Electivire.'
+  }]
+}
+
+export const captureRegigias: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.location.terrain === 'Mountain' && r.location.forecast === 'Snow',
+    msg: 'There is a temple up in the snowy mountains.'
+  }, {
+    completed: requirePokemon([P.Regice, P.Regirock, P.Registeel]),
+    msg: 'The temple seems to have carvings that resemble historical golems.'
+  }, {
+    completed: requireItem([]),
+    msg: 'N/A'
+  }, {
+    completed: requireItem('lifeorb'),
+    msg: 'You may need a leeching sphere to enter.'
+  }, {
+    completed: requirePokemon([P.Happiny, P.Bonsly, P.Mime_Jr, P.Mantyke]),
+    msg: 'TODO Make a better message'
+  }, {
+    completed: (r) => false,
+    msg: 'N/A'
   }]
 }

@@ -1,11 +1,37 @@
 import { Badge } from './badge';
+import { MoveTypeMap } from './type-move-meta';
 export const DOWSING_MCHN = 'https://firebasestorage.googleapis.com/v0/b/' +
     'pokemon-of-the-week.appspot.com/o/Key_Dowsing_MCHN_Sprite.png?alt=media';
 export const EGG = 'https://firebasestorage.googleapis.com/v0/b/' +
     'pokemon-of-the-week.appspot.com/o/badges%2Fpotw-egg-g2.png?alt=media';
 export function item(item) {
+    const sprite = (() => {
+        if (item === null || item === void 0 ? void 0 : item.startsWith('tm-')) {
+            // Lookup type
+            // tm-Leaf Storm
+            //    ^^^^^^^^^^
+            if (!MoveTypeMap[item.substr(3)]) {
+                console.error(`${item} DNE`);
+                return `tm-Normal`;
+            }
+            const { type } = MoveTypeMap[item.substr(3)];
+            return `tm-${type}`;
+        }
+        if (item === null || item === void 0 ? void 0 : item.startsWith('tr-')) {
+            // Lookup type
+            // tr-Rock Polish
+            //    ^^^^^^^^^^^
+            if (!MoveTypeMap[item.substr(3)]) {
+                console.error(`${item} DNE`);
+                return `tr-Normal`;
+            }
+            const { type } = MoveTypeMap[item.substr(3)];
+            return `tr-${type}`;
+        }
+        return item;
+    })();
     return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
-        `potw-item-${item}.png?alt=media`;
+        `potw-item-${sprite}.png?alt=media`;
 }
 export function pkmn(poke) {
     const sprite = Badge.toSprite(poke);

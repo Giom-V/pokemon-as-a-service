@@ -1731,7 +1731,7 @@ export const hoenn = {
         type1: 'Electric',
         pokedex: `MINUN is more concerned about cheering on its partners than its own safety. It shorts out the electricity in its body to create brilliant showers of sparks to cheer on its teammates.`,
         hp: 60, attack: 40, defense: 50, spAttack: 75, spDefense: 85, speed: 95,
-        eggBase: 'potw-311', eggGroup: ['Fairy'],
+        eggBase: 'potw-312', eggGroup: ['Fairy'],
         move: ['Thunderbolt'],
         moveTMs: [
             'Thunder Punch',

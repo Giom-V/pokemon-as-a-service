@@ -79,100 +79,100 @@ export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
     species: Pokemon(P.Pidgeot, {var: 2})
   }],
   'Night': [{
-    species: Pokemon(P.Raticate, {var: 2})
+    species: Pokemon(P.Golbat, {var: 2})
   }]
 }
 
 // 1-3*
 export const regionBoss: {[key in RegionType]: RaidBoss[]} = {
   'North America': [{
-    species: Pokemon(P.Breloom, {var: 1})
+    species: Pokemon(P.Butterfree, {var: 2})
   }, {
-    species: Pokemon(P.Camerupt, {var: 1})
+    species: Pokemon(P.Beedrill, {var: 2})
   }],
   'South America': [{
-    species: Pokemon(P.Shuckle, {var: 1})
+    species: Pokemon(P.Arbok, {var: 2})
   }, {
-    species: Pokemon(P.Ariados, {var: 1})
+    species: Pokemon(P.Venomoth, {var: 2})
   }],
   'North Europe': [{
-    species: Pokemon(P.Mr_Mime, {var: 1})
+    species: Pokemon(P.Golem, {var: 2})
   }, {
-    species: Pokemon(P.Sandslash, {var: 1})
+    species: Pokemon(P.Cacturne, {var: 2})
   }],
   'Mediterranean': [{
-    species: Pokemon(P.Kingler, {var: 1})
+    species: Pokemon(P.Cloyster, {var: 2})
   }, {
-    species: Pokemon(P.Poliwrath, {var: 1})
+    species: Pokemon(P.Relicanth, {var: 2})
   }],
   'Africa / Middle East': [{
-    species: Pokemon(P.Arbok, {var: 1})
+    species: Pokemon(P.Dodrio, {var: 2})
   }, {
-    species: Pokemon(P.Fearow, {var: 1})
+    species: Pokemon(P.Houndoom, {var: 2})
   }],
   'Asia': [{
-    species: Pokemon(P.Goldeen, {var: 1})
+    species: Pokemon(P.Primeape, {var: 2})
   }, {
-    species: Pokemon(P.Meowth, {var: 1})
+    species: Pokemon(P.Alakazam, {var: 2})
   }],
   'Pacific Islands': [{
-    species: Pokemon(P.Mantine, {var: 1})
+    species: Pokemon(P.Kingdra, {var: 2})
   }, {
-    species: Pokemon(P.Gyarados, {var: 2})
+    species: Pokemon(P.Camerupt, {var: 2})
   }],
   'Australia / New Zealand': [{
-    species: Pokemon(P.Kangaskhan, {var: 1})
+    species: Pokemon(P.Quagsire, {var: 2})
   }, {
-    species: Pokemon(P.Kangaskhan, {var: 2})
+    species: Pokemon(P.Muk, {var: 2})
   }],
 }
 
 // 3-4*
 export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
   Cloudy: [{
-    species: Pokemon(P.Swellow, {var: 1})
+    species: Pokemon(P.Banette, {var: 2})
   }, {
-    species: Pokemon(P.Volbeat, {var: 1})
+    species: Pokemon(P.Farfetchd, {var: 2})
   }],
   'Diamond Dust': [{
-    species: Pokemon(P.Sneasel, {var: 1}),
+    species: Pokemon(P.Jynx, {var: 2}),
   }, {
-    species: Pokemon(P.Castform_Snowy, {var: 1})
+    species: Pokemon(P.Milotic, {var: 2})
   }],
   Fog: [{
-    species: Pokemon(P.Hypno, {var: 1})
+    species: Pokemon(P.Grumpig, {var: 2})
   }, {
-    species: Pokemon(P.Kadabra, {var: 1})
+    species: Pokemon(P.Mawile, {var: 2})
   }],
   'Heat Wave': [{
-    species: Pokemon(P.Castform_Sunny, {var: 1})
+    species: Pokemon(P.Rapidash, {var: 2})
   }, {
-    species: Pokemon(P.Magmar, {var: 1})
+    species: Pokemon(P.Tropius, {var: 2})
   }],
   Rain: [{
-    species: Pokemon(P.Mightyena, {var: 1})
+    species: Pokemon(P.Pelipper, {var: 2})
   }, {
-    species: Pokemon(P.Xatu, {var: 1})
+    species: Pokemon(P.Masquerain, {var: 2})
   }],
   Sandstorm: [{
-    species: Pokemon(P.Graveler, {var: 1})
+    species: Pokemon(P.Nidoqueen, {var: 2})
   }, {
-    species: Pokemon(P.Sudowoodo, {var: 1})
+    species: Pokemon(P.Nidoking, {var: 2})
   }],
   Snow: [{
-    species: Pokemon(P.Sneasel, {var: 1})
+    species: Pokemon(P.Jynx, {var: 2})
   }, {
-    species: Pokemon(P.Castform_Snowy, {var: 1})
+    species: Pokemon(P.Milotic, {var: 2})
   }],
   Thunderstorm: [{
-    species: Pokemon(P.Magneton, {var: 1})
+    species: Pokemon(P.Plusle, {var: 2})
   }, {
-    species: Pokemon(P.Nosepass, {var: 1})
+    species: Pokemon(P.Minun, {var: 2})
   }],
   Sunny: [{
-    species: Pokemon(P.Ninetales, {var: 2})
+    species: Pokemon(P.Tauros, {var: 2})
   }, {
-    species: Pokemon(P.Lickitung, {var: 1})
+    species: Pokemon(P.Miltank, {var: 2})
   }]
 }
 
