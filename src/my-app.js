@@ -440,11 +440,36 @@ class MyApp extends PolymerElement {
     }
     if (data.notifications && data.notifications.length) {
       this.$.notifications.icon = "my-icons:notifications-active"
+
+      // Post notification?
+      const getLastNotification = data.notifications[data.notifications.length - 1]
+      if (getLastNotification.timestamp && getLastNotification.timestamp > this.lastNotificationTime) {
+        // v1
+        new Notification(getLastNotification.msg, {
+          timestamp: getLastNotification.timestamp,
+        })
+        this.lastNotificationTime = getLastNotification.timestamp
+      }
+
       this.$.notifications.onclick = () => {
         this.$.notifications.icon = "my-icons:notifications"
+        // Request permission to show notifications via platform
+        Notification.requestPermission() // async
+        // Handle Dialog
         const dialog = document.getElementById('notifications-dialog')
+        const notificationsHtml = data.notifications.map(notify => {
+          if (notify.msg) {
+            // Is a v1 message
+            const date = new Date(notify.timestamp).toLocaleString()
+            return `<li><a href="${notify.link}"><strong>${notify.msg}</strong></a>
+              <br>
+              <small>${date}</small>
+            </li>`
+          }
+          return `<li><strong>${notify}</strong></li>`
+        })
         dialog.querySelector('#notifications-dialog-details').innerHTML =
-          `<ul><li>${data.notifications.join('</li><li>')}</li></ul>`
+          `<ul>${notificationsHtml}</ul>`
         dialog.open()
       }
     }
@@ -565,6 +590,8 @@ class MyApp extends PolymerElement {
 
     document.getElementById('notifications-clear').onclick = async () => {
       await firebase.functions().httpsCallable('notifications_clear')()
+      document.getElementById('notifications-dialog').close()
+      document.getElementById('notifications-dialog-details').innerHTML = 'No notifications.'
     }
   }
 
@@ -748,6 +775,7 @@ class MyApp extends PolymerElement {
     super.connectedCallback();
     this.processDom();
     this.setKeyEvents();
+    this.lastNotificationTime = 0;
   }
 
   async localDatabasePopulate(style, key, data) {

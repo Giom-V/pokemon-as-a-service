@@ -7,7 +7,7 @@ import { Badge } from './badge';
 import {PokemonDoc} from './pokemon/types'
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
-import { UserDoc, DbRaid } from './db-types';
+import { UserDoc, DbRaid, Notification } from './db-types';
 import { Location } from './locations-list'
 import {
   SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, GLOBAL_QUEST_DATE,
@@ -763,7 +763,10 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: any, userId: str
     const userDoc = await transaction.get(db.collection('users').doc(userId))
     if (!userDoc.exists) return Promise.resolve()
     const user = userDoc.data() as UserDoc
-    const {currentBadges, items} = user
+    const {currentBadges, items, strikes} = user
+    if (strikes) {
+      return userId // Exit early without rewards or record change
+    }
     let {raidRecord} = user
     // Get prizes
     const amuletMult = raid.players[userId].item === 'amuletcoin' ? 2 : 1
@@ -962,9 +965,15 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
         const {items} = user.data()
         items[item]--
         const result = ['Unknown', 'Victory', 'Loss', 'Tie']
+        const notify: Notification = {
+          cat: 'RAID_COMPLETE',
+          link: `/raids?${raidId}`,
+          msg: `${Badge.toLabel(raid.boss)} completed - ${result[raid.result]}`,
+          timestamp: Date.now()
+        }
         await transaction.update(user.ref, {
           items,
-          notifications: FieldValue.arrayUnion(`Raid completed - ${raid.boss} - ${result}`)
+          notifications: FieldValue.arrayUnion(notify)
         })
       }))
     })
@@ -1313,6 +1322,15 @@ export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun
       })
     }))
     await doc.ref.update({state: EXPIRED})
+    const notify: Notification = {
+      cat: 'RAID_EXPIRE',
+      link: `/raids?${doc.id}`,
+      msg: `Your ${Badge.toLabel(raid.boss)} raid has expired.`,
+      timestamp: Date.now()
+    }
+    await db.collection('users').doc(raid.host).update({
+      notifications: FieldValue.arrayUnion(notify),
+    })
   }
 
   const stalledRaids = await db.collection('raids')
@@ -1326,10 +1344,14 @@ export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun
       state: CREATED,
       timestamp: FieldValue.serverTimestamp(),
     })
+    const notify: Notification = {
+      cat: 'RAID_RESET',
+      link: `/raids?${doc.id}`,
+      msg: `Your ${Badge.toLabel(raid.boss)} raid was automatically reset after getting stuck somehow.`,
+      timestamp: Date.now()
+    }
     await db.collection('users').doc(raid.host).update({
-      notifications: FieldValue.arrayUnion(
-        `Your ${Badge.toLabel(raid.boss)} raid was automatically reset after getting stuck somehow.`
-      ),
+      notifications: FieldValue.arrayUnion(notify),
     })
   }
 

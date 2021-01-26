@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { ItemEntry } from './items'
 import { Badge, pokemonForms } from './badge'
-import { UserDoc } from './db-types';
+import { Notification, UserDoc } from './db-types';
 import { randomItem } from './utils';
 import * as Pkmn from './pokemon'
 import { tradeEvolutionsMap, ItemBasedFunction, trainerVerify, swap } from './gts.utils';
@@ -452,8 +452,14 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       }
       if (sellerTradeNotes.html) {
         console.debug(`${tradeId} - Posted notification ${sellerTradeNotes.html}`)
+        const notify: Notification = {
+          cat: 'GTS_COMPLETE',
+          link: '/gts',
+          msg: sellerTradeNotes.html,
+          timestamp: Date.now()
+        }
         await transaction.update(sellerRef, {
-          notifications: FieldValue.arrayUnion(sellerTradeNotes.html)
+          notifications: FieldValue.arrayUnion(notify)
         })
       }
 
