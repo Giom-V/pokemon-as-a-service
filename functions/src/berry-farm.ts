@@ -7,7 +7,7 @@ import { awardItem, hasItem } from './users.utils'
 import { SHINY_CHARM } from './quests'
 import { Badge, IBadge } from './badge'
 import { randomItem } from './utils'
-import {getTotalPlots, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, randomVariant, fertilizerMutation, getFertilizerPokemon} from './farming'
+import {getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, randomVariant, fertilizerMutation, getFertilizerPokemon} from './farming'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -24,6 +24,8 @@ interface BerryEntry {
   harvest: number,
   fertilizer: ItemId
 }
+
+
 
 export function isMutationPossible(berries: BerryEntry[]): ItemId | boolean {
   const [l, c, r] = berries
@@ -75,25 +77,9 @@ export function isMutationPossible(berries: BerryEntry[]): ItemId | boolean {
 }
 
 export function mutateBerry(left: BerryPlot, berry: BerryPlot, right: BerryPlot) {
-  const parseBerry = (berry: BerryPlot) => {
-    // Parse entry
-    const entries = Object.entries(berry)
-    let item, harvest, fertilizer
-    for (const entry of entries) {
-      if (entry[0] === 'fertilizer') {
-        fertilizer = entry[1]
-      } else {
-        item = entry[0]
-        harvest = entry[1]
-      }
-    }
-    return {
-      item, harvest, fertilizer,
-    }
-  }
-  const bLeft = parseBerry(left || berry)
-  const bCenter = parseBerry(berry)
-  const bRight = parseBerry(right || berry)
+  const bLeft = parsePlot(left || berry)
+  const bCenter = parsePlot(berry)
+  const bRight = parsePlot(right || berry)
   const mutation = isMutationPossible([bLeft, bCenter, bRight])
   const mutationMult = fertilizerMutation[bCenter.fertilizer || 'oran']
   if (mutation && Math.random() < 0.05 * mutationMult) {
@@ -291,6 +277,12 @@ export const berry_fertilize = functions.https.onCall(async (data: BerryFertiliz
     }
     if (!hasItem(user, fertilizer)) {
       throw new functions.https.HttpsError('failed-precondition', `Do not have ${fertilizer}`)
+    }
+    if (isEmptyPlot(berryPlanted[data.index])) {
+      throw new functions.https.HttpsError('failed-precondition', 'Cannot put fertilizer in an empty plot')
+    }
+    if (berryPlanted[data.index].fertilizer) {
+      throw new functions.https.HttpsError('failed-precondition', 'There is already fertilizer in this plot.')
     }
     items[fertilizer]--
     berryPlanted[data.index].fertilizer = fertilizer

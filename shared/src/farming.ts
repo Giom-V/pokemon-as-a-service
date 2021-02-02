@@ -62,18 +62,18 @@ const feritilizerPokemon: FertilizerEncounters = {
   oran: [],
   miracleseed: [P.Bulbasaur], // For testing purposes
   growthmulch: [
-    P.Starly, P.Kricketot, P.Roselia, /* P.Burmy */, P.Wurmple,
-    /*P.Combee,*/ P.Pachirisu, P.Cherubi, P.Tangela,
+    P.Starly, P.Kricketot, P.Roselia, /* P.Burmy */, P.Wurmple, /*P.Combee,*/
+    P.Pachirisu, P.Cherubi, P.Tangela,
   ],
   dampmulch: [
-    P.Psyduck, P.Buizel, /*P.Shellos,*/ P.Goldeen, P.Barboach,
-    P.Wooper, P.Wingull, P.Marill, P.Remoraid, P.Tentacool, P.Mantyke,
+    P.Psyduck, P.Buizel, P.Goldeen, P.Barboach, P.Wooper, P.Wingull, P.Marill,
+    P.Remoraid, P.Tentacool, P.Mantyke,
   ],
   stablemulch: [
     P.Geodude, P.Onix, P.Machop, P.Bonsly, P.Nosepass, P.Rhyhorn,
   ],
   gooeymulch: [
-    P.Roselia, P.Cascoon, /*P.Stunky,*/ P.Weedle, P.Venonat,
+    P.Roselia, P.Cascoon, P.Stunky, P.Weedle, P.Venonat,
   ],
   amazemulch: [
     P.Marill, P.Ralts, /*P.Flabebe,*/ /*P.Spritzee,*/ /*P.Swirlix,*/
@@ -93,14 +93,14 @@ const feritilizerPokemon: FertilizerEncounters = {
     /*P.Gothita,*/ P.Wobbuffet, P.Slowpoke, P.Exeggcute, P.Jynx,
   ],
   honey: [
-    P.Wurmple, /*P.Combee,*/ P.Aipom, /*P.Burmy,*/ /*P.Cherubi,*/
+    P.Wurmple, /*P.Combee,*/ P.Aipom, /*P.Burmy,*/ P.Cherubi,
     P.Heracross, P.Munchlax,
   ],
   apricorncompost: [
     P.Caterpie, P.Metapod, P.Weedle, P.Kakuna, P.Spearow, P.Venonat,
     P.Exeggcute, P.Hoothoot, P.Ledyba, P.Spinarak, P.Aipom, P.Pineco,
     P.Wurmple, P.Seedot, P.Taillow, P.Shroomish, P.Slakoth, P.Starly,
-    /*P.Burmy,*/ /*P.Combee,*/ /*P.Cherubi,*/
+    /*P.Burmy,*/ /*P.Combee,*/ P.Cherubi,
   ],
   featheredmulch: [
     P.Pidgey, P.Rattata, P.Spearow, P.Vulpix, P.Zubat, P.Oddish, P.Meowth,
@@ -124,12 +124,12 @@ const feritilizerPokemon: FertilizerEncounters = {
     P.Zubat, P.Aron, P.Wooper,
   ],
   berrymulch: [
-    /*P.Skowvet,*/ /*P.Cherubi,*/ /*P.Greedent,*/ /*P.Applin,*/ /*P.Emolga,*/
+    /*P.Skowvet,*/ P.Cherubi, /*P.Greedent,*/ /*P.Applin,*/ /*P.Emolga,*/
   ],
   pokebeans: [
     P.Spearow, P.Zubat, P.Poliwag, P.Magnemite, P.Shellder, P.Gastly,
     P.Staryu, P.Scyther, P.Pinsir, P.Murkrow, P.Skarmory, P.Wingull,
-    P.Beldum, /*P.Drifloon,*/ /*P.Emolga,*/ /*P.Rufflet,*/ /*P.Vullaby,*/
+    P.Beldum, P.Drifloon, /*P.Emolga,*/ /*P.Rufflet,*/ /*P.Vullaby,*/
     /*P.Fletchling,*/ /*P.Carbink,*/ /*P.Klefki,*/ /*P.Phantump,*/ /*P.Pikipek,*/
     /*P.Pyukumuku,*/
   ]
@@ -191,14 +191,30 @@ type BerryPlot = BasicBerryPlot & {
    */
   fertilizer?: ItemId
 }
+
+export function parsePlot(berry?: BerryPlot) {
+  // Parse entry
+  if (berry === undefined) {
+    return undefined
+  }
+  const entries = Object.entries(berry)
+  let item, harvest, fertilizer
+  for (const entry of entries) {
+    if (entry[0] === 'fertilizer') {
+      fertilizer = entry[1]
+    } else {
+      item = entry[0]
+      harvest = entry[1]
+    }
+  }
+  return {
+    item, harvest, fertilizer,
+  }
+}
+
 export function isEmptyPlot(plot?: BerryPlot) {
-  if (!plot) {
-    return true
-  }
-  if (JSON.stringify(plot) === "{}") {
-    return true
-  }
-  return false
+  const parse = parsePlot(plot)
+  return !parse || !parse.item
 }
 
 export function getYield(berry: Berry, fertilizer: ItemId = 'oran') {
@@ -214,9 +230,9 @@ export function encounterRate(berryPlots: number = 1) {
 export function randomVariant(pkmn: PokemonDoc) {
   if (pkmn.novelMoves?.length > 1) {
     // Has var1 - varX
-    return Math.ceil(Math.random() * (pkmn.novelMoves.length - 1))
+    return Math.max(1, Math.ceil(Math.random() * (pkmn.novelMoves.length - 1)))
   }
-  return 0 // No variant, not a var0
+  return undefined // No variant, not a var0
 }
 
 const randomItem = (array: any[]) => {

@@ -15,7 +15,8 @@ test('Checking plots', t => {
     berryPlots: 2
   }
   t.is(12, F.getTotalPlots(user.berryPlots))
-  t.is(400, F.getNextPlotCost(user.berryPlots))
+  t.is(200, F.getNextPlotCost(user.berryPlots))
+  t.is(50, F.getNextPlotCost(0))
 })
 
 /*
@@ -26,11 +27,11 @@ test('Checking plots', t => {
 0.5946035575
 */
 test('Check encounter rate', t => {
-  t.is(0.5, F.encounterRate(0))
-  t.is(0.5176324619206888, F.encounterRate(1)) // ~3 expected
-  t.is(0.5358867312681466, F.encounterRate(2)) // ~6 expected
-  t.is(0.5547847360339225, F.encounterRate(3)) // ~10 expected
-  t.is(0.5743491774985174, F.encounterRate(4)) // ~14 expected
+  t.is(0.5 / 5, F.encounterRate(0))
+  t.is(0.5176324619206888 / 5, F.encounterRate(1)) // ~3/5 expected
+  t.is(0.5358867312681466 / 5, F.encounterRate(2)) // ~6/5 expected
+  t.is(0.5547847360339225 / 5, F.encounterRate(3)) // ~10/5 expected
+  t.is(0.5743491774985174 / 5, F.encounterRate(4)) // ~14/5 expected
 })
 
 test('Berry yield makes sense', t => {
@@ -46,15 +47,17 @@ test('isEmptyPlot', t => {
     {oran: 123},
     {},
     {sitrus: 234, fertilizer: 'adamantorb'},
+    {fertilizer: 'amazemulch'},
   ]
   t.true(F.isEmptyPlot(berryPlots[0]))
   t.false(F.isEmptyPlot(berryPlots[1]))
   t.true(F.isEmptyPlot(berryPlots[2]))
   t.false(F.isEmptyPlot(berryPlots[3]))
+  t.true(F.isEmptyPlot(berryPlots[4]))
 })
 
 test('randomVariant', t => {
-  t.is(F.randomVariant(Pkmn.get('potw-386')), 0) // Rayquaza
+  t.is(F.randomVariant(Pkmn.get('potw-386')), undefined) // Rayquaza
   t.true(F.randomVariant(Pkmn.get('potw-001')) > 0) // Bulbasaur
 })
 
