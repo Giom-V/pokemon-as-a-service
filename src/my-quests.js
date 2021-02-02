@@ -192,9 +192,9 @@ class MyQuests extends PolymerElement {
     this.$['donate-button'].disabled = true
     try {
       const res = await firebase.functions().httpsCallable('quest_donate')({donations})
-      this.$['donate-current'].innerText = `${res.data.total} donations`
+      this.$['donate-current'].innerText = `${res.data.current} donations`
       this.$['donate-counter'].value = '1'
-      this.showDonationsDialog(res.list)
+      this.showDonationsDialog(res.data.list)
     } catch (e) {
       alert(e)
     }
@@ -206,9 +206,9 @@ class MyQuests extends PolymerElement {
     this.$['donate-anon-button'].disabled = true
     try {
       const res = await firebase.functions().httpsCallable('quest_donate')({donations, anonymous: true})
-      this.$['donate-current'].innerText = `${res.data.total} donations`
+      this.$['donate-current'].innerText = `${res.data.current} donations`
       this.$['donate-counter'].value = '1'
-      this.showDonationsDialog(res.list)
+      this.showDonationsDialog(res.data.list)
     } catch (e) {
       alert(e)
     }

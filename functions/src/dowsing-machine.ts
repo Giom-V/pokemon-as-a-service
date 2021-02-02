@@ -580,11 +580,21 @@ exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, co
   const res = await db.runTransaction(async transaction => {
     const globalDoc = await transaction.get(db.collection('test').doc('global'))
     const user = await transaction.get(db.collection('users').doc(userId))
+    let current = 0
+    let list = []
+    if (!globalDoc.exists) {
+      await transaction.set(globalDoc.ref, {
+        [dbKey]: 0,
+        [leaderboard]: []
+      })
+    } else {
+      current = globalDoc.data()[dbKey]
+      list = globalDoc.data()[leaderboard]
+    }
     const {ldap, items} = user.data()
     if (items.pokeball < donations) {
       throw new functions.https.HttpsError('invalid-argument', 'You are donating too much')
     }
-    let current = globalDoc.data()[dbKey]
     const total = quest.count
     if (current > total) {
       throw new functions.https.HttpsError('invalid-argument', 'The goal has already been met!')
@@ -593,7 +603,6 @@ exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, co
     items.pokeball -= toDonate
     current += toDonate
     transaction.update(globalDoc.ref, {[dbKey]: current})
-    let list = globalDoc.data()[leaderboard]
     if (!list) {
       list = []
     }
