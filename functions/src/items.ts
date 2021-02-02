@@ -109,7 +109,7 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
       let transform;
 
       // Add in location-specific evolutions here
-      if (locationSpecificPokemon.includes(simpleTarget)) {
+      if (item.includes('candy') && locationSpecificPokemon.includes(simpleTarget)) {
         // eg. If you have a Magneton and it is not in a magnetic field, do nothing here
         if (simpleTarget === P.Magneton && userLocation.magneticField) {
           transform = { badge: P.Magnezone }

@@ -2497,7 +2497,8 @@ export const hoenn = {
             'Safeguard', 'Embargo', 'Rock Polish',
         ],
         novelMoves: [[],
-            ['Moonblast']
+            ['Moonblast'],
+            ['Power Gem', 'Ice Beam', 'Cosmic Power'],
         ],
     },
     'potw-338': {
@@ -2529,7 +2530,8 @@ export const hoenn = {
             'Safeguard', 'Embargo', 'Rock Polish',
         ],
         novelMoves: [[],
-            ['Flare Blitz']
+            ['Flare Blitz'],
+            ['Stone Edge', 'Zen Headbutt', 'Acrobatics', 'Cosmic Power']
         ],
     },
     'potw-339': {
@@ -3831,7 +3833,8 @@ export const hoenn = {
             'Safeguard', 'Defog', 'Wish',
         ],
         novelMoves: [[],
-            ['Energy Ball', 'Calm Mind']
+            ['Energy Ball', 'Calm Mind'],
+            ['Dragon Pulse', 'Thunder', 'Thunder Wave']
         ],
     },
     'potw-381': {
@@ -3865,8 +3868,9 @@ export const hoenn = {
             'Sandstorm', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen',
             'Safeguard', 'Defog',
         ],
-        novelMoves: [[],
-            ['Thunderbolt', 'Calm Mind']
+        novelMoves: [['Draco Meteor', 'Mud-Slap', 'Calm Mind'],
+            ['Thunderbolt', 'Calm Mind'],
+            ['Dragon Pulse', 'Shadow Ball', 'Safeguard'],
         ],
     },
     'potw-382': {

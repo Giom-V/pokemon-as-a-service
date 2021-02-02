@@ -179,7 +179,7 @@ export const POKEDEX_QUESTS = [{
         docId: CATCH_CHARM_DPPT,
         badge: 'potw-item-catchingcharm-dppt',
         title: 'Sinnoh Catching Charm',
-        hint: ['Professor Rowan will award you this charm when you catch 43 or more Pokemon from Hoenn.']
+        hint: ['Professor Rowan will award you this charm when you catch 43 or more Pokemon from Sinnoh.']
     }, {
         docId: SHINY_CHARM,
         badge: 'potw-item-shinycharm',
@@ -194,12 +194,12 @@ export const GLOBAL_QUEST_DATE = (() => {
 export const GLOBAL_QUESTS = [{
         // docId: 'available',
         docId: 'unavailable',
-        dbKey: 'shinyCelebi',
-        badge: 'potw-251-shiny',
-        boss: 'potw-251-shiny-var1',
-        title: 'Shiny Celebi Raids',
+        dbKey: 'shinyRegirock',
+        badge: 'potw-377-shiny',
+        boss: 'potw-377-shiny-var1',
+        title: 'Shiny Regirock Raids',
         count: 1000000,
-        hint: ['A global pot of 1,000,000 Pokeballs will unlock a day of Shiny Celebi raids.']
+        hint: ['A global pot of 1,000,000 Pokeballs will unlock a day of Shiny Regirock raids.']
     }];
 export const ONEP_ACHIEVEMENTS = [{
         badge: 'potw-dex-kanto',

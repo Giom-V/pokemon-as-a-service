@@ -44,17 +44,17 @@ const feritilizerPokemon = {
     miracleseed: [P.Bulbasaur],
     growthmulch: [
         P.Starly, P.Kricketot, P.Roselia, /* P.Burmy */ , P.Wurmple,
-        /*P.Combee,*/ P.Pachirisu, P.Cherubi, P.Tangela,
+        P.Pachirisu, P.Cherubi, P.Tangela,
     ],
     dampmulch: [
-        P.Psyduck, P.Buizel, /*P.Shellos,*/ P.Goldeen, P.Barboach,
-        P.Wooper, P.Wingull, P.Marill, P.Remoraid, P.Tentacool, P.Mantyke,
+        P.Psyduck, P.Buizel, P.Goldeen, P.Barboach, P.Wooper, P.Wingull, P.Marill,
+        P.Remoraid, P.Tentacool, P.Mantyke,
     ],
     stablemulch: [
         P.Geodude, P.Onix, P.Machop, P.Bonsly, P.Nosepass, P.Rhyhorn,
     ],
     gooeymulch: [
-        P.Roselia, P.Cascoon, /*P.Stunky,*/ P.Weedle, P.Venonat,
+        P.Roselia, P.Cascoon, P.Stunky, P.Weedle, P.Venonat,
     ],
     amazemulch: [
         P.Marill, P.Ralts,
@@ -73,13 +73,14 @@ const feritilizerPokemon = {
         /*P.Gothita,*/ P.Wobbuffet, P.Slowpoke, P.Exeggcute, P.Jynx,
     ],
     honey: [
-        P.Wurmple, /*P.Combee,*/ P.Aipom,
+        P.Wurmple, /*P.Combee,*/ P.Aipom, /*P.Burmy,*/ P.Cherubi,
         P.Heracross, P.Munchlax,
     ],
     apricorncompost: [
         P.Caterpie, P.Metapod, P.Weedle, P.Kakuna, P.Spearow, P.Venonat,
         P.Exeggcute, P.Hoothoot, P.Ledyba, P.Spinarak, P.Aipom, P.Pineco,
         P.Wurmple, P.Seedot, P.Taillow, P.Shroomish, P.Slakoth, P.Starly,
+        /*P.Burmy,*/ /*P.Combee,*/ P.Cherubi,
     ],
     featheredmulch: [
         P.Pidgey, P.Rattata, P.Spearow, P.Vulpix, P.Zubat, P.Oddish, P.Meowth,
@@ -103,12 +104,12 @@ const feritilizerPokemon = {
         P.Zubat, P.Aron, P.Wooper,
     ],
     berrymulch: [
-    /*P.Skowvet,*/ /*P.Cherubi,*/ /*P.Greedent,*/ /*P.Applin,*/ /*P.Emolga,*/
+        /*P.Skowvet,*/ P.Cherubi,
     ],
     pokebeans: [
         P.Spearow, P.Zubat, P.Poliwag, P.Magnemite, P.Shellder, P.Gastly,
         P.Staryu, P.Scyther, P.Pinsir, P.Murkrow, P.Skarmory, P.Wingull,
-        P.Beldum,
+        P.Beldum, P.Drifloon,
     ]
 };
 export const fertilizerMutation = {
@@ -144,14 +145,29 @@ export function getHarvestTime(berry, harvestTime, fertilizer = 'oran') {
 export function isBerryHarvestable(berry, harvestTime, fertilizer = 'oran') {
     return getHarvestTime(berry, harvestTime, fertilizer) <= Date.now();
 }
+export function parsePlot(berry) {
+    // Parse entry
+    if (berry === undefined) {
+        return undefined;
+    }
+    const entries = Object.entries(berry);
+    let item, harvest, fertilizer;
+    for (const entry of entries) {
+        if (entry[0] === 'fertilizer') {
+            fertilizer = entry[1];
+        }
+        else {
+            item = entry[0];
+            harvest = entry[1];
+        }
+    }
+    return {
+        item, harvest, fertilizer,
+    };
+}
 export function isEmptyPlot(plot) {
-    if (!plot) {
-        return true;
-    }
-    if (JSON.stringify(plot) === "{}") {
-        return true;
-    }
-    return false;
+    const parse = parsePlot(plot);
+    return !parse || !parse.item;
 }
 export function getYield(berry, fertilizer = 'oran') {
     let count = Math.random() * (berry.yield.max - berry.yield.min) + berry.yield.min;
@@ -165,9 +181,9 @@ export function randomVariant(pkmn) {
     var _a;
     if (((_a = pkmn.novelMoves) === null || _a === void 0 ? void 0 : _a.length) > 1) {
         // Has var1 - varX
-        return Math.ceil(Math.random() * (pkmn.novelMoves.length - 1));
+        return Math.max(1, Math.ceil(Math.random() * (pkmn.novelMoves.length - 1)));
     }
-    return 0; // No variant, not a var0
+    return undefined; // No variant, not a var0
 }
 const randomItem = (array) => {
     return array[Math.floor(array.length * Math.random())];

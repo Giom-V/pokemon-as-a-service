@@ -6,59 +6,59 @@ export const standardBosses = [
     [],
     /* 1-Star */
     [{
-            species: Pokemon(P.Bulbasaur, { var: 2 }),
+            species: Pokemon(P.Chikorita, { var: 2 }),
         }, {
-            species: Pokemon(P.Charmander, { var: 2 })
+            species: Pokemon(P.Cyndaquil, { var: 2 })
         }, {
-            species: Pokemon(P.Squirtle, { var: 2 })
+            species: Pokemon(P.Totodile, { var: 2 })
         }, {
-            species: Pokemon(P.Pikachu, { var: 1 })
+            species: Pokemon(P.Elekid, { var: 2 })
         }, {
-            species: Pokemon(P.Meowth, { var: 1 })
+            species: Pokemon(P.Magby, { var: 2 })
         }],
     /* 2-Star */
     [{
-            species: Pokemon(P.Ivysaur, { var: 2 })
+            species: Pokemon(P.Bayleef, { var: 2 })
         }, {
-            species: Pokemon(P.Charmeleon, { var: 2 })
+            species: Pokemon(P.Quilava, { var: 2 })
         }, {
-            species: Pokemon(P.Wartortle, { var: 2 })
+            species: Pokemon(P.Croconaw, { var: 2 })
         }, {
-            species: Pokemon(P.Kabuto, { var: 1 })
+            species: Pokemon(P.Lileep, { var: 1 })
         }, {
-            species: Pokemon(P.Omanyte, { var: 1 })
+            species: Pokemon(P.Anorith, { var: 1 })
         }, {
-            species: `${P.Spinda}-f-var1`
+            species: `${P.Spinda}-g-var1`
         }],
     /* 3-Star */
     [{
-            species: Pokemon(P.Charizard, { var: 2 })
+            species: Pokemon(P.Typhlosion, { var: 2 })
         }, {
-            species: Pokemon(P.Venusaur, { var: 2 })
+            species: Pokemon(P.Meganium, { var: 2 })
         }, {
-            species: Pokemon(P.Blastoise, { var: 2 })
+            species: Pokemon(P.Feraligatr, { var: 2 })
         }, {
-            species: Pokemon(P.Omastar, { var: 1 })
+            species: Pokemon(P.Cradily, { var: 1 })
         }, {
-            species: Pokemon(P.Kabutops, { var: 1 })
+            species: Pokemon(P.Armaldo, { var: 1 })
         }, {
-            species: `${P.Spinda}-f-var1`
+            species: `${P.Spinda}-g-var1`
         }],
     /* 4-Star */
     [{
-            species: Pokemon(P.Altaria, { var: 2 })
+            species: Pokemon(P.Hitmonchan, { var: 2 })
         }, {
-            species: Pokemon(P.Chimecho, { var: 2 })
+            species: Pokemon(P.Hitmonlee, { var: 2 })
         }, {
-            species: Pokemon(P.Wailord, { var: 2 })
+            species: Pokemon(P.Hitmontop, { var: 2 })
         }, {
-            species: Pokemon(P.Walrein, { var: 2 })
+            species: Pokemon(P.Hariyama, { var: 2 })
         }],
     /* 5-Star */
     [{
-            species: Pokemon(P.Latias, { var: 1 })
+            species: Pokemon(P.Latias, { var: 2 })
         }, {
-            species: Pokemon(P.Latios, { var: 1 })
+            species: Pokemon(P.Latios, { var: 2 })
         }],
     /* 6-Star */
     [{
@@ -68,10 +68,10 @@ export const standardBosses = [
 // 1-2*
 export const timeBoss = {
     'Day': [{
-            species: Pokemon(P.Pidgeot, { var: 2 })
+            species: Pokemon(P.Solrock, { var: 2 })
         }],
     'Night': [{
-            species: Pokemon(P.Golbat, { var: 2 })
+            species: Pokemon(P.Lunatone, { var: 2 })
         }]
 };
 // 1-3*

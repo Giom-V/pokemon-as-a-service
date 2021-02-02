@@ -25,7 +25,8 @@ export const johto: PokemonData = {
       'Light Screen', 'Safeguard', 'Ingrain',
     ],
     "novelMoves": [[],
-      ["Earthquake"], // var1
+      ["Earthquake"], // var1, // var1
+      ['Leaf Storm', 'Iron Tail', 'Light Screen']
     ],
   },
   "potw-153": {
@@ -52,7 +53,8 @@ export const johto: PokemonData = {
       'Light Screen', 'Safeguard', 'Ingrain',
     ],
     "novelMoves": [[],
-      ["Earthquake"], // var1
+      ["Earthquake"], // var1, // var1
+      ['Leaf Storm', 'Iron Tail', 'Light Screen']
     ],
   },
   "potw-154": {
@@ -79,6 +81,7 @@ export const johto: PokemonData = {
     ],
     "novelMoves": [[],
       ["Earthquake"], // var1
+      ['Frenzy Plant', 'Outrage', 'Light Screen']
     ],
   },
   "potw-155": {
@@ -108,6 +111,7 @@ export const johto: PokemonData = {
     ],
     "novelMoves": [[],
       ["Rollout"], // var1
+      ['Flamethrower', 'Extrasensory', 'Will-O-Wisp'],
     ],
   },
   "potw-156": {
@@ -138,6 +142,7 @@ export const johto: PokemonData = {
     ],
     "novelMoves": [[],
       ["Rollout"], // var1
+      ['Fire Blast', 'Extrasensory', 'Will-O-Wisp'],
     ],
   },
   "potw-157": {
@@ -172,6 +177,7 @@ export const johto: PokemonData = {
     ],
     "novelMoves": [[],
       ["Brick Break"], // var1
+      ['Blast Burn', 'Extrasensory', 'Will-O-Wisp'],
     ],
   },
   "potw-158": {
@@ -204,6 +210,7 @@ export const johto: PokemonData = {
     ],
     "novelMoves": [[],
       ["Ice Fang"], // var1
+      ['Brine', 'Shadow Claw', 'Screech'],
     ],
   },
   "potw-159": {
@@ -237,6 +244,7 @@ export const johto: PokemonData = {
     ],
     "novelMoves": [[],
       ["Ice Fang"], // var1
+      ['Brine', 'Shadow Claw', 'Screech'],
     ],
   },
   "potw-160": {
@@ -271,6 +279,7 @@ export const johto: PokemonData = {
     ],
     "novelMoves": [[],
       ["Ice Fang"], // var1
+      ['Hydro Cannon', 'Shadow Claw', 'Screech'],
     ],
   },
   "potw-161": {
@@ -2604,7 +2613,8 @@ export const johto: PokemonData = {
       'Bulk Up', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
-      ['Facade']
+      ['Facade'],
+      ['Rock Slide'],
     ],
     "spDefense": 35,
     "spAttack": 35,
@@ -2629,7 +2639,8 @@ export const johto: PokemonData = {
       'Sandstorm', 'Rain Dance', 'Endeavor', 'Quick Attack',
     ],
     novelMoves: [[],
-      ['Close Combat', 'Stone Edge']
+      ['Close Combat', 'Stone Edge'],
+      ['Gyro Ball', 'Bulk Up'],
     ],
     "spAttack": 35,
     "spDefense": 110,
@@ -2693,7 +2704,8 @@ export const johto: PokemonData = {
       'Reflect', 'Light Screen', 'Screech', 'Quick Attack',
     ],
     novelMoves: [[],
-      ['Ice Punch']
+      ['Ice Punch'],
+      ['Quick Attack', 'Rain Dance'],
     ]
   },
   "potw-240": {
@@ -2710,7 +2722,8 @@ export const johto: PokemonData = {
       'Sunny Day', 'Belly Drum', 'Power Swap', 'Screech',
     ],
     novelMoves: [[],
-      ['Thunder Punch']
+      ['Thunder Punch'],
+      ['Mud-Slap', 'Sunny Day'],
     ],
     "spAttack": 55,
     "spDefense": 55,

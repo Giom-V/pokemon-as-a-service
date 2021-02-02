@@ -3493,7 +3493,8 @@ export const kanto = {
             'Knock Off',
         ],
         novelMoves: [[],
-            ['Blaze Kick']
+            ['Blaze Kick'],
+            ['Stone Edge', 'Bulk Up'],
         ],
         "spAttack": 35,
         "spDefense": 110,
@@ -3519,7 +3520,8 @@ export const kanto = {
             'Agility',
         ],
         novelMoves: [[],
-            ['Throat Chop']
+            ['Throat Chop'],
+            ['Stone Edge', 'Bulk Up'],
         ],
         "spAttack": 35,
         "spDefense": 110,

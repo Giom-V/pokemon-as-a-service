@@ -531,7 +531,9 @@ export const sinnoh: PokemonData = {
       'Iron Tail', 'Thunderbolt', 'Dig', 'Shock Wave', 'Charge Beam',
       'Thunder Wave', 'Thunder Punch', 'Mud-Slap', 'Rollout', 'Fake Tears',
       'Defense Curl',
-    ]
+    ],
+    novelMoves: [['Mud-Slap', 'Rollout', 'Light Screen'],
+    ],
   },
   'potw-418': {
     species: 'Buizel',
@@ -586,7 +588,7 @@ export const sinnoh: PokemonData = {
       'Growth', 'Sunny Day', 'Solar Beam', 'Mega Drain', 'Safeguard',
       'Swords Dance', 'Rollout', 'Tickle', 'Nature Power', 'Grass Whistle',
     ],
-  },/*
+  },
   'potw-422': {
     species: 'Shellos', forms: ['westsea', 'eastsea'],
     type1: 'Water',
@@ -613,7 +615,7 @@ export const sinnoh: PokemonData = {
       'Earthquake', 'Dig', 'Sandstorm', 'Rock Tomb', 'Stone Edge',
       'Rock Slide',
     ],
-  },*/
+  },
   'potw-424': {
     species: 'Ambipom',
     gender: ['male', 'female'],
@@ -800,7 +802,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Signal Beam'],
     ],
-  },/*
+  },
   'potw-434': {
     species: 'Stunky',
     type1: 'Poison', type2: 'Dark',
@@ -828,7 +830,7 @@ export const sinnoh: PokemonData = {
       'Sludge', 'Shadow Claw', 'Dark Pulse', 'Defog', 'Fury Cutter', 'Swift',
       'Mud-Slap', 'Scary Face', 'Haze', 'Double-Edge',
     ]
-  },*//*
+  },
   'potw-436': {
     species: 'Bronzor',
     type1: 'Steel', type2: 'Psychic',
@@ -859,7 +861,7 @@ export const sinnoh: PokemonData = {
       'Rock Polish', 'Rock Slide', 'Dream Eater', 'Flash Cannon', 'Trick Room',
       'Switcheroo', 'Rollout',
     ],
-  },*/
+  },
   'potw-438': {
     species: 'Bonsly',
     type1: 'Rock',
@@ -956,7 +958,7 @@ export const sinnoh: PokemonData = {
       ['Psychic', 'Shock Wave'],
       ['Egg Bomb', 'Icy Wind'],
     ],
-  },/*
+  },
   'potw-441': {
     species: 'Chatot',
     type1: 'Normal', type2: 'Flying',
@@ -968,7 +970,7 @@ export const sinnoh: PokemonData = {
       'Feather Dance', 'Hyper Voice', 'Sunny Day', 'Rain Dance', 'Aerial Ace',
       'Defog', 'Ominous Wind', 'Swift', 'Mud-Slap', 'Tailwind', 'Agility', 'Nasty Plot',
     ],
-  },*/
+  },
   'potw-442': {
     species: 'Spiritomb',
     type1: 'Ghost', type2: 'Dark',
@@ -1188,7 +1190,7 @@ export const sinnoh: PokemonData = {
       'Rock Slide', 'Fury Cutter', 'Icy Wind', 'Ice Punch', 'Thunder Punch',
       'Knock Off', 'Dynamic Punch', 'Smelling Salts',
     ]
-  },*//*
+  },*/
   'potw-455': {
     species: 'Carnivine',
     type1: 'Grass',
@@ -1201,7 +1203,7 @@ export const sinnoh: PokemonData = {
       'Sludge', 'Energy Ball', 'Swords Dance', 'Fury Cutter', 'Knock Off', 'Mud-Slap',
       'Seed Bomb',
     ]
-  },*//*
+  },/*
   'potw-456': {
     species: 'Finnon', gender: ['male', 'female'],
     type1: 'Water',

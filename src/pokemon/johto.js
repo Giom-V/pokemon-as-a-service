@@ -24,6 +24,7 @@ export const johto = {
         ],
         "novelMoves": [[],
             ["Earthquake"],
+            ['Leaf Storm', 'Iron Tail', 'Light Screen']
         ],
     },
     "potw-153": {
@@ -51,6 +52,7 @@ export const johto = {
         ],
         "novelMoves": [[],
             ["Earthquake"],
+            ['Leaf Storm', 'Iron Tail', 'Light Screen']
         ],
     },
     "potw-154": {
@@ -77,6 +79,7 @@ export const johto = {
         ],
         "novelMoves": [[],
             ["Earthquake"],
+            ['Frenzy Plant', 'Outrage', 'Light Screen']
         ],
     },
     "potw-155": {
@@ -106,6 +109,7 @@ export const johto = {
         ],
         "novelMoves": [[],
             ["Rollout"],
+            ['Flamethrower', 'Extrasensory', 'Will-O-Wisp'],
         ],
     },
     "potw-156": {
@@ -136,6 +140,7 @@ export const johto = {
         ],
         "novelMoves": [[],
             ["Rollout"],
+            ['Fire Blast', 'Extrasensory', 'Will-O-Wisp'],
         ],
     },
     "potw-157": {
@@ -170,6 +175,7 @@ export const johto = {
         ],
         "novelMoves": [[],
             ["Brick Break"],
+            ['Blast Burn', 'Extrasensory', 'Will-O-Wisp'],
         ],
     },
     "potw-158": {
@@ -202,6 +208,7 @@ export const johto = {
         ],
         "novelMoves": [[],
             ["Ice Fang"],
+            ['Brine', 'Shadow Claw', 'Screech'],
         ],
     },
     "potw-159": {
@@ -235,6 +242,7 @@ export const johto = {
         ],
         "novelMoves": [[],
             ["Ice Fang"],
+            ['Brine', 'Shadow Claw', 'Screech'],
         ],
     },
     "potw-160": {
@@ -269,6 +277,7 @@ export const johto = {
         ],
         "novelMoves": [[],
             ["Ice Fang"],
+            ['Hydro Cannon', 'Shadow Claw', 'Screech'],
         ],
     },
     "potw-161": {
@@ -2602,7 +2611,8 @@ export const johto = {
             'Bulk Up', 'Sunny Day', 'Rain Dance',
         ],
         novelMoves: [[],
-            ['Facade']
+            ['Facade'],
+            ['Rock Slide'],
         ],
         "spDefense": 35,
         "spAttack": 35,
@@ -2627,7 +2637,8 @@ export const johto = {
             'Sandstorm', 'Rain Dance', 'Endeavor', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Close Combat', 'Stone Edge']
+            ['Close Combat', 'Stone Edge'],
+            ['Gyro Ball', 'Bulk Up'],
         ],
         "spAttack": 35,
         "spDefense": 110,
@@ -2691,7 +2702,8 @@ export const johto = {
             'Reflect', 'Light Screen', 'Screech', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Ice Punch']
+            ['Ice Punch'],
+            ['Quick Attack', 'Rain Dance'],
         ]
     },
     "potw-240": {
@@ -2708,7 +2720,8 @@ export const johto = {
             'Sunny Day', 'Belly Drum', 'Power Swap', 'Screech',
         ],
         novelMoves: [[],
-            ['Thunder Punch']
+            ['Thunder Punch'],
+            ['Mud-Slap', 'Sunny Day'],
         ],
         "spAttack": 55,
         "spDefense": 55,
