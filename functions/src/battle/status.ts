@@ -500,7 +500,7 @@ export const StatusMap: IStatusMap = {
     onTurnStart: nop,
     onTurnEnd: nop,
     onTargetMove: ({move}) => {
-      if (move.name === 'Earthquake') {
+      if (move.name === 'Earthquake' || move.name === 'Magnitude') {
         move.power *= 2
         return { msg: [] }
       }
@@ -534,7 +534,13 @@ export const StatusMap: IStatusMap = {
     onTurnStart: nop,
     onTurnEnd: nop,
     onTargetMove: ({move}) => {
-      if (move.name === 'Thunder') {
+      if (move.name === 'Thunder' ||
+          move.name === 'Sky Uppercut' ||
+          move.name === 'Hurricane') {
+        move.power *= 1
+        return { msg: [] }
+      }
+      if (move.name === 'Gust') {
         move.power *= 2
         return { msg: [] }
       }

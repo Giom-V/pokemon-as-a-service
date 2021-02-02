@@ -599,13 +599,9 @@ export const Movepool: Movepool = {
     }
   },
   Bide: {
-    name: 'Bide',
-    accuracy: 1,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 1,
-    power: 0,
-    type: 'Normal',
+    name: 'Bide', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 1, power: 0,
     onBeforeMove: ({caster, move}) => {
       const condition = getCondition(caster, 'Biding')
       if (condition && condition.turnsActive === 2) {
@@ -696,13 +692,9 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => Paralyze(inp, 0.25),
   },
   'Bone Club': {
-    name: 'Bone Club',
-    accuracy: 0.85,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 1.5,
-    power: 1.25,
-    type: 'Ground',
+    name: 'Bone Club', type: 'Ground',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.85, criticalHit: 1, power: 1.25,
     onBeforeMove: nop,
     onAfterMove: (inp) => Flinch(inp, 0.25),
   },
@@ -899,7 +891,7 @@ export const Movepool: Movepool = {
   },
   Chatter: {
     name: 'Chatter', type: 'Flying',
-    attackKey: 'spAttack', defenseKey: 'spDefense',
+    attackKey: 'spAttack', defenseKey: 'spDefense', sound: true,
     power: 1, accuracy: 1, criticalHit: 1,
     onBeforeMove: nop,
     onAfterMove: (inp) => Confuse(inp, 1)
@@ -934,13 +926,9 @@ export const Movepool: Movepool = {
     }
   },
   Confide: {
-    name: 'Confide',
-    accuracy: 1,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 0,
-    power: 0,
-    type: 'Normal',
+    name: 'Confide', type: 'Normal', sound: true,
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
     onBeforeMove: nop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spAttack', -1)
   },
@@ -1647,7 +1635,7 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.5,
     type: 'Normal',
-    priority: 1,
+    priority: 3,
     onBeforeMove: nop,
     onAfterMove: (inp) => Flinch(inp, 1),
   },
@@ -1818,13 +1806,9 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => SpdNerf(inp.target, inp, 0.25),
   },
   'Focus Punch': {
-    name: 'Focus Punch',
-    accuracy: 1,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 1,
-    power: 2.5,
-    type: 'Fighting',
+    name: 'Focus Punch', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense', priority: -3,
+    accuracy: 1, criticalHit: 1, power: 2.5,
     onBeforeMove: ({caster, move}) => {
       console.log('Focus', caster.conditions)
       const focusing = getCondition(caster, 'Focused')
@@ -1990,13 +1974,9 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => Poison(inp, 0.25),
   },
   Gust: {
-    name: 'Gust',
-    accuracy: 1,
-    attackKey: 'spAttack',
-    defenseKey: 'spDefense',
-    criticalHit: 1,
-    power: 0.5,
-    type: 'Flying',
+    name: 'Gust', type: 'Flying',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    accuracy: 1, criticalHit: 1, power: 0.5,
     onBeforeMove: nop,
     onAfterMove: nop,
   },
@@ -2161,13 +2141,9 @@ export const Movepool: Movepool = {
     onAfterMove: nop
   },
   Howl: {
-    name: 'Howl',
-    accuracy: Infinity,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 0,
-    power: 0,
-    type: 'Dark',
+    name: 'Howl', type: 'Dark', sound: true,
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'attack', 1)
   },
@@ -2640,13 +2616,9 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => AtkBuff(inp.caster, inp, 0.25),
   },
   'Metal Sound': {
-    name: 'Metal Sound',
-    accuracy: 0.85,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 0,
-    power: 0,
-    type: 'Steel',
+    name: 'Metal Sound', type: 'Steel', sound: true,
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.85, criticalHit: 0, power: 0,
     onBeforeMove: nop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spDefense', -2),
   },
@@ -2681,13 +2653,9 @@ export const Movepool: Movepool = {
     onAfterMove: nop,
   },
   Mimic: {
-    name: 'Mimic',
-    accuracy: 1,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 0,
-    power: 0,
-    type: 'Normal',
+    name: 'Mimic', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
     onBeforeMove: nop,
     onAfterMove: ({caster, target}) => {
       // Caster replaces moveset with target
@@ -3710,12 +3678,16 @@ export const Movepool: Movepool = {
     name: 'Shadow Force', type: 'Ghost',
     attackKey: 'attack', defenseKey: 'defense',
     power: 1.4, accuracy: 1, criticalHit: 1,
-    onBeforeMove: ({caster, move}) => {
+    onBeforeMove: ({caster, target, move}) => {
       const ashadow = getCondition(caster, 'AShadow')
       if (!ashadow) {
         move.failed = true
         return APPLY_TEMP_STATUS(caster, StatusMap.AShadow,
           `${caster.species} dissolved into the ground`)
+      }
+      if (getCondition(target, 'Protect')) {
+        // Break through Protect
+        removeCondition(target, 'Protect')
       }
       removeCondition(caster, 'AShadow') // Reset
       return {
@@ -3823,13 +3795,9 @@ export const Movepool: Movepool = {
     onAfterMove: nop,
   },
   Slam: {
-    name: 'Slam',
-    accuracy: 0.75,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 1.5,
-    power: 1.5,
-    type: 'Normal',
+    name: 'Slam', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.75, criticalHit: 1, power: 1.5,
     onBeforeMove: nop,
     onAfterMove: nop
   },
@@ -3974,7 +3942,7 @@ export const Movepool: Movepool = {
   'Spacial Rend': {
     name: 'Spacial Rend', type: 'Dragon',
     attackKey: 'spAttack', defenseKey: 'spDefense',
-    power: 1.1, accuracy: 0.95, criticalHit: 3,
+    power: 1.1, accuracy: 0.95, criticalHit: 2,
     onAfterMove: nop,
     onBeforeMove: nop,
   },
@@ -4058,13 +4026,9 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1)
   },
   'Struggle': {
-    name: 'Struggle',
-    accuracy: 1,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 1,
-    power: 0.5,
-    type: 'Status',
+    name: 'Struggle', type: 'Status',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 1, power: 0.5,
     onBeforeMove: ({caster}) => {
       const log = newLog()
       log.add(`${caster.species} has no usable moves.`)
@@ -4423,13 +4387,9 @@ export const Movepool: Movepool = {
     }
   },
   'Trick Room': {
-    name: 'Trick Room',
-    accuracy: Infinity,
-    attackKey: 'attack',
-    defenseKey: 'defense',
-    criticalHit: 0,
-    power: 0,
-    type: 'Psychic',
+    name: 'Trick Room', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense', priority: -7,
+    accuracy: Infinity, criticalHit: 0, power: 0,
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = newLog()

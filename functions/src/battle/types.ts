@@ -188,5 +188,11 @@ export const logDamage = (target: Pokemon, damage: number) => {
 }
 
 export const logHeal = (target: Pokemon, damage: number) => {
-  return logDamage(target, -damage)
+  const heal = -damage
+  const log = newLog()
+  if (target.fainted) return log // Don't beat a dead horse
+  const hpCurrent = Math.floor(target.currentHp)
+  target.currentHp = Math.min(Math.max(Math.floor(target.currentHp - heal), 0), target.totalHp)
+  log.add(`${target.species}: ${hpCurrent} -> ${target.currentHp}`)
+  return log
 }
