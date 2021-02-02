@@ -3487,14 +3487,15 @@ export const kanto: PokemonData = {
     moveTMs: [
       'Bide', 'Earthquake', 'Mud-Slap', 'Dynamic Punch',
       'Rock Tomb', 'Focus Punch',
-      'Rock Slide',  'Stone Edge', 'Close Combat', 'Superpower',
+      'Rock Slide', 'Stone Edge', 'Close Combat', 'Superpower',
       'Protect', 'Snore', 'Facade', 'Swagger',
       'Metronome',
       'Bulk Up', 'Sunny Day', 'Rain Dance',
       'Knock Off',
     ],
     novelMoves: [[],
-      ['Blaze Kick']
+      ['Blaze Kick'],
+      ['Stone Edge', 'Bulk Up'],
     ],
     "spAttack": 35,
     "spDefense": 110,
@@ -3520,7 +3521,8 @@ export const kanto: PokemonData = {
       'Agility',
     ],
     novelMoves: [[],
-      ['Throat Chop']
+      ['Throat Chop'],
+      ['Stone Edge', 'Bulk Up'],
     ],
     "spAttack": 35,
     "spDefense": 110,
