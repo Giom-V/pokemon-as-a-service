@@ -281,63 +281,63 @@ const ITEMS_HOLD: ItemList = {
   },
   deepseatooth: {
     label: 'Deep Sea Tooth',
-    category: 'items',
+    category: 'hold',
     description: 'A large sharp tooth from the ocean depths. A certain Pokemon enjoys holding it.',
     buy: 0, sell: 10,
     battle: true, daycare: false,
   },
   deepseascale: {
     label: 'Deep Sea Scale',
-    category: 'items',
+    category: 'hold',
     description: 'A rough scale from the ocean depths. A certain Pokemon enjoys holding it.',
     buy: 0, sell: 10,
     battle: true, daycare: false,
   },
   reapercloth: {
     label: 'Reaper Cloth',
-    category: 'items',
+    category: 'hold',
     description: `A shredded piece of cloth that gives off bad vibes. A certain Pokemon seems to enjoy it, oddly enough.`,
     buy: 0, sell: 10,
     battle: false, daycare: false,
   },
   razorfang: {
     label: 'Razor Fang',
-    category: 'items',
+    category: 'hold',
     description: 'A sharp fang that a certain Pokemon enjoys. It boosts the chance of flinching if held.',
     buy: 0, sell: 10,
     battle: true, daycare: false,
   },
   razorclaw: {
     label: 'Razor Claw',
-    category: 'items',
+    category: 'hold',
     description: 'A hooked claw that a certain Pokemon enjoys. It boosts the chance of critical hits if held.',
     buy: 0, sell: 10,
     battle: true, daycare: false,
   },
   protector: {
     label: 'Protector',
-    category: 'items',
+    category: 'hold',
     description: 'A protective item that a certain Pokemon enjoys.',
     buy: 0, sell: 12,
     battle: false, daycare: false,
   },
   dubiousdisc: {
     label: 'Dubious Disc',
-    category: 'items',
+    category: 'hold',
     description: 'A clear disc that contains malware. A certain Pokemon enjoys it.',
     buy: 0, sell: 12,
     battle: false, daycare: false,
   },
   electirizer: {
     label: 'Electirizer',
-    category: 'items',
+    category: 'hold',
     description: 'A box that contains high voltage. A certain Pokemon enjoys it.',
     buy: 0, sell: 12,
     battle: false, daycare: false,
   },
   magmarizer: {
     label: 'Magmarizer',
-    category: 'items',
+    category: 'hold',
     description: 'A box that contains a boiling furnace. A certain Pokemon enjoys it.',
     buy: 0, sell: 12,
     battle: false, daycare: false,
@@ -628,7 +628,7 @@ const ITEMS_BERRIES: BerryList = {
     description: 'A berry that can be held which greatly heals in a pinch. However, it will cause confusion.',
     buy: 10, sell: 5,
     battle: true, daycare: false,
-    growTime: 24, yield: {min: 3, max: 9},
+    growTime: 36, yield: {min: 3, max: 9},
   },
   chilan: BERRY_TYPE('Chilan Berry', 'Normal'),
   wacan: BERRY_TYPE('Wacan Berry', 'Electric'),
@@ -637,6 +637,9 @@ const ITEMS_BERRIES: BerryList = {
   rindo: BERRY_TYPE('Rindo Berry', 'Grass'),
   yache: BERRY_TYPE('Yache Berry', 'Ice'),
   chople: BERRY_TYPE('Chople Berry', 'Fighting'),
+  kebia: BERRY_TYPE('Kebia Berry', 'Poison'),
+  shuca: BERRY_TYPE('Shuca Berry', 'Ground'),
+  coba: BERRY_TYPE('Coba Berry', 'Flying'),
 }
 
 const ITEMS_FERTILIZER: ItemList = {
@@ -649,7 +652,7 @@ const ITEMS_FERTILIZER: ItemList = {
   dampmulch: {
     label: 'Damp Mulch', category: 'fertilizer',
     description: 'A mulch that increases growth time and yield',
-    buy: 0, sell: 0,
+    buy: 3, sell: 1,
     battle: false, daycare: false,
   },
   stablemulch: {
@@ -1233,6 +1236,12 @@ const ITEMS_TMS: ItemList = {
     buy: 0, sell: 15,
     battle: true, daycare: false,
   },
+  [TX('tm', 'Brine')]: {
+    label: 'TM-044 Brine',
+    category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
   [TX('tm', 'Smelling Salts')]: {
     label: 'TM-049 Smelling Salts',
     category: 'tms',
@@ -1293,32 +1302,32 @@ const ITEMS_TMS: ItemList = {
     buy: 0, sell: 10,
     battle: true, daycare: false,
   },
+  [TX('tm', 'Dark Pulse')]: {
+    label: 'TM-089 Dark Pulse',
+    category: 'tms',
+    buy: 20, sell: 10,
+    battle: true, daycare: false,
+  },
   [TX('tm', 'Nature Power')]: {
-    label: 'TM-089 Nature Power',
+    label: 'TM-090 Nature Power',
     category: 'tms',
     buy: 20, sell: 10,
     battle: true, daycare: false,
   },
   [TX('tm', 'Secret Power')]: {
-    label: 'TM-090 Secret Power',
+    label: 'TM-091 Secret Power',
     category: 'tms',
     buy: 20, sell: 10,
     battle: true, daycare: false,
   },
   [TX('tm', 'Ancient Power')]: {
-    label: 'TM-091 Ancient Power',
+    label: 'TM-092 Ancient Power',
     category: 'tms',
     buy: 0, sell: 10,
     battle: true, daycare: false,
   },
   [TX('tm', 'Superpower')]: {
-    label: 'TM-092 Superpower',
-    category: 'tms',
-    buy: 20, sell: 10,
-    battle: true, daycare: false,
-  },
-  [TX('tm', 'Dark Pulse')]: {
-    label: 'TM-093 Dark Pulse',
+    label: 'TM-093 Superpower',
     category: 'tms',
     buy: 20, sell: 10,
     battle: true, daycare: false,
@@ -1483,10 +1492,10 @@ const ITEMS_TRS: ItemList = {
     buy: 10, sell: 5,
     battle: true, daycare: false,
   },
-  [TX('tr', 'Charm')]: {
-    label: 'TR-026 Charm',
+  [TX('tr', 'Defog')]: {
+    label: 'TR-026 Defog',
     category: 'trs',
-    buy: 10, sell: 5,
+    buy: 0, sell: 6,
     battle: true, daycare: false,
   },
   [TX('tr', 'Hail')]: {
@@ -1603,10 +1612,10 @@ const ITEMS_TRS: ItemList = {
     buy: 0, sell: 6,
     battle: true, daycare: false,
   },
-  [TX('tr', 'Defog')]: {
-    label: 'TR-046 Defog',
+  [TX('tr', 'Charm')]: {
+    label: 'TR-046 Charm',
     category: 'trs',
-    buy: 0, sell: 6,
+    buy: 10, sell: 5,
     battle: true, daycare: false,
   },
   [TX('tr', 'Rock Polish')]: {
@@ -1617,6 +1626,12 @@ const ITEMS_TRS: ItemList = {
   },
   [TX('tr', 'Acupressure')]: {
     label: 'TR-048 Acupressure',
+    category: 'trs',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Power Trick')]: {
+    label: 'TR-049 Power Trick',
     category: 'trs',
     buy: 0, sell: 6,
     battle: true, daycare: false,

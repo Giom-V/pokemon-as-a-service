@@ -69,7 +69,9 @@ export const TMS_RSE: ItemId[] = [
 ]
 
 export const TMS_DPPt: ItemId[] = [
-  'tm-Double Hit', 'tm-Stone Edge', 'tm-Leaf Storm', 'tm-Close Combat'
+  'tm-Double Hit', 'tm-Stone Edge', 'tm-Leaf Storm', 'tm-Close Combat',
+  'tm-Brine',
+  'tm-Dark Pulse',
 ]
 
 export const TRS_RB: ItemId[] = [
@@ -91,7 +93,8 @@ export const TRS_RSE: ItemId[] = [
 ]
 
 export const TRS_DPPt: ItemId[] = [
-  'tr-Nasty Plot', 'tr-Embargo', 'tr-Defog', 'tr-Rock Polish', 'tr-Acupressure'
+  'tr-Nasty Plot', 'tr-Embargo', 'tr-Defog', 'tr-Rock Polish', 'tr-Acupressure',
+  'tr-Power Trick',
 ]
 
 export const TREASURE: ItemId[] = [
