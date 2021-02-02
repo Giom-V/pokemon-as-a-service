@@ -10,6 +10,7 @@ import { RED_ORB, BLUE_ORB } from "./legendary-quests";
 import { season, Location } from './locations-list'
 import spacetime from 'spacetime'
 import { timeOfDay } from "./location.utils";
+import { location_cron } from "./location";
 
 const nop = () => ''
 
@@ -118,6 +119,11 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
     const time = timeOfDay(spacetime(now, location.timezone))
     if (time === 'Night') {
       list.push(P.Zubat)
+    }
+    if (location.forecast === 'Fog') {
+      if (sinnoh) {
+        list.push(P.Stunky)
+      }
     }
     if (location.forecast === 'Heat Wave') {
       if (sinnoh) {
@@ -349,8 +355,19 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
         list.push(P.Torkoal, P.Torkoal, P.Castform_Sunny)
       }
     }
-    if (location.forecast === 'Rain' && hoenn) {
-      list.push(P.Castform_Rainy)
+    if (location.forecast === 'Rain') {
+      if (hoenn) {
+        list.push(P.Castform_Rainy)
+      }
+      if (sinnoh) {
+        if (location.hemiLong === 'West') {
+          const westsea = `${P.Shellos}-westsea` as BadgeId
+          list.push(westsea, westsea)
+        } else {
+          const eastsea = `${P.Shellos}-eastsea` as BadgeId
+          list.push(eastsea, eastsea)
+        }
+      }
     }
     if (location.forecast === 'Sandstorm' && hoenn) {
       list.push(P.Trapinch, P.Trapinch)
@@ -380,6 +397,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
       list.push('potw-024', 'potw-024') // Arbok
       if (hoenn) {
         list.push(P.Numel, P.Numel)
+      }
+      if (sinnoh) {
+        list.push(P.Bronzor, P.Bronzor)
       }
     }
     if (location.region === 'Asia' && hoenn) {
@@ -412,6 +432,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
       if (hoenn) {
         list.push('potw-314', 'potw-314', // Illumise
           'potw-311', 'potw-311') // Plusle
+      }
+      if (sinnoh) {
+        list.push(P.Chatot, P.Chatot)
       }
     }
     if (location.region === 'Asia') {
@@ -603,8 +626,19 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
         list.push(`${P.Cherrim}-sunshine` as BadgeId, `${P.Cherrim}-sunshine` as BadgeId)
       }
     }
-    if (location.forecast === 'Rain' && hoenn) {
-      list.push(P.Lombre, P.Lombre)
+    if (location.forecast === 'Rain') {
+      if (hoenn) {
+        list.push(P.Lombre, P.Lombre)
+      }
+      if (sinnoh) {
+        if (location.hemiLong === 'West') {
+          const westsea = `${P.Gastrodon}-westsea` as BadgeId
+          list.push(westsea, westsea)
+        } else {
+          const eastsea = `${P.Gastrodon}-eastsea` as BadgeId
+          list.push(eastsea, eastsea)
+        }
+      }
     }
     if (location.forecast === 'Sandstorm' && hoenn) {
       list.push(P.Vibrava, P.Vibrava)
@@ -624,8 +658,13 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
         list.push(P.Luxray, P.Luxray)
       }
     }
-    if (location.region === 'Africa / Middle East' && hoenn) {
-      list.push(P.Camerupt, P.Camerupt)
+    if (location.region === 'Africa / Middle East') {
+      if (hoenn) {
+        list.push(P.Camerupt, P.Camerupt)
+      }
+      if (sinnoh) {
+        list.push(P.Bronzong, P.Bronzong)
+      }
     }
     if (location.region === 'Asia' && hoenn) {
       list.push(P.Medicham, P.Medicham)
@@ -782,7 +821,9 @@ const ENCOUNTERS_SAFARI = (user) => {
   ]
 
   if (sinnoh) {
-    list.push(P.Staravia, P.Yanma, P.Budew, /* P.Bidoof, */ /* P.Skorupi, */ /* P.Croagunk, */ /* P.Carnivine, */)
+    list.push(P.Staravia, P.Yanma, P.Budew,
+      P.Bidoof, /* P.Skorupi, */ /* P.Croagunk, */
+      P.Carnivine)
   }
 
   return {
@@ -1149,7 +1190,7 @@ const ENCOUNTERS_NET = (_, __, location?: Location) => {
   }
 }
 
-const ENCOUNTERS_DUSK = (user, _, location: Location) => {
+const ENCOUNTERS_DUSK = (user, now: Date, location: Location) => {
   const hoenn =  enableRse(user)
   const sinnoh =  enableDppt(user)
   const list: BadgeId[] = [
@@ -1158,10 +1199,16 @@ const ENCOUNTERS_DUSK = (user, _, location: Location) => {
   if (hoenn) {
     list.push(P.Duskull)
   }
-  if (sinnoh) {
-    list.push(P.Chingling, /* P.Kricketune,*/ /*P.Skuntank*/)
-  }
   if (location) {
+    const time = timeOfDay(spacetime(now, location.timezone))
+    if (sinnoh && time === 'Night') {
+      list.push(P.Chingling)
+    }
+    if (location.forecast === 'Fog') {
+      if (sinnoh) {
+        list.push(P.Skuntank)
+      }
+    }
     if (location.terrain === 'Grasslands') {
       if (sinnoh) {
         list.push(P.Kricketune)

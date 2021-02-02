@@ -424,8 +424,8 @@ exports.release = functions.https.onCall(async (data, context) => {
           ? itemMap.set(item, itemMap.get(item) + 1) : itemMap.set(item, 1)
       )
       const cPokeball = itemMap.get('pokeball') || 0
-      const cGreatball = itemMap.get('pokeball') || 0
-      const cUltraball = itemMap.get('pokeball') || 0
+      const cGreatball = itemMap.get('greatball') || 0
+      const cUltraball = itemMap.get('ultraball') || 0
       return {
         html: `You thanked your Pokemon and let them move along.
           As you stared off into the sunset, you found some treasure bag.<br><br>
