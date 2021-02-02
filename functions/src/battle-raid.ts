@@ -594,6 +594,71 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   return raid.players[userId]
 })
 
+function buffRaidBoss(opponentPokemon, rating) {
+  switch (rating) {
+    case 1: {
+      opponentPokemon.totalHp *= 8
+      opponentPokemon.currentHp *= 8
+      opponentPokemon.attack *= 3.25
+      opponentPokemon.spAttack *= 3.25
+      opponentPokemon.defense *= 3.75
+      opponentPokemon.spDefense *= 3.75
+      opponentPokemon.speed *= 2
+      break;
+    }
+    case 2: {
+      opponentPokemon.totalHp *= 12.5
+      opponentPokemon.currentHp *= 12.5
+      opponentPokemon.attack *= 3.75
+      opponentPokemon.spAttack *= 3.75
+      opponentPokemon.defense *= 4.5
+      opponentPokemon.spDefense *= 4.5
+      opponentPokemon.speed *= 2.25
+      break;
+    }
+    case 3: {
+      opponentPokemon.totalHp *= 16
+      opponentPokemon.currentHp *= 16
+      opponentPokemon.attack *= 3.75
+      opponentPokemon.spAttack *= 3.75
+      opponentPokemon.defense *= 4.75
+      opponentPokemon.spDefense *= 4.75
+      opponentPokemon.speed *= 2.5
+      break;
+    }
+    case 4: {
+      opponentPokemon.totalHp *= 20
+      opponentPokemon.currentHp *= 20
+      opponentPokemon.attack *= 4
+      opponentPokemon.spAttack *= 4
+      opponentPokemon.defense *= 5
+      opponentPokemon.spDefense *= 5
+      opponentPokemon.speed *= 2.75
+      break;
+    }
+    case 5: {
+      opponentPokemon.totalHp *= 24
+      opponentPokemon.currentHp *= 24
+      opponentPokemon.attack *= 4
+      opponentPokemon.spAttack *= 4
+      opponentPokemon.defense *= 5.75
+      opponentPokemon.spDefense *= 5.75
+      opponentPokemon.speed *= 3
+      break;
+    }
+    case 6: {
+      opponentPokemon.totalHp *= 26
+      opponentPokemon.currentHp *= 26
+      opponentPokemon.attack *= 4
+      opponentPokemon.spAttack *= 4
+      opponentPokemon.defense *= 6.25
+      opponentPokemon.spDefense *= 6.25
+      opponentPokemon.speed *= 3
+      break;
+    }
+  }
+}
+
 async function matchup(players: string[], heldItems: string[], opponent: string, rating: number, location: Location): Promise<ExecuteLog> {
 
   const playerPokemon = players.map((id, index) => {
@@ -650,68 +715,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
   }
 
   // Buff Raid Boss
-  switch (rating) {
-    case 1: {
-      opponentPokemon.totalHp *= 7
-      opponentPokemon.currentHp *= 7
-      opponentPokemon.attack *= 3.25
-      opponentPokemon.spAttack *= 3.25
-      opponentPokemon.defense *= 3.5
-      opponentPokemon.spDefense *= 3.5
-      opponentPokemon.speed *= 2
-      break;
-    }
-    case 2: {
-      opponentPokemon.totalHp *= 11
-      opponentPokemon.currentHp *= 11
-      opponentPokemon.attack *= 3.75
-      opponentPokemon.spAttack *= 3.75
-      opponentPokemon.defense *= 4.5
-      opponentPokemon.spDefense *= 4.5
-      opponentPokemon.speed *= 2.25
-      break;
-    }
-    case 3: {
-      opponentPokemon.totalHp *= 14
-      opponentPokemon.currentHp *= 14
-      opponentPokemon.attack *= 3.75
-      opponentPokemon.spAttack *= 3.75
-      opponentPokemon.defense *= 4.75
-      opponentPokemon.spDefense *= 4.75
-      opponentPokemon.speed *= 2.5
-      break;
-    }
-    case 4: {
-      opponentPokemon.totalHp *= 17
-      opponentPokemon.currentHp *= 17
-      opponentPokemon.attack *= 4
-      opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 5
-      opponentPokemon.spDefense *= 5
-      opponentPokemon.speed *= 2.75
-      break;
-    }
-    case 5: {
-      opponentPokemon.totalHp *= 20
-      opponentPokemon.currentHp *= 20
-      opponentPokemon.attack *= 4
-      opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 5.75
-      opponentPokemon.spDefense *= 5.75
-      opponentPokemon.speed *= 3
-      break;
-    }
-    case 6: {
-      opponentPokemon.totalHp *= 23
-      opponentPokemon.currentHp *= 23
-      opponentPokemon.attack *= 4
-      opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 6.25
-      opponentPokemon.spDefense *= 6.25
-      opponentPokemon.speed *= 3
-      break;
-    }
-  }
+  buffRaidBoss(opponentPokemon, rating)
 
   const options: BattleOptions = {
     opponentMoves: (() => {

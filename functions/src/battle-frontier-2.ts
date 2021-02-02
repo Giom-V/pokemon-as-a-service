@@ -87,6 +87,20 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move,
   const casterItem = caster.heldItem
   const targetItem = target.heldItem
 
+  const casterAbility = caster.ability
+  const targetAbility = target.ability
+
+  if (casterAbility) {
+    log.push(casterAbility.onMoveUsed(caster, move))
+  }
+
+  const targetPrefix = invPrefix(prefix)
+  const moveInput: MoveInput = {
+    caster, target, move, field, prefix, targetPrefix
+  }
+
+  log.push(move.onBeforeMove(moveInput))
+
   if (casterItem && !caster.heldItemConsumed) {
     log.push(casterItem.onCasterMove(caster, target, move, caster.heldItemConsumed))
   }
@@ -106,19 +120,6 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move,
       log.push(condition.onTurnStart(condition, caster, move))
     })
   }
-  const casterAbility = caster.ability
-  const targetAbility = target.ability
-
-  if (casterAbility) {
-    log.push(casterAbility.onMoveUsed(caster, move))
-  }
-
-  const targetPrefix = invPrefix(prefix)
-  const moveInput: MoveInput = {
-    caster, target, move, field, prefix, targetPrefix
-  }
-
-  log.push(move.onBeforeMove(moveInput))
 
   if (move.failed) return log // No-op. Exit now.
 
