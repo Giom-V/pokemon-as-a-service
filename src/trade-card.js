@@ -158,8 +158,8 @@ class TradeCard extends PolymerElement {
     const offerCount = Badge.countOfExactSpecies(this.currentBadges, this.entry.lookingForId);
     document.getElementById('gts-stats').open();
     document.getElementById('gts-stats-text').innerHTML =
-        `You have ${speciesCount} <strong>${this.entry.species}</strong>.<br>` +
-        `You have ${offerCount} <strong>${this.entry.lookingFor}</strong>.`
+        `You have ${speciesCount.toLocaleString()} <strong>${this.entry.species}</strong>.<br>` +
+        `You have ${offerCount.toLocaleString()} <strong>${this.entry.lookingFor}</strong>.`
   }
 
   // Show how this trade will be useful

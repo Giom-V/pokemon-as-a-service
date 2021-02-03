@@ -55,13 +55,12 @@ export function openPokedex(badgeId, _, currentBadges) {
   })()
 
   document.getElementById('dex-title').innerText = species;
-  const badgeNumber = Badge.toBadge(badgeId).id
   document.getElementById('dex-subtitle').innerHTML = `
     ${type2 ?
       `<span class="type ${type1}"></span> / ` +
         `<span class="type ${type2}"></span>` :
       `<span class="type ${type1}"></span>
-    `} <small>#${badgeNumber}</small>`;
+    `} <small>#${badgeId.slice(5, 8)}</small>`;
   document.getElementById('dex-img').src = Sprite.pkmn(badgeId)
   document.getElementById('dex-text').innerHTML = `${pokedex}<br><br>
       Known Moves: ${getMoves(badgeMoves)}

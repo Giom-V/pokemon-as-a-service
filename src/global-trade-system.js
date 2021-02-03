@@ -218,7 +218,7 @@ class GlobalTradeSystem extends PolymerElement {
         <span id="cel-filter-ctx"></span>
         <button id="cel-help">Help</button>
       </div>
-      <span id="results-count">[[filteredEntries.length]] results found</span>
+      <span id="results-count">[[_formatNumber(filteredEntries.length)]] results found</span>
 
       <div id="listings" class="listings">
         <template is="dom-if" if="[[!gtsData.length]]">
@@ -231,7 +231,7 @@ class GlobalTradeSystem extends PolymerElement {
         </iron-list>
       </div>
 
-      <span id="results-count-cel">[[filteredEntries2.length]] results found</span>
+      <span id="results-count-cel">[[_formatNumber(filteredEntries2.length)]] results found</span>
       <div id="listings-cel" class="listings">
         <template is="dom-if" if="[[!gtsData.length]]">
           <span id="listing-loading" class="loading">Loading data from server...</span>
@@ -361,6 +361,10 @@ class GlobalTradeSystem extends PolymerElement {
     this.$['cel-help'].onclick = () => {
       document.querySelector('#cel-dialog').open()
     }
+  }
+
+  _formatNumber(num) {
+    return Number(num).toLocaleString();
   }
 
   updatePokemon(data) {

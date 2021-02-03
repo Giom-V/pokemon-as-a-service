@@ -112,7 +112,7 @@ class PokemonPickerDialog extends PolymerElement {
           <template is="dom-if" if="[[useCel]]">
             <button id="cel-help">Help</button>
           </template>
-          {{count}}
+          [[_formatNumber(count)]]
           <br><br>
           <table><tr>
             <td id="grid">
@@ -175,6 +175,10 @@ class PokemonPickerDialog extends PolymerElement {
       return this._selected
     }
     return this._selected[0]
+  }
+
+  _formatNumber(num) {
+    return Number(num).toLocaleString();
   }
 
   openDialog() {

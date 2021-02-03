@@ -64,7 +64,7 @@ class MyPokemonDuplicates extends PolymerElement {
         let mainText = `Release <b>${text.join(', ')}</b>`
         const shinies = select.filter(badge => badge.includes('shiny'))
         if (shinies.length) {
-          mainText += `<br>And <b>${shinies.length} shiny Pokémon</b>`
+          mainText += `<br>And <b>${shinies.length.toLocaleString()} shiny Pokémon</b>`
         }
         return mainText
       })()
@@ -95,7 +95,7 @@ class MyPokemonDuplicates extends PolymerElement {
     } else if (this.$.pokemon.selected.length <= 5) {
       document.getElementById('release-text').innerText = text;
       document.getElementById('release-title').innerHTML =
-        `Release ${this.$.pokemon.selected.length} Pokémon?`
+        `Release ${this.$.pokemon.selected.length.toLocaleString()} Pokémon?`
       if (hasShiny) {
         document.getElementById('release-text').innerHTML += '<br>This selection includes a <b>SHINY</b>.'
       }
@@ -103,7 +103,7 @@ class MyPokemonDuplicates extends PolymerElement {
     } else {
       document.getElementById('release-text').innerText = `${text}, and others`;
       document.getElementById('release-title').innerHTML =
-        `Release ${this.$.pokemon.selected.length} Pokémon?`
+        `Release ${this.$.pokemon.selected.length.toLocaleString()} Pokémon?`
       if (hasShiny) {
         document.getElementById('release-text').innerHTML += '<br>This selection includes a <b>SHINY</b>.'
       }

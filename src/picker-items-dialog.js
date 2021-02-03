@@ -88,7 +88,7 @@ class ItemDialog extends PolymerElement {
           </div>
         </div>
         <div id="bag-hover">
-          <img src="{{hoverImg}}" /> {{hoverName}}&emsp; x{{hoverCount}}<br>
+          <img src="{{hoverImg}}" /> {{hoverName}}&emsp; x{{_formatNumber(hoverCount)}}<br>
           <small>
             {{hoverDescription}}
           </small>
@@ -117,6 +117,10 @@ class ItemDialog extends PolymerElement {
       return this._selected
     }
     return this._selected[0]
+  }
+
+  _formatNumber(num) {
+    return Number(num).toLocaleString();
   }
 
   openDialog() {

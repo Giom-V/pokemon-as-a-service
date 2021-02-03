@@ -433,7 +433,7 @@ class BattleStadium extends PolymerElement {
       html += `<tr>
         <td>${topPokemon[i]}</td>
         <td>${topWinsWeekly[i].ldap}@ (${topWinsWeekly[i].wins})</td>
-        <td>${topWins[i].ldap}@ (${topWins[i].wins})</td>
+        <td>${topWins[i].ldap}@ (${topWins[i].wins.toLocaleString()})</td>
         <td>${topRatio[i].ldap}@ (${percent}%)</td>
       </tr>`
     }

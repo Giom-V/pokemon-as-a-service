@@ -73,7 +73,7 @@ class PokemonPicker extends PolymerElement {
         <template is="dom-if" if="[[useCel]]">
           <button id="cel-help">Help</button>
         </template>
-        {{count}}
+        [[_formatNumber(count)]]
         <br>
         <template is="dom-repeat" items="[[filterBadges]]">
           <img class$="pokemon-badge var[[item.var]]"
@@ -99,6 +99,10 @@ class PokemonPicker extends PolymerElement {
       return this._selected
     }
     return this._selected[0]
+  }
+
+  _formatNumber(num) {
+    return Number(num).toLocaleString();
   }
 
   title(key) {

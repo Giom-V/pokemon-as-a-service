@@ -61,7 +61,7 @@ class MyFarm extends PolymerElement {
             be attracted to the fruit.
         </p>
         <p>
-            You have harvested {{berryGrown}} berries.
+            You have harvested [[_formatNumber(berryGrown)]] berries.
         </p>
       </collapsible-card>
 
@@ -79,7 +79,7 @@ class MyFarm extends PolymerElement {
         <collapsible-card>
           <p>
             Want to grow more berries? You can add six additional plots to your
-            farm. It will cost <b>{{nextPlotCost}} Pokéballs</b>.
+            farm. It will cost <b>[[_formatNumber(nextPlotCost)]] Pokéballs</b>.
           </p>
           <paper-button raised on-tap="expand">Expand Land</paper-button>
         </collapsible-card>
@@ -175,6 +175,10 @@ class MyFarm extends PolymerElement {
     }
   }
 
+  _formatNumber(num) {
+    return Number(num).toLocaleString();
+  }
+
   parseEvent(ev) {
     let button, index
     for (let i = 0; i < ev.path.length; i++) {
@@ -243,7 +247,7 @@ class MyFarm extends PolymerElement {
       const res = await firebase.functions().httpsCallable('berry_harvest')({ index })
       const {badge, berry, berryYield, weed} = res.data
       document.getElementById('quest-dialog-head').innerText = `You plucked some ${berry} berries`
-      let msg = `You received <b>${berryYield} ${berry}</b> berries from the plot. `
+      let msg = `You received <b>${berryYield.toLocaleString()} ${berry}</b> berries from the plot. `
       if (weed) {
         msg += `There were some weeds growing. You pulled them out and obtained a <b>${weed}</b>. `
       }

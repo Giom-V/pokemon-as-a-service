@@ -262,7 +262,7 @@ class BattleRaids extends PolymerElement {
 
         <template is="dom-if" if="[[lastRaidDate]]">
           <small>
-          You have {{wishingpiece}} wishing pieces you can use
+          You have [[_formatNumber(wishingpiece)]] wishing pieces you can use
           at any time.
           </small>
         </template>
@@ -409,7 +409,7 @@ class BattleRaids extends PolymerElement {
         <template is="dom-if" if="{{notInRaid}}">
           <paper-button id="raid-join" raised on-tap="raidJoin">Join Raid</paper-button><br>
           <small>
-            This will cost {{passPrice}} passes. You have {{passCount}} passes.
+            This will cost {{passPrice}} passes. You have [[_formatNumber(passCount)]] passes.
           </small>
           <small>
             Need help picking? Visit the
@@ -457,7 +457,7 @@ class BattleRaids extends PolymerElement {
             <img src$="{{wishsprite}}" width="16" />
           </paper-button>
           <small>
-            Use a Wishing Piece to change the encounter. You have {{wishingpiece}} pieces.
+            Use a Wishing Piece to change the encounter. You have [[_formatNumber(wishingpiece)]] pieces.
           </small>
           <br><br>
         </template>
@@ -471,7 +471,7 @@ class BattleRaids extends PolymerElement {
         <paper-button raised id="raid-select">Select</paper-button><br>
         <template is="dom-if" if="{{notInRaid}}">
           <small>
-            This will cost {{passPrice}} passes. You have {{passCount}} passes.
+            This will cost {{passPrice}} passes. You have [[_formatNumber(passCount)]] passes.
           </small>
         </template>
         <br><span id="picker-msg"></span>
@@ -507,6 +507,10 @@ class BattleRaids extends PolymerElement {
 
       </div>
     `;
+  }
+
+  _formatNumber(num) {
+    return Number(num).toLocaleString();
   }
 
   updatePokemon(data) {

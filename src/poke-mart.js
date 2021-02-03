@@ -275,15 +275,16 @@ class PokeMart extends PolymerElement {
           const buying = button.querySelectorAll('span')[1]
           const label = button.querySelectorAll('span')[2]
           const img = button.querySelectorAll('img')[1]
-          price.innerText = ITEMS[el.dataset.key].buy * input.value
-          buying.innerText = input.value
+          price.innerText = (ITEMS[el.dataset.key].buy * input.value).toLocaleString()
+          buying.innerText = Number(input.value).toLocaleString()
           this.mart2Buy[el.dataset.cat] = ITEMS[el.dataset.key].buy
           label.innerText = ITEMS[el.dataset.key].label
           button.disabled = ITEMS[el.dataset.key].buy * input.value > this.items.pokeball
           img.src = Sprite.item(el.dataset.key)
           const ctx = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}-ctx`)
-          ctx.innerHTML = `In bag: <b>Poké Ball x${this.items.pokeball}</b>
-            - <b>${ITEMS[el.dataset.key].label} x${this.items[el.dataset.key] || 0}</b>`
+          ctx.innerHTML = `In bag: <b>Poké Balls x${this.items.pokeball.toLocaleString()}</b>
+            - <b>${ITEMS[el.dataset.key].label} x${
+                (this.items[el.dataset.key] || 0).toLocaleString()}</b>`
           button.onclick = () => {
             button.disabled = true
             this.exchange(el.dataset.key, input.value)
@@ -311,8 +312,8 @@ class PokeMart extends PolymerElement {
           const input = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}-in`)
           const price = button.querySelectorAll('span')[0]
           const buying = button.querySelectorAll('span')[1]
-          price.innerText = cost * input.value
-          buying.innerText = input.value
+          price.innerText = (cost * input.value).toLocaleString()
+          buying.innerText = Number(input.value).toLocaleString()
           button.disabled = cost * input.value > this.items.pokeball
         })
       })
@@ -327,16 +328,17 @@ class PokeMart extends PolymerElement {
         const label = button.querySelectorAll('span')[1]
         const price = button.querySelectorAll('span')[2]
         const img = button.querySelectorAll('img')[0]
-        selling.innerText = input.value
+        selling.innerText = Number(input.value).toLocaleString()
         label.innerText = ITEMS[el.dataset.key].label
-        price.innerText = ITEMS[el.dataset.key].sell * input.value
+        price.innerText = (ITEMS[el.dataset.key].sell * input.value).toLocaleString()
         button.disabled = this.items[el.dataset.key] < input.value
         this.mart2Sell[el.dataset.cat] = ITEMS[el.dataset.key].sell
         img.src = Sprite.item(el.dataset.key)
         const ctx = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}-ctx`)
           ctx.innerHTML = `In bag: 
-          <b>${ITEMS[el.dataset.key].label} x${this.items[el.dataset.key] || 0}</b>
-          - <b>Poké Ball x${this.items.pokeball}</b>`
+          <b>${ITEMS[el.dataset.key].label} x${
+              (this.items[el.dataset.key] || 0).toLocaleString()}</b>
+          - <b>Poké Balls x${this.items.pokeball.toLocaleString()}</b>`
         button.onclick = () => {
           button.disabled = true
           this.exchangeInverse(el.dataset.key, input.value)
@@ -364,8 +366,8 @@ class PokeMart extends PolymerElement {
         const input = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}-in`)
         const selling = button.querySelectorAll('span')[0]
         const price = button.querySelectorAll('span')[2]
-        price.innerText = cost * input.value
-        selling.innerText = input.value
+        price.innerText = (cost * input.value).toLocaleString()
+        selling.innerText = Number(input.value).toLocaleString()
       })
     })
 
@@ -379,16 +381,18 @@ class PokeMart extends PolymerElement {
         const buying = button.querySelectorAll('span')[1]
         const label = button.querySelectorAll('span')[2]
         const img = button.querySelectorAll('img')[1]
-        const itemProperties = BAZAAR[merchant].items.filter(item => item.name === el.dataset.key)[0]
-        price.innerText = itemProperties.rate * input.value
-        buying.innerText = input.value
+        const itemProperties = BAZAAR[merchant].items.find(item => item.name === el.dataset.key)
+        price.innerText = (itemProperties.rate * input.value).toLocaleString()
+        buying.innerText = Number(input.value).toLocaleString()
         this.martMerchant[el.dataset.cat] = itemProperties.rate
         label.innerText = ITEMS[el.dataset.key].label
         button.disabled = ITEMS[el.dataset.key].buy * input.value > this.items.pokeball
         img.src = Sprite.item(el.dataset.key)
         const ctx = this.$.base.querySelector(`#mart-bazaar-${merchant}-ctx`)
-        ctx.innerHTML = `In bag: <b>${BAZAAR[merchant].currency} x${this.items[BAZAAR[merchant].currency] || 0}</b>
-          - <b>${ITEMS[el.dataset.key].label} x${this.items[el.dataset.key] || 0}</b>`
+        ctx.innerHTML = `In bag: <b>${BAZAAR[merchant].currency} x${
+            (this.items[BAZAAR[merchant].currency] || 0).toLocaleString()}</b>
+          - <b>${ITEMS[el.dataset.key].label} x${
+              (this.items[el.dataset.key] || 0).toLocaleString()}</b>`
         button.onclick = () => {
           button.disabled = true
           this.exchangeBazaar(el.dataset.key, merchant, input.value)
@@ -416,8 +420,8 @@ class PokeMart extends PolymerElement {
         const input = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}-in`)
         const price = button.querySelectorAll('span')[0]
         const buying = button.querySelectorAll('span')[1]
-        price.innerText = cost * input.value
-        buying.innerText = input.value
+        price.innerText = (cost * input.value).toLocaleString()
+        buying.innerText = Number(input.value).toLocaleString()
         button.disabled = cost * input.value > this.items.pokeball
       })
     })

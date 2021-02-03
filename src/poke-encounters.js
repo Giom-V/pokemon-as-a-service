@@ -130,7 +130,7 @@ class PokeEncounters extends PolymerElement {
                   src$="{{item.src}}"
                   on-tap="readyPokeball"
                     />
-                  x<span>{{item.count}}</span>
+                  x<span>[[_formatNumber(item.count)]]</span>
               </div>
             </template>
           </template>
@@ -162,6 +162,10 @@ class PokeEncounters extends PolymerElement {
         }
       }
     }
+  }
+
+  _formatNumber(num) {
+    return Number(num).toLocaleString();
   }
 
   updateBag(userData) {

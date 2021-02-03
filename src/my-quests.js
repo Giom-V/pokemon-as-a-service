@@ -170,7 +170,7 @@ class MyQuests extends PolymerElement {
         Donate how many?
         <paper-input id="donate-counter" min="1" type="number" value="1"></paper-input>
         <span id="donate-current"></span>
-        &emsp;<span>You have {{pokeball}} Poké Balls.</span>
+        &emsp;<span>You have [[_formatNumber(pokeball)]] Poké Balls.</span>
       </div>
 
       <div class="card">
@@ -187,12 +187,16 @@ class MyQuests extends PolymerElement {
     `;
   }
 
+  _formatNumber(num) {
+    return Number(num).toLocaleString();
+  }
+
   async donate() {
     const donations = parseInt(this.$['donate-counter'].value)
     this.$['donate-button'].disabled = true
     try {
       const res = await firebase.functions().httpsCallable('quest_donate')({donations})
-      this.$['donate-current'].innerText = `${res.data.current} donations`
+      this.$['donate-current'].innerText = `${(res.data.current || 0).toLocaleString()} donations`
       this.$['donate-counter'].value = '1'
       this.showDonationsDialog(res.data.list)
     } catch (e) {
@@ -206,7 +210,7 @@ class MyQuests extends PolymerElement {
     this.$['donate-anon-button'].disabled = true
     try {
       const res = await firebase.functions().httpsCallable('quest_donate')({donations, anonymous: true})
-      this.$['donate-current'].innerText = `${res.data.current} donations`
+      this.$['donate-current'].innerText = `${(res.data.current || 0).toLocaleString()} donations`
       this.$['donate-counter'].value = '1'
       this.showDonationsDialog(res.data.list)
     } catch (e) {
