@@ -1,4 +1,4 @@
-# Pokemon Let's Google
+# Pokémon Let's Google
 A web-based game for collectors
 
 ## Setup

@@ -73,7 +73,7 @@ test('Egg moves', t => {
   const phanpyPlayRough = getEggMoveVariation('potw-231', 'potw-303', 'potw-230')
   t.is('potw-230-var1', phanpyPlayRough)
 
-  // Breed variant Pokemon from variant Pokemon
+  // Breed variant Pokémon from variant Pokemon
   const roseliaShadowBall = getEggMoveVariation('potw-315', 'potw-315-var1', 'potw-315')
   t.is('potw-315-var1', roseliaShadowBall)
 
@@ -81,11 +81,11 @@ test('Egg moves', t => {
   const whismurDisarmingVoice = getEggMoveVariation('potw-295', 'potw-174', 'potw-293')
   t.is('potw-293-var2', whismurDisarmingVoice)
 
-  // Ensure shiny Pokemon do not break
+  // Ensure shiny Pokémon do not break
   const shinyWhismur = getEggMoveVariation('potw-295', 'potw-174', 'potw-293-shiny')
   t.is('potw-293-shiny-var2', shinyWhismur)
 
-  // Ensure var0 Pokemon cannot be passed
+  // Ensure var0 Pokémon cannot be passed
   const caterpieSimple = getEggMoveVariation('potw-012-var0', 'potw-012-var0', 'potw-010')
   t.is('potw-010', caterpieSimple)
 

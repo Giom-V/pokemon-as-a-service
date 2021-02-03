@@ -69,7 +69,7 @@ class DayCare extends PolymerElement {
 
       <collapsible-card>
         <p>
-          The <b>Day Care</b> allows you to send one of your Pokemon for some special training.
+          The <b>Day Care</b> allows you to send one of your Pokémon for some special training.
           They may come back stronger than before, even evolve. You may also
           find eggs from time to time.
         </p>
@@ -84,11 +84,11 @@ class DayCare extends PolymerElement {
       </collapsible-card>
 
       <div id="my-collection" class="card">
-        <p><b>Add one of your Pokemon below</b></p>
+        <p><b>Add one of your Pokémon below</b></p>
         <pokemon-dialog id="pokemon2"></pokemon-dialog>
         <pokemon-picker id="pokemon"></pokemon-picker>
         <div>
-          Include an item. Some items will have specific reactions to a Pokemon!<br>
+          Include an item. Some items will have specific reactions to a Pokémon!<br>
           <item-dialog id="bag2"></item-dialog>
           <item-picker id="bag"></item-picker>
         </div>

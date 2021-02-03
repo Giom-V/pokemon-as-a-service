@@ -43,7 +43,7 @@ function getEggBase(eggBase: string | string[]): string {
 
 export function compatibleEggGroup(mother: EggGroup | EggGroup[], father: EggGroup | EggGroup[]): BreedState {
   /*
-   *  Pokemon can have either 1 or 2 egg groups.
+   *  Pokémon can have either 1 or 2 egg groups.
    *  The flow is:
    *    mother[] <-> father[]
    *    mother[0] <-> father[]    mother[1] <-> father[]
@@ -76,7 +76,7 @@ export interface DayCareAdventureLog {
 
 export const genAdventureLog = (docs: DayCareDoc[]) => {
   // Design it to be in a single doc
-  // Primarily this is used for Pokedex registration,
+  // Primarily this is used for Pokédex registration,
   //   so no other information needs to be here
   const fatherDocSet = new Set<DayCareAdventureLog>()
   docs.forEach(doc => {
@@ -91,7 +91,7 @@ export const genAdventureLog = (docs: DayCareDoc[]) => {
 }
 
 /**
- * Whether a Pokemon evolves is dependent on its level, divided by a
+ * Whether a Pokémon evolves is dependent on its level, divided by a
  * particular ratio. What should this ratio be?
  *
  * Bulbasaur evolves at level 16.
@@ -311,7 +311,7 @@ export function getEggMoveVariation(mother: string, father: string, baby: string
 export function updateEggBadge(mother: string, badge: IBadge) {
   const {forms} = Pkmn.get(mother)
   if (forms) {
-    // For Pokemon like Spinda, their bred form is random
+    // For Pokémon like Spinda, their bred form is random
     const randomForm = randomItem(forms)
     badge.form = randomForm
   }
@@ -409,7 +409,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   if (species) {
     species.forEach(specie => {
       if (!currentBadges.includes(specie)) {
-        throw new functions.https.HttpsError('not-found', `You do not have that Pokemon ${specie}`)
+        throw new functions.https.HttpsError('not-found', `You do not have that Pokémon ${specie}`)
       }
     })
     speciesId = species[0] // Compat
@@ -435,7 +435,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     motherSpeciesId = species[0]
     speciesId = species[1]
   } else {
-    // Grab the last player's Pokemon to use as the mother (or father if it's a Ditto)
+    // Grab the last player's Pokémon to use as the mother (or father if it's a Ditto)
     const querySnapshot = await db.collection('dayCare')
     .orderBy('timestamp', 'desc')
     .limit(1)
@@ -473,7 +473,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     const performEvolution = willEvolve(mother.levelAt)
     if (performEvolution && heldItem !== 'everstone') {
       // Do an evolution quick
-      html += 'Your Pokemon evolved!!\n'
+      html += 'Your Pokémon evolved!!\n'
       // Insert data back to user doc
       await db.runTransaction(async transaction => {
         const userDoc = await transaction.get(userRef)
@@ -504,10 +504,10 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
         })
       })
       if (!mother.eggGroup) {
-        // This is a Pokemon that has evolved but won't be
+        // This is a Pokémon that has evolved but won't be
         // time-gated by adding an entry in the DayCare collection.
         // We need to document this somewhere, or it will be removed
-        // from the Pokedex as per b/151435721.
+        // from the Pokédex as per b/151435721.
         // Push to items database as using 'Rare Candy'
         const itemEntry: ItemEntry = {
           item: 'Rare Candy',
@@ -532,7 +532,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
           }
         })
       } else {
-        // This is a Pokemon that has evolved and needs to be logged
+        // This is a Pokémon that has evolved and needs to be logged
         const itemEntry: ItemEntry = {
           item: 'Rare Candy',
           userId,
@@ -547,7 +547,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   const performEvolution = willEvolve(father.levelAt) || mantykeMethod(motherSpeciesId, speciesId)
   if (performEvolution && heldItem !== 'everstone') {
     // Do an evolution quick
-    html += 'Your Pokemon evolved!!\n'
+    html += 'Your Pokémon evolved!!\n'
     // Insert data back to user doc
     await db.runTransaction(async transaction => {
       const userDoc = await transaction.get(userRef)
@@ -578,10 +578,10 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       })
     })
     if (!father.eggGroup) {
-      // This is a Pokemon that has evolved but won't be
+      // This is a Pokémon that has evolved but won't be
       // time-gated by adding an entry in the DayCare collection.
       // We need to document this somewhere, or it will be removed
-      // from the Pokedex as per b/151435721.
+      // from the Pokédex as per b/151435721.
       // Push to items database as using 'Rare Candy'
       const itemEntry: ItemEntry = {
         item: 'Rare Candy',
@@ -606,7 +606,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
         }
       })
     } else {
-      // This is a Pokemon that has evolved and needs to be logged
+      // This is a Pokémon that has evolved and needs to be logged
       const itemEntry: ItemEntry = {
         item: 'Rare Candy',
         userId,
@@ -626,7 +626,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       }
       await transaction.update(userRef, { items })
     })
-    html += 'Your Pokemon quickly returned to you. It did not want to play with others.\n'
+    html += 'Your Pokémon quickly returned to you. It did not want to play with others.\n'
     return {
       html,
       debug: specials,
@@ -680,7 +680,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     return {
       evolution: performEvolution,
       debug: specials,
-      html: html + `Your Pokemon is doing well. It doesn't seem to like playing with the others though.`
+      html: html + `Your Pokémon is doing well. It doesn't seem to like playing with the others though.`
     }
   }
 
@@ -708,7 +708,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     return {
       debug: specials,
       evolution: performEvolution,
-      html: html + 'Your Pokemon is doing well. It made a friend, but then they got into a fight.'
+      html: html + 'Your Pokémon is doing well. It made a friend, but then they got into a fight.'
     }
   }
 
@@ -807,7 +807,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     debugId: daycareId.id,
     egg,
     evolved: performEvolution,
-    html: html + 'Your Pokemon was playing and something amazing happened. An egg was found! ' +
+    html: html + 'Your Pokémon was playing and something amazing happened. An egg was found! ' +
       'We do not know how it got there, but you should probably hold onto it.'
   }
 })

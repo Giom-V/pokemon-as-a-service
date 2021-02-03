@@ -101,7 +101,7 @@ class PokemonPickerDialog extends PolymerElement {
       </style>
 
       <template is="dom-if" if="[[!hidebutton]]">
-        <paper-button raised on-tap="openDialog">Select Pokemon</paper-button>
+        <paper-button raised on-tap="openDialog">Select Pokémon</paper-button>
       </template>
 
       <paper-dialog id="collection-dialog">

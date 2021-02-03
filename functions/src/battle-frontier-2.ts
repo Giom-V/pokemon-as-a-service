@@ -76,7 +76,7 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move,
     field: Field, prefix: Prefix
 ): Log {
   const log = newLog()
-  if (caster.currentHp <= 0) return log // Pokemon fainted. Exit now.
+  if (caster.currentHp <= 0) return log // Pokémon fainted. Exit now.
   if (move === undefined) return log // No move is used. Exit now.
   if (!target) {
     console.warn('Target undefined', caster, move, prefix)
@@ -261,7 +261,7 @@ export function bySpeed(pkmn1: SortablePokemon, pkmn2: SortablePokemon) {
   }
 }
 
-// Sort at a higher level than just Pokemon speed. Factor the 'priority' of a move
+// Sort at a higher level than just Pokémon speed. Factor the 'priority' of a move
 // in as well.
 export function byPriority(action1: SpeedAlignedAction, action2: SpeedAlignedAction) {
   const p1 = action1.move?.priority ?? 0
@@ -283,8 +283,8 @@ type BattlePosition = 'PRIMARY' | 'SECONDARY'
 function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition, prefix: Prefix, turnCount: number, inTurnCount: number, field: Field, options?: BattleOptions):
     MoveSelection {
   if (caster.currentHp <= 0) {
-    // Fainted Pokemon cannot attack!
-    console.log('Fainted Pokemon cannot attack')
+    // Fainted Pokémon cannot attack!
+    console.log('Fainted Pokémon cannot attack')
     return {
       msg: [], move: undefined, target: targets[0]
     }
@@ -427,7 +427,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
       })
       console.log('Best move', bestMult, bestMove)
       if (bestMult === 0) {
-        // If all of a Pokemon's moves are not
+        // If all of a Pokémon's moves are not
         // available, provide some sort of default.
         return {...Movepool.Struggle}
       }
@@ -435,7 +435,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     } else {
       const {mult} = typeMultiplier(target, caster.movePrimary.type)
       if (mult === 0) {
-        // If all of a Pokemon's moves are not
+        // If all of a Pokémon's moves are not
         // available, provide some sort of default.
         return {...Movepool.Struggle}
       }
@@ -450,7 +450,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
   }
 }
 
-// Targets here are the Pokemon being attacked, checking that they fainted
+// Targets here are the Pokémon being attacked, checking that they fainted
 function endOfGame(targets: Pokemon[]) {
   return targets.filter(target => target.currentHp > 0).length === 0
 }
@@ -729,13 +729,13 @@ export function execute(
       // Copy behavior for end of game
       if (turnLog.matchEnd === 'player') {
         continueMatch = false
-        log.add(options?.victoryMsg || 'The opposing trainer has no Pokemon left!')
+        log.add(options?.victoryMsg || 'The opposing trainer has no Pokémon left!')
         log.playerHps = players.map(player => player.currentHp / player.totalHp)
         log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
         log.result = RESULT_PLAYER_VICTORY
       } else {
         continueMatch = false
-        log.add(options?.lossMsg || 'All your Pokemon fainted!')
+        log.add(options?.lossMsg || 'All your Pokémon fainted!')
         log.playerHps = players.map(player => player.currentHp / player.totalHp)
         log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
         log.result = RESULT_OPPONENT_VICTORY
@@ -750,7 +750,7 @@ export function execute(
       })
       if (opponentFaint >= opponents.length) {
         continueMatch = false
-        log.add(`The opposing trainer has no Pokemon left!`)
+        log.add(`The opposing trainer has no Pokémon left!`)
         log.playerHps = players.map(player => player.currentHp / player.totalHp)
         log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
         log.result = RESULT_PLAYER_VICTORY // May be overriden if player also lost
@@ -764,7 +764,7 @@ export function execute(
       })
       if (playerFaint >= players.length) {
         continueMatch = false
-        log.add(`All your Pokemon fainted!`)
+        log.add(`All your Pokémon fainted!`)
         log.playerHps = players.map(player => player.currentHp / player.totalHp)
         log.opponentHps = opponents.map(oppo => oppo.currentHp / oppo.totalHp)
         log.result = RESULT_OPPONENT_VICTORY
@@ -951,7 +951,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
         }
       }
 
-      // Check you have valid Pokemon
+      // Check you have valid Pokémon
       for (const pkmn of species) {
         const simple = Badge.toSimpleString(pkmn)
         if (!BATTLE_TIERS[tier].includes(simple)) {
@@ -959,7 +959,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
             `${pkmn} is not allowed to compete (Tier ${tier})`)
         }
         if (!currentBadges.includes(pkmn)) {
-          throw new functions.https.HttpsError('not-found', `You do not have that Pokemon ${pkmn}`)
+          throw new functions.https.HttpsError('not-found', `You do not have that Pokémon ${pkmn}`)
         }
       }
       // Check items
@@ -975,7 +975,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     return userData
   })
 
-  // Check you have valid Pokemon
+  // Check you have valid Pokémon
   for (const pkmn of species) {
     const simple = Badge.toSimpleString(pkmn)
     if (!BATTLE_TIERS[tier].includes(simple)) {
@@ -983,7 +983,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
         `${pkmn} is not allowed to compete (Tier ${tier})`)
     }
     if (!currentBadges.includes(pkmn)) {
-      throw new functions.https.HttpsError('not-found', `You do not have that Pokemon ${pkmn}`)
+      throw new functions.https.HttpsError('not-found', `You do not have that Pokémon ${pkmn}`)
     }
   }
   // Check items
@@ -994,13 +994,13 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     }
   }
 
-  // Grab the last player's Pokemon to use as your opponent
+  // Grab the last player's Pokémon to use as your opponent
   const {opponent, oppoHeldItems} = await (async () => {
     if (practice) {
       // FIXME at some point improve the slicing
       if (species.length < SLICE * 2) {
         throw new functions.https.HttpsError('not-found',
-          'Practice battles now require you to select both your Pokemon and ' +
+          'Practice battles now require you to select both your Pokémon and ' +
           'your opponent from your collection.')
       }
       const opponent = [...species.slice(SLICE)]

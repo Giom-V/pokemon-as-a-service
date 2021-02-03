@@ -103,7 +103,7 @@ export const berry_plot = functions.https.onCall(async (data, context) => {
     const cost = getNextPlotCost(user.berryPlots)
     if (!hasItem(user, 'pokeball', cost)) {
       throw new functions.https.HttpsError('failed-precondition',
-        `You need ${cost} Pokeballs`)
+        `You need ${cost} Poké Balls`)
     }
     let {items, berryPlots} = user
     if (!berryPlots) {
@@ -207,7 +207,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
       berryPlanted[data.index],
       berryPlanted[data.index + 1]
     )
-    // Check on wild Pokemon
+    // Check on wild Pokémon
     const willEncounter = Math.random() < encounterRate(user.berryPlots)
     let badge
     if (willEncounter) {

@@ -2469,7 +2469,7 @@ export const Movepool: Movepool = {
     onAfterMove: ({field, prefix}) => {
       field.sides[prefix].lightscreen = 5
       const log = newLog()
-      log.add('A screen of light surrounded the Pokemon and its allies')
+      log.add('A screen of light surrounded the Pokémon and its allies')
       return log
     }
   },
@@ -3351,7 +3351,7 @@ export const Movepool: Movepool = {
     onAfterMove: ({field, prefix}) => {
       field.sides[prefix].reflect = 5
       const log = newLog()
-      log.add('A reflective screen protects the Pokemon and its allies')
+      log.add('A reflective screen protects the Pokémon and its allies')
       return log
     }
   },

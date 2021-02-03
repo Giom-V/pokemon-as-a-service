@@ -217,24 +217,24 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {speciesId, heldItem, lookingForId, lookingForItem} = data
   if (!speciesId) {
-    throw new functions.https.HttpsError('invalid-argument', `Pokemon requires a speciesId`)
+    throw new functions.https.HttpsError('invalid-argument', `Pokémon requires a speciesId`)
   }
 
   if (!Pkmn.get(speciesId)) {
-    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${speciesId} does not exist`)
+    throw new functions.https.HttpsError('invalid-argument', `Pokémon ${speciesId} does not exist`)
   }
 
   if (!Pkmn.get(lookingForId)) {
     console.error('Looking for error')
-    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${lookingForId} does not exist`)
+    throw new functions.https.HttpsError('invalid-argument', `Pokémon ${lookingForId} does not exist`)
   }
 
   if (!pokemonForms.includes(Badge.toBadge(speciesId).form)) {
-    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${speciesId} cannot exist`)
+    throw new functions.https.HttpsError('invalid-argument', `Pokémon ${speciesId} cannot exist`)
   }
 
   if (!pokemonForms.includes(Badge.toBadge(lookingForId).form)) {
-    throw new functions.https.HttpsError('invalid-argument', `Pokemon ${lookingForId} cannot exist`)
+    throw new functions.https.HttpsError('invalid-argument', `Pokémon ${lookingForId} cannot exist`)
   }
 
   if (heldItem && !ITEMS[heldItem]) {
@@ -272,12 +272,12 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
 
       if (!Pkmn.get(speciesId)) {
         console.error('Offering error')
-        throw new functions.https.HttpsError('invalid-argument', `Pokemon ${speciesId} does not exist`)
+        throw new functions.https.HttpsError('invalid-argument', `Pokémon ${speciesId} does not exist`)
       }
 
       if (!currentBadges.includes(speciesId)) {
         console.error('User does not have mon')
-        throw new functions.https.HttpsError('invalid-argument', `User does not have Pokemon ${speciesId}`)
+        throw new functions.https.HttpsError('invalid-argument', `User does not have Pokémon ${speciesId}`)
       }
 
       if (heldItem) {
@@ -402,7 +402,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         trainerVerify(merchant, lookingForId, lookingForItem) // May throw if not valid
       } catch (e) {
         throw new functions.https.HttpsError('failed-precondition',
-          'Merchant does not have this Pokemon')
+          'Merchant does not have this Pokémon')
       }
 
       console.debug(`${tradeId} - Merchant ${userId} was verified`)
@@ -420,7 +420,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
         })
         await cacheRemove(gtsRef.id) 
         throw new functions.https.HttpsError('unavailable',
-          'Seller does not have this Pokemon')
+          'Seller does not have this Pokémon')
       }
       console.debug(`${tradeId} - Seller was verified`)
 
@@ -576,7 +576,7 @@ exports.gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onRun(as
       service: 'gmail',
       auth: require('./mail-credentials.json')
     })
-    const subject = `Pokemon Let's Google: GTS trade expired`
+    const subject = `Pokémon Let's Google: GTS trade expired`
     const mailOptions = {
       from: 'gts-bot@pokemon-of-the-week.firebaseapp.com',
       to: `${ldap}@google.com`,

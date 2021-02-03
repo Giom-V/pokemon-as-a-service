@@ -90,10 +90,10 @@ class MyPokedex extends PolymerElement {
       </style>
 
       <div class="card" id="card">
-        <h1>Registered Pokemon</h1>
-        <p>All of these Pokemon have been registered in your Pokedex. Tap on a Pokemon to view their Pokedex entry.</p>
+        <h1>Registered Pokémon</h1>
+        <p>All of these Pokémon have been registered in your Pokédex. Tap on a Pokémon to view their Pokédex entry.</p>
 
-        <label id="dex-view-label">Pokemon View</label>
+        <label id="dex-view-label">Pokémon View</label>
         <paper-radio-group id="dex-view" selected="living" aria-labelledby="dex-view-label">
           <paper-radio-button name="living">Living Dex</paper-radio-button>
           <paper-radio-button name="register">Registered Dex</paper-radio-button>
@@ -110,7 +110,7 @@ class MyPokedex extends PolymerElement {
             <a href="/pokedex#sinnoh-pokemon">Sinnoh</a> &emsp;
           </p>-->
 
-          <p><b>Kanto Pokedex:</b>
+          <p><b>Kanto Pokédex:</b>
             <span id="count-kanto">?</span> /
             <span id="total-kanto"></span>
           </p>
@@ -118,7 +118,7 @@ class MyPokedex extends PolymerElement {
             Collecting data from Professor Oak...
           </div>
           
-          <p><b>Johto Pokedex:</b>
+          <p><b>Johto Pokédex:</b>
             <span id="count-johto">?</span> /
             <span id="total-johto"></span>
           </p>
@@ -126,7 +126,7 @@ class MyPokedex extends PolymerElement {
             Collecting data from Professor Elm...
           </div>
           
-          <p><b>Hoenn Pokedex:</b>
+          <p><b>Hoenn Pokédex:</b>
             <span id="count-hoenn">?</span> /
             <span id="total-hoenn"></span>
           </p>
@@ -134,7 +134,7 @@ class MyPokedex extends PolymerElement {
             Collecting data from Professor Birch...
           </div>
           
-          <p><b>Sinnoh Pokedex:</b>
+          <p><b>Sinnoh Pokédex:</b>
             <span id="count-sinnoh">?</span> /
             <span id="total-sinnoh"></span>
           </p>
@@ -176,12 +176,12 @@ class MyPokedex extends PolymerElement {
     this.$[`${region}-pokemon`].querySelector(selector).classList.remove('uncaught')
     this.$[`${region}-pokemon`].querySelector(selector).onclick = (event) => {
       if (event.path[1].classList.contains('uncaught')) return;
-      console.info(`Opening Pokedex entry ${badge}`)
+      console.info(`Opening Pokédex entry ${badge}`)
       document.getElementById('dex-pagination').current = 0 // Reset counter
-      openPokedex(badge, undefined, this.currentBadges);
+      openPokédex(badge, undefined, this.currentBadges);
     }
     if (!Pkmn.get(badge)) {
-      console.warn(`Pokemon ${badge} is not defined`)
+      console.warn(`Pokémon ${badge} is not defined`)
     } else {
       const element = this.$[`${region}-pokemon`].querySelector(`${selector} img`)
       // if (element) {
@@ -320,7 +320,7 @@ class MyPokedex extends PolymerElement {
         this.readShinydex()
       },
       register: () => {
-        // readPokedex
+        // readPokédex
         this.readPokedex()
       },
       living: () => {
@@ -387,7 +387,7 @@ class MyPokedex extends PolymerElement {
         this.updatePokedexDisplay(this.pokedexBadges)
       }
     } catch(err) {
-      this.$['api-messages'].innerText = `Error getting Pokedex data: ${err}`
+      this.$['api-messages'].innerText = `Error getting Pokédex data: ${err}`
     }
   }
 
@@ -417,7 +417,7 @@ class MyPokedex extends PolymerElement {
     let regionBadgeHtml = '';
     for (let i = startNo; i <= endNo; i++) {
       const id = i.toString().padStart(3, '0')
-      // Only show valid Pokemon
+      // Only show valid Pokémon
       const badge = `potw-${id}`
       if (!Pkmn.get(badge)) {
         console.warn(`Badge ${badge} DNE`)
@@ -479,7 +479,7 @@ class MyPokedex extends PolymerElement {
     for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
       if (!pokemon.novelMoves || !pokemon.novelMoves.length) continue;
       for (let i = 1; i < pokemon.novelMoves.length; i++) {
-        // Skip var0 Pokemon
+        // Skip var0 Pokémon
         const badge = `${badgeId}-var${i}`
         count++
 

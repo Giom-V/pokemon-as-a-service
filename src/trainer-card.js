@@ -113,12 +113,12 @@ class TrainerCard extends PolymerElement {
           to the game.
         </p>
 
-        <paper-toggle-button id="pokeindex">Sort by Pokedex number</paper-toggle-button>
-        <p>Grids of your Pokemon will be sorted by Pokedex number instead of by date</p>
+        <paper-toggle-button id="pokeindex">Sort by Pokédex number</paper-toggle-button>
+        <p>Grids of your Pokemon will be sorted by Pokédex number instead of by date</p>
 
         <paper-toggle-button id="disableRealtime">Disable realtime updates</paper-toggle-button>
         <p>
-          This app automatically updates when you get new Pokemon or items.
+          This app automatically updates when you get new Pokémon or items.
           Updates that happen too frequently can cause the game to slowdown
           or become unstable. By turning this on, data is only retrieved when
           the game first loads.
@@ -126,7 +126,7 @@ class TrainerCard extends PolymerElement {
 
         <paper-toggle-button id="disableSyncTeams">Disable badge sync to Teams</paper-toggle-button>
         <p>
-          By default, collected Pokemon appear as badges to your Teams page.
+          By default, collected Pokémon appear as badges to your Teams page.
           This setting will disable that. Note it may take a while for this change
           to be reflected.
         </p>
@@ -146,7 +146,7 @@ class TrainerCard extends PolymerElement {
           </paper-toggle-button>
 
           <paper-toggle-button id="flag-picker3">
-            Use Dialog-based pickers for items and Pokemon (Alpha)
+            Use Dialog-based pickers for items and Pokémon (Alpha)
           </paper-toggle-button>
         </p>
       </div>
@@ -163,7 +163,7 @@ class TrainerCard extends PolymerElement {
         <paper-button id="al-battlebox">Regenerate Battle Box History</paper-button>
         <paper-button id="al-gts">Regenerate Trade History</paper-button>
         <paper-button id="al-itemhistory">Regenerate Item Usage History</paper-button>
-        <paper-button id="al-pokemon">Regenerate local Pokemon database cache</paper-button>
+        <paper-button id="al-pokemon">Regenerate local Pokémon database cache</paper-button>
       </div>
 
       <div class="card">

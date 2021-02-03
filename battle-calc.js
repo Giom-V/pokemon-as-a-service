@@ -434,7 +434,7 @@ function matchup(pkmn1, pkmn2, debug) {
   let targetHp = pkmn2.hp * 4
   let turns = 0
   while (trainerHp > 0 && targetHp > 0 && turns < 50) {
-    // Keep attacking until one Pokemon faints
+    // Keep attacking until one Pokémon faints
     if (pkmn1.speed >= pkmn2.speed) {
       if (debug) printMatchLog(pkmn1, pkmn2, 0, targetHp, targetDamage)
       targetHp -= targetDamage
@@ -476,7 +476,7 @@ function matchup(pkmn1, pkmn2, debug) {
 
 const fs = require('fs');
 
-// Pull Pokemon data from Firebase
+// Pull Pokémon data from Firebase
 const admin = require('firebase-admin');
 admin.initializeApp({
   credential: admin.credential.cert(require('./service-key.json'))

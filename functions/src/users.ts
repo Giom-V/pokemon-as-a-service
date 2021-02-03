@@ -67,7 +67,7 @@ export const create_user = functions.https.onCall(async (_, context) => {
   await usersRef.set(defaultUser)
 
   return {
-    html: 'Welcome to the world of Pokemon!'
+    html: 'Welcome to the world of Pokémon!'
   }
 })
 
@@ -299,7 +299,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
     }
   })
 
-  console.log(`${userId} - Pokedex entries tracked`)
+  console.log(`${userId} - Pokédex entries tracked`)
 
   const itemsUsed = await db.collection('users')
     .doc(userId)
@@ -421,10 +421,10 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
   } catch (e) {
     console.error(e)
     throw new functions.https.HttpsError('cancelled',
-      `Cannot update Pokedex: ${e}`)
+      `Cannot update Pokédex: ${e}`)
   }
 
-  console.log(`${userId} - Updated Pokedex data`)
+  console.log(`${userId} - Updated Pokédex data`)
 
   return {
     kanto, johto, hoenn, sinnoh, unova, kalos, alola, lost,

@@ -5,7 +5,7 @@ const PRIZES_SIMPLE = [
     'premierball'
 ];
 export const CATCH3 = {
-    title: 'Catch 3 Pokemon',
+    title: 'Catch 3 Pokémon',
     steps: 3,
     icon: Sprite.item('pokeball'),
     prize: PRIZES_SIMPLE,
@@ -14,7 +14,7 @@ export const CATCH3 = {
     },
 };
 export const CATCH_GREAT = {
-    title: 'Catch a Pokemon with a Great Ball',
+    title: 'Catch a Pokémon with a Great Ball',
     steps: 1,
     icon: Sprite.item('greatball'),
     prize: PRIZES_SIMPLE,
@@ -33,7 +33,7 @@ export const CATCHERPIE = {
 };
 function catchSpecificType(type, _) {
     return {
-        title: `Catch a ${type}-type Pokemon`,
+        title: `Catch a ${type}-type Pokémon`,
         steps: 1,
         icon: Sprite.item('premierball'),
         prize: PRIZES_SIMPLE,

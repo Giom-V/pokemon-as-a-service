@@ -117,13 +117,13 @@ class BattleStadium extends PolymerElement {
             in a high-stakes competition for great prizes!
         </p>
         <p>
-            When your Pokemon is sent to the box, it will start performing moves as fast as it can to
-            deplete the opponent's hit points. If you let your Pokemon hold an item, it can aid their
+            When your Pokémon is sent to the box, it will start performing moves as fast as it can to
+            deplete the opponent's hit points. If you let your Pokémon hold an item, it can aid their
             chances in winning.
         </p>
         <p>
             You can make a challenge in one of many competition tiers. Depending on each tier, the
-            eligible Pokemon may change. At some point we should make this list available.
+            eligible Pokémon may change. At some point we should make this list available.
         </p>
 
         <p>
@@ -155,7 +155,7 @@ class BattleStadium extends PolymerElement {
           <h1>{{leaderboardCup}} Leaderboard</h1>
           <div id="leaderboardData">Reading data from server...</div>
           <small>
-            Leaderboard data is updated every week. Top Pokemon based on last week of usage only.
+            Leaderboard data is updated every week. Top Pokémon based on last week of usage only.
           </small>
         </pagination-container>
       </collapsible-card>
@@ -421,7 +421,7 @@ class BattleStadium extends PolymerElement {
     let html = `<table>
       <thead>
         <tr>
-          <td>Top Pokemon</td>
+          <td>Top Pokémon</td>
           <td>Most Wins Weekly</td>
           <td>Most Wins Total</td>
           <td>Best Ratio</td>

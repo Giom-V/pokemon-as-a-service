@@ -1,5 +1,5 @@
 /**
- * @fileoverview Generator for Pokemon constants
+ * @fileoverview Generator for Pokémon constants
  */
 const {Badge} = require('./functions/lib/badge')
 const validBadges = [

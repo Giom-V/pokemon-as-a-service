@@ -93,7 +93,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
   const group = ENCOUNTERS[pokeball]
   if (!group) {
     throw new functions.https.HttpsError('invalid-argument',
-      `Category of Pokemon ${pokeball} is invalid`);
+      `Category of Pokémon ${pokeball} is invalid`);
   }
   const {selectedPokemon, holdItem, userWorth} = await db.runTransaction(async (transaction) => {
     const doc = await transaction.get(db.collection('users').doc(userId))
@@ -107,15 +107,15 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     const hiddenItemsFound = user.hiddenItemsFound
   
     if (!items[pokeball] || items[pokeball] <= 0) {
-      console.error('No pokeballs found');
+      console.error('No Poké Balls found');
       throw new functions.https.HttpsError('out-of-range',
-        'No Pokeballs found');
+        'No Poké Balls found');
     }
-    // Check that the player has not captured too many Pokemon.
+    // Check that the player has not captured too many Pokémon.
     // If they exceed the 1MB doc limit, bad things can happen.
     if (duplicates && JSON.stringify(user).length > 500 * 1024) {
       throw new functions.https.HttpsError('out-of-range',
-        'You have caught so many Pokemon, we are worried about them becoming endangered!')
+        'You have caught so many Pokémon, we are worried about them becoming endangered!')
     }
   
     const location = await (async () => {
@@ -127,7 +127,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     const now = new Date()
     const encounter = group(user, now, location)
   
-    // Only make available Pokemon that the player does not currently have
+    // Only make available Pokémon that the player does not currently have
     const simpleBadges = currentBadges.map(badgeId => {
       const badge = Badge.toBadge(badgeId)
       badge.gender = '' // Staravia-F -> Staravia
@@ -139,13 +139,13 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
   
     if (availablePokemon.length === 0) {
       throw new functions.https.HttpsError('out-of-range',
-        'Cannot find any Pokemon. Looks like you have caught them all.');
+        'Cannot find any Pokémon. Looks like you have caught them all.');
     }
   
     let selectedPokemon = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
     if (!selectedPokemon) {
       throw new functions.https.HttpsError('internal',
-        'Selected Pokemon does not exist'); 
+        'Selected Pokémon does not exist'); 
     }
     const guaranteedItem = encounter.guaranteedItem(selectedPokemon, now, location)
     // Shiny checker
@@ -176,7 +176,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     // Check for random hidden items
     let holdItem = guaranteedItem // Preload with guaranteed item if available from conditional logic
     if (Math.random() < HOLD_ITEM_POKEBALL) {
-      // Pickup a Pokeball
+      // Pickup a Poké Ball
       holdItem = 'pokeball'
     }
     // 5% chance to get a hold item
@@ -217,7 +217,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     html += `<br>It was holding a <strong>${label}</strong>! You placed it in your bag.<br><br>`
   }
   html += `${details.species} was sent to the PC!`
-  const pokedex = `${details.species}'s information was added to the Pokedex:<br>
+  const pokedex = `${details.species}'s information was added to the Pokédex:<br>
     <em>${details.pokedex}</em>
     `
 
@@ -295,7 +295,7 @@ exports.release = functions.https.onCall(async (data, context) => {
   const pokemon = data.pokemon
   // if (data.pokemon.length > 500) {
   //   throw new functions.https.HttpsError('failed-precondition',
-  //         `You are releasing >500 Pokemon at once! This can create issues. See b/148856653.`)
+  //         `You are releasing >500 Pokémon at once! This can create issues. See b/148856653.`)
   // }
 
   // Some cron tasks that manipulate items run at the top of the hour.
@@ -330,7 +330,7 @@ exports.release = functions.https.onCall(async (data, context) => {
     for (const badgeId of pokemon) {
       if (!currentBadges.includes(badgeId)) {
         throw new functions.https.HttpsError('invalid-argument',
-          `User does not have Pokemon ${badgeId}`);
+          `User does not have Pokémon ${badgeId}`);
       }
       const spliceIndex = currentBadges.indexOf(badgeId)
       currentBadges.splice(spliceIndex, 1)
@@ -400,7 +400,7 @@ exports.release = functions.https.onCall(async (data, context) => {
       const item = receivedItems[0]
       return {
         html: `${Sprite.img(Sprite.item(item))}<br>
-          You said good-bye to your Pokemon.
+          You said good-bye to your Pokémon.
           As you did, you found a <b>${item}</b> and placed it in your bag.`,
         debug: {
           receivedItems: 1,
@@ -409,7 +409,7 @@ exports.release = functions.https.onCall(async (data, context) => {
       }
     } else if (receivedItems.length < 10) {
       return {
-        html: `You said farewell to your Pokemon.
+        html: `You said farewell to your Pokémon.
           As you did, you found some treasure and placed the items in your bag.<br><br>
           ${receivedItems.map(item => Sprite.img(Sprite.item(item))).join('')}`,
         debug: {
@@ -427,7 +427,7 @@ exports.release = functions.https.onCall(async (data, context) => {
       const cGreatball = itemMap.get('greatball') || 0
       const cUltraball = itemMap.get('ultraball') || 0
       return {
-        html: `You thanked your Pokemon and let them move along.
+        html: `You thanked your Pokémon and let them move along.
           As you stared off into the sunset, you found some treasure bag.<br><br>
           ${Sprite.img(Sprite.item('pokeball'))} x${cPokeball.toLocaleString()}<br>
           ${Sprite.img(Sprite.item('greatball'))} x${cGreatball.toLocaleString()}<br>
@@ -445,7 +445,7 @@ exports.release = functions.https.onCall(async (data, context) => {
     }
   } else {
     return {
-      html: `You said good-bye to your Pokemon.`
+      html: `You said good-bye to your Pokémon.`
     }
   }
 })

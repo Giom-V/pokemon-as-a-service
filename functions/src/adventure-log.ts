@@ -236,10 +236,10 @@ export async function updatePokedex(
   opts: PokedexOptions
 ) {
   const {userId} = opts
-  console.debug(`Update Pokedex: ${JSON.stringify(opts)}`)
+  console.debug(`Update Pokédex: ${JSON.stringify(opts)}`)
   const {adventureLog, meta, metadata} = await getMetaDoc(userId)
   
-  // We should never have more than one Pokedex doc
+  // We should never have more than one Pokédex doc
   const {ref, pokedex} = await getRef(t, adventureLog, metadata, 'pokedex', 'countPokedex', 10_000, {
     badges: []
   })
@@ -248,7 +248,7 @@ export async function updatePokedex(
       badges: FieldValue.arrayUnion(Badge.toSimpleString(opts.speciesId))
     })
   } catch (e) {
-    console.log(`Shoot - Pokedex AL fail ${e}`)
+    console.log(`Shoot - Pokédex AL fail ${e}`)
     await t.set(ref, {
       badges: [Badge.toSimpleString(opts.speciesId)]
     })

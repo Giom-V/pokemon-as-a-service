@@ -26,27 +26,27 @@ db.collection("users").get().then(function(querySnapshot) {
             items.pokeball = 1
         }
         if (isNaN(items.greatball)) {
-            console.warn('  User has NaN Greatballs')
+            console.warn('  User has NaN Great Balls')
             items.greatball = 1
         }
         if (items.greatball < 0) {
-            console.warn('  User has -n Greatballs')
+            console.warn('  User has -n Great Balls')
             items.greatball = 0
         }
         if (isNaN(items.ultraball)) {
-            console.warn('  User has NaN Ultraballs')
+            console.warn('  User has NaN Ultra Balls')
             items.ultraball = 1
         }
         if (items.ultraball < 0) {
-            console.warn('  User has -n Ultraballs')
+            console.warn('  User has -n Ultra Balls')
             items.ultraball = 0
         }
         if (isNaN(items.masterball)) {
-            console.warn('  User has NaN Masterballs')
+            console.warn('  User has NaN Master Balls')
             items.masterball = 1
         }
         if (items.masterball < 0) {
-            console.warn('  User has -n Masterballs')
+            console.warn('  User has -n Master Balls')
             items.masterball = 0
         }
 

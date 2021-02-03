@@ -79,6 +79,6 @@ db.settings(settings);
   const itemsHistorySnapshot = await db.collection('items-history').get()
   console.log(`${itemsHistorySnapshot.docs.length} items used`)
 
-  console.log(`${releasedPokemonCount} Pokemon released`)
-  console.log(`${pokedexSum / pokedexCount} on average registered in Pokedex`)
+  console.log(`${releasedPokemonCount} Pokémon released`)
+  console.log(`${pokedexSum / pokedexCount} on average registered in Pokédex`)
 })()

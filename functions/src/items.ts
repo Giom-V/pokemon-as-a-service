@@ -32,7 +32,7 @@ export interface ItemEntryAdventureLog {
 
 export const genAdventureLog = (docs: ItemEntry[]) => {
   // Design it to be a single doc
-  // Primarily used for Pokedex registration
+  // Primarily used for Pokédex registration
   //   also includes some historical information
   const adventureLogSet = new Set<any>()
   const timestamps: number[] = []
@@ -113,7 +113,7 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
       if (!currentBadges.includes(target)) {
         console.error(`User does not have ${target}`)
         throw new functions.https.HttpsError('invalid-argument', 
-          `Pokemon ${target} cannot be found`);
+          `Pokémon ${target} cannot be found`);
       }
 
       const index = currentBadges.indexOf(target)

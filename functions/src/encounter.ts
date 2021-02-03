@@ -106,7 +106,7 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
   }
 
   if (moonstoneEvent()) {
-    // Clefairy are available with a pokeball & moonstone on Monday nights 20:00 - 23:59
+    // Clefairy are available with a Poké Ball & Moon Stone on Monday nights 20:00 - 23:59
     list.push('potw-035', 'potw-035', 'potw-035', 'potw-035', 'potw-035')
   }
 
@@ -333,7 +333,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
   }
 
   if (now.getDay() === 5) {
-    // Lapras are available with a greatball or ultraball on Fridays
+    // Lapras are available with a Great Ball or Ultra Ball on Fridays
     list.push(P.Lapras)
     if (sinnoh) {
       list.push(P.Drifloon)
@@ -603,12 +603,12 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
 
   if (user.battleStadiumRecord && user.battleStadiumRecord[1] > 6) {
     // If the player has won at least six times in the Battle Stadium,
-    // Hitmonlee and Hitmonchan are available w/ ultraball.
+    // Hitmonlee and Hitmonchan are available w/ Ultra Ball.
     list.push('potw-106')
     list.push('potw-107')
   }
   if (now.getDay() === 5) {
-    // Lapras are available with a greatball or ultraball on Fridays
+    // Lapras are available with a Great Ball or Ultra Ball on Fridays
     list.push('potw-131')
     if (sinnoh) {
       list.push(P.Drifblim)
@@ -1038,7 +1038,7 @@ const ENCOUNTERS_YELLOW_APRICORN = (user) => {
   }
 }
 
-// Competition ball
+// Sport Ball
 const ENCOUNTERS_BUG_CATCHING = (_, now: Date, location?: Location) => {
   const list: BadgeId[] = [
     'potw-010', // Caterpie
@@ -1059,7 +1059,7 @@ const ENCOUNTERS_BUG_CATCHING = (_, now: Date, location?: Location) => {
   ]
 
   if (bugcatchingContest()) {
-    // On Tuesdays and Thursdays, make certain Pokemon more common
+    // On Tuesdays and Thursdays, make certain Pokémon more common
     list.push('potw-123', 'potw-123', 'potw-123', 'potw-123', 'potw-123',
       'potw-127', 'potw-127', 'potw-127', 'potw-127', 'potw-127',
       'potw-193', 'potw-193', 'potw-193')
@@ -1261,10 +1261,10 @@ function ENCOUNTERS_QUICK(user): Encounter {
   }
 }
 
-// repeatball: Don't allow just _any_ Pokemon to be recaught
+// repeatball: Don't allow just _any_ Pokémon to be recaught
 const invalidList = [
   ...RELEASE_ULTRA,
-  P.Graveler, P.Kadabra, P.Haunter, P.Machoke, // Too easy to spam-create trades for ultra balls
+  P.Graveler, P.Kadabra, P.Haunter, P.Machoke, // Too easy to spam-create trades for Ultra Balls
   P.Articuno, P.Zapdos, P.Moltres, P.Mewtwo, P.Mew,
   P.Raikou, P.Entei, P.Suicune, P.Lugia, P.Ho_Oh, P.Celebi,
   P.Regirock, P.Regice, P.Registeel, P.Latias, P.Latios,

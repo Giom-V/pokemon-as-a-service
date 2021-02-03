@@ -166,7 +166,7 @@ class TradeCard extends PolymerElement {
   _openEvolutionDialog(){
     document.getElementById('gts-stats').open();
     document.getElementById('gts-stats-text').innerHTML =
-        `This Pokemon will evolve into <b>${this.entry.noteworthy}</b> when you receive it.`;
+        `This Pokémon will evolve into <b>${this.entry.noteworthy}</b> when you receive it.`;
   }
 
 
@@ -182,8 +182,8 @@ class TradeCard extends PolymerElement {
     const set = Badge.setOfExactSpecies(this.currentBadges, trade.lookingForId)
     if (set.length > 0) {
       document.getElementById('gts-disambiguation-dialog').open()
-      document.getElementById('gts-disambiguation-title').innerText = 'Choose a Pokemon'
-      document.getElementById('gts-disambiguation-text').innerHTML = 'Click a Pokemon to finalize trade.<br>'
+      document.getElementById('gts-disambiguation-title').innerText = 'Choose a Pokémon'
+      document.getElementById('gts-disambiguation-text').innerHTML = 'Click a Pokémon to finalize trade.<br>'
       set.forEach(badgeId => {
         const disambiguationImage = document.createElement("img")
         disambiguationImage.dataset.badgeId = badgeId
@@ -198,7 +198,7 @@ class TradeCard extends PolymerElement {
           disambiguationImage.style.background = 'none'
         }
         disambiguationImage.onclick = (event) => {
-          document.getElementById('gts-disambiguation-text').innerHTML = 'Sending Pokemon...'
+          document.getElementById('gts-disambiguation-text').innerHTML = 'Sending Pokémon...'
           const tradeSpeciesId = event.currentTarget.dataset.badgeId
           if (!tradeSpeciesId) {
             alert('This should never happen.')

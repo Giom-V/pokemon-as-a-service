@@ -66,7 +66,7 @@ export const SHINY_LIST_JOHTO = shinyMap.johto.wild
 export const SHINY_LIST_HOENN = shinyMap.hoenn.wild
 export const SHINY_LIST_SINNOH = shinyMap.sinnoh.wild
 
-// Generally available shiny Pokemon, for encounters and eggs and such
+// Generally available shiny Pokémon, for encounters and eggs and such
 export const SHINY_LIST = [
   ...SHINY_LIST_KANTO,
   ...SHINY_LIST_JOHTO,
@@ -74,8 +74,8 @@ export const SHINY_LIST = [
   ...SHINY_LIST_SINNOH,
 ]
 
-// Additionally available shiny Pokemon in other situations
-// Need to be marked to show up in the Pokedex
+// Additionally available shiny Pokémon in other situations
+// Need to be marked to show up in the Pokédex
 // Also used for syncing to Teams badges
 export const SHINY_KANTO_EXTRA = shinyMap.kanto.syncable
 export const SHINY_JOHTO_EXTRA = shinyMap.johto.syncable

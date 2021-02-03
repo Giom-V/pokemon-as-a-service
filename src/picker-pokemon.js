@@ -153,7 +153,7 @@ class PokemonPicker extends PolymerElement {
     this.currentBadges = []
     currentBadges.forEach(badge => {
       if (!Pkmn.get(badge)) {
-        console.warn(`Pokemon ${badge} does not exist`)
+        console.warn(`Pokémon ${badge} does not exist`)
         return
       }
       this.currentBadges.push({

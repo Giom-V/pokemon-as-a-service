@@ -367,9 +367,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     filter: friendshipList,
     pokemon: friendshipPokemon,
     usable: (badge, currentBadges) => {
-      // Check that this is not a recent Pokemon
+      // Check that this is not a recent Pokémon
       if (currentBadges.indexOf(badge) > currentBadges.length - 5) {
-        console.warn('This Pokemon needs to spend more time with you')
+        console.warn('This Pokémon needs to spend more time with you')
         return false
       }
       return true
@@ -379,9 +379,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     filter: friendshipList,
     pokemon: friendshipPokemon,
     usable: (badge, currentBadges) => {
-      // Check that this is not a recent Pokemon, but more recent
+      // Check that this is not a recent Pokémon, but more recent
       if (currentBadges.indexOf(badge) > currentBadges.length - 3) {
-        console.warn('This Pokemon needs to spend more time with you')
+        console.warn('This Pokémon needs to spend more time with you')
         return false
       }
       return true

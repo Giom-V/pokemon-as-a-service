@@ -23,7 +23,7 @@ const PRIZES_SIMPLE: ItemId[] = [
 ]
 
 export const CATCH3: ResearchQuest = {
-  title: 'Catch 3 Pokemon',
+  title: 'Catch 3 Pokémon',
   steps: 3,
   icon: Sprite.item('pokeball'),
   prize: PRIZES_SIMPLE,
@@ -32,7 +32,7 @@ export const CATCH3: ResearchQuest = {
   },
 }
 export const CATCH_GREAT: ResearchQuest = {
-  title: 'Catch a Pokemon with a Great Ball',
+  title: 'Catch a Pokémon with a Great Ball',
   steps: 1,
   icon: Sprite.item('greatball'),
   prize: PRIZES_SIMPLE,
@@ -53,7 +53,7 @@ export const CATCHERPIE: ResearchQuest = {
 
 function catchSpecificType(type: Type, _: BadgeId): ResearchQuest {
   return {
-    title: `Catch a ${type}-type Pokemon`,
+    title: `Catch a ${type}-type Pokémon`,
     steps: 1,
     icon: Sprite.item('premierball'),
     prize: PRIZES_SIMPLE,

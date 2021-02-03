@@ -654,7 +654,7 @@ class MyApp extends PolymerElement {
         if ('pkmn' in state) {
           const pkmnOps = {
             box: () => {
-              // Open Pokemon dialog
+              // Open Pokémon dialog
               const nodeList = myapp.$['page-box'].$['pokemon'].querySelectorAll('div > img').values()
               let v = {value: undefined, done: false}
               while (!v.done) {
@@ -665,7 +665,7 @@ class MyApp extends PolymerElement {
               }
             },
             'box-release': () => {
-              // Open Pokemon dialog
+              // Open Pokémon dialog
               const nodeList = myapp.$['page-box'].$['pokemon'].querySelectorAll('div > img').values()
               let v = {value: undefined, done: false}
               while (!v.done) {
@@ -676,7 +676,7 @@ class MyApp extends PolymerElement {
               }
             },
             pokedex: () => {
-              // Open Pokedex dialog
+              // Open Pokémon dialog
               const nodeList = myapp.$['page-pokedex'].$.card.querySelectorAll('.badge > img').values()
               let v = {value: undefined, done: false}
               while (!v.done) {

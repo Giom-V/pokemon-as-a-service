@@ -136,7 +136,7 @@ class PokeMart extends PolymerElement {
     }
 
     const categoriesBuy = [{
-      title: 'Pokeballs',
+      title: 'Poké Balls',
       key: 'balls'
     }, {
       title: 'Items',
@@ -165,7 +165,7 @@ class PokeMart extends PolymerElement {
     }]
 
     const categoriesSell = [{
-      title: 'Pokeballs',
+      title: 'Poké Balls',
       key: 'balls'
     }, {
       title: 'Items',
@@ -282,7 +282,7 @@ class PokeMart extends PolymerElement {
           button.disabled = ITEMS[el.dataset.key].buy * input.value > this.items.pokeball
           img.src = Sprite.item(el.dataset.key)
           const ctx = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}-ctx`)
-          ctx.innerHTML = `In bag: <b>Pokeball x${this.items.pokeball}</b>
+          ctx.innerHTML = `In bag: <b>Poké Ball x${this.items.pokeball}</b>
             - <b>${ITEMS[el.dataset.key].label} x${this.items[el.dataset.key] || 0}</b>`
           button.onclick = () => {
             button.disabled = true
@@ -336,7 +336,7 @@ class PokeMart extends PolymerElement {
         const ctx = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}-ctx`)
           ctx.innerHTML = `In bag: 
           <b>${ITEMS[el.dataset.key].label} x${this.items[el.dataset.key] || 0}</b>
-          - <b>Pokeball x${this.items.pokeball}</b>`
+          - <b>Poké Ball x${this.items.pokeball}</b>`
         button.onclick = () => {
           button.disabled = true
           this.exchangeInverse(el.dataset.key, input.value)

@@ -34,7 +34,7 @@ export const calculateNetWorth = (user: UserDoc) => {
       console.warn(`${item} is priceless!`)
     }
   }
-  netWorth += items.pokeball || 0 // Add Pokeballs though they sell for 0
+  netWorth += items.pokeball || 0 // Add Poké Balls though they sell for 0
   netWorth += items.raidpass || 0 // Add Raid Passes though they sell for 0
   return netWorth
 }

@@ -43,7 +43,7 @@ const DATE = new Date('2020-02-19');
       })
   })
   
-  console.log('--- Pokemon ---')
+  console.log('--- Pokémon ---')
   console.log(new Map([...pokemon.entries()].sort()))
   console.log('--- Items ---')
   console.log(itemMap)

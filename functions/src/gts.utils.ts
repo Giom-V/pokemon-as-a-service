@@ -191,7 +191,7 @@ export const tradeEvolution = (pkmn, item) => {
 export const trainerVerify = (user: UserDoc, species: P.BadgeId, item?: ItemId) => {
   const {currentBadges, items} = user
   if (!Badge.containsExactSpecies(currentBadges, species)) {
-    throw new Error(`Trainer does not have exact Pokemon ${species}`)
+    throw new Error(`Trainer does not have exact Pokémon ${species}`)
   }
   if (item !== undefined && item !== null) {
     if (!hasItem(user, item)) {
@@ -207,7 +207,7 @@ export const swap = (origin: UserDoc, destination: UserDoc, destinationId: strin
 
   const index = origin.currentBadges.indexOf(badge)
   if (index <= -1) {
-    throw new Error(`Origin does not have Pokemon ${badge}: -1`)
+    throw new Error(`Origin does not have Pokémon ${badge}: -1`)
   }
   const [badgeId] = origin.currentBadges.splice(index, 1)
   const tradeEffects = tradeEvolution(badge, item)

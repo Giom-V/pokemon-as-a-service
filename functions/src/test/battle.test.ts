@@ -233,7 +233,7 @@ test('Sort by move priority', t => {
   t.is(actions[4].move.name, 'Mirror Coat')
 })
 
-test('Sort by move priority with fainted Pokemon', t => {
+test('Sort by move priority with fainted Pokémon', t => {
   const cubone = {...CUBONE}
   const electrode = {...ELECTRODE}
   electrode.fainted = true

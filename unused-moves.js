@@ -35,7 +35,7 @@ Object.values(pokemon.datastore).forEach(pokemon => {
 let i = 0
 listOfMoves.forEach(move => {
     if (!usedSet.has(move)) {
-        console.log(`No Pokemon has ${move}`)
+        console.log(`No Pokémon has ${move}`)
         i++
     }
 })

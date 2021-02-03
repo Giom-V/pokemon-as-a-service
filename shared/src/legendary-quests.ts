@@ -103,7 +103,7 @@ export const Mew: LegendaryQuest = {
   }, {
     completed: requirePokemon(P.Machamp),
     msg: 'There is a truck. It is too heavy to move. If only you had a strong ' +
-      'Pokemon that could use its strength...'
+      'Pokémon that could use its strength...'
   }, {
     completed: (r) => r.hiddenItemsFound.includes(MEWTWO) &&
       r.hiddenItemsFound.includes(BEAD_MAIL) &&
@@ -116,7 +116,7 @@ export const Mew: LegendaryQuest = {
 export const captureGyarados: LegendaryQuest = {
   hints: [{
     completed: (r) => r.currentBadges.filter(b => b.includes('shiny')).length > 0,
-    msg: 'Have you seen a Pokemon with unusual colors?'
+    msg: 'Have you seen a Pokémon with unusual colors?'
   }, {
     completed: requirePokemon(P.Pidgeotto),
     msg: `Falkner of Violet City has an impressive Pidgeotto.`
@@ -153,7 +153,7 @@ const captureLugiaHoOh = (which: 'Lugia' | 'HoOh'): LegendaryQuest => {
     Lugia: 'You can sense it came from something ' +
       `mysterious, although it doesn't seem to think you're very strong.`,
     HoOh: 'You know it was dropped by a ' +
-      'strong Pokemon. However, it seems to be ignoring you.'
+      'strong Pokémon. However, it seems to be ignoring you.'
   }
   const humilityMap = {
     Lugia: 'You feel a powerful being hovering above you. It seems intrigued by you, but sees you as ' +
@@ -202,7 +202,7 @@ export const captureCelebi: LegendaryQuest = {
     msg: 'As you approach the trees, you hear something buzzing inside. You should probably find ' +
     'out what is hiding in the trees.'
   }, {
-    // Check that we have caught Apricorn-exclusive Pokemon
+    // Check that we have caught Apricorn-exclusive Pokémon
     completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Jumpluff) &&
       Badge.containsExactSpecies(r.currentBadges, P.Togetic) &&
       Badge.containsExactSpecies(r.currentBadges, P.Pupitar) &&
@@ -211,7 +211,7 @@ export const captureCelebi: LegendaryQuest = {
       Badge.containsExactSpecies(r.currentBadges, P.Chinchou) &&
       Badge.containsExactSpecies(r.currentBadges, P.Qwilfish) &&
       Badge.containsExactSpecies(r.currentBadges, P.Murkrow),
-    msg: 'The tree dropped several apricorns. These may be good to turn into Pokeballs.'
+    msg: 'The tree dropped several Apricorns. These may be good to turn into Poké Balls.'
   }, {
     // Check that we have Yanma, proxy for bug catching
     completed: requirePokemon(P.Yanma),
@@ -238,10 +238,10 @@ const commonRegi: Task[] = [{
   msg: 'There are rumors of an ancient fish that has not actually gone extinct.'
 }, {
   completed: requirePokemon(P.Wailord),
-  msg: 'There seems to be something hidden under the water that only the largest Pokemon can reach.'
+  msg: 'There seems to be something hidden under the water that only the largest Pokémon can reach.'
 }, {
   completed: requireItem(tm_Dive),
-  msg: 'You can tell there is an ancient temple at the bottom of the sea. Your Pokemon will need to learn a way to reach it.'
+  msg: 'You can tell there is an ancient temple at the bottom of the sea. Your Pokémon will need to learn a way to reach it.'
 }, {
   completed: requireItem(tm_Dig),
   msg: 'You have reached the top of the temple, but you will need a way to burrow into it.'
@@ -302,22 +302,22 @@ export const captureGroudon: LegendaryQuest = {
     msg: 'You have found a large volcanic cavern. The entrance seems to be sealed.'
   }, {
     completed: requirePokemon(P.Camerupt),
-    msg: 'The environment is dry and warm. Quadruped Pokemon are grazing nearby.'
+    msg: 'The environment is dry and warm. Quadruped Pokémon are grazing nearby.'
   }, {
     completed: requirePokemon(P.Wynaut),
     msg: 'The environment is dry and warm. You feel relaxed. It would be a good place to hatch an egg.'
   }, {
     completed: requirePokemon(P.Castform_Sunny),
-    msg: 'The environment is dry and warm. It may cause a Pokemon to change its form.'
+    msg: 'The environment is dry and warm. It may cause a Pokémon to change its form.'
   }, {
     completed: requirePokemon(P.Shiftry),
     msg: 'The environment is dry and warm. It may help a forest guardian grow.'
   }, {
     completed: requirePokemon(P.Mawile),
-    msg: 'The environment is dry and warm. There seems to be a scary Pokemon near the entrance of the cave. It has two heads?!'
+    msg: 'The environment is dry and warm. There seems to be a scary Pokémon near the entrance of the cave. It has two heads?!'
   }, {
     completed: requirePokemon(P.Solrock),
-    msg: 'The environment is very sunny. It reminds you of a certain Pokemon.'
+    msg: 'The environment is very sunny. It reminds you of a certain Pokémon.'
   }, {
     completed: (r) => r.location.forecast === 'Sandstorm' || r.location.forecast === 'Heat Wave',
     msg: 'The weather is fairly mild. There is nothing to report.'
@@ -333,22 +333,22 @@ export const captureKyogre: LegendaryQuest = {
     msg: 'You have found a large underwater cavern. The entrance seems to be blocked.'
   }, {
     completed: requirePokemon(P.Sharpedo),
-    msg: 'The environment is wet and cool. Razor-toothed Pokemon are lurking nearby.'
+    msg: 'The environment is wet and cool. Razor-toothed Pokémon are lurking nearby.'
   }, {
     completed: requirePokemon(P.Azurill),
     msg: 'The environment is wet and cool. You feel one with the sea. It would be a nice spot to hatch an egg.'
   }, {
     completed: requirePokemon(P.Castform_Rainy),
-    msg: 'The environment is wet and cool. It may cause a Pokemon to change its form.'
+    msg: 'The environment is wet and cool. It may cause a Pokémon to change its form.'
   }, {
     completed: requirePokemon(P.Ludicolo),
     msg: 'The environment is wet and cool. It may help certain water plants to grow.'
   }, {
     completed: requirePokemon(P.Sableye),
-    msg: 'The environment is wet and cool. There seems to be an unusual Pokemon near the entrance of the cave. It is guarding the treasure on its body.'
+    msg: 'The environment is wet and cool. There seems to be an unusual Pokémon near the entrance of the cave. It is guarding the treasure on its body.'
   }, {
     completed: requirePokemon(P.Lunatone),
-    msg: 'The light of the moon reflects on the water. It reminds you of a certain Pokemon.'
+    msg: 'The light of the moon reflects on the water. It reminds you of a certain Pokémon.'
   }, {
     completed: (r) => r.location.forecast === 'Rain' || r.location.forecast === 'Thunderstorm',
     msg: 'The weather is fairly arid. There is nothing of note.'
@@ -361,22 +361,22 @@ export const captureRayquaza: LegendaryQuest = {
     msg: ONE_WEEK_ERR
   }, {
     completed: requirePokemon(P.Ludicolo),
-    msg: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the rain!'
+    msg: 'Professor Birch has said Pokémon can be found in many weather conditions, even in the rain!'
   }, {
     completed: requirePokemon(P.Manectric),
-    msg: 'Professor Birch has said Pokemon can be found in many weather conditions, even in a thunderstorm!'
+    msg: 'Professor Birch has said Pokémon can be found in many weather conditions, even in a thunderstorm!'
   }, {
     completed: requirePokemon(P.Torkoal),
-    msg: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the bright sun!'
+    msg: 'Professor Birch has said Pokémon can be found in many weather conditions, even in the bright sun!'
   }, {
     completed: requirePokemon(P.Glalie),
-    msg: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the snow!'
+    msg: 'Professor Birch has said Pokémon can be found in many weather conditions, even in the snow!'
   }, {
     completed: requirePokemon(P.Flygon),
-    msg: 'Professor Birch has said Pokemon can be found in many weather conditions, even in a sandstorm!'
+    msg: 'Professor Birch has said Pokémon can be found in many weather conditions, even in a sandstorm!'
   }, {
     completed: requirePokemon(P.Altaria),
-    msg: 'Professor Birch has said Pokemon can be found in many weather conditions, even in the fog!'
+    msg: 'Professor Birch has said Pokémon can be found in many weather conditions, even in the fog!'
   }, {
     completed: (r) => r.hiddenItemsFound.includes(RED_ORB),
     msg: 'In the distance you see a large volcanic cave.'
@@ -407,10 +407,10 @@ export const captureJirachi: LegendaryQuest = {
     msg: 'Professor Birch has a secret task, but wants to get to know you better first.'
   }, {
     completed: requirePokemon(P.Milotic),
-    msg:  'Professor Birch has spoken at length about the most beautiful Pokemon in the world.'
+    msg:  'Professor Birch has spoken at length about the most beautiful Pokémon in the world.'
   }, {
     completed: requirePokemon(P.Gorebyss),
-    msg: 'Professor Birch has said a scale at the bottom of the sea may make a certain Pokemon evolve!'
+    msg: 'Professor Birch has said a scale at the bottom of the sea may make a certain Pokémon evolve!'
   }, {
     completed: requirePokemon(P.Pelipper),
     msg: 'People all over the world like to make wishes, even at the beach!'
@@ -443,7 +443,7 @@ export const captureJirachi: LegendaryQuest = {
     msg: 'People all over the world like to make wishes, even alongside the ocean!'
   }, {
     completed: requirePokemon(P.Rayquaza),
-    msg: 'Professor Birch has said spoken about a Pokemon at the top of a large pillar in the sky!'
+    msg: 'Professor Birch has said spoken about a Pokémon at the top of a large pillar in the sky!'
   }]
 }
 
@@ -462,7 +462,7 @@ export const captureDeoxys: LegendaryQuest = {
     msg: 'Astronomers have long looked at the many stars in the sky in wonder. They are billions of suns.'
   }, {
     completed: requirePokemon(P.Huntail),
-    msg: 'Professor Birch has said a tooth at the bottom of the sea may make a certain Pokemon evolve!'
+    msg: 'Professor Birch has said a tooth at the bottom of the sea may make a certain Pokémon evolve!'
   }, {
     completed: requirePokemon(P.Ninjask),
     msg: 'Sightings of meteorites have been reported all over the world, even in North America!'
@@ -489,21 +489,21 @@ export const captureDeoxys: LegendaryQuest = {
     msg: 'Sightings of meteorites have been reported all over the world, even in Australia and New Zealand!'
   }, {
     completed: requirePokemon(P.Rayquaza),
-    msg: 'Professor Birch has said spoken about a Pokemon at the top of a large pillar in the sky!'
+    msg: 'Professor Birch has said spoken about a Pokémon at the top of a large pillar in the sky!'
   }]
 }
 
 export const captureDeoxysAtk: LegendaryQuest = {
   hints: [...captureDeoxys.hints, {
     completed: requireItem('tm-Superpower'),
-    msg: 'You are looking for a Superpowerful Pokemon.'
+    msg: 'You are looking for a Superpowerful Pokémon.'
   }]
 }
 
 export const captureDeoxysDef: LegendaryQuest = {
   hints: [...captureDeoxys.hints, {
     completed: requireItem(tr_Iron_Defense),
-    msg: 'You are looking for a Pokemon as defensive as Iron.'
+    msg: 'You are looking for a Pokémon as defensive as Iron.'
   }]
 }
 
@@ -513,7 +513,7 @@ export const captureDeoxysSpe: LegendaryQuest = {
     msg: 'The breeder Hayley knows of Pikachus with a special move. She may be able to help.'
   }, {
     completed: requireItem(tr_Agility),
-    msg: 'You are looking for a Pokemon that is very Agile.'
+    msg: 'You are looking for a Pokémon that is very Agile.'
   }]
 }
 
@@ -582,7 +582,7 @@ export const captureUxie: LegendaryQuest = {
     msg: 'This step cannot be completed at this time.'
   }, {
     completed: requireItem(['tm-Rollout', 'tm-Ancient Power', 'tm-Double Hit', 'tr-Mimic']),
-    msg: 'There are some moves that can cause a Pokemon to evolve.'
+    msg: 'There are some moves that can cause a Pokémon to evolve.'
   }, {
     completed: requirePokemon(`${P.Gastrodon}-eastsea` as BadgeId),
     msg: 'Have you heard of a Pokemon that only appears in the east?'
@@ -598,13 +598,13 @@ export const captureDialga: LegendaryQuest = {
     msg: 'Have you ever looked at the lakes?'
   }, {
     completed: requirePokemon(P.Dewgong),
-    msg: 'There are seal-like Pokemon reportedly found near lakes.'
+    msg: 'There are seal-like Pokémon reportedly found near lakes.'
   }, {
     completed: requirePokemon(P.Scizor),
-    msg: 'There are reportedly beatle-like Pokemon with sharp metallic claws.'
+    msg: 'There are reportedly beatle-like Pokémon with sharp metallic claws.'
   }, {
     completed: requirePokemon(P.Honchkrow),
-    msg: 'There are reportedly large crow-like Pokemon flying towards the mountains.'
+    msg: 'There are reportedly large crow-like Pokémon flying towards the mountains.'
   }, {
     completed: (r) => false,
     msg: 'This step cannot be completed at this time.'
@@ -635,13 +635,13 @@ export const capturePalkia: LegendaryQuest = {
     msg: 'Have you ever looked at the lakes?'
   }, {
     completed: requirePokemon(P.Slowbro),
-    msg: 'There are slow-moving Pokemon reportedly found near lakes.'
+    msg: 'There are slow-moving Pokémon reportedly found near lakes.'
   }, {
     completed: requirePokemon(P.Pinsir),
-    msg: 'There are reportedly beatle-like Pokemon with sharp jaws.'
+    msg: 'There are reportedly beatle-like Pokémon with sharp jaws.'
   }, {
     completed: requirePokemon(P.Mismagius),
-    msg: 'There are reportedly large witch-like Pokemon flying towards the mountains.'
+    msg: 'There are reportedly large witch-like Pokémon flying towards the mountains.'
   }, {
     completed: (r) => false,
     msg: 'This step cannot be completed at this time.'

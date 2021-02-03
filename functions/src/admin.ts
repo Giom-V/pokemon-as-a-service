@@ -156,7 +156,7 @@ async function listMajors(auth) {
         }
       }
 
-      // Add special badges for completing the Pokedex
+      // Add special badges for completing the Pokédex
       if (pokedex && pokedex.kanto === 151) {
         ldapList.add('potw-dex-kanto')
       }
@@ -318,27 +318,27 @@ exports.admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedu
           items.pokeball = 5
         }
         if (isNaN(items.greatball)) {
-          console.warn('  User has NaN Greatballs')
+          console.warn('  User has NaN Great Balls')
           items.greatball = 1
         }
         if (items.greatball < 0) {
-          console.warn('  User has -n Greatballs')
+          console.warn('  User has -n Great Balls')
           items.greatball = 0
         }
         if (isNaN(items.ultraball)) {
-          console.warn('  User has NaN Ultraballs')
+          console.warn('  User has NaN Ultra Balls')
           items.ultraball = 1
         }
         if (items.ultraball < 0) {
-          console.warn('  User has -n Ultraballs')
+          console.warn('  User has -n Ultra Balls')
           items.ultraball = 0
         }
         if (isNaN(items.masterball)) {
-          console.warn('  User has NaN Masterballs')
+          console.warn('  User has NaN Master Balls')
           items.masterball = 1
         }
         if (items.masterball < 0) {
-          console.warn('  User has -n Masterballs')
+          console.warn('  User has -n Master Balls')
           items.masterball = 0
         }
         await transaction.update(doc.ref, {items})
@@ -350,12 +350,12 @@ exports.admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedu
       break // Exit loop once we've iterated through everyone
     }
   }
-  return 'Dispensed Pokeballs'
+  return 'Dispensed Poké Balls'
 })
 
 async function getLdapsAndLetter(gmail, subject) {
   const ldapsMap = {}
-  const threadRes = await gmail.users.threads.list({ userId: 'me', q: subject })
+  const threadRes = await gmail.users.threads.list({ userId: 'me', q: `subject:"${subject}"`})
   if (!threadRes.data.threads) return ldapsMap
   for (let i = 0; i < threadRes.data.threads.length; i++) {
     const id = threadRes.data.threads[i].id
@@ -403,10 +403,10 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async 
 
   // Core of this function:
   // (Reads through email threads to get the first _letter_ in a given email)
-  //   From Fleker <fleker@google.com>  -  "A Pokemon is a cool thing."
+  //   From Fleker <fleker@google.com>  -  "A Pokémon is a cool thing."
   //
   //   * unown
-  //     - potw-034 (Mailing list Pokemon)
+  //     - potw-034 (Mailing list Pokémon)
   //       - fleker (ldap): 'a' (First letter used in their response)
   //
   // This function needs to take all of the Unown fields and create a hidden item if needed
@@ -440,7 +440,7 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async 
   
   for (const [mailingListId, mailingListSubject] of Object.entries(MAIL_BADGES)) {
     // Get Unown from email and store in DB
-    const subject = `[Weekly Pokemon] ${mailingListSubject}`
+    const subject = `[Weekly Pokémon] ${mailingListSubject}`
     const ldaps = await getLdapsAndLetter(gmail, subject)
     await db.collection('unown').doc(mailingListId).set(ldaps)
   

@@ -204,7 +204,7 @@ const shuffle = [
   'O6RiCJARLgrlcKFiIF9I',
   'NKWk2SSzfDR1GBuw5Gte',
   's233iymSHWm4HxT3Q2M4', // Squirtbottle
-  '36NAlRfdNYXVi0Nh2Xvz', // Pokedoll
+  '36NAlRfdNYXVi0Nh2Xvz', // Poké Doll
   'nYMmUHukrSWQA6dKVhT9', // Lugia
   'acEfMaNcEAbk3ZHOUJUn', // Ho-Oh
   'uKy8bueq7RfB2Ia6akfq', // Celebi

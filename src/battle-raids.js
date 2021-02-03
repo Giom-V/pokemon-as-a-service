@@ -237,19 +237,19 @@ class BattleRaids extends PolymerElement {
         <h1>Raid Battles</h1>
         <p>
             Raids are challenging battles where multiple trainers must cooperate
-            to defeat a powerful Pokemon, whose powers have been pushed to the
+            to defeat a powerful Pokémon, whose powers have been pushed to the
             limit.
         </p>
         <p>
             A host is able to create a raid and share it with others. All trainers
-            can then select a Pokemon to use against the boss. When everyone is
+            can then select a Pokémon to use against the boss. When everyone is
             ready, the host is able to start the raid.
         </p>
         <p>
             A host can use a Wishing Piece to create a raid, and anyone can participate
             as long as they have raid passes.
             Victors can receive a number of rewards and may
-            be able to catch the Pokemon. This Pokemon can often be rarer than
+            be able to catch the Pokémon. This Pokémon can often be rarer than
             would be encountered in the wild.
         </p>
         <p>
@@ -383,7 +383,7 @@ class BattleRaids extends PolymerElement {
           </time>
         </small><br>
         <br><br>
-        A raid Pokemon has been found!<br><b id="share">Share</b> this with your teammates:<br>
+        A raid Pokémon has been found!<br><b id="share">Share</b> this with your teammates:<br>
         <small><a href="/raids?{{raidId}}">
           pokemon-of-the-week.firebaseapp.com/raids?{{raidId}}
         </a></small>
@@ -810,16 +810,16 @@ class BattleRaids extends PolymerElement {
         }))
         if (data.result === 1 && data.players[firebase.auth().getUid()]) {
           this.$['match-spoiler'].innerText =
-            'The Pokemon was subdued! You captured it!'
+            'The Pokémon was subdued! You captured it!'
         } else if (data.result === 1) {
-          this.$['match-spoiler'].innerText = 'The Pokemon was subdued!'
+          this.$['match-spoiler'].innerText = 'The Pokémon was subdued!'
         } else if (data.result === 2) {
           this.$['match-spoiler'].innerText =
-            'The Pokemon was too powerful and you were forced to flee!'
+            'The Pokémon was too powerful and you were forced to flee!'
         } else {
           // 3
           this.$['match-spoiler'].innerText =
-            `The wild Pokemon grew bored and fled!`
+            `The wild Pokémon grew bored and fled!`
         }
         if (data.prizes) {
           const myPrizes = data.prizes[firebase.auth().getUid()]

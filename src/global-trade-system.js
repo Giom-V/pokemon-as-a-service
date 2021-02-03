@@ -117,9 +117,9 @@ class GlobalTradeSystem extends PolymerElement {
       </style>
 
       <div class="card">
-        The <b>Global Trade System</b> allows you to trade your Pokemon with trainers all around the world.
-        Each trainer can list several of their Pokemon in the GTS at a time. They can then specify which
-        Pokemon that they would like in return. If two trainers find a match, your Pokemon are traded!
+        The <b>Global Trade System</b> allows you to trade your Pokémon with trainers all around the world.
+        Each trainer can list several of their Pokémon in the GTS at a time. They can then specify which
+        Pokémon that they would like in return. If two trainers find a match, your Pokémon are traded!
       </div>
 
       <collapsible-card id="my-listing" hidden$="[[!myListingsCount]]">
@@ -140,7 +140,7 @@ class GlobalTradeSystem extends PolymerElement {
           </template>
 
           <template is="dom-if" if="[[item.noteworthy]]">
-            This Pokemon will evolve into <b>[[item.noteworthy]]</b>
+            This Pokémon will evolve into <b>[[item.noteworthy]]</b>
             when someone receives it.
             <br>
           </template>
@@ -180,16 +180,16 @@ class GlobalTradeSystem extends PolymerElement {
       </collapsible-card>
 
       <collapsible-card>
-        <p><b>Add one of your Pokemon below</b></p>
+        <p><b>Add one of your Pokémon below</b></p>
         <pokemon-picker id="pokemon"></pokemon-picker>
         <div>
           Optionally include an item in your trade.
-          Some items cause Pokemon to evolve!<br>
+          Some items cause Pokémon to evolve!<br>
           <item-picker id="bag"></item-picker>
         </div>
-        Select the Pokemon you want in return.<br>
+        Select the Pokémon you want in return.<br>
         <input type="search" value="{{lookingForPokemon::input}}" list="available-pokemon" />
-        <span class="error" hidden$="[[lookingForPokemonId]]">Pokemon cannot be found</span>
+        <span class="error" hidden$="[[lookingForPokemonId]]">Pokémon cannot be found</span>
         <br>
         Optionally request an item in return (Alpha - Must provide internal item id)
         <input type="search" placeholder="Request an item" id="lookingforitem" />
@@ -591,7 +591,7 @@ class GlobalTradeSystem extends PolymerElement {
       return false;
     }
     if (entry.disabled && this.filters.seekFilterChecked) {
-      // Hide Pokemon if you don't have it
+      // Hide Pokémon if you don't have it
       return false;
     }
     if (!entry.dupeMatch && this.filters.dupeFilterChecked) {

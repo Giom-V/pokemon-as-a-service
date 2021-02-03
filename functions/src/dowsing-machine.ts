@@ -124,7 +124,7 @@ const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string)
 }
 
 const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) => {
-  // Check if the user has already gotten this Pokemon
+  // Check if the user has already gotten this Pokémon
   const userRef = db.collection('users').doc(userId)
   let egg = data.egg
 
@@ -145,7 +145,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
   
     if (hiddenItemsFound && hiddenItemsFound.includes(hiddenItem)) {
       throw new functions.https.HttpsError('already-exists', 
-        'There is a Pokemon nest here. It is empty now.');
+        'There is a Pokémon nest here. It is empty now.');
     }
     eggs.push({
       laid: new Date().getTime() / 1000, // Can't use timestamps in arrays?
@@ -184,14 +184,14 @@ export const LEGENDARY_QUESTS = {
 }
 
 const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: string) => {
-  // Check if the user has already gotten this Pokemon
+  // Check if the user has already gotten this Pokémon
   const userRef = db.collection('users').doc(userId)
   let pokemon = data.encounter as P.BadgeId
 
   const encounteredPokemon = Pkmn.get(pokemon)
   if (!encounteredPokemon) {
     throw new functions.https.HttpsError('not-found',
-      `There is something here that should be a Pokemon but is not: ${pokemon}`)
+      `There is something here that should be a Pokémon but is not: ${pokemon}`)
   }
 
   const transactionResult = await db.runTransaction(async (t) => {
@@ -204,7 +204,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
     if (hiddenItemsFound.includes(hiddenItem)) {
       throw new functions.https.HttpsError('already-exists', 
-        'You return to the area. You spot the footprints where the Pokemon once was.');
+        'You return to the area. You spot the footprints where the Pokémon once was.');
     } 
 
     const userJoin = (() => {
@@ -323,7 +323,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       html: `<img src="${Sprite.pkmn('potw-251')}" /><br>` + 
       'The gold and silver ball is placed neatly in the center of the shrine you have built. ' +
         'Suddenly a ' +
-        'burst of light flashes in front of you. You see a small Pokemon circle around the ' +
+        'burst of light flashes in front of you. You see a small Pokémon circle around the ' +
         'shrine and land on top. It seems to appreciate your handiwork.'
     }
   }
@@ -427,7 +427,7 @@ interface RadioQuestion {
 
 const foundHiddenItem = async (userId: string, hiddenItem: string) => {
   console.log('Found hidden item', hiddenItem)
-  // Check if the user has already gotten this Pokemon
+  // Check if the user has already gotten this Pokémon
   const userRef = db.collection('users').doc(userId)
   return await db.runTransaction(async (t) => {
     const user = await t.get(userRef)
@@ -437,7 +437,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
       throw new functions.https.HttpsError('already-exists', 'There is nothing else here.')
     } else {
       hiddenItemsFound.push(hiddenItem);
-      // Pokedoll
+      // Poké Doll
       if (hiddenItem === POKEDOLL) {
         // Also add magnet train pass
         hiddenItemsFound.push(MAGNETTRAIN_PASS)
@@ -461,7 +461,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
 
 function captureMagnetTrainPass(quest: PokemonQuestArgs, items: {[item in ItemId]: number}): OptCapt | void {
   const {hiddenItemsFound, id} = quest
-  // Pokedoll/Magnet train pass
+  // Poké Doll/Magnet train pass
   if (!hiddenItemsFound.includes(POKEDOLL)) {
     // You do not have the train pass
     return {
@@ -517,7 +517,7 @@ async function runHaircutShop(t: FirebaseFirestore.Transaction,
       items
     })
     return {
-      html: `Take this <strong>Pomeg Berry</strong>. Your Pokemon will enjoy eating it, and` +
+      html: `Take this <strong>Pomeg Berry</strong>. Your Pokémon will enjoy eating it, and` +
         ` it will increase your friendship.<br><br>` +
         `<img src="${Sprite.item('pomeg')}" />`
    }
@@ -534,7 +534,7 @@ async function runHaircutShop(t: FirebaseFirestore.Transaction,
       items
     })
     return {
-      html: `Take this <strong>Kelpsy Berry</strong>. Your Pokemon will be delighted to eat it, and` +
+      html: `Take this <strong>Kelpsy Berry</strong>. Your Pokémon will be delighted to eat it, and` +
         ` it will strengthen your bond together.<br><br>` +
         `<img src="${Sprite.item('kelpsy')}" />`
     }

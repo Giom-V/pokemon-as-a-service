@@ -539,10 +539,10 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
           // Join raid quickly
           return currentBadges[0]
         } else {
-          // User selected a real Pokemon, do checks
+          // User selected a real Pokémon, do checks
           if (!currentBadges.includes(species)) {
             throw new functions.https.HttpsError('not-found',
-              `You do not have that Pokemon ${species}`)
+              `You do not have that Pokémon ${species}`)
           }
 
           if (violatesSpeciesClause(raid, userId, species)) {
@@ -795,7 +795,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: any, userId: str
       raidRecord = [0, 1, 0, 0]
     }
     console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
-    // Player then captures the Pokemon
+    // Player then captures the Pokémon
     currentBadges.push(raid.boss)
     await transaction.update(userDoc.ref, { currentBadges, items, raidRecord })
     return userDoc.id
@@ -865,7 +865,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
 
   if (Object.values(raid.players).length === 0) {
     throw new functions.https.HttpsError('not-found',
-      'You cannot start a raid without any Pokemon!')
+      'You cannot start a raid without any Pokémon!')
   }
 
   // Mark as in-progress to prevent last-minute submissions
@@ -1123,7 +1123,7 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
       raidRecord = [0, 1, 0, 0]
     }
     console.log('Player', userId, 'claims', prizesToAllocate, raidId)
-    // Player then captures the Pokemon
+    // Player then captures the Pokémon
     currentBadges.push(boss)
     await transaction.update(userRef.ref, { currentBadges, items })
     // Mark that the prize has been given to prevent duplicate awards

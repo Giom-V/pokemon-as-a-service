@@ -47,8 +47,8 @@ async function main() {
         }
     }
     console.log('')
-    console.log('Max Pokedex (Johto)', maxPokedex)
-    console.log('Max Pokemon', maxPokemon)
+    console.log('Max Pokédex (Johto)', maxPokedex)
+    console.log('Max Pokémon', maxPokemon)
     console.log('Max Released', maxReleases)
     console.log('Max Trades', maxTrades)
     console.log('Max Battles', maxBattles)

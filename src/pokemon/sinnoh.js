@@ -149,7 +149,7 @@ export const sinnoh = {
         species: 'Staravia',
         gender: ['male', 'female'],
         type1: 'Normal', type2: 'Flying',
-        pokedex: `It flies around forests and fields in search of bug Pokemon. It stays within a huge flock.`,
+        pokedex: `It flies around forests and fields in search of bug Pokémon. It stays within a huge flock.`,
         eggBase: 'potw-396', eggGroup: 'Flying',
         levelTo: 'potw-398', levelAt: 34,
         hp: 55, attack: 75, defense: 50, spAttack: 40, spDefense: 40, speed: 80,
@@ -689,7 +689,7 @@ export const sinnoh = {
     'potw-439': {
         species: 'Mime Jr.',
         type1: 'Psychic', type2: 'Fairy',
-        pokedex: `It habitually mimics foes. Once mimicked, the foe cannot take its eyes off this Pokemon.`,
+        pokedex: `It habitually mimics foes. Once mimicked, the foe cannot take its eyes off this Pokémon.`,
         eggBase: 'potw-122', eggGroup: [],
         hp: 20, attack: 25, defense: 45, spAttack: 70, spDefense: 90, speed: 60,
         move: ['Confusion', 'Fairy Wind'],
@@ -940,7 +940,7 @@ export const sinnoh = {
     'potw-458': {
         species: 'Mantyke',
         type1: 'Water', type2: 'Flying',
-        pokedex: `A friendly Pokemon that captures the subtle flows of seawater using its two antennae.`,
+        pokedex: `A friendly Pokémon that captures the subtle flows of seawater using its two antennae.`,
         eggBase: 'potw-226', eggGroup: 'Undiscovered',
         levelAt: 101, /* Impossible */ levelTo: 'potw-226',
         hp: 45, attack: 20, defense: 50, spAttack: 60, spDefense: 120, speed: 50,
@@ -1294,7 +1294,7 @@ export const sinnoh = {
     'potw-480': {
         species: 'Uxie',
         type1: 'Psychic',
-        pokedex: `Known as "The Being of Knowledge." It is said that it can wipe out the memory of those who see its eyes.`,
+        pokedex: `Known as "The Being of Knowledge." It is said that it can wipe out the memory of those who see its eyes.`,
         hp: 75, attack: 75, defense: 130, spAttack: 75, spDefense: 130, speed: 95,
         move: 'Extrasensory',
         moveTMs: [...finalTms,

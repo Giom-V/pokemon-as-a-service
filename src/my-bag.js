@@ -50,32 +50,32 @@ class MyBag extends PolymerElement {
       </div>
 
       <div class="card">
-        <h1>Pokeballs</h1>
-        <i>Use Pokeballs <a href='/encounters'>to catch Pokemon</a></i>
+        <h1>Poké Balls</h1>
+        <i>Use Poké Balls <a href='/encounters'>to catch Pokémon</a></i>
         <div id='items-balls'></div>
       </div>
 
       <div class="card">
         <h1>Items</h1>
-        <i>These items can have unique effects on some Pokemon</i>
+        <i>These items can have unique effects on some Pokémon</i>
         <div id='items-items'></div>
       </div>
 
       <div class="card">
         <h1>Berries</h1>
-        <i>Berries can have a variety of effects on a Pokemon</i>
+        <i>Berries can have a variety of effects on a Pokémon</i>
         <div id='items-berry'></div>
       </div>
 
       <div class="card">
         <h1>Hold Items</h1>
-        <i>Let your Pokemon hold an item <a href='/gts'>while trading</a> and something special might happen</i>
+        <i>Let your Pokémon hold an item <a href='/gts'>while trading</a> and something special might happen</i>
         <div id='items-hold'></div>
       </div>
 
       <div class="card">
         <h1>Battle Items</h1>
-        <i>Let your Pokemon hold an item <a href='/battle-stadium'>while battling</a> to get an advantage</i>
+        <i>Let your Pokémon hold an item <a href='/battle-stadium'>while battling</a> to get an advantage</i>
         <div id='items-battle'></div>
       </div>
 
@@ -87,14 +87,14 @@ class MyBag extends PolymerElement {
 
       <div class="card">
         <h1>TMs</h1>
-        <i>Let your Pokemon learn a new move <a href='/battle-stadium'>while battling</a> to get an advantage</i><br>
+        <i>Let your Pokémon learn a new move <a href='/battle-stadium'>while battling</a> to get an advantage</i><br>
         <small><a href$="{{movesFr}}" target="_blank">Request new TM</a></small><br>
         <div id='items-tms'></div>
       </div>
 
       <div class="card">
         <h1>TRs</h1>
-        <i>Let your Pokemon use a new move <b>once</b> <a href='/battle-stadium'>while battling</a> to get an advantage</i><br>
+        <i>Let your Pokémon use a new move <b>once</b> <a href='/battle-stadium'>while battling</a> to get an advantage</i><br>
         <small><a href$="{{movesFr}}" target="_blank">Request new TR</a></small><br>
         <div id='items-trs'></div>
       </div>
@@ -142,7 +142,7 @@ class MyBag extends PolymerElement {
 
   async updateBag(userData) {
     const {currentBadges, items, hiddenItemsFound} = userData;
-    this.currentBadges = currentBadges; // Save Pokemon for later
+    this.currentBadges = currentBadges; // Save Pokémon for later
     this.$['pokemon'].update(userData)
     let htmlOuts = {
       balls: '',
@@ -337,7 +337,7 @@ class MyBag extends PolymerElement {
       let html = ''
       items.forEach(entry => {
         if (entry.item === 'Link Cable') {
-          return; // These are used for Pokedex computation, not meant to be exposed
+          return; // These are used for Pokédex computation, not meant to be exposed
         }
         if (entry.item === 'incubator') {
           html += `Hatched <b>${Pkmn.get(entry.target).species}</b>`

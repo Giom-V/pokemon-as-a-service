@@ -47,8 +47,8 @@ class MyPokemon extends PolymerElement {
       </style>
 
       <div class="card">
-        <h1>My Pokemon</h1>
-        <p>Your Pokemon are resting peacefully in the PC.</p>
+        <h1>My Pokémon</h1>
+        <p>Your Pokémon are resting peacefully in the PC.</p>
         <pokemon-picker id="pokemon"></pokemon-picker>
       </div>
 

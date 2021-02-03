@@ -164,27 +164,27 @@ export const POKEDEX_QUESTS = [{
         docId: CATCH_CHARM_RBY,
         badge: 'potw-item-catchingcharm-rby',
         title: 'Kanto Catching Charm',
-        hint: ['Professor Oak will award you this charm when you catch 60 or more Pokemon from Kanto.'],
+        hint: ['Professor Oak will award you this charm when you catch 60 or more Pokémon from Kanto.'],
     }, {
         docId: CATCH_CHARM_GSC,
         badge: 'potw-item-catchingcharm-gsc',
         title: 'Johto Catching Charm',
-        hint: ['Professor Elm will award you this charm when you catch 40 or more Pokemon from Johto.']
+        hint: ['Professor Elm will award you this charm when you catch 40 or more Pokémon from Johto.']
     }, {
         docId: CATCH_CHARM_RSE,
         badge: 'potw-item-catchingcharm-rse',
         title: 'Hoenn Catching Charm',
-        hint: ['Professor Birch will award you this charm when you catch 54 or more Pokemon from Hoenn.']
+        hint: ['Professor Birch will award you this charm when you catch 54 or more Pokémon from Hoenn.']
     }, {
         docId: CATCH_CHARM_DPPT,
         badge: 'potw-item-catchingcharm-dppt',
         title: 'Sinnoh Catching Charm',
-        hint: ['Professor Rowan will award you this charm when you catch 43 or more Pokemon from Sinnoh.']
+        hint: ['Professor Rowan will award you this charm when you catch 43 or more Pokémon from Sinnoh.']
     }, {
         docId: SHINY_CHARM,
         badge: 'potw-item-shinycharm',
         title: 'Shiny Charm',
-        hint: ['You will receive this charm when you have registered every Pokemon in your Pokedex.']
+        hint: ['You will receive this charm when you have registered every Pokémon in your Pokédex.']
     }];
 export const GLOBAL_QUEST_DATE = (() => {
     const legendaryDate = new Date();
@@ -199,7 +199,7 @@ export const GLOBAL_QUESTS = [{
         boss: 'potw-377-shiny-var1',
         title: 'Shiny Regirock Raids',
         count: 1000000,
-        hint: ['A global pot of 1,000,000 Pokeballs will unlock a day of Shiny Regirock raids.']
+        hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Regirock raids.']
     }];
 export const ONEP_ACHIEVEMENTS = [{
         badge: 'potw-dex-kanto',
@@ -207,21 +207,21 @@ export const ONEP_ACHIEVEMENTS = [{
         condition: ({ pokedex }) => {
             return pokedex.kanto >= 151;
         },
-        hint: ['Professor Oak wants you to find all the Pokemon in Kanto'],
+        hint: ['Professor Oak wants you to find all the Pokémon in Kanto'],
     }, {
         badge: 'potw-dex-johto',
         title: `Elm's Evaluation`,
         condition: ({ pokedex }) => {
             return pokedex.johto >= 100;
         },
-        hint: ['Professor Elm wants you to find all the Pokemon in Johto'],
+        hint: ['Professor Elm wants you to find all the Pokémon in Johto'],
     }, {
         badge: 'potw-dex-hoenn',
         title: `Birch's Evaluation`,
         condition: ({ pokedex }) => {
             return pokedex.hoenn >= 135;
         },
-        hint: ['Professor Birch wants you to find all the Pokemon in Hoenn'],
+        hint: ['Professor Birch wants you to find all the Pokémon in Hoenn'],
     }, {
         badge: 'potw-201-a',
         title: 'The Mysterious Ways of the Unown',

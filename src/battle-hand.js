@@ -138,7 +138,7 @@ class BattleBox extends PolymerElement {
         <h1>Leaderboard</h1>
         <div id="leaderboardData">Reading data from server...</div>
         <small>
-          Leaderboard data is updated every week. Top Pokemon based on last week of usage only.
+          Leaderboard data is updated every week. Top Pokémon based on last week of usage only.
         </small>
       </div>
 
@@ -195,7 +195,7 @@ class BattleBox extends PolymerElement {
     let html = `<table>
       <thead>
         <tr>
-          <td>Top Pokemon</td>
+          <td>Top Pokémon</td>
           <td>Most Wins Weekly</td>
           <td>Most Wins Total</td>
           <td>Best Ratio</td>

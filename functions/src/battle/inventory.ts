@@ -524,7 +524,7 @@ export const Inventory: Inventory = {
     name: 'Focus Band',
     onAfterTargetMove: (caster, _) => {
       // If the wielder of the item is about to faint, there is
-      // a 20% chance the focus band activates and the Pokemon
+      // a 20% chance the focus band activates and the Pokémon
       // survives with 1 hp
       if (!caster.fainted && caster.currentHp <= 0 && Math.random() < 0.2) {
         caster.currentHp = 1

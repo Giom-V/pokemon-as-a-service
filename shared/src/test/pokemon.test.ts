@@ -2,7 +2,7 @@ import test from 'ava'
 import * as Pkmn from '../pokemon'
 import * as P from '../type-pokemon'
 
-test('Get default Pokemon if form', t => {
+test('Get default Pokémon if form', t => {
   const unownAny = Pkmn.get(P.Unown)
   t.is(unownAny.hp, 48)
 

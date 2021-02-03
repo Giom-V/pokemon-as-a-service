@@ -61,9 +61,9 @@ exports.exchange = functions.https.onCall(async (data, context) => {
         html: 'Exchanged'
       }
     } else {
-      console.error('Need more Pokeballs')
+      console.error('Need more Poké Balls')
       throw new functions.https.HttpsError('out-of-range',
-        'Need more Pokeballs')
+        'Need more Poké Balls')
     }
   })
 });

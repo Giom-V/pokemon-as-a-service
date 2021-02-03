@@ -24,7 +24,7 @@ interface Conv extends DialogflowConversation<PokemonSession, {}, Contexts> {}
 app.intent('Default Welcome Intent', (conv: Conv) => {
   if (conv.user.profile.token) {
     const payload = conv.user.profile.payload
-    conv.ask(`Welcome back, ${payload.name}, to the world of Pokemon.`)
+    conv.ask(`Welcome back, ${payload.name}, to the world of Pokémon.`)
     conv.ask(new HtmlResponse({
       url: 'https://pokemon-of-the-week.firebaseapp.com',
       data: {
@@ -35,7 +35,7 @@ app.intent('Default Welcome Intent', (conv: Conv) => {
     return
   }
 
-  conv.ask(`Welcome, new adventurer, to the world of Pokemon. Before we begin, ` +
+  conv.ask(`Welcome, new adventurer, to the world of Pokémon. Before we begin, ` +
     `do you want to sign in?`)
   conv.ask(new Suggestions('Sign in'))
 })
@@ -47,7 +47,7 @@ app.intent('signin', (conv) => {
 app.intent('post signin', (conv: Conv, params, signin: any) => {
   if (signin.status === 'OK' && !conv.data.welcomeBack) {
     const payload = conv.user.profile.payload
-    conv.ask(`Welcome back, ${payload.name}, to the world of Pokemon. What do you want to do first?`)
+    conv.ask(`Welcome back, ${payload.name}, to the world of Pokémon. What do you want to do first?`)
     conv.ask(new HtmlResponse({
       url: 'https://pokemon-of-the-week.firebaseapp.com',
       data: {

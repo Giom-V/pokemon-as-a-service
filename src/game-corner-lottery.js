@@ -34,9 +34,9 @@ class GameCornerLottery extends PolymerElement {
       <div class="card">
         <h1>Lottery</h1>
         <p>
-            This is the Pokemon Lottery Corner. All visitors get to draw a Pokemon Lotto ticket. If the
+            This is the Pokémon Lottery Corner. All visitors get to draw a Pokémon Lotto ticket. If the
             Lotto ticket's number matches today's lucky pattern, you will receive a fabulous gift. Would you
-            like to draw a Pokemon Lotto ticket?
+            like to draw a Pokémon Lotto ticket?
         </p>
         <p>
             Numbers match right-to-left. So not only do you need to have matching numbers, but you also will

@@ -40,8 +40,8 @@ class MyPokemonDuplicates extends PolymerElement {
       </style>
 
       <div class="card">
-        <h1>My Pokemon</h1>
-        <p>Your Pokemon are waiting patiently with bated breath.</p>
+        <h1>My Pokémon</h1>
+        <p>Your Pokémon are waiting patiently with bated breath.</p>
         <pokemon-picker id="pokemon" multiple="true"></pokemon-picker>
         <paper-button raised id="btn-release" disabled="true">Release</paper-button>
         <span id="release-txt"></span>
@@ -64,7 +64,7 @@ class MyPokemonDuplicates extends PolymerElement {
         let mainText = `Release <b>${text.join(', ')}</b>`
         const shinies = select.filter(badge => badge.includes('shiny'))
         if (shinies.length) {
-          mainText += `<br>And <b>${shinies.length} shiny Pokemon</b>`
+          mainText += `<br>And <b>${shinies.length} shiny Pokémon</b>`
         }
         return mainText
       })()
@@ -83,19 +83,19 @@ class MyPokemonDuplicates extends PolymerElement {
     document.getElementById('release-dialog').open();
     if (this.$.pokemon.selected.length === 1) {
       document.getElementById('release-title').innerText = Pkmn.get(select[0]).species;
-      document.getElementById('release-text').innerHTML = 'Release this Pokemon?';
+      document.getElementById('release-text').innerHTML = 'Release this Pokémon?';
       // Marie Kondo easter egg
       if (Math.random() < 0.5) { // 50% of the time
-        document.getElementById('release-text').innerHTML = 'Does this Pokemon spark joy?';
+        document.getElementById('release-text').innerHTML = 'Does this Pokémon spark joy?';
       }
       if (hasShiny) {
-        document.getElementById('release-text').innerHTML += '<br>This Pokemon is <b>SHINY</b>.'
+        document.getElementById('release-text').innerHTML += '<br>This Pokémon is <b>SHINY</b>.'
       }
       document.getElementById('release-img').src = Sprite.pkmn(select[0])
     } else if (this.$.pokemon.selected.length <= 5) {
       document.getElementById('release-text').innerText = text;
       document.getElementById('release-title').innerHTML =
-        `Release ${this.$.pokemon.selected.length} Pokemon?`
+        `Release ${this.$.pokemon.selected.length} Pokémon?`
       if (hasShiny) {
         document.getElementById('release-text').innerHTML += '<br>This selection includes a <b>SHINY</b>.'
       }
@@ -103,7 +103,7 @@ class MyPokemonDuplicates extends PolymerElement {
     } else {
       document.getElementById('release-text').innerText = `${text}, and others`;
       document.getElementById('release-title').innerHTML =
-        `Release ${this.$.pokemon.selected.length} Pokemon?`
+        `Release ${this.$.pokemon.selected.length} Pokémon?`
       if (hasShiny) {
         document.getElementById('release-text').innerHTML += '<br>This selection includes a <b>SHINY</b>.'
       }

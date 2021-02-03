@@ -77,15 +77,15 @@ class PokeEncounters extends PolymerElement {
       </style>
 
       <div class="card">
-        <h1>Pokeballs</h1>
+        <h1>Poké Balls</h1>
         <p>
-        You can use a ball to capture a Pokemon you've never seen before.
+        You can use a ball to capture a Pokémon you've never seen before.
         Select the one you want to use.
         </p>
         <template is="dom-if" if="[[hasShinyCharm]]">
           <img id="shinycharm" src="[[hasShinyCharm]]" title="Shiny Charm" />
           <p id="shinycharm-info">
-            The Shiny Charm makes it more likely to find <b>Shiny Pokemon</b> in
+            The Shiny Charm makes it more likely to find <b>Shiny Pokémon</b> in
             the wild.<br>
             There are currently <b id="shiny-count">[[shinys]]</b>
             species which may be shiny.
@@ -95,7 +95,7 @@ class PokeEncounters extends PolymerElement {
               <a href="https://docs.google.com/spreadsheets/d/1Z51BqlYXeGizzw-UMSe8CIRO1_m83u66ZB60hUf9heY/#gid=0">
                 <b id="shiny-avgdex">?</b>
               </a>
-              &nbsp;Pokemon registered in the Pokedex.
+              &nbsp;Pokémon registered in the Pokédex.
             </span>
           </p>
         </template>
@@ -136,7 +136,7 @@ class PokeEncounters extends PolymerElement {
           </template>
         </div>
 
-        <paper-toggle-button id="duplicates">Catch Pokemon you already have</paper-toggle-button>
+        <paper-toggle-button id="duplicates">Catch Pokémon you already have</paper-toggle-button>
         <br>
 
         <paper-button raised id="btn-throw" class="hidden">
@@ -184,7 +184,7 @@ class PokeEncounters extends PolymerElement {
     
     if (!this.summation) {
       this.$['encounter-response-msg'].classList.remove('hidden');
-      this.$['encounter-response-msg'].innerText = 'You have no Pokeballs, so you cannot catch any Pokemon.'
+      this.$['encounter-response-msg'].innerText = 'You have no Poké Balls, so you cannot catch any Pokémon.'
     }
 
     if (hiddenItemsFound.includes(Q.SHINY_CHARM)) {
@@ -236,7 +236,7 @@ class PokeEncounters extends PolymerElement {
     .then(res => {
       console.log(res.data)
       if (this.$['duplicates'].checked) {
-        // Don't add info to the Pokedex since they're a duplicate
+        // Don't add info to the Pokédex since they're a duplicate
         this.$['encounter-response'].innerHTML = res.data.html
       } else {
         this.$['encounter-response'].innerHTML = `${res.data.html}<br><br>${res.data.pokedex}`

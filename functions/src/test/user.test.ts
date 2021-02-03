@@ -19,7 +19,7 @@ test('User wealth general', t => {
   t.is(calculateNetWorth(user), 18)
 })
 
-test('User wealth pokeballs', t => {
+test('User wealth Poké Balls', t => {
   user.items = {
     pokeball: 10,
     raidpass: 2,

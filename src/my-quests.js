@@ -133,11 +133,11 @@ class MyQuests extends PolymerElement {
       </div>
 
       <div class="card">
-        <h2>Pokedex Quests</h2>
+        <h2>Pokédex Quests</h2>
         <template is="dom-if" if="[[exampleLocation]]">
           <p>
             <small>
-              Different Pokemon may appear in various locations based on weather.
+              Different Pokémon may appear in various locations based on weather.
             </small><br>
             <paper-icon-button icon="my-icons:refresh" id="refresh" on-tap="locationRefresh">
             </paper-icon-button>
@@ -170,7 +170,7 @@ class MyQuests extends PolymerElement {
         Donate how many?
         <paper-input id="donate-counter" min="1" type="number" value="1"></paper-input>
         <span id="donate-current"></span>
-        &emsp;<span>You have {{pokeball}} Pokeballs.</span>
+        &emsp;<span>You have {{pokeball}} Poké Balls.</span>
       </div>
 
       <div class="card">

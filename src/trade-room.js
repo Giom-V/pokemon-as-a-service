@@ -48,7 +48,7 @@ class TradeRoom extends PolymerElement {
           you can close this room.
         </p>
         <p>
-          Like with the GTS, you can trade items and Pokemon. Pokemon may even
+          Like with the GTS, you can trade items and Pokémon. Pokémon may even
           evolve!
         </p>
         <p>
