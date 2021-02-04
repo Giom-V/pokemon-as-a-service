@@ -302,6 +302,27 @@ export const Inventory: Inventory = {
     onCasterMove: nop,
     onTurnEnd: nop
   },
+  payapa: {
+    name: 'Payapa Berry',
+    onBattleStart: nop,
+    onTargetMove: halvingBerry('Psychic', 'Payapa Berry'),
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  tanga: {
+    name: 'Tanga Berry',
+    onBattleStart: nop,
+    onTargetMove: halvingBerry('Bug', 'Tanga Berry'),
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  charti: {
+    name: 'Charti Berry',
+    onBattleStart: nop,
+    onTargetMove: halvingBerry('Rock', 'Charti Berry'),
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
   oran: {
     name: 'Oran Berry',
     onTurnEnd: (caster) => {
