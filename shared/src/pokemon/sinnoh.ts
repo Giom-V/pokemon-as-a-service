@@ -1072,7 +1072,7 @@ export const sinnoh: PokemonData = {
       ['Bite'],
       ['Body Slam', 'Belly Drum'],
     ],
-  },/*
+  },
   'potw-447': {
     species: 'Riolu',
     type1: 'Fighting',
@@ -1104,7 +1104,7 @@ export const sinnoh: PokemonData = {
       'Swift', 'Iron Defense', 'Mud-Slap', 'Agility', 'Close Combat',
       'Water Pulse', 'Calm Mind', 'Shadow Ball', 'Flash Cannon',
     ]
-  },*//*
+  },
   'potw-449': {
     species: 'Hippopotas', gender: ['female', 'male'],
     type1: 'Ground',
@@ -1129,8 +1129,8 @@ export const sinnoh: PokemonData = {
       'Earthquake', 'Double-Edge', 'Water Pulse', 'Sunny Day', 'Iron Tail',
       'Sandstorm', 'Rock Tomb', 'Rock Slide', 'Mud-Slap', 'Superpower',
       'Stone Edge',
-    },
-  },*//*
+    ],
+  },
   'potw-451': {
     species: 'Skorupi',
     type1: 'Poison', type2: 'Bug',
@@ -1159,7 +1159,7 @@ export const sinnoh: PokemonData = {
       'Aerial Ace', 'Swords Dance', 'Dark Pulse', 'Fury Cutter', 'Mud-Slap',
       'Screech', 'Confuse Ray', 'Agility', 'Earthquake',
     ],
-  },*//*
+  },/*
   'potw-453': {
     species: 'Croagunk', gender: ['male', 'female'],
     type1: 'Poison', type2: 'Fighting',

@@ -163,6 +163,11 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
         list.push(P.Buizel, P.Buizel)
       }
     }
+    if (location.terrain === 'Desert') {
+      if (sinnoh) {
+        list.push(P.Hippopotas, P.Hippopotas)
+      }
+    }
     if (location.terrain === 'Forest') {
       if (johto) {
         list.push('potw-234', 'potw-234') // Stantler
@@ -174,8 +179,13 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
         list.push(P.Bidoof, P.Bidoof)
       }
     }
-    if (location.terrain === 'Gardens' && johto) {
-      list.push('potw-187', 'potw-187') // Hoppip
+    if (location.terrain === 'Gardens') {
+      if (johto) {
+        list.push('potw-187', 'potw-187') // Hoppip
+      }
+      if (sinnoh) {
+        list.push(P.Budew, P.Budew)
+      }
     }
     if (location.terrain === 'Grasslands') {
       if (johto) {
@@ -695,15 +705,25 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
     if ((location.terrain === 'Bay' || location.terrain === 'Beach') && hoenn) {
       list.push(P.Walrein, P.Walrein)
     }
-    if (location.terrain === 'Desert' && hoenn) {
-      list.push('potw-332', 'potw-332') // Cacturne
+    if (location.terrain === 'Desert') {
+      if (hoenn) {
+        list.push('potw-332', 'potw-332') // Cacturne
+      }
+      if (sinnoh) {
+        list.push(P.Hippowdon, P.Hippowdon)
+      }
     }
     if (location.terrain === 'Forest') {
       list.push('potw-123', 'potw-123') // Scyther
     }
-    if (location.terrain === 'Mountain' && hoenn) {
-      list.push(P.Aggron, P.Aggron,
-        P.Shelgon, P.Shelgon)
+    if (location.terrain === 'Mountain') {
+      if (hoenn) {
+        list.push(P.Aggron, P.Aggron,
+          P.Shelgon, P.Shelgon)
+      }
+      if (sinnoh) {
+        list.push(P.Riolu, P.Riolu)
+      }
     }
     if (location.terrain === 'Mountain' && location.forecast === 'Sandstorm' && johto) {
       list.push('potw-248', 'potw-248') // Tyranitar
@@ -822,7 +842,7 @@ const ENCOUNTERS_SAFARI = (user) => {
 
   if (sinnoh) {
     list.push(P.Staravia, P.Yanma, P.Budew,
-      P.Bidoof, /* P.Skorupi, */ /* P.Croagunk, */
+      P.Bidoof, P.Skorupi, /* P.Croagunk, */
       P.Carnivine)
   }
 
