@@ -9,6 +9,9 @@ import { BATTLE_TIERS } from './battle-tiers';
 import { PokemonDoc } from './pokemon/types'
 import * as Pkmn from './pokemon'
 import { RuntimeOptions } from 'firebase-functions';
+import * as A from './adventure-log'
+import { BadgeId } from './type-pokemon';
+import { time } from 'console';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -17,7 +20,7 @@ interface BattleBoxEntry {
   species: string
   opponent: string
   result: 1 | 2 | 3 | number
-  timestamp: FirebaseFirestore.FieldValue | number,
+  timestamp: FirebaseFirestore.FieldValue | number | FirebaseFirestore.Timestamp,
   userId: string,
   docId?: string
 }
@@ -463,69 +466,57 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
   const userSnapshot = await db.collection('users').doc(userId).get()
   const {battleBoxRecord} = userSnapshot.data()
-  const speciesUsed: number[] = []
 
-  const userCollectionBattles = await db.collection('users')
-    .doc(userId)
-    .collection('adventureLog')
-    .doc('battleBox')
-    .get()
+  const battleBoxHistory = await A.readBattleBox(userId, {limit: 1})
 
-  let boxSnapshotDocs
-  if (userCollectionBattles.exists && userCollectionBattles.data().upToDate) {
-    boxSnapshotDocs = userCollectionBattles.data().docs
-  } else {
-    console.log(`Need to regenerate battle box history for ${userId}`)
-    console.log(`Record: ${battleBoxRecord}`)
-    const boxSnapshot = await db.collection('battleBox')
+  if (battleBoxHistory.length) {
+    return {
+      history: battleBoxHistory,
+      record: battleBoxRecord,
+    }
+  }
+
+  // Retroactively generate
+
+  const boxSnapshot = await db.collection('battleBox')
       .where('userId', '==', userId)
       .orderBy('timestamp', 'asc')
       .get()
-    boxSnapshotDocs = boxSnapshot.docs.map(doc => doc.data())
-    if (boxSnapshotDocs.length > 500) {
-      // We can only afford to limited number in Firestore
-      // Get most recent 500
-      boxSnapshotDocs.splice(0, boxSnapshotDocs.length - 500)
-    }
-    console.log(`Need to log ${boxSnapshotDocs.length} entries`)
-    await db.collection('users').doc(userId).collection('adventureLog').doc('battleBox').set({
-      docs: boxSnapshotDocs,
-      upToDate: true
-    })
-  }
+  const boxSnapshotDocs = boxSnapshot.docs.map(doc => doc.data()) as BattleBoxEntry[]
 
-  let html = ''
-  // Move from old->new  =>  new->old
-  for (const battle of boxSnapshotDocs.reverse()) {
-    let dateString;
-    if (battle.timestamp._seconds) {
-      // Type of Timestamp
-      dateString = new Date(battle.timestamp._seconds * 1000).toDateString()
-    } else if (battle.timestamp) {
-      // Type of Number
-      dateString = new Date(battle.timestamp).toDateString()
+  await db.runTransaction(async t => {
+    for (const doc of boxSnapshotDocs) {
+      let timestamp
+      if (Number.isInteger(doc.timestamp)) {
+        timestamp = doc.timestamp
+      } else {
+        timestamp = (doc.timestamp as FirebaseFirestore.Timestamp).toMillis()
+      }
+      await A.updateBattleBox(t, {
+        userId,
+        battle: {
+          opponent: doc.opponent as BadgeId,
+          result: doc.result,
+          species: doc.species as BadgeId,
+          timestamp,
+        }
+      })
     }
-    if (!battle.timestamp) {
-      console.warn('Something went weird with the battle timestamp',
-        battle,
-        userCollectionBattles.data().upToDate,
-        userId)
-    }
-    const speciesId = Badge.toBadge(battle.species).id
-    speciesUsed.push(speciesId)
+  })
 
-    html += `- Your <img src="${Sprite.pkmn(battle.species)}"/>` +
-      ` versus <img src="${Sprite.pkmn(battle.opponent)}"/>` +
-      ` on ${dateString}`
-    if (battle.result === 1) {
-      html += ` (WIN)`
-    } else if (battle.result === 2) {
-      html += ` (LOSS)`
-    } else {
-      html += ` (DRAW)`
-    }
-    html += '<br>'
-  }
+
+  
+    // html += `- Your <img src="${Sprite.pkmn(battle.species)}"/>` +
+    //   ` versus <img src="${Sprite.pkmn(battle.opponent)}"/>` +
+    //   ` on ${dateString}`
+    // if (battle.result === 1) {
+    //   html += ` (WIN)`
+    // } else if (battle.result === 2) {
+    //   html += ` (LOSS)`
+    // } else {
+    //   html += ` (DRAW)`
+    // }
+    // html += '<br>'
 
   const record = (() => {
     if (battleBoxRecord) {
@@ -537,9 +528,8 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
   })()
 
   return {
-    html,
-    record,
-    speciesUsed
+    history: [],
+    record: battleBoxRecord,
   }
 })
 

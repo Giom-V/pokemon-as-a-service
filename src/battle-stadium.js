@@ -361,9 +361,37 @@ class BattleStadium extends PolymerElement {
     this.$['my-record-legacy'].disabled = true
     firebase.functions().httpsCallable('battle_box_history')()
       .then(res => {
+        const {history, record} = res.data
+        const recordHtml = (() => {
+          if (record) {
+            return `Your record: ${record[1]}-${record[2]}-${record[3]}`
+          } else {
+            return `No record found`
+          }
+        })()
+        const historyHtml = (() => {
+          let html = ''
+          for (const histora of history) {
+            const {battles} = histora
+            for (const battle of battles) {
+              html += `- Your <img src="${Sprite.pkmn(battle.species)}"/>` +
+                ` versus <img src="${Sprite.pkmn(battle.opponent)}"/>` +
+                ` on ${new Date(battle.timestamp).toDateString()}`
+              if (battle.result === 1) {
+                html += ` (WIN)`
+              } else if (battle.result === 2) {
+                html += ` (LOSS)`
+              } else {
+                html += ` (DRAW)`
+              }
+              html += '<br>'
+            }
+          }
+          return html
+        })()
         this.$['card-record'].style.display = 'block'
-        this.$['card-record-record'].innerHTML = res.data.record
-        this.$['card-record-list'].innerHTML = res.data.html
+        this.$['card-record-record'].innerHTML = recordHtml
+        this.$['card-record-list'].innerHTML = historyHtml
       }).catch(err => {
         this.$['card-record'].style.display = 'block'
         this.$['card-record-record'].innerHTML = `Unable to retrieve record`

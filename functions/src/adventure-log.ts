@@ -93,6 +93,25 @@ export interface GtsAdventureLogOptions {
   gtsDoc: GtsEntry
 }
 
+// ~30 bytes => Let's say it can store >= 10K
+export interface BattleBoxLogObject {
+  timestamp: number // 13 bytes?
+  opponent: BadgeId // >=8 bytes
+  species: BadgeId // >= 8 bytes
+  result: number // 1 byte
+}
+
+/**
+ * Obtain the last adventure log document in a given category
+ *
+ * @param t Firestore transaction object
+ * @param adventureLog Adventure Log document
+ * @param metadata Metadata document
+ * @param arr Key for the array in the metadata
+ * @param cnt Key for the size in the metadata
+ * @param max Maximum number of cached values per Firestore document
+ * @param defVal Default value for a new category adventure log document
+ */
 async function getRef(t: FirebaseFirestore.Transaction, adventureLog: FirebaseFirestore.CollectionReference, metadata: DocMeta, arr: string, cnt: string, max: number, defVal: any) {
   const array = metadata[arr] || []
   const count = metadata[cnt] || 0
@@ -243,6 +262,62 @@ export async function updatePokedex(
 export async function readPokedex(userId: string, opts: ReadOptions) {
   const {adventureLog, metadata} = await getMetaDoc(userId)
   const docs = metadata.pokedex.slice(0, opts.limit || metadata.pokedex.length)
+  // Read each doc
+  const response = []
+  for (const docId of docs) {
+    const ref = await adventureLog.doc(docId).get()
+    response.push(ref.data())
+  }
+  return response
+}
+
+/**
+ * Options to update Battle Box History
+ */
+export interface BattleBoxOptions {
+  userId: string
+  battle: BattleBoxLogObject
+}
+
+/**
+ * Update Battle Box History with an entry
+ * @param t Transaction
+ * @param opts Options
+ */
+export async function updateBattleBox(
+  t: FirebaseFirestore.Transaction,
+  opts: BattleBoxOptions
+) {
+  const {userId} = opts
+  const {adventureLog, meta, metadata} = await getMetaDoc(userId)
+  
+  const {ref, battlebox} = await getRef(t, adventureLog, metadata, 'battlebox', 'countBattlebox', 10_000, {
+    battles: []
+  })
+  try {
+    await t.update(ref, {
+      battles: FieldValue.arrayUnion(opts.battle)
+    })
+  } catch (e) {
+    console.log(`Shoot - BattleBox AL fail ${e}`)
+    await t.set(ref, {
+      battles: [opts.battle]
+    })
+  }
+  await t.update(meta.ref, {
+    battlebox,
+    countBattlebox: FieldValue.increment(1),
+  })
+}
+
+/**
+ * Gets battle box history from the adventure log
+ * @param userId User who has the history
+ * @param opts General reading options
+ */
+export async function readBattleBox(userId: string, opts: ReadOptions) {
+  const {adventureLog, metadata} = await getMetaDoc(userId)
+  const docs = metadata.battlebox.slice(0, opts.limit || metadata.battlebox.length)
   // Read each doc
   const response = []
   for (const docId of docs) {
