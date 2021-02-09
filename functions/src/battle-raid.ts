@@ -719,10 +719,11 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
 
   const options: BattleOptions = {
     opponentMoves: (() => {
-      if (rating <= 2) return 2
-      if (rating <= 4) return 2
-      if (rating === 5) return 3
-      return 4
+      // if (rating <= 2) return 2
+      if (rating <= 3) return 2
+      if (rating <= 4) return 3
+      if (rating === 5) return 4
+      return 5
     })(),
     startMsg: `A ${opponentPokemon.species} has appeared and lets out a loud cry! It is dramatically larger than it should be!`,
     lossMsg: `The ${opponentPokemon.species} was overwhelming!`,
@@ -730,7 +731,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
     moveLogic: (turn, inTurn) => {
       if (turn % 5 === 0 && inTurn === 0) {
         const prob = Math.random()
-        if (prob < 0.5) {
+        if (prob < 0.8) {
           return {...Movepool['Raid Protect']}
         }
       }
