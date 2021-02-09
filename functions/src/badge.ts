@@ -26,7 +26,8 @@ export interface IBadge {
 
 interface PokemonParts {
   gender?: PokemonGender,
-  var?: number
+  form?: PokemonForm
+  var?: 1 | 2
 }
 
 export function Pokemon(id: BadgeId, other: PokemonParts) {

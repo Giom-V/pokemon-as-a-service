@@ -2596,6 +2596,7 @@ export const johto = {
         moveTMs: [],
         novelMoves: [[],
             ['Blizzard', 'Thunder', 'Fire Blast'],
+            ['Take Down', 'Ice Beam', 'Thunderbolt', 'Spore'],
         ],
         "spAttack": 20,
         "spDefense": 45

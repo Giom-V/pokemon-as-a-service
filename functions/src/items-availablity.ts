@@ -20,7 +20,7 @@ export interface Availability {
 
 const friendshipList: P.BadgeId[] = [
   P.Golbat, P.Chansey, P.Eevee, P.Pichu, P.Cleffa, P.Igglybuff, P.Togepi,
-  P.Azurill, P.Budew, P.Chingling, P.Munchlax, P.Buneary,
+  P.Azurill, P.Budew, P.Chingling, P.Munchlax, P.Buneary, P.Riolu,
 ]
 
 const friendshipPokemon: EvolutionMap = {
@@ -78,6 +78,17 @@ const friendshipPokemon: EvolutionMap = {
     } else {
       return {
         badge: P.Chimecho,
+      }
+    }
+  },
+  [P.Riolu]: (hours) => {
+    if (hours > 6 && hours < 18) {
+      return {
+        badge: P.Lucario,
+      }
+    } else {
+      return {
+        badge: P.Riolu,
       }
     }
   },
@@ -473,7 +484,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true
   },
   'tr-Sunny Day': {
-    filter: [P.Castform, P.Castform_Rainy, P.Castform_Snowy],
+    filter: [P.Castform, P.Castform_Rainy, P.Castform_Snowy, P.Cherrim],
     pokemon: {
       [P.Castform]: {
         badge: P.Castform_Sunny
@@ -484,6 +495,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [P.Castform_Snowy]: {
         badge: P.Castform_Sunny
       },
+      [P.Cherrim]: {
+        badge: `${P.Cherrim}-sunshine`
+      }
     },
     usable: () => true,
   },
@@ -518,7 +532,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
   },
   'tr-Defog': {
-    filter: [P.Castform_Sunny, P.Castform_Rainy, P.Castform_Snowy],
+    filter: [P.Castform_Sunny, P.Castform_Rainy, P.Castform_Snowy, `${P.Cherrim}-sunshine` as P.BadgeId],
     pokemon: {
       [P.Castform_Sunny]: {
         badge: P.Castform
@@ -529,6 +543,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [P.Castform_Snowy]: {
         badge: P.Castform
       },
+      [`${P.Cherrim}-sunshine`]: {
+        badge: P.Cherrim
+      }
     },
     usable: () => true,
   },

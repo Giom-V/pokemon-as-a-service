@@ -293,7 +293,8 @@ export const hoenn = {
             'Protect', 'Snore', 'Facade', 'Sunny Day', 'Rain Dance', 'Embargo',
         ],
         novelMoves: [[],
-            ['Play Rough']
+            ['Play Rough'],
+            ['Fire Fang'],
         ]
     },
     'potw-262': {
@@ -1250,7 +1251,8 @@ export const hoenn = {
             'Knock Off', 'Sunny Day', 'Rain Dance', 'Belly Drum',
         ],
         novelMoves: [[],
-            ['Knock Off']
+            ['Knock Off'],
+            ['Smelling Salts', 'Thunder Punch', 'Belly Drum']
         ],
     },
     'potw-297': {
@@ -1275,7 +1277,8 @@ export const hoenn = {
             'Knock Off', 'Sunny Day', 'Rain Dance', 'Belly Drum',
         ],
         novelMoves: [[],
-            ['Knock Off']
+            ['Knock Off'],
+            ['Close Combat', 'Smelling Salts', 'Thunder Punch', 'Belly Drum']
         ],
     },
     'potw-298': {
@@ -2170,7 +2173,7 @@ export const hoenn = {
         type1: 'Normal',
         pokedex: `All the SPINDA that exist in the world are said to have utterly unique spot patterns. The shaky, tottering steps of this POKéMON give it the appearance of dancing.`,
         eggBase: 'potw-327-a', eggGroup: ['Field', 'Human-Like'],
-        forms: ['a', 'b', 'c', 'd', 'e', 'f'],
+        forms: ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
         hp: 60, attack: 60, defense: 60, spAttack: 60, spDefense: 60, speed: 60,
         move: 'Dizzy Punch',
         moveTMs: [
@@ -3512,7 +3515,8 @@ export const hoenn = {
             'Rain Dance', 'Safeguard', 'Aqua Ring',
         ],
         novelMoves: [[],
-            ['Draining Kiss']
+            ['Draining Kiss'],
+            ['Brine', 'Ice Beam', 'Aqua Ring']
         ],
     },
     'potw-371': {
@@ -3734,7 +3738,7 @@ export const hoenn = {
             'Sandstorm', 'Sunny Day', 'Safeguard', 'Rock Polish',
         ],
         novelMoves: [['Dig', 'Thunder Punch', 'Ice Punch'],
-            ['Thunder Punch', 'Sandstorm'],
+            ['Ice Punch', 'Thunder Punch', 'Sandstorm'],
         ],
     },
     'potw-378': {

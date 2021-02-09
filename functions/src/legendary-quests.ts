@@ -559,8 +559,8 @@ export const captureAzelf: LegendaryQuest = {
     completed: requireItem(['waveincense', 'fullincense', 'roseincense', 'rockincense', 'oddincense', 'pureincense', 'seaincense']),
     msg: 'The strange sighting may be looking for a strong smoke scent.'
   }, {
-    completed: (r) => false,
-    msg: 'This step cannot be completed at this time.'
+    completed: requirePokemon(`${P.Gastrodon}-westsea` as BadgeId),
+    msg: 'Have you heard of a Pokemon that only appears in the west?'
   }]
 }
 
@@ -575,8 +575,8 @@ export const captureUxie: LegendaryQuest = {
     completed: (r) => r.raidRecord[1] >= 10,
     msg: 'The strange sighting may be looking for strong trainers.'
   }, {
-    completed: (r) => false,
-    msg: 'This step cannot be completed at this time.'
+    completed: requirePokemon([P.Buizel, P.Riolu, P.Buneary, P.Hippopotas, P.Kricketot, P.Budew, P.Bidoof, P.Glameow]),
+    msg: 'Lakes can appear in all kinds of terrains.'
   }, {
     completed: (r) => false,
     msg: 'This step cannot be completed at this time.'
@@ -584,8 +584,8 @@ export const captureUxie: LegendaryQuest = {
     completed: requireItem(['tm-Rollout', 'tm-Ancient Power', 'tm-Double Hit', 'tr-Mimic']),
     msg: 'There are some moves that can cause a Pokemon to evolve.'
   }, {
-    completed: (r) => false,
-    msg: 'This step cannot be completed at this time.'
+    completed: requirePokemon(`${P.Gastrodon}-eastsea` as BadgeId),
+    msg: 'Have you heard of a Pokemon that only appears in the east?'
   }]
 }
 
@@ -609,8 +609,8 @@ export const captureDialga: LegendaryQuest = {
     completed: (r) => false,
     msg: 'This step cannot be completed at this time.'
   }, {
-    completed: (r) => false,
-    msg: 'This step cannot be completed at this time.'
+    completed: requirePokemon(P.Skuntank),
+    msg: 'There is a foul odor being emitted by Pokemon near the mountains.'
   }, {
     completed: requirePokemon('potw-201-!' as BadgeId),
     msg: 'A certain legend is seen in carvings of the mountain cliffside!'
@@ -646,8 +646,8 @@ export const capturePalkia: LegendaryQuest = {
     completed: (r) => false,
     msg: 'This step cannot be completed at this time.'
   }, {
-    completed: (r) => false,
-    msg: 'This step cannot be completed at this time.'
+    completed: requirePokemon(P.Purugly),
+    msg: 'An unattractive-looking Pokemon is headed towards the mountains.'
   }, {
     completed: requirePokemon('potw-201-?' as BadgeId),
     msg: 'A certain legend is seen in carvings. What do they mean?'
@@ -683,7 +683,7 @@ export const captureGirantina: LegendaryQuest = {
     completed: requirePokemon(P.Mismagius),
     msg: 'Gym Leader Fantina has a spooky Mismagius.'
   }, {
-    completed: requirePokemon([]),
+    completed: requirePokemon(P.Lucario),
     msg: 'Gym Leader Maylene has an adamant Lucario.'
   }, {
     completed: requirePokemon(P.Floatzel),
@@ -708,16 +708,163 @@ export const captureRegigias: LegendaryQuest = {
     completed: requirePokemon([P.Regice, P.Regirock, P.Registeel]),
     msg: 'The temple seems to have carvings that resemble historical golems.'
   }, {
-    completed: requireItem([]),
-    msg: 'N/A'
+    completed: requireItem('tr-Acupressure'),
+    msg: 'It may require some pointed pressure to get into the temple.'
   }, {
     completed: requireItem('lifeorb'),
     msg: 'You may need a leeching sphere to enter.'
   }, {
     completed: requirePokemon([P.Happiny, P.Bonsly, P.Mime_Jr, P.Mantyke]),
-    msg: 'TODO Make a better message'
+    msg: 'The entrance is too small. Maybe small or young Pokemon can slip inside.'
   }, {
     completed: (r) => false,
     msg: 'N/A'
+  }]
+}
+
+export const captureHeatran: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.location.forecast === 'Heat Wave',
+    msg: 'There is a volcano that seems to grow more active in the heat.'
+  }, {
+    completed: requireItem('tr-Rock Polish'),
+    msg: 'Rocks are falling quickly down the mountain. As they roll, they become smoother.'
+  }, {
+    completed: requirePokemon([]),
+    msg: 'Elite Four member Aaron has an intimidating Vespiquen.'
+  }, {
+    completed: requirePokemon([`${P.Hippowdon}-female` as BadgeId, `${P.Hippowdon}-male` as BadgeId]),
+    msg: 'Elite Four member Bertha has a pair of relaxed Hippowdon.'
+  }, {
+    completed: requirePokemon(P.Magmortar),
+    msg: 'Elite Four member Flint has a rash Magmortar.'
+  }, {
+    completed: requirePokemon([]),
+    msg: 'Elite Four member Lucian has a focused Gallade.'
+  }, {
+    completed: requirePokemon([]),
+    msg: 'Champion Cynthia has an incredible Garchomp.'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
+    msg: 'Professor Rowan is at the base of the volcano, not sure if you will be able to successfully confront what is ahead.'
+  }]
+}
+
+export const captureCresselia: LegendaryQuest = {
+  hints: [{
+    completed: requirePokemon(P.Blissey),
+    msg: 'Cheryl is awakened by her Blissey under the stars.'
+  }, {
+    completed: requirePokemon(P.Claydol),
+    msg: 'Buck is alerted by a silhouette passing across the full moon.'
+  }, {
+    completed: requirePokemon(P.Arcanine),
+    msg: 'Marley climbs on her Arcanine and chases after the silhouette.'
+  }, {
+    completed: requirePokemon(P.Lucario),
+    msg: 'Riley sends his Lucario to cut off the silhouette\'s path.'
+  }, {
+    completed: requirePokemon(P.Alakazam),
+    msg: 'Mira asks her Alakazam to trap the silhouette from retreating.'
+  }, {
+    completed: (r) => r.researchCompleted >= 14,
+    msg: 'Professor Rowan asks you to investigate, but wants to know if you can help with research.'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
+    msg: 'Professor Rowan is not sure if you will be able to catch the silhouette.'
+  }]
+}
+
+export const captureManaphy: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.berryGrown >= 64,
+    msg: 'You find a mysterious egg at the beach. You are asked to meet a Pokemon Ranger in Ring Town. You see farmland in the distance as you wait.'
+  }, {
+    completed: requirePokemon(P.Leafeon),
+    msg: 'The Pokemon Ranger takes you to the Raira Forest, where there is a lot of moss.'
+  }, {
+    completed: requirePokemon(P.Glaceon),
+    msg: 'The Pokemon Ranger takes you to Panulla Cave, where there is a lot of ice.'
+  }, {
+    completed: requirePokemon([P.Probopass, P.Magnezone]),
+    msg: 'The Pokemon Ranger takes you to Shikura Mountains. Its strong magnetic field disrupts your compass.'
+  }, {
+    completed: requireItem('tr-Aqua Ring'),
+    msg: 'The mysterious egg seems to have something to do with the ocean. Can the ocean water restore its health?'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
+    msg: 'The Pokemon Ranger wonders if you should hatch the egg, not sure if you have experience catching Pokemon.'
+  }, {
+    completed: (r) => r.location.terrain === 'Oceanic',
+    msg: 'The egg may hatch if it can return to where it was laid.'
+  }]
+}
+
+export const captureDarkrai: LegendaryQuest = {
+  hints: [{
+    completed: requireItem('chesto'),
+    msg: 'You are supposed to meet Looker in Jubilife City. He is asleep with no indication of waking soon.'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
+    msg: 'Looker suggests a Pokemon did this to him. He wants to know whether you will be able to catch it.'
+  }, {
+    completed: requirePokemon([]),
+    msg: 'Looker says this Pokemon has a rival, a bright light at night.'
+  }, {
+    completed: requirePokemon([P.Gliscor, P.Weavile, P.Lickilicky, P.Tangrowth]),
+    msg: 'Looker suggests you should add Pokemon to your team, experienced at night that can rollout with a history of power.'
+  }, {
+    completed: requireItem('tm-Dream Eater'),
+    msg: 'Looker says he had nightmares and does not want someone to consume his sleep.'
+  }, {
+    completed: (r) => r.raidRecord[1] >= 64,
+    msg: 'Looker does not want you to go ahead until you have faced strong opponents.'
+  }]
+}
+
+export const captureShaymin: LegendaryQuest = {
+  hints: [{
+    completed: requirePokemon(P.Porygon_Z),
+    msg: 'Professor Oak wants to send you a phone call, but your phone seems to have a virus.'
+  }, {
+    completed: requirePokemon(P.Electivire),
+    msg: 'The phone got a software update, but now needs its battery to be recharged.'
+  }, {
+    completed: requirePokemon(P.Magmortar),
+    msg: 'Professor Oak is standing '
+  }, {
+    completed: requirePokemon(P.Rhyperior),
+    msg: 'Professor Oak is protecting a Pokemon so it can surf without taking damage.'
+  }, {
+    completed: requireItem('tm-Leaf Storm'),
+    msg: 'In the distance you can see a garden, but gusts of wind are blowing leaves around.'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
+    msg: 'Professor Oak sees something in the garden. He wants to know whether you will be able to catch it.'
+  }, {
+    completed: (r) => false,
+    msg: ''
+  }]
+}
+
+export const captureArceus: LegendaryQuest = {
+  hints: [{
+    completed: (r) => false,
+    msg: 'TBD'
+  }, {
+    completed: requireItem(['tm-Stone Edge', 'tm-Leaf Storm', 'tm-Close Combat', 'tm-Brine']),
+    msg: 'To further research the bright light, the gym leaders may know more.'
+  }, {
+    completed: (r) => false,
+    msg: ''
+  }, {
+    completed: (r) => r.raidRecord[1] >= 128,
+    msg: 'You will need a lot of experience before confronting such a powerful figure.'
+  }, {
+    completed: (r) => r.battleStadiumRecord[1] >= 128,
+    msg: 'You will need more battle experience before confronting such a powerful figure.'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
+    msg: 'You will need to ensure you are ready to capture it.'
   }]
 }

@@ -168,64 +168,64 @@ export const forecastBoss = {
 // 2-4*
 export const terrainBoss = {
     Bay: [{
-            species: Pokemon(P.Ludicolo, { var: 2 })
+            species: Pokemon(P.Luvdisc, { var: 2 })
+        }, {
+            species: Pokemon(P.Pelipper, { var: 2 })
+        }],
+    Beach: [{
+            species: Pokemon(P.Octillery, { var: 1 })
+        }, {
+            species: Pokemon(P.Walrein, { var: 1 })
+        }],
+    Mountain: [{
+            species: Pokemon(P.Metagross, { var: 1 })
+        }, {
+            species: Pokemon(P.Skarmory, { var: 1 })
+        }],
+    Tropical: [{
+            species: Pokemon(P.Pinsir, { var: 2 })
+        }, {
+            species: Pokemon(P.Torkoal, { var: 1 })
+        }],
+    Rural: [{
+            species: Pokemon(P.Persian, { var: 1 })
+        }, {
+            species: Pokemon(P.Absol, { var: 2 })
+        }],
+    Desert: [{
+            species: Pokemon(P.Dugtrio, { var: 1 })
+        }, {
+            species: Pokemon(P.Cacturne, { var: 2 })
+        }],
+    Grasslands: [{
+            species: Pokemon(P.Lickitung, { var: 2 })
+        }, {
+            species: Pokemon(P.Kangaskhan, { var: 2 })
+        }],
+    Gardens: [{
+            species: Pokemon(P.Smeargle, { var: 2 })
+        }, {
+            species: Pokemon(P.Roselia, { var: 2 })
+        }],
+    Forest: [{
+            species: Pokemon(P.Yanma, { var: 2 })
         }, {
             species: Pokemon(P.Swellow, { var: 2 })
         }],
-    Beach: [{
-            species: Pokemon(P.Sharpedo, { var: 2 })
-        }, {
-            species: Pokemon(P.Lanturn, { var: 2 })
-        }],
-    Mountain: [{
-            species: Pokemon(P.Forretress, { var: 2 })
-        }, {
-            species: Pokemon(P.Machamp, { var: 2 })
-        }],
-    Tropical: [{
-            species: Pokemon(P.Scizor, { var: 2 })
-        }, {
-            species: Pokemon(P.Crawdaunt, { var: 2 })
-        }],
-    Rural: [{
-            species: Pokemon(P.Stantler, { var: 2 })
-        }, {
-            species: Pokemon(P.Ursaring, { var: 2 })
-        }],
-    Desert: [{
-            species: Pokemon(P.Ninjask, { var: 2 })
-        }, {
-            species: Pokemon(P.Kecleon, { var: 2 })
-        }],
-    Grasslands: [{
-            species: Pokemon(P.Girafarig, { var: 2 })
-        }, {
-            species: Pokemon(P.Dunsparce, { var: 2 })
-        }],
-    Gardens: [{
-            species: Pokemon(P.Delcatty, { var: 2 })
-        }, {
-            species: Pokemon(P.Azumarill, { var: 2 })
-        }],
-    Forest: [{
-            species: Pokemon(P.Noctowl, { var: 2 })
-        }, {
-            species: Pokemon(P.Golbat, { var: 2 })
-        }],
     Urban: [{
-            species: Pokemon(P.Swalot, { var: 2 })
+            species: Pokemon(P.Exploud, { var: 2 })
         }, {
-            species: Pokemon(P.Weezing, { var: 2 })
+            species: Pokemon(P.Gengar, { var: 1 })
         }],
     Rainforest: [{
-            species: Pokemon(P.Beautifly, { var: 2 })
+            species: Pokemon(P.Slaking, { var: 2 })
         }, {
-            species: Pokemon(P.Dustox, { var: 2 })
+            species: Pokemon(P.Forretress, { var: 1 })
         }],
     Oceanic: [{
-            species: Pokemon(P.Huntail, { var: 2 })
+            species: Pokemon(P.Kingdra, { var: 1 })
         }, {
-            species: Pokemon(P.Gorebyss, { var: 2 })
+            species: Pokemon(P.Wailord, { var: 2 })
         }]
 };
 const isHalloweenish = () => {
