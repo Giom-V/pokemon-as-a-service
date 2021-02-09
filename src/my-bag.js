@@ -308,8 +308,9 @@ class MyBag extends PolymerElement {
         'tr-Defog',
       ].forEach(item => {
         try {
-          this.$['items-trs'].querySelector(`#item-icon-${item}`).style.cursor = 'pointer'
-          this.$['items-trs'].querySelector(`#item-icon-${item}`).onclick = () => {
+          const selector = item.replace(' ', '-') // "Ancient Power" to "Ancient-Power"
+          this.$['items-trs'].querySelector(`#item-icon-${selector}`).style.cursor = 'pointer'
+          this.$['items-trs'].querySelector(`#item-icon-${selector}`).onclick = () => {
             handleDialog(item)
           };
         } catch (e) {}
