@@ -9,6 +9,8 @@ import { UserDoc } from './db-types';
 import { Globe } from './locations-list';
 import * as P from './type-pokemon'
 import { user } from 'firebase-functions/lib/providers/auth';
+import { tradeEvolution } from './gts.utils';
+import { ItemId } from './type-item';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -63,17 +65,25 @@ export const genAdventureLog = (docs: ItemEntry[]) => {
 }
 
 interface UseItemRequest {
-  item: string,
-  target: string,
+  item: ItemId,
+  target: BadgeId,
   hours: number
 }
 
 const locationSpecificPokemon = [P.Magneton, P.Nosepass, P.Eevee]
 
+function processTarget(target: BadgeId) {
+  const badge = Badge.toBadge(target)
+  badge.variant = undefined
+  badge.gender = undefined
+  badge.shiny = undefined
+  return Badge.toString(badge) // Remove everything but ID & form
+}
+
 exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) => {
   const userId = context.auth.uid
   const {item, target, hours} = data
-  const simpleTarget = Badge.toSimpleString(target) as BadgeId
+  const simpleTarget = processTarget(target)
   console.log(`Use ${item} on ${target} at ${hours} hours`)
 
   if (!item) {
@@ -90,7 +100,8 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
     const userLocation = Globe[location || 'US-MTV']
 
     const availablity: Availability = ItemAvailability[item]
-    if (availablity && availablity.filter.includes(simpleTarget) && availablity.usable(simpleTarget, currentBadges as BadgeId[], hours)) {
+    // if (availablity && availablity.filter.includes(simpleTarget) && availablity.usable(simpleTarget, currentBadges as BadgeId[], hours)) {
+    if (availablity && Badge.containsExactSpecies(availablity.filter, target) && availablity.usable(target as BadgeId, currentBadges as BadgeId[], hours)) {
       if (!items[item] || items[item] <= 0) {
         console.error(`${item} is not available for this user`)
         throw new functions.https.HttpsError('invalid-argument', 
@@ -134,6 +145,9 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
       const transformBadge = Badge.toBadge(transform.badge)
       const currentBadge = Badge.toBadge(currentBadges[index])
       currentBadge.id = transformBadge.id
+      if (transformBadge.form) {
+        currentBadge.form = transformBadge.form
+      }
       currentBadges[index] = Badge.toString(currentBadge)
 
       // Nincada evolution logic
