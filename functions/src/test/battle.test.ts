@@ -285,12 +285,13 @@ test('Test attack flow - Items', t => {
   const tackle = {...Movepool.Tackle}
   t.is(tackle.power, 0.6)
   tackle.criticalHit = 0 // Prevent flaky critical hits
-  attack(magikarp, golem, tackle, field, 'Your')
+  const attackLog = attack(magikarp, golem, tackle, field, 'Your')
 
   t.is(magikarp.currentHp, 90, 'Magikarp did not take 10% damage with the Life Orb')
   t.is(tackle.power, 0.39, 'The power Tackle was not halved by Chilan Berry')
   t.not(golem.currentHp, golem.totalHp, 'Golem did not take any damage')
   t.assert(golem.heldItemConsumed)
+  t.assert(attackLog.msg.includes('Magikarp: 100 -> 90'))
 
   // Verify that the Chilan Berry was consumed
   const tackleTurn2 = {...Movepool.Tackle}
