@@ -4,19 +4,20 @@ import { ItemId } from './type-item';
 
 const db = admin.firestore();
 
-export const GROUP_BADGE_ID = 129 // Tauros
+export const GROUP_BADGE_ID = 130
 
 export const MAIL_BADGES = {
   'potw-129': 'Magikarp',
+  'potw-130': 'Gyarados',
 }
 
 export const BREEDING_CLUB = [
-  P.Azurill, P.Marill
+  P.Rhyhorn
 ]
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Leaf Storm',
-  tr: 'tr-Acupressure',
+  tm: 'tm-Shadow Claw',
+  tr: 'tr-Power Swap',
 }
 
 let _sudowoodoArray = []
