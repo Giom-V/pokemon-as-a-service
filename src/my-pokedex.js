@@ -178,7 +178,7 @@ class MyPokedex extends PolymerElement {
       if (event.path[1].classList.contains('uncaught')) return;
       console.info(`Opening Pokédex entry ${badge}`)
       document.getElementById('dex-pagination').current = 0 // Reset counter
-      openPokédex(badge, undefined, this.currentBadges);
+      openPokedex(badge, undefined, this.currentBadges);
     }
     if (!Pkmn.get(badge)) {
       console.warn(`Pokémon ${badge} is not defined`)
