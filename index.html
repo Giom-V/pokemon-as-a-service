@@ -375,7 +375,7 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       <img class='small' src='https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-payapa.png?alt=media'>
       <paper-button id='btn-login' raised style="display:none">Login to Start</paper-button>
       <h3>
-        v1.4.10
+        v1.4.11.1
       </h3>
     </div>
     <my-app></my-app>
@@ -405,7 +405,9 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       <h1 id="dex-title">Missingno</h1>
       <h2 id="dex-subtitle">Bird/Bird</h2>
       <img id="dex-img" />
-      <p id="dex-text">A strange creature that nobody has ever seen</p>
+      <paper-dialog-scrollable>
+        <p id="dex-text">A strange creature that nobody has ever seen</p>
+      </paper-dialog-scrollable>
       <pagination-container id="dex-pagination">
       </pagination-container>
       <paper-button dialog-confirm>Okay</paper-button>
@@ -472,7 +474,9 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
 
     <paper-dialog id="quest-dialog" modal>
       <h1><a id="quest-dialog-head"></a></h1>
-      <div id="quest-dialog-details"></div>
+      <paper-dialog-scrollable>
+        <div id="quest-dialog-details"></div>
+      </paper-dialog-scrollable>
       <paper-button id="quest-dialog-button" dialog-dismiss>
         Close
       </paper-button>
@@ -488,7 +492,9 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
 
     <paper-dialog id="notifications-dialog" modal>
       <h1><a id="notifications-dialog-head">My Notifications</a></h1>
-      <div id="notifications-dialog-details"></div>
+      <paper-dialog-scrollable>
+        <div id="notifications-dialog-details"></div>
+      </paper-dialog-scrollable>
       <paper-button id="notifications-clear">Clear All</paper-button>
       <paper-button id="notifications-dialog-button" dialog-dismiss>
         Close
@@ -503,73 +509,75 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         systems.
       </p>
       <b>Quick Reference</b>
-      <table>
-        <thead>
-          <tr>
-            <td>Field Name</td>
-            <td>Field Type</td>
-            <td>Example</td>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>species</td>
-            <td>string</td>
-            <td>species == "Bulbasaur"</td>
-          </tr>
-          <tr>
-            <td>id</td>
-            <td>int64</td>
-            <td>id &lt;= 151</td>
-          </tr>
-          <tr>
-            <td>shiny</td>
-            <td>boolean</td>
-            <td>shiny</td>
-          </tr>
-          <tr>
-            <td>form</td>
-            <td>string</td>
-            <td>form == "a"</td>
-          </tr>
-          <!--<tr>
-            <td>gender</td>
-            <td>string</td>
-            <td>gender == "female"
-          </tr>-->
-          <tr>
-            <td>types</td>
-            <td>string[]</td>
-            <td>"Grass" in types</td>
-          </tr>
-          <tr>
-            <td>moves</td>
-            <td>string[]</td>
-            <td>"Razor Leaf" in moves</td>
-          </tr>
-          <tr>
-            <td>tms</td>
-            <td>string[]</td>
-            <td>"Thunderbolt" in tms</td>
-          </tr>
-        </tbody>
-      </table>
-      <b>Additional expression grammars</b>
-      <ul>
-        <li>Equivalent - <code>{value} == {value}</code></li>
-        <li>Not Equivalent - <code>{value} != {value}</code></li>
-        <li>Boolean AND - <code>{boolean} && {boolean}</code></li>
-        <li>Boolean OR - <code>{boolean} || {boolean}</code></li>
-        <li>Comparison - <code>{value} &gt;= {value}</code></li>
-        <li>List includes - <code>{value} in {list}</code></li>
-      </ul>
-      <small>
-        See
-        <a href="https://github.com/google/cel-spec" target="_blank">
-          the open source spec
-        </a>. Ported to JS for this project.
-      </small>
-      <br>
+      <paper-dialog-scrollable>
+        <table>
+          <thead>
+            <tr>
+              <td>Field Name</td>
+              <td>Field Type</td>
+              <td>Example</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>species</td>
+              <td>string</td>
+              <td>species == "Bulbasaur"</td>
+            </tr>
+            <tr>
+              <td>id</td>
+              <td>int64</td>
+              <td>id &lt;= 151</td>
+            </tr>
+            <tr>
+              <td>shiny</td>
+              <td>boolean</td>
+              <td>shiny</td>
+            </tr>
+            <tr>
+              <td>form</td>
+              <td>string</td>
+              <td>form == "a"</td>
+            </tr>
+            <!--<tr>
+              <td>gender</td>
+              <td>string</td>
+              <td>gender == "female"
+            </tr>-->
+            <tr>
+              <td>types</td>
+              <td>string[]</td>
+              <td>"Grass" in types</td>
+            </tr>
+            <tr>
+              <td>moves</td>
+              <td>string[]</td>
+              <td>"Razor Leaf" in moves</td>
+            </tr>
+            <tr>
+              <td>tms</td>
+              <td>string[]</td>
+              <td>"Thunderbolt" in tms</td>
+            </tr>
+          </tbody>
+        </table>
+        <b>Additional expression grammars</b>
+        <ul>
+          <li>Equivalent - <code>{value} == {value}</code></li>
+          <li>Not Equivalent - <code>{value} != {value}</code></li>
+          <li>Boolean AND - <code>{boolean} && {boolean}</code></li>
+          <li>Boolean OR - <code>{boolean} || {boolean}</code></li>
+          <li>Comparison - <code>{value} &gt;= {value}</code></li>
+          <li>List includes - <code>{value} in {list}</code></li>
+        </ul>
+        <small>
+          See
+          <a href="https://github.com/google/cel-spec" target="_blank">
+            the open source spec
+          </a>. Ported to JS for this project.
+        </small>
+        <br>
+      </paper-dialog-scrollable>
       <paper-button dialog-dismiss>Done</paper-button>
     </paper-dialog>
 
