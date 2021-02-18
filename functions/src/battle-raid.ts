@@ -782,8 +782,8 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: any, userId: str
     prizesMap[userId] = []
     for (let i = 0; i < numPrizes; i++) {
       const prizesArr = [...potentialPrizes[raid.rating]]
-      if (bossPrizes[raid.boss]) {
-        prizesArr.push(...bossPrizes[raid.boss])
+      if (bossPrizes[Badge.toSimpleString(raid.boss)]) {
+        prizesArr.push(...bossPrizes[Badge.toSimpleString(raid.boss)])
       }
       const prize = randomItem(prizesArr) || 'pokeball'
       prizesMap[userId].push(prize)
