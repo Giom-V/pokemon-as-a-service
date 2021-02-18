@@ -7,9 +7,10 @@ import { Location, WeatherType, RegionType, Globe, season } from './locations-li
 const db = admin.firestore()
 
 const DAY = 1000 * 60 * 60 * 24
+const THREE_HOUR = 1000 * 60 * 60 * 3 + 1000 * 60 * 5
 
 const lastDayTimestamp = () => {
-  const now = Date.now()
+  const now = Date.now() - THREE_HOUR
   return now - (now % DAY)
 }
 
