@@ -257,8 +257,6 @@ class MyBag extends PolymerElement {
         'shinystone',
         'dawnstone',
         'ovalstone',
-        'razorfang',
-        'razorclaw',
         'expcandyxs',
         'expcandys',
         'expcandym',
@@ -281,6 +279,18 @@ class MyBag extends PolymerElement {
         try {
           this.$['items-berry'].querySelector(`#item-icon-${item}`).style.cursor = 'pointer'
           this.$['items-berry'].querySelector(`#item-icon-${item}`).onclick = () => {
+            handleDialog(item)
+          };
+        } catch (e) {}
+      });
+
+      [
+        'razorfang',
+        'razorclaw',
+      ].forEach(item => {
+        try {
+          this.$['items-hold'].querySelector(`#item-icon-${item}`).style.cursor = 'pointer'
+          this.$['items-hold'].querySelector(`#item-icon-${item}`).onclick = () => {
             handleDialog(item)
           };
         } catch (e) {}
