@@ -379,8 +379,13 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
         }
       }
     }
-    if (location.forecast === 'Sandstorm' && hoenn) {
-      list.push(P.Trapinch, P.Trapinch)
+    if (location.forecast === 'Sandstorm') {
+      if (hoenn) {
+        list.push(P.Trapinch, P.Trapinch)
+      }
+      if (sinnoh) {
+        list.push(P.Gible, P.Gible)
+      }
     }
     if (location.forecast === 'Snow' && hoenn) {
       list.push(P.Glalie, P.Glalie, P.Castform_Snowy)
@@ -415,8 +420,13 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
     if (location.region === 'Asia' && hoenn) {
       list.push(P.Meditite, P.Meditite)
     }
-    if (location.region === 'Mediterranean' && hoenn) {
-      list.push(P.Corphish, P.Corphish)
+    if (location.region === 'Mediterranean') {
+      if (hoenn) {
+        list.push(P.Corphish, P.Corphish)
+      }
+      if (sinnoh) {
+        list.push(P.Lumineon, P.Lumineon)
+      }
     }
     if (location.region === 'North America') {
       if (hoenn) {
@@ -650,8 +660,13 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
         }
       }
     }
-    if (location.forecast === 'Sandstorm' && hoenn) {
-      list.push(P.Vibrava, P.Vibrava)
+    if (location.forecast === 'Sandstorm') {
+      if (hoenn) {
+        list.push(P.Vibrava, P.Vibrava)
+      }
+      if (sinnoh) {
+        list.push(P.Gabite, P.Gabite)
+      }
     }
     if (location.forecast === 'Snow') {
       list.push('potw-124', 'potw-124') // Jynx
@@ -771,6 +786,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
 function ENCOUNTERS_LEGENDARY(user: UserDoc, _, location): Encounter {
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
+  const sinnoh = enableDppt(user)
   const list: BadgeId[] = [
     P.Articuno,
     P.Zapdos,
@@ -787,8 +803,13 @@ function ENCOUNTERS_LEGENDARY(user: UserDoc, _, location): Encounter {
   }
 
   if (location) {
-    if (location.forecast === 'Sandstorm' && hoenn) {
-      list.push(P.Flygon, P.Flygon)
+    if (location.forecast === 'Sandstorm') {
+      if (hoenn) {
+        list.push(P.Flygon, P.Flygon)
+      }
+      if (sinnoh) {
+        list.push(P.Garchomp, P.Garchomp)
+      }
     }
     if (location.forecast === 'Thunderstorm' && hoenn) {
       list.push(P.Metagross, P.Metagross)
@@ -842,7 +863,7 @@ const ENCOUNTERS_SAFARI = (user) => {
 
   if (sinnoh) {
     list.push(P.Staravia, P.Yanma, P.Budew,
-      P.Bidoof, P.Skorupi, /* P.Croagunk, */
+      P.Bidoof, P.Skorupi, P.Croagunk,
       P.Carnivine)
   }
 
@@ -1329,16 +1350,16 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId} = {
   [P.Squirtle]: 'blackglasses',
   'potw-012': 'silverpowder',
   'potw-015': 'poisonbarb',
-  // [P.Rattata]: 'chilan',
-  // [P.Raticate]: 'chilan',
+  [P.Rattata]: 'chilan',
+  [P.Raticate]: 'chilan',
   'potw-022': 'sharpbeak',
   'potw-025': 'lightball',
   'potw-035': 'moonstone',
   'potw-046': 'bigmushroom',
   'potw-047': 'bigmushroom',
   'potw-051': 'softsand',
-  // [P.Mankey]: 'payapa',
-  // [P.Primeape]: 'payapa',
+  [P.Mankey]: 'payapa',
+  [P.Primeape]: 'payapa',
   'potw-061': 'kingsrock',
   'potw-064': 'twistedspoon',
   'potw-065': 'twistedspoon',
@@ -1348,8 +1369,8 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId} = {
   'potw-074': 'everstone',
   'potw-075': 'everstone',
   'potw-076': 'everstone',
-  // [P.Ponyta]: 'shuca',
-  // [P.Rapidash]: 'shuca',
+  [P.Ponyta]: 'shuca',
+  [P.Rapidash]: 'shuca',
   'potw-079': 'kingsrock',
   'potw-081': 'magnet',
   'potw-082': 'magnet',
@@ -1371,8 +1392,8 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId} = {
   [P.Mr_Mime]: 'leppa',
   'potw-123': 'silverpowder',
   'potw-124': 'nevermeltice',
-  // 'potw-125': 'electirizer',
-  // 'potw-126': 'magmarizer',
+  'potw-125': 'electirizer',
+  'potw-126': 'magmarizer',
   'potw-130': 'deepseatooth',
   'potw-131': 'mysticwater',
   [P.Ditto]: 'metalpowder',
@@ -1389,9 +1410,8 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId} = {
   'potw-184': 'mysticwater',
   'potw-186': 'kingsrock',
   'potw-189': 'miracleseed',
-  'potw-191': 'pomeg',
-  // [P.Sunkern]: 'cobna',
-  // [P.Yanma]: 'widelens',
+  [P.Sunkern]: 'coba',
+  [P.Yanma]: 'widelens',
   'potw-198': 'blackglasses',
   'potw-199': 'kingsrock',
   'potw-200': 'spelltag',
@@ -1407,13 +1427,11 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId} = {
   'potw-225': 'nugget',
   [P.Skarmory]: 'sharpbeak',
   'potw-230': 'dragonscale',
-  'potw-231': 'pomeg',
-  'potw-232': 'pomeg',
-  // [P.Phanpy]: 'passho',
-  // [P.Donphan]: 'passho',
+  [P.Phanpy]: 'passho',
+  [P.Donphan]: 'passho',
   'potw-233': 'upgrade',
-  // [P.Elekid]: 'electirizer',
-  // [P.Magby]: 'magmarizer',
+  [P.Elekid]: 'electirizer',
+  [P.Magby]: 'magmarizer',
   // [P.Ho_Oh]: 'sacredash',
   [P.Poochyena]: 'pecha',
   [P.Mightyena]: 'pecha',
@@ -1427,12 +1445,12 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId} = {
   // [P.Seedot]: 'powerherb',
   // [P.Nuzleaf]: 'powerherb',
   // [P.Shiftry]: 'powerherb',
-  // [P.Taillow]: 'charti',
-  // [P.Swellow]: 'charti',
+  [P.Taillow]: 'charti',
+  [P.Swellow]: 'charti',
   // [P.Surskit]: 'honey',
   [P.Masquerain]: 'silverpowder',
-  // [P.Shroomish]: 'kebia',
-  // [P.Breloom]: 'kebia',
+  [P.Shroomish]: 'kebia',
+  [P.Breloom]: 'kebia',
   [P.Nincada]: 'softsand',
   [P.Whismur]: 'chesto',
   [P.Loudred]: 'chesto',
@@ -1440,7 +1458,7 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId} = {
   [P.Makuhita]: 'blackbelt',
   [P.Hariyama]: 'kingsrock',
   [P.Nosepass]: 'hardstone',
-  // [P.Mawile]: 'occa',
+  [P.Mawile]: 'occa',
   [P.Skitty]: 'leppa',
   [P.Delcatty]: 'leppa',
   [P.Aron]: 'hardstone',
@@ -1451,8 +1469,8 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId} = {
   'potw-317': 'bigpearl',
   [P.Carvanha]: 'deepseatooth',
   [P.Sharpedo]: 'deepseatooth',
-  // [P.Spoink]: 'tanga',
-  // [P.Grumpig]: 'tanga',
+  [P.Spoink]: 'tanga',
+  [P.Grumpig]: 'tanga',
   'potw-327': 'chesto',
   'potw-328': 'softsand',
   [P.Flygon]: 'softsand',
@@ -1469,11 +1487,9 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId} = {
   [P.Kecleon]: 'persim',
   [P.Shuppet]: 'spelltag',
   [P.Banette]: 'spelltag',
-  [P.Duskull]: 'spelltag',
-  // [P.Duskull]: 'kasib',
-  [P.Dusclops]: 'spelltag',
-  // [P.Dusclops]: 'kasib',
-  // [P.Chimecho]: 'colbur',
+  [P.Duskull]: 'kasib',
+  [P.Dusclops]: 'kasib',
+  [P.Chimecho]: 'colbur',
   // [P.Snorunt]: 'babiri',
   // [P.Glalie]: 'babiri',
   [P.Glalie]: 'nevermeltice',
@@ -1490,53 +1506,53 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId} = {
   [P.Latias]: 'souldew',
   [P.Latios]: 'souldew',
   [P.Jirachi]: 'starpiece',
-  // [P.Starly]: 'yache',
-  // [P.Staravia]: 'yache',
-  // [P.Staraptor]: 'yache',
-  // [P.Bibarel]: 'sitrus',
-  // [P.Kricketot]: 'metronome',
-  // [P.Kricketune]: 'metronome',
+  [P.Starly]: 'yache',
+  [P.Staravia]: 'yache',
+  [P.Staraptor]: 'yache',
+  [P.Bibarel]: 'sitrus',
+  [P.Kricketot]: 'metronome',
+  [P.Kricketune]: 'metronome',
   [P.Budew]: 'poisonbarb',
   [P.Roserade]: 'poisonbarb',
   // [P.Wormadam]: 'poisonbarb',
   // [P.Mothim]: 'poisonbarb',
   // [P.Vespiquen]: 'poisonbarb',
-  // [P.Buizel]: 'wacan',
-  // [P.Floatzel]: 'wacan',
-  // [P.Cherubi]: 'miracleseed',
-  // [P.Cherrim]: 'miracleseed',
+  [P.Buizel]: 'wacan',
+  [P.Floatzel]: 'wacan',
+  [P.Cherubi]: 'miracleseed',
+  [P.Cherrim]: 'miracleseed',
   // [P.Drifblim]: 'airballoon',
-  // [P.Buneary]: 'chople',
-  // [P.Lopunny]: 'chople',
-  // [P.Glameow]: 'cheri',
-  // [P.Purugly]: 'cheri',
-  // [P.Chingling]: 'colbur',
-  // [P.Stunky]: 'pecha',
-  // [P.Skuntank]: 'pecha',
-  // [P.Brozor]: 'metalcoat',
-  // [P.Bronzong]: 'metalcoat',
+  [P.Buneary]: 'chople',
+  [P.Lopunny]: 'chople',
+  [P.Glameow]: 'cheri',
+  [P.Purugly]: 'cheri',
+  [P.Chingling]: 'colbur',
+  [P.Stunky]: 'pecha',
+  [P.Skuntank]: 'pecha',
+  [P.Bronzor]: 'metalcoat',
+  [P.Bronzong]: 'metalcoat',
   [P.Mime_Jr]: 'leppa',
   [P.Happiny]: 'luckypunch',
   // [P.Chatot]: 'metronome',
-  // [P.Gible]: 'haban',
-  // [P.Gabite]: 'haban',
-  // [P.Garchomp]: 'haban',
-  // [P.Skorupi]: 'poisonbarb',
-  // [P.Drapion]: 'poisonbarb',
-  // [P.Croagunk]: 'blacksludge',
-  // [P.Toxicroak]: 'blacksludge',
-  // [P.Finneon]: 'rindo',
-  // [P.Lumineon]: 'rindo',
+  [P.Gible]: 'haban',
+  [P.Gabite]: 'haban',
+  [P.Garchomp]: 'haban',
+  [P.Skorupi]: 'poisonbarb',
+  [P.Drapion]: 'poisonbarb',
+  [P.Croagunk]: 'blacksludge',
+  [P.Toxicroak]: 'blacksludge',
+  [P.Finneon]: 'rindo',
+  [P.Lumineon]: 'rindo',
   // [P.Snover]: 'nevermeltice',
   // [P.Abomasnow]: 'nevermeltice',
   [P.Weavile]: 'razorclaw',
-  // [P.Magnezone]: 'metalcoat',
+  [P.Magnezone]: 'metalcoat',
   // [P.Lickilicky]: 'laggingtail',
-  // [P.Electivire]: 'electrizer',
-  // [P.Magmortar]: 'magmarizer',
-  // [P.Yanmega]: 'widelens',
-  // [P.Probopass]: 'hardstone',
-  // [P.Dusknoir]: 'kasib',
+  [P.Electivire]: 'electirizer',
+  [P.Magmortar]: 'magmarizer',
+  [P.Yanmega]: 'widelens',
+  [P.Probopass]: 'hardstone',
+  [P.Dusknoir]: 'kasib',
   // [P.Froslass]: 'babiri',
 }
 
@@ -1582,10 +1598,10 @@ export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
   [P.Castform]: 'mysticwater',
   [P.Clamperl]: 'pearl',
   [P.Luvdisc]: 'heartscale',
-  // [P.Bibarel]: 'oran',
+  [P.Bibarel]: 'oran',
   // [P.Combee]: 'honey',
-  // [P.Buneary]: 'pecha',
-  // [P.Lopunny]: 'pecha',
+  [P.Buneary]: 'pecha',
+  [P.Lopunny]: 'pecha',
   [P.Happiny]: 'ovalstone',
   [P.Munchlax]: 'leftovers',
   // [P.Weavile]: 'gripclaw',
