@@ -77,44 +77,44 @@ export const timeBoss = {
 // 1-3*
 export const regionBoss = {
     'North America': [{
-            species: Pokemon(P.Butterfree, { var: 2 })
+            species: Pokemon(P.Beedrill, { var: 1 })
         }, {
-            species: Pokemon(P.Beedrill, { var: 2 })
+            species: Pokemon(P.Heracross, { var: 2 })
         }],
     'South America': [{
-            species: Pokemon(P.Arbok, { var: 2 })
+            species: Pokemon(P.Muk, { var: 1 })
         }, {
-            species: Pokemon(P.Venomoth, { var: 2 })
+            species: Pokemon(P.Tentacruel, { var: 2 })
         }],
     'North Europe': [{
-            species: Pokemon(P.Golem, { var: 2 })
+            species: Pokemon(P.Camerupt, { var: 1 })
         }, {
-            species: Pokemon(P.Cacturne, { var: 2 })
+            species: Pokemon(P.Tangela, { var: 1 })
         }],
     'Mediterranean': [{
-            species: Pokemon(P.Cloyster, { var: 2 })
+            species: Pokemon(P.Sudowoodo, { var: 1 })
         }, {
-            species: Pokemon(P.Relicanth, { var: 2 })
+            species: Pokemon(P.Corsola, { var: 1 })
         }],
     'Africa / Middle East': [{
-            species: Pokemon(P.Dodrio, { var: 2 })
+            species: Pokemon(P.Stantler, { var: 1 })
         }, {
-            species: Pokemon(P.Houndoom, { var: 2 })
+            species: Pokemon(P.Mightyena, { var: 2 })
         }],
     'Asia': [{
-            species: Pokemon(P.Primeape, { var: 2 })
+            species: Pokemon(P.Medicham, { var: 2 })
         }, {
-            species: Pokemon(P.Alakazam, { var: 2 })
+            species: Pokemon(P.Slowbro, { var: 1 })
         }],
     'Pacific Islands': [{
-            species: Pokemon(P.Kingdra, { var: 2 })
+            species: Pokemon(P.Dewgong, { var: 1 })
         }, {
-            species: Pokemon(P.Camerupt, { var: 2 })
+            species: Pokemon(P.Nosepass, { var: 2 })
         }],
     'Australia / New Zealand': [{
-            species: Pokemon(P.Quagsire, { var: 2 })
+            species: Pokemon(P.Weezing, { var: 1 })
         }, {
-            species: Pokemon(P.Muk, { var: 2 })
+            species: Pokemon(P.Gligar, { var: 1 })
         }],
 };
 // 3-4*
@@ -300,55 +300,84 @@ const unownForm = ['a', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k',
     '!', '?', '!', '?', '!'];
 conditionalBosses[`${P.Unown}-${unownForm[dayOfMonth]}`] = captureUnown;
 export const bossPrizes = {
-    [`${P.Pidgeotto}-var1`]: ['sharpbeak'],
-    [`${P.Raichu}-var2`]: ['lightball'],
-    [`${P.Nidoran_M}-var1`]: ['moonstone'],
-    [`${P.Clefable}-var2`]: ['moonstone'],
-    [`${P.Golbat}-var1`]: ['poisonbarb'],
-    [`${P.Weepinbell}-var1`]: ['leafstone'],
-    [`${P.Graveler}-var1`]: ['pewtercrunchies'],
-    [`${P.Gengar}-var2`]: ['sunstone'],
-    [`${P.Lickitung}-var1`]: ['tm-Rollout'],
-    [`${P.Lickitung}-var2`]: ['tm-Rollout'],
-    [`${P.Rhydon}-var1`]: ['protector'],
-    [`${P.Rhydon}-var2`]: ['protector'],
-    [`${P.Tangela}-var1`]: ['tm-Ancient Power'],
-    [`${P.Tangela}-var2`]: ['tm-Ancient Power'],
-    [`${P.Mr_Mime}-var1`]: ['oddincense'],
-    [`${P.Mr_Mime}-var2`]: ['oddincense'],
-    [`${P.Electabuzz}-var1`]: ['electirizer'],
-    [`${P.Electabuzz}-var2`]: ['electirizer'],
-    [`${P.Magmar}-var1`]: ['magmarizer'],
-    [`${P.Magmar}-var2`]: ['magmarizer'],
-    [`${P.Porygon}-var1`]: ['upgrade'],
-    [`${P.Porygon}-var2`]: ['upgrade'],
-    [`${P.Snorlax}-var1`]: ['fullincense'],
-    [`${P.Snorlax}-var2`]: ['fullincense'],
-    [`${P.Togetic}-var1`]: ['shinystone'],
-    [`${P.Togetic}-var2`]: ['shinystone'],
-    [`${P.Sudowoodo}-var1`]: ['rockincense'],
-    [`${P.Sudowoodo}-var2`]: ['rockincense'],
-    [`${P.Yanma}-var1`]: ['tm-Ancient Power'],
-    [`${P.Yanma}-var2`]: ['tm-Ancient Power'],
-    [`${P.Espeon}-var1`]: ['sunstone'],
-    [`${P.Umbreon}-var1`]: ['moonstone'],
-    [`${P.Murkrow}-var1`]: ['duskstone'],
-    [`${P.Murkrow}-var2`]: ['duskstone'],
-    [`${P.Misdreavus}-var1`]: ['moonstone'],
-    [`${P.Misdreavus}-var2`]: ['moonstone'],
-    [`${P.Sneasel}-var1`]: ['razorclaw'],
-    [`${P.Piloswine}-var1`]: ['tm-Ancient Power'],
-    [`${P.Piloswine}-var2`]: ['tm-Ancient Power'],
-    [`${P.Mantine}-var1`]: ['waveincense'],
-    [`${P.Mantine}-var2`]: ['waveincense'],
-    [`${P.Porygon2}-var1`]: ['dubiousdisc'],
-    [`${P.Porygon2}-var2`]: ['dubiousdisc'],
-    [`${P.Smeargle}-var1`]: ['ragecandybar'],
-    [`${P.Blissey}-var1`]: ['luckincense', 'ovalstone'],
-    [`${P.Blissey}-var2`]: ['luckincense', 'ovalstone'],
-    [`${P.Roselia}-var1`]: ['shinystone', 'roseincense'],
-    [`${P.Roselia}-var2`]: ['shinystone', 'roseincense'],
-    [`${P.Camerupt}-var1`]: ['lavacookie'],
-    [`${P.Spiritomb}-var1`]: ['reapercloth'],
+    [P.Butterfree]: ['charti'],
+    [P.Pidgeotto]: ['sharpbeak'],
+    [P.Raichu]: ['lightball'],
+    [P.Nidoran_M]: ['moonstone'],
+    [P.Clefable]: ['moonstone'],
+    // [P.Wigglytuff]: ['babiri'],
+    [P.Golbat]: ['poisonbarb'],
+    [P.Parasect]: ['occa', 'coba'],
+    [P.Machamp]: ['expertbelt'],
+    // [P.Alakazam]: ['kasib'],
+    [P.Weepinbell]: ['leafstone'],
+    [P.Graveler]: ['pewtercrunchies', 'passho', 'rindo'],
+    [P.Golem]: ['pewtercrunchies', 'passho', 'rindo'],
+    [P.Muk]: ['blacksludge'],
+    // [P.Gengar]: ['colbur'],
+    [P.Onix]: ['passho', 'rindo'],
+    [P.Exeggutor]: ['tanga'],
+    [P.Hitmonlee]: ['protein'],
+    [P.Hitmonchan]: ['iron'],
+    [P.Lickitung]: ['tm-Rollout'],
+    [P.Rhydon]: ['protector', 'passho', 'rindo'],
+    [P.Tangela]: ['tm-Ancient Power'],
+    [P.Mr_Mime]: ['oddincense'],
+    [P.Electabuzz]: ['electirizer'],
+    [P.Magmar]: ['magmarizer'],
+    [P.Gyarados]: ['ragecandybar'],
+    [P.Porygon]: ['upgrade'],
+    [P.Omastar]: ['rindo'],
+    [P.Kabutops]: ['rindo'],
+    [P.Snorlax]: ['fullincense'],
+    [P.Articuno]: ['charti'],
+    [P.Moltres]: ['charti'],
+    [P.Dragonite]: ['yache'],
+    [P.Ledian]: ['charti'],
+    [P.Crobat]: ['poisonbarb'],
+    [P.Togetic]: ['shinystone'],
+    [P.Sudowoodo]: ['rockincense'],
+    [P.Yanma]: ['tm-Ancient Power'],
+    [P.Espeon]: ['sunstone'],
+    [P.Umbreon]: ['moonstone'],
+    [P.Murkrow]: ['duskstone'],
+    [P.Misdreavus]: ['duskstone'],
+    [P.Forretress]: ['occa'],
+    [P.Gligar]: ['yache'],
+    [P.Scizor]: ['metalcoat', 'occa'],
+    [P.Sneasel]: ['razorclaw', 'chople'],
+    [P.Heracross]: ['coba'],
+    [P.Magcargo]: ['passho', 'shuca'],
+    [P.Piloswine]: ['tm-Ancient Power'],
+    [P.Corsola]: ['rindo'],
+    [P.Mantine]: ['waveincense'],
+    [P.Delibird]: ['charti'],
+    // [P.Kingdra]: ['haban'],
+    [P.Porygon2]: ['dubiousdisc'],
+    [P.Hitmontop]: ['carbos'],
+    [P.Smeargle]: ['ragecandybar'],
+    [P.Blissey]: ['luckincense', 'ovalstone'],
+    [P.Celebi]: ['tanga'],
+    [P.Beautifly]: ['charti'],
+    [P.Shiftry]: ['tanga'],
+    [P.Pelipper]: ['wacan'],
+    [P.Breloom]: ['coba'],
+    // [P.Sableye]: ['roseli'],
+    [P.Aggron]: ['chople'],
+    [P.Roselia]: ['shinystone', 'roseincense'],
+    [P.Illumise]: ['tanga'],
+    [P.Volbeat]: ['tanga'],
+    [P.Camerupt]: ['lavacookie', 'passho'],
+    // [P.Wormadam]: ['occa'],
+    // [P.Mothim]: ['charti'],
+    // [P.Vespiquen]: ['charti'],
+    // [P.Bastiodon]: ['chople', 'shuca'],
+    // [P.Kricketune]: ['metronome'],
+    [P.Spiritomb]: ['reapercloth'],
+    // [P.Toxicroak]: ['payapa'],
+    // [P.Garchomp]: ['yache'],
+    // [P.Abomasnow]: ['occa'],
+    [P.Weavile]: ['chople'],
+    [P.Probopass]: ['chople', 'shuca'],
 };
 //# sourceMappingURL=raid-bosses.js.map

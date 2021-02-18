@@ -130,6 +130,7 @@ export const ItemAvailability = {
             },
         },
         usable: () => true,
+        consumes: () => true,
     },
     leafstone: {
         filter: [
@@ -153,6 +154,7 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+        consumes: () => true,
     },
     thunderstone: {
         filter: [
@@ -168,6 +170,7 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+        consumes: () => true,
     },
     waterstone: {
         filter: [
@@ -195,6 +198,7 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+        consumes: () => true,
     },
     moonstone: {
         filter: [
@@ -222,6 +226,7 @@ export const ItemAvailability = {
             },
         },
         usable: () => true,
+        consumes: () => true,
     },
     sunstone: {
         filter: [
@@ -237,6 +242,7 @@ export const ItemAvailability = {
             },
         },
         usable: () => true,
+        consumes: () => true,
     },
     duskstone: {
         filter: [
@@ -252,6 +258,7 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+        consumes: () => true,
     },
     shinystone: {
         filter: [
@@ -267,6 +274,7 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+        consumes: () => true,
     },
     dawnstone: {
         filter: [
@@ -291,7 +299,8 @@ export const ItemAvailability = {
                 return true;
             }
             return false;
-        }
+        },
+        consumes: () => true,
     },
     protein: {
         filter: [
@@ -303,6 +312,7 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+        consumes: () => true,
     },
     iron: {
         filter: [
@@ -314,6 +324,7 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+        consumes: () => true,
     },
     carbos: {
         filter: [
@@ -325,6 +336,7 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+        consumes: () => true,
     },
     pomeg: {
         filter: friendshipList,
@@ -337,6 +349,7 @@ export const ItemAvailability = {
             }
             return true;
         },
+        consumes: () => true,
     },
     kelpsy: {
         filter: friendshipList,
@@ -349,6 +362,7 @@ export const ItemAvailability = {
             }
             return true;
         },
+        consumes: () => true,
     },
     prismscale: {
         filter: [
@@ -360,6 +374,7 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+        consumes: () => true,
     },
     razorclaw: {
         filter: [P.Sneasel],
@@ -371,7 +386,8 @@ export const ItemAvailability = {
         usable: (target, currentBadges, hours) => {
             // Do this at night
             return hours >= 18 || hours < 6;
-        }
+        },
+        consumes: () => true,
     },
     razorfang: {
         filter: [P.Gligar],
@@ -383,7 +399,8 @@ export const ItemAvailability = {
         usable: (target, currentBadges, hours) => {
             // Do this at night
             return hours >= 18 || hours < 6;
-        }
+        },
+        consumes: () => true,
     },
     ovalstone: {
         filter: [P.Happiny],
@@ -395,7 +412,8 @@ export const ItemAvailability = {
         usable: (target, currentBadges, hours) => {
             // Do this at day
             return hours < 18 || hours >= 6;
-        }
+        },
+        consumes: () => true,
     },
     'tm-Rollout': {
         filter: [P.Lickitung],
@@ -405,6 +423,7 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+        consumes: () => true,
     },
     'tm-Double Hit': {
         filter: [P.Aipom],
@@ -414,6 +433,7 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+        consumes: () => true,
     },
     'tm-Ancient Power': {
         filter: [
@@ -433,6 +453,7 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+        consumes: () => true,
     },
     'tr-Mimic': {
         filter: [P.Bonsly, P.Mime_Jr],
@@ -444,7 +465,8 @@ export const ItemAvailability = {
                 badge: P.Mr_Mime,
             }
         },
-        usable: () => true
+        usable: () => true,
+        consumes: () => true,
     },
     'tr-Sunny Day': {
         filter: [P.Castform, P.Castform_Rainy, P.Castform_Snowy, P.Cherrim],
@@ -463,6 +485,7 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+        consumes: () => false,
     },
     'tr-Rain Dance': {
         filter: [P.Castform, P.Castform_Sunny, P.Castform_Snowy],
@@ -478,6 +501,7 @@ export const ItemAvailability = {
             },
         },
         usable: () => true,
+        consumes: () => false,
     },
     'tr-Hail': {
         filter: [P.Castform, P.Castform_Rainy, P.Castform_Sunny],
@@ -493,6 +517,7 @@ export const ItemAvailability = {
             },
         },
         usable: () => true,
+        consumes: () => false,
     },
     'tr-Defog': {
         filter: [P.Castform_Sunny, P.Castform_Rainy, P.Castform_Snowy, `${P.Cherrim}-sunshine`],
@@ -511,42 +536,49 @@ export const ItemAvailability = {
             }
         },
         usable: () => true,
+        consumes: () => false,
     },
     expcandyxs: {
         // 4/(x * .75) <= 1/2, x ~ 12
         filter: getPokemonLevel(12),
         pokemon: getPokemonMap(12),
-        usable: () => true
+        usable: () => true,
+        consumes: () => true,
     },
     expcandys: {
         // 4/(x * .5) <= 1/2, x ~ 16
         filter: getPokemonLevel(16),
         pokemon: getPokemonMap(16),
-        usable: () => true
+        usable: () => true,
+        consumes: () => true,
     },
     expcandym: {
         // 4/(x * .33) <= 1/2, x ~ 24
         filter: getPokemonLevel(24),
         pokemon: getPokemonMap(24),
-        usable: () => true
+        usable: () => true,
+        consumes: () => true,
     },
     expcandyl: {
         // 4/(x * .25) <= 1/2, x ~ 36
         filter: getPokemonLevel(36),
         pokemon: getPokemonMap(36),
-        usable: () => true
+        usable: () => true,
+        consumes: () => true,
     },
     expcandyxl: {
         // 4/(x * .15) <= 1/2, x ~ 54
         filter: getPokemonLevel(54),
         pokemon: getPokemonMap(54),
-        usable: () => true
+        usable: () => true,
+        consumes: () => true,
     },
     rarecandy: {
         // x = yes
         filter: getPokemonLevel(100),
         pokemon: getPokemonMap(100),
-        usable: () => true
+        usable: () => true,
+        consumes: () => true,
     },
 };
 //# sourceMappingURL=items-availablity.js.map

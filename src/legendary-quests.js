@@ -28,6 +28,8 @@ export const DEOXYS_DEF = 'aCSab2jD3CkpIKUqmMp7';
 export const DEOXYS_SPE = 'xdDzQkmHNctK2tLbGwd7';
 // Gen 4 DB IDs
 export const SPIRITOMB = 'GZejp1VvyFQ9jGAv2fTS';
+export const CRESSELIA = 'BpxsD1I3P130zMTHtYXv';
+export const MANAPHY = 'eCXEqefPja8yTktiDnkC';
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime();
 const ONE_WEEK_ERR = `You sense a powerful force. It doesn't seem to think you have proven yourself yet.`;
 function requirePokemon(badge) {

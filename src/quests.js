@@ -159,6 +159,20 @@ export const LEGENDARY_ITEM_QUESTS = [{
         title: 'The eerie voice',
         gate: CATCH_CHARM_RSE,
         hint: ['An eerie voice calls out to you at night.']
+    }, {
+        docId: L.CRESSELIA,
+        quest: L.captureCresselia,
+        badge: 'potw-488',
+        title: 'The nightlight',
+        gate: CATCH_CHARM_RSE,
+        hint: ['Something bright shines in the midst of night.']
+    }, {
+        docId: L.MANAPHY,
+        quest: L.captureManaphy,
+        badge: 'potw-encounter-manaphy',
+        title: 'The ocean lays an egg',
+        gate: CATCH_CHARM_RSE,
+        hint: ['ou have encountered an egg on the beach.']
     }];
 export const POKEDEX_QUESTS = [{
         docId: CATCH_CHARM_RBY,

@@ -1618,7 +1618,8 @@ export const hoenn: PokemonData = {
       'Acupressure', 'Power Trick', 'Power Swap', 'Guard Swap',
     ],
     novelMoves: [[],
-      ['Thunder Punch']
+      ['Thunder Punch'],
+      ['Force Palm', 'Rock Tomb', 'Acupressure']
     ]
   },
   'potw-308': {
@@ -1650,7 +1651,8 @@ export const hoenn: PokemonData = {
       'Acupressure', 'Power Trick', 'Power Swap', 'Guard Swap',
     ],
     novelMoves: [[],
-      ['Thunder Punch']
+      ['Thunder Punch'],
+      ['Force Palm', 'Zen Headbutt', 'Rock Slide', 'Acupressure']
     ]
   },
   'potw-309': {

@@ -591,6 +591,9 @@ const ITEMS_BERRIES = {
     payapa: BERRY_TYPE('Payapa Berry', 'Psychic'),
     tanga: BERRY_TYPE('Tanga Berry', 'Bug'),
     charti: BERRY_TYPE('Charti Berry', 'Rock'),
+    kasib: BERRY_TYPE('Kasib Berry', 'Ghost'),
+    haban: BERRY_TYPE('Haban Berry', 'Dragon'),
+    colbur: BERRY_TYPE('Colbur Berry', 'Dark'),
 };
 const ITEMS_FERTILIZER = {
     growthmulch: {
@@ -614,7 +617,7 @@ const ITEMS_FERTILIZER = {
     gooeymulch: {
         label: 'Gooey Mulch', category: 'fertilizer',
         description: 'A mulch that slightly increases mutation rate and yield',
-        buy: 0, sell: 0,
+        buy: 3, sell: 1,
         battle: false, daycare: false,
     },
     amazemulch: {
@@ -1196,6 +1199,12 @@ const ITEMS_TMS = {
         buy: 0, sell: 15,
         battle: true, daycare: false,
     },
+    [TX('tm', 'Flash Cannon')]: {
+        label: 'TM-046 Flash Cannon',
+        category: 'tms',
+        buy: 0, sell: 15,
+        battle: true, daycare: false,
+    },
     [TX('tm', 'Smelling Salts')]: {
         label: 'TM-049 Smelling Salts',
         category: 'tms',
@@ -1597,6 +1606,18 @@ const ITEMS_TRS = {
     },
     [TX('tr', 'Guard Swap')]: {
         label: 'TR-051 Guard Swap',
+        category: 'trs',
+        buy: 0, sell: 6,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Switcheroo')]: {
+        label: 'TR-052 Switcheroo',
+        category: 'trs',
+        buy: 0, sell: 6,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Trick Room')]: {
+        label: 'TR-053 Trick Room',
         category: 'trs',
         buy: 0, sell: 6,
         battle: true, daycare: false,
