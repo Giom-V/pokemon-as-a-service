@@ -37,12 +37,14 @@ export const TYPE_RSE_BERRY: ItemId[] = [
 ]
 
 export const TYPE_ELEMENTAL_BERRY: ItemId[] = [
-  'occa', 'passho', 'wacan', 'rindo', 'yache', 'chople',
-  'growthmulch',
+  'occa', 'passho', 'wacan', 'rindo', 'yache', 'chople', 'kebia', 'shuca',
+  'coba', 'payapa', 'tanga', 'charti', 'kasib', 'haban', 'colbur',
+  'growthmulch', 'dampmulch', 'stablemulch', 'gooeymulch',
 ]
 
 export const TYPE_DPPT_HOLD: ItemId[] = [
-  'scopelens', 'widelens', 'lifeorb'
+  'scopelens', 'widelens', 'lifeorb', 'toxicorb', 'flameorb', 'choiceband',
+  'choicescarf', 'choicespecs', 'blacksludge', 'expertbelt', 'metronome',
 ]
 
 const TYPE_ITEMS = [...TYPE_ITEMS_A, ...TYPE_ITEMS_B]
@@ -70,7 +72,7 @@ export const TMS_RSE: ItemId[] = [
 
 export const TMS_DPPt: ItemId[] = [
   'tm-Double Hit', 'tm-Stone Edge', 'tm-Leaf Storm', 'tm-Close Combat',
-  'tm-Brine',
+  'tm-Brine', 'tm-Shadow Claw',
   'tm-Dark Pulse',
 ]
 
@@ -94,7 +96,7 @@ export const TRS_RSE: ItemId[] = [
 
 export const TRS_DPPt: ItemId[] = [
   'tr-Nasty Plot', 'tr-Embargo', 'tr-Defog', 'tr-Rock Polish', 'tr-Acupressure',
-  'tr-Power Trick',
+  'tr-Power Trick', 'tr-Power Swap', 'tr-Guard Swap', 'tr-Switcheroo'
 ]
 
 export const TREASURE: ItemId[] = [
