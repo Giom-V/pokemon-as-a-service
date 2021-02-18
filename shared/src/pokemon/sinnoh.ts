@@ -386,7 +386,7 @@ export const sinnoh: PokemonData = {
       'Stone Edge', 'Rock Slide', 'Flash Cannon', 'Ancient Power', 'Iron Defense',
       'Mud-Slap', 'Screech', 'Rock Blast',
     ]
-  },*//*
+  },*/
   'potw-412-plant-female': {
     species: 'Burmy',
     type1: 'Bug',
@@ -481,7 +481,7 @@ export const sinnoh: PokemonData = {
       'Shadow Ball', 'Dream Eater', 'Swagger', 'Defog', 'Swift',
       'Mud-Slap', 'String Shot',
     ],
-  },*//*
+  },/*
   'potw-415': {
     species: 'Combee',
     gender: ['male', 'male', 'male', 'male', 'male', 'male', 'male', 'female'],
@@ -987,7 +987,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Shadow Sneak', 'Shock Wave']
     ],
-  },/*
+  },
   'potw-443': {
     species: 'Gible', gender: ['male', 'female'],
     type1: 'Dragon', type2: 'Ground',
@@ -1029,7 +1029,7 @@ export const sinnoh: PokemonData = {
       'Draco Meteor', 'Fury Cutter', 'Swift', 'Mud-Slap', 'Scary Face', 'Double-Edge',
       'Swords Dance',
     ]
-  },*/
+  },
   'potw-446': {
     species: 'Munchlax',
     type1: 'Normal',
@@ -1159,7 +1159,7 @@ export const sinnoh: PokemonData = {
       'Aerial Ace', 'Swords Dance', 'Dark Pulse', 'Fury Cutter', 'Mud-Slap',
       'Screech', 'Confuse Ray', 'Agility', 'Earthquake',
     ],
-  },/*
+  },
   'potw-453': {
     species: 'Croagunk', gender: ['male', 'female'],
     type1: 'Poison', type2: 'Fighting',
@@ -1190,7 +1190,7 @@ export const sinnoh: PokemonData = {
       'Rock Slide', 'Fury Cutter', 'Icy Wind', 'Ice Punch', 'Thunder Punch',
       'Knock Off', 'Dynamic Punch', 'Smelling Salts',
     ]
-  },*/
+  },
   'potw-455': {
     species: 'Carnivine',
     type1: 'Grass',
@@ -1203,9 +1203,9 @@ export const sinnoh: PokemonData = {
       'Sludge', 'Energy Ball', 'Swords Dance', 'Fury Cutter', 'Knock Off', 'Mud-Slap',
       'Seed Bomb',
     ]
-  },/*
+  },
   'potw-456': {
-    species: 'Finnon', gender: ['male', 'female'],
+    species: 'Finneon', gender: ['male', 'female'],
     type1: 'Water',
     pokedex: `After long exposure to sunlight, the patterns on its tail fins shine vividly when darkness arrives.`,
     eggBase: 'potw-456', eggGroup: 'Water 2',
@@ -1230,7 +1230,7 @@ export const sinnoh: PokemonData = {
       'Defog', 'Dive', 'Icy Wind', 'Ominous Wind', 'Swift', 'Tailwind', 'Charm',
       'Tickle', 'Agility',
     ],
-  },*/
+  },
   'potw-458': {
     species: 'Mantyke',
     type1: 'Water', type2: 'Flying',
@@ -1256,7 +1256,7 @@ export const sinnoh: PokemonData = {
       ['Icy Wind'],
       ['Signal Beam', 'Aqua Ring'],
     ],
-  },/*
+  },
   'potw-459': {
     species: 'Snover', gender: ['female', 'male'],
     type1: 'Grass', type2: 'Ice',
@@ -1286,7 +1286,7 @@ export const sinnoh: PokemonData = {
       'Ice Punch', 'Mud-Slap', 'Seed Bomb', 'Growth', 'Double-Edge', 'Focus Punch',
       'Earthquake', 'Rock Tomb', 'Rock Slide',
     ],
-  },*/
+  },
   'potw-461': {
     species: 'Weavile',
     type1: 'Dark', type2: 'Ice',
@@ -1868,7 +1868,7 @@ export const sinnoh: PokemonData = {
       'Dark Pulse', 'Dream Eater', 'Defog', 'Draco Meteor', 'Fury Cutter',
       'Icy Wind', 'Swift', 'Aqua Tail', 'Mud-Slap', 'Tailwind'
     ]
-  },
+  },*/
   'potw-488': {
     species: 'Cresselia',
     type1: 'Psychic',
@@ -1908,7 +1908,7 @@ export const sinnoh: PokemonData = {
       'Energy Ball', 'Brine', 'Icy Wind', 'Knock Off', 'Swift', 'Ancient Power',
       'Mud-Slap',
     ],
-  },
+  },/*
   'potw-491': {
     species: 'Darkrai',
     type1: 'Dark',
