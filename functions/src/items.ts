@@ -108,7 +108,9 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
           `Item ${item} cannot be found`);
       }
 
-      items[item]-- // Remove item from your bag
+      if (availablity.consumes(simpleTarget)) {
+        items[item]-- // Remove item from your bag
+      }
 
       if (!currentBadges.includes(target)) {
         console.error(`User does not have ${target}`)
