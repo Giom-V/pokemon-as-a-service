@@ -75,7 +75,7 @@ class DayCare extends PolymerElement {
         </p>
         <p>
           The <b>Day Care breeding club</b> currently is accepting
-          <em>Rhydon¹</em> and <em>Rhydon²</em>.
+          <em>Vileplume/Bellossom¹</em> and <em>Vileplume/Bellossom²</em>.
         </p>
       </collapsible-card>
 
