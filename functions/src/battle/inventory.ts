@@ -1,5 +1,5 @@
 import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeCondition } from "./movepool"
-import { logHeal, Item, Pokemon, newLog, logDamage } from "./types"
+import { logHeal, Item, Pokemon, newLog, logDamage, Stat } from "./types"
 import { StatusMap } from "./status"
 import { Type } from "../pokemon/types"
 import { MoveId } from "../type-move"
@@ -90,6 +90,20 @@ function halvingBerry(type: Type, name: string) {
       target.heldItemTotallyConsumed = true
       return {
         msg: [`The move's power was weakened with the ${name}`]
+      }
+    }
+    return { msg: [] }
+  }
+}
+
+function pinchBerry(stat: Stat, name: string) {
+  return (caster: Pokemon, consumed) => {
+    if (caster.currentHp / caster.totalHp < 0.25 && consumed) {
+      caster.statBuffs[stat]++
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      return {
+        msg: [`${caster.species}'s ${stat} rose with the ${name}`]
       }
     }
     return { msg: [] }
@@ -343,6 +357,20 @@ export const Inventory: Inventory = {
     onTargetMove: halvingBerry('Dark', 'Colbur Berry'),
     onCasterMove: nop,
     onTurnEnd: nop
+  },
+  babiri: {
+    name: 'Babiri Berry',
+    onBattleStart: nop,
+    onTargetMove: halvingBerry('Steel', 'Babiri Berry'),
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  liechi: {
+    name: 'Liechi Berry',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: pinchBerry('attack', 'Liechi Berry'),
   },
   oran: {
     name: 'Oran Berry',
