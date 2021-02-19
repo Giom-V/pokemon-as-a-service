@@ -130,49 +130,49 @@ export const regionBoss: {[key in RegionType]: RaidBoss[]} = {
 // 3-4*
 export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
   Cloudy: [{
-    species: Pokemon(P.Banette, {var: 2})
+    species: Pokemon(P.Umbreon, {var: 2})
   }, {
-    species: Pokemon(P.Farfetchd, {var: 2})
+    species: Pokemon(P.Misdreavus, {var: 1})
   }],
   'Diamond Dust': [{
-    species: Pokemon(P.Jynx, {var: 2}),
+    species: Pokemon(P.Glaceon, {var: 2}),
   }, {
-    species: Pokemon(P.Milotic, {var: 2})
+    species: Pokemon(P.Piloswine, {var: 1})
   }],
   Fog: [{
-    species: Pokemon(P.Grumpig, {var: 2})
+    species: Pokemon(P.Espeon, {var: 2})
   }, {
-    species: Pokemon(P.Mawile, {var: 2})
+    species: Pokemon(P.Togetic, {var: 1})
   }],
   'Heat Wave': [{
-    species: Pokemon(P.Rapidash, {var: 2})
+    species: Pokemon(P.Flareon, {var: 2})
   }, {
-    species: Pokemon(P.Tropius, {var: 2})
+    species: Pokemon(P.Sunflora, {var: 1})
   }],
   Rain: [{
-    species: Pokemon(P.Pelipper, {var: 2})
+    species: Pokemon(P.Vaporeon, {var: 2})
   }, {
-    species: Pokemon(P.Masquerain, {var: 2})
+    species: Pokemon(P.Starmie, {var: 2})
   }],
   Sandstorm: [{
-    species: Pokemon(P.Nidoqueen, {var: 2})
+    species: Pokemon(P.Steelix, {var: 2})
   }, {
-    species: Pokemon(P.Nidoking, {var: 2})
+    species: Pokemon(P.Marowak, {var: 2})
   }],
   Snow: [{
-    species: Pokemon(P.Jynx, {var: 2})
+    species: Pokemon(P.Glaceon, {var: 2})
   }, {
-    species: Pokemon(P.Milotic, {var: 2})
+    species: Pokemon(P.Piloswine, {var: 1})
   }],
   Thunderstorm: [{
-    species: Pokemon(P.Plusle, {var: 2})
+    species: Pokemon(P.Jolteon, {var: 2})
   }, {
-    species: Pokemon(P.Minun, {var: 2})
+    species: Pokemon(P.Magneton, {var: 1})
   }],
   Sunny: [{
-    species: Pokemon(P.Tauros, {var: 2})
+    species: Pokemon(P.Leafeon, {var: 2})
   }, {
-    species: Pokemon(P.Miltank, {var: 2})
+    species: Pokemon(P.Aipom, {var: 1})
   }]
 }
 

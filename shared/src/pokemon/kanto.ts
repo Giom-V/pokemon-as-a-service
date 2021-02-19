@@ -3149,7 +3149,8 @@ export const kanto: PokemonData = {
       'Sandstorm', 'Sunny Day', 'Rock Polish', 'Screech',
     ],
     novelMoves: [[],
-      ['Iron Tail']
+      ['Iron Tail'],
+      ['Stone Edge', 'Rock Polish'],
     ],
     "spAttack": 30,
     "spDefense": 45,
@@ -4318,7 +4319,8 @@ export const kanto: PokemonData = {
       'Reflect', 'Wish', 'Quick Attack',
     ],
     novelMoves: [[],
-      ['Bite']
+      ['Bite'],
+      ['Quick Attack', 'Mud-Slap', 'Wish']
     ],
     "spAttack": 45,
     "spDefense": 65,
@@ -4357,7 +4359,8 @@ export const kanto: PokemonData = {
       'Reflect', 'Haze', 'Aqua Ring', 'Wish', 'Quick Attack',
     ],
     novelMoves: [[],
-      ['Ice Beam']
+      ['Ice Beam'],
+      ['Shadow Ball', 'Charm'],
     ],
     "speed": 65,
     "eggBase": "potw-133",
@@ -4386,7 +4389,8 @@ export const kanto: PokemonData = {
       'Reflect', 'Light Screen', 'Wish', 'Quick Attack',
     ],
     novelMoves: [[],
-      ['Weather Ball']
+      ['Weather Ball'],
+      ['Double Kick', 'Charm']
     ],
     "speed": 130
   },
@@ -4403,7 +4407,8 @@ export const kanto: PokemonData = {
       'Reflect', 'Wish', 'Quick Attack',
     ],
     novelMoves: [[],
-      ['Superpower']
+      ['Superpower'],
+      ['Smog', 'Charm'],
     ],
     "speed": 65,
     "eggBase": "potw-133",
