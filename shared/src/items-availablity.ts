@@ -1,8 +1,10 @@
 import { Badge } from "./badge";
+import { Location } from "./locations-list";
 import { datastore } from "./pokemon";
 import { PokemonData, PokemonDoc } from "./pokemon/types";
 import { ItemId } from "./type-item";
 import * as P from './type-pokemon'
+import * as Pkmn from './pokemon'
 
 export interface EvolutionEntry {
   badge: string
@@ -618,4 +620,119 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
     consumes: () => true,
   },
+}
+
+export interface ItemUsageParams {
+  target: P.BadgeId,
+  item: ItemId
+  location: Location,
+  currentBadges: P.BadgeId[]
+  hours: number,
+  items: Record<ItemId, number>
+}
+
+export interface UseItemOutput {
+  index: number
+  output: P.BadgeId,
+  others?: P.BadgeId[],
+  consumedItem: boolean
+}
+
+const locationSpecificPokemon = [P.Magneton, P.Nosepass, P.Eevee]
+
+export function useItem(params: ItemUsageParams): UseItemOutput {
+  const {target, item, location, currentBadges, hours, items} = params
+  const index = currentBadges.indexOf(target)
+  const badge = Badge.toBadge(target)
+  const processedTargetBadge = {...badge}
+  processedTargetBadge.shiny = false
+  processedTargetBadge.variant = undefined
+  const simple = Badge.toString(processedTargetBadge)
+
+  const availablity: Availability = ItemAvailability[item]
+  if (!availablity) {
+    throw new Error(`Cannot use item ${item} on any target`)
+  }
+  if (!Badge.containsExactSpecies(availablity.filter, simple)) {
+    throw new Error(`Cannot use item ${item} on target ${target}`)
+  }
+  if (!availablity.usable(simple, currentBadges, hours)) {
+    throw new Error(`Cannot use item ${item} on target ${target} at this time`)
+  }
+
+  if (item.includes('candy') && locationSpecificPokemon.includes(simple)) {
+    // eg. If you have a Magneton and it is not in a magnetic field, do nothing here
+    if (simple === P.Magneton && location.magneticField) {
+      badge.id = Badge.toBadge(P.Magnezone).id
+      return {
+        consumedItem: true,
+        index,
+        output: Badge.toString(badge)
+      }
+    }
+
+    if (simple === P.Nosepass && location.magneticField) {
+      badge.id = Badge.toBadge(P.Probopass).id
+      return {
+        consumedItem: true,
+        index,
+        output: Badge.toString(badge)
+      }
+    }
+
+    if (simple === P.Eevee && location.mossyRock) {
+      badge.id = Badge.toBadge(P.Leafeon).id
+      return {
+        consumedItem: true,
+        index,
+        output: Badge.toString(badge)
+      }
+    }
+
+    if (target === P.Eevee && location.icyRock) {
+      badge.id = Badge.toBadge(P.Glaceon).id
+      return {
+        consumedItem: true,
+        index,
+        output: Badge.toString(badge)
+      }
+    }
+
+    throw new Error(`Item ${item} cannot be used in this location`)
+  }
+
+  let transform
+  if (typeof availablity.pokemon[simple] === 'object') {
+    transform = availablity.pokemon[simple]
+  } else if (typeof availablity.pokemon[simple] === 'function') {
+    // Evaluate based on the time.
+    const evoFunction = availablity.pokemon[simple] as EvolutionEntryFunction
+    transform = evoFunction(hours, Pkmn.get(target))
+  }
+
+  const transformBadge = Badge.toBadge(transform.badge)
+  const currentBadge = Badge.toBadge(currentBadges[index])
+  currentBadge.id = transformBadge.id
+  if (transformBadge.form) {
+    currentBadge.form = transformBadge.form
+  } else if (currentBadge.id === 351) {
+    // Castform
+    currentBadge.form = transformBadge.form
+  }
+  const response: UseItemOutput = {
+    index,
+    consumedItem: availablity.consumes(target),
+    output: Badge.toString(currentBadge)
+  }
+
+  if (badge.id === 290) { // Nincada
+    if (items.pokeball > 0) {
+      items.pokeball--
+      const shedinja = badge
+      shedinja.id = 292 // Shedinja
+      response.others = [Badge.toString(shedinja)]
+    }
+  }
+
+  return response
 }

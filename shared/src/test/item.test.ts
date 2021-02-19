@@ -1,8 +1,10 @@
 import test from 'ava'
-import { Badge } from '../badge'
-import { EvolutionEntry, EvolutionEntryFunction, ItemAvailability } from '../items-availablity'
+import { Badge, Pokemon } from '../badge'
+import { EvolutionEntry, EvolutionEntryFunction, ItemAvailability, useItem, UseItemOutput } from '../items-availablity'
 import * as P from '../type-pokemon'
 import * as Pkmn from '../pokemon'
+import { Globe } from '../locations-list'
+import { ItemId } from '../type-item'
 
 test('Eevee hours', t => {
   const friendship = ItemAvailability.kelpsy
@@ -35,4 +37,194 @@ test('Gligar and razor fang', t => {
   t.is(evolution.badge, P.Gliscor)
   t.false(razorfang.usable(gligar, [], 15))
   t.true(razorfang.usable(gligar, [], 18))
+})
+
+test('Use item fail precondition', t => {
+  const currentBadges = []
+  const location = Globe['US-MTV']
+  const hours = 1
+  const items = {
+    pokeball: 1
+  } as Record<ItemId, number>
+
+  // Cannot use Poké Ball
+  t.throws(() => useItem({
+    target: P.Abomasnow,
+    item: 'pokeball',
+    location, currentBadges, hours, items,
+  }))
+
+  // Abomasnow does not evolve
+  t.throws(() => useItem({
+    target: P.Abomasnow,
+    item: 'rarecandy',
+    location, currentBadges, hours, items,
+  }))
+
+  // Cannot use item at this time
+  t.throws(() => useItem({
+    target: P.Riolu,
+    item: 'kelpsy',
+    location, currentBadges, hours, items,
+  }))
+})
+
+test('Location evolutions', t => {
+  const Nosepass = Pokemon(P.Nosepass, {var: 1})
+  const Magneton = Pokemon(P.Magneton, {shiny: true})
+  const currentBadges: P.BadgeId[] = [P.Eevee, Nosepass, Magneton]
+  const hours = 1
+  const items = {
+    pokeball: 1
+  } as Record<ItemId, number>
+
+  t.deepEqual(useItem({
+    target: P.Eevee,
+    item: 'rarecandy',
+    location: Globe['BR-GRU'],
+    currentBadges, hours, items,
+  }), {
+    consumedItem: true,
+    index: 0,
+    output: P.Leafeon,
+  })
+
+  t.deepEqual(useItem({
+    target: P.Eevee,
+    item: 'rarecandy',
+    location: Globe['FI-HEL'],
+    currentBadges, hours, items,
+  }), {
+    consumedItem: true,
+    index: 0,
+    output: P.Glaceon,
+  })
+
+  t.deepEqual(useItem({
+    target: Nosepass,
+    item: 'rarecandy',
+    location: Globe['US-BLD'],
+    currentBadges, hours, items,
+  }), {
+    consumedItem: true,
+    index: 1,
+    output: Pokemon(P.Probopass, {var: 1}),
+  })
+
+  t.deepEqual(useItem({
+    target: Magneton,
+    item: 'rarecandy',
+    location: Globe['US-BLD'],
+    currentBadges, hours, items,
+  }), {
+    consumedItem: true,
+    index: 2,
+    output: Pokemon(P.Magnezone, {shiny: true}),
+  })
+
+  t.throws(() => useItem({
+    target: P.Eevee,
+    item: 'rarecandy',
+    location: Globe['US-MTV'],
+    currentBadges, hours, items,
+  }))
+})
+
+test('Basic evolutions', t => {
+  const currentBadges: P.BadgeId[] = [P.Eevee, P.Metapod, P.Magneton]
+  const hours = 1
+  const location = Globe['US-MTV']
+  const items = {
+    pokeball: 1
+  } as Record<ItemId, number>
+
+  t.deepEqual(useItem({
+    target: P.Eevee,
+    item: 'firestone',
+    location, currentBadges, hours, items,
+  }), {
+    consumedItem: true,
+    index: 0,
+    output: P.Flareon,
+  })
+
+  t.deepEqual(useItem({
+    target: P.Metapod,
+    item: 'expcandyxl',
+    location, currentBadges, hours, items,
+  }), {
+    consumedItem: true,
+    index: 1,
+    output: P.Butterfree,
+  })
+})
+
+test('Form shifts', t => {
+  const currentBadges: P.BadgeId[] = [P.Eevee, P.Metapod, P.Castform, P.Castform_Rainy]
+  const hours = 1
+  const location = Globe['US-MTV']
+  const items = {
+    pokeball: 1
+  } as Record<ItemId, number>
+
+  t.deepEqual(useItem({
+    target: P.Castform,
+    item: 'tr-Sunny Day',
+    location, currentBadges, hours, items,
+  }), {
+    consumedItem: false,
+    index: 2,
+    output: P.Castform_Sunny,
+  })
+
+  t.deepEqual(useItem({
+    target: P.Castform_Rainy,
+    item: 'tr-Sunny Day',
+    location, currentBadges, hours, items,
+  }), {
+    consumedItem: false,
+    index: 3,
+    output: P.Castform_Sunny,
+  })
+
+  t.deepEqual(useItem({
+    target: P.Castform_Rainy,
+    item: 'tr-Defog',
+    location, currentBadges, hours, items,
+  }), {
+    consumedItem: false,
+    index: 3,
+    output: P.Castform,
+  })  
+})
+
+test('Functional evolutions', t => {
+  const currentBadges: P.BadgeId[] = [P.Riolu, P.Nincada, P.Abomasnow, P.Abra, P.Aerodactyl]
+  const hours = 1
+  const location = Globe['US-MTV']
+  const items = {
+    pokeball: 1
+  } as Record<ItemId, number>
+
+  t.deepEqual(useItem({
+    target: P.Riolu,
+    item: 'kelpsy',
+    hours: 12,
+    location, currentBadges, items,
+  }), {
+    consumedItem: true,
+    index: 0,
+    output: P.Lucario
+  })
+
+  t.deepEqual(useItem({
+    target: P.Nincada,
+    item: 'rarecandy',
+    hours, location, currentBadges, items,
+  }), {
+    consumedItem: true,
+    index: 1,
+    output: P.Ninjask,
+    others: [P.Shedinja]
+  })
 })
