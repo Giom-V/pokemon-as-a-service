@@ -3,7 +3,7 @@ import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_
 import { BadgeId } from "./type-pokemon";
 import * as P from './type-pokemon'
 import { SHINY_LIST } from "./shiny";
-import { Badge } from "./badge";
+import { Badge, Pokemon } from "./badge";
 import { RELEASE_ULTRA } from "./collection";
 import {ItemId} from './type-item'
 import { RED_ORB, BLUE_ORB } from "./legendary-quests";
@@ -160,12 +160,18 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
           P.Spheal, P.Spheal)
       }
       if (sinnoh) {
-        list.push(P.Buizel, P.Buizel)
+        list.push(P.Buizel, P.Buizel,
+          Pokemon(P.Burmy_Male, {form: 'sandy'}),
+          P.Burmy_Sandy_Female
+        )
       }
     }
     if (location.terrain === 'Desert') {
       if (sinnoh) {
-        list.push(P.Hippopotas, P.Hippopotas)
+        list.push(P.Hippopotas, P.Hippopotas,
+          Pokemon(P.Burmy_Male, {form: 'sandy'}),
+          P.Burmy_Sandy_Female
+        )
       }
     }
     if (location.terrain === 'Forest') {
@@ -176,7 +182,9 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
         list.push('potw-285', 'potw-285') // Shroomish
       }
       if (sinnoh) {
-        list.push(P.Bidoof, P.Bidoof)
+        list.push(P.Bidoof, P.Bidoof, 
+          Pokemon(P.Burmy_Male, {form: 'plant'}),
+          P.Burmy_Plant_Female)
       }
     }
     if (location.terrain === 'Gardens') {
@@ -184,7 +192,10 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
         list.push('potw-187', 'potw-187') // Hoppip
       }
       if (sinnoh) {
-        list.push(P.Budew, P.Budew)
+        list.push(P.Budew, P.Budew, 
+          Pokemon(P.Burmy_Male, {form: 'plant'}),
+          P.Burmy_Plant_Female
+        )
       }
     }
     if (location.terrain === 'Grasslands') {
@@ -192,7 +203,10 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
         list.push('potw-179', 'potw-179') // Mareep
       }
       if (sinnoh) {
-        list.push(P.Kricketot, P.Kricketot)
+        list.push(P.Kricketot, P.Kricketot,
+          Pokemon(P.Burmy_Male, {form: 'plant'}),
+          P.Burmy_Plant_Female
+        )
       }
     }
     if (location.terrain === 'Mountain') {
@@ -200,9 +214,21 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
       if (hoenn) {
         list.push('potw-304', 'potw-304') // Aron
       }
+      if (sinnoh) {
+        list.push(
+          Pokemon(P.Burmy_Male, {form: 'sandy'}),
+          P.Burmy_Sandy_Female
+        )
+      }
     }
     if (location.terrain === 'Oceanic') {
       list.push('potw-086', 'potw-086') // Seel
+      if (sinnoh) {
+        list.push(
+          Pokemon(P.Burmy_Male, {form: 'sandy'}),
+          P.Burmy_Sandy_Female
+        )
+      }
     }
     if (location.terrain === 'Rainforest') {
       if (johto) {
@@ -211,13 +237,22 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
       if (hoenn) {
         list.push('potw-287', 'potw-287') // Slakoth
       }
+      if (sinnoh) {
+        list.push(
+          Pokemon(P.Burmy_Male, {form: 'plant'}),
+          P.Burmy_Plant_Female
+        )
+      }
     }
     if (location.terrain === 'Rural') {
       if (hoenn) {
         list.push('potw-261', 'potw-261') // Poochyena
       }
       if (sinnoh) {
-        list.push(P.Buneary, P.Buneary)
+        list.push(P.Buneary, P.Buneary, 
+          Pokemon(P.Burmy_Male, {form: 'plant'}),
+          P.Burmy_Plant_Female
+        )
       }
     }
     if (location.terrain === 'Urban') {
@@ -226,7 +261,10 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
         list.push('potw-293', 'potw-293') // Whismur
       }
       if (sinnoh) {
-        list.push(P.Glameow, P.Glameow)
+        list.push(P.Glameow, P.Glameow,
+          Pokemon(P.Burmy_Male, {form: 'trash'}),
+          P.Burmy_Trash_Female
+        )
       }
     }
     if (location.mossyRock && sinnoh) {
@@ -387,8 +425,13 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
         list.push(P.Gible, P.Gible)
       }
     }
-    if (location.forecast === 'Snow' && hoenn) {
-      list.push(P.Glalie, P.Glalie, P.Castform_Snowy)
+    if (location.forecast === 'Snow') {
+      if (hoenn) {
+        list.push(P.Glalie, P.Glalie, P.Castform_Snowy)
+      }
+      if (sinnoh) {
+        list.push(P.Snover, P.Snover)
+      }
     }
     if (location.forecast === 'Sunny' && hoenn) {
       list.push(P.Nuzleaf, P.Nuzleaf, P.Castform_Sunny)
@@ -635,7 +678,11 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
       }
     }
     if (location.forecast === 'Diamond Dust') {
-      list.push('potw-132', 'potw-132') // Ditto
+      list.push(P.Ditto)
+      list.push(P.Smeargle)
+      if (sinnoh) {
+        list.push(P.Abomasnow, P.Abomasnow)
+      }
     }
     if (location.forecast === 'Fog' && hoenn) {
       list.push(P.Altaria, P.Altaria)
@@ -670,6 +717,9 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
     }
     if (location.forecast === 'Snow') {
       list.push('potw-124', 'potw-124') // Jynx
+      if (sinnoh) {
+        list.push(P.Abomasnow, P.Abomasnow)
+      }
     }
     if (location.forecast === 'Snow' || location.forecast === 'Diamond Dust') {
       list.push('potw-225', 'potw-225') // Delibird
@@ -1514,8 +1564,11 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId} = {
   [P.Kricketune]: 'metronome',
   [P.Budew]: 'poisonbarb',
   [P.Roserade]: 'poisonbarb',
-  // [P.Wormadam]: 'poisonbarb',
-  // [P.Mothim]: 'poisonbarb',
+  // Does this work? FIXME
+  [P.Wormadam_Plant]: 'poisonbarb',
+  [P.Wormadam_Sandy]: 'poisonbarb',
+  [P.Wormadam_Trash]: 'poisonbarb',
+  [P.Mothim]: 'poisonbarb',
   // [P.Vespiquen]: 'poisonbarb',
   [P.Buizel]: 'wacan',
   [P.Floatzel]: 'wacan',
@@ -1543,8 +1596,8 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId} = {
   [P.Toxicroak]: 'blacksludge',
   [P.Finneon]: 'rindo',
   [P.Lumineon]: 'rindo',
-  // [P.Snover]: 'nevermeltice',
-  // [P.Abomasnow]: 'nevermeltice',
+  [P.Snover]: 'nevermeltice',
+  [P.Abomasnow]: 'nevermeltice',
   [P.Weavile]: 'razorclaw',
   [P.Magnezone]: 'metalcoat',
   // [P.Lickilicky]: 'laggingtail',
@@ -1610,7 +1663,7 @@ export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
 
 export const SHINY_RATE = (hiddenItemsFound: string[]) => {
   if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/1024
+    return 3/256
   }
-  return 1/1024
+  return 1/256
 }
