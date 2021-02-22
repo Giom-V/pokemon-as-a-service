@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from './badge';
 import * as Sprite from './sprites';
-import {Availability, ItemAvailability, EvolutionEntryFunction} from './items-availablity'
+import {Availability, ItemAvailability, EvolutionEntryFunction, ItemUsageParams, useItem} from './items-availablity'
 import { BadgeId } from './type-pokemon';
 import * as Pkmn from './pokemon'
 import { UserDoc } from './db-types';
@@ -70,8 +70,6 @@ interface UseItemRequest {
   hours: number
 }
 
-const locationSpecificPokemon = [P.Magneton, P.Nosepass, P.Eevee]
-
 function processTarget(target: BadgeId) {
   const badge = Badge.toBadge(target)
   badge.variant = undefined
@@ -90,89 +88,54 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
     throw new functions.https.HttpsError('invalid-argument', 'Item does not exist');
   }
 
-  const {transform, currentBadge} = await db.runTransaction(async t => {
+  const {currentBadge} = await db.runTransaction(async t => {
     const doc = await t.get(db.collection('users').doc(userId))
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
     const {items, currentBadges, location} = doc.data() as UserDoc
 
+    if (!currentBadges.includes(target)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You do not have ${target}`)
+    }
+
+    if (!items[item] || items[item] <= 0) {
+      console.error(`${item} is not available for this user`)
+      throw new functions.https.HttpsError('invalid-argument', 
+        `Item ${item} cannot be found`);
+    }
+
     const userLocation = Globe[location || 'US-MTV']
 
-    const availablity: Availability = ItemAvailability[item]
-    // if (availablity && availablity.filter.includes(simpleTarget) && availablity.usable(simpleTarget, currentBadges as BadgeId[], hours)) {
-    if (availablity && Badge.containsExactSpecies(availablity.filter, target) && availablity.usable(target as BadgeId, currentBadges as BadgeId[], hours)) {
-      if (!items[item] || items[item] <= 0) {
-        console.error(`${item} is not available for this user`)
-        throw new functions.https.HttpsError('invalid-argument', 
-          `Item ${item} cannot be found`);
-      }
-
-      if (availablity.consumes(simpleTarget)) {
-        items[item]-- // Remove item from your bag
-      }
-
-      if (!currentBadges.includes(target)) {
-        console.error(`User does not have ${target}`)
-        throw new functions.https.HttpsError('invalid-argument', 
-          `Pokémon ${target} cannot be found`);
-      }
-
-      const index = currentBadges.indexOf(target)
-      let transform;
-
-      // Add in location-specific evolutions here
-      if (item.includes('candy') && locationSpecificPokemon.includes(simpleTarget)) {
-        // eg. If you have a Magneton and it is not in a magnetic field, do nothing here
-        if (simpleTarget === P.Magneton && userLocation.magneticField) {
-          transform = { badge: P.Magnezone }
-        } else if (simpleTarget === P.Nosepass && userLocation.magneticField) {
-          transform = { badge: P.Probopass }
-        } else if (simpleTarget === P.Eevee && userLocation.mossyRock) {
-          transform = { badge: P.Leafeon }
-        } else if (simpleTarget === P.Eevee && userLocation.icyRock) {
-          transform = { badge: P.Glaceon }
-        } else {
-          throw new functions.https.HttpsError('invalid-argument',
-            `Item ${item} cannot be used in this location`);
-        }
-      }
-      else if (typeof availablity.pokemon[simpleTarget] === 'object') {
-        transform = availablity.pokemon[simpleTarget]
-      } else if (typeof availablity.pokemon[simpleTarget] === 'function') {
-        // Evaluate based on the time.
-        const evoFunction = availablity.pokemon[simpleTarget] as EvolutionEntryFunction
-        transform = evoFunction(hours, Pkmn.get(simpleTarget))
-      }
-      const transformBadge = Badge.toBadge(transform.badge)
-      const currentBadge = Badge.toBadge(currentBadges[index])
-      currentBadge.id = transformBadge.id
-      if (transformBadge.form) {
-        currentBadge.form = transformBadge.form
-      }
-      currentBadges[index] = Badge.toString(currentBadge)
-
-      // Nincada evolution logic
-      const targetBadge = Badge.toBadge(target)
-      if (targetBadge.id === 290) { // Nincada
-        if (items.pokeball > 0) {
-          items.pokeball--
-          const shedinja = targetBadge
-          shedinja.id = 292 // Shedinja
-          currentBadges.push(Badge.toString(shedinja)) // Add Shedinja
-        }
-      }
-
-      await t.update(doc.ref, {
-        items,
-        currentBadges
-      })
-      return { transform, currentBadge }
+    const itemUsageParams: ItemUsageParams = {
+      target,
+      item,
+      items: items as Record<ItemId, number>,
+      currentBadges: currentBadges as P.BadgeId[],
+      location: userLocation,
+      hours,
     }
-    return { transform: undefined }
+
+    const res = useItem(itemUsageParams)
+    if (res.consumedItem) {
+      items[item]-- // Remove item from your bag
+    }
+
+    currentBadges[res.index] = res.output
+    if (res.others.length) {
+      currentBadges.push(...res.others)
+      // TODO make this better
+      items.pokeball--
+    }
+    await t.update(doc.ref, {
+      items,
+      currentBadges
+    })
+    return { currentBadge: res.output }
   })
 
-  if (!transform) {
+  if (!currentBadge) {
     throw new functions.https.HttpsError('invalid-argument',
         `There's a time and place for everything, but not now.`);
   }
@@ -200,13 +163,13 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
   }
 
   const name1 = Pkmn.get(target).species
-  const name2 = Pkmn.get(transform.badge).species
+  const name2 = Pkmn.get(currentBadge).species
   return {
     target,
-    transform,
+    transform: currentBadge,
     name1,
     name2,
     html: `Congratulations! Your ${name1} has evolved into ${name2}!` +
-      `<br><img src="${Sprite.pkmnBadge(currentBadge)}" />`,
+      `<br><img src="${Sprite.pkmn(currentBadge)}" />`,
   }
 });
