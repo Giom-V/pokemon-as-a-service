@@ -259,6 +259,11 @@ const isThanksgivingish = () => {
     date.getDate() <= 30 // November 30th
 }
 
+const isFebruary = () => {
+  const date = new Date()
+  return date.getMonth() === 2 // Feb
+}
+
 const captureSpiritomb: L.LegendaryQuest = {
   hints: [{
     completed: (r) => isHalloweenish(),
@@ -285,6 +290,13 @@ const captureStaraptor: L.LegendaryQuest = {
   }]
 }
 
+const capturePokemonDay: L.LegendaryQuest = {
+  hints: [{
+    completed: (r) => isFebruary(),
+    msg: 'Pokemon day has come and gone.'
+  }]
+}
+
 // Additional T5 raids
 export const conditionalBosses = {
   // [`${P.Deoxys_Attack}-var1`]: L.captureDeoxysAtk,
@@ -295,6 +307,9 @@ export const conditionalBosses = {
   // [`${P.Spiritomb}-var1`]: captureSpiritomb,
   [Pokemon(P.Staraptor, {var: 1, gender: 'male'})]: captureStaraptor,
   [Pokemon(P.Staraptor, {var: 1, gender: 'female'})]: captureStaraptor,
+  [Pokemon(P.Ditto, {shiny: true})]: capturePokemonDay,
+  [Pokemon(P.Pikachu, {shiny: true, var: 1})]: capturePokemonDay,
+  [Pokemon(P.Pikachu, {shiny: true, var: 2})]: capturePokemonDay,
 }
 
 const captureUnown: L.LegendaryQuest = {
@@ -325,21 +340,26 @@ const unownForm = ['a', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k',
 conditionalBosses[`${P.Unown}-${unownForm[dayOfMonth]}`] = captureUnown
 
 export const bossPrizes: {[badge: string]: ItemId[]} = {
+  [P.Venusaur]: ['tr-Frenzy Plant'],
+  [P.Charizard]: ['tr-Blast Burn'],
+  [P.Blastoise]: ['tr-Hydro Cannon'],
   [P.Butterfree]: ['charti'],
   [P.Pidgeotto]: ['sharpbeak'],
+  [P.Pichu]: ['lightball', 'tm-Volt Tackle'],
+  [P.Pikachu]: ['lightball', 'tm-Volt Tackle'],
   [P.Raichu]: ['lightball'],
   [P.Nidoran_M]: ['moonstone'],
   [P.Clefable]: ['moonstone'],
-  // [P.Wigglytuff]: ['babiri'],
+  [P.Wigglytuff]: ['babiri'],
   [P.Golbat]: ['poisonbarb'],
   [P.Parasect]: ['occa', 'coba'],
   [P.Machamp]: ['expertbelt'],
-  // [P.Alakazam]: ['kasib'],
+  [P.Alakazam]: ['kasib'],
   [P.Weepinbell]: ['leafstone'],
   [P.Graveler]: ['pewtercrunchies', 'passho', 'rindo'],
   [P.Golem]: ['pewtercrunchies', 'passho', 'rindo'],
   [P.Muk]: ['blacksludge'],
-  // [P.Gengar]: ['colbur'],
+  [P.Gengar]: ['colbur'],
   [P.Onix]: ['passho', 'rindo'],
   [P.Exeggutor]: ['tanga'],
   [P.Hitmonlee]: ['protein'],
@@ -351,6 +371,7 @@ export const bossPrizes: {[badge: string]: ItemId[]} = {
   [P.Electabuzz]: ['electirizer'],
   [P.Magmar]: ['magmarizer'],
   [P.Gyarados]: ['ragecandybar'],
+  [P.Ditto]: ['metalpowder', 'rarecandy'],
   [P.Porygon]: ['upgrade'],
   [P.Omastar]: ['rindo'],
   [P.Kabutops]: ['rindo'],
@@ -377,7 +398,7 @@ export const bossPrizes: {[badge: string]: ItemId[]} = {
   [P.Corsola]: ['rindo'],
   [P.Mantine]: ['waveincense'],
   [P.Delibird]: ['charti'],
-  // [P.Kingdra]: ['haban'],
+  [P.Kingdra]: ['haban'],
   [P.Porygon2]: ['dubiousdisc'],
   [P.Hitmontop]: ['carbos'],
   [P.Smeargle]: ['ragecandybar'],
@@ -394,14 +415,14 @@ export const bossPrizes: {[badge: string]: ItemId[]} = {
   [P.Volbeat]: ['tanga'],
   [P.Camerupt]: ['lavacookie', 'passho'],
   // [P.Wormadam]: ['occa'],
-  // [P.Mothim]: ['charti'],
+  [P.Mothim]: ['charti'],
   // [P.Vespiquen]: ['charti'],
   // [P.Bastiodon]: ['chople', 'shuca'],
-  // [P.Kricketune]: ['metronome'],
+  [P.Kricketune]: ['metronome'],
   [P.Spiritomb]: ['reapercloth'],
-  // [P.Toxicroak]: ['payapa'],
-  // [P.Garchomp]: ['yache'],
-  // [P.Abomasnow]: ['occa'],
+  [P.Toxicroak]: ['payapa'],
+  [P.Garchomp]: ['yache'],
+  [P.Abomasnow]: ['occa'],
   [P.Weavile]: ['chople'],
   [P.Probopass]: ['chople', 'shuca'],
   // [P.Rotom]: ['oldgateau'],
