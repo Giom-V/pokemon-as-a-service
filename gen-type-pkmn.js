@@ -47,12 +47,15 @@ const validBadges = [
     'potw-442', 'potw-477', 'potw-466', 'potw-464', 'potw-467', 'potw-474',
     'potw-470', 'potw-471', 'potw-462', 'potw-476', 'potw-475', 'potw-478',
     'potw-480', 'potw-481', 'potw-482',
-    'potw-420', 'potw-421',  'potw-425', 'potw-426', 'potw-427', 'potw-428',
+    'potw-420', 'potw-421', 'potw-425', 'potw-426', 'potw-427', 'potw-428',
     'potw-431', 'potw-432', 'potw-441', 'potw-437',
     'potw-422', 'potw-423', 'potw-434', 'potw-435', 'potw-436', 'potw-455',
     'potw-447', 'potw-448', 'potw-449', 'potw-450', 'potw-451', 'potw-452',
     'potw-489', 'potw-490', 'potw-488', 'potw-456', 'potw-457', 'potw-453', 'potw-454',
     'potw-443', 'potw-444', 'potw-445',
+    'potw-459', 'potw-460', 'potw-412-plant-female',
+    'potw-412-trash-female', 'potw-412-male', 'potw-412-sandy-female',
+    'potw-413-plant', 'potw-413-trash', 'potw-413-sandy',
   ]
   for (let i = 1; i <= 419; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
@@ -66,7 +69,7 @@ validBadges.forEach(badge => {
     const label = Badge.toLabel(badge)
       .replace('♂', 'M')
       .replace('♀', 'F')
-      .replace(/ /, '_')
+      .replace(/ /g, '_')
       .replace('-', '_')
       .replace('.', '')
       .replace("'", '')
