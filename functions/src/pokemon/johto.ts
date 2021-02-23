@@ -1394,7 +1394,8 @@ export const johto: PokemonData = {
       'Light Screen', 'Power Swap', 'Wish', 'Quick Attack',
     ],
     novelMoves: [[],
-      ['Shadow Ball']
+      ['Shadow Ball'],
+      ['Signal Beam', 'Charm'],
     ],
     "speed": 110,
     "eggBase": "potw-133",
@@ -1418,7 +1419,8 @@ export const johto: PokemonData = {
       'Wish', 'Quick Attack',
     ],
     novelMoves: [[],
-      ['Snarl', 'Fake Tears']
+      ['Snarl', 'Fake Tears'],
+      ['Iron Tail', 'Charm']
     ],
     "speed": 65,
     "eggBase": "potw-133",
@@ -1747,7 +1749,8 @@ export const johto: PokemonData = {
       'Sandstorm', 'Sunny Day', 'Rock Polish', 'Screech',
     ],
     novelMoves: [[],
-      ['Thunder Fang']
+      ['Thunder Fang'],
+      ['Stone Edge', 'Autotomize']
     ],
     "speed": 30,
     "eggBase": "potw-095",

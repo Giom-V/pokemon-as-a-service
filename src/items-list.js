@@ -543,6 +543,16 @@ const BERRY_TYPE = (label, type) => {
         growTime: 48, yield: { min: 2, max: 6 },
     };
 };
+const BERRY_PINCH = (label, type) => {
+    return {
+        label,
+        category: 'berry',
+        description: `A berry that raises the ${type} stat in a pinch.`,
+        buy: 0, sell: 6,
+        battle: true, daycare: false,
+        growTime: 96, yield: { min: 4, max: 10 },
+    };
+};
 const BERRY_FRIENDSHIP = (label) => {
     return {
         label, category: 'berry',
@@ -594,6 +604,8 @@ const ITEMS_BERRIES = {
     kasib: BERRY_TYPE('Kasib Berry', 'Ghost'),
     haban: BERRY_TYPE('Haban Berry', 'Dragon'),
     colbur: BERRY_TYPE('Colbur Berry', 'Dark'),
+    babiri: BERRY_TYPE('Babiri Berry', 'Steel'),
+    liechi: BERRY_PINCH('Liechi Berry', 'Attack'),
 };
 const ITEMS_FERTILIZER = {
     growthmulch: {

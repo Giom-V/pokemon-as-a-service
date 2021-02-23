@@ -28,12 +28,14 @@ interface PokemonParts {
   gender?: PokemonGender,
   form?: PokemonForm
   var?: 1 | 2
+  shiny?: boolean
 }
 
 export function Pokemon(id: BadgeId, other: PokemonParts) {
   const pkmn = Badge.toBadge(id)
   pkmn.gender = other.gender
   pkmn.variant = other.var
+  pkmn.shiny = other.shiny
   return Badge.toString(pkmn)
 }
 

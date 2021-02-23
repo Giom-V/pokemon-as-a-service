@@ -387,6 +387,17 @@ export const sinnoh: PokemonData = {
       'Mud-Slap', 'Screech', 'Rock Blast',
     ]
   },*/
+  'potw-412': {
+    species: 'Burmy',
+    type1: 'Bug',
+    pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
+    eggBase: 'potw-412', eggGroup: 'Bug',
+    forms: ['plant', 'sandy', 'trash'],
+    levelAt: 20, levelTo: 'potw-413-plant',
+    hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
+    move: ['Bug Bite'],
+    moveTMs: ['Protect', 'Snore', 'String Shot'],
+  },
   'potw-412-plant-female': {
     species: 'Burmy',
     type1: 'Bug',
@@ -1500,7 +1511,8 @@ export const sinnoh: PokemonData = {
       'Charm', 'Tickle', 'Wish', 'Fake Tears',
     ],
     novelMoves: [[],
-      ['Dig']
+      ['Dig'],
+      ['X-Scissor', 'Charm'],
     ]
   },
   'potw-471': {
@@ -1517,6 +1529,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Water Pulse'],
+      ['Iron Tail', 'Charm'],
     ],
   },
   'potw-472': {

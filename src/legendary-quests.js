@@ -482,7 +482,7 @@ export const captureSpiritomb = {
             msg: 'An eerie voice seeks the growth of 108.'
         }, {
             completed: (r) => r.location.terrain === 'Rural' && r.location.region === 'Asia',
-            msg: 'An eerie voice comes from an old shrine.'
+            msg: 'An eerie voice comes from an old shrine in a small village.'
         }]
 };
 export const captureAzelf = {

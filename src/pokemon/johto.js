@@ -1392,7 +1392,8 @@ export const johto = {
             'Light Screen', 'Power Swap', 'Wish', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Shadow Ball']
+            ['Shadow Ball'],
+            ['Signal Beam', 'Charm'],
         ],
         "speed": 110,
         "eggBase": "potw-133",
@@ -1416,7 +1417,8 @@ export const johto = {
             'Wish', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Snarl', 'Fake Tears']
+            ['Snarl', 'Fake Tears'],
+            ['Iron Tail', 'Charm']
         ],
         "speed": 65,
         "eggBase": "potw-133",
@@ -1745,7 +1747,8 @@ export const johto = {
             'Sandstorm', 'Sunny Day', 'Rock Polish', 'Screech',
         ],
         novelMoves: [[],
-            ['Thunder Fang']
+            ['Thunder Fang'],
+            ['Stone Edge', 'Autotomize']
         ],
         "speed": 30,
         "eggBase": "potw-095",

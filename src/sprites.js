@@ -5,31 +5,31 @@ export const DOWSING_MCHN = 'https://firebasestorage.googleapis.com/v0/b/' +
 export const EGG = 'https://firebasestorage.googleapis.com/v0/b/' +
     'pokemon-of-the-week.appspot.com/o/badges%2Fpotw-egg-g2.png?alt=media';
 export function item(item) {
-    const sprite = (() => {
-        if (item === null || item === void 0 ? void 0 : item.startsWith('tm-')) {
-            // Lookup type
-            // tm-Leaf Storm
-            //    ^^^^^^^^^^
-            if (!MoveTypeMap[item.substr(3)]) {
-                console.error(`${item} DNE`);
-                return `tm-Normal`;
-            }
-            const { type } = MoveTypeMap[item.substr(3)];
-            return `tm-${type}`;
+    if (item === null || item === void 0 ? void 0 : item.startsWith('tm-')) {
+        // Lookup type
+        // tm-Leaf Storm
+        //    ^^^^^^^^^^
+        if (!MoveTypeMap[item.substr(3)]) {
+            console.error(`${item} DNE`);
+            return `tm-Normal`;
         }
-        if (item === null || item === void 0 ? void 0 : item.startsWith('tr-')) {
-            // Lookup type
-            // tr-Rock Polish
-            //    ^^^^^^^^^^^
-            if (!MoveTypeMap[item.substr(3)]) {
-                console.error(`${item} DNE`);
-                return `tr-Normal`;
-            }
-            const { type } = MoveTypeMap[item.substr(3)];
-            return `tr-${type}`;
+        const { type } = MoveTypeMap[item.substr(3)];
+        // Should load from hosting
+        return `/images/sprites/potw-item-tm-${type}.png`;
+    }
+    if (item === null || item === void 0 ? void 0 : item.startsWith('tr-')) {
+        // Lookup type
+        // tr-Rock Polish
+        //    ^^^^^^^^^^^
+        if (!MoveTypeMap[item.substr(3)]) {
+            console.error(`${item} DNE`);
+            return `tr-Normal`;
         }
-        return item;
-    })();
+        const { type } = MoveTypeMap[item.substr(3)];
+        // Should load from hosting
+        return `/images/sprites/potw-item-tr-${type}.png`;
+    }
+    const sprite = item;
     return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
         `potw-item-${sprite}.png?alt=media`;
 }

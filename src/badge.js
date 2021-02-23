@@ -9,6 +9,7 @@ export function Pokemon(id, other) {
     const pkmn = Badge.toBadge(id);
     pkmn.gender = other.gender;
     pkmn.variant = other.var;
+    pkmn.shiny = other.shiny;
     return Badge.toString(pkmn);
 }
 export class Badge {
