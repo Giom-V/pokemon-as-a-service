@@ -386,7 +386,7 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Normal',
-    onBeforeMove: nop,
+    onBeforeMove: noop,
     onAfterMove: (input) => {
       const randomStat = randomItem([
         'attack', 'defense', 'spAttack', 'spDefense', 'speed'
