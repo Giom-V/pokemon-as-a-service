@@ -21,9 +21,9 @@ const SHINY_RATE = (hiddenItemsFound: string[], isPrivate) => {
   // Otherwise it goes back to standard 1/1024
   const privateDiv = !isPrivate ? 1 : 2
   if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/512 / privateDiv
+    return 3/128 / privateDiv
   }
-  return 1/512 / privateDiv
+  return 1/128 / privateDiv
 }
 
 export type BreedState = 'MOTHER-LIKE' | 'FATHER-LIKE' | 'INVALID'

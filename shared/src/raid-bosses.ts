@@ -19,9 +19,9 @@ export const standardBosses: RaidBoss[][] = [
   }, {
     species: Pokemon(P.Totodile, {var: 2})
   }, {
-    species: Pokemon(P.Elekid, {var: 2})
+    species: Pokemon(P.Pichu, {var: 1})
   }, {
-    species: Pokemon(P.Magby, {var: 2})
+    species: Pokemon(P.Pichu, {var: 2})
   }],
   /* 2-Star */
   [{
@@ -63,9 +63,15 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Latias, {var: 2})
+    species: Pokemon(P.Pikachu, {var: 1})
   }, {
-    species: Pokemon(P.Latios, {var: 2})
+    species: Pokemon(P.Pikachu, {var: 2})
+  }, {
+    species: Pokemon(P.Venusaur, {var: 2})
+  }, {
+    species: Pokemon(P.Charizard, {var: 2})
+  }, {
+    species: Pokemon(P.Blastoise, {var: 2})
   }],
   /* 6-Star */
   [{
