@@ -20,7 +20,7 @@ export function item(item: ItemId): string {
     }
     const {type} = MoveTypeMap[item.substr(3)]
     // Should load from hosting
-    return `/images/sprites/potw-item-tm-${type}.png`
+    return `/images/sprites/items/potw-item-tm-${type}.png`
   }
   if (item?.startsWith('tr-')) {
     // Lookup type
@@ -32,7 +32,7 @@ export function item(item: ItemId): string {
     }
     const {type} = MoveTypeMap[item.substr(3)]
     // Should load from hosting
-    return `/images/sprites/potw-item-tr-${type}.png`
+    return `/images/sprites/items/potw-item-tr-${type}.png`
   }
   const sprite = item
   return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
@@ -40,7 +40,11 @@ export function item(item: ItemId): string {
 }
 
 export function pkmn(poke: BadgeId): string {
+  const badge = Badge.toBadge(poke)
   const sprite = Badge.toSprite(poke)
+  if (badge.id > 492) {
+    return `/images/sprites/pokemon/${sprite}.png`
+  }
   return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
   `${sprite}.png?alt=media`
 }

@@ -261,7 +261,7 @@ const isThanksgivingish = () => {
 
 const isFebruary = () => {
   const date = new Date()
-  return date.getMonth() === 2 // Feb
+  return date.getMonth() === 1 // Feb
 }
 
 const captureSpiritomb: L.LegendaryQuest = {
