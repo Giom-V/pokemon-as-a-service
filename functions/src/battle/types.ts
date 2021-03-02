@@ -93,7 +93,9 @@ export type TStatus =
   'Burn' |
   'Charging' |
   'Confusion' |
+  'Drowsy' |
   'Encore' |
+  'Energized' |
   'Fire Trap' |
   'Flinch' |
   'Focused' |

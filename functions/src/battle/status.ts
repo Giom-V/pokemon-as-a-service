@@ -1,6 +1,7 @@
 import { Status, logDamage, logHeal, newLog, Pokemon, TStatus } from "./types"
-import { APPLY_TEMP_STATUS, BUFF_STAT, getCondition, Movepool, removeCondition } from "./movepool"
+import { APPLY_STATUS, APPLY_TEMP_STATUS, BUFF_STAT, getCondition, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
+import { Status } from "actions-on-google/dist/service/actionssdk"
 
 const nop = () => { return { msg: [] }}
 
@@ -119,6 +120,20 @@ export const StatusMap: IStatusMap = {
     onAfterTargetMove: nop,
     onDeactivation: nop,
   },
+  Drowsy: {
+    name: 'Drowsy', turnsActive: 0,
+    onTurnStart: nop, onActivation: nop,
+    onTargetMove: nop, onAfterTargetMove: nop,
+    onDeactivation: nop,
+    onTurnEnd: (battler, status) => {
+      if (status.turnsActive >= 2) {
+        removeCondition(battler, 'Drowsy')
+        return APPLY_STATUS(battler, StatusMap['Asleep'],
+          `${battler.species} fell asleep`)
+      }
+      return newLog()
+    }
+  },
   Encore: {
     name: 'Encore',
     turnsActive: 0,
@@ -151,6 +166,18 @@ export const StatusMap: IStatusMap = {
       const msg = [randomItem(breakages)]
       return { msg }
     },
+    onDeactivation: nop,
+  },
+  Energized: {
+    name: 'Energized', turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: (status, target, move) => {
+      move.criticalHit *= 2
+      return newLog()
+    },
+    onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onTurnEnd: nop,
     onDeactivation: nop,
   },
   'Fire Trap': {

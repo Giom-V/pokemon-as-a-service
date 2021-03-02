@@ -1315,6 +1315,12 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Paralyze(inp, 0.25),
   },
+  'Dragon Claw': {
+    name: 'Dragon Claw', type: 'Dragon',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1, criticalHit: 1, accuracy: 1,
+    onBeforeMove: nop, onAfterMove: nop,
+  },
   'Dragon Dance': {
     name: 'Dragon Dance',
     accuracy: Infinity,
@@ -1805,6 +1811,15 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => SpdNerf(inp.target, inp, 0.25),
   },
+  'Focus Energy': {
+    name: 'Focus Energy', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    onBeforeMove: noop,
+    onAfterMove: ({target}) => {
+      return APPLY_TEMP_STATUS(target, StatusMap['Energized'])
+    }
+  },
   'Focus Punch': {
     name: 'Focus Punch', type: 'Fighting',
     attackKey: 'attack', defenseKey: 'defense', priority: -3,
@@ -2094,6 +2109,18 @@ export const Movepool: Movepool = {
     type: 'Fire',
     onBeforeMove: nop,
     onAfterMove: (inp) => Burn(inp, 0.25)
+  },
+  'Hex': {
+    name: 'Hex', type: 'Ghost',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.8, accuracy: 1, criticalHit: 1,
+    onBeforeMove: ({target, move}) => {
+      if (target.status?.name) {
+        move.power *= 2
+      }
+      return newLog()
+    },
+    onAfterMove: nop,
   },
   'Hidden Power': {
     name: 'Hidden Power',
@@ -3445,6 +3472,12 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Flinch(inp, 0.25),
   },
+  'Rock Throw': {
+    name: 'Rock Throw', type: 'Rock',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.75, accuracy: 0.9, criticalHit: 1,
+    onBeforeMove: nop, onAfterMove: nop,
+  },
   'Rock Tomb': {
     name: 'Rock Tomb',
     accuracy: 0.9,
@@ -4036,6 +4069,13 @@ export const Movepool: Movepool = {
     },
     onAfterMove: (inp) => RECOIL(inp, 16),
   },
+  'Struggle Bug': {
+    name: 'Struggle Bug', type: 'Bug',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.7, accuracy: 1, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spAttack', -1)
+  },
   Submission: {
     name: 'Submission',
     accuracy: 0.8,
@@ -4621,6 +4661,16 @@ export const Movepool: Movepool = {
       return newLog()
     },
     onAfterMove: nop,
+  },
+  'Yawn': {
+    name: 'Yawn', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    onBeforeMove: noop,
+    onAfterMove: ({target}) => {
+      return APPLY_TEMP_STATUS(target, StatusMap.Drowsy,
+        `${target.species} grew drowsy.`)
+    }
   },
   'Zap Cannon': {
     name: 'Zap Cannon',
