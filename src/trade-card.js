@@ -16,9 +16,10 @@ import {ITEMS} from './items-list.js';
 import * as Sprite from './sprites'
 
 const BG_COLOR = [
-  'url("https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/bgvar0.png?alt=media")',
-  'url("https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/bgvar1.png?alt=media")',
-  'url("https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/bgvar2.png?alt=media")',
+  'url("/images/sprites/bgvar0.png")',
+  'url("/images/sprites/bgvar1.png")',
+  'url("/images/sprites/bgvar2.png")',
+  'url("/images/sprites/bgvar3.png")',
 ]
 
 class TradeCard extends PolymerElement {
