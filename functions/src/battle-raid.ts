@@ -7,7 +7,7 @@ import { Badge } from './badge';
 import {PokemonDoc} from './pokemon/types'
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
-import { UserDoc, DbRaid, Notification } from './db-types';
+import { UserDoc, DbRaid, Notification, Users } from './db-types';
 import { Location } from './locations-list'
 import {
   SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, GLOBAL_QUEST_DATE,
@@ -84,6 +84,347 @@ const checkShiny = (raid) => {
   return 1/256
 }
 
+const raidBattleSettings = [
+  // 0-Star
+  {
+    buff: () => {},
+    moves: () => 1,
+    moveLogic: () => undefined,
+    targetingLogic: (turn, targets) => randomItem(targets),
+    pctLogs: [],
+  },
+  // 1-Star
+  {
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 8
+      opponent.currentHp *= 8
+      opponent.attack *= 3.25
+      opponent.spAttack *= 3.25
+      opponent.defense *= 4
+      opponent.spDefense *= 4
+      opponent.speed *= 2
+    },
+    moves: () => 2,
+    moveLogic: (_, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        const prob = Math.random()
+        if (prob < 0.5) {
+          return {...Movepool['Raid Protect']}
+        }
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        if (prob < 0.083) { // 1/12 chance, up to 1/4 a turn
+          return {...Movepool['Raid Sword']}
+        } else if (prob < 0.167) { // 1/12 chance, up to 1/4 a turn
+          return {...Movepool['Raid Shield']}
+        } else if (prob < 0.2) { // 1/30 chance, up to 1/10 a turn
+          return {...Movepool['Raid Heal']}
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (turn, targets) => {
+      if (turn === 0) {
+        // Default on first turn
+        return targets[0]
+      }
+      // Otherwise choose a random target
+      return randomItem(targets)
+    },
+    pctLogs: [
+      [0.5, 'The opponent is growing weary.'],
+    ],
+  },
+  // 2-Star
+  {
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 12.5
+      opponent.currentHp *= 12.5
+      opponent.attack *= 3.75
+      opponent.spAttack *= 3.75
+      opponent.defense *= 4.75
+      opponent.spDefense *= 4.75
+      opponent.speed *= 2.25
+    },
+    moves: (self: Pokemon) => {
+      if (self.currentHp / self.totalHp < 0.25) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
+    moveLogic: (_, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        const prob = Math.random()
+        if (prob < 0.8) {
+          return {...Movepool['Raid Protect']}
+        }
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        if (prob < 0.083) { // 1/12 chance, up to 1/4 a turn
+          return {...Movepool['Raid Sword']}
+        } else if (prob < 0.167) { // 1/12 chance, up to 1/4 a turn
+          return {...Movepool['Raid Shield']}
+        } else if (prob < 0.2) { // 1/30 chance, up to 1/10 a turn
+          return {...Movepool['Raid Heal']}
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (turn, targets) => {
+      if (turn === 0) {
+        // Default on first turn
+        return targets[0]
+      }
+      // Otherwise choose a random target
+      return randomItem(targets)
+    },
+    pctLogs: [
+      [0.25, 'The opponent is looking tired. It is acting more aggressively!']
+    ],
+  },
+  // 3-Star
+  {
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 16
+      opponent.currentHp *= 16
+      opponent.attack *= 3.75
+      opponent.spAttack *= 3.75
+      opponent.defense *= 5
+      opponent.spDefense *= 5
+      opponent.speed *= 2.5
+    },
+    moves: (self: Pokemon) => {
+      if (self.currentHp / self.totalHp < 0.5) {
+        // Be more aggressive
+        return 3
+      }
+      return 2
+    },
+    moveLogic: (self: Pokemon, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.5) {
+          // Different behavior when weakened
+          if (prob < 0.15) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (turn, targets) => {
+      if (turn === 0) {
+        // Default on first turn
+        return targets[0]
+      }
+      // Otherwise choose a random target
+      return randomItem(targets)
+    },
+    pctLogs: [
+      [0.5, 'The opponent is looking tired. It is acting more aggressively!']
+    ],
+  },
+  // 4-Star
+  {
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 20
+      opponent.currentHp *= 20
+      opponent.attack *= 4
+      opponent.spAttack *= 4
+      opponent.defense *= 5.25
+      opponent.spDefense *= 5.25
+      opponent.speed *= 2.75
+    },
+    moves: (self: Pokemon) => {
+      if (self.currentHp / self.totalHp < 0.5) {
+        // Be more aggressive
+        return 4
+      }
+      return 3
+    },
+    moveLogic: (self: Pokemon, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.5) {
+          // Different behavior when weakened
+          if (prob < 0.15) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (turn, targets) => {
+      if (turn === 0) {
+        // Default on first turn
+        return targets[0]
+      }
+      // Otherwise choose a random target
+      return randomItem(targets)
+    },
+    pctLogs: [
+      [0.5, 'The opponent is looking tired. It is acting more aggressively!']
+    ],
+  },
+  // 5-Star
+  {
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 24
+      opponent.currentHp *= 24
+      opponent.attack *= 4
+      opponent.spAttack *= 4
+      opponent.defense *= 6
+      opponent.spDefense *= 6
+      opponent.speed *= 3
+    },
+    moves: (self: Pokemon) => {
+      if (self.currentHp / self.totalHp < 0.25) {
+        // Be more aggressive
+        return 5
+      }
+      return 4
+    },
+    moveLogic: (self: Pokemon, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.5) {
+          // Different behavior when weakened
+          if (prob < 0.15) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (turn, targets) => {
+      if (turn === 0) {
+        // Default on first turn
+        return targets[0]
+      }
+      // Otherwise choose a random target
+      return randomItem(targets)
+    },
+    pctLogs: [
+      [0.5, 'The opponent is looking tired. It is acting more defensively!'],
+      [0.25, 'The opponent is looking exhausted. It is acting more aggressively!'],
+    ],
+  },
+  // 6-Star
+  {
+    buff: (opponent: Pokemon) => {
+      opponent.totalHp *= 26
+      opponent.currentHp *= 26
+      opponent.attack *= 4
+      opponent.spAttack *= 4
+      opponent.defense *= 6.5
+      opponent.spDefense *= 6.5
+      opponent.speed *= 3
+    },
+    moves: (self: Pokemon) => {
+      if (self.currentHp / self.totalHp < 0.15) {
+        // Be more aggressive
+        return 6
+      }
+      return 5
+    },
+    moveLogic: (self: Pokemon, turn, inTurn) => {
+      if (turn % 5 === 0 && inTurn === 0) {
+        return {...Movepool['Raid Protect']}
+      }
+      if (inTurn > 1) {
+        // Use a random support move
+        const prob = Math.random()
+        const pct = self.currentHp / self.totalHp
+        if (pct < 0.5) {
+          // Different behavior when weakened
+          if (prob < 0.15) {
+            return {...Movepool['Raid Shield']} 
+          } else if (prob < 0.3) {
+            return {...Movepool['Raid Heal']}
+          }
+        } else {
+          if (prob < 0.1) {
+            return {...Movepool['Raid Sword']}
+          } else if (prob < 0.2) {
+            return {...Movepool['Raid Shield']}
+          } else if (prob < 0.225) {
+            return {...Movepool['Raid Heal']}
+          }
+        }
+      }
+      // Use default move logic
+      return undefined
+    },
+    targetingLogic: (turn, targets) => {
+      if (turn === 0) {
+        // Default on first turn
+        return targets[0]
+      }
+      // Otherwise choose a random target
+      return randomItem(targets)
+    },
+    pctLogs: [
+      [0.5, 'The opponent is looking tired. It is acting more defensively!'],
+      [0.15, 'The opponent is looking exhausted. It is acting more aggressively!'],
+    ],
+  },
+]
+
 // STATES
 const CREATED = 0
 const COMPLETED = 1
@@ -115,11 +456,8 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     }
   }
 
-  // Check the last time for the host
-  const cooldown = 1000 * 60 * 60 * 24 * rating // Once per (day * rating)
-
   const hostDoc = await db.collection('users').doc(host).get()
-  const hostData = hostDoc.data() as UserDoc
+  const hostData = hostDoc.data() as Users.Doc
   if (!hostData.hiddenItemsFound.includes(POKEDOLL)) {
     throw new functions.https.HttpsError('failed-precondition',
     'To host raids you must first have a transit pass')
@@ -189,12 +527,17 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     })
   }
 
+  let {raidActive} = hostData
+  if (!raidActive) {
+    raidActive = {}
+  }
+
   // Give raid pass
   await db.runTransaction(async transaction => {
     // Raid pass
     const ref = db.collection('users').doc(host)
     const userDoc = await transaction.get(ref)
-    const user = userDoc.data() as UserDoc
+    const user = userDoc.data() as Users.Doc
     const {items} = user
 
     const hasWishingPieces = hasItem(user, 'wishingpiece', rating)
@@ -220,6 +563,15 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   })
 
   const raidId = await db.collection('raids').add(entry)
+
+  raidActive[raidId.id] = {
+    boss: boss.species as P.BadgeId,
+    rating,
+    reason: 'Created raid'
+  }
+
+  // Update
+  await hostDoc.ref.update({ raidActive })
 
   return {
     raidId: raidId.id,
@@ -302,7 +654,7 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
   // Reselect boss
   const {boss, locationWeather} = raid
   // Get player current location
-  const hostData = user.data() as UserDoc
+  const hostData = user.data() as Users.Doc
   const hostLocation = hostData.location || 'US-MTV'
   const location = await getLocation(hostLocation)
   location.forecast = locationWeather // Static weather
@@ -342,12 +694,18 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
   Object.keys(raid.players).forEach(key => {
     raid.players[key].ready = false
   })
+
   // Update raid
   await db.collection('raids').doc(raidId).update({
     boss: newboss.species,
     players: raid.players,
     timestampLastUpdated: FieldValue.serverTimestamp()
   })
+
+  // Update active raids
+  const {raidActive} = hostData
+  raidActive[raidId].boss = newboss.species as P.BadgeId
+  await ref.update({ raidActive })
 
   if (raid.isPublic) {
     await db.runTransaction(async transaction => {
@@ -404,7 +762,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   }
 
   const userDoc = await db.collection('users').doc(userId).get()
-  const user = userDoc.data() as UserDoc
+  const user = userDoc.data() as Users.Doc
 
   if (species !== 'null' && conditionalBosses[raid.boss]) {
     // Check eligibility
@@ -523,7 +881,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
 
       // Raid pass
       const userDoc = await transaction.get(db.collection('users').doc(userId))
-      const user = userDoc.data() as UserDoc
+      const user = userDoc.data() as Users.Doc
       const {items, ldap, currentBadges} = user
 
       // Check items
@@ -554,10 +912,10 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       })()
 
       if (userId !== raid.host && !(userId in raid.players)) {
-        if (!('raidpass' in items)) {
+        if (!hasItem(user, 'raidpass')) {
           // This player has not even conceived of raid passes yet
           // Allow them to participate with backwards compat
-          items.raidpass = 5 - raidPrice // Give them some to start with
+          items['raidpass'] = 5 - raidPrice // Give them some to start with
         } else if (items.raidpass >= raidPrice) {
           items.raidpass -= raidPrice
         } else {
@@ -579,7 +937,17 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
         }
       }
 
-      await transaction.update(userDoc.ref, {items})
+      let {raidActive} = user
+      if (!raidActive) {
+        raidActive = {}
+      }
+      raidActive[raidId] = {
+        boss: raid.boss as P.BadgeId,
+        rating: raid.rating,
+        reason: 'Joined this raid',
+      }
+
+      await transaction.update(userDoc.ref, {items, raidActive})
       await transaction.update(raidDoc.ref, {
         'players': raid.players,
         playerList: Object.keys(raid.players),
@@ -595,68 +963,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
 })
 
 function buffRaidBoss(opponentPokemon, rating) {
-  switch (rating) {
-    case 1: {
-      opponentPokemon.totalHp *= 8
-      opponentPokemon.currentHp *= 8
-      opponentPokemon.attack *= 3.25
-      opponentPokemon.spAttack *= 3.25
-      opponentPokemon.defense *= 3.75
-      opponentPokemon.spDefense *= 3.75
-      opponentPokemon.speed *= 2
-      break;
-    }
-    case 2: {
-      opponentPokemon.totalHp *= 12.5
-      opponentPokemon.currentHp *= 12.5
-      opponentPokemon.attack *= 3.75
-      opponentPokemon.spAttack *= 3.75
-      opponentPokemon.defense *= 4.5
-      opponentPokemon.spDefense *= 4.5
-      opponentPokemon.speed *= 2.25
-      break;
-    }
-    case 3: {
-      opponentPokemon.totalHp *= 16
-      opponentPokemon.currentHp *= 16
-      opponentPokemon.attack *= 3.75
-      opponentPokemon.spAttack *= 3.75
-      opponentPokemon.defense *= 4.75
-      opponentPokemon.spDefense *= 4.75
-      opponentPokemon.speed *= 2.5
-      break;
-    }
-    case 4: {
-      opponentPokemon.totalHp *= 20
-      opponentPokemon.currentHp *= 20
-      opponentPokemon.attack *= 4
-      opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 5
-      opponentPokemon.spDefense *= 5
-      opponentPokemon.speed *= 2.75
-      break;
-    }
-    case 5: {
-      opponentPokemon.totalHp *= 24
-      opponentPokemon.currentHp *= 24
-      opponentPokemon.attack *= 4
-      opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 5.75
-      opponentPokemon.spDefense *= 5.75
-      opponentPokemon.speed *= 3
-      break;
-    }
-    case 6: {
-      opponentPokemon.totalHp *= 26
-      opponentPokemon.currentHp *= 26
-      opponentPokemon.attack *= 4
-      opponentPokemon.spAttack *= 4
-      opponentPokemon.defense *= 6.25
-      opponentPokemon.spDefense *= 6.25
-      opponentPokemon.speed *= 3
-      break;
-    }
-  }
+  raidBattleSettings[rating].buff(opponentPokemon)
 }
 
 async function matchup(players: string[], heldItems: string[], opponent: string, rating: number, location: Location): Promise<ExecuteLog> {
@@ -718,45 +1025,13 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
   buffRaidBoss(opponentPokemon, rating)
 
   const options: BattleOptions = {
-    opponentMoves: (() => {
-      // if (rating <= 2) return 2
-      if (rating <= 3) return 2
-      if (rating <= 4) return 3
-      if (rating === 5) return 4
-      return 5
-    })(),
+    opponentMoves: raidBattleSettings[rating].moves,
     startMsg: `A ${opponentPokemon.species} has appeared and lets out a loud cry! It is dramatically larger than it should be!`,
     lossMsg: `The ${opponentPokemon.species} was overwhelming!`,
     victoryMsg: `The ${opponentPokemon.species} was defeated! It reverted to normal size!`,
-    moveLogic: (turn, inTurn) => {
-      if (turn % 5 === 0 && inTurn === 0) {
-        const prob = Math.random()
-        if (prob < 0.8) {
-          return {...Movepool['Raid Protect']}
-        }
-      }
-      if (inTurn > 1) {
-        // Use a random support move
-        const prob = Math.random()
-        if (prob < 0.083) { // 1/12 chance, up to 1/4 a turn
-          return {...Movepool['Raid Sword']}
-        } else if (prob < 0.167) { // 1/12 chance, up to 1/4 a turn
-          return {...Movepool['Raid Shield']}
-        } else if (prob < 0.2) { // 1/30 chance, up to 1/10 a turn
-          return {...Movepool['Raid Heal']}
-        }
-      }
-      // Use default move logic
-      return undefined
-    },
-    targetingLogic: (turn, targets) => {
-      if (turn === 0) {
-        // Default on first turn
-        return targets[0]
-      }
-      // Otherwise choose a random target
-      return randomItem(targets)
-    }
+    moveLogic: raidBattleSettings[rating].moveLogic,
+    targetingLogic: raidBattleSettings[rating].targetingLogic,
+    pctLogs: {...raidBattleSettings[rating].pctLogs},
   }
   return execute(playerPokemon, [opponentPokemon], options, location)
 }
@@ -819,7 +1094,6 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       'You cannot start this raid')
   }
   const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
-  const timestampUpdated = raid.timestampLastUpdated as FirebaseFirestore.Timestamp
   if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
     await doc.ref.update({ state: EXPIRED })
     if (raid.isPublic) {
@@ -906,8 +1180,6 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       .map(key => raid.players[key].item),
   ]
 
-  const weather = raid.locationWeather
-
   // Run the battle
   console.log(`${raidId} - Preconditions complete`)
   const location = await getLocation(raid.location)
@@ -965,9 +1237,10 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       // Only remove items if the item has been consumed
       if (item === undefined) return;
       itemConsumePromises.push(db.runTransaction(async transaction => {
-        const user = await transaction.get(db.collection('users').doc(userId))
-        if (!user.exists) return Promise.resolve()
-        const {items} = user.data()
+        const userDoc = await transaction.get(db.collection('users').doc(userId))
+        if (!userDoc.exists) return Promise.resolve()
+        const user = userDoc.data() as Users.Doc
+        const {items} = user
         items[item]--
         const result = ['Unknown', 'Victory', 'Loss', 'Tie']
         const notify: Notification = {
@@ -976,8 +1249,15 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
           msg: `${Badge.toLabel(raid.boss)} completed - ${result[raid.result]}`,
           timestamp: Date.now()
         }
-        await transaction.update(user.ref, {
+        let {raidActive} = user
+        if (!raidActive) {
+          raidActive = {}
+        } else {
+          delete raidActive[raidId]
+        }
+        await transaction.update(userDoc.ref, {
           items,
+          raidActive,
           notifications: FieldValue.arrayUnion(notify)
         })
       }))
@@ -1110,7 +1390,7 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
 
     const userRef = await transaction.get(db.collection('users').doc(userId))
     if (!userRef.exists) return Promise.resolve()
-    const user = userRef.data() as UserDoc
+    const user = userRef.data() as Users.Doc
     const {currentBadges, items} = user
     let {raidRecord} = user
     // Get prizes
@@ -1124,8 +1404,14 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
     }
     console.log('Player', userId, 'claims', prizesToAllocate, raidId)
     // Player then captures the Pokémon
-    currentBadges.push(boss)
-    await transaction.update(userRef.ref, { currentBadges, items })
+    currentBadges.push(boss as P.BadgeId)
+    let {raidActive} = user
+    if (!raidActive) {
+      raidActive = {}
+    } else {
+      delete raidActive[raidId]
+    }
+    await transaction.update(userRef.ref, { currentBadges, items, raidActive })
     // Mark that the prize has been given to prevent duplicate awards
     if (claimUsers) {
       const updatedClaimUsers = claimUsers.filter(id => id !== userId)
@@ -1174,26 +1460,27 @@ exports.raid_tank = functions.https.onCall(async (data, context) => {
   })
 })
 
+/**
+ * This can now be pulled in directly through Users.Doc.raidActive
+ * @deprecated
+ */
 exports.raid_list = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   // Do a list query with the smallest number of document reads
   const raids = []
-  // A list of raids that have not finished
-  const unfinishedDocs = await db.collection('raids')
-    .where('state', '==', CREATED)
-    .where('playerList', 'array-contains', userId)
-    .where('timestamp', '>', new Date(Date.now() - EXPIRY_TIME))
-    .limit(5)
-    .get()
-  unfinishedDocs.docs.forEach(doc => {
-    const {boss, rating} = doc.data() as DbRaid
-    raids.push({
-      id: doc.id,
-      boss,
-      rating,
-      reason: 'Not started'
+  const userDoc = await db.collection('users').doc(userId).get()
+  const user = userDoc.data() as Users.Doc
+  const {raidActive} = user
+  if (raidActive) {
+    Object.entries(raidActive).forEach(([key, value]) => {
+      raids.push({
+        id: key,
+        boss: value.boss,
+        rating: value.rating,
+        reason: value.reason
+      })
     })
-  })
+  }
   // A list of raids that need to be claimed
   const toClaimDocs = await db.collection('raids')
     .where('state', '==', COMPLETED)

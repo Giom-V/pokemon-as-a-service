@@ -299,7 +299,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
 
   const target = (() => {
     if (options && options.targetingLogic) {
-      return options.targetingLogic(turnCount, validTargets)
+      return options.targetingLogic(caster, turnCount, validTargets)
     }
     return validTargets[0]
   })()
@@ -307,7 +307,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
   const move: Move = (() => {
     // Custom move logic for opponents
     if (options?.moveLogic && prefix === 'Opposing') {
-      const logicalMove = options.moveLogic(turnCount, inTurnCount)
+      const logicalMove = options.moveLogic(caster, turnCount, inTurnCount)
       if (logicalMove) {
         // Otherwise use the default move logic
         return logicalMove
@@ -493,7 +493,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
       })
     } else if (opponents.indexOf(caster) === 0) {
       if (options && options.opponentMoves) {
-        for (let i = 0; i < options.opponentMoves; i++) {
+        for (let i = 0; i < options.opponentMoves(caster); i++) {
           const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, i, field, options)) as MoveSelection
           caster['prefix'] = 'Opposing'
           target['field'] = field
@@ -621,6 +621,15 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
     field.sides.Opposing.tailwind--
   }
 
+  if (options?.pctLogs) {
+    const pctCondition = options.pctLogs[0][0]
+    const pctOppo = opponents[0].currentHp / opponents[0].totalHp
+    if (pctOppo < pctCondition) {
+      log.add(options.pctLogs[0][1] as string)
+      options.pctLogs.shift() // Pop this message from queue
+    }
+  }
+
   console.log('Turn ends')
 
   return log
@@ -639,12 +648,13 @@ export interface ExecuteLog extends Log {
 }
 
 export interface BattleOptions {
-  opponentMoves?: number
+  opponentMoves?: (self: Pokemon) => number
   startMsg?: string
   lossMsg?: string
   victoryMsg?: string
-  targetingLogic?: (turnCount: number, targets: Pokemon[]) => Pokemon
-  moveLogic?: (turnCount: number, inTurnCount: number) => Move | undefined
+  targetingLogic?: (self: Pokemon, turnCount: number, targets: Pokemon[]) => Pokemon
+  moveLogic?: (self: Pokemon, turnCount: number, inTurnCount: number) => Move | undefined
+  pctLogs: Array<Array<number | string>>
 }
 
 const MATCH_MAX_LENGTH = 30

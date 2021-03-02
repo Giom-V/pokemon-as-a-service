@@ -93,6 +93,16 @@ class BattleRaids extends PolymerElement {
           display: none;
         }
 
+        .raidPlayer {
+          width: 40px;
+          display: inline-grid;
+        }
+
+        .mine {
+          background-color: #999;
+          border: solid 1px red;
+        }
+
         :host(.complete) #join,
         :host(.complete) #results
         {
@@ -493,11 +503,20 @@ class BattleRaids extends PolymerElement {
         <br><br>
         <div id="results-table">
         <template is="dom-repeat" items="{{playerArray}}">
-          <div style="width: 40px; display: inline-grid;">
-          <hp-bar hp="{{item.hp}}" class="secret"></hp-bar><br>
-          <img class="battler" src="{{item.speciesImg}}"
-            title="{{item.species}}" alt="{{item.species}}" />
-          </div>
+          <template is="dom-if" if="{{item.mine}}">
+            <div class="raidPlayer mine">
+              <hp-bar hp="{{item.hp}}" class="secret"></hp-bar><br>
+              <img class="battler" src="{{item.speciesImg}}"
+                title="{{item.species}}" alt="{{item.species}}" />
+            </div>
+          </template>
+          <template is="dom-if" if="{{!item.mine}}">
+            <div class="raidPlayer">
+              <hp-bar hp="{{item.hp}}" class="secret"></hp-bar><br>
+              <img class="battler" src="{{item.speciesImg}}"
+                title="{{item.species}}" alt="{{item.species}}" />
+            </div>
+          </template>
         </template>
         </div>
         <br>
@@ -810,7 +829,8 @@ class BattleRaids extends PolymerElement {
           key: players[i],
           ...data.players[players[i]],
           speciesImg: Sprite.pkmn(data.players[players[i]].species),
-          hp: data.matchState.playerHps[i]
+          hp: data.matchState.playerHps[i],
+          mine: players[i] === firebase.auth().getUid(),
         }))
         if (data.result === 1 && data.players[firebase.auth().getUid()]) {
           this.$['match-spoiler'].innerText =

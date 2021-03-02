@@ -5,6 +5,155 @@ import { BadgeId } from "./type-pokemon"
 
 export type UserItems = {[key in ItemId]?: number}
 
+export namespace Users {
+  export interface Doc {
+    /**
+     * Player battle record X-wins-losses-ties.
+     * @deprecated
+     */
+    battleBoxRecord?: number[]
+    /**
+     * Player battle record X-wins-losses-ties.
+     */
+    battleStadiumRecord?: number[]
+    /**
+     * Array of captured Pokemon.
+     */
+    currentBadges: BadgeId[]
+    /**
+     * Map of obtained items and their count.
+     */
+    items: Record<ItemId, number>,
+    /**
+     * Array of eggs currently being handled.
+     */
+    eggs: EggDoc[]
+    /**
+     * Array of active hidden items the user has fonud.
+     */
+    hiddenItemsFound: string[]
+    /**
+     * Basically set when the player starts.
+     */
+    lastPokeball: Date | number
+    /**
+     * Last timestamp the user created a raid.
+     */
+    lastRaidDate?: number
+    /**
+     * Player raid record X-wins-losses-ties.
+     */
+    raidRecord?: number[]
+    /**
+     * Map of raids relevant to the user right now.
+     */
+    raidActive?: Record<string, {
+      boss: BadgeId,
+      rating: number,
+      reason: string,
+    }>
+    /**
+     * Timestamp of last time battle was conducted.
+     */
+    lastBattleStadiumDate?: number
+    /**
+     * Timestamp of last time daycare was used.
+     */
+    lastDayCareDate?: number
+    /**
+     * The location ID the player is currently at.
+     */
+    location?: string
+    /**
+     * Player LDAP (@google.com)
+     */
+    ldap: string
+    /**
+     * Count of registered Pokemon in Pokedex per-region
+     */
+    pokedex?: {
+      kanto: number
+      johto: number
+      hoenn: number
+      sinnoh: number
+      unova: number
+      kalos: number
+      alola: number
+      lost: number
+      galar: number
+    }
+    /**
+     * @deprecated
+     */
+    releasedBadges?: string[] // Deprecated
+    /**
+     * @deprecated
+     */
+    releasedTimes?: number[] // Deprecated
+    /**
+     * Game settings
+     */
+    settings?: {
+      /**
+       * Sort by Pokedex number instead of catch order.
+       */
+      pokeindex: boolean
+      /**
+       * Enables mystery gift.
+       */
+      union: boolean
+      /**
+       * Turn off realtime updates on client.
+       */
+      disableRealtime: boolean
+      /**
+       * Do not sync badges to Teams page.
+       */
+      disableSyncTeams: boolean
+    }
+    /**
+     * Record of current research tasks and their progress.
+     */
+    researchCurrent?: Record<string, number>
+    /**
+     * Count of research tasks completed.
+     */
+    researchCompleted?: number
+    /**
+     * Timestamp of the last time research was claimed.
+     */
+    researchLastClaim?: number
+    /**
+     * Count of trainers the player has traded with in prviate trades.
+     */
+    trainersTraded?: number
+    /**
+     * Active notifications for player
+     */
+    notifications?: Notification[]
+    // Berry Farming
+    /**
+     * Total number of berries planted.
+     */
+    berryGrown?: number
+    /**
+     * Total number of plots upgrades owned.
+     */
+    berryPlots?: number
+    /**
+     * Array of active berry plots.
+     */
+    berryPlanted?: BerryPlot[]
+    /**
+     * A counter of strikes this account has accumulated for bad behavior.
+     */
+    strikes?: number
+  }
+}
+
+/**
+ * @deprecated Use `Users.Doc`
+ */
 export interface UserDoc {
   battleBoxRecord?: number[] // Deprecated
   battleStadiumRecord?: number[]
