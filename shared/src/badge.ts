@@ -36,6 +36,7 @@ export function Pokemon(id: BadgeId, other: PokemonParts) {
   pkmn.gender = other.gender
   pkmn.variant = other.var
   pkmn.shiny = other.shiny
+  pkmn.form = other.form
   return Badge.toString(pkmn)
 }
 
