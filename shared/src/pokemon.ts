@@ -18,13 +18,16 @@ export const get = (id: string) => {
   const simpleId = Badge.toSimpleString(id.trim())
   const lookupId = `${simpleId}-${badge.form}`
   const baseDoc = (() => {
-    if (!(lookupId in datastore)) {
-      if (!(simpleId in datastore)) {
-        return undefined
+    if (!(id in datastore)) {
+      if (!(lookupId in datastore)) {
+        if (!(simpleId in datastore)) {
+          return undefined
+        }
+        return {...datastore[simpleId]}
       }
-      return {...datastore[simpleId]}
+      return {...datastore[lookupId]}
     }
-    return {...datastore[lookupId]}
+    return {...datastore[id]}
   })()
   if (!baseDoc) return undefined
   // Now we are guaranteeing baseDoc.move is an array

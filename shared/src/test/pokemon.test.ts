@@ -1,4 +1,5 @@
 import test from 'ava'
+import { Pokemon } from '../badge'
 import * as Pkmn from '../pokemon'
 import * as P from '../type-pokemon'
 
@@ -35,7 +36,7 @@ test('Support moves go into secondary slot', t => {
   t.deepEqual(weezing1.moveSupport, ['Will-O-Wisp'])
 })
 
-test('Support moves that are status', t => {
+test.skip('Support moves that are status', t => {
   const latias1 = Pkmn.get(`${P.Latias}-var1`)
   t.deepEqual(latias1.move, ['Dragon Breath', 'Mist Ball', 'Energy Ball'])
   t.deepEqual(latias1.moveSupport, ['Calm Mind'])
@@ -50,4 +51,13 @@ test('Support moves that are status', t => {
 test('var0 get novel moves', t => {
   const butterfree0 = Pkmn.get(`${P.Butterfree}-var0`)
   t.deepEqual(butterfree0.move, ['Bug Buzz', 'Wing Attack', 'Electroweb', 'Confusion'])
+})
+
+test('Burmy getter', t => {
+  const burmyMale = Pkmn.get(Pokemon(P.Burmy, {gender: 'male'}))
+  t.is(burmyMale.levelTo, P.Mothim)
+
+  t.log(Pokemon(P.Burmy, {gender: 'female', form: 'sandy'}))
+  const burmyFemale = Pkmn.get(Pokemon(P.Burmy, {gender: 'female', form: 'sandy'}))
+  t.is(burmyFemale.levelTo, Pokemon(P.Wormadam_Sandy, {form: 'sandy'}))
 })
