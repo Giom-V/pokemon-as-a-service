@@ -4,7 +4,7 @@ import { getTradeHistory } from './gts';
 import { Badge } from './badge';
 import { getDayCareHistory } from './day-care';
 import { UserDoc } from './db-types';
-import { POKEDOLL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE } from './quests';
+import { POKEDOLL, SHINY_CHARM, POKEDEX_QUESTS, PokedexQuest } from './quests';
 import { genAdventureLog, ItemEntry } from './items';
 import { Globe } from './locations-list';
 import { clear, readPokedex } from './adventure-log';
@@ -374,31 +374,17 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
         console.log(`Removed a shiny charm from ${ldap}@ ${userId}`)
       }
 
-      // Catch Charm Check RBY -> GSC
-      if (kanto.length >= 60 && !hiddenItemsFound.includes(CATCH_CHARM_RBY)) {
-        hiddenItemsFound.push(CATCH_CHARM_RBY)
-        console.log(`Gave a RED catch charm to ${ldap}@ ${userId}`)
-      } else if (kanto.length < 60 && hiddenItemsFound.includes(CATCH_CHARM_RBY)) {
-        hiddenItemsFound.splice(hiddenItemsFound.indexOf(CATCH_CHARM_RBY), 1)
-        console.log(`Removed a RED catch charm from ${ldap}@ ${userId}`)
-      }
-
-      // Catch Charm Check GSC -> RSE
-      if (johto.length >= 40 && !hiddenItemsFound.includes(CATCH_CHARM_GSC)) {
-        hiddenItemsFound.push(CATCH_CHARM_GSC)
-        console.log(`Gave a GSC catch charm to ${ldap}@ ${userId}`)
-      } else if (johto.length < 40 && hiddenItemsFound.includes(CATCH_CHARM_GSC)) {
-        hiddenItemsFound.splice(hiddenItemsFound.indexOf(CATCH_CHARM_GSC), 1)
-        console.log(`Removed a GSC catch charm from ${ldap}@ ${userId}`)
-      }
-
-      // Catch Charm Check RSE -> DPPt
-      if (hoenn.length >= 54 && !hiddenItemsFound.includes(CATCH_CHARM_RSE)) {
-        hiddenItemsFound.push(CATCH_CHARM_RSE)
-        console.log(`Gave a RSE catch charm to ${ldap}@ ${userId}`)
-      } else if (hoenn.length < 54 && hiddenItemsFound.includes(CATCH_CHARM_RSE)) {
-        hiddenItemsFound.splice(hiddenItemsFound.indexOf(CATCH_CHARM_RSE), 1)
-        console.log(`Removed a RSE catch charm from ${ldap}@ ${userId}`)
+      for (let i = 0; i < POKEDEX_QUESTS.length - 1; i++) {
+        // For each Catch Charm (but not Shiny Charm)
+        const pokedexQuest = POKEDEX_QUESTS[i] as PokedexQuest
+        const count = Array.from(pokemonSet[pokedexQuest.region]).length
+        if (count >= pokedexQuest.count && !hiddenItemsFound.includes(pokedexQuest.docId)) {
+          hiddenItemsFound.push(pokedexQuest.docId)
+          console.log(`Gave a ${pokedexQuest.shorthand} catch charm to ${ldap}@ ${userId}`)
+        } else if (count < pokedexQuest.count && hiddenItemsFound.includes(pokedexQuest.docId)) {
+          hiddenItemsFound.splice(hiddenItemsFound.indexOf(pokedexQuest.docId), 1)
+          console.log(`Removed a ${pokedexQuest.shorthand} catch charm from ${ldap}@ ${userId}`)
+        }
       }
 
       // Update DB
