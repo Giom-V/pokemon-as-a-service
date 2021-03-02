@@ -4,11 +4,9 @@ import { ItemId } from './type-item';
 import { MoveTypeMap } from './type-move-meta';
 import { ITEMS } from './items-list';
 
-export const DOWSING_MCHN = 'https://firebasestorage.googleapis.com/v0/b/' +
-  'pokemon-of-the-week.appspot.com/o/Key_Dowsing_MCHN_Sprite.png?alt=media'
+export const DOWSING_MCHN = '/images/sprites/potw-dowsing.png'
 
-export const EGG = 'https://firebasestorage.googleapis.com/v0/b/' +
-  'pokemon-of-the-week.appspot.com/o/badges%2Fpotw-egg-g2.png?alt=media'
+export const EGG = '/images/sprites/potw-egg-g2.png'
 
 const publicItems = [
   'dawnstone'
