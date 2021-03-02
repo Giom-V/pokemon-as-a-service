@@ -1671,7 +1671,7 @@ export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
 
 export const SHINY_RATE = (hiddenItemsFound: string[]) => {
   if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/256
+    return 3/1024
   }
-  return 1/256
+  return 1/1024
 }
