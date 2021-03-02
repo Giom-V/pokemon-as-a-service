@@ -81,7 +81,6 @@ function processTarget(target: BadgeId) {
 exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) => {
   const userId = context.auth.uid
   const {item, target, hours} = data
-  const simpleTarget = processTarget(target)
   console.log(`Use ${item} on ${target} at ${hours} hours`)
 
   if (!item) {
@@ -123,7 +122,7 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
     }
 
     currentBadges[res.index] = res.output
-    if (res.others.length) {
+    if (res.others?.length) {
       currentBadges.push(...res.others)
       // TODO make this better
       items.pokeball--
