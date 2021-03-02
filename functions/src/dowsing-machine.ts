@@ -164,25 +164,6 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
   })
 }
 
-export const LEGENDARY_QUESTS = {
-  [L.MEWTWO]: L.Mewtwo,
-  [L.MEW]: L.Mew,
-  [L.LUGIA]: L.captureLugia,
-  [L.HO_OH]: L.captureHoOh,
-  [L.GS_BALL]: L.captureCelebi,
-  [L.REGIROCK]: L.captureRegirock,
-  [L.REGICE]: L.captureRegice,
-  [L.REGISTEEL]: L.captureRegisteel,
-  [L.KYOGRE]: L.captureKyogre,
-  [L.GROUDON]: L.captureGroudon,
-  [L.RAYQUAZA]: L.captureRayquaza,
-  [L.JIRACHI]: L.captureJirachi,
-  [L.DEOXYS]: L.captureDeoxys,
-  [L.DEOXYS_ATK]: L.captureDeoxysAtk,
-  [L.DEOXYS_DEF]: L.captureDeoxysDef,
-  [L.DEOXYS_SPE]: L.captureDeoxysSpe,
-}
-
 const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: string) => {
   // Check if the user has already gotten this Pokémon
   const userRef = db.collection('users').doc(userId)
@@ -235,8 +216,9 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
 
     // Conditional capture
-    if (hiddenItem in LEGENDARY_QUESTS) {
-      const {hints} = LEGENDARY_QUESTS[hiddenItem] as L.LegendaryQuest
+    const isLegendaryQuest = Q.LEGENDARY_ITEM_QUESTS.find(q => q.docId === hiddenItem)
+    if (isLegendaryQuest) {
+      const {hints} = isLegendaryQuest.quest
       for (const hint of hints) {
         const hintCompleted = await hint.completed(questArgs)
         if (!hintCompleted) {
