@@ -39,7 +39,11 @@ export const TYPE_RSE_BERRY: ItemId[] = [
 export const TYPE_ELEMENTAL_BERRY: ItemId[] = [
   'occa', 'passho', 'wacan', 'rindo', 'yache', 'chople', 'kebia', 'shuca',
   'coba', 'payapa', 'tanga', 'charti', 'kasib', 'haban', 'colbur',
-  'growthmulch', 'dampmulch', 'stablemulch', 'gooeymulch',
+  'growthmulch', 'dampmulch', 'stablemulch', 'gooeymulch', 'amazemulch',
+]
+
+export const TYPE_PINCH_BERRY: ItemId[] = [
+  'liechi', 'ganlon', 'salac', 'petaya',
 ]
 
 export const TYPE_DPPT_HOLD: ItemId[] = [
@@ -96,7 +100,8 @@ export const TRS_RSE: ItemId[] = [
 
 export const TRS_DPPt: ItemId[] = [
   'tr-Nasty Plot', 'tr-Embargo', 'tr-Defog', 'tr-Rock Polish', 'tr-Acupressure',
-  'tr-Power Trick', 'tr-Power Swap', 'tr-Guard Swap', 'tr-Switcheroo'
+  'tr-Power Trick', 'tr-Power Swap', 'tr-Guard Swap', 'tr-Switcheroo',
+  'tr-Trick Room', 'tr-Tailwind',
 ]
 
 export const TREASURE: ItemId[] = [
@@ -115,7 +120,7 @@ export const RAIDS_2: ItemId[] = [
 export const DPP_EVOS: ItemId[] = [
   'reapercloth', 'tm-Rollout', 'tr-Mimic', 'tm-Double Hit', 'tm-Ancient Power',
   'razorclaw', 'razorfang', 'duskstone', 'shinystone', 'ovalstone', 'electirizer',
-  'protector', 'dubiousdisc', 'magmarizer',
+  'protector', 'dubiousdisc', 'magmarizer', 'dawnstone',
 ]
 
 function winTier(tier: number) {
@@ -192,9 +197,17 @@ export const PRIZE_TIERS = [{
     'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
     ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD]
 }, {
-  wins: winTier(11),
+  wins: winTier(12),
   items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
     ...TYPE_RSE_BERRY,
     'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
-    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD, ...TYPE_ELEMENTAL_BERRY]
+    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD,
+    ...TYPE_ELEMENTAL_BERRY]
+}, {
+  wins: winTier(13),
+  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
+    ...TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
+    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD,
+    ...TYPE_ELEMENTAL_BERRY, ...TYPE_PINCH_BERRY]
 }]
