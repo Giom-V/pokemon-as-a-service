@@ -255,6 +255,14 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
         )
       }
     }
+    if (location.terrain === 'Tropical') {
+      if (sinnoh) {
+        list.push(P.Buneary, P.Buneary, 
+          Pokemon(P.Burmy_Male, {form: 'sandy'}),
+          P.Burmy_Sandy_Female
+        )
+      }
+    }
     if (location.terrain === 'Urban') {
       list.push('potw-088', 'potw-088') // Grimer
       if (hoenn) {
