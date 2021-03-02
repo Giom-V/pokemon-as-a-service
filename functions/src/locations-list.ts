@@ -1013,6 +1013,22 @@ export const Globe: {[locId: string]: Location} = {
     weatherAutumn:{"Fog":0.1,"Heat Wave":0.01,"Rain":0.15,"Thunderstorm":0.05,"Cloudy":0.15},
     weatherWinter:{"Fog":0.1,"Rain":0.2,"Cloudy":0.15,"Snow":0.01},
   },
+  'US-CMH': {
+    label: 'Columbus', region: 'North America', terrain: 'Forest',
+    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
+    weatherSpring: {'Cloudy': 0.1, 'Heat Wave': 0.01, Rain: 0.1, Thunderstorm: 0.05, Snow: 0.01},
+    weatherSummer: {Cloudy: 0.1, 'Heat Wave': 0.075, Rain: 0.05, Thunderstorm: 0.125},
+    weatherAutumn: {Cloudy: 0.1, 'Heat Wave': 0.025, Rain: 0.075, Thunderstorm: 0.075, Snow: 0.01},
+    weatherWinter: {Cloudy: 0.1, Rain: 0.05, Snow: 0.1, 'Diamond Dust': 0.005},
+  },
+  'US-CMH-NBY': {
+    label: 'New Albany', region: 'North America', terrain: 'Forest',
+    hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
+    weatherSpring: {'Cloudy': 0.1, 'Heat Wave': 0.01, Rain: 0.1, Thunderstorm: 0.05, Snow: 0.01},
+    weatherSummer: {Cloudy: 0.1, 'Heat Wave': 0.075, Rain: 0.05, Thunderstorm: 0.125},
+    weatherAutumn: {Cloudy: 0.1, 'Heat Wave': 0.025, Rain: 0.075, Thunderstorm: 0.075, Snow: 0.01},
+    weatherWinter: {Cloudy: 0.1, Rain: 0.05, Snow: 0.1, 'Diamond Dust': 0.005},
+  },
   'US-DAL': {
     label:"Dallas", region:"North America", terrain:"Urban",
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',

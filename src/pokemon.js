@@ -10,13 +10,16 @@ export const get = (id) => {
     const simpleId = Badge.toSimpleString(id.trim());
     const lookupId = `${simpleId}-${badge.form}`;
     const baseDoc = (() => {
-        if (!(lookupId in datastore)) {
-            if (!(simpleId in datastore)) {
-                return undefined;
+        if (!(id in datastore)) {
+            if (!(lookupId in datastore)) {
+                if (!(simpleId in datastore)) {
+                    return undefined;
+                }
+                return Object.assign({}, datastore[simpleId]);
             }
-            return Object.assign({}, datastore[simpleId]);
+            return Object.assign({}, datastore[lookupId]);
         }
-        return Object.assign({}, datastore[lookupId]);
+        return Object.assign({}, datastore[id]);
     })();
     if (!baseDoc)
         return undefined;

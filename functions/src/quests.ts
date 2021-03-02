@@ -26,6 +26,12 @@ export interface Quest {
     'Xv1vMdFBFFqitJNgmPrU' | 'vJHZReab8dpsCgz6ixJy'
 }
 
+export interface PokedexQuest extends Quest {
+  count: number
+  region: string
+  shorthand: string
+}
+
 export interface GlobalQuest extends Quest {
   count: number
   dbKey: string
@@ -214,27 +220,33 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['ou have encountered an egg on the beach.']
 }]
 
-export const POKEDEX_QUESTS: Quest[] = [{
+const CATCH_QUESTS: PokedexQuest[] = [{
   docId: CATCH_CHARM_RBY,
   badge: 'potw-item-catchingcharm-rby',
   title: 'Kanto Catching Charm',
+  count: 60, region: 'kanto', shorthand: 'rby',
   hint: ['Professor Oak will award you this charm when you catch 60 or more Pokémon from Kanto.'],
 }, {
   docId: CATCH_CHARM_GSC,
   badge: 'potw-item-catchingcharm-gsc',
   title: 'Johto Catching Charm',
+  count: 40, region: 'johto', shorthand: 'gsc',
   hint: ['Professor Elm will award you this charm when you catch 40 or more Pokémon from Johto.']
 }, {
   docId: CATCH_CHARM_RSE,
   badge: 'potw-item-catchingcharm-rse',
   title: 'Hoenn Catching Charm',
+  count: 54, region: 'hoenn', shorthand: 'rse',
   hint: ['Professor Birch will award you this charm when you catch 54 or more Pokémon from Hoenn.']
 }, {
   docId: CATCH_CHARM_DPPT,
   badge: 'potw-item-catchingcharm-dppt',
   title: 'Sinnoh Catching Charm',
+  count: 43, region: 'sinnoh', shorthand: 'dppt',
   hint: ['Professor Rowan will award you this charm when you catch 43 or more Pokémon from Sinnoh.']
-}, {
+}]
+
+export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
   docId: SHINY_CHARM,
   badge: 'potw-item-shinycharm',
   title: 'Shiny Charm',
@@ -243,13 +255,13 @@ export const POKEDEX_QUESTS: Quest[] = [{
 
 export const GLOBAL_QUEST_DATE = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 11 && // December (11)
-    legendaryDate.getUTCDate() === 2 // December 2nd
+  return legendaryDate.getUTCMonth() === 2 && // March (2)
+    legendaryDate.getUTCDate() === 3 // March 3nd
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyRegirock',
   badge: 'potw-377-shiny',
   boss: 'potw-377-shiny-var1' as P.BadgeId,

@@ -2,13 +2,15 @@ import { Badge } from './badge';
 import { BadgeId } from './type-pokemon';
 import { ItemId } from './type-item';
 import { MoveTypeMap } from './type-move-meta';
+import { ITEMS } from './items-list';
 
-export const DOWSING_MCHN = 'https://firebasestorage.googleapis.com/v0/b/' +
-  'pokemon-of-the-week.appspot.com/o/Key_Dowsing_MCHN_Sprite.png?alt=media'
+export const DOWSING_MCHN = '/images/sprites/potw-dowsing.png'
 
-export const EGG = 'https://firebasestorage.googleapis.com/v0/b/' +
-  'pokemon-of-the-week.appspot.com/o/badges%2Fpotw-egg-g2.png?alt=media'
+export const EGG = '/images/sprites/potw-egg-g2.png'
 
+const publicItems = [
+  'dawnstone'
+]
 export function item(item: ItemId): string {
   if (item?.startsWith('tm-')) {
     // Lookup type
@@ -20,7 +22,7 @@ export function item(item: ItemId): string {
     }
     const {type} = MoveTypeMap[item.substr(3)]
     // Should load from hosting
-    return `/images/sprites/potw-item-tm-${type}.png`
+    return `/images/sprites/items/potw-item-tm-${type}.png`
   }
   if (item?.startsWith('tr-')) {
     // Lookup type
@@ -32,7 +34,13 @@ export function item(item: ItemId): string {
     }
     const {type} = MoveTypeMap[item.substr(3)]
     // Should load from hosting
-    return `/images/sprites/potw-item-tr-${type}.png`
+    return `/images/sprites/items/potw-item-tr-${type}.png`
+  }
+  if (publicItems.includes(item)) {
+    return `/images/sprites/items/potw-item-${item}.png`
+  }
+  if (ITEMS[item] && ITEMS[item].category === 'berry') {
+    return `/images/sprites/berries/${item}.png`
   }
   const sprite = item
   return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
@@ -40,7 +48,14 @@ export function item(item: ItemId): string {
 }
 
 export function pkmn(poke: BadgeId): string {
+  const badge = Badge.toBadge(poke)
   const sprite = Badge.toSprite(poke)
+  if (badge.id > 492) {
+    return `/images/sprites/pokemon/${sprite}.png`
+  }
+  if (badge.id === 327) {
+    return `/images/sprites/pokemon/${sprite}.png`
+  }
   return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
   `${sprite}.png?alt=media`
 }

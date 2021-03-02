@@ -192,6 +192,9 @@ export const sinnoh = {
             'Blizzard', 'Rain Dance', 'Iron Tail', 'Thunderbolt', 'Dig',
             'Shadow Ball', 'Shock Wave', 'Charge Beam', 'Thunder Wave',
             'Fury Cutter', 'Icy Wind', 'Mud-Slap', 'Quick Attack',
+        ],
+        novelMoves: [[],
+            ['Thunderbolt', 'Amnesia'],
         ]
     },
     'potw-400': {
@@ -207,6 +210,9 @@ export const sinnoh = {
             'Blizzard', 'Rain Dance', 'Iron Tail', 'Thunderbolt', 'Dig',
             'Shadow Ball', 'Shock Wave', 'Charge Beam', 'Thunder Wave',
             'Fury Cutter', 'Icy Wind', 'Mud-Slap', 'Quick Attack', 'Water Pulse',
+        ],
+        novelMoves: [[],
+            ['Thunderbolt', 'Amnesia'],
         ]
     },
     'potw-401': {
@@ -219,6 +225,9 @@ export const sinnoh = {
         hp: 37, attack: 25, defense: 41, spAttack: 25, spDefense: 41, speed: 25,
         move: ['Bug Bite'],
         moveTMs: ['Bide', 'Mud-Slap', 'Snore', 'Endeavor', 'String Shot'],
+        novelMoves: [[],
+            ['Struggle Bug', 'Endeavor'],
+        ]
     },
     'potw-402': {
         species: 'Kricketune',
@@ -232,6 +241,9 @@ export const sinnoh = {
             'Bide', 'Mud-Slap', 'Snore', 'Endeavor', 'String Shot', 'Fury Cutter',
             'Screech', 'Sunny Day', 'Rain Dance', 'Swords Dance', 'Knock Off',
         ],
+        novelMoves: [[],
+            ['Night Slash', 'Focus Energy']
+        ]
     },
     'potw-403': {
         species: 'Shinx',
@@ -331,7 +343,7 @@ export const sinnoh = {
         pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
         eggBase: 'potw-412', eggGroup: 'Bug',
         forms: ['plant', 'sandy', 'trash'],
-        levelAt: 20, levelTo: 'potw-413-plant',
+        levelAt: 20, levelTo: 'potw-414',
         hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
         move: ['Bug Bite'],
         moveTMs: ['Protect', 'Snore', 'String Shot'],
@@ -379,6 +391,19 @@ export const sinnoh = {
         hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
         move: ['Bug Bite'],
         moveTMs: ['Protect', 'Snore', 'String Shot'],
+    },
+    'potw-413': {
+        species: 'Wormadam',
+        type1: 'Bug', type2: 'Grass',
+        pokedex: `When BURMY evolved, its cloak became a part of this Pokémon's body. The cloak is never shed.`,
+        eggBase: 'potw-412', eggGroup: 'Bug',
+        hp: 60, attack: 59, defense: 85, spAttack: 79, spDefense: 105, speed: 36,
+        move: ['Signal Beam', 'Leaf Storm'],
+        moveTMs: [...generalTms, 'Hyper Beam', 'Giga Impact',
+            'Leaf Storm', 'Sunny Day', 'Rain Dance', 'Mega Drain', 'Safeguard',
+            'Solar Beam', 'Shadow Ball', 'Dream Eater', 'Swagger', 'Endeavor',
+            'String Shot',
+        ]
     },
     'potw-413-plant': {
         species: 'Wormadam',
@@ -428,6 +453,43 @@ export const sinnoh = {
         moveTMs: [...generalTms, 'Hyper Beam', 'Giga Impact',
             'Sunny Day', 'Rain Dance', 'Mega Drain', 'Safeguard', 'Solar Beam',
             'Shadow Ball', 'Dream Eater', 'Swagger', 'Defog', 'Swift',
+            'Mud-Slap', 'String Shot',
+        ],
+    },
+    'potw-415': {
+        species: 'Combee',
+        gender: ['male', 'male', 'male', 'male', 'male', 'male', 'male', 'female'],
+        type1: 'Bug', type2: 'Flying',
+        pokedex: `A Pokémon formed by three others. It busily carries sweet floral honey to VESPIQUEN.`,
+        eggBase: 'potw-415', eggGroup: ['Bug'],
+        hp: 30, attack: 30, defense: 42, spAttack: 30, spDefense: 42, speed: 70,
+        move: ['Bug Bite', 'Gust'],
+        moveTMs: [
+            'Snore', 'Swift', 'Endeavor', 'Mud-Slap', 'String Shot',
+        ]
+    },
+    'potw-415-female': {
+        species: 'Combee',
+        type1: 'Bug', type2: 'Flying',
+        pokedex: `A Pokémon formed by three others. It busily carries sweet floral honey to VESPIQUEN.`,
+        eggBase: 'potw-415', eggGroup: ['Bug'],
+        levelAt: 21, levelTo: 'potw-416',
+        hp: 30, attack: 30, defense: 42, spAttack: 30, spDefense: 42, speed: 70,
+        move: ['Bug Bite', 'Gust'],
+        moveTMs: [
+            'Snore', 'Swift', 'Endeavor', 'Mud-Slap', 'String Shot',
+        ]
+    },
+    'potw-416': {
+        species: 'Vespiquen',
+        type1: 'Bug', type2: 'Flying',
+        pokedex: `Its abdomen is a honeycomb for grubs. It raises its grubs on honey collected by COMBEE.`,
+        eggBase: 'potw-415', eggGroup: ['Bug'],
+        hp: 70, attack: 80, defense: 102, spAttack: 80, spDefense: 102, speed: 40,
+        move: ['Attack Order', 'Air Cutter'],
+        moveTMs: [...generalTms,
+            'Confuse Ray', 'Fury Cutter', 'Sunny Day', 'Hyper Beam', 'Giga Impact',
+            'Rain Dance', 'Sludge', 'Aerial Ace', 'Defog', 'Swift', 'Endeavor',
             'Mud-Slap', 'String Shot',
         ],
     },
@@ -561,7 +623,10 @@ export const sinnoh = {
             'Will-O-Wisp', 'Embargo', 'Thunder Wave', 'Defog', 'Icy Wind',
             'Knock Off', 'Switcheroo', 'Swift', 'Mud-Slap', 'Rollout', 'Tailwind',
             'Hypnosis',
-        ]
+        ],
+        novelMoves: [[],
+            ['Hex', 'Thunderbolt', 'Amnesia']
+        ],
     },
     'potw-426': {
         species: 'Drifblim',
@@ -576,7 +641,10 @@ export const sinnoh = {
             'Will-O-Wisp', 'Embargo', 'Thunder Wave', 'Defog', 'Icy Wind',
             'Knock Off', 'Switcheroo', 'Swift', 'Mud-Slap', 'Rollout', 'Tailwind',
             'Hypnosis',
-        ]
+        ],
+        novelMoves: [[],
+            ['Hex', 'Thunderbolt', 'Amnesia']
+        ],
     },
     'potw-427': {
         species: 'Buneary',
@@ -713,6 +781,7 @@ export const sinnoh = {
         ],
         novelMoves: [[],
             ['Signal Beam'],
+            ['Uproar', 'Switcheroo']
         ],
     },
     'potw-434': {
@@ -912,7 +981,10 @@ export const sinnoh = {
             'Dragon Rage', 'Sandstorm', 'Dig', 'Sunny Day', 'Rain Dance', 'Earthquake',
             'Rock Tomb', 'Aerial Ace', 'Shadow Claw', 'Stone Edge', 'Rock Slide',
             'Draco Meteor', 'Fury Cutter', 'Swift', 'Mud-Slap', 'Scary Face', 'Double-Edge',
-        ]
+        ],
+        novelMoves: [[],
+            ['Dragon Claw', 'Rock Tomb', 'Sandstorm'],
+        ],
     },
     'potw-444': {
         species: 'Gabite', gender: ['male', 'female'],
@@ -926,7 +998,10 @@ export const sinnoh = {
             'Dragon Rage', 'Sandstorm', 'Dig', 'Sunny Day', 'Rain Dance', 'Earthquake',
             'Rock Tomb', 'Aerial Ace', 'Shadow Claw', 'Stone Edge', 'Rock Slide',
             'Draco Meteor', 'Fury Cutter', 'Swift', 'Mud-Slap', 'Scary Face', 'Double-Edge',
-        ]
+        ],
+        novelMoves: [[],
+            ['Dragon Claw', 'Rock Slide', 'Sandstorm'],
+        ],
     },
     'potw-445': {
         species: 'Garchomp', gender: ['male', 'female'],
@@ -940,7 +1015,10 @@ export const sinnoh = {
             'Rock Tomb', 'Aerial Ace', 'Shadow Claw', 'Stone Edge', 'Rock Slide',
             'Draco Meteor', 'Fury Cutter', 'Swift', 'Mud-Slap', 'Scary Face', 'Double-Edge',
             'Swords Dance',
-        ]
+        ],
+        novelMoves: [[],
+            ['Draco Meteor', 'Stone Edge', 'Sandstorm'],
+        ],
     },
     'potw-446': {
         species: 'Munchlax',
@@ -999,7 +1077,10 @@ export const sinnoh = {
             'Rock Tomb', 'Focus Blast', 'Shadow Claw', 'Swords Dance',
             'Rock Slide', 'Fury Cutter', 'Ice Punch', 'Thunder Punch',
             'Swift', 'Iron Defense', 'Mud-Slap', 'Agility',
-        ]
+        ],
+        novelMoves: [[],
+            ['Quick Attack', 'Bulk Up'],
+        ],
     },
     'potw-448': {
         species: 'Lucario',
@@ -1015,7 +1096,10 @@ export const sinnoh = {
             'Rock Slide', 'Fury Cutter', 'Ice Punch', 'Thunder Punch',
             'Swift', 'Iron Defense', 'Mud-Slap', 'Agility', 'Close Combat',
             'Water Pulse', 'Calm Mind', 'Shadow Ball', 'Flash Cannon',
-        ]
+        ],
+        novelMoves: [[],
+            ['Water Pulse', 'Swords Dance']
+        ],
     },
     'potw-449': {
         species: 'Hippopotas', gender: ['female', 'male'],
@@ -1497,6 +1581,27 @@ export const sinnoh = {
             ['Ice Beam']
         ],
     },
+    'potw-475': {
+        species: 'Gallade',
+        type1: 'Psychic', type2: 'Fighting',
+        pokedex: `A master of courtesy and swordsmanship, it fights using extending swords on its elbows.`,
+        eggBase: 'potw-280', eggGroup: 'Amorphous',
+        hp: 68, attack: 125, defense: 65, spAttack: 65, spDefense: 115, speed: 80,
+        move: ['Psycho Cut', 'Close Combat'],
+        moveTMs: [...finalTms,
+            'Fury Cutter', 'Swords Dance', 'Close Combat', 'Focus Punch', 'Calm Mind',
+            'Bulk Up', 'Sunny Day', 'Light Screen', 'Rain Dance', 'Safeguard',
+            'Thunderbolt', 'Earthquake', 'Shadow Ball', 'Brick Break', 'Shock Wave',
+            'Rock Tomb', 'Aerial Ace', 'Focus Blast', 'Charge Beam', 'Stone Edge',
+            'Thunder Wave', 'Rock Slide', 'Dream Eater', 'Trick Room', 'Fire Punch',
+            'Ice Punch', 'Knock Off', 'Switcheroo', 'Thunder Punch', 'Swift', 'Mud-Slap',
+            'Will-O-Wisp', 'Confuse Ray', 'Charm', 'Hypnosis', 'Icy Wind',
+        ],
+        novelMoves: [[],
+            ['Leaf Blade'],
+            ['Thunder Punch', 'Charm'],
+        ]
+    },
     'potw-476': {
         species: 'Probopass',
         type1: 'Rock', type2: 'Steel',
@@ -1527,6 +1632,24 @@ export const sinnoh = {
             'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Earthquake',
             'Shadow Ball', 'Mud-Slap', 'Icy Wind', 'Focus Punch', 'Dream Eater',
             'Giga Impact', 'Dark Pulse', 'Calm Mind', 'Sunny Day',
+        ]
+    },
+    'potw-478': {
+        species: 'Froslass',
+        type1: 'Ice', type2: 'Ghost',
+        pokedex: `It freezes foes with an icy breath nearly -60 degrees F. What seems to be its body is actually hollow.`,
+        eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'],
+        hp: 70, attack: 80, defense: 70, spAttack: 80, spDefense: 70, speed: 110,
+        move: ['Blizzard', 'Ominous Wind'],
+        moveTMs: [...finalTms,
+            'Icy Wind', 'Confuse Ray', 'Ominous Wind', 'Hail', 'Water Pulse',
+            'Light Screen', 'Rain Dance', 'Safeguard', 'Thunderbolt', 'Shadow Ball',
+            'Shock Wave', 'Embargo', 'Thunder Wave', 'Dream Eater', 'Ice Punch',
+            'Switcheroo', 'Mud-Slap', 'Rollout', 'Bide',
+        ],
+        novelMoves: [[],
+            ['Thunderbolt'],
+            ['Water Pulse', 'Hail'],
         ]
     },
     'potw-480': {

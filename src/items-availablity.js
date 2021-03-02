@@ -283,12 +283,10 @@ export const ItemAvailability = {
         ],
         pokemon: {
             [P.Snorunt]: {
-                // badge: P.Froslass
-                badge: P.Snorunt
+                badge: P.Froslass
             },
             [P.Kirlia]: {
-                // badge: P.Gallade,
-                badge: P.Kirlia,
+                badge: P.Gallade,
             }
         },
         usable: (target) => {

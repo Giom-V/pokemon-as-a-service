@@ -6,67 +6,59 @@ export const standardBosses = [
     [],
     /* 1-Star */
     [{
-            species: Pokemon(P.Chikorita, { var: 2 }),
+            species: Pokemon(P.Treecko, { var: 2 }),
         }, {
-            species: Pokemon(P.Cyndaquil, { var: 2 })
+            species: Pokemon(P.Torchic, { var: 2 })
         }, {
-            species: Pokemon(P.Totodile, { var: 2 })
+            species: Pokemon(P.Mudkip, { var: 2 })
         }, {
-            species: Pokemon(P.Pichu, { var: 1 })
+            species: Pokemon(P.Bidoof, { var: 1 })
         }, {
-            species: Pokemon(P.Pichu, { var: 2 })
+            species: Pokemon(P.Kricketot, { var: 2 })
         }],
     /* 2-Star */
     [{
-            species: Pokemon(P.Bayleef, { var: 2 })
+            species: Pokemon(P.Grovyle, { var: 2 })
         }, {
-            species: Pokemon(P.Quilava, { var: 2 })
+            species: Pokemon(P.Combusken, { var: 2 })
         }, {
-            species: Pokemon(P.Croconaw, { var: 2 })
+            species: Pokemon(P.Marshtomp, { var: 2 })
         }, {
             species: Pokemon(P.Lileep, { var: 1 })
         }, {
             species: Pokemon(P.Anorith, { var: 1 })
         }, {
-            species: `${P.Spinda}-g-var1`
+            species: Pokemon(P.Spinda, { var: 1, form: 'h' })
         }],
     /* 3-Star */
     [{
-            species: Pokemon(P.Typhlosion, { var: 2 })
+            species: Pokemon(P.Sceptile, { var: 2 })
         }, {
-            species: Pokemon(P.Meganium, { var: 2 })
+            species: Pokemon(P.Blaziken, { var: 2 })
         }, {
-            species: Pokemon(P.Feraligatr, { var: 2 })
+            species: Pokemon(P.Swampert, { var: 2 })
         }, {
             species: Pokemon(P.Cradily, { var: 1 })
         }, {
             species: Pokemon(P.Armaldo, { var: 1 })
         }, {
-            species: `${P.Spinda}-g-var1`
+            species: Pokemon(P.Spinda, { var: 1, form: 'h' })
         }],
     /* 4-Star */
     [{
-            species: Pokemon(P.Hitmonchan, { var: 2 })
+            species: Pokemon(P.Garchomp, { var: 1 })
         }, {
-            species: Pokemon(P.Hitmonlee, { var: 2 })
+            species: Pokemon(P.Lucario, { var: 1 })
         }, {
-            species: Pokemon(P.Hitmontop, { var: 2 })
-        }, {
-            species: Pokemon(P.Hariyama, { var: 2 })
+            species: Pokemon(P.Drifblim, { var: 1 })
         }],
     /* 5-Star */
     [{
-            species: Pokemon(P.Pikachu, { var: 1 })
+            species: Pokemon(P.Articuno, { var: 1 })
         }, {
-            species: Pokemon(P.Pikachu, { var: 2 })
+            species: Pokemon(P.Zapdos, { var: 2 })
         }, {
-            species: Pokemon(P.Venusaur, { var: 2 })
-        }, {
-            species: Pokemon(P.Charizard, { var: 2 })
-        }, {
-            species: Pokemon(P.Blastoise, { var: 2 })
-        }, {
-            species: Pokemon(P.Ditto, { shiny: true })
+            species: Pokemon(P.Moltres, { var: 2 })
         }],
     /* 6-Star */
     [{
@@ -76,10 +68,10 @@ export const standardBosses = [
 // 1-2*
 export const timeBoss = {
     'Day': [{
-            species: Pokemon(P.Solrock, { var: 2 })
+            species: Pokemon(P.Wynaut, { var: 2 })
         }],
     'Night': [{
-            species: Pokemon(P.Lunatone, { var: 2 })
+            species: Pokemon(P.Chingling, { var: 2 })
         }]
 };
 // 1-3*
@@ -249,7 +241,7 @@ const isThanksgivingish = () => {
 };
 const isFebruary = () => {
     const date = new Date();
-    return date.getMonth() === 2; // Feb
+    return date.getMonth() === 1; // Feb
 };
 const captureSpiritomb = {
     hints: [{

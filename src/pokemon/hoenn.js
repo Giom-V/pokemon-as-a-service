@@ -25,7 +25,8 @@ export const hoenn = {
             'Quick Attack',
         ],
         novelMoves: [[],
-            ['Rock Slide']
+            ['Rock Slide'],
+            ['Thunder Punch', 'Grass Whistle'],
         ]
     },
     'potw-253': {
@@ -54,7 +55,8 @@ export const hoenn = {
             'Quick Attack',
         ],
         novelMoves: [[],
-            ['Rock Slide']
+            ['Rock Slide'],
+            ['Thunder Punch', 'Grass Whistle'],
         ]
     },
     'potw-254': {
@@ -83,7 +85,8 @@ export const hoenn = {
             'Quick Attack',
         ],
         novelMoves: [[],
-            ['Rock Slide']
+            ['Rock Slide'],
+            ['Frenzy Plant', 'Thunder Punch', 'Grass Whistle'],
         ]
     },
     'potw-255': {
@@ -113,7 +116,8 @@ export const hoenn = {
             'Agility', 'Sunny Day', 'Defog', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Fury Cutter']
+            ['Fury Cutter'],
+            ['Shadow Claw', 'Will-O-Wisp'],
         ]
     },
     'potw-256': {
@@ -147,7 +151,8 @@ export const hoenn = {
             'Agility', 'Sunny Day', 'Defog', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Thunder Punch']
+            ['Thunder Punch'],
+            ['Mach Punch', 'Shadow Claw', 'Will-O-Wisp'],
         ]
     },
     'potw-257': {
@@ -183,7 +188,8 @@ export const hoenn = {
             'Agility', 'Sunny Day', 'Defog', 'Quick Attack',
         ],
         novelMoves: [[],
-            ['Thunder Punch']
+            ['Thunder Punch'],
+            ['Blast Burn', 'Shadow Claw', 'Will-O-Wisp'],
         ]
     },
     'potw-258': {
@@ -212,7 +218,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Icy Wind']
+            ['Icy Wind'],
+            ['Rock Throw', 'Yawn'],
         ]
     },
     'potw-259': {
@@ -242,7 +249,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Ice Punch']
+            ['Ice Punch'],
+            ['Rock Slide', 'Yawn'],
         ]
     },
     'potw-260': {
@@ -274,7 +282,8 @@ export const hoenn = {
             'Hail', 'Rain Dance', 'Endeavor',
         ],
         novelMoves: [[],
-            ['Ice Punch']
+            ['Ice Punch'],
+            ['Hydro Cannon', 'Stone Edge', 'Yawn'],
         ]
     },
     'potw-261': {
@@ -745,7 +754,7 @@ export const hoenn = {
         ]
     },
     'potw-280': {
-        species: 'Ralts',
+        species: 'Ralts', gender: ['male', 'female'],
         type1: 'Psychic', type2: 'Fairy',
         pokedex: 'RALTS senses the emotions of people using the horns on its head. This POKéMON rarely appears before people. But when it does, it draws closer if it senses that the person has a positive disposition.',
         eggBase: 'potw-280', eggGroup: ['Human-Like', 'Amorphous'],
@@ -777,7 +786,7 @@ export const hoenn = {
         ]
     },
     'potw-281': {
-        species: 'Kirlia',
+        species: 'Kirlia', gender: ['male', 'female'],
         type1: 'Psychic', type2: 'Fairy',
         pokedex: 'It is said that a KIRLIA that is exposed to the positive emotions of its TRAINER grows beautiful. This POKéMON controls psychokinetic powers with its highly developed brain.',
         eggBase: 'potw-280', eggGroup: ['Human-Like', 'Amorphous'],
@@ -3252,11 +3261,12 @@ export const hoenn = {
             'Charm', 'Safeguard',
         ],
         novelMoves: [[],
-            ['Counter']
+            ['Counter'],
+            ['Counter', 'Safeguard'],
         ],
     },
     'potw-361': {
-        species: 'Snorunt',
+        species: 'Snorunt', gender: ['male', 'female'],
         type1: 'Ice',
         pokedex: 'SNORUNT live in regions with heavy snowfall. In seasons without snow, such as spring and summer, this POKéMON steals away to live quietly among stalactites and stalagmites deep in caverns.',
         hp: 50, attack: 50, defense: 50, spAttack: 50, spDefense: 50, speed: 50,

@@ -356,14 +356,14 @@ const ITEMS_OTHER = {
     shinystone: {
         label: 'Shiny Stone',
         category: 'items',
-        description: 'A dark stone that has a bright effect on certain Pokémon.',
+        description: 'A bright stone that has a bright effect on certain Pokémon.',
         buy: 0, sell: 6,
         battle: false, daycare: false,
     },
     dawnstone: {
         label: 'Dawn Stone',
         category: 'items',
-        description: 'A dark stone that has a novel effect on certain Pokémon.',
+        description: 'A vivid stone that has a novel effect on certain Pokémon.',
         buy: 0, sell: 6,
         battle: false, daycare: false,
     },
@@ -606,6 +606,9 @@ const ITEMS_BERRIES = {
     colbur: BERRY_TYPE('Colbur Berry', 'Dark'),
     babiri: BERRY_TYPE('Babiri Berry', 'Steel'),
     liechi: BERRY_PINCH('Liechi Berry', 'Attack'),
+    ganlon: BERRY_PINCH('Ganlon Berry', 'Defense'),
+    salac: BERRY_PINCH('Salac Berry', 'Speed'),
+    petaya: BERRY_PINCH('Petaya Berry', 'Sp attack'),
 };
 const ITEMS_FERTILIZER = {
     growthmulch: {
@@ -635,7 +638,7 @@ const ITEMS_FERTILIZER = {
     amazemulch: {
         label: 'Amaze Mulch', category: 'fertilizer',
         description: 'A mulch that doubles the chance of mutation',
-        buy: 0, sell: 0,
+        buy: 3, sell: 1,
         battle: false, daycare: false,
     },
     boostmulch: {
@@ -1630,6 +1633,12 @@ const ITEMS_TRS = {
     },
     [TX('tr', 'Trick Room')]: {
         label: 'TR-053 Trick Room',
+        category: 'trs',
+        buy: 0, sell: 6,
+        battle: true, daycare: false,
+    },
+    [TX('tr', 'Tailwind')]: {
+        label: 'TR-054 Tailwind',
         category: 'trs',
         buy: 0, sell: 6,
         battle: true, daycare: false,

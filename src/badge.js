@@ -10,6 +10,7 @@ export function Pokemon(id, other) {
     pkmn.gender = other.gender;
     pkmn.variant = other.var;
     pkmn.shiny = other.shiny;
+    pkmn.form = other.form;
     return Badge.toString(pkmn);
 }
 export class Badge {

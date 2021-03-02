@@ -64,4 +64,6 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Acid Spray' | 'Autotomize' | 'Rototiller' | 'Liquidation' | 'Inferno' |
     'Eerie Impulse' | 'Heart Stamp' | 'Bullet Punch' | 'Synchronoise' | 'Glare' |
     'Venom Drench' | 'Coil' |
+    'Rock Throw' | 'Yawn' | 'Struggle Bug' | 'Focus Energy' | 'Dragon Claw' |
+    'Hex' |
     'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield'
