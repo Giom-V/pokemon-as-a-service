@@ -1551,7 +1551,8 @@ export const johto: PokemonData = {
       'Charm', 'Safeguard',
     ],
     novelMoves: [[],
-      ['Counter']
+      ['Counter'],
+      ['Counter', 'Safeguard'],
     ],
     "spAttack": 33,
     "spDefense": 58,
