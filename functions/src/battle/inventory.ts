@@ -372,6 +372,27 @@ export const Inventory: Inventory = {
     onCasterMove: nop,
     onTurnEnd: pinchBerry('attack', 'Liechi Berry'),
   },
+  ganlon: {
+    name: 'Ganlon Berry',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: pinchBerry('defense', 'Ganlon Berry'),
+  },
+  salac: {
+    name: 'Salac Berry',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: pinchBerry('speed', 'Salac Berry'),
+  },
+  petaya: {
+    name: 'Petaya Berry',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: pinchBerry('spAttack', 'Petaya Berry'),
+  },
   oran: {
     name: 'Oran Berry',
     onTurnEnd: (caster) => {
