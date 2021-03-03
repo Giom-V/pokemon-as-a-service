@@ -61,7 +61,7 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Articuno, {var: 1})
+    species: Pokemon(P.Articuno, {var: 2})
   }, {
     species: Pokemon(P.Zapdos, {var: 2})
   }, {
