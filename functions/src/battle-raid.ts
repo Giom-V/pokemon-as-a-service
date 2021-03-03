@@ -15,7 +15,7 @@ import {
 import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
 import { Inventory } from './battle/inventory';
-import {Pokemon} from './battle/types'
+import {Move, Pokemon} from './battle/types'
 import {execute, ExecuteLog, BattleOptions} from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
 import {PokemonQuestArgs} from './dowsing-machine.utils'
@@ -62,7 +62,7 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
       }
       if (includeBoss) {
         allBosses.push({
-          species
+          species: species as P.BadgeId
         })
       }
     }
@@ -84,13 +84,21 @@ const checkShiny = (raid) => {
   return 1/256
 }
 
-const raidBattleSettings = [
+interface RaidBattleSetting {
+  buff: (opponent: Pokemon) => void
+  moves: (self: Pokemon) => number
+  targetingLogic: (self: Pokemon, turnCount: number, targets: Pokemon[]) => Pokemon
+  moveLogic: (self: Pokemon, turnCount: number, inTurnCount: number) => Move | undefined
+  pctLogs: Array<Array<number | string>>
+}
+
+const raidBattleSettings: RaidBattleSetting[] = [
   // 0-Star
   {
     buff: () => {},
     moves: () => 1,
     moveLogic: () => undefined,
-    targetingLogic: (turn, targets) => randomItem(targets),
+    targetingLogic: (_, __, targets) => randomItem(targets),
     pctLogs: [],
   },
   // 1-Star
@@ -126,7 +134,7 @@ const raidBattleSettings = [
       // Use default move logic
       return undefined
     },
-    targetingLogic: (turn, targets) => {
+    targetingLogic: (_, turn, targets) => {
       if (turn === 0) {
         // Default on first turn
         return targets[0]
@@ -177,7 +185,7 @@ const raidBattleSettings = [
       // Use default move logic
       return undefined
     },
-    targetingLogic: (turn, targets) => {
+    targetingLogic: (_, turn, targets) => {
       if (turn === 0) {
         // Default on first turn
         return targets[0]
@@ -235,7 +243,7 @@ const raidBattleSettings = [
       // Use default move logic
       return undefined
     },
-    targetingLogic: (turn, targets) => {
+    targetingLogic: (_, turn, targets) => {
       if (turn === 0) {
         // Default on first turn
         return targets[0]
@@ -293,7 +301,7 @@ const raidBattleSettings = [
       // Use default move logic
       return undefined
     },
-    targetingLogic: (turn, targets) => {
+    targetingLogic: (_, turn, targets) => {
       if (turn === 0) {
         // Default on first turn
         return targets[0]
@@ -351,7 +359,7 @@ const raidBattleSettings = [
       // Use default move logic
       return undefined
     },
-    targetingLogic: (turn, targets) => {
+    targetingLogic: (_, turn, targets) => {
       if (turn === 0) {
         // Default on first turn
         return targets[0]
@@ -410,7 +418,7 @@ const raidBattleSettings = [
       // Use default move logic
       return undefined
     },
-    targetingLogic: (turn, targets) => {
+    targetingLogic: (_, turn, targets) => {
       if (turn === 0) {
         // Default on first turn
         return targets[0]
@@ -682,7 +690,7 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
 
   const newboss = (() => {
     let nextBoss: RaidBoss = {
-      species: boss
+      species: boss as P.BadgeId
     }
     while (nextBoss.species === boss) {
       nextBoss = getRaidBoss(raid.rating, location, user.data().hiddenItemsFound, questArgs)

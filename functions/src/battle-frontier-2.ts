@@ -299,7 +299,12 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
 
   const target = (() => {
     if (options && options.targetingLogic) {
-      return options.targetingLogic(caster, turnCount, validTargets)
+      const dynamicTarget = options.targetingLogic(caster, turnCount, validTargets)
+      if (dynamicTarget === undefined) {
+        // This should not happen.
+        console.warn(`Dynamic target for boss ${caster.species} undefined`)
+        return validTargets[0]
+      }
     }
     return validTargets[0]
   })()
@@ -621,12 +626,13 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
     field.sides.Opposing.tailwind--
   }
 
-  if (options?.pctLogs) {
+  if (options?.pctLogs && options.pctLogs.length) {
     const pctCondition = options.pctLogs[0][0]
     const pctOppo = opponents[0].currentHp / opponents[0].totalHp
     if (pctOppo < pctCondition) {
       log.add(options.pctLogs[0][1] as string)
-      options.pctLogs.shift() // Pop this message from queue
+      // options.pctLogs.shift() // Pop this message from queue
+      options.pctLogs.splice(0, 1) // Pop this message from queue
     }
   }
 
