@@ -44,4 +44,4 @@ Object.values(pokemon.datastore).forEach(pokemon => {
 //     console.log(`${pkmn.species} var2 (${pkmn.type1} / ${pkmn.type2})`)
 // })
 console.log(`Two variants: ${var2set.size} / ${Object.keys(pokemon.datastore).length}`)
-console.log(`Total variants #: ${var1set.size + var2set.size}`)
+console.log(`Total variants #: ${var1set.size + var2set.size * 2}`)

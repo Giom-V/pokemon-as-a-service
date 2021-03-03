@@ -10,85 +10,69 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '1fnJxWonynfVvvptYAUJ', // potw-npc-radio          undefined
-  '3JzmlPTRARlJingcBBR5', // potw-encounter-rocksmash          potw-206
-  '3NyZMYjXK5Ac8kog7PY8', // potw-fossil-root          potw-345
-  '4AKt5FiganxwQWZDCTiu', // potw-encounter-egg          undefined
-  '4KrO401WsOepvTv5uaHf', // potw-npc-radio          undefined
-  'C5PLzLzTGxpIUTWP8m5Z', // potw-encounter-fishing          potw-118
-  'D0FFET1UOwEFBGcHVXQ9', // potw-location-cave          potw-302
-  'Dum2yfs7spVyG4QjzSav', // potw-encounter-headbutt          potw-204
-  'G1ZZNzJBN3ZmQqaGBq1t', // potw-npc-haircutbros          undefined
-  'GwfJf65KRTor59xICAiM', // potw-item-blackapricorn          heavyball
-  'JMFQmoZTeyTvynZLz9xY', // potw-encounter-rocksmash          potw-213
-  'Qw6FZtoVoZXbT07fTdcQ', // potw-npc-steven          leafstone
-  'SumFZ58HCBtU7oIuuDOM', // potw-encounter-grass          potw-353
-  'UEvKjS5m0kiCJGQ0dESV', // potw-npc-steven          moonstone
-  'VEYMUcuNQ1vVE55uxLGj', // potw-item-pokeball          pokeball
-  'VpbkAlxkXfXbNNvQLYdr', // potw-encounter-egg          undefined
-  'ahLR8ctoJG166RwikKGx', // potw-item-greenapricorn          friendball
-  'fSdfNsOlqfUvVExJPYDJ', // potw-fossil-claw          potw-347
-  'glt4Z36wM9gZpBNX4JOX', // potw-encounter-grass          potw-355
-  'iBaH9dEWU4NdnhHjIVAR', // potw-encounter-headbutt          potw-190
-  'iLy8it3cZ33d8RwppOiy', // potw-encounter-fishing          potw-120
-  'mZOmzSlmNudR51i0gCRz', // potw-location-cave          potw-220
-  'oAKoZJZbjP0kha7DMUw1', // potw-encounter-surfing          potw-072
-  'rSJgNWrCIVG0OrJL1Ane', // potw-item-pokeball          pokeball
-  'u5eI9lBzg3KitJK1zPUz', // potw-encounter-surfing          potw-073
-  'unown-potw-129', // undefined          undefined
-  'unown-potw-130', // undefined          undefined
-  'unown-potw-131', // undefined          undefined
-  'zm4Areu2CHX1PcC1p633', // potw-npc-haircutbros          undefined
+  'C22ZhE6Ys7p9yqIRs4VB', // potw-npc-radio          undefined
+  'IRxn3IhqxVkVhcGR3tVc', // potw-npc-steven          firestone
+  'JCXaCNw6WNA3ABIK7zMt', // potw-encounter-rocksmash          potw-222
+  'ZbljGFrg1ojZyxNAEL44', // potw-item-pokeball          pokeball
+  'eyHG1F6GUdX6rEXYQ4nj', // potw-encounter-fishing          potw-129
+  'fify1LJn7M5vwCZicl81', // potw-item-redapricorn          levelball
+  'ks66og7xKb7L5MHuHYiV', // potw-encounter-headbutt          potw-214
+  'lKg3dNcGtWdzxMhmdmak', // potw-encounter-grass          potw-358
+  'rereV4I71Tz9oXiYpbeQ', // potw-encounter-surfing          potw-131
+  'unown-potw-132', // undefined          undefined
+  'x0CgnBPsC8Wn1xGsqSP9', // potw-encounter-egg          undefined
+  'xLLo66z1eZeWumPNKa9Y', // potw-location-cave          potw-303
+  'y4vBoLWuU0KOIlIxB9YF', // potw-npc-haircutbros          undefined
 ];
 
 const active = [
 {
   badge: 'potw-encounter-grass',
-  encounter: 'potw-358', // Chimecho
+  encounter: 'potw-359', // Absol
 }, {
   badge: 'potw-encounter-fishing',
   // encounter: 'potw-116', // Horsea
   // encounter: 'potw-118', // Goldeen
   // encounter: 'potw-120', // Staryu
-  encounter: 'potw-129', // Magikarp
-  // encounter: 'potw-223', // Remoraid
+  // encounter: 'potw-129', // Magikarp
+  encounter: 'potw-223', // Remoraid
   // encounter: 'potw-318', // Carvanha
   // encounter: 'potw-339', // Barboach
   // encounter: 'potw-456', // Finneon
 }, {
   badge: 'potw-encounter-rocksmash',
-  // encounter: 'potw-074' // Geodude
+  encounter: 'potw-074' // Geodude
   // encounter: 'potw-098' // Krabby
   // encounter: 'potw-206' // Dunsparce
   // encounter: 'potw-213' // Shuckle
-  encounter: 'potw-222' // Corsola
+  // encounter: 'potw-222' // Corsola
 }, {
   badge: 'potw-encounter-surfing',
   // encounter: 'potw-072', // Tentacool
   // encounter: 'potw-073', // Tentacruel
-  encounter: 'potw-131', // Lapras
-  // encounter: 'potw-195', // Quagsire
+  // encounter: 'potw-131', // Lapras
+  encounter: 'potw-195', // Quagsire
   // encounter: 'potw-226', // Mantine
   // encounter: 'potw-339', // Barboach
   // encounter: 'potw-341', // Corphish
 }, {
   badge: 'potw-location-cave',
-  // encounter: 'potw-041', // Zubat
+  encounter: 'potw-041', // Zubat
   // encounter: 'potw-042', // Golbat
   // encounter: 'potw-050', // Diglett
   // encounter: 'potw-075', // Graveler
   // encounter: 'potw-218', // Slugma
   // encounter: 'potw-220', // Swinub
   // encounter: 'potw-302', // Sableye
-  encounter: 'potw-303', // Mawile
+  // encounter: 'potw-303', // Mawile
 }, {
   badge: 'potw-encounter-headbutt',
-  // encounter: 'potw-012' // Butterfree
+  encounter: 'potw-012' // Butterfree
   // encounter: 'potw-015' // Beedrill
   // encounter: 'potw-102' // Exeggcute
   // encounter: 'potw-190' // Aipom
   // encounter: 'potw-204' // Pineco
-  encounter: 'potw-214' // Heracross
+  // encounter: 'potw-214' // Heracross
 }, {
   badge: 'potw-encounter-egg',
   // egg: 'potw-172', // Pichu
@@ -99,8 +83,8 @@ const active = [
   // egg: 'potw-238' // Smoochum
   // egg: 'potw-239' // Elekid
   // egg: 'potw-240' // Magby
-  egg: 'potw-298', // Azurill
-  // egg: 'potw-360', // Wynaut
+  // egg: 'potw-298', // Azurill
+  egg: 'potw-360', // Wynaut
 }, {
   badge: 'potw-item-pokeball',
   item: 'pokeball'
@@ -112,10 +96,10 @@ const active = [
   // item: 'friendball',
   // badge: 'potw-item-blackapricorn',
   // item: 'heavyball'
-  badge: 'potw-item-redapricorn',
-  item: 'levelball',
-  // badge: 'potw-item-pinkapricorn',
-  // item: 'loveball',
+  // badge: 'potw-item-redapricorn',
+  // item: 'levelball',
+  badge: 'potw-item-pinkapricorn',
+  item: 'loveball',
   // badge: 'potw-item-blueapricorn',
   // item: 'lureball',
   // badge: 'potw-item-yellowapricorn',
@@ -150,8 +134,8 @@ const active = [
 {
   badge: 'potw-npc-steven',
   // item: 'leafstone',
-  item: 'firestone',
-  // item: 'waterstone',
+  // item: 'firestone',
+  item: 'waterstone',
   // item: 'thunderstone',
   // item: 'sunstone',
   // item: 'moonstone',
