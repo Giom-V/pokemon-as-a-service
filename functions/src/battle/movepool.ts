@@ -1816,8 +1816,8 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
     onBeforeMove: noop,
-    onAfterMove: ({target}) => {
-      return APPLY_TEMP_STATUS(target, StatusMap['Energized'])
+    onAfterMove: ({caster}) => {
+      return APPLY_TEMP_STATUS(caster, StatusMap['Energized'])
     }
   },
   'Focus Punch': {

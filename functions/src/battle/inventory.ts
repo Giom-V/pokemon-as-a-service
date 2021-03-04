@@ -8,6 +8,7 @@ import * as P from '../type-pokemon'
 import {ItemId} from '../type-item'
 import { ITEMS } from "../items-list"
 import { typeMultiplier } from "../battle-frontier-2"
+import { randomItem } from "../utils"
 
 type Inventory = {
   [name in ItemId]?: Item
@@ -98,7 +99,7 @@ function halvingBerry(type: Type, name: string) {
 
 function pinchBerry(stat: Stat, name: string) {
   return (caster: Pokemon, consumed) => {
-    if (caster.currentHp / caster.totalHp < 0.25 && consumed) {
+    if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
       caster.statBuffs[stat]++
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
@@ -392,6 +393,50 @@ export const Inventory: Inventory = {
     onTargetMove: nop,
     onCasterMove: nop,
     onTurnEnd: pinchBerry('spAttack', 'Petaya Berry'),
+  },
+  apicot: {
+    name: 'Apicot Berry',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: pinchBerry('spDefense', 'Apicot Berry'),
+  },
+  lansat: {
+    name: 'Lansat Berry',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: (caster: Pokemon, consumed) => {
+      // Boost crit-hit in pinch
+      if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
+        APPLY_TEMP_STATUS(caster, StatusMap['Energized'])
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        return {
+          msg: [`${caster.species}'s became fired up with the Lansat Berry`]
+        }
+      }
+      return { msg: [] }
+    },
+  },
+  starf: {
+    name: 'Starf Berry',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: (caster: Pokemon, consumed) => {
+      // Boost random stat in pinch
+      if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
+        const stat = randomItem(['attack', 'defense', 'spAttack', 'spDefense', 'speed'])
+        caster.statBuffs[stat]++
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        return {
+          msg: [`${caster.species}'s ${stat} rose with the Starf Berry`]
+        }
+      }
+      return { msg: [] }
+    },
   },
   oran: {
     name: 'Oran Berry',

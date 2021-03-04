@@ -1,7 +1,6 @@
 import { Status, logDamage, logHeal, newLog, Pokemon, TStatus } from "./types"
 import { APPLY_STATUS, APPLY_TEMP_STATUS, BUFF_STAT, getCondition, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
-import { Status } from "actions-on-google/dist/service/actionssdk"
 
 const nop = () => { return { msg: [] }}
 
