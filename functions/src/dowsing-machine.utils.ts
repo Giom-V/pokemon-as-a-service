@@ -1,7 +1,7 @@
-import * as P from './type-pokemon'
-import { Badge } from "./badge"
-import { Location } from './locations-list'
-import { ItemId } from './type-item'
+import * as P from './shared/type-pokemon'
+import { Badge } from "./shared/badge"
+import { Location } from './shared/locations-list'
+import { ItemId } from './shared/type-item'
 
 export const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 

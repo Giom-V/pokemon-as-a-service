@@ -15,7 +15,7 @@
   "scripts": {
     "build": "yarn build:only && yarn copy",
     "build:only": "tsc",
-    "copy": "cp ./lib/*.js ../src && cp ./src/*.ts ../functions/src/ && cp ./lib/pokemon/*.js ../src/pokemon && cp ./src/pokemon/*.ts ../functions/src/pokemon",
+    "copy": "cp ./lib/*.js ../src/shared && cp ./src/*.ts ../functions/src/shared && cp ./lib/pokemon/*.js ../src/shared/pokemon && cp ./src/pokemon/*.ts ../functions/src/shared/pokemon",
     "deploy": "",
     "test": "tsc --build tsconfig-testing.json && ava"
   }

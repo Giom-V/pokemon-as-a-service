@@ -1,17 +1,17 @@
 import { Log, newLog, logDamage,
   Move, Pokemon, Field, statBuff, Prefix, MoveInput
 } from './battle/types'
-import {PokemonDoc, Type} from './pokemon/types'
-import {ItemId} from './type-item'
+import {PokemonDoc, Type} from './shared/pokemon/types'
+import {ItemId} from './shared/type-item'
 import * as Utils from './utils'
 import { typeMatchup } from './battle/matchup'
 import { Movepool, getCondition } from './battle/movepool'
 import { Inventory } from './battle/inventory'
-import { BATTLE_TIERS } from './battle-tiers'
+import { BATTLE_TIERS } from './shared/battle-tiers'
 import { _objectWithOptions } from 'firebase-functions/lib/providers/storage'
 import { UserDoc } from './db-types'
 import { Weathers } from './battle/weather'
-import { BadgeId } from './type-pokemon'
+import { BadgeId } from './shared/type-pokemon'
 import { STADIUM_REWARDS } from './game-config'
 
 interface CriticalHit extends Log {
@@ -812,8 +812,8 @@ export function execute(
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { randomItem } from './utils'
-import { Badge } from './badge';
-import * as Pkmn from './pokemon'
+import { Badge } from './shared/badge';
+import * as Pkmn from './shared/pokemon'
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 
@@ -878,7 +878,7 @@ async function matchup(
   return execute(playerPokemon, opponentPokemon, undefined, location)
 }
 
-import {BLUE_ORB, RED_ORB} from './legendary-quests'
+import {BLUE_ORB, RED_ORB} from './shared/legendary-quests'
 const BATTLE_RULES = {
   Traditional: {
     PokemonSlots: 1
@@ -1208,9 +1208,9 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   }
 })
 
-import * as Sprite from './sprites'
-import { Location, WeatherType } from './locations-list'
-import { getForecast, getLocation } from './location'
+import * as Sprite from './shared/sprites'
+import { Location } from './shared/locations-list'
+import { getLocation } from './location'
 import { PRIZE_TIERS } from './battle/prizes'
 import { awardItem, calculateNetWorth } from './users.utils'
 exports.battle_stadium_history = functions.https.onCall(async (data, context) => {

@@ -1,13 +1,12 @@
 import { UserDoc } from "./db-types";
-import { Badge } from "./badge";
-import { BadgeId } from "./type-pokemon";
-import {ResearchQuest, ResearchParams, ACTIVE_RESEARCH} from './research'
-import * as R from './research'
+import { BadgeId } from "./shared/type-pokemon";
+import {ResearchQuest, ResearchParams, ACTIVE_RESEARCH} from './shared/research'
+import * as R from './shared/research'
 
 import * as admin from 'firebase-admin'
 import * as functions from 'firebase-functions'
 import { randomItem } from "./utils";
-import { ItemId } from "./type-item";
+import { ItemId } from "./shared/type-item";
 
 const db = admin.firestore()
 const MAX_QUESTS = 5

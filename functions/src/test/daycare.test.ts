@@ -3,9 +3,9 @@ const admin = require('firebase-admin');
 admin.initializeApp();
 
 import test from 'ava'
-import { Badge } from '../badge';
+import { Badge } from '../shared/badge';
 import { compatibleEggGroup, getEggMoveVariation, updateEggBadge, daycareItems } from '../day-care'
-import * as P from '../type-pokemon'
+import * as P from '../shared/type-pokemon'
 
 test('Test one mother and one father egg group', t => {
   const result = compatibleEggGroup('Monster', 'Monster')

@@ -1,6 +1,6 @@
-import { Type, PokemonDoc } from "../pokemon/types"
+import { Type, PokemonDoc } from "../shared/pokemon/types"
 import { WeatherEvent } from "./weather"
-import { TerrainType } from "../locations-list"
+import { TerrainType } from "../shared/locations-list"
 import { getCondition } from "./movepool"
 
 export interface Pokemon extends PokemonDoc {

@@ -1,11 +1,11 @@
 import { Pokemon, Move, logDamage, Status, newLog, Stat, Log, Field, statBuff, logHeal, TStatus, MoveInput } from "./types"
 import { StatusMap } from "./status"
-import * as Pkmn from '../pokemon'
+import * as Pkmn from '../shared/pokemon'
 import { randomItem } from "../utils"
-import { MoveId } from "../type-move"
+import { MoveId } from "../shared/type-move"
 import { Weathers } from "./weather"
-import { TerrainType, WeatherType } from "../locations-list"
-import { Type } from "../pokemon/types"
+import { TerrainType, WeatherType } from "../shared/locations-list"
+import { Type } from "../shared/pokemon/types"
 
 type Movepool = {
   [name in MoveId]: Move

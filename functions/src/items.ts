@@ -1,16 +1,16 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge } from './badge';
-import * as Sprite from './sprites';
-import {Availability, ItemAvailability, EvolutionEntryFunction, ItemUsageParams, useItem} from './items-availablity'
-import { BadgeId } from './type-pokemon';
-import * as Pkmn from './pokemon'
+import { Badge } from './shared/badge';
+import * as Sprite from './shared/sprites';
+import {ItemUsageParams, useItem} from './shared/items-availablity'
+import { BadgeId } from './shared/type-pokemon';
+import * as Pkmn from './shared/pokemon'
 import { UserDoc } from './db-types';
-import { Globe } from './locations-list';
-import * as P from './type-pokemon'
+import { Globe } from './shared/locations-list';
+import * as P from './shared/type-pokemon'
 import { user } from 'firebase-functions/lib/providers/auth';
 import { tradeEvolution } from './gts.utils';
-import { ItemId } from './type-item';
+import { ItemId } from './shared/type-item';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;

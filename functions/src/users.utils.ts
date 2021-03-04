@@ -1,6 +1,6 @@
 import { UserDoc } from "./db-types"
-import { ItemId } from "./type-item"
-import { ITEMS } from "./items-list"
+import { ItemId } from "./shared/type-item"
+import { ITEMS } from "./shared/items-list"
 
 export const hasItem = (user: UserDoc, item: ItemId, count: number = 1) => {
   if (!ITEMS.hasOwnProperty(item)) {

@@ -1,14 +1,12 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { getTradeHistory } from './gts';
-import { Badge } from './badge';
+import { Badge } from './shared/badge';
 import { getDayCareHistory } from './day-care';
 import { UserDoc } from './db-types';
-import { POKEDOLL, SHINY_CHARM, POKEDEX_QUESTS, PokedexQuest } from './quests';
+import { POKEDOLL, SHINY_CHARM, POKEDEX_QUESTS, PokedexQuest } from './shared/quests';
 import { genAdventureLog, ItemEntry } from './items';
-import { Globe } from './locations-list';
+import { Globe } from './shared/locations-list';
 import { clear, readPokedex } from './adventure-log';
-import { badge } from './sprites';
 
 const db = admin.firestore()
 require("firebase-functions/lib/logger/compat") // Log compat

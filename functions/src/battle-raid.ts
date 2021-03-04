@@ -3,15 +3,15 @@ import * as admin from 'firebase-admin'
 import spacetime from 'spacetime'
 
 import { randomItem } from './utils'
-import { Badge } from './badge';
-import {PokemonDoc} from './pokemon/types'
-import * as Pkmn from './pokemon'
-import * as P from './type-pokemon'
+import { Badge } from './shared/badge';
+import {PokemonDoc} from './shared/pokemon/types'
+import * as Pkmn from './shared/pokemon'
+import * as P from './shared/type-pokemon'
 import { UserDoc, DbRaid, Notification, Users } from './db-types';
-import { Location } from './locations-list'
+import { Location } from './shared/locations-list'
 import {
   SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, GLOBAL_QUEST_DATE,
-} from './quests';
+} from './shared/quests';
 import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
 import { Inventory } from './battle/inventory';
@@ -21,10 +21,10 @@ import { RuntimeOptions } from 'firebase-functions';
 import {PokemonQuestArgs} from './dowsing-machine.utils'
 import { violatesSpeciesClause, violatesRoomSize } from './battle-raid.utils';
 import { getLocation } from './location';
-import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses, timeBoss, bossPrizes } from './raid-bosses';
+import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses, timeBoss, bossPrizes } from './shared/raid-bosses';
 import {potentialPrizes} from './raid/prizes'
 import { hasItem, awardItem, calculateNetWorth } from './users.utils';
-import { ItemId } from './type-item';
+import { ItemId } from './shared/type-item';
 import { timeOfDay } from './location.utils';
 import { StatusMap } from './battle/status';
 

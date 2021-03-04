@@ -1,19 +1,19 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge } from './badge';
+import { Badge } from './shared/badge';
 import * as Utils from './utils';
-import * as Sprite from './sprites';
+import * as Sprite from './shared/sprites';
 import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, } from './encounter'
 import { UserDoc, ReleasedDoc } from './db-types';
 import { gameConfigLoad } from './game-config';
-import { SHINY_LIST } from './shiny';
-import * as Pkmn from './pokemon'
-import { BadgeId } from './type-pokemon';
-import * as P from './type-pokemon'
+import { SHINY_LIST } from './shared/shiny';
+import * as Pkmn from './shared/pokemon'
+import { BadgeId } from './shared/type-pokemon';
+import * as P from './shared/type-pokemon'
 import { accomodateResearch } from './research-quests';
-import { ItemId } from './type-item';
+import { ItemId } from './shared/type-item';
 import { getLocation } from './location';
-import { ITEMS } from './items-list';
+import { ITEMS } from './shared/items-list';
 import { awardItem, calculateNetWorth } from './users.utils';
 
 const db = admin.firestore()

@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { moonstoneEvent, bugcatchingContest } from './encounter'
 import { randomItem } from './utils'
-import { Location, WeatherType, RegionType, Globe, season } from './locations-list'
+import { Location, WeatherType, RegionType, Globe, season } from './shared/locations-list'
 
 const db = admin.firestore()
 

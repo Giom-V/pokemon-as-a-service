@@ -1,12 +1,12 @@
 import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeCondition } from "./movepool"
 import { logHeal, Item, Pokemon, newLog, logDamage, Stat } from "./types"
 import { StatusMap } from "./status"
-import { Type } from "../pokemon/types"
-import { MoveId } from "../type-move"
-import { Badge } from "../badge"
-import * as P from '../type-pokemon'
-import {ItemId} from '../type-item'
-import { ITEMS } from "../items-list"
+import { Type } from "../shared/pokemon/types"
+import { MoveId } from "../shared/type-move"
+import { Badge } from "../shared/badge"
+import * as P from '../shared/type-pokemon'
+import {ItemId} from '../shared/type-item'
+import { ITEMS } from "../shared/items-list"
 import { typeMultiplier } from "../battle-frontier-2"
 import { randomItem } from "../utils"
 

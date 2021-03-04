@@ -1,14 +1,14 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { SHINY_LIST_ALL } from './shiny';
+import { SHINY_LIST_ALL } from './shared/shiny';
 import { GROUP_BADGE_ID, MAIL_BADGES } from './game-config';
-import { SHINY_CHARM, } from './quests'
-import * as L from './legendary-quests'
-import { UserDoc, HiddenItemDoc } from './db-types';
+import { SHINY_CHARM, } from './shared/quests'
+import * as L from './shared/legendary-quests'
+import { UserDoc } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
-import { Badge } from './badge';
-import * as P from './type-pokemon'
+import { Badge } from './shared/badge';
+import * as P from './shared/type-pokemon'
 import { calculateNetWorth } from './users.utils'
 const bucket = admin.storage().bucket()
 const db = admin.firestore();
@@ -239,7 +239,7 @@ async function listMajors(auth) {
           ])
         }
       }
-      resolve()
+      resolve(0)
     });
   }).then(async () => {
     const data = [];
@@ -563,7 +563,7 @@ exports.admin_shiny_charm_cron = functions.pubsub.schedule('0 3 * * 5').onRun(as
 })
 
 // Run every Wednesday
-import {ITEMS} from './items-list'
+import {ITEMS} from './shared/items-list'
 import { RuntimeOptions } from 'firebase-functions';
 const adminForbesCronRuntime = {
   timeoutSeconds: 60,

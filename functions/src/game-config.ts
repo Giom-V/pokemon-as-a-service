@@ -1,6 +1,6 @@
 import * as admin from 'firebase-admin'
-import * as P from './type-pokemon'
-import { ItemId } from './type-item';
+import * as P from './shared/type-pokemon'
+import { ItemId } from './shared/type-item';
 
 const db = admin.firestore();
 

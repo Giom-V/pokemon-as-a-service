@@ -1,10 +1,8 @@
-import { meta } from 'ava'
 import * as admin from 'firebase-admin'
-import { Badge } from './badge'
-import { AbilityDex } from './battle/ability'
+import { Badge } from './shared/badge'
 
 import { GtsEntry } from "./gts"
-import { BadgeId } from './type-pokemon'
+import { BadgeId } from './shared/type-pokemon'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue

@@ -1,17 +1,17 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge, IBadge } from './badge';
-import { SHINY_LIST } from './shiny';
+import { Badge, IBadge } from './shared/badge';
+import { SHINY_LIST } from './shared/shiny';
 import { BREEDING_CLUB } from './game-config';
-import {SHINY_CHARM} from './quests'
-import { EggGroup, Type } from './pokemon/types';
+import {SHINY_CHARM} from './shared/quests'
+import { EggGroup, Type } from './shared/pokemon/types';
 import { ItemEntry, ItemEntryAdventureLog } from './items';
-import * as Pkmn from './pokemon'
+import * as Pkmn from './shared/pokemon'
 import { randomItem } from './utils';
-import * as P from './type-pokemon'
-import { ItemId } from './type-item';
+import * as P from './shared/type-pokemon'
+import { ItemId } from './shared/type-item';
 import { UserDoc } from './db-types';
-import { MoveId } from './type-move';
+import { MoveId } from './shared/type-move';
 import { hasItem } from './users.utils';
 
 const db = admin.firestore()

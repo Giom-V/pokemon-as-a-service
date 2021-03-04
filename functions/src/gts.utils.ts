@@ -1,7 +1,7 @@
-import { Badge } from "./badge"
-import * as P from './type-pokemon'
+import { Badge } from "./shared/badge"
+import * as P from './shared/type-pokemon'
 import { UserDoc } from "./db-types"
-import { ItemId } from "./type-item"
+import { ItemId } from "./shared/type-item"
 import { hasItem, awardItem } from "./users.utils"
 
 export type ItemBasedFunction = (item: string) => string

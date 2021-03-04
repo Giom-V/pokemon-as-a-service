@@ -8,9 +8,9 @@ import {
   DITTOS,
   SHINY_CHARM,
   GLOBAL_QUESTS
-} from './quests'
-import * as L from './legendary-quests'
-import * as Q from './quests'
+} from './shared/quests'
+import * as L from './shared/legendary-quests'
+import * as Q from './shared/quests'
 import {
   sudowoodoArray,
   magnetTrainIds,
@@ -18,17 +18,17 @@ import {
   kecleonArray,
 } from './game-config'
 import * as Utils from './utils'
-import * as Sprite from './sprites'
-import * as Pkmn from './pokemon'
+import * as Sprite from './shared/sprites'
+import * as Pkmn from './shared/pokemon'
 import { haircutBrosArray, radioQuizHiddenIds, radioQuizQuestions } from './game-config'
-import { SHINY_LIST } from './shiny';
-import { Badge } from './badge';
-import { ITEMS } from './items-list'
-import { ItemId } from './type-item'
-import * as P from './type-pokemon'
+import { SHINY_LIST } from './shared/shiny';
+import { Badge } from './shared/badge';
+import { ITEMS } from './shared/items-list'
+import { ItemId } from './shared/type-item'
+import * as P from './shared/type-pokemon'
 import { PokemonQuestArgs, OptCapt } from './dowsing-machine.utils'
 import { getLocation } from './location'
-import { Location } from './locations-list'
+import { Location } from './shared/locations-list'
 
 
 const db = admin.firestore()

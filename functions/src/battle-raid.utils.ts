@@ -1,4 +1,4 @@
-import { Badge } from "./badge"
+import { Badge } from "./shared/badge"
 import { DbRaid } from './db-types'
 
 export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: string) => {

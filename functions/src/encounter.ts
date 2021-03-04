@@ -1,12 +1,12 @@
 import { UserDoc } from "./db-types";
-import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE } from "./quests";
-import { BadgeId } from "./type-pokemon";
-import * as P from './type-pokemon'
-import { SHINY_LIST } from "./shiny";
-import { Badge, Pokemon } from "./badge";
-import {ItemId} from './type-item'
-import { RED_ORB, BLUE_ORB } from "./legendary-quests";
-import { season, Location } from './locations-list'
+import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE } from "./shared/quests";
+import { BadgeId } from "./shared/type-pokemon";
+import * as P from './shared/type-pokemon'
+import { SHINY_LIST } from "./shared/shiny";
+import { Badge, Pokemon } from "./shared/badge";
+import {ItemId} from './shared/type-item'
+import { RED_ORB, BLUE_ORB } from "./shared/legendary-quests";
+import { season, Location } from './shared/locations-list'
 import spacetime from 'spacetime'
 import { timeOfDay } from "./location.utils";
 

@@ -1,4 +1,4 @@
-import { season, Location, Globe } from "../locations-list";
+import { season, Location, Globe } from "../shared/locations-list";
 import test from "ava";
 import spacetime from 'spacetime'
 import { timeOfDay, isDusk } from "../location.utils";

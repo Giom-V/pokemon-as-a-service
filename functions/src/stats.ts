@@ -3,8 +3,8 @@ import * as functions from 'firebase-functions'
 import { RuntimeOptions } from 'firebase-functions'
 import {authorize} from './admin'
 import { google } from 'googleapis';
-import { SHINY_LIST_ALL } from './shiny';
-import { BATTLE_TIERS } from './battle-tiers';
+import { SHINY_LIST_ALL } from './shared/shiny';
+import { BATTLE_TIERS } from './shared/battle-tiers';
 
 const db = admin.firestore()
 

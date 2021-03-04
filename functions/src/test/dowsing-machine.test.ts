@@ -1,8 +1,8 @@
 import test from 'ava'
 import { PokemonQuestArgs, captureMewtwo, OptCapt } from '../dowsing-machine.utils'
 import { PLACEHOLDER_SANDSTORM } from './location.test'
-import * as P from '../type-pokemon'
-import { captureRegirock, MEWTWO } from '../legendary-quests'
+import * as P from '../shared/type-pokemon'
+import { captureRegirock, MEWTWO } from '../shared/legendary-quests'
 
 // Need to rewrite tests
 test.skip('Dowse Mewtwo', t => {

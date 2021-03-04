@@ -1,15 +1,15 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { ItemEntry } from './items'
-import { Badge, pokemonForms } from './badge'
+import { Badge, pokemonForms } from './shared/badge'
 import { Notification, UserDoc } from './db-types';
 import { randomItem } from './utils';
-import * as Pkmn from './pokemon'
+import * as Pkmn from './shared/pokemon'
 import { tradeEvolutionsMap, ItemBasedFunction, trainerVerify, swap } from './gts.utils';
-import { ITEMS } from './items-list';
-import { ItemId, pokeball } from './type-item';
-import { BadgeId } from './type-pokemon';
-import * as P from './type-pokemon'
+import { ITEMS } from './shared/items-list';
+import { ItemId, pokeball } from './shared/type-item';
+import { BadgeId } from './shared/type-pokemon';
+import * as P from './shared/type-pokemon'
 import { hasItem } from './users.utils';
 import * as A from './adventure-log'
 

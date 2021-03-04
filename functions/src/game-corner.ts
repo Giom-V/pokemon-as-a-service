@@ -1,7 +1,15 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import * as Sprite from './sprites'
-import { ITEMS } from './items-list'
+import * as Sprite from './shared/sprites'
+import { ITEMS } from './shared/items-list'
+
+// Mirror from dowsing-machine.ts
+import { radioQuizHiddenIds, gameConfigLoad, radioQuizQuestions } from './game-config'
+import {CLEAR_BELL} from './shared/quests'
+import { ItemId } from './shared/type-item';
+import { UserDoc } from './db-types';
+import { awardItem } from './users.utils';
+import { adventureLogNumber } from './adventure-log';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -326,14 +334,6 @@ interface RadioQuizDoc {
   question: string,
   wrong: number
 }
-
-// Mirror from dowsing-machine.ts
-import { radioQuizHiddenIds, gameConfigLoad, radioQuizQuestions } from './game-config'
-import {CLEAR_BELL} from './quests'
-import { ItemId } from './type-item';
-import { UserDoc } from './db-types';
-import { awardItem } from './users.utils';
-import { adventureLogNumber } from './adventure-log';
 
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid

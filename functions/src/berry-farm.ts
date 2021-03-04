@@ -1,13 +1,13 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { BerryPlot, UserDoc } from './db-types'
-import {Berry, ITEMS} from './items-list'
-import { ItemId } from './type-item'
+import {Berry, ITEMS} from './shared/items-list'
+import { ItemId } from './shared/type-item'
 import { awardItem, hasItem } from './users.utils'
-import { SHINY_CHARM } from './quests'
-import { Badge, IBadge } from './badge'
+import { SHINY_CHARM } from './shared/quests'
+import { Badge, IBadge } from './shared/badge'
 import { randomItem } from './utils'
-import {getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, randomVariant, fertilizerMutation, getFertilizerPokemon} from './farming'
+import {getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, fertilizerMutation, getFertilizerPokemon} from './shared/farming'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;

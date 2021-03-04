@@ -11,7 +11,11 @@ package-lock.json
 **.cache
 .vscode/
 yarn-error.log
+# Shared
 shared/lib
+src/shared
+functions/src/shared
+# Other files
 yarn.lock
 scratch*
 ignore/

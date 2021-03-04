@@ -1,8 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { ITEMS, BAZAAR, BAZAAR_CLOSED, BAZAAR_SOLDOUT } from './items-list'
-import { UserItems } from './db-types'
-import { ItemId } from './type-item'
+import { ITEMS, BAZAAR, BAZAAR_CLOSED, BAZAAR_SOLDOUT } from './shared/items-list'
 import { getMaxItemsToBuy } from './mart.utils'
 
 const db = admin.firestore()

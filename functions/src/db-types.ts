@@ -1,7 +1,7 @@
-import { Type } from "./pokemon/types"
-import { ItemId } from "./type-item"
-import { WeatherType } from "./locations-list"
-import { BadgeId } from "./type-pokemon"
+import { Type } from "./shared/pokemon/types"
+import { ItemId } from "./shared/type-item"
+import { WeatherType } from "./shared/locations-list"
+import { BadgeId } from "./shared/type-pokemon"
 
 export type UserItems = {[key in ItemId]?: number}
 
