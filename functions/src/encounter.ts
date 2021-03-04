@@ -4,13 +4,48 @@ import { BadgeId } from "./type-pokemon";
 import * as P from './type-pokemon'
 import { SHINY_LIST } from "./shiny";
 import { Badge, Pokemon } from "./badge";
-import { RELEASE_ULTRA } from "./collection";
 import {ItemId} from './type-item'
 import { RED_ORB, BLUE_ORB } from "./legendary-quests";
 import { season, Location } from './locations-list'
 import spacetime from 'spacetime'
 import { timeOfDay } from "./location.utils";
-import { location_cron } from "./location";
+
+export const RELEASE_ULTRA = [ 'potw-003', 'potw-006', 'potw-009', 'potw-012', 'potw-015', 'potw-018',  'potw-031',
+  'potw-034', 'potw-065', 'potw-068', 'potw-071', 'potw-076', 'potw-094', 'potw-122', 'potw-123',
+  'potw-124', 'potw-125', 'potw-126', 'potw-144', 'potw-145', 'potw-146', 'potw-148', 'potw-149',
+  'potw-150', 'potw-151', 'potw-154', 'potw-157', 'potw-160', 'potw-181', 'potw-189', 'potw-242', 'potw-243',
+  'potw-244', 'potw-245', 'potw-248', 'potw-249', 'potw-250', 'potw-251',
+  P.Kingdra, P.Steelix, P.Scizor, P.Porygon2, P.Slowking, P.Politoed,
+  P.Sceptile, P.Blaziken, P.Swampert, P.Gardevoir, P.Slaking,
+  P.Exploud, P.Aggron, P.Flygon, P.Walrein, P.Huntail,
+  P.Gorebyss, P.Salamence, P.Metagross, P.Regirock, P.Regice,
+  P.Registeel, P.Latias, P.Latios, P.Kyogre, P.Groudon,
+  P.Rayquaza, P.Jirachi, P.Deoxys, P.Deoxys_Attack,
+  P.Deoxys_Defense, P.Deoxys_Speed,
+  P.Lickilicky,
+]
+
+export const RELEASE_GREAT = [ 'potw-002', 'potw-005', 'potw-008', 'potw-011', 'potw-014', 'potw-017', 'potw-020', 'potw-022',
+  'potw-025', 'potw-026', 'potw-030', 'potw-033', 'potw-037', 'potw-044', 'potw-045', 'potw-047', 'potw-049',
+  'potw-053', 'potw-055', 'potw-059', 'potw-062', 'potw-064', 'potw-067', 'potw-070', 'potw-078', 'potw-080',
+  'potw-082', 'potw-083', 'potw-085', 'potw-091', 'potw-093', 'potw-097', 'potw-103', 'potw-105', 'potw-106',
+  'potw-107', 'potw-108', 'potw-112', 'potw-113', 'potw-114', 'potw-115', 'potw-119', 'potw-121', 'potw-130', 'potw-134',
+  'potw-135', 'potw-136', 'potw-137', 'potw-138', 'potw-139', 'potw-140', 'potw-141', 'potw-142', 'potw-143',
+  'potw-147', 'potw-153', 'potw-156', 'potw-159', 'potw-169', 'potw-171', 'potw-176', 'potw-180', 'potw-182', 'potw-185',
+  'potw-188', 'potw-192', 'potw-195', 'potw-196', 'potw-197','potw-205',
+  'potw-210', 'potw-217', 'potw-219', 'potw-221', 'potw-229', 'potw-237',
+  'potw-247',
+  P.Mightyena, P.Linoone, P.Beautifly, P.Dustox, P.Ludicolo,
+  P.Shiftry, P.Swellow, P.Pelipper, P.Kirlia, P.Masquerain,
+  P.Breloom, P.Vigoroth, P.Ninjask, P.Shedinja, P.Loudred,
+  P.Hariyama, P.Delcatty, P.Lairon, P.Medicham, P.Manectric,
+  P.Swalot, P.Sharpedo, P.Wailord, P.Camerupt, P.Grumpig,
+  P.Vibrava, P.Cacturne, P.Altaria, P.Whiscash, P.Crawdaunt,
+  P.Claydol, P.Cradily, P.Armaldo, P.Milotic, P.Banette,
+  P.Dusclops, P.Tropius, P.Chimecho, P.Absol, P.Glalie,
+  P.Sealeo, P.Relicanth, P.Shelgon, P.Metang,
+  P.Spiritomb, P.Dusknoir,
+]
 
 const nop = () => ''
 
@@ -161,16 +196,16 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
       }
       if (sinnoh) {
         list.push(P.Buizel, P.Buizel,
-          Pokemon(P.Burmy_Male, {form: 'sandy'}),
-          P.Burmy_Sandy_Female
+          Pokemon(P.Burmy, {form: 'sandy'}),
+          Pokemon(P.Burmy, {form: 'sandy'}),
         )
       }
     }
     if (location.terrain === 'Desert') {
       if (sinnoh) {
         list.push(P.Hippopotas, P.Hippopotas,
-          Pokemon(P.Burmy_Male, {form: 'sandy'}),
-          P.Burmy_Sandy_Female
+          Pokemon(P.Burmy, {form: 'sandy'}),
+          Pokemon(P.Burmy, {form: 'sandy'}),
         )
       }
     }
@@ -182,9 +217,10 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
         list.push('potw-285', 'potw-285') // Shroomish
       }
       if (sinnoh) {
-        list.push(P.Bidoof, P.Bidoof, 
-          Pokemon(P.Burmy_Male, {form: 'plant'}),
-          P.Burmy_Plant_Female)
+        list.push(P.Bidoof, P.Bidoof,
+          Pokemon(P.Burmy, {form: 'plant'}),
+          Pokemon(P.Burmy, {form: 'plant'}),
+        )
       }
     }
     if (location.terrain === 'Gardens') {
@@ -193,8 +229,8 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
       }
       if (sinnoh) {
         list.push(P.Budew, P.Budew, 
-          Pokemon(P.Burmy_Male, {form: 'plant'}),
-          P.Burmy_Plant_Female
+          Pokemon(P.Burmy, {form: 'plant'}),
+          Pokemon(P.Burmy, {form: 'plant'}),
         )
       }
     }
@@ -204,8 +240,8 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
       }
       if (sinnoh) {
         list.push(P.Kricketot, P.Kricketot,
-          Pokemon(P.Burmy_Male, {form: 'plant'}),
-          P.Burmy_Plant_Female
+          Pokemon(P.Burmy, {form: 'plant'}),
+          Pokemon(P.Burmy, {form: 'plant'}),
         )
       }
     }
@@ -216,8 +252,8 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
       }
       if (sinnoh) {
         list.push(
-          Pokemon(P.Burmy_Male, {form: 'sandy'}),
-          P.Burmy_Sandy_Female
+          Pokemon(P.Burmy, {form: 'sandy'}),
+          Pokemon(P.Burmy, {form: 'sandy'}),
         )
       }
     }
@@ -225,8 +261,8 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
       list.push('potw-086', 'potw-086') // Seel
       if (sinnoh) {
         list.push(
-          Pokemon(P.Burmy_Male, {form: 'sandy'}),
-          P.Burmy_Sandy_Female
+          Pokemon(P.Burmy, {form: 'sandy'}),
+          Pokemon(P.Burmy, {form: 'sandy'}),
         )
       }
     }
@@ -239,8 +275,8 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
       }
       if (sinnoh) {
         list.push(
-          Pokemon(P.Burmy_Male, {form: 'plant'}),
-          P.Burmy_Plant_Female
+          Pokemon(P.Burmy, {form: 'plant'}),
+          Pokemon(P.Burmy, {form: 'plant'}),
         )
       }
     }
@@ -250,16 +286,16 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
       }
       if (sinnoh) {
         list.push(P.Buneary, P.Buneary, 
-          Pokemon(P.Burmy_Male, {form: 'plant'}),
-          P.Burmy_Plant_Female
+          Pokemon(P.Burmy, {form: 'plant'}),
+          Pokemon(P.Burmy, {form: 'plant'}),
         )
       }
     }
     if (location.terrain === 'Tropical') {
       if (sinnoh) {
         list.push(P.Buneary, P.Buneary, 
-          Pokemon(P.Burmy_Male, {form: 'sandy'}),
-          P.Burmy_Sandy_Female
+          Pokemon(P.Burmy, {form: 'sandy'}),
+          Pokemon(P.Burmy, {form: 'sandy'}),
         )
       }
     }
@@ -270,8 +306,8 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
       }
       if (sinnoh) {
         list.push(P.Glameow, P.Glameow,
-          Pokemon(P.Burmy_Male, {form: 'trash'}),
-          P.Burmy_Trash_Female
+          Pokemon(P.Burmy, {form: 'trash'}),
+          Pokemon(P.Burmy, {form: 'trash'}),
         )
       }
     }
@@ -739,6 +775,10 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
       }
       if (sinnoh) {
         list.push(P.Luxray, P.Luxray)
+        if (location.terrain === 'Urban' &&
+            timeOfDay(spacetime(now, location.timezone)) === 'Night') {
+          list.push(P.Rotom, P.Rotom)
+        }
       }
     }
     if (location.region === 'Africa / Middle East') {
@@ -1308,6 +1348,11 @@ const ENCOUNTERS_DUSK = (user, now: Date, location: Location) => {
         list.push(P.Skuntank)
       }
     }
+    if (location.region === 'Asia') {
+      if (sinnoh) {
+        list.push(P.Spiritomb)
+      }
+    }
     if (location.terrain === 'Grasslands') {
       if (sinnoh) {
         list.push(P.Kricketune)
@@ -1666,6 +1711,7 @@ export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
   [P.Happiny]: 'ovalstone',
   [P.Munchlax]: 'leftovers',
   // [P.Weavile]: 'gripclaw',
+  [P.Rotom]: 'brokenlight',
   // [P.Shaymin]: 'lum',
 }
 
