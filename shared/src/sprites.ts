@@ -36,23 +36,17 @@ export function item(item: ItemId): string {
     // Should load from hosting
     return `/images/sprites/items/potw-item-tr-${type}.png`
   }
-  if (publicItems.includes(item)) {
-    return `/images/sprites/items/potw-item-${item}.png`
-  }
   if (ITEMS[item] && ITEMS[item].category === 'berry') {
     return `/images/sprites/berries/${item}.png`
   }
-  if (ITEMS[item] && (ITEMS[item].category === 'key' || ITEMS[item].category === 'fertilizer')) {
-    return `/images/sprites/items/potw-item-${item}.png`
-  }
   const sprite = item
-  return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
-      `potw-item-${sprite}.png?alt=media`
+  return `/images/sprites/items/potw-item-${sprite}.png`
 }
 
 export function pkmn(poke: BadgeId): string {
   const sprite = Badge.toSprite(poke)
   return `/images/sprites/pokemon/${sprite}.png`
+}
 
 export function pkmnBadge(poke: Badge): string {
   return pkmn(Badge.toString(poke))
