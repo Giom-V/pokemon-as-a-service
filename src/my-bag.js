@@ -68,6 +68,12 @@ class MyBag extends PolymerElement {
       </div>
 
       <div class="card">
+        <h1>Fertilizers</h1>
+        <i>Fertilizers can be used on <a href='/farm'>berry plots</a> for varying effects</i>
+        <div id='items-berry'></div>
+      </div>
+
+      <div class="card">
         <h1>Hold Items</h1>
         <i>Let your Pokémon hold an item <a href='/gts'>while trading</a> and something special might happen</i>
         <div id='items-hold'></div>
@@ -148,6 +154,7 @@ class MyBag extends PolymerElement {
       balls: '',
       items: '',
       berry: '',
+      fertilizer: '',
       hold: '',
       battle: '',
       treasure: '',
@@ -208,6 +215,7 @@ class MyBag extends PolymerElement {
     this.$['items-battle'].innerHTML = htmlOuts['battle'];
     this.$['items-treasure'].innerHTML = htmlOuts['treasure'];
     this.$['items-berry'].innerHTML = htmlOuts['berry'];
+    this.$['items-fertilizer'].innerHTML = htmlOuts['fertilizer'];
     this.$['items-key'].innerHTML = htmlOuts['key'];
     this.$['items-tms'].innerHTML = htmlOuts['tms'];
     this.$['items-trs'].innerHTML = htmlOuts['trs'];
