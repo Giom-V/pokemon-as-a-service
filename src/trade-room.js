@@ -14,8 +14,8 @@ import '@polymer/paper-dialog/paper-dialog.js';
 import '@polymer/paper-listbox/paper-listbox.js';
 import '@polymer/paper-item/paper-item.js';
 import './collapsible-card'
-import {Badge} from './badge.js'
-import * as Sprite from './sprites.js'
+import {Badge} from './shared/badge.js'
+import * as Sprite from './shared/sprites.js'
 
 import './shared-styles.js';
 import './trade-card.js';

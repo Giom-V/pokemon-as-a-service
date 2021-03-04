@@ -10,8 +10,8 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import * as Sprite from './sprites.js';
-import { ITEMS } from './items-list.js';
+import * as Sprite from './shared/sprites.js';
+import { ITEMS } from './shared/items-list.js';
 import { ObjectEntries } from './utils';
 
 class ItemDialog extends PolymerElement {

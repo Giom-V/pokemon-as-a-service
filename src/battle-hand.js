@@ -10,9 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import * as Sprite from './sprites.js'
-import { BATTLE_TIERS } from './battle-tiers.js'
-import { ITEMS } from './items-list.js';
+import { BATTLE_TIERS } from './shared/battle-tiers.js'
 
 class BattleBox extends PolymerElement {
   static get template() {

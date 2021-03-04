@@ -10,12 +10,12 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import * as Sprite from './sprites.js';
-import * as Q from './quests'
-import * as Pkmn from './pokemon'
-import * as R from './research'
+import * as Sprite from './shared/sprites.js';
+import * as Q from './shared/quests'
+import * as Pkmn from './shared/pokemon'
+import * as R from './shared/research'
 import { getForecasts } from './utils'
-import { Globe } from './locations-list.js';
+import { Globe } from './shared/locations-list.js';
 
 class MyQuests extends PolymerElement {
   static get template() {

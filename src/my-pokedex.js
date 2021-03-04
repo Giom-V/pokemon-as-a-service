@@ -10,11 +10,11 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import { Badge } from './badge.js';
+import { Badge } from './shared/badge.js';
 import { openPokedex, ObjectEntries } from './utils.js';
-import * as Sprite from './sprites.js';
-import { SHINY_KANTO, SHINY_JOHTO, SHINY_HOENN, SHINY_SINNOH, SHINY_LIST_ALL } from './shiny';
-import * as Pkmn from './pokemon';
+import * as Sprite from './shared/sprites.js';
+import { SHINY_KANTO, SHINY_JOHTO, SHINY_HOENN, SHINY_SINNOH, SHINY_LIST_ALL } from './shared/shiny';
+import * as Pkmn from './shared/pokemon';
 
 const RANGE = [
   [],

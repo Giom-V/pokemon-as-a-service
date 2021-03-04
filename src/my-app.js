@@ -38,7 +38,7 @@ import './picker-items-dialog';
 import './picker-pokemon';
 import './picker-pokemon-dialog';
 import './stats-hexagon';
-import { Globe } from './locations-list.js';
+import { Globe } from './shared/locations-list.js';
 import { getForecasts } from './utils.js';
 // import { afterNextRender } from '@polymer/polymer/lib/utils/render-status';
 

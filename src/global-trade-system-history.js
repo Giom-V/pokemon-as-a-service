@@ -10,7 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import * as Pkmn from './pokemon'
+import * as Pkmn from './shared/pokemon'
 
 class GlobalTradeSystemHistory extends PolymerElement {
   static get template() {

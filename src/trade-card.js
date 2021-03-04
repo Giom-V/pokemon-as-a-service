@@ -11,9 +11,9 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 
 import './shared-styles.js';
-import {Badge} from './badge';
-import {ITEMS} from './items-list.js';
-import * as Sprite from './sprites'
+import {Badge} from './shared/badge';
+import {ITEMS} from './shared/items-list.js';
+import * as Sprite from './shared/sprites'
 
 const BG_COLOR = [
   'url("/images/sprites/bgvar0.png")',

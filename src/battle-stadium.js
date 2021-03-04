@@ -12,12 +12,12 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import './collapsible-card.js';
 import './hp-bar'
-import * as Sprite from './sprites.js'
-import { BATTLE_TIERS } from './battle-tiers.js'
-import { ITEMS } from './items-list.js';
-import { RED_ORB, BLUE_ORB } from './legendary-quests.js';
+import * as Sprite from './shared/sprites.js'
+import { BATTLE_TIERS } from './shared/battle-tiers.js'
+import { ITEMS } from './shared/items-list.js';
+import { RED_ORB, BLUE_ORB } from './shared/legendary-quests.js';
 import { getForecasts } from './utils'
-import { Globe } from './locations-list'
+import { Globe } from './shared/locations-list'
 
 const TIERS = BATTLE_TIERS
 
@@ -483,7 +483,7 @@ class BattleStadium extends PolymerElement {
 
     this.$['leaderboard-pagination'].size = 4
     this.$['leaderboard-pagination'].onPage = (index) => {
-      const cup = ['Traditional', 'Red Cup', 'Emerald Cup', 'Tiny Cup'][index]
+      const cup = ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Tiny Cup'][index]
       this.populateLeaderboardTier(cup)
     }
   }

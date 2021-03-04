@@ -1,8 +1,8 @@
-import { Badge } from "./badge";
-import * as Sprite from './sprites'
-import * as Pkmn from './pokemon'
-import { ITEMS } from "./items-list";
-import { datastore } from "./pokemon";
+import { Badge } from "./shared/badge";
+import * as Sprite from './shared/sprites'
+import * as Pkmn from './shared/pokemon'
+import { ITEMS } from "./shared/items-list";
+import { datastore } from "./shared/pokemon";
 
 function getMoves(moves) {
   if (!moves) return 'None'

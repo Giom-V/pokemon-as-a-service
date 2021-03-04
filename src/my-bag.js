@@ -10,13 +10,13 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import * as Sprite from './sprites.js';
-import { ITEMS } from './items-list.js'
-import * as Pkmn from './pokemon'
-import * as Quests from './quests'
-import * as L from './legendary-quests'
+import * as Sprite from './shared/sprites.js';
+import { ITEMS } from './shared/items-list.js'
+import * as Pkmn from './shared/pokemon'
+import * as Quests from './shared/quests'
+import * as L from './shared/legendary-quests'
 import { ItemEntries } from './utils.js';
-import {ItemAvailability} from './items-availablity'
+import {ItemAvailability} from './shared/items-availablity'
 
 class MyBag extends PolymerElement {
   static get template() {

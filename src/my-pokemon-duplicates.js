@@ -10,8 +10,8 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import * as Sprite from './sprites.js';
-import * as Pkmn from './pokemon'
+import * as Sprite from './shared/sprites.js';
+import * as Pkmn from './shared/pokemon'
 
 class MyPokemonDuplicates extends PolymerElement {
   static get template() {

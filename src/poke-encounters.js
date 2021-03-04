@@ -10,12 +10,12 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import * as Sprite from './sprites.js';
-import { SHINY_LIST } from './shiny';
-import { ITEMS } from './items-list.js';
+import * as Sprite from './shared/sprites.js';
+import { SHINY_LIST } from './shared/shiny';
+import { ITEMS } from './shared/items-list.js';
 import { getForecasts } from './utils.js';
-import { Globe } from './locations-list'
-import * as Q from './quests'
+import { Globe } from './shared/locations-list'
+import * as Q from './shared/quests'
 
 class PokeEncounters extends PolymerElement {
   static get template() {

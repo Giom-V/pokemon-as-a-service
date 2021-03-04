@@ -16,11 +16,11 @@ import '@polymer/paper-item/paper-item.js';
 import './collapsible-card'
 
 import './shared-styles.js';
-import { Badge } from './badge.js'
-import * as Sprite from './sprites.js';
+import { Badge } from './shared/badge.js'
+import * as Sprite from './shared/sprites.js';
 import './trade-card.js';
-import * as Pkmn from './pokemon'
-import { ITEMS } from './items-list'
+import * as Pkmn from './shared/pokemon'
+import { ITEMS } from './shared/items-list'
 /**
  * IMPORTANT:
  *   When applying a new install of CEL,

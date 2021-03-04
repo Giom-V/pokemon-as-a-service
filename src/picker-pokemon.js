@@ -10,9 +10,9 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import {Badge} from './badge.js';
-import * as Sprite from './sprites.js';
-import * as Pkmn from './pokemon'
+import {Badge} from './shared/badge.js';
+import * as Sprite from './shared/sprites.js';
+import * as Pkmn from './shared/pokemon'
 import {CelSpec, TextFormatter} from 'cel-spec-js'
 
 class PokemonPicker extends PolymerElement {
@@ -44,7 +44,7 @@ class PokemonPicker extends PolymerElement {
         }
 
         .pokemon-badge.var0 {
-          background: url('/images/sprites/bgvar0.png');
+          background: ushared/rl('/images/sprites/bgvar0.png');
         }
         .pokemon-badge.var1 {
           background: url('/images/sprites/bgvar1.png');

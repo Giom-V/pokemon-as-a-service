@@ -10,7 +10,6 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import * as Sprite from './sprites.js';
 import { getForecasts } from './utils.js';
 
 const DEFAULT_LOCATION = 'US-MTV'

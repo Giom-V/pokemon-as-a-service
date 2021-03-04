@@ -10,10 +10,9 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import * as Sprite from './sprites.js';
-import { ITEMS } from './items-list.js'
-import {getNextPlotCost, getTotalPlots, isBerryHarvestable} from './farming'
-import { Badge } from './badge.js';
+import * as Sprite from './shared/sprites.js';
+import {getNextPlotCost, getTotalPlots, isBerryHarvestable} from './shared/farming'
+import { Badge } from './shared/badge.js';
 
 class MyFarm extends PolymerElement {
   static get template() {

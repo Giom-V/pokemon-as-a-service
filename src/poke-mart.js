@@ -10,9 +10,9 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import * as Sprite from './sprites.js';
+import * as Sprite from './shared/sprites.js';
 
-import { ITEMS, BAZAAR } from './items-list'
+import { ITEMS, BAZAAR } from './shared/items-list'
 import { ObjectEntries } from './utils.js';
 
 class PokeMart extends PolymerElement {

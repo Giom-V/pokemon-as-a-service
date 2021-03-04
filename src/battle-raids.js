@@ -10,15 +10,15 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import * as Sprite from './sprites.js'
-import * as Pkmn from './pokemon'
-import { ITEMS } from './items-list'
+import * as Sprite from './shared/sprites.js'
+import * as Pkmn from './shared/pokemon'
+import { ITEMS } from './shared/items-list'
 import './hp-bar'
 import './collapsible-card'
-import { Badge } from './badge.js';
+import { Badge } from './shared/badge.js';
 import { ObjectEntries } from './utils.js';
-import { GLOBAL_QUEST_DATE } from './quests.js';
-import * as RB from './raid-bosses'
+import { GLOBAL_QUEST_DATE } from './shared/quests.js';
+import * as RB from './shared/raid-bosses'
 
 class BattleRaids extends PolymerElement {
   static get template() {

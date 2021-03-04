@@ -10,7 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import * as Sprite from './sprites.js'
+import * as Sprite from './shared/sprites.js'
 
 class DowsingMachine extends PolymerElement {
   static get template() {

@@ -10,8 +10,8 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import { Badge } from './badge.js';
-import { ITEMS } from './items-list.js'
+import { Badge } from './shared/badge.js';
+import { ITEMS } from './shared/items-list.js'
 
 class DayCare extends PolymerElement {
   static get template() {
@@ -75,7 +75,7 @@ class DayCare extends PolymerElement {
         </p>
         <p>
           The <b>Day Care breeding club</b> currently is accepting
-          <em>Vileplume/Bellossom¹</em> and <em>Vileplume/Bellossom²</em>.
+          <em>Clefable¹</em> and <em>Clefable²</em>.
         </p>
       </collapsible-card>
 
