@@ -1039,7 +1039,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
     victoryMsg: `The ${opponentPokemon.species} was defeated! It reverted to normal size!`,
     moveLogic: raidBattleSettings[rating].moveLogic,
     targetingLogic: raidBattleSettings[rating].targetingLogic,
-    pctLogs: {...raidBattleSettings[rating].pctLogs},
+    pctLogs: [...raidBattleSettings[rating].pctLogs],
   }
   return execute(playerPokemon, [opponentPokemon], options, location)
 }

@@ -305,6 +305,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
         console.warn(`Dynamic target for boss ${caster.species} undefined`)
         return validTargets[0]
       }
+      return dynamicTarget
     }
     return validTargets[0]
   })()
