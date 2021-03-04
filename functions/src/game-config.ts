@@ -4,14 +4,14 @@ import { ItemId } from './type-item';
 
 const db = admin.firestore();
 
-export const GROUP_BADGE_ID = 132
+export const GROUP_BADGE_ID = 133
 
 export const MAIL_BADGES = {
-  'potw-132': 'Ditto',
+  'potw-133': 'Eevee',
 }
 
 export const BREEDING_CLUB = [
-  P.Oddish
+  P.Cleffa
 ]
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
