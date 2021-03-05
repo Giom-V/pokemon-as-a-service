@@ -537,7 +537,7 @@ export const captureSpiritomb: LegendaryQuest = {
     msg: 'An eerie voice seeks the growth of 108.'
   }, {
     completed: (r) => r.location.terrain === 'Rural' && r.location.region === 'Asia',
-    msg: 'An eerie voice comes from an old shrine.'
+    msg: 'An eerie voice comes from an old shrine in a small village.'
   }]
 }
 
@@ -552,17 +552,17 @@ export const captureAzelf: LegendaryQuest = {
     completed: (r) => r.raidRecord[1] >= 10,
     msg: 'The strange sighting may be looking for strong trainers.'
   }, {
-    completed: (r) => false,
-    msg: 'This step cannot be completed at this time.'
+    completed: requirePokemon([P.Pachirisu, P.Chatot, P.Lumineon, P.Bronzor]),
+    msg: 'There are many Pokémon that are only sighted in certain locations.'
   }, {
-    completed: (r) => false,
-    msg: 'This step cannot be completed at this time.'
+    completed: requirePokemon([P.Combee, P.Vespiquen]),
+    msg: 'Wherever this strange sighting goes, there are Pokémon attracted by sweet honey.'
   }, {
     completed: requireItem(['waveincense', 'fullincense', 'roseincense', 'rockincense', 'oddincense', 'pureincense', 'seaincense']),
     msg: 'The strange sighting may be looking for a strong smoke scent.'
   }, {
     completed: requirePokemon(`${P.Gastrodon}-westsea` as BadgeId),
-    msg: 'Have you heard of a Pokemon that only appears in the west?'
+    msg: 'Have you heard of a Pokémon that only appears in the west?'
   }]
 }
 
@@ -580,14 +580,14 @@ export const captureUxie: LegendaryQuest = {
     completed: requirePokemon([P.Buizel, P.Riolu, P.Buneary, P.Hippopotas, P.Kricketot, P.Budew, P.Bidoof, P.Glameow]),
     msg: 'Lakes can appear in all kinds of terrains.'
   }, {
-    completed: (r) => false,
-    msg: 'This step cannot be completed at this time.'
+    completed: requirePokemon([P.Combee, P.Vespiquen]),
+    msg: 'Wherever this strange sighting goes, there are Pokémon attracted by sweet honey.'
   }, {
     completed: requireItem(['tm-Rollout', 'tm-Ancient Power', 'tm-Double Hit', 'tr-Mimic']),
     msg: 'There are some moves that can cause a Pokémon to evolve.'
   }, {
     completed: requirePokemon(`${P.Gastrodon}-eastsea` as BadgeId),
-    msg: 'Have you heard of a Pokemon that only appears in the east?'
+    msg: 'Have you heard of a Pokémon that only appears in the east?'
   }]
 }
 
@@ -608,11 +608,11 @@ export const captureDialga: LegendaryQuest = {
     completed: requirePokemon(P.Honchkrow),
     msg: 'There are reportedly large crow-like Pokémon flying towards the mountains.'
   }, {
-    completed: (r) => false,
-    msg: 'This step cannot be completed at this time.'
+    completed: requirePokemon(P.Rampardos),
+    msg: 'In another time, Pokémon with large skulls roamed the land.'
   }, {
     completed: requirePokemon(P.Skuntank),
-    msg: 'There is a foul odor being emitted by Pokemon near the mountains.'
+    msg: 'There is a foul odor being emitted by Pokémon near the mountains.'
   }, {
     completed: requirePokemon('potw-201-!' as BadgeId),
     msg: 'A certain legend is seen in carvings of the mountain cliffside!'
@@ -623,8 +623,8 @@ export const captureDialga: LegendaryQuest = {
     completed: requireItem('choiceband'),
     msg: 'You will need to choose lot of strength.'
   }, {
-    completed: (r) => false,
-    msg: 'N/A'
+    completed: requirePokemon(P.Gallade),
+    msg: 'A Psychic-type Pokémon with sharp blades may help you finish the journey.'
   }]
 }
 
@@ -645,11 +645,11 @@ export const capturePalkia: LegendaryQuest = {
     completed: requirePokemon(P.Mismagius),
     msg: 'There are reportedly large witch-like Pokémon flying towards the mountains.'
   }, {
-    completed: (r) => false,
-    msg: 'This step cannot be completed at this time.'
+    completed: requirePokemon(P.Bastiodon),
+    msg: 'When the place was different, Pokémon with thick skulls roamed the land.'
   }, {
     completed: requirePokemon(P.Purugly),
-    msg: 'An unattractive-looking Pokemon is headed towards the mountains.'
+    msg: 'An unattractive-looking Pokémon is headed towards the mountains.'
   }, {
     completed: requirePokemon('potw-201-?' as BadgeId),
     msg: 'A certain legend is seen in carvings. What do they mean?'
@@ -660,23 +660,23 @@ export const capturePalkia: LegendaryQuest = {
     completed: requireItem('choicespecs'),
     msg: 'You will need to choose to see new things.'
   }, {
-    completed: (r) => false,
-    msg: 'N/A'
+    completed: requirePokemon(P.Froslass),
+    msg: 'A Ghost-type Pokémon familiar with the icy peaks may help you complete your journey.'
   }]
 }
 
 export const captureGirantina: LegendaryQuest = {
   hints: [{
-    completed: requirePokemon([]),
+    completed: requirePokemon([P.Dialga, P.Palkia]),
     msg: 'Before you can leave reality, you must have a grasp over time and space.'
   }, {
     completed: requireItem('choicescarf'),
     msg: 'It may be cold on the other side, so you should choose something warm.'
   }, {
-    completed: requirePokemon([]),
-    msg: 'N/A'
+    completed: requirePokemon([P.Rotom_Fan, P.Rotom_Frost, P.Rotom_Heat, P.Rotom_Mow, P.Rotom_Wash]),
+    msg: 'Make sure you pack your appliances before leaving.'
   }, {
-    completed: requirePokemon([]),
+    completed: requirePokemon(P.Cranidos),
     msg: 'Gym Leader Roark has a hardy Cranidos.'
   }, {
     completed: requirePokemon(P.Roserade),
@@ -691,10 +691,10 @@ export const captureGirantina: LegendaryQuest = {
     completed: requirePokemon(P.Floatzel),
     msg: 'Gym Leader Crasher Wake has a swift Floatzel.'
   }, {
-    completed: requirePokemon([]),
+    completed: requirePokemon(P.Bastiodon),
     msg: 'Gym Leader Byron has a sturdy Bastiodon.'
   }, {
-    completed: requirePokemon([]),
+    completed: requirePokemon(P.Froslass),
     msg: 'Gym Leader Candice has a haunted Froslass.'
   }, {
     completed: requirePokemon(P.Electivire),
@@ -717,10 +717,10 @@ export const captureRegigias: LegendaryQuest = {
     msg: 'You may need a leeching sphere to enter.'
   }, {
     completed: requirePokemon([P.Happiny, P.Bonsly, P.Mime_Jr, P.Mantyke]),
-    msg: 'The entrance is too small. Maybe small or young Pokemon can slip inside.'
+    msg: 'The entrance is too small. Maybe small or young Pokémon can slip inside.'
   }, {
-    completed: (r) => false,
-    msg: 'N/A'
+    completed: requirePokemon([P.Wormadam_Plant, P.Wormadam_Sandy, P.Wormadam_Trash]),
+    msg: 'There are three possible paths, made of different materials, but all of them seem to have been left behind by a bug.'
   }]
 }
 
@@ -732,7 +732,7 @@ export const captureHeatran: LegendaryQuest = {
     completed: requireItem('tr-Rock Polish'),
     msg: 'Rocks are falling quickly down the mountain. As they roll, they become smoother.'
   }, {
-    completed: requirePokemon([]),
+    completed: requirePokemon(P.Vespiquen),
     msg: 'Elite Four member Aaron has an intimidating Vespiquen.'
   }, {
     completed: requirePokemon([`${P.Hippowdon}-female` as BadgeId, `${P.Hippowdon}-male` as BadgeId]),
@@ -741,10 +741,10 @@ export const captureHeatran: LegendaryQuest = {
     completed: requirePokemon(P.Magmortar),
     msg: 'Elite Four member Flint has a rash Magmortar.'
   }, {
-    completed: requirePokemon([]),
+    completed: requirePokemon(P.Gallade),
     msg: 'Elite Four member Lucian has a focused Gallade.'
   }, {
-    completed: requirePokemon([]),
+    completed: requirePokemon(P.Garchomp),
     msg: 'Champion Cynthia has an incredible Garchomp.'
   }, {
     completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
@@ -780,22 +780,22 @@ export const captureCresselia: LegendaryQuest = {
 export const captureManaphy: LegendaryQuest = {
   hints: [{
     completed: (r) => r.berryGrown >= 64,
-    msg: 'You find a mysterious egg at the beach. You are asked to meet a Pokemon Ranger in Ring Town. You see farmland in the distance as you wait.'
+    msg: 'You find a mysterious egg at the beach. You are asked to meet a Pokémon Ranger in Ring Town. You see farmland in the distance as you wait.'
   }, {
     completed: requirePokemon(P.Leafeon),
-    msg: 'The Pokemon Ranger takes you to the Raira Forest, where there is a lot of moss.'
+    msg: 'The Pokémon Ranger takes you to the Raira Forest, where there is a lot of moss.'
   }, {
     completed: requirePokemon(P.Glaceon),
-    msg: 'The Pokemon Ranger takes you to Panulla Cave, where there is a lot of ice.'
+    msg: 'The Pokémon Ranger takes you to Panulla Cave, where there is a lot of ice.'
   }, {
     completed: requirePokemon([P.Probopass, P.Magnezone]),
-    msg: 'The Pokemon Ranger takes you to Shikura Mountains. Its strong magnetic field disrupts your compass.'
+    msg: 'The Pokémon Ranger takes you to Shikura Mountains. Its strong magnetic field disrupts your compass.'
   }, {
     completed: requireItem('tr-Aqua Ring'),
     msg: 'The mysterious egg seems to have something to do with the ocean. Can the ocean water restore its health?'
   }, {
     completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
-    msg: 'The Pokemon Ranger wonders if you should hatch the egg, not sure if you have experience catching Pokemon.'
+    msg: 'The Pokémon Ranger wonders if you should hatch the egg, not sure if you have experience catching Pokemon.'
   }, {
     completed: (r) => r.location.terrain === 'Oceanic',
     msg: 'The egg may hatch if it can return to where it was laid.'
@@ -808,13 +808,13 @@ export const captureDarkrai: LegendaryQuest = {
     msg: 'You are supposed to meet Looker in Jubilife City. He is asleep with no indication of waking soon.'
   }, {
     completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
-    msg: 'Looker suggests a Pokemon did this to him. He wants to know whether you will be able to catch it.'
+    msg: 'Looker suggests a Pokémon did this to him. He wants to know whether you will be able to catch it.'
   }, {
-    completed: requirePokemon([]),
-    msg: 'Looker says this Pokemon has a rival, a bright light at night.'
+    completed: requirePokemon(P.Cresselia),
+    msg: 'Looker says this Pokémon has a rival, a bright light at night.'
   }, {
     completed: requirePokemon([P.Gliscor, P.Weavile, P.Lickilicky, P.Tangrowth]),
-    msg: 'Looker suggests you should add Pokemon to your team, experienced at night that can rollout with a history of power.'
+    msg: 'Looker suggests you should add Pokémon to your team, experienced at night that can rollout with a history of power.'
   }, {
     completed: requireItem('tm-Dream Eater'),
     msg: 'Looker says he had nightmares and does not want someone to consume his sleep.'
@@ -836,7 +836,7 @@ export const captureShaymin: LegendaryQuest = {
     msg: 'Professor Oak is standing '
   }, {
     completed: requirePokemon(P.Rhyperior),
-    msg: 'Professor Oak is protecting a Pokemon so it can surf without taking damage.'
+    msg: 'Professor Oak is protecting a Pokémon so it can surf without taking damage.'
   }, {
     completed: requireItem('tm-Leaf Storm'),
     msg: 'In the distance you can see a garden, but gusts of wind are blowing leaves around.'
@@ -851,7 +851,7 @@ export const captureShaymin: LegendaryQuest = {
 
 export const captureArceus: LegendaryQuest = {
   hints: [{
-    completed: (r) => false,
+    completed: requirePokemon([P.Dialga, P.Palkia, /*P.Girantina*/]),
     msg: 'TBD'
   }, {
     completed: requireItem(['tm-Stone Edge', 'tm-Leaf Storm', 'tm-Close Combat', 'tm-Brine']),
