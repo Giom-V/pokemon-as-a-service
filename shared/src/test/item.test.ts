@@ -231,7 +231,7 @@ test('Functional evolutions', t => {
 
 test('Burmy evolution', t => {
   const currentBadges: P.BadgeId[] = [
-    P.Burmy_Male,
+    Pokemon(P.Burmy, {gender: 'male'}),
     P.Burmy_Plant_Female,
     P.Burmy_Sandy_Female,
     P.Burmy_Trash_Female,
@@ -243,7 +243,7 @@ test('Burmy evolution', t => {
   } as Record<ItemId, number>
 
   t.deepEqual(useItem({
-    target: P.Burmy_Male,
+    target: Pokemon(P.Burmy, {gender: 'male'}),
     item: 'rarecandy',
     hours, location, currentBadges, items,
   }), {
@@ -259,6 +259,6 @@ test('Burmy evolution', t => {
   }), {
     consumedItem: true,
     index: 3,
-    output: Pokemon(P.Wormadam_Trash, {gender: 'female'}),
+    output: Pokemon(P.Wormadam_Trash, {form: 'trash', gender: 'female'}),
   })
 })

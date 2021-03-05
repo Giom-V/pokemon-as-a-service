@@ -3,25 +3,33 @@ import * as S from '../sprites'
 
 test('Get item correctly', t => {
   t.is(
-    'https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media',
+    '/images/sprites/items/potw-item-pokeball.png',
     S.item('pokeball')
   )
 })
 
 test('Generate img tag', t => {
   t.is(
-    '<img src="https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-pokeball.png?alt=media" />',
+    '<img src="/images/sprites/items/potw-item-pokeball.png" />',
     S.img(S.item('pokeball'))
   )
 })
 
-test('Get tm/tr correct with indirection', t => {
+test('Get item sprite correct with indirection', t => {
   t.is(
-    'https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-tm-Grass.png?alt=media',
+    '/images/sprites/items/potw-item-tm-Grass.png',
     S.item('tm-Leaf Storm')
   )
   t.is(
-    'https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-item-tr-Electric.png?alt=media',
+    '/images/sprites/items/potw-item-tr-Electric.png',
     S.item('tr-Thunder Wave')
+  )
+  t.is(
+    '/images/sprites/berries/cheri.png',
+    S.item('cheri')
+  )
+  t.is(
+    '/images/sprites/items/potw-item-dawnstone.png',
+    S.item('dawnstone')
   )
 })
