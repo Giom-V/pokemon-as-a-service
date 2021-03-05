@@ -576,6 +576,156 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     usable: () => true,
     consumes: () => false,
   },
+  brokenfan: {
+    filter: [P.Rotom, P.Rotom_Fan, P.Rotom_Frost, P.Rotom_Heat, P.Rotom_Mow, P.Rotom_Wash],
+    pokemon: {
+      [P.Rotom]: {
+        badge: P.Rotom_Fan,
+      },
+      [P.Rotom_Fan]: {
+        badge: P.Rotom_Fan,
+      },
+      [P.Rotom_Frost]: {
+        badge: P.Rotom_Fan,
+      },
+      [P.Rotom_Heat]: {
+        badge: P.Rotom_Fan,
+      },
+      [P.Rotom_Mow]: {
+        badge: P.Rotom_Fan,
+      },
+      [P.Rotom_Wash]: {
+        badge: P.Rotom_Fan,
+      },
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  brokenfridge: {
+    filter: [P.Rotom, P.Rotom_Fan, P.Rotom_Frost, P.Rotom_Heat, P.Rotom_Mow, P.Rotom_Wash],
+    pokemon: {
+      [P.Rotom]: {
+        badge: P.Rotom_Frost,
+      },
+      [P.Rotom_Fan]: {
+        badge: P.Rotom_Frost,
+      },
+      [P.Rotom_Frost]: {
+        badge: P.Rotom_Frost,
+      },
+      [P.Rotom_Heat]: {
+        badge: P.Rotom_Frost,
+      },
+      [P.Rotom_Mow]: {
+        badge: P.Rotom_Frost,
+      },
+      [P.Rotom_Wash]: {
+        badge: P.Rotom_Frost,
+      },
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  brokenmicrowave: {
+    filter: [P.Rotom, P.Rotom_Fan, P.Rotom_Frost, P.Rotom_Heat, P.Rotom_Mow, P.Rotom_Wash],
+    pokemon: {
+      [P.Rotom]: {
+        badge: P.Rotom_Heat,
+      },
+      [P.Rotom_Fan]: {
+        badge: P.Rotom_Heat,
+      },
+      [P.Rotom_Frost]: {
+        badge: P.Rotom_Heat,
+      },
+      [P.Rotom_Heat]: {
+        badge: P.Rotom_Heat,
+      },
+      [P.Rotom_Mow]: {
+        badge: P.Rotom_Heat,
+      },
+      [P.Rotom_Wash]: {
+        badge: P.Rotom_Heat,
+      },
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  brokenmower: {
+    filter: [P.Rotom, P.Rotom_Fan, P.Rotom_Frost, P.Rotom_Heat, P.Rotom_Mow, P.Rotom_Wash],
+    pokemon: {
+      [P.Rotom]: {
+        badge: P.Rotom_Mow,
+      },
+      [P.Rotom_Fan]: {
+        badge: P.Rotom_Mow,
+      },
+      [P.Rotom_Frost]: {
+        badge: P.Rotom_Mow,
+      },
+      [P.Rotom_Heat]: {
+        badge: P.Rotom_Mow,
+      },
+      [P.Rotom_Mow]: {
+        badge: P.Rotom_Mow,
+      },
+      [P.Rotom_Wash]: {
+        badge: P.Rotom_Mow,
+      },
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  brokenwasher: {
+    filter: [P.Rotom, P.Rotom_Fan, P.Rotom_Frost, P.Rotom_Heat, P.Rotom_Mow, P.Rotom_Wash],
+    pokemon: {
+      [P.Rotom]: {
+        badge: P.Rotom_Wash,
+      },
+      [P.Rotom_Fan]: {
+        badge: P.Rotom_Wash,
+      },
+      [P.Rotom_Frost]: {
+        badge: P.Rotom_Wash,
+      },
+      [P.Rotom_Heat]: {
+        badge: P.Rotom_Wash,
+      },
+      [P.Rotom_Mow]: {
+        badge: P.Rotom_Wash,
+      },
+      [P.Rotom_Wash]: {
+        badge: P.Rotom_Wash,
+      },
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  brokenlight: {
+    filter: [P.Rotom, P.Rotom_Fan, P.Rotom_Frost, P.Rotom_Heat, P.Rotom_Mow, P.Rotom_Wash],
+    pokemon: {
+      [P.Rotom]: {
+        badge: P.Rotom,
+      },
+      [P.Rotom_Fan]: {
+        badge: P.Rotom,
+      },
+      [P.Rotom_Frost]: {
+        badge: P.Rotom,
+      },
+      [P.Rotom_Heat]: {
+        badge: P.Rotom,
+      },
+      [P.Rotom_Mow]: {
+        badge: P.Rotom,
+      },
+      [P.Rotom_Wash]: {
+        badge: P.Rotom,
+      },
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
   expcandyxs: {
     // 4/(x * .75) <= 1/2, x ~ 12
     filter: getPokemonLevel(12),

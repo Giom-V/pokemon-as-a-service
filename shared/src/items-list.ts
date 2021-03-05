@@ -661,7 +661,10 @@ const ITEMS_BERRIES: BerryList = {
   liechi: BERRY_PINCH('Liechi Berry', 'Attack'),
   ganlon: BERRY_PINCH('Ganlon Berry', 'Defense'),
   salac: BERRY_PINCH('Salac Berry', 'Speed'),
-  petaya: BERRY_PINCH('Petaya Berry', 'Sp attack'),
+  petaya: BERRY_PINCH('Petaya Berry', 'Special Attack'),
+  apicot: BERRY_PINCH('Apicot Berry', 'Special Defense'),
+  lansat: BERRY_PINCH('Lansat Berry', 'Critical-Hit Ratio'),
+  starf: BERRY_PINCH('Starf Berry', 'Randomly-Picked'),
 }
 
 const ITEMS_FERTILIZER: ItemList = {
@@ -698,7 +701,7 @@ const ITEMS_FERTILIZER: ItemList = {
   boostmulch: {
     label: 'Boost Mulch', category: 'fertilizer',
     description: 'A mulch that decreases growth time',
-    buy: 0, sell: 0,
+    buy: 3, sell: 1,
     battle: false, daycare: false,
   },
   richmulch: {
@@ -1276,6 +1279,12 @@ const ITEMS_TMS: ItemList = {
     buy: 0, sell: 15,
     battle: true, daycare: false,
   },
+  [TX('tm', 'Ice Shard')]: {
+    label: 'TM-047 Ice Shard',
+    category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
   [TX('tm', 'Smelling Salts')]: {
     label: 'TM-049 Smelling Salts',
     category: 'tms',
@@ -1699,6 +1708,12 @@ const ITEMS_TRS: ItemList = {
     label: 'TR-054 Tailwind',
     category: 'trs',
     buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Wish')]: {
+    label: 'TR-055 Wish',
+    category: 'trs',
+    buy: 10, sell: 5,
     battle: true, daycare: false,
   },
   // 'tr-Endure': {
@@ -2175,5 +2190,41 @@ export const BAZAAR: Bazaar = {
         rate: 4,
       }]
     })()
+  },
+  platinumGhost: {
+    name: 'Appliance Guy',
+    isOpen: (date, items) => {
+      if (items.brokenfan >= 1 &&
+          items.brokenfridge >= 1 &&
+          items.brokenlight >= 1 &&
+          items.brokenmicrowave >= 1 &&
+          items.brokenmower >= 1 &&
+          items.brokenwasher >= 1) {
+        return BAZAAR_SOLDOUT
+      }
+      // 
+      return BAZAAR_OPEN
+    },
+    currency: 'heartscale',
+    maxItems: 1,
+    items: [{
+      name: 'brokenfan',
+      rate: 4,
+    }, {
+      name: 'brokenfridge',
+      rate: 4,
+    }, {
+      name: 'brokenlight',
+      rate: 4,
+    }, {
+      name: 'brokenmicrowave',
+      rate: 4,
+    }, {
+      name: 'brokenmower',
+      rate: 4,
+    }, {
+      name: 'brokenwasher',
+      rate: 4,
+    }]
   },
 }
