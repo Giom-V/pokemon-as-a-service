@@ -228,6 +228,7 @@ export const sinnoh: PokemonData = {
     move: ['Bug Bite'],
     moveTMs: ['Bide', 'Mud-Slap', 'Snore', 'Endeavor', 'String Shot'],
     novelMoves: [[],
+      ['Struggle Bug', 'Endeavor'], // FIXME
       ['Struggle Bug', 'Endeavor'],
     ]
   },
@@ -244,7 +245,8 @@ export const sinnoh: PokemonData = {
       'Screech', 'Sunny Day', 'Rain Dance', 'Swords Dance', 'Knock Off',
     ],
     novelMoves: [[],
-      ['Night Slash', 'Focus Energy']
+      ['Night Slash', 'Focus Energy'], // FIXME
+      ['Night Slash', 'Focus Energy'],
     ]
   },
   'potw-403': {
@@ -338,7 +340,7 @@ export const sinnoh: PokemonData = {
       ['Shadow Ball'],
       ['Dazzling Gleam', 'Grass Whistle'],
     ],
-  },/*
+  },
   'potw-408': {
     species: 'Cranidos',
     type1: 'Rock',
@@ -398,9 +400,9 @@ export const sinnoh: PokemonData = {
       'Stone Edge', 'Rock Slide', 'Flash Cannon', 'Ancient Power', 'Iron Defense',
       'Mud-Slap', 'Screech', 'Rock Blast',
     ]
-  },*/
+  },
   'potw-412': {
-    species: 'Burmy',
+    species: 'Burmy', gender: ['male', 'female'], // For compat
     type1: 'Bug',
     pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
     eggBase: 'potw-412', eggGroup: 'Bug',
@@ -1160,7 +1162,7 @@ export const sinnoh: PokemonData = {
       'Water Pulse', 'Calm Mind', 'Shadow Ball', 'Flash Cannon',
     ],
     novelMoves: [[],
-      ['Water Pulse', 'Swords Dance']
+      ['Water Pulse', 'Nasty Plot']
     ],
   },
   'potw-449': {
@@ -1713,7 +1715,7 @@ export const sinnoh: PokemonData = {
       ['Thunderbolt'],
       ['Water Pulse', 'Hail'],
     ]
-  },/*
+  },
   'potw-479': {
     species: 'Rotom',
     type1: 'Electric', type2: 'Ghost',
@@ -1797,7 +1799,7 @@ export const sinnoh: PokemonData = {
       'Swift', 'Thunderbolt', 'Shadow Ball', 'Hyper Voice', 'Dark Pulse',
       'Nasty Plot',
     ]
-  },*/
+  },
   'potw-480': {
     species: 'Uxie',
     type1: 'Psychic',
@@ -1842,7 +1844,7 @@ export const sinnoh: PokemonData = {
       'Fire Punch', 'Ice Punch', 'Knock Off', 'Switcheroo', 'Thunder Punch',
       'Swift', 'Mud-Slap',
     ]
-  },/*
+  },
   'potw-483': {
     species: 'Dialga',
     type1: 'Steel', type2: 'Dragon',
@@ -1899,6 +1901,21 @@ export const sinnoh: PokemonData = {
       'Rock Slide', 'Ancient Power', 'Mud-Slap', 'Icy Wind',
     ]
   },
+  'potw-487': {
+    species: 'Girantina',
+    type1: 'Ghost', type2: 'Dragon',
+    pokedex: `A Pokémon that is said to live in a world on the reverse side of ours. It appears in an ancient cemetery.`,
+    hp: 150, attack: 100, defense: 120, spAttack: 100, spDefense: 120, speed: 90,
+    move: ['Shadow Force', 'Dragon Breath'],
+    moveTMs: [...finalTms,
+      'Scary Face', 'Ominous Wind', 'Ancient Power', 'Shadow Claw', 'Calm Mind',
+      'Sunny Day', 'Rain Dance', 'Safeguard', 'Iron Tail', 'Thunderbolt',
+      'Earthquake', 'Shadow Ball', 'Shock Wave', 'Aerial Ace', 'Energy Ball',
+      'Charge Beam', 'Dragon Pulse', 'Will-O-Wisp', 'Stone Edge', 'Thunder Wave',
+      'Dark Pulse', 'Dream Eater', 'Defog', 'Draco Meteor', 'Fury Cutter',
+      'Icy Wind', 'Swift', 'Aqua Tail', 'Mud-Slap',
+    ]
+  },
   'potw-487-altered': {
     species: 'Girantina',
     type1: 'Ghost', type2: 'Dragon',
@@ -1928,7 +1945,7 @@ export const sinnoh: PokemonData = {
       'Dark Pulse', 'Dream Eater', 'Defog', 'Draco Meteor', 'Fury Cutter',
       'Icy Wind', 'Swift', 'Aqua Tail', 'Mud-Slap', 'Tailwind'
     ]
-  },*/
+  },
   'potw-488': {
     species: 'Cresselia',
     type1: 'Psychic',
@@ -1983,6 +2000,18 @@ export const sinnoh: PokemonData = {
       'Thunder Wave', 'Swords Dance', 'Rock Slide', 'Icy Wind', 'Knock Off',
       'Ominous Wind', 'Switcheroo', 'Swift', 'Mud-Slap',
     ]
+  },
+  'potw-492': {
+    species: 'Shaymin',
+    type1: 'Grass',
+    pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,
+    hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
+    move: 'Seed Flare',
+    moveTMs: [...finalTms,
+      'Defense Curl', 'Energy Ball', 'Grass Whistle', 'Sunny Day', 'Mega Drain',
+      'Safeguard', 'Solar Beam', 'Swords Dance', 'Ominous Wind', 'Swift', 'Endeavor',
+      'Mud-Slap', 'Seed Bomb', 'Tailwind',
+    ],
   },
   'potw-492-land': {
     species: 'Shaymin',
