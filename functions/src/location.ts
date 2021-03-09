@@ -7,16 +7,37 @@ import { Location, WeatherType, RegionType, Globe, season } from './shared/locat
 const db = admin.firestore()
 
 const DAY = 1000 * 60 * 60 * 24
-const THREE_HOUR = 1000 * 60 * 60 * 3 + 1000 * 60 * 5
+const THREE_HOUR = 1000 * 60 * 60 * 3 + 1000 * 60 * 5 // 3hr, 5min
 
 const lastDayTimestamp = () => {
   const now = Date.now() - THREE_HOUR
   return now - (now % DAY)
 }
 
+/**
+ * A datatype that hosts daily-changing information on a location.
+ * Storing this data in cache can reduce DB lookups.
+ */
+interface CacheLocation {
+  /**
+   * Forecast-only datatype
+   */
+  forecast: WeatherType
+  /**
+   * If we have only read the daily forecasts and not the doc itself,
+   * we may be missing optional data
+   */
+  readDoc: boolean
+  // Other optional data
+  feebas?: boolean
+  registeel?: boolean
+  regirock?: boolean
+  regice?: boolean
+}
+
 interface ILocationCache {
   lastDay: number
-  forecasts: {[locId: string]: Location}
+  forecasts: {[locId: string]: CacheLocation}
 }
 
 const locationCache: ILocationCache = {
@@ -26,18 +47,50 @@ const locationCache: ILocationCache = {
 
 export const getLocation = async (locId: string): Promise<Location> => {
   const staticData = Globe[locId]
-  if (locationCache.lastDay === lastDayTimestamp()) {
+  const isCacheFresh = locationCache.lastDay === lastDayTimestamp()
+  const isCacheComplete = locationCache.forecasts[locId].readDoc
+  if (isCacheFresh && isCacheComplete) {
     // Check cache
     if (locationCache.forecasts[locId]) {
       return {...staticData, ...locationCache.forecasts[locId]} as Location
     }
   }
-  // Refresh cached data
-  const location = await db.collection('locations').doc(locId).get()
-  const locData = location.data() as Location
-  locationCache.forecasts[locId] = locData
+  if (isCacheFresh) {
+    // Our location weather is updated but maybe not every parameter for the location ID
+    const locationDoc = await db.collection('locations').doc(locId).get()
+    const location = locationDoc.data() as Location
+    locationCache.forecasts[locId] = {
+      forecast: location.forecast,
+      feebas: location.feebas,
+      registeel: location.registeel,
+      regirock: location.regirock,
+      regice: location.regice,
+      readDoc: true,
+    }
+  }
+  // Refresh cached data and our doc
+  const forecastsDoc = await db.collection('locations').doc('_forecasts').get()
+  const forecasts = forecastsDoc.data() as Record<string, Record<"forecast", WeatherType>>
+  for (const [lid, value] of Object.entries(forecasts)) {
+    locationCache.forecasts[lid] = {
+      forecast: value.forecast,
+      readDoc: false,
+    }
+  }
+  // Now do a second fetch for the location in question
+  const locationDoc = await db.collection('locations').doc(locId).get()
+  const location = locationDoc.data() as Location
+  locationCache.forecasts[locId] = {
+    forecast: location.forecast,
+    feebas: location.feebas,
+    registeel: location.registeel,
+    regirock: location.regirock,
+    regice: location.regice,
+    readDoc: true,
+  }
+    
   locationCache.lastDay = lastDayTimestamp()
-  return {...staticData, ...locData} as Location
+  return {...staticData, ...location} as Location
 }
 
 export const getForecast = async (locId: string): Promise<WeatherType> => {
@@ -78,7 +131,7 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   locations.forEach(([locId, locDoc]) => {
     if (locId === '_forecasts') return
     const location = locDoc as Location
-    locationCache.forecasts[locId] = {...location}
+
     // Potential weather for today
     const todaySeason = season(locDoc, new Date())
     const weatherMap = location[`weather${todaySeason}`]
@@ -95,6 +148,10 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
     }
     console.log(locId, forecast)
     locationMap[locId] = { forecast }
+    locationCache.forecasts[locId] = {
+      forecast,
+      readDoc: false,
+    }
   })
 
   const feebasLocation = randomItem(thunderstormLocations)
@@ -111,6 +168,8 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
     locationCache.forecasts[locId].registeel = locId === registeelLocation,
     locationCache.forecasts[locId].regirock = locId === regirockLocation,
     locationCache.forecasts[locId].regice = locId === regiceLocation,
+    // All of our data is up to date now
+    locationCache.forecasts[locId].readDoc = true
 
     locationDocPromises.push(
       db.collection('locations').doc(locId).update({
@@ -125,7 +184,7 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   await Promise.all(locationDocPromises)
   // Update forecast in a single doc for cache purposes
   await db.collection('locations').doc('_forecasts').set(locationMap)
-  locationCache.lastDay = 0 // Reset
+  locationCache.lastDay = lastDayTimestamp() // Complete
 })
 
 export const location_list = functions.https.onCall(async (_, context) => {
