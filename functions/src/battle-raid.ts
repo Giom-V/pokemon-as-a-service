@@ -28,6 +28,8 @@ import { ItemId } from './shared/type-item';
 import { timeOfDay } from './location.utils';
 import { StatusMap } from './battle/status';
 
+import * as A from './adventure-log'
+
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 const allSettled = require('promise.allsettled');
@@ -74,7 +76,15 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
       species: 'potw-129'
     }
   }
-  return randomItem(allBosses)
+  const simpleBoss = randomItem(allBosses)
+  const badge = Badge.toBadge(simpleBoss.species)
+  if (Pkmn.get(simpleBoss).gender) {
+    // Give them a random gender if possible
+    badge.gender = randomItem(Pkmn.get(simpleBoss).gender)
+  }
+  return {
+    species: Badge.toString(badge)
+  }
 }
 
 const checkShiny = (raid) => {
@@ -624,29 +634,32 @@ exports.raid_publicize = functions.https.onCall(async (data, context) => {
 exports.raid_wish = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {raidId} = data
-  const doc = await db.collection('raids').doc(raidId).get()
-  const raid = doc.data() as DbRaid
-  if (raid.rating < 1 || raid.rating > 5) {
-    throw new functions.https.HttpsError('failed-precondition',
-        `You cannot wish about a ${raid.rating}-star raid`)
-  }
-
-  if (raid.host !== userId) {
-    throw new functions.https.HttpsError('failed-precondition',
-        `You cannot wish when it is not your raid`)
-  }
-
-  const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
-  if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
-    // await doc.ref.update({ state: EXPIRED })
-    throw new functions.https.HttpsError('failed-precondition',
-      'This raid has expired')
-  }
-
+  const raidRef = db.collection('raids').doc(raidId)
   const ref = db.collection('users').doc(userId)
   let user
   // Check user wishing pieces and update
-  await db.runTransaction(async transaction => {
+  const {isPublic, newboss} = await db.runTransaction(async transaction => {
+    // Get raid preconditions
+    const doc = await transaction.get(raidRef)
+    const raid = doc.data() as DbRaid
+
+    if (raid.rating < 1 || raid.rating > 5) {
+      throw new functions.https.HttpsError('failed-precondition',
+          `You cannot wish about a ${raid.rating}-star raid`)
+    }
+  
+    if (raid.host !== userId) {
+      throw new functions.https.HttpsError('failed-precondition',
+          `You cannot wish when it is not your raid`)
+    }
+  
+    const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
+    if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
+      // await doc.ref.update({ state: EXPIRED })
+      throw new functions.https.HttpsError('failed-precondition',
+        'This raid has expired')
+    }
+
     // Raid pass
     user = await transaction.get(ref)
     const {items} = user.data()
@@ -657,65 +670,70 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
         `You do not have a wishing piece`)
     }
     await transaction.update(ref, {items})
+
+    // Reselect boss
+    const {boss, locationWeather} = raid
+    // Get player current location
+    const hostData = user.data() as Users.Doc
+    const hostLocation = hostData.location || 'US-MTV'
+    const location = await getLocation(hostLocation)
+    location.forecast = locationWeather // Static weather
+    // Check eligibility
+    const {lastPokeball} = hostData
+    const userJoin = (() => {
+      if (lastPokeball['toMillis']) {
+        return lastPokeball['toMillis']()
+      }
+      console.info('lastPokeball not a timestamp', lastPokeball)
+      return lastPokeball
+    })()
+    const questArgs: PokemonQuestArgs = {
+      battleStadiumRecord: hostData.battleStadiumRecord,
+      currentBadges: hostData.currentBadges as P.BadgeId[],
+      hiddenItemsFound: hostData.hiddenItemsFound,
+      id: '', // Don't need this
+      items: hostData.items,
+      location,
+      raidRecord: hostData.raidRecord,
+      researchCompleted: hostData.researchCompleted,
+      userJoinedDate: userJoin,
+      berryGrown: hostData.berryGrown,
+    }
+
+    const newboss = (() => {
+      let nextBoss: RaidBoss = {
+        species: boss as P.BadgeId
+      }
+      while (nextBoss.species === boss) {
+        nextBoss = getRaidBoss(raid.rating, location, user.data().hiddenItemsFound, questArgs)
+      }
+      return nextBoss
+    })()
+
+    // Nobody is ready for this
+    Object.keys(raid.players).forEach(key => {
+      raid.players[key].ready = false
+    })
+
+    // Update raid
+    await transaction.update(raidRef, {
+      boss: newboss.species,
+      players: raid.players,
+      timestampLastUpdated: FieldValue.serverTimestamp()
+    })
+
+    // Update active raids
+    const {raidActive} = hostData
+    raidActive[raidId].boss = newboss.species as P.BadgeId
+    await transaction.update(ref, { raidActive })
+
+    return {
+      isPublic: raid.isPublic,
+      newboss,
+    }
   })
 
-  // Reselect boss
-  const {boss, locationWeather} = raid
-  // Get player current location
-  const hostData = user.data() as Users.Doc
-  const hostLocation = hostData.location || 'US-MTV'
-  const location = await getLocation(hostLocation)
-  location.forecast = locationWeather // Static weather
-  // Check eligibility
-  const {lastPokeball} = hostData
-  const userJoin = (() => {
-    if (lastPokeball['toMillis']) {
-      return lastPokeball['toMillis']()
-    }
-    console.info('lastPokeball not a timestamp', lastPokeball)
-    return lastPokeball
-  })()
-  const questArgs: PokemonQuestArgs = {
-    battleStadiumRecord: hostData.battleStadiumRecord,
-    currentBadges: hostData.currentBadges as P.BadgeId[],
-    hiddenItemsFound: hostData.hiddenItemsFound,
-    id: '', // Don't need this
-    items: hostData.items,
-    location,
-    raidRecord: hostData.raidRecord,
-    researchCompleted: hostData.researchCompleted,
-    userJoinedDate: userJoin,
-    berryGrown: hostData.berryGrown,
-  }
-
-  const newboss = (() => {
-    let nextBoss: RaidBoss = {
-      species: boss as P.BadgeId
-    }
-    while (nextBoss.species === boss) {
-      nextBoss = getRaidBoss(raid.rating, location, user.data().hiddenItemsFound, questArgs)
-    }
-    return nextBoss
-  })()
-
-  // Nobody is ready for this
-  Object.keys(raid.players).forEach(key => {
-    raid.players[key].ready = false
-  })
-
-  // Update raid
-  await db.collection('raids').doc(raidId).update({
-    boss: newboss.species,
-    players: raid.players,
-    timestampLastUpdated: FieldValue.serverTimestamp()
-  })
-
-  // Update active raids
-  const {raidActive} = hostData
-  raidActive[raidId].boss = newboss.species as P.BadgeId
-  await ref.update({ raidActive })
-
-  if (raid.isPublic) {
+  if (isPublic) {
     await db.runTransaction(async transaction => {
       const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
       const {list} = publicDoc.data() as {list: any[]}
@@ -1250,23 +1268,8 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
         const user = userDoc.data() as Users.Doc
         const {items} = user
         items[item]--
-        const result = ['Unknown', 'Victory', 'Loss', 'Tie']
-        const notify: Notification = {
-          cat: 'RAID_COMPLETE',
-          link: `/raids?${raidId}`,
-          msg: `${Badge.toLabel(raid.boss)} completed - ${result[raid.result]}`,
-          timestamp: Date.now()
-        }
-        let {raidActive} = user
-        if (!raidActive) {
-          raidActive = {}
-        } else {
-          delete raidActive[raidId]
-        }
         await transaction.update(userDoc.ref, {
           items,
-          raidActive,
-          notifications: FieldValue.arrayUnion(notify)
         })
       }))
     })
@@ -1280,38 +1283,43 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
   }
   console.log(`${raidId} - Item consumption complete`)
 
-  // Update adventure logs
+  // Update adventure logs, notify users, remove active raid
   const adventureLogUpdates = playerIds.map(async (userId) => {
-    const adventureLog = await db.collection('users').doc(userId)
-      .collection('adventureLog')
-      .doc('raids')
-      .get()
-    if (adventureLog.exists) {
-      const loggedRaid = {
-        id: doc.id,
-        time: raid.timestampLastUpdated,
-        boss: raid.boss,
-        rating: raid.rating,
-        result: raid.result,
-        host: raid.host
+    await db.runTransaction(async t => {
+      const userDoc = await t.get(db.collection('users').doc(userId))
+      if (!userDoc.exists) return Promise.resolve()
+      const user = userDoc.data() as Users.Doc
+      const result = ['Unknown', 'Victory', 'Loss', 'Tie']
+      const notify: Notification = {
+        cat: 'RAID_COMPLETE',
+        link: `/raids?${raidId}`,
+        msg: `${Badge.toLabel(raid.boss)} completed - ${result[raid.result]}`,
+        timestamp: Date.now()
       }
-      const {raids} = adventureLog.data()
-      raids.push(loggedRaid)
-      console.info('Pushing raid to userId', raids)
-      await adventureLog.ref.update({raids})
-    } else {
-      const loggedRaid = {
-        id: doc.id,
-        time: raid.timestampLastUpdated,
-        boss: raid.boss,
-        rating: raid.rating,
-        result: raid.result,
-        host: raid.host
+      let {raidActive} = user
+      if (!raidActive) {
+        raidActive = {}
+      } else {
+        delete raidActive[raidId]
       }
-      await adventureLog.ref.set({
-        raids: [loggedRaid]
+
+      await t.update(userDoc.ref, {
+        raidActive,
+        notifications: FieldValue.arrayUnion(notify)
       })
-    }
+
+      A.updateRaid(t, {
+        userId,
+        raid: {
+          id: doc.id,
+          time: (raid.timestampLastUpdated as FirebaseFirestore.Timestamp).toMillis(),
+          boss: raid.boss as P.BadgeId,
+          rating: raid.rating,
+          result: raid.result,
+          host: raid.host
+        }
+      })
+    })
   })
 
   try {
@@ -1553,43 +1561,64 @@ exports.raid_dispense = functions.runWith(raidDispenseRuntime)
 })
 
 export const getAdventureLog = async (userId: string) => {
-  const adventureLog = await db.collection('users')
-    .doc(userId)
-    .collection('adventureLog')
-    .doc('raids')
-    .get()
+  const raidHistory = await A.readRaid(userId, {limit: 1})
 
-  if (adventureLog.exists) {
-    return adventureLog.data().raids
+  if (raidHistory.length) {
+    return {
+      history: raidHistory,
+    }
   }
 
-  const raids = []
-  const userParticipant = await db.collection('raids')
-    .where('playerList', 'array-contains', userId)
-    .where('state', '==', COMPLETED)
-    .get()
-  userParticipant.docs.forEach(doc => {
-    const raid = doc.data() as DbRaid
-    raids.push({
+  // Retroactively generate
+
+  const raidSnapshot = await db.collection('raids')
+      .where('playerList', 'array-contains', userId)
+      .orderBy('timestamp', 'asc')
+      .get()
+  const raidSnapshotDocs = raidSnapshot.docs.map(
+    doc => ({
       id: doc.id,
-      time: raid.timestampLastUpdated,
-      boss: raid.boss,
-      rating: raid.rating,
-      result: raid.result,
-      host: raid.host
+      boss: doc.data().boss,
+      rating: doc.data().rating,
+      result: doc.data().result,
+      host: doc.data().host,
+      timestamp: doc.data().timestamp,
     })
+  )
+
+  await db.runTransaction(async t => {
+    for (const doc of raidSnapshotDocs) {
+      let timestamp
+      if (Number.isInteger(doc.timestamp)) {
+        timestamp = doc.timestamp
+      } else {
+        timestamp = (doc.timestamp as FirebaseFirestore.Timestamp).toMillis()
+      }
+      await A.updateRaid(t, {
+        userId,
+        raid: {
+          id: doc.id,
+          boss: doc.boss as P.BadgeId,
+          result: doc.result,
+          host: doc.host,
+          rating: doc.rating,
+          time: timestamp,
+        }
+      })
+    }
   })
 
-  await adventureLog.ref.set({raids})
-  return raids
+  return {
+    history: raidSnapshotDocs,
+  }
 }
 
 exports.raid_history = functions.https.onCall(async (_, context) => {
   const userId = context.auth.uid
   const raids = await getAdventureLog(userId)
-  const raidsWon = raids.filter(raid => raid.result === 1).length
-  const raidsLost = raids.filter(raid => raid.result === 2).length
-  const raidsTie = raids.filter(raid => raid.result === 3).length
+  const raidsWon = raids.history.filter(raid => raid.result === 1).length
+  const raidsLost = raids.history.filter(raid => raid.result === 2).length
+  const raidsTie = raids.history.filter(raid => raid.result === 3).length
   const raidRecord = [0, raidsWon, raidsLost, raidsTie]
   await db.collection('users').doc(userId).update({
     raidRecord,

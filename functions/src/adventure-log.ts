@@ -49,9 +49,9 @@ async function getMetaDoc(userId: string) {
       items: [],
       countItems: 0,
       pokedex: [],
-      countPokedex: 0,    
+      countPokedex: 0,
       raids: [],
-      countRaids: 0,    
+      countRaids: 0,
       stadium: [],
       countStadium: 0,
     }
@@ -316,6 +316,95 @@ export async function updateBattleBox(
 export async function readBattleBox(userId: string, opts: ReadOptions) {
   const {adventureLog, metadata} = await getMetaDoc(userId)
   const docs = metadata.battlebox.slice(0, opts.limit || metadata.battlebox.length)
+  // Read each doc
+  const response = []
+  for (const docId of docs) {
+    const ref = await adventureLog.doc(docId).get()
+    response.push(ref.data())
+  }
+  return response
+}
+
+/**
+ * Raid Log
+ *
+ * We estimate each one is going to be about 81 bytes, so about 10K entries
+ * can fit un in one doc.
+ */
+export interface RaidLogObject {
+  /**
+   * Raid ID
+   */
+  id: string
+  /**
+   * Timestamp (ms)
+   */
+  time: number
+  /**
+   * Boss badge
+   */
+  boss: BadgeId
+  /**
+   * Raid rating (difficulty)
+   */
+  rating: number
+  /**
+   * X-Win-Lose-Tie
+   */
+  result: number
+  /**
+   * UID of the host
+   */
+  host: string
+}
+
+/**
+ * Options to update Battle Box History
+ */
+export interface RaidOptions {
+  userId: string
+  raid: RaidLogObject
+}
+
+/**
+ * Update Raid History with an entry
+ * @param t Transaction
+ * @param opts Options
+ */
+export async function updateRaid(
+  t: FirebaseFirestore.Transaction,
+  opts: RaidOptions
+) {
+  const {userId} = opts
+  const {adventureLog, meta, metadata} = await getMetaDoc(userId)
+  
+  const {ref, raids} = await getRef(t, adventureLog, metadata, 'raids', 'countRaids', 10_000, {
+    raids: []
+  })
+  try {
+    await t.update(ref, {
+      raids: FieldValue.arrayUnion(opts.raid)
+    })
+  } catch (e) {
+    console.log(`Shoot - Raid AL fail ${e}`)
+    await t.set(ref, {
+      raids: [opts.raid]
+    })
+  }
+  await t.update(meta.ref, {
+    raids,
+    countRaids: FieldValue.increment(1),
+  })
+}
+
+/**
+ * Gets Raid history from the adventure log
+ * @param userId User who has the history
+ * @param opts General reading options
+ */
+export async function readRaid(userId: string, opts: ReadOptions) {
+  const {adventureLog, metadata} = await getMetaDoc(userId)
+  const docs = metadata.raids.slice(0, opts.limit || metadata.battlebox.length)
   // Read each doc
   const response = []
   for (const docId of docs) {
