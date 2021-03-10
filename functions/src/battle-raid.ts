@@ -76,11 +76,11 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
       species: 'potw-129'
     }
   }
-  const simpleBoss = randomItem(allBosses)
+  const simpleBoss = randomItem(allBosses) as RaidBoss
   const badge = Badge.toBadge(simpleBoss.species)
-  if (Pkmn.get(simpleBoss).gender) {
+  if (Pkmn.get(simpleBoss.species).gender) {
     // Give them a random gender if possible
-    badge.gender = randomItem(Pkmn.get(simpleBoss).gender)
+    badge.gender = randomItem(Pkmn.get(simpleBoss.species).gender)
   }
   return {
     species: Badge.toString(badge)
