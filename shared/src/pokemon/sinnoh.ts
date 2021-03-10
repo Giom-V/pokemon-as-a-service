@@ -1,4 +1,3 @@
-import { levelball } from '../type-item'
 import { finalTms, generalTms, PokemonData } from './types'
 
 // 23/108 (21.3%)
@@ -467,7 +466,10 @@ export const sinnoh: PokemonData = {
       'Leaf Storm', 'Sunny Day', 'Rain Dance', 'Mega Drain', 'Safeguard',
       'Solar Beam', 'Shadow Ball', 'Dream Eater', 'Swagger', 'Endeavor',
       'String Shot',
-    ]
+    ],
+    novelMoves: [[],
+      ['Bug Buzz', 'Psychic', 'Quiver Dance']
+    ],
   },
   'potw-413-plant': {
     species: 'Wormadam',
@@ -480,7 +482,10 @@ export const sinnoh: PokemonData = {
       'Leaf Storm', 'Sunny Day', 'Rain Dance', 'Mega Drain', 'Safeguard',
       'Solar Beam', 'Shadow Ball', 'Dream Eater', 'Swagger', 'Endeavor',
       'String Shot',
-    ]
+    ],
+    novelMoves: [[],
+      ['Bug Buzz', 'Psychic', 'Quiver Dance']
+    ],
   },
   'potw-413-sandy': {
     species: 'Wormadam',
@@ -493,7 +498,10 @@ export const sinnoh: PokemonData = {
       'Sunny Day', 'Rain Dance', 'Safeguard', 'Dream Eater', 'Swagger',
       'Endeavor', 'Shadow Ball', 'String Shot', 'Earthquake',
       'Sandstorm', 'Dig', 'Rock Tomb', 'Mud-Slap', 'Rollout',
-    ]
+    ],
+    novelMoves: [[],
+      ['Bug Buzz', 'Psychic', 'Quiver Dance']
+    ],
   },
   'potw-413-trash': {
     species: 'Wormadam',
@@ -505,7 +513,10 @@ export const sinnoh: PokemonData = {
     moveTMs: [...generalTms, 'Hyper Beam', 'Giga Impact',
       'Sunny Day', 'Rain Dance', 'Safeguard', 'Dream Eater', 'Swagger',
       'Endeavor', 'Shadow Ball', 'String Shot', 'Flash Cannon', 'Iron Defense',
-    ]
+    ],
+    novelMoves: [[],
+      ['Bug Buzz', 'Psychic', 'Quiver Dance']
+    ],
   },
   'potw-414': {
     species: 'Mothim',
@@ -518,6 +529,9 @@ export const sinnoh: PokemonData = {
       'Sunny Day', 'Rain Dance', 'Mega Drain', 'Safeguard', 'Solar Beam',
       'Shadow Ball', 'Dream Eater', 'Swagger', 'Defog', 'Swift',
       'Mud-Slap', 'String Shot',
+    ],
+    novelMoves: [[],
+      ['Psychic', 'Quiver Dance']
     ],
   },
   'potw-415': {
@@ -586,7 +600,10 @@ export const sinnoh: PokemonData = {
       'Hail', 'Bulk Up', 'Rain Dance', 'Iron Tail', 'Dig', 'Brick Break',
       'Rock Tomb', 'Ice Punch', 'Icy Wind', 'Mud-Slap', 'Fury Cutter', 'Dive',
       'Brine',
-    ]
+    ],
+    novelMoves: [[],
+      ['Ice Fang', 'Agility']
+    ],
   },
   'potw-419': {
     species: 'Floatzel',
@@ -600,6 +617,9 @@ export const sinnoh: PokemonData = {
       'Hail', 'Bulk Up', 'Rain Dance', 'Iron Tail', 'Dig', 'Brick Break',
       'Rock Tomb', 'Ice Punch', 'Icy Wind', 'Mud-Slap', 'Fury Cutter', 'Dive',
       'Brine',
+    ],
+    novelMoves: [[],
+      ['Ice Fang', 'Agility']
     ]
   },
   'potw-420': {
@@ -614,6 +634,9 @@ export const sinnoh: PokemonData = {
       'Growth', 'Sunny Day', 'Solar Beam', 'Mega Drain', 'Safeguard',
       'Swords Dance', 'Rollout', 'Tickle', 'Nature Power', 'Grass Whistle',
     ],
+    novelMoves: [[],
+      ['Rollout', 'Grass Whistle'],
+    ],
   },
   'potw-421': {
     species: 'Cherrim',
@@ -625,6 +648,9 @@ export const sinnoh: PokemonData = {
     moveTMs: [...generalTms, 'Hyper Beam', 'Giga Impact',
       'Growth', 'Sunny Day', 'Solar Beam', 'Mega Drain', 'Safeguard',
       'Swords Dance', 'Rollout', 'Tickle', 'Nature Power', 'Grass Whistle',
+    ],
+    novelMoves: [[],
+      ['Dazzling Gleam', 'Growth']
     ],
   },
   'potw-422': {
@@ -638,6 +664,9 @@ export const sinnoh: PokemonData = {
     moveTMs: [...generalTms,
       'Water Pulse', 'Mud-Slap', 'Mud Sport', 'Rain Dance', 'Brine',
       'Dive', 'Icy Wind', 'String Shot', 'Amnesia', 'Sludge',
+    ],
+    novelMoves: [[],
+      ['Icy Wind', 'Mud Sport']
     ],
   },
   'potw-423': {
@@ -653,6 +682,9 @@ export const sinnoh: PokemonData = {
       'Earthquake', 'Dig', 'Sandstorm', 'Rock Tomb', 'Stone Edge',
       'Rock Slide',
     ],
+    novelMoves: [[],
+      ['Ice Beam', 'Sandstorm'],
+    ]
   },
   'potw-424': {
     species: 'Ambipom',
@@ -725,6 +757,9 @@ export const sinnoh: PokemonData = {
       'Thunder Wave', 'Swift', 'Mud-Slap', 'Endeavor', 'Fake Tears',
       'Double Hit', 'Switcheroo', 'Thunder Punch', 'Ice Punch', 'Fire Punch',
     ],
+    novelMoves: [[],
+      ['Quick Attack', 'Sky Uppercut', 'Charm'],
+    ],
   },
   'potw-428': {
     species: 'Lopunny',
@@ -739,6 +774,9 @@ export const sinnoh: PokemonData = {
       'Thunderbolt', 'Dig', 'Shadow Ball', 'Shock Wave', 'Charge Beam',
       'Thunder Wave', 'Swift', 'Mud-Slap', 'Endeavor', 'Fake Tears',
       'Double Hit', 'Switcheroo', 'Thunder Punch', 'Ice Punch', 'Fire Punch',
+    ],
+    novelMoves: [[],
+      ['High Jump Kick', 'Bulk Up',]
     ],
   },
   'potw-429': {
@@ -803,6 +841,9 @@ export const sinnoh: PokemonData = {
       'Aerial Ace', 'Shadow Claw', 'Dream Eater', 'Fury Cutter', 'Knock Off',
       'Swift', 'Mud-Slap', 'Quick Attack', 'Fake Tears',
     ],
+    novelMoves: [[],
+      ['Shadow Claw', 'Charm']
+    ],
   },
   'potw-432': {
     species: 'Purugly',
@@ -816,6 +857,9 @@ export const sinnoh: PokemonData = {
       'Iron Tail', 'Thunderbolt', 'Dig', 'Shadow Ball', 'Shock Wave',
       'Aerial Ace', 'Shadow Claw', 'Dream Eater', 'Fury Cutter', 'Knock Off',
       'Swift', 'Mud-Slap', 'Quick Attack', 'Fake Tears',
+    ],
+    novelMoves: [[],
+      ['Shadow Claw', 'Charm']
     ],
   },
   'potw-433': {
@@ -860,7 +904,10 @@ export const sinnoh: PokemonData = {
       'Screech', 'Sunny Day', 'Rain Dance', 'Iron Tail', 'Dig', 'Shadow Ball',
       'Sludge', 'Shadow Claw', 'Dark Pulse', 'Defog', 'Fury Cutter', 'Swift',
       'Mud-Slap', 'Scary Face', 'Haze',
-    ]
+    ],
+    novelMoves: [[],
+      ['Dig', 'Screech'],
+    ],
   },
   'potw-435': {
     species: 'Skuntank',
@@ -874,7 +921,10 @@ export const sinnoh: PokemonData = {
       'Screech', 'Sunny Day', 'Rain Dance', 'Iron Tail', 'Dig', 'Shadow Ball',
       'Sludge', 'Shadow Claw', 'Dark Pulse', 'Defog', 'Fury Cutter', 'Swift',
       'Mud-Slap', 'Scary Face', 'Haze', 'Double-Edge',
-    ]
+    ],
+    novelMoves: [[],
+      ['Flamethrower', 'Screech'],
+    ],
   },
   'potw-436': {
     species: 'Bronzor',
@@ -1014,6 +1064,9 @@ export const sinnoh: PokemonData = {
     moveTMs: [...generalTms,
       'Feather Dance', 'Hyper Voice', 'Sunny Day', 'Rain Dance', 'Aerial Ace',
       'Defog', 'Ominous Wind', 'Swift', 'Mud-Slap', 'Tailwind', 'Agility', 'Nasty Plot',
+    ],
+    novelMoves: [[],
+      ['Synchronoise', 'Feather Dance']
     ],
   },
   'potw-442': {
@@ -1176,7 +1229,10 @@ export const sinnoh: PokemonData = {
     moveTMs: [...generalTms,
       'Earthquake', 'Double-Edge', 'Water Pulse', 'Sunny Day', 'Iron Tail',
       'Sandstorm', 'Rock Tomb', 'Rock Slide', 'Mud-Slap', 'Superpower',
-    ]
+    ],
+    novelMoves: [[],
+      ['Thunder Fang', 'Sandstorm'],
+    ],
   },
   'potw-450': {
     species: 'Hippowdon', gender: ['female', 'male'],
@@ -1189,6 +1245,9 @@ export const sinnoh: PokemonData = {
       'Earthquake', 'Double-Edge', 'Water Pulse', 'Sunny Day', 'Iron Tail',
       'Sandstorm', 'Rock Tomb', 'Rock Slide', 'Mud-Slap', 'Superpower',
       'Stone Edge',
+    ],
+    novelMoves: [[],
+      ['Thunder Fang', 'Sandstorm'],
     ],
   },
   'potw-451': {
@@ -1262,7 +1321,10 @@ export const sinnoh: PokemonData = {
       'Ingrain', 'Sunny Day', 'Hyper Beam', 'Giga Impact', 'Mega Drain', 'Solar Beam',
       'Sludge', 'Energy Ball', 'Swords Dance', 'Fury Cutter', 'Knock Off', 'Mud-Slap',
       'Seed Bomb',
-    ]
+    ],
+    novelMoves: [[],
+      ['Crunch', 'Ingrain']
+    ],
   },
   'potw-456': {
     species: 'Finneon', gender: ['male', 'female'],
@@ -1696,7 +1758,11 @@ export const sinnoh: PokemonData = {
       'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Earthquake',
       'Shadow Ball', 'Mud-Slap', 'Icy Wind', 'Focus Punch', 'Dream Eater',
       'Giga Impact', 'Dark Pulse', 'Calm Mind', 'Sunny Day',
-    ]
+    ],
+    novelMoves: [[],
+      ['Ice Punch'],
+      ['Thunder Punch', 'Embargo']
+    ],
   },
   'potw-478': {
     species: 'Froslass',
@@ -1902,7 +1968,7 @@ export const sinnoh: PokemonData = {
     ]
   },
   'potw-487': {
-    species: 'Girantina',
+    species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
     pokedex: `A Pokémon that is said to live in a world on the reverse side of ours. It appears in an ancient cemetery.`,
     hp: 150, attack: 100, defense: 120, spAttack: 100, spDefense: 120, speed: 90,
@@ -1917,7 +1983,7 @@ export const sinnoh: PokemonData = {
     ]
   },
   'potw-487-altered': {
-    species: 'Girantina',
+    species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
     pokedex: `A Pokémon that is said to live in a world on the reverse side of ours. It appears in an ancient cemetery.`,
     hp: 150, attack: 100, defense: 120, spAttack: 100, spDefense: 120, speed: 90,
@@ -1932,7 +1998,7 @@ export const sinnoh: PokemonData = {
     ]
   },
   'potw-487-origin': {
-    species: 'Girantina',
+    species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
     pokedex: `A Pokémon that is said to live in a world on the reverse side of ours. It appears in an ancient cemetery.`,
     hp: 150, attack: 120, defense: 100, spAttack: 120, spDefense: 100, speed: 90,
