@@ -70,7 +70,7 @@ class MyBag extends PolymerElement {
       <div class="card">
         <h1>Fertilizers</h1>
         <i>Fertilizers can be used on <a href='/farm'>berry plots</a> for varying effects</i>
-        <div id='items-berry'></div>
+        <div id='items-fertilizer'></div>
       </div>
 
       <div class="card">
