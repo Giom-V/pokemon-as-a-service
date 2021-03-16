@@ -481,9 +481,10 @@ class BattleStadium extends PolymerElement {
       this.$['start-battle'].innerText = 'Battle'
     }
 
-    this.$['leaderboard-pagination'].size = 4
+    const cupNames = Object.keys(BATTLE_TIERS)
+    this.$['leaderboard-pagination'].size = cupNames.length
     this.$['leaderboard-pagination'].onPage = (index) => {
-      const cup = ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Tiny Cup'][index]
+      const cup = cupNames[index]
       this.populateLeaderboardTier(cup)
     }
   }
