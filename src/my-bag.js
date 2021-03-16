@@ -333,6 +333,23 @@ class MyBag extends PolymerElement {
           };
         } catch (e) {}
       });
+
+      [
+        'brokenmicrowave',
+        'brokenfan',
+        'brokenfridge',
+        'brokenwasher',
+        'brokenmower',
+        'brokenlight',
+      ].forEach(item => {
+        try {
+          const selector = item.replace(' ', '-') // "Ancient Power" to "Ancient-Power"
+          this.$['items-key'].querySelector(`#item-icon-${selector}`).style.cursor = 'pointer'
+          this.$['items-key'].querySelector(`#item-icon-${selector}`).onclick = () => {
+            handleDialog(item)
+          };
+        } catch (e) {}
+      });
     });
   }
 
