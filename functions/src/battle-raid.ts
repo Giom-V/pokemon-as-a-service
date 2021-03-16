@@ -29,6 +29,7 @@ import { timeOfDay } from './location.utils';
 import { StatusMap } from './battle/status';
 
 import * as A from './adventure-log'
+import { TransactionDecision } from 'actions-on-google';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -1289,11 +1290,11 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       const userDoc = await t.get(db.collection('users').doc(userId))
       if (!userDoc.exists) return Promise.resolve()
       const user = userDoc.data() as Users.Doc
-      const result = ['Unknown', 'Victory', 'Loss', 'Tie']
+      const resultLabels = ['Unknown', 'Victory', 'Loss', 'Tie']
       const notify: Notification = {
         cat: 'RAID_COMPLETE',
         link: `/raids?${raidId}`,
-        msg: `${Badge.toLabel(raid.boss)} completed - ${result[raid.result]}`,
+        msg: `${Badge.toLabel(raid.boss)} completed - ${resultLabels[raid.result]}`,
         timestamp: Date.now()
       }
       let {raidActive} = user
@@ -1307,19 +1308,20 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
         raidActive,
         notifications: FieldValue.arrayUnion(notify)
       })
-
-      A.updateRaid(t, {
-        userId,
-        raid: {
-          id: doc.id,
-          time: (raid.timestampLastUpdated as FirebaseFirestore.Timestamp).toMillis(),
-          boss: raid.boss as P.BadgeId,
-          rating: raid.rating,
-          result: raid.result,
-          host: raid.host
-        }
-      })
     })
+    // await db.runTransaction(async t => {
+    //   A.updateRaid(t, {
+    //     userId,
+    //     raid: {
+    //       id: doc.id,
+    //       time: (raid.timestampLastUpdated as FirebaseFirestore.Timestamp).toMillis(),
+    //       boss: raid.boss as P.BadgeId,
+    //       rating: raid.rating,
+    //       result: raid.result,
+    //       host: raid.host
+    //     }
+    //   })
+    // })
   })
 
   try {
@@ -1715,4 +1717,18 @@ export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun
   })
   await transaction
   console.info(`Removed ${staleRaids.length} raids from the public list`)
+})
+
+/**
+ * Function that clears the 'raidActive' field of the UserDoc indiscriminantly.
+ */
+export const raid_active_clear = functions.https.onCall(async (data, context) => {
+  const userId = context.auth.uid
+  await db.runTransaction(async t => {
+    // const userDoc = await t.get(db.collection('users').doc(userId))
+    const userRef = db.collection('users').doc(userId)
+    t.update(userRef, {
+      raidActive: {}
+    })
+  })
 })
