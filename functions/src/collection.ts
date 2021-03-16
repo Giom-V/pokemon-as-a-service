@@ -15,6 +15,8 @@ import { ItemId } from './shared/type-item';
 import { getLocation } from './location';
 import { ITEMS } from './shared/items-list';
 import { awardItem, calculateNetWorth } from './users.utils';
+import { Globe } from './shared/locations-list';
+import { POKEDOLL } from './shared/quests';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -82,10 +84,17 @@ exports.shiny_metadata = functions.https.onCall(async (_, __) => {
   return { avgDex, count }
 })
 
-interface FunctionThrowData {pokeball: ItemId, duplicates: boolean}
+interface FunctionThrowData {
+  pokeball: ItemId
+  duplicates: boolean
+  /**
+   * Location ID
+   */
+  locationId?: string
+}
 exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) => {
   const userId = context.auth.uid
-  const {pokeball, duplicates} = data
+  const {pokeball, duplicates, locationId} = data
   await gameConfigLoad()
   let currentBadges;
   let items;
@@ -117,8 +126,13 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       throw new functions.https.HttpsError('out-of-range',
         'You have caught so many Pokémon, we are worried about them becoming endangered!')
     }
-  
+
     const location = await (async () => {
+      if (locationId && Globe[locationId]?.label && hiddenItemsFound.includes(POKEDOLL)) {
+        // Update location or fail silently
+        await transaction.update(doc.ref, { location: locationId })
+        return await getLocation(locationId)
+      }
       if (user.location) {
         return await getLocation(user.location)
       }
