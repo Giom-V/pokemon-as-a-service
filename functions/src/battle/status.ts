@@ -1,6 +1,7 @@
 import { Status, logDamage, logHeal, newLog, Pokemon, TStatus } from "./types"
 import { APPLY_STATUS, APPLY_TEMP_STATUS, BUFF_STAT, getCondition, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
+import { SupportMoves } from "../shared/type-move-meta"
 
 const nop = () => { return { msg: [] }}
 
@@ -155,12 +156,18 @@ export const StatusMap: IStatusMap = {
       target.heldItemTotallyConsumed = true
       target.movePrimary = (() => {
         if (Array.isArray(target.move)) {
-          console.log('Revert to moves', target.move[0])
-          return target.move.map(move => Movepool[move] || Movepool.Tackle)
+          return target.move.filter(move => !SupportMoves.includes(move))
+            .map(move => Movepool[move] || Movepool.Tackle)
         } else {
-          console.log('Revert to moves', target.move)
           return Movepool[target.move] || Movepool.Tackle
         }
+      })()
+      target.moveSecondary = (() => {
+        if (Array.isArray(target.move)) {
+          return target.move.filter(move => SupportMoves.includes(move))
+            .map(move => Movepool[move])
+        }
+        return undefined
       })()
       const msg = [randomItem(breakages)]
       return { msg }
@@ -394,6 +401,28 @@ export const StatusMap: IStatusMap = {
     },
     onAfterTargetMove: nop,
     onDeactivation: nop,
+  },
+  Quick: {
+    name: 'Quick',
+    turnsActive: 0,
+    onActivation: (caster: Pokemon) => {
+      caster.speed *= 100
+      return { msg: [] }
+    },
+    onTurnStart: nop,
+    onTurnEnd: (caster: Pokemon, status: Status) => {
+      // Lasts two turns
+      if (status.turnsActive >= 1) {
+        const index = caster.conditions
+          .findIndex(condition => condition.name === 'Quick')
+          caster.conditions.splice(index, 1) // Treat condition
+        caster.speed /= 100 // Reverse effect
+      }
+      return { msg: [] }
+    },
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+    onTargetMove: nop,
   },
   Raid: {
     name: 'Raid',

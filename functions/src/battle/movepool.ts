@@ -1482,7 +1482,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     criticalHit: 0, power: 0,
     type: 'Electric',
-    onBeforeMove: nop,
+    onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spAttack', -2)
   },
   'Egg Bomb': {

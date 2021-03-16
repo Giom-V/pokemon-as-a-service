@@ -106,6 +106,7 @@ export type TStatus =
   'Petal Dancing' |
   'Poison' |
   'Protect' |
+  'Quick' |
   'Raid' |
   'Raid Protect' |
   'Recharge' |
