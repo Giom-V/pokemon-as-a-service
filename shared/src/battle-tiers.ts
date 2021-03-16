@@ -1,4 +1,37 @@
 import * as P from './type-pokemon'
+import {kanto} from './pokemon/kanto'
+import {johto} from './pokemon/johto'
+import {hoenn} from './pokemon/hoenn'
+import {sinnoh} from './pokemon/sinnoh'
+import { PokemonData } from './pokemon/types'
+
+export type Tier =
+  'Traditional' |
+  'Red Cup' |
+  'Emerald Cup' |
+  'Platinum Cup' |
+  'Tiny Cup'
+
+function fromDatabase(tier: Tier) {
+  return [
+    ...fromRegion(kanto, tier),
+    ...fromRegion(johto, tier),
+    ...fromRegion(hoenn, tier),
+    ...fromRegion(sinnoh, tier),
+  ]
+}
+
+function fromRegion(region: PokemonData, tier: Tier) {
+  const ids = []
+  const entries = Object.entries(region)
+  entries.forEach(value => {
+    const [key, pokemon] = value
+    if (pokemon.tiers?.includes(tier)) {
+      ids.push(key)
+    }
+  })
+  return ids
+}
 
 export const BATTLE_TIERS = {
     Traditional: [
@@ -39,6 +72,7 @@ export const BATTLE_TIERS = {
       P.Togekiss, P.Yanmega, P.Leafeon, P.Glaceon, P.Gliscor,
       P.Mamoswine, P.Porygon_Z, P.Probopass, P.Dusknoir, P.Uxie,
       P.Mesprit, P.Azelf,
+      ...fromDatabase('Traditional')
     ],
     'Red Cup': [
       'potw-003', 'potw-006', 'potw-009', 'potw-010', 'potw-012', 'potw-015', 'potw-018', 'potw-020',
@@ -53,6 +87,7 @@ export const BATTLE_TIERS = {
       'potw-130', 'potw-131', 'potw-132',
       'potw-134', 'potw-135', 'potw-136', 'potw-137', 'potw-139', 'potw-141',
       'potw-142', 'potw-143', 'potw-144', 'potw-145', 'potw-146', 'potw-149', 'potw-151',
+      ...fromDatabase('Red Cup')
     ],
     'Emerald Cup': [
       P.Sceptile, P.Blaziken, P.Swampert, P.Mightyena, P.Linoone, P.Beautifly,
@@ -73,7 +108,8 @@ export const BATTLE_TIERS = {
       P.Walrein, P.Huntail, P.Gorebyss, P.Relicanth, P.Corsola, P.Lanturn,
       P.Luvdisc, P.Kingdra, P.Salamence, P.Metagross, P.Regirock, P.Regice,
       P.Registeel, P.Latias, P.Latios, P.Kyogre, P.Groudon, P.Rayquaza,
-      P.Jirachi, P.Deoxys
+      P.Jirachi, P.Deoxys,
+      ...fromDatabase('Emerald Cup')
     ],
     'Platinum Cup': [
       P.Torterra, P.Infernape, P.Empoleon, P.Staraptor, P.Bibarel,
@@ -96,6 +132,7 @@ export const BATTLE_TIERS = {
       P.Tropius, P.Rhyperior, P.Dusknoir, P.Porygon_Z, P.Scizor,
       P.Electivire, P.Magmortar, P.Mamoswine, P.Glalie, /*P.Froslass*/
       P.Absol, /*P.Girantina*/
+      ...fromDatabase('Platinum Cup')
     ],
     'Tiny Cup': [
       'potw-001', 'potw-004', 'potw-007', 'potw-010', 'potw-013', 'potw-016', 'potw-019', 'potw-021',
@@ -116,5 +153,6 @@ export const BATTLE_TIERS = {
       P.Turtwig, P.Chimchar, P.Piplup, P.Starly, P.Bidoof, P.Kricketot,
       P.Shinx, P.Budew, P.Buizel, P.Chingling,
       P.Bonsly, P.Mime_Jr, P.Happiny, P.Munchlax, P.Mantyke,
+      ...fromDatabase('Tiny Cup')
     ]
   }

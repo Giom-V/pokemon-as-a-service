@@ -1,4 +1,11 @@
 import * as P from './type-pokemon'
+import {kanto} from './pokemon/kanto'
+import {johto} from './pokemon/johto'
+import {hoenn} from './pokemon/hoenn'
+import {sinnoh} from './pokemon/sinnoh'
+import { PokemonData } from './pokemon/types'
+
+export type CanBeShiny = 'WILD' | 'SYNCABLE' | 'FALSE'
 
 function gen(min: number, max: number) {
   const arr = []
@@ -8,15 +15,29 @@ function gen(min: number, max: number) {
   return arr
 }
 
+function fromDatabase(region: PokemonData, category: CanBeShiny) {
+  const ids = []
+  const entries = Object.entries(region)
+  entries.forEach(value => {
+    const [key, pokemon] = value
+    if (pokemon.shiny === category) {
+      ids.push(key)
+    }
+  })
+  return ids
+}
+
 const shinyMap = {
   kanto: {
     wild: [
       ...gen(1, 143),
       ...gen(147, 149),
+      ...fromDatabase(kanto, 'WILD'),
     ],
     syncable: [
       P.Articuno, P.Zapdos, P.Moltres,
       P.Mewtwo, P.Mew,
+      ...fromDatabase(kanto, 'SYNCABLE'),
     ],
   },
   johto: {
@@ -24,6 +45,7 @@ const shinyMap = {
       ...gen(152, 200),
       ...gen(202, 242),
       ...gen(246, 248),
+      ...fromDatabase(johto, 'WILD'),
     ],
     syncable: [
       P.Raikou, P.Entei, P.Suicune,
@@ -35,6 +57,7 @@ const shinyMap = {
       `${P.Unown}-q`, `${P.Unown}-r`, `${P.Unown}-s`, `${P.Unown}-t`,
       `${P.Unown}-u`, `${P.Unown}-v`, `${P.Unown}-w`, `${P.Unown}-x`,
       `${P.Unown}-y`, `${P.Unown}-z`, `${P.Unown}-!`, `${P.Unown}-?`,
+      ...fromDatabase(johto, 'SYNCABLE'),
     ],
   },
   hoenn: {
@@ -43,6 +66,7 @@ const shinyMap = {
       P.Castform_Sunny, P.Castform_Snowy, P.Castform_Rainy,
       P.Latias, P.Latios, P.Deoxys,
       P.Deoxys_Attack, P.Deoxys_Defense, P.Deoxys_Speed,
+      ...fromDatabase(hoenn, 'WILD'),
     ],
     syncable: [
       `${P.Spinda}-a`,
@@ -50,13 +74,17 @@ const shinyMap = {
       `${P.Spinda}-c`,
       `${P.Spinda}-d`,
       `${P.Spinda}-e`,
+      ...fromDatabase(hoenn, 'SYNCABLE'),
     ],
   },
   sinnoh: {
-    wild: [],
+    wild: [
+      ...fromDatabase(sinnoh, 'WILD'),
+    ],
     syncable: [
       // P.Bonsly, P.Mime_Jr,
       P.Spiritomb, /*P.Lickilicky,*/ P.Dusknoir,
+      ...fromDatabase(sinnoh, 'SYNCABLE'),
     ]
   },
 }

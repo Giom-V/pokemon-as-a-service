@@ -10,6 +10,33 @@ import { season, Location } from './shared/locations-list'
 import spacetime from 'spacetime'
 import { timeOfDay } from "./location.utils";
 
+import {kanto} from './shared/pokemon/kanto'
+import {johto} from './shared/pokemon/johto'
+import {hoenn} from './shared/pokemon/hoenn'
+import {sinnoh} from './shared/pokemon/sinnoh'
+import { PokemonData } from './shared/pokemon/types'
+
+function fromDatabase(gift: ItemId) {
+  return [
+    ...fromRegion(kanto, gift),
+    ...fromRegion(johto, gift),
+    ...fromRegion(hoenn, gift),
+    ...fromRegion(sinnoh, gift),
+  ]
+}
+
+function fromRegion(region: PokemonData, gift: ItemId) {
+  const ids = []
+  const entries = Object.entries(region)
+  entries.forEach(value => {
+    const [key, pokemon] = value
+    if (pokemon.release === gift) {
+      ids.push(key)
+    }
+  })
+  return ids
+}
+
 export const RELEASE_ULTRA = [ 'potw-003', 'potw-006', 'potw-009', 'potw-012', 'potw-015', 'potw-018',  'potw-031',
   'potw-034', 'potw-065', 'potw-068', 'potw-071', 'potw-076', 'potw-094', 'potw-122', 'potw-123',
   'potw-124', 'potw-125', 'potw-126', 'potw-144', 'potw-145', 'potw-146', 'potw-148', 'potw-149',
@@ -23,6 +50,7 @@ export const RELEASE_ULTRA = [ 'potw-003', 'potw-006', 'potw-009', 'potw-012', '
   P.Rayquaza, P.Jirachi, P.Deoxys, P.Deoxys_Attack,
   P.Deoxys_Defense, P.Deoxys_Speed,
   P.Lickilicky,
+  ...fromDatabase('ultraball')
 ]
 
 export const RELEASE_GREAT = [ 'potw-002', 'potw-005', 'potw-008', 'potw-011', 'potw-014', 'potw-017', 'potw-020', 'potw-022',
@@ -45,6 +73,7 @@ export const RELEASE_GREAT = [ 'potw-002', 'potw-005', 'potw-008', 'potw-011', '
   P.Dusclops, P.Tropius, P.Chimecho, P.Absol, P.Glalie,
   P.Sealeo, P.Relicanth, P.Shelgon, P.Metang,
   P.Spiritomb, P.Dusknoir,
+  ...fromDatabase('greatball')
 ]
 
 const nop = () => ''
