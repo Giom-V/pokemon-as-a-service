@@ -212,6 +212,20 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_RSE,
   hint: ['Something bright shines in the midst of night.']
 }, {
+  docId: L.DIALGA,
+  quest: L.captureDialga,
+  badge: 'potw-item-adamantorb',
+  title: 'Brilliant Diamond',
+  gate: CATCH_CHARM_RSE,
+  hint: ['Something brilliant shines from the top of a mountain.']
+}, {
+  docId: L.PALKIA,
+  quest: L.capturePalkia,
+  badge: 'potw-item-lustrousorb',
+  title: 'Shining Pearl',
+  gate: CATCH_CHARM_RSE,
+  hint: ['Something shining is coming from the peak of a mountain.']
+}, {
   docId: L.MANAPHY,
   quest: L.captureManaphy,
   badge: 'potw-encounter-manaphy',

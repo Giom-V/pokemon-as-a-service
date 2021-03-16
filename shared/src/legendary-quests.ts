@@ -36,6 +36,8 @@ export const DEOXYS_SPE = 'xdDzQkmHNctK2tLbGwd7'
 export const SPIRITOMB = 'GZejp1VvyFQ9jGAv2fTS'
 export const CRESSELIA = 'BpxsD1I3P130zMTHtYXv'
 export const MANAPHY = 'eCXEqefPja8yTktiDnkC'
+export const DIALGA = '2J4pUD9DKaMyM1bgyuer'
+export const PALKIA = 'MgVCiDYOZSai0b1wTYVw'
 
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 
