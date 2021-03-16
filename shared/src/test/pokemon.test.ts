@@ -32,19 +32,20 @@ test('Replace moves in variant', t => {
 
 test('Support moves go into secondary slot', t => {
   const weezing1 = Pkmn.get(`${P.Weezing}-var1`)
-  t.deepEqual(weezing1.move, ['Sludge Bomb', 'Flamethrower'])
-  t.deepEqual(weezing1.moveSupport, ['Will-O-Wisp'])
+  t.deepEqual(weezing1.move, ['Sludge Bomb', 'Flamethrower', 'Will-O-Wisp'])
 })
 
-test.skip('Support moves that are status', t => {
+test('Support moves that are status', t => {
   const latias1 = Pkmn.get(`${P.Latias}-var1`)
-  t.deepEqual(latias1.move, ['Dragon Breath', 'Mist Ball', 'Energy Ball'])
-  t.deepEqual(latias1.moveSupport, ['Calm Mind'])
+  t.deepEqual(latias1.move, ['Dragon Breath', 'Mist Ball', 'Energy Ball', 'Calm Mind'])
   t.deepEqual(latias1.moveAll, [
     'Dragon Breath',
     'Mist Ball',
     'Energy Ball',
-    'Calm Mind'
+    'Calm Mind',
+    'Dragon Pulse',
+    'Thunder',
+    'Thunder Wave',
   ])
 })
 

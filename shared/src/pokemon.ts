@@ -31,10 +31,9 @@ export const get = (id: string) => {
   })()
   if (!baseDoc) return undefined
   // Now we are guaranteeing baseDoc.move is an array
-  baseDoc.move = [...(Array.isArray(baseDoc.move) ? [...baseDoc.move] : [baseDoc.move])]
-  baseDoc.moveSupport = [] // Reset
+  let moveArray = [...(Array.isArray(baseDoc.move) ? [...baseDoc.move] : [baseDoc.move])]
 
-  baseDoc.moveAll = [...baseDoc.move]
+  baseDoc.moveAll = [...moveArray]
   if (baseDoc.novelMoves) {
     baseDoc.novelMoves.forEach(variant => {
       if (variant) {
@@ -48,34 +47,25 @@ export const get = (id: string) => {
       baseDoc.novelMoves[badge.variant].forEach(move => {
         if (SupportMoves.includes(move)) {
           // This is a support move, add there instead
-          baseDoc.moveSupport = [...baseDoc.moveSupport, move]
+          moveArray.push(move)
         } else {
           const moveDetails = MoveTypeMap[move]
-          if (Array.isArray(baseDoc.move)) {
-            const oldMove0 = MoveTypeMap[baseDoc.move[0]]
-            const oldMove1 = MoveTypeMap[baseDoc.move[1]]
-            if (oldMove0 && oldMove0.type === moveDetails?.type) {
-              // Replace slot 0
-              baseDoc.move[0] = move
-            } else if (oldMove1 && oldMove1.type === moveDetails?.type) {
-              // Replace slot 1
-              baseDoc.move[1] = move
-            } else {
-              // Append move
-              baseDoc.move = [...baseDoc.move, move]
-            }
+          const oldMove0 = MoveTypeMap[moveArray[0]]
+          const oldMove1 = MoveTypeMap[moveArray[1]]
+          if (oldMove0 && oldMove0.type === moveDetails?.type) {
+            // Replace slot 0
+            moveArray[0] = move
+          } else if (oldMove1 && oldMove1.type === moveDetails?.type) {
+            // Replace slot 1
+            moveArray[1] = move
           } else {
-            const oldMove = MoveTypeMap[baseDoc.move]
-            if (oldMove && oldMove.type === moveDetails?.type) {
-              // Replace only slot
-              baseDoc.move = [move]
-            } else {
-              baseDoc.move = [baseDoc.move, move]
-            }
+            // Append move
+            moveArray = [...moveArray, move]
           }
         }
       })
     }
   }
+  baseDoc.move = moveArray
   return baseDoc
 }

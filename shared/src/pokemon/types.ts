@@ -1,4 +1,6 @@
 import { PokemonForm } from "../badge"
+import { Tier } from "../battle-tiers"
+import { CanBeShiny } from "../shiny"
 import { MoveId } from "../type-move"
 
 export type Type = 'Bug' | 'Normal' | 'Fighting' | 'Flying' | 'Fire' | 'Poison' | 'Fairy' | 'Ghost' |
@@ -24,7 +26,6 @@ export interface PokemonDoc {
   spDefense: number
   speed: number
   move: MoveId | MoveId[]
-  moveSupport?: MoveId[]
   moveTMs: MoveId[]
   moveAll?: MoveId[]
   // For variations
@@ -35,8 +36,28 @@ export interface PokemonDoc {
   levelAt?: number
   levelTo?: string | string[]
   // Other metadata
+  /**
+   * List of forms this Pokémon can have. Used to determine form when
+   * breeding. They also appear in the Pokédex.
+   */
   forms?: PokemonForm[]
+  /**
+   * Optional list of genders. Randomly selected. Ratios can be specified
+   * by setting more of one gender than the other.
+   */
   gender?: PokemonGender[]
+  /**
+   * Current shiny availability.
+   */
+  shiny?: CanBeShiny
+  /**
+   * List of tiers this Pokémon is eligible to compete in.
+   */
+  tiers?: Tier[]
+  /**
+   * Gift given when Pokémon is released. Poké Ball is implied at default.
+   */
+  release?: 'greatball' | 'ultraball'
 }
 
 export type PokemonData = {[id: string]: PokemonDoc}

@@ -832,12 +832,19 @@ async function matchup(
       currentHp: (data.hp || 50) * 4,
       movePrimary: (() => {
         if (Array.isArray(data.move)) {
-          return data.move.map(move => Movepool[move] || Movepool.Tackle)
+          return data.move.filter(move => !SupportMoves.includes(move))
+            .map(move => Movepool[move] || Movepool.Tackle)
         } else {
           return Movepool[data.move] || Movepool.Tackle
         }
       })(),
-      moveSecondary: (data.moveSupport ? data.moveSupport.map(m => Movepool[m]) : undefined),
+      moveSecondary: (() => {
+        if (Array.isArray(data.move)) {
+          return data.move.filter(move => SupportMoves.includes(move))
+            .map(move => Movepool[move])
+        }
+        return undefined
+      })(),
       heldItem: Inventory[heldItems[index]],
       heldItemKey: heldItems[index],
       heldItemConsumed: false,
@@ -859,12 +866,19 @@ async function matchup(
       currentHp: (data.hp || 50) * 4,
       movePrimary: (() => {
         if (Array.isArray(data.move)) {
-          return data.move.map(move => Movepool[move] || Movepool.Tackle )
+          return data.move.filter(move => !SupportMoves.includes(move))
+            .map(move => Movepool[move] || Movepool.Tackle)
         } else {
           return Movepool[data.move] || Movepool.Tackle
         }
       })(),
-      moveSecondary: (data.moveSupport ? data.moveSupport.map(m => Movepool[m]) : undefined),
+      moveSecondary: (() => {
+        if (Array.isArray(data.move)) {
+          return data.move.filter(move => SupportMoves.includes(move))
+            .map(move => Movepool[move])
+        }
+        return undefined
+      })(),
       heldItem: Inventory[oppoHeld[index]],
       heldItemConsumed: false,
       heldItemTotallyConsumed: false,
@@ -879,6 +893,7 @@ async function matchup(
 }
 
 import {BLUE_ORB, RED_ORB} from './shared/legendary-quests'
+// TODO: Migrate to the shared tiers file
 const BATTLE_RULES = {
   Traditional: {
     PokemonSlots: 1
@@ -896,7 +911,7 @@ const BATTLE_RULES = {
       giftId: BLUE_ORB
     }]
   },
-  'Platnium Cup': {
+  'Platinum Cup': {
     PokemonSlots: 2,
   },
   'Tiny Cup': {
@@ -1213,6 +1228,7 @@ import { Location } from './shared/locations-list'
 import { getLocation } from './location'
 import { PRIZE_TIERS } from './battle/prizes'
 import { awardItem, calculateNetWorth } from './users.utils'
+import { SupportMoves } from './shared/type-move-meta'
 exports.battle_stadium_history = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
   const userSnapshot = await db.collection('users').doc(userId).get()
