@@ -665,6 +665,15 @@ const ITEMS_BERRIES: BerryList = {
   apicot: BERRY_PINCH('Apicot Berry', 'Special Defense'),
   lansat: BERRY_PINCH('Lansat Berry', 'Critical-Hit Ratio'),
   starf: BERRY_PINCH('Starf Berry', 'Randomly-Picked'),
+  enigma: {
+    label: 'Enigma Berry', category: 'berry',
+    description: 'A berry that can be held which greatly heals when hit by a Super-Effective move.',
+    buy: 0, sell: 8,
+    battle: true, daycare: false,
+    growTime: 48, yield: {min: 2, max: 4},
+  },
+  micle: BERRY_PINCH('Micle Berry', 'Randomly-Picked'),
+  cutsap: BERRY_PINCH('Cutsap Berry', 'Priority'),
 }
 
 const ITEMS_FERTILIZER: ItemList = {
@@ -707,7 +716,7 @@ const ITEMS_FERTILIZER: ItemList = {
   richmulch: {
     label: 'Rich Mulch', category: 'fertilizer',
     description: 'A mulch that increases yield',
-    buy: 0, sell: 0,
+    buy: 3, sell: 1,
     battle: false, daycare: false,
   },
   surprisemulch: {
@@ -1716,6 +1725,12 @@ const ITEMS_TRS: ItemList = {
     buy: 10, sell: 5,
     battle: true, daycare: false,
   },
+  [TX('tr', 'Endeavor')]: {
+    label: 'TR-056 Endeavor',
+    category: 'trs',
+    buy: 10, sell: 5,
+    battle: true, daycare: false,
+  },
   // 'tr-Endure': {
   //   label: 'TR-0XX Endure',
   //   category: 'trs',
@@ -1723,11 +1738,6 @@ const ITEMS_TRS: ItemList = {
   // },
   // 'tr-Fake Out': {
   //   label: 'TR-016 Fake Out',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
-  // 'tr-Endeavor': {
-  //   label: 'TR-02X Endeavor',
   //   category: 'trs',
   //   buy: 16, sell: 8,
   // },
@@ -1744,37 +1754,37 @@ const ITEMS_KEY: ItemList = {
     label: 'Broken Microwave', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
     battle: false, daycare: false,
-    buy: 0, sell: 0,
+    buy: 0, sell: 2,
   },
   brokenfan: {
     label: 'Broken Fan', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
     battle: false, daycare: false,
-    buy: 0, sell: 0,
+    buy: 0, sell: 2,
   },
   brokenfridge: {
     label: 'Broken Refrigerator', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
     battle: false, daycare: false,
-    buy: 0, sell: 0,
+    buy: 0, sell: 2,
   },
   brokenwasher: {
     label: 'Broken Washer', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
     battle: false, daycare: false,
-    buy: 0, sell: 0,
+    buy: 0, sell: 2,
   },
   brokenmower: {
     label: 'Broken Lawn Mower', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
     battle: false, daycare: false,
-    buy: 0, sell: 0,
+    buy: 0, sell: 2,
   },
   brokenlight: {
     label: 'Broken Lightbulb', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
     battle: false, daycare: false,
-    buy: 0, sell: 0,
+    buy: 0, sell: 1,
   }
 }
 

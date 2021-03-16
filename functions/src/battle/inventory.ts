@@ -55,6 +55,7 @@ const itemTechnicalRecord = (move: MoveId) => {
 
       // Overwrite the move
       caster.movePrimary = Movepool[move]
+      caster.moveSecondary = [Movepool[move]]
       APPLY_TEMP_STATUS(caster, StatusMap.Encore)
       return {
         msg: [`${caster.species} learned the move ${move}`]
@@ -433,6 +434,61 @@ export const Inventory: Inventory = {
         caster.heldItemTotallyConsumed = true
         return {
           msg: [`${caster.species}'s ${stat} rose with the Starf Berry`]
+        }
+      }
+      return { msg: [] }
+    },
+  },
+  enigma: {
+    name: 'Enigma Berry',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onAfterTargetMove: (_, target: Pokemon, move: Move, consumed: boolean, __) => {
+      const typeEffective = typeMultiplier(target, move.type)
+      const log = newLog()
+      if (typeEffective.mult > 1 && !consumed) {
+        log.push(logHeal(target, target.totalHp / 4))
+        log.add(`${target.species} healed damage with the Enigma Berry`)
+        target.heldItemConsumed = true
+        target.heldItemTotallyConsumed = true
+      }
+      return log
+    }
+    onTurnEnd: nop,
+  },
+  micle: {
+    name: 'Micle Berry',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: (caster: Pokemon, consumed) => {
+      // Replicate Starf Berry, as Accuracy does not exist
+      // Boost random stat in pinch
+      if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
+        const stat = randomItem(['attack', 'defense', 'spAttack', 'spDefense', 'speed'])
+        caster.statBuffs[stat]++
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        return {
+          msg: [`${caster.species}'s ${stat} rose with the Micle Berry`]
+        }
+      }
+      return { msg: [] }
+    },
+  },
+  cutsap: {
+    name: 'Cutsap Berry',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: (caster: Pokemon, consumed) => {
+      if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
+        APPLY_TEMP_STATUS(caster, {...StatusMap['Quick']})
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+        return {
+          msg: [`${caster.species}'s priority rose with the Cutsap Berry`]
         }
       }
       return { msg: [] }

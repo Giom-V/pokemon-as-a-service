@@ -40,10 +40,11 @@ export const TYPE_ELEMENTAL_BERRY: ItemId[] = [
   'occa', 'passho', 'wacan', 'rindo', 'yache', 'chople', 'kebia', 'shuca',
   'coba', 'payapa', 'tanga', 'charti', 'kasib', 'haban', 'colbur',
   'growthmulch', 'dampmulch', 'stablemulch', 'gooeymulch', 'amazemulch',
+  'richmulch',
 ]
 
 export const TYPE_PINCH_BERRY: ItemId[] = [
-  'liechi', 'ganlon', 'salac', 'petaya',
+  'liechi', 'ganlon', 'salac', 'petaya', 'micle', 'cutsap',
 ]
 
 export const TYPE_DPPT_HOLD: ItemId[] = [
@@ -96,6 +97,7 @@ export const TRS_RSE: ItemId[] = [
   'tr-Iron Defense', 'tr-Flatter', 'tr-Bulk Up', 'tr-Calm Mind',
   'tr-Dragon Dance', 'tr-Grass Whistle', 'tr-Charm', 'tr-Feather Dance',
   'tr-Knock Off', 'tr-Fake Tears', 'tr-Tickle', 'tr-Mud Sport',
+  'tr-Endeavor',
 ]
 
 export const TRS_DPPt: ItemId[] = [
