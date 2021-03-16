@@ -308,8 +308,15 @@ export function getEggMoveVariation(mother: string, father: string, baby: string
   return Badge.toString(badge)
 }
 
-export function updateEggBadge(mother: string, badge: IBadge) {
-  const {forms} = Pkmn.get(mother)
+/**
+ * Update form of child in-place
+
+ * @param mother Badge ID for the mother
+ * @param child Badge ID of the child
+ * @param badge Badge interface for the child
+ */
+export function updateEggBadge(mother: string, child: string, badge: IBadge) {
+  const {forms} = Pkmn.get(child)
   if (forms) {
     // For Pokémon like Spinda, their bred form is random
     const randomForm = randomItem(forms)
@@ -693,7 +700,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
 
   // Compute the egg move variation here
   const variationBadge = Badge.toBadge(getEggMoveVariation(motherSpeciesId, speciesId, eggSpecies))
-  updateEggBadge(motherSpeciesId, variationBadge)
+  updateEggBadge(motherSpeciesId, speciesId, variationBadge)
 
   if (!eggSpecies) {
     console.error(`Egg Species is undefined for ${father.eggBase}, ${mother.eggBase}, ${breedResult}`)
