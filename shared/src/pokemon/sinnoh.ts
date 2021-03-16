@@ -144,6 +144,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Steel Wing'],
+      ['Astonish', 'Feather Dance'],
     ],
   },
   'potw-397': {
@@ -161,6 +162,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Steel Wing'],
+      ['Astonish', 'Feather Dance'],
     ],
   },
   'potw-398': {
@@ -177,6 +179,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Close Combat'],
+      ['Steel Wing', 'Feather Dance'],
     ],
   },
   'potw-399': {
@@ -261,7 +264,10 @@ export const sinnoh: PokemonData = {
       'Swagger', 'Light Screen', 'Rain Dance', 'Iron Tail', 'Thunderbolt',
       'Shock Wave', 'Charge Beam', 'Thunder Wave', 'Fury Cutter', 'Swift',
       'Mud-Slap',
-    ]
+    ],
+    novelMoves: [[],
+      ['Ice Fang', 'Eerie Impulse']
+    ],
   },
   'potw-404': {
     species: 'Luxio',
@@ -276,7 +282,10 @@ export const sinnoh: PokemonData = {
       'Swagger', 'Light Screen', 'Rain Dance', 'Iron Tail', 'Thunderbolt',
       'Shock Wave', 'Charge Beam', 'Thunder Wave', 'Fury Cutter', 'Swift',
       'Mud-Slap', 'Quick Attack',
-    ]
+    ],
+    novelMoves: [[],
+      ['Ice Fang', 'Eerie Impulse']
+    ],
   },
   'potw-405': {
     species: 'Luxray',
@@ -290,7 +299,10 @@ export const sinnoh: PokemonData = {
       'Swagger', 'Light Screen', 'Rain Dance', 'Iron Tail', 'Thunderbolt',
       'Shock Wave', 'Charge Beam', 'Thunder Wave', 'Fury Cutter', 'Swift',
       'Mud-Slap', 'Superpower', 'Quick Attack',
-    ]
+    ],
+    novelMoves: [[],
+      ['Ice Fang', 'Eerie Impulse']
+    ],
   },
   'potw-406': {
     species: 'Budew',
@@ -354,7 +366,10 @@ export const sinnoh: PokemonData = {
       'Rock Tomb', 'Rock Polish', 'Stone Edge', 'Swords Dance', 'Rock Slide',
       'Fire Punch', 'Thunder Punch', 'Endeavor', 'Mud-Slap', 'Superpower',
       'Double-Edge',
-    ]
+    ],
+    novelMoves: [[],
+      ['Zen Headbutt', 'Screech']
+    ],
   },
   'potw-409': {
     species: 'Rampardos',
@@ -369,7 +384,10 @@ export const sinnoh: PokemonData = {
       'Rock Tomb', 'Rock Polish', 'Stone Edge', 'Swords Dance', 'Rock Slide',
       'Fire Punch', 'Thunder Punch', 'Endeavor', 'Mud-Slap', 'Superpower',
       'Double-Edge',
-    ]
+    ],
+    novelMoves: [[],
+      ['Zen Headbutt', 'Screech']
+    ],
   },
   'potw-410': {
     species: 'Shieldon',
@@ -384,7 +402,10 @@ export const sinnoh: PokemonData = {
       'Shock Wave', 'Sandstorm', 'Fire Blast', 'Rock Tomb', 'Rock Polish',
       'Stone Edge', 'Rock Slide', 'Flash Cannon', 'Ancient Power', 'Iron Defense',
       'Mud-Slap', 'Screech', 'Rock Blast',
-    ]
+    ],
+    novelMoves: [[],
+      ['Ice Beam', 'Iron Defense'],
+    ],
   },
   'potw-411': {
     species: 'Bastiodon',
@@ -398,7 +419,10 @@ export const sinnoh: PokemonData = {
       'Shock Wave', 'Sandstorm', 'Fire Blast', 'Rock Tomb', 'Rock Polish',
       'Stone Edge', 'Rock Slide', 'Flash Cannon', 'Ancient Power', 'Iron Defense',
       'Mud-Slap', 'Screech', 'Rock Blast',
-    ]
+    ],
+    novelMoves: [[],
+      ['Stone Edge', 'Ice Beam', 'Iron Defense'],
+    ],
   },
   'potw-412': {
     species: 'Burmy', gender: ['male', 'female'], // For compat
@@ -410,6 +434,9 @@ export const sinnoh: PokemonData = {
     hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
     move: ['Bug Bite'],
     moveTMs: ['Protect', 'Snore', 'String Shot'],
+    novelMoves: [[],
+      ['Electroweb']
+    ],
   },
   'potw-412-plant-female': {
     species: 'Burmy',
@@ -421,6 +448,9 @@ export const sinnoh: PokemonData = {
     hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
     move: ['Bug Bite'],
     moveTMs: ['Protect', 'Snore', 'String Shot'],
+    novelMoves: [[],
+      ['Electroweb']
+    ],
   },
   'potw-412-sandy-female': {
     species: 'Burmy',
@@ -432,6 +462,9 @@ export const sinnoh: PokemonData = {
     hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
     move: ['Bug Bite'],
     moveTMs: ['Protect', 'Snore', 'String Shot'],
+    novelMoves: [[],
+      ['Electroweb']
+    ],
   },
   'potw-412-trash-female': {
     species: 'Burmy',
@@ -443,6 +476,9 @@ export const sinnoh: PokemonData = {
     hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
     move: ['Bug Bite'],
     moveTMs: ['Protect', 'Snore', 'String Shot'],
+    novelMoves: [[],
+      ['Electroweb']
+    ],
   },
   'potw-412-male': {
     species: 'Burmy',
@@ -454,6 +490,9 @@ export const sinnoh: PokemonData = {
     hp: 40, attack: 29, defense: 45, spAttack: 29, spDefense: 45, speed: 36,
     move: ['Bug Bite'],
     moveTMs: ['Protect', 'Snore', 'String Shot'],
+    novelMoves: [[],
+      ['Electroweb']
+    ],
   },
   'potw-413': {
     species: 'Wormadam',
@@ -544,7 +583,10 @@ export const sinnoh: PokemonData = {
     move: ['Bug Bite', 'Gust'],
     moveTMs: [
       'Snore', 'Swift', 'Endeavor', 'Mud-Slap', 'String Shot',
-    ]
+    ],
+    novelMoves: [[],
+      ['Tailwind']
+    ],
   },
   'potw-415-female': {
     species: 'Combee',
@@ -556,7 +598,10 @@ export const sinnoh: PokemonData = {
     move: ['Bug Bite', 'Gust'],
     moveTMs: [
       'Snore', 'Swift', 'Endeavor', 'Mud-Slap', 'String Shot',
-    ]
+    ],
+    novelMoves: [[],
+      ['Tailwind']
+    ],
   },
   'potw-416': {
     species: 'Vespiquen',
@@ -570,6 +615,9 @@ export const sinnoh: PokemonData = {
       'Rain Dance', 'Sludge', 'Aerial Ace', 'Defog', 'Swift', 'Endeavor',
       'Mud-Slap', 'String Shot',
     ],
+    novelMoves: [[],
+      ['Defense Order', 'Heal Order']
+    ]
   },
   'potw-417': {
     species: 'Pachirisu', gender: ['male', 'female'],
@@ -585,6 +633,7 @@ export const sinnoh: PokemonData = {
       'Defense Curl',
     ],
     novelMoves: [['Mud-Slap', 'Rollout', 'Light Screen'],
+      ['Hyper Fang', 'Thunder Wave']
     ],
   },
   'potw-418': {
@@ -941,6 +990,9 @@ export const sinnoh: PokemonData = {
       'Rock Polish', 'Rock Slide', 'Dream Eater', 'Flash Cannon', 'Trick Room',
       'Switcheroo', 'Rollout',
     ],
+    novelMoves: [[],
+      ['Rock Slide', 'Confuse Ray']
+    ],
   },
   'potw-437': {
     species: 'Bronzong',
@@ -955,6 +1007,9 @@ export const sinnoh: PokemonData = {
       'Shadow Ball', 'Reflect', 'Sandstorm', 'Rock Tomb', 'Charge Beam',
       'Rock Polish', 'Rock Slide', 'Dream Eater', 'Flash Cannon', 'Trick Room',
       'Switcheroo', 'Rollout',
+    ],
+    novelMoves: [[],
+      ['Rock Slide', 'Confuse Ray']
     ],
   },
   'potw-438': {
@@ -1264,6 +1319,9 @@ export const sinnoh: PokemonData = {
       'Aerial Ace', 'Swords Dance', 'Dark Pulse', 'Fury Cutter', 'Mud-Slap',
       'Screech', 'Confuse Ray', 'Agility',
     ],
+    novelMoves: [[],
+      ['Crunch', 'Scary Face']
+    ],
   },
   'potw-452': {
     species: 'Drapion',
@@ -1277,6 +1335,9 @@ export const sinnoh: PokemonData = {
       'Iron Tail', 'Dig', 'Shadow Ball', 'Brick Break', 'Sludge', 'Rock Tomb',
       'Aerial Ace', 'Swords Dance', 'Dark Pulse', 'Fury Cutter', 'Mud-Slap',
       'Screech', 'Confuse Ray', 'Agility', 'Earthquake',
+    ],
+    novelMoves: [[],
+      ['Knock Off', 'Fell Stinger', 'Scary Face']
     ],
   },
   'potw-453': {
@@ -1293,6 +1354,9 @@ export const sinnoh: PokemonData = {
       'Sludge', 'Rock Tomb', 'Focus Blast', 'Dark Pulse', 'Embargo',
       'Rock Slide', 'Fury Cutter', 'Icy Wind', 'Ice Punch', 'Thunder Punch',
       'Knock Off', 'Dynamic Punch', 'Smelling Salts',
+    ],
+    novelMoves: [[],
+      ['Feint Attack', 'Flatter']
     ]
   },
   'potw-454': {
@@ -1308,7 +1372,10 @@ export const sinnoh: PokemonData = {
       'Sludge', 'Rock Tomb', 'Focus Blast', 'Dark Pulse', 'Embargo',
       'Rock Slide', 'Fury Cutter', 'Icy Wind', 'Ice Punch', 'Thunder Punch',
       'Knock Off', 'Dynamic Punch', 'Smelling Salts',
-    ]
+    ],
+    novelMoves: [[],
+      ['Feint Attack', 'Flatter']
+    ],
   },
   'potw-455': {
     species: 'Carnivine',
@@ -1339,6 +1406,9 @@ export const sinnoh: PokemonData = {
       'Defog', 'Dive', 'Icy Wind', 'Ominous Wind', 'Swift', 'Tailwind', 'Charm',
       'Tickle', 'Agility',
     ],
+    novelMoves: [[],
+      ['Silver Wind', 'Aqua Ring']
+    ],
   },
   'potw-457': {
     species: 'Lumineon', gender: ['male', 'female'],
@@ -1351,6 +1421,9 @@ export const sinnoh: PokemonData = {
       'Water Pulse', 'Rain Dance', 'Safeguard', 'Aqua Ring', 'Hail', 'Brine',
       'Defog', 'Dive', 'Icy Wind', 'Ominous Wind', 'Swift', 'Tailwind', 'Charm',
       'Tickle', 'Agility',
+    ],
+    novelMoves: [[],
+      ['Silver Wind', 'Aqua Ring']
     ],
   },
   'potw-458': {
@@ -1393,6 +1466,9 @@ export const sinnoh: PokemonData = {
       'Solar Beam', 'Iron Tail', 'Shadow Ball', 'Energy Ball', 'Swords Dance',
       'Ice Punch', 'Mud-Slap', 'Seed Bomb', 'Growth', 'Double-Edge',
     ],
+    novelMoves: [[],
+      ['Rock Tomb', 'Hail']
+    ],
   },
   'potw-460': {
     species: 'Abomasnow', gender: ['female', 'male'],
@@ -1407,6 +1483,9 @@ export const sinnoh: PokemonData = {
       'Solar Beam', 'Iron Tail', 'Shadow Ball', 'Energy Ball', 'Swords Dance',
       'Ice Punch', 'Mud-Slap', 'Seed Bomb', 'Growth', 'Double-Edge', 'Focus Punch',
       'Earthquake', 'Rock Tomb', 'Rock Slide',
+    ],
+    novelMoves: [[],
+      ['Rock Slide', 'Hail']
     ],
   },
   'potw-461': {
@@ -2051,7 +2130,7 @@ export const sinnoh: PokemonData = {
       'Energy Ball', 'Brine', 'Icy Wind', 'Knock Off', 'Swift', 'Ancient Power',
       'Mud-Slap',
     ],
-  },/*
+  },
   'potw-491': {
     species: 'Darkrai',
     type1: 'Dark',
@@ -2121,5 +2200,5 @@ export const sinnoh: PokemonData = {
       'Switcheroo', 'Swift', 'Ancient Power', 'Aqua Tail', 'Iron Defense',
       'Mud-Slap', 'Tailwind',
     ]
-  },*/
+  }
 }

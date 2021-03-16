@@ -86,44 +86,44 @@ export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
 // 1-3*
 export const regionBoss: {[key in RegionType]: RaidBoss[]} = {
   'North America': [{
-    species: Pokemon(P.Beedrill, {var: 1})
+    species: Pokemon(P.Drapion, {var: 1})
   }, {
-    species: Pokemon(P.Heracross, {var: 2})
+    species: Pokemon(P.Staraptor, {var: 2})
   }],
   'South America': [{
-    species: Pokemon(P.Muk, {var: 1})
+    species: Pokemon(P.Toxicroak, {var: 1})
   }, {
-    species: Pokemon(P.Tentacruel, {var: 2})
+    species: Pokemon(P.Ariados, {var: 2})
   }],
   'North Europe': [{
-    species: Pokemon(P.Camerupt, {var: 1})
+    species: Pokemon(P.Mothim, {var: 1})
   }, {
-    species: Pokemon(P.Tangela, {var: 1})
+    species: Pokemon(P.Vileplume, {var: 2})
   }],
   'Mediterranean': [{
-    species: Pokemon(P.Sudowoodo, {var: 1})
+    species: Pokemon(P.Lumineon, {var: 1})
   }, {
-    species: Pokemon(P.Corsola, {var: 1})
+    species: Pokemon(P.Azumarill, {var: 1})
   }],
   'Africa / Middle East': [{
-    species: Pokemon(P.Stantler, {var: 1})
+    species: Pokemon(P.Murkrow, {var: 1})
   }, {
-    species: Pokemon(P.Mightyena, {var: 2})
+    species: Pokemon(P.Houndoom, {var: 1})
   }],
   'Asia': [{
-    species: Pokemon(P.Medicham, {var: 2})
+    species: Pokemon(P.Bronzong, {var: 1})
   }, {
-    species: Pokemon(P.Slowbro, {var: 1})
+    species: Pokemon(P.Hypno, {var: 2})
   }],
   'Pacific Islands': [{
-    species: Pokemon(P.Dewgong, {var: 1})
+    species: Pokemon(P.Rapidash, {var: 1})
   }, {
-    species: Pokemon(P.Nosepass, {var: 2})
+    species: Pokemon(P.Quagsire, {var: 1})
   }],
   'Australia / New Zealand': [{
-    species: Pokemon(P.Weezing, {var: 1})
+    species: Pokemon(P.Donphan, {var: 1})
   }, {
-    species: Pokemon(P.Gligar, {var: 1})
+    species: Pokemon(P.Muk, {var: 1})
   }],
 }
 
@@ -408,10 +408,11 @@ export const bossPrizes: {[badge: string]: ItemId[]} = {
   [P.Illumise]: ['tanga'],
   [P.Volbeat]: ['tanga'],
   [P.Camerupt]: ['lavacookie', 'passho'],
-  // [P.Wormadam]: ['occa'],
+  [P.Wynaut]: ['enigma'],
+  [P.Wormadam]: ['occa'],
   [P.Mothim]: ['charti'],
-  // [P.Vespiquen]: ['charti'],
-  // [P.Bastiodon]: ['chople', 'shuca'],
+  [P.Vespiquen]: ['charti'],
+  [P.Bastiodon]: ['chople', 'shuca'],
   [P.Kricketune]: ['metronome'],
   [P.Spiritomb]: ['reapercloth'],
   [P.Toxicroak]: ['payapa'],
@@ -419,6 +420,6 @@ export const bossPrizes: {[badge: string]: ItemId[]} = {
   [P.Abomasnow]: ['occa'],
   [P.Weavile]: ['chople'],
   [P.Probopass]: ['chople', 'shuca'],
-  // [P.Rotom]: ['oldgateau'],
+  [P.Rotom]: ['oldgateau'],
   // [P.Shaymin]: ['yache'],
 }
