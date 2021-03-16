@@ -44,7 +44,7 @@ class PokemonPicker extends PolymerElement {
         }
 
         .pokemon-badge.var0 {
-          background: ushared/rl('/images/sprites/bgvar0.png');
+          background: url('/images/sprites/bgvar0.png');
         }
         .pokemon-badge.var1 {
           background: url('/images/sprites/bgvar1.png');
@@ -264,7 +264,7 @@ class PokemonPicker extends PolymerElement {
         types: pkmn.type2 ?
           `["${pkmn.type1}", "${pkmn.type2}"]` :
           `["${pkmn.type1}"]`,
-        var: `${badge.variant || 0}`,
+        var: `${badge.variant || null}`,
       }
       const ast = celSpec.toAST(expr, {});
       const bindingsAst = (() => {

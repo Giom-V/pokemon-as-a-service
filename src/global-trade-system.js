@@ -676,7 +676,7 @@ class GlobalTradeSystem extends PolymerElement {
         types: pkmn.type2 ?
           `["${pkmn.type1}", "${pkmn.type2}"]` :
           `["${pkmn.type1}"]`,
-        var: `${badge.variant || 0}`,
+        var: `${badge.variant || null}`,
       }
       const ast = celSpec.toAST(expr, {});
       const bindingsAst = (() => {
