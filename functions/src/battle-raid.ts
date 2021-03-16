@@ -30,6 +30,7 @@ import { StatusMap } from './battle/status';
 
 import * as A from './adventure-log'
 import { TransactionDecision } from 'actions-on-google';
+import { SupportMoves } from './shared/type-move-meta';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -1004,12 +1005,19 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       currentHp: (data.hp || 50) * 4,
       movePrimary: (() => {
         if (Array.isArray(data.move)) {
-          return data.move.map(move => Movepool[move] || Movepool.Tackle)
+          return data.move.filter(move => !SupportMoves.includes(move))
+            .map(move => Movepool[move] || Movepool.Tackle)
         } else {
           return Movepool[data.move] || Movepool.Tackle
         }
       })(),
-      moveSecondary: (data.moveSupport ? data.moveSupport.map(m => Movepool[m]) : undefined),
+      moveSecondary: (() => {
+        if (Array.isArray(data.move)) {
+          return data.move.filter(move => SupportMoves.includes(move))
+            .map(move => Movepool[move])
+        }
+        return undefined
+      })(),
       heldItem: Inventory[heldItems[index]],
       heldItemKey: heldItems[index],
       heldItemConsumed: false,
@@ -1031,12 +1039,19 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
     currentHp: (data.hp || 50) * 4,
     movePrimary: (() => {
       if (Array.isArray(data.move)) {
-        return data.move.map(move => Movepool[move] || Movepool.Tackle )
+        return data.move.filter(move => !SupportMoves.includes(move))
+          .map(move => Movepool[move] || Movepool.Tackle)
       } else {
         return Movepool[data.move] || Movepool.Tackle
       }
     })(),
-    moveSecondary: (data.moveSupport ? data.moveSupport.map(m => Movepool[m]) : undefined),
+    moveSecondary: (() => {
+      if (Array.isArray(data.move)) {
+        return data.move.filter(move => SupportMoves.includes(move))
+          .map(move => Movepool[move])
+      }
+      return undefined
+    })(),
     heldItem: Inventory.lum, // Hold Lum Berry
     heldItemKey: 'lum',
     heldItemConsumed: false,

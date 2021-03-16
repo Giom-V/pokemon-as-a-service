@@ -1,5 +1,5 @@
 import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeCondition } from "./movepool"
-import { logHeal, Item, Pokemon, newLog, logDamage, Stat } from "./types"
+import { logHeal, Item, Pokemon, newLog, logDamage, Stat, Move } from "./types"
 import { StatusMap } from "./status"
 import { Type } from "../shared/pokemon/types"
 import { MoveId } from "../shared/type-move"
@@ -454,7 +454,7 @@ export const Inventory: Inventory = {
         target.heldItemTotallyConsumed = true
       }
       return log
-    }
+    },
     onTurnEnd: nop,
   },
   micle: {

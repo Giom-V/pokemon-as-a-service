@@ -1,7 +1,7 @@
 /**
  * @fileoverview Description of this file.
  */
-const {ITEMS} = require('./functions/lib/items-list')
+const {ITEMS} = require('./functions/lib/shared/items-list')
 
 const validItems = Object.keys(ITEMS)
 

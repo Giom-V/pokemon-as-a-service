@@ -1,7 +1,7 @@
 /**
  * @fileoverview Generator for Pokémon constants
  */
-const {Badge} = require('./functions/lib/badge')
+const {Badge} = require('./functions/lib/shared/badge')
 const validBadges = [
     // 'potw-201-a',
     // 'potw-201-b',

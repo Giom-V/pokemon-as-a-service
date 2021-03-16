@@ -48,7 +48,7 @@ const locationCache: ILocationCache = {
 export const getLocation = async (locId: string): Promise<Location> => {
   const staticData = Globe[locId]
   const isCacheFresh = locationCache.lastDay === lastDayTimestamp()
-  const isCacheComplete = locationCache.forecasts[locId].readDoc
+  const isCacheComplete = locationCache.forecasts[locId]?.readDoc
   if (isCacheFresh && isCacheComplete) {
     // Check cache
     if (locationCache.forecasts[locId]) {

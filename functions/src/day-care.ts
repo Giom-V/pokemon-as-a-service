@@ -288,14 +288,6 @@ export function getEggMoveVariation(mother: string, father: string, baby: string
           return index
         }
       }
-      const fatherSupport = fatherPkmn.moveSupport
-      if (fatherSupport.length) {
-        for (const move of fatherSupport) {
-          if (moves.includes(move)) {
-            return index
-          }
-        }
-      }
     }
     return undefined
   })()
