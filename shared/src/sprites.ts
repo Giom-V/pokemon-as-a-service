@@ -8,9 +8,6 @@ export const DOWSING_MCHN = '/images/sprites/potw-dowsing.png'
 
 export const EGG = '/images/sprites/potw-egg-g2.png'
 
-const publicItems = [
-  'dawnstone'
-]
 export function item(item: ItemId): string {
   if (item?.startsWith('tm-')) {
     // Lookup type
