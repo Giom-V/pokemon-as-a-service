@@ -160,7 +160,9 @@ test('Basic evolutions', t => {
 })
 
 test('Form shifts', t => {
-  const currentBadges: P.BadgeId[] = [P.Eevee, P.Metapod, P.Castform, P.Castform_Rainy]
+  const currentBadges: P.BadgeId[] = [
+    P.Eevee, P.Metapod, P.Castform, P.Castform_Rainy, P.Rotom_Fan
+  ]
   const hours = 1
   const location = Globe['US-MTV']
   const items = {
@@ -195,6 +197,16 @@ test('Form shifts', t => {
     consumedItem: false,
     index: 3,
     output: P.Castform,
+  })
+
+  t.deepEqual(useItem({
+    target: P.Rotom_Fan,
+    item: 'brokenlight',
+    location, currentBadges, hours, items,
+  }), {
+    consumedItem: false,
+    index: 4,
+    output: P.Rotom,
   })  
 })
 

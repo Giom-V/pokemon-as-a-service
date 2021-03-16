@@ -8,6 +8,7 @@ import * as Pkmn from './pokemon'
 
 export interface EvolutionEntry {
   badge: string
+  changeForm?: boolean
 }
 
 export type EvolutionEntryFunction = (hours: number, value: PokemonDoc) => EvolutionEntry
@@ -117,6 +118,20 @@ function getPokemonMap(level) {
   const map: EvolutionMap = {}
   Object.entries(datastore).forEach(([key, value]) => {
     if (value.levelAt <= level) {
+      if (value.gender) {
+        value.gender.forEach(g => {
+          map[`${key}-${g}`] = {
+            badge: value.levelTo
+          }
+        })
+      } else if (value.forms) {
+        // Pokemon with both gender/form changes will still break
+        value.forms.forEach(f => {
+          map[`${key}-${f}`] = {
+            badge: value.levelTo
+          }
+        })
+      }
       if (Array.isArray(value.levelTo)) {
         map[key] = (_, value) => {
           return { badge: randomItem(value.levelTo) }
@@ -510,16 +525,20 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     filter: [P.Castform, P.Castform_Rainy, P.Castform_Snowy, P.Cherrim],
     pokemon: {
       [P.Castform]: {
-        badge: P.Castform_Sunny
+        badge: P.Castform_Sunny,
+        changeForm: true,
       },
       [P.Castform_Rainy]: {
-        badge: P.Castform_Sunny
+        badge: P.Castform_Sunny,
+        changeForm: true,
       },
       [P.Castform_Snowy]: {
-        badge: P.Castform_Sunny
+        badge: P.Castform_Sunny,
+        changeForm: true,
       },
       [P.Cherrim]: {
-        badge: `${P.Cherrim}-sunshine`
+        badge: `${P.Cherrim}-sunshine`,
+        changeForm: true,
       }
     },
     usable: () => true,
@@ -529,13 +548,16 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     filter: [P.Castform, P.Castform_Sunny, P.Castform_Snowy],
     pokemon: {
       [P.Castform]: {
-        badge: P.Castform_Rainy
+        badge: P.Castform_Rainy,
+        changeForm: true,
       },
       [P.Castform_Sunny]: {
-        badge: P.Castform_Rainy
+        badge: P.Castform_Rainy,
+        changeForm: true,
       },
       [P.Castform_Snowy]: {
-        badge: P.Castform_Rainy
+        badge: P.Castform_Rainy,
+        changeForm: true,
       },
     },
     usable: () => true,
@@ -545,13 +567,16 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     filter: [P.Castform, P.Castform_Rainy, P.Castform_Sunny],
     pokemon: {
       [P.Castform]: {
-        badge: P.Castform_Snowy
+        badge: P.Castform_Snowy,
+        changeForm: true,
       },
       [P.Castform_Rainy]: {
-        badge: P.Castform_Snowy
+        badge: P.Castform_Snowy,
+        changeForm: true,
       },
       [P.Castform_Sunny]: {
-        badge: P.Castform_Snowy
+        badge: P.Castform_Snowy,
+        changeForm: true,
       },
     },
     usable: () => true,
@@ -561,16 +586,20 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     filter: [P.Castform_Sunny, P.Castform_Rainy, P.Castform_Snowy, `${P.Cherrim}-sunshine` as P.BadgeId],
     pokemon: {
       [P.Castform_Sunny]: {
-        badge: P.Castform
+        badge: P.Castform,
+        changeForm: true,
       },
       [P.Castform_Rainy]: {
-        badge: P.Castform
+        badge: P.Castform,
+        changeForm: true,
       },
       [P.Castform_Snowy]: {
-        badge: P.Castform
+        badge: P.Castform,
+        changeForm: true,
       },
       [`${P.Cherrim}-sunshine`]: {
-        badge: P.Cherrim
+        badge: P.Cherrim,
+        changeForm: true,
       }
     },
     usable: () => true,
@@ -581,21 +610,27 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     pokemon: {
       [P.Rotom]: {
         badge: P.Rotom_Fan,
+        changeForm: true,
       },
       [P.Rotom_Fan]: {
         badge: P.Rotom_Fan,
+        changeForm: true,
       },
       [P.Rotom_Frost]: {
         badge: P.Rotom_Fan,
+        changeForm: true,
       },
       [P.Rotom_Heat]: {
         badge: P.Rotom_Fan,
+        changeForm: true,
       },
       [P.Rotom_Mow]: {
         badge: P.Rotom_Fan,
+        changeForm: true,
       },
       [P.Rotom_Wash]: {
         badge: P.Rotom_Fan,
+        changeForm: true,
       },
     },
     usable: () => true,
@@ -606,21 +641,27 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     pokemon: {
       [P.Rotom]: {
         badge: P.Rotom_Frost,
+        changeForm: true,
       },
       [P.Rotom_Fan]: {
         badge: P.Rotom_Frost,
+        changeForm: true,
       },
       [P.Rotom_Frost]: {
         badge: P.Rotom_Frost,
+        changeForm: true,
       },
       [P.Rotom_Heat]: {
         badge: P.Rotom_Frost,
+        changeForm: true,
       },
       [P.Rotom_Mow]: {
         badge: P.Rotom_Frost,
+        changeForm: true,
       },
       [P.Rotom_Wash]: {
         badge: P.Rotom_Frost,
+        changeForm: true,
       },
     },
     usable: () => true,
@@ -631,21 +672,27 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     pokemon: {
       [P.Rotom]: {
         badge: P.Rotom_Heat,
+        changeForm: true,
       },
       [P.Rotom_Fan]: {
         badge: P.Rotom_Heat,
+        changeForm: true,
       },
       [P.Rotom_Frost]: {
         badge: P.Rotom_Heat,
+        changeForm: true,
       },
       [P.Rotom_Heat]: {
         badge: P.Rotom_Heat,
+        changeForm: true,
       },
       [P.Rotom_Mow]: {
         badge: P.Rotom_Heat,
+        changeForm: true,
       },
       [P.Rotom_Wash]: {
         badge: P.Rotom_Heat,
+        changeForm: true,
       },
     },
     usable: () => true,
@@ -656,21 +703,27 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     pokemon: {
       [P.Rotom]: {
         badge: P.Rotom_Mow,
+        changeForm: true,
       },
       [P.Rotom_Fan]: {
         badge: P.Rotom_Mow,
+        changeForm: true,
       },
       [P.Rotom_Frost]: {
         badge: P.Rotom_Mow,
+        changeForm: true,
       },
       [P.Rotom_Heat]: {
         badge: P.Rotom_Mow,
+        changeForm: true,
       },
       [P.Rotom_Mow]: {
         badge: P.Rotom_Mow,
+        changeForm: true,
       },
       [P.Rotom_Wash]: {
         badge: P.Rotom_Mow,
+        changeForm: true,
       },
     },
     usable: () => true,
@@ -681,21 +734,27 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     pokemon: {
       [P.Rotom]: {
         badge: P.Rotom_Wash,
+        changeForm: true,
       },
       [P.Rotom_Fan]: {
         badge: P.Rotom_Wash,
+        changeForm: true,
       },
       [P.Rotom_Frost]: {
         badge: P.Rotom_Wash,
+        changeForm: true,
       },
       [P.Rotom_Heat]: {
         badge: P.Rotom_Wash,
+        changeForm: true,
       },
       [P.Rotom_Mow]: {
         badge: P.Rotom_Wash,
+        changeForm: true,
       },
       [P.Rotom_Wash]: {
         badge: P.Rotom_Wash,
+        changeForm: true,
       },
     },
     usable: () => true,
@@ -706,21 +765,27 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     pokemon: {
       [P.Rotom]: {
         badge: P.Rotom,
+        changeForm: true,
       },
       [P.Rotom_Fan]: {
         badge: P.Rotom,
+        changeForm: true,
       },
       [P.Rotom_Frost]: {
         badge: P.Rotom,
+        changeForm: true,
       },
       [P.Rotom_Heat]: {
         badge: P.Rotom,
+        changeForm: true,
       },
       [P.Rotom_Mow]: {
         badge: P.Rotom,
+        changeForm: true,
       },
       [P.Rotom_Wash]: {
         badge: P.Rotom,
+        changeForm: true,
       },
     },
     usable: () => true,
@@ -849,13 +914,18 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     throw new Error(`Item ${item} cannot be used in this location`)
   }
 
-  let transform
+  let transform: EvolutionEntry;
   if (typeof availablity.pokemon[simple] === 'object') {
-    transform = availablity.pokemon[simple]
+    transform = availablity.pokemon[simple] as EvolutionEntry
   } else if (typeof availablity.pokemon[simple] === 'function') {
     // Evaluate based on the time.
     const evoFunction = availablity.pokemon[simple] as EvolutionEntryFunction
     transform = evoFunction(hours, Pkmn.get(target))
+  } else {
+    throw new Error(`Item ${item} has no relationship to ${simple}`)
+  }
+  if (!transform?.badge) {
+    throw new Error(`Item ${item} does nothing to ${simple}`)
   }
 
   const transformBadge = Badge.toBadge(transform.badge)
@@ -863,7 +933,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   currentBadge.id = transformBadge.id
   if (transformBadge.form) {
     currentBadge.form = transformBadge.form
-  } else if (currentBadge.id === 351) {
+  } else if (transform.changeForm) {
     // Castform
     currentBadge.form = transformBadge.form
   }
