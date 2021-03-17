@@ -581,20 +581,23 @@ exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, co
     if (current > total) {
       throw new functions.https.HttpsError('invalid-argument', 'The goal has already been met!')
     }
-    const toDonate = Math.min(total - current, donations)
-    items.pokeball -= toDonate
-    current += toDonate
-    transaction.update(globalDoc.ref, {[dbKey]: current})
-    if (!list) {
-      list = []
+    if (donations > 0) {
+      // Only update DB if there is something to update
+      const toDonate = Math.min(total - current, donations)
+      items.pokeball -= toDonate
+      current += toDonate
+      transaction.update(globalDoc.ref, {[dbKey]: current})
+      if (!list) {
+        list = []
+      }
+      if (anonymous) {
+        list.push(`Anonymous - ${toDonate}`)
+      } else {
+        list.push(`${ldap} - ${toDonate}`)
+      }
+      transaction.update(globalDoc.ref, {[leaderboard]: list})
+      transaction.update(user.ref, {items})
     }
-    if (anonymous) {
-      list.push(`Anonymous - ${toDonate}`)
-    } else {
-      list.push(`${ldap} - ${toDonate}`)
-    }
-    transaction.update(globalDoc.ref, {[leaderboard]: list})
-    transaction.update(user.ref, {items})
     return {current, list}
   })
 
