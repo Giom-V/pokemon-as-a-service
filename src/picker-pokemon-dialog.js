@@ -244,7 +244,7 @@ class PokemonPickerDialog extends PolymerElement {
     this.hoverSpAttack = pokemon.spAttack
     this.hoverSpDefense = pokemon.spDefense
     this.hoverSpeed = pokemon.speed
-    this.hoverMoves = [...pokemon.move, ...pokemon.moveSupport].join('\n-')
+    this.hoverMoves = [...pokemon.move].join('\n-')
   }
 
   handleUnhover(ev) {

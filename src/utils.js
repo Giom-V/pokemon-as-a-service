@@ -32,10 +32,10 @@ export function openPokedex(badgeId, _, currentBadges) {
   document.getElementById('dex-dialog').open();
 
   const {
-    moveTMs, type1, type2, species, pokedex, moveAll, move, moveSupport
+    moveTMs, type1, type2, species, pokedex, moveAll, move
   } = Pkmn.get(badgeId)
 
-  const badgeMoves = [...move, ...moveSupport]
+  const badgeMoves = [...move]
 
   const altMoves = (() => {
     const alts = moveAll
