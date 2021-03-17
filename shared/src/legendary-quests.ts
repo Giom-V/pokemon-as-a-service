@@ -633,7 +633,7 @@ export const captureDialga: LegendaryQuest = {
 export const capturePalkia: LegendaryQuest = {
   hints: [{
     completed: requireItem('lustrousorb'),
-    msg: 'Find something made of diamond.'
+    msg: 'Find something made from pearl.'
   }, {
     completed: requirePokemon([P.Azelf, P.Uxie, P.Mesprit]),
     msg: 'Have you ever looked at the lakes?'

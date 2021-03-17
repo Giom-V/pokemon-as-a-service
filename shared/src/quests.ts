@@ -231,7 +231,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   badge: 'potw-encounter-manaphy',
   title: 'The ocean lays an egg',
   gate: CATCH_CHARM_RSE,
-  hint: ['ou have encountered an egg on the beach.']
+  hint: ['You have encountered an egg on the beach.']
 }]
 
 const CATCH_QUESTS: PokedexQuest[] = [{
