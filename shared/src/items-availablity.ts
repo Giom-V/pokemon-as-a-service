@@ -861,6 +861,8 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   processedTargetBadge.shiny = false
   processedTargetBadge.variant = undefined
   const simple = Badge.toString(processedTargetBadge)
+  processedTargetBadge.gender = undefined
+  const sansgender = Badge.toString(processedTargetBadge)
 
   const availablity: Availability = ItemAvailability[item]
   if (!availablity) {
@@ -917,6 +919,8 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   let transform: EvolutionEntry;
   if (typeof availablity.pokemon[simple] === 'object') {
     transform = availablity.pokemon[simple] as EvolutionEntry
+  } else if (typeof availablity.pokemon[sansgender] === 'object') {
+    transform = availablity.pokemon[sansgender] as EvolutionEntry
   } else if (typeof availablity.pokemon[simple] === 'function') {
     // Evaluate based on the time.
     const evoFunction = availablity.pokemon[simple] as EvolutionEntryFunction

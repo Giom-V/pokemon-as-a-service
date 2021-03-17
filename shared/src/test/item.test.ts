@@ -131,7 +131,13 @@ test('Location evolutions', t => {
 })
 
 test('Basic evolutions', t => {
-  const currentBadges: P.BadgeId[] = [P.Eevee, P.Metapod, P.Magneton]
+  const currentBadges: P.BadgeId[] = [
+    P.Eevee,
+    P.Metapod,
+    P.Magneton,
+    Pokemon(P.Snorunt, {gender: 'female'}),
+    Pokemon(P.Bidoof, {gender: 'female'}),
+  ]
   const hours = 1
   const location = Globe['US-MTV']
   const items = {
@@ -156,6 +162,26 @@ test('Basic evolutions', t => {
     consumedItem: true,
     index: 1,
     output: P.Butterfree,
+  })
+
+  t.deepEqual(useItem({
+    target: Pokemon(P.Snorunt, {gender: 'female'}),
+    item: 'dawnstone',
+    location, currentBadges, hours, items,
+  }), {
+    consumedItem: true,
+    index: 3,
+    output: Pokemon(P.Froslass, {gender: 'female'}),
+  })
+
+  t.deepEqual(useItem({
+    target: Pokemon(P.Bidoof, {gender: 'female'}),
+    item: 'rarecandy',
+    location, currentBadges, hours, items,
+  }), {
+    consumedItem: true,
+    index: 4,
+    output: Pokemon(P.Bibarel, {gender: 'female'}),
   })
 })
 
@@ -247,6 +273,7 @@ test('Burmy evolution', t => {
     P.Burmy_Plant_Female,
     P.Burmy_Sandy_Female,
     P.Burmy_Trash_Female,
+    P.Burmy,
   ]
   const hours = 1
   const location = Globe['US-MTV']
@@ -262,6 +289,16 @@ test('Burmy evolution', t => {
     consumedItem: true,
     index: 0,
     output: Pokemon(P.Mothim, {gender: 'male'}),
+  })
+
+  t.deepEqual(useItem({
+    target: P.Burmy,
+    item: 'rarecandy',
+    hours, location, currentBadges, items,
+  }), {
+    consumedItem: true,
+    index: 4,
+    output: P.Mothim,
   })
 
   t.deepEqual(useItem({
