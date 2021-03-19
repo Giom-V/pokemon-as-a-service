@@ -726,6 +726,13 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
 
     // Update active raids
     const {raidActive} = hostData
+    if (!raidActive[raidId]) {
+      raidActive[raidId] = {
+        boss: boss as P.BadgeId,
+        rating: raid.rating,
+        reason: 'Created raid'
+      }
+    }
     raidActive[raidId].boss = newboss.species as P.BadgeId
     await transaction.update(ref, { raidActive })
 
