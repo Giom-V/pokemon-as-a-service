@@ -674,6 +674,21 @@ const ITEMS_BERRIES: BerryList = {
   },
   micle: BERRY_PINCH('Micle Berry', 'Randomly-Picked'),
   cutsap: BERRY_PINCH('Cutsap Berry', 'Priority'),
+  roseli: BERRY_TYPE('Roseli Berry', 'Fairy'),
+  jacoba: {
+    label: 'Jacoba Berry', category: 'berry',
+    description: 'A berry that will hurt the attacker if they use a physical move.',
+    buy: 0, sell: 8,
+    battle: true, daycare: false,
+    growTime: 48, yield: {min: 2, max: 4},
+  },
+  rowap: {
+    label: 'Rowap Berry', category: 'berry',
+    description: 'A berry that will hurt the attacker if they use a special move.',
+    buy: 0, sell: 8,
+    battle: true, daycare: false,
+    growTime: 48, yield: {min: 2, max: 4},
+  },
 }
 
 const ITEMS_FERTILIZER: ItemList = {
@@ -722,7 +737,7 @@ const ITEMS_FERTILIZER: ItemList = {
   surprisemulch: {
     label: 'Surprise Mulch', category: 'fertilizer',
     description: 'A mulch that guarantees mutations',
-    buy: 0, sell: 0,
+    buy: 3, sell: 1,
     battle: false, daycare: false,
   },
   honey: {
@@ -1294,6 +1309,12 @@ const ITEMS_TMS: ItemList = {
     buy: 0, sell: 15,
     battle: true, daycare: false,
   },
+  [TX('tm', 'Charge Beam')]: {
+    label: 'TM-048 Charge Beam',
+    category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
   [TX('tm', 'Smelling Salts')]: {
     label: 'TM-049 Smelling Salts',
     category: 'tms',
@@ -1727,6 +1748,12 @@ const ITEMS_TRS: ItemList = {
   },
   [TX('tr', 'Endeavor')]: {
     label: 'TR-056 Endeavor',
+    category: 'trs',
+    buy: 10, sell: 5,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Fake Out')]: {
+    label: 'TR-057 Fake Out',
     category: 'trs',
     buy: 10, sell: 5,
     battle: true, daycare: false,

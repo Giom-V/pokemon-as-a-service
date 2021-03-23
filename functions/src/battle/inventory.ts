@@ -7,7 +7,7 @@ import { Badge } from "../shared/badge"
 import * as P from '../shared/type-pokemon'
 import {ItemId} from '../shared/type-item'
 import { ITEMS } from "../shared/items-list"
-import { typeMultiplier } from "../battle-frontier-2"
+import { turn, typeMultiplier } from "../battle-frontier-2"
 import { randomItem } from "../utils"
 
 type Inventory = {
@@ -401,6 +401,55 @@ export const Inventory: Inventory = {
     onTargetMove: nop,
     onCasterMove: nop,
     onTurnEnd: pinchBerry('spDefense', 'Apicot Berry'),
+  },
+  roseli: {
+    name: 'Roseli Berry',
+    onBattleStart: nop,
+    onTargetMove: halvingBerry('Fairy', 'Roseli Berry'),
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  jacoba: {
+    name: 'Jacoba Berry',
+    onBattleStart: nop,
+    onTargetMove: (caster, target, move, _) => {
+      const log = newLog()
+      if (move.attackKey === 'attack') {
+        log.add(`${target.species}'s ${target.heldItem.name} activated`)
+        log.add(`${caster.species} took damage`)
+        if (getCondition(caster, 'Raid')) {
+          log.push(logDamage(caster, caster.totalHp/32))
+        } else {
+          log.push(logDamage(caster, caster.totalHp/8))
+        }
+        target.heldItemConsumed = true
+        target.heldItemTotallyConsumed = true
+      }
+      return log
+    },
+    onCasterMove: nop,
+    onTurnEnd: nop
+  },
+  rowap: {
+    name: 'R Berry',
+    onBattleStart: nop,
+    onTargetMove: (caster, target, move, _) => {
+      const log = newLog()
+      if (move.attackKey === 'spAttack') {
+        log.add(`${target.species}'s ${target.heldItem.name} activated`)
+        log.add(`${caster.species} took damage`)
+        if (getCondition(caster, 'Raid')) {
+          log.push(logDamage(caster, caster.totalHp/32))
+        } else {
+          log.push(logDamage(caster, caster.totalHp/8))
+        }
+        target.heldItemConsumed = true
+        target.heldItemTotallyConsumed = true
+      }
+      return log
+    },
+    onCasterMove: nop,
+    onTurnEnd: nop
   },
   lansat: {
     name: 'Lansat Berry',
