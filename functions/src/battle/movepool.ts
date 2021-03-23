@@ -1152,9 +1152,15 @@ export const Movepool: Movepool = {
       field.sides[targetPrefix].mist = 0
 
       if (getCondition(target, 'Safeguard')) {
-        // Doesn't hit all targets
+        // Doesn't hit all targets. This is a known issue.
         removeCondition(target, 'Safeguard')
         log.add(`${target.species} safeguard was removed`)
+      }
+
+      if (field.weather.name === 'Fog') {
+        // Well, defog it then!
+        // Sunny is the default.
+        field.weather = {...Weathers.Sunny}
       }
       return log
     }
