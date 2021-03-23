@@ -19,6 +19,7 @@ import { Badge } from './shared/badge.js';
 import { ObjectEntries } from './utils.js';
 import { GLOBAL_QUEST_DATE } from './shared/quests.js';
 import * as RB from './shared/raid-bosses'
+import { BATTLE_TIERS } from './shared/battle-tiers.js';
 
 class BattleRaids extends PolymerElement {
   static get template() {
@@ -289,6 +290,10 @@ class BattleRaids extends PolymerElement {
         <paper-button raised id="raid-create-5">Create a 5-Star Raid</paper-button>
         <br><small>Good for up to 24 players</small><br>
         <paper-button raised id="raid-create-6">Create a 6-Star Raid</paper-button>
+        <br><small>A tiny raid for up to 4 players</small><br>
+        <paper-button raised id="raid-create-7">Create a Tiny Raid</paper-button>
+        <br><small>A challenging raid for up to 4 players</small><br>
+        <paper-button raised id="raid-create-8">Create an Expert Raid</paper-button>
         
         <div id="raid-create-msg"></div>
       </collapsible-card>
@@ -319,6 +324,7 @@ class BattleRaids extends PolymerElement {
         <div id="joined-raids">
           <template is="dom-if" if="[[joinedRaids]]">
             <h3>Joined raids</h3>
+            <paper-button on-tap="clear" id="raid-clear">Clear joined raids list</paper-button>
             <ul id="joined-raids-list">
               <template is="dom-repeat" items="[[joinedRaids]]">
                 <li>
@@ -557,6 +563,15 @@ class BattleRaids extends PolymerElement {
       this.$['join'].querySelector('#bag2').style.display = 'none'
     }
 
+    if (data.raidRecord && data.raidRecord[1] < 50) {
+      this.$['raid-create-7'].disabled = true
+    }
+
+    if (!data.hiddenItemsFound.includes('93Nj1QmwJlx8eGW9Vq18')) {
+      // Shiny charm
+      this.$['raid-create-8'].disabled = true
+    }
+
     this.elPokemon.update(data)
     this.elBag.update(data)
     this.elBag.filter('battle')
@@ -615,7 +630,7 @@ class BattleRaids extends PolymerElement {
 
   handlePasses() {
     if (!this.items) return
-    this.passPrice = Math.ceil(this.rating / 2)
+    this.passPrice = [0, 1, 1, 2, 2, 3, 3, 2, 2][this.rating]
     this.passCount = ('raidpass' in this.items) ? this.items.raidpass : 5
     this.passDebt = this.passPrice - this.passCount
     this.wishingpiece = this.items['wishingpiece'] || 0
@@ -730,6 +745,17 @@ class BattleRaids extends PolymerElement {
       }
     }
   }
+
+  clear() {
+    const clearBtn = this.$.join.querySelector('#raid-clear')
+    try {
+      clearBtn.disabled = true
+      await firebase.functions().httpsCallable('raid_active_clear')()
+    } catch (e) {}
+    finally {
+      clearBtn.disabled = false
+    }
+  }
   
   join(raidId) {
     // Joining the raid
@@ -779,6 +805,12 @@ class BattleRaids extends PolymerElement {
         this.handlePasses()
 
         // Enforce species clause
+        if (data.rating === 7) {
+          // Enforce Tiny clause
+          setTimeout(() => {
+            this.elPokemon.useFilter(BATTLE_TIERS['Tiny Cup'])
+          }, 500)
+        }
         // const notYouPlayers = Object.entries(data.players)
         //   .filter(([pid, _]) => pid !== firebase.auth().getUid())
         // const usedSpecies = notYouPlayers.map(([_, plyr])  => plyr.species)
@@ -791,16 +823,17 @@ class BattleRaids extends PolymerElement {
 
         // Check room capacity
         this.raidFull = false
+        const capacity = [0, 4, 8, 12, 16, 20, 24, 4, 4][data.rating]
         if (!data.players[firebase.auth().getUid()] &&
           data.host !== firebase.auth().getUid() &&
-          Object.values(data.players).length > data.rating * 4 - 1) {
+          Object.values(data.players).length > capacity - 1) {
             this.classList.remove('join')
             this.$['preliminary'].style.display = 'none'
             this.classList.add('capacity')
             this.raidFull = true
         }
         this.raidPlayers = Object.values(data.players).length
-        this.raidMax = data.rating * 4
+        this.raidMax = capacity
       } else if (data.state === 1) {
         this.classList.remove('join')
         this.classList.add('complete')
@@ -1079,6 +1112,10 @@ class BattleRaids extends PolymerElement {
       ${bossList(RB.standardBosses[4])}
       <br><strong>5-Star</strong><br>
       ${bossList(RB.standardBosses[5])}
+      <br><strong>Tiny Raid</strong><br>
+      ${bossList(RB.standardBosses[7])}
+      <br><strong>Expert Raid</strong><br>
+      ${bossList(RB.standardBosses[8])}
       <br>
       <strong>Time of Day (1-2*) (Changes first week of each month)</strong><br>
       ${bossList([...RB.timeBoss.Day, ...RB.timeBoss.Night])}
@@ -1140,15 +1177,13 @@ class BattleRaids extends PolymerElement {
     if (!supportLegendaryRaid) {
       this.$['raid-create-6'].disabled = true
     }
-    const maxRaidRating = supportLegendaryRaid ? 6 : 5
+    const maxRaidRating = 8
     for (let i = 1; i <= maxRaidRating; i++) {
       this.$[`raid-create-${i}`].onclick = async () => {
         document.getElementById('raid-dialog').open()
-        // In cooldown or through wishing piece?
-        const cooldown = 1000 * 60 * 60 * 24 * i
-
+        const wishingPieces = [0, 1, 2, 3, 4, 5, 5, 2, 2]
         document.getElementById('raid-dialog-details').innerHTML =
-              `Use ${i} wishing piece(s) to create a ${i}-star raid?
+              `Use ${wishingPieces[i]} wishing piece(s) to create a ${i}-star raid?
               <img src="${Sprite.item('wishingpiece')}" /><br>
               You have ${this.wishingpiece} in your bag.`
         

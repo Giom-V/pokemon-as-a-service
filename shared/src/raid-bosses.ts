@@ -9,6 +9,50 @@ export interface RaidBoss {
   species: P.BadgeId
 }
 
+// 1-3*
+export const regionBoss: {[key in RegionType]: RaidBoss[]} = {
+  'North America': [{
+    species: Pokemon(P.Drapion, {var: 1})
+  }, {
+    species: Pokemon(P.Staraptor, {var: 2})
+  }],
+  'South America': [{
+    species: Pokemon(P.Toxicroak, {var: 1})
+  }, {
+    species: Pokemon(P.Ariados, {var: 2})
+  }],
+  'North Europe': [{
+    species: Pokemon(P.Mothim, {var: 1})
+  }, {
+    species: Pokemon(P.Vileplume, {var: 2})
+  }],
+  'Mediterranean': [{
+    species: Pokemon(P.Lumineon, {var: 1})
+  }, {
+    species: Pokemon(P.Azumarill, {var: 1})
+  }],
+  'Africa / Middle East': [{
+    species: Pokemon(P.Murkrow, {var: 1})
+  }, {
+    species: Pokemon(P.Houndoom, {var: 1})
+  }],
+  'Asia': [{
+    species: Pokemon(P.Bronzong, {var: 1})
+  }, {
+    species: Pokemon(P.Hypno, {var: 2})
+  }],
+  'Pacific Islands': [{
+    species: Pokemon(P.Rapidash, {var: 1})
+  }, {
+    species: Pokemon(P.Quagsire, {var: 1})
+  }],
+  'Australia / New Zealand': [{
+    species: Pokemon(P.Donphan, {var: 1})
+  }, {
+    species: Pokemon(P.Muk, {var: 1})
+  }],
+}
+
 export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
@@ -58,6 +102,8 @@ export const standardBosses: RaidBoss[][] = [
     species: Pokemon(P.Lucario, {var: 1})
   }, {
     species: Pokemon(P.Drifblim, {var: 1})
+  }, {
+    species: Pokemon(P.Aerodactyl, {var: 3})
   }],
   /* 5-Star */
   [{
@@ -70,7 +116,26 @@ export const standardBosses: RaidBoss[][] = [
   /* 6-Star */
   [{
     species: Q.GLOBAL_QUESTS[0].boss,
-  }]
+  }],
+  /* 7-Star */
+  [{
+    species: Pokemon(P.Bonsly, {var: 1}),
+  }, {
+    species: Pokemon(P.Mime_Jr, {var: 1}),
+  }, {
+    species: Pokemon(P.Munchlax, {var: 1}),
+  }],
+  /* 8-Star */
+  [
+    ...Object.values(regionBoss)[0],
+    ...Object.values(regionBoss)[1],
+    ...Object.values(regionBoss)[2],
+    ...Object.values(regionBoss)[3],
+    ...Object.values(regionBoss)[4],
+    ...Object.values(regionBoss)[5],
+    ...Object.values(regionBoss)[6],
+    ...Object.values(regionBoss)[7],
+  ]
 ]
 
 // 1-2*
@@ -83,96 +148,52 @@ export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
   }]
 }
 
-// 1-3*
-export const regionBoss: {[key in RegionType]: RaidBoss[]} = {
-  'North America': [{
-    species: Pokemon(P.Drapion, {var: 1})
-  }, {
-    species: Pokemon(P.Staraptor, {var: 2})
-  }],
-  'South America': [{
-    species: Pokemon(P.Toxicroak, {var: 1})
-  }, {
-    species: Pokemon(P.Ariados, {var: 2})
-  }],
-  'North Europe': [{
-    species: Pokemon(P.Mothim, {var: 1})
-  }, {
-    species: Pokemon(P.Vileplume, {var: 2})
-  }],
-  'Mediterranean': [{
-    species: Pokemon(P.Lumineon, {var: 1})
-  }, {
-    species: Pokemon(P.Azumarill, {var: 1})
-  }],
-  'Africa / Middle East': [{
-    species: Pokemon(P.Murkrow, {var: 1})
-  }, {
-    species: Pokemon(P.Houndoom, {var: 1})
-  }],
-  'Asia': [{
-    species: Pokemon(P.Bronzong, {var: 1})
-  }, {
-    species: Pokemon(P.Hypno, {var: 2})
-  }],
-  'Pacific Islands': [{
-    species: Pokemon(P.Rapidash, {var: 1})
-  }, {
-    species: Pokemon(P.Quagsire, {var: 1})
-  }],
-  'Australia / New Zealand': [{
-    species: Pokemon(P.Donphan, {var: 1})
-  }, {
-    species: Pokemon(P.Muk, {var: 1})
-  }],
-}
-
 // 3-4*
 export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
   Cloudy: [{
-    species: Pokemon(P.Umbreon, {var: 2})
+    species: Pokemon(P.Cherrim, {form: 'overcast', var: 1})
   }, {
-    species: Pokemon(P.Misdreavus, {var: 1})
+    species: Pokemon(P.Altaria, {var: 1})
   }],
   'Diamond Dust': [{
-    species: Pokemon(P.Glaceon, {var: 2}),
+    species: Pokemon(P.Abomasnow, {var: 1}),
   }, {
-    species: Pokemon(P.Piloswine, {var: 1})
+    species: Pokemon(P.Jynx, {var: 2})
   }],
   Fog: [{
-    species: Pokemon(P.Espeon, {var: 2})
+    species: Pokemon(P.Wigglytuff, {var: 1})
   }, {
-    species: Pokemon(P.Togetic, {var: 1})
+    species: Pokemon(P.Grumpig, {var: 1})
   }],
   'Heat Wave': [{
-    species: Pokemon(P.Flareon, {var: 2})
+    species: Pokemon(P.Torkoal, {var: 1})
   }, {
-    species: Pokemon(P.Sunflora, {var: 1})
+    species: Pokemon(P.Arcanine, {var: 2})
   }],
   Rain: [{
-    species: Pokemon(P.Vaporeon, {var: 2})
+    species: Pokemon(P.Starmie, {var: 1})
   }, {
-    species: Pokemon(P.Starmie, {var: 2})
+    species: Pokemon(P.Slowbro, {var: 2})
   }],
   Sandstorm: [{
-    species: Pokemon(P.Steelix, {var: 2})
+    species: Pokemon(P.Gliscor, {var: 1})
   }, {
-    species: Pokemon(P.Marowak, {var: 2})
+    species: Pokemon(P.Whiscash, {var: 2})
   }],
   Snow: [{
-    species: Pokemon(P.Glaceon, {var: 2})
+    species: Pokemon(P.Abomasnow, {var: 1})
   }, {
-    species: Pokemon(P.Piloswine, {var: 1})
+    species: Pokemon(P.Jynx, {var: 2})
   }],
   Thunderstorm: [{
-    species: Pokemon(P.Jolteon, {var: 2})
+    species: Pokemon(P.Luxray, {var: 1})
   }, {
-    species: Pokemon(P.Magneton, {var: 1})
+    species: Pokemon(P.Ampharos, {var: 2})
   }],
   Sunny: [{
-    species: Pokemon(P.Leafeon, {var: 2})
+    species: Pokemon(P.Furret, {var: 1})
   }, {
-    species: Pokemon(P.Aipom, {var: 1})
+    species: Pokemon(P.Linoone, {var: 1})
   }]
 }
 

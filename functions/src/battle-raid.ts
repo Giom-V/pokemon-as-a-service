@@ -19,18 +19,19 @@ import {Move, Pokemon} from './battle/types'
 import {execute, ExecuteLog, BattleOptions} from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
 import {PokemonQuestArgs} from './dowsing-machine.utils'
-import { violatesSpeciesClause, violatesRoomSize } from './battle-raid.utils';
+import { violatesSpeciesClause, violatesRoomSize, raidBattleSettings } from './battle-raid.utils';
 import { getLocation } from './location';
 import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses, timeBoss, bossPrizes } from './shared/raid-bosses';
 import {potentialPrizes} from './raid/prizes'
 import { hasItem, awardItem, calculateNetWorth } from './users.utils';
-import { ItemId } from './shared/type-item';
+import { ItemId, wishingpiece } from './shared/type-item';
 import { timeOfDay } from './location.utils';
 import { StatusMap } from './battle/status';
 
 import * as A from './adventure-log'
 import { TransactionDecision } from 'actions-on-google';
 import { SupportMoves } from './shared/type-move-meta';
+import { BATTLE_TIERS } from './shared/battle-tiers';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -96,355 +97,6 @@ const checkShiny = (raid) => {
   return 1/256
 }
 
-interface RaidBattleSetting {
-  buff: (opponent: Pokemon) => void
-  moves: (self: Pokemon) => number
-  targetingLogic: (self: Pokemon, turnCount: number, targets: Pokemon[]) => Pokemon
-  moveLogic: (self: Pokemon, turnCount: number, inTurnCount: number) => Move | undefined
-  pctLogs: Array<Array<number | string>>
-}
-
-const raidBattleSettings: RaidBattleSetting[] = [
-  // 0-Star
-  {
-    buff: () => {},
-    moves: () => 1,
-    moveLogic: () => undefined,
-    targetingLogic: (_, __, targets) => randomItem(targets),
-    pctLogs: [],
-  },
-  // 1-Star
-  {
-    buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 8
-      opponent.currentHp *= 8
-      opponent.attack *= 3.25
-      opponent.spAttack *= 3.25
-      opponent.defense *= 4
-      opponent.spDefense *= 4
-      opponent.speed *= 2
-    },
-    moves: () => 2,
-    moveLogic: (_, turn, inTurn) => {
-      if (turn % 5 === 0 && inTurn === 0) {
-        const prob = Math.random()
-        if (prob < 0.5) {
-          return {...Movepool['Raid Protect']}
-        }
-      }
-      if (inTurn > 1) {
-        // Use a random support move
-        const prob = Math.random()
-        if (prob < 0.083) { // 1/12 chance, up to 1/4 a turn
-          return {...Movepool['Raid Sword']}
-        } else if (prob < 0.167) { // 1/12 chance, up to 1/4 a turn
-          return {...Movepool['Raid Shield']}
-        } else if (prob < 0.2) { // 1/30 chance, up to 1/10 a turn
-          return {...Movepool['Raid Heal']}
-        }
-      }
-      // Use default move logic
-      return undefined
-    },
-    targetingLogic: (_, turn, targets) => {
-      if (turn === 0) {
-        // Default on first turn
-        return targets[0]
-      }
-      // Otherwise choose a random target
-      return randomItem(targets)
-    },
-    pctLogs: [
-      [0.5, 'The opponent is growing weary.'],
-    ],
-  },
-  // 2-Star
-  {
-    buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 12.5
-      opponent.currentHp *= 12.5
-      opponent.attack *= 3.75
-      opponent.spAttack *= 3.75
-      opponent.defense *= 4.75
-      opponent.spDefense *= 4.75
-      opponent.speed *= 2.25
-    },
-    moves: (self: Pokemon) => {
-      if (self.currentHp / self.totalHp < 0.25) {
-        // Be more aggressive
-        return 3
-      }
-      return 2
-    },
-    moveLogic: (_, turn, inTurn) => {
-      if (turn % 5 === 0 && inTurn === 0) {
-        const prob = Math.random()
-        if (prob < 0.8) {
-          return {...Movepool['Raid Protect']}
-        }
-      }
-      if (inTurn > 1) {
-        // Use a random support move
-        const prob = Math.random()
-        if (prob < 0.083) { // 1/12 chance, up to 1/4 a turn
-          return {...Movepool['Raid Sword']}
-        } else if (prob < 0.167) { // 1/12 chance, up to 1/4 a turn
-          return {...Movepool['Raid Shield']}
-        } else if (prob < 0.2) { // 1/30 chance, up to 1/10 a turn
-          return {...Movepool['Raid Heal']}
-        }
-      }
-      // Use default move logic
-      return undefined
-    },
-    targetingLogic: (_, turn, targets) => {
-      if (turn === 0) {
-        // Default on first turn
-        return targets[0]
-      }
-      // Otherwise choose a random target
-      return randomItem(targets)
-    },
-    pctLogs: [
-      [0.25, 'The opponent is looking tired. It is acting more aggressively!']
-    ],
-  },
-  // 3-Star
-  {
-    buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 16
-      opponent.currentHp *= 16
-      opponent.attack *= 3.75
-      opponent.spAttack *= 3.75
-      opponent.defense *= 5
-      opponent.spDefense *= 5
-      opponent.speed *= 2.5
-    },
-    moves: (self: Pokemon) => {
-      if (self.currentHp / self.totalHp < 0.5) {
-        // Be more aggressive
-        return 3
-      }
-      return 2
-    },
-    moveLogic: (self: Pokemon, turn, inTurn) => {
-      if (turn % 5 === 0 && inTurn === 0) {
-        return {...Movepool['Raid Protect']}
-      }
-      if (inTurn > 1) {
-        // Use a random support move
-        const prob = Math.random()
-        const pct = self.currentHp / self.totalHp
-        if (pct < 0.5) {
-          // Different behavior when weakened
-          if (prob < 0.15) {
-            return {...Movepool['Raid Shield']} 
-          } else if (prob < 0.3) {
-            return {...Movepool['Raid Heal']}
-          }
-        } else {
-          if (prob < 0.1) {
-            return {...Movepool['Raid Sword']}
-          } else if (prob < 0.2) {
-            return {...Movepool['Raid Shield']}
-          } else if (prob < 0.225) {
-            return {...Movepool['Raid Heal']}
-          }
-        }
-      }
-      // Use default move logic
-      return undefined
-    },
-    targetingLogic: (_, turn, targets) => {
-      if (turn === 0) {
-        // Default on first turn
-        return targets[0]
-      }
-      // Otherwise choose a random target
-      return randomItem(targets)
-    },
-    pctLogs: [
-      [0.5, 'The opponent is looking tired. It is acting more aggressively!']
-    ],
-  },
-  // 4-Star
-  {
-    buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 20
-      opponent.currentHp *= 20
-      opponent.attack *= 4
-      opponent.spAttack *= 4
-      opponent.defense *= 5.25
-      opponent.spDefense *= 5.25
-      opponent.speed *= 2.75
-    },
-    moves: (self: Pokemon) => {
-      if (self.currentHp / self.totalHp < 0.5) {
-        // Be more aggressive
-        return 4
-      }
-      return 3
-    },
-    moveLogic: (self: Pokemon, turn, inTurn) => {
-      if (turn % 5 === 0 && inTurn === 0) {
-        return {...Movepool['Raid Protect']}
-      }
-      if (inTurn > 1) {
-        // Use a random support move
-        const prob = Math.random()
-        const pct = self.currentHp / self.totalHp
-        if (pct < 0.5) {
-          // Different behavior when weakened
-          if (prob < 0.15) {
-            return {...Movepool['Raid Shield']} 
-          } else if (prob < 0.3) {
-            return {...Movepool['Raid Heal']}
-          }
-        } else {
-          if (prob < 0.1) {
-            return {...Movepool['Raid Sword']}
-          } else if (prob < 0.2) {
-            return {...Movepool['Raid Shield']}
-          } else if (prob < 0.225) {
-            return {...Movepool['Raid Heal']}
-          }
-        }
-      }
-      // Use default move logic
-      return undefined
-    },
-    targetingLogic: (_, turn, targets) => {
-      if (turn === 0) {
-        // Default on first turn
-        return targets[0]
-      }
-      // Otherwise choose a random target
-      return randomItem(targets)
-    },
-    pctLogs: [
-      [0.5, 'The opponent is looking tired. It is acting more aggressively!']
-    ],
-  },
-  // 5-Star
-  {
-    buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 24
-      opponent.currentHp *= 24
-      opponent.attack *= 4
-      opponent.spAttack *= 4
-      opponent.defense *= 6
-      opponent.spDefense *= 6
-      opponent.speed *= 3
-    },
-    moves: (self: Pokemon) => {
-      if (self.currentHp / self.totalHp < 0.25) {
-        // Be more aggressive
-        return 5
-      }
-      return 4
-    },
-    moveLogic: (self: Pokemon, turn, inTurn) => {
-      if (turn % 5 === 0 && inTurn === 0) {
-        return {...Movepool['Raid Protect']}
-      }
-      if (inTurn > 1) {
-        // Use a random support move
-        const prob = Math.random()
-        const pct = self.currentHp / self.totalHp
-        if (pct < 0.5) {
-          // Different behavior when weakened
-          if (prob < 0.15) {
-            return {...Movepool['Raid Shield']} 
-          } else if (prob < 0.3) {
-            return {...Movepool['Raid Heal']}
-          }
-        } else {
-          if (prob < 0.1) {
-            return {...Movepool['Raid Sword']}
-          } else if (prob < 0.2) {
-            return {...Movepool['Raid Shield']}
-          } else if (prob < 0.225) {
-            return {...Movepool['Raid Heal']}
-          }
-        }
-      }
-      // Use default move logic
-      return undefined
-    },
-    targetingLogic: (_, turn, targets) => {
-      if (turn === 0) {
-        // Default on first turn
-        return targets[0]
-      }
-      // Otherwise choose a random target
-      return randomItem(targets)
-    },
-    pctLogs: [
-      [0.5, 'The opponent is looking tired. It is acting more defensively!'],
-      [0.25, 'The opponent is looking exhausted. It is acting more aggressively!'],
-    ],
-  },
-  // 6-Star
-  {
-    buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 26
-      opponent.currentHp *= 26
-      opponent.attack *= 4
-      opponent.spAttack *= 4
-      opponent.defense *= 6.5
-      opponent.spDefense *= 6.5
-      opponent.speed *= 3
-    },
-    moves: (self: Pokemon) => {
-      if (self.currentHp / self.totalHp < 0.15) {
-        // Be more aggressive
-        return 6
-      }
-      return 5
-    },
-    moveLogic: (self: Pokemon, turn, inTurn) => {
-      if (turn % 5 === 0 && inTurn === 0) {
-        return {...Movepool['Raid Protect']}
-      }
-      if (inTurn > 1) {
-        // Use a random support move
-        const prob = Math.random()
-        const pct = self.currentHp / self.totalHp
-        if (pct < 0.5) {
-          // Different behavior when weakened
-          if (prob < 0.15) {
-            return {...Movepool['Raid Shield']} 
-          } else if (prob < 0.3) {
-            return {...Movepool['Raid Heal']}
-          }
-        } else {
-          if (prob < 0.1) {
-            return {...Movepool['Raid Sword']}
-          } else if (prob < 0.2) {
-            return {...Movepool['Raid Shield']}
-          } else if (prob < 0.225) {
-            return {...Movepool['Raid Heal']}
-          }
-        }
-      }
-      // Use default move logic
-      return undefined
-    },
-    targetingLogic: (_, turn, targets) => {
-      if (turn === 0) {
-        // Default on first turn
-        return targets[0]
-      }
-      // Otherwise choose a random target
-      return randomItem(targets)
-    },
-    pctLogs: [
-      [0.5, 'The opponent is looking tired. It is acting more defensively!'],
-      [0.15, 'The opponent is looking exhausted. It is acting more aggressively!'],
-    ],
-  },
-]
-
 // STATES
 const CREATED = 0
 const COMPLETED = 1
@@ -463,14 +115,17 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
 
   if (isAdmin(host)) {
     // Consider special six-star raids
-    if (rating < 1 || rating > 6) {
+    if (rating < 1 || rating > 8) {
       throw new functions.https.HttpsError('failed-precondition',
           `You cannot create a ${rating}-star raid`)
     }
   } else {
     const supportLegendaryRaid = GLOBAL_QUEST_DATE()
-    const maxRaidRating = supportLegendaryRaid ? 6 : 5
-    if (rating < 1 || rating > maxRaidRating) {
+    if (rating === 6 && !supportLegendaryRaid) {
+      throw new functions.https.HttpsError('failed-precondition',
+          `You, yes you specifically, cannot create a ${rating}-star raid`)
+    }
+    if (rating < 1 || rating > 8) {
       throw new functions.https.HttpsError('failed-precondition',
           `You, yes you specifically, cannot create a ${rating}-star raid`)
     }
@@ -506,6 +161,10 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     researchCompleted: hostData.researchCompleted,
     userJoinedDate: userJoin,
     berryGrown: hostData.berryGrown,
+  }
+  if (raidBattleSettings[rating].eligible && !raidBattleSettings[rating].eligible(questArgs)) {
+    throw new functions.https.HttpsError('failed-precondition',
+      `You are ineligible to create a ${rating}-star raid`)
   }
   const boss = getRaidBoss(rating, location, hostData.hiddenItemsFound, questArgs)
   console.info(`Select boss ${boss.species}`)
@@ -560,7 +219,8 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     const user = userDoc.data() as Users.Doc
     const {items} = user
 
-    const hasWishingPieces = hasItem(user, 'wishingpiece', rating)
+    const wishes = raidBattleSettings[rating].wishes
+    const hasWishingPieces = hasItem(user, 'wishingpiece', wishes)
     // Check against a `lastRaidDate` field to prevent someone from
     // creating too many raids at the same time
     if (user.lastRaidDate) {
@@ -576,7 +236,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
           `You've been raiding far too much. Try again later: ${minMinutes} minutes difference.`)
       }
       // Wishing piece deduction behavior
-      items.wishingpiece -= rating
+      items.wishingpiece -= wishes
     }
     const lastRaidDate = Date.now()
     await transaction.update(ref, {items, lastRaidDate})
@@ -837,7 +497,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     }
   }
 
-  const raidPrice = Math.ceil(raid.rating / 2)
+  const raidPrice = raidBattleSettings[raid.rating].cost
   if (species === 'null' && raid.players[userId]) {
     if (userId !== raid.host) {
       // Return raid passes if you are not hosting
@@ -929,13 +589,27 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
 
       const speciesToJoin = (() => {
         if (species === 'first') {
+          let filterBadges = currentBadges
+          if (raid.rating === 7) {
+            filterBadges = filterBadges.filter(
+              b => BATTLE_TIERS['Tiny Cup'].includes(b))
+          }
+          if (!filterBadges.length) {
+            throw new functions.https.HttpsError('not-found',
+              'You have no smol Pokémon.')
+          }
           // Join raid quickly
-          return currentBadges[0]
+          return filterBadges[0]
         } else {
           // User selected a real Pokémon, do checks
           if (!currentBadges.includes(species)) {
             throw new functions.https.HttpsError('not-found',
               `You do not have that Pokémon ${species}`)
+          }
+
+          if (raid.rating === 7 && !BATTLE_TIERS['Tiny Cup'].includes(species)) {
+            throw new functions.https.HttpsError('failed-precondition',
+              `You cannot use ${species}. It is not smol.`)
           }
 
           if (violatesSpeciesClause(raid, userId, species)) {
