@@ -226,6 +226,13 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_RSE,
   hint: ['Something shining is coming from the peak of a mountain.']
 }, {
+  docId: L.DARKRAI,
+  quest: L.captureDarkrai,
+  badge: 'potw-491',
+  title: 'The nightmare',
+  gate: CATCH_CHARM_RSE,
+  hint: ['You awake in the middle of the night in a cold sweat.']
+}, {
   docId: L.MANAPHY,
   quest: L.captureManaphy,
   badge: 'potw-encounter-manaphy',

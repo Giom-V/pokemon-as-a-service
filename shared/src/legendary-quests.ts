@@ -38,6 +38,7 @@ export const CRESSELIA = 'BpxsD1I3P130zMTHtYXv'
 export const MANAPHY = 'eCXEqefPja8yTktiDnkC'
 export const DIALGA = '2J4pUD9DKaMyM1bgyuer'
 export const PALKIA = 'MgVCiDYOZSai0b1wTYVw'
+export const DARKRAI = 'PdRaCqqYpkh12XD6dQn1'
 
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 
