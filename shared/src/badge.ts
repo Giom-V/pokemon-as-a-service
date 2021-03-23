@@ -27,7 +27,7 @@ export interface IBadge {
 interface PokemonParts {
   gender?: PokemonGender,
   form?: PokemonForm
-  var?: 1 | 2
+  var?: 1 | 2 | 3
   shiny?: boolean
 }
 
