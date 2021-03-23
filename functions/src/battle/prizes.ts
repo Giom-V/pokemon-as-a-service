@@ -38,13 +38,13 @@ export const TYPE_RSE_BERRY: ItemId[] = [
 
 export const TYPE_ELEMENTAL_BERRY: ItemId[] = [
   'occa', 'passho', 'wacan', 'rindo', 'yache', 'chople', 'kebia', 'shuca',
-  'coba', 'payapa', 'tanga', 'charti', 'kasib', 'haban', 'colbur',
+  'coba', 'payapa', 'tanga', 'charti', 'kasib', 'haban', 'colbur', 'roseli',
   'growthmulch', 'dampmulch', 'stablemulch', 'gooeymulch', 'amazemulch',
   'richmulch',
 ]
 
 export const TYPE_PINCH_BERRY: ItemId[] = [
-  'liechi', 'ganlon', 'salac', 'petaya', 'micle', 'cutsap',
+  'liechi', 'ganlon', 'salac', 'petaya', 'micle', 'cutsap', 'jacoba', 'rowap',
 ]
 
 export const TYPE_DPPT_HOLD: ItemId[] = [
@@ -77,7 +77,7 @@ export const TMS_RSE: ItemId[] = [
 
 export const TMS_DPPt: ItemId[] = [
   'tm-Double Hit', 'tm-Stone Edge', 'tm-Leaf Storm', 'tm-Close Combat',
-  'tm-Brine', 'tm-Shadow Claw',
+  'tm-Brine', 'tm-Shadow Claw', 'tm-Charge Beam',
   'tm-Dark Pulse',
 ]
 
@@ -97,7 +97,7 @@ export const TRS_RSE: ItemId[] = [
   'tr-Iron Defense', 'tr-Flatter', 'tr-Bulk Up', 'tr-Calm Mind',
   'tr-Dragon Dance', 'tr-Grass Whistle', 'tr-Charm', 'tr-Feather Dance',
   'tr-Knock Off', 'tr-Fake Tears', 'tr-Tickle', 'tr-Mud Sport',
-  'tr-Endeavor',
+  'tr-Endeavor', 'tr-Fake Out',
 ]
 
 export const TRS_DPPt: ItemId[] = [
