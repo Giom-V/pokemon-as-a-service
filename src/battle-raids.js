@@ -746,8 +746,8 @@ class BattleRaids extends PolymerElement {
     }
   }
 
-  clear() {
-    const clearBtn = this.$.join.querySelector('#raid-clear')
+  async clear() {
+    const clearBtn = this.$['joined-raids'].querySelector('#raid-clear')
     try {
       clearBtn.disabled = true
       await firebase.functions().httpsCallable('raid_active_clear')()
