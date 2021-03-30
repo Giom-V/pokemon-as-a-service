@@ -15,7 +15,10 @@ export const sinnoh: PokemonData = {
       'Tickle', 'Reflect', 'Sunny Day', 'Light Screen', 'Swords Dance',
       'Swagger', 'Amnesia', 'Superpower', 'Growth', 'Iron Tail',
       'Mud-Slap',
-    ]
+    ],
+    novelMoves: [[],
+      ['Crunch', 'Growth'],
+    ],
   },
   'potw-388': {
     species: 'Grotle', type1: 'Grass',
@@ -30,7 +33,10 @@ export const sinnoh: PokemonData = {
       'Tickle', 'Reflect', 'Sunny Day', 'Light Screen', 'Swords Dance',
       'Swagger', 'Amnesia', 'Superpower', 'Growth', 'Iron Tail',
       'Mud-Slap',
-    ]
+    ],
+    novelMoves: [[],
+      ['Crunch', 'Growth'],
+    ],
   },
   'potw-389': {
     species: 'Torterra', type1: 'Grass', type2: 'Ground',
@@ -44,7 +50,10 @@ export const sinnoh: PokemonData = {
       'Tickle', 'Reflect', 'Sunny Day', 'Light Screen', 'Swords Dance',
       'Swagger', 'Amnesia', 'Superpower', 'Growth', 'Iron Tail',
       'Mud-Slap', 'Earthquake', 'Rock Slide', 'Stone Edge', 'Rock Polish', 'Sandstorm',
-    ]
+    ],
+    novelMoves: [[],
+      ['Crunch', 'Growth'],
+    ],
   },
   'potw-390': {
     species: 'Chimchar', type1: 'Fire',
@@ -57,6 +66,9 @@ export const sinnoh: PokemonData = {
     moveTMs: [...generalTms,
       'Focus Punch', 'Bulk Up', 'Sunny Day', 'Iron Tail', 'Dig', 'Will-O-Wisp', 'Swords Dance',
       'Swagger', 'Fire Punch', 'Thunder Punch', 'Mud-Slap', 'Rollout', 
+    ],
+    novelMoves: [[],
+      ['Acrobatics', 'Will-O-Wisp']
     ],
   },
   'potw-391': {
@@ -72,6 +84,9 @@ export const sinnoh: PokemonData = {
       'Swagger', 'Fire Punch', 'Thunder Punch', 'Mud-Slap', 'Rollout', 'Rock Tomb', 'Focus Blast',
       'Rock Slide',
     ],
+    novelMoves: [[],
+      ['Acrobatics', 'Will-O-Wisp']
+    ],
   },
   'potw-392': {
     species: 'Infernape', type1: 'Fire', type2: 'Fighting',
@@ -84,6 +99,9 @@ export const sinnoh: PokemonData = {
       'Focus Punch', 'Bulk Up', 'Sunny Day', 'Iron Tail', 'Dig', 'Will-O-Wisp', 'Swords Dance',
       'Swagger', 'Fire Punch', 'Thunder Punch', 'Mud-Slap', 'Rollout', 'Rock Tomb', 'Focus Blast',
       'Rock Slide', 'Blast Burn',
+    ],
+    novelMoves: [[],
+      ['Acrobatics', 'Bulk Up']
     ],
   },
   'potw-393': {
@@ -98,7 +116,10 @@ export const sinnoh: PokemonData = {
       'Bubble Beam', 'Bide', 'Water Pulse', 'Hail', 'Blizzard', 'Rain Dance',
       'Dig', 'Rock Tomb', 'Brine', 'Defog', 'Icy Wind', 'Mud-Slap', 'Double Hit',
       'Mud Sport', 'Agility', 'Aqua Ring', 'Feather Dance',
-    ]
+    ],
+    novelMoves: [[],
+      ['Peck', 'Mist']
+    ],
   },
   'potw-394': {
     species: 'Prinplup', type1: 'Water',
@@ -112,7 +133,10 @@ export const sinnoh: PokemonData = {
       'Bubble Beam', 'Bide', 'Water Pulse', 'Hail', 'Blizzard', 'Rain Dance',
       'Dig', 'Rock Tomb', 'Brine', 'Defog', 'Icy Wind', 'Mud-Slap', 'Double Hit',
       'Mud Sport', 'Agility', 'Aqua Ring', 'Feather Dance', 'Shadow Claw',
-    ]
+    ],
+    novelMoves: [[],
+      ['Drill Peck', 'Mist']
+    ],
   },
   'potw-395': {
     species: 'Empoleon', type1: 'Water', type2: 'Steel',
@@ -127,7 +151,10 @@ export const sinnoh: PokemonData = {
       'Mud Sport', 'Agility', 'Aqua Ring', 'Feather Dance', 'Shadow Claw',
       'Knock Off', 'Fury Cutter', 'Hydro Cannon', 'Iron Defense', 'Flash Cannon',
       'Steel Wing',
-    ]
+    ],
+    novelMoves: [[],
+      ['Drill Peck', 'Mist']
+    ],
   },
   'potw-396': {
     species: 'Starly',
@@ -846,6 +873,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Quick Attack', 'Sky Uppercut', 'Charm'],
+      ['Quick Attack', 'Thunder Punch', 'Ice Punch'],
     ],
   },
   'potw-428': {
@@ -864,7 +892,8 @@ export const sinnoh: PokemonData = {
       'Double Hit', 'Switcheroo', 'Thunder Punch', 'Ice Punch', 'Fire Punch',
     ],
     novelMoves: [[],
-      ['High Jump Kick', 'Bulk Up',]
+      ['High Jump Kick', 'Bulk Up'],
+      ['Thunder Punch', 'Ice Punch'],
     ],
   },
   'potw-429': {
@@ -2027,7 +2056,7 @@ export const sinnoh: PokemonData = {
   },
   'potw-479-wash': {
     species: 'Rotom',
-    type1: 'Electric', type2: 'Ghost',
+    type1: 'Electric', type2: 'Water',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'],
