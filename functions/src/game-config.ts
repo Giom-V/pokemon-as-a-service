@@ -4,13 +4,10 @@ import { ItemId } from './shared/type-item';
 
 const db = admin.firestore();
 
-export const GROUP_BADGE_ID = 136
+export const GROUP_BADGE_ID = 137
 
 export const MAIL_BADGES = {
-  'potw-133': 'Eevee',
-  'potw-134': 'Vaporeon',
-  'potw-135': 'Jolteon',
-  'potw-136': 'Flareon',
+  'potw-137': 'Porygon'
 }
 
 export const BREEDING_CLUB = [
@@ -21,6 +18,8 @@ export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
   tm: 'tm-Charge Beam',
   tr: 'tr-Fake Out',
 }
+
+// TODO Move this to shared/, merge BREEDING_CLUB w/Daycare page, add special raids
 
 let _sudowoodoArray = []
 export const sudowoodoArray = () => {
