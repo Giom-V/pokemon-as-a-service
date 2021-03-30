@@ -14,10 +14,19 @@ export interface WeatherEvent {
   onTurnEnd:      (battlers: Pokemon[]) => Log
 }
 
-type WeathersMapType = {[weather in WeatherType]?: WeatherEvent}
+type WeathersMapType = {[weather in WeatherType]: WeatherEvent}
 
 export const Weathers: WeathersMapType = {
   Cloudy: {
+    name: 'Weather',
+    turnsActive: 0,
+    weatherBall: 'Normal',
+    onActivation: nop,
+    onDeactivation: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+  },
+  Sunny: {
     name: 'Weather',
     turnsActive: 0,
     weatherBall: 'Normal',
