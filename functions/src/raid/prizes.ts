@@ -39,4 +39,15 @@ export const potentialPrizes: ItemId[][] = [
     ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
     ...Prizes.RAIDS_2, ...Prizes.DPP_EVOS,
   ],
+  /* 7-Star */
+  [
+    ...Prizes.TYPE_PINCH_BERRY, ...Prizes.TYPE_ELEMENTAL_BERRY,
+    ...Prizes.TYPE_RSE_BERRY,
+    ...Prizes.RAIDS_3, ...Prizes.DPP_EVOS,
+  ],
+  /* 8-Star */
+  [
+    ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.RAIDS_3, ...Prizes.DPP_EVOS,
+  ],
 ]

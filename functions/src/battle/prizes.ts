@@ -44,7 +44,7 @@ export const TYPE_ELEMENTAL_BERRY: ItemId[] = [
 ]
 
 export const TYPE_PINCH_BERRY: ItemId[] = [
-  'liechi', 'ganlon', 'salac', 'petaya', 'micle', 'cutsap', 'jacoba', 'rowap',
+  'liechi', 'ganlon', 'salac', 'petaya', 'micle', 'cutsap', 'jaboca', 'rowap',
 ]
 
 export const TYPE_DPPT_HOLD: ItemId[] = [
@@ -117,6 +117,11 @@ export const RAIDS_1: ItemId[] = [
 
 export const RAIDS_2: ItemId[] = [
   'wishingpiece', 'expcandym', 'expcandyl', 'expcandyxl',
+]
+
+// For special raids: 7+
+export const RAIDS_3: ItemId[] = [
+  'raidpass', 'expcandyl', 'expcandyxl', 'rarecandy'
 ]
 
 export const DPP_EVOS: ItemId[] = [
