@@ -144,7 +144,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     // Only make available Pokémon that the player does not currently have
     const simpleBadges = currentBadges.map(badgeId => {
       const badge = Badge.toBadge(badgeId)
-      badge.gender = '' // Staravia-F -> Staravia
+      // Keep gender as unique
       return Badge.toString(badge)
     })
     const availablePokemon = duplicates ?
