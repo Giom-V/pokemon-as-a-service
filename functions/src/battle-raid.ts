@@ -91,10 +91,19 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
 }
 
 const checkShiny = (raid) => {
+  const raidDefault = (() => {
+    const boss = Badge.toBadge(raid.boss)
+    // Boosted rates for Buneary/Lopunny
+    // This is a poor place to put this logic
+    if (boss.id === 427 || boss.id === 428) {
+      return 64 // 4x as likely
+    }
+    return 256
+  })()
   if (raid.shinyCharm) {
-    return 3/256
+    return 3/raidDefault
   }
-  return 1/256
+  return 1/raidDefault
 }
 
 // STATES
@@ -1343,7 +1352,7 @@ export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun
       return await db.runTransaction(async transaction => {
         const doc = await transaction.get(db.collection('users').doc(userId))
         const {items} = doc.data() as UserDoc
-        const raidPrice = Math.ceil(raid.rating / 2)
+        const raidPrice = raidBattleSettings[raid.rating].cost
         items.raidpass += raidPrice
         await transaction.update(doc.ref, {items})
       })

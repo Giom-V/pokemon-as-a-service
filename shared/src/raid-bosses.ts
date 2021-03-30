@@ -57,61 +57,71 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Pokemon(P.Treecko, {var: 2}),
+    species: Pokemon(P.Turtwig, {var: 1}),
   }, {
-    species: Pokemon(P.Torchic, {var: 2})
+    species: Pokemon(P.Chimchar, {var: 1})
   }, {
-    species: Pokemon(P.Mudkip, {var: 2})
+    species: Pokemon(P.Piplup, {var: 1})
   }, {
-    species: Pokemon(P.Bidoof, {var: 1})
+    species: Pokemon(P.Oddish, {var: 2})
   }, {
-    species: Pokemon(P.Kricketot, {var: 2})
+    species: Pokemon(P.Bellsprout, {var: 2})
+  }, {
+    species: Pokemon(P.Cranidos, {var: 1})
+  } , {
+    species: Pokemon(P.Shieldon, {var: 1})
   }],
   /* 2-Star */
   [{
-    species: Pokemon(P.Grovyle, {var: 2})
+    species: Pokemon(P.Grotle, {var: 1})
   }, {
-    species: Pokemon(P.Combusken, {var: 2})
+    species: Pokemon(P.Monferno, {var: 1})
   }, {
-    species: Pokemon(P.Marshtomp, {var: 2})
+    species: Pokemon(P.Prinplup, {var: 1})
   }, {
-    species: Pokemon(P.Lileep, {var: 1})
+    species: Pokemon(P.Cranidos, {var: 1})
   }, {
-    species: Pokemon(P.Anorith, {var: 1})
+    species: Pokemon(P.Shieldon, {var: 1})
   }, {
     species: Pokemon(P.Spinda, {var: 1, form: 'h'})
   }],
   /* 3-Star */
   [{
-    species: Pokemon(P.Sceptile, {var: 2})
+    species: Pokemon(P.Torterra, {var: 1})
   }, {
-    species: Pokemon(P.Blaziken, {var: 2})
+    species: Pokemon(P.Infernape, {var: 1})
   }, {
-    species: Pokemon(P.Swampert, {var: 2})
+    species: Pokemon(P.Empoleon, {var: 1})
   }, {
-    species: Pokemon(P.Cradily, {var: 1})
+    species: Pokemon(P.Rampardos, {var: 1})
   }, {
-    species: Pokemon(P.Armaldo, {var: 1})
+    species: Pokemon(P.Bastiodon, {var: 1})
   }, {
     species: Pokemon(P.Spinda, {var: 1, form: 'h'})
   }],
   /* 4-Star */
   [{
-    species: Pokemon(P.Garchomp, {var: 1})
+    species: Pokemon(P.Vileplume, {var: 2})
   }, {
-    species: Pokemon(P.Lucario, {var: 1})
+    species: Pokemon(P.Bellossom, {var: 2})
   }, {
-    species: Pokemon(P.Drifblim, {var: 1})
+    species: Pokemon(P.Breloom, {var: 2})
+  }, {
+    species: Pokemon(P.Victreebel, {var: 2})
   }, {
     species: Pokemon(P.Aerodactyl, {var: 3})
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Articuno, {var: 2})
+    species: Pokemon(P.Raikou, {var: 2})
   }, {
-    species: Pokemon(P.Zapdos, {var: 2})
+    species: Pokemon(P.Suicune, {var: 2})
   }, {
-    species: Pokemon(P.Moltres, {var: 2})
+    species: Pokemon(P.Entei, {var: 2})
+  }, {
+    species: Pokemon(P.Lopunny, {var: 1})
+  }, {
+    species: Pokemon(P.Lopunny, {var: 2})
   }],
   /* 6-Star */
   [{
@@ -124,6 +134,10 @@ export const standardBosses: RaidBoss[][] = [
     species: Pokemon(P.Mime_Jr, {var: 1}),
   }, {
     species: Pokemon(P.Munchlax, {var: 1}),
+  }, {
+    species: Pokemon(P.Buneary, {var: 1})
+  }, {
+    species: Pokemon(P.Buneary, {var: 2})
   }],
   /* 8-Star */
   [
