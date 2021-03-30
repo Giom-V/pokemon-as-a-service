@@ -675,8 +675,8 @@ const ITEMS_BERRIES: BerryList = {
   micle: BERRY_PINCH('Micle Berry', 'Randomly-Picked'),
   cutsap: BERRY_PINCH('Cutsap Berry', 'Priority'),
   roseli: BERRY_TYPE('Roseli Berry', 'Fairy'),
-  jacoba: {
-    label: 'Jacoba Berry', category: 'berry',
+  jaboca: {
+    label: 'Jaboca Berry', category: 'berry',
     description: 'A berry that will hurt the attacker if they use a physical move.',
     buy: 0, sell: 8,
     battle: true, daycare: false,
@@ -1760,11 +1760,6 @@ const ITEMS_TRS: ItemList = {
   },
   // 'tr-Endure': {
   //   label: 'TR-0XX Endure',
-  //   category: 'trs',
-  //   buy: 16, sell: 8,
-  // },
-  // 'tr-Fake Out': {
-  //   label: 'TR-016 Fake Out',
   //   category: 'trs',
   //   buy: 16, sell: 8,
   // },

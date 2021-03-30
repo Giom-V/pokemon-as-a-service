@@ -409,8 +409,8 @@ export const Inventory: Inventory = {
     onCasterMove: nop,
     onTurnEnd: nop
   },
-  jacoba: {
-    name: 'Jacoba Berry',
+  jaboca: {
+    name: 'Jaboca Berry',
     onBattleStart: nop,
     onTargetMove: (caster, target, move, _) => {
       const log = newLog()
