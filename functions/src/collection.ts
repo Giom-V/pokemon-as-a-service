@@ -3,13 +3,12 @@ import * as admin from 'firebase-admin'
 import { Badge } from './shared/badge';
 import * as Utils from './utils';
 import * as Sprite from './shared/sprites';
-import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, } from './encounter'
+import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, deduplicate } from './encounter'
 import { UserDoc, ReleasedDoc } from './db-types';
 import { gameConfigLoad } from './game-config';
 import { SHINY_LIST } from './shared/shiny';
 import * as Pkmn from './shared/pokemon'
 import { BadgeId } from './shared/type-pokemon';
-import * as P from './shared/type-pokemon'
 import { accomodateResearch } from './research-quests';
 import { ItemId } from './shared/type-item';
 import { getLocation } from './location';
@@ -140,17 +139,9 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     })()
     const now = new Date()
     const encounter = group(user, now, location)
-  
-    // Only make available Pokémon that the player does not currently have
-    const simpleBadges = currentBadges.map(badgeId => {
-      const badge = Badge.toBadge(badgeId)
-      // Keep gender as unique
-      return Badge.toString(badge)
-    })
-    const availablePokemon = duplicates ?
-      encounter.list :
-      encounter.list.filter(i => !simpleBadges.includes(i))
-  
+
+    const availablePokemon = deduplicate(encounter, currentBadges, duplicates)
+
     if (availablePokemon.length === 0) {
       throw new functions.https.HttpsError('out-of-range',
         'Cannot find any Pokémon. Looks like you have caught them all.');
