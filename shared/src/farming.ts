@@ -26,7 +26,7 @@ const fertilizerGrowth: FertilizerGrowth = {
   apricorncompost: (n) => n - HOUR * 12,
   featheredmulch: (n) => n + HOUR * 12,
   classicmulch: (n) => n - HOUR * 24,
-  pokefood: (n) => n,
+  pokesnack: (n) => n,
   berrymulch: (n) => n,
   pokebeans: (n) => n - HOUR * 24,
 }
@@ -49,7 +49,7 @@ const fertilizerYield: FertilizerYield = {
   apricorncompost: (n) => n + 1,
   featheredmulch: (n) => n * 1.5,
   classicmulch: (n) => n,
-  pokefood: (n) => n + 1,
+  pokesnack: (n) => n + 1,
   berrymulch: (n) => n + 1,
   pokebeans: (n) => n,
 }
@@ -119,7 +119,7 @@ const feritilizerPokemon: FertilizerEncounters = {
     P.Eevee, /*P.Joltik,*/ P.Rattata, P.Seel, /*P.Deerling,*/ P.Aipom, /*P.Shinx,*/
     P.Drowzee, /*P.Beeheeyem,*/ /*P.Alomomola,*/ /*P.Finneon,*/
   ],
-  pokefood: [
+  pokesnack: [
     P.Sandshrew, P.Gligar, P.Trapinch, P.Hoppip, P.Phanpy, P.Surskit,
     P.Zubat, P.Aron, P.Wooper,
   ],
@@ -153,7 +153,7 @@ export const fertilizerMutation: FertilizerMutation = {
   apricorncompost: 1.5,
   featheredmulch: 1.5,
   classicmulch: 1.5,
-  pokefood: 1.5,
+  pokesnack: 1.5,
   berrymulch: 1.5,
   pokebeans: 1.5,
 }
