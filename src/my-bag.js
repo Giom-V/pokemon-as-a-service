@@ -248,29 +248,9 @@ class MyBag extends PolymerElement {
 
       // Add item listeners
       [
-        'thunderstone',
-        'firestone',
-        'waterstone',
-        'leafstone',
-        'moonstone',
-        'sunstone',
-        'hpup',
-        'protein',
-        'carbos',
-        'iron',
-        'zinc',
-        'calcium',
-        'prismscale',
-        'duskstone',
-        'shinystone',
-        'dawnstone',
-        'ovalstone',
-        'expcandyxs',
-        'expcandys',
-        'expcandym',
-        'expcandyl',
-        'expcandyxl',
-        'rarecandy',
+        ...Object.entries(ITEMS)
+          .filter(([key, value]) => value.category === 'items' && value.functional)
+          .map(([key, value]) => key)
       ].forEach(item => {
         try {
           this.$['items-items'].querySelector(`#item-icon-${item}`).style.cursor = 'pointer'
@@ -281,8 +261,9 @@ class MyBag extends PolymerElement {
       });
 
       [
-        'pomeg',
-        'kelpsy',
+        ...Object.entries(ITEMS)
+          .filter(([key, value]) => value.category === 'berry' && value.functional)
+          .map(([key, value]) => key)
       ].forEach(item => {
         try {
           this.$['items-berry'].querySelector(`#item-icon-${item}`).style.cursor = 'pointer'
@@ -293,8 +274,9 @@ class MyBag extends PolymerElement {
       });
 
       [
-        'razorfang',
-        'razorclaw',
+        ...Object.entries(ITEMS)
+          .filter(([key, value]) => value.category === 'hold' && value.functional)
+          .map(([key, value]) => key)
       ].forEach(item => {
         try {
           this.$['items-hold'].querySelector(`#item-icon-${item}`).style.cursor = 'pointer'
@@ -305,9 +287,9 @@ class MyBag extends PolymerElement {
       });
 
       [
-        'tm-Rollout',
-        'tm-Ancient Power',
-        'tm-Double Hit',
+        ...Object.entries(ITEMS)
+          .filter(([key, value]) => value.category === 'tms' && value.functional)
+          .map(([key, value]) => key)
       ].forEach(item => {
         try {
           const selector = item.replace(' ', '-') // "Ancient Power" to "Ancient-Power"
@@ -319,11 +301,9 @@ class MyBag extends PolymerElement {
       });
 
       [
-        'tr-Mimic',
-        'tr-Sunny Day',
-        'tr-Rain Dance',
-        'tr-Hail',
-        'tr-Defog',
+        ...Object.entries(ITEMS)
+          .filter(([key, value]) => value.category === 'trs' && value.functional)
+          .map(([key, value]) => key)
       ].forEach(item => {
         try {
           const selector = item.replace(' ', '-') // "Ancient Power" to "Ancient-Power"
@@ -335,12 +315,9 @@ class MyBag extends PolymerElement {
       });
 
       [
-        'brokenmicrowave',
-        'brokenfan',
-        'brokenfridge',
-        'brokenwasher',
-        'brokenmower',
-        'brokenlight',
+        ...Object.entries(ITEMS)
+          .filter(([key, value]) => value.category === 'key' && value.functional)
+          .map(([key, value]) => key)
       ].forEach(item => {
         try {
           const selector = item.replace(' ', '-') // "Ancient Power" to "Ancient-Power"

@@ -1,17 +1,43 @@
 import { MoveId } from "./type-move"
-import {fastball, ItemId, pureincense, tr_Iron_Defense} from './type-item'
-import { Treecko } from "./type-pokemon"
-import { item } from "./sprites"
+import { ItemId } from './type-item'
 import { Type } from "./pokemon/types"
 
+/**
+ * Represents an item, something in the player inventory.
+ */
 export interface Item {
+  /**
+   * Display name of the item.
+   */
   label: string
+  /**
+   * The 'pocket' the item belongs in.
+   */
   category: Category
+  /**
+   * Flavor text or usage descriptor.
+   */
   description?: string
-  buy: number // buy: 0 => cannot buy
-  sell: number // sell: 0 => cannot sell
-  battle: boolean // Useful for battle
-  daycare: boolean // Useful in daycare
+  /**
+   * Price in Poké Balls. '0' means you cannot buy it.
+   */
+  buy: number
+  /**
+   * Resale value in Poké Balls. '0' means you cannot sell it.
+   */
+  sell: number
+  /**
+   * Whether this item is useful for battles.
+   */
+  battle: boolean
+  /**
+   * Whether this item is useful for daycare.
+   */
+  daycare: boolean
+  /**
+   * Whether this item is actionable in your bag.
+   */
+  functional?: boolean
 }
 
 export interface Berry extends Item {
@@ -76,36 +102,46 @@ interface BerryList {
   [key: string]: Berry
 }
 
+function Pokeball(opts: {label: string, description: string, buy: number, sell: number}): Item {
+  const {label, description, buy, sell} = opts
+  return {
+    label, description, buy, sell,
+    category: 'balls',
+    battle: false, daycare: false,
+  }
+}
+
+function Treasure(opts: {label: string, description: string, sell?: number}): Item {
+  const {label, description, sell} = opts
+  return {
+    label, description, buy: 0, sell: sell || 0,
+    category: 'treasure',
+    battle: false, daycare: false,
+  }
+}
+
 const ITEMS_POKEBALLS: ItemList = {
   // Poké Balls
-  pokeball: {
+  pokeball: Pokeball({
     label: 'Poké Ball',
-    category: 'balls',
     description: 'A common Poké Ball used to catch Pokémon',
     buy: 0, sell: 0,
-    battle: false, daycare: false,
-  },
-  greatball: {
+  }),
+  greatball: Pokeball({
     label: 'Great Ball',
-    category: 'balls',
     description: 'An uncommon Poké Ball used to catch stronger Pokémon',
     buy: 4, sell: 3,
-    battle: false, daycare: false,
-  },
-  ultraball: {
+  }),
+  ultraball: Pokeball({
     label: 'Ultra Ball',
-    category: 'balls',
     description: 'A rare Poké Ball used to catch rare Pokémon',
     buy: 8, sell: 6,
-    battle: false, daycare: false,
-  },
-  masterball: {
+  }),
+  masterball: Pokeball({
     label: 'Master Ball',
-    category: 'balls',
     description: 'A special Poké Ball used to catch Pokémon considered legendary',
     buy: 24, sell: 20,
-    battle: false, daycare: false,
-  },
+  }),
   safariball: APRICORN_BALL('Safari Ball'),
   fastball: APRICORN_BALL('Fast Ball'),
   friendball: APRICORN_BALL('Friend Ball'),
@@ -120,134 +156,93 @@ const ITEMS_POKEBALLS: ItemList = {
   nestball: DEVON_BALL('Nest Ball'),
   netball: DEVON_BALL('Net Ball'),
   repeatball: DEVON_BALL('Repeat Ball'),
-  premierball: {
+  premierball: Pokeball({
     label: 'Premier Ball',
-    category: 'balls',
     description: 'A Poké Ball to commemorate a special occasion. It can catch common Pokémon.',
     buy: 0, sell: 0,
-    battle: false, daycare: false,
-  },
-  duskball: {
+  }),
+  duskball: Pokeball({
     label: 'Dusk Ball',
-    category: 'balls',
     description: 'A Poké Ball that catches Pokémon well during the night.',
     buy: 6, sell: 4,
-    battle: false, daycare: false,
-  },
-  quickball: {
+  }),
+  quickball: Pokeball({
     label: 'Quick Ball',
-    category: 'balls',
     description: 'A Poké Ball that catches certain Pokémon.',
     buy: 6, sell: 4,
-    battle: false, daycare: false,
-  },
+  }),
 }
 
 const ITEMS_TREASURE: ItemList = {
-  tinymushroom: {
+  tinymushroom: Treasure({
     label: 'Tiny Mushroom',
-    category: 'treasure',
     description: 'A small fungus that is highly sought after by collectors',
-    buy: 0, sell: 6,
-    battle: false, daycare: false,
-  },
-  bigmushroom: {
+    sell: 6,
+  }),
+  bigmushroom: Treasure({
     label: 'Big Mushroom',
-    category: 'treasure',
     description: 'A large fungus that is highly sought after by collectors',
-    buy: 0, sell: 10,
-    battle: false, daycare: false,
-  },
-  nugget: {
+    sell: 10,
+  }),
+  nugget: Treasure({
     label: 'Nugget',
-    category: 'treasure',
     description: 'A piece of gold that is highly sought after by collectors',
-    buy: 0, sell: 10,
-    battle: false, daycare: false,
-  },
+    sell: 10,
+  }),
   // bignugget: {
   //   label: 'Big Nugget',
   //   category: 'treasure',
   // description: 'A large chunk of gold that is highly sought after by collectors',
   //   buy: 0, sell: 20,
   // },
-  pearl: {
+  pearl: Treasure({
     label: 'Pearl',
-    category: 'treasure',
     description: 'A shiny pearl that is highly sought after by collectors',
-    buy: 0, sell: 6,
-    battle: false, daycare: false,
-  },
-  bigpearl: {
+    sell: 6,
+  }),
+  bigpearl: Treasure({
     label: 'Big Pearl',
-    category: 'treasure',
     description: 'A lustrous pearl that is highly sought after by collectors',
-    buy: 0, sell: 10,
-    battle: false, daycare: false,
-  },
-  stardust: {
+    sell: 10,
+  }),
+  stardust: Treasure({
     label: 'Stardust',
-    category: 'treasure',
     description: 'Red sand that feels silky to the touch. It can be sold to shopkeepers.',
-    buy: 0, sell: 6,
-    battle: false, daycare: false,
-  },
-  starpiece: {
+    sell: 6,
+  }),
+  starpiece: Treasure({
     label: 'Star Piece',
-    category: 'treasure',
     description: 'A red gem that glistens brightly. It can be sold to shopkeepers.',
-    buy: 0, sell: 6,
-    battle: false, daycare: false,
-  },
-  redshard: {
+    sell: 6,
+  }),
+  redshard: Treasure({
     label: 'Red Shard',
-    category: 'treasure',
-    description: 'A small red shared from an ancient item. It may be used as a bartering item.',
-    buy: 0, sell: 0,
-    battle: false, daycare: false,
-  },
-  greenshard: {
+    description: 'A small red shard from an ancient item. It may be used as a bartering item.',
+  }),
+  greenshard: Treasure({
     label: 'Green Shard',
-    category: 'treasure',
-    description: 'A small green shared from a valuable antique. It may be used as a bartering item.',
-    buy: 0, sell: 0,
-    battle: false, daycare: false,
-  },
-  blueshard: {
+    description: 'A small green shard from a valuable antique. It may be used as a bartering item.',
+  }),
+  blueshard: Treasure({
     label: 'Blue Shard',
-    category: 'treasure',
-    description: 'A small blue shared from ancient pottery. It may be used as a bartering item.',
-    buy: 0, sell: 0,
-    battle: false, daycare: false,
-  },
-  yellowshard: {
+    description: 'A small blue shard from ancient pottery. It may be used as a bartering item.',
+  }),
+  yellowshard: Treasure({
     label: 'Yellow Shard',
-    category: 'treasure',
-    description: 'A small yellow shared from an old discarded item. It may be used as a bartering item.',
-    buy: 0, sell: 0,
-    battle: false, daycare: false,
-  },
-  heartscale: {
+    description: 'A small yellow shard from an old discarded item. It may be used as a bartering item.',
+  }),
+  heartscale: Treasure({
     label: 'Heart Scale',
-    category: 'treasure',
     description: 'A colorful fishy scale that has a familiar shape. It may be used as a bartering item.',
-    buy: 0, sell: 0,
-    battle: false, daycare: false,
-  },
-  shoalsalt: {
+  }),
+  shoalsalt: Treasure({
     label: 'Shoal Salt',
-    category: 'treasure',
     description: 'A deposit of salt from the ocean. It may be useful in building simple tools.',
-    buy: 0, sell: 0,
-    battle: false, daycare: false,
-  },
-  shoalshell: {
+  }),
+  shoalshell: Treasure({
     label: 'Shoal Shell',
-    category: 'treasure',
     description: 'A small shell from the ocean. It may be useful in building simple tools.',
-    buy: 0, sell: 0,
-    battle: false, daycare: false,
-  },
+  }),
 }
 
 const ITEMS_HOLD: ItemList = {
@@ -306,6 +301,7 @@ const ITEMS_HOLD: ItemList = {
     description: 'A sharp fang that a certain Pokémon enjoys. It boosts the chance of flinching if held.',
     buy: 0, sell: 10,
     battle: true, daycare: false,
+    functional: true,
   },
   razorclaw: {
     label: 'Razor Claw',
@@ -313,6 +309,7 @@ const ITEMS_HOLD: ItemList = {
     description: 'A hooked claw that a certain Pokémon enjoys. It boosts the chance of critical hits if held.',
     buy: 0, sell: 10,
     battle: true, daycare: false,
+    functional: true,
   },
   protector: {
     label: 'Protector',
@@ -351,6 +348,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A fiery red stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
     battle: false, daycare: true,
+    functional: true,
   },
   leafstone: {
     label: 'Leaf Stone',
@@ -358,6 +356,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'An organic green stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
     battle: false, daycare: false,
+    functional: true,
   },
   moonstone: {
     label: 'Moon Stone',
@@ -365,6 +364,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A lunar gray stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
     battle: false, daycare: false,
+    functional: true,
   },
   sunstone: {
     label: 'Sun Stone',
@@ -372,6 +372,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A bright orange stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
     battle: false, daycare: true,
+    functional: true,
   },
   thunderstone: {
     label: 'Thunder Stone',
@@ -379,6 +380,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A highly-charged yellow stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
     battle: false, daycare: false,
+    functional: true,
   },
   waterstone: {
     label: 'Water Stone',
@@ -386,6 +388,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A moist blue stone that has a strange effect on certain Pokémon.',
     buy: 24, sell: 6,
     battle: false, daycare: false,
+    functional: true,
   },
   everstone: {
     label: 'Everstone',
@@ -400,6 +403,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A dark stone that has a duskly effect on certain Pokémon.',
     buy: 0, sell: 6,
     battle: false, daycare: false,
+    functional: true,
   },
   shinystone: {
     label: 'Shiny Stone',
@@ -407,6 +411,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A bright stone that has a bright effect on certain Pokémon.',
     buy: 0, sell: 6,
     battle: false, daycare: false,
+    functional: true,
   },
   dawnstone: {
     label: 'Dawn Stone',
@@ -414,6 +419,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A vivid stone that has a novel effect on certain Pokémon.',
     buy: 0, sell: 6,
     battle: false, daycare: false,
+    functional: true,
   },
   ovalstone: {
     label: 'Oval Stone',
@@ -421,6 +427,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A stone that looks like an egg. A certain Pokémon enjoys carrying it around.',
     buy: 0, sell: 4,
     battle: false, daycare: false,
+    functional: true,
   },
   prismscale: {
     label: 'Prism Scale',
@@ -428,6 +435,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A scale in an assortment of colors that is enjoyed by a certain Pokémon.',
     buy: 0, sell: 10,
     battle: false, daycare: false,
+    functional: true,
   },
   carbos: {
     label: 'Carbos',
@@ -435,6 +443,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A vitamin that increases the speed of a Pokémon.',
     buy: 0, sell: 3,
     battle: false, daycare: false,
+    functional: true,
   },
   protein: {
     label: 'Protein',
@@ -442,6 +451,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A vitamin that increases the attack of a Pokémon.',
     buy: 0, sell: 3,
     battle: false, daycare: false,
+    functional: true,
   },
   iron: {
     label: 'Iron',
@@ -449,6 +459,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A vitamin that increases the defense of a Pokémon.',
     buy: 0, sell: 3,
     battle: false, daycare: false,
+    functional: true,
   },
   seaincense: {
     label: 'Sea Incense',
@@ -535,6 +546,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A sweet treat that has a tiny chance of a Pokémon evolving.',
     buy: 0, sell: 1,
     battle: false, daycare: true,
+    functional: true,
   },
   expcandys: {
     label: 'Exp. Candy S',
@@ -542,6 +554,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A sweet treat that has a small chance of a Pokémon evolving.',
     buy: 0, sell: 2,
     battle: false, daycare: true,
+    functional: true,
   },
   expcandym: {
     label: 'Exp. Candy M',
@@ -549,6 +562,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A sweet treat that has a fair chance of a Pokémon evolving.',
     buy: 0, sell: 4,
     battle: false, daycare: true,
+    functional: true,
   },
   expcandyl: {
     label: 'Exp. Candy L',
@@ -556,6 +570,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A sweet treat that has a good chance of a Pokémon evolving.',
     buy: 0, sell: 6,
     battle: false, daycare: true,
+    functional: true,
   },
   expcandyxl: {
     label: 'Exp. Candy XL',
@@ -563,6 +578,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A sweet treat that has a great chance of a Pokémon evolving.',
     buy: 0, sell: 8,
     battle: false, daycare: true,
+    functional: true,
   },
   rarecandy: {
     label: 'Rare Candy',
@@ -570,6 +586,7 @@ const ITEMS_OTHER: ItemList = {
     description: 'A sweet treat that has a guaranteed chance of a Pokémon evolving.',
     buy: 0, sell: 12,
     battle: false, daycare: true,
+    functional: true,
   },
 }
 
@@ -611,6 +628,7 @@ const BERRY_FRIENDSHIP = (label): Berry => {
     description: 'A berry that improves the bond between trainer and Pokémon.',
     battle: true, daycare: false,
     buy: 10, sell: 5,
+    functional: true,
     growTime: 48, yield: {min: 5, max: 14},
   }
 }
@@ -764,8 +782,8 @@ const ITEMS_FERTILIZER: ItemList = {
     buy: 0, sell: 0,
     battle: false, daycare: false,
   },
-  pokefood: {
-    label: 'Pokefood', category: 'fertilizer',
+  pokesnack: {
+    label: 'Poké Snack', category: 'fertilizer',
     description: 'Shreds of food that increase yield slightly.',
     buy: 0, sell: 0,
     battle: false, daycare: false,
@@ -1164,6 +1182,7 @@ const ITEMS_TMS: ItemList = {
     category: 'tms',
     buy: 0, sell: 15,
     battle: true, daycare: false,
+    functional: true,
   },
   [TX('tm', 'Shadow Ball')]: {
     label: 'TM-024 Shadow Ball',
@@ -1374,6 +1393,7 @@ const ITEMS_TMS: ItemList = {
     category: 'tms',
     buy: 0, sell: 10,
     battle: true, daycare: false,
+    functional: true,
   },
   [TX('tm', 'Dark Pulse')]: {
     label: 'TM-089 Dark Pulse',
@@ -1398,6 +1418,7 @@ const ITEMS_TMS: ItemList = {
     category: 'tms',
     buy: 0, sell: 10,
     battle: true, daycare: false,
+    functional: true,
   },
   [TX('tm', 'Superpower')]: {
     label: 'TM-093 Superpower',
@@ -1445,6 +1466,7 @@ const ITEMS_TRS: ItemList = {
     category: 'trs',
     buy: 0, sell: 5,
     battle: true, daycare: false,
+    functional: true,
   },
   [TX('tr', 'Self-Destruct')]: {
     label: 'TR-006 Self-Destruct',
@@ -1571,12 +1593,14 @@ const ITEMS_TRS: ItemList = {
     category: 'trs',
     buy: 0, sell: 6,
     battle: true, daycare: false,
+    functional: true,
   },
   [TX('tr', 'Hail')]: {
     label: 'TR-027 Hail',
     category: 'trs',
     buy: 20, sell: 10,
     battle: true, daycare: false,
+    functional: true,
   },
   [TX('tr', 'Sandstorm')]: {
     label: 'TR-028 Sandstorm',
@@ -1589,12 +1613,14 @@ const ITEMS_TRS: ItemList = {
     category: 'trs',
     buy: 20, sell: 10,
     battle: true, daycare: false,
+    functional: true,
   },
   [TX('tr', 'Rain Dance')]: {
     label: 'TR-030 Rain Dance',
     category: 'trs',
     buy: 20, sell: 10,
     battle: true, daycare: false,
+    functional: true,
   },
   [TX('tr', 'Knock Off')]: {
     label: 'TR-031 Knock Off',
@@ -1777,36 +1803,42 @@ const ITEMS_KEY: ItemList = {
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
     battle: false, daycare: false,
     buy: 0, sell: 2,
+    functional: true,
   },
   brokenfan: {
     label: 'Broken Fan', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
     battle: false, daycare: false,
     buy: 0, sell: 2,
+    functional: true,
   },
   brokenfridge: {
     label: 'Broken Refrigerator', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
     battle: false, daycare: false,
     buy: 0, sell: 2,
+    functional: true,
   },
   brokenwasher: {
     label: 'Broken Washer', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
     battle: false, daycare: false,
     buy: 0, sell: 2,
+    functional: true,
   },
   brokenmower: {
     label: 'Broken Lawn Mower', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
     battle: false, daycare: false,
     buy: 0, sell: 2,
+    functional: true,
   },
   brokenlight: {
     label: 'Broken Lightbulb', category: 'key',
     description: 'A broken appliance. Maybe a Pokémon can get into it.',
     battle: false, daycare: false,
     buy: 0, sell: 1,
+    functional: true,
   }
 }
 
