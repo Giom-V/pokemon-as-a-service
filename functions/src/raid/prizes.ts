@@ -44,6 +44,8 @@ export const potentialPrizes: ItemId[][] = [
     ...Prizes.TYPE_PINCH_BERRY, ...Prizes.TYPE_ELEMENTAL_BERRY,
     ...Prizes.TYPE_RSE_BERRY,
     ...Prizes.RAIDS_3, ...Prizes.DPP_EVOS,
+    'seaincense', 'laxincense', 'rockincense', 'luckincense',
+    'waveincense', 'fullincense', 'oddincense', 'roseincense',
   ],
   /* 8-Star */
   [

@@ -5,6 +5,8 @@ import { randomItem } from "./utils"
 import { Movepool } from "./battle/movepool"
 import { PokemonQuestArgs } from "./dowsing-machine.utils"
 import { SHINY_CHARM } from "./shared/quests"
+import { ItemId } from "./shared/type-item"
+import { potentialPrizes } from "./raid/prizes"
 
 export interface RaidBattleSetting {
   buff: (opponent: Pokemon) => void
@@ -26,6 +28,10 @@ export interface RaidBattleSetting {
    * but does not apply to joining one.
    */
   eligible?: (quest: PokemonQuestArgs) => boolean
+  /**
+   * List of potential prizes that you may get from winning.
+   */
+  prizes: ItemId[]
 }
 
 export const raidBattleSettings: RaidBattleSetting[] = [
@@ -39,6 +45,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     maxMembers: 1,
     wishes: 0,
     cost: 0,
+    prizes: potentialPrizes[0],
   },
   // 1-Star
   {
@@ -87,6 +94,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     maxMembers: 4,
     wishes: 1,
     cost: 1,
+    prizes: potentialPrizes[1],
   },
   // 2-Star
   {
@@ -141,6 +149,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     maxMembers: 8,
     wishes: 2,
     cost: 1,
+    prizes: potentialPrizes[2],
   },
   // 3-Star
   {
@@ -202,6 +211,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     maxMembers: 12,
     wishes: 3,
     cost: 2,
+    prizes: potentialPrizes[3],
   },
   // 4-Star
   {
@@ -263,6 +273,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     maxMembers: 16,
     wishes: 4,
     cost: 2,
+    prizes: potentialPrizes[4],
   },
   // 5-Star
   {
@@ -325,6 +336,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     maxMembers: 20,
     wishes: 5,
     cost: 3,
+    prizes: potentialPrizes[5],
   },
   // 6-Star
   {
@@ -387,6 +399,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     maxMembers: 24,
     wishes: 5,
     cost: 3,
+    prizes: potentialPrizes[6],
   },
   // 7-Star (Tiny Raids)
   {
@@ -447,6 +460,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     maxMembers: 4,
     wishes: 2,
     cost: 2,
+    prizes: potentialPrizes[7],
   },
   // 8-Star (Expert Raids)
   {
@@ -513,6 +527,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     maxMembers: 4,
     wishes: 2,
     cost: 2,
+    prizes: potentialPrizes[8],
   },
 ]
 

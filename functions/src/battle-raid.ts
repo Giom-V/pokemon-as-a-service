@@ -15,21 +15,19 @@ import {
 import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
 import { Inventory } from './battle/inventory';
-import {Move, Pokemon} from './battle/types'
+import {Pokemon} from './battle/types'
 import {execute, ExecuteLog, BattleOptions} from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
 import {PokemonQuestArgs} from './dowsing-machine.utils'
 import { violatesSpeciesClause, violatesRoomSize, raidBattleSettings } from './battle-raid.utils';
 import { getLocation } from './location';
 import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses, timeBoss, bossPrizes } from './shared/raid-bosses';
-import {potentialPrizes} from './raid/prizes'
 import { hasItem, awardItem, calculateNetWorth } from './users.utils';
-import { ItemId, wishingpiece } from './shared/type-item';
+import { ItemId } from './shared/type-item';
 import { timeOfDay } from './location.utils';
 import { StatusMap } from './battle/status';
 
 import * as A from './adventure-log'
-import { TransactionDecision } from 'actions-on-google';
 import { SupportMoves } from './shared/type-move-meta';
 import { BATTLE_TIERS } from './shared/battle-tiers';
 
@@ -184,13 +182,18 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   }
   // Create a raid object
   // Auto-enroll host
+  let filterBadges = hostData.currentBadges
+  if (rating === 7) {
+    filterBadges = filterBadges.filter(
+      b => BATTLE_TIERS['Tiny Cup'].includes(b))
+  }
   const entry: any = {
     host,
     players: {
       [host]: {
         ldap: hostData.ldap,
         ready: false,
-        species: hostData.currentBadges[0],
+        species: filterBadges[0],
       }
     },
     playerList: [host],
@@ -314,7 +317,13 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
     const doc = await transaction.get(raidRef)
     const raid = doc.data() as DbRaid
 
-    if (raid.rating < 1 || raid.rating > 5) {
+    if (raid.rating < 1 || raid.rating > 8) {
+      throw new functions.https.HttpsError('failed-precondition',
+          `You cannot wish about a ${raid.rating}-star raid`)
+    }
+
+    if (raid.rating === 6) {
+      // Special case
       throw new functions.https.HttpsError('failed-precondition',
           `You cannot wish about a ${raid.rating}-star raid`)
     }
@@ -788,7 +797,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: any, userId: str
 
     prizesMap[userId] = []
     for (let i = 0; i < numPrizes; i++) {
-      const prizesArr = [...potentialPrizes[raid.rating]]
+      const prizesArr = [...raidBattleSettings[raid.rating].prizes]
       if (bossPrizes[Badge.toSimpleString(raid.boss)]) {
         prizesArr.push(...bossPrizes[Badge.toSimpleString(raid.boss)])
       }
