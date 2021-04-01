@@ -3,7 +3,7 @@
  */
 
 // ---
-const pokemon = require('./functions/lib/pokemon')
+const pokemon = require('./functions/lib/shared/pokemon')
 
 const unusedSet = new Set()
 Object.values(pokemon.datastore).forEach(pokemon => {
@@ -21,6 +21,7 @@ unusedSet.forEach(pkmn => {
 console.log(`No variants: ${unusedSet.size} / ${Object.keys(pokemon.datastore).length}`)
 console.log('\n')
 
+/// VAR1
 const var1set = new Set()
 Object.values(pokemon.datastore).forEach(pokemon => {
     if (pokemon.novelMoves && pokemon.novelMoves.length === 2) {
@@ -33,6 +34,7 @@ var1set.forEach(pkmn => {
 })
 console.log(`One variant: ${var1set.size} / ${Object.keys(pokemon.datastore).length}`)
 
+/// VAR2
 const var2set = new Set()
 Object.values(pokemon.datastore).forEach(pokemon => {
     if (pokemon.novelMoves && pokemon.novelMoves.length === 3) {
@@ -40,8 +42,22 @@ Object.values(pokemon.datastore).forEach(pokemon => {
     }
 })
 
-// var1set.forEach(pkmn => {
-//     console.log(`${pkmn.species} var2 (${pkmn.type1} / ${pkmn.type2})`)
-// })
-console.log(`Two variants: ${var2set.size} / ${Object.keys(pokemon.datastore).length}`)
-console.log(`Total variants #: ${var1set.size + var2set.size * 2}`)
+var2set.forEach(pkmn => {
+    console.log(`${pkmn.species} var3 (${pkmn.type1} / ${pkmn.type2})`)
+})
+console.log(`Two variant: ${var2set.size} / ${Object.keys(pokemon.datastore).length}`)
+
+/// VAR3
+const var3set = new Set()
+Object.values(pokemon.datastore).forEach(pokemon => {
+    if (pokemon.novelMoves && pokemon.novelMoves.length === 4) {
+        var3set.add(pokemon)
+    }
+})
+
+var3set.forEach(pkmn => {
+    console.log(`${pkmn.species} var4 (${pkmn.type1} / ${pkmn.type2})`)
+})
+console.log(`Three variants: ${var3set.size} / ${Object.keys(pokemon.datastore).length}`)
+
+console.log(`Total variants #: ${var1set.size + var2set.size * 2 + var3set.size * 3}`)
