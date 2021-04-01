@@ -109,106 +109,131 @@ const enableDppt = (user: UserDoc) => {
   return user.hiddenItemsFound.includes(CATCH_CHARM_RSE)
 }
 
+interface EncounterRule {
+  /**
+   * Need a catch charm
+   */
+  gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
+    'vJHZReab8dpsCgz6ixJy'
+  /**
+   * Weather effect that is required
+   */
+  weather?: WeatherType
+  /**
+   * Terrain that is required
+   */
+  terrain?: TerrainType
+  /**
+   * Region that is required
+   */
+  region?: RegionType
+  /**
+   * Another boolean check
+   */
+  other?: boolean
+  /**
+   * List of boolean checks
+   */
+  others?: boolean[]
+  /**
+   * Number of mons to add if valid
+   */
+  count?: number
+}
+
+interface EncounterParams {
+  user: Users.Doc
+  location?: Location
+}
+
+export function addIf(pokemon: BadgeId, opts: EncounterRule, params: EncounterParams) {
+  const willAdd = (() => {
+    if (opts.gate && !params.user.hiddenItemsFound.includes(opts.gate)) {
+      return false
+    }
+    if (opts.weather && params.location?.forecast !== opts.weather) {
+      return false
+    }
+    if (opts.terrain && params.location?.terrain !== opts.terrain) {
+      return false
+    }
+    if (opts.region && params.location?.region !== opts.region) {
+      return false
+    }
+    if (opts.other !== undefined && !opts.other) {
+      return false
+    }
+    if (opts.others) {
+      for (const conditional of opts.others) {
+        if (!conditional) return false
+      }
+    }
+    return true
+  })()
+  if (willAdd) {
+    return Array(opts.count || 2).fill(pokemon)
+  }
+  return []
+}
+
 const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
   const johto = enableGsc(user)
   const hoenn = enableRse(user)
   const sinnoh = enableDppt(user)
+  const p = {user: user as Users.Doc, location}
+  const time = timeOfDay(spacetime(now, location.timezone))
+
   const list: BadgeId[] = [
-    P.Caterpie,
-    'potw-013',  // Weedle
-    'potw-016',  // Pidgey
-    'potw-019',  // Rattata
-    'potw-021',  // Spearow
-    'potw-023',  // Ekans
-    'potw-029',  // Nidoran F
-    'potw-032',  // Nidoran M
-    'potw-039',  // Jigglypuff
-    'potw-043',  // Oddish
-    'potw-046',  // Paras
-    'potw-048',  // Venonat
-    'potw-052',  // Meowth
-    'potw-054',  // Psyduck
-    'potw-056',  // Mankey
-    'potw-060',  // Poliwag
-    'potw-069',  // Bellsprout
-    'potw-090',  // Shellder
-    'potw-100',  // Voltorb
-    'potw-102',  // Exeggcute
-    'potw-109',  // Koffing
-    'potw-118',  // Goldeen
-    'potw-129',  // Magikarp
-    'potw-133',  // Eevee
+    P.Caterpie, P.Weedle, P.Pidgey, P.Rattata, P.Spearow, P.Ekans, P.Nidoran_F,
+    P.Nidoran_M, P.Jigglypuff, P.Oddish, P.Paras, P.Venonat, P.Meowth,
+    P.Psyduck, P.Mankey, P.Poliwag, P.Bellsprout, P.Shellder, P.Voltorb,
+    P.Exeggcute, P.Koffing, P.Goldeen, P.Magikarp, P.Eevee
   ]
+  // Clefairy are available with a Poké Ball & Moon Stone on Monday nights 20:00 - 23:59
+  list.push(...addIf(P.Clefairy, {count: 5, other: moonstoneEvent()}, p))
+  list.push(...addIf(P.Zubat, {other: time === 'Night'}, p))
 
-  if (johto) {
-    list.push(
-      'potw-152',  // Chikorita
-      'potw-155',  // Cyndaquil
-      'potw-158',  // Totodile
-      'potw-161',  // Sentret
-      'potw-163',  // Hoothoot
-      'potw-165',  // Ledyba
-      'potw-167',  // Spinarak
-      'potw-177',  // Natu
-      'potw-183',  // Marill
-      'potw-194',  // Wooper
-      'potw-209',  // Snubbull
-      'potw-216',  // Teddiursa
-      'potw-218',  // Slugma
-      'potw-220',  // Swinub
-      'potw-223',  // Remoraid
-      'potw-228',  // Houndour
-      'potw-231',  // Phanpy
-    )
-  }
+  // Johto
+  list.push(...addIf(P.Chikorita, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Cyndaquil, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Totodile, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Sentret, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Hoothoot, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Ledyba, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Spinarak, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Natu, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Marill, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Wooper, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Snubbull, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Teddiursa, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Slugma, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Swinub, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Remoraid, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  // Holiday bird in December
+  list.push(...addIf(P.Delibird, {other: now.getMonth() === 11}, p))
+  list.push(...addIf(P.Houndour, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  list.push(...addIf(P.Phanpy, {gate: CATCH_CHARM_RBY, count: 1}, p))
+  
+  // Hoenn
+  list.push(...addIf(P.Treecko, {gate: CATCH_CHARM_GSC, count: 1}, p))
+  list.push(...addIf(P.Torchic, {gate: CATCH_CHARM_GSC, count: 1}, p))
+  list.push(...addIf(P.Mudkip, {gate: CATCH_CHARM_GSC, count: 1}, p))
+  list.push(...addIf(P.Zigzagoon, {gate: CATCH_CHARM_GSC, count: 1}, p))
+  list.push(...addIf(P.Taillow, {gate: CATCH_CHARM_GSC, count: 1}, p))
+  list.push(...addIf(P.Lotad, {gate: CATCH_CHARM_GSC, weather: 'Rain'}, p))
+  list.push(...addIf(P.Ralts, {gate: CATCH_CHARM_GSC, count: 1}, p))
+  list.push(...addIf(P.Makuhita, {gate: CATCH_CHARM_GSC, count: 1}, p))
+  list.push(...addIf(P.Electrike, {gate: CATCH_CHARM_GSC, weather: 'Thunderstorm', terrain: 'Rural'}, p))
+  list.push(...addIf(P.Spoink, {gate: CATCH_CHARM_GSC, count: 1}, p))
+  list.push(...addIf(P.Baltoy, {gate: CATCH_CHARM_GSC, other: time === 'Day'}, p))
+  list.push(...addIf(P.Shuppet, {gate: CATCH_CHARM_GSC, other: time === 'Night'}, p))
+  list.push(...addIf(P.Duskull, {gate: CATCH_CHARM_GSC, other: time === 'Night'}, p))
 
-  if (hoenn) {
-    list.push(
-      'potw-252',  // Treecko
-      'potw-255',  // Torchic
-      'potw-258',  // Mudkip
-      'potw-263',  // Zigzagoon
-      'potw-276',  // Taillow
-      'potw-280',  // Ralts
-      P.Makuhita,
-      P.Spoink,
-      P.Shuppet,
-      P.Duskull,
-      P.Baltoy,
-    )
-  }
-
-  if (moonstoneEvent()) {
-    // Clefairy are available with a Poké Ball & Moon Stone on Monday nights 20:00 - 23:59
-    list.push('potw-035', 'potw-035', 'potw-035', 'potw-035', 'potw-035')
-  }
-
-  if (now.getMonth() === 11) {
-    // Holiday bird in December
-    list.push('potw-225', 'potw-225')
-  }
+  // Sinnoh
+  list.push(...addIf(P.Stunky, {gate: CATCH_CHARM_RSE, weather: 'Fog'}, p))
+  list.push(...addIf(P.Cherubi, {gate: CATCH_CHARM_RSE, weather: 'Heat Wave'}, p))
 
   if (location) {
-    const time = timeOfDay(spacetime(now, location.timezone))
-    if (time === 'Night') {
-      list.push(P.Zubat)
-    }
-    if (location.forecast === 'Fog') {
-      if (sinnoh) {
-        list.push(P.Stunky)
-      }
-    }
-    if (location.forecast === 'Heat Wave') {
-      if (sinnoh) {
-        list.push(P.Cherubi, P.Cherubi)
-      }
-    }
-    if (location.forecast === 'Rain' && hoenn) {
-      list.push(P.Lotad, P.Lotad)
-    }
-    if (location.forecast === 'Thunderstorm' && location.terrain === 'Rural' && hoenn) {
-      list.push(P.Electrike, P.Electrike)
-    }
     if (location.forecast === 'Thunderstorm' && sinnoh) {
       list.push(P.Shinx, P.Shinx)
     }

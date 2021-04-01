@@ -1,6 +1,6 @@
 import test from 'ava'
-import { UserDoc } from '../db-types'
-import {deduplicate, ENCOUNTERS} from '../encounter'
+import { UserDoc, Users } from '../db-types'
+import {addIf, deduplicate, ENCOUNTERS} from '../encounter'
 import { Globe } from '../shared/locations-list'
 import { CATCH_CHARM_RSE } from '../shared/quests'
 import { BadgeId } from '../shared/type-pokemon'
@@ -77,4 +77,25 @@ test('Duplicate behavior', t => {
   t.true(availableList.includes('potw-021'), 'Forms are considered duplicates')
   t.true(availableList.includes('potw-023'), 'Vars are considered duplicates')
   t.false(availableList.includes('potw-046'), 'Genders are considered dupliates if you have both female and male')
+})
+
+test('AddIf', t => {
+  const userDoc: UserDoc = {
+    currentBadges: [],
+    eggs: [],
+    hiddenItemsFound: [],
+    items: {},
+    lastPokeball: 0,
+    ldap: 'nobody',
+    battleBoxRecord: [],
+    battleStadiumRecord: [],
+  }
+  const location = Globe['US-BLD'] // Boulder is Mountainous
+  const p = {user: userDoc as Users.Doc, location}
+  t.deepEqual(addIf(P.Pidgey, {gate: 'LcyYjBeK4KAq1BkYgzlx'}, p), [])
+  t.deepEqual(addIf(P.Pidgey, {terrain: 'Mountain'}, p), [P.Pidgey, P.Pidgey])
+  t.deepEqual(addIf(P.Pidgey, {terrain: 'Mountain', region: 'North America'}, p), [P.Pidgey, P.Pidgey])
+  t.deepEqual(addIf(P.Pidgey, {terrain: 'Mountain', region: 'South America'}, p), [])
+  t.deepEqual(addIf(P.Pidgey, {others: [true]}, p), [P.Pidgey, P.Pidgey])
+  t.deepEqual(addIf(P.Pidgey, {other: true, count: 3}, p), [P.Pidgey, P.Pidgey, P.Pidgey])
 })
