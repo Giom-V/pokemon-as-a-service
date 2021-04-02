@@ -4,6 +4,15 @@ import * as P from './type-pokemon'
 import { ItemId, tm_Dig, tm_Dive, tm_Fly, tm_Volt_Tackle, tr_Agility, tr_Iron_Defense } from "./type-item";
 import { Badge } from "./badge";
 
+/**
+ * [id]: {
+ *   active: true
+ *   keyItem: true
+ *   badge: <badge id>
+ *   encounter: Pokemon Id
+ * }
+ */
+
 // Gen 1 DB IDs
 export const MEWTWO = 'mKB5KRO0zXgdYRX5IT9u' // Air Mail
 export const FAB_MAIL = 'Xv6mAuwg9cnNykghYYEl'
@@ -35,10 +44,17 @@ export const DEOXYS_SPE = 'xdDzQkmHNctK2tLbGwd7'
 // Gen 4 DB IDs
 export const SPIRITOMB = 'GZejp1VvyFQ9jGAv2fTS'
 export const CRESSELIA = 'BpxsD1I3P130zMTHtYXv'
+export const AZELF = 'VALOR'
+export const UXIE = 'ACUITY'
 export const MANAPHY = 'eCXEqefPja8yTktiDnkC'
 export const DIALGA = '2J4pUD9DKaMyM1bgyuer'
 export const PALKIA = 'MgVCiDYOZSai0b1wTYVw'
+export const HEATRAN = 'STARK'
+export const REGIGIGAS = 'SNOWPOINT'
+export const GIRANTINA = 'DISTORTION'
 export const DARKRAI = 'PdRaCqqYpkh12XD6dQn1'
+export const SHAYMIN = 'GRACIDEA'
+export const ARCEUS = 'VOIDEGG'
 
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 

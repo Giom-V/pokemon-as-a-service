@@ -212,6 +212,20 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_RSE,
   hint: ['Something bright shines in the midst of night.']
 }, {
+  docId: L.AZELF,
+  quest: L.captureAzelf,
+  badge: 'potw-item-lureball',
+  title: 'Lake Valor Mystery',
+  gate: CATCH_CHARM_RSE,
+  hint: ['What is hiding at the lake?']
+}, {
+  docId: L.UXIE,
+  quest: L.captureUxie,
+  badge: 'potw-item-luxuryball',
+  title: 'Lake Acuity Myst',
+  gate: CATCH_CHARM_RSE,
+  hint: ['What is lurking near the lake?']
+}, {
   docId: L.DIALGA,
   quest: L.captureDialga,
   badge: 'potw-item-adamantorb',
