@@ -1,4 +1,4 @@
-import { Badge, IBadge } from "./badge"
+import { Badge, IBadge, Pokemon } from "./badge"
 import { Berry, ITEMS } from "./items-list"
 import { PokemonDoc } from "./pokemon/types"
 import { ItemId } from "./type-item"
@@ -62,8 +62,8 @@ const feritilizerPokemon: FertilizerEncounters = {
   oran: [],
   miracleseed: [P.Bulbasaur], // For testing purposes
   growthmulch: [
-    P.Starly, P.Kricketot, P.Roselia, /* P.Burmy */, P.Wurmple, /*P.Combee,*/
-    P.Pachirisu, P.Cherubi, P.Tangela,
+    P.Starly, P.Kricketot, P.Roselia, Pokemon(P.Burmy, {form: 'plant'}), P.Wurmple,
+    P.Combee, P.Pachirisu, P.Cherubi, P.Tangela,
   ],
   dampmulch: [
     P.Psyduck, P.Buizel, P.Goldeen, P.Barboach, P.Wooper, P.Wingull, P.Marill,
@@ -81,7 +81,8 @@ const feritilizerPokemon: FertilizerEncounters = {
     P.Jigglypuff,
   ],
   boostmulch: [
-    P.Ledyba, P.Volbeat, P.Illumise, /*P.Combee,*/ /*P.Burmy,*/ /*P.Spewpa,*/
+    P.Ledyba, P.Volbeat, P.Illumise, P.Combee, Pokemon(P.Burmy, {form: 'plant'}),
+    /*P.Spewpa,*/
   ],
   richmulch: [
     P.Mawile, /*P.Durant,*/ P.Aron, P.Magnemite, /*P.Pawniard,*/ /*P.Ferroseed,*/
@@ -93,14 +94,14 @@ const feritilizerPokemon: FertilizerEncounters = {
     /*P.Gothita,*/ P.Wobbuffet, P.Slowpoke, P.Exeggcute, P.Jynx,
   ],
   honey: [
-    P.Wurmple, /*P.Combee,*/ P.Aipom, /*P.Burmy,*/ P.Cherubi,
+    P.Wurmple, P.Combee, P.Aipom, Pokemon(P.Burmy, {form: 'plant'}), P.Cherubi,
     P.Heracross, P.Munchlax,
   ],
   apricorncompost: [
     P.Caterpie, P.Metapod, P.Weedle, P.Kakuna, P.Spearow, P.Venonat,
     P.Exeggcute, P.Hoothoot, P.Ledyba, P.Spinarak, P.Aipom, P.Pineco,
     P.Wurmple, P.Seedot, P.Taillow, P.Shroomish, P.Slakoth, P.Starly,
-    /*P.Burmy,*/ /*P.Combee,*/ P.Cherubi,
+    Pokemon(P.Burmy, {form: 'plant'}), P.Combee, P.Cherubi,
   ],
   featheredmulch: [
     P.Pidgey, P.Rattata, P.Spearow, P.Vulpix, P.Zubat, P.Oddish, P.Meowth,
@@ -112,16 +113,17 @@ const feritilizerPokemon: FertilizerEncounters = {
   ],
   classicmulch: [
     /*P.Lillipup,*/ /*P.Sewaddle,*/ /*P.Zorua,*/ /*P.Tympole,*/ /*P.Gothita,*/
-    /*P.Shellos,*/ /*P.Chatot,*/ /*P.Pidove,*/ P.Krabby, /*P.Frillish,*/
-    /*P.Skrelp,*/ /*P.Clawitzer,*/ /*P.Trubbish,*/ /*P.Gible,*/ /*P.Sandile,*/
+    Pokemon(P.Shellos, {form: 'eastsea'}), Pokemon(P.Shellos, {form: 'westsea'}),
+    P.Chatot, /*P.Pidove,*/ P.Krabby, /*P.Frillish,*/
+    /*P.Skrelp,*/ /*P.Clawitzer,*/ /*P.Trubbish,*/ P.Gible, /*P.Sandile,*/
     /*P.Dwebble,*/ P.Ponyta, P.Tyrogue, /*P.Throh,*/ /*P.Sawk,*/ /*P.Scraggy,*/
-    /*P.Bouffalant,*/ /*P.Klefki,*/ P.Misdreavus, /*P.Skorupi,*/ P.Clefairy,
-    P.Eevee, /*P.Joltik,*/ P.Rattata, P.Seel, /*P.Deerling,*/ P.Aipom, /*P.Shinx,*/
-    P.Drowzee, /*P.Beeheeyem,*/ /*P.Alomomola,*/ /*P.Finneon,*/
+    /*P.Bouffalant,*/ /*P.Klefki,*/ P.Misdreavus, P.Skorupi, P.Clefairy,
+    P.Eevee, /*P.Joltik,*/ P.Rattata, P.Seel, /*P.Deerling,*/ P.Aipom, P.Shinx,
+    P.Drowzee, /*P.Beeheeyem,*/ /*P.Alomomola,*/ P.Finneon,
   ],
   pokesnack: [
     P.Sandshrew, P.Gligar, P.Trapinch, P.Hoppip, P.Phanpy, P.Surskit,
-    P.Zubat, P.Aron, P.Wooper,
+    P.Zubat, P.Aron, P.Wooper, P.Munchlax,
   ],
   berrymulch: [
     /*P.Skowvet,*/ P.Cherubi, /*P.Greedent,*/ /*P.Applin,*/ /*P.Emolga,*/
@@ -255,8 +257,12 @@ export function getFertilizerPokemon(fertilizer: ItemId = 'oran'): IBadge {
   if (!pkmn) {
     return undefined
   }
+  const entry = Pkmn.get(pkmn)
   const badge = Badge.toBadge(pkmn)
-  badge.variant = randomVariant(Pkmn.get(pkmn))
-  // TODO gender
+  badge.variant = randomVariant(entry)
+  if (entry.gender) {
+    // Give them a random gender if possible
+    badge.gender = randomItem(entry.gender)
+  }
   return badge
 }
