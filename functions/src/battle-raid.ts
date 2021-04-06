@@ -21,7 +21,7 @@ import { RuntimeOptions } from 'firebase-functions';
 import {PokemonQuestArgs} from './dowsing-machine.utils'
 import { violatesSpeciesClause, violatesRoomSize, raidBattleSettings } from './battle-raid.utils';
 import { getLocation } from './location';
-import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses, timeBoss, bossPrizes } from './shared/raid-bosses';
+import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses, timeBoss, bossPrizes, BOOSTED_SHINY } from './shared/raid-bosses';
 import { hasItem, awardItem, calculateNetWorth } from './users.utils';
 import { ItemId } from './shared/type-item';
 import { timeOfDay } from './location.utils';
@@ -91,10 +91,11 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
 const checkShiny = (raid) => {
   const raidDefault = (() => {
     const boss = Badge.toBadge(raid.boss)
-    // Boosted rates for Buneary/Lopunny
-    // This is a poor place to put this logic
-    if (boss.id === 427 || boss.id === 428) {
-      return 64 // 4x as likely
+    for (const booster of BOOSTED_SHINY) {
+      const boostedBadge = Badge.toBadge(booster)
+      if (boostedBadge.id === boss.id) {
+        return 64 // 4x as likely
+      }
     }
     return 256
   })()
@@ -185,7 +186,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   let filterBadges = hostData.currentBadges
   if (rating === 7) {
     filterBadges = filterBadges.filter(
-      b => BATTLE_TIERS['Tiny Cup'].includes(b))
+      b => BATTLE_TIERS['Tiny Cup'].includes(Badge.toSimpleString(b)))
   }
   const entry: any = {
     host,
@@ -610,7 +611,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
           let filterBadges = currentBadges
           if (raid.rating === 7) {
             filterBadges = filterBadges.filter(
-              b => BATTLE_TIERS['Tiny Cup'].includes(b))
+              b => BATTLE_TIERS['Tiny Cup'].includes(Badge.toSimpleString(b)))
           }
           if (!filterBadges.length) {
             throw new functions.https.HttpsError('not-found',
@@ -625,7 +626,8 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
               `You do not have that Pokémon ${species}`)
           }
 
-          if (raid.rating === 7 && !BATTLE_TIERS['Tiny Cup'].includes(species)) {
+          if (raid.rating === 7 &&
+              !BATTLE_TIERS['Tiny Cup'].includes(Badge.toSimpleString(species))) {
             throw new functions.https.HttpsError('failed-precondition',
               `You cannot use ${species}. It is not smol.`)
           }
@@ -1008,7 +1010,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       const notify: Notification = {
         cat: 'RAID_COMPLETE',
         link: `/raids?${raidId}`,
-        msg: `${Badge.toLabel(raid.boss)} completed - ${resultLabels[raid.result]}`,
+        msg: `${Badge.toLabel(raid.boss)} completed - ${resultLabels[result.result]}`,
         timestamp: Date.now()
       }
       let {raidActive} = user

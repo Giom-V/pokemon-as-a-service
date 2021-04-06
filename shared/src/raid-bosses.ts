@@ -5,6 +5,10 @@ import { ItemId } from './type-item'
 import { Badge, Pokemon } from './badge'
 import * as Q from './quests'
 
+// Mark species as 4x likely to be shiny
+export const BOOSTED_SHINY: P.BadgeId[] = [
+]
+
 export interface RaidBoss {
   species: P.BadgeId
 }
@@ -118,10 +122,6 @@ export const standardBosses: RaidBoss[][] = [
     species: Pokemon(P.Suicune, {var: 2})
   }, {
     species: Pokemon(P.Entei, {var: 2})
-  }, {
-    species: Pokemon(P.Lopunny, {var: 1})
-  }, {
-    species: Pokemon(P.Lopunny, {var: 2})
   }],
   /* 6-Star */
   [{
@@ -134,10 +134,6 @@ export const standardBosses: RaidBoss[][] = [
     species: Pokemon(P.Mime_Jr, {var: 1}),
   }, {
     species: Pokemon(P.Munchlax, {var: 1}),
-  }, {
-    species: Pokemon(P.Buneary, {var: 1})
-  }, {
-    species: Pokemon(P.Buneary, {var: 2})
   }],
   /* 8-Star */
   [
