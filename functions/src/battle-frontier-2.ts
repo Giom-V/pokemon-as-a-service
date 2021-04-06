@@ -714,9 +714,8 @@ export function execute(
       }
     }
     if (pkmn.heldItem) {
-      for (const oppo of opponents) {
-        log.push(pkmn.heldItem.onBattleStart(pkmn, oppo, false))
-      }
+      // NOTE: Will hardcoding to index 0 backfire at some point?
+      log.push(pkmn.heldItem.onBattleStart(pkmn, opponents[0], false))
     }
   }
   for (const pkmn of opponents) {
@@ -726,9 +725,7 @@ export function execute(
       }
     }
     if (pkmn.heldItem) {
-      for (const oppo of players) {
-        log.push(pkmn.heldItem.onBattleStart(pkmn, oppo, false))
-      }
+      log.push(pkmn.heldItem.onBattleStart(pkmn, players[0], false))
     }
   }
 
