@@ -295,14 +295,14 @@ export const GLOBAL_QUEST_DATE = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'shinyRegirock',
-  badge: 'potw-377-shiny',
-  boss: 'potw-377-shiny-var1' as P.BadgeId,
-  title: 'Shiny Regirock Raids',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'shinyRegice',
+  badge: 'potw-378-shiny',
+  boss: 'potw-378-shiny-var1' as P.BadgeId,
+  title: 'Shiny Regice Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Regirock raids.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Regice raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Achivement[] = [{

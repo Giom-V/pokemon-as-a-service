@@ -220,9 +220,35 @@ class MyQuests extends PolymerElement {
   }
 
   showDonationsDialog(list) {
+    // Reformat the list to be user-friendly
+    const map = {}
+    let i = 0
+    list.forEach(donation => {
+      const [ldap, value] = donation.split(' - ')
+      if (value > 0) {
+        if (ldap === 'Anonymous') {
+          // Don't group all these together
+          map[`Anonymous ${i}`] = value
+        } else {
+          if (map[ldap]) {
+            map[ldap] += value
+          } else {
+            map[ldap] = value
+          }
+        }
+      }
+    })
+    const details = map.entries()
+      .sort(([_, val1], [__, val2]) => {
+        // Sort from most -> least
+        return val2 - val1
+      })
+      .map(([ldap, value]) => {
+        return `${ldap}: ${value}`
+      }).join('<br>')
     document.getElementById('quest-dialog').open()
     document.getElementById('quest-dialog-head').innerText = 'Donations'
-    document.getElementById('quest-dialog-details').innerHTML = list.join('<br>')
+    document.getElementById('quest-dialog-details').innerHTML = details
   }
 
   generateQuestBadge(quest, complete) {
