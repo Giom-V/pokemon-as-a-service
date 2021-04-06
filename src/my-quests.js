@@ -228,17 +228,17 @@ class MyQuests extends PolymerElement {
       if (value > 0) {
         if (ldap === 'Anonymous') {
           // Don't group all these together
-          map[`Anonymous ${i}`] = value
+          map[`Anonymous ${i}`] = Number(value)
         } else {
           if (map[ldap]) {
-            map[ldap] += value
+            map[ldap] += Number(value)
           } else {
-            map[ldap] = value
+            map[ldap] = Number(value)
           }
         }
       }
     })
-    const details = map.entries()
+    const details = Object.entries(map)
       .sort(([_, val1], [__, val2]) => {
         // Sort from most -> least
         return val2 - val1
