@@ -28,6 +28,10 @@ test('Replace moves in variant', t => {
   const murkrow1 = Pkmn.get(`${P.Murkrow}-var1`)
   // Should replace Wing Attack; and add Heat Wave
   t.deepEqual(murkrow1.move, ['Foul Play', 'Brave Bird', 'Heat Wave'])
+
+  const mamoswine1 = Pkmn.get(`${P.Mamoswine}-var1`)
+  // Should replace third move Ancient Power; and add Stone Edge
+  t.deepEqual(mamoswine1.move, ['Ice Fang', 'Earthquake', 'Stone Edge'])
 })
 
 test('Support moves go into secondary slot', t => {

@@ -50,16 +50,15 @@ export const get = (id: string) => {
           moveArray.push(move)
         } else {
           const moveDetails = MoveTypeMap[move]
-          const oldMove0 = MoveTypeMap[moveArray[0]]
-          const oldMove1 = MoveTypeMap[moveArray[1]]
-          if (oldMove0 && oldMove0.type === moveDetails?.type) {
-            // Replace slot 0
-            moveArray[0] = move
-          } else if (oldMove1 && oldMove1.type === moveDetails?.type) {
-            // Replace slot 1
-            moveArray[1] = move
-          } else {
-            // Append move
+          const oldMoves = moveArray.map(m => MoveTypeMap[m])
+          let replaceSlot = false
+          for (let i = 0; i < oldMoves.length; i++) {
+            if (oldMoves[i].type === moveDetails?.type) {
+              moveArray[i] = move
+              replaceSlot = true
+            }
+          }
+          if (!replaceSlot) {
             moveArray = [...moveArray, move]
           }
         }
