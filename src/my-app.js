@@ -467,7 +467,7 @@ class MyApp extends PolymerElement {
             </li>`
           }
           return `<li><strong>${notify}</strong></li>`
-        })
+        }).join('')
         dialog.querySelector('#notifications-dialog-details').innerHTML =
           `<ul>${notificationsHtml}</ul>`
         dialog.open()
