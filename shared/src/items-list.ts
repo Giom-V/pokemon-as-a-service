@@ -761,7 +761,7 @@ const ITEMS_FERTILIZER: ItemList = {
   honey: {
     label: 'Sweet Honey', category: 'fertilizer',
     description: 'A mulch that triples the chance of mutations',
-    buy: 0, sell: 0,
+    buy: 3, sell: 1,
     battle: false, daycare: false,
   },
   apricorncompost: {
