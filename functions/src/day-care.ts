@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge, IBadge } from './shared/badge';
 import { SHINY_LIST } from './shared/shiny';
-import { BREEDING_CLUB } from './game-config';
+import * as Club from './shared/breeding-club';
 import {SHINY_CHARM} from './shared/quests'
 import { EggGroup, Type } from './shared/pokemon/types';
 import { ItemEntry, ItemEntryAdventureLog } from './items';
@@ -734,7 +734,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
 
     if (!specials.shiny && SHINY_LIST.includes(egg.species)) {
       // BREEDING CLUB SPECIAL - 3x increase to be shiny in public daycare
-      if (!isPrivate && BREEDING_CLUB.includes(egg.species)) {
+      if (!isPrivate && Club.babyProduced.includes(egg.species)) {
         if ((Math.random() / 3) < SHINY_RATE(hiddenItemsFound, isPrivate)) {
           badge.shiny = true
         }

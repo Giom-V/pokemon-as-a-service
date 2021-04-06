@@ -10,10 +10,6 @@ export const MAIL_BADGES = {
   'potw-137': 'Porygon'
 }
 
-export const BREEDING_CLUB = [
-  P.Snorunt
-]
-
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
   tm: 'tm-Charge Beam',
   tr: 'tr-Fake Out',

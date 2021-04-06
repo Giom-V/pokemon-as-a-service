@@ -12,6 +12,7 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import { Badge } from './shared/badge.js';
 import { ITEMS } from './shared/items-list.js'
+import * as Club from './shared/breeding-club'
 
 class DayCare extends PolymerElement {
   static get template() {
@@ -75,7 +76,11 @@ class DayCare extends PolymerElement {
         </p>
         <p>
           The <b>Day Care breeding club</b> currently is accepting
-          <em>Glalie¹</em> and <em>Glalie²</em>.
+          <ul>
+          <template is="dom-repeat" items="{{parents}}">
+            <li><em>{{item}}</em></li>
+          </template>
+          </ul>
         </p>
       </collapsible-card>
 
@@ -175,6 +180,8 @@ class DayCare extends PolymerElement {
         this.elBag.multiple = false
       }
     }
+
+    this.parents = Club.parents.map(badgeId => Badge.toLabel(badgeId))
   }
 
   connectedCallback() {
