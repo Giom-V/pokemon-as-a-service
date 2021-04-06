@@ -41,10 +41,6 @@ export function item(item: ItemId): string {
 }
 
 export function pkmn(poke: BadgeId): string {
-  if (Math.random() < 0.05) {
-    // April Fools lol
-    return '/images/null.png'
-  }
   const sprite = Badge.toSprite(poke)
   return `/images/sprites/pokemon/${sprite}.png`
 }
