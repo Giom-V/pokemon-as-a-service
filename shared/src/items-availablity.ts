@@ -1,7 +1,7 @@
-import { Badge } from "./badge";
+import { Badge, Pokemon } from "./badge";
 import { Location } from "./locations-list";
 import { datastore } from "./pokemon";
-import { PokemonData, PokemonDoc } from "./pokemon/types";
+import { PokemonDoc } from "./pokemon/types";
 import { ItemId } from "./type-item";
 import * as P from './type-pokemon'
 import * as Pkmn from './pokemon'
@@ -101,7 +101,7 @@ const friendshipPokemon: EvolutionMap = {
   }
 }
 
-function getPokemonLevel(level) {
+export function getPokemonLevel(level) {
   return Object.entries(datastore).filter(([key, value]) => {
     if (value.levelAt <= level) {
       return true
@@ -333,13 +333,14 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   dawnstone: {
     filter: [
-      P.Snorunt, P.Kirlia,
+      Pokemon(P.Snorunt, {gender: 'female'}),
+      Pokemon(P.Kirlia, {gender: 'male'}),
     ],
     pokemon: {
-      [P.Snorunt]: {
+      [Pokemon(P.Snorunt, {gender: 'female'})]: {
         badge: P.Froslass
       },
-      [P.Kirlia]: {
+      [Pokemon(P.Kirlia, {gender: 'male'})]: {
         badge: P.Gallade,
       }
     },
@@ -868,7 +869,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   if (!availablity) {
     throw new Error(`Cannot use item ${item} on any target`)
   }
-  if (!Badge.containsExactSpecies(availablity.filter, simple)) {
+  if (Badge.exactSpecies2(availablity.filter, simple)?.length === 0) {
     throw new Error(`Cannot use item ${item} on target ${target}`)
   }
   if (!availablity.usable(simple, currentBadges, hours)) {
