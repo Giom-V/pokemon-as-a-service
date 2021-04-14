@@ -519,11 +519,19 @@ export const Globe: {[locId: string]: Location} = {
   },
   'IN-BLR': {
     label:"Bangalore", region:"Asia", terrain:"Urban",
-    hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Kolkata',
+    hemiLat: 'South', hemiLong: 'East', timezone: 'Asia/Kolkata',
     weatherSpring:{"Rain":0.1,"Cloudy":0.075,"Fog":0.075},
-    weatherSummer:{"Cloudy":0.075,"Rain":0.1,"Fog":0.075},
-    weatherAutumn:{"Cloudy":0.075,"Rain":0.1,"Fog":0.075,"Heat Wave":0.05},
-    weatherWinter:{"Heat Wave":0.15,"Rain":0.05,"Cloudy":0.075,"Thunderstorm":0.1,"Fog":0.075}
+    weatherSummer:{"Cloudy":0.075,"Rain":0.05,"Fog":0.075, 'Heat Wave': 0.025, 'Thunderstorm': 0.1},
+    weatherAutumn:{"Cloudy":0.075,"Rain":0.1,"Fog":0.075,"Heat Wave":0.05, 'Thunderstorm': 0.1},
+    weatherWinter:{"Heat Wave":0.15,"Rain":0.05,"Cloudy":0.075,"Fog":0.075}
+  },
+  'IN-HYD': {
+    label:"Hyderabad", region:"Asia", terrain:"Urban",
+    hemiLat: 'South', hemiLong: 'East', timezone: 'Asia/Kolkata',
+    weatherSpring:{"Rain":0.125,"Cloudy":0.075,"Fog":0.075},
+    weatherSummer:{"Cloudy":0.075,"Rain":0.05,"Fog":0.075, 'Thunderstorm': 0.1, "Heat Wave":0.1},
+    weatherAutumn:{"Cloudy":0.075,"Rain":0.05,"Fog":0.075,"Heat Wave":0.025, 'Thunderstorm': 0.05},
+    weatherWinter:{"Rain":0.1,"Cloudy":0.075,"Fog":0.075}
   },
   'IT-MIL': {
     label:"Milan", region:"North Europe", terrain:"Grasslands",
