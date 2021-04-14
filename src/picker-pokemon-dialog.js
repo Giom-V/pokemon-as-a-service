@@ -344,8 +344,8 @@ class PokemonPickerDialog extends PolymerElement {
   useFilter(filterList) {
     this.filterList = filterList
     this.filterBadges = []
-    this.currentBadges.forEach(badge => {
-      if (filterList.includes(Badge.toSimpleString(badge.key))) {
+    filterList.forEach(badge => {
+      if (Badge.containsExactSpecies(this.currentBadges, badge)) {
         this.filterBadges.push(badge)
       }
     })
