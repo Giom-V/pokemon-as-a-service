@@ -15,6 +15,7 @@ export const datastore: PokemonData = {
 
 export const get = (id: string) => {
   const badge = Badge.toBadge(id.trim())
+  id = id.replace(/-var\d/, '') // Remove variant in ID
   const simpleId = Badge.toSimpleString(id.trim())
   const lookupId = `${simpleId}-${badge.form}`
   const baseDoc = (() => {
