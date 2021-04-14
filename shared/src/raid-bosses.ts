@@ -210,64 +210,64 @@ export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
 // 2-4*
 export const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
   Bay: [{
-    species: Pokemon(P.Bibarel, {var: 1})
+    species: Pokemon(P.Lanturn, {var: 2})
   }, {
-    species: Pokemon(P.Floatzel, {var: 1})
+    species: Pokemon(P.Tentacruel, {var: 2})
   }],
   Beach: [{
-    species: Pokemon(P.Gastrodon, {var: 1, form: 'westsea'})
+    species: Pokemon(P.Mantine, {var: 2})
   }, {
-    species: Pokemon(P.Gastrodon, {var: 1, form: 'eastsea'})
+    species: Pokemon(P.Kingler, {var: 1})
   }],
   Mountain: [{
-    species: Pokemon(P.Crobat, {var: 1})
+    species: Pokemon(P.Aggron, {var: 2})
   }, {
-    species: Pokemon(P.Nosepass, {var: 2})
+    species: Pokemon(P.Steelix, {var: 2})
   }],
   Tropical: [{
-    species: Pokemon(P.Cherrim, {var: 1, form: 'sunshine'})
+    species: Pokemon(P.Cloyster, {var: 2})
   }, {
-    species: Pokemon(P.Ninetales, {var: 2})
+    species: Pokemon(P.Magmar, {var: 2})
   }],
   Rural: [{
-    species: Pokemon(P.Dusknoir, {var: 1})
+    species: Pokemon(P.Manectric, {var: 1})
   }, {
-    species: Pokemon(P.Skuntank, {var: 1})
+    species: Pokemon(P.Umbreon, {var: 1})
   }],
   Desert: [{
-    species: Pokemon(P.Hippowdon, {var: 1})
+    species: Pokemon(P.Skarmory, {var: 2})
   }, {
-    species: Pokemon(P.Wormadam, {var: 1, form: 'sandy'})
+    species: Pokemon(P.Ninjask, {var: 2})
   }],
   Grasslands: [{
-    species: Pokemon(P.Lopunny, {var: 1})
+    species: Pokemon(P.Hariyama, {var: 1})
   }, {
-    species: Pokemon(P.Dunsparce, {var: 1})
+    species: Pokemon(P.Sneasel, {var: 1})
   }],
   Gardens: [{
-    species: Pokemon(P.Wormadam, {var: 1, form: 'plant'})
+    species: Pokemon(P.Kirlia, {var: 2})
   }, {
-    species: Pokemon(P.Mawile, {var: 1})
+    species: Pokemon(P.Vespiquen, {var: 1})
   }],
   Forest: [{
-    species: Pokemon(P.Forretress, {var: 1})
+    species: Pokemon(P.Pachirisu, {var: 1})
   }, {
-    species: Pokemon(P.Aipom, {var: 1})
+    species: Pokemon(P.Murkrow, {var: 2})
   }],
   Urban: [{
-    species: Pokemon(P.Purugly, {var: 1})
+    species: Pokemon(P.Electabuzz, {var: 2})
   }, {
-    species: Pokemon(P.Wormadam, {var: 1, form: 'trash'})
+    species: Pokemon(P.Electrode, {var: 2})
   }],
   Rainforest: [{
-    species: Pokemon(P.Carnivine, {var: 1})
+    species: Pokemon(P.Parasect, {var: 2})
   }, {
-    species: Pokemon(P.Chatot, {var: 1})
+    species: Pokemon(P.Beedrill, {var: 2})
   }],
   Oceanic: [{
-    species: Pokemon(P.Milotic, {var: 1})
+    species: Pokemon(P.Golduck, {var: 1})
   }, {
-    species: Pokemon(P.Seaking, {var: 1})
+    species: Pokemon(P.Dewgong, {var: 1})
   }]
 }
 
