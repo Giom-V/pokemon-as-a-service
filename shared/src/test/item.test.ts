@@ -1,6 +1,6 @@
 import test from 'ava'
 import { Badge, Pokemon } from '../badge'
-import { EvolutionEntry, EvolutionEntryFunction, ItemAvailability, useItem, UseItemOutput } from '../items-availablity'
+import { EvolutionEntry, EvolutionEntryFunction, ItemAvailability, useItem, getPokemonLevel } from '../items-availablity'
 import * as P from '../type-pokemon'
 import * as Pkmn from '../pokemon'
 import { Globe } from '../locations-list'
@@ -310,4 +310,40 @@ test('Burmy evolution', t => {
     index: 3,
     output: Pokemon(P.Wormadam_Trash, {form: 'trash', gender: 'female'}),
   })
+})
+
+test('Combee evo', t => {
+  const currentBadges: P.BadgeId[] = [
+    Pokemon(P.Combee, {gender: 'female'}),
+    Pokemon(P.Combee, {gender: 'male'}),
+  ]
+  const hours = 1
+  const location = Globe['US-MTV']
+  const items = {
+    pokeball: 1
+  } as Record<ItemId, number>
+
+  t.deepEqual(useItem({
+    target: Pokemon(P.Combee, {gender: 'female'}),
+    item: 'rarecandy',
+    hours, location, currentBadges, items,
+  }), {
+    consumedItem: true,
+    index: 0,
+    output: Pokemon(P.Vespiquen, {gender: 'female'}),
+  })
+
+  t.throws(() => {
+    useItem({
+      target: Pokemon(P.Combee, {gender: 'male'}),
+      item: 'rarecandy',
+      hours, location, currentBadges, items,
+    })
+  })
+})
+
+test('getPokemonLevel', t => {
+  const twenty = getPokemonLevel(50)
+  t.false(twenty.includes(Pokemon(P.Combee, {})))
+  t.true(twenty.includes(Pokemon(P.Combee, {gender: 'female'})))
 })

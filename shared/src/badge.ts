@@ -140,8 +140,56 @@ export class Badge implements IBadge {
     return -1
   }
 
+  /**
+   * Prefers exact searches but will be fuzzy
+   * @param badgeList Player collection of Pokemon
+   * @param speciesString Species to match
+   * @returns List of indices
+   */
   static exactSpecies(badgeList: string[], speciesString: string): number[] {
-    // Prefers exact searches but will be fuzzy
+    let count = []
+    const species = Badge.toBadge(speciesString)
+    badgeList.forEach((badgeString, index) => {
+      const badge = Badge.toBadge(badgeString)
+      if (species.form.length > 0 && species.form !== badge.form) {
+        return
+      }
+      if (species.variant !== undefined && species.variant !== badge.variant) {
+        return
+      }
+      if (species.gender !== '' && species.gender !== badge.gender) {
+        return
+      }
+      if (species.id === badge.id && species.shiny === badge.shiny) {
+        if (species.gender === badge.gender) {
+          count.push(index)
+          return
+        }
+        if (species.gender === '') {
+          count.push(index)
+          return
+        }
+      }
+      if (speciesString === Badge.toSimpleString(badgeString)) {
+        count.push(index)
+        return
+      }
+      if (speciesString === badgeString) {
+        count.push(index)
+        return
+      }
+    })
+    return count
+  }
+
+  /**
+   * Basically the same but without gender.
+   * FIXME: AAAHHH there are too many similar functions
+   * @param badgeList
+   * @param speciesString 
+   * @returns 
+   */
+  static exactSpecies2(badgeList: string[], speciesString: string): number[] {
     let count = []
     const species = Badge.toBadge(speciesString)
     badgeList.forEach((badgeString, index) => {
@@ -154,7 +202,6 @@ export class Badge implements IBadge {
       }
       if (species.id === badge.id && species.shiny === badge.shiny) {
         count.push(index)
-        return
       }
       if (speciesString === Badge.toSimpleString(badgeString)) {
         count.push(index)

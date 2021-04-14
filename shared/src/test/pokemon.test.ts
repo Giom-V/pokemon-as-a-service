@@ -66,3 +66,15 @@ test('Burmy getter', t => {
   const burmyFemale = Pkmn.get(Pokemon(P.Burmy, {gender: 'female', form: 'sandy'}))
   t.is(burmyFemale.levelTo, Pokemon(P.Wormadam_Sandy, {form: 'sandy'}))
 })
+
+test('Combee', t => {
+  const combeeMale = Pkmn.get(Pokemon(P.Combee, {gender: 'male'}))
+  t.falsy(combeeMale.levelTo)
+
+  const combeeFemale = Pkmn.get(Pokemon(P.Combee, {gender: 'female'}))
+  t.is(combeeFemale.levelTo, 'potw-416')
+
+
+  const combeeFemale1 = Pkmn.get(Pokemon(P.Combee, {gender: 'female', var: 1}))
+  t.is(combeeFemale1.levelTo, 'potw-416')
+})
