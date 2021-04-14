@@ -240,6 +240,13 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_RSE,
   hint: ['Something shining is coming from the peak of a mountain.']
 }, {
+  docId: L.HEATRAN,
+  quest: L.captureHeatran,
+  badge: 'potw-485',
+  title: 'A Stark Eruption',
+  gate: CATCH_CHARM_RSE,
+  hint: ['Something is happening on Stark Mountain.']
+}, {
   docId: L.DARKRAI,
   quest: L.captureDarkrai,
   badge: 'potw-491',

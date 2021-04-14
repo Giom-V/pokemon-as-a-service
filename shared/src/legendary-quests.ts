@@ -746,7 +746,7 @@ export const captureRegigias: LegendaryQuest = {
 export const captureHeatran: LegendaryQuest = {
   hints: [{
     completed: (r) => r.location.forecast === 'Heat Wave',
-    msg: 'There is a volcano that seems to grow more active in the heat.'
+    msg: 'There is a volcano that seems to grow more active in the intense heat.'
   }, {
     completed: requireItem('tr-Rock Polish'),
     msg: 'Rocks are falling quickly down the mountain. As they roll, they become smoother.'
