@@ -1057,7 +1057,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
 
   const prizesMap = {}
   const claimUsers = []
-  if (result.result === 1) {
+  if (result.result === 1 && !raidBattleSettings[raid.rating].mandateClaim) {
     // Award Prizes
     // Run in sequence as there seems to be a larger issue happening when this
     // runs in parallel. The function seems to just stop and timeout.
@@ -1073,6 +1073,15 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
         )
         claimUsers.push(userId)
       }
+    }
+    console.log(`${raidId} - Prizes Map: ${prizesMap}`)
+  } else if (raid.result === 1 && raidBattleSettings[raid.rating].mandateClaim) {
+    // Award Prizes (later). Run in sequence.
+    for (const userId of playerIds) {
+      prizesMap[userId].unshift(
+        'Prize allocation failed: Claim is mandatory'
+      )
+      claimUsers.push(userId)
     }
     console.log(`${raidId} - Prizes Map: ${prizesMap}`)
   }

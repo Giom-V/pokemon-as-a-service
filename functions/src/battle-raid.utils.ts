@@ -32,6 +32,10 @@ export interface RaidBattleSetting {
    * List of potential prizes that you may get from winning.
    */
   prizes: ItemId[]
+  /**
+   * If true, players must manually claim prizes after raid.
+   */
+  mandateClaim: boolean
 }
 
 export const raidBattleSettings: RaidBattleSetting[] = [
@@ -46,6 +50,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     wishes: 0,
     cost: 0,
     prizes: potentialPrizes[0],
+    mandateClaim: false,
   },
   // 1-Star
   {
@@ -95,6 +100,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     wishes: 1,
     cost: 1,
     prizes: potentialPrizes[1],
+    mandateClaim: false,
   },
   // 2-Star
   {
@@ -150,6 +156,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     wishes: 2,
     cost: 1,
     prizes: potentialPrizes[2],
+    mandateClaim: false,
   },
   // 3-Star
   {
@@ -212,6 +219,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     wishes: 3,
     cost: 2,
     prizes: potentialPrizes[3],
+    mandateClaim: false,
   },
   // 4-Star
   {
@@ -274,6 +282,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     wishes: 4,
     cost: 2,
     prizes: potentialPrizes[4],
+    mandateClaim: false,
   },
   // 5-Star
   {
@@ -337,6 +346,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     wishes: 5,
     cost: 3,
     prizes: potentialPrizes[5],
+    mandateClaim: false,
   },
   // 6-Star
   {
@@ -400,6 +410,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     wishes: 5,
     cost: 3,
     prizes: potentialPrizes[6],
+    mandateClaim: false,
   },
   // 7-Star (Tiny Raids)
   {
@@ -461,6 +472,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     wishes: 2,
     cost: 2,
     prizes: potentialPrizes[7],
+    mandateClaim: true,
   },
   // 8-Star (Expert Raids)
   {
@@ -528,6 +540,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     wishes: 2,
     cost: 2,
     prizes: potentialPrizes[8],
+    mandateClaim: true,
   },
 ]
 
