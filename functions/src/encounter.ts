@@ -268,9 +268,9 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
   list.push(...addIf(P.Spheal, {gate: CATCH_CHARM_GSC, terrain: 'Beach'}, p))
 
   // Sinnoh
-  list.push(...addIf(P.Turtwig, {gate: CATCH_CHARM_RSE, other: location.mossyRock}, p))
-  list.push(...addIf(P.Chimchar, {gate: CATCH_CHARM_RSE, other: location.magneticField}, p))
-  list.push(...addIf(P.Piplup, {gate: CATCH_CHARM_RSE, other: location.icyRock}, p))
+  list.push(...addIf(P.Turtwig, {gate: CATCH_CHARM_RSE, other: location.mossyRock === true}, p))
+  list.push(...addIf(P.Chimchar, {gate: CATCH_CHARM_RSE, other: location.magneticField === true}, p))
+  list.push(...addIf(P.Piplup, {gate: CATCH_CHARM_RSE, other: location.icyRock === true}, p))
   list.push(...addIf(P.Bidoof, {gate: CATCH_CHARM_RSE, terrain: 'Forest'}, p))
   list.push(...addIf(P.Kricketot, {gate: CATCH_CHARM_RSE, terrain: 'Grasslands'}, p))
   list.push(...addIf(P.Shinx, {gate: CATCH_CHARM_RSE, weather: 'Thunderstorm'}, p))
@@ -437,9 +437,9 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
   list.push(...addIf(P.Beldum, {gate: CATCH_CHARM_GSC, weather: 'Thunderstorm'}, p))
 
   // Sinnoh
-  list.push(...addIf(P.Grotle, {gate: CATCH_CHARM_RSE, other: location.mossyRock}, p))
-  list.push(...addIf(P.Monferno, {gate: CATCH_CHARM_RSE, other: location.magneticField}, p))
-  list.push(...addIf(P.Prinplup, {gate: CATCH_CHARM_RSE, other: location.icyRock}, p))
+  list.push(...addIf(P.Grotle, {gate: CATCH_CHARM_RSE, other: location.mossyRock === true}, p))
+  list.push(...addIf(P.Monferno, {gate: CATCH_CHARM_RSE, other: location.magneticField === true}, p))
+  list.push(...addIf(P.Prinplup, {gate: CATCH_CHARM_RSE, other: location.icyRock === true}, p))
   list.push(...addIf(P.Bibarel, {gate: CATCH_CHARM_RSE, terrain: 'Forest'}, p))
   list.push(...addIf(P.Luxio, {gate: CATCH_CHARM_RSE, weather: 'Thunderstorm'}, p))
   list.push(...addIf(Pokemon(P.Shellos, {form: 'eastsea'}), {gate: CATCH_CHARM_RSE, weather: 'Rain', other: location.hemiLong === 'East'}, p))
@@ -565,9 +565,9 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
   list.push(...addIf(P.Metang, {gate: CATCH_CHARM_GSC, weather: 'Thunderstorm'}, p))
 
   // Sinnoh
-  list.push(...addIf(P.Torterra, {gate: CATCH_CHARM_RSE, other: location.mossyRock}, p))
-  list.push(...addIf(P.Infernape, {gate: CATCH_CHARM_RSE, other: location.magneticField}, p))
-  list.push(...addIf(P.Empoleon, {gate: CATCH_CHARM_RSE, other: location.icyRock}, p))
+  list.push(...addIf(P.Torterra, {gate: CATCH_CHARM_RSE, other: location.mossyRock === true}, p))
+  list.push(...addIf(P.Infernape, {gate: CATCH_CHARM_RSE, other: location.magneticField === true}, p))
+  list.push(...addIf(P.Empoleon, {gate: CATCH_CHARM_RSE, other: location.icyRock === true}, p))
   list.push(...addIf(P.Luxray, {gate: CATCH_CHARM_RSE, weather: 'Thunderstorm'}, p))
   list.push(...addIf(Pokemon(P.Cherrim, {form: 'overcast'}), {gate: CATCH_CHARM_RSE, weather: 'Cloudy'}, p))
   list.push(...addIf(Pokemon(P.Cherrim, {form: 'sunshine'}), {gate: CATCH_CHARM_RSE, weather: 'Heat Wave'}, p))
