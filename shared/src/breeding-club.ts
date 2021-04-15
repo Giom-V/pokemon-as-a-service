@@ -7,10 +7,10 @@ import { Pokemon } from './badge'
 import * as P from './type-pokemon'
 
 export const babyProduced = [
-  P.Snorunt
+  P.Poliwag, P.Wingull
 ]
 
 export const parents = [
-  Pokemon(P.Glalie, {var: 1}),
-  Pokemon(P.Glalie, {var: 2}),
+  Pokemon(P.Poliwrath, {var: 1}),
+  Pokemon(P.Pelipper, {var: 1}),
 ]
