@@ -42,6 +42,10 @@ export interface PokemonDoc {
    */
   forms?: PokemonForm[]
   /**
+   * Other valid forms this may have but cannot breed. Used for syncing badges.
+   */
+  syncableForms?: PokemonForm[]
+  /**
    * Optional list of genders. Randomly selected. Ratios can be specified
    * by setting more of one gender than the other.
    */

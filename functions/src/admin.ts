@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { SHINY_LIST_ALL } from './shared/shiny';
 import { GROUP_BADGE_ID, MAIL_BADGES } from './game-config';
-import { SHINY_CHARM, } from './shared/quests'
+import { LEGENDARY_ITEM_QUESTS, SHINY_CHARM, } from './shared/quests'
 import * as L from './shared/legendary-quests'
 import { UserDoc } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
@@ -55,45 +55,12 @@ async function listMajors(auth) {
   const timestamp = new Date();
 
   const validBadges = [
-    'potw-201-a',
-    'potw-201-b',
-    'potw-201-c',
-    'potw-201-d',
-    'potw-201-e',
-    'potw-201-f',
-    'potw-201-g',
-    'potw-201-h',
-    'potw-201-i',
-    'potw-201-j',
-    'potw-201-k',
-    'potw-201-l',
-    'potw-201-m',
-    'potw-201-n',
-    'potw-201-o',
-    'potw-201-p',
-    'potw-201-q',
-    'potw-201-r',
-    'potw-201-s',
-    'potw-201-t',
-    'potw-201-u',
-    'potw-201-v',
-    'potw-201-w',
-    'potw-201-x',
-    'potw-201-y',
-    'potw-201-z',
-    'potw-201-%3F',
-    'potw-201-%3F-shiny',
-    'potw-201-!',
-    'potw-327-a',
-    'potw-327-b',
-    'potw-327-c',
-    'potw-327-d',
-    'potw-351-sunny',
-    'potw-351-rainy',
-    'potw-351-snowy',
-    'potw-386-attack',
-    'potw-386-defense',
-    'potw-386-speed',
+    ...Object.values(datastore)
+      .filter(value => value.syncableForms)
+      .map(value => value.syncableForms),
+    ...Object.values(datastore)
+      .filter(value => value.forms)
+      .map(value => value.forms),
     P.Spiritomb,
     ...SHINY_LIST_ALL.map(simple => `${simple}-shiny`)
   ]
@@ -480,23 +447,11 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async 
 })
 
 // Run the first day of each month
-const legendarySpeciesKeyMap: {[key in P.BadgeId]?: string} = {
-  [P.Mewtwo]: L.MEWTWO,
-  [P.Mew]: L.MEW,
-  [P.Lugia]: L.LUGIA,
-  [P.Ho_Oh]: L.HO_OH,
-  [P.Celebi]: L.GS_BALL,
-  [P.Kyogre]: L.KYOGRE,
-  [P.Groudon]: L.GROUDON,
-  [P.Regirock]: L.REGIROCK,
-  [P.Regice]: L.REGICE,
-  [P.Registeel]: L.REGISTEEL,
-  [P.Rayquaza]: L.RAYQUAZA,
-  [P.Jirachi]: L.JIRACHI,
-  [P.Deoxys]: L.DEOXYS,
-  [P.Deoxys_Attack]: L.DEOXYS_ATK,
-  [P.Deoxys_Defense]: L.DEOXYS_DEF,
-  [P.Deoxys_Speed]: L.DEOXYS_SPE,
+const legendarySpeciesKeyMap: {[key in P.BadgeId]?: string} = {}
+for (const q of LEGENDARY_ITEM_QUESTS) {
+  if (q.recyclable) {
+    legendarySpeciesKeyMap[q.encounter] = q.docId
+  }
 }
 
 const adminRecycleLegendariesCron = {
@@ -565,6 +520,7 @@ exports.admin_shiny_charm_cron = functions.pubsub.schedule('0 3 * * 5').onRun(as
 // Run every Wednesday
 import {ITEMS} from './shared/items-list'
 import { RuntimeOptions } from 'firebase-functions';
+import { datastore } from './shared/pokemon';
 const adminForbesCronRuntime = {
   timeoutSeconds: 60,
   memory: '1GB'

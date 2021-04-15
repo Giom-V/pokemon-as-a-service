@@ -1,4 +1,4 @@
-import { Badge } from "./badge"
+import { Badge, Pokemon } from "./badge"
 import * as P from './type-pokemon'
 import { LegendaryQuest } from "./legendary-quests"
 import * as L from "./legendary-quests"
@@ -21,6 +21,8 @@ export interface Quest {
   badge: string
   title: string
   hint: string[]
+  encounter?: P.BadgeId,
+  recyclable?: boolean
   quest?: LegendaryQuest
   gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
     'Xv1vMdFBFFqitJNgmPrU' | 'vJHZReab8dpsCgz6ixJy'
@@ -80,12 +82,16 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   title: 'Cinnabar Island Journals',
   hint: ['There are lost pages from an old journal. Can they all be recovered?'],
   quest: L.Mewtwo,
+  encounter: P.Mewtwo,
+  recyclable: true,
 }, {
   docId: L.MEW,
   badge: 'potw-encounter-truck',
   title: 'Mysterious Truck',
   hint: ['Is something underneath the truck? May need to push it out of the way.'],
   quest: L.Mew,
+  encounter: P.Mew,
+  recyclable: true,
 }, {
   docId: CLEAR_BELL,
   badge: 'potw-item-clearbell',
@@ -98,168 +104,213 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   badge: 'potw-130',
   title: 'The beast in the Lake of Rage',
   gate: CATCH_CHARM_RBY,
-  hint: [`Something is stirring in the lake.`]
+  hint: [`Something is stirring in the lake.`],
+  encounter: Pokemon(P.Gyarados, {shiny: true}),
 }, {
   docId: L.LUGIA,
   quest: L.captureLugia,
   badge: 'potw-item-silverwing',
   title: 'The Pristine Silver Wing',
   gate: CATCH_CHARM_RBY,
-  hint: ['It has been said that a mysterious creature will present itself to strong trainers holding the wing.']
+  hint: ['It has been said that a mysterious creature will present itself to strong trainers holding the wing.'],
+  encounter: P.Lugia,
+  recyclable: true,
 }, {
   docId: L.HO_OH,
   quest: L.captureHoOh,
   badge: 'potw-item-rainbowwing',
   title: 'The Brilliant Rainbow Wing',
   gate: CATCH_CHARM_RBY,
-  hint: ['Myths state that a strong creature will show itself to trainers who are strong while holding the wing.']
+  hint: ['Myths state that a strong creature will show itself to trainers who are strong while holding the wing.'],
+  encounter: P.Ho_Oh,
+  recyclable: true,
 }, {
   docId: L.GS_BALL,
   quest: L.captureCelebi,
   badge: 'potw-item-gsball',
   title: 'The Foresty Shrine',
   gate: CATCH_CHARM_RBY,
-  hint: ['You want to build a small wooden shrine in the woods. You will need to collect some materials.']
+  hint: ['You want to build a small wooden shrine in the woods. You will need to collect some materials.'],
+  encounter: P.Celebi,
+  recyclable: true,
 }, {
   docId: L.GROUDON,
   quest: L.captureGroudon,
   badge: 'potw-item-redorb',
   title: 'The Mystery of the Red Orb',
   gate: CATCH_CHARM_GSC,
-  hint: ['A trainer may give you a Red Orb if you prove yourself. What does it do?']
+  hint: ['A trainer may give you a Red Orb if you prove yourself. What does it do?'],
+  encounter: P.Groudon,
+  recyclable: true,
 }, {
   docId: L.KYOGRE,
   quest: L.captureKyogre,
   badge: 'potw-item-blueorb',
   title: 'The Legend of the Blue Orb',
   gate: CATCH_CHARM_GSC,
-  hint: ['A trainer may give you a Blue Orb if you prove yourself. What does it do?']
+  hint: ['A trainer may give you a Blue Orb if you prove yourself. What does it do?'],
+  encounter: P.Kyogre,
+  recyclable: true,
 }, {
   docId: L.REGIROCK,
   quest: L.captureRegirock,
   badge: 'potw-encounter-regir',
   title: 'Rocky Cavern',
   gate: CATCH_CHARM_GSC,
-  hint: ['A rocky cavern is rumored to appear in the midst of a sandstorm.']
+  hint: ['A rocky cavern is rumored to appear in the midst of a sandstorm.'],
+  encounter: P.Regirock,
+  recyclable: true,
 }, {
   docId: L.REGICE,
   quest: L.captureRegice,
   badge: 'potw-encounter-regii',
   title: 'Icy Cavern',
   gate: CATCH_CHARM_GSC,
-  hint: ['The mirage of an ice cave is said to show up in the snow.']
+  hint: ['The mirage of an ice cave is said to show up in the snow.'],
+  encounter: P.Regice,
+  recyclable: true,
 }, {
   docId: L.REGISTEEL,
   quest: L.captureRegisteel,
   badge: 'potw-encounter-regis',
   title: 'Iron Cavern',
   gate: CATCH_CHARM_GSC,
-  hint: ['Intimidating bolts of lightning are said to strike a cave made of metal.']
+  hint: ['Intimidating bolts of lightning are said to strike a cave made of metal.'],
+  encounter: P.Registeel,
+  recyclable: true,
 }, {
   docId: L.RAYQUAZA,
   quest: L.captureRayquaza,
   badge: 'potw-encounter-skypillar',
   title: 'Entering Sky Pillar',
   gate: CATCH_CHARM_GSC,
-  hint: ['There is a pillar that appears to touch the sky while in the middle of the ocean. Who built it?']
+  hint: ['There is a pillar that appears to touch the sky while in the middle of the ocean. Who built it?'],
+  encounter: P.Rayquaza,
+  recyclable: true,
 }, {
   docId: L.JIRACHI,
   quest: L.captureJirachi,
   badge: 'potw-encounter-wish',
   title: 'Wishing Star',
   gate: CATCH_CHARM_GSC,
-  hint: ['Professor Birch has spoken about shooting stars at night and a comet that comes once a millennium!']
+  hint: ['Professor Birch has spoken about shooting stars at night and a comet that comes once a millennium!'],
+  encounter: P.Jirachi,
+  recyclable: true,
 }, {
   docId: L.DEOXYS,
   quest: L.captureDeoxys,
   badge: 'potw-encounter-meteorite',
   title: 'A strange lifeform',
   gate: CATCH_CHARM_GSC,
-  hint: ['A strange lifeform has been identified in the middle of a meteorite from outer space!']
+  hint: ['A strange lifeform has been identified in the middle of a meteorite from outer space!'],
+  encounter: P.Deoxys,
+  recyclable: true,
 }, {
   docId: L.DEOXYS_ATK,
   quest: L.captureDeoxysAtk,
   badge: 'potw-encounter-meteorite',
   title: 'The strange lifeform attacks!',
   gate: L.DEOXYS,
-  hint: ['The strange lifeform is growing to an intimidating size!']
+  hint: ['The strange lifeform is growing to an intimidating size!'],
+  encounter: P.Deoxys_Attack,
+  recyclable: true,
 }, {
   docId: L.DEOXYS_DEF,
   quest: L.captureDeoxysDef,
   badge: 'potw-encounter-meteorite',
   title: 'The strange lifeform protects!',
   gate: L.DEOXYS,
-  hint: ['Attempts to subdue the lifeform are being nullified with its shielding!']
+  hint: ['Attempts to subdue the lifeform are being nullified with its shielding!'],
+  encounter: P.Deoxys_Defense,
+  recyclable: true,
 }, {
   docId: L.DEOXYS_SPE,
   quest: L.captureDeoxysSpe,
   badge: 'potw-encounter-meteorite',
   title: 'The strange lifeform vanishes!',
   gate: L.DEOXYS,
-  hint: ['During the encounter with the lifeform, it has quickly vanished into the unknown!']
+  hint: ['During the encounter with the lifeform, it has quickly vanished into the unknown!'],
+  encounter: P.Deoxys_Speed,
+  recyclable: true,
 }, {
   docId: L.SPIRITOMB,
   quest: L.captureSpiritomb,
   badge: 'potw-item-oddkeystone',
   title: 'The eerie voice',
   gate: CATCH_CHARM_RSE,
-  hint: ['An eerie voice calls out to you at night.']
+  hint: ['An eerie voice calls out to you at night.'],
+  encounter: P.Spiritomb,
 }, {
   docId: L.CRESSELIA,
   quest: L.captureCresselia,
   badge: 'potw-488',
   title: 'The nightlight',
   gate: CATCH_CHARM_RSE,
-  hint: ['Something bright shines in the midst of night.']
+  hint: ['Something bright shines in the midst of night.'],
+  encounter: P.Cresselia,
+  recyclable: true,
 }, {
   docId: L.AZELF,
   quest: L.captureAzelf,
   badge: 'potw-item-lureball',
   title: 'Lake Valor Mystery',
   gate: CATCH_CHARM_RSE,
-  hint: ['What is hiding at the lake?']
+  hint: ['What is hiding at the lake?'],
+  encounter: P.Azelf,
+  recyclable: true,
 }, {
   docId: L.UXIE,
   quest: L.captureUxie,
   badge: 'potw-item-luxuryball',
   title: 'Lake Acuity Myst',
   gate: CATCH_CHARM_RSE,
-  hint: ['What is lurking near the lake?']
+  hint: ['What is lurking near the lake?'],
+  encounter: P.Uxie,
+  recyclable: true,
 }, {
   docId: L.DIALGA,
   quest: L.captureDialga,
   badge: 'potw-item-adamantorb',
   title: 'Brilliant Diamond',
   gate: CATCH_CHARM_RSE,
-  hint: ['Something brilliant shines from the top of a mountain.']
+  hint: ['Something brilliant shines from the top of a mountain.'],
+  encounter: P.Dialga,
+  recyclable: true,
 }, {
   docId: L.PALKIA,
   quest: L.capturePalkia,
   badge: 'potw-item-lustrousorb',
   title: 'Shining Pearl',
   gate: CATCH_CHARM_RSE,
-  hint: ['Something shining is coming from the peak of a mountain.']
+  hint: ['Something shining is coming from the peak of a mountain.'],
+  encounter: P.Palkia,
+  recyclable: true,
 }, {
   docId: L.HEATRAN,
   quest: L.captureHeatran,
   badge: 'potw-485',
   title: 'A Stark Eruption',
   gate: CATCH_CHARM_RSE,
-  hint: ['Something is happening on Stark Mountain.']
+  hint: ['Something is happening on Stark Mountain.'],
+  encounter: P.Heatran,
+  recyclable: true,
 }, {
   docId: L.DARKRAI,
   quest: L.captureDarkrai,
   badge: 'potw-491',
   title: 'The nightmare',
   gate: CATCH_CHARM_RSE,
-  hint: ['You awake in the middle of the night in a cold sweat.']
+  hint: ['You awake in the middle of the night in a cold sweat.'],
+  recyclable: true,
 }, {
   docId: L.MANAPHY,
   quest: L.captureManaphy,
   badge: 'potw-encounter-manaphy',
   title: 'The ocean lays an egg',
   gate: CATCH_CHARM_RSE,
-  hint: ['You have encountered an egg on the beach.']
+  hint: ['You have encountered an egg on the beach.'],
+  encounter: P.Manaphy,
+  recyclable: true,
 }]
 
 const CATCH_QUESTS: PokedexQuest[] = [{

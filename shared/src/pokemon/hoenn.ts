@@ -2904,6 +2904,7 @@ export const hoenn: PokemonData = {
   },
   'potw-351': {
     species: 'Castform',
+    syncableForms: ['sunny', 'rainy', 'snowy'],
     type1: 'Normal',
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
     eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
@@ -4024,6 +4025,7 @@ export const hoenn: PokemonData = {
   },
   'potw-386': {
     species: 'Deoxys',
+    syncableForms: ['attack', 'defense', 'speed'],
     type1: 'Psychic',
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 150, defense: 50, spAttack: 150, spDefense: 50, speed: 150,

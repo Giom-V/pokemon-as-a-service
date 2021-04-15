@@ -1,3 +1,4 @@
+import { PokemonForm } from "../badge";
 import { PokemonData } from "./types";
 
 export const johto: PokemonData = {
@@ -1544,6 +1545,9 @@ export const johto: PokemonData = {
     "speed": 48,
     "move": "Hidden Power",
     moveTMs: [],
+    syncableForms: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k',
+      'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
+      '!', '%3F' as PokemonForm, '%3F-shiny' as PokemonForm]
   },
   "potw-202": {
     "move": "Mirror Coat",
