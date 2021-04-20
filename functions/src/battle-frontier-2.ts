@@ -1367,7 +1367,7 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
     console.log('Top Pkmn', topPokemon)
 
     for (let i = 0; i < topPokemon.length; i++) {
-      const {species} = Pkmn.get(topPokemon[i])
+      const species = Badge.toLabel(topPokemon[i])
       topPokemon[i] = species
     }
 
@@ -1412,6 +1412,7 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
     const recordWins = new Map()
     const recordRatio = new Map()
 
+    // Sort map by value
     recordWins[Symbol.iterator] = function* () {
       yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
     }
