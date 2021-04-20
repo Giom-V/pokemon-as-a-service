@@ -66,6 +66,10 @@ class MyPokemonDuplicates extends PolymerElement {
         if (shinies.length) {
           mainText += `<br>And <b>${shinies.length.toLocaleString()} shiny Pokémon</b>`
         }
+        const shinyVars = select.filter(badge => badge.includes('shiny') && badge.includes('-var'))
+        if (shinyVars.length) {
+          mainText += `<br>And <b>${shinyVars.length.toLocaleString()} shiny variant Pokémon</b>`
+        }
         return mainText
       })()
     }
