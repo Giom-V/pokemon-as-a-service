@@ -4216,7 +4216,8 @@ export const kanto: PokemonData = {
     "move": "Tackle",
     moveTMs: [],
     novelMoves: [[],
-      ['Hydro Pump']
+      ['Hydro Pump'],
+      ['Fly'], // TODO Bounce
     ],
     "spDefense": 20,
     "spAttack": 15,
@@ -4440,7 +4441,8 @@ export const kanto: PokemonData = {
       'Agility', 'Sunny Day', 'Rain Dance', 'Reflect',
     ],
     novelMoves: [[],
-      ['Ice Beam']
+      ['Ice Beam'],
+      ['Psyshock', 'Thunder Wave'],
     ],
     "spAttack": 85,
     "spDefense": 75,

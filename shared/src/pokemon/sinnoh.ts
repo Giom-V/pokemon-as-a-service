@@ -1897,7 +1897,8 @@ export const sinnoh: PokemonData = {
       'Switcheroo', 'Swift', 'Defense Curl',
     ],
     novelMoves: [[],
-      ['Ice Beam']
+      ['Ice Beam'],
+      ['Psyshock', 'Thunder', 'Embargo'],
     ],
   },
   'potw-475': {
@@ -1992,7 +1993,10 @@ export const sinnoh: PokemonData = {
       'Light Screen', 'Reflect', 'Rain Dance', 'Sunny Day', 'Will-O-Wisp',
       'Swift', 'Thunderbolt', 'Shadow Ball', 'Hyper Voice', 'Dark Pulse',
       'Nasty Plot',
-    ]
+    ],
+    novelMoves: [[],
+      ['Hex', 'Dark Pulse', 'Switcheroo'],
+    ],
   },
   'potw-479-fan': {
     species: 'Rotom',
@@ -2007,7 +2011,10 @@ export const sinnoh: PokemonData = {
       'Light Screen', 'Reflect', 'Rain Dance', 'Sunny Day', 'Will-O-Wisp',
       'Swift', 'Thunderbolt', 'Shadow Ball', 'Hyper Voice', 'Dark Pulse',
       'Nasty Plot',
-    ]
+    ],
+    novelMoves: [[],
+      ['Shadow Ball', 'Switcheroo'],
+    ],
   },
   'potw-479-frost': {
     species: 'Rotom',
@@ -2022,7 +2029,10 @@ export const sinnoh: PokemonData = {
       'Light Screen', 'Reflect', 'Rain Dance', 'Sunny Day', 'Will-O-Wisp',
       'Swift', 'Thunderbolt', 'Shadow Ball', 'Hyper Voice', 'Dark Pulse',
       'Nasty Plot',
-    ]
+    ],
+    novelMoves: [[],
+      ['Dark Pulse', 'Switcheroo'],
+    ],
   },
   'potw-479-heat': {
     species: 'Rotom',
@@ -2037,7 +2047,10 @@ export const sinnoh: PokemonData = {
       'Light Screen', 'Reflect', 'Rain Dance', 'Sunny Day', 'Will-O-Wisp',
       'Swift', 'Thunderbolt', 'Shadow Ball', 'Hyper Voice', 'Dark Pulse',
       'Nasty Plot',
-    ]
+    ],
+    novelMoves: [[],
+      ['Disarming Voice', 'Switcheroo'],
+    ],
   },
   'potw-479-mow': {
     species: 'Rotom',
@@ -2052,7 +2065,10 @@ export const sinnoh: PokemonData = {
       'Light Screen', 'Reflect', 'Rain Dance', 'Sunny Day', 'Will-O-Wisp',
       'Swift', 'Thunderbolt', 'Shadow Ball', 'Hyper Voice', 'Dark Pulse',
       'Nasty Plot',
-    ]
+    ],
+    novelMoves: [[],
+      ['Hyper Voice', 'Switcheroo'],
+    ],
   },
   'potw-479-wash': {
     species: 'Rotom',
@@ -2067,7 +2083,10 @@ export const sinnoh: PokemonData = {
       'Light Screen', 'Reflect', 'Rain Dance', 'Sunny Day', 'Will-O-Wisp',
       'Swift', 'Thunderbolt', 'Shadow Ball', 'Hyper Voice', 'Dark Pulse',
       'Nasty Plot',
-    ]
+    ],
+    novelMoves: [[],
+      ['Signal Beam', 'Switcheroo'],
+    ],
   },
   'potw-480': {
     species: 'Uxie',
@@ -2130,6 +2149,8 @@ export const sinnoh: PokemonData = {
       'Shock Wave', 'Sandstorm', 'Rock Tomb', 'Aerial Ace', 'Overheat',
       'Dragon Pulse', 'Shadow Claw', 'Stone Edge', 'Thunder Wave', 'Rock Slide',
       'Trick Room', 'Draco Meteor', 'Fury Cutter', 'Iron Defense', 'Mud-Slap',
+    ],
+    novelMoves: [['Iron Tail', 'Megahorn', 'Earthquake'],
     ]
   },
   'potw-484': {

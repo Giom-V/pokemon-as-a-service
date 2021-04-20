@@ -2555,7 +2555,8 @@ export const johto: PokemonData = {
       'Agility', 'Sunny Day', 'Rain Dance',
     ],
     novelMoves: [[],
-      ['Ice Beam']
+      ['Ice Beam'],
+      ['Psyshock', 'Embargo'],
     ],
     "speed": 60,
     "eggBase": "potw-137",
