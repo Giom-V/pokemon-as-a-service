@@ -779,7 +779,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
   return execute(playerPokemon, [opponentPokemon], options, location)
 }
 
-function prizesPromise(raidId: string, raid: DbRaid, prizesMap: any, userId: string) {
+function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>, userId: string) {
   // Do we do one prize per person? Do we add more based on difficulty?
   // Make prizes change for each person
   return db.runTransaction(async transaction => {
@@ -815,7 +815,11 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: any, userId: str
     console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
     // Player then captures the Pokémon
     currentBadges.push(raid.boss)
-    await transaction.update(userDoc.ref, { currentBadges, items, raidRecord })
+    if (!raidBattleSettings[raid.rating].mandateClaim) {
+      await transaction.update(userDoc.ref, { currentBadges, items, raidRecord })
+    } else {
+      console.log('Cannot update database right now')
+    }
     return userDoc.id
   })
 }
@@ -1057,7 +1061,8 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
 
   const prizesMap = {}
   const claimUsers = []
-  if (result.result === 1 && !raidBattleSettings[raid.rating].mandateClaim) {
+  console.log('Raid result:', result.result)
+  if (result.result === 1) {
     // Award Prizes
     // Run in sequence as there seems to be a larger issue happening when this
     // runs in parallel. The function seems to just stop and timeout.
@@ -1073,17 +1078,14 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
         )
         claimUsers.push(userId)
       }
+      if (raidBattleSettings[raid.rating].mandateClaim) {
+        prizesMap[userId].unshift(
+          'Prize allocation failed: Must get manually.'
+        )
+        claimUsers.push(userId)
+      }
     }
-    console.log(`${raidId} - Prizes Map: ${prizesMap}`)
-  } else if (raid.result === 1 && raidBattleSettings[raid.rating].mandateClaim) {
-    // Award Prizes (later). Run in sequence.
-    for (const userId of playerIds) {
-      prizesMap[userId].unshift(
-        'Prize allocation failed: Claim is mandatory'
-      )
-      claimUsers.push(userId)
-    }
-    console.log(`${raidId} - Prizes Map: ${prizesMap}`)
+    console.log(`${raidId} - Prizes Map: ${JSON.stringify(prizesMap)}`)
   }
   console.log(`${raidId} - Final stretch`)
 
