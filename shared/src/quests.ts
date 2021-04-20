@@ -295,6 +295,15 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   encounter: P.Heatran,
   recyclable: true,
 }, {
+  docId: L.REGIGIGAS,
+  quest: L.captureRegigias,
+  badge: 'potw-486',
+  title: 'A Temple Uncovered',
+  gate: CATCH_CHARM_RSE,
+  hint: ['A hidden temple has just been rediscovered.'],
+  encounter: P.Regigigas,
+  recyclable: true,
+}, {
   docId: L.DARKRAI,
   quest: L.captureDarkrai,
   badge: 'potw-491',
@@ -348,13 +357,13 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 2 && // March (2)
-    legendaryDate.getUTCDate() === 3 // March 3nd
+  return legendaryDate.getUTCMonth() === 3 && // April (3)
+    legendaryDate.getUTCDate() === 21 // April 21st
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyRegice',
   badge: 'potw-378-shiny',
   boss: 'potw-378-shiny-var1' as P.BadgeId,
@@ -401,7 +410,7 @@ export const ONEP_ACHIEVEMENTS: Achivement[] = [{
   hint: ['Can you find all of the Unown?']
 }]
 
-export const COMMUNITY_ACHIEVEMENTS: Achivement[] = [{
+export const COMMUNITY_ACHIEVEMENTS: Achivement[] = [/*{
   badge: 'potw-010',
   title: 'Bug Catcher',
   condition: ({battleBoxSpecies, battleStadiumSpecies}) => {
@@ -441,7 +450,7 @@ export const COMMUNITY_ACHIEVEMENTS: Achivement[] = [{
     return false
   },
   hint: ['Send 255+ Caterpie to the Battle Stadium']
-}, {
+}, */{
   badge: 'potw-152',
   title: 'Chonkorita',
   condition: ({currentBadges}) => {
