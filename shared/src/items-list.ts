@@ -633,6 +633,17 @@ const BERRY_FRIENDSHIP = (label): Berry => {
   }
 }
 
+const BERRY_TREASURE = (label): Berry => {
+  return {
+    label, category: 'berry',
+    description: 'A rare berry.',
+    battle: false, daycare: false,
+    buy: 0, sell: 8,
+    functional: true,
+    growTime: 72, yield: {min: 2, max: 5},
+  }
+}
+
 const ITEMS_BERRIES: BerryList = {
   oran: BERRY_SIMPLE('Oran Berry', 'A berry that heals some health in a pinch.'),
   aspear: BERRY_SIMPLE('Aspear Berry', 'A berry that treats freezing when eaten.'),
@@ -707,6 +718,20 @@ const ITEMS_BERRIES: BerryList = {
     battle: true, daycare: false,
     growTime: 48, yield: {min: 2, max: 4},
   },
+  belue: BERRY_TREASURE('Belue Berry'),
+  bluk: BERRY_TREASURE('Bluk Berry'),
+  cornn: BERRY_TREASURE('Cornn Berry'),
+  durin: BERRY_TREASURE('Durin Berry'),
+  magost: BERRY_TREASURE('Magost Berry'),
+  nanab: BERRY_TREASURE('Nanab Berry'),
+  nomel: BERRY_TREASURE('Nomel Berry'),
+  pamtre: BERRY_TREASURE('Pamtre Berry'),
+  pinap: BERRY_TREASURE('Pinap Berry'),
+  rabuta: BERRY_TREASURE('Rabuta Berry'),
+  razz: BERRY_TREASURE('Razz Berry'),
+  spelon: BERRY_TREASURE('Spelon Berry'),
+  watmel: BERRY_TREASURE('Watmel Berry'),
+  wepear: BERRY_TREASURE('Wepear Berry'),
 }
 
 const ITEMS_FERTILIZER: ItemList = {
@@ -767,7 +792,7 @@ const ITEMS_FERTILIZER: ItemList = {
   apricorncompost: {
     label: 'Apricorn Compost', category: 'fertilizer',
     description: 'A nutty compost that decreases the time and increases the yield for Apricorns',
-    buy: 0, sell: 0,
+    buy: 3, sell: 1,
     battle: false, daycare: false,
   },
   featheredmulch: {

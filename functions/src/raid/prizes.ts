@@ -46,10 +46,12 @@ export const potentialPrizes: ItemId[][] = [
     ...Prizes.RAIDS_3, ...Prizes.DPP_EVOS,
     'seaincense', 'laxincense', 'rockincense', 'luckincense',
     'waveincense', 'fullincense', 'oddincense', 'roseincense',
+    'bluk', 'nanab', 'pinap', 'razz', 'wepear',
   ],
   /* 8-Star */
   [
     ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_GSC_HOLD,
     ...Prizes.RAIDS_3, ...Prizes.DPP_EVOS,
+    'belue', 'cornn', 'durin', 'nomel', 'pamtre', 'rabuta', 'spelon', 'watmel', 
   ],
 ]
