@@ -599,7 +599,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         changeForm: true,
       },
       [`${P.Cherrim}-sunshine`]: {
-        badge: P.Cherrim,
+        badge: Pokemon(P.Cherrim, {form: 'overcast'}),
         changeForm: true,
       }
     },
