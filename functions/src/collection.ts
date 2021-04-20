@@ -4,7 +4,7 @@ import { Badge } from './shared/badge';
 import * as Utils from './utils';
 import * as Sprite from './shared/sprites';
 import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, deduplicate } from './encounter'
-import { UserDoc, ReleasedDoc } from './db-types';
+import { UserDoc, ReleasedDoc, Users } from './db-types';
 import { gameConfigLoad } from './game-config';
 import { SHINY_LIST } from './shared/shiny';
 import * as Pkmn from './shared/pokemon'
@@ -202,13 +202,17 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       }
     }
  
-    const {researchCurrent} = accomodateResearch(user, selectedPokemon, pokeball)
+    const {researchCurrent} = accomodateResearch(user as Users.Doc, selectedPokemon, pokeball)
 
-    await transaction.update(doc.ref, {
-      currentBadges,
-      items,
-      researchCurrent,
-    })
+    try {
+      await transaction.update(doc.ref, {
+        currentBadges,
+        items,
+        researchCurrent,
+      })
+    } catch (e) {
+      throw new functions.https.HttpsError('internal', e)
+    }
     const userWorth = calculateNetWorth(user)
     return {selectedPokemon, holdItem, userWorth}
   })
