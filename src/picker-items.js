@@ -36,6 +36,11 @@ class ItemPicker extends PolymerElement {
           background-color: rgba(0, 0, 0, 0.25)
         }
 
+        img {
+          width: 32px;
+          object-fit: none;
+        }
+
         paper-toggle-button {
           display: inline-block;
         }
