@@ -351,7 +351,6 @@ export const SupportMoves: MoveId[] = [
    'Dragon Dance',
    'Eerie Impulse',
    'Embargo',
-   'Endeavor',
    'Fake Tears',
    'Feather Dance',
    'Flatter',

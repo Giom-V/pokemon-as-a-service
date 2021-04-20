@@ -1548,7 +1548,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0,
+    power: 1,
     type: 'Normal',
     onBeforeMove: ({caster, target, move}) => {
       if (getCondition(target, 'Raid')) {
@@ -1557,6 +1557,7 @@ export const Movepool: Movepool = {
       if (caster.currentHp >= target.currentHp) {
         move.failed = true
       }
+      move.power = 0
       return newLog()
     },
     onAfterMove: ({caster, target}) => {
