@@ -144,6 +144,13 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
   }
 
   const performSwap = (async (room: DbTradeRoom) => {
+    await db.runTransaction(async t => {
+      // FIXME: Update GTS / trade adventure log at some point
+
+      A.updatePokedex(t, { speciesId: room.host.offerSpecies, userId: room.host.id })
+      A.updatePokedex(t, { speciesId: room.player.offerSpecies, userId: room.player.id })
+    })
+
     return await db.runTransaction(async t => {
       const hostDoc = await t.get(db.collection('users').doc(room.host.id))
       const host = hostDoc.data() as UserDoc
@@ -155,11 +162,6 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
     
       t.update(hostDoc.ref, host)
       t.update(playerDoc.ref, player)
-
-      // Update GTS / trade adventure log at some point
-
-      A.updatePokedex(t, { speciesId: room.host.offerSpecies, userId: room.host.id })
-      A.updatePokedex(t, { speciesId: room.player.offerSpecies, userId: room.player.id })
 
       // Reset confirmations
       await t.update(roomDoc.ref, {
