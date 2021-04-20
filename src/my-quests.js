@@ -98,6 +98,7 @@ class MyQuests extends PolymerElement {
       <div class="card">
         <h2>Research Tasks</h2>
         <p>Complete a rotating set of tasks for Professor Birch.</p>
+        <p><strong>Research Level {{researchLevel}}</strong></p>
 
         <template is="dom-if" if="{{research}}">
           <table><tr>
@@ -113,9 +114,11 @@ class MyQuests extends PolymerElement {
               </template>
               <template is="dom-if" if="{{!item.complete}}">
                 <td>
-                  ({{item.step}} / {{item.steps}})
-                  <br>
-                  <small>{{item.title}}</small>
+                  <paper-button disabled>
+                    ({{item.step}} / {{item.steps}})
+                    <br>
+                    <small>{{item.title}}</small>
+                  </paper-button>
                 </td>
                 </template>
             </template>
@@ -416,7 +419,7 @@ class MyQuests extends PolymerElement {
 
     if (researchCurrent) {
       const tempResearch = Object.entries(researchCurrent).map(([research, step]) => {
-        const researchQuest = R[research]
+        const researchQuest = R.ACTIVE_RESEARCH[research]
         return {
           ...researchQuest,
           id: research,
@@ -425,6 +428,7 @@ class MyQuests extends PolymerElement {
         }
       })
       this.set('research', tempResearch)
+      this.set('researchLevel', Math.ceil(this.questArgs.researchCompleted/30))
     }
 
     try {
