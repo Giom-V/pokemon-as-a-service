@@ -3,7 +3,7 @@ const admin = require('firebase-admin');
 admin.initializeApp();
 
 import test from 'ava'
-import { Badge } from '../shared/badge';
+import { Badge, Pokemon } from '../shared/badge';
 import { compatibleEggGroup, getEggMoveVariation, updateEggBadge, daycareItems } from '../day-care'
 import * as P from '../shared/type-pokemon'
 
@@ -101,6 +101,15 @@ test('Spinda baby has random form', t => {
   const spindaBaby = Badge.toBadge(spindaUnobtainable)
   updateEggBadge(P.Spinda, P.Spinda, spindaBaby)
   t.true(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].includes(spindaBaby.form))
+})
+
+test('updateEggBadge', t => {
+  const caterpie = Pokemon(P.Caterpie, {})
+  const burmyPlant = Pokemon(P.Burmy, {form: 'plant'})
+  const babyCaterpie = Pokemon(P.Caterpie, {})
+  const babyBadge = Badge.toBadge(babyCaterpie)
+  updateEggBadge(caterpie, babyCaterpie, babyBadge)
+  t.not('plant', babyBadge.form)
 })
 
 test('Happiny through Incense', t => {

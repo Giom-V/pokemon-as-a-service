@@ -34,7 +34,7 @@ function merge(result1: BreedState, result2: BreedState): BreedState {
   return 'MOTHER-LIKE'
 }
 
-function getEggBase(eggBase: string | string[]): string {
+function getEggBase(eggBase: P.BadgeId | P.BadgeId[]): P.BadgeId {
   if (Array.isArray(eggBase)) {
     return randomItem(eggBase)
   }
@@ -307,7 +307,7 @@ export function getEggMoveVariation(mother: string, father: string, baby: string
  * @param child Badge ID of the child
  * @param badge Badge interface for the child
  */
-export function updateEggBadge(mother: string, child: string, badge: IBadge) {
+export function updateEggBadge(mother: P.BadgeId, child: P.BadgeId, badge: IBadge) {
   const {forms} = Pkmn.get(child)
   if (forms) {
     // For Pokémon like Spinda, their bred form is random
@@ -685,14 +685,14 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
 
   const eggSpecies = (() => {
     if (breedResult === 'FATHER-LIKE') {
-      return getEggBase(father.eggBase)
+      return getEggBase(father.eggBase as P.BadgeId)
     }
-    return getEggBase(mother.eggBase)
+    return getEggBase(mother.eggBase as P.BadgeId)
   })()
 
   // Compute the egg move variation here
   const variationBadge = Badge.toBadge(getEggMoveVariation(motherSpeciesId, speciesId, eggSpecies))
-  updateEggBadge(motherSpeciesId, speciesId, variationBadge)
+  updateEggBadge(motherSpeciesId, eggSpecies, variationBadge)
 
   if (!eggSpecies) {
     console.error(`Egg Species is undefined for ${father.eggBase}, ${mother.eggBase}, ${breedResult}`)
