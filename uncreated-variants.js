@@ -21,6 +21,23 @@ unusedSet.forEach(pkmn => {
 console.log(`No variants: ${unusedSet.size} / ${Object.keys(pokemon.datastore).length}`)
 console.log('\n')
 
+/// VAR0
+const var0set = new Set()
+Object.values(pokemon.datastore).forEach(pokemon => {
+    if (pokemon.novelMoves && pokemon.novelMoves.length === 1) {
+        var0set.add(pokemon)
+    }
+    if (pokemon.novelMoves && pokemon.novelMoves[0].length) {
+        var0set.add(pokemon)
+    }
+})
+
+var0set.forEach(pkmn => {
+    console.log(`${pkmn.species} var0 (${pkmn.type1} / ${pkmn.type2})`)
+})
+console.log(`Exploit variant: ${var0set.size} / ${Object.keys(pokemon.datastore).length}`)
+console.log()
+
 /// VAR1
 const var1set = new Set()
 Object.values(pokemon.datastore).forEach(pokemon => {
