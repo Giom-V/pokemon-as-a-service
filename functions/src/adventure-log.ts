@@ -111,10 +111,10 @@ export interface BattleBoxLogObject {
  * @param defVal Default value for a new category adventure log document
  */
 async function getRef(t: FirebaseFirestore.Transaction, adventureLog: FirebaseFirestore.CollectionReference, metadata: DocMeta, arr: string, cnt: string, max: number, defVal: any) {
-  const array = metadata[arr] || []
-  const count = metadata[cnt] || 0
-  const index = Math.ceil(count / max)
-  if (array.length <= index) {
+  const array = metadata[arr] || [] // 'gts' => ['gts0', 'gts1']
+  const count = metadata[cnt] || 0  // 'countGts' = 1433
+  const index = Math.ceil(count / max) // 1433/1000 => ceil = 2
+  if (array.length < index) { // Is 2 < 2? If so we need a new array 'gts2'
     // Add entry
     console.log(`Create a new adventure log doc for ${arr}`)
     await t.set(adventureLog.doc(`${arr}${index}`), defVal)

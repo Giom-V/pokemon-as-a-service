@@ -201,6 +201,15 @@ export const trainerVerify = (user: UserDoc, species: P.BadgeId, item?: ItemId) 
   return true
 }
 
+/**
+ * Creates an in-memory data send b/w two accounts
+ * @param origin The user doc for who initiated the swap
+ * @param destination The user doc accepting the swap, the recipient
+ * @param destinationId Recipient user id
+ * @param badge The Pokemon being sent
+ * @param item Optional item being sent along with Pokemon
+ * @returns 
+ */
 export const swap = (origin: UserDoc, destination: UserDoc, destinationId: string, badge: P.BadgeId, item?: ItemId) => {
   let html = ''
   let itemEntry = undefined

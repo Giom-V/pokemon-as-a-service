@@ -719,11 +719,11 @@ class GlobalTradeSystem extends PolymerElement {
     this.$['btn-history'].disabled = true
     const res = await firebase.functions().httpsCallable('gts_history')()
     this.$['gts-history'].style.display = 'block'
-    const historyArray = res.data
+    const {tradeData} = res.data
 
     this.set('historyTradesCreated', [])
     this.set('historyTradesCompleted', [])
-    for (const history of historyArray) {
+    for (const history of tradeData) {
       const {created, completed} = history
       const entriesCreated = Object.values(created)
       const entriesCompleted = Object.values(completed)

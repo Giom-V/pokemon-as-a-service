@@ -163,12 +163,18 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
   return queryEntries
 })
 
-export async function getTradeHistory(userId) {
+export async function getTradeHistory(userId, limit = 2) {
   // Either get from adventure log or populate from collection
-  const tradeData = await A.readGts(userId, {limit: 1}) // Only read 1st doc for now
+  let docArr = await A.adventureLogNumber(userId, 'gts')
+  let docNo = await A.adventureLogNumber(userId, 'countGts')
+  let tradeData = await A.readGts(userId, {limit}) // Only read 2 docs for now
 
   if (tradeData.length) {
-    return tradeData
+    return {
+      tradeData,
+      docArr,
+      docNo,
+    }
   }
 
   // Retroactively implement trade history
@@ -197,7 +203,7 @@ export async function getTradeHistory(userId) {
 
     for (const completedDoc of userCompleted.docs) {
       await A.updateGts(t, {
-        created: true,
+        created: false,
         gtsDoc: completedDoc.data() as GtsEntry,
         tradeId: completedDoc.id,
         userId: userId
@@ -205,12 +211,20 @@ export async function getTradeHistory(userId) {
     }
   })
 
-  return await A.readGts(userId, {limit: 1}) // Only read 1st doc for now
+  docArr = await A.adventureLogNumber(userId, 'gts')
+  docNo = await A.adventureLogNumber(userId, 'countGts')
+  tradeData = await A.readGts(userId, {limit}) // Only read 2 docs for now
+  return {
+    tradeData,
+    docArr,
+    docNo,
+  }
 }
 
-exports.gts_history = functions.https.onCall(async (_, context) => {
+exports.gts_history = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  return await getTradeHistory(userId)
+  const {limit} = data
+  return await getTradeHistory(userId, limit || 2)
 })
 
 exports.gts_upload = functions.https.onCall(async (data, context) => {
@@ -426,6 +440,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
       let merchantTradeNotes, sellerTradeNotes
       try {
+        // Send `speciesId` from `seller` to `merchant`
         merchantTradeNotes = swap(seller, merchant, merchantDoc.id, speciesId, heldItem)
         sellerTradeNotes = swap(merchant, seller, sellerDoc.id, lookingForId, lookingForItem)
       } catch (e) {
@@ -438,6 +453,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
           userId: merchantDoc.id,
           speciesId: lookingForId,
         })
+        // Note `seller` previously had a `speciesId`
         await A.updatePokedex(transaction, {
           userId: sellerDoc.id,
           speciesId: speciesId,

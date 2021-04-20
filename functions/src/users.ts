@@ -7,6 +7,7 @@ import { POKEDOLL, SHINY_CHARM, POKEDEX_QUESTS, PokedexQuest } from './shared/qu
 import { genAdventureLog, ItemEntry } from './items';
 import { Globe } from './shared/locations-list';
 import { clear, readPokedex } from './adventure-log';
+import * as A from './adventure-log';
 
 const db = admin.firestore()
 require("firebase-functions/lib/logger/compat") // Log compat
@@ -410,8 +411,17 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
 
   console.log(`${userId} - Updated Pokédex data`)
 
+  const alCount = await A.adventureLogNumber(userId, 'countPokedex')
+  const alDocs = await A.adventureLogNumber(userId, 'pokedex')
+
   return {
     kanto, johto, hoenn, sinnoh, unova, kalos, alola, lost,
+    // debug values
+    debug: {
+      badgesArrs,
+      alCount,
+      alDocs,
+    }
   }
 })
 
