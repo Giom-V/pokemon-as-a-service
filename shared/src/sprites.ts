@@ -6,7 +6,13 @@ import { ITEMS } from './items-list';
 
 export const DOWSING_MCHN = '/images/sprites/potw-dowsing.png'
 
-export const EGG = '/images/sprites/potw-egg-g2.png'
+export function egg(species: BadgeId) {
+  if (species === 'potw-489') {
+    // Phione
+    return '/images/sprites/potw-egg-manaphy.png'
+  }
+  return '/images/sprites/potw-egg-g2.png'
+}
 
 export function item(item: ItemId): string {
   if (item?.startsWith('tm-')) {

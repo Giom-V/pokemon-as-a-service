@@ -127,7 +127,7 @@ class MyPokemon extends PolymerElement {
       })()
       eggList += `
       <div class="egg ${hatching ? "hatching" : ""}" title="${ageString}" data-species="${egg.species}">
-        <img src="${Sprite.EGG}" />
+        <img src="${Sprite.egg(egg.species)}" />
         ${hatching ? "<br>Your egg is hatching!" : `<br>${ageString}`}
       </div>
       `

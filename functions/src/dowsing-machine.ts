@@ -145,7 +145,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
   
     if (hiddenItemsFound && hiddenItemsFound.includes(hiddenItem)) {
       throw new functions.https.HttpsError('already-exists', 
-        'There is a Pokémon nest here. It is empty now.');
+        'There is a Pokémon nest here. The nest is now empty.');
     }
     eggs.push({
       laid: new Date().getTime() / 1000, // Can't use timestamps in arrays?
@@ -159,7 +159,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
     console.log(egg);
     return {
       html: `You found an egg! You carefully picked up the egg.<br>
-        <img src="${Sprite.EGG}" title="Egg" />`
+        <img src="${Sprite.egg(egg as P.BadgeId)}" title="Egg" />`
     }
   })
 }
