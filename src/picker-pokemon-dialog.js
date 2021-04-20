@@ -284,7 +284,6 @@ class PokemonPickerDialog extends PolymerElement {
 
   update(data) {
     const {currentBadges, settings} = data;
-    this.currentBadges = []
     currentBadges.forEach(badge => {
       if (!Pkmn.get(badge)) {
         console.warn(`Pokemon ${badge} does not exist`)
@@ -345,8 +344,14 @@ class PokemonPickerDialog extends PolymerElement {
     this.filterList = filterList
     this.filterBadges = []
     filterList.forEach(badge => {
-      if (Badge.containsExactSpecies(this.currentBadges, badge)) {
-        this.filterBadges.push(badge)
+      if (Badge.exactSpecies2(this.currentBadges.map(b => b.key), badge).length > 0) {
+        this.filterBadges.push({
+          id: badge,
+          title: this.title(badge),
+          src: Sprite.pkmn(badge),
+          key: badge,
+          var: Badge.toBadge(badge).variant
+        })
       }
     })
     this.$.pagination.size = Math.ceil(this.filterBadges.length / 30)
@@ -372,11 +377,21 @@ class PokemonPickerDialog extends PolymerElement {
           this.$['filter-ctx'].title = e.message
         }
       }
-    }, 50)
+    }, 200)
   }
 
   __internal_render_cel(expr) {
     if (!expr || !expr.length) expr = 'true'
+    const badgeCount = (() => {
+      const countMap = new Map()
+      this.currentBadges.forEach(badge => {
+        if (countMap.has(badge)) {
+          countMap.set(badge, countMap.get(badge) + 1)
+        } else {
+          countMap.set(badge, 1)
+        }
+      })
+    })()
     const filteredEntries = this.currentBadges.filter(entry => {
       const celSpec = new CelSpec()
       // Create CEL-compatible bindings
@@ -401,6 +416,7 @@ class PokemonPickerDialog extends PolymerElement {
           `["${pkmn.type1}", "${pkmn.type2}"]` :
           `["${pkmn.type1}"]`,
         var: `${badge.variant || null}`,
+        count: `${badgeCount[entry]}`
       }
       const ast = celSpec.toAST(expr, {});
       const bindingsAst = (() => {

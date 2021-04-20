@@ -241,6 +241,16 @@ class PokemonPicker extends PolymerElement {
 
   __internal_render_cel(expr) {
     if (!expr || !expr.length) expr = 'true'
+    const badgeCount = (() => {
+      const countMap = new Map()
+      this.currentBadges.forEach(badge => {
+        if (countMap.has(badge)) {
+          countMap.set(badge, countMap.get(badge) + 1)
+        } else {
+          countMap.set(badge, 1)
+        }
+      })
+    })()
     const filteredEntries = this.currentBadges.filter(entry => {
       const celSpec = new CelSpec()
       // Create CEL-compatible bindings
@@ -265,6 +275,7 @@ class PokemonPicker extends PolymerElement {
           `["${pkmn.type1}", "${pkmn.type2}"]` :
           `["${pkmn.type1}"]`,
         var: `${badge.variant || null}`,
+        count: `${badgeCount[entry]}`
       }
       const ast = celSpec.toAST(expr, {});
       const bindingsAst = (() => {
