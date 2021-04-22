@@ -19,7 +19,8 @@ export const accomodateResearch = (
   const {researchCurrent} = user
   if (researchCurrent) {
     Object.keys(researchCurrent).forEach(research => {
-      const task: ResearchQuest = R[research]
+      const task = R.ACTIVE_RESEARCH[research]
+      if (!task) return
       const params: ResearchParams = {
         capturedPokemon,
         item,
@@ -52,7 +53,7 @@ const DAY = 1000 * 60 * 60 * 24
 export const research_claim = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {researchId} = data
-  const research: ResearchQuest = R[researchId]
+  const research = R.ACTIVE_RESEARCH[researchId]
   await db.runTransaction(async transaction => {
     const userDoc = await transaction.get(db.collection('users').doc(userId))
     const user = userDoc.data() as Users.Doc
