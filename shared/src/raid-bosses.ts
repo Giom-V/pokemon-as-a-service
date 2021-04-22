@@ -16,27 +16,27 @@ export interface RaidBoss {
 // 1-3*
 export const regionBoss: {[key in RegionType]: RaidBoss[]} = {
   'North America': [{
-    species: Pokemon(P.Rotom_Mow, {var: 1})
+    species: Pokemon(P.Rotom, {var: 1, form: 'mow'})
   }, {
     species: Pokemon(P.Ninjask, {var: 2})
   }],
   'South America': [{
-    species: Pokemon(P.Rotom_Fan, {var: 1})
+    species: Pokemon(P.Rotom, {var: 1, form: 'fan'})
   }, {
     species: Pokemon(P.Venomoth, {var: 2})
   }],
   'North Europe': [{
-    species: Pokemon(P.Rotom_Frost, {var: 1})
+    species: Pokemon(P.Rotom, {var: 1, form: 'frost'})
   }, {
     species: Pokemon(P.Marowak, {var: 2})
   }],
   'Mediterranean': [{
-    species: Pokemon(P.Rotom_Wash, {var: 1})
+    species: Pokemon(P.Rotom, {var: 1, form: 'wash'})
   }, {
     species: Pokemon(P.Kingler, {var: 2})
   }],
   'Africa / Middle East': [{
-    species: Pokemon(P.Rotom_Heat, {var: 1})
+    species: Pokemon(P.Rotom, {var: 1, form: 'heat'})
   }, {
     species: Pokemon(P.Dodrio, {var: 2})
   }],
