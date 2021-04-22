@@ -223,7 +223,10 @@ export async function getTradeHistory(userId, limit = 2) {
 
 exports.gts_history = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {limit} = data
+  let limit = 0
+  if (data) {
+    limit = data.limit
+  }
   return await getTradeHistory(userId, limit || 2)
 })
 
