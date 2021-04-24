@@ -124,8 +124,6 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
     currentBadges[res.index] = res.output
     if (res.others?.length) {
       currentBadges.push(...res.others)
-      // TODO make this better
-      items.pokeball--
     }
     await t.update(doc.ref, {
       items,
