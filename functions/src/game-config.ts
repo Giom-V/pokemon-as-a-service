@@ -4,10 +4,11 @@ import { ItemId } from './shared/type-item';
 
 const db = admin.firestore();
 
-export const GROUP_BADGE_ID = 140
+export const GROUP_BADGE_ID = 141
 
 export const MAIL_BADGES = {
   'potw-140': 'Kabuto',
+  'potw-141': 'Kabutops',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
@@ -33,15 +34,6 @@ export const haircutBrosArray = () => {
 let _radioQuizHiddenIds = []
 export const radioQuizHiddenIds = () => {
   return _radioQuizHiddenIds
-}
-
-let _radioQuizQuestionIds = []
-export const radioQuizQuestions = async () => {
-  if (!_radioQuizQuestionIds.length) {
-    const radioQuizQuestionIdsSnapshot = await db.collection('radioQuiz').get()
-    _radioQuizQuestionIds = radioQuizQuestionIdsSnapshot.docs.map(doc => doc.id)
-  }
-  return _radioQuizQuestionIds
 }
 
 let _magnetTrainIds = {}
