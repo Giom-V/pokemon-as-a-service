@@ -31,45 +31,45 @@ export function isMutationPossible(berries: BerryEntry[]): ItemId | boolean {
   const [l, c, r] = berries
   const pairings = [[l, c], [c, l], [c, r], [r, c]]
   for (const pairing of pairings) {
-    /*if (pairing[0].item === 'iapapa' && pairing[1].item === 'mago') {
-      return 'pomeg'
-    }
+    // if (pairing[0].item === 'iapapa' && pairing[1].item === 'mago') {
+    //   return 'pomeg'
+    // }
     if (pairing[0].item === 'chesto' && pairing[1].item === 'persim') {
       return 'kelpsy'
     }
-    if (pairing[0].item === 'oran' && pairing[1].item === 'pecha') {
-      return 'qualot'
-    }
-    if (pairing[0].item === 'aspear' && pairing[1].item === 'leppa') {
-      return 'hondew'
-    }
-    if (pairing[0].item === 'aguav' && pairing[1].item === 'figy') {
-      return 'grepa'
-    }
-    if (pairing[0].item === 'lum' && pairing[1].item === 'sitrus') {
-      return 'tamato'
-    }
-    if (pairing[0].item === 'hondew' && pairing[1].item === 'yache') {
-      return 'liechi'
-    }
-    if (pairing[0].item === 'qualot' && pairing[1].item === 'tanga') {
-      return 'ganlon'
-    }
-    if (pairing[0].item === 'grepa' && pairing[1].item === 'roseli') {
-      return 'salac'
-    }
+    // if (pairing[0].item === 'oran' && pairing[1].item === 'pecha') {
+    //   return 'qualot'
+    // }
+    // if (pairing[0].item === 'aspear' && pairing[1].item === 'leppa') {
+    //   return 'hondew'
+    // }
+    // if (pairing[0].item === 'aguav' && pairing[1].item === 'figy') {
+    //   return 'grepa'
+    // }
+    // if (pairing[0].item === 'lum' && pairing[1].item === 'sitrus') {
+    //   return 'tamato'
+    // }
+    // if (pairing[0].item === 'hondew' && pairing[1].item === 'yache') {
+    //   return 'liechi'
+    // }
+    // if (pairing[0].item === 'qualot' && pairing[1].item === 'tanga') {
+    //   return 'ganlon'
+    // }
+    // if (pairing[0].item === 'grepa' && pairing[1].item === 'roseli') {
+    //   return 'salac'
+    // }
     if (pairing[0].item === 'pomeg' && pairing[1].item === 'kasib') {
       return 'petaya'
     }
     if (pairing[0].item === 'kelpsy' && pairing[1].item === 'wacan') {
       return 'apicot'
     }
-    if (pairing[0].item === 'ganlon' && pairing[1].item === 'liechi') {
-      return 'kee'
-    }
-    if (pairing[0].item === 'salac' && pairing[1].item === 'petaya') {
-      return 'maranga'
-    }*/
+    // if (pairing[0].item === 'ganlon' && pairing[1].item === 'liechi') {
+    //   return 'kee'
+    // }
+    // if (pairing[0].item === 'salac' && pairing[1].item === 'petaya') {
+    //   return 'maranga'
+    // }
   }
 
   // No mutation possible
