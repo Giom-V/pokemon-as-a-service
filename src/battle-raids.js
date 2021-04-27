@@ -808,6 +808,7 @@ class BattleRaids extends PolymerElement {
         if (data.rating === 7) {
           // Enforce Tiny clause
           setTimeout(() => {
+            this.elPokemon.useFilter([])
             this.elPokemon.useFilter(BATTLE_TIERS['Tiny Cup'])
           }, 500)
         }
@@ -1029,6 +1030,7 @@ class BattleRaids extends PolymerElement {
       if (!search.empty) {
         console.log()
         const myRaids = search.docs.map(doc => {
+          const capacity = [0, 4, 8, 12, 16, 20, 24, 4, 4][data.rating]
           const data = doc.data()
           return {
             id: doc.id,
@@ -1036,7 +1038,7 @@ class BattleRaids extends PolymerElement {
             boss: Sprite.pkmn(data.boss),
             rating: data.rating,
             players: Object.keys(data.players).length,
-            playerMax: data.rating * 4,
+            playerMax: capacity,
           }
         })
         this.set('myRaids', myRaids)

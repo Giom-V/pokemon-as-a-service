@@ -431,7 +431,7 @@ export const Inventory: Inventory = {
     onTurnEnd: nop
   },
   rowap: {
-    name: 'R Berry',
+    name: 'Rowap Berry',
     onBattleStart: nop,
     onTargetMove: (caster, target, move, _) => {
       const log = newLog()
