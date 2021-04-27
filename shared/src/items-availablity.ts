@@ -523,7 +523,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => true,
   },
   'tr-Sunny Day': {
-    filter: [P.Castform, P.Castform_Rainy, P.Castform_Snowy, P.Cherrim],
+    filter: [P.Castform, P.Castform_Rainy, P.Castform_Snowy, P.Cherrim, Pokemon(P.Cherrim, {form: 'overcast'})],
     pokemon: {
       [P.Castform]: {
         badge: P.Castform_Sunny,
@@ -538,6 +538,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         changeForm: true,
       },
       [P.Cherrim]: {
+        badge: `${P.Cherrim}-sunshine`,
+        changeForm: true,
+      },
+      [Pokemon(P.Cherrim, {form: 'overcast'})]: {
         badge: `${P.Cherrim}-sunshine`,
         changeForm: true,
       }
