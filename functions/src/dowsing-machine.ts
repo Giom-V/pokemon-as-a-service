@@ -20,7 +20,7 @@ import {
 import * as Utils from './utils'
 import * as Sprite from './shared/sprites'
 import * as Pkmn from './shared/pokemon'
-import { haircutBrosArray, radioQuizHiddenIds, radioQuizQuestions } from './game-config'
+import { haircutBrosArray, radioQuizHiddenIds } from './game-config'
 import { SHINY_LIST } from './shared/shiny';
 import { Badge } from './shared/badge';
 import { ITEMS } from './shared/items-list'
@@ -29,6 +29,7 @@ import * as P from './shared/type-pokemon'
 import { PokemonQuestArgs, OptCapt } from './dowsing-machine.utils'
 import { getLocation } from './location'
 import { Location } from './shared/locations-list'
+import { Questions } from './shared/radio-quiz'
 
 
 const db = admin.firestore()
@@ -62,6 +63,18 @@ exports.dowse = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {hiddenId} = data
   console.info(`Hidden Id ${hiddenId}`)
+
+  const isLegendaryQuest = Q.LEGENDARY_ITEM_QUESTS.filter(item => item.docId === hiddenId)
+  if (isLegendaryQuest.length) {
+    // We can short-circuit the lookup
+    const dowse: DowsePokemonDoc = {
+      active: true,
+      encounter: isLegendaryQuest[0].encounter,
+      noShare: false,
+    }
+    return await foundPokemon(userId, dowse, hiddenId)
+  }
+
   await gameConfigLoad()
 
   const doc = await db.collection('hiddenItems').doc(hiddenId.replace('?', '')).get()
@@ -425,7 +438,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
         hiddenItemsFound.push(MAGNETTRAIN_PASS)
       } else if (haircutBrosArray().includes(hiddenItem)) {
         return await runHaircutShop(t, user, hiddenItem)
-      } else if (radioQuizHiddenIds().includes(hiddenItem)) {
+      } else if (Object.keys(Questions).includes(hiddenItem)) {
         return await runRadioQuiz(hiddenItem)
       }
       await t.update(userRef, {
@@ -529,10 +542,9 @@ async function runHaircutShop(t: FirebaseFirestore.Transaction,
 }
 
 async function runRadioQuiz(hiddenItem: string) {
-  const radioQuestions = await radioQuizQuestions()
+  const radioQuestions = Object.keys(Questions)
   const questionId = Utils.randomItem(radioQuestions)
-  const doc = await db.collection('radioQuiz').doc(questionId).get()
-  const question = doc.data() as RadioQuestion
+  const question = Questions[questionId]
 
   return {
     id: questionId,

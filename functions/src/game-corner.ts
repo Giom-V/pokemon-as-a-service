@@ -4,15 +4,15 @@ import * as Sprite from './shared/sprites'
 import { ITEMS } from './shared/items-list'
 
 // Mirror from dowsing-machine.ts
-import { radioQuizHiddenIds, gameConfigLoad, radioQuizQuestions } from './game-config'
+import { radioQuizHiddenIds, gameConfigLoad} from './game-config'
 import {CLEAR_BELL} from './shared/quests'
 import { ItemId } from './shared/type-item';
 import { UserDoc } from './db-types';
 import { awardItem } from './users.utils';
 import { adventureLogNumber } from './adventure-log';
+import * as RQ from './shared/radio-quiz'
 
 const db = admin.firestore()
-const FieldValue = admin.firestore.FieldValue;
 const Utils = require('./utils')
 
 // All of thse are items
@@ -327,14 +327,6 @@ const radioQuizRewards: ItemId[][] = [
   ],
 ]
 
-interface RadioQuizDoc {
-  answer: string,
-  correct: number,
-  options: string[],
-  question: string,
-  wrong: number
-}
-
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {question, answer, hiddenItem} = data
@@ -354,8 +346,12 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
         html: `You try to call in the answer, but the show has already ended.`
       }
     }
-    const doc = await db.collection('radioQuiz').doc(question).get()
-    const docData = doc.data() as RadioQuizDoc
+    const docData = RQ.Questions.filter(q => q.id === question)[0]
+    if (!docData) {
+      return {
+        html: `You try to call in the answer, but the show has already ended.`
+      }
+    }
     console.log(`User selected ${answer} and the real answer is ${docData.answer}`)
     if (answer === docData.answer) {
       // Mark hidden item
@@ -379,7 +375,12 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
         console.error(`Cannot give prize to ${userId}`, e)
       }
       try {
-        await doc.ref.update({ correct: docData.correct + 1 })
+        const doc = await db.collection('radioQuiz').doc(question).get()
+        if (doc.exists) {
+          await doc.ref.update({ correct: doc.data().correct + 1 })
+        } else {
+          await doc.ref.set({ correct: 1 })
+        }
       } catch (e) {
         console.error('Cannot update quiz correctness', e)
       }
@@ -396,7 +397,12 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
     }
 
     try {
-      await doc.ref.update({ wrong: docData.wrong + 1 })
+      const doc = await db.collection('radioQuiz').doc(question).get()
+      if (doc.exists) {
+        await doc.ref.update({ wrong: doc.data().wrong + 1 })
+      } else {
+        await doc.ref.set({ wrong: 1 })
+      }
     } catch (e) {
       console.error('Cannot update quiz wrongness', e)
     }
