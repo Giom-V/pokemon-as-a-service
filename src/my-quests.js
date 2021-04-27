@@ -420,6 +420,22 @@ class MyQuests extends PolymerElement {
     if (researchCurrent) {
       const tempResearch = Object.entries(researchCurrent).map(([research, step]) => {
         const researchQuest = R.ACTIVE_RESEARCH[research]
+        if (researchQuest === undefined) {
+          console.error(`Research quest ${research} does not exist`)
+          // Return placeholder to not break UI
+          return {
+            title: `Broken '${research}'. Please file bug.`,
+            steps: 1,
+            prizes: [],
+            icon: Sprite.NULL,
+            level: 1,
+            active: false,
+            completedStep: () => false,
+            id: research,
+            step: 0,
+            complete: false,
+          }
+        }
         return {
           ...researchQuest,
           id: research,

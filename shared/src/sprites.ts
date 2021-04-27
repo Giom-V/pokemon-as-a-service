@@ -5,6 +5,7 @@ import { MoveTypeMap } from './type-move-meta';
 import { ITEMS } from './items-list';
 
 export const DOWSING_MCHN = '/images/sprites/potw-dowsing.png'
+export const NULL = '/images/null.png'
 
 export function egg(species: BadgeId) {
   if (species === 'potw-489') {
