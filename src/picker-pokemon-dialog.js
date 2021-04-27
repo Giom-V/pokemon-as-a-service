@@ -101,6 +101,10 @@ class PokemonPickerDialog extends PolymerElement {
         small#moveset {
           white-space: pre-line;
         }
+
+        input {
+          background: var(--input-bg);
+        }
       </style>
 
       <template is="dom-if" if="[[!hidebutton]]">

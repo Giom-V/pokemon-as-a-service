@@ -43,6 +43,11 @@ class ItemDialog extends PolymerElement {
 
         paper-toggle-button {
           display: inline-block;
+          --paper-toggle-button-label-color: var(--paper-toggle-color);
+        }
+
+        input {
+          background: var(--input-bg);
         }
 
         paper-dialog {

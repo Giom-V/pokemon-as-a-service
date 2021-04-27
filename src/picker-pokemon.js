@@ -68,6 +68,10 @@ class PokemonPicker extends PolymerElement {
         img:active {
           background-color: rgba(0, 0, 0, 0.25) !important
         }
+
+        input {
+          background: var(--input-bg);
+        }
       </style>
 
       <div id="pokemon">

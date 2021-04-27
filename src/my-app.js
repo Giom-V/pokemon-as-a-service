@@ -57,8 +57,56 @@ class MyApp extends PolymerElement {
         :host {
           --app-primary-color: #4285f4;
           --app-secondary-color: black;
+          --app-text-color: #757575;
+          --app-drawer-color: #fff;
+          --paper-toggle-color: inherit;
+          --h1-color: #212121;
+          --input-bg: inherit;
 
           display: block;
+        }
+
+        :host(.dark) {
+          --app-primary-color: #111;
+          --app-secondary-color: #ccc;
+          --app-text-color: #ccc;
+          --app-drawer-color: #111;
+          --paper-toggle-color: white;
+          --h1-color: #ccc;
+          --input-bg: black;
+          --primary-background-color: #555;
+          --primary-text-color: #ccc;
+
+          color: #ccc;
+        }
+
+        :host(.dark) input {
+          background-color: black;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          :host {
+            --app-primary-color: #111;
+            --app-secondary-color: #ccc;
+            --app-text-color: #ccc;
+            --app-drawer-color: #111;
+            --paper-toggle-color: white;
+            --h1-color: #ccc;
+            --input-bg: black;
+            --primary-background-color: #555;
+            --primary-text-color: #ccc;
+  
+            color: #ccc;
+          }
+  
+          :host input {
+            background-color: black;
+          }
+        }
+
+        #drawer div {
+          background-color: var(--app-drawer-color);
+          color: var(--app-secondary-color);
         }
 
         app-drawer-layout [drawer-toggle] {
@@ -105,7 +153,7 @@ class MyApp extends PolymerElement {
         }
 
         .drawer-list a.iron-selected {
-          color: black;
+          color: var(--app-secondary-color);
           font-weight: bold;
         }
 

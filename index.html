@@ -116,6 +116,20 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         background-color: #eeeeee;
       }
 
+      body.dark {
+        background-color: #333;
+        --primary-background-color: #555;
+        --primary-text-color: #ccc;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #333;
+          --primary-background-color: #555;
+          --primary-text-color: #ccc;
+        }
+      }
+
       paper-dialog {
         width: 400px;
       }
@@ -373,15 +387,15 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       <div id="bar"></div>
       <h1>Pokémon of the Week</h1>
       <img class='grass' src='/images/sprites/pokemon/potw-483.png'>
-      <img class='fire' src='/images/sprites/pokemon/potw-491.png'>
+      <img class='fire' src='/images/sprites/pokemon/potw-487.png'>
       <img class='water' src='/images/sprites/pokemon/potw-484.png'>
       <br>
       <img class='small' src='/images/sprites/items/potw-item-adamantorb.png'>
-      <img class='small' src='/images/sprites/berries/enigma.png'>
+      <img class='small' src='/images/sprites/items/potw-item-griseousorb.png'>
       <img class='small' src='/images/sprites/items/potw-item-lustrousorb.png'>
       <paper-button id='btn-login' raised style="display:none">Login to Start</paper-button>
       <h3>
-        v1.4.20
+        v1.4.21.10
       </h3>
     </div>
     <my-app></my-app>
@@ -593,6 +607,13 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
     <noscript>
       Please enable JavaScript to view this website.
     </noscript>
+    <script>
+      // Global function
+      function setDarkMode() {
+        document.getElementsByTagName('body')[0].classList.add('dark')
+        document.getElementsByTagName('my-app')[0].classList.add('dark')
+      }
+    </script>
     <!-- Built with love using Polymer Starter Kit -->
   </body>
 </html>

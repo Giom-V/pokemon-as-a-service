@@ -79,6 +79,10 @@ class GlobalTradeSystem extends PolymerElement {
           font-size: 10pt;
         }
 
+        input {
+          background: var(--input-bg);
+        }
+
         input#filter-seeking, input#filter-offering {
           margin-left: 44px;
         }
@@ -87,6 +91,7 @@ class GlobalTradeSystem extends PolymerElement {
           display: inline-block;
           margin-left: 16px;
           margin-right: 4px;
+          --paper-toggle-button-label-color: var(--paper-toggle-color);
         }
 
         span.loading {
