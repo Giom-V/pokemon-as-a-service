@@ -33,6 +33,8 @@ class MyBag extends PolymerElement {
 
         .item-icon {
           padding-right: 8px;
+          width: 32px;
+          object-fit: none;
         }
 
         #items-items .item-icon, #items-berry .item-icon {

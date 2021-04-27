@@ -50,6 +50,8 @@ class PokeMart extends PolymerElement {
 
         .mart-buy-item, .mart-sell-item, .mart-bazaar-item {
           cursor: pointer;
+          width: 32px;
+          object-fit: none;
         }
 
         .mart-buy-item:hover, .mart-sell-item:hover {
