@@ -289,7 +289,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
 
   console.log(`${userId} - Releases tracked`)
 
-  const badgesArrs = await readPokedex(userId, {limit: 1})
+  const badgesArrs = await readPokedex(userId, {limit: 2})
   badgesArrs.forEach(badgesArr => {
     if (badgesArr) {
       badgesArr.badges.forEach(badge => {
