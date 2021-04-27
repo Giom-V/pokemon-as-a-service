@@ -161,49 +161,49 @@ export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
 // 3-4*
 export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
   Cloudy: [{
-    species: Pokemon(P.Cherrim, {form: 'overcast', var: 1})
+    species: Pokemon(P.Castform, {var: 2})
   }, {
-    species: Pokemon(P.Altaria, {var: 1})
+    species: Pokemon(P.Misdreavus, {var: 2})
   }],
   'Diamond Dust': [{
-    species: Pokemon(P.Abomasnow, {var: 1}),
+    species: Pokemon(P.Castform, {form: 'snowy', var: 2}),
   }, {
-    species: Pokemon(P.Jynx, {var: 2})
+    species: Pokemon(P.Weavile, {var: 1})
   }],
   Fog: [{
-    species: Pokemon(P.Wigglytuff, {var: 1})
+    species: Pokemon(P.Mawile, {var: 1})
   }, {
-    species: Pokemon(P.Grumpig, {var: 1})
+    species: Pokemon(P.Togekiss, {var: 1})
   }],
   'Heat Wave': [{
-    species: Pokemon(P.Torkoal, {var: 1})
+    species: Pokemon(P.Castform, {form: 'sunny', var: 2})
   }, {
-    species: Pokemon(P.Arcanine, {var: 2})
+    species: Pokemon(P.Roserade, {var: 1})
   }],
   Rain: [{
-    species: Pokemon(P.Starmie, {var: 1})
+    species: Pokemon(P.Castform, {form:'rainy', var: 2})
   }, {
-    species: Pokemon(P.Slowbro, {var: 2})
+    species: Pokemon(P.Floatzel, {var: 1})
   }],
   Sandstorm: [{
-    species: Pokemon(P.Gliscor, {var: 1})
+    species: Pokemon(P.Hippowdon, {var: 1})
   }, {
-    species: Pokemon(P.Whiscash, {var: 2})
+    species: Pokemon(P.Rhyperior, {var: 2})
   }],
   Snow: [{
-    species: Pokemon(P.Abomasnow, {var: 1})
+    species: Pokemon(P.Castform, {form: 'snowy', var: 2})
   }, {
-    species: Pokemon(P.Jynx, {var: 2})
+    species: Pokemon(P.Weavile, {var: 1})
   }],
   Thunderstorm: [{
-    species: Pokemon(P.Luxray, {var: 1})
+    species: Pokemon(P.Magnezone, {var: 1})
   }, {
-    species: Pokemon(P.Ampharos, {var: 2})
+    species: Pokemon(P.Jolteon, {var: 2})
   }],
   Sunny: [{
-    species: Pokemon(P.Furret, {var: 1})
+    species: Pokemon(P.Purugly, {var: 1})
   }, {
-    species: Pokemon(P.Linoone, {var: 1})
+    species: Pokemon(P.Tangrowth, {var: 1})
   }]
 }
 
