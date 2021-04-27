@@ -252,7 +252,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
 }, {
   docId: L.AZELF,
   quest: L.captureAzelf,
-  badge: 'potw-item-lureball',
+  badge: 'potw-encounter-azelf',
   title: 'Lake Valor Mystery',
   gate: CATCH_CHARM_RSE,
   hint: ['What is hiding at the lake?'],
@@ -261,8 +261,8 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
 }, {
   docId: L.UXIE,
   quest: L.captureUxie,
-  badge: 'potw-item-luxuryball',
-  title: 'Lake Acuity Myst',
+  badge: 'potw-encounter-uxie',
+  title: 'Lake Acuity Mystery',
   gate: CATCH_CHARM_RSE,
   hint: ['What is lurking near the lake?'],
   encounter: P.Uxie,
@@ -286,9 +286,18 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   encounter: P.Palkia,
   recyclable: true,
 }, {
+  docId: L.GIRANTINA,
+  quest: L.captureGirantina,
+  badge: 'potw-item-gresiousorb',
+  title: 'T̶̯̀ḧ̵̜ȅ̶̙ ̵̰͋D̷̤̆ĩ̷̲s̷̙̈́t̵̬͑o̸̞͠r̷̛̦t̸̩̓i̷͚͒o̵̖͊n̶̢̔ ̸͙̆W̶͉͠ö̸͜r̸̫̕l̴̫͂d̴͙̈',
+  gate: CATCH_CHARM_RSE,
+  hint: ['A portal to another world has opened up.'],
+  encounter: P.Giratina,
+  recyclable: true,
+}, {
   docId: L.HEATRAN,
   quest: L.captureHeatran,
-  badge: 'potw-485',
+  badge: 'potw-item-magmastone',
   title: 'A Stark Eruption',
   gate: CATCH_CHARM_RSE,
   hint: ['Something is happening on Stark Mountain.'],
@@ -297,7 +306,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
 }, {
   docId: L.REGIGIGAS,
   quest: L.captureRegigias,
-  badge: 'potw-486',
+  badge: 'potw-encounter-regigigas',
   title: 'A Temple Uncovered',
   gate: CATCH_CHARM_RSE,
   hint: ['A hidden temple has just been rediscovered.'],
@@ -306,7 +315,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
 }, {
   docId: L.DARKRAI,
   quest: L.captureDarkrai,
-  badge: 'potw-491',
+  badge: 'potw-item-membercarpod',
   title: 'The nightmare',
   gate: CATCH_CHARM_RSE,
   hint: ['You awake in the middle of the night in a cold sweat.'],
@@ -362,8 +371,8 @@ export const GLOBAL_QUEST_DATE = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'shinyRegice',
   badge: 'potw-378-shiny',
   boss: 'potw-378-shiny-var1' as P.BadgeId,
