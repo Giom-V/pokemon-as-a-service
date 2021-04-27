@@ -120,12 +120,23 @@ async function getRef(t: FirebaseFirestore.Transaction, adventureLog: FirebaseFi
     await t.set(adventureLog.doc(`${arr}${index}`), defVal)
     array.push(`${arr}${index}`)
     // Update metadata
+    console.log(`Update metadata for ${arr}`)
     await adventureLog.doc('meta').update({
       [arr]: array
     })
   }
 
-  const currLogId = array[array.length - 1]
+  let currLogId = array[array.length - 1]
+  if (currLogId === undefined) {
+    currLogId = `${arr}0`
+    console.log(`Create2 a new adventure log doc for ${arr}`)
+    await t.set(adventureLog.doc(`${arr}${index}`), defVal)
+    console.log(`Update metadata for ${arr}`)
+    await adventureLog.doc('meta').update({
+      [arr]: array
+    })
+  }
+  console.log(`Gen ref ${currLogId}`)
   const ref = adventureLog.doc(currLogId)
 
   return {
@@ -157,8 +168,8 @@ export async function updateGts(
           [opt.tradeId]: {
             partner: opt.gtsDoc.user2,
             timestamp: opt.gtsDoc.timestampCompleted,
-            offer: opt.gtsDoc.speciesId,
-            seeking: opt.gtsDoc.lookingForId,
+            offer: opt.gtsDoc.speciesId || opt.gtsDoc['species'],
+            seeking: opt.gtsDoc.lookingForId || opt.gtsDoc['lookingFor'],
           }
         }
       })
@@ -169,8 +180,8 @@ export async function updateGts(
           [opt.tradeId]: {
             partner: opt.gtsDoc.user2,
             timestamp: opt.gtsDoc.timestampCompleted,
-            offer: opt.gtsDoc.speciesId,
-            seeking: opt.gtsDoc.lookingForId,
+            offer: opt.gtsDoc.speciesId || opt.gtsDoc['species'],
+            seeking: opt.gtsDoc.lookingForId || opt.gtsDoc['lookingFor'],
           }
         }
       })
@@ -182,19 +193,20 @@ export async function updateGts(
           [opt.tradeId]: {
             partner: opt.gtsDoc.user2,
             timestamp: opt.gtsDoc.timestampCompleted,
-            offer: opt.gtsDoc.speciesId,
-            seeking: opt.gtsDoc.lookingForId,
+            offer: opt.gtsDoc.speciesId || opt.gtsDoc['species'],
+            seeking: opt.gtsDoc.lookingForId || opt.gtsDoc['lookingFor'],
           }
         }
       })
     } catch (e) {
+      console.log(`Shoot - GTS AL fail2 ${e}`)
       await t.set(ref, {
         completed: {
           [opt.tradeId]: {
             partner: opt.gtsDoc.user2,
             timestamp: opt.gtsDoc.timestampCompleted,
-            offer: opt.gtsDoc.speciesId,
-            seeking: opt.gtsDoc.lookingForId,
+            offer: opt.gtsDoc.speciesId || opt.gtsDoc['species'],
+            seeking: opt.gtsDoc.lookingForId  || opt.gtsDoc['lookingFor'],
           }
         }
       })

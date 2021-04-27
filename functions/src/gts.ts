@@ -167,7 +167,12 @@ export async function getTradeHistory(userId, limit = 2) {
   // Either get from adventure log or populate from collection
   let docArr = await A.adventureLogNumber(userId, 'gts')
   let docNo = await A.adventureLogNumber(userId, 'countGts')
-  let tradeData = await A.readGts(userId, {limit}) // Only read 2 docs for now
+  let tradeData
+  try {
+    tradeData = await A.readGts(userId, {limit}) // Only read 2 docs for now
+  } catch (e) {
+    throw new functions.https.HttpsError('internal', e)
+  }
 
   if (tradeData.length) {
     return {
@@ -227,7 +232,11 @@ exports.gts_history = functions.https.onCall(async (data, context) => {
   if (data) {
     limit = data.limit
   }
-  return await getTradeHistory(userId, limit || 2)
+  try {
+    return await getTradeHistory(userId, limit || 2)
+  } catch (e) {
+    throw new functions.https.HttpsError('internal', e)
+  }
 })
 
 exports.gts_upload = functions.https.onCall(async (data, context) => {
