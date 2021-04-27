@@ -84,7 +84,7 @@ class MyApp extends PolymerElement {
           background-color: black;
         }
 
-        @media (prefers-color-scheme: dark) {
+        /*@media (prefers-color-scheme: dark) {
           :host {
             --app-primary-color: #111;
             --app-secondary-color: #ccc;
@@ -102,7 +102,7 @@ class MyApp extends PolymerElement {
           :host input {
             background-color: black;
           }
-        }
+        }*/
 
         #drawer div {
           background-color: var(--app-drawer-color);
