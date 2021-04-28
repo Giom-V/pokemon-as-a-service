@@ -1,8 +1,8 @@
 import test from 'ava'
 import { UserDoc, Users } from '../db-types'
 import {addIf, deduplicate, ENCOUNTERS} from '../encounter'
-import { Globe } from '../shared/locations-list'
-import { CATCH_CHARM_RSE } from '../shared/quests'
+import { Globe, Location } from '../shared/locations-list'
+import { CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../shared/quests'
 import { BadgeId } from '../shared/type-pokemon'
 import * as P from '../shared/type-pokemon'
 import { Pokemon } from '../shared/badge'
@@ -50,15 +50,16 @@ test('Duplicate behavior', t => {
     currentBadges: [
       P.Caterpie,
       P.Weedle,
-      Pokemon(P.Pidgey, {gender: 'male'}),
+      P.Snorunt,
+      Pokemon(P.Snorunt, {gender: 'male'}),
       Pokemon(P.Rattata, {shiny: true}),
       Pokemon(P.Spearow, {form: 'a'}),
       Pokemon(P.Ekans, {var: 2}),
-      Pokemon(P.Paras, {gender: 'female'}),
-      Pokemon(P.Paras, {gender: 'male'}),
+      Pokemon(P.Ralts, {gender: 'female'}),
+      Pokemon(P.Ralts, {gender: 'male'}),
     ],
     eggs: [],
-    hiddenItemsFound: [],
+    hiddenItemsFound: [CATCH_CHARM_GSC],
     items: {},
     lastPokeball: 0,
     ldap: 'nobody',
@@ -66,17 +67,17 @@ test('Duplicate behavior', t => {
     battleStadiumRecord: [],
   }
   const now = new Date()
-  const location = Globe['US-BLD'] // Boulder is Mountainous
+  const location: Location = {...Globe['US-BLD'], forecast: 'Snow'} // Boulder is Mountainous
   const encounter = common(userDoc, now, location)
-  t.true(encounter.list.includes('potw-010' as BadgeId))
+  t.true(encounter.list.includes('potw-010'))
 
   const availableList = deduplicate(encounter, userDoc.currentBadges as BadgeId[], false)
   t.false(availableList.includes('potw-010'), 'Simple Pokemon should be considered duplicate')
-  t.true(availableList.includes('potw-016'), 'Genders are considered duplicates')
+  t.true(availableList.includes('potw-361'), 'Genders are considered duplicates')
   t.true(availableList.includes('potw-019'), 'Shinies are considered duplicates')
   t.true(availableList.includes('potw-021'), 'Forms are considered duplicates')
   t.true(availableList.includes('potw-023'), 'Vars are considered duplicates')
-  t.false(availableList.includes('potw-046'), 'Genders are considered dupliates if you have both female and male')
+  t.false(availableList.includes('potw-280'), 'Genders are considered dupliates if you have both female and male')
 })
 
 test('AddIf', t => {

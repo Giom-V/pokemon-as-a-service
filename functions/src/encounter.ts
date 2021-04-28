@@ -1,20 +1,22 @@
-import { DbRaid, UserDoc, Users } from "./db-types";
-import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE } from "./shared/quests";
-import { BadgeId } from "./shared/type-pokemon";
-import * as P from './shared/type-pokemon'
-import { SHINY_LIST } from "./shared/shiny";
-import { Badge, Pokemon } from "./shared/badge";
-import {ItemId} from './shared/type-item'
-import { RED_ORB, BLUE_ORB } from "./shared/legendary-quests";
+import { DbRaid, UserDoc, Users } from './db-types'
+import { timeOfDay } from './location.utils'
+import { Badge, Pokemon } from './shared/badge'
+import { RED_ORB, BLUE_ORB } from './shared/legendary-quests'
 import { season, Location, WeatherType, TerrainType, RegionType } from './shared/locations-list'
-import spacetime from 'spacetime'
-import { timeOfDay } from "./location.utils";
-
-import {kanto} from './shared/pokemon/kanto'
-import {johto} from './shared/pokemon/johto'
-import {hoenn} from './shared/pokemon/hoenn'
-import {sinnoh} from './shared/pokemon/sinnoh'
+import * as Pkmn from './shared/pokemon'
+import { kanto } from './shared/pokemon/kanto'
+import { johto } from './shared/pokemon/johto'
+import { hoenn } from './shared/pokemon/hoenn'
+import { sinnoh } from './shared/pokemon/sinnoh'
 import { PokemonData } from './shared/pokemon/types'
+import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE } from './shared/quests'
+import { SHINY_LIST } from './shared/shiny'
+import { ItemId } from './shared/type-item'
+import { BadgeId } from './shared/type-pokemon'
+import * as P from './shared/type-pokemon'
+
+import spacetime from 'spacetime'
+
 
 function fromDatabase(gift: ItemId) {
   return [
@@ -76,13 +78,21 @@ export const RELEASE_GREAT = [ 'potw-002', 'potw-005', 'potw-008', 'potw-011', '
   ...fromDatabase('greatball')
 ]
 
-export function deduplicate(encounters: Encounter, currentBadges: BadgeId[], duplicates: boolean) {
-  return duplicates ?
-    encounters.list :
-    encounters.list
-      .filter(i => !currentBadges.includes(i))
-      .filter(i => !(currentBadges.includes(`${i}-male` as BadgeId) &&
-        currentBadges.includes(`${i}-female` as BadgeId)))
+export function deduplicate(
+    encounters: Encounter, currentBadges: readonly BadgeId[],
+    duplicates: boolean) {
+  if (duplicates) return encounters.list
+
+  const badges: ReadonlySet<BadgeId> = new Set(currentBadges)
+  return encounters.list.filter((id) => {
+    if (Pkmn.get(id)?.gender?.length) {
+      return !(
+          badges.has(`${id}-male` as BadgeId) &&
+          badges.has(`${id}-female` as BadgeId))
+    } else {
+      return !badges.has(id)
+    }
+  })
 }
 
 const nop = () => ''
