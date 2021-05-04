@@ -324,7 +324,7 @@ class MyQuests extends PolymerElement {
         })
         if (!endOf) {
           document.getElementById('quest-dialog-details').innerHTML +=
-            `<a href="/dowsing?${quest.docId}">All tasks have been completed!</a>`
+            `<a href="/dowsing?${quest.docId}">All tasks have been completed! Click here!</a>`
         }
       }
     }

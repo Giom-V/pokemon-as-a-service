@@ -292,7 +292,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   title: 'T̶̯̀ḧ̵̜ȅ̶̙ ̵̰͋D̷̤̆ĩ̷̲s̷̙̈́t̵̬͑o̸̞͠r̷̛̦t̸̩̓i̷͚͒o̵̖͊n̶̢̔ ̸͙̆W̶͉͠ö̸͜r̸̫̕l̴̫͂d̴͙̈',
   gate: CATCH_CHARM_RSE,
   hint: ['A portal to another world has opened up.'],
-  encounter: P.Giratina,
+  encounter: Pokemon(P.Giratina, {form: 'altered'}),
   recyclable: true,
 }, {
   docId: L.HEATRAN,
@@ -315,10 +315,11 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
 }, {
   docId: L.DARKRAI,
   quest: L.captureDarkrai,
-  badge: 'potw-item-membercarpod',
+  badge: 'potw-item-membercard',
   title: 'The nightmare',
   gate: CATCH_CHARM_RSE,
   hint: ['You awake in the middle of the night in a cold sweat.'],
+  encounter: P.Darkrai,
   recyclable: true,
 }, {
   docId: L.MANAPHY,
@@ -328,6 +329,15 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_RSE,
   hint: ['You have encountered an egg on the beach.'],
   encounter: P.Manaphy,
+  recyclable: true,
+}, {
+  docId: L.SHAYMIN,
+  quest: L.captureShaymin,
+  badge: 'potw-item-gracidea',
+  title: 'Flowers are in bloom',
+  gate: CATCH_CHARM_RSE,
+  hint: ['Professor Oak has sent you a letter.'],
+  encounter: Pokemon(P.Shaymin, {form: 'land'}),
   recyclable: true,
 }]
 
