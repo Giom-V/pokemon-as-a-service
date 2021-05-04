@@ -63,6 +63,7 @@ exports.dowse = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {hiddenId} = data
   console.info(`Hidden Id ${hiddenId}`)
+  const hiddenItem = hiddenId.replace('?', '')
 
   const isLegendaryQuest = Q.LEGENDARY_ITEM_QUESTS.filter(item => item.docId === hiddenId)
   if (isLegendaryQuest.length) {
@@ -72,14 +73,13 @@ exports.dowse = functions.https.onCall(async (data, context) => {
       encounter: isLegendaryQuest[0].encounter,
       noShare: false,
     }
-    return await foundPokemon(userId, dowse, hiddenId)
+    return await foundPokemon(userId, dowse, hiddenItem)
   }
 
   await gameConfigLoad()
 
-  const doc = await db.collection('hiddenItems').doc(hiddenId.replace('?', '')).get()
+  const doc = await db.collection('hiddenItems').doc(hiddenItem).get()
   if (doc.exists) {
-    const hiddenItem = doc.id;
     const data = doc.data() as DowseItemDoc | DowsePokemonDoc | DowseEggDoc
     if (!data.active) {
       throw new functions.https.HttpsError('failed-precondition', 'There is nothing here.');
@@ -199,7 +199,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     if (hiddenItemsFound.includes(hiddenItem)) {
       throw new functions.https.HttpsError('already-exists', 
         'You return to the area. You spot the footprints where the Pokémon once was.');
-    } 
+    }
 
     const userJoin = (() => {
       if (lastPokeball.toMillis) {
@@ -438,7 +438,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
         hiddenItemsFound.push(MAGNETTRAIN_PASS)
       } else if (haircutBrosArray().includes(hiddenItem)) {
         return await runHaircutShop(t, user, hiddenItem)
-      } else if (Object.keys(Questions).includes(hiddenItem)) {
+      } else if (radioQuizHiddenIds().includes(hiddenItem)) {
         return await runRadioQuiz(hiddenItem)
       }
       await t.update(userRef, {
@@ -547,7 +547,7 @@ async function runRadioQuiz(hiddenItem: string) {
   const question = Questions[questionId]
 
   return {
-    id: questionId,
+    id: question.id,
     hiddenItem,
     question: question.question,
     options: question.options
