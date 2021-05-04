@@ -67,21 +67,26 @@ class MyApp extends PolymerElement {
         }
 
         :host(.dark) {
-          --app-primary-color: #111;
+          --app-primary-color: #212121;
           --app-secondary-color: #ccc;
           --app-text-color: #ccc;
-          --app-drawer-color: #111;
-          --paper-toggle-color: white;
+          --app-drawer-color: #212121;
+          --paper-toggle-color: #E0E0E0;
           --h1-color: #ccc;
-          --input-bg: black;
-          --primary-background-color: #555;
+          --input-bg: #212121;
+          --primary-background-color: #424242;
           --primary-text-color: #ccc;
 
           color: #ccc;
         }
 
         :host(.dark) input {
-          background-color: black;
+          background-color: #212121;
+          color: #ccc;
+        }
+
+        :host(.dark) a.visited {
+          color: #03A9F4;
         }
 
         /*@media (prefers-color-scheme: dark) {

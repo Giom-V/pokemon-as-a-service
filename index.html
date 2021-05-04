@@ -122,6 +122,10 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         --primary-text-color: #ccc;
       }
 
+      body.dark a.visited {
+        color: #03A9F4;
+      }
+
       /*@media (prefers-color-scheme: dark) {
         body {
           background-color: #333;
@@ -395,7 +399,10 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       <img class='small' src='/images/sprites/items/potw-item-lustrousorb.png'>
       <paper-button id='btn-login' raised style="display:none">Login to Start</paper-button>
       <h3>
-        v1.4.21.10
+        v1.4.22
+      </h3>
+      <h3>
+        <strong>Tip <span id="tip"></span></strong>
       </h3>
     </div>
     <my-app></my-app>
@@ -609,10 +616,23 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
     </noscript>
     <script>
       // Global function
-      function setDarkMode() {
-        document.getElementsByTagName('body')[0].classList.add('dark')
-        document.getElementsByTagName('my-app')[0].classList.add('dark')
+      function setDarkMode(isDark) {
+        if (isDark) {
+          document.getElementsByTagName('body')[0].classList.add('dark')
+          document.getElementsByTagName('my-app')[0].classList.add('dark')
+        } else {
+          document.getElementsByTagName('body')[0].classList.remove('dark')
+          document.getElementsByTagName('my-app')[0].classList.remove('dark')
+        }
       }
+      if (localStorage['darktheme'] === 'true' || localStorage['darktheme'] === true) {
+        setDarkMode(true)
+      }
+      const tips = [
+        "Did you know that tips may show up here?"
+      ]
+      const selectedTip = tips[Math.floor(Math.random() * tips.length)]
+      document.getElementById('tip').innerText = selectedTip
     </script>
     <!-- Built with love using Polymer Starter Kit -->
   </body>

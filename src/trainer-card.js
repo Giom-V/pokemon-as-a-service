@@ -147,6 +147,12 @@ class TrainerCard extends PolymerElement {
           <paper-toggle-button id="flag-picker3">
             Use Dialog-based pickers for items and Pokémon (Alpha)
           </paper-toggle-button>
+
+          <paper-toggle-button id="flag-darktheme">
+            Enable Dark Theme
+          </paper-toggle-button>
+          <br>
+          <em>Note: This only activates the theme for this browser</em>
         </p>
       </div>
 
@@ -163,7 +169,7 @@ class TrainerCard extends PolymerElement {
         <paper-button id="al-gts">Regenerate Trade History</paper-button>
         <paper-button id="al-itemhistory">Regenerate Item Usage History</paper-button>
         <paper-button id="al-pokemon">Regenerate local Pokémon database cache</paper-button>
-      </div>
+        </div>
 
       <div class="card">
         <h1>Records</h1>
@@ -243,6 +249,11 @@ class TrainerCard extends PolymerElement {
 
     if (this.settings.flagPicker3) {
       this.$['flag-picker3'].checked = this.settings.flagPicker3
+    }
+
+    if (localStorage.getItem('darktheme') === 'true' ||
+        localStorage.get('darktheme') === true) {
+      this.$['flag-darktheme'].checked = true
     }
 
     if (this.settings.trainerClass) {
@@ -370,6 +381,11 @@ class TrainerCard extends PolymerElement {
       } catch (e) {
         console.error('Error')
       }
+    }
+
+    this.$['flag-darktheme'].onclick = async () => {
+      localStorage.setItem('darktheme', this.$['flag-darktheme'].checked)
+      setDarkMode(this.$['flag-darktheme'].checked)
     }
 
     this.$['al-battlebox'].onclick = async () => {
