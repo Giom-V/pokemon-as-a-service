@@ -1,4 +1,4 @@
-const badge = 'potw-141'
+const badge = 'potw-142'
 
 ///
 const admin = require('firebase-admin');
