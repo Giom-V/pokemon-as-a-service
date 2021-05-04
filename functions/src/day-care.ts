@@ -732,7 +732,8 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     }
     const badge = Badge.toBadge(egg.species)
 
-    if (!specials.shiny && SHINY_LIST.includes(egg.species)) {
+    const eggCanBeShiny = (SHINY_LIST.includes(egg.species) || Club.babyProduced.includes(egg.species))
+    if (!specials.shiny && eggCanBeShiny) {
       // BREEDING CLUB SPECIAL - 3x increase to be shiny in public daycare
       if (!isPrivate && Club.babyProduced.includes(egg.species)) {
         if ((Math.random() / 3) < SHINY_RATE(hiddenItemsFound, isPrivate)) {
@@ -752,7 +753,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       // Apply variation
       badge.variant = variationBadge.variant
     }
-    if (variationBadge.form) {
+    if (variationBadge.form && Pkmn.get(egg.species).syncableForms?.includes(variationBadge.form)) {
       // Apply form
       badge.form = variationBadge.form
     }
