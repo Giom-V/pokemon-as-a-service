@@ -63,7 +63,22 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Tailwind' | 'Magma Storm' | 'Dark Void' | 'Seed Flare' | 'Shadow Force' |
     'Acid Spray' | 'Autotomize' | 'Rototiller' | 'Liquidation' | 'Inferno' |
     'Eerie Impulse' | 'Heart Stamp' | 'Bullet Punch' | 'Synchronoise' | 'Glare' |
-    'Venom Drench' | 'Coil' |
-    'Rock Throw' | 'Yawn' | 'Struggle Bug' | 'Focus Energy' | 'Dragon Claw' |
-    'Hex' |
+    'Venom Drench' | 'Coil' | 'Rock Throw' | 'Yawn' | 'Struggle Bug' |
+    'Focus Energy' | 'Dragon Claw' | 'Hex' | 'Bounce' | 'Flail' | /* 'Razor Wind' | */
+    /* 'Skull Bash' | */ 'Hone Claws' | /* 'Guard Split' | 'Power Split' | 'Wonder Room' | */
+    'Venoshock' | 'Telekinesis' | /* 'Magic Room' | */
+    /* 'Smack Down' | 'Storm Throw' | 'Flame Burst' | 'Sludge Wave' | */ 'Electro Ball' |
+    'Soak' | 'Flame Charge' | /* 'Low Sweep' | 'Chip Away' | */
+    /* 'Clear Smog' | 'Stored Power' | 'Quick Guard' | 'Heal Pulse' | 'Sky Drop' | */
+    /* 'Shift Gear' | 'Circle Throw' | 'Incinerate' | 'Reflect Type' | 'Conversion' | */
+    /* 'Conversion2' | 'Substitute' | 'Sand Tomb' | 'Fire Spin' | 'Whirlpool' | */
+    /* 'Wrap' | 'Final Gambit' | 'Bestow' | 'Water Pledge' |
+    'Grass Pledge' | 'Fire Pledge' | */ 'Frost Breath' | /* 'Work Up' | */
+    'Wild Charge' | /* 'Dual Chop' | 'Horn Leech' |
+    'Sacred Sword' | */ 'Razor Shell' | /* 'Leaf Tornado' | 'Steamroller' | */
+    'Cotton Guard' | /* 'Night Daze' | 'Psystrike' | 'Tail Slap' |
+    'Head Charge' | 'Gear Grind' | 'Searing Shot' | 'Techno Blast' | 'Relic Song' |
+    'Secret Sword' | 'Glaciate' | 'Bolt Strike' | 'Blue Flare' | 'Fiery Dance' |
+    'Freeze Shock' | 'Ice Burn' | 'Icicle Crash' | 'V-Create' |
+    'Fusion Flare' | 'Fusion Bolt' | */
     'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield'

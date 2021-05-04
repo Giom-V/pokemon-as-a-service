@@ -343,7 +343,6 @@ const changeWeather = (field: Field, weather: WeatherType) => {
   log.push(field.weather.onActivation(undefined))
 }
 
-// 99+ moves
 export const Movepool: Movepool = {
   Acid: {
     name: 'Acid',
@@ -698,6 +697,24 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Flinch(inp, 0.25),
   },
+  'Bounce': {
+    name: 'Bounce', type: 'Flying',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.85, criticalHit: 1, power: 1.05,
+    onBeforeMove: ({caster, move}) => {
+      const inAir = getCondition(caster, 'Bouncing')
+      if (!inAir) {
+        move.failed = true
+        return APPLY_TEMP_STATUS(caster, StatusMap.Bouncing,
+          `${caster.species} jumped to the skies`)
+      }
+      removeCondition(caster, 'Bouncing') // Reset
+      return {
+        msg: [`${caster.species} came down from the sky!`]
+      }
+    },
+    onAfterMove: nop,
+  },
   'Brave Bird': {
     name: 'Brave Bird',
     accuracy: 1,
@@ -969,6 +986,13 @@ export const Movepool: Movepool = {
       log.push(BUFF_STAT(input.caster, input, 'spDefense', 1))
       return log
     }
+  },
+  'Cotton Guard': {
+    name: 'Cotton Guard', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    onBeforeMove: noop,
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'defense', 3)
   },
   'Cotton Spore': {
     name: 'Cotton Spore',
@@ -1502,6 +1526,34 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
+  'Electro Ball': {
+    name: 'Electro Ball', type: 'Electric',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    onBeforeMove: ({caster, target, move}) => {
+      /**
+       * More than 100%, or exactly 0	40
+       * 50.01% - 100%	60
+       * 33.34% - 50%	80
+       * 25.01% - 33.33%	120
+       * 0.01% - 25%	150
+       */
+      const speedRatio = target.speed / caster.speed
+      if (speedRatio === 0 || speedRatio > 1) {
+        move.power = 0.6
+      } else if (speedRatio > 0.5) {
+        move.power = 0.8
+      } else if (speedRatio > 0.33) {
+        move.power = 1
+      } else if (speedRatio > 0.25) {
+        move.power = 1.4
+      } else {
+        move.power = 1.7
+      }
+      return newLog()
+    },
+    onAfterMove: nop
+  },
   Electroweb: {
     name: 'Electroweb',
     accuracy: 0.95,
@@ -1729,6 +1781,44 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Burn(inp, 0.25),
   },
+  /**
+   * HP ≥ 68.75%	20
+   * 35.42% ≤ HP < 68.75%	40
+   * 20.83% ≤ HP < 35.42%	80
+   * 10.42% ≤ HP < 20.83%	100
+   * 4.17% ≤ HP < 10.42%	150
+   * HP < 4.17%	200
+   */
+  'Flail' :{
+    name: 'Flail', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 1, power: 1,
+    onBeforeMove: ({caster, move}) => {
+      const ratio = caster.currentHp / caster.totalHp
+      if (ratio >= 0.6875) {
+        move.power = 0.4
+      } else if (ratio >= 0.3542) {
+        move.power = 0.6
+      } else if (ratio >= 0.2083) {
+        move.power = 1
+      } else if (ratio >= 0.1042) {
+        move.power = 1.2
+      } else if (ratio >= 0.0417) {
+        move.power = 1.7
+      } else {
+        move.power = 2.2
+      }
+      return newLog()
+    },
+    onAfterMove: nop,
+  },
+  'Flame Charge': {
+    name: 'Flame Charge', type: 'Fire',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.7, accuracy: 1, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'speed', 1)
+  },
   'Flamethrower': {
     name: 'Flamethrower',
     accuracy: 1,
@@ -1787,7 +1877,7 @@ export const Movepool: Movepool = {
   },
   'Fly': {
     name: 'Fly',
-    accuracy: 1,
+    accuracy: 0.95,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
@@ -1881,6 +1971,13 @@ export const Movepool: Movepool = {
     type: 'Grass',
     onBeforeMove: nop,
     onAfterMove: RECHARGE
+  },
+  'Frost Breath': {
+    name: 'Frost Breath', type: 'Ice',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.8, accuracy: 0.9, criticalHit: Infinity,
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   'Fury Cutter': {
     name: 'Fury Cutter',
@@ -2173,6 +2270,18 @@ export const Movepool: Movepool = {
       return { msg: [] }
     },
     onAfterMove: nop
+  },
+  'Hone Claws': {
+    name: 'Hone Claws', type: 'Dark',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    onBeforeMove: noop,
+    onAfterMove: (inp) => {
+      const log = newLog()
+      log.push(BUFF_STAT(inp.caster, inp, 'attack', 1))
+      log.push(BUFF_STAT(inp.caster, inp, 'speed', 1))
+      return log
+    }
   },
   Howl: {
     name: 'Howl', type: 'Dark', sound: true,
@@ -3373,6 +3482,18 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop
   },
+  'Razor Shell': {
+    name: 'Razor Shell', type: 'Water',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.95, accuracy: 0.95, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => {
+      if (Math.random() < 0.5) {
+        return BUFF_STAT(inp.target, inp, 'defense', -1)
+      }
+      return newLog()
+    }
+  },
   Reflect: {
     name: 'Reflect',
     accuracy: Infinity,
@@ -3949,6 +4070,19 @@ export const Movepool: Movepool = {
     },
     onAfterMove: nop,
   },
+  Soak: {
+    name: 'Soak', type: 'Water',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 1, criticalHit: 0,
+    onBeforeMove: noop,
+    onAfterMove: ({target}) => {
+      const log = newLog()
+      target.type1 = 'Water'
+      target.type2 = 'Water'
+      log.add(`${target.species} became a Water-type!`)
+      return log
+    }
+  },
   'Solar Beam': {
     name: 'Solar Beam',
     accuracy: 1,
@@ -4180,6 +4314,8 @@ export const Movepool: Movepool = {
       caster.heldItemConsumed = target.heldItemConsumed
       target.heldItem = casterHeldItem
       target.heldItemConsumed = casterHeldItemConsumed
+      APPLY_TEMP_STATUS(caster, StatusMap.Switcherooed)
+      APPLY_TEMP_STATUS(target, StatusMap.Switcherooed)
       const log = newLog()
       log.add(`${caster.species} swapped items with ${target.species}`)
       return log
@@ -4254,6 +4390,15 @@ export const Movepool: Movepool = {
     type: 'Normal',
     onBeforeMove: nop,
     onAfterMove: (inp) => RECOIL(inp, 4),
+  },
+  Telekinesis: {
+    name: 'Telekinesis', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    onBeforeMove: noop,
+    onAfterMove: ({target}) => {
+      return APPLY_TEMP_STATUS(target, StatusMap.Float, `${target} started floating`)
+    }
   },
   Thrash: {
     // Clone of Petal Dance
@@ -4493,6 +4638,19 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Venoshock': {
+    name: 'Venom Drench', type: 'Poison',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 0, power: 0.85,
+    onBeforeMove: nop,
+    onAfterMove: ({target, move}) => {
+      const log = newLog()
+      if (target.status?.name === 'Poison') {
+        move.power *= 2
+      }
+      return log
+    }
+  },
   'Volt Tackle': {
     name: 'Volt Tackle',
     accuracy: 1,
@@ -4603,6 +4761,13 @@ export const Movepool: Movepool = {
       return {msg: []}
     },
     onAfterMove: nop
+  },
+  'Wild Charge': {
+    name: 'Wild Charge', type: 'Electric',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.5, accuracy: 1, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => RECOIL(inp, 4)
   },
   'Will-O-Wisp': {
     name: 'Will-O-Wisp',
