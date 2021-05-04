@@ -7,6 +7,8 @@ import * as admin from 'firebase-admin'
 import * as functions from 'firebase-functions'
 import { randomItem } from "./utils";
 import { ItemId } from "./shared/type-item";
+// Shim until Node v12: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries
+const fromEntries = require('object.fromentries');
 
 const db = admin.firestore()
 const MAX_QUESTS = 5
@@ -126,10 +128,10 @@ const getNewResearch = (user: Users.Doc, activeResearch: {[researchId: string]: 
   if (activeResearch && Object.keys(activeResearch).length >= MAX_QUESTS) {
     return undefined // Max of 5 tasks at once
   }
-  const availableResearch = Object.entries(ACTIVE_RESEARCH).filter(([_, val]) => {
+  const availableResearch = fromEntries(Object.entries(ACTIVE_RESEARCH).filter(([_, val]) => {
     const rc = user.researchCompleted || 0
     return rc >= val.level
-  })
+  }))
   const researchId = (() => {
     while (true) {
       const randomId = randomItem(Object.keys(availableResearch))
