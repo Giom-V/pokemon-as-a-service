@@ -22,6 +22,7 @@ const emptyRaid = () => {
     state: 0,
     timestampLastUpdated: undefined,
     isPublic: false,
+    wishes: 0,
   }
   return raid
 }

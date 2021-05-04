@@ -313,6 +313,7 @@ export interface DbRaid {
     playerHps: number[]
     opponentHps: number[]
   }
+  wishes: number
 }
 
 interface DbTradeRoomParticipant {
