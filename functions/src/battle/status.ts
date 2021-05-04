@@ -233,6 +233,30 @@ export const StatusMap: IStatusMap = {
     },
     onDeactivation: nop,
   },
+  Float: {
+    name: 'Float',
+    turnsActive: 0,
+    onTargetMove: ({move}) => {
+      const log = newLog()
+      if (move.type === 'Ground') {
+        move.failed = true
+        log.add('The target is floating in the air!')
+      }
+      move.accuracy = Infinity // Guaranteed hit
+      return log
+    },
+    onActivation: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: (target, status) => {
+      const log = newLog()
+      if (status.turnsActive === 3) {
+        removeCondition(target, 'Float')
+      }
+      return log
+    },
+  },
   Focused: {
     name: 'Focused',
     turnsActive: 0,
@@ -530,10 +554,11 @@ export const StatusMap: IStatusMap = {
     turnsActive: 0,
     onActivation: nop,
     onTurnStart: (status, _, move) => {
+      const log = newLog()
       if (move.sound) {
         move.failed = true
       }
-      return { msg: [] }
+      return log
     },
     onTurnEnd: (caster: Pokemon, status: Status) => {
       // Lasts two turns
@@ -544,6 +569,16 @@ export const StatusMap: IStatusMap = {
       }
       return { msg: [] }
     },
+    onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+  },
+  Switcherooed: {
+    name: 'Switcherooed',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: nop,
     onTargetMove: nop,
     onAfterTargetMove: nop,
     onDeactivation: nop,
@@ -559,7 +594,7 @@ export const StatusMap: IStatusMap = {
         move.power *= 2
         return { msg: [] }
       }
-      move.failed = true
+      move.accuracy = 0
       return { msg: [] }
     },
     onAfterTargetMove: nop,
@@ -576,7 +611,7 @@ export const StatusMap: IStatusMap = {
         move.power *= 2
         return { msg: [] }
       }
-      move.failed = true
+      move.accuracy = 0
       return { msg: [] }
     },
     onAfterTargetMove: nop,
@@ -599,7 +634,30 @@ export const StatusMap: IStatusMap = {
         move.power *= 2
         return { msg: [] }
       }
-      move.failed = true
+      move.accuracy = 0
+      return { msg: [] }
+    },
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+  },
+  Bouncing: {
+    name: 'Bouncing',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: nop,
+    onTargetMove: ({move}) => {
+      if (move.name === 'Thunder' ||
+          move.name === 'Sky Uppercut' ||
+          move.name === 'Hurricane') {
+        move.power *= 1
+        return { msg: [] }
+      }
+      if (move.name === 'Gust') {
+        move.power *= 2
+        return { msg: [] }
+      }
+      move.accuracy = 0
       return { msg: [] }
     },
     onAfterTargetMove: nop,
@@ -612,7 +670,7 @@ export const StatusMap: IStatusMap = {
     onTurnStart: nop,
     onTurnEnd: nop,
     onTargetMove: ({move}) => {
-      move.failed = true
+      move.accuracy = 0
       return { msg: [] }
     },
     onAfterTargetMove: nop,
@@ -626,7 +684,13 @@ export const StatusMap: IStatusMap = {
     onTurnEnd: (target, status) => {
       const log = newLog()
       if (status.turnsActive === 2) {
-        log.push(logHeal(target, target.totalHp / 2))
+        const heal = (() => {
+          if (getCondition(target, 'Raid')) {
+            return target.totalHp / 16
+          }
+          return target.totalHp / 2
+        })()
+        log.push(logHeal(target, heal))
         log.add(`${target.species}'s wish came true`)
         removeCondition(target, 'Wishful')
       }

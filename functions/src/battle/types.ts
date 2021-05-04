@@ -98,6 +98,7 @@ export type TStatus =
   'Energized' |
   'Fire Trap' |
   'Flinch' |
+  'Float' |
   'Focused' |
   'Frozen' |
   'Ingrained' |
@@ -112,10 +113,12 @@ export type TStatus =
   'Recharge' |
   'Safeguard' |
   'Speechless' |
+  'Switcherooed' |
   'Thrashing' |
   'Underground' |
   'Underwater' |
   'InAir' |
+  'Bouncing' |
   'Wishful'
 
 export interface Status {

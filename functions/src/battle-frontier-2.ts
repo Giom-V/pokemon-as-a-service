@@ -125,18 +125,15 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move,
 
   // Create move
   log.add(`${prefix} ${caster.species} used ${move.name}`)
-  // Check accuracy
-  if (move.accuracy < Math.random()) return log.add('The attack missed!') // Miss. Exit now.
-  const {mult} = log.push(typeMultiplier(target, move.type)) as TypeMultiplier
-  if (!mult) return log // No effect. Exit now.
 
   let statusLog, tempStatusLog;
   if (move.power > 0 && target.status) {
     statusLog = target.status.onTargetMove(moveInput)
   }
   if (move.power > 0 && target.conditions) {
+    tempStatusLog = newLog()
     target.conditions.forEach(condition => {
-      tempStatusLog = condition.onTargetMove(moveInput)
+      tempStatusLog.push(condition.onTargetMove(moveInput))
     })
   }
 
@@ -150,6 +147,11 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move,
     }
     return log // Second no-op. Exit now.
   }
+
+  // Check accuracy
+  if (move.accuracy < Math.random()) return log.add('The attack missed!') // Miss. Exit now.
+  const {mult} = log.push(typeMultiplier(target, move.type)) as TypeMultiplier
+  if (!mult) return log // No effect. Exit now.
   
   // Apply damage
   // Critical Hit calculator
@@ -796,7 +798,7 @@ export function execute(
   }
 
   players.forEach(player => {
-    if (player.heldItemTotallyConsumed) {
+    if (player.heldItemTotallyConsumed && !getCondition(player, 'Switcherooed')) {
       log.playerHeldItemsConsumed.push(player.heldItemKey)
     } else {
       log.playerHeldItemsConsumed.push(undefined)
