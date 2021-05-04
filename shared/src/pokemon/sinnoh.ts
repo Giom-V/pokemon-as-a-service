@@ -18,6 +18,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Crunch', 'Growth'],
+      ['Iron Tail', 'Swords Dance'],
     ],
   },
   'potw-388': {
@@ -36,6 +37,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Crunch', 'Growth'],
+      ['Iron Tail', 'Swords Dance'],
     ],
   },
   'potw-389': {
@@ -53,6 +55,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Crunch', 'Growth'],
+      ['Frenzy Plant', 'Iron Tail', 'Swords Dance'],
     ],
   },
   'potw-390': {
@@ -68,7 +71,8 @@ export const sinnoh: PokemonData = {
       'Swagger', 'Fire Punch', 'Thunder Punch', 'Mud-Slap', 'Rollout', 
     ],
     novelMoves: [[],
-      ['Acrobatics', 'Will-O-Wisp']
+      ['Acrobatics', 'Will-O-Wisp'],
+      ['Thunder Punch', 'Bulk Up'],
     ],
   },
   'potw-391': {
@@ -85,7 +89,8 @@ export const sinnoh: PokemonData = {
       'Rock Slide',
     ],
     novelMoves: [[],
-      ['Acrobatics', 'Will-O-Wisp']
+      ['Acrobatics', 'Will-O-Wisp'],
+      ['Thunder Punch', 'Bulk Up'],
     ],
   },
   'potw-392': {
@@ -98,10 +103,11 @@ export const sinnoh: PokemonData = {
     moveTMs: [...generalTms, 'Hyper Beam', 'Giga Impact',
       'Focus Punch', 'Bulk Up', 'Sunny Day', 'Iron Tail', 'Dig', 'Will-O-Wisp', 'Swords Dance',
       'Swagger', 'Fire Punch', 'Thunder Punch', 'Mud-Slap', 'Rollout', 'Rock Tomb', 'Focus Blast',
-      'Rock Slide', 'Blast Burn',
+      'Rock Slide', 'Blast Burn', 'Calm Mind',
     ],
     novelMoves: [[],
-      ['Acrobatics', 'Bulk Up']
+      ['Acrobatics', 'Bulk Up'],
+      ['Blast Burn', 'Focus Blast', 'Solar Beam', 'Calm Mind'],
     ],
   },
   'potw-393': {
@@ -118,7 +124,8 @@ export const sinnoh: PokemonData = {
       'Mud Sport', 'Agility', 'Aqua Ring', 'Feather Dance',
     ],
     novelMoves: [[],
-      ['Peck', 'Mist']
+      ['Peck', 'Mist'],
+      ['Icy Wind', 'Feather Dance'],
     ],
   },
   'potw-394': {
@@ -135,7 +142,8 @@ export const sinnoh: PokemonData = {
       'Mud Sport', 'Agility', 'Aqua Ring', 'Feather Dance', 'Shadow Claw',
     ],
     novelMoves: [[],
-      ['Drill Peck', 'Mist']
+      ['Drill Peck', 'Mist'],
+      ['Ice Beam', 'Feather Dance'],
     ],
   },
   'potw-395': {
@@ -153,7 +161,8 @@ export const sinnoh: PokemonData = {
       'Steel Wing',
     ],
     novelMoves: [[],
-      ['Drill Peck', 'Mist']
+      ['Drill Peck', 'Mist'],
+      ['Hydro Cannon', 'Blizzard', 'Feather Dance'],
     ],
   },
   'potw-396': {
@@ -406,7 +415,8 @@ export const sinnoh: PokemonData = {
       'Double-Edge',
     ],
     novelMoves: [[],
-      ['Zen Headbutt', 'Screech']
+      ['Zen Headbutt', 'Screech'],
+      ['Hammer Arm', 'Endeavor'],
     ],
   },
   'potw-409': {
@@ -425,7 +435,8 @@ export const sinnoh: PokemonData = {
       'Double-Edge',
     ],
     novelMoves: [[],
-      ['Zen Headbutt', 'Screech']
+      ['Zen Headbutt', 'Screech'],
+      ['Hammer Arm', 'Endeavor'],
     ],
   },
   'potw-410': {
@@ -445,6 +456,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Ice Beam', 'Iron Defense'],
+      ['Mud-Slap', 'Sandstorm'],
     ],
   },
   'potw-411': {
@@ -463,6 +475,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Stone Edge', 'Ice Beam', 'Iron Defense'],
+      ['Earthquake', 'Sandstorm'],
     ],
   },
   'potw-412': {
@@ -541,7 +554,7 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-413': {
-    species: 'Wormadam',
+    species: 'Wormadam', gender: ['female'],
     type1: 'Bug', type2: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
     pokedex: `When BURMY evolved, its cloak became a part of this Pokémon's body. The cloak is never shed.`,
@@ -558,7 +571,7 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-413-plant': {
-    species: 'Wormadam',
+    species: 'Wormadam', gender: ['female'],
     type1: 'Bug', type2: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
     pokedex: `When BURMY evolved, its cloak became a part of this Pokémon's body. The cloak is never shed.`,
@@ -575,7 +588,7 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-413-sandy': {
-    species: 'Wormadam',
+    species: 'Wormadam', gender: ['female'],
     type1: 'Bug', type2: 'Ground',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
     pokedex: `When BURMY evolved, its cloak became a part of this Pokémon's body. The cloak is never shed.`,
@@ -592,7 +605,7 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-413-trash': {
-    species: 'Wormadam',
+    species: 'Wormadam', gender: ['female'],
     type1: 'Bug', type2: 'Steel',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
     pokedex: `When BURMY evolved, its cloak became a part of this Pokémon's body. The cloak is never shed.`,
@@ -608,7 +621,7 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-414': {
-    species: 'Mothim',
+    species: 'Mothim', gender: ['male'],
     type1: 'Bug', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
     pokedex: `It loves the honey of flowers and steals honey collected by COMBEE.`,
@@ -657,7 +670,7 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-416': {
-    species: 'Vespiquen',
+    species: 'Vespiquen', gender: ['female'],
     type1: 'Bug', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
     pokedex: `Its abdomen is a honeycomb for grubs. It raises its grubs on honey collected by COMBEE.`,
@@ -798,7 +811,6 @@ export const sinnoh: PokemonData = {
   },
   'potw-424': {
     species: 'Ambipom',
-    gender: ['male', 'female'],
     type1: 'Normal',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
     pokedex: `To eat, it deftly shucks nuts with its two tails. It rarely uses its arms now.`,
@@ -1902,7 +1914,7 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-475': {
-    species: 'Gallade',
+    species: 'Gallade', gender: ['male'],
     type1: 'Psychic', type2: 'Fighting',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
     pokedex: `A master of courtesy and swordsmanship, it fights using extending swords on its elbows.`,
@@ -1962,7 +1974,7 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-478': {
-    species: 'Froslass',
+    species: 'Froslass', gender: ['female'],
     type1: 'Ice', type2: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
     pokedex: `It freezes foes with an icy breath nearly -60 degrees F. What seems to be its body is actually hollow.`,
@@ -2118,7 +2130,10 @@ export const sinnoh: PokemonData = {
       'Energy Ball', 'Charge Beam', 'Thunder Wave', 'Dream Eater', 'Trick Room',
       'Fire Punch', 'Ice Punch', 'Knock Off', 'Switcheroo', 'Thunder Punch',
       'Swift', 'Mud-Slap',
-    ]
+    ],
+    novelMoves: [[],
+      ['Energy Ball', 'Charge Beam', 'Nasty Plot'],
+    ],
   },
   'potw-482': {
     species: 'Azelf',

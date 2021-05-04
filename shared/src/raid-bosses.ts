@@ -2,15 +2,17 @@ import * as P from './type-pokemon'
 import { WeatherType, RegionType, TerrainType } from './locations-list'
 import * as L from './legendary-quests'
 import { ItemId } from './type-item'
-import { Badge, Pokemon } from './badge'
+import { Badge, Pokemon, PokemonForm } from './badge'
 import * as Q from './quests'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: P.BadgeId[] = [
+  P.Kangaskhan
 ]
 
 export interface RaidBoss {
   species: P.BadgeId
+  condition?: L.LegendaryQuest
 }
 
 // 1-3*
@@ -61,67 +63,76 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Pokemon(P.Turtwig, {var: 1}),
+    species: Pokemon(P.Turtwig, {var: 2}),
   }, {
-    species: Pokemon(P.Chimchar, {var: 1})
+    species: Pokemon(P.Chimchar, {var: 2})
   }, {
-    species: Pokemon(P.Piplup, {var: 1})
+    species: Pokemon(P.Piplup, {var: 2})
   }, {
-    species: Pokemon(P.Oddish, {var: 2})
+    species: Pokemon(P.Nidoran_M, {var: 1})
   }, {
-    species: Pokemon(P.Bellsprout, {var: 2})
+    species: Pokemon(P.Nidoran_F, {var: 1})
   }, {
-    species: Pokemon(P.Cranidos, {var: 1})
+    species: Pokemon(P.Cranidos, {var: 2})
   } , {
-    species: Pokemon(P.Shieldon, {var: 1})
+    species: Pokemon(P.Shieldon, {var: 2})
   }],
   /* 2-Star */
   [{
-    species: Pokemon(P.Grotle, {var: 1})
+    species: Pokemon(P.Grotle, {var: 2})
   }, {
-    species: Pokemon(P.Monferno, {var: 1})
+    species: Pokemon(P.Monferno, {var: 2})
   }, {
-    species: Pokemon(P.Prinplup, {var: 1})
+    species: Pokemon(P.Prinplup, {var: 2})
   }, {
-    species: Pokemon(P.Cranidos, {var: 1})
+    species: Pokemon(P.Cranidos, {var: 2})
   }, {
-    species: Pokemon(P.Shieldon, {var: 1})
+    species: Pokemon(P.Shieldon, {var: 2})
   }, {
-    species: Pokemon(P.Spinda, {var: 1, form: 'h'})
+    species: Pokemon(P.Spinda, {var: 1, form: 'i'})
   }],
   /* 3-Star */
   [{
-    species: Pokemon(P.Torterra, {var: 1})
+    species: Pokemon(P.Torterra, {var: 2})
   }, {
-    species: Pokemon(P.Infernape, {var: 1})
+    species: Pokemon(P.Infernape, {var: 2})
   }, {
-    species: Pokemon(P.Empoleon, {var: 1})
+    species: Pokemon(P.Empoleon, {var: 2})
   }, {
-    species: Pokemon(P.Rampardos, {var: 1})
+    species: Pokemon(P.Rampardos, {var: 2})
   }, {
-    species: Pokemon(P.Bastiodon, {var: 1})
+    species: Pokemon(P.Bastiodon, {var: 2})
   }, {
-    species: Pokemon(P.Spinda, {var: 1, form: 'h'})
+    species: Pokemon(P.Spinda, {var: 1, form: 'i'})
   }],
   /* 4-Star */
   [{
-    species: Pokemon(P.Vileplume, {var: 2})
+    species: Pokemon(P.Kangaskhan, {var: 3}),
+    condition: {
+      hints: [{
+        completed: () => {
+          const d = new Date()
+          return d.getDate() <= 10
+        },
+        msg: "Mothers are busy now."
+      }]
+    }
   }, {
-    species: Pokemon(P.Bellossom, {var: 2})
+    species: Pokemon(P.Nidoqueen, {var: 3})
   }, {
-    species: Pokemon(P.Breloom, {var: 2})
+    species: Pokemon(P.Jynx, {var: 3})
   }, {
-    species: Pokemon(P.Victreebel, {var: 2})
-  }, {
-    species: Pokemon(P.Aerodactyl, {var: 3})
+    species: Pokemon(P.Miltank, {var: 3})
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Raikou, {var: 2})
+    species: Pokemon(P.Deoxys, {var: 1, form: 'speed'})
   }, {
-    species: Pokemon(P.Suicune, {var: 2})
+    species: Pokemon(P.Mesprit, {var: 1})
   }, {
-    species: Pokemon(P.Entei, {var: 2})
+    species: Pokemon(P.Latias, {var: 1})
+  }, {
+    species: Pokemon(P.Latios, {var: 1})
   }],
   /* 6-Star */
   [{
@@ -129,11 +140,15 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 7-Star */
   [{
-    species: Pokemon(P.Bonsly, {var: 1}),
+    species: Pokemon(P.Bulbasaur, {var: 1}),
   }, {
-    species: Pokemon(P.Mime_Jr, {var: 1}),
+    species: Pokemon(P.Chikorita, {var: 1}),
   }, {
-    species: Pokemon(P.Munchlax, {var: 1}),
+    species: Pokemon(P.Treecko, {var: 1}),
+  }, {
+    species: Pokemon(P.Turtwig, {var: 1}),
+  }, {
+    species: Pokemon(P.Mantyke, {var: 1}),
   }],
   /* 8-Star */
   [
@@ -322,21 +337,6 @@ const capturePokemonDay: L.LegendaryQuest = {
   }]
 }
 
-// Additional T5 raids
-export const conditionalBosses = {
-  // [`${P.Deoxys_Attack}-var1`]: L.captureDeoxysAtk,
-  [`${P.Deoxys_Defense}-var1`]: L.captureDeoxysDef,
-  // [`${P.Deoxys_Speed}-var1`]: captureDeoxys,
-  // [`${P.Latias}-var1`]: captureLatias,
-  // [`${P.Latios}-var1`]: captureLatios,
-  // [`${P.Spiritomb}-var1`]: captureSpiritomb,
-  [Pokemon(P.Staraptor, {var: 1, gender: 'male'})]: captureStaraptor,
-  [Pokemon(P.Staraptor, {var: 1, gender: 'female'})]: captureStaraptor,
-  [Pokemon(P.Ditto, {shiny: true})]: capturePokemonDay,
-  [Pokemon(P.Pikachu, {shiny: true, var: 1})]: capturePokemonDay,
-  [Pokemon(P.Pikachu, {shiny: true, var: 2})]: capturePokemonDay,
-}
-
 const captureUnown: L.LegendaryQuest = {
   hints: [{
     completed: (r) => {
@@ -362,7 +362,10 @@ const dayOfMonth = new Date().getDate()
 const unownForm = ['a', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k',
   'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
   '!', '?', '!', '?', '!']
-conditionalBosses[`${P.Unown}-${unownForm[dayOfMonth]}`] = captureUnown
+standardBosses[5].push({
+  species: Pokemon(P.Unown, {form: unownForm[dayOfMonth] as PokemonForm}),
+  condition: captureUnown
+})
 
 export const bossPrizes: {[badge: string]: ItemId[]} = {
   [P.Venusaur]: ['tr-Frenzy Plant'],
@@ -463,5 +466,5 @@ export const bossPrizes: {[badge: string]: ItemId[]} = {
   [P.Weavile]: ['chople'],
   [P.Probopass]: ['chople', 'shuca'],
   [P.Rotom]: ['oldgateau'],
-  // [P.Shaymin]: ['yache'],
+  [P.Shaymin]: ['yache'],
 }
