@@ -1030,8 +1030,8 @@ class BattleRaids extends PolymerElement {
       if (!search.empty) {
         console.log()
         const myRaids = search.docs.map(doc => {
-          const capacity = [0, 4, 8, 12, 16, 20, 24, 4, 4][data.rating]
           const data = doc.data()
+          const capacity = [0, 4, 8, 12, 16, 20, 24, 4, 4][data.rating]
           return {
             id: doc.id,
             url: `/raids?${doc.id}`,
