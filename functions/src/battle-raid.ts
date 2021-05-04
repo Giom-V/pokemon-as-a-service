@@ -19,9 +19,9 @@ import {Pokemon} from './battle/types'
 import {execute, ExecuteLog, BattleOptions} from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
 import {PokemonQuestArgs} from './dowsing-machine.utils'
-import { violatesSpeciesClause, violatesRoomSize, raidBattleSettings } from './battle-raid.utils';
+import { violatesSpeciesClause, violatesRoomSize, raidBattleSettings, getPityCount } from './battle-raid.utils';
 import { getLocation } from './location';
-import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, conditionalBosses, timeBoss, bossPrizes, BOOSTED_SHINY } from './shared/raid-bosses';
+import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, timeBoss, bossPrizes, BOOSTED_SHINY } from './shared/raid-bosses';
 import { hasItem, awardItem, calculateNetWorth } from './users.utils';
 import { ItemId } from './shared/type-item';
 import { timeOfDay } from './location.utils';
@@ -30,12 +30,13 @@ import { StatusMap } from './battle/status';
 import * as A from './adventure-log'
 import { SupportMoves } from './shared/type-move-meta';
 import { BATTLE_TIERS } from './shared/battle-tiers';
+import { Requirements } from './shared/legendary-quests';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 const allSettled = require('promise.allsettled');
 
-const getRaidBoss = (rating: number, location: Location, charms: string[], questArgs: PokemonQuestArgs): RaidBoss => {
+const getRaidBoss = (rating: number, location: Location, charms: string[], questArgs: Requirements): RaidBoss => {
   const allBosses = [...standardBosses[rating]]
   const johto = charms.includes(CATCH_CHARM_RBY)
   const hoenn = charms.includes(CATCH_CHARM_GSC)
@@ -52,24 +53,6 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
     const tod = timeOfDay(spacetime(new Date(), location.timezone))
     allBosses.push(...timeBoss[tod])
   }
-  if (rating === 5) {
-    for (const [species, quest] of Object.entries(conditionalBosses)) {
-      let includeBoss = true
-      const {hints} = quest
-      for (const hint of hints) {
-        const hintCompleted = hint.completed(questArgs) as boolean
-        if (!hintCompleted) {
-          includeBoss = false
-          break
-        }
-      }
-      if (includeBoss) {
-        allBosses.push({
-          species: species as P.BadgeId
-        })
-      }
-    }
-  }
 
   if (!allBosses || !allBosses.length) {
     console.error(`Error trying to get bosses for a ${rating}-star raid`)
@@ -77,7 +60,20 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
       species: 'potw-129'
     }
   }
-  const simpleBoss = randomItem(allBosses) as RaidBoss
+  const filterBosses = allBosses.filter(boss => {
+    if (!boss.condition) {
+      return true
+    }
+    const {hints} = boss.condition
+    for (const hint of hints) {
+      const hintCompleted = hint.completed(questArgs) as boolean
+      if (!hintCompleted) {
+        return false
+      }
+    }
+    return true
+  })
+  const simpleBoss = randomItem(filterBosses) as RaidBoss
   const badge = Badge.toBadge(simpleBoss.species)
   if (Pkmn.get(simpleBoss.species).gender) {
     // Give them a random gender if possible
@@ -208,6 +204,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     shinyCharm: hostData.hiddenItemsFound.includes(SHINY_CHARM),
     state: CREATED,
     isPublic: false,
+    wishes: 0,
   }
 
   if (!hostData.lastRaidDate) {
@@ -308,7 +305,7 @@ exports.raid_publicize = functions.https.onCall(async (data, context) => {
 
 exports.raid_wish = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {raidId} = data
+  const {raidId, boss} = data
   const raidRef = db.collection('raids').doc(raidId)
   const ref = db.collection('users').doc(userId)
   let user
@@ -343,6 +340,12 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
 
     // Raid pass
     user = await transaction.get(ref)
+
+    let willPity = true
+    if (raid.wishes > getPityCount(user)) {
+      console.info('In the future this will matter')
+    }
+
     const {items} = user.data()
     if (items.wishingpiece && items.wishingpiece > 0) {
       items.wishingpiece--
@@ -353,7 +356,7 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
     await transaction.update(ref, {items})
 
     // Reselect boss
-    const {boss, locationWeather} = raid
+    const {boss, locationWeather, wishes} = raid
     // Get player current location
     const hostData = user.data() as Users.Doc
     const hostLocation = hostData.location || 'US-MTV'
@@ -400,7 +403,8 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
     await transaction.update(raidRef, {
       boss: newboss.species,
       players: raid.players,
-      timestampLastUpdated: FieldValue.serverTimestamp()
+      timestampLastUpdated: FieldValue.serverTimestamp(),
+      wishes: wishes + 1,
     })
 
     // Update active raids
@@ -477,6 +481,15 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
 
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as Users.Doc
+
+  const conditionalBosses = {}
+  for (const tier of standardBosses) {
+    for (const boss of tier) {
+      if (boss.condition) {
+        conditionalBosses[boss.species] = boss.condition
+      }
+    }
+  }
 
   if (species !== 'null' && conditionalBosses[raid.boss]) {
     // Check eligibility
