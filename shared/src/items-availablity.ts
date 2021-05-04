@@ -588,7 +588,14 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   'tr-Defog': {
-    filter: [P.Castform_Sunny, P.Castform_Rainy, P.Castform_Snowy, `${P.Cherrim}-sunshine` as P.BadgeId],
+    filter: [
+      P.Castform_Sunny,
+      P.Castform_Rainy,
+      P.Castform_Snowy,
+      Pokemon(P.Cherrim, {form: 'sunshine'}),
+      Pokemon(P.Giratina, {form: 'origin'}),
+      Pokemon(P.Shaymin, {form: 'sky'}),
+    ],
     pokemon: {
       [P.Castform_Sunny]: {
         badge: P.Castform,
@@ -602,8 +609,38 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: P.Castform,
         changeForm: true,
       },
-      [`${P.Cherrim}-sunshine`]: {
+      [Pokemon(P.Cherrim, {form: 'sunshine'})]: {
         badge: Pokemon(P.Cherrim, {form: 'overcast'}),
+        changeForm: true,
+      },
+      [Pokemon(P.Giratina, {form: 'origin'})]: {
+        badge: Pokemon(P.Giratina, {form: 'altered'}),
+        changeForm: true,
+      },
+      [Pokemon(P.Shaymin, {form: 'sky'})]: {
+        badge: Pokemon(P.Shaymin, {form: 'land'}),
+        changeForm: true,
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  griseousorb: {
+    filter: [P.Giratina],
+    pokemon: {
+      [P.Giratina]: {
+        badge: Pokemon(P.Giratina, {form: 'origin'}),
+        changeForm: true,
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  gracidea: {
+    filter: [P.Shaymin],
+    pokemon: {
+      [P.Shaymin]: {
+        badge: Pokemon(P.Shaymin, {form: 'sky'}),
         changeForm: true,
       }
     },
@@ -856,7 +893,8 @@ export interface UseItemOutput {
   consumedItem: boolean
 }
 
-const locationSpecificPokemon = [P.Magneton, P.Nosepass, P.Eevee]
+const locationSpecificPokemon: P.BadgeId[] = [P.Magneton, P.Nosepass, P.Eevee]
+const evolutionCandy: ItemId[] = ['expcandyxs', 'expcandys', 'expcandym', 'expcandyl', 'expcandyxl', 'rarecandy']
 
 export function useItem(params: ItemUsageParams): UseItemOutput {
   const {target, item, location, currentBadges, hours, items} = params
@@ -880,7 +918,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     throw new Error(`Cannot use item ${item} on target ${target} at this time`)
   }
 
-  if (item.includes('candy') && locationSpecificPokemon.includes(simple)) {
+  if (evolutionCandy.includes(item) && locationSpecificPokemon.includes(simple)) {
     // eg. If you have a Magneton and it is not in a magnetic field, do nothing here
     if (simple === P.Magneton && location.magneticField) {
       badge.id = Badge.toBadge(P.Magnezone).id
@@ -909,7 +947,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       }
     }
 
-    if (target === P.Eevee && location.icyRock) {
+    if (simple === P.Eevee && location.icyRock) {
       badge.id = Badge.toBadge(P.Glaceon).id
       return {
         consumedItem: true,
@@ -918,7 +956,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       }
     }
 
-    throw new Error(`Item ${item} cannot be used in this location`)
+    throw new Error(`Item ${item} cannot be used in this location ${location.label} for ${simple}`)
   }
 
   let transform: EvolutionEntry;

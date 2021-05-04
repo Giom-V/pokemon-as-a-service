@@ -72,7 +72,8 @@ test('Use item fail precondition', t => {
 test('Location evolutions', t => {
   const Nosepass = Pokemon(P.Nosepass, {var: 1})
   const Magneton = Pokemon(P.Magneton, {shiny: true})
-  const currentBadges: P.BadgeId[] = [P.Eevee, Nosepass, Magneton]
+  const Eevee2 = Pokemon(P.Eevee, {var: 1, shiny: true})
+  const currentBadges: P.BadgeId[] = [P.Eevee, Nosepass, Magneton, Eevee2]
   const hours = 1
   const items = {
     pokeball: 1
@@ -128,6 +129,17 @@ test('Location evolutions', t => {
     location: Globe['US-MTV'],
     currentBadges, hours, items,
   }))
+
+  t.deepEqual(useItem({
+    target: Eevee2,
+    item: 'rarecandy',
+    location: Globe['FI-HEL'],
+    currentBadges, hours, items,
+  }), {
+    consumedItem: true,
+    index: 3,
+    output: Pokemon(P.Glaceon, {shiny: true, var: 1}),
+  })
 })
 
 test('Basic evolutions', t => {
