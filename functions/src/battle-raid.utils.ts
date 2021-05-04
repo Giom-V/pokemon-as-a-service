@@ -7,6 +7,7 @@ import { PokemonQuestArgs } from "./dowsing-machine.utils"
 import { SHINY_CHARM } from "./shared/quests"
 import { ItemId } from "./shared/type-item"
 import { potentialPrizes } from "./raid/prizes"
+import { calculateNetWorth } from "./users.utils"
 
 export interface RaidBattleSetting {
   buff: (opponent: Pokemon) => void
@@ -575,4 +576,11 @@ export const violatesRoomSize = (raid: DbRaid, userId: string) => {
   })()
   if (raid.playerList.length >= roomSize) return true
   return false
+}
+
+export const getPityCount = (user: Users.Doc) => {
+  const bossLength = 10 // Hardcode for now
+  const wealth = calculateNetWorth(user)
+  const threshold = Math.floor(bossLength * (1 + Math.max(0, Math.log10(1 + wealth) - 3)))
+  return threshold
 }
