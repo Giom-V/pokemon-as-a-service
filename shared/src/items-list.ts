@@ -639,7 +639,7 @@ const BERRY_TREASURE = (label): Berry => {
     description: 'A rare berry.',
     battle: false, daycare: false,
     buy: 0, sell: 8,
-    functional: true,
+    functional: false,
     growTime: 72, yield: {min: 2, max: 5},
   }
 }
@@ -1048,11 +1048,12 @@ const ITEMS_BATTLE: ItemList = {
     battle: true, daycare: false,
   },
   griseousorb: {
-    label: 'Greseous Orb',
+    label: 'Griseous Orb',
     category: 'battle',
     description: 'A glowing orb that should be held by Girantina to boost its power.',
     buy: 0, sell: 0,
     battle: true, daycare: false,
+    functional: true,
   },
   lustrousorb: {
     label: 'Lustrous Orb',
@@ -1864,7 +1865,14 @@ const ITEMS_KEY: ItemList = {
     battle: false, daycare: false,
     buy: 0, sell: 1,
     functional: true,
-  }
+  },
+  gracidea: {
+    label: 'Gracidea Flower', category: 'key',
+    description: 'A pleasant smelling flower. A certain Pokémon likes it.',
+    battle: false, daycare: false,
+    buy: 0, sell: 1,
+    functional: true,
+  } 
 }
 
 export const ITEMS: ItemList = {
@@ -2313,6 +2321,36 @@ export const BAZAAR: Bazaar = {
       rate: 4,
     }, {
       name: 'brokenwasher',
+      rate: 4,
+    }]
+  },
+  platinumGardener: {
+    name: 'Floaroma Gardener',
+    isOpen: (_, items) => {
+      if (items.gracidea >= 1) {
+        return BAZAAR_SOLDOUT
+      }
+      return BAZAAR_OPEN
+    },
+    currency: 'heartscale',
+    maxItems: 1,
+    items: [{
+      name: 'gracidea',
+      rate: 4,
+    }]
+  },
+  platinumDistortion: {
+    name: 'Dark Trinity',
+    isOpen: (_, items) => {
+      if (items.griseousorb >= 1) {
+        return BAZAAR_SOLDOUT
+      }
+      return BAZAAR_OPEN
+    },
+    currency: 'heartscale',
+    maxItems: 1,
+    items: [{
+      name: 'griseousorb',
       rate: 4,
     }]
   },
