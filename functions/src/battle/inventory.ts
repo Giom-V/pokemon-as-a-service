@@ -1114,7 +1114,7 @@ export const Inventory: Inventory = {
     name: 'Choice Band',
     onBattleStart: (caster) => {
       if (Array.isArray(caster.movePrimary)) {
-        if (caster.movePrimary.length) {
+        if (caster.movePrimary.length > 1) {
           caster.movePrimary.splice(1, caster.movePrimary.length - 1)
           caster.attack *= 1.5
         }
@@ -1130,7 +1130,7 @@ export const Inventory: Inventory = {
     name: 'Choice Specs',
     onBattleStart: (caster) => {
       if (Array.isArray(caster.movePrimary)) {
-        if (caster.movePrimary.length) {
+        if (caster.movePrimary.length > 1) {
           caster.movePrimary.splice(1, caster.movePrimary.length - 1)
           caster.spAttack *= 1.5
         }
@@ -1146,7 +1146,7 @@ export const Inventory: Inventory = {
     name: 'Choice Scarf',
     onBattleStart: (caster) => {
       if (Array.isArray(caster.movePrimary)) {
-        if (caster.movePrimary.length) {
+        if (caster.movePrimary.length > 1) {
           caster.movePrimary.splice(1, caster.movePrimary.length - 1)
           caster.speed *= 1.5
         }
@@ -1174,10 +1174,16 @@ export const Inventory: Inventory = {
   blacksludge: {
     name: 'Black Sludge',
     onTurnEnd: (caster) => {
+      const divisor = (() => {
+        if (getCondition(caster, 'Raid')) {
+          return 32
+        }
+        return 16
+      })()
       if (caster.type1 === 'Poison' || caster.type2 === 'Poison') {
-        return logHeal(caster, caster.totalHp / 16)
+        return logHeal(caster, caster.totalHp / divisor)
       }
-      return logDamage(caster, caster.totalHp / 16)
+      return logDamage(caster, caster.totalHp / divisor)
     },
     onBattleStart: nop,
     onTargetMove: nop,
@@ -1218,9 +1224,13 @@ export const Inventory: Inventory = {
     name: 'Metronome',
     onBattleStart: (caster) => {
       if (Array.isArray(caster.movePrimary)) {
-        if (caster.movePrimary.length) {
+        if (caster.movePrimary.length > 1) {
           caster.movePrimary.splice(1, caster.movePrimary.length - 1)
+        } else {
+          caster.heldItemConsumed = true
         }
+      } else {
+        caster.heldItemConsumed = true
       }
       return newLog()
     },
