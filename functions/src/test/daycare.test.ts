@@ -100,7 +100,7 @@ test('Spinda baby has random form', t => {
   t.is(spindaBadge.form, 'form')
   const spindaBaby = Badge.toBadge(spindaUnobtainable)
   updateEggBadge(P.Spinda, P.Spinda, spindaBaby)
-  t.true(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].includes(spindaBaby.form))
+  t.true(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'].includes(spindaBaby.form))
 })
 
 test('updateEggBadge', t => {
@@ -109,7 +109,13 @@ test('updateEggBadge', t => {
   const babyCaterpie = Pokemon(P.Caterpie, {})
   const babyBadge = Badge.toBadge(babyCaterpie)
   updateEggBadge(caterpie, babyCaterpie, babyBadge)
-  t.not('plant', babyBadge.form)
+  t.not(babyBadge.form, 'plant')
+
+  const gastrodonWest = Pokemon(P.Gastrodon, {form: 'westsea'})
+  const babyShellos = Pokemon(P.Shellos, {})
+  const babyBadge2 = Badge.toBadge(babyShellos)
+  updateEggBadge(gastrodonWest, babyShellos, babyBadge2)
+  t.is(babyBadge2.form, 'westsea')
 })
 
 test('Happiny through Incense', t => {

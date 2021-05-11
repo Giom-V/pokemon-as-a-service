@@ -308,10 +308,20 @@ export function getEggMoveVariation(mother: string, father: string, baby: string
  * @param badge Badge interface for the child
  */
 export function updateEggBadge(mother: P.BadgeId, child: P.BadgeId, badge: IBadge) {
-  const {forms} = Pkmn.get(child)
+  const {forms, syncableForms} = Pkmn.get(child)
   if (forms) {
+    // For Pokémon like Shellos, their bred form is based on parent (if valid)
+    const motherBadge = Badge.toBadge(mother)
+    if (motherBadge.form) {
+      badge.form = motherBadge.form
+    } else {
+      const randomForm = randomItem(forms)
+      badge.form = randomForm
+    }
+  }
+  if (syncableForms) {
     // For Pokémon like Spinda, their bred form is random
-    const randomForm = randomItem(forms)
+    const randomForm = randomItem(syncableForms)
     badge.form = randomForm
   }
   // No return, update in-place
