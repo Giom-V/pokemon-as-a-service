@@ -144,7 +144,7 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         top: 0;
         width: 100vw;
         height: 100vh;
-        background-color: white;
+        background-color: var(--primary-background-color);
         font-size: 40pt;
         z-index: 1;
         text-align: center;
@@ -399,10 +399,11 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       <img class='small' src='/images/sprites/items/potw-item-lustrousorb.png'>
       <paper-button id='btn-login' raised style="display:none">Login to Start</paper-button>
       <h3>
-        v1.4.22
+        v1.4.23
       </h3>
       <h3>
-        <strong>Tip <span id="tip"></span></strong>
+        <strong>Did you know?</strong>
+        <span id="tip"></span>
       </h3>
     </div>
     <my-app></my-app>
@@ -629,7 +630,11 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         setDarkMode(true)
       }
       const tips = [
-        "Did you know that tips may show up here?"
+        "Tips may show up here.",
+        "The Game Corner changes every day. Keep trying.",
+        "Some Pokémon are only available at night.",
+        "Your Pokédex can keep track of which Pokémon you still need to catch.",
+        "You can change the theme to Dark Theme in the Trainer Card.",
       ]
       const selectedTip = tips[Math.floor(Math.random() * tips.length)]
       document.getElementById('tip').innerText = selectedTip
