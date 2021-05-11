@@ -798,7 +798,7 @@ const ITEMS_FERTILIZER: ItemList = {
   featheredmulch: {
     label: 'Feathered Mulch', category: 'fertilizer',
     description: 'A mulch that seems to have loose feathers. It increases growth time and yield.',
-    buy: 0, sell: 0,
+    buy: 3, sell: 1,
     battle: false, daycare: false,
   },
   classicmulch: {
@@ -1061,7 +1061,8 @@ const ITEMS_BATTLE: ItemList = {
     description: 'A smooth orb that should be held by Palkia to boost its power.',
     buy: 0, sell: 0,
     battle: true, daycare: false,
-  }
+  },
+  insectplate: HELD_TYPE_ITEM('Insect Plate', 'Bug'),
 }
 
 const ITEMS_TMS: ItemList = {

@@ -74,6 +74,15 @@ const boostType = (type: Type) => {
   }
 }
 
+const arceusType = (type: Type) => {
+  return (caster, _, __) => {
+    if (caster.species === 'Arceus') {
+      caster.type1 = type
+    }
+    return newLog()
+  }
+}
+
 const nothing = () => {
   return {
     name: '',
@@ -493,7 +502,7 @@ export const Inventory: Inventory = {
     onBattleStart: nop,
     onTargetMove: nop,
     onCasterMove: nop,
-    onAfterTargetMove: (_, target: Pokemon, move: Move, consumed: boolean, __) => {
+    onAfterTargetMove: (_, target: Pokemon, move: Move<unknown>, consumed: boolean, __) => {
       const typeEffective = typeMultiplier(target, move.type)
       const log = newLog()
       if (typeEffective.mult > 1 && !consumed) {
@@ -1303,6 +1312,13 @@ export const Inventory: Inventory = {
     onBattleStart: nop,
     onTargetMove: nop,
     onTurnEnd: nop,
+  },
+  insectplate: {
+    name: 'Insect Plate',
+    onBattleStart: arceusType('Bug'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Bug')
   },
 }
 
