@@ -852,7 +852,7 @@ export const captureShaymin: LegendaryQuest = {
     msg: 'The phone got a software update, but now needs its battery to be recharged.'
   }, {
     completed: requirePokemon(P.Magmortar),
-    msg: 'Professor Oak is standing '
+    msg: 'Professor Oak is looking for a Pokémon that lives in volcanic craters.'
   }, {
     completed: requirePokemon(P.Rhyperior),
     msg: 'Professor Oak is protecting a Pokémon so it can surf without taking damage.'
@@ -860,24 +860,24 @@ export const captureShaymin: LegendaryQuest = {
     completed: requireItem('tm-Leaf Storm'),
     msg: 'In the distance you can see a garden, but gusts of wind are blowing leaves around.'
   }, {
+    completed: (r) => r.berryGrown >= 100,
+    msg: 'A garden is full of rich berries and flowers.'
+  }, {
     completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
     msg: 'Professor Oak sees something in the garden. He wants to know whether you will be able to catch it.'
-  }, {
-    completed: (r) => false,
-    msg: ''
   }]
 }
 
 export const captureArceus: LegendaryQuest = {
   hints: [{
-    completed: requirePokemon([P.Dialga, P.Palkia, /*P.Girantina*/]),
-    msg: 'TBD'
+    completed: requirePokemon([P.Dialga, P.Palkia, P.Giratina]),
+    msg: 'You must first obtain a mastery of space and time.'
   }, {
-    completed: requireItem(['tm-Stone Edge', 'tm-Leaf Storm', 'tm-Close Combat', 'tm-Brine']),
+    completed: requireItem([
+      'tm-Stone Edge', 'tm-Leaf Storm', 'tm-Close Combat', 'tm-Brine',
+      'tm-Shadow Claw', 'tm-Flash Cannon', 'tm-Ice Shard', 'tm-Charge Beam',
+    ]),
     msg: 'To further research the bright light, the gym leaders may know more.'
-  }, {
-    completed: (r) => false,
-    msg: ''
   }, {
     completed: (r) => r.raidRecord[1] >= 128,
     msg: 'You will need a lot of experience before confronting such a powerful figure.'

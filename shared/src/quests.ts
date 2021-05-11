@@ -339,6 +339,15 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['Professor Oak has sent you a letter.'],
   encounter: Pokemon(P.Shaymin, {form: 'land'}),
   recyclable: true,
+}, {
+  docId: L.ARCEUS,
+  quest: L.captureArceus,
+  badge: 'potw-493',
+  title: 'Judgment Day',
+  gate: CATCH_CHARM_RSE,
+  hint: ['You pick up an azure flute.'],
+  encounter: P.Arceus,
+  recyclable: true,
 }]
 
 const CATCH_QUESTS: PokedexQuest[] = [{
@@ -383,12 +392,12 @@ export const GLOBAL_QUEST_DATE = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'shinyRegice',
-  badge: 'potw-378-shiny',
-  boss: 'potw-378-shiny-var1' as P.BadgeId,
-  title: 'Shiny Regice Raids',
+  dbKey: 'shinyRegisteel',
+  badge: 'potw-379-shiny',
+  boss: 'potw-379-shiny-var1' as P.BadgeId,
+  title: 'Shiny Registeel Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Regice raids.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Registeel raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Achivement[] = [{
