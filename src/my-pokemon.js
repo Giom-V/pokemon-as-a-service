@@ -13,6 +13,7 @@ import './shared-styles.js';
 import { openPokedex } from './utils.js';
 import * as Sprite from './shared/sprites.js';
 import * as Pkmn from './shared/pokemon'
+import { Badge } from './shared/badge.js';
 
 class MyPokemon extends PolymerElement {
   static get template() {
@@ -50,6 +51,7 @@ class MyPokemon extends PolymerElement {
         <h1>My Pokémon</h1>
         <p>Your Pokémon are resting peacefully in the PC.</p>
         <pokemon-picker id="pokemon"></pokemon-picker>
+        <paper-button id="dedupe">De-Duplicate (Experimental)</paper-button>
       </div>
 
       <div class="card" id="card-eggs">
@@ -71,6 +73,39 @@ class MyPokemon extends PolymerElement {
     this.$.pokemon.update(userData)
     this.$.pokemon.customClick = (species) => {
       openPokedex(species)
+    }
+    this.$.dedupe.onclick = () => {
+      // Code based on snippet from shenriot
+      const seen = {};
+      for (const badge of currentBadges) {
+        if (!(badge in seen)) {
+          seen[badge] = 1;
+        } else {
+          seen[badge] = seen[badge] + 1;
+        }
+      }
+      const sortable = Object.entries(seen).map(
+          ([badge, count]) =>
+              [Badge.toSimpleString(badge), (/var\d/.exec(badge) ?? ['var'])[0],
+               Badge.toSprite(badge), Badge.toLabel(badge), badge, count]);
+      sortable.sort();
+      var res = '';
+      var idx = 0;
+      for (const [simple, vars, sprite, label, badge, count] of sortable) {
+        const sprite = Sprite.pkmn(badge)
+        res += `<img class="pokemon-badge ${vars}" data-key="${badge}"
+          title="${label}"
+          alt="${label}"
+          src="${sprite}"
+          data-index="${idx}">`;
+        res += `<small>x${count}</small>`;
+        idx++;
+      }
+      res += '';
+      // This overwrites picker HTML (so may break things)
+      // Clicking breaks
+      // In the future, make part of picker?
+      this.$.pokemon.innerHTML = res;
     }
 
     this.updateEggs(eggs);
