@@ -626,9 +626,13 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   griseousorb: {
-    filter: [P.Giratina],
+    filter: [P.Giratina, Pokemon(P.Giratina, {form: 'altered'})],
     pokemon: {
       [P.Giratina]: {
+        badge: Pokemon(P.Giratina, {form: 'origin'}),
+        changeForm: true,
+      },
+      [Pokemon(P.Giratina, {form: 'altered'})]: {
         badge: Pokemon(P.Giratina, {form: 'origin'}),
         changeForm: true,
       }
@@ -637,9 +641,13 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   gracidea: {
-    filter: [P.Shaymin],
+    filter: [P.Shaymin, Pokemon(P.Shaymin, {form: 'land'})],
     pokemon: {
       [P.Shaymin]: {
+        badge: Pokemon(P.Shaymin, {form: 'sky'}),
+        changeForm: true,
+      },
+      [Pokemon(P.Shaymin, {form: 'land'})]: {
         badge: Pokemon(P.Shaymin, {form: 'sky'}),
         changeForm: true,
       }
