@@ -135,7 +135,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       if (user.location) {
         return await getLocation(user.location)
       }
-      return undefined
+      return getLocation('US-MTV') // Default
     })()
     const now = new Date()
     const encounter = group(user, now, location)
