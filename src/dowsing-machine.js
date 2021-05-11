@@ -77,7 +77,7 @@ class DowsingMachine extends PolymerElement {
               `${question}<br>`
             const optionsHtml = options.map((option, i) =>
               `<input type='radio' name='answer' id="answer${i}" value='${option}'/>
-              <label for="answer${i}>${option}</label>&nbsp;&nbsp;`)
+              <label for="answer${i}">${option}</label>&nbsp;&nbsp;`)
             this.$.card.innerHTML += optionsHtml.join('')
             this.$.card.innerHTML += `<br><br><paper-button raised>Submit</paper-button><div id="result"></div>`
             window.requestAnimationFrame(() => {
