@@ -2374,6 +2374,7 @@ export const johto: PokemonData = {
     novelMoves: [[],
       ['Rock Slide'],
       ['Night Slash', 'Metal Sound'],
+      ['Iron Head', 'Brave Bird', 'Autotomize'],
     ],
     "spAttack": 40,
     "spDefense": 70,

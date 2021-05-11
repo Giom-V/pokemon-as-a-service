@@ -238,6 +238,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Thunderbolt', 'Amnesia'],
+      ['Fury Cutter', 'Swords Dance'],
     ]
   },
   'potw-400': {
@@ -257,6 +258,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Thunderbolt', 'Amnesia'],
+      ['Aqua Jet', 'Rototiller', 'Swords Dance'],
     ]
   },
   'potw-401': {
@@ -271,7 +273,7 @@ export const sinnoh: PokemonData = {
     move: ['Bug Bite'],
     moveTMs: ['Bide', 'Mud-Slap', 'Snore', 'Endeavor', 'String Shot'],
     novelMoves: [[],
-      ['Struggle Bug', 'Endeavor'], // FIXME
+      ['Uproar'],
       ['Struggle Bug', 'Endeavor'],
     ]
   },
@@ -289,7 +291,7 @@ export const sinnoh: PokemonData = {
       'Screech', 'Sunny Day', 'Rain Dance', 'Swords Dance', 'Knock Off',
     ],
     novelMoves: [[],
-      ['Night Slash', 'Focus Energy'], // FIXME
+      ['Fury Cutter', 'Aerial Ace', 'Confide'],
       ['Night Slash', 'Focus Energy'],
     ]
   },
@@ -480,6 +482,7 @@ export const sinnoh: PokemonData = {
   },
   'potw-412': {
     species: 'Burmy', gender: ['male', 'female'], // For compat
+    syncableForms: ['plant', 'trash', 'sandy'],
     type1: 'Bug',
     tiers: ['Tiny Cup'],
     pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
@@ -554,7 +557,7 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-413': {
-    species: 'Wormadam', gender: ['female'],
+    species: 'Wormadam', gender: ['female'], syncableForms: ['plant', 'trash', 'sandy'],
     type1: 'Bug', type2: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
     pokedex: `When BURMY evolved, its cloak became a part of this Pokémon's body. The cloak is never shed.`,
@@ -756,6 +759,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Rollout', 'Grass Whistle'],
+      ['Nature Power', 'Sunny Day'],
     ],
   },
   'potw-421': {
@@ -771,7 +775,8 @@ export const sinnoh: PokemonData = {
       'Swords Dance', 'Rollout', 'Tickle', 'Nature Power', 'Grass Whistle',
     ],
     novelMoves: [[],
-      ['Dazzling Gleam', 'Growth']
+      ['Dazzling Gleam', 'Growth'],
+      ['Petal Blizzard', 'Weather Ball', 'Sunny Day'],
     ],
   },
   'potw-422': {
@@ -788,7 +793,8 @@ export const sinnoh: PokemonData = {
       'Dive', 'Icy Wind', 'String Shot', 'Amnesia', 'Sludge',
     ],
     novelMoves: [[],
-      ['Icy Wind', 'Mud Sport']
+      ['Icy Wind', 'Mud Sport'],
+      ['Body Slam', 'Rain Dance'],
     ],
   },
   'potw-423': {
@@ -807,6 +813,8 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Ice Beam', 'Sandstorm'],
+      ['Body Slam', 'Rain Dance'],
+      //['Muddy Water', ]
     ]
   },
   'potw-424': {
@@ -974,7 +982,8 @@ export const sinnoh: PokemonData = {
       'Swift', 'Mud-Slap', 'Quick Attack', 'Fake Tears',
     ],
     novelMoves: [[],
-      ['Shadow Claw', 'Charm']
+      ['Shadow Claw', 'Charm'],
+      ['Dig', 'Hone Claws'],
     ],
   },
   'potw-432': {
@@ -992,7 +1001,8 @@ export const sinnoh: PokemonData = {
       'Swift', 'Mud-Slap', 'Quick Attack', 'Fake Tears',
     ],
     novelMoves: [[],
-      ['Shadow Claw', 'Charm']
+      ['Shadow Claw', 'Charm'],
+      ['Bulldoze', 'Hone Claws']
     ],
   },
   'potw-433': {
@@ -1041,7 +1051,8 @@ export const sinnoh: PokemonData = {
       'Mud-Slap', 'Scary Face', 'Haze',
     ],
     novelMoves: [[],
-      ['Dig', 'Screech'],
+      ['Iron Tail', 'Screech'],
+      ['Dig', 'Hone Claws'],
     ],
   },
   'potw-435': {
@@ -1060,6 +1071,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Flamethrower', 'Screech'],
+      ['Dig', 'Hone Claws'],
     ],
   },
   'potw-436': {
@@ -1388,6 +1400,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Thunder Fang', 'Sandstorm'],
+      ['Ice Fang', 'Yawn'],
     ],
   },
   'potw-450': {
@@ -1405,6 +1418,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Thunder Fang', 'Sandstorm'],
+      ['Ice Fang', 'Yawn'],
     ],
   },
   'potw-451': {
@@ -1497,7 +1511,8 @@ export const sinnoh: PokemonData = {
       'Seed Bomb',
     ],
     novelMoves: [[],
-      ['Crunch', 'Ingrain']
+      ['Crunch', 'Ingrain'],
+      ['Leaf Tornado', 'Wring Out', 'Growth'],
     ],
   },
   'potw-456': {
@@ -1515,7 +1530,8 @@ export const sinnoh: PokemonData = {
       'Tickle', 'Agility',
     ],
     novelMoves: [[],
-      ['Silver Wind', 'Aqua Ring']
+      ['Silver Wind', 'Aqua Ring'],
+      ['Bounce', 'Soak'],
     ],
   },
   'potw-457': {
@@ -1532,7 +1548,8 @@ export const sinnoh: PokemonData = {
       'Tickle', 'Agility',
     ],
     novelMoves: [[],
-      ['Silver Wind', 'Aqua Ring']
+      ['Silver Wind', 'Aqua Ring'],
+      ['Bounce', 'Soak'],
     ],
   },
   'potw-458': {
@@ -2227,6 +2244,8 @@ export const sinnoh: PokemonData = {
       'Charge Beam', 'Dragon Pulse', 'Will-O-Wisp', 'Stone Edge', 'Thunder Wave',
       'Dark Pulse', 'Dream Eater', 'Defog', 'Draco Meteor', 'Fury Cutter',
       'Icy Wind', 'Swift', 'Aqua Tail', 'Mud-Slap',
+    ],
+    novelMoves: [['Dragon Claw'],
     ]
   },
   'potw-487-altered': {
@@ -2243,6 +2262,8 @@ export const sinnoh: PokemonData = {
       'Charge Beam', 'Dragon Pulse', 'Will-O-Wisp', 'Stone Edge', 'Thunder Wave',
       'Dark Pulse', 'Dream Eater', 'Defog', 'Draco Meteor', 'Fury Cutter',
       'Icy Wind', 'Swift', 'Aqua Tail', 'Mud-Slap',
+    ],
+    novelMoves: [['Dragon Claw'],
     ]
   },
   'potw-487-origin': {
@@ -2259,6 +2280,8 @@ export const sinnoh: PokemonData = {
       'Charge Beam', 'Dragon Pulse', 'Will-O-Wisp', 'Stone Edge', 'Thunder Wave',
       'Dark Pulse', 'Dream Eater', 'Defog', 'Draco Meteor', 'Fury Cutter',
       'Icy Wind', 'Swift', 'Aqua Tail', 'Mud-Slap', 'Tailwind'
+    ],
+    novelMoves: [['Outrage', 'Aura Sphere', 'Thunder Wave'],
     ]
   },
   'potw-488': {
