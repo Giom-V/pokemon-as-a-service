@@ -31,7 +31,7 @@ import * as A from './adventure-log'
 import { SupportMoves } from './shared/type-move-meta';
 import { BATTLE_TIERS } from './shared/battle-tiers';
 import { Requirements } from './shared/legendary-quests';
-i
+
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 const allSettled = require('promise.allsettled');

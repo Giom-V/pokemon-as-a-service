@@ -3576,7 +3576,7 @@ export const Movepool: Movepool = {
     onAfterMove: nop,
   },
   Psystrike: {
-    name: 'Psyshock',
+    name: 'Psystrike',
     accuracy: 1,
     attackKey: 'spAttack',
     defenseKey: 'defense',

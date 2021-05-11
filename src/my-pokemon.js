@@ -86,7 +86,7 @@ class MyPokemon extends PolymerElement {
       }
       const sortable = Object.entries(seen).map(
           ([badge, count]) =>
-              [Badge.toSimpleString(badge), (/var\d/.exec(badge) ?? ['var'])[0],
+              [Badge.toSimpleString(badge), (/var\d/.exec(badge) || ['var'])[0],
                Badge.toSprite(badge), Badge.toLabel(badge), badge, count]);
       sortable.sort();
       var res = '';
