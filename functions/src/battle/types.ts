@@ -2,6 +2,7 @@ import { Type, PokemonDoc } from "../shared/pokemon/types"
 import { WeatherEvent } from "./weather"
 import { TerrainType } from "../shared/locations-list"
 import { getCondition } from "./movepool"
+import { MoveId } from "../shared/type-move"
 
 export interface Pokemon extends PokemonDoc {
   badge: string
@@ -14,8 +15,8 @@ export interface Pokemon extends PokemonDoc {
   totalHp: number
   status?: Status
   conditions?: Status[] // Things like Flinch aren't permanent in the same way
-  movePrimary: Move | Move[]
-  moveSecondary?: Move[]
+  movePrimary: Move<MoveId> | Move<MoveId>[]
+  moveSecondary?: Move<MoveId>[]
   fainted: boolean
   moves: {
     lastMove: string
@@ -52,15 +53,15 @@ export type Stat = 'attack' | 'defense' | 'spAttack' | 'spDefense' | 'speed'
 export interface MoveInput {
   caster: Pokemon
   target: Pokemon
-  move: Move
+  move: Move<MoveId>
   field: Field
   prefix: Prefix
   targetPrefix: Prefix
   damage?: number
 }
 
-export interface Move {
-  name: string
+export interface Move<K> {
+  name: K
   type: Type
   power: number // Percentage where 1 is the norm
   accuracy: number // Percentage where 1 is the norm
@@ -78,10 +79,10 @@ export interface Move {
 export interface Item {
   name: string
   onBattleStart: (caster: Pokemon, target: Pokemon, consumed: boolean) => Log
-  onCasterMove:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean) => Log
-  onTargetMove:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean) => Log
-  onAfterCasterMove?:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean, damage: number) => Log
-  onAfterTargetMove?:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean, damage: number) => Log
+  onCasterMove:  (caster: Pokemon, target: Pokemon, move: Move<MoveId>, consumed: boolean) => Log
+  onTargetMove:  (caster: Pokemon, target: Pokemon, move: Move<MoveId>, consumed: boolean) => Log
+  onAfterCasterMove?:  (caster: Pokemon, target: Pokemon, move: Move<MoveId>, consumed: boolean, damage: number) => Log
+  onAfterTargetMove?:  (caster: Pokemon, target: Pokemon, move: Move<MoveId>, consumed: boolean, damage: number) => Log
   onTurnEnd:     (caster: Pokemon, consumed: boolean) => Log
 }
 
@@ -102,6 +103,7 @@ export type TStatus =
   'Focused' |
   'Frozen' |
   'Ingrained' |
+  'Levitating' |
   'Outraged' |
   'Paralyzed' |
   'Petal Dancing' |
@@ -126,7 +128,7 @@ export interface Status {
   turnsActive: number
   onActivation: (battler: Pokemon) => Log
   onDeactivation: (battler: Pokemon) => Log
-  onTurnStart:  (status: Status, battler: Pokemon, move: Move) => Log
+  onTurnStart:  (status: Status, battler: Pokemon, move: Move<MoveId>) => Log
   onTargetMove: (input: MoveInput) => Log
   onAfterTargetMove: (input: MoveInput) => Log
   onTurnEnd:    (battler: Pokemon, status: Status) => Log
@@ -136,8 +138,8 @@ export interface Ability {
   name: string
   turn: number
   onBattleStart: (caster: Pokemon, target: Pokemon) => Log
-  onMoveUsed:    (caster: Pokemon, move: Move) => Log
-  onMoveHit:     (caster: Pokemon, target: Pokemon, move: Move) => Log
+  onMoveUsed:    (caster: Pokemon, move: Move<MoveId>) => Log
+  onMoveHit:     (caster: Pokemon, target: Pokemon, move: Move<MoveId>) => Log
   onTurnEnd:     (caster: Pokemon) => Log
   onItemUsed:    (caster: Pokemon, item: Item) => Log
 }

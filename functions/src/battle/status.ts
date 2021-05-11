@@ -314,6 +314,23 @@ export const StatusMap: IStatusMap = {
     onAfterTargetMove: nop,
     onDeactivation: nop,
   },
+  Levitating: {
+    name: 'Levitating',
+    turnsActive: 0,
+    onTargetMove: ({move}) => {
+      const log = newLog()
+      if (move.type === 'Ground') {
+        log.add('It had no effect')
+        move.accuracy = 0
+      }
+      return log
+    },
+    onActivation: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: nop,
+  },
   Outraged: {
     name: 'Outraged',
     turnsActive: 0,

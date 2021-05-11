@@ -6,9 +6,10 @@ import { MoveId } from "../shared/type-move"
 import { Weathers } from "./weather"
 import { TerrainType, WeatherType } from "../shared/locations-list"
 import { Type } from "../shared/pokemon/types"
+import { ITEMS } from "../shared/items-list"
 
 type Movepool = {
-  [name in MoveId]: Move
+  [K in MoveId]: Move<K>
 }
 
 const nop = () => {
@@ -96,7 +97,7 @@ const RECHARGE = (input: MoveInput): Log => {
   return APPLY_TEMP_STATUS(caster, StatusMap.Recharge, '')
 }
 
-const HIT_MANY = (move: Move, mult: number, min: number, max: number): Log => {
+const HIT_MANY = (move: Move<unknown>, mult: number, min: number, max: number): Log => {
   const times = Math.floor(Math.random() * (max - min)) + min
   move.power = mult * times
   return {
@@ -250,7 +251,7 @@ const POWER_BY_HP = (input: MoveInput) => {
   return { msg: [] }
 }
 
-const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move, msg: string) => {
+const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move<MoveId>, msg: string) => {
   if (target.heldItem && !target.heldItemConsumed) {
     // Nom nom
     target.heldItem.onCasterMove(caster, target, move, false)
@@ -597,6 +598,27 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  Bestow: {
+    name: 'Bestow', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    onBeforeMove: nop,
+    onAfterMove: ({caster, target}) => {
+      const log = newLog()
+      if (caster.heldItem?.name && !target.heldItem?.name) {
+        log.add(`${caster.species} gave its ${caster.heldItem.name} with ${target.species}`)
+        caster.heldItem = undefined
+        caster.heldItemConsumed = false
+        target.heldItem = caster.heldItem
+        target.heldItemConsumed = caster.heldItemConsumed
+        APPLY_TEMP_STATUS(caster, StatusMap.Switcherooed)
+        APPLY_TEMP_STATUS(target, StatusMap.Switcherooed)
+      } else {
+        log.add(`Nothing happened`)
+      }
+      return log
+    }
+  },
   Bide: {
     name: 'Bide', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
@@ -679,6 +701,13 @@ export const Movepool: Movepool = {
     },
     onAfterMove: (inp) => Freeze(inp, 0.25),
   },
+  'Blue Flare': {
+    name: 'Blue Flare', type: 'Fire',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.5, accuracy: 0.85, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => Burn(inp, 0.2)
+  },
   'Body Slam': {
     name: 'Body Slam',
     accuracy: 1,
@@ -689,6 +718,13 @@ export const Movepool: Movepool = {
     type: 'Normal',
     onBeforeMove: nop,
     onAfterMove: (inp) => Paralyze(inp, 0.25),
+  },
+  'Bolt Strike': {
+    name: 'Bolt Strike', type: 'Electric',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.5, accuracy: 0.85, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => Paralyze(inp, 0.2)
   },
   'Bone Club': {
     name: 'Bone Club', type: 'Ground',
@@ -912,6 +948,38 @@ export const Movepool: Movepool = {
     power: 1, accuracy: 1, criticalHit: 1,
     onBeforeMove: nop,
     onAfterMove: (inp) => Confuse(inp, 1)
+  },
+  'Chip Away': {
+    name: 'Chip Away', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.9, accuracy: 1, criticalHit: 1,
+    onBeforeMove: ({target}) => {
+      target['tmpDefense'] = target.statBuffs.defense
+      target.statBuffs.defense = 0
+      return newLog()
+    },
+    onAfterMove: ({target}) => {
+      // Yes this might be a problem if the move misses
+      // and the value isn't reset.
+      target.statBuffs.defense = target['tmpDefense']
+      return newLog()
+    },
+  },
+  'Clear Smog': {
+    name: 'Clear Smog', type: 'Poison',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.7, accuracy: 1, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: ({target}) => {
+      target.statBuffs.attack = 0
+      target.statBuffs.spAttack = 0
+      target.statBuffs.defense = 0
+      target.statBuffs.spDefense = 0
+      target.statBuffs.speed = 0
+      const log = newLog()
+      log.add(`All the stat changes of ${target.species} were removed`)
+      return log
+    }
   },
   'Close Combat': {
     name: 'Close Combat',
@@ -1461,6 +1529,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
+  'Dual Chop': {
+    name: 'Dual Chop', type: 'Dragon',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.9, criticalHit: 1, power: 1,
+    onBeforeMove: nop,
+    onAfterMove: () => {
+      const log = newLog()
+      log.add('Hit two times')
+      return log
+    },
+  },
   'Dynamic Punch': {
     name: 'Dynamic Punch',
     accuracy: 0.5,
@@ -1748,6 +1827,31 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'attack')
   },
+  'Fiery Dance': {
+    name: 'Fiery Dance', type: 'Fire',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    criticalHit: 1, accuracy: 1, power: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => {
+      if (Math.random() < 0.5) {
+        return BUFF_STAT(inp.caster, inp, 'spAttack')
+      }
+      return newLog()
+    }
+  },
+  'Final Gambit': {
+    name: 'Final Gambit', type: 'Fighting',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    criticalHit: 1, accuracy: 1, power: 0,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => {
+      const log = newLog()
+      const damage = inp.caster.currentHp
+      log.push(logDamage(inp.caster, damage))
+      log.push(logDamage(inp.target, damage))
+      return log
+    }
+  },
   'Fire Blast': {
     name: 'Fire Blast',
     accuracy: 0.85,
@@ -1781,6 +1885,12 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Burn(inp, 0.25),
   },
+  'Fissure': {
+    name: 'Fissure', type: 'Ground',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.3, criticalHit: 1, power: Infinity,
+    onBeforeMove: nop, onAfterMove: nop,
+  },
   /**
    * HP ≥ 68.75%	20
    * 35.42% ≤ HP < 68.75%	40
@@ -1811,6 +1921,13 @@ export const Movepool: Movepool = {
       return newLog()
     },
     onAfterMove: nop,
+  },
+  'Flame Burst': {
+    name: 'Flame Burst', type: 'Fire',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.9, accuracy: 1, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: nop, // Cannot target neighbors right now
   },
   'Flame Charge': {
     name: 'Flame Charge', type: 'Fire',
@@ -1961,6 +2078,13 @@ export const Movepool: Movepool = {
     },
     onAfterMove: nop,
   },
+  'Freeze Shock': {
+    name: 'Freeze Shock', type: 'Ice',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    criticalHit: 1, accuracy: 0.9, power: 1.6,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => Paralyze(inp, 0.3),
+  },
   'Frenzy Plant': {
     name: 'Frenzy Plant',
     accuracy: 0.9,
@@ -1989,6 +2113,17 @@ export const Movepool: Movepool = {
     type: 'Bug',
     onBeforeMove: nop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'attack')
+  },  
+  'Gear Grind': {
+    name: 'Gear Grind', type: 'Steel',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.85, criticalHit: 1, power: 1.2,
+    onBeforeMove: nop,
+    onAfterMove: () => {
+      const log = newLog()
+      log.add('Hit two times')
+      return log
+    },
   },
   'Giga Drain': {
     name: 'Giga Drain',
@@ -2015,6 +2150,13 @@ export const Movepool: Movepool = {
     type: 'Normal',
     onBeforeMove: nop,
     onAfterMove: RECHARGE
+  },
+  'Glaciate': {
+    name: 'Glaciate', type: 'Ice',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.85, accuracy: 0.95, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1)
   },
   'Glare': {
     name: 'Glare',
@@ -2080,6 +2222,12 @@ export const Movepool: Movepool = {
       log.add(`${caster.species} and ${target.species} swapped their Defense and Special Defense stats`)
       return log
     }
+  },
+  'Guillotine': {
+    name: 'Guillotine', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.3, criticalHit: 1, power: Infinity,
+    onBeforeMove: nop, onAfterMove: nop,
   },
   'Gunk Shot': {
     name: 'Gunk Shot',
@@ -2169,6 +2317,13 @@ export const Movepool: Movepool = {
       log.add(`The stat changes of ${caster.species} and ${target.species} were reset`)
       return log
     }
+  },
+  'Head Charge': {
+    name: 'Head Charge', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.4, accuracy: 1, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => RECOIL(inp, 4)
   },
   'Head Smash': {
     name: 'Head Smash',
@@ -2283,6 +2438,23 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Horn Drill': {
+    name: 'Horn Drill', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.3, criticalHit: 1, power: Infinity,
+    onBeforeMove: nop, onAfterMove: nop,
+  },
+  'Horn Leech': {
+    name: 'Horn Leech', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 1, power: 0.95,
+    onBeforeMove: nop,
+    onAfterMove: ({caster, target}) => {
+      const log = logHeal(caster, target.totalHp / 16)
+      log.add(`${target.species} had its energy drained`)
+      return log
+    }
+  },
   Howl: {
     name: 'Howl', type: 'Dark', sound: true,
     attackKey: 'attack', defenseKey: 'defense',
@@ -2386,6 +2558,13 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Freeze(inp, 0.25),
   },
+  'Ice Burn': {
+    name: 'Ice Burn', type: 'Ice',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    criticalHit: 1, accuracy: 0.9, power: 1.6,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => Burn(inp, 0.3),
+  },
   'Ice Fang': {
     name: 'Ice Fang',
     accuracy: 1,
@@ -2422,14 +2601,14 @@ export const Movepool: Movepool = {
   },
   'Icicle Crash': {
     name: 'Icicle Crash',
-    accuracy: 1,
+    accuracy: 0.9,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0.85,
+    power: 1.05,
     type: 'Ice',
     onBeforeMove: nop,
-    onAfterMove: (inp) => Flinch(inp, 0.25),
+    onAfterMove: (inp) => Flinch(inp, 0.3),
   },
   'Icy Wind': {
     name: 'Icy Wind',
@@ -2441,6 +2620,23 @@ export const Movepool: Movepool = {
     type: 'Ice',
     onBeforeMove: nop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1),
+  },
+  Incinerate: {
+    name: 'Incinerate', type: 'Fire',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.8, accuracy: 1, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: ({target}) => {
+      const log = newLog()
+      if (target.heldItem?.name && !target.heldItemTotallyConsumed) {
+        if (ITEMS[target.heldItemKey].category === 'berry') {
+          target.heldItemConsumed = true
+          target.heldItemTotallyConsumed = true
+          log.add(`The ${target.heldItem.name} that ${target.species} was holding is now charred beyond use.`)
+        }
+      }
+      return log
+    }
   },
   Inferno: {
     name: 'Inferno',
@@ -2574,6 +2770,19 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spAttack', -2),
   },
+  'Leaf Tornado': {
+    name: 'Leaf Tornado', type: 'Grass',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.85, accuracy: 0.9, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => {
+      if (Math.random() < 0.5) {
+        // Lower speed rather than accuracy
+        return BUFF_STAT(inp.target, inp, 'speed', -1)
+      }
+      return newLog()
+    }
+  },
   'Leech Life': {
     name: 'Leech Life',
     accuracy: 1,
@@ -2626,6 +2835,13 @@ export const Movepool: Movepool = {
     type: 'Water',
     onBeforeMove: nop,
     onAfterMove: (inp) => DefNerf(inp.target, inp, 0.3),
+  },
+  'Low Sweep': {
+    name: 'Low Sweep', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.85, accuracy: 1, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1),
   },
   'Luster Purge': {
     name: 'Luster Purge',
@@ -2787,7 +3003,7 @@ export const Movepool: Movepool = {
     onBeforeMove: (input) => {
       const {caster, move} = input
       const log = newLog()
-      const newMove = randomItem(Object.values(Movepool)) as Move
+      const newMove = randomItem(Object.values(Movepool)) as Move<unknown>
       Object.assign(move, newMove)
       log.add(`${caster.species} wagged its fingers`)
       log.push(newMove.onBeforeMove(input))
@@ -2980,6 +3196,19 @@ export const Movepool: Movepool = {
     type: 'Grass',
     onBeforeMove: nop,
     onAfterMove: (inp) => Flinch(inp, 0.25),
+  },
+  'Night Daze': {
+    name: 'Night Daze', type: 'Dark',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.05, accuracy: 0.95, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => {
+      if (Math.random() < 0.4) {
+        // Lower speed rather than accuracy
+        return BUFF_STAT(inp.target, inp, 'speed', -1)
+      }
+      return newLog()
+    }
   },
   'Night Slash': {
     name: 'Night Slash',
@@ -3346,6 +3575,17 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
+  Psystrike: {
+    name: 'Psyshock',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1.2,
+    type: 'Psychic',
+    onBeforeMove: nop,
+    onAfterMove: nop,
+  },
   Psywave: {
     name: 'Psywave',
     accuracy: 1,
@@ -3510,6 +3750,26 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Reflect Type': {
+    name: 'Reflect Type', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    onBeforeMove: noop,
+    onAfterMove: ({caster, target}) => {
+      const log = newLog()
+      log.add(`${caster.species} now shares the same types as ${target.species}`)
+      caster.type1 = target.type1
+      caster.type2 = target.type2
+      return log
+    },
+  },
+  'Relic Song': {
+    name: 'Relic Song', type: 'Normal',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.95, accuracy: 1, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => Sleep(inp, 0.1),
+  },
   Return: {
     name: 'Return',
     accuracy: 1,
@@ -3669,6 +3929,22 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Burn(inp, 0.25),
   },
+  'Sacred Sword': {
+    name: 'Sacred Sword', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.1, accuracy: 1, criticalHit: 1,
+    onBeforeMove: ({target}) => {
+      target['tmpDefense'] = target.statBuffs.defense
+      target.statBuffs.defense = 0
+      return newLog()
+    },
+    onAfterMove: ({target}) => {
+      // Yes this might be a problem if the move misses
+      // and the value isn't reset.
+      target.statBuffs.defense = target['tmpDefense']
+      return newLog()
+    }
+  },
   Safeguard: {
     name: 'Safeguard',
     accuracy: Infinity,
@@ -3735,6 +4011,13 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'defense', -2),
   },
+  'Searing Shot': {
+    name: 'Searing Shot', type: 'Fire',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.2, accuracy: 1, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => Burn(inp, 0.3),
+  },
   'Secret Power': {
     name: 'Secret Power',
     accuracy: 1,
@@ -3772,6 +4055,13 @@ export const Movepool: Movepool = {
         move.failed = true
       }
     },
+  },
+  'Secret Sword': {
+    name: 'Secret Sword', type: 'Fighting',
+    attackKey: 'spAttack', defenseKey: 'defense',
+    power: 1.05, accuracy: 1, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   'Seed Bomb': {
     name: 'Seed Bomb',
@@ -3880,6 +4170,12 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
+  'Sheer Cold': {
+    name: 'Sheer Cold', type: 'Ice',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.3, criticalHit: 1, power: Infinity,
+    onBeforeMove: nop, onAfterMove: nop,
+  },
   'Shell Smash': {
     name: 'Shell Smash',
     accuracy: Infinity,
@@ -3898,6 +4194,18 @@ export const Movepool: Movepool = {
       log.push(BUFF_STAT(input.caster, input, 'speed', 2))
       return log
     }
+  },
+  'Shift Gear': {
+    name: 'Shift Gear', type: 'Steel',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => {
+      const log = newLog()
+      log.push(BUFF_STAT(inp.caster, inp, 'attack'))
+      log.push(BUFF_STAT(inp.caster, inp, 'speed', 2))
+      return log
+    },
   },
   'Shock Wave': {
     name: 'Shock Wave',
@@ -3995,6 +4303,13 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Poison(inp, 0.25),
   },
+  'Sludge Wave': {
+    name: 'Sludge Wave', type: 'Poison',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.15, accuracy: 1, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => Poison(inp, 0.1),
+  },
   'Smart Strike': {
     name: 'Smart Strike',
     accuracy: Infinity,
@@ -4078,7 +4393,7 @@ export const Movepool: Movepool = {
     onAfterMove: ({target}) => {
       const log = newLog()
       target.type1 = 'Water'
-      target.type2 = 'Water'
+      target.type2 = undefined
       log.add(`${target.species} became a Water-type!`)
       return log
     }
@@ -4155,6 +4470,13 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Sleep(inp, 1),
   },
+  'Steamroller': {
+    name: 'Steamroller', type: 'Bug',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.85, accuracy: 1, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => Flinch(inp, 0.3),
+  },
   'Steel Wing': {
     name: 'Steel Wing',
     accuracy: 0.9,
@@ -4187,6 +4509,29 @@ export const Movepool: Movepool = {
     type: 'Rock',
     onBeforeMove: nop,
     onAfterMove: nop
+  },
+  'Stored Power': {
+    name: 'Stored Power', type: 'Psychic',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.4, accuracy: 1, criticalHit: 1,
+    onBeforeMove: ({caster, move}) => {
+      let powerBoost = 0.4
+      powerBoost += caster.statBuffs.attack * 0.2
+      powerBoost += caster.statBuffs.spAttack * 0.2
+      powerBoost += caster.statBuffs.defense * 0.2
+      powerBoost += caster.statBuffs.spDefense * 0.2
+      powerBoost += caster.statBuffs.speed * 0.2
+      move.power = Math.max(powerBoost, 3)
+      return newLog()
+    },
+    onAfterMove: nop,
+  },
+  'Storm Throw': {
+    name: 'Storm Throw', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.8, accuracy: 1, criticalHit: Infinity,
+    onBeforeMove: nop,
+    onAfterMove: nop,
   },
   'String Shot': {
     name: 'String Shot',
@@ -4357,6 +4702,7 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop
   },
+
   Tailwind: {
     name: 'Tailwind', type: 'Flying',
     attackKey: 'attack', defenseKey: 'defense',
@@ -4380,6 +4726,13 @@ export const Movepool: Movepool = {
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spAttack', 3),
   },
+  'Tail Slap': {
+    name: 'Tail Slap', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 1, power: 1,
+    onBeforeMove: ({move}) => HIT_MANY(move, 0.3, 2, 5),
+    onAfterMove: nop,
+  },
   'Take Down': {
     name: 'Take Down',
     accuracy: 1,
@@ -4391,11 +4744,37 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => RECOIL(inp, 4),
   },
+  'Techno Blast': {
+    name: 'Techno Blast', type: 'Normal',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.4, accuracy: 1, criticalHit: 1,
+    onBeforeMove: ({caster, move}) => {
+      const heldItem = caster.heldItem?.name
+      const itemToType = {
+        'shockdrive': 'Electric',
+        'burndrive': 'Fire',
+        'chilldrive': 'Ice',
+        'dowsedrive': 'Water',
+      }
+      if (itemToType[heldItem]) {
+        move.type = itemToType[heldItem]
+      }
+      return newLog()
+    },
+    onAfterMove: nop,
+  },
   Telekinesis: {
     name: 'Telekinesis', type: 'Psychic',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
-    onBeforeMove: noop,
+    onBeforeMove: ({target, move}) => {
+      move.type = 'Status'
+      if (getCondition(target, 'Ingrained')) {
+        move.failed = true
+        move.accuracy = 0
+      }
+      return newLog()
+    },
     onAfterMove: ({target}) => {
       return APPLY_TEMP_STATUS(target, StatusMap.Float, `${target} started floating`)
     }
@@ -4625,6 +5004,19 @@ export const Movepool: Movepool = {
       return msg
     }
   },
+  'V-create': {
+    name: 'V-create', type: 'Fire',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.95, criticalHit: 1, power: 2,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => {
+      const log = newLog()
+      log.push(BUFF_STAT(inp.caster, inp, 'defense', -1))
+      log.push(BUFF_STAT(inp.caster, inp, 'spDefense', -1))
+      log.push(BUFF_STAT(inp.caster, inp, 'speed', -1))
+      return log
+    },
+  },
   'Venom Drench': {
     name: 'Venom Drench', type: 'Poison',
     attackKey: 'attack', defenseKey: 'defense',
@@ -4639,9 +5031,9 @@ export const Movepool: Movepool = {
     }
   },
   'Venoshock': {
-    name: 'Venom Drench', type: 'Poison',
+    name: 'Venoshock', type: 'Poison',
     attackKey: 'attack', defenseKey: 'defense',
-    accuracy: 1, criticalHit: 0, power: 0.85,
+    accuracy: 1, criticalHit: 1, power: 0.85,
     onBeforeMove: nop,
     onAfterMove: ({target, move}) => {
       const log = newLog()
@@ -4817,6 +5209,22 @@ export const Movepool: Movepool = {
     type: 'Grass',
     onBeforeMove: nop,
     onAfterMove: (inp) => RECOIL(inp, 4),
+  },
+  'Work Up': {
+    name: 'Work Up',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Normal',
+    onBeforeMove: noop,
+    onAfterMove: (input) => {
+      const log = newLog()
+      log.push(BUFF_STAT(input.caster, input, 'attack'))
+      log.push(BUFF_STAT(input.caster, input, 'spAttack'))
+      return log
+    }
   },
   // Same logic as Crush Grip
   'Wring Out': {
