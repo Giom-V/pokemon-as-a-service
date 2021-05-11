@@ -31,7 +31,7 @@ import * as A from './adventure-log'
 import { SupportMoves } from './shared/type-move-meta';
 import { BATTLE_TIERS } from './shared/battle-tiers';
 import { Requirements } from './shared/legendary-quests';
-
+i
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 const allSettled = require('promise.allsettled');
@@ -308,7 +308,6 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
   const {raidId, boss} = data
   const raidRef = db.collection('raids').doc(raidId)
   const ref = db.collection('users').doc(userId)
-  let user
   // Check user wishing pieces and update
   const {isPublic, newboss} = await db.runTransaction(async transaction => {
     // Get raid preconditions
@@ -339,21 +338,24 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
     }
 
     // Raid pass
-    user = await transaction.get(ref)
+    const user = await transaction.get(ref)
 
-    let willPity = true
-    if (raid.wishes > getPityCount(user)) {
-      console.info('In the future this will matter')
+    let willPity = false
+    if (raid.wishes > getPityCount(user.data() as Users.Doc)) {
+      console.info('Bad luck buddy')
+      willPity = true
     }
 
-    const {items} = user.data()
-    if (items.wishingpiece && items.wishingpiece > 0) {
-      items.wishingpiece--
-    } else {
-      throw new functions.https.HttpsError('failed-precondition',
-        `You do not have a wishing piece`)
+    if (!willPity) {
+      const {items} = user.data()
+      if (items.wishingpiece && items.wishingpiece > 0) {
+        items.wishingpiece--
+      } else {
+        throw new functions.https.HttpsError('failed-precondition',
+          `You do not have a wishing piece`)
+      }
+      await transaction.update(ref, {items})
     }
-    await transaction.update(ref, {items})
 
     // Reselect boss
     const {boss, locationWeather, wishes} = raid
@@ -1381,6 +1383,13 @@ export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun
   for (const doc of expiredRaids.docs) {
     console.log(`Expire raid ${doc.id}`)
     const raid = doc.data() as DbRaid
+    doc.ref.set({
+      x: '1'
+    })
+    doc.ref.parent.add({ x: 'test' })
+    doc.ref.update({
+      y: '1'
+    })
     if (!raid.playerList) continue // Don't continue with bad raid
     // Return all of the user passes that they had put into it
     await allSettled(raid.playerList.map(async (userId) => {
@@ -1389,6 +1398,7 @@ export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun
         const {items} = doc.data() as UserDoc
         const raidPrice = raidBattleSettings[raid.rating].cost
         items.raidpass += raidPrice
+        await transaction.set(doc.ref, {items})
         await transaction.update(doc.ref, {items})
       })
     }))
@@ -1411,6 +1421,7 @@ export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun
   for (const doc of stalledRaids.docs) {
     const raid = doc.data() as DbRaid
     // Reset them
+    console.info(`Reset stalled raid ${doc.id}`)
     await doc.ref.update({
       state: CREATED,
       timestamp: FieldValue.serverTimestamp(),
