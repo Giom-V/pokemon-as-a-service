@@ -19,7 +19,7 @@ interface CriticalHit extends Log {
   chance: number
 }
 // https://bulbapedia.bulbagarden.net/wiki/Critical_hit
-export const criticalHit = (caster: Pokemon, move: Move): CriticalHit => {
+export const criticalHit = (caster: Pokemon, move: Move<MoveId>): CriticalHit => {
   let chance = 0.1 * move.criticalHit * (getCondition(caster, 'Raid') ? 2 : 1)
   return {
     msg: [],
@@ -72,7 +72,7 @@ function applyLightScreen(field: Field, prefix: Prefix) {
   return field.sides[invPrefix(prefix)].lightscreen
 }
 
-export function attack(caster: Pokemon, target: Pokemon, move: Move,
+export function attack(caster: Pokemon, target: Pokemon, move: Move<MoveId>,
     field: Field, prefix: Prefix
 ): Log {
   const log = newLog()
@@ -181,7 +181,7 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move,
   const adjustedDmg = Math.min(dmg, target.currentHp)
   if (move.power > 0) {
     log.push(logDamage(target, adjustedDmg))
-    target.moves.lastMove = move.name
+    target.moves.lastMove = move.name as string
   }
 
   if (statusLog) {
@@ -278,7 +278,7 @@ export function byPriority(action1: SpeedAlignedAction, action2: SpeedAlignedAct
 }
 
 interface MoveSelection extends Log {
-  move: Move
+  move: Move<MoveId>
   target: Pokemon
 }
 type BattlePosition = 'PRIMARY' | 'SECONDARY'
@@ -312,7 +312,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     return validTargets[0]
   })()
 
-  const move: Move = (() => {
+  const move: Move<MoveId> = (() => {
     // Custom move logic for opponents
     if (options?.moveLogic && prefix === 'Opposing') {
       const logicalMove = options.moveLogic(caster, turnCount, inTurnCount)
@@ -324,7 +324,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
 
     // Secondary move logic
     if (!getCondition(caster, 'Raid') && caster.moveSecondary?.length > 0 && turnCount === 0 && inTurnCount === 0) {
-      const supportMove = {...randomItem(caster.moveSecondary)} as Move
+      const supportMove = {...randomItem(caster.moveSecondary)} as Move<MoveId>
       if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
         return supportMove
       }
@@ -347,7 +347,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     if (getCondition(caster, 'Raid') && caster.moveSecondary?.length > 0 && !(turnCount % 3) && inTurnCount === 1) {
       console.debug(`${caster.moveSecondary[0].name} - ${caster.species} - OK`)
       // Use once every 3 turns in a second slot
-      const supportMove = {...randomItem(caster.moveSecondary)} as Move
+      const supportMove = {...randomItem(caster.moveSecondary)} as Move<MoveId>
       if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
         return supportMove
       }
@@ -471,7 +471,7 @@ export interface SpeedAlignedAction {
   caster: SortablePokemon
   target: SortablePokemon
   targets: Pokemon[]
-  move: Move
+  move: Move<MoveId>
   label: 'Your' | 'Opposing'
 }
 
@@ -662,7 +662,7 @@ export interface BattleOptions {
   lossMsg?: string
   victoryMsg?: string
   targetingLogic?: (self: Pokemon, turnCount: number, targets: Pokemon[]) => Pokemon
-  moveLogic?: (self: Pokemon, turnCount: number, inTurnCount: number) => Move | undefined
+  moveLogic?: (self: Pokemon, turnCount: number, inTurnCount: number) => Move<MoveId> | undefined
   pctLogs: Array<Array<number | string>>
 }
 
@@ -1228,6 +1228,7 @@ import { getLocation } from './location'
 import { PRIZE_TIERS } from './battle/prizes'
 import { awardItem, calculateNetWorth } from './users.utils'
 import { SupportMoves } from './shared/type-move-meta'
+import { MoveId } from './shared/type-move'
 exports.battle_stadium_history = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid;
   const userSnapshot = await db.collection('users').doc(userId).get()

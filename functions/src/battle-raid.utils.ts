@@ -8,12 +8,13 @@ import { SHINY_CHARM } from "./shared/quests"
 import { ItemId } from "./shared/type-item"
 import { potentialPrizes } from "./raid/prizes"
 import { calculateNetWorth } from "./users.utils"
+import { MoveId } from "./shared/type-move"
 
 export interface RaidBattleSetting {
   buff: (opponent: Pokemon) => void
   moves: (self: Pokemon) => number
   targetingLogic: (self: Pokemon, turnCount: number, targets: Pokemon[]) => Pokemon
-  moveLogic: (self: Pokemon, turnCount: number, inTurnCount: number) => Move | undefined
+  moveLogic: (self: Pokemon, turnCount: number, inTurnCount: number) => Move<MoveId> | undefined
   pctLogs: Array<Array<number | string>>
   maxMembers: number
   /**
