@@ -57,11 +57,11 @@ export interface Berry extends Item {
 export type Category = 'balls' | 'items' | 'hold' | 'treasure' | 'berry' |
   'battle' | 'tms' | 'trs' | 'key' | 'fertilizer'
 
-const HELD_TYPE_ITEM = (label, type): Item => {
+const HELD_TYPE_ITEM = (label: string, type: Type, buy = 12): Item => {
   return {
     label,
     category: 'battle',
-    buy: 16, sell: 12,
+    buy, sell: 8,
     description: `An item to be held by a Pokémon. It increases the power of ${type}-type attacks.`,
     battle: true,
     daycare: true,
@@ -1062,7 +1062,23 @@ const ITEMS_BATTLE: ItemList = {
     buy: 0, sell: 0,
     battle: true, daycare: false,
   },
-  insectplate: HELD_TYPE_ITEM('Insect Plate', 'Bug'),
+  insectplate: HELD_TYPE_ITEM('Insect Plate', 'Bug', 0),
+  dreadplate: HELD_TYPE_ITEM('Dread Plate', 'Dark', 0),
+  dracoplate: HELD_TYPE_ITEM('Draco Plate', 'Dragon', 0),
+  earthplate: HELD_TYPE_ITEM('Earth Plate', 'Ground', 0),
+  fistplate: HELD_TYPE_ITEM('Fist Plate', 'Fighting', 0),
+  flameplate: HELD_TYPE_ITEM('Flame Plate', 'Fire', 0),
+  icicleplate: HELD_TYPE_ITEM('Icicle Plate', 'Ice', 0),
+  ironplate: HELD_TYPE_ITEM('Iron Plate', 'Steel', 0),
+  meadowplate: HELD_TYPE_ITEM('Meadow Plate', 'Grass', 0),
+  mindplate: HELD_TYPE_ITEM('Mind Plate', 'Psychic', 0),
+  pixieplate: HELD_TYPE_ITEM('Pixie Plate', 'Fairy', 0),
+  skyplate: HELD_TYPE_ITEM('Sky Plate', 'Flying', 0),
+  splashplate: HELD_TYPE_ITEM('Splash Plate', 'Water', 0),
+  spookyplate: HELD_TYPE_ITEM('Spooky Plate', 'Ghost', 0),
+  stoneplate: HELD_TYPE_ITEM('Stone Plate', 'Rock', 0),
+  toxicplate: HELD_TYPE_ITEM('Toxic Plate', 'Poison', 0),
+  zapplate: HELD_TYPE_ITEM('Zap Plate', 'Electric', 0),
 }
 
 const ITEMS_TMS: ItemList = {

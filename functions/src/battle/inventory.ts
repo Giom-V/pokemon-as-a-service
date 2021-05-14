@@ -1320,6 +1320,118 @@ export const Inventory: Inventory = {
     onTurnEnd: nop,
     onCasterMove: boostType('Bug')
   },
+  dreadplate: {
+    name: 'Dread Plate',
+    onBattleStart: arceusType('Dark'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Dark')
+  },
+  dracoplate: {
+    name: 'Draco Plate',
+    onBattleStart: arceusType('Dragon'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Dragon')
+  },
+  earthplate: {
+    name: 'Earth Plate',
+    onBattleStart: arceusType('Ground'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Ground')
+  },
+  fistplate: {
+    name: 'Fist Plate',
+    onBattleStart: arceusType('Fighting'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Fighting')
+  },
+  flameplate: {
+    name: 'Flame Plate',
+    onBattleStart: arceusType('Fire'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Fire')
+  },
+  icicleplate: {
+    name: 'Icicle Plate',
+    onBattleStart: arceusType('Ice'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Ice')
+  },
+  ironplate: {
+    name: 'Iron Plate',
+    onBattleStart: arceusType('Steel'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Steel')
+  },
+  meadowplate: {
+    name: 'Meadow Plate',
+    onBattleStart: arceusType('Grass'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Grass')
+  },
+  mindplate: {
+    name: 'Mind Plate',
+    onBattleStart: arceusType('Psychic'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Psychic')
+  },
+  pixieplate: {
+    name: 'Pixie Plate',
+    onBattleStart: arceusType('Fairy'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Fairy')
+  },
+  skyplate: {
+    name: 'Sky Plate',
+    onBattleStart: arceusType('Flying'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Flying')
+  },
+  splashplate: {
+    name: 'Splash Plate',
+    onBattleStart: arceusType('Water'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Water')
+  },
+  spookyplate: {
+    name: 'Spooky Plate',
+    onBattleStart: arceusType('Ghost'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Ghost')
+  },
+  stoneplate: {
+    name: 'Stone Plate',
+    onBattleStart: arceusType('Rock'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Rock')
+  },
+  toxicplate: {
+    name: 'Toxic Plate',
+    onBattleStart: arceusType('Poison'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Poison')
+  },
+  zapplate: {
+    name: 'Zap Plate',
+    onBattleStart: arceusType('Electric'),
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onCasterMove: boostType('Electric')
+  },
 }
 
 // Add in all TM/TRs

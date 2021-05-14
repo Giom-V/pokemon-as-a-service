@@ -7,6 +7,7 @@ import { Weathers } from "./weather"
 import { TerrainType, WeatherType } from "../shared/locations-list"
 import { Type } from "../shared/pokemon/types"
 import { ITEMS } from "../shared/items-list"
+import { ItemId } from "../shared/type-item"
 
 type Movepool = {
   [K in MoveId]: Move<K>
@@ -2703,8 +2704,24 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 1.2, accuracy: 1, criticalHit: 1,
     onBeforeMove: ({caster, move}) => {
-      // TODO
-      const plateToMove = {
+      const plateToMove: Record<ItemId, Type> = {
+        insectplate: 'Bug',
+        dreadplate: 'Dark',
+        dracoplate: 'Dragon',
+        earthplate: 'Ground',
+        fistplate: 'Fighting',
+        flameplate: 'Fire',
+        icicleplate: 'Ice',
+        ironplate: 'Steel',
+        meadowplate: 'Grass',
+        mindplate: 'Psychic',
+        pixieplate: 'Fairy',
+        skyplate: 'Flying',
+        splashplate: 'Water',
+        spookyplate: 'Ghost',
+        stoneplate: 'Rock',
+        toxicplate: 'Poison',
+        zapplate: 'Electric',
       }
       if (caster.heldItem && !caster.heldItemConsumed) {
         if (plateToMove[caster.heldItemKey]) {

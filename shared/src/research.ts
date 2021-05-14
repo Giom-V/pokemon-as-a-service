@@ -2,7 +2,7 @@ import { BadgeId } from "./type-pokemon";
 import * as P from './type-pokemon'
 import * as Pkmn from './pokemon'
 import * as Sprite from './sprites'
-import { ItemId } from "./type-item";
+import { ItemId, levelball } from "./type-item";
 import { Type } from "./pokemon/types";
 
 export interface ResearchParams {
@@ -41,6 +41,21 @@ function catchSpecificType(type: Type, level: number): ResearchQuest {
     icon: Sprite.item('premierball'),
     prize: PRIZES_SIMPLE,
     level,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      const pkmn = Pkmn.get(capturedPokemon)
+      return pkmn.type1 === type || pkmn.type2 === type
+    }
+  }
+}
+
+function catchTypeForPlate(type: Type, item: ItemId): ResearchQuest {
+  return {
+    title: `Catch 3 ${type}-type Pokémon`,
+    steps: 3,
+    icon: Sprite.item(item),
+    prize: [item],
+    level: LEVEL.L2,
     active: true,
     completedStep: ({capturedPokemon}) => {
       const pkmn = Pkmn.get(capturedPokemon)
@@ -231,16 +246,30 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
       return pkmn.type1 === 'Dark' || pkmn.type2 === 'Dark'
     }
   },
+  // Kept key as 'DAWN' for backwards-compat
   DAWN: {
     title: 'Catch 10 Fairy-type Pokémon',
+    steps: 10,
+    icon: Sprite.item('shinystone'),
+    prize: ['shinystone'],
+    level: LEVEL.L4,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      const pkmn = Pkmn.get(capturedPokemon)
+      return pkmn.type1 === 'Fairy' || pkmn.type2 === 'Fairy'
+    }
+  },
+  DAWN2: {
+    title: 'Catch 10 Snorunt, Ralts, or Kirlia',
     steps: 10,
     icon: Sprite.item('dawnstone'),
     prize: ['dawnstone'],
     level: LEVEL.L4,
     active: true,
     completedStep: ({capturedPokemon}) => {
-      const pkmn = Pkmn.get(capturedPokemon)
-      return pkmn.type1 === 'Fairy' || pkmn.type2 === 'Fairy'
+      return [
+        P.Snorunt, P.Ralts, P.Kirlia,
+      ].includes(capturedPokemon)
     }
   },
   ELECTABUZZ: {
@@ -289,29 +318,83 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
         capturedPokemon === P.Rhydon
     }
   },
+  DUBIOUS: {
+    title: 'Catch 10 Porygon',
+    steps: 10,
+    icon: Sprite.item('dubiousdisc'),
+    prize: ['dubiousdisc'],
+    level: LEVEL.L4,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      return capturedPokemon === P.Porygon
+    }
+  },
+  RAZORCLAW: {
+    title: 'Catch 10 Sneasel',
+    steps: 10,
+    icon: Sprite.item('razorclaw'),
+    prize: ['razorclaw'],
+    level: LEVEL.L4,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      return capturedPokemon === P.Sneasel
+    }
+  },
+  RAZORFANG: {
+    title: 'Catch 10 Gligar',
+    steps: 10,
+    icon: Sprite.item('razorfang'),
+    prize: ['razorfang'],
+    level: LEVEL.L4,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      return capturedPokemon === P.Gligar
+    }
+  },
 }
 
 export const QUEST_TYPE: Record<string, ResearchQuest> = {
   CATCH_BUG: catchSpecificType('Bug', LEVEL.L1),
-  CATCH_DARK: catchSpecificType('Dark', LEVEL.L1),
+  CATCH_DARK: catchSpecificType('Dark', LEVEL.L2),
   CATCH_ELECTRIC: catchSpecificType('Electric', LEVEL.L1),
   CATCH_FIRE: catchSpecificType('Fire', LEVEL.L1),
   CATCH_FLYING: catchSpecificType('Flying', LEVEL.L1),
   CATCH_GRASS: catchSpecificType('Grass', LEVEL.L1),
   CATCH_NORMAL: catchSpecificType('Normal', LEVEL.L1),
-  CATCH_POISON: catchSpecificType('Poison', LEVEL.L1),
+  CATCH_POISON: catchSpecificType('Poison', LEVEL.L2),
   CATCH_WATER: catchSpecificType('Water', LEVEL.L1),
-  CATCH_ROCK: catchSpecificType('Rock', LEVEL.L3),
+  CATCH_ROCK: catchSpecificType('Rock', LEVEL.L2),
   CATCH_GROUND: catchSpecificType('Ground', LEVEL.L3),
   CATCH_PSYCHIC: catchSpecificType('Psychic', LEVEL.L3),
   CATCH_ICE: catchSpecificType('Ice', LEVEL.L3),
   CATCH_STEEL: catchSpecificType('Steel', LEVEL.L3),
 }
 
+export const QUEST_ARCEUS: Record<string, ResearchQuest> = {
+  PLATE_INSECT: catchTypeForPlate('Bug', 'insectplate'),
+  PLATE_DREAD: catchTypeForPlate('Dark', 'dreadplate'),
+  PLATE_DRACO: catchTypeForPlate('Dragon', 'dracoplate'),
+  PLATE_EARTH: catchTypeForPlate('Ground', 'earthplate'),
+  PLATE_FIST: catchTypeForPlate('Fighting', 'fistplate'),
+  PLATE_FLAME: catchTypeForPlate('Fire', 'flameplate'),
+  PLATE_ICICLE: catchTypeForPlate('Ice', 'icicleplate'),
+  PLATE_IRON: catchTypeForPlate('Steel', 'ironplate'),
+  PLATE_MEADOW: catchTypeForPlate('Grass', 'meadowplate'),
+  PLATE_MIND: catchTypeForPlate('Psychic', 'mindplate'),
+  PLATE_PIXIE: catchTypeForPlate('Fairy', 'pixieplate'),
+  PLATE_SKY: catchTypeForPlate('Flying', 'skyplate'),
+  PLATE_SPLASH: catchTypeForPlate('Water', 'splashplate'),
+  PLATE_SPOOKY: catchTypeForPlate('Ghost', 'spookyplate'),
+  PLATE_STONE: catchTypeForPlate('Rock', 'stoneplate'),
+  PLATE_TOXIC: catchTypeForPlate('Poison', 'toxicplate'),
+  PLATE_ZAP: catchTypeForPlate('Electric', 'zapplate'),
+}
+
 export const ACTIVE_RESEARCH = {
   ...QUEST_CAPTURE,
   ...QUEST_POKEMON,
-  ...QUEST_TYPE
+  ...QUEST_TYPE,
+  ...QUEST_ARCEUS
 }
 
 // Makes it easy to get one at random, also allows for retiring/too soon quests
