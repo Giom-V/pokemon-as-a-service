@@ -107,6 +107,12 @@ async function listMajors(auth) {
       // doc.data() is never undefined for query doc snapshots
       const {ldap, currentBadges, pokedex, settings} = doc.data() as UserDoc
       letsGooglePlayers.add(`${ldap}@google.com`);
+      // Perform backup (async -- don't await (TODO))
+      db.collection('backups')
+        .doc(new Date().toDateString())
+        .collection('users')
+        .doc(doc.id)
+        .set(doc.data())
       // Check settings
       if (settings && settings.disableSyncTeams) {
         // User said explicitly to turn off this feature
@@ -141,13 +147,6 @@ async function listMajors(auth) {
         Array.from(ldapList).join(';;'),
         'Let\'s Google'
       ])
-
-      // Perform backup (async -- don't await (TODO))
-      db.collection('backups')
-        .doc(new Date().toDateString())
-        .collection('users')
-        .doc(doc.id)
-        .set(doc.data())
     });
 
     if (querySnapshot.docs.length < LIMIT) {
