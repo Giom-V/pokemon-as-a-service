@@ -329,6 +329,20 @@ class MyBag extends PolymerElement {
           };
         } catch (e) {}
       });
+
+      // Add item listeners
+      [
+        ...Object.entries(ITEMS)
+          .filter(([key, value]) => value.category === 'battle' && value.functional)
+          .map(([key, value]) => key)
+      ].forEach(item => {
+        try {
+          this.$['items-battle'].querySelector(`#item-icon-${item}`).style.cursor = 'pointer'
+          this.$['items-battle'].querySelector(`#item-icon-${item}`).onclick = () => {
+            handleDialog(item)
+          };
+        } catch (e) {}
+      });
     });
   }
 
