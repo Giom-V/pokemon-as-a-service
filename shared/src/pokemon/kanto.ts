@@ -2899,6 +2899,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Ice Beam', 'Signal Beam'],
       ['Ice Shard', 'Double-Edge', 'Aqua Ring'],
+      ['Liquidation', 'Horn Drill', 'Safeguard'],
     ],
     "spAttack": 70,
     "spDefense": 95,

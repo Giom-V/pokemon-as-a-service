@@ -493,7 +493,8 @@ export const sinnoh: PokemonData = {
     move: ['Bug Bite'],
     moveTMs: ['Protect', 'Snore', 'String Shot'],
     novelMoves: [[],
-      ['Electroweb']
+      ['Electroweb'],
+      ['String Shot'],
     ],
   },
   'potw-412-plant-female': {
@@ -508,7 +509,8 @@ export const sinnoh: PokemonData = {
     move: ['Bug Bite'],
     moveTMs: ['Protect', 'Snore', 'String Shot'],
     novelMoves: [[],
-      ['Electroweb']
+      ['Electroweb'],
+      ['String Shot'],
     ],
   },
   'potw-412-sandy-female': {
@@ -523,7 +525,8 @@ export const sinnoh: PokemonData = {
     move: ['Bug Bite'],
     moveTMs: ['Protect', 'Snore', 'String Shot'],
     novelMoves: [[],
-      ['Electroweb']
+      ['Electroweb'],
+      ['String Shot'],
     ],
   },
   'potw-412-trash-female': {
@@ -538,7 +541,8 @@ export const sinnoh: PokemonData = {
     move: ['Bug Bite'],
     moveTMs: ['Protect', 'Snore', 'String Shot'],
     novelMoves: [[],
-      ['Electroweb']
+      ['Electroweb'],
+      ['String Shot'],
     ],
   },
   'potw-412-male': {
@@ -553,7 +557,8 @@ export const sinnoh: PokemonData = {
     move: ['Bug Bite'],
     moveTMs: ['Protect', 'Snore', 'String Shot'],
     novelMoves: [[],
-      ['Electroweb']
+      ['Electroweb'],
+      ['String Shot'],
     ],
   },
   'potw-413': {
@@ -570,7 +575,8 @@ export const sinnoh: PokemonData = {
       'String Shot',
     ],
     novelMoves: [[],
-      ['Bug Buzz', 'Psychic', 'Quiver Dance']
+      ['Bug Buzz', 'Psychic', 'Quiver Dance'],
+      ['Electroweb', 'Growth'],
     ],
   },
   'potw-413-plant': {
@@ -587,7 +593,8 @@ export const sinnoh: PokemonData = {
       'String Shot',
     ],
     novelMoves: [[],
-      ['Bug Buzz', 'Psychic', 'Quiver Dance']
+      ['Bug Buzz', 'Psychic', 'Quiver Dance'],
+      ['Electroweb', 'Growth'],
     ],
   },
   'potw-413-sandy': {
@@ -604,7 +611,8 @@ export const sinnoh: PokemonData = {
       'Sandstorm', 'Dig', 'Rock Tomb', 'Mud-Slap', 'Rollout',
     ],
     novelMoves: [[],
-      ['Bug Buzz', 'Psychic', 'Quiver Dance']
+      ['Bug Buzz', 'Psychic', 'Quiver Dance'],
+      ['Shadow Ball', 'Growth'],
     ],
   },
   'potw-413-trash': {
@@ -620,7 +628,8 @@ export const sinnoh: PokemonData = {
       'Endeavor', 'Shadow Ball', 'String Shot', 'Flash Cannon', 'Iron Defense',
     ],
     novelMoves: [[],
-      ['Bug Buzz', 'Psychic', 'Quiver Dance']
+      ['Bug Buzz', 'Psychic', 'Quiver Dance'],
+      ['Gunk Shot', 'Growth'],
     ],
   },
   'potw-414': {
@@ -637,7 +646,8 @@ export const sinnoh: PokemonData = {
       'Mud-Slap', 'String Shot',
     ],
     novelMoves: [[],
-      ['Psychic', 'Quiver Dance']
+      ['Psychic', 'Quiver Dance'],
+      ['Energy Ball', 'Poison Powder']
     ],
   },
   'potw-415': {
@@ -723,7 +733,8 @@ export const sinnoh: PokemonData = {
       'Brine',
     ],
     novelMoves: [[],
-      ['Ice Fang', 'Agility']
+      ['Ice Fang', 'Agility'],
+      ['Liquidation', 'Quick Attack', 'Confide']
     ],
   },
   'potw-419': {
@@ -741,7 +752,8 @@ export const sinnoh: PokemonData = {
       'Brine',
     ],
     novelMoves: [[],
-      ['Ice Fang', 'Agility']
+      ['Ice Fang', 'Agility'],
+      ['Liquidation', 'Iron Tail', 'Confide'],
     ]
   },
   'potw-420': {
@@ -780,7 +792,7 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-422': {
-    species: 'Shellos', forms: ['westsea', 'eastsea'],
+    species: 'Shellos', forms: ['westsea', 'eastsea'], syncableForms: ['westsea', 'eastsea'],
     type1: 'Water',
     tiers: ['Tiny Cup'],
     pokedex: `Its colors and shapes differ from region to region. In the Sinnoh region, two types are confirmed.`,
@@ -798,7 +810,7 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-423': {
-    species: 'Gastrodon', forms: ['westsea', 'eastsea'],
+    species: 'Gastrodon', forms: ['westsea', 'eastsea'], syncableForms: ['westsea', 'eastsea'],
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
     type1: 'Water', type2: 'Ground',
     pokedex: `It has a pliable body without any bones. If any part of its body is torn off, it grows right back.`,
@@ -1091,7 +1103,8 @@ export const sinnoh: PokemonData = {
       'Switcheroo', 'Rollout',
     ],
     novelMoves: [[],
-      ['Rock Slide', 'Confuse Ray']
+      ['Rock Slide', 'Confuse Ray'],
+      ['Facade', 'Metal Sound'],
     ],
   },
   'potw-437': {
@@ -1110,7 +1123,8 @@ export const sinnoh: PokemonData = {
       'Switcheroo', 'Rollout',
     ],
     novelMoves: [[],
-      ['Rock Slide', 'Confuse Ray']
+      ['Rock Slide', 'Confuse Ray'],
+      ['Facade', 'Metal Sound'],
     ],
   },
   'potw-438': {
@@ -1226,7 +1240,8 @@ export const sinnoh: PokemonData = {
       'Defog', 'Ominous Wind', 'Swift', 'Mud-Slap', 'Tailwind', 'Agility', 'Nasty Plot',
     ],
     novelMoves: [[],
-      ['Synchronoise', 'Feather Dance']
+      ['Synchronoise', 'Feather Dance'],
+      ['Steel Wing', 'Defog'],
     ],
   },
   'potw-442': {
@@ -1437,7 +1452,8 @@ export const sinnoh: PokemonData = {
       'Screech', 'Confuse Ray', 'Agility',
     ],
     novelMoves: [[],
-      ['Crunch', 'Scary Face']
+      ['Crunch', 'Scary Face'],
+      ['Dig', 'Acupressure'],
     ],
   },
   'potw-452': {
@@ -1455,7 +1471,8 @@ export const sinnoh: PokemonData = {
       'Screech', 'Confuse Ray', 'Agility', 'Earthquake',
     ],
     novelMoves: [[],
-      ['Knock Off', 'Fell Stinger', 'Scary Face']
+      ['Knock Off', 'Fell Stinger', 'Scary Face'],
+      ['Ice Fang', 'Acupressure'],
     ],
   },
   'potw-453': {
@@ -1475,7 +1492,8 @@ export const sinnoh: PokemonData = {
       'Knock Off', 'Dynamic Punch', 'Smelling Salts',
     ],
     novelMoves: [[],
-      ['Feint Attack', 'Flatter']
+      ['Feint Attack', 'Flatter'],
+      ['Bullet Punch', 'Acupressure'],
     ]
   },
   'potw-454': {
@@ -1494,7 +1512,8 @@ export const sinnoh: PokemonData = {
       'Knock Off', 'Dynamic Punch', 'Smelling Salts',
     ],
     novelMoves: [[],
-      ['Feint Attack', 'Flatter']
+      ['Feint Attack', 'Flatter'],
+      ['Gunk Shot', 'Bullet Punch', 'Acupressure'],
     ],
   },
   'potw-455': {

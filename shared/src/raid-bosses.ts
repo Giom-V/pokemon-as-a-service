@@ -18,44 +18,44 @@ export interface RaidBoss {
 // 1-3*
 export const regionBoss: {[key in RegionType]: RaidBoss[]} = {
   'North America': [{
-    species: Pokemon(P.Rotom, {var: 1, form: 'mow'})
+    species: Pokemon(P.Yanmega, {var: 2})
   }, {
-    species: Pokemon(P.Ninjask, {var: 2})
+    species: Pokemon(P.Drapion, {var: 2})
   }],
   'South America': [{
-    species: Pokemon(P.Rotom, {var: 1, form: 'fan'})
+    species: Pokemon(P.Chatot, {var: 2})
   }, {
-    species: Pokemon(P.Venomoth, {var: 2})
+    species: Pokemon(P.Arbok, {var: 2})
   }],
   'North Europe': [{
-    species: Pokemon(P.Rotom, {var: 1, form: 'frost'})
+    species: Pokemon(P.Mothim, {var: 2})
   }, {
-    species: Pokemon(P.Marowak, {var: 2})
+    species: Pokemon(P.Gliscor, {var: 2})
   }],
   'Mediterranean': [{
-    species: Pokemon(P.Rotom, {var: 1, form: 'wash'})
+    species: Pokemon(P.Floatzel, {var: 2})
   }, {
-    species: Pokemon(P.Kingler, {var: 2})
+    species: Pokemon(P.Crawdaunt, {var: 2})
   }],
   'Africa / Middle East': [{
-    species: Pokemon(P.Rotom, {var: 1, form: 'heat'})
+    species: Pokemon(P.Stantler, {var: 3})
   }, {
-    species: Pokemon(P.Dodrio, {var: 2})
+    species: Pokemon(P.Raticate, {var: 2})
   }],
   'Asia': [{
-    species: Pokemon(P.Porygon_Z, {var: 2})
+    species: Pokemon(P.Bronzong, {var: 2})
   }, {
-    species: Pokemon(P.Medicham, {var: 1})
+    species: Pokemon(P.Hitmontop, {var: 2})
   }],
   'Pacific Islands': [{
-    species: Pokemon(P.Magikarp, {var: 2})
+    species: Pokemon(P.Dewgong, {var: 3})
   }, {
-    species: Pokemon(P.Magcargo, {var: 2})
+    species: Pokemon(P.Starmie, {var: 2})
   }],
   'Australia / New Zealand': [{
-    species: Pokemon(P.Rotom, {var: 1})
+    species: Pokemon(P.Toxicroak, {var: 2})
   }, {
-    species: Pokemon(P.Gliscor, {var: 1})
+    species: Pokemon(P.Breloom, {var: 2})
   }],
 }
 

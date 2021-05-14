@@ -2583,6 +2583,7 @@ export const johto: PokemonData = {
     novelMoves: [[],
       ['Extrasensory'],
       ['Take Down', 'High Jump Kick', 'Confuse Ray'],
+      ['Zen Headbutt', 'Hypnosis'],
     ],
     "spAttack": 85,
     "spDefense": 65,
