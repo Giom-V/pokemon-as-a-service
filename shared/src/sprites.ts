@@ -56,6 +56,11 @@ export function pkmnBadge(poke: Badge): string {
   return pkmn(Badge.toString(poke))
 }
 
+export function quest(questId: string): string {
+  return `/images/sprites/quests/${questId}.png`
+}
+
+
 export function badge(badgeId: string): string {
   return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2F` +
   `${badgeId}.png?alt=media`

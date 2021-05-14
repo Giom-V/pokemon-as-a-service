@@ -27,12 +27,74 @@ const inactive = [
   'vwQKaxyKg3Ar47oTexWI', // potw-item-pokeball          pokeball
 ];
 
+const APRICORN_BLACK = {
+  id: '3356342806669950977',
+  badge: 'potw-item-blackapricorn',
+  description: `A black Apricorn. It has a scent beyond one's experience.`,
+  sprite: Sprite.item('blackapricorn'),
+  item: 'heavyball',
+}
+
+const APRICORN_BLUE = {
+  id: '2949734610625363969',
+  badge: 'potw-item-blueapricorn',
+  description: `A blue Apricorn. It smells a bit like grass.`,
+  sprite: Sprite.item('blueapricorn'),
+  item: 'lureball',
+}
+
+const APRICORN_GREEN = {
+  id: '2247384174988099585',
+  badge: 'potw-item-greenapricorn',
+  description: `A green Apricorn. It has a mysterious, aromatic scent.`,
+  sprite: Sprite.item('greenapricorn'),
+  item: 'friendball',
+}
+
+const APRICORN_PINK = {
+  id: '75470478130544641',
+  badge: 'potw-item-pinkapricorn',
+  description: `A pink Apricorn. It has a nice, sweet scent.`,
+  sprite: Sprite.item('pinkapricorn'),
+  item: 'loveball',
+}
+
+const APRICORN_RED = {
+  id: '5881577968043556865',
+  badge: 'potw-item-redapricorn',
+  description: `A red Apricorn. It assails your nostrils.`,
+  sprite: Sprite.item('redapricorn'),
+  item: 'levelball',
+}
+
+const APRICORN_WHITE = {
+  id: '693431197312745473',
+  badge: 'potw-item-whiteeapricorn',
+  description: `A white Apricorn. It doesn't smell like anything.`,
+  sprite: Sprite.item('whiteapricorn'),
+  item: 'fastball',
+}
+
+const APRICORN_YELLOW = {
+  id: '5895299873158201345',
+  badge: 'potw-item-yellowapricorn',
+  description: `A yellow Apricorn. It has an invigorating scent.`,
+  sprite: Sprite.item('yellowapricorn'),
+  item: 'moonball',
+}
+
 const active = [
 {
+  id: '7741775720380104705',
   badge: 'potw-encounter-grass',
+  description: 'Stay out of the tall grass.',
+  sprite: Sprite.quest('potw-encounter-grass'),
   encounter: 'potw-401', // Kricketot
 }, {
+  id: '6673243932228321281',
   badge: 'potw-encounter-fishing',
+  description: '!! Something is biting!',
+  sprite: Sprite.quest('potw-encounter-fishing'),
   // encounter: 'potw-116', // Horsea
   // encounter: 'potw-118', // Goldeen
   // encounter: 'potw-120', // Staryu
@@ -42,14 +104,20 @@ const active = [
   encounter: 'potw-339', // Barboach
   // encounter: 'potw-456', // Finneon
 }, {
+  id: '2044511085523894273',
   badge: 'potw-encounter-rocksmash',
+  description: 'These rocks appear to be breakable. Want to use ROCKSMASH?',
+  sprite: Sprite.quest('potw-encounter-rocksmash'),
   encounter: 'potw-074' // Geodude
   // encounter: 'potw-098' // Krabby
   // encounter: 'potw-206' // Dunsparce
   // encounter: 'potw-213' // Shuckle
   // encounter: 'potw-222' // Corsola
 }, {
+  id: '3403630602757341185',
   badge: 'potw-encounter-surfing',
+  description: 'The water is a deep blue color. Want to use SURF?',
+  sprite: Sprite.quest('potw-encounter-surfing'),
   // encounter: 'potw-072', // Tentacool
   // encounter: 'potw-073', // Tentacruel
   // encounter: 'potw-131', // Lapras
@@ -58,7 +126,10 @@ const active = [
   // encounter: 'potw-339', // Barboach
   encounter: 'potw-341', // Corphish
 }, {
+  id: '7106557066688331777',
   badge: 'potw-location-cave',
+  description: 'Looks dark in here. Something may be lurking.',
+  sprite: Sprite.quest('potw-location-cave'),
   // encounter: 'potw-041', // Zubat
   // encounter: 'potw-042', // Golbat
   encounter: 'potw-050', // Diglett
@@ -68,7 +139,10 @@ const active = [
   // encounter: 'potw-302', // Sableye
   // encounter: 'potw-303', // Mawile
 }, {
+  id: '603359204765335553',
+  description: 'A Pokemon could be hiding in these trees. Want to use HEADBUTT?',
   badge: 'potw-encounter-headbutt',
+  sprite: Sprite.quest('potw-encounter-headbutt'),
   // encounter: 'potw-012' // Butterfree
   // encounter: 'potw-015' // Beedrill
   // encounter: 'potw-102' // Exeggcute
@@ -76,7 +150,10 @@ const active = [
   encounter: 'potw-204' // Pineco
   // encounter: 'potw-214' // Heracross
 }, {
+  id: '4831271684633788417',
   badge: 'potw-encounter-egg',
+  description: 'This egg was found! We have no idea where it came from.',
+  sprite: Sprite.egg('potw-001'), // any
   // egg: 'potw-172', // Pichu
   // egg: 'potw-173', // Cleffa
   // egg: 'potw-174', // Igglybuff
@@ -88,7 +165,10 @@ const active = [
   // egg: 'potw-298', // Azurill
   egg: 'potw-360', // Wynaut
 }, {
+  id: '6876372108390170625',
   badge: 'potw-encounter-honey',
+  description: 'A Pokémon is attracted to the sweet scent.',
+  sprite: Sprite.quest('potw-encounter-honey'),
   // encounter: 'potw-190',
   // encounter: 'potw-214',
   encounter: 'potw-412-plant-male',
@@ -97,31 +177,33 @@ const active = [
   // encounter: 'potw-420',
   // encounter: 'potw-446',
 }, {
+  id: '2908234643746586625',
   badge: 'potw-item-pokeball',
+  description: `A device for catching wild Pokémon. It's thrown like a ball at a Pokémon, comfortably encapsulating its target.`,
+  sprite: Sprite.item('pokeball'),
   item: 'pokeball'
 },
 {
-  badge: 'potw-item-whiteapricorn',
-  item: 'fastball',
-  // badge: 'potw-item-greenapricorn',
-  // item: 'friendball',
-  // badge: 'potw-item-blackapricorn',
-  // item: 'heavyball'
-  // badge: 'potw-item-redapricorn',
-  // item: 'levelball',
-  // badge: 'potw-item-pinkapricorn',
-  // item: 'loveball',
-  // badge: 'potw-item-blueapricorn',
-  // item: 'lureball',
-  // badge: 'potw-item-yellowapricorn',
-  // item: 'moonball',
+  ...APRICORN_WHITE,
+  // ...APRICORN_GREEN,
+  // ...APRICORN_BLACK,
+  // ...APRICORN_RED,
+  // ...APRICORN_PINK,
+  // ...APRICORN_BLUE,
+  // ...APRICORN_YELLOW,
 },
 // {
+//   id: '4021802428172075009',
 //   badge: 'potw-encounter-weirdtree',
+    // description: 'A weird tree is blocking your path.',
+    // sprite: Sprite.quest('potw-encounter-weirdtree'),
 //   encounter: 'potw-185'
 // },
 // {
+  // id: 'potw-encounter-nothing',
+  // description: 'You see nothing in front of you.',
 //   badge: 'potw-encounter-nothing',
+//   sprite: Sprite.quest('potw-encounter-nothing'),
 //   encounter: 'potw-352'
 // },
 // {
@@ -129,10 +211,16 @@ const active = [
 //   encounter: 'potw-235',
 // },
 {
-  badge: 'potw-npc-haircutbros'
+  id: '1873374299683815425',
+  badge: 'potw-npc-haircutbros',
+  description: 'Would you be interested in improving the bond between you and your Pokemon?',
+  sprite: Sprite.quest('potw-npc-haircutbros'),
 },
 {
+  id: '9152475527095779329',
   badge: 'potw-npc-radio',
+  description: `Tune to station 10.5, it's almost time for Buena's quiz show!`,
+  sprite: Sprite.quest('potw-npc-radio'),
 },
 // {
 //   badge: 'potw-fossil-root',
@@ -151,7 +239,10 @@ const active = [
 //   encounter: 'potw-410',
 // },
 {
+  id: '7374486060144787457',
   badge: 'potw-npc-steven',
+  description: 'It is the champion, Steven Stone!',
+  sprite: Sprite.quest('potw-npc-steven'),
   item: 'leafstone',
   // item: 'firestone',
   // item: 'waterstone',
@@ -160,7 +251,10 @@ const active = [
   // item: 'moonstone',
 },
 // {
+  // id: '4205271336429289473',
 //  badge: 'potw-item-magnettrainpass',
+// description: `A card that grants you access to the maglev train traveling between Kanto and Johto.`,
+// sprite: Sprite.quest('potw-item-magnettrainpass'),
 //  encounter: 'potw-042', // Golbat
     // encounter: 'potw-061', // Poliwhirl
     // encounter: 'potw-079', // Slowpoke
@@ -240,6 +334,128 @@ const shuffle = [
   // 'GZejp1VvyFQ9jGAv2fTS', // Spiritomb
 ];
 
+const { exec } = require('child_process');
+
+async function getRecipients(internalBadgeCode) {
+  // function reassignOwners(internalBadgeCode, recipients) {
+  const command =
+    `/google/data/ro/projects/gaiamint/bin/get_mint --type=loas --text --endusercreds > /tmp/euc.txt
+  echo "
+    badge_id: ${internalBadgeCode}
+    page_size:1000
+    user_id_format: 3
+    " \\
+      | stubby --rpc_creds_file=/tmp/euc.txt \\
+      call blade:google.corp.moma.badges.v1.badgesservice-prod BadgesService.GetMembership
+  `
+
+  return new Promise((res, rej) => {
+    exec(command, (err, stdout, stderr) => {
+      if (stdout) {
+        const lines = stdout.split('\n')
+        const list = lines.filter(l => l.trim().startsWith('key: '))
+          .map(l => l.replace('key: "', ''))
+          .map(l => l.replace('@google.com"', ''))
+          .map(l => l.trim())
+        res(list)
+        return;
+      }
+      if (err) {
+        console.log(`error: ${err.message}`);
+        rej(stderr)
+        return;
+      }
+      if (stderr) {
+        console.log(`stderr: ${stderr}`);
+        rej(stderr)
+        return;
+      }
+    })
+  })
+}
+  
+async function removeRecipients(internalBadgeCode, recipients) {
+  const command =
+    `/google/data/ro/projects/gaiamint/bin/get_mint --type=loas --text --endusercreds > /tmp/euc.txt
+  echo "
+    badge_id: ${internalBadgeCode}
+    users {
+      ${recipients.map(r => `user_ids { username: '${r}' }`)}
+    }
+    " \\
+      | stubby --rpc_creds_file=/tmp/euc.txt \\
+      call blade:google.corp.moma.badges.v1.badgesservice-prod BadgesService.DeleteMembership
+  `
+
+  return new Promise((res, rej) => {
+    exec(command, (err, stdout, stderr) => {
+      if (stdout) {
+        const lines = stdout.split('\n')
+        const list = lines.filter(l => l.trim().startsWith('key: '))
+          .map(l => l.replace('key: "', ''))
+          .map(l => l.replace('@google.com"', ''))
+          .map(l => l.trim())
+        res(list)
+        return;
+      }
+      if (err) {
+        console.log(`error: ${err.message}`);
+        rej(stderr)
+        return;
+      }
+      if (stderr) {
+        console.log(`stderr: ${stderr}`);
+        rej(stderr)
+        return;
+      }
+    })
+  })
+}
+  
+async function addRecipients(internalBadgeCode, recipients) {
+  const command =
+    `/google/data/ro/projects/gaiamint/bin/get_mint --type=loas --text --endusercreds > /tmp/euc.txt
+  echo "
+    badge_id: ${internalBadgeCode}
+    users {
+      ${recipients.map(r => `user_ids { username: '${r}' }`)}
+    }
+    " \\
+      | stubby --rpc_creds_file=/tmp/euc.txt \\
+      call blade:google.corp.moma.badges.v1.badgesservice-prod BadgesService.AddMembership
+  `
+
+  return new Promise((res, rej) => {
+    exec(command, (err, stdout, stderr) => {
+      if (stdout) {
+        const lines = stdout.split('\n')
+        const list = lines.filter(l => l.trim().startsWith('key: '))
+          .map(l => l.replace('key: "', ''))
+          .map(l => l.replace('@google.com"', ''))
+          .map(l => l.trim())
+        res(list)
+        return;
+      }
+      if (err) {
+        console.log(`error: ${err.message}`);
+        rej(stderr)
+        return;
+      }
+      if (stderr) {
+        console.log(`stderr: ${stderr}`);
+        rej(stderr)
+        return;
+      }
+    })
+  })
+}
+
+async function reassignMembers(internalBadgeCode, newRecipients) {
+  const existingOwners = await getRecipients(internalBadgeCode)
+  await removeRecipients(internalBadgeCode, existingOwners)
+  await addRecipients(internalBadgeCode, newRecipients)
+}
+
 (async function() {
   if (process.argv.length > 2) {
     // List instead of computing
@@ -288,7 +504,8 @@ const shuffle = [
     item.active = true
     item.ldaps = playerItemSet
     const response = await db.collection('hiddenItems').add(item)
-    console.log(`  ${item.badge}  https://pokemon-of-the-week.firebaseapp.com/dowsing?${response.id}`)
+    const hiddenId = response.id
+    console.log(`  ${item.badge}  https://pokemon-of-the-week.firebaseapp.com/dowsing?${hiddenId}`)
   }
 
   console.log('Shuffling key items...')
