@@ -77,8 +77,8 @@ export const TMS_RSE: ItemId[] = [
 
 export const TMS_DPPt: ItemId[] = [
   'tm-Double Hit', 'tm-Stone Edge', 'tm-Leaf Storm', 'tm-Close Combat',
-  'tm-Brine', 'tm-Shadow Claw', 'tm-Charge Beam',
-  'tm-Dark Pulse',
+  'tm-Brine', 'tm-Shadow Claw', 'tm-Flash Cannon', 'tm-Ice Shard',
+  'tm-Charge Beam', 'tm-Dark Pulse',
 ]
 
 export const TRS_RB: ItemId[] = [
