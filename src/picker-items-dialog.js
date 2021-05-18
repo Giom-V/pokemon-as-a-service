@@ -48,6 +48,7 @@ class ItemDialog extends PolymerElement {
 
         input {
           background: var(--input-bg);
+          color: var(--app-text-color);
         }
 
         paper-dialog {

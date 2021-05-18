@@ -122,8 +122,12 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         --primary-text-color: #ccc;
       }
 
-      body.dark a.visited {
+      body.dark a.visited, body.dark a {
         color: #03A9F4;
+      }
+
+      h1 {
+        color: var(--primary-text-color)
       }
 
       /*@media (prefers-color-scheme: dark) {
@@ -237,7 +241,7 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
 
       #splash h3 {
         font-size: 10pt;
-        color: #777;
+        color: var(--primary-text-color);
       }
 
       @media (max-width: 1024px) {

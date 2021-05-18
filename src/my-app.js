@@ -85,7 +85,7 @@ class MyApp extends PolymerElement {
           color: #ccc;
         }
 
-        :host(.dark) a.visited {
+        :host(.dark) a.visited, :host(.dark) a {
           color: #03A9F4;
         }
 
