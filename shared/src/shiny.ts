@@ -5,6 +5,10 @@ import {hoenn} from './pokemon/hoenn'
 import {sinnoh} from './pokemon/sinnoh'
 import { PokemonData } from './pokemon/types'
 
+/**
+ * Specifies whether a Pokemon can be shiny. If so, whether it can be found
+ * in the wild or just sync as a badge.
+ */
 export type CanBeShiny = 'WILD' | 'SYNCABLE' | 'FALSE'
 
 function gen(min: number, max: number) {

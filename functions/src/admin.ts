@@ -64,7 +64,7 @@ async function listMajors(auth) {
     P.Spiritomb,
     ...SHINY_LIST_ALL.map(simple => `${simple}-shiny`)
   ]
-  for (let i = 1; i <= 386; i++) {
+  for (let i = 1; i <= 400; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 

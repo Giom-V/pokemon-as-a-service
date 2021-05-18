@@ -4,7 +4,7 @@ import { finalTms, generalTms, PokemonData } from './types'
 export const sinnoh: PokemonData = {
   'potw-387': {
     species: 'Turtwig', type1: 'Grass',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `Made from soil, the shell on its back hardens when it drinks water. It lives along lakes.`,
     eggBase: 'potw-387', eggGroup: ['Monster', 'Grass'],
     levelTo: 'potw-388', levelAt: 18,
@@ -23,7 +23,7 @@ export const sinnoh: PokemonData = {
   },
   'potw-388': {
     species: 'Grotle', type1: 'Grass',
-    release: 'greatball',
+    release: 'greatball', shiny: 'WILD',
     pokedex: `It lives along water in forests. In the daytime, it leaves the forest to sunbathe its treed shell.`,
     eggBase: 'potw-387', eggGroup: ['Monster', 'Grass'],
     levelTo: 'potw-389', levelAt: 32,
@@ -42,7 +42,7 @@ export const sinnoh: PokemonData = {
   },
   'potw-389': {
     species: 'Torterra', type1: 'Grass', type2: 'Ground',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Small Pokémon occasionally gather on its unmoving back to begin building their nests.`,
     eggBase: 'potw-387', eggGroup: ['Monster', 'Grass'],
     hp: 95, attack: 109, defense: 105, spAttack: 75, spDefense: 85, speed: 56,
@@ -60,7 +60,7 @@ export const sinnoh: PokemonData = {
   },
   'potw-390': {
     species: 'Chimchar', type1: 'Fire',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It agilely scales sheer cliffs to live atop craggy mountains. Its fire is put out when it sleeps.`,
     eggBase: 'potw-390', eggGroup: ['Field', 'Human-Like'],
     levelAt: 14, levelTo: 'potw-391',
@@ -77,7 +77,7 @@ export const sinnoh: PokemonData = {
   },
   'potw-391': {
     species: 'Monferno', type1: 'Fire', type2: 'Fighting',
-    release: 'greatball',
+    release: 'greatball', shiny: 'WILD',
     pokedex: `To intimidate attackers, it stretches the fire on its tail to make itself appear bigger.`,
     eggBase: 'potw-390', eggGroup: ['Field', 'Human-Like'],
     levelAt: 36, levelTo: 'potw-392',
@@ -95,7 +95,7 @@ export const sinnoh: PokemonData = {
   },
   'potw-392': {
     species: 'Infernape', type1: 'Fire', type2: 'Fighting',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It uses a special kind of martial arts involving all its limbs. Its fire never goes out.`,
     eggBase: 'potw-390', eggGroup: ['Field', 'Human-Like'],
     hp: 76, attack: 104, defense: 71, spAttack: 104, spDefense: 71, speed: 108,
@@ -112,7 +112,7 @@ export const sinnoh: PokemonData = {
   },
   'potw-393': {
     species: 'Piplup', type1: 'Water',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `Because it is very proud, it hates accepting food from people. Its thick down guards it from cold.`,
     eggBase: 'potw-393', eggGroup: ['Water 1', 'Field'],
     levelAt: 16, levelTo: 'potw-394',
@@ -130,7 +130,7 @@ export const sinnoh: PokemonData = {
   },
   'potw-394': {
     species: 'Prinplup', type1: 'Water',
-    release: 'greatball',
+    release: 'greatball', shiny: 'WILD',
     pokedex: `It lives alone, away from others. Apparently, every one of them believes it is the most important.`,
     eggBase: 'potw-393', eggGroup: ['Water 1', 'Field'],
     levelAt: 36, levelTo: 'potw-395',
@@ -148,7 +148,7 @@ export const sinnoh: PokemonData = {
   },
   'potw-395': {
     species: 'Empoleon', type1: 'Water', type2: 'Steel',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `The three horns that extend from its beak attest to its power. The leader has the biggest horns.`,
     eggBase: 'potw-393', eggGroup: ['Water 1', 'Field'],
     hp: 84, attack: 86, defense: 88, spAttack: 111, spDefense: 101, speed: 60,
@@ -166,10 +166,9 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-396': {
-    species: 'Starly',
-    gender: ['male', 'female'],
+    species: 'Starly', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Flying',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `They flock in great numbers. Though small, they flap their wings with great power.`,
     eggBase: 'potw-396', eggGroup: 'Flying',
     levelTo: 'potw-397', levelAt: 14,
@@ -185,9 +184,9 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-397': {
-    species: 'Staravia',
-    gender: ['male', 'female'],
+    species: 'Staravia', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Flying',
+    shiny: 'WILD',
     pokedex: `It flies around forests and fields in search of bug Pokémon. It stays within a huge flock.`,
     eggBase: 'potw-396', eggGroup: 'Flying',
     levelTo: 'potw-398', levelAt: 34,
@@ -203,10 +202,9 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-398': {
-    species: 'Staraptor',
-    gender: ['male', 'female'],
+    species: 'Staraptor', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It has a savage nature. It will courageously challenge foes that are much larger.`,
     eggBase: 'potw-396', eggGroup: 'Flying',
     hp: 85, attack: 120, defense: 70, spAttack: 50, spDefense: 50, speed: 100,
@@ -221,10 +219,9 @@ export const sinnoh: PokemonData = {
     ],
   },
   'potw-399': {
-    species: 'Bidoof',
-    gender: ['male', 'female'],
+    species: 'Bidoof', gender: ['male', 'female'],
     type1: 'Normal',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `With nerves of steel, nothing can perturb it. It is more agile and active than it appears.`,
     eggBase: 'potw-399', eggGroup: ['Water 1', 'Field'],
     levelAt: 15, levelTo: 'potw-400',
@@ -242,10 +239,9 @@ export const sinnoh: PokemonData = {
     ]
   },
   'potw-400': {
-    species: 'Bibarel',
-    gender: ['male', 'female'],
+    species: 'Bibarel', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Water',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It makes its nest by damming streams with bark and mud. It is known as an industrious worker.`,
     eggBase: 'potw-399', eggGroup: ['Water 1', 'Field'],
     hp: 79, attack: 85, defense: 60, spAttack: 55, spDefense: 60, speed: 71,
