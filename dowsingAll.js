@@ -1,4 +1,5 @@
 const admin = require('firebase-admin');
+const Sprite = require('./functions/lib/shared/sprites')
 
 admin.initializeApp({
   credential: admin.credential.cert(require('./service-key.json'))
@@ -10,21 +11,21 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '0uB35mTI1L3HVHHCGyvV', // potw-npc-haircutbros          undefined
-  '3mPvqZLfxEcQ1h758dmJ', // potw-encounter-fishing          potw-318
-  '5mS8RCtlfNpJnMNwrQ6n', // potw-npc-steven          moonstone
-  '78BFoySP4sdqweuFYdcO', // potw-encounter-egg          undefined
-  'FzHQIG1fmoqhbAfKMaDD', // potw-encounter-surfing          potw-339
-  'I1euyipoTlvHYhqxnWin', // potw-item-yellowapricorn          moonball
-  'ILxAoyvcJAUgzrG91c16', // potw-location-cave          potw-042
-  'M0GroJEC1j6GEo5hKmJB', // potw-encounter-headbutt          potw-190
-  'iEqDSQwL4XE27QctCXqn', // potw-npc-radio          undefined
-  'j6a4oJIk1TUIhWemXtdl', // potw-encounter-honey          potw-214
-  'pGhMAtdwBBwjwg3fNet7', // potw-encounter-rocksmash          potw-222
-  'qvFd0IH7vZrWoNzvzOi1', // potw-encounter-grass          potw-399
-  'unown-potw-140', // undefined          undefined
-  'unown-potw-141', // undefined          undefined
-  'vwQKaxyKg3Ar47oTexWI', // potw-item-pokeball          pokeball
+  '3GCMCTzzm0kb8Bhmpatu', // potw-encounter-fishing          potw-339
+  '3dwFIPnYmQ1vbteliVev', // potw-location-cave          potw-050
+  'CAzBdfiZgIMJoyqljFi8', // potw-encounter-honey          potw-412-plant-male
+  'MLsyB2v1Yw0OMyTVoVhd', // potw-item-pokeball          pokeball
+  'dDnYLkKeCWGRz4RhcgH0', // potw-item-whiteapricorn          fastball
+  'dsOlW96XojyTZmATZrc6', // potw-encounter-headbutt          potw-204
+  'irsp2gz3hW7I7uWFqjUy', // potw-npc-haircutbros          undefined
+  'lxdETrucUMJ9s7zeZZC1', // potw-encounter-egg          undefined
+  'pmvtu76eJBUpd1LB1IMs', // potw-npc-radio          undefined
+  'uSWro8Mg24QCMKyf8iAH', // potw-encounter-grass          potw-401
+  'unown-potw-142', // undefined          undefined
+  'unown-potw-143', // undefined          undefined
+  'vjm1EjB6FFIFVGRu4JPY', // potw-encounter-surfing          potw-341
+  'xFhsu6hsHjZs3jvl4kdr', // potw-npc-steven          leafstone
+  'xvjCReJmQ4OZ4BfyqRwI', // potw-encounter-rocksmash          potw-074
 ];
 
 const APRICORN_BLACK = {
@@ -89,7 +90,7 @@ const active = [
   badge: 'potw-encounter-grass',
   description: 'Stay out of the tall grass.',
   sprite: Sprite.quest('potw-encounter-grass'),
-  encounter: 'potw-401', // Kricketot
+  encounter: 'potw-403', // Shinx
 }, {
   id: '6673243932228321281',
   badge: 'potw-encounter-fishing',
@@ -101,15 +102,15 @@ const active = [
   // encounter: 'potw-129', // Magikarp
   // encounter: 'potw-223', // Remoraid
   // encounter: 'potw-318', // Carvanha
-  encounter: 'potw-339', // Barboach
-  // encounter: 'potw-456', // Finneon
+  // encounter: 'potw-339', // Barboach
+  encounter: 'potw-456', // Finneon
 }, {
   id: '2044511085523894273',
   badge: 'potw-encounter-rocksmash',
   description: 'These rocks appear to be breakable. Want to use ROCKSMASH?',
   sprite: Sprite.quest('potw-encounter-rocksmash'),
-  encounter: 'potw-074' // Geodude
-  // encounter: 'potw-098' // Krabby
+  // encounter: 'potw-074' // Geodude
+  encounter: 'potw-098' // Krabby
   // encounter: 'potw-206' // Dunsparce
   // encounter: 'potw-213' // Shuckle
   // encounter: 'potw-222' // Corsola
@@ -118,13 +119,13 @@ const active = [
   badge: 'potw-encounter-surfing',
   description: 'The water is a deep blue color. Want to use SURF?',
   sprite: Sprite.quest('potw-encounter-surfing'),
-  // encounter: 'potw-072', // Tentacool
+  encounter: 'potw-072', // Tentacool
   // encounter: 'potw-073', // Tentacruel
   // encounter: 'potw-131', // Lapras
   // encounter: 'potw-195', // Quagsire
   // encounter: 'potw-226', // Mantine
   // encounter: 'potw-339', // Barboach
-  encounter: 'potw-341', // Corphish
+  // encounter: 'potw-341', // Corphish
 }, {
   id: '7106557066688331777',
   badge: 'potw-location-cave',
@@ -132,8 +133,8 @@ const active = [
   sprite: Sprite.quest('potw-location-cave'),
   // encounter: 'potw-041', // Zubat
   // encounter: 'potw-042', // Golbat
-  encounter: 'potw-050', // Diglett
-  // encounter: 'potw-075', // Graveler
+  // encounter: 'potw-050', // Diglett
+  encounter: 'potw-075', // Graveler
   // encounter: 'potw-218', // Slugma
   // encounter: 'potw-220', // Swinub
   // encounter: 'potw-302', // Sableye
@@ -147,14 +148,14 @@ const active = [
   // encounter: 'potw-015' // Beedrill
   // encounter: 'potw-102' // Exeggcute
   // encounter: 'potw-190' // Aipom
-  encounter: 'potw-204' // Pineco
-  // encounter: 'potw-214' // Heracross
+  // encounter: 'potw-204' // Pineco
+  encounter: 'potw-214' // Heracross
 }, {
   id: '4831271684633788417',
   badge: 'potw-encounter-egg',
   description: 'This egg was found! We have no idea where it came from.',
   sprite: Sprite.egg('potw-001'), // any
-  // egg: 'potw-172', // Pichu
+  egg: 'potw-172', // Pichu
   // egg: 'potw-173', // Cleffa
   // egg: 'potw-174', // Igglybuff
   // egg: 'potw-175' // Togepi
@@ -163,7 +164,7 @@ const active = [
   // egg: 'potw-239' // Elekid
   // egg: 'potw-240' // Magby
   // egg: 'potw-298', // Azurill
-  egg: 'potw-360', // Wynaut
+  // egg: 'potw-360', // Wynaut
 }, {
   id: '6876372108390170625',
   badge: 'potw-encounter-honey',
@@ -171,8 +172,8 @@ const active = [
   sprite: Sprite.quest('potw-encounter-honey'),
   // encounter: 'potw-190',
   // encounter: 'potw-214',
-  encounter: 'potw-412-plant-male',
-  // encounter: 'potw-412-plant-female',
+  // encounter: 'potw-412-plant-male',
+  encounter: 'potw-412-plant-female',
   // encounter: 'potw-415-male',
   // encounter: 'potw-420',
   // encounter: 'potw-446',
@@ -184,8 +185,8 @@ const active = [
   item: 'pokeball'
 },
 {
-  ...APRICORN_WHITE,
-  // ...APRICORN_GREEN,
+  // ...APRICORN_WHITE,
+  ...APRICORN_GREEN,
   // ...APRICORN_BLACK,
   // ...APRICORN_RED,
   // ...APRICORN_PINK,
@@ -243,8 +244,8 @@ const active = [
   badge: 'potw-npc-steven',
   description: 'It is the champion, Steven Stone!',
   sprite: Sprite.quest('potw-npc-steven'),
-  item: 'leafstone',
-  // item: 'firestone',
+  // item: 'leafstone',
+  item: 'firestone',
   // item: 'waterstone',
   // item: 'thunderstone',
   // item: 'sunstone',
@@ -456,6 +457,53 @@ async function reassignMembers(internalBadgeCode, newRecipients) {
   await addRecipients(internalBadgeCode, newRecipients)
 }
 
+async function updateBadge(internalBadgeCode, name, description, image, url) {
+  const command =
+  `/google/data/ro/projects/gaiamint/bin/get_mint --type=loas --text --endusercreds > /tmp/euc.txt
+echo "
+  badge {
+    badge_id: ${internalBadgeCode}
+    owners {
+      user_ids {
+        username: 'fleker'
+      }
+      user_ids {
+        email: 'sheets-badge-updater@prod.google.com'
+      }
+    }
+    name: '${name}'
+    url: '${url}'
+    description: '${description}'
+    compliance_status: API_OWNER_COMPLIANCE_RECORDED
+  }
+  " \\
+    | stubby --rpc_creds_file=/tmp/euc.txt \\
+    call blade:google.corp.moma.badges.v1.badgesservice-prod BadgesService.UpdateBadge \\
+    --set_field "badge.image_bytes=readfile(.${image})" \\
+    --field badge.badge_id
+`
+
+  return new Promise((res, rej) => {
+    exec(command, (err, stdout, stderr) => {
+      if (stdout) {
+        console.debug(`Update ${name} to ${url}`)
+        res()
+        return;
+      }
+      if (err) {
+        console.log(`error: ${err.message}`);
+        rej(stderr)
+        return;
+      }
+      if (stderr) {
+        console.log(`stderr: ${stderr}`);
+        rej(stderr)
+        return;
+      }
+    })
+  })
+}
+
 (async function() {
   if (process.argv.length > 2) {
     // List instead of computing
@@ -505,7 +553,9 @@ async function reassignMembers(internalBadgeCode, newRecipients) {
     item.ldaps = playerItemSet
     const response = await db.collection('hiddenItems').add(item)
     const hiddenId = response.id
-    console.log(`  ${item.badge}  https://pokemon-of-the-week.firebaseapp.com/dowsing?${hiddenId}`)
+    const url = `https://pokemon-of-the-week.firebaseapp.com/dowsing?${hiddenId}`
+    await updateBadge(item.id, item.badge, item.description, item.sprite, url)
+    console.log(`  ${item.badge}  ${url}`)
   }
 
   console.log('Shuffling key items...')
