@@ -83,7 +83,7 @@ class BattleRaids extends PolymerElement {
           margin-top: 48px;
           font-size: 10pt;
           font-family: monospace;
-          background: #efefef;
+          background: var(--app-drawer-color);
           padding-top: 8px;
           padding-left: 8px;
           padding-bottom: 16px;
