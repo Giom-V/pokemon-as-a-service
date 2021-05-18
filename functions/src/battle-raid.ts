@@ -1374,7 +1374,12 @@ exports.raid_history = functions.https.onCall(async (_, context) => {
 })
 
 // Periodically, 1AM GMT
-export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun(async _ => {
+const raidPublicRemoveCron = {
+  timeoutSeconds: 360,
+  memory: '256MB'
+} as RuntimeOptions
+export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
+    .pubsub.schedule('0 1 */1 * *').onRun(async _ => {
   // Run through all expired raids, refund
   const expiredRaids = await db.collection('raids')
     .where('timestamp', '<', new Date(Date.now() - EXPIRY_TIME))
@@ -1383,13 +1388,6 @@ export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun
   for (const doc of expiredRaids.docs) {
     console.log(`Expire raid ${doc.id}`)
     const raid = doc.data() as DbRaid
-    doc.ref.set({
-      x: '1'
-    })
-    doc.ref.parent.add({ x: 'test' })
-    doc.ref.update({
-      y: '1'
-    })
     if (!raid.playerList) continue // Don't continue with bad raid
     // Return all of the user passes that they had put into it
     await allSettled(raid.playerList.map(async (userId) => {
@@ -1398,7 +1396,6 @@ export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun
         const {items} = doc.data() as UserDoc
         const raidPrice = raidBattleSettings[raid.rating].cost
         items.raidpass += raidPrice
-        await transaction.set(doc.ref, {items})
         await transaction.update(doc.ref, {items})
       })
     }))
@@ -1445,8 +1442,12 @@ export const raid_public_remove = functions.pubsub.schedule('0 1 */1 * *').onRun
   raidDocs.forEach(raidDoc => {
     const {timestamp, state} = raidDoc.data() as DbRaid
     const timestampStamp = timestamp as FirebaseFirestore.Timestamp
-    if (timestampStamp.toMillis() < Date.now() - EXPIRY_TIME) {
-      staleRaids.push(raidDoc.id)
+    if (timestampStamp.toMillis) {
+      if (timestampStamp.toMillis() < Date.now() - EXPIRY_TIME) {
+        staleRaids.push(raidDoc.id)
+      }
+    } else {
+      console.error(`Unknown timestamp for ${raidDoc.id}`)
     }
     if (state === COMPLETED || state === EXPIRED) {
       staleRaids.push(raidDoc.id)
