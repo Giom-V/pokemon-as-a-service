@@ -236,9 +236,9 @@ export const StatusMap: IStatusMap = {
   Float: {
     name: 'Float',
     turnsActive: 0,
-    onTargetMove: ({move}) => {
+    onTargetMove: ({caster, move}) => {
       const log = newLog()
-      if (move.type === 'Ground') {
+      if (move.type === 'Ground' && !getCondition(caster, 'Ingrained')) {
         move.failed = true
         log.add('The target is floating in the air!')
       }

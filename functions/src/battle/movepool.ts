@@ -2704,7 +2704,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 1.2, accuracy: 1, criticalHit: 1,
     onBeforeMove: ({caster, move}) => {
-      const plateToMove: Record<ItemId, Type> = {
+      const plateToMove: {[key in ItemId]?: Type} = {
         insectplate: 'Bug',
         dreadplate: 'Dark',
         dracoplate: 'Dragon',
@@ -4189,7 +4189,7 @@ export const Movepool: Movepool = {
   },
   'Sheer Cold': {
     name: 'Sheer Cold', type: 'Ice',
-    attackKey: 'attack', defenseKey: 'defense',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
     accuracy: 0.3, criticalHit: 1, power: Infinity,
     onBeforeMove: nop, onAfterMove: nop,
   },
@@ -4538,7 +4538,7 @@ export const Movepool: Movepool = {
       powerBoost += caster.statBuffs.defense * 0.2
       powerBoost += caster.statBuffs.spDefense * 0.2
       powerBoost += caster.statBuffs.speed * 0.2
-      move.power = Math.max(powerBoost, 3)
+      move.power = Math.min(powerBoost, 3)
       return newLog()
     },
     onAfterMove: nop,
@@ -4784,14 +4784,7 @@ export const Movepool: Movepool = {
     name: 'Telekinesis', type: 'Psychic',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
-    onBeforeMove: ({target, move}) => {
-      move.type = 'Status'
-      if (getCondition(target, 'Ingrained')) {
-        move.failed = true
-        move.accuracy = 0
-      }
-      return newLog()
-    },
+    onBeforeMove: noop,
     onAfterMove: ({target}) => {
       return APPLY_TEMP_STATUS(target, StatusMap.Float, `${target} started floating`)
     }
