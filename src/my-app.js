@@ -37,6 +37,8 @@ import './picker-items';
 import './picker-items-dialog';
 import './picker-pokemon';
 import './picker-pokemon-dialog';
+import './sprite-item';
+import './sprite-pokemon';
 import './stats-hexagon';
 import { Globe } from './shared/locations-list.js';
 import { getForecasts } from './utils.js';
@@ -57,11 +59,13 @@ class MyApp extends PolymerElement {
         :host {
           --app-primary-color: #4285f4;
           --app-secondary-color: black;
-          --app-text-color: #757575;
+          --app-text-color: #636363;
           --app-drawer-color: #fff;
           --paper-toggle-color: inherit;
           --h1-color: #212121;
           --input-bg: inherit;
+          --plane-bg: #ccc;
+          --link-color: inherit;
 
           display: block;
         }
@@ -76,17 +80,10 @@ class MyApp extends PolymerElement {
           --input-bg: #212121;
           --primary-background-color: #424242;
           --primary-text-color: #ccc;
+          --plane-bg: #424242;
+          --link-color: #03A9F4;
 
           color: #ccc;
-        }
-
-        :host(.dark) input {
-          background-color: #212121;
-          color: #ccc;
-        }
-
-        :host(.dark) a.visited, :host(.dark) a {
-          color: #03A9F4;
         }
 
         /*@media (prefers-color-scheme: dark) {
