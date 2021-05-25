@@ -7,8 +7,18 @@ import * as P from './type-pokemon'
 import * as Pkmn from './pokemon'
 
 export interface EvolutionEntry {
-  badge: string
+  /**
+   * The badge ID of the new Pokemon
+   */
+  badge: P.BadgeId
+  /**
+   * Whether this is an evolution or changing the form
+   */
   changeForm?: boolean
+  /**
+   * Whether this actually changed anything or not
+   */
+  noop?: boolean
 }
 
 export type EvolutionEntryFunction = (hours: number, value: PokemonDoc) => EvolutionEntry
@@ -67,7 +77,8 @@ const friendshipPokemon: EvolutionMap = {
       }
     } else {
       return {
-        badge: P.Budew, // Kinda hacky
+        badge: P.Budew,
+        noop: true,
       }
     }
   },
@@ -78,6 +89,7 @@ const friendshipPokemon: EvolutionMap = {
     if (hours > 6 && hours < 18) {
       return {
         badge: P.Chingling,
+        noop: true,
       }
     } else {
       return {
@@ -93,6 +105,7 @@ const friendshipPokemon: EvolutionMap = {
     } else {
       return {
         badge: P.Riolu,
+        noop: true,
       }
     }
   },
@@ -538,7 +551,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         changeForm: true,
       },
       [P.Cherrim]: {
-        badge: `${P.Cherrim}-sunshine`,
+        badge: Pokemon(P.Cherrim, {form: 'sunshine'}),
         changeForm: true,
       },
       [Pokemon(P.Cherrim, {form: 'overcast'})]: {
@@ -665,6 +678,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [P.Rotom_Fan]: {
         badge: P.Rotom_Fan,
         changeForm: true,
+        noop: true,
       },
       [P.Rotom_Frost]: {
         badge: P.Rotom_Fan,
@@ -700,6 +714,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [P.Rotom_Frost]: {
         badge: P.Rotom_Frost,
         changeForm: true,
+        noop: true,
       },
       [P.Rotom_Heat]: {
         badge: P.Rotom_Frost,
@@ -735,6 +750,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [P.Rotom_Heat]: {
         badge: P.Rotom_Heat,
         changeForm: true,
+        noop: true,
       },
       [P.Rotom_Mow]: {
         badge: P.Rotom_Heat,
@@ -770,6 +786,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [P.Rotom_Mow]: {
         badge: P.Rotom_Mow,
         changeForm: true,
+        noop: true,
       },
       [P.Rotom_Wash]: {
         badge: P.Rotom_Mow,
@@ -805,6 +822,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [P.Rotom_Wash]: {
         badge: P.Rotom_Wash,
         changeForm: true,
+        noop: true,
       },
     },
     usable: () => true,
@@ -816,6 +834,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [P.Rotom]: {
         badge: P.Rotom,
         changeForm: true,
+        noop: true,
       },
       [P.Rotom_Fan]: {
         badge: P.Rotom,
@@ -981,6 +1000,9 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   }
   if (!transform?.badge) {
     throw new Error(`Item ${item} does nothing to ${simple}`)
+  }
+  if (transform.noop) {
+    throw new Error(`Item ${item} did nothin to ${simple}. Maybe try with other condition?`)
   }
 
   const transformBadge = Badge.toBadge(transform.badge)

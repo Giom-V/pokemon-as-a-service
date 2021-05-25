@@ -278,6 +278,16 @@ test('Functional evolutions', t => {
     output: P.Lucario
   })
 
+  t.throws(() => {
+    // Noop evolution b/c it's too late at night
+    useItem({
+      target: P.Riolu,
+      item: 'kelpsy',
+      hours: 24,
+      location, currentBadges, items,
+    })
+  })
+
   t.deepEqual(useItem({
     target: P.Nincada,
     item: 'rarecandy',
