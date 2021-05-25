@@ -4,7 +4,7 @@ admin.initializeApp();
 
 import test from 'ava'
 import { Badge, Pokemon } from '../shared/badge';
-import { compatibleEggGroup, getEggMoveVariation, updateEggBadge, daycareItems } from '../day-care'
+import { compatibleEggGroup, getEggMoveVariation, updateEggBadge, daycareItems, generateEgg } from '../day-care'
 import * as P from '../shared/type-pokemon'
 
 test('Test one mother and one father egg group', t => {
@@ -63,59 +63,67 @@ test('Test unpopulated data', t => {
 test('Egg moves', t => {
   // Pidgey w/o egg move
   const pidgeyPlain = getEggMoveVariation('potw-018', 'potw-018', 'potw-016')
-  t.is('potw-016', pidgeyPlain)
+  t.is(undefined, pidgeyPlain)
 
   // Skarmory breeds Steel Wing
   const pidgeySteelWing = getEggMoveVariation('potw-018', 'potw-227', 'potw-016')
-  t.is('potw-016-var1', pidgeySteelWing)
+  t.is(1, pidgeySteelWing)
 
   // Donphan's `move` is a string
   const phanpyPlayRough = getEggMoveVariation('potw-231', 'potw-303', 'potw-230')
-  t.is('potw-230-var1', phanpyPlayRough)
+  t.is(1, phanpyPlayRough)
 
   // Breed variant Pokémon from variant Pokemon
   const roseliaShadowBall = getEggMoveVariation('potw-315', 'potw-315-var1', 'potw-315')
-  t.is('potw-315-var1', roseliaShadowBall)
+  t.is(1, roseliaShadowBall)
 
   // Check var2 works as well
   const whismurDisarmingVoice = getEggMoveVariation('potw-295', 'potw-174', 'potw-293')
-  t.is('potw-293-var2', whismurDisarmingVoice)
+  t.is(2, whismurDisarmingVoice)
 
   // Ensure shiny Pokémon do not break
   const shinyWhismur = getEggMoveVariation('potw-295', 'potw-174', 'potw-293-shiny')
-  t.is('potw-293-shiny-var2', shinyWhismur)
+  t.is(2, shinyWhismur)
 
   // Ensure var0 Pokémon cannot be passed
   const caterpieSimple = getEggMoveVariation('potw-012-var0', 'potw-012-var0', 'potw-010')
-  t.is('potw-010', caterpieSimple)
+  t.is(undefined, caterpieSimple)
 
   // Ensure support moves (stored in `.moveAll` get passed along)
   const igglybuffSing = getEggMoveVariation('potw-040-var1', 'potw-040-var1', 'potw-174')
-  t.is('potw-174-var1', igglybuffSing)
+  t.is(1, igglybuffSing)
+
+  // Ensure this is passed to the baby
+  const igglybuffBaby = generateEgg(
+    Pokemon(P.Wigglytuff, {var: 1}),
+    Pokemon(P.Wigglytuff, {var: 1}),
+    'MOTHER-LIKE',
+    {itemConsumed: false},
+  )
+  t.is('potw-174-var1', igglybuffBaby)
 })
 
 test('Spinda baby has random form', t => {
   const spindaUnobtainable = `${P.Spinda}-form`
   const spindaBadge = Badge.toBadge(spindaUnobtainable)
   t.is(spindaBadge.form, 'form')
-  const spindaBaby = Badge.toBadge(spindaUnobtainable)
-  updateEggBadge(P.Spinda, P.Spinda, spindaBaby)
+  const spindaBaby = Badge.toBadge(generateEgg(P.Spinda, P.Spinda, 'MOTHER-LIKE', {itemConsumed: false}))
   t.true(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'].includes(spindaBaby.form))
 })
 
-test('updateEggBadge', t => {
+test('generateEgg', t => {
   const caterpie = Pokemon(P.Caterpie, {})
   const burmyPlant = Pokemon(P.Burmy, {form: 'plant'})
-  const babyCaterpie = Pokemon(P.Caterpie, {})
-  const babyBadge = Badge.toBadge(babyCaterpie)
-  updateEggBadge(caterpie, babyCaterpie, babyBadge)
+  const babyBadge = Badge.toBadge(generateEgg(caterpie, burmyPlant, 'MOTHER-LIKE', {itemConsumed: false}))
   t.not(babyBadge.form, 'plant')
 
   const gastrodonWest = Pokemon(P.Gastrodon, {form: 'westsea'})
-  const babyShellos = Pokemon(P.Shellos, {})
-  const babyBadge2 = Badge.toBadge(babyShellos)
-  updateEggBadge(gastrodonWest, babyShellos, babyBadge2)
+  const babyBadge2 = Badge.toBadge(generateEgg(gastrodonWest, gastrodonWest, 'MOTHER-LIKE', {itemConsumed: false}))
   t.is(babyBadge2.form, 'westsea')
+
+  const snorunt = Pokemon(P.Snorunt, {})
+  const babyBadge3 = Badge.toBadge(generateEgg(snorunt, snorunt, 'MOTHER-LIKE', {itemConsumed: false}))
+  t.true(['male', 'female'].includes(babyBadge3.gender))
 })
 
 test('Happiny through Incense', t => {
@@ -125,4 +133,7 @@ test('Happiny through Incense', t => {
 
   const incense = daycareItems.luckincense(speciesId)
   t.is(incense.speciesId, P.Happiny)
+
+  const babyBadge = generateEgg(P.Chansey, P.Chansey, 'MOTHER-LIKE', incense)
+  t.is('potw-440', babyBadge)
 })

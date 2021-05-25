@@ -15,6 +15,7 @@ import { MoveId } from './shared/type-move';
 import { hasItem } from './users.utils';
 
 const db = admin.firestore()
+
 const FieldValue = admin.firestore.FieldValue
 const SHINY_RATE = (hiddenItemsFound: string[], isPrivate) => {
   // Masuda method - Breeding with other players increases shiny odds
@@ -273,11 +274,11 @@ export function getEggMoveVariation(mother: string, father: string, baby: string
   const motherBadge = Badge.toBadge(mother)
   const fatherBadge = Badge.toBadge(father)
   if (!motherPkmn.novelMoves) {
-    return baby // No variation
+    return undefined // No variation
   }
   if (fatherBadge.variant === 0 || motherBadge.variant === 0) {
     // Ignore var0
-    return baby // No variation
+    return undefined // No variation
   }
   const variation = (() => {
     for (const [index, moves] of motherPkmn.novelMoves.entries()) {
@@ -292,12 +293,13 @@ export function getEggMoveVariation(mother: string, father: string, baby: string
     return undefined
   })()
   if (variation === undefined) {
-    return baby
+    return undefined
   }
   // This baby is going to be a variation
-  const badge = Badge.toBadge(baby)
-  badge.variant = variation
-  return Badge.toString(badge)
+  // const badge = Badge.toBadge(baby)
+  // badge.variant = variation
+  // return Badge.toString(badge)
+  return variation
 }
 
 /**
@@ -306,6 +308,7 @@ export function getEggMoveVariation(mother: string, father: string, baby: string
  * @param mother Badge ID for the mother
  * @param child Badge ID of the child
  * @param badge Badge interface for the child
+ * @deprecated Use generateEgg
  */
 export function updateEggBadge(mother: P.BadgeId, child: P.BadgeId, badge: IBadge) {
   const {forms, syncableForms} = Pkmn.get(child)
@@ -332,6 +335,49 @@ export function mantykeMethod(mother: P.BadgeId, father: P.BadgeId) {
     return true
   }
   return false
+}
+
+export function generateEgg(motherId: P.BadgeId, fatherId: P.BadgeId, breedResult, specials: ItemResponse) {
+  const mother = Pkmn.get(motherId)
+  const father = Pkmn.get(fatherId)
+  const babyId = (() => {
+    if (specials.speciesId) {
+      return specials.speciesId
+    }
+    if (breedResult === 'FATHER-LIKE') {
+      return getEggBase(father.eggBase as P.BadgeId)
+    }
+    return getEggBase(mother.eggBase as P.BadgeId)
+  })()
+
+  const baby = Pkmn.get(babyId)
+  const babyBadge = Badge.toBadge(babyId)
+
+  // Compute the egg move variation here
+  babyBadge.variant = getEggMoveVariation(motherId, fatherId, babyId)
+
+  const {forms, syncableForms} = baby
+  if (forms) {
+    // For Pokémon like Shellos, their bred form is based on parent (if valid)
+    const motherBadge = Badge.toBadge(motherId)
+    if (motherBadge.form && forms.includes(motherBadge.form)) {
+      babyBadge.form = motherBadge.form
+    } else {
+      const randomForm = randomItem(forms)
+      babyBadge.form = randomForm
+    }
+  }
+  else if (syncableForms) {
+    // For Pokémon like Spinda, their bred form is random
+    const randomForm = randomItem(syncableForms)
+    babyBadge.form = randomForm
+  }
+
+  if (baby.gender) {
+    // Give them a random gender if possible
+    babyBadge.gender = randomItem(baby.gender)
+  }
+  return Badge.toString(babyBadge)
 }
 
 interface EggDoc {
@@ -692,17 +738,9 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       html: html + `Your Pokémon is doing well. It doesn't seem to like playing with the others though.`
     }
   }
+  // INJECT HERE
 
-  const eggSpecies = (() => {
-    if (breedResult === 'FATHER-LIKE') {
-      return getEggBase(father.eggBase as P.BadgeId)
-    }
-    return getEggBase(mother.eggBase as P.BadgeId)
-  })()
-
-  // Compute the egg move variation here
-  const variationBadge = Badge.toBadge(getEggMoveVariation(motherSpeciesId, speciesId, eggSpecies))
-  updateEggBadge(motherSpeciesId, eggSpecies, variationBadge)
+  const eggSpecies = generateEgg(motherSpeciesId, speciesId, breedResult, specials)
 
   if (!eggSpecies) {
     console.error(`Egg Species is undefined for ${father.eggBase}, ${mother.eggBase}, ${breedResult}`)
@@ -731,9 +769,6 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       hatch: new Date().getTime() / 1000 + WEEK_S,
       species: eggSpecies
     }
-    if (specials.speciesId) {
-      egg.species = specials.speciesId
-    }
     if (specials.hatchTime) {
       egg.hatch = new Date().getTime() / 1000 + specials.hatchTime
     }
@@ -758,18 +793,6 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
 
     if (specials.shiny) {
       badge.shiny = true
-    }
-    if (variationBadge.variant) {
-      // Apply variation
-      badge.variant = variationBadge.variant
-    }
-    if (variationBadge.form && Pkmn.get(egg.species).syncableForms?.includes(variationBadge.form)) {
-      // Apply form
-      badge.form = variationBadge.form
-    }
-    if (Pkmn.get(egg.species).gender) {
-      // Give them a random gender if possible
-      badge.gender = randomItem(Pkmn.get(egg.species).gender)
     }
     egg.species = Badge.toString(badge)
 
