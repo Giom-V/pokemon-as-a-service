@@ -155,7 +155,7 @@ class ItemDialog extends PolymerElement {
   }
 
   handleClick(ev) {
-    const img = ev.path[0]
+    const img = ev.path[2]
     if (this.customClick) {
       this.customClick(img.dataset.key)
     }
