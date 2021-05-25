@@ -51,6 +51,15 @@ $_documentContainer.innerHTML = `<dom-module id="shared-styles">
       paper-button[disabled] {
         background-color: #999;
       }
+
+      a, a.visited {
+        color: var(--link-color);
+      }
+
+      input {
+        background-color: var(--input-bg);
+        color: var(--app-text-color);
+      }
     </style>
   </template>
 </dom-module>`;
