@@ -252,7 +252,7 @@ class TrainerCard extends PolymerElement {
     }
 
     if (localStorage.getItem('darktheme') === 'true' ||
-        localStorage.get('darktheme') === true) {
+        localStorage.getItem('darktheme') === true) {
       this.$['flag-darktheme'].checked = true
     }
 
