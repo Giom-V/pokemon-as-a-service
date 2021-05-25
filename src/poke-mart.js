@@ -100,7 +100,7 @@ class PokeMart extends PolymerElement {
         // Have item
         this.$.bag.innerHTML +=
           `<span>
-            <img src="${Sprite.item(key)}" title="${key}" alt="${key}"/>
+            <sprite-item item="${key}"></sprite-item>
             <small>x${count.toLocaleString()}</small>&emsp;
           </span>`
       }
@@ -124,16 +124,16 @@ class PokeMart extends PolymerElement {
           htmlBuy[item.category] = ''
         }
         // Populate the icon
-        htmlBuy[item.category] += `<img src="${Sprite.item(key)}" title="${item.label}"
-          class="mart-buy-item" data-key="${key}" data-cat="${item.category}" />`
+        htmlBuy[item.category] += `<sprite-item item="${key}"
+          class="mart-buy-item" data-key="${key}" data-cat="${item.category}"></sprite-item>`
       }
       if (item.sell > 0) {
         if (!htmlSell[item.category]) {
           htmlSell[item.category] = ''
         }
         // Populate the icon
-        htmlSell[item.category] += `<img src="${Sprite.item(key)}" title="${item.label}"
-          class="mart-sell-item" data-key="${key}" data-cat="${item.category}" />`
+        htmlSell[item.category] += `<sprite-item item="${key}"
+          class="mart-sell-item" data-key="${key}" data-cat="${item.category}"></sprite-item>`
       }
     }
 
@@ -239,9 +239,8 @@ class PokeMart extends PolymerElement {
       {
         this.$['mart-bazaar'].innerHTML += `<h3>${merchant.name}</h3><br>`
         for (const item of merchant.items) {
-          this.$['mart-bazaar'].innerHTML += `
-            <img src="${Sprite.item(item.name)}" title="${ITEMS[item.name].label}"
-              class="mart-bazaar-item" data-key="${item.name}" data-merchantid="${key}" />`
+          this.$['mart-bazaar'].innerHTML += `<sprite-item item="${item.name}"
+            class="mart-bazaar-item" data-key="${item.name}" data-merchantid="${key}"></sprite-item>`
         }
 
         const max = (() => {
