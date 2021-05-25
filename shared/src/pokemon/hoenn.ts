@@ -2904,7 +2904,7 @@ export const hoenn: PokemonData = {
   },
   'potw-351': {
     species: 'Castform',
-    syncableForms: ['sunny', 'rainy', 'snowy'],
+    syncableForms: ['sunny', 'rainy', 'snowy'], shiny: 'WILD',
     type1: 'Normal',
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
     eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
@@ -2931,7 +2931,7 @@ export const hoenn: PokemonData = {
   },
   'potw-351-sunny': {
     species: 'Castform',
-    type1: 'Fire',
+    type1: 'Fire', shiny: 'WILD',
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
     eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
     hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
@@ -2957,7 +2957,7 @@ export const hoenn: PokemonData = {
   },
   'potw-351-rainy': {
     species: 'Castform',
-    type1: 'Water',
+    type1: 'Water', shiny: 'WILD',
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
     eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
     hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
@@ -2983,7 +2983,7 @@ export const hoenn: PokemonData = {
   },
   'potw-351-snowy': {
     species: 'Castform',
-    type1: 'Ice',
+    type1: 'Ice', shiny: 'WILD',
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
     eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
     hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
@@ -3730,8 +3730,8 @@ export const hoenn: PokemonData = {
     ]
   },
   'potw-377': {
-    species: 'Regirock',
-    type1: 'Rock',
+    species: 'Regirock', type1: 'Rock',
+    tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE',
     pokedex: `REGIROCK was sealed away by people long ago. If this POKéMON's body is damaged in battle, it is said to seek out suitable rocks on its own to repair itself.`,
     hp: 80, attack: 100, defense: 200, spAttack: 50, spDefense: 100, speed: 50,
     move: 'Stone Edge',
@@ -3762,8 +3762,8 @@ export const hoenn: PokemonData = {
     ],
   },
   'potw-378': {
-    species: 'Regice',
-    type1: 'Ice',
+    species: 'Regice', type1: 'Ice',
+    tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE',
     pokedex: `REGICE's body was made during an ice age. The deep-frozen body can't be melted, even by fire. This POKéMON controls frigid air of minus 328 degrees F.`,
     hp: 80, attack: 50, defense: 100, spAttack: 100, spDefense: 200, speed: 50,
     move: 'Blizzard',
@@ -3793,8 +3793,8 @@ export const hoenn: PokemonData = {
     ],
   },
   'potw-379': {
-    species: 'Registeel',
-    type1: 'Steel',
+    species: 'Registeel', type1: 'Steel',
+    tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE',
     pokedex: `REGISTEEL has a body that is harder than any kind of metal. Its body is apparently hollow. No one has any idea what this POKéMON eats.`,
     hp: 80, attack: 75, defense: 150, spAttack: 75, spDefense: 150, speed: 50,
     move: 'Iron Head',
@@ -3827,7 +3827,7 @@ export const hoenn: PokemonData = {
   },
   'potw-380': {
     species: 'Latias',
-    type1: 'Dragon', type2: 'Psychic',
+    type1: 'Dragon', type2: 'Psychic', shiny: 'WILD',
     pokedex: `LATIAS is highly sensitive to the emotions of people. If it senses any hostility, this POKéMON ruffles the feathers all over its body and cries shrilly to intimidate the foe.`,
     hp: 80, attack: 80, defense: 90, spAttack: 110, spDefense: 130, speed: 110,
     move: ['Dragon Breath', 'Mist Ball'],
@@ -3863,7 +3863,7 @@ export const hoenn: PokemonData = {
   },
   'potw-381': {
     species: 'Latios',
-    type1: 'Dragon', type2: 'Psychic',
+    type1: 'Dragon', type2: 'Psychic', shiny: 'WILD',
     pokedex: `LATIOS has the ability to make its foe see an image of what it has seen or imagines in its head. This POKéMON is intelligent and understands human speech.`,
     hp: 80, attack: 90, defense: 80, spAttack: 130, spDefense: 110, speed: 110,
     move: ['Dragon Breath', 'Luster Purge'],
@@ -3899,7 +3899,7 @@ export const hoenn: PokemonData = {
   },
   'potw-382': {
     species: 'Kyogre',
-    type1: 'Water',
+    type1: 'Water', shiny: 'SYNCABLE',
     pokedex: `KYOGRE has the power to create massive rain clouds that cover the entire sky and bring about torrential downpours. This POKéMON saved people who were suffering from droughts.`,
     hp: 100, attack: 100, defense: 90, spAttack: 150, spDefense: 140, speed: 90,
     move: 'Water Spout',
@@ -3926,7 +3926,7 @@ export const hoenn: PokemonData = {
   },
   'potw-383': {
     species: 'Groudon',
-    type1: 'Ground',
+    type1: 'Ground', shiny: 'SYNCABLE',
     pokedex: `GROUDON has long been described in mythology as the POKéMON that raised lands and expanded continents. This POKéMON took to sleep after a cataclysmic battle with KYOGRE.`,
     hp: 100, attack: 150, defense: 140, spAttack: 100, spDefense: 90, speed: 90,
     move: 'Earthquake',
@@ -3961,7 +3961,7 @@ export const hoenn: PokemonData = {
   },
   'potw-384': {
     species: 'Rayquaza',
-    type1: 'Dragon', type2: 'Flying',
+    type1: 'Dragon', type2: 'Flying', shiny: 'SYNCABLE',
     pokedex: `RAYQUAZA lived for hundreds of millions of years in the earth's ozone layer, never descending to the ground. This POKéMON appears to feed on water and particles in the atmosphere.`,
     hp: 105, attack: 150, defense: 90, spAttack: 150, spDefense: 90, speed: 95,
     move: ['Outrage', 'Air Slash'],
@@ -3995,7 +3995,7 @@ export const hoenn: PokemonData = {
   },
   'potw-385': {
     species: 'Jirachi',
-    type1: 'Steel', type2: 'Psychic',
+    type1: 'Steel', type2: 'Psychic', shiny: 'SYNCABLE',
     pokedex: `A legend states that JIRACHI will make true any wish that is written on notes attached to its head when it awakens. If this POKéMON senses danger, it will fight without awakening.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
     move: ['Meteor Mash', 'Psychic'],
@@ -4030,7 +4030,7 @@ export const hoenn: PokemonData = {
   'potw-386': {
     species: 'Deoxys',
     syncableForms: ['attack', 'defense', 'speed'],
-    type1: 'Psychic',
+    type1: 'Psychic', shiny: 'WILD',
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 150, defense: 50, spAttack: 150, spDefense: 50, speed: 150,
     move: 'Psycho Boost',
@@ -4065,7 +4065,7 @@ export const hoenn: PokemonData = {
   },
   'potw-386-attack': {
     species: 'Deoxys',
-    type1: 'Psychic',
+    type1: 'Psychic', shiny: 'WILD',
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 180, defense: 20, spAttack: 180, spDefense: 20, speed: 150,
     move: 'Psycho Boost',
@@ -4103,7 +4103,7 @@ export const hoenn: PokemonData = {
   },
   'potw-386-defense': {
     species: 'Deoxys',
-    type1: 'Psychic',
+    type1: 'Psychic', shiny: 'WILD',
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 70, defense: 160, spAttack: 70, spDefense: 160, speed: 90,
     move: 'Psycho Boost',
@@ -4141,7 +4141,7 @@ export const hoenn: PokemonData = {
   },
   'potw-386-speed': {
     species: 'Deoxys',
-    type1: 'Psychic',
+    type1: 'Psychic', shiny: 'WILD',
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 95, defense: 90, spAttack: 95, spDefense: 90, speed: 180,
     move: 'Psycho Boost',

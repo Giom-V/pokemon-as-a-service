@@ -176,49 +176,49 @@ export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
 // 3-4*
 export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
   Cloudy: [{
-    species: Pokemon(P.Castform, {var: 2})
+    species: Pokemon(P.Fearow, {var: 3})
   }, {
-    species: Pokemon(P.Misdreavus, {var: 2})
+    species: Pokemon(P.Banette, {var: 2})
   }],
   'Diamond Dust': [{
-    species: Pokemon(P.Castform, {form: 'snowy', var: 2}),
+    species: Pokemon(P.Abomasnow, {var: 2}),
   }, {
-    species: Pokemon(P.Weavile, {var: 1})
+    species: Pokemon(P.Mamoswine, {var: 2})
   }],
   Fog: [{
-    species: Pokemon(P.Mawile, {var: 1})
+    species: Pokemon(P.Drifblim, {var: 2})
   }, {
-    species: Pokemon(P.Togekiss, {var: 1})
+    species: Pokemon(P.Clefable, {var: 2})
   }],
   'Heat Wave': [{
-    species: Pokemon(P.Castform, {form: 'sunny', var: 2})
+    species: Pokemon(P.Ninetales, {var: 3})
   }, {
-    species: Pokemon(P.Roserade, {var: 1})
+    species: Pokemon(P.Magmortar, {var: 2})
   }],
   Rain: [{
-    species: Pokemon(P.Castform, {form:'rainy', var: 2})
+    species: Pokemon(P.Poliwrath, {var: 3})
   }, {
-    species: Pokemon(P.Floatzel, {var: 1})
+    species: Pokemon(P.Masquerain, {var: 2})
   }],
   Sandstorm: [{
-    species: Pokemon(P.Hippowdon, {var: 1})
+    species: Pokemon(P.Sudowoodo, {var: 3})
   }, {
-    species: Pokemon(P.Rhyperior, {var: 2})
+    species: Pokemon(P.Golem, {var: 2})
   }],
   Snow: [{
-    species: Pokemon(P.Castform, {form: 'snowy', var: 2})
+    species: Pokemon(P.Abomasnow, {var: 2}),
   }, {
-    species: Pokemon(P.Weavile, {var: 1})
+    species: Pokemon(P.Mamoswine, {var: 2})
   }],
   Thunderstorm: [{
-    species: Pokemon(P.Magnezone, {var: 1})
+    species: Pokemon(P.Luxray, {var: 2})
   }, {
-    species: Pokemon(P.Jolteon, {var: 2})
+    species: Pokemon(P.Electivire, {var: 2})
   }],
   Sunny: [{
-    species: Pokemon(P.Purugly, {var: 1})
+    species: Pokemon(P.Furret, {var: 3})
   }, {
-    species: Pokemon(P.Tangrowth, {var: 1})
+    species: Pokemon(P.Jumpluff, {var: 2})
   }]
 }
 

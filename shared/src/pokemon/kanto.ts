@@ -659,6 +659,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Steel Wing'],
       ['Mud-Slap', 'Feather Dance'],
+      ['Throat Chop', 'Quick Attack', 'Defog'],
     ],
     "spDefense": 31,
     "spAttack": 31,
@@ -699,6 +700,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Steel Wing'],
       ['Drill Run', 'Feather Dance'],
+      ['Throat Chop', 'Quick Attack', 'Defog'],
     ],
     "spAttack": 61,
     "spDefense": 61,
@@ -1264,7 +1266,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Extrasensory'],
-      ['Energy Ball', 'Nasty Plot']
+      ['Energy Ball', 'Nasty Plot'],
+      ['Zen Headbutt', 'Will-O-Wisp'],
     ],
     "spAttack": 50,
     "spDefense": 65,
@@ -1298,7 +1301,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Extrasensory'],
-      ['Energy Ball', 'Nasty Plot']
+      ['Energy Ball', 'Nasty Plot'],
+      ['Zen Headbutt', 'Will-O-Wisp'],
     ],
     "spAttack": 81,
     "spDefense": 100,
@@ -2014,7 +2018,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Icy Wind'],
-      ['Belly Drum']
+      ['Belly Drum'],
+      ['Rain Dance'],
     ],
     "spDefense": 40,
     "spAttack": 40,
@@ -2044,7 +2049,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Ice Punch'],
-      ['Rock Slide', 'Belly Drum']
+      ['Rock Slide', 'Belly Drum'],
+      ['Ice Punch', 'Rain Dance'],
     ],
     "spAttack": 50,
     "spDefense": 50,
@@ -2084,7 +2090,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Ice Punch'],
-      ['Superpower', 'Rock Slide', 'Belly Drum']
+      ['Superpower', 'Rock Slide', 'Belly Drum'],
+      ['Dynamic Punch', 'Throat Chop', 'Rain Dance'],
     ],
     "speed": 70,
     "eggBase": "potw-060"

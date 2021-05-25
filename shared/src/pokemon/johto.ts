@@ -316,6 +316,7 @@ export const johto: PokemonData = {
     novelMoves: [[],
       ['Brick Break', 'Amnesia'],
       ['Shadow Claw', 'Agility'],
+      ['Ice Punch', 'Defense Curl'],
     ],
   },
   "potw-162": {
@@ -349,6 +350,7 @@ export const johto: PokemonData = {
     novelMoves: [[],
       ['Brick Break', 'Amnesia'],
       ['Shadow Claw', 'Agility'],
+      ['Ice Punch', 'Knock Off', 'Defense Curl'],
     ],
   },
   "potw-163": {
@@ -1071,6 +1073,7 @@ export const johto: PokemonData = {
     novelMoves: [[],
       ['Thunder Punch', 'Ice Punch'],
       ['Hammer Arm', 'Rock Polish'],
+      ['Rock Slide', 'Ice Punch', 'Mimic']
     ],
   },
   "potw-186": {
@@ -1102,7 +1105,8 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['Ice Punch'],
-      ['Earthquake', 'Belly Drum']
+      ['Earthquake', 'Belly Drum'],
+      ['Ice Punch', 'Rain Dance'],
     ],
     "speed": 70
   },
