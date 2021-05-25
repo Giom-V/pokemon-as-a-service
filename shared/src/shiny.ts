@@ -67,9 +67,6 @@ const shinyMap = {
   hoenn: {
     wild: [
       ...gen(252, 376),
-      P.Castform_Sunny, P.Castform_Snowy, P.Castform_Rainy,
-      P.Latias, P.Latios, P.Deoxys,
-      P.Deoxys_Attack, P.Deoxys_Defense, P.Deoxys_Speed,
       ...fromDatabase(hoenn, 'WILD'),
     ],
     syncable: [
@@ -78,18 +75,16 @@ const shinyMap = {
       `${P.Spinda}-c`,
       `${P.Spinda}-d`,
       `${P.Spinda}-e`,
+      `${P.Spinda}-f`,
+      `${P.Spinda}-g`,
+      `${P.Spinda}-h`,
+      `${P.Spinda}-i`,
       ...fromDatabase(hoenn, 'SYNCABLE'),
     ],
   },
   sinnoh: {
-    wild: [
-      ...fromDatabase(sinnoh, 'WILD'),
-    ],
-    syncable: [
-      // P.Bonsly, P.Mime_Jr,
-      P.Spiritomb, /*P.Lickilicky,*/ P.Dusknoir,
-      ...fromDatabase(sinnoh, 'SYNCABLE'),
-    ]
+    wild: fromDatabase(sinnoh, 'WILD'),
+    syncable: fromDatabase(sinnoh, 'SYNCABLE'),
   },
 }
 

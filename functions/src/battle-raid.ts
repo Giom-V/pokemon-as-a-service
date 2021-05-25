@@ -31,6 +31,7 @@ import * as A from './adventure-log'
 import { SupportMoves } from './shared/type-move-meta';
 import { BATTLE_TIERS } from './shared/battle-tiers';
 import { Requirements } from './shared/legendary-quests';
+import { performIteratively } from './admin';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -1268,16 +1269,10 @@ const raidDispenseRuntime = {
 exports.raid_dispense = functions.runWith(raidDispenseRuntime)
     .pubsub.schedule('0 1 */1 * *').onRun(async _ => {
 
-  const querySnapshot = await db.collection('users').get()
-  const itemUpdatePromises = []
-  for (const doc of querySnapshot.docs) {
-    if (doc.id.startsWith('npc')) {
-      // This is a virtual user, mostly used for testing and GTS
-      continue;
-    }
+  await performIteratively(async (user, ref) => {
+    const itemUpdatePromises = []
     const transaction = db.runTransaction(async transaction => {
-      const user = await transaction.get(doc.ref)
-      const {items} = user.data() as UserDoc;
+      const {items} = user
 
       if (items.raidpass && items.raidpass > 10) {
         // Do not change, allowing one to theoretically have many
@@ -1296,11 +1291,11 @@ exports.raid_dispense = functions.runWith(raidDispenseRuntime)
       } else {
         items.wishingpiece = 2
       }
-      await transaction.update(doc.ref, {items})
+      await transaction.update(ref, {items})
     })
     itemUpdatePromises.push(transaction)
-  }
-  await allSettled(itemUpdatePromises)
+    await allSettled(itemUpdatePromises)
+  })    
   return 'Dispensed Raid Passes'
 })
 
@@ -1454,20 +1449,23 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     }
   })
 
-  const transaction = db.runTransaction(async transaction => {
-    const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
-    const {list} = publicDoc.data() as {list: any[]}
-    for (const raidId of staleRaids) {
-      // Iterate through all the invalid raids and prune them
-      const listIndex = list.findIndex(value => value.id === raidId)
-      if (listIndex > -1) {
-        list.splice(listIndex, 1)
+  try {
+    await db.runTransaction(async transaction => {
+      const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
+      const {list} = publicDoc.data() as {list: any[]}
+      for (const raidId of staleRaids) {
+        // Iterate through all the invalid raids and prune them
+        const listIndex = list.findIndex(value => value.id === raidId)
+        if (listIndex > -1) {
+          list.splice(listIndex, 1)
+        }
       }
-    }
-    // Update our public list
-    await transaction.update(publicDoc.ref, {list})
-  })
-  await transaction
+      // Update our public list
+      await transaction.update(publicDoc.ref, {list})
+    })
+  } catch (e) {
+    console.error('cannot prune public raid list', e)
+  }
   console.info(`Removed ${staleRaids.length} raids from the public list`)
 })
 

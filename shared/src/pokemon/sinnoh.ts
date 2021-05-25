@@ -1,6 +1,5 @@
 import { finalTms, generalTms, PokemonData } from './types'
 
-// 23/108 (21.3%)
 export const sinnoh: PokemonData = {
   'potw-387': {
     species: 'Turtwig', type1: 'Grass',
@@ -261,7 +260,7 @@ export const sinnoh: PokemonData = {
     species: 'Kricketot',
     gender: ['male', 'female'],
     type1: 'Bug',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It shakes its head back to front, causing its antennae to hit each other and sound like a xylophone.`,
     eggBase: 'potw-401', eggGroup: 'Bug',
     levelAt: 10, levelTo: 'potw-402',
@@ -277,7 +276,7 @@ export const sinnoh: PokemonData = {
     species: 'Kricketune',
     gender: ['male', 'female'],
     type1: 'Bug',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It crosses its knifelike arms in front of its chest when it cries. It can compose melodies ad lib.`,
     eggBase: 'potw-401', eggGroup: 'Bug',
     hp: 77, attack: 85, defense: 51, spAttack: 55, spDefense: 51, speed: 65,
@@ -295,7 +294,7 @@ export const sinnoh: PokemonData = {
     species: 'Shinx',
     gender: ['male', 'female'],
     type1: 'Electric',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `All of its fur dazzles if danger is sensed. It flees while the foe is momentarily blinded.`,
     eggBase: 'potw-403', eggGroup: 'Field',
     levelAt: 15, levelTo: 'potw-404',
@@ -307,13 +306,14 @@ export const sinnoh: PokemonData = {
       'Mud-Slap',
     ],
     novelMoves: [[],
-      ['Ice Fang', 'Eerie Impulse']
+      ['Ice Fang', 'Eerie Impulse'],
+      ['Bite', 'Scary Face'],
     ],
   },
   'potw-404': {
     species: 'Luxio',
     gender: ['male', 'female'],
-    type1: 'Electric',
+    type1: 'Electric', shiny: 'WILD',
     pokedex: `Its claws loose electricity with enough amperage to cause fainting. They live in small groups.`,
     eggBase: 'potw-403', eggGroup: 'Field',
     levelAt: 30, levelTo: 'potw-405',
@@ -325,14 +325,15 @@ export const sinnoh: PokemonData = {
       'Mud-Slap', 'Quick Attack',
     ],
     novelMoves: [[],
-      ['Ice Fang', 'Eerie Impulse']
+      ['Ice Fang', 'Eerie Impulse'],
+      ['Crunch', 'Scary Face'],
     ],
   },
   'potw-405': {
     species: 'Luxray',
     gender: ['male', 'female'],
     type1: 'Electric',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It has eyes that can see through anything. It spots and captures prey hiding behind objects.`,
     eggBase: 'potw-403', eggGroup: 'Field',
     hp: 80, attack: 120, defense: 79, spAttack: 95, spDefense: 79, speed: 70,
@@ -343,13 +344,14 @@ export const sinnoh: PokemonData = {
       'Mud-Slap', 'Superpower', 'Quick Attack',
     ],
     novelMoves: [[],
-      ['Ice Fang', 'Eerie Impulse']
+      ['Ice Fang', 'Eerie Impulse'],
+      ['Wild Charge', 'Crunch', 'Scary Face'],
     ],
   },
   'potw-406': {
     species: 'Budew',
     type1: 'Grass', type2: 'Poison',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `Over the winter, it closes its bud and endures the cold. In spring, the bud opens and releases pollen.`,
     eggBase: 'potw-315', eggGroup: 'Undiscovered',
     hp: 40, attack: 30, defense: 35, spAttack: 50, spDefense: 70, speed: 55,
@@ -374,7 +376,7 @@ export const sinnoh: PokemonData = {
   'potw-407': {
     species: 'Roserade',
     type1: 'Grass', type2: 'Poison',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It attracts prey with a sweet aroma, then downs it with thorny whips hidden in its arms.`,
     eggBase: 'potw-315', eggGroup: ['Fairy', 'Grass'],
     hp: 60, attack: 70, defense: 55, spAttack: 125, spDefense: 105, speed: 90,
@@ -399,7 +401,7 @@ export const sinnoh: PokemonData = {
   'potw-408': {
     species: 'Cranidos',
     type1: 'Rock',
-    release: 'greatball', tiers: ['Tiny Cup'],
+    release: 'greatball', tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It lived in jungles around 100 million years ago. Its skull is as hard as iron.`,
     eggBase: 'potw-408', eggGroup: 'Monster',
     levelAt: 30, levelTo: 'potw-409',
@@ -420,7 +422,7 @@ export const sinnoh: PokemonData = {
   'potw-409': {
     species: 'Rampardos',
     type1: 'Rock',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Its powerful head butt has enough power to shatter even the most durable things upon impact.`,
     eggBase: 'potw-408', eggGroup: 'Monster',
     hp: 97, attack: 165, defense: 60, spAttack: 65, spDefense: 50, speed: 58,
@@ -440,7 +442,7 @@ export const sinnoh: PokemonData = {
   'potw-410': {
     species: 'Shieldon',
     type1: 'Rock', type2: 'Steel',
-    release: 'greatball', tiers: ['Tiny Cup'],
+    release: 'greatball', tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `A Pokémon that lived in jungles around 100 million years ago. Its facial hide is extremely hard.`,
     eggBase: 'potw-410', eggGroup: 'Monster',
     levelAt: 30, levelTo: 'potw-411',
@@ -460,7 +462,7 @@ export const sinnoh: PokemonData = {
   'potw-411': {
     species: 'Bastiodon',
     type1: 'Rock', type2: 'Steel',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Any frontal attack is repulsed. It is a docile Pokémon that feeds on grass and berries.`,
     eggBase: 'potw-410', eggGroup: 'Monster',
     hp: 60, attack: 52, defense: 168, spAttack: 47, spDefense: 138, speed: 30,
@@ -480,7 +482,7 @@ export const sinnoh: PokemonData = {
     species: 'Burmy', gender: ['male', 'female'], // For compat
     syncableForms: ['plant', 'trash', 'sandy'],
     type1: 'Bug',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
     eggBase: 'potw-412', eggGroup: 'Bug',
     forms: ['plant', 'sandy', 'trash'],
@@ -496,7 +498,7 @@ export const sinnoh: PokemonData = {
   'potw-412-plant-female': {
     species: 'Burmy',
     type1: 'Bug',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
     eggBase: 'potw-412', eggGroup: 'Bug',
     forms: ['plant', 'sandy', 'trash'],
@@ -512,7 +514,7 @@ export const sinnoh: PokemonData = {
   'potw-412-sandy-female': {
     species: 'Burmy',
     type1: 'Bug',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
     eggBase: 'potw-412', eggGroup: 'Bug',
     forms: ['plant', 'sandy', 'trash'],
@@ -528,7 +530,7 @@ export const sinnoh: PokemonData = {
   'potw-412-trash-female': {
     species: 'Burmy',
     type1: 'Bug',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
     eggBase: 'potw-412', eggGroup: 'Bug',
     forms: ['plant', 'sandy', 'trash'],
@@ -544,7 +546,7 @@ export const sinnoh: PokemonData = {
   'potw-412-male': {
     species: 'Burmy',
     type1: 'Bug',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.`,
     eggBase: 'potw-412', eggGroup: 'Bug',
     forms: ['plant', 'sandy', 'trash'],
@@ -560,7 +562,7 @@ export const sinnoh: PokemonData = {
   'potw-413': {
     species: 'Wormadam', gender: ['female'], syncableForms: ['plant', 'trash', 'sandy'],
     type1: 'Bug', type2: 'Grass',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `When BURMY evolved, its cloak became a part of this Pokémon's body. The cloak is never shed.`,
     eggBase: 'potw-412', eggGroup: 'Bug',
     hp: 60, attack: 59, defense: 85, spAttack: 79, spDefense: 105, speed: 36,
@@ -578,7 +580,7 @@ export const sinnoh: PokemonData = {
   'potw-413-plant': {
     species: 'Wormadam', gender: ['female'],
     type1: 'Bug', type2: 'Grass',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `When BURMY evolved, its cloak became a part of this Pokémon's body. The cloak is never shed.`,
     eggBase: 'potw-412', eggGroup: 'Bug',
     hp: 60, attack: 59, defense: 85, spAttack: 79, spDefense: 105, speed: 36,
@@ -596,7 +598,7 @@ export const sinnoh: PokemonData = {
   'potw-413-sandy': {
     species: 'Wormadam', gender: ['female'],
     type1: 'Bug', type2: 'Ground',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `When BURMY evolved, its cloak became a part of this Pokémon's body. The cloak is never shed.`,
     eggBase: 'potw-412', eggGroup: 'Bug',
     hp: 60, attack: 79, defense: 105, spAttack: 59, spDefense: 85, speed: 36,
@@ -614,7 +616,7 @@ export const sinnoh: PokemonData = {
   'potw-413-trash': {
     species: 'Wormadam', gender: ['female'],
     type1: 'Bug', type2: 'Steel',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `When BURMY evolved, its cloak became a part of this Pokémon's body. The cloak is never shed.`,
     eggBase: 'potw-412', eggGroup: 'Bug',
     hp: 60, attack: 69, defense: 95, spAttack: 69, spDefense: 95, speed: 36,
@@ -631,7 +633,7 @@ export const sinnoh: PokemonData = {
   'potw-414': {
     species: 'Mothim', gender: ['male'],
     type1: 'Bug', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It loves the honey of flowers and steals honey collected by COMBEE.`,
     eggBase: 'potw-412', eggGroup: 'Bug',
     hp: 70, attack: 94, defense: 50, spAttack: 94, spDefense: 50, speed: 66,
@@ -650,7 +652,7 @@ export const sinnoh: PokemonData = {
     species: 'Combee',
     gender: ['male', 'male', 'male', 'male', 'male', 'male', 'male', 'female'],
     type1: 'Bug', type2: 'Flying',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `A Pokémon formed by three others. It busily carries sweet floral honey to VESPIQUEN.`,
     eggBase: 'potw-415', eggGroup: ['Bug'],
     hp: 30, attack: 30, defense: 42, spAttack: 30, spDefense: 42, speed: 70,
@@ -665,7 +667,7 @@ export const sinnoh: PokemonData = {
   'potw-415-female': {
     species: 'Combee',
     type1: 'Bug', type2: 'Flying',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `A Pokémon formed by three others. It busily carries sweet floral honey to VESPIQUEN.`,
     eggBase: 'potw-415', eggGroup: ['Bug'],
     levelAt: 21, levelTo: 'potw-416',
@@ -681,7 +683,7 @@ export const sinnoh: PokemonData = {
   'potw-416': {
     species: 'Vespiquen', gender: ['female'],
     type1: 'Bug', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Its abdomen is a honeycomb for grubs. It raises its grubs on honey collected by COMBEE.`,
     eggBase: 'potw-415', eggGroup: ['Bug'],
     hp: 70, attack: 80, defense: 102, spAttack: 80, spDefense: 102, speed: 40,
@@ -698,7 +700,7 @@ export const sinnoh: PokemonData = {
   'potw-417': {
     species: 'Pachirisu', gender: ['male', 'female'],
     type1: 'Electric',
-    tiers: ['Traditional', 'Platinum Cup'],
+    tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It makes fur balls that crackle with static electricity. It stores them with berries in tree holes.`,
     eggBase: 'potw-417', eggGroup: ['Field', 'Fairy'],
     hp: 60, attack: 45, defense: 70, spAttack: 45, spDefense: 90, speed: 95,
@@ -716,7 +718,7 @@ export const sinnoh: PokemonData = {
   'potw-418': {
     species: 'Buizel',
     type1: 'Water',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It has a flotation sac that is like an inflatable collar. It floats on water with its head out.`,
     eggBase: 'potw-418', eggGroup: ['Water 1', 'Field'],
     levelAt: 26, levelTo: 'potw-419',
@@ -736,7 +738,7 @@ export const sinnoh: PokemonData = {
   'potw-419': {
     species: 'Floatzel',
     type1: 'Water',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It floats using its well-developed flotation sac. It assists in the rescues of drowning people.`,
     eggBase: 'potw-418', eggGroup: ['Water 1', 'Field'],
     hp: 85, attack: 105, defense: 55, spAttack: 85, spDefense: 50, speed: 115,
@@ -755,7 +757,7 @@ export const sinnoh: PokemonData = {
   'potw-420': {
     species: 'Cherubi',
     type1: 'Grass',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `The small ball holds the nutrients needed for evolution. Apparently, it is very sweet and tasty.`,
     eggBase: 'potw-420', eggGroup: ['Fairy', 'Grass'],
     levelAt: 25, levelTo: 'potw-421',
@@ -773,7 +775,7 @@ export const sinnoh: PokemonData = {
   'potw-421': {
     species: 'Cherrim',
     type1: 'Grass',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It blooms during times of strong sunlight. It tries to make up for everything it endured as a bud.`,
     eggBase: 'potw-420', eggGroup: ['Fairy', 'Grass'],
     hp: 70, attack: 60, defense: 70, spAttack: 87, spDefense: 78, speed: 85,
@@ -790,7 +792,7 @@ export const sinnoh: PokemonData = {
   'potw-422': {
     species: 'Shellos', forms: ['westsea', 'eastsea'], syncableForms: ['westsea', 'eastsea'],
     type1: 'Water',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `Its colors and shapes differ from region to region. In the Sinnoh region, two types are confirmed.`,
     eggBase: 'potw-422', eggGroup: ['Water 1', 'Amorphous'],
     levelAt: 30, levelTo: 'potw-423',
@@ -807,7 +809,7 @@ export const sinnoh: PokemonData = {
   },
   'potw-423': {
     species: 'Gastrodon', forms: ['westsea', 'eastsea'], syncableForms: ['westsea', 'eastsea'],
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     type1: 'Water', type2: 'Ground',
     pokedex: `It has a pliable body without any bones. If any part of its body is torn off, it grows right back.`,
     eggBase: 'potw-422', eggGroup: ['Water 1', 'Amorphous'],
@@ -828,7 +830,7 @@ export const sinnoh: PokemonData = {
   'potw-424': {
     species: 'Ambipom',
     type1: 'Normal',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `To eat, it deftly shucks nuts with its two tails. It rarely uses its arms now.`,
     eggBase: 'potw-190', eggGroup: 'Field',
     hp: 75, attack: 100, defense: 66, spAttack: 60, spDefense: 66, speed: 115,
@@ -847,7 +849,7 @@ export const sinnoh: PokemonData = {
   'potw-425': {
     species: 'Drifloon',
     type1: 'Ghost', type2: 'Flying',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `A Pokémon formed by the spirits of people and Pokémon. It loves damp, humid seasons.`,
     eggBase: 'potw-425', eggGroup: ['Amorphous'],
     levelAt: 28, levelTo: 'potw-426',
@@ -861,13 +863,14 @@ export const sinnoh: PokemonData = {
       'Hypnosis',
     ],
     novelMoves: [[],
-      ['Hex', 'Thunderbolt', 'Amnesia']
+      ['Hex', 'Thunderbolt', 'Amnesia'],
+      ['Psychic', 'Tailwind'],
     ],
   },
   'potw-426': {
     species: 'Drifblim',
     type1: 'Ghost', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It's drowzy in daytime, but flies off in the evening in big groups. No one knows where they go.`,
     eggBase: 'potw-425', eggGroup: ['Amorphous'],
     hp: 150, attack: 80, defense: 44, spAttack: 90, spDefense: 54, speed: 80,
@@ -880,13 +883,14 @@ export const sinnoh: PokemonData = {
       'Hypnosis',
     ],
     novelMoves: [[],
-      ['Hex', 'Thunderbolt', 'Amnesia']
+      ['Hex', 'Thunderbolt', 'Amnesia'],
+      ['Psychic', 'Tailwind'],
     ],
   },
   'potw-427': {
     species: 'Buneary',
     type1: 'Normal',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It slams foes by sharply uncoiling its rolled ears. It stings enough to make a grown-up cry in pain.`,
     eggBase: 'potw-427', eggGroup: ['Field', 'Human-Like'],
     levelTo: 'potw-428',
@@ -907,7 +911,7 @@ export const sinnoh: PokemonData = {
   'potw-428': {
     species: 'Lopunny',
     type1: 'Normal',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `An extremely cautious Pokémon. It cloaks its body with its fluffy ear fur when it senses danger.`,
     eggBase: 'potw-427', eggGroup: ['Field', 'Human-Like'],
     hp: 65, attack: 76, defense: 84, spAttack: 54, spDefense: 96, speed: 105,
@@ -927,7 +931,7 @@ export const sinnoh: PokemonData = {
   'potw-429': {
     species: 'Mismagius',
     type1: 'Ghost',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Its cries sound like incantations. Those hearing it are tormented by headaches and hallucinations.`,
     eggBase: 'potw-200', eggGroup: 'Amorphous',
     hp: 60, attack: 60, defense: 60, spAttack: 105, spDefense: 105, speed: 105,
@@ -952,7 +956,7 @@ export const sinnoh: PokemonData = {
   'potw-430': {
     species: 'Honchkrow',
     type1: 'Dark', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Becoming active at night, it is known to swarm with numerous MURKROW in tow.`,
     eggBase: 'potw-198', eggGroup: 'Flying',
     hp: 100, attack: 125, defense: 52, spAttack: 105, spDefense: 52, speed: 71,
@@ -977,7 +981,7 @@ export const sinnoh: PokemonData = {
   'potw-431': {
     species: 'Glameow',
     type1: 'Normal',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It claws if displeased and purrs when affectionate. Its fickleness is very popular among some.`,
     eggBase: 'potw-431', eggGroup: 'Field',
     levelAt: 38, levelTo: 'potw-432',
@@ -997,7 +1001,7 @@ export const sinnoh: PokemonData = {
   'potw-432': {
     species: 'Purugly',
     type1: 'Normal',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It is a brazen brute that barges its way into another Pokémon's nest and claims it as its own.`,
     eggBase: 'potw-431', eggGroup: 'Field',
     hp: 71, attack: 82, defense: 64, spAttack: 64, spDefense: 59, speed: 112,
@@ -1016,7 +1020,7 @@ export const sinnoh: PokemonData = {
   'potw-433': {
     species: 'Chingling',
     type1: 'Psychic',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It emits cries by agitating an orb at the back of its throat. It moves with flouncing hops.`,
     eggBase: 'potw-358', eggGroup: 'Undiscovered',
     hp: 45, attack: 30, defense: 50, spAttack: 65, spDefense: 50, speed: 45,
@@ -1047,7 +1051,7 @@ export const sinnoh: PokemonData = {
   'potw-434': {
     species: 'Stunky',
     type1: 'Poison', type2: 'Dark',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It protects itself by spraying a noxious fluid from its rear. The stench lingers for 24 hours.`,
     eggBase: 'potw-434', eggGroup: ['Field'],
     levelAt: 34, levelTo: 'potw-435',
@@ -1066,7 +1070,7 @@ export const sinnoh: PokemonData = {
   'potw-435': {
     species: 'Skuntank',
     type1: 'Poison', type2: 'Dark',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It sprays a vile-smelling fluid from the tip of its tail to attack. Its range is over 160 feet.`,
     eggBase: 'potw-434', eggGroup: ['Field'],
     levelAt: 34, levelTo: 'potw-435',
@@ -1085,7 +1089,7 @@ export const sinnoh: PokemonData = {
   'potw-436': {
     species: 'Bronzor',
     type1: 'Steel', type2: 'Psychic',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `Implements shaped like it were discovered in ancient tombs. It is unknown if they are related.`,
     eggBase: 'potw-436', eggGroup: ['Mineral'],
     levelAt: 33, levelTo: 'potw-437',
@@ -1106,7 +1110,7 @@ export const sinnoh: PokemonData = {
   'potw-437': {
     species: 'Bronzong',
     type1: 'Steel', type2: 'Psychic',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `One caused a news sensation when it was dug up at a construction site after a 2,000-year sleep.`,
     eggBase: 'potw-436', eggGroup: ['Mineral'],
     hp: 67, attack: 89, defense: 116, spAttack: 79, spDefense: 116, speed: 33,
@@ -1126,7 +1130,7 @@ export const sinnoh: PokemonData = {
   'potw-438': {
     species: 'Bonsly',
     type1: 'Rock',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It looks as if it is always crying. It is actually adjusting its body fluid levels by eliminating excess.`,
     eggBase: 'potw-185', eggGroup: [],
     hp: 50, attack: 80, defense: 95, spAttack: 10, spDefense: 45, speed: 10,
@@ -1140,12 +1144,13 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Double-Edge'],
       ['Rock Polish'],
+      ['Earth Power', 'Mimic'],
     ],
   },
   'potw-439': {
     species: 'Mime Jr.',
     type1: 'Psychic', type2: 'Fairy',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It habitually mimics foes. Once mimicked, the foe cannot take its eyes off this Pokémon.`,
     eggBase: 'potw-122', eggGroup: [],
     hp: 20, attack: 25, defense: 45, spAttack: 70, spDefense: 90, speed: 60,
@@ -1177,7 +1182,7 @@ export const sinnoh: PokemonData = {
   'potw-440': {
     species: 'Happiny',
     type1: 'Normal',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It loves round white things. It carries an egg-shaped rock in imitiation of CHANSEY.`,
     eggBase: 'potw-113', eggGroup: 'Undiscovered',
     hp: 100, attack: 5, defense: 5, spAttack: 15, spDefense: 65, speed: 30,
@@ -1226,7 +1231,7 @@ export const sinnoh: PokemonData = {
   'potw-441': {
     species: 'Chatot',
     type1: 'Normal', type2: 'Flying',
-    tiers: ['Traditional', 'Platinum Cup'],
+    tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It can learn and speak human words. If they gather, they all learn the same saying.`,
     eggBase: 'potw-441', eggGroup: 'Flying',
     hp: 76, attack: 65, defense: 45, spAttack: 92, spDefense: 42, speed: 91,
@@ -1243,7 +1248,7 @@ export const sinnoh: PokemonData = {
   'potw-442': {
     species: 'Spiritomb',
     type1: 'Ghost', type2: 'Dark',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `A Pokémon that was formed by 108 spirits. It is bound to a fissure in an odd keystone.`,
     eggBase: 'potw-442', eggGroup: ['Amorphous'],
     hp: 50, attack: 92, defense: 108, spAttack: 92, spDefense: 108, speed: 35,
@@ -1261,7 +1266,7 @@ export const sinnoh: PokemonData = {
   'potw-443': {
     species: 'Gible', gender: ['male', 'female'],
     type1: 'Dragon', type2: 'Ground',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It nests in small, horizontal holes in cave walls. It pounces to catch prey that stray too close.`,
     eggBase: 'potw-443', eggGroup: ['Monster', 'Dragon'],
     levelAt: 24, levelTo: 'potw-444',
@@ -1279,7 +1284,7 @@ export const sinnoh: PokemonData = {
   'potw-444': {
     species: 'Gabite', gender: ['male', 'female'],
     type1: 'Dragon', type2: 'Ground',
-    release: 'greatball',
+    release: 'greatball', shiny: 'WILD',
     pokedex: `There is a long-held belief that medicine made from its scales will heal even incurable illnesses.`,
     eggBase: 'potw-443', eggGroup: ['Monster', 'Dragon'],
     levelAt: 48, levelTo: 'potw-445',
@@ -1315,7 +1320,7 @@ export const sinnoh: PokemonData = {
   'potw-446': {
     species: 'Munchlax',
     type1: 'Normal',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It wolfs down its weight in food once a day, swallowing food whole with almost no chewing.`,
     eggBase: 'potw-143', eggGroup: 'Undiscovered',
     hp: 135, attack: 85, defense: 40, spAttack: 40, spDefense: 85, speed: 5,
@@ -1359,7 +1364,7 @@ export const sinnoh: PokemonData = {
   'potw-447': {
     species: 'Riolu',
     type1: 'Fighting',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `The aura that emanates from its body intensifies to alert others if it is afraid or sad.`,
     eggBase: 'potw-447', eggGroup: 'Undiscovered',
     levelTo: 'potw-448',
@@ -1379,7 +1384,7 @@ export const sinnoh: PokemonData = {
   'potw-448': {
     species: 'Lucario',
     type1: 'Fighting', type2: 'Steel',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It has the ability to sense the auras of all things. It understands human speech.`,
     eggBase: 'potw-447', eggGroup: ['Field', 'Human-Like'],
     hp: 70, attack: 110, defense: 70, spAttack: 115, spDefense: 70, speed: 90,
@@ -1399,7 +1404,7 @@ export const sinnoh: PokemonData = {
   'potw-449': {
     species: 'Hippopotas', gender: ['female', 'male'],
     type1: 'Ground',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It lives in arid places. Instead of perspiration, it expels grainy sand from its body.`,
     eggBase: 'potw-449', eggGroup: ['Field'],
     levelAt: 34, levelTo: 'potw-450',
@@ -1417,7 +1422,7 @@ export const sinnoh: PokemonData = {
   'potw-450': {
     species: 'Hippowdon', gender: ['female', 'male'],
     type1: 'Ground',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It blasts internally stored sand from ports on its body to create a towering twister for attack.`,
     eggBase: 'potw-449', eggGroup: ['Field'],
     hp: 108, attack: 112, defense: 118, spAttack: 68, spDefense: 72, speed: 47,
@@ -1435,7 +1440,7 @@ export const sinnoh: PokemonData = {
   'potw-451': {
     species: 'Skorupi',
     type1: 'Poison', type2: 'Bug',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It grips prey with its tail claws and injects poison. It tenaciously hangs on until the poison takes.`,
     eggBase: 'potw-451', eggGroup: ['Bug', 'Water 3'],
     levelAt: 40, levelTo: 'potw-452',
@@ -1455,7 +1460,7 @@ export const sinnoh: PokemonData = {
   'potw-452': {
     species: 'Drapion',
     type1: 'Poison', type2: 'Dark',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It has the power in its clawed arms to make scrap of a car. The tips of its claws release poison.`,
     eggBase: 'potw-451', eggGroup: ['Bug', 'Water 3'],
     hp: 70, attack: 90, defense: 110, spAttack: 60, spDefense: 75, speed: 95,
@@ -1474,7 +1479,7 @@ export const sinnoh: PokemonData = {
   'potw-453': {
     species: 'Croagunk', gender: ['male', 'female'],
     type1: 'Poison', type2: 'Fighting',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `Its cheeks hold poison sacs. It tries to catch foes off guard to jab them with toxic fingers.`,
     eggBase: 'potw-453', eggGroup: 'Human-Like',
     levelAt: 37, levelTo: 'potw-454',
@@ -1495,7 +1500,7 @@ export const sinnoh: PokemonData = {
   'potw-454': {
     species: 'Toxicroak', gender: ['male', 'female'],
     type1: 'Poison', type2: 'Fighting',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Its knuckle claws secrete a toxin so vile that even a scratch could prove fatal.`,
     eggBase: 'potw-453', eggGroup: 'Human-Like',
     hp: 83, attack: 106, defense: 65, spAttack: 86, spDefense: 65, speed: 85,
@@ -1515,7 +1520,7 @@ export const sinnoh: PokemonData = {
   'potw-455': {
     species: 'Carnivine',
     type1: 'Grass',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It attracts prey with its sweet-smelling saliva, then chomps down. It takes a whole day to eat prey.`,
     eggBase: 'potw-455', eggGroup: 'Grass',
     hp: 74, attack: 100, defense: 72, spAttack: 90, spDefense: 72, speed: 46,
@@ -1533,7 +1538,7 @@ export const sinnoh: PokemonData = {
   'potw-456': {
     species: 'Finneon', gender: ['male', 'female'],
     type1: 'Water',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `After long exposure to sunlight, the patterns on its tail fins shine vividly when darkness arrives.`,
     eggBase: 'potw-456', eggGroup: 'Water 2',
     levelAt: 31, levelTo: 'potw-457',
@@ -1552,7 +1557,7 @@ export const sinnoh: PokemonData = {
   'potw-457': {
     species: 'Lumineon', gender: ['male', 'female'],
     type1: 'Water',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It lives on the deep-sea floor. It attracts prey by flashing the patterns on its four tail fins.`,
     eggBase: 'potw-456', eggGroup: 'Water 2',
     hp: 69, attack: 69, defense: 76, spAttack: 69, spDefense: 86, speed: 91,
@@ -1570,7 +1575,7 @@ export const sinnoh: PokemonData = {
   'potw-458': {
     species: 'Mantyke',
     type1: 'Water', type2: 'Flying',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `A friendly Pokémon that captures the subtle flows of seawater using its two antennae.`,
     eggBase: 'potw-226', eggGroup: 'Undiscovered',
     levelAt: 101, /* Impossible */ levelTo: 'potw-226',
@@ -1597,7 +1602,7 @@ export const sinnoh: PokemonData = {
   'potw-459': {
     species: 'Snover', gender: ['female', 'male'],
     type1: 'Grass', type2: 'Ice',
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It lives on snowy mountains. Having had little contact with humans, it is boldly inquisitive.`,
     eggBase: 'potw-459', eggGroup: ['Monster', 'Grass'],
     levelAt: 40, levelTo: 'potw-460',
@@ -1610,13 +1615,14 @@ export const sinnoh: PokemonData = {
       'Ice Punch', 'Mud-Slap', 'Seed Bomb', 'Growth', 'Double-Edge',
     ],
     novelMoves: [[],
-      ['Rock Tomb', 'Hail']
+      ['Rock Tomb', 'Hail'],
+      ['Ice Shard', 'Bulldoze', 'Growth'],
     ],
   },
   'potw-460': {
     species: 'Abomasnow', gender: ['female', 'male'],
     type1: 'Grass', type2: 'Ice',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It whips up blizzards in mountains that are always buried in snow. It is the abominable snowman.`,
     eggBase: 'potw-459', eggGroup: ['Monster', 'Grass'],
     hp: 90, attack: 92, defense: 75, spAttack: 92, spDefense: 85, speed: 60,
@@ -1629,13 +1635,14 @@ export const sinnoh: PokemonData = {
       'Earthquake', 'Rock Tomb', 'Rock Slide',
     ],
     novelMoves: [[],
-      ['Rock Slide', 'Hail']
+      ['Rock Slide', 'Hail'],
+      ['Ice Shard', 'Bulldoze', 'Growth'],
     ],
   },
   'potw-461': {
     species: 'Weavile',
     type1: 'Dark', type2: 'Ice',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `They live in cold regions, forming groups of four or give that hunt prey with impressive coordination.`,
     eggBase: 'potw-215', eggGroup: 'Field',
     hp: 70, attack: 120, defense: 65, spAttack: 45, spDefense: 85, speed: 125,
@@ -1662,7 +1669,7 @@ export const sinnoh: PokemonData = {
   'potw-462': {
     species: 'Magnezone',
     type1: 'Electric', type2: 'Steel',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It evolved from exposure to a special magnetic field. Three units generate magnetism.`,
     eggBase: 'potw-081', eggGroup: 'Mineral',
     hp: 70, attack: 70, defense: 115, spAttack: 130, spDefense: 90, speed: 60,
@@ -1680,7 +1687,7 @@ export const sinnoh: PokemonData = {
   'potw-463': {
     species: 'Lickilicky',
     type1: 'Normal',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It wraps things with its extensible tongue. Getting too close to it will leave you soaked with drool.`,
     eggBase: 'potw-108', eggGroup: ['Monster'],
     hp: 110, attack: 85, defense: 95, spAttack: 80, spDefense: 95, speed: 50,
@@ -1703,7 +1710,7 @@ export const sinnoh: PokemonData = {
   'potw-464': {
     species: 'Rhyperior',
     type1: 'Rock', type2: 'Ground',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It puts rocks in holes in its palms and uses its muscles to shoot them. GEODUDE are shot at rare times.`,
     eggBase: 'potw-111', eggGroup: ['Monster', 'Field'],
     hp: 115, attack: 140, defense: 130, spAttack: 55, spDefense: 55, speed: 40,
@@ -1724,7 +1731,7 @@ export const sinnoh: PokemonData = {
   'potw-465': {
     species: 'Tangrowth',
     type1: 'Grass',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It ensnares prey by extending arms made of vines. Losing arms to predators does not trouble it.`,
     eggBase: 'potw-114', eggGroup: 'Grass',
     hp: 100, attack: 100, defense: 125, spAttack: 110, spDefense: 50, speed: 50,
@@ -1745,7 +1752,7 @@ export const sinnoh: PokemonData = {
   'potw-466': {
     species: 'Electivire',
     type1: 'Electric',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It pushes the tips of its two tails against the foe, then lets loose with over 20,000 volts of power.`,
     eggBase: 'potw-125', eggGroup: 'Human-Like',
     hp: 75, attack: 123, defense: 67, spAttack: 95, spDefense: 85, speed: 95,
@@ -1764,7 +1771,7 @@ export const sinnoh: PokemonData = {
   'potw-467': {
     species: 'Magmortar',
     type1: 'Fire',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It blasts fireballs of over 3,600 degrees F from the ends of its arms. It lives in volcanic craters.`,
     eggBase: 'potw-126', eggGroup: 'Human-Like',
     hp: 75, attack: 95, defense: 67, spAttack: 125, spDefense: 95, speed: 93,
@@ -1782,7 +1789,7 @@ export const sinnoh: PokemonData = {
   'potw-468': {
     species: 'Togekiss',
     type1: 'Fairy', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It will never appear where there is strife. Its sightings have become rare recently.`,
     eggBase: 'potw-175', eggGroup: ['Flying', 'Fairy'],
     hp: 85, attack: 50, defense: 95, spAttack: 120, spDefense: 115, speed: 80,
@@ -1821,7 +1828,7 @@ export const sinnoh: PokemonData = {
   'potw-469': {
     species: 'Yanmega',
     type1: 'Bug', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `By churning its wings, it creates shock waves that inflict critical internal injuries to foes.`,
     eggBase: 'potw-193', eggGroup: 'Bug',
     hp: 86, attack: 76, defense: 86, spAttack: 116, spDefense: 56, speed: 95,
@@ -1843,7 +1850,7 @@ export const sinnoh: PokemonData = {
   'potw-470': {
     species: 'Leafeon',
     type1: 'Grass',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Just like a plant, it uses photosynthesis. As a result, it is always enveloped in clear air.`,
     eggBase: 'potw-133', eggGroup: 'Field',
     hp: 65, attack: 110, defense: 130, spAttack: 60, spDefense: 65, speed: 95,
@@ -1862,7 +1869,7 @@ export const sinnoh: PokemonData = {
   'potw-471': {
     species: 'Glaceon',
     type1: 'Ice',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `As a protective technique, it can completely freeze its fur to make its hairs stand like needles.`,
     eggBase: 'potw-133', eggGroup: 'Field',
     hp: 65, attack: 60, defense: 110, spAttack: 130, spDefense: 95, speed: 65,
@@ -1880,7 +1887,7 @@ export const sinnoh: PokemonData = {
   'potw-472': {
     species: 'Gliscor',
     type1: 'Ground', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It observes prey while hanging inverted from branches. When the chance presents itself, it swoops!`,
     eggBase: 'potw-207', eggGroup: 'Bug',
     hp: 75, attack: 95, defense: 125, spAttack: 45, spDefense: 75, speed: 95,
@@ -1906,7 +1913,7 @@ export const sinnoh: PokemonData = {
   'potw-473': {
     species: 'Mamoswine',
     type1: 'Ice', type2: 'Ground',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Its impressive tusks are made of ice. The population thinned when it turned warm after the ice age.`,
     eggBase: 'potw-220', eggGroup: 'Field',
     hp: 110, attack: 130, defense: 80, spAttack: 70, spDefense: 60, speed: 80,
@@ -1928,7 +1935,7 @@ export const sinnoh: PokemonData = {
   'potw-474': {
     species: 'Porygon-Z',
     type1: 'Normal',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Additional software was installed to make it a better Pokémon. It began acting oddly, however.`,
     eggBase: 'potw-137', eggGroup: 'Mineral',
     hp: 85, attack: 80, defense: 70, spAttack: 135, spDefense: 75, speed: 90,
@@ -1948,7 +1955,7 @@ export const sinnoh: PokemonData = {
   'potw-475': {
     species: 'Gallade', gender: ['male'],
     type1: 'Psychic', type2: 'Fighting',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `A master of courtesy and swordsmanship, it fights using extending swords on its elbows.`,
     eggBase: 'potw-280', eggGroup: 'Amorphous',
     hp: 68, attack: 125, defense: 65, spAttack: 65, spDefense: 115, speed: 80,
@@ -1970,7 +1977,7 @@ export const sinnoh: PokemonData = {
   'potw-476': {
     species: 'Probopass',
     type1: 'Rock', type2: 'Steel',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It exudes strong magnetism from all over. It controls three small units called Mini-Noses.`,
     eggBase: 'potw-299', eggGroup: 'Mineral',
     hp: 60, attack: 55, defense: 145, spAttack: 75, spDefense: 150, speed: 40,
@@ -1990,7 +1997,7 @@ export const sinnoh: PokemonData = {
   'potw-477': {
     species: 'Dusknoir',
     type1: 'Ghost',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `The antenna on its head captures radio waves from the world of spirits that command it to take people there.`,
     eggBase: 'potw-355', eggGroup: ['Amorphous'],
     hp: 45, attack: 100, defense: 135, spAttack: 65, spDefense: 135, speed: 45,
@@ -2008,7 +2015,7 @@ export const sinnoh: PokemonData = {
   'potw-478': {
     species: 'Froslass', gender: ['female'],
     type1: 'Ice', type2: 'Ghost',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It freezes foes with an icy breath nearly -60 degrees F. What seems to be its body is actually hollow.`,
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'],
     hp: 70, attack: 80, defense: 70, spAttack: 80, spDefense: 70, speed: 110,
@@ -2027,7 +2034,7 @@ export const sinnoh: PokemonData = {
   'potw-479': {
     species: 'Rotom',
     type1: 'Electric', type2: 'Ghost',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'],
     hp: 50, attack: 50, defense: 77, spAttack: 95, spDefense: 77, speed: 91,
@@ -2045,7 +2052,7 @@ export const sinnoh: PokemonData = {
   'potw-479-fan': {
     species: 'Rotom',
     type1: 'Electric', type2: 'Flying',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'],
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
@@ -2063,7 +2070,7 @@ export const sinnoh: PokemonData = {
   'potw-479-frost': {
     species: 'Rotom',
     type1: 'Electric', type2: 'Ice',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'],
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
@@ -2081,7 +2088,7 @@ export const sinnoh: PokemonData = {
   'potw-479-heat': {
     species: 'Rotom',
     type1: 'Electric', type2: 'Fire',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'],
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
@@ -2099,7 +2106,7 @@ export const sinnoh: PokemonData = {
   'potw-479-mow': {
     species: 'Rotom',
     type1: 'Electric', type2: 'Grass',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'],
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
@@ -2117,7 +2124,7 @@ export const sinnoh: PokemonData = {
   'potw-479-wash': {
     species: 'Rotom',
     type1: 'Electric', type2: 'Water',
-    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
     eggBase: 'potw-479', eggGroup: ['Amorphous'],
     hp: 50, attack: 65, defense: 107, spAttack: 105, spDefense: 107, speed: 86,
@@ -2135,7 +2142,7 @@ export const sinnoh: PokemonData = {
   'potw-480': {
     species: 'Uxie',
     type1: 'Psychic',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Known as "The Being of Knowledge." It is said that it can wipe out the memory of those who see its eyes.`,
     hp: 75, attack: 75, defense: 130, spAttack: 75, spDefense: 130, speed: 95,
     move: 'Extrasensory',
@@ -2151,7 +2158,7 @@ export const sinnoh: PokemonData = {
   'potw-481': {
     species: 'Mesprit',
     type1: 'Psychic',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Known as "The Being of Emotion." It taught humans the nobility of sorrow, pain, and joy.`,
     hp: 80, attack: 105, defense: 105, spAttack: 105, spDefense: 105, speed: 80,
     move: 'Extrasensory',
@@ -2170,7 +2177,7 @@ export const sinnoh: PokemonData = {
   'potw-482': {
     species: 'Azelf',
     type1: 'Psychic',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Known as "The Being of Willpower." It sleeps at the bottom of a lake to keep the world in balance.`,
     hp: 75, attack: 125, defense: 70, spAttack: 125, spDefense: 70, speed: 115,
     move: 'Extrasensory',
@@ -2186,7 +2193,7 @@ export const sinnoh: PokemonData = {
   'potw-483': {
     species: 'Dialga',
     type1: 'Steel', type2: 'Dragon',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It has the power to control time. It appears in Sinnoh-region myths as an ancient deity.`,
     hp: 100, attack: 120, defense: 120, spAttack: 150, spDefense: 100, speed: 90,
     move: ['Flash Cannon', 'Roar of Time'],
@@ -2203,7 +2210,7 @@ export const sinnoh: PokemonData = {
   'potw-484': {
     species: 'Palkia',
     type1: 'Water', type2: 'Dragon',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It has the ability to distort space. It is described as a deity in Sinnoh-region mythology.`,
     hp: 90, attack: 120, defense: 100, spAttack: 150, spDefense: 120, speed: 100,
     move: ['Water Pulse', 'Spacial Rend'],
@@ -2219,7 +2226,7 @@ export const sinnoh: PokemonData = {
   'potw-485': {
     species: 'Heatran',
     type1: 'Fire', type2: 'Steel',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It dwells in volcanic caves. It digs in with its cross-shaped feet to crawl on ceilings and walls.`,
     hp: 91, attack: 90, defense: 106, spAttack: 130, spDefense: 106, speed: 77,
     move: ['Magma Storm', 'Iron Head'],
@@ -2233,7 +2240,7 @@ export const sinnoh: PokemonData = {
   'potw-486': {
     species: 'Regigigas',
     type1: 'Normal',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `There is an enduring legend that states this Pokémon towed continents with ropes.`,
     hp: 110, attack: 160, defense: 110, spAttack: 80, spDefense: 110, speed: 110,
     move: ['Crush Grip'],
@@ -2248,7 +2255,7 @@ export const sinnoh: PokemonData = {
   'potw-487': {
     species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `A Pokémon that is said to live in a world on the reverse side of ours. It appears in an ancient cemetery.`,
     hp: 150, attack: 100, defense: 120, spAttack: 100, spDefense: 120, speed: 90,
     move: ['Shadow Force', 'Dragon Breath'],
@@ -2266,7 +2273,7 @@ export const sinnoh: PokemonData = {
   'potw-487-altered': {
     species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `A Pokémon that is said to live in a world on the reverse side of ours. It appears in an ancient cemetery.`,
     hp: 150, attack: 100, defense: 120, spAttack: 100, spDefense: 120, speed: 90,
     move: ['Shadow Force', 'Dragon Breath'],
@@ -2284,7 +2291,7 @@ export const sinnoh: PokemonData = {
   'potw-487-origin': {
     species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `A Pokémon that is said to live in a world on the reverse side of ours. It appears in an ancient cemetery.`,
     hp: 150, attack: 120, defense: 100, spAttack: 120, spDefense: 100, speed: 90,
     move: ['Shadow Force', 'Dragon Pulse'],
@@ -2302,7 +2309,7 @@ export const sinnoh: PokemonData = {
   'potw-488': {
     species: 'Cresselia',
     type1: 'Psychic',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Shiny particles are released from its wings like a veil. It is said to represent the crescent moon.`,
     hp: 120, attack: 70, defense: 120, spAttack: 75, spDefense: 130, speed: 85,
     move: ['Psychic'],
@@ -2316,7 +2323,7 @@ export const sinnoh: PokemonData = {
   'potw-489': {
     species: 'Phione',
     type1: 'Water',
-    tiers: ['Traditional'],
+    tiers: ['Traditional'], shiny: 'WILD',
     pokedex: `A Pokémon that lives in warm seas. It inflates the flotation sac on its head to drift and search for food.`,
     eggBase: 'potw-489', eggGroup: ['Water 1', 'Fairy'],
     hp: 80, attack: 80, defense: 80, spAttack: 80, spDefense: 80, speed: 80,
@@ -2330,7 +2337,7 @@ export const sinnoh: PokemonData = {
   'potw-490': {
     species: 'Manaphy',
     type1: 'Water',
-    release: 'ultraball', tiers: ['Traditional'],
+    release: 'ultraball', tiers: ['Traditional'], shiny: 'WILD',
     pokedex: `Born on a cold seafloor, it will swim great distances to return to its birthplace.`,
     eggBase: 'potw-489', eggGroup: ['Water 1', 'Fairy'],
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
@@ -2345,7 +2352,7 @@ export const sinnoh: PokemonData = {
   'potw-491': {
     species: 'Darkrai',
     type1: 'Dark',
-    release: 'ultraball', tiers: ['Traditional'],
+    release: 'ultraball', tiers: ['Traditional'], shiny: 'WILD',
     pokedex: `It can lull people to sleep and make them dream. It is active during nights of the new moon.`,
     hp: 70, attack: 90, defense: 90, spAttack: 135, spDefense: 90, speed: 125,
     move: ['Dark Pulse', 'Dark Void'],
@@ -2361,7 +2368,7 @@ export const sinnoh: PokemonData = {
   'potw-492': {
     species: 'Shaymin',
     type1: 'Grass',
-    release: 'ultraball', tiers: ['Traditional'],
+    release: 'ultraball', tiers: ['Traditional'], shiny: 'WILD',
     pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
     move: 'Seed Flare',
@@ -2374,7 +2381,7 @@ export const sinnoh: PokemonData = {
   'potw-492-land': {
     species: 'Shaymin',
     type1: 'Grass',
-    release: 'ultraball', tiers: ['Traditional'],
+    release: 'ultraball', tiers: ['Traditional'], shiny: 'WILD',
     pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
     move: 'Seed Flare',
@@ -2387,7 +2394,7 @@ export const sinnoh: PokemonData = {
   'potw-492-sky': {
     species: 'Shaymin',
     type1: 'Grass', type2: 'Flying',
-    release: 'ultraball', tiers: ['Traditional'],
+    release: 'ultraball', tiers: ['Traditional'], shiny: 'WILD',
     pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,
     hp: 100, attack: 103, defense: 75, spAttack: 120, spDefense: 75, speed: 127,
     move: ['Seed Flare', 'Air Slash'],
@@ -2400,7 +2407,7 @@ export const sinnoh: PokemonData = {
   'potw-493': {
     species: 'Arceus',
     type1: 'Normal',
-    release: 'ultraball', tiers: ['Traditional'],
+    release: 'ultraball', tiers: ['Traditional'], shiny: 'WILD',
     pokedex: `It is described in mythology as the Pokémon that shaped the universe with its 1,000 arms.`,
     hp: 120, attack: 120, defense: 120, spAttack: 120, spDefense: 120, speed: 120,
     move: 'Judgment',

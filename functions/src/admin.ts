@@ -4,7 +4,7 @@ import { SHINY_LIST_ALL } from './shared/shiny';
 import { GROUP_BADGE_ID, MAIL_BADGES } from './game-config';
 import { LEGENDARY_ITEM_QUESTS, SHINY_CHARM, } from './shared/quests'
 import * as L from './shared/legendary-quests'
-import { UserDoc } from './db-types';
+import { UserDoc, Users } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
 import { Badge } from './shared/badge';
@@ -49,7 +49,7 @@ async function getNewToken(oAuth2Client, callback) {
  * @see https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit
  * @param {google.auth.OAuth2} auth The authenticated Google OAuth client.
  */
-async function listMajors(auth) {
+async function syncBadgesToSheet(auth) {
   const sheets = google.sheets({version: 'v4', auth});
 
   const timestamp = new Date();
@@ -64,7 +64,7 @@ async function listMajors(auth) {
     P.Spiritomb,
     ...SHINY_LIST_ALL.map(simple => `${simple}-shiny`)
   ]
-  for (let i = 1; i <= 400; i++) {
+  for (let i = 1; i <= 493; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -116,6 +116,10 @@ async function listMajors(auth) {
       // Check settings
       if (settings && settings.disableSyncTeams) {
         // User said explicitly to turn off this feature
+        return
+      }
+      if (!currentBadges || !Array.isArray(currentBadges)) {
+        console.error(`User ${ldap} (${doc.id}) has broken currentBadges`)
         return
       }
       // console.log(`Syncing ${ldap}@ with ${currentBadges.length} badges`);
@@ -236,7 +240,7 @@ const adminSyncCron = {
 } as RuntimeOptions
 exports.admin_sync_cron = functions.runWith(adminSyncCron).pubsub.schedule('0 */23 * * *').onRun(async (_) => {
   try {
-    await authorize(require('./sheets-credentials.json'), listMajors);
+    await authorize(require('./sheets-credentials.json'), syncBadgesToSheet);
   } catch (e) {
     throw new Error(e)
   }
@@ -650,3 +654,44 @@ export const about_info = functions.https.onCall(async (data, context) => {
     }
   }
 })
+
+type IterativeCallback = (user: Users.Doc, ref: FirebaseFirestore.DocumentReference) => void
+
+/**
+ * Run a set of behavior on all users in an iterative approach.
+ * This cuts down on in-memory at any given time, as only 300 are acted upon.
+ *
+ * @param callback Logic to run on a subset of users
+ */
+export async function performIteratively(callback: IterativeCallback) {
+  const LIMIT = 300
+  let lastDoc
+  while (true) {
+    const querySnapshot = await (async () => {
+      if (lastDoc) {
+        return await db.collection('users')
+          .limit(LIMIT)
+          .startAfter(lastDoc)
+          .get()
+      } else {
+        return await db.collection('users')
+        .limit(LIMIT)
+        .get()
+      }
+    })()
+    // Update token
+    lastDoc = querySnapshot.docs[querySnapshot.docs.length-1];
+
+    querySnapshot.forEach((doc) => {
+      // console.log(doc.id);
+      if (doc.id.indexOf('npc') > -1) {
+          // This is a virtual user, mostly used for testing and GTS
+          return;
+      }
+      callback(doc.data() as Users.Doc, doc.ref)
+
+      if (querySnapshot.docs.length < LIMIT) {
+        break // Exit loop once we've iterated through everyone
+      }
+  }
+}
