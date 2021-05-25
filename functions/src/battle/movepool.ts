@@ -741,16 +741,22 @@ export const Movepool: Movepool = {
     onBeforeMove: ({caster, move}) => {
       const inAir = getCondition(caster, 'Bouncing')
       if (!inAir) {
-        move.failed = true
-        return APPLY_TEMP_STATUS(caster, StatusMap.Bouncing,
-          `${caster.species} jumped to the skies`)
+        move.power = 0
+        move.accuracy = Infinity
+        return newLog()
       }
       removeCondition(caster, 'Bouncing') // Reset
       return {
         msg: [`${caster.species} came down from the sky!`]
       }
     },
-    onAfterMove: nop,
+    onAfterMove: ({caster}) => {
+      if (!getCondition(caster, 'Bouncing')) {
+        return APPLY_TEMP_STATUS(caster, StatusMap.Bouncing,
+          `${caster.species} jumped to the skies`)
+      }
+      return newLog()
+    },
   },
   'Brave Bird': {
     name: 'Brave Bird',
@@ -1269,16 +1275,22 @@ export const Movepool: Movepool = {
     onBeforeMove: ({caster, move}) => {
       const underground = getCondition(caster, 'Underground')
       if (!underground) {
-        move.failed = true
-        return APPLY_TEMP_STATUS(caster, StatusMap.Underground,
-          `${caster.species} burrowed a hole`)
+        move.power = 0
+        move.accuracy = Infinity
+        return newLog()
       }
       removeCondition(caster, 'Underground')
       return {
         msg: [`${caster.species} came up from the ground!`]
       }
     },
-    onAfterMove: nop,
+    onAfterMove: ({caster}) => {
+      if (!getCondition(caster, 'Underground')) {
+        return APPLY_TEMP_STATUS(caster, StatusMap.Underground,
+          `${caster.species} burrowed a hole into the earth`)
+      }
+      return newLog()
+    },
   },
   'Disarming Voice': {
     name: 'Disarming Voice',
@@ -1314,16 +1326,22 @@ export const Movepool: Movepool = {
     onBeforeMove: ({caster, move}) => {
       const dive = getCondition(caster, 'Underwater')
       if (!dive) {
-        move.failed = true
-        return APPLY_TEMP_STATUS(caster, StatusMap.Underwater,
-          `${caster.species} dove into the water`)
+        move.power = 0
+        move.accuracy = Infinity
+        return newLog()
       }
       removeCondition(caster, 'Underwater') // Reset
       return {
         msg: [`${caster.species} came up from the water!`]
       }
     },
-    onAfterMove: nop,
+    onAfterMove: ({caster}) => {
+      if (!getCondition(caster, 'Underwater')) {
+        return APPLY_TEMP_STATUS(caster, StatusMap.Underwater,
+          `${caster.species} dove into the water`)
+      }
+      return newLog()
+    },
   },
   'Dizzy Punch': {
     name: 'Dizzy Punch',
@@ -2004,16 +2022,22 @@ export const Movepool: Movepool = {
     onBeforeMove: ({caster, move}) => {
       const inAir = getCondition(caster, 'InAir')
       if (!inAir) {
-        move.failed = true
-        return APPLY_TEMP_STATUS(caster, StatusMap.InAir,
-          `${caster.species} flew to the skies`)
+        move.power = 0
+        move.accuracy = Infinity
+        return newLog()
       }
       removeCondition(caster, 'InAir') // Reset
       return {
         msg: [`${caster.species} came down from the sky!`]
       }
     },
-    onAfterMove: nop,
+    onAfterMove: ({caster}) => {
+      if (!getCondition(caster, 'InAir')) {
+        return APPLY_TEMP_STATUS(caster, StatusMap.InAir,
+          `${caster.species} flew to the skies`)
+      }
+      return newLog()
+    },
   },
   'Focus Blast': {
     name: 'Focus Blast',
