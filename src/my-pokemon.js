@@ -51,7 +51,8 @@ class MyPokemon extends PolymerElement {
         <h1>My Pokémon</h1>
         <p>Your Pokémon are resting peacefully in the PC.</p>
         <pokemon-picker id="pokemon"></pokemon-picker>
-        <paper-button id="dedupe">De-Duplicate (Experimental)</paper-button>
+        <div id="pokemon-dedupe"></div>
+        <paper-button id="dedupe">Visually De-Duplicate (Experimental, Breaks Click)</paper-button>
       </div>
 
       <div class="card" id="card-eggs">
@@ -89,23 +90,23 @@ class MyPokemon extends PolymerElement {
               [Badge.toSimpleString(badge), (/var\d/.exec(badge) || ['var'])[0],
                Badge.toSprite(badge), Badge.toLabel(badge), badge, count]);
       sortable.sort();
+      console.log(sortable)
       var res = '';
       var idx = 0;
       for (const [simple, vars, sprite, label, badge, count] of sortable) {
-        const sprite = Sprite.pkmn(badge)
-        res += `<img class="pokemon-badge ${vars}" data-key="${badge}"
-          title="${label}"
-          alt="${label}"
-          src="${sprite}"
-          data-index="${idx}">`;
+        res += `<sprite-pokemon badge="${badge}"
+          class="pokemon-badge ${vars}" data-key="${badge}"
+          data-index="${idx}"></sprite-pokemon>`;
         res += `<small>x${count}</small>`;
         idx++;
       }
       res += '';
+      console.log(res)
       // This overwrites picker HTML (so may break things)
       // Clicking breaks
       // In the future, make part of picker?
-      this.$.pokemon.innerHTML = res;
+      this.$['pokemon-dedupe'].innerHTML = res;
+      this.$['pokemon'].style.display = 'none';
     }
 
     this.updateEggs(eggs);
