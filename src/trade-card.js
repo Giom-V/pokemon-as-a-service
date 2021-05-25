@@ -15,13 +15,6 @@ import {Badge} from './shared/badge';
 import {ITEMS} from './shared/items-list.js';
 import * as Sprite from './shared/sprites'
 
-const BG_COLOR = [
-  'url("/images/sprites/bgvar0.png")',
-  'url("/images/sprites/bgvar1.png")',
-  'url("/images/sprites/bgvar2.png")',
-  'url("/images/sprites/bgvar3.png")',
-]
-
 class TradeCard extends PolymerElement {
   static get template() {
     return html`
@@ -87,8 +80,8 @@ class TradeCard extends PolymerElement {
           </paper-icon-button>
         </div>
         <div id="card-body">
-          <img src$="[[entry.src]]"
-            alt$="[[entry.speciesId]]" title$="[[entry.speciesId]]" />
+          <sprite-pokemon src$="[[entry.src]]" badge$="[[entry.speciesId]]"
+            alt$="[[entry.speciesId]]" title$="[[entry.speciesId]]"></sprite-pokemon>
           <br>
           Offering <b>[[entry.species]]</b><br>
           Seeking <b>[[entry.lookingFor]]</b><br>
@@ -186,18 +179,11 @@ class TradeCard extends PolymerElement {
       document.getElementById('gts-disambiguation-title').innerText = 'Choose a Pokémon'
       document.getElementById('gts-disambiguation-text').innerHTML = 'Click a Pokémon to finalize trade.<br>'
       set.forEach(badgeId => {
-        const disambiguationImage = document.createElement("img")
+        const disambiguationImage = document.createElement("sprite-pokemon")
+        disambiguationImage.badge = badgeId
         disambiguationImage.dataset.badgeId = badgeId
-        disambiguationImage.src = Sprite.pkmn(badgeId)
-        disambiguationImage.title = badgeId
         disambiguationImage.style.cursor = "pointer"
         disambiguationImage.style.marginRight = "24px"
-        const variant = Badge.toBadge(badgeId).variant
-        if (variant !== undefined) {
-          disambiguationImage.style.background = BG_COLOR[variant]
-        } else {
-          disambiguationImage.style.background = 'none'
-        }
         disambiguationImage.onclick = (event) => {
           document.getElementById('gts-disambiguation-text').innerHTML = 'Sending Pokémon...'
           const tradeSpeciesId = event.currentTarget.dataset.badgeId

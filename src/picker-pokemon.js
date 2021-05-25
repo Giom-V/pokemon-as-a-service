@@ -61,14 +61,6 @@ class PokemonPicker extends PolymerElement {
           background-color: rgba(0, 0, 0, 0.5)
         }
 
-        img:hover {
-          background-color: rgba(0, 0, 0, 0.1) !important
-        }
-
-        img:active {
-          background-color: rgba(0, 0, 0, 0.25) !important
-        }
-
         input {
           background: var(--input-bg);
           color: var(--app-text-color);
@@ -84,13 +76,10 @@ class PokemonPicker extends PolymerElement {
         [[_formatNumber(count)]]
         <br>
         <template is="dom-repeat" items="[[filterBadges]]">
-          <img class$="pokemon-badge var[[item.var]]"
-            src$="[[item.src]]"
-            alt$="[[item.title]]"
-            title$="[[item.title]]"
+          <sprite-pokemon badge$="[[item.key]]" class$="pokemon-badge"
             on-tap="handleClick"
             data-key$="[[item.key]]"
-            data-index$="[[index]]" />
+            data-index$="[[index]]"></sprite-pokemon>
         </template>
       </div>
     `;
@@ -118,7 +107,8 @@ class PokemonPicker extends PolymerElement {
   }
 
   handleClick(ev) {
-    const img = ev.path[0]
+    console.log(ev.path)
+    const img = ev.path[2]
     if (this.customClick) {
       this.customClick(img.dataset.key) 
       return

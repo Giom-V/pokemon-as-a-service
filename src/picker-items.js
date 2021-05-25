@@ -28,17 +28,12 @@ class ItemPicker extends PolymerElement {
             background-color: rgba(0, 0, 0, 0.5)
         }
 
-        img:hover {
+        sprite-item:hover {
           background-color: rgba(0, 0, 0, 0.1)
         }
 
-        img:active {
+        sprite-item:active {
           background-color: rgba(0, 0, 0, 0.25)
-        }
-
-        img {
-          width: 32px;
-          object-fit: none;
         }
 
         paper-toggle-button {
@@ -60,14 +55,15 @@ class ItemPicker extends PolymerElement {
         <br>
         <template is="dom-if" if="{{viewList}}">
           <template is="dom-repeat" items="[[filterBag]]">
-            <img src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
-              on-tap="handleClick" data-key$="[[item.key]]" /> [[item.title]]<br>
+            <sprite-item item$="[[item.key]]"
+              on-tap="handleClick" data-key$="[[item.key]]"></sprite-item>
+              [[item.title]]<br>
           </template>
         </template>
         <template is="dom-if" if="{{!viewList}}">
           <template is="dom-repeat" items="[[filterBag]]">
-            <img src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
-              on-tap="handleClick" data-key$="[[item.key]]" />
+            <sprite-item item$="[[item.key]]"
+              on-tap="handleClick" data-key$="[[item.key]]"></sprite-item>
           </template>
         </template>
       </div>
@@ -126,7 +122,7 @@ class ItemPicker extends PolymerElement {
       }
     } else {
       this._selected = [selection]
-      this.$.items.querySelectorAll('img').forEach((el) => {
+      this.$.items.querySelectorAll('sprite-item').forEach((el) => {
         el.classList.remove('selected')
       })
       img.classList.add('selected')
@@ -139,7 +135,7 @@ class ItemPicker extends PolymerElement {
 
   reset() {
     this._selected = []
-    this.$.items.querySelectorAll('img').forEach((el) => {
+    this.$.items.querySelectorAll('sprite-item').forEach((el) => {
       el.classList.remove('selected')
     })
     if (this.customListener) {

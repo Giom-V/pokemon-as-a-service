@@ -37,10 +37,6 @@ class MyBag extends PolymerElement {
           object-fit: none;
         }
 
-        #items-items .item-icon, #items-berry .item-icon {
-          /*cursor: pointer;*/
-        }
-
         .card i {
           font-size: small;
         }
@@ -51,72 +47,72 @@ class MyBag extends PolymerElement {
         <p>Your items are here, split into several pockets.</p>
       </div>
 
-      <div class="card">
+      <collapsible-card class="card">
         <h1>Poké Balls</h1>
         <i>Use Poké Balls <a href='/encounters'>to catch Pokémon</a></i>
         <div id='items-balls'></div>
-      </div>
+      </collapsible-card>
 
-      <div class="card">
+      <collapsible-card class="card">
         <h1>Items</h1>
         <i>These items can have unique effects on some Pokémon</i>
         <div id='items-items'></div>
-      </div>
+      </collapsible-card>
 
-      <div class="card">
+      <collapsible-card class="card">
         <h1>Berries</h1>
         <i>Berries can have a variety of effects on a Pokémon</i>
         <div id='items-berry'></div>
-      </div>
+      </collapsible-card>
 
-      <div class="card">
+      <collapsible-card class="card">
         <h1>Fertilizers</h1>
         <i>Fertilizers can be used on <a href='/farm'>berry plots</a> for varying effects</i>
         <div id='items-fertilizer'></div>
-      </div>
+      </collapsible-card>
 
-      <div class="card">
+      <collapsible-card class="card">
         <h1>Hold Items</h1>
         <i>Let your Pokémon hold an item <a href='/gts'>while trading</a> and something special might happen</i>
         <div id='items-hold'></div>
-      </div>
+      </collapsible-card>
 
-      <div class="card">
+      <collapsible-card class="card">
         <h1>Battle Items</h1>
         <i>Let your Pokémon hold an item <a href='/battle-stadium'>while battling</a> to get an advantage</i>
         <div id='items-battle'></div>
-      </div>
+      </collapsible-card>
 
-      <div class="card">
+      <collapsible-card class="card">
         <h1>Treasure</h1>
         <i>Rare items that can go for a high price at the <a href='/mart'>Mart</a></i>
         <div id='items-treasure'></div>
-      </div>
+      </collapsible-card>
 
-      <div class="card">
+      <collapsible-card class="card">
         <h1>TMs</h1>
         <i>Let your Pokémon learn a new move <a href='/battle-stadium'>while battling</a> to get an advantage</i><br>
         <small><a href$="{{movesFr}}" target="_blank">Request new TM</a></small><br>
         <div id='items-tms'></div>
-      </div>
+      </collapsible-card>
 
-      <div class="card">
+      <collapsible-card class="card">
         <h1>TRs</h1>
         <i>Let your Pokémon use a new move <b>once</b> <a href='/battle-stadium'>while battling</a> to get an advantage</i><br>
         <small><a href$="{{movesFr}}" target="_blank">Request new TR</a></small><br>
         <div id='items-trs'></div>
-      </div>
+      </collapsible-card>
 
-      <div class="card">
+      <collapsible-card class="card">
         <h1>Key Items</h1>
         <i>Items that are key</i>
         <div id='items-key'></div>
-      </div>
+      </collapsible-card>
 
-      <div class="card">
+      <collapsible-card class="card">
         <paper-button raised id="btn-history">See Item History</paper-button>
         <div id="res-history"></div>
-      </div>
+      </collapsible-card>
 
       <pokemon-dialog id="pokemon" hidebutton="true"></pokemon-dialog>
     `;
@@ -175,7 +171,7 @@ class MyBag extends PolymerElement {
         const id = key.replace(/ /g, '-')
         const url = Sprite.item(key)
         htmlOuts[category] += `<div id="item-${key}" class="item" title="${label}">` +
-          `<img id="item-icon-${id}" class="item-icon" src="${url}" alt="${label}" />` +
+          `<sprite-item id="item-icon-${id}" class="item-icon" item="${key}"></sprite-item>` +
           `x${value.toLocaleString()}</div>`;
       } else if (ITEMS[key]) {
         const category = ITEMS[key].category
@@ -183,19 +179,10 @@ class MyBag extends PolymerElement {
         const id = key.replace(/ /g, '-')
         if (!category) continue
         htmlOuts[category] += `<div id="item-${key}" class="item" title="${label}">
-          <img id="item-icon-${id}" class="item-icon" src="#" alt="${label}" />
+          <sprite-item id="item-icon-${id}" class="item-icon" item="${key}"></sprite-item>
           x${value.toLocaleString()} <small>${label} ${description ? `- ${description}` : ''}
           </small>
         </div>`;
-
-        const url = Sprite.item(key)
-        window.requestAnimationFrame(() => {
-          try {
-            this.$[`items-${category}`].querySelector(`#item-icon-${id}`).src = url
-          } catch (e) {
-            console.error(e, key, category)
-          }
-        })
       } else {
         console.warn('You have an item', key, 'that is not a canonical item')
       }
@@ -205,7 +192,7 @@ class MyBag extends PolymerElement {
       if (hiddenItemsFound.includes(key)) {
         const url = Sprite.badge(value.badge)
         htmlOuts.key += `<div id="item-${value.label}" class="item" title="${value.label}">` +
-          `<img id="item-icon-${value.label}" class="item-icon" src="${url}" alt="${value.label}" />` +
+          `<sprite-item id="item-icon-${value.label}" class="item-icon" item="${key}"></sprite-item>` +
           value.label +
           `</div>`;
       }

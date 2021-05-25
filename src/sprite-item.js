@@ -1,0 +1,36 @@
+import { PolymerElement, html } from "@polymer/polymer";
+import './shared-styles.js';
+import { ITEMS } from "./shared/items-list.js";
+import * as Sprite from './shared/sprites'
+
+class SpriteItem extends PolymerElement {
+  static get template() {
+    return html`
+      <style include="shared-styles">
+        img {
+          width: 32px;
+          object-fit: none;
+        }
+      </style>
+
+      <img src$="[[src]]" alt$="[[alt]]" title$="[[alt]]" />
+      `
+  }
+
+  static get properties() {
+    return {
+      item: {
+        type: String,
+        reflectToAttribute: true,
+      }
+    }
+  }
+
+  connectedCallback() {
+    super.connectedCallback()
+    this.src = Sprite.item(this.item)
+    this.alt = ITEMS[this.item].label
+  }
+}
+
+window.customElements.define('sprite-item', SpriteItem);

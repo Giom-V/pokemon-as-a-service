@@ -36,37 +36,9 @@ class PokemonPickerDialog extends PolymerElement {
           display: block;
         }
 
-        /* Need fixed height and width to help with height calculations */
-        .pokemon-badge {
-          height: 40px;
-          width: 40px;
-          cursor: pointer;
-        }
-
-        .pokemon-badge.var0 {
-          background: url('/images/sprites/bgvar0.png');
-        }
-        .pokemon-badge.var1 {
-          background: url('/images/sprites/bgvar1.png');
-        }
-        .pokemon-badge.var2 {
-          background: url('/images/sprites/bgvar2.png');
-        }
-        .pokemon-badge.var3 {
-          background: url('/images/sprites/bgvar3.png');
-        }shared/
-
         .selected {
           outline: solid 1px #555;
           background-color: rgba(0, 0, 0, 0.5)
-        }
-
-        img:hover {
-          background-color: rgba(0, 0, 0, 0.1) !important
-        }
-
-        img:active {
-          background-color: rgba(0, 0, 0, 0.25) !important
         }
 
         paper-dialog {
@@ -126,15 +98,13 @@ class PokemonPickerDialog extends PolymerElement {
             <td id="grid">
               <pagination-container id="pagination">
                 <template is="dom-repeat" items="[[filterPageBadges]]">
-                  <img class$="pokemon-badge var[[item.var]]"
-                    src$="[[item.src]]"
-                    alt$="[[item.title]]"
-                    title$="[[item.title]]"
+                  <sprite-pokemon badge$="[[item.key]]"
+                    class$="pokemon-badge var[[item.var]]"
                     on-tap="handleClick"
                     on-mouseover="handleHover"
                     on-mouseout="handleUnhover"
                     data-key$="[[item.key]]"
-                    data-index$="[[index]]" />
+                    data-index$="[[index]]"></sprite-pokemon>
                 </template>
               </pagination-container>
             </td>
@@ -203,7 +173,7 @@ class PokemonPickerDialog extends PolymerElement {
   }
 
   handleClick(ev) {
-    const img = ev.path[0]
+    const img = ev.path[2]
     if (this.customClick) {
       this.customClick(img.dataset.key)
     }
@@ -237,7 +207,7 @@ class PokemonPickerDialog extends PolymerElement {
   }
 
   handleHover(ev) {
-    const img = ev.path[0]
+    const img = ev.path[2]
     const selection = img.dataset.key
     const pokemon = Pkmn.get(selection)
     this.hoverImg = Sprite.pkmn(selection)

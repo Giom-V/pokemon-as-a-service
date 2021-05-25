@@ -24,21 +24,16 @@ class ItemDialog extends PolymerElement {
         }
 
         .selected {
-            outline: solid 1px #555;
-            background-color: rgba(0, 0, 0, 0.5)
+          outline: solid 1px #555;
+          background-color: rgba(0, 0, 0, 0.5)
         }
 
-        img:hover {
+        sprite-item:hover {
           background-color: rgba(0, 0, 0, 0.1)
         }
 
-        img:active {
+        sprite-item:active {
           background-color: rgba(0, 0, 0, 0.25)
-        }
-
-        img {
-          width: 32px;
-          object-fit: none;
         }
 
         paper-toggle-button {
@@ -56,7 +51,7 @@ class ItemDialog extends PolymerElement {
         }
 
         paper-tabs {
-          background: #efefef;
+          background: var(--plane-bg);
           height: 36px;
         }
 
@@ -90,11 +85,11 @@ class ItemDialog extends PolymerElement {
           </paper-tabs>
           <div id="bag-list">
             <template is="dom-repeat" items="[[filterBag]]">
-              <img src$="[[item.src]]" alt$="[[item.title]]" title$="[[item.title]]"
+              <sprite-item item$="[[item.key]]"
                 on-tap="handleClick"
                 on-mouseover="handleHover"
                 on-mouseout="handleUnhover"
-                data-key$="[[item.key]]" />
+                data-key$="[[item.key]]"></sprite-item>
             </template>
           </div>
         </div>
