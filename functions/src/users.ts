@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from './shared/badge';
 import { getDayCareHistory } from './day-care';
-import { UserDoc } from './db-types';
+import { Users } from './db-types';
 import { POKEDOLL, SHINY_CHARM, POKEDEX_QUESTS, PokedexQuest } from './shared/quests';
 import { genAdventureLog, ItemEntry } from './items';
 import { Globe } from './shared/locations-list';
@@ -12,9 +12,9 @@ import * as A from './adventure-log';
 const db = admin.firestore()
 require("firebase-functions/lib/logger/compat") // Log compat
 
-export const create_user = functions.https.onCall(async (_, context) => {
-  const userId = context.auth.uid
-  const email = context.auth.token.email
+export const create_user = functions.auth.user().onCreate(async (user) => {
+  const userId = user.uid
+  const email = user.email
 
   if (!email || !email.includes('@google.com')) {
     console.error(`User ${userId} is trying to create an account with ${email}.`)
@@ -62,7 +62,7 @@ export const create_user = functions.https.onCall(async (_, context) => {
       disableRealtime: false,
       disableSyncTeams: false,
     }
-  } as UserDoc
+  } as Users.Doc
   await usersRef.set(defaultUser)
 
   return {
@@ -445,7 +445,7 @@ export const user_location = functions.https.onCall(async (data, context) => {
       `I don't know where ${location} is. Did you find it on a map?`)
   }
   const user = await db.collection('users').doc(userId).get()
-  const {hiddenItemsFound} = user.data() as UserDoc
+  const {hiddenItemsFound} = user.data() as Users.Doc
   if (!hiddenItemsFound.includes(POKEDOLL)) {
     throw new functions.https.HttpsError('failed-precondition',
       'You have no way to travel! Perhaps you should find a transit pass.')
