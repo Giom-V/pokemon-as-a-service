@@ -743,7 +743,8 @@ export const Movepool: Movepool = {
       if (!inAir) {
         move.power = 0
         move.accuracy = Infinity
-        return newLog()
+        return APPLY_TEMP_STATUS(caster, StatusMap.Bouncing,
+          `${caster.species} jumped to the skies`)
       }
       removeCondition(caster, 'Bouncing') // Reset
       return {
@@ -752,8 +753,7 @@ export const Movepool: Movepool = {
     },
     onAfterMove: ({caster}) => {
       if (!getCondition(caster, 'Bouncing')) {
-        return APPLY_TEMP_STATUS(caster, StatusMap.Bouncing,
-          `${caster.species} jumped to the skies`)
+        
       }
       return newLog()
     },
@@ -1277,7 +1277,8 @@ export const Movepool: Movepool = {
       if (!underground) {
         move.power = 0
         move.accuracy = Infinity
-        return newLog()
+        return APPLY_TEMP_STATUS(caster, StatusMap.Underground,
+          `${caster.species} burrowed a hole into the earth`)
       }
       removeCondition(caster, 'Underground')
       return {
@@ -1286,8 +1287,7 @@ export const Movepool: Movepool = {
     },
     onAfterMove: ({caster}) => {
       if (!getCondition(caster, 'Underground')) {
-        return APPLY_TEMP_STATUS(caster, StatusMap.Underground,
-          `${caster.species} burrowed a hole into the earth`)
+        
       }
       return newLog()
     },
@@ -1328,7 +1328,8 @@ export const Movepool: Movepool = {
       if (!dive) {
         move.power = 0
         move.accuracy = Infinity
-        return newLog()
+        return APPLY_TEMP_STATUS(caster, StatusMap.Underwater,
+          `${caster.species} dove into the water`)
       }
       removeCondition(caster, 'Underwater') // Reset
       return {
@@ -1337,8 +1338,7 @@ export const Movepool: Movepool = {
     },
     onAfterMove: ({caster}) => {
       if (!getCondition(caster, 'Underwater')) {
-        return APPLY_TEMP_STATUS(caster, StatusMap.Underwater,
-          `${caster.species} dove into the water`)
+        
       }
       return newLog()
     },
@@ -2024,7 +2024,8 @@ export const Movepool: Movepool = {
       if (!inAir) {
         move.power = 0
         move.accuracy = Infinity
-        return newLog()
+        return APPLY_TEMP_STATUS(caster, StatusMap.InAir,
+          `${caster.species} flew to the skies`)
       }
       removeCondition(caster, 'InAir') // Reset
       return {
@@ -2033,8 +2034,7 @@ export const Movepool: Movepool = {
     },
     onAfterMove: ({caster}) => {
       if (!getCondition(caster, 'InAir')) {
-        return APPLY_TEMP_STATUS(caster, StatusMap.InAir,
-          `${caster.species} flew to the skies`)
+        
       }
       return newLog()
     },
