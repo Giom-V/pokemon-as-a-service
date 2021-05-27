@@ -682,16 +682,18 @@ export async function performIteratively(callback: IterativeCallback) {
     // Update token
     lastDoc = querySnapshot.docs[querySnapshot.docs.length-1];
 
-    querySnapshot.forEach((doc) => {
+    for (let i = 0; i < querySnapshot.size; i++) {
+      const doc = querySnapshot.docs[i]
       // console.log(doc.id);
       if (doc.id.indexOf('npc') > -1) {
           // This is a virtual user, mostly used for testing and GTS
           return;
       }
-      callback(doc.data() as Users.Doc, doc.ref)
+      await callback(doc.data() as Users.Doc, doc.ref)
+    }
 
-      if (querySnapshot.docs.length < LIMIT) {
-        break // Exit loop once we've iterated through everyone
-      }
+    if (querySnapshot.docs.length < LIMIT) {
+      break // Exit loop once we've iterated through everyone
+    }
   }
 }
