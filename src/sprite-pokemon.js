@@ -35,10 +35,10 @@ class SpritePokemon extends PolymerElement {
         }
       </style>
 
-      <img src$="[[src]]"
-        class$="var[[var]]"
-        alt$="[[alt]]"
-        title$="[[alt]]" />
+      <img src$="{{src}}"
+        class$="var{{var}}"
+        alt$="{{alt}}"
+        title$="{{alt}}" />
       `
   }
 
@@ -47,16 +47,21 @@ class SpritePokemon extends PolymerElement {
       badge: {
         type: String,
         reflectToAttribute: true,
+        observer: '_spriteChanged',
       }
     }
   }
 
+  _spriteChanged(newv, oldv) {
+    this.src = Sprite.pkmn(newv)
+    this.alt = Badge.toLabel(newv)
+    const pkmnBadge = Badge.toBadge(newv)
+    this.var = pkmnBadge.variant
+  }
+
   connectedCallback() {
     super.connectedCallback()
-    this.src = Sprite.pkmn(this.badge)
-    this.alt = Badge.toLabel(this.badge)
-    const pkmnBadge = Badge.toBadge(this.badge)
-    this.var = pkmnBadge.variant
+    this._spriteChanged(this.badge, undefined)
   }
 }
 

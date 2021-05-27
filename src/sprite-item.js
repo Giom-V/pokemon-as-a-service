@@ -13,7 +13,7 @@ class SpriteItem extends PolymerElement {
         }
       </style>
 
-      <img src$="[[src]]" alt$="[[alt]]" title$="[[alt]]" />
+      <img src$="{{src}}" alt$="{{alt}}" title$="{{alt}}" />
       `
   }
 
@@ -22,14 +22,19 @@ class SpriteItem extends PolymerElement {
       item: {
         type: String,
         reflectToAttribute: true,
+        observer: '_spriteChanged',
       }
     }
   }
 
+  _spriteChanged(newv, oldv) {
+    this.src = Sprite.item(newv)
+    this.alt = ITEMS[newv].label
+  }
+
   connectedCallback() {
     super.connectedCallback()
-    this.src = Sprite.item(this.item)
-    this.alt = ITEMS[this.item].label
+    this._spriteChanged(this.item, undefined)
   }
 }
 
