@@ -292,7 +292,7 @@ export function getEggMoveVariation(mother: string, father: string, baby: string
     }
     return undefined
   })()
-  if (variation === undefined) {
+  if (variation === undefined || variation === 0) {
     return undefined
   }
   // This baby is going to be a variation

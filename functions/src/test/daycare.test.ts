@@ -124,6 +124,11 @@ test('generateEgg', t => {
   const snorunt = Pokemon(P.Snorunt, {})
   const babyBadge3 = Badge.toBadge(generateEgg(snorunt, snorunt, 'MOTHER-LIKE', {itemConsumed: false}))
   t.true(['male', 'female'].includes(babyBadge3.gender))
+
+  const butterfree0 = Pokemon(P.Butterfree, {var: 0})
+  const venonat1 = Pokemon(P.Venonat, {var: 1})
+  const babyBadge4 = Badge.toBadge(generateEgg(butterfree0, venonat1, 'MOTHER-LIKE', {itemConsumed: false}))
+  t.is(babyBadge4.variant, undefined)
 })
 
 test('Happiny through Incense', t => {
