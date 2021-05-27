@@ -100,3 +100,26 @@ test('AddIf', t => {
   t.deepEqual(addIf(P.Pidgey, {others: [true]}, p), [P.Pidgey, P.Pidgey])
   t.deepEqual(addIf(P.Pidgey, {other: true, count: 3}, p), [P.Pidgey, P.Pidgey, P.Pidgey])
 })
+
+test('Unova', t => {
+  const userDoc: UserDoc = {
+    currentBadges: [],
+    eggs: [],
+    hiddenItemsFound: [],
+    items: {
+      darkstone: 1
+    },
+    lastPokeball: 0,
+    ldap: 'nobody',
+    battleBoxRecord: [],
+    battleStadiumRecord: [],
+  }
+  const location = Globe['US-BLD'] // Boulder is Mountainous
+  const p = {user: userDoc as Users.Doc, location}
+  // Unova
+  const darkstone = userDoc.items.darkstone > 0
+  const lightstone = userDoc.items.lightstone > 0
+  const haveStone = darkstone || lightstone
+
+  t.deepEqual(addIf(P.Snivy, {other: haveStone}, p), [P.Snivy, P.Snivy])
+})

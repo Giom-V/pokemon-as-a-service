@@ -225,4 +225,9 @@ export const Questions: RadioQuestion[] = [{
   question: 'The Old Gateau will treat any status condition when eaten, just like what other item?',
   options: ['Pewter Crunchies', 'Oran Berry', 'Shell Bell'],
   answer: 'Pewter Crunchies',
+}, {
+  id: 'gen5.philosophy',
+  question: 'What is the best way to live in the world?',
+  options: ['Pursuit of ideals', 'Pursuit of truth'],
+  answer: 'Neither', // NEED TO HANDLE
 }]

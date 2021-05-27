@@ -1389,6 +1389,46 @@ const ITEMS_TMS: ItemList = {
     buy: 0, sell: 15,
     battle: true, daycare: false,
   },
+  [TX('tm', 'Sludge Wave')]: {
+    label: 'TM-051 Sludge Wave', category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Chip Away')]: {
+    label: 'TM-052 Chip Away', category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Steamroller')]: {
+    label: 'TM-053 Steamroller', category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Electroweb')]: {
+    label: 'TM-054 Electroweb', category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Bulldoze')]: {
+    label: 'TM-055 Bulldoze', category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
+  // [TX('tm', 'Sky Drop')]: {
+  //   label: 'TM-056 Sky Drop', category: 'tms',
+  //   buy: 0, sell: 15,
+  //   battle: true, daycare: false,
+  // },
+  [TX('tm', 'Frost Breath')]: {
+    label: 'TM-057 Frost Breath', category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Dual Chop')]: {
+    label: 'TM-058 Dual Chop', category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
   [TX('tm', 'Petal Blizzard')]: {
     label: 'TM-059 Petal Blizzard',
     category: 'tms',
@@ -1469,7 +1509,37 @@ const ITEMS_TMS: ItemList = {
     buy: 20, sell: 10,
     battle: true, daycare: false,
   },
-  // TM-Weather Ball
+  [TX('tm', 'Weather Ball')]: {
+    label: 'TM-094 Weather Ball',
+    category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
+  // [TX('tm', 'Fire Spin')]: {
+  //   label: 'TM-095 Fire Spin',
+  //   category: 'tms',
+  //   buy: 0, sell: 15,
+  //   battle: true, daycare: false,
+  // },
+  // [TX('tm', 'Sand Tomb')]: {
+  //   label: 'TM-096 Sand Tomb',
+  //   category: 'tms',
+  //   buy: 0, sell: 15,
+  //   battle: true, daycare: false,
+  // },
+  // TODO TM-097
+  [TX('tm', 'Relic Song')]: {
+    label: 'TM-098 Relic Song',
+    category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
+  [TX('tm', 'Secret Sword')]: {
+    label: 'TM-099 Secret Sword',
+    category: 'tms',
+    buy: 0, sell: 15,
+    battle: true, daycare: false,
+  },
 }
 
 const ITEMS_TRS: ItemList = {
@@ -1827,17 +1897,138 @@ const ITEMS_TRS: ItemList = {
     buy: 10, sell: 5,
     battle: true, daycare: false,
   },
-  // 'tr-Endure': {
-  //   label: 'TR-0XX Endure',
+  // [TX('tr', 'Attract')]: {
+  //   label: 'TR-058 Attract',
   //   category: 'trs',
-  //   buy: 16, sell: 8,
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
   // },
-  // 'tr-Imprison': {
-  //   label: 'TR-028 Imprison',
+  // [TX('tr', 'Captivate')]: {
+  //   label: 'TR-059 Captivate',
   //   category: 'trs',
-  //   buy: 16, sell: 8,
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
   // },
-  // tr-Mist
+  // [TX('tr', 'Substitute')]: {
+  //   label: 'TR-060 Substitute',
+  //   category: 'trs',
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  // [TX('tr', 'Leech Seed')]: {
+  //   label: 'TR-061 Leech Seed',
+  //   category: 'trs',
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  [TX('tr', 'Hone Claws')]: {
+    label: 'TR-062 Hone Claws',
+    category: 'trs',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
+  // [TX('tr', 'Wide Guard')]: {
+  //   label: 'TR-063 Wide Guard',
+  //   category: 'trs',
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  // [TX('tr', 'Quick Guard')]: {
+  //   label: 'TR-064 Quick Guard',
+  //   category: 'trs',
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  // [TX('tr', 'Power Split')]: {
+  //   label: 'TR-065 Power Split',
+  //   category: 'trs',
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  // [TX('tr', 'Guard Split')]: {
+  //   label: 'TR-066 Guard Split',
+  //   category: 'trs',
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  // [TX('tr', 'Wonder Room')]: {
+  //   label: 'TR-067 Wonder Room',
+  //   category: 'trs',
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  // [TX('tr', 'Magic Room')]: {
+  //   label: 'TR-068 Magic Room',
+  //   category: 'trs',
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  [TX('tr', 'Soak')]: {
+    label: 'TR-069 Soak',
+    category: 'trs',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Coil')]: {
+    label: 'TR-070 Coil',
+    category: 'trs',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Shell Smash')]: {
+    label: 'TR-071 Shell Smash',
+    category: 'trs',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Shift Gear')]: {
+    label: 'TR-072 Shift Gear',
+    category: 'trs',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Work Up')]: {
+    label: 'TR-073 Work Up',
+    category: 'trs',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Cotton Guard')]: {
+    label: 'TR-074 Cotton Guard',
+    category: 'trs',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Autotomize')]: {
+    label: 'TR-075 Autotomize',
+    category: 'trs',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
+  [TX('tr', 'Telekinesis')]: {
+    label: 'TR-076 Telekinesis',
+    category: 'trs',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
+  // [TX('tr', 'Imprison')]: {
+  //   label: 'TR-077 Imprison',
+  //   category: 'trs',
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  // [TX('tr', 'Endure')]: {
+  //   label: 'TR-078 Endure',
+  //   category: 'trs',
+  //   buy: 0, sell: 5,
+  //   battle: true, daycare: false,
+  // },
+  [TX('tr', 'Mist')]: {
+    label: 'TR-079 Mist',
+    category: 'trs',
+    buy: 0, sell: 5,
+    battle: true, daycare: false,
+  },
 }
 
 const ITEMS_KEY: ItemList = {
@@ -1889,7 +2080,19 @@ const ITEMS_KEY: ItemList = {
     battle: false, daycare: false,
     buy: 0, sell: 1,
     functional: true,
-  } 
+  },
+  darkstone: {
+    label: 'Dark Stone', category: 'key',
+    description: 'A dark stone.',
+    battle: false, daycare: false, buy: 0, sell: 1,
+    functional: false,
+  },
+  lightstone: {
+    label: 'Light Stone', category: 'key',
+    description: 'A light stone.',
+    battle: false, daycare: false, buy: 0, sell: 1,
+    functional: false,
+  }
 }
 
 export const ITEMS: ItemList = {

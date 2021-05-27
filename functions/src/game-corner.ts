@@ -353,6 +353,44 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
       }
     }
     console.log(`User selected ${answer} and the real answer is ${docData.answer}`)
+
+    if (docData.id === 'gen5.philosophy') {
+      // Duplicate of logic below
+      // Of course, neither answer is 'really' correct.
+      const prize = (() => {
+        if (docData.answer === 'Pursuit of ideals') {
+          return 'darkstone'
+        }
+        return 'lightstone'
+      })()
+      awardItem(user, prize)
+      try {
+        await t.update(userRef.ref, { items, hiddenItemsFound })
+      } catch (e) {
+        console.error(`Cannot give prize to ${userId}`, e)
+      }
+      try {
+        const doc = await db.collection('radioQuiz').doc(question).get()
+        if (doc.exists) {
+          await doc.ref.update({ correct: doc.data().correct + 1 })
+        } else {
+          await doc.ref.set({ correct: 1 })
+        }
+      } catch (e) {
+        console.error('Cannot update quiz correctness', e)
+      }
+  
+      const label = ITEMS[prize] ? ITEMS[prize].label : prize
+      if (!ITEMS[prize]) {
+        console.error(`Prize ${prize} is not a canonical prize`)
+      }
+      return {
+        prize,
+        html: `${Sprite.img(Sprite.item(prize as ItemId))}<br>` +
+          `Correct! Here is a <strong>${label}</strong>. I hope to see you play again next week.`
+      }
+    }
+
     if (answer === docData.answer) {
       // Mark hidden item
       hiddenItemsFound.push(hiddenItem)

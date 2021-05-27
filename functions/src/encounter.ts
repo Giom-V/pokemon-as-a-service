@@ -8,8 +8,9 @@ import { kanto } from './shared/pokemon/kanto'
 import { johto } from './shared/pokemon/johto'
 import { hoenn } from './shared/pokemon/hoenn'
 import { sinnoh } from './shared/pokemon/sinnoh'
+import { unova } from './shared/pokemon/unova'
 import { PokemonData } from './shared/pokemon/types'
-import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE } from './shared/quests'
+import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT } from './shared/quests'
 import { SHINY_LIST } from './shared/shiny'
 import { ItemId } from './shared/type-item'
 import { BadgeId } from './shared/type-pokemon'
@@ -24,6 +25,7 @@ function fromDatabase(gift: ItemId) {
     ...fromRegion(johto, gift),
     ...fromRegion(hoenn, gift),
     ...fromRegion(sinnoh, gift),
+    ...fromRegion(unova, gift),
   ]
 }
 
@@ -107,16 +109,8 @@ export const bugcatchingContest = () => {
   return now.getDay() === 2 || now.getDay() === 4
 }
 
-const enableGsc = (user: UserDoc) => {
-  return user.hiddenItemsFound.includes(CATCH_CHARM_RBY)
-}
-
 const enableRse = (user: UserDoc) => {
   return user.hiddenItemsFound.includes(CATCH_CHARM_GSC)
-}
-
-const enableDppt = (user: UserDoc) => {
-  return user.hiddenItemsFound.includes(CATCH_CHARM_RSE)
 }
 
 interface EncounterRule {
@@ -124,7 +118,7 @@ interface EncounterRule {
    * Need a catch charm
    */
   gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
-    'vJHZReab8dpsCgz6ixJy'
+    'vJHZReab8dpsCgz6ixJy' | 'drIVxbAeXnuVuWCYWTf5'
   /**
    * Weather effect that is required
    */
@@ -297,6 +291,7 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
   list.push(...addIf(Pokemon(P.Burmy, {form: 'plant'}), {gate: CATCH_CHARM_RSE, terrain: 'Rural'}, p))
   list.push(...addIf(Pokemon(P.Burmy, {form: 'sandy'}), {gate: CATCH_CHARM_RSE, terrain: 'Tropical'}, p))
   list.push(...addIf(Pokemon(P.Burmy, {form: 'trash'}), {gate: CATCH_CHARM_RSE, terrain: 'Urban'}, p))
+  list.push(...addIf(P.Combee, {gate: CATCH_CHARM_RSE, weather: 'Sunny'}, p))
   list.push(...addIf(P.Buizel, {gate: CATCH_CHARM_RSE, terrain: 'Bay'}, p))
   list.push(...addIf(P.Buizel, {gate: CATCH_CHARM_RSE, terrain: 'Beach'}, p))
   list.push(...addIf(P.Cherubi, {gate: CATCH_CHARM_RSE, weather: 'Heat Wave'}, p))
@@ -304,6 +299,14 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
   list.push(...addIf(P.Glameow, {gate: CATCH_CHARM_RSE, terrain: 'Urban'}, p))
   list.push(...addIf(P.Stunky, {gate: CATCH_CHARM_RSE, weather: 'Fog'}, p))
   list.push(...addIf(P.Hippopotas, {gate: CATCH_CHARM_RSE, terrain: 'Desert'}, p))
+
+  // Unova
+  const darkstone = user.items.darkstone > 0
+  const lightstone = user.items.lightstone > 0
+  const haveStone = darkstone || lightstone
+  list.push(...addIf(P.Snivy, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
+  list.push(...addIf(P.Tepig, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
+  list.push(...addIf(P.Oshawott, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
 
   return {
     shinyMultipler: 1,
@@ -464,8 +467,17 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
   list.push(...addIf(P.Lumineon, {gate: CATCH_CHARM_RSE, region: 'Mediterranean'}, p))
   list.push(...addIf(P.Snover, {gate: CATCH_CHARM_RSE, weather: 'Snow'}, p))
 
+  // Unova
+  const darkstone = user.items.darkstone > 0
+  const lightstone = user.items.lightstone > 0
+  const haveStone = darkstone || lightstone
+  list.push(...addIf(P.Servine, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
+  list.push(...addIf(P.Pignite, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
+  list.push(...addIf(P.Dewott, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
+
   return {
     shinyMultipler: 1,
+
     list,
     guaranteedItem: nop
   }
@@ -578,6 +590,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
   list.push(...addIf(P.Torterra, {gate: CATCH_CHARM_RSE, other: location.mossyRock === true}, p))
   list.push(...addIf(P.Infernape, {gate: CATCH_CHARM_RSE, other: location.magneticField === true}, p))
   list.push(...addIf(P.Empoleon, {gate: CATCH_CHARM_RSE, other: location.icyRock === true}, p))
+  list.push(...addIf(P.Staraptor, {gate: CATCH_CHARM_RSE, weather: 'Cloudy'}, p))
   list.push(...addIf(P.Luxray, {gate: CATCH_CHARM_RSE, weather: 'Thunderstorm'}, p))
   list.push(...addIf(Pokemon(P.Cherrim, {form: 'overcast'}), {gate: CATCH_CHARM_RSE, weather: 'Cloudy'}, p))
   list.push(...addIf(Pokemon(P.Cherrim, {form: 'sunshine'}), {gate: CATCH_CHARM_RSE, weather: 'Heat Wave'}, p))
@@ -591,6 +604,14 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
   list.push(...addIf(P.Abomasnow, {gate: CATCH_CHARM_RSE, weather: 'Diamond Dust'}, p))
   list.push(...addIf(P.Abomasnow, {gate: CATCH_CHARM_RSE, weather: 'Snow'}, p))
   list.push(...addIf(P.Rotom, {gate: CATCH_CHARM_RSE, weather: 'Thunderstorm', terrain: 'Urban', other: time === 'Night'}, p))
+
+  // Unova
+  const darkstone = user.items.darkstone > 0
+  const lightstone = user.items.lightstone > 0
+  const haveStone = darkstone || lightstone
+  list.push(...addIf(P.Serperior, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
+  list.push(...addIf(P.Emboar, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
+  list.push(...addIf(P.Samurott, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
 
   return {
     shinyMultipler: 1,
@@ -1381,7 +1402,7 @@ export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
   [P.Munchlax]: 'leftovers',
   // [P.Weavile]: 'gripclaw',
   [P.Rotom]: 'brokenlight',
-  // [P.Shaymin]: 'lum',
+  [P.Shaymin]: 'lum',
 }
 
 export const SHINY_RATE = (hiddenItemsFound: string[]) => {
