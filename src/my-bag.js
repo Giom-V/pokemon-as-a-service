@@ -37,79 +37,95 @@ class MyBag extends PolymerElement {
           object-fit: none;
         }
 
-        .card i {
+        collapsible-card i {
           font-size: small;
         }
       </style>
 
-      <div class="card">
+      <collapsible-card>
         <h1>Bag</h1>
         <p>Your items are here, split into several pockets.</p>
-      </div>
+      </collapsible-card>
 
-      <collapsible-card class="card">
+      <collapsible-card>
         <h1>Poké Balls</h1>
         <i>Use Poké Balls <a href='/encounters'>to catch Pokémon</a></i>
         <div id='items-balls'></div>
       </collapsible-card>
 
-      <collapsible-card class="card">
+      <collapsible-card>
         <h1>Items</h1>
         <i>These items can have unique effects on some Pokémon</i>
         <div id='items-items'></div>
       </collapsible-card>
 
-      <collapsible-card class="card">
+      <collapsible-card>
         <h1>Berries</h1>
         <i>Berries can have a variety of effects on a Pokémon</i>
         <div id='items-berry'></div>
       </collapsible-card>
 
-      <collapsible-card class="card">
+      <collapsible-card>
         <h1>Fertilizers</h1>
-        <i>Fertilizers can be used on <a href='/farm'>berry plots</a> for varying effects</i>
+        <i>Fertilizers can be used on
+          <a href='/farm'>berry plots</a> for varying effects
+        </i>
         <div id='items-fertilizer'></div>
       </collapsible-card>
 
-      <collapsible-card class="card">
+      <collapsible-card>
         <h1>Hold Items</h1>
-        <i>Let your Pokémon hold an item <a href='/gts'>while trading</a> and something special might happen</i>
+        <i>Let your Pokémon hold an item
+          <a href='/gts'>while trading</a> and something special might happen
+        </i>
         <div id='items-hold'></div>
       </collapsible-card>
 
-      <collapsible-card class="card">
+      <collapsible-card>
         <h1>Battle Items</h1>
-        <i>Let your Pokémon hold an item <a href='/battle-stadium'>while battling</a> to get an advantage</i>
+        <i>Let your Pokémon hold an item
+          <a href='/battle-stadium'>while battling</a> to get an advantage
+        </i>
         <div id='items-battle'></div>
       </collapsible-card>
 
-      <collapsible-card class="card">
+      <collapsible-card>
         <h1>Treasure</h1>
-        <i>Rare items that can go for a high price at the <a href='/mart'>Mart</a></i>
+        <i>Rare items that can go for a high price at the
+          <a href='/mart'>Mart</a>
+        </i>
         <div id='items-treasure'></div>
       </collapsible-card>
 
-      <collapsible-card class="card">
+      <collapsible-card>
         <h1>TMs</h1>
-        <i>Let your Pokémon learn a new move <a href='/battle-stadium'>while battling</a> to get an advantage</i><br>
-        <small><a href$="{{movesFr}}" target="_blank">Request new TM</a></small><br>
+        <i>Let your Pokémon learn a new move
+          <a href='/battle-stadium'>while battling</a> to get an advantage
+        </i>
+        <br>
+        <small><a href$="{{movesFr}}" target="_blank">Request new TM</a></small>
+        <br>
         <div id='items-tms'></div>
       </collapsible-card>
 
-      <collapsible-card class="card">
+      <collapsible-card>
         <h1>TRs</h1>
-        <i>Let your Pokémon use a new move <b>once</b> <a href='/battle-stadium'>while battling</a> to get an advantage</i><br>
-        <small><a href$="{{movesFr}}" target="_blank">Request new TR</a></small><br>
+        <i>Let your Pokémon use a new move <b>once</b>
+          <a href='/battle-stadium'>while battling</a> to get an advantage
+        </i>
+        <br>
+        <small><a href$="{{movesFr}}" target="_blank">Request new TR</a></small>
+        <br>
         <div id='items-trs'></div>
       </collapsible-card>
 
-      <collapsible-card class="card">
+      <collapsible-card>
         <h1>Key Items</h1>
         <i>Items that are key</i>
         <div id='items-key'></div>
       </collapsible-card>
 
-      <collapsible-card class="card">
+      <collapsible-card>
         <paper-button raised id="btn-history">See Item History</paper-button>
         <div id="res-history"></div>
       </collapsible-card>
