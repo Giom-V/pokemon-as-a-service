@@ -187,12 +187,16 @@ class ItemDialog extends PolymerElement {
   }
 
   handleHover(ev) {
-    const img = ev.path[0]
+    const img = ev.path[2]
     const selection = img.dataset.key
     this.hoverImg = Sprite.item(selection)
-    this.hoverName = ITEMS[selection].label
-    this.hoverDescription = ITEMS[selection].description
     this.hoverCount = this.items[selection]
+    if (ITEMS[selection]) {
+      this.hoverName = ITEMS[selection].label
+      this.hoverDescription = ITEMS[selection].description
+    } else {
+      console.warn(`Cannot get info on ${selection}`)
+    }
   }
 
   handleUnhover(ev) {
