@@ -414,19 +414,13 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
   }
 }
 
-interface RadioQuestion {
-  question: string,
-  answer: string,
-  options: string[]
-}
-
 const foundHiddenItem = async (userId: string, hiddenItem: string) => {
   console.log('Found hidden item', hiddenItem)
   // Check if the user has already gotten this Pokémon
   const userRef = db.collection('users').doc(userId)
   return await db.runTransaction(async (t) => {
     const user = await t.get(userRef)
-    const {hiddenItemsFound} = user.data()
+    const {hiddenItemsFound, items} = user.data()
 
     if (hiddenItemsFound.includes(hiddenItem)) {
       throw new functions.https.HttpsError('already-exists', 'There is nothing else here.')
@@ -439,7 +433,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
       } else if (haircutBrosArray().includes(hiddenItem)) {
         return await runHaircutShop(t, user, hiddenItem)
       } else if (radioQuizHiddenIds().includes(hiddenItem)) {
-        return await runRadioQuiz(hiddenItem)
+        return await runRadioQuiz(hiddenItem, items)
       }
       await t.update(userRef, {
         hiddenItemsFound
@@ -541,10 +535,17 @@ async function runHaircutShop(t: FirebaseFirestore.Transaction,
   }
 }
 
-async function runRadioQuiz(hiddenItem: string) {
-  const radioQuestions = Object.keys(Questions)
-  const questionId = Utils.randomItem(radioQuestions)
-  const question = Questions[questionId]
+async function runRadioQuiz(hiddenItem: string, items: Record<ItemId, number>) {
+  let question;
+  if (!('darkstone' in items) || items.darkstone < 1) {
+    question = Questions.filter(q => q.id === 'gen5.philosophy')
+  } else if (!('lightstone' in items) || items.lightstone < 1) {
+    question = Questions.filter(q => q.id === 'gen5.philosophy')
+  } else {
+    const radioQuestions = Object.keys(Questions)
+    const questionId = Utils.randomItem(radioQuestions)
+    question = Questions[questionId]
+  }
 
   return {
     id: question.id,
