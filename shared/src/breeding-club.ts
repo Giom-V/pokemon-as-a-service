@@ -10,7 +10,7 @@ import * as P from './type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced = [
-  P.Shellos,
+  P.Riolu,
 ]
 
 /**
@@ -18,6 +18,5 @@ export const babyProduced = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents = [
-  Pokemon(P.Gastrodon, {var: 1, form: 'eastsea'}),
-  Pokemon(P.Gastrodon, {var: 1, form: 'westsea'}),
+  Pokemon(P.Lucario, {var: 1}),
 ]
