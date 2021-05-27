@@ -1344,10 +1344,13 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
     battleSnapshot.forEach((doc) => {
       const {species, result, userId} = doc.data() as BattleStadiumDoc
       species.forEach(specie => {
+        const respecieBadge = Badge.toBadge(specie)
+        respecieBadge.shiny = false // Ignore shiny
+        const respecie = Badge.toString(respecieBadge)
         if (usage.has(specie)) {
-          usage.set(specie, usage.get(specie) + 1)
+          usage.set(specie, usage.get(respecie) + 1)
         } else {
-          usage.set(specie, 1)
+          usage.set(respecie, 1)
         }
       })
       if (result === RESULT_PLAYER_VICTORY) {
