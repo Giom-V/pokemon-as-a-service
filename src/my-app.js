@@ -64,7 +64,7 @@ class MyApp extends PolymerElement {
           --paper-toggle-color: inherit;
           --h1-color: #212121;
           --input-bg: inherit;
-          --plane-bg: #ccc;
+          --plane-bg: #efefef;
           --link-color: inherit;
 
           display: block;

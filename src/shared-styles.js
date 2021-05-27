@@ -52,7 +52,7 @@ $_documentContainer.innerHTML = `<dom-module id="shared-styles">
         background-color: #999;
       }
 
-      a, a.visited {
+      a, a:visited {
         color: var(--link-color);
       }
 

@@ -19,20 +19,25 @@ class CollapsibleCard extends PolymerElement {
           min-height: 14px;
         }
 
-        /*
-        slot[aria-expanded] {
-          display: initial;
-        }
-
-        slot:not([aria-expanded]) {
+        button[aria-expanded="false"] ~ slot[name="content"] {
           display: none;
         }
-        */
+
+        button[aria-expanded="true"]::before {
+          content: "▲";
+          color: var(--text-primary-color);
+        }
+        
+        button[aria-expanded="false"]::before {
+          content: "▼";
+          color: var(--text-primary-color);
+        }
       </style>
 
       <div class="card">
-        <button id="cardToggle" aria-label="Toggle expanded card">▲</button>
-        <slot id="slot"></slot>
+        <button id="cardToggle" aria-controls="content" aria-label="Hide card">
+        </button>
+        <slot id="slot" name="content"></slot>
       </div>
       `
   }
@@ -43,17 +48,11 @@ class CollapsibleCard extends PolymerElement {
     this.$.cardToggle.onclick = () => {
       this.collapsed = !this.collapsed
       if (this.collapsed) {
-        this.$.slot.style.display = 'none'
-        
-        this.$.cardToggle.innerText = '▼'
         this.$.cardToggle.setAttribute('aria-label', 'Show card')
-        this.$.slot.setAttribute('aria-expanded', false)
+        this.$.cardToggle.setAttribute('aria-expanded', false)
       } else {
-        this.$.slot.style.display = 'initial'
-        
-        this.$.cardToggle.innerText = '▲'
         this.$.cardToggle.setAttribute('aria-label', 'Hide card')
-        this.$.slot.setAttribute('aria-expanded', true)
+        this.$.cardToggle.setAttribute('aria-expanded', true)
       }
     }
   }

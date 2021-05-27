@@ -114,15 +114,41 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         line-height: 1.5;
         min-height: 100vh;
         background-color: #eeeeee;
+        --app-red-stats: #fdd;
+        --type-bug: #7CB342;
+        --type-grass: #4CAF50;
+        --type-fire: #f44336;
+        --type-flying: #607B8B;
+        --type-ghost: #673AB7;
+        --type-ice: #00BCD4;
+        --type-water: #2196f3;
+        --type-fighting: #795548;
+        --type-rock: #3E2723;
+        --type-electric: #FF9800;
+        --type-fairy: #E91E63;
+        --type-psychic: #9C27B0;
+        --type-dark: #424242;
+        --type-dragon: #3F51B5;
+        --type-ground: #5D4037;
+        --type-normal: #546e7a;
+        --type-poison: #7B1FA2;
+        --type-steel: #616161;
       }
 
       body.dark {
         background-color: #333;
         --primary-background-color: #555;
         --primary-text-color: #ccc;
+        --app-red-stats: #b71c1c;
+        --type-fighting: #a1887f;
+        --type-poison: #EA80FC;
+        --type-rock: #A1887F;
+        --type-normal: #ccc;
+        --type-dark: #BDBDBD;
+        --type-psychic: #E040FB;
       }
 
-      body.dark a.visited, body.dark a {
+      body.dark a:visited, body.dark a {
         color: #03A9F4;
       }
 
@@ -182,47 +208,71 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       }
 
       .bug {
-        border-color: #7CB342 !important;
+        border-color: var(--type-bug) !important;
       }
 
       .grass {
-        border-color: green !important;
+        border-color: var(--type-grass) !important;
       }
 
       .fire {
-        border-color: red !important;
+        border-color: var(--type-fire) !important;
       }
 
       .flying {
-        border-color: #607D8B !important;
+        border-color: var(--type-flying) !important;
       }
 
       .ghost {
-        border-color: #673AB7 !important;
+        border-color: var(--type-ghost) !important;
       }
 
       .ice {
-        border-color: #00BCD4 !important;
+        border-color: var(--type-ice) !important;
       }
 
       .water {
-        border-color: blue !important;
+        border-color: var(--type-water) !important;
       }
 
       .rock {
-        border-color: #795548 !important
+        border-color: var(--type-rock) !important
       }
 
       .electric {
-        border-color: orange !important
+        border-color: var(--type-electric) !important
       }
 
       .fairy {
-        border-color: #E91E63 !important
+        border-color: var(--type-fairy) !important
       }
 
       .psychic {
-        border-color: #9C27B0 !important
+        border-color: var(--type-psychic) !important
+      }
+
+      .dark {
+        border-color: var(--type-dark) !important
+      }
+
+      .dragon {
+        border-color: var(--type-dragon) !important
+      }
+
+      .fighting {
+        border-color: var(--type-fighting) !important
+      }
+
+      .ground {
+        border-color: var(--type-ground) !important
+      }
+
+      .normal {
+        border-color: var(--type-normal) !important
+      }
+
+      .poison {
+        border-color: var(--type-poison) !important
       }
 
       .silhouette {
@@ -281,92 +331,94 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       }
 
       span.type.Bug::before {
-          content: "Bug";
-          color: #7CB342;
-        }
+        content: "Bug";
+        color: var(--type-bug);
+      }
 
-        span.type.Dark::before {
-          content: "Dark";
-        }
+      span.type.Dark::before {
+        content: "Dark";
+        color: var(--type-dark)
+      }
 
-        span.type.Dragon::before {
-          content: "Dragon";
-          color: #3F51B5;
-        }
+      span.type.Dragon::before {
+        content: "Dragon";
+        color: var(--type-dragon);
+      }
 
-        span.type.Electric::before {
-          content: "Electric";
-          color: #FF9800;
-        }
+      span.type.Electric::before {
+        content: "Electric";
+        color: var(--type-electric);
+      }
 
-        span.type.Fairy::before {
-          content: "Fairy";
-          color: #E91E63;
-        }
+      span.type.Fairy::before {
+        content: "Fairy";
+        color: var(--type-fairy);
+      }
 
-        span.type.Fighting::before {
-          content: "Fighting";
-          color: #795548;
-        }
+      span.type.Fighting::before {
+        content: "Fighting";
+        color: var(--type-fighting);
+      }
 
-        span.type.Fire::before {
-          content: "Fire";
-          color: #F44336;
-        }
+      span.type.Fire::before {
+        content: "Fire";
+        color: var(--type-fire);
+      }
 
-        span.type.Flying::before {
-          content: "Flying";
-          color: #607D8B;
-        }
+      span.type.Flying::before {
+        content: "Flying";
+        color: var(--type-flying);
+      }
 
-        span.type.Ghost::before {
-          content: "Ghost";
-          color: #673AB7;
-        }
+      span.type.Ghost::before {
+        content: "Ghost";
+        color: var(--type-ghost);
+      }
 
-        span.type.Grass::before {
-          content: "Grass";
-          color: #4CAF50;
-        }
+      span.type.Grass::before {
+        content: "Grass";
+        color: var(--type-grass);
+      }
 
-        span.type.Ground::before {
-          content: "Ground";
-          color: #5D4037;
-        }
+      span.type.Ground::before {
+        content: "Ground";
+        color: var(--type-ground);
+      }
 
-        span.type.Ice::before {
-          content: "Ice";
-          color: #00BCD4;
-        }
+      span.type.Ice::before {
+        content: "Ice";
+        color: var(--type-ice);
+      }
 
-        span.type.Normal::before {
-          content: "Normal";
-        }
+      span.type.Normal::before {
+        content: "Normal";
+        color: var(--type-normal);
+      }
 
-        span.type.Poison::before {
-          content: "Poison";
-          color: #7B1FA2;
-        }
+      span.type.Poison::before {
+        content: "Poison";
+        color: var(--type-poison);
+      }
 
-        span.type.Psychic::before {
-          content: "Psychic";
-          color: #9C27B0;
-        }
+      span.type.Psychic::before {
+        content: "Psychic";
+        color: var(--type-psychic);
+      }
 
-        span.type.Rock::before {
-          content: "Rock";
-          color: #3E2723;
-        }
+      span.type.Rock::before {
+        content: "Rock";
+        color: var(--type-rock);
+      }
 
-        span.type.Steel::before {
-          content: "Steel";
-          color: #616161;
-        }
+      span.type.Steel::before {
+        content: "Steel";
+        color: var(--type-steel);
+      }
 
-        span.type.Water::before {
-          content: "Water";
-          color: #2196F3;
-        }
+      span.type.Water::before {
+        content: "Water";
+        color: var(--type-water);
+      }
 
         paper-dialog#cel-dialog {
           width: 90vw;
@@ -394,16 +446,16 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
     <div id="splash">
       <div id="bar"></div>
       <h1>Pokémon of the Week</h1>
-      <img class='grass' src='/images/sprites/pokemon/potw-493.png'>
-      <img class='fire' src='/images/sprites/pokemon/potw-493.png'>
-      <img class='water' src='/images/sprites/pokemon/potw-493.png'>
+      <img class='grass' src='/images/sprites/pokemon/potw-495.png'>
+      <img class='fire' src='/images/sprites/pokemon/potw-498.png'>
+      <img class='water' src='/images/sprites/pokemon/potw-501.png'>
       <br>
       <img class='small' src='/images/sprites/items/potw-item-meadowplate.png'>
       <img class='small' src='/images/sprites/items/potw-item-flameplate.png'>
       <img class='small' src='/images/sprites/items/potw-item-splashplate.png'>
       <paper-button id='btn-login' raised style="display:none">Login to Start</paper-button>
       <h3>
-        v1.4.25
+        v1.5.0
       </h3>
       <h3>
         <strong>Did you know?</strong>

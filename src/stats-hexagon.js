@@ -53,7 +53,8 @@ class StatsHexagon extends PolymerElement {
     ].join(' | ')
 
     const ctx = this.$['hexagon'].getContext('2d');
-    ctx.fillStyle = '#fdd';
+    ctx.fillStyle = getComputedStyle(document.body)
+      .getPropertyValue('--app-red-stats');
     ctx.beginPath();
     ctx.moveTo(15, 0);
     ctx.lineTo(45, 0);
@@ -66,7 +67,8 @@ class StatsHexagon extends PolymerElement {
     ctx.fill();
 
     // Text
-    ctx.fillStyle = '#333'
+    ctx.fillStyle = getComputedStyle(document.body)
+      .getPropertyValue('--primary-text-color');
     ctx.font = "6px monospace";
     ctx.fillText("ATK", 4, 6);
     ctx.fillText("DEF", 45, 6);

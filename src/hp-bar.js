@@ -16,7 +16,7 @@ class HpBar extends PolymerElement {
         #outer {
           width: 40px;
           height: 8px;
-          border: solid 1px black;
+          border: solid 1px var(--app-secondary-color);
           transition-duration: 0.5s;
         }
         #inner {
