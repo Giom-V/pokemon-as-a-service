@@ -7,14 +7,16 @@ export type PokemonForm = '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' |
   'v' | 'w' | 'x' | 'y' | 'z' | '?' | '!' | 'sunny' | 'rainy' | 'snowy' |
   'attack' | 'defense' | 'speed' | 'plant' | 'sandy' | 'trash' |
   'overcast' | 'sunshine' | 'westsea' | 'eastsea' | 'altered' | 'origin' | 'land' | 'sky' |
-  'fan' | 'frost' | 'heat' | 'mow' | 'wash'
+  'fan' | 'frost' | 'heat' | 'mow' | 'wash' |
+  'redstripe' | 'bluestripe' | 'zen' | 'spring' | 'summer' | 'autumn' | 'winter'
 
 export const pokemonForms = ['', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u',
   'v', 'w', 'x', 'y', 'z', '?', '!', 'sunny', 'rainy', 'snowy',
   'attack', 'defense', 'speed', 'plant', 'sandy', 'trash',
   'overcast', 'sunshine', 'westsea', 'eastsea', 'altered', 'origin', 'land', 'sky',
-  'fan', 'frost', 'heat', 'mow', 'wash']
+  'fan', 'frost', 'heat', 'mow', 'wash',
+  'redstripe', 'bluestripe', 'zen', 'spring', 'summer', 'autumn', 'winter']
 
 export interface IBadge {
   id: number
@@ -27,7 +29,7 @@ export interface IBadge {
 interface PokemonParts {
   gender?: PokemonGender,
   form?: PokemonForm
-  var?: 1 | 2 | 3
+  var?: 0 | 1 | 2 | 3
   shiny?: boolean
 }
 

@@ -10,6 +10,7 @@ export type Tier =
   'Red Cup' |
   'Emerald Cup' |
   'Platinum Cup' |
+  'Plasma Cup' |
   'Tiny Cup'
 
 function fromDatabase(tier: Tier) {

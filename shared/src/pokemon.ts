@@ -5,12 +5,14 @@ import { kanto } from "./pokemon/kanto"
 import { johto } from "./pokemon/johto"
 import { hoenn } from "./pokemon/hoenn"
 import { sinnoh } from "./pokemon/sinnoh"
+import { unova } from "./pokemon/unova"
 
 export const datastore: PokemonData = {
   ...kanto,
   ...johto,
   ...hoenn,
   ...sinnoh,
+  ...unova,
 }
 
 export const get = (id: string) => {

@@ -86,12 +86,17 @@ const shinyMap = {
     wild: fromDatabase(sinnoh, 'WILD'),
     syncable: fromDatabase(sinnoh, 'SYNCABLE'),
   },
+  unova: {
+    wild: [],
+    syncable: [],
+  },
 }
 
 export const SHINY_LIST_KANTO = shinyMap.kanto.wild
 export const SHINY_LIST_JOHTO = shinyMap.johto.wild
 export const SHINY_LIST_HOENN = shinyMap.hoenn.wild
 export const SHINY_LIST_SINNOH = shinyMap.sinnoh.wild
+export const SHINY_LIST_UNOVA = shinyMap.unova.wild
 
 // Generally available shiny Pokémon, for encounters and eggs and such
 export const SHINY_LIST = [
@@ -99,6 +104,7 @@ export const SHINY_LIST = [
   ...SHINY_LIST_JOHTO,
   ...SHINY_LIST_HOENN,
   ...SHINY_LIST_SINNOH,
+  ...SHINY_LIST_UNOVA,
 ]
 
 // Additionally available shiny Pokémon in other situations
@@ -108,11 +114,13 @@ export const SHINY_KANTO_EXTRA = shinyMap.kanto.syncable
 export const SHINY_JOHTO_EXTRA = shinyMap.johto.syncable
 export const SHINY_HOENN_EXTRA = shinyMap.hoenn.syncable
 export const SHINY_SINNOH_EXTRA = shinyMap.sinnoh.syncable
+export const SHINY_UNOVA_EXTRA = shinyMap.unova.syncable
 
 export const SHINY_KANTO = SHINY_LIST_KANTO.length + SHINY_KANTO_EXTRA.length
 export const SHINY_JOHTO = SHINY_LIST_JOHTO.length + SHINY_JOHTO_EXTRA.length
 export const SHINY_HOENN = SHINY_LIST_HOENN.length + SHINY_HOENN_EXTRA.length
 export const SHINY_SINNOH = SHINY_LIST_SINNOH.length + SHINY_SINNOH_EXTRA.length
+export const SHINY_UNOVA = SHINY_LIST_UNOVA.length + SHINY_UNOVA_EXTRA.length
 
 export const SHINY_LIST_ALL = [
   ...SHINY_LIST,
@@ -120,4 +128,5 @@ export const SHINY_LIST_ALL = [
   ...SHINY_JOHTO_EXTRA,
   ...SHINY_HOENN_EXTRA,
   ...SHINY_SINNOH_EXTRA,
+  ...SHINY_UNOVA_EXTRA,
 ]
