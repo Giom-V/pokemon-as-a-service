@@ -463,32 +463,27 @@ const adminRecycleLegendariesCron = {
 } as RuntimeOptions
 exports.admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendariesCron)
     .pubsub.schedule('0 0 1 */1 *').onRun(async (_) => {
-  const users = await db.collection('users').get()
-  const promises = []
-  for (let i = 0; i < users.docs.length; i++) {
-    const doc = users.docs[i]
-    promises.push(db.runTransaction(async (t) => {
-      let needsUpdate = false
-      const user = await t.get(doc.ref)
-      const {currentBadges, hiddenItemsFound, ldap} = user.data() as UserDoc
-      if (!hiddenItemsFound || !currentBadges) return;
+  let recycles = 0
+  await performIteratively(async (user, ref) => {
+    const {currentBadges, hiddenItemsFound, ldap} = user
+    if (!hiddenItemsFound || !currentBadges) return;
+    let needsUpdate = false
 
-      for (const [badgeId, questId] of Object.entries(legendarySpeciesKeyMap)) {
-        if (!currentBadges.includes(badgeId) && hiddenItemsFound.includes(questId)) {
-          console.info(`User ${doc.id} (${ldap}) got rid of ${badgeId}: ${questId}`)
-          needsUpdate = true
-          hiddenItemsFound.splice(hiddenItemsFound.indexOf(questId), 1)
-        }
+    for (const [badgeId, questId] of Object.entries(legendarySpeciesKeyMap)) {
+      if (!currentBadges.includes(badgeId as P.BadgeId) && hiddenItemsFound.includes(questId)) {
+        console.info(`User ${ref.id} (${ldap}) got rid of ${badgeId}: ${questId}`)
+        needsUpdate = true
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(questId), 1)
       }
+    }
 
-      if (needsUpdate) {
-        await t.update(doc.ref, { hiddenItemsFound })
-      }
-    }))
-  }
-  await allSettled(promises)
-  console.log(`OK, recycled for ${promises.length} users`)
-  return `OK, recycled for ${promises.length} users`
+    if (needsUpdate) {
+      await ref.update(ref, { hiddenItemsFound })
+      recycles++
+    }
+  })
+  console.log(`OK, recycled for ${recycles} users`)
+  return `OK, recycled for ${recycles} users`
 })
 
 // Run every Friday, 3am

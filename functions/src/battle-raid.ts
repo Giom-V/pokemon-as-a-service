@@ -1269,9 +1269,10 @@ const raidDispenseRuntime = {
 exports.raid_dispense = functions.runWith(raidDispenseRuntime)
     .pubsub.schedule('0 1 */1 * *').onRun(async _ => {
 
+  let dispenses = 0
   await performIteratively(async (user, ref) => {
-    const itemUpdatePromises = []
-    const transaction = db.runTransaction(async transaction => {
+    // const itemUpdatePromises = []
+    await db.runTransaction(async transaction => {
       const {items} = user
 
       if (items.raidpass && items.raidpass > 10) {
@@ -1293,10 +1294,11 @@ exports.raid_dispense = functions.runWith(raidDispenseRuntime)
       }
       await transaction.update(ref, {items})
     })
-    itemUpdatePromises.push(transaction)
-    await allSettled(itemUpdatePromises)
-  })    
-  return 'Dispensed Raid Passes'
+    dispenses++
+    // itemUpdatePromises.push(transaction)
+    // await allSettled(itemUpdatePromises)
+  })
+  return `Dispensed Raid Passes and Wishing Pieces for ${dispenses} accounts`
 })
 
 export const getAdventureLog = async (userId: string) => {
