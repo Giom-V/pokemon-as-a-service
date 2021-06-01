@@ -87,10 +87,9 @@ export function deduplicate(
 
   const badges: ReadonlySet<BadgeId> = new Set(currentBadges)
   return encounters.list.filter((id) => {
-    if (Pkmn.get(id)?.gender?.length) {
-      return !(
-          badges.has(`${id}-male` as BadgeId) &&
-          badges.has(`${id}-female` as BadgeId))
+    const genders = Pkmn.get(id)?.gender
+    if (genders?.length) {
+      return genders.some((gender) => !badges.has(`${id}-${gender}` as BadgeId))
     } else {
       return !badges.has(id)
     }
