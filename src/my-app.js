@@ -82,6 +82,7 @@ class MyApp extends PolymerElement {
           --primary-text-color: #ccc;
           --plane-bg: #424242;
           --link-color: #03A9F4;
+          --paper-toggle-button-unchecked-bar-color: #FFF;
 
           color: #ccc;
         }
