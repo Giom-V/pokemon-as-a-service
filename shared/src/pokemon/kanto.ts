@@ -4489,7 +4489,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Ice Beam'],
-      ['Earth Power']
+      ['Earth Power'],
+      ['Earth Power', 'Shell Smash'],
     ],
     "spDefense": 55,
     "spAttack": 90,
@@ -4524,7 +4525,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Ice Beam'],
-      ['Earth Power']
+      ['Earth Power'],
+      ['Earth Power', 'Shell Smash'],
     ],
     "spAttack": 115,
     "spDefense": 70,
@@ -4551,7 +4553,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Ice Beam'],
-      ['Mega Drain']
+      ['Mega Drain'],
+      ['Earth Power', 'Metal Sound'],
     ],
     "spDefense": 45,
     "spAttack": 55,
@@ -4592,7 +4595,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Ice Beam'],
-      ['Giga Drain']
+      ['Giga Drain'],
+      ['Earth Power', 'Metal Sound'],
     ],
     "speed": 80,
     "eggBase": "potw-140"
