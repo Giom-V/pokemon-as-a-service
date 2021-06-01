@@ -14,7 +14,7 @@
     "nodemailer": "^6.4.2",
     "object.fromentries": "^2.0.4",
     "promise.allsettled": "1.0.2",
-    "spacetime": "^6.6.4"
+    "spacetime": "^6.16.1"
   },
   "private": true,
   "devDependencies": {

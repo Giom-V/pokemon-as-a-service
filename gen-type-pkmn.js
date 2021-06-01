@@ -46,6 +46,10 @@ const validBadges = [
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
+  for (let i = 495; i <= 503; i++) {
+    validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
+  }
+
 console.log(`export type BadgeId =`)
 console.log(validBadges.map(badge => `'${badge}'`).join(' | '))
 
