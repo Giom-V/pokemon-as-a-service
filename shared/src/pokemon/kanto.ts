@@ -1051,6 +1051,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Double Kick'],
       ['Poison Tail', 'Smart Strike', 'Sandstorm'],
+      ['Horn Attack', 'Focus Energy'],
     ],
     "spDefense": 40,
     "spAttack": 40,
@@ -1082,6 +1083,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Double Kick'],
       ['Poison Tail', 'Smart Strike', 'Sandstorm'],
+      ['Throat Chop', 'Focus Energy'],
     ],
     "spAttack": 55,
     "spDefense": 55,
@@ -1131,6 +1133,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Dynamic Punch'],
       ['Outrage', 'Sandstorm'],
+      ['Throat Chop', 'Megahorn', 'Focus Energy'],
     ],
     "spAttack": 85,
     "spDefense": 75,
@@ -3508,6 +3511,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Blaze Kick'],
       ['Stone Edge', 'Bulk Up'],
+      ['Vacuum Wave', 'Poison Jab', 'Focus Energy']
     ],
     "spAttack": 35,
     "spDefense": 110,
@@ -3535,6 +3539,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Throat Chop'],
       ['Stone Edge', 'Bulk Up'],
+      ['Ice Punch', 'Focus Energy'],
     ],
     "spAttack": 35,
     "spDefense": 110,
@@ -4702,7 +4707,8 @@ export const kanto: PokemonData = {
     ],
     "novelMoves": [[],
       ["Hyper Beam", "Steel Wing"], // var1
-      ['Ancient Power', 'Water Pulse']
+      ['Ancient Power', 'Water Pulse'],
+      ['Air Cutter', 'Signal Beam', 'Hail']
     ],
   },
   "potw-145": {
@@ -4729,7 +4735,8 @@ export const kanto: PokemonData = {
       ],
       "novelMoves": [[],
         ["Hyper Beam", "Steel Wing"], // var1
-        ['Ancient Power', 'Heat Wave']
+        ['Ancient Power', 'Heat Wave'],
+        ['Air Cutter', 'Ominous Wind', 'Rain Dance'],
       ],
   },
   "potw-146": {
@@ -4762,6 +4769,7 @@ export const kanto: PokemonData = {
     "novelMoves": [[],
       ["Hyper Beam", "Ancient Power"], // var1
       ['Ancient Power', 'Solar Beam'],
+      ['Air Cutter', 'Solar Beam', 'Sunny Day'],
     ],
   },
   "potw-147": {

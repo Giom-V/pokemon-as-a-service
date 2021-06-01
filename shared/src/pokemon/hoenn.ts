@@ -4061,7 +4061,11 @@ export const hoenn: PokemonData = {
       'Iron Defense',
       'Agility', 'Sunny Day', 'Rain Dance',
       'Knock Off', 'Reflect', 'Light Screen', 'Safeguard',
-    ]
+    ],
+    novelMoves: [[],
+      ['Charge Beam', 'Flash Cannon', 'Light Screen'],
+      ['Aerial Ace', 'Ice Punch', 'Reflect'],
+    ],
   },
   'potw-386-attack': {
     species: 'Deoxys',

@@ -7,7 +7,7 @@ import * as Q from './quests'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: P.BadgeId[] = [
-  P.Kangaskhan
+  P.Hitmontop
 ]
 
 export interface RaidBoss {
@@ -63,76 +63,76 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Pokemon(P.Turtwig, {var: 2}),
+    species: Pokemon(P.Bulbasaur, {var: 1}),
   }, {
-    species: Pokemon(P.Chimchar, {var: 2})
+    species: Pokemon(P.Charmander, {var: 1})
   }, {
-    species: Pokemon(P.Piplup, {var: 2})
+    species: Pokemon(P.Squirtle, {var: 1})
   }, {
-    species: Pokemon(P.Nidoran_M, {var: 1})
+    species: Pokemon(P.Zigzagoon, {var: 2})
   }, {
-    species: Pokemon(P.Nidoran_F, {var: 1})
+    species: Pokemon(P.Poochyena, {var: 2})
   }, {
-    species: Pokemon(P.Cranidos, {var: 2})
+    species: Pokemon(P.Omanyte, {var: 3})
   } , {
-    species: Pokemon(P.Shieldon, {var: 2})
+    species: Pokemon(P.Kabuto, {var: 3})
   }],
   /* 2-Star */
   [{
-    species: Pokemon(P.Grotle, {var: 2})
+    species: Pokemon(P.Ivysaur, {var: 1})
   }, {
-    species: Pokemon(P.Monferno, {var: 2})
+    species: Pokemon(P.Charmeleon, {var: 1})
   }, {
-    species: Pokemon(P.Prinplup, {var: 2})
+    species: Pokemon(P.Wartortle, {var: 1})
   }, {
-    species: Pokemon(P.Cranidos, {var: 2})
+    species: Pokemon(P.Omanyte, {var: 3})
   }, {
-    species: Pokemon(P.Shieldon, {var: 2})
+    species: Pokemon(P.Kabuto, {var: 3})
   }, {
     species: Pokemon(P.Spinda, {var: 1, form: 'i'})
   }],
   /* 3-Star */
   [{
-    species: Pokemon(P.Torterra, {var: 2})
+    species: Pokemon(P.Venusaur, {var: 1})
   }, {
-    species: Pokemon(P.Infernape, {var: 2})
+    species: Pokemon(P.Charizard, {var: 1})
   }, {
-    species: Pokemon(P.Empoleon, {var: 2})
+    species: Pokemon(P.Blastoise, {var: 1})
   }, {
-    species: Pokemon(P.Rampardos, {var: 2})
+    species: Pokemon(P.Omastar, {var: 3})
   }, {
-    species: Pokemon(P.Bastiodon, {var: 2})
+    species: Pokemon(P.Kabutops, {var: 3})
   }, {
     species: Pokemon(P.Spinda, {var: 1, form: 'i'})
   }],
   /* 4-Star */
   [{
-    species: Pokemon(P.Kangaskhan, {var: 3}),
+    species: Pokemon(P.Hitmontop, {var: 3}),
     condition: {
       hints: [{
         completed: () => {
           const d = new Date()
-          return d.getDate() <= 10
+          return d.getDate() <= 20
         },
-        msg: "Mothers are busy now."
+        msg: "Fathers are busy now."
       }]
     }
   }, {
-    species: Pokemon(P.Nidoqueen, {var: 3})
+    species: Pokemon(P.Hitmonchan, {var: 3})
   }, {
-    species: Pokemon(P.Jynx, {var: 3})
+    species: Pokemon(P.Hitmonlee, {var: 3})
   }, {
-    species: Pokemon(P.Miltank, {var: 3})
+    species: Pokemon(P.Nidoking, {var: 3})
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Deoxys, {var: 1, form: 'speed'})
+    species: Pokemon(P.Deoxys, {var: 2})
   }, {
-    species: Pokemon(P.Mesprit, {var: 1})
+    species: Pokemon(P.Articuno, {var: 3})
   }, {
-    species: Pokemon(P.Latias, {var: 1})
+    species: Pokemon(P.Zapdos, {var: 3})
   }, {
-    species: Pokemon(P.Latios, {var: 1})
+    species: Pokemon(P.Moltres, {var: 3})
   }],
   /* 6-Star */
   [{
@@ -140,15 +140,15 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 7-Star */
   [{
-    species: Pokemon(P.Bulbasaur, {var: 1}),
+    species: Pokemon(P.Charmander, {var: 1}),
   }, {
-    species: Pokemon(P.Chikorita, {var: 1}),
+    species: Pokemon(P.Cyndaquil, {var: 1}),
   }, {
-    species: Pokemon(P.Treecko, {var: 1}),
+    species: Pokemon(P.Torchic, {var: 1}),
   }, {
-    species: Pokemon(P.Turtwig, {var: 1}),
+    species: Pokemon(P.Chimchar, {var: 1}),
   }, {
-    species: Pokemon(P.Mantyke, {var: 1}),
+    species: Pokemon(P.Chingling, {var: 1}),
   }],
   /* 8-Star */
   [
@@ -166,10 +166,10 @@ export const standardBosses: RaidBoss[][] = [
 // 1-2*
 export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
   'Day': [{
-    species: Pokemon(P.Wynaut, {var: 2})
+    species: Pokemon(P.Roselia, {var: 2})
   }],
   'Night': [{
-    species: Pokemon(P.Chingling, {var: 2})
+    species: Pokemon(P.Sneasel, {var: 2})
   }]
 }
 

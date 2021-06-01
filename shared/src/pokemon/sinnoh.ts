@@ -2422,6 +2422,9 @@ export const sinnoh: PokemonData = {
       'Defog', 'Draco Meteor', 'Dive', 'Fury Cutter', 'Icy Wind', 'Ominous Wind',
       'Switcheroo', 'Swift', 'Ancient Power', 'Aqua Tail', 'Iron Defense',
       'Mud-Slap', 'Tailwind',
-    ]
+    ],
+    novelMoves: [[],
+      ['Dark Pulse', 'Rock Slide', 'Thunderbolt']
+    ],
   }
 }
