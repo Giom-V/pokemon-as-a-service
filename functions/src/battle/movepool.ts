@@ -1904,6 +1904,14 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Burn(inp, 0.25),
   },
+  'Fire Spin': {
+    name: 'Fire Spin', type: 'Fire',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    accuracy: 0.85, criticalHit: 1, power: 0.55,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, {...StatusMap.Bound},
+      `${inp.target.species} became trapped in a fiery vortex!`),
+  },
   'Fissure': {
     name: 'Fissure', type: 'Ground',
     attackKey: 'attack', defenseKey: 'defense',
@@ -2126,6 +2134,17 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 0.8, accuracy: 0.9, criticalHit: Infinity,
     onBeforeMove: nop,
+    onAfterMove: nop,
+  },
+  'Fury Attack': {
+    name: 'Fury Attack',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 1,
+    type: 'Normal',
+    onBeforeMove: ({move}) => HIT_MANY(move, 0.3, 2, 5),
     onAfterMove: nop,
   },
   'Fury Cutter': {
@@ -2463,6 +2482,12 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Horn Attack': {
+    name: 'Horn Attack', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 1, power: 0.85,
+    onBeforeMove: nop, onAfterMove: nop,
+  },
   'Horn Drill': {
     name: 'Horn Drill', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
@@ -2755,6 +2780,12 @@ export const Movepool: Movepool = {
       return newLog()
     },
     onAfterMove: nop,
+  },
+  'Karate Chop': {
+    name: 'Karate Chop', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 3, power: 0.7,
+    onBeforeMove: nop, onAfterMove: nop,
   },
   'Knock Off': {
     name: 'Knock Off',
@@ -3175,6 +3206,18 @@ export const Movepool: Movepool = {
       log.add('A layer of mud covered the field.')
       return log
     }
+  },
+  'Muddy Water': {
+    name: 'Muddy Water', type: 'Water',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.85, criticalHit: 1, power: 1.1,
+    onBeforeMove: nop, onAfterMove: (inp) => {
+      const log = newLog()
+      if (Math.random() < 0.3) {
+        log.push(BUFF_STAT(inp.target, inp, 'speed', -1))
+      }
+      return log
+    },
   },
   'Nasty Plot': {
     name: 'Nasty Plot',
@@ -4017,6 +4060,14 @@ export const Movepool: Movepool = {
       log.add('Strong sands began blowing.')
       return log
     }
+  },
+  'Sand Tomb': {
+    name: 'Sand Tomb', type: 'Ground',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.85, criticalHit: 1, power: 0.55,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, {...StatusMap.Bound},
+      `${inp.target.species} became trapped in a sandy vortex!`),
   },
   Scald: {
     name: 'Scald',
@@ -5038,6 +5089,18 @@ export const Movepool: Movepool = {
       return msg
     }
   },
+  'Vacuum Wave': {
+    name: 'Vacuum Wave',
+    accuracy: 1,
+    attackKey: 'spAttack',
+    defenseKey: 'spDefense',
+    criticalHit: 1,
+    power: 0.6,
+    type: 'Fighting',
+    priority: 1,
+    onBeforeMove: nop,
+    onAfterMove: nop,
+  },
   'V-create': {
     name: 'V-create', type: 'Fire',
     attackKey: 'attack', defenseKey: 'defense',
@@ -5188,6 +5251,14 @@ export const Movepool: Movepool = {
     },
     onAfterMove: nop
   },
+  'Whirlpool': {
+    name: 'Whirlpool', type: 'Water',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    accuracy: 0.85, criticalHit: 1, power: 0.55,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, {...StatusMap.Bound},
+      `${inp.target.species} became trapped in a watery vortex!`),
+  },
   'Wild Charge': {
     name: 'Wild Charge', type: 'Electric',
     attackKey: 'attack', defenseKey: 'defense',
@@ -5259,6 +5330,14 @@ export const Movepool: Movepool = {
       log.push(BUFF_STAT(input.caster, input, 'spAttack'))
       return log
     }
+  },
+  'Wrap': {
+    name: 'Wrap', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.85, criticalHit: 1, power: 0.55,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, {...StatusMap.Bound},
+      `${inp.target.species} became trapped!`),
   },
   // Same logic as Crush Grip
   'Wring Out': {

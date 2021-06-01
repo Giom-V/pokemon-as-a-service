@@ -91,6 +91,7 @@ export type TStatus =
   'AShadow' |
   'Asleep' |
   'Biding' |
+  'Bound' |
   'Burn' |
   'Charging' |
   'Confusion' |

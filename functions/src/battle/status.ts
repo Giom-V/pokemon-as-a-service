@@ -54,6 +54,31 @@ export const StatusMap: IStatusMap = {
     onAfterTargetMove: nop,
     onDeactivation: nop,
   },
+  Bound: {
+    name: 'Bound',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: (target, status) => { 
+      const log = newLog()
+      if (status.turnsActive === 4 && Math.random() < 0.5 || status.turnsActive > 4) {
+        removeCondition(target, 'Bound')
+        log.add(`${target.species} became unbound`)
+        return log
+      }
+      if (getCondition(target, 'Raid')) {
+        log.push(logDamage(target, target.totalHp / 48))
+      } else {
+        log.push(logDamage(target, target.totalHp / 16))
+      }
+      log.add(`${target.species} took some damage from the trap`)
+
+      return log
+    },
+    onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+  },
   Burn: {
     name: 'Burn',
     turnsActive: 0,
