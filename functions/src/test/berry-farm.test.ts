@@ -57,7 +57,7 @@ test('isEmptyPlot', t => {
 })
 
 test('randomVariant', t => {
-  t.is(F.randomVariant(Pkmn.get('potw-386')), undefined) // Rayquaza
+  t.is(F.randomVariant(Pkmn.get('potw-384')), undefined) // Rayquaza
   t.true(F.randomVariant(Pkmn.get('potw-001')) > 0) // Bulbasaur
 })
 
