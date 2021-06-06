@@ -24,8 +24,8 @@ class ItemPicker extends PolymerElement {
         }
 
         .selected {
-            outline: solid 1px #555;
-            background-color: rgba(0, 0, 0, 0.5)
+          outline: solid 1px #555;
+          background-color: rgba(0, 0, 0, 0.5)
         }
 
         sprite-item:hover {
@@ -57,7 +57,7 @@ class ItemPicker extends PolymerElement {
           <template is="dom-repeat" items="[[filterBag]]">
             <sprite-item item$="[[item.key]]"
               on-tap="handleClick" data-key$="[[item.key]]"></sprite-item>
-              [[item.title]]<br>
+            [[item.title]]<br>
           </template>
         </template>
         <template is="dom-if" if="{{!viewList}}">
@@ -104,30 +104,30 @@ class ItemPicker extends PolymerElement {
   }
 
   handleClick(ev) {
-    const img = ev.path[2]
+    const sprite = ev.target
     if (this.customClick) {
-      this.customClick(img.dataset.key) 
+      this.customClick(sprite.dataset.key)
       return
     }
 
-    const selection = img.dataset.key
+    const selection = sprite.dataset.key
     const index = this._selected.indexOf(selection)
     if (this.multiple) {
       if (index > -1) {
         this._selected.splice(index, 1)
-        img.classList.remove('selected')
+        sprite.classList.remove('selected')
       } else {
         this._selected.push(selection)
-        img.classList.add('selected')
+        sprite.classList.add('selected')
       }
     } else {
       this._selected = [selection]
       this.$.items.querySelectorAll('sprite-item').forEach((el) => {
         el.classList.remove('selected')
       })
-      img.classList.add('selected')
+      sprite.classList.add('selected')
     }
-    
+
     if (this.customListener) {
       this.customListener()
     }
