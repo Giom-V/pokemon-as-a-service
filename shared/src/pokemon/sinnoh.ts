@@ -661,7 +661,8 @@ export const sinnoh: PokemonData = {
       'Snore', 'Swift', 'Endeavor', 'Mud-Slap', 'String Shot',
     ],
     novelMoves: [[],
-      ['Tailwind']
+      ['Tailwind'],
+      ['Ominous Wind'],
     ],
   },
   'potw-415-female': {
@@ -677,7 +678,8 @@ export const sinnoh: PokemonData = {
       'Snore', 'Swift', 'Endeavor', 'Mud-Slap', 'String Shot',
     ],
     novelMoves: [[],
-      ['Tailwind']
+      ['Tailwind'],
+      ['Ominous Wind'],
     ],
   },
   'potw-416': {
@@ -694,7 +696,8 @@ export const sinnoh: PokemonData = {
       'Mud-Slap', 'String Shot',
     ],
     novelMoves: [[],
-      ['Defense Order', 'Heal Order']
+      ['Defense Order', 'Heal Order'],
+      ['Power Gem', 'Swagger'],
     ]
   },
   'potw-417': {
@@ -712,7 +715,8 @@ export const sinnoh: PokemonData = {
       'Defense Curl',
     ],
     novelMoves: [['Mud-Slap', 'Rollout', 'Light Screen'],
-      ['Hyper Fang', 'Thunder Wave']
+      ['Hyper Fang', 'Thunder Wave'],
+      ['Iron Tail', 'Sweet Kiss']
     ],
   },
   'potw-418': {
@@ -1260,7 +1264,8 @@ export const sinnoh: PokemonData = {
       'Embargo', 'Switcheroo',
     ],
     novelMoves: [[],
-      ['Shadow Sneak', 'Shock Wave']
+      ['Shadow Sneak', 'Shock Wave'],
+      ['Water Pulse', 'Switcheroo']
     ],
   },
   'potw-443': {
@@ -1279,6 +1284,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Dragon Claw', 'Rock Tomb', 'Sandstorm'],
+      ['Aerial Ace', 'Scary Face'],
     ],
   },
   'potw-444': {
@@ -1297,6 +1303,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Dragon Claw', 'Rock Slide', 'Sandstorm'],
+      ['Dual Chop', 'Aerial Ace', 'Scary Face'],
     ],
   },
   'potw-445': {
@@ -1315,6 +1322,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Draco Meteor', 'Stone Edge', 'Sandstorm'],
+      ['Iron Head', 'Swords Dance'],
     ],
   },
   'potw-446': {
@@ -1379,6 +1387,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Quick Attack', 'Bulk Up'],
+      ['Thunder Punch', 'Swords Dance'],
     ],
   },
   'potw-448': {
@@ -1398,7 +1407,8 @@ export const sinnoh: PokemonData = {
       'Water Pulse', 'Calm Mind', 'Shadow Ball', 'Flash Cannon',
     ],
     novelMoves: [[],
-      ['Water Pulse', 'Nasty Plot']
+      ['Water Pulse', 'Nasty Plot'],
+      ['Close Combat', 'Metal Claw', 'Thunder Punch', 'Swords Dance'],
     ],
   },
   'potw-449': {
@@ -1950,6 +1960,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Ice Beam'],
       ['Psyshock', 'Thunder', 'Embargo'],
+      ['Signal Beam', 'Dark Pulse', 'Conversion2'],
     ],
   },
   'potw-475': {
@@ -2423,8 +2434,7 @@ export const sinnoh: PokemonData = {
       'Switcheroo', 'Swift', 'Ancient Power', 'Aqua Tail', 'Iron Defense',
       'Mud-Slap', 'Tailwind',
     ],
-    novelMoves: [[],
-      ['Dark Pulse', 'Rock Slide', 'Thunderbolt']
+    novelMoves: [['Dark Pulse', 'Rock Slide', 'Thunderbolt'],
     ],
   }
 }

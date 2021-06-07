@@ -89,7 +89,7 @@ export const standardBosses: RaidBoss[][] = [
   }, {
     species: Pokemon(P.Kabuto, {var: 3})
   }, {
-    species: Pokemon(P.Spinda, {var: 1, form: 'i'})
+    species: Pokemon(P.Spinda, {var: 1, form: 'j'})
   }],
   /* 3-Star */
   [{
@@ -225,66 +225,64 @@ export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
 // 2-4*
 export const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
   Bay: [{
-    species: Pokemon(P.Cloyster, {var: 2})
+    species: Pokemon(P.Seadra, {var: 3})
   }, {
-    species: Pokemon(P.Bibarel, {var: 2})
+    species: Pokemon(P.Golduck, {var: 2})
   }],
   Beach: [{
-    species: Pokemon(P.Rhyperior, {var: 2})
+    species: Pokemon(P.Starmie, {var: 3})
   }, {
-    species: Pokemon(P.Gastrodon, {var: 2, form: 'westsea'})
-  }, {
-    species: Pokemon(P.Gastrodon, {var: 2, form: 'eastsea'})
+    species: Pokemon(P.Lapras, {var: 2})
   }],
   Mountain: [{
-    species: Pokemon(P.Probopass, {var: 2})
+    species: Pokemon(P.Lucario, {var: 2})
   }, {
-    species: Pokemon(P.Skarmory, {var: 3})
+    species: Pokemon(P.Machamp, {var: 2})
   }],
   Tropical: [{
-    species: Pokemon(P.Cherrim, {var: 2, form: 'sunshine'})
+    species: Pokemon(P.Victreebel, {var: 3})
   }, {
-    species: Pokemon(P.Scizor, {var: 2})
+    species: Pokemon(P.Tropius, {var: 2})
   }],
   Rural: [{
-    species: Pokemon(P.Skuntank, {var: 2})
+    species: Pokemon(P.Spiritomb, {var: 2})
   }, {
-    species: Pokemon(P.Kecleon, {var: 2})
+    species: Pokemon(P.Dodrio, {var: 2})
   }],
   Desert: [{
-    species: Pokemon(P.Hippowdon, {var: 2})
+    species: Pokemon(P.Gabite, {var: 2})
   }, {
-    species: Pokemon(P.Flygon, {var: 2})
+    species: Pokemon(P.Claydol, {var: 2})
   }],
   Grasslands: [{
-    species: Pokemon(P.Lopunny, {var: 2})
+    species: Pokemon(P.Sandslash, {var: 3})
   }, {
-    species: Pokemon(P.Girafarig, {var: 2})
+    species: Pokemon(P.Fearow, {var: 2})
   }],
   Gardens: [{
-    species: Pokemon(P.Roserade, {var: 2})
+    species: Pokemon(P.Vespiquen, {var: 2})
   }, {
-    species: Pokemon(P.Ludicolo, {var: 2})
+    species: Pokemon(P.Sunflora, {var: 2})
   }],
   Forest: [{
-    species: Pokemon(P.Kricketune, {var: 1})
+    species: Pokemon(P.Pachirisu, {var: 2})
   }, {
-    species: Pokemon(P.Shiftry, {var: 2})
+    species: Pokemon(P.Ariados, {var: 2})
   }],
   Urban: [{
-    species: Pokemon(P.Purugly, {var: 2})
+    species: Pokemon(P.Porygon_Z, {var: 3})
   }, {
-    species: Pokemon(P.Sableye, {var: 2})
+    species: Pokemon(P.Swalot, {var: 2})
   }],
   Rainforest: [{
-    species: Pokemon(P.Carnivine, {var: 2})
+    species: Pokemon(P.Primeape, {var: 3})
   }, {
-    species: Pokemon(P.Slaking, {var: 2})
+    species: Pokemon(P.Beautifly, {var: 2})
   }],
   Oceanic: [{
-    species: Pokemon(P.Lumineon, {var: 2})
+    species: Pokemon(P.Glalie, {var: 2})
   }, {
-    species: Pokemon(P.Relicanth, {var: 2})
+    species: Pokemon(P.Politoed, {var: 3})
   }]
 }
 
