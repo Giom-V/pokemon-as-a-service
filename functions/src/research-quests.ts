@@ -50,8 +50,6 @@ export const accomodateResearch = (
   return user
 }
 
-const DAY = 1000 * 60 * 60 * 24
-
 export const research_claim = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {researchId} = data
@@ -70,9 +68,9 @@ export const research_claim = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('invalid-argument',
         'You cannot complete a research task that is not completed')
     }
-    if (researchLastClaim && Math.floor(researchLastClaim / DAY) >= Math.floor(Date.now() / DAY)) {
+    if ((Date.now() - researchLastClaim) < 1000 * 60 * 60 /* 1 Hour */) {
       throw new functions.https.HttpsError('out-of-range',
-        'Professor Birch is surprised by your enthusiasm. This task can be completed tomorrow.')
+        'Professor Birch is surprised by your enthusiasm. This task can be completed within the hour.')
     }
     // Complete!
     if (researchCompleted) {
