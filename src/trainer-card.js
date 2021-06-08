@@ -266,8 +266,24 @@ class TrainerCard extends PolymerElement {
     }
 
     if (data.battleStadiumRecord) {
-      this.battleStadiumRecord = data.battleStadiumRecord[1] + "-" +
-        data.battleStadiumRecord[2] + "-" + data.battleStadiumRecord[3];
+      // Calculate level
+      const level = (() => {
+        const winTier = (tier) => {
+          return 12 * (Math.pow(tier, 2) - tier + 6)
+        }
+        const w = data.battleStadiumRecord[1]
+        if (w < 6) return '1'
+        if (w < 24) return '2'
+        let tier = 0
+        while (true) {
+          if (w < winTier(tier)) {
+            return `${tier + 3}`
+          }
+          tier++
+        }
+      })()
+      const {battleStadiumRecord} = data
+      this.battleStadiumRecord = `${battleStadiumRecord[1]}-${battleStadiumRecord[2]}-${battleStadiumRecord[3]} (Level ${level})`
     }
 
     if (data.raidRecord) {
