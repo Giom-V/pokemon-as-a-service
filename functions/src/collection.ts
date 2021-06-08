@@ -185,12 +185,12 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       holdItem = 'pokeball'
     }
     // 5% chance to get a hold item
-    if (HOLD_ITEMS_5[selectedPokemon] && Math.random() < 0.05  /* 5% */) {
-      holdItem = HOLD_ITEMS_5[selectedPokemon]
+    if (HOLD_ITEMS_5[Badge.toSimpleString(selectedPokemon)] && Math.random() < 0.05  /* 5% */) {
+      holdItem = HOLD_ITEMS_5[Badge.toSimpleString(selectedPokemon)]
     }
     // 15% chance to get a hold item
-    if (HOLD_ITEMS_15[selectedPokemon] && Math.random() < 0.15 /* 15% */) {
-      holdItem = HOLD_ITEMS_15[selectedPokemon]
+    if (HOLD_ITEMS_15[Badge.toSimpleString(selectedPokemon)] && Math.random() < 0.15 /* 15% */) {
+      holdItem = HOLD_ITEMS_15[Badge.toSimpleString(selectedPokemon)]
     } 
     
     // Add to bag
