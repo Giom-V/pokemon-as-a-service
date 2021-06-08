@@ -55,6 +55,7 @@
     "@webcomponents/webcomponentsjs": "^2.0.0",
     "firebase-admin": "^8.1.0",
     "googleapis": "^40.0.0",
+    "node-fetch": "^2.6.1",
     "polymer-cli": "^1.7.1",
     "wct-browser-legacy": "^1.0.0"
   },
