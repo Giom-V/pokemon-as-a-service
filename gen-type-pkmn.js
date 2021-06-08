@@ -49,6 +49,12 @@ const validBadges = [
   for (let i = 495; i <= 503; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
   }
+  validBadges.push(
+    // For June 9
+    'potw-585', 'potw-586', 'potw-535', 'potw-536', 'potw-537',
+    'potw-547', 'potw-557', 'potw-558', 'potw-551', 'potw-552',
+    'potw-553', 'potw-504', 'potw-505',
+  )
 
 console.log(`export type BadgeId =`)
 console.log(validBadges.map(badge => `'${badge}'`).join(' | '))

@@ -114,6 +114,8 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         line-height: 1.5;
         min-height: 100vh;
         background-color: #eeeeee;
+        --app-primary-color: #eeeeee;
+        --app-text-color: black;
         --app-red-stats: #fdd;
         --type-bug: #7CB342;
         --type-grass: #4CAF50;
@@ -137,6 +139,8 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
 
       body.dark {
         background-color: #333;
+        --app-primary-color: #212121;
+        --app-text-color: #636363;
         --primary-background-color: #555;
         --primary-text-color: #ccc;
         --app-red-stats: #b71c1c;
@@ -146,9 +150,14 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         --type-normal: #ccc;
         --type-dark: #BDBDBD;
         --type-psychic: #E040FB;
+        --type-ghost: #9575CD;
       }
 
-      body.dark a:visited, body.dark a {
+      body.dark a:visited {
+        color: #83A9F4;
+      }
+      
+      body.dark a {
         color: #03A9F4;
       }
 
@@ -174,12 +183,12 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         top: 0;
         width: 100vw;
         height: 100vh;
-        background-color: var(--primary-background-color);
+        background-color: var(--app-primary-color);
         font-size: 40pt;
         z-index: 1;
         text-align: center;
         overflow-y: scroll;
-        opacity: 1;
+        opacity: 9999;
         transition: all 0.6s;
       }
 
@@ -326,7 +335,7 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       }
 
       #quest-dialog-head {
-        color: black;
+        color: var(--app-text-color);
         text-decoration: none;
       }
 
@@ -455,7 +464,7 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       <img class='small' src='/images/sprites/items/potw-item-splashplate.png'>
       <paper-button id='btn-login' raised style="display:none">Login to Start</paper-button>
       <h3>
-        v1.5.0
+        v1.5.1
       </h3>
       <h3>
         <strong>Did you know?</strong>
