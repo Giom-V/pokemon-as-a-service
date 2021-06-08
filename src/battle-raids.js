@@ -1047,6 +1047,7 @@ class BattleRaids extends PolymerElement {
 
       // Get public raids
       const publicSearch = await this.db.collection('raids').doc('_public').get()
+      console.log(`There are ${publicSearch.data().list.length} public raids :o`)
       const publicRaids = publicSearch.data().list.map(data => {
         return {
           url: `/raids?${data.id}`,
@@ -1061,7 +1062,7 @@ class BattleRaids extends PolymerElement {
           return a.rating - b.rating
         }
         return a.bossId > b.bossId  ? 1 : -1 // Sort by ID
-      })
+      })/*.slice(0, 100) // No more than 100 listed */
       this.set('publicRaids', publicRaids)
 
       // Get joined raids
@@ -1105,22 +1106,22 @@ class BattleRaids extends PolymerElement {
     document.getElementById('quest-dialog-details').innerHTML = `
       <strong>Standard (Changes first week of each month)</strong><br>
       <strong>1-Star</strong><br>
-      ${bossList(RB.standardBosses[1])}<br>
+      ${bossList(RB.standardBosses[1])}<br><br>
       <strong>2-Star</strong><br>
-      ${bossList(RB.standardBosses[2])}
+      ${bossList(RB.standardBosses[2])}<br>
       <br><strong>3-Star</strong><br>
-      ${bossList(RB.standardBosses[3])}
+      ${bossList(RB.standardBosses[3])}<br>
       <br><strong>4-Star</strong><br>
-      ${bossList(RB.standardBosses[4])}
+      ${bossList(RB.standardBosses[4])}<br>
       <br><strong>5-Star</strong><br>
-      ${bossList(RB.standardBosses[5])}
+      ${bossList(RB.standardBosses[5])}<br>
       <br><strong>Tiny Raid</strong><br>
-      ${bossList(RB.standardBosses[7])}
+      ${bossList(RB.standardBosses[7])}<br>
       <br><strong>Expert Raid</strong><br>
-      ${bossList(RB.standardBosses[8])}
+      ${bossList(RB.standardBosses[8])}<br>
       <br>
       <strong>Time of Day (1-2*) (Changes first week of each month)</strong><br>
-      ${bossList([...RB.timeBoss.Day, ...RB.timeBoss.Night])}
+      ${bossList([...RB.timeBoss.Day, ...RB.timeBoss.Night])}<br>
       <br>
       <strong>Terrain (2-4*) (Changes second week of each month)</strong><br>
       ${bossList([
@@ -1138,6 +1139,7 @@ class BattleRaids extends PolymerElement {
         ...RB.terrainBoss.Urban,
       ])}
       <br>
+      <br>
       <strong>Region (1-3*) (Changes third week of each month)</strong><br>
       ${bossList([
         ...RB.regionBoss["Africa / Middle East"],
@@ -1149,6 +1151,7 @@ class BattleRaids extends PolymerElement {
         ...RB.regionBoss["Pacific Islands"],
         ...RB.regionBoss["South America"],
       ])}
+      <br>
       <br>
       <strong>Weather (3-4*) (Changes fourth week of each month)</strong><br>
       ${bossList([
@@ -1162,6 +1165,7 @@ class BattleRaids extends PolymerElement {
         ...RB.forecastBoss.Sunny,
         ...RB.forecastBoss.Thunderstorm,
       ])}
+      <br>
       <br>
     `
     document.getElementById('quest-dialog').open()
@@ -1212,7 +1216,7 @@ class BattleRaids extends PolymerElement {
     window.requestAnimationFrame(() => {
       this.$['raid-list-card'].querySelectorAll('a.raid').forEach(el => {
         // Add click listeners to jump into raid
-        console.log('raid', el, el.dataset.raid)
+        // console.log('raid', el, el.dataset.raid)
         el.onclick = () => {
           this.join(el.dataset.raid)
         }
