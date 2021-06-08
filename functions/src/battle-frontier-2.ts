@@ -381,6 +381,15 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     if (getCondition(caster, 'AShadow')) {
       return {...Movepool['Shadow Force']}
     }
+    if (getCondition(caster, 'WindingRazors')) {
+      return {...Movepool['Razor Wind']}
+    }
+    if (getCondition(caster, 'SkullDrawn')) {
+      return {...Movepool['Skull Bash']}
+    }
+    if (getCondition(caster, 'SkyPrepared')) {
+      return {...Movepool['Sky Attack']}
+    }
     if (getCondition(caster, 'Outraged')) {
       return {...Movepool.Outrage}
     }

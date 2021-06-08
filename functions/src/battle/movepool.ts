@@ -9,6 +9,8 @@ import { Type } from "../shared/pokemon/types"
 import { ITEMS } from "../shared/items-list"
 import { ItemId } from "../shared/type-item"
 
+import { typeMatchup } from "./matchup"
+
 type Movepool = {
   [K in MoveId]: Move<K>
 }
@@ -263,6 +265,25 @@ const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move<MoveId>, msg
     }
   }
   return { msg: [] }
+}
+
+const multiTurnOnBeforeMove = (inp: MoveInput, status: TStatus, startMsg: string, endMsg: string): Log => {
+  const {caster, move} = inp
+  const condition = getCondition(caster, 'Underwater')
+  if (!condition) {
+    move.power = 0
+    move.accuracy = Infinity
+    return APPLY_TEMP_STATUS(caster, StatusMap[status],
+      `${caster.species} ${startMsg}`)
+  }
+  removeCondition(caster, status) // Reset
+  return {
+    msg: [`${caster.species} ${endMsg}`]
+  }
+}
+
+const multiTurnOnAfterMove = (inp: MoveInput, status: TStatus) => {
+  return newLog()
 }
 
 export const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
@@ -927,6 +948,32 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  Camouflage: {
+    name: 'Camouflage', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    onBeforeMove: noop,
+    onAfterMove: ({caster, field}) => {
+      const terrainToType: {[terrain in TerrainType]: Type} = {
+        Bay: 'Water',
+        Beach: 'Water',
+        Mountain: 'Rock',
+        Tropical: 'Grass',
+        Rural: 'Grass',
+        Desert: 'Ground',
+        Grasslands: 'Grass',
+        Gardens: 'Grass',
+        Forest: 'Grass',
+        Urban: 'Normal',
+        Rainforest: 'Grass',
+        Oceanic: 'Water',
+      }
+      const nextType = terrainToType[field.locationTerrain]
+      caster.type1 = nextType
+      caster.type2 = undefined
+      return newLog().add(`${caster.species} became a ${nextType}-type!`)
+    }
+  },
   'Charge Beam': {
     name: 'Charge Beam',
     accuracy: 0.9,
@@ -1045,6 +1092,63 @@ export const Movepool: Movepool = {
     type: 'Psychic',
     onBeforeMove: nop,
     onAfterMove: (inp) => Confuse(inp, 0.25),
+  },
+  Conversion: {
+    name: 'Conversion', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, power: 0, criticalHit: 0,
+    onBeforeMove: noop,
+    onAfterMove: ({caster}) => {
+      // In MSG, pick same type as at top-of-list
+      // Here that would always be normal
+      const moveToMimic = randomItem(caster.movePrimary as Move<MoveId>[]) as Move<MoveId>
+      caster.type1 = moveToMimic.type
+      caster.type2 = undefined
+      return newLog().add(`${caster.species} became a ${caster.type1}-type!`)
+    }
+  },
+  'Conversion2': {
+    name: 'Conversion2', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, power: 0, criticalHit: 0,
+    onBeforeMove: noop,
+    onAfterMove: ({caster, target}) => {
+      const lastMove = target.moves.lastMove
+      const lastMoveType = Movepool[lastMove].type
+      const types: Type[] = ['Bug', 'Dark', 'Dragon', 'Ground', 'Fighting', 'Fire', 'Ice', 'Steel',
+        'Grass', 'Psychic', 'Fairy', 'Flying', 'Water', 'Ghost', 'Rock',
+        'Poison', 'Electric']
+      const shuffle = (array) => {
+        // https://stackoverflow.com/questions/2450954/how-to-randomize-shuffle-a-javascript-array
+        var currentIndex = array.length,  randomIndex;
+      
+        // While there remain elements to shuffle...
+        while (0 !== currentIndex) {
+      
+          // Pick a remaining element...
+          randomIndex = Math.floor(Math.random() * currentIndex);
+          currentIndex--;
+      
+          // And swap it with the current element.
+          [array[currentIndex], array[randomIndex]] = [
+            array[randomIndex], array[currentIndex]];
+        }
+      
+        return array;
+      }
+      const shuffledTypes: Type[] = shuffle(types)
+      const nextType = ((): Type => {
+        for (const t of shuffledTypes) {
+          if (typeMatchup[lastMoveType][t] < 1) {
+            return t
+          }
+        }
+        return 'Status'
+      })()
+      caster.type1 = nextType
+      caster.type2 = undefined
+      return newLog().add(`${caster.species} became a ${caster.type1}-type!`)
+    }
   },
   'Cosmic Power': {
     name: 'Cosmic Power',
@@ -1272,25 +1376,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.1,
     type: 'Ground',
-    onBeforeMove: ({caster, move}) => {
-      const underground = getCondition(caster, 'Underground')
-      if (!underground) {
-        move.power = 0
-        move.accuracy = Infinity
-        return APPLY_TEMP_STATUS(caster, StatusMap.Underground,
-          `${caster.species} burrowed a hole into the earth`)
-      }
-      removeCondition(caster, 'Underground')
-      return {
-        msg: [`${caster.species} came up from the ground!`]
-      }
-    },
-    onAfterMove: ({caster}) => {
-      if (!getCondition(caster, 'Underground')) {
-        
-      }
-      return newLog()
-    },
+    onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'Underground', 'burrowed a hole into the earth', 'came up from the ground!'),
+    onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'Underground'),
   },
   'Disarming Voice': {
     name: 'Disarming Voice',
@@ -1323,25 +1410,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.1,
     type: 'Water',
-    onBeforeMove: ({caster, move}) => {
-      const dive = getCondition(caster, 'Underwater')
-      if (!dive) {
-        move.power = 0
-        move.accuracy = Infinity
-        return APPLY_TEMP_STATUS(caster, StatusMap.Underwater,
-          `${caster.species} dove into the water`)
-      }
-      removeCondition(caster, 'Underwater') // Reset
-      return {
-        msg: [`${caster.species} came up from the water!`]
-      }
-    },
-    onAfterMove: ({caster}) => {
-      if (!getCondition(caster, 'Underwater')) {
-        
-      }
-      return newLog()
-    },
+    onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'Underwater', 'dove into the water!', 'came out of the water!'),
+    onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'Underwater'),
   },
   'Dizzy Punch': {
     name: 'Dizzy Punch',
@@ -2027,25 +2097,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.1,
     type: 'Flying',
-    onBeforeMove: ({caster, move}) => {
-      const inAir = getCondition(caster, 'InAir')
-      if (!inAir) {
-        move.power = 0
-        move.accuracy = Infinity
-        return APPLY_TEMP_STATUS(caster, StatusMap.InAir,
-          `${caster.species} flew to the skies`)
-      }
-      removeCondition(caster, 'InAir') // Reset
-      return {
-        msg: [`${caster.species} came down from the sky!`]
-      }
-    },
-    onAfterMove: ({caster}) => {
-      if (!getCondition(caster, 'InAir')) {
-        
-      }
-      return newLog()
-    },
+    onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'InAir', 'flew to the skies', 'came down from the sky!'),
+    onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'InAir'),
   },
   'Focus Blast': {
     name: 'Focus Blast',
@@ -2238,6 +2291,32 @@ export const Movepool: Movepool = {
       const log = newLog()
       log.push(BUFF_STAT(input.caster, input, 'attack', 1))
       log.push(BUFF_STAT(input.caster, input, 'spAttack', 1))
+      return log
+    }
+  },
+  'Guard Split': {
+    name: 'Guard Split',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Psychic',
+    onBeforeMove: ({target, move}) => {
+      if (getCondition(target, 'Raid')) {
+        move.failed = true
+      }
+      return newLog()
+    },
+    onAfterMove: ({caster, target}) => {
+      const defSum = caster.defense + target.defense
+      const spdSum = caster.spDefense + target.spDefense
+      caster.defense = defSum/2
+      caster.spDefense = spdSum/2
+      target.defense = defSum/2
+      target.spDefense = spdSum/2
+      const log = newLog()
+      log.add(`${caster.species} and ${target.species} split their Defense and Special Defense stats`)
       return log
     }
   },
@@ -2784,7 +2863,7 @@ export const Movepool: Movepool = {
   'Karate Chop': {
     name: 'Karate Chop', type: 'Fighting',
     attackKey: 'attack', defenseKey: 'defense',
-    accuracy: 1, criticalHit: 3, power: 0.7,
+    accuracy: 1, criticalHit: 2, power: 0.7,
     onBeforeMove: nop, onAfterMove: nop,
   },
   'Knock Off': {
@@ -3517,6 +3596,32 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
+  'Power Split': {
+    name: 'Power Split',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Psychic',
+    onBeforeMove: ({target, move}) => {
+      if (getCondition(target, 'Raid')) {
+        move.failed = true
+      }
+      return newLog()
+    },
+    onAfterMove: ({caster, target}) => {
+      const atkSum = caster.attack + target.attack
+      const spaSum = caster.attack + target.attack
+      caster.attack = atkSum/2
+      caster.attack = spaSum/2
+      target.attack = atkSum/2
+      target.attack = spaSum/2
+      const log = newLog()
+      log.add(`${caster.species} and ${target.species} split their Attack and Special Attack stats`)
+      return log
+    }
+  },
   'Power Swap': {
     name: 'Power Swap',
     accuracy: Infinity,
@@ -3697,6 +3802,19 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop,
   },
+  'Quick Guard': {
+    name: 'Quick Guard',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Normal',
+    priority: 3,
+    onBeforeMove: noop,
+    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, StatusMap.ProtectQuick,
+        `${caster.species} shielded itself!`)
+  },
   'Quiver Dance': {
     name: 'Quiver Dance',
     accuracy: Infinity,
@@ -3817,6 +3935,13 @@ export const Movepool: Movepool = {
       }
       return newLog()
     }
+  },
+  'Razor Wind': {
+    name: 'Razor Wind', type: 'Normal',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1, accuracy: 1, criticalHit: 2,
+    onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'WindingRazors', 'started drawing the wind', 'released blades of wind!'),
+    onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'WindingRazors'),
   },
   Reflect: {
     name: 'Reflect',
@@ -4221,6 +4346,8 @@ export const Movepool: Movepool = {
     name: 'Shadow Force', type: 'Ghost',
     attackKey: 'attack', defenseKey: 'defense',
     power: 1.4, accuracy: 1, criticalHit: 1,
+    // TODO Need to add protect break
+    // onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'AShadow', 'dissolved into the ground', 'appeared from the shadows!'),
     onBeforeMove: ({caster, target, move}) => {
       const ashadow = getCondition(caster, 'AShadow')
       if (!ashadow) {
@@ -4237,7 +4364,7 @@ export const Movepool: Movepool = {
         msg: [`${caster.species} appeared from the shadows!`]
       }
     },
-    onAfterMove: nop,
+    onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'AShadow'),
   },
   'Shadow Punch': {
     name: 'Shadow Punch',
@@ -4343,6 +4470,28 @@ export const Movepool: Movepool = {
     sound: true,
     onBeforeMove: nop,
     onAfterMove: (inp) => Sleep(inp, 1),
+  },
+  'Skull Bash': {
+    name: 'Skull Bash', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.5, accuracy: 1, criticalHit: 1,
+    onBeforeMove: (inp) => {
+      const log = BUFF_STAT(inp.caster, inp, 'defense')
+      log.push(multiTurnOnBeforeMove(inp, 'SkullDrawn', 'drew its head back', 'shot forward!'))
+      return log
+    },
+    onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'WindingRazors'),
+  },
+  'Sky Attack': {
+    name: 'Sky Attack', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.6, accuracy: 1, criticalHit: 2,
+    onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'SkullDrawn', 'drew its head back', 'shot forward!'),
+    onAfterMove: (inp) => {
+      const log = multiTurnOnAfterMove(inp, 'SkyPrepared')
+      log.push(Flinch(inp, 0.3))
+      return log
+    },
   },
   'Sky Uppercut': {
     name: 'Sky Uppercut',
@@ -4724,6 +4873,17 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Sweet Kiss': {
+    name: 'Sweet Kiss',
+    accuracy: 0.75,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Fairy',
+    onBeforeMove: nop,
+    onAfterMove: (inp) => Confuse(inp, 1),
+  },
   Swift: {
     name: 'Swift',
     accuracy: Infinity,
@@ -4964,6 +5124,22 @@ export const Movepool: Movepool = {
       log.push(BUFF_STAT(inp.target, inp, 'defense', -1))
       return log
     }
+  },
+  'Toxic': {
+    name: 'Toxic',
+    accuracy: 0.9,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Poison',
+    onBeforeMove: nop,
+    onAfterMove: (inp) => {
+      const log = newLog()
+      log.push(Poison(inp, 1))
+      log.push(APPLY_TEMP_STATUS(inp.target, {...StatusMap['PoisonBad']}, `${inp.target} was badly poisoned`))
+      return log
+    },
   },
   'Toxic Thread': {
     name: 'Toxic Thread',

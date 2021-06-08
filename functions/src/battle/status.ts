@@ -450,6 +450,25 @@ export const StatusMap: IStatusMap = {
     onAfterTargetMove: nop,
     onDeactivation: nop,
   },
+  PoisonBad: {
+    name: 'PoisonBad',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: (target, status) => {
+      const log = newLog()
+      if (getCondition(target, 'Raid')) {
+        log.push(logDamage(target, target.totalHp / 48 * status.turnsActive))
+      } else {
+        log.push(logDamage(target, target.totalHp / 16 * status.turnsActive))
+      }
+      log.add(`${target.species} took more damage from the severe poison`)
+      return log
+    },
+    onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+  },
   Protect: {
     name: 'Protect',
     turnsActive: 0,
@@ -489,6 +508,27 @@ export const StatusMap: IStatusMap = {
     onAfterTargetMove: nop,
     onDeactivation: nop,
     onTargetMove: nop,
+  },
+  ProtectQuick: {
+    name: 'ProtectQuick',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: (caster) => {
+      removeCondition(caster, 'ProtectQuick')
+      return nop()
+    },
+    onTargetMove: ({target, move}) => {
+      if (move.priority > 0) {
+        move.failed = true // Move fails
+        return {
+          msg: [`${target.species} protected itself!`]
+        }
+      }
+      return newLog() // No protection
+    },
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
   },
   Raid: {
     name: 'Raid',
@@ -742,4 +782,34 @@ export const StatusMap: IStatusMap = {
     onAfterTargetMove: nop,
     onDeactivation: nop,
   },
+  WindingRazors: {
+    name: 'WindingRazors',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  SkullDrawn: {
+    name: 'SkullDrawn',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  SkyPrepared: {
+    name: 'SkyPrepared',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  }
 }

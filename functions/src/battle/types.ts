@@ -109,7 +109,9 @@ export type TStatus =
   'Paralyzed' |
   'Petal Dancing' |
   'Poison' |
+  'PoisonBad' |
   'Protect' |
+  'ProtectQuick' |
   'Quick' |
   'Raid' |
   'Raid Protect' |
@@ -122,7 +124,10 @@ export type TStatus =
   'Underwater' |
   'InAir' |
   'Bouncing' |
-  'Wishful'
+  'Wishful' |
+  'WindingRazors' |
+  'SkullDrawn' |
+  'SkyPrepared'
 
 export interface Status {
   name: TStatus
