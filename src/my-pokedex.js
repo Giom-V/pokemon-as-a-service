@@ -13,7 +13,7 @@ import './shared-styles.js';
 import { Badge } from './shared/badge.js';
 import { openPokedex, ObjectEntries } from './utils.js';
 import * as Sprite from './shared/sprites.js';
-import { SHINY_KANTO, SHINY_JOHTO, SHINY_HOENN, SHINY_SINNOH, SHINY_LIST_ALL } from './shared/shiny';
+import { SHINY_KANTO, SHINY_JOHTO, SHINY_HOENN, SHINY_SINNOH, SHINY_UNOVA, SHINY_LIST_ALL } from './shared/shiny';
 import * as Pkmn from './shared/pokemon';
 
 const RANGE = [
@@ -221,7 +221,9 @@ class MyPokedex extends PolymerElement {
       invalidList.forEach(badge => {
         window.requestAnimationFrame(() => {
           const selector = `#badge-${badge.replace('!', 'exc').replace('?', 'que')}`
-          this.$[`card`].querySelector(selector).classList.remove('invalid')
+          try {
+            this.$[`card`].querySelector(selector).classList.remove('invalid')
+          } catch (e) { /* Probably a form that doesn't exist on page */ }
         })
       })
     }
@@ -260,7 +262,7 @@ class MyPokedex extends PolymerElement {
     const sinnohSet = this.getRegionalSet(pokemonList, RANGE[4])
     this.$['count-sinnoh'].innerText = sinnohSet.size
     this.$['total-sinnoh'].innerText = TOTAL[4]
-    if (sinnohSet.size === TOTAL[3]) {
+    if (sinnohSet.size === TOTAL[4]) {
       this.$['count-sinnoh'].innerText += ' 🎉'
     }
     for (const badge of sinnohSet) {
@@ -270,7 +272,7 @@ class MyPokedex extends PolymerElement {
     const unovaSet = this.getRegionalSet(pokemonList, RANGE[5])
     this.$['count-unova'].innerText = unovaSet.size
     this.$['total-unova'].innerText = TOTAL[5]
-    if (unovaSet.size === TOTAL[3]) {
+    if (unovaSet.size === TOTAL[5]) {
       this.$['count-unova'].innerText += ' 🎉'
     }
     for (const badge of unovaSet) {
