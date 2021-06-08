@@ -142,7 +142,7 @@ export const unova: PokemonData = {/*
       'Hail', 'Dig', 'Aerial Ace', 'Scald', 'Brine', 'Screech', 'Icy Wind',
       'Iron Tail', 'Hydro Cannon', 'Knock Off', 'Superpower',
     ]
-  },/*
+  },
   'potw-504': {
     species: 'Patrat', type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -170,7 +170,7 @@ export const unova: PokemonData = {/*
       'Iron Tail', 'Thunder Punch', 'Knock Off', 'Ice Punch', 'Fire Punch',
       'Thunder Wave', 'Focus Blast', 'Confuse Ray',
     ],
-  },
+  },/*
   'potw-506': {
     species: 'Lillipup', type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -600,7 +600,7 @@ export const unova: PokemonData = {/*
       'Protect', 'Swagger', 'Bulk Up', 'Sunny Day', 'Rain Dance',
       'Knock Off', 'Work Up',
     ]
-  },
+  },*/
   'potw-535': {
     species: 'Tympole', type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -647,7 +647,7 @@ export const unova: PokemonData = {/*
       'Hail', 'Rain Dance', 'Knock Off', 'Aqua Ring', 'Endeavor',
       'Mist',
     ]
-  },
+  },/*
   'potw-538': {
     species: 'Throh', type1: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
@@ -840,7 +840,7 @@ export const unova: PokemonData = {/*
       'Superpower', 'Protect', 'Swagger', 'Agility', 'Hail',
       'Rain Dance', 'Endeavor', 'Soak',
     ]
-  },
+  },*/
   'potw-551': {
     species: 'Sandile', type1: 'Ground', type2: 'Dark',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -889,7 +889,7 @@ export const unova: PokemonData = {/*
       'Swagger', 'Bulk Up', 'Sandstorm', 'Knock Off', 'Embargo',
       'Hone Claws',
     ]
-  },
+  },/*
   'potw-554': {
     species: 'Darumaka', type1: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -951,7 +951,7 @@ export const unova: PokemonData = {/*
       'Swagger', 'Sunny Day', 'Knock Off', 'Grass Whistle', 'Cotton Spore',
       'Safeguard', 'Ingrain', 'Acupressure', 'Endeavor', 'Cotton Guard',
     ]
-  },
+  },*/
   'potw-557': {
     species: 'Dwebble', type1: 'Bug', type2: 'Rock',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -983,7 +983,7 @@ export const unova: PokemonData = {/*
       'Iron Defense', 'Sandstorm', 'Knock Off', 'Rock Polish', 'Hone Claws',
       'Shell Smash',
     ]
-  },
+  },/*
   'potw-559': {
     species: 'Scraggy', type1: 'Dark', type2: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1399,7 +1399,7 @@ export const unova: PokemonData = {/*
       'Weather Ball', 'Protect', 'Swagger', 'Iron Defense', 'Hail',
       'Rain Dance', 'Light Screen', 'Autotomize', 'Mist',
     ]
-  },
+  },*/
   'potw-585': {
     species: 'Deerling', type1: 'Normal', type2: 'Grass',
     syncableForms: ['spring', 'summer', 'autumn', 'winter'],
@@ -1431,7 +1431,7 @@ export const unova: PokemonData = {/*
       'Sunny Day', 'Rain Dance', 'Grass Whistle', 'Light Screen', 'Safeguard',
       'Charm', 'Work Up',
     ]
-  },
+  },/*
   'potw-587': {
     species: 'Emolga', type1: 'Electric', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',

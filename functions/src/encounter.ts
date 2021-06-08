@@ -306,6 +306,9 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
   list.push(...addIf(P.Snivy, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
   list.push(...addIf(P.Tepig, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
   list.push(...addIf(P.Oshawott, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
+  list.push(...addIf(P.Patrat, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', other: p.user.berryGrown >= 16}, p))
+  list.push(...addIf(P.Tympole, {gate: CATCH_CHARM_DPPT, terrain: 'Bay', other: user.researchCompleted >= 4}, p))
+  list.push(...addIf(P.Sandile, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', other: user.battleStadiumRecord[1] >= 4}, p))
 
   return {
     shinyMultipler: 1,
@@ -322,6 +325,7 @@ const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
 const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
   const p = {user: user as Users.Doc, location}
   const time = timeOfDay(spacetime(now, location.timezone))
+  const nowSeason = season(location, now)
 
   const list: BadgeId[] = [
     P.Bulbasaur,
@@ -473,6 +477,14 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
   list.push(...addIf(P.Servine, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
   list.push(...addIf(P.Pignite, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
   list.push(...addIf(P.Dewott, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
+  list.push(...addIf(P.Watchog, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', other: p.user.berryGrown >= 16}, p))
+  list.push(...addIf(P.Palpitoad, {gate: CATCH_CHARM_DPPT, terrain: 'Bay', weather: 'Rain', other: p.user.researchCompleted >= 4}, p))
+  list.push(...addIf(P.Dwebble, {gate: CATCH_CHARM_DPPT, terrain: 'Beach', other: p.user.raidRecord[1] >= 4}, p))
+  list.push(...addIf(Pokemon(P.Deerling, {form: 'spring'}), {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', other: nowSeason === 'Spring'}, p))
+  list.push(...addIf(Pokemon(P.Deerling, {form: 'summer'}), {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', other: nowSeason === 'Summer'}, p))
+  list.push(...addIf(Pokemon(P.Deerling, {form: 'autumn'}), {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', other: nowSeason === 'Autumn'}, p))
+  list.push(...addIf(Pokemon(P.Deerling, {form: 'winter'}), {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', other: nowSeason === 'Winter'}, p))
+  list.push(...addIf(P.Krokorok, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', weather: 'Sandstorm', other: user.battleStadiumRecord[1] >= 4}, p))
 
   return {
     shinyMultipler: 1,
@@ -611,6 +623,14 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
   list.push(...addIf(P.Serperior, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
   list.push(...addIf(P.Emboar, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
   list.push(...addIf(P.Samurott, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
+  list.push(...addIf(P.Seismitoad, {gate: CATCH_CHARM_DPPT, terrain: 'Bay', weather: 'Rain', other: user.researchCompleted >= 4}, p))
+  list.push(...addIf(P.Crustle, {gate: CATCH_CHARM_DPPT, terrain: 'Beach', weather: 'Sandstorm', other: p.user.raidRecord[1] >= 4}, p))
+  // list.push(...addIf(P.Excadrill, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Sandstorm', other: p.user.raidRecord[1] >= 4}, p))
+  list.push(...addIf(Pokemon(P.Sawsbuck, {form: 'spring'}), {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', weather: 'Sunny', other: nowSeason === 'Spring'}, p))
+  list.push(...addIf(Pokemon(P.Sawsbuck, {form: 'summer'}), {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', weather: 'Sunny', other: nowSeason === 'Summer'}, p))
+  list.push(...addIf(Pokemon(P.Sawsbuck, {form: 'autumn'}), {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', weather: 'Sunny', other: nowSeason === 'Autumn'}, p))
+  list.push(...addIf(Pokemon(P.Sawsbuck, {form: 'winter'}), {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', weather: 'Sunny', other: nowSeason === 'Winter'}, p))
+  list.push(...addIf(P.Krookodile, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', weather: 'Sandstorm', region: 'Africa / Middle East', other: user.battleStadiumRecord[1] >= 4}, p))
 
   return {
     shinyMultipler: 1,
