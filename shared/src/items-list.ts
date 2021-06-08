@@ -644,6 +644,17 @@ const BERRY_TREASURE = (label): Berry => {
   }
 }
 
+const BERRY_TREASURE2 = (label): Berry => {
+  return {
+    label, category: 'berry',
+    description: 'A very rare berry.',
+    battle: false, daycare: false,
+    buy: 0, sell: 10,
+    functional: false,
+    growTime: 96, yield: {min: 2, max: 5},
+  }
+}
+
 const ITEMS_BERRIES: BerryList = {
   oran: BERRY_SIMPLE('Oran Berry', 'A berry that heals some health in a pinch.'),
   aspear: BERRY_SIMPLE('Aspear Berry', 'A berry that treats freezing when eaten.'),
@@ -732,6 +743,16 @@ const ITEMS_BERRIES: BerryList = {
   spelon: BERRY_TREASURE('Spelon Berry'),
   watmel: BERRY_TREASURE('Watmel Berry'),
   wepear: BERRY_TREASURE('Wepear Berry'),
+  kee: BERRY_TREASURE2('Kee Berry'),
+  maranga: BERRY_TREASURE2('Maranga Berry'),
+  aguav: BERRY_TREASURE2('Aguav Berry'),
+  grepa: BERRY_TREASURE2('Grepa Berry'),
+  hondew: BERRY_TREASURE2('Hondew Berry'),
+  iapapa: BERRY_TREASURE2('Iapapa Berry'),
+  mago: BERRY_TREASURE2('Mago Berry'),
+  qualot: BERRY_TREASURE2('Qualot Berry'),
+  tamato: BERRY_TREASURE2('Tamato Berry'),
+  wiki: BERRY_TREASURE2('Wiki Berry'),
 }
 
 const ITEMS_FERTILIZER: ItemList = {
@@ -804,7 +825,7 @@ const ITEMS_FERTILIZER: ItemList = {
   classicmulch: {
     label: 'Classic Mulch', category: 'fertilizer',
     description: 'A mulch that smells unpleasant. It decreases growth time.',
-    buy: 0, sell: 0,
+    buy: 3, sell: 1,
     battle: false, daycare: false,
   },
   pokesnack: {

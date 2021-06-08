@@ -47,6 +47,12 @@ export const TYPE_PINCH_BERRY: ItemId[] = [
   'liechi', 'ganlon', 'salac', 'petaya', 'micle', 'cutsap', 'jaboca', 'rowap',
 ]
 
+export const TYPE_TREASURE_BERRY: ItemId[] = [
+  'belue', 'bluk', 'cornn', 'durin', 'magost', 'nanab', 'nomel', 'pamtre',
+  'pinap', 'rabuta', 'razz', 'spelon', 'watmel', 'wepear', 'kee', 'maranga',
+  'aguav', 'grepa', 'hondew', 'iapapa', 'mago', 'qualot', 'tamato', 'wiki',
+]
+
 export const TYPE_DPPT_HOLD: ItemId[] = [
   'scopelens', 'widelens', 'lifeorb', 'toxicorb', 'flameorb', 'choiceband',
   'choicescarf', 'choicespecs', 'blacksludge', 'expertbelt', 'metronome',
@@ -217,4 +223,12 @@ export const PRIZE_TIERS = [{
     'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
     ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD,
     ...TYPE_ELEMENTAL_BERRY, ...TYPE_PINCH_BERRY]
+}, {
+  wins: winTier(14),
+  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
+    ...TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
+    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD,
+    ...TYPE_ELEMENTAL_BERRY, ...TYPE_PINCH_BERRY,
+    ...TYPE_TREASURE_BERRY]
 }]
