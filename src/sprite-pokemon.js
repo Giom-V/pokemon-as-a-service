@@ -7,9 +7,14 @@ class SpritePokemon extends PolymerElement {
   static get template() {
     return html`
       <style include="shared-styles">
+        :host {
+          display: inline-block;
+        }
+
         img {
-          height: 40px;
+          display: block;
           width: 40px;
+          height: 40px;
           cursor: pointer;
         }
 
@@ -38,8 +43,8 @@ class SpritePokemon extends PolymerElement {
       <img src$="{{src}}"
         class$="var{{var}}"
         alt$="{{alt}}"
-        title$="{{alt}}" />
-      `
+        title$="{{alt}}">
+    `
   }
 
   static get properties() {

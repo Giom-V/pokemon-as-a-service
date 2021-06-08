@@ -62,35 +62,35 @@ test('Test unpopulated data', t => {
 
 test('Egg moves', t => {
   // Pidgey w/o egg move
-  const pidgeyPlain = getEggMoveVariation('potw-018', 'potw-018', 'potw-016')
+  const pidgeyPlain = getEggMoveVariation('potw-018', 'potw-018')
   t.is(undefined, pidgeyPlain)
 
   // Skarmory breeds Steel Wing
-  const pidgeySteelWing = getEggMoveVariation('potw-018', 'potw-227', 'potw-016')
+  const pidgeySteelWing = getEggMoveVariation('potw-018', 'potw-227')
   t.is(1, pidgeySteelWing)
 
   // Donphan's `move` is a string
-  const phanpyPlayRough = getEggMoveVariation('potw-231', 'potw-303', 'potw-230')
+  const phanpyPlayRough = getEggMoveVariation('potw-231', 'potw-303')
   t.is(1, phanpyPlayRough)
 
   // Breed variant Pokémon from variant Pokemon
-  const roseliaShadowBall = getEggMoveVariation('potw-315', 'potw-315-var1', 'potw-315')
+  const roseliaShadowBall = getEggMoveVariation('potw-315', 'potw-315-var1')
   t.is(1, roseliaShadowBall)
 
   // Check var2 works as well
-  const whismurDisarmingVoice = getEggMoveVariation('potw-295', 'potw-174', 'potw-293')
+  const whismurDisarmingVoice = getEggMoveVariation('potw-295', 'potw-174')
   t.is(2, whismurDisarmingVoice)
 
   // Ensure shiny Pokémon do not break
-  const shinyWhismur = getEggMoveVariation('potw-295', 'potw-174', 'potw-293-shiny')
+  const shinyWhismur = getEggMoveVariation('potw-295-shiny', 'potw-174-shiny')
   t.is(2, shinyWhismur)
 
   // Ensure var0 Pokémon cannot be passed
-  const caterpieSimple = getEggMoveVariation('potw-012-var0', 'potw-012-var0', 'potw-010')
+  const caterpieSimple = getEggMoveVariation('potw-012-var0', 'potw-012-var0')
   t.is(undefined, caterpieSimple)
 
   // Ensure support moves (stored in `.moveAll` get passed along)
-  const igglybuffSing = getEggMoveVariation('potw-040-var1', 'potw-040-var1', 'potw-174')
+  const igglybuffSing = getEggMoveVariation('potw-040-var1', 'potw-040-var1')
   t.is(1, igglybuffSing)
 
   // Ensure this is passed to the baby
@@ -108,7 +108,7 @@ test('Spinda baby has random form', t => {
   const spindaBadge = Badge.toBadge(spindaUnobtainable)
   t.is(spindaBadge.form, 'form')
   const spindaBaby = Badge.toBadge(generateEgg(P.Spinda, P.Spinda, 'MOTHER-LIKE', {itemConsumed: false}))
-  t.true(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'].includes(spindaBaby.form))
+  t.true([...'abcdefghi'].includes(spindaBaby.form))
 })
 
 test('generateEgg', t => {
@@ -141,4 +141,7 @@ test('Happiny through Incense', t => {
 
   const babyBadge = generateEgg(P.Chansey, P.Chansey, 'MOTHER-LIKE', incense)
   t.is('potw-440', babyBadge)
+
+  const babyBadge2 = generateEgg(P.Chansey, P.Chansey, 'MOTHER-LIKE', {itemConsumed: false}, incense)
+  t.is('potw-440', babyBadge2)
 })

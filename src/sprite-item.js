@@ -7,14 +7,20 @@ class SpriteItem extends PolymerElement {
   static get template() {
     return html`
       <style include="shared-styles">
+        :host {
+          display: inline-block;
+        }
+
         img {
+          display: block;
           width: 32px;
+          height: 32px;
           object-fit: none;
         }
       </style>
 
-      <img src$="{{src}}" alt$="{{alt}}" title$="{{alt}}" />
-      `
+      <img src$="{{src}}" alt$="{{alt}}" title$="{{alt}}">
+    `
   }
 
   static get properties() {

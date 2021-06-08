@@ -174,7 +174,7 @@ class DayCare extends PolymerElement {
     this.$['toggle-private'].onclick = () => {
       if (this.$['toggle-private'].checked) {
         this.elPokemon.multiple = true
-        this.elBag.multiple = false // No need to send multiple
+        this.elBag.multiple = true
       } else {
         this.elPokemon.multiple = false
         this.elBag.multiple = false

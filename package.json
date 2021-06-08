@@ -46,7 +46,7 @@
     "@polymer/paper-tabs": "^3.1.0",
     "@polymer/paper-toast": "^3.0.1",
     "@polymer/paper-toggle-button": "^3.0.1",
-    "@polymer/polymer": "^3.0.1",
+    "@polymer/polymer": "^3.4.1",
     "@webcomponents/webcomponentsjs": "^2.0.0",
     "cel-spec-js": "file:cel-spec-js-v1.0.0.tgz",
     "web-animations-js": "^2.3.1"

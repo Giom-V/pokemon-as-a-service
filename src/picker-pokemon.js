@@ -107,33 +107,32 @@ class PokemonPicker extends PolymerElement {
   }
 
   handleClick(ev) {
-    console.log(ev.path)
-    const img = ev.path[2]
+    const sprite = ev.target
     if (this.customClick) {
-      this.customClick(img.dataset.key) 
+      this.customClick(sprite.dataset.key)
       return
     }
 
-    const selection = img.dataset.key
-    const index = this._selectedImg.indexOf(img)
+    const selection = sprite.dataset.key
+    const index = this._selectedSprite.indexOf(sprite)
     if (this.multiple) {
       if (index > -1) {
         this._selected.splice(index, 1)
-        this._selectedImg.splice(index, 1)
-        img.classList.remove('selected')
+        this._selectedSprite.splice(index, 1)
+        sprite.classList.remove('selected')
       } else {
         this._selected.push(selection)
-        this._selectedImg.push(img)
-        img.classList.add('selected')
+        this._selectedSprite.push(sprite)
+        sprite.classList.add('selected')
       }
     } else {
       this._selected = [selection]
-      this.$.pokemon.querySelectorAll('img').forEach((el) => {
+      this.$.pokemon.querySelectorAll('sprite-pokemon').forEach((el) => {
         el.classList.remove('selected')
       })
-      img.classList.add('selected')
+      sprite.classList.add('selected')
     }
-    
+
     if (this.customListener) {
       this.customListener()
     }
@@ -141,8 +140,8 @@ class PokemonPicker extends PolymerElement {
 
   reset() {
     this._selected = []
-    this._selectedImg = []
-    this.$.pokemon.querySelectorAll('img').forEach((el) => {
+    this._selectedSprite = []
+    this.$.pokemon.querySelectorAll('sprite-pokemon').forEach((el) => {
       el.classList.remove('selected')
     })
     if (this.customListener) {
@@ -310,7 +309,7 @@ class PokemonPicker extends PolymerElement {
     super.connectedCallback();
     this.currentBadges = []
     this._selected = []
-    this._selectedImg = []
+    this._selectedSprite = []
     this.$.filter.oninput = (_) => {
       if (this.useCel) {
         this.renderCel()
