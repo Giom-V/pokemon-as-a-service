@@ -65,7 +65,8 @@ class MyApp extends PolymerElement {
           --h1-color: #212121;
           --input-bg: inherit;
           --plane-bg: #efefef;
-          --link-color: inherit;
+          --link-color: initial;
+          --link-color-visited: initial;
 
           display: block;
         }
@@ -82,6 +83,7 @@ class MyApp extends PolymerElement {
           --primary-text-color: #ccc;
           --plane-bg: #424242;
           --link-color: #03A9F4;
+          --link-color-visited: #83A9F4;
           --paper-toggle-button-unchecked-bar-color: #FFF;
 
           color: #ccc;
