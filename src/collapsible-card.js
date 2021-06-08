@@ -19,25 +19,40 @@ class CollapsibleCard extends PolymerElement {
           min-height: 14px;
         }
 
-        button[aria-expanded="false"] ~ slot[name="content"] {
+        /*button[aria-expanded="false"] ~ slot[name="content"] {
           display: none;
+        }
+
+        button[aria-expanded="true"] ~ slot[name="content"] {
+          display: block;
+        }*/
+
+        button[aria-expanded="false"] ~ slot {
+          display: none;
+        }
+
+        button[aria-expanded="true"] ~ slot {
+          display: block;
         }
 
         button[aria-expanded="true"]::before {
           content: "▲";
-          color: var(--text-primary-color);
+          color: var(--primary-text-color);
         }
         
         button[aria-expanded="false"]::before {
           content: "▼";
-          color: var(--text-primary-color);
+          color: var(--primary-text-color);
         }
       </style>
 
       <div class="card">
-        <button id="cardToggle" aria-controls="content" aria-label="Hide card">
+        <button id="cardToggle"
+            aria-controls="content"
+            aria-label="Hide card"
+            aria-expanded="true">
         </button>
-        <slot id="slot" name="content"></slot>
+        <slot id="slot"></slot>
       </div>
       `
   }
