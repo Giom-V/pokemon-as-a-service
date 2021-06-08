@@ -433,6 +433,10 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   const {species, isPrivate} = data
   let {heldItem} = data
   let speciesId
+  if (!species) {
+    throw new functions.https.HttpsError('invalid-argument',
+      `Public day care requires Pokémon, found nothing`)
+  }
   if (species.length !== 1 && !isPrivate) {
     throw new functions.https.HttpsError('invalid-argument',
       `Public day care requires 1 Pokémon, found ${species.length}`)
@@ -777,7 +781,11 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     }
     const badge = Badge.toBadge(egg.species)
 
-    const eggCanBeShiny = (SHINY_LIST.includes(egg.species) || Club.babyProduced.includes(egg.species))
+    const eggCanBeShiny = (SHINY_LIST.includes(Badge.toSimpleString(egg.species)) ||
+      Club.babyProduced.includes(Badge.toSimpleString(egg.species)))
+    console.log('Can be shiny', egg.species, eggCanBeShiny, ':',
+        SHINY_LIST.includes(Badge.toSimpleString(egg.species)),
+        Club.babyProduced.includes(Badge.toSimpleString(egg.species)))
     if (!specials.shiny && eggCanBeShiny) {
       // BREEDING CLUB SPECIAL - 3x increase to be shiny in public daycare
       if (!isPrivate && Club.babyProduced.includes(egg.species)) {
