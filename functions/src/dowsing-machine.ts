@@ -122,15 +122,15 @@ const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string)
     } else {
       hiddenItemsFound.push(hiddenItem);
       items[item] = !items[item] ? 1 : items[item] + 1;
-      await t.update(userRef, {
+      t.update(userRef, {
         hiddenItemsFound,
         items
       })
-      console.log(item);
-      const url = Sprite.item(item)
+      const label = ITEMS[item].label
       return {
-        html: `You found a ${item}! The ${item} was placed in your bag.<br>
-          <img src="${url}" title="${item}" />`
+        html: `You found a <strong>${label}</strong>! The <strong>${label}</strong> was placed in your bag.
+          <br><br>
+          <sprite-item item="${item}"></sprite-item>`
       }
     }
   })
@@ -281,7 +281,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
   if (hiddenItem === L.MEWTWO) {
     // Mewtwo
     return {
-      html: `<img src="${Sprite.badge('potw-mail-mewtwo')}" /><br>` +
+      html: `<img src="${Sprite.quest('potw-item-airmail')}" /><br>` +
         `<img src="${Sprite.pkmn('potw-150')}" /><br>` +
         `Mewtwo has appeared in front of you. It seems intrigued by you.`
     }
@@ -538,9 +538,9 @@ async function runHaircutShop(t: FirebaseFirestore.Transaction,
 async function runRadioQuiz(hiddenItem: string, items: Record<ItemId, number>) {
   let question;
   if (!('darkstone' in items) || items.darkstone < 1) {
-    question = Questions.filter(q => q.id === 'gen5.philosophy')
+    question = Questions.filter(q => q.id === 'gen5.philosophy')[0]
   } else if (!('lightstone' in items) || items.lightstone < 1) {
-    question = Questions.filter(q => q.id === 'gen5.philosophy')
+    question = Questions.filter(q => q.id === 'gen5.philosophy')[0]
   } else {
     const radioQuestions = Object.keys(Questions)
     const questionId = Utils.randomItem(radioQuestions)
