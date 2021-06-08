@@ -109,6 +109,9 @@ class PokeEncounters extends PolymerElement {
         <template is="dom-if" if="[[hasCatchRse]]">
           <img src="[[hasCatchRse]]" title="RSE Catching Charm" />
         </template>
+        <template is="dom-if" if="[[hasCatchDppt]]">
+          <img src="[[hasCatchDppt]]" title="DPPt Catching Charm" />
+        </template>
 
         <p>
           You are currently in <b>[[locationsLabel]]</b>.
@@ -210,6 +213,9 @@ class PokeEncounters extends PolymerElement {
     }
     if (hiddenItemsFound.includes(Q.CATCH_CHARM_RSE)) {
       this.hasCatchRse = Sprite.item('catchingcharm-rse')
+    }
+    if (hiddenItemsFound.includes(Q.CATCH_CHARM_DPPT)) {
+      this.hasCatchDppt = Sprite.item('catchingcharm-dppt')
     }
   }
 
