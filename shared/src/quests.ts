@@ -342,7 +342,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
 }, {
   docId: L.ARCEUS,
   quest: L.captureArceus,
-  badge: 'potw-493',
+  badge: 'azureflute',
   title: 'Judgment Day',
   gate: CATCH_CHARM_RSE,
   hint: ['You pick up an azure flute.'],
@@ -390,14 +390,14 @@ export const GLOBAL_QUEST_DATE = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'shinyRegisteel',
-  badge: 'potw-379-shiny',
-  boss: 'potw-379-shiny-var1' as P.BadgeId,
-  title: 'Shiny Registeel Raids',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'shinyKyogre',
+  badge: 'potw-382-shiny',
+  boss: Pokemon(P.Kyogre, {shiny: true, var: 1}),
+  title: 'Shiny Kyogre Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Registeel raids.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Kyogre raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Achivement[] = [{
