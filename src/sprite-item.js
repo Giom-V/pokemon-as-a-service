@@ -29,7 +29,9 @@ class SpriteItem extends PolymerElement {
 
   _spriteChanged(newv, oldv) {
     this.src = Sprite.item(newv)
-    this.alt = ITEMS[newv].label
+    if (ITEMS[newv]) {
+      this.alt = ITEMS[newv].label
+    }
   }
 
   connectedCallback() {
