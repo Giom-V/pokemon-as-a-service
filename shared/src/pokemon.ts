@@ -6,6 +6,7 @@ import { johto } from "./pokemon/johto"
 import { hoenn } from "./pokemon/hoenn"
 import { sinnoh } from "./pokemon/sinnoh"
 import { unova } from "./pokemon/unova"
+import { BadgeId } from "./type-pokemon"
 
 export const datastore: PokemonData = {
   ...kanto,
@@ -26,11 +27,11 @@ export const get = (id: string) => {
         if (!(simpleId in datastore)) {
           return undefined
         }
-        return {...datastore[simpleId]}
+        return {...datastore[simpleId], key: simpleId as BadgeId}
       }
-      return {...datastore[lookupId]}
+      return {...datastore[lookupId], key: lookupId as BadgeId}
     }
-    return {...datastore[id]}
+    return {...datastore[id], key: id as BadgeId}
   })()
   if (!baseDoc) return undefined
   // Now we are guaranteeing baseDoc.move is an array

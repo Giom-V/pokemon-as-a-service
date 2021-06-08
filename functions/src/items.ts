@@ -116,20 +116,24 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
       hours,
     }
 
-    const res = useItem(itemUsageParams)
-    if (res.consumedItem) {
-      items[item]-- // Remove item from your bag
+    try {
+      const res = useItem(itemUsageParams)
+      if (res.consumedItem) {
+        items[item]-- // Remove item from your bag
+      }
+  
+      currentBadges[res.index] = res.output
+      if (res.others?.length) {
+        currentBadges.push(...res.others)
+      }
+      t.update(doc.ref, {
+        items,
+        currentBadges
+      })
+      return { currentBadge: res.output }
+    } catch (e) {
+      throw new functions.https.HttpsError('failed-precondition', e)
     }
-
-    currentBadges[res.index] = res.output
-    if (res.others?.length) {
-      currentBadges.push(...res.others)
-    }
-    await t.update(doc.ref, {
-      items,
-      currentBadges
-    })
-    return { currentBadge: res.output }
   })
 
   if (!currentBadge) {

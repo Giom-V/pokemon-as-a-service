@@ -930,7 +930,8 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   const processedTargetBadge = {...badge}
   processedTargetBadge.shiny = false
   processedTargetBadge.variant = undefined
-  const simple = Badge.toString(processedTargetBadge)
+  const processedTarget = Badge.toString(processedTargetBadge)
+  const simple = Pkmn.get(target).key
   processedTargetBadge.gender = undefined
   const sansgender = Badge.toString(processedTargetBadge)
 
@@ -941,7 +942,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   if (Badge.exactSpecies2(availablity.filter, simple)?.length === 0) {
     throw new Error(`Cannot use item ${item} on target ${target}`)
   }
-  if (!availablity.usable(simple, currentBadges, hours)) {
+  if (!availablity.usable(processedTarget, currentBadges, hours)) {
     throw new Error(`Cannot use item ${item} on target ${target} at this time`)
   }
 
@@ -989,6 +990,8 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   let transform: EvolutionEntry;
   if (typeof availablity.pokemon[simple] === 'object') {
     transform = availablity.pokemon[simple] as EvolutionEntry
+  } else if (typeof availablity.pokemon[processedTarget] === 'object') {
+    transform = availablity.pokemon[processedTarget] as EvolutionEntry
   } else if (typeof availablity.pokemon[sansgender] === 'object') {
     transform = availablity.pokemon[sansgender] as EvolutionEntry
   } else if (typeof availablity.pokemon[simple] === 'function') {
