@@ -3,15 +3,15 @@ import * as admin from 'firebase-admin'
 import { SHINY_LIST_ALL } from './shared/shiny';
 import { GROUP_BADGE_ID, MAIL_BADGES } from './game-config';
 import { LEGENDARY_ITEM_QUESTS, SHINY_CHARM, } from './shared/quests'
-import * as L from './shared/legendary-quests'
-import { UserDoc, Users } from './db-types';
+import { HiddenItemDoc, UnownDoc, Users } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
-import { Badge } from './shared/badge';
+import { Badge, Pokemon, PokemonForm } from './shared/badge';
 import * as P from './shared/type-pokemon'
 import { calculateNetWorth } from './users.utils'
+import {FireRef} from './firetype'
 const bucket = admin.storage().bucket()
-const db = admin.firestore();
+const db = firestoreTyped(admin.firestore())
 
 const allSettled = require('promise.allsettled');
 
@@ -88,11 +88,11 @@ async function syncBadgesToSheet(auth) {
         return await db.collection('users')
           .limit(LIMIT)
           .startAfter(lastDoc)
-          .get()
+          .get<Users.Doc>()
       } else {
         return await db.collection('users')
         .limit(LIMIT)
-        .get()
+        .get<Users.Doc>()
       }
     })()
     // Update token
@@ -105,14 +105,14 @@ async function syncBadgesToSheet(auth) {
           return;
       }
       // doc.data() is never undefined for query doc snapshots
-      const {ldap, currentBadges, pokedex, settings} = doc.data() as UserDoc
+      const {ldap, currentBadges, pokedex, settings} = doc.data()
       letsGooglePlayers.add(`${ldap}@google.com`);
       // Perform backup (async -- don't await (TODO))
       db.collection('backups')
         .doc(new Date().toDateString())
         .collection('users')
         .doc(doc.id)
-        .set(doc.data())
+        .set<Users.Doc>(doc.data())
       // Check settings
       if (settings && settings.disableSyncTeams) {
         // User said explicitly to turn off this feature
@@ -160,7 +160,7 @@ async function syncBadgesToSheet(auth) {
 
   const hiddenItemsSnapshot = await db.collection('hiddenItems')
     .where('active', '==', true)
-    .get()
+    .get<HiddenItemDoc>()
 
   hiddenItemsSnapshot.forEach(doc => {
     const {badge, ldaps} = doc.data()
@@ -262,11 +262,11 @@ exports.admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedu
         return await db.collection('users')
           .limit(LIMIT)
           .startAfter(lastDoc)
-          .get()
+          .get<Users.Doc>()
       } else {
         return await db.collection('users')
         .limit(LIMIT)
-        .get()
+        .get<Users.Doc>()
       }
     })()
 
@@ -280,8 +280,8 @@ exports.admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedu
         continue;
       }
       itemUpdatePromises.push(db.runTransaction(async transaction => {
-        const user = await transaction.get(doc.ref)
-        const {items} = user.data() as UserDoc
+        const user = await transaction.get<Users.Doc>(doc.ref)
+        const {items} = user.data()
         if (items.pokeball) {
           items.pokeball += 5
         } else {
@@ -416,16 +416,16 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async 
   
     // Create Hidden Item
     const hiddenItemId = `unown-${mailingListId}`
-    const hiddenItemDoc = await db.collection('hiddenItems').doc(hiddenItemId).get()
+    const hiddenItemDoc = await db.collection('hiddenItems').doc(hiddenItemId).get<HiddenItemDoc>()
     if (!hiddenItemDoc.exists) {
-      await db.collection('hiddenItems').doc(hiddenItemId).create({
+      await db.collection('hiddenItems').doc(hiddenItemId).create<UnownDoc>({
         unown: true,
         active: true
       })
     }
     for (const [ldap, form] of Object.entries(ldaps)) {
       // Update user account
-      const userDocs = await db.collection('users').where('ldap', '==', ldap).get()
+      const userDocs = await db.collection('users').where('ldap', '==', ldap).get<Users.Doc>()
       if (userDocs.docs.length === 0) {
         continue // User DNE
       }
@@ -435,9 +435,9 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async 
         const {hiddenItemsFound, currentBadges} = userDoc.data()
         if (!hiddenItemsFound.includes(hiddenItemId)) {
           hiddenItemsFound.push(hiddenItemId)
-          currentBadges.push(`potw-201-${form}`)
+          currentBadges.push(Pokemon(P.Unown, {form: form as PokemonForm}))
           output += 'Update ' + userDoc.id
-          await db.collection('users').doc(userDoc.id).update({
+          await db.collection('users').doc(userDoc.id).update<Users.Doc>({
             currentBadges,
             hiddenItemsFound
           })
@@ -465,7 +465,7 @@ exports.admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendari
     .pubsub.schedule('0 0 1 */1 *').onRun(async (_) => {
   let recycles = 0
   await performIteratively(async (user, ref) => {
-    const {currentBadges, hiddenItemsFound, ldap} = user
+    let {currentBadges, hiddenItemsFound, ldap} = user
     if (!hiddenItemsFound || !currentBadges) return;
     let needsUpdate = false
 
@@ -478,7 +478,8 @@ exports.admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendari
     }
 
     if (needsUpdate) {
-      await ref.update(ref, { hiddenItemsFound })
+      await ref.update<Users.Doc>({ hiddenItemsFound })
+      console.info(`Ref ${ref.id} (${ldap}) updated`)
       recycles++
     }
   })
@@ -488,13 +489,13 @@ exports.admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendari
 
 // Run every Friday, 3am
 exports.admin_shiny_charm_cron = functions.pubsub.schedule('0 3 * * 5').onRun(async (_) => {
-  const users = await db.collection('users').get()
+  const users = await db.collection('users').get<Users.Doc>()
   let pokedexSum = 0
   let pokedexCount = 0
 
   for (let i = 0; i < users.docs.length; i++) {
     const doc = users.docs[i]
-    const {pokedex, ldap, hiddenItemsFound} = doc.data() as UserDoc
+    const {pokedex, ldap, hiddenItemsFound} = doc.data()
     if (pokedex) {
       pokedexSum += pokedex.kanto + pokedex.johto
       pokedexCount++
@@ -516,9 +517,9 @@ exports.admin_shiny_charm_cron = functions.pubsub.schedule('0 3 * * 5').onRun(as
 })
 
 // Run every Wednesday
-import {ITEMS} from './shared/items-list'
 import { RuntimeOptions } from 'firebase-functions';
 import { datastore } from './shared/pokemon';
+import { firestoreTyped } from './firetype';
 const adminForbesCronRuntime = {
   timeoutSeconds: 60,
   memory: '1GB'
@@ -526,11 +527,11 @@ const adminForbesCronRuntime = {
 exports.admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
     .pubsub.schedule('0 0 * * 3').onRun(async() => {
   
-  const querySnapshot = await db.collection('users').get()
+  const querySnapshot = await db.collection('users').get<Users.Doc>()
   let priceList = []
 
   for (let i = 0; i < querySnapshot.docs.length; i++) {
-    const user = querySnapshot.docs[i].data() as UserDoc
+    const user = querySnapshot.docs[i].data()
     const {ldap, items} = user
     if (!items) continue
     const netWorth = calculateNetWorth(user)
@@ -555,18 +556,18 @@ exports.admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').onRun(a
   // be archived (mystery != true || active != true) and will remove from the user's main doc
   // to an adventure log
   const archiveHiddenItem: {[id: string]: boolean} = {}
-  const querySnapshot = await db.collection('users').get()
+  const querySnapshot = await db.collection('users').get<Users.Doc>()
   let bytesSaved = 0
 
   for (let i = 0; i < querySnapshot.docs.length; i++) {
     // if (querySnapshot.docs[i].id !== 'veXJXuNwZ7RsUXV6tQqWjboQOy03') continue
-    const user = querySnapshot.docs[i].data() as UserDoc
+    const user = querySnapshot.docs[i].data()
     const {hiddenItemsFound} = user
     if (!hiddenItemsFound) continue
     const hiddenItemsArchive = []
     for (const hiddenItem of hiddenItemsFound) {
       if (!(hiddenItem in archiveHiddenItem)) {
-        const hiddenItemDoc = await db.collection('hiddenItems').doc(hiddenItem).get()
+        const hiddenItemDoc = await db.collection('hiddenItems').doc(hiddenItem).get<HiddenItemDoc>()
         if (hiddenItemDoc.exists) {
           const hiddenItemData = hiddenItemDoc.data()
           archiveHiddenItem[hiddenItem] = !hiddenItemData.active && !hiddenItemData.mystery
@@ -587,12 +588,12 @@ exports.admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').onRun(a
 
     if (hiddenItemsArchive.length > 0) {
       await db.runTransaction(async (transaction) => {
-        const userDoc = await transaction.get(querySnapshot.docs[i].ref)
-        const adventureLog = await transaction.get(userDoc.ref
+        const userDoc = await transaction.get<Users.Doc>(querySnapshot.docs[i].ref)
+        const adventureLog = await transaction.get<any>(userDoc.ref
           .collection('adventureLog')
           .doc('hiddenItemsFound'))
 
-        const userData = userDoc.data() as UserDoc
+        const userData = userDoc.data()
         userData.hiddenItemsFound = hiddenItemsFound
         await transaction.update(userDoc.ref, { hiddenItemsFound })
         const createNewAdventureLog = !adventureLog.exists 
@@ -650,7 +651,7 @@ export const about_info = functions.https.onCall(async (data, context) => {
   }
 })
 
-type IterativeCallback = (user: Users.Doc, ref: FirebaseFirestore.DocumentReference) => void
+type IterativeCallback = (user: Users.Doc, ref: FireRef) => void
 
 /**
  * Run a set of behavior on all users in an iterative approach.
@@ -667,11 +668,11 @@ export async function performIteratively(callback: IterativeCallback) {
         return await db.collection('users')
           .limit(LIMIT)
           .startAfter(lastDoc)
-          .get()
+          .get<Users.Doc>()
       } else {
         return await db.collection('users')
         .limit(LIMIT)
-        .get()
+        .get<Users.Doc>()
       }
     })()
     // Update token
@@ -684,7 +685,7 @@ export async function performIteratively(callback: IterativeCallback) {
           // This is a virtual user, mostly used for testing and GTS
           return;
       }
-      await callback(doc.data() as Users.Doc, doc.ref)
+      await callback(doc.data() as Users.Doc, new FireRef(doc.ref))
     }
 
     if (querySnapshot.docs.length < LIMIT) {

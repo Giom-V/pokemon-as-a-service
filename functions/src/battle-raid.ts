@@ -1292,7 +1292,7 @@ exports.raid_dispense = functions.runWith(raidDispenseRuntime)
       } else {
         items.wishingpiece = 2
       }
-      await transaction.update(ref, {items})
+      await transaction.update(ref._raw, {items})
     })
     dispenses++
     // itemUpdatePromises.push(transaction)
@@ -1437,6 +1437,10 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
   const listedRaids = list.map(raid => db.collection('raids').doc(raid.id).get())
   const raidDocs = await Promise.all(listedRaids)
   raidDocs.forEach(raidDoc => {
+    if (!raidDoc.data()) {
+      staleRaids.push(raidDoc.id)
+      return // Broken raid
+    }
     const {timestamp, state} = raidDoc.data() as DbRaid
     const timestampStamp = timestamp as FirebaseFirestore.Timestamp
     if (timestampStamp.toMillis) {
