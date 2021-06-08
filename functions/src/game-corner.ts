@@ -357,8 +357,11 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
     if (docData.id === 'gen5.philosophy') {
       // Duplicate of logic below
       // Of course, neither answer is 'really' correct.
+      // Mark hidden item
+      hiddenItemsFound.push(hiddenItem)
+
       const prize = (() => {
-        if (docData.answer === 'Pursuit of ideals') {
+        if (answer === 'Pursuit of ideals') {
           return 'darkstone'
         }
         return 'lightstone'
