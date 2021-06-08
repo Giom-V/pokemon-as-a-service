@@ -228,12 +228,13 @@ export interface ReleasedDoc {
 export type HiddenItemDoc = DowseEncounterDoc | DowseItemDoc | DowseEggDoc | MysteryGiftItemDoc
   | UnownDoc
 
-interface DowsingHiddenItem {
+export interface DowsingHiddenItem {
   active: boolean
   badge: string
   ldaps: string[]
   keyItem: boolean
   noShare: boolean
+  mystery?: boolean
 }
 
 export interface DowseEncounterDoc extends DowsingHiddenItem {
@@ -249,11 +250,18 @@ export interface DowseEggDoc extends DowsingHiddenItem {
 }
 
 export interface MysteryGiftItemDoc {
+  active?: boolean
   encounter: string
   mystery: boolean
+  badge?: string
+  ldaps?: string[]
 }
 
 export interface UnownDoc {
+  active?: boolean
+  mystery?: boolean
+  badge?: string
+  ldaps?: string[]
   unown: true
 }
 
