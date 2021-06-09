@@ -269,7 +269,7 @@ const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move<MoveId>, msg
 
 const multiTurnOnBeforeMove = (inp: MoveInput, status: TStatus, startMsg: string, endMsg: string): Log => {
   const {caster, move} = inp
-  const condition = getCondition(caster, 'Underwater')
+  const condition = getCondition(caster, status)
   if (!condition) {
     move.power = 0
     move.accuracy = Infinity
