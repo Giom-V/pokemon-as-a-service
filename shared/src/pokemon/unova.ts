@@ -507,7 +507,7 @@ export const unova: PokemonData = {/*
       'Flatter', 'Reflect', 'Light Screen', 'Safeguard', 'Embargo',
       'Charm', 'Trick Room', 'Tailwind', 'Endeavor', 'Telekinesis',
     ]
-  },
+  },*/
   'potw-529': {
     species: 'Drilbur', type1: 'Ground',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -537,7 +537,7 @@ export const unova: PokemonData = {/*
       'Swords Dance', 'Mud Sport', 'Iron Defense', 'Sandstorm', 'Hone Claws',
     
     ]
-  },
+  },/*
   'potw-531': {
     species: 'Audino', type1: 'Normal',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
@@ -676,7 +676,7 @@ export const unova: PokemonData = {/*
       'Giga Impact', 'Secret Power', 'Superpower', 'Protect', 'Swagger',
       'Bulk Up', 'Sunny Day', 'Rain Dance', 'Knock Off', 'Work Up',
     ]
-  },
+  },*/
   'potw-540': {
     species: 'Sewaddle', type1: 'Bug', type2: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -721,7 +721,7 @@ export const unova: PokemonData = {/*
       'Sunny Day', 'Knock Off', 'Grass Whistle', 'Reflect', 'Light Screen',
       'Safeguard', 'Screech', 'Hone Claws',
     ]
-  },
+  },/*
   'potw-543': {
     species: 'Venipede', type1: 'Bug', type2: 'Poison',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -889,7 +889,7 @@ export const unova: PokemonData = {/*
       'Swagger', 'Bulk Up', 'Sandstorm', 'Knock Off', 'Embargo',
       'Hone Claws',
     ]
-  },/*
+  },
   'potw-554': {
     species: 'Darumaka', type1: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -937,7 +937,7 @@ export const unova: PokemonData = {/*
       'Swagger', 'Will-O-Wisp', 'Bulk Up', 'Sunny Day', 'Belly Drum',
       'Endeavor', 'Work Up',
     ]
-  },
+  },/*
   'potw-556': {
     species: 'Maractus', type1: 'Grass',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
@@ -983,7 +983,7 @@ export const unova: PokemonData = {/*
       'Iron Defense', 'Sandstorm', 'Knock Off', 'Rock Polish', 'Hone Claws',
       'Shell Smash',
     ]
-  },/*
+  },
   'potw-559': {
     species: 'Scraggy', type1: 'Dark', type2: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1015,7 +1015,7 @@ export const unova: PokemonData = {/*
       'Dragon Dance', 'Iron Defense', 'Sunny Day', 'Rain Dance', 'Knock Off',
       'Fake Out', 'Work Up',
     ]
-  },
+  },/*
   'potw-561': {
     species: 'Sigilyph', type1: 'Psychic', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
