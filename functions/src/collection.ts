@@ -138,83 +138,86 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       return getLocation('US-MTV') // Default
     })()
     const now = new Date()
-    const encounter = group(user, now, location)
-
-    const availablePokemon = deduplicate(encounter, currentBadges, duplicates)
-
-    if (availablePokemon.length === 0) {
-      throw new functions.https.HttpsError('out-of-range',
-        'Cannot find any Pokémon. Looks like you have caught them all.');
-    }
-  
-    let selectedPokemon = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
-    if (!selectedPokemon) {
-      throw new functions.https.HttpsError('internal',
-        'Selected Pokémon does not exist'); 
-    }
-    const guaranteedItem = encounter.guaranteedItem(selectedPokemon, now, location)
-    // Shiny checker
-    const shiny = SHINY_RATE(hiddenItemsFound) *
-      // Diamond Dust special encounters
-      (location && location.forecast === 'Diamond Dust' ? 3 : 1) *
-      encounter.shinyMultipler // Some balls may have a higher shiny rate
-
-    const badge = Badge.toBadge(selectedPokemon)
-    if (SHINY_LIST.includes(selectedPokemon) && Math.random() < shiny) {
-      // Oh wow it's a shiny!
-      badge.shiny = true
-    }
-    if (Pkmn.get(selectedPokemon).gender) {
-      // Give them a random gender if possible
-      badge.gender = Utils.randomItem(Pkmn.get(selectedPokemon).gender)
-    }
-    selectedPokemon = Badge.toString(badge) as BadgeId
-  
-    // Add to database
-    console.log(`Adding ${selectedPokemon}`);
-    currentBadges.push(selectedPokemon)
-  
-    // Remove current ball from inventory
-    console.log(`Remove 1 ${pokeball}`);
-    items[pokeball]--;
-  
-    // Check for random hidden items
-    let holdItem = guaranteedItem // Preload with guaranteed item if available from conditional logic
-    if (Math.random() < HOLD_ITEM_POKEBALL) {
-      // Pickup a Poké Ball
-      holdItem = 'pokeball'
-    }
-    // 5% chance to get a hold item
-    if (HOLD_ITEMS_5[Badge.toSimpleString(selectedPokemon)] && Math.random() < 0.05  /* 5% */) {
-      holdItem = HOLD_ITEMS_5[Badge.toSimpleString(selectedPokemon)]
-    }
-    // 15% chance to get a hold item
-    if (HOLD_ITEMS_15[Badge.toSimpleString(selectedPokemon)] && Math.random() < 0.15 /* 15% */) {
-      holdItem = HOLD_ITEMS_15[Badge.toSimpleString(selectedPokemon)]
-    } 
-    
-    // Add to bag
-    if (holdItem) {
-      if (items[holdItem] && items[holdItem] < 1_000) {
-        awardItem(user, holdItem as ItemId)
-      } else if (!items[holdItem]) {
-        awardItem(user, holdItem as ItemId)
-      }
-    }
- 
-    const {researchCurrent} = accomodateResearch(user as Users.Doc, selectedPokemon, pokeball)
-
     try {
-      await transaction.update(doc.ref, {
-        currentBadges,
-        items,
-        researchCurrent,
-      })
+      const encounter = group(user, now, location)
+      const availablePokemon = deduplicate(encounter, currentBadges, duplicates)
+  
+      if (availablePokemon.length === 0) {
+        throw new functions.https.HttpsError('out-of-range',
+          'Cannot find any Pokémon. Looks like you have caught them all.');
+      }
+    
+      let selectedPokemon = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
+      if (!selectedPokemon) {
+        throw new functions.https.HttpsError('internal',
+          'Selected Pokémon does not exist'); 
+      }
+      const guaranteedItem = encounter.guaranteedItem(selectedPokemon, now, location)
+      // Shiny checker
+      const shiny = SHINY_RATE(hiddenItemsFound) *
+        // Diamond Dust special encounters
+        (location && location.forecast === 'Diamond Dust' ? 3 : 1) *
+        encounter.shinyMultipler // Some balls may have a higher shiny rate
+  
+      const badge = Badge.toBadge(selectedPokemon)
+      if (SHINY_LIST.includes(selectedPokemon) && Math.random() < shiny) {
+        // Oh wow it's a shiny!
+        badge.shiny = true
+      }
+      if (Pkmn.get(selectedPokemon).gender) {
+        // Give them a random gender if possible
+        badge.gender = Utils.randomItem(Pkmn.get(selectedPokemon).gender)
+      }
+      selectedPokemon = Badge.toString(badge) as BadgeId
+    
+      // Add to database
+      console.log(`Adding ${selectedPokemon}`);
+      currentBadges.push(selectedPokemon)
+    
+      // Remove current ball from inventory
+      console.log(`Remove 1 ${pokeball}`);
+      items[pokeball]--;
+    
+      // Check for random hidden items
+      let holdItem = guaranteedItem // Preload with guaranteed item if available from conditional logic
+      if (Math.random() < HOLD_ITEM_POKEBALL) {
+        // Pickup a Poké Ball
+        holdItem = 'pokeball'
+      }
+      // 5% chance to get a hold item
+      if (HOLD_ITEMS_5[Badge.toSimpleString(selectedPokemon)] && Math.random() < 0.05  /* 5% */) {
+        holdItem = HOLD_ITEMS_5[Badge.toSimpleString(selectedPokemon)]
+      }
+      // 15% chance to get a hold item
+      if (HOLD_ITEMS_15[Badge.toSimpleString(selectedPokemon)] && Math.random() < 0.15 /* 15% */) {
+        holdItem = HOLD_ITEMS_15[Badge.toSimpleString(selectedPokemon)]
+      } 
+      
+      // Add to bag
+      if (holdItem) {
+        if (items[holdItem] && items[holdItem] < 1_000) {
+          awardItem(user, holdItem as ItemId)
+        } else if (!items[holdItem]) {
+          awardItem(user, holdItem as ItemId)
+        }
+      }
+   
+      const {researchCurrent} = accomodateResearch(user as Users.Doc, selectedPokemon, pokeball)
+  
+      try {
+        await transaction.update(doc.ref, {
+          currentBadges,
+          items,
+          researchCurrent,
+        })
+      } catch (e) {
+        throw new functions.https.HttpsError('internal', e)
+      }
+      const userWorth = calculateNetWorth(user)
+      return {selectedPokemon, holdItem, userWorth}
     } catch (e) {
-      throw new functions.https.HttpsError('internal', e)
+      throw new functions.https.HttpsError('failed-precondition', `Cannot use ${pokeball}: ${e}`)
     }
-    const userWorth = calculateNetWorth(user)
-    return {selectedPokemon, holdItem, userWorth}
   })
   
   const url = Sprite.pkmn(selectedPokemon)
