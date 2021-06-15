@@ -82,7 +82,7 @@ export interface LegendaryQuest {
 
 const ONE_WEEK_ERR = `You sense a powerful force. It doesn't seem to think you have proven yourself yet.`
 
-function requirePokemon(badge: BadgeId | BadgeId[]) {
+export function requirePokemon(badge: BadgeId | BadgeId[]) {
   if (Array.isArray(badge)) {
     return (req: Requirements) =>
       badge.filter(i => Badge.containsExactSpecies(req.currentBadges, i)).length === badge.length
@@ -90,7 +90,7 @@ function requirePokemon(badge: BadgeId | BadgeId[]) {
   return (req: Requirements) => Badge.containsExactSpecies(req.currentBadges, badge)
 }
 
-function requireItem(item: ItemId | ItemId[]) {
+export function requireItem(item: ItemId | ItemId[]) {
   if (Array.isArray(item)) {
     return (req: Requirements) =>
       item.filter(i => req.items[i] && req.items[i] > 0).length === item.length
