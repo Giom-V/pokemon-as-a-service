@@ -384,6 +384,15 @@ export function generateEgg(motherId: P.BadgeId, fatherId: P.BadgeId, breedResul
   return Badge.toString(babyBadge)
 }
 
+export function canBeShiny(egg: P.BadgeId) {
+  const inShinyList = Badge.containsExactSpecies(SHINY_LIST, Badge.toSimpleString(egg))
+  const inClubList = Badge.containsExactSpecies(Club.babyProduced, Badge.toSimpleString(egg))
+  return {
+    list: inShinyList || inClubList,
+    club: inClubList,
+  }
+}
+
 interface EggDoc {
   hatch: number
   species: string
@@ -481,11 +490,15 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   }
 
   if (typeof heldItem === 'string') heldItem = [heldItem]
-  heldItem.forEach(item => {
-    if (!hasItem(user, item)) {
-      throw new functions.https.HttpsError('not-found', `You do not have that item ${item}.`)
-    }
-  })
+  if (!heldItem) {
+    heldItem.forEach(item => {
+      if (!hasItem(user, item)) {
+        throw new functions.https.HttpsError('not-found', `You do not have that item ${item}.`)
+      }
+    })
+  } else {
+    heldItem = ['oran', 'oran'] // I dunno let's just hardcode it
+  }
   // Force cast
   let item: ItemId = heldItem[0]
 
@@ -814,15 +827,11 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     }
     const badge = Badge.toBadge(egg.species)
 
-    const eggCanBeShiny = (SHINY_LIST.includes(Badge.toSimpleString(egg.species)) ||
-      Club.babyProduced.includes(Badge.toSimpleString(egg.species)))
-    console.log('Can be shiny', egg.species, eggCanBeShiny, ':',
-        SHINY_LIST.includes(Badge.toSimpleString(egg.species)),
-        Club.babyProduced.includes(Badge.toSimpleString(egg.species)))
-    if (!specials.shiny && !motherSpecials.shiny && eggCanBeShiny) {
+    const eggCanBeShiny = canBeShiny(egg.species as P.BadgeId)
+    if (!specials.shiny && !motherSpecials.shiny && eggCanBeShiny.list) {
       // BREEDING CLUB SPECIAL - 3x increase to be shiny in public daycare
-      if (!isPrivate && Club.babyProduced.includes(egg.species)) {
-        if ((Math.random() / 3) < SHINY_RATE(hiddenItemsFound, isPrivate)) {
+      if (!isPrivate && eggCanBeShiny.club) {
+        if ((Math.random() / 6) < SHINY_RATE(hiddenItemsFound, isPrivate)) {
           badge.shiny = true
         }
       } else {

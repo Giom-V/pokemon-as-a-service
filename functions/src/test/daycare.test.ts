@@ -4,8 +4,10 @@ admin.initializeApp();
 
 import test from 'ava'
 import { Badge, Pokemon } from '../shared/badge';
-import { compatibleEggGroup, getEggMoveVariation, updateEggBadge, daycareItems, generateEgg } from '../day-care'
+import { compatibleEggGroup, getEggMoveVariation, updateEggBadge, daycareItems, generateEgg, canBeShiny } from '../day-care'
 import * as P from '../shared/type-pokemon'
+import { babyProduced } from '../shared/breeding-club';
+import { SHINY_LIST } from '../shared/shiny';
 
 test('Test one mother and one father egg group', t => {
   const result = compatibleEggGroup('Monster', 'Monster')
@@ -144,4 +146,12 @@ test('Happiny through Incense', t => {
 
   const babyBadge2 = generateEgg(P.Chansey, P.Chansey, 'MOTHER-LIKE', {itemConsumed: false}, incense)
   t.is('potw-440', babyBadge2)
+})
+
+test('canBeShiny', t => {
+  t.deepEqual(canBeShiny(P.Giratina), {list: false, club: false}, 'Giratina cannot be shiny')
+  t.deepEqual(canBeShiny(P.Deoxys), {list: true, club: false}, 'Deoxys can be shiny but is not in club')
+  t.deepEqual(canBeShiny(Pokemon(P.Deoxys, {var: 1})), {list: true, club: false}, 'Deoxys can be shiny but is not in club')
+  t.deepEqual(canBeShiny(Pokemon(babyProduced[0], {})), {list: true, club: true}, 'This baby is in the club')
+  t.deepEqual(canBeShiny(Pokemon(babyProduced[0], {var: 1})), {list: true, club: true}, 'This baby is in the club')
 })

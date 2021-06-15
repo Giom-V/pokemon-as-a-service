@@ -42,6 +42,10 @@ export function Pokemon(id: BadgeId, other: PokemonParts) {
   return Badge.toString(pkmn)
 }
 
+/**
+ * Abstraction of a Pokemon badge and static methods within.
+ * @deprecated There needs to be a massive rewrite of this class.
+ */
 export class Badge implements IBadge {
   id: number
   form: PokemonForm
@@ -162,7 +166,10 @@ export class Badge implements IBadge {
       if (species.gender !== '' && species.gender !== badge.gender) {
         return
       }
-      if (species.id === badge.id && species.shiny === badge.shiny) {
+      if (!badge.shiny && species.shiny) {
+        return
+      }
+      if (species.id === badge.id) {
         if (species.gender === badge.gender) {
           count.push(index)
           return
@@ -189,7 +196,7 @@ export class Badge implements IBadge {
    * FIXME: AAAHHH there are too many similar functions
    * @param badgeList
    * @param speciesString 
-   * @returns 
+   * @returns Array of valid indicies
    */
   static exactSpecies2(badgeList: string[], speciesString: string): number[] {
     let count = []
