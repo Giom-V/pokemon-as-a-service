@@ -54,6 +54,9 @@ const validBadges = [
     'potw-585', 'potw-586', 'potw-535', 'potw-536', 'potw-537',
     'potw-547', 'potw-557', 'potw-558', 'potw-551', 'potw-552',
     'potw-553', 'potw-504', 'potw-505',
+    // For June 16
+    'potw-554', 'potw-555', 'potw-555-zen', 'potw-540', 'potw-541',
+    'potw-542', 'potw-559', 'potw-560', 'potw-529', 'potw-530',
   )
 
 console.log(`export type BadgeId =`)
