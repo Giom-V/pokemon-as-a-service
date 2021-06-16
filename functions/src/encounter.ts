@@ -1,6 +1,6 @@
-import { DbRaid, UserDoc, Users } from './db-types'
+import { Users } from './db-types'
 import { timeOfDay } from './location.utils'
-import { Badge, Pokemon } from './shared/badge'
+import { Badge, Pokemon } from './shared/badge2'
 import { RED_ORB, BLUE_ORB } from './shared/legendary-quests'
 import { season, Location, WeatherType, TerrainType, RegionType } from './shared/locations-list'
 import * as Pkmn from './shared/pokemon'
@@ -108,7 +108,7 @@ export const bugcatchingContest = () => {
   return now.getDay() === 2 || now.getDay() === 4
 }
 
-const enableRse = (user: UserDoc) => {
+const enableRse = (user: Users.Doc) => {
   return user.hiddenItemsFound.includes(CATCH_CHARM_GSC)
 }
 
@@ -179,7 +179,7 @@ export function addIf(pokemon: BadgeId, opts: EncounterRule, params: EncounterPa
   return []
 }
 
-const ENCOUNTERS_COMMON = (user: UserDoc, now: Date, location?: Location) => {
+const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location?: Location) => {
   const p = {user: user as Users.Doc, location}
   const time = timeOfDay(spacetime(now, location.timezone))
 
@@ -498,11 +498,11 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
   }
 }
 
-const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
+const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location?: Location) => {
   const p = {user: user as Users.Doc, location}
   const nowSeason = season(location, now)
   const time = timeOfDay(spacetime(now, location.timezone))
-  const simpleBadges = user.currentBadges.map(badge => Badge.toSimpleString(badge))
+  const simpleBadges = user.currentBadges.map(badge => new Badge(badge).toSimple())
 
   const list: BadgeId[] = [
     P.Ivysaur,
@@ -646,7 +646,7 @@ const ENCOUNTERS_RARE = (user: UserDoc, now: Date, location?: Location) => {
   }
 }
 
-function ENCOUNTERS_LEGENDARY(user: UserDoc, _, location): Encounter {
+function ENCOUNTERS_LEGENDARY(user: Users.Doc, _, location): Encounter {
   const p = {user: user as Users.Doc, location}
 
   const list: BadgeId[] = [
@@ -1114,7 +1114,7 @@ const invalidList = [
 ]
 
 type EncounterTable = {
-  [key in ItemId]?: (user: UserDoc, time: Date, location?: Location) => Encounter;
+  [key in ItemId]?: (user: Users.Doc, time: Date, location?: Location) => Encounter;
 };
 
 interface Encounter {
@@ -1145,7 +1145,7 @@ export const ENCOUNTERS: EncounterTable = {
   quickball: ENCOUNTERS_QUICK,
   repeatball: (user) => {
     const validBadges = user.currentBadges.map(
-      x => Badge.toSimpleString(x)
+      x => new Badge(x).toSimple()
     ).filter(
       badge => SHINY_LIST.includes(badge) && !invalidList.includes(badge)
     )

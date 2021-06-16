@@ -2,16 +2,17 @@ import * as P from './type-pokemon'
 import { WeatherType, RegionType, TerrainType } from './locations-list'
 import * as L from './legendary-quests'
 import { ItemId } from './type-item'
-import { Badge, Pokemon, PokemonForm } from './badge'
+import { Badge, Pokemon } from './badge2'
 import * as Q from './quests'
+import { BadgeId, PokemonForm } from './pokemon/types'
 
 // Mark species as 4x likely to be shiny
-export const BOOSTED_SHINY: P.BadgeId[] = [
+export const BOOSTED_SHINY: BadgeId[] = [
   P.Hitmontop
 ]
 
 export interface RaidBoss {
-  species: P.BadgeId
+  species: BadgeId
   condition?: L.LegendaryQuest
 }
 
@@ -314,22 +315,6 @@ const captureSpiritomb: L.LegendaryQuest = {
   }]
 }
 
-const captureStaraptor: L.LegendaryQuest = {
-  hints: [{
-    completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Pidgeot),
-    msg: 'Have you seen a large Pigeon?',
-  }, {
-    completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Noctowl),
-    msg: 'Have you seen a hypnotic owl?',
-  }, {
-    completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Swellow),
-    msg: 'Have you seen an intimidating swallow?',
-  }, {
-    completed: (r) => isThanksgivingish(),
-    msg: 'Are you feeling thankful?',
-  }]
-}
-
 const capturePokemonDay: L.LegendaryQuest = {
   hints: [{
     completed: (r) => isFebruary(),
@@ -343,7 +328,7 @@ const captureUnown: L.LegendaryQuest = {
       const {currentBadges} = r
       const unownSet = new Set<string>()
       currentBadges.forEach(id => {
-        const badge = Badge.toBadge(id)
+        const badge = new Badge(id)
         const isUnown = badge.id === 201 // Unown
         if (isUnown) {
           unownSet.add(badge.form)

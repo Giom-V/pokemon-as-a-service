@@ -1,12 +1,11 @@
-import { Badge } from "./badge"
+import { Badge } from "./badge2"
 import { MoveTypeMap, SupportMoves } from "./type-move-meta"
-import { PokemonData } from "./pokemon/types"
+import { BadgeId, PokemonData } from "./pokemon/types"
 import { kanto } from "./pokemon/kanto"
 import { johto } from "./pokemon/johto"
 import { hoenn } from "./pokemon/hoenn"
 import { sinnoh } from "./pokemon/sinnoh"
 import { unova } from "./pokemon/unova"
-import { BadgeId } from "./type-pokemon"
 
 export const datastore: PokemonData = {
   ...kanto,
@@ -17,9 +16,9 @@ export const datastore: PokemonData = {
 }
 
 export const get = (id: string) => {
-  const badge = Badge.toBadge(id.trim())
+  const badge = new Badge(id.trim() as BadgeId)
   id = id.replace(/-var\d/, '') // Remove variant in ID
-  const simpleId = Badge.toSimpleString(id.trim())
+  const simpleId = badge.toSimple()
   const lookupId = `${simpleId}-${badge.form}`
   const baseDoc = (() => {
     if (!(id in datastore)) {

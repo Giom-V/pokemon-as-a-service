@@ -1,7 +1,7 @@
-import { PokemonForm } from "../badge"
 import { Tier } from "../battle-tiers"
 import { CanBeShiny } from "../shiny"
 import { MoveId } from "../type-move"
+import * as P from '../type-pokemon'
 
 export type Type = 'Bug' | 'Normal' | 'Fighting' | 'Flying' | 'Fire' | 'Poison' | 'Fairy' | 'Ghost' |
     'Psychic' | 'Dark' | 'Dragon' | 'Steel' | 'Water' | 'Grass' | 'Ice' | 'Electric' |
@@ -68,3 +68,33 @@ export type PokemonData = {[id: string]: PokemonDoc}
 
 export const generalTms: MoveId[] = ['Protect', 'Swagger', 'Secret Power', 'Facade', 'Snore']
 export const finalTms: MoveId[] = [...generalTms, 'Hyper Beam', 'Giga Impact']
+
+export type PokemonForm = 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' |
+  'i' | 'j' | 'k' | 'l' | 'm' | 'n' | 'o' | 'p' | 'q' | 'r' | 's' | 't' | 'u' |
+  'v' | 'w' | 'x' | 'y' | 'z' | '?' | '!' | 'sunny' | 'rainy' | 'snowy' |
+  'attack' | 'defense' | 'speed' | 'plant' | 'sandy' | 'trash' |
+  'overcast' | 'sunshine' | 'westsea' | 'eastsea' | 'altered' | 'origin' | 'land' | 'sky' |
+  'fan' | 'frost' | 'heat' | 'mow' | 'wash' |
+  'redstripe' | 'bluestripe' | 'zen' | 'spring' | 'summer' | 'autumn' | 'winter'
+
+export const pokemonForms = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
+  'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u',
+  'v', 'w', 'x', 'y', 'z', '?', '!', 'sunny', 'rainy', 'snowy',
+  'attack', 'defense', 'speed', 'plant', 'sandy', 'trash',
+  'overcast', 'sunshine', 'westsea', 'eastsea', 'altered', 'origin', 'land', 'sky',
+  'fan', 'frost', 'heat', 'mow', 'wash',
+  'redstripe', 'bluestripe', 'zen', 'spring', 'summer', 'autumn', 'winter']
+
+// type BadgePartShiny = `-shiny` | ''
+// type BadgePartForm = `-${PokemonForm}` | ''
+// type BadgePartVariant = '-var0' | '-var1' | '-var2' | '-var3' | ''
+// type BadgePartGender = '-male' | '-female' | ''
+
+/**
+ * Expression produces a union type that is too complex to represent.
+ */
+// export _type BadgeId = `potw-${number}${BadgePartForm}${BadgePartGender}${BadgePartShiny}${BadgePartVariant}`
+// export _type BadgeId = `potw-${number}` | `potw-${number}-${string}`
+// _type N = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'
+// _export _type BadgeId = `potw-${N}${N}${N}${BadgePartForm}
+export type BadgeId = P.BadgeId

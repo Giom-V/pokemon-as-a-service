@@ -1,10 +1,9 @@
-import { BadgeId } from "./type-pokemon";
 import * as P from './type-pokemon'
 import * as Pkmn from './pokemon'
 import * as Sprite from './sprites'
-import { ItemId, levelball } from "./type-item";
-import { Type } from "./pokemon/types";
-import { Badge } from "./badge";
+import { ItemId } from "./type-item";
+import { BadgeId, Type } from "./pokemon/types";
+import { Badge } from "./badge2";
 
 export interface ResearchParams {
   capturedPokemon?: BadgeId
@@ -268,7 +267,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     level: LEVEL.L4,
     active: true,
     completedStep: ({capturedPokemon}) => {
-      const simple = Badge.toSimpleString(capturedPokemon)
+      const simple = new Badge(capturedPokemon).toSimple()
       return [
         P.Snorunt, P.Ralts, P.Kirlia,
       ].includes(simple)

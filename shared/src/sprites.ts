@@ -1,5 +1,5 @@
-import { Badge } from './badge';
-import { BadgeId } from './type-pokemon';
+import { Badge } from './badge2';
+import { BadgeId } from './pokemon/types';
 import { ItemId } from './type-item';
 import { MoveTypeMap } from './type-move-meta';
 import { ITEMS } from './items-list';
@@ -48,12 +48,12 @@ export function item(item: ItemId): string {
 }
 
 export function pkmn(poke: BadgeId): string {
-  const sprite = Badge.toSprite(poke)
+  const sprite = new Badge(poke).toSprite()
   return `/images/sprites/pokemon/${sprite}.png`
 }
 
 export function pkmnBadge(poke: Badge): string {
-  return pkmn(Badge.toString(poke))
+  return poke.toSprite()
 }
 
 export function quest(questId: string): string {
