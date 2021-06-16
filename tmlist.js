@@ -26,7 +26,7 @@ async function getMoveTutors(id) {
   const validMoveTutors = [
     'Weather Ball', 'Air Cutter', 'Heat Wave', 'Seed Bomb', 'Liquidation',
     'Electroweb', 'Ice Punch', 'Throat Chop', 'Outrage', 'Vacuum Wave',
-    'Zen Headbutt', 'Bug Bite', 'Gunk Shot', 'Earth Power', 'Iron Head',
+    'Zen Headbutt', 'Signal Beam', 'Gunk Shot', 'Earth Power', 'Iron Head',
   ]
   const movesTM = []
   validMoveTutors.forEach(move => {

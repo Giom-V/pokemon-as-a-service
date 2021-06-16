@@ -15,7 +15,7 @@ export namespace Users {
     /**
      * Player battle record X-wins-losses-ties.
      */
-    battleStadiumRecord?: number[]
+    battleStadiumRecord: [0, number, number, number]
     /**
      * Array of captured Pokemon.
      */
@@ -23,7 +23,7 @@ export namespace Users {
     /**
      * Map of obtained items and their count.
      */
-    items: Record<ItemId, number>,
+    items: {[item in ItemId]?: number},
     /**
      * Array of eggs currently being handled.
      */
@@ -43,7 +43,7 @@ export namespace Users {
     /**
      * Player raid record X-wins-losses-ties.
      */
-    raidRecord?: number[]
+    raidRecord: [0, number, number, number]
     /**
      * Map of raids relevant to the user right now.
      */
@@ -63,7 +63,7 @@ export namespace Users {
     /**
      * The location ID the player is currently at.
      */
-    location?: string
+    location: string
     /**
      * Player LDAP (@google.com)
      */
@@ -93,7 +93,7 @@ export namespace Users {
     /**
      * Game settings
      */
-    settings?: {
+    settings: {
       /**
        * Sort by Pokedex number instead of catch order.
        */
@@ -147,7 +147,7 @@ export namespace Users {
     /**
      * A counter of strikes this account has accumulated for bad behavior.
      */
-    strikes?: number
+    strikes: number
   }
 }
 

@@ -186,7 +186,7 @@ class MyPokemon extends PolymerElement {
     try {
       const res = await firebase.functions().httpsCallable('hatch')({ key });
       const species = res.data.species
-      const html = `<img src="${Sprite.pkmn(species)}" /><br>
+      const html = `<sprite-pokemon badge="${species}"></sprite-pokemon><br>
         Your egg hatched into ${Pkmn.get(species).species}!`
       document.getElementById('egg-dialog-text').innerHTML = html;
     } catch (err) {

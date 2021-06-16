@@ -9,7 +9,9 @@ const expected = {
   'potw-415-female': {id: 415, form: '', gender: 'female', shiny: false},
   'potw-004-var0': {id: 4, form: '', gender: '', shiny: false, variant: 0},
   'potw-007-var1': {id: 7, form: '', gender: '', shiny: false, variant: 1},
+  'potw-012-shiny-var0': {id: 12, form: '', gender: '', shiny: true, variant: 0},
 }
+
 test('Deserialize correctly', t => {
   for (const badgeId of Object.keys(expected)) {
     const expectedBadge = expected[badgeId]
@@ -71,6 +73,9 @@ test('Badge.containsExactSpecies', t => {
   ))
   t.true(Badge.containsExactSpecies(['potw-145-male'], 'potw-145'))
   t.true(Badge.containsExactSpecies(['potw-145-male'], 'potw-145-male'))
+  t.true(Badge.containsExactSpecies(['potw-413-plant-female-shiny'], 'potw-413-plant'))
+  t.true(Badge.containsExactSpecies(['potw-413-sandy-female-var2'], 'potw-413-sandy'))
+  t.true(Badge.containsExactSpecies(['potw-413-trash'], 'potw-413-trash'))
 
   t.false(Badge.containsExactSpecies(['potw-001'], 'potw-002'))
   t.false(Badge.containsExactSpecies(['potw-201'], 'potw-201-a'))

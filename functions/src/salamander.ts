@@ -14,7 +14,7 @@ import * as admin from 'firebase-admin'
 //   }
 // }
 
-class FirestoreType {
+class Salamander {
   private db: FirebaseFirestore.Firestore
 
   constructor(firestore: FirebaseFirestore.Firestore) {
@@ -22,19 +22,23 @@ class FirestoreType {
   }
 
   collection(collectionName: string) {
-    return new FireCollection(this.db.collection(collectionName))
+    return new SalamanderCollection(this.db.collection(collectionName))
   }
 
-  async runTransaction(updateFunction: (transaction: FireTransactionRef) => Promise<unknown>) {
+  get _raw() {
+    return this.db
+  }
+
+  async runTransaction(updateFunction: (transaction: SalamanderTxn) => Promise<unknown>) {
     return await this.db.runTransaction(async t => {
-      return await updateFunction(new FireTransactionRef(t))
+      return await updateFunction(new SalamanderTxn(t))
     })
   }
 }
 
-type ForEach<T> = (value: FireQueryDocSnapshot<T>, index: number, array: FireQueryDocSnapshot<T>[]) => void
+type ForEach<T> = (value: SalamanderQuery<T>, index: number, array: SalamanderQuery<T>[]) => void
 
-class FireCollection {
+class SalamanderCollection {
   private collection: FirebaseFirestore.CollectionReference
   private query: FirebaseFirestore.Query
 
@@ -52,8 +56,13 @@ class FireCollection {
     return this
   }
 
-  startAfter(doc: string) {
-    this.query = this.query.startAfter(doc)
+  startAfter(...fieldValues: any[]) {
+    this.query = this.query.startAfter(...fieldValues)
+    return this
+  }
+
+  orderBy(field: string) {
+    this.query = this.query.orderBy(field)
     return this
   }
 
@@ -65,22 +74,22 @@ class FireCollection {
   async get<T>() {
     const snapshot = await this.collection.get()
     const clone = {...snapshot,
-      docs: [] as FireQueryDocSnapshot<T>[],
+      docs: [] as SalamanderQuery<T>[],
       forEach: (callback: ForEach<T>) => {}
     }
     clone.forEach = (callback: ForEach<T>) => {
       clone.docs.forEach(callback)
     }
-    clone.docs = snapshot.docs.map(d => new FireQueryDocSnapshot<T>(d))
+    clone.docs = snapshot.docs.map(d => new SalamanderQuery<T>(d))
     return clone
   }
 
   doc(docName: string) {
-    return new FireRef(this.collection.doc(docName))
+    return new SalamanderRef(this.collection.doc(docName))
   }
 }
 
-export class FireRef {
+export class SalamanderRef {
   private ref: FirebaseFirestore.DocumentReference<FirebaseFirestore.DocumentData>
 
   constructor(ref: FirebaseFirestore.DocumentReference<FirebaseFirestore.DocumentData>) {
@@ -96,16 +105,16 @@ export class FireRef {
   }
 
   collection(subCollection: string) {
-    return new FireCollection(this.ref.collection(subCollection))
+    return new SalamanderCollection(this.ref.collection(subCollection))
   }
 
-  async create<T>(data: T): Promise<FireSnapshot<T>> {
+  async create<T>(data: T): Promise<SalamanderSnapshot<T>> {
     return this.create(data)
   }
 
-  async get<T>(): Promise<FireSnapshot<T>> {
+  async get<T>(): Promise<SalamanderSnapshot<T>> {
     const doc = await this.ref.get()
-    return new FireSnapshot(doc)
+    return new SalamanderSnapshot(doc)
   }
 
   async set<T>(data: T): Promise<unknown> {
@@ -117,28 +126,29 @@ export class FireRef {
   }
 }
 
-class FireTransactionRef {
+class SalamanderTxn {
   private txn: FirebaseFirestore.Transaction
 
   constructor(txn: FirebaseFirestore.Transaction) {
     this.txn = txn
   }
 
-  getAll() {
-    throw new Error('Unimplemented')
-  }
-
-  delete() {
-    throw new Error('Unimplemented')
-  }
-
-  async create<T>(data: T): Promise<FireSnapshot<T>> {
+  async create<T>(data: T): Promise<SalamanderSnapshot<T>> {
     return this.create(data)
   }
 
-  async get<T>(ref: FirebaseFirestore.DocumentReference): Promise<FireSnapshot<T>> {
+  async delete(ref: FirebaseFirestore.DocumentReference) {
+    return this.txn.delete(ref)
+  }
+
+  async get<T>(ref: FirebaseFirestore.DocumentReference): Promise<SalamanderSnapshot<T>> {
     const doc = await this.txn.get(ref)
-    return new FireSnapshot(doc)
+    return new SalamanderSnapshot(doc)
+  }
+
+  async getAll<T>(...documentRefsOrReadOptions: (FirebaseFirestore.DocumentReference<FirebaseFirestore.DocumentData> | FirebaseFirestore.ReadOptions)[]) {
+    const docs = await this.txn.getAll(...documentRefsOrReadOptions)
+    return docs.map(doc => new SalamanderSnapshot(doc))
   }
 
   async set<T>(ref: FirebaseFirestore.DocumentReference, data: T): Promise<unknown> {
@@ -150,7 +160,7 @@ class FireTransactionRef {
   }
 }
 
-class FireQueryDocSnapshot<T> {
+class SalamanderQuery<T> {
   private snapshot: FirebaseFirestore.QueryDocumentSnapshot<FirebaseFirestore.DocumentData>
 
   constructor(snapshot: FirebaseFirestore.QueryDocumentSnapshot<FirebaseFirestore.DocumentData>) {
@@ -185,6 +195,10 @@ class FireQueryDocSnapshot<T> {
     return this.snapshot.ref
   }
 
+  get _raw() {
+    return this.snapshot
+  }
+
   get updateTime() {
     return this.snapshot.updateTime
   }
@@ -194,7 +208,7 @@ class FireQueryDocSnapshot<T> {
   }
 }
 
-class FireSnapshot<T> {
+class SalamanderSnapshot<T> {
   private snapshot: FirebaseFirestore.DocumentSnapshot<FirebaseFirestore.DocumentData>
 
   constructor(snapshot: FirebaseFirestore.DocumentSnapshot<FirebaseFirestore.DocumentData>) {
@@ -219,7 +233,7 @@ class FireSnapshot<T> {
 }
 
 export function firestoreTyped(db?: FirebaseFirestore.Firestore) {
-  return new FirestoreType(db || admin.firestore())
+  return new Salamander(db || admin.firestore())
 }
 
 /**
@@ -246,6 +260,6 @@ async function demo() {
   await ref.update<DemoInterface>({})
 
   const search = await users.where('field', '==', 'query').get()
-  const first = new FireQueryDocSnapshot<DemoInterface>(search.docs[0])
+  const first = new SalamanderQuery<DemoInterface>(search.docs[0])
   console.log(first.data().required)
 }

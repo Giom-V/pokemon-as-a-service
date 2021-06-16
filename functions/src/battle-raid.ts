@@ -31,7 +31,7 @@ import * as A from './adventure-log'
 import { SupportMoves } from './shared/type-move-meta';
 import { BATTLE_TIERS } from './shared/battle-tiers';
 import { Requirements } from './shared/legendary-quests';
-import { performIteratively } from './admin';
+import { forEveryUser } from './admin';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -1270,34 +1270,39 @@ exports.raid_dispense = functions.runWith(raidDispenseRuntime)
     .pubsub.schedule('0 1 */1 * *').onRun(async _ => {
 
   let dispenses = 0
-  await performIteratively(async (user, ref) => {
+  await forEveryUser(async (user, ref) => {
     // const itemUpdatePromises = []
-    await db.runTransaction(async transaction => {
-      const {items} = user
+    try {
+      await db.runTransaction(async transaction => {
+        const {items} = user
 
-      if (items.raidpass && items.raidpass > 10) {
-        // Do not change, allowing one to theoretically have many
-      } else if (items.raidpass) {
-        // Do not let players get more than 10 in total
-        items.raidpass = Math.min(items.raidpass + 5, 10)
-      } else {
-        items.raidpass = 5
-      }
+        if (items.raidpass && items.raidpass > 10) {
+          // Do not change, allowing one to theoretically have many
+        } else if (items.raidpass) {
+          // Do not let players get more than 10 in total
+          items.raidpass = Math.min(items.raidpass + 5, 10)
+        } else {
+          items.raidpass = 5
+        }
 
-      if (items.wishingpiece && items.wishingpiece > 10) {
-        // Do not change, allowing one to theoretically have many
-      } else if (items.wishingpiece) {
-        // Do not let players get more than 5 in total
-        items.wishingpiece = Math.min(items.wishingpiece + 2, 10)
-      } else {
-        items.wishingpiece = 2
-      }
-      await transaction.update(ref._raw, {items})
-    })
+        if (items.wishingpiece && items.wishingpiece > 10) {
+          // Do not change, allowing one to theoretically have many
+        } else if (items.wishingpiece) {
+          // Do not let players get more than 5 in total
+          items.wishingpiece = Math.min(items.wishingpiece + 2, 10)
+        } else {
+          items.wishingpiece = 2
+        }
+        transaction.update(ref._raw, {items})
+      })
+    } catch (e) {
+      console.info(`User ${ref.id} dispense error -- ${e}`)
+    }
     dispenses++
     // itemUpdatePromises.push(transaction)
     // await allSettled(itemUpdatePromises)
   })
+  console.log(`Dispensed Raid Passes and Wishing Pieces for ${dispenses} accounts`)
   return `Dispensed Raid Passes and Wishing Pieces for ${dispenses} accounts`
 })
 

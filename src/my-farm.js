@@ -214,6 +214,7 @@ class MyFarm extends PolymerElement {
         }
       }
     }
+    button.disabled = false
   }
 
   fertilize(ev) {
@@ -237,6 +238,7 @@ class MyFarm extends PolymerElement {
         }
       }
     }
+    button.disabled = false
   }
 
   async harvest(ev) {

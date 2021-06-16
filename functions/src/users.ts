@@ -12,10 +12,12 @@ import * as A from './adventure-log';
 const db = admin.firestore()
 require("firebase-functions/lib/logger/compat") // Log compat
 
-export const create_user = functions.auth.user().onCreate(async (user) => {
-  const userId = user.uid
-  const email = user.email
-
+// export const create_user = functions.auth.user().onCreate(async (user) => {
+  // const userId = user.uid
+  // const email = user.email
+export const create_user = functions.https.onCall(async (_, context) => {
+  const userId = context.auth.uid
+  const email = context.auth.token.email
   if (!email || !email.includes('@google.com')) {
     console.error(`User ${userId} is trying to create an account with ${email}.`)
     // Bye
@@ -30,11 +32,11 @@ export const create_user = functions.auth.user().onCreate(async (user) => {
     throw new functions.https.HttpsError('already-exists',
       'You are not allowed to do this!!! >:|')
   }
-  const defaultUser = {
+  const defaultUser: Users.Doc = {
     items: {
-      pokeball: 5,
+      pokeball: 8,
       greatball: 5,
-      ultraball: 5,
+      ultraball: 3,
       safariball: 1,
       lureball: 1,
       moonball: 1,
@@ -61,8 +63,11 @@ export const create_user = functions.auth.user().onCreate(async (user) => {
       union: false,
       disableRealtime: false,
       disableSyncTeams: false,
-    }
-  } as Users.Doc
+    },
+    battleStadiumRecord: [0,0,0,0],
+    raidRecord: [0,0,0,0],
+    strikes: 0,
+  }
   await usersRef.set(defaultUser)
 
   return {

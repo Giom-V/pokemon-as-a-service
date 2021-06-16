@@ -1077,7 +1077,6 @@ export const sinnoh: PokemonData = {
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It sprays a vile-smelling fluid from the tip of its tail to attack. Its range is over 160 feet.`,
     eggBase: 'potw-434', eggGroup: ['Field'],
-    levelAt: 34, levelTo: 'potw-435',
     hp: 103, attack: 93, defense: 67, spAttack: 71, spDefense: 61, speed: 84,
     move: ['Poison Jab', 'Night Slash'],
     moveTMs: [...generalTms, 'Hyper Beam', 'Giga Impact',
@@ -2153,7 +2152,7 @@ export const sinnoh: PokemonData = {
   'potw-480': {
     species: 'Uxie',
     type1: 'Psychic',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `Known as "The Being of Knowledge." It is said that it can wipe out the memory of those who see its eyes.`,
     hp: 75, attack: 75, defense: 130, spAttack: 75, spDefense: 130, speed: 95,
     move: 'Extrasensory',
@@ -2169,7 +2168,7 @@ export const sinnoh: PokemonData = {
   'potw-481': {
     species: 'Mesprit',
     type1: 'Psychic',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `Known as "The Being of Emotion." It taught humans the nobility of sorrow, pain, and joy.`,
     hp: 80, attack: 105, defense: 105, spAttack: 105, spDefense: 105, speed: 80,
     move: 'Extrasensory',
@@ -2188,7 +2187,7 @@ export const sinnoh: PokemonData = {
   'potw-482': {
     species: 'Azelf',
     type1: 'Psychic',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `Known as "The Being of Willpower." It sleeps at the bottom of a lake to keep the world in balance.`,
     hp: 75, attack: 125, defense: 70, spAttack: 125, spDefense: 70, speed: 115,
     move: 'Extrasensory',
@@ -2204,7 +2203,7 @@ export const sinnoh: PokemonData = {
   'potw-483': {
     species: 'Dialga',
     type1: 'Steel', type2: 'Dragon',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `It has the power to control time. It appears in Sinnoh-region myths as an ancient deity.`,
     hp: 100, attack: 120, defense: 120, spAttack: 150, spDefense: 100, speed: 90,
     move: ['Flash Cannon', 'Roar of Time'],
@@ -2221,7 +2220,7 @@ export const sinnoh: PokemonData = {
   'potw-484': {
     species: 'Palkia',
     type1: 'Water', type2: 'Dragon',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `It has the ability to distort space. It is described as a deity in Sinnoh-region mythology.`,
     hp: 90, attack: 120, defense: 100, spAttack: 150, spDefense: 120, speed: 100,
     move: ['Water Pulse', 'Spacial Rend'],
@@ -2237,7 +2236,7 @@ export const sinnoh: PokemonData = {
   'potw-485': {
     species: 'Heatran',
     type1: 'Fire', type2: 'Steel',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `It dwells in volcanic caves. It digs in with its cross-shaped feet to crawl on ceilings and walls.`,
     hp: 91, attack: 90, defense: 106, spAttack: 130, spDefense: 106, speed: 77,
     move: ['Magma Storm', 'Iron Head'],
@@ -2251,7 +2250,7 @@ export const sinnoh: PokemonData = {
   'potw-486': {
     species: 'Regigigas',
     type1: 'Normal',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `There is an enduring legend that states this Pokémon towed continents with ropes.`,
     hp: 110, attack: 160, defense: 110, spAttack: 80, spDefense: 110, speed: 110,
     move: ['Crush Grip'],
@@ -2266,7 +2265,7 @@ export const sinnoh: PokemonData = {
   'potw-487': {
     species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `A Pokémon that is said to live in a world on the reverse side of ours. It appears in an ancient cemetery.`,
     hp: 150, attack: 100, defense: 120, spAttack: 100, spDefense: 120, speed: 90,
     move: ['Shadow Force', 'Dragon Breath'],
@@ -2284,7 +2283,7 @@ export const sinnoh: PokemonData = {
   'potw-487-altered': {
     species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `A Pokémon that is said to live in a world on the reverse side of ours. It appears in an ancient cemetery.`,
     hp: 150, attack: 100, defense: 120, spAttack: 100, spDefense: 120, speed: 90,
     move: ['Shadow Force', 'Dragon Breath'],
@@ -2302,7 +2301,7 @@ export const sinnoh: PokemonData = {
   'potw-487-origin': {
     species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `A Pokémon that is said to live in a world on the reverse side of ours. It appears in an ancient cemetery.`,
     hp: 150, attack: 120, defense: 100, spAttack: 120, spDefense: 100, speed: 90,
     move: ['Shadow Force', 'Dragon Pulse'],
@@ -2320,7 +2319,7 @@ export const sinnoh: PokemonData = {
   'potw-488': {
     species: 'Cresselia',
     type1: 'Psychic',
-    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `Shiny particles are released from its wings like a veil. It is said to represent the crescent moon.`,
     hp: 120, attack: 70, defense: 120, spAttack: 75, spDefense: 130, speed: 85,
     move: ['Psychic'],
@@ -2334,7 +2333,7 @@ export const sinnoh: PokemonData = {
   'potw-489': {
     species: 'Phione',
     type1: 'Water',
-    tiers: ['Traditional'], shiny: 'WILD',
+    tiers: ['Traditional'], shiny: 'SYNCABLE',
     pokedex: `A Pokémon that lives in warm seas. It inflates the flotation sac on its head to drift and search for food.`,
     eggBase: 'potw-489', eggGroup: ['Water 1', 'Fairy'],
     hp: 80, attack: 80, defense: 80, spAttack: 80, spDefense: 80, speed: 80,
@@ -2348,7 +2347,7 @@ export const sinnoh: PokemonData = {
   'potw-490': {
     species: 'Manaphy',
     type1: 'Water',
-    release: 'ultraball', tiers: ['Traditional'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
     pokedex: `Born on a cold seafloor, it will swim great distances to return to its birthplace.`,
     eggBase: 'potw-489', eggGroup: ['Water 1', 'Fairy'],
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
@@ -2363,7 +2362,7 @@ export const sinnoh: PokemonData = {
   'potw-491': {
     species: 'Darkrai',
     type1: 'Dark',
-    release: 'ultraball', tiers: ['Traditional'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
     pokedex: `It can lull people to sleep and make them dream. It is active during nights of the new moon.`,
     hp: 70, attack: 90, defense: 90, spAttack: 135, spDefense: 90, speed: 125,
     move: ['Dark Pulse', 'Dark Void'],
@@ -2379,7 +2378,7 @@ export const sinnoh: PokemonData = {
   'potw-492': {
     species: 'Shaymin',
     type1: 'Grass',
-    release: 'ultraball', tiers: ['Traditional'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
     pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
     move: 'Seed Flare',
@@ -2392,7 +2391,7 @@ export const sinnoh: PokemonData = {
   'potw-492-land': {
     species: 'Shaymin',
     type1: 'Grass',
-    release: 'ultraball', tiers: ['Traditional'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
     pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
     move: 'Seed Flare',
@@ -2405,7 +2404,7 @@ export const sinnoh: PokemonData = {
   'potw-492-sky': {
     species: 'Shaymin',
     type1: 'Grass', type2: 'Flying',
-    release: 'ultraball', tiers: ['Traditional'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
     pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,
     hp: 100, attack: 103, defense: 75, spAttack: 120, spDefense: 75, speed: 127,
     move: ['Seed Flare', 'Air Slash'],
@@ -2418,7 +2417,7 @@ export const sinnoh: PokemonData = {
   'potw-493': {
     species: 'Arceus',
     type1: 'Normal',
-    release: 'ultraball', tiers: ['Traditional'], shiny: 'WILD',
+    release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
     pokedex: `It is described in mythology as the Pokémon that shaped the universe with its 1,000 arms.`,
     hp: 120, attack: 120, defense: 120, spAttack: 120, spDefense: 120, speed: 120,
     move: 'Judgment',

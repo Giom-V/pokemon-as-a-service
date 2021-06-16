@@ -2515,6 +2515,8 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Moonblast'],
       ['Power Gem', 'Ice Beam', 'Cosmic Power'],
+      ['Signal Beam', 'Power Gem', 'Embargo'],
+      /*'Gravity'*/
     ],
   },
   'potw-338': {
@@ -2547,7 +2549,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Flare Blitz'],
-      ['Stone Edge', 'Zen Headbutt', 'Acrobatics', 'Cosmic Power']
+      ['Stone Edge', 'Zen Headbutt', 'Acrobatics', 'Cosmic Power'],
+      ['Iron Head', 'Zen Headbutt', 'Trick Room'],
     ],
   },
   'potw-339': {

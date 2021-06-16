@@ -427,12 +427,13 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
       }
   
       const label = ITEMS[prize] ? ITEMS[prize].label : prize
+      const sprite = ITEMS[prize] ? Sprite.item(prize as ItemId) : Sprite.quest('potw-item-clearbell') 
       if (!ITEMS[prize]) {
         console.error(`Prize ${prize} is not a canonical prize`)
       }
       return {
         prize,
-        html: `${Sprite.img(Sprite.item(prize as ItemId))}<br>` +
+        html: `${Sprite.img(sprite)}<br>` +
           `Correct! Here is a <strong>${label}</strong>. I hope to see you play again next week.`
       }
     }

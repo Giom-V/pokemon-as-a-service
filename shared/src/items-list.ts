@@ -831,7 +831,7 @@ const ITEMS_FERTILIZER: ItemList = {
   pokesnack: {
     label: 'Poké Snack', category: 'fertilizer',
     description: 'Shreds of food that increase yield slightly.',
-    buy: 0, sell: 0,
+    buy: 3, sell: 1,
     battle: false, daycare: false,
   },
   berrymulch: {

@@ -18,44 +18,44 @@ export interface RaidBoss {
 // 1-3*
 export const regionBoss: {[key in RegionType]: RaidBoss[]} = {
   'North America': [{
-    species: Pokemon(P.Yanmega, {var: 2})
+    species: Pokemon(P.Solrock, {var: 3})
   }, {
-    species: Pokemon(P.Drapion, {var: 2})
+    species: Pokemon(P.Lunatone, {var: 3})
   }],
   'South America': [{
-    species: Pokemon(P.Chatot, {var: 2})
+    species: Pokemon(P.Muk, {var: 2})
   }, {
-    species: Pokemon(P.Arbok, {var: 2})
+    species: Pokemon(P.Dragonair, {var: 1})
   }],
   'North Europe': [{
-    species: Pokemon(P.Mothim, {var: 2})
+    species: Pokemon(P.Granbull, {var: 2})
   }, {
-    species: Pokemon(P.Gliscor, {var: 2})
+    species: Pokemon(P.Delcatty, {var: 2})
   }],
   'Mediterranean': [{
-    species: Pokemon(P.Floatzel, {var: 2})
+    species: Pokemon(P.Glalie, {var: 1})
   }, {
-    species: Pokemon(P.Crawdaunt, {var: 2})
+    species: Pokemon(P.Froslass, {var: 1})
   }],
   'Africa / Middle East': [{
-    species: Pokemon(P.Stantler, {var: 3})
+    species: Pokemon(P.Shelgon, {var: 2})
   }, {
-    species: Pokemon(P.Raticate, {var: 2})
+    species: Pokemon(P.Dugtrio, {var: 2})
   }],
   'Asia': [{
-    species: Pokemon(P.Bronzong, {var: 2})
+    species: Pokemon(P.Wigglytuff, {var: 2})
   }, {
-    species: Pokemon(P.Hitmontop, {var: 2})
+    species: Pokemon(P.Linoone, {var: 1})
   }],
   'Pacific Islands': [{
-    species: Pokemon(P.Dewgong, {var: 3})
+    species: Pokemon(P.Slowbro, {var: 1})
   }, {
-    species: Pokemon(P.Starmie, {var: 2})
+    species: Pokemon(P.Meganium, {var: 1})
   }],
   'Australia / New Zealand': [{
-    species: Pokemon(P.Toxicroak, {var: 2})
+    species: Pokemon(P.Pinsir, {var: 1})
   }, {
-    species: Pokemon(P.Breloom, {var: 2})
+    species: Pokemon(P.Glaceon, {var: 2})
   }],
 }
 
@@ -103,7 +103,7 @@ export const standardBosses: RaidBoss[][] = [
   }, {
     species: Pokemon(P.Kabutops, {var: 3})
   }, {
-    species: Pokemon(P.Spinda, {var: 1, form: 'i'})
+    species: Pokemon(P.Spinda, {var: 1, form: 'j'})
   }],
   /* 4-Star */
   [{

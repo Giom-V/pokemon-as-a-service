@@ -66,6 +66,9 @@ export function badge(badgeId: string): string {
   `${badgeId}.png?alt=media`
 }
 
+/**
+ * @deprecated Use <sprite-*> instead
+ */
 export function img(url: string): string {
   return `<img src="${url}" />`
 }

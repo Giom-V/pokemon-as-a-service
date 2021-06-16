@@ -9,7 +9,10 @@ import { google } from 'googleapis';
 import { Badge, Pokemon, PokemonForm } from './shared/badge';
 import * as P from './shared/type-pokemon'
 import { calculateNetWorth } from './users.utils'
-import {FireRef} from './firetype'
+import {SalamanderRef} from './salamander'
+import { RuntimeOptions } from 'firebase-functions';
+import { datastore } from './shared/pokemon';
+import { firestoreTyped } from './salamander';
 const bucket = admin.storage().bucket()
 const db = firestoreTyped(admin.firestore())
 
@@ -464,7 +467,7 @@ const adminRecycleLegendariesCron = {
 exports.admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendariesCron)
     .pubsub.schedule('0 0 1 */1 *').onRun(async (_) => {
   let recycles = 0
-  await performIteratively(async (user, ref) => {
+  await forEveryUser(async (user, ref) => {
     let {currentBadges, hiddenItemsFound, ldap} = user
     if (!hiddenItemsFound || !currentBadges) return;
     let needsUpdate = false
@@ -517,9 +520,6 @@ exports.admin_shiny_charm_cron = functions.pubsub.schedule('0 3 * * 5').onRun(as
 })
 
 // Run every Wednesday
-import { RuntimeOptions } from 'firebase-functions';
-import { datastore } from './shared/pokemon';
-import { firestoreTyped } from './firetype';
 const adminForbesCronRuntime = {
   timeoutSeconds: 60,
   memory: '1GB'
@@ -651,7 +651,7 @@ export const about_info = functions.https.onCall(async (data, context) => {
   }
 })
 
-type IterativeCallback = (user: Users.Doc, ref: FireRef) => void
+type IterativeCallback = (user: Users.Doc, ref: SalamanderRef) => void
 
 /**
  * Run a set of behavior on all users in an iterative approach.
@@ -659,20 +659,24 @@ type IterativeCallback = (user: Users.Doc, ref: FireRef) => void
  *
  * @param callback Logic to run on a subset of users
  */
-export async function performIteratively(callback: IterativeCallback) {
+export async function forEveryUser(callback: IterativeCallback) {
+  const rdb = db._raw
   const LIMIT = 300
-  let lastDoc
+  let lastDoc: FirebaseFirestore.QueryDocumentSnapshot<FirebaseFirestore.DocumentData>
   while (true) {
     const querySnapshot = await (async () => {
       if (lastDoc) {
-        return await db.collection('users')
-          .limit(LIMIT)
+        console.log('New iteration: start after', lastDoc.id)
+        return await rdb.collection('users')
+          .orderBy('ldap')
           .startAfter(lastDoc)
-          .get<Users.Doc>()
+          .limit(LIMIT)
+          .get()
       } else {
-        return await db.collection('users')
+        return await rdb.collection('users')
+        .orderBy('ldap')
         .limit(LIMIT)
-        .get<Users.Doc>()
+        .get()
       }
     })()
     // Update token
@@ -683,9 +687,9 @@ export async function performIteratively(callback: IterativeCallback) {
       // console.log(doc.id);
       if (doc.id.indexOf('npc') > -1) {
           // This is a virtual user, mostly used for testing and GTS
-          return;
+          continue;
       }
-      await callback(doc.data() as Users.Doc, new FireRef(doc.ref))
+      await callback(doc.data() as Users.Doc, new SalamanderRef(doc.ref))
     }
 
     if (querySnapshot.docs.length < LIMIT) {

@@ -269,7 +269,7 @@ const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move<MoveId>, msg
 
 const multiTurnOnBeforeMove = (inp: MoveInput, status: TStatus, startMsg: string, endMsg: string): Log => {
   const {caster, move} = inp
-  const condition = getCondition(caster, 'Underwater')
+  const condition = getCondition(caster, status)
   if (!condition) {
     move.power = 0
     move.accuracy = Infinity
@@ -1098,13 +1098,17 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, power: 0, criticalHit: 0,
     onBeforeMove: noop,
-    onAfterMove: ({caster}) => {
+    onAfterMove: ({caster, move}) => {
       // In MSG, pick same type as at top-of-list
       // Here that would always be normal
-      const moveToMimic = randomItem(caster.movePrimary as Move<MoveId>[]) as Move<MoveId>
-      caster.type1 = moveToMimic.type
-      caster.type2 = undefined
-      return newLog().add(`${caster.species} became a ${caster.type1}-type!`)
+      if (caster.movePrimary) {
+        const moveToMimic = randomItem(caster.movePrimary as Move<MoveId>[]) as Move<MoveId>
+        caster.type1 = moveToMimic.type
+        caster.type2 = undefined
+        return newLog().add(`${caster.species} became a ${caster.type1}-type!`)
+      }
+      move.failed = true
+      return newLog().add(`It failed...`)
     }
   },
   'Conversion2': {
@@ -1112,42 +1116,46 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, power: 0, criticalHit: 0,
     onBeforeMove: noop,
-    onAfterMove: ({caster, target}) => {
-      const lastMove = target.moves.lastMove
-      const lastMoveType = Movepool[lastMove].type
-      const types: Type[] = ['Bug', 'Dark', 'Dragon', 'Ground', 'Fighting', 'Fire', 'Ice', 'Steel',
-        'Grass', 'Psychic', 'Fairy', 'Flying', 'Water', 'Ghost', 'Rock',
-        'Poison', 'Electric']
-      const shuffle = (array) => {
-        // https://stackoverflow.com/questions/2450954/how-to-randomize-shuffle-a-javascript-array
-        var currentIndex = array.length,  randomIndex;
-      
-        // While there remain elements to shuffle...
-        while (0 !== currentIndex) {
-      
-          // Pick a remaining element...
-          randomIndex = Math.floor(Math.random() * currentIndex);
-          currentIndex--;
-      
-          // And swap it with the current element.
-          [array[currentIndex], array[randomIndex]] = [
-            array[randomIndex], array[currentIndex]];
-        }
-      
-        return array;
-      }
-      const shuffledTypes: Type[] = shuffle(types)
-      const nextType = ((): Type => {
-        for (const t of shuffledTypes) {
-          if (typeMatchup[lastMoveType][t] < 1) {
-            return t
+    onAfterMove: ({caster, target, move}) => {
+      if (target.moves.lastMove) {
+        const lastMove = target.moves.lastMove
+        const lastMoveType = Movepool[lastMove].type
+        const types: Type[] = ['Bug', 'Dark', 'Dragon', 'Ground', 'Fighting', 'Fire', 'Ice', 'Steel',
+          'Grass', 'Psychic', 'Fairy', 'Flying', 'Water', 'Ghost', 'Rock',
+          'Poison', 'Electric']
+        const shuffle = (array) => {
+          // https://stackoverflow.com/questions/2450954/how-to-randomize-shuffle-a-javascript-array
+          var currentIndex = array.length,  randomIndex;
+        
+          // While there remain elements to shuffle...
+          while (0 !== currentIndex) {
+        
+            // Pick a remaining element...
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+        
+            // And swap it with the current element.
+            [array[currentIndex], array[randomIndex]] = [
+              array[randomIndex], array[currentIndex]];
           }
+        
+          return array;
         }
-        return 'Status'
-      })()
-      caster.type1 = nextType
-      caster.type2 = undefined
-      return newLog().add(`${caster.species} became a ${caster.type1}-type!`)
+        const shuffledTypes: Type[] = shuffle(types)
+        const nextType = ((): Type => {
+          for (const t of shuffledTypes) {
+            if (typeMatchup[lastMoveType][t] < 1) {
+              return t
+            }
+          }
+          return 'Status'
+        })()
+        caster.type1 = nextType
+        caster.type2 = undefined
+        return newLog().add(`${caster.species} became a ${caster.type1}-type!`)
+      }
+      move.failed = true
+      return newLog().add(`It failed...`)
     }
   },
   'Cosmic Power': {
@@ -3612,7 +3620,7 @@ export const Movepool: Movepool = {
     },
     onAfterMove: ({caster, target}) => {
       const atkSum = caster.attack + target.attack
-      const spaSum = caster.attack + target.attack
+      const spaSum = caster.spAttack + target.spAttack
       caster.attack = atkSum/2
       caster.attack = spaSum/2
       target.attack = atkSum/2
@@ -4480,13 +4488,13 @@ export const Movepool: Movepool = {
       log.push(multiTurnOnBeforeMove(inp, 'SkullDrawn', 'drew its head back', 'shot forward!'))
       return log
     },
-    onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'WindingRazors'),
+    onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'SkullDrawn'),
   },
   'Sky Attack': {
     name: 'Sky Attack', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     power: 1.6, accuracy: 1, criticalHit: 2,
-    onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'SkullDrawn', 'drew its head back', 'shot forward!'),
+    onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'SkyPrepared', 'drew its wings', 'attacked!'),
     onAfterMove: (inp) => {
       const log = multiTurnOnAfterMove(inp, 'SkyPrepared')
       log.push(Flinch(inp, 0.3))
