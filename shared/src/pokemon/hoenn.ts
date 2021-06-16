@@ -3303,7 +3303,7 @@ export const hoenn: PokemonData = {
     ]
   },
   'potw-362': {
-    species: 'Glalie',
+    species: 'Glalie', gender: ['male', 'female'],
     type1: 'Ice',
     pokedex: 'GLALIE has a body made of rock, which it hardens with an armor of ice. This POKéMON has the ability to freeze moisture in the atmosphere into any shape it desires.',
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'],
