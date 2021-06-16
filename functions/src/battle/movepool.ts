@@ -1101,7 +1101,7 @@ export const Movepool: Movepool = {
     onAfterMove: ({caster, move}) => {
       // In MSG, pick same type as at top-of-list
       // Here that would always be normal
-      if (caster.movePrimary) {
+      if ((caster.movePrimary as Move<MoveId>[]).length) {
         const moveToMimic = randomItem(caster.movePrimary as Move<MoveId>[]) as Move<MoveId>
         caster.type1 = moveToMimic.type
         caster.type2 = undefined

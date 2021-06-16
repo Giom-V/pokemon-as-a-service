@@ -6,15 +6,15 @@ import { LEGENDARY_ITEM_QUESTS, SHINY_CHARM, } from './shared/quests'
 import { HiddenItemDoc, UnownDoc, Users } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
-import { Badge, Pokemon, PokemonForm } from './shared/badge';
 import * as P from './shared/type-pokemon'
 import { calculateNetWorth } from './users.utils'
-import {SalamanderRef} from './salamander'
+import {salamander, SalamanderRef} from './salamander'
 import { RuntimeOptions } from 'firebase-functions';
 import { datastore } from './shared/pokemon';
-import { firestoreTyped } from './salamander';
+import { Badge, Pokemon } from './shared/badge2'
+import {PokemonForm} from './shared/pokemon/types'
 const bucket = admin.storage().bucket()
-const db = firestoreTyped(admin.firestore())
+const db = salamander(admin.firestore())
 
 const allSettled = require('promise.allsettled');
 
@@ -128,9 +128,10 @@ async function syncBadgesToSheet(auth) {
       // console.log(`Syncing ${ldap}@ with ${currentBadges.length} badges`);
 
       let ldapList = new Set()
-      for (const badge of currentBadges) {
-        if (validBadges.includes(Badge.toSprite(badge))) {
-          ldapList.add(Badge.toSprite(badge))
+      for (const badgeId of currentBadges) {
+        const badge = new Badge(badgeId)
+        if (validBadges.includes(badge.toSprite())) {
+          ldapList.add(badge.toSprite())
         } else {
           console.warn(`    ${ldap} (${doc.id}) has invalid badge ${badge}`)
         }
