@@ -110,7 +110,7 @@ test('Spinda baby has random form', t => {
   const spindaBadge = Badge.toBadge(spindaUnobtainable)
   t.is(spindaBadge.form, 'form')
   const spindaBaby = Badge.toBadge(generateEgg(P.Spinda, P.Spinda, 'MOTHER-LIKE', {itemConsumed: false}))
-  t.true([...'abcdefghi'].includes(spindaBaby.form))
+  t.true([...'abcdefghij'].includes(spindaBaby.form))
 })
 
 test('generateEgg', t => {
