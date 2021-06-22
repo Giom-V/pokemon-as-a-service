@@ -261,9 +261,9 @@ export const StatusMap: IStatusMap = {
   Float: {
     name: 'Float',
     turnsActive: 0,
-    onTargetMove: ({caster, move}) => {
+    onTargetMove: ({target, move}) => {
       const log = newLog()
-      if (move.type === 'Ground' && !getCondition(caster, 'Ingrained')) {
+      if (move.type === 'Ground' && !getCondition(target, 'Ingrained')) {
         move.failed = true
         log.add('The target is floating in the air!')
       }
@@ -458,7 +458,9 @@ export const StatusMap: IStatusMap = {
     onTurnEnd: (target, status) => {
       const log = newLog()
       if (getCondition(target, 'Raid')) {
-        log.push(logDamage(target, target.totalHp / 48 * status.turnsActive))
+        // Cannot do more than 300 points of damage in this way.
+        const damage = Math.min(target.totalHp / 48 * status.turnsActive, 300)
+        log.push(logDamage(target, damage))
       } else {
         log.push(logDamage(target, target.totalHp / 16 * status.turnsActive))
       }

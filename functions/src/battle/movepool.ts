@@ -271,10 +271,11 @@ const multiTurnOnBeforeMove = (inp: MoveInput, status: TStatus, startMsg: string
   const {caster, move} = inp
   const condition = getCondition(caster, status)
   if (!condition) {
+    move['turnone'] = true
+    move['startMsg'] = startMsg
     move.power = 0
     move.accuracy = Infinity
-    return APPLY_TEMP_STATUS(caster, StatusMap[status],
-      `${caster.species} ${startMsg}`)
+    return newLog()
   }
   removeCondition(caster, status) // Reset
   return {
@@ -283,6 +284,34 @@ const multiTurnOnBeforeMove = (inp: MoveInput, status: TStatus, startMsg: string
 }
 
 const multiTurnOnAfterMove = (inp: MoveInput, status: TStatus) => {
+  const {move, caster} = inp
+  if (move['turnone']) {
+    // If you started the move correctly, ie. not paralyzed, set the status
+    // after move execution.
+    return APPLY_TEMP_STATUS(caster, {...StatusMap[status]},
+      `${caster.species} ${move['startMsg']}`)
+  }
+  return newLog()
+}
+
+/**
+ * Nerf behavior for OHKO moves, particularly in raids.
+ * @param inp MoveInput params
+ */
+const ohko = (inp: MoveInput) => {
+  const {move, target, caster} = inp
+  if (getCondition(target, 'Raid')) {
+    move.accuracy /= 2 // Make it less likely to hit
+  }
+  if (getCondition(target, 'Raid Protect')) {
+    move.power = 3 // Fix power
+  }
+  if (move.type === 'Ice' && (target.type1 === 'Ice' || target.type2 === 'Ice')) {
+    move.accuracy = 0 // Sheer Cold fails
+  }
+  if (move.type === 'Ice' && !(caster.type1 === 'Ice' || target.type2 === 'Ice')) {
+    move.accuracy -= .1 // 10% accuracy drop if Sheer Cold user is not Ice-type.
+  }
   return newLog()
 }
 
@@ -297,7 +326,7 @@ export const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
     log.add(msg)
     return log
   }
-  return { msg: [] }
+  return newLog()
 }
 
 export const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string) => {
@@ -309,7 +338,7 @@ export const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string)
   const index = target.conditions
       .findIndex(condition => condition.name === status.name)
   if (index !== -1) {
-    return { msg: [] }
+    return newLog()
   }
   status.turnsActive = 0
   target.conditions.push({...status})
@@ -1994,7 +2023,7 @@ export const Movepool: Movepool = {
     name: 'Fissure', type: 'Ground',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 0.3, criticalHit: 1, power: Infinity,
-    onBeforeMove: nop, onAfterMove: nop,
+    onBeforeMove: ohko, onAfterMove: nop,
   },
   /**
    * HP ≥ 68.75%	20
@@ -2358,7 +2387,7 @@ export const Movepool: Movepool = {
     name: 'Guillotine', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 0.3, criticalHit: 1, power: Infinity,
-    onBeforeMove: nop, onAfterMove: nop,
+    onBeforeMove: ohko, onAfterMove: nop,
   },
   'Gunk Shot': {
     name: 'Gunk Shot',
@@ -2579,7 +2608,7 @@ export const Movepool: Movepool = {
     name: 'Horn Drill', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 0.3, criticalHit: 1, power: Infinity,
-    onBeforeMove: nop, onAfterMove: nop,
+    onBeforeMove: ohko, onAfterMove: nop,
   },
   'Horn Leech': {
     name: 'Horn Leech', type: 'Grass',
@@ -4401,7 +4430,7 @@ export const Movepool: Movepool = {
     name: 'Sheer Cold', type: 'Ice',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     accuracy: 0.3, criticalHit: 1, power: Infinity,
-    onBeforeMove: nop, onAfterMove: nop,
+    onBeforeMove: ohko, onAfterMove: nop,
   },
   'Shell Smash': {
     name: 'Shell Smash',
@@ -5141,11 +5170,25 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Poison',
-    onBeforeMove: nop,
+    onBeforeMove: ({caster, target, move}) => {
+      const log = newLog()
+      if (target.type1 === 'Steel' || target.type2 === 'Steel') {
+        log.add('It had no effect...')
+        move.failed = true
+      } else if (target.type1 === 'Poison' || target.type2 === 'Poison') {
+        log.add('It had no effect...')
+        move.failed = true
+      }
+      if (caster.type1 === 'Poison' || caster.type2 === 'Poison') {
+        move.accuracy = Infinity
+      }
+
+      return log
+    },
     onAfterMove: (inp) => {
       const log = newLog()
       log.push(Poison(inp, 1))
-      log.push(APPLY_TEMP_STATUS(inp.target, {...StatusMap['PoisonBad']}, `${inp.target} was badly poisoned`))
+      log.push(APPLY_TEMP_STATUS(inp.target, {...StatusMap['PoisonBad']}, `${inp.target.species} was badly poisoned`))
       return log
     },
   },

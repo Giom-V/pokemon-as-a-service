@@ -108,6 +108,28 @@ const CUBONE: Pokemon = {
   },
 }
 
+const FIELD_BAY: Field = {
+  naturePower: 'Normal',
+  weather: Weathers.Sunny,
+  trickRoom: 0,
+  mudSport: 0,
+  locationTerrain: 'Bay',
+  sides: {
+    Opposing: {
+      lightscreen: 0,
+      mist: 0,
+      reflect: 0,
+      tailwind: 0,
+    },
+    Your: {
+      lightscreen: 0,
+      mist: 0,
+      reflect: 0,
+      tailwind: 0,
+    },
+  },
+}
+
 test('Critical Hits', t => {
   const splashCrit = criticalHit(CUBONE, Movepool.Splash)
   t.is(splashCrit.crit, false)
@@ -283,6 +305,7 @@ test('Test attack flow - Items', t => {
     locationTerrain: 'Bay',
   }
   const tackle = {...Movepool.Tackle}
+  tackle.power = 0.6
   t.is(tackle.power, 0.6)
   tackle.criticalHit = 0 // Prevent flaky critical hits
   const attackLog = attack(magikarp, golem, tackle, field, 'Your')
@@ -612,6 +635,7 @@ test('Knock Off', t => {
   // Check that during the second time the move has changed effect
   const knockOff2 = {...Movepool["Knock Off"]}
   knockOff2.power = 0.75 // Reset
+  t.is(knockOff2.power, 0.75)
   const log2 = attack(golem, magikarp, knockOff2, field, 'Your')
   t.is(knockOff2.power, 0.75)
   t.false(log2.msg.includes(knockOffMsg)) 
@@ -688,4 +712,12 @@ test('Technical Record plucked', t => {
   t.true(log.msg.includes(`Golem plucked the Magikarp's TR Agility!`))
   // Verify that the move returns at the end of the turn
   // t.is(magikarp.movePrimary.name, 'Splash')
+})
+
+test('Move - Power Split', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const log = attack(magikarp, golem, Movepool['Power Split'], FIELD_BAY, 'Your')
+  t.is(magikarp.attack, golem.attack)
+  t.is(magikarp.spAttack, golem.spAttack)
 })

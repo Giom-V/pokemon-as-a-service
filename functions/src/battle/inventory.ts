@@ -633,6 +633,7 @@ export const Inventory: Inventory = {
           caster.status.onDeactivation(caster)
         }
         caster.status = undefined
+        removeCondition(caster, 'PoisonBad') // Remove toxic if applicable.
         return {
           msg: [`${caster.species} ate a Lum Berry. It recovered.`]
         }
@@ -670,6 +671,7 @@ export const Inventory: Inventory = {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         caster.status = undefined
+        removeCondition(caster, 'PoisonBad') // Remove toxic if applicable.
         return {
           msg: [`${caster.species} ate a Pecha Berry. The poison dissolved.`]
         }
