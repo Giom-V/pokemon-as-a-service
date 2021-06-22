@@ -1956,7 +1956,8 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['Aerial Ace'],
-      ['Close Combat', 'Night Slash', 'Swords Dance']
+      ['Close Combat', 'Night Slash', 'Swords Dance'],
+      ['Throat Chop', 'Focus Energy'],
     ],
     "spAttack": 40,
     "spDefense": 95,
@@ -2215,7 +2216,8 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['Icy Wind'],
-      ['Earth Power', 'Iron Defense']
+      ['Earth Power', 'Iron Defense'],
+      ['Liquidation', 'Head Smash', 'Bulldoze', 'Aqua Ring'],
     ],
     "spAttack": 65,
     "spDefense": 95,

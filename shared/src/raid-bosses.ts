@@ -177,49 +177,51 @@ export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
 // 3-4*
 export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
   Cloudy: [{
-    species: Pokemon(P.Fearow, {var: 3})
+    species: Pokemon(P.Pinsir, {var: 3})
   }, {
-    species: Pokemon(P.Banette, {var: 2})
+    species: Pokemon(P.Heracross, {var: 3})
   }],
   'Diamond Dust': [{
-    species: Pokemon(P.Abomasnow, {var: 2}),
+    species: Pokemon(P.Jynx, {var: 3}),
   }, {
-    species: Pokemon(P.Mamoswine, {var: 2})
+    species: Pokemon(P.Delibird, {var: 2})
   }],
   Fog: [{
-    species: Pokemon(P.Drifblim, {var: 2})
+    species: Pokemon(P.Alakazam, {var: 3})
   }, {
-    species: Pokemon(P.Clefable, {var: 2})
+    species: Pokemon(P.Mr_Mime, {var: 2})
   }],
   'Heat Wave': [{
-    species: Pokemon(P.Ninetales, {var: 3})
+    species: Pokemon(P.Arcanine, {var: 3})
   }, {
-    species: Pokemon(P.Magmortar, {var: 2})
+    species: Pokemon(P.Jumpluff, {var: 1})
   }],
   Rain: [{
-    species: Pokemon(P.Poliwrath, {var: 3})
+    species: Pokemon(P.Tentacruel, {var: 3})
   }, {
-    species: Pokemon(P.Masquerain, {var: 2})
+    species: Pokemon(P.Pelipper, {var: 2})
   }],
   Sandstorm: [{
-    species: Pokemon(P.Sudowoodo, {var: 3})
+    species: Pokemon(P.Corsola, {var: 3})
   }, {
-    species: Pokemon(P.Golem, {var: 2})
+    species: Pokemon(P.Marowak, {var: 1})
   }],
   Snow: [{
-    species: Pokemon(P.Abomasnow, {var: 2}),
+    species: Pokemon(P.Jynx, {var: 3}),
   }, {
-    species: Pokemon(P.Mamoswine, {var: 2})
+    species: Pokemon(P.Delibird, {var: 2})
   }],
   Thunderstorm: [{
-    species: Pokemon(P.Luxray, {var: 2})
+    species: Pokemon(P.Plusle, {var: 3})
   }, {
-    species: Pokemon(P.Electivire, {var: 2})
+    species: Pokemon(P.Minun, {var: 3})
+  }, {
+    species: Pokemon(P.Electrode, {var: 2})
   }],
   Sunny: [{
-    species: Pokemon(P.Furret, {var: 3})
+    species: Pokemon(P.Persian, {var: 3})
   }, {
-    species: Pokemon(P.Jumpluff, {var: 2})
+    species: Pokemon(P.Delcatty, {var: 2})
   }]
 }
 

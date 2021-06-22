@@ -1740,6 +1740,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Signal Beam'],
       ['Swift', 'Charm'],
+      ['Electroweb', 'Iron Tail', 'Wish'],
     ],
   },
   'potw-312': {
@@ -1772,6 +1773,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Signal Beam'],
       ['Swift', 'Thunder Wave'],
+      ['Electroweb', 'Iron Tail', 'Wish'],
     ],
   },
   'potw-313': {
