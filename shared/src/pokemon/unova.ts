@@ -170,7 +170,7 @@ export const unova: PokemonData = {/*
       'Iron Tail', 'Thunder Punch', 'Knock Off', 'Ice Punch', 'Fire Punch',
       'Thunder Wave', 'Focus Blast', 'Confuse Ray',
     ],
-  },/*
+  },
   'potw-506': {
     species: 'Lillipup', type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -211,7 +211,7 @@ export const unova: PokemonData = {/*
       'Dig', 'Shadow Ball', 'Rock Tomb', 'Aerial Ace', 'Thunder Wave',
       'Howl', 'Charm', 'Yawn', 'Hyper Voice', 'Superpower',
     ]
-  },
+  },/*
   'potw-509': {
     species: 'Purrloin', type1: 'Dark',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -240,7 +240,7 @@ export const unova: PokemonData = {/*
       'Dream Eater', 'Fake Tears', 'Charm', 'Yawn', 'Dark Pulse', 'Hyper Voice',
       'Iron Tail', 'Knock Off', 'Switcheroo',
     ]
-  },
+  },*/
   'potw-511': {
     species: 'Pansage', type1: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -318,7 +318,7 @@ export const unova: PokemonData = {/*
       'Shadow Claw', 'Work Up', 'Dive', 'Tickle', 'Nasty Plot', 'Aqua Ring',
       'Mud Sport', 'Endeavor', 'Ice Punch', 'Icy Wind', 'Knock Off', 'Superpower',
     ]
-  },
+  },/*
   'potw-517': {
     species: 'Munna', type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -399,7 +399,7 @@ export const unova: PokemonData = {/*
       'Defog', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen',
       'Quick Attack', 'Charm', 'Tailwind', 'Wish',
     ]
-  },
+  },*/
   'potw-522': {
     species: 'Blitzle', type1: 'Electric',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -430,7 +430,7 @@ export const unova: PokemonData = {/*
       'Swagger', 'Thunder Wave', 'Agility', 'Rain Dance', 'Light Screen',
       'Screech', 'Quick Attack', 'Charm', 'Wish',
     ]
-  },
+  },/*
   'potw-524': {
     species: 'Roggenrola', type1: 'Rock',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -623,8 +623,7 @@ export const unova: PokemonData = {/*
     levelAt: 36, levelTo: 'potw-537',
     pokedex: `When they vibrate the bumps on their heads, they can make waves in water or earthquake-like vibrations on land`,
     hp: 75, attack: 65, defense: 55, spAttack: 65, spDefense: 55, speed: 69,
-    // move: ['Muddy Water'],
-    move: ['Bubble', 'Mud Bomb'],
+    move: ['Muddy Water', 'Mud Bomb'],
     moveTMs: [
       'Snore', 'Bubble Beam', 'Icy Wind', 'Facade', 'Water Pulse',
       'Hyper Voice', 'Sludge Wave', 'Secret Power', 'Protect', 'Swagger',
@@ -848,8 +847,7 @@ export const unova: PokemonData = {/*
     levelAt: 29, levelTo: 'potw-552',
     pokedex: `They live buried in the sands of the desert. The sun-warmed sands prevent their body temperature from dropping.`,
     hp: 50, attack: 72, defense: 35, spAttack: 35, spDefense: 35, speed: 65,
-    // move: ['Sand Tomb', 'Bite'],
-    move: ['Mud-Slap', 'Bite'],
+    move: ['Sand Tomb', 'Bite'],
     moveTMs: [
       'Snore', 'Double-Edge', 'Dig', 'Earthquake', 'Mud-Slap',
       'Iron Tail', 'Rock Tomb', 'Facade', 'Rock Slide', 'Stone Edge',
@@ -864,8 +862,7 @@ export const unova: PokemonData = {/*
     levelAt: 40, levelTo: 'potw-553',
     pokedex: `They live in groups of a few individuals. Protective membranes shield their eyes from sandstorms.`,
     hp: 60, attack: 82, defense: 45, spAttack: 45, spDefense: 45, speed: 74,
-    // move: ['Sand Tomb', 'Crunch'],
-    move: ['Mud-Slap', 'Crunch'],
+    move: ['Sand Tomb', 'Crunch'],
     moveTMs: [
       'Snore', 'Double-Edge', 'Dig', 'Earthquake', 'Mud-Slap',
       'Iron Tail', 'Rock Tomb', 'Focus Punch', 'Facade', 'Rock Slide',
@@ -1130,7 +1127,7 @@ export const unova: PokemonData = {/*
       'Quick Attack', 'Rock Polish', 'Switcheroo', 'Tailwind', 'Endeavor',
       'Hone Claws',
     ]
-  },
+  },*/
   'potw-568': {
     species: 'Trubbish', type1: 'Poison',
     tiers: ['Traditional'], shiny: 'FALSE',
@@ -1160,7 +1157,7 @@ export const unova: PokemonData = {/*
       'Mud Sport', 'Sunny Day', 'Rain Dance', 'Haze', 'Rock Polish',
       'Autotomize',
     ]
-  },
+  },/*
   'potw-570': {
     species: 'Zorua', type1: 'Dark',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
