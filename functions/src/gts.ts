@@ -629,6 +629,11 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
   const {tradeId} = data
   console.log(tradeId, userId)
 
+  if (!tradeId) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'There is no trade selected')
+  }
+
   const gtsDoc = await db.collection('gts').doc(tradeId).get()
   if (!gtsDoc.exists) {
     throw new functions.https.HttpsError('not-found', 'Trade ID not found');
@@ -636,18 +641,24 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
 
   const {user, heldItem} = gtsDoc.data();
   if (user !== userId && gtsDoc.data().userId !== userId) {
-    throw new functions.https.HttpsError('permission-denied', 'Cannot cancel this GTS listing');
+    throw new functions.https.HttpsError('permission-denied',
+      'Cannot cancel this GTS listing');
   }
 
   const tradeIdRef = db.collection('gts').doc(tradeId)
 
-  await db.runTransaction(async transaction => {
-    await transaction.delete(tradeIdRef)
-  })
+  try {
+    await db.runTransaction(async transaction => {
+      await transaction.delete(tradeIdRef)
+    })
 
-  await cacheRemove(tradeId)
-  return {
-    html: 'Trade removed'
+    await cacheRemove(tradeId)
+    return {
+      html: 'Trade removed'
+    }
+  } catch (e) {
+    throw new functions.https.HttpsError('cancelled',
+      `Cannot remove trade from DB: ${e}`)
   }
 });
 
