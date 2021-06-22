@@ -461,8 +461,25 @@ export const user_location = functions.https.onCall(async (data, context) => {
   })
 })
 
-export const notifications_clear = functions.https.onCall(async (_, context) => {
+interface NotificatonsClearParams {
+  /**
+   * If an index is provided, only clear that entry.
+   */
+  index?: number
+}
+
+export const notifications_clear = functions.https.onCall(async (data: NotificatonsClearParams, context) => {
   const userId = context.auth.uid
+  const {index} = data
+  if (index) {
+    const userDoc = await db.collection('users').doc(userId).get()
+    const {notifications} = userDoc.data()
+    notifications.splice(index, 1)
+
+    return await db.collection('users').doc(userId).update({
+      notifications,
+    })
+  }
 
   return await db.collection('users').doc(userId).update({
     notifications: [],
