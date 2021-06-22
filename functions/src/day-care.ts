@@ -490,7 +490,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   }
 
   if (typeof heldItem === 'string') heldItem = [heldItem]
-  if (!heldItem) {
+  if (heldItem) {
     heldItem.forEach(item => {
       if (!hasItem(user, item)) {
         throw new functions.https.HttpsError('not-found', `You do not have that item ${item}.`)

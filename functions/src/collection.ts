@@ -4,7 +4,7 @@ import { Badge } from './shared/badge';
 import * as Utils from './utils';
 import * as Sprite from './shared/sprites';
 import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, deduplicate } from './encounter'
-import { UserDoc, ReleasedDoc, Users } from './db-types';
+import { ReleasedDoc, Users } from './db-types';
 import { gameConfigLoad } from './game-config';
 import { SHINY_LIST } from './shared/shiny';
 import * as Pkmn from './shared/pokemon'
@@ -109,7 +109,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       throw new functions.https.HttpsError('invalid-argument',
         'User does not exist');
     }
-    const user = doc.data() as UserDoc
+    const user = doc.data() as Users.Doc
     currentBadges = user.currentBadges
     items = user.items
     const hiddenItemsFound = user.hiddenItemsFound
@@ -300,7 +300,7 @@ exports.release = functions.https.onCall(async (data, context) => {
       }
     }
 
-    const {currentBadges, items} = userDoc.data() as UserDoc
+    const {currentBadges, items} = userDoc.data() as Users.Doc
 
     for (const badgeId of pokemon) {
       if (!currentBadges.includes(badgeId)) {

@@ -1,9 +1,8 @@
-import { Badge, IBadge, Pokemon } from "./badge"
+import { Badge, IBadge, Pokemon } from "./badge2"
 import { Berry, ITEMS } from "./items-list"
-import { PokemonDoc } from "./pokemon/types"
+import { BadgeId, PokemonDoc } from "./pokemon/types"
 import { ItemId } from "./type-item"
 import * as Pkmn from './pokemon'
-import { BadgeId } from "./type-pokemon"
 import * as P from './type-pokemon'
 
 type FertilizerGrowth = {
@@ -257,8 +256,9 @@ export function getFertilizerPokemon(fertilizer: ItemId = 'oran'): IBadge {
   if (!pkmn) {
     return undefined
   }
-  const entry = Pkmn.get(pkmn)
-  const badge = Badge.toBadge(pkmn)
+  const entry = Pkmn.get(
+    pkmn)
+  const badge = new Badge(pkmn)
   badge.variant = randomVariant(entry)
   if (entry.gender) {
     // Give them a random gender if possible

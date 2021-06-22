@@ -1,10 +1,11 @@
 import test from 'ava'
-import { Badge, Pokemon } from '../badge'
 import { EvolutionEntry, EvolutionEntryFunction, ItemAvailability, useItem, getPokemonLevel } from '../items-availablity'
 import * as P from '../type-pokemon'
 import * as Pkmn from '../pokemon'
 import { Globe } from '../locations-list'
 import { ItemId } from '../type-item'
+import { BadgeId } from '../pokemon/types'
+import { Pokemon } from '../badge2'
 
 test('Eevee hours', t => {
   const friendship = ItemAvailability.kelpsy
@@ -73,7 +74,7 @@ test('Location evolutions', t => {
   const Nosepass = Pokemon(P.Nosepass, {var: 1})
   const Magneton = Pokemon(P.Magneton, {shiny: true})
   const Eevee2 = Pokemon(P.Eevee, {var: 1, shiny: true})
-  const currentBadges: P.BadgeId[] = [P.Eevee, Nosepass, Magneton, Eevee2]
+  const currentBadges: BadgeId[] = [P.Eevee, Nosepass, Magneton, Eevee2]
   const hours = 1
   const items = {
     pokeball: 1
@@ -143,7 +144,7 @@ test('Location evolutions', t => {
 })
 
 test('Basic evolutions', t => {
-  const currentBadges: P.BadgeId[] = [
+  const currentBadges: BadgeId[] = [
     P.Eevee,
     P.Metapod,
     P.Magneton,
@@ -198,7 +199,7 @@ test('Basic evolutions', t => {
 })
 
 test('Form shifts', t => {
-  const currentBadges: P.BadgeId[] = [
+  const currentBadges: BadgeId[] = [
     P.Eevee, P.Metapod, P.Castform, P.Castform_Rainy, P.Rotom_Fan,
     Pokemon(P.Cherrim, {form: 'overcast', shiny: true, var: 1})
   ]
@@ -260,7 +261,7 @@ test('Form shifts', t => {
 })
 
 test('Functional evolutions', t => {
-  const currentBadges: P.BadgeId[] = [P.Riolu, P.Nincada, P.Abomasnow, P.Abra, P.Aerodactyl]
+  const currentBadges: BadgeId[] = [P.Riolu, P.Nincada, P.Abomasnow, P.Abra, P.Aerodactyl]
   const hours = 1
   const location = Globe['US-MTV']
   const items = {
@@ -301,7 +302,7 @@ test('Functional evolutions', t => {
 })
 
 test('Burmy evolution', t => {
-  const currentBadges: P.BadgeId[] = [
+  const currentBadges: BadgeId[] = [
     Pokemon(P.Burmy, {gender: 'male'}),
     P.Burmy_Plant_Female,
     P.Burmy_Sandy_Female,
@@ -357,7 +358,7 @@ test('Burmy evolution', t => {
 })
 
 test('Combee evo', t => {
-  const currentBadges: P.BadgeId[] = [
+  const currentBadges: BadgeId[] = [
     Pokemon(P.Combee, {gender: 'female'}),
     Pokemon(P.Combee, {gender: 'male'}),
   ]

@@ -232,7 +232,7 @@ class SalamanderSnapshot<T> {
   }
 }
 
-export function firestoreTyped(db?: FirebaseFirestore.Firestore) {
+export function salamander(db?: FirebaseFirestore.Firestore) {
   return new Salamander(db || admin.firestore())
 }
 
@@ -247,8 +247,8 @@ interface DemoInterface {
 /**
  * We should never run this function, but should ensure it compiles.
  */
-async function demo() {
-  const db = firestoreTyped()
+async function __demo() {
+  const db = salamander()
   const users = db.collection('users')
   const ref = users.doc('fleker')
   const doc = await ref.get<DemoInterface>()

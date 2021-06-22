@@ -1,7 +1,8 @@
-import { Badge, Pokemon } from "./badge"
+import { Badge, Pokemon } from "./badge2"
 import * as P from './type-pokemon'
 import { LegendaryQuest } from "./legendary-quests"
 import * as L from "./legendary-quests"
+import { BadgeId } from "./pokemon/types"
 
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
@@ -21,7 +22,7 @@ export interface Quest {
   badge: string
   title: string
   hint: string[]
-  encounter?: P.BadgeId,
+  encounter?: BadgeId,
   recyclable?: boolean
   quest?: LegendaryQuest
   gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
@@ -37,7 +38,7 @@ export interface PokedexQuest extends Quest {
 export interface GlobalQuest extends Quest {
   count: number
   dbKey: string
-  boss: P.BadgeId
+  boss: BadgeId
 }
 
 interface Condition {
@@ -427,7 +428,7 @@ export const ONEP_ACHIEVEMENTS: Achivement[] = [{
   condition: ({currentBadges}) => {
     const unownSet = new Set<string>()
     currentBadges.forEach(id => {
-      const badge = Badge.toBadge(id)
+      const badge = new Badge(id as BadgeId)
       const isUnown = badge.id === 201 // Unown
       if (isUnown) {
         unownSet.add(badge.form)
@@ -482,7 +483,7 @@ export const COMMUNITY_ACHIEVEMENTS: Achivement[] = [/*{
   badge: 'potw-152',
   title: 'Chonkorita',
   condition: ({currentBadges}) => {
-    return currentBadges.filter(pkmn => Badge.toBadge(pkmn).id === 152).length >= 255
+    return currentBadges.filter(pkmn => new Badge(pkmn as BadgeId).id === 152).length >= 255
   },
   hint: ['Collect 255+ Chikorita']
 }]

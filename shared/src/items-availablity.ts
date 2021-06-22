@@ -1,7 +1,7 @@
-import { Badge, Pokemon } from "./badge";
+import { Badge, MATCH_REQS, Pokemon } from "./badge2";
 import { Location } from "./locations-list";
 import { datastore } from "./pokemon";
-import { PokemonDoc } from "./pokemon/types";
+import { BadgeId, PokemonDoc } from "./pokemon/types";
 import { ItemId } from "./type-item";
 import * as P from './type-pokemon'
 import * as Pkmn from './pokemon'
@@ -10,7 +10,7 @@ export interface EvolutionEntry {
   /**
    * The badge ID of the new Pokemon
    */
-  badge: P.BadgeId
+  badge: BadgeId
   /**
    * Whether this is an evolution or changing the form
    */
@@ -23,16 +23,16 @@ export interface EvolutionEntry {
 
 export type EvolutionEntryFunction = (hours: number, value: PokemonDoc) => EvolutionEntry
 
-type EvolutionMap = {[pkmnId in P.BadgeId]?: EvolutionEntry | EvolutionEntryFunction}
+type EvolutionMap = {[pkmnId in BadgeId]?: EvolutionEntry | EvolutionEntryFunction}
 
 export interface Availability {
   pokemon: EvolutionMap
-  filter: P.BadgeId[]
-  usable: (target: P.BadgeId, currentPokemon: P.BadgeId[], hours: number) => boolean
-  consumes: (target: P.BadgeId) => boolean
+  filter: BadgeId[]
+  usable: (target: BadgeId, currentPokemon: BadgeId[], hours: number) => boolean
+  consumes: (target: BadgeId) => boolean
 }
 
-const friendshipList: P.BadgeId[] = [
+const friendshipList: BadgeId[] = [
   P.Golbat, P.Chansey, P.Eevee, P.Pichu, P.Cleffa, P.Igglybuff, P.Togepi,
   P.Azurill, P.Budew, P.Chingling, P.Munchlax, P.Buneary, P.Riolu,
   P.Swadloon,
@@ -124,7 +124,7 @@ export function getPokemonLevel(level) {
       return true
     }
     return false
-  }).map(([key, _]) => key as P.BadgeId)
+  }).map(([key, _]) => key as BadgeId)
 }
 
 const randomItem = (array: any[]) => {
@@ -138,20 +138,20 @@ function getPokemonMap(level) {
       if (value.gender) {
         value.gender.forEach(g => {
           map[`${key}-${g}`] = {
-            badge: value.levelTo
+            badge: value.levelTo as BadgeId
           }
         })
       } else if (value.forms) {
         // Pokemon with both gender/form changes will still break
         value.forms.forEach(f => {
           map[`${key}-${f}`] = {
-            badge: value.levelTo
+            badge: value.levelTo as BadgeId
           }
         })
       }
       if (Array.isArray(value.levelTo)) {
         map[key] = (_, value) => {
-          return { badge: randomItem(value.levelTo) }
+          return { badge: randomItem(value.levelTo as BadgeId[]) as BadgeId }
         }
       } else {
         map[key] = {
@@ -362,7 +362,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       }
     },
     usable: (target) => {
-      const badge = Badge.toBadge(target)
+      const badge = new Badge(target)
       if (badge.id === 361 && badge.gender === 'female') {
         return true
       }
@@ -909,82 +909,82 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
 }
 
 export interface ItemUsageParams {
-  target: P.BadgeId,
+  target: BadgeId,
   item: ItemId
   location: Location,
-  currentBadges: P.BadgeId[]
+  currentBadges: BadgeId[]
   hours: number,
   items: Record<ItemId, number>
 }
 
 export interface UseItemOutput {
   index: number
-  output: P.BadgeId,
-  others?: P.BadgeId[],
+  output: BadgeId,
+  others?: BadgeId[],
   consumedItem: boolean
 }
 
-const locationSpecificPokemon: P.BadgeId[] = [P.Magneton, P.Nosepass, P.Eevee]
+const locationSpecificPokemon: BadgeId[] = [P.Magneton, P.Nosepass, P.Eevee]
 const evolutionCandy: ItemId[] = ['expcandyxs', 'expcandys', 'expcandym', 'expcandyl', 'expcandyxl', 'rarecandy']
 
 export function useItem(params: ItemUsageParams): UseItemOutput {
   const {target, item, location, currentBadges, hours, items} = params
   const index = currentBadges.indexOf(target)
-  const badge = Badge.toBadge(target)
+  const badge = new Badge(target)
   const processedTargetBadge = {...badge}
   processedTargetBadge.shiny = false
   processedTargetBadge.variant = undefined
-  const processedTarget = Badge.toString(processedTargetBadge)
+  const processedTarget = processedTargetBadge.toString()
   const simple = Pkmn.get(target).key
   processedTargetBadge.gender = undefined
-  const sansgender = Badge.toString(processedTargetBadge)
+  const sansgender = processedTargetBadge.toString()
 
   const availablity: Availability = ItemAvailability[item]
   if (!availablity) {
     throw new Error(`Cannot use item ${item} on any target`)
   }
-  if (Badge.exactSpecies2(availablity.filter, simple)?.length === 0) {
+  if (!Badge.match(simple, availablity.filter, MATCH_REQS).match) {
     throw new Error(`Cannot use item ${item} on target ${target}`)
   }
-  if (!availablity.usable(processedTarget, currentBadges, hours)) {
+  if (!availablity.usable(processedTarget as BadgeId, currentBadges, hours)) {
     throw new Error(`Cannot use item ${item} on target ${target} at this time`)
   }
 
   if (evolutionCandy.includes(item) && locationSpecificPokemon.includes(simple)) {
     // eg. If you have a Magneton and it is not in a magnetic field, do nothing here
     if (simple === P.Magneton && location.magneticField) {
-      badge.id = Badge.toBadge(P.Magnezone).id
+      badge.id = new Badge(P.Magnezone).id
       return {
         consumedItem: true,
         index,
-        output: Badge.toString(badge)
+        output: badge.toString()
       }
     }
 
     if (simple === P.Nosepass && location.magneticField) {
-      badge.id = Badge.toBadge(P.Probopass).id
+      badge.id = new Badge(P.Probopass).id
       return {
         consumedItem: true,
         index,
-        output: Badge.toString(badge)
+        output: badge.toString()
       }
     }
 
     if (simple === P.Eevee && location.mossyRock) {
-      badge.id = Badge.toBadge(P.Leafeon).id
+      badge.id = new Badge(P.Leafeon).id
       return {
         consumedItem: true,
         index,
-        output: Badge.toString(badge)
+        output: badge.toString()
       }
     }
 
     if (simple === P.Eevee && location.icyRock) {
-      badge.id = Badge.toBadge(P.Glaceon).id
+      badge.id = new Badge(P.Glaceon).id
       return {
         consumedItem: true,
         index,
-        output: Badge.toString(badge)
+        output: badge.toString()
       }
     }
 
@@ -1012,8 +1012,8 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     throw new Error(`Item ${item} did nothin to ${simple}. Maybe try with other condition?`)
   }
 
-  const transformBadge = Badge.toBadge(transform.badge)
-  const currentBadge = Badge.toBadge(currentBadges[index])
+  const transformBadge = new Badge(transform.badge)
+  const currentBadge = new Badge(currentBadges[index])
   currentBadge.id = transformBadge.id
   if (transformBadge.form) {
     currentBadge.form = transformBadge.form
@@ -1024,7 +1024,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   const response: UseItemOutput = {
     index,
     consumedItem: availablity.consumes(target),
-    output: Badge.toString(currentBadge)
+    output: currentBadge.toString()
   }
 
   if (badge.id === 290) { // Nincada
@@ -1032,7 +1032,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
       items.pokeball--
       const shedinja = badge
       shedinja.id = 292 // Shedinja
-      response.others = [Badge.toString(shedinja)]
+      response.others = [shedinja.toString()]
     }
   }
 

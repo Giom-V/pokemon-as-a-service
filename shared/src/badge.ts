@@ -1,7 +1,9 @@
 import * as Pkmn from './pokemon'
-import { PokemonGender } from './pokemon/types'
-import { BadgeId } from './type-pokemon'
+import { BadgeId, PokemonGender } from './pokemon/types'
 
+/**
+ * @deprecated Use pokemon/types.
+ */
 export type PokemonForm = '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' |
   'i' | 'j' | 'k' | 'l' | 'm' | 'n' | 'o' | 'p' | 'q' | 'r' | 's' | 't' | 'u' |
   'v' | 'w' | 'x' | 'y' | 'z' | '?' | '!' | 'sunny' | 'rainy' | 'snowy' |
@@ -10,6 +12,9 @@ export type PokemonForm = '' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' |
   'fan' | 'frost' | 'heat' | 'mow' | 'wash' |
   'redstripe' | 'bluestripe' | 'zen' | 'spring' | 'summer' | 'autumn' | 'winter'
 
+/**
+ * @deprecated Use pokemon/types.
+ */
 export const pokemonForms = ['', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u',
   'v', 'w', 'x', 'y', 'z', '?', '!', 'sunny', 'rainy', 'snowy',
@@ -18,6 +23,9 @@ export const pokemonForms = ['', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'fan', 'frost', 'heat', 'mow', 'wash',
   'redstripe', 'bluestripe', 'zen', 'spring', 'summer', 'autumn', 'winter']
 
+/**
+ * @deprecated Use badge2.
+ */
 export interface IBadge {
   id: number
   form: PokemonForm
@@ -33,6 +41,9 @@ interface PokemonParts {
   shiny?: boolean
 }
 
+/**
+ * @deprecated Use badge2.
+ */
 export function Pokemon(id: BadgeId, other: PokemonParts) {
   const pkmn = Badge.toBadge(id)
   pkmn.gender = other.gender
@@ -44,7 +55,7 @@ export function Pokemon(id: BadgeId, other: PokemonParts) {
 
 /**
  * Abstraction of a Pokemon badge and static methods within.
- * @deprecated There needs to be a massive rewrite of this class.
+ * @deprecated Use badge2.
  */
 export class Badge implements IBadge {
   id: number

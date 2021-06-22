@@ -1,15 +1,29 @@
 import test from 'ava'
-import { UserDoc, Users } from '../db-types'
+import { Users } from '../db-types'
 import {addIf, deduplicate, ENCOUNTERS} from '../encounter'
 import { Globe, Location } from '../shared/locations-list'
 import { CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../shared/quests'
-import { BadgeId } from '../shared/type-pokemon'
+import { BadgeId } from '../shared/pokemon/types'
 import * as P from '../shared/type-pokemon'
 import { Pokemon } from '../shared/badge'
 
+const defaultValues = {
+  location: 'US-MTV',
+  settings: {
+    pokeindex: false,
+    union: false,
+    disableRealtime: false,
+    disableSyncTeams: false,
+  },
+  strikes: 0,
+  battleStadiumRecord: [0, 0, 0, 0],
+  raidRecord: [0, 0, 0, 0],
+}
+
 test('Gatekeeping Sinnoh', t => {
   const common = ENCOUNTERS['pokeball']
-  const userDoc: UserDoc = {
+  const userDoc: Users.Doc = {
+    ...defaultValues,
     currentBadges: [],
     eggs: [],
     hiddenItemsFound: [],
@@ -17,7 +31,6 @@ test('Gatekeeping Sinnoh', t => {
     lastPokeball: 0,
     ldap: 'nobody',
     battleBoxRecord: [],
-    battleStadiumRecord: [],
   }
   const now = new Date()
   const location = Globe['US-CMH'] // Columbus is Forest
@@ -28,7 +41,8 @@ test('Gatekeeping Sinnoh', t => {
 
 test('Burmy-Sandy', t => {
   const common = ENCOUNTERS['pokeball']
-  const userDoc: UserDoc = {
+  const userDoc: Users.Doc = {
+    ...defaultValues,
     currentBadges: [],
     eggs: [],
     hiddenItemsFound: [CATCH_CHARM_RSE],
@@ -36,7 +50,6 @@ test('Burmy-Sandy', t => {
     lastPokeball: 0,
     ldap: 'nobody',
     battleBoxRecord: [],
-    battleStadiumRecord: [],
   }
   const now = new Date()
   const location = Globe['US-BLD'] // Boulder is Mountainous
@@ -46,7 +59,8 @@ test('Burmy-Sandy', t => {
 
 test('Duplicate behavior', t => {
   const common = ENCOUNTERS['pokeball']
-  const userDoc: UserDoc = {
+  const userDoc: Users.Doc = {
+    ...defaultValues,
     currentBadges: [
       P.Caterpie,
       P.Weedle,
@@ -64,7 +78,6 @@ test('Duplicate behavior', t => {
     lastPokeball: 0,
     ldap: 'nobody',
     battleBoxRecord: [],
-    battleStadiumRecord: [],
   }
   const now = new Date()
   const location: Location = {...Globe['US-BLD'], forecast: 'Snow'} // Boulder is Mountainous
@@ -81,7 +94,8 @@ test('Duplicate behavior', t => {
 })
 
 test('AddIf', t => {
-  const userDoc: UserDoc = {
+  const userDoc: Users.Doc = {
+    ...defaultValues,
     currentBadges: [],
     eggs: [],
     hiddenItemsFound: [],
@@ -89,7 +103,6 @@ test('AddIf', t => {
     lastPokeball: 0,
     ldap: 'nobody',
     battleBoxRecord: [],
-    battleStadiumRecord: [],
   }
   const location = Globe['US-BLD'] // Boulder is Mountainous
   const p = {user: userDoc as Users.Doc, location}
@@ -102,7 +115,8 @@ test('AddIf', t => {
 })
 
 test('Unova', t => {
-  const userDoc: UserDoc = {
+  const userDoc: Users.Doc = {
+    ...defaultValues,
     currentBadges: [],
     eggs: [],
     hiddenItemsFound: [],
@@ -112,7 +126,6 @@ test('Unova', t => {
     lastPokeball: 0,
     ldap: 'nobody',
     battleBoxRecord: [],
-    battleStadiumRecord: [],
   }
   const location = Globe['US-BLD'] // Boulder is Mountainous
   const p = {user: userDoc as Users.Doc, location}

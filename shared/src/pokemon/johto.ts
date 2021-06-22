@@ -1,5 +1,4 @@
-import { PokemonForm } from "../badge";
-import { PokemonData } from "./types";
+import { PokemonData, PokemonForm } from "./types";
 
 export const johto: PokemonData = {
   "potw-152": {

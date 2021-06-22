@@ -1,8 +1,8 @@
-import { Globe, Location } from "./locations-list";
-import { BadgeId } from "./type-pokemon";
+import { Location } from "./locations-list";
+import { BadgeId } from "./pokemon/types";
 import * as P from './type-pokemon'
 import { ItemId, tm_Dig, tm_Dive, tm_Fly, tm_Volt_Tackle, tr_Agility, tr_Iron_Defense } from "./type-item";
-import { Badge } from "./badge";
+import { Badge, MATCH_REQS, Pokemon } from "./badge2";
 
 /**
  * [id]: {
@@ -85,9 +85,9 @@ const ONE_WEEK_ERR = `You sense a powerful force. It doesn't seem to think you h
 export function requirePokemon(badge: BadgeId | BadgeId[]) {
   if (Array.isArray(badge)) {
     return (req: Requirements) =>
-      badge.filter(i => Badge.containsExactSpecies(req.currentBadges, i)).length === badge.length
+      badge.filter(i => Badge.match(i, req.currentBadges, MATCH_REQS).match).length === badge.length
   }
-  return (req: Requirements) => Badge.containsExactSpecies(req.currentBadges, badge)
+  return (req: Requirements) => Badge.match(badge, req.currentBadges, MATCH_REQS).match
 }
 
 export function requireItem(item: ItemId | ItemId[]) {
@@ -224,14 +224,10 @@ export const captureCelebi: LegendaryQuest = {
     'out what is hiding in the trees.'
   }, {
     // Check that we have caught Apricorn-exclusive Pokémon
-    completed: (r) => Badge.containsExactSpecies(r.currentBadges, P.Jumpluff) &&
-      Badge.containsExactSpecies(r.currentBadges, P.Togetic) &&
-      Badge.containsExactSpecies(r.currentBadges, P.Pupitar) &&
-      Badge.containsExactSpecies(r.currentBadges, P.Flaaffy) &&
-      Badge.containsExactSpecies(r.currentBadges, P.Miltank) &&
-      Badge.containsExactSpecies(r.currentBadges, P.Chinchou) &&
-      Badge.containsExactSpecies(r.currentBadges, P.Qwilfish) &&
-      Badge.containsExactSpecies(r.currentBadges, P.Murkrow),
+    completed: requirePokemon([
+      P.Jumpluff, P.Togetic, P.Pupitar, P.Flaaffy, P.Miltank,
+      P.Chinchou, P.Qwilfish, P.Murkrow,
+    ]),
     msg: 'The tree dropped several Apricorns. These may be good to turn into Poké Balls.'
   }, {
     // Check that we have Yanma, proxy for bug catching
@@ -754,7 +750,10 @@ export const captureHeatran: LegendaryQuest = {
     completed: requirePokemon(P.Vespiquen),
     msg: 'Elite Four member Aaron has an intimidating Vespiquen.'
   }, {
-    completed: requirePokemon([`${P.Hippowdon}-female` as BadgeId, `${P.Hippowdon}-male` as BadgeId]),
+    completed: requirePokemon([
+      Pokemon(P.Hippowdon, {gender: 'female'}),
+      Pokemon(P.Hippowdon, {gender: 'male'}),
+    ]),
     msg: 'Elite Four member Bertha has a pair of relaxed Hippowdon.'
   }, {
     completed: requirePokemon(P.Magmortar),

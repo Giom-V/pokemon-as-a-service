@@ -3,9 +3,9 @@ import * as S from '../sprites'
 import * as fs from 'fs'
 import { ITEMS } from '../items-list'
 import { ItemId } from '../type-item'
-import { BadgeId, Froslass } from '../type-pokemon'
 import { datastore } from '../pokemon'
-import { Badge } from '../badge'
+import { Badge } from '../badge2'
+import { BadgeId } from '../pokemon/types'
 
 test('Get item correctly', t => {
   t.is(
@@ -51,19 +51,19 @@ test('Check all items', t => {
 test('Check all Pkmn', t => {
   const pkmn = Object.entries(datastore)
   pkmn.forEach(([key, p]) => {
-    const badge = Badge.toBadge(key)
+    const badge = new Badge(key as BadgeId)
     const sprite = S.pkmn(key as BadgeId)
     badge.shiny = true
-    const sprite2 = S.pkmn(Badge.toString(badge))
+    const sprite2 = S.pkmn(badge.toSprite())
     t.true(fs.existsSync(`../${sprite}`), `Cannot find sprite ${sprite}`)
     t.true(fs.existsSync(`../${sprite2}`), `Cannot find sprite ${sprite2}`)
     if (p.gender) {
       p.gender.forEach(g => {
         badge.gender = g
         badge.shiny = false
-        const sprite = S.pkmn(Badge.toString(badge))
+        const sprite = S.pkmn(badge.toString())
         badge.shiny = true
-        const sprite2 = S.pkmn(Badge.toString(badge))
+        const sprite2 = S.pkmn(badge.toString())
         t.true(fs.existsSync(`../${sprite}`), `Cannot find sprite ${sprite}`)
         t.true(fs.existsSync(`../${sprite2}`), `Cannot find sprite ${sprite2}`)
       })
@@ -73,9 +73,9 @@ test('Check all Pkmn', t => {
         badge.gender = undefined
         badge.form = f
         badge.shiny = false
-        const sprite = S.pkmn(Badge.toString(badge))
+        const sprite = S.pkmn(badge.toString())
         badge.shiny = true
-        const sprite2 = S.pkmn(Badge.toString(badge))
+        const sprite2 = S.pkmn(badge.toString())
         t.true(fs.existsSync(`../${sprite}`), `Cannot find sprite ${sprite}`)
         t.true(fs.existsSync(`../${sprite2}`), `Cannot find sprite ${sprite2}`)
       })
