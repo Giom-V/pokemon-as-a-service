@@ -184,12 +184,24 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         // Pickup a Poké Ball
         holdItem = 'pokeball'
       }
+      const ITEM_RATE_RARE = (() => {
+        const nw = calculateNetWorth(user)
+        if (nw < 100) return 0.25 /* 25% */
+        if (nw < 1000) return 0.15 /* 15% */
+        return 0.05 /* Standard 5% */
+      })()
+      const ITEM_RATE_UNCOMMON = (() => {
+        const nw = calculateNetWorth(user)
+        if (nw < 100) return 0.7 /* 70% */
+        if (nw < 1000) return 0.35 /* 35% */
+        return 0.15 /* Standard 15% */
+      })()
       // 5% chance to get a hold item
-      if (HOLD_ITEMS_5[Badge.toSimpleString(selectedPokemon)] && Math.random() < 0.05  /* 5% */) {
+      if (HOLD_ITEMS_5[Badge.toSimpleString(selectedPokemon)] && Math.random() < ITEM_RATE_RARE) {
         holdItem = HOLD_ITEMS_5[Badge.toSimpleString(selectedPokemon)]
       }
       // 15% chance to get a hold item
-      if (HOLD_ITEMS_15[Badge.toSimpleString(selectedPokemon)] && Math.random() < 0.15 /* 15% */) {
+      if (HOLD_ITEMS_15[Badge.toSimpleString(selectedPokemon)] && Math.random() < ITEM_RATE_UNCOMMON) {
         holdItem = HOLD_ITEMS_15[Badge.toSimpleString(selectedPokemon)]
       } 
       
@@ -283,7 +295,7 @@ exports.release = functions.https.onCall(async (data, context) => {
   }
 
   const receivedItems = await db.runTransaction(async (t) => {
-    const receivedItems = []
+    const receivedItems: ItemId[] = []
     const userDoc = await t.get(db.collection('users').doc(userId))
     if (!userDoc.exists) {
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
@@ -377,6 +389,7 @@ exports.release = functions.https.onCall(async (data, context) => {
         html: `${Sprite.img(Sprite.item(item))}<br>
           You said good-bye to your Pokémon.
           As you did, you found a <b>${item}</b> and placed it in your bag.`,
+        receivedItems,
         debug: {
           receivedItems: 1,
           string: '=1'
@@ -387,6 +400,7 @@ exports.release = functions.https.onCall(async (data, context) => {
         html: `You said farewell to your Pokémon.
           As you did, you found some treasure and placed the items in your bag.<br><br>
           ${receivedItems.map(item => Sprite.img(Sprite.item(item))).join('')}`,
+        receivedItems,
         debug: {
           receivedItems: receivedItems.length,
           string: '<10'
@@ -412,6 +426,7 @@ exports.release = functions.https.onCall(async (data, context) => {
           greatball: itemMap.get('greatball'),
           ultraball: itemMap.get('ultraball')
         },
+        receivedItems,
         debug: {
           receivedItems: receivedItems.length,
           string: 'else'
