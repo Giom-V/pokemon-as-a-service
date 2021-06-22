@@ -601,20 +601,24 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
         }
         await db.collection('items-history').add(itemEntry)
         // Add to adventure log
-        await db.runTransaction(async (transaction) => {
-          try {
-            transaction.update(userRef.collection('adventureLog').doc('itemHistory'), {
-              upToDate: true,
-              items: FieldValue.arrayUnion({
-                timestamp: Date.now(),
-                item: 'rarecandy',
-                target: motherSpeciesId,
-              } as ItemEntryAdventureLog)
-            })
-          } catch (e) {
-            console.warn('User does not have an adventure log')
-          }
-        })
+        try {
+          await db.runTransaction(async (transaction) => {
+            try {
+              transaction.update(userRef.collection('adventureLog').doc('itemHistory'), {
+                upToDate: true,
+                items: FieldValue.arrayUnion({
+                  timestamp: Date.now(),
+                  item: 'rarecandy',
+                  target: motherSpeciesId,
+                } as ItemEntryAdventureLog)
+              })
+            } catch (e) {
+              console.warn('User does not have an adventure log')
+            }
+          })
+        } catch (e) {
+          console.warn('Cannot post to itemHistory AL', e)
+        }
       } else {
         // This is a Pokémon that has evolved and needs to be logged
         const itemEntry: ItemEntry = {
@@ -675,20 +679,24 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       }
       await db.collection('items-history').add(itemEntry)
       // Add to adventure log
-      await db.runTransaction(async (transaction) => {
-        try {
-          transaction.update(userRef.collection('adventureLog').doc('itemHistory'), {
-            upToDate: true,
-            items: FieldValue.arrayUnion({
-              timestamp: Date.now(),
-              item: 'rarecandy',
-              target: speciesId
-            } as ItemEntryAdventureLog)
-          })
-        } catch (e) {
-          console.warn('User does not have an adventure log')
-        }
-      })
+      try {
+        await db.runTransaction(async (transaction) => {
+          try {
+            transaction.update(userRef.collection('adventureLog').doc('itemHistory'), {
+              upToDate: true,
+              items: FieldValue.arrayUnion({
+                timestamp: Date.now(),
+                item: 'rarecandy',
+                target: speciesId
+              } as ItemEntryAdventureLog)
+            })
+          } catch (e) {
+            console.warn('User does not have an adventure log')
+          }
+        })
+      } catch (e) {
+        console.warn('Cannot post to itemHistory AL (2)', e)
+      }
     } else {
       // This is a Pokémon that has evolved and needs to be logged
       const itemEntry: ItemEntry = {
@@ -735,25 +743,29 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     if (isPrivate && motherItem) record.motherItem = motherItem
     await db.collection('dayCare').add(record)
 
-    const adventureLog = await db.collection('users').doc(userId)
-      .collection('adventureLog').doc('dayCare').get()
-    record.timestamp = new Date().getTime()
-    if (adventureLog.exists) {
-      try {
-        await adventureLog.ref.update({
-          daycare: FieldValue.arrayUnion(record)
-        })
-      } catch (e) {
-        html += `Cannot update adventure log: ${e}<br>`
+    try {
+      const adventureLog = await db.collection('users').doc(userId)
+        .collection('adventureLog').doc('dayCare').get()
+      record.timestamp = new Date().getTime()
+      if (adventureLog.exists) {
+        try {
+          await adventureLog.ref.update({
+            daycare: FieldValue.arrayUnion(record)
+          })
+        } catch (e) {
+          html += `Cannot update adventure log: ${e}<br>`
+        }
+      } else {
+        try {
+          await adventureLog.ref.set({
+            daycare: await getDayCareHistory(userId)
+          })
+        } catch (e) {
+          html += `Cannot set adventure log: ${e}<br>`
+        }
       }
-    } else {
-      try {
-        await adventureLog.ref.set({
-          daycare: await getDayCareHistory(userId)
-        })
-      } catch (e) {
-        html += `Cannot set adventure log: ${e}<br>`
-      }
+    } catch (e) {
+      console.warn('Cannot post to daycare AL', e)
     }
     await db.runTransaction(async transaction => {
       const user = await transaction.get(userRef)
@@ -869,19 +881,23 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   if (motherItem) record.motherItem = motherItem
   const daycareId = await db.collection('dayCare').add(record)
 
-  const adventureLog = await db.collection('users').doc(userId)
-      .collection('adventureLog').doc('dayCare').get()
-  record.timestamp = new Date().getTime()
-  if (adventureLog.exists) {
-    await adventureLog.ref.update({
-      daycare: FieldValue.arrayUnion({
-        fatherSpeciesId: speciesId
+  try {
+    const adventureLog = await db.collection('users').doc(userId)
+        .collection('adventureLog').doc('dayCare').get()
+    record.timestamp = new Date().getTime()
+    if (adventureLog.exists) {
+      await adventureLog.ref.update({
+        daycare: FieldValue.arrayUnion({
+          fatherSpeciesId: speciesId
+        })
       })
-    })
-  } else {
-    await adventureLog.ref.set({
-      daycare: await getDayCareHistory(userId)
-    })
+    } else {
+      await adventureLog.ref.set({
+        daycare: await getDayCareHistory(userId)
+      })
+    }
+  } catch (e) {
+    console.warn('Cannot post to daycare AL (2)', e)
   }
 
   return {
