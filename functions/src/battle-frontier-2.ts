@@ -7,12 +7,24 @@ import * as Utils from './utils'
 import { typeMatchup } from './battle/matchup'
 import { Movepool, getCondition } from './battle/movepool'
 import { Inventory } from './battle/inventory'
-import { BATTLE_TIERS } from './shared/battle-tiers'
-import { _objectWithOptions } from 'firebase-functions/lib/providers/storage'
-import { UserDoc } from './db-types'
+import { BATTLE_TIERS, Tier } from './shared/battle-tiers'
+import { BattleStadium, Users } from './db-types'
 import { Weathers } from './battle/weather'
 import { BadgeId } from './shared/type-pokemon'
 import { STADIUM_REWARDS } from './game-config'
+import * as functions from 'firebase-functions'
+import * as admin from 'firebase-admin'
+import { randomItem } from './utils'
+import { Badge } from './shared/badge2';
+import * as Pkmn from './shared/pokemon'
+import * as Sprite from './shared/sprites'
+import { Location } from './shared/locations-list'
+import { getLocation } from './location'
+import { PRIZE_TIERS } from './battle/prizes'
+import { awardItem, calculateNetWorth } from './users.utils'
+import { SupportMoves } from './shared/type-move-meta'
+import { MoveId } from './shared/type-move'
+import { salamander, SalamanderRef } from './salamander'
 
 interface CriticalHit extends Log {
   crit: boolean
@@ -817,12 +829,7 @@ export function execute(
   return log
 }
 
-import * as functions from 'firebase-functions'
-import * as admin from 'firebase-admin'
-import { randomItem } from './utils'
-import { Badge } from './shared/badge';
-import * as Pkmn from './shared/pokemon'
-const db = admin.firestore()
+const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue
 
 async function matchup(
@@ -901,6 +908,7 @@ async function matchup(
 }
 
 import {BLUE_ORB, RED_ORB} from './shared/legendary-quests'
+import { User } from 'actions-on-google/dist/service/actionssdk/conversation/user'
 // TODO: Migrate to the shared tiers file
 const BATTLE_RULES = {
   Traditional: {
@@ -944,9 +952,9 @@ interface BattleStadiumDoc {
 }
 
 interface BattleStadiumRequest {
-  species: string[]
-  heldItems: string[]
-  tier: string
+  species: BadgeId[]
+  heldItems: ItemId[]
+  tier: Tier
   practice: boolean
 }
 
@@ -975,8 +983,8 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     location,
     hiddenItemsFound,
   } = await db.runTransaction(async transaction => {
-    const userDoc = await transaction.get(userRef)
-    const userData = userDoc.data() as UserDoc
+    const userDoc = await transaction.get<Users.Doc>(userRef._raw)
+    const userData = userDoc.data()
     const {lastBattleStadiumDate, currentBadges, items} = userData
 
     // Check the last time for the player
@@ -993,7 +1001,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
 
       // Check you have valid Pokémon
       for (const pkmn of species) {
-        const simple = Badge.toSimpleString(pkmn)
+        const simple = new Badge(pkmn).toSimple()
         if (!BATTLE_TIERS[tier].includes(simple)) {
           throw new functions.https.HttpsError('failed-precondition',
             `${pkmn} is not allowed to compete (Tier ${tier})`)
@@ -1017,7 +1025,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
 
   // Check you have valid Pokémon
   for (const pkmn of species) {
-    const simple = Badge.toSimpleString(pkmn)
+    const simple = new Badge(pkmn).toSimple()
     if (!BATTLE_TIERS[tier].includes(simple)) {
       throw new functions.https.HttpsError('failed-precondition',
         `${pkmn} is not allowed to compete (Tier ${tier})`)
@@ -1107,7 +1115,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     battleStadiumRecord = [0, 0, 0, 0]
     const userBattleBoxRecord = await db.collection('battleStadium')
       .where('userId', '==', userId)
-      .get()
+      .get<BattleStadium.Doc>()
     for (const battle of userBattleBoxRecord.docs) {
       const data = battle.data()
       battleStadiumRecord[data.result]++
@@ -1129,7 +1137,7 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   if (match.playerHeldItemsConsumed.length) {
     // Remove these items from the player's bag
     await db.runTransaction(async (transaction) => {
-      const user = await transaction.get(userRef)
+      const user = await transaction.get<Users.Doc>(userRef._raw)
       const {items} = user.data()
       match.playerHeldItemsConsumed.forEach(item => {
         if (item === undefined) return;
@@ -1170,8 +1178,8 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   })()
 
   await db.runTransaction(async (transaction) => {
-    const userTransRef = await transaction.get(userRef)
-    const user = userTransRef.data() as UserDoc
+    const userTransRef = await transaction.get<Users.Doc>(userRef._raw)
+    const user = userTransRef.data()
     if (typeof prize !== 'string' && prize !== undefined) {
       const {hiddenItemsFound} = user
       hiddenItemsFound.push(prize.giftId)
@@ -1180,7 +1188,11 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
       const {items} = user
       const netWorth = calculateNetWorth(user)
       // Improve prize output for newer users
-      const prizeMultiplier = netWorth < 1000 ? 2 : 1
+      const prizeMultiplier = (() => {
+        if (netWorth < 100) return 3
+        if (netWorth < 1000) return 2
+        return 1
+      })()
       // Double the reward with an Amulet Coin
       if (heldItems.includes('amuletcoin')) {
         if (prize) {
@@ -1231,16 +1243,9 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   }
 })
 
-import * as Sprite from './shared/sprites'
-import { Location } from './shared/locations-list'
-import { getLocation } from './location'
-import { PRIZE_TIERS } from './battle/prizes'
-import { awardItem, calculateNetWorth } from './users.utils'
-import { SupportMoves } from './shared/type-move-meta'
-import { MoveId } from './shared/type-move'
-exports.battle_stadium_history = functions.https.onCall(async (data, context) => {
+exports.battle_stadium_history = functions.https.onCall(async (_, context) => {
   const userId = context.auth.uid;
-  const userSnapshot = await db.collection('users').doc(userId).get()
+  const userSnapshot = await db.collection('users').doc(userId).get<Users.Doc>()
   const {battleStadiumRecord} = userSnapshot.data()
   const speciesUsed: number[] = []
 
@@ -1248,7 +1253,7 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
     .doc(userId)
     .collection('adventureLog')
     .doc('battleStadium')
-    .get()
+    .get<any>()
 
   let boxSnapshotDocs: BattleStadiumDoc[]
   if (userCollectionBattles.exists && userCollectionBattles.data().upToDate) {
@@ -1289,7 +1294,7 @@ exports.battle_stadium_history = functions.https.onCall(async (data, context) =>
         if (battle.species[i]) {
           html += `<img src="${Sprite.pkmn(battle.species[i] as BadgeId)}"/>`
         }
-        const speciesId = Badge.toBadge(battle.species[i]).id
+        const speciesId = new Badge(battle.species[i]).id
         speciesUsed.push(speciesId)
       }
       html += ` versus `
@@ -1335,7 +1340,7 @@ const allSettled = require('promise.allsettled');
 exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onRun(async (_) => {
   const today = new Date()
   const min = today.getTime() - (1000 * 60 * 60 * 24 * 7) // Calculated weekly
-  let leaderboard = {}
+  let leaderboard: BattleStadium.Leaderboard = {}
 
   for (const tier of Object.keys(BATTLE_TIERS)) {
     console.log(`Obtaining all the battles taking place after ` + 
@@ -1353,9 +1358,9 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
     battleSnapshot.forEach((doc) => {
       const {species, result, userId} = doc.data() as BattleStadiumDoc
       species.forEach(specie => {
-        const respecieBadge = Badge.toBadge(specie)
+        const respecieBadge = new Badge(specie)
         respecieBadge.shiny = false // Ignore shiny
-        const respecie = Badge.toString(respecieBadge)
+        const respecie = respecieBadge.toString()
         if (usage.has(specie)) {
           usage.set(specie, usage.get(respecie) + 1)
         } else {
@@ -1382,7 +1387,7 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
     console.log('Top Pkmn', topPokemon)
 
     for (let i = 0; i < topPokemon.length; i++) {
-      const species = Badge.toLabel(topPokemon[i])
+      const species = new Badge(topPokemon[i]).toLabel()
       topPokemon[i] = species
     }
 
@@ -1395,7 +1400,7 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
       .map(entry => { return {uid: entry[0], wins: entry[1] }})
 
     for (let i = 0; i < topWinsWeekly.length; i++) {
-      const doc = await db.collection('users').doc(topWinsWeekly[i].uid).get()
+      const doc = await db.collection('users').doc(topWinsWeekly[i].uid).get<Users.Doc>()
       topWinsWeekly[i]['ldap'] = doc.data().ldap
     }
 
@@ -1405,7 +1410,8 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
     topWinsWeekly.forEach(winner => {
       const {uid} = winner
       tmPromises.push(db.runTransaction(async transaction => {
-        const user = await transaction.get(db.collection('users').doc(uid))
+        const ref = db.collection('users').doc(uid)
+        const user = await transaction.get<Users.Doc>(ref._raw)
         const {items} = user.data()
         if (items[STADIUM_REWARDS.tm]) {
           items[STADIUM_REWARDS.tm]++
@@ -1417,7 +1423,7 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
         } else {
           items[STADIUM_REWARDS.tr] = 1
         }
-        transaction.update(db.collection('users').doc(uid), {items})
+        transaction.update<Users.Doc>(ref._raw, {items})
       }))
     })
     // If one transaction fails, don't takedown the whole leaderboard
@@ -1437,7 +1443,7 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
 
     const userSnapshot = await db.collection('users')
       .where('lastBattleStadiumDate', '>', 0) // Hide old, non-active users
-      .get()
+      .get<Users.Doc>()
     console.log(`Found ${userSnapshot.docs.length} users in snapshot`)
     userSnapshot.forEach((doc) => {
       const {battleStadiumRecord, ldap} = doc.data()
@@ -1467,7 +1473,7 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
   }
 
   // Save
-  await db.collection('battleStadium').doc('record').set(leaderboard)
+  await db.collection('battleStadium').doc('record').set<BattleStadium.Leaderboard>(leaderboard)
 
   return {
     tiersProcessed: Object.keys(BATTLE_TIERS)

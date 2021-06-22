@@ -29,7 +29,7 @@ class Salamander {
     return this.db
   }
 
-  async runTransaction(updateFunction: (transaction: SalamanderTxn) => Promise<unknown>) {
+  async runTransaction(updateFunction: (transaction: SalamanderTxn) => Promise<any>) {
     return await this.db.runTransaction(async t => {
       return await updateFunction(new SalamanderTxn(t))
     })
@@ -61,8 +61,8 @@ class SalamanderCollection {
     return this
   }
 
-  orderBy(field: string) {
-    this.query = this.query.orderBy(field)
+  orderBy(field: string, order?: 'desc' | 'asc') {
+    this.query = this.query.orderBy(field, order || 'asc')
     return this
   }
 
@@ -126,7 +126,7 @@ export class SalamanderRef {
   }
 }
 
-class SalamanderTxn {
+export class SalamanderTxn {
   private txn: FirebaseFirestore.Transaction
 
   constructor(txn: FirebaseFirestore.Transaction) {
@@ -208,7 +208,7 @@ class SalamanderQuery<T> {
   }
 }
 
-class SalamanderSnapshot<T> {
+export class SalamanderSnapshot<T> {
   private snapshot: FirebaseFirestore.DocumentSnapshot<FirebaseFirestore.DocumentData>
 
   constructor(snapshot: FirebaseFirestore.DocumentSnapshot<FirebaseFirestore.DocumentData>) {

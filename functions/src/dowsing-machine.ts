@@ -22,7 +22,7 @@ import * as Sprite from './shared/sprites'
 import * as Pkmn from './shared/pokemon'
 import { haircutBrosArray, radioQuizHiddenIds } from './game-config'
 import { SHINY_LIST } from './shared/shiny';
-import { Badge } from './shared/badge';
+import { Badge } from './shared/badge2';
 import { ITEMS } from './shared/items-list'
 import { ItemId } from './shared/type-item'
 import * as P from './shared/type-pokemon'
@@ -30,9 +30,10 @@ import { PokemonQuestArgs, OptCapt } from './dowsing-machine.utils'
 import { getLocation } from './location'
 import { Location } from './shared/locations-list'
 import { Questions } from './shared/radio-quiz'
+import { salamander, SalamanderSnapshot, SalamanderTxn } from './salamander'
+import { DowsingHiddenItem, Users } from './db-types'
 
-
-const db = admin.firestore()
+const db = salamander(admin.firestore())
 
 const SHINY_RATE = (hiddenItemsFound: string[]) => {
   if (hiddenItemsFound.includes(SHINY_CHARM)) {
@@ -111,10 +112,10 @@ exports.dowse = functions.https.onCall(async (data, context) => {
 const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string) => {
   // Check if the user has already gotten this item
   const item = data.item as ItemId
-  const userRef = db.collection('users').doc(userId)
+  const userRef = db.collection('users').doc(userId)._raw
 
   return await db.runTransaction(async (t) => {
-    const user = await t.get(userRef)
+    const user = await t.get<Users.Doc>(userRef)
     const {items, hiddenItemsFound} = user.data();
     if (hiddenItemsFound && hiddenItemsFound.includes(hiddenItem)) {
       throw new functions.https.HttpsError('already-exists', 
@@ -122,12 +123,15 @@ const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string)
     } else {
       hiddenItemsFound.push(hiddenItem);
       items[item] = !items[item] ? 1 : items[item] + 1;
-      t.update(userRef, {
+      t.update<Users.Doc>(userRef, {
         hiddenItemsFound,
         items
       })
       const label = ITEMS[item].label
       return {
+        found: 'item',
+        item,
+        label,
         html: `You found a <strong>${label}</strong>! The <strong>${label}</strong> was placed in your bag.
           <br><br>
           <sprite-item item="${item}"></sprite-item>`
@@ -138,17 +142,17 @@ const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string)
 
 const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) => {
   // Check if the user has already gotten this Pokémon
-  const userRef = db.collection('users').doc(userId)
+  const userRef = db.collection('users').doc(userId)._raw
   let egg = data.egg
 
   return await db.runTransaction(async (t) => {
-    const user = await t.get(userRef)
+    const user = await t.get<Users.Doc>(userRef)
     const {hiddenItemsFound} = user.data()
     if (SHINY_LIST.includes(egg) && Math.random() < SHINY_RATE(hiddenItemsFound)) {
       // It is shiny!!
-      const badge = Badge.toBadge(egg)
+      const badge = new Badge(egg)
       badge.shiny = true
-      egg = Badge.toString(badge)
+      egg = badge.toString()
     }
   
     let eggs = []
@@ -165,12 +169,14 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
       species: egg
     });
     hiddenItemsFound.push(hiddenItem);
-    await t.update(userRef, {
+    await t.update<Users.Doc>(userRef, {
       eggs,
-      hiddenItemsFound
+      hiddenItemsFound,
     })
     console.log(egg);
     return {
+      found: 'egg',
+      egg,
       html: `You found an egg! You carefully picked up the egg.<br>
         <img src="${Sprite.egg(egg as P.BadgeId)}" title="Egg" />`
     }
@@ -179,7 +185,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
 
 const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: string) => {
   // Check if the user has already gotten this Pokémon
-  const userRef = db.collection('users').doc(userId)
+  const userRef = db.collection('users').doc(userId)._raw
   let pokemon = data.encounter as P.BadgeId
 
   const encounteredPokemon = Pkmn.get(pokemon)
@@ -189,7 +195,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
   }
 
   const transactionResult = await db.runTransaction(async (t) => {
-    const user = await t.get(userRef)
+    const user = await t.get<Users.Doc>(userRef)
     const {
       currentBadges, hiddenItemsFound, items,
       lastPokeball, location, battleStadiumRecord,
@@ -202,8 +208,8 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     }
 
     const userJoin = (() => {
-      if (lastPokeball.toMillis) {
-        return lastPokeball.toMillis()
+      if (lastPokeball['toMillis']) {
+        return lastPokeball['toMillis']()
       }
       console.info('lastPokeball not a timestamp', lastPokeball)
       return lastPokeball
@@ -253,14 +259,14 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 
     if (SHINY_LIST.includes(pokemon) && Math.random() < SHINY_RATE(hiddenItemsFound)) {
       // It is shiny!!
-      const badge = Badge.toBadge(pokemon)
+      const badge = new Badge(pokemon)
       badge.shiny = true
-      pokemon = Badge.toString(badge) as P.BadgeId
+      pokemon = badge.toString()
     }
     currentBadges.push(pokemon)
     hiddenItemsFound.push(hiddenItem)
     // Perform DB transaction
-    await t.update(userRef, {
+    await t.update<Users.Doc>(userRef, {
       currentBadges,
       hiddenItemsFound,
       items
@@ -417,9 +423,9 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
 const foundHiddenItem = async (userId: string, hiddenItem: string) => {
   console.log('Found hidden item', hiddenItem)
   // Check if the user has already gotten this Pokémon
-  const userRef = db.collection('users').doc(userId)
+  const userRef = db.collection('users').doc(userId)._raw
   return await db.runTransaction(async (t) => {
-    const user = await t.get(userRef)
+    const user = await t.get<Users.Doc>(userRef)
     const {hiddenItemsFound, items} = user.data()
 
     if (hiddenItemsFound.includes(hiddenItem)) {
@@ -439,7 +445,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
         hiddenItemsFound
       })
       // Get HTML from database
-      const hiddenDoc = await db.collection('hiddenItems').doc(hiddenItem).get()
+      const hiddenDoc = await db.collection('hiddenItems').doc(hiddenItem).get<DowsingHiddenItem>()
       const {image, text} = hiddenDoc.data()
       return {
         html: `<img src="${image}" /><br>${text}`
@@ -448,7 +454,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
   })
 }
 
-function captureMagnetTrainPass(quest: PokemonQuestArgs, items: {[item in ItemId]: number}): OptCapt | void {
+function captureMagnetTrainPass(quest: PokemonQuestArgs, items: Users.Items): OptCapt | void {
   const {hiddenItemsFound, id} = quest
   // Poké Doll/Magnet train pass
   if (!hiddenItemsFound.includes(POKEDOLL)) {
@@ -487,8 +493,8 @@ function captureKecleon(hiddenItems: string[]): OptCapt | void {
   }
 }
 
-async function runHaircutShop(t: FirebaseFirestore.Transaction, 
-    user: FirebaseFirestore.DocumentSnapshot, hiddenItem: string): Promise<OptCapt> {
+async function runHaircutShop(t: SalamanderTxn,
+    user: SalamanderSnapshot<Users.Doc>, hiddenItem: string): Promise<OptCapt> {
   const {hiddenItemsFound, items} = user.data()
   hiddenItemsFound.push(hiddenItem)
   const dayOfWeek = new Date().getDay()
@@ -535,7 +541,7 @@ async function runHaircutShop(t: FirebaseFirestore.Transaction,
   }
 }
 
-async function runRadioQuiz(hiddenItem: string, items: Record<ItemId, number>) {
+async function runRadioQuiz(hiddenItem: string, items: Users.Items) {
   let question;
   if (!('darkstone' in items) || items.darkstone < 1) {
     question = Questions.filter(q => q.id === 'gen5.philosophy')[0]
@@ -572,13 +578,13 @@ exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, co
   const leaderboard = `${dbKey}-list`
 
   // Get our global counter
-  const res = await db.runTransaction(async transaction => {
-    const globalDoc = await transaction.get(db.collection('test').doc('global'))
-    const user = await transaction.get(db.collection('users').doc(userId))
+  const res = await db.runTransaction(async t => {
+    const globalDoc = await t.get<any>(db.collection('test').doc('global')._raw)
+    const user = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     let current = 0
     let list = []
     if (!globalDoc.exists) {
-      await transaction.set(globalDoc.ref, {
+      await t.set<any>(globalDoc.ref, {
         [dbKey]: 0,
         [leaderboard]: []
       })
@@ -599,7 +605,7 @@ exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, co
       const toDonate = Math.min(total - current, donations)
       items.pokeball -= toDonate
       current += toDonate
-      transaction.update(globalDoc.ref, {[dbKey]: current})
+      t.update(globalDoc.ref, {[dbKey]: current})
       if (!list) {
         list = []
       }
@@ -608,8 +614,8 @@ exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, co
       } else {
         list.push(`${ldap} - ${toDonate}`)
       }
-      transaction.update(globalDoc.ref, {[leaderboard]: list})
-      transaction.update(user.ref, {items})
+      t.update(globalDoc.ref, {[leaderboard]: list})
+      t.update<Users.Doc>(user.ref, {items})
     }
     return {current, list}
   })

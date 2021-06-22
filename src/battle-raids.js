@@ -15,7 +15,7 @@ import * as Pkmn from './shared/pokemon'
 import { ITEMS } from './shared/items-list'
 import './hp-bar'
 import './collapsible-card'
-import { Badge } from './shared/badge.js';
+import { Badge } from './shared/badge2.js';
 import { ObjectEntries } from './utils.js';
 import { GLOBAL_QUEST_DATE } from './shared/quests.js';
 import * as RB from './shared/raid-bosses'
@@ -406,8 +406,8 @@ class BattleRaids extends PolymerElement {
         <br>
         <small>
           Join the Raids <a href="https://chat.google.com/room/AAAA9pHq-00" target="_blank">
-            Google Chat
-          </a>
+            Chat
+          </a>.
         </small>
         <br>
 
@@ -432,6 +432,9 @@ class BattleRaids extends PolymerElement {
               <a href="https://docs.google.com/spreadsheets/d/1fNqPOewe7g9KyRb2rpuMyN_SgsQ65bYBm38MpOk4r0E/edit#gid=0" target="_blank">
                 community-managed spreadsheet.
               </a>
+              <a href="https://docs.google.com/document/d/1YkP179ZHWsMxB9-uHUuY_P9-iwopYNd98uZoT2o1eac">
+                Or read this community-managed doc.
+              </a>
           </small>
           <br>
           <template is="dom-if" if="{{needToBuyRaidPass}}">
@@ -443,29 +446,40 @@ class BattleRaids extends PolymerElement {
           </template>
         </template>
         <br>
-        <template is="dom-repeat" items="{{playerArray}}">
-          <template is="dom-if" if="{{item.ready}}">
-          ✔️
+        <table>
+          <template is="dom-repeat" items="{{playerArray}}">
+            <tr>
+            <td>
+              <template is="dom-if" if="{{item.ready}}">
+              ✔️
+              </template>
+              <template is="dom-if" if="{{item.tank}}">
+                <span class="tank" on-tap="tank" data-player$="{{item.key}}" data-istank="false" title="Player has high position">
+                  🥇
+                </span>
+              </template>
+              <template is="dom-if" if="{{!item.tank}}">
+                <span class="tank grayed" on-tap="tank" data-player$="{{item.key}}" data-istank="true" title="Player has normal position">
+                  🥇
+                </span>
+              </template>
+            </td>
+            <td>
+              <small class='uppercase'>{{item.ldap}}@</small> -
+            </td>
+            <td>
+              <sprite-pokemon badge="{{item.species}}"></sprite-pokemon>
+            </td>
+            <td>
+              <template is="dom-if" if="{{item.item}}">
+                <sprite-item item="{{item.item}}"></sprite-item>
+              </template>
+            </td>
+            <br>
+            </tr>
           </template>
-          <template is="dom-if" if="{{item.tank}}">
-            <span class="tank" on-tap="tank" data-player$="{{item.key}}" data-istank="false" title="Player has high position">
-              🥇
-            </span>
-          </template>
-          <template is="dom-if" if="{{!item.tank}}">
-            <span class="tank grayed" on-tap="tank" data-player$="{{item.key}}" data-istank="true" title="Player has normal position">
-              🥇
-            </span>
-          </template>
-          <small class='uppercase'>{{item.ldap}}@</small> -
-          <img class="small" src="{{item.speciesImg}}" title="{{item.species}}" alt="{{item.species}}" />
-          <template is="dom-if" if="{{item.item}}">
-            <img class="small" src="{{item.itemImg}}" title="{{item.item}}" alt="{{item.item}}" />
-          </template>
-          <br>
-        </template>
+        </table>
         <br>
-        <paper-button id="raid-leave" raised>Leave Raid</paper-button>
         <template is="dom-if" if="{{hosting}}">
           <paper-button id="raid-publish" raised on-tap="raidPublish">Make raid public</paper-button><br>
           <paper-button id="raid-start" raised on-tap="raidStart">Start Raid with Players</paper-button><br>
@@ -491,6 +505,8 @@ class BattleRaids extends PolymerElement {
           </small>
         </template>
         <br><span id="picker-msg"></span>
+        <br><br>
+        <paper-button id="raid-leave" raised>Leave Raid</paper-button>
         <br><br>
         <paper-button raised on-tap="raidReturn">Return to raid list</paper-button>
       </div>
@@ -952,6 +968,8 @@ class BattleRaids extends PolymerElement {
     }
     this.$['raid-leave'].onclick = async () => {
       try {
+        const actually = confirm('Actually leave this raid')
+        if (!actually) return // Misclick
         this.$['raid-leave'].disabled = true
         await firebase.functions().httpsCallable('raid_select')({
           raidId,
@@ -1054,7 +1072,7 @@ class BattleRaids extends PolymerElement {
           id: data.id,
           bossId: data.boss,
           boss: Sprite.pkmn(data.boss),
-          title: Badge.toLabel(data.boss),
+          title: new Badge(data.boss).toLabel(),
           rating: data.rating,
         }
       }).sort((a, b) => {
@@ -1098,7 +1116,7 @@ class BattleRaids extends PolymerElement {
     // Subroutine
     const bossList = (arr) => {
       return arr.map(x => x.species)
-        .map(badgeId => Badge.toLabel(badgeId))
+        .map(badgeId => new Badge(badgeId).toLabel())
         .join(', ')
     }
 

@@ -10,7 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import { Badge } from './shared/badge.js';
+import { Badge } from './shared/badge2.js';
 import { ITEMS } from './shared/items-list.js'
 import * as Club from './shared/breeding-club'
 
@@ -146,7 +146,7 @@ class DayCare extends PolymerElement {
       this.$['my-collection'].querySelector('#bag').style.display = 'none'
       this.$['my-collection'].querySelector('#pokemon').style.display = 'none'
       this.elPokemon.customClick = (id) => {
-        this.selection = Badge.toLabel(id)
+        this.selection = new Badge(id).toLabel()
       }
       this.elBag.customClick = (id) => {
         if (id) {
@@ -181,7 +181,7 @@ class DayCare extends PolymerElement {
       }
     }
 
-    this.parents = Club.parents.map(badgeId => Badge.toLabel(badgeId))
+    this.parents = Club.parents.map(badgeId => new Badge(badgeId).toLabel())
   }
 
   connectedCallback() {

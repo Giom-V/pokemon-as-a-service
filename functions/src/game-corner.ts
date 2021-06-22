@@ -7,12 +7,13 @@ import { ITEMS } from './shared/items-list'
 import { radioQuizHiddenIds, gameConfigLoad} from './game-config'
 import {CLEAR_BELL} from './shared/quests'
 import { ItemId } from './shared/type-item';
-import { UserDoc } from './db-types';
+import { Lottery, RadioQuiz, UserDoc, Users } from './db-types';
 import { awardItem } from './users.utils';
 import { adventureLogNumber } from './adventure-log';
 import * as RQ from './shared/radio-quiz'
+import { salamander } from './salamander'
 
-const db = admin.firestore()
+const db = salamander(admin.firestore())
 const Utils = require('./utils')
 
 // All of thse are items
@@ -113,8 +114,8 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   // Check that the user hasn't down this today already
   const lottoDbId = new Date().toISOString().substr(0, 10)
   
-  const {ticket, grandPrizes, lottoDoc} = await db.runTransaction(async transaction => {
-    const lottoDoc = await transaction.get(db.collection('lottery').doc(lottoDbId))
+  const {ticket, grandPrizes, lottoDoc} = await db.runTransaction(async t => {
+    const lottoDoc = await t.get<Lottery.Doc>(db.collection('lottery').doc(lottoDbId)._raw)
     let ticket = getUserLotto()
     let grandPrizes = 0
     if (lottoDoc.exists) {
@@ -203,9 +204,9 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   }
   html += `</p>`
 
-  const tResult = await db.runTransaction(async (transaction) => {
-    const lottoTDoc = await transaction.get(lottoDoc.ref)
-    const userDoc = await transaction.get(db.collection('users').doc(userId))
+  const tResult = await db.runTransaction(async (t) => {
+    const lottoTDoc = await t.get<Lottery.Doc>(lottoDoc.ref)
+    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     let draws = []
     let matches = (matchCountMax >= 2) ? 1 : 0
     let sum = matchCountMax
@@ -218,7 +219,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
       draws.push(userId)
       matches += lottoTDoc.data().matches
       sum += lottoTDoc.data().sum
-      await transaction.update(lottoTDoc.ref, {
+      await t.update(lottoTDoc.ref, {
         ticket,
         draws,
         matches,
@@ -227,7 +228,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
       })
     } else {
       draws.push(userId)
-      await transaction.set(lottoTDoc.ref, {
+      await t.set(lottoTDoc.ref, {
         ticket,
         draws,
         matches,
@@ -237,14 +238,10 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
     }
 
     if (item) {
-      const {items} = userDoc.data()
-      if (items[item]) {
-        items[item]++
-      } else {
-        items[item] = 1
-      }
+      const user = userDoc.data()
+      awardItem(user, item)
       try {
-        await transaction.update(userDoc.ref, { items })
+        await t.update<Users.Doc>(userDoc.ref, { items: user.items })
       } catch (e) {
         console.error(e)
         return {
@@ -333,8 +330,8 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
   await gameConfigLoad()
 
   return await db.runTransaction(async t => {
-    const userRef = await t.get(db.collection('users').doc(userId))
-    const user = userRef.data() as UserDoc
+    const userRef = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const user = userRef.data()
     const {items, hiddenItemsFound} = user
     if (hiddenItemsFound.includes(hiddenItem)) {
       return {
@@ -373,11 +370,12 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
         console.error(`Cannot give prize to ${userId}`, e)
       }
       try {
-        const doc = await db.collection('radioQuiz').doc(question).get()
+        const ref = db.collection('radioQuiz').doc(question)
+        const doc = await ref.get<RadioQuiz.Doc>()
         if (doc.exists) {
-          await doc.ref.update({ correct: doc.data().correct + 1 })
+          await ref.update<RadioQuiz.Doc>({ correct: doc.data().correct + 1 })
         } else {
-          await doc.ref.set({ correct: 1 })
+          await ref.set<RadioQuiz.Doc>({ correct: 1, wrong: 0 })
         }
       } catch (e) {
         console.error('Cannot update quiz correctness', e)
@@ -411,16 +409,17 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
         }
       })()
       try {
-        await t.update(userRef.ref, { items, hiddenItemsFound })
+        await t.update<Users.Doc>(userRef.ref, { items, hiddenItemsFound })
       } catch (e) {
         console.error(`Cannot give prize to ${userId}`, e)
       }
       try {
-        const doc = await db.collection('radioQuiz').doc(question).get()
+        const ref = db.collection('radioQuiz').doc(question)
+        const doc = await ref.get<RadioQuiz.Doc>()
         if (doc.exists) {
-          await doc.ref.update({ correct: doc.data().correct + 1 })
+          await ref.update<RadioQuiz.Doc>({ correct: doc.data().correct + 1 })
         } else {
-          await doc.ref.set({ correct: 1 })
+          await ref.set<RadioQuiz.Doc>({ correct: 1, wrong: 0 })
         }
       } catch (e) {
         console.error('Cannot update quiz correctness', e)
@@ -439,11 +438,12 @@ exports.radio_quiz = functions.https.onCall(async (data, context) => {
     }
 
     try {
-      const doc = await db.collection('radioQuiz').doc(question).get()
+      const ref = db.collection('radioQuiz').doc(question)
+      const doc = await ref.get<RadioQuiz.Doc>()
       if (doc.exists) {
-        await doc.ref.update({ wrong: doc.data().wrong + 1 })
+        await ref.update<RadioQuiz.Doc>({ wrong: doc.data().wrong + 1 })
       } else {
-        await doc.ref.set({ wrong: 1 })
+        await ref.set<RadioQuiz.Doc>({ wrong: 1, correct: 0 })
       }
     } catch (e) {
       console.error('Cannot update quiz wrongness', e)

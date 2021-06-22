@@ -1,16 +1,17 @@
 import { Users } from "./db-types";
-import { BadgeId } from "./shared/type-pokemon";
+import { BadgeId } from "./shared/pokemon/types";
 import {ResearchParams, ACTIVE_RESEARCH} from './shared/research'
-import * as R from './shared/research'
 
 import * as admin from 'firebase-admin'
 import * as functions from 'firebase-functions'
 import { randomItem } from "./utils";
 import { ItemId } from "./shared/type-item";
+import { salamander } from "./salamander";
+import { awardItem } from "./users.utils";
 // Shim until Node v12: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries
 const fromEntries = require('object.fromentries');
 
-const db = admin.firestore()
+const db = salamander(admin.firestore())
 const MAX_QUESTS = 5
 
 export const accomodateResearch = (
@@ -54,10 +55,10 @@ export const research_claim = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const {researchId} = data
   const research = ACTIVE_RESEARCH[researchId]
-  await db.runTransaction(async transaction => {
-    const userDoc = await transaction.get(db.collection('users').doc(userId))
-    const user = userDoc.data() as Users.Doc
-    const {items, researchLastClaim, researchCurrent} = user
+  const res = await db.runTransaction(async t => {
+    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const user = userDoc.data()
+    const {researchLastClaim, researchCurrent} = user
     let {researchCompleted} = user
     console.log(researchId, researchCurrent[researchId])
     if (researchCurrent[researchId] === undefined) {
@@ -80,12 +81,8 @@ export const research_claim = functions.https.onCall(async (data, context) => {
     }
 
     const prize = randomItem(research.prize)
-    if (items[prize]) {
-      items[prize]++
-    } else {
-      items[prize] = 1
-    }
-
+    awardItem(user, prize)
+ 
     delete researchCurrent[researchId]
     while (Object.keys(researchCurrent).length < MAX_QUESTS) {
       const newResearchId = getNewResearch(user, researchCurrent)
@@ -96,12 +93,19 @@ export const research_claim = functions.https.onCall(async (data, context) => {
       }
     }
 
-    await transaction.update(userDoc.ref, {
-      items,
+    await t.update<Users.Doc>(userDoc.ref, {
+      items: user.items,
       researchCurrent,
       researchCompleted,
       researchLastClaim: Date.now()
     })
+
+    return {
+      prize,
+      researchCurrent,
+      researchCompleted,
+      researchLastClaim: Date.now()
+    }
   })
 
   const adventureLog = await db.collection('users').doc(userId)
@@ -120,6 +124,8 @@ export const research_claim = functions.https.onCall(async (data, context) => {
     }
     await adventureLog.ref.update(adventureData)
   }
+
+  return res
 })
 
 const getNewResearch = (user: Users.Doc, activeResearch: {[researchId: string]: number}) => {
@@ -141,13 +147,25 @@ const getNewResearch = (user: Users.Doc, activeResearch: {[researchId: string]: 
   return researchId as string
 }
 
-export const research_get = functions.https.onCall(async (data, context) => {
+interface ResearchGetParams {
+  /**
+   * If true, deletes the research task at the given index, to be replaced.
+   */
+  index?: number
+}
+
+export const research_get = functions.https.onCall(async (data: ResearchGetParams, context) => {
   const userId = context.auth.uid
-  await db.runTransaction(async transaction => {
-    const userDoc = await transaction.get(db.collection('users').doc(userId))
-    const user = userDoc.data() as Users.Doc
+  const {index} = data
+  return await db.runTransaction(async t => {
+    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const user = userDoc.data()
     let {researchCurrent} = user
     if (researchCurrent) {
+      if (index) {
+        // Delete this entry, then next the function will add a new task.
+        delete researchCurrent[Object.keys(researchCurrent)[index]]
+      }
       // Keep giving quests to fill out their list right away
       while (Object.keys(researchCurrent).length < MAX_QUESTS) {
         const newResearchId = getNewResearch(user, researchCurrent)
@@ -171,8 +189,12 @@ export const research_get = functions.https.onCall(async (data, context) => {
       }
     }
 
-    await transaction.update(userDoc.ref, {
+    await t.update<Users.Doc>(userDoc.ref, {
       researchCurrent,
     })
+
+    return {
+      researchCurrent,
+    }
   })
 })

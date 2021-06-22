@@ -3,7 +3,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { GtsEntry } from './gts'
-import { DbTradeRoom, UserDoc } from './db-types';
+import { DbTradeRoom, Users } from './db-types';
 import * as Pkmn from './shared/pokemon'
 import { ITEMS } from './shared/items-list';
 import { hasItem } from './users.utils';
@@ -19,7 +19,7 @@ export const trade_room_create = functions.https.onCall(async (_, context) => {
   const userId = context.auth.uid
 
   const userDoc = await db.collection('users').doc(userId).get()
-  const user = userDoc.data() as UserDoc
+  const user = userDoc.data() as Users.Doc
 
   const tradeRoom: DbTradeRoom = {
     host: {
@@ -58,7 +58,7 @@ export const trade_room_join = functions.https.onCall(async (data, context) => {
   }
 
   const userDoc = await db.collection('users').doc(userId).get()
-  const user = userDoc.data() as UserDoc
+  const user = userDoc.data() as Users.Doc
 
   room.player = {
     id: userId,
@@ -96,7 +96,7 @@ export const trade_offer = functions.https.onCall(async (data, context) => {
   }
 
   const userDoc = await db.collection('users').doc(userId).get()
-  const user = userDoc.data() as UserDoc
+  const user = userDoc.data() as Users.Doc
   if (!user.currentBadges.includes(species)) {
     throw new functions.https.HttpsError('failed-precondition',
       `You do not have species ${offerPkmn}`)
@@ -144,18 +144,22 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
   }
 
   const performSwap = (async (room: DbTradeRoom) => {
-    await db.runTransaction(async t => {
-      // FIXME: Update GTS / trade adventure log at some point
+    try {
+      await db.runTransaction(async t => {
+        // FIXME: Update GTS / trade adventure log at some point
 
-      A.updatePokedex(t, { speciesId: room.host.offerSpecies, userId: room.host.id })
-      A.updatePokedex(t, { speciesId: room.player.offerSpecies, userId: room.player.id })
-    })
+        A.updatePokedex(t, { speciesId: room.host.offerSpecies, userId: room.host.id })
+        A.updatePokedex(t, { speciesId: room.player.offerSpecies, userId: room.player.id })
+      })
+    } catch (e) {
+      console.error('Cannot update adventure log', e)
+    }
 
     return await db.runTransaction(async t => {
       const hostDoc = await t.get(db.collection('users').doc(room.host.id))
-      const host = hostDoc.data() as UserDoc
+      const host = hostDoc.data() as Users.Doc
       const playerDoc = await t.get(db.collection('users').doc(room.player.id))
-      const player = playerDoc.data() as UserDoc
+      const player = playerDoc.data() as Users.Doc
 
       const dataP = swap(host, player, room.player.id, room.host.offerSpecies, room.host.offerItem)
       const dataH = swap(player, host, room.host.id, room.player.offerSpecies, room.player.offerItem)

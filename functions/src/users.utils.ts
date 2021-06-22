@@ -1,8 +1,8 @@
-import { UserDoc } from "./db-types"
+import { Users } from "./db-types"
 import { ItemId } from "./shared/type-item"
 import { ITEMS } from "./shared/items-list"
 
-export const hasItem = (user: UserDoc, item: ItemId, count: number = 1) => {
+export const hasItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
   if (!ITEMS.hasOwnProperty(item)) {
     return false
   }
@@ -15,7 +15,7 @@ export const hasItem = (user: UserDoc, item: ItemId, count: number = 1) => {
   return true
 }
 
-export const awardItem = (user: UserDoc, item: ItemId, count: number = 1) => {
+export const awardItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
   if (hasItem(user, item)) {
     user.items[item] += count
   } else {
@@ -23,7 +23,7 @@ export const awardItem = (user: UserDoc, item: ItemId, count: number = 1) => {
   }
 }
 
-export const calculateNetWorth = (user: UserDoc) => {
+export const calculateNetWorth = (user: Users.Doc) => {
   const {items} = user
   let netWorth = 0
   for (const [item, count] of Object.entries(items)) {

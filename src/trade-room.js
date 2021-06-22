@@ -14,7 +14,7 @@ import '@polymer/paper-dialog/paper-dialog.js';
 import '@polymer/paper-listbox/paper-listbox.js';
 import '@polymer/paper-item/paper-item.js';
 import './collapsible-card'
-import {Badge} from './shared/badge.js'
+import {Badge} from './shared/badge2.js'
 import * as Sprite from './shared/sprites.js'
 
 import './shared-styles.js';
@@ -198,7 +198,7 @@ class TradeRoom extends PolymerElement {
 
       const yourOfferSpecies = data[this.role].offerSpecies
       if (yourOfferSpecies) {
-        this.yourOfferSpeciesLabel = Badge.toLabel(yourOfferSpecies)
+        this.yourOfferSpeciesLabel = new Badge(yourOfferSpecies).toLabel()
         this.yourOfferSpeciesSprite = Sprite.pkmn(yourOfferSpecies)
       } else {
         this.yourOfferSpeciesSprite = null
@@ -213,7 +213,7 @@ class TradeRoom extends PolymerElement {
       
       const otherOfferSpecies = data[this.otherRole].offerSpecies
       if (otherOfferSpecies) {
-        this.otherOfferSpeciesLabel = Badge.toLabel(otherOfferSpecies)
+        this.otherOfferSpeciesLabel = new Badge(otherOfferSpecies).toLabel()
         this.otherOfferSpeciesSprite = Sprite.pkmn(otherOfferSpecies)
       } else {
         this.otherOfferSpeciesLabel = ''
