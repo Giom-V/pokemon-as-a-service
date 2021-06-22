@@ -1,5 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
+import * as Badgex from './shared/badge'
 import { Badge } from './shared/badge2';
 import * as Utils from './utils'
 import { typeMatchup } from './battle/matchup';
@@ -308,7 +309,7 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
     'The Battle Box has been closed and taped up.')
   const userId = context.auth.uid;
   const {species} = data
-  if (!Badge.containsSpecies(validPokemon, species)) {
+  if (!Badgex.Badge.containsSpecies(validPokemon, species)) {
     throw new functions.https.HttpsError('failed-precondition', `${species} is not allowed to compete.`)
   }
   // Check the last time for the player
@@ -562,7 +563,7 @@ exports.battle_box_caterpie = functions.runWith(battleBoxCaterpieRuntime)
       let comboCount = 0
       let maxCount = 0
       for (const battle of history.data().docs) {
-        if (Badge.toBadge(battle.species).id === 10) { // Caterpie
+        if (Badgex.Badge.toBadge(battle.species).id === 10) { // Caterpie
           comboCount++
           if (comboCount > maxCount) {
             maxCount = comboCount

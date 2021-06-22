@@ -838,7 +838,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     let {raidRecord} = user
     // Get prizes
     const amuletMult = raid.players[userId].item === 'amuletcoin' ? 2 : 1
-    const netWorth = calculateNetWorth(user)
+    const netWorth = calculateNetWorth(user as Users.Doc)
     const netMult = (() => {
       if (netWorth < 100) return 3
       if (netWorth < 1000) return 2
@@ -854,7 +854,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
       }
       const prize = randomItem(prizesArr) || 'pokeball'
       prizesMap[userId].push(prize)
-      awardItem(user, prize)
+      awardItem(user as Users.Doc, prize)
     }
     if (raidRecord) {
       raidRecord[1]++

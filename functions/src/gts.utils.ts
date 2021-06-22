@@ -223,7 +223,7 @@ export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: s
   if (tradeEffects) {
     const swapBadge = new Badge(badgeId)
     swapBadge.id = tradeEffects.badgeId
-    destination.currentBadges.push(swapBadge.toString()))
+    destination.currentBadges.push(swapBadge.toString())
     html += `Instead of receiving ${tradeEffects.name1}, a ${tradeEffects.name2} arrived.<br>`
 
     itemEntry = {
