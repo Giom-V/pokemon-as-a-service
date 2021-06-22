@@ -455,7 +455,7 @@ class GlobalTradeSystem extends PolymerElement {
       this.$.bag.reset()
     } catch (e) {
       document.getElementById('gts-dialog').open();
-      document.getElementById('gts-dialog-text').innerHTML = 'Error canceling listing'
+      document.getElementById('gts-dialog-text').innerHTML = `Error canceling listing: ${e}`
       e.target.disabled = false;
     }
   }

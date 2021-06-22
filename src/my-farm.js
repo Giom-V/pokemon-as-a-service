@@ -94,11 +94,11 @@ class MyFarm extends PolymerElement {
           <template is="dom-if" if="{{!item.empty}}">
             <template is="dom-if" if="{{item.ready}}">
               <paper-button raised data-index="{{index}}" on-tap="harvest">
-                <img src="{{item.sprite}}" />
+              <sprite-item item="{{item.berry}}"></sprite-item>
               </paper-button>
             </template>
             <template is="dom-if" if="{{!item.ready}}">
-              <img src="{{item.sprite}}" style="opacity:0.7" />
+              <sprite-item item="{{item.berry}}" style="opacity:0.7"></sprite-item>
               <template is="dom-if" if="{{item.canFertilize}}">
                 <br>
                 <paper-button raised data-index="{{index}}" on-tap="fertilize">
