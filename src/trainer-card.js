@@ -168,7 +168,6 @@ class TrainerCard extends PolymerElement {
         <paper-button id="al-battlebox">Regenerate Battle Box History</paper-button>
         <paper-button id="al-gts">Regenerate Trade History</paper-button>
         <paper-button id="al-itemhistory">Regenerate Item Usage History</paper-button>
-        <paper-button id="al-pokemon">Regenerate local Pokémon database cache</paper-button>
         </div>
 
       <div class="card">
@@ -426,14 +425,6 @@ class TrainerCard extends PolymerElement {
         field: 'itemHistory'
       })
       this.$['al-itemhistory'].disabled = false
-    }
-
-    this.$['al-pokemon'].onclick = async () => {
-      // No-op
-      this.$['al-pokemon'].disabled = true
-      setTimeout(() => {
-        this.$['al-pokemon'].disabled = false
-      }, 500)
     }
 
     this.$['record-forbes'].onclick = async () => {
