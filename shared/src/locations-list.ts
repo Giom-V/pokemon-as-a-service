@@ -1129,9 +1129,9 @@ export const Globe: {[locId: string]: Location} = {
     label:"Miami", region:"North America", terrain:"Beach",
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Heat Wave":0.15,"Rain":0.15,"Thunderstorm":0.15,Sandstorm: 0.035},
-    weatherSummer:{"Heat Wave":0.2,"Sunny":0.5,"Thunderstorm":0.2,"Rain":0.1,Sandstorm: 0.035},
+    weatherSummer:{"Heat Wave":0.2,"Thunderstorm":0.2,"Rain":0.1,Sandstorm: 0.035},
     weatherAutumn:{"Heat Wave":0.1,"Rain":0.1,"Thunderstorm":0.15,Sandstorm: 0.035},
-    weatherWinter:{"Snow":0.001,"Sunny":0.8,"Rain":0.1,"Thunderstorm":0.15,Sandstorm: 0.035},
+    weatherWinter:{"Snow":0.001,"Rain":0.1,"Thunderstorm":0.15,Sandstorm: 0.035},
   },
   'US-MNK': {
     label:"Moncks Corner", region:"North America", terrain:"Forest",
