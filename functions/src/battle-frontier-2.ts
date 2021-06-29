@@ -15,6 +15,7 @@ import { STADIUM_REWARDS } from './game-config'
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { randomItem } from './utils'
+import * as Badgex from './shared/badge'
 import { Badge } from './shared/badge2';
 import * as Pkmn from './shared/pokemon'
 import * as Sprite from './shared/sprites'
@@ -24,7 +25,9 @@ import { PRIZE_TIERS } from './battle/prizes'
 import { awardItem, calculateNetWorth } from './users.utils'
 import { SupportMoves } from './shared/type-move-meta'
 import { MoveId } from './shared/type-move'
-import { salamander, SalamanderRef } from './salamander'
+import { salamander } from './salamander'
+import {BLUE_ORB, RED_ORB} from './shared/legendary-quests'
+import { RuntimeOptions } from 'firebase-functions'
 
 interface CriticalHit extends Log {
   crit: boolean
@@ -113,10 +116,17 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move<MoveId>,
 
   log.push(move.onBeforeMove(moveInput))
 
-  if (casterItem && !caster.heldItemConsumed) {
+  // Apply Fire & Water Pledge
+  // We cannot directly control secondary effects in our model
+  // But we can boost crit ratio
+  if (field.sides[prefix].rainbow) {
+    move.criticalHit *= 2
+  }
+
+  if (casterItem && !caster.heldItemConsumed && !field.magicRoom) {
     log.push(casterItem.onCasterMove(caster, target, move, caster.heldItemConsumed))
   }
-  if (targetItem && !target.heldItemConsumed) {
+  if (targetItem && !target.heldItemConsumed && !field.magicRoom) {
     log.push(targetItem.onTargetMove(caster, target, move, target.heldItemConsumed))
   }
   if (field.weather) {
@@ -172,10 +182,17 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move<MoveId>,
     log.add('A critical hit!')
     move.power *= 1.5
   }
+  const defenseKey = (() => {
+    if (field.wonderRoom) {
+      if (move.defenseKey === 'defense') return 'spDefense'
+      return 'defense'
+    }
+    return move.defenseKey
+  })()
   const stab = (caster.type1 === move.type || caster.type2 === move.type) ? 1.5 : 1
   const dmgRange = Math.random() * 0.1 + 0.95 // Random float 0.95x - 1.05x
   const atkStat = (caster[move.attackKey] || 50) * statBuff(caster.statBuffs[move.attackKey])
-  const defStat = (target[move.defenseKey] || 50) * statBuff(target.statBuffs[move.defenseKey])
+  const defStat = (target[defenseKey] || 50) * statBuff(target.statBuffs[defenseKey])
 
   if (field.mudSport && move.type === 'Electric') {
     move.power /= 2 // Halve the base power of Electric-type moves
@@ -207,10 +224,10 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move<MoveId>,
   moveInput.damage = adjustedDmg
 
   log.push(move.onAfterMove(moveInput))
-  if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMove) {
+  if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMove && !field.magicRoom) {
     log.push(casterItem.onAfterCasterMove(caster, target, move, caster.heldItemConsumed, adjustedDmg))
   }
-  if (targetItem && !target.heldItemConsumed && targetItem.onAfterTargetMove) {
+  if (targetItem && !target.heldItemConsumed && targetItem.onAfterTargetMove && !field.magicRoom) {
     log.push(targetItem.onAfterTargetMove(caster, target, move, target.heldItemConsumed, adjustedDmg))
   }
   if (target.conditions) {
@@ -258,7 +275,10 @@ export function bySpeed(pkmn1: SortablePokemon, pkmn2: SortablePokemon) {
     if (pkmn.field) {
       return pkmn.speed *
         statBuff(pkmn.statBuffs.speed) *
-        (pkmn.field.sides[pkmn.prefix].tailwind ? 2 : 1)
+        // Double speed in a Tailwind
+        (pkmn.field.sides[pkmn.prefix].tailwind ? 2 : 1) *
+        // 75% speed reduction w/ Grass & Water Pledge
+        (pkmn.field.sides[pkmn.prefix].marsh ? 0.25 : 1)
     }
     return pkmn.speed * statBuff(pkmn.statBuffs.speed)
   }
@@ -416,6 +436,9 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     }
     if (getCondition(caster, 'Underwater')) {
       return {...Movepool.Dive}
+    }
+    if (getCondition(caster, 'SkyDropping')) {
+      return {...Movepool['Sky Drop']}
     }
 
     // Default move logic
@@ -591,8 +614,25 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
     log.push(field.weather.onTurnEnd(battlers))
   }
 
+  // Apply Grass & Fire Pledge
+  if (field.sides.Your.firefield) {
+    players.forEach(player => {
+      if (player.type1 !== 'Fire' && player.type2 !== 'Fire' && !getCondition(player, 'Raid')) {
+        log.push(logDamage(player, player.totalHp / 8))
+      }
+    })
+  }
+
+  if (field.sides.Opposing.firefield) {
+    opponents.forEach(player => {
+      if (player.type1 !== 'Fire' && player.type2 !== 'Fire' && !getCondition(player, 'Raid')) {
+        log.push(logDamage(player, player.totalHp / 8))
+      }
+    })
+  }
+
   battlers.forEach(caster => {
-    if (caster.heldItem && !caster.heldItemConsumed) {
+    if (caster.heldItem && !caster.heldItemConsumed && !field.magicRoom) {
       log.push(caster.heldItem.onTurnEnd(caster, caster.heldItemConsumed))
     }
     if (caster.status && caster.currentHp > 0) {
@@ -625,30 +665,28 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
   if (field.trickRoom) {
     field.trickRoom--
   }
-  if (field.sides.Your.reflect) {
-    field.sides.Your.reflect--
+  if (field.wonderRoom) {
+    field.wonderRoom--
   }
-  if (field.sides.Opposing.reflect) {
-    field.sides.Opposing.reflect--
+  if (field.magicRoom) {
+    field.magicRoom--
   }
-  if (field.sides.Your.lightscreen) {
-    field.sides.Your.lightscreen--
-  }
-  if (field.sides.Opposing.lightscreen) {
-    field.sides.Opposing.lightscreen--
-  }
-  if (field.sides.Your.mist) {
-    field.sides.Your.mist--
-  }
-  if (field.sides.Opposing.mist) {
-    field.sides.Opposing.mist--
-  }
-  if (field.sides.Your.tailwind) {
-    field.sides.Your.tailwind--
-  }
-  if (field.sides.Opposing.tailwind) {
-    field.sides.Opposing.tailwind--
-  }
+  ['Your', 'Opposing'].forEach(side => {
+    // Decrement number params
+    const numberParams = ['reflect', 'lightscreen', 'mist', 'tailwind', 'marsh', 'firefield', 'rainbow']
+    const boolParams = ['fusionfire', 'fusionelectric', 'pledgegrass', 'pledgefire', 'pledgewater']
+    numberParams.forEach(param => {
+      if (field.sides[side][param]) {
+        field.sides[side][param]--
+      }
+    })
+    // Reset bool params
+    boolParams.forEach(param => {
+      if (field.sides[side][param]) {
+        field.sides[side][param] = false
+      }
+    })
+  })
 
   if (options?.pctLogs && options.pctLogs.length) {
     const pctCondition = options.pctLogs[0][0]
@@ -711,18 +749,36 @@ export function execute(
     weather,
     trickRoom: 0,
     mudSport: 0,
+    magicRoom: 0,
+    wonderRoom: 0,
     sides: {
       Your: {
         reflect: 0,
         lightscreen: 0,
         mist: 0,
         tailwind: 0,
+        marsh: 0,
+        firefield: 0,
+        rainbow: 0,
+        fusionElectric: false,
+        fusionFire: false,
+        pledgeFire: false,
+        pledgeGrass: false,
+        pledgeWater: false,
       },
       Opposing: {
         reflect: 0,
         lightscreen: 0,
         mist: 0,
         tailwind: 0,
+        marsh: 0,
+        firefield: 0,
+        rainbow: 0,
+        fusionElectric: false,
+        fusionFire: false,
+        pledgeFire: false,
+        pledgeGrass: false,
+        pledgeWater: false,
       },
     },
     locationTerrain: location.terrain
@@ -829,7 +885,8 @@ export function execute(
   return log
 }
 
-const db = salamander(admin.firestore())
+// const db = salamander(admin.firestore())
+const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 
 async function matchup(
@@ -907,8 +964,6 @@ async function matchup(
   return execute(playerPokemon, opponentPokemon, undefined, location)
 }
 
-import {BLUE_ORB, RED_ORB} from './shared/legendary-quests'
-import { User } from 'actions-on-google/dist/service/actionssdk/conversation/user'
 // TODO: Migrate to the shared tiers file
 const BATTLE_RULES = {
   Traditional: {
@@ -952,16 +1007,23 @@ interface BattleStadiumDoc {
 }
 
 interface BattleStadiumRequest {
-  species: BadgeId[]
-  heldItems: ItemId[]
-  tier: Tier
+  // species: BadgeId[]
+  // heldItems: ItemId[]
+  // tier: Tier
+  species: string[]
+  heldItems: string[]
+  tier: string
   practice: boolean
 }
 
-exports.battle_stadium = functions.https.onCall(async (data, context) => {
+const battleStadiumOptions = {
+  timeoutSeconds: 60,
+  memory: '256MB'
+} as RuntimeOptions
+exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(async (data: BattleStadiumRequest, context) => {
   const userId = context.auth.uid;
-  const {heldItems, tier, practice}: BattleStadiumRequest = data
-  let {species}: BattleStadiumRequest = data
+  const {heldItems, tier, practice} = data
+  let {species} = data
 
   if (!BATTLE_TIERS[tier]) {
     throw new functions.https.HttpsError('failed-precondition',
@@ -983,8 +1045,12 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     location,
     hiddenItemsFound,
   } = await db.runTransaction(async transaction => {
-    const userDoc = await transaction.get<Users.Doc>(userRef._raw)
-    const userData = userDoc.data()
+    // const userDoc = await transaction.get<Users.Doc>(userRef._raw)
+    // const userData = userDoc.data()
+
+    const userDoc = await transaction.get(userRef)
+    const userData = userDoc.data() as Users.Doc
+
     const {lastBattleStadiumDate, currentBadges, items} = userData
 
     // Check the last time for the player
@@ -1001,12 +1067,13 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
 
       // Check you have valid Pokémon
       for (const pkmn of species) {
-        const simple = new Badge(pkmn).toSimple()
+        // const simple = new Badge(pkmn).toSimple()
+        const simple = Badgex.Badge.toSimpleString(pkmn) as BadgeId
         if (!BATTLE_TIERS[tier].includes(simple)) {
           throw new functions.https.HttpsError('failed-precondition',
             `${pkmn} is not allowed to compete (Tier ${tier})`)
         }
-        if (!currentBadges.includes(pkmn)) {
+        if (!currentBadges.includes(pkmn as BadgeId)) {
           throw new functions.https.HttpsError('not-found', `You do not have that Pokémon ${pkmn}`)
         }
       }
@@ -1025,12 +1092,13 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
 
   // Check you have valid Pokémon
   for (const pkmn of species) {
-    const simple = new Badge(pkmn).toSimple()
+    // const simple = new Badge(pkmn).toSimple()
+    const simple = Badgex.Badge.toSimpleString(pkmn)
     if (!BATTLE_TIERS[tier].includes(simple)) {
       throw new functions.https.HttpsError('failed-precondition',
         `${pkmn} is not allowed to compete (Tier ${tier})`)
     }
-    if (!currentBadges.includes(pkmn)) {
+    if (!currentBadges.includes(pkmn as BadgeId)) {
       throw new functions.https.HttpsError('not-found', `You do not have that Pokémon ${pkmn}`)
     }
   }
@@ -1059,10 +1127,11 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
         .where('tier', '==', tier)
         .orderBy('timestamp', 'desc')
         .limit(1)
+        // .get<BattleStadiumDoc>()
         .get()
-      const lastMatch: BattleStadiumDoc = (() => {
-        if (!querySnapshot.empty) {
-          return querySnapshot.docs[0].data() as BattleStadiumDoc
+      const lastMatch = (() => {
+        if (!querySnapshot.empty && querySnapshot.docs[0]) {
+          return querySnapshot.docs[0].data()
         }
         // Bootstrap new tier
         return {
@@ -1115,7 +1184,8 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
     battleStadiumRecord = [0, 0, 0, 0]
     const userBattleBoxRecord = await db.collection('battleStadium')
       .where('userId', '==', userId)
-      .get<BattleStadium.Doc>()
+      // .get<BattleStadium.Doc>()
+      .get()
     for (const battle of userBattleBoxRecord.docs) {
       const data = battle.data()
       battleStadiumRecord[data.result]++
@@ -1137,7 +1207,8 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   if (match.playerHeldItemsConsumed.length) {
     // Remove these items from the player's bag
     await db.runTransaction(async (transaction) => {
-      const user = await transaction.get<Users.Doc>(userRef._raw)
+      const user = await transaction.get(userRef)
+      // const user = await transaction.get<Users.Doc>(userRef._raw)
       const {items} = user.data()
       match.playerHeldItemsConsumed.forEach(item => {
         if (item === undefined) return;
@@ -1178,8 +1249,9 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   })()
 
   await db.runTransaction(async (transaction) => {
-    const userTransRef = await transaction.get<Users.Doc>(userRef._raw)
-    const user = userTransRef.data()
+    // const userTransRef = await transaction.get<Users.Doc>(userRef._raw)
+    const userTransRef = await transaction.get(userRef)
+    const user = userTransRef.data() as Users.Doc
     if (typeof prize !== 'string' && prize !== undefined) {
       const {hiddenItemsFound} = user
       hiddenItemsFound.push(prize.giftId)
@@ -1243,13 +1315,14 @@ exports.battle_stadium = functions.https.onCall(async (data, context) => {
   }
 })
 
+const dbx = salamander(db)
 exports.battle_stadium_history = functions.https.onCall(async (_, context) => {
   const userId = context.auth.uid;
-  const userSnapshot = await db.collection('users').doc(userId).get<Users.Doc>()
+  const userSnapshot = await dbx.collection('users').doc(userId).get<Users.Doc>()
   const {battleStadiumRecord} = userSnapshot.data()
   const speciesUsed: number[] = []
 
-  const userCollectionBattles = await db.collection('users')
+  const userCollectionBattles = await dbx.collection('users')
     .doc(userId)
     .collection('adventureLog')
     .doc('battleStadium')
@@ -1336,8 +1409,12 @@ exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, respons
 })
 
 // Run at midnight every Wednesday
+const battleStadiumLeaderboardCron = {
+  timeoutSeconds: 180,
+  memory: '1GB'
+} as RuntimeOptions
 const allSettled = require('promise.allsettled');
-exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onRun(async (_) => {
+exports.battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLeaderboardCron).pubsub.schedule('0 0 * * 3').onRun(async (_) => {
   const today = new Date()
   const min = today.getTime() - (1000 * 60 * 60 * 24 * 7) // Calculated weekly
   let leaderboard: BattleStadium.Leaderboard = {}
@@ -1350,7 +1427,7 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
       .where('timestamp', '>', new Date(min))
       .where('tier', '==', tier)
       .get()
-    console.log(`Found ${battleSnapshot.docs.length} entries`)
+    console.log(`Found ${battleSnapshot.docs.length} entries for ${tier}`)
 
     const usage = new Map()
     const winsWeekly = new Map()
@@ -1400,7 +1477,7 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
       .map(entry => { return {uid: entry[0], wins: entry[1] }})
 
     for (let i = 0; i < topWinsWeekly.length; i++) {
-      const doc = await db.collection('users').doc(topWinsWeekly[i].uid).get<Users.Doc>()
+      const doc = await dbx.collection('users').doc(topWinsWeekly[i].uid).get<Users.Doc>()
       topWinsWeekly[i]['ldap'] = doc.data().ldap
     }
 
@@ -1409,8 +1486,8 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
 
     topWinsWeekly.forEach(winner => {
       const {uid} = winner
-      tmPromises.push(db.runTransaction(async transaction => {
-        const ref = db.collection('users').doc(uid)
+      tmPromises.push(dbx.runTransaction(async transaction => {
+        const ref = dbx.collection('users').doc(uid)
         const user = await transaction.get<Users.Doc>(ref._raw)
         const {items} = user.data()
         if (items[STADIUM_REWARDS.tm]) {
@@ -1441,7 +1518,7 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
       yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
     }
 
-    const userSnapshot = await db.collection('users')
+    const userSnapshot = await dbx.collection('users')
       .where('lastBattleStadiumDate', '>', 0) // Hide old, non-active users
       .get<Users.Doc>()
     console.log(`Found ${userSnapshot.docs.length} users in snapshot`)
@@ -1473,7 +1550,7 @@ exports.battle_stadium_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3')
   }
 
   // Save
-  await db.collection('battleStadium').doc('record').set<BattleStadium.Leaderboard>(leaderboard)
+  await dbx.collection('battleStadium').doc('record').set<BattleStadium.Leaderboard>(leaderboard)
 
   return {
     tiersProcessed: Object.keys(BATTLE_TIERS)

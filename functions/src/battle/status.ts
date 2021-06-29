@@ -242,18 +242,14 @@ export const StatusMap: IStatusMap = {
     onTargetMove: nop,
     onAfterTargetMove: nop,
     onTurnStart: (status, target, move) => {
-      const index = target.conditions
-          .findIndex(condition => condition.name === 'Flinch')
-      target.conditions.splice(index, 1)
+      removeCondition(target, 'Flinch')
       move.failed = true
       return {
         msg: [`${target.species} flinched!`]
       }
     },
     onTurnEnd: (target) => {
-      const index = target.conditions
-          .findIndex(condition => condition.name === 'Flinch')
-      target.conditions.splice(index, 1) // Treat flinch
+      removeCondition(target, 'Flinch')
       return { msg: [] }
     },
     onDeactivation: nop,
@@ -325,6 +321,47 @@ export const StatusMap: IStatusMap = {
     onAfterTargetMove: nop,
     onDeactivation: nop,
   },
+  Grounded: {
+    name: 'Grounded',
+    turnsActive: 0,
+    onTargetMove: ({target, move}) => {
+      const log = newLog()
+      if (move.type === 'Ground' && (target.type1 === 'Flying' || target.type2 === 'Flying')) {
+        move.type = 'Status'
+      }
+      // Otherwise it's fine.
+      return log
+    },
+    onActivation: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: (target, status) => {
+      const log = newLog()
+      // How long is this supposed to last??
+      if (status.turnsActive === 1) {
+        removeCondition(target, 'Grounded')
+      }
+      return log
+    },
+  },
+  Immobile: {
+    name: 'Immobile',
+    turnsActive: 0,
+    onActivation: nop,
+    onTargetMove: nop,
+    onAfterTargetMove: nop,
+    onTurnStart: (status, target, move) => {
+      move.failed = true
+      return {
+        msg: [`${target.species} can't move!`]
+      }
+    },
+    onTurnEnd: (target) => {
+      return { msg: [] }
+    },
+    onDeactivation: nop,
+  },
   Ingrained: {
     name: 'Ingrained',
     turnsActive: 0,
@@ -334,6 +371,26 @@ export const StatusMap: IStatusMap = {
     onTurnEnd: (target) => { 
       const log = logHeal(target, target.totalHp / 16)
       log.add(`${target.species} healed some health from its roots`)
+      return log
+    },
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+  },
+  Seeded: {
+    name: 'Seeded',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTargetMove: nop,
+    onTurnEnd: (target, status) => { 
+      const pctCng = (() => {
+        if (getCondition(target, 'Raid')) return 64
+        return 16
+      })()
+      const caster = status['caster'] as Pokemon
+      const log = logDamage(target, target.totalHp / pctCng)
+      log.push(logHeal(caster, caster.totalHp / pctCng))
+      log.add(`${target.species}'s health was sapped by ${caster.species}`)
       return log
     },
     onAfterTargetMove: nop,
@@ -726,6 +783,29 @@ export const StatusMap: IStatusMap = {
   },
   Bouncing: {
     name: 'Bouncing',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: nop,
+    onTargetMove: ({move}) => {
+      if (move.name === 'Thunder' ||
+          move.name === 'Sky Uppercut' ||
+          move.name === 'Hurricane') {
+        move.power *= 1
+        return { msg: [] }
+      }
+      if (move.name === 'Gust') {
+        move.power *= 2
+        return { msg: [] }
+      }
+      move.accuracy = 0
+      return { msg: [] }
+    },
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+  },
+  SkyDropping: {
+    name: 'SkyDropping',
     turnsActive: 0,
     onActivation: nop,
     onTurnStart: nop,

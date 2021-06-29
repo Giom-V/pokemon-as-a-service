@@ -103,6 +103,7 @@ export type TStatus =
   'Float' |
   'Focused' |
   'Frozen' |
+  'Grounded' |
   'Ingrained' |
   'Levitating' |
   'Outraged' |
@@ -117,6 +118,8 @@ export type TStatus =
   'Raid Protect' |
   'Recharge' |
   'Safeguard' |
+  'Seeded' |
+  'SkyDropping' |
   'Speechless' |
   'Switcherooed' |
   'Thrashing' |
@@ -127,7 +130,8 @@ export type TStatus =
   'Wishful' |
   'WindingRazors' |
   'SkullDrawn' |
-  'SkyPrepared'
+  'SkyPrepared' |
+  'Immobile'
 
 export interface Status {
   name: TStatus
@@ -157,6 +161,14 @@ export interface SideField {
   lightscreen: number
   mist: number
   tailwind: number
+  pledgeGrass: boolean
+  pledgeFire: boolean
+  pledgeWater: boolean
+  marsh: number
+  firefield: number
+  rainbow: number
+  fusionFire: boolean
+  fusionElectric: boolean
 }
 
 export interface Field {
@@ -166,6 +178,8 @@ export interface Field {
   naturePower: Type
   mudSport: number
   trickRoom: number
+  wonderRoom: number
+  magicRoom: number
   sides: {
     [key in Prefix]: SideField
   }
