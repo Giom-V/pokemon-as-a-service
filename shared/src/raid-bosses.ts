@@ -8,7 +8,7 @@ import { BadgeId, PokemonForm } from './pokemon/types'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: BadgeId[] = [
-  P.Hitmontop
+  P.Braviary
 ]
 
 export interface RaidBoss {
@@ -108,14 +108,14 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 4-Star */
   [{
-    species: Pokemon(P.Hitmontop, {var: 3}),
+    species: Pokemon(P.Braviary, {var: 1}),
     condition: {
       hints: [{
         completed: () => {
           const d = new Date()
-          return d.getDate() <= 20
+          return d.getDate() <= 4
         },
-        msg: "Fathers are busy now."
+        msg: "The eagles have returned to their nest."
       }]
     }
   }, {
@@ -222,7 +222,12 @@ export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
     species: Pokemon(P.Persian, {var: 3})
   }, {
     species: Pokemon(P.Delcatty, {var: 2})
-  }]
+  }],
+  Windy: [{
+    species: Pokemon(P.Alakazam, {var: 3})
+  }, {
+    species: Pokemon(P.Mr_Mime, {var: 2})
+  }],
 }
 
 // 2-4*
