@@ -211,7 +211,7 @@ export const unova: PokemonData = {/*
       'Dig', 'Shadow Ball', 'Rock Tomb', 'Aerial Ace', 'Thunder Wave',
       'Howl', 'Charm', 'Yawn', 'Hyper Voice', 'Superpower',
     ]
-  },/*
+  },
   'potw-509': {
     species: 'Purrloin', type1: 'Dark',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -240,7 +240,7 @@ export const unova: PokemonData = {/*
       'Dream Eater', 'Fake Tears', 'Charm', 'Yawn', 'Dark Pulse', 'Hyper Voice',
       'Iron Tail', 'Knock Off', 'Switcheroo',
     ]
-  },*/
+  },
   'potw-511': {
     species: 'Pansage', type1: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -475,7 +475,7 @@ export const unova: PokemonData = {/*
       'Superpower', 'Protect', 'Swagger', 'Iron Defense', 'Sandstorm',
       'Rock Polish', 'Autotomize',
     ]
-  },
+  },*/
   'potw-527': {
     species: 'Woobat', type1: 'Psychic', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -507,7 +507,7 @@ export const unova: PokemonData = {/*
       'Flatter', 'Reflect', 'Light Screen', 'Safeguard', 'Embargo',
       'Charm', 'Trick Room', 'Tailwind', 'Endeavor', 'Telekinesis',
     ]
-  },*/
+  },
   'potw-529': {
     species: 'Drilbur', type1: 'Ground',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1012,11 +1012,11 @@ export const unova: PokemonData = {/*
       'Dragon Dance', 'Iron Defense', 'Sunny Day', 'Rain Dance', 'Knock Off',
       'Fake Out', 'Work Up',
     ]
-  },/*
+  },
   'potw-561': {
     species: 'Sigilyph', type1: 'Psychic', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
-    eggBase: 'FIXME', eggGroup: ['Flying'],
+    eggBase: 'potw-561', eggGroup: ['Flying'],
     pokedex: `They never vary the route they fly, because their memories of guarding an ancient city remain steadfast.`,
     hp: 72, attack: 58, defense: 80, spAttack: 103, spDefense: 80, speed: 97,
     move: ['Psywave', 'Air Slash'],
@@ -1029,7 +1029,7 @@ export const unova: PokemonData = {/*
       'Reflect', 'Light Screen', 'Safeguard', 'Trick Room', 'Tailwind',
       'Telekinesis',
     ]
-  },
+  },/*
   'potw-562': {
     species: 'Yamask', type1: 'Ghost',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1352,7 +1352,7 @@ export const unova: PokemonData = {/*
       'Mud Sport', 'Feather Dance', 'Defog', 'Hail', 'Rain Dance',
       'Aqua Ring', 'Tailwind', 'Endeavor',
     ]
-  },
+  },*/
   'potw-582': {
     species: 'Vanillite', type1: 'Ice',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1396,7 +1396,7 @@ export const unova: PokemonData = {/*
       'Weather Ball', 'Protect', 'Swagger', 'Iron Defense', 'Hail',
       'Rain Dance', 'Light Screen', 'Autotomize', 'Mist',
     ]
-  },*/
+  },
   'potw-585': {
     species: 'Deerling', type1: 'Normal', type2: 'Grass',
     syncableForms: ['spring', 'summer', 'autumn', 'winter'],
@@ -1692,7 +1692,7 @@ export const unova: PokemonData = {/*
       'Thunder Wave', 'Rain Dance', 'Knock Off', 'Light Screen', 'Hone Claws',
       'Coil',
     ]
-  },
+  },*/
   'potw-605': {
     species: 'Elgyem', type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1725,7 +1725,7 @@ export const unova: PokemonData = {/*
       'Reflect', 'Light Screen', 'Safeguard', 'Embargo', 'Power Swap',
       'Guard Swap', 'Trick Room', 'Telekinesis',
     ]
-  },
+  },/*
   'potw-607': {
     species: 'Litwick', type1: 'Ghost', type2: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -2035,7 +2035,7 @@ export const unova: PokemonData = {/*
       'Secret Power', 'Superpower', 'Protect', 'Swagger', 'Swords Dance',
       'Sunny Day', 'Rain Dance', 'Endeavor', 'Work Up', 'Cotton Guard',
     ]
-  },
+  },*/
   'potw-627': {
     species: 'Rufflet', type1: 'Normal', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -2043,14 +2043,16 @@ export const unova: PokemonData = {/*
     levelAt: 54, levelTo: 'potw-628',
     pokedex: `They crush berries with their talons. They bravely stand up to any opponent, no matter how strong it is.`,
     hp: 70, attack: 83, defense: 50, spAttack: 37, spDefense: 50, speed: 60,
-    // move: ['Fury Attack', 'Wing Attack'],
-    move: ['Wing Attack'],
+    move: ['Fury Attack', 'Wing Attack'],
     moveTMs: [
       'Snore', 'Steel Wing', 'Rock Tomb', 'Facade', 'Aerial Ace',
       'Rock Slide', 'Shadow Claw', 'Fly', 'Secret Power', 'Superpower',
       'Protect', 'Swagger', 'Bulk Up', 'Defog', 'Sunny Day',
       'Rain Dance', 'Tailwind', 'Hone Claws', 'Work Up',
-    ]
+    ],
+    novelMoves: [[],
+      ['Crush Claw', 'Rock Tomb', 'Work Up'],
+    ],
   },
   'potw-628': {
     species: 'Braviary', type1: 'Normal', type2: 'Flying',
@@ -2065,8 +2067,11 @@ export const unova: PokemonData = {/*
       'Secret Power', 'Superpower', 'Protect', 'Swagger', 'Bulk Up',
       'Defog', 'Sunny Day', 'Rain Dance', 'Tailwind', 'Hone Claws',
       'Work Up',
-    ]
-  },
+    ],
+    novelMoves: [[],
+      ['Crush Claw', 'Superpower', 'Work Up'],
+    ],
+  },/*
   'potw-629': {
     species: 'Vullaby', type1: 'Dark', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'FALSE',

@@ -318,18 +318,22 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location?: Location) => {
   list.push(...addIf(P.Tepig, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
   list.push(...addIf(P.Oshawott, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
   list.push(...addIf(P.Patrat, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', other: p.user.berryGrown >= 16}, p))
+  list.push(...addIf(P.Purrloin, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
   list.push(...addIf(P.Lillipup, {gate: CATCH_CHARM_DPPT, other: time === 'Day'}, p))
+  list.push(...addIf(P.Woobat, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Fog'}, p))
   list.push(...addIf(P.Drilbur, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', other: p.user.researchCompleted >= 4}, p))
   list.push(...addIf(P.Sewaddle, {gate: CATCH_CHARM_DPPT, terrain: 'Rainforest', other: p.user.berryGrown >= 16}, p))
   list.push(...addIf(P.Tympole, {gate: CATCH_CHARM_DPPT, terrain: 'Bay', other: p.user.researchCompleted >= 4}, p))
   list.push(...addIf(P.Sandile, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', other: p.user.battleStadiumRecord[1] >= 4}, p))
   list.push(...addIf(P.Trubbish, {gate: CATCH_CHARM_DPPT, other: location.label === 'New York City'}, p))
+  list.push(...addIf(P.Vanillite, {gate: CATCH_CHARM_DPPT, weather: 'Snow'}, p))
+  list.push(...addIf(P.Elgyem, {gate: CATCH_CHARM_DPPT, other: p.location.label === 'Chandler'}, p))
 
-  // Swarms - To come
-  // if (false) {
-  //   const swarmPokemon = Swarms[location.region]
-  //   list.push(...addIf(swarmPokemon, {count: 8}))
-  // }
+  // Swarms
+  if (false) {
+    const swarmPokemon = Swarms[location.region]
+    list.push(...addIf(swarmPokemon, {count: 8}, p))
+  }
 
   return {
     shinyMultipler: 1,
@@ -513,6 +517,10 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
   list.push(...addIf(P.Darumaka, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', other: p.user.raidRecord[1] >= 4}, p))
   list.push(...addIf(P.Dwebble, {gate: CATCH_CHARM_DPPT, terrain: 'Beach', other: p.user.raidRecord[1] >= 4}, p))
   list.push(...addIf(P.Scraggy, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
+  list.push(...addIf(P.Sigilyph, {gate: CATCH_CHARM_DPPT, region: 'North America', terrain: 'Desert', weather: 'Fog'}, p))
+  list.push(...addIf(P.Vanillish, {gate: CATCH_CHARM_DPPT, weather: 'Snow'}, p))
+  list.push(...addIf(P.Beheeyem, {gate: CATCH_CHARM_DPPT, other: p.location.label === 'Chandler'}, p))
+  list.push(...addIf(P.Rufflet, {gate: CATCH_CHARM_DPPT, region: 'North America', terrain: 'Desert', weather: 'Windy', other: darkstone}, p))
 
   return {
     shinyMultipler: 1,
@@ -650,6 +658,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location?: Location) => {
   list.push(...addIf(P.Serperior, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
   list.push(...addIf(P.Emboar, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
   list.push(...addIf(P.Samurott, {gate: CATCH_CHARM_DPPT, other: haveStone}, p))
+  list.push(...addIf(P.Liepard, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
   list.push(...addIf(P.Stoutland, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Snow'}, p))
   list.push(...addIf(P.Excadrill, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', other: p.user.raidRecord[1] >= 16}, p))
   list.push(...addIf(P.Seismitoad, {gate: CATCH_CHARM_DPPT, terrain: 'Bay', weather: 'Rain', other: user.researchCompleted >= 4}, p))
@@ -663,6 +672,8 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location?: Location) => {
   list.push(...addIf(Pokemon(P.Darmanitan, {form: 'zen'}), {gate: CATCH_CHARM_DPPT, terrain: 'Desert', weather: 'Fog'}, p))
   list.push(...addIf(P.Crustle, {gate: CATCH_CHARM_DPPT, terrain: 'Beach', weather: 'Sandstorm', other: p.user.raidRecord[1] >= 4}, p))
   list.push(...addIf(P.Scrafty, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
+  list.push(...addIf(P.Vanilluxe, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', weather: 'Snow'}, p))
+  list.push(...addIf(P.Braviary, {gate: CATCH_CHARM_DPPT, region: 'North America', terrain: 'Desert', weather: 'Windy', other: darkstone}, p))
 
   return {
     shinyMultipler: 1,
