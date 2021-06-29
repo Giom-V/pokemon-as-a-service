@@ -1,23 +1,21 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge } from './shared/badge';
+import { Badge } from './shared/badge2';
 import { getDayCareHistory } from './day-care';
-import { Users } from './db-types';
+import { HiddenItemDoc, Users } from './db-types';
 import { POKEDOLL, SHINY_CHARM, POKEDEX_QUESTS, PokedexQuest } from './shared/quests';
 import { genAdventureLog, ItemEntry } from './items';
 import { Globe } from './shared/locations-list';
 import { clear, readPokedex } from './adventure-log';
 import * as A from './adventure-log';
+import { salamander } from './salamander';
 
-const db = admin.firestore()
+const db = salamander(admin.firestore())
 require("firebase-functions/lib/logger/compat") // Log compat
 
-// export const create_user = functions.auth.user().onCreate(async (user) => {
-  // const userId = user.uid
-  // const email = user.email
-export const create_user = functions.https.onCall(async (_, context) => {
-  const userId = context.auth.uid
-  const email = context.auth.token.email
+export const create_user_auto = functions.auth.user().onCreate(async (user) => {
+  const userId = user.uid
+  const email = user.email
   if (!email || !email.includes('@google.com')) {
     console.error(`User ${userId} is trying to create an account with ${email}.`)
     // Bye
@@ -63,6 +61,7 @@ export const create_user = functions.https.onCall(async (_, context) => {
       union: false,
       disableRealtime: false,
       disableSyncTeams: false,
+      theme: 'default',
     },
     battleStadiumRecord: [0,0,0,0],
     raidRecord: [0,0,0,0],
@@ -86,11 +85,12 @@ export const settings = functions.https.onCall(async (data, context) => {
     flagPokedex2,
     flagSearch2,
     flagPicker3,
+    theme
   } = data
 
   const usersRef = db.collection('users').doc(userId);
   if (union !== undefined) {
-    const doc = await usersRef.get()
+    const doc = await usersRef.get<Users.Doc>()
     const {currentBadges, hiddenItemsFound} = doc.data()
     await usersRef.update({
       'settings.union': union,
@@ -161,13 +161,20 @@ export const settings = functions.https.onCall(async (data, context) => {
     return { html: 'ok' }
   }
 
+  if (theme !== undefined) {
+    await usersRef.update({
+      'settings.theme': theme
+    })
+    return { html: 'ok' }
+  }
+
   throw new functions.https.HttpsError('invalid-argument', 'That is not a valid setting');
 })
 
 export const npc = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
 
-  const doc = await db.collection('users').doc(userId).get()
+  const doc = await db.collection('users').doc(userId).get<Users.Doc>()
   if (!doc.exists) {
     // You can't delete a non-existent account
     throw new functions.https.HttpsError('failed-precondition', 'You cannot delete this account')
@@ -176,6 +183,7 @@ export const npc = functions.https.onCall(async (data, context) => {
   userData.ldap = ''
   await db.collection('users').doc(`npc-${userId}`).set(userData)
   await db.collection('users').doc(userId).delete()
+  // TODO: Clear GTS & Raids
   await admin.auth().deleteUser(userId)
 
   return {
@@ -186,12 +194,12 @@ export const npc = functions.https.onCall(async (data, context) => {
 export const user_dowsing = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
 
-  const doc = await db.collection('users').doc(userId).get()
+  const doc = await db.collection('users').doc(userId).get<Users.Doc>()
   const {hiddenItemsFound} = doc.data()
 
   const hiddenItems = await db.collection('hiddenItems')
     .where('active', '==', true)
-    .get()
+    .get<any>()
 
   const itemsFound = []
 
@@ -214,7 +222,7 @@ export const user_dowsing = functions.https.onCall(async (data, context) => {
 });
 
 function getBadgeNumber(badge: string): number {
-  const b = Badge.toBadge(badge)
+  const b = new Badge(badge)
   return b.id
 }
 
@@ -266,7 +274,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
     lost: new Set(),
   }
 
-  const userDoc = await db.collection('users').doc(userId).get()
+  const userDoc = await db.collection('users').doc(userId).get<Users.Doc>()
   if (!userDoc.exists || !userDoc.data()) {
     throw new functions.https.HttpsError('invalid-argument', 'This user does not exist')
   }
@@ -283,7 +291,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
   const releasedDoc = await db.collection('users').doc(userId)
     .collection('adventureLog')
     .doc('released')
-    .get()
+    .get<any>()
 
   if (releasedDoc.exists) {
     const releasedBadges = releasedDoc.data().releasedBadges
@@ -309,7 +317,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
     .doc(userId)
     .collection('adventureLog')
     .doc('itemHistory')
-    .get()
+    .get<any>()
 
   let itemsUsedArray;
   if (itemsUsed.exists && itemsUsed.data().upToDate) {
@@ -360,7 +368,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
   // Update user stats
   try {
     await db.runTransaction(async transaction => {
-      const user = await transaction.get(userDoc.ref)
+      const user = await transaction.get<Users.Doc>(userDoc.ref)
       const {ldap, hiddenItemsFound} = user.data()
       const getShinyCharm =
         kanto.length === 151 &&
@@ -470,9 +478,9 @@ interface NotificatonsClearParams {
 
 export const notifications_clear = functions.https.onCall(async (data: NotificatonsClearParams, context) => {
   const userId = context.auth.uid
-  const {index} = data
+  const {index} = data || {}
   if (index) {
-    const userDoc = await db.collection('users').doc(userId).get()
+    const userDoc = await db.collection('users').doc(userId).get<Users.Doc>()
     const {notifications} = userDoc.data()
     notifications.splice(index, 1)
 
