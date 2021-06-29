@@ -60,13 +60,14 @@ const lotteryPrizesMap: {[matches: number]: ItemId[]} = {
     'rarecandy',
   ],
   6: [
+    // 'strangesouvenir',
     'masterball',
   ]
 }
 
-const LOTTO_SIZE = 5 // Draw LOTTO_SIZE numbers
+const LOTTO_SIZE = 6 // Draw LOTTO_SIZE numbers
 const LOTTO_MAX = 9 // Numbers 1 - LOTTO_MAX
-const MAX_DRAWS = 30 // No more than 30 draws can be made
+const MAX_DRAWS = 50 // No more than MAX_DRAWS draws can be made
 
 function match(input, lotto) {
   // Match right-to-left
@@ -196,7 +197,6 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
       break;
     case 6:
       item = Utils.randomItem(lotteryPrizesMap['6'])
-      //grandPrizes++
       html += `${Sprite.img(Sprite.item(item))}<br>` +
         `Oh my goodness, all six digits matched! You've won the jackpot prize! You've won the ` +
           `<b>${ITEMS[item].label}</b>!`
@@ -223,7 +223,9 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
         ticket,
         draws,
         matches,
-        grandPrizes,
+        grandPrizes: matchCountMax === LOTTO_SIZE ?
+          FirebaseFirestore.FieldValue.increment(1) :
+          FirebaseFirestore.FieldValue.increment(0),
         sum
       })
     } else {
@@ -232,7 +234,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
         ticket,
         draws,
         matches,
-        grandPrizes,
+        grandPrizes: matchCountMax === LOTTO_SIZE ? 1 : 0,
         sum
       })
     }
