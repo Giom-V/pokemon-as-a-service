@@ -256,7 +256,7 @@ class MyQuests extends PolymerElement {
 
   generateQuestBadge(quest, complete) {
     const badge = document.createElement('img')
-    badge.src = Sprite.badge(quest.badge)
+    badge.src = Sprite.quest(quest.badge)
     badge.title = quest.title
     badge.alt = `Badge icon for quest ${quest.title}`
     badge.classList.add('badge')
