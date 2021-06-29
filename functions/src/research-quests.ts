@@ -149,22 +149,22 @@ const getNewResearch = (user: Users.Doc, activeResearch: {[researchId: string]: 
 
 interface ResearchGetParams {
   /**
-   * If true, deletes the research task at the given index, to be replaced.
+   * If true, deletes the research task with the given key, to be replaced.
    */
-  index?: number
+  key?: number
 }
 
 export const research_get = functions.https.onCall(async (data: ResearchGetParams, context) => {
   const userId = context.auth.uid
-  const {index} = data
+  const {key} = data || {}
   return await db.runTransaction(async t => {
     const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     const user = userDoc.data()
     let {researchCurrent} = user
     if (researchCurrent) {
-      if (index) {
+      if (key !== undefined) {
         // Delete this entry, then next the function will add a new task.
-        delete researchCurrent[Object.keys(researchCurrent)[index]]
+        delete researchCurrent[key]
       }
       // Keep giving quests to fill out their list right away
       while (Object.keys(researchCurrent).length < MAX_QUESTS) {
