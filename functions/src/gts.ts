@@ -495,6 +495,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       await transaction.update(merchantRef, {
         currentBadges: merchant.currentBadges,
         items: merchant.items,
+        gtsTraded: FirebaseFirestore.FieldValue.increment(1),
       })
 
       // Perform transactions to update the database
@@ -502,6 +503,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       await transaction.update(sellerRef, {
         currentBadges: seller.currentBadges,
         items: seller.items,
+        gtsTraded: FirebaseFirestore.FieldValue.increment(1),
       })
 
       // Update the GTS entry to mark as completed

@@ -1,6 +1,6 @@
 import { Type } from "./shared/pokemon/types"
 import { ItemId } from "./shared/type-item"
-import { WeatherType } from "./shared/locations-list"
+import { RegionType, WeatherType } from "./shared/locations-list"
 import { BadgeId } from "./shared/type-pokemon"
 import { Tier } from "./shared/battle-tiers"
 
@@ -115,6 +115,10 @@ export namespace Users {
        * Do not sync badges to Teams page.
        */
       disableSyncTeams: boolean
+      /**
+       * Theme value.
+       */
+      theme: 'light' | 'dark' | 'default'
     }
     /**
      * Record of current research tasks and their progress.
@@ -132,6 +136,10 @@ export namespace Users {
      * Count of trainers the player has traded with in prviate trades.
      */
     trainersTraded?: number
+    /**
+     * Count of trades made in the GTS.
+     */
+    gtsTraded?: number
     /**
      * Active notifications for player
      */
@@ -215,6 +223,29 @@ export namespace RadioQuiz {
   export interface Doc {
     correct: number
     wrong: number
+  }
+}
+
+export namespace Swarm {
+  export type Doc = {
+    /**
+     * Collection of votes per-region.
+     */
+    [region in RegionType]: {
+      /**
+       * Key-value pair of votes to count of votes.
+       */
+      votes: {
+        /**
+         * Number of votes
+         */
+        [badge in BadgeId]?: number
+      }
+      /**
+       * Users who have voted in this cycle for this region.
+       */
+      users: string[]
+    }
   }
 }
 
