@@ -35,7 +35,7 @@ export interface Availability {
 const friendshipList: BadgeId[] = [
   P.Golbat, P.Chansey, P.Eevee, P.Pichu, P.Cleffa, P.Igglybuff, P.Togepi,
   P.Azurill, P.Budew, P.Chingling, P.Munchlax, P.Buneary, P.Riolu,
-  P.Swadloon,
+  P.Woobat, P.Swadloon,
 ]
 
 const friendshipPokemon: EvolutionMap = {
@@ -112,6 +112,9 @@ const friendshipPokemon: EvolutionMap = {
   },
   [P.Munchlax]: {
     badge: P.Snorlax,
+  },
+  [P.Woobat]: {
+    badge: P.Swoobat,
   },
   [P.Swadloon]: {
     badge: P.Leavanny,

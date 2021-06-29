@@ -121,6 +121,24 @@ function pinchBerry(stat: Stat, name: string) {
   }
 }
 
+function removeStatus(msg: string) {
+  const log = newLog()
+  return (caster: Pokemon) => {
+    if (caster.currentHp <= 0) return log
+    if (caster.status && caster.status.name) { // Any status condition
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      if (caster.status.onDeactivation) {
+        caster.status.onDeactivation(caster)
+      }
+      caster.status = undefined
+      removeCondition(caster, 'PoisonBad')
+      log.add(`${caster.species} ${msg}`)
+    }
+    return log
+  }
+}
+
 export const Inventory: Inventory = {
   /* TYPE-BOOSTING ITEMS */
   blackbelt: {
@@ -624,22 +642,7 @@ export const Inventory: Inventory = {
   },
   lum: {
     name: 'Lum Berry',
-    onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.status && caster.status.name) { // Any status condition
-        caster.heldItemConsumed = true
-        caster.heldItemTotallyConsumed = true
-        if (caster.status.onDeactivation) {
-          caster.status.onDeactivation(caster)
-        }
-        caster.status = undefined
-        removeCondition(caster, 'PoisonBad') // Remove toxic if applicable.
-        return {
-          msg: [`${caster.species} ate a Lum Berry. It recovered.`]
-        }
-      }
-      return { msg: [] }
-    },
+    onTurnEnd: removeStatus('ate a Lum Berry. It recovered.'),
     onBattleStart: nop,
     onCasterMove: nop,
     onTargetMove: nop,
@@ -1039,84 +1042,35 @@ export const Inventory: Inventory = {
   },
   pewtercrunchies: {
     name: 'Pewter Crunchies',
-    onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.status && caster.status.name) { // Any status condition
-        caster.heldItemConsumed = true
-        caster.heldItemTotallyConsumed = true
-        if (caster.status.onDeactivation) {
-          caster.status.onDeactivation(caster)
-        }
-        caster.status = undefined
-        return {
-          msg: [`${caster.species} ate Pewter Crunchies. It recovered.`]
-        }
-      }
-      return { msg: [] }
-    },
+    onTurnEnd: removeStatus('ate Pewter Crunchies. It recovered.'),
     onBattleStart: nop,
     onCasterMove: nop,
     onTargetMove: nop,
   },
   ragecandybar: {
     name: 'Rage Candy Bar',
-    onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.status && caster.status.name) { // Any status condition
-        caster.heldItemConsumed = true
-        caster.heldItemTotallyConsumed = true
-        if (caster.status.onDeactivation) {
-          caster.status.onDeactivation(caster)
-        }
-        caster.status = undefined
-        return {
-          msg: [`${caster.species} ate a Rage Candy Bar. It recovered.`]
-        }
-      }
-      return { msg: [] }
-    },
+    onTurnEnd: removeStatus('ate a Rage Candy Bar. It recovered.'),
     onBattleStart: nop,
     onCasterMove: nop,
     onTargetMove: nop,
   },
   lavacookie: {
     name: 'Lava Cookie',
-    onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.status && caster.status.name) { // Any status condition
-        caster.heldItemConsumed = true
-        caster.heldItemTotallyConsumed = true
-        if (caster.status.onDeactivation) {
-          caster.status.onDeactivation(caster)
-        }
-        caster.status = undefined
-        return {
-          msg: [`${caster.species} ate a Lava Cookie. It recovered.`]
-        }
-      }
-      return { msg: [] }
-    },
+    onTurnEnd: removeStatus('ate a Lava Cookie. It recovered.'),
     onBattleStart: nop,
     onCasterMove: nop,
     onTargetMove: nop,
   },
   oldgateau: {
     name: 'Old Gateau',
-    onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.status && caster.status.name) { // Any status condition
-        caster.heldItemConsumed = true
-        caster.heldItemTotallyConsumed = true
-        if (caster.status.onDeactivation) {
-          caster.status.onDeactivation(caster)
-        }
-        caster.status = undefined
-        return {
-          msg: [`${caster.species} ate an Old Gateau. It recovered.`]
-        }
-      }
-      return { msg: [] }
-    },
+    onTurnEnd: removeStatus(`ate an Old Gateau. It recovered.`),
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+  },
+  casteliacone: {
+    name: 'Castelia Cone',
+    onTurnEnd: removeStatus(`ate a Castelia Cone. It recovered.`),
     onBattleStart: nop,
     onCasterMove: nop,
     onTargetMove: nop,
