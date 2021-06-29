@@ -324,7 +324,7 @@ class BattleRaids extends PolymerElement {
         <div id="joined-raids">
           <template is="dom-if" if="[[joinedRaids]]">
             <h3>Joined raids</h3>
-            <paper-button on-tap="clear" id="raid-clear">Clear joined raids list</paper-button>
+            <paper-button on-tap="clear" id="raid-clear">Clear all raids</paper-button>
             <ul id="joined-raids-list">
               <template is="dom-repeat" items="[[joinedRaids]]">
                 <li>
@@ -338,6 +338,7 @@ class BattleRaids extends PolymerElement {
                   {{item.rating}} ☆
                   &nbsp;-&nbsp;
                   {{item.reason}}
+                  <paper-button on-tap="clear" data-id$="{{item.id}}">Remove</paper-button>
                 </li>
               </template>
             </ul>
@@ -465,7 +466,7 @@ class BattleRaids extends PolymerElement {
               </template>
             </td>
             <td>
-              <small class='uppercase'>{{item.ldap}}@</small> -
+              <small class='uppercase'>{{item.ldap}}@</small>
             </td>
             <td>
               <sprite-pokemon badge="{{item.species}}"></sprite-pokemon>
@@ -475,7 +476,6 @@ class BattleRaids extends PolymerElement {
                 <sprite-item item="{{item.item}}"></sprite-item>
               </template>
             </td>
-            <br>
             </tr>
           </template>
         </table>
@@ -735,24 +735,85 @@ class BattleRaids extends PolymerElement {
     }
   }
 
+  // TODO: Migrate to a more regular `raid-bosses` shared function for the list
+  getRaidBoss(rating) {
+    const allBosses = [...RB.standardBosses[rating]]
+    if (rating >= 1 && rating <= 3) {
+      Object.entries(RB.regionBoss).forEach(list => {
+        list.forEach(l => {
+          if (!Array.isArray(l)) return
+          allBosses.push(...l)
+        })
+      })
+    }
+    if (rating === 3 || rating === 4) {
+      Object.entries(RB.forecastBoss).forEach(list => {
+        list.forEach(l => {
+          if (!Array.isArray(l)) return
+          allBosses.push(...l)
+        })
+      })
+    }
+    if (rating >= 2 && rating <= 4) {
+      Object.entries(RB.terrainBoss).forEach(list => {
+        list.forEach(l => {
+          if (!Array.isArray(l)) return
+          allBosses.push(...l)
+        })
+      })
+    }
+    if (rating <= 2) {
+      allBosses.push(...RB.timeBoss['Day'], ...RB.timeBoss.Night)
+    }
+  
+    if (!allBosses || !allBosses.length) {
+      console.error(`Error trying to get bosses for a ${rating}-star raid`)
+      return {
+        species: 'potw-129'
+      }
+    }
+
+    return allBosses
+  }
+
   raidWish() {
     document.getElementById('raid-dialog').open()
-    document.getElementById('raid-dialog-details').innerHTML =
-      `Use wishing piece?`
-    document.getElementById('raid-dialog-details').innerHTML =
-      `Do you want to change the encounter with a wishing piece?
-      <img src="${Sprite.item('wishingpiece')}" /><br><br>
-      This will mark all players
-      as unready and they may not be aware of this change.`
+    if (this.willPity) {
+      // Pity dialog
+      const validRaids = this.getRaidBoss(this.rating)
+      console.log(validRaids)
+      document.getElementById('raid-dialog-details').innerHTML =
+        `You have been wishing a lot. Your wish should come true.<br>
+          <select id="raid-dialog-pity-select">
+          ${validRaids.map(b => 
+            `<option value="${b.species}">${new Badge(b.species).toLabel()}</option>`)
+            .join('')}
+          </select>
+          <br>
+          This will mark all players
+          as unready and they may not be aware of this change.
+        `
+    } else {
+      // Standard dialog
+      document.getElementById('raid-dialog-details').innerHTML =
+        `Do you want to change the encounter with a wishing piece?
+        <img src="${Sprite.item('wishingpiece')}" /><br><br>
+        This will mark all players
+        as unready and they may not be aware of this change.`
+    }
     document.getElementById('raid-dialog-button').onclick = async _ => {
       const raidWish = this.$.join.querySelector('#raid-wish')
       try {
         raidWish.disabled = true
         document.getElementById('raid-dialog').close()
-        await firebase.functions().httpsCallable('raid_wish')({
+        const res = await firebase.functions().httpsCallable('raid_wish')({
           raidId: this.raidId,
+          wishForBoss: this.willPity ?
+            document.getElementById('raid-dialog-pity-select').value :
+            undefined
         })
         this.bossSprite = '' // Reset image
+        this.willPity = res.data.willPity
         raidWish.disabled = false
       } catch (e) {
         raidWish.disabled = false
@@ -762,11 +823,17 @@ class BattleRaids extends PolymerElement {
     }
   }
 
-  async clear() {
-    const clearBtn = this.$['joined-raids'].querySelector('#raid-clear')
+  async clear(ev) {
+    const clearBtn = ev.target
+    const params = (() => {
+      if (ev.target.dataset.id !== undefined) {
+        return {id: ev.target.dataset.id}
+      }
+      return {}
+    })()
     try {
       clearBtn.disabled = true
-      await firebase.functions().httpsCallable('raid_active_clear')()
+      await firebase.functions().httpsCallable('raid_active_clear')(params)
     } catch (e) {}
     finally {
       clearBtn.disabled = false

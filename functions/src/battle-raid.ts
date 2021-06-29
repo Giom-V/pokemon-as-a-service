@@ -321,11 +321,11 @@ interface RaidWishParams {
   /**
    * The boss you wish for. You must be pityable and this must be a valid boss.
    */
-  boss?: BadgeId
+  wishForBoss?: BadgeId
 }
 exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context) => {
   const userId = context.auth.uid
-  const {raidId, boss} = data
+  const {raidId, wishForBoss} = data
   const raidRef = db.collection('raids').doc(raidId)
   const ref = db.collection('users').doc(userId)
   // Check user wishing pieces and update
@@ -363,6 +363,9 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
     let willPity = false
     if (raid.wishes > getPityCount(user.data() as Users.Doc)) {
       console.info('Bad luck buddy')
+      if (wishForBoss) {
+        console.info(`You really want to get a ${wishForBoss}`)
+      }
       willPity = true
     }
 
@@ -413,7 +416,7 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
       while (nextBoss.species === boss) {
         // We may pity the player and let them pick.
         // The UI to do this may come later.
-        nextBoss = getRaidBoss(raid.rating, location, user.data().hiddenItemsFound, questArgs, willPity ? boss : undefined)
+        nextBoss = getRaidBoss(raid.rating, location, user.data().hiddenItemsFound, questArgs, willPity ? wishForBoss : undefined)
       }
       return nextBoss
     })()
@@ -1526,7 +1529,7 @@ interface RaidActiveClearParams {
  */
 export const raid_active_clear = functions.https.onCall(async (data: RaidActiveClearParams, context) => {
   const userId = context.auth.uid
-  const {id} = data
+  const {id} = data || {}
   if (id) {
     await db.runTransaction(async t => {
       const userRef = db.collection('users').doc(userId)
