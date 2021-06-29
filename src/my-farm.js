@@ -213,6 +213,7 @@ class MyFarm extends PolymerElement {
           button.disabled = false
         }
       }
+      this.$['items'].reset()
     }
     button.disabled = false
   }
