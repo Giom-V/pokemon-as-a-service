@@ -72,7 +72,7 @@ class SalamanderCollection {
   }
 
   async get<T>() {
-    const snapshot = await this.collection.get()
+    const snapshot = await this.query.get()
     const clone = {...snapshot,
       docs: [] as SalamanderQuery<T>[],
       forEach: (callback: ForEach<T>) => {}
@@ -115,6 +115,11 @@ export class SalamanderRef {
   async get<T>(): Promise<SalamanderSnapshot<T>> {
     const doc = await this.ref.get()
     return new SalamanderSnapshot(doc)
+  }
+
+  async delete(): Promise<SalamanderRef> {
+    await this.ref.delete()
+    return this
   }
 
   async set<T>(data: T): Promise<unknown> {
@@ -220,7 +225,7 @@ export class SalamanderSnapshot<T> {
   }
 
   get exists() {
-    return this.exists
+    return this.snapshot.exists
   }
 
   get ref() {
