@@ -7,7 +7,7 @@ export type RegionType = 'North America' | 'South America' | 'North Europe' |
   'Australia / New Zealand'
 
 export type WeatherType = 'Rain' | 'Thunderstorm' | 'Cloudy' | 'Sunny' | 'Heat Wave' |
-  'Snow' | 'Diamond Dust' | 'Sandstorm' | 'Fog'
+  'Snow' | 'Diamond Dust' | 'Sandstorm' | 'Fog' | 'Windy'
 
 export interface Location {
   label: string
@@ -928,10 +928,10 @@ export const Globe: {[locId: string]: Location} = {
   'US-BLD': {
     label:"Boulder", region:"North America", terrain:"Mountain", magneticField: true,
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver',
-    weatherSpring:{"Rain":0.1,"Thunderstorm":0.1,"Snow":0.075,"Fog":0.05},
-    weatherSummer:{"Rain":0.1,"Heat Wave":0.2,"Thunderstorm":0.1,"Fog":0.05,Snow:0.03},
-    weatherAutumn:{"Fog":0.05,"Thunderstorm":0.1,"Rain":0.1,"Snow":0.1,"Cloudy":0.05},
-    weatherWinter:{"Thunderstorm":0.05,"Snow":0.275,"Cloudy":0.3,"Rain":0.01,"Diamond Dust":0.01},
+    weatherSpring:{"Rain":0.1,"Thunderstorm":0.1,"Snow":0.075,"Fog":0.05, Windy: 0.05},
+    weatherSummer:{"Rain":0.1,"Heat Wave":0.2,"Thunderstorm":0.1,"Fog":0.05,Snow:0.03, Windy: 0.05},
+    weatherAutumn:{"Fog":0.05,"Thunderstorm":0.1,"Rain":0.1,"Snow":0.1,"Cloudy":0.05, Windy: 0.05},
+    weatherWinter:{"Thunderstorm":0.05,"Snow":0.275,"Cloudy":0.3,"Rain":0.01,"Diamond Dust":0.01, Windy: 0.05},
   },
   'US-BNA': {
     label:"Nashville", region:"North America", terrain:"Rural",

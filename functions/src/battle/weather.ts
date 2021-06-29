@@ -18,7 +18,7 @@ type WeathersMapType = {[weather in WeatherType]: WeatherEvent}
 
 export const Weathers: WeathersMapType = {
   Cloudy: {
-    name: 'Weather',
+    name: 'Cloudy',
     turnsActive: 0,
     weatherBall: 'Normal',
     onActivation: nop,
@@ -27,7 +27,7 @@ export const Weathers: WeathersMapType = {
     onTurnEnd: nop,
   },
   Sunny: {
-    name: 'Weather',
+    name: 'Sunny',
     turnsActive: 0,
     weatherBall: 'Normal',
     onActivation: nop,
@@ -209,7 +209,17 @@ export const Weathers: WeathersMapType = {
       move.accuracy *= 0.6 // Lower accuracy
       return {msg:[]}
     }
-  }
+  },
+  // FIXME: Add effect eventually
+  Windy: {
+    name: 'Windy',
+    turnsActive: 0,
+    weatherBall: 'Normal',
+    onActivation: nop,
+    onDeactivation: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+  },
 }
 
 export interface TerrainEvent {
