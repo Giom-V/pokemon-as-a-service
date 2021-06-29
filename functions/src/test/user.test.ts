@@ -17,6 +17,7 @@ const user: Users.Doc = {
     disableSyncTeams: false,
     pokeindex: false,
     union: false,
+    theme: 'default',
   },
   strikes: 0,
 }

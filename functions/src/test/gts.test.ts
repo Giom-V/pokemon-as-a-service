@@ -29,7 +29,7 @@ test('Evolutions map', t => {
 
 test('Verify trainer data', t => {
   const trainer1 = {
-    currentBadges: ['potw-001-var1'],
+    currentBadges: ['potw-001'],
     items: {
       pokeball: 1,
       greatball: 0,
