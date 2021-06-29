@@ -148,11 +148,13 @@ class TrainerCard extends PolymerElement {
             Use Dialog-based pickers for items and Pokémon (Alpha)
           </paper-toggle-button>
 
-          <paper-toggle-button id="flag-darktheme">
-            Enable Dark Theme
-          </paper-toggle-button>
-          <br>
-          <em>Note: This only activates the theme for this browser</em>
+          <paper-dropdown-menu id="flag-theme" label="Theme">
+            <paper-listbox slot="dropdown-content" id="theme-lb">
+              <paper-item data-value="default">Browser Default</paper-item>
+              <paper-item data-value="light">Light Theme</paper-item>
+              <paper-item data-value="dark">Dark Theme</paper-item>
+            </paper-listbox>
+          </paper-dropdown-menu>
         </p>
       </div>
 
@@ -250,9 +252,8 @@ class TrainerCard extends PolymerElement {
       this.$['flag-picker3'].checked = this.settings.flagPicker3
     }
 
-    if (localStorage.getItem('darktheme') === 'true' ||
-        localStorage.getItem('darktheme') === true) {
-      this.$['flag-darktheme'].checked = true
+    if (this.settings.theme) {
+      this.$['flag-theme'].value = this.settings.theme
     }
 
     if (this.settings.trainerClass) {
@@ -398,10 +399,27 @@ class TrainerCard extends PolymerElement {
       }
     }
 
-    this.$['flag-darktheme'].onclick = async () => {
-      localStorage.setItem('darktheme', this.$['flag-darktheme'].checked)
-      setDarkMode(this.$['flag-darktheme'].checked)
-    }
+    this.$['theme-lb'].addEventListener('tap', async () => {
+      const themeValue = this.$['theme-lb'].selectedItem.dataset.value
+      try {
+        await firebase.functions().httpsCallable('settings')({
+          theme: themeValue,
+        })
+      } catch (e) {
+        console.error('Error')
+      } finally {
+        if (themeValue === 'dark' || window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          localStorage.setItem('darktheme', true)
+          setDarkMode(true)
+        } else if (themeValue === 'light' || window.matchMedia('(prefers-color-scheme: light)').matches) {
+          localStorage.setItem('darktheme', false)
+          setDarkMode(false)
+        } else {
+          localStorage.setItem('darktheme', window.matchMedia('(prefers-color-scheme: dark)').matches)
+          setDarkMode(window.matchMedia('(prefers-color-scheme: dark)').matches)
+        }
+      }
+    })
 
     this.$['al-battlebox'].onclick = async () => {
       this.$['al-battlebox'].disabled = true
