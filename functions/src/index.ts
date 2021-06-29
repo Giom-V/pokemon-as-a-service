@@ -69,6 +69,7 @@ exports.hatch = pokemon.hatch
 exports.shiny_metadata = pokemon.shiny_metadata
 exports.throw = pokemon.throw
 exports.release = pokemon.release
+export const swarm_vote = pokemon.swarm_vote
 
 const daycare = require('./day-care')
 exports.daycare = daycare.daycare
@@ -77,7 +78,7 @@ const assistant = require('./assistant')
 exports.assistantFulfillment = assistant.fulfillment
 
 import * as users from './users'
-exports.create_user = users.create_user
+exports.create_user_auto = users.create_user_auto
 exports.settings = users.settings
 exports.npc = users.npc
 exports.user_dowsing = users.user_dowsing

@@ -10,7 +10,7 @@ import * as Pkmn from './shared/pokemon'
 import { randomItem } from './utils';
 import * as P from './shared/type-pokemon'
 import { ItemId } from './shared/type-item';
-import { UserDoc } from './db-types';
+import { UserDoc, Users } from './db-types';
 import { MoveId } from './shared/type-move';
 import { hasItem } from './users.utils';
 
@@ -492,7 +492,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   if (typeof heldItem === 'string') heldItem = [heldItem]
   if (heldItem) {
     heldItem.forEach(item => {
-      if (!hasItem(user, item)) {
+      if (!hasItem(user as Users.Doc, item)) {
         throw new functions.https.HttpsError('not-found', `You do not have that item ${item}.`)
       }
     })
