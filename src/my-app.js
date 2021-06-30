@@ -540,6 +540,7 @@ class MyApp extends PolymerElement {
       Snow: 'ac-unit', // place:
       Sunny: 'wb-sunny', // image:
       Thunderstorm: 'flash-on', // image:
+      Windy: 'reply-all', // icons:
     }
     this.$.location.icon = `my-icons:${forecastIconMap[forecast]}`
 
