@@ -11,11 +11,28 @@ class SpritePokemon extends PolymerElement {
           display: inline-block;
         }
 
+        :host(.completed-boss) img {
+          width: 120px;
+          height: 120px;
+          cursor: initial;
+        }
+
+        :host(.classified) img {
+          filter: contrast(0);
+          opacity: 1;
+          cursor: initial;
+          width: 120px;
+          height: 120px;
+          image-rendering: pixelated;
+          background-image: none !important;
+        }
+
         img {
           display: block;
           width: 40px;
           height: 40px;
           cursor: pointer;
+          background-size: contain;
         }
 
         img.var0 {

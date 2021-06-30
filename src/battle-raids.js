@@ -167,8 +167,8 @@ class BattleRaids extends PolymerElement {
           filter: contrast(0);
         }
 
-        #match-spoiler, #match-prize {
-          opacity: 0;
+        #match-prize {
+          margin-left: 24px;
         }
 
         .battler {
@@ -183,8 +183,13 @@ class BattleRaids extends PolymerElement {
 
         #match-spoiler,
         #match-prize {
+          opacity: 0;
           transition-delay: 3s;
           transition-duration: 0.5s;
+        }
+
+        #match-prize, #match-boss {
+          display: inline-block;
         }
 
         :host(.completed) .completed-boss {
@@ -387,7 +392,8 @@ class BattleRaids extends PolymerElement {
       </template>
 
       <div class="card" id="join">
-        <img class="classified" src="{{bossSprite}}" /><br>
+        <sprite-pokemon class="classified" badge="{{boss}}"></sprite-pokemon>
+        <br>
         <small>{{stars}} &emsp; &emsp; <b>Type</b>: {{types}}</small><br>
         <small>
           You are in <b>{{location}}</b>. The weather is <b>{{weather}}</b>.
@@ -514,13 +520,13 @@ class BattleRaids extends PolymerElement {
       <div class="card" id="results">
         <h1>Match Results</h1>
         <div id="match-spoiler"></div>
-        <div id="match-prize"></div>
-        <div>
+        <div id="match-boss">
           <template is="dom-if" if="{{bossHp}}">
             <hp-bar hp="{{bossHp}}" width="120" class="secret"></hp-bar><br>
           </template>
-          <img class="completed-boss" src="{{bossSprite}}" />
+          <sprite-pokemon class="completed-boss" badge="{{boss}}"></sprite-pokemon>
         </div>
+        <div id="match-prize"></div>
 
         <br><br>
         <div id="results-table">
@@ -966,11 +972,11 @@ class BattleRaids extends PolymerElement {
           const myPrizes = data.prizes[firebase.auth().getUid()]
             .map(prize => {
               if(ITEMS[prize]) {
-                return ITEMS[prize].label
+                return `<sprite-item item="${prize}"></sprite-item>${ITEMS[prize].label}`
               }
               return prize
             })
-            .join(', ')
+            .join('<br>')
           if (myPrizes.includes('Prize allocation failed')) {
             const claimButton = document.createElement('paper-button')
             claimButton.raised = true
@@ -981,7 +987,7 @@ class BattleRaids extends PolymerElement {
             this.$['match-prize'].innerHTML = ''
             this.$['match-prize'].appendChild(claimButton)
           } else {
-            this.$['match-prize'].innerHTML = `Prizes: <strong>${myPrizes}</strong>`
+            this.$['match-prize'].innerHTML = `<strong>You Won</strong><br>${myPrizes}`
           }
         } else {
           this.$['match-prize'].innerHTML = ''
