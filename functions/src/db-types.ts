@@ -227,25 +227,23 @@ export namespace RadioQuiz {
 }
 
 export namespace Swarm {
-  export type Doc = {
+  /**
+    * Collection of votes.
+    */
+  export type Doc = {   
     /**
-     * Collection of votes per-region.
+     * Key-value pair of votes to count of votes.
      */
-    [region in RegionType]: {
+    votes: {
       /**
-       * Key-value pair of votes to count of votes.
+       * Number of votes
        */
-      votes: {
-        /**
-         * Number of votes
-         */
-        [badge in BadgeId]?: number
-      }
-      /**
-       * Users who have voted in this cycle for this region.
-       */
-      users: string[]
+      [badge in BadgeId]?: number
     }
+    /**
+     * Users who have voted in this cycle for this region.
+     */
+    users: string[]
   }
 }
 
