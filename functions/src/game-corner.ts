@@ -14,6 +14,7 @@ import * as RQ from './shared/radio-quiz'
 import { salamander } from './salamander'
 
 const db = salamander(admin.firestore())
+const FieldValue = admin.firestore.FieldValue
 const Utils = require('./utils')
 
 // All of thse are items
@@ -224,8 +225,8 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
         draws,
         matches,
         grandPrizes: matchCountMax === LOTTO_SIZE ?
-          FirebaseFirestore.FieldValue.increment(1) :
-          FirebaseFirestore.FieldValue.increment(0),
+          FieldValue.increment(1) :
+          FieldValue.increment(0),
         sum
       })
     } else {
