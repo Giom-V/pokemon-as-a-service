@@ -76,7 +76,7 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
   })
   
   const simpleBoss = (() => {
-    if (desiredBoss) {
+    if (desiredBoss && filterBosses.find(b => b.species === desiredBoss)) {
       return {species: desiredBoss}
     }
     return randomItem(filterBosses) as RaidBoss
