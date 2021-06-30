@@ -18,18 +18,6 @@ import * as P from './shared/type-pokemon'
 
 import spacetime from 'spacetime'
 
-export const Swarms: {[region in RegionType]: BadgeId} = {
-  'Africa / Middle East': P.Caterpie,
-  'Asia': P.Caterpie,
-  'Australia / New Zealand': P.Caterpie,
-  'Mediterranean': P.Caterpie,
-  'North America': P.Caterpie,
-  "North Europe": P.Caterpie,
-  "Pacific Islands": P.Caterpie,
-  "South America": P.Caterpie,
-}
-
-
 function fromDatabase(gift: ItemId) {
   return [
     ...fromRegion(kanto, gift),
@@ -330,10 +318,10 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location?: Location) => {
   list.push(...addIf(P.Elgyem, {gate: CATCH_CHARM_DPPT, other: p.location.label === 'Chandler'}, p))
 
   // Swarms
-  if (false) {
-    const swarmPokemon = Swarms[location.region]
-    list.push(...addIf(swarmPokemon, {count: 8}, p))
-  }
+  // if (false) {
+  //   const swarmPokemon = Swarms[location.region]
+  //   list.push(...addIf(swarmPokemon, {count: 8}, p))
+  // }
 
   return {
     shinyMultipler: 1,

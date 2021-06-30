@@ -159,6 +159,17 @@ class PokeEncounters extends PolymerElement {
         <div id="encounter-response-msg" class="hidden">
         </div>
       </div>
+
+      <collapsible-card>
+        <span slot="title">Swarm Votes</span>
+        <p>
+          Wild Pokémon may appear in large swarms all at once depending on
+          which region you are in. What Pokémon do you want to see swarm?
+          You can vote once below in each swarm cycle.
+        </p>
+        <pokemon-datalist id="swarm-pick" filter="common"></pokemon-datalist>
+        <paper-button raised on-tap="swarmVote">Cast Vote</paper-button>
+      </collapsible-card>
     `;
   }
 
@@ -262,6 +273,21 @@ class PokeEncounters extends PolymerElement {
       console.error(err)
       this.$['encounter-response'].innerHTML = err.message
     })
+  }
+
+  async swarmVote(ev) {
+    const {target} = ev
+    target.disabled = true
+    try {
+      await firebase.functions().httpsCallable('swarm_vote')({
+        species: this.$['swarm-pick'].value
+      })
+      alert('Thanks for voting!')
+    } catch (e) {
+      alert(`Error casting vote: ${e}`)
+    } finally {
+      target.disabled = false
+    }
   }
 
   async ready() {

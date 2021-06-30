@@ -14,7 +14,7 @@ import {Badge} from './shared/badge2.js';
 import * as Pkmn from './shared/pokemon'
 
 /**
- * A component that lets one select and compose a Pokemon.
+ * A component that lets one select and compose a Pokémon.
  */
 class PokemonDatalist extends PolymerElement {
   static get template() {
@@ -31,9 +31,25 @@ class PokemonDatalist extends PolymerElement {
     `;
   }
 
+  static get properties() {
+    return {
+      filter: {
+        type: String
+      }
+    }
+  }
+
   _createAvailablePokemonList() {
     const listobj = []
-    Object.entries(Pkmn.datastore).forEach(([id, data]) => {
+    const entries = (() => {
+      const allEntries = Object.entries(Pkmn.datastore)
+      if (this.filter === 'common') {
+        // Pick those who release for a Poké Ball (with some exceptions).
+        return allEntries.filter(x => x[1].release === undefined)
+      }
+      return allEntries
+    })()
+    entries.forEach(([id, data]) => {
       const badge = new Badge(id)
       this.map[badge.toLabel()] = id
       listobj.push({
@@ -41,12 +57,14 @@ class PokemonDatalist extends PolymerElement {
         label: badge.toLabel()
       })
 
-      badge.shiny = true
-      this.map[badge.toLabel()] = badge.toString()
-      listobj.push({
-        id: badge.toString(),
-        label: badge.toLabel()
-      })
+      if (this.filter === undefined) {
+        badge.shiny = true
+        this.map[badge.toLabel()] = badge.toString()
+        listobj.push({
+          id: badge.toString(),
+          label: badge.toLabel()
+        })
+      }
     })
     return listobj
   }

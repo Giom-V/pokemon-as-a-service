@@ -3,7 +3,7 @@ import * as admin from 'firebase-admin'
 import { Badge } from './shared/badge2';
 import * as Utils from './utils';
 import * as Sprite from './shared/sprites';
-import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, deduplicate, Swarms } from './encounter'
+import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, deduplicate } from './encounter'
 import { ReleasedDoc, Swarm, Users } from './db-types';
 import { gameConfigLoad } from './game-config';
 import { SHINY_LIST } from './shared/shiny';
@@ -157,8 +157,8 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       const shiny = SHINY_RATE(hiddenItemsFound) *
         // Diamond Dust special encounters
         (location && location.forecast === 'Diamond Dust' ? 3 : 1) *
-        encounter.shinyMultipler * // Some balls may have a higher shiny rate
-        (Swarms[location.region] === selectedPokemon ? 1.5 : 1) // Swarms are slightly improved.
+        encounter.shinyMultipler * 1// Some balls may have a higher shiny rate
+        // (Swarms[location.region] === selectedPokemon ? 1.5 : 1) // Swarms are slightly improved.
   
       const badge = new Badge(selectedPokemon)
       if (SHINY_LIST.includes(selectedPokemon) && Math.random() < shiny) {
@@ -452,49 +452,52 @@ exports.release = functions.https.onCall(async (data, context) => {
   }
 })
 
-type SwarmVoteParams = {
-  [region in RegionType]: BadgeId;
+interface SwarmVoteParams {
+  species: BadgeId
 };
 
-// TODO: Make this less complex -- people vote once and then regions
-// are determined after.
 export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, context) => {
-  // You can only vote once-per-region.
   const {uid} = context.auth
+  const {species} = data
+  // You can only vote cycle.
   // Reset fortnightly?
   // Votes will then get placed into `Swarms` structure.
   // Pass via location_list to client.
-  // Make it a `shared` data structure eventually?
   const ref = db.collection('test').doc('swarm')
   return await db.runTransaction(async t => {
     const swarmCurrentDoc = await t.get<Swarm.Doc>(ref._raw)
-    const swarmCurrent = swarmCurrentDoc.data()
-    // Layout has region-votes and region-voters.
-    const votes = Object.entries(data)
-    votes.forEach(([region, badge]: [RegionType, BadgeId]) => {
-      if (swarmCurrent[region].users.includes(uid)) return // Skip
-      if (Pkmn.get(badge) === undefined) {
-        throw new functions.https.HttpsError('not-found',
-          `${badge} is not a real thing.`)
-      }
-      if (Object.values(Globe).findIndex(l => l.region === region) === -1) {
-        throw new functions.https.HttpsError('not-found',
-          `${region} is not a valid region.`)
-      }
-      if (!(region in swarmCurrent)) {
-        swarmCurrent[region] = {
-          votes: {},
+    const swarmCurrent = (() => {
+      const data = swarmCurrentDoc.data()
+      if (data === undefined) {
+        return {
           users: [],
+          votes: {}
         }
       }
-      if (badge in swarmCurrent[region].votes) {
-        swarmCurrent[region].votes[badge]++
-      } else {
-        swarmCurrent[region].votes[badge] = 1
-      }
-    })
+      return data
+    })()
+    // Layout has region-votes and region-voters.
+    if (swarmCurrent.users.includes(uid)) {
+      throw new functions.https.HttpsError('already-exists',
+        'You already voted this cycle.')
+    }
+    if (Pkmn.get(species) === undefined) {
+      throw new functions.https.HttpsError('not-found',
+        `${species} is not a real thing.`)
+    }
+    if (species in swarmCurrent.votes) {
+      swarmCurrent.votes[species]++
+    } else {
+      swarmCurrent.votes[species] = 1
+    }
 
-    await t.update<Swarm.Doc>(ref._raw, swarmCurrent)
+    swarmCurrent.users.push(uid)
+
+    if (swarmCurrentDoc.exists) {
+      await t.update<Swarm.Doc>(ref._raw, swarmCurrent)
+    } else {
+      await t.set<Swarm.Doc>(ref._raw, swarmCurrent)
+    }
 
     return {
       data,
