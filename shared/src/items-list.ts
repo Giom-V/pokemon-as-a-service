@@ -177,12 +177,17 @@ const ITEMS_TREASURE: ItemList = {
   tinymushroom: Treasure({
     label: 'Tiny Mushroom',
     description: 'A small fungus that is highly sought after by collectors',
-    sell: 6,
+    sell: 5,
   }),
   bigmushroom: Treasure({
     label: 'Big Mushroom',
     description: 'A large fungus that is highly sought after by collectors',
     sell: 10,
+  }),
+  balmmushroom: Treasure({
+    label: 'Star Piece',
+    description: 'A golden mushroom that smells unusally good. It is highly sought after.',
+    sell: 15,
   }),
   nugget: Treasure({
     label: 'Nugget',
@@ -1111,6 +1116,19 @@ const ITEMS_BATTLE: ItemList = {
   stoneplate: HELD_TYPE_ITEM('Stone Plate', 'Rock', 0),
   toxicplate: HELD_TYPE_ITEM('Toxic Plate', 'Poison', 0),
   zapplate: HELD_TYPE_ITEM('Zap Plate', 'Electric', 0),
+  // Gen 5
+  airballoon: {
+    label: 'Air Balloon', category: 'battle',
+    description: 'A colorful balloon that lets the holder fly above the battle.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  bindingband: {
+    label: 'Binding Band', category: 'battle',
+    description: 'A rubbery thing which lets binding moves last longer.',
+    buy: 8, sell: 4,
+    battle: true, daycare: false,
+  }
 }
 
 const ITEMS_TMS: ItemList = {
