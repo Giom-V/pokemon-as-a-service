@@ -283,7 +283,7 @@ class MyQuests extends PolymerElement {
 
   generateLQuestBadge(quest, complete) {
     const badge = document.createElement('img')
-    badge.src = Sprite.badge(quest.badge)
+    badge.src = Sprite.quest(quest.badge)
     badge.title = quest.title
     badge.alt = `Badge icon for quest ${quest.title}`
     badge.classList.add('badge')
@@ -484,7 +484,7 @@ class MyQuests extends PolymerElement {
         })
       items.forEach(hiddenItem => {
         const htmlOut = `<a href='/dowsing?${hiddenItem.id}'>` +
-          `<img src='${Sprite.badge(hiddenItem.badge)}' />` +
+          `<img src='${Sprite.quest(hiddenItem.badge)}' />` +
           `</a>`
         if (!hiddenItem.keyItem) {
           this.$['items-found'].innerHTML += htmlOut
