@@ -130,6 +130,18 @@ class TrainerCard extends PolymerElement {
           to be reflected.
         </p>
 
+        <paper-dropdown-menu id="flag-theme" label="Theme">
+          <paper-listbox slot="dropdown-content" id="theme-lb">
+            <paper-item data-value="default">Browser Default</paper-item>
+            <paper-item data-value="light">Light Theme</paper-item>
+            <paper-item data-value="dark">Dark Theme</paper-item>
+          </paper-listbox>
+        </paper-dropdown-menu>
+
+        <paper-toggle-button id="flag-picker3">
+          Use Dialog-based pickers for items and Pokémon
+        </paper-toggle-button>
+
         <!-- <h2>Trainer Image</h2>
         <p>Select a trainer class. This will be displayed when interacting with other players.</p>
         <div id="trainer-classes"></div> -->
@@ -143,18 +155,6 @@ class TrainerCard extends PolymerElement {
           <paper-toggle-button id="flag-search2">
             Filter with Common Expression Language (Experimental)
           </paper-toggle-button>
-
-          <paper-toggle-button id="flag-picker3">
-            Use Dialog-based pickers for items and Pokémon (Alpha)
-          </paper-toggle-button>
-
-          <paper-dropdown-menu id="flag-theme" label="Theme">
-            <paper-listbox slot="dropdown-content" id="theme-lb">
-              <paper-item data-value="default">Browser Default</paper-item>
-              <paper-item data-value="light">Light Theme</paper-item>
-              <paper-item data-value="dark">Dark Theme</paper-item>
-            </paper-listbox>
-          </paper-dropdown-menu>
         </p>
       </div>
 
