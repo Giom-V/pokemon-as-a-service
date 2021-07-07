@@ -4,10 +4,9 @@ admin.initializeApp();
 
 import test from 'ava'
 import { Badge, Pokemon } from '../shared/badge';
-import { compatibleEggGroup, getEggMoveVariation, updateEggBadge, daycareItems, generateEgg, canBeShiny } from '../day-care'
+import { compatibleEggGroup, getEggMoveVariation, daycareItems, generateEgg, canBeShiny } from '../day-care.utils'
 import * as P from '../shared/type-pokemon'
 import { babyProduced } from '../shared/breeding-club';
-import { SHINY_LIST } from '../shared/shiny';
 
 test('Test one mother and one father egg group', t => {
   const result = compatibleEggGroup('Monster', 'Monster')
