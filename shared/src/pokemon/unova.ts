@@ -351,7 +351,7 @@ export const unova: PokemonData = {/*
       'Reflect', 'Light Screen', 'Safeguard', 'Charm', 'Trick Room',
       'Wish',
     ],
-  },
+  },*/
   'potw-519': {
     species: 'Pidove', type1: 'Normal', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -390,8 +390,7 @@ export const unova: PokemonData = {/*
     eggBase: 'potw-519', eggGroup: 'Flying',
     pokedex: `Males swing their head plumage to threaten opponents. The females' flying abilities surpass those of the males.`,
     hp: 80, attack: 105, defense: 80, spAttack: 65, spDefense: 55, speed: 93,
-    // move: ['Sky Attack'],
-    move: ['Tackle'],
+    move: ['Sky Attack', 'Return'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Dig', 'Steel Wing', 'Facade',
       'Aerial Ace', 'Volt Tackle', 'Spark', 'Giga Impact', 'Fly',
@@ -399,7 +398,7 @@ export const unova: PokemonData = {/*
       'Defog', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen',
       'Quick Attack', 'Charm', 'Tailwind', 'Wish',
     ]
-  },*/
+  },
   'potw-522': {
     species: 'Blitzle', type1: 'Electric',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -537,7 +536,7 @@ export const unova: PokemonData = {/*
       'Swords Dance', 'Mud Sport', 'Iron Defense', 'Sandstorm', 'Hone Claws',
     
     ]
-  },/*
+  },
   'potw-531': {
     species: 'Audino', type1: 'Normal',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
@@ -552,7 +551,7 @@ export const unova: PokemonData = {/*
       'Wish', 'Yawn', 'Amnesia', 'Fire Punch', 'Hyper Voice',
       'Ice Punch', 'Icy Wind', 'Iron Tail', 'Knock Off', 'Thunder Punch',
     ]
-  },
+  },/*
   'potw-532': {
     species: 'Timburr', type1: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -720,7 +719,7 @@ export const unova: PokemonData = {/*
       'Sunny Day', 'Knock Off', 'Grass Whistle', 'Reflect', 'Light Screen',
       'Safeguard', 'Screech', 'Hone Claws',
     ]
-  },/*
+  },
   'potw-543': {
     species: 'Venipede', type1: 'Bug', type2: 'Poison',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -763,7 +762,7 @@ export const unova: PokemonData = {/*
       'Superpower', 'Protect', 'Swagger', 'Defense Curl', 'Swords Dance',
       'Iron Defense', 'Agility', 'Sunny Day', 'Screech', 'Endeavor',
     ]
-  },
+  },/*
   'potw-546': {
     species: 'Cottonee', type1: 'Grass', type2: 'Fairy',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1220,7 +1219,7 @@ export const unova: PokemonData = {/*
       'Sunny Day', 'Rain Dance', 'Knock Off', 'Light Screen', 'Safeguard',
       'Charm', 'Work Up',
     ]
-  },
+  },*/
   'potw-574': {
     species: 'Gothita', type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1270,7 +1269,7 @@ export const unova: PokemonData = {/*
       'Flatter', 'Reflect', 'Light Screen', 'Safeguard', 'Embargo',
       'Charm', 'Trick Room', 'Telekinesis',
     ]
-  },
+  },/*
   'potw-577': {
     species: 'Solosis', type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1819,7 +1818,7 @@ export const unova: PokemonData = {/*
       'Dragon Dance', 'Draco Meteor', 'Sunny Day', 'Rain Dance', 'Endeavor',
       'Hone Claws',
     ]
-  },
+  },*/
   'potw-613': {
     species: 'Cubchoo', type1: 'Ice',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1851,7 +1850,7 @@ export const unova: PokemonData = {/*
       'Superpower', 'Protect', 'Swagger', 'Swords Dance', 'Bulk Up',
       'Hail', 'Rain Dance', 'Charm', 'Hone Claws',
     ]
-  },
+  },/*
   'potw-615': {
     species: 'Cryogonal', type1: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',

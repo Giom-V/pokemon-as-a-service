@@ -316,6 +316,10 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location?: Location) => {
   list.push(...addIf(P.Trubbish, {gate: CATCH_CHARM_DPPT, other: location.label === 'New York City'}, p))
   list.push(...addIf(P.Vanillite, {gate: CATCH_CHARM_DPPT, weather: 'Snow'}, p))
   list.push(...addIf(P.Elgyem, {gate: CATCH_CHARM_DPPT, other: p.location.label === 'Chandler'}, p))
+  list.push(...addIf(P.Pidove, {gate: CATCH_CHARM_DPPT, terrain: 'Urban'}, p))
+  list.push(...addIf(P.Venipede, {gate: CATCH_CHARM_DPPT, region: 'South America', terrain: 'Rainforest'}, p))
+  list.push(...addIf(P.Gothita, {gate: CATCH_CHARM_DPPT, region: 'North Europe', weather: 'Fog', other: lightstone}, p))
+
 
   // Swarms
   // if (false) {
@@ -509,6 +513,12 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
   list.push(...addIf(P.Vanillish, {gate: CATCH_CHARM_DPPT, weather: 'Snow'}, p))
   list.push(...addIf(P.Beheeyem, {gate: CATCH_CHARM_DPPT, other: p.location.label === 'Chandler'}, p))
   list.push(...addIf(P.Rufflet, {gate: CATCH_CHARM_DPPT, region: 'North America', terrain: 'Desert', weather: 'Windy', other: darkstone}, p))
+  list.push(...addIf(P.Tranquill, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', weather: 'Cloudy'}, p))
+  list.push(...addIf(P.Whirlipede, {gate: CATCH_CHARM_DPPT, region: 'South America', terrain: 'Rainforest'}, p))
+  list.push(...addIf(P.Gothorita, {gate: CATCH_CHARM_DPPT, region: 'North Europe', weather: 'Fog', other: lightstone}, p))
+  list.push(...addIf(P.Cubchoo, {gate: CATCH_CHARM_DPPT, weather: 'Snow', other: p.location.icyRock}, p))
+  list.push(...addIf(P.Audino, {gate: CATCH_CHARM_DPPT, weather: 'Fog', region: 'North America'}, p))
+
 
   return {
     shinyMultipler: 1,
@@ -662,6 +672,11 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location?: Location) => {
   list.push(...addIf(P.Scrafty, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
   list.push(...addIf(P.Vanilluxe, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', weather: 'Snow'}, p))
   list.push(...addIf(P.Braviary, {gate: CATCH_CHARM_DPPT, region: 'North America', terrain: 'Desert', weather: 'Windy', other: darkstone}, p))
+  list.push(...addIf(P.Unfezant, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', weather: 'Cloudy'}, p))
+  list.push(...addIf(P.Scolipede, {gate: CATCH_CHARM_DPPT, region: 'South America', terrain: 'Rainforest', weather: 'Sunny'}, p))
+  list.push(...addIf(P.Gothitelle, {gate: CATCH_CHARM_DPPT, region: 'North Europe', weather: 'Fog', terrain: 'Urban', other: lightstone}, p))
+  list.push(...addIf(P.Beartic, {gate: CATCH_CHARM_DPPT, weather: 'Snow', other: p.location.icyRock}, p))
+
 
   return {
     shinyMultipler: 1,
