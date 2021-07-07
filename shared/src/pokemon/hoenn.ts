@@ -2188,7 +2188,7 @@ export const hoenn: PokemonData = {
     type1: 'Normal',
     pokedex: `All the SPINDA that exist in the world are said to have utterly unique spot patterns. The shaky, tottering steps of this POKéMON give it the appearance of dancing.`,
     eggBase: 'potw-327-a', eggGroup: ['Field', 'Human-Like'],
-    syncableForms: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'], // Random form
+    syncableForms: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k'], // Random form
     hp: 60, attack: 60, defense: 60, spAttack: 60, spDefense: 60, speed: 60,
     move: 'Dizzy Punch',
     moveTMs: [
@@ -2759,7 +2759,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Brine'],
-      ['Acid', 'Amnesia']
+      ['Acid', 'Amnesia'],
+      ['Earth Power', 'Tickle'],
     ]
   },
   'potw-346': {
@@ -2786,7 +2787,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Brine'],
-      ['Sludge Bomb', 'Amnesia']
+      ['Sludge Bomb', 'Amnesia'],
+      ['Earth Power', 'Tickle'],
     ]
   },
   'potw-347': {
@@ -2817,7 +2819,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Brine'],
-      ['X-Scissor', 'Metal Claw', 'Swords Dance']
+      ['X-Scissor', 'Metal Claw', 'Swords Dance'],
+      ['Liquidation', 'Screech'],
     ]
   },
   'potw-348': {
@@ -2849,7 +2852,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Brine'],
-      ['X-Scissor', 'Metal Claw', 'Swords Dance']
+      ['X-Scissor', 'Metal Claw', 'Swords Dance'],
+      ['Liquidation', 'Screech'],
     ]
   },
   'potw-349': {
@@ -3574,6 +3578,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Zen Headbutt'],
       ['Flamethrower'],
+      ['Outrage', 'Rock Slide', 'Dragon Dance'],
     ],
   },
   'potw-372': {
@@ -3607,6 +3612,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Zen Headbutt'],
       ['Flamethrower'],
+      ['Outrage', 'Rock Slide', 'Dragon Dance'],
     ],
   },
   'potw-373': {
@@ -3641,7 +3647,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Iron Tail'],
-      ['Flamethrower']
+      ['Flamethrower'],
+      ['Draco Meteor', 'Zen Headbutt', 'Dragon Dance'],
     ],
   },
   'potw-374': {
@@ -3658,6 +3665,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Iron Head'],
       ['Zen Headbutt'],
+      ['Iron Head', 'Iron Defense'],
     ],
   },
   'potw-375': {
@@ -3695,6 +3703,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Hammer Arm'],
       ['Zen Headbutt', 'Rock Slide', 'Light Screen'],
+      ['Ice Punch', 'Hone Claws'],
     ]
   },
   'potw-376': {
@@ -3732,6 +3741,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Hammer Arm'],
       ['Zen Headbutt', 'Rock Slide', 'Light Screen'],
+      ['Ice Punch', 'Hone Claws'],
     ]
   },
   'potw-377': {
@@ -3927,6 +3937,7 @@ export const hoenn: PokemonData = {
       'Hail', 'Rain Dance', 'Safeguard', 'Aqua Ring',
     ],
     novelMoves: [['Blizzard', 'Signal Beam', 'Hail',],
+      ['Muddy Water', 'Sheer Cold', 'Thunder', 'Rain Dance'],
     ],
   },
   'potw-383': {
@@ -3962,6 +3973,7 @@ export const hoenn: PokemonData = {
       'Sandstorm', 'Sunny Day', 'Safeguard', 'Rock Polish',
     ],
     novelMoves: [['Rollout', 'Solar Beam', 'Brick Break'],
+      ['Eruption', 'Fissure', 'Solar Beam', 'Sunny Day'],
     ]
   },
   'potw-384': {
@@ -3996,6 +4008,7 @@ export const hoenn: PokemonData = {
       'Sandstorm', 'Sunny Day', 'Rain Dance', 'Defog',
     ],
     novelMoves: [['Thunderbolt', 'Surf'],
+      ['Extreme Speed', 'Dragon Dance'],
     ],
   },
   'potw-385': {
@@ -4107,7 +4120,7 @@ export const hoenn: PokemonData = {
       'Knock Off', 'Reflect', 'Light Screen', 'Safeguard',
     ],
     novelMoves: [['Thunder', 'Ice Beam', 'Superpower'],
-      ['Focus Blast']
+      ['Focus Blast', 'Charge Beam', 'Nasty Plot']
     ],
   },
   'potw-386-defense': {
@@ -4145,7 +4158,8 @@ export const hoenn: PokemonData = {
       'Knock Off', 'Reflect', 'Light Screen', 'Safeguard',
     ],
     novelMoves: [[],
-      ['Energy Ball']
+      ['Energy Ball'],
+      ['Knock Off', 'Light Screen', 'Iron Defense']
     ],
   },
   'potw-386-speed': {
@@ -4183,7 +4197,8 @@ export const hoenn: PokemonData = {
       'Knock Off', 'Reflect', 'Light Screen', 'Safeguard',
     ],
     novelMoves: [[],
-      ['Thunderbolt']
+      ['Thunderbolt'],
+      ['Icy Wind', 'Rock Tomb', 'Agility'],
     ],
   },
 }

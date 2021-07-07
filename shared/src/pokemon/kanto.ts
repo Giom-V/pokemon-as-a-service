@@ -4834,7 +4834,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Ember', 'Thunderbolt'],
-      ['Icy Wind']
+      ['Icy Wind'],
+      ['Outrage', 'Haze'],
     ],
     "speed": 50,
     "eggBase": "potw-147",
@@ -4867,7 +4868,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Flamethrower', 'Thunderbolt'],
-      ['Ice Beam']
+      ['Ice Beam'],
+      ['Outrage', 'Light Screen']
     ],
     "spDefense": 70,
     "spAttack": 70
@@ -4922,6 +4924,7 @@ export const kanto: PokemonData = {
     "novelMoves": [[],
       ["Flamethrower", "Thunder"], // var1
       ['Ice Beam'], // var2
+      ['Dragon Rush', 'Iron Head', 'Rain Dance'],
     ],
   },
   "potw-150": {
