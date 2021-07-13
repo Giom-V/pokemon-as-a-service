@@ -185,7 +185,7 @@ const ITEMS_TREASURE: ItemList = {
     sell: 10,
   }),
   balmmushroom: Treasure({
-    label: 'Star Piece',
+    label: 'Balm Mushroom',
     description: 'A golden mushroom that smells unusally good. It is highly sought after.',
     sell: 15,
   }),
@@ -194,12 +194,11 @@ const ITEMS_TREASURE: ItemList = {
     description: 'A piece of gold that is highly sought after by collectors',
     sell: 10,
   }),
-  // bignugget: {
-  //   label: 'Big Nugget',
-  //   category: 'treasure',
-  // description: 'A large chunk of gold that is highly sought after by collectors',
-  //   buy: 0, sell: 20,
-  // },
+  bignugget: Treasure({
+    label: 'Big Nugget',
+    description: 'A large chunk of gold that is highly sought after by collectors',
+    sell: 20,
+  }),
   pearl: Treasure({
     label: 'Pearl',
     description: 'A shiny pearl that is highly sought after by collectors',
@@ -210,6 +209,11 @@ const ITEMS_TREASURE: ItemList = {
     description: 'A lustrous pearl that is highly sought after by collectors',
     sell: 10,
   }),
+  pearlstring: Treasure({
+    label: 'Pearl String',
+    description: 'An elegant string of pearls that is highly valued.',
+    sell: 16,
+  }),
   stardust: Treasure({
     label: 'Stardust',
     description: 'Red sand that feels silky to the touch. It can be sold to shopkeepers.',
@@ -218,6 +222,16 @@ const ITEMS_TREASURE: ItemList = {
   starpiece: Treasure({
     label: 'Star Piece',
     description: 'A red gem that glistens brightly. It can be sold to shopkeepers.',
+    sell: 10,
+  }),
+  cometshard: Treasure({
+    label: 'Comet Shard',
+    description: 'A real piece of space, something that is highly valuable.',
+    sell: 16,
+  }),
+  prettywing: Treasure({
+    label: 'Pretty Wing',
+    description: 'An elegant feather that collectors may appreciate.',
     sell: 6,
   }),
   redshard: Treasure({
@@ -1128,7 +1142,31 @@ const ITEMS_BATTLE: ItemList = {
     description: 'A rubbery thing which lets binding moves last longer.',
     buy: 8, sell: 4,
     battle: true, daycare: false,
-  }
+  },
+  eviolite: {
+    label: 'Eviolite', category: 'battle',
+    description: 'A small stone that seems to be handy for non-fully-evolved Pokémon.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  rockyhelmet: {
+    label: 'Rocky Helmet', category: 'battle',
+    description: 'A helmet with a rough surface. Collisions can cause damage.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  absorbbulb: {
+    label: 'Absorb Bulb', category: 'battle',
+    description: 'A bulb that raises special attack when hit by a Water-type move.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  cellbattery: {
+    label: 'Cell Battery', category: 'battle',
+    description: 'A small chunk of Lithum-Ion that boosts attack when hit by an Electric-type move.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
 }
 
 const ITEMS_TMS: ItemList = {
