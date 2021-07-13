@@ -304,6 +304,8 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     filter: [
       P.Gloom,
       P.Sunkern,
+      P.Cottonee,
+      P.Petilil,
     ],
     pokemon: {
       [P.Gloom]: {
@@ -312,16 +314,12 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [P.Sunkern]: {
         badge: P.Sunflora,
       },
-      // 'potw-546': {
-      //   badge: 'potw-547',
-      //   name1: 'Cottonee',
-      //   name2: 'Whimsicott',
-      // },
-      // 'potw-548': {
-      //   badge: 'potw-549',
-      //   name1: 'Petilil',
-      //   name2: 'Lilligant',
-      // },
+      [P.Cottonee]: {
+        badge: P.Whimsicott,
+      },
+      [P.Petilil]: {
+        badge: P.Lilligant,
+      },
       // 'potw-694': {
       //   badge: 'potw-695',
       //   name1: 'Helioptile',
@@ -335,6 +333,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     filter: [
       P.Murkrow,
       P.Misdreavus,
+      P.Lampent,
     ],
     pokemon: {
       [P.Murkrow]: {
@@ -342,6 +341,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [P.Misdreavus]: {
         badge: P.Mismagius,
+      },
+      [P.Lampent]: {
+        badge: P.Chandelure,
       }
     },
     usable: () => true,

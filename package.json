@@ -23,7 +23,8 @@
     "mystery": "node mysteryGift.js",
     "dowse": "node dowsingAll.js list",
     "dowse:deploy": "node dowsingAll.js",
-    "mailing-list": "expn -a pokemon-of-the-week"
+    "mailing-list": "expn -a pokemon-of-the-week",
+    "daycare": "./node_modules/.bin/tsc --downlevelIteration --lib es2019 --target ES5 daycare-club.ts && node daycare-club.js"
   },
   "dependencies": {
     "@polymer/app-layout": "^3.0.1",
@@ -52,7 +53,9 @@
     "web-animations-js": "^2.3.1"
   },
   "devDependencies": {
+    "@types/node": "^15.12.5",
     "@webcomponents/webcomponentsjs": "^2.0.0",
+    "fast-csv": "^4.3.6",
     "firebase-admin": "^8.1.0",
     "googleapis": "^40.0.0",
     "node-fetch": "^2.6.1",

@@ -125,6 +125,7 @@ function removeStatus(msg: string) {
   const log = newLog()
   return (caster: Pokemon) => {
     if (caster.currentHp <= 0) return log
+    if (caster.heldItemConsumed) return log
     if (caster.status && caster.status.name) { // Any status condition
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true

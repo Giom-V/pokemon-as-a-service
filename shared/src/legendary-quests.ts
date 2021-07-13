@@ -98,6 +98,66 @@ export function requireItem(item: ItemId | ItemId[]) {
   return (req: Requirements) => req.items[item] && req.items[item] > 0
 }
 
+export const Squirtbottle: LegendaryQuest = {
+  hints: [{
+    completed: requirePokemon(P.Squirtle),
+    msg: 'There is a watering can shaped like a turtle Pokémon.'
+  }, {
+    completed: requirePokemon(P.Geodude),
+    msg: 'Rock-type Pokémon do not like water, particularly this one that looks like a rock.'
+  }, {
+    completed: requirePokemon(P.Ponyta),
+    msg: 'Fire-type Pokémon also do not like water. This one is racing away from you.'
+  }, {
+    completed: requirePokemon(P.Diglett),
+    msg: 'Ground-type Pokémon likewise detest water. This one has burrowed into its hole.'
+  }]
+}
+
+/**
+ * Quest to complete to get a transit pass.
+ */
+export const Pokedoll: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.userJoinedDate <= oneWeekAgo,
+    msg: ONE_WEEK_ERR
+  }, {
+    completed: requirePokemon(P.Clefairy),
+    msg: 'The doll reminds you of a certain Pokémon'
+  }, {
+    completed: requireItem('moonstone'),
+    msg: 'Did you know Clefairy have a connection to a certain stone from space?'
+  }, {
+    completed: requirePokemon(P.Clefable),
+    msg: 'What does Clefairy evolve into?'
+  }, {
+    completed: (r) => r.currentBadges.length > 20,
+    msg: 'Quick travelling can get you to new places to catch more Pokémon, but have you caught them all here?'
+  }]
+}
+
+export const Devonscope: LegendaryQuest = {
+  hints: [{
+    completed: requirePokemon(P.Gastly),
+    msg: 'The Silph Scope made this ghostly Pokémon visible.'
+  }, {
+    completed: requirePokemon(P.Staryu),
+    msg: 'Some Pokémon can blend into their surroundings, like this star-shaped Pokémon.'
+  }, {
+    completed: requirePokemon(P.Shuppet),
+    msg: 'The source is not a Ghost-type Pokémon from the Hoenn region. This one looks like a puppet.'
+  }, {
+    completed: requirePokemon(P.Duskull),
+    msg: 'The source is not a Ghost-type Pokémon from the Hoenn region. This one looks like a skull.'
+  }, {
+    completed: requireItem(['widelens']),
+    msg: 'Perhaps you need a lens to help you see better.'
+  }, {
+    completed: requirePokemon(P.Beldum),
+    msg: 'Steven Stone may be able to help you. He has a small metallic Pokémon.'
+  },]
+}
+
 export const Mewtwo: LegendaryQuest = {
   hints: [{
     completed: (r) => r.userJoinedDate <= oneWeekAgo,

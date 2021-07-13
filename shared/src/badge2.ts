@@ -153,9 +153,9 @@ export class Badge implements IBadge {
    * @param badgeString Pre-existing badge string.
    * @returns Badge object.
    */
-  constructor(badgeString?: BadgeId | string) {
+  constructor(badgeString: BadgeId | string) {
     if (typeof badgeString !== 'string') {
-      return // Ignore
+      return
     }
     const [potw, id, ...params] = badgeString.split('-')
     this.badgeId = badgeString as BadgeId
@@ -182,7 +182,7 @@ export class Badge implements IBadge {
    * @returns Badge object.
    */
   static fromJson(json: IBadge): Badge {
-    const badge = new Badge()
+    const badge = new Badge(`potw-001`) // Default
     badge.id = json.id
     if (json.form) {
       badge.form = json.form

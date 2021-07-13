@@ -485,6 +485,19 @@ export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, c
       throw new functions.https.HttpsError('not-found',
         `${species} is not a real thing.`)
     }
+    if (new Badge(species).shiny) {
+      throw new functions.https.HttpsError('not-found',
+        `${species} is too shiny.`)
+    }
+    if (RELEASE_GREAT.includes(species)) {
+      throw new functions.https.HttpsError('not-found',
+        `${species} is too great.`)
+    }
+    if (RELEASE_ULTRA.includes(species)) {
+      throw new functions.https.HttpsError('not-found',
+        `${species} is much too great.`)
+    }
+
     if (species in swarmCurrent.votes) {
       swarmCurrent.votes[species]++
     } else {

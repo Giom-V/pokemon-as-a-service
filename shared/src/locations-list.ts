@@ -9,6 +9,10 @@ export type RegionType = 'North America' | 'South America' | 'North Europe' |
 export type WeatherType = 'Rain' | 'Thunderstorm' | 'Cloudy' | 'Sunny' | 'Heat Wave' |
   'Snow' | 'Diamond Dust' | 'Sandstorm' | 'Fog' | 'Windy'
 
+export type Season = 'Spring' | 'Summer' | 'Autumn' | 'Winter'
+
+export type TimeOfDay = 'Day' | 'Night' | 'Dusk'
+
 export interface Location {
   label: string
   terrain: TerrainType
@@ -20,6 +24,10 @@ export interface Location {
   hemiLat: 'North' | 'South'
   hemiLong: 'West' | 'East'
   timezone: Timezone
+  /**
+   * Emoji flag.
+   */
+  flag: string
   mossyRock?: boolean
   icyRock?: boolean
   magneticField?: boolean
@@ -110,7 +118,7 @@ export const season = (location: Location, date: Date) => {
 
 export const Globe: {[locId: string]: Location} = {
   'AE-DXB': {
-    label: 'Dubai', region: 'Africa / Middle East', terrain: 'Desert',
+    label: 'Dubai', region: 'Africa / Middle East', terrain: 'Desert', flag: '🇦🇪',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Dubai',
     weatherSpring: {Cloudy: 0.125, Fog: 0.1, 'Heat Wave': 0.1, Rain: 0.025, Sandstorm: 0.125, Windy: 0.025},
     weatherSummer: {Cloudy: 0.125, Fog: 0.1, 'Heat Wave': 0.2, Rain: 0.025, Sandstorm: 0.125, Thunderstorm: 0.025, Windy: 0.025},
@@ -118,7 +126,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter: {Cloudy: 0.125, Fog: 0.15, 'Heat Wave': 0.05, Rain: 0.025, Sandstorm: 0.125, Windy: 0.025},
   },
   'AR-BUE': {
-    label: 'Buenos Aires', region: 'South America', terrain: 'Oceanic',
+    label: 'Buenos Aires', region: 'South America', terrain: 'Oceanic', flag: '🇦🇷',
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Argentina/Buenos_Aires',
     weatherAutumn: {"Cloudy":0.175, "Heat Wave":0.025, "Rain":0.1, "Fog":0.125, "Thunderstorm":0.05, "Snow":0.01},
     weatherWinter: {"Cloudy":0.2, "Diamond Dust":0.0015, "Snow":0.175, "Fog":0.15, "Rain":0.125},
@@ -126,7 +134,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer: {"Cloudy":0.175, "Heat Wave":0.1, "Thunderstorm":0.1, "Fog":0.1, "Rain":0.075},
   },
   'AT-VIE': {
-    label:"Vienna", region:"North Europe", terrain:"Urban",
+    label:"Vienna", region:"North Europe", terrain:"Urban", flag: '🇦🇹',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Thunderstorm":0.05,"Fog":0.025,"Cloudy":0.2,"Rain":0.15, Windy: 0.025},
     weatherSummer:{"Cloudy":0.2,"Thunderstorm":0.1,"Rain":0.1,"Fog":0.01, Windy: 0.025},
@@ -134,7 +142,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.1,"Fog":0.075,"Diamond Dust":0.0025,"Snow":0.175,"Cloudy":0.2, Windy: 0.025},
   },
   'AU-MEL': {
-    label:"Melbourne", region:"Australia / New Zealand", terrain:"Oceanic",
+    label:"Melbourne", region:"Australia / New Zealand", terrain:"Oceanic", flag: '🇦🇺',
     hemiLat: 'South', hemiLong: 'East', timezone: 'Australia/Melbourne',
     weatherAutumn:{"Heat Wave":0.025,"Thunderstorm":0.05,"Fog":0.1,"Cloudy":0.1,"Rain":0.05, Windy: 0.01},
     weatherWinter:{"Fog":0.15,"Diamond Dust":0.005,"Snow":0.1,"Rain":0.075,"Cloudy":0.15, Windy: 0.01},
@@ -142,7 +150,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Heat Wave":0.05,"Cloudy":0.075,"Fog":0.075,"Thunderstorm":0.125,"Rain":0.025, Windy: 0.01},
   },
   'AU-SYD': {
-    label:"Sydney", region:"Australia / New Zealand", terrain:"Oceanic",
+    label:"Sydney", region:"Australia / New Zealand", terrain:"Oceanic", flag: '🇦🇺',
     hemiLat: 'South', hemiLong: 'East', timezone: 'Australia/Sydney',
     weatherAutumn:{"Fog":0.1,"Cloudy":0.15,"Rain":0.1,"Thunderstorm":0.1, Windy: 0.01},
     weatherWinter:{"Rain":0.05,"Thunderstorm":0.05,"Fog":0.1,"Snow":0.15,"Cloudy":0.15, Windy: 0.01},
@@ -150,7 +158,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Fog":0.1,"Rain":0.1,"Cloudy":0.15,"Heat Wave":0.15,"Thunderstorm":0.2, Windy: 0.01},
   },
   'BE-BRU': {
-    label:"Brussels", region:"North Europe", terrain:"Urban",
+    label:"Brussels", region:"North Europe", terrain:"Urban", flag: '🇧🇪',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Brussels',
     weatherSpring:{Cloudy:0.25, Rain:0.1, Snow:0.025},
     weatherSummer:{"Thunderstorm":0.1,"Heat Wave":0.025,"Rain":0.05,"Cloudy":0.25},
@@ -158,7 +166,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.005,"Cloudy":0.25,"Rain":0.05,"Snow":0.175}
   },
   'BE-GBL': {
-    label:"Baudour", region:"North Europe", terrain:"Grasslands",
+    label:"Baudour", region:"North Europe", terrain:"Grasslands", flag: '🇧🇪',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Brussels',
     weatherSpring:{"Cloudy":0.2,"Heat Wave":0.01,"Rain":0.15},
     weatherSummer:{"Rain":0.05,"Heat Wave":0.075,"Cloudy":0.2,"Thunderstorm":0.125},
@@ -166,7 +174,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.005,"Rain":0.05,"Snow":0.175,"Cloudy":0.225},
   },
   'BR-BHZ': {
-    label:"Belo Horizonte", region:"South America", terrain:"Rainforest", mossyRock: true,
+    label:"Belo Horizonte", region:"South America", terrain:"Rainforest", mossyRock: true, flag: '🇧🇷',
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo',
     weatherAutumn:{"Cloudy":0.1,"Thunderstorm":0.1,"Rain":0.1,"Fog":0.1},
     weatherWinter:{"Rain":0.175,"Cloudy":0.1,"Thunderstorm":0.025,"Fog":0.1},
@@ -174,7 +182,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Heat Wave":0.1,"Thunderstorm":0.15,"Cloudy":0.1,"Rain":0.05},
   },
   'BR-GRU': {
-    label:"Sao Paulo", region:"South America", terrain:"Rainforest", mossyRock: true,
+    label:"Sao Paulo", region:"South America", terrain:"Rainforest", mossyRock: true, flag: '🇧🇷',
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo',
     weatherAutumn:{"Fog":0.15,"Rain":0.125,"Thunderstorm":0.125,"Heat Wave":0.025,"Cloudy":0.225},
     weatherWinter:{"Thunderstorm":0.025,"Rain":0.175,"Fog":0.175,"Cloudy":0.225},
@@ -182,7 +190,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Rain":0.1,"Cloudy":0.225,"Thunderstorm":0.15,"Fog":0.125,"Heat Wave":0.125},
   },
   'BR-PRA': {
-    label:"Praja Grande", region:"South America", terrain:"Rainforest", mossyRock: true,
+    label:"Praja Grande", region:"South America", terrain:"Rainforest", mossyRock: true, flag: '🇧🇷',
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo',
     weatherAutumn:{"Fog":0.15,"Cloudy":0.225,"Rain":0.125,"Heat Wave":0.05,"Thunderstorm":0.125},
     weatherWinter:{"Cloudy":0.225,"Thunderstorm":0.05,"Fog":0.175,"Rain":0.175},
@@ -190,7 +198,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Cloudy":0.225,"Heat Wave":0.1,"Rain":0.1,"Fog":0.125,"Thunderstorm":0.175},
   },
   'BR-RIO': {
-    label:"Rio de Janeiro", region:"South America", terrain:"Rainforest", mossyRock: true,
+    label:"Rio de Janeiro", region:"South America", terrain:"Rainforest", mossyRock: true, flag: '🇧🇷',
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo',
     weatherAutumn:{"Cloudy":0.225,"Heat Wave":0.025,"Fog":0.075,"Rain":0.175,"Thunderstorm":0.125},
     weatherWinter:{"Cloudy":0.225,"Fog":0.1,"Thunderstorm":0.05,"Rain":0.2},
@@ -198,7 +206,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Fog":0.05,"Heat Wave":0.125,"Thunderstorm":0.175,"Cloudy":0.2,"Rain":0.1}
   },
   'BR-SAO': {
-    label:"Sao Paulo", region:"South America", terrain:"Rainforest", mossyRock: true,
+    label:"Sao Paulo", region:"South America", terrain:"Rainforest", mossyRock: true, flag: '🇧🇷',
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Sao_Paulo',
     weatherAutumn:{"Rain":0.15,"Cloudy":0.15,"Fog":0.1},
     weatherWinter:{"Cloudy":0.15,"Snow":0.025,"Fog":0.1,"Rain":0.125},
@@ -206,7 +214,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Cloudy":0.15,"Rain":0.075,"Thunderstorm":0.125,"Fog":0.1,"Heat Wave":0.1},
   },
   'CA-CAL': {
-    label:"Calgary", region:"North America", terrain:"Mountain", magneticField: true,
+    label:"Calgary", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇨🇦',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver',
     weatherSpring:{"Rain":0.1,"Cloudy":0.15,"Snow":0.075,"Fog":0.075, Windy: 0.05},
     weatherSummer:{"Rain":0.075,"Fog":0.05,"Heat Wave":0.01,"Thunderstorm":0.075,"Cloudy":0.15, Windy: 0.05},
@@ -214,7 +222,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.125,"Snow":0.25,"Cloudy":0.225,"Rain":0.05,"Diamond Dust":0.01, Windy: 0.05},
   },
   'CA-MON': {
-    label:"Montreal", region:"North America", terrain:"Rural",
+    label:"Montreal", region:"North America", terrain:"Rural", flag: '🇨🇦',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Rain":0.1,"Snow":0.05,"Fog":0.05,"Cloudy":0.15,"Thunderstorm":0.05, Windy: 0.025},
     weatherSummer:{"Fog":0.05,"Rain":0.1,"Thunderstorm":0.1,"Cloudy":0.15, Windy: 0.025},
@@ -222,7 +230,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.01,"Rain":0.05,"Fog":0.05,"Cloudy":0.15,"Snow":0.2, Windy: 0.025},
   },
   'CA-OTT': {
-    label:"Ottawa", region:"North America", terrain:"Grasslands",
+    label:"Ottawa", region:"North America", terrain:"Grasslands", flag: '🇨🇦',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Fog":0.05,"Cloudy":0.2,"Rain":0.1,"Snow":0.05, Windy: 0.025},
     weatherSummer:{"Cloudy":0.175,"Rain":0.1,"Thunderstorm":0.05,"Heat Wave":0.025,"Fog":0.025, Windy: 0.025},
@@ -230,7 +238,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.225,"Snow":0.225,"Diamond Dust":0.008,"Fog":0.125, Windy: 0.025},
   },
   'CA-TOR': {
-    label:"Toronto", region:"North America", terrain:"Bay",
+    label:"Toronto", region:"North America", terrain:"Bay", flag: '🇨🇦',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherWinter:{"Rain":0.025,"Diamond Dust":0.0075,"Fog":0.175,"Cloudy":0.25,"Snow":0.225, Windy: 0.025},
     weatherAutumn:{"Rain":0.125,"Cloudy":0.225,"Snow":0.05,"Fog":0.125, Windy: 0.025},
@@ -238,7 +246,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Heat Wave":0.025,"Rain":0.1,"Cloudy":0.2,"Fog":0.1,"Thunderstorm":0.075, Windy: 0.025}
   },
   'CA-VAN': {
-    label:"Vancouver", region:"North America", terrain:"Bay",
+    label:"Vancouver", region:"North America", terrain:"Bay", flag: '🇨🇦',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Fog":0.2,"Cloudy":0.25,"Rain":0.125,"Snow":0.025, Windy: 0.025},
     weatherSummer:{"Heat Wave":0.025,"Thunderstorm":0.15,"Fog":0.15,"Cloudy":0.25,"Rain":0.1, Windy: 0.025},
@@ -246,7 +254,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Snow":0.175,"Diamond Dust":0.005,"Rain":0.05,"Cloudy":0.3,"Fog":0.225, Windy: 0.025},
   },
   'CA-WAT': {
-    label:"Waterloo", region:"North America", terrain:"Grasslands",
+    label:"Waterloo", region:"North America", terrain:"Grasslands", flag: '🇨🇦',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Snow":0.025,"Fog":0.075,"Cloudy":0.2,"Rain":0.1, Windy: 0.025},
     weatherSummer:{"Cloudy":0.2,"Thunderstorm":0.075,"Rain":0.075,"Fog":0.05,"Heat Wave":0.075, Windy: 0.025},
@@ -254,7 +262,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.0075,"Cloudy":0.25,"Fog":0.1,"Rain":0.075,"Snow":0.2, Windy: 0.025},
   },
   'CA-YEG': {
-    label:"Edmonton", region:"North America", terrain:"Rural",
+    label:"Edmonton", region:"North America", terrain:"Rural", flag: '🇨🇦',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver',
     weatherSpring:{"Fog":0.025,"Cloudy":0.125,"Diamond Dust":0.001,"Rain":0.075,"Snow":0.075, Windy: 0.025},
     weatherSummer:{"Fog":0.01,"Rain":0.075,"Thunderstorm":0.05,"Cloudy":0.15, Windy: 0.025},
@@ -262,7 +270,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.05,"Cloudy":0.175,"Diamond Dust":0.01,"Snow":0.275,"Rain":0.05, Windy: 0.025},
   },
   'CH-ZRH': {
-    label:"Zürich", region:"North Europe", terrain:"Mountain",
+    label:"Zürich", region:"North Europe", terrain:"Mountain", flag: '🇨🇭',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Zurich',
     weatherSpring:{"Cloudy":0.25,"Rain":0.1,"Fog":0.05,"Diamond Dust":0.001,"Snow":0.1, Windy: 0.05},
     weatherSummer:{"Cloudy":0.25,"Rain":0.1,"Fog":0.1,"Thunderstorm":0.1,"Heat Wave":0.05, Windy: 0.05},
@@ -270,7 +278,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.2,"Diamond Dust":0.025,"Fog":0.05,"Snow":0.25, Windy: 0.05},
   },
   'CL-SCL': {
-    label:"Santiago", region:"South America", terrain:"Mountain",
+    label:"Santiago", region:"South America", terrain:"Mountain", flag: '🇨🇱',
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Santiago',
     weatherAutumn:{"Fog":0.125,"Rain":0.1,"Thunderstorm":0.05,"Cloudy":0.2, Snow: 0.01, Windy: 0.025},
     weatherWinter:{"Snow":0.125,"Rain":0.075,"Fog":0.15,"Diamond Dust":0.001,"Cloudy":0.225, Windy: 0.025},
@@ -278,7 +286,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Rain":0.075,"Fog":0.1,"Cloudy":0.175,"Heat Wave":0.075,"Thunderstorm":0.15, Windy: 0.025},
   },
   'CN-GUA': {
-    label:"Guangzhou", region:"Asia", terrain:"Urban",
+    label:"Guangzhou", region:"Asia", terrain:"Urban", flag: '🇨🇳',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Shanghai',
     weatherSpring:{"Heat Wave":0.025,"Rain":0.1,"Thunderstorm":0.025,"Cloudy":0.15,"Fog":0.15},
     weatherSummer:{"Fog":0.175,"Thunderstorm":0.1,"Cloudy":0.15,"Heat Wave":0.1,"Rain":0.05},
@@ -286,7 +294,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.125,"Snow":0.125,"Cloudy":0.175,"Fog":0.175,"Diamond Dust":0.0025},
   },
   'CN-PEK': {
-    label:"Beijing", region:"Asia", terrain:"Urban",
+    label:"Beijing", region:"Asia", terrain:"Urban", flag: '🇨🇳',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Shanghai',
     weatherSpring:{"Heat Wave":0.025,"Snow":0.025,"Rain":0.1,"Fog":0.2,"Cloudy":0.2},
     weatherSummer:{"Heat Wave":0.1,"Fog":0.25,"Thunderstorm":0.1,"Cloudy":0.2,"Rain":0.075},
@@ -294,7 +302,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Snow":0.15,"Cloudy":0.225,"Diamond Dust":0.0025,"Rain":0.05,"Fog":0.2},
   },
   'CN-SHA': {
-    label:"Shanghai", region:"Asia", terrain:"Urban",
+    label:"Shanghai", region:"Asia", terrain:"Urban", flag: '🇨🇳',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Shanghai',
     weatherSpring:{"Heat Wave":0.025,"Cloudy":0.2,"Rain":0.1,"Fog":0.15},
     weatherSummer:{"Heat Wave":0.125,"Cloudy":0.2,"Thunderstorm":0.1,"Rain":0.1,"Fog":0.2},
@@ -302,7 +310,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.225,"Snow":0.1,"Cloudy":0.2,"Rain":0.05}
   },
   'CN-SZX': {
-    label:"Shenzhen", region:"Asia", terrain:"Urban",
+    label:"Shenzhen", region:"Asia", terrain:"Urban", flag: '🇨🇳',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Shanghai',
     weatherSpring:{"Rain":0.125,"Cloudy":0.175,"Heat Wave":0.025,"Fog":0.15},
     weatherSummer:{"Fog":0.15,"Thunderstorm":0.1,"Rain":0.1,"Heat Wave":0.1,"Cloudy":0.175},
@@ -310,7 +318,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.175,"Diamond Dust":0.0025,"Snow":0.1,"Cloudy":0.2,"Rain":0.1},
   },
   'CO-BOG': {
-    label:"Bogota", region:"South America", terrain:"Rainforest",
+    label:"Bogota", region:"South America", terrain:"Rainforest", flag: '🇨🇴',
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Bogota',
     weatherAutumn:{"Rain":0.1,"Cloudy":0.15,"Thunderstorm":0.2,"Sunny":0.5},
     weatherWinter:{"Thunderstorm":0.25,"Sunny":0.5,"Rain":0.05,"Snow":0.01},
@@ -318,7 +326,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Thunderstorm":0.25,"Heat Wave":0.2,"Rain":0.1,"Cloudy":0.1,"Sunny":0.35},
   },
   'CZ-PRG': {
-    label:"Prague", region: "North Europe", terrain:"Grasslands",
+    label:"Prague", region: "North Europe", terrain:"Grasslands", flag: '🇨🇿',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Prague',
     weatherSpring:{"Cloudy":0.25,"Thunderstorm":0.025,"Rain":0.125, Snow: 0.01, Windy: 0.025},
     weatherSummer:{"Rain":0.1,"Heat Wave":0.025,"Thunderstorm":0.1,"Cloudy":0.25, Windy: 0.025},
@@ -326,7 +334,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.005,"Cloudy":0.275,"Snow":0.125,"Rain":0.075, Windy: 0.025},
   },
   'DE-BER': {
-    label:"Berlin", region:"North Europe", terrain:"Urban",
+    label:"Berlin", region:"North Europe", terrain:"Urban", flag: '🇩🇪',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Berlin',
     weatherSpring:{"Cloudy":0.225,"Rain":0.1,"Snow":0.025},
     weatherSummer:{"Heat Wave":0.025,"Rain":0.075,"Thunderstorm":0.075,"Cloudy":0.225},
@@ -334,7 +342,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.005,"Rain":0.1,"Cloudy":0.25,"Snow":0.2},
   },
   'DE-FRA': {
-    label:"Frankfurt", region:"North Europe", terrain:"Grasslands",
+    label:"Frankfurt", region:"North Europe", terrain:"Grasslands", flag: '🇩🇪',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Berlin',
     weatherSpring:{"Cloudy":0.25,"Fog":0.05,"Thunderstorm":0.01,"Rain":0.15, Snow: 0.01, Windy: 0.03},
     weatherSummer:{"Cloudy":0.25,"Thunderstorm":0.1,"Heat Wave":0.075,"Rain":0.075, Windy: 0.03},
@@ -342,7 +350,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.275,"Diamond Dust":0.005,"Rain":0.05,"Snow":0.175,"Fog":0.125, Windy: 0.03},
   },
   'DE-HAM': {
-    label:"Hamburg", region:"North Europe", terrain:"Bay",
+    label:"Hamburg", region:"North Europe", terrain:"Bay", flag: '🇩🇪',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Berlin',
     weatherSpring:{"Snow":0.025,"Fog":0.1,"Cloudy":0.15,"Rain":0.1, Windy: 0.025},
     weatherSummer:{"Fog":0.1,"Cloudy":0.15,"Rain":0.05,"Thunderstorm":0.1, Windy: 0.025},
@@ -350,7 +358,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.15,"Fog":0.1,"Diamond Dust":0.005,"Snow":0.2,"Rain":0.05, Windy: 0.025},
   },
   'DE-MUC': {
-    label:"Munich", region:"North Europe", terrain:"Urban",
+    label:"Munich", region:"North Europe", terrain:"Urban", flag: '🇩🇪',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Berlin',
     weatherSpring:{"Cloudy":0.15,"Rain":0.1,"Thunderstorm":0.05,"Fog":0.025},
     weatherSummer:{"Fog":0.025,"Thunderstorm":0.125,"Heat Wave":0.075,"Rain":0.05,"Cloudy":0.15},
@@ -358,15 +366,23 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.05,"Rain":0.05,"Cloudy":0.15,"Snow":0.1}
   },
   'DK-AAR': {
-    label:"Aarhus", region:"North Europe", terrain:"Bay",
+    label:"Aarhus", region:"North Europe", terrain:"Bay", flag: '🇩🇰',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Fog":0.15,"Rain":0.175,"Cloudy":0.25,"Snow":0.075, Windy: 0.03},
     weatherSummer:{"Rain":0.15,"Fog":0.1,"Thunderstorm":0.05,"Cloudy":0.25, Windy: 0.03},
     weatherAutumn:{"Thunderstorm":0.01,"Snow":0.075,"Rain":0.15,"Fog":0.15,"Cloudy":0.25, Windy: 0.03},
     weatherWinter:{"Snow":0.25,"Diamond Dust":0.0085,"Fog":0.2,"Cloudy":0.25,"Rain":0.05, Windy: 0.03},
   },
+  'DK-BLL': {
+    label:"Frederica", region:"North Europe", terrain:"Bay", flag: '🇩🇰',
+    hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
+    weatherSpring:{"Fog":0.15,"Rain":0.18,"Cloudy":0.25,"Snow":0.07, Windy: 0.03},
+    weatherSummer:{"Rain":0.16,"Fog":0.1,"Thunderstorm":0.06,"Cloudy":0.25, Windy: 0.03},
+    weatherAutumn:{"Thunderstorm":0.02,"Snow":0.07,"Rain":0.16,"Fog":0.15,"Cloudy":0.25, Windy: 0.03},
+    weatherWinter:{"Snow":0.225,"Diamond Dust":0.008,"Fog":0.2,"Cloudy":0.25,"Rain":0.065, Windy: 0.03},
+  },
   'DK-CPH': {
-    label:"Copenhagen", region:"North Europe", terrain:"Bay",
+    label:"Copenhagen", region:"North Europe", terrain:"Bay", flag: '🇩🇰',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Rain":0.15,"Fog":0.1,"Cloudy":0.2,"Snow":0.05, Windy: 0.03},
     weatherSummer:{"Heat Wave":0.01,"Rain":0.125,"Cloudy":0.2,"Fog":0.075,"Thunderstorm":0.1, Windy: 0.03},
@@ -374,7 +390,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.0075,"Cloudy":0.25,"Fog":0.125,"Rain":0.05,"Snow":0.2, Windy: 0.03},
   },
   'EG-CAI': {
-    label:"Cairo", region:"Mediterranean", terrain:"Bay",
+    label:"Cairo", region:"Mediterranean", terrain:"Bay", flag: '🇪🇬',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Athens',
     weatherSpring:{"Fog":0.1,"Sandstorm":0.125,"Cloudy":0.15,"Heat Wave":0.025,"Rain":0.05, Windy: 0.075},
     weatherSummer:{"Sandstorm":0.125,"Cloudy":0.175,"Rain":0.05,"Fog":0.1,"Heat Wave":0.075, Windy: 0.075},
@@ -382,7 +398,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.15,"Fog":0.15,"Sandstorm":0.125,"Rain":0.05,"Snow":0.01, Windy: 0.075},
   },
   'ES-MAD': {
-    label:"Madrid", region:"North Europe", terrain:"Rural",
+    label:"Madrid", region:"North Europe", terrain:"Rural", flag: '🇪🇸',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Rain":0.15,"Heat Wave":0.025,"Thunderstorm":0.025,"Cloudy":0.15, Snow: 0.01, Windy: 0.025},
     weatherSummer:{"Cloudy":0.15,"Thunderstorm":0.1,"Rain":0.075,"Heat Wave":0.1, Windy: 0.025},
@@ -390,7 +406,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.075,"Diamond Dust":0.004,"Cloudy":0.175,"Snow":0.125, Windy: 0.025},
   },
   'ES-MLG': {
-    label:"Malaga", region:"Mediterranean", terrain:"Beach",
+    label:"Malaga", region:"Mediterranean", terrain:"Beach", flag: '🇪🇸',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Thunderstorm":0.01,"Cloudy":0.1,"Heat Wave":0.01,"Fog":0.11,"Rain":0.1, Sandstorm: 0.05, Windy: 0.05},
     weatherSummer:{"Heat Wave":0.125,"Thunderstorm":0.1,"Fog":0.075,"Cloudy":0.1,"Rain":0.075, Sandstorm: 0.05, Windy: 0.05},
@@ -398,7 +414,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.125,"Fog":0.125,"Cloudy":0.15,"Snow":0.025, Sandstorm: 0.05, Windy: 0.05},
   },
   'ES-REMOTE-GEN': {
-    label:"Spain (Remote)", region:"North Europe", terrain:"Grasslands",
+    label:"Spain (Remote)", region:"North Europe", terrain:"Grasslands", flag: '🇪🇸',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Cloudy":0.15,"Thunderstorm":0.05,"Rain":0.15,"Fog":0.1},
     weatherSummer:{"Rain":0.1,"Cloudy":0.15,"Heat Wave":0.05,"Thunderstorm":0.15,"Fog":0.1},
@@ -406,7 +422,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.05,"Fog":0.15,"Snow":0.15,"Cloudy":0.2},
   },
   'FI-HEL': {
-    label:"Helsinki", region:"North Europe", terrain:"Bay", icyRock: true,
+    label:"Helsinki", region:"North Europe", terrain:"Bay", icyRock: true, flag: '🇫🇮',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Athens',
     weatherSpring:{"Fog":0.1,"Snow":0.05,"Rain":0.1,"Cloudy":0.2},
     weatherSummer:{"Cloudy":0.2,"Rain":0.1,"Fog":0.075,"Thunderstorm":0.1},
@@ -414,7 +430,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.15,"Cloudy":0.2,"Diamond Dust":0.005,"Snow":0.2,"Rain":0.05},
   },
   'FI-LPP': {
-    label:"Hamina", region:"North Europe", terrain:"Bay", icyRock: true,
+    label:"Hamina", region:"North Europe", terrain:"Bay", icyRock: true, flag: '🇫🇮',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Athens',
     weatherSpring:{"Rain":0.15,"Cloudy":0.225,"Fog":0.125,"Snow":0.075},
     weatherSummer:{"Cloudy":0.2,"Thunderstorm":0.1,"Fog":0.1,"Rain":0.125},
@@ -422,7 +438,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.175,"Diamond Dust":0.008,"Rain":0.05,"Snow":0.225,"Cloudy":0.25},
   },
   'FR-GNB': {
-    label:"Grenoble", region:"North Europe", terrain: "Mountain",
+    label:"Grenoble", region:"North Europe", terrain: "Mountain", flag: '🇫🇷',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Rain":0.125,"Thunderstorm":0.01,"Snow":0.05,"Cloudy":0.2, Windy: 0.05},
     weatherSummer:{"Rain":0.1,"Thunderstorm":0.1,"Cloudy":0.2,"Heat Wave":0.1, Windy: 0.05},
@@ -430,7 +446,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.2,"Snow":0.2,"Diamond Dust":0.005,"Rain":0.05, Windy: 0.05},
   },
   'FR-PAR': {
-    label:"Paris", region:"North Europe", terrain:"Gardens",
+    label:"Paris", region:"North Europe", terrain:"Gardens", flag: '🇫🇷',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Cloudy":0.1,"Thunderstorm":0.1,"Rain":0.1, Snow: 0.01},
     weatherSummer:{"Heat Wave":0.1,"Rain":0.1,"Thunderstorm":0.15,"Cloudy":0.1},
@@ -438,7 +454,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.01,"Rain":0.05,"Cloudy":0.15,"Snow":0.1,},
   },
   'FR-RNS': {
-    label:"Rennes", region:"North Europe", terrain:"Gardens",
+    label:"Rennes", region:"North Europe", terrain:"Gardens", flag: '🇫🇷',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Thunderstorm":0.025,"Rain":0.1,"Cloudy":0.2, Snow: 0.01},
     weatherSummer:{"Rain":0.05,"Thunderstorm":0.1,"Cloudy":0.2,"Heat Wave":0.05},
@@ -446,7 +462,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.2,"Diamond Dust":0.0025,"Rain":0.05,"Snow":0.15},
   },
   'GH-ACC': {
-    label:"Accra", region:"Africa / Middle East", terrain:"Grasslands",
+    label:"Accra", region:"Africa / Middle East", terrain:"Grasslands", flag: '🇬🇭',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Etc/GMT',
     weatherSpring:{"Heat Wave":0.1,"Cloudy":0.15,"Fog":0.15,"Rain":0.1,"Thunderstorm":0.1, Windy: 0.05},
     weatherSummer:{"Cloudy":0.15,"Rain":0.01,"Fog":0.15,"Heat Wave":0.2,"Thunderstorm":0.2, Windy: 0.05},
@@ -454,7 +470,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.15,"Heat Wave":0.05,"Thunderstorm":0.025,"Cloudy":0.15,"Rain":0.15, Windy: 0.05},
   },
   'GR-ATH': {
-    label:"Athens", region:"Mediterranean", terrain:"Bay",
+    label:"Athens", region:"Mediterranean", terrain:"Bay", flag: '🇬🇷',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Athens',
     weatherSpring:{"Cloudy":0.2,"Fog":0.1,"Rain":0.125,"Thunderstorm":0.05,"Heat Wave":0.05, Windy: 0.05},
     weatherSummer:{"Rain":0.1,"Cloudy":0.2,"Heat Wave":0.125,"Thunderstorm":0.125,"Fog":0.075, Windy: 0.05},
@@ -462,7 +478,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.225,"Rain":0.1,"Fog":0.15,"Diamond Dust":0.005,"Snow":0.125, Windy: 0.05},
   },
   'HK-HKG': {
-    label:"Hong Kong", region:"Asia", terrain:"Urban",
+    label:"Hong Kong", region:"Asia", terrain:"Urban", flag: '🇭🇰',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Hong_Kong',
     weatherSpring:{"Heat Wave":0.025,"Rain":0.1,"Fog":0.15,"Thunderstorm":0.025,"Cloudy":0.15},
     weatherSummer:{"Fog":0.125,"Heat Wave":0.075,"Thunderstorm":0.1,"Rain":0.05,"Cloudy":0.15},
@@ -470,7 +486,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.1,"Fog":0.175,"Snow":0.125,"Cloudy":0.175,"Diamond Dust":0.001},
   },
   'HR-ZAG': {
-    label:"Zagreb", terrain:"Grasslands", region: "Mediterranean",
+    label:"Zagreb", terrain:"Grasslands", region: "Mediterranean", flag: '🇭🇷',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Rain":0.1,"Cloudy":0.15,"Thunderstorm":0.05,"Fog":0.1, Windy: 0.025},
     weatherSummer:{"Cloudy":0.15,"Heat Wave":0.125,"Fog":0.05,"Rain":0.1,"Thunderstorm":0.125, Windy: 0.025},
@@ -478,7 +494,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.001,"Cloudy":0.15,"Fog":0.125,"Snow":0.125,"Rain":0.075, Windy: 0.025},
   },
   'HU-BUD': {
-    label:"Budapest", region:"North Europe", terrain:"Rural",
+    label:"Budapest", region:"North Europe", terrain:"Rural", flag: '🇭🇺',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Rain":0.125,"Heat Wave":0.025,"Cloudy":0.2,"Thunderstorm":0.025, Windy: 0.025},
     weatherSummer:{"Cloudy":0.2,"Thunderstorm":0.1,"Rain":0.1,"Heat Wave":0.1, Windy: 0.025},
@@ -486,7 +502,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.0025,"Cloudy":0.2,"Snow":0.15,"Rain":0.05, Windy: 0.025},
   },
   'ID-CGK': {
-    label:"Jakarta", region:"Pacific Islands", terrain:"Tropical",
+    label:"Jakarta", region:"Pacific Islands", terrain:"Tropical", flag: '🇮🇩',
     hemiLat: 'South', hemiLong: 'East', timezone: 'Asia/Jakarta',
     weatherAutumn:{"Cloudy":0.1,"Heat Wave":0.1,"Fog":0.15,"Thunderstorm":0.05,"Rain":0.15, Windy: 0.01},
     weatherWinter:{"Thunderstorm":0.05,"Fog":0.15,"Cloudy":0.1,"Rain":0.2, Windy: 0.01},
@@ -494,7 +510,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Rain":0.1,"Heat Wave":0.15,"Thunderstorm":0.2,"Cloudy":0.1,"Fog":0.15, Windy: 0.01},
   },
   'IE-DUB': {
-    label:"Dublin", region:"North Europe", terrain:"Grasslands",
+    label:"Dublin", region:"North Europe", terrain:"Grasslands", flag: '🇮🇪',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Dublin',
     weatherSpring:{"Fog":0.05,"Thunderstorm":0.15,"Cloudy":0.2,"Rain":0.15, Snow: 0.025, Windy: 0.025},
     weatherSummer:{"Fog":0.05,"Cloudy":0.2,"Thunderstorm":0.2,"Heat Wave":0.1,"Rain":0.1, Windy: 0.025},
@@ -502,7 +518,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.05,"Cloudy":0.2,"Diamond Dust":0.01,"Fog":0.1,"Snow":0.25,"Thunderstorm":0.05, Windy: 0.025},
   },
   'IL-HFA': {
-    label:"Haifa", region:"Africa / Middle East", terrain:"Desert",
+    label:"Haifa", region:"Africa / Middle East", terrain:"Desert", flag: '🇮🇱',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Jerusalem',
     weatherSpring:{"Sandstorm":0.125,"Fog":0.025,"Cloudy":0.05,"Rain":0.025, Windy: 0.03},
     weatherSummer:{"Cloudy":0.05,"Sandstorm":0.125,"Fog":0.025,"Thunderstorm":0.05,"Rain":0.01,"Heat Wave":0.05, Windy: 0.03},
@@ -510,7 +526,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.025,"Rain":0.025,"Cloudy":0.05,"Sandstorm":0.125, Windy: 0.03}
   },
   'IL-TLV': {
-    label:"Tel Aviv", region:"Africa / Middle East", terrain:"Desert",
+    label:"Tel Aviv", region:"Africa / Middle East", terrain:"Desert", flag: '🇮🇱',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Jerusalem',
     weatherSpring:{"Heat Wave":0.1,"Sandstorm":0.125,"Fog":0.05,"Cloudy":0.05,"Rain":0.01, Windy: 0.05},
     weatherSummer:{"Sandstorm":0.125,"Cloudy":0.05,"Heat Wave":0.25,"Fog":0.05,"Rain":0.05, Windy: 0.05},
@@ -518,7 +534,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.01,"Fog":0.05,"Cloudy":0.05,"Sandstorm":0.125, Windy: 0.05}
   },
   'IN-BLR': {
-    label:"Bangalore", region:"Asia", terrain:"Urban",
+    label:"Bangalore", region:"Asia", terrain:"Urban", flag: '🇮🇳',
     hemiLat: 'South', hemiLong: 'East', timezone: 'Asia/Kolkata',
     weatherSpring:{"Rain":0.1,"Cloudy":0.075,"Fog":0.075},
     weatherSummer:{"Cloudy":0.075,"Rain":0.05,"Fog":0.075, 'Heat Wave': 0.025, 'Thunderstorm': 0.1},
@@ -526,7 +542,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Heat Wave":0.15,"Rain":0.05,"Cloudy":0.075,"Fog":0.075}
   },
   'IN-HYD': {
-    label:"Hyderabad", region:"Asia", terrain:"Urban",
+    label:"Hyderabad", region:"Asia", terrain:"Urban", flag: '🇮🇳',
     hemiLat: 'South', hemiLong: 'East', timezone: 'Asia/Kolkata',
     weatherSpring:{"Rain":0.125,"Cloudy":0.075,"Fog":0.075},
     weatherSummer:{"Cloudy":0.075,"Rain":0.05,"Fog":0.075, 'Thunderstorm': 0.1, "Heat Wave":0.1},
@@ -534,7 +550,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.1,"Cloudy":0.075,"Fog":0.075}
   },
   'IT-MIL': {
-    label:"Milan", region:"North Europe", terrain:"Grasslands",
+    label:"Milan", region:"North Europe", terrain:"Grasslands", flag: '🇮🇹',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Thunderstorm":0.05,"Heat Wave":0.025,"Cloudy":0.125,"Rain":0.125, Snow: 0.01, Windy: 0.05},
     weatherSummer:{"Thunderstorm":0.1,"Cloudy":0.125,"Heat Wave":0.1,"Rain":0.125, Windy: 0.05},
@@ -542,7 +558,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.1,"Snow":0.175,"Cloudy":0.175,"Diamond Dust":0.005, Windy: 0.05},
   },
   'IT-ROM': {
-    label:"Rome", region:"Mediterranean", terrain:"Gardens",
+    label:"Rome", region:"Mediterranean", terrain:"Gardens", flag: '🇮🇹',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Heat Wave":0.05,"Thunderstorm":0.05,"Rain":0.1,"Cloudy":0.15, Windy: 0.05},
     weatherSummer:{"Rain":0.1,"Cloudy":0.15,"Thunderstorm":0.15,"Heat Wave":0.15, Windy: 0.05},
@@ -550,7 +566,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Snow":0.1,"Rain":0.05,"Thunderstorm":0.05,"Cloudy":0.15, Windy: 0.05},
   },
   'JP-FUK': {
-    label:"Fukuoka", region:"Asia", terrain:"Beach",
+    label:"Fukuoka", region:"Asia", terrain:"Beach", flag: '🇯🇵',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Tokyo',
     weatherSpring:{"Rain":0.15,"Snow":0.025,"Cloudy":0.15,"Fog":0.1, Sandstorm: 0.025},
     weatherSummer:{"Rain":0.1,"Thunderstorm":0.1,"Fog":0.075,"Heat Wave":0.05,"Cloudy":0.15, Sandstorm: 0.025},
@@ -558,7 +574,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.2,"Diamond Dust":0.0025,"Snow":0.15,"Rain":0.05,"Fog":0.15, Sandstorm: 0.025},
   },
   'JP-KIX': {
-    label:"Sanda", region:"Asia", terrain:"Rural",
+    label:"Sanda", region:"Asia", terrain:"Rural", flag: '🇯🇵',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Tokyo',
     weatherSpring:{"Snow":0.025,"Rain":0.1,"Fog":0.01,"Cloudy":0.125},
     weatherSummer:{"Thunderstorm":0.1,"Fog":0.01,"Rain":0.1,"Cloudy":0.1},
@@ -566,7 +582,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.0025,"Snow":0.15,"Rain":0.075,"Fog":0.025,"Cloudy":0.15},
   },
   'JP-NRT': {
-    label:"Chiba", region:"Asia", terrain:"Urban",
+    label:"Chiba", region:"Asia", terrain:"Urban", flag: '🇯🇵',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Tokyo',
     weatherSpring:{"Snow":0.01,"Cloudy":0.15,"Rain":0.125,"Fog":0.1},
     weatherSummer:{"Fog":0.075,"Rain":0.1,"Thunderstorm":0.1,"Cloudy":0.15,"Heat Wave":0.05},
@@ -574,7 +590,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.004,"Snow":0.15,"Fog":0.125,"Cloudy":0.2,"Rain":0.075},
   },
   'JP-OSA': {
-    label:"Osaka", region:"Asia", terrain:"Beach",
+    label:"Osaka", region:"Asia", terrain:"Beach", flag: '🇯🇵',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Tokyo',
     weatherSpring:{"Snow":0.025,"Rain":0.125,"Fog":0.1,"Cloudy":0.175, Sandstorm: 0.025},
     weatherSummer:{"Rain":0.1,"Thunderstorm":0.1,"Cloudy":0.175,"Heat Wave":0.025,"Fog":0.1, Sandstorm: 0.025},
@@ -582,7 +598,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Snow":0.125,"Diamond Dust":0.002,"Fog":0.15,"Cloudy":0.25,"Rain":0.1, Sandstorm: 0.025},
   },
   'JP-TOK': {
-    label:"Tokyo", region:"Asia", terrain:"Urban",
+    label:"Tokyo", region:"Asia", terrain:"Urban", flag: '🇯🇵',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Tokyo',
     weatherSpring:{"Thunderstorm":0.05,"Rain":0.05,"Snow":0.05,"Fog":0.05,"Cloudy":0.2},
     weatherSummer:{"Cloudy":0.2,"Thunderstorm":0.1,"Heat Wave":0.1,"Rain":0.1,"Fog":0.05},
@@ -590,7 +606,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.05,"Snow":0.2,"Thunderstorm":0.05,"Cloudy":0.2,"Fog":0.05,"Diamond Dust":0.01},
   },
   'KE-NBO': {
-    label:"Nairobi", region:"Africa / Middle East", terrain:"Grasslands",
+    label:"Nairobi", region:"Africa / Middle East", terrain:"Grasslands", flag: '🇰🇪',
     hemiLat: 'South', hemiLong: 'East', timezone: 'Africa/Nairobi',
     weatherAutumn:{"Thunderstorm":0.075,"Rain":0.1,"Cloudy":0.15,"Heat Wave":0.025, Windy: 0.025},
     weatherWinter:{"Thunderstorm":0.125,"Cloudy":0.2,"Heat Wave":0.1,"Rain":0.075, Windy: 0.025},
@@ -598,7 +614,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Cloudy":0.2,"Rain":0.1,"Snow":0.05, Windy: 0.025},
   },
   'KR-ICN': {
-    label:"Anyang-Si", region:"Asia", terrain:"Beach",
+    label:"Anyang-Si", region:"Asia", terrain:"Beach", flag: '🇰🇷',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Seoul',
     weatherSpring:{"Cloudy":0.175,"Snow":0.025,"Fog":0.1,"Rain":0.175,"Thunderstorm":0.05, Sandstorm: 0.025},
     weatherSummer:{"Cloudy":0.15,"Thunderstorm":0.125,"Rain":0.1,"Fog":0.075,"Heat Wave":0.05, Sandstorm: 0.025},
@@ -606,7 +622,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.15,"Rain":0.05,"Cloudy":0.2,"Snow":0.15,"Diamond Dust":0.0025, Sandstorm: 0.025},
   },
   'KR-SEO': {
-    label:"Seoul", region:"Asia", terrain:"Beach",
+    label:"Seoul", region:"Asia", terrain:"Beach", flag: '🇰🇷',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Seoul',
     weatherSpring:{"Thunderstorm":0.05,"Cloudy":0.1,"Rain":0.1,"Snow":0.025,"Fog":0.1, Sandstorm: 0.025},
     weatherSummer:{"Fog":0.1,"Heat Wave":0.075,"Thunderstorm":0.125,"Rain":0.025,"Cloudy":0.1, Sandstorm: 0.025},
@@ -614,7 +630,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.1,"Cloudy":0.1,"Diamond Dust":0.005,"Rain":0.05,"Snow":0.15, Sandstorm: 0.025},
   },
   'LT-VNO': {
-    label:"Vilnius", region:"North Europe", terrain:"Rural",
+    label:"Vilnius", region:"North Europe", terrain:"Rural", flag: '🇱🇹',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Athens',
     weatherSpring:{"Cloudy":0.2,"Rain":0.1,"Snow":0.025, Windy: 0.025},
     weatherSummer:{"Rain":0.1,"Cloudy":0.2,"Thunderstorm":0.05, Windy: 0.025},
@@ -622,15 +638,15 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.005,"Rain":0.075,"Cloudy":0.25,"Snow":0.2, Windy: 0.025},
   },
   'MX-MEX': {
-    label:"Mexico City", region:"North America", terrain:"Desert",
+    label:"Mexico City", region:"North America", terrain:"Desert", flag: '🇲🇽',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
-    weatherSpring:{"Cloudy":0.15,"Rain":0.025,"Sandstorm":0.125,"Heat Wave":0.025, Windy: 0.05},
-    weatherSummer:{"Sandstorm":0.125,"Heat Wave":0.15,"Thunderstorm":0.05,"Cloudy":0.15,"Rain":0.025, Windy: 0.05},
-    weatherAutumn:{"Sandstorm":0.125,"Heat Wave":0.05,"Rain":0.025,"Cloudy":0.15, Windy: 0.05},
-    weatherWinter:{"Cloudy":0.15,"Rain":0.05,"Sandstorm":0.125, Windy: 0.05},
+    weatherSpring:{"Cloudy":0.15,"Rain":0.025,"Sandstorm":0.125,"Heat Wave":0.025, Windy: 0.1},
+    weatherSummer:{"Sandstorm":0.125,"Heat Wave":0.15,"Thunderstorm":0.05,"Cloudy":0.15,"Rain":0.025, Windy: 0.1},
+    weatherAutumn:{"Sandstorm":0.125,"Heat Wave":0.05,"Rain":0.025,"Cloudy":0.15, Windy: 0.1},
+    weatherWinter:{"Cloudy":0.15,"Rain":0.05,"Sandstorm":0.125, Windy: 0.1},
   },
   'MY-KUL': {
-    label:"Kuala Lumpur", region:"Pacific Islands", terrain:"Tropical",
+    label:"Kuala Lumpur", region:"Pacific Islands", terrain:"Tropical", flag: '🇲🇾',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Kuala_Lumpur',
     weatherSpring:{"Rain":0.1,"Fog":0.05, "Thunderstorm":0.15,"Cloudy":0.1,"Heat Wave":0.05},
     weatherSummer:{"Thunderstorm":0.1,"Cloudy":0.1,"Fog":0.05,"Rain":0.15},
@@ -638,7 +654,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.1,"Heat Wave":0.15,"Thunderstorm":0.2,"Fog":0.05,"Rain":0.1},
   },
   'NG-LAG': {
-    label:"Lagos", region:"Africa / Middle East", terrain:"Beach",
+    label:"Lagos", region:"Africa / Middle East", terrain:"Beach", flag: '🇳🇬',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Africa/Lagos',
     weatherSpring:{"Fog":0.1,"Rain":0.15,"Cloudy":0.175,"Thunderstorm":0.05,"Heat Wave":0.05, Sandstorm: 0.025},
     weatherSummer:{"Rain":0.075,"Thunderstorm":0.2,"Heat Wave":0.25,"Fog":0.1,"Cloudy":0.175, Sandstorm: 0.025},
@@ -646,7 +662,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.125,"Fog":0.15,"Thunderstorm":0.025,"Cloudy":0.175,"Heat Wave":0.025, Sandstorm: 0.025}
   },
   'NL-GRQ': {
-    label:"Groningen", region:"North Europe", terrain:"Bay",
+    label:"Groningen", region:"North Europe", terrain:"Bay", flag: '🇳🇱',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Rain":0.125,"Fog":0.15,"Snow":0.1,"Cloudy":0.175,"Diamond Dust":0.0025},
     weatherSummer:{"Rain":0.1,"Fog":0.125,"Heat Wave":0.025,"Cloudy":0.175,"Thunderstorm":0.025},
@@ -654,7 +670,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.2,"Diamond Dust":0.0075,"Snow":0.225,"Rain":0.05,"Fog":0.175},
   },
   'NO-OSL': {
-    label:"Oslo", region:"North Europe", terrain:"Bay",
+    label:"Oslo", region:"North Europe", terrain:"Bay", flag: '🇳🇴',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Fog":0.125,"Cloudy":0.15,"Snow":0.1,"Diamond Dust":0.001,"Rain":0.075},
     weatherSummer:{"Fog":0.1,"Cloudy":0.175,"Rain":0.125},
@@ -662,7 +678,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.225,"Snow":0.25,"Fog":0.15,"Diamond Dust":0.0085,"Rain":0.025},
   },
   'NZ-AKL': {
-    label:"Auckland", region:"Australia / New Zealand", terrain:"Oceanic",
+    label:"Auckland", region:"Australia / New Zealand", terrain:"Oceanic", flag: '🇳🇿',
     hemiLat: 'South', hemiLong: 'East', timezone: 'Pacific/Auckland',
     weatherAutumn:{"Fog":0.125,"Thunderstorm":0.075,"Cloudy":0.15,"Rain":0.125},
     weatherWinter:{"Fog":0.15,"Rain":0.075,"Snow":0.05,"Diamond Dust":0.001,"Cloudy":0.175},
@@ -670,7 +686,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Thunderstorm":0.1,"Cloudy":0.15,"Fog":0.1,"Rain":0.1},
   },
   'NZ-WLG': {
-    label:"Wellington", region:"Australia / New Zealand", terrain:"Oceanic",
+    label:"Wellington", region:"Australia / New Zealand", terrain:"Oceanic", flag: '🇳🇿',
     hemiLat: 'South', hemiLong: 'East', timezone: 'Pacific/Auckland',
     weatherAutumn:{"Fog":0.15,"Cloudy":0.125,"Thunderstorm":0.05,"Rain":0.1},
     weatherWinter:{"Fog":0.175,"Diamond Dust":0.002,"Snow":0.075,"Cloudy":0.15,"Rain":0.075},
@@ -678,7 +694,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Thunderstorm":0.1,"Cloudy":0.125,"Rain":0.075,"Fog":0.125},
   },
   'PE-LIM': {
-    label:"Lima", region:"South America", terrain:"Mountain",
+    label:"Lima", region:"South America", terrain:"Mountain", flag: '🇵🇪',
     hemiLat: 'South', hemiLong: 'West', timezone: 'America/Lima',
     weatherAutumn:{"Heat Wave":0.05,"Rain":0.2,"Thunderstorm":0.1,"Cloudy":0.2,"Fog":0.15},
     weatherWinter:{"Snow":0.025,"Cloudy":0.225,"Thunderstorm":0.025,"Fog":0.1,"Rain":0.2},
@@ -686,7 +702,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Heat Wave":0.125,"Fog":0.125,"Rain":0.1,"Thunderstorm":0.2,"Cloudy":0.225},
   },
   'PH-CEB': {
-    label:"Cebu City", region:"Pacific Islands", terrain:"Beach",
+    label:"Cebu City", region:"Pacific Islands", terrain:"Beach", flag: '🇵🇭',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Manila',
     weatherSpring:{"Rain":0.1,"Cloudy":0.15,"Fog":0.05,"Heat Wave":0.1,"Thunderstorm":0.1, Sandstorm: 0.025},
     weatherSummer:{"Fog":0.05,"Heat Wave":0.15,"Rain":0.025,"Thunderstorm":0.2,"Cloudy":0.15, Sandstorm: 0.025},
@@ -694,7 +710,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.075,"Cloudy":0.175,"Rain":0.15,"Thunderstorm":0.025, Sandstorm: 0.025},
   },
   'PH-MNL': {
-    label:"Manila", region:"Pacific Islands", terrain:"Beach",
+    label:"Manila", region:"Pacific Islands", terrain:"Beach", flag: '🇵🇭',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Manila',
     weatherSpring:{"Thunderstorm":0.1,"Fog":0.05,"Cloudy":0.15,"Heat Wave":0.05,"Rain":0.075, Sandstorm: 0.025},
     weatherSummer:{"Rain":0.05,"Fog":0.05,"Heat Wave":0.125,"Thunderstorm":0.125,"Cloudy":0.15, Sandstorm: 0.025},
@@ -702,7 +718,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.1,"Cloudy":0.175,"Rain":0.15, Sandstorm: 0.025},
   },
   'PH-QZT': {
-    label:"Quezon City", region:"Pacific Islands", terrain:"Beach",
+    label:"Quezon City", region:"Pacific Islands", terrain:"Beach", flag: '🇵🇭',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Manila',
     weatherSpring:{"Fog":0.05,"Rain":0.125,"Thunderstorm":0.075,"Heat Wave":0.075,"Cloudy":0.15, Sandstorm: 0.025},
     weatherSummer:{"Fog":0.025,"Thunderstorm":0.125,"Heat Wave":0.15,"Rain":0.075,"Cloudy":0.15, Sandstorm: 0.025},
@@ -710,7 +726,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.2,"Fog":0.075,"Cloudy":0.175, Sandstorm: 0.025},
   },
   'PL-KRK': {
-    label:"Krakow", region:"North Europe", terrain:"Grasslands",
+    label:"Krakow", region:"North Europe", terrain:"Grasslands", flag: '🇵🇱',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Rain":0.15,"Snow":0.03,"Cloudy":0.225,"Thunderstorm":0.025, Windy: 0.05},
     weatherSummer:{"Cloudy":0.225,"Heat Wave":0.075,"Rain":0.1,"Thunderstorm":0.1, Windy: 0.05},
@@ -718,7 +734,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.1,"Diamond Dust":0.005,"Snow":0.15,"Cloudy":0.25, Windy: 0.05},
   },
   'PL-WAW': {
-    label:"Warsaw", region:"North Europe", terrain:"Grasslands",
+    label:"Warsaw", region:"North Europe", terrain:"Grasslands", flag: '🇵🇱',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Thunderstorm":0.05,"Fog":0.05,"Cloudy":0.25,"Rain":0.1, Snow: 0.025, Windy: 0.05},
     weatherSummer:{"Fog":0.05,"Cloudy":0.25,"Heat Wave":0.025,"Rain":0.05,"Thunderstorm":0.1, Windy: 0.05},
@@ -726,7 +742,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.002,"Rain":0.025,"Cloudy":0.25,"Fog":0.075,"Snow":0.15, Windy: 0.05}
   },
   'PL-WRO': {
-    label:"Wroclaw", region:"North Europe", terrain:"Rural",
+    label:"Wroclaw", region:"North Europe", terrain:"Rural", flag: '🇵🇱',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Cloudy":0.225,"Rain":0.15,"Thunderstorm":0.05,"Snow":0.025, Windy: 0.025},
     weatherSummer:{"Heat Wave":0.05,"Cloudy":0.225,"Rain":0.075,"Thunderstorm":0.1, Windy: 0.025},
@@ -734,7 +750,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.15,"Snow":0.125,"Cloudy":0.225,"Diamond Dust":0.0025, Windy: 0.025},
   },
   'PT-LIS': {
-    label:"Lisbon", region:"North Europe", terrain:"Beach",
+    label:"Lisbon", region:"North Europe", terrain:"Beach", flag: '🇵🇹',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/London',
     weatherSpring:{"Fog":0.1,"Rain":0.1,"Thunderstorm":0.01,"Cloudy":0.15,"Heat Wave":0.01, Sandstorm: 0.025},
     weatherSummer:{"Thunderstorm":0.075,"Fog":0.1,"Heat Wave":0.1,"Cloudy":0.125,"Rain":0.075, Sandstorm: 0.025},
@@ -742,7 +758,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.175,"Rain":0.1,"Fog":0.15,"Snow":0.15,"Diamond Dust":0.001, Sandstorm: 0.025}
   },
   'RO-BUH': {
-    label:"Bucharest", region:"North Europe", terrain:"Rural",
+    label:"Bucharest", region:"North Europe", terrain:"Rural", flag: '🇷🇴',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Athens',
     weatherSpring:{"Rain":0.125,"Thunderstorm":0.025,"Fog":0.025,"Cloudy":0.2, Windy: 0.025},
     weatherSummer:{"Cloudy":0.175,"Rain":0.075,"Heat Wave":0.1,"Thunderstorm":0.1, Windy: 0.025},
@@ -750,7 +766,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.05,"Snow":0.15,"Diamond Dust":0.0025,"Cloudy":0.225,"Rain":0.1, Windy: 0.025},
   },
   'RU-MSK': {
-    label:"Moscow", region:"North Europe", terrain:"Urban",
+    label:"Moscow", region:"North Europe", terrain:"Urban", flag: '🇷🇺',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Moscow',
     weatherSpring:{"Cloudy":0.2,"Rain":0.1,"Snow":0.05},
     weatherSummer:{"Cloudy":0.2,"Heat Wave":0.01,"Rain":0.075,"Thunderstorm":0.075},
@@ -758,7 +774,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.0075,"Snow":0.225,"Rain":0.025,"Cloudy":0.25},
   },
   'SE-STO': {
-    label:"Stockholm", region:"North Europe", terrain:"Bay",
+    label:"Stockholm", region:"North Europe", terrain:"Bay", flag: '🇸🇪',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Snow":0.05,"Fog":0.15,"Cloudy":0.15,"Rain":0.125},
     weatherSummer:{"Thunderstorm":0.05,"Rain":0.1,"Fog":0.125,"Cloudy":0.15},
@@ -766,7 +782,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.2,"Snow":0.2,"Rain":0.075,"Fog":0.175,"Diamond Dust":0.0075},
   },
   'SG-SIN': {
-    label:"Singapore", region:"Pacific Islands", terrain:"Tropical",
+    label:"Singapore", region:"Pacific Islands", terrain:"Tropical", flag: '🇸🇬',
     hemiLat: 'South', hemiLong: 'East', timezone: 'Asia/Singapore',
     weatherAutumn:{"Rain":0.15,"Thunderstorm":0.15,"Fog":0.15,"Cloudy":0.15},
     weatherWinter:{"Heat Wave":0.2,"Rain":0.1,"Fog":0.15,"Cloudy":0.15,"Thunderstorm":0.2},
@@ -774,7 +790,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherSummer:{"Rain":0.2,"Thunderstorm":0.2,"Fog":0.15,"Cloudy":0.15},
   },
   'SK-BTS': {
-    label:"Bratislava", region:"North Europe", terrain:"Rural",
+    label:"Bratislava", region:"North Europe", terrain:"Rural", flag: '🇸🇰',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Vienna',
     weatherSpring:{"Heat Wave":0.025,"Thunderstorm":0.025,"Cloudy":0.2,"Rain":0.125,"Fog":0.025, Windy: 0.025},
     weatherSummer:{"Cloudy":0.2,"Rain":0.1,"Thunderstorm":0.125,"Heat Wave":0.125, Windy: 0.025},
@@ -782,7 +798,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.1,"Cloudy":0.2,"Fog":0.125,"Diamond Dust":0.003,"Snow":0.175, Windy: 0.025},
   },
   'TH-BKK': {
-    label:"Bangkok", region:"Asia", terrain:"Grasslands",
+    label:"Bangkok", region:"Asia", terrain:"Grasslands", flag: '🇹🇭',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Bangkok',
     weatherSpring:{"Fog":0.05,"Rain":0.1,"Cloudy":0.1,"Thunderstorm":0.1},
     weatherSummer:{"Thunderstorm":0.05,"Rain":0.1,"Fog":0.075,"Cloudy":0.15},
@@ -790,7 +806,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.05,"Heat Wave":0.15,"Cloudy":0.1,"Fog":0.05,"Thunderstorm":0.15},
   },
   'TR-IST': {
-    label:"Istanbul", region:"Mediterranean", terrain:"Bay",
+    label:"Istanbul", region:"Mediterranean", terrain:"Bay", flag: '🇹🇷',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Istanbul',
     weatherSpring:{"Cloudy":0.2,"Rain":0.15,"Fog":0.175,"Heat Wave":0.05,"Thunderstorm":0.05},
     weatherSummer:{"Thunderstorm":0.15,"Heat Wave":0.15,"Fog":0.15,"Cloudy":0.2,"Rain":0.1},
@@ -798,7 +814,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.225,"Snow":0.125,"Diamond Dust":0.001,"Rain":0.1,"Fog":0.2}
   },
   'TW-CHG': {
-    label:"Changhua", region:"Pacific Islands", terrain:"Beach",
+    label:"Changhua", region:"Pacific Islands", terrain:"Beach", flag: '🇹🇼',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Taipei',
     weatherSpring:{"Fog":0.1,"Heat Wave":0.025,"Rain":0.1,"Thunderstorm":0.025,"Cloudy":0.15, Sandstorm: 0.025},
     weatherSummer:{"Thunderstorm":0.125,"Fog":0.1,"Heat Wave":0.125,"Cloudy":0.15,"Rain":0.075, Sandstorm: 0.025},
@@ -806,7 +822,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.15,"Snow":0.1,"Cloudy":0.2,"Rain":0.1, Sandstorm: 0.025},
   },
   'TW-NTC': {
-    label:"New Taipei City", region:"Pacific Islands", terrain:"Urban",
+    label:"New Taipei City", region:"Pacific Islands", terrain:"Urban", flag: '🇹🇼',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Taipei',
     weatherSpring:{"Cloudy":0.15,"Heat Wave":0.05,"Fog":0.05,"Rain":0.125,"Thunderstorm":0.05},
     weatherSummer:{"Fog":0.025,"Rain":0.05,"Cloudy":0.15,"Thunderstorm":0.125,"Heat Wave":0.1},
@@ -814,7 +830,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.1,"Cloudy":0.2,"Snow":0.125,"Diamond Dust":0.005},
   },
   'TW-TAO': {
-    label:"Taoyuan City", region:"Pacific Islands", terrain:"Gardens",
+    label:"Taoyuan City", region:"Pacific Islands", terrain:"Gardens", flag: '🇹🇼',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Taipei',
     weatherSpring:{"Rain":0.125,"Thunderstorm":0.025,"Fog":0.125,"Cloudy":0.15,"Heat Wave":0.025},
     weatherSummer:{"Cloudy":0.15,"Rain":0.05,"Thunderstorm":0.125,"Heat Wave":0.1,"Fog":0.1},
@@ -822,7 +838,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.15,"Cloudy":0.15,"Rain":0.1,"Snow":0.05},
   },
   'TW-TNN': {
-    label:"Tainan City", region:"Pacific Islands", terrain:"Beach",
+    label:"Tainan City", region:"Pacific Islands", terrain:"Beach", flag: '🇹🇼',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Taipei',
     weatherSpring:{"Cloudy":0.15,"Heat Wave":0.025,"Thunderstorm":0.025,"Fog":0.1,"Rain":0.1, Sandstorm: 0.025},
     weatherSummer:{"Thunderstorm":0.1,"Fog":0.1,"Heat Wave":0.1,"Cloudy":0.15,"Rain":0.05, Sandstorm: 0.025},
@@ -830,7 +846,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Snow":0.075,"Rain":0.075,"Cloudy":0.15,"Fog":0.15, Sandstorm: 0.025},
   },
   'TW-TPE': {
-    label:"Taipei", region:"Pacific Islands", terrain:"Beach",
+    label:"Taipei", region:"Pacific Islands", terrain:"Beach", flag: '🇹🇼',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Taipei',
     weatherSpring:{"Cloudy":0.175,"Heat Wave":0.05,"Fog":0.175,"Thunderstorm":0.05,"Rain":0.125, Sandstorm: 0.025},
     weatherSummer:{"Heat Wave":0.125,"Fog":0.15,"Cloudy":0.2,"Rain":0.05,"Thunderstorm":0.125, Sandstorm: 0.025},
@@ -838,7 +854,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.085,"Cloudy":0.225,"Fog":0.2,"Snow":0.1,"Diamond Dust":0.001, Sandstorm: 0.025},
   },
   'TW-ZBC': {
-    label:"Zhubei City", region:"Pacific Islands", terrain:"Beach",
+    label:"Zhubei City", region:"Pacific Islands", terrain:"Beach", flag: '🇹🇼',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Asia/Taipei',
     weatherSpring:{"Thunderstorm":0.025,"Cloudy":0.15,"Heat Wave":0.025,"Rain":0.125,"Fog":0.125, Sandstorm: 0.025},
     weatherSummer:{"Fog":0.1,"Cloudy":0.15,"Heat Wave":0.1,"Thunderstorm":0.1,"Rain":0.1, Sandstorm: 0.025},
@@ -846,7 +862,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.2,"Snow":0.05,"Fog":0.15,"Rain":0.125, Sandstorm: 0.025},
   },
   'UA-KIE': {
-    label:"Kyiv", region:"North Europe", terrain:"Urban",
+    label:"Kyiv", region:"North Europe", terrain:"Urban", flag: '🇺🇦',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/Athens',
     weatherSpring:{"Fog":0.125,"Thunderstorm":0.025,"Cloudy":0.175,"Heat Wave":0.025,"Rain":0.125, Snow: 0.025, Windy: 0.02},
     weatherSummer:{"Heat Wave":0.1,"Thunderstorm":0.125,"Cloudy":0.175,"Fog":0.1,"Rain":0.1, Windy: 0.02},
@@ -854,7 +870,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.1,"Fog":0.15,"Cloudy":0.225,"Snow":0.15,"Diamond Dust":0.0025, Windy: 0.02},
   },
   'UK-CBG': {
-    label:"Cambridge, UK", region:"North Europe", terrain:"Gardens",
+    label:"Cambridge, UK", region:"North Europe", terrain:"Gardens", flag: '🇬🇧',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/London',
     weatherSpring:{"Rain":0.2,"Thunderstorm":0.1,"Fog":0.05,"Cloudy":0.2, Snow: 0.025},
     weatherSummer:{"Rain":0.15,"Thunderstorm":0.15,"Fog":0.05,"Cloudy":0.2,"Heat Wave":0.05},
@@ -862,7 +878,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.25,"Thunderstorm":0.05,"Fog":0.05,"Diamond Dust":0.01,"Rain":0.05,"Snow":0.225},
   },
   'UK-LON': {
-    label:"London", region:"North Europe", terrain:"Urban",
+    label:"London", region:"North Europe", terrain:"Urban", flag: '🇬🇧',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/London',
     weatherSpring:{"Thunderstorm":0.1,"Cloudy":0.25,"Rain":0.2,"Fog":0.25, Snow: 0.025},
     weatherSummer:{"Rain":0.15,"Fog":0.25,"Cloudy":0.25,"Thunderstorm":0.25},
@@ -870,7 +886,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.1,"Snow":0.175,"Thunderstorm":0.05,"Rain":0.05,"Diamond Dust":0.01,"Cloudy":0.2},
   },
   'UK-MAN': {
-    label:"Manchester", region:"North Europe", terrain:"Grasslands",
+    label:"Manchester", region:"North Europe", terrain:"Grasslands", flag: '🇬🇧',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/London',
     weatherSpring:{"Cloudy":0.2,"Rain":0.2,"Thunderstorm":0, Snow: 0.025},
     weatherSummer:{"Rain":0.2,"Thunderstorm":0.2,"Cloudy":0.2,"Heat Wave":0.05},
@@ -878,7 +894,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.05,"Thunderstorm":0.05,"Diamond Dust":0.005,"Cloudy":0.2,"Snow":0.2},
   },
   'UK-OXF': {
-    label:"Oxford", region:"North Europe", terrain:"Grasslands",
+    label:"Oxford", region:"North Europe", terrain:"Grasslands", flag: '🇬🇧',
     hemiLat: 'North', hemiLong: 'East', timezone: 'Europe/London',
     weatherSpring:{"Fog":0.075,"Snow":0.01,"Cloudy":0.2,"Rain":0.1},
     weatherSummer:{"Rain":0.075,"Fog":0.05,"Cloudy":0.175,"Heat Wave":0.05,"Thunderstorm":0.125},
@@ -886,7 +902,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Snow":0.15,"Cloudy":0.225,"Fog":0.1,"Diamond Dust":0.005,"Rain":0.125},
   },
   'US-ARB': {
-    label:"Ann Arbor", region:"North America", terrain:"Urban",
+    label:"Ann Arbor", region:"North America", terrain:"Urban", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Rain":0.15,"Thunderstorm":0.05,"Cloudy":0.15, Snow: 0.025},
     weatherSummer:{"Heat Wave":0.05,"Rain":0.1,"Thunderstorm":0.15,"Cloudy":0.15},
@@ -894,7 +910,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.15,"Snow":0.15,"Rain":0.1,"Diamond Dust":0.005}
   },
   'US-AST': {
-    label:"Lithia Springs", region:"North America", terrain:"Rural",
+    label:"Lithia Springs", region:"North America", terrain:"Rural", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Thunderstorm":0.1,"Cloudy":0.2,"Heat Wave":0.05,"Rain":0.1, Windy: 0.025},
     weatherSummer:{"Thunderstorm":0.2,"Rain":0.05,"Heat Wave":0.15,"Cloudy":0.2, Windy: 0.025},
@@ -902,7 +918,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.2,"Snow":0.01,"Cloudy":0.2, Windy: 0.025},
   },
   'US-ATL': {
-    label:"Atlanta", region:"North America", terrain:"Urban",
+    label:"Atlanta", region:"North America", terrain:"Urban", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Rain":0.1,"Thunderstorm":0.05,"Cloudy":0.2,"Heat Wave":0.05},
     weatherSummer:{"Cloudy":0.2,"Heat Wave":0.15,"Rain":0.05,"Thunderstorm":0.15},
@@ -910,7 +926,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.25,"Snow":0.01,"Rain":0.2},
   },
   'US-AUS': {
-    label:"Austin", region:"North America", terrain:"Grasslands",
+    label:"Austin", region:"North America", terrain:"Grasslands", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
     weatherSpring:{"Heat Wave":0.025,"Cloudy":0.1,"Sandstorm":0.1,"Rain":0.05, Windy: 0.025},
     weatherSummer:{"Thunderstorm":0.075,"Sandstorm":0.1,"Heat Wave":0.125,"Rain":0.025,"Cloudy":0.1, Windy: 0.025},
@@ -918,7 +934,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.15,"Snow":0.05,"Sandstorm":0.1,"Rain":0.05, Windy: 0.025},
   },
   'US-BEV': {
-    label:"Beverly Hills", region:"North America", terrain:"Mountain",
+    label:"Beverly Hills", region:"North America", terrain:"Mountain", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Cloudy":0.15,"Rain":0.1,"Heat Wave":0.01,"Fog":0.05, Windy: 0.05},
     weatherSummer:{"Fog":0.05,"Heat Wave":0.125,"Rain":0.05,"Cloudy":0.15,"Thunderstorm":0.1, Windy: 0.05},
@@ -926,7 +942,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.125,"Cloudy":0.2,"Fog":0.125, Windy: 0.05},
   },
   'US-BLD': {
-    label:"Boulder", region:"North America", terrain:"Mountain", magneticField: true,
+    label:"Boulder", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver',
     weatherSpring:{"Rain":0.1,"Thunderstorm":0.1,"Snow":0.075,"Fog":0.05, Windy: 0.05},
     weatherSummer:{"Rain":0.1,"Heat Wave":0.2,"Thunderstorm":0.1,"Fog":0.05,Snow:0.03, Windy: 0.05},
@@ -934,7 +950,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Thunderstorm":0.05,"Snow":0.275,"Cloudy":0.3,"Rain":0.01,"Diamond Dust":0.01, Windy: 0.05},
   },
   'US-BNA': {
-    label:"Nashville", region:"North America", terrain:"Rural",
+    label:"Nashville", region:"North America", terrain:"Rural", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
     weatherSpring:{"Heat Wave":0.05,"Cloudy":0.15,"Thunderstorm":0.05,"Rain":0.1, Windy: 0.075},
     weatherSummer:{"Rain":0.05,"Cloudy":0.15,"Heat Wave":0.1,"Thunderstorm":0.125, Windy: 0.125},
@@ -942,7 +958,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Snow":0.01,"Cloudy":0.15,"Rain":0.15, Windy: 0.025},
   },
   'US-BOS': {
-    label:"Boston", region:"North America", terrain:"Urban",
+    label:"Boston", region:"North America", terrain:"Urban", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Cloudy":0.1,"Rain":0.1,"Thunderstorm":0.1, Snow: 0.025},
     weatherSummer:{"Cloudy":0.1,"Rain":0.1,"Thunderstorm":0.1},
@@ -950,7 +966,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.05,"Cloudy":0.2,"Diamond Dust":0.005,"Thunderstorm":0.05,"Snow":0.25},
   },
   'US-BOT': {
-    label:"Bothell", region:"North America", terrain:"Bay",
+    label:"Bothell", region:"North America", terrain:"Bay", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Cloudy":0.15,"Rain":0.15,"Snow":0.025,"Fog":0.15, Windy: 0.025},
     weatherSummer:{"Fog":0.125,"Heat Wave":0.01,"Rain":0.1,"Cloudy":0.175,"Thunderstorm":0.1, Windy: 0.025},
@@ -958,7 +974,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.2,"Rain":0.075,"Diamond Dust":0.005,"Cloudy":0.225,"Snow":0.2, Windy: 0.025},
   },
   'US-BVE': {
-    label:"Bellevue", region:"North America", terrain:"Bay",
+    label:"Bellevue", region:"North America", terrain:"Bay", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Cloudy":0.25,"Rain":0.1,"Thunderstorm":0.025,"Fog":0.125,"Snow":0.01, Windy: 0.025},
     weatherSummer:{"Fog":0.1,"Thunderstorm":0.1,"Cloudy":0.25,"Heat Wave":0.025,"Rain":0.075, Windy: 0.025},
@@ -966,7 +982,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.1,"Diamond Dust":0.009,"Snow":0.2,"Cloudy":0.25,"Fog":0.2, Windy: 0.025},
   },
   'US-CAM': {
-    label:"Cambridge, MA", region:"North America", terrain:"Urban",
+    label:"Cambridge, MA", region:"North America", terrain:"Urban", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Snow":0.025,"Fog":0.15,"Cloudy":0.15,"Rain":0.15},
     weatherSummer:{"Thunderstorm":0.1,"Fog":0.15,"Cloudy":0.15,"Rain":0.1,"Heat Wave":0.05},
@@ -974,7 +990,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.005,"Fog":0.15,"Rain":0.1,"Snow":0.2,"Cloudy":0.15},
   },
   'US-CBF': {
-    label:"Council Bluffs", region:"North America", terrain:"Rural",
+    label:"Council Bluffs", region:"North America", terrain:"Rural", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
     weatherSpring:{"Thunderstorm":0.05,"Heat Wave":0.05,"Rain":0.15,"Cloudy":0.15, Snow: 0.01, Windy: 0.025},
     weatherSummer:{"Thunderstorm":0.25,"Rain":0.1,"Cloudy":0.15,"Heat Wave":0.1, Windy: 0.05},
@@ -982,7 +998,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Snow":0.15,"Diamond Dust":0.005,"Rain":0.1,"Cloudy":0.2, Windy: 0.025},
   },
   'US-CHAP': {
-    label:"Chapel Hill", region:"North America", terrain:"Rural",
+    label:"Chapel Hill", region:"North America", terrain:"Rural", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Cloudy":0.2,"Thunderstorm":0.05,"Rain":0.1, Windy: 0.025},
     weatherSummer:{"Cloudy":0.2,"Rain":0.05,"Heat Wave":0.1,"Thunderstorm":0.15, Windy: 0.05},
@@ -990,15 +1006,15 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.2,"Snow":0.025,"Rain":0.15, Windy: 0.025},
   },
   'US-CHD': {
-    label:"Chandler", region:"North America", terrain:"Desert",
+    label:"Chandler", region:"North America", terrain:"Desert", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver',
-    weatherSpring:{"Sandstorm":0.2,"Heat Wave":0.05,"Rain":0.01, Windy: 0.075},
-    weatherSummer:{"Sandstorm":0.2,"Rain":0.01,"Heat Wave":0.2,"Thunderstorm":0.04, Windy: 0.075},
-    weatherAutumn:{"Rain":0.01,"Heat Wave":0.1,"Sandstorm":0.2, Windy: 0.075},
-    weatherWinter:{"Rain":0.01,"Sandstorm":0.2, Windy: 0.075},
+    weatherSpring:{"Sandstorm":0.2,"Heat Wave":0.05,"Rain":0.01, Windy: 0.1},
+    weatherSummer:{"Sandstorm":0.2,"Rain":0.01,"Heat Wave":0.2,"Thunderstorm":0.04, Windy: 0.1},
+    weatherAutumn:{"Rain":0.01,"Heat Wave":0.1,"Sandstorm":0.2, Windy: 0.1},
+    weatherWinter:{"Rain":0.01,"Sandstorm":0.2, Windy: 0.1},
   },
   'US-CHI': {
-    label:"Chicago", region:"North America", terrain:"Bay",
+    label:"Chicago", region:"North America", terrain:"Bay", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
     weatherSpring:{"Rain":0.15,"Snow":0.025,"Cloudy":0.2,"Fog":0.1,"Thunderstorm":0.05},
     weatherSummer:{"Thunderstorm":0.15,"Rain":0.05,"Cloudy":0.2,"Heat Wave":0.025,"Fog":0.1},
@@ -1006,7 +1022,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.1,"Rain":0.1,"Diamond Dust":0.01,"Cloudy":0.2,"Snow":0.25},
   },
   'US-CKV': {
-    label:"Clarksville", region:"North America", terrain:"Rural",
+    label:"Clarksville", region:"North America", terrain:"Rural", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
     weatherSpring:{"Heat Wave":0.025,"Thunderstorm":0.025,"Cloudy":0.15,"Rain":0.1, Windy: 0.05},
     weatherSummer:{"Heat Wave":0.075,"Thunderstorm":0.1,"Cloudy":0.15,"Rain":0.05, Windy: 0.075},
@@ -1014,7 +1030,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.125,"Snow":0.05,"Cloudy":0.15, Windy: 0.05},
   },
   'US-CLT': {
-    label:"Charlotte", region:"North America", terrain:"Forest",
+    label:"Charlotte", region:"North America", terrain:"Forest", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Thunderstorm":0.05,"Cloudy":0.15,"Heat Wave":0.01,"Rain":0.15,"Fog":0.05, Windy: 0.05},
     weatherSummer:{"Cloudy":0.15,"Heat Wave":0.1,"Fog":0.05,"Rain":0.1,"Thunderstorm":0.15, Windy: 0.05},
@@ -1022,7 +1038,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.1,"Rain":0.2,"Cloudy":0.15,"Snow":0.01, Windy: 0.05},
   },
   'US-CMH': {
-    label: 'Columbus', region: 'North America', terrain: 'Forest',
+    label: 'Columbus', region: 'North America', terrain: 'Forest', flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
     weatherSpring: {'Cloudy': 0.1, 'Heat Wave': 0.01, Rain: 0.1, Thunderstorm: 0.05, Snow: 0.01},
     weatherSummer: {Cloudy: 0.1, 'Heat Wave': 0.075, Rain: 0.05, Thunderstorm: 0.125},
@@ -1030,7 +1046,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter: {Cloudy: 0.1, Rain: 0.05, Snow: 0.1, 'Diamond Dust': 0.005},
   },
   'US-CMH-NBY': {
-    label: 'New Albany', region: 'North America', terrain: 'Forest',
+    label: 'New Albany', region: 'North America', terrain: 'Forest', flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
     weatherSpring: {'Cloudy': 0.1, 'Heat Wave': 0.01, Rain: 0.1, Thunderstorm: 0.05, Snow: 0.01},
     weatherSummer: {Cloudy: 0.1, 'Heat Wave': 0.075, Rain: 0.05, Thunderstorm: 0.125},
@@ -1038,7 +1054,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter: {Cloudy: 0.1, Rain: 0.05, Snow: 0.1, 'Diamond Dust': 0.005},
   },
   'US-DAL': {
-    label:"Dallas", region:"North America", terrain:"Urban",
+    label:"Dallas", region:"North America", terrain:"Urban", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
     weatherSpring:{"Thunderstorm":0.05,"Rain":0.075,"Heat Wave":0.05,"Cloudy":0.15, Windy: 0.05},
     weatherSummer:{"Rain":0.05,"Thunderstorm":0.1,"Cloudy":0.15,"Heat Wave":0.1, Windy: 0.075},
@@ -1046,7 +1062,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.15,"Snow":0.01,"Rain":0.15, Windy: 0.05},
   },
   'US-DEN': {
-    label:"Denver", region:"North America", terrain:"Mountain", magneticField: true,
+    label:"Denver", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver',
     weatherSpring:{"Fog":0.05,"Cloudy":0.2,"Rain":0.1,"Snow":0.075, Windy: 0.075},
     weatherSummer:{"Cloudy":0.175,"Rain":0.075,"Fog":0.025,"Heat Wave":0.075,"Thunderstorm":0.1,Snow:0.03, Windy: 0.075},
@@ -1054,7 +1070,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.005,"Snow":0.175,"Rain":0.1,"Fog":0.075,"Cloudy":0.2, Windy: 0.075},
   },
   'US-DFW': {
-    label:"Midlothian", region:"North America", terrain:"Rural",
+    label:"Midlothian", region:"North America", terrain:"Rural", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
     weatherSpring:{"Rain":0.05,"Thunderstorm":0.1,"Heat Wave":0.05,"Cloudy":0.1, Windy: 0.05},
     weatherSummer:{"Heat Wave":0.1,"Thunderstorm":0.1,"Cloudy":0.1, Windy: 0.075},
@@ -1062,7 +1078,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.15,"Cloudy":0.15,"Snow":0.01, Windy: 0.05},
   },
   'US-DTW': {
-    label:"Detroit", region:"North America", terrain:"Bay",
+    label:"Detroit", region:"North America", terrain:"Bay", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
     weatherSpring:{"Cloudy":0.2,"Rain":0.15,"Fog":0.1,"Thunderstorm":0.1, Snow: 0.01},
     weatherSummer:{"Fog":0.1,"Rain":0.05,"Thunderstorm":0.15,"Cloudy":0.2,"Heat Wave":0.05},
@@ -1070,7 +1086,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Snow":0.2,"Cloudy":0.15,"Rain":0.05,"Fog":0.1,"Diamond Dust":0.005},
   },
   'US-HEN': {
-    label:"Henderson", region:"North America", terrain:"Urban",
+    label:"Henderson", region:"North America", terrain:"Urban", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Sandstorm":0.1,"Rain":0.025,"Cloudy":0.075,"Heat Wave":0.05,"Thunderstorm":0.025},
     weatherSummer:{"Cloudy":0.075,"Heat Wave":0.1,"Thunderstorm":0.05,"Sandstorm":0.1},
@@ -1078,7 +1094,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Heat Wave":0.075,"Cloudy":0.075,"Rain":0.075,"Sandstorm":0.1},
   },
   'US-IAD': {
-    label:"Ashburn, Leesburg, Sterling", region:"North America", terrain:"Rural",
+    label:"Ashburn, Leesburg, Sterling", region:"North America", terrain:"Rural", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Cloudy":0.2,"Rain":0.1,"Thunderstorm":0.1,"Heat Wave":0.05, Windy: 0.05},
     weatherSummer:{"Thunderstorm":0.175,"Rain":0.025,"Cloudy":0.2,"Heat Wave":0.15, Windy: 0.075},
@@ -1086,7 +1102,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.2,"Rain":0.15,"Snow":0.01, Windy: 0.05},
   },
   'US-IRV': {
-    label:"Irvine", region:"North America", terrain:"Beach",
+    label:"Irvine", region:"North America", terrain:"Beach", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Cloudy":0.05,"Rain":0.05,"Heat Wave":0.05, Sandstorm: 0.02},
     weatherSummer:{"Heat Wave":0.1,"Cloudy":0.05,"Rain":0.05, Sandstorm: 0.02},
@@ -1094,7 +1110,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.075,"Cloudy":0.075, Sandstorm: 0.02},
   },
   'US-KCI': {
-    label:"Kansas City", region:"North America", terrain:"Rural",
+    label:"Kansas City", region:"North America", terrain:"Rural", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
     weatherSpring:{"Cloudy":0.15,"Heat Wave":0.025,"Rain":0.15,"Thunderstorm":0.05, Windy: 0.075},
     weatherSummer:{"Heat Wave":0.1,"Thunderstorm":0.15,"Cloudy":0.15,"Rain":0.05, Windy: 0.1},
@@ -1102,7 +1118,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.15,"Cloudy":0.2,"Snow":0.05, Windy: 0.075},
   },
   'US-KIR': {
-    label:"Kirkland", region:"North America", terrain:"Bay",
+    label:"Kirkland", region:"North America", terrain:"Bay", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Rain":0.15,"Thunderstorm":0.025,"Fog":0.1,"Cloudy":0.2, Snow: 0.025},
     weatherSummer:{"Rain":0.1,"Cloudy":0.2,"Heat Wave":0.05,"Thunderstorm":0.1,"Fog":0.1},
@@ -1110,7 +1126,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Snow":0.15,"Diamond Dust":0.005,"Cloudy":0.2,"Fog":0.1,"Rain":0.05},
   },
   'US-LAX': {
-    label:"Los Angeles", region:"North America", terrain:"Beach",
+    label:"Los Angeles", region:"North America", terrain:"Beach", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Rain":0.05,"Cloudy":0.05,"Heat Wave":0.05, Sandstorm: 0.03},
     weatherSummer:{"Cloudy":0.05,"Rain":0.05,"Heat Wave":0.15, Sandstorm: 0.03},
@@ -1118,7 +1134,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.05,"Rain":0.075, Sandstorm: 0.03},
   },
   'US-LNR': {
-    label:"Lenoir", region:"North America", terrain:"Forest",
+    label:"Lenoir", region:"North America", terrain:"Forest", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Rain":0.15,"Thunderstorm":0.1,"Cloudy":0.2},
     weatherSummer:{"Cloudy":0.2,"Heat Wave":0.1,"Rain":0.1,"Thunderstorm":0.15},
@@ -1126,7 +1142,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.1,"Snow":0.05,"Cloudy":0.2,"Thunderstorm":0.1},
   },
   'US-MIA': {
-    label:"Miami", region:"North America", terrain:"Beach",
+    label:"Miami", region:"North America", terrain:"Beach", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Heat Wave":0.15,"Rain":0.15,"Thunderstorm":0.15,Sandstorm: 0.035},
     weatherSummer:{"Heat Wave":0.2,"Thunderstorm":0.2,"Rain":0.1,Sandstorm: 0.035},
@@ -1134,7 +1150,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Snow":0.001,"Rain":0.1,"Thunderstorm":0.15,Sandstorm: 0.035},
   },
   'US-MNK': {
-    label:"Moncks Corner", region:"North America", terrain:"Forest",
+    label:"Moncks Corner", region:"North America", terrain:"Forest", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Fog":0.1,"Cloudy":0.15,"Rain":0.15},
     weatherSummer:{"Heat Wave":0.1,"Thunderstorm":0.15,"Cloudy":0.15,"Rain":0.05,"Fog":0.1},
@@ -1142,7 +1158,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.15,"Rain":0.1,"Cloudy":0.15,"Snow":0.05},
   },
   'US-MSN': {
-    label:"Madison", region:"North America", terrain:"Gardens",
+    label:"Madison", region:"North America", terrain:"Gardens", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
     weatherSpring:{"Rain":0.15,"Cloudy":0.15,"Fog":0.15,"Snow":0.05,"Thunderstorm":0.025},
     weatherSummer:{"Fog":0.15,"Cloudy":0.15,"Thunderstorm":0.15,"Rain":0.05},
@@ -1150,7 +1166,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.005,"Cloudy":0.15,"Fog":0.05,"Snow":0.2,"Rain":0.05},
   },
   'US-MTV': {
-    label:"Mountain View", region:"North America", terrain:"Bay",
+    label:"Mountain View", region:"North America", terrain:"Bay", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Thunderstorm":0.01,"Cloudy":0.05,"Heat Wave":0.05,"Rain":0.01},
     weatherSummer:{"Cloudy":0.05,"Thunderstorm":0.01,"Heat Wave":0.05,"Rain":0.01,"Fog":0.05},
@@ -1158,7 +1174,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Thunderstorm":0.1,"Cloudy":0.1,"Rain":0.1},
   },
   'US-NYC': {
-    label:"New York City", region:"North America", terrain:"Urban",
+    label:"New York City", region:"North America", terrain:"Urban", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Cloudy":0.175,"Heat Wave":0.01,"Rain":0.125,"Fog":0.15,"Thunderstorm":0.05, Snow: 0.03},
     weatherSummer:{"Fog":0.125,"Heat Wave":0.1,"Rain":0.1,"Thunderstorm":0.1,"Cloudy":0.175},
@@ -1166,7 +1182,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.175,"Cloudy":0.25,"Rain":0.05,"Diamond Dust":0.0075,"Snow":0.15},
   },
   'US-PCT': {
-    label:"Princeton", region:"North America", terrain:"Urban",
+    label:"Princeton", region:"North America", terrain:"Urban", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Thunderstorm":0.05,"Rain":0.1,"Cloudy":0.1, Snow: 0.01},
     weatherSummer:{"Heat Wave":0.1,"Thunderstorm":0.1,"Rain":0.1,"Cloudy":0.15},
@@ -1174,7 +1190,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.001,"Rain":0.05,"Snow":0.125,"Cloudy":0.2},
   },
   'US-PIT': {
-    label:"Pittsburgh", region:"North America", terrain:"Forest",
+    label:"Pittsburgh", region:"North America", terrain:"Forest", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Thunderstorm":0.05,"Snow":0.05,"Fog":0.025,"Cloudy":0.2,"Rain":0.15},
     weatherSummer:{"Fog":0.025,"Rain":0.05,"Heat Wave":0.1,"Thunderstorm":0.15,"Cloudy":0.2},
@@ -1182,7 +1198,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.2,"Rain":0.05,"Snow":0.2,"Fog":0.025,"Diamond Dust":0.005},
   },
   'US-PLV': {
-    label:"Playa Vista", region:"North America", terrain:"Beach",
+    label:"Playa Vista", region:"North America", terrain:"Beach", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Thunderstorm":0.05,"Cloudy":0.1,"Heat Wave":0.025,"Rain":0.025,"Fog":0.1, Sandstorm: 0.035},
     weatherSummer:{"Heat Wave":0.125,"Cloudy":0.1,"Fog":0.1,"Thunderstorm":0.075, Sandstorm: 0.035},
@@ -1190,7 +1206,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.15,"Cloudy":0.15,"Rain":0.075, Sandstorm: 0.035}
   },
   'US-PRY': {
-    label:"Pryor Creek", region:"North America", terrain:"Rural",
+    label:"Pryor Creek", region:"North America", terrain:"Rural", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
     weatherSpring:{"Cloudy":0.1,"Rain":0.05,"Heat Wave":0.05,"Thunderstorm":0.15, Snow: 0.01, Windy: 0.075},
     weatherSummer:{"Thunderstorm":0.2,"Rain":0.025,"Cloudy":0.1,"Heat Wave":0.1, Windy: 0.1},
@@ -1198,7 +1214,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.05,"Cloudy":0.15,"Snow":0.075, Windy: 0.075},
   },
   'US-PVU': {
-    label:"Provo", region:"North America", terrain:"Mountain", magneticField: true,
+    label:"Provo", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver',
     weatherSpring:{"Cloudy":0.125,"Rain":0.15,"Snow":0.01,"Thunderstorm":0.025,"Fog":0.125, Windy: 0.05},
     weatherSummer:{"Fog":0.125,"Cloudy":0.125,"Rain":0.05,"Thunderstorm":0.15,"Heat Wave":0.05, Windy: 0.05},
@@ -1206,7 +1222,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.175,"Fog":0.175,"Diamond Dust":0.005,"Rain":0.1,"Snow":0.15, Windy: 0.05},
   },
   'US-RDU': {
-    label:"Durham", region:"North America", terrain:"Forest",
+    label:"Durham", region:"North America", terrain:"Forest", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Cloudy":0.2,"Rain":0.15,"Thunderstorm":0.1},
     weatherSummer:{"Heat Wave":0.1,"Thunderstorm":0.15,"Cloudy":0.2,"Rain":0.05},
@@ -1214,7 +1230,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.15,"Snow":0.05,"Cloudy":0.2},
   },
   'US-RES': {
-    label:"Reston", region:"North America", terrain:"Gardens",
+    label:"Reston", region:"North America", terrain:"Gardens", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Heat Wave":0.025,"Thunderstorm":0.05,"Rain":0.15,"Cloudy":0.15},
     weatherSummer:{"Thunderstorm":0.1,"Cloudy":0.125,"Rain":0.1,"Heat Wave":0.075},
@@ -1222,7 +1238,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.15,"Cloudy":0.2},
   },
   'US-RMD': {
-    label:"Redmond", region:"North America", terrain:"Bay",
+    label:"Redmond", region:"North America", terrain:"Bay", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Rain":0.1,"Fog":0.125,"Cloudy":0.15,"Snow":0.01},
     weatherSummer:{"Thunderstorm":0.1,"Cloudy":0.175,"Rain":0.1,"Fog":0.1,"Heat Wave":0.01},
@@ -1230,7 +1246,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.2,"Diamond Dust":0.005,"Snow":0.2,"Rain":0.075,"Cloudy":0.2},
   },
   'US-SAN': {
-    label:"San Diego", region:"North America", terrain:"Mountain",
+    label:"San Diego", region:"North America", terrain:"Mountain", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Rain":0.025,"Fog":0.05,"Heat Wave":0.025,"Thunderstorm":0.05,"Cloudy":0.2},
     weatherSummer:{"Fog":0.05,"Heat Wave":0.1,"Thunderstorm":0.075,"Cloudy":0.2},
@@ -1238,7 +1254,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.2,"Rain":0.1,"Fog":0.05},
   },
   'US-SAT': {
-    label:"San Antonio", region:"North America", terrain:"Grasslands",
+    label:"San Antonio", region:"North America", terrain:"Grasslands", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Chicago',
     weatherSpring:{"Rain":0.1,"Heat Wave":0.075,"Cloudy":0.15,"Thunderstorm":0.05},
     weatherSummer:{"Cloudy":0.15,"Thunderstorm":0.1,"Heat Wave":0.125,"Rain":0.05},
@@ -1246,7 +1262,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Rain":0.15,"Cloudy":0.2},
   },
   'US-SBO': {
-    label:"San Bruno", region:"North America", terrain:"Bay",
+    label:"San Bruno", region:"North America", terrain:"Bay", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Rain":0.025,"Fog":0.05,"Cloudy":0.15},
     weatherSummer:{"Fog":0.05,"Thunderstorm":0.025,"Cloudy":0.15,"Rain":0.025,"Heat Wave":0.05},
@@ -1254,7 +1270,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.05,"Cloudy":0.15,"Rain":0.075}
   },
   'US-SEA': {
-    label:"Seattle", region:"North America", terrain:"Bay",
+    label:"Seattle", region:"North America", terrain:"Bay", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Rain":0.3,"Fog":0.1,"Cloudy":0.3,"Thunderstorm":0.1, Snow: 0.025},
     weatherSummer:{"Heat Wave":0.025,"Rain":0.2,"Thunderstorm":0.2,"Cloudy":0.3,"Fog":0.1},
@@ -1262,7 +1278,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.1,"Cloudy":0.35,"Rain":0.15,"Diamond Dust":0.0025,"Snow":0.15},
   },
   'US-SFO': {
-    label:"San Francisco", region:"North America", terrain:"Bay",
+    label:"San Francisco", region:"North America", terrain:"Bay", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Thunderstorm":0.01,"Rain":0.01,"Cloudy":0.05,"Fog":0.15},
     weatherSummer:{"Rain":0.01,"Cloudy":0.05,"Heat Wave":0.1,"Fog":0.25,"Thunderstorm":0.01},
@@ -1270,7 +1286,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Cloudy":0.1,"Rain":0.05,"Fog":0.2,"Snow":0.005,"Thunderstorm":0.1},
   },
   'US-SLC': {
-    label:"Salt Lake City", region:"North America", terrain:"Mountain", magneticField: true,
+    label:"Salt Lake City", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver',
     weatherSpring:{"Fog":0.15,"Thunderstorm":0.025,"Rain":0.125,"Cloudy":0.15, Snow: 0.01, Windy: 0.05},
     weatherSummer:{"Heat Wave":0.1,"Rain":0.1,"Fog":0.15,"Thunderstorm":0.1,"Cloudy":0.15, Windy: 0.05},
@@ -1278,7 +1294,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Diamond Dust":0.005,"Rain":0.05,"Cloudy":0.2,"Fog":0.2,"Snow":0.2, Windy: 0.05}
   },
   'US-SVL': {
-    label:"Sunnyvale", region:"North America", terrain:"Bay",
+    label:"Sunnyvale", region:"North America", terrain:"Bay", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Los_Angeles',
     weatherSpring:{"Thunderstorm":0.025,"Rain":0.025,"Cloudy":0.05},
     weatherSummer:{"Fog":0.025,"Cloudy":0.05,"Rain":0.01,"Thunderstorm":0.04,"Heat Wave":0.05},
@@ -1286,7 +1302,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Thunderstorm":0.075,"Rain":0.05,"Cloudy":0.1},
   },
   'US-THN': {
-    label:"Thornton", region:"North America", terrain:"Mountain", magneticField: true,
+    label:"Thornton", region:"North America", terrain:"Mountain", magneticField: true, flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/Denver',
     weatherSpring:{"Rain":0.15,"Thunderstorm":0.05,"Cloudy":0.1,"Fog":0.1,"Snow":0.05, Windy: 0.05},
     weatherSummer:{"Thunderstorm":0.15,"Rain":0.05,"Heat Wave":0.05,"Cloudy":0.1,"Fog":0.1, Windy: 0.05},
@@ -1294,7 +1310,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.05,"Cloudy":0.15,"Rain":0.1,"Diamond Dust":0.002,"Snow":0.2, Windy: 0.05},
   },
   'US-UOS': {
-    label:"Bridgeport", region:"North America", terrain:"Forest",
+    label:"Bridgeport", region:"North America", terrain:"Forest", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Cloudy":0.2,"Thunderstorm":0.05,"Fog":0.05,"Rain":0.1},
     weatherSummer:{"Cloudy":0.2,"Thunderstorm":0.125,"Fog":0.05,"Rain":0.05,"Heat Wave":0.1},
@@ -1302,7 +1318,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Fog":0.05,"Cloudy":0.2,"Snow":0.025,"Rain":0.15},
   },
   'US-WAS': {
-    label:"Washington, DC", region:"North America", terrain:"Urban",
+    label:"Washington, DC", region:"North America", terrain:"Urban", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Cloudy":0.15,"Thunderstorm":0.1,"Heat Wave":0.025,"Rain":0.1},
     weatherSummer:{"Heat Wave":0.15,"Rain":0.1,"Cloudy":0.1,"Thunderstorm":0.15},
@@ -1310,7 +1326,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Snow":0.025,"Cloudy":0.2,"Rain":0.15},
   },
   'US-WRJ': {
-    label:"White River Junction", region:"North America", terrain:"Rural",
+    label:"White River Junction", region:"North America", terrain:"Rural", flag: '🇺🇸',
     hemiLat: 'North', hemiLong: 'West', timezone: 'America/New_York',
     weatherSpring:{"Cloudy":0.1,"Rain":0.1,"Snow":0.05,"Thunderstorm":0.05,"Diamond Dust":0.001, Windy: 0.05},
     weatherSummer:{"Thunderstorm":0.125,"Cloudy":0.1,"Rain":0.05, Windy: 0.075},
@@ -1318,7 +1334,7 @@ export const Globe: {[locId: string]: Location} = {
     weatherWinter:{"Thunderstorm":0.05,"Rain":0,"Diamond Dust":0.01,"Snow":0.35,"Cloudy":0.15, Windy: 0.05},
   },
   'ZA-JNB': {
-    label:"Johannesburg", region:"Africa / Middle East", terrain:"Grasslands",
+    label:"Johannesburg", region:"Africa / Middle East", terrain:"Grasslands", flag: '🇿🇦',
     hemiLat: 'South', hemiLong: 'East', timezone: 'Africa/Johannesburg',
     weatherAutumn:{"Cloudy":0.2,"Heat Wave":0.025,"Rain":0.125,"Thunderstorm":0.025, Windy: 0.025},
     weatherWinter: {"Snow":0.075,"Rain":0.15,"Cloudy":0.2, Windy: 0.025},

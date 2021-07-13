@@ -33,6 +33,8 @@ class SpritePokemon extends PolymerElement {
           height: 40px;
           cursor: pointer;
           background-size: contain;
+          background-repeat: no-repeat;
+          background-size: cover;
         }
 
         img.var0 {

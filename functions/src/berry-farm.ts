@@ -207,8 +207,8 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
       berryPlanted[data.index + 1]
     )
     // Check on wild Pokémon
-    const willEncounter = Math.random() < encounterRate(user.berryPlots)
-    let badge
+    const willEncounter = (Math.random() / 1.5) < encounterRate(user.berryPlots)
+    let badge: Badge
     if (willEncounter) {
       console.log('Will create an encounter')
       badge = getFertilizerPokemon(fertilizer)
@@ -218,7 +218,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
           badge.shiny = true
           console.log('Is shiny', badge)
         }
-        currentBadges.push(new Badge(badge).toString())
+        currentBadges.push(badge.toString())
       }
     }
     // Update bag
@@ -242,7 +242,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
     // TODO AdventureLog update
 
     return {
-      badge: badge ? new Badge(badge).toString() : undefined,
+      badge: badge ? badge.toString() : undefined,
       berryYield,
       berry,
       weed,

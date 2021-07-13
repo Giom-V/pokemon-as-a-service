@@ -16,6 +16,8 @@ import { ITEMS } from './shared/items-list.js';
 import { getForecasts } from './utils.js';
 import { Globe } from './shared/locations-list'
 import * as Q from './shared/quests'
+import * as Pkmn from './shared/pokemon'
+import { Swarms } from './shared/swarms'
 
 class PokeEncounters extends PolymerElement {
   static get template() {
@@ -120,6 +122,8 @@ class PokeEncounters extends PolymerElement {
           <template is="dom-if" if="[[eventsString]]">
             <small>There are some events nearby: <i>[[eventsString]]</i></small> 
           </template>
+          <br>
+          <small>There are swarms of {{swarm}} around.</small>
         </p>
 
         <div id="items-balls">
@@ -190,7 +194,7 @@ class PokeEncounters extends PolymerElement {
   }
 
   updateBag(userData) {
-    const {items, hiddenItemsFound} = userData;
+    const {items, location, hiddenItemsFound} = userData;
     this.items = items;
     this.balls = []
     this.summation = 0
@@ -228,6 +232,7 @@ class PokeEncounters extends PolymerElement {
     if (hiddenItemsFound.includes(Q.CATCH_CHARM_DPPT)) {
       this.hasCatchDppt = Sprite.item('catchingcharm-dppt')
     }
+    this.swarm = Pkmn.get(Swarms[Globe[location].region]).species
   }
 
   async updatePokemon(userData) {

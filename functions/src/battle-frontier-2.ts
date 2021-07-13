@@ -143,6 +143,12 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move<MoveId>,
     })
   }
 
+  // Confusion perhaps?
+  if (target.currentHp <= 0) {
+    target.fainted = true
+    log.add(`${target.species} fainted!`)
+  }
+
   if (move.failed) return log // No-op. Exit now.
 
   // Create move
@@ -1437,6 +1443,7 @@ exports.battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLeaderb
       species.forEach(specie => {
         const respecieBadge = new Badge(specie)
         respecieBadge.shiny = false // Ignore shiny
+        respecieBadge.gender = '' // Ignore gender
         const respecie = respecieBadge.toString()
         if (usage.has(specie)) {
           usage.set(specie, usage.get(respecie) + 1)

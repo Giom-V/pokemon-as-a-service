@@ -63,7 +63,8 @@ export const kanto: PokemonData = {
     "levelAt": 32,
     "defense": 63,
     "type1": "Grass",
-    "levelTo": "potw-003"
+    "levelTo": "potw-003",
+    release: 'greatball',
   },
   "potw-003": {
     "type2": "Poison",
@@ -96,7 +97,8 @@ export const kanto: PokemonData = {
     ],
     "speed": 80,
     "eggBase": "potw-001",
-    "eggGroup": ["Monster", "Grass"]
+    "eggGroup": ["Monster", "Grass"],
+    release: 'ultraball',
   },
   "potw-004": {
     "move": "Ember",
@@ -188,7 +190,8 @@ export const kanto: PokemonData = {
     "spAttack": 80,
     "hp": 58,
     "attack": 64,
-    "levelAt": 36
+    "levelAt": 36,
+    release: 'greatball',
   },
   "potw-006": {
     "pokedex": "Spits fire that is hot enough to melt boulders. Known to cause forest fires unintentionally.",
@@ -239,7 +242,8 @@ export const kanto: PokemonData = {
     "attack": 84,
     "defense": 78,
     "type1": "Fire",
-    "species": "Charizard"
+    "species": "Charizard",
+    release: 'ultraball',
   },
   "potw-007": {
     "levelAt": 16,
@@ -305,7 +309,8 @@ export const kanto: PokemonData = {
     "species": "Wartortle",
     "pokedex": "Often hides in water to stalk unwary prey. For swimming fast, it moves its ears to maintain balance.",
     "speed": 58,
-    "eggBase": "potw-007"
+    "eggBase": "potw-007",
+    release: 'greatball',
   },
   "potw-009": {
     "speed": 78,
@@ -340,6 +345,7 @@ export const kanto: PokemonData = {
       ['Hydro Cannon', 'Flash Cannon', 'Aqua Ring'],
       ['Water Pledge', 'Outrage', 'Mist'],
     ],
+    release: 'ultraball',
   },
   "potw-010": {
     "move": "Bug Bite",
@@ -387,6 +393,7 @@ export const kanto: PokemonData = {
       ['Electroweb'],
       ['Iron Defense'],
     ],
+    release: 'greatball',
   },
   "potw-012": {
     "eggGroup": "Bug",
@@ -416,7 +423,8 @@ export const kanto: PokemonData = {
     "novelMoves": [['Electroweb', 'Confusion'],
       ['Electroweb'],
       ['Air Slash', 'Draining Kiss', 'Tailwind']
-    ]
+    ],
+    release: 'greatball',
   },
   "potw-013": {
     "pokedex": "Often found in forests, eating leaves. It has a sharp venomous stinger on its head.",
@@ -463,7 +471,8 @@ export const kanto: PokemonData = {
       ['String Shot'],
       ['Iron Defense'],
     ],
-    "speed": 35
+    "speed": 35,
+    release: 'greatball',
   },
   "potw-015": {
     "type2": "Poison",
@@ -498,6 +507,7 @@ export const kanto: PokemonData = {
       ['Aerial Ace'],
       ['Brick Break', 'Swords Dance'],
     ],
+    release: 'ultraball',
   },
   "potw-016": {
     "hp": 40,
@@ -561,6 +571,7 @@ export const kanto: PokemonData = {
     "type1": "Normal",
     "levelTo": "potw-018",
     "species": "Pidgeotto",
+    release: 'greatball',
     "pokedex": "Very protective of its sprawling territorial area, this Pokémon will fiercely peck at any intruder."
   },
   "potw-018": {
@@ -592,7 +603,8 @@ export const kanto: PokemonData = {
       ['Brave Bird', 'Feint Attack', 'Tailwind'],
     ],
     "spAttack": 70,
-    "spDefense": 70
+    "spDefense": 70,
+    release: 'ultraball',
   },
   "potw-019": {
     "speed": 72,
@@ -648,7 +660,8 @@ export const kanto: PokemonData = {
       ['Quick Attack', 'Endeavor'],
     ],
     "speed": 97,
-    "eggBase": "potw-019"
+    "eggBase": "potw-019",
+    release: 'greatball',
   },
   "potw-021": {
     "eggGroup": "Flying",
@@ -713,7 +726,8 @@ export const kanto: PokemonData = {
     ],
     "spAttack": 61,
     "spDefense": 61,
-    "hp": 65
+    "hp": 65,
+    release: 'greatball',
   },
   "potw-023": {
     "hp": 35,
@@ -739,6 +753,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Rock Slide'],
       ['Acid Spray', 'Aqua Tail', 'Screech'],
+      ['Seed Bomb', 'Coil'],
     ],
     "spDefense": 54,
     "spAttack": 40
@@ -765,6 +780,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Rock Slide'],
       ['Aqua Tail', 'Screech'],
+      ['Seed Bomb', 'Wrap', 'Coil'],
     ],
     "speed": 80,
     "eggBase": "potw-023",
@@ -809,7 +825,7 @@ export const kanto: PokemonData = {
     "pokedex": "When several of these Pokémon gather, their electricity could build and cause lightning storms.",
     "speed": 90,
     "eggBase": "potw-172",
-    "eggGroup": ["Field", "Fairy"]
+    "eggGroup": ["Field", "Fairy"],
   },
   "potw-026": {
     "eggBase": "potw-172",
@@ -851,7 +867,8 @@ export const kanto: PokemonData = {
       ['Iron Tail'],
       ['Surf', 'Fly'],
     ],
-    "speed": 110
+    "speed": 110,
+    release: 'greatball',
   },
   "potw-027": {
     "eggGroup": "Field",
@@ -936,7 +953,8 @@ export const kanto: PokemonData = {
       ['Throat Chop', 'Swords Dance'],
     ],
     "speed": 65,
-    "eggBase": "potw-027"
+    "eggBase": "potw-027",
+    release: 'greatball',
   },
   "potw-029": {
     "pokedex": "Although small, its venomous barbs render this Pokémon dangerous. The female has smaller horns.",
@@ -994,6 +1012,7 @@ export const kanto: PokemonData = {
     "type1": "Poison",
     "eggGroup": "Undiscovered",
     "species": "Nidorina",
+    release: 'greatball',
     "pokedex": "The female's horn develops slowly. Prefers physical attacks such as clawing and biting."
   },
   "potw-031": {
@@ -1045,7 +1064,8 @@ export const kanto: PokemonData = {
     ],
     "spAttack": 75,
     "spDefense": 85,
-    "hp": 90
+    "hp": 90,
+    release: 'greatball',
   },
   "potw-032": {
     "eggGroup": ["Monster", "Field"],
@@ -1096,6 +1116,7 @@ export const kanto: PokemonData = {
       ['Poison Tail', 'Smart Strike', 'Sandstorm'],
       ['Throat Chop', 'Focus Energy'],
     ],
+    release: 'greatball',
     "spAttack": 55,
     "spDefense": 55,
     "hp": 61,
@@ -1153,6 +1174,7 @@ export const kanto: PokemonData = {
     "defense": 77,
     "type1": "Poison",
     "species": "Nidoking",
+    release: 'greatball',
     "pokedex": "It uses its powerful tail in battle to smash, constrict, then break the prey's bones."
   },
   "potw-035": {
@@ -1290,6 +1312,7 @@ export const kanto: PokemonData = {
     "defense": 40,
     "type1": "Fire",
     "species": "Vulpix",
+    release: 'greatball',
     "pokedex": "At the time of birth, it has just one tail. The tail splits from its tip as it grows older."
   },
   "potw-038": {
@@ -1324,7 +1347,8 @@ export const kanto: PokemonData = {
     "attack": 76,
     "defense": 75,
     "type1": "Fire",
-    "species": "Ninetales"
+    "species": "Ninetales",
+    release: 'greatball',
   },
   "potw-039": {
     "type2": "Fairy",
@@ -1443,6 +1467,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Leech Life'],
       ['Steel Wing', 'Haze'],
+      ['Supersonic'],
     ],
     "spDefense": 40,
     "spAttack": 30,
@@ -1540,7 +1565,8 @@ export const kanto: PokemonData = {
     "attack": 65,
     "defense": 70,
     "type1": "Grass",
-    "species": "Gloom"
+    "species": "Gloom",
+    release: 'greatball',
   },
   "potw-045": {
     "speed": 50,
@@ -1568,10 +1594,11 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Moonblast'],
       ['Solar Beam', 'Hyper Beam', 'Sunny Day']
-    ]
+    ],
+    release: 'greatball',
   },
   "potw-046": {
-    "move": ["X-Scissor", "Giga Drain"],
+    "move": ["Fury Cutter", "Mega Drain"],
     moveTMs: [
       'Solar Beam',
       'Dig',
@@ -1587,6 +1614,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Cross Poison'],
       ['Leech Life', 'Metal Claw', 'Spore'],
+      ['Throat Chop', 'Stun Spore'],
     ],
     "spDefense": 55,
     "spAttack": 45,
@@ -1629,11 +1657,13 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Cross Poison'],
       ['Leech Life', 'Metal Claw', 'Spore'],
+      ['Throat Chop', 'Stun Spore'],
     ],
     "spAttack": 60,
     "spDefense": 80,
     "hp": 60,
-    "attack": 95
+    "attack": 95,
+    release: 'greatball',
   },
   "potw-048": {
     "pokedex": "Lives in the shadows of tall trees where it eats insects. It is attracted by light at night.",
@@ -1652,6 +1682,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Confusion'],
       ['Leech Life', 'Mega Drain', 'Poison Powder'],
+      ['Zen Headbutt', 'Sleep Powder']
     ],
     "spDefense": 55,
     "spAttack": 40,
@@ -1682,6 +1713,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Psychic'],
       ['Sludge Bomb', 'Giga Drain', 'Poison Powder'],
+      ['Zen Headbutt', 'Quiver Dance'],
     ],
     "spAttack": 90,
     "spDefense": 75,
@@ -1689,11 +1721,12 @@ export const kanto: PokemonData = {
     "attack": 65,
     "defense": 60,
     "type1": "Bug",
+    release: 'greatball',
     "species": "Venomoth"
   },
   "potw-050": {
     "eggGroup": "Field",
-    "move": "Earthquake",
+    "move": "Magnitude",
     moveTMs: [
       'Dig',
       'Bide', 'Earthquake', 'Mud-Slap',
@@ -1708,6 +1741,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Rock Tomb'],
       ['Shadow Claw', 'Screech'],
+      ['Iron Head', 'Dig', 'Work Up'],
     ],
     "spDefense": 45,
     "spAttack": 35,
@@ -1744,6 +1778,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Rock Slide'],
       ['Night Slash', 'Screech'],
+      ['Iron Head', 'Work Up'],
     ],
     "speed": 120,
     "eggBase": "potw-050",
@@ -1753,7 +1788,8 @@ export const kanto: PokemonData = {
     "spDefense": 70,
     "hp": 35,
     "attack": 100,
-    "defense": 50
+    "defense": 50,
+    release: 'greatball',
   },
   "potw-052": {
     "type1": "Normal",
@@ -1821,7 +1857,8 @@ export const kanto: PokemonData = {
     ],
     "speed": 115,
     "eggBase": "potw-052",
-    "eggGroup": "Field"
+    "eggGroup": "Field",
+    release: 'greatball',
   },
   "potw-054": {
     "eggGroup": ["Water 1", "Field"],
@@ -1843,6 +1880,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Confusion'],
       ['Water Pulse', 'Signal Beam', 'Amnesia'],
+      ['Signal Beam', 'Wonder Room'],
     ],
     "spDefense": 50,
     "spAttack": 65,
@@ -1886,9 +1924,11 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Psychic'],
       ['Water Pulse', 'Signal Beam', 'Amnesia'],
+      ['Signal Beam', 'Wonder Room'],
     ],
     "speed": 85,
-    "eggBase": "potw-054"
+    "eggBase": "potw-054",
+    release: 'greatball',
   },
   "potw-056": {
     "levelAt": 28,
@@ -2019,7 +2059,8 @@ export const kanto: PokemonData = {
     "hp": 90,
     "attack": 110,
     "defense": 80,
-    "type1": "Fire"
+    "type1": "Fire",
+    release: 'greatball',
   },
   "potw-060": {
     "pokedex": "Its newly grown legs prevent it from running. It appears to prefer swimming than trying to stand.",
@@ -2079,6 +2120,7 @@ export const kanto: PokemonData = {
     "defense": 65,
     "type1": "Water",
     "species": "Poliwhirl",
+    release: 'greatball',
     "pokedex": "Capable of living in or out of water. When out of water, it sweats to keep its body slimy."
   },
   "potw-062": {
@@ -2114,7 +2156,8 @@ export const kanto: PokemonData = {
       ['Dynamic Punch', 'Throat Chop', 'Rain Dance'],
     ],
     "speed": 70,
-    "eggBase": "potw-060"
+    "eggBase": "potw-060",
+    release: 'greatball',
   },
   "potw-063": {
     "species": "Abra",
@@ -2183,6 +2226,7 @@ export const kanto: PokemonData = {
     "defense": 30,
     "type1": "Psychic",
     "species": "Kadabra",
+    release: 'greatball',
     "pokedex": "It emits special alpha waves from its body that induce headaches just by being close by."
   },
   "potw-065": {
@@ -2218,7 +2262,8 @@ export const kanto: PokemonData = {
     "attack": 50,
     "defense": 45,
     "type1": "Psychic",
-    "species": "Alakazam"
+    "species": "Alakazam",
+    release: 'ultraball',
   },
   "potw-066": {
     "species": "Machop",
@@ -2283,7 +2328,8 @@ export const kanto: PokemonData = {
     "species": "Machoke",
     "pokedex": "Its muscular body is so powerful, it must wear a power save belt to be able to regulate its motions.",
     "speed": 45,
-    "eggBase": "potw-066"
+    "eggBase": "potw-066",
+    release: 'greatball',
   },
   "potw-068": {
     "eggGroup": "Human-Like",
@@ -2317,7 +2363,8 @@ export const kanto: PokemonData = {
       ['Close Combat', 'Bullet Punch', 'Stone Edge', 'Bulk Up'],
     ],
     "speed": 55,
-    "eggBase": "potw-066"
+    "eggBase": "potw-066",
+    release: 'ultraball',
   },
   "potw-069": {
     "type2": "Poison",
@@ -2372,6 +2419,7 @@ export const kanto: PokemonData = {
     "defense": 50,
     "type1": "Grass",
     "species": "Weepinbell",
+    release: 'greatball',
     "pokedex": "It spits out PoisonPowder to immobilize the enemy and then finishes it with a spray of Acid.",
     "speed": 55  
   },
@@ -2401,7 +2449,8 @@ export const kanto: PokemonData = {
       ['Leaf Blade', 'Leech Life', 'Poison Powder'],
       ['Seed Bomb', 'Venoshock', 'Knock Off', 'Toxic'],
     ],
-    "speed": 70
+    "speed": 70,
+    release: 'greatball',
   },
   "potw-072": {
     "eggBase": "potw-072",
@@ -2551,7 +2600,8 @@ export const kanto: PokemonData = {
     "pokedex": "Rolls down slopes to move. It rolls over any obstacle without slowing or changing its direction.",
     "speed": 35,
     "eggBase": "potw-074",
-    "eggGroup": "Mineral"
+    "eggGroup": "Mineral",
+    release: 'greatball',
   },
   "potw-076": {
     "species": "Golem",
@@ -2596,7 +2646,8 @@ export const kanto: PokemonData = {
     "hp": 80,
     "attack": 120,
     "defense": 130,
-    "type1": "Rock"
+    "type1": "Rock",
+    release: 'ultraball',
   },
   "potw-077": {
     "defense": 55,
@@ -2657,7 +2708,8 @@ export const kanto: PokemonData = {
     "hp": 65,
     "attack": 100,
     "defense": 70,
-    "type1": "Fire"
+    "type1": "Fire",
+    release: 'greatball',
   },
   "potw-079": {
     "levelTo": "potw-080",
@@ -2685,7 +2737,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Shadow Ball'],
-      ['Scald', 'Reflect']
+      ['Scald', 'Reflect'],
+      ['Signal Beam', 'Yawn'],
     ],
     "spDefense": 40,
     "spAttack": 40,
@@ -2724,12 +2777,14 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Shadow Ball'],
-      ['Scald', 'Focus Blast', 'Iron Defense']
+      ['Scald', 'Focus Blast', 'Iron Defense'],
+      ['Signal Beam', 'Yawn'],
     ],
     "spAttack": 100,
     "spDefense": 80,
     "hp": 95,
-    "attack": 75
+    "attack": 75,
+    release: 'greatball',
   },
   "potw-081": {
     "levelAt": 30,
@@ -2794,7 +2849,8 @@ export const kanto: PokemonData = {
     ],
     "speed": 70,
     "eggBase": "potw-081",
-    "eggGroup": "Mineral"
+    "eggGroup": "Mineral",
+    release: 'greatball',
   },
   "potw-083": {
     "eggBase": "potw-083",
@@ -2823,7 +2879,8 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Knock Off'],
       ['Quick Attack', 'Brave Bird', 'Leaf Blade', 'Swords Dance'],
-    ]
+    ],
+    release: 'greatball',
   },
   "potw-084": {
     "move": ["Tri Attack", "Drill Peck"],
@@ -2840,6 +2897,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Feint Attack'],
       ['Quick Attack', 'High Jump Kick', 'Acupressure'],
+      ['Air Cutter', 'Double Hit', 'Endeavor'],
     ],
     "spDefense": 35,
     "spAttack": 35,
@@ -2881,11 +2939,13 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Feint Attack'],
       ['Take Down', 'High Jump Kick', 'Acupressure'],
+      ['Air Cutter', 'Tri Attack', 'Endeavor'],
     ],
     "spAttack": 60,
     "spDefense": 60,
     "hp": 60,
-    "attack": 110
+    "attack": 110,
+    release: 'greatball',
   },
   "potw-086": {
     "eggGroup": ["Water 1", "Field"],
@@ -2943,6 +3003,7 @@ export const kanto: PokemonData = {
     "defense": 80,
     "type1": "Water",
     "species": "Dewgong",
+    release: 'greatball',
     "pokedex": "Stores thermal energy in its body. Swims at a steady 8 knots even in intensely cold waters."
   },
   "potw-088": {
@@ -3024,6 +3085,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Rock Blast'],
       ['Liquidation', 'Ice Shard', 'Reflect'],
+      ['Signal Beam', 'Shell Smash'],
     ],
     "spAttack": 45,
     "spDefense": 25,
@@ -3059,12 +3121,14 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Rock Blast'],
       ['Liquidation', 'Smart Strike', 'Reflect'],
+      ['Signal Beam', 'Shell Smash'],
     ],
     "spAttack": 85,
     "spDefense": 45,
     "hp": 50,
     "attack": 95,
-    "defense": 180
+    "defense": 180,
+    release: 'greatball',
   },
   "potw-092": {
     "move": ["Lick", "Acid"],
@@ -3130,7 +3194,8 @@ export const kanto: PokemonData = {
     "species": "Haunter",
     "pokedex": "Because of its ability to slip through block walls, it is said to be from another dimension.",
     "speed": 95,
-    "eggBase": "potw-092"
+    "eggBase": "potw-092",
+    release: 'greatball',
   },
   "potw-094": {
     "type2": "Poison",
@@ -3166,7 +3231,8 @@ export const kanto: PokemonData = {
     ],
     "speed": 110,
     "eggBase": "potw-092",
-    "eggGroup": "Amorphous"
+    "eggGroup": "Amorphous",
+    release: 'ultraball',
   },
   "potw-095": {
     "species": "Onix",
@@ -3267,7 +3333,8 @@ export const kanto: PokemonData = {
       ['Psyshock', 'Wake-Up Slap', 'Hypnosis'],
     ],
     "speed": 67,
-    "eggBase": "potw-096"
+    "eggBase": "potw-096",
+    release: 'greatball',
   },
   "potw-098": {
     "hp": 30,
@@ -3406,7 +3473,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Sludge Bomb'],
-      ['Egg Bomb', 'Hypnosis']
+      ['Egg Bomb', 'Hypnosis'],
+      ['Seed Bomb', 'Leech Seed'],
     ],
     "spAttack": 60,
     "spDefense": 45,
@@ -3441,14 +3509,16 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Sludge Bomb'],
-      ['Egg Bomb', 'Hypnosis']
+      ['Egg Bomb', 'Hypnosis'],
+      ['Outrage', 'Leech Seed'],
     ],
     "spAttack": 125,
     "spDefense": 75,
     "hp": 95,
     "attack": 95,
     "defense": 85,
-    "type1": "Grass"
+    "type1": "Grass",
+    release: 'greatball',
   },
   "potw-104": {
     "speed": 35,
@@ -3472,6 +3542,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Rock Tomb'],
       ['Brick Break', 'Confide'],
+      ['Iron Head', 'Belly Drum'],
     ],
     "spDefense": 50,
     "spAttack": 40,
@@ -3510,13 +3581,15 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Rock Slide'],
       ['Earthquake', 'Brick Break', 'Confide'],
+      ['Iron Head', 'Skull Bash', 'Belly Drum'],
     ],
     "spAttack": 50,
     "spDefense": 80,
     "hp": 60,
     "attack": 80,
     "defense": 110,
-    "type1": "Ground"
+    "type1": "Ground",
+    release: 'greatball',
   },
   "potw-106": {
     "pokedex": "When in a hurry, its legs lengthen progressively. It runs smoothly with extra long, loping strides.",
@@ -3544,7 +3617,8 @@ export const kanto: PokemonData = {
     "attack": 120,
     "defense": 53,
     "type1": "Fighting",
-    "species": "Hitmonlee"
+    "species": "Hitmonlee",
+    release: 'greatball',
   },
   "potw-107": {
     "move": "Sky Uppercut",
@@ -3576,11 +3650,12 @@ export const kanto: PokemonData = {
     "pokedex": "While apparently doing nothing, it fires punches in lightning fast volleys that are impossible to see.",
     "speed": 76,
     "eggBase": "potw-236",
-    "eggGroup": "Human-Like"
+    "eggGroup": "Human-Like",
+    release: 'greatball',
   },
   "potw-108": {
     species: 'Lickitung',
-    type1: 'Normal',
+    type1: 'Normal', release: 'greatball',
     pokedex: "Its tongue can be extended like a chameleon's. It leaves a tingling sensation when it licks enemies.",
     eggBase: 'potw-108', eggGroup: 'Monster',
     hp: 90, attack: 55, defense: 75, spAttack: 60, spDefense: 75, speed: 30,
@@ -3622,6 +3697,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Flamethrower', 'Will-O-Wisp'],
       ['Gyro Ball', 'Haze'],
+      ['Weather Ball', 'Venom Drench'],
     ],
     "spDefense": 45,
     "spAttack": 60
@@ -3646,6 +3722,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Flamethrower', 'Will-O-Wisp'],
       ['Gyro Ball', 'Haze'],
+      ['Weather Ball', 'Venom Drench'],
     ],
     "speed": 60,
     "eggBase": "potw-109",
@@ -3731,7 +3808,8 @@ export const kanto: PokemonData = {
       ['Surf', 'Sandstorm']
     ],
     "speed": 40,
-    "eggBase": "potw-111"
+    "eggBase": "potw-111",
+    release: 'greatball',
   },
   "potw-113": {
     "move": "Hyper Beam",
@@ -3786,7 +3864,8 @@ export const kanto: PokemonData = {
     ],
     "speed": 50,
     "eggBase": "potw-113",
-    "eggGroup": "Fairy"
+    "eggGroup": "Fairy",
+    release: 'greatball',
   },
   "potw-114": {
     "eggGroup": "Grass",
@@ -3810,10 +3889,12 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Knock Off', 'Poison Powder'],
-      ['Power Whip', 'Shock Wave', 'Tickle']
+      ['Power Whip', 'Shock Wave', 'Tickle'],
+      ['Seed Bomb', 'Wring Out', 'Stun Spore'],
     ],
     "speed": 60,
-    "eggBase": "potw-114"
+    "eggBase": "potw-114",
+    release: 'greatball',
   },
   "potw-115": {
     "move": "Double-Edge",
@@ -3860,7 +3941,8 @@ export const kanto: PokemonData = {
     ],
     "speed": 90,
     "eggBase": "potw-115",
-    "eggGroup": "Monster"
+    "eggGroup": "Monster",
+    release: 'greatball',
   },
   "potw-116": {
     "eggGroup": ["Water 1", "Dragon"],
@@ -3977,7 +4059,8 @@ export const kanto: PokemonData = {
       ['Megahorn'],
       ['Poison Jab', 'Aqua Ring'],
     ],
-    "speed": 68
+    "speed": 68,
+    release: 'greatball',
   },
   "potw-120": {
     "move": "Water Pulse",
@@ -4038,7 +4121,8 @@ export const kanto: PokemonData = {
     "attack": 75,
     "defense": 85,
     "type1": "Water",
-    "species": "Starmie"
+    "species": "Starmie",
+    release: 'greatball',
   },
   "potw-122": {
     "species": "Mr. Mime",
@@ -4070,7 +4154,8 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Energy Ball'],
       ['Light Screen', 'Reflect']
-    ]
+    ],
+    release: 'ultraball',
   },
   "potw-123": {
     "hp": 70,
@@ -4099,7 +4184,8 @@ export const kanto: PokemonData = {
     "type2": "Flying",
     "move": ["Fury Cutter", "Wing Attack"],
     "spAttack": 55,
-    "spDefense": 80
+    "spDefense": 80,
+    release: 'ultraball',
   },
   "potw-124": {
     "spAttack": 115,
@@ -4134,7 +4220,8 @@ export const kanto: PokemonData = {
     "speed": 95,
     "eggBase": "potw-238",
     "eggGroup": "Human-Like",
-    "type2": "Psychic"
+    "type2": "Psychic",
+    release: 'ultraball',
   },
   "potw-125": {
     "species": "Electabuzz",
@@ -4164,7 +4251,8 @@ export const kanto: PokemonData = {
     "hp": 65,
     "attack": 83,
     "defense": 57,
-    "type1": "Electric"
+    "type1": "Electric",
+    release: 'ultraball',
   },
   "potw-126": {
     "hp": 65, "attack": 95, "defense": 57, "spAttack": 100, "spDefense": 85, "speed": 93,
@@ -4191,6 +4279,7 @@ export const kanto: PokemonData = {
       ['Thunder Punch'],
       ['Solar Beam', 'Sunny Day'],
     ],
+    release: 'ultraball',
   },
   "potw-127": {
     "move": "X-Scissor",
@@ -4302,6 +4391,7 @@ export const kanto: PokemonData = {
     "defense": 79,
     "type1": "Water",
     "species": "Gyarados",
+    release: 'greatball',
     "pokedex": "Rarely seen in the wild. Huge and vicious, it is capable of destroying entire cities in a rage."
   },
   "potw-131": {
@@ -4414,7 +4504,8 @@ export const kanto: PokemonData = {
     ],
     "speed": 65,
     "eggBase": "potw-133",
-    "eggGroup": "Field"
+    "eggGroup": "Field",
+    release: 'greatball',
   },
   "potw-135": {
     "eggBase": "potw-133",
@@ -4442,7 +4533,8 @@ export const kanto: PokemonData = {
       ['Weather Ball'],
       ['Double Kick', 'Charm']
     ],
-    "speed": 130
+    "speed": 130,
+    release: 'greatball',
   },
   "potw-136": {
     "pokedex": "When storing thermal energy in its body, its temperature could soar to over 1600 degrees.",
@@ -4470,7 +4562,8 @@ export const kanto: PokemonData = {
     "attack": 130,
     "defense": 60,
     "type1": "Fire",
-    "species": "Flareon"
+    "species": "Flareon",
+    release: 'greatball',
   },
   "potw-137": {
     "species": "Porygon",
@@ -4499,7 +4592,8 @@ export const kanto: PokemonData = {
     "hp": 65,
     "attack": 60,
     "defense": 70,
-    "type1": "Normal"
+    "type1": "Normal",
+    release: 'greatball',
   },
   "potw-138": {
     "pokedex": "Although long extinct, in rare cases, it can be genetically resurrected from fossils.",
@@ -4532,7 +4626,8 @@ export const kanto: PokemonData = {
     "defense": 100,
     "type1": "Rock",
     "levelTo": "potw-139",
-    "species": "Omanyte"
+    "species": "Omanyte",
+    release: 'greatball',
   },
   "potw-139": {
     "defense": 125,
@@ -4563,7 +4658,8 @@ export const kanto: PokemonData = {
     "spAttack": 115,
     "spDefense": 70,
     "hp": 70,
-    "attack": 60
+    "attack": 60,
+    release: 'greatball',
   },
   "potw-140": {
     "speed": 55,
@@ -4597,6 +4693,7 @@ export const kanto: PokemonData = {
     "type1": "Rock",
     "levelTo": "potw-141",
     "species": "Kabuto",
+    release: 'greatball',
     "pokedex": "A Pokémon that was resurrected from a fossil found in what was once the ocean floor eons ago."
   },
   "potw-141": {
@@ -4631,7 +4728,8 @@ export const kanto: PokemonData = {
       ['Earth Power', 'Metal Sound'],
     ],
     "speed": 80,
-    "eggBase": "potw-140"
+    "eggBase": "potw-140",
+    release: 'greatball',
   },
   "potw-142": {
     "species": "Aerodactyl",
@@ -4666,7 +4764,8 @@ export const kanto: PokemonData = {
     "hp": 80,
     "attack": 105,
     "defense": 65,
-    "type1": "Rock"
+    "type1": "Rock",
+    release: 'greatball',
   },
   "potw-143": {
     "move": "Body Slam",
@@ -4715,10 +4814,11 @@ export const kanto: PokemonData = {
     ],
     "speed": 30,
     "eggBase": "potw-143",
-    "eggGroup": "Monster"
+    "eggGroup": "Monster",
+    release: 'greatball',
   },
   "potw-144": {
-    "hp": 90,
+    "hp": 90, release: 'ultraball',
     "attack": 85,
     "defense": 100,
     "type1": "Ice",
@@ -4748,7 +4848,7 @@ export const kanto: PokemonData = {
     ],
   },
   "potw-145": {
-    "hp": 90,
+    "hp": 90, release: 'ultraball',
     "attack": 90,
       "defense": 85,
       "type1": "Electric",
@@ -4776,7 +4876,7 @@ export const kanto: PokemonData = {
       ],
   },
   "potw-146": {
-    "species": "Moltres",
+    "species": "Moltres", release: 'ultraball',
     "type1": "Fire",
     "pokedex": "Known as the legendary bird of fire. Every flap of its wings creates a dazzling flash of flames.",
     "speed": 90,
@@ -4809,7 +4909,7 @@ export const kanto: PokemonData = {
     ],
   },
   "potw-147": {
-    "spAttack": 50,
+    "spAttack": 50, release: 'greatball',
     "spDefense": 50,
     "hp": 41,
     "attack": 64,
@@ -4875,7 +4975,7 @@ export const kanto: PokemonData = {
     "spAttack": 70
   },
   "potw-149": {
-    "type2": "Flying",
+    "type2": "Flying", release: 'ultraball',
     "spAttack": 100,
     "spDefense": 100,
     "hp": 91,
@@ -4928,7 +5028,7 @@ export const kanto: PokemonData = {
     ],
   },
   "potw-150": {
-    "species": "Mewtwo",
+    "species": "Mewtwo", release: 'ultraball',
     "pokedex": "It was created by a scientist after years of horrific gene splicing and DNA engineering experiments.",
     "moveTMs": [
       "Hyper Beam",
@@ -4973,7 +5073,7 @@ export const kanto: PokemonData = {
     "type1": "Psychic"
   },
   "potw-151": {
-    "species": "Mew",
+    "species": "Mew", release: 'ultraball',
     "pokedex": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
     "moveTMs": [
       "Hyper Beam",

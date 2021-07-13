@@ -3,6 +3,7 @@ import * as P from './type-pokemon'
 import { LegendaryQuest } from "./legendary-quests"
 import * as L from "./legendary-quests"
 import { BadgeId } from "./pokemon/types"
+import { quest } from "./sprites"
 
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
@@ -63,18 +64,21 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   docId: SQUIRTBOTTLE,
   badge: 'potw-item-squirtbottle',
   title: 'Encountering a Weird Tree',
-  hint: ['A weird tree stands in your way. Looks like it needs water.']
+  hint: ['A weird tree stands in your way. Looks like it needs water.'],
+  quest: L.Squirtbottle,
 }, {
   docId: POKEDOLL,
   badge: 'potw-item-pokedoll',
   title: 'Finding a Lost Doll',
-  hint: ['A little girl has put up a poster for a missing doll near the train station.']
+  hint: ['A little girl has put up a poster for a missing doll near the train station.'],
+  quest: L.Pokedoll,
 }, {
   docId: DEVONSCOPE,
   badge: 'potw-item-devonscope',
   title: 'Seeing the Unseeable',
   gate: CATCH_CHARM_GSC,
-  hint: ['Can you identify the invisible force blocking your path?']
+  hint: ['Can you identify the invisible force blocking your path?'],
+  quest: L.Devonscope,
 }]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
@@ -392,7 +396,7 @@ export const GLOBAL_QUEST_DATE = (() => {
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'unavailable'
   dbKey: 'shinyKyogre',
   badge: 'potw-382-shiny',
   boss: Pokemon(P.Kyogre, {shiny: true, var: 1}),

@@ -82,8 +82,8 @@ class CollapsibleCard extends PolymerElement {
   connectedCallback() {
     super.connectedCallback()
     this.collapsed = false
-    this.$.cardToggle.onclick = this.toggle
-    this.$.title.onclick = this.toggle
+    this.$.cardToggle.onclick = this.toggle.bind(this)
+    this.$.title.onclick = this.toggle.bind(this)
   }
 }
 

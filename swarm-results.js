@@ -1,0 +1,44 @@
+const { get } = require('./functions/lib/shared/pokemon');
+
+async function main() {
+  const admin = require('firebase-admin');
+
+  admin.initializeApp({
+    storageBucket: 'pokemon-of-the-week.appspot.com',
+    credential: admin.credential.cert(require('./service-key.json'))
+  });
+  const db = admin.firestore()
+  const settings = {timestampsInSnapshots: true};
+  db.settings(settings);
+
+  const swarmDoc = await db.collection('test').doc('swarm').get()
+  const {users, votes} = swarmDoc.data()
+  const vmap = new Map()
+
+  Object.entries(votes).forEach(([specie, votes]) => {
+    vmap.set(specie, votes)
+  })
+
+  vmap[Symbol.iterator] = function* () {
+    yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
+  }
+
+  const topEight = [...vmap].slice(0, 8).map(k => k[0])
+  topEight.forEach(p => {
+    const pkmn = get(p)
+    console.log(p, pkmn.species, `(${vmap.get(p)})`)
+  })
+
+  console.log('---')
+  const rest = [...vmap].slice(8).map(k => k[0])
+  rest.forEach(p => {
+    const pkmn = get(p)
+    console.log(p, pkmn.species, `(${vmap.get(p)})`)
+  })
+
+  console.log(`${users.length} votes in total`)
+}
+
+(async function() {
+    await main()
+})()

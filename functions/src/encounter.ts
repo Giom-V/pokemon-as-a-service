@@ -17,6 +17,7 @@ import { BadgeId } from './shared/type-pokemon'
 import * as P from './shared/type-pokemon'
 
 import spacetime from 'spacetime'
+import { Swarms } from './shared/swarms'
 
 function fromDatabase(gift: ItemId) {
   return [
@@ -40,32 +41,16 @@ function fromRegion(region: PokemonData, gift: ItemId) {
   return ids
 }
 
-export const RELEASE_ULTRA = [ 'potw-003', 'potw-006', 'potw-009', 'potw-012', 'potw-015', 'potw-018',  'potw-031',
-  'potw-034', 'potw-065', 'potw-068', 'potw-071', 'potw-076', 'potw-094', 'potw-122', 'potw-123',
-  'potw-124', 'potw-125', 'potw-126', 'potw-144', 'potw-145', 'potw-146', 'potw-148', 'potw-149',
-  'potw-150', 'potw-151', 'potw-154', 'potw-157', 'potw-160', 'potw-181', 'potw-189', 'potw-242', 'potw-243',
-  'potw-244', 'potw-245', 'potw-248', 'potw-249', 'potw-250', 'potw-251',
+export const RELEASE_ULTRA = [
   P.Kingdra, P.Steelix, P.Scizor, P.Porygon2, P.Slowking, P.Politoed,
   P.Sceptile, P.Blaziken, P.Swampert, P.Gardevoir, P.Slaking,
   P.Exploud, P.Aggron, P.Flygon, P.Walrein, P.Huntail,
-  P.Gorebyss, P.Salamence, P.Metagross, P.Regirock, P.Regice,
-  P.Registeel, P.Latias, P.Latios, P.Kyogre, P.Groudon,
-  P.Rayquaza, P.Jirachi, P.Deoxys, P.Deoxys_Attack,
-  P.Deoxys_Defense, P.Deoxys_Speed,
+  P.Gorebyss,
   P.Lickilicky,
   ...fromDatabase('ultraball')
 ]
 
-export const RELEASE_GREAT = [ 'potw-002', 'potw-005', 'potw-008', 'potw-011', 'potw-014', 'potw-017', 'potw-020', 'potw-022',
-  'potw-025', 'potw-026', 'potw-030', 'potw-033', 'potw-037', 'potw-044', 'potw-045', 'potw-047', 'potw-049',
-  'potw-053', 'potw-055', 'potw-059', 'potw-062', 'potw-064', 'potw-067', 'potw-070', 'potw-078', 'potw-080',
-  'potw-082', 'potw-083', 'potw-085', 'potw-091', 'potw-093', 'potw-097', 'potw-103', 'potw-105', 'potw-106',
-  'potw-107', 'potw-108', 'potw-112', 'potw-113', 'potw-114', 'potw-115', 'potw-119', 'potw-121', 'potw-130', 'potw-134',
-  'potw-135', 'potw-136', 'potw-137', 'potw-138', 'potw-139', 'potw-140', 'potw-141', 'potw-142', 'potw-143',
-  'potw-147', 'potw-153', 'potw-156', 'potw-159', 'potw-169', 'potw-171', 'potw-176', 'potw-180', 'potw-182', 'potw-185',
-  'potw-188', 'potw-192', 'potw-195', 'potw-196', 'potw-197','potw-205',
-  'potw-210', 'potw-217', 'potw-219', 'potw-221', 'potw-229', 'potw-237',
-  'potw-247',
+export const RELEASE_GREAT = [
   P.Mightyena, P.Linoone, P.Beautifly, P.Dustox, P.Ludicolo,
   P.Shiftry, P.Swellow, P.Pelipper, P.Kirlia, P.Masquerain,
   P.Breloom, P.Vigoroth, P.Ninjask, P.Shedinja, P.Loudred,
@@ -319,13 +304,13 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location?: Location) => {
   list.push(...addIf(P.Pidove, {gate: CATCH_CHARM_DPPT, terrain: 'Urban'}, p))
   list.push(...addIf(P.Venipede, {gate: CATCH_CHARM_DPPT, region: 'South America', terrain: 'Rainforest'}, p))
   list.push(...addIf(P.Gothita, {gate: CATCH_CHARM_DPPT, region: 'North Europe', weather: 'Fog', other: lightstone}, p))
-
+  list.push(...addIf(P.Cottonee, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', others: [lightstone, time === 'Day']}, p))
+  list.push(...addIf(P.Petilil, {gate: CATCH_CHARM_DPPT, terrain: 'Tropical', others: [darkstone, time === 'Day']}, p))
+  list.push(...addIf(P.Litwick, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
 
   // Swarms
-  // if (false) {
-  //   const swarmPokemon = Swarms[location.region]
-  //   list.push(...addIf(swarmPokemon, {count: 8}, p))
-  // }
+  const swarmPokemon = Swarms[location.region]
+  list.push(...addIf(swarmPokemon, {count: 8}, p))
 
   return {
     shinyMultipler: 1,
@@ -509,16 +494,20 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
   list.push(...addIf(P.Darumaka, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', other: p.user.raidRecord[1] >= 4}, p))
   list.push(...addIf(P.Dwebble, {gate: CATCH_CHARM_DPPT, terrain: 'Beach', other: p.user.raidRecord[1] >= 4}, p))
   list.push(...addIf(P.Scraggy, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
-  list.push(...addIf(P.Sigilyph, {gate: CATCH_CHARM_DPPT, region: 'North America', terrain: 'Desert', weather: 'Fog'}, p))
+  list.push(...addIf(P.Sigilyph, {gate: CATCH_CHARM_DPPT, region: 'North America', terrain: 'Desert', weather: 'Windy'}, p))
   list.push(...addIf(P.Vanillish, {gate: CATCH_CHARM_DPPT, weather: 'Snow'}, p))
   list.push(...addIf(P.Beheeyem, {gate: CATCH_CHARM_DPPT, other: p.location.label === 'Chandler'}, p))
   list.push(...addIf(P.Rufflet, {gate: CATCH_CHARM_DPPT, region: 'North America', terrain: 'Desert', weather: 'Windy', other: darkstone}, p))
   list.push(...addIf(P.Tranquill, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', weather: 'Cloudy'}, p))
   list.push(...addIf(P.Whirlipede, {gate: CATCH_CHARM_DPPT, region: 'South America', terrain: 'Rainforest'}, p))
   list.push(...addIf(P.Gothorita, {gate: CATCH_CHARM_DPPT, region: 'North Europe', weather: 'Fog', other: lightstone}, p))
-  list.push(...addIf(P.Cubchoo, {gate: CATCH_CHARM_DPPT, weather: 'Snow', other: p.location.icyRock}, p))
+  list.push(...addIf(P.Cubchoo, {gate: CATCH_CHARM_DPPT, other: p.location.icyRock}, p))
   list.push(...addIf(P.Audino, {gate: CATCH_CHARM_DPPT, weather: 'Fog', region: 'North America'}, p))
-
+  list.push(...addIf(P.Lampent, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
+  list.push(...addIf(P.Golett, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', other: time === 'Night'}, p))
+  list.push(...addIf(P.Stunfisk, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Thunderstorm'}, p))
+  list.push(...addIf(P.Emolga, {gate: CATCH_CHARM_DPPT, terrain: 'Forest', weather: 'Thunderstorm'}, p))
+  list.push(...addIf(P.Ducklett, {gate: CATCH_CHARM_DPPT, terrain: 'Beach', weather: 'Cloudy'}, p))
 
   return {
     shinyMultipler: 1,
@@ -621,7 +610,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location?: Location) => {
   list.push(...addIf(P.Cacturne, {gate: CATCH_CHARM_GSC, terrain: 'Desert'}, p))
   list.push(...addIf(P.Altaria, {gate: CATCH_CHARM_GSC, weather: 'Fog'}, p))
   list.push(...addIf(P.Solrock, {gate: CATCH_CHARM_GSC, other: nowSeason === 'Spring'}, p))
-  list.push(...addIf(P.Solrock, {gate: CATCH_CHARM_GSC, other: nowSeason === 'Summmer'}, p))
+  list.push(...addIf(P.Solrock, {gate: CATCH_CHARM_GSC, other: nowSeason === 'Summer'}, p))
   list.push(...addIf(P.Lunatone, {gate: CATCH_CHARM_GSC, other: nowSeason === 'Autumn'}, p))
   list.push(...addIf(P.Lunatone, {gate: CATCH_CHARM_GSC, other: nowSeason === 'Winter'}, p))
   list.push(...addIf(P.Tropius, {gate: CATCH_CHARM_GSC, terrain: 'Tropical'}, p))
@@ -675,8 +664,9 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location?: Location) => {
   list.push(...addIf(P.Unfezant, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', weather: 'Cloudy'}, p))
   list.push(...addIf(P.Scolipede, {gate: CATCH_CHARM_DPPT, region: 'South America', terrain: 'Rainforest', weather: 'Sunny'}, p))
   list.push(...addIf(P.Gothitelle, {gate: CATCH_CHARM_DPPT, region: 'North Europe', weather: 'Fog', terrain: 'Urban', other: lightstone}, p))
-  list.push(...addIf(P.Beartic, {gate: CATCH_CHARM_DPPT, weather: 'Snow', other: p.location.icyRock}, p))
-
+  list.push(...addIf(P.Beartic, {gate: CATCH_CHARM_DPPT, other: p.location.icyRock}, p))
+  list.push(...addIf(P.Golurk, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', other: time === 'Night'}, p))
+  list.push(...addIf(P.Swanna, {gate: CATCH_CHARM_DPPT, terrain: 'Beach', weather: 'Cloudy'}, p))
 
   return {
     shinyMultipler: 1,
@@ -1415,21 +1405,21 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId} = {
   [P.Probopass]: 'hardstone',
   [P.Dusknoir]: 'kasib',
   [P.Froslass]: 'babiri',
-  // [P.Simisage]: 'occa',
-  // [P.Simisear]: 'passho',
-  // [P.Simipour]: 'rindo',
+  [P.Simisage]: 'occa',
+  [P.Simisear]: 'passho',
+  [P.Simipour]: 'rindo',
   // [P.Roggenrola]: 'hardstone',
   // [P.Boldore]: 'hardstone',
   // [P.Gigalith]: 'hardstone',
-  // [P.Audino]: 'sitrus',
+  [P.Audino]: 'sitrus',
   // [P.Throh]: 'expertbelt',
   // [P.Sawk]: 'expertbelt',
   // [P.Sewaddle]: 'mentalherb',
   // [P.Swadloon]: 'mentalherb',
-  // [P.Leavanny]: 'mentalberb',
-  // [P.Venipede]: 'poisonbarb',
-  // [P.Whirlipede]: 'poisonbarb',
-  // [P.Scoliopede]: 'poisonbarb',
+  // [P.Leavanny]: 'mentalherb',
+  [P.Venipede]: 'poisonbarb',
+  [P.Whirlipede]: 'poisonbarb',
+  [P.Scolipede]: 'poisonbarb',
   // [P.Basculin]: 'deepseatooth',
   // [P.Maractus]: 'miracleseed',
   // [P.Dwebble]: 'rarebone',
@@ -1438,8 +1428,8 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId} = {
   // [P.Scrafty]: 'shedshell',
   // [P.Yamask]: 'spelltag',
   // [P.Cofagrigus]: 'spelltag',
-  // [P.Trubbish]: 'blacksludge',
-  // [P.Garbodor]: 'nugget',
+  [P.Trubbish]: 'blacksludge',
+  [P.Garbodor]: 'nugget',
   // [P.Foongus]: 'bigmushroom',
   // [P.Amoongus]: 'balmmushroom',
   // [P.Ferroseed]: 'stickybarb',
@@ -1551,38 +1541,38 @@ export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
   // [P.Weavile]: 'gripclaw',
   [P.Rotom]: 'brokenlight',
   [P.Shaymin]: 'lum',
-  // [P.Pansage]: 'oran',
-  // [P.Simisage]: 'occa',
-  // [P.Pansear]: 'oran',
-  // [P.Simisear]: 'passho',
-  // [P.Panpour]: 'oran',
-  // [P.Simipour]: 'rindo',
-  // [P.Blitzle]: 'cheri',
-  // [P.Zebstrika]: 'cheri',
+  [P.Pansage]: 'oran',
+  [P.Simisage]: 'occa',
+  [P.Pansear]: 'oran',
+  [P.Simisear]: 'passho',
+  [P.Panpour]: 'oran',
+  [P.Simipour]: 'rindo',
+  [P.Blitzle]: 'cheri',
+  [P.Zebstrika]: 'cheri',
   // [P.Roggenrola]: 'everstone',
   // [P.Boldore]: 'everstone',
   // [P.Gigalith]: 'everstone',
-  // [P.Audino]: 'oran',
+  [P.Audino]: 'oran',
   [P.Tympole]: 'persim',
   [P.Palpitoad]: 'persim',
   [P.Seismitoad]: 'persim',
   // [P.Throh]: 'blackbelt',
   // [P.Sawk]: 'blackbelt',
-  // [P.Venipede]: 'pecha',
-  // [P.Whirlipede]: 'pecha',
-  // [P.Scoliopede]: 'pecha',
+  [P.Venipede]: 'pecha',
+  [P.Whirlipede]: 'pecha',
+  [P.Scolipede]: 'pecha',
   [P.Darumaka]: 'rawst',
   [P.Darmanitan]: 'rawst',
   [P.Dwebble]: 'hardstone',
   [P.Crustle]: 'hardstone',
-  // [P.Garbodor]: 'blacksludge',
+  [P.Garbodor]: 'blacksludge',
   // [P.Minccino]: 'chesto',
   // [P.Cinccino]: 'chesto',
   // [P.Emolga]: 'cheri',
   // [P.Foongus]: 'tinymushroom',
   // [P.Amoongus]: 'bigmushroom',
-  // [P.Cubchoo]: 'aspear',
-  // [P.Beartic]: 'aspear',
+  [P.Cubchoo]: 'aspear',
+  [P.Beartic]: 'aspear',
   // [P.Volcarona]: 'silverpowder',
   // [P.Meloetta]: 'starpiece',
   // [P.Pumpkaboo]: 'miracleseed',

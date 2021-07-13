@@ -56,6 +56,7 @@ export const johto: PokemonData = {
       ["Earthquake"], // var1, // var1
       ['Leaf Storm', 'Iron Tail', 'Light Screen']
     ],
+    release: 'greatball',
   },
   "potw-154": {
     "spAttack": 83,
@@ -83,6 +84,7 @@ export const johto: PokemonData = {
       ["Earthquake"], // var1
       ['Frenzy Plant', 'Outrage', 'Light Screen']
     ],
+    release: 'ultraball',
   },
   "potw-155": {
     "eggBase": "potw-155",
@@ -144,6 +146,7 @@ export const johto: PokemonData = {
       ["Rollout"], // var1
       ['Fire Blast', 'Extrasensory', 'Will-O-Wisp'],
     ],
+    release: 'greatball',
   },
   "potw-157": {
     "eggBase": "potw-155",
@@ -179,6 +182,7 @@ export const johto: PokemonData = {
       ["Brick Break"], // var1
       ['Blast Burn', 'Extrasensory', 'Will-O-Wisp'],
     ],
+    release: 'ultraball',
   },
   "potw-158": {
     "hp": 50,
@@ -246,6 +250,7 @@ export const johto: PokemonData = {
       ["Ice Fang"], // var1
       ['Brine', 'Shadow Claw', 'Screech'],
     ],
+    release: 'greatball',
   },
   "potw-160": {
     "spAttack": 79,
@@ -281,6 +286,7 @@ export const johto: PokemonData = {
       ["Ice Fang"], // var1
       ['Hydro Cannon', 'Shadow Claw', 'Screech'],
     ],
+    release: 'ultraball',
   },
   "potw-161": {
     "spDefense": 45,
@@ -563,7 +569,8 @@ export const johto: PokemonData = {
     "speed": 130,
     "eggBase": "potw-041",
     "eggGroup": "Flying",
-    "type2": "Flying"
+    "type2": "Flying",
+    release: 'greatball',
   },
   "potw-170": {
     "defense": 38,
@@ -626,7 +633,8 @@ export const johto: PokemonData = {
       ['Dazzling Gleam', 'Eerie Impulse'],
     ],
     "spAttack": 76,
-    "spDefense": 76
+    "spDefense": 76,
+    release: 'greatball',
   },
   "potw-172": {
     "species": "Pichu",
@@ -788,7 +796,8 @@ export const johto: PokemonData = {
     ],
     "speed": 40,
     "eggBase": "potw-175",
-    "eggGroup": ["Flying", "Fairy"]
+    "eggGroup": ["Flying", "Fairy"],
+    release: 'greatball',
   },
   "potw-177": {
     "move": ["Confusion", "Peck"],
@@ -917,7 +926,8 @@ export const johto: PokemonData = {
     "species": "Flaaffy",
     "pokedex": "Because of its rubbery, electricity-resistant skin, it can store lots of electricity in its fur.",
     "speed": 45,
-    "eggBase": "potw-179"
+    "eggBase": "potw-179",
+    release: 'greatball',
   },
   "potw-181": {
     "defense": 85,
@@ -950,7 +960,8 @@ export const johto: PokemonData = {
     "spAttack": 115,
     "spDefense": 90,
     "hp": 90,
-    "attack": 75
+    "attack": 75,
+    release: 'ultraball',
   },
   "potw-182": {
     "move": "Petal Dance",
@@ -977,7 +988,8 @@ export const johto: PokemonData = {
     ],
     "speed": 50,
     "eggBase": "potw-043",
-    "eggGroup": "Grass"
+    "eggGroup": "Grass",
+    release: 'greatball',
   },
   "potw-183": {
     "hp": 70,
@@ -1074,6 +1086,7 @@ export const johto: PokemonData = {
       ['Hammer Arm', 'Rock Polish'],
       ['Rock Slide', 'Ice Punch', 'Mimic']
     ],
+    release: 'greatball',
   },
   "potw-186": {
     "eggBase": "potw-060",
@@ -1107,7 +1120,8 @@ export const johto: PokemonData = {
       ['Earthquake', 'Belly Drum'],
       ['Ice Punch', 'Rain Dance'],
     ],
-    "speed": 70
+    "speed": 70,
+    release: 'greatball',
   },
   "potw-187": {
     "move": ["Bullet Seed", "Acrobatics"],
@@ -1165,7 +1179,8 @@ export const johto: PokemonData = {
     "speed": 80,
     "eggBase": "potw-187",
     "eggGroup": ["Fairy", "Grass"],
-    "type2": "Flying"
+    "type2": "Flying",
+    release: 'greatball',
   },
   "potw-189": {
     "eggGroup": ["Fairy", "Grass"],
@@ -1193,7 +1208,8 @@ export const johto: PokemonData = {
       ['Silver Wind', 'Cotton Spore']
     ],
     "speed": 110,
-    "eggBase": "potw-187"
+    "eggBase": "potw-187",
+    release: 'ultraball',
   },
   "potw-190": {
     "speed": 85,
@@ -1281,7 +1297,8 @@ export const johto: PokemonData = {
       ['Solar Beam', 'Sludge Bomb', 'Sunny Day'],
     ],
     "speed": 30,
-    "eggBase": "potw-191"
+    "eggBase": "potw-191",
+    release: 'greatball',
   },
   "potw-193": {
     "hp": 65,
@@ -1374,6 +1391,7 @@ export const johto: PokemonData = {
     "defense": 85,
     "type1": "Water",
     "species": "Quagsire",
+    release: 'greatball',
     "pokedex": "Its body is always slimy. It often bangs its head on the river bottom as it swims but seems not to care."
   },
   "potw-196": {
@@ -1403,7 +1421,8 @@ export const johto: PokemonData = {
     ],
     "speed": 110,
     "eggBase": "potw-133",
-    "eggGroup": "Field"
+    "eggGroup": "Field",
+    release: 'greatball',
   },
   "potw-197": {
     "defense": 110,
@@ -1433,7 +1452,8 @@ export const johto: PokemonData = {
     "spAttack": 60,
     "spDefense": 130,
     "hp": 95,
-    "attack": 65
+    "attack": 65,
+    release: 'greatball',
   },
   "potw-198": {
     "hp": 60,
@@ -1497,6 +1517,7 @@ export const johto: PokemonData = {
     novelMoves: [[],
       ['Shadow Ball'],
       ['Scald', 'Focus Blast', 'Calm Mind'],
+      ['Signal Beam', 'Yawn'],
     ],
     "spAttack": 100,
     "spDefense": 110,
@@ -1550,7 +1571,8 @@ export const johto: PokemonData = {
     moveTMs: [],
     syncableForms: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k',
       'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
-      '!', '%3F' as PokemonForm, '%3F-shiny' as PokemonForm]
+      '!', '%3F' as PokemonForm, '%3F-shiny' as PokemonForm],
+    release: 'greatball',
   },
   "potw-202": {
     "move": "Mirror Coat",
@@ -1668,6 +1690,7 @@ export const johto: PokemonData = {
       ['Rock Slide'],
       ['Giga Drain', 'Power Trick'],
     ],
+    release: 'greatball',
   },
   "potw-206": {
     "move": "Tackle",
@@ -1839,7 +1862,8 @@ export const johto: PokemonData = {
     "spAttack": 60,
     "spDefense": 60,
     "hp": 90,
-    "attack": 120
+    "attack": 120,
+    release: 'greatball',
   },
   "potw-211": {
     "species": "Qwilfish",
@@ -2070,6 +2094,7 @@ export const johto: PokemonData = {
     "defense": 75,
     "type1": "Normal",
     "species": "Ursaring",
+    release: 'greatball',
     "pokedex": "Although it has a large body, it is quite skilled at climbing trees. It eats and sleeps in the treetops."
   },
   "potw-218": {
@@ -2131,7 +2156,8 @@ export const johto: PokemonData = {
     "hp": 60,
     "attack": 50,
     "defense": 120,
-    "type1": "Fire"
+    "type1": "Fire",
+    release: 'greatball',
   },
   "potw-220": {
     "hp": 50,
@@ -2448,7 +2474,8 @@ export const johto: PokemonData = {
     "speed": 95,
     "eggBase": "potw-228",
     "eggGroup": "Field",
-    "type2": "Fire"
+    "type2": "Fire",
+    release: 'greatball',
   },
   "potw-230": {
     "defense": 95,
@@ -2670,6 +2697,7 @@ export const johto: PokemonData = {
     "defense": 95,
     "type1": "Fighting",
     "species": "Hitmontop",
+    release: 'greatball',
     "pokedex": "After doing a handstand to throw off the opponent's timing, it presents its fancy kick moves."
   },
   "potw-238": {
@@ -2844,10 +2872,11 @@ export const johto: PokemonData = {
     ],
     "speed": 55,
     "eggBase": "potw-113",
-    "eggGroup": "Fairy"
+    "eggGroup": "Fairy",
+    release: 'ultraball',
   },
   "potw-243": {
-    "species": "Raikou",
+    "species": "Raikou", release: 'ultraball',
     "pokedex": "This rough Pokémon stores energy in its body, then sweeps across the land, shooting off electricity.",
     "spDefense": 100,
     "spAttack": 115,
@@ -2874,7 +2903,7 @@ export const johto: PokemonData = {
     ],
   },
   "potw-244": {
-    "attack": 115,
+    "attack": 115, release: 'ultraball',
     "defense": 85,
     "type1": "Fire",
     "species": "Entei",
@@ -2902,7 +2931,7 @@ export const johto: PokemonData = {
     ],
   },
   "potw-245": {
-    "speed": 85,
+    "speed": 85, release: 'ultraball',
     "hp": 100,
     "attack": 75,
     "defense": 115,
@@ -2929,7 +2958,7 @@ export const johto: PokemonData = {
     ],
   },
   "potw-246": {
-    "eggBase": "potw-246",
+    "eggBase": "potw-246", release: 'greatball',
     "eggGroup": "Monster",
     "type2": "Ground",
     "spDefense": 50,
@@ -2960,7 +2989,7 @@ export const johto: PokemonData = {
     "speed": 41
   },
   "potw-247": {
-    "species": "Pupitar",
+    "species": "Pupitar", release: 'greatball',
     "pokedex": "It will not stay still, even while it's a pupa. It already has arms and legs under its solid shell.",
     "speed": 51,
     "eggBase": "potw-246",
@@ -2991,7 +3020,7 @@ export const johto: PokemonData = {
     "levelTo": "potw-248"
   },
   "potw-248": {
-    "species": "Tyranitar",
+    "species": "Tyranitar", release: 'ultraball',
     "pokedex": "In just one of its mighty hands, it has the power to make the ground shake and mountains crumble.",
     "speed": 61,
     "eggBase": "potw-246",
@@ -3036,7 +3065,7 @@ export const johto: PokemonData = {
     ],
   },
   "potw-249": {
-    "species": "Lugia",
+    "species": "Lugia", release: 'ultraball',
     "pokedex": "It has an incredible ability to calm raging storms. It is said that Lugia appears when storms start.",
     "speed": 100,
     "type2": "Flying",
@@ -3070,7 +3099,7 @@ export const johto: PokemonData = {
     ],
   },
   "potw-250": {
-    "species": "Ho-Oh",
+    "species": "Ho-Oh", release: 'ultraball',
     "pokedex": "It will reveal itself before a pure-hearted trainer by shining its bright rainbow-colored wings.",
     "speed": 90,
     "type2": "Flying",
@@ -3106,7 +3135,7 @@ export const johto: PokemonData = {
     "type1": "Fire"
   },
   "potw-251": {
-    "species": "Celebi",
+    "species": "Celebi", release: 'ultraball',
     "pokedex": "Revered as a guardian of the forest, Celebi appears wherever beautiful forests exist.",
     "speed": 100,
     "type1": "Psychic",
