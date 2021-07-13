@@ -21,7 +21,7 @@ import { RuntimeOptions } from 'firebase-functions';
 import {PokemonQuestArgs} from './dowsing-machine.utils'
 import { violatesSpeciesClause, violatesRoomSize, raidBattleSettings, getPityCount } from './battle-raid.utils';
 import { getLocation } from './location';
-import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, timeBoss, bossPrizes, BOOSTED_SHINY } from './shared/raid-bosses';
+import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, timeBoss, bossPrizes, BOOSTED_SHINY, getAvailableBosses } from './shared/raid-bosses';
 import { hasItem, awardItem, calculateNetWorth } from './users.utils';
 import { ItemId } from './shared/type-item';
 import { timeOfDay } from './location.utils';
@@ -38,43 +38,9 @@ const FieldValue = admin.firestore.FieldValue
 const allSettled = require('promise.allsettled');
 
 const getRaidBoss = (rating: number, location: Location, charms: string[], questArgs: Requirements, desiredBoss?: BadgeId): RaidBoss => {
-  const allBosses = [...standardBosses[rating]]
-  const johto = charms.includes(CATCH_CHARM_RBY)
-  const hoenn = charms.includes(CATCH_CHARM_GSC)
-  if (rating >= 1 && rating <= 3 && johto) {
-    allBosses.push(...regionBoss[location.region])
-  }
-  if (rating === 3 || rating === 4) {
-    allBosses.push(...forecastBoss[location.forecast])
-  }
-  if (rating >= 2 && rating <= 4 && hoenn) {
-    allBosses.push(...terrainBoss[location.terrain])
-  }
-  if (rating <= 2) {
-    const tod = timeOfDay(spacetime(new Date(), location.timezone))
-    allBosses.push(...timeBoss[tod])
-  }
+  const tod = timeOfDay(spacetime(new Date(), location.timezone))
+  const filterBosses = getAvailableBosses(rating, location, charms, questArgs, tod)
 
-  if (!allBosses || !allBosses.length) {
-    console.error(`Error trying to get bosses for a ${rating}-star raid`)
-    return {
-      species: 'potw-129'
-    }
-  }
-  const filterBosses = allBosses.filter(boss => {
-    if (!boss.condition) {
-      return true
-    }
-    const {hints} = boss.condition
-    for (const hint of hints) {
-      const hintCompleted = hint.completed(questArgs) as boolean
-      if (!hintCompleted) {
-        return false
-      }
-    }
-    return true
-  })
-  
   const simpleBoss = (() => {
     if (desiredBoss && filterBosses.find(b => b.species === desiredBoss)) {
       return {species: desiredBoss}

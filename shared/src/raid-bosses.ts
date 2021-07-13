@@ -1,5 +1,5 @@
 import * as P from './type-pokemon'
-import { WeatherType, RegionType, TerrainType } from './locations-list'
+import { WeatherType, RegionType, TerrainType, Location } from './locations-list'
 import * as L from './legendary-quests'
 import { ItemId } from './type-item'
 import { Badge, Pokemon } from './badge2'
@@ -17,47 +17,143 @@ export interface RaidBoss {
 }
 
 // 1-3*
-export const regionBoss: {[key in RegionType]: RaidBoss[]} = {
-  'North America': [{
-    species: Pokemon(P.Solrock, {var: 3})
-  }, {
-    species: Pokemon(P.Lunatone, {var: 3})
-  }],
-  'South America': [{
-    species: Pokemon(P.Muk, {var: 2})
-  }, {
-    species: Pokemon(P.Dragonair, {var: 1})
-  }],
-  'North Europe': [{
-    species: Pokemon(P.Granbull, {var: 2})
-  }, {
-    species: Pokemon(P.Delcatty, {var: 2})
-  }],
-  'Mediterranean': [{
-    species: Pokemon(P.Glalie, {var: 1})
-  }, {
-    species: Pokemon(P.Froslass, {var: 1})
-  }],
-  'Africa / Middle East': [{
-    species: Pokemon(P.Shelgon, {var: 2})
-  }, {
-    species: Pokemon(P.Dugtrio, {var: 2})
-  }],
-  'Asia': [{
-    species: Pokemon(P.Wigglytuff, {var: 2})
-  }, {
-    species: Pokemon(P.Linoone, {var: 1})
-  }],
-  'Pacific Islands': [{
-    species: Pokemon(P.Slowbro, {var: 1})
-  }, {
-    species: Pokemon(P.Meganium, {var: 1})
-  }],
-  'Australia / New Zealand': [{
-    species: Pokemon(P.Pinsir, {var: 1})
-  }, {
-    species: Pokemon(P.Glaceon, {var: 2})
-  }],
+export const regionBoss: {[key in RegionType]: {[rating: number]: RaidBoss[]}} = {
+  'North America': {
+    1: [{
+      species: Pokemon(P.Solrock, {var: 3})
+    }, {
+      species: Pokemon(P.Lunatone, {var: 3})
+    }],
+    2: [{
+      species: Pokemon(P.Solrock, {var: 3})
+    }, {
+      species: Pokemon(P.Lunatone, {var: 3})
+    }],
+    3: [{
+      species: Pokemon(P.Solrock, {var: 3})
+    }, {
+      species: Pokemon(P.Lunatone, {var: 3})
+    }]
+  },
+  'South America': {
+    1: [{
+      species: Pokemon(P.Muk, {var: 2})
+    }, {
+      species: Pokemon(P.Dragonair, {var: 1})
+    }],
+    2: [{
+      species: Pokemon(P.Muk, {var: 2})
+    }, {
+      species: Pokemon(P.Dragonair, {var: 1})
+    }],
+    3: [{
+      species: Pokemon(P.Muk, {var: 2})
+    }, {
+      species: Pokemon(P.Dragonair, {var: 1})
+    }]
+  },
+  'North Europe': {
+    1: [{
+      species: Pokemon(P.Granbull, {var: 2})
+    }, {
+      species: Pokemon(P.Delcatty, {var: 2})
+    }],
+    2: [{
+      species: Pokemon(P.Granbull, {var: 2})
+    }, {
+      species: Pokemon(P.Delcatty, {var: 2})
+    }],
+    3: [{
+      species: Pokemon(P.Granbull, {var: 2})
+    }, {
+      species: Pokemon(P.Delcatty, {var: 2})
+    }]
+  },
+  'Mediterranean': {
+    1: [{
+      species: Pokemon(P.Glalie, {var: 1})
+    }, {
+      species: Pokemon(P.Froslass, {var: 1})
+    }],
+    2: [{
+      species: Pokemon(P.Glalie, {var: 1})
+    }, {
+      species: Pokemon(P.Froslass, {var: 1})
+    }],
+    3: [{
+      species: Pokemon(P.Glalie, {var: 1})
+    }, {
+      species: Pokemon(P.Froslass, {var: 1})
+    }]
+  },
+  'Africa / Middle East': {
+    1: [{
+      species: Pokemon(P.Shelgon, {var: 2})
+    }, {
+      species: Pokemon(P.Dugtrio, {var: 2})
+    }],
+    2: [{
+      species: Pokemon(P.Shelgon, {var: 2})
+    }, {
+      species: Pokemon(P.Dugtrio, {var: 2})
+    }],
+    3: [{
+      species: Pokemon(P.Shelgon, {var: 2})
+    }, {
+      species: Pokemon(P.Dugtrio, {var: 2})
+    }]
+  },
+  'Asia': {
+    1: [{
+      species: Pokemon(P.Wigglytuff, {var: 2})
+    }, {
+      species: Pokemon(P.Linoone, {var: 1})
+    }],
+    2: [{
+      species: Pokemon(P.Wigglytuff, {var: 2})
+    }, {
+      species: Pokemon(P.Linoone, {var: 1})
+    }],
+    3: [{
+      species: Pokemon(P.Wigglytuff, {var: 2})
+    }, {
+      species: Pokemon(P.Linoone, {var: 1})
+    }]
+  },
+  'Pacific Islands': {
+    1: [{
+      species: Pokemon(P.Slowbro, {var: 1})
+    }, {
+      species: Pokemon(P.Meganium, {var: 1})
+    }],
+    2: [{
+      species: Pokemon(P.Slowbro, {var: 1})
+    }, {
+      species: Pokemon(P.Meganium, {var: 1})
+    }],
+    3: [{
+      species: Pokemon(P.Slowbro, {var: 1})
+    }, {
+      species: Pokemon(P.Meganium, {var: 1})
+    }]
+  },
+  'Australia / New Zealand': {
+    1: [{
+      species: Pokemon(P.Pinsir, {var: 1})
+    }, {
+      species: Pokemon(P.Glaceon, {var: 2})
+    }],
+    2: [{
+      species: Pokemon(P.Pinsir, {var: 1})
+    }, {
+      species: Pokemon(P.Glaceon, {var: 2})
+    }],
+    3: [{
+      species: Pokemon(P.Pinsir, {var: 1})
+    }, {
+      species: Pokemon(P.Glaceon, {var: 2})
+    }]
+  },
 }
 
 export const standardBosses: RaidBoss[][] = [
@@ -133,7 +229,7 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Deoxys, {form: 'attack', var: 2})
+    species: Pokemon(P.Deoxys, {form: 'defense', var: 2})
   }, {
     species: Pokemon(P.Entei, {var: 3})
   }, {
@@ -159,145 +255,489 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 8-Star */
   [
-    ...Object.values(regionBoss)[0],
-    ...Object.values(regionBoss)[1],
-    ...Object.values(regionBoss)[2],
-    ...Object.values(regionBoss)[3],
-    ...Object.values(regionBoss)[4],
-    ...Object.values(regionBoss)[5],
-    ...Object.values(regionBoss)[6],
-    ...Object.values(regionBoss)[7],
+    ...Object.values(regionBoss)[0][3],
+    ...Object.values(regionBoss)[1][3],
+    ...Object.values(regionBoss)[2][3],
+    ...Object.values(regionBoss)[3][3],
+    ...Object.values(regionBoss)[4][3],
+    ...Object.values(regionBoss)[5][3],
+    ...Object.values(regionBoss)[6][3],
+    ...Object.values(regionBoss)[7][3],
   ]
 ]
 
 // 1-2*
-export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
-  'Day': [{
-    species: Pokemon(P.Glameow, {var: 2})
-  }],
-  'Night': [{
-    species: Pokemon(P.Stunky, {var: 2})
-  }]
+export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating: number]: RaidBoss[]}} = {
+  'Day': {
+    1: [{
+      species: Pokemon(P.Glameow, {var: 2})
+    }],
+    2: [{
+      species: Pokemon(P.Glameow, {var: 2})
+    }]
+  },
+  'Night': {
+    1: [{
+      species: Pokemon(P.Stunky, {var: 2})
+    }],
+    2: [{
+      species: Pokemon(P.Stunky, {var: 2})
+    }]
+  }
 }
 
 // 3-4*
-export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
-  Cloudy: [{
-    species: Pokemon(P.Pinsir, {var: 3})
-  }, {
-    species: Pokemon(P.Heracross, {var: 3})
-  }],
-  'Diamond Dust': [{
-    species: Pokemon(P.Jynx, {var: 3}),
-  }, {
-    species: Pokemon(P.Delibird, {var: 2})
-  }],
-  Fog: [{
-    species: Pokemon(P.Alakazam, {var: 3})
-  }, {
-    species: Pokemon(P.Mr_Mime, {var: 2})
-  }],
-  'Heat Wave': [{
-    species: Pokemon(P.Arcanine, {var: 3})
-  }, {
-    species: Pokemon(P.Jumpluff, {var: 1})
-  }],
-  Rain: [{
-    species: Pokemon(P.Tentacruel, {var: 3})
-  }, {
-    species: Pokemon(P.Pelipper, {var: 2})
-  }],
-  Sandstorm: [{
-    species: Pokemon(P.Corsola, {var: 3})
-  }, {
-    species: Pokemon(P.Marowak, {var: 1})
-  }],
-  Snow: [{
-    species: Pokemon(P.Jynx, {var: 3}),
-  }, {
-    species: Pokemon(P.Delibird, {var: 2})
-  }],
-  Thunderstorm: [{
-    species: Pokemon(P.Plusle, {var: 3})
-  }, {
-    species: Pokemon(P.Minun, {var: 3})
-  }, {
-    species: Pokemon(P.Electrode, {var: 2})
-  }],
-  Sunny: [{
-    species: Pokemon(P.Persian, {var: 3})
-  }, {
-    species: Pokemon(P.Delcatty, {var: 2})
-  }],
-  Windy: [{
-    species: Pokemon(P.Alakazam, {var: 3})
-  }, {
-    species: Pokemon(P.Mr_Mime, {var: 2})
-  }],
+export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}} = {
+  Cloudy: {
+    3: [{
+      species: Pokemon(P.Pinsir, {var: 3})
+    }, {
+      species: Pokemon(P.Heracross, {var: 3})
+    }],
+    4: [{
+      species: Pokemon(P.Pinsir, {var: 3})
+    }, {
+      species: Pokemon(P.Heracross, {var: 3})
+    }]
+  },
+  'Diamond Dust': {
+    3: [{
+      species: Pokemon(P.Jynx, {var: 3}),
+    }, {
+      species: Pokemon(P.Delibird, {var: 2})
+    }],
+    4: [{
+      species: Pokemon(P.Jynx, {var: 3}),
+    }, {
+      species: Pokemon(P.Delibird, {var: 2})
+    }],
+  },
+  Fog: {
+    3: [{
+      species: Pokemon(P.Alakazam, {var: 3})
+    }, {
+      species: Pokemon(P.Mr_Mime, {var: 2})
+    }],
+    4: [{
+      species: Pokemon(P.Alakazam, {var: 3})
+    }, {
+      species: Pokemon(P.Mr_Mime, {var: 2})
+    }]
+  },
+  'Heat Wave': {
+    3: [{
+      species: Pokemon(P.Arcanine, {var: 3})
+    }, {
+      species: Pokemon(P.Jumpluff, {var: 1})
+    }],
+    4: [{
+      species: Pokemon(P.Arcanine, {var: 3})
+    }, {
+      species: Pokemon(P.Jumpluff, {var: 1})
+    }]
+  },
+  Rain: {
+    3: [{
+      species: Pokemon(P.Tentacruel, {var: 3})
+    }, {
+      species: Pokemon(P.Pelipper, {var: 2})
+    }],
+    4: [{
+      species: Pokemon(P.Tentacruel, {var: 3})
+    }, {
+      species: Pokemon(P.Pelipper, {var: 2})
+    }]
+  },
+  Sandstorm: {
+    3: [{
+      species: Pokemon(P.Corsola, {var: 3})
+    }, {
+      species: Pokemon(P.Marowak, {var: 1})
+    }],
+    4: [{
+      species: Pokemon(P.Corsola, {var: 3})
+    }, {
+      species: Pokemon(P.Marowak, {var: 1})
+    }],
+  },
+  Snow: {
+    3: [{
+      species: Pokemon(P.Jynx, {var: 3}),
+    }, {
+      species: Pokemon(P.Delibird, {var: 2})
+    }],
+    4: [{
+      species: Pokemon(P.Jynx, {var: 3}),
+    }, {
+      species: Pokemon(P.Delibird, {var: 2})
+    }]
+  },
+  Thunderstorm: {
+    3: [{
+      species: Pokemon(P.Plusle, {var: 3})
+    }, {
+      species: Pokemon(P.Minun, {var: 3})
+    }, {
+      species: Pokemon(P.Electrode, {var: 2})
+    }],
+    4: [{
+      species: Pokemon(P.Plusle, {var: 3})
+    }, {
+      species: Pokemon(P.Minun, {var: 3})
+    }, {
+      species: Pokemon(P.Electrode, {var: 2})
+    }]
+  },
+  Sunny: {
+    3: [{
+      species: Pokemon(P.Persian, {var: 3})
+    }, {
+      species: Pokemon(P.Delcatty, {var: 2})
+    }],
+    4: [{
+      species: Pokemon(P.Persian, {var: 3})
+    }, {
+      species: Pokemon(P.Delcatty, {var: 2})
+    }]
+  },
+  Windy: {
+    3: [{
+      species: Pokemon(P.Alakazam, {var: 3})
+    }, {
+      species: Pokemon(P.Mr_Mime, {var: 2})
+    }],
+    4: [{
+      species: Pokemon(P.Alakazam, {var: 3})
+    }, {
+      species: Pokemon(P.Mr_Mime, {var: 2})
+    }]
+  },
 }
 
 // 2-4*
-export const terrainBoss: {[key in TerrainType]: RaidBoss[]} = {
-  Bay: [{
-    species: Pokemon(P.Seadra, {var: 3})
-  }, {
-    species: Pokemon(P.Golduck, {var: 2})
-  }],
-  Beach: [{
-    species: Pokemon(P.Starmie, {var: 3})
-  }, {
-    species: Pokemon(P.Lapras, {var: 2})
-  }],
-  Mountain: [{
-    species: Pokemon(P.Lucario, {var: 2})
-  }, {
-    species: Pokemon(P.Machamp, {var: 2})
-  }],
-  Tropical: [{
-    species: Pokemon(P.Victreebel, {var: 3})
-  }, {
-    species: Pokemon(P.Tropius, {var: 2})
-  }],
-  Rural: [{
-    species: Pokemon(P.Spiritomb, {var: 2})
-  }, {
-    species: Pokemon(P.Dodrio, {var: 2})
-  }],
-  Desert: [{
-    species: Pokemon(P.Gabite, {var: 2})
-  }, {
-    species: Pokemon(P.Claydol, {var: 2})
-  }],
-  Grasslands: [{
-    species: Pokemon(P.Sandslash, {var: 3})
-  }, {
-    species: Pokemon(P.Fearow, {var: 2})
-  }],
-  Gardens: [{
-    species: Pokemon(P.Vespiquen, {var: 2})
-  }, {
-    species: Pokemon(P.Sunflora, {var: 2})
-  }],
-  Forest: [{
-    species: Pokemon(P.Pachirisu, {var: 2})
-  }, {
-    species: Pokemon(P.Ariados, {var: 2})
-  }],
-  Urban: [{
-    species: Pokemon(P.Porygon_Z, {var: 3})
-  }, {
-    species: Pokemon(P.Swalot, {var: 2})
-  }],
-  Rainforest: [{
-    species: Pokemon(P.Primeape, {var: 3})
-  }, {
-    species: Pokemon(P.Beautifly, {var: 2})
-  }],
-  Oceanic: [{
-    species: Pokemon(P.Glalie, {var: 2})
-  }, {
-    species: Pokemon(P.Politoed, {var: 3})
-  }]
+export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}} = {
+  Bay: {
+    2: [{
+      species: Pokemon(P.Palpitoad, {var: 1})
+    }, {
+      species: Pokemon(P.Carvanha, {var: 2})
+    }, {
+      species: Pokemon(P.Slowpoke, {var: 2})
+    }],
+    3: [{
+      species: Pokemon(P.Palpitoad, {var: 1})
+    }, {
+      species: Pokemon(P.Sharpedo, {var: 2})
+    }, {
+      species: Pokemon(P.Slowbro, {var: 3})
+    }],
+    4: [{
+      species: Pokemon(P.Seismitoad, {var: 1})
+    }, {
+      species: Pokemon(P.Sharpedo, {var: 2})
+    }, {
+      species: Pokemon(P.Slowbro, {var: 3})
+    }]
+  },
+  Beach: {
+    2: [{
+      species: Pokemon(P.Dwebble, {var: 1})
+    }, {
+      species: Pokemon(P.Poliwhirl, {var: 2})
+    }, {
+      species: Pokemon(P.Psyduck, {var: 3})
+    }],
+    3: [{
+      species: Pokemon(P.Dwebble, {var: 1})
+    }, {
+      species: Pokemon(P.Politoed, {var: 2})
+    }, {
+      species: Pokemon(P.Golduck, {var: 3})
+    }],
+    4: [{
+      species: Pokemon(P.Crustle, {var: 1})
+    }, {
+      species: Pokemon(P.Politoed, {var: 2})
+    }, {
+      species: Pokemon(P.Golduck, {var: 3})
+    }]
+  },
+  Mountain: {
+    2: [{
+      species: Pokemon(P.Herdier, {var: 1})
+    }, {
+      species: Pokemon(P.Rhyhorn, {var: 2})
+    }, {
+      species: Pokemon(P.Cubone, {var: 3})
+    }],
+    3: [{
+      species: Pokemon(P.Herdier, {var: 1})
+    }, {
+      species: Pokemon(P.Rhydon, {var: 2})
+    }, {
+      species: Pokemon(P.Marowak, {var: 3})
+    }],
+    4: [{
+      species: Pokemon(P.Stoutland, {var: 1})
+    }, {
+      species: Pokemon(P.Rhyperior, {var: 2})
+    }, {
+      species: Pokemon(P.Marowak, {var: 3})
+    }],
+  },
+  Tropical: {
+    2: [{
+      species: Pokemon(P.Swadloon, {var: 1})
+    }, {
+      species: Pokemon(P.Torkoal, {var: 2})
+    }, {
+      species: Pokemon(P.Exeggcute, {var: 3})
+    }],
+    3: [{
+      species: Pokemon(P.Swadloon, {var: 1})
+    }, {
+      species: Pokemon(P.Torkoal, {var: 2})
+    }, {
+      species: Pokemon(P.Exeggcute, {var: 3})
+    }],
+    4: [{
+      species: Pokemon(P.Leavanny, {var: 1})
+    }, {
+      species: Pokemon(P.Torkoal, {var: 2})
+    }, {
+      species: Pokemon(P.Exeggutor, {var: 3})
+    }],
+  },
+  Rural: {
+    2: [{
+      species: Pokemon(P.Blitzle, {var: 1})
+    }, {
+      species: Pokemon(P.Teddiursa, {var: 2})
+    }, {
+      species: Pokemon(P.Ekans, {var: 3})
+    }],
+    3: [{
+      species: Pokemon(P.Blitzle, {var: 1})
+    }, {
+      species: Pokemon(P.Ursaring, {var: 2})
+    }, {
+      species: Pokemon(P.Arbok, {var: 3})
+    }],
+    4: [{
+      species: Pokemon(P.Zebstrika, {var: 1})
+    }, {
+      species: Pokemon(P.Ursaring, {var: 2})
+    }, {
+      species: Pokemon(P.Arbok, {var: 3})
+    }],
+  },
+  Desert: {
+    2: [{
+      species: Pokemon(P.Krokorok, {var: 1})
+    }, {
+      species: Pokemon(P.Cacnea, {var: 2})
+    }, {
+      species: Pokemon(P.Diglett, {var: 3})
+    }],
+    3: [{
+      species: Pokemon(P.Krokorok, {var: 1})
+    }, {
+      species: Pokemon(P.Cacturne, {var: 2})
+    }, {
+      species: Pokemon(P.Dugtrio, {var: 3})
+    }],
+    4: [{
+      species: Pokemon(P.Krookodile, {var: 1})
+    }, {
+      species: Pokemon(P.Cacturne, {var: 2})
+    }, {
+      species: Pokemon(P.Dugtrio, {var: 3})
+    }],
+  },
+  Grasslands: {
+    2: [{
+      species: Pokemon(P.Patrat, {var: 1})
+    }, {
+      species: Pokemon(P.Lickitung, {var: 2})
+    }, {
+      species: Pokemon(P.Doduo, {var: 3})
+    }],
+    3: [{
+      species: Pokemon(P.Patrat, {var: 1})
+    }, {
+      species: Pokemon(P.Lickilicky, {var: 2})
+    }, {
+      species: Pokemon(P.Dodrio, {var: 3})
+    }],
+    4: [{
+      species: Pokemon(P.Watchog, {var: 1})
+    }, {
+      species: Pokemon(P.Lickilicky, {var: 2})
+    }, {
+      species: Pokemon(P.Dodrio, {var: 3})
+    }],
+  },
+  Gardens: {
+    2: [{
+      species: Pokemon(P.Tranquill, {var: 1})
+    }, {
+      species: Pokemon(P.Mr_Mime, {var: 2})
+    }, {
+      species: Pokemon(P.Venonat, {var: 3})
+    }],
+    3: [{
+      species: Pokemon(P.Tranquill, {var: 1})
+    }, {
+      species: Pokemon(P.Mr_Mime, {var: 2})
+    }, {
+      species: Pokemon(P.Venomoth, {var: 3})
+    }],
+    4: [{
+      species: Pokemon(P.Unfezant, {var: 1})
+    }, {
+      species: Pokemon(P.Mr_Mime, {var: 2})
+    }, {
+      species: Pokemon(P.Venomoth, {var: 3})
+    }]
+  },
+  Forest: {
+    2: [{
+      species: Pokemon(P.Deerling, {form: 'summer', var: 1})
+    }, {
+      species: Pokemon(P.Deerling, {form: 'winter', var: 1})
+    }, {
+      species: Pokemon(P.Staravia, {var: 2})
+    }, {
+      species: Pokemon(P.Paras, {var: 3})
+    }],
+    3: [{
+      species: Pokemon(P.Deerling, {form: 'summer', var: 1})
+    }, {
+      species: Pokemon(P.Deerling, {form: 'winter', var: 1})
+    }, {
+      species: Pokemon(P.Staraptor, {var: 2})
+    }, {
+      species: Pokemon(P.Parasect, {var: 3})
+    }],
+    4: [{
+      species: Pokemon(P.Sawsbuck, {form: 'summer', var: 1})
+    }, {
+      species: Pokemon(P.Sawsbuck, {form: 'winter', var: 1})
+    }, {
+      species: Pokemon(P.Staraptor, {var: 2})
+    }, {
+      species: Pokemon(P.Parasect, {var: 3})
+    }],
+  },
+  Urban: {
+    2: [{
+      species: Pokemon(P.Purrloin, {var: 1})
+    }, {
+      species: Pokemon(P.Grimer, {var: 2})
+    }, {
+      species: Pokemon(P.Koffing, {var: 3})
+    }],
+    3: [{
+      species: Pokemon(P.Purrloin, {var: 1})
+    }, {
+      species: Pokemon(P.Muk, {var: 2})
+    }, {
+      species: Pokemon(P.Koffing, {var: 3})
+    }],
+    4: [{
+      species: Pokemon(P.Liepard, {var: 1})
+    }, {
+      species: Pokemon(P.Muk, {var: 2})
+    }, {
+      species: Pokemon(P.Weezing, {var: 3})
+    }]
+  },
+  Rainforest: {
+    2: [{
+      species: Pokemon(P.Whirlipede, {var: 1})
+    }, {
+      species: Pokemon(P.Cascoon, {var: 2})
+    }, {
+      species: Pokemon(P.Tangela, {var: 3})
+    }],
+    3: [{
+      species: Pokemon(P.Whirlipede, {var: 1})
+    }, {
+      species: Pokemon(P.Dustox, {var: 2})
+    }, {
+      species: Pokemon(P.Tangrowth, {var: 3})
+    }],
+    4: [{
+      species: Pokemon(P.Scolipede, {var: 1})
+    }, {
+      species: Pokemon(P.Dustox, {var: 2})
+    }, {
+      species: Pokemon(P.Tangrowth, {var: 3})
+    }],
+  },
+  Oceanic: {
+    2: [{
+      species: Pokemon(P.Vanillish, {var: 1})
+    }, {
+      species: Pokemon(P.Clamperl, {var: 2})
+    }, {
+      species: Pokemon(P.Shellder, {var: 3})
+    }],
+    3: [{
+      species: Pokemon(P.Vanillish, {var: 1})
+    }, {
+      species: Pokemon(P.Huntail, {var: 2})
+    }, {
+      species: Pokemon(P.Shellder, {var: 3})
+    }],
+    4: [{
+      species: Pokemon(P.Vanilluxe, {var: 1})
+    }, {
+      species: Pokemon(P.Huntail, {var: 2})
+    }, {
+      species: Pokemon(P.Cloyster, {var: 3})
+    }],
+  }
+}
+
+export const getAvailableBosses = (rating: number, location: Location, charms: string[], questArgs: L.Requirements, tod: 'Day' | 'Night'): RaidBoss[] => {
+  const allBosses = [...standardBosses[rating]]
+  const johto = charms.includes(Q.CATCH_CHARM_RBY)
+  const hoenn = charms.includes(Q.CATCH_CHARM_GSC)
+  if (rating >= 1 && rating <= 3 && johto) {
+    allBosses.push(...regionBoss[location.region][rating])
+  }
+  if (rating === 3 || rating === 4) {
+    allBosses.push(...forecastBoss[location.forecast][rating])
+  }
+  if (rating >= 2 && rating <= 4 && hoenn) {
+    allBosses.push(...terrainBoss[location.terrain][rating])
+  }
+  if (rating <= 2) {
+    allBosses.push(...timeBoss[tod][rating])
+  }
+
+  if (!allBosses || !allBosses.length) {
+    console.error(`Error trying to get bosses for a ${rating}-star raid`)
+    return [{
+      species: P.Magikarp
+    }]
+  }
+  const filterBosses = allBosses.filter(boss => {
+    if (!boss.condition) {
+      return true
+    }
+    const {hints} = boss.condition
+    for (const hint of hints) {
+      const hintCompleted = hint.completed(questArgs) as boolean
+      if (!hintCompleted) {
+        return false
+      }
+    }
+    return true
+  })
+  
+  return filterBosses
 }
 
 const isHalloweenish = () => {

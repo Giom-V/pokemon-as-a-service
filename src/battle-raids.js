@@ -1195,6 +1195,8 @@ class BattleRaids extends PolymerElement {
 
     document.getElementById('quest-dialog-head').innerText = 'Current Bosses'
     document.getElementById('quest-dialog-details').innerHTML = `
+      <p>Here are the primary bosses in each category. You may also encounter
+      their pre-evolutions.</p>
       <strong>Standard (Changes first week of each month)</strong><br>
       <strong>1-Star</strong><br>
       ${bossList(RB.standardBosses[1])}<br><br>
@@ -1212,49 +1214,49 @@ class BattleRaids extends PolymerElement {
       ${bossList(RB.standardBosses[8])}<br>
       <br>
       <strong>Time of Day (1-2*) (Changes first week of each month)</strong><br>
-      ${bossList([...RB.timeBoss.Day, ...RB.timeBoss.Night])}<br>
+      ${bossList([...RB.timeBoss.Day[2], ...RB.timeBoss.Night[2]])}<br>
       <br>
       <strong>Terrain (2-4*) (Changes second week of each month)</strong><br>
       ${bossList([
-        ...RB.terrainBoss.Bay,
-        ...RB.terrainBoss.Beach,
-        ...RB.terrainBoss.Desert,
-        ...RB.terrainBoss.Forest,
-        ...RB.terrainBoss.Gardens,
-        ...RB.terrainBoss.Grasslands,
-        ...RB.terrainBoss.Mountain,
-        ...RB.terrainBoss.Oceanic,
-        ...RB.terrainBoss.Rainforest,
-        ...RB.terrainBoss.Rural,
-        ...RB.terrainBoss.Tropical,
-        ...RB.terrainBoss.Urban,
+        ...RB.terrainBoss.Bay[4],
+        ...RB.terrainBoss.Beach[4],
+        ...RB.terrainBoss.Desert[4],
+        ...RB.terrainBoss.Forest[4],
+        ...RB.terrainBoss.Gardens[4],
+        ...RB.terrainBoss.Grasslands[4],
+        ...RB.terrainBoss.Mountain[4],
+        ...RB.terrainBoss.Oceanic[4],
+        ...RB.terrainBoss.Rainforest[4],
+        ...RB.terrainBoss.Rural[4],
+        ...RB.terrainBoss.Tropical[4],
+        ...RB.terrainBoss.Urban[4],
       ])}
       <br>
       <br>
       <strong>Region (1-3*) (Changes third week of each month)</strong><br>
       ${bossList([
-        ...RB.regionBoss["Africa / Middle East"],
-        ...RB.regionBoss.Asia,
-        ...RB.regionBoss["Australia / New Zealand"],
-        ...RB.regionBoss.Mediterranean,
-        ...RB.regionBoss["North America"],
-        ...RB.regionBoss["North Europe"],
-        ...RB.regionBoss["Pacific Islands"],
-        ...RB.regionBoss["South America"],
+        ...RB.regionBoss["Africa / Middle East"][3],
+        ...RB.regionBoss.Asia[3],
+        ...RB.regionBoss["Australia / New Zealand"][3],
+        ...RB.regionBoss.Mediterranean[3],
+        ...RB.regionBoss["North America"][3],
+        ...RB.regionBoss["North Europe"][3],
+        ...RB.regionBoss["Pacific Islands"][3],
+        ...RB.regionBoss["South America"][3],
       ])}
       <br>
       <br>
       <strong>Weather (3-4*) (Changes fourth week of each month)</strong><br>
       ${bossList([
-        ...RB.forecastBoss.Cloudy,
-        ...RB.forecastBoss["Diamond Dust"],
-        ...RB.forecastBoss.Fog,
-        ...RB.forecastBoss["Heat Wave"],
-        ...RB.forecastBoss.Rain,
-        ...RB.forecastBoss.Sandstorm,
-        ...RB.forecastBoss.Snow,
-        ...RB.forecastBoss.Sunny,
-        ...RB.forecastBoss.Thunderstorm,
+        ...RB.forecastBoss.Cloudy[4],
+        ...RB.forecastBoss["Diamond Dust"][4],
+        ...RB.forecastBoss.Fog[4],
+        ...RB.forecastBoss["Heat Wave"][4],
+        ...RB.forecastBoss.Rain[4],
+        ...RB.forecastBoss.Sandstorm[4],
+        ...RB.forecastBoss.Snow[4],
+        ...RB.forecastBoss.Sunny[4],
+        ...RB.forecastBoss.Thunderstorm[4],
       ])}
       <br>
       <br>
