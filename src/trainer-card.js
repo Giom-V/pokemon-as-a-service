@@ -66,24 +66,6 @@ class TrainerCard extends PolymerElement {
         <h1>Me</h1>
         <p>This is your Trainer Card. Here is where you can view and change settings.</p>
 
-        <paper-dropdown-menu id="user-location" label="My location">
-          <paper-listbox slot="dropdown-content" id="user-location-lb">
-            <template is="dom-repeat" items="[[locations]]">
-              <paper-item data-value$="[[item.key]]">
-                <paper-item-body two-line>
-                  <div>[[item.label]]</div>
-                  <div secondary>[[item.key]]</div>
-                </paper-item-body>
-              </paper-item>
-            </template>
-          </paper-listbox>
-        </paper-dropdown-menu>
-        <span id="user-location-weather"></span>
-        <br>
-        <small id="user-location-fr"><a href$="{{locationFr}}" target="_blank">
-          Add new location
-        </a></small>
-
         <h2>Stats</h2>
 
         <template is="dom-if" if="{{battleBoxRecord}}">

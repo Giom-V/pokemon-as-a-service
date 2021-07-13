@@ -33,6 +33,7 @@ import '@polymer/paper-toggle-button/paper-toggle-button.js';
 
 import './datalist-items'
 import './datalist-pokemon'
+import './dialog-location'
 import './my-icons.js';
 import './pagination-container'
 import './picker-items';
@@ -44,6 +45,7 @@ import './sprite-pokemon';
 import './stats-hexagon';
 import { Globe } from './shared/locations-list.js';
 import { getForecasts } from './utils.js';
+import { POKEDOLL } from './shared/quests';
 // import { afterNextRender } from '@polymer/polymer/lib/utils/render-status';
 
 // Gesture events like tap and track generated from touch will not be
@@ -545,30 +547,13 @@ class MyApp extends PolymerElement {
     this.$.location.icon = `my-icons:${forecastIconMap[forecast]}`
 
     this.$.location.onclick = async () => {
+      console.debug('User location is currently', data.location)
       const dialog = document.getElementById('location-dialog')
       const mylocation = Globe[data.location]
-      dialog.querySelector('#location-dialog-head').innerText = mylocation.label
-      dialog.querySelector('#location-dialog-details').innerHTML = `
-        <small>${data.location} -- ${mylocation.timezone}</small>
-        <br><br>
-        <b>Current Forecast:</b> ${forecast}<br>
-        <b>Region:</b> ${mylocation.region}</br>
-        <b>Terrain:</b> ${mylocation.terrain}</br>
-        <b>Geolocation:</b> ${mylocation.hemiLat} / ${mylocation.hemiLong}<br>
-        ${mylocation.magneticField ?
-          `<i>This area seems to have an unusually strong magnetic field.</i><br>`
-          : ''}
-        ${mylocation.mossyRock ?
-          `<i>The rocks nearby are covered in a thick moss.</i><br>`
-          : ''}
-        ${mylocation.icyRock ?
-          `<i>This rocks nearby are covered in a thick layer of ice.</i><br>`
-          : ''}
-        <p>
-          You can change your location by visiting your Trainer Card once you
-          have obtained the transit pass.
-        </p>
-      `
+      mylocation.forecast = forecast
+      dialog.set('currentId', data.location)
+      dialog.set('needTransitPass', !data.hiddenItemsFound.includes(POKEDOLL))
+      dialog.set('hasTransitPass', data.hiddenItemsFound.includes(POKEDOLL))
       dialog.open()
     }
   }
@@ -674,101 +659,6 @@ class MyApp extends PolymerElement {
       window.debuggingLocally = true
       firebase.functions().useFunctionsEmulator("http://localhost:5001")
     }
-
-    // Immersive canvas
-    // Register assistant canvas callbacks
-    // while ()
-    const myapp = this
-    this.callbacks = {
-      onUpdate(state) {
-        console.log('onUpdate', JSON.stringify(state));
-        if ('googleSigninToken' in state) {
-          // Inject a sign-in token into the browser
-          const credential = firebase.auth.GoogleAuthProvider.credential(
-            state.googleSigninToken
-          );
-          try {
-            window.localStorage
-          } catch (e) {
-            window.localStorageDisabled = true
-          }
-          // Override History and Local Storage on canvas
-          window.history.pushState = (...args) => {
-            console.warn('Browser does not have history.pushState')
-            myapp.page = args[2].substring(44)
-          }
-          firebase.auth().signInWithCredential(credential)
-        }
-        if ('page' in state) {
-          // New page
-          myapp.page = state.page
-          myapp._pageChanged(state.page)
-          setTimeout(() => {
-            myapp.rewriteUserData(myapp.userData);
-          }, 500);
-        }
-        if ('pkmn' in state) {
-          const pkmnOps = {
-            box: () => {
-              // Open Pokémon dialog
-              const nodeList = myapp.$['page-box'].$['pokemon'].querySelectorAll('div > img').values()
-              let v = {value: undefined, done: false}
-              while (!v.done) {
-                v = nodeList.next()
-                if (v.value.alt.toLowerCase() === state.pkmn.toLowerCase()) {
-                  v.value.click()
-                }
-              }
-            },
-            'box-release': () => {
-              // Open Pokémon dialog
-              const nodeList = myapp.$['page-box'].$['pokemon'].querySelectorAll('div > img').values()
-              let v = {value: undefined, done: false}
-              while (!v.done) {
-                v = nodeList.next()
-                if (v.value.alt.toLowerCase() === state.pkmn.toLowerCase()) {
-                  v.value.click()
-                }
-              }
-            },
-            pokedex: () => {
-              // Open Pokémon dialog
-              const nodeList = myapp.$['page-pokedex'].$.card.querySelectorAll('.badge > img').values()
-              let v = {value: undefined, done: false}
-              while (!v.done) {
-                v = nodeList.next()
-                if (v.value.alt.toLowerCase() === state.pkmn.toLowerCase()) {
-                  v.value.click()
-                }
-              }
-            },
-          }
-
-          pkmnOps[myapp.page]()
-        }
-        if ('pokeball' in state) {
-          myapp.page = 'encounters'
-          myapp._pageChanged('encounters')
-          setTimeout(() => {
-            myapp.rewriteUserData(myapp.userData);
-            myapp.$['page-encounters'].$[`item-icon-${state.pokeball}`].click()
-            myapp.$['page-encounters'].$['btn-throw'].click()
-          }, 500);
-        }
-        if ('action' in state) {
-          switch (state.action) {
-            case 'lottery':
-              myapp.page = 'lottery'
-              myapp.$['page-lottery'].$['draw'].click()
-              break;
-          }
-        }
-      },
-    };
-    this.scrollTarget = this.$['app-header-layout'].$['contentContainer'];
-
-    // console.log('v1.0.9.4')
-    assistantCanvas.ready(this.callbacks);
   }
 
   setKeyEvents() {

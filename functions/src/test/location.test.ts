@@ -6,7 +6,7 @@ import { timeOfDay, isDusk } from "../location.utils";
 export const PLACEHOLDER_SANDSTORM: Location = {
   feebas: false,
   forecast: 'Sandstorm',
-  label: 'Placeholder',
+  label: 'Placeholder', flag: '',
   region: 'Asia', terrain: 'Bay',
   regice: false, regirock: false, registeel: false,
   hemiLat: 'North', hemiLong: 'East', timezone: 'America/New_York',
