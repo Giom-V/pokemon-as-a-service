@@ -375,7 +375,11 @@ class MyQuests extends PolymerElement {
       if (quest.gate && !hiddenItemsFound.includes(quest.gate)) {
         continue // Do not show this in the list
       }
-      keyItemsDiv.appendChild(this.generateQuestBadge(quest, hiddenItemsFound.includes(quest.docId)))
+      if (quest.quest) {
+        keyItemsDiv.appendChild(this.generateLQuestBadge(quest, hiddenItemsFound.includes(quest.docId)))
+      } else {
+        keyItemsDiv.appendChild(this.generateQuestBadge(quest, hiddenItemsFound.includes(quest.docId)))
+      }
     }
 
     const dittoItemsDiv = this.$['ditto-items-found']

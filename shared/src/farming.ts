@@ -240,7 +240,7 @@ const randomItem = (array: any[]) => {
   return array[Math.floor(array.length * Math.random())]
 }
 
-export function getFertilizerPokemon(fertilizer: ItemId = 'oran'): IBadge {
+export function getFertilizerPokemon(fertilizer: ItemId = 'oran'): Badge {
   const pkmn: BadgeId = (() => {
     if (!fertilizer) {
       return undefined

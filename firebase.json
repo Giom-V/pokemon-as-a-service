@@ -35,6 +35,18 @@
             "value": "image/png"
           }
         ]
+      },
+      {
+        "source": "**/*.css",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "max-age=3600"
+          }, {
+            "key": "Content-Type",
+            "value": "text/css"
+          }
+        ]
       }
     ]
   },

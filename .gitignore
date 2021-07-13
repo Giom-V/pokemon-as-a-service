@@ -13,7 +13,9 @@ package-lock.json
 yarn-error.log
 # Shared
 shared/lib
+shared/**/*.js
 src/shared
+functions/**/*.js
 functions/src/shared
 # Other files
 yarn.lock
