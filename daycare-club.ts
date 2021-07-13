@@ -532,25 +532,26 @@ export const getVariantBases = (id: string) => [getPokemon(id)?.eggBase ?? [id]]
     .map(base => Badge.toString({...Badge.toBadge(base), variant: Badge.toBadge(id).variant}))
 
 /** Gets the set of currently available raid bosses. */
-const getCurrentRaids = () => [...new Set<BadgeId>([
-  // Collect all of the bosses in the normal rotation.
-  ...standardBosses.flat(),
-  ...Object.values(timeBoss).flat(),
-  ...Object.values(terrainBoss).flat(),
-  ...Object.values(regionBoss).flat(),
-  ...Object.values(forecastBoss).flat(),
-].map(boss => boss.species as string)
-    // Expand each ID to include all potential genders.
-    .flatMap(id => {
-      // Ignore guaranteed shininess for our purposes.
-      const badge = {...Badge.toBadge(id), shiny: false};
-      const genders = getPokemon(id)?.gender ?? [badge.gender];
-      return enumerateBadges(badge, {genders});
-    })
-    .map(badge => Badge.toString(badge)))];
+// const getCurrentRaids = () => [...new Set<BadgeId>([
+//   // Collect all of the bosses in the normal rotation.
+//   // ...standardBosses.flat(),
+//   ...Object.values(timeBoss.Day).flat(),
+//   ...Object.values(timeBoss.Night).flat(),
+//   // ...Object.values(terrainBoss).flat(),
+//   // ...Object.values(regionBoss).flat(),
+//   // ...Object.values(forecastBoss).flat(),
+// ].map(boss => boss.species as string)
+//     // Expand each ID to include all potential genders.
+//     .flatMap(id => {
+//       // Ignore guaranteed shininess for our purposes.
+//       const badge = {...Badge.toBadge(id), shiny: false};
+//       const genders = getPokemon(id)?.gender ?? [badge.gender];
+//       return enumerateBadges(badge, {genders});
+//     })
+//     .map(badge => Badge.toString(badge)))];
 
 const isCurrentOrPastDaycare =  getIsCurrentOrPastDaycare(daycareClub.history);
-const isCurrentOrPastRaid = getIsCurrentOrPastRaid(getCurrentRaids());
+// const isCurrentOrPastRaid = getIsCurrentOrPastRaid(getCurrentRaids());
 
 
 // historical-data
@@ -673,4 +674,7 @@ const ALL_PAIRINGS_FILE = path.join(OUTPUT_DIRECTORY, 'all-daycare-pairings.tsv'
 
   await saveBreedingTable(ALL_PAIRINGS_FILE, breedingTable)
   await saveRecommendations(RECOMMENDED_OPTIONS_FILE, recommendations)
+  console.log('Visit this link to create a poll from the TSV file')
+  console.log('https://script.google.com/corp/home/projects/1TK4xdYxaBU8LqomqQk5V6pUKb_C5IUBSl-pBVYAPKYuscPUrZkISh5uz/edit')
+  console.log('https://script.google.com/a/macros/google.com/s/AKfycby8MCFonc7Dv3hPw54a5_qBE7lhxPP_ZNEZ8_cba_U8_PSkr9LGqUTtMqoWiLMAyeLcJQ/exec')
 })()

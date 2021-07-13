@@ -17,6 +17,8 @@ shared/**/*.js
 src/shared
 functions/**/*.js
 functions/src/shared
+daycare-club.js
+daycareclub/
 # Other files
 yarn.lock
 scratch*
