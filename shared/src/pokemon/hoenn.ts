@@ -2151,7 +2151,7 @@ export const hoenn: PokemonData = {
   },
   'potw-326': {
     species: 'Grumpig',
-    type1: 'Psychic',
+    type1: 'Psychic', release: 'greatball',
     pokedex: `GRUMPIG uses the black pearls on its body to amplify its psychic power waves for gaining total control over its foe. When this POKéMON uses its special power, its snorting breath grows labored.`,
     eggBase: 'potw-325', eggGroup: 'Field',
     hp: 80, attack: 45, defense: 65, spAttack: 90, spDefense: 110, speed: 80,
@@ -2249,7 +2249,7 @@ export const hoenn: PokemonData = {
   },
   'potw-329': {
     species: 'Vibrava',
-    type1: 'Ground', type2: 'Dragon',
+    type1: 'Ground', type2: 'Dragon', release: 'greatball',
     pokedex: `To make prey faint, VIBRAVA generates ultrasonic waves by vigorously making its two wings vibrate. This POKéMON's ultrasonic waves are so powerful, they can bring on headaches in people.`,
     eggBase: 'potw-328', eggGroup: ['Bug', 'Dragon'],
     levelAt: 45, levelTo: 'potw-330',
@@ -2278,7 +2278,7 @@ export const hoenn: PokemonData = {
   },
   'potw-330': {
     species: 'Flygon',
-    type1: 'Ground', type2: 'Dragon',
+    type1: 'Ground', type2: 'Dragon', release: 'ultraball',
     pokedex: `FLYGON is nicknamed "the elemental spirit of the desert." Because its flapping wings whip up a cloud of sand, this POKéMON is always enveloped in a sandstorm while flying.`,
     eggBase: 'potw-328', eggGroup: ['Bug', 'Dragon'],
     hp: 80, attack: 100, defense: 80, spAttack: 80, spDefense: 80, speed: 100,
@@ -2853,7 +2853,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Brine'],
       ['X-Scissor', 'Metal Claw', 'Swords Dance'],
-      ['Liquidation', 'Screech'],
+      ['Smack Down', 'Liquidation', 'Screech'],
     ]
   },
   'potw-349': {
@@ -3552,7 +3552,7 @@ export const hoenn: PokemonData = {
     species: 'Bagon',
     type1: 'Dragon',
     pokedex: `BAGON has a dream of one day soaring in the sky. In doomed efforts to fly, this POKéMON hurls itself off cliffs. As a result of its dives, its head has grown tough and as hard as tempered steel.`,
-    eggBase: 'potw-371', eggGroup: 'Dragon',
+    eggBase: 'potw-371', eggGroup: 'Dragon', release: 'greatball',
     levelAt: 30, levelTo: 'potw-372',
     hp: 45, attack: 75, defense: 60, spAttack: 40, spDefense: 30, speed: 50,
     move: ['Dragon Breath'],
@@ -3586,7 +3586,7 @@ export const hoenn: PokemonData = {
     type1: 'Dragon',
     pokedex: `Inside SHELGON's armor-like shell, cells are in the midst of transformation to create an entirely new body. This POKéMON's shell is extremely heavy, making its movements sluggish.`,
     eggBase: 'potw-371', eggGroup: 'Dragon',
-    levelAt: 50, levelTo: 'potw-373',
+    levelAt: 50, levelTo: 'potw-373', release: 'greatball',
     hp: 65, attack: 95, defense: 100, spAttack: 60, spDefense: 50, speed: 50,
     move: ['Dragon Breath'],
     moveTMs: [
@@ -3619,7 +3619,7 @@ export const hoenn: PokemonData = {
     species: 'Salamence',
     type1: 'Dragon', type2: 'Flying',
     pokedex: `SALAMENCE came about as a result of a strong, long-held dream of growing wings. It is said that this powerful desire triggered a sudden mutation in this POKéMON's cells, causing it to sprout its magnificent wings.`,
-    eggBase: 'potw-371', eggGroup: 'Dragon',
+    eggBase: 'potw-371', eggGroup: 'Dragon', release: 'ultraball',
     hp: 95, attack: 135, defense: 80, spAttack: 110, spDefense: 80, speed: 100,
     move: ['Outrage', 'Air Cutter'],
     moveTMs: [
@@ -3655,7 +3655,7 @@ export const hoenn: PokemonData = {
     species: 'Beldum',
     type1: 'Steel', type2: 'Psychic',
     pokedex: `Instead of blood, a powerful magnetic force courses throughout BELDUM's body. This POKéMON communicates with others by sending controlled pulses of magnetism.`,
-    eggBase: 'potw-374', eggGroup: 'Mineral',
+    eggBase: 'potw-374', eggGroup: 'Mineral', release: 'greatball',
     levelAt: 20, levelTo: 'potw-375',
     hp: 40, attack: 55, defense: 80, spAttack: 35, spDefense: 60, speed: 30,
     move: 'Take Down',
@@ -3673,7 +3673,7 @@ export const hoenn: PokemonData = {
     type1: 'Steel', type2: 'Psychic',
     pokedex: `When two BELDUM fuse together, METANG is formed. The brains of the BELDUM are joined by a magnetic nervous system. By linking its brains magnetically, this POKéMON generates strong psychokinetic power.`,
     eggBase: 'potw-374', eggGroup: 'Mineral',
-    levelAt: 45, levelTo: 'potw-376',
+    levelAt: 45, levelTo: 'potw-376', release: 'greatball',
     hp: 60, attack: 75, defense: 100, spAttack: 55, spDefense: 80, speed: 50,
     move: ['Meteor Mash', 'Psychic'],
     moveTMs: [
@@ -3710,7 +3710,7 @@ export const hoenn: PokemonData = {
     species: 'Metagross',
     type1: 'Steel', type2: 'Psychic',
     pokedex: `METAGROSS has four brains in total. Combined, the four brains can breeze through difficult calculations faster than a supercomputer. This POKéMON can float in the air by tucking in its four legs.`,
-    eggBase: 'potw-374', eggGroup: 'Mineral',
+    eggBase: 'potw-374', eggGroup: 'Mineral', release: 'ultraball',
     hp: 80, attack: 135, defense: 130, spAttack: 95, spDefense: 90, speed: 70,
     move: ['Meteor Mash', 'Psychic'],
     moveTMs: [
@@ -3746,7 +3746,7 @@ export const hoenn: PokemonData = {
   },
   'potw-377': {
     species: 'Regirock', type1: 'Rock',
-    tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE',
+    tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `REGIROCK was sealed away by people long ago. If this POKéMON's body is damaged in battle, it is said to seek out suitable rocks on its own to repair itself.`,
     hp: 80, attack: 100, defense: 200, spAttack: 50, spDefense: 100, speed: 50,
     move: 'Stone Edge',
@@ -3778,7 +3778,7 @@ export const hoenn: PokemonData = {
   },
   'potw-378': {
     species: 'Regice', type1: 'Ice',
-    tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE',
+    tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `REGICE's body was made during an ice age. The deep-frozen body can't be melted, even by fire. This POKéMON controls frigid air of minus 328 degrees F.`,
     hp: 80, attack: 50, defense: 100, spAttack: 100, spDefense: 200, speed: 50,
     move: 'Blizzard',
@@ -3809,7 +3809,7 @@ export const hoenn: PokemonData = {
   },
   'potw-379': {
     species: 'Registeel', type1: 'Steel',
-    tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE',
+    tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `REGISTEEL has a body that is harder than any kind of metal. Its body is apparently hollow. No one has any idea what this POKéMON eats.`,
     hp: 80, attack: 75, defense: 150, spAttack: 75, spDefense: 150, speed: 50,
     move: 'Iron Head',
@@ -3842,7 +3842,7 @@ export const hoenn: PokemonData = {
   },
   'potw-380': {
     species: 'Latias',
-    type1: 'Dragon', type2: 'Psychic', shiny: 'WILD',
+    type1: 'Dragon', type2: 'Psychic', shiny: 'WILD', release: 'ultraball',
     pokedex: `LATIAS is highly sensitive to the emotions of people. If it senses any hostility, this POKéMON ruffles the feathers all over its body and cries shrilly to intimidate the foe.`,
     hp: 80, attack: 80, defense: 90, spAttack: 110, spDefense: 130, speed: 110,
     move: ['Dragon Breath', 'Mist Ball'],
@@ -3878,7 +3878,7 @@ export const hoenn: PokemonData = {
   },
   'potw-381': {
     species: 'Latios',
-    type1: 'Dragon', type2: 'Psychic', shiny: 'WILD',
+    type1: 'Dragon', type2: 'Psychic', shiny: 'WILD', release: 'ultraball',
     pokedex: `LATIOS has the ability to make its foe see an image of what it has seen or imagines in its head. This POKéMON is intelligent and understands human speech.`,
     hp: 80, attack: 90, defense: 80, spAttack: 130, spDefense: 110, speed: 110,
     move: ['Dragon Breath', 'Luster Purge'],
@@ -3914,7 +3914,7 @@ export const hoenn: PokemonData = {
   },
   'potw-382': {
     species: 'Kyogre',
-    type1: 'Water', shiny: 'SYNCABLE',
+    type1: 'Water', shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `KYOGRE has the power to create massive rain clouds that cover the entire sky and bring about torrential downpours. This POKéMON saved people who were suffering from droughts.`,
     hp: 100, attack: 100, defense: 90, spAttack: 150, spDefense: 140, speed: 90,
     move: 'Water Spout',
@@ -3942,7 +3942,7 @@ export const hoenn: PokemonData = {
   },
   'potw-383': {
     species: 'Groudon',
-    type1: 'Ground', shiny: 'SYNCABLE',
+    type1: 'Ground', shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `GROUDON has long been described in mythology as the POKéMON that raised lands and expanded continents. This POKéMON took to sleep after a cataclysmic battle with KYOGRE.`,
     hp: 100, attack: 150, defense: 140, spAttack: 100, spDefense: 90, speed: 90,
     move: 'Earthquake',
@@ -3978,7 +3978,7 @@ export const hoenn: PokemonData = {
   },
   'potw-384': {
     species: 'Rayquaza',
-    type1: 'Dragon', type2: 'Flying', shiny: 'SYNCABLE',
+    type1: 'Dragon', type2: 'Flying', shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `RAYQUAZA lived for hundreds of millions of years in the earth's ozone layer, never descending to the ground. This POKéMON appears to feed on water and particles in the atmosphere.`,
     hp: 105, attack: 150, defense: 90, spAttack: 150, spDefense: 90, speed: 95,
     move: ['Outrage', 'Air Slash'],
@@ -4013,7 +4013,7 @@ export const hoenn: PokemonData = {
   },
   'potw-385': {
     species: 'Jirachi',
-    type1: 'Steel', type2: 'Psychic', shiny: 'SYNCABLE',
+    type1: 'Steel', type2: 'Psychic', shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `A legend states that JIRACHI will make true any wish that is written on notes attached to its head when it awakens. If this POKéMON senses danger, it will fight without awakening.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
     move: ['Meteor Mash', 'Psychic'],
@@ -4048,7 +4048,7 @@ export const hoenn: PokemonData = {
   'potw-386': {
     species: 'Deoxys',
     syncableForms: ['attack', 'defense', 'speed'],
-    type1: 'Psychic', shiny: 'WILD',
+    type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 150, defense: 50, spAttack: 150, spDefense: 50, speed: 150,
     move: 'Psycho Boost',
@@ -4087,7 +4087,7 @@ export const hoenn: PokemonData = {
   },
   'potw-386-attack': {
     species: 'Deoxys',
-    type1: 'Psychic', shiny: 'WILD',
+    type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 180, defense: 20, spAttack: 180, spDefense: 20, speed: 150,
     move: 'Psycho Boost',
@@ -4125,7 +4125,7 @@ export const hoenn: PokemonData = {
   },
   'potw-386-defense': {
     species: 'Deoxys',
-    type1: 'Psychic', shiny: 'WILD',
+    type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 70, defense: 160, spAttack: 70, spDefense: 160, speed: 90,
     move: 'Psycho Boost',
@@ -4164,7 +4164,7 @@ export const hoenn: PokemonData = {
   },
   'potw-386-speed': {
     species: 'Deoxys',
-    type1: 'Psychic', shiny: 'WILD',
+    type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 95, defense: 90, spAttack: 95, spDefense: 90, speed: 180,
     move: 'Psycho Boost',

@@ -1756,6 +1756,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Knock Off', 'Poison Powder'],
       ['Power Whip', 'Shock Wave', 'Tickle'],
+      ['Seed Bomb', 'Wring Out', 'Stun Spore'],
     ]
   },
   'potw-466': {
