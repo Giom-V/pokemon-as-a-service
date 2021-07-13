@@ -81,6 +81,7 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Freeze Shock' | 'Ice Burn' | 'V-create' | 'Vacuum Wave' | 'Horn Attack' |
     'Fusion Flare' | 'Fusion Bolt' | 'Toxic' | 'Camouflage' | 'Muddy Water' |
     'Karate Chop' | 'Fury Attack' | 'Sweet Kiss' | 'Gravity' | 'Leech Seed' |
+    'Supersonic' | 'Sleep Powder' | 'Stun Spore' | 'Mirror Shot' | 'Acid Armor' |
     'Horn Drill' | 'Sheer Cold' | 'Guillotine' | 'Fissure' |
     /* 'Milk Drink' | 'Recover' | 'Refresh' | 'Synthesis' | 'Shore Up' | 'Slack Off' |
     'Purify' | 'Rest' | 'Roost' | 'Softboiled' | 'Moonlight' | 'Morning Sun' | */

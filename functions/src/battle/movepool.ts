@@ -301,7 +301,7 @@ const multiTurnOnAfterMove = (inp: MoveInput, status: TStatus) => {
 const ohko = (inp: MoveInput) => {
   const {move, target, caster} = inp
   if (getCondition(target, 'Raid')) {
-    move.accuracy /= 2 // Make it less likely to hit
+    move.accuracy /= 1.5 // Make it less likely to hit
   }
   if (getCondition(target, 'Raid Protect')) {
     move.power = 3 // Fix power
@@ -310,7 +310,7 @@ const ohko = (inp: MoveInput) => {
     move.accuracy = 0 // Sheer Cold fails
   }
   if (move.type === 'Ice' && !(caster.type1 === 'Ice' || caster.type2 === 'Ice')) {
-    move.accuracy = 0.2 // 10% accuracy drop if Sheer Cold user is not Ice-type.
+    move.accuracy -= .1 // 10% accuracy drop if Sheer Cold user is not Ice-type.
   }
   return newLog()
 }
@@ -406,6 +406,17 @@ export const Movepool: Movepool = {
     type: 'Poison',
     onBeforeMove: nop,
     onAfterMove: (inp) => Poison(inp, 0.25),
+  },
+  'Acid Armor': {
+    name: 'Acid Armor',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Poison',
+    onBeforeMove: nop,
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'defense', 2),
   },
   'Acid Spray': {
     name: 'Acid Spray',
@@ -3400,6 +3411,13 @@ export const Movepool: Movepool = {
       return nop()
     },
   },
+  'Mirror Shot': {
+    name: 'Mirror Shot', type: 'Steel',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 0.85, accuracy: 0.85, criticalHit: 1,
+    onBeforeMove: nop,
+    onAfterMove: (inp) => SpeNerf(inp.target, inp, 0.3),
+  },
   'Moonblast': {
     // Same as Bug Buzz
     name: 'Moonblast',
@@ -4702,6 +4720,23 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop
   },
+  'Sleep Powder': {
+    name: 'Sleep Powder',
+    accuracy: 0.75,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Grass',
+    onBeforeMove: ({target, move}) => {
+      if (target.type1 === 'Grass' || target.type2 === 'Grass') {
+        move.accuracy = 0
+        move.failed = true
+      }
+      return newLog()
+    },
+    onAfterMove: (inp) => Sleep(inp, 1)
+  },
   Sludge: {
     name: 'Sludge',
     accuracy: 1,
@@ -4744,7 +4779,7 @@ export const Movepool: Movepool = {
       }
       if (getCondition(target, 'Bouncing')) {
         log.add(`${target.species} fell out of the air`)
-        removeCondition(target, 'InAir')
+        removeCondition(target, 'Bouncing')
         move.accuracy = Infinity
       }
       if (getCondition(target, 'SkyDropping')) {
@@ -5012,6 +5047,23 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spAttack', -1)
   },
+  'Stun Spore': {
+    name: 'Stun Spore',
+    accuracy: 0.75,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Grass',
+    onBeforeMove: ({target, move}) => {
+      if (target.type1 === 'Grass' || target.type2 === 'Grass') {
+        move.accuracy = 0
+        move.failed = true
+      }
+      return newLog()
+    },
+    onAfterMove: (inp) => Paralyze(inp, 1)
+  },
   Submission: {
     name: 'Submission',
     accuracy: 0.8,
@@ -5054,6 +5106,17 @@ export const Movepool: Movepool = {
       log.push(BUFF_STAT(inp.caster, inp, 'defense', -1))
       return log
     }
+  },
+  Supersonic: {
+    name: 'Supersonic',
+    accuracy: 0.55,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Normal',
+    onBeforeMove: nop,
+    onAfterMove: (inp) => Confuse(inp, 1),
   },
   Surf: {
     name: 'Surf',

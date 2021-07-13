@@ -7,6 +7,7 @@ interface IMoveTypeMap {
 
 export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    'Acid': { type: 'Poison'},
+   'Acid Armor': { type: 'Poison'},
    'Acid Spray': { type: 'Poison'},
    'Acrobatics': { type: 'Flying'},
    'Acupressure': { type: 'Normal'},
@@ -231,6 +232,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    'Mist': { type: 'Ice'},
    'Mist Ball': { type: 'Psychic'},
    'Mirror Coat': { type: 'Psychic'},
+   'Mirror Shot': { type: 'Steel'},
    'Moonblast': { type: 'Fairy'},
    'Mud-Slap': { type: 'Ground'},
    'Mud Bomb': { type: 'Ground'},
@@ -325,6 +327,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    'Sky Uppercut': { type: 'Fighting'},
    'Slam': { type: 'Normal'},
    'Slash': { type: 'Normal'},
+   'Sleep Powder': { type: 'Grass'},
    'Sludge': { type: 'Poison'},
    'Sludge Bomb': { type: 'Poison'},
    'Sludge Wave': { type: 'Poison'},
@@ -348,9 +351,11 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    'Storm Throw': { type: 'Fighting'},
    'String Shot': { type: 'Bug'},
    'Struggle Bug': { type: 'Bug'},
+   'Stun Spore': { type: 'Grass'},
    'Submission': { type: 'Fighting'},
    'Sunny Day': { type: 'Fire'},
    'Superpower': { type: 'Fighting'},
+   'Supersonic': { type: 'Normal'},
    'Surf': { type: 'Water'},
    'Swagger': { type: 'Flying'},
    'Sweet Kiss': { type: 'Fairy'},
@@ -409,6 +414,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
 }
 
 export const SupportMoves: MoveId[] = [
+   'Acid Armor',
    'Acupressure',
    'Agility',
    'Amnesia',
@@ -487,11 +493,14 @@ export const SupportMoves: MoveId[] = [
    'Shell Smash',
    'Shift Gear',
    'Sing',
+   'Sleep Powder',
    'Soak',
    'Splash',
    'Spore',
    'String Shot',
+   'Stun Spore',
    'Sunny Day',
+   'Supersonic',
    'Swagger',
    'Sweet Kiss',
    'Switcheroo',

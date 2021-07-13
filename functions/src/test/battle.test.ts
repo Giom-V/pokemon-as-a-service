@@ -509,7 +509,7 @@ test('Move - Sheer Cold', t => {
   const move = {...Movepool['Sheer Cold']}
   
   attack(magikarp, golem, move, FIELD_BAY, 'Your')
-  t.is(move.accuracy, 0.2, 'Sheer Cold is too accurate')
+  t.is(move.accuracy, 0.19999999999999998, 'Sheer Cold is too accurate')
   
   magikarp.type2 = 'Ice'
   move.accuracy = 0.3
