@@ -88,14 +88,16 @@ async function syncBadgesToSheet(auth) {
   while (true) {
     const querySnapshot = await (async () => {
       if (lastDoc) {
-        return await db.collection('users')
+        return await db._raw.collection('users')
+          .orderBy('ldap')
           .limit(LIMIT)
           .startAfter(lastDoc)
-          .get<Users.Doc>()
+          .get()
       } else {
-        return await db.collection('users')
-        .limit(LIMIT)
-        .get<Users.Doc>()
+        return await db._raw.collection('users')
+          .orderBy('ldap')
+          .limit(LIMIT)
+          .get()
       }
     })()
     // Update token
@@ -115,7 +117,7 @@ async function syncBadgesToSheet(auth) {
         .doc(new Date().toDateString())
         .collection('users')
         .doc(doc.id)
-        .set<Users.Doc>(doc.data())
+        .set<Users.Doc>(doc.data() as Users.Doc)
       // Check settings
       if (settings && settings.disableSyncTeams) {
         // User said explicitly to turn off this feature
@@ -182,11 +184,12 @@ async function syncBadgesToSheet(auth) {
       ])  
     })
   })
+  console.info(`Processed ${letsGooglePlayers.size} players`)
 
   // Also read in a current list of members to populate the spreadsheet
   // Right now this can be done from Firebase-hosted CSV file added manaully
   const fileName = 'pokemon-of-the-week.csv';
-  return new Promise((resolve, reject) => {
+  await new Promise((resolve, reject) => {
     bucket.file(fileName).download(function(err, contents) {
       if (err) {
         throw err
@@ -213,6 +216,7 @@ async function syncBadgesToSheet(auth) {
           ])
         }
       }
+      console.info(`Processed ${groupRow.length} mailing list rows`)
       resolve(0)
     });
   }).then(async () => {
@@ -221,6 +225,7 @@ async function syncBadgesToSheet(auth) {
       range: 'Sheet1!A2:E',
       values: csv
     });
+    console.info(`Inserting CSV with ${csv.length} rows.`)
 
     const requestBody = {
       data,
@@ -228,10 +233,14 @@ async function syncBadgesToSheet(auth) {
     };
 
     const spreadsheetId = '11SNTsdTFwKniZexs6BoDEFC3WANfzByTKbHNiwwzQrk';
-    sheets.spreadsheets.values.batchUpdate({
-      spreadsheetId,
-      requestBody
-    }, () => {})
+    await new Promise((res) => {
+      sheets.spreadsheets.values.batchUpdate({
+        spreadsheetId,
+        requestBody
+      }, () => {
+        res({})
+      })
+    })
   }).catch(() => {
     throw new Error('Unable to load list of group members');
   })
@@ -454,20 +463,21 @@ exports.admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async 
 })
 
 // Run the first day of each month
-const legendarySpeciesKeyMap: {[key in P.BadgeId]?: string} = {}
-for (const q of LEGENDARY_ITEM_QUESTS) {
-  if (q.recyclable) {
-    legendarySpeciesKeyMap[q.encounter] = q.docId
-  }
-}
-
 const adminRecycleLegendariesCron = {
   timeoutSeconds: 360,
   memory: '2GB'
 } as RuntimeOptions
 exports.admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendariesCron)
     .pubsub.schedule('0 0 1 */1 *').onRun(async (_) => {
+
+  const legendarySpeciesKeyMap: {[key in P.BadgeId]?: string} = {}
+  for (const q of LEGENDARY_ITEM_QUESTS) {
+    if (q.recyclable) {
+      legendarySpeciesKeyMap[q.encounter] = q.docId
+    }
+  }
   let recycles = 0
+
   await forEveryUser(async (user, ref) => {
     let {currentBadges, hiddenItemsFound, ldap} = user
     if (!hiddenItemsFound || !currentBadges) return;
@@ -536,7 +546,7 @@ exports.admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
     const {ldap, items} = user
     if (!items) continue
     const netWorth = calculateNetWorth(user)
-    priceList.push({ldap, netWorth})
+    priceList.push({ldap, netWorth, id: querySnapshot.docs[i].id})
   }
   // Sort to get the wealthiest
   const sortedList = priceList.sort((a, b) => {
