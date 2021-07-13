@@ -426,7 +426,52 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
   const userRef = db.collection('users').doc(userId)._raw
   return await db.runTransaction(async (t) => {
     const user = await t.get<Users.Doc>(userRef)
-    const {hiddenItemsFound, items} = user.data()
+    const {
+      currentBadges, hiddenItemsFound, items,
+      lastPokeball, location, battleStadiumRecord,
+      researchCompleted, raidRecord, berryGrown
+    } = user.data()
+
+    const userJoin = (() => {
+      if (lastPokeball['toMillis']) {
+        return lastPokeball['toMillis']()
+      }
+      console.info('lastPokeball not a timestamp', lastPokeball)
+      return lastPokeball
+    })()
+    const locationDoc = await (async () => {
+      if (location) {
+        return await getLocation(location)
+      }
+      return await getLocation('US-MTV')
+    })() as Location
+
+    const questArgs: PokemonQuestArgs = {
+      userJoinedDate: userJoin,
+      location: locationDoc,
+      currentBadges,
+      items,
+      hiddenItemsFound,
+      battleStadiumRecord,
+      id: hiddenItem,
+      researchCompleted,
+      raidRecord,
+      berryGrown,
+    }
+
+    // Conditional capture
+    const isQuest = Q.KEY_ITEM_QUESTS.find(q => q.docId === hiddenItem)
+    if (isQuest) {
+      const {hints} = isQuest.quest
+      for (const hint of hints) {
+        const hintCompleted = await hint.completed(questArgs)
+        if (!hintCompleted) {
+          return {
+            html: hint.msg
+          }
+        }
+      }
+    }
 
     if (hiddenItemsFound.includes(hiddenItem)) {
       throw new functions.https.HttpsError('already-exists', 'There is nothing else here.')

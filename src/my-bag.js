@@ -206,9 +206,9 @@ class MyBag extends PolymerElement {
 
     for (const [key, value] of Object.entries(this.keyItems)) {
       if (hiddenItemsFound.includes(key)) {
-        const url = Sprite.badge(value.badge)
+        const url = Sprite.quest(value.badge)
         htmlOuts.key += `<div id="item-${value.label}" class="item" title="${value.label}">` +
-          `<sprite-item id="item-icon-${value.label}" class="item-icon" item="${key}"></sprite-item>` +
+          `<img id="item-icon-${value.label}" class="item-icon" src="${url}"></img>` +
           value.label +
           `</div>`;
       }
