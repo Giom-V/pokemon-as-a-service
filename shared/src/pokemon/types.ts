@@ -93,8 +93,9 @@ export const pokemonForms = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
 /**
  * Expression produces a union type that is too complex to represent.
  */
-// export _type BadgeId = `potw-${number}${BadgePartForm}${BadgePartGender}${BadgePartShiny}${BadgePartVariant}`
-// export _type BadgeId = `potw-${number}` | `potw-${number}-${string}`
-// _type N = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'
-// _export _type BadgeId = `potw-${N}${N}${N}${BadgePartForm}
+// type N = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'
+// export type BadgeId = `potw-${N}${N}${N}${BadgePartForm}${BadgePartGender}${BadgePartShiny}${BadgePartVariant}`
+// export type BadgeId = `potw-${number}` | `potw-${number}-${string}`
+// export type BadgeId = `potw-${N}${N}${N}${BadgePartVariant}${BadgePartGender}${BadgePartShiny}`
+// export type BadgeId = `potw-${N}${N}${N}${N}`
 export type BadgeId = P.BadgeId

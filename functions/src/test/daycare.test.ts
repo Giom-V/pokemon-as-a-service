@@ -4,10 +4,9 @@ admin.initializeApp();
 
 import test from 'ava'
 import { Badge, Pokemon } from '../shared/badge';
-import { compatibleEggGroup, getEggMoveVariation, updateEggBadge, daycareItems, generateEgg, canBeShiny } from '../day-care'
+import { compatibleEggGroup, getEggMoveVariation, daycareItems, generateEgg, canBeShiny } from '../day-care.utils'
 import * as P from '../shared/type-pokemon'
 import { babyProduced } from '../shared/breeding-club';
-import { SHINY_LIST } from '../shared/shiny';
 
 test('Test one mother and one father egg group', t => {
   const result = compatibleEggGroup('Monster', 'Monster')
@@ -110,7 +109,7 @@ test('Spinda baby has random form', t => {
   const spindaBadge = Badge.toBadge(spindaUnobtainable)
   t.is(spindaBadge.form, 'form')
   const spindaBaby = Badge.toBadge(generateEgg(P.Spinda, P.Spinda, 'MOTHER-LIKE', {itemConsumed: false}))
-  t.true([...'abcdefghi'].includes(spindaBaby.form))
+  t.true([...'abcdefghij'].includes(spindaBaby.form))
 })
 
 test('generateEgg', t => {

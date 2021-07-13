@@ -1,11 +1,14 @@
 import { Type } from "./shared/pokemon/types"
 import { ItemId } from "./shared/type-item"
-import { WeatherType } from "./shared/locations-list"
+import { RegionType, WeatherType } from "./shared/locations-list"
 import { BadgeId } from "./shared/type-pokemon"
+import { Tier } from "./shared/battle-tiers"
 
 export type UserItems = {[key in ItemId]?: number}
 
 export namespace Users {
+  export type Items = {[item in ItemId]?: number}
+
   export interface Doc {
     /**
      * Player battle record X-wins-losses-ties.
@@ -15,7 +18,8 @@ export namespace Users {
     /**
      * Player battle record X-wins-losses-ties.
      */
-    battleStadiumRecord: [0, number, number, number]
+    battleStadiumRecord: number[]
+    // battleStadiumRecord: [0, number, number, number]
     /**
      * Array of captured Pokemon.
      */
@@ -23,7 +27,7 @@ export namespace Users {
     /**
      * Map of obtained items and their count.
      */
-    items: {[item in ItemId]?: number},
+    items: Items,
     /**
      * Array of eggs currently being handled.
      */
@@ -43,7 +47,8 @@ export namespace Users {
     /**
      * Player raid record X-wins-losses-ties.
      */
-    raidRecord: [0, number, number, number]
+    // raidRecord: [0, number, number, number]
+    raidRecord: number[]
     /**
      * Map of raids relevant to the user right now.
      */
@@ -110,6 +115,10 @@ export namespace Users {
        * Do not sync badges to Teams page.
        */
       disableSyncTeams: boolean
+      /**
+       * Theme value.
+       */
+      theme: 'light' | 'dark' | 'default'
     }
     /**
      * Record of current research tasks and their progress.
@@ -127,6 +136,10 @@ export namespace Users {
      * Count of trainers the player has traded with in prviate trades.
      */
     trainersTraded?: number
+    /**
+     * Count of trades made in the GTS.
+     */
+    gtsTraded?: number
     /**
      * Active notifications for player
      */
@@ -148,6 +161,89 @@ export namespace Users {
      * A counter of strikes this account has accumulated for bad behavior.
      */
     strikes: number
+  }
+}
+
+export namespace BattleStadium {
+  export interface Doc {
+    heldItems: ItemId[]
+    opponent: BadgeId[]
+    result: 1 | 2 | 3
+    species: BadgeId[]
+    tier: Tier
+    timestamp: FirebaseFirestore.Timestamp
+    userId: string
+  }
+
+  export type Leaderboard = {
+    [t in Tier]?: {
+      topPokemon: BadgeId[]
+      topRatio: {
+        ldap: string
+        percent: number
+      }[]
+      topWins: {
+        ldap: string
+        percent: number
+      }[]
+      topWinsWeekly: {
+        ldap: string
+        wins: number
+      }
+    }
+  }
+}
+
+export namespace Lottery {
+  export interface Doc {
+    /**
+     * List of LDAPs who have drawn today
+     */
+    draws: string[]
+    /**
+     * Total matches from draws today.
+     */
+    matches: number
+    /**
+     * Number of people who got the grand prize. (Might be broken.)
+     */
+    grandPrizes: number
+    /**
+     * Count of matching numbers. Can divide by `matches` to get average.
+     */
+    sum: number
+    /**
+     * Winning ticket.
+     */
+    ticket: string
+  }
+}
+
+export namespace RadioQuiz {
+  export interface Doc {
+    correct: number
+    wrong: number
+  }
+}
+
+export namespace Swarm {
+  /**
+    * Collection of votes.
+    */
+  export type Doc = {   
+    /**
+     * Key-value pair of votes to count of votes.
+     */
+    votes: {
+      /**
+       * Number of votes
+       */
+      [badge in BadgeId]?: number
+    }
+    /**
+     * Users who have voted in this cycle for this region.
+     */
+    users: string[]
   }
 }
 
@@ -235,6 +331,8 @@ export interface DowsingHiddenItem {
   keyItem: boolean
   noShare: boolean
   mystery?: boolean
+  image?: string
+  text?: string
 }
 
 export interface DowseEncounterDoc extends DowsingHiddenItem {
@@ -265,6 +363,9 @@ export interface UnownDoc {
   unown: true
 }
 
+/**
+ * @deprecated Move to the new RadioQuiz.Doc, which stores less in the database.
+ */
 export interface RadioQuizDoc {
   answer: string
   correct: number

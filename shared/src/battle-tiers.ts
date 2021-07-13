@@ -3,6 +3,7 @@ import {kanto} from './pokemon/kanto'
 import {johto} from './pokemon/johto'
 import {hoenn} from './pokemon/hoenn'
 import {sinnoh} from './pokemon/sinnoh'
+import { unova } from './pokemon/unova'
 import { PokemonData } from './pokemon/types'
 
 export type Tier =
@@ -19,6 +20,7 @@ function fromDatabase(tier: Tier) {
     ...fromRegion(johto, tier),
     ...fromRegion(hoenn, tier),
     ...fromRegion(sinnoh, tier),
+    ...fromRegion(unova, tier),
   ]
 }
 

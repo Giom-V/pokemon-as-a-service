@@ -3,12 +3,12 @@ import { DbRaid, Users } from './db-types'
 import { Move, Pokemon } from "./battle/types"
 import { randomItem } from "./utils"
 import { Movepool } from "./battle/movepool"
-import { PokemonQuestArgs } from "./dowsing-machine.utils"
 import { SHINY_CHARM } from "./shared/quests"
 import { ItemId } from "./shared/type-item"
 import { potentialPrizes } from "./raid/prizes"
 import { calculateNetWorth } from "./users.utils"
 import { MoveId } from "./shared/type-move"
+import { Requirements } from "./shared/legendary-quests"
 
 export interface RaidBattleSetting {
   buff: (opponent: Pokemon) => void
@@ -29,7 +29,7 @@ export interface RaidBattleSetting {
    * Specifies eligibility to create one of these raids,
    * but does not apply to joining one.
    */
-  eligible?: (quest: PokemonQuestArgs) => boolean
+  eligible?: (quest: Requirements) => boolean
   /**
    * List of potential prizes that you may get from winning.
    */
@@ -57,8 +57,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   // 1-Star
   {
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 8
-      opponent.currentHp *= 8
+      opponent.totalHp *= 8.5
+      opponent.currentHp *= 8.5
       opponent.attack *= 3.25
       opponent.spAttack *= 3.25
       opponent.defense *= 4
@@ -107,8 +107,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   // 2-Star
   {
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 12.5
-      opponent.currentHp *= 12.5
+      opponent.totalHp *= 13.5
+      opponent.currentHp *= 13.5
       opponent.attack *= 3.75
       opponent.spAttack *= 3.75
       opponent.defense *= 4.75
@@ -163,8 +163,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   // 3-Star
   {
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 16
-      opponent.currentHp *= 16
+      opponent.totalHp *= 17
+      opponent.currentHp *= 17
       opponent.attack *= 3.75
       opponent.spAttack *= 3.75
       opponent.defense *= 5
@@ -226,8 +226,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   // 4-Star
   {
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 20
-      opponent.currentHp *= 20
+      opponent.totalHp *= 21
+      opponent.currentHp *= 21
       opponent.attack *= 4
       opponent.spAttack *= 4
       opponent.defense *= 5.25
@@ -289,8 +289,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   // 5-Star
   {
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 24
-      opponent.currentHp *= 24
+      opponent.totalHp *= 25
+      opponent.currentHp *= 25
       opponent.attack *= 4
       opponent.spAttack *= 4
       opponent.defense *= 6
@@ -353,8 +353,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   // 6-Star
   {
     buff: (opponent: Pokemon) => {
-      opponent.totalHp *= 26
-      opponent.currentHp *= 26
+      opponent.totalHp *= 28
+      opponent.currentHp *= 28
       opponent.attack *= 4
       opponent.spAttack *= 4
       opponent.defense *= 6.5
@@ -466,7 +466,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     /**
      * Requires more than 50 raid victories
      */
-    eligible: (quest: PokemonQuestArgs) => quest.raidRecord && quest.raidRecord[1] > 50,
+    eligible: (quest) => quest.raidRecord && quest.raidRecord[1] > 50,
     pctLogs: [
       [0.5, 'The opponent is looking tired. It is acting more defensively!'],
     ],
@@ -534,7 +534,7 @@ export const raidBattleSettings: RaidBattleSetting[] = [
     /**
      * Requires the shiny charm to be able to create these raids.
      */
-    eligible: (quest: PokemonQuestArgs) => quest.hiddenItemsFound.includes(SHINY_CHARM),
+    eligible: (quest) => quest.hiddenItemsFound.includes(SHINY_CHARM),
     pctLogs: [
       [0.5, 'The opponent is looking tired. It is acting more aggressively!'],
     ],

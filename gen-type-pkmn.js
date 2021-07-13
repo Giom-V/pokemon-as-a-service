@@ -57,8 +57,21 @@ const validBadges = [
     // For June 16
     'potw-554', 'potw-555', 'potw-555-zen', 'potw-540', 'potw-541',
     'potw-542', 'potw-559', 'potw-560', 'potw-529', 'potw-530',
+    // For June 22
+    'potw-506', 'potw-507', 'potw-508', 'potw-511', 'potw-512',
+    'potw-513', 'potw-514', 'potw-515', 'potw-516', 'potw-522',
+    'potw-523', 'potw-568', 'potw-569',
+    // For June 29
+    'potw-509', 'potw-510', 'potw-527', 'potw-528', 'potw-561',
+    'potw-582', 'potw-583', 'potw-584', 'potw-605', 'potw-606',
+    'potw-627', 'potw-628',
+    // For July 7
+    'potw-531', 'potw-519', 'potw-520', 'potw-521', 'potw-543',
+    'potw-544', 'potw-545', 'potw-574', 'potw-575', 'potw-576',
+    'potw-613', 'potw-614',
   )
 
+// FIXME: Remove and switch to `pokemon/types` everywhere.
 console.log(`export type BadgeId =`)
 console.log(validBadges.map(badge => `'${badge}'`).join(' | '))
 

@@ -1956,7 +1956,8 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['Aerial Ace'],
-      ['Close Combat', 'Night Slash', 'Swords Dance']
+      ['Close Combat', 'Night Slash', 'Swords Dance'],
+      ['Throat Chop', 'Focus Energy'],
     ],
     "spAttack": 40,
     "spDefense": 95,
@@ -2215,7 +2216,8 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['Icy Wind'],
-      ['Earth Power', 'Iron Defense']
+      ['Earth Power', 'Iron Defense'],
+      ['Liquidation', 'Head Smash', 'Bulldoze', 'Aqua Ring'],
     ],
     "spAttack": 65,
     "spDefense": 95,
@@ -2868,6 +2870,7 @@ export const johto: PokemonData = {
     "novelMoves": [[],
       ["Shadow Ball", "Snarl"], // var1
       ['Extrasensory', 'Hidden Power'],
+      ['Iron Head', 'Crunch', 'Rain Dance'],
     ],
   },
   "potw-244": {
@@ -2895,6 +2898,7 @@ export const johto: PokemonData = {
     "novelMoves": [[],
       ["Shadow Ball", "Extrasensory"], // var1
       ['Snarl', 'Hidden Power'],
+      ['Flare Blitz', 'Iron Head', 'Stone Edge', 'Will-O-Wisp'],
     ],
   },
   "potw-245": {
@@ -2920,7 +2924,8 @@ export const johto: PokemonData = {
     ],
     "novelMoves": [[],
       ["Shadow Ball", "Aurora Beam"], // var1
-      ['Signal Beam', 'Hidden Power']
+      ['Signal Beam', 'Hidden Power'],
+      ['Iron Head', 'Extrasensory', 'Mist'],
     ],
   },
   "potw-246": {
@@ -2949,7 +2954,8 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['Bulldoze', 'Ice Fang'],
-      ['Fire Fang']
+      ['Fire Fang'],
+      ['Iron Head', 'Sandstorm'],
     ],
     "speed": 41
   },
@@ -2972,7 +2978,8 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['Bulldoze', 'Ice Fang'],
-      ['Fire Fang']
+      ['Fire Fang'],
+      ['Iron Head', 'Sandstorm'],
     ],
     "spDefense": 70,
     "spAttack": 65,
@@ -3025,6 +3032,7 @@ export const johto: PokemonData = {
     "novelMoves": [[],
       ["Earthquake", "Ice Fang"], // var1
       ['Fire Fang'], // var2
+      ['Crunch', 'Iron Head', 'Sandstorm'],
     ],
   },
   "potw-249": {

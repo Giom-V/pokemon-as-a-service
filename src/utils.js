@@ -1,4 +1,5 @@
-import { Badge } from "./shared/badge";
+import { Badge } from "./shared/badge2";
+import * as Badgex from './shared/badge'
 import * as Sprite from './shared/sprites'
 import * as Pkmn from './shared/pokemon'
 import { ITEMS } from "./shared/items-list";
@@ -70,7 +71,7 @@ export function openPokedex(badgeId, _, currentBadges) {
   document.getElementById('dex-pagination').size = 1
   
   if (currentBadges) {
-    const set = Badge.setOfSpecies(currentBadges, badgeId)
+    const set = Badgex.Badge.setOfSpecies(currentBadges, badgeId)
     console.log(set)
     if (set.length > 1) {
       // Show all available forms
@@ -85,7 +86,7 @@ export function openPokedex(badgeId, _, currentBadges) {
 
     // Also include a pagination iff more than one form (TODO)
     const matchingBadges = Object.keys(datastore).filter(badge =>
-        Badge.toSimpleString(badge) === Badge.toSimpleString(badgeId))
+        new Badge(badge).toSimple() === new Badge(badgeId).toSimple())
     if (matchingBadges.length > 1) {
       document.getElementById('dex-pagination').size = matchingBadges.length
       document.getElementById('dex-pagination').onPage = (index) => {

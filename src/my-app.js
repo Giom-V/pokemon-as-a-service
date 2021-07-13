@@ -31,6 +31,8 @@ import '@polymer/paper-radio-group/paper-radio-group.js';
 import '@polymer/paper-tabs/paper-tabs.js';
 import '@polymer/paper-toggle-button/paper-toggle-button.js';
 
+import './datalist-items'
+import './datalist-pokemon'
 import './my-icons.js';
 import './pagination-container'
 import './picker-items';
@@ -65,8 +67,8 @@ class MyApp extends PolymerElement {
           --h1-color: #212121;
           --input-bg: inherit;
           --plane-bg: #efefef;
-          --link-color: initial;
-          --link-color-visited: initial;
+          --link-color: blue;
+          --link-color-visited: purple;
 
           display: block;
         }
@@ -433,14 +435,14 @@ class MyApp extends PolymerElement {
   }
 
   createFirestoreUser(userid, email) {
-    firebase.functions().httpsCallable('create_user')()
-      .then(res => {
-        console.log(res)
+    // firebase.functions().httpsCallable('create_user')()
+    //   .then(res => {
+    //     console.log(res)
         document.getElementById('welcome-dialog').open()
         this.setupFirebaseListeners(userid);
-      }).catch(err => {
-        console.error(err)
-      })
+      // }).catch(err => {
+      //   console.error(err)
+      // })
   }
 
   async rewriteUserData(data) {
@@ -538,6 +540,7 @@ class MyApp extends PolymerElement {
       Snow: 'ac-unit', // place:
       Sunny: 'wb-sunny', // image:
       Thunderstorm: 'flash-on', // image:
+      Windy: 'reply-all', // icons:
     }
     this.$.location.icon = `my-icons:${forecastIconMap[forecast]}`
 

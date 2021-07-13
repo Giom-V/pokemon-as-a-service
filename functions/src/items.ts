@@ -1,18 +1,17 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge } from './shared/badge';
+import { Badge } from './shared/badge2';
 import * as Sprite from './shared/sprites';
 import {ItemUsageParams, useItem} from './shared/items-availablity'
 import { BadgeId } from './shared/type-pokemon';
 import * as Pkmn from './shared/pokemon'
-import { UserDoc } from './db-types';
+import { Users } from './db-types';
 import { Globe } from './shared/locations-list';
 import * as P from './shared/type-pokemon'
-import { user } from 'firebase-functions/lib/providers/auth';
-import { tradeEvolution } from './gts.utils';
 import { ItemId } from './shared/type-item';
+import { salamander } from './salamander';
 
-const db = admin.firestore()
+const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
 
 export interface ItemEntry {
@@ -71,11 +70,11 @@ interface UseItemRequest {
 }
 
 function processTarget(target: BadgeId) {
-  const badge = Badge.toBadge(target)
+  const badge = new Badge(target)
   badge.variant = undefined
   badge.gender = undefined
   badge.shiny = undefined
-  return Badge.toString(badge) // Remove everything but ID & form
+  return badge.toString() // Remove everything but ID & form
 }
 
 exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) => {
@@ -88,11 +87,11 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
   }
 
   const {currentBadge} = await db.runTransaction(async t => {
-    const doc = await t.get(db.collection('users').doc(userId))
+    const doc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
-    const {items, currentBadges, location} = doc.data() as UserDoc
+    const {items, currentBadges, location} = doc.data()
 
     if (!currentBadges.includes(target)) {
       throw new functions.https.HttpsError('failed-precondition',

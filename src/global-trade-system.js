@@ -193,11 +193,13 @@ class GlobalTradeSystem extends PolymerElement {
           <item-picker id="bag"></item-picker>
         </div>
         Select the Pokémon you want in return.<br>
-        <input type="search" value="{{lookingForPokemon::input}}" list="available-pokemon" />
+
+        <pokemon-datalist id="lookingforpokemon"></pokemon-datalist>
+
         <span class="error" hidden$="[[lookingForPokemonId]]">Pokémon cannot be found</span>
         <br>
-        Optionally request an item in return (Alpha - Must provide internal item id)
-        <input type="search" placeholder="Request an item" id="lookingforitem" />
+        Optionally request an item in return
+        <item-datalist id="lookingforitem"></item-datalist>
         <br>
         <span id="pokemon-listing" hidden$="[[!lookingForPokemonId]]">
           Trade <b>[[species]]</b> for <b>[[lookingForPokemon]]</b>
@@ -247,12 +249,6 @@ class GlobalTradeSystem extends PolymerElement {
             </template>
         </iron-list>
       </div>
-
-      <datalist id="available-pokemon">
-        <template is="dom-repeat" items="[[availablePokemonList]]">
-          <option value$="[[item.label]]">[[item.id]]</option>
-        </template>
-      </datalist>
       
       <paper-dialog id="trade-card-menu-dialog" modal>
         <paper-listbox>
@@ -270,9 +266,6 @@ class GlobalTradeSystem extends PolymerElement {
 
   static get properties() {
     return {
-      availablePokemonList: {
-        type: Array,
-      },
       gtsData: {
         type: Array,
         value: [],
@@ -310,8 +303,6 @@ class GlobalTradeSystem extends PolymerElement {
       },
       lookingForPokemonId: {
         type: String,
-        value: "",
-        computed: '_computeLookingForPokemonId(lookingForPokemon)',
       },
       myListingsCount: {
         type: Number,
@@ -353,8 +344,6 @@ class GlobalTradeSystem extends PolymerElement {
     super.ready();
     this.db = firebase.firestore();
     this.storage = firebase.storage();
-    // Populate the datalist for autocomplete
-    this.availablePokemonList = this._createAvailablePokemonList();
     this.$.listings.addEventListener('transaction complete', () => this._loadGts());
     this.$.listings.addEventListener('open trade card menu dialog',
         (e) => this._openTradeCardDialog(e));
@@ -365,6 +354,11 @@ class GlobalTradeSystem extends PolymerElement {
     this.$.pokemon.addEventListener('dom-change', () => this._calculateScrollOffset());
     this.$['cel-help'].onclick = () => {
       document.querySelector('#cel-dialog').open()
+    }
+
+    this.$['lookingforpokemon'].custominput = (id, label) => {
+      this.lookingForPokemonId = id
+      this.lookingForPokemon = label
     }
   }
 
@@ -398,14 +392,11 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   _idFromLabel(label){
-    const pokemon = this.availablePokemonList.find(pokemon=>pokemon.label===label);
-    if (pokemon) {
-      return pokemon.id
-    }
+    return this.lookingForPokemonId
   }
 
   _computeLookingForPokemonId(){
-    return this._idFromLabel(this.lookingForPokemon);
+    return this.lookingForPokemonId
   }
 
   async createListing(e) {
@@ -424,7 +415,8 @@ class GlobalTradeSystem extends PolymerElement {
       listing.heldItem = this.$.bag.selected
     }
     if (lookingforitemEl.value) {
-      listing.lookingForItem = lookingforitemEl.value
+      const label = lookingforitemEl.value
+      listing.lookingForItem = label
     }
     try {
       const res = await firebase.functions().httpsCallable('gts_upload')(listing)
@@ -455,7 +447,7 @@ class GlobalTradeSystem extends PolymerElement {
       this.$.bag.reset()
     } catch (e) {
       document.getElementById('gts-dialog').open();
-      document.getElementById('gts-dialog-text').innerHTML = 'Error canceling listing'
+      document.getElementById('gts-dialog-text').innerHTML = `Error canceling listing: ${e}`
       e.target.disabled = false;
     }
   }
@@ -705,19 +697,6 @@ class GlobalTradeSystem extends PolymerElement {
     console.log(`Filtered ${filteredEntries.length} / ${this.gtsData.length}`)
     this.$['cel-filter-ctx'].innerText = ''
     this.set('filteredEntries2', filteredEntries)
-  }
-
-  _createAvailablePokemonList() {
-    const list = []
-    Object.entries(Pkmn.datastore).forEach(([id, data]) => {
-      list.push({
-        id, label: Badge.toLabel(id)
-      }, {
-        id: `${id}-shiny`,
-        label: `${Badge.toLabel(id)} (Shiny)`
-      })
-    })
-    return list
   }
 
   async showHistory() {

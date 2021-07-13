@@ -139,12 +139,8 @@ echo "
 // Here is where we run scripts
 (async () => {
   try {
-    await postBadgeFor('potw-412')
-    await postBadgeFor('potw-413')
-    await postBadgeFor('potw-422')
-    await postBadgeFor('potw-423')
-    await postBadgeFor('potw-487')
-    await postBadgeFor('potw-491')
+    await postBadgeFor('potw-412-shiny')
+    await postBadgeFor('potw-413-shiny')
     // const owners = await getRecipients('1977168197345869825')
     // console.log(owners)
     // const deleter = await removeRecipients('1977168197345869825', owners)

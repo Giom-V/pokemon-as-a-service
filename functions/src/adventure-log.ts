@@ -1,5 +1,5 @@
 import * as admin from 'firebase-admin'
-import { Badge } from './shared/badge'
+import { Badge } from './shared/badge2'
 
 import { GtsEntry } from "./gts"
 import { BadgeId } from './shared/type-pokemon'
@@ -255,12 +255,12 @@ export async function updatePokedex(
   })
   try {
     await t.update(ref, {
-      badges: FieldValue.arrayUnion(Badge.toSimpleString(opts.speciesId))
+      badges: FieldValue.arrayUnion(new Badge(opts.speciesId).toSimple())
     })
   } catch (e) {
     console.log(`Shoot - Pokédex AL fail ${e}`)
     await t.set(ref, {
-      badges: [Badge.toSimpleString(opts.speciesId)]
+      badges: [new Badge(opts.speciesId).toSimple()]
     })
   }
   await t.update(meta.ref, {

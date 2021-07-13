@@ -1,6 +1,6 @@
-import { Badge } from "./shared/badge"
+import { Badge, MATCH_EXACT } from "./shared/badge2"
 import * as P from './shared/type-pokemon'
-import { UserDoc } from "./db-types"
+import { Users } from "./db-types"
 import { ItemId } from "./shared/type-item"
 import { hasItem, awardItem } from "./users.utils"
 
@@ -163,14 +163,14 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
 
 // Abstract away trade evolution management
 export const tradeEvolution = (pkmn, item) => {
-  const badge = Badge.toSimpleString(pkmn)
+  const badge = new Badge(pkmn).toSimple()
   const details = tradeEvolutionsMap[badge]
   if (details && details.valid(item)) {
     const badge = (() => {
       if (typeof details.badge === 'string') {
-        return Badge.toBadge(details.badge)
+        return new Badge(details.badge)
       }
-      return Badge.toBadge(details.badge(item))
+      return new Badge(details.badge(item))
     })()
     const name2 = (() => {
       if (typeof details.name2 === 'string') {
@@ -188,9 +188,9 @@ export const tradeEvolution = (pkmn, item) => {
   return undefined
 }
 
-export const trainerVerify = (user: UserDoc, species: P.BadgeId, item?: ItemId) => {
-  const {currentBadges, items} = user
-  if (!Badge.containsExactSpecies(currentBadges, species)) {
+export const trainerVerify = (user: Users.Doc, species: P.BadgeId, item?: ItemId) => {
+  const {currentBadges} = user
+  if (!Badge.match(species, currentBadges, MATCH_EXACT).match) {
     throw new Error(`Trainer does not have exact Pokémon ${species}`)
   }
   if (item !== undefined && item !== null) {
@@ -210,7 +210,7 @@ export const trainerVerify = (user: UserDoc, species: P.BadgeId, item?: ItemId) 
  * @param item Optional item being sent along with Pokemon
  * @returns 
  */
-export const swap = (origin: UserDoc, destination: UserDoc, destinationId: string, badge: P.BadgeId, item?: ItemId) => {
+export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: P.BadgeId, item?: ItemId) => {
   let html = ''
   let itemEntry = undefined
 
@@ -221,9 +221,9 @@ export const swap = (origin: UserDoc, destination: UserDoc, destinationId: strin
   const [badgeId] = origin.currentBadges.splice(index, 1)
   const tradeEffects = tradeEvolution(badge, item)
   if (tradeEffects) {
-    const swapBadge = Badge.toBadge(badgeId)
+    const swapBadge = new Badge(badgeId)
     swapBadge.id = tradeEffects.badgeId
-    destination.currentBadges.push(Badge.toString(swapBadge))
+    destination.currentBadges.push(swapBadge.toString())
     html += `Instead of receiving ${tradeEffects.name1}, a ${tradeEffects.name2} arrived.<br>`
 
     itemEntry = {

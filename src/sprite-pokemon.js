@@ -1,6 +1,6 @@
 import { PolymerElement, html } from "@polymer/polymer";
 import './shared-styles.js';
-import {Badge} from './shared/badge'
+import {Badge} from './shared/badge2'
 import * as Sprite from './shared/sprites'
 
 class SpritePokemon extends PolymerElement {
@@ -11,11 +11,28 @@ class SpritePokemon extends PolymerElement {
           display: inline-block;
         }
 
+        :host(.completed-boss) img {
+          width: 120px;
+          height: 120px;
+          cursor: initial;
+        }
+
+        :host(.classified) img {
+          filter: contrast(0);
+          opacity: 1;
+          cursor: initial;
+          width: 120px;
+          height: 120px;
+          image-rendering: pixelated;
+          background-image: none !important;
+        }
+
         img {
           display: block;
           width: 40px;
           height: 40px;
           cursor: pointer;
+          background-size: contain;
         }
 
         img.var0 {
@@ -59,8 +76,8 @@ class SpritePokemon extends PolymerElement {
 
   _spriteChanged(newv, oldv) {
     this.src = Sprite.pkmn(newv)
-    this.alt = Badge.toLabel(newv)
-    const pkmnBadge = Badge.toBadge(newv)
+    this.alt = new Badge(newv).toLabel()
+    const pkmnBadge = new Badge(newv)
     this.var = pkmnBadge.variant
   }
 

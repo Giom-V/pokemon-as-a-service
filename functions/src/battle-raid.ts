@@ -4,7 +4,7 @@ import spacetime from 'spacetime'
 
 import { randomItem } from './utils'
 import { Badge } from './shared/badge';
-import {PokemonDoc} from './shared/pokemon/types'
+import {BadgeId, PokemonDoc} from './shared/pokemon/types'
 import * as Pkmn from './shared/pokemon'
 import * as P from './shared/type-pokemon'
 import { UserDoc, DbRaid, Notification, Users } from './db-types';
@@ -37,7 +37,7 @@ const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 const allSettled = require('promise.allsettled');
 
-const getRaidBoss = (rating: number, location: Location, charms: string[], questArgs: Requirements): RaidBoss => {
+const getRaidBoss = (rating: number, location: Location, charms: string[], questArgs: Requirements, desiredBoss?: BadgeId): RaidBoss => {
   const allBosses = [...standardBosses[rating]]
   const johto = charms.includes(CATCH_CHARM_RBY)
   const hoenn = charms.includes(CATCH_CHARM_GSC)
@@ -74,7 +74,13 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
     }
     return true
   })
-  const simpleBoss = randomItem(filterBosses) as RaidBoss
+  
+  const simpleBoss = (() => {
+    if (desiredBoss && filterBosses.find(b => b.species === desiredBoss)) {
+      return {species: desiredBoss}
+    }
+    return randomItem(filterBosses) as RaidBoss
+  })()
   const badge = Badge.toBadge(simpleBoss.species)
   if (Pkmn.get(simpleBoss.species).gender) {
     // Give them a random gender if possible
@@ -304,13 +310,26 @@ exports.raid_publicize = functions.https.onCall(async (data, context) => {
   })
 })
 
-exports.raid_wish = functions.https.onCall(async (data, context) => {
+/**
+ * API params for raid_wish
+ */
+interface RaidWishParams {
+  /**
+   * ID of the raid to wish for. You must own this raid.
+   */
+  raidId: string
+  /**
+   * The boss you wish for. You must be pityable and this must be a valid boss.
+   */
+  wishForBoss?: BadgeId
+}
+exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context) => {
   const userId = context.auth.uid
-  const {raidId, boss} = data
+  const {raidId, wishForBoss} = data
   const raidRef = db.collection('raids').doc(raidId)
   const ref = db.collection('users').doc(userId)
   // Check user wishing pieces and update
-  const {isPublic, newboss} = await db.runTransaction(async transaction => {
+  const {isPublic, newboss, willPity} = await db.runTransaction(async transaction => {
     // Get raid preconditions
     const doc = await transaction.get(raidRef)
     const raid = doc.data() as DbRaid
@@ -344,6 +363,9 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
     let willPity = false
     if (raid.wishes > getPityCount(user.data() as Users.Doc)) {
       console.info('Bad luck buddy')
+      if (wishForBoss) {
+        console.info(`You really want to get a ${wishForBoss}`)
+      }
       willPity = true
     }
 
@@ -392,7 +414,9 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
         species: boss as P.BadgeId
       }
       while (nextBoss.species === boss) {
-        nextBoss = getRaidBoss(raid.rating, location, user.data().hiddenItemsFound, questArgs)
+        // We may pity the player and let them pick.
+        // The UI to do this may come later.
+        nextBoss = getRaidBoss(raid.rating, location, user.data().hiddenItemsFound, questArgs, willPity ? wishForBoss : undefined)
       }
       return nextBoss
     })()
@@ -425,6 +449,7 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
     return {
       isPublic: raid.isPublic,
       newboss,
+      willPity,
     }
   })
 
@@ -436,6 +461,13 @@ exports.raid_wish = functions.https.onCall(async (data, context) => {
       list[listIndex].boss = newboss.species
       await transaction.update(publicDoc.ref, {list})
     })
+  }
+
+  return {
+    isPublic,
+    newboss,
+    raidId,
+    willPity,
   }
 })
 
@@ -809,8 +841,12 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     let {raidRecord} = user
     // Get prizes
     const amuletMult = raid.players[userId].item === 'amuletcoin' ? 2 : 1
-    const netWorth = calculateNetWorth(user)
-    const netMult = netWorth < 1000 ? 2 : 1
+    const netWorth = calculateNetWorth(user as Users.Doc)
+    const netMult = (() => {
+      if (netWorth < 100) return 3
+      if (netWorth < 1000) return 2
+      return 1
+    })()
     const numPrizes = Math.max(raid.rating - 3, 1) * amuletMult * netMult
 
     prizesMap[userId] = []
@@ -821,7 +857,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
       }
       const prize = randomItem(prizesArr) || 'pokeball'
       prizesMap[userId].push(prize)
-      awardItem(user, prize)
+      awardItem(user as Users.Doc, prize)
     }
     if (raidRecord) {
       raidRecord[1]++
@@ -857,6 +893,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       'You cannot start this raid')
   }
   const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
+  const timestampUpdated = raid.timestampLastUpdated as FirebaseFirestore.Timestamp
   if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
     await doc.ref.update({ state: EXPIRED })
     if (raid.isPublic) {
@@ -887,11 +924,11 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       'This raid is still forming. Give it some time.')
   }
 
-  // Wait >5s after last update
-  // if (timestampUpdated.toMillis() > Date.now() - 1000 * 5) {
-  //   throw new functions.https.HttpsError('failed-precondition',
-  //     'Players are still preparing. Give them a second.')
-  // }
+  // Wait >15s after last update
+  if (timestampUpdated.toMillis() > Date.now() - 1000 * 15) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'Players are still preparing. Give them a second.')
+  }
 
   Object.values(raid.players).forEach(player => {
     if (!player.ready && !override) {
@@ -1480,16 +1517,36 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
   console.info(`Removed ${staleRaids.length} raids from the public list`)
 })
 
+interface RaidActiveClearParams {
+  /**
+   * If a raid ID is provided, only clear that entry.
+   */
+  id?: string
+}
+
 /**
- * Function that clears the 'raidActive' field of the UserDoc indiscriminantly.
+ * Function that clears the 'raidActive' field of the UserDoc.
  */
-export const raid_active_clear = functions.https.onCall(async (data, context) => {
+export const raid_active_clear = functions.https.onCall(async (data: RaidActiveClearParams, context) => {
   const userId = context.auth.uid
-  await db.runTransaction(async t => {
-    // const userDoc = await t.get(db.collection('users').doc(userId))
-    const userRef = db.collection('users').doc(userId)
-    t.update(userRef, {
-      raidActive: {}
+  const {id} = data || {}
+  if (id) {
+    await db.runTransaction(async t => {
+      const userRef = db.collection('users').doc(userId)
+      const userDoc = await t.get(userRef)
+      const {raidActive} = userDoc.data()
+      delete raidActive[id]
+      t.update(userRef, {
+        raidActive,
+      })
     })
-  })
+  } else {
+    await db.runTransaction(async t => {
+      // const userDoc = await t.get(db.collection('users').doc(userId))
+      const userRef = db.collection('users').doc(userId)
+      t.update(userRef, {
+        raidActive: {}
+      })
+    })
+  }
 })

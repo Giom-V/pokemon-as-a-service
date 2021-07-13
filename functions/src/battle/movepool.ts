@@ -271,10 +271,11 @@ const multiTurnOnBeforeMove = (inp: MoveInput, status: TStatus, startMsg: string
   const {caster, move} = inp
   const condition = getCondition(caster, status)
   if (!condition) {
+    move['turnone'] = true
+    move['startMsg'] = startMsg
     move.power = 0
     move.accuracy = Infinity
-    return APPLY_TEMP_STATUS(caster, StatusMap[status],
-      `${caster.species} ${startMsg}`)
+    return newLog()
   }
   removeCondition(caster, status) // Reset
   return {
@@ -283,6 +284,34 @@ const multiTurnOnBeforeMove = (inp: MoveInput, status: TStatus, startMsg: string
 }
 
 const multiTurnOnAfterMove = (inp: MoveInput, status: TStatus) => {
+  const {move, caster} = inp
+  if (move['turnone']) {
+    // If you started the move correctly, ie. not paralyzed, set the status
+    // after move execution.
+    return APPLY_TEMP_STATUS(caster, {...StatusMap[status]},
+      `${caster.species} ${move['startMsg']}`)
+  }
+  return newLog()
+}
+
+/**
+ * Nerf behavior for OHKO moves, particularly in raids.
+ * @param inp MoveInput params
+ */
+const ohko = (inp: MoveInput) => {
+  const {move, target, caster} = inp
+  if (getCondition(target, 'Raid')) {
+    move.accuracy /= 2 // Make it less likely to hit
+  }
+  if (getCondition(target, 'Raid Protect')) {
+    move.power = 3 // Fix power
+  }
+  if (move.type === 'Ice' && (target.type1 === 'Ice' || target.type2 === 'Ice')) {
+    move.accuracy = 0 // Sheer Cold fails
+  }
+  if (move.type === 'Ice' && !(caster.type1 === 'Ice' || caster.type2 === 'Ice')) {
+    move.accuracy = 0.2 // 10% accuracy drop if Sheer Cold user is not Ice-type.
+  }
   return newLog()
 }
 
@@ -297,7 +326,7 @@ export const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
     log.add(msg)
     return log
   }
-  return { msg: [] }
+  return newLog()
 }
 
 export const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string) => {
@@ -309,7 +338,7 @@ export const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string)
   const index = target.conditions
       .findIndex(condition => condition.name === status.name)
   if (index !== -1) {
-    return { msg: [] }
+    return newLog()
   }
   status.turnsActive = 0
   target.conditions.push({...status})
@@ -1971,6 +2000,31 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Burn(inp, 0.25),
   },
+  'Fire Pledge': {
+    name: 'Fire Pledge', type: 'Fire',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    onBeforeMove: ({move, targetPrefix, field}) => {
+      if (field.sides[targetPrefix].pledgeGrass || field.sides[targetPrefix].pledgeWater) {
+        move.power *= 1.7
+      }
+      return newLog()
+    },
+    onAfterMove: ({prefix, targetPrefix, field}) => {
+      const log = newLog()
+      field.sides[targetPrefix].pledgeFire = true
+      log.add(`Embers scatter across ${targetPrefix} side of the field`)
+      if (field.sides[targetPrefix].pledgeGrass) {
+        field.sides[targetPrefix].firefield = 4
+        log.add('The flowers ignited!')
+      }
+      if (field.sides[targetPrefix].pledgeWater) {
+        field.sides[prefix].rainbow = 4
+        log.add('A rainbow has appeared!')
+      }
+      return log
+    }
+  },
   'Fire Punch': {
     name: 'Fire Punch',
     accuracy: 1,
@@ -1994,7 +2048,7 @@ export const Movepool: Movepool = {
     name: 'Fissure', type: 'Ground',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 0.3, criticalHit: 1, power: Infinity,
-    onBeforeMove: nop, onAfterMove: nop,
+    onBeforeMove: ohko, onAfterMove: nop,
   },
   /**
    * HP ≥ 68.75%	20
@@ -2125,7 +2179,8 @@ export const Movepool: Movepool = {
     power: 0, accuracy: Infinity, criticalHit: 0,
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
-      return APPLY_TEMP_STATUS(caster, StatusMap['Energized'])
+      return APPLY_TEMP_STATUS(caster, StatusMap['Energized'],
+        `${caster.species} is getting pumped up.`)
     }
   },
   'Focus Punch': {
@@ -2218,7 +2273,37 @@ export const Movepool: Movepool = {
     type: 'Bug',
     onBeforeMove: nop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'attack')
-  },  
+  },
+  'Fusion Bolt': {
+    name: 'Fusion Bolt', type: 'Electric',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 1.2, accuracy: 1, criticalHit: 1,
+    onBeforeMove: ({field, prefix, move}) => {
+      if (field.sides[prefix].fusionFire) {
+        move.power *= 2
+      }
+      return newLog()
+    },
+    onAfterMove: ({field, prefix}) => {
+      field.sides[prefix].fusionElectric = true
+      return newLog()
+    }
+  },
+  'Fusion Flare': {
+    name: 'Fusion Flare', type: 'Electric',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.2, accuracy: 1, criticalHit: 1,
+    onBeforeMove: ({field, prefix, move}) => {
+      if (field.sides[prefix].fusionElectric) {
+        move.power *= 2
+      }
+      return newLog()
+    },
+    onAfterMove: ({field, prefix}) => {
+      field.sides[prefix].fusionFire = true
+      return newLog()
+    }
+  },
   'Gear Grind': {
     name: 'Gear Grind', type: 'Steel',
     attackKey: 'attack', defenseKey: 'defense',
@@ -2274,6 +2359,31 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: (inp) => Paralyze(inp, 1),
   },
+  'Grass Pledge': {
+    name: 'Grass Pledge', type: 'Grass',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    onBeforeMove: ({move, targetPrefix, field}) => {
+      if (field.sides[targetPrefix].pledgeFire || field.sides[targetPrefix].pledgeWater) {
+        move.power *= 1.7
+      }
+      return newLog()
+    },
+    onAfterMove: ({targetPrefix, field}) => {
+      const log = newLog()
+      field.sides[targetPrefix].pledgeGrass = true
+      log.add(`Blooming flowers scatter across ${targetPrefix} side of the field`)
+      if (field.sides[targetPrefix].pledgeFire) {
+        field.sides[targetPrefix].firefield = 4
+        log.add(`The flowers caught fire!`)
+      }
+      if (field.sides[targetPrefix].pledgeWater) {
+        field.sides[targetPrefix].marsh = 4
+        log.add(`The flowers turned the ground into mush!`)
+      }
+      return log
+    }
+  },
   'Grass Whistle': {
     name: 'Grass Whistle',
     accuracy: 0.55,
@@ -2285,6 +2395,19 @@ export const Movepool: Movepool = {
     sound: true,
     onBeforeMove: nop,
     onAfterMove: (inp) => Sleep(inp, 1),
+  },
+  'Gravity': {
+    name: 'Gravity', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    onBeforeMove: noop,
+    onAfterMove: ({target}) => {
+      const log = newLog()
+      if (target.type1 === 'Flying' || target.type2 === 'Flying') {
+        APPLY_TEMP_STATUS(target, {...StatusMap['Grounded']}, `${target.species} landed.`)
+      }
+      return log
+    },
   },
   'Growth': {
     name: 'Growth',
@@ -2358,7 +2481,7 @@ export const Movepool: Movepool = {
     name: 'Guillotine', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 0.3, criticalHit: 1, power: Infinity,
-    onBeforeMove: nop, onAfterMove: nop,
+    onBeforeMove: ohko, onAfterMove: nop,
   },
   'Gunk Shot': {
     name: 'Gunk Shot',
@@ -2579,7 +2702,7 @@ export const Movepool: Movepool = {
     name: 'Horn Drill', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 0.3, criticalHit: 1, power: Infinity,
-    onBeforeMove: nop, onAfterMove: nop,
+    onBeforeMove: ohko, onAfterMove: nop,
   },
   'Horn Leech': {
     name: 'Horn Leech', type: 'Grass',
@@ -2957,6 +3080,23 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  'Leech Seed': {
+    name: 'Leech Seed', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: 0.9, criticalHit: 0,
+    onBeforeMove: ({target, move}) => {
+      if (target.type1 === 'Grass' || target.type2 === 'Grass') {
+        move.accuracy = 0
+      }
+      return newLog()
+    },
+    onAfterMove: ({caster, target}) => {
+      const leechStatus = {...StatusMap['Seeded']}
+      leechStatus['caster'] = caster
+      return APPLY_TEMP_STATUS(target, leechStatus,
+        `${target.species} was seeded by ${caster.species}`)
+    }
+  },
   Lick: {
     name: 'Lick',
     accuracy: 1,
@@ -3035,6 +3175,22 @@ export const Movepool: Movepool = {
     type: 'Grass',
     onBeforeMove: nop,
     onAfterMove: nop
+  },
+  'Magic Room': {
+    name: 'Magic Room', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    onBeforeMove: noop,
+    onAfterMove: ({field}) => {
+      const log = newLog()
+      if (field.magicRoom) {
+        field.magicRoom = 0
+      } else {
+        field.magicRoom = 5
+      }
+      log.add('Items are now useless!')
+      return log
+    }
   },
   'Magma Storm': {
     name: 'Magma Storm', type: 'Fire',
@@ -4233,7 +4389,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     sound: true,
-    onBeforeMove: nop,
+    onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'defense', -2),
   },
   'Searing Shot': {
@@ -4401,7 +4557,7 @@ export const Movepool: Movepool = {
     name: 'Sheer Cold', type: 'Ice',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     accuracy: 0.3, criticalHit: 1, power: Infinity,
-    onBeforeMove: nop, onAfterMove: nop,
+    onBeforeMove: ohko, onAfterMove: nop,
   },
   'Shell Smash': {
     name: 'Shell Smash',
@@ -4501,6 +4657,22 @@ export const Movepool: Movepool = {
       return log
     },
   },
+  'Sky Drop': {
+    name: 'Sky Drop', type: 'Flying',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.8, accuracy: 1, criticalHit: 1,
+    onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'SkyDropping', 'took its opponent to the sky', 'dropped the opponent!'),
+    onAfterMove: (inp) => {
+      const {move, target} = inp
+      const log = multiTurnOnAfterMove(inp, 'SkyDropping')
+      if (move['turnone']) {
+        log.push(APPLY_TEMP_STATUS(target, {...StatusMap['Immobile']}, `${target.species} is in the sky. What?`))
+      } else {
+        removeCondition(target, 'Immobile')
+      }
+      return log
+    }
+  },
   'Sky Uppercut': {
     name: 'Sky Uppercut',
     accuracy: 0.9,
@@ -4558,6 +4730,35 @@ export const Movepool: Movepool = {
     power: 1.15, accuracy: 1, criticalHit: 1,
     onBeforeMove: nop,
     onAfterMove: (inp) => Poison(inp, 0.1),
+  },
+  'Smack Down': {
+    name: 'Smack Down', type: 'Rock',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.7, accuracy: 1, criticalHit: 1,
+    onBeforeMove: ({target, move}) => {
+      const log = newLog()
+      if (getCondition(target, 'InAir')) {
+        log.add(`${target.species} fell out of the air`)
+        removeCondition(target, 'InAir')
+        move.accuracy = Infinity
+      }
+      if (getCondition(target, 'Bouncing')) {
+        log.add(`${target.species} fell out of the air`)
+        removeCondition(target, 'InAir')
+        move.accuracy = Infinity
+      }
+      if (getCondition(target, 'SkyDropping')) {
+        move.accuracy = Infinity
+      }
+      return log
+    },
+    onAfterMove: ({target}) => {
+      const log = newLog()
+      if (target.type1 === 'Flying' || target.type2 === 'Flying') {
+        APPLY_TEMP_STATUS(target, {...StatusMap['Grounded']}, `${target.species} landed.`)
+      }
+      return log
+    },
   },
   'Smart Strike': {
     name: 'Smart Strike',
@@ -5029,7 +5230,7 @@ export const Movepool: Movepool = {
     accuracy: Infinity, criticalHit: 0, power: 0,
     onBeforeMove: noop,
     onAfterMove: ({target}) => {
-      return APPLY_TEMP_STATUS(target, StatusMap.Float, `${target} started floating`)
+      return APPLY_TEMP_STATUS(target, StatusMap.Float, `${target.species} started floating`)
     }
   },
   Thrash: {
@@ -5053,7 +5254,8 @@ export const Movepool: Movepool = {
     power: 0.95,
     type: 'Dark',
     onBeforeMove: nop,
-    onAfterMove: ({target}) => APPLY_TEMP_STATUS(target, StatusMap.Speechless),
+    onAfterMove: ({target}) => APPLY_TEMP_STATUS(target, StatusMap.Speechless,
+      `${target.species} has an injured throat.`),
   },
   Thunder: {
     name: 'Thunder',
@@ -5141,11 +5343,30 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Poison',
-    onBeforeMove: nop,
+    onBeforeMove: ({caster, target, move}) => {
+      const log = newLog()
+      if (target.type1 === 'Steel' || target.type2 === 'Steel') {
+        log.add('It had no effect...')
+        move.failed = true
+      } else if (target.type1 === 'Poison' || target.type2 === 'Poison') {
+        log.add('It had no effect...')
+        move.failed = true
+      }
+      if (caster.type1 === 'Poison' || caster.type2 === 'Poison') {
+        move.accuracy = Infinity
+      }
+
+      return log
+    },
     onAfterMove: (inp) => {
       const log = newLog()
       log.push(Poison(inp, 1))
-      log.push(APPLY_TEMP_STATUS(inp.target, {...StatusMap['PoisonBad']}, `${inp.target} was badly poisoned`))
+      if (inp.target.status.name === 'Poison') {
+        // If the Poison didn't work, don't toxic
+        log.push(APPLY_TEMP_STATUS(inp.target, {...StatusMap['PoisonBad']}, `${inp.target.species} was badly poisoned`))
+      } else {
+        log.add('It had no effect...')
+      }
       return log
     },
   },
@@ -5392,6 +5613,31 @@ export const Movepool: Movepool = {
     onBeforeMove: nop,
     onAfterMove: nop
   },
+  'Water Pledge': {
+    name: 'Water Pledge', type: 'Water',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1, accuracy: 1, criticalHit: 1,
+    onBeforeMove: ({move, targetPrefix, field}) => {
+      if (field.sides[targetPrefix].pledgeGrass || field.sides[targetPrefix].pledgeFire) {
+        move.power *= 1.7
+      }
+      return newLog()
+    },
+    onAfterMove: ({prefix, targetPrefix, field}) => {
+      const log = newLog()
+      field.sides[targetPrefix].pledgeWater = true
+      log.add(`Rain drips across ${targetPrefix} side of the field`)
+      if (field.sides[targetPrefix].pledgeGrass) {
+        field.sides[targetPrefix].marsh = 4
+        log.add('The rain has turned the grass muddy!')
+      }
+      if (field.sides[targetPrefix].pledgeFire) {
+        field.sides[prefix].rainbow = 4
+        log.add('A rainbow has appeared!')
+      }
+      return log
+    }
+  },
   'Water Pulse': {
     name: 'Water Pulse',
     accuracy: 1,
@@ -5485,6 +5731,22 @@ export const Movepool: Movepool = {
       const log = newLog()
       log.add(`${caster.species} spotted a wishing star`)
       APPLY_TEMP_STATUS(caster, StatusMap.Wishful)
+      return log
+    }
+  },
+  'Wonder Room': {
+    name: 'Wonder Room', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    onBeforeMove: noop,
+    onAfterMove: ({field}) => {
+      const log = newLog()
+      if (field.wonderRoom) {
+        field.wonderRoom = 0
+      } else {
+        field.wonderRoom = 5
+      }
+      log.add('The defensive stats have been warped')
       return log
     }
   },

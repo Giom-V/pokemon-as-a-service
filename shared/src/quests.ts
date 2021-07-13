@@ -386,13 +386,13 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 4 && // May (4)
-    legendaryDate.getUTCDate() === 26 // May 26th
+  return legendaryDate.getUTCMonth() <= 7 && // July (6/7)
+    legendaryDate.getUTCDate() === 7 // July 7th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyKyogre',
   badge: 'potw-382-shiny',
   boss: Pokemon(P.Kyogre, {shiny: true, var: 1}),

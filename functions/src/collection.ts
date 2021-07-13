@@ -1,10 +1,10 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge } from './shared/badge';
+import { Badge } from './shared/badge2';
 import * as Utils from './utils';
 import * as Sprite from './shared/sprites';
 import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, deduplicate } from './encounter'
-import { ReleasedDoc, Users } from './db-types';
+import { ReleasedDoc, Swarm, Users } from './db-types';
 import { gameConfigLoad } from './game-config';
 import { SHINY_LIST } from './shared/shiny';
 import * as Pkmn from './shared/pokemon'
@@ -14,12 +14,12 @@ import { ItemId } from './shared/type-item';
 import { getLocation } from './location';
 import { ITEMS } from './shared/items-list';
 import { awardItem, calculateNetWorth } from './users.utils';
-import { Globe } from './shared/locations-list';
+import { Globe, RegionType } from './shared/locations-list';
 import { POKEDOLL } from './shared/quests';
+import { salamander } from './salamander';
 
-const db = admin.firestore()
+const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
-const HOLD_ITEM_POKEBALL = 0.005 // 0.5%
 interface Egg {
   species: string,
   laid?: number,
@@ -36,7 +36,7 @@ exports.hatch = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', 'User does not exist.');
   }
   return await db.runTransaction(async transaction => {
-    const doc = await transaction.get(db.collection('users').doc(userId))
+    const doc = await transaction.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     const {eggs, currentBadges} = doc.data();
 
     for (let i = 0; i < eggs.length; i++) {
@@ -57,7 +57,7 @@ exports.hatch = functions.https.onCall(async (data, context) => {
       }
     
       eggs.splice(i, 1)
-      currentBadges.push(egg.species)
+      currentBadges.push(egg.species as BadgeId)
       await transaction.update(doc.ref, { eggs, currentBadges })
 
       // Add an item to the items-history collection for stats
@@ -77,7 +77,7 @@ exports.hatch = functions.https.onCall(async (data, context) => {
 });
 
 exports.shiny_metadata = functions.https.onCall(async (_, __) => {
-  const shinyDoc = await db.collection('test').doc('shiny').get()
+  const shinyDoc = await db.collection('test').doc('shiny').get<any>()
   const {avgDex} = shinyDoc.data()
   const count = SHINY_LIST.length
   return { avgDex, count }
@@ -104,7 +104,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       `Category of Pokémon ${pokeball} is invalid`);
   }
   const {selectedPokemon, holdItem, userWorth} = await db.runTransaction(async (transaction) => {
-    const doc = await transaction.get(db.collection('users').doc(userId))
+    const doc = await transaction.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument',
         'User does not exist');
@@ -157,9 +157,10 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       const shiny = SHINY_RATE(hiddenItemsFound) *
         // Diamond Dust special encounters
         (location && location.forecast === 'Diamond Dust' ? 3 : 1) *
-        encounter.shinyMultipler // Some balls may have a higher shiny rate
+        encounter.shinyMultipler * 1// Some balls may have a higher shiny rate
+        // (Swarms[location.region] === selectedPokemon ? 1.5 : 1) // Swarms are slightly improved.
   
-      const badge = Badge.toBadge(selectedPokemon)
+      const badge = new Badge(selectedPokemon)
       if (SHINY_LIST.includes(selectedPokemon) && Math.random() < shiny) {
         // Oh wow it's a shiny!
         badge.shiny = true
@@ -168,7 +169,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         // Give them a random gender if possible
         badge.gender = Utils.randomItem(Pkmn.get(selectedPokemon).gender)
       }
-      selectedPokemon = Badge.toString(badge) as BadgeId
+      selectedPokemon = badge.toString()
     
       // Add to database
       console.log(`Adding ${selectedPokemon}`);
@@ -177,20 +178,43 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       // Remove current ball from inventory
       console.log(`Remove 1 ${pokeball}`);
       items[pokeball]--;
-    
+
+      const nw = calculateNetWorth(user)
+      const HOLD_ITEM_POKEBALL = (() => {
+        if (nw < 100) return 1 /* 100% */
+        if (nw < 500) return 0.15 /* 15% */
+        if (nw < 1000) return 0.05 /* 5% */
+        return 0.005 // 0.5%
+      })()
+
       // Check for random hidden items
       let holdItem = guaranteedItem // Preload with guaranteed item if available from conditional logic
       if (Math.random() < HOLD_ITEM_POKEBALL) {
         // Pickup a Poké Ball
         holdItem = 'pokeball'
       }
+      const ITEM_RATE_RARE = (() => {
+        if (nw < 20) return 1 /* 100% */
+        if (nw < 100) return 0.25 /* 25% */
+        if (nw < 1000) return 0.15 /* 15% */
+        if (nw < 10_000) return 0.1 /* 10% */
+        return 0.05 /* Standard 5% */
+      })()
+      const ITEM_RATE_UNCOMMON = (() => {
+        if (nw < 20) return 1 /* 100% */
+        if (nw < 100) return 0.7 /* 70% */
+        if (nw < 1000) return 0.35 /* 35% */
+        if (nw < 10_000) return 0.2 /* 20% */
+        return 0.15 /* Standard 15% */
+      })()
       // 5% chance to get a hold item
-      if (HOLD_ITEMS_5[Badge.toSimpleString(selectedPokemon)] && Math.random() < 0.05  /* 5% */) {
-        holdItem = HOLD_ITEMS_5[Badge.toSimpleString(selectedPokemon)]
+      const simpleSelection = new Badge(selectedPokemon).toSimple()
+      if (HOLD_ITEMS_5[simpleSelection] && Math.random() < ITEM_RATE_RARE) {
+        holdItem = HOLD_ITEMS_5[simpleSelection]
       }
       // 15% chance to get a hold item
-      if (HOLD_ITEMS_15[Badge.toSimpleString(selectedPokemon)] && Math.random() < 0.15 /* 15% */) {
-        holdItem = HOLD_ITEMS_15[Badge.toSimpleString(selectedPokemon)]
+      if (HOLD_ITEMS_15[simpleSelection] && Math.random() < ITEM_RATE_UNCOMMON) {
+        holdItem = HOLD_ITEMS_15[simpleSelection]
       } 
       
       // Add to bag
@@ -283,8 +307,8 @@ exports.release = functions.https.onCall(async (data, context) => {
   }
 
   const receivedItems = await db.runTransaction(async (t) => {
-    const receivedItems = []
-    const userDoc = await t.get(db.collection('users').doc(userId))
+    const receivedItems: ItemId[] = []
+    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     if (!userDoc.exists) {
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
     }
@@ -310,7 +334,7 @@ exports.release = functions.https.onCall(async (data, context) => {
       const spliceIndex = currentBadges.indexOf(badgeId)
       currentBadges.splice(spliceIndex, 1)
       const item = (() => {
-        const badgeString = Badge.toSimpleString(badgeId)
+        const badgeString = new Badge(badgeId).toSimple()
         if (RELEASE_ULTRA.includes(badgeString)) {
           return 'ultraball'
         } 
@@ -342,7 +366,7 @@ exports.release = functions.https.onCall(async (data, context) => {
   const releasedLog = await db.collection('users').doc(userId).
     collection('adventureLog')
     .doc('released')
-    .get()
+    .get<any>()
   const uniqueReleases = new Set()
   if (releasedLog.exists) {
     // Append to current set
@@ -377,6 +401,7 @@ exports.release = functions.https.onCall(async (data, context) => {
         html: `${Sprite.img(Sprite.item(item))}<br>
           You said good-bye to your Pokémon.
           As you did, you found a <b>${item}</b> and placed it in your bag.`,
+        receivedItems,
         debug: {
           receivedItems: 1,
           string: '=1'
@@ -387,6 +412,7 @@ exports.release = functions.https.onCall(async (data, context) => {
         html: `You said farewell to your Pokémon.
           As you did, you found some treasure and placed the items in your bag.<br><br>
           ${receivedItems.map(item => Sprite.img(Sprite.item(item))).join('')}`,
+        receivedItems,
         debug: {
           receivedItems: receivedItems.length,
           string: '<10'
@@ -412,6 +438,7 @@ exports.release = functions.https.onCall(async (data, context) => {
           greatball: itemMap.get('greatball'),
           ultraball: itemMap.get('ultraball')
         },
+        receivedItems,
         debug: {
           receivedItems: receivedItems.length,
           string: 'else'
@@ -423,4 +450,57 @@ exports.release = functions.https.onCall(async (data, context) => {
       html: `You said good-bye to your Pokémon.`
     }
   }
+})
+
+interface SwarmVoteParams {
+  species: BadgeId
+};
+
+export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, context) => {
+  const {uid} = context.auth
+  const {species} = data
+  // You can only vote cycle.
+  // Reset fortnightly?
+  // Votes will then get placed into `Swarms` structure.
+  // Pass via location_list to client.
+  const ref = db.collection('test').doc('swarm')
+  return await db.runTransaction(async t => {
+    const swarmCurrentDoc = await t.get<Swarm.Doc>(ref._raw)
+    const swarmCurrent = (() => {
+      const data = swarmCurrentDoc.data()
+      if (data === undefined) {
+        return {
+          users: [],
+          votes: {}
+        }
+      }
+      return data
+    })()
+    // Layout has region-votes and region-voters.
+    if (swarmCurrent.users.includes(uid)) {
+      throw new functions.https.HttpsError('already-exists',
+        'You already voted this cycle.')
+    }
+    if (Pkmn.get(species) === undefined) {
+      throw new functions.https.HttpsError('not-found',
+        `${species} is not a real thing.`)
+    }
+    if (species in swarmCurrent.votes) {
+      swarmCurrent.votes[species]++
+    } else {
+      swarmCurrent.votes[species] = 1
+    }
+
+    swarmCurrent.users.push(uid)
+
+    if (swarmCurrentDoc.exists) {
+      await t.update<Swarm.Doc>(ref._raw, swarmCurrent)
+    } else {
+      await t.set<Swarm.Doc>(ref._raw, swarmCurrent)
+    }
+
+    return {
+      data,
+    }
+  })
 })

@@ -108,6 +108,46 @@ const CUBONE: Pokemon = {
   },
 }
 
+const FIELD_BAY: Field = {
+  naturePower: 'Normal',
+  weather: Weathers.Sunny,
+  trickRoom: 0,
+  mudSport: 0,
+  locationTerrain: 'Bay',
+  wonderRoom: 0,
+  magicRoom: 0,
+  sides: {
+    Opposing: {
+      lightscreen: 0,
+      mist: 0,
+      reflect: 0,
+      tailwind: 0,
+      firefield: 0,
+      fusionElectric: false,
+      fusionFire: false,
+      marsh: 0,
+      pledgeFire: false,
+      pledgeGrass: false,
+      pledgeWater: false,
+      rainbow: 0,
+    },
+    Your: {
+      lightscreen: 0,
+      mist: 0,
+      reflect: 0,
+      tailwind: 0,
+      firefield: 0,
+      fusionElectric: false,
+      fusionFire: false,
+      marsh: 0,
+      pledgeFire: false,
+      pledgeGrass: false,
+      pledgeWater: false,
+      rainbow: 0,
+    },
+  },
+}
+
 test('Critical Hits', t => {
   const splashCrit = criticalHit(CUBONE, Movepool.Splash)
   t.is(splashCrit.crit, false)
@@ -261,31 +301,12 @@ test('Test attack flow - Items', t => {
   magikarp.heldItem = {...Inventory.lifeorb}
   const golem = {...GOLEM}
   golem.heldItem = {...Inventory.chilan}
-  const field: Field = {
-    naturePower: 'Normal',
-    weather: {...Weathers.Cloudy},
-    trickRoom: 0,
-    mudSport: 0,
-    sides: {
-      Opposing: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-      Your: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-    },
-    locationTerrain: 'Bay',
-  }
+
   const tackle = {...Movepool.Tackle}
+  tackle.power = 0.6
   t.is(tackle.power, 0.6)
   tackle.criticalHit = 0 // Prevent flaky critical hits
-  const attackLog = attack(magikarp, golem, tackle, field, 'Your')
+  const attackLog = attack(magikarp, golem, tackle, FIELD_BAY, 'Your')
 
   t.is(magikarp.currentHp, 90, 'Magikarp did not take 10% damage with the Life Orb')
   t.is(tackle.power, 0.39, 'The power Tackle was not halved by Chilan Berry')
@@ -296,7 +317,8 @@ test('Test attack flow - Items', t => {
   // Verify that the Chilan Berry was consumed
   const tackleTurn2 = {...Movepool.Tackle}
   tackleTurn2.power = 0.6 // Reset
-  attack(magikarp, golem, tackleTurn2, field, 'Your')
+  tackleTurn2.criticalHit = 0
+  attack(magikarp, golem, tackleTurn2, FIELD_BAY, 'Your')
   t.is(magikarp.currentHp, 80, 'Magikarp did not take 10% damage with the Life Orb')
   t.is(tackleTurn2.power, 0.78, 'The power Tackle was not just increased with the Life Orb')
   t.not(golem.currentHp, golem.totalHp, 'Golem did not take any damage')
@@ -311,29 +333,8 @@ test('Test attack flow - Move effect', t => {
   t.is(pkmn[0].species, 'Electrode')
   t.is(pkmn[1].species, 'Cubone')
   const stringShot = {...Movepool['String Shot']}
-  const field: Field = {
-    naturePower: 'Normal',
-    weather: Weathers.Cloudy,
-    trickRoom: 0,
-    mudSport: 0,
-    locationTerrain: 'Bay',
-    sides: {
-      Opposing: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-      Your: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-    },
-  }
-  
-  attack(cubone, electrode, stringShot, field, 'Your')
+ 
+  attack(cubone, electrode, stringShot, FIELD_BAY, 'Your')
   t.is(electrode.statBuffs.speed, -1, 'Electrode did not half speed')
   t.is(electrode.currentHp, electrode.totalHp, 'Electrode took damage from a non-damaging move')
   pkmn.sort(bySpeed)
@@ -343,31 +344,10 @@ test('Test attack flow - Move effect', t => {
 
 test('Test attack flow - No effect', t => {
   const magikarp = {...MAGIKARP}
-  const golem = {...GOLEM}
-  const field: Field = {
-    naturePower: 'Normal',
-    weather: Weathers.Cloudy,
-    trickRoom: 0,
-    mudSport: 0,
-    locationTerrain: 'Bay',
-    sides: {
-      Opposing: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-      Your: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-    },
-  }
+  const golem = {...GOLEM} 
   const spark = {...Movepool.Spark}
 
-  const log = attack(magikarp, golem, spark, field, 'Your')
+  const log = attack(magikarp, golem, spark, FIELD_BAY, 'Your')
   t.is(golem.currentHp, golem.totalHp, 'Golem took damage with Spark')
   t.is(log.msg[log.msg.length - 1], 'It had no effect...')
 })
@@ -375,30 +355,9 @@ test('Test attack flow - No effect', t => {
 test('Test attack flow - Miss', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
-  const field: Field = {
-    naturePower: 'Normal',
-    weather: Weathers.Cloudy,
-    trickRoom: 0,
-    mudSport: 0,
-    locationTerrain: 'Bay',
-    sides: {
-      Opposing: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-      Your: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-    },
-  }
   const noop = {...Movepool.Noop}
 
-  const log = attack(magikarp, golem, noop, field, 'Your')
+  const log = attack(magikarp, golem, noop, FIELD_BAY, 'Your')
   t.is(golem.currentHp, golem.totalHp, 'Golem took damage with Noop')
   t.is(log.msg[log.msg.length - 1], 'The attack missed!')
 })
@@ -406,32 +365,11 @@ test('Test attack flow - Miss', t => {
 test('Stat buffing and clamps', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
-  const field: Field = {
-    naturePower: 'Normal',
-    weather: Weathers.Cloudy,
-    trickRoom: 0,
-    mudSport: 0,
-    locationTerrain: 'Bay',
-    sides: {
-      Opposing: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-      Your: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-    },
-  }
 
   const placeholderInput: MoveInput = {
     caster: magikarp,
     target: golem,
-    field,
+    field: FIELD_BAY,
     move: undefined,
     prefix: 'Opposing',
     targetPrefix: 'Opposing',
@@ -452,34 +390,16 @@ test('Stat buffing and clamps', t => {
   BUFF_STAT(golem, placeholderInput, 'defense', -3)
   BUFF_STAT(golem, placeholderInput, 'defense', -3)
   const waterfall = {...Movepool.Waterfall}
-  attack(magikarp, golem, waterfall, field, 'Your')
+  attack(magikarp, golem, waterfall, FIELD_BAY, 'Your')
   t.is(golem.currentHp, 0, 'Golem did not faint!')
 })
 
 test('Solar Beam instant', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
-  const field: Field = {
-    naturePower: 'Normal',
-    weather: Weathers["Heat Wave"],
-    trickRoom: 0,
-    mudSport: 0,
-    locationTerrain: 'Bay',
-    sides: {
-      Opposing: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-      Your: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-    },
-  }
+
+  const field = {...FIELD_BAY}
+  field.weather = {...Weathers['Heat Wave']}
 
   const solarBeam = {...Movepool["Solar Beam"]}
   attack(magikarp, golem, solarBeam, field, 'Your')
@@ -489,27 +409,9 @@ test('Solar Beam instant', t => {
 test.skip('Weather activation', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
-  const field: Field = {
-    naturePower: 'Normal',
-    weather: Weathers.Sandstorm,
-    trickRoom: 0,
-    mudSport: 0,
-    locationTerrain: 'Bay',
-    sides: {
-      Opposing: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-      Your: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-    },
-  }
+  const field = {...FIELD_BAY}
+  field.weather = {...Weathers['Sandstorm']}
+
   field.weather.onActivation([magikarp, golem])
   t.is(golem.spDefense, 1.5, 'Golem did not get a sandstorm boost!')
 })
@@ -517,27 +419,9 @@ test.skip('Weather activation', t => {
 test('Weather damage', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
-  const field: Field = {
-    naturePower: 'Normal',
-    weather: Weathers.Sandstorm,
-    trickRoom: 0,
-    mudSport: 0,
-    locationTerrain: 'Bay',
-    sides: {
-      Opposing: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-      Your: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-    },
-  }
+  const field = {...FIELD_BAY}
+  field.weather = {...Weathers['Sandstorm']}
+
   field.weather.onTurnEnd([magikarp, golem])
   t.is(golem.currentHp, golem.totalHp, 'Golem did took sandstorm damage!')
   t.not(magikarp.currentHp, magikarp.totalHp, 'Magikarp did not take sandstorm damage!')
@@ -546,75 +430,12 @@ test('Weather damage', t => {
 test('Protection', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
-  const field: Field = {
-    naturePower: 'Normal',
-    weather: Weathers.Sunny,
-    trickRoom: 0,
-    mudSport: 0,
-    locationTerrain: 'Bay',
-    sides: {
-      Opposing: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-      Your: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-    },
-  }
+
   magikarp.conditions = [{...StatusMap.Protect}]
-  const log = attack(golem, magikarp, Movepool.Tackle, field, 'Your')
+  const log = attack(golem, magikarp, Movepool.Tackle, FIELD_BAY, 'Your')
   t.is(magikarp.currentHp, magikarp.totalHp, 'Magikarp did not protect itself')
   t.log(log.msg)
   t.true(log.msg.includes('Magikarp protected itself!'))
-})
-
-// This test is flaky. It resolves itself after running a second time.
-test('Knock Off', t => {
-  const magikarp = {...MAGIKARP}
-  magikarp.heldItem = {...Inventory.amuletcoin}
-  const golem = {...GOLEM}
-  const field: Field = {
-    naturePower: 'Normal',
-    weather: Weathers.Sunny,
-    trickRoom: 0,
-    mudSport: 0,
-    locationTerrain: 'Bay',
-    sides: {
-      Opposing: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-      Your: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-    },
-  }
-  const knockOffMsg = `Golem knocked off Magikarp's Amulet Coin!`
-
-  const knockOff = {...Movepool["Knock Off"]}
-  knockOff.power = 0.75 // Reset
-  const log = attack(golem, magikarp, knockOff, field, 'Your')
-  t.is(knockOff.power, 1.5)
-  t.not(magikarp.currentHp, magikarp.totalHp, 'Magikarp did not take damage')
-  t.true(log.msg.includes(knockOffMsg))
-  t.is(magikarp.heldItemConsumed, true)
-  // Check that during the second time the move has changed effect
-  const knockOff2 = {...Movepool["Knock Off"]}
-  knockOff2.power = 0.75 // Reset
-  const log2 = attack(golem, magikarp, knockOff2, field, 'Your')
-  t.is(knockOff2.power, 0.75)
-  t.false(log2.msg.includes(knockOffMsg)) 
 })
 
 test('Technical Record replacement', t => {
@@ -623,29 +444,8 @@ test('Technical Record replacement', t => {
   magikarp.movePrimary = Movepool.Agility // Force replace
   magikarp.conditions = [{...StatusMap.Encore}]
   const golem = {...GOLEM}
-  const field: Field = {
-    naturePower: 'Normal',
-    weather: Weathers.Sunny,
-    trickRoom: 0,
-    mudSport: 0,
-    locationTerrain: 'Bay',
-    sides: {
-      Opposing: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-      Your: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-    },
-  }
 
-  const log = turn([magikarp], [golem], field, 0)
+  const log = turn([magikarp], [golem], FIELD_BAY, 0)
   t.true(log.msg.includes('Your Magikarp used Agility'))
   // Verify that the move returns at the end of the turn
   t.is(magikarp.movePrimary.name, 'Splash')
@@ -660,32 +460,64 @@ test('Technical Record plucked', t => {
   magikarp.conditions = [{...StatusMap.Encore}]
   const golem = {...GOLEM}
   golem.movePrimary = {...Movepool.Pluck}
-  const field: Field = {
-    naturePower: 'Normal',
-    weather: Weathers.Sunny,
-    trickRoom: 0,
-    mudSport: 0,
-    locationTerrain: 'Bay',
-    sides: {
-      Opposing: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-      Your: {
-        lightscreen: 0,
-        mist: 0,
-        reflect: 0,
-        tailwind: 0,
-      },
-    },
-  }
 
-  const log = turn([magikarp], [golem], field, 0)
+  const log = turn([magikarp], [golem], FIELD_BAY, 0)
   console.log(log.msg)
   t.true(log.msg.includes('Your Magikarp used Agility'))
   t.true(log.msg.includes(`Golem plucked the Magikarp's TR Agility!`))
   // Verify that the move returns at the end of the turn
   // t.is(magikarp.movePrimary.name, 'Splash')
+})
+
+// This test is flaky. It resolves itself after running a second time.
+test('Move - Knock Off', t => {
+  const magikarp = {...MAGIKARP}
+  magikarp.heldItem = {...Inventory.amuletcoin}
+  const golem = {...GOLEM}
+  const knockOffMsg = `Golem knocked off Magikarp's Amulet Coin!`
+
+  const knockOff = {...Movepool["Knock Off"]}
+  knockOff.power = 0.75 // Reset
+  knockOff.criticalHit = 0
+  const log = attack(golem, magikarp, knockOff, FIELD_BAY, 'Your')
+  t.is(knockOff.power, 1.5)
+  t.not(magikarp.currentHp, magikarp.totalHp, 'Magikarp did not take damage')
+  t.true(log.msg.includes(knockOffMsg))
+  t.is(magikarp.heldItemConsumed, true)
+
+  // Check that during the second time the move has changed effect
+  const knockOff2 = {...Movepool["Knock Off"]}
+  knockOff2.power = 0.75 // Reset
+  knockOff2.criticalHit = 0
+  t.is(knockOff2.power, 0.75)
+  const log2 = attack(golem, magikarp, knockOff2, FIELD_BAY, 'Your')
+  t.is(knockOff2.power, 0.75)
+  t.false(log2.msg.includes(knockOffMsg)) 
+})
+
+test('Move - Power Split', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const log = attack(magikarp, golem, Movepool['Power Split'], FIELD_BAY, 'Your')
+  t.is(magikarp.attack, golem.attack)
+  t.is(magikarp.spAttack, golem.spAttack)
+})
+
+test('Move - Sheer Cold', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const move = {...Movepool['Sheer Cold']}
+  
+  attack(magikarp, golem, move, FIELD_BAY, 'Your')
+  t.is(move.accuracy, 0.2, 'Sheer Cold is too accurate')
+  
+  magikarp.type2 = 'Ice'
+  move.accuracy = 0.3
+  attack(magikarp, golem, move, FIELD_BAY, 'Your')
+  t.is(move.accuracy, 0.3, 'Sheer Cold is not accurate')
+  
+  golem.type1 = 'Ice'
+  move.accuracy = 0.3
+  attack(magikarp, golem, move, FIELD_BAY, 'Your')
+  t.is(move.accuracy, 0, 'Sheer Cold is too accurate')
 })

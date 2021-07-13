@@ -57,6 +57,7 @@
     "googleapis": "^40.0.0",
     "node-fetch": "^2.6.1",
     "polymer-cli": "^1.7.1",
+    "typescript": "^4.3.2",
     "wct-browser-legacy": "^1.0.0"
   },
   "engines": {

@@ -117,6 +117,8 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         --app-primary-color: #eeeeee;
         --app-text-color: black;
         --app-red-stats: #fdd;
+        --link-color: initial;
+        --link-color-visited: initial;
         --type-bug: #7CB342;
         --type-grass: #4CAF50;
         --type-fire: #f44336;
@@ -143,6 +145,8 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         --app-text-color: #636363;
         --primary-background-color: #555;
         --primary-text-color: #ccc;
+        --link-color: #03A9F4;
+        --link-color-visited: #83A9F4;
         --app-red-stats: #b71c1c;
         --type-fighting: #a1887f;
         --type-poison: #EA80FC;
@@ -185,10 +189,10 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         height: 100vh;
         background-color: var(--app-primary-color);
         font-size: 40pt;
-        z-index: 1;
+        z-index: 9999;
         text-align: center;
         overflow-y: scroll;
-        opacity: 9999;
+        opacity: 1;
         transition: all 0.6s;
       }
 
@@ -455,16 +459,16 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
     <div id="splash">
       <div id="bar"></div>
       <h1>Pokémon of the Week</h1>
-      <img class='grass' src='/images/sprites/pokemon/potw-495.png'>
-      <img class='fire' src='/images/sprites/pokemon/potw-498.png'>
-      <img class='water' src='/images/sprites/pokemon/potw-501.png'>
+      <img class='normal' src='/images/sprites/pokemon/potw-505.png'>
+      <img class='flying' src='/images/sprites/pokemon/potw-628.png'>
+      <img class='dark' src='/images/sprites/pokemon/potw-510.png'>
       <br>
-      <img class='small' src='/images/sprites/items/potw-item-meadowplate.png'>
-      <img class='small' src='/images/sprites/items/potw-item-flameplate.png'>
-      <img class='small' src='/images/sprites/items/potw-item-splashplate.png'>
+      <img class='small' src='/images/sprites/items/potw-item-lightstone.png'>
+      <img class='small' src='/images/sprites/items/potw-item-casteliacone.png'>
+      <img class='small' src='/images/sprites/items/potw-item-darkstone.png'>
       <paper-button id='btn-login' raised style="display:none">Login to Start</paper-button>
       <h3>
-        v1.5.2
+        v1.5.4
       </h3>
       <h3>
         <strong>Did you know?</strong>
@@ -692,6 +696,9 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         }
       }
       if (localStorage['darktheme'] === 'true' || localStorage['darktheme'] === true) {
+        setDarkMode(true)
+      }
+      if (!('darktheme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches) {
         setDarkMode(true)
       }
       const tips = [

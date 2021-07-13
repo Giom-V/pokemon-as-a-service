@@ -2231,6 +2231,8 @@ export const sinnoh: PokemonData = {
       'Brine', 'Focus Blast', 'Shadow Claw', 'Stone Edge', 'Thunder Wave',
       'Rock Slide', 'Trick Room', 'Draco Meteor', 'Fury Cutter', 'Dive',
       'Swift', 'Mud-Slap',
+    ],
+    novelMoves: [['Dragon Pulse', 'Surf', 'Aura Sphere', 'Earth Power'],
     ]
   },
   'potw-485': {

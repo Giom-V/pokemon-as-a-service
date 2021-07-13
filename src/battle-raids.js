@@ -15,7 +15,7 @@ import * as Pkmn from './shared/pokemon'
 import { ITEMS } from './shared/items-list'
 import './hp-bar'
 import './collapsible-card'
-import { Badge } from './shared/badge.js';
+import { Badge } from './shared/badge2.js';
 import { ObjectEntries } from './utils.js';
 import { GLOBAL_QUEST_DATE } from './shared/quests.js';
 import * as RB from './shared/raid-bosses'
@@ -167,8 +167,8 @@ class BattleRaids extends PolymerElement {
           filter: contrast(0);
         }
 
-        #match-spoiler, #match-prize {
-          opacity: 0;
+        #match-prize {
+          margin-left: 24px;
         }
 
         .battler {
@@ -183,8 +183,13 @@ class BattleRaids extends PolymerElement {
 
         #match-spoiler,
         #match-prize {
+          opacity: 0;
           transition-delay: 3s;
           transition-duration: 0.5s;
+        }
+
+        #match-prize, #match-boss {
+          display: inline-block;
         }
 
         :host(.completed) .completed-boss {
@@ -324,7 +329,7 @@ class BattleRaids extends PolymerElement {
         <div id="joined-raids">
           <template is="dom-if" if="[[joinedRaids]]">
             <h3>Joined raids</h3>
-            <paper-button on-tap="clear" id="raid-clear">Clear joined raids list</paper-button>
+            <paper-button on-tap="clear" id="raid-clear">Clear all raids</paper-button>
             <ul id="joined-raids-list">
               <template is="dom-repeat" items="[[joinedRaids]]">
                 <li>
@@ -338,6 +343,7 @@ class BattleRaids extends PolymerElement {
                   {{item.rating}} ☆
                   &nbsp;-&nbsp;
                   {{item.reason}}
+                  <paper-button on-tap="clear" data-id$="{{item.id}}">Remove</paper-button>
                 </li>
               </template>
             </ul>
@@ -386,7 +392,8 @@ class BattleRaids extends PolymerElement {
       </template>
 
       <div class="card" id="join">
-        <img class="classified" src="{{bossSprite}}" /><br>
+        <sprite-pokemon class="classified" badge="{{boss}}"></sprite-pokemon>
+        <br>
         <small>{{stars}} &emsp; &emsp; <b>Type</b>: {{types}}</small><br>
         <small>
           You are in <b>{{location}}</b>. The weather is <b>{{weather}}</b>.
@@ -406,8 +413,8 @@ class BattleRaids extends PolymerElement {
         <br>
         <small>
           Join the Raids <a href="https://chat.google.com/room/AAAA9pHq-00" target="_blank">
-            Google Chat
-          </a>
+            Chat
+          </a>.
         </small>
         <br>
 
@@ -432,6 +439,9 @@ class BattleRaids extends PolymerElement {
               <a href="https://docs.google.com/spreadsheets/d/1fNqPOewe7g9KyRb2rpuMyN_SgsQ65bYBm38MpOk4r0E/edit#gid=0" target="_blank">
                 community-managed spreadsheet.
               </a>
+              <a href="https://docs.google.com/document/d/1YkP179ZHWsMxB9-uHUuY_P9-iwopYNd98uZoT2o1eac">
+                Or read this community-managed doc.
+              </a>
           </small>
           <br>
           <template is="dom-if" if="{{needToBuyRaidPass}}">
@@ -443,29 +453,39 @@ class BattleRaids extends PolymerElement {
           </template>
         </template>
         <br>
-        <template is="dom-repeat" items="{{playerArray}}">
-          <template is="dom-if" if="{{item.ready}}">
-          ✔️
+        <table>
+          <template is="dom-repeat" items="{{playerArray}}">
+            <tr>
+            <td>
+              <template is="dom-if" if="{{item.ready}}">
+              ✔️
+              </template>
+              <template is="dom-if" if="{{item.tank}}">
+                <span class="tank" on-tap="tank" data-player$="{{item.key}}" data-istank="false" title="Player has high position">
+                  🥇
+                </span>
+              </template>
+              <template is="dom-if" if="{{!item.tank}}">
+                <span class="tank grayed" on-tap="tank" data-player$="{{item.key}}" data-istank="true" title="Player has normal position">
+                  🥇
+                </span>
+              </template>
+            </td>
+            <td>
+              <small class='uppercase'>{{item.ldap}}@</small>
+            </td>
+            <td>
+              <sprite-pokemon badge="{{item.species}}"></sprite-pokemon>
+            </td>
+            <td>
+              <template is="dom-if" if="{{item.item}}">
+                <sprite-item item="{{item.item}}"></sprite-item>
+              </template>
+            </td>
+            </tr>
           </template>
-          <template is="dom-if" if="{{item.tank}}">
-            <span class="tank" on-tap="tank" data-player$="{{item.key}}" data-istank="false" title="Player has high position">
-              🥇
-            </span>
-          </template>
-          <template is="dom-if" if="{{!item.tank}}">
-            <span class="tank grayed" on-tap="tank" data-player$="{{item.key}}" data-istank="true" title="Player has normal position">
-              🥇
-            </span>
-          </template>
-          <small class='uppercase'>{{item.ldap}}@</small> -
-          <img class="small" src="{{item.speciesImg}}" title="{{item.species}}" alt="{{item.species}}" />
-          <template is="dom-if" if="{{item.item}}">
-            <img class="small" src="{{item.itemImg}}" title="{{item.item}}" alt="{{item.item}}" />
-          </template>
-          <br>
-        </template>
+        </table>
         <br>
-        <paper-button id="raid-leave" raised>Leave Raid</paper-button>
         <template is="dom-if" if="{{hosting}}">
           <paper-button id="raid-publish" raised on-tap="raidPublish">Make raid public</paper-button><br>
           <paper-button id="raid-start" raised on-tap="raidStart">Start Raid with Players</paper-button><br>
@@ -492,19 +512,21 @@ class BattleRaids extends PolymerElement {
         </template>
         <br><span id="picker-msg"></span>
         <br><br>
+        <paper-button id="raid-leave" raised>Leave Raid</paper-button>
+        <br><br>
         <paper-button raised on-tap="raidReturn">Return to raid list</paper-button>
       </div>
 
       <div class="card" id="results">
         <h1>Match Results</h1>
         <div id="match-spoiler"></div>
-        <div id="match-prize"></div>
-        <div>
+        <div id="match-boss">
           <template is="dom-if" if="{{bossHp}}">
             <hp-bar hp="{{bossHp}}" width="120" class="secret"></hp-bar><br>
           </template>
-          <img class="completed-boss" src="{{bossSprite}}" />
+          <sprite-pokemon class="completed-boss" badge="{{boss}}"></sprite-pokemon>
         </div>
+        <div id="match-prize"></div>
 
         <br><br>
         <div id="results-table">
@@ -719,24 +741,85 @@ class BattleRaids extends PolymerElement {
     }
   }
 
+  // TODO: Migrate to a more regular `raid-bosses` shared function for the list
+  getRaidBoss(rating) {
+    const allBosses = [...RB.standardBosses[rating]]
+    if (rating >= 1 && rating <= 3) {
+      Object.entries(RB.regionBoss).forEach(list => {
+        list.forEach(l => {
+          if (!Array.isArray(l)) return
+          allBosses.push(...l)
+        })
+      })
+    }
+    if (rating === 3 || rating === 4) {
+      Object.entries(RB.forecastBoss).forEach(list => {
+        list.forEach(l => {
+          if (!Array.isArray(l)) return
+          allBosses.push(...l)
+        })
+      })
+    }
+    if (rating >= 2 && rating <= 4) {
+      Object.entries(RB.terrainBoss).forEach(list => {
+        list.forEach(l => {
+          if (!Array.isArray(l)) return
+          allBosses.push(...l)
+        })
+      })
+    }
+    if (rating <= 2) {
+      allBosses.push(...RB.timeBoss['Day'], ...RB.timeBoss.Night)
+    }
+  
+    if (!allBosses || !allBosses.length) {
+      console.error(`Error trying to get bosses for a ${rating}-star raid`)
+      return {
+        species: 'potw-129'
+      }
+    }
+
+    return allBosses
+  }
+
   raidWish() {
     document.getElementById('raid-dialog').open()
-    document.getElementById('raid-dialog-details').innerHTML =
-      `Use wishing piece?`
-    document.getElementById('raid-dialog-details').innerHTML =
-      `Do you want to change the encounter with a wishing piece?
-      <img src="${Sprite.item('wishingpiece')}" /><br><br>
-      This will mark all players
-      as unready and they may not be aware of this change.`
+    if (this.willPity) {
+      // Pity dialog
+      const validRaids = this.getRaidBoss(this.rating)
+      console.log(validRaids)
+      document.getElementById('raid-dialog-details').innerHTML =
+        `You have been wishing a lot. Your wish should come true.<br>
+          <select id="raid-dialog-pity-select">
+          ${validRaids.map(b => 
+            `<option value="${b.species}">${new Badge(b.species).toLabel()}</option>`)
+            .join('')}
+          </select>
+          <br>
+          This will mark all players
+          as unready and they may not be aware of this change.
+        `
+    } else {
+      // Standard dialog
+      document.getElementById('raid-dialog-details').innerHTML =
+        `Do you want to change the encounter with a wishing piece?
+        <img src="${Sprite.item('wishingpiece')}" /><br><br>
+        This will mark all players
+        as unready and they may not be aware of this change.`
+    }
     document.getElementById('raid-dialog-button').onclick = async _ => {
       const raidWish = this.$.join.querySelector('#raid-wish')
       try {
         raidWish.disabled = true
         document.getElementById('raid-dialog').close()
-        await firebase.functions().httpsCallable('raid_wish')({
+        const res = await firebase.functions().httpsCallable('raid_wish')({
           raidId: this.raidId,
+          wishForBoss: this.willPity ?
+            document.getElementById('raid-dialog-pity-select').value :
+            undefined
         })
         this.bossSprite = '' // Reset image
+        this.willPity = res.data.willPity
         raidWish.disabled = false
       } catch (e) {
         raidWish.disabled = false
@@ -746,11 +829,17 @@ class BattleRaids extends PolymerElement {
     }
   }
 
-  async clear() {
-    const clearBtn = this.$['joined-raids'].querySelector('#raid-clear')
+  async clear(ev) {
+    const clearBtn = ev.target
+    const params = (() => {
+      if (ev.target.dataset.id !== undefined) {
+        return {id: ev.target.dataset.id}
+      }
+      return {}
+    })()
     try {
       clearBtn.disabled = true
-      await firebase.functions().httpsCallable('raid_active_clear')()
+      await firebase.functions().httpsCallable('raid_active_clear')(params)
     } catch (e) {}
     finally {
       clearBtn.disabled = false
@@ -883,11 +972,11 @@ class BattleRaids extends PolymerElement {
           const myPrizes = data.prizes[firebase.auth().getUid()]
             .map(prize => {
               if(ITEMS[prize]) {
-                return ITEMS[prize].label
+                return `<sprite-item item="${prize}"></sprite-item>${ITEMS[prize].label}`
               }
               return prize
             })
-            .join(', ')
+            .join('<br>')
           if (myPrizes.includes('Prize allocation failed')) {
             const claimButton = document.createElement('paper-button')
             claimButton.raised = true
@@ -898,7 +987,7 @@ class BattleRaids extends PolymerElement {
             this.$['match-prize'].innerHTML = ''
             this.$['match-prize'].appendChild(claimButton)
           } else {
-            this.$['match-prize'].innerHTML = `Prizes: <strong>${myPrizes}</strong>`
+            this.$['match-prize'].innerHTML = `<strong>You Won</strong><br>${myPrizes}`
           }
         } else {
           this.$['match-prize'].innerHTML = ''
@@ -952,6 +1041,8 @@ class BattleRaids extends PolymerElement {
     }
     this.$['raid-leave'].onclick = async () => {
       try {
+        const actually = confirm('Actually leave this raid')
+        if (!actually) return // Misclick
         this.$['raid-leave'].disabled = true
         await firebase.functions().httpsCallable('raid_select')({
           raidId,
@@ -1054,7 +1145,7 @@ class BattleRaids extends PolymerElement {
           id: data.id,
           bossId: data.boss,
           boss: Sprite.pkmn(data.boss),
-          title: Badge.toLabel(data.boss),
+          title: new Badge(data.boss).toLabel(),
           rating: data.rating,
         }
       }).sort((a, b) => {
@@ -1098,7 +1189,7 @@ class BattleRaids extends PolymerElement {
     // Subroutine
     const bossList = (arr) => {
       return arr.map(x => x.species)
-        .map(badgeId => Badge.toLabel(badgeId))
+        .map(badgeId => new Badge(badgeId).toLabel())
         .join(', ')
     }
 

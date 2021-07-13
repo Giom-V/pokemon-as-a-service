@@ -220,7 +220,7 @@ class MyPokedex extends PolymerElement {
     if (invalidList !== undefined) {
       invalidList.forEach(badge => {
         window.requestAnimationFrame(() => {
-          const selector = `#badge-${badge.replace('!', 'exc').replace('?', 'que')}`
+          const selector = `[id="badge-${badge.replace('!', 'exc').replace('?', 'que')}"]`
           try {
             this.$[`card`].querySelector(selector).classList.remove('invalid')
           } catch (e) { /* Probably a form that doesn't exist on page */ }
@@ -338,7 +338,7 @@ class MyPokedex extends PolymerElement {
             this.$['total-hoenn'].innerText = SHINY_HOENN
             this.$['total-sinnoh'].innerText = SHINY_SINNOH
             this.$['total-unova'].innerText = SHINY_UNOVA
-            this.$[`card`].querySelector(`#badge-${badge}.std img`).src =
+            this.$[`card`].querySelector(`[id="badge-${badge}"].std img`).src =
                 Sprite.pkmn(`potw-${id}-shiny`)
           })
         })
@@ -382,10 +382,10 @@ class MyPokedex extends PolymerElement {
           const id = badge.id.toString().padStart(3, '0')
           window.requestAnimationFrame(() => {
             const selector = badgeId.replace('!', 'exc').replace('?', 'que')
-            const cardImg = this.$[`card`].querySelector(`#badge-${selector}.std img`)
+            const cardImg = this.$[`card`].querySelector(`[id="badge-${selector}"].std img`)
             if (cardImg) {
               cardImg.src = Sprite.pkmn(`potw-${id}`)
-              this.$[`card`].querySelector(`#badge-${badgeId}`)
+              this.$[`card`].querySelector(`[id="badge-${badgeId}"]`)
                 .classList.remove('invalid')
             }
           })
@@ -456,7 +456,7 @@ class MyPokedex extends PolymerElement {
       </div>`
 
       window.requestAnimationFrame(() => {
-        this.$[`${region}-pokemon`].querySelector(`#badge-${badge} img`).alt = Pkmn.get(badge).species
+        this.$[`${region}-pokemon`].querySelector(`[id="badge-${badge}"] img`).alt = Pkmn.get(badge).species
       })
     }
     this.$[`${region}-pokemon`].innerHTML = regionBadgeHtml;
@@ -474,7 +474,7 @@ class MyPokedex extends PolymerElement {
 
       const badge = `potw-${id}`
       window.requestAnimationFrame(() => {
-        this.$[`unown-pokemon`].querySelector(`#badge-${badge} img`).alt = Pkmn.get(badge).species
+        this.$[`unown-pokemon`].querySelector(`[id="badge-${badge}"] img`).alt = Pkmn.get(badge).species
       })
     }
 

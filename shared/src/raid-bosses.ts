@@ -8,7 +8,7 @@ import { BadgeId, PokemonForm } from './pokemon/types'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: BadgeId[] = [
-  P.Hitmontop
+  P.Braviary
 ]
 
 export interface RaidBoss {
@@ -64,76 +64,82 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Pokemon(P.Bulbasaur, {var: 1}),
+    species: Pokemon(P.Bulbasaur, {var: 3}),
   }, {
-    species: Pokemon(P.Charmander, {var: 1})
+    species: Pokemon(P.Charmander, {var: 3})
   }, {
-    species: Pokemon(P.Squirtle, {var: 1})
+    species: Pokemon(P.Squirtle, {var: 3})
   }, {
-    species: Pokemon(P.Zigzagoon, {var: 2})
+    species: Pokemon(P.Pidgey, {var: 2})
   }, {
-    species: Pokemon(P.Poochyena, {var: 2})
+    species: Pokemon(P.Spearow, {var: 2})
   }, {
-    species: Pokemon(P.Omanyte, {var: 3})
-  } , {
-    species: Pokemon(P.Kabuto, {var: 3})
+    species: Pokemon(P.Lileep, {var: 3})
+  }, {
+    species: Pokemon(P.Anorith, {var: 3})
   }],
   /* 2-Star */
   [{
-    species: Pokemon(P.Ivysaur, {var: 1})
+    species: Pokemon(P.Ivysaur, {var: 3})
   }, {
-    species: Pokemon(P.Charmeleon, {var: 1})
+    species: Pokemon(P.Charmeleon, {var: 3})
   }, {
-    species: Pokemon(P.Wartortle, {var: 1})
+    species: Pokemon(P.Wartortle, {var: 3})
   }, {
-    species: Pokemon(P.Omanyte, {var: 3})
+    species: Pokemon(P.Lileep, {var: 3})
   }, {
-    species: Pokemon(P.Kabuto, {var: 3})
+    species: Pokemon(P.Anorith, {var: 3})
   }, {
-    species: Pokemon(P.Spinda, {var: 1, form: 'j'})
+    species: Pokemon(P.Spinda, {var: 1, form: 'k'})
+  }, {
+    species: Pokemon(P.Pidgeotto, {var: 2})
+  }, {
+    species: Pokemon(P.Spearow, {var: 2})
   }],
   /* 3-Star */
   [{
-    species: Pokemon(P.Venusaur, {var: 1})
+    species: Pokemon(P.Venusaur, {var: 3})
   }, {
-    species: Pokemon(P.Charizard, {var: 1})
+    species: Pokemon(P.Charizard, {var: 3})
   }, {
-    species: Pokemon(P.Blastoise, {var: 1})
+    species: Pokemon(P.Blastoise, {var: 3})
   }, {
-    species: Pokemon(P.Omastar, {var: 3})
+    species: Pokemon(P.Cradily, {var: 3})
   }, {
-    species: Pokemon(P.Kabutops, {var: 3})
+    species: Pokemon(P.Armaldo, {var: 3})
   }, {
-    species: Pokemon(P.Spinda, {var: 1, form: 'j'})
+    species: Pokemon(P.Spinda, {var: 1, form: 'k'})
   }],
   /* 4-Star */
   [{
-    species: Pokemon(P.Hitmontop, {var: 3}),
+    species: Pokemon(P.Braviary, {var: 1}),
     condition: {
       hints: [{
         completed: () => {
           const d = new Date()
-          return d.getDate() <= 20
+          return d.getDate() <= 4
         },
-        msg: "Fathers are busy now."
+        msg: "The eagles have returned to their nest."
       }]
     }
   }, {
-    species: Pokemon(P.Hitmonchan, {var: 3})
+    species: Pokemon(P.Dragonite, {var: 3})
   }, {
-    species: Pokemon(P.Hitmonlee, {var: 3})
+    species: Pokemon(P.Tyranitar, {var: 3})
   }, {
-    species: Pokemon(P.Nidoking, {var: 3})
+    species: Pokemon(P.Salamence, {var: 3})
+  }, {
+    species: Pokemon(P.Metagross, {var: 3})
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Deoxys, {var: 2})
+    species: Pokemon(P.Deoxys, {form: 'attack', var: 2})
   }, {
-    species: Pokemon(P.Articuno, {var: 3})
+    species: Pokemon(P.Entei, {var: 3})
   }, {
-    species: Pokemon(P.Zapdos, {var: 3})
+    species: Pokemon(P.Raikou, {var: 3})
   }, {
-    species: Pokemon(P.Moltres, {var: 3})
+    species: Pokemon(P.Suicune, {var: 3})
   }],
   /* 6-Star */
   [{
@@ -141,15 +147,15 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 7-Star */
   [{
-    species: Pokemon(P.Charmander, {var: 1}),
+    species: Pokemon(P.Squirtle, {var: 1}),
   }, {
-    species: Pokemon(P.Cyndaquil, {var: 1}),
+    species: Pokemon(P.Totodile, {var: 1}),
   }, {
-    species: Pokemon(P.Torchic, {var: 1}),
+    species: Pokemon(P.Mudkip, {var: 1}),
   }, {
-    species: Pokemon(P.Chimchar, {var: 1}),
+    species: Pokemon(P.Piplup, {var: 1}),
   }, {
-    species: Pokemon(P.Chingling, {var: 1}),
+    species: Pokemon(P.Budew, {var: 1}),
   }],
   /* 8-Star */
   [
@@ -167,60 +173,67 @@ export const standardBosses: RaidBoss[][] = [
 // 1-2*
 export const timeBoss: {'Day': RaidBoss[], 'Night': RaidBoss[]} = {
   'Day': [{
-    species: Pokemon(P.Roselia, {var: 2})
+    species: Pokemon(P.Glameow, {var: 2})
   }],
   'Night': [{
-    species: Pokemon(P.Sneasel, {var: 2})
+    species: Pokemon(P.Stunky, {var: 2})
   }]
 }
 
 // 3-4*
 export const forecastBoss: {[key in WeatherType]: RaidBoss[]} = {
   Cloudy: [{
-    species: Pokemon(P.Fearow, {var: 3})
+    species: Pokemon(P.Pinsir, {var: 3})
   }, {
-    species: Pokemon(P.Banette, {var: 2})
+    species: Pokemon(P.Heracross, {var: 3})
   }],
   'Diamond Dust': [{
-    species: Pokemon(P.Abomasnow, {var: 2}),
+    species: Pokemon(P.Jynx, {var: 3}),
   }, {
-    species: Pokemon(P.Mamoswine, {var: 2})
+    species: Pokemon(P.Delibird, {var: 2})
   }],
   Fog: [{
-    species: Pokemon(P.Drifblim, {var: 2})
+    species: Pokemon(P.Alakazam, {var: 3})
   }, {
-    species: Pokemon(P.Clefable, {var: 2})
+    species: Pokemon(P.Mr_Mime, {var: 2})
   }],
   'Heat Wave': [{
-    species: Pokemon(P.Ninetales, {var: 3})
+    species: Pokemon(P.Arcanine, {var: 3})
   }, {
-    species: Pokemon(P.Magmortar, {var: 2})
+    species: Pokemon(P.Jumpluff, {var: 1})
   }],
   Rain: [{
-    species: Pokemon(P.Poliwrath, {var: 3})
+    species: Pokemon(P.Tentacruel, {var: 3})
   }, {
-    species: Pokemon(P.Masquerain, {var: 2})
+    species: Pokemon(P.Pelipper, {var: 2})
   }],
   Sandstorm: [{
-    species: Pokemon(P.Sudowoodo, {var: 3})
+    species: Pokemon(P.Corsola, {var: 3})
   }, {
-    species: Pokemon(P.Golem, {var: 2})
+    species: Pokemon(P.Marowak, {var: 1})
   }],
   Snow: [{
-    species: Pokemon(P.Abomasnow, {var: 2}),
+    species: Pokemon(P.Jynx, {var: 3}),
   }, {
-    species: Pokemon(P.Mamoswine, {var: 2})
+    species: Pokemon(P.Delibird, {var: 2})
   }],
   Thunderstorm: [{
-    species: Pokemon(P.Luxray, {var: 2})
+    species: Pokemon(P.Plusle, {var: 3})
   }, {
-    species: Pokemon(P.Electivire, {var: 2})
+    species: Pokemon(P.Minun, {var: 3})
+  }, {
+    species: Pokemon(P.Electrode, {var: 2})
   }],
   Sunny: [{
-    species: Pokemon(P.Furret, {var: 3})
+    species: Pokemon(P.Persian, {var: 3})
   }, {
-    species: Pokemon(P.Jumpluff, {var: 2})
-  }]
+    species: Pokemon(P.Delcatty, {var: 2})
+  }],
+  Windy: [{
+    species: Pokemon(P.Alakazam, {var: 3})
+  }, {
+    species: Pokemon(P.Mr_Mime, {var: 2})
+  }],
 }
 
 // 2-4*

@@ -29,7 +29,7 @@ class Salamander {
     return this.db
   }
 
-  async runTransaction(updateFunction: (transaction: SalamanderTxn) => Promise<unknown>) {
+  async runTransaction(updateFunction: (transaction: SalamanderTxn) => Promise<any>) {
     return await this.db.runTransaction(async t => {
       return await updateFunction(new SalamanderTxn(t))
     })
@@ -61,8 +61,8 @@ class SalamanderCollection {
     return this
   }
 
-  orderBy(field: string) {
-    this.query = this.query.orderBy(field)
+  orderBy(field: string, order?: 'desc' | 'asc') {
+    this.query = this.query.orderBy(field, order || 'asc')
     return this
   }
 
@@ -72,7 +72,7 @@ class SalamanderCollection {
   }
 
   async get<T>() {
-    const snapshot = await this.collection.get()
+    const snapshot = await this.query.get()
     const clone = {...snapshot,
       docs: [] as SalamanderQuery<T>[],
       forEach: (callback: ForEach<T>) => {}
@@ -117,6 +117,11 @@ export class SalamanderRef {
     return new SalamanderSnapshot(doc)
   }
 
+  async delete(): Promise<SalamanderRef> {
+    await this.ref.delete()
+    return this
+  }
+
   async set<T>(data: T): Promise<unknown> {
     return await this.ref.set(data)
   }
@@ -126,7 +131,7 @@ export class SalamanderRef {
   }
 }
 
-class SalamanderTxn {
+export class SalamanderTxn {
   private txn: FirebaseFirestore.Transaction
 
   constructor(txn: FirebaseFirestore.Transaction) {
@@ -208,7 +213,7 @@ class SalamanderQuery<T> {
   }
 }
 
-class SalamanderSnapshot<T> {
+export class SalamanderSnapshot<T> {
   private snapshot: FirebaseFirestore.DocumentSnapshot<FirebaseFirestore.DocumentData>
 
   constructor(snapshot: FirebaseFirestore.DocumentSnapshot<FirebaseFirestore.DocumentData>) {
@@ -220,7 +225,7 @@ class SalamanderSnapshot<T> {
   }
 
   get exists() {
-    return this.exists
+    return this.snapshot.exists
   }
 
   get ref() {

@@ -559,14 +559,13 @@ exports.admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').onRun(a
   const archiveHiddenItem: {[id: string]: boolean} = {}
   const querySnapshot = await db.collection('users').get<Users.Doc>()
   let bytesSaved = 0
-
-  for (let i = 0; i < querySnapshot.docs.length; i++) {
-    // if (querySnapshot.docs[i].id !== 'veXJXuNwZ7RsUXV6tQqWjboQOy03') continue
-    const user = querySnapshot.docs[i].data()
+  
+  await forEveryUser(async (user, ref) => {
     const {hiddenItemsFound} = user
-    if (!hiddenItemsFound) continue
+    if (!hiddenItemsFound) return
     const hiddenItemsArchive = []
-    for (const hiddenItem of hiddenItemsFound) {
+    for (let i = hiddenItemsFound.length - 1; i >= 0; i--) {
+      const hiddenItem = hiddenItemsFound[i]
       if (!(hiddenItem in archiveHiddenItem)) {
         const hiddenItemDoc = await db.collection('hiddenItems').doc(hiddenItem).get<HiddenItemDoc>()
         if (hiddenItemDoc.exists) {
@@ -583,20 +582,19 @@ exports.admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').onRun(a
       // console.log(hiddenItem, 'Archive Decision', archiveHiddenItem[hiddenItem])
       if (archiveHiddenItem[hiddenItem]) {
         hiddenItemsArchive.push(hiddenItem)
-        hiddenItemsFound.splice(hiddenItemsFound.indexOf(hiddenItem), 1)
+        hiddenItemsFound.splice(i, 1)
       }
     }
 
     if (hiddenItemsArchive.length > 0) {
       await db.runTransaction(async (transaction) => {
-        const userDoc = await transaction.get<Users.Doc>(querySnapshot.docs[i].ref)
-        const adventureLog = await transaction.get<any>(userDoc.ref
+        const adventureLog = await transaction.get<any>(
+          ref._raw
           .collection('adventureLog')
           .doc('hiddenItemsFound'))
 
-        const userData = userDoc.data()
-        userData.hiddenItemsFound = hiddenItemsFound
-        await transaction.update(userDoc.ref, { hiddenItemsFound })
+        user.hiddenItemsFound = hiddenItemsFound
+        await transaction.update(ref._raw, { hiddenItemsFound })
         const createNewAdventureLog = !adventureLog.exists 
             || adventureLog.data().hiddenItemsFound.length === 0
         // Post into adventure log
@@ -616,7 +614,7 @@ exports.admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').onRun(a
       console.log(`Archived ${hiddenItemsArchive.length} items for ${user.ldap}@, saving ${bytes} B`)
       bytesSaved += bytes
     }
-  }
+  })
   const res = `Hidden Item cleanup finished for the week, saving a net ${bytesSaved} bytes`
   console.log(res)
   return res

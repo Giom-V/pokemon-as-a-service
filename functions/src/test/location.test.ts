@@ -1,4 +1,4 @@
-import { season, Location, Globe } from "../shared/locations-list";
+import { season, Location, Globe, WeatherType } from "../shared/locations-list";
 import test from "ava";
 import spacetime from 'spacetime'
 import { timeOfDay, isDusk } from "../location.utils";
@@ -40,4 +40,20 @@ test('Globe Timezones', t => {
   t.is(locationEast.date(), 1) // January 1st
   t.is(locationEast.hour(), 9) // 9:00am
   t.is(timeOfDay(locationEast), 'Day')
+})
+
+test('Weather percentage makes sense', t => {
+  const lteHundred = (weather: {[weather in WeatherType]?: number}) => {
+    const percentages = Object.values(weather)
+    const sum = percentages.reduce((acc, curr) => acc + curr)
+    return sum <= 1
+  }
+  const locations = Object.values(Globe)
+  for (const location of locations) {
+    const {weatherSpring, weatherSummer, weatherAutumn, weatherWinter} = location
+    t.true(lteHundred(weatherSpring), `${location.label} weatherSpring is too high`)
+    t.true(lteHundred(weatherSummer), `${location.label} weatherSummer is too high`)
+    t.true(lteHundred(weatherAutumn), `${location.label} weatherAutumn is too high`)
+    t.true(lteHundred(weatherWinter), `${location.label} weatherWinter is too high`)
+  }
 })

@@ -1,5 +1,5 @@
 import test from 'ava'
-import { Badge, MATCH_SIMPLE, MATCH_REQS } from '../badge2'
+import { Badge, MATCH_SIMPLE, MATCH_REQS, MATCH_FILTER } from '../badge2'
 import { BadgeId } from '../pokemon/types'
 
 const expected = {
@@ -166,7 +166,22 @@ test('Badge.match (count, reqs)', t => {
 
   for (const [i, badge, list] of expected) {
     const {count} = Badge.match(badge, list, MATCH_REQS)
-    t.log(badge, count, i)
-    t.is(count, i)
+    t.is(count, i, `Badge ${badge} does not match expected count of ${i}`)
+  }
+})
+
+test('Badge.match (count, filter)', t => {
+  const expected: [number, string, string[]][] = [
+    [1, 'potw-001-male', ['potw-001']],
+    [2, 'potw-001-shiny', ['potw-001', 'potw-001']],
+    [1, 'potw-001-var1', ['potw-001', 'potw-001-shiny']],
+    [2, 'potw-001-shiny-var0', ['potw-001', 'potw-001-shiny']],
+    [0, 'potw-001-shiny-var0', ['potw-002', 'potw-001-male']],
+    [0, 'potw-001', ['potw-002', 'potw-002-shiny']],
+  ]
+
+  for (const [i, badge, list] of expected) {
+    const {count} = Badge.match(badge, list, MATCH_FILTER)
+    t.is(count, i, `Badge ${badge} does not match expected count of ${i}`)
   }
 })

@@ -1,14 +1,25 @@
 import test from 'ava'
-import { UserDoc } from '../db-types'
+import { Users } from '../db-types'
 import { calculateNetWorth } from '../users.utils'
 
-const user: UserDoc = {
+const user: Users.Doc = {
   currentBadges: [],
   eggs: [],
   hiddenItemsFound: [],
   items: {},
   lastPokeball: 0,
   ldap: 'placeholder',
+  battleStadiumRecord: [0, 0, 0, 0],
+  location: 'US-MTV',
+  raidRecord: [0, 0, 0, 0],
+  settings: {
+    disableRealtime: false,
+    disableSyncTeams: false,
+    pokeindex: false,
+    union: false,
+    theme: 'default',
+  },
+  strikes: 0,
 }
 
 test('User wealth general', t => {

@@ -9,11 +9,12 @@
  */
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
+import { MATCH_GTS } from './shared/badge2';
 
 import './shared-styles.js';
-import {Badge} from './shared/badge';
+import {Badge} from './shared/badge2';
+import * as Badgex from './shared/badge'
 import {ITEMS} from './shared/items-list.js';
-import * as Sprite from './shared/sprites'
 
 class TradeCard extends PolymerElement {
   static get template() {
@@ -137,9 +138,9 @@ class TradeCard extends PolymerElement {
       composed: true,
       detail: {
         offeringId: this.entry.speciesId,
-        offeringLabel: Badge.toLabel(this.entry.speciesId),
+        offeringLabel: new Badge(this.entry.speciesId).toLabel(),
         seekingId: this.entry.lookingForId,
-        seekingLabel: Badge.toLabel(this.entry.lookingForId),
+        seekingLabel: new Badge(this.entry.lookingForId).toLabel(),
         lookingForItemId: this.entry.lookingForItem,
         lookingForItemlabel: ITEMS[this.entry.lookingForItem].label,
       }
@@ -148,8 +149,8 @@ class TradeCard extends PolymerElement {
 
   // Show how trade entry relates to your current party
   _openPokedexDialog() {
-    const speciesCount = Badge.countOfExactSpecies(this.currentBadges, this.entry.speciesId);
-    const offerCount = Badge.countOfExactSpecies(this.currentBadges, this.entry.lookingForId);
+    const speciesCount = Badge.match(this.entry.speciesId, this.currentBadges, MATCH_GTS).count;
+    const offerCount = Badge.match(this.entry.lookingForId, this.currentBadges, MATCH_GTS).count;
     document.getElementById('gts-stats').open();
     document.getElementById('gts-stats-text').innerHTML =
         `You have ${speciesCount.toLocaleString()} <strong>${this.entry.species}</strong>.<br>` +
@@ -173,7 +174,7 @@ class TradeCard extends PolymerElement {
   async _makeTransaction(tradeId) {
     const trade = this.entry;
     console.log("Going to trade away your", trade)
-    const set = Badge.setOfExactSpecies(this.currentBadges, trade.lookingForId)
+    const set = Badgex.Badge.setOfExactSpecies(this.currentBadges, trade.lookingForId)
     if (set.length > 0) {
       document.getElementById('gts-disambiguation-dialog').open()
       document.getElementById('gts-disambiguation-title').innerText = 'Choose a Pokémon'

@@ -1,4 +1,4 @@
-import { Badge, MATCH_REQS, Pokemon } from "./badge2";
+import { Badge, MATCH_FILTER, MATCH_REQS, Pokemon } from "./badge2";
 import { Location } from "./locations-list";
 import { datastore } from "./pokemon";
 import { BadgeId, PokemonDoc } from "./pokemon/types";
@@ -35,7 +35,7 @@ export interface Availability {
 const friendshipList: BadgeId[] = [
   P.Golbat, P.Chansey, P.Eevee, P.Pichu, P.Cleffa, P.Igglybuff, P.Togepi,
   P.Azurill, P.Budew, P.Chingling, P.Munchlax, P.Buneary, P.Riolu,
-  P.Swadloon,
+  P.Woobat, P.Swadloon,
 ]
 
 const friendshipPokemon: EvolutionMap = {
@@ -113,13 +113,16 @@ const friendshipPokemon: EvolutionMap = {
   [P.Munchlax]: {
     badge: P.Snorlax,
   },
+  [P.Woobat]: {
+    badge: P.Swoobat,
+  },
   [P.Swadloon]: {
     badge: P.Leavanny,
   },
 }
 
 export function getPokemonLevel(level) {
-  return Object.entries(datastore).filter(([key, value]) => {
+  return Object.entries(datastore).filter(([_, value]) => {
     if (value.levelAt <= level) {
       return true
     }
@@ -169,6 +172,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       P.Vulpix,
       P.Growlithe,
       P.Eevee,
+      P.Pansear,
     ],
     pokemon: {
       [P.Vulpix]: {
@@ -180,6 +184,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [P.Eevee]: {
         badge: P.Flareon
       },
+      [P.Pansear]: {
+        badge: P.Simisear,
+      },
     },
     usable: () => true,
     consumes: () => true,
@@ -190,6 +197,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       P.Weepinbell,
       P.Exeggcute,
       P.Nuzleaf,
+      P.Pansage,
     ],
     pokemon: {
       [P.Gloom]: {
@@ -203,6 +211,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [P.Nuzleaf]: {
         badge: P.Shiftry,
+      },
+      [P.Pansage]: {
+        badge: P.Simisage,
       }
     },
     usable: () => true,
@@ -231,6 +242,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       P.Staryu,
       P.Eevee,
       P.Lombre,
+      P.Panpour,
     ],
     pokemon: {
       [P.Poliwhirl]: {
@@ -247,6 +259,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [P.Lombre]: {
         badge: P.Ludicolo,
+      },
+      [P.Panpour]: {
+        badge: P.Simipour,
       }
     },
     usable: () => true,
@@ -361,16 +376,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
         badge: P.Gallade,
       }
     },
-    usable: (target) => {
-      const badge = new Badge(target)
-      if (badge.id === 361 && badge.gender === 'female') {
-        return true
-      }
-      if (badge.id === 281 && badge.gender === 'male') {
-        return true
-      }
-      return false
-    },
+    usable: () => true,
     consumes: () => true,
   },
   protein: {
@@ -931,7 +937,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   const {target, item, location, currentBadges, hours, items} = params
   const index = currentBadges.indexOf(target)
   const badge = new Badge(target)
-  const processedTargetBadge = {...badge}
+  const processedTargetBadge = new Badge(target)
   processedTargetBadge.shiny = false
   processedTargetBadge.variant = undefined
   const processedTarget = processedTargetBadge.toString()
@@ -943,10 +949,10 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   if (!availablity) {
     throw new Error(`Cannot use item ${item} on any target`)
   }
-  if (!Badge.match(simple, availablity.filter, MATCH_REQS).match) {
+  if (!Badge.match(target, availablity.filter, MATCH_FILTER).match) {
     throw new Error(`Cannot use item ${item} on target ${target}`)
   }
-  if (!availablity.usable(processedTarget as BadgeId, currentBadges, hours)) {
+  if (!availablity.usable(processedTarget, currentBadges, hours)) {
     throw new Error(`Cannot use item ${item} on target ${target} at this time`)
   }
 
@@ -992,10 +998,12 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   }
 
   let transform: EvolutionEntry;
-  if (typeof availablity.pokemon[simple] === 'object') {
-    transform = availablity.pokemon[simple] as EvolutionEntry
+  if (typeof availablity.pokemon[target] === 'object') {
+    transform = availablity.pokemon[target] as EvolutionEntry
   } else if (typeof availablity.pokemon[processedTarget] === 'object') {
     transform = availablity.pokemon[processedTarget] as EvolutionEntry
+  } else if (typeof availablity.pokemon[simple] === 'object') {
+    transform = availablity.pokemon[simple] as EvolutionEntry
   } else if (typeof availablity.pokemon[sansgender] === 'object') {
     transform = availablity.pokemon[sansgender] as EvolutionEntry
   } else if (typeof availablity.pokemon[simple] === 'function') {
@@ -1003,13 +1011,13 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     const evoFunction = availablity.pokemon[simple] as EvolutionEntryFunction
     transform = evoFunction(hours, Pkmn.get(target))
   } else {
-    throw new Error(`Item ${item} has no relationship to ${simple}`)
+    throw new Error(`Item ${item} has no relationship to ${simple} (${target}, ${processedTarget}), must match ${JSON.stringify(availablity.pokemon)}, got ${typeof availablity.pokemon[target]}`)
   }
   if (!transform?.badge) {
     throw new Error(`Item ${item} does nothing to ${simple}`)
   }
   if (transform.noop) {
-    throw new Error(`Item ${item} did nothin to ${simple}. Maybe try with other condition?`)
+    throw new Error(`Item ${item} did nothing to ${simple}. Maybe try with other conditions?`)
   }
 
   const transformBadge = new Badge(transform.badge)

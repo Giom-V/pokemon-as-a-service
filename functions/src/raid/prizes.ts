@@ -6,37 +6,44 @@ export const potentialPrizes: ItemId[][] = [
   ['pokeball'],
   /* 1-Star */
   [
-    ...Prizes.BALLS_C, ...Prizes.TREASURE, ...Prizes.RAIDS_1
+    ...Prizes.TYPE_RSE_BERRY,
+    ...Prizes.TRS_RB, ...Prizes.TRS_GS,
+    ...Prizes.BALLS_C, ...Prizes.BALLS_D,
+    ...Prizes.TREASURE, ...Prizes.RAIDS_1
   ],
   /* 2-Star */
   [
+    ...Prizes.TYPE_RSE_BERRY,
+    ...Prizes.TMS_RB, ...Prizes.TMS_GS,
     ...Prizes.TYPE_ITEMS_A, ...Prizes.TYPE_ITEMS_B, ...Prizes.TREASURE,
     ...Prizes.RAIDS_1
   ],
   /* 3-Star */
   [
     ...Prizes.TYPE_GSC_BERRY, ...Prizes.TYPE_GSC_BERRY_B, ...Prizes.TREASURE,
-    ...Prizes.TRS_RB, ...Prizes.RAIDS_2, ...Prizes.TYPE_ELEMENTAL_BERRY,
+    ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
+    ...Prizes.RAIDS_2, ...Prizes.TYPE_ELEMENTAL_BERRY,
     ...Prizes.TYPE_PINCH_BERRY,
   ],
   /* 4-Star */
   [
     ...Prizes.TYPE_GSC_HOLD, ...Prizes.TYPE_DPPT_HOLD,
-    ...Prizes.TYPE_GSC_BERRY_B, ...Prizes.TYPE_ELEMENTAL_BERRY,
     ...Prizes.TYPE_PINCH_BERRY,
-    ...Prizes.TRS_RB, ...Prizes.TRS_GS,
+    ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
     ...Prizes.RAIDS_2, ...Prizes.DPP_EVOS,
   ],
   /* 5-Star */
   [
-    ...Prizes.TYPE_RSE_BERRY,
-    ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
+    ...Prizes.TYPE_RSE_BERRY, ...Prizes.TYPE_ELEMENTAL_BERRY,
+    ...Prizes.TMS_RB, ...Prizes.TMS_GS, ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt,
     ...Prizes.RAIDS_2, ...Prizes.DPP_EVOS,
   ],
   /* 6-Star */
   [
-    ...Prizes.TYPE_GSC_BERRY_B,
+    ...Prizes.TYPE_GSC_BERRY_B, ...Prizes.TYPE_RSE_BERRY,
+    ...Prizes.TYPE_ELEMENTAL_BERRY,
     ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
+    ...Prizes.TMS_RB, ...Prizes.TMS_GS, ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt,
     ...Prizes.RAIDS_2, ...Prizes.DPP_EVOS,
   ],
   /* 7-Star */
@@ -44,14 +51,13 @@ export const potentialPrizes: ItemId[][] = [
     ...Prizes.TYPE_PINCH_BERRY, ...Prizes.TYPE_ELEMENTAL_BERRY,
     ...Prizes.TYPE_RSE_BERRY,
     ...Prizes.RAIDS_3, ...Prizes.DPP_EVOS,
-    'seaincense', 'laxincense', 'rockincense', 'luckincense',
-    'waveincense', 'fullincense', 'oddincense', 'roseincense',
-    ...Prizes.TYPE_TREASURE_BERRY,
+    ...Prizes.INCENSE,
   ],
   /* 8-Star */
   [
     ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_GSC_HOLD,
     ...Prizes.RAIDS_3, ...Prizes.DPP_EVOS,
+    ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
     ...Prizes.TYPE_TREASURE_BERRY,
   ],
 ]

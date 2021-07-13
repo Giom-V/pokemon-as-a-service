@@ -36,8 +36,9 @@ class PaginationContainer extends PolymerElement {
 
   set size(newSize) {
     this._size = newSize
+    this._max = Math.min(newSize, 10) // No more visible dots
     // Re-layout
-    this.set('sizeArray', Array(newSize).fill(0, 0, newSize))
+    this.set('sizeArray', Array(this._max).fill(0, 0, newSize))
   }
 
   _isCurrent(index, _) {
@@ -50,13 +51,13 @@ class PaginationContainer extends PolymerElement {
 
   backward() {
     this.current = Math.max(this.current - 1, 0)
-    this.set('sizeArray', Array(this._size).fill(this.current, 0, this._size))
+    this.set('sizeArray', Array(this._max).fill(this.current, 0, this._size))
     this.onPage(this.current) // Run listener
   }
 
   forward() {
     this.current = Math.min(this.current + 1, this._size - 1)
-    this.set('sizeArray', Array(this._size).fill(this.current, 0, this._size))
+    this.set('sizeArray', Array(this._max).fill(this.current, 0, this._size))
     this.onPage(this.current) // Run listener
   }
 

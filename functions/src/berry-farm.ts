@@ -1,15 +1,16 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { BerryPlot, UserDoc } from './db-types'
+import { BerryPlot, Users } from './db-types'
 import {Berry, ITEMS} from './shared/items-list'
 import { ItemId } from './shared/type-item'
 import { awardItem, hasItem } from './users.utils'
 import { SHINY_CHARM } from './shared/quests'
-import { Badge, IBadge } from './shared/badge'
+import { Badge } from './shared/badge2'
 import { randomItem } from './utils'
 import {getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, fertilizerMutation, getFertilizerPokemon} from './shared/farming'
+import { salamander } from './salamander'
 
-const db = admin.firestore()
+const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
 
 const SHINY_RATE = (hiddenItemsFound: string[]) => {
@@ -25,51 +26,49 @@ interface BerryEntry {
   fertilizer: ItemId
 }
 
-
-
 export function isMutationPossible(berries: BerryEntry[]): ItemId | boolean {
   const [l, c, r] = berries
   const pairings = [[l, c], [c, l], [c, r], [r, c]]
   for (const pairing of pairings) {
-    // if (pairing[0].item === 'iapapa' && pairing[1].item === 'mago') {
-    //   return 'pomeg'
-    // }
+    if (pairing[0].item === 'iapapa' && pairing[1].item === 'mago') {
+      return 'pomeg'
+    }
     if (pairing[0].item === 'chesto' && pairing[1].item === 'persim') {
       return 'kelpsy'
     }
-    // if (pairing[0].item === 'oran' && pairing[1].item === 'pecha') {
-    //   return 'qualot'
-    // }
-    // if (pairing[0].item === 'aspear' && pairing[1].item === 'leppa') {
-    //   return 'hondew'
-    // }
-    // if (pairing[0].item === 'aguav' && pairing[1].item === 'figy') {
-    //   return 'grepa'
-    // }
-    // if (pairing[0].item === 'lum' && pairing[1].item === 'sitrus') {
-    //   return 'tamato'
-    // }
-    // if (pairing[0].item === 'hondew' && pairing[1].item === 'yache') {
-    //   return 'liechi'
-    // }
-    // if (pairing[0].item === 'qualot' && pairing[1].item === 'tanga') {
-    //   return 'ganlon'
-    // }
-    // if (pairing[0].item === 'grepa' && pairing[1].item === 'roseli') {
-    //   return 'salac'
-    // }
+    if (pairing[0].item === 'oran' && pairing[1].item === 'pecha') {
+      return 'qualot'
+    }
+    if (pairing[0].item === 'aspear' && pairing[1].item === 'leppa') {
+      return 'hondew'
+    }
+    if (pairing[0].item === 'aguav' && pairing[1].item === 'figy') {
+      return 'grepa'
+    }
+    if (pairing[0].item === 'lum' && pairing[1].item === 'sitrus') {
+      return 'tamato'
+    }
+    if (pairing[0].item === 'hondew' && pairing[1].item === 'yache') {
+      return 'liechi'
+    }
+    if (pairing[0].item === 'qualot' && pairing[1].item === 'tanga') {
+      return 'ganlon'
+    }
+    if (pairing[0].item === 'grepa' && pairing[1].item === 'roseli') {
+      return 'salac'
+    }
     if (pairing[0].item === 'pomeg' && pairing[1].item === 'kasib') {
       return 'petaya'
     }
     if (pairing[0].item === 'kelpsy' && pairing[1].item === 'wacan') {
       return 'apicot'
     }
-    // if (pairing[0].item === 'ganlon' && pairing[1].item === 'liechi') {
-    //   return 'kee'
-    // }
-    // if (pairing[0].item === 'salac' && pairing[1].item === 'petaya') {
-    //   return 'maranga'
-    // }
+    if (pairing[0].item === 'ganlon' && pairing[1].item === 'liechi') {
+      return 'kee'
+    }
+    if (pairing[0].item === 'salac' && pairing[1].item === 'petaya') {
+      return 'maranga'
+    }
   }
 
   // No mutation possible
@@ -97,9 +96,9 @@ const weeds: ItemId[] = [
 export const berry_plot = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
   const plots = await db.runTransaction(async t => {
-    const userDoc = await t.get(db.collection('users').doc(userId))
+    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     // TODO: Check user precondition
-    const user = userDoc.data() as UserDoc
+    const user = userDoc.data()
     const cost = getNextPlotCost(user.berryPlots)
     if (!hasItem(user, 'pokeball', cost)) {
       throw new functions.https.HttpsError('failed-precondition',
@@ -136,8 +135,8 @@ export const berry_plant = functions.https.onCall(async (data: BerryPlantParams,
       `Index ${data.index} is invalid`)
   }
   const args = await db.runTransaction(async t => {
-    const userDoc = await t.get(db.collection('users').doc(userId))
-    const user = userDoc.data() as UserDoc
+    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const user = userDoc.data()
     const {items} = user
     const plots = getTotalPlots(user.berryPlots)
     if (!user.berryPlanted) {
@@ -178,8 +177,8 @@ interface BerryHarvestParams {
 export const berry_harvest = functions.https.onCall(async (data: BerryHarvestParams, context) => {
   const userId = context.auth.uid
   const args = await db.runTransaction(async t => {
-    const userDoc = await t.get(db.collection('users').doc(userId))
-    const user = userDoc.data() as UserDoc
+    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const user = userDoc.data()
     const {berryPlanted, currentBadges} = user
     if (isEmptyPlot(berryPlanted[data.index])) {
       throw new functions.https.HttpsError('failed-precondition', `No berry plot at index ${data.index}`)
@@ -219,7 +218,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
           badge.shiny = true
           console.log('Is shiny', badge)
         }
-        currentBadges.push(Badge.toString(badge))
+        currentBadges.push(new Badge(badge).toString())
       }
     }
     // Update bag
@@ -243,7 +242,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
     // TODO AdventureLog update
 
     return {
-      badge: badge ? Badge.toString(badge) : undefined,
+      badge: badge ? new Badge(badge).toString() : undefined,
       berryYield,
       berry,
       weed,
@@ -266,23 +265,28 @@ export const berry_fertilize = functions.https.onCall(async (data: BerryFertiliz
     return data.fertilizer
   })()
   const args = await db.runTransaction(async t => {
-    const userDoc = await t.get(db.collection('users').doc(userId))
-    const user = userDoc.data() as UserDoc
+    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const user = userDoc.data()
     const {berryPlanted, items} = user
     if (!ITEMS[fertilizer]?.label) {
-      throw new functions.https.HttpsError('failed-precondition', `Cannot use fertilizer ${fertilizer}`)
+      throw new functions.https.HttpsError('failed-precondition',
+        `Cannot use fertilizer ${fertilizer}`)
     }
     if (ITEMS[fertilizer].category !== 'fertilizer') {
-      throw new functions.https.HttpsError('failed-precondition', `Is not a fertilizer ${fertilizer}`)
+      throw new functions.https.HttpsError('failed-precondition',
+        `Is not a fertilizer ${fertilizer}`)
     }
     if (!hasItem(user, fertilizer)) {
-      throw new functions.https.HttpsError('failed-precondition', `Do not have ${fertilizer}`)
+      throw new functions.https.HttpsError('failed-precondition',
+        `Do not have ${fertilizer}`)
     }
     if (isEmptyPlot(berryPlanted[data.index])) {
-      throw new functions.https.HttpsError('failed-precondition', 'Cannot put fertilizer in an empty plot')
+      throw new functions.https.HttpsError('failed-precondition',
+        'Cannot put fertilizer in an empty plot')
     }
     if (berryPlanted[data.index].fertilizer) {
-      throw new functions.https.HttpsError('failed-precondition', 'There is already fertilizer in this plot.')
+      throw new functions.https.HttpsError('failed-precondition',
+        'There is already fertilizer in this plot.')
     }
     items[fertilizer]--
     berryPlanted[data.index].fertilizer = fertilizer

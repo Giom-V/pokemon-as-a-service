@@ -12,6 +12,10 @@ export const BALLS_C: ItemId[] = [
   'greatball', 'ultraball'
 ]
 
+export const BALLS_D: ItemId[] = [
+  'quickball', 'duskball', 'repeatball',
+]
+
 export const TYPE_ITEMS_A: ItemId[] = [
   'blackbelt', 'blackglasses', 'dragonfang', 'hardstone', 'miracleseed',
   'mysticwater', 'nevermeltice', 'softsand', 'silkscarf', 'silverpowder'
@@ -134,6 +138,11 @@ export const DPP_EVOS: ItemId[] = [
   'reapercloth', 'tm-Rollout', 'tr-Mimic', 'tm-Double Hit', 'tm-Ancient Power',
   'razorclaw', 'razorfang', 'duskstone', 'shinystone', 'ovalstone', 'electirizer',
   'protector', 'dubiousdisc', 'magmarizer', 'dawnstone',
+]
+
+export const INCENSE: ItemId[] = [
+  'seaincense', 'laxincense', 'rockincense', 'luckincense',
+  'waveincense', 'fullincense', 'oddincense', 'roseincense',
 ]
 
 function winTier(tier: number) {

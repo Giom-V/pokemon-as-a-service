@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { ItemEntry } from './items'
 import { Badge, pokemonForms } from './shared/badge'
-import { Notification, UserDoc } from './db-types';
+import { Notification, UserDoc, Users } from './db-types';
 import { randomItem } from './utils';
 import * as Pkmn from './shared/pokemon'
 import { tradeEvolutionsMap, ItemBasedFunction, trainerVerify, swap } from './gts.utils';
@@ -307,7 +307,7 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
       }
 
       if (heldItem) {
-        if (!hasItem(user, heldItem)) {
+        if (!hasItem(user as Users.Doc, heldItem)) {
           throw new functions.https.HttpsError('invalid-argument', `User does not have item ${heldItem}`)
         }
       }
@@ -425,7 +425,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
       // Grant you a badge, remove the previous one
       try {
-        trainerVerify(merchant, lookingForId, lookingForItem) // May throw if not valid
+        trainerVerify(merchant as Users.Doc, lookingForId, lookingForItem) // May throw if not valid
       } catch (e) {
         throw new functions.https.HttpsError('failed-precondition',
           'Merchant does not have this Pokémon')
@@ -437,7 +437,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       const sellerDoc = await transaction.get(sellerRef)
       const seller = sellerDoc.data() as UserDoc
       try {
-        trainerVerify(seller, speciesId, heldItem)
+        trainerVerify(seller as Users.Doc, speciesId, heldItem)
       } catch(e) {
         // Update database
         await transaction.update(gtsRef, {
@@ -453,8 +453,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       let merchantTradeNotes, sellerTradeNotes
       try {
         // Send `speciesId` from `seller` to `merchant`
-        merchantTradeNotes = swap(seller, merchant, merchantDoc.id, speciesId, heldItem)
-        sellerTradeNotes = swap(merchant, seller, sellerDoc.id, lookingForId, lookingForItem)
+        merchantTradeNotes = swap(seller as Users.Doc, merchant as Users.Doc, merchantDoc.id, speciesId, heldItem)
+        sellerTradeNotes = swap(merchant as Users.Doc, seller as Users.Doc, sellerDoc.id, lookingForId, lookingForItem)
       } catch (e) {
         throw new functions.https.HttpsError('failed-precondition', `Swap error ${e}`)
       }
@@ -495,6 +495,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       await transaction.update(merchantRef, {
         currentBadges: merchant.currentBadges,
         items: merchant.items,
+        gtsTraded: FieldValue.increment(1),
       })
 
       // Perform transactions to update the database
@@ -502,6 +503,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       await transaction.update(sellerRef, {
         currentBadges: seller.currentBadges,
         items: seller.items,
+        gtsTraded: FieldValue.increment(1),
       })
 
       // Update the GTS entry to mark as completed
@@ -629,6 +631,11 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
   const {tradeId} = data
   console.log(tradeId, userId)
 
+  if (!tradeId) {
+    throw new functions.https.HttpsError('failed-precondition',
+      'There is no trade selected')
+  }
+
   const gtsDoc = await db.collection('gts').doc(tradeId).get()
   if (!gtsDoc.exists) {
     throw new functions.https.HttpsError('not-found', 'Trade ID not found');
@@ -636,18 +643,24 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
 
   const {user, heldItem} = gtsDoc.data();
   if (user !== userId && gtsDoc.data().userId !== userId) {
-    throw new functions.https.HttpsError('permission-denied', 'Cannot cancel this GTS listing');
+    throw new functions.https.HttpsError('permission-denied',
+      'Cannot cancel this GTS listing');
   }
 
   const tradeIdRef = db.collection('gts').doc(tradeId)
 
-  await db.runTransaction(async transaction => {
-    await transaction.delete(tradeIdRef)
-  })
+  try {
+    await db.runTransaction(async transaction => {
+      await transaction.delete(tradeIdRef)
+    })
 
-  await cacheRemove(tradeId)
-  return {
-    html: 'Trade removed'
+    await cacheRemove(tradeId)
+    return {
+      html: 'Trade removed'
+    }
+  } catch (e) {
+    throw new functions.https.HttpsError('cancelled',
+      `Cannot remove trade from DB: ${e}`)
   }
 });
 

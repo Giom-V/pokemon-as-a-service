@@ -14,6 +14,7 @@ export interface IBadge {
  */
 export const MATCH_SIMPLE: MatchOps = {
   exactOnly: false,
+  overMatch: false,
   ignoreForm: true,
   ignoreGender: true,
   ignoreShiny: true,
@@ -25,6 +26,7 @@ export const MATCH_SIMPLE: MatchOps = {
  */
 export const MATCH_EXACT: MatchOps = {
   exactOnly: true,
+  overMatch: false,
   ignoreForm: false,
   ignoreGender: false,
   ignoreShiny: false,
@@ -36,6 +38,7 @@ export const MATCH_EXACT: MatchOps = {
  */
 export const MATCH_REQS: MatchOps = {
   exactOnly: false,
+  overMatch: false,
   ignoreForm: false,
   ignoreGender: false,
   ignoreShiny: false,
@@ -47,6 +50,22 @@ export const MATCH_REQS: MatchOps = {
  */
 export const MATCH_GTS: MatchOps = {
   exactOnly: false,
+  overMatch: false,
+  ignoreForm: false,
+  ignoreGender: false,
+  ignoreShiny: false,
+  ignoreVariant: false,
+}
+
+/**
+ * Match a Pokemon in a filter list, such as for using candy on a Pokemon
+ * with a specific expected gender. Alternatively, may be used to evolve
+ * a Pokemon with a form that does not strictly appear in the Pokemon
+ * datastore.
+ */
+export const MATCH_FILTER: MatchOps = {
+  exactOnly: false,
+  overMatch: true,
   ignoreForm: false,
   ignoreGender: false,
   ignoreShiny: false,
@@ -61,6 +80,12 @@ export interface MatchOps {
    * Matches strings exactly.
    */
   exactOnly: boolean
+  /**
+   * Matches target if it meets at least all the requirements of the array.
+   * `potw-412-plant-male` would match `potw-412`, `potw-412-plant`,
+   * and `potw-412-male`.
+   */
+  overMatch: boolean
   /**
    * Ignores gender value.
    */
@@ -292,6 +317,26 @@ export class Badge implements IBadge {
         match = true
         return
       } else if (opts.exactOnly && badgeId !== searchId) {
+        return
+      }
+
+      if (opts.overMatch) {
+        if (badge.form && badge.form !== searchBadge.form) {
+          return
+        }
+        if (badge.gender && badge.gender !== searchBadge.gender) {
+          return
+        }
+        if (badge.shiny && badge.shiny !== searchBadge.shiny) {
+          return
+        }
+        if (badge.variant && badge.variant !== searchBadge.variant) {
+          return
+        }
+
+        if (index === -1) index = i
+        count++
+        match = true
         return
       }
 

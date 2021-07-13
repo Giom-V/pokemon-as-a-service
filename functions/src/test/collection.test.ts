@@ -5,19 +5,26 @@ import { Globe, Location } from '../shared/locations-list'
 import { CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../shared/quests'
 import { BadgeId } from '../shared/pokemon/types'
 import * as P from '../shared/type-pokemon'
-import { Pokemon } from '../shared/badge'
+import { Pokemon } from '../shared/badge2'
 
-const defaultValues = {
+const defaultValues: Users.Doc = {
   location: 'US-MTV',
   settings: {
     pokeindex: false,
     union: false,
     disableRealtime: false,
     disableSyncTeams: false,
+    theme: 'default',
   },
   strikes: 0,
   battleStadiumRecord: [0, 0, 0, 0],
   raidRecord: [0, 0, 0, 0],
+  currentBadges: [],
+  eggs: [],
+  hiddenItemsFound: [],
+  items: {},
+  lastPokeball: 0,
+  ldap: 'nobody',
 }
 
 test('Gatekeeping Sinnoh', t => {
