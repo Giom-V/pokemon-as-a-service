@@ -538,16 +538,14 @@ const adminForbesCronRuntime = {
 exports.admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
     .pubsub.schedule('0 0 * * 3').onRun(async() => {
   
-  const querySnapshot = await db.collection('users').get<Users.Doc>()
   let priceList = []
-
-  for (let i = 0; i < querySnapshot.docs.length; i++) {
-    const user = querySnapshot.docs[i].data()
+  await forEveryUser((user, ref) => {
     const {ldap, items} = user
-    if (!items) continue
+    if (!items) return
     const netWorth = calculateNetWorth(user)
-    priceList.push({ldap, netWorth, id: querySnapshot.docs[i].id})
-  }
+    priceList.push({ldap, netWorth, id: ref.id})
+  })
+
   // Sort to get the wealthiest
   const sortedList = priceList.sort((a, b) => {
     return b.netWorth - a.netWorth
