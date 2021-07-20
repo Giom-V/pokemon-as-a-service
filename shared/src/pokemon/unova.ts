@@ -563,7 +563,10 @@ export const unova: PokemonData = {/*
       'Defog', 'Rain Dance', 'Knock Off', 'Flatter', 'Reflect', 
       'Light Screen', 'Safeguard', 'Embargo', 'Charm', 'Trick Room', 
       'Tailwind', 'Endeavor', 'Telekinesis', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Energy Ball', 'Supersonic'],
+    ],
   },
   'potw-528': {
     species: 'Swoobat', type1: 'Psychic', type2: 'Flying',
@@ -580,7 +583,10 @@ export const unova: PokemonData = {/*
       'Flatter', 'Reflect', 'Light Screen', 'Safeguard', 'Embargo', 
       'Charm', 'Trick Room', 'Tailwind', 'Endeavor', 'Telekinesis', 
       
-    ]
+    ],
+    novelMoves: [[],
+      ['Energy Ball', 'Supersonic']
+    ],
   },
   'potw-529': {
     species: 'Drilbur', type1: 'Ground',
@@ -595,7 +601,10 @@ export const unova: PokemonData = {/*
       'Facade', 'Aerial Ace', 'Rock Slide', 'Shadow Claw', 'Bulldoze', 
       'Secret Power', 'Protect', 'Swagger', 'Swords Dance', 'Mud Sport', 
       'Iron Defense', 'Sandstorm', 'Hone Claws', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Rock Tomb', 'Hone Claws'],
+    ],
   },
   'potw-530': {
     species: 'Excadrill', type1: 'Ground', type2: 'Steel',
@@ -610,7 +619,10 @@ export const unova: PokemonData = {/*
       'Bulldoze', 'Giga Impact', 'Secret Power', 'Protect', 'Swagger', 
       'Swords Dance', 'Mud Sport', 'Iron Defense', 'Sandstorm', 'Hone Claws', 
       
-    ]
+    ],
+    novelMoves: [[],
+      ['Rock Slide', 'Hone Claws'],
+    ],
   },
   'potw-531': {
     species: 'Audino', type1: 'Normal',
@@ -627,7 +639,10 @@ export const unova: PokemonData = {/*
       'Protect', 'Swagger', 'Thunder Wave', 'Calm Mind', 'Sunny Day', 
       'Rain Dance', 'Knock Off', 'Reflect', 'Light Screen', 'Safeguard', 
       'Trick Room', 'Wish', 'Work Up', 'Telekinesis', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Double-Edge', 'Wild Charge', 'Wish']
+    ],
   },
   'potw-532': {
     species: 'Timburr', type1: 'Fighting',
@@ -1109,7 +1124,7 @@ export const unova: PokemonData = {/*
   'potw-559': {
     species: 'Scraggy', type1: 'Dark', type2: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
-    eggBase: 'FIXME', eggGroup: ['Field', 'Dragon'],
+    eggBase: 'potw-559', eggGroup: ['Field', 'Dragon'],
     levelAt: 39, levelTo: 'potw-560',
     pokedex: `Its skin has a rubbery elasticity, so it can reduce damage by defensively pulling its skin up to its neck.`,
     hp: 50, attack: 75, defense: 70, spAttack: 35, spDefense: 70, speed: 48,
@@ -1121,12 +1136,15 @@ export const unova: PokemonData = {/*
       'Protect', 'Swagger', 'Bulk Up', 'Dragon Dance', 'Iron Defense', 
       'Sunny Day', 'Rain Dance', 'Knock Off', 'Fake Out', 'Quick Guard', 
       'Work Up', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Chip Away', 'Dragon Dance'],
+    ],
   },
   'potw-560': {
     species: 'Scrafty', type1: 'Dark', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
-    eggBase: 'FIXME', eggGroup: ['Field', 'Dragon'],
+    eggBase: 'potw-559', eggGroup: ['Field', 'Dragon'],
     pokedex: `Groups of them beat up anything that enters their territory. Each can spit acidic liquid from its mouth.`,
     hp: 65, attack: 90, defense: 115, spAttack: 45, spDefense: 115, speed: 58,
     move: ['Crunch', 'High Jump Kick'],
@@ -1137,7 +1155,10 @@ export const unova: PokemonData = {/*
       'Dark Pulse', 'Secret Power', 'Protect', 'Swagger', 'Bulk Up', 
       'Dragon Dance', 'Iron Defense', 'Sunny Day', 'Rain Dance', 'Knock Off', 
       'Fake Out', 'Quick Guard', 'Work Up', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Head Smash', 'Dragon Dance']
+    ],
   },
   'potw-561': {
     species: 'Sigilyph', type1: 'Psychic', type2: 'Flying',
@@ -1154,7 +1175,10 @@ export const unova: PokemonData = {/*
       'Thunder Wave', 'Hypnosis', 'Calm Mind', 'Defog', 'Rain Dance', 
       'Reflect', 'Light Screen', 'Safeguard', 'Trick Room', 'Tailwind', 
       'Magic Room', 'Telekinesis', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Sky Attack', 'Synchronoise', 'Shadow Ball', 'Telekinesis'],
+    ],
   },
   'potw-562': {
     species: 'Yamask', type1: 'Ghost',
@@ -1268,7 +1292,10 @@ export const unova: PokemonData = {/*
       'Rock Blast', 'Dark Pulse', 'Secret Power', 'Protect', 'Swagger', 
       'Self-Destruct', 'Mud Sport', 'Sunny Day', 'Rain Dance', 'Haze', 
       'Autotomize', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Rock Blast', 'Amnesia'],
+    ],
   },
   'potw-569': {
     species: 'Garbodor', type1: 'Poison',
@@ -1283,7 +1310,10 @@ export const unova: PokemonData = {/*
       'Dark Pulse', 'Secret Power', 'Protect', 'Swagger', 'Self-Destruct', 
       'Mud Sport', 'Sunny Day', 'Rain Dance', 'Haze', 'Rock Polish', 
       'Autotomize', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Rock Blast', 'Amnesia'],
+    ],
   },/*
   'potw-570': {
     species: 'Zorua', type1: 'Dark',
@@ -1363,7 +1393,10 @@ export const unova: PokemonData = {/*
       'Tickle', 'Fake Tears', 'Rain Dance', 'Flatter', 'Reflect', 
       'Light Screen', 'Safeguard', 'Embargo', 'Charm', 'Trick Room', 
       'Magic Room', 'Telekinesis', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Dark Pulse', 'Magic Room']
+    ],
   },
   'potw-575': {
     species: 'Gothorita', type1: 'Psychic',
@@ -1380,7 +1413,10 @@ export const unova: PokemonData = {/*
       'Tickle', 'Fake Tears', 'Rain Dance', 'Flatter', 'Reflect', 
       'Light Screen', 'Safeguard', 'Embargo', 'Charm', 'Trick Room', 
       'Magic Room', 'Telekinesis', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Psyshock', 'Dark Pulse', 'Magic Room']
+    ],
   },
   'potw-576': {
     species: 'Gothitelle', type1: 'Psychic',
@@ -1396,7 +1432,10 @@ export const unova: PokemonData = {/*
       'Thunder Wave', 'Calm Mind', 'Tickle', 'Fake Tears', 'Rain Dance', 
       'Flatter', 'Reflect', 'Light Screen', 'Safeguard', 'Embargo', 
       'Charm', 'Trick Room', 'Magic Room', 'Telekinesis', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Psyshock', 'Dark Pulse', 'Magic Room']
+    ],
   },
   'potw-577': {
     species: 'Solosis', type1: 'Psychic',
@@ -1852,7 +1891,10 @@ export const unova: PokemonData = {/*
       'Calm Mind', 'Rain Dance', 'Nasty Plot', 'Reflect', 'Light Screen', 
       'Safeguard', 'Embargo', 'Power Swap', 'Guard Swap', 'Trick Room', 
       'Power Split', 'Guard Split', 'Wonder Room', 'Telekinesis', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Dark Pulse', 'Wonder Room'],
+    ],
   },
   'potw-606': {
     species: 'Beheeyem', type1: 'Psychic',
@@ -1869,7 +1911,10 @@ export const unova: PokemonData = {/*
       'Reflect', 'Light Screen', 'Safeguard', 'Embargo', 'Power Swap', 
       'Guard Swap', 'Trick Room', 'Power Split', 'Guard Split', 'Wonder Room', 
       'Telekinesis', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Dark Pulse', 'Wonder Room'],
+    ],
   },
   'potw-607': {
     species: 'Litwick', type1: 'Ghost', type2: 'Fire',

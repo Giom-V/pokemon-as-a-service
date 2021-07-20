@@ -20,138 +20,186 @@ export interface RaidBoss {
 export const regionBoss: {[key in RegionType]: {[rating: number]: RaidBoss[]}} = {
   'North America': {
     1: [{
-      species: Pokemon(P.Solrock, {var: 3})
+      species: Pokemon(P.Tauros, {var: 1})
     }, {
-      species: Pokemon(P.Lunatone, {var: 3})
+      species: Pokemon(P.Skarmory, {var: 2})
+    }, {
+      species: Pokemon(P.Elgyem, {var: 1})
     }],
     2: [{
-      species: Pokemon(P.Solrock, {var: 3})
+      species: Pokemon(P.Tauros, {var: 1})
     }, {
-      species: Pokemon(P.Lunatone, {var: 3})
+      species: Pokemon(P.Skarmory, {var: 2})
+    }, {
+      species: Pokemon(P.Elgyem, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Solrock, {var: 3})
+      species: Pokemon(P.Tauros, {var: 1})
     }, {
-      species: Pokemon(P.Lunatone, {var: 3})
+      species: Pokemon(P.Skarmory, {var: 2})
+    }, {
+      species: Pokemon(P.Beheeyem, {var: 1})
     }]
   },
   'South America': {
     1: [{
-      species: Pokemon(P.Muk, {var: 2})
+      species: Pokemon(P.Eevee, {var: 1})
     }, {
-      species: Pokemon(P.Dragonair, {var: 1})
+      species: Pokemon(P.Aipom, {var: 2})
+    }, {
+      species: Pokemon(P.Trubbish, {var: 1})
     }],
     2: [{
-      species: Pokemon(P.Muk, {var: 2})
+      species: Pokemon(P.Leafeon, {var: 1})
     }, {
-      species: Pokemon(P.Dragonair, {var: 1})
+      species: Pokemon(P.Aipom, {var: 2})
+    }, {
+      species: Pokemon(P.Trubbish, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Muk, {var: 2})
+      species: Pokemon(P.Leafeon, {var: 1})
     }, {
-      species: Pokemon(P.Dragonair, {var: 1})
+      species: Pokemon(P.Ambipom, {var: 2})
+    }, {
+      species: Pokemon(P.Garbodor, {var: 1})
     }]
   },
   'North Europe': {
     1: [{
-      species: Pokemon(P.Granbull, {var: 2})
+      species: Pokemon(P.Eevee, {var: 1})
     }, {
-      species: Pokemon(P.Delcatty, {var: 2})
+      species: Pokemon(P.Sandshrew, {var: 2})
+    }, {
+      species: Pokemon(P.Gothita, {var: 1})
     }],
     2: [{
-      species: Pokemon(P.Granbull, {var: 2})
+      species: Pokemon(P.Jolteon, {var: 1})
     }, {
-      species: Pokemon(P.Delcatty, {var: 2})
+      species: Pokemon(P.Sandslash, {var: 2})
+    }, {
+      species: Pokemon(P.Gothorita, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Granbull, {var: 2})
+      species: Pokemon(P.Jolteon, {var: 1})
     }, {
-      species: Pokemon(P.Delcatty, {var: 2})
+      species: Pokemon(P.Sandslash, {var: 2})
+    }, {
+      species: Pokemon(P.Gothitelle, {var: 1})
     }]
   },
   'Mediterranean': {
     1: [{
-      species: Pokemon(P.Glalie, {var: 1})
+      species: Pokemon(P.Eevee, {var: 1})
     }, {
-      species: Pokemon(P.Froslass, {var: 1})
+      species: Pokemon(P.Wooper, {var: 2})
+    }, {
+      species: Pokemon(P.Audino, {var: 1})
     }],
     2: [{
-      species: Pokemon(P.Glalie, {var: 1})
+      species: Pokemon(P.Vaporeon, {var: 1})
     }, {
-      species: Pokemon(P.Froslass, {var: 1})
+      species: Pokemon(P.Quagsire, {var: 2})
+    }, {
+      species: Pokemon(P.Audino, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Glalie, {var: 1})
+      species: Pokemon(P.Vaporeon, {var: 1})
     }, {
-      species: Pokemon(P.Froslass, {var: 1})
+      species: Pokemon(P.Quagsire, {var: 2})
+    }, {
+      species: Pokemon(P.Audino, {var: 1})
     }]
   },
   'Africa / Middle East': {
     1: [{
-      species: Pokemon(P.Shelgon, {var: 2})
+      species: Pokemon(P.Eevee, {var: 1})
     }, {
-      species: Pokemon(P.Dugtrio, {var: 2})
+      species: Pokemon(P.Absol, {var: 2})
+    }, {
+      species: Pokemon(P.Woobat, {var: 1})
     }],
     2: [{
-      species: Pokemon(P.Shelgon, {var: 2})
+      species: Pokemon(P.Umbreon, {var: 1})
     }, {
-      species: Pokemon(P.Dugtrio, {var: 2})
+      species: Pokemon(P.Absol, {var: 2})
+    }, {
+      species: Pokemon(P.Woobat, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Shelgon, {var: 2})
+      species: Pokemon(P.Umbreon, {var: 1})
     }, {
-      species: Pokemon(P.Dugtrio, {var: 2})
+      species: Pokemon(P.Absol, {var: 2})
+    }, {
+      species: Pokemon(P.Swoobat, {var: 1})
     }]
   },
   'Asia': {
     1: [{
-      species: Pokemon(P.Wigglytuff, {var: 2})
+      species: Pokemon(P.Eevee, {var: 1})
     }, {
-      species: Pokemon(P.Linoone, {var: 1})
+      species: Pokemon(P.Yanma, {var: 2})
+    }, {
+      species: Pokemon(P.Scraggy, {var: 1})
     }],
     2: [{
-      species: Pokemon(P.Wigglytuff, {var: 2})
+      species: Pokemon(P.Espeon, {var: 1})
     }, {
-      species: Pokemon(P.Linoone, {var: 1})
+      species: Pokemon(P.Yanma, {var: 2})
+    }, {
+      species: Pokemon(P.Scraggy, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Wigglytuff, {var: 2})
+      species: Pokemon(P.Espeon, {var: 1})
     }, {
-      species: Pokemon(P.Linoone, {var: 1})
+      species: Pokemon(P.Yanmega, {var: 2})
+    }, {
+      species: Pokemon(P.Scrafty, {var: 1})
     }]
   },
   'Pacific Islands': {
     1: [{
-      species: Pokemon(P.Slowbro, {var: 1})
+      species: Pokemon(P.Eevee, {var: 1})
     }, {
-      species: Pokemon(P.Meganium, {var: 1})
+      species: Pokemon(P.Scyther, {var: 2})
+    }, {
+      species: Pokemon(P.Sigilyph, {var: 1})
     }],
     2: [{
-      species: Pokemon(P.Slowbro, {var: 1})
+      species: Pokemon(P.Flareon, {var: 1})
     }, {
-      species: Pokemon(P.Meganium, {var: 1})
+      species: Pokemon(P.Scyther, {var: 2})
+    }, {
+      species: Pokemon(P.Sigilyph, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Slowbro, {var: 1})
+      species: Pokemon(P.Flareon, {var: 1})
     }, {
-      species: Pokemon(P.Meganium, {var: 1})
+      species: Pokemon(P.Scizor, {var: 2})
+    }, {
+      species: Pokemon(P.Sigilyph, {var: 1})
     }]
   },
   'Australia / New Zealand': {
     1: [{
-      species: Pokemon(P.Pinsir, {var: 1})
+      species: Pokemon(P.Eevee, {var: 1})
     }, {
-      species: Pokemon(P.Glaceon, {var: 2})
+      species: Pokemon(P.Lickitung, {var: 2})
+    }, {
+      species: Pokemon(P.Drilbur, {var: 1})
     }],
     2: [{
-      species: Pokemon(P.Pinsir, {var: 1})
+      species: Pokemon(P.Glaceon, {var: 1})
     }, {
-      species: Pokemon(P.Glaceon, {var: 2})
+      species: Pokemon(P.Lickitung, {var: 2})
+    }, {
+      species: Pokemon(P.Drilbur, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Pinsir, {var: 1})
+      species: Pokemon(P.Glaceon, {var: 1})
     }, {
-      species: Pokemon(P.Glaceon, {var: 2})
+      species: Pokemon(P.Lickilicky, {var: 2})
+    }, {
+      species: Pokemon(P.Excadrill, {var: 1})
     }]
   },
 }
@@ -422,7 +470,7 @@ export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}}
     }, {
       species: Pokemon(P.Carvanha, {var: 2})
     }, {
-      species: Pokemon(P.Slowpoke, {var: 2})
+      species: Pokemon(P.Slowpoke, {var: 3})
     }],
     3: [{
       species: Pokemon(P.Palpitoad, {var: 1})
