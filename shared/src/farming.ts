@@ -89,8 +89,8 @@ const feritilizerPokemon: FertilizerEncounters = {
   ],
   surprisemulch: [
     P.Meditite, /*P.Espurr,*/ P.Abra, P.Ralts, P.Spoink, /*P.Inkay,*/
-    P.Solrock, P.Lunatone, /*P.Woobat,*/ /*P.Sigilyph,*/ /*P.Solosis,*/
-    /*P.Gothita,*/ P.Wobbuffet, P.Slowpoke, P.Exeggcute, P.Jynx,
+    P.Solrock, P.Lunatone, P.Woobat, P.Sigilyph, /*P.Solosis,*/
+    P.Gothita, P.Wobbuffet, P.Slowpoke, P.Exeggcute, P.Jynx,
   ],
   honey: [
     P.Wurmple, P.Combee, P.Aipom, Pokemon(P.Burmy, {form: 'plant'}), P.Cherubi,
@@ -111,11 +111,11 @@ const feritilizerPokemon: FertilizerEncounters = {
     P.Mr_Mime, P.Scyther, P.Tauros, P.Magikarp, P.Eevee, P.Dratini,
   ],
   classicmulch: [
-    /*P.Lillipup,*/ /*P.Sewaddle,*/ /*P.Zorua,*/ /*P.Tympole,*/ /*P.Gothita,*/
+    P.Lillipup, P.Sewaddle, /*P.Zorua,*/ P.Tympole, P.Gothita,
     Pokemon(P.Shellos, {form: 'eastsea'}), Pokemon(P.Shellos, {form: 'westsea'}),
-    P.Chatot, /*P.Pidove,*/ P.Krabby, /*P.Frillish,*/
-    /*P.Skrelp,*/ /*P.Clawitzer,*/ /*P.Trubbish,*/ P.Gible, /*P.Sandile,*/
-    /*P.Dwebble,*/ P.Ponyta, P.Tyrogue, /*P.Throh,*/ /*P.Sawk,*/ /*P.Scraggy,*/
+    P.Chatot, P.Pidove, P.Krabby, /*P.Frillish,*/
+    /*P.Skrelp,*/ /*P.Clawitzer,*/ P.Trubbish, P.Gible, /*P.Sandile,*/
+    P.Dwebble, P.Ponyta, P.Tyrogue, /*P.Throh,*/ /*P.Sawk,*/ P.Scraggy,
     /*P.Bouffalant,*/ /*P.Klefki,*/ P.Misdreavus, P.Skorupi, P.Clefairy,
     P.Eevee, /*P.Joltik,*/ P.Rattata, P.Seel, /*P.Deerling,*/ P.Aipom, P.Shinx,
     P.Drowzee, /*P.Beeheeyem,*/ /*P.Alomomola,*/ P.Finneon,
@@ -125,12 +125,12 @@ const feritilizerPokemon: FertilizerEncounters = {
     P.Zubat, P.Aron, P.Wooper, P.Munchlax,
   ],
   berrymulch: [
-    /*P.Skowvet,*/ P.Cherubi, /*P.Greedent,*/ /*P.Applin,*/ /*P.Emolga,*/
+    /*P.Skowvet,*/ P.Cherubi, /*P.Greedent,*/ /*P.Applin,*/ P.Emolga,
   ],
   pokebeans: [
     P.Spearow, P.Zubat, P.Poliwag, P.Magnemite, P.Shellder, P.Gastly,
     P.Staryu, P.Scyther, P.Pinsir, P.Murkrow, P.Skarmory, P.Wingull,
-    P.Beldum, P.Drifloon, /*P.Emolga,*/ /*P.Rufflet,*/ /*P.Vullaby,*/
+    P.Beldum, P.Drifloon, P.Emolga, P.Rufflet, /*P.Vullaby,*/
     /*P.Fletchling,*/ /*P.Carbink,*/ /*P.Klefki,*/ /*P.Phantump,*/ /*P.Pikipek,*/
     /*P.Pyukumuku,*/
   ]
