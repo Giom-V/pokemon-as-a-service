@@ -94,13 +94,9 @@ const TX = (cat: 'tm' | 'tr', move: MoveId): string => {
   return `${cat}-${move}`
 }
 
-interface ItemList {
-  [key: string]: Item
-}
+type ItemList = Record<string, Item>
 
-interface BerryList {
-  [key: string]: Berry
-}
+type BerryList = Record<string, Berry>
 
 function Pokeball(opts: {label: string, description: string, buy: number, sell: number}): Item {
   const {label, description, buy, sell} = opts
@@ -265,7 +261,7 @@ const ITEMS_TREASURE: ItemList = {
   strangesouvenir: Treasure({
     label: 'Strange Souvenir',
     description: 'An odd trinket. Why is it here? Save this for later!'
-  })
+  }),
 }
 
 const ITEMS_HOLD: ItemList = {
@@ -860,13 +856,13 @@ const ITEMS_FERTILIZER: ItemList = {
   berrymulch: {
     label: 'Berry Mulch', category: 'fertilizer',
     description: 'A mulch made from berries that increases yield slightly.',
-    buy: 0, sell: 0,
+    buy: 3, sell: 1,
     battle: false, daycare: false,
   },
   pokebeans: {
     label: 'Beans', category: 'fertilizer',
     description: 'A mulch made of ground-up beans. It decreases growth time.',
-    buy: 0, sell: 0,
+    buy: 3, sell: 1,
     battle: false, daycare: false,
   }
 }
@@ -1163,7 +1159,49 @@ const ITEMS_BATTLE: ItemList = {
   },
   cellbattery: {
     label: 'Cell Battery', category: 'battle',
-    description: 'A small chunk of Lithum-Ion that boosts attack when hit by an Electric-type move.',
+    description: 'A small chunk of Lithium-Ion that boosts attack when hit by an Electric-type move.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  ringtarget: {
+    label: 'Ring Target', category: 'battle',
+    description: 'Allows the holder to be hit by any move regardless of type immunity.',
+    buy: 0, sell: 12,
+    battle: true, daycare: false,
+  },
+  healthwing: {
+    label: 'Health Wing', category: 'battle',
+    description: 'Restores a bit of health at the end of the first turn. Tastes foul.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  swiftwing: {
+    label: 'Swift Wing', category: 'battle',
+    description: 'Boosts speed when consumed. Tastes foul.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  musclewing: {
+    label: 'Muscle Wing', category: 'battle',
+    description: 'Boosts attack when consumed. Tastes foul.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  resistwing: {
+    label: 'Resist Wing', category: 'battle',
+    description: 'Boosts defense when consumed. Tastes foul.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  geniuswing: {
+    label: 'Genius Wing', category: 'battle',
+    description: 'Boosts special attack when consumed. Tastes foul.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  cleverwing: {
+    label: 'Clever Wing', category: 'battle',
+    description: 'Boosts special defense when consumed. Tastes foul.',
     buy: 0, sell: 6,
     battle: true, daycare: false,
   },

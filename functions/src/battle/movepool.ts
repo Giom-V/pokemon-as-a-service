@@ -415,7 +415,7 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Poison',
-    onBeforeMove: nop,
+    onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'defense', 2),
   },
   'Acid Spray': {
@@ -2052,8 +2052,14 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack', defenseKey: 'spDefense',
     accuracy: 0.85, criticalHit: 1, power: 0.55,
     onBeforeMove: nop,
-    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, {...StatusMap.Bound},
-      `${inp.target.species} became trapped in a fiery vortex!`),
+    onAfterMove: (inp) => {
+      const status = {...StatusMap.Bound}
+      if (inp.caster.heldItemKey === 'bindingband') {
+        status['longer'] = true
+      }
+      return APPLY_TEMP_STATUS(inp.target, status,
+        `${inp.target.species} became trapped in a fiery vortex!`)
+    },
   },
   'Fissure': {
     name: 'Fissure', type: 'Ground',
@@ -4373,8 +4379,14 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 0.85, criticalHit: 1, power: 0.55,
     onBeforeMove: nop,
-    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, {...StatusMap.Bound},
-      `${inp.target.species} became trapped in a sandy vortex!`),
+    onAfterMove: (inp) => {
+      const status = {...StatusMap.Bound}
+      if (inp.caster.heldItemKey === 'bindingband') {
+        status['longer'] = true
+      }
+      return APPLY_TEMP_STATUS(inp.target, status,
+        `${inp.target.species} became trapped in a sandy vortex!`)
+    },
   },
   Scald: {
     name: 'Scald',
@@ -5749,8 +5761,14 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack', defenseKey: 'spDefense',
     accuracy: 0.85, criticalHit: 1, power: 0.55,
     onBeforeMove: nop,
-    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, {...StatusMap.Bound},
-      `${inp.target.species} became trapped in a watery vortex!`),
+    onAfterMove: (inp) => {
+      const status = {...StatusMap.Bound}
+      if (inp.caster.heldItemKey === 'bindingband') {
+        status['longer'] = true
+      }
+      return APPLY_TEMP_STATUS(inp.target, status,
+        `${inp.target.species} became trapped in a watery vortex!`)
+    },
   },
   'Wild Charge': {
     name: 'Wild Charge', type: 'Electric',
@@ -5845,8 +5863,14 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 0.85, criticalHit: 1, power: 0.55,
     onBeforeMove: nop,
-    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, {...StatusMap.Bound},
-      `${inp.target.species} became trapped!`),
+    onAfterMove: (inp) => {
+      const status = {...StatusMap.Bound}
+      if (inp.caster.heldItemKey === 'bindingband') {
+        status['longer'] = true
+      }
+      return APPLY_TEMP_STATUS(inp.target, status,
+        `${inp.target.species} became trapped!`)
+    },
   },
   // Same logic as Crush Grip
   'Wring Out': {

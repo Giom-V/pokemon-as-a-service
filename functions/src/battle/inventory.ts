@@ -1,4 +1,4 @@
-import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeCondition } from "./movepool"
+import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeCondition, BUFF_STAT } from "./movepool"
 import { logHeal, Item, Pokemon, newLog, logDamage, Stat, Move } from "./types"
 import { StatusMap } from "./status"
 import { Type } from "../shared/pokemon/types"
@@ -9,6 +9,7 @@ import {ItemId} from '../shared/type-item'
 import { ITEMS } from "../shared/items-list"
 import { turn, typeMultiplier } from "../battle-frontier-2"
 import { randomItem } from "../utils"
+import { typeMatchup } from "./matchup"
 
 type Inventory = {
   [name in ItemId]?: Item
@@ -1389,6 +1390,166 @@ export const Inventory: Inventory = {
     onTurnEnd: nop,
     onCasterMove: boostType('Electric')
   },
+  airballoon: {
+    name: 'Air Balloon',
+    onBattleStart: (caster) => {
+      return newLog()
+        .push(APPLY_TEMP_STATUS(caster, {...StatusMap['Float']}))
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onAfterTargetMove: (caster) => {
+      if (caster.heldItemConsumed) return newLog()
+      removeCondition(caster, 'Float')
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      return newLog()
+        .add(`${caster.species}'s balloon popped!`)
+    },
+    onTurnEnd: nop,
+  },
+  healthwing: {
+    name: 'Health Wing',
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: (caster) => {
+      if (caster.heldItemConsumed) return newLog()
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      // Heals (up to) 12.5% at end of first turn
+      return newLog()
+        .add(`${caster.species} ate a feather. It's health improved.`)
+        .push(logHeal(caster, caster.totalHp / 8))
+    },
+  },
+  musclewing: {
+    name: 'Muscle Wing',
+    onBattleStart: (caster) => {
+      // Boosts one stat level
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      caster.statBuffs.attack++
+      return newLog()
+        .add(`${caster.species} ate a feather. Its attack improved.`)
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  resistwing: {
+    name: 'Resist Wing',
+    onBattleStart: (caster) => {
+      // Boosts one stat level
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      caster.statBuffs.defense++
+      return newLog()
+        .add(`${caster.species} ate a feather. Its defense improved.`)
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  geniuswing: {
+    name: 'Genius Wing',
+    onBattleStart: (caster) => {
+      // Boosts one stat level
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      caster.statBuffs.spAttack++
+      return newLog()
+        .add(`${caster.species} ate a feather. Its special attack improved.`)
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  cleverwing: {
+    name: 'Clever Wing',
+    onBattleStart: (caster) => {
+      // Boosts one stat level
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      caster.statBuffs.spDefense++
+      return newLog()
+        .add(`${caster.species} ate a feather. Its special defense improved.`)
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  swiftwing: {
+    name: 'Swift Wing',
+    onBattleStart: (caster) => {
+      // Boosts one stat level
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      caster.statBuffs.speed++
+      return newLog()
+        .add(`${caster.species} ate a feather. Its speed improved.`)
+    },
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  },
+  absorbbulb: {
+    name: 'Absorb Bulb',
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onAfterTargetMove: (caster, _, move) => {
+      if (caster.heldItemConsumed) return
+      if (move.type !== 'Water') return
+      caster.statBuffs.spAttack++
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      return newLog()
+        .add(`${caster.species}'s bulb took the attack. Their special attack rose.`)
+    }
+  },
+  cellbattery: {
+    name: 'Cell Battery',
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onAfterTargetMove: (caster, _, move) => {
+      if (caster.heldItemConsumed) return
+      if (move.type !== 'Electric') return
+      caster.statBuffs.attack++
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      return newLog()
+        .add(`${caster.species}'s battery took the attack. Their attack rose.`)
+    }
+  },
+  ringtarget: {
+    name: 'Ring Target',
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+    onTargetMove: (caster, _, move) => {
+      if (caster.heldItemConsumed) return newLog()
+
+      let mult = typeMatchup[move.type][caster.type1]
+      if (caster.type2) {
+        mult *= typeMatchup[move.type][caster.type2]
+      }
+      if (mult === 0) {
+        move.type = 'Status' // Make it hit neutrally.
+      }
+      return newLog()
+    }
+  },
+  bindingband: {
+    name: 'Binding Band',
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  }
 }
 
 // Add in all TM/TRs
