@@ -467,7 +467,7 @@ export const unova: PokemonData = {/*
       ['Flame Charge', 'Agility'],
       // Ion Deluge
     ],
-  },/*
+  },
   'potw-524': {
     species: 'Roggenrola', type1: 'Rock',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -512,7 +512,7 @@ export const unova: PokemonData = {/*
       'Superpower', 'Protect', 'Swagger', 'Iron Defense', 'Sandstorm',
       'Rock Polish', 'Autotomize',
     ]
-  },*/
+  },
   'potw-527': {
     species: 'Woobat', type1: 'Psychic', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -589,7 +589,7 @@ export const unova: PokemonData = {/*
       'Wish', 'Yawn', 'Amnesia', 'Fire Punch', 'Hyper Voice',
       'Ice Punch', 'Icy Wind', 'Iron Tail', 'Knock Off', 'Thunder Punch',
     ]
-  },/*
+  },
   'potw-532': {
     species: 'Timburr', type1: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -637,7 +637,7 @@ export const unova: PokemonData = {/*
       'Protect', 'Swagger', 'Bulk Up', 'Sunny Day', 'Rain Dance',
       'Knock Off', 'Work Up',
     ]
-  },*/
+  },
   'potw-535': {
     species: 'Tympole', type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -651,7 +651,10 @@ export const unova: PokemonData = {/*
       'Hyper Voice', 'Sludge Wave', 'Secret Power', 'Protect', 'Swagger',
       'Mud Sport', 'Hail', 'Rain Dance', 'Aqua Ring', 'Endeavor',
       'Mist',
-    ]
+    ],
+    novelMoves: [[],
+      ['Uproar', 'Supersonic'],
+    ],
   },
   'potw-536': {
     species: 'Palpitoad', type1: 'Water', type2: 'Ground',
@@ -666,7 +669,10 @@ export const unova: PokemonData = {/*
       'Hyper Voice', 'Sludge Wave', 'Secret Power', 'Protect', 'Swagger',
       'Mud Sport', 'Hail', 'Rain Dance', 'Aqua Ring', 'Endeavor',
       'Mist',
-    ]
+    ],
+    novelMoves: [[],
+      ['Sludge Wave', 'Mist'],
+    ],
   },
   'potw-537': {
     species: 'Seismitoad', type1: 'Water', type2: 'Ground',
@@ -682,7 +688,11 @@ export const unova: PokemonData = {/*
       'Giga Impact', 'Secret Power', 'Protect', 'Swagger', 'Mud Sport',
       'Hail', 'Rain Dance', 'Knock Off', 'Aqua Ring', 'Endeavor',
       'Mist',
-    ]
+    ],
+    novelMoves: [[],
+      ['Muddy Water', 'Sludge Wave', 'Mist'],
+      // ['Drain Punch',]
+    ],
   },/*
   'potw-538': {
     species: 'Throh', type1: 'Fighting',
@@ -1099,7 +1109,7 @@ export const unova: PokemonData = {/*
       'Reflect', 'Light Screen', 'Safeguard', 'Trick Room', 'Tailwind',
       'Telekinesis',
     ]
-  },/*
+  },
   'potw-562': {
     species: 'Yamask', type1: 'Ghost',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1130,7 +1140,7 @@ export const unova: PokemonData = {/*
       'Rain Dance', 'Knock Off', 'Nasty Plot', 'Haze', 'Safeguard',
       'Embargo', 'Trick Room', 'Telekinesis',
     ]
-  },
+  },/*
   'potw-564': {
     species: 'Tirtouga', type1: 'Water', type2: 'Rock',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1340,7 +1350,7 @@ export const unova: PokemonData = {/*
       'Flatter', 'Reflect', 'Light Screen', 'Safeguard', 'Embargo',
       'Charm', 'Trick Room', 'Telekinesis',
     ]
-  },/*
+  },
   'potw-577': {
     species: 'Solosis', type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1391,7 +1401,7 @@ export const unova: PokemonData = {/*
       'Knock Off', 'Reflect', 'Light Screen', 'Safeguard', 'Embargo',
       'Charm', 'Trick Room', 'Endeavor', 'Telekinesis',
     ]
-  },*/
+  },
   'potw-580': {
     species: 'Ducklett', type1: 'Water', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1614,7 +1624,7 @@ export const unova: PokemonData = {/*
       'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray',
       'Hail', 'Rain Dance', 'Safeguard', 'Trick Room', 'Mist',
     ]
-  },
+  },*/
   'potw-594': {
     species: 'Alomomola', type1: 'Water',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
@@ -1629,7 +1639,7 @@ export const unova: PokemonData = {/*
       'Light Screen', 'Safeguard', 'Aqua Ring', 'Wish', 'Soak',
       'Mist',
     ]
-  },
+  },/*
   'potw-595': {
     species: 'Joltik', type1: 'Bug', type2: 'Electric',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
