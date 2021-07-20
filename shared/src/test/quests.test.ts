@@ -38,6 +38,6 @@ test('requirePokemon', t => {
   
   t.false(requirePokemon([P.Bulbasaur, P.Caterpie])(r))
   t.false(requirePokemon(P.Castform_Snowy)(r))
-  t.true(requireType('Bug', 100)(r))
+  t.false(requireType('Bug', 100)(r))
 
 })
