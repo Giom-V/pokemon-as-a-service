@@ -981,7 +981,9 @@ class BattleRaids extends PolymerElement {
             const claimButton = document.createElement('paper-button')
             claimButton.raised = true
             claimButton.onclick = () => {
+              claimButton.disabled = true
               this.claimPrizes()
+              claimButton.disabled = false
             }
             claimButton.innerText = 'Claim prizes'
             this.$['match-prize'].innerHTML = ''
