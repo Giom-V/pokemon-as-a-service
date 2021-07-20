@@ -1023,6 +1023,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   }
 
   const transformBadge = new Badge(transform.badge)
+  const dbTransform = Pkmn.get(transform.badge)
   const currentBadge = new Badge(currentBadges[index])
   currentBadge.id = transformBadge.id
   if (transformBadge.form) {
@@ -1030,6 +1031,16 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   } else if (transform.changeForm) {
     // Castform
     currentBadge.form = transformBadge.form
+  }
+  if (!transform.changeForm) {
+    // For Burmy-X to Mothim
+    if (!dbTransform.syncableForms?.includes(currentBadge.form) && transformBadge.form !== currentBadge.form) {
+      currentBadge.form = randomItem(dbTransform.syncableForms || [])
+    }
+    // For Cherubi to Cherrim-X
+    if (dbTransform.syncableForms && !currentBadge.form) {
+      currentBadge.form = randomItem(dbTransform.syncableForms)
+    }
   }
   const response: UseItemOutput = {
     index,
