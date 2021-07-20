@@ -1,3 +1,4 @@
+const fs = require('fs')
 const {ITEMS} = require('./functions/lib/shared/items-list')
 const fetch = require('node-fetch')
 
@@ -37,17 +38,67 @@ async function getMoveTutors(id) {
   return movesTM
 }
 
+function format(res, space = '    ') {
+  let out = '[\n' + space
+  res.forEach((v, i) => out += `'${v}', ${(i % 5 === 4) ? '\n' + space : ''}`)
+  out += '\n' + space.substring(0, space.length - 2) + ']'
+  return out
+}
+
+function delay(ms) {
+  return new Promise((res, rej) => {
+    setTimeout(res, ms)
+  })
+}
+
+const moveTmsRegex = (id) => new RegExp(`(potw-${id}['"]?:.*?moveTMs['"]?:).*?]`, 's');
+
 (async () => {
   const res = await (async () => {
     if (process.argv[3] === 'tutor') {
       console.log(`Fetching tutors list for ${process.argv[2]}`)
       return await getMoveTutors(process.argv[2])
     }
+    else if (process.argv[3] === 'replace') {
+      // node tmlist.js 006 replace kanto
+      const id = process.argv[2]
+      console.log(`Fetching and replacing TM/TR list for ${id}`)
+      const tmlist = await getTMsList(id)
+      const region = process.argv[4]
+      const filepath = `./shared/src/pokemon/${region}.ts`
+      const pkmnData = fs.readFileSync(filepath, 'utf-8')
+      const newPkmnData = pkmnData.replace(moveTmsRegex(id), `$1 ${format(tmlist, '      ')}`)
+      // console.log(newPkmnData)
+      fs.writeFileSync(filepath, newPkmnData)
+      return tmlist
+    }
+    else if (process.argv[3] === 'replaceall') {
+      // node tmlist.js 000 replaceall kanto
+      const region = process.argv[4]
+      const filepath = `./functions/lib/shared/pokemon/${region}.js`
+      const datastore = require(filepath)
+      const pkmnObj = datastore[region]
+      const ids = Object.keys(pkmnObj).map(x => x.substring(5))
+
+      const sourcePath = `./shared/src/pokemon/${region}.ts`
+      let pkmnData = fs.readFileSync(sourcePath, 'utf-8')
+
+      for (const id of ids) {
+        if (id.length > 3) console.log(`TODO: ${id}`)
+        try {
+          const tmlist = await getTMsList(id)
+          pkmnData = pkmnData.replace(moveTmsRegex(id), `$1 ${format(tmlist, '      ')}`)
+          // await delay(1000)
+        } catch (e) {
+          console.error(`node tmlist.js ${id} replace ${region}`)
+        }
+      }
+      fs.writeFileSync(sourcePath, pkmnData)
+      return ids
+    }
     console.log(`Fetching TM/TR list for ${process.argv[2]}`)
     return await getTMsList(process.argv[2])
-  })() 
-  let out = '[\n    '
-  res.forEach((v, i) => out += `'${v}', ${(i % 5 === 4) ? '\n    ' : ''}`)
-  out += '\n  ]'
-  console.log(out)
+  })()
+  
+  console.log(format(res))
 })()
