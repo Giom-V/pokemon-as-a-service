@@ -66,6 +66,8 @@ class TrainerCard extends PolymerElement {
         <h1>Me</h1>
         <p>This is your Trainer Card. Here is where you can view and change settings.</p>
 
+        <p>Looking for the <strong>Location Picker</strong>? It has moved to the dialog in the top bar.</p>
+
         <h2>Stats</h2>
 
         <template is="dom-if" if="{{battleBoxRecord}}">
