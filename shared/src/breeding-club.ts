@@ -11,7 +11,7 @@ import * as P from './type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Magnemite,
+  P.Slowpoke,
 ]
 
 /**
@@ -19,12 +19,15 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Pokemon(P.Magnemite, {var: 1}),
-  Pokemon(P.Magnemite, {var: 2}),
-  Pokemon(P.Magneton, {var: 1}),
-  Pokemon(P.Magneton, {var: 2}),
-  Pokemon(P.Magnezone, {var: 1}),
-  Pokemon(P.Magnezone, {var: 2}),
+  Pokemon(P.Slowpoke, {var: 1}),
+  Pokemon(P.Slowpoke, {var: 2}),
+  Pokemon(P.Slowpoke, {var: 3}),
+  Pokemon(P.Slowbro, {var: 1}),
+  Pokemon(P.Slowbro, {var: 2}),
+  Pokemon(P.Slowbro, {var: 3}),
+  Pokemon(P.Slowking, {var: 1}),
+  Pokemon(P.Slowking, {var: 2}),
+  Pokemon(P.Slowking, {var: 3}),
 ]
 
 export const history: BadgeId[] = [
@@ -87,4 +90,10 @@ export const history: BadgeId[] = [
   Pokemon(P.Riolu, {var: 1}),
   Pokemon(P.Beldum, {var: 1}),
   Pokemon(P.Beldum, {var: 2}),
+  Pokemon(P.Magnemite, {var: 1}),
+  Pokemon(P.Magnemite, {var: 2}),
+  Pokemon(P.Magneton, {var: 1}),
+  Pokemon(P.Magneton, {var: 2}),
+  Pokemon(P.Magnezone, {var: 1}),
+  Pokemon(P.Magnezone, {var: 2}),
 ]
