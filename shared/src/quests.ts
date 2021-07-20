@@ -17,6 +17,7 @@ export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
 export const CATCH_CHARM_GSC = 'LcyYjBeK4KAq1BkYgzlx'
 export const CATCH_CHARM_RSE = 'vJHZReab8dpsCgz6ixJy'
 export const CATCH_CHARM_DPPT = 'drIVxbAeXnuVuWCYWTf5'
+export const CATCH_CHARM_BW = 'JUNIPER'
 
 export interface Quest {
   docId: string
@@ -27,7 +28,8 @@ export interface Quest {
   recyclable?: boolean
   quest?: LegendaryQuest
   gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
-    'Xv1vMdFBFFqitJNgmPrU' | 'vJHZReab8dpsCgz6ixJy'
+    'Xv1vMdFBFFqitJNgmPrU' | 'vJHZReab8dpsCgz6ixJy' |
+    'drIVxbAeXnuVuWCYWTf5' | 'JUNIPER'
 }
 
 export interface PokedexQuest extends Quest {
@@ -50,6 +52,7 @@ interface Condition {
     kanto: number
     johto: number
     hoenn: number
+    sinnoh: number
   }
 }
 
@@ -353,6 +356,33 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['You pick up an azure flute.'],
   encounter: P.Arceus,
   recyclable: true,
+}, {
+  docId: L.COBALION,
+  quest: L.captureCobalion,
+  badge: 'cobalion',
+  title: 'Swords of Justice: Silent Steel',
+  gate: CATCH_CHARM_DPPT,
+  hint: ['You are challenged by a powerful adversary in the fields.'],
+  encounter: P.Cobalion,
+  recyclable: true,
+}, {
+  docId: L.TERRAKION,
+  quest: L.captureTerrakion,
+  badge: 'terrakion',
+  title: 'Swords of Justice: Resilient Rock',
+  gate: CATCH_CHARM_DPPT,
+  hint: ['You are challenged by a powerful adversary in the mountains.'],
+  encounter: P.Terrakion,
+  recyclable: true,
+}, {
+  docId: L.COBALION,
+  quest: L.captureCobalion,
+  badge: 'virizion',
+  title: 'Swords of Justice: Graceful Grass',
+  gate: CATCH_CHARM_DPPT,
+  hint: ['You are challenged by a powerful adversary in the woods.'],
+  encounter: P.Virizion,
+  recyclable: true,
 }]
 
 const CATCH_QUESTS: PokedexQuest[] = [{
@@ -379,6 +409,12 @@ const CATCH_QUESTS: PokedexQuest[] = [{
   title: 'Sinnoh Catching Charm',
   count: 43, region: 'sinnoh', shorthand: 'dppt',
   hint: ['Professor Rowan will award you this charm when you catch 43 or more Pokémon from Sinnoh.']
+}, {
+  docId: CATCH_CHARM_BW,
+  badge: 'potw-item-catchingcharm-bw',
+  title: 'Unova Catching Charm',
+  count: 62, region: 'unova', shorthand: 'bw',
+  hint: ['Professor Juniper will award you this charm when you catch 62 or more Pokémon from Unova.']
 }]
 
 export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
@@ -426,6 +462,13 @@ export const ONEP_ACHIEVEMENTS: Achivement[] = [{
     return pokedex.hoenn >= 135
   },
   hint: ['Professor Birch wants you to find all the Pokémon in Hoenn'],
+}, {
+  badge: 'potw-dex-sinnoh',
+  title: `Rowan's Evaluation`,
+  condition: ({pokedex}) => {
+    return pokedex.sinnoh >= 108
+  },
+  hint: ['Professor Rowan wants you to find all the Pokémon in Sinnoh'],
 }, {
   badge: 'potw-201-a',
   title: 'The Mysterious Ways of the Unown',

@@ -1,8 +1,10 @@
 import { Location } from "./locations-list";
-import { BadgeId } from "./pokemon/types";
+import { BadgeId, Type } from "./pokemon/types";
 import * as P from './type-pokemon'
 import { ItemId, tm_Dig, tm_Dive, tm_Fly, tm_Volt_Tackle, tr_Agility, tr_Iron_Defense } from "./type-item";
 import { Badge, MATCH_REQS, Pokemon } from "./badge2";
+import { get } from "./pokemon";
+import { CATCH_CHARM_BW } from "./quests";
 
 /**
  * [id]: {
@@ -56,6 +58,11 @@ export const DARKRAI = 'PdRaCqqYpkh12XD6dQn1'
 export const SHAYMIN = 'GRACIDEA'
 export const ARCEUS = 'VOIDEGG'
 
+// Gen 5 DB IDs
+export const COBALION = 'ATHOS'
+export const TERRAKION = 'PORTHOS'
+export const VIRIZION = 'ARAMIS'
+
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 
 export interface Requirements {
@@ -69,6 +76,7 @@ export interface Requirements {
   researchCompleted: number
   raidRecord: number[]
   berryGrown: number
+  totalTrades: number
 }
 
 export interface Task {
@@ -88,6 +96,13 @@ export function requirePokemon(badge: BadgeId | BadgeId[]) {
       badge.filter(i => Badge.match(i, req.currentBadges, MATCH_REQS).match).length === badge.length
   }
   return (req: Requirements) => Badge.match(badge, req.currentBadges, MATCH_REQS).match
+}
+
+export function requireType(type: Type, count: number) {
+  return (req: Requirements) => req.currentBadges.filter(p => {
+    const db = get(p)
+    return db.type1 === type || db.type2 === type
+  }).length >= count
 }
 
 export function requireItem(item: ItemId | ItemId[]) {
@@ -946,5 +961,98 @@ export const captureArceus: LegendaryQuest = {
   }, {
     completed: (r) => r.hiddenItemsFound.includes('drIVxbAeXnuVuWCYWTf5'),
     msg: 'You will need to ensure you are ready to capture it.'
+  }]
+}
+
+export const captureCobalion: LegendaryQuest = {
+  hints: [{
+    completed: requireType('Fighting', 100),
+    msg: 'Do you have enough experience with capturing Fighting-type Pokémon?'
+  }, {
+    completed: requireType('Steel', 100),
+    msg: 'You must in particular be familiar with the silent strength of Steel-type Pokémon.'
+  }, {
+    completed: (r) => r.raidRecord[1] >= 100,
+    msg: 'You must first win against powerful adversaries.'
+  }, {
+    completed: requirePokemon(P.Emboar),
+    msg: 'Facing this adversary will require a mega fire boar.'
+  }, {
+    completed: requirePokemon(P.Simisear),
+    msg: 'Facing this adversary will require a searing simian.'
+  }, {
+    completed: requireItem('bignugget'),
+    msg: 'A being of Steel should appreciate a large sphere of gold.'
+  }, {
+    completed: (r) => r.totalTrades >= 50,
+    msg: 'You will need friends. All for one and one for all.'
+  }, {
+    completed: (r) => r.location.forecast === 'Thunderstorm',
+    msg: 'Your adversary will be training in the midst of a storm.'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
+    msg: 'Professor Juniper will not let you challenge the adversary without her approval.'
+  }]
+}
+
+export const captureTerrakion: LegendaryQuest = {
+  hints: [{
+    completed: requireType('Fighting', 100),
+    msg: 'Do you have enough experience with capturing Fighting-type Pokémon?'
+  }, {
+    completed: requireType('Rock', 100),
+    msg: 'You must in particular be familiar with the powerful resilience of Rock-type Pokémon.'
+  }, {
+    completed: (r) => r.raidRecord[1] >= 100,
+    msg: 'You must first win against powerful adversaries.'
+  }, {
+    completed: requirePokemon(P.Samurott),
+    msg: 'Facing this adversary will require a formidable sea lion.'
+  }, {
+    completed: requirePokemon(P.Simipour),
+    msg: 'Facing this adversary will require a pouring simian.'
+  }, {
+    completed: requireItem('pearlstring'),
+    msg: 'A being of Rock should appreciate glittery pearls, polished and strung.'
+  }, {
+    completed: (r) => r.totalTrades >= 50,
+    msg: 'You will need friends. All for one and one for all.'
+  }, {
+    completed: (r) => r.location.forecast === 'Sandstorm',
+    msg: 'Your adversary will be training in the midst of a dust storm.'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
+    msg: 'Professor Juniper will not let you challenge the adversary without her approval.'
+  }]
+}
+
+export const captureVirizion: LegendaryQuest = {
+  hints: [{
+    completed: requireType('Fighting', 100),
+    msg: 'Do you have enough experience with capturing Fighting-type Pokémon?'
+  }, {
+    completed: requireType('Grass', 100),
+    msg: 'You must in particular be familiar with the graceful beauty of Grass-type Pokémon.'
+  }, {
+    completed: (r) => r.raidRecord[1] >= 100,
+    msg: 'You must first win against powerful adversaries.'
+  }, {
+    completed: requirePokemon(P.Serperior),
+    msg: 'Facing this adversary will require a regal serpent.'
+  }, {
+    completed: requirePokemon(P.Simisage),
+    msg: 'Facing this adversary will require a sage simian.'
+  }, {
+    completed: requireItem('balmmushroom'),
+    msg: 'A being of Grass should appreciate a golden mushroom.'
+  }, {
+    completed: (r) => r.totalTrades >= 50,
+    msg: 'You will need friends. All for one and one for all.'
+  }, {
+    completed: (r) => r.location.forecast === 'Heat Wave',
+    msg: 'Your opponent will be training in the midst of the strong sun.'
+  }, {
+    completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
+    msg: 'Professor Juniper will not let you challenge the adversary without her approval.'
   }]
 }

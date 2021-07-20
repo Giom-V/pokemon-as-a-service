@@ -199,7 +199,8 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     const {
       currentBadges, hiddenItemsFound, items,
       lastPokeball, location, battleStadiumRecord,
-      researchCompleted, raidRecord, berryGrown
+      researchCompleted, raidRecord, berryGrown,
+      trainersTraded, gtsTraded,
     } = user.data()
 
     if (hiddenItemsFound.includes(hiddenItem)) {
@@ -221,7 +222,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       return await getLocation('US-MTV')
     })() as Location
 
-    const questArgs: PokemonQuestArgs = {
+    const questArgs: L.Requirements = {
       userJoinedDate: userJoin,
       location: locationDoc,
       currentBadges,
@@ -232,6 +233,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       researchCompleted,
       raidRecord,
       berryGrown,
+      totalTrades: trainersTraded + gtsTraded,
     }
 
     // Conditional capture
@@ -429,7 +431,8 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
     const {
       currentBadges, hiddenItemsFound, items,
       lastPokeball, location, battleStadiumRecord,
-      researchCompleted, raidRecord, berryGrown
+      researchCompleted, raidRecord, berryGrown,
+      trainersTraded, gtsTraded,
     } = user.data()
 
     const userJoin = (() => {
@@ -446,7 +449,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
       return await getLocation('US-MTV')
     })() as Location
 
-    const questArgs: PokemonQuestArgs = {
+    const questArgs: L.Requirements = {
       userJoinedDate: userJoin,
       location: locationDoc,
       currentBadges,
@@ -457,6 +460,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
       researchCompleted,
       raidRecord,
       berryGrown,
+      totalTrades: trainersTraded + gtsTraded,
     }
 
     // Conditional capture
