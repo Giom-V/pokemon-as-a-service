@@ -3,7 +3,7 @@ const admin = require('firebase-admin');
 admin.initializeApp();
 
 import test from 'ava'
-import { Badge, Pokemon } from '../shared/badge';
+import { Badge, Pokemon } from '../shared/badge2';
 import { compatibleEggGroup, getEggMoveVariation, daycareItems, generateEgg, canBeShiny } from '../day-care.utils'
 import * as P from '../shared/type-pokemon'
 import { babyProduced } from '../shared/breeding-club';
@@ -106,29 +106,29 @@ test('Egg moves', t => {
 
 test('Spinda baby has random form', t => {
   const spindaUnobtainable = `${P.Spinda}-form`
-  const spindaBadge = Badge.toBadge(spindaUnobtainable)
+  const spindaBadge = new Badge(spindaUnobtainable)
   t.is(spindaBadge.form, 'form')
-  const spindaBaby = Badge.toBadge(generateEgg(P.Spinda, P.Spinda, 'MOTHER-LIKE', {itemConsumed: false}))
-  t.true([...'abcdefghij'].includes(spindaBaby.form))
+  const spindaBaby = new Badge(generateEgg(P.Spinda, P.Spinda, 'MOTHER-LIKE', {itemConsumed: false}))
+  t.true([...'abcdefghijk'].includes(spindaBaby.form))
 })
 
 test('generateEgg', t => {
   const caterpie = Pokemon(P.Caterpie, {})
   const burmyPlant = Pokemon(P.Burmy, {form: 'plant'})
-  const babyBadge = Badge.toBadge(generateEgg(caterpie, burmyPlant, 'MOTHER-LIKE', {itemConsumed: false}))
+  const babyBadge = new Badge(generateEgg(caterpie, burmyPlant, 'MOTHER-LIKE', {itemConsumed: false}))
   t.not(babyBadge.form, 'plant')
 
   const gastrodonWest = Pokemon(P.Gastrodon, {form: 'westsea'})
-  const babyBadge2 = Badge.toBadge(generateEgg(gastrodonWest, gastrodonWest, 'MOTHER-LIKE', {itemConsumed: false}))
+  const babyBadge2 = new Badge(generateEgg(gastrodonWest, gastrodonWest, 'MOTHER-LIKE', {itemConsumed: false}))
   t.is(babyBadge2.form, 'westsea')
 
   const snorunt = Pokemon(P.Snorunt, {})
-  const babyBadge3 = Badge.toBadge(generateEgg(snorunt, snorunt, 'MOTHER-LIKE', {itemConsumed: false}))
+  const babyBadge3 = new Badge(generateEgg(snorunt, snorunt, 'MOTHER-LIKE', {itemConsumed: false}))
   t.true(['male', 'female'].includes(babyBadge3.gender))
 
   const butterfree0 = Pokemon(P.Butterfree, {var: 0})
   const venonat1 = Pokemon(P.Venonat, {var: 1})
-  const babyBadge4 = Badge.toBadge(generateEgg(butterfree0, venonat1, 'MOTHER-LIKE', {itemConsumed: false}))
+  const babyBadge4 = new Badge(generateEgg(butterfree0, venonat1, 'MOTHER-LIKE', {itemConsumed: false}))
   t.is(babyBadge4.variant, undefined)
 })
 
