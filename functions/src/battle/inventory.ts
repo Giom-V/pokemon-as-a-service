@@ -123,8 +123,8 @@ function pinchBerry(stat: Stat, name: string) {
 }
 
 function removeStatus(msg: string) {
-  const log = newLog()
   return (caster: Pokemon) => {
+    const log = newLog()
     if (caster.currentHp <= 0) return log
     if (caster.heldItemConsumed) return log
     if (caster.status && caster.status.name) { // Any status condition
