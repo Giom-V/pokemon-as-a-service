@@ -147,13 +147,14 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
     try {
       await db.runTransaction(async t => {
         // FIXME: Update GTS / trade adventure log at some point
-
-        A.updatePokedex(t, { speciesId: room.host.offerSpecies, userId: room.host.id })
-        A.updatePokedex(t, { speciesId: room.player.offerSpecies, userId: room.player.id })
+        await A.updatePokedex(t, { speciesId: room.host.offerSpecies, userId: room.host.id })
+      })
+      await db.runTransaction(async t => {
+        await A.updatePokedex(t, { speciesId: room.player.offerSpecies, userId: room.player.id })
       })
     } catch (e) {
       console.error('Cannot update adventure log', e)
-    }
+      }
 
     return await db.runTransaction(async t => {
       const hostDoc = await t.get(db.collection('users').doc(room.host.id))
