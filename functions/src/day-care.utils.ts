@@ -54,8 +54,8 @@ export interface ItemResponse {
 }
 
 export function mantykeMethod(mother: P.BadgeId, father: P.BadgeId) {
-  if (Badge.match(P.Remoraid, [mother], MATCH_REQS) &&
-      Badge.match(P.Mantyke, [father], MATCH_REQS)) {
+  if (Badge.match(P.Remoraid, [mother], MATCH_REQS).match &&
+      Badge.match(P.Mantyke, [father], MATCH_REQS).match) {
     return true
   }
   return false
