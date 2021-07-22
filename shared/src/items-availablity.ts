@@ -223,6 +223,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     filter: [
       P.Pikachu,
       P.Eevee,
+      P.Eelektrik,
     ],
     pokemon: {
       [P.Pikachu]: {
@@ -230,7 +231,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [P.Eevee]: {
         badge: P.Jolteon,
-      }
+      },
+      [P.Eelektrik]: {
+        badge: P.Eelektross,
+      },
     },
     usable: () => true,
     consumes: () => true,
@@ -353,6 +357,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     filter: [
       P.Togetic,
       P.Roselia,
+      P.Minccino,
     ],
     pokemon: {
       [P.Togetic]: {
@@ -360,7 +365,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [P.Roselia]: {
         badge: P.Roserade,
-      }
+      },
+      [P.Minccino]: {
+        badge: P.Cinccino,
+      },
     },
     usable: () => true,
     consumes: () => true,

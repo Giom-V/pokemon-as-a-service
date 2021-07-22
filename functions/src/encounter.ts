@@ -1,6 +1,6 @@
 import { Users } from './db-types'
 import { timeOfDay } from './location.utils'
-import { Badge, Pokemon } from './shared/badge2'
+import { Badge, MATCH_REQS, Pokemon } from './shared/badge2'
 import { RED_ORB, BLUE_ORB } from './shared/legendary-quests'
 import { season, Location, WeatherType, TerrainType, RegionType } from './shared/locations-list'
 import * as Pkmn from './shared/pokemon'
@@ -158,7 +158,7 @@ export function addIf(pokemon: BadgeId, opts: EncounterRule, params: EncounterPa
     return true
   })()
   if (willAdd) {
-    return Array(opts.count || 2).fill(pokemon)
+    return Array(Math.floor(opts.count) || 2).fill(pokemon)
   }
   return []
 }
@@ -308,14 +308,17 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location?: Location) => {
   list.push(...addIf(P.Gothita, {gate: CATCH_CHARM_DPPT, region: 'North Europe', weather: 'Fog', other: lightstone}, p))
   list.push(...addIf(P.Cottonee, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', others: [lightstone, time === 'Day']}, p))
   list.push(...addIf(P.Petilil, {gate: CATCH_CHARM_DPPT, terrain: 'Tropical', others: [darkstone, time === 'Day']}, p))
-  list.push(...addIf(P.Litwick, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
   list.push(...addIf(P.Solosis, {gate: CATCH_CHARM_DPPT, region: 'North America', weather: 'Rain', other: darkstone}, p))
+  list.push(...addIf(P.Minccino, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands'}, p))
+  list.push(...addIf(P.Klinklang, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Mountain'}, p))
+  list.push(...addIf(P.Tynamo, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Mountain'}, p))
+  list.push(...addIf(P.Litwick, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
 
   // Swarms
   const swarmPokemon = Swarms[location.region]
   // ~9-10% chance of a Swarm Pokemon.
   // (Keeping in mind that list + list/11 does increase the list size)
-  list.push(...addIf(swarmPokemon, {count: list.length / 11}, p))
+  list.push(...addIf(swarmPokemon, {count: Math.floor(list.length / 11)}, p))
 
   return {
     shinyMultipler: 1,
@@ -518,6 +521,24 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
   list.push(...addIf(P.Emolga, {gate: CATCH_CHARM_DPPT, terrain: 'Forest', weather: 'Thunderstorm'}, p))
   list.push(...addIf(P.Ducklett, {gate: CATCH_CHARM_DPPT, terrain: 'Beach', weather: 'Cloudy'}, p))
   list.push(...addIf(P.Duosion, {gate: CATCH_CHARM_DPPT, region: 'North America', weather: 'Rain', other: darkstone}, p))
+  list.push(...addIf(P.Maractus, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', terrain: 'Desert'}, p))
+  list.push(...addIf(P.Foongus, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', other: p.location.mossyRock}, p))
+  list.push(...addIf(Pokemon(P.Basculin, {form: 'redstripe'}), {gate: CATCH_CHARM_DPPT, weather: 'Rain', region: 'North America'}, p))
+  list.push(...addIf(Pokemon(P.Basculin, {form: 'bluestripe'}), {gate: CATCH_CHARM_DPPT, weather: 'Rain', region: 'Mediterranean'}, p))
+  list.push(...addIf(P.Throh, {gate: CATCH_CHARM_DPPT, region: 'Asia', terrain: 'Beach'}, p))
+  list.push(...addIf(P.Sawk, {gate: CATCH_CHARM_DPPT, region: 'Asia', terrain: 'Beach'}, p))
+  // list.push(...addIf(P.Mienfoo, {gate: CATCH_CHARM_DPPT, region: 'Asia', terrain: 'Urban'}, p))
+  list.push(...addIf(P.Joltik, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Rainforest'}, p))
+  list.push(...addIf(P.Zorua, {gate: CATCH_CHARM_DPPT, weather: 'Fog', terrain: 'Forest'}, p))
+  list.push(...addIf(P.Klinklang, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Mountain'}, p))
+  list.push(...addIf(P.Eelektrik, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Mountain'}, p))
+  list.push(...addIf(P.Ferroseed, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', other: p.location.magneticField}, p))
+  list.push(...addIf(P.Cryogonal, {gate: CATCH_CHARM_DPPT, weather: 'Snow', terrain: 'Grasslands'}, p))
+  list.push(...addIf(P.Bouffalant, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', region: 'North America'}, p))
+  list.push(...addIf(P.Axew, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Cloudy'}, p))
+  // list.push(...addIf(P.Deino, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
+  list.push(...addIf(P.Durant, {gate: CATCH_CHARM_DPPT, terrain: 'Forest', other: p.user.berryGrown >= 32}, p))
+  list.push(...addIf(P.Heatmor, {gate: CATCH_CHARM_DPPT, weather: 'Heat Wave', terrain: 'Forest', other: Badge.match(P.Durant, p.user.currentBadges, MATCH_REQS).match}, p))
 
   return {
     shinyMultipler: 1,
@@ -679,6 +700,14 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location?: Location) => {
   list.push(...addIf(P.Golurk, {gate: CATCH_CHARM_DPPT, terrain: 'Desert', other: time === 'Night'}, p))
   list.push(...addIf(P.Swanna, {gate: CATCH_CHARM_DPPT, terrain: 'Beach', weather: 'Cloudy'}, p))
   list.push(...addIf(P.Reuniclus, {gate: CATCH_CHARM_DPPT, region: 'North America', weather: 'Rain', terrain: 'Urban', other: darkstone}, p))
+  list.push(...addIf(P.Amoonguss, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', other: p.location.mossyRock}, p))
+  list.push(...addIf(P.Galvantula, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Rainforest'}, p))
+  list.push(...addIf(P.Zoroark, {gate: CATCH_CHARM_DPPT, weather: 'Fog', terrain: 'Forest'}, p))
+  list.push(...addIf(P.Klinklang, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Mountain'}, p))
+  list.push(...addIf(P.Ferrothorn, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', other: p.location.magneticField}, p))
+  // list.push(...addIf(P.Mienshao, {gate: CATCH_CHARM_DPPT, region: 'Asia', terrain: 'Urban'}, p))
+  list.push(...addIf(P.Fraxure, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Cloudy'}, p))
+  // list.push(...addIf(P.Zweilous, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
 
   return {
     shinyMultipler: 1,
@@ -715,6 +744,10 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, _, location): Encounter {
   list.push(...addIf(P.Mesprit, {other: user.currentBadges.includes(P.Azelf) &&
     user.currentBadges.includes(P.Uxie) &&
     !user.currentBadges.includes(P.Mesprit)}, p))
+
+  // Unova
+  list.push(...addIf(P.Haxorus, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Cloudy'}, p))
+  // list.push(...addIf(P.Hydreigon, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
 
   return {
     shinyMultipler: 1,
