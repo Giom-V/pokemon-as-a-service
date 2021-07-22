@@ -375,8 +375,8 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   encounter: P.Terrakion,
   recyclable: true,
 }, {
-  docId: L.COBALION,
-  quest: L.captureCobalion,
+  docId: L.VIRIZION,
+  quest: L.captureVirizion,
   badge: 'virizion',
   title: 'Swords of Justice: Graceful Grass',
   gate: CATCH_CHARM_DPPT,
