@@ -1694,7 +1694,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1,
+    power: 1.2,
     type: 'Ground',
     onBeforeMove: nop,
     onAfterMove: nop
@@ -5218,12 +5218,14 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack', defenseKey: 'spDefense',
     criticalHit: 1, accuracy: 1, power: 1.5,
     onBeforeMove: (inp) => {
+      const log = newLog()
       const casterTypes = [inp.caster.type1, inp.caster.type2].filter(Boolean);
       const targetTypes = [inp.target.type1, inp.target.type2].filter(Boolean);
       if (!casterTypes.some((type) => targetTypes.includes(type))) {
+        log.add('Synchronoise had no effect...')
         inp.move.failed = true;
       }
-      return newLog();
+      return log;
     },
     onAfterMove: nop,
   },
