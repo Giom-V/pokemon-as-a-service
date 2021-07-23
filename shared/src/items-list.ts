@@ -262,6 +262,38 @@ const ITEMS_TREASURE: ItemList = {
     label: 'Strange Souvenir',
     description: 'An odd trinket. Why is it here? Save this for later!'
   }),
+  reliccopper: Treasure({
+    label: 'Relic Copper',
+    description: 'An old copper coin. It is very valuable.',
+  }),
+  relicsilver: Treasure({
+    label: 'Relic Silver',
+    description: 'An old silver coin. It is highly valuable.',
+  }),
+  relicgold: Treasure({
+    label: 'Relic Gold',
+    description: 'An old gold coin. It is extremely valuable.',
+  }),
+  relicvase: Treasure({
+    label: 'Relic Vase',
+    description: 'An old vase from an ancient civilization. Wow it is valuable.',
+    sell: 40,
+  }),
+  relicband: Treasure({
+    label: 'Relic Band',
+    description: 'A bracelet from an ancient civilization. Wow it is valuable.',
+    sell: 60,
+  }),
+  relicstatue: Treasure({
+    label: 'Relic Statue',
+    description: 'A statue from an ancient civilization. Does it kinda look like you?',
+    sell: 80,
+  }),
+  reliccrown: Treasure({
+    label: 'Relic Crown',
+    description: "A crown from an ancient civilization. Sadly it doesn't fit.",
+    sell: 100,
+  })
 }
 
 const ITEMS_HOLD: ItemList = {
@@ -2238,13 +2270,16 @@ export const BAZAAR_OPEN = 0
 export const BAZAAR_CLOSED = 1
 export const BAZAAR_SOLDOUT = 2
 
+type Currency = 'pokeball' | 'heartscale' | 'redshard' | 'greenshard' |
+  'blueshard' | 'yellowshard' | 'shoalsalt' | 'shoalshell' | 'reliccopper' |
+  'relicsilver' | 'relicgold'
+
 export interface Bazaar {
   [bazaarId: string]: {
     name: string
     isOpen: (date: number, items: {[key: string]: number}) => 0 | 1 | 2
     maxItems?: number // Max to buy at a time
-    currency: 'pokeball' | 'heartscale' | 'redshard' | 'greenshard' |
-      'blueshard' | 'yellowshard' | 'shoalsalt' | 'shoalshell',
+    currency: Currency,
     items: {
       name: ItemId
       rate: number
@@ -2699,5 +2734,59 @@ export const BAZAAR: Bazaar = {
       name: 'griseousorb',
       rate: 4,
     }]
+  },
+  ruinManiac1: {
+    name: 'Ruin Fan',
+    isOpen: (date, items) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      // 12am - 8am
+      if (hours < 8) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'reliccopper',
+    maxItems: 1,
+    items: [{
+      name: 'tm-Relic Song',
+      rate: 15,
+    }],
+  },
+  ruinManiac2: {
+    name: 'Ruin Fan',
+    isOpen: (date, items) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      // 8am - 4pm
+      if (hours >= 8 && hours < 16) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'relicsilver',
+    maxItems: 1,
+    items: [{
+      name: 'tm-Relic Song',
+      rate: 5,
+    }],
+  },
+  ruinManiac3: {
+    name: 'Ruin Fan',
+    isOpen: (date, items) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      // 4pm - 12am
+      if (hours >= 16) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'relicgold',
+    maxItems: 1,
+    items: [{
+      name: 'tm-Relic Song',
+      rate: 3,
+    }],
   },
 }
