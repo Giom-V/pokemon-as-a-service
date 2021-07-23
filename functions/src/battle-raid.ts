@@ -10,7 +10,7 @@ import * as P from './shared/type-pokemon'
 import { UserDoc, DbRaid, Notification, Users } from './db-types';
 import { Location } from './shared/locations-list'
 import {
-  SHINY_CHARM, POKEDOLL, CATCH_CHARM_RBY, CATCH_CHARM_GSC, GLOBAL_QUEST_DATE,
+  SHINY_CHARM, POKEDOLL, GLOBAL_QUEST_DATE,
 } from './shared/quests';
 import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
@@ -21,7 +21,7 @@ import { RuntimeOptions } from 'firebase-functions';
 import {PokemonQuestArgs} from './dowsing-machine.utils'
 import { violatesSpeciesClause, violatesRoomSize, raidBattleSettings, getPityCount } from './battle-raid.utils';
 import { getLocation } from './location';
-import { RaidBoss, standardBosses, regionBoss, forecastBoss, terrainBoss, timeBoss, bossPrizes, BOOSTED_SHINY, getAvailableBosses } from './shared/raid-bosses';
+import { RaidBoss, standardBosses, bossPrizes, BOOSTED_SHINY, getAvailableBosses } from './shared/raid-bosses';
 import { hasItem, awardItem, calculateNetWorth } from './users.utils';
 import { ItemId } from './shared/type-item';
 import { timeOfDay } from './location.utils';
@@ -127,7 +127,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     console.info(`lastPokeball not a timestamp ${lastPokeball}`)
     return lastPokeball
   })()
-  const questArgs: PokemonQuestArgs = {
+  const questArgs: Requirements = {
     battleStadiumRecord: hostData.battleStadiumRecord,
     currentBadges: hostData.currentBadges as P.BadgeId[],
     hiddenItemsFound: hostData.hiddenItemsFound,
@@ -138,6 +138,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     researchCompleted: hostData.researchCompleted,
     userJoinedDate: userJoin,
     berryGrown: hostData.berryGrown,
+    totalTrades: hostData.trainersTraded + hostData.gtsTraded,
   }
   if (raidBattleSettings[rating].eligible && !raidBattleSettings[rating].eligible(questArgs)) {
     throw new functions.https.HttpsError('failed-precondition',
@@ -362,7 +363,7 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
       console.info('lastPokeball not a timestamp', lastPokeball)
       return lastPokeball
     })()
-    const questArgs: PokemonQuestArgs = {
+    const questArgs: Requirements = {
       battleStadiumRecord: hostData.battleStadiumRecord,
       currentBadges: hostData.currentBadges as P.BadgeId[],
       hiddenItemsFound: hostData.hiddenItemsFound,
@@ -373,6 +374,7 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
       researchCompleted: hostData.researchCompleted,
       userJoinedDate: userJoin,
       berryGrown: hostData.berryGrown,
+      totalTrades: hostData.trainersTraded + hostData.gtsTraded,
     }
 
     const newboss = (() => {

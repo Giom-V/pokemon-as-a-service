@@ -5,7 +5,7 @@ import * as Pkmn from '../pokemon'
 import { Globe } from '../locations-list'
 import { ItemId } from '../type-item'
 import { BadgeId } from '../pokemon/types'
-import { Pokemon } from '../badge2'
+import { Badge, Pokemon } from '../badge2'
 
 test('Eevee hours', t => {
   const friendship = ItemAvailability.kelpsy
@@ -150,6 +150,7 @@ test('Basic evolutions', t => {
     P.Magneton,
     Pokemon(P.Snorunt, {gender: 'female'}),
     Pokemon(P.Bidoof, {gender: 'female'}),
+    P.Cherubi,
   ]
   const hours = 1
   const location = Globe['US-MTV']
@@ -196,6 +197,14 @@ test('Basic evolutions', t => {
     index: 4,
     output: Pokemon(P.Bibarel, {gender: 'female'}),
   })
+
+  const unformedCherubiToFormedCherrim = useItem({
+    target: P.Cherubi,
+    item: 'rarecandy',
+    location, currentBadges, hours, items,
+  })
+  const cherrim = new Badge(unformedCherubiToFormedCherrim.output)
+  t.true(['overcast', 'sunshine'].includes(cherrim.form))
 })
 
 test('Form shifts', t => {
@@ -257,7 +266,7 @@ test('Form shifts', t => {
     consumedItem: false,
     index: 5,
     output: Pokemon(P.Cherrim, {form: 'sunshine', shiny: true, var: 1}),
-  })  
+  })
 })
 
 test('Functional evolutions', t => {
@@ -343,7 +352,7 @@ test('Burmy evolution', t => {
   }), {
     consumedItem: true,
     index: 3,
-    output: Pokemon(P.Wormadam_Trash, {form: 'trash', gender: 'female'}),
+    output: Pokemon(P.Wormadam, {form: 'trash', gender: 'female'}),
   })
 
   t.deepEqual(useItem({
@@ -353,7 +362,7 @@ test('Burmy evolution', t => {
   }), {
     consumedItem: true,
     index: 5,
-    output: Pokemon(P.Mothim, {gender:'male', form: 'plant'}),
+    output: Pokemon(P.Mothim, {gender:'male'}),
   })
 })
 

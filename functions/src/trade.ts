@@ -9,8 +9,9 @@ import { ITEMS } from './shared/items-list';
 import { hasItem } from './users.utils';
 import { swap } from './gts.utils';
 import * as A from './adventure-log'
+import { salamander } from './salamander';
 
-const db = admin.firestore()
+const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
 
 // Note: The lack of transactions being used can cause data loss issues
@@ -147,25 +148,29 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
     try {
       await db.runTransaction(async t => {
         // FIXME: Update GTS / trade adventure log at some point
-
-        A.updatePokedex(t, { speciesId: room.host.offerSpecies, userId: room.host.id })
-        A.updatePokedex(t, { speciesId: room.player.offerSpecies, userId: room.player.id })
+        await A.updatePokedex(t._raw, { speciesId: room.host.offerSpecies, userId: room.host.id })
+      })
+      await db.runTransaction(async t => {
+        await A.updatePokedex(t._raw, { speciesId: room.player.offerSpecies, userId: room.player.id })
       })
     } catch (e) {
       console.error('Cannot update adventure log', e)
-    }
+      }
 
     return await db.runTransaction(async t => {
-      const hostDoc = await t.get(db.collection('users').doc(room.host.id))
-      const host = hostDoc.data() as Users.Doc
-      const playerDoc = await t.get(db.collection('users').doc(room.player.id))
-      const player = playerDoc.data() as Users.Doc
+      const hostDoc = await t.get<Users.Doc>(db.collection('users').doc(room.host.id)._raw)
+      const host = hostDoc.data()
+      const playerDoc = await t.get<Users.Doc>(db.collection('users').doc(room.player.id)._raw)
+      const player = playerDoc.data()
 
       const dataP = swap(host, player, room.player.id, room.host.offerSpecies, room.host.offerItem)
-      const dataH = swap(player, host, room.host.id, room.player.offerSpecies, room.player.offerItem)
-    
-      t.update(hostDoc.ref, host)
-      t.update(playerDoc.ref, player)
+      const dataH = swap(player, host, room.host.id, room.player.offerSpecies, room.player.offerItem);
+
+      (host as any).trainersTraded = FieldValue.increment(1);
+      (player as any).trainersTraded = FieldValue.increment(1);
+
+      t.update<Users.Doc>(hostDoc.ref, host)
+      t.update<Users.Doc>(playerDoc.ref, player)
 
       // Reset confirmations
       await t.update(roomDoc.ref, {

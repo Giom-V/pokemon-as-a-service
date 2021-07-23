@@ -64,10 +64,12 @@ async function syncBadgesToSheet(auth) {
     ...Object.values(datastore)
       .filter(value => value.forms)
       .map(value => value.forms),
-    P.Spiritomb,
-    ...SHINY_LIST_ALL.map(simple => `${simple}-shiny`)
+    ...SHINY_LIST_ALL.map(simple => `${simple}-shiny`),
   ]
   for (let i = 1; i <= 493; i++) {
+    validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
+  }
+  for (let i = 495; i <= 503; i++) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
@@ -132,6 +134,7 @@ async function syncBadgesToSheet(auth) {
       let ldapList = new Set()
       for (const badgeId of currentBadges) {
         const badge = new Badge(badgeId)
+        badge.gender = '' // No gender badges?
         if (validBadges.includes(badge.toSprite())) {
           ldapList.add(badge.toSprite())
         } else {
@@ -538,16 +541,14 @@ const adminForbesCronRuntime = {
 exports.admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
     .pubsub.schedule('0 0 * * 3').onRun(async() => {
   
-  const querySnapshot = await db.collection('users').get<Users.Doc>()
   let priceList = []
-
-  for (let i = 0; i < querySnapshot.docs.length; i++) {
-    const user = querySnapshot.docs[i].data()
+  await forEveryUser((user, ref) => {
     const {ldap, items} = user
-    if (!items) continue
+    if (!items) return
     const netWorth = calculateNetWorth(user)
-    priceList.push({ldap, netWorth, id: querySnapshot.docs[i].id})
-  }
+    priceList.push({ldap, netWorth, id: ref.id})
+  })
+
   // Sort to get the wealthiest
   const sortedList = priceList.sort((a, b) => {
     return b.netWorth - a.netWorth

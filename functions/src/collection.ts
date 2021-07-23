@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge } from './shared/badge2';
+import { Badge, MATCH_REQS } from './shared/badge2';
 import * as Utils from './utils';
 import * as Sprite from './shared/sprites';
 import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, deduplicate } from './encounter'
@@ -161,13 +161,21 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         // (Swarms[location.region] === selectedPokemon ? 1.5 : 1) // Swarms are slightly improved.
   
       const badge = new Badge(selectedPokemon)
-      if (SHINY_LIST.includes(selectedPokemon) && Math.random() < shiny) {
+      const canBeShiny = Badge.match(selectedPokemon, SHINY_LIST, MATCH_REQS).match
+      if (canBeShiny && Math.random() < shiny) {
         // Oh wow it's a shiny!
         badge.shiny = true
       }
-      if (Pkmn.get(selectedPokemon).gender) {
+      const dbPkmn = Pkmn.get(selectedPokemon)
+      if (dbPkmn.gender) {
         // Give them a random gender if possible
-        badge.gender = Utils.randomItem(Pkmn.get(selectedPokemon).gender)
+        badge.gender = Utils.randomItem(dbPkmn.gender)
+      }
+      // For Pokemon like Burmy, this shouldn't matter if their form is pre-determined.
+      // But for Pokemon like Spinda, they should have forms.
+      if (!badge.form && dbPkmn.syncableForms) {
+        // Give them a random form if possible
+        badge.gender = Utils.randomItem(dbPkmn.syncableForms)
       }
       selectedPokemon = badge.toString()
     
@@ -210,7 +218,12 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       // 5% chance to get a hold item
       const simpleSelection = new Badge(selectedPokemon).toSimple()
       if (HOLD_ITEMS_5[simpleSelection] && Math.random() < ITEM_RATE_RARE) {
-        holdItem = HOLD_ITEMS_5[simpleSelection]
+        const itemSelect = HOLD_ITEMS_5[simpleSelection]
+        if (Array.isArray(itemSelect)) {
+          holdItem = Utils.randomItem(itemSelect)
+        } else {
+          holdItem = itemSelect
+        }
       }
       // 15% chance to get a hold item
       if (HOLD_ITEMS_15[simpleSelection] && Math.random() < ITEM_RATE_UNCOMMON) {

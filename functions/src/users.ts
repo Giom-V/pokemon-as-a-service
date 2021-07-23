@@ -374,6 +374,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
         kanto.length === 151 &&
         johto.length === 100 &&
         hoenn.length === 135
+        // sinnoh.length === 108
 
       console.log(`${userId} - Shiny Charm ${getShinyCharm}`)
 

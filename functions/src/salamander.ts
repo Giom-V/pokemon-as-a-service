@@ -138,6 +138,10 @@ export class SalamanderTxn {
     this.txn = txn
   }
 
+  get _raw() {
+    return this.txn
+  }
+
   async create<T>(data: T): Promise<SalamanderSnapshot<T>> {
     return this.create(data)
   }

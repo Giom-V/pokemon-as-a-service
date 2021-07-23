@@ -62,6 +62,11 @@ export const TYPE_DPPT_HOLD: ItemId[] = [
   'choicescarf', 'choicespecs', 'blacksludge', 'expertbelt', 'metronome',
 ]
 
+export const TYPE_BW_HOLD: ItemId[] = [
+  'airballoon', 'healthwing', 'musclewing', 'resistwing', 'geniuswing',
+  'cleverwing', 'swiftwing',
+]
+
 const TYPE_ITEMS = [...TYPE_ITEMS_A, ...TYPE_ITEMS_B]
 
 export const TMS_RB: ItemId[] = [
@@ -70,7 +75,7 @@ export const TMS_RB: ItemId[] = [
   'tm-Dragon Rage', 'tm-Dig',
   'tm-Bide', 'tm-Bubble Beam', 'tm-Thunderbolt', 'tm-Mega Drain',
   'tm-Sludge', 'tm-Psywave', 'tm-Fire Blast', 'tm-Earthquake',
-  'tm-Egg Bomb',
+  'tm-Egg Bomb', 'tm-Fire Spin',
 ]
 
 export const TMS_GS: ItemId[] = [
@@ -82,7 +87,8 @@ export const TMS_GS: ItemId[] = [
 export const TMS_RSE: ItemId[] = [
   'tm-Rock Tomb', 'tm-Focus Punch', 'tm-Shock Wave', 'tm-Overheat',
   'tm-Facade', 'tm-Aerial Ace', 'tm-Extrasensory', 'tm-Water Pulse',
-  'tm-Dive', 'tm-Nature Power', 'tm-Secret Power',
+  'tm-Dive', 'tm-Nature Power', 'tm-Secret Power', 'tm-Sand Tomb',
+  'tm-Weather Ball',
 ]
 
 export const TMS_DPPt: ItemId[] = [
@@ -91,10 +97,15 @@ export const TMS_DPPt: ItemId[] = [
   'tm-Charge Beam', 'tm-Dark Pulse',
 ]
 
+export const TMS_BW: ItemId[] = [
+  'tm-Sludge Wave', 'tm-Chip Away', 'tm-Steamroller', 'tm-Electroweb',
+  'tm-Bulldoze', 'tm-Sky Drop', 'tm-Frost Breath', 'tm-Dual Chop',
+]
+
 export const TRS_RB: ItemId[] = [
   'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
   'tr-Thunder Wave', 'tr-Metronome', 'tr-Agility', 'tr-Mimic',
-  'tr-Poison Powder', 'tr-Haze',
+  'tr-Poison Powder', 'tr-Haze', 'tr-Leech Seed',
 ]
 
 export const TRS_GS: ItemId[] = [
@@ -116,9 +127,19 @@ export const TRS_DPPt: ItemId[] = [
   'tr-Trick Room', 'tr-Tailwind',
 ]
 
+export const TRS_BW: ItemId[] = [
+  'tr-Telekinesis', 'tr-Autotomize', 'tr-Cotton Guard', 'tr-Work Up', 'tr-Shift Gear',
+  'tr-Shell Smash', 'tr-Coil', 'tr-Soak', 'tr-Magic Room', 'tr-Wonder Room',
+  'tr-Guard Split', 'tr-Power Split', 'tr-Quick Guard', 'tr-Hone Claws',
+]
+
 export const TREASURE: ItemId[] = [
   'bigmushroom', 'bigpearl', 'nugget', 'redshard', 'greenshard', 'blueshard',
   'yellowshard', 'heartscale', 'shoalsalt', 'shoalshell',
+]
+
+export const TREASURE_RARE: ItemId[] = [
+  'bignugget', 'pearlstring', 'balmmushroom', 'cometshard',
 ]
 
 export const RAIDS_1: ItemId[] = [
@@ -240,4 +261,22 @@ export const PRIZE_TIERS = [{
     ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD,
     ...TYPE_ELEMENTAL_BERRY, ...TYPE_PINCH_BERRY,
     ...TYPE_TREASURE_BERRY]
+}, {
+  wins: winTier(15),
+  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
+    ...TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
+    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD,
+    ...TYPE_ELEMENTAL_BERRY, ...TYPE_PINCH_BERRY,
+    ...TYPE_TREASURE_BERRY,
+    ...TMS_BW, ...TRS_BW, ...TREASURE_RARE]
+}, {
+  wins: winTier(16),
+  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
+    ...TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
+    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD,
+    ...TYPE_ELEMENTAL_BERRY, ...TYPE_PINCH_BERRY,
+    ...TYPE_TREASURE_BERRY,
+    ...TMS_BW, ...TRS_BW, ...TREASURE_RARE, ...TYPE_BW_HOLD]
 }]

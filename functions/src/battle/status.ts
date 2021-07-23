@@ -61,7 +61,8 @@ export const StatusMap: IStatusMap = {
     onTurnStart: nop,
     onTurnEnd: (target, status) => { 
       const log = newLog()
-      if (status.turnsActive === 4 && Math.random() < 0.5 || status.turnsActive > 4) {
+      const turnsActive = status['longer'] ? 7 : 4
+      if (status.turnsActive === turnsActive && Math.random() < 0.5 || status.turnsActive > turnsActive) {
         removeCondition(target, 'Bound')
         log.add(`${target.species} became unbound`)
         return log

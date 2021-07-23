@@ -94,13 +94,9 @@ const TX = (cat: 'tm' | 'tr', move: MoveId): string => {
   return `${cat}-${move}`
 }
 
-interface ItemList {
-  [key: string]: Item
-}
+type ItemList = Record<string, Item>
 
-interface BerryList {
-  [key: string]: Berry
-}
+type BerryList = Record<string, Berry>
 
 function Pokeball(opts: {label: string, description: string, buy: number, sell: number}): Item {
   const {label, description, buy, sell} = opts
@@ -265,6 +261,38 @@ const ITEMS_TREASURE: ItemList = {
   strangesouvenir: Treasure({
     label: 'Strange Souvenir',
     description: 'An odd trinket. Why is it here? Save this for later!'
+  }),
+  reliccopper: Treasure({
+    label: 'Relic Copper',
+    description: 'An old copper coin. It is very valuable.',
+  }),
+  relicsilver: Treasure({
+    label: 'Relic Silver',
+    description: 'An old silver coin. It is highly valuable.',
+  }),
+  relicgold: Treasure({
+    label: 'Relic Gold',
+    description: 'An old gold coin. It is extremely valuable.',
+  }),
+  relicvase: Treasure({
+    label: 'Relic Vase',
+    description: 'An old vase from an ancient civilization. Wow it is valuable.',
+    sell: 40,
+  }),
+  relicband: Treasure({
+    label: 'Relic Band',
+    description: 'A bracelet from an ancient civilization. Wow it is valuable.',
+    sell: 60,
+  }),
+  relicstatue: Treasure({
+    label: 'Relic Statue',
+    description: 'A statue from an ancient civilization. Does it kinda look like you?',
+    sell: 80,
+  }),
+  reliccrown: Treasure({
+    label: 'Relic Crown',
+    description: "A crown from an ancient civilization. Sadly it doesn't fit.",
+    sell: 100,
   })
 }
 
@@ -860,13 +888,13 @@ const ITEMS_FERTILIZER: ItemList = {
   berrymulch: {
     label: 'Berry Mulch', category: 'fertilizer',
     description: 'A mulch made from berries that increases yield slightly.',
-    buy: 0, sell: 0,
+    buy: 3, sell: 1,
     battle: false, daycare: false,
   },
   pokebeans: {
     label: 'Beans', category: 'fertilizer',
     description: 'A mulch made of ground-up beans. It decreases growth time.',
-    buy: 0, sell: 0,
+    buy: 3, sell: 1,
     battle: false, daycare: false,
   }
 }
@@ -1163,7 +1191,49 @@ const ITEMS_BATTLE: ItemList = {
   },
   cellbattery: {
     label: 'Cell Battery', category: 'battle',
-    description: 'A small chunk of Lithum-Ion that boosts attack when hit by an Electric-type move.',
+    description: 'A small chunk of Lithium-Ion that boosts attack when hit by an Electric-type move.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  ringtarget: {
+    label: 'Ring Target', category: 'battle',
+    description: 'Allows the holder to be hit by any move regardless of type immunity.',
+    buy: 0, sell: 12,
+    battle: true, daycare: false,
+  },
+  healthwing: {
+    label: 'Health Wing', category: 'battle',
+    description: 'Restores a bit of health at the end of the first turn. Tastes foul.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  swiftwing: {
+    label: 'Swift Wing', category: 'battle',
+    description: 'Boosts speed when consumed. Tastes foul.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  musclewing: {
+    label: 'Muscle Wing', category: 'battle',
+    description: 'Boosts attack when consumed. Tastes foul.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  resistwing: {
+    label: 'Resist Wing', category: 'battle',
+    description: 'Boosts defense when consumed. Tastes foul.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  geniuswing: {
+    label: 'Genius Wing', category: 'battle',
+    description: 'Boosts special attack when consumed. Tastes foul.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  cleverwing: {
+    label: 'Clever Wing', category: 'battle',
+    description: 'Boosts special defense when consumed. Tastes foul.',
     buy: 0, sell: 6,
     battle: true, daycare: false,
   },
@@ -2200,13 +2270,16 @@ export const BAZAAR_OPEN = 0
 export const BAZAAR_CLOSED = 1
 export const BAZAAR_SOLDOUT = 2
 
+type Currency = 'pokeball' | 'heartscale' | 'redshard' | 'greenshard' |
+  'blueshard' | 'yellowshard' | 'shoalsalt' | 'shoalshell' | 'reliccopper' |
+  'relicsilver' | 'relicgold'
+
 export interface Bazaar {
   [bazaarId: string]: {
     name: string
     isOpen: (date: number, items: {[key: string]: number}) => 0 | 1 | 2
     maxItems?: number // Max to buy at a time
-    currency: 'pokeball' | 'heartscale' | 'redshard' | 'greenshard' |
-      'blueshard' | 'yellowshard' | 'shoalsalt' | 'shoalshell',
+    currency: Currency,
     items: {
       name: ItemId
       rate: number
@@ -2661,5 +2734,59 @@ export const BAZAAR: Bazaar = {
       name: 'griseousorb',
       rate: 4,
     }]
+  },
+  ruinManiac1: {
+    name: 'Ruin Fan',
+    isOpen: (date, items) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      // 12am - 8am
+      if (hours < 8) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'reliccopper',
+    maxItems: 1,
+    items: [{
+      name: 'tm-Relic Song',
+      rate: 15,
+    }],
+  },
+  ruinManiac2: {
+    name: 'Ruin Fan',
+    isOpen: (date, items) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      // 8am - 4pm
+      if (hours >= 8 && hours < 16) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'relicsilver',
+    maxItems: 1,
+    items: [{
+      name: 'tm-Relic Song',
+      rate: 5,
+    }],
+  },
+  ruinManiac3: {
+    name: 'Ruin Fan',
+    isOpen: (date, items) => {
+      const timestamp = new Date(date)
+      const hours = timestamp.getUTCHours()
+      // 4pm - 12am
+      if (hours >= 16) {
+        return BAZAAR_OPEN
+      }
+      return BAZAAR_CLOSED
+    },
+    currency: 'relicgold',
+    maxItems: 1,
+    items: [{
+      name: 'tm-Relic Song',
+      rate: 3,
+    }],
   },
 }

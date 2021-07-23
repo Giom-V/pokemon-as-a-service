@@ -1,10 +1,11 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { moonstoneEvent, bugcatchingContest, Swarms } from './encounter'
+import { moonstoneEvent, bugcatchingContest } from './encounter'
 import { randomItem } from './utils'
 import { Location, WeatherType, Globe, season } from './shared/locations-list'
 import { babyProduced, parents } from './shared/breeding-club'
 import { GLOBAL_QUEST_DATE } from './shared/quests'
+import { Swarms } from './shared/swarms'
 
 const db = admin.firestore()
 
@@ -221,7 +222,6 @@ export const location_list = functions.https.onCall(async (_, context) => {
       babyProduced,
       parents,
     },
-    /* To come */
     swarms: Swarms,
     locations,
   }

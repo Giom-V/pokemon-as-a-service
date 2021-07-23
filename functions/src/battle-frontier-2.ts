@@ -970,37 +970,6 @@ async function matchup(
   return execute(playerPokemon, opponentPokemon, undefined, location)
 }
 
-// TODO: Migrate to the shared tiers file
-const BATTLE_RULES = {
-  Traditional: {
-    PokemonSlots: 1
-  },
-  'Red Cup': {
-    PokemonSlots: 1
-  },
-  'Emerald Cup': {
-    PokemonSlots: 2,
-    Gift: [{
-      label: 'redorb',
-      giftId: RED_ORB
-    }, {
-      label: 'blueorb',
-      giftId: BLUE_ORB
-    }]
-  },
-  'Platinum Cup': {
-    PokemonSlots: 2,
-  },
-  'Tiny Cup': {
-    PokemonSlots: 1
-  },
-}
-
-interface Gift {
-  label: string
-  giftId: string
-}
-
 interface BattleStadiumDoc {
   species: string[]
   opponent: string[]
@@ -1036,7 +1005,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
         `Tier ${tier} does not seem to exist`)
   }
 
-  const SLICE = BATTLE_RULES[tier].PokemonSlots
+  const SLICE = BATTLE_TIERS[tier].rules.slots
 
   if (species.length < SLICE) {
     throw new functions.https.HttpsError('not-found',
@@ -1224,10 +1193,10 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
     })
   }
 
-  const prize: Gift | ItemId | undefined = (() => {
+  const prize: any | ItemId | undefined = (() => {
     if (match.result === RESULT_PLAYER_VICTORY) {
-      if (BATTLE_RULES[tier].Gift) {
-        const filteredGifts = BATTLE_RULES[tier].Gift.filter(gift =>
+      if (BATTLE_TIERS[tier].prizes) {
+        const filteredGifts = BATTLE_TIERS[tier].prizes.filter(gift =>
           !hiddenItemsFound.includes(gift.giftId))
         if (filteredGifts.length > 0) {
           return filteredGifts[0]
@@ -1274,11 +1243,11 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
       // Double the reward with an Amulet Coin
       if (heldItems.includes('amuletcoin')) {
         if (prize) {
-          awardItem(user, prize, 2 * prizeMultiplier)
+          awardItem(user, prize as ItemId, 2 * prizeMultiplier)
         }
       } else {
         if (prize) {
-          awardItem(user, prize, 1 * prizeMultiplier)
+          awardItem(user, prize as ItemId, 1 * prizeMultiplier)
         }
       }
       await transaction.update(userTransRef.ref, { battleStadiumRecord, items })
@@ -1369,7 +1338,7 @@ exports.battle_stadium_history = functions.https.onCall(async (_, context) => {
     }
     try {
       html += `- Your`
-      for (let i = 0; i < BATTLE_RULES[battle.tier].PokemonSlots; i++) {
+      for (let i = 0; i < BATTLE_TIERS[battle.tier].rules.slots; i++) {
         if (battle.species[i]) {
           html += `<img src="${Sprite.pkmn(battle.species[i] as BadgeId)}"/>`
         }
@@ -1377,7 +1346,7 @@ exports.battle_stadium_history = functions.https.onCall(async (_, context) => {
         speciesUsed.push(speciesId)
       }
       html += ` versus `
-      for (let i = 0; i < BATTLE_RULES[battle.tier].PokemonSlots; i++) {
+      for (let i = 0; i < BATTLE_TIERS[battle.tier].rules.slots; i++) {
         if (battle.opponent[i]) {
           html += `<img src="${Sprite.pkmn(battle.opponent[i] as BadgeId)}"/>`
         }

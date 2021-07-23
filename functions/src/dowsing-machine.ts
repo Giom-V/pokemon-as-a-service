@@ -62,11 +62,10 @@ interface DowseEggDoc {
 
 exports.dowse = functions.https.onCall(async (data, context) => {
   const userId = context.auth.uid
-  const {hiddenId} = data
-  console.info(`Hidden Id ${hiddenId}`)
-  const hiddenItem = hiddenId.replace('?', '')
+  const hiddenItem = data.hiddenId.replace('?', '')
+  console.info(`Hidden Id ${hiddenItem} for ${userId}`)
 
-  const isLegendaryQuest = Q.LEGENDARY_ITEM_QUESTS.filter(item => item.docId === hiddenId)
+  const isLegendaryQuest = Q.LEGENDARY_ITEM_QUESTS.filter(item => item.docId === hiddenItem)
   if (isLegendaryQuest.length) {
     // We can short-circuit the lookup
     const dowse: DowsePokemonDoc = {
@@ -74,6 +73,7 @@ exports.dowse = functions.https.onCall(async (data, context) => {
       encounter: isLegendaryQuest[0].encounter,
       noShare: false,
     }
+    console.log('Short circuit', isLegendaryQuest[0].encounter)
     return await foundPokemon(userId, dowse, hiddenItem)
   }
 
@@ -104,7 +104,7 @@ exports.dowse = functions.https.onCall(async (data, context) => {
       }
     }
   } else {
-    console.error('Hidden ID doc', hiddenId, 'does not exist')
+    console.error('Hidden ID doc', hiddenItem, 'does not exist')
     throw new functions.https.HttpsError('not-found', 'Nothing was found nearby.');
   }
 })
@@ -199,7 +199,8 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
     const {
       currentBadges, hiddenItemsFound, items,
       lastPokeball, location, battleStadiumRecord,
-      researchCompleted, raidRecord, berryGrown
+      researchCompleted, raidRecord, berryGrown,
+      trainersTraded, gtsTraded,
     } = user.data()
 
     if (hiddenItemsFound.includes(hiddenItem)) {
@@ -221,7 +222,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       return await getLocation('US-MTV')
     })() as Location
 
-    const questArgs: PokemonQuestArgs = {
+    const questArgs: L.Requirements = {
       userJoinedDate: userJoin,
       location: locationDoc,
       currentBadges,
@@ -232,6 +233,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       researchCompleted,
       raidRecord,
       berryGrown,
+      totalTrades: (trainersTraded || 0) + (gtsTraded || 0),
     }
 
     // Conditional capture
@@ -429,7 +431,8 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
     const {
       currentBadges, hiddenItemsFound, items,
       lastPokeball, location, battleStadiumRecord,
-      researchCompleted, raidRecord, berryGrown
+      researchCompleted, raidRecord, berryGrown,
+      trainersTraded, gtsTraded,
     } = user.data()
 
     const userJoin = (() => {
@@ -446,7 +449,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
       return await getLocation('US-MTV')
     })() as Location
 
-    const questArgs: PokemonQuestArgs = {
+    const questArgs: L.Requirements = {
       userJoinedDate: userJoin,
       location: locationDoc,
       currentBadges,
@@ -457,6 +460,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
       researchCompleted,
       raidRecord,
       berryGrown,
+      totalTrades: (trainersTraded || 0) + (gtsTraded || 0),
     }
 
     // Conditional capture

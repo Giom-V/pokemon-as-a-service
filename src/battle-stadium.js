@@ -136,6 +136,7 @@ class BattleStadium extends PolymerElement {
           <paper-radio-button name="Red Cup">Red Cup</paper-radio-button>
           <paper-radio-button name="Emerald Cup">Emerald Cup</paper-radio-button>
           <paper-radio-button name="Platinum Cup">Platinum Cup</paper-radio-button>
+          <paper-radio-button name="Plasma Cup">Plasma Cup</paper-radio-button>
           <paper-radio-button name="Tiny Cup">Tiny Cup</paper-radio-button>
         </paper-radio-group>
 
@@ -143,6 +144,9 @@ class BattleStadium extends PolymerElement {
         <pokemon-picker id="pokemon"></pokemon-picker>
         <item-dialog id="bag2"></item-dialog>
         <item-picker id="bag"></item-picker>
+        <p>
+          For this tier, select {{selectedTier.rules.slots}} Pokémon.
+        </p>
         <paper-toggle-button id="toggle-practice">Practice (No time limit)</paper-toggle-button><br>
         <paper-button raised id="start-battle">Battle</paper-button>
         <br><span id="picker-msg"></span>
@@ -459,8 +463,9 @@ class BattleStadium extends PolymerElement {
     this.$['tiers'].onclick = () => {
       const tier = this.$['tiers'].selected
       this.elPokemon.useFilter(TIERS[tier])
-      this.elPokemon.multiple = true // Emerald tier
-      this.elBag.multiple = true // Emerald tier
+      this.set('selectedTier', BATTLE_TIERS[tier])
+      this.elPokemon.multiple = this.selectedTier.rules.slots > 1
+      this.elBag.multiple = this.selectedTier.rules.slots > 1
     }
 
     this.$['toggle-practice'].onclick = () => {
@@ -468,8 +473,8 @@ class BattleStadium extends PolymerElement {
         this.elPokemon.multiple = true
         this.elBag.multiple = true
       } else {
-        this.elPokemon.multiple = true // Emerald tier
-        this.elBag.multiple = true // Emerald tier
+        this.elPokemon.multiple = this.selectedTier.rules.slots > 1
+        this.elBag.multiple = this.selectedTier.rules.slots > 1
       }
     }
 

@@ -32,6 +32,8 @@ export const validNoOps = [
   P.Seadra,
   P.Porygon,
   P.Clamperl,
+  P.Gurdurr,
+  P.Boldore,
 ]
 
 export const tradeEvolutionsMap: TradeEvolutionMap = {
@@ -158,6 +160,20 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
     name2: 'Dusknoir',
     consumesItem: true,
     valid: (item) => item === 'reapercloth',
+  },
+  [P.Boldore]: {
+    badge: P.Gigalith,
+    name1: 'Boldore',
+    name2: 'Gigalith',
+    consumesItem: false,
+    valid: () => true
+  },
+  [P.Gurdurr]: {
+    badge: P.Conkeldurr,
+    name1: 'Gurdurr',
+    name2: 'Conkeldurr',
+    consumesItem: false,
+    valid: () => true
   },
 }
 
