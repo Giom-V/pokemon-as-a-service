@@ -7,16 +7,16 @@ export const potentialPrizes: ItemId[][] = [
   /* 1-Star */
   [
     ...Prizes.TYPE_RSE_BERRY,
-    ...Prizes.TRS_RB, ...Prizes.TRS_GS,
+    ...Prizes.TRS_RB, ...Prizes.TRS_GS, ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
     ...Prizes.BALLS_C, ...Prizes.BALLS_D,
     ...Prizes.TREASURE, ...Prizes.RAIDS_1
   ],
   /* 2-Star */
   [
     ...Prizes.TYPE_RSE_BERRY,
-    ...Prizes.TMS_RB, ...Prizes.TMS_GS,
-    ...Prizes.TYPE_ITEMS_A, ...Prizes.TYPE_ITEMS_B, ...Prizes.TREASURE,
-    ...Prizes.RAIDS_1
+    ...Prizes.TMS_RB, ...Prizes.TMS_GS, ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt,
+    ...Prizes.TYPE_ITEMS_A, ...Prizes.TYPE_ITEMS_B,
+    ...Prizes.TREASURE, ...Prizes.RAIDS_1
   ],
   /* 3-Star */
   [
