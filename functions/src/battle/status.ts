@@ -105,7 +105,27 @@ export const StatusMap: IStatusMap = {
       return { msg: [] }
     }
   },
-  // Charging for 2-turn moves
+  /**
+   * For the move Charge.
+   */
+  Charged: {
+    name: 'Charged', turnsActive: 0,
+    onActivation: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+    onTargetMove: ({caster, move}) => {
+      if (move.type === 'Electric') {
+        move.power *= 2
+        removeCondition(caster, 'Charged')
+      }
+      return newLog()
+    },
+    onTurnEnd: nop,
+    onTurnStart: nop,
+  },
+  /**
+   * Charging for 2-turn moves
+   */
   Charging: {
     name: 'Charging',
     turnsActive: 0,

@@ -242,7 +242,8 @@ export type TStatus =
   'WindingRazors' |
   'SkullDrawn' |
   'SkyPrepared' |
-  'Immobile'
+  'Immobile' |
+  'Charged'
 
 /**
  * Represents a status effect or condition in battle.
