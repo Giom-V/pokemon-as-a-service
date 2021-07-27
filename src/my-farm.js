@@ -12,7 +12,8 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './shared/sprites.js';
 import {getNextPlotCost, getTotalPlots, isBerryHarvestable} from './shared/farming'
-import { Badge } from './shared/badge.js';
+import { Badge } from './shared/badge2';
+import { ITEMS } from './shared/items-list.js';
 
 class MyFarm extends PolymerElement {
   static get template() {
@@ -248,15 +249,17 @@ class MyFarm extends PolymerElement {
     try {
       const res = await firebase.functions().httpsCallable('berry_harvest')({ index })
       const {badge, berry, berryYield, weed} = res.data
-      document.getElementById('quest-dialog-head').innerText = `You plucked some ${berry} berries`
-      let msg = `You received <b>${berryYield.toLocaleString()} ${berry}</b> berries from the plot. `
+      const berryLabel = ITEMS[berry].label.split(' ')[0]
+      document.getElementById('quest-dialog-head').innerText = `You plucked some ${berryLabel} berries`
+      let msg = `You received <b>${berryYield.toLocaleString()} ${berryLabel}</b> berries from the plot. `
       if (weed) {
-        msg += `There were some weeds growing. You pulled them out and obtained a <b>${weed}</b>. `
+        const weedLabel = ITEMS[weed].label
+        msg += `<br><br>There were some weeds growing. You pulled them out and obtained a <b>${weedLabel}</b>. `
       }
       if (badge) {
-        const label = Badge.toLabel(badge)
-        msg += `A wild ${label} was attracted to the berries. It's decided to stay with you.
-          <br><br><img src="${Sprite.pkmn(badge)}" />`
+        const label = new Badge(badge).toLabel()
+        msg += `<br><br>A wild ${label} was attracted to the berries. It's decided to stay with you.
+          <br><br><sprite-pokemon badge="${Sprite.pkmn(badge)}"></sprite-pokemon>`
       }
       document.getElementById('quest-dialog-details').innerHTML = msg
       document.getElementById('quest-dialog').open()
