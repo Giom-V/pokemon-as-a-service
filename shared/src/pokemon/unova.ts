@@ -301,6 +301,9 @@ export const unova: PokemonData = {/*
       'Knock Off', 'Nasty Plot', 'Grass Whistle', 'Endeavor', 'Leech Seed', 
       'Hone Claws', 'Work Up', 
     ],
+    novelMoves: [[],
+      ['Hidden Power', 'Nasty Plot'],
+    ],
   },
   'potw-512': {
     species: 'Simisage', type1: 'Grass',
@@ -317,6 +320,9 @@ export const unova: PokemonData = {/*
       'Nasty Plot', 'Grass Whistle', 'Endeavor', 'Leech Seed', 'Hone Claws', 
       'Work Up', 
     ],
+    novelMoves: [[],
+      ['Leaf Storm', 'Hidden Power', 'Nasty Plot'],
+    ],
   },
   'potw-513': {
     species: 'Pansear', type1: 'Fire',
@@ -331,7 +337,10 @@ export const unova: PokemonData = {/*
       'Shadow Claw', 'Secret Power', 'Fire Spin', 'Protect', 'Swagger', 
       'Will-O-Wisp', 'Tickle', 'Sunny Day', 'Knock Off', 'Nasty Plot', 
       'Endeavor', 'Hone Claws', 'Work Up', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Overheat', 'Hidden Power', 'Nasty Plot'],
+    ],
   },
   'potw-514': {
     species: 'Simisear', type1: 'Fire',
@@ -347,7 +356,10 @@ export const unova: PokemonData = {/*
       'Superpower', 'Fire Spin', 'Protect', 'Swagger', 'Will-O-Wisp', 
       'Tickle', 'Sunny Day', 'Knock Off', 'Nasty Plot', 'Endeavor', 
       'Hone Claws', 'Work Up', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Overheat', 'Hidden Power', 'Nasty Plot'],
+    ],
   },
   'potw-515': {
     species: 'Panpour', type1: 'Water',
@@ -362,15 +374,17 @@ export const unova: PokemonData = {/*
       'Brine', 'Shadow Claw', 'Secret Power', 'Protect', 'Swagger', 
       'Mud Sport', 'Tickle', 'Hail', 'Rain Dance', 'Knock Off', 
       'Nasty Plot', 'Aqua Ring', 'Endeavor', 'Hone Claws', 'Work Up', 
-      
-    ]
+    ],
+    novelMoves: [[],
+      ['Brine', 'Hidden Power', 'Nasty Plot'],
+    ],
   },
   'potw-516': {
     species: 'Simipour', type1: 'Water',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
     eggBase: 'potw-515', eggGroup: ['Field'],
     pokedex: `The tuft on its head holds water. When the level runs low, it replenishes the tuft by siphoning up water with its tail.`,
-    hp: 50, attack: 53, defense: 48, spAttack: 53, spDefense: 48, speed: 64,
+    hp: 75, attack: 98, defense: 63, spAttack: 98, spDefense: 63, speed: 101,
     move: ['Scald'],
     moveTMs: [
       'Hyper Beam', 'Ice Punch', 'Snore', 'Dive', 'Dig', 
@@ -379,7 +393,10 @@ export const unova: PokemonData = {/*
       'Secret Power', 'Superpower', 'Protect', 'Swagger', 'Mud Sport', 
       'Tickle', 'Hail', 'Rain Dance', 'Knock Off', 'Nasty Plot', 
       'Aqua Ring', 'Endeavor', 'Hone Claws', 'Work Up', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Hydro Pump', 'Hidden Power', 'Nasty Plot'],
+    ],
   },/*
   'potw-517': {
     species: 'Munna', type1: 'Psychic',
@@ -1033,7 +1050,10 @@ export const unova: PokemonData = {/*
       'Extrasensory', 'Rock Slide', 'Secret Power', 'Superpower', 'Protect', 
       'Swagger', 'Will-O-Wisp', 'Sunny Day', 'Belly Drum', 'Endeavor', 
       'Work Up', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Uproar', 'Work Up'],
+    ],
   },
   'potw-555': {
     species: 'Darmanitan', type1: 'Fire',
@@ -1049,7 +1069,10 @@ export const unova: PokemonData = {/*
       'Bulldoze', 'Giga Impact', 'Secret Power', 'Superpower', 'Protect', 
       'Swagger', 'Will-O-Wisp', 'Bulk Up', 'Sunny Day', 'Belly Drum', 
       'Endeavor', 'Work Up', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Hammer Arm', 'Work Up'],
+    ],
   },
   'potw-555-zen': {
     species: 'Darmanitan', type1: 'Fire', type2: 'Psychic',
@@ -1065,7 +1088,10 @@ export const unova: PokemonData = {/*
       'Bulldoze', 'Giga Impact', 'Secret Power', 'Superpower', 'Protect', 
       'Swagger', 'Will-O-Wisp', 'Bulk Up', 'Sunny Day', 'Belly Drum', 
       'Endeavor', 'Work Up', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Focus Blast', 'Work Up'],
+    ],
   },
   'potw-556': {
     species: 'Maractus', type1: 'Grass',
@@ -1539,7 +1565,7 @@ export const unova: PokemonData = {/*
   },
   'potw-583': {
     species: 'Vanillish', type1: 'Ice',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'FALSE', release: 'greatball',
     eggBase: 'potw-582', eggGroup: ['Mineral'],
     levelAt: 47, levelTo: 'potw-584',
     pokedex: `Snowy mountains are this Pokémon's habitat. During an ancient ice age, they moved to southern areas.`,
@@ -1557,7 +1583,7 @@ export const unova: PokemonData = {/*
   },
   'potw-584': {
     species: 'Vanilluxe', type1: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     eggBase: 'potw-582', eggGroup: ['Mineral'],
     pokedex: `Swallowing large amounts of water, they make snow clouds inside their bodies and attack their foes with violent blizzards.`,
     hp: 71, attack: 95, defense: 85, spAttack: 110, spDefense: 95, speed: 79,
@@ -1624,7 +1650,10 @@ export const unova: PokemonData = {/*
       'Protect', 'Swagger', 'Thunder Wave', 'Agility', 'Tickle', 
       'Defog', 'Rain Dance', 'Knock Off', 'Light Screen', 'Quick Attack', 
       'Charm', 'Tailwind', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Iron Tail', 'Charge']
+    ],
   },/*
   'potw-588': {
     species: 'Karrablast', type1: 'Bug',
@@ -1740,7 +1769,10 @@ export const unova: PokemonData = {/*
       'Charge Beam', 'Electroweb', 'Secret Power', 'String Shot', 'Protect',
       'Swagger', 'Thunder Wave', 'Agility', 'Rain Dance', 'Light Screen',
       'Screech',
-    ]
+    ],
+    novelMoves: [[],
+      ['Electro Ball', 'Poison Sting', 'Magnet Rise'],
+    ],
   },
   'potw-596': {
     species: 'Galvantula', type1: 'Bug', type2: 'Electric',
@@ -1754,7 +1786,10 @@ export const unova: PokemonData = {/*
       'Facade', 'Charge Beam', 'Electroweb', 'Giga Impact', 'Secret Power',
       'String Shot', 'Protect', 'Swagger', 'Thunder Wave', 'Agility',
       'Rain Dance', 'Light Screen', 'Screech',
-    ]
+    ],
+    novelMoves: [[],
+      ['Electro Ball', 'Cross Poison', 'Magnet Rise'],
+    ],
   },
   'potw-597': {
     species: 'Ferroseed', type1: 'Grass', type2: 'Steel',
@@ -2024,11 +2059,14 @@ export const unova: PokemonData = {/*
       'Brine', 'Shadow Claw', 'Frost Breath', 'Secret Power', 'Superpower', 
       'Protect', 'Swagger', 'Hail', 'Rain Dance', 'Charm', 
       'Hone Claws', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Superpower', 'Hail'],
+    ],
   },
   'potw-614': {
     species: 'Beartic', type1: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'greatball',
     eggBase: 'potw-613', eggGroup: ['Field'],
     pokedex: `It can make its breath freeze at will. Very able in the water, it swims around in northern seas and catches prey.`,
     hp: 95, attack: 110, defense: 80, spAttack: 70, spDefense: 80, speed: 50,
@@ -2040,7 +2078,10 @@ export const unova: PokemonData = {/*
       'Shadow Claw', 'Bulldoze', 'Frost Breath', 'Giga Impact', 'Secret Power', 
       'Superpower', 'Protect', 'Swagger', 'Swords Dance', 'Bulk Up', 
       'Hail', 'Rain Dance', 'Charm', 'Hone Claws', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Superpower', 'Hail'],
+    ],
   },
   'potw-615': {
     species: 'Cryogonal', type1: 'Ice',
@@ -2098,7 +2139,10 @@ export const unova: PokemonData = {/*
       'Rock Slide', 'Stone Edge', 'Sludge Wave', 'Electroweb', 'Bulldoze', 
       'Spark', 'Secret Power', 'Protect', 'Swagger', 'Thunder Wave', 
       'Mud Sport', 'Sandstorm', 'Rain Dance', 'Endeavor', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Muddy Water', 'Camouflage'],
+    ],
   },
   'potw-619': {
     species: 'Mienfoo', type1: 'Fighting',
@@ -2162,7 +2206,10 @@ export const unova: PokemonData = {/*
       'Bulldoze', 'Secret Power', 'Superpower', 'Protect', 'Swagger', 
       'Defense Curl', 'Iron Defense', 'Rain Dance', 'Safeguard', 'Rock Polish', 
       'Telekinesis', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Hammer Arm', 'Iron Defense'],
+    ],
   },
   'potw-623': {
     species: 'Golurk', type1: 'Ground', type2: 'Ghost',
@@ -2179,7 +2226,10 @@ export const unova: PokemonData = {/*
       'Charge Beam', 'Bulldoze', 'Giga Impact', 'Fly', 'Secret Power', 
       'Superpower', 'Protect', 'Swagger', 'Defense Curl', 'Iron Defense', 
       'Rain Dance', 'Safeguard', 'Rock Polish', 'Telekinesis', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Hammer Arm', 'Iron Defense'],
+    ],
   },/*
   'potw-624': {
     species: 'Pawniard', type1: 'Dark', type2: 'Steel',
@@ -2401,7 +2451,7 @@ export const unova: PokemonData = {/*
   },*/
   'potw-638': {
     species: 'Cobalion', type1: 'Steel', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `This legendary Pokémon battled against humans to protect Pokémon. Its personality is calm and composed.`,
     hp: 91, attack: 90, defense: 129, spAttack: 90, spDefense: 72, speed: 108,
     move: ['Iron Head', 'Sacred Sword'],
@@ -2415,7 +2465,7 @@ export const unova: PokemonData = {/*
   },
   'potw-639': {
     species: 'Terrakion', type1: 'Rock', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `This Pokémon came to the defense of Pokémon that had lost their homes in a war among humans.`,
     hp: 91, attack: 129, defense: 90, spAttack: 72, spDefense: 90, speed: 108,
     move: ['Stone Edge', 'Sacred Sword'],
@@ -2429,7 +2479,7 @@ export const unova: PokemonData = {/*
   },
   'potw-640': {
     species: 'Virizion', type1: 'Grass', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `This Pokémon fought humans in order to protect its friends. Legends about it continue to be passed down.`,
     hp: 91, attack: 90, defense: 72, spAttack: 90, spDefense: 129, speed: 108,
     move: ['Leaf Blade', 'Sacred Sword'],
@@ -2444,7 +2494,7 @@ export const unova: PokemonData = {/*
   // TODO INCARNATE
   'potw-641': {
     species: 'Tornadus', type1: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Hurricane'],
@@ -2458,7 +2508,7 @@ export const unova: PokemonData = {/*
   },
   'potw-641-incarnate': {
     species: 'Tornadus', type1: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Hurricane'],
@@ -2472,7 +2522,7 @@ export const unova: PokemonData = {/*
   },
   'potw-642': {
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Thunder', 'Sky Drop'],
@@ -2487,7 +2537,7 @@ export const unova: PokemonData = {/*
   },
   'potw-642-incarnate': {
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Thunder', 'Sky Drop'],
@@ -2534,8 +2584,8 @@ export const unova: PokemonData = {/*
   },*/
   'potw-645': {
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
-    pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as éThe Guardian of the Fields."`,
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 125, defense: 90, spAttack: 115, spDefense: 80, speed: 101,
     move: ['Earthquake', 'Fly'],
     moveTMs: [
@@ -2548,8 +2598,8 @@ export const unova: PokemonData = {/*
   },
   'potw-645-incarnate': {
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
-    pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as éThe Guardian of the Fields."`,
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 125, defense: 90, spAttack: 115, spDefense: 80, speed: 101,
     move: ['Earthquake', 'Fly'],
     moveTMs: [

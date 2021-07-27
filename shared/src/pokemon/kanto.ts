@@ -91,6 +91,7 @@ export const kanto: PokemonData = {
     "eggBase": "potw-001",
     "eggGroup": ["Monster", "Grass"],
     release: 'ultraball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-004": {
     "move": "Ember",
@@ -184,6 +185,7 @@ export const kanto: PokemonData = {
     "defense": 78,
     "type1": "Fire",
     "species": "Charizard",
+    tiers: ['Traditional', 'Red Cup'],
     release: 'ultraball',
   },
   "potw-007": {
@@ -214,7 +216,7 @@ export const kanto: PokemonData = {
     "spDefense": 64,
     "spAttack": 50,
     "hp": 44,
-    "attack": 48
+    "attack": 48,
   },
   "potw-008": {
     "eggGroup": ["Monster", "Water 1"],
@@ -276,6 +278,7 @@ export const kanto: PokemonData = {
       ['Water Pledge', 'Outrage', 'Mist'],
     ],
     release: 'ultraball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-010": {
     "move": "Bug Bite",
@@ -298,7 +301,8 @@ export const kanto: PokemonData = {
     ],
     "speed": 45,
     "eggBase": "potw-010",
-    "eggGroup": "Bug"
+    "eggGroup": "Bug",
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-011": {
     "speed": 30,
@@ -351,6 +355,7 @@ export const kanto: PokemonData = {
       ['Air Slash', 'Draining Kiss', 'Tailwind']
     ],
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-013": {
     "pokedex": "Often found in forests, eating leaves. It has a sharp venomous stinger on its head.",
@@ -427,6 +432,7 @@ export const kanto: PokemonData = {
       ['Brick Break', 'Swords Dance'],
     ],
     release: 'ultraball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-016": {
     "hp": 40,
@@ -451,7 +457,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Steel Wing'],
-      ['Quick Attack', 'Mud-Slap', 'Feather Dance']
+      ['Quick Attack', 'Mud-Slap', 'Feather Dance'],
+      ['Air Cutter', 'Defog'],
     ],
     "spDefense": 35,
     "spAttack": 35
@@ -472,6 +479,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Steel Wing'],
       ['Quick Attack', 'Mud-Slap', 'Feather Dance'],
+      ['Air Cutter', 'Defog'],
     ],
     "spDefense": 50,
     "spAttack": 50,
@@ -507,10 +515,12 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Steel Wing'],
       ['Brave Bird', 'Feint Attack', 'Tailwind'],
+      ['Heat Wave', 'Hurricane', 'Defog'],
     ],
     "spAttack": 70,
     "spDefense": 70,
     release: 'ultraball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-019": {
     "speed": 72,
@@ -1107,7 +1117,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Sing'],
-      ['Echoed Voice', 'Charm']
+      ['Echoed Voice', 'Charm'],
+      ['Ice Punch', 'Magic Room'],
     ],
     "spAttack": 45,
     "spDefense": 25,
@@ -1146,7 +1157,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Sing'],
-      ['Hyper Voice', 'Charm']
+      ['Hyper Voice', 'Charm'],
+      ['Ice Punch', 'Echoed Voice', 'Magic Room'],
     ],
     "speed": 45,
     "eggBase": "potw-174",
@@ -2097,7 +2109,8 @@ export const kanto: PokemonData = {
     "type2": "Poison",
     "move": ["Scald", "Sludge Bomb"],
     "spAttack": 80,
-    "spDefense": 120
+    "spDefense": 120,
+    release: 'greatball',
   },
   "potw-074": {
     "type1": "Rock",
@@ -2213,6 +2226,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Solar Beam'],
       ['Throat Chop', 'Agility'],
+      ['Heat Wave', 'Poison Jab', 'Will-O-Wisp'],
     ],
     "spDefense": 65,
     "spAttack": 65,
@@ -2237,6 +2251,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Megahorn'],
       ['Throat Chop', 'Agility'],
+      ['Heat Wave', 'Horn Drill', 'Will-O-Wisp'],
     ],
     "spAttack": 80,
     "spDefense": 80,
@@ -2333,7 +2348,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Swift'],
-      ['Zap Cannon', 'Facade', 'Metal Sound']
+      ['Zap Cannon', 'Facade', 'Metal Sound'],
+      ['Signal Beam', 'Iron Defense'],
     ],
     "hp": 25,
     "attack": 35
@@ -2360,7 +2376,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Electroweb', 'Swift'],
-      ['Zap Cannon', 'Tri Attack', 'Metal Sound']
+      ['Zap Cannon', 'Tri Attack', 'Metal Sound'],
+      ['Signal Beam', 'Iron Defense'],
     ],
     "speed": 70,
     "eggBase": "potw-081",
@@ -2466,6 +2483,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Ice Beam', 'Signal Beam'],
       ['Ice Shard', 'Double-Edge', 'Aqua Ring'],
+      ['Liquidation', 'Safeguard'],
     ],
     "spDefense": 45,
     "spAttack": 45,
@@ -2634,6 +2652,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Mega Drain'],
       ['Dark Pulse', 'Confuse Ray'],
+      ['Ice Punch', 'Reflect Type'],
     ],
     "spDefense": 35,
     "spAttack": 100,
@@ -2666,6 +2685,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Mega Drain'],
       ['Dark Pulse', 'Confuse Ray'],
+      ['Ice Punch', 'Reflect Type'],
     ],
     "spAttack": 115,
     "spDefense": 55,
@@ -2703,6 +2723,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Giga Drain'],
       ['Dark Pulse', 'Confuse Ray'],
+      ['Ice Punch', 'Reflect Type'],
     ],
     "speed": 110,
     "eggBase": "potw-092",
@@ -2754,6 +2775,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Shadow Ball'],
       ['Psyshock', 'Wake-Up Slap', 'Hypnosis'],
+      ['Ice Punch', 'Poison Gas'],
     ],
     "spDefense": 90,
     "spAttack": 43,
@@ -2789,6 +2811,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Shadow Ball'],
       ['Psyshock', 'Wake-Up Slap', 'Hypnosis'],
+      ['Ice Punch', 'Poison Gas'],
     ],
     "speed": 67,
     "eggBase": "potw-096",
@@ -2817,7 +2840,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Brick Break'],
-      ['Rock Tomb']
+      ['Rock Tomb'],
+      ['Liquidation', 'Knock Off', 'Mud Sport'],
     ],
     "spDefense": 25,
     "spAttack": 25
@@ -2838,7 +2862,8 @@ export const kanto: PokemonData = {
     ],
     novelMoves: [[],
       ['Brick Break'],
-      ['Rock Slide']
+      ['Rock Slide'],
+      ['Liquidation', 'Guillotine', 'Mud Sport'],
     ],
     "spAttack": 50,
     "spDefense": 50,
@@ -4214,7 +4239,8 @@ export const kanto: PokemonData = {
       ['Outrage', 'Light Screen']
     ],
     "spDefense": 70,
-    "spAttack": 70
+    "spAttack": 70,
+    release: 'greatball',
   },
   "potw-149": {
     "type2": "Flying", release: 'ultraball',

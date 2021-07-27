@@ -1735,6 +1735,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['X-Scissor'],
       ['Metal Claw', 'Screech'],
+      ['Throat Chop', 'Ice Shard', 'Fake Out']
     ],
   },
   'potw-462': {
@@ -1754,7 +1755,8 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Electroweb', 'Swift'],
-      ['Zap Cannon', 'Tri Attack', 'Metal Sound']
+      ['Zap Cannon', 'Tri Attack', 'Metal Sound'],
+      ['Signal Beam', 'Iron Defense'],
     ],
   },
   'potw-463': {
