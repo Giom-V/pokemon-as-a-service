@@ -96,7 +96,7 @@ export interface MoveInput {
 /**
  * The Pokemon which will be impacted by the move.
  */
-export type AreaOfEffect = 'Random Opponent' | 'Nearby Opponent' |
+export type AreaOfEffect = 'Random Opponent' | 'Single Opponent' |
   'Nearby Opponents' | 'All Opponents' | 'All Allies' | 'Single Ally' |
   'Self' | 'Everyone'
 
@@ -151,13 +151,18 @@ export interface Move<K> {
    */
   aoe?: AreaOfEffect
   /**
+   * User-friendly description of the move.
+   * TODO: Implement this in the TM/TR list.
+   */
+  flavor?: string
+  /**
    * Logic to run before the move is used.
    */
-  onBeforeMove: (input: MoveInput) => Log
+  onBeforeMove?: (input: MoveInput) => Log
   /**
    * Logic to run after the move successfully is used.
    */
-  onAfterMove: (input: MoveInput) => Log
+  onAfterMove?: (input: MoveInput) => Log
 }
 
 /**
@@ -191,7 +196,7 @@ export interface Item {
   /**
    * Logic to run at the end of each turn.
    */
-  onTurnEnd:     (caster: Pokemon, consumed: boolean) => Log
+  onTurnEnd:     (caster: Pokemon, consumed: boolean, field: Field) => Log
 }
 
 /**

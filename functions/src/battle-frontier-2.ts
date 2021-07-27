@@ -22,7 +22,7 @@ import * as Sprite from './shared/sprites'
 import { Location } from './shared/locations-list'
 import { getLocation } from './location'
 import { PRIZE_TIERS } from './battle/prizes'
-import { awardItem, calculateNetWorth } from './users.utils'
+import { awardItem, calculateNetWorth, hasPokemon } from './users.utils'
 import { SupportMoves } from './shared/type-move-meta'
 import { MoveId } from './shared/type-move'
 import { salamander } from './salamander'
@@ -114,7 +114,7 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move<MoveId>,
     caster, target, move, field, prefix, targetPrefix
   }
 
-  log.push(move.onBeforeMove(moveInput))
+  log.push(move.onBeforeMove?.(moveInput))
 
   // Apply Fire & Water Pledge
   // We cannot directly control secondary effects in our model
@@ -229,7 +229,7 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move<MoveId>,
 
   moveInput.damage = adjustedDmg
 
-  log.push(move.onAfterMove(moveInput))
+  log.push(move.onAfterMove?.(moveInput))
   if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMove && !field.magicRoom) {
     log.push(casterItem.onAfterCasterMove(caster, target, move, caster.heldItemConsumed, adjustedDmg))
   }
@@ -639,7 +639,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
 
   battlers.forEach(caster => {
     if (caster.heldItem && !caster.heldItemConsumed && !field.magicRoom) {
-      log.push(caster.heldItem.onTurnEnd(caster, caster.heldItemConsumed))
+      log.push(caster.heldItem.onTurnEnd(caster, caster.heldItemConsumed, field))
     }
     if (caster.status && caster.currentHp > 0) {
       log.push(caster.status.onTurnEnd(caster, caster.status))
@@ -982,12 +982,12 @@ interface BattleStadiumDoc {
 }
 
 interface BattleStadiumRequest {
-  // species: BadgeId[]
-  // heldItems: ItemId[]
-  // tier: Tier
-  species: string[]
-  heldItems: string[]
-  tier: string
+  species: BadgeId[]
+  heldItems: ItemId[]
+  tier: Tier
+  // species: string[]
+  // heldItems: string[]
+  // tier: string
   practice: boolean
 }
 
@@ -1026,7 +1026,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
     const userDoc = await transaction.get(userRef)
     const userData = userDoc.data() as Users.Doc
 
-    const {lastBattleStadiumDate, currentBadges, items} = userData
+    const {lastBattleStadiumDate, items} = userData
 
     // Check the last time for the player
     const cooldown = 60 * 60 * 1000 // 1 Hour
@@ -1044,13 +1044,15 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
       for (const pkmn of species) {
         // const simple = new Badge(pkmn).toSimple()
         const simple = Badgex.Badge.toSimpleString(pkmn) as BadgeId
-        if (!BATTLE_TIERS[tier].includes(simple)) {
+        if (!BATTLE_TIERS[tier].eligible.includes(simple)) {
           throw new functions.https.HttpsError('failed-precondition',
             `${pkmn} is not allowed to compete (Tier ${tier})`)
         }
-        if (!currentBadges.includes(pkmn as BadgeId)) {
-          throw new functions.https.HttpsError('not-found', `You do not have that Pokémon ${pkmn}`)
-        }
+      }
+      try {
+        hasPokemon(userData, species)
+      } catch (e) {
+        throw new functions.https.HttpsError('not-found', e)
       }
       // Check items
       for (const item of heldItems) {
@@ -1069,7 +1071,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
   for (const pkmn of species) {
     // const simple = new Badge(pkmn).toSimple()
     const simple = Badgex.Badge.toSimpleString(pkmn)
-    if (!BATTLE_TIERS[tier].includes(simple)) {
+    if (!BATTLE_TIERS[tier].eligible.includes(simple)) {
       throw new functions.https.HttpsError('failed-precondition',
         `${pkmn} is not allowed to compete (Tier ${tier})`)
     }

@@ -108,17 +108,23 @@ function halvingBerry(type: Type, name: string) {
   }
 }
 
-function pinchBerry(stat: Stat, name: string) {
-  return (caster: Pokemon, consumed) => {
+function pinchBerry(stat: Stat, berry: string) {
+  return (caster: Pokemon, consumed, field) => {
+    const log = newLog()
     if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
-      caster.statBuffs[stat]++
+      BUFF_STAT(caster, {
+        caster,
+        field,
+        prefix: 'Your',
+        targetPrefix: 'Opposing',
+        move: Movepool.Acid, /* Placeholder */
+        target: caster, /* Placeholder */
+      }, stat, 1)
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
-      return {
-        msg: [`${caster.species}'s ${stat} rose with the ${name}`]
-      }
+      log.add(`${caster.species}'s ${stat} rose with the ${berry}`)
     }
-    return { msg: [] }
+    return log
   }
 }
 
