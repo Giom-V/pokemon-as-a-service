@@ -9,6 +9,7 @@ import { Globe } from './shared/locations-list';
 import { clear, readPokedex } from './adventure-log';
 import * as A from './adventure-log';
 import { salamander } from './salamander';
+import { regions } from './shared/pokedex';
 
 const db = salamander(admin.firestore())
 require("firebase-functions/lib/logger/compat") // Log compat
@@ -365,16 +366,29 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
   const alola = Array.from(pokemonSet.alola)
   const lost = Array.from(pokemonSet.lost)
 
+  const pokedex = {
+    kanto: kanto.length,
+    johto: johto.length,
+    hoenn: hoenn.length,
+    sinnoh: sinnoh.length,
+    unova: unova.length,
+    kalos: kalos.length,
+    alola: alola.length,
+    lost: lost.length
+  }
+
   // Update user stats
   try {
     await db.runTransaction(async transaction => {
       const user = await transaction.get<Users.Doc>(userDoc.ref)
       const {ldap, hiddenItemsFound} = user.data()
-      const getShinyCharm =
-        kanto.length === 151 &&
-        johto.length === 100 &&
-        hoenn.length === 135
-        // sinnoh.length === 108
+      const getShinyCharm = (() => {
+        for (let i = 1; i <= 4; i++) {
+          const {key, total} = regions[i]
+          if (pokedex[key] !== total) return false
+        }
+        return true
+      })()
 
       console.log(`${userId} - Shiny Charm ${getShinyCharm}`)
 
@@ -404,16 +418,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
       console.log(`${userId} - Updating DB entry...`)
       await transaction.update(userDoc.ref, {
         hiddenItemsFound,
-        pokedex: {
-          kanto: kanto.length,
-          johto: johto.length,
-          hoenn: hoenn.length,
-          sinnoh: sinnoh.length,
-          unova: unova.length,
-          kalos: kalos.length,
-          alola: alola.length,
-          lost: lost.length
-        }
+        pokedex,
       })
       console.log(`${userId} - Updated DB entry`)
     })
