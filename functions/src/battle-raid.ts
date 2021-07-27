@@ -156,7 +156,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   let filterBadges = hostData.currentBadges
   if (rating === 7) {
     filterBadges = filterBadges.filter(
-      b => BATTLE_TIERS['Tiny Cup'].includes(Badge.toSimpleString(b)))
+      b => BATTLE_TIERS['Tiny Cup'].eligible.includes(Badge.toSimpleString(b)))
   }
   const entry: any = {
     host,
@@ -209,7 +209,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     // creating too many raids at the same time
     if (user.lastRaidDate) {
       const timeDiff = Date.now() - user.lastRaidDate
-      const minCooldown = 1000 * 60 * 60 * 2 // 2 hours
+      const minCooldown = 1000 * 60 * 60 * 0.5 // 1/2 hour
       const minMinutes = Math.ceil((minCooldown - timeDiff) / 1000 / 60) // Seconds -> minutes
       if (!hasWishingPieces) {
         throw new functions.https.HttpsError('failed-precondition', 
@@ -627,7 +627,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
           let filterBadges = currentBadges
           if (raid.rating === 7) {
             filterBadges = filterBadges.filter(
-              b => BATTLE_TIERS['Tiny Cup'].includes(Badge.toSimpleString(b)))
+              b => BATTLE_TIERS['Tiny Cup'].eligible.includes(Badge.toSimpleString(b)))
           }
           if (!filterBadges.length) {
             throw new functions.https.HttpsError('not-found',
@@ -643,7 +643,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
           }
 
           if (raid.rating === 7 &&
-              !BATTLE_TIERS['Tiny Cup'].includes(Badge.toSimpleString(species))) {
+              !BATTLE_TIERS['Tiny Cup'].eligible.includes(Badge.toSimpleString(species))) {
             throw new functions.https.HttpsError('failed-precondition',
               `You cannot use ${species}. It is not smol.`)
           }

@@ -11,7 +11,7 @@ import * as P from './shared/type-pokemon'
 import { ItemId } from './shared/type-item';
 import { UserDoc, Users } from './db-types';
 import { MoveId } from './shared/type-move';
-import { hasItem } from './users.utils';
+import { hasItem, hasPokemon } from './users.utils';
 import { ItemResponse, getEggBase, canBeShiny, generateEgg, mantykeMethod, compatibleEggGroup, daycareItems } from './day-care.utils';
 
 const db = admin.firestore()
@@ -171,7 +171,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   const userRef = db.collection('users').doc(userId)
   const user = await db.runTransaction(async transaction => {
     const userDoc = await transaction.get(userRef)
-    const {lastDayCareDate} = userDoc.data() as UserDoc
+    const {lastDayCareDate} = userDoc.data() as Users.Doc
     if (lastDayCareDate) {
       const timeDiff = Date.now() - lastDayCareDate
       const minutes = Math.ceil((COOLDOWN_MS - timeDiff) / 1000 / 60) // ms -> min
@@ -181,16 +181,16 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       }
     }
     transaction.update(userRef, {lastDayCareDate: Date.now()})
-    return userDoc.data() as UserDoc
+    return userDoc.data() as Users.Doc
   })
 
-  let {currentBadges, hiddenItemsFound} = user
+  let {hiddenItemsFound} = user
   if (species) {
-    species.forEach(specie => {
-      if (!currentBadges.includes(specie)) {
-        throw new functions.https.HttpsError('not-found', `You do not have that Pokémon ${specie}`)
-      }
-    })
+    try {
+      hasPokemon(user, species)
+    } catch (e) {
+      throw new functions.https.HttpsError('not-found', e)
+    }
     speciesId = species[0] // Compat
   }
 

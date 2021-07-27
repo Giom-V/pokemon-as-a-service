@@ -427,7 +427,7 @@ exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
           range: 'Battle Box!A1:BL',
           values: [[
             undefined,
-            ...battleBoxCols
+            ...battleBoxCols.eligible
               .map(item => {
                 let sum = 0
                 pokemonFormTypes.forEach(form => {
