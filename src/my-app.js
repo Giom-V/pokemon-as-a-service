@@ -93,6 +93,10 @@ class MyApp extends PolymerElement {
           color: #ccc;
         }
 
+        :host(.dark) a:visited {
+          color: var(--link-color-visited);
+        }
+
         /*@media (prefers-color-scheme: dark) {
           :host {
             --app-primary-color: #111;

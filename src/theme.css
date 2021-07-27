@@ -4,6 +4,7 @@ body {
   line-height: 1.5;
   min-height: 100vh;
   background-color: #eeeeee;
+  --h1-color: #212121;
   --app-primary-color: #eeeeee;
   --app-text-color: black;
   --app-red-stats: #fdd;
@@ -31,6 +32,7 @@ body {
 
 body.dark {
   background-color: #333;
+  --h1-color: #ccc;
   --app-primary-color: #212121;
   --app-text-color: #636363;
   --primary-background-color: #555;
@@ -229,7 +231,7 @@ paper-dialog#use-item-on {
 }
 
 #quest-dialog-head {
-  color: var(--app-text-color);
+  color: var(--primary-text-color);
   text-decoration: none;
 }
 
