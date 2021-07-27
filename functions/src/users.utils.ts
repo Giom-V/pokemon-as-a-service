@@ -1,6 +1,7 @@
 import { Users } from "./db-types"
 import { ItemId } from "./shared/type-item"
 import { ITEMS } from "./shared/items-list"
+import { BadgeId } from "./shared/pokemon/types"
 
 export const hasItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
   if (!ITEMS.hasOwnProperty(item)) {
@@ -12,6 +13,21 @@ export const hasItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
   if (isNaN(user.items[item]) || user.items[item] < count) {
     return false
   }
+  return true
+}
+
+/**
+ * Verifies the user in question has the Pokemon. If there is an array provided,
+ * it will check against every single Pokemon without replacement. Throws.
+ */
+export const hasPokemon = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
+  const pkmn = Array.isArray(fnPkmn) ? fnPkmn : [fnPkmn]
+  const badges = [...user.currentBadges]
+  pkmn.forEach(p => {
+    const i = badges.indexOf(p)
+    if (i === -1) throw new Error(`User does not have ${p}.`)
+    badges.splice(i, 1) // Remove from array
+  })
   return true
 }
 
