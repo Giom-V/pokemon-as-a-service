@@ -443,6 +443,7 @@ export const SupportMoves: MoveId[] = [
    'Dragon Dance',
    'Eerie Impulse',
    'Embargo',
+   'Fake Out',
    'Fake Tears',
    'Feather Dance',
    'Final Gambit',
