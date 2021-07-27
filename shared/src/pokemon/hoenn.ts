@@ -21,7 +21,8 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Rock Slide'],
       ['Thunder Punch', 'Grass Whistle'],
-    ]
+    ],
+    tiers: ['Tiny Cup'],
   },
   'potw-253': {
     species: 'Grovyle',
@@ -47,7 +48,7 @@ export const hoenn: PokemonData = {
   },
   'potw-254': {
     species: 'Sceptile',
-    type1: 'Grass',
+    type1: 'Grass', release: 'ultraball',
     pokedex: 'The leaves growing on SCEPTILE\'s body are very sharp edged. This POKéMON is very agile - it leaps all over the branches of trees and jumps on its foe from above or behind.',
     eggBase: 'potw-252', eggGroup: ['Monster', 'Dragon'],
     hp: 70, attack: 85, defense: 65, spAttack: 105, spDefense: 85, speed: 120,
@@ -66,7 +67,8 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Rock Slide'],
       ['Frenzy Plant', 'Thunder Punch', 'Grass Whistle'],
-    ]
+    ],
+    tiers: ['Traditional', 'Emerald Cup'],
   },
   'potw-255': {
     species: 'Torchic',
@@ -87,7 +89,8 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Fury Cutter'],
       ['Shadow Claw', 'Will-O-Wisp'],
-    ]
+    ],
+    tiers: ['Tiny Cup'],
   },
   'potw-256': {
     species: 'Combusken',
@@ -113,7 +116,7 @@ export const hoenn: PokemonData = {
   },
   'potw-257': {
     species: 'Blaziken',
-    type1: 'Fire', type2: 'Fighting',
+    type1: 'Fire', type2: 'Fighting', release: 'ultraball',
     pokedex: 'In battle, BLAZIKEN blows out intense flames from its wrists and attacks foes courageously. The stronger the foe, the more intensely this POKéMON\'s wrists burn.',
     eggBase: 'potw-255', eggGroup: ['Field'],
     hp: 80, attack: 120, defense: 70, spAttack: 110, spDefense: 70, speed: 80,
@@ -132,7 +135,8 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Thunder Punch'],
       ['Blast Burn', 'Shadow Claw', 'Will-O-Wisp'],
-    ]
+    ],
+    tiers: ['Traditional', 'Emerald Cup'],
   },
   'potw-258': {
     species: 'Mudkip',
@@ -153,7 +157,8 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Icy Wind'],
       ['Rock Throw', 'Yawn'],
-    ]
+    ],
+    tiers: ['Tiny Cup'],
   },
   'potw-259': {
     species: 'Marshtomp',
@@ -179,7 +184,7 @@ export const hoenn: PokemonData = {
   },
   'potw-260': {
     species: 'Swampert',
-    type1: 'Water', type2: 'Ground',
+    type1: 'Water', type2: 'Ground', release: 'ultraball',
     pokedex: 'SWAMPERT is very strong. It has enough power to easily drag a boulder weighing more than a ton. This POKéMON also has powerful vision that lets it see even in murky water.',
     eggBase: 'potw-258', eggGroup: ['Monster', 'Water 1'],
     hp: 100, attack: 110, defense: 90, spAttack: 85, spDefense: 90, speed: 60,
@@ -197,7 +202,8 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Ice Punch'],
       ['Hydro Cannon', 'Stone Edge', 'Yawn'],
-    ]
+    ],
+    tiers: ['Traditional', 'Emerald Cup'],
   },
   'potw-261': {
     species: 'Poochyena',
@@ -215,11 +221,13 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Play Rough'],
       ['Fire Fang'],
-    ]
+    ],
+    tiers: ['Tiny Cup'],
   },
   'potw-262': {
     species: 'Mightyena',
     type1: 'Dark',
+    release: 'greatball',
     pokedex: 'MIGHTYENA gives obvious signals when it is preparing to attack. It starts to growl deeply and then flattens its body. This POKéMON will bite savagely with its sharply pointed fangs.',
     eggBase: 'potw-261', eggGroup: ['Field'],
     hp: 70, attack: 90, defense: 70, spAttack: 60, spDefense: 60, speed: 70,
@@ -233,7 +241,8 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Play Rough'],
       ['Fire Fang']
-    ]
+    ],
+    tiers: ['Traditional', 'Emerald Cup'],
   },
   'potw-263': {
     species: 'Zigzagoon',
@@ -254,11 +263,13 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Play Rough'],
       ['Shadow Claw', 'Belly Drum'],
-    ]
+    ],
+    tiers: ['Tiny Cup'],
   },
   'potw-264': {
     species: 'Linoone',
     type1: 'Normal',
+    release: 'greatball',
     pokedex: 'LINOONE always runs full speed and only in straight lines. If facing an obstacle, it makes a right-angle turn to evade it. This POKéMON is very challenged by gently curving roads.',
     eggBase: 'potw-263', eggGroup: 'Field',
     hp: 78, attack: 70, defense: 61, spAttack: 50, spDefense: 61, speed: 100,
@@ -275,7 +286,8 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Play Rough'],
       ['Shadow Claw', 'Belly Drum'],
-    ]
+    ],
+    tiers: ['Traditional', 'Emerald Cup'],
   },
   'potw-265': {
     species: 'Wurmple',
@@ -292,6 +304,7 @@ export const hoenn: PokemonData = {
       ['Poison Sting'],
       ['String Shot'],
     ],
+    tiers: ['Tiny Cup'],
   },
   'potw-266': {
     species: 'Silcoon',
@@ -312,6 +325,7 @@ export const hoenn: PokemonData = {
   'potw-267': {
     species: 'Beautifly',
     type1: 'Bug', type2: 'Flying',
+    release: 'greatball',
     pokedex: `BEAUTIFLY's favorite food is the sweet pollen of flowers. If you want to see this POKéMON, just leave a potted flower by an open window. BEAUTIFLY is sure to come looking for pollen.`,
     eggBase: 'potw-265', eggGroup: 'Bug',
     hp: 60, attack: 70, defense: 50, spAttack: 90, spDefense: 50, speed: 65,
@@ -325,7 +339,8 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Giga Drain'],
       ['Electroweb', 'Quiver Dance']
-    ]
+    ],
+    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
   },
   'potw-268': {
     species: 'Cascoon',
@@ -341,11 +356,12 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Poison Sting'],
       ['Iron Defense'],
-    ]
+    ],
   },
   'potw-269': {
     species: 'Dustox',
     type1: 'Bug', type2: 'Poison',
+    release: 'greatball',
     pokedex: 'DUSTOX is instinctively drawn to light. Swarms of this POKéMON are attracted by the bright lights of cities, where they wreak havoc by stripping the leaves off roadside trees for food.',
     eggBase: 'potw-265', eggGroup: 'Bug',
     hp: 60, attack: 50, defense: 70, spAttack: 50, spDefense: 90, speed: 65,
@@ -360,6 +376,7 @@ export const hoenn: PokemonData = {
       ['Psychic', 'Quiver Dance'],
       ['Giga Drain', 'Light Screen'],
     ],
+    tiers: ['Tiny Cup', 'Emerald Cup', 'Platinum Cup'],
   },
   'potw-270': {
     species: 'Lotad',
@@ -379,6 +396,7 @@ export const hoenn: PokemonData = {
       ['Icy Wind'],
       ['Rain Dance'],
     ],
+    tiers: ['Tiny Cup'],
   },
   'potw-271': {
     species: 'Lombre',
@@ -403,6 +421,7 @@ export const hoenn: PokemonData = {
   'potw-272': {
     species: 'Ludicolo',
     type1: 'Grass', type2: 'Water',
+    release: 'greatball',
     pokedex: 'LUDICOLO begins dancing as soon as it hears cheerful, festive music. This POKéMON is said to appear when it hears the singing of children on hiking outings.',
     eggBase: 'potw-270', eggGroup: ['Water 1', 'Grass'],
     hp: 80, attack: 70, defense: 70, spAttack: 90, spDefense: 100, speed: 70,
@@ -420,6 +439,7 @@ export const hoenn: PokemonData = {
       ['Giga Drain', 'Ice Beam'],
       ['Focus Blast', 'Rain Dance'],
     ],
+    tiers: ['Traditional', 'Emerald Cup'],
   },
   'potw-273': {
     species: 'Seedot',
@@ -440,6 +460,7 @@ export const hoenn: PokemonData = {
       ['Mega Drain', 'Bide'],
       ['Nature Power', 'Growth']
     ],
+    tiers: ['Tiny Cup'],
   },
   'potw-274': {
     species: 'Nuzleaf',
@@ -464,6 +485,7 @@ export const hoenn: PokemonData = {
   'potw-275': {
     species: 'Shiftry',
     type1: 'Grass', type2: 'Dark',
+    release: 'greatball',
     pokedex: `SHIFTRY is a mysterious POKéMON that is said to live atop towering trees dating back over a thousand years. It creates terrific windstorms with the fans it holds.`,
     eggBase: 'potw-273', eggGroup: ['Field', 'Grass'],
     hp: 90, attack: 100, defense: 60, spAttack: 90, spDefense: 60, speed: 80,
@@ -481,7 +503,8 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Hurricane'],
       ['Leaf Blade', 'Rock Slide', 'Swords Dance']
-    ]
+    ],
+    tiers: ['Traditional', 'Emerald Cup'],
   },
   'potw-276': {
     species: 'Taillow',
@@ -500,11 +523,13 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Steel Wing'],
       ['Heat Wave', 'Defog'],
-    ]
+    ],
+    tiers: ['Tiny Cup'],
   },
   'potw-277': {
     species: 'Swellow',
     type1: 'Normal', type2: 'Flying',
+    release: 'greatball',
     pokedex: 'SWELLOW flies high above our heads, making graceful arcs in the sky. This POKéMON dives at a steep angle as soon as it spots its prey. The hapless prey is tightly grasped by SWELLOW\'s clawed feet, preventing escape.',
     eggBase: 'potw-276', eggGroup: ['Flying'],
     hp: 60, attack: 85, defense: 60, spAttack: 50, spDefense: 50, speed: 125,
@@ -519,7 +544,8 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Steel Wing'],
       ['Heat Wave', 'Defog'],
-    ]
+    ],
+    tiers: ['Traditional'],
   },
   'potw-278': {
     species: 'Wingull',
@@ -540,10 +566,12 @@ export const hoenn: PokemonData = {
       ['Icy Wind'],
       ['Shock Wave', 'Rain Dance'],
     ],
+    tiers: ['Tiny Cup'],
   },
   'potw-279': {
     species: 'Pelipper',
     type1: 'Water', type2: 'Flying',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
     pokedex: 'PELIPPER is a flying transporter that carries small POKéMON and eggs inside its massive bill. This POKéMON builds its nest on steep cliffs facing the sea.',
     eggBase: 'potw-278', eggGroup: ['Water 1', 'Flying'],
     hp: 60, attack: 50, defense: 100, spAttack: 85, spDefense: 70, speed: 65,
@@ -559,7 +587,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Ice Beam'],
       ['Shock Wave', 'Rain Dance'],
-    ]
+    ],
   },
   'potw-280': {
     species: 'Ralts', gender: ['male', 'female'],
@@ -581,11 +609,13 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Magical Leaf'],
       ['Draining Kiss', 'Charm'],
-    ]
+    ],
+    tiers: ['Tiny Cup'],
   },
   'potw-281': {
     species: 'Kirlia', gender: ['male', 'female'],
     type1: 'Psychic', type2: 'Fairy',
+    release: 'greatball',
     pokedex: 'It is said that a KIRLIA that is exposed to the positive emotions of its TRAINER grows beautiful. This POKéMON controls psychokinetic powers with its highly developed brain.',
     eggBase: 'potw-280', eggGroup: ['Human-Like', 'Amorphous'],
     levelAt: 30, levelTo: 'potw-282',
@@ -608,6 +638,7 @@ export const hoenn: PokemonData = {
   'potw-282': {
     species: 'Gardevoir',
     type1: 'Psychic', type2: 'Fairy',
+    release: 'ultraball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
     pokedex: 'GARDEVOIR has the ability to read the future. If it senses impending danger to its TRAINER, this POKéMON is said to unleash its psychokinetic energy at full power.',
     eggBase: 'potw-280', eggGroup: ['Human-Like', 'Amorphous'],
     hp: 68, attack: 65, defense: 65, spAttack: 125, spDefense: 115, speed: 80,
@@ -630,7 +661,7 @@ export const hoenn: PokemonData = {
   'potw-283': {
     species: 'Surskit',
     type1: 'Bug', type2: 'Water',
-    pokedex: `	From the tips of its feet, SURSKIT secretes an oil that enables it to walk on water as if it were skating. This POKéMON feeds on microscopic organisms in ponds and lakes.`,
+    pokedex: `From the tips of its feet, SURSKIT secretes an oil that enables it to walk on water as if it were skating. This POKéMON feeds on microscopic organisms in ponds and lakes.`,
     eggBase: 'potw-283', eggGroup: ['Water 1', 'Bug'],
     levelAt: 22, levelTo: 'potw-284',
     hp: 40, attack: 30, defense: 32, spAttack: 50, spDefense: 52, speed: 65,
@@ -646,10 +677,12 @@ export const hoenn: PokemonData = {
       ['Shadow Ball'],
       ['Signal Beam', 'Quick Attack', 'Quiver Dance'],
     ],
+    tiers: ['Tiny Cup'],
   },
   'potw-284': {
     species: 'Masquerain',
     type1: 'Bug', type2: 'Flying',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `MASQUERAIN intimidates enemies with the eyelike patterns on its antennas. This POKéMON flaps its four wings to freely fly in any direction - even sideways and backwards - as if it were a helicopter.`,
     eggBase: 'potw-283', eggGroup: ['Water 1', 'Bug'],
     hp: 70, attack: 60, defense: 62, spAttack: 80, spDefense: 82, speed: 60,
@@ -685,10 +718,12 @@ export const hoenn: PokemonData = {
       ['Focus Punch'],
       ['Seed Bomb', 'Facade', 'Poison Powder'],
     ],
+    tiers: ['Tiny Cup'],
   },
   'potw-286': {
     species: 'Breloom',
     type1: 'Grass', type2: 'Fighting',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: 'BRELOOM closes in on its foe with light and sprightly footwork, then throws punches with its stretchy arms. This POKéMON\'s fighting technique puts boxers to shame.',
     eggBase: 'potw-285', eggGroup: ['Fairy', 'Grass'],
     hp: 60, attack: 130, defense: 80, spAttack: 60, spDefense: 60, speed: 70,
@@ -726,11 +761,13 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Aerial Ace'],
       ['Night Slash', 'Bulk Up'],
-    ]
+    ],
+    tiers: ['Tiny Cup'],
   },
   'potw-288': {
     species: 'Vigoroth',
     type1: 'Normal',
+    release: 'greatball',
     pokedex: `VIGOROTH is always itching and agitated to go on a wild rampage. It simply can't tolerate sitting still for even a minute. This POKéMON's stress level rises if it can't be moving constantly.`,
     eggBase: 'potw-287', eggGroup: 'Field',
     levelAt: 36, levelTo: 'potw-289',
@@ -753,6 +790,7 @@ export const hoenn: PokemonData = {
   'potw-289': {
     species: 'Slaking',
     type1: 'Normal',
+    release: 'ultraball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `SLAKING spends all day lying down and lolling about. It eats grass growing within its reach. If it eats all the grass it can reach, this POKéMON reluctantly moves to another spot.`,
     eggBase: 'potw-287', eggGroup: 'Field',
     hp: 150, attack: 160/2, defense: 100, spAttack: 95/2, spDefense: 65, speed: 100,
@@ -789,10 +827,12 @@ export const hoenn: PokemonData = {
       ['Metal Claw'],
       ['Night Slash', 'String Shot'],
     ],
+    tiers: ['Tiny Cup'],
   },
   'potw-291': {
     species: 'Ninjask',
     type1: 'Bug', type2: 'Flying',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `NINJASK moves around at such a high speed that it cannot be seen, even while its crying can be clearly heard. For that reason, this POKéMON was long believed to be invisible.`,
     eggBase: 'potw-290', eggGroup: 'Bug',
     hp: 61, attack: 90, defense: 45, spAttack: 50, spDefense: 50, speed: 160,
@@ -812,6 +852,7 @@ export const hoenn: PokemonData = {
   'potw-292': {
     species: 'Shedinja',
     type1: 'Bug', type2: 'Ghost',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `SHEDINJA's hard body doesn't move - not even a twitch. In fact, its body appears to be merely a hollow shell. It is believed that this POKéMON will steal the spirit of anyone peering into its hollow body from its back.`,
     eggBase: 'potw-290', eggGroup: 'Mineral',
     hp: 0.25, attack: 90, defense: 45, spAttack: 30, spDefense: 30, speed: 40,
@@ -830,7 +871,7 @@ export const hoenn: PokemonData = {
   },
   'potw-293': {
     species: 'Whismur',
-    type1: 'Normal',
+    type1: 'Normal', tiers: ['Tiny Cup'],
     pokedex: `Normally, WHISMUR's voice is very quiet - it is barely audible even if one is paying close attention. However, if this POKéMON senses danger, it starts crying at an earsplitting volume.`,
     eggBase: 'potw-293', eggGroup: ['Monster', 'Field'],
     levelAt: 20, levelTo: 'potw-294',
@@ -852,6 +893,7 @@ export const hoenn: PokemonData = {
   'potw-294': {
     species: 'Loudred',
     type1: 'Normal',
+    release: 'greatball',
     pokedex: `LOUDRED's bellowing can completely decimate a wood-frame house. It uses its voice to punish its foes. This POKéMON's round ears serve as loudspeakers.`,
     eggBase: 'potw-293', eggGroup: ['Monster', 'Field'],
     levelAt: 40, levelTo: 'potw-295',
@@ -874,6 +916,7 @@ export const hoenn: PokemonData = {
   'potw-295': {
     species: 'Exploud',
     type1: 'Normal',
+    release: 'ultraball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `EXPLOUD triggers earthquakes with the tremors it creates by bellowing. If this POKéMON violently inhales from the ports on its body, it's a sign that it is preparing to let loose a huge bellow.`,
     eggBase: 'potw-293', eggGroup: ['Monster', 'Field'],
     hp: 104, attack: 91, defense: 63, spAttack: 91, spDefense: 63, speed: 68,
@@ -894,7 +937,7 @@ export const hoenn: PokemonData = {
   },
   'potw-296': {
     species: 'Makuhita',
-    type1: 'Fighting',
+    type1: 'Fighting', tiers: ['Tiny Cup'],
     pokedex: 'MAKUHITA is tenacious - it will keep getting up and attacking its foe however many times it is knocked down. Every time it gets back up, this POKéMON stores more energy in its body for evolving.',
     eggBase: 'potw-296', eggGroup: 'Human-Like',
     levelAt: 24, levelTo: 'potw-297',
@@ -916,6 +959,7 @@ export const hoenn: PokemonData = {
   'potw-297': {
     species: 'Hariyama',
     type1: 'Fighting',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: 'HARIYAMA practices its straight-arm slaps in any number of locations. One hit of this POKéMON\'s powerful, openhanded, straight-arm punches could snap a telephone pole in two.',
     eggBase: 'potw-296', eggGroup: 'Human-Like',
     hp: 144, attack: 120, defense: 60, spAttack: 40, spDefense: 60, speed: 50,
@@ -936,8 +980,7 @@ export const hoenn: PokemonData = {
   },
   'potw-298': {
     species: 'Azurill',
-    type1: 'Normal',
-    type2: 'Fairy',
+    type1: 'Normal', type2: 'Fairy', tiers: ['Tiny Cup'],
     pokedex: 'AZURILL spins its tail as if it were a lasso, then hurls it far. The momentum of the throw sends its body flying, too. Using this unique action, one of these POKéMON managed to hurl itself a record 33 feet.',
     hp: 50, attack: 20, defense: 40, spAttack: 20, spDefense: 40, speed: 20,
     move: ['Tackle', 'Play Rough'],
@@ -955,7 +998,7 @@ export const hoenn: PokemonData = {
   },
   'potw-299': {
     species: 'Nosepass',
-    type1: 'Rock',
+    type1: 'Rock', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: 'NOSEPASS\'s magnetic nose is always pointed to the north. If two of these POKéMON meet, they cannot turn their faces to each other when they are close because their magnetic noses repel one another.',
     eggBase: 'potw-299', eggGroup: ['Mineral'],
     levelAt: 0, levelTo: 'potw-476',
@@ -977,7 +1020,7 @@ export const hoenn: PokemonData = {
   },
   'potw-300': {
     species: 'Skitty',
-    type1: 'Normal',
+    type1: 'Normal', tiers: ['Tiny Cup'],
     pokedex: 'SKITTY has the habit of becoming fascinated by moving objects and chasing them around. This POKéMON is known to chase after its own tail and become dizzy.',
     hp: 50, attack: 45, defense: 45, spAttack: 35, spDefense: 35, speed: 50,
     eggBase: 'potw-300', eggGroup: ['Field', 'Fairy'],
@@ -999,6 +1042,7 @@ export const hoenn: PokemonData = {
   'potw-301': {
     species: 'Delcatty',
     type1: 'Normal',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: 'DELCATTY prefers to live an unfettered existence in which it can do as it pleases at its own pace. Because this POKéMON eats and sleeps whenever it decides, its daily routines are completely random.',
     hp: 70, attack: 65, defense: 65, spAttack: 55, spDefense: 55, speed: 70,
     eggBase: 'potw-300', eggGroup: ['Field', 'Fairy'],
@@ -1019,7 +1063,7 @@ export const hoenn: PokemonData = {
   },
   'potw-302': {
     species: 'Sableye',
-    type1: 'Dark', type2: 'Ghost',
+    type1: 'Dark', type2: 'Ghost', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: 'SABLEYE lead quiet lives deep inside caverns. They are feared, however, because these POKéMON are thought to steal the spirits of people when their eyes burn with a sinister glow in the darkness.',
     eggBase: 'potw-302', eggGroup: ['Human-Like'],
     hp: 50, attack: 75, defense: 75, spAttack: 65, spDefense: 65, speed: 50,
@@ -1041,7 +1085,7 @@ export const hoenn: PokemonData = {
   },
   'potw-303': {
     species: 'Mawile',
-    type1: 'Steel', type2: 'Fairy',
+    type1: 'Steel', type2: 'Fairy', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `MAWHILE's huge jaws are actually steel horns that have been transformed. Its docile-looking face serves to lull its foe into letting down its guard. When the foe least expects it, MAWHILE chomps it with its gaping jaws.`,
     eggBase: 'potw-303', eggGroup: ['Field', 'Fairy'],
     hp: 50, attack: 85, defense: 85, spAttack: 55, spDefense: 55, speed: 50,
@@ -1062,7 +1106,7 @@ export const hoenn: PokemonData = {
   },
   'potw-304': {
     species: 'Aron',
-    type1: 'Steel', type2: 'Rock',
+    type1: 'Steel', type2: 'Rock', tiers: ['Tiny Cup'],
     pokedex: 'This POKéMON has a body of steel. To make its body, ARON feeds on iron ore that it digs from mountains. Occasionally, it causes major trouble by eating bridges and rails.',
     eggBase: 'potw-304', eggGroup: ['Monster'],
     levelAt: 32, levelTo: 'potw-305',
@@ -1085,6 +1129,7 @@ export const hoenn: PokemonData = {
   'potw-305': {
     species: 'Lairon',
     type1: 'Steel', type2: 'Rock',
+    release: 'greatball',
     pokedex: 'LAIRON tempers its steel body by drinking highly nutritious mineral springwater until it is bloated. This POKéMON makes its nest close to springs of delicious water.',
     eggBase: 'potw-304', eggGroup: ['Monster'],
     levelAt: 42, levelTo: 'potw-306',
@@ -1107,6 +1152,7 @@ export const hoenn: PokemonData = {
   'potw-306': {
     species: 'Aggron',
     type1: 'Steel', type2: 'Rock',
+    release: 'ultraball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: 'AGGRON claims an entire mountain as its own territory. It mercilessly beats up anything that violates its environment. This POKéMON vigilantly patrols its territory at all times.',
     eggBase: 'potw-304', eggGroup: ['Monster'],
     hp: 70, attack: 110, defense: 180, spAttack: 60, spDefense: 60, speed: 50,
@@ -1130,7 +1176,7 @@ export const hoenn: PokemonData = {
   },
   'potw-307': {
     species: 'Meditite',
-    type1: 'Fighting', type2: 'Psychic',
+    type1: 'Fighting', type2: 'Psychic', tiers: ['Tiny Cup'],
     pokedex: `MEDITITE undertakes rigorous mental training deep in the mountains. However, whenever it meditates, this POKéMON always loses its concentration and focus. As a result, its training never ends.`,
     eggBase: 'potw-307', eggGroup: 'Human-Like',
     levelAt: 37, levelTo: 'potw-308',
@@ -1153,6 +1199,7 @@ export const hoenn: PokemonData = {
   'potw-308': {
     species: 'Medicham',
     type1: 'Fighting', type2: 'Psychic',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
     pokedex: `It is said that through meditation, MEDICHAM heightens energy inside its body and sharpens its sixth sense. This POKéMON hides its presence by merging itself with fields and mountains.`,
     eggBase: 'potw-307', eggGroup: 'Human-Like',
     hp: 60, attack: 60, defense: 75, spAttack: 60, spDefense: 75, speed: 80,
@@ -1173,7 +1220,7 @@ export const hoenn: PokemonData = {
   },
   'potw-309': {
     species: 'Electrike',
-    type1: 'Electric',
+    type1: 'Electric', tiers: ['Tiny Cup'],
     pokedex: 'ELECTRIKE stores electricity in its long body hair. This POKéMON stimulates its leg muscles with electric charges. These jolts of power give its legs explosive acceleration performance.',
     eggBase: 'potw-309', eggGroup: ['Field'],
     levelAt: 26, levelTo: 'potw-310',
@@ -1193,6 +1240,7 @@ export const hoenn: PokemonData = {
   'potw-310': {
     species: 'Manectric',
     type1: 'Electric',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: 'MANECTRIC is constantly discharging electricity from its mane. The sparks sometimes ignite forest fires. When it enters a battle, this POKéMON creates thunderclouds.',
     eggBase: 'potw-309', eggGroup: ['Field'],
     hp: 70, attack: 75, defense: 60, spAttack: 105, spDefense: 60, speed: 105,
@@ -1212,6 +1260,7 @@ export const hoenn: PokemonData = {
   'potw-311': {
     species: 'Plusle',
     type1: 'Electric',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `PLUSLE always acts as a cheerleader for its partners. Whenever a teammate puts out a good effort in battle, this POKéMON shorts out its body to create the crackling noises of sparks to show its joy.`,
     hp: 60, attack: 50, defense: 40, spAttack: 85, spDefense: 75, speed: 95,
     eggBase: 'potw-311', eggGroup: ['Fairy'],
@@ -1233,6 +1282,7 @@ export const hoenn: PokemonData = {
   'potw-312': {
     species: 'Minun',
     type1: 'Electric',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `MINUN is more concerned about cheering on its partners than its own safety. It shorts out the electricity in its body to create brilliant showers of sparks to cheer on its teammates.`,
     hp: 60, attack: 40, defense: 50, spAttack: 75, spDefense: 85, speed: 95,
     eggBase: 'potw-312', eggGroup: ['Fairy'],
@@ -1254,6 +1304,7 @@ export const hoenn: PokemonData = {
   'potw-313': {
     species: 'Volbeat',
     type1: 'Bug',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `With the arrival of night, VOLBEAT emits light from its tail. It communicates with others by adjusting the intensity and flashing of its light. This POKéMON is attracted by the sweet aroma of ILLUMISE.`,
     eggBase: ['potw-313', 'potw-314'], eggGroup: ['Bug', 'Human-Like'],
     hp: 65, attack: 73, defense: 55, spAttack: 47, spDefense: 75, speed: 85,
@@ -1275,6 +1326,7 @@ export const hoenn: PokemonData = {
   'potw-314': {
     species: 'Illumise',
     type1: 'Bug',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `ILLUMISE attracts a swarm of VOLBEAT using a sweet fragrance. Once the VOLBEAT have gathered, this POKéMON leads the lit-up swarm in drawing geometric designs on the canvas of the night sky.`,
     eggBase: ['potw-313', 'potw-314'], eggGroup: ['Bug', 'Human-Like'],
     hp: 65, attack: 47, defense: 55, spAttack: 73, spDefense: 75, speed: 85,
@@ -1296,6 +1348,7 @@ export const hoenn: PokemonData = {
   'potw-315': {
     species: 'Roselia',
     type1: 'Grass', type2: 'Poison',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `ROSELIA shoots sharp thorns as projectiles at any opponent that tries to steal the flowers on its arms. The aroma of this POKéMON brings serenity to living things.`,
     eggBase: 'potw-315', eggGroup: ['Fairy', 'Grass'],
     hp: 50, attack: 60, defense: 45, spAttack: 100, spDefense: 80, speed: 65,
@@ -1315,6 +1368,7 @@ export const hoenn: PokemonData = {
   'potw-316': {
     species: 'Gulpin',
     type1: 'Poison',
+    tiers: ['Tiny Cup'],
     pokedex: `Virtually all of GULPIN's body is its stomach. As a result, it can swallow something its own size. This POKéMON's stomach contains a special fluid that digests anything.`,
     eggBase: 'potw-316', eggGroup: 'Amorphous',
     levelAt: 26, levelTo: 'potw-317',
@@ -1335,6 +1389,7 @@ export const hoenn: PokemonData = {
   'potw-317': {
     species: 'Swalot',
     type1: 'Poison',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `When SWALOT spots prey, it spurts out a hideously toxic fluid from its pores and sprays the target. Once the prey has weakened, this POKéMON gulps it down whole with its cavernous mouth.`,
     eggBase: 'potw-316', eggGroup: 'Amorphous',
     hp: 100, attack: 73, defense: 83, spAttack: 73, spDefense: 83, speed: 55,
@@ -1354,7 +1409,7 @@ export const hoenn: PokemonData = {
   },
   'potw-318': {
     species: 'Carvanha',
-    type1: 'Water', type2: 'Dark',
+    type1: 'Water', type2: 'Dark', tiers: ['Tiny Cup'],
     pokedex: `CARVANHA's strongly developed jaws and its sharply pointed fangs pack the destructive power to rip out boat hulls. Many boats have been attacked and sunk by this POKéMON.`,
     eggBase: 'potw-318', eggGroup: 'Water 2',
     levelAt: 30, levelTo: 'potw-319',
@@ -1374,6 +1429,7 @@ export const hoenn: PokemonData = {
   'potw-319': {
     species: 'Sharpedo',
     type1: 'Water', type2: 'Dark',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `Nicknamed "the bully of the sea," SHARPEDO is widely feared. Its cruel fangs grow back immediately if they snap off. Just one of these POKéMON can thoroughly tear apart a supertanker.`,
     eggBase: 'potw-318', eggGroup: 'Water 2',
     hp: 70, attack: 120, defense: 40, spAttack: 95, spDefense: 40, speed: 95,
@@ -1392,7 +1448,7 @@ export const hoenn: PokemonData = {
   },
   'potw-320': {
     species: 'Wailmer',
-    type1: 'Water',
+    type1: 'Water', tiers: ['Tiny Cup'],
     pokedex: `WAILMER's nostrils are located above its eyes. This playful POKéMON loves to startle people by forcefully snorting out seawater it stores inside its body out of its nostrils.`,
     eggBase: 'potw-320', eggGroup: ['Field', 'Water 1'],
     levelAt: 40, levelTo: 'potw-321',
@@ -1413,6 +1469,7 @@ export const hoenn: PokemonData = {
   'potw-321': {
     species: 'Wailord',
     type1: 'Water',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `WAILORD is the largest of all identified POKéMON up to now. This giant POKéMON swims languorously in the vast open sea, eating massive amounts of food at once with its enormous mouth.`,
     eggBase: 'potw-320', eggGroup: ['Field', 'Water 1'],
     hp: 170, attack: 90, defense: 45, spAttack: 90, spDefense: 45, speed: 60,
@@ -1432,7 +1489,7 @@ export const hoenn: PokemonData = {
   },
   'potw-322': {
     species: 'Numel',
-    type1: 'Fire', type2: 'Ground',
+    type1: 'Fire', type2: 'Ground', tiers: ['Tiny Cup'],
     pokedex: `NUMEL is extremely dull witted - it doesn't notice being hit. However, it can't stand hunger for even a second. This POKéMON's body is a seething cauldron of boiling magma.`,
     eggBase: 'potw-322', eggGroup: 'Field',
     levelAt: 33, levelTo: 'potw-323',
@@ -1453,6 +1510,7 @@ export const hoenn: PokemonData = {
   'potw-323': {
     species: 'Camerupt',
     type1: 'Fire', type2: 'Ground',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `CAMERUPT has a volcano inside its body. Magma of 18,000 degrees F courses through its body. Occasionally, the humps on this POKéMON's back erupt, spewing the superheated magma.`,
     eggBase: 'potw-322', eggGroup: 'Field',
     hp: 70, attack: 100, defense: 70, spAttack: 105, spDefense: 75, speed: 40,
@@ -1473,6 +1531,7 @@ export const hoenn: PokemonData = {
   'potw-324': {
     species: 'Torkoal',
     type1: 'Fire',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `TORKOAL digs through mountains in search of coal. If it finds some, it fills hollow spaces on its shell with the coal and burns it. If it is attacked, this POKéMON spouts thick black smoke to beat a retreat.`,
     eggBase: 'potw-324', eggGroup: ['Field'],
     hp: 70, attack: 85, defense: 140, spAttack: 85, spDefense: 70, speed: 20,
@@ -1492,7 +1551,7 @@ export const hoenn: PokemonData = {
   },
   'potw-325': {
     species: 'Spoink',
-    type1: 'Psychic',
+    type1: 'Psychic', tiers: ['Tiny Cup'],
     pokedex: `SPOINK bounces around on its tail. The shock of its bouncing makes its heart pump. As a result, this POKéMON cannot afford to stop bouncing - if it stops, its heart will stop.`,
     eggBase: 'potw-325', eggGroup: 'Field',
     levelAt: 32, levelTo: 'potw-326',
@@ -1512,7 +1571,7 @@ export const hoenn: PokemonData = {
   },
   'potw-326': {
     species: 'Grumpig',
-    type1: 'Psychic', release: 'greatball',
+    type1: 'Psychic', release: 'greatball',  tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `GRUMPIG uses the black pearls on its body to amplify its psychic power waves for gaining total control over its foe. When this POKéMON uses its special power, its snorting breath grows labored.`,
     eggBase: 'potw-325', eggGroup: 'Field',
     hp: 80, attack: 45, defense: 65, spAttack: 90, spDefense: 110, speed: 80,
@@ -1535,6 +1594,7 @@ export const hoenn: PokemonData = {
   'potw-327': {
     species: 'Spinda',
     type1: 'Normal',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `All the SPINDA that exist in the world are said to have utterly unique spot patterns. The shaky, tottering steps of this POKéMON give it the appearance of dancing.`,
     eggBase: 'potw-327-a', eggGroup: ['Field', 'Human-Like'],
     syncableForms: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k'], // Random form
@@ -1557,7 +1617,7 @@ export const hoenn: PokemonData = {
   },
   'potw-328': {
     species: 'Trapinch',
-    type1: 'Ground',
+    type1: 'Ground', tiers: ['Tiny Cup'],
     pokedex: `TRAPINCH's nest is a sloped, bowl-like pit dug in sand. This POKéMON patiently waits for prey to tumble down the pit. Its giant jaws have enough strength to crush even boulders.`,
     eggBase: 'potw-328', eggGroup: ['Bug', 'Dragon'],
     levelAt: 35, levelTo: 'potw-329',
@@ -1599,6 +1659,7 @@ export const hoenn: PokemonData = {
   'potw-330': {
     species: 'Flygon',
     type1: 'Ground', type2: 'Dragon', release: 'ultraball',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `FLYGON is nicknamed "the elemental spirit of the desert." Because its flapping wings whip up a cloud of sand, this POKéMON is always enveloped in a sandstorm while flying.`,
     eggBase: 'potw-328', eggGroup: ['Bug', 'Dragon'],
     hp: 80, attack: 100, defense: 80, spAttack: 80, spDefense: 80, speed: 100,
@@ -1621,6 +1682,7 @@ export const hoenn: PokemonData = {
   'potw-331': {
     species: 'Cacnea',
     type1: 'Grass',
+    tiers: ['Tiny Cup'],
     pokedex: 'CACNEA lives in arid locations such as deserts. It releases a strong aroma from its flower to attract prey. When prey comes near, this POKéMON shoots sharp thorns from its body to bring the victim down.',
     eggBase: 'potw-331', eggGroup: ['Grass', 'Human-Like'],
     levelAt: 32, levelTo: 'potw-332',
@@ -1641,6 +1703,7 @@ export const hoenn: PokemonData = {
   'potw-332': {
     species: 'Cacturne',
     type1: 'Grass', type2: 'Dark',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: 'During the daytime, CACTURNE remains unmoving so that it does not lose any moisture to the harsh desert sun. This POKéMON becomes active at night when the temperature drops.',
     eggBase: 'potw-331', eggGroup: ['Grass', 'Human-Like'],
     hp: 70, attack: 115, defense: 60, spAttack: 115, spDefense: 60, speed: 55,
@@ -1660,7 +1723,7 @@ export const hoenn: PokemonData = {
   },
   'potw-333': {
     species: 'Swablu',
-    type1: 'Normal', type2: 'Flying',
+    type1: 'Normal', type2: 'Flying', tiers: ['Tiny Cup'],
     pokedex: `SWABLU has light and fluffy wings that are like cottony clouds. This POKéMON is not frightened of people. It lands on the heads of people and sits there like a cotton-fluff hat.`,
     eggBase: 'potw-333', eggGroup: ['Flying', 'Dragon'],
     levelAt: 35, levelTo: 'potw-334',
@@ -1682,6 +1745,7 @@ export const hoenn: PokemonData = {
   'potw-334': {
     species: 'Altaria',
     type1: 'Dragon', type2: 'Flying',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
     pokedex: `ALTARIA dances and wheels through the sky among billowing, cotton-like clouds. By singing melodies in its crystal-clear voice, this POKéMON makes its listeners experience dreamy wonderment.`,
     eggBase: 'potw-333', eggGroup: ['Flying', 'Dragon'],
     hp: 75, attack: 70, defense: 90, spAttack: 70, spDefense: 105, speed: 80,
@@ -1704,6 +1768,7 @@ export const hoenn: PokemonData = {
   'potw-335': {
     species: 'Zangoose',
     type1: 'Normal',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `Memories of battling its arch-rival SEVIPER are etched into every cell of ZANGOOSE's body. This POKéMON adroitly dodges attacks with incredible agility.`,
     eggBase: 'potw-335', eggGroup: 'Field',
     hp: 75, attack: 115, defense: 60, spAttack: 60, spDefense: 60, speed: 90,
@@ -1727,6 +1792,7 @@ export const hoenn: PokemonData = {
   'potw-336': {
     species: 'Seviper',
     type1: 'Poison',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `SEVIPER shares a generations-long feud with ZANGOOSE. The scars on its body are evidence of vicious battles. This POKéMON attacks using its sword- edged tail.`,
     eggBase: 'potw-336', eggGroup: ['Field', 'Dragon'],
     hp: 73, attack: 100, defense: 60, spAttack: 100, spDefense: 60, speed: 65,
@@ -1746,6 +1812,7 @@ export const hoenn: PokemonData = {
   'potw-337': {
     species: 'Lunatone',
     type1: 'Rock', type2: 'Psychic',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `LUNATONE was discovered at a location where a meteorite fell. As a result, some people theorize that this POKéMON came from space. However, no one has been able to prove this theory so far.`,
     eggBase: 'potw-337', eggGroup: ['Mineral'],
     hp: 70, attack: 55, defense: 65, spAttack: 95, spDefense: 85, speed: 70,
@@ -1769,6 +1836,7 @@ export const hoenn: PokemonData = {
   'potw-338': {
     species: 'Solrock',
     type1: 'Rock', type2: 'Psychic',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `SOLROCK is a new species of POKéMON that is said to have fallen from space. It floats in air and moves silently. In battle, this POKéMON releases intensely bright light.`,
     eggBase: 'potw-338', eggGroup: 'Mineral',
     hp: 70, attack: 95, defense: 85, spAttack: 55, spDefense: 65, speed: 70,
@@ -1791,7 +1859,7 @@ export const hoenn: PokemonData = {
   },
   'potw-339': {
     species: 'Barboach',
-    type1: 'Water', type2: 'Ground',
+    type1: 'Water', type2: 'Ground', tiers: ['Tiny Cup'],
     pokedex: `BARBOACH's sensitive whiskers serve as a superb radar system. This POKéMON hides in mud, leaving only its two whiskers exposed while it waits for prey to come along.`,
     eggBase: 'potw-339', eggGroup: 'Water 2',
     levelAt: 30, levelTo: 'potw-340',
@@ -1811,6 +1879,7 @@ export const hoenn: PokemonData = {
   'potw-340': {
     species: 'Whiscash',
     type1: 'Water', type2: 'Ground',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
     pokedex: `WHISCASH is extremely territorial. Just one of these POKéMON will claim a large pond as its exclusive territory. If a foe approaches it, it thrashes about and triggers a massive earthquake.`,
     eggBase: 'potw-339', eggGroup: 'Water 2',
     hp: 110, attack: 78, defense: 73, spAttack: 76, spDefense: 71, speed: 60,
@@ -1829,7 +1898,7 @@ export const hoenn: PokemonData = {
   },
   'potw-341': {
     species: 'Corphish',
-    type1: 'Water',
+    type1: 'Water', tiers: ['Tiny Cup'],
     pokedex: `CORPHISH were originally foreign POKéMON that were imported as pets. They eventually turned up in the wild. This POKéMON is very hardy and has greatly increased its population.`,
     eggBase: 'potw-341', eggGroup: ['Water 1', 'Water 3'],
     levelAt: 30, levelTo: 'potw-342',
@@ -1851,6 +1920,7 @@ export const hoenn: PokemonData = {
   'potw-342': {
     species: 'Crawdaunt',
     type1: 'Water', type2: 'Dark',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `CRAWDAUNT has an extremely violent nature that compels it to challenge other living things to battle. Other life-forms refuse to live in ponds inhabited by this POKéMON, making them desolate places.`,
     eggBase: 'potw-341', eggGroup: ['Water 1', 'Water 3'],
     hp: 63, attack: 120, defense: 85, spAttack: 90, spDefense: 55, speed: 55,
@@ -1872,7 +1942,7 @@ export const hoenn: PokemonData = {
   },
   'potw-343': {
     species: 'Baltoy',
-    type1: 'Ground', type2: 'Psychic',
+    type1: 'Ground', type2: 'Psychic', tiers: ['Tiny Cup'],
     pokedex: `BALTOY moves while spinning around on its one foot. Primitive wall paintings depicting this POKéMON living among people were discovered in some ancient ruins.`,
     eggBase: 'potw-343', eggGroup: 'Mineral',
     levelAt: 36, levelTo: 'potw-344',
@@ -1895,6 +1965,7 @@ export const hoenn: PokemonData = {
   'potw-344': {
     species: 'Claydol',
     type1: 'Ground', type2: 'Psychic',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `CLAYDOL are said to be dolls of mud made by primitive humans and brought to life by exposure to a mysterious ray. This POKéMON moves about while levitating.`,
     eggBase: 'potw-343', eggGroup: 'Mineral',
     hp: 60, attack: 70, defense: 105, spAttack: 70, spDefense: 120, speed: 70,
@@ -1916,7 +1987,7 @@ export const hoenn: PokemonData = {
   },
   'potw-345': {
     species: 'Lileep',
-    type1: 'Rock', type2: 'Grass',
+    type1: 'Rock', type2: 'Grass', tiers: ['Tiny Cup'],
     pokedex: `LILEEP became extinct approximately a hundred million years ago. This ancient POKéMON attaches itself to a rock on the seafloor and catches approaching prey using tentacles shaped like flower petals.`,
     eggBase: 'potw-345', eggGroup: 'Water 3',
     levelAt: 40, levelTo: 'potw-346',
@@ -1938,6 +2009,7 @@ export const hoenn: PokemonData = {
   'potw-346': {
     species: 'Cradily',
     type1: 'Rock', type2: 'Grass',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `CRADILY roams around the ocean floor in search of food. This POKéMON freely extends its tree trunk-like neck and captures unwary prey using its eight tentacles.`,
     eggBase: 'potw-345', eggGroup: 'Water 3',
     hp: 86, attack: 81, defense: 97, spAttack: 81, spDefense: 107, speed: 43,
@@ -1958,7 +2030,7 @@ export const hoenn: PokemonData = {
   },
   'potw-347': {
     species: 'Anorith',
-    type1: 'Bug', type2: 'Rock',
+    type1: 'Bug', type2: 'Rock', tiers: ['Tiny Cup'],
     pokedex: `ANORITH was regenerated from a prehistoric fossil. This primitive POKéMON once lived in warm seas. It grips its prey firmly between its two large claws.`,
     eggBase: 'potw-347', eggGroup: 'Water 3',
     levelAt: 40, levelTo: 'potw-348',
@@ -1981,6 +2053,7 @@ export const hoenn: PokemonData = {
   'potw-348': {
     species: 'Armaldo',
     type1: 'Bug', type2: 'Rock',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `ARMALDO's tough armor makes all attacks bounce off. This POKéMON's two enormous claws can be freely extended or contracted. They have the power to punch right through a steel slab.`,
     eggBase: 'potw-347', eggGroup: 'Water 3',
     hp: 75, attack: 125, defense: 100, spAttack: 70, spDefense: 80, speed: 45,
@@ -2002,7 +2075,7 @@ export const hoenn: PokemonData = {
   },
   'potw-349': {
     species: 'Feebas',
-    type1: 'Water',
+    type1: 'Water', tiers: ['Tiny Cup'],
     pokedex: `FEEBAS's fins are ragged and tattered from the start of its life. Because of its shoddy appearance, this POKéMON is largely ignored. It is capable of living in both the sea and in rivers.`,
     eggBase: 'potw-349', eggGroup: ['Water 1', 'Dragon'],
     hp: 20, attack: 15, defense: 20, spAttack: 10, spDefense: 55, speed: 80,
@@ -2022,6 +2095,7 @@ export const hoenn: PokemonData = {
   'potw-350': {
     species: 'Milotic',
     type1: 'Water',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
     pokedex: `MILOTIC is said to be the most beautiful of all the POKéMON. It has the power to becalm such emotions as anger and hostility to quell bitter feuding.`,
     eggBase: 'potw-349', eggGroup: ['Water 1', 'Dragon'],
     hp: 95, attack: 60, defense: 79, spAttack: 100, spDefense: 125, speed: 81,
@@ -2043,7 +2117,7 @@ export const hoenn: PokemonData = {
   'potw-351': {
     species: 'Castform',
     syncableForms: ['sunny', 'rainy', 'snowy'], shiny: 'WILD',
-    type1: 'Normal',
+    type1: 'Normal', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
     eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
     hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
@@ -2063,7 +2137,7 @@ export const hoenn: PokemonData = {
   },
   'potw-351-sunny': {
     species: 'Castform',
-    type1: 'Fire', shiny: 'WILD',
+    type1: 'Fire', shiny: 'WILD', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
     eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
     hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
@@ -2083,7 +2157,7 @@ export const hoenn: PokemonData = {
   },
   'potw-351-rainy': {
     species: 'Castform',
-    type1: 'Water', shiny: 'WILD',
+    type1: 'Water', shiny: 'WILD', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
     eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
     hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
@@ -2103,7 +2177,7 @@ export const hoenn: PokemonData = {
   },
   'potw-351-snowy': {
     species: 'Castform',
-    type1: 'Ice', shiny: 'WILD',
+    type1: 'Ice', shiny: 'WILD', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
     eggBase: 'potw-351', eggGroup: ['Fairy', 'Amorphous'],
     hp: 70, attack: 70, defense: 70, spAttack: 70, spDefense: 70, speed: 70,
@@ -2123,7 +2197,7 @@ export const hoenn: PokemonData = {
   },
   'potw-352': {
     species: 'Kecleon',
-    type1: 'Normal',
+    type1: 'Normal', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `KECLEON is capable of changing its body colors at will to blend in with its surroundings. There is one exception - this POKéMON can't change the zigzag pattern on its belly.`,
     eggBase: 'potw-352', eggGroup: 'Field',
     hp: 60, attack: 90, defense: 70, spAttack: 60, spDefense: 120, speed: 40,
@@ -2146,7 +2220,7 @@ export const hoenn: PokemonData = {
   },
   'potw-353': {
     species: 'Shuppet',
-    type1: 'Ghost',
+    type1: 'Ghost', tiers: ['Tiny Cup'],
     pokedex: `SHUPPET is attracted by feelings of jealousy and vindictiveness. If someone develops strong feelings of vengeance, this POKéMON will appear in a swarm and line up beneath the eaves of that person's home.`,
     eggBase: 'potw-353', eggGroup: 'Amorphous',
     levelAt: 37, levelTo: 'potw-354',
@@ -2168,6 +2242,7 @@ export const hoenn: PokemonData = {
   'potw-354': {
     species: 'Banette',
     type1: 'Ghost',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `BANETTE generates energy for laying strong curses by sticking pins into its own body. This POKéMON was originally a pitiful plush doll that was thrown away.`,
     eggBase: 'potw-353', eggGroup: 'Amorphous',
     hp: 64, attack: 115, defense: 65, spAttack: 83, spDefense: 63, speed: 65,
@@ -2188,7 +2263,7 @@ export const hoenn: PokemonData = {
   },
   'potw-355': {
     species: 'Duskull',
-    type1: 'Ghost',
+    type1: 'Ghost', tiers: ['Tiny Cup'],
     pokedex: `DUSKULL can pass through any wall no matter how thick it may be. Once this POKéMON chooses a target, it will doggedly pursue the intended victim until the break of dawn.`,
     eggBase: 'potw-355', eggGroup: 'Amorphous',
     levelAt: 37, levelTo: 'potw-356',
@@ -2209,6 +2284,7 @@ export const hoenn: PokemonData = {
   'potw-356': {
     species: 'Dusclops',
     type1: 'Ghost',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `DUSCLOPS's body is completely hollow - there is nothing at all inside. It is said that its body is like a black hole. This POKéMON will absorb anything into its body, but nothing will ever come back out.`,
     eggBase: 'potw-355', eggGroup: 'Amorphous', levelTo: 'potw-477',
     hp: 40, attack: 70, defense: 130, spAttack: 60, spDefense: 130, speed: 25,
@@ -2230,6 +2306,7 @@ export const hoenn: PokemonData = {
   'potw-357': {
     species: 'Tropius',
     type1: 'Grass', type2: 'Flying',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
     pokedex: 'The bunches of fruit around TROPIUS\'s neck are very popular with children. This POKéMON loves fruit, and eats it continuously. Apparently, its love for fruit resulted in its own outgrowth of fruit.',
     eggBase: 'potw-357', eggGroup: ['Monster', 'Grass'],
     hp: 99, attack: 68, defense: 83, spAttack: 72, spDefense: 87, speed: 51,
@@ -2249,6 +2326,7 @@ export const hoenn: PokemonData = {
   'potw-358': {
     species: 'Chimecho',
     type1: 'Psychic',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
     pokedex: `CHIMECHO makes its cries echo inside its hollow body. When this POKéMON becomes enraged, its cries result in ultrasonic waves that have the power to knock foes flying.`,
     eggBase: 'potw-358', eggGroup: 'Amorphous',
     hp: 65, attack: 50, defense: 70, spAttack: 95, spDefense: 80, speed: 65,
@@ -2270,6 +2348,7 @@ export const hoenn: PokemonData = {
   'potw-359': {
     species: 'Absol',
     type1: 'Dark',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
     pokedex: `Every time ABSOL appears before people, it is followed by a disaster such as an earthquake or a tidal wave. As a result, it came to be known as the disaster POKéMON.`,
     eggBase: 'potw-359', eggGroup: 'Field',
     hp: 65, attack: 130, defense: 60, spAttack: 75, spDefense: 60, speed: 75,
@@ -2291,7 +2370,7 @@ export const hoenn: PokemonData = {
   },
   'potw-360': {
     species: 'Wynaut',
-    type1: 'Psychic',
+    type1: 'Psychic', tiers: ['Tiny Cup'],
     pokedex: 'WYNAUT can always be seen with a big, happy smile on its face. Look at its tail to determine if it is angry. When angered, this POKéMON will be slapping the ground with its tail.',
     hp: 95, attack: 23, defense: 48, spAttack: 23, spDefense: 48, speed: 23,
     levelAt: 15, levelTo: 'potw-202',
@@ -2306,7 +2385,7 @@ export const hoenn: PokemonData = {
   },
   'potw-361': {
     species: 'Snorunt', gender: ['male', 'female'],
-    type1: 'Ice',
+    type1: 'Ice', tiers: ['Tiny Cup'],
     pokedex: 'SNORUNT live in regions with heavy snowfall. In seasons without snow, such as spring and summer, this POKéMON steals away to live quietly among stalactites and stalagmites deep in caverns.',
     hp: 50, attack: 50, defense: 50, spAttack: 50, spDefense: 50, speed: 50,
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'],
@@ -2327,6 +2406,7 @@ export const hoenn: PokemonData = {
   'potw-362': {
     species: 'Glalie', gender: ['male', 'female'],
     type1: 'Ice',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
     pokedex: 'GLALIE has a body made of rock, which it hardens with an armor of ice. This POKéMON has the ability to freeze moisture in the atmosphere into any shape it desires.',
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'],
     hp: 80, attack: 80, defense: 80, spAttack: 80, spDefense: 80, speed: 80,
@@ -2346,7 +2426,7 @@ export const hoenn: PokemonData = {
   },
   'potw-363': {
     species: 'Spheal',
-    type1: 'Ice', type2: 'Water',
+    type1: 'Ice', type2: 'Water', tiers: ['Tiny Cup'],
     pokedex: 'SPHEAL is much faster rolling than walking to get around. When groups of this POKéMON eat, they all clap at once to show their pleasure. Because of this, their mealtimes are noisy.',
     eggBase: 'potw-363', eggGroup: ['Water 1', 'Field'],
     levelAt: 32, levelTo: 'potw-364',
@@ -2367,6 +2447,7 @@ export const hoenn: PokemonData = {
   'potw-364': {
     species: 'Sealeo',
     type1: 'Ice', type2: 'Water',
+    release: 'greatball',
     pokedex: 'SEALEO has the habit of always juggling on the tip of its nose anything it sees for the first time. This POKéMON occasionally entertains itself by balancing and rolling a SPHEAL on its nose.',
     eggBase: 'potw-363', eggGroup: ['Water 1', 'Field'],
     levelAt: 44, levelTo: 'potw-365',
@@ -2387,6 +2468,7 @@ export const hoenn: PokemonData = {
   'potw-365': {
     species: 'Walrein',
     type1: 'Ice', type2: 'Water',
+    release: 'ultraball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: 'WALREIN\'s two massively developed tusks can totally shatter blocks of ice weighing ten tons with one blow. This POKéMON\'s thick coat of blubber insulates it from subzero temperatures.',
     eggBase: 'potw-363', eggGroup: ['Water 1', 'Field'],
     hp: 110, attack: 80, defense: 90, spAttack: 95, spDefense: 90, speed: 65,
@@ -2406,7 +2488,7 @@ export const hoenn: PokemonData = {
   },
   'potw-366': {
     species: 'Clamperl',
-    type1: 'Water',
+    type1: 'Water', tiers: ['Tiny Cup'],
     pokedex: `CLAMPERL's sturdy shell is not only good for protection - it is also used for clamping and catching prey. A fully grown CLAMPERL's shell will be scored with nicks and scratches all over.`,
     eggBase: 'potw-366', eggGroup: 'Water 1',
     hp: 35, attack: 64, defense: 85, spAttack: 74, spDefense: 55, speed: 32,
@@ -2425,6 +2507,7 @@ export const hoenn: PokemonData = {
   'potw-367': {
     species: 'Huntail',
     type1: 'Water',
+    release: 'ultraball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `HUNTAIL's presence went unnoticed by people for a long time because it lives at extreme depths in the sea. This POKéMON's eyes can see clearly even in the murky dark depths of the ocean.`,
     eggBase: 'potw-366', eggGroup: 'Water 1',
     hp: 55, attack: 104, defense: 105, spAttack: 94, spDefense: 75, speed: 52,
@@ -2444,6 +2527,7 @@ export const hoenn: PokemonData = {
   'potw-368': {
     species: 'Gorebyss',
     type1: 'Water',
+    release: 'ultraball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `GOREBYSS lives in the southern seas at extreme depths. Its body is built to withstand the enormous pressure of water at incredible depths. Because of this, this POKéMON's body is unharmed by ordinary attacks.`,
     eggBase: 'potw-366', eggGroup: 'Water 1',
     hp: 55, attack: 84, defense: 105, spAttack: 114, spDefense: 75, speed: 52,
@@ -2463,6 +2547,7 @@ export const hoenn: PokemonData = {
   'potw-369': {
     species: 'Relicanth',
     type1: 'Water', type2: 'Rock',
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `RELICANTH is a POKéMON species that existed for a hundred million years without ever changing its form. This ancient POKéMON feeds on microscopic organisms with its toothless mouth.`,
     eggBase: 'potw-369', eggGroup: ['Water 1', 'Water 2'],
     hp: 100, attack: 90, defense: 130, spAttack: 45, spDefense: 65, speed: 55,
@@ -2482,7 +2567,7 @@ export const hoenn: PokemonData = {
   },  
   'potw-370': {
     species: 'Luvdisc',
-    type1: 'Water',
+    type1: 'Water', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: 'LUVDISC live in shallow seas in the tropics. This heart-shaped POKéMON earned its name by swimming after loving couples it spotted in the ocean\'s waves.',
     eggBase: 'potw-370', eggGroup: 'Water 2',
     hp: 43, attack: 30, defense: 55, spAttack: 40, spDefense: 65, speed: 97,
@@ -2500,7 +2585,7 @@ export const hoenn: PokemonData = {
   },
   'potw-371': {
     species: 'Bagon',
-    type1: 'Dragon',
+    type1: 'Dragon', tiers: ['Tiny Cup'],
     pokedex: `BAGON has a dream of one day soaring in the sky. In doomed efforts to fly, this POKéMON hurls itself off cliffs. As a result of its dives, its head has grown tough and as hard as tempered steel.`,
     eggBase: 'potw-371', eggGroup: 'Dragon', release: 'greatball',
     levelAt: 30, levelTo: 'potw-372',
@@ -2543,6 +2628,7 @@ export const hoenn: PokemonData = {
   'potw-373': {
     species: 'Salamence',
     type1: 'Dragon', type2: 'Flying',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `SALAMENCE came about as a result of a strong, long-held dream of growing wings. It is said that this powerful desire triggered a sudden mutation in this POKéMON's cells, causing it to sprout its magnificent wings.`,
     eggBase: 'potw-371', eggGroup: 'Dragon', release: 'ultraball',
     hp: 95, attack: 135, defense: 80, spAttack: 110, spDefense: 80, speed: 100,
@@ -2564,7 +2650,7 @@ export const hoenn: PokemonData = {
   },
   'potw-374': {
     species: 'Beldum',
-    type1: 'Steel', type2: 'Psychic',
+    type1: 'Steel', type2: 'Psychic', tiers: ['Tiny Cup'],
     pokedex: `Instead of blood, a powerful magnetic force courses throughout BELDUM's body. This POKéMON communicates with others by sending controlled pulses of magnetism.`,
     eggBase: 'potw-374', eggGroup: 'Mineral', release: 'greatball',
     levelAt: 20, levelTo: 'potw-375',
@@ -2605,6 +2691,7 @@ export const hoenn: PokemonData = {
   'potw-376': {
     species: 'Metagross',
     type1: 'Steel', type2: 'Psychic',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `METAGROSS has four brains in total. Combined, the four brains can breeze through difficult calculations faster than a supercomputer. This POKéMON can float in the air by tucking in its four legs.`,
     eggBase: 'potw-374', eggGroup: 'Mineral', release: 'ultraball',
     hp: 80, attack: 135, defense: 130, spAttack: 95, spDefense: 90, speed: 70,
@@ -2685,6 +2772,7 @@ export const hoenn: PokemonData = {
   'potw-380': {
     species: 'Latias',
     type1: 'Dragon', type2: 'Psychic', shiny: 'WILD', release: 'ultraball',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `LATIAS is highly sensitive to the emotions of people. If it senses any hostility, this POKéMON ruffles the feathers all over its body and cries shrilly to intimidate the foe.`,
     hp: 80, attack: 80, defense: 90, spAttack: 110, spDefense: 130, speed: 110,
     move: ['Dragon Breath', 'Mist Ball'],
@@ -2707,6 +2795,7 @@ export const hoenn: PokemonData = {
   'potw-381': {
     species: 'Latios',
     type1: 'Dragon', type2: 'Psychic', shiny: 'WILD', release: 'ultraball',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `LATIOS has the ability to make its foe see an image of what it has seen or imagines in its head. This POKéMON is intelligent and understands human speech.`,
     hp: 80, attack: 90, defense: 80, spAttack: 130, spDefense: 110, speed: 110,
     move: ['Dragon Breath', 'Luster Purge'],
@@ -2729,6 +2818,7 @@ export const hoenn: PokemonData = {
   'potw-382': {
     species: 'Kyogre',
     type1: 'Water', shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `KYOGRE has the power to create massive rain clouds that cover the entire sky and bring about torrential downpours. This POKéMON saved people who were suffering from droughts.`,
     hp: 100, attack: 100, defense: 90, spAttack: 150, spDefense: 140, speed: 90,
     move: 'Water Spout',
@@ -2747,6 +2837,7 @@ export const hoenn: PokemonData = {
   'potw-383': {
     species: 'Groudon',
     type1: 'Ground', shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `GROUDON has long been described in mythology as the POKéMON that raised lands and expanded continents. This POKéMON took to sleep after a cataclysmic battle with KYOGRE.`,
     hp: 100, attack: 150, defense: 140, spAttack: 100, spDefense: 90, speed: 90,
     move: 'Earthquake',
@@ -2767,6 +2858,7 @@ export const hoenn: PokemonData = {
   'potw-384': {
     species: 'Rayquaza',
     type1: 'Dragon', type2: 'Flying', shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `RAYQUAZA lived for hundreds of millions of years in the earth's ozone layer, never descending to the ground. This POKéMON appears to feed on water and particles in the atmosphere.`,
     hp: 105, attack: 150, defense: 90, spAttack: 150, spDefense: 90, speed: 95,
     move: ['Outrage', 'Air Slash'],
@@ -2788,6 +2880,7 @@ export const hoenn: PokemonData = {
   'potw-385': {
     species: 'Jirachi',
     type1: 'Steel', type2: 'Psychic', shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `A legend states that JIRACHI will make true any wish that is written on notes attached to its head when it awakens. If this POKéMON senses danger, it will fight without awakening.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
     move: ['Meteor Mash', 'Psychic'],
@@ -2808,6 +2901,7 @@ export const hoenn: PokemonData = {
     species: 'Deoxys',
     syncableForms: ['attack', 'defense', 'speed'],
     type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 150, defense: 50, spAttack: 150, spDefense: 50, speed: 150,
     move: 'Psycho Boost',
@@ -2830,6 +2924,7 @@ export const hoenn: PokemonData = {
   'potw-386-attack': {
     species: 'Deoxys',
     type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 180, defense: 20, spAttack: 180, spDefense: 20, speed: 150,
     move: 'Psycho Boost',
@@ -2851,6 +2946,7 @@ export const hoenn: PokemonData = {
   'potw-386-defense': {
     species: 'Deoxys',
     type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 70, defense: 160, spAttack: 70, spDefense: 160, speed: 90,
     move: 'Psycho Boost',
@@ -2873,6 +2969,7 @@ export const hoenn: PokemonData = {
   'potw-386-speed': {
     species: 'Deoxys',
     type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
+    tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 95, defense: 90, spAttack: 95, spDefense: 90, speed: 180,
     move: 'Psycho Boost',

@@ -29,7 +29,8 @@ export const kanto: PokemonData = {
     "spDefense": 65,
     "spAttack": 65,
     "hp": 45,
-    "attack": 49
+    "attack": 49,
+    tiers: ['Tiny Cup'],
   },
   "potw-002": {
     "species": "Ivysaur",
@@ -121,7 +122,8 @@ export const kanto: PokemonData = {
     "pokedex": "Obviously prefers hot places. When it rains, steam is said to spout from the tip of its tail.",
     "speed": 65,
     "eggBase": "potw-004",
-    "eggGroup": ["Monster", "Dragon"]
+    "eggGroup": ["Monster", "Dragon"],
+    tiers: ['Tiny Cup'],
   },
   "potw-005": {
     "defense": 58,
@@ -217,6 +219,7 @@ export const kanto: PokemonData = {
     "spAttack": 50,
     "hp": 44,
     "attack": 48,
+    tiers: ['Tiny Cup'],
   },
   "potw-008": {
     "eggGroup": ["Monster", "Water 1"],
@@ -302,7 +305,7 @@ export const kanto: PokemonData = {
     "speed": 45,
     "eggBase": "potw-010",
     "eggGroup": "Bug",
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Tiny Cup'],
   },
   "potw-011": {
     "speed": 30,
@@ -379,7 +382,8 @@ export const kanto: PokemonData = {
     "defense": 30,
     "type1": "Bug",
     "levelTo": "potw-014",
-    "species": "Weedle"
+    "species": "Weedle",
+    tiers: ['Tiny Cup'],
   },
   "potw-014": {
     "eggBase": "potw-013",
@@ -461,7 +465,8 @@ export const kanto: PokemonData = {
       ['Air Cutter', 'Defog'],
     ],
     "spDefense": 35,
-    "spAttack": 35
+    "spAttack": 35,
+    tiers: ['Tiny Cup'],
   },
   "potw-017": {
     "speed": 71,
@@ -548,6 +553,7 @@ export const kanto: PokemonData = {
     "type1": "Normal",
     "levelTo": "potw-020",
     "species": "Rattata",
+    tiers: ['Tiny Cup'],
     "pokedex": "Bites anything when it attacks. Small and very quick, it is a common sight in many places."
   },
   "potw-020": {
@@ -578,6 +584,7 @@ export const kanto: PokemonData = {
     "speed": 97,
     "eggBase": "potw-019",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-021": {
     "eggGroup": "Flying",
@@ -606,7 +613,8 @@ export const kanto: PokemonData = {
     "species": "Spearow",
     "pokedex": "Eats bugs in grassy areas. It has to flap its short wings at high speed to stay airborne.",
     "speed": 70,
-    "eggBase": "potw-021"
+    "eggBase": "potw-021",
+    tiers: ['Tiny Cup'],
   },
   "potw-022": {
     "attack": 90,
@@ -635,6 +643,7 @@ export const kanto: PokemonData = {
     "spDefense": 61,
     "hp": 65,
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-023": {
     "hp": 35,
@@ -662,7 +671,8 @@ export const kanto: PokemonData = {
       ['Seed Bomb', 'Coil'],
     ],
     "spDefense": 54,
-    "spAttack": 40
+    "spAttack": 40,
+    tiers: ['Tiny Cup'],
   },
   "potw-024": {
     "spAttack": 65,
@@ -717,6 +727,7 @@ export const kanto: PokemonData = {
     "speed": 90,
     "eggBase": "potw-172",
     "eggGroup": ["Field", "Fairy"],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Tiny Cup'],
   },
   "potw-026": {
     "eggBase": "potw-172",
@@ -747,6 +758,7 @@ export const kanto: PokemonData = {
     ],
     "speed": 110,
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
   },
   "potw-027": {
     "eggGroup": "Field",
@@ -777,7 +789,8 @@ export const kanto: PokemonData = {
     "species": "Sandshrew",
     "pokedex": "Burrows deep underground in arid locations far from water. It only emerges to hunt for food.",
     "speed": 40,
-    "eggBase": "potw-027"
+    "eggBase": "potw-027",
+    tiers: ['Tiny Cup'],
   },
   "potw-028": {
     "eggGroup": "Field",
@@ -808,6 +821,7 @@ export const kanto: PokemonData = {
     "speed": 65,
     "eggBase": "potw-027",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   },
   "potw-029": {
     "pokedex": "Although small, its venomous barbs render this Pokémon dangerous. The female has smaller horns.",
@@ -835,7 +849,8 @@ export const kanto: PokemonData = {
     "defense": 52,
     "type1": "Poison",
     "levelTo": "potw-030",
-    "species": "Nidoran ♀"
+    "species": "Nidoran ♀",
+    tiers: ['Tiny Cup'],
   },
   "potw-030": {
     "move": ["Poison Jab"],
@@ -893,6 +908,7 @@ export const kanto: PokemonData = {
     "spDefense": 85,
     "hp": 90,
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-032": {
     "eggGroup": ["Monster", "Field"],
@@ -920,7 +936,8 @@ export const kanto: PokemonData = {
     "species": "Nidoran ♂",
     "pokedex": "Stiffens its ears to sense danger. The larger its horns, the more powerful its secreted venom.",
     "speed": 50,
-    "eggBase": ["potw-032", "potw-029"]
+    "eggBase": ["potw-032", "potw-029"],
+    tiers: ['Tiny Cup'],
   },
   "potw-033": {
     "speed": 65,
@@ -979,6 +996,7 @@ export const kanto: PokemonData = {
     "type1": "Poison",
     "species": "Nidoking",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
     "pokedex": "It uses its powerful tail in battle to smash, constrict, then break the prey's bones."
   },
   "potw-035": {
@@ -1009,7 +1027,8 @@ export const kanto: PokemonData = {
     "attack": 45,
     "defense": 48,
     "type1": "Fairy",
-    "species": "Clefairy"
+    "species": "Clefairy",
+    tiers: ['Tiny Cup'],
   },
   "potw-036": {
     "eggGroup": "Fairy",
@@ -1040,7 +1059,8 @@ export const kanto: PokemonData = {
       ['Wake-Up Slap'],
     ],
     "speed": 60,
-    "eggBase": "potw-173"
+    "eggBase": "potw-173",
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   },
   "potw-037": {
     "speed": 65,
@@ -1069,6 +1089,7 @@ export const kanto: PokemonData = {
     "type1": "Fire",
     "species": "Vulpix",
     release: 'greatball',
+    tiers: ['Tiny Cup'],
     "pokedex": "At the time of birth, it has just one tail. The tail splits from its tip as it grows older."
   },
   "potw-038": {
@@ -1100,6 +1121,7 @@ export const kanto: PokemonData = {
     "type1": "Fire",
     "species": "Ninetales",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   },
   "potw-039": {
     "type2": "Fairy",
@@ -1130,7 +1152,8 @@ export const kanto: PokemonData = {
     "pokedex": "When its huge eyes light up, it sings a mysteriously soothing melody that lulls its enemies to sleep.",
     "speed": 20,
     "eggBase": "potw-174",
-    "eggGroup": "Fairy"
+    "eggGroup": "Fairy",
+    tiers: ['Tiny Cup'],
   },
   "potw-040": {
     "type2": "Fairy",
@@ -1162,7 +1185,8 @@ export const kanto: PokemonData = {
     ],
     "speed": 45,
     "eggBase": "potw-174",
-    "eggGroup": "Fairy"
+    "eggGroup": "Fairy",
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   },
   "potw-041": {
     "move": ["Poison Fang", "Wing Attack"],
@@ -1191,7 +1215,8 @@ export const kanto: PokemonData = {
     "speed": 55,
     "eggBase": "potw-041",
     "eggGroup": "Flying",
-    "type2": "Flying"
+    "type2": "Flying",
+    tiers: ['Tiny Cup'],
   },
   "potw-042": {
     "eggBase": "potw-041",
@@ -1218,7 +1243,8 @@ export const kanto: PokemonData = {
       ['Leech Life'],
       ['Brave Bird', 'Steel Wing', 'Haze'],
     ],
-    "speed": 90
+    "speed": 90,
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-043": {
     "move": ["Razor Leaf", "Sludge Bomb"],
@@ -1245,7 +1271,8 @@ export const kanto: PokemonData = {
     "speed": 30,
     "eggBase": "potw-043",
     "eggGroup": "Grass",
-    "type2": "Poison"
+    "type2": "Poison",
+    tiers: ['Tiny Cup'],
   },
   "potw-044": {
     "pokedex": "The fluid that oozes from its mouth isn't drool. It is a nectar that is used to attract prey.",
@@ -1299,6 +1326,7 @@ export const kanto: PokemonData = {
       ['Solar Beam', 'Hyper Beam', 'Sunny Day']
     ],
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   },
   "potw-046": {
     "move": ["Fury Cutter", "Mega Drain"],
@@ -1327,7 +1355,8 @@ export const kanto: PokemonData = {
     "speed": 25,
     "eggBase": "potw-046",
     "eggGroup": ["Bug", "Grass"],
-    "type2": "Grass"
+    "type2": "Grass",
+    tiers: ['Tiny Cup'],
   },
   "potw-047": {
     "defense": 80,
@@ -1357,6 +1386,7 @@ export const kanto: PokemonData = {
     "hp": 60,
     "attack": 95,
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-048": {
     "pokedex": "Lives in the shadows of tall trees where it eats insects. It is attracted by light at night.",
@@ -1384,7 +1414,8 @@ export const kanto: PokemonData = {
     "defense": 50,
     "type1": "Bug",
     "levelTo": "potw-049",
-    "species": "Venonat"
+    "species": "Venonat",
+    tiers: ['Tiny Cup'],
   },
   "potw-049": {
     "pokedex": "The dust-like scales covering its wings are color coded to indicate the kinds of poison it has.",
@@ -1412,7 +1443,8 @@ export const kanto: PokemonData = {
     "defense": 60,
     "type1": "Bug",
     release: 'greatball',
-    "species": "Venomoth"
+    "species": "Venomoth",
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-050": {
     "eggGroup": "Field",
@@ -1440,7 +1472,8 @@ export const kanto: PokemonData = {
     "species": "Diglett",
     "pokedex": "Lives about one yard underground where it feeds on plant roots. It sometimes appears above ground.",
     "speed": 95,
-    "eggBase": "potw-050"
+    "eggBase": "potw-050",
+    tiers: ['Tiny Cup'],
   },
   "potw-051": {
     "type1": "Ground",
@@ -1470,6 +1503,7 @@ export const kanto: PokemonData = {
     "attack": 100,
     "defense": 50,
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-052": {
     "type1": "Normal",
@@ -1500,7 +1534,8 @@ export const kanto: PokemonData = {
     "hp": 40,
     "attack": 45,
     "levelAt": 28,
-    "defense": 35
+    "defense": 35,
+    tiers: ['Tiny Cup'],
   },
   "potw-053": {
     "move": "Slash",
@@ -1531,6 +1566,7 @@ export const kanto: PokemonData = {
     "eggBase": "potw-052",
     "eggGroup": "Field",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-054": {
     "eggGroup": ["Water 1", "Field"],
@@ -1560,7 +1596,8 @@ export const kanto: PokemonData = {
     "species": "Psyduck",
     "pokedex": "While lulling its enemies with its vacant look, this wily Pokémon will use psychokinetic powers.",
     "speed": 55,
-    "eggBase": "potw-054"
+    "eggBase": "potw-054",
+    tiers: ['Tiny Cup'],
   },
   "potw-055": {
     "eggGroup": ["Water 1", "Field"],
@@ -1590,6 +1627,7 @@ export const kanto: PokemonData = {
     "speed": 85,
     "eggBase": "potw-054",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
   },
   "potw-056": {
     "levelAt": 28,
@@ -1619,7 +1657,8 @@ export const kanto: PokemonData = {
     "spDefense": 45,
     "spAttack": 35,
     "hp": 40,
-    "attack": 80
+    "attack": 80,
+    tiers: ['Tiny Cup'],
   },
   "potw-057": {
     "species": "Primeape",
@@ -1648,7 +1687,8 @@ export const kanto: PokemonData = {
     "hp": 65,
     "attack": 105,
     "defense": 60,
-    "type1": "Fighting"
+    "type1": "Fighting",
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-058": {
     move: ['Flamethrower'],
@@ -1674,7 +1714,8 @@ export const kanto: PokemonData = {
     "pokedex": "Very protective of its territory. It will bark and bite to repel intruders from its space.",
     "speed": 60,
     "eggBase": "potw-058",
-    "eggGroup": "Field"
+    "eggGroup": "Field",
+    tiers: ['Tiny Cup'],
   },
   "potw-059": {
     "species": "Arcanine",
@@ -1703,6 +1744,7 @@ export const kanto: PokemonData = {
     "defense": 80,
     "type1": "Fire",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-060": {
     "pokedex": "Its newly grown legs prevent it from running. It appears to prefer swimming than trying to stand.",
@@ -1730,7 +1772,8 @@ export const kanto: PokemonData = {
     "defense": 40,
     "type1": "Water",
     "levelTo": "potw-061",
-    "species": "Poliwag"
+    "species": "Poliwag",
+    tiers: ['Tiny Cup'],
   },
   "potw-061": {
     "speed": 90,
@@ -1790,6 +1833,7 @@ export const kanto: PokemonData = {
     "speed": 70,
     "eggBase": "potw-060",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-063": {
     "species": "Abra",
@@ -1820,7 +1864,8 @@ export const kanto: PokemonData = {
     "levelAt": 16,
     "defense": 15,
     "type1": "Psychic",
-    "levelTo": "potw-064"
+    "levelTo": "potw-064",
+    tiers: ['Tiny Cup'],
   },
   "potw-064": {
     "speed": 105,
@@ -1882,6 +1927,7 @@ export const kanto: PokemonData = {
     "type1": "Psychic",
     "species": "Alakazam",
     release: 'ultraball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
   },
   "potw-066": {
     "species": "Machop",
@@ -1910,7 +1956,8 @@ export const kanto: PokemonData = {
     "levelAt": 28,
     "defense": 50,
     "type1": "Fighting",
-    "levelTo": "potw-067"
+    "levelTo": "potw-067",
+    tiers: ['Tiny Cup'],
   },
   "potw-067": {
     "eggGroup": "Human-Like",
@@ -1968,6 +2015,7 @@ export const kanto: PokemonData = {
     "speed": 55,
     "eggBase": "potw-066",
     release: 'ultraball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
   },
   "potw-069": {
     "type2": "Poison",
@@ -1995,7 +2043,8 @@ export const kanto: PokemonData = {
     "pokedex": "A carnivorous Pokémon that traps and eats bugs. It uses its root feet to soak up needed moisture.",
     "speed": 40,
     "eggBase": "potw-069",
-    "eggGroup": "Grass"
+    "eggGroup": "Grass",
+    tiers: ['Tiny Cup'],
   },
   'potw-070': {
     "eggBase": "potw-069",
@@ -2052,6 +2101,7 @@ export const kanto: PokemonData = {
     ],
     "speed": 70,
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-072": {
     "eggBase": "potw-072",
@@ -2081,7 +2131,8 @@ export const kanto: PokemonData = {
     "levelTo": "potw-073",
     "species": "Tentacool",
     "pokedex": "Drifts in shallow seas. Anglers who hook them by accident are often punished by its stinging acid.",
-    "speed": 70
+    "speed": 70,
+    tiers: ['Tiny Cup'],
   },
   "potw-073": {
     "hp": 80,
@@ -2111,6 +2162,7 @@ export const kanto: PokemonData = {
     "spAttack": 80,
     "spDefense": 120,
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
   },
   "potw-074": {
     "type1": "Rock",
@@ -2142,7 +2194,8 @@ export const kanto: PokemonData = {
     "hp": 40,
     "attack": 80,
     "levelAt": 25,
-    "defense": 100
+    "defense": 100,
+    tiers: ['Tiny Cup'],
   },
   "potw-075": {
     "type2": "Ground",
@@ -2205,6 +2258,7 @@ export const kanto: PokemonData = {
     "defense": 130,
     "type1": "Rock",
     release: 'ultraball',
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Emerald Cup'],
   },
   "potw-077": {
     "defense": 55,
@@ -2232,7 +2286,8 @@ export const kanto: PokemonData = {
     "spAttack": 65,
     "hp": 50,
     "attack": 85,
-    "levelAt": 40
+    "levelAt": 40,
+    tiers: ['Tiny Cup'],
   },
   "potw-078": {
     "species": "Rapidash",
@@ -2260,6 +2315,7 @@ export const kanto: PokemonData = {
     "defense": 70,
     "type1": "Fire",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   },
   "potw-079": {
     "levelTo": "potw-080",
@@ -2291,7 +2347,8 @@ export const kanto: PokemonData = {
     "attack": 65,
     "levelAt": 37,
     "defense": 65,
-    "type1": "Water"
+    "type1": "Water",
+    tiers: ['Tiny Cup'],
   },
   "potw-080": {
     "defense": 110,
@@ -2324,6 +2381,7 @@ export const kanto: PokemonData = {
     "hp": 95,
     "attack": 75,
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-081": {
     "levelAt": 30,
@@ -2352,7 +2410,8 @@ export const kanto: PokemonData = {
       ['Signal Beam', 'Iron Defense'],
     ],
     "hp": 25,
-    "attack": 35
+    "attack": 35,
+    tiers: ['Tiny Cup'],
   },
   "potw-082": {
     "type2": "Steel",
@@ -2383,6 +2442,7 @@ export const kanto: PokemonData = {
     "eggBase": "potw-081",
     "eggGroup": "Mineral",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', ],
   },
   "potw-083": {
     "eggBase": "potw-083",
@@ -2410,6 +2470,7 @@ export const kanto: PokemonData = {
       ['Quick Attack', 'Brave Bird', 'Leaf Blade', 'Swords Dance'],
     ],
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-084": {
     "move": ["Tri Attack", "Drill Peck"],
@@ -2438,7 +2499,8 @@ export const kanto: PokemonData = {
     "speed": 75,
     "eggBase": "potw-084",
     "eggGroup": "Flying",
-    "type2": "Flying"
+    "type2": "Flying",
+    tiers: ['Tiny Cup'],
   },
   "potw-085": {
     "defense": 70,
@@ -2468,6 +2530,7 @@ export const kanto: PokemonData = {
     "hp": 60,
     "attack": 110,
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   },
   "potw-086": {
     "eggGroup": ["Water 1", "Field"],
@@ -2496,7 +2559,8 @@ export const kanto: PokemonData = {
     "species": "Seel",
     "pokedex": "The protruding horn on its head is very hard. It is used for bashing through thick ice.",
     "speed": 45,
-    "eggBase": "potw-086"
+    "eggBase": "potw-086",
+    tiers: ['Tiny Cup'],
   },
   "potw-087": {
     "speed": 70,
@@ -2524,6 +2588,7 @@ export const kanto: PokemonData = {
     "type1": "Water",
     "species": "Dewgong",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
     "pokedex": "Stores thermal energy in its body. Swims at a steady 8 knots even in intensely cold waters."
   },
   "potw-088": {
@@ -2553,7 +2618,8 @@ export const kanto: PokemonData = {
     ],
     "spDefense": 50,
     "spAttack": 40,
-    "hp": 80
+    "hp": 80,
+    tiers: ['Tiny Cup'],
   },
   "potw-089": {
     "eggBase": "potw-088",
@@ -2581,7 +2647,9 @@ export const kanto: PokemonData = {
       ['Shadow Punch'],
       ['Dynamic Punch', 'Screech'],
     ],
-    "speed": 50
+    "speed": 50,
+    release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   },
   "potw-090": {
     "eggGroup": "Water 3",
@@ -2607,7 +2675,8 @@ export const kanto: PokemonData = {
     "species": "Shellder",
     "pokedex": "Its hard shell repels any kind of attack. It is vulnerable only when its shell is open.",
     "speed": 40,
-    "eggBase": "potw-090"
+    "eggBase": "potw-090",
+    tiers: ['Tiny Cup'],
   },
   "potw-091": {
     "type1": "Water",
@@ -2637,6 +2706,7 @@ export const kanto: PokemonData = {
     "attack": 95,
     "defense": 180,
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-092": {
     "move": ["Lick", "Acid"],
@@ -2667,7 +2737,8 @@ export const kanto: PokemonData = {
     "speed": 80,
     "eggBase": "potw-092",
     "eggGroup": "Amorphous",
-    "type2": "Poison"
+    "type2": "Poison",
+    tiers: ['Tiny Cup'],
   },
   "potw-093": {
     "eggGroup": "Amorphous",
@@ -2729,6 +2800,7 @@ export const kanto: PokemonData = {
     "eggBase": "potw-092",
     "eggGroup": "Amorphous",
     release: 'ultraball',
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   },
   "potw-095": {
     "species": "Onix",
@@ -2755,7 +2827,8 @@ export const kanto: PokemonData = {
     "hp": 35,
     "attack": 45,
     "defense": 160,
-    "type1": "Rock"
+    "type1": "Rock",
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-096": {
     "pokedex": "Puts enemies to sleep then eats their dreams. Occasionally gets sick from eating bad dreams.",
@@ -2785,7 +2858,8 @@ export const kanto: PokemonData = {
     "defense": 45,
     "type1": "Psychic",
     "levelTo": "potw-097",
-    "species": "Drowzee"
+    "species": "Drowzee",
+    tiers: ['Tiny Cup'],
   },
   "potw-097": {
     "eggGroup": "Human-Like",
@@ -2816,6 +2890,7 @@ export const kanto: PokemonData = {
     "speed": 67,
     "eggBase": "potw-096",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-098": {
     "hp": 30,
@@ -2844,7 +2919,8 @@ export const kanto: PokemonData = {
       ['Liquidation', 'Knock Off', 'Mud Sport'],
     ],
     "spDefense": 25,
-    "spAttack": 25
+    "spAttack": 25,
+    tiers: ['Tiny Cup'],
   },
   "potw-099": {
     "speed": 75,
@@ -2872,6 +2948,7 @@ export const kanto: PokemonData = {
     "defense": 115,
     "type1": "Water",
     "species": "Kingler",
+    tiers: ['Traditional', 'Red Cup'],
     "pokedex": "The large pincer has 10000 hp of crushing power. However, its huge size makes it unwieldy to use."
   },
   "potw-100": {
@@ -2900,6 +2977,7 @@ export const kanto: PokemonData = {
       ['Rollout'],
       ['Shock Wave', 'Self-Destruct', 'Screech'],
     ],
+    tiers: ['Tiny Cup'],
   },
   "potw-101": {
     "move": "Thunderbolt",
@@ -2925,6 +3003,7 @@ export const kanto: PokemonData = {
       ['Rollout'],
       ['Shock Wave', 'Self-Destruct', 'Screech'],
     ],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   },
   "potw-102": {
     "eggGroup": "Grass",
@@ -2952,7 +3031,8 @@ export const kanto: PokemonData = {
     "species": "Exeggcute",
     "pokedex": "Often mistaken for eggs. When disturbed, they quickly gather and attack in swarms.",
     "speed": 40,
-    "eggBase": "potw-102"
+    "eggBase": "potw-102",
+    tiers: ['Tiny Cup'],
   },
   "potw-103": {
     "species": "Exeggutor",
@@ -2984,6 +3064,7 @@ export const kanto: PokemonData = {
     "defense": 85,
     "type1": "Grass",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-104": {
     "speed": 35,
@@ -3013,6 +3094,7 @@ export const kanto: PokemonData = {
     "type1": "Ground",
     "levelTo": "potw-105",
     "species": "Cubone",
+    tiers: ['Tiny Cup'],
     "pokedex": "Because it never removes its skull helmet, no one has ever seen this Pokémon's real face."
   },
   "potw-105": {
@@ -3045,6 +3127,7 @@ export const kanto: PokemonData = {
     "defense": 110,
     "type1": "Ground",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-106": {
     "pokedex": "When in a hurry, its legs lengthen progressively. It runs smoothly with extra long, loping strides.",
@@ -3072,6 +3155,7 @@ export const kanto: PokemonData = {
     "type1": "Fighting",
     "species": "Hitmonlee",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-107": {
     "move": "Sky Uppercut",
@@ -3100,6 +3184,7 @@ export const kanto: PokemonData = {
     "eggBase": "potw-236",
     "eggGroup": "Human-Like",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-108": {
     species: 'Lickitung',
@@ -3123,6 +3208,7 @@ export const kanto: PokemonData = {
       ['Power Whip'],
       ['Wring Out', 'Knock Off', 'Screech'],
     ],
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-109": {
     "hp": 40,
@@ -3150,7 +3236,8 @@ export const kanto: PokemonData = {
       ['Weather Ball', 'Venom Drench'],
     ],
     "spDefense": 45,
-    "spAttack": 60
+    "spAttack": 60,
+    tiers: ['Tiny Cup'],
   },
   "potw-110": {
     "spAttack": 85,
@@ -3177,7 +3264,8 @@ export const kanto: PokemonData = {
     ],
     "speed": 60,
     "eggBase": "potw-109",
-    "eggGroup": "Amorphous"
+    "eggGroup": "Amorphous",
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   },
   "potw-111": {
     "attack": 85,
@@ -3207,7 +3295,8 @@ export const kanto: PokemonData = {
     ],
     "spDefense": 30,
     "spAttack": 30,
-    "hp": 80
+    "hp": 80,
+    tiers: ['Tiny Cup'],
   },
   "potw-112": {
     "eggGroup": ["Monster", "Field"],
@@ -3239,6 +3328,7 @@ export const kanto: PokemonData = {
     "speed": 40,
     "eggBase": "potw-111",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   },
   "potw-113": {
     "move": "Hyper Beam",
@@ -3271,6 +3361,7 @@ export const kanto: PokemonData = {
     "eggBase": "potw-113",
     "eggGroup": "Fairy",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-114": {
     "eggGroup": "Grass",
@@ -3299,6 +3390,7 @@ export const kanto: PokemonData = {
     "speed": 60,
     "eggBase": "potw-114",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-115": {
     "move": "Double-Edge",
@@ -3330,6 +3422,7 @@ export const kanto: PokemonData = {
     "eggBase": "potw-115",
     "eggGroup": "Monster",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-116": {
     "eggGroup": ["Water 1", "Dragon"],
@@ -3357,7 +3450,8 @@ export const kanto: PokemonData = {
     "species": "Horsea",
     "pokedex": "Known to shoot down flying bugs with precision blasts of ink from the surface of the water.",
     "speed": 60,
-    "eggBase": "potw-116"
+    "eggBase": "potw-116",
+    tiers: ['Tiny Cup'],
   },
   "potw-117": {
     "eggBase": "potw-116",
@@ -3383,7 +3477,8 @@ export const kanto: PokemonData = {
       ['Octazooka', 'Signal Beam', 'Dragon Dance'],
       ['Outrage', 'Focus Energy'],
     ],
-    "speed": 85
+    "speed": 85,
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-118": {
     "speed": 63,
@@ -3410,6 +3505,7 @@ export const kanto: PokemonData = {
     "type1": "Water",
     "levelTo": "potw-119",
     "species": "Goldeen",
+    tiers: ['Tiny Cup'],
     "pokedex": "Its tail fin billows like an elegant ballroom dress, giving it the nickname of the Water Queen."
   },
   "potw-119": {
@@ -3438,6 +3534,7 @@ export const kanto: PokemonData = {
     ],
     "speed": 68,
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
   },
   "potw-120": {
     "move": "Water Pulse",
@@ -3464,7 +3561,8 @@ export const kanto: PokemonData = {
     "pokedex": "An enigmatic Pokémon that can effortlessly regenerate any appendage it loses in battle.",
     "speed": 85,
     "eggBase": "potw-120",
-    "eggGroup": "Water 3"
+    "eggGroup": "Water 3",
+    tiers: ['Tiny Cup'],
   },
   "potw-121": {
     "pokedex": "Its central core glows with the seven colors of the rainbow. Some people value the core as a gem.",
@@ -3495,6 +3593,7 @@ export const kanto: PokemonData = {
     "type1": "Water",
     "species": "Starmie",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   },
   "potw-122": {
     "species": "Mr. Mime",
@@ -3520,6 +3619,7 @@ export const kanto: PokemonData = {
       ['Light Screen', 'Reflect']
     ],
     release: 'ultraball',
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   },
   "potw-123": {
     "hp": 70,
@@ -3548,6 +3648,7 @@ export const kanto: PokemonData = {
     "spAttack": 55,
     "spDefense": 80,
     release: 'ultraball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-124": {
     "spAttack": 115,
@@ -3579,6 +3680,7 @@ export const kanto: PokemonData = {
     "eggGroup": "Human-Like",
     "type2": "Psychic",
     release: 'ultraball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-125": {
     "species": "Electabuzz",
@@ -3607,6 +3709,7 @@ export const kanto: PokemonData = {
     "defense": 57,
     "type1": "Electric",
     release: 'ultraball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-126": {
     "hp": 65, "attack": 95, "defense": 57, "spAttack": 100, "spDefense": 85, "speed": 93,
@@ -3629,6 +3732,7 @@ export const kanto: PokemonData = {
       ['Solar Beam', 'Sunny Day'],
     ],
     release: 'ultraball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-127": {
     "move": "X-Scissor",
@@ -3655,7 +3759,8 @@ export const kanto: PokemonData = {
     ],
     "speed": 85,
     "eggBase": "potw-127",
-    "eggGroup": "Bug"
+    "eggGroup": "Bug",
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   },
   "potw-128": {
     "move": "Take Down",
@@ -3681,7 +3786,8 @@ export const kanto: PokemonData = {
     ],
     "speed": 110,
     "eggBase": "potw-128",
-    "eggGroup": "Field"
+    "eggGroup": "Field",
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-129": {
     "type1": "Water",
@@ -3704,7 +3810,8 @@ export const kanto: PokemonData = {
     "hp": 20,
     "attack": 10,
     "levelAt": 20,
-    "defense": 55
+    "defense": 55,
+    tiers: ['Tiny Cup'],
   },
   "potw-130": {
     "speed": 81,
@@ -3733,6 +3840,7 @@ export const kanto: PokemonData = {
     "type1": "Water",
     "species": "Gyarados",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
     "pokedex": "Rarely seen in the wild. Huge and vicious, it is capable of destroying entire cities in a rage."
   },
   "potw-131": {
@@ -3763,7 +3871,8 @@ export const kanto: PokemonData = {
       ['Thunderbolt'],
       ['Ice Shard', 'Thunder', 'Rain Dance'],
       ['Outrage', 'Ice Beam', 'Dragon Dance'],
-    ]
+    ],
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-132": {
     "hp": 48,
@@ -3780,7 +3889,8 @@ export const kanto: PokemonData = {
       
     ],
     "spAttack": 48,
-    "spDefense": 48
+    "spDefense": 48,
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-133": {
     "move": "Return",
@@ -3806,7 +3916,8 @@ export const kanto: PokemonData = {
     "pokedex": "Its genetic code is irregular. It may mutate if it is exposed to radiation from element Stones.",
     "speed": 55,
     "eggBase": "potw-133",
-    "eggGroup": "Field"
+    "eggGroup": "Field",
+    tiers: ['Tiny Cup'],
   },
   "potw-134": {
     "move": "Hydro Pump",
@@ -3835,6 +3946,7 @@ export const kanto: PokemonData = {
     "eggBase": "potw-133",
     "eggGroup": "Field",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   },
   "potw-135": {
     "eggBase": "potw-133",
@@ -3863,6 +3975,7 @@ export const kanto: PokemonData = {
     ],
     "speed": 130,
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   },
   "potw-136": {
     "pokedex": "When storing thermal energy in its body, its temperature could soar to over 1600 degrees.",
@@ -3890,6 +4003,7 @@ export const kanto: PokemonData = {
     "type1": "Fire",
     "species": "Flareon",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   },
   "potw-137": {
     "species": "Porygon",
@@ -3919,6 +4033,7 @@ export const kanto: PokemonData = {
     "defense": 70,
     "type1": "Normal",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-138": {
     "pokedex": "Although long extinct, in rare cases, it can be genetically resurrected from fossils.",
@@ -3950,6 +4065,7 @@ export const kanto: PokemonData = {
     "levelTo": "potw-139",
     "species": "Omanyte",
     release: 'greatball',
+    tiers: ['Tiny Cup'],
   },
   "potw-139": {
     "defense": 125,
@@ -3980,6 +4096,7 @@ export const kanto: PokemonData = {
     "hp": 70,
     "attack": 60,
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-140": {
     "speed": 55,
@@ -4010,6 +4127,7 @@ export const kanto: PokemonData = {
     "levelTo": "potw-141",
     "species": "Kabuto",
     release: 'greatball',
+    tiers: ['Tiny Cup'],
     "pokedex": "A Pokémon that was resurrected from a fossil found in what was once the ocean floor eons ago."
   },
   "potw-141": {
@@ -4042,6 +4160,7 @@ export const kanto: PokemonData = {
     "speed": 80,
     "eggBase": "potw-140",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-142": {
     "species": "Aerodactyl",
@@ -4072,6 +4191,7 @@ export const kanto: PokemonData = {
     "defense": 65,
     "type1": "Rock",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-143": {
     "move": "Body Slam",
@@ -4102,6 +4222,7 @@ export const kanto: PokemonData = {
     "eggBase": "potw-143",
     "eggGroup": "Monster",
     release: 'greatball',
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   },
   "potw-144": {
     "hp": 90, release: 'ultraball',
@@ -4128,6 +4249,7 @@ export const kanto: PokemonData = {
       ['Ancient Power', 'Water Pulse'],
       ['Air Cutter', 'Signal Beam', 'Hail']
     ],
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-145": {
     "hp": 90, release: 'ultraball',
@@ -4149,11 +4271,12 @@ export const kanto: PokemonData = {
       'Agility', 'Defog', 'Sandstorm', 'Sunny Day', 'Rain Dance', 
       'Reflect', 'Light Screen', 'Tailwind', 
     ],
-      "novelMoves": [[],
-        ["Hyper Beam", "Steel Wing"], // var1
-        ['Ancient Power', 'Heat Wave'],
-        ['Air Cutter', 'Ominous Wind', 'Rain Dance'],
-      ],
+    "novelMoves": [[],
+      ["Hyper Beam", "Steel Wing"], // var1
+      ['Ancient Power', 'Heat Wave'],
+      ['Air Cutter', 'Ominous Wind', 'Rain Dance'],
+    ],
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-146": {
     "species": "Moltres", release: 'ultraball',
@@ -4180,6 +4303,7 @@ export const kanto: PokemonData = {
       ['Ancient Power', 'Solar Beam'],
       ['Air Cutter', 'Solar Beam', 'Sunny Day'],
     ],
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-147": {
     "spAttack": 50, release: 'greatball',
@@ -4209,7 +4333,8 @@ export const kanto: PokemonData = {
     ],
     "speed": 50,
     "eggBase": "potw-147",
-    "eggGroup": ["Water 1", "Dragon"]
+    "eggGroup": ["Water 1", "Dragon"],
+    tiers: ['Tiny Cup'],
   },
   "potw-148": {
     "hp": 61,
@@ -4274,6 +4399,7 @@ export const kanto: PokemonData = {
       ['Ice Beam'], // var2
       ['Dragon Rush', 'Iron Head', 'Rain Dance'],
     ],
+    tiers: ['Traditional', 'Red Cup'],
   },
   "potw-150": {
     "species": "Mewtwo", release: 'ultraball',
@@ -4338,6 +4464,7 @@ export const kanto: PokemonData = {
     "hp": 100,
     "attack": 100,
     "defense": 100,
-    "type1": "Psychic"
+    "type1": "Psychic",
+    tiers: ['Traditional', 'Red Cup'],
   },
 }

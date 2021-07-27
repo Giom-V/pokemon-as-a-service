@@ -41,28 +41,8 @@ function fromRegion(region: PokemonData, gift: ItemId) {
   return ids
 }
 
-export const RELEASE_ULTRA = [
-  P.Kingdra, P.Steelix, P.Scizor, P.Porygon2, P.Slowking, P.Politoed,
-  P.Sceptile, P.Blaziken, P.Swampert, P.Gardevoir, P.Slaking,
-  P.Exploud, P.Aggron, P.Flygon, P.Walrein, P.Huntail,
-  P.Gorebyss,
-  P.Lickilicky,
-  ...fromDatabase('ultraball')
-]
-
-export const RELEASE_GREAT = [
-  P.Mightyena, P.Linoone, P.Beautifly, P.Dustox, P.Ludicolo,
-  P.Shiftry, P.Swellow, P.Pelipper, P.Kirlia, P.Masquerain,
-  P.Breloom, P.Vigoroth, P.Ninjask, P.Shedinja, P.Loudred,
-  P.Hariyama, P.Delcatty, P.Lairon, P.Medicham, P.Manectric,
-  P.Swalot, P.Sharpedo, P.Wailord, P.Camerupt, P.Grumpig,
-  P.Vibrava, P.Cacturne, P.Altaria, P.Whiscash, P.Crawdaunt,
-  P.Claydol, P.Cradily, P.Armaldo, P.Milotic, P.Banette,
-  P.Dusclops, P.Tropius, P.Chimecho, P.Absol, P.Glalie,
-  P.Sealeo, P.Relicanth, P.Shelgon, P.Metang,
-  P.Spiritomb, P.Dusknoir,
-  ...fromDatabase('greatball')
-]
+export const RELEASE_GREAT = fromDatabase('greatball')
+export const RELEASE_ULTRA = fromDatabase('ultraball')
 
 export function deduplicate(
     encounters: Encounter, currentBadges: readonly BadgeId[],
@@ -746,8 +726,13 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, _, location): Encounter {
     !user.currentBadges.includes(P.Mesprit)}, p))
 
   // Unova
+  const darkstone = user.items.darkstone > 0
+  const lightstone = user.items.lightstone > 0
+  const hasLandorus = Badge.match(P.Landorus, user.currentBadges, MATCH_REQS).match
   list.push(...addIf(P.Haxorus, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Cloudy'}, p))
   // list.push(...addIf(P.Hydreigon, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
+  list.push(...addIf(Pokemon(P.Tornadus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', others: [hasLandorus, lightstone]}, p))
+  list.push(...addIf(Pokemon(P.Thundurus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', others: [hasLandorus, darkstone]}, p))
 
   return {
     shinyMultipler: 1,
