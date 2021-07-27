@@ -44,23 +44,45 @@ export interface GlobalQuest extends Quest {
   boss: BadgeId
 }
 
+/**
+ * Move these to Requirements
+ * @deprecated Go to Requirements.
+ */
 interface Condition {
   currentBadges: string[]
-  battleBoxSpecies: number[] // IDs only
-  battleStadiumSpecies: number[] // IDs only
   pokedex: {
     kanto: number
     johto: number
     hoenn: number
     sinnoh: number
+    unova: number
   }
 }
 
+/**
+ * Achievements are awards with a single unlock mechanism.
+ * @deprecated Make them a single-entry Medal
+ */
 export interface Achivement {
   badge: string
   condition: (payload: Condition) => boolean
   title: string
   hint: string[]
+}
+
+/**
+ * Medals are for achievements with multiple thresholds,
+ * ie. Bronze, Silver, Gold, etc.
+ */
+interface Medal {
+  badge: string
+  condition: (payload: L.Requirements) => number
+  title: string
+  hints: {
+    description: string
+    count: number
+    sprite: string
+  }[]
 }
 
 export const KEY_ITEM_QUESTS: Quest[] = [{
@@ -383,6 +405,15 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['You are challenged by a powerful adversary in the woods.'],
   encounter: P.Virizion,
   recyclable: true,
+}, {
+  docId: L.LANDORUS,
+  quest: L.captureLandorus,
+  badge: 'landorus',
+  title: 'The Wicked Djinn of the West',
+  gate: CATCH_CHARM_DPPT,
+  hint: ['Something wicked this way blows.'],
+  encounter: Pokemon(P.Landorus, {form: 'incarnate'}),
+  recyclable: true,
 }]
 
 const CATCH_QUESTS: PokedexQuest[] = [{
@@ -486,7 +517,7 @@ export const ONEP_ACHIEVEMENTS: Achivement[] = [{
   hint: ['Can you find all of the Unown?']
 }]
 
-export const COMMUNITY_ACHIEVEMENTS: Achivement[] = [/*{
+export const COMMUNITY_ACHIEVEMENTS: (Achivement | Medal)[] = [/*{
   badge: 'potw-010',
   title: 'Bug Catcher',
   condition: ({battleBoxSpecies, battleStadiumSpecies}) => {
