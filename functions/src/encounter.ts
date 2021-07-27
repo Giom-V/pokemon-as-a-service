@@ -108,71 +108,104 @@ interface EncounterRule {
   count?: number
 }
 
+type EncounterParamFormat = 'Pokedex' | 'List'
+
 interface EncounterParams {
   user: Users.Doc
   location?: Location
+  format?: EncounterParamFormat
 }
 
 export function addIf(pokemon: BadgeId, opts: EncounterRule, params: EncounterParams) {
-  const willAdd = (() => {
-    if (opts.gate && !params.user.hiddenItemsFound.includes(opts.gate)) {
-      return false
-    }
-    if (opts.weather && params.location?.forecast !== opts.weather) {
-      return false
-    }
-    if (opts.terrain && params.location?.terrain !== opts.terrain) {
-      return false
-    }
-    if (opts.region && params.location?.region !== opts.region) {
-      return false
-    }
-    if (opts.other !== undefined && !opts.other) {
-      return false
-    }
-    if (opts.others) {
-      for (const conditional of opts.others) {
-        if (!conditional) return false
+  if (params.format === undefined || params.format === 'List') {
+    const willAdd = (() => {
+      if (opts.gate && !params.user.hiddenItemsFound.includes(opts.gate)) {
+        return false
       }
+      if (opts.weather && params.location?.forecast !== opts.weather) {
+        return false
+      }
+      if (opts.terrain && params.location?.terrain !== opts.terrain) {
+        return false
+      }
+      if (opts.region && params.location?.region !== opts.region) {
+        return false
+      }
+      if (opts.other !== undefined && !opts.other) {
+        return false
+      }
+      if (opts.others) {
+        for (const conditional of opts.others) {
+          if (!conditional) return false
+        }
+      }
+      return true
+    })()
+    if (willAdd) {
+      return Array(Math.floor(opts.count) || 2).fill(pokemon)
     }
-    return true
-  })()
-  if (willAdd) {
-    return Array(Math.floor(opts.count) || 2).fill(pokemon)
+    return []
+  } else if (params.format === 'Pokedex') {
+    return [{
+      pokemon,
+      rarity: opts.count || 2,
+      method: (() => {
+        let msg = []
+        if (opts.gate) {
+          // TODO: Make this show the exact charm
+          msg.push('Requires Catching Charm')
+        }
+        if (opts.weather) {
+          msg.push(`In ${opts.weather} weather`)
+        }
+        if (opts.region) {
+          msg.push(`Locations in ${opts.region}`)
+        }
+        if (opts.terrain) {
+          msg.push(`${opts.terrain} places`)
+        }
+        if (opts.other !== undefined) {
+          msg.push('One more condition')
+        }
+        if (opts.others?.length) {
+          msg.push(`${opts.others.length} more conditions`)
+        }
+        return msg
+      })()
+    }]
   }
   return []
 }
 
-const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location?: Location) => {
-  const p = {user: user as Users.Doc, location}
+const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location?: Location, format: EncounterParamFormat = 'List') => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
   const time = timeOfDay(spacetime(now, location.timezone))
 
-  const list: BadgeId[] = [
-    P.Caterpie,
-    P.Weedle,
-    P.Pidgey,
-    P.Rattata,
-    P.Spearow,
-    P.Ekans,
-    P.Nidoran_F,
-    P.Nidoran_M,
-    P.Jigglypuff,
-    P.Oddish,
-    P.Paras,
-    P.Venonat,
-    P.Meowth,
-    P.Psyduck,
-    P.Mankey,
-    P.Poliwag,
-    P.Bellsprout,
-    P.Shellder,
-    P.Voltorb,
-    P.Exeggcute,
-    P.Koffing,
-    P.Goldeen,
-    P.Magikarp,
-    P.Eevee,
-  ]
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Caterpie, {count: 1}, p))
+  list.push(...addIf(P.Weedle, {count: 1}, p))
+  list.push(...addIf(P.Pidgey, {count: 1}, p))
+  list.push(...addIf(P.Rattata, {count: 1}, p))
+  list.push(...addIf(P.Spearow, {count: 1}, p))
+  list.push(...addIf(P.Ekans, {count: 1}, p))
+  list.push(...addIf(P.Nidoran_F, {count: 1}, p))
+  list.push(...addIf(P.Nidoran_M, {count: 1}, p))
+  list.push(...addIf(P.Jigglypuff, {count: 1}, p))
+  list.push(...addIf(P.Oddish, {count: 1}, p))
+  list.push(...addIf(P.Paras, {count: 1}, p))
+  list.push(...addIf(P.Venonat, {count: 1}, p))
+  list.push(...addIf(P.Meowth, {count: 1}, p))
+  list.push(...addIf(P.Psyduck, {count: 1}, p))
+  list.push(...addIf(P.Mankey, {count: 1}, p))
+  list.push(...addIf(P.Poliwag, {count: 1}, p))
+  list.push(...addIf(P.Bellsprout, {count: 1}, p))
+  list.push(...addIf(P.Shellder, {count: 1}, p))
+  list.push(...addIf(P.Voltorb, {count: 1}, p))
+  list.push(...addIf(P.Exeggcute, {count: 1}, p))
+  list.push(...addIf(P.Koffing, {count: 1}, p))
+  list.push(...addIf(P.Goldeen, {count: 1}, p))
+  list.push(...addIf(P.Magikarp, {count: 1}, p))
+  list.push(...addIf(P.Eevee, {count: 1}, p))
   // Clefairy are available with a Poké Ball & Moon Stone on Monday nights 20:00 - 23:59
   list.push(...addIf(P.Clefairy, {count: 5, other: moonstoneEvent()}, p))
   list.push(...addIf(P.Zubat, {other: time === 'Night'}, p))
@@ -312,45 +345,43 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location?: Location) => {
   }
 }
 
-const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
-  const p = {user: user as Users.Doc, location}
+const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location, format: EncounterParamFormat = 'List') => {
+  const p = {user: user as Users.Doc, location, format}
   const time = timeOfDay(spacetime(now, location.timezone))
   const nowSeason = season(location, now)
 
-  const list: BadgeId[] = [
-    P.Bulbasaur,
-    P.Charmander,
-    P.Squirtle,
-    P.Metapod,
-    P.Kakuna,
-    P.Pidgeotto,
-    P.Raticate,
-    P.Fearow,
-    P.Pikachu,
-    P.Sandshrew,
-    P.Clefairy,
-    P.Vulpix,
-    P.Parasect,
-    P.Venomoth,
-    P.Dugtrio,
-    P.Primeape,
-    P.Growlithe,
-    P.Poliwhirl,
-    P.Abra,
-    P.Machop,
-    P.Ponyta,
-    P.Doduo,
-    P.Muk,
-    P.Gastly,
-    P.Onix,
-    P.Drowzee,
-    P.Kingler,
-    P.Electrode,
-    P.Cubone,
-    P.Rhyhorn,
-    P.Seadra,
-  ]
-
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Bulbasaur, {count: 1}, p))
+  list.push(...addIf(P.Charmander, {count: 1}, p))
+  list.push(...addIf(P.Squirtle, {count: 1}, p))
+  list.push(...addIf(P.Metapod, {count: 1}, p))
+  list.push(...addIf(P.Kakuna, {count: 1}, p))
+  list.push(...addIf(P.Pidgeotto, {count: 1}, p))
+  list.push(...addIf(P.Raticate, {count: 1}, p))
+  list.push(...addIf(P.Fearow, {count: 1}, p))
+  list.push(...addIf(P.Pikachu, {count: 1}, p))
+  list.push(...addIf(P.Sandshrew, {count: 1}, p))
+  list.push(...addIf(P.Clefairy, {count: 1}, p))
+  list.push(...addIf(P.Vulpix, {count: 1}, p))
+  list.push(...addIf(P.Parasect, {count: 1}, p))
+  list.push(...addIf(P.Venomoth, {count: 1}, p))
+  list.push(...addIf(P.Dugtrio, {count: 1}, p))
+  list.push(...addIf(P.Primeape, {count: 1}, p))
+  list.push(...addIf(P.Growlithe, {count: 1}, p))
+  list.push(...addIf(P.Poliwhirl, {count: 1}, p))
+  list.push(...addIf(P.Abra, {count: 1}, p))
+  list.push(...addIf(P.Machop, {count: 1}, p))
+  list.push(...addIf(P.Ponyta, {count: 1}, p))
+  list.push(...addIf(P.Doduo, {count: 1}, p))
+  list.push(...addIf(P.Muk, {count: 1}, p))
+  list.push(...addIf(P.Gastly, {count: 1}, p))
+  list.push(...addIf(P.Onix, {count: 1}, p))
+  list.push(...addIf(P.Drowzee, {count: 1}, p))
+  list.push(...addIf(P.Kingler, {count: 1}, p))
+  list.push(...addIf(P.Electrode, {count: 1}, p))
+  list.push(...addIf(P.Cubone, {count: 1}, p))
+  list.push(...addIf(P.Rhyhorn, {count: 1}, p))
+  list.push(...addIf(P.Seadra, {count: 1}, p))
   list.push(...addIf(P.Arbok, {region: 'Africa / Middle East'}, p))
   list.push(...addIf(P.Sandslash, {terrain: 'Desert'}, p))
   list.push(...addIf(P.Golbat, {other: time === 'Night'}, p))
@@ -527,41 +558,40 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location) => {
   }
 }
 
-const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location?: Location) => {
-  const p = {user: user as Users.Doc, location}
+const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location?: Location, format: EncounterParamFormat = 'List') => {
+  const p = {user: user as Users.Doc, location, format}
   const nowSeason = season(location, now)
   const time = timeOfDay(spacetime(now, location.timezone))
   const simpleBadges = user.currentBadges.map(badge => new Badge(badge).toSimple())
 
-  const list: BadgeId[] = [
-    P.Ivysaur,
-    P.Venusaur,
-    P.Charmeleon,
-    P.Charizard,
-    P.Wartortle,
-    P.Blastoise,
-    P.Butterfree,
-    P.Beedrill,
-    P.Pidgeot,
-    P.Nidorina,
-    P.Nidorino,
-    P.Kadabra,
-    P.Machoke,
-    P.Weepinbell,
-    P.Rapidash,
-    P.Slowbro,
-    P.Dodrio,
-    P.Haunter,
-    P.Hypno,
-    P.Marowak,
-    P.Lickitung,
-    P.Rhydon,
-    P.Chansey,
-    P.Tangela,
-    P.Gyarados,
-    P.Porygon,
-    P.Dragonair,
-  ]
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Ivysaur, {count: 1}, p))
+  list.push(...addIf(P.Venusaur, {count: 1}, p))
+  list.push(...addIf(P.Charmeleon, {count: 1}, p))
+  list.push(...addIf(P.Charizard, {count: 1}, p))
+  list.push(...addIf(P.Wartortle, {count: 1}, p))
+  list.push(...addIf(P.Blastoise, {count: 1}, p))
+  list.push(...addIf(P.Butterfree, {count: 1}, p))
+  list.push(...addIf(P.Beedrill, {count: 1}, p))
+  list.push(...addIf(P.Pidgeot, {count: 1}, p))
+  list.push(...addIf(P.Nidorina, {count: 1}, p))
+  list.push(...addIf(P.Nidorino, {count: 1}, p))
+  list.push(...addIf(P.Kadabra, {count: 1}, p))
+  list.push(...addIf(P.Machoke, {count: 1}, p))
+  list.push(...addIf(P.Weepinbell, {count: 1}, p))
+  list.push(...addIf(P.Rapidash, {count: 1}, p))
+  list.push(...addIf(P.Slowbro, {count: 1}, p))
+  list.push(...addIf(P.Dodrio, {count: 1}, p))
+  list.push(...addIf(P.Haunter, {count: 1}, p))
+  list.push(...addIf(P.Hypno, {count: 1}, p))
+  list.push(...addIf(P.Marowak, {count: 1}, p))
+  list.push(...addIf(P.Lickitung, {count: 1}, p))
+  list.push(...addIf(P.Rhydon, {count: 1}, p))
+  list.push(...addIf(P.Chansey, {count: 1}, p))
+  list.push(...addIf(P.Tangela, {count: 1}, p))
+  list.push(...addIf(P.Gyarados, {count: 1}, p))
+  list.push(...addIf(P.Porygon, {count: 1}, p))
+  list.push(...addIf(P.Dragonair, {count: 1}, p))
 
   // If the player has won at least six times in the Battle Stadium,
   // Hitmonlee and Hitmonchan are available w/ Ultra Ball.
