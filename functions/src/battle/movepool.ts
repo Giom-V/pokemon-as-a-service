@@ -3386,7 +3386,7 @@ export const Movepool: Movepool = {
       const newMove = randomItem(Object.values(Movepool)) as Move<unknown>
       Object.assign(move, newMove)
       log.add(`${caster.species} wagged its fingers`)
-      log.push(newMove.onBeforeMove(input))
+      log.push(newMove.onBeforeMove?.(input))
       return log
     },
     onAfterMove: nop,
