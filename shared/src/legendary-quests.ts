@@ -1062,10 +1062,11 @@ export const captureLandorus: LegendaryQuest = {
   hints: [{
     completed: (r) => r.location.forecast === 'Windy',
     msg: 'A strong wind is brewing.'
-  }, {
+  }, /* {
+    // TODO: Make sure bird gets gendered
     completed: requirePokemon([Pokemon(P.Unfezant, {gender: 'male'}), Pokemon(P.Unfezant, {gender: 'female'})]),
     msg: 'The male of this bird Pokémon has colorful plumes to attract its counterpart.'
-  }, {
+  }, */ {
     completed: requirePokemon([P.Excadrill, P.Seismitoad, P.Krookodile, P.Stunfisk, P.Golurk]),
     msg: 'It has been said that "The Guardian of the Fields" has a deep connection to the land. Professor Juniper wants you to catch Pokémon tied to the ground.'
   }, {
