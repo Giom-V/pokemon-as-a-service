@@ -1045,7 +1045,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       return newLog()
         .push(BUFF_STAT(inp.caster, inp, 'spDefense'))
-        .push(APPLY_TEMP_STATUS(inp.caster, {...StatusMap['Charging']},
+        .push(APPLY_TEMP_STATUS(inp.caster, {...StatusMap['Charged']},
           `${inp.caster} started charging itself up.`))
     }
   },

@@ -323,7 +323,7 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location?: Location, form
   list.push(...addIf(P.Petilil, {gate: CATCH_CHARM_DPPT, terrain: 'Tropical', others: [darkstone, time === 'Day']}, p))
   list.push(...addIf(P.Solosis, {gate: CATCH_CHARM_DPPT, region: 'North America', weather: 'Rain', other: darkstone}, p))
   list.push(...addIf(P.Minccino, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands'}, p))
-  list.push(...addIf(P.Klinklang, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Mountain'}, p))
+  list.push(...addIf(P.Klink, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Mountain'}, p))
   list.push(...addIf(P.Tynamo, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Mountain'}, p))
   list.push(...addIf(P.Litwick, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
 
@@ -541,7 +541,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location, format: Encou
   // list.push(...addIf(P.Mienfoo, {gate: CATCH_CHARM_DPPT, region: 'Asia', terrain: 'Urban'}, p))
   list.push(...addIf(P.Joltik, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Rainforest'}, p))
   list.push(...addIf(P.Zorua, {gate: CATCH_CHARM_DPPT, weather: 'Fog', terrain: 'Forest'}, p))
-  list.push(...addIf(P.Klinklang, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Mountain'}, p))
+  list.push(...addIf(P.Klang, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Mountain'}, p))
   list.push(...addIf(P.Eelektrik, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Mountain'}, p))
   list.push(...addIf(P.Ferroseed, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', other: p.location.magneticField}, p))
   list.push(...addIf(P.Cryogonal, {gate: CATCH_CHARM_DPPT, weather: 'Snow', terrain: 'Grasslands'}, p))

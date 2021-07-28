@@ -898,7 +898,7 @@ class BattleRaids extends PolymerElement {
           // Enforce Tiny clause
           setTimeout(() => {
             this.elPokemon.useFilter([])
-            this.elPokemon.useFilter(BATTLE_TIERS['Tiny Cup'])
+            this.elPokemon.useFilter(BATTLE_TIERS['Tiny Cup'].eligible)
           }, 500)
         }
         // const notYouPlayers = Object.entries(data.players)
