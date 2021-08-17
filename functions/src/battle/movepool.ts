@@ -4076,7 +4076,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Poison',
-    onBeforeMove: nop,
+    flavor: 'The user emits poisonous spores that the target inhales, much to their chagrin.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => Poison(inp, 1),
   },
   'Poison Sting': {
@@ -4085,10 +4086,11 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0.8,
+    power: 0.35,
     type: 'Poison',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Poison(inp, 0.25),
+    flavor: 'The user jabs the target with a poisonous needle.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => Poison(inp, 0.3),
   },
   'Poison Tail': {
     name: 'Poison Tail',
@@ -4096,10 +4098,11 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 2,
-    power: 0.8,
+    power: 0.7,
     type: 'Poison',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Poison(inp, 0.25),
+    flavor: 'The user smacks the target with a poisonous tail. Critical hits are more likely.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => Poison(inp, 0.1),
   },
   Pound: {
     name: 'Pound',
@@ -4109,8 +4112,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.6,
     type: 'Normal',
-    onBeforeMove: nop,
-    onAfterMove: nop
+    flavor: 'The user smacks the target.',
+    aoe: 'Single Opponent', contact: true,
   },
   'Powder Snow': {
     name: 'Powder Snow',
@@ -4118,10 +4121,11 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.7,
+    power: 0.6,
     type: 'Ice',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Freeze(inp, 0.25),
+    flavor: 'The user blows chilly snow at the targets. A freeze is possible.',
+    aoe: 'Nearby Opponents',
+    onAfterMove: (inp) => Freeze(inp, 0.1),
   },
   'Power Gem': {
     name: 'Power Gem',
@@ -4131,8 +4135,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Rock',
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The user conjures a mystical rock and chucks it at the target.',
+    aoe: 'Single Opponent',
   },
   'Power Split': {
     name: 'Power Split',
@@ -4142,6 +4146,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Psychic',
+    flavor: 'The user and the target decide to split the difference in their attack stats.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({target, move}) => {
       if (getCondition(target, 'Raid')) {
         move.failed = true
@@ -4168,6 +4174,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Psychic',
+    flavor: 'The user decides to swap its attacking power with the target.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({target, move}) => {
       if (getCondition(target, 'Raid')) {
         move.failed = true
@@ -4194,7 +4202,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Psychic',
-    onBeforeMove: nop,
+    flavor: 'The user swaps their attack and defensive stats.',
+    aoe: 'Self',
     onAfterMove: ({caster}) => {
       const oldDef = caster.defense
       caster.defense = caster.attack
@@ -4212,8 +4221,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.3,
     type: 'Grass',
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The user extends a grassy whip at the target with great force.',
+    aoe: 'Single Opponent',
   },
   Present: {
     name: 'Present',
@@ -4223,7 +4232,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Normal',
-    onAfterMove: nop,
+    flavor: 'The user pulls a gift out and gives it to the target. What happens when the target opens it? Nobody knows for sure.',
+    aoe: 'Random Opponent',
     onBeforeMove: function({target, move}) {
       const p = Math.random()
       if (p < 0.4) {
@@ -4254,6 +4264,8 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     priority: 4,
+    flavor: 'The user covers itself in a protective barrier, blocking attacks against it.',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, StatusMap.Protect,
         `${caster.species} shielded itself!`)
@@ -4264,10 +4276,11 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.9,
+    power: 1.1,
     type: 'Psychic',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => SpdNerf(inp.target, inp, 0.25)
+    flavor: 'The user hits the target with telekinetic force. Their special defense may also drop.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => SpdNerf(inp.target, inp, 0.1)
   },
   'Psycho Boost': {
     name: 'Psycho Boost',
@@ -4275,9 +4288,10 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1.75,
+    power: 1.7,
     type: 'Psychic',
-    onBeforeMove: nop,
+    flavor: 'The user emits a single burst of telekinetic energy. While powerful, their special attack drops.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spAttack', -2)
   },
   'Psycho Cut': {
@@ -4286,10 +4300,10 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 2,
-    power: 0.95,
+    power: 0.9,
     type: 'Psychic',
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The user strikes the target with a physical manifestation of psychic energy. Critical hits are more likely.',
+    aoe: 'Single Opponent',
   },
   Psyshock: {
     name: 'Psyshock',
@@ -4299,8 +4313,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.1,
     type: 'Psychic',
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The user shocks the target with a burst of psychic power.',
+    aoe: 'Single Opponent',
   },
   Psystrike: {
     name: 'Psystrike',
@@ -4310,8 +4324,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.2,
     type: 'Psychic',
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The user strikes at the target by harnessing its own psychic energy.',
+    aoe: 'Single Opponent',
   },
   Psywave: {
     name: 'Psywave',
@@ -4321,6 +4335,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Psychic',
+    flavor: 'The user emits a strange wave of telekinetic energy. Its power changes at random.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({move}) => {
       // Make the power modifiable
       move.power = Math.random() * 2
@@ -4337,8 +4353,8 @@ export const Movepool: Movepool = {
     power: 0.6,
     type: 'Normal',
     priority: 1,
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The user charges at the target with quickened speed.',
+    aoe: 'Single Opponent', contact: true,
   },
   'Quick Guard': {
     name: 'Quick Guard',
@@ -4349,6 +4365,8 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     priority: 3,
+    flavor: 'The user throws up a barrier that blocks quick moves.',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, StatusMap.ProtectQuick,
         `${caster.species} shielded itself!`)
@@ -4361,6 +4379,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Bug',
+    flavor: 'The user conducts a mating dance, raising its stats.',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = newLog()
@@ -4378,7 +4398,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Status',
-    onBeforeMove: nop,
+    flavor: 'The raid boss shrugs off damage and status effects',
+    aoe: 'Self',
     onAfterMove: ({caster}) => {
       const log = logHeal(caster, caster.totalHp / 20)
       if (caster.status) {
@@ -4399,7 +4420,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Status',
-    onBeforeMove: nop,
+    flavor: 'The raid boss creates a multi-layer shield to block attacks.',
+    aoe: 'Self',
     onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, StatusMap['Raid Protect'],
         `${caster.species} grew a large shield around itself!`),
   },
@@ -4411,11 +4433,12 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Status',
-    onBeforeMove: nop,
+    flavor: 'The raid boss raises its attacks sharply.',
+    aoe: 'Self',
     onAfterMove: (input) => {
       const log = newLog()
-      log.push(BUFF_STAT(input.caster, input, 'attack', 1))
-      log.push(BUFF_STAT(input.caster, input, 'spAttack', 1))
+      log.push(BUFF_STAT(input.caster, input, 'attack', 2))
+      log.push(BUFF_STAT(input.caster, input, 'spAttack', 2))
       return log
     }
   },
@@ -4427,11 +4450,12 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Status',
-    onBeforeMove: nop,
+    flavor: 'The raid boss raises its defenses sharply.',
+    aoe: 'Self',
     onAfterMove: (input) => {
       const log = newLog()
-      log.push(BUFF_STAT(input.caster, input, 'defense', 1))
-      log.push(BUFF_STAT(input.caster, input, 'spDefense', 1))
+      log.push(BUFF_STAT(input.caster, input, 'defense', 2))
+      log.push(BUFF_STAT(input.caster, input, 'spDefense', 2))
       return log
     }
   },
@@ -4443,6 +4467,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Water',
+    flavor: 'The user conjures a rain storm through a fancy dance.',
+    aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = newLog()
@@ -4457,16 +4483,17 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 2,
-    power: 0.9,
+    power: 0.75,
     type: 'Grass',
-    onBeforeMove: nop,
-    onAfterMove: nop
+    flavor: 'The user shoots out sharp leaves at targets.',
+    aoe: 'Nearby Opponents',
   },
   'Razor Shell': {
     name: 'Razor Shell', type: 'Water',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0.95, accuracy: 0.95, criticalHit: 1,
-    onBeforeMove: nop,
+    flavor: 'The user slashes a sharp blade-like shell.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => {
       if (Math.random() < 0.5) {
         return BUFF_STAT(inp.target, inp, 'defense', -1)
@@ -4478,6 +4505,8 @@ export const Movepool: Movepool = {
     name: 'Razor Wind', type: 'Normal',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 1, accuracy: 1, criticalHit: 2,
+    flavor: 'The user takes time to draw the wind',
+    aoe: 'Single Opponent',
     onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'WindingRazors', 'started drawing the wind', 'released blades of wind!'),
     onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'WindingRazors'),
   },
@@ -4489,6 +4518,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Psychic',
+    flavor: 'The user draws up a screen that filters physical attacks.',
+    aoe: 'All Allies',
     onBeforeMove: noop,
     onAfterMove: ({field, prefix}) => {
       field.sides[prefix].reflect = 5
@@ -4501,6 +4532,8 @@ export const Movepool: Movepool = {
     name: 'Reflect Type', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
+    flavor: 'The user\'s body becomes translucent and adopts the same type as the target.',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
       const log = newLog()
@@ -4513,8 +4546,9 @@ export const Movepool: Movepool = {
   'Relic Song': {
     name: 'Relic Song', type: 'Normal',
     attackKey: 'spAttack', defenseKey: 'spDefense',
-    power: 0.95, accuracy: 1, criticalHit: 1,
-    onBeforeMove: nop,
+    power: 0.95, accuracy: 1, criticalHit: 1, sound: true,
+    flavor: 'The user sings an old song.',
+    aoe: 'Nearby Opponents',
     onAfterMove: (inp) => Sleep(inp, 0.1),
   },
   Return: {
@@ -4525,6 +4559,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Normal',
+    flavor: 'The user attacks with the power of friendship',
+    aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({caster, move}) => {
       console.log('Caster is to use Return')
       if (caster.heldItem && !caster.heldItemConsumed) {
@@ -4535,7 +4571,6 @@ export const Movepool: Movepool = {
       }
       return { msg: [] }
     },
-    onAfterMove: nop
   },
   Reversal: {
     name: 'Reversal',
@@ -4545,6 +4580,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Fighting',
+    flavor: 'The user retaliates. The more damage it has, the more this move does.',
+    aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({caster, move}) => {
       const hpPercent = caster.currentHp / caster.totalHp
       // Calculate power based on user HP
@@ -4570,8 +4607,9 @@ export const Movepool: Movepool = {
   'Roar of Time': {
     name: 'Roar of Time', type: 'Dragon',
     attackKey: 'spAttack', defenseKey: 'spDefense',
-    power: 2.3, accuracy: 0.9, criticalHit: 1,
-    onBeforeMove: nop,
+    power: 1.7, accuracy: 0.9, criticalHit: 1,
+    flavor: 'The user attacks with the power of time. It needs to recharge after.',
+    aoe: 'Single Opponent',
     onAfterMove: RECHARGE,
   },
   'Rock Blast': {
@@ -4582,8 +4620,9 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Rock',
+    flavor: 'The user attacks with multiple rocks in succession.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({move}) => HIT_MANY(move, 0.3, 2, 5),
-    onAfterMove: nop,
   },
   'Rock Polish': {
     name: 'Rock Polish',
@@ -4593,6 +4632,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Rock',
+    flavor: 'The user polishes its body to move faster.',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (input) => BUFF_STAT(input.caster, input, 'speed', 2)
   },
@@ -4602,16 +4643,18 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.1,
+    power: 0.95,
     type: 'Rock',
-    onBeforeMove: nop,
+    flavor: 'The user attacks with an avalanche of rocks. Targets may flinch.',
+    aoe: 'Nearby Opponents',
     onAfterMove: (inp) => Flinch(inp, 0.25),
   },
   'Rock Throw': {
     name: 'Rock Throw', type: 'Rock',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 0.75, accuracy: 0.9, criticalHit: 1,
-    onBeforeMove: nop, onAfterMove: nop,
+    power: 0.7, accuracy: 0.9, criticalHit: 1,
+    flavor: 'The target is hit by a rock.',
+    aoe: 'Single Opponent',
   },
   'Rock Tomb': {
     name: 'Rock Tomb',
@@ -4621,14 +4664,16 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Rock',
-    onBeforeMove: nop,
+    flavor: 'A series of rocks impale the target and trap them. Their speed drops.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1),
   },
   'Rock Wrecker': {
     name: 'Rock Wrecker', type: 'Rock',
     attackKey: 'attack', defenseKey: 'defense',
-    power: 2.15, accuracy: 0.9, criticalHit: 1,
-    onBeforeMove: nop,
+    power: 1.7, accuracy: 0.9, criticalHit: 1,
+    flavor: 'The user picks up a massive boulder and hits the target with it. They cannot move the next turn.',
+    aoe: 'Single Opponent',
     onAfterMove: RECHARGE,
   },
   Rollout: {
@@ -4639,7 +4684,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.6,
     type: 'Rock',
-    onBeforeMove: nop,
+    flavor: 'The user curls into a ball and rolls towards the opponent. Their attack raises.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'attack', 1)
   },
   Rototiller: {
@@ -4650,6 +4696,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Steel',
+    flavor: 'The user tills the soil on the battlefield. Attacks raise for all Grass-types.',
+    aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: (inp) => {
       // TODO Make this apply to all battlers on the field
@@ -4667,19 +4715,22 @@ export const Movepool: Movepool = {
   },
   'Sacred Fire': {
     name: 'Sacred Fire',
-    accuracy: 0.9,
+    accuracy: 0.95,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.25,
+    power: 1.2,
     type: 'Fire',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Burn(inp, 0.25),
+    flavor: 'The user emits an ancient fire that has never stopped burning. The target might be burned.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => Burn(inp, 0.5),
   },
   'Sacred Sword': {
     name: 'Sacred Sword', type: 'Fighting',
     attackKey: 'attack', defenseKey: 'defense',
     power: 1.1, accuracy: 1, criticalHit: 1,
+    flavor: 'The user attacks with a traditional horn strike. Defenses don\'t matter here.',
+    aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({target}) => {
       target['tmpDefense'] = target.statBuffs.defense
       target.statBuffs.defense = 0
@@ -4700,6 +4751,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Psychic',
+    flavor: 'The user covers itself in a mystic veil that protects against status effects.',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
       const log = newLog()
@@ -4716,6 +4769,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Ground',
+    flavor: 'The user conjures strong wings and sand onto the battlefield.',
+    aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = newLog()
@@ -4728,7 +4783,8 @@ export const Movepool: Movepool = {
     name: 'Sand Tomb', type: 'Ground',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 0.85, criticalHit: 1, power: 0.55,
-    onBeforeMove: nop,
+    flavor: 'The user envelops the target into a vortex of sand that traps them.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => {
       const status = {...StatusMap.Bound}
       if (inp.caster.heldItemKey === 'bindingband') {
@@ -4744,10 +4800,11 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.9,
+    power: 1,
     type: 'Water',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Burn(inp, 0.25),
+    flavor: 'The user unleashes a burst of piping hot water, which might even burn the target.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => Burn(inp, 0.3),
   },
   'Scary Face': {
     name: 'Scary Face',
@@ -4757,6 +4814,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Normal',
+    flavor: 'The user gives a spooky glare to the target, lowering their speed.',
+    aoe: 'Single Opponent',
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -2),
   },
@@ -4769,6 +4828,8 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     sound: true,
+    flavor: 'The user emits a loud shriek, lowering the defense of the target.',
+    aoe: 'Single Opponent',
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'defense', -2),
   },
@@ -4776,7 +4837,8 @@ export const Movepool: Movepool = {
     name: 'Searing Shot', type: 'Fire',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 1.2, accuracy: 1, criticalHit: 1,
-    onBeforeMove: nop,
+    flavor: 'The user unleashes a burst of fire, potentially burning the target.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => Burn(inp, 0.3),
   },
   'Secret Power': {
@@ -4787,7 +4849,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.1,
     type: 'Normal',
-    onBeforeMove: nop,
+    flavor: 'The user attacks with the power of the earth. The effect depends on where the user is.',
+    aoe: 'Single Opponent',
     onAfterMove: (input) => {
       const {move, field} = input
       const terrainToEffectA: {[terrain in TerrainType]?: any} = {
@@ -4821,8 +4884,8 @@ export const Movepool: Movepool = {
     name: 'Secret Sword', type: 'Fighting',
     attackKey: 'spAttack', defenseKey: 'defense',
     power: 1.05, accuracy: 1, criticalHit: 1,
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The user attacks using a traditional method. It does physical damage.',
+    aoe: 'Single Opponent',
   },
   'Seed Bomb': {
     name: 'Seed Bomb',
@@ -4832,14 +4895,15 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.1,
     type: 'Grass',
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The target is pelted with seeds that detonate on impact.',
+    aoe: 'Single Opponent',
   },
   'Seed Flare': {
     name: 'Seed Flare', type: 'Grass',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 1.4, accuracy: 0.85, criticalHit: 1,
-    onBeforeMove: nop,
+    flavor: 'The user emits a shock wave that strikes the target. Their special defense may drop sharply.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => {
       if (Math.random() < 0.4) {
         return BUFF_STAT(inp.target, inp, 'spDefense', -2)
@@ -4855,7 +4919,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 2.25,
     type: 'Normal',
-    onBeforeMove: nop,
+    flavor: 'The user blows up. It does devastating damage to all those nearby.',
+    aoe: 'Everyone',
     onAfterMove: ({caster}) => {
       caster.currentHp = 0
       caster.fainted = true
@@ -4870,9 +4935,10 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.9,
+    power: 1,
     type: 'Ghost',
-    onBeforeMove: nop,
+    flavor: 'The user attacks with an orb of spectral energy. It might lower the target\'s special defense.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => SpdNerf(inp.target, inp, 0.25),
   },
   'Shadow Claw': {
@@ -4883,13 +4949,15 @@ export const Movepool: Movepool = {
     criticalHit: 2,
     power: 0.85,
     type: 'Ghost',
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The user slashes at the target with a spectral claw. Critical hits are more likely.',
+    aoe: 'Single Opponent', contact: true,
   },
   'Shadow Force': {
     name: 'Shadow Force', type: 'Ghost',
     attackKey: 'attack', defenseKey: 'defense',
     power: 1.4, accuracy: 1, criticalHit: 1,
+    flavor: 'The user disappears and then hits the target. This move will pentrate protective barriers.',
+    aoe: 'Single Opponent', contact: true,
     // TODO Need to add protect break
     // onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'AShadow', 'dissolved into the ground', 'appeared from the shadows!'),
     onBeforeMove: ({caster, target, move}) => {
@@ -4918,8 +4986,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Ghost',
-    onBeforeMove: nop,
-    onAfterMove: nop
+    flavor: 'The user thrusts their fist with the power of shadows. This move always hits.',
+    aoe: 'Single Opponent', contact: true,
   },
   'Shadow Sneak': {
     name: 'Shadow Sneak',
@@ -4930,14 +4998,16 @@ export const Movepool: Movepool = {
     power: 0.6,
     type: 'Ghost',
     priority: 1,
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The user sneaks behind the target and strikes at them. This move always goes first.',
+    aoe: 'Single Opponent', contact: true,
   },
   'Sheer Cold': {
     name: 'Sheer Cold', type: 'Ice',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     accuracy: 0.3, criticalHit: 1, power: Infinity,
-    onBeforeMove: ohko, onAfterMove: nop,
+    flavor: 'The user entombs the target in a glacier, immediately knocking them out.',
+    aoe: 'Single Opponent',
+    onBeforeMove: ohko,
   },
   'Shell Smash': {
     name: 'Shell Smash',
@@ -4947,6 +5017,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Normal',
+    flavor: 'The user breaks its defenses to boost its attack and speed sharply.',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = newLog()
@@ -4962,7 +5034,8 @@ export const Movepool: Movepool = {
     name: 'Shift Gear', type: 'Steel',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
-    onBeforeMove: nop,
+    flavor: 'The user grinds their gears in order to boost its attack and speed.',
+    aoe: 'Self',
     onAfterMove: (inp) => {
       const log = newLog()
       log.push(BUFF_STAT(inp.caster, inp, 'attack'))
@@ -4978,8 +5051,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Electric',
-    onBeforeMove: nop,
-    onAfterMove: nop
+    flavor: 'The user generates an arc of current between it and the target. This move always hits.',
+    aoe: 'Single Opponent',
   },
   'Signal Beam': {
     name: 'Signal Beam',
@@ -4987,10 +5060,11 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.9,
+    power: 0.95,
     type: 'Bug',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Confuse(inp, 0.25),
+    flavor: 'The user emits a sinister beam of light. The target might be confused by this.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => Confuse(inp, 0.1),
   },
   'Silver Wind': {
     name: 'Silver Wind',
@@ -4998,9 +5072,10 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.75,
+    power: 0.8,
     type: 'Bug',
-    onBeforeMove: nop,
+    flavor: 'The user unleashes a wind with silver particles. All of their stats might raise.',
+    aoe: 'Single Opponent',
     onAfterMove: BUFF_ALL
   },
   Sing: {
@@ -5012,13 +5087,16 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Normal',
     sound: true,
-    onBeforeMove: nop,
+    flavor: 'The user begins to sing a lullaby. The target falls asleep.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => Sleep(inp, 1),
   },
   'Skull Bash': {
     name: 'Skull Bash', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     power: 1.5, accuracy: 1, criticalHit: 1,
+    flavor: 'The user withdraws at first, then strikes with its head.',
+    aoe: 'Single Opponent', contact: true,
     onBeforeMove: (inp) => {
       const log = BUFF_STAT(inp.caster, inp, 'defense')
       log.push(multiTurnOnBeforeMove(inp, 'SkullDrawn', 'drew its head back', 'shot forward!'))
@@ -5030,6 +5108,8 @@ export const Movepool: Movepool = {
     name: 'Sky Attack', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     power: 1.6, accuracy: 1, criticalHit: 2,
+    flavor: 'The user draws its wings in preparation and then strikes. Critical hits are more likely.',
+    aoe: 'Single Opponent', contact: true,
     onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'SkyPrepared', 'drew its wings', 'attacked!'),
     onAfterMove: (inp) => {
       const log = multiTurnOnAfterMove(inp, 'SkyPrepared')
@@ -5041,6 +5121,8 @@ export const Movepool: Movepool = {
     name: 'Sky Drop', type: 'Flying',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0.8, accuracy: 1, criticalHit: 1,
+    flavor: 'The user takes the target up to the sky and then drops them, dealing a bit of damage.',
+    aoe: 'Single Opponent', contact: true,
     onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'SkyDropping', 'took its opponent to the sky', 'dropped the opponent!'),
     onAfterMove: (inp) => {
       const {move, target} = inp
@@ -5059,17 +5141,18 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.25,
+    power: 1.05,
     type: 'Fighting',
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The user strikes upwards.',
+    aoe: 'Single Opponent', contact: true,
+    // TODO Can hit 'Fly' pkmn
   },
   Slam: {
     name: 'Slam', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
-    accuracy: 0.75, criticalHit: 1, power: 1.5,
-    onBeforeMove: nop,
-    onAfterMove: nop
+    accuracy: 0.75, criticalHit: 1, power: 1,
+    flavor: 'The user strikes at the target with its appendage.',
+    aoe: 'Single Opponent', contact: true,
   },
   'Slash': {
     name: 'Slash',
@@ -5079,8 +5162,8 @@ export const Movepool: Movepool = {
     criticalHit: 2,
     power: 0.85,
     type: 'Normal',
-    onBeforeMove: nop,
-    onAfterMove: nop
+    flavor: 'The user strikes at the target with sharp claws.',
+    aoe: 'Single Opponent', contact: true,
   },
   'Sleep Powder': {
     name: 'Sleep Powder',
@@ -5090,6 +5173,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Grass',
+    flavor: 'The user unleashes a sweet pollen that puts the target to sleep.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({target, move}) => {
       if (target.type1 === 'Grass' || target.type2 === 'Grass') {
         move.accuracy = 0
@@ -5105,10 +5190,11 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.8,
+    power: 0.85,
     type: 'Poison',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Poison(inp, 0.5),
+    flavor: 'The user attacks with a toxic sludge which may leave the target with poison.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => Poison(inp, 0.3),
   },
   'Sludge Bomb': {
     name: 'Sludge Bomb',
@@ -5116,22 +5202,26 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1,
+    power: 1.1,
     type: 'Poison',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Poison(inp, 0.25),
+    flavor: 'The user hurls an orb of toxic garbage at the target, potentially poisoning them.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => Poison(inp, 0.3),
   },
   'Sludge Wave': {
     name: 'Sludge Wave', type: 'Poison',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 1.15, accuracy: 1, criticalHit: 1,
-    onBeforeMove: nop,
+    flavor: 'The user spits out sludge everywhere around it. Those hit might be poisoned.',
+    aoe: 'Everyone',
     onAfterMove: (inp) => Poison(inp, 0.1),
   },
   'Smack Down': {
     name: 'Smack Down', type: 'Rock',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0.7, accuracy: 1, criticalHit: 1,
+    flavor: 'The user hits the target in the head with a boulder. Those in the air fall to the ground.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({target, move}) => {
       const log = newLog()
       if (getCondition(target, 'InAir')) {
@@ -5165,8 +5255,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Steel',
-    onBeforeMove: nop,
-    onAfterMove: nop
+    flavor: 'The user attacks the target deftly. This move never misses.',
+    aoe: 'Single Opponent', contact: true
   },
   'Smelling Salts': {
     name: 'Smelling Salts',
@@ -5174,8 +5264,10 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0.85,
+    power: 0.9,
     type: 'Normal',
+    flavor: 'The target is smacked with odorous salt. If they are paralyzed, this attack hurts more.',
+    aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({target, move}) => {
       if (target.status?.name === 'Paralyzed') {
         move.power *= 2
@@ -5194,14 +5286,15 @@ export const Movepool: Movepool = {
   },
   Smog: {
     name: 'Smog',
-    accuracy: 1,
+    accuracy: 0.7,
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.85,
+    power: 0.5,
     type: 'Poison',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Poison(inp, 0.25),
+    flavor: 'The user blows out toxic gas, potentially poisoning the target.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => Poison(inp, 0.4),
   },
   Snarl: {
     name: 'Snarl',
@@ -5212,7 +5305,8 @@ export const Movepool: Movepool = {
     power: 0.75,
     type: 'Dark',
     sound: true,
-    onBeforeMove: nop,
+    flavor: 'The user lets out a loud growl. It lowers the special attack of those who hear it.',
+    aoe: 'Nearby Opponents',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spAttack', -1)
   },
   Snore: {
@@ -5224,18 +5318,21 @@ export const Movepool: Movepool = {
     power: 1.25,
     type: 'Normal',
     sound: true,
+    flavor: 'If asleep, the user emits a loud noise.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({caster, move}) => {
       if (caster.status?.name !== 'Asleep') {
         move.failed = true
       }
       return { msg: [] }
     },
-    onAfterMove: nop,
   },
   Soak: {
     name: 'Soak', type: 'Water',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: 1, criticalHit: 0,
+    flavor: 'The target is drenched in so much water they literally become a Water-type.',
+    aoe: 'Single Opponent',
     onBeforeMove: noop,
     onAfterMove: ({target}) => {
       const log = newLog()
@@ -5251,8 +5348,10 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 2.1,
+    power: 1.4,
     type: 'Grass',
+    flavor: 'The user draws in light and then attacks with energy from the sun.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({caster, move, field}) => {
       if (field.weather.name !== 'Heat Wave') {
         const charging = getCondition(caster, 'Charging')
@@ -5273,14 +5372,13 @@ export const Movepool: Movepool = {
         msg: ['The solar light burst forward!']
       }
     },
-    onAfterMove: nop,
   },
   'Spacial Rend': {
     name: 'Spacial Rend', type: 'Dragon',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 1.1, accuracy: 0.95, criticalHit: 2,
-    onAfterMove: nop,
-    onBeforeMove: nop,
+    flavor: 'The user strikes by bending the fabric of space around the target. Critical hits are more likely.',
+    aoe: 'Single Opponent',
   },
   Spark: {
     name: 'Spark',
@@ -5288,10 +5386,11 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1,
+    power: 0.85,
     type: 'Electric',
-    onBeforeMove: nop,
-    onAfterMove: nop
+    flavor: 'The user tackles the target with electrical energy. The target may become paralyzed.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => Paralyze(inp, 0.3),
   },
   Splash: {
     name: 'Splash',
@@ -5301,6 +5400,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Normal',
+    flavor: 'The user splashes around. Nobody knows why.',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: () => {
       return { msg: ['Nothing happened'] } 
@@ -5314,14 +5415,16 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Grass',
-    onBeforeMove: nop,
+    flavor: 'The user emits an aromatic pollen that puts the target to sleep.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => Sleep(inp, 1),
   },
   'Steamroller': {
     name: 'Steamroller', type: 'Bug',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0.85, accuracy: 1, criticalHit: 1,
-    onBeforeMove: nop,
+    flavor: 'The user rolls over the target, potentially flinching them.',
+    aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => Flinch(inp, 0.3),
   },
   'Steel Wing': {
@@ -5330,10 +5433,11 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.1,
+    power: 0.9,
     type: 'Steel',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => DefBuff(inp.caster, inp, 0.25)
+    flavor: 'The user flies past the target with reinforced wings.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => DefBuff(inp.caster, inp, 0.1)
   },
   Stomp: {
     name: 'Stomp',
@@ -5341,26 +5445,29 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0.9,
+    power: 0.85,
     type: 'Normal',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Flinch(inp, 0.25),
+    flavor: 'The user stomps the target with a large foot. They might flinch.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => Flinch(inp, 0.3),
   },
   'Stone Edge': {
     name: 'Stone Edge',
-    accuracy: 0.75,
+    accuracy: 0.8,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 2,
-    power: 1.3,
+    power: 1.2,
     type: 'Rock',
-    onBeforeMove: nop,
-    onAfterMove: nop
+    flavor: 'The target is smacked by rocks that come out of the earth. Critical hits are more likely.',
+    aoe: 'Single Opponent',
   },
   'Stored Power': {
     name: 'Stored Power', type: 'Psychic',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 0.4, accuracy: 1, criticalHit: 1,
+    flavor: 'The user emits a powerful telekinetic burst whose power depends on its stat buffs.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({caster, move}) => {
       let powerBoost = 0.4
       powerBoost += caster.statBuffs.attack * 0.2
@@ -5371,14 +5478,13 @@ export const Movepool: Movepool = {
       move.power = Math.min(powerBoost, 3)
       return newLog()
     },
-    onAfterMove: nop,
   },
   'Storm Throw': {
     name: 'Storm Throw', type: 'Fighting',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0.8, accuracy: 1, criticalHit: Infinity,
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The user grabs the target and throws them. This move always hits.',
+    aoe: 'Single Opponent', contact: true,
   },
   'String Shot': {
     name: 'String Shot',
@@ -5388,13 +5494,17 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Bug',
-    onBeforeMove: nop,
+    flavor: 'The target is covered in a sticky web. Their speed drops.',
+    aoe: 'Single Opponent',
+    onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1)
   },
   'Struggle': {
     name: 'Struggle', type: 'Status',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 1, power: 0.5,
+    flavor: 'The user fights with all it can do. It hurts itself too.',
+    aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({caster}) => {
       const log = newLog()
       log.add(`${caster.species} has no usable moves.`)
@@ -5406,7 +5516,8 @@ export const Movepool: Movepool = {
     name: 'Struggle Bug', type: 'Bug',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 0.7, accuracy: 1, criticalHit: 1,
-    onBeforeMove: nop,
+    flavor: 'The user resists the target with bug power. The target\'s special attack drops.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spAttack', -1)
   },
   'Stun Spore': {
@@ -5417,6 +5528,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Grass',
+    flavor: 'The user emits a foul-smelling powder that paralyzes whoever breathes it in.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({target, move}) => {
       if (target.type1 === 'Grass' || target.type2 === 'Grass') {
         move.accuracy = 0
@@ -5432,9 +5545,10 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.6,
+    power: 1,
     type: 'Fighting',
-    onBeforeMove: nop,
+    flavor: 'The user tackles the target until they submit. The user is damaged too.',
+    aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => RECOIL(inp, 4),
   },
   'Sunny Day': {
@@ -5445,6 +5559,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Fire',
+    flavor: 'The user draws the sun to the battlefield. Better put on your sunglasses, as it gets pretty bright and hot.',
+    aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = newLog()
@@ -5459,9 +5575,10 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.6,
+    power: 1.4,
     type: 'Fighting',
-    onBeforeMove: nop,
+    flavor: 'The user strikes with a ton of force. Their attack and defense drop afterwards.',
+    aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => {
       const log = newLog()
       log.push(BUFF_STAT(inp.caster, inp, 'attack', -1))
@@ -5477,7 +5594,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Normal',
-    onBeforeMove: nop,
+    flavor: 'The target hears a high-pitched screech which leaves them confused.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => Confuse(inp, 1),
   },
   Surf: {
@@ -5486,10 +5604,10 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1,
+    power: 1.1,
     type: 'Water',
-    onBeforeMove: nop,
-    onAfterMove: nop
+    flavor: 'Everyone gets hit by a large tidal wave.',
+    aoe: 'Everyone',
   },
   Swagger: {
     name: 'Swagger',
@@ -5498,8 +5616,10 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Flying', // Pass type multiplier
-    onBeforeMove: nop,
+    type: 'Dark',
+    flavor: 'The user taunts the target, boosting the target\'s attack but leaving them confused.',
+    aoe: 'Single Opponent',
+    onBeforeMove: noop,
     onAfterMove: (inp) => {
       const log = newLog()
       log.push(BUFF_STAT(inp.target, inp, 'attack', 2))
@@ -5515,7 +5635,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Fairy',
-    onBeforeMove: nop,
+    flavor: 'The user blows a strange kiss at the target, confusing them.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => Confuse(inp, 1),
   },
   Swift: {
@@ -5524,10 +5645,10 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.9,
+    power: 0.8,
     type: 'Normal',
-    onBeforeMove: nop,
-    onAfterMove: nop
+    flavor: 'The user attacks with mystical stars. They never miss their mark.',
+    aoe: 'Nearby Opponents',
   },
   Switcheroo: {
     name: 'Switcheroo',
@@ -5537,7 +5658,9 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Dark',
-    onBeforeMove: nop,
+    flavor: 'The user tricks the target and swaps items.',
+    aoe: 'Single Opponent',
+    onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
       const casterHeldItem = caster.heldItem
       const casterHeldItemConsumed = caster.heldItemConsumed
@@ -5559,14 +5682,18 @@ export const Movepool: Movepool = {
     defenseKey: 'defense',
     criticalHit: 0,
     power: 0,
-    type: 'Flying', // Pass type multiplier
-    onBeforeMove: nop,
+    type: 'Normal',
+    flavor: 'The user focuses their striking power and sharply raises their attack.',
+    aoe: 'Self',
+    onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'attack', 2)
   },
   Synchronoise: {
     name: 'Synchronoise', type: 'Psychic',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     criticalHit: 1, accuracy: 1, power: 1.5,
+    flavor: 'If the target and the user share a type, the target is hit by a devastating amount of damage.',
+    aoe: 'Single Opponent',
     onBeforeMove: (inp) => {
       const log = newLog()
       const casterTypes = [inp.caster.type1, inp.caster.type2].filter(Boolean);
@@ -5587,14 +5714,15 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.6,
     type: 'Normal',
-    onBeforeMove: nop,
-    onAfterMove: nop
+    flavor: 'The user rams into the target at a slow speed.',
+    aoe: 'Single Opponent', contact: true,
   },
-
   Tailwind: {
     name: 'Tailwind', type: 'Flying',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
+    flavor: 'The user starts a wind behind their backs. Their allies get a speed boost.',
+    aoe: 'All Allies',
     onBeforeMove: noop,
     onAfterMove: ({caster, prefix, field}) => {
       const log = newLog()
@@ -5611,6 +5739,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Bug',
+    flavor: 'The user\'s tail emits a bright light. Their special attack raises dramatically.',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'spAttack', 3),
   },
@@ -5618,8 +5748,9 @@ export const Movepool: Movepool = {
     name: 'Tail Slap', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 1, criticalHit: 1, power: 1,
+    flavor: 'The user smacks the target with their tail a few times in succession.',
+    aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({move}) => HIT_MANY(move, 0.3, 2, 5),
-    onAfterMove: nop,
   },
   'Take Down': {
     name: 'Take Down',
@@ -5629,13 +5760,16 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.5,
     type: 'Normal',
-    onBeforeMove: nop,
+    flavor: 'The user charges at the target recklessly. They take damage too.',
+    aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => RECOIL(inp, 4),
   },
   'Techno Blast': {
     name: 'Techno Blast', type: 'Normal',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 1.4, accuracy: 1, criticalHit: 1,
+    flavor: 'The user emits a burst of elemental energy. The type of this move depends.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({caster, move}) => {
       const heldItem = caster.heldItem?.name
       const itemToType = {
@@ -5655,6 +5789,8 @@ export const Movepool: Movepool = {
     name: 'Telekinesis', type: 'Psychic',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
+    flavor: 'The target begins to hover helplessly in the air, making them vulnerable to attacks.',
+    aoe: 'Single Opponent',
     onBeforeMove: noop,
     onAfterMove: ({target}) => {
       return APPLY_TEMP_STATUS(target, StatusMap.Float, `${target.species} started floating`)
@@ -5667,9 +5803,10 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1.25,
+    power: 1.4,
     type: 'Normal',
-    onBeforeMove: nop,
+    flavor: 'The user goes on an angry rampage. They become confused later on.',
+    aoe: 'Single Opponent', contact: true,
     onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, StatusMap.Thrashing),
   },
   'Throat Chop': {
@@ -5680,7 +5817,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.95,
     type: 'Dark',
-    onBeforeMove: nop,
+    flavor: 'The user sinisterly strikes at the target\'s throat. The target cannot make any sounds afterwards.',
+    aoe: 'Single Opponent', contact: true,
     onAfterMove: ({target}) => APPLY_TEMP_STATUS(target, StatusMap.Speechless,
       `${target.species} has an injured throat.`),
   },
@@ -5692,6 +5830,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.3,
     type: 'Electric',
+    flavor: 'The user calls down a bolt of lightning (this move\'s name is a misnomer). The target might become paralyzed.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({move, field}) => {
       if (field.weather.name === 'Rain') {
         move.accuracy = Infinity
@@ -5700,7 +5840,7 @@ export const Movepool: Movepool = {
       }
       return {msg: []}
     },
-    onAfterMove: (inp) => Paralyze(inp, 0.25),
+    onAfterMove: (inp) => Paralyze(inp, 0.3),
   },
   Thunderbolt: {
     name: 'Thunderbolt',
@@ -5708,10 +5848,11 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.95,
+    power: 1.1,
     type: 'Electric',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Paralyze(inp, 0.25),
+    flavor: 'The target is hit by 100,000 volts, potentially paralyzing them.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => Paralyze(inp, 0.1),
   },
   'Thunder Fang': {
     name: 'Thunder Fang',
@@ -5719,10 +5860,11 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1,
+    power: 0.85,
     type: 'Electric',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Paralyze(inp, 0.25),
+    flavor: 'The user chomps down on the target with electrified teeth. Paralysis is possible.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => Paralyze(inp, 0.2),
   },
   'Thunder Punch': {
     name: 'Thunder Punch',
@@ -5730,10 +5872,11 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0.9,
+    power: 0.95,
     type: 'Electric',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Paralyze(inp, 0.25),
+    flavor: 'The user jabs the target with a charged fist. Paralysis is possible.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => Paralyze(inp, 0.1),
   },
   'Thunder Wave': {
     name: 'Thunder Wave',
@@ -5743,6 +5886,9 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Electric',
+    flavor: 'The user emits a low-voltage electrical current that paralyzes the target.',
+    aoe: 'Single Opponent',
+    // T-Wave doesn't work on Ground-types
     onBeforeMove: nop,
     onAfterMove: (inp) => Paralyze(inp, 1),
   },
@@ -5754,7 +5900,9 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Normal',
-    onBeforeMove: nop,
+    flavor: 'The user finds the target\'s funny bone and exploits it. The target\'s physical stats drop.',
+    aoe: 'Single Opponent', contact: true,
+    onBeforeMove: noop,
     onAfterMove: (inp) => {
       const log = newLog()
       log.push(BUFF_STAT(inp.target, inp, 'attack', -1))
@@ -5770,6 +5918,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Poison',
+    flavor: 'The target is hit by a highly acidic poison. They are not just poisoned by their condition will worsen over time.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({caster, target, move}) => {
       const log = newLog()
       if (target.type1 === 'Steel' || target.type2 === 'Steel') {
@@ -5805,6 +5955,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Poison',
+    flavor: 'The user shoots out a poisonous thread that leaves the target with a poison.',
+    aoe: 'Single Opponent',
     onBeforeMove: noop,
     onAfterMove: (inp) => {
       const {target} = inp
@@ -5825,7 +5977,9 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0,
     type: 'Normal',
-    onBeforeMove: nop,
+    flavor: 'The user disguises themselves as the target.',
+    aoe: 'Self',
+    onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
       const species = Pkmn.get(target.badge)
       caster.type1 = species.type1
@@ -5857,7 +6011,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.9,
     type: 'Normal',
-    onBeforeMove: nop,
+    flavor: 'The user attacks with elemental power. The target may be frozen, paralyzed, or even burned.',
+    aoe: 'Single Opponent',
     onAfterMove: ({target, field}) => {
       if (Math.random() >= 0.8) return {msg: []};
     
@@ -5878,6 +6033,8 @@ export const Movepool: Movepool = {
     name: 'Trick Room', type: 'Psychic',
     attackKey: 'attack', defenseKey: 'defense', priority: -7,
     accuracy: Infinity, criticalHit: 0, power: 0,
+    flavor: 'The user causes the battlefield to warp, making slow fast and vice versa.',
+    aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = newLog()
@@ -5898,8 +6055,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.11,
     type: 'Fighting',
-    onBeforeMove: nop,
-    onAfterMove: nop
+    flavor: 'The user strikes at the target with each of its three legs.',
+    aoe: 'Single Opponent', contact: true,
   },
   Uproar: {
     name: 'Uproar',
@@ -5910,7 +6067,8 @@ export const Movepool: Movepool = {
     power: 0.5,
     type: 'Normal',
     sound: true,
-    onBeforeMove: nop,
+    flavor: 'The user screeches so loud that even those sleeping awaken. Their special attack raises with each use.',
+    aoe: 'Random Opponent',
     onAfterMove: (inp) => {
       const {target} = inp
       const msg = BUFF_STAT(inp.caster, inp, 'spAttack', 1)
@@ -5930,14 +6088,15 @@ export const Movepool: Movepool = {
     power: 0.6,
     type: 'Fighting',
     priority: 1,
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The user strikes quickly with a burst of kinetic energy.',
+    aoe: 'Single Opponent',
   },
   'V-create': {
     name: 'V-create', type: 'Fire',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 0.95, criticalHit: 1, power: 2,
-    onBeforeMove: nop,
+    flavor: 'The user tackles with a fiery burst of devastating power. Their defenses drop afterwards.',
+    aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => {
       const log = newLog()
       log.push(BUFF_STAT(inp.caster, inp, 'defense', -1))
@@ -5950,7 +6109,8 @@ export const Movepool: Movepool = {
     name: 'Venom Drench', type: 'Poison',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 1, criticalHit: 0, power: 0,
-    onBeforeMove: nop,
+    flavor: 'The user spits up an acid that the target does not like. Their attacks drop.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => {
       const log = newLog()
       log.push(BUFF_STAT(inp.target, inp, 'attack', -1))
@@ -5963,7 +6123,8 @@ export const Movepool: Movepool = {
     name: 'Venoshock', type: 'Poison',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 1, criticalHit: 1, power: 0.85,
-    onBeforeMove: nop,
+    flavor: 'The user spits up a special poison. The damage doubles if the target is already poisoned.',
+    aoe: 'Single Opponent',
     onAfterMove: ({target, move}) => {
       const log = newLog()
       if (target.status?.name === 'Poison') {
@@ -5980,7 +6141,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.35,
     type: 'Electric',
-    onBeforeMove: nop,
+    flavor: 'The user charges up their body and then recklessly hits the target. Both take damage.',
+    aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => RECOIL(inp, 4),
   },
   'X-Scissor': {
@@ -5991,8 +6153,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Bug',
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The target is struck by two sharp blades.',
+    aoe: 'Single Opponent', contact: true,
   },
   'Wake-Up Slap': {
     name: 'Wake-Up Slap',
@@ -6002,6 +6164,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.85,
     type: 'Fighting',
+    flavor: 'The target is smacked hard. If they are asleep they\'ll awaken.',
+    aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({target, move}) => {
       if (target.status?.name === 'Asleep') {
         move.power *= 2
@@ -6024,10 +6188,11 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 0.9,
+    power: 1,
     type: 'Water',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Flinch(inp, 0.25),
+    flavor: 'The user tackles the target, potentially causing them to flinch.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => Flinch(inp, 0.2),
   },
   'Water Gun': {
     name: 'Water Gun',
@@ -6037,8 +6202,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 0.7,
     type: 'Water',
-    onBeforeMove: nop,
-    onAfterMove: nop
+    flavor: 'The user spits up some water at high pressure.',
+    aoe: 'Single Opponent',
   },
   'Water Pledge': {
     name: 'Water Pledge', type: 'Water',
@@ -6072,10 +6237,11 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.9,
+    power: 0.8,
     type: 'Water',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Confuse(inp, 0.25),
+    flavor: 'The user hurls an orb of water at the target. They might become confused.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => Confuse(inp, 0.2),
   },
   'Water Spout': {
     name: 'Water Spout',
@@ -6085,8 +6251,9 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Water',
+    flavor: 'The user causes water to rain down on the target. This attack does more damage if the user is healthier.',
+    aoe: 'Nearby Opponents',
     onBeforeMove: POWER_BY_HP,
-    onAfterMove: nop
   },
   'Weather Ball': {
     name: 'Weather Ball',
@@ -6094,8 +6261,10 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 0.6,
+    power: 0.7,
     type: 'Normal',
+    flavor: 'The user creates an orb of water vapor and hits the target. The type of this move depends on the weather.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({move, field}) => {
       const newType = field.weather.weatherBall
       if (newType !== 'Normal') {
@@ -6113,7 +6282,8 @@ export const Movepool: Movepool = {
     name: 'Whirlpool', type: 'Water',
     attackKey: 'spAttack', defenseKey: 'spDefense',
     accuracy: 0.85, criticalHit: 1, power: 0.55,
-    onBeforeMove: nop,
+    flavor: 'The user conjures a vortex of water and envelops the target.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => {
       const status = {...StatusMap.Bound}
       if (inp.caster.heldItemKey === 'bindingband') {
@@ -6127,7 +6297,8 @@ export const Movepool: Movepool = {
     name: 'Wild Charge', type: 'Electric',
     attackKey: 'attack', defenseKey: 'defense',
     power: 1.5, accuracy: 1, criticalHit: 1,
-    onBeforeMove: nop,
+    flavor: 'The user recklessly charges at the target while it\'s charged (get it?). The user also takes some damage.',
+    aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => RECOIL(inp, 4)
   },
   'Will-O-Wisp': {
@@ -6138,7 +6309,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Fire',
-    onBeforeMove: nop,
+    flavor: 'The user conjures mysterious orbs of fire which burn the target.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => Burn(inp, 1),
   },
   'Wing Attack': {
@@ -6147,10 +6319,10 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1,
+    power: 0.8,
     type: 'Flying',
-    onBeforeMove: nop,
-    onAfterMove: nop,
+    flavor: 'The user smacks into the target with its wings.',
+    aoe: 'Single Opponent', contact: true,
   },
   'Wish': {
     name: 'Wish',
@@ -6160,6 +6332,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Normal',
+    flavor: 'The user casts a wish. In a few turns, their wish is granted.',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
       const log = newLog()
@@ -6172,6 +6346,8 @@ export const Movepool: Movepool = {
     name: 'Wonder Room', type: 'Psychic',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: Infinity, criticalHit: 0, power: 0,
+    flavor: 'The user plunges the battlefield into a strange room where defenses are swapped.',
+    aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = newLog()
@@ -6192,7 +6368,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1.5,
     type: 'Grass',
-    onBeforeMove: nop,
+    flavor: 'The user smacks its fists into the target recklessly. The user takes some damage.',
+    aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => RECOIL(inp, 4),
   },
   'Work Up': {
@@ -6203,6 +6380,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Normal',
+    flavor: 'The user prepares to fight next turn. Its attack stats rise.',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (input) => {
       const log = newLog()
@@ -6215,7 +6394,8 @@ export const Movepool: Movepool = {
     name: 'Wrap', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     accuracy: 0.85, criticalHit: 1, power: 0.55,
-    onBeforeMove: nop,
+    flavor: 'The user curls around the target and binds them.',
+    aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => {
       const status = {...StatusMap.Bound}
       if (inp.caster.heldItemKey === 'bindingband') {
@@ -6234,6 +6414,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Normal',
+    flavor: 'The user grabs the target and threatens to pull them apart. This attack does more damage if the target is healthier.',
+    aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({target, move}) => {
       // Move power between 0 -> 1.5
       move.power = 1.5 * (target.currentHp / target.totalHp)
@@ -6245,6 +6427,8 @@ export const Movepool: Movepool = {
     name: 'Yawn', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
+    flavor: 'The user looks drowsy. Their contagious yawn causes the target to also grow tired.',
+    aoe: 'Single Opponent',
     onBeforeMove: noop,
     onAfterMove: ({target}) => {
       return APPLY_TEMP_STATUS(target, StatusMap.Drowsy,
@@ -6257,9 +6441,10 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 1.85,
+    power: 1.4,
     type: 'Electric',
-    onBeforeMove: nop,
+    flavor: 'The user unleashes a devastating burst of power. The target becomes paralyzed.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => Paralyze(inp, 1),
   },
   'Zen Headbutt': {
@@ -6270,7 +6455,8 @@ export const Movepool: Movepool = {
     criticalHit: 1,
     power: 1,
     type: 'Psychic',
-    onBeforeMove: nop,
-    onAfterMove: (inp) => Flinch(inp, 0.25),
+    flavor: 'The user tackles the target in a meditative strike. The target might flinch.',
+    aoe: 'Single Opponent', contact: true,
+    onAfterMove: (inp) => Flinch(inp, 0.2),
   }
 }
