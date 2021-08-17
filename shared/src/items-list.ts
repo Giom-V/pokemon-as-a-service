@@ -1249,7 +1249,7 @@ const ITEMS_BATTLE: ItemList = {
     buy: 0, sell: 2,
     battle: true, daycare: false,
   },
-  dosedrive: {
+  dousedrive: {
     label: 'Douse Drive', category: 'battle',
     description: 'A casette tape for Genesect. It turns Techno Blast into a Water-type move.',
     buy: 0, sell: 2,

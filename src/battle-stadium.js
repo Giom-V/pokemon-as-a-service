@@ -225,7 +225,7 @@ class BattleStadium extends PolymerElement {
     }
 
     this.elPokemon.update(data)
-    this.elPokemon.useFilter(TIERS.Traditional)
+    this.elPokemon.useFilter(TIERS.Traditional.eligible)
     this.elBag.update(data)
     this.elBag.filter('battle')
     this.elPokemon.customListener = () => {
@@ -462,7 +462,7 @@ class BattleStadium extends PolymerElement {
 
     this.$['tiers'].onclick = () => {
       const tier = this.$['tiers'].selected
-      this.elPokemon.useFilter(TIERS[tier])
+      this.elPokemon.useFilter(TIERS[tier].eligible)
       this.set('selectedTier', BATTLE_TIERS[tier])
       this.elPokemon.multiple = this.selectedTier.rules.slots > 1
       this.elBag.multiple = this.selectedTier.rules.slots > 1

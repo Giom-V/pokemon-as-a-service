@@ -80,10 +80,12 @@ function invPrefix(prefix: Prefix) {
 }
 
 function applyReflect(field: Field, prefix: Prefix) {
+  if (!field) return false // This should never happen
   return field.sides[invPrefix(prefix)].reflect
 }
 
 function applyLightScreen(field: Field, prefix: Prefix) {
+  if (!field) return false // This should never happen
   return field.sides[invPrefix(prefix)].lightscreen
 }
 

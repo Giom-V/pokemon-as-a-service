@@ -425,17 +425,23 @@ export interface Log {
 
 /**
  * Creates a new empty log.
+ * TODO: Make this a class?
  * @returns A Log object.
  */
 export const newLog = () => { 
   return {
     msg: [],
-    add: function (msg: string) {
-      this.msg.push(msg)
+    add: function (text?: string) {
+      this.msg?.push(text)
       return this
     },
-    push: function (log: Log) {
-      this.msg.push(...log.msg)
+    push: function (log?: Log) {
+      // AAAHH this function now really should be written better.
+      if (log) {
+        this.msg?.push(...(log?.msg))
+      }
+      // Return log param in cases where Log is of a type that extends Log.
+      if (!log) return this // Handle a weird case
       return log
     }
   }

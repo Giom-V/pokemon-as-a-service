@@ -382,7 +382,7 @@ class MyPokedex extends PolymerElement {
     filteredList.forEach(filteredBadgeNo => {
       const badge = new Badge('')
       badge.id = filteredBadgeNo
-      regionalSet.add(badge)
+      regionalSet.add(badge.toSimple())
     })
     return regionalSet
   }
