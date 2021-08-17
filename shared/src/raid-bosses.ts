@@ -277,13 +277,21 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Deoxys, {form: 'defense', var: 2})
+    species: Pokemon(P.Mewtwo, {var: 1})
   }, {
-    species: Pokemon(P.Entei, {var: 3})
+    species: Pokemon(P.Mew, {var: 1})
   }, {
-    species: Pokemon(P.Raikou, {var: 3})
+    species: Pokemon(P.Lugia, {var: 1})
   }, {
-    species: Pokemon(P.Suicune, {var: 3})
+    species: Pokemon(P.Ho_Oh, {var: 1})
+  }, {
+    species: Pokemon(P.Celebi, {var: 1})
+  }, {
+    species: Pokemon(P.Kyogre, {var: 1})
+  }, {
+    species: Pokemon(P.Groudon, {var: 1})
+  }, {
+    species: Pokemon(P.Rayquaza, {var: 1})
   }],
   /* 6-Star */
   [{

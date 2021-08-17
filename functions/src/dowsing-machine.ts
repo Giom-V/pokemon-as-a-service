@@ -37,9 +37,9 @@ const db = salamander(admin.firestore())
 
 const SHINY_RATE = (hiddenItemsFound: string[]) => {
   if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/256
+    return 3/128
   }
-  return 1/256
+  return 1/128
 }
 
 interface DowseItemDoc {

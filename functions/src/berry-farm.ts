@@ -15,9 +15,9 @@ const FieldValue = admin.firestore.FieldValue;
 
 const SHINY_RATE = (hiddenItemsFound: string[]) => {
   if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/512
+    return 3/256
   }
-  return 1/512
+  return 1/256
 }
 
 interface BerryEntry {
