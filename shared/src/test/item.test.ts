@@ -151,6 +151,7 @@ test('Basic evolutions', t => {
     Pokemon(P.Snorunt, {gender: 'female'}),
     Pokemon(P.Bidoof, {gender: 'female'}),
     P.Cherubi,
+    Pokemon(P.Kirlia, {gender: 'male'}),
   ]
   const hours = 1
   const location = Globe['US-MTV']
@@ -205,6 +206,16 @@ test('Basic evolutions', t => {
   })
   const cherrim = new Badge(unformedCherubiToFormedCherrim.output)
   t.true(['overcast', 'sunshine'].includes(cherrim.form))
+
+  t.deepEqual(useItem({
+    target: Pokemon(P.Kirlia, {gender: 'male'}),
+    item: 'dawnstone',
+    location, currentBadges, hours, items,
+  }), {
+    consumedItem: true,
+    index: 6,
+    output: Pokemon(P.Gallade, {gender: 'male'}),
+  })
 })
 
 test('Form shifts', t => {
