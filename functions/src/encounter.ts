@@ -547,9 +547,12 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location?: Location, format: Encou
   list.push(...addIf(P.Cryogonal, {gate: CATCH_CHARM_DPPT, weather: 'Snow', terrain: 'Grasslands'}, p))
   list.push(...addIf(P.Bouffalant, {gate: CATCH_CHARM_DPPT, terrain: 'Grasslands', region: 'North America'}, p))
   list.push(...addIf(P.Axew, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Cloudy'}, p))
-  // list.push(...addIf(P.Deino, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
+  list.push(...addIf(P.Deino, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
   list.push(...addIf(P.Durant, {gate: CATCH_CHARM_DPPT, terrain: 'Forest', other: p.user.berryGrown >= 32}, p))
   list.push(...addIf(P.Heatmor, {gate: CATCH_CHARM_DPPT, weather: 'Heat Wave', terrain: 'Forest', other: Badge.match(P.Durant, p.user.currentBadges, MATCH_REQS).match}, p))
+  list.push(...addIf(P.Pawniard, {gate: CATCH_CHARM_DPPT, other: p.user.raidRecord[1] >= 4}, p))
+  list.push(...addIf(P.Frillish, {gate: CATCH_CHARM_DPPT, region: 'Pacific Islands', weather: 'Fog'}, p))
+  list.push(...addIf(P.Vullaby, {gate: CATCH_CHARM_DPPT, region: 'Australia / New Zealand', weather: 'Windy', other: lightstone}, p))
 
   return {
     shinyMultipler: 1,
@@ -717,7 +720,11 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location?: Location, format
   list.push(...addIf(P.Ferrothorn, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', other: p.location.magneticField}, p))
   // list.push(...addIf(P.Mienshao, {gate: CATCH_CHARM_DPPT, region: 'Asia', terrain: 'Urban'}, p))
   list.push(...addIf(P.Fraxure, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Cloudy'}, p))
-  // list.push(...addIf(P.Zweilous, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
+  list.push(...addIf(P.Zweilous, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
+  list.push(...addIf(P.Druddigon, {gate: CATCH_CHARM_DPPT, other: p.location.label === 'Manchester'}, p))
+  list.push(...addIf(P.Bisharp, {gate: CATCH_CHARM_DPPT, other: p.user.raidRecord[1] >= 16}, p))
+  list.push(...addIf(P.Jellicent, {gate: CATCH_CHARM_DPPT, region: 'Pacific Islands', weather: 'Fog'}, p))
+  list.push(...addIf(P.Mandibuzz, {gate: CATCH_CHARM_DPPT, region: 'Australia / New Zealand', weather: 'Windy', other: lightstone}, p))
 
   return {
     shinyMultipler: 1,
@@ -760,7 +767,7 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, _, location): Encounter {
   const lightstone = user.items.lightstone > 0
   const hasLandorus = Badge.match(P.Landorus, user.currentBadges, MATCH_REQS).match
   list.push(...addIf(P.Haxorus, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Cloudy'}, p))
-  // list.push(...addIf(P.Hydreigon, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
+  list.push(...addIf(P.Hydreigon, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
   list.push(...addIf(Pokemon(P.Tornadus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', others: [hasLandorus, lightstone]}, p))
   list.push(...addIf(Pokemon(P.Thundurus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', others: [hasLandorus, darkstone]}, p))
 
@@ -1191,6 +1198,18 @@ function ENCOUNTERS_QUICK(user): Encounter {
   }
 }
 
+const ENCOUNTERS_DREAM = (user: Users.Doc, now: Date, location?: Location, format: EncounterParamFormat = 'List') => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Munna, {count: 1}, p))
+  return {
+    list,
+    shinyMultipler: 2,
+    guaranteedItem: nop,
+  }
+}
+
 // repeatball: Don't allow just _any_ Pokémon to be recaught
 const invalidList = [
   ...RELEASE_ULTRA,
@@ -1232,6 +1251,7 @@ export const ENCOUNTERS: EncounterTable = {
   netball: ENCOUNTERS_NET,
   duskball: ENCOUNTERS_DUSK,
   quickball: ENCOUNTERS_QUICK,
+  dreamball: ENCOUNTERS_DREAM,
   repeatball: (user) => {
     const validBadges = user.currentBadges.map(
       x => new Badge(x).toSimple()
@@ -1472,16 +1492,16 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Boldore]: 'hardstone',
   [P.Gigalith]: 'hardstone',
   [P.Audino]: 'sitrus',
-  // [P.Throh]: 'expertbelt',
-  // [P.Sawk]: 'expertbelt',
+  [P.Throh]: 'expertbelt',
+  [P.Sawk]: 'expertbelt',
   // [P.Sewaddle]: 'mentalherb',
   // [P.Swadloon]: 'mentalherb',
   // [P.Leavanny]: 'mentalherb',
   [P.Venipede]: 'poisonbarb',
   [P.Whirlipede]: 'poisonbarb',
   [P.Scolipede]: 'poisonbarb',
-  // [P.Basculin]: 'deepseatooth',
-  // [P.Maractus]: 'miracleseed',
+  [P.Basculin]: 'deepseatooth',
+  [P.Maractus]: 'miracleseed',
   // [P.Dwebble]: 'rarebone',
   // [P.Crustle]: 'rarebone',
   // [P.Scraggy]: 'shedshell',
@@ -1490,17 +1510,17 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Cofagrigus]: 'spelltag',
   [P.Trubbish]: 'blacksludge',
   [P.Garbodor]: 'nugget',
-  // [P.Foongus]: 'bigmushroom',
+  [P.Foongus]: 'bigmushroom',
   // [P.Amoongus]: 'balmmushroom',
-  // [P.Ferroseed]: 'stickybarb',
-  // [P.Ferrothorn]: 'stickybarb',
-  // [P.Cryogonal]: 'nevermeltice',
-  // [P.Stunfisk]: 'softsand',
-  // [P.Druddigon]: 'dragonfang',
+  [P.Ferroseed]: 'stickybarb',
+  [P.Ferrothorn]: 'stickybarb',
+  [P.Cryogonal]: 'nevermeltice',
+  [P.Stunfisk]: 'softsand',
+  [P.Druddigon]: 'dragonfang',
   // [P.Golett]: 'lightclay',
   // [P.Golurk]: 'lightclay',
   [P.Braviary]: ['musclewing', 'geniuswing'],
-  // [P.Mandibuzz]: ['musclewing', 'geniuswing'],
+  [P.Mandibuzz]: ['musclewing', 'geniuswing'],
   // [P.Pancham]: 'mentalherb',
   // [P.Pangoro]: 'mentalherb',
   // [P.Hawlucha]: 'kingsrock',
@@ -1613,15 +1633,15 @@ export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
   [P.Simipour]: 'rindo',
   [P.Blitzle]: 'cheri',
   [P.Zebstrika]: 'cheri',
-  // [P.Roggenrola]: 'everstone',
-  // [P.Boldore]: 'everstone',
-  // [P.Gigalith]: 'everstone',
+  [P.Roggenrola]: 'everstone',
+  [P.Boldore]: 'everstone',
+  [P.Gigalith]: 'everstone',
   [P.Audino]: 'oran',
   [P.Tympole]: 'persim',
   [P.Palpitoad]: 'persim',
   [P.Seismitoad]: 'persim',
-  // [P.Throh]: 'blackbelt',
-  // [P.Sawk]: 'blackbelt',
+  [P.Throh]: 'blackbelt',
+  [P.Sawk]: 'blackbelt',
   [P.Venipede]: 'pecha',
   [P.Whirlipede]: 'pecha',
   [P.Scolipede]: 'pecha',
@@ -1630,11 +1650,11 @@ export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
   [P.Dwebble]: 'hardstone',
   [P.Crustle]: 'hardstone',
   [P.Garbodor]: 'blacksludge',
-  // [P.Minccino]: 'chesto',
-  // [P.Cinccino]: 'chesto',
-  // [P.Emolga]: 'cheri',
-  // [P.Foongus]: 'tinymushroom',
-  // [P.Amoongus]: 'bigmushroom',
+  [P.Minccino]: 'chesto',
+  [P.Cinccino]: 'chesto',
+  [P.Emolga]: 'cheri',
+  [P.Foongus]: 'tinymushroom',
+  [P.Amoonguss]: 'bigmushroom',
   [P.Cubchoo]: 'aspear',
   [P.Beartic]: 'aspear',
   // [P.Volcarona]: 'silverpowder',

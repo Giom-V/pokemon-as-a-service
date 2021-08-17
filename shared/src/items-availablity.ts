@@ -278,6 +278,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       P.Clefairy,
       P.Jigglypuff,
       P.Skitty,
+      P.Munna,
     ],
     pokemon: {
       [P.Nidorina]: {
@@ -295,11 +296,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [P.Skitty]: {
         badge: P.Delcatty,
       },
-      // 'potw-517': {
-      //   badge: 'potw-517',
-      //   name1: 'Munna',
-      //   name2: 'Musharna',
-      // },
+      [P.Munna]: {
+        badge: P.Musharna,
+      },
     },
     usable: () => true,
     consumes: () => true,

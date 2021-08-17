@@ -1,7 +1,7 @@
 import { finalTms, generalTms, PokemonData } from './types'
 
 // 31/156 ~ 20%
-export const unova: PokemonData = {/*
+export const unova: PokemonData = {
   'potw-494': {
     species: 'Victini', type1: 'Psychic', type2: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], release: 'ultraball', shiny: 'FALSE',
@@ -17,7 +17,7 @@ export const unova: PokemonData = {/*
     novelMoves: [[],
       ['V-create'],
     ],
-  },*/
+  },
   'potw-495': {
     species: 'Snivy', type1: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -397,7 +397,7 @@ export const unova: PokemonData = {/*
     novelMoves: [[],
       ['Hydro Pump', 'Hidden Power', 'Nasty Plot'],
     ],
-  },/*
+  },
   'potw-517': {
     species: 'Munna', type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -430,7 +430,7 @@ export const unova: PokemonData = {/*
       'Reflect', 'Light Screen', 'Safeguard', 'Charm', 'Trick Room',
       'Wish',
     ],
-  },*/
+  },
   'potw-519': {
     species: 'Pidove', type1: 'Normal', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1709,7 +1709,7 @@ export const unova: PokemonData = {/*
       'Protect', 'Swagger', 'Defense Curl', 'Poison Powder', 'Sunny Day',
       'Rain Dance', 'Ingrain',
     ]
-  },/*
+  },
   'potw-592': {
     species: 'Frillish', type1: 'Water', type2: 'Ghost', gender: ['male', 'female'],
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1740,7 +1740,7 @@ export const unova: PokemonData = {/*
       'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray',
       'Hail', 'Rain Dance', 'Safeguard', 'Trick Room', 'Mist',
     ]
-  },*/
+  },
   'potw-594': {
     species: 'Alomomola', type1: 'Water',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
@@ -1777,7 +1777,7 @@ export const unova: PokemonData = {/*
   'potw-596': {
     species: 'Galvantula', type1: 'Bug', type2: 'Electric',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
-    eggBase: 'potw-596', eggGroup: ['Bug'],
+    eggBase: 'potw-595', eggGroup: ['Bug'],
     pokedex: `When attacked, they create an electric barrier by spitting out many electrically charged threads.`,
     hp: 70, attack: 77, defense: 60, spAttack: 97, spDefense: 60, speed: 108,
     move: ['Bug Buzz', 'Thunderbolt'],
@@ -2174,7 +2174,7 @@ export const unova: PokemonData = {/*
       'Swagger', 'Swords Dance', 'Bulk Up', 'Calm Mind', 'Sunny Day',
       'Rain Dance', 'Knock Off', 'Reflect', 'Fake Out', 'Work Up',
     ]
-  },/*
+  },
   'potw-621': {
     species: 'Druddigon', type1: 'Dragon',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
@@ -2190,7 +2190,7 @@ export const unova: PokemonData = {/*
       'Secret Power', 'Superpower', 'Protect', 'Swagger', 'Draco Meteor',
       'Sunny Day', 'Rain Dance', 'Hone Claws',
     ]
-  },*/
+  },
   'potw-622': {
     species: 'Golett', type1: 'Ground', type2: 'Ghost',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -2230,7 +2230,7 @@ export const unova: PokemonData = {/*
     novelMoves: [[],
       ['Hammer Arm', 'Iron Defense'],
     ],
-  },/*
+  },
   'potw-624': {
     species: 'Pawniard', type1: 'Dark', type2: 'Steel',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -2261,7 +2261,7 @@ export const unova: PokemonData = {/*
       'Swords Dance', 'Thunder Wave', 'Iron Defense', 'Sandstorm', 'Rain Dance',
       'Knock Off', 'Embargo', 'Rock Polish', 'Hone Claws',
     ]
-  },*/
+  },
   'potw-626': {
     species: 'Bouffalant', type1: 'Normal',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
@@ -2312,7 +2312,7 @@ export const unova: PokemonData = {/*
     novelMoves: [[],
       ['Crush Claw', 'Superpower', 'Work Up'],
     ],
-  },/*
+  },
   'potw-629': {
     species: 'Vullaby', type1: 'Dark', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -2342,7 +2342,7 @@ export const unova: PokemonData = {/*
       'Defog', 'Sunny Day', 'Rain Dance', 'Knock Off', 'Flatter',
       'Nasty Plot', 'Embargo', 'Tailwind',
     ]
-  },*/
+  },
   'potw-631': {
     species: 'Heatmor', type1: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
@@ -2372,7 +2372,7 @@ export const unova: PokemonData = {/*
       'Thunder Wave', 'Iron Defense', 'Agility', 'Sandstorm', 'Screech',
       'Rock Polish', 'Endeavor', 'Hone Claws',
     ]
-  },/*
+  },
   'potw-633': {
     species: 'Deino', type1: 'Dark', type2: 'Dragon',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -2420,7 +2420,7 @@ export const unova: PokemonData = {/*
       'Swagger', 'Thunder Wave', 'Draco Meteor', 'Defog', 'Sunny Day',
       'Rain Dance', 'Reflect', 'Screech', 'Tailwind', 'Work Up',
     ]
-  },
+  },/*
   'potw-636': {
     species: 'Larvesta', type1: 'Bug', type2: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -2549,7 +2549,7 @@ export const unova: PokemonData = {/*
       'Agility', 'Defog', 'Rain Dance', 'Knock Off', 'Nasty Plot',
       'Embargo',
     ]
-  },/*
+  },
   'potw-643': {
     species: 'Reshiram', type1: 'Dragon', type2: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
@@ -2581,7 +2581,7 @@ export const unova: PokemonData = {/*
       'Defog', 'Rain Dance', 'Reflect', 'Light Screen', 'Safeguard',
       'Tailwind', 'Hone Claws',
     ]
-  },*/
+  },
   'potw-645': {
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
@@ -2609,7 +2609,7 @@ export const unova: PokemonData = {/*
       'Superpower', 'Protect', 'Swagger', 'Swords Dance', 'Bulk Up',
       'Calm Mind', 'Defog', 'Sandstorm', 'Knock Off', 'Rock Polish',
     ]
-  },/*
+  },
   // TODO KYUREM
   'potw-646': {
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
@@ -2625,7 +2625,7 @@ export const unova: PokemonData = {/*
       'Draco Meteor', 'Hail', 'Sunny Day', 'Rain Dance', 'Reflect',
       'Light Screen', 'Safeguard', 'Endeavor', 'Hone Claws',
     ]
-  },
+  },/*
   'potw-646-black': {
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',

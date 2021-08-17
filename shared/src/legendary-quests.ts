@@ -63,6 +63,10 @@ export const COBALION = 'ATHOS'
 export const TERRAKION = 'PORTHOS'
 export const VIRIZION = 'ARAMIS'
 export const LANDORUS = 'DJINN'
+export const VICTINI = 'VDAY'
+export const RESHIRAM = 'TRUTH'
+export const ZEKROM = 'IDEALS'
+export const KYUREM = 'DRAGONSHELL'
 
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 
@@ -1120,13 +1124,13 @@ export const captureReshiram: LegendaryQuest = {
     completed: requirePokemon(P.Gothitelle),
     msg: `This Pokémon's gothic mood reminds you of the dragon's demeanor.`
   }, {
-    completed: (r) => false,
+    completed: requirePokemon(P.Mandibuzz),
     msg: `This Pokémon's large bone reminds you of the dragon's hard, white scales.`
   }, {
     completed: requirePokemon(P.Tornadus),
     msg: `This Pokémon blows strong funnels of wind on warm days, much like the dragon.`
   }, {
-    completed: (r) => false,
+    completed: requirePokemon(P.Hydreigon),
     msg: `This Pokemon has three heads, which is a lot. It is smaller than the dragon, but shares similarities too.`
   }, {
     completed: requireItem(['tm-Sludge Wave', 'tm-Steamroller', 'tm-Bulldoze', 'tm-Frost Breath']),
@@ -1161,6 +1165,7 @@ export const captureZekrom: LegendaryQuest = {
     msg: `Gym Leaders will help you investigate the dragon's rebirth. You see Lenora, Elesa, Skyla, and Iris standing by.`
   }]
 }
+
 export const captureKyurem: LegendaryQuest = {
   hints: [{
     completed: (r) => false,
@@ -1169,8 +1174,7 @@ export const captureKyurem: LegendaryQuest = {
     completed: requirePokemon(P.Chandelure),
     msg: 'You meet Shauntal. She has a spooky Chandelure.'
   }, {
-    // completed: requirePokemon(P.Bisharp)
-    completed: (r) => false,
+    completed: requirePokemon(P.Bisharp),
     msg: 'You meet Grimsley. He has a disciplined Bisharp.'
   }, {
     completed: requirePokemon(P.Gothitelle),

@@ -414,7 +414,43 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['Something wicked this way blows.'],
   encounter: Pokemon(P.Landorus, {form: 'incarnate'}),
   recyclable: true,
-}]
+}, {
+  docId: L.VICTINI,
+  quest: L.captureVictini,
+  badge: 'victini',
+  title: 'Achievement of Liberty',
+  gate: CATCH_CHARM_DPPT,
+  hint: ['There is a contest to obtain a Liberty Pass.'],
+  encounter: P.Victini,
+  recyclable: true,
+}, {
+  docId: L.RESHIRAM,
+  quest: L.captureReshiram,
+  badge: 'reshiram',
+  title: 'The Pursuit of Truth',
+  gate: CATCH_CHARM_DPPT,
+  hint: ['There is a whisper in the wind. It causes you to sweat.'],
+  encounter: P.Reshiram,
+  recyclable: true,
+}, {
+  docId: L.ZEKROM,
+  quest: L.captureZekrom,
+  badge: 'zekrom',
+  title: 'The Pursuit of Ideals',
+  gate: CATCH_CHARM_DPPT,
+  hint: ['There is a whisper in the wind. The hairs on your body stand on end.'],
+  encounter: P.Zekrom,
+  recyclable: true,
+}, /*{
+  docId: L.KYUREM,
+  quest: L.captureKyurem,
+  badge: 'kyurem',
+  title: 'The Dragon Shell',
+  gate: CATCH_CHARM_DPPT,
+  hint: ['There is a whisper in the wind. It causes you to shiver.'],
+  encounter: P.Kyurem,
+  recyclable: true,
+} */]
 
 const CATCH_QUESTS: PokedexQuest[] = [{
   docId: CATCH_CHARM_RBY,
@@ -457,13 +493,13 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() <= 7 && // July (6/7)
+  return legendaryDate.getUTCMonth() === 7 && // July (6/7)
     legendaryDate.getUTCDate() === 7 // July 7th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable'
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'shinyKyogre',
   badge: 'potw-382-shiny',
   boss: Pokemon(P.Kyogre, {shiny: true, var: 1}),
