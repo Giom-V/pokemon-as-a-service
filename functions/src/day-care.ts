@@ -13,6 +13,7 @@ import { UserDoc, Users } from './db-types';
 import { MoveId } from './shared/type-move';
 import { hasItem, hasPokemon } from './users.utils';
 import { ItemResponse, getEggBase, canBeShiny, generateEgg, mantykeMethod, compatibleEggGroup, daycareItems } from './day-care.utils';
+import {babyProduced} from './shared/breeding-club'
 
 const db = admin.firestore()
 
@@ -606,7 +607,11 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   }
 
   return {
-    debug: {specials, ...(isPrivate ? {motherSpecials} : undefined)},
+    debug: {
+      specials,
+      ...(isPrivate ? {motherSpecials} : undefined),
+      babyProduced,
+    },
     debugId: daycareId.id,
     egg,
     evolved: performEvolution,
