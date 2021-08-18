@@ -224,7 +224,7 @@ class MyPokedex extends PolymerElement {
         this.$[`count-${key}`].innerText += ' 🎉'
       }
       for (const badge of regionSet) {
-        this.unlockPokedexEntry(key, badge.toSimple())
+        this.unlockPokedexEntry(key, badge)
       }
     }
   }
