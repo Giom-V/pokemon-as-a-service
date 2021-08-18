@@ -47,6 +47,8 @@ body.dark {
   --type-dark: #BDBDBD;
   --type-psychic: #E040FB;
   --type-ghost: #9575CD;
+  --type-dragon: #7986CB;
+  --type-ground: #8D6E63;
 }
 
 body.dark a:visited {
