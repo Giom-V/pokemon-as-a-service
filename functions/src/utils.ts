@@ -1,8 +1,12 @@
 import * as Pkmn from './shared/pokemon'
 
 export const getPokemonDetails = (key: string) => {
-  const {species, pokedex} = Pkmn.get(key)
-  return {species, pokedex}
+  const pkmn = Pkmn.get(key)
+  if (pkmn) {
+    const {species, pokedex} = pkmn
+    return {species, pokedex}
+  }
+  throw new Error(`Pkmn ${key} does not exist`)
 }
 
 export const middleware = (res) => {

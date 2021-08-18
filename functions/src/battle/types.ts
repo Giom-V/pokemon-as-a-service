@@ -49,7 +49,7 @@ export const statBuff = (counter: number) => {
     4: 3,
     5: 3.5,
     6: 4,
-  }[counter]
+  }[counter] || 1
 }
 
 export type Stat = 'attack' | 'defense' | 'spAttack' | 'spDefense' | 'speed'
@@ -294,11 +294,11 @@ export interface Status {
 export interface Ability {
   name: string
   turn: number
-  onBattleStart: (caster: Pokemon, target: Pokemon) => Log
-  onMoveUsed:    (caster: Pokemon, move: Move<MoveId>) => Log
-  onMoveHit:     (caster: Pokemon, target: Pokemon, move: Move<MoveId>) => Log
-  onTurnEnd:     (caster: Pokemon) => Log
-  onItemUsed:    (caster: Pokemon, item: Item) => Log
+  onBattleStart?: (caster: Pokemon, target: Pokemon) => Log
+  onMoveUsed?:    (caster: Pokemon, move: Move<MoveId>) => Log
+  onMoveHit?:     (caster: Pokemon, target: Pokemon, move: Move<MoveId>) => Log
+  onTurnEnd?:     (caster: Pokemon) => Log
+  onItemUsed?:    (caster: Pokemon, item: Item) => Log
 }
 
 /**
@@ -431,17 +431,17 @@ export interface Log {
 export const newLog = () => { 
   return {
     msg: [],
-    add: function (text?: string) {
+    add: function (text?: string): Log {
       this.msg?.push(text)
-      return this
+      return this as Log
     },
-    push: function (log?: Log) {
+    push: function (log?: Log): Log {
       // AAAHH this function now really should be written better.
       if (log) {
         this.msg?.push(...(log?.msg))
       }
       // Return log param in cases where Log is of a type that extends Log.
-      if (!log) return this // Handle a weird case
+      if (!log) return this as Log // Handle a weird case
       return log
     }
   }

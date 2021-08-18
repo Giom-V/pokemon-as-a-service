@@ -31,7 +31,7 @@ import { getLocation } from './location'
 import { Location } from './shared/locations-list'
 import { Questions } from './shared/radio-quiz'
 import { salamander, SalamanderSnapshot, SalamanderTxn } from './salamander'
-import { DowsingHiddenItem, Users } from './db-types'
+import { DowsingHiddenItem, EggDoc, Users } from './db-types'
 
 const db = salamander(admin.firestore())
 
@@ -61,7 +61,7 @@ interface DowseEggDoc {
 }
 
 exports.dowse = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const hiddenItem = data.hiddenId.replace('?', '')
   console.info(`Hidden Id ${hiddenItem} for ${userId}`)
 
@@ -70,7 +70,7 @@ exports.dowse = functions.https.onCall(async (data, context) => {
     // We can short-circuit the lookup
     const dowse: DowsePokemonDoc = {
       active: true,
-      encounter: isLegendaryQuest[0].encounter,
+      encounter: isLegendaryQuest[0].encounter!,
       noShare: false,
     }
     console.log('Short circuit', isLegendaryQuest[0].encounter)
@@ -122,7 +122,7 @@ const foundItem = async (userId: string, data: DowseItemDoc, hiddenItem: string)
         'There was something here before, but you have picked it up.');
     } else {
       hiddenItemsFound.push(hiddenItem);
-      items[item] = !items[item] ? 1 : items[item] + 1;
+      items[item] = !items[item] ? 1 : items[item]! + 1;
       t.update<Users.Doc>(userRef, {
         hiddenItemsFound,
         items
@@ -155,7 +155,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
       egg = badge.toString()
     }
   
-    let eggs = []
+    let eggs: EggDoc[] = []
     if (user.data().eggs && Array.isArray(user.data().eggs)) {
       eggs = user.data().eggs
     }
@@ -165,7 +165,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
         'There is a Pokémon nest here. The nest is now empty.');
     }
     eggs.push({
-      laid: new Date().getTime() / 1000, // Can't use timestamps in arrays?
+      laid: Date.now() / 1000, // Can't use timestamps in arrays?
       species: egg
     });
     hiddenItemsFound.push(hiddenItem);
@@ -230,16 +230,16 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       hiddenItemsFound,
       battleStadiumRecord,
       id: hiddenItem,
-      researchCompleted,
+      researchCompleted: researchCompleted!,
       raidRecord,
-      berryGrown,
+      berryGrown: berryGrown!,
       totalTrades: (trainersTraded || 0) + (gtsTraded || 0),
     }
 
     // Conditional capture
     const isLegendaryQuest = Q.LEGENDARY_ITEM_QUESTS.find(q => q.docId === hiddenItem)
     if (isLegendaryQuest) {
-      const {hints} = isLegendaryQuest.quest
+      const {hints} = isLegendaryQuest.quest!
       for (const hint of hints) {
         const hintCompleted = await hint.completed(questArgs)
         if (!hintCompleted) {
@@ -457,16 +457,16 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
       hiddenItemsFound,
       battleStadiumRecord,
       id: hiddenItem,
-      researchCompleted,
+      researchCompleted: researchCompleted!,
       raidRecord,
-      berryGrown,
+      berryGrown: berryGrown!,
       totalTrades: (trainersTraded || 0) + (gtsTraded || 0),
     }
 
     // Conditional capture
     const isQuest = Q.KEY_ITEM_QUESTS.find(q => q.docId === hiddenItem)
     if (isQuest) {
-      const {hints} = isQuest.quest
+      const {hints} = isQuest.quest!
       for (const hint of hints) {
         const hintCompleted = await hint.completed(questArgs)
         if (!hintCompleted) {
@@ -514,7 +514,7 @@ function captureMagnetTrainPass(quest: PokemonQuestArgs, items: Users.Items): Op
   }
   const {itemGift} = magnetTrainIds()[id] as {itemGift: ItemId}
   if (items[itemGift]) {
-    items[itemGift]++
+    items[itemGift]!++
   } else {
     items[itemGift] = 1
   }
@@ -592,9 +592,9 @@ async function runHaircutShop(t: SalamanderTxn,
 
 async function runRadioQuiz(hiddenItem: string, items: Users.Items) {
   let question;
-  if (!('darkstone' in items) || items.darkstone < 1) {
+  if (!('darkstone' in items) || items.darkstone! < 1) {
     question = Questions.filter(q => q.id === 'gen5.philosophy')[0]
-  } else if (!('lightstone' in items) || items.lightstone < 1) {
+  } else if (!('lightstone' in items) || items.lightstone! < 1) {
     question = Questions.filter(q => q.id === 'gen5.philosophy')[0]
   } else {
     const radioQuestions = Object.keys(Questions)
@@ -616,7 +616,7 @@ interface QuestDonateParams {
 }
 
 exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {donations, anonymous} = data
   if (!Number.isInteger(donations) || donations <= 0) {
     throw new functions.https.HttpsError('invalid-argument', 'Do not do this please')
@@ -631,7 +631,7 @@ exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, co
     const globalDoc = await t.get<any>(db.collection('test').doc('global')._raw)
     const user = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     let current = 0
-    let list = []
+    let list: string[] = []
     if (!globalDoc.exists) {
       await t.set<any>(globalDoc.ref, {
         [dbKey]: 0,
@@ -642,7 +642,7 @@ exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, co
       list = globalDoc.data()[leaderboard]
     }
     const {ldap, items} = user.data()
-    if (items.pokeball < donations) {
+    if (items.pokeball! < donations) {
       throw new functions.https.HttpsError('invalid-argument', 'You are donating too much')
     }
     const total = quest.count
@@ -652,7 +652,7 @@ exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, co
     if (donations > 0) {
       // Only update DB if there is something to update
       const toDonate = Math.min(total - current, donations)
-      items.pokeball -= toDonate
+      items.pokeball! -= toDonate
       current += toDonate
       t.update(globalDoc.ref, {[dbKey]: current})
       if (!list) {

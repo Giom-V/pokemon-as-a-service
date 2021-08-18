@@ -450,7 +450,7 @@ export const Inventory: Inventory = {
     onTargetMove: (caster, target, move, _) => {
       const log = newLog()
       if (move.attackKey === 'attack') {
-        log.add(`${target.species}'s ${target.heldItem.name} activated`)
+        log.add(`${target.species}'s ${target.heldItem!.name} activated`)
         log.add(`${caster.species} took damage`)
         if (getCondition(caster, 'Raid')) {
           log.push(logDamage(caster, caster.totalHp/32))
@@ -471,7 +471,7 @@ export const Inventory: Inventory = {
     onTargetMove: (caster, target, move, _) => {
       const log = newLog()
       if (move.attackKey === 'spAttack') {
-        log.add(`${target.species}'s ${target.heldItem.name} activated`)
+        log.add(`${target.species}'s ${target.heldItem!.name} activated`)
         log.add(`${caster.species} took damage`)
         if (getCondition(caster, 'Raid')) {
           log.push(logDamage(caster, caster.totalHp/32))
@@ -1425,8 +1425,8 @@ export const Inventory: Inventory = {
       caster.heldItemTotallyConsumed = true
       // Heals (up to) 12.5% at end of first turn
       return newLog()
-        .add(`${caster.species} ate a feather. It's health improved.`)
-        .push(logHeal(caster, caster.totalHp / 8))
+        .add!(`${caster.species} ate a feather. It's health improved.`)
+        .push!(logHeal(caster, caster.totalHp / 8))
     },
   },
   musclewing: {
@@ -1506,12 +1506,13 @@ export const Inventory: Inventory = {
     onTargetMove: nop,
     onTurnEnd: nop,
     onAfterTargetMove: (caster, _, move) => {
-      if (caster.heldItemConsumed) return
-      if (move.type !== 'Water') return
+      const log = newLog()
+      if (caster.heldItemConsumed) return log
+      if (move.type !== 'Water') return log
       caster.statBuffs.spAttack++
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
-      return newLog()
+      return log
         .add(`${caster.species}'s bulb took the attack. Their special attack rose.`)
     }
   },
@@ -1522,12 +1523,13 @@ export const Inventory: Inventory = {
     onTargetMove: nop,
     onTurnEnd: nop,
     onAfterTargetMove: (caster, _, move) => {
-      if (caster.heldItemConsumed) return
-      if (move.type !== 'Electric') return
+      const log = newLog()
+      if (caster.heldItemConsumed) return log
+      if (move.type !== 'Electric') return log
       caster.statBuffs.attack++
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
-      return newLog()
+      return log
         .add(`${caster.species}'s battery took the attack. Their attack rose.`)
     }
   },

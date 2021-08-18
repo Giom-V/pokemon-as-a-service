@@ -619,7 +619,7 @@ export const captureSpiritomb: LegendaryQuest = {
     completed: (r) => r.currentBadges.length >= 108,
     msg: 'An eerie voice seeks 108 souls.'
   }, {
-    completed: (r) => Object.values(r.items).reduce((prev, curr) => prev + (curr || 0)) >= 108,
+    completed: (r) => Object.values(r.items).reduce((prev, curr) => prev! + (curr || 0))! >= 108,
     msg: 'An eerie voice seeks 108 things.'
   }, {
     completed: (r) => r.battleStadiumRecord[1] >= 108,

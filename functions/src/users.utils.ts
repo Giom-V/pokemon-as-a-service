@@ -10,7 +10,11 @@ export const hasItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
   if (!user.items.hasOwnProperty(item)) {
     return false
   }
-  if (isNaN(user.items[item]) || user.items[item] < count) {
+  const itemValue = user.items[item]
+  if (!itemValue) {
+    return false
+  }
+  if (isNaN(itemValue) || itemValue < count) {
     return false
   }
   return true
@@ -33,7 +37,7 @@ export const hasPokemon = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
 
 export const awardItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
   if (hasItem(user, item)) {
-    user.items[item] += count
+    user.items[item]! += count
   } else {
     user.items[item] = count
   }
@@ -43,7 +47,10 @@ export const calculateNetWorth = (user: Users.Doc) => {
   const {items} = user
   let netWorth = 0
   for (const [item, count] of Object.entries(items)) {
-    if (ITEMS[item] && !isNaN(count)) {
+    if (!count) {
+      console.warn(`${item} has no user value`)
+    }
+    if (ITEMS[item] && !isNaN(count!)) {
       const itemEntry = ITEMS[item]
       netWorth += itemEntry.sell * (count as number)
     } else {

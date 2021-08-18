@@ -42,7 +42,7 @@ test('Berry yield makes sense', t => {
 })
 
 test('isEmptyPlot', t => {
-  const berryPlots: BerryPlot[] = [
+  const berryPlots: (BerryPlot | undefined)[] = [
     undefined,
     {oran: 123},
     {},
@@ -57,12 +57,12 @@ test('isEmptyPlot', t => {
 })
 
 test('randomVariant', t => {
-  t.is(F.randomVariant(Pkmn.get('potw-638')), undefined)
-  t.true(F.randomVariant(Pkmn.get('potw-001')) > 0) // Bulbasaur
+  t.is(F.randomVariant(Pkmn.get('potw-638')!), undefined)
+  t.true(F.randomVariant(Pkmn.get('potw-001')!)! > 0) // Bulbasaur
 })
 
 test('fertilizerVariant', t => {
-  const realBulbasaur = F.getFertilizerPokemon('miracleseed')
+  const realBulbasaur = F.getFertilizerPokemon('miracleseed')!
   t.is(realBulbasaur.id, 1)
 
   const nothing = F.getFertilizerPokemon('adamantorb')

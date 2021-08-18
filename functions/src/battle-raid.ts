@@ -48,9 +48,9 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
     return randomItem(filterBosses) as RaidBoss
   })()
   const badge = Badge.toBadge(simpleBoss.species)
-  if (Pkmn.get(simpleBoss.species).gender) {
+  if (Pkmn.get(simpleBoss.species)!.gender) {
     // Give them a random gender if possible
-    badge.gender = randomItem(Pkmn.get(simpleBoss.species).gender)
+    badge.gender = randomItem(Pkmn.get(simpleBoss.species)!.gender!)
   }
   return {
     species: Badge.toString(badge)
@@ -82,7 +82,7 @@ const EXPIRED = 3
 const NEARLY_COMPLETED = 4 // Before submitting full results
 
 exports.raid_create = functions.https.onCall(async (data, context) => {
-  const host = context.auth.uid
+  const host = context.auth!.uid
   const {rating} = data
 
   if (!Number.isInteger(rating)) {
@@ -135,12 +135,12 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     items: hostData.items,
     location,
     raidRecord: hostData.raidRecord,
-    researchCompleted: hostData.researchCompleted,
+    researchCompleted: hostData.researchCompleted!,
     userJoinedDate: userJoin,
-    berryGrown: hostData.berryGrown,
-    totalTrades: hostData.trainersTraded + hostData.gtsTraded,
+    berryGrown: hostData.berryGrown!,
+    totalTrades: hostData.trainersTraded! + hostData.gtsTraded!,
   }
-  if (raidBattleSettings[rating].eligible && !raidBattleSettings[rating].eligible(questArgs)) {
+  if (raidBattleSettings[rating].eligible && !raidBattleSettings[rating].eligible!(questArgs)) {
     throw new functions.https.HttpsError('failed-precondition',
       `You are ineligible to create a ${rating}-star raid`)
   }
@@ -220,7 +220,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
           `You've been raiding far too much. Try again later: ${minMinutes} minutes difference.`)
       }
       // Wishing piece deduction behavior
-      items.wishingpiece -= wishes
+      items.wishingpiece! -= wishes
     }
     const lastRaidDate = Date.now()
     await transaction.update(ref, {items, lastRaidDate})
@@ -244,7 +244,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
 })
 
 exports.raid_publicize = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {raidId} = data
   const doc = await db.collection('raids').doc(raidId).get()
   const raid = doc.data() as DbRaid
@@ -291,7 +291,7 @@ interface RaidWishParams {
   wishForBoss?: BadgeId
 }
 exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {raidId, wishForBoss} = data
   const raidRef = db.collection('raids').doc(raidId)
   const ref = db.collection('users').doc(userId)
@@ -337,7 +337,7 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
     }
 
     if (!willPity) {
-      const {items} = user.data()
+      const {items} = user.data()!
       if (items.wishingpiece && items.wishingpiece > 0) {
         items.wishingpiece--
       } else {
@@ -371,10 +371,10 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
       items: hostData.items,
       location,
       raidRecord: hostData.raidRecord,
-      researchCompleted: hostData.researchCompleted,
+      researchCompleted: hostData.researchCompleted!,
       userJoinedDate: userJoin,
-      berryGrown: hostData.berryGrown,
-      totalTrades: hostData.trainersTraded + hostData.gtsTraded,
+      berryGrown: hostData.berryGrown!,
+      totalTrades: hostData.trainersTraded! + hostData.gtsTraded!,
     }
 
     const newboss = (() => {
@@ -384,14 +384,14 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
       while (nextBoss.species === boss) {
         // We may pity the player and let them pick.
         // The UI to do this may come later.
-        nextBoss = getRaidBoss(raid.rating, location, user.data().hiddenItemsFound, questArgs, willPity ? wishForBoss : undefined)
+        nextBoss = getRaidBoss(raid.rating, location, user.data()!.hiddenItemsFound, questArgs, willPity ? wishForBoss : undefined)
       }
       return nextBoss
     })()
 
     // Nobody is ready for this
-    Object.keys(raid.players).forEach(key => {
-      raid.players[key].ready = false
+    Object.keys(raid.players!).forEach(key => {
+      raid.players![key].ready = false
     })
 
     // Update raid
@@ -404,14 +404,14 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
 
     // Update active raids
     const {raidActive} = hostData
-    if (!raidActive[raidId]) {
-      raidActive[raidId] = {
+    if (!raidActive![raidId]) {
+      raidActive![raidId] = {
         boss: boss as P.BadgeId,
         rating: raid.rating,
         reason: 'Created raid'
       }
     }
-    raidActive[raidId].boss = newboss.species as P.BadgeId
+    raidActive![raidId].boss = newboss.species as P.BadgeId
     await transaction.update(ref, { raidActive })
 
     return {
@@ -462,7 +462,7 @@ async function closeRaid(raidId) {
 }
 
 exports.raid_select = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {item, raidId} = data
   let {species, ready} = data
   if (ready === undefined) {
@@ -513,9 +513,9 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       items: user.items,
       location,
       raidRecord: user.raidRecord,
-      researchCompleted: user.researchCompleted,
+      researchCompleted: user.researchCompleted!,
       userJoinedDate: userJoin,
-      berryGrown: user.berryGrown,
+      berryGrown: user.berryGrown!,
     }
     let conditionalErr = ''
     const {hints} = conditionalBosses[raid.boss]
@@ -533,7 +533,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
   }
 
   const raidPrice = raidBattleSettings[raid.rating].cost
-  if (species === 'null' && raid.players[userId]) {
+  if (species === 'null' && raid.players![userId]) {
     if (userId !== raid.host) {
       // Return raid passes if you are not hosting
       await db.runTransaction(async transaction => {
@@ -547,10 +547,10 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
         }
 
         // Leave room
-        delete raid.players[userId]
-        const playerList = Object.keys(raid.players)
+        delete raid.players![userId]
+        const playerList = Object.keys(raid.players!)
 
-        const {items} = userDoc.data()
+        const {items} = userDoc.data()!
         if (items.raidpass) {
           items.raidpass += raidPrice
         } else {
@@ -575,9 +575,9 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       `Precheck: The raid cannot handle any more players`)
   }
 
-  if (userId !== raid.host && !(userId in raid.players)) {
+  if (userId !== raid.host && !(userId in raid.players!)) {
     const {items} = user
-    if ('raidpass' in items && items.raidpass < raidPrice) {
+    if ('raidpass' in items && items.raidpass! < raidPrice) {
       throw new functions.https.HttpsError('failed-precondition',
         `Precheck - You do not have the necessary ${raidPrice} number of raid passes`)
     }
@@ -597,7 +597,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       const raid = raidDoc.data() as DbRaid
 
       // Check room size in transaction
-      const playerList = Object.keys(raid.players)
+      const playerList = Object.keys(raid.players!)
       raid.playerList = playerList
 
       if (violatesRoomSize(raid, userId)) {
@@ -656,13 +656,13 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
         }
       })()
 
-      if (userId !== raid.host && !(userId in raid.players)) {
+      if (userId !== raid.host && !(userId in raid.players!)) {
         if (!hasItem(user, 'raidpass')) {
           // This player has not even conceived of raid passes yet
           // Allow them to participate with backwards compat
           items['raidpass'] = 5 - raidPrice // Give them some to start with
-        } else if (items.raidpass >= raidPrice) {
-          items.raidpass -= raidPrice
+        } else if (items.raidpass! >= raidPrice) {
+          items.raidpass! -= raidPrice
         } else {
           throw new functions.https.HttpsError('failed-precondition',
             `You do not have the necessary ${raidPrice} number of raid passes`)
@@ -671,12 +671,12 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
 
       // Join the room!
       if (item) {
-        raid.players[userId] = {
+        raid.players![userId] = {
           species: speciesToJoin,
           item, ready, ldap,
         }
       } else {
-        raid.players[userId] = {
+        raid.players![userId] = {
           species: speciesToJoin,
           ready, ldap,
         }
@@ -695,7 +695,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       await transaction.update(userDoc.ref, {items, raidActive})
       await transaction.update(raidDoc.ref, {
         'players': raid.players,
-        playerList: Object.keys(raid.players),
+        playerList: Object.keys(raid.players!),
         timestampLastUpdated: FieldValue.serverTimestamp()
       })
     })
@@ -704,7 +704,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       `Too many people are doing this right now. Please give it a second: ${e}`)
   }
 
-  return raid.players[userId]
+  return raid.players![userId]
 })
 
 function buffRaidBoss(opponentPokemon, rating) {
@@ -749,7 +749,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
 
   const data = {...Pkmn.get(opponent)} as PokemonDoc
   const opponentPokemon: Pokemon = {
-    ...Pkmn.get(opponent),
+    ...Pkmn.get(opponent)!,
     badge: opponent,
     fainted: false,
     totalHp: (data.hp || 50) * 4,
@@ -808,7 +808,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     }
     let {raidRecord} = user
     // Get prizes
-    const amuletMult = raid.players[userId].item === 'amuletcoin' ? 2 : 1
+    const amuletMult = raid.players![userId].item === 'amuletcoin' ? 2 : 1
     const netWorth = calculateNetWorth(user as Users.Doc)
     const netMult = (() => {
       if (netWorth < 100) return 3
@@ -848,7 +848,7 @@ const raidStartRuntime = {
   timeoutSeconds: 120,
 } as RuntimeOptions
 exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {raidId, override} = data
   const doc = await db.collection('raids').doc(raidId).get()
   const raid = doc.data() as DbRaid
@@ -898,14 +898,14 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       'Players are still preparing. Give them a second.')
   }
 
-  Object.values(raid.players).forEach(player => {
+  Object.values(raid.players!).forEach(player => {
     if (!player.ready && !override) {
       throw new functions.https.HttpsError('failed-precondition',
         'Not everyone is ready yet. Do you want to start anyway?')
     }
   })
 
-  if (Object.values(raid.players).length === 0) {
+  if (Object.values(raid.players!).length === 0) {
     throw new functions.https.HttpsError('not-found',
       'You cannot start a raid without any Pokémon!')
   }
@@ -931,21 +931,21 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
 
   /// Look at battle-frontier-2.ts
   const players = [
-    ...Object.keys(raid.players).sort()
-      .filter(key => raid.players[key].tank)
-      .map(key => raid.players[key].species),
-    ...Object.keys(raid.players).sort()
-      .filter(key => !raid.players[key].tank)
-      .map(key => raid.players[key].species),
+    ...Object.keys(raid.players!).sort()
+      .filter(key => raid.players![key].tank)
+      .map(key => raid.players![key].species),
+    ...Object.keys(raid.players!).sort()
+      .filter(key => !raid.players![key].tank)
+      .map(key => raid.players![key].species),
   ]
 
-  const playerItems = [
-    ...Object.keys(raid.players).sort()
-      .filter(key => raid.players[key].tank)
-      .map(key => raid.players[key].item),
-    ...Object.keys(raid.players).sort()
-      .filter(key => !raid.players[key].tank)
-      .map(key => raid.players[key].item),
+  const playerItems: string[] = [
+    ...Object.keys(raid.players!).sort()
+      .filter(key => raid.players![key].tank)
+      .map(key => raid.players![key].item!),
+    ...Object.keys(raid.players!).sort()
+      .filter(key => !raid.players![key].tank)
+      .map(key => raid.players![key].item!),
   ]
 
   // Run the battle
@@ -991,13 +991,13 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
 
   // Consume items
   const playerIds = [
-    ...Object.keys(raid.players).sort()
-      .filter(key => raid.players[key].tank),
-    ...Object.keys(raid.players).sort()
-      .filter(key => !raid.players[key].tank),
+    ...Object.keys(raid.players!).sort()
+      .filter(key => raid.players![key].tank),
+    ...Object.keys(raid.players!).sort()
+      .filter(key => !raid.players![key].tank),
   ]
   // If this runs multiple times we can lose too many items
-  const itemConsumePromises = []
+  const itemConsumePromises: any[] = []
   if (result.playerHeldItemsConsumed.length) {
     // Remove these items from the player's bag
     playerIds.forEach((userId, i) => {
@@ -1081,7 +1081,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
   }
 
   const prizesMap = {}
-  const claimUsers = []
+  const claimUsers: string[] = []
   console.log('Raid result:', result.result)
   if (result.result === 1) {
     // Award Prizes
@@ -1135,7 +1135,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
 })
 
 exports.raid_claim = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {raidId} = data
   const prizes = await db.runTransaction(async transaction => {
     const raidDoc = await transaction.get(db.collection('raids').doc(raidId))
@@ -1144,15 +1144,15 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('not-found',
         'You cannot claim prizes')
     }
-    if (!prizes[userId]) {
+    if (!prizes![userId]) {
       throw new functions.https.HttpsError('failed-precondition',
         'Prize cannot be allocated')
     }
-    if (!prizes[userId][0].includes('Prize allocation failed')) {
+    if (!prizes![userId][0].includes('Prize allocation failed')) {
       throw new functions.https.HttpsError('failed-precondition',
         'Prize already allocated')
     }
-    const prizesToAllocate = prizes[userId].slice(1)
+    const prizesToAllocate = prizes![userId].slice(1)
 
     const userRef = await transaction.get(db.collection('users').doc(userId))
     if (!userRef.exists) return Promise.resolve()
@@ -1200,7 +1200,7 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
 })
 
 exports.raid_tank = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {raidId, playerId, isTank} = data
   const doc = await db.collection('raids').doc(raidId).get()
   const raid = doc.data() as DbRaid
@@ -1231,9 +1231,9 @@ exports.raid_tank = functions.https.onCall(async (data, context) => {
  * @deprecated
  */
 exports.raid_list = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   // Do a list query with the smallest number of document reads
-  const raids = []
+  const raids: any[] = []
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as Users.Doc
   const {raidActive} = user
@@ -1365,7 +1365,7 @@ export const getAdventureLog = async (userId: string) => {
 }
 
 exports.raid_history = functions.https.onCall(async (_, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const raids = await getAdventureLog(userId)
   const raidsWon = raids.history.filter(raid => raid.result === 1).length
   const raidsLost = raids.history.filter(raid => raid.result === 2).length
@@ -1402,7 +1402,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
         const doc = await transaction.get(db.collection('users').doc(userId))
         const {items} = doc.data() as UserDoc
         const raidPrice = raidBattleSettings[raid.rating].cost
-        items.raidpass += raidPrice
+        items.raidpass! += raidPrice
         await transaction.update(doc.ref, {items})
       })
     }))
@@ -1443,12 +1443,12 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
 
   const publicRaids = await db.collection('raids').doc('_public').get()
   const {list} = publicRaids.data() as {list: any[]}
-  const staleRaids = []
+  const staleRaids: string[] = []
   const listedRaids = list.map(raid => db.collection('raids').doc(raid.id).get())
   const raidDocs = await Promise.all(listedRaids)
   raidDocs.forEach(raidDoc => {
     if (!raidDoc.data()) {
-      staleRaids.push(raidDoc.id)
+      staleRaids.push(raidDoc!.id)
       return // Broken raid
     }
     const {timestamp, state} = raidDoc.data() as DbRaid
@@ -1496,13 +1496,13 @@ interface RaidActiveClearParams {
  * Function that clears the 'raidActive' field of the UserDoc.
  */
 export const raid_active_clear = functions.https.onCall(async (data: RaidActiveClearParams, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {id} = data || {}
   if (id) {
     await db.runTransaction(async t => {
       const userRef = db.collection('users').doc(userId)
       const userDoc = await t.get(userRef)
-      const {raidActive} = userDoc.data()
+      const {raidActive} = userDoc.data()!
       delete raidActive[id]
       t.update(userRef, {
         raidActive,

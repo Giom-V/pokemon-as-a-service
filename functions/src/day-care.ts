@@ -80,7 +80,7 @@ const COOLDOWN_MS = 1000 * 60 * 60 * 1 // 1 Hour
  * @deprecated Use generateEgg
  */
 export function updateEggBadge(mother: P.BadgeId, child: P.BadgeId, badge: IBadge): void {
-  const {forms, syncableForms} = Pkmn.get(child)
+  const {forms, syncableForms} = Pkmn.get(child)!
   if (forms) {
     // For Pokémon like Shellos, their bred form is based on parent (if valid)
     const motherBadge = Badge.toBadge(mother)
@@ -121,7 +121,7 @@ export async function getDayCareHistory(userId) {
     .collection('adventureLog').doc('dayCare').get()
 
   if (userCollection.exists) {
-    return { daycare: userCollection.data().daycare }
+    return { daycare: userCollection.data()!.daycare }
   }
 
   const daycareCollection = await db.collection('dayCare')
@@ -145,7 +145,7 @@ interface DaycareParams {
 }
 
 exports.daycare = functions.https.onCall(async (data: DaycareParams, context) => {
-  const userId = context.auth.uid;
+  const userId = context.auth!.uid;
   if (!data) {
     throw new functions.https.HttpsError('not-found',
       'No data was provided')
@@ -230,16 +230,16 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     }
   }
 
-  const mother = Pkmn.get(motherSpeciesId)
-  const father = Pkmn.get(speciesId)
+  const mother = Pkmn.get(motherSpeciesId)!
+  const father = Pkmn.get(speciesId!)!
 
   const specials = (() => {
-    if (daycareItems[item]) return daycareItems[item](speciesId)
+    if (daycareItems[item]) return daycareItems[item]!(speciesId!)
     return {itemConsumed: false} // Default
   })()
   const motherSpecials = (() => {
-    if (isPrivate && daycareItems[motherItem]) {
-      return daycareItems[motherItem](motherSpeciesId)
+    if (isPrivate && daycareItems[motherItem!]) {
+      return daycareItems[motherItem!]!(motherSpeciesId)
     }
     return {itemConsumed: false} // Default
   })()
@@ -261,20 +261,20 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     // Will also help if it can be isolated and unit tested
     // Mother may also evolve since it's in your collection
     const performEvolution = willEvolve(mother.levelAt)
-    if (performEvolution && motherItem !== 'everstone') {
+    if (performEvolution && motherItem! !== 'everstone') {
       // Do an evolution quick
       html += 'Your Pokémon evolved!!\n'
       // Insert data back to user doc
       await db.runTransaction(async transaction => {
         const userDoc = await transaction.get(userRef)
-        const {currentBadges, items} = userDoc.data()
+        const {currentBadges, items} = userDoc.data()!
         const index = currentBadges.indexOf(motherSpeciesId)
         const badge = Badge.toBadge(motherSpeciesId)
         const badgeNext = (() => {
           if (typeof mother.levelTo === 'string') {
             return Badge.toBadge(mother.levelTo)
           }
-          return Badge.toBadge(randomItem(mother.levelTo))
+          return Badge.toBadge(randomItem(mother.levelTo!))
         })()
 
         // Nincada evolution logic
@@ -338,21 +338,21 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     }
   }
 
-  const performEvolution = willEvolve(father.levelAt) || mantykeMethod(motherSpeciesId, speciesId)
+  const performEvolution = willEvolve(father.levelAt) || mantykeMethod(motherSpeciesId, speciesId!)
   if (performEvolution && item !== 'everstone') {
     // Do an evolution quick
     html += 'Your Pokémon evolved!!\n'
     // Insert data back to user doc
     await db.runTransaction(async transaction => {
       const userDoc = await transaction.get(userRef)
-      const {currentBadges, items} = userDoc.data()
+      const {currentBadges, items} = userDoc.data()!
       const index = currentBadges.indexOf(speciesId)
       const badge = Badge.toBadge(speciesId)
       const badgeNext = (() => {
         if (typeof father.levelTo === 'string') {
           return Badge.toBadge(father.levelTo)
         }
-        return Badge.toBadge(randomItem(father.levelTo))
+        return Badge.toBadge(randomItem(father.levelTo!))
       })()
 
       // Nincada evolution logic
@@ -380,7 +380,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       const itemEntry: ItemEntry = {
         item: 'Rare Candy',
         userId,
-        offeredPkmn: speciesId,
+        offeredPkmn: speciesId!,
         timestamp: FieldValue.serverTimestamp(),
       }
       await db.collection('items-history').add(itemEntry)
@@ -408,7 +408,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       const itemEntry: ItemEntry = {
         item: 'Rare Candy',
         userId,
-        offeredPkmn: speciesId,
+        offeredPkmn: speciesId!,
         timestamp: Date.now() - DAY_S, // Throw back a day to avoid gate
       }
       await db.collection('items-history').add(itemEntry)
@@ -418,7 +418,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   if (!father.eggGroup || isPrivate && !mother.eggGroup) {
     await db.runTransaction(async transaction => {
       const user = await transaction.get(userRef)
-      const {items} = user.data()
+      const {items} = user.data()!
       if (specials.itemConsumed) {
         items[item]--
       }
@@ -435,18 +435,18 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     }
   }
 
-  const breedResult = compatibleEggGroup(mother.eggGroup, father.eggGroup)
+  const breedResult = compatibleEggGroup(mother.eggGroup!, father.eggGroup)
   if (breedResult === 'INVALID') {
     // Insert record
     const record: DayCareDoc = {
       motherSpeciesId,
-      fatherSpeciesId: speciesId,
+      fatherSpeciesId: speciesId!,
       userId,
       evolution: performEvolution,
       timestamp: FieldValue.serverTimestamp(),
     }
     if (item) record.item = item
-    if (isPrivate && motherItem) record.motherItem = motherItem
+    if (isPrivate && motherItem!) record.motherItem = motherItem!
     await db.collection('dayCare').add(record)
 
     try {
@@ -475,7 +475,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     }
     await db.runTransaction(async transaction => {
       const user = await transaction.get(userRef)
-      const {items} = user.data()
+      const {items} = user.data()!
       if (specials.itemConsumed) {
         items[item]--
       }
@@ -492,13 +492,13 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   }
   // INJECT HERE
 
-  const eggSpecies = generateEgg(motherSpeciesId, speciesId, breedResult, specials, motherSpecials)
+  const eggSpecies = generateEgg(motherSpeciesId, speciesId!, breedResult, specials, motherSpecials)
 
   if (!eggSpecies) {
     console.error(`Egg Species is undefined for ${father.eggBase}, ${mother.eggBase}, ${breedResult}`)
     await db.runTransaction(async transaction => {
       const user = await transaction.get(userRef)
-      const {items} = user.data()
+      const {items} = user.data()!
       if (specials.itemConsumed) {
         items[item]--
       }
@@ -517,7 +517,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   // Insert data back to user doc
   const egg = await db.runTransaction(async transaction => {
     const user = await transaction.get(userRef)
-    let {eggs, items} = user.data()
+    let {eggs, items} = user.data()!
 
     // Create an egg
     const egg: EggDoc = {
@@ -577,14 +577,14 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   // Insert record
   const record: DayCareDoc = {
     motherSpeciesId,
-    fatherSpeciesId: speciesId,
+    fatherSpeciesId: speciesId!,
     userId,
     timestamp: FieldValue.serverTimestamp(),
     evolution: performEvolution,
     eggProduced: egg.species
   }
   if (item) record.item = item
-  if (motherItem) record.motherItem = motherItem
+  if (motherItem!) record.motherItem = motherItem!
   const daycareId = await db.collection('dayCare').add(record)
 
   try {
@@ -594,7 +594,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     if (adventureLog.exists) {
       await adventureLog.ref.update({
         daycare: FieldValue.arrayUnion({
-          fatherSpeciesId: speciesId
+          fatherSpeciesId: speciesId!
         })
       })
     } else {

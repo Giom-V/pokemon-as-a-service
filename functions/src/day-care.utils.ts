@@ -62,8 +62,8 @@ export function mantykeMethod(mother: P.BadgeId, father: P.BadgeId) {
 }
 
 export function generateEgg(motherId: P.BadgeId, fatherId: P.BadgeId, breedResult: BreedState, specials: ItemResponse, motherSpecials?: ItemResponse) {
-  const mother = Pkmn.get(motherId)
-  const father = Pkmn.get(fatherId)
+  const mother = Pkmn.get(motherId)!
+  const father = Pkmn.get(fatherId)!
   const babyId = (() => {
     if (motherSpecials && motherSpecials.speciesId) {
       return motherSpecials.speciesId
@@ -77,7 +77,7 @@ export function generateEgg(motherId: P.BadgeId, fatherId: P.BadgeId, breedResul
     return getEggBase(mother.eggBase as P.BadgeId)
   })()
 
-  const baby = Pkmn.get(babyId)
+  const baby = Pkmn.get(babyId)!
   const babyBadge = new Badge(babyId)
 
   // Compute the egg move variation here
@@ -130,8 +130,8 @@ export function getEggMoveVariation(mother: string, father: string) {
   // if applicable.
   // Match the father's moves against the mother's novelMoves.
   // If there's a match, attach that variant to the baby badge.
-  const motherPkmn = Pkmn.get(mother)
-  const fatherPkmn = Pkmn.get(father)
+  const motherPkmn = Pkmn.get(mother)!
+  const fatherPkmn = Pkmn.get(father)!
   const motherBadge = new Badge(mother)
   const fatherBadge = new Badge(father)
   if (!motherPkmn.novelMoves) {
@@ -172,7 +172,7 @@ type ItemMap = {
 
 const typeItemEffect = (type: Type) => {
   return (speciesId: P.BadgeId): ItemResponse => {
-    const pkmn = Pkmn.get(speciesId)
+    const pkmn = Pkmn.get(speciesId)!
     if (pkmn.type1 === type || pkmn.type2 === type) {
       // Should hatch in 2 days instead of a week
       return {hatchTime: DAY_S * 2, eggConsumed: true, itemConsumed: false}
@@ -198,7 +198,7 @@ const typeItemEffect = (type: Type) => {
  */
  const expcandy = (levelMultiplier: number, stage: number) => {
   return (speciesId: P.BadgeId): ItemResponse => {
-    const pkmn = Pkmn.get(speciesId)
+    const pkmn = Pkmn.get(speciesId)!
     if (pkmn.levelAt) {
       return {
         itemConsumed: true,

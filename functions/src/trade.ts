@@ -17,7 +17,7 @@ const FieldValue = admin.firestore.FieldValue;
 // Note: The lack of transactions being used can cause data loss issues
 
 export const trade_room_create = functions.https.onCall(async (_, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
 
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as Users.Doc
@@ -40,7 +40,7 @@ export const trade_room_create = functions.https.onCall(async (_, context) => {
 })
 
 export const trade_room_join = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {roomId} = data
 
   const roomDoc = await db.collection('trades').doc(roomId).get()
@@ -76,7 +76,7 @@ export const trade_room_join = functions.https.onCall(async (data, context) => {
 })
 
 export const trade_offer = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {roomId, species, item} = data
 
   const roomDoc = await db.collection('trades').doc(roomId).get()
@@ -130,7 +130,7 @@ export const trade_offer = functions.https.onCall(async (data, context) => {
 })
 
 export const trade_confirm = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {roomId, confirmed} = data
 
   const roomDoc = await db.collection('trades').doc(roomId).get()
@@ -148,10 +148,10 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
     try {
       await db.runTransaction(async t => {
         // FIXME: Update GTS / trade adventure log at some point
-        await A.updatePokedex(t._raw, { speciesId: room.host.offerSpecies, userId: room.host.id })
+        await A.updatePokedex(t._raw, { speciesId: room.host.offerSpecies!, userId: room.host.id })
       })
       await db.runTransaction(async t => {
-        await A.updatePokedex(t._raw, { speciesId: room.player.offerSpecies, userId: room.player.id })
+        await A.updatePokedex(t._raw, { speciesId: room.player!.offerSpecies!, userId: room.player!.id })
       })
     } catch (e) {
       console.error('Cannot update adventure log', e)
@@ -160,11 +160,11 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
     return await db.runTransaction(async t => {
       const hostDoc = await t.get<Users.Doc>(db.collection('users').doc(room.host.id)._raw)
       const host = hostDoc.data()
-      const playerDoc = await t.get<Users.Doc>(db.collection('users').doc(room.player.id)._raw)
+      const playerDoc = await t.get<Users.Doc>(db.collection('users').doc(room.player!.id)._raw)
       const player = playerDoc.data()
 
-      const dataP = swap(host, player, room.player.id, room.host.offerSpecies, room.host.offerItem)
-      const dataH = swap(player, host, room.host.id, room.player.offerSpecies, room.player.offerItem);
+      const dataP = swap(host, player, room.player!.id, room.host!.offerSpecies!, room.host.offerItem)
+      const dataH = swap(player, host, room.host.id, room.player!.offerSpecies!, room.player!.offerItem);
 
       (host as any).trainersTraded = FieldValue.increment(1);
       (player as any).trainersTraded = FieldValue.increment(1);
@@ -190,15 +190,15 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
   const addGtsEntry = (async (room: DbTradeRoom) => {
     const gtsEntry: GtsEntry = {
       completed: true,
-      speciesId: room.host.offerSpecies,
-      lookingForId: room.player.offerSpecies,
+      speciesId: room.host.offerSpecies!,
+      lookingForId: room.player!.offerSpecies!,
       timestampInitiated: room.timestamp,
       private: true,
       stale: false,
       user: room.host.id,
-      user2: room.player.id,
-      heldItem: room.host.offerItem || null,
-      lookingForItem: room.player.offerItem || null,
+      user2: room.player!.id,
+      heldItem: room.host.offerItem || undefined,
+      lookingForItem: room.player!.offerItem || undefined,
       timestampCompleted: FieldValue.serverTimestamp(),
     }
 
@@ -212,11 +212,11 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
       try {
         const swap = await performSwap(room)
         await addGtsEntry(room)
-        room.host.offerSpecies = null
-        room.host.offerItem = null
+        room.host.offerSpecies = undefined
+        room.host.offerItem = undefined
         room.host.offerConfirmed = false
-        room.player.offerSpecies = null
-        room.player.offerItem = null
+        room.player.offerSpecies = undefined
+        room.player.offerItem = undefined
         room.player.offerConfirmed = false
         await roomDoc.ref.update(room)
         return swap
@@ -232,11 +232,11 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
       try {
         const swap = await performSwap(room)
         await addGtsEntry(room)
-        room.host.offerSpecies = null
-        room.host.offerItem = null
+        room.host.offerSpecies = undefined
+        room.host.offerItem = undefined
         room.host.offerConfirmed = false
-        room.player.offerSpecies = null
-        room.player.offerItem = null
+        room.player.offerSpecies = undefined
+        room.player.offerItem = undefined
         room.player.offerConfirmed = false
         await roomDoc.ref.update(room)
         return swap
@@ -257,7 +257,7 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
 })
 
 export const trade_close = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {roomId} = data
 
   const roomDoc = await db.collection('trades').doc(roomId).get()

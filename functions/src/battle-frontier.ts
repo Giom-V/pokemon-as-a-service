@@ -310,9 +310,9 @@ exports.battle_box = functions.https.onCall(async (data, context) => {
 })
 
 exports.battle_box_history = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid;
+  const userId = context.auth!.uid;
   const userSnapshot = await db.collection('users').doc(userId).get()
-  const {battleBoxRecord} = userSnapshot.data()
+  const {battleBoxRecord} = userSnapshot.data()!
 
   const battleBoxHistory = await A.readBattleBox(userId, {limit: 1})
 
@@ -383,7 +383,7 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
 exports.battle_box_leaderboard = functions.https.onRequest(async (_, response) => {
   Utils.middleware(response)
   const leaderboards = await db.collection('battleBox').doc('record').get()
-  const {topPokemon, topWins, topWinsWeekly, topRatio} = leaderboards.data()
+  const {topPokemon, topWins, topWinsWeekly, topRatio} = leaderboards.data()!
   response.status(200).send({
     topPokemon,
     topWins,
@@ -404,13 +404,13 @@ exports.battle_box_caterpie = functions.runWith(battleBoxCaterpieRuntime)
   const dbx = admin.firestore()
   const allUsers = await dbx.collection('users').get()
   console.log('Analyzing', allUsers.docs.length, 'entries')
-  const userPromises = []
+  const userPromises: any[] = []
   for (const user of allUsers.docs) {
     const promise = (async () => {
       const history = await user.ref.collection('adventureLog').doc('battleBox').get()
       let comboCount = 0
       let maxCount = 0
-      for (const battle of history.data().docs) {
+      for (const battle of history.data()!.docs) {
         if (Badgex.Badge.toBadge(battle.species).id === 10) { // Caterpie
           comboCount++
           if (comboCount > maxCount) {
@@ -476,7 +476,7 @@ exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onR
     .map(entry => entry[0])
 
   for (let i = 0; i < topPokemon.length; i++) {
-    const {species} = Pkmn.get(topPokemon[i])
+    const {species} = Pkmn.get(topPokemon[i])!
     topPokemon[i] = species
   }
 
@@ -490,7 +490,7 @@ exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onR
 
   for (let i = 0; i < topWinsWeekly.length; i++) {
     const doc = await db.collection('users').doc(topWinsWeekly[i].uid).get()
-    topWinsWeekly[i]['ldap'] = doc.data().ldap
+    topWinsWeekly[i]['ldap'] = doc.data()!.ldap
   }
 
   // Save this step

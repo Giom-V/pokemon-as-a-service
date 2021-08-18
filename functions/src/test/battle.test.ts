@@ -160,18 +160,18 @@ test('Critical Hits', t => {
   t.is(razorLeafCrit.chance, 0.2)
 
   const razorLeafScope = {...Movepool['Razor Leaf']}
-  Inventory.scopelens.onCasterMove(MAGIKARP, MAGIKARP, razorLeafScope, false)
+  Inventory.scopelens!.onCasterMove(MAGIKARP, MAGIKARP, razorLeafScope, false)
   const scopeCrit = criticalHit(CUBONE, razorLeafScope)
   t.is(scopeCrit.chance, 0.4)
 
   const razorLeafLuck = {...Movepool['Razor Leaf']}
-  AbilityDex.SuperLuck.onMoveUsed(MAGIKARP, razorLeafLuck)
+  AbilityDex.SuperLuck.onMoveUsed?.(MAGIKARP, razorLeafLuck)
   const superluckCrit = criticalHit(CUBONE, razorLeafLuck)
   t.is(superluckCrit.chance, 0.4)
 
   const razorLeafLuckScope = {...Movepool['Razor Leaf']}
-  Inventory.scopelens.onCasterMove(MAGIKARP, MAGIKARP, razorLeafLuckScope, false)
-  AbilityDex.SuperLuck.onMoveUsed(MAGIKARP, razorLeafLuckScope)
+  Inventory.scopelens!.onCasterMove(MAGIKARP, MAGIKARP, razorLeafLuckScope, false)
+  AbilityDex.SuperLuck.onMoveUsed?.(MAGIKARP, razorLeafLuckScope)
   const superluckScopeCrit = criticalHit(CUBONE, razorLeafLuckScope)
   t.is(superluckScopeCrit.chance, 0.8)
 })
@@ -204,7 +204,7 @@ test('Sort by speed', t => {
 
 test('Sort by speed with stat boosts', t => {
   const cubone = {...CUBONE}
-  const moveInput: MoveInput = {
+  const moveInput: Partial<MoveInput> = {
     caster: cubone,
     target: undefined,
     field: undefined,
@@ -213,7 +213,7 @@ test('Sort by speed with stat boosts', t => {
     targetPrefix: 'Your',
     damage: 0,
   }
-  BUFF_STAT(cubone, moveInput, 'speed', 1) // Base 20 versus Electrode's 25, now doubled
+  BUFF_STAT(cubone, moveInput as MoveInput, 'speed', 1) // Base 20 versus Electrode's 25, now doubled
   const pkmn = [cubone, ELECTRODE, MAGIKARP, GOLEM]
   pkmn.sort(bySpeed)
   t.is(pkmn[0].species, 'Cubone')
@@ -277,7 +277,7 @@ test('Sort by move priority with fainted Pokémon', t => {
   const cubone = {...CUBONE}
   const electrode = {...ELECTRODE}
   electrode.fainted = true
-  const actions: SpeedAlignedAction[] = [{
+  const actions: Partial<SpeedAlignedAction>[] = [{
     caster: electrode,
     target: cubone,
     targets: [cubone],
@@ -293,14 +293,14 @@ test('Sort by move priority with fainted Pokémon', t => {
 
   actions.sort(byPriority)
   t.is(actions[0].move?.name, undefined)
-  t.is(actions[1].move.name, 'Mirror Coat')
+  t.is(actions[1].move?.name, 'Mirror Coat')
 })
 
 test('Test attack flow - Items', t => {
   const magikarp = {...MAGIKARP}
-  magikarp.heldItem = {...Inventory.lifeorb}
-  const golem = {...GOLEM}
-  golem.heldItem = {...Inventory.chilan}
+  magikarp.heldItem = {...Inventory.lifeorb!}
+  const golem = {...GOLEM}!
+  golem.heldItem = {...Inventory.chilan!}
 
   const tackle = {...Movepool.Tackle}
   tackle.power = 0.6
@@ -370,7 +370,7 @@ test('Stat buffing and clamps', t => {
     caster: magikarp,
     target: golem,
     field: FIELD_BAY,
-    move: undefined,
+    move: {...Movepool.Acid},
     prefix: 'Opposing',
     targetPrefix: 'Opposing',
     damage: 0,
@@ -440,7 +440,7 @@ test('Protection', t => {
 
 test('Technical Record replacement', t => {
   const magikarp = {...MAGIKARP}
-  magikarp.heldItem = {...Inventory["tr-Agility"]}
+  magikarp.heldItem = {...Inventory["tr-Agility"]!}
   magikarp.movePrimary = Movepool.Agility // Force replace
   magikarp.conditions = [{...StatusMap.Encore}]
   const golem = {...GOLEM}
@@ -455,7 +455,7 @@ test('Technical Record plucked', t => {
   // Using the move Pluck. Also applicable to moves like
   //   Bug Bite and Knock Off.
   const magikarp = {...MAGIKARP}
-  magikarp.heldItem = {...Inventory["tr-Agility"]}
+  magikarp.heldItem = {...Inventory["tr-Agility"]!}
   magikarp.movePrimary = {...Movepool.Agility} // Force replace
   magikarp.conditions = [{...StatusMap.Encore}]
   const golem = {...GOLEM}
@@ -472,7 +472,7 @@ test('Technical Record plucked', t => {
 // This test is flaky. It resolves itself after running a second time.
 test('Move - Knock Off', t => {
   const magikarp = {...MAGIKARP}
-  magikarp.heldItem = {...Inventory.amuletcoin}
+  magikarp.heldItem = {...Inventory.amuletcoin!}
   const golem = {...GOLEM}
   const knockOffMsg = `Golem knocked off Magikarp's Amulet Coin!`
 

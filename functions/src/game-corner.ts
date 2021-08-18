@@ -112,7 +112,7 @@ async function getTicketDraws(userId): Promise<number> {
 }
 
 exports.draw_lotto = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   // Check that the user hasn't down this today already
   const lottoDbId = new Date().toISOString().substr(0, 10)
   
@@ -208,7 +208,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
   const tResult = await db.runTransaction(async (t) => {
     const lottoTDoc = await t.get<Lottery.Doc>(lottoDoc.ref)
     const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
-    let draws = []
+    let draws: string[] = []
     let matches = (matchCountMax >= 2) ? 1 : 0
     let sum = matchCountMax
     if (lottoDoc.exists) {
@@ -269,7 +269,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
 })
 
 exports.draw_lotto_debug = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const set = await getUniqueUserTrades(userId)
   const uniqueTradeIds = [...set]
   return {
@@ -328,7 +328,7 @@ const radioQuizRewards: ItemId[][] = [
 ]
 
 exports.radio_quiz = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {question, answer, hiddenItem} = data
   await gameConfigLoad()
 

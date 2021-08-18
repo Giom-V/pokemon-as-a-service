@@ -226,7 +226,7 @@ const SpeNerf = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
 
 const RECOIL = (input: MoveInput, rate: number): Log => {
   const {caster, damage} = input
-  const log = logDamage(caster, damage / rate)
+  const log = logDamage(caster, damage! / rate)
   log.add(`${caster.species} took damage in recoil`)
   return log
 }
@@ -379,7 +379,7 @@ const applyStaticDamage = (target: Pokemon, damage: number, input: MoveInput) =>
   if (getCondition(target, 'Raid Protect')) {
     const log = logDamage(target, 2) /* Hard-coded 2pt dmg */
     // Placeholder move to break a shield layer
-    log.push(getCondition(target, 'Raid Protect').onTargetMove(input))
+    log.push(getCondition(target, 'Raid Protect')?.onTargetMove(input))
     return log
   } else {
     return logDamage(target, damage)
@@ -389,10 +389,10 @@ const applyStaticDamage = (target: Pokemon, damage: number, input: MoveInput) =>
 const changeWeather = (field: Field, weather: WeatherType) => {
   const log = newLog()
   if (field.weather?.name) {
-    log.push(field.weather.onDeactivation(undefined))
+    log.push(field.weather.onDeactivation([]))
   }
   field.weather = {...Weathers[weather]}
-  log.push(field.weather.onActivation(undefined))
+  log.push(field.weather.onActivation([]))
 }
 
 export const Movepool: Movepool = {
@@ -1084,8 +1084,8 @@ export const Movepool: Movepool = {
     onBeforeMove: noop,
     onAfterMove: (inp) => {
       return newLog()
-        .push(BUFF_STAT(inp.caster, inp, 'spDefense'))
-        .push(APPLY_TEMP_STATUS(inp.caster, {...StatusMap['Charged']},
+        .push!(BUFF_STAT(inp.caster, inp, 'spDefense'))
+        .push!(APPLY_TEMP_STATUS(inp.caster, {...StatusMap['Charged']},
           `${inp.caster} started charging itself up.`))
     }
   },
@@ -1747,7 +1747,7 @@ export const Movepool: Movepool = {
     flavor: 'The user steals a kiss. They also steal the target\'s HP.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage * 0.75)
+      const log = logHeal(caster, damage! * 0.75)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -1771,7 +1771,7 @@ export const Movepool: Movepool = {
       return log
     },
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage * 0.5)
+      const log = logHeal(caster, damage! * 0.5)
       log.add(`${target.species} had its dreams consumed`)
       return log
     },
@@ -2534,7 +2534,7 @@ export const Movepool: Movepool = {
     flavor: 'The user drains the target of its energy.',
     aoe: 'Single Opponent',
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage/2)
+      const log = logHeal(caster, damage! / 2)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -2960,7 +2960,7 @@ export const Movepool: Movepool = {
     flavor: 'The user jams its horn into the target and saps the target\'s energy.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage / 2)
+      const log = logHeal(caster, damage! / 2)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -3151,7 +3151,7 @@ export const Movepool: Movepool = {
     onAfterMove: ({target}) => {
       const log = newLog()
       if (target.heldItem?.name && !target.heldItemTotallyConsumed) {
-        if (ITEMS[target.heldItemKey].category === 'berry') {
+        if (ITEMS[target.heldItemKey!]!.category === 'berry') {
           target.heldItemConsumed = true
           target.heldItemTotallyConsumed = true
           log.add(`The ${target.heldItem.name} that ${target.species} was holding is now charred beyond use.`)
@@ -3252,8 +3252,8 @@ export const Movepool: Movepool = {
         zapplate: 'Electric',
       }
       if (caster.heldItem && !caster.heldItemConsumed) {
-        if (plateToMove[caster.heldItemKey]) {
-          move.type = plateToMove[caster.heldItemKey]
+        if (plateToMove[caster.heldItemKey!]) {
+          move.type = plateToMove[caster.heldItemKey!]!
         }
       }
       return newLog()
@@ -3350,7 +3350,7 @@ export const Movepool: Movepool = {
     flavor: 'The user absorbs the life force from the target.',
     aoe: 'Single Opponent',
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage/2)
+      const log = logHeal(caster, damage! / 2)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -3567,7 +3567,7 @@ export const Movepool: Movepool = {
     flavor: 'The user drains the target of its energy.',
     aoe: 'Single Opponent',
     onAfterMove: ({caster, target, damage}) => {
-      const log = logHeal(caster, damage/2)
+      const log = logHeal(caster, damage! / 2)
       log.add(`${target.species} had its energy drained`)
       return log
     }
@@ -5099,7 +5099,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: (inp) => {
       const log = BUFF_STAT(inp.caster, inp, 'defense')
-      log.push(multiTurnOnBeforeMove(inp, 'SkullDrawn', 'drew its head back', 'shot forward!'))
+      log.push!(multiTurnOnBeforeMove(inp, 'SkullDrawn', 'drew its head back', 'shot forward!'))
       return log
     },
     onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'SkullDrawn'),
@@ -5771,7 +5771,7 @@ export const Movepool: Movepool = {
     flavor: 'The user emits a burst of elemental energy. The type of this move depends.',
     aoe: 'Single Opponent',
     onBeforeMove: ({caster, move}) => {
-      const heldItem = caster.heldItem?.name
+      const heldItem = caster.heldItem?.name!
       const itemToType: Partial<Record<ItemId, Type>> = {
         'shockdrive': 'Electric',
         'burndrive': 'Fire',
@@ -5938,7 +5938,7 @@ export const Movepool: Movepool = {
     onAfterMove: (inp) => {
       const log = newLog()
       log.push(Poison(inp, 1))
-      if (inp.target.status.name === 'Poison') {
+      if (inp.target.status?.name === 'Poison') {
         // If the Poison didn't work, don't toxic
         log.push(APPLY_TEMP_STATUS(inp.target, {...StatusMap['PoisonBad']}, `${inp.target.species} was badly poisoned`))
       } else {
@@ -5963,7 +5963,7 @@ export const Movepool: Movepool = {
       const log = BUFF_STAT(target, inp, 'speed', -1)
       if (target.type1 !== 'Poison' && target.type2 !== 'Poison') {
         if (target.type1 !== 'Steel' && target.type2 !== 'Steel') {
-          log.push(Poison(inp, 1))
+          log.push!(Poison(inp, 1))
         }
       }
       return log
@@ -5981,7 +5981,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
-      const species = Pkmn.get(target.badge)
+      const species = Pkmn.get(target.badge)!
       caster.type1 = species.type1
       caster.type2 = species.type2
       // Mirror opponent stats, but don't let Ditto get too OP
@@ -6074,7 +6074,7 @@ export const Movepool: Movepool = {
       const msg = BUFF_STAT(inp.caster, inp, 'spAttack', 1)
       if (target.status?.name === 'Asleep') {
         target.status = undefined
-        msg.add(`${target.species} woke up`)
+        msg.add!(`${target.species} woke up`)
       }
       return msg
     }

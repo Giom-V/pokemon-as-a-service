@@ -228,7 +228,7 @@ export async function readGts(userId: string, opts: ReadOptions) {
   const {adventureLog, meta, metadata} = await getMetaDoc(userId)
   const docs = metadata.gts.slice(0, opts.limit || metadata.gts.length)
   // Read each doc
-  const response = []
+  const response: any[] = []
   for (const docId of docs) {
     const ref = await adventureLog.doc(docId).get()
     response.push(ref.data())
@@ -273,7 +273,7 @@ export async function readPokedex(userId: string, opts: ReadOptions) {
   const {adventureLog, metadata} = await getMetaDoc(userId)
   const docs = metadata.pokedex.slice(0, opts.limit || metadata.pokedex.length)
   // Read each doc
-  const response = []
+  const response: any[] = []
   for (const docId of docs) {
     const ref = await adventureLog.doc(docId).get()
     response.push(ref.data())
@@ -329,7 +329,7 @@ export async function readBattleBox(userId: string, opts: ReadOptions) {
   const {adventureLog, metadata} = await getMetaDoc(userId)
   const docs = metadata.battlebox.slice(0, opts.limit || metadata.battlebox.length)
   // Read each doc
-  const response = []
+  const response: any[] = []
   for (const docId of docs) {
     const ref = await adventureLog.doc(docId).get()
     response.push(ref.data())
@@ -418,7 +418,7 @@ export async function readRaid(userId: string, opts: ReadOptions) {
   const {adventureLog, metadata} = await getMetaDoc(userId)
   const docs = metadata.raids.slice(0, opts.limit || metadata.battlebox.length)
   // Read each doc
-  const response = []
+  const response: any[] = []
   for (const docId of docs) {
     const ref = await adventureLog.doc(docId).get()
     response.push(ref.data())

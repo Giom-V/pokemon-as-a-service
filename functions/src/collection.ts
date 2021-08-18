@@ -28,7 +28,7 @@ interface Egg {
 
 // Gotta remove the egg, gotta add a new badge
 exports.hatch = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {key} = data
   let status = 'You do not have this egg.'
   const doc = await db.collection('users').doc(userId).get()
@@ -92,7 +92,7 @@ interface FunctionThrowData {
   locationId?: string
 }
 exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {pokeball, duplicates, locationId} = data
   await gameConfigLoad()
   let currentBadges;
@@ -166,7 +166,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         // Oh wow it's a shiny!
         badge.shiny = true
       }
-      const dbPkmn = Pkmn.get(selectedPokemon)
+      const dbPkmn = Pkmn.get(selectedPokemon)!
       if (dbPkmn.gender) {
         // Give them a random gender if possible
         badge.gender = Utils.randomItem(dbPkmn.gender)
@@ -222,12 +222,12 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         if (Array.isArray(itemSelect)) {
           holdItem = Utils.randomItem(itemSelect)
         } else {
-          holdItem = itemSelect
+          holdItem = itemSelect!
         }
       }
       // 15% chance to get a hold item
       if (HOLD_ITEMS_15[simpleSelection] && Math.random() < ITEM_RATE_UNCOMMON) {
-        holdItem = HOLD_ITEMS_15[simpleSelection]
+        holdItem = HOLD_ITEMS_15[simpleSelection]!
       } 
       
       // Add to bag
@@ -303,7 +303,7 @@ export function checkScripting(releasedTimes) {
 
 const RELEASE_DEADLINE = 1000 * 60 * 60 // 1 Hour
 exports.release = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const pokemon = data.pokemon
   // if (data.pokemon.length > 500) {
   //   throw new functions.https.HttpsError('failed-precondition',
@@ -329,7 +329,7 @@ exports.release = functions.https.onCall(async (data, context) => {
     const releasedLog = await t.get(userDoc.ref.collection('adventureLog').doc('released'))
     if (releasedLog.exists) {
       const releasedDoc = releasedLog.data() as ReleasedDoc
-      const timeDiff = Date.now() - releasedDoc.releasedTime
+      const timeDiff = Date.now() - releasedDoc.releasedTime!
       const minutes = Math.ceil((RELEASE_DEADLINE - timeDiff) / (1000 * 60)) // MS -> Min
       if (timeDiff < RELEASE_DEADLINE) {
         throw new functions.https.HttpsError('failed-precondition',
@@ -359,7 +359,7 @@ exports.release = functions.https.onCall(async (data, context) => {
       if (item) {
         receivedItems.push(item)
         if (items[item]) {
-          items[item]++
+          items[item]!++
         } else {
           items[item] = 1
         }
@@ -435,7 +435,7 @@ exports.release = functions.https.onCall(async (data, context) => {
       // Create a Map of your items and their counts
       const itemMap: Map<string, number> = new Map()
       receivedItems.forEach(item => itemMap.has(item)
-          ? itemMap.set(item, itemMap.get(item) + 1) : itemMap.set(item, 1)
+          ? itemMap.set(item, itemMap.get(item)! + 1) : itemMap.set(item, 1)
       )
       const cPokeball = itemMap.get('pokeball') || 0
       const cGreatball = itemMap.get('greatball') || 0
@@ -470,7 +470,7 @@ interface SwarmVoteParams {
 };
 
 export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, context) => {
-  const {uid} = context.auth
+  const {uid} = context.auth!
   const {species} = data
   // You can only vote cycle.
   // Reset fortnightly?
@@ -512,7 +512,7 @@ export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, c
     }
 
     if (species in swarmCurrent.votes) {
-      swarmCurrent.votes[species]++
+      swarmCurrent.votes[species]!++
     } else {
       swarmCurrent.votes[species] = 1
     }

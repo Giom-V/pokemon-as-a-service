@@ -17,22 +17,22 @@ export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
   tr: 'tr-Work Up',
 }
 
-let _sudowoodoArray = []
+let _sudowoodoArray: string[] = []
 export const sudowoodoArray = () => {
   return _sudowoodoArray
 }
 
-let _kecleonArray = []
+let _kecleonArray: string[] = []
 export const kecleonArray = () => {
   return _kecleonArray
 }
 
-let _haircutBrosArray = []
+let _haircutBrosArray: string[] = []
 export const haircutBrosArray = () => {
   return _haircutBrosArray
 }
 
-let _radioQuizHiddenIds = []
+let _radioQuizHiddenIds: string[] = []
 export const radioQuizHiddenIds = () => {
   return _radioQuizHiddenIds
 }

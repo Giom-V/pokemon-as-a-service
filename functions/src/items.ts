@@ -72,13 +72,13 @@ interface UseItemRequest {
 function processTarget(target: BadgeId) {
   const badge = new Badge(target)
   badge.variant = undefined
-  badge.gender = undefined
-  badge.shiny = undefined
+  badge.gender = ''
+  badge.shiny = false
   return badge.toString() // Remove everything but ID & form
 }
 
 exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {item, target, hours} = data
   console.log(`Use ${item} on ${target} at ${hours} hours`)
 
@@ -98,7 +98,7 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
         `You do not have ${target}`)
     }
 
-    if (!items[item] || items[item] <= 0) {
+    if (items[item] !== undefined || items[item]! <= 0) {
       console.error(`${item} is not available for this user`)
       throw new functions.https.HttpsError('invalid-argument', 
         `Item ${item} cannot be found`);
@@ -118,7 +118,7 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
     try {
       const res = useItem(itemUsageParams)
       if (res.consumedItem) {
-        items[item]-- // Remove item from your bag
+        items[item]!-- // Remove item from your bag
       }
   
       currentBadges[res.index] = res.output
@@ -162,8 +162,8 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
     console.warn('Items - User does not have an adventure log', e)
   }
 
-  const name1 = Pkmn.get(target).species
-  const name2 = Pkmn.get(currentBadge).species
+  const name1 = Pkmn.get(target)!.species
+  const name2 = Pkmn.get(currentBadge)!.species
   return {
     target,
     transform: currentBadge,

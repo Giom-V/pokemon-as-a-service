@@ -8,7 +8,7 @@ import { Users } from './db-types'
 const db = salamander(admin.firestore())
 
 exports.exchange = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {type} = data
   const count = parseInt(data.count)
   if (!Number.isInteger(count)) {
@@ -39,6 +39,8 @@ exports.exchange = functions.https.onCall(async (data, context) => {
     }
 
     const {items} = doc.data()
+    if (!items.pokeball) throw new functions.https.HttpsError('not-found',
+      'No pokeballs found')
     if (items.pokeball >= ITEMS[type].buy * count) {
       items.pokeball -= ITEMS[type].buy * count
       if (!items[type]) {
@@ -73,7 +75,7 @@ exports.exchange = functions.https.onCall(async (data, context) => {
 
 // Exchange in certain circumstances
 exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {type, bazaarId} = data
   let count = parseInt(data.count)
   if (!Number.isInteger(count)) {
@@ -106,9 +108,9 @@ exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
         'User does not exist')
     }
 
-    const {items} = doc.data()
+    const {items} = doc.data()!
 
-    const openState = BAZAAR[bazaarId].isOpen(Date.now(), items)
+    const openState = BAZAAR[bazaarId].isOpen(Date.now(), items as Record<string, number>)
     if (openState === BAZAAR_CLOSED) {
       throw new functions.https.HttpsError('invalid-argument',
         'This stall has closed')
@@ -125,9 +127,10 @@ exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
     }
 
     count = getMaxItemsToBuy(items, type, count, maxItems)
-
-    if (items[currency] >= rate * count) {
-      items[currency] -= rate * count
+    if (!items[currency]) throw new functions.https.HttpsError('not-found',
+      'No currency found')
+    if (items[currency]! >= rate * count) {
+      items[currency]! -= rate * count
       if (!items[type]) {
         items[type] = count
       } else {
@@ -150,7 +153,7 @@ exports.exchange_bazaar = functions.https.onCall(async (data, context) => {
 });
 
 exports.exchange_inverse = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {type} = data
   const count = parseInt(data.count)
   if (!Number.isInteger(count)) {

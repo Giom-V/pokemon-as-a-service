@@ -228,7 +228,7 @@ export const trainerVerify = (user: Users.Doc, species: P.BadgeId, item?: ItemId
  */
 export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: P.BadgeId, item?: ItemId) => {
   let html = ''
-  let itemEntry = undefined
+  let itemEntry: any = undefined
 
   const index = origin.currentBadges.indexOf(badge)
   if (index <= -1) {
@@ -250,21 +250,21 @@ export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: s
     }
 
     if (tradeEffects.consumesItem) {
-      origin.items[item]--
+      origin.items[item!]!--
     }
   } else {
     destination.currentBadges.push(badgeId)
   }
 
   if (item !== undefined && item !== null) {
-    if (!hasItem(origin, item) && !tradeEffects.consumesItem) {
+    if (!hasItem(origin, item) && !tradeEffects!.consumesItem) {
       throw new Error(`Origin does not have item ${item}`)
     }
     if (!tradeEffects?.consumesItem) {
       // html += `You receive one ${item} as an extra gift.<br>`
       // Grant item to `destination`
       awardItem(destination, item)
-      origin.items[item]--
+      origin.items[item]!--
     }
   }
 
