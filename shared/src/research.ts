@@ -43,7 +43,8 @@ function catchSpecificType(type: Type, level: number): ResearchQuest {
     level,
     active: true,
     completedStep: ({capturedPokemon}) => {
-      const pkmn = Pkmn.get(capturedPokemon)
+      if (!capturedPokemon) return false
+      const pkmn = Pkmn.get(capturedPokemon)!
       return pkmn.type1 === type || pkmn.type2 === type
     }
   }
@@ -58,7 +59,8 @@ function catchTypeForPlate(type: Type, item: ItemId): ResearchQuest {
     level: LEVEL.L2,
     active: true,
     completedStep: ({capturedPokemon}) => {
-      const pkmn = Pkmn.get(capturedPokemon)
+      if (!capturedPokemon) return false
+      const pkmn = Pkmn.get(capturedPokemon)!
       return pkmn.type1 === type || pkmn.type2 === type
     }
   }
@@ -109,7 +111,8 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     level: LEVEL.L1,
     active: true,
     completedStep: ({capturedPokemon}) => {
-      const pkmn = Pkmn.get(capturedPokemon)
+      if (!capturedPokemon) return false
+      const pkmn = Pkmn.get(capturedPokemon)!
       return pkmn.type1 === 'Normal' || pkmn.type2 === 'Normal'
     },
   },
@@ -168,7 +171,8 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     level: LEVEL.L2,
     active: true,
     completedStep: ({capturedPokemon}) => {
-      const pkmn = Pkmn.get(capturedPokemon)
+      if (!capturedPokemon) return false
+      const pkmn = Pkmn.get(capturedPokemon)!
       return pkmn.type1 === 'Bug' || pkmn.type2 === 'Bug'
     }
   },
@@ -180,7 +184,8 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     level: LEVEL.L2,
     active: true,
     completedStep: ({capturedPokemon}) => {
-      const pkmn = Pkmn.get(capturedPokemon)
+      if (!capturedPokemon) return false
+      const pkmn = Pkmn.get(capturedPokemon)!
       return pkmn.type1 === 'Fighting' || pkmn.type2 === 'Fighting'
     }
   },
@@ -192,7 +197,8 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     level: LEVEL.L2,
     active: true,
     completedStep: ({capturedPokemon}) => {
-      const pkmn = Pkmn.get(capturedPokemon)
+      if (!capturedPokemon) return false
+      const pkmn = Pkmn.get(capturedPokemon)!
       return pkmn.type1 === 'Fighting' || pkmn.type2 === 'Fighting'
     }
   },
@@ -204,7 +210,8 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     level: LEVEL.L2,
     active: true,
     completedStep: ({capturedPokemon}) => {
-      const pkmn = Pkmn.get(capturedPokemon)
+      if (!capturedPokemon) return false
+      const pkmn = Pkmn.get(capturedPokemon)!
       return pkmn.type1 === 'Fighting' || pkmn.type2 === 'Fighting'
     }
   },
@@ -216,6 +223,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     level: LEVEL.L3,
     active: true,
     completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
       return [
         P.Clefairy, P.Jigglypuff, P.Nidorino, P.Nidorina, P.Lunatone, P.Skitty
       ].includes(capturedPokemon)
@@ -229,6 +237,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     level: LEVEL.L3,
     active: true,
     completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
       return [
         P.Gloom, P.Sunkern, P.Solrock,
       ].includes(capturedPokemon)
@@ -242,7 +251,8 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     level: LEVEL.L4,
     active: true,
     completedStep: ({capturedPokemon}) => {
-      const pkmn = Pkmn.get(capturedPokemon)
+      if (!capturedPokemon) return false
+      const pkmn = Pkmn.get(capturedPokemon)!
       return pkmn.type1 === 'Dark' || pkmn.type2 === 'Dark'
     }
   },
@@ -255,7 +265,8 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     level: LEVEL.L4,
     active: true,
     completedStep: ({capturedPokemon}) => {
-      const pkmn = Pkmn.get(capturedPokemon)
+      if (!capturedPokemon) return false
+      const pkmn = Pkmn.get(capturedPokemon)!
       return pkmn.type1 === 'Fairy' || pkmn.type2 === 'Fairy'
     }
   },
@@ -267,6 +278,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     level: LEVEL.L4,
     active: true,
     completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
       const simple = new Badge(capturedPokemon).toSimple()
       return [
         P.Snorunt, P.Ralts, P.Kirlia,

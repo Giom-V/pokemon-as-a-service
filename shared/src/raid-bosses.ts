@@ -287,6 +287,12 @@ export const standardBosses: RaidBoss[][] = [
   }, {
     species: Pokemon(P.Celebi, {var: 1})
   }, {
+    species: Pokemon(P.Regice, {var: 1})
+  }, {
+    species: Pokemon(P.Registeel, {var: 1})
+  }, {
+    species: Pokemon(P.Regirock, {var: 1})
+  }, {
     species: Pokemon(P.Kyogre, {var: 1})
   }, {
     species: Pokemon(P.Groudon, {var: 1})
@@ -800,7 +806,7 @@ export const getAvailableBosses = (rating: number, location: Location, charms: s
     allBosses.push(...regionBoss[location.region][rating])
   }
   if (rating === 3 || rating === 4) {
-    allBosses.push(...forecastBoss[location.forecast][rating])
+    allBosses.push(...forecastBoss[location.forecast!][rating])
   }
   if (rating >= 2 && rating <= 4 && hoenn) {
     allBosses.push(...terrainBoss[location.terrain][rating])

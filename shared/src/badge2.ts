@@ -130,10 +130,12 @@ export interface MatchResult {
  */
 export function Pokemon(id: BadgeId, other: Partial<IBadge>): BadgeId {
   const pkmn = new Badge(id)
-  pkmn.gender = other.gender
+  pkmn.gender = other.gender || ''
   pkmn.variant = other.var
-  pkmn.shiny = other.shiny
-  pkmn.form = other.form
+  pkmn.shiny = other.shiny || false
+  if (other.form) {
+    pkmn.form = other.form
+  }
   return pkmn.toString() as BadgeId
 }
 

@@ -40,7 +40,7 @@ export const get = (id: string) => {
   if (baseDoc.novelMoves) {
     baseDoc.novelMoves.forEach(variant => {
       if (variant) {
-        baseDoc.moveAll = [...baseDoc.moveAll, ...variant]
+        baseDoc.moveAll = [...baseDoc.moveAll!, ...variant]
       }
     })
   }
@@ -56,7 +56,7 @@ export const get = (id: string) => {
           const oldMoves = moveArray.map(m => MoveTypeMap[m])
           let replaceSlot = false
           for (let i = 0; i < oldMoves.length; i++) {
-            if (oldMoves[i].type === moveDetails?.type) {
+            if (oldMoves[i]!.type === moveDetails?.type) {
               moveArray[i] = move
               replaceSlot = true
             }

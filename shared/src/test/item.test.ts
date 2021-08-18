@@ -8,9 +8,9 @@ import { BadgeId } from '../pokemon/types'
 import { Badge, Pokemon } from '../badge2'
 
 test('Eevee hours', t => {
-  const friendship = ItemAvailability.kelpsy
+  const friendship = ItemAvailability.kelpsy!
   const eevee = P.Eevee
-  const eeveeData = Pkmn.get(eevee)
+  const eeveeData = Pkmn.get(eevee)!
   const evolution = friendship.pokemon[eevee] as EvolutionEntryFunction
   t.is(evolution(6, eeveeData).badge, P.Umbreon)
   t.is(evolution(7, eeveeData).badge, P.Espeon)
@@ -20,9 +20,9 @@ test('Eevee hours', t => {
 })
 
 test('Chingling hours', t => {
-  const friendship = ItemAvailability.kelpsy
+  const friendship = ItemAvailability.kelpsy!
   const chingling = P.Chingling
-  const chinglingData = Pkmn.get(chingling)
+  const chinglingData = Pkmn.get(chingling)!
   const evolution = friendship.pokemon[chingling] as EvolutionEntryFunction
   t.is(evolution(6, chinglingData).badge, P.Chimecho)
   t.is(evolution(7, chinglingData).badge, P.Chingling)
@@ -32,7 +32,7 @@ test('Chingling hours', t => {
 })
 
 test('Gligar and razor fang', t => {
-  const razorfang = ItemAvailability.razorfang
+  const razorfang = ItemAvailability.razorfang!
   const gligar = P.Gligar
   const evolution = razorfang.pokemon[gligar] as EvolutionEntry
   t.is(evolution.badge, P.Gliscor)

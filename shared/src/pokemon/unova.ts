@@ -1358,7 +1358,7 @@ export const unova: PokemonData = {
   },
   'potw-571': {
     species: 'Zoroark', type1: 'Dark',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'greatball',
     eggBase: 'potw-570', eggGroup: ['Field'],
     pokedex: `Bonds between these Pokémon are very strong. It protects the safety of its pack by tricking its opponents.`,
     hp: 60, attack: 105, defense: 60, spAttack: 120, spDefense: 60, speed: 105,
@@ -1728,6 +1728,7 @@ export const unova: PokemonData = {
   },
   'potw-593': {
     species: 'Jellicent', type1: 'Water', type2: 'Ghost',
+    gender: ['male', 'female'],
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
     eggBase: 'potw-592', eggGroup: ['Amorphous'],
     pokedex: `The fate of the ships and crew that wander into Jellicent's habitat: all sunken, all lost, all vanished.`,

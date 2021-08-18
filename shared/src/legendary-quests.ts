@@ -105,17 +105,17 @@ export function requirePokemon(badge: BadgeId | BadgeId[]) {
 
 export function requireType(type: Type, count: number) {
   return (req: Requirements) => req.currentBadges.filter(p => {
-    const db = get(p)
+    const db = get(p)!
     return db.type1 === type || db.type2 === type
   }).length >= count
 }
 
-export function requireItem(item: ItemId | ItemId[]) {
+export function requireItem(item: ItemId | ItemId[]): (req: Requirements) => boolean {
   if (Array.isArray(item)) {
     return (req: Requirements) =>
-      item.filter(i => req.items[i] && req.items[i] > 0).length === item.length
+      item.filter(i => req.items[i] !== undefined && req.items[i]! > 0).length === item.length
   }
-  return (req: Requirements) => req.items[item] && req.items[item] > 0
+  return (req: Requirements) => req.items[item] !== undefined && req.items[item]! > 0
 }
 
 export const Squirtbottle: LegendaryQuest = {
@@ -348,7 +348,7 @@ export const captureRegice: LegendaryQuest = {
   hints: [
     ...commonRegi,
     {
-      completed: (r) => r.location.forecast === 'Snow' && r.location.regice,
+      completed: (r) => r.location.forecast === 'Snow' && r.location.regice === true,
       msg: 'You must find the hidden temple in a location where the snow quietly falls.'
     }, {
       completed: async (r) => new Promise((res, rej) => {
@@ -370,7 +370,7 @@ export const captureRegirock: LegendaryQuest = {
       msg: 'Artifacts from the ancient wall hold an inscription: Be sure to use your strength.'
     },
     {
-      completed: (r) => r.location.forecast === 'Sandstorm' && r.location.regirock,
+      completed: (r) => r.location.forecast === 'Sandstorm' && r.location.regirock === true,
       msg: 'You must find the hidden temple in a location where the sand blows past.'
     }
   ]
@@ -384,7 +384,7 @@ export const captureRegisteel: LegendaryQuest = {
       msg: 'An inscription is on the wall: The sky will one day clear, then you can aim to the sky.'
     },
     {
-      completed: (r) => r.location.forecast === 'Thunderstorm' && r.location.registeel,
+      completed: (r) => r.location.forecast === 'Thunderstorm' && r.location.registeel === true,
       msg: 'You must find the hidden temple in a location where the sky cracks and flashes.'
     }
   ]
@@ -1302,7 +1302,7 @@ export const captureGenesect: LegendaryQuest = {
     msg: 'Team Plasma resurrected this Pokémon from an ancient fossil. Catching other fossil Pokémon may help with the research.'
   }, {
     completed: requirePokemon([
-      P.Leavanny, P.Scolipede, P.Crustle, /* P.Accelgor */, P.Galvantula, P.Durant, /* P.Volcarona */
+      P.Leavanny, P.Scolipede, P.Crustle, /* P.Accelgor, */ P.Galvantula, P.Durant, /* P.Volcarona */
     ]),
     msg: 'You see a burst of energy which may be coming from a Bug-type Pokémon. What Bug-type Pokémon in Unova could it be?',
   }, {

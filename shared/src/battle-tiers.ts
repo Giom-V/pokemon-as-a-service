@@ -15,7 +15,7 @@ export type Tier =
   'Plasma Cup' |
   'Tiny Cup'
 
-function fromDatabase(tier: Tier) {
+function fromDatabase(tier: Tier): BadgeId[] {
   return [
     ...fromRegion(kanto, tier),
     ...fromRegion(johto, tier),
@@ -25,13 +25,13 @@ function fromDatabase(tier: Tier) {
   ]
 }
 
-function fromRegion(region: PokemonData, tier: Tier) {
-  const ids = []
+function fromRegion(region: PokemonData, tier: Tier): BadgeId[] {
+  const ids: BadgeId[] = []
   const entries = Object.entries(region)
   entries.forEach(value => {
     const [key, pokemon] = value
     if (pokemon.tiers?.includes(tier)) {
-      ids.push(key)
+      ids.push(key as BadgeId)
     }
   })
   return ids

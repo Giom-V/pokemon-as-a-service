@@ -170,7 +170,7 @@ export function getNextPlotCost(berryPlots: number = 0) {
 export function getHarvestTime(berry: ItemId, harvestTime: number, fertilizer: ItemId = 'oran') {
   const berryMeta = ITEMS[berry] as Berry
   // Check on effect on mulch
-  const timeDiff = fertilizerGrowth[fertilizer || 'oran'](berryMeta.growTime * HOUR)
+  const timeDiff = fertilizerGrowth[fertilizer || 'oran']!(berryMeta.growTime * HOUR)
   return timeDiff + harvestTime
 }
 
@@ -220,7 +220,7 @@ export function isEmptyPlot(plot?: BerryPlot) {
 
 export function getYield(berry: Berry, fertilizer: ItemId = 'oran') {
   let count = Math.random() * (berry.yield.max - berry.yield.min) + berry.yield.min
-  return Math.floor(fertilizerYield[fertilizer](count))
+  return Math.floor(fertilizerYield[fertilizer]!(count))
 }
 
 // =1/A2*POW(2,(A2-10)/10)
@@ -229,9 +229,9 @@ export function encounterRate(berryPlots: number = 1) {
 }
 
 export function randomVariant(pkmn: PokemonDoc) {
-  if (pkmn.novelMoves?.length > 1) {
+  if (pkmn.novelMoves?.length! > 1) {
     // Has var1 - varX
-    return Math.max(1, Math.ceil(Math.random() * (pkmn.novelMoves.length - 1)))
+    return Math.max(1, Math.ceil(Math.random() * (pkmn.novelMoves!.length - 1)))
   }
   return undefined // No variant, not a var0
 }
@@ -240,7 +240,7 @@ const randomItem = (array: any[]) => {
   return array[Math.floor(array.length * Math.random())]
 }
 
-export function getFertilizerPokemon(fertilizer: ItemId = 'oran'): Badge {
+export function getFertilizerPokemon(fertilizer: ItemId = 'oran'): Badge | undefined {
   const pkmn: BadgeId = (() => {
     if (!fertilizer) {
       return undefined
@@ -248,16 +248,15 @@ export function getFertilizerPokemon(fertilizer: ItemId = 'oran'): Badge {
     if (!feritilizerPokemon[fertilizer]) {
       return undefined
     }
-    if (!feritilizerPokemon[fertilizer].length) {
+    if (!feritilizerPokemon[fertilizer]!.length) {
       return undefined
     }
-    return randomItem(feritilizerPokemon[fertilizer])
+    return randomItem(feritilizerPokemon[fertilizer]!)
   })()
   if (!pkmn) {
     return undefined
   }
-  const entry = Pkmn.get(
-    pkmn)
+  const entry = Pkmn.get(pkmn)!
   const badge = new Badge(pkmn)
   badge.variant = randomVariant(entry)
   if (entry.gender) {

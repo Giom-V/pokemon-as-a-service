@@ -1286,7 +1286,7 @@ function genTm(number: number, move: MoveId, params: TmTr): Item {
     sell: params.sell || 0,
     battle: true,
     daycare: false,
-    description: MoveTypeMap[move].flavor,
+    description: MoveTypeMap[move]!.flavor,
     functional: params.functional || false
   }
 }
@@ -1299,7 +1299,7 @@ function genTr(number: number, move: MoveId, params: TmTr): Item {
     sell: params.sell || 0,
     battle: true,
     daycare: false,
-    description: MoveTypeMap[move].flavor,
+    description: MoveTypeMap[move]!.flavor,
     functional: params.functional || false
   }
 }

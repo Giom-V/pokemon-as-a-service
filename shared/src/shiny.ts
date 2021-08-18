@@ -13,7 +13,7 @@ import { PokemonData } from './pokemon/types'
 export type CanBeShiny = 'WILD' | 'SYNCABLE' | 'FALSE'
 
 function gen(min: number, max: number) {
-  const arr = []
+  const arr: string[] = []
   for (let i = min; i <= max; i++) {
     arr.push(`potw-${i.toString().padStart(3, '0')}`)
   }
@@ -21,7 +21,7 @@ function gen(min: number, max: number) {
 }
 
 function fromDatabase(region: PokemonData, category: CanBeShiny) {
-  const ids = []
+  const ids: string[] = []
   const entries = Object.entries(region)
   entries.forEach(value => {
     const [key, pokemon] = value
