@@ -3861,7 +3861,7 @@ export const Movepool: Movepool = {
       move.power = updatedMove.power
       move.type = updatedMove.type
       move.onAfterMove = updatedMove.onAfterMove
-      log.push(updatedMove.onBeforeMove(input))
+      log.push(updatedMove.onBeforeMove?.(input))
       return log
     },
     onAfterMove: nop,
@@ -5772,11 +5772,11 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onBeforeMove: ({caster, move}) => {
       const heldItem = caster.heldItem?.name
-      const itemToType = {
+      const itemToType: Partial<Record<ItemId, Type>> = {
         'shockdrive': 'Electric',
         'burndrive': 'Fire',
         'chilldrive': 'Ice',
-        'dowsedrive': 'Water',
+        'dousedrive': 'Water',
       }
       if (itemToType[heldItem]) {
         move.type = itemToType[heldItem]
