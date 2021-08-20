@@ -64,6 +64,78 @@ $_documentContainer.innerHTML = `<dom-module id="shared-styles">
         background-color: var(--input-bg);
         color: var(--app-text-color);
       }
+
+      span.type.Bug {
+        color: var(--type-bug);
+      }
+      
+      span.type.Dark {
+        color: var(--type-dark)
+      }
+      
+      span.type.Dragon {
+        color: var(--type-dragon);
+      }
+      
+      span.type.Electric {
+        color: var(--type-electric);
+      }
+      
+      span.type.Fairy {
+        color: var(--type-fairy);
+      }
+      
+      span.type.Fighting {
+        color: var(--type-fighting);
+      }
+      
+      span.type.Fire {
+        color: var(--type-fire);
+      }
+      
+      span.type.Flying {
+        color: var(--type-flying);
+      }
+      
+      span.type.Ghost {
+        color: var(--type-ghost);
+      }
+      
+      span.type.Grass {
+        color: var(--type-grass);
+      }
+      
+      span.type.Ground {
+        color: var(--type-ground);
+      }
+      
+      span.type.Ice {
+        color: var(--type-ice);
+      }
+      
+      span.type.Normal {
+        color: var(--type-normal);
+      }
+      
+      span.type.Poison {
+        color: var(--type-poison);
+      }
+      
+      span.type.Psychic {
+        color: var(--type-psychic);
+      }
+      
+      span.type.Rock {
+        color: var(--type-rock);
+      }
+      
+      span.type.Steel {
+        color: var(--type-steel);
+      }
+      
+      span.type.Water {
+        color: var(--type-water);
+      }
     </style>
   </template>
 </dom-module>`;

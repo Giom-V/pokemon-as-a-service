@@ -177,7 +177,7 @@ export function addIf(pokemon: BadgeId, opts: EncounterRule, params: EncounterPa
   return []
 }
 
-const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location?: Location, format: EncounterParamFormat = 'List') => {
+const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
   const p: EncounterParams = {user: user as Users.Doc, location, format}
   const time = timeOfDay(spacetime(now, location?.timezone))
 
@@ -455,8 +455,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Swablu, {gate: CATCH_CHARM_GSC, weather: 'Fog'}, p))
   list.push(...addIf(P.Corphish, {gate: CATCH_CHARM_GSC, region: 'Mediterranean'}, p))
   list.push(...addIf(P.Claydol, {gate: CATCH_CHARM_GSC, other: time === 'Day'}, p))
-  list.push(...addIf(P.Castform, {gate: CATCH_CHARM_GSC, weather: 'Cloudy'}, p))
-  list.push(...addIf(P.Castform, {gate: CATCH_CHARM_GSC, weather: 'Fog'}, p))
+  list.push(...addIf(Pokemon(P.Castform, {}), {gate: CATCH_CHARM_GSC, weather: 'Cloudy'}, p))
+  list.push(...addIf(Pokemon(P.Castform, {}), {gate: CATCH_CHARM_GSC, weather: 'Fog'}, p))
   list.push(...addIf(P.Castform_Sunny, {gate: CATCH_CHARM_GSC, weather: 'Heat Wave'}, p))
   list.push(...addIf(P.Castform_Sunny, {gate: CATCH_CHARM_GSC, weather: 'Sunny'}, p))
   list.push(...addIf(P.Castform_Rainy, {gate: CATCH_CHARM_GSC, weather: 'Rain'}, p))
@@ -733,15 +733,14 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   }
 }
 
-function ENCOUNTERS_LEGENDARY(user: Users.Doc, _, location): Encounter {
-  const p = {user: user as Users.Doc, location}
+function ENCOUNTERS_LEGENDARY(user: Users.Doc, _, location, format: EncounterParamFormat = 'List'): Encounter {
+  const p = {user: user as Users.Doc, location, format}
 
-  const list: BadgeId[] = [
-    P.Articuno,
-    P.Zapdos,
-    P.Moltres,
-    P.Dragonite,
-  ]
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Articuno, {count: 1}, p))
+  list.push(...addIf(P.Zapdos, {count: 1}, p))
+  list.push(...addIf(P.Moltres, {count: 1}, p))
+  list.push(...addIf(P.Dragonite, {count: 1}, p))
 
   // Johto
   list.push(...addIf(P.Raikou, {gate: CATCH_CHARM_RBY}, p))
@@ -778,23 +777,22 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, _, location): Encounter {
   }
 }
 
-const ENCOUNTERS_SAFARI = (user, _, location) => {
-  const p = {user: user as Users.Doc, location}
+const ENCOUNTERS_SAFARI = (user, _, location, format: EncounterParamFormat = 'List') => {
+  const p = {user: user as Users.Doc, location, format}
 
-  const list: BadgeId[] = [
-    P.Nidoran_F,
-    P.Nidoran_M,
-    P.Doduo,
-    P.Exeggcute,
-    P.Rhyhorn,
-    P.Chansey,
-    P.Tangela,
-    P.Kangaskhan,
-    P.Scyther,
-    P.Pinsir,
-    P.Tauros,
-    P.Dratini,
-  ]
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Nidoran_F, {count: 1}, p))
+  list.push(...addIf(P.Nidoran_M, {count: 1}, p))
+  list.push(...addIf(P.Doduo, {count: 1}, p))
+  list.push(...addIf(P.Exeggcute, {count: 1}, p))
+  list.push(...addIf(P.Rhyhorn, {count: 1}, p))
+  list.push(...addIf(P.Chansey, {count: 1}, p))
+  list.push(...addIf(P.Tangela, {count: 1}, p))
+  list.push(...addIf(P.Kangaskhan, {count: 1}, p))
+  list.push(...addIf(P.Scyther, {count: 1}, p))
+  list.push(...addIf(P.Pinsir, {count: 1}, p))
+  list.push(...addIf(P.Tauros, {count: 1}, p))
+  list.push(...addIf(P.Dratini, {count: 1}, p))
 
   // Sinnoh
   list.push(...addIf(P.Staravia, {gate: CATCH_CHARM_RSE}, p))
@@ -813,19 +811,18 @@ const ENCOUNTERS_SAFARI = (user, _, location) => {
 }
 
 // Fast Ball
-const ENCOUNTERS_WHITE_APRICORN = (user, _, location) => {
-  const p = {user: user as Users.Doc, location}
+const ENCOUNTERS_WHITE_APRICORN = (user, _, location, format: EncounterParamFormat = 'List') => {
+  const p = {user: user as Users.Doc, location, format}
 
-  const list: BadgeId[] = [
-    P.Dugtrio,
-    P.Persian,
-    P.Kadabra,
-    P.Rapidash,
-    P.Electrode,
-    P.Scyther,
-    P.Jumpluff,
-    P.Sneasel,
-  ]
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Dugtrio, {count: 1}, p))
+  list.push(...addIf(P.Persian, {count: 1}, p))
+  list.push(...addIf(P.Kadabra, {count: 1}, p))
+  list.push(...addIf(P.Rapidash, {count: 1}, p))
+  list.push(...addIf(P.Electrode, {count: 1}, p))
+  list.push(...addIf(P.Scyther, {count: 1}, p))
+  list.push(...addIf(P.Jumpluff, {count: 1}, p))
+  list.push(...addIf(P.Sneasel, {count: 1}, p))
 
   // Hoenn
   list.push(...addIf(P.Grovyle, {gate: CATCH_CHARM_GSC}, p))
@@ -838,18 +835,18 @@ const ENCOUNTERS_WHITE_APRICORN = (user, _, location) => {
 }
 
 // Friend Ball
-const ENCOUNTERS_GREEN_APRICORN = () => {
-  const list: BadgeId[] = [
-    P.Golbat,
-    P.Eevee,
-    P.Eevee,
-    P.Chansey,
-    P.Pikachu,
-    P.Clefairy,
-    P.Jigglypuff,
-    P.Togetic,
-    P.Marill,
-  ]
+const ENCOUNTERS_GREEN_APRICORN = (user, _, location, format: EncounterParamFormat = 'List') => {
+  const p = {user: user as Users.Doc, location, format}
+
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Golbat, {count: 1}, p))
+  list.push(...addIf(P.Eevee, {count: 2}, p))
+  list.push(...addIf(P.Chansey, {count: 1}, p))
+  list.push(...addIf(P.Pikachu, {count: 1}, p))
+  list.push(...addIf(P.Clefairy, {count: 1}, p))
+  list.push(...addIf(P.Jigglypuff, {count: 1}, p))
+  list.push(...addIf(P.Togetic, {count: 1}, p))
+  list.push(...addIf(P.Marill, {count: 1}, p))
 
   return {
     shinyMultipler: 1,
@@ -859,20 +856,19 @@ const ENCOUNTERS_GREEN_APRICORN = () => {
 }
 
 // Heavy Ball
-const ENCOUNTERS_BLACK_APRICORN = (user, _, location) => {
-  const p = {user: user as Users.Doc, location}
+const ENCOUNTERS_BLACK_APRICORN = (user, _, location, format: EncounterParamFormat = 'List') => {
+  const p = {user: user as Users.Doc, location, format}
 
-  const list: BadgeId[] = [
-    P.Snorlax,
-    P.Gyarados,
-    P.Onix,
-    P.Graveler,
-    P.Dragonite,
-    P.Ursaring,
-    P.Mantine,
-    P.Pupitar,
-    P.Tyranitar,
-  ]
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Snorlax, {count: 1}, p))
+  list.push(...addIf(P.Gyarados, {count: 1}, p))
+  list.push(...addIf(P.Onix, {count: 1}, p))
+  list.push(...addIf(P.Graveler, {count: 1}, p))
+  list.push(...addIf(P.Dragonite, {count: 1}, p))
+  list.push(...addIf(P.Ursaring, {count: 1}, p))
+  list.push(...addIf(P.Mantine, {count: 1}, p))
+  list.push(...addIf(P.Pupitar, {count: 1}, p))
+  list.push(...addIf(P.Tyranitar, {count: 1}, p))
 
   // Hoenn
   list.push(...addIf(P.Hariyama, {gate: CATCH_CHARM_GSC}, p))
@@ -885,19 +881,18 @@ const ENCOUNTERS_BLACK_APRICORN = (user, _, location) => {
 }
 
 // Level Ball
-const ENCOUNTERS_RED_APRICORN = (user, _, location) => {
-  const p = {user: user as Users.Doc, location}
+const ENCOUNTERS_RED_APRICORN = (user, _, location, format: EncounterParamFormat = 'List') => {
+  const p = {user: user as Users.Doc, location, format}
 
-  const list: BadgeId[] = [
-    P.Butterfree,
-    P.Beedrill,
-    P.Furret,
-    P.Noctowl,
-    P.Ledian,
-    P.Ariados,
-    P.Quagsire,
-    P.Flaaffy,
-  ]
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Butterfree, {count: 1}, p))
+  list.push(...addIf(P.Beedrill, {count: 1}, p))
+  list.push(...addIf(P.Furret, {count: 1}, p))
+  list.push(...addIf(P.Noctowl, {count: 1}, p))
+  list.push(...addIf(P.Ledian, {count: 1}, p))
+  list.push(...addIf(P.Ariados, {count: 1}, p))
+  list.push(...addIf(P.Quagsire, {count: 1}, p))
+  list.push(...addIf(P.Flaaffy, {count: 1}, p))
 
   // Hoenn
   list.push(...addIf(P.Linoone, {gate: CATCH_CHARM_GSC}, p))
@@ -910,19 +905,18 @@ const ENCOUNTERS_RED_APRICORN = (user, _, location) => {
 }
 
 // Love Ball
-const ENCOUNTERS_PINK_APRICORN = (user, _, location) => {
-  const p = {user: user as Users.Doc, location}
+const ENCOUNTERS_PINK_APRICORN = (user, _, location, format: EncounterParamFormat = 'List') => {
+  const p = {user: user as Users.Doc, location, format}
 
-  const list: BadgeId[] = [
-    P.Nidoran_F,
-    P.Nidoran_M,
-    P.Tauros,
-    P.Chansey,
-    P.Jynx,
-    P.Nidorina,
-    P.Nidorino,
-    P.Miltank,
-  ]
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Nidoran_F, {count: 1}, p))
+  list.push(...addIf(P.Nidoran_M, {count: 1}, p))
+  list.push(...addIf(P.Tauros, {count: 1}, p))
+  list.push(...addIf(P.Chansey, {count: 1}, p))
+  list.push(...addIf(P.Jynx, {count: 1}, p))
+  list.push(...addIf(P.Nidorina, {count: 1}, p))
+  list.push(...addIf(P.Nidorino, {count: 1}, p))
+  list.push(...addIf(P.Miltank, {count: 1}, p))
 
   // Hoenn
   list.push(...addIf(P.Ralts, {gate: CATCH_CHARM_GSC}, p))
@@ -936,19 +930,18 @@ const ENCOUNTERS_PINK_APRICORN = (user, _, location) => {
 }
 
 // Lure Ball
-const ENCOUNTERS_BLUE_APRICORN = (user, _, location) => {
-  const p = {user: user as Users.Doc, location}
+const ENCOUNTERS_BLUE_APRICORN = (user, _, location, format: EncounterParamFormat = 'List') => {
+  const p = {user: user as Users.Doc, location, format}
 
-  const list: BadgeId[] = [
-    P.Goldeen,
-    P.Magikarp,
-    P.Totodile,
-    P.Chinchou,
-    P.Qwilfish,
-    P.Corsola,
-    P.Remoraid,
-    P.Mantine,
-  ]
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Goldeen, {count: 1}, p))
+  list.push(...addIf(P.Magikarp, {count: 1}, p))
+  list.push(...addIf(P.Totodile, {count: 1}, p))
+  list.push(...addIf(P.Chinchou, {count: 1}, p))
+  list.push(...addIf(P.Qwilfish, {count: 1}, p))
+  list.push(...addIf(P.Corsola, {count: 1}, p))
+  list.push(...addIf(P.Remoraid, {count: 1}, p))
+  list.push(...addIf(P.Mantine, {count: 1}, p))
 
   // Hoenn
   list.push(...addIf(P.Luvdisc, {gate: CATCH_CHARM_GSC}, p))
@@ -961,19 +954,18 @@ const ENCOUNTERS_BLUE_APRICORN = (user, _, location) => {
 }
 
 // Moon Ball
-const ENCOUNTERS_YELLOW_APRICORN = (user, _, location) => {
-  const p = {user: user as Users.Doc, location}
+const ENCOUNTERS_YELLOW_APRICORN = (user, _, location, format: EncounterParamFormat = 'List') => {
+  const p = {user: user as Users.Doc, location, format}
 
-  const list: BadgeId[] = [
-    P.Eevee,
-    P.Nidorina,
-    P.Nidorino,
-    P.Clefairy,
-    P.Jigglypuff,
-    P.Murkrow,
-    P.Sneasel,
-    P.Houndour,
-  ]
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Eevee, {count: 1}, p))
+  list.push(...addIf(P.Nidorina, {count: 1}, p))
+  list.push(...addIf(P.Nidorino, {count: 1}, p))
+  list.push(...addIf(P.Clefairy, {count: 1}, p))
+  list.push(...addIf(P.Jigglypuff, {count: 1}, p))
+  list.push(...addIf(P.Murkrow, {count: 1}, p))
+  list.push(...addIf(P.Sneasel, {count: 1}, p))
+  list.push(...addIf(P.Houndour, {count: 1}, p))
 
   // Hoenn
   list.push(...addIf(P.Skitty, {gate: CATCH_CHARM_GSC}, p))
@@ -986,26 +978,25 @@ const ENCOUNTERS_YELLOW_APRICORN = (user, _, location) => {
 }
 
 // Sport Ball
-const ENCOUNTERS_BUG_CATCHING = (user, now: Date, location?: Location) => {
-  const p = {user: user as Users.Doc, location}
+const ENCOUNTERS_BUG_CATCHING = (user, _, location: Location, format: EncounterParamFormat = 'List') => {
+  const p = {user: user as Users.Doc, location, format}
 
-  const list: BadgeId[] = [
-    P.Caterpie,
-    P.Metapod,
-    P.Butterfree,
-    P.Weedle,
-    P.Kakuna,
-    P.Beedrill,
-    P.Paras,
-    P.Venonat,
-    P.Scyther,
-    P.Pinsir,
-    P.Ledyba,
-    P.Ledian,
-    P.Spinarak,
-    P.Ariados,
-    P.Pineco,
-  ]
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Caterpie, {count: 2}, p))
+  list.push(...addIf(P.Metapod, {count: 2}, p))
+  list.push(...addIf(P.Butterfree, {count: 1}, p))
+  list.push(...addIf(P.Weedle, {count: 2}, p))
+  list.push(...addIf(P.Kakuna, {count: 2}, p))
+  list.push(...addIf(P.Beedrill, {count: 1}, p))
+  list.push(...addIf(P.Paras, {count: 2}, p))
+  list.push(...addIf(P.Venonat, {count: 2}, p))
+  list.push(...addIf(P.Scyther, {count: 1}, p))
+  list.push(...addIf(P.Pinsir, {count: 1}, p))
+  list.push(...addIf(P.Ledyba, {count: 2}, p))
+  list.push(...addIf(P.Ledian, {count: 2}, p))
+  list.push(...addIf(P.Spinarak, {count: 2}, p))
+  list.push(...addIf(P.Ariados, {count: 1}, p))
+  list.push(...addIf(P.Pineco, {count: 2}, p))
 
   list.push(...addIf(P.Scyther, {other: bugcatchingContest(), count: 5}, p))
   list.push(...addIf(P.Pinsir, {other: bugcatchingContest(), count: 5}, p))
@@ -1028,17 +1019,17 @@ const ENCOUNTERS_BUG_CATCHING = (user, now: Date, location?: Location) => {
   }
 }
 
-const ENCOUNTERS_DIVE = () => {
-  const list: BadgeId[] = [
-    P.Sharpedo,
-    P.Relicanth,
-    P.Lanturn,
-    P.Corsola,
-    P.Horsea,
-    P.Staryu,
-    P.Clamperl,
-    P.Luvdisc,
-  ]
+const ENCOUNTERS_DIVE = (user, _, location, format: EncounterParamFormat = 'List') => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Sharpedo, {count: 1}, p))
+  list.push(...addIf(P.Relicanth, {count: 1}, p))
+  list.push(...addIf(P.Lanturn, {count: 1}, p))
+  list.push(...addIf(P.Corsola, {count: 1}, p))
+  list.push(...addIf(P.Horsea, {count: 1}, p))
+  list.push(...addIf(P.Staryu, {count: 1}, p))
+  list.push(...addIf(P.Clamperl, {count: 1}, p))
+  list.push(...addIf(P.Luvdisc, {count: 1}, p))
 
   return {
     shinyMultipler: 1,
@@ -1065,17 +1056,18 @@ const ENCOUNTERS_DIVE = () => {
   }
 }
 
-const ENCOUNTERS_LUXURY = () => {
-  const list: BadgeId[] = [
-    P.Skitty,
-    P.Chansey,
-    P.Golbat,
-    P.Jigglypuff,
-    P.Eevee,
-    P.Pikachu,
-    P.Clefairy,
-    P.Marill,
-  ]
+const ENCOUNTERS_LUXURY = (user, _, location, format: EncounterParamFormat = 'List') => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+  
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Skitty, {count: 1}, p))
+  list.push(...addIf(P.Chansey, {count: 1}, p))
+  list.push(...addIf(P.Golbat, {count: 1}, p))
+  list.push(...addIf(P.Jigglypuff, {count: 1}, p))
+  list.push(...addIf(P.Eevee, {count: 2}, p))
+  list.push(...addIf(P.Pikachu, {count: 1}, p))
+  list.push(...addIf(P.Clefairy, {count: 1}, p))
+  list.push(...addIf(P.Marill, {count: 1}, p))
 
   return {
     shinyMultipler: 1,
@@ -1092,16 +1084,17 @@ const ENCOUNTERS_LUXURY = () => {
   }
 }
 
-const ENCOUNTERS_NEST = () => {
-  const list: BadgeId[] = [
-    P.Caterpie,
-    P.Weedle,
-    P.Ledyba,
-    P.Spinarak,
-    P.Wooper,
-    P.Mareep,
-    P.Wurmple,
-  ]
+const ENCOUNTERS_NEST = (user, _, location, format: EncounterParamFormat = 'List') => {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Caterpie, {count: 1}, p))
+  list.push(...addIf(P.Weedle, {count: 1}, p))
+  list.push(...addIf(P.Ledyba, {count: 1}, p))
+  list.push(...addIf(P.Spinarak, {count: 1}, p))
+  list.push(...addIf(P.Wooper, {count: 1}, p))
+  list.push(...addIf(P.Mareep, {count: 1}, p))
+  list.push(...addIf(P.Wurmple, {count: 1}, p))
 
   return {
     shinyMultipler: 1,
@@ -1118,28 +1111,27 @@ const ENCOUNTERS_NEST = () => {
   }
 }
 
-const ENCOUNTERS_NET = (user, __, location?: Location) => {
-  const p = {user: user as Users.Doc, location}
-  const list: BadgeId[] = [
-    P.Pineco,
-    P.Silcoon,
-    P.Cascoon,
-    P.Slowpoke,
-    P.Remoraid,
-    P.Goldeen,
-    P.Staryu,
-    P.Surskit,
-  ]
+const ENCOUNTERS_NET = (user, __, location: Location, format: EncounterParamFormat = 'List') => {
+  const p = {user: user as Users.Doc, location, format}
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Pineco, {count: 1}, p))
+  list.push(...addIf(P.Silcoon, {count: 1}, p))
+  list.push(...addIf(P.Cascoon, {count: 1}, p))
+  list.push(...addIf(P.Slowpoke, {count: 1}, p))
+  list.push(...addIf(P.Remoraid, {count: 1}, p))
+  list.push(...addIf(P.Goldeen, {count: 1}, p))
+  list.push(...addIf(P.Staryu, {count: 1}, p))
+  list.push(...addIf(P.Surskit, {count: 1}, p))
 
-  list.push(...addIf(P.Feebas, {other: location?.feebas, count: 1}, p))
+  list.push(...addIf(P.Feebas, {other: location.feebas, count: 1}, p))
 
   return {
     shinyMultipler: 1,
     list,
     guaranteedItem: (species) => {
       const p = Math.random()
-      if (species === P.Feebas && p < 0.15) {
-        return 'prismscale' // 15%
+      if (species === P.Feebas && p < 0.25) {
+        return 'prismscale' // 25%
       }
       if (p < 0.025) {
         return 'mysticwater'
@@ -1151,18 +1143,17 @@ const ENCOUNTERS_NET = (user, __, location?: Location) => {
   }
 }
 
-const ENCOUNTERS_DUSK = (user, now: Date, location: Location) => {
-  const p = {user: user as Users.Doc, location}
+const ENCOUNTERS_DUSK = (user, now: Date, location: Location, format: EncounterParamFormat = 'List') => {
+  const p = {user: user as Users.Doc, location, format}
   const time = timeOfDay(spacetime(now, location.timezone))
 
-  const list: BadgeId[] = [
-    P.Zubat,
-    P.Sneasel,
-    P.Houndour,
-    P.Gligar,
-    P.Murkrow,
-    P.Misdreavus,
-  ]
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Zubat, {count: 1}, p))
+  list.push(...addIf(P.Sneasel, {count: 1}, p))
+  list.push(...addIf(P.Houndour, {count: 1}, p))
+  list.push(...addIf(P.Gligar, {count: 1}, p))
+  list.push(...addIf(P.Murkrow, {count: 1}, p))
+  list.push(...addIf(P.Misdreavus, {count: 1}, p))
 
   // Hoenn
   list.push(...addIf(P.Duskull, {gate: CATCH_CHARM_GSC}, p))
@@ -1180,16 +1171,28 @@ const ENCOUNTERS_DUSK = (user, now: Date, location: Location) => {
   }
 }
 
-function ENCOUNTERS_QUICK(user): Encounter {
-  const hoenn =  enableRse(user)
-  const list: BadgeId[] = [
-    P.Electabuzz, P.Magmar, P.Tangela, P.Yanma, P.Lickitung, P.Aipom,
-    P.Gligar, P.Sneasel, P.Magneton, P.Rhyhorn, P.Porygon, P.Murkrow,
-    P.Misdreavus,
-  ]
-  if (hoenn) {
-    list.push(P.Nosepass, P.Duskull, P.Roselia, P.Ralts, P.Snorunt)
-  }
+function ENCOUNTERS_QUICK(user, _, location, format: EncounterParamFormat = 'List'): Encounter {
+  const p: EncounterParams = {user: user as Users.Doc, location, format}
+  
+  const list: BadgeId[] = []
+  list.push(...addIf(P.Electabuzz, {count: 1}, p))
+  list.push(...addIf(P.Magmar, {count: 1}, p))
+  list.push(...addIf(P.Tangela, {count: 1}, p))
+  list.push(...addIf(P.Yanma, {count: 1}, p))
+  list.push(...addIf(P.Lickitung, {count: 1}, p))
+  list.push(...addIf(P.Aipom, {count: 1}, p))
+  list.push(...addIf(P.Gligar, {count: 1}, p))
+  list.push(...addIf(P.Sneasel, {count: 1}, p))
+  list.push(...addIf(P.Magneton, {count: 1}, p))
+  list.push(...addIf(P.Rhyhorn, {count: 1}, p))
+  list.push(...addIf(P.Porygon, {count: 1}, p))
+  list.push(...addIf(P.Murkrow, {count: 1}, p))
+  list.push(...addIf(P.Misdreavus, {count: 1}, p))
+  list.push(...addIf(P.Nosepass, {gate: CATCH_CHARM_RSE, count: 1}, p))
+  list.push(...addIf(P.Duskull, {gate: CATCH_CHARM_RSE, count: 1}, p))
+  list.push(...addIf(P.Roselia, {gate: CATCH_CHARM_RSE, count: 1}, p))
+  list.push(...addIf(P.Ralts, {gate: CATCH_CHARM_RSE, count: 1}, p))
+  list.push(...addIf(P.Snorunt, {gate: CATCH_CHARM_RSE, count: 1}, p))
 
   return {
     list,
@@ -1265,7 +1268,7 @@ export const ENCOUNTERS: EncounterTable = {
     }
   },
   premierball: (user, time, location) => {
-    const {list, guaranteedItem} = ENCOUNTERS_COMMON(user, time, location)
+    const {list, guaranteedItem} = ENCOUNTERS_COMMON(user, time, location!)
     return {
       shinyMultipler: 3,
       list,

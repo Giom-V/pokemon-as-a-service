@@ -1,4 +1,4 @@
-const {ENCOUNTERS} = require('./functions/lib/encounter')
+const {ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15} = require('./functions/lib/encounter')
 const { Globe } = require('./functions/lib/shared/locations-list')
 
 const pokemonMap = {}
@@ -37,6 +37,27 @@ for (const [item, tableFn] of Object.entries(ENCOUNTERS)) {
   })
 }
 
-console.log('export const ENCOUNTER_MAP = ')
+const itemMap = {}
+for (const [key, value] of Object.entries(HOLD_ITEMS_5)) {
+  const items = Array.isArray(value) ? value : [value]
+  if (key in itemMap) {
+    itemMap[key].push(...items)
+  } else {
+    itemMap[key] = [...items]
+  }
+}
 
-console.log(JSON.stringify(pokemonMap))
+for (const [key, value] of Object.entries(HOLD_ITEMS_15)) {
+  const items = Array.isArray(value) ? value : [value]
+  if (key in itemMap) {
+    itemMap[key].push(...items)
+  } else {
+    itemMap[key] = [...items]
+  }
+}
+
+console.log('export const ENCOUNTER_MAP = ')
+console.log(JSON.stringify(pokemonMap).replace(/}],"/g, '}],\n"'))
+
+console.log('export const HOLD_ITEMS = ')
+console.log(JSON.stringify(itemMap).replace(/],"/g, '],\n"'))

@@ -34,12 +34,14 @@ import '@polymer/paper-toggle-button/paper-toggle-button.js';
 import './datalist-items'
 import './datalist-pokemon'
 import './dialog-location'
+import './dialog-pokedex'
 import './my-icons.js';
 import './pagination-container'
 import './picker-items';
 import './picker-items-dialog';
 import './picker-pokemon';
 import './picker-pokemon-dialog';
+import './move-span';
 import './sprite-item';
 import './sprite-pokemon';
 import './stats-hexagon';
