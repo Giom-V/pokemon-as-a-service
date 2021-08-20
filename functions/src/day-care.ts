@@ -1,19 +1,18 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge, IBadge } from './shared/badge';
-import { SHINY_LIST } from './shared/shiny';
+import { Badge, IBadge } from './shared/badge2';
 import {SHINY_CHARM} from './shared/quests'
-import { EggGroup, Type } from './shared/pokemon/types';
 import { ItemEntry, ItemEntryAdventureLog } from './items';
 import * as Pkmn from './shared/pokemon'
 import { randomItem } from './utils';
 import * as P from './shared/type-pokemon'
 import { ItemId } from './shared/type-item';
-import { UserDoc, Users } from './db-types';
-import { MoveId } from './shared/type-move';
+import { Users } from './db-types';
 import { hasItem, hasPokemon } from './users.utils';
-import { ItemResponse, getEggBase, canBeShiny, generateEgg, mantykeMethod, compatibleEggGroup, daycareItems } from './day-care.utils';
+import { canBeShiny, generateEgg, mantykeMethod, compatibleEggGroup, daycareItems } from './day-care.utils';
 import {babyProduced} from './shared/breeding-club'
+import { useItem } from './shared/items-availablity';
+import { Globe } from './shared/locations-list';
 
 const db = admin.firestore()
 
@@ -83,7 +82,7 @@ export function updateEggBadge(mother: P.BadgeId, child: P.BadgeId, badge: IBadg
   const {forms, syncableForms} = Pkmn.get(child)!
   if (forms) {
     // For Pokémon like Shellos, their bred form is based on parent (if valid)
-    const motherBadge = Badge.toBadge(mother)
+    const motherBadge = new Badge(mother)
     if (motherBadge.form) {
       badge.form = motherBadge.form
     } else {
@@ -264,31 +263,26 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     if (performEvolution && motherItem! !== 'everstone') {
       // Do an evolution quick
       html += 'Your Pokémon evolved!!\n'
+
+      const evolution = useItem({
+        currentBadges: user.currentBadges,
+        hours: 0, // No-op
+        item: 'rarecandy', // We already guarantee evo, so just go with it
+        items: user.items as any,
+        location: Globe[user.location],
+        target: mother.key,
+      })
+
       // Insert data back to user doc
       await db.runTransaction(async transaction => {
         const userDoc = await transaction.get(userRef)
         const {currentBadges, items} = userDoc.data()!
-        const index = currentBadges.indexOf(motherSpeciesId)
-        const badge = Badge.toBadge(motherSpeciesId)
-        const badgeNext = (() => {
-          if (typeof mother.levelTo === 'string') {
-            return Badge.toBadge(mother.levelTo)
-          }
-          return Badge.toBadge(randomItem(mother.levelTo!))
-        })()
 
-        // Nincada evolution logic
-        if (badge.id === 290) { // Nincada
-          if (items.pokeball > 0) {
-            items.pokeball--
-            const shedinja = Badge.toBadge(Badge.toString(badge))
-            shedinja.id = 292 // Shedinja
-            currentBadges.push(Badge.toString(shedinja)) // Add Shedinja
-          }
-        }
+        currentBadges[evolution.index] = evolution.output
+        evolution.others?.forEach(badge => {
+          currentBadges.push(badge) // For Shedinja
+        })
 
-        badge.id = badgeNext.id
-        currentBadges[index] = Badge.toString(badge)
         transaction.update(userRef, {
           currentBadges, items
         })
@@ -342,31 +336,26 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   if (performEvolution && item !== 'everstone') {
     // Do an evolution quick
     html += 'Your Pokémon evolved!!\n'
+
+    const evolution = useItem({
+      currentBadges: user.currentBadges,
+      hours: 0, // No-op
+      item: 'rarecandy', // We already guarantee evo, so just go with it
+      items: user.items as any,
+      location: Globe[user.location],
+      target: father.key,
+    })
+
     // Insert data back to user doc
     await db.runTransaction(async transaction => {
       const userDoc = await transaction.get(userRef)
       const {currentBadges, items} = userDoc.data()!
-      const index = currentBadges.indexOf(speciesId)
-      const badge = Badge.toBadge(speciesId)
-      const badgeNext = (() => {
-        if (typeof father.levelTo === 'string') {
-          return Badge.toBadge(father.levelTo)
-        }
-        return Badge.toBadge(randomItem(father.levelTo!))
-      })()
+      
+      currentBadges[evolution.index] = evolution.output
+      evolution.others?.forEach(badge => {
+        currentBadges.push(badge) // For Shedinja
+      })
 
-      // Nincada evolution logic
-      if (badge.id === 290) { // Nincada
-        if (items.pokeball > 0) {
-          items.pokeball--
-          const shedinja = Badge.toBadge(Badge.toString(badge))
-          shedinja.id = 292 // Shedinja
-          currentBadges.push(Badge.toString(shedinja)) // Add Shedinja
-        }
-      }
-
-      badge.id = badgeNext.id
-      currentBadges[index] = Badge.toString(badge)
       transaction.update(userRef, {
         currentBadges, items
       })
@@ -543,7 +532,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     if (motherSpecials.eggConsumed || motherSpecials.itemConsumed) {
       items[motherItem]--
     }
-    const badge = Badge.toBadge(egg.species)
+    const badge = new Badge(egg.species)
 
     const eggCanBeShiny = canBeShiny(egg.species as P.BadgeId)
     if (!specials.shiny && !motherSpecials.shiny && eggCanBeShiny.list) {
@@ -562,7 +551,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     if (specials.shiny || motherSpecials.shiny) {
       badge.shiny = true
     }
-    egg.species = Badge.toString(badge)
+    egg.species = badge.toString()
 
     if (!eggs || !Array.isArray(eggs)) {
       eggs = [egg]

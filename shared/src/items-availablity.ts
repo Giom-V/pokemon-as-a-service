@@ -123,7 +123,7 @@ const friendshipPokemon: EvolutionMap = {
 
 export function getPokemonLevel(level) {
   return Object.entries(datastore).filter(([_, value]) => {
-    if (value.levelAt && value.levelAt <= level) {
+    if (value.levelAt !== undefined && value.levelAt <= level) {
       return true
     }
     return false
@@ -940,7 +940,11 @@ export interface UseItemOutput {
 }
 
 const locationSpecificPokemon: BadgeId[] = [P.Magneton, P.Nosepass, P.Eevee]
-const evolutionCandy: ItemId[] = ['expcandyxs', 'expcandys', 'expcandym', 'expcandyl', 'expcandyxl', 'rarecandy']
+// Make a specific list here so that something like 'ragecandybar' doesn't get
+// identified as 'candy'.
+const evolutionCandy: ItemId[] = [
+  'expcandyxs', 'expcandys', 'expcandym', 'expcandyl', 'expcandyxl', 'rarecandy'
+]
 
 export function useItem(params: ItemUsageParams): UseItemOutput {
   const {target, item, location, currentBadges, hours, items} = params

@@ -328,7 +328,8 @@ test('Burmy evolution', t => {
     P.Burmy_Sandy_Female,
     P.Burmy_Trash_Female,
     P.Burmy,
-    Pokemon(P.Burmy, {gender: 'male', form: 'plant'})
+    Pokemon(P.Burmy, {gender: 'male', form: 'plant'}),
+    Pokemon(P.Burmy, {gender: 'male', form: 'plant', var: 1}),
   ]
   const hours = 1
   const location = Globe['US-MTV']
@@ -374,6 +375,16 @@ test('Burmy evolution', t => {
     consumedItem: true,
     index: 5,
     output: Pokemon(P.Mothim, {gender:'male'}),
+  })
+
+  t.deepEqual(useItem({
+    target: Pokemon(P.Burmy, {gender: 'male', form: 'plant', var: 1}),
+    item: 'expcandym',
+    hours, location, currentBadges, items,
+  }), {
+    consumedItem: true,
+    index: 6,
+    output: Pokemon(P.Mothim, {gender:'male', var: 1}),
   })
 })
 
