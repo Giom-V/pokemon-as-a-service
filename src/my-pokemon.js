@@ -47,21 +47,21 @@ class MyPokemon extends PolymerElement {
         }
       </style>
 
-      <div class="card">
-        <h1>My Pokémon</h1>
+      <collapsible-card>
+        <span slot="title">My Pokémon</span>
         <p>Your Pokémon are resting peacefully in the PC.</p>
         <pokemon-picker id="pokemon"></pokemon-picker>
         <div id="pokemon-dedupe"></div>
         <paper-button id="dedupe">Visually De-Duplicate (Experimental, Breaks Click)</paper-button>
-      </div>
+      </collapsible-card>
 
-      <div class="card" id="card-eggs">
-        <h1>My Eggs</h1>
+      <collapsible-card id="card-eggs">
+        <span slot="title">My Eggs</span>
         <p>Your eggs are sitting quietly.</p>
         <div id='eggs'></div>
-      </div>
+      </collapsible-card>
 
-      <div class="card" id="hatch"></div>
+      <collapsible-card id="hatch"></collapsible-card>
     `;
   }
 

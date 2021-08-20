@@ -78,13 +78,23 @@ class PokeMart extends PolymerElement {
 
       <div id="base">
         <collapsible-card>
-          <h1>My Bag</h1>
+          <span slot="title">My Bag</slot>
           <div id="bag"></div>
         </collapsible-card>
 
-        <collapsible-card id="mart-buy-2"></collapsible-card>
-        <collapsible-card id="mart-sell-2"></collapsible-card>
-        <collapsible-card id="mart-bazaar"></collapsible-card>
+        <collapsible-card>
+          <span slot="title">Buy</span>
+          <div id="mart-buy-2"></div>
+        </collapsible-card>
+        <collapsible-card>
+          <span slot="title">Sell</span>
+          <div id="mart-sell-2"></div>
+        </collapsible-card>
+        <collapsible-card>
+          <span slot="title">Bazaar</span>
+          <p>The open bazaar features traveling merchants from all over.</p>
+          <div id="mart-bazaar"></div>
+        </collapsible-card>
 
       </div>
     `;
@@ -195,7 +205,7 @@ class PokeMart extends PolymerElement {
       key: 'trs'
     }]
 
-    this.$['mart-buy-2'].innerHTML = `<h1>Buy</h1>`
+    this.$['mart-buy-2'].innerHTML = ``
     for (const cat of categoriesBuy) {
       this.$['mart-buy-2'].innerHTML += `<h2>${cat.title}</h2>
         ${htmlBuy[cat.key]}<br>
@@ -213,7 +223,7 @@ class PokeMart extends PolymerElement {
         <small id="mart-2-buy-${cat.key}-ctx"></small>`
     }
 
-    this.$['mart-sell-2'].innerHTML = `<h1>Sell</h1>`
+    this.$['mart-sell-2'].innerHTML = ``
     for (const cat of categoriesSell) {
       this.$['mart-sell-2'].innerHTML += `<h2>${cat.title}</h2>
         ${htmlSell[cat.key]}<br>
@@ -231,9 +241,7 @@ class PokeMart extends PolymerElement {
         <small id="mart-2-sell-${cat.key}-ctx"></small>`
     }
 
-    this.$['mart-bazaar'].innerHTML = `<h1>Bazaar</h1>
-      <p>The open bazaar features traveling merchants from all over.</p>
-    `
+    this.$['mart-bazaar'].innerHTML = ``
     for (const [key, merchant] of Object.entries(BAZAAR)) {
       if (!merchant.isOpen(Date.now(), this.items))
       {
@@ -390,7 +398,7 @@ class PokeMart extends PolymerElement {
         button.disabled = ITEMS[el.dataset.key].buy * input.value > this.items.pokeball
         img.src = Sprite.item(el.dataset.key)
         const ctx = this.$.base.querySelector(`#mart-bazaar-${merchant}-ctx`)
-        ctx.innerHTML = `In bag: <b>${BAZAAR[merchant].currency} x${
+        ctx.innerHTML = `In bag: <b>${ITEMS[BAZAAR[merchant].currency].label} x${
             (this.items[BAZAAR[merchant].currency] || 0).toLocaleString()}</b>
           - <b>${ITEMS[el.dataset.key].label} x${
               (this.items[el.dataset.key] || 0).toLocaleString()}</b>`

@@ -54,7 +54,7 @@ class MyFarm extends PolymerElement {
       </style>
 
       <collapsible-card>
-        <h1>Berry Farm</h1>
+        <span slot="title">Berry Farm</span>
         <p>
             You can manage a set of plots with which to grow berries.
             After some time you can harvest them. Sometimes Pokémon will

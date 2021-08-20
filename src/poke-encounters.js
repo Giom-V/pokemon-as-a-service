@@ -147,10 +147,10 @@ class PokeEncounters extends PolymerElement {
           Catch Pokémon you already have
         </paper-toggle-button>
         <br>
-        <em>
+        <small><em>
           Note: If you haven't caught both male/female of a species, you will
           continue to catch them even with this option turned off.
-        </em>
+        </em></small>
         <br>
 
         <paper-button raised id="btn-throw" class="hidden">

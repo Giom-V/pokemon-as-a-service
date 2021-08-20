@@ -250,7 +250,7 @@ class BattleRaids extends PolymerElement {
       </template>
 
       <collapsible-card id="preliminary">
-        <h1>Raid Battles</h1>
+        <span slot="title">Raid Battles</span>
         <p>
             Raids are challenging battles where multiple trainers must cooperate
             to defeat a powerful Pokémon, whose powers have been pushed to the
@@ -304,6 +304,7 @@ class BattleRaids extends PolymerElement {
       </collapsible-card>
 
       <collapsible-card id="raid-list-card">
+        <span slot="title">Active Raids</span>
         <div id="my-raids">
           <template is="dom-if" if="[[myRaids]]">
             <h3>Current raids you are hosting</h3>
@@ -375,7 +376,7 @@ class BattleRaids extends PolymerElement {
       </collapsible-card>
 
       <collapsible-card style="display: none">
-        <h2>Raid History</h2>
+        <span slot="title">Raid History</span>
         <paper-button id="raidHistoryButton" on-tap="getRaidHistory">Get raid history</paper-button>
         <br><br>
         <strong>My record:</strong> {{raidRecord}}
