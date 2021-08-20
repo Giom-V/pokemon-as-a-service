@@ -149,12 +149,11 @@ export interface Move<K> {
   /**
    * The Pokemon that will be impacted by the use of this move.
    */
-  aoe?: AreaOfEffect
+  aoe: AreaOfEffect
   /**
    * User-friendly description of the move.
-   * TODO: Implement this in the TM/TR list.
    */
-  flavor?: string
+  flavor: string
   /**
    * Logic to run before the move is used.
    */

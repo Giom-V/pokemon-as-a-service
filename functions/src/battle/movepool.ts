@@ -1447,6 +1447,7 @@ export const Movepool: Movepool = {
     power: 1,
     type: 'Dark',
     flavor: 'The target is hit by a pulse of dark thoughts. It might flinch.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => Flinch(inp, 0.2)
   },
   'Dark Void': {
@@ -2177,6 +2178,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 1, accuracy: 1, criticalHit: 1,
     flavor: 'The user scatters embers around the target. This may have more effects when paired with friends.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({move, targetPrefix, field}) => {
       if (field.sides[targetPrefix].pledgeGrass || field.sides[targetPrefix].pledgeWater) {
         move.power *= 1.7
@@ -3026,6 +3028,7 @@ export const Movepool: Movepool = {
     power: 1.7,
     type: 'Normal',
     flavor: 'The user unleashes a devastating burst of energy. The user cannot move the next turn.',
+    aoe: 'Single Opponent',
     onAfterMove: RECHARGE
   },
   'Hyper Fang': {
@@ -3080,6 +3083,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack', defenseKey: 'spDefense',
     criticalHit: 1, accuracy: 0.9, power: 1.6,
     flavor: 'The target is hit by a freezer burn. They might burn.',
+    aoe: 'Single Opponent',
     onAfterMove: (inp) => Burn(inp, 0.3),
   },
   'Ice Fang': {
@@ -6210,6 +6214,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack', defenseKey: 'spDefense',
     power: 1, accuracy: 1, criticalHit: 1,
     flavor: 'The user scatters rain around the target. This may have more effects when paired with friends.',
+    aoe: 'Single Opponent',
     onBeforeMove: ({move, targetPrefix, field}) => {
       if (field.sides[targetPrefix].pledgeGrass || field.sides[targetPrefix].pledgeFire) {
         move.power *= 1.7
