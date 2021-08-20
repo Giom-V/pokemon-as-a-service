@@ -90,6 +90,10 @@ const validBadges = [
     'potw-634', 'potw-635', 'potw-629', 'potw-630', 'potw-624',
     'potw-625', 'potw-592', 'potw-593', 'potw-494', 'potw-517',
     'potw-518',
+    // For August 25
+    'potw-564', 'potw-565', 'potw-566', 'potw-567', 'potw-588',
+    'potw-589', 'potw-616', 'potw-617', 'potw-636', 'potw-637',
+    'potw-647', 'potw-648', 'potw-649',
   )
 
 // FIXME: Remove and switch to `pokemon/types` everywhere.

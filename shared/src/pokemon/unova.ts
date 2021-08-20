@@ -88,7 +88,7 @@ export const unova: PokemonData = {
     levelAt: 36, levelTo: 'potw-500',
     pokedex: `When its internal fire flares up, its movements grow sharper and faster. When in trouble, it emits smoke.`,
     hp: 90, attack: 93, defense: 55, spAttack: 70, spDefense: 55, speed: 55,
-    move: ['Flame Charge'],
+    move: ['Flame Charge', 'Karate Chop'],
     moveTMs: [
       'Solar Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 'Fire Blast', 
       'Rollout', 'Iron Tail', 'Rock Tomb', 'Focus Punch', 'Overheat', 
@@ -103,7 +103,7 @@ export const unova: PokemonData = {
     eggBase: 'potw-498', eggGroup: ['Field'],
     pokedex: `It can throw a fire punch by setting its fists on fire with its fiery chin. It cares deeply about its friends.`,
     hp: 90, attack: 93, defense: 55, spAttack: 70, spDefense: 55, speed: 55,
-    move: ['Flare Blitz'],
+    move: ['Flare Blitz', 'Hammer Arm'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Fire Blast', 'Earthquake', 'Rollout', 'Iron Tail', 'Rock Tomb', 
@@ -433,6 +433,7 @@ export const unova: PokemonData = {
   },
   'potw-519': {
     species: 'Pidove', type1: 'Normal', type2: 'Flying',
+    gender: ['male', 'female'],
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-519', eggGroup: ['Flying'],
     levelAt: 21, levelTo: 'potw-520',
@@ -452,6 +453,7 @@ export const unova: PokemonData = {
   'potw-520': {
     species: 'Tranquill', type1: 'Normal', type2: 'Flying',
     tiers: [], shiny: 'FALSE',
+    gender: ['male', 'female'],
     eggBase: 'potw-519', eggGroup: ['Flying'],
     levelAt: 32, levelTo: 'potw-521',
     pokedex: `It can return to its Trainer's location regardless of the distance separating them.`,
@@ -469,6 +471,7 @@ export const unova: PokemonData = {
   },
   'potw-521': {
     species: 'Unfezant', type1: 'Normal', type2: 'Flying',
+    gender: ['male', 'female'],
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'greatball',
     eggBase: 'potw-519', eggGroup: 'Flying',
     pokedex: `Males swing their head plumage to threaten opponents. The females' flying abilities surpass those of the males.`,
@@ -1236,7 +1239,7 @@ export const unova: PokemonData = {
       'Embargo', 'Trick Room', 'Power Split', 'Guard Split', 'Wonder Room', 
       'Telekinesis', 
     ]
-  },/*
+  },
   'potw-564': {
     species: 'Tirtouga', type1: 'Water', type2: 'Rock',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1303,7 +1306,7 @@ export const unova: PokemonData = {
       'Quick Attack', 'Rock Polish', 'Switcheroo', 'Tailwind', 'Endeavor',
       'Hone Claws',
     ]
-  },*/
+  },
   'potw-568': {
     species: 'Trubbish', type1: 'Poison',
     tiers: ['Traditional'], shiny: 'FALSE',
@@ -1654,7 +1657,7 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Iron Tail', 'Charge']
     ],
-  },/*
+  },
   'potw-588': {
     species: 'Karrablast', type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -1681,7 +1684,7 @@ export const unova: PokemonData = {
       'Aerial Ace', 'Giga Impact', 'Secret Power', 'Protect', 'Swagger',
       'Swords Dance', 'Iron Defense', 'Rain Dance', 'Knock Off', 'Screech',
     ]
-  },*/
+  },
   'potw-590': {
     species: 'Foongus', type1: 'Grass', type2: 'Poison',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -2098,7 +2101,7 @@ export const unova: PokemonData = {
       'Defog', 'Hail', 'Rain Dance', 'Knock Off', 'Reflect',
       'Light Screen', 'Haze', 'Mist',
     ]
-  },/*
+  },
   'potw-616': {
     species: 'Shelmet', type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -2126,7 +2129,7 @@ export const unova: PokemonData = {
       'Protect', 'Swagger', 'Agility', 'Sandstorm', 'Rain Dance',
       'Knock Off', 'Quick Attack', 'Power Swap', 'Guard Swap',
     ]
-  },*/
+  },
   'potw-618': {
     species: 'Stunfisk', type1: 'Ground', type2: 'Electric',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
@@ -2421,7 +2424,7 @@ export const unova: PokemonData = {
       'Swagger', 'Thunder Wave', 'Draco Meteor', 'Defog', 'Sunny Day',
       'Rain Dance', 'Reflect', 'Screech', 'Tailwind', 'Work Up',
     ]
-  },/*
+  },
   'potw-636': {
     species: 'Larvesta', type1: 'Bug', type2: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -2449,7 +2452,7 @@ export const unova: PokemonData = {
       'String Shot', 'Protect', 'Swagger', 'Will-O-Wisp', 'Calm Mind',
       'Defog', 'Sunny Day', 'Light Screen', 'Safeguard', 'Tailwind',
     ]
-  },*/
+  },
   'potw-638': {
     species: 'Cobalion', type1: 'Steel', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
@@ -2626,7 +2629,7 @@ export const unova: PokemonData = {
       'Draco Meteor', 'Hail', 'Sunny Day', 'Rain Dance', 'Reflect',
       'Light Screen', 'Safeguard', 'Endeavor', 'Hone Claws',
     ]
-  },/*
+  },
   'potw-646-black': {
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
@@ -2764,5 +2767,5 @@ export const unova: PokemonData = {
       'Self-Destruct', 'Thunder Wave', 'Iron Defense', 'Reflect', 'Light Screen',
       'Screech', 'Quick Attack', 'Rock Polish', 'Hone Claws', 'Telekinesis',
     ]
-  },*/
+  },
 }
