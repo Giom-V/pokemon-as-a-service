@@ -4,14 +4,14 @@ import { Users } from "./db-types"
 import { ItemId } from "./shared/type-item"
 import { hasItem, awardItem } from "./users.utils"
 
-export type ItemBasedFunction = (item: string) => string
+export type ItemBasedFunction = (item?: ItemId) => string
 
 export interface TradeEvolution {
-  badge: string | ItemBasedFunction,
+  badge: P.BadgeId | ItemBasedFunction,
   name1: string,
   name2: string | ItemBasedFunction,
   consumesItem: boolean,
-  valid: (item: ItemId, time?: number) => boolean
+  valid: (item: ItemId, otherSpecies: P.BadgeId) => boolean
 }
 
 export interface TradeEvolutionMap {
@@ -34,6 +34,8 @@ export const validNoOps = [
   P.Clamperl,
   P.Gurdurr,
   P.Boldore,
+  P.Shelmet,
+  P.Karrablast,
 ]
 
 export const tradeEvolutionsMap: TradeEvolutionMap = {
@@ -175,13 +177,27 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
     consumesItem: false,
     valid: () => true
   },
+  [P.Shelmet]: {
+    badge: P.Accelgor,
+    name1: 'Shelmet',
+    name2: 'Accelgor',
+    consumesItem: false,
+    valid: (_, other) => new Badge(other).toSimple() === P.Karrablast
+  },
+  [P.Karrablast]: {
+    badge: P.Escavalier,
+    name1: 'Karrablast',
+    name2: 'Escavalier',
+    consumesItem: false,
+    valid: (_, other) => new Badge(other).toSimple() === P.Shelmet
+  },
 }
 
 // Abstract away trade evolution management
-export const tradeEvolution = (pkmn, item) => {
+export const tradeEvolution = (pkmn: P.BadgeId, item: ItemId = 'oran', other: P.BadgeId) => {
   const badge = new Badge(pkmn).toSimple()
   const details = tradeEvolutionsMap[badge]
-  if (details && details.valid(item)) {
+  if (details && details.valid(item, other)) {
     const badge = (() => {
       if (typeof details.badge === 'string') {
         return new Badge(details.badge)
@@ -224,9 +240,10 @@ export const trainerVerify = (user: Users.Doc, species: P.BadgeId, item?: ItemId
  * @param destinationId Recipient user id
  * @param badge The Pokemon being sent
  * @param item Optional item being sent along with Pokemon
+ * @param otherBadge Pokemon being traded with this one, used for Shelmet/Karrablast.
  * @returns 
  */
-export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: P.BadgeId, item?: ItemId) => {
+export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: P.BadgeId, item?: ItemId, otherBadge?: P.BadgeId) => {
   let html = ''
   let itemEntry: any = undefined
 
@@ -235,7 +252,7 @@ export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: s
     throw new Error(`Origin does not have Pokémon ${badge}: -1`)
   }
   const [badgeId] = origin.currentBadges.splice(index, 1)
-  const tradeEffects = tradeEvolution(badge, item)
+  const tradeEffects = tradeEvolution(badge, item, otherBadge!)
   if (tradeEffects) {
     const swapBadge = new Badge(badgeId)
     swapBadge.id = tradeEffects.badgeId

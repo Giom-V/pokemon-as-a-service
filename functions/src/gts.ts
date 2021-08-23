@@ -132,11 +132,11 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
     try {
       const noteworthy = (() => {
         if (tradeEvolutionsMap[badgeString]) {
-          if (tradeEvolutionsMap[badgeString].valid(data.heldItem as ItemId)) {
+          if (tradeEvolutionsMap[badgeString].valid(data.heldItem as ItemId, data.lookingForId as BadgeId)) {
             if (typeof tradeEvolutionsMap[badgeString].name2 === 'string') {
               return tradeEvolutionsMap[badgeString].name2
             } else {
-              return (tradeEvolutionsMap[badgeString].name2 as ItemBasedFunction)(data.heldItem!)
+              return (tradeEvolutionsMap[badgeString].name2 as ItemBasedFunction)(data.heldItem as ItemId)
             }
           }
           return false
@@ -427,8 +427,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       try {
         trainerVerify(merchant as Users.Doc, lookingForId, lookingForItem) // May throw if not valid
       } catch (e) {
-        throw new functions.https.HttpsError('failed-precondition',
-          'Merchant does not have this Pokémon')
+        throw new functions.https.HttpsError('failed-precondition', e)
       }
 
       console.debug(`${tradeId} - Merchant ${userId} was verified`)
@@ -445,16 +444,15 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
           timestampStale: FieldValue.serverTimestamp()
         })
         await cacheRemove(gtsRef.id) 
-        throw new functions.https.HttpsError('unavailable',
-          'Seller does not have this Pokémon')
+        throw new functions.https.HttpsError('unavailable', e)
       }
       console.debug(`${tradeId} - Seller was verified`)
 
       let merchantTradeNotes, sellerTradeNotes
       try {
         // Send `speciesId` from `seller` to `merchant`
-        merchantTradeNotes = swap(seller as Users.Doc, merchant as Users.Doc, merchantDoc.id, speciesId, heldItem)
-        sellerTradeNotes = swap(merchant as Users.Doc, seller as Users.Doc, sellerDoc.id, lookingForId, lookingForItem)
+        merchantTradeNotes = swap(seller as Users.Doc, merchant as Users.Doc, merchantDoc.id, speciesId, heldItem, lookingForId)
+        sellerTradeNotes = swap(merchant as Users.Doc, seller as Users.Doc, sellerDoc.id, lookingForId, lookingForItem, speciesId)
       } catch (e) {
         throw new functions.https.HttpsError('failed-precondition', `Swap error ${e}`)
       }

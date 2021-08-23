@@ -163,8 +163,8 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
       const playerDoc = await t.get<Users.Doc>(db.collection('users').doc(room.player!.id)._raw)
       const player = playerDoc.data()
 
-      const dataP = swap(host, player, room.player!.id, room.host!.offerSpecies!, room.host.offerItem)
-      const dataH = swap(player, host, room.host.id, room.player!.offerSpecies!, room.player!.offerItem);
+      const dataP = swap(host, player, room.player!.id, room.host!.offerSpecies!, room.host.offerItem, room.player!.offerSpecies!)
+      const dataH = swap(player, host, room.host.id, room.player!.offerSpecies!, room.player!.offerItem, room.host!.offerSpecies!);
 
       (host as any).trainersTraded = FieldValue.increment(1);
       (player as any).trainersTraded = FieldValue.increment(1);
