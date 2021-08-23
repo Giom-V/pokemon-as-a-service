@@ -21,12 +21,10 @@ import * as Pkmn from './shared/pokemon'
 import * as Sprite from './shared/sprites'
 import { Location } from './shared/locations-list'
 import { getLocation } from './location'
-import { PRIZE_TIERS } from './battle/prizes'
 import { awardItem, calculateNetWorth, hasPokemon } from './users.utils'
 import { SupportMoves } from './shared/type-move-meta'
 import { MoveId } from './shared/type-move'
 import { salamander } from './salamander'
-import {BLUE_ORB, RED_ORB} from './shared/legendary-quests'
 import { RuntimeOptions } from 'firebase-functions'
 
 interface CriticalHit extends Log {
@@ -1199,8 +1197,8 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
 
   const prize: any | ItemId | undefined = (() => {
     if (match.result === RESULT_PLAYER_VICTORY) {
-      if (BATTLE_TIERS[tier].prizes) {
-        const filteredGifts = BATTLE_TIERS[tier].prizes!.filter(gift =>
+      if (BATTLE_TIERS[tier].keyItemPrizes) {
+        const filteredGifts = BATTLE_TIERS[tier].keyItemPrizes!.filter(gift =>
           !hiddenItemsFound.includes(gift.giftId))
         if (filteredGifts.length > 0) {
           return filteredGifts[0]
@@ -1214,7 +1212,8 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
       }
   
       let awardedPrize: ItemId = 'pokeball'
-      for (const prizeTier of PRIZE_TIERS) {
+      const prizeTierList = BATTLE_TIERS[tier].prizes
+      for (const prizeTier of prizeTierList) {
         if (userWins >= prizeTier.wins) {
           const userPrize = randomItem(prizeTier.items)
           console.log(`${battleRef.id} ${userId} ${userWins} => ${userPrize} for ${prizeTier.wins}`)

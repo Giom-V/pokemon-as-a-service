@@ -6,6 +6,8 @@ import {sinnoh} from './pokemon/sinnoh'
 import { unova } from './pokemon/unova'
 import { BadgeId, PokemonData } from './pokemon/types'
 import { BLUE_ORB, RED_ORB } from './legendary-quests'
+import { ItemId } from './type-item'
+import * as Prizes from './prizes'
 
 export type Tier =
   'Traditional' |
@@ -72,10 +74,287 @@ interface BattleTier {
   /**
    * Optional prizes that can only be won from this tier.
    */
-  prizes?: {
+  keyItemPrizes?: {
     label: string, giftId: string
   }[]
+  /**
+   * Prizes that are awarded for this tier at varying win levels.
+   * This is from a refactoring of functions/src/battle/prizes.ts.
+   * Required Wins: -1, 6, 24, winTier(X)
+   */
+  prizes: PrizeList
 }
+
+type PrizeList = {
+  wins: number
+  items: ItemId[]
+}[]
+
+const TraditionalPrizeList: PrizeList = [{
+  wins: -1,
+  items: ['pokeball', 'tinymushroom']
+}, {
+  wins: 6,
+  items: ['pokeball', ...Prizes.TYPE_ITEMS_A],
+}, {
+  wins: 24,
+  items: [...Prizes.BALLS_A, ...Prizes.TYPE_ITEMS],
+}, {
+  wins: Prizes.winTier(0),
+  items: [...Prizes.BALLS_A, ...Prizes.BALLS_B, ...Prizes.TYPE_ITEMS],
+}, {
+  wins: Prizes.winTier(1),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS],
+}, {
+  wins:Prizes.winTier(2),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD]
+}, {
+  wins:Prizes.winTier(3),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_GSC_BERRY]
+}, {
+  wins:Prizes.winTier(4),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_GSC_BERRY, ...Prizes.TYPE_GSC_BERRY_B]
+}, {
+  wins:Prizes.winTier(5),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin']
+}, {
+  wins:Prizes.winTier(6),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB]
+}, {
+  wins:Prizes.winTier(7),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS]
+}, {
+  wins:Prizes.winTier(8),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
+    ...Prizes.TMS_RSE]
+}, {
+  wins:Prizes.winTier(9),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
+    ...Prizes.TMS_RSE, ...Prizes.DPP_EVOS]
+}, {
+  wins:Prizes.winTier(10),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
+    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS]
+}, {
+  wins:Prizes.winTier(11),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
+    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD]
+}, {
+  wins:Prizes.winTier(12),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
+    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
+    ...Prizes.TYPE_ELEMENTAL_BERRY]
+}, {
+  wins:Prizes.winTier(13),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
+    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
+    ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY]
+}, {
+  wins:Prizes.winTier(14),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
+    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
+    ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY,
+    ...Prizes.TYPE_TREASURE_BERRY]
+}, {
+  wins:Prizes.winTier(15),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
+    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
+    ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY,
+    ...Prizes.TYPE_TREASURE_BERRY,
+    ...Prizes.TMS_BW, ...Prizes.TRS_BW, ...Prizes.TREASURE_RARE]
+}, {
+  wins:Prizes.winTier(16),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
+    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
+    ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY,
+    ...Prizes.TYPE_TREASURE_BERRY,
+    ...Prizes.TMS_BW, ...Prizes.TRS_BW, ...Prizes.TREASURE_RARE, ...Prizes.TYPE_BW_HOLD]
+}]
+
+const RedCupPrizeList: PrizeList = [{
+  wins: -1,
+  items: ['pokeball', 'tinymushroom', 'stardust'],
+}, {
+  wins: 6,
+  items: ['greatball', 'tinymushroom', 'stardust', 'nugget'],
+}, {
+  wins: 24,
+  items: ['ultraball', 'bigmushroom', 'starpiece', 'nugget'],
+}, {
+  wins: Prizes.winTier(1),
+  items: ['ultraball', ...Prizes.TREASURE],
+}, {
+  wins: Prizes.winTier(2),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_RB],
+}, {
+  wins: Prizes.winTier(3),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_RB, ...Prizes.TRS_RB],
+}, {
+  wins: Prizes.winTier(4),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_RB, ...Prizes.TRS_RB,
+    ...Prizes.TREASURE_RARE],
+}]
+
+const EmeraldCupPrizeList: PrizeList = [{
+  wins: -1,
+  items: ['pokeball', 'heartscale'],
+}, {
+  wins: 6,
+  items: ['greatball', 'heartscale', 'tinymushroom', 'stardust', 'nugget'],
+}, {
+  wins: 24,
+  items: ['ultraball', 'heartscale', 'bigmushroom', 'starpiece', 'nugget'],
+}, {
+  wins: Prizes.winTier(1),
+  items: ['ultraball', ...Prizes.TREASURE],
+}, {
+  wins: Prizes.winTier(2),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_RSE],
+}, {
+  wins: Prizes.winTier(3),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_RSE, ...Prizes.TRS_RSE],
+}, {
+  wins: Prizes.winTier(4),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_RSE, ...Prizes.TRS_RSE,
+    ...Prizes.TYPE_RSE_BERRY],
+}, {
+  wins: Prizes.winTier(5),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_RSE, ...Prizes.TRS_RSE,
+    ...Prizes.TYPE_RSE_BERRY, ...Prizes.TYPE_TREASURE_BERRY],
+}]
+
+const PlatinumCupPrizeList: PrizeList = [{
+  wins: -1,
+  items: ['pokeball', 'tinymushroom', 'stardust'],
+}, {
+  wins: 6,
+  items: ['greatball', 'tinymushroom', 'stardust', 'nugget'],
+}, {
+  wins: 24,
+  items: ['ultraball', 'bigmushroom', 'starpiece', 'nugget'],
+}, {
+  wins: Prizes.winTier(1),
+  items: ['ultraball', ...Prizes.TREASURE],
+}, {
+  wins: Prizes.winTier(2),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt],
+}, {
+  wins: Prizes.winTier(3),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt],
+}, {
+  wins: Prizes.winTier(4),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
+    ...Prizes.TYPE_DPPT_HOLD],
+}, {
+  wins: Prizes.winTier(5),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
+    ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY],
+}, {
+  wins: Prizes.winTier(6),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
+    ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,
+    ...Prizes.TYPE_PINCH_BERRY],
+}, {
+  wins: Prizes.winTier(7),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
+    ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,
+    ...Prizes.TYPE_PINCH_BERRY, ...Prizes.DPP_EVOS],
+}]
+
+const PlasmaCupPrizeList: PrizeList = [{
+  wins: -1,
+  items: ['pokeball', 'stardust', 'prettywing'],
+}, {
+  wins: 6,
+  items: ['greatball', 'tinymushroom', 'stardust', 'nugget', 'prettywing'],
+}, {
+  wins: 24,
+  items: ['ultraball', 'bigmushroom', 'starpiece', 'nugget', 'prettywing'],
+}, {
+  wins: Prizes.winTier(1),
+  items: ['ultraball', ...Prizes.TREASURE],
+}, {
+  wins: Prizes.winTier(2),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_BW],
+}, {
+  wins: Prizes.winTier(3),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_BW, ...Prizes.TRS_BW,
+    ...Prizes.TREASURE_RELIC],
+}, {
+  wins: Prizes.winTier(4),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_BW, ...Prizes.TRS_BW,
+    ...Prizes.TYPE_BW_HOLD, ...Prizes.TREASURE_RELIC],
+}, {
+  wins: Prizes.winTier(5),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_BW, ...Prizes.TRS_BW,
+    ...Prizes.TYPE_BW_HOLD, ...Prizes.TREASURE_RELIC],
+}]
+
+const TinyCupPrizeList: PrizeList = [{
+  wins: -1,
+  items: ['pokeball', 'tinymushroom'],
+}, {
+  wins: 6,
+  items: ['greatball', 'tinymushroom', 'stardust', 'nugget'],
+}, {
+  wins: 24,
+  items: ['ultraball', 'bigmushroom', 'starpiece', 'nugget'],
+}, {
+  wins: Prizes.winTier(1),
+  items: ['ultraball', ...Prizes.TREASURE],
+}, {
+  wins: Prizes.winTier(2),
+  items: [...Prizes.TREASURE, ...Prizes.TRS_RB],
+}, {
+  wins: Prizes.winTier(3),
+  items: [...Prizes.TREASURE, ...Prizes.TRS_RB, ...Prizes.TRS_GS],
+}, {
+  wins: Prizes.winTier(4),
+  items: [...Prizes.TREASURE, ...Prizes.TRS_RB, ...Prizes.TRS_GS,
+    ...Prizes.INCENSE],
+}, {
+  wins: Prizes.winTier(5),
+  items: [...Prizes.TREASURE, ...Prizes.TRS_RB, ...Prizes.TRS_GS,
+    ...Prizes.TRS_RSE,
+    ...Prizes.INCENSE],
+}, {
+  wins: Prizes.winTier(6),
+  items: [...Prizes.TREASURE, ...Prizes.TRS_RB, ...Prizes.TRS_GS,
+    ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt,
+    ...Prizes.INCENSE],
+}, {
+  wins: Prizes.winTier(7),
+  items: [...Prizes.TREASURE, ...Prizes.TRS_RB, ...Prizes.TRS_GS,
+    ...Prizes.TRS_RSE, ...Prizes.TRS_DPPt, ...Prizes.TRS_BW,
+    ...Prizes.INCENSE],
+}]
 
 const Traditional: BattleTier = {
   label: 'Traditional',
@@ -83,7 +362,8 @@ const Traditional: BattleTier = {
   rules: {
     slots: 1,
     fieldSize: 1,
-  }
+  },
+  prizes: TraditionalPrizeList
 }
 
 const RedCup: BattleTier = {
@@ -92,7 +372,8 @@ const RedCup: BattleTier = {
   rules: {
     fieldSize: 1,
     slots: 1,
-  }
+  },
+  prizes: RedCupPrizeList
 }
 
 const EmeraldCup: BattleTier = {
@@ -102,13 +383,14 @@ const EmeraldCup: BattleTier = {
     fieldSize: 2,
     slots: 2,
   },
-  prizes: [{
+  keyItemPrizes: [{
     label: 'redorb',
     giftId: RED_ORB
   }, {
     label: 'blueorb',
     giftId: BLUE_ORB
-  }]
+  }],
+  prizes: EmeraldCupPrizeList,
 }
 
 const PlatinumCup: BattleTier = {
@@ -118,6 +400,7 @@ const PlatinumCup: BattleTier = {
     fieldSize: 2,
     slots: 2,
   },
+  prizes: PlatinumCupPrizeList,
 }
 
 const PlasmaCup: BattleTier = {
@@ -127,6 +410,7 @@ const PlasmaCup: BattleTier = {
     fieldSize: 3,
     slots: 3,
   },
+  prizes: PlasmaCupPrizeList,
 }
 
 const TinyCup: BattleTier = {
@@ -135,7 +419,8 @@ const TinyCup: BattleTier = {
   rules: {
     fieldSize: 1,
     slots: 1,
-  }
+  },
+  prizes: TinyCupPrizeList,
 }
 
 export const BATTLE_TIERS: Record<Tier, BattleTier> = {
