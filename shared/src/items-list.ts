@@ -2438,7 +2438,10 @@ export const BAZAAR: Bazaar = {
     },
     currency: 'redshard',
     maxItems: 1,
-    items: []
+    items: [{
+      name: 'burndrive',
+      rate: 4
+    }]
   },
   plasmaScientist2: {
     name: 'Plasma Researcher Colress',
@@ -2453,7 +2456,10 @@ export const BAZAAR: Bazaar = {
     },
     currency: 'blueshard',
     maxItems: 1,
-    items: []
+    items: [{
+      name: 'dousedrive',
+      rate: 4
+    }]
   },
   plasmaScientist3: {
     name: 'Plasma Researcher Colress',
@@ -2468,7 +2474,10 @@ export const BAZAAR: Bazaar = {
     },
     currency: 'yellowshard',
     maxItems: 1,
-    items: []
+    items: [{
+      name: 'shockdrive',
+      rate: 4
+    }]
   },
   plasmaScientist4: {
     name: 'Plasma Researcher Colress',
@@ -2483,6 +2492,9 @@ export const BAZAAR: Bazaar = {
     },
     currency: 'greenshard',
     maxItems: 1,
-    items: []
+    items: [{
+      name: 'chilldrive',
+      rate: 4
+    }]
   },
 }
