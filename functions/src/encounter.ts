@@ -553,6 +553,8 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Pawniard, {gate: CATCH_CHARM_DPPT, other: p.user.raidRecord[1] >= 4}, p))
   list.push(...addIf(P.Frillish, {gate: CATCH_CHARM_DPPT, region: 'Pacific Islands', weather: 'Fog'}, p))
   list.push(...addIf(P.Vullaby, {gate: CATCH_CHARM_DPPT, region: 'Australia / New Zealand', weather: 'Windy', other: lightstone}, p))
+  list.push(...addIf(P.Shelmet, {gate: CATCH_CHARM_DPPT, weather: 'Rain', terrain: 'Forest'}, p))
+  list.push(...addIf(P.Karrablast, {gate: CATCH_CHARM_DPPT, weather: 'Heat Wave', terrain: 'Forest'}, p))
 
   return {
     shinyMultipler: 1,
@@ -725,6 +727,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Bisharp, {gate: CATCH_CHARM_DPPT, other: p.user.raidRecord[1] >= 16}, p))
   list.push(...addIf(P.Jellicent, {gate: CATCH_CHARM_DPPT, region: 'Pacific Islands', weather: 'Fog'}, p))
   list.push(...addIf(P.Mandibuzz, {gate: CATCH_CHARM_DPPT, region: 'Australia / New Zealand', weather: 'Windy', other: lightstone}, p))
+  list.push(...addIf(P.Larvesta, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', terrain: 'Tropical', other: time === 'Day'}, p))
 
   return {
     shinyMultipler: 1,
@@ -733,8 +736,9 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   }
 }
 
-function ENCOUNTERS_LEGENDARY(user: Users.Doc, _, location, format: EncounterParamFormat = 'List'): Encounter {
+function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterParamFormat = 'List'): Encounter {
   const p = {user: user as Users.Doc, location, format}
+  const time = timeOfDay(spacetime(now, location.timezone))
 
   const list: BadgeId[] = []
   list.push(...addIf(P.Articuno, {count: 1}, p))
@@ -769,6 +773,7 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, _, location, format: EncounterPar
   list.push(...addIf(P.Hydreigon, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
   list.push(...addIf(Pokemon(P.Tornadus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', others: [hasLandorus, lightstone]}, p))
   list.push(...addIf(Pokemon(P.Thundurus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', others: [hasLandorus, darkstone]}, p))
+  list.push(...addIf(P.Volcarona, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', terrain: 'Tropical', other: time === 'Day'}, p))
 
   return {
     shinyMultipler: 1,
