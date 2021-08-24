@@ -195,6 +195,16 @@ const TraditionalPrizeList: PrizeList = [{
     ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY,
     ...Prizes.TYPE_TREASURE_BERRY,
     ...Prizes.TMS_BW, ...Prizes.TRS_BW, ...Prizes.TREASURE_RARE, ...Prizes.TYPE_BW_HOLD]
+}, {
+  wins:Prizes.winTier(16),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
+    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
+    ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY,
+    ...Prizes.TYPE_TREASURE_BERRY,
+    ...Prizes.TMS_BW, ...Prizes.TRS_BW, ...Prizes.TREASURE_RARE, ...Prizes.TYPE_BW_HOLD,
+    ...Prizes.TREASURE_RARE]
 }]
 
 const RedCupPrizeList: PrizeList = [{
@@ -247,6 +257,11 @@ const EmeraldCupPrizeList: PrizeList = [{
   wins: Prizes.winTier(5),
   items: [...Prizes.TREASURE, ...Prizes.TMS_RSE, ...Prizes.TRS_RSE,
     ...Prizes.TYPE_RSE_BERRY, ...Prizes.TYPE_TREASURE_BERRY],
+}, {
+  wins: Prizes.winTier(5),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_RSE, ...Prizes.TRS_RSE,
+    ...Prizes.TYPE_RSE_BERRY, ...Prizes.TYPE_TREASURE_BERRY],
 }]
 
 const PlatinumCupPrizeList: PrizeList = [{
@@ -285,6 +300,12 @@ const PlatinumCupPrizeList: PrizeList = [{
   items: [...Prizes.TREASURE, ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
     ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,
     ...Prizes.TYPE_PINCH_BERRY, ...Prizes.DPP_EVOS],
+}, {
+  wins: Prizes.winTier(7),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
+    ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,
+    ...Prizes.TYPE_PINCH_BERRY, ...Prizes.DPP_EVOS],
 }]
 
 const PlasmaCupPrizeList: PrizeList = [{
@@ -315,6 +336,12 @@ const PlasmaCupPrizeList: PrizeList = [{
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
     ...Prizes.TMS_BW, ...Prizes.TRS_BW,
     ...Prizes.TYPE_BW_HOLD, ...Prizes.TREASURE_RELIC],
+}, {
+  wins: Prizes.winTier(6),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_BW, ...Prizes.TRS_BW,
+    ...Prizes.TYPE_BW_HOLD, ...Prizes.TREASURE_RELIC,
+    ...Prizes.TYPE_GEMS],
 }]
 
 const TinyCupPrizeList: PrizeList = [{
