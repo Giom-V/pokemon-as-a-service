@@ -301,7 +301,7 @@ const PlatinumCupPrizeList: PrizeList = [{
     ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,
     ...Prizes.TYPE_PINCH_BERRY, ...Prizes.DPP_EVOS],
 }, {
-  wins: Prizes.winTier(7),
+  wins: Prizes.winTier(8),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
     ...Prizes.TMS_DPPt, ...Prizes.TRS_DPPt,
     ...Prizes.TYPE_DPPT_HOLD, ...Prizes.TYPE_ELEMENTAL_BERRY,

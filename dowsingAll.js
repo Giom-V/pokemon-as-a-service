@@ -11,19 +11,18 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '0zKsQOny4MyIIMS0nCym', // potw-encounter-egg          undefined
-  '40sCsz7qVhqsvnqI628k', // potw-location-cave          potw-220
-  'B9ntllabcn8G5fkt3k8S', // potw-encounter-honey          potw-446
-  'E2WI54MUY98DeCM6TL3M', // potw-item-pokeball          pokeball
-  'M2xIYbFmG8ZqTUy65GCl', // potw-encounter-fishing          potw-116
-  'TSC2l1YqFcYtLd9xHyAl', // potw-encounter-surfing          potw-195
-  'Tlq1rplPFsEDY1EF5LJM', // potw-npc-radio          undefined
-  'c0LfazpIcSRepENNKQSJ', // potw-npc-haircutbros          undefined
-  'hBRzCh36SXVOGOQPTgTY', // potw-item-pinkapricorn          loveball
-  'sWcmnCnnRE7nPrBdBwRC', // potw-npc-steven          moonstone
-  'tBAPeqUPFt0M5UTWi7Jr', // potw-encounter-rocksmash          potw-098
-  'tismcWl54xWbZQIHccqV', // potw-encounter-headbutt          potw-190
-  'wLqOinYPcRxSWl69HZjC', // potw-encounter-grass          potw-434
+  '6dYoTNtkemOgS9xDBjji', // potw-encounter-nothing          potw-352
+  '7mGaszDsReiPxOQxbHeD', // potw-encounter-headbutt          potw-204
+  'CegzjJjFA1Zb5kiOG0pV', // potw-encounter-grass          potw-436
+  'DqVcBmqcTgG5RkYUbxoR', // potw-encounter-fishing          potw-118
+  'V7i50YgRJdmaL57kbPVr', // potw-encounter-honey          potw-190
+  'XWMv8g74q0Dh3iq1KgiC', // potw-location-cave          potw-302
+  'cYXqyfUknW7T1zni8Vv7', // potw-item-pokeball          pokeball
+  'hk7RunLApdJZI0ZcohzL', // potw-item-blueapricorn          lureball
+  'mwlKvIGr9rSC80TPptjz', // potw-encounter-surfing          potw-226
+  'rLEUSyt6VHTGY0PHnwpG', // potw-encounter-rocksmash          potw-206
+  't08RbGV8emEaavl2Zmen', // potw-encounter-weirdtree          potw-185
+  'xMycO0IDjb6oOAAzPxFz', // potw-encounter-egg          undefined
 ];
 
 const APRICORN_BLACK = {
@@ -88,20 +87,29 @@ const active = [
   badge: 'potw-encounter-grass',
   description: 'Stay out of the tall grass.',
   sprite: Sprite.quest('potw-encounter-grass'),
-  encounter: 'potw-436', // Bronzor
+  encounter: 'potw-441', // Chatot
+  // encounter: 'potw-443', // Gible
+  // encounter: 'potw-447', // Riolu
+  // encounter: 'potw-449-female', // Hippopotas
+  // encounter: 'potw-451', // Skorpi
+  // encounter: 'potw-453', // Croagunk
+  // encounter: 'potw-455', // Carnivine
+  // encounter: 'potw-459', // Snover
 }, {
   id: '6673243932228321281',
   badge: 'potw-encounter-fishing',
   description: '!! Something is biting!',
   sprite: Sprite.quest('potw-encounter-fishing'),
   // encounter: 'potw-116', // Horsea
-  encounter: 'potw-118', // Goldeen
-  // encounter: 'potw-120', // Staryu
+  // encounter: 'potw-118', // Goldeen
+  encounter: 'potw-120', // Staryu
   // encounter: 'potw-129', // Magikarp
   // encounter: 'potw-223', // Remoraid
   // encounter: 'potw-318', // Carvanha
   // encounter: 'potw-339', // Barboach
   // encounter: 'potw-456', // Finneon
+  // encounter: 'potw-550-redstripe', // Basculin-Red
+  // encounter: 'potw-550-bluestripe', // Basculin-Blue
 }, {
   id: '2044511085523894273',
   badge: 'potw-encounter-rocksmash',
@@ -109,8 +117,8 @@ const active = [
   sprite: Sprite.quest('potw-encounter-rocksmash'),
   // encounter: 'potw-074' // Geodude
   // encounter: 'potw-098' // Krabby
-  encounter: 'potw-206' // Dunsparce
-  // encounter: 'potw-213' // Shuckle
+  // encounter: 'potw-206' // Dunsparce
+  encounter: 'potw-213' // Shuckle
   // encounter: 'potw-222' // Corsola
   // encounter: 'potw-524' // Roggenrola
 }, {
@@ -122,8 +130,8 @@ const active = [
   // encounter: 'potw-073', // Tentacruel
   // encounter: 'potw-131', // Lapras
   // encounter: 'potw-195', // Quagsire
-  encounter: 'potw-226', // Mantine
-  // encounter: 'potw-339', // Barboach
+  // encounter: 'potw-226', // Mantine
+  encounter: 'potw-339', // Barboach
   // encounter: 'potw-341', // Corphish
 }, {
   id: '7106557066688331777',
@@ -136,8 +144,8 @@ const active = [
   // encounter: 'potw-075', // Graveler
   // encounter: 'potw-218', // Slugma
   // encounter: 'potw-220', // Swinub
-  encounter: 'potw-302', // Sableye
-  // encounter: 'potw-303', // Mawile
+  // encounter: 'potw-302', // Sableye
+  encounter: 'potw-303', // Mawile
   // encounter: 'potw-527', // Woobat
 }, {
   id: '603359204765335553',
@@ -148,16 +156,16 @@ const active = [
   // encounter: 'potw-015' // Beedrill
   // encounter: 'potw-102' // Exeggcute
   // encounter: 'potw-190' // Aipom
-  encounter: 'potw-204' // Pineco
-  // encounter: 'potw-214' // Heracross
+  // encounter: 'potw-204' // Pineco
+  encounter: 'potw-214' // Heracross
 }, {
   id: '4831271684633788417',
   badge: 'potw-encounter-egg',
   description: 'This egg was found! We have no idea where it came from.',
   sprite: Sprite.egg('potw-001'), // any
   // egg: 'potw-172', // Pichu
-  egg: 'potw-173', // Cleffa
-  // egg: 'potw-174', // Igglybuff
+  // egg: 'potw-173', // Cleffa
+  egg: 'potw-174', // Igglybuff
   // egg: 'potw-175' // Togepi
   // egg: 'potw-236' // Tyrogue
   // egg: 'potw-238' // Smoochum
@@ -170,8 +178,8 @@ const active = [
   badge: 'potw-encounter-honey',
   description: 'A Pokémon is attracted to the sweet scent.',
   sprite: Sprite.quest('potw-encounter-honey'),
-  encounter: 'potw-190',
-  // encounter: 'potw-214',
+  // encounter: 'potw-190',
+  encounter: 'potw-214',
   // encounter: 'potw-412-plant-male',
   // encounter: 'potw-412-plant-female',
   // encounter: 'potw-415-male',
@@ -190,16 +198,16 @@ const active = [
   // ...APRICORN_BLACK,
   // ...APRICORN_RED,
   // ...APRICORN_PINK,
-  ...APRICORN_BLUE,
-  // ...APRICORN_YELLOW,
+  // ...APRICORN_BLUE,
+  ...APRICORN_YELLOW,
 },
-{
-  id: '4021802428172075009',
-  badge: 'potw-encounter-weirdtree',
-    description: 'A weird tree is blocking your path.',
-    sprite: Sprite.quest('potw-encounter-weirdtree'),
-  encounter: 'potw-185'
-},
+// {
+//   id: '4021802428172075009',
+//   badge: 'potw-encounter-weirdtree',
+//     description: 'A weird tree is blocking your path.',
+//     sprite: Sprite.quest('potw-encounter-weirdtree'),
+//   encounter: 'potw-185'
+// },
 // {
 //   id: 'potw-encounter-nothing',
 //   description: 'You see nothing in front of you.',
@@ -224,29 +232,13 @@ const active = [
   description: `Tune to station 10.5, it is almost time for the Buena Quiz Show!`,
   sprite: Sprite.quest('potw-npc-radio'),
 },
-// {
-//   badge: 'potw-fossil-root',
-//   encounter: 'potw-345'
-// },
-// {
-//   badge: 'potw-fossil-claw',
-//   encounter: 'potw-347'
-// },
-// {
-//   badge: 'potw-fossil-skull',
-//   encounter: 'potw-408',
-// },
-// {
-//   badge: 'potw-fossil-armor',
-//   encounter: 'potw-410',
-// },
 {
   id: '7374486060144787457',
   badge: 'potw-npc-steven',
   description: 'It is the champion, Steven Stone!',
   sprite: Sprite.quest('potw-npc-steven'),
-  item: 'leafstone',
-  // item: 'firestone',
+  // item: 'leafstone',
+  item: 'firestone',
   // item: 'waterstone',
   // item: 'thunderstone',
   // item: 'sunstone',
@@ -272,22 +264,69 @@ const active = [
 //     magnet: true,
 // }
 
-// {
-//   badge: 'potw-fossil-amber',
-//   encounter: 'potw-142',
-// },
-
-// {
-//   badge: 'potw-fossil-dome',
-//   encounter: 'potw-140',
-// },
-
-
-// {
-//   badge: 'potw-fossil-helix',
-//   encounter: 'potw-138',
-// },
-
+{
+  id: '3026295804290662401',
+  badge: 'potw-fossil-amber',
+  description: 'A piece of amber that still contains the genetic material of an ancient Pokémon. It is clear with a tawny, reddish tint.',
+  sprite: Sprite.quest('potw-fossil-oldamber'),
+  encounter: 'potw-142',
+},
+{
+  id: '2912738243373957121',
+  badge: 'potw-fossil-dome',
+  description: `A fossil from a prehistoric Pokémon that once lived in the sea. It could be a shell or carapace.`,
+  sprite: Sprite.quest('potw-fossil-dome'),
+  encounter: 'potw-140',
+},
+{
+  id: '1283613854730813441',
+  badge: 'potw-fossil-helix',
+  description: 'A fossil from a prehistoric Pokémon that once lived in the sea. It might be a piece of a seashell.',
+  sprite: Sprite.quest('potw-fossil-helix'),
+  encounter: 'potw-138',
+},
+{
+  id: '6401708540632760321',
+  badge: 'potw-fossil-root',
+  description: 'A fossil from a prehistoric Pokémon that once lived in the sea. It looks as if it could be part of a plant root.',
+  sprite: Sprite.quest('potw-fossil-root'),
+  encounter: 'potw-345'
+},
+{
+  id: '6509794931689652225',
+  badge: 'potw-fossil-claw',
+  description: 'A fossil from a prehistoric Pokémon that once lived in the sea. It appears to be a fragment of a claw.',
+  sprite: Sprite.quest('potw-fossil-claw'),
+  encounter: 'potw-347'
+},
+{
+  id: '7092544890503954433',
+  badge: 'potw-fossil-skull',
+  description: `A fossil of a prominent forehead.`,
+  sprite: Sprite.quest('potw-fossil-skull'),
+  encounter: 'potw-408',
+},
+{
+  id: '2264686089962782721',
+  badge: 'potw-fossil-armor',
+  description: 'A fossil of a fortified forehead.',
+  sprite: Sprite.quest('potw-fossil-armor'),
+  encounter: 'potw-410',
+},
+{
+  id: '2264686089962782721',
+  badge: 'potw-fossil-cover',
+  description: 'An ancient fossil. Whatever it came from, it had a hard shell.',
+  sprite: Sprite.quest('potw-fossil-cover'),
+  encounter: 'potw-564',
+},
+{
+  id: '2264686089962782721',
+  badge: 'potw-fossil-plume',
+  description: 'An ancient fossil. Whatever it came from, it could fly poorly.',
+  sprite: Sprite.quest('potw-fossil-plume'),
+  encounter: 'potw-566',
+},
 /*
   {
     badge: 'potw-item-leftovers',

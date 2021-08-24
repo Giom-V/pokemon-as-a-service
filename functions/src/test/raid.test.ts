@@ -8,6 +8,8 @@ const host = 'placeholder'
 const location = 'US-MTV'
 const locationLabel = 'Mountain View'
 const locationWeather = 'Rain'
+const timestamp = {} as unknown as FirebaseFirestore.FieldValue
+const timestampLastUpdated = {} as unknown as FirebaseFirestore.FieldValue
 
 const emptyRaid = () => {
   const raid: DbRaid = {
@@ -17,10 +19,10 @@ const emptyRaid = () => {
     locationLabel,
     locationWeather,
     playerList: [],
-    timestamp: FirebaseFirestore.FieldValue.serverTimestamp(),
+    timestamp,
     rating: 1,
     state: 0,
-    timestampLastUpdated: FirebaseFirestore.FieldValue.serverTimestamp(),
+    timestampLastUpdated,
     isPublic: false,
     wishes: 0,
   }

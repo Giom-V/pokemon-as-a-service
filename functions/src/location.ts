@@ -216,6 +216,7 @@ export const location_list = functions.https.onCall(async (_, context) => {
       'Happy Friday': new Date().getDay() === 5,
       'Catch Rally for New Players': new Date().getDay() === 3,
       'Shiny Legendary Raids': GLOBAL_QUEST_DATE(),
+      'Three-Year Anniversary': new Date().getMonth() === 7, // August
     },
     /* Stick here for now */
     breedingClub: {

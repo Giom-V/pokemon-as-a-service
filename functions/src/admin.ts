@@ -372,45 +372,49 @@ async function getLdapsAndLetter(gmail, subject) {
       // Get the LDAP
       const from = message.payload.headers.filter(header => header.name === "From")[0].value
       const ldap = from.match(/([a-z]*)@/)[1]
-      console.log(ldap, ':', letter, subject)
-      // Set the LDAP to the letter
       if (!!ldap) {
+        console.log(ldap, ':', letter, subject)
+        // Set the LDAP to the letter
         ldapsMap[ldap] = letter
       }
     })
   }
+  console.log('Complete map gen')
   return ldapsMap
 }
 
-// Run every other day or so
-exports.admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async (_) => {
-  // For sprites, see
-  //   https://bulbapedia.bulbagarden.net/wiki/User:G50/Sprites/Normal_Front/Template/Unown
-
-  // Core of this function:
-  // (Reads through email threads to get the first _letter_ in a given email)
-  //   From Fleker <fleker@google.com>  -  "A Pokémon is a cool thing."
-  //
-  //   * unown
-  //     - potw-034 (Mailing list Pokémon)
-  //       - fleker (ldap): 'a' (First letter used in their response)
-  //
-  // This function needs to take all of the Unown fields and create a hidden item if needed
-  //   * hiddenItems
-  //     - unown-potw-034
-  //
-  // This function then scans each LDAP and looks up their hidden items
-  //   * users
-  //     - <userId>
-  //       - currentBadges: [...]
-  //       - hiddenItemsFound: [...]
-  //
-  // If the user doesn't have that hidden item checked, assign them an unown as the badge
-  //   currentBadges.push(`potw-201-${form}`)
-  //   hiddenItemsFound.push('unown-potw-034')
-  //   await userDoc.update({ currentBadges, hiddenItemsFound })
-  //
-  // This function will run periodically
+/**
+ * Run every other day or so
+ * For sprites, see
+ *   https://bulbapedia.bulbagarden.net/wiki/User:G50/Sprites/Normal_Front/Template/Unown
+ *
+ * Core of this function:
+ * (Reads through email threads to get the first _letter_ in a given email)
+ *   From Fleker <fleker@google.com>  -  "A Pokémon is a cool thing."
+ * 
+ *   * unown
+ *     - potw-034 (Mailing list Pokémon)
+ *       - fleker (ldap): 'a' (First letter used in their response)
+ * 
+ * This function needs to take all of the Unown fields and create a hidden item if needed
+ *   * hiddenItems
+ *     - unown-potw-034
+ * 
+ * This function then scans each LDAP and looks up their hidden items
+ *   * users
+ *     - (userId)
+ *       - currentBadges: [...]
+ *       - hiddenItemsFound: [...]
+ * 
+ * If the user doesn't have that hidden item checked, assign them an unown as the badge
+ *   currentBadges.push(`potw-201-${form}`)
+ *   hiddenItemsFound.push('unown-potw-034')
+ *   await userDoc.update({ currentBadges, hiddenItemsFound })
+ * 
+ * This function will run periodically
+ *
+ */
+export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(async (_) => {
   const {google} = require('googleapis')
 
   const credentials = require('./mail-credentials.json')
@@ -657,6 +661,9 @@ export const about_info = functions.https.onCall(async (data, context) => {
       variants: 'https://b.corp.google.com/issues/new?component=554511&template=1505676',
       moves: 'https://b.corp.google.com/issues/new?component=554511&template=1505883',
       achievements: 'https://b.corp.google.com/issues/new?component=554511&template=1505547',
+    },
+    quests: {
+      Chonkorita: 'http://go/chonkorita',
     }
   }
 })

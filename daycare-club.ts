@@ -24,6 +24,8 @@ import {
   timeBoss
 } from './shared/src/raid-bosses';
 
+console.log('Do not forget to switch to Node 12 or higher.')
+
 /** A predicate function. */
 export type Predicate<T> = (value: T) => boolean;
 
