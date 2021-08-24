@@ -18,7 +18,6 @@ import { Inventory } from './battle/inventory';
 import {Pokemon} from './battle/types'
 import {execute, ExecuteLog, BattleOptions} from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
-import {PokemonQuestArgs} from './dowsing-machine.utils'
 import { violatesSpeciesClause, violatesRoomSize, raidBattleSettings, getPityCount } from './battle-raid.utils';
 import { getLocation } from './location';
 import { RaidBoss, standardBosses, bossPrizes, BOOSTED_SHINY, getAvailableBosses } from './shared/raid-bosses';
@@ -139,6 +138,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     userJoinedDate: userJoin,
     berryGrown: hostData.berryGrown!,
     totalTrades: hostData.trainersTraded! + hostData.gtsTraded!,
+    pokedex: hostData.pokedex!
   }
   if (raidBattleSettings[rating].eligible && !raidBattleSettings[rating].eligible!(questArgs)) {
     throw new functions.https.HttpsError('failed-precondition',
@@ -375,6 +375,7 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
       userJoinedDate: userJoin,
       berryGrown: hostData.berryGrown!,
       totalTrades: hostData.trainersTraded! + hostData.gtsTraded!,
+      pokedex: hostData.pokedex!
     }
 
     const newboss = (() => {
@@ -505,7 +506,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       console.info(`lastPokeball not a timestamp: ${lastPokeball}`)
       return lastPokeball
     })()
-    const questArgs: PokemonQuestArgs = {
+    const questArgs: Requirements = {
       battleStadiumRecord: user.battleStadiumRecord,
       currentBadges: user.currentBadges as P.BadgeId[],
       hiddenItemsFound: user.hiddenItemsFound,
@@ -516,6 +517,8 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       researchCompleted: user.researchCompleted!,
       userJoinedDate: userJoin,
       berryGrown: user.berryGrown!,
+      totalTrades: user.gtsTraded! + user.trainersTraded!,
+      pokedex: user.pokedex!
     }
     let conditionalErr = ''
     const {hints} = conditionalBosses[raid.boss]

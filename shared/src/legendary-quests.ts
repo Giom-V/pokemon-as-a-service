@@ -67,6 +67,9 @@ export const VICTINI = 'VDAY'
 export const RESHIRAM = 'TRUTH'
 export const ZEKROM = 'IDEALS'
 export const KYUREM = 'DRAGONSHELL'
+export const KELDEO = 'DARTAGNAN'
+export const MELOLETTA = 'FOLKMUSIC'
+export const GENESECT = 'PLASMABUG'
 
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 
@@ -82,6 +85,13 @@ export interface Requirements {
   raidRecord: number[]
   berryGrown: number
   totalTrades: number
+  pokedex: {
+    kanto: number
+    johto: number
+    hoenn: number
+    sinnoh: number
+    unova: number
+  }
 }
 
 export interface Task {
@@ -1105,7 +1115,7 @@ export const captureVictini: LegendaryQuest = {
     completed: requirePokemon([P.Darmanitan, P.Darmanitan_Zen]),
     msg: 'A winner needs to have a mix of fiery spirit and moments of zen.'
   }, {
-    completed: (r) => false,
+    completed: requirePokemon([P.Archeops, P.Carracosta]),
     msg: 'Whether in the sea or sky, there have been records of victories since ancient times.'
   }]
 }
@@ -1168,7 +1178,7 @@ export const captureZekrom: LegendaryQuest = {
 
 export const captureKyurem: LegendaryQuest = {
   hints: [{
-    completed: (r) => false,
+    completed: requirePokemon([P.Zekrom, P.Reshiram]),
     msg: `There was once a single ultimate dragon but split apart. You will need to first capture a part of that dragon.`
   }, {
     completed: requirePokemon(P.Chandelure),
@@ -1180,20 +1190,17 @@ export const captureKyurem: LegendaryQuest = {
     completed: requirePokemon(P.Gothitelle),
     msg: 'You meet Caitlin. She has a decisive Gothitelle.'
   }, {
-    // completed: requirePokemon(P.Meinshao)
-    completed: (r) => false,
+    completed: requirePokemon(P.Mienshao),
     msg: 'You meet Marshal. He has a strong Meinshao.'
   }, {
-    // completed: requirePokemon(P.Volcarona)
-    completed: (r) => false,
+    completed: requirePokemon(P.Volcarona),
     msg: 'You meet the champion, Alder. He has a Volacrona that emits a brilliant light.'
   }]
 }
 
 export const captureKyuremBlack: LegendaryQuest = {
   hints: [{
-    // completed: requirePokemon([P.Haxorus, P.Druddigon, P.Hydreigon, P.Kyurem]),
-    completed: (r) => false,
+    completed: requirePokemon([P.Haxorus, P.Druddigon, P.Hydreigon, P.Kyurem]),
     msg: 'Colress is researching Dragon-type Pokémon from the Unova region.'
   }, {
     completed: requirePokemon([
@@ -1202,26 +1209,23 @@ export const captureKyuremBlack: LegendaryQuest = {
     ]),
     msg: 'Colress thinks there is a connection between Electric-type Pokémon and the ultimate dragon. He will need Electric-type Pokémon from Unova and beyond.'
   }, {
-    // completed: requirePokemon([P.Kyurem, P.Zekrom]),
-    completed: (r) => false,
+    completed: requirePokemon([P.Kyurem, P.Zekrom]),
     msg: 'Colress has a device that can splice the DNA together between two Pokémon.'
   }]
 }
 
 export const captureKyuremWhite: LegendaryQuest = {
   hints: [{
-    // completed: requirePokemon([P.Haxorus, P.Druddigon, P.Hydreigon, P.Kyurem]),
-    completed: (r) => false,
+    completed: requirePokemon([P.Haxorus, P.Druddigon, P.Hydreigon, P.Kyurem]),
     msg: 'Colress is researching Dragon-type Pokémon from the Unova region.'
   }, {
     completed: requirePokemon([
-      P.Emboar, P.Simisear, P.Darmanitan, P.Chandelure,/* P.Volcarona, */ P.Heatmor,
+      P.Emboar, P.Simisear, P.Darmanitan, P.Chandelure, P.Volcarona, P.Heatmor,
       P.Arcanine, P.Magmortar, P.Flareon, P.Camerupt, P.Ninetales,
     ]),
     msg: 'Colress thinks there is a connection between Fire-type Pokémon and the ultimate dragon. He will need Fire-type Pokémon from Unova and beyond.'
   }, {
-    // completed: requirePokemon([P.Kyurem, P.Resihram]),
-    completed: (r) => false,
+    completed: requirePokemon([P.Kyurem, P.Reshiram]),
     msg: 'Colress has a device that can splice the DNA together between two Pokémon.'
   }]
 }
@@ -1257,12 +1261,12 @@ export const captureMeloletta: LegendaryQuest = {
     msg: 'Some Pokémon may be better skilled at making noise.'
   }, {
     completed: requirePokemon([
-      P.Emboar, P.Throh, P.Sawk, P.Scrafty, /*P.Mienshao*/
+      P.Emboar, P.Throh, P.Sawk, P.Scrafty, P.Mienshao
     ]),
     msg: 'This may be coming from a Fighting-type Pokémon. What Fighting-type Pokémon in Unova could it be?',
   }, {
-    completed: (r) => false,
-    msg: 'TODO Jellicent Male'
+    completed: requirePokemon(Pokemon(P.Jellicent, {gender: 'male'})),
+    msg: 'The music creates strong vibrations, attracting the King of the Sea.',
   }, {
     completed: requirePokemon([Pokemon(P.Sawsbuck, {form: 'spring'}), Pokemon(P.Sawsbuck, {form: 'summer'})]),
     msg: 'The music attracts the attention of a deer Pokémon. Some are blooming flowers while others are fully green.'
@@ -1270,8 +1274,8 @@ export const captureMeloletta: LegendaryQuest = {
     completed: requirePokemon(P.Gigalith),
     msg: 'The music is so loud it attracts a large rocky Pokémon.'
   }, {
-    completed: (r) => false,
-    msg: 'TODO Accelgor'
+    completed: requirePokemon(P.Accelgor),
+    msg: 'This Pokémon sheds its shell to get there sooner.',
   }, {
     completed: requirePokemon(P.Whirlipede),
     msg: 'Gym Leader Roxie has a swift Whirlipede.'
@@ -1285,11 +1289,11 @@ export const captureMeloletta: LegendaryQuest = {
     completed: requirePokemon(P.Beartic),
     msg: 'Gym Leader Brycen has a ferocious Beartic.'
   }, {
-    completed: (r) => false,
-    msg: 'TODO Cover Legendaries'
+    completed: requirePokemon([P.Zekrom, P.Reshiram]),
+    msg: 'The music, sang from ancient times, depicts two legendary dragons.'
   }, {
-    completed: (r) => false,
-    msg: 'TODO Relic Items'
+    completed: requireItem('reliccrown'),
+    msg: 'The ancient musician deserves a crown.'
   }]
 }
 
@@ -1298,16 +1302,16 @@ export const captureGenesect: LegendaryQuest = {
     completed: requireItem(['tm-Water Pulse', 'tm-Dark Pulse', 'tm-Hyper Beam', 'tm-Solar Beam', 'tm-Bubble Beam', 'tm-Charge Beam']),
     msg: 'Team Plasma has been manipulating a Pokémon to use Pulse and Beam moves.'
   }, {
-    completed: requirePokemon([P.Omastar, P.Kabutops, P.Aerodactyl, P.Cradily, P.Armaldo, P.Rampardos, P.Bastiodon, /* */]),
+    completed: requirePokemon([P.Omastar, P.Kabutops, P.Aerodactyl, P.Cradily, P.Armaldo, P.Rampardos, P.Bastiodon, P.Archeops, P.Carracosta]),
     msg: 'Team Plasma resurrected this Pokémon from an ancient fossil. Catching other fossil Pokémon may help with the research.'
   }, {
     completed: requirePokemon([
-      P.Leavanny, P.Scolipede, P.Crustle, /* P.Accelgor, */ P.Galvantula, P.Durant, /* P.Volcarona */
+      P.Leavanny, P.Scolipede, P.Crustle, P.Accelgor, P.Galvantula, P.Durant, P.Volcarona,
     ]),
     msg: 'You see a burst of energy which may be coming from a Bug-type Pokémon. What Bug-type Pokémon in Unova could it be?',
   }, {
-    completed: (r) => false,
-    msg: 'TODO Jellicent Feale'
+    completed: requirePokemon(Pokemon(P.Jellicent, {gender: 'female'})),
+    msg: 'This bright energy attracts a Queen of the Sea.',
   }, {
     completed: requirePokemon([Pokemon(P.Sawsbuck, {form: 'autumn'}), Pokemon(P.Sawsbuck, {form: 'winter'})]),
     msg: 'These bursts spook deer Pokémon. One has red leaves while the other looks ready to head north.'
@@ -1315,8 +1319,8 @@ export const captureGenesect: LegendaryQuest = {
     completed: requirePokemon(P.Conkeldurr),
     msg: 'It would be wise to have a Pokémon which could block pulses with concrete.'
   }, {
-    completed: (r) => false,
-    msg: 'TODO Escavalier'
+    completed: requirePokemon(P.Escavalier),
+    msg: 'This Pokémon finds a set of armor to defend itself.'
   }, {
     completed: requirePokemon(P.Watchog),
     msg: 'Gym Leader Lenora has a patient Watchog.'
@@ -1330,10 +1334,10 @@ export const captureGenesect: LegendaryQuest = {
     completed: requirePokemon(P.Haxorus),
     msg: 'Gym Leader Iris has a razor-sharp Haxorus.'
   }, {
-    completed: (r) => false,
-    msg: 'TODO Cover Legendaries'
+    completed: requirePokemon([P.Zekrom, P.Reshiram]),
+    msg: 'This ancient Pokémon seems to embody both truth and ideals.'
   }, {
-    completed: (r) => false,
-    msg: 'TODO Gems'
+    completed: requireItem(['firegem', 'electricgem', 'watergem', 'icegem']),
+    msg: 'This ancient Pokémon should be attracted to shiny objects.'
   }]
 }

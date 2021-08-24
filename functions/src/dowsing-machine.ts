@@ -200,7 +200,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       currentBadges, hiddenItemsFound, items,
       lastPokeball, location, battleStadiumRecord,
       researchCompleted, raidRecord, berryGrown,
-      trainersTraded, gtsTraded,
+      trainersTraded, gtsTraded, pokedex,
     } = user.data()
 
     if (hiddenItemsFound.includes(hiddenItem)) {
@@ -234,6 +234,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       raidRecord,
       berryGrown: berryGrown!,
       totalTrades: (trainersTraded || 0) + (gtsTraded || 0),
+      pokedex: pokedex!,
     }
 
     // Conditional capture
@@ -432,7 +433,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
       currentBadges, hiddenItemsFound, items,
       lastPokeball, location, battleStadiumRecord,
       researchCompleted, raidRecord, berryGrown,
-      trainersTraded, gtsTraded,
+      trainersTraded, gtsTraded, pokedex
     } = user.data()
 
     const userJoin = (() => {
@@ -461,6 +462,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
       raidRecord,
       berryGrown: berryGrown!,
       totalTrades: (trainersTraded || 0) + (gtsTraded || 0),
+      pokedex: pokedex!,
     }
 
     // Conditional capture

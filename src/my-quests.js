@@ -281,6 +281,32 @@ class MyQuests extends PolymerElement {
     return badge
   }
 
+  generateQuestMedal(quest, {medal, counter}) {
+    const badge = document.createElement('img')
+    badge.src = Sprite.quest(medal.sprite)
+    badge.title = quest.title
+    badge.alt = `Badge icon for quest ${quest.title}`
+    badge.classList.add('badge')
+
+    if (counter < quest.hints[0].count) {
+      badge.classList.add('unfound')
+    }
+    badge.onclick = () => {
+      document.getElementById('quest-dialog').open()
+      document.getElementById('quest-dialog-head').innerText = quest.title
+      document.getElementById('quest-dialog-details').innerHTML =
+        `${medal.description}<br><br>
+        ${counter} / ${medal.count}`
+      // Look up links
+      if (this.questsLinks[quest.title]) {
+        // Append quest hint with link
+        document.getElementById('quest-dialog-details').innerHTML +=
+          `<br><a target="_blank" href="${this.questsLinks[quest.title]}">Learn More</a>`
+      }
+    }
+    return badge
+  }
+
   generateLQuestBadge(quest, complete) {
     const badge = document.createElement('img')
     badge.src = Sprite.quest(quest.badge)
@@ -348,6 +374,21 @@ class MyQuests extends PolymerElement {
     }
   }
 
+  getMedalForQuest(quest, questArgs) {
+    const counter = quest.condition(questArgs)
+    const medal = (() => {
+      let medal;
+      for (const hint of quest.hints) {
+        medal = hint
+        if (hint.count < counter) {
+          break
+        }
+      }
+      return medal
+    })()
+    return {medal, counter}
+  }
+
   async updateData(data) {
     this.userData = data
     const {hiddenItemsFound, researchCurrent, items} = data
@@ -366,7 +407,8 @@ class MyQuests extends PolymerElement {
       researchCompleted: data.researchCompleted,
       raidRecord: data.raidRecord,
       berryGrown: data.berryGrown,
-      totalTrades: (data.trainersTraded || 0) + (data.gtsTraded || 0)
+      totalTrades: (data.trainersTraded || 0) + (data.gtsTraded || 0),
+      pokedex: data.pokedex,
     }
     this.pokeball = items.pokeball
 
@@ -458,16 +500,18 @@ class MyQuests extends PolymerElement {
       const achievementItemsFound = this.$['achievement-items-found']
       achievementItemsFound.innerHTML = ''
       for (const quest of Q.ONEP_ACHIEVEMENTS) {
+        const medal = this.getMedalForQuest(quest, this.questArgs)
         achievementItemsFound.appendChild(
-          this.generateQuestBadge(quest, quest.condition({currentBadges, pokedex}))
+          this.generateQuestMedal(quest, medal)
         )
       }
 
       const communityItemsDiv = this.$['community-items-found']
       communityItemsDiv.innerHTML = ''
       for (const quest of Q.COMMUNITY_ACHIEVEMENTS) {
+        const medal = this.getMedalForQuest(quest, this.questArgs)
         communityItemsDiv.appendChild(
-          this.generateQuestBadge(quest, quest.condition({currentBadges, pokedex}))
+          this.generateQuestMedal(quest, medal)
         )
       }
     } catch (e) {
@@ -533,13 +577,18 @@ class MyQuests extends PolymerElement {
     super.ready();
     this.db = firebase.firestore();
 
-    const global = await this.db.collection('test').doc('global').get()
-    const quest = Q.GLOBAL_QUESTS[0].dbKey
-    const current = global.data()[quest]
-    this.$['donate-current'].innerText = `${current.toLocaleString()} donations`
+    try {
+      const global = await this.db.collection('test').doc('global').get()
+      const quest = Q.GLOBAL_QUESTS[0].dbKey
+      const current = global.data()[quest]
+      this.$['donate-current'].innerText = `${current.toLocaleString()} donations`
+    } catch (e) {
+      console.error('Cannot fetch Global Quest data', e)
+    }
 
     const about = await firebase.functions().httpsCallable('about_info')()
     this.achievementsFr = about.data.templates.achievements
+    this.questsLinks = about.data.quests
   }
 }
 

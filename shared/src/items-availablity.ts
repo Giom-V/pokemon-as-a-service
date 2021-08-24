@@ -627,6 +627,8 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       Pokemon(P.Cherrim, {form: 'sunshine'}),
       Pokemon(P.Giratina, {form: 'origin'}),
       Pokemon(P.Shaymin, {form: 'sky'}),
+      Pokemon(P.Meloetta, {form: 'pirouette'}),
+      Pokemon(P.Keldeo, {form: 'resolute'}),
     ],
     pokemon: {
       [P.Castform_Sunny]: {
@@ -651,6 +653,36 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [Pokemon(P.Shaymin, {form: 'sky'})]: {
         badge: Pokemon(P.Shaymin, {form: 'land'}),
+        changeForm: true,
+      },
+      [Pokemon(P.Keldeo, {form: 'resolute'})]: {
+        badge: Pokemon(P.Keldeo, {form: 'ordinary'}),
+        changeForm: true,
+      },
+      [Pokemon(P.Meloetta, {form: 'pirouette'})]: {
+        badge: Pokemon(P.Meloetta, {form: 'aria'}),
+        changeForm: true,
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  'tm-Relic Song': {
+    filter: [Pokemon(P.Meloetta, {form: 'aria'})],
+    pokemon: {
+      [Pokemon(P.Meloetta, {form: 'aria'})]: {
+        badge: Pokemon(P.Meloetta, {form: 'pirouette'}),
+        changeForm: true,
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  'tm-Secret Sword': {
+    filter: [Pokemon(P.Keldeo, {form: 'ordinary'})],
+    pokemon: {
+      [Pokemon(P.Keldeo, {form: 'ordinary'})]: {
+        badge: Pokemon(P.Keldeo, {form: 'resolute'}),
         changeForm: true,
       }
     },

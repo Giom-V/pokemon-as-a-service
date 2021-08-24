@@ -27,7 +27,10 @@ test('requirePokemon', t => {
     raidRecord: [0, 0, 0, 0],
     researchCompleted: 0,
     userJoinedDate: -1,
-    totalTrades: 5+10
+    totalTrades: 5+10,
+    pokedex: {
+      kanto: 1, johto: 1, hoenn: 1, sinnoh: 1, unova: 1,
+    }
   }
   t.true(requirePokemon(P.Bulbasaur)(r))
   t.true(requirePokemon(P.Shellos)(r))

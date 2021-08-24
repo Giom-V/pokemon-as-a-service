@@ -4,6 +4,7 @@ import { LegendaryQuest } from "./legendary-quests"
 import * as L from "./legendary-quests"
 import { BadgeId } from "./pokemon/types"
 import { quest } from "./sprites"
+import { regions } from "./pokedex"
 
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
@@ -45,42 +46,42 @@ export interface GlobalQuest extends Quest {
 }
 
 /**
- * Move these to Requirements
- * @deprecated Go to Requirements.
- */
-interface Condition {
-  currentBadges: string[]
-  pokedex: {
-    kanto: number
-    johto: number
-    hoenn: number
-    sinnoh: number
-    unova: number
-  }
-}
-
-/**
- * Achievements are awards with a single unlock mechanism.
- * @deprecated Make them a single-entry Medal
- */
-export interface Achivement {
-  badge: string
-  condition: (payload: Condition) => boolean
-  title: string
-  hint: string[]
-}
-
-/**
  * Medals are for achievements with multiple thresholds,
  * ie. Bronze, Silver, Gold, etc.
+ * Of course, an `Achievement` is a simpler form of `Medal` with only
+ * a single condition.
  */
 interface Medal {
+  /**
+   * Single identifying badge ID for reference. For achievements,
+   * this should match the sprite.
+   */
   badge: string
+  /**
+   * A function to run in order to determine the current count to match against
+   * the `hints.count` value.
+   */
   condition: (payload: L.Requirements) => number
+  /**
+   * The user-facing title for this medal.
+   */
   title: string
+  /**
+   * Info to show to the user in order to get to the next level of this medal.
+   * For achievements, there is only going to be a single entry.
+   */
   hints: {
+    /**
+     * Text to show to get to the next level.
+     */
     description: string
+    /**
+     * Number of items to get to the next level, to show to the user.
+     */
     count: number
+    /**
+     * Image to use for the current level, in the `sprites/quests` dir.
+     */
     sprite: string
   }[]
 }
@@ -441,7 +442,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['There is a whisper in the wind. The hairs on your body stand on end.'],
   encounter: P.Zekrom,
   recyclable: true,
-}, /*{
+}, {
   docId: L.KYUREM,
   quest: L.captureKyurem,
   badge: 'kyurem',
@@ -450,7 +451,34 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['There is a whisper in the wind. It causes you to shiver.'],
   encounter: P.Kyurem,
   recyclable: true,
-} */]
+}, {
+  docId: L.KELDEO,
+  quest: L.captureKeldeo,
+  badge: 'keldeo',
+  title: 'The Apprentice',
+  gate: CATCH_CHARM_BW,
+  hint: ['The Swords of Justice are training a fourth.'],
+  encounter: Pokemon(P.Keldeo, {form: 'ordinary'}),
+  recyclable: true,
+}, {
+  docId: L.MELOLETTA,
+  quest: L.captureMeloletta,
+  badge: 'meloletta',
+  title: 'Folk Tunes',
+  gate: CATCH_CHARM_BW,
+  hint: ['You hear a familiar song, one sung since ancient times.'],
+  encounter: Pokemon(P.Meloetta, {form: 'aria'}),
+  recyclable: true,
+}, {
+  docId: L.GENESECT,
+  quest: L.captureGenesect,
+  badge: 'genesect',
+  title: 'Plasma\'s Experiment',
+  gate: CATCH_CHARM_BW,
+  hint: ['You have learned of a rumor that Team Plasma has created a Pokémon.'],
+  encounter: P.Genesect,
+  recyclable: true,
+}]
 
 const CATCH_QUESTS: PokedexQuest[] = [{
   docId: CATCH_CHARM_RBY,
@@ -508,34 +536,50 @@ export const GLOBAL_QUESTS: GlobalQuest[] = [{
   hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Kyogre raids.']
 }]
 
-export const ONEP_ACHIEVEMENTS: Achivement[] = [{
+export const ONEP_ACHIEVEMENTS: Medal[] = [{
   badge: 'potw-dex-kanto',
   title: `Oak's Evaluation`,
   condition: ({pokedex}) => {
-    return pokedex.kanto >= 151
+    return pokedex.kanto
   },
-  hint: ['Professor Oak wants you to find all the Pokémon in Kanto'],
+  hints: [{
+    description: 'Professor Oak wants you to find all the Pokémon in Kanto',
+    count: regions[1].total,
+    sprite: 'potw-dex-kanto',
+  }],
 }, {
   badge: 'potw-dex-johto',
   title: `Elm's Evaluation`,
   condition: ({pokedex}) => {
-    return pokedex.johto >= 100
+    return pokedex.johto
   },
-  hint: ['Professor Elm wants you to find all the Pokémon in Johto'],
+  hints: [{
+    description: 'Professor Elm wants you to find all the Pokémon in Johto',
+    count: regions[2].total,
+    sprite: 'potw-dex-johto',
+  }],
 }, {
   badge: 'potw-dex-hoenn',
   title: `Birch's Evaluation`,
   condition: ({pokedex}) => {
-    return pokedex.hoenn >= 135
+    return pokedex.hoenn
   },
-  hint: ['Professor Birch wants you to find all the Pokémon in Hoenn'],
+  hints: [{
+    description: 'Professor Birch wants you to find all the Pokémon in Hoenn',
+    count: regions[3].total,
+    sprite: 'potw-dex-hoenn',
+  }],
 }, {
   badge: 'potw-dex-sinnoh',
   title: `Rowan's Evaluation`,
   condition: ({pokedex}) => {
-    return pokedex.sinnoh >= 108
+    return pokedex.sinnoh
   },
-  hint: ['Professor Rowan wants you to find all the Pokémon in Sinnoh'],
+  hints: [{
+    description: 'Professor Rowan wants you to find all the Pokémon in Sinnoh',
+    count: regions[4].total,
+    sprite: 'potw-dex-sinnoh',
+  }],
 }, {
   badge: 'potw-201-a',
   title: 'The Mysterious Ways of the Unown',
@@ -548,12 +592,16 @@ export const ONEP_ACHIEVEMENTS: Achivement[] = [{
         unownSet.add(badge.form)
       }
     })
-    return unownSet.size === 28
+    return unownSet.size
   },
-  hint: ['Can you find all of the Unown?']
+  hints: [{
+    description: 'Can you find all of the Unown?',
+    count: 28,
+    sprite: 'potw-201-a',
+  }]
 }]
 
-export const COMMUNITY_ACHIEVEMENTS: (Achivement | Medal)[] = [/*{
+export const COMMUNITY_ACHIEVEMENTS: Medal[] = [/*{
   badge: 'potw-010',
   title: 'Bug Catcher',
   condition: ({battleBoxSpecies, battleStadiumSpecies}) => {
@@ -597,9 +645,13 @@ export const COMMUNITY_ACHIEVEMENTS: (Achivement | Medal)[] = [/*{
   badge: 'potw-152',
   title: 'Chonkorita',
   condition: ({currentBadges}) => {
-    return currentBadges.filter(pkmn => new Badge(pkmn as BadgeId).id === 152).length >= 255
+    return currentBadges.filter(pkmn => new Badge(pkmn as BadgeId).id === 152).length
   },
-  hint: ['Collect 255+ Chikorita']
+  hints: [{
+    description: 'Collect 255+ Chikorita',
+    count: 255,
+    sprite: 'potw-152',
+  }]
 }]
 
 // [key]: Species
