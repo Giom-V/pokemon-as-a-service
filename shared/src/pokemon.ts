@@ -69,5 +69,8 @@ export const get = (id: string) => {
     }
   }
   baseDoc.move = moveArray
+  if (!baseDoc.release) {
+    baseDoc.release = 'pokeball'
+  }
   return baseDoc
 }

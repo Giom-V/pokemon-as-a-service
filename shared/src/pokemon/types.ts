@@ -62,7 +62,7 @@ export interface PokemonDoc {
   /**
    * Gift given when Pokémon is released. Poké Ball is implied at default.
    */
-  release?: 'greatball' | 'ultraball'
+  release?: 'pokeball' | 'greatball' | 'ultraball'
 }
 
 export type PokemonData = {[id: string]: PokemonDoc}
@@ -78,7 +78,8 @@ export const pokemonForms = asLiterals(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'westsea', 'eastsea', 'altered', 'origin', 'land', 'sky',
   'fan', 'frost', 'heat', 'mow', 'wash',
   'redstripe', 'bluestripe', 'zen', 'spring', 'summer', 'autumn', 'winter',
-  'incarnate', 'therian'])
+  'incarnate', 'therian', 'aria', 'pirouette', 'ordinary', 'resolute',
+  'black', 'white'])
 
 export type PokemonForm = keyof {[K in (typeof pokemonForms)[number]]: string}
 

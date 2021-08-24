@@ -402,7 +402,7 @@ export const sinnoh: PokemonData = {
     type1: 'Grass', type2: 'Poison',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `Over the winter, it closes its bud and endures the cold. In spring, the bud opens and releases pollen.`,
-    eggBase: 'potw-315', eggGroup: 'Undiscovered',
+    eggBase: 'potw-315', eggGroup: 'Undiscovered', levelTo: 'potw-315',
     hp: 40, attack: 30, defense: 35, spAttack: 50, spDefense: 70, speed: 55,
     move: ['Mega Drain', 'Sludge'],
     moveTMs: [
@@ -1121,7 +1121,7 @@ export const sinnoh: PokemonData = {
   'potw-433': {
     species: 'Chingling',
     type1: 'Psychic',
-    tiers: ['Tiny Cup'], shiny: 'WILD',
+    tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-358',
     pokedex: `It emits cries by agitating an orb at the back of its throat. It moves with flouncing hops.`,
     eggBase: 'potw-358', eggGroup: 'Undiscovered',
     hp: 45, attack: 30, defense: 50, spAttack: 65, spDefense: 50, speed: 45,
@@ -1228,7 +1228,7 @@ export const sinnoh: PokemonData = {
   'potw-438': {
     species: 'Bonsly',
     type1: 'Rock',
-    tiers: ['Tiny Cup'], shiny: 'WILD',
+    tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-185',
     pokedex: `It looks as if it is always crying. It is actually adjusting its body fluid levels by eliminating excess.`,
     eggBase: 'potw-185', eggGroup: [],
     hp: 50, attack: 80, defense: 95, spAttack: 10, spDefense: 45, speed: 10,
@@ -1249,7 +1249,7 @@ export const sinnoh: PokemonData = {
   'potw-439': {
     species: 'Mime Jr.',
     type1: 'Psychic', type2: 'Fairy',
-    tiers: ['Tiny Cup'], shiny: 'WILD',
+    tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-122',
     pokedex: `It habitually mimics foes. Once mimicked, the foe cannot take its eyes off this Pokémon.`,
     eggBase: 'potw-122', eggGroup: [],
     hp: 20, attack: 25, defense: 45, spAttack: 70, spDefense: 90, speed: 60,
@@ -1271,7 +1271,7 @@ export const sinnoh: PokemonData = {
   'potw-440': {
     species: 'Happiny',
     type1: 'Normal',
-    tiers: ['Tiny Cup'], shiny: 'WILD',
+    tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-113',
     pokedex: `It loves round white things. It carries an egg-shaped rock in imitiation of CHANSEY.`,
     eggBase: 'potw-113', eggGroup: 'Undiscovered',
     hp: 100, attack: 5, defense: 5, spAttack: 15, spDefense: 65, speed: 30,
@@ -1397,7 +1397,7 @@ export const sinnoh: PokemonData = {
   'potw-446': {
     species: 'Munchlax',
     type1: 'Normal',
-    tiers: ['Tiny Cup'], shiny: 'WILD',
+    tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-143',
     pokedex: `It wolfs down its weight in food once a day, swallowing food whole with almost no chewing.`,
     eggBase: 'potw-143', eggGroup: 'Undiscovered',
     hp: 135, attack: 85, defense: 40, spAttack: 40, spDefense: 85, speed: 5,

@@ -376,7 +376,7 @@ export const hoenn: PokemonData = {
       ['Psychic', 'Quiver Dance'],
       ['Giga Drain', 'Light Screen'],
     ],
-    tiers: ['Tiny Cup', 'Emerald Cup', 'Platinum Cup'],
+    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
   },
   'potw-270': {
     species: 'Lotad',
@@ -402,7 +402,7 @@ export const hoenn: PokemonData = {
     species: 'Lombre',
     type1: 'Grass', type2: 'Water',
     pokedex: 'LOMBRE is nocturnal - it will get active after dusk. It is also a mischief-maker. When this POKéMON spots anglers, it tugs on their fishing lines from beneath the surface and enjoys their consternation.',
-    eggBase: 'potw-270', eggGroup: ['Water 1', 'Grass'],
+    eggBase: 'potw-270', eggGroup: ['Water 1', 'Grass'], levelTo: 'potw-272',
     hp: 60, attack: 50, defense: 50, spAttack: 60, spDefense: 70, speed: 50,
     move: ['Energy Ball', 'Water Pulse'],
     moveTMs: [
@@ -466,7 +466,7 @@ export const hoenn: PokemonData = {
     species: 'Nuzleaf',
     type1: 'Grass', type2: 'Dark',
     pokedex: `NUZLEAF live in densely overgrown forests. They occasionally venture out of the forest to startle people. This POKéMON dislikes having its long nose pinched.`,
-    eggBase: 'potw-273', eggGroup: ['Field', 'Grass'],
+    eggBase: 'potw-273', eggGroup: ['Field', 'Grass'], levelTo: 'potw-275',
     hp: 70, attack: 70, defense: 40, spAttack: 60, spDefense: 40, speed: 60,
     move: ['Mega Drain', 'Foul Play'],
     moveTMs: [
@@ -618,7 +618,7 @@ export const hoenn: PokemonData = {
     release: 'greatball',
     pokedex: 'It is said that a KIRLIA that is exposed to the positive emotions of its TRAINER grows beautiful. This POKéMON controls psychokinetic powers with its highly developed brain.',
     eggBase: 'potw-280', eggGroup: ['Human-Like', 'Amorphous'],
-    levelAt: 30, levelTo: 'potw-282',
+    levelAt: 30, levelTo: 'potw-282', // TODO Encode Gallade
     hp: 38, attack: 35, defense: 35, spAttack: 65, spDefense: 55, speed: 50,
     move: ['Confusion', 'Fairy Wind'],
     moveTMs: [
@@ -980,7 +980,7 @@ export const hoenn: PokemonData = {
   },
   'potw-298': {
     species: 'Azurill',
-    type1: 'Normal', type2: 'Fairy', tiers: ['Tiny Cup'],
+    type1: 'Normal', type2: 'Fairy', tiers: ['Tiny Cup'], levelTo: 'potw-183',
     pokedex: 'AZURILL spins its tail as if it were a lasso, then hurls it far. The momentum of the throw sends its body flying, too. Using this unique action, one of these POKéMON managed to hurl itself a record 33 feet.',
     hp: 50, attack: 20, defense: 40, spAttack: 20, spDefense: 40, speed: 20,
     move: ['Tackle', 'Play Rough'],
@@ -1023,7 +1023,7 @@ export const hoenn: PokemonData = {
     type1: 'Normal', tiers: ['Tiny Cup'],
     pokedex: 'SKITTY has the habit of becoming fascinated by moving objects and chasing them around. This POKéMON is known to chase after its own tail and become dizzy.',
     hp: 50, attack: 45, defense: 45, spAttack: 35, spDefense: 35, speed: 50,
-    eggBase: 'potw-300', eggGroup: ['Field', 'Fairy'],
+    eggBase: 'potw-300', eggGroup: ['Field', 'Fairy'], levelTo: 'potw-301',
     move: ['Tackle'],
     moveTMs: [
       'Solar Beam', 'Dream Eater', 'Snore', 'Double-Edge', 'Dig', 
@@ -1350,7 +1350,7 @@ export const hoenn: PokemonData = {
     type1: 'Grass', type2: 'Poison',
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `ROSELIA shoots sharp thorns as projectiles at any opponent that tries to steal the flowers on its arms. The aroma of this POKéMON brings serenity to living things.`,
-    eggBase: 'potw-315', eggGroup: ['Fairy', 'Grass'],
+    eggBase: 'potw-315', eggGroup: ['Fairy', 'Grass'], levelTo: 'potw-407',
     hp: 50, attack: 60, defense: 45, spAttack: 100, spDefense: 80, speed: 65,
     move: ['Petal Dance', 'Sludge Bomb'],
     moveTMs: [
@@ -2075,7 +2075,7 @@ export const hoenn: PokemonData = {
   },
   'potw-349': {
     species: 'Feebas',
-    type1: 'Water', tiers: ['Tiny Cup'],
+    type1: 'Water', tiers: ['Tiny Cup'], levelTo: 'potw-350',
     pokedex: `FEEBAS's fins are ragged and tattered from the start of its life. Because of its shoddy appearance, this POKéMON is largely ignored. It is capable of living in both the sea and in rivers.`,
     eggBase: 'potw-349', eggGroup: ['Water 1', 'Dragon'],
     hp: 20, attack: 15, defense: 20, spAttack: 10, spDefense: 55, speed: 80,
@@ -2282,8 +2282,7 @@ export const hoenn: PokemonData = {
     ],
   },
   'potw-356': {
-    species: 'Dusclops',
-    type1: 'Ghost',
+    species: 'Dusclops', type1: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `DUSCLOPS's body is completely hollow - there is nothing at all inside. It is said that its body is like a black hole. This POKéMON will absorb anything into its body, but nothing will ever come back out.`,
     eggBase: 'potw-355', eggGroup: 'Amorphous', levelTo: 'potw-477',
@@ -2389,7 +2388,7 @@ export const hoenn: PokemonData = {
     pokedex: 'SNORUNT live in regions with heavy snowfall. In seasons without snow, such as spring and summer, this POKéMON steals away to live quietly among stalactites and stalagmites deep in caverns.',
     hp: 50, attack: 50, defense: 50, spAttack: 50, spDefense: 50, speed: 50,
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'],
-    levelAt: 42, levelTo: 'potw-362',
+    levelAt: 42, levelTo: 'potw-362', // TODO Encode Froslass
     move: 'Powder Snow',
     moveTMs: [
       'Snore', 'Bide', 'Rollout', 'Shadow Ball', 'Icy Wind', 
@@ -2489,6 +2488,7 @@ export const hoenn: PokemonData = {
   'potw-366': {
     species: 'Clamperl',
     type1: 'Water', tiers: ['Tiny Cup'],
+    levelTo: ['potw-367', 'potw-368'],
     pokedex: `CLAMPERL's sturdy shell is not only good for protection - it is also used for clamping and catching prey. A fully grown CLAMPERL's shell will be scored with nicks and scratches all over.`,
     eggBase: 'potw-366', eggGroup: 'Water 1',
     hp: 35, attack: 64, defense: 85, spAttack: 74, spDefense: 55, speed: 32,

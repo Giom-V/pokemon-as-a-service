@@ -2614,7 +2614,6 @@ export const unova: PokemonData = {
       'Calm Mind', 'Defog', 'Sandstorm', 'Knock Off', 'Rock Polish',
     ]
   },
-  // TODO KYUREM
   'potw-646': {
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',

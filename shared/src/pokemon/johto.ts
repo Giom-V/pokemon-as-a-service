@@ -602,7 +602,7 @@ export const johto: PokemonData = {
     "attack": 40,
     "defense": 15,
     "type1": "Electric",
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], levelTo: 'potw-025',
   },
   "potw-173": {
     "species": "Cleffa",
@@ -629,7 +629,7 @@ export const johto: PokemonData = {
       ['Metronome'],
       ['Double Slap'],
     ],
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], levelTo: 'potw-035',
   },
   "potw-174": {
     "type1": "Normal",
@@ -655,7 +655,7 @@ export const johto: PokemonData = {
     "hp": 90,
     "attack": 30,
     "defense": 15,
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], levelTo: 'potw-039',
   },
   "potw-175": {
     "attack": 20,
@@ -681,7 +681,7 @@ export const johto: PokemonData = {
     "spAttack": 40,
     "speed": 20,
     "hp": 35,
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], levelTo: 'potw-176',
   },
   "potw-176": {
     "type2": "Flying",
@@ -713,7 +713,7 @@ export const johto: PokemonData = {
     "eggBase": "potw-175",
     "eggGroup": ["Flying", "Fairy"],
     release: 'greatball',
-    tiers: ['Traditional'],
+    tiers: ['Traditional'], levelTo: 'potw-468',
   },
   "potw-177": {
     "move": ["Confusion", "Peck"],
@@ -1113,7 +1113,7 @@ export const johto: PokemonData = {
       ['Thunder Punch', 'Ice Punch'],
       ['Facade', 'Fury Cutter', 'Tickle']
     ],
-    tiers: ['Traditional'],
+    tiers: ['Traditional'], levelTo: 'potw-424',
     "pokedex": "It uses its tail to hang on to tree branches. It uses its momentum to swing from one branch to another."
   },
   "potw-191": {
@@ -1139,7 +1139,7 @@ export const johto: PokemonData = {
     "species": "Sunkern",
     "pokedex": "It is very weak. Its only means of defense is to shake its leaves desperately at its attacker.",
     "speed": 30,
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'], levelTo: 'potw-192',
   },
   "potw-192": {
     "eggGroup": "Grass",
@@ -1192,7 +1192,8 @@ export const johto: PokemonData = {
       ['Air Slash', 'Shadow Ball', 'Screech'],
     ],
     "spAttack": 75,
-    "spDefense": 45
+    "spDefense": 45,
+    levelTo: 'potw-469',
   },
   "potw-194": {
     "eggGroup": ["Water 1", "Field"],
@@ -1337,7 +1338,7 @@ export const johto: PokemonData = {
     ],
     "spAttack": 85,
     "spDefense": 42,
-    tiers: ['Traditional'],
+    tiers: ['Traditional'], levelTo: 'potw-430',
   },
   "potw-199": {
     "species": "Slowking",
@@ -1396,7 +1397,7 @@ export const johto: PokemonData = {
     "pokedex": "It loves to watch people it's scared. It frightens them by screaming loudly or appearing suddenly.",
     "speed": 85,
     "eggBase": "potw-200",
-    "eggGroup": "Amorphous",
+    "eggGroup": "Amorphous", levelTo: 'potw-429',
     tiers: ['Traditional'],
   },
   "potw-201": {
@@ -1586,7 +1587,7 @@ export const johto: PokemonData = {
     "eggBase": "potw-207",
     "eggGroup": "Bug",
     "type2": "Flying",
-    tiers: ['Traditional'],
+    tiers: ['Traditional'], levelTo: 'potw-472',
   },
   "potw-208": {
     "type2": "Ground",
@@ -1824,7 +1825,7 @@ export const johto: PokemonData = {
     "eggBase": "potw-215",
     "eggGroup": "Field",
     "type2": "Ice",
-    tiers: ['Traditional'],
+    tiers: ['Traditional'], levelTo: 'potw-461',
   },
   "potw-216": {
     "eggGroup": "Field",
@@ -2001,7 +2002,7 @@ export const johto: PokemonData = {
     "attack": 100,
     "defense": 80,
     "type1": "Ice",
-    tiers: ['Traditional'],
+    tiers: ['Traditional'], levelTo: 'potw-473',
   },
   "potw-222": {
     "species": "Corsola",
@@ -2340,7 +2341,7 @@ export const johto: PokemonData = {
     "speed": 60,
     "eggBase": "potw-137",
     "eggGroup": "Mineral",
-    release: 'ultraball',
+    release: 'ultraball', levelTo: 'potw-474',
     tiers: ['Traditional'],
   },
   "potw-234": {
@@ -2396,6 +2397,7 @@ export const johto: PokemonData = {
   },
   "potw-236": {
     "species": "Tyrogue",
+    levelTo: ['potw-106', 'potw-107', 'potw-237'],
     "pokedex": "To brush up on its fighting skills, it will challenge anyone. It has a very strong competitive spirit.",
     "move": "Brick Break",
     moveTMs: [
