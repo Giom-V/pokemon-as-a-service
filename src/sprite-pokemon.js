@@ -77,6 +77,7 @@ class SpritePokemon extends PolymerElement {
   }
 
   _spriteChanged(newv) {
+    if (newv === undefined) return
     this.src = Sprite.pkmn(newv)
     this.alt = new Badge(newv).toLabel()
     const pkmnBadge = new Badge(newv)

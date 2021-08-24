@@ -4,11 +4,12 @@ import { Swarms } from './shared/swarms'
 import * as Pkmn from './shared/pokemon'
 import './shared-styles.js';
 import { getForecasts } from './utils.js';
-import { Badge } from "./shared/badge2";
+import { Badge, MATCH_REQS } from "./shared/badge2";
 import * as Sprite from './shared/sprites'
 import {ENCOUNTER_MAP, HOLD_ITEMS} from './shared/encounter-map'
 import './shared-styles.js';
 import './move-span'
+import { CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT, CATCH_CHARM_BW } from "./shared/quests";
 
 class DialogPokedex extends PolymerElement {
   static get template() {
@@ -32,6 +33,15 @@ class DialogPokedex extends PolymerElement {
         height: 30vh; /* Makes sense only for desktop, not mobile */
         overflow-y: auto;
       }
+
+      .hide {
+        display: none;
+      }
+
+      .dex-entry {
+        width: 340px;
+        display: inline-block;
+      }
     </style>
 
     <paper-dialog id="dialog" modal>
@@ -52,17 +62,18 @@ class DialogPokedex extends PolymerElement {
 
       <img src$="{{sprite}}" />
 
-      <!-- TODO: Unlockables -->
       <paper-tabs selected="{{selected}}">
         <paper-tab>Summary</paper-tab>
-        <paper-tab>Moveset</paper-tab>
-        <paper-tab>Areas</paper-tab>
-        <paper-tab style="display:none">Forms</paper-tab>
+        <paper-tab class$="{{unlockMoves}}">Moveset</paper-tab>
+        <paper-tab class$="{{unlockAreas}}">Areas</paper-tab>
+        <paper-tab class$="{{unlockForms}}">Forms</paper-tab>
       </paper-tabs>
 
       <iron-pages selected="{{selected}}">
         <div>
-          {{pokemon.pokedex}}
+          <span class="dex-entry">
+            {{pokemon.pokedex}}
+          </span>
 
           <br><br>
 
@@ -93,7 +104,32 @@ class DialogPokedex extends PolymerElement {
             </tr>
           </table>
 
+          <br><br>
+
+          <div class$="{{unlockTiers}}">
+            <strong>Battle Stadium Cups</strong>
+            <br>
+            <template is="dom-repeat" items="{{pokemon.tiers}}">
+              - {{item}}
+            </template>
+          </div>
+
+          <br><br>
+
           <!-- TODO Quick Links to #-1, #+1, Evolutions -->
+          <sprite-pokemon badge="{{pokemonOneMinus}}" on-tap="switch"></sprite-pokemon>
+          &emsp;&emsp;
+          <template is="dom-repeat" items="{{pokemonEvoPrev}}">
+            <sprite-pokemon badge="{{item}}" on-tap="switch"></sprite-pokemon>
+          </template>
+          ->
+          <sprite-pokemon badge="{{pokemon.key}}"></sprite-pokemon>
+          ->
+          <template is="dom-repeat" items="{{pokemonEvoNext}}">
+            <sprite-pokemon badge="{{item}}" on-tap="switch"></sprite-pokemon>
+          </template>
+          &emsp;&emsp;
+          <sprite-pokemon badge="{{pokemonOnePlus}}" on-tap="switch"></sprite-pokemon>
 
         </div>
 
@@ -125,14 +161,27 @@ class DialogPokedex extends PolymerElement {
             <hr>
           </template>
 
-          <h3>May be Holding</h3>
-          <template is="dom-repeat" items="{{held}}">
-            <sprite-item item="{{item}}"></sprite-item>
-          </template>
+          <div class$="{{unlockItems}}">
+            <h3>May be Holding</h3>
+            <template is="dom-repeat" items="{{held}}">
+              <sprite-item item="{{item}}"></sprite-item>
+            </template>
+          </div>
+
+          <div class$="{{unlockRelease}}">
+            <h3>Release</h3>
+            <sprite-item item="{{pokemon.release}}"></sprite-item>
+          </div>
         </div>
 
         <div>
           <h2>Forms</h2>
+          <p>
+            Caught forms
+          </p>
+          <template is="dom-repeat" items="{{caughtForms}}">
+            <sprite-pokemon badge="{{item}}" on-tap="switch"></sprite-pokemon>
+          </template>
         </div>
       </iron-pages>
 
@@ -165,12 +214,19 @@ class DialogPokedex extends PolymerElement {
   }
 
   open() {
+    this.manageFeatures()
     this.$.dialog.open()
     this.selected = 0
   }
 
   close() {
     this.$.dialog.close()
+  }
+
+  switch(ev) {
+    const element = ev.target
+    const badgeId = element.badge
+    this._keyChanged(badgeId)
   }
 
   _keyChanged(badgeId) {
@@ -201,6 +257,67 @@ class DialogPokedex extends PolymerElement {
 
     this.set('criteria', ENCOUNTER_MAP[pkmn.key])
     this.set('held', HOLD_ITEMS[pkmn.key])
+
+    // Calculate shortcuts
+    const dataKeys = Object.keys(Pkmn.datastore)
+    let thisIndex = dataKeys.findIndex(k => k === badgeId)
+    if (thisIndex < 1) {
+      // Pokemon 0 or not found
+      this.pokemonOneMinus = undefined
+    } else {
+      this.pokemonOneMinus = dataKeys[thisIndex - 1]
+    }
+    if (thisIndex === dataKeys.length) {
+      // Last Pokemon
+      this.pokemonOnePlus = undefined
+    } else {
+      this.pokemonOnePlus = dataKeys[thisIndex + 1]
+    }
+
+    this.set('pokemonEvoPrev', [])
+    this.set('pokemonEvoPrev', Object.entries(Pkmn.datastore)
+      .filter(([key, p]) => p.levelTo === badgeId)
+      .map(([key, p]) => key))
+
+    this.set('pokemonEvoNext', [])
+    if (Array.isArray(pkmn.levelTo)) {
+      this.set('pokemonEvoNext', pkmn.levelTo)
+    } else {
+      this.set('pokemonEvoNext', [pkmn.levelTo])
+    }
+
+    const {currentBadges} = document.getElementsByTagName('my-app')[0].userData
+    badge.shiny = false
+    badge.gender = ''
+    badge.variant = undefined
+    badge.form = undefined
+    const badgeSet = new Set(currentBadges)
+    this.set('caughtForms', [])
+    badgeSet.forEach(setId => {
+      const {match} = Badge.match(badge.toString(), [setId], MATCH_REQS)
+      if (match) {
+        this.push('caughtForms', setId)
+      }
+    })
+  }
+
+  manageFeatures() {
+    // Get user data
+    const hiddenItems = document.getElementsByTagName('my-app')[0].userData.hiddenItemsFound
+    this.unlockTiers = 'hide'
+    if (!hiddenItems.includes(CATCH_CHARM_RBY)) {
+      this.unlockMoves = 'hide'
+    }
+    if (!hiddenItems.includes(CATCH_CHARM_GSC)) {
+      this.unlockAreas = 'hide'
+    }
+    if (!hiddenItems.includes(CATCH_CHARM_RSE)) {
+      this.unlockItems = 'hide'
+      this.unlockRelease = 'hide'
+    }
+    if (!hiddenItems.includes(CATCH_CHARM_DPPT)) {
+      this.unlockForms = 'hide'
+    }
   }
 
   async connectedCallback() {

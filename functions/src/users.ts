@@ -86,6 +86,7 @@ export const settings = functions.https.onCall(async (data, context) => {
     flagPokedex2,
     flagSearch2,
     flagPicker3,
+    flagPokedex3,
     theme
   } = data
 
@@ -158,6 +159,13 @@ export const settings = functions.https.onCall(async (data, context) => {
   if (flagPicker3 !== undefined) {
     await usersRef.update({
       'settings.flagPicker3': flagPicker3
+    })
+    return { html: 'ok' }
+  }
+
+  if (flagPokedex3 !== undefined) {
+    await usersRef.update({
+      'settings.flagPokedex3': flagPokedex3
     })
     return { html: 'ok' }
   }

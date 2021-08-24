@@ -11,7 +11,7 @@ function getMoves(moves) {
   return `<b>${moves.join(', ')}</b>`
 }
 
-function getStats({hp, attack, defense, spAttack, spDefense, speed}) {
+function getStats({ hp, attack, defense, spAttack, spDefense, speed }) {
   if (!attack) return ``
   return `
   <stats-hexagon hp="${Math.ceil(hp)}" attack="${attack}" defense="${defense}"
@@ -30,6 +30,14 @@ function getStats({hp, attack, defense, spAttack, spDefense, speed}) {
 }
 
 export function openPokedex(badgeId, _, currentBadges) {
+  // Check whether the feature flag is on or not
+  const flagPokedex3 = document.getElementsByTagName('my-app')[0].userData.settings.flagPokedex3
+  if (flagPokedex3) {
+    const dialog = document.getElementsByTagName('dialog-pokedex')[0]
+    dialog.key = badgeId
+    dialog.open()
+    return console.info('You are using the Pokedex 3 experiment. Switch back in the Trainer Card.')
+  }
   document.getElementById('dex-dialog').open();
 
   const {
@@ -59,7 +67,7 @@ export function openPokedex(badgeId, _, currentBadges) {
   document.getElementById('dex-subtitle').innerHTML = `
     ${type2 ?
       `<span class="type ${type1}"></span> / ` +
-        `<span class="type ${type2}"></span>` :
+      `<span class="type ${type2}"></span>` :
       `<span class="type ${type1}"></span>
     `} <small>#${badgeId.slice(5, 8)}</small>`;
   document.getElementById('dex-img').src = Sprite.pkmn(badgeId)
@@ -69,7 +77,7 @@ export function openPokedex(badgeId, _, currentBadges) {
       ${tmsList}<br><br>
       ${getStats(Pkmn.get(badgeId))}`
   document.getElementById('dex-pagination').size = 1
-  
+
   if (currentBadges) {
     const set = Badgex.Badge.setOfSpecies(currentBadges, badgeId)
     console.log(set)
@@ -86,7 +94,7 @@ export function openPokedex(badgeId, _, currentBadges) {
 
     // Also include a pagination iff more than one form (TODO)
     const matchingBadges = Object.keys(datastore).filter(badge =>
-        new Badge(badge).toSimple() === new Badge(badgeId).toSimple())
+      new Badge(badge).toSimple() === new Badge(badgeId).toSimple())
     if (matchingBadges.length > 1) {
       document.getElementById('dex-pagination').size = matchingBadges.length
       document.getElementById('dex-pagination').onPage = (index) => {
@@ -148,7 +156,7 @@ export async function getForecasts(firebase) {
   }
   // Refresh cached data
   const locationsList = await firebase.functions().httpsCallable('location_list')()
-  const {locations, season, events} = locationsList.data
+  const { locations, season, events } = locationsList.data
   locationCache.forecasts = locations
   locationCache.season = season
   locationCache.eventsString = Object.entries(events)

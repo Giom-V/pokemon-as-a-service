@@ -327,7 +327,7 @@ span.type.Water::before {
   color: var(--type-water);
 }
 
-  paper-dialog#cel-dialog {
+  paper-dialog#cel-dialog, paper-dialog#pokedex-dialog {
     width: 90vw;
   }
 

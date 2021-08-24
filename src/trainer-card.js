@@ -139,6 +139,10 @@ class TrainerCard extends PolymerElement {
           <paper-toggle-button id="flag-search2">
             Filter with Common Expression Language (Experimental)
           </paper-toggle-button>
+
+          <paper-toggle-button id="flag-pokedex3">
+            Pokédex Dialog Revamp (Experimental)
+          </paper-toggle-button>
         </p>
       </div>
 
@@ -177,39 +181,6 @@ class TrainerCard extends PolymerElement {
     this.settings = data.settings
     this.userLocation = data.location || DEFAULT_LOCATION
 
-    // Populate dropdown menu
-    if (!this.locations.length) {
-      const locationsList = await getForecasts(firebase)
-      this.locations = Object.entries(locationsList.forecasts)
-        .map(([key, value]) => ({label: value.label, key}))
-      this.season = locationsList.season
-      this.eventsString = locationsList.eventsString
-      // Populate user selection
-      this.locations.forEach((loc, index) => {
-        if (loc.key === this.userLocation) {
-          this.$['user-location-lb'].selected = index
-          this.showWeather()
-        }
-      })
-
-      // Add handlers
-      this.$['user-location-lb'].addEventListener('tap', () => {
-        this.$['user-location-weather'].innerHTML = 'Traveling...'
-        const location = this.$['user-location-lb'].selectedItem.dataset.value
-        this.userLocation = location
-        this.$['user-location'].disabled = true
-        firebase.functions().httpsCallable('user_location')({ location })
-          .then(() => {
-            this.$['user-location'].disabled = false
-            this.showWeather()
-          })
-          .catch(e => {
-            this.$['user-location'].disabled = false
-            this.$['user-location-weather'].innerHTML = `Error in transit: ${e}.`
-          })
-      })
-    }
-
     if (!this.settings) return;
 
     if (this.settings.union) {
@@ -234,6 +205,10 @@ class TrainerCard extends PolymerElement {
 
     if (this.settings.flagPicker3) {
       this.$['flag-picker3'].checked = this.settings.flagPicker3
+    }
+
+    if (this.settings.flagPokedex3) {
+      this.$['flag-pokedex3'].checked = this.settings.flagPokedex3
     }
 
     if (this.settings.theme) {
@@ -276,6 +251,9 @@ class TrainerCard extends PolymerElement {
     }
   }
 
+  /**
+   * @deprecated
+   */
   populateTrainerClasses() {
     let html = ''
     const classes = [
@@ -289,6 +267,9 @@ class TrainerCard extends PolymerElement {
     this.$['trainer-classes'].innerHTML = html
   }
 
+  /**
+   * @deprecated
+   */
   getTrainerSprite(trainerClass) {
     return `https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/` +
       `trainers%2Ftrainer-${trainerClass}.png?alt=media`
@@ -377,6 +358,16 @@ class TrainerCard extends PolymerElement {
       try {
         await firebase.functions().httpsCallable('settings')({
           flagPicker3: this.$['flag-picker3'].checked
+        })
+      } catch (e) {
+        console.error('Error')
+      }
+    }
+
+    this.$['flag-pokedex3'].onclick = async () => {
+      try {
+        await firebase.functions().httpsCallable('settings')({
+          flagPokedex3: this.$['flag-pokedex3'].checked
         })
       } catch (e) {
         console.error('Error')
