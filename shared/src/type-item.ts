@@ -1,5 +1,5 @@
 export type ItemId =
-'pokeball' | 'greatball' | 'ultraball' | 'masterball' | 'safariball' | 'fastball' | 'friendball' | 'heavyball' | 'levelball' | 'loveball' | 'lureball' | 'moonball' | 'competitionball' | 'diveball' | 'luxuryball' | 'nestball' | 'netball' | 'repeatball' | 'premierball' | 'duskball' | 'quickball' | 'dreamball' | 'tinymushroom' | 'bigmushroom' | 'balmmushroom' | 'nugget' | 'bignugget' | 'pearl' | 'bigpearl' | 'pearlstring' | 'stardust' | 'starpiece' | 'cometshard' | 'prettywing' | 'redshard' | 'greenshard' | 'blueshard' | 'yellowshard' | 'heartscale' | 'shoalsalt' | 'shoalshell' | 'strangesouvenir' | 'reliccopper' | 'relicsilver' | 'relicgold' | 'relicvase' | 'relicband' | 'relicstatue' | 'reliccrown' | 'firestone' | 'leafstone' | 'moonstone' | 'sunstone' | 'thunderstone' | 'waterstone' | 'everstone' | 'duskstone' | 'shinystone' | 'dawnstone' | 'ovalstone' | 'prismscale' | 'carbos' | 'protein' | 'iron' | 'seaincense' | 'laxincense' | 'rockincense' | 'oddincense' | 'fullincense' | 'roseincense' | 'pureincense' | 'luckincense' | 'waveincense' | 'raidpass' | 'wishingpiece' | 'expcandyxs' | 'expcandys' | 'expcandym' | 'expcandyl' | 'expcandyxl' | 'rarecandy' | 'kingsrock' | 'metalcoat' | 'dragonscale' | 'upgrade' | 'deepseatooth' | 'deepseascale' | 'reapercloth' | 'razorfang' | 'razorclaw' | 'protector' | 'dubiousdisc' | 'electirizer' | 'magmarizer' | 'oran' | 'aspear' | 'cheri' | 'rawst' | 'chesto' | 'lum' | 'pecha' | 'leppa' | 'persim' | 'pomeg' | 'kelpsy' | 'sitrus' | 'figy' | 'chilan' | 'wacan' | 'passho' | 'occa' | 'rindo' | 'yache' | 'chople' | 'kebia' | 'shuca' | 'coba' | 'payapa' | 'tanga' | 'charti' | 'kasib' | 'haban' | 'colbur' | 'babiri' | 'liechi' | 'ganlon' | 'salac' | 'petaya' | 'apicot' | 'lansat' | 'starf' | 'enigma' | 'micle' | 'cutsap' | 'roseli' | 'jaboca' | 'rowap' | 'belue' | 'bluk' | 'cornn' | 'durin' | 'magost' | 'nanab' | 'nomel' | 'pamtre' | 'pinap' | 'rabuta' | 'razz' | 'spelon' | 'watmel' | 'wepear' | 'kee' | 'maranga' | 'aguav' | 'grepa' | 'hondew' | 'iapapa' | 'mago' | 'qualot' | 'tamato' | 'wiki' | 'growthmulch' | 'dampmulch' | 'stablemulch' | 'gooeymulch' | 'amazemulch' | 'boostmulch' | 'richmulch' | 'surprisemulch' | 'honey' | 'apricorncompost' | 'featheredmulch' | 'classicmulch' | 'pokesnack' | 'berrymulch' | 'pokebeans' | 'blackbelt' | 'blackglasses' | 'dragonfang' | 'hardstone' | 'miracleseed' | 'mysticwater' | 'nevermeltice' | 'softsand' | 'silkscarf' | 'silverpowder' | 'spelltag' | 'charcoal' | 'magnet' | 'poisonbarb' | 'sharpbeak' | 'twistedspoon' | 'brightpowder' | 'focusband' | 'luckypunch' | 'thickclub' | 'leek' | 'metalpowder' | 'lightball' | 'leftovers' | 'quickclaw' | 'scopelens' | 'amuletcoin' | 'lifeorb' | 'shellbell' | 'souldew' | 'widelens' | 'pewtercrunchies' | 'ragecandybar' | 'lavacookie' | 'oldgateau' | 'casteliacone' | 'choiceband' | 'choicespecs' | 'choicescarf' | 'expertbelt' | 'blacksludge' | 'flameorb' | 'toxicorb' | 'metronome' | 'stickybarb' | 'adamantorb' | 'griseousorb' | 'lustrousorb' | 'insectplate' | 'dreadplate' | 'dracoplate' | 'earthplate' | 'fistplate' | 'flameplate' | 'icicleplate' | 'ironplate' | 'meadowplate' | 'mindplate' | 'pixieplate' | 'skyplate' | 'splashplate' | 'spookyplate' | 'stoneplate' | 'toxicplate' | 'zapplate' | 'airballoon' | 'bindingband' | 'eviolite' | 'rockyhelmet' | 'absorbbulb' | 'cellbattery' | 'ringtarget' | 'healthwing' | 'swiftwing' | 'musclewing' | 'resistwing' | 'geniuswing' | 'cleverwing' | 'burndrive' | 'dousedrive' | 'shockdrive' | 'chilldrive' | 'tm-Hyper Beam' | 'tm-Solar Beam' | 'tm-Ice Punch' | 'tm-Thunder Punch' | 'tm-Fire Punch' | 'tm-Dream Eater' | 'tm-Snore' | 'tm-Tri Attack' | 'tm-Double-Edge' | 'tm-Dive' | 'tm-Dig' | 'tm-Bide' | 'tm-Bubble Beam' | 'tm-Thunderbolt' | 'tm-Mega Drain' | 'tm-Sludge' | 'tm-Psywave' | 'tm-Fire Blast' | 'tm-Earthquake' | 'tm-Zap Cannon' | 'tm-Steel Wing' | 'tm-Mud-Slap' | 'tm-Fury Cutter' | 'tm-Rollout' | 'tm-Shadow Ball' | 'tm-Dynamic Punch' | 'tm-Iron Tail' | 'tm-Icy Wind' | 'tm-Dragon Breath' | 'tm-Egg Bomb' | 'tm-Swift' | 'tm-Rock Tomb' | 'tm-Focus Punch' | 'tm-Shock Wave' | 'tm-Overheat' | 'tm-Facade' | 'tm-Aerial Ace' | 'tm-Extrasensory' | 'tm-Water Pulse' | 'tm-Rock Slide' | 'tm-Volt Tackle' | 'tm-Stone Edge' | 'tm-Leaf Storm' | 'tm-Close Combat' | 'tm-Brine' | 'tm-Shadow Claw' | 'tm-Flash Cannon' | 'tm-Ice Shard' | 'tm-Charge Beam' | 'tm-Smelling Salts' | 'tm-Hyper Voice' | 'tm-Sludge Wave' | 'tm-Chip Away' | 'tm-Steamroller' | 'tm-Electroweb' | 'tm-Bulldoze' | 'tm-Sky Drop' | 'tm-Frost Breath' | 'tm-Dual Chop' | 'tm-Petal Blizzard' | 'tm-Rock Blast' | 'tm-Spark' | 'tm-Giga Impact' | 'tm-Dragon Rage' | 'tm-Fly' | 'tm-Dazzling Gleam' | 'tm-Double Hit' | 'tm-Dark Pulse' | 'tm-Nature Power' | 'tm-Secret Power' | 'tm-Ancient Power' | 'tm-Superpower' | 'tm-Weather Ball' | 'tm-Fire Spin' | 'tm-Sand Tomb' | 'tm-Relic Song' | 'tm-Secret Sword' | 'tr-String Shot' | 'tr-Protect' | 'tr-Swagger' | 'tr-Flatter' | 'tr-Defense Curl' | 'tr-Mimic' | 'tr-Self-Destruct' | 'tr-Thunder Wave' | 'tr-Metronome' | 'tr-Hypnosis' | 'tr-Will-O-Wisp' | 'tr-Poison Powder' | 'tr-Confuse Ray' | 'tr-Bulk Up' | 'tr-Calm Mind' | 'tr-Dragon Dance' | 'tr-Mud Sport' | 'tr-Frenzy Plant' | 'tr-Blast Burn' | 'tr-Hydro Cannon' | 'tr-Draco Meteor' | 'tr-Iron Defense' | 'tr-Agility' | 'tr-Tickle' | 'tr-Fake Tears' | 'tr-Feather Dance' | 'tr-Defog' | 'tr-Hail' | 'tr-Sandstorm' | 'tr-Sunny Day' | 'tr-Rain Dance' | 'tr-Knock Off' | 'tr-Swords Dance' | 'tr-Nasty Plot' | 'tr-Grass Whistle' | 'tr-Reflect' | 'tr-Light Screen' | 'tr-Belly Drum' | 'tr-Cotton Spore' | 'tr-Haze' | 'tr-Safeguard' | 'tr-Screech' | 'tr-Aqua Ring' | 'tr-Ingrain' | 'tr-Quick Attack' | 'tr-Embargo' | 'tr-Charm' | 'tr-Rock Polish' | 'tr-Acupressure' | 'tr-Power Trick' | 'tr-Power Swap' | 'tr-Guard Swap' | 'tr-Switcheroo' | 'tr-Trick Room' | 'tr-Tailwind' | 'tr-Wish' | 'tr-Endeavor' | 'tr-Fake Out' | 'tr-Leech Seed' | 'tr-Hone Claws' | 'tr-Quick Guard' | 'tr-Power Split' | 'tr-Guard Split' | 'tr-Wonder Room' | 'tr-Magic Room' | 'tr-Soak' | 'tr-Coil' | 'tr-Shell Smash' | 'tr-Shift Gear' | 'tr-Work Up' | 'tr-Cotton Guard' | 'tr-Autotomize' | 'tr-Telekinesis' | 'tr-Mist' | 'brokenmicrowave' | 'brokenfan' | 'brokenfridge' | 'brokenwasher' | 'brokenmower' | 'brokenlight' | 'gracidea' | 'darkstone' | 'lightstone'
+'pokeball' | 'greatball' | 'ultraball' | 'masterball' | 'safariball' | 'fastball' | 'friendball' | 'heavyball' | 'levelball' | 'loveball' | 'lureball' | 'moonball' | 'competitionball' | 'diveball' | 'luxuryball' | 'nestball' | 'netball' | 'repeatball' | 'premierball' | 'duskball' | 'quickball' | 'dreamball' | 'tinymushroom' | 'bigmushroom' | 'balmmushroom' | 'nugget' | 'bignugget' | 'pearl' | 'bigpearl' | 'pearlstring' | 'stardust' | 'starpiece' | 'cometshard' | 'prettywing' | 'redshard' | 'greenshard' | 'blueshard' | 'yellowshard' | 'heartscale' | 'shoalsalt' | 'shoalshell' | 'strangesouvenir' | 'reliccopper' | 'relicsilver' | 'relicgold' | 'relicvase' | 'relicband' | 'relicstatue' | 'reliccrown' | 'firestone' | 'leafstone' | 'moonstone' | 'sunstone' | 'thunderstone' | 'waterstone' | 'everstone' | 'duskstone' | 'shinystone' | 'dawnstone' | 'ovalstone' | 'prismscale' | 'carbos' | 'protein' | 'iron' | 'seaincense' | 'laxincense' | 'rockincense' | 'oddincense' | 'fullincense' | 'roseincense' | 'pureincense' | 'luckincense' | 'waveincense' | 'raidpass' | 'wishingpiece' | 'expcandyxs' | 'expcandys' | 'expcandym' | 'expcandyl' | 'expcandyxl' | 'rarecandy' | 'kingsrock' | 'metalcoat' | 'dragonscale' | 'upgrade' | 'deepseatooth' | 'deepseascale' | 'reapercloth' | 'razorfang' | 'razorclaw' | 'protector' | 'dubiousdisc' | 'electirizer' | 'magmarizer' | 'oran' | 'aspear' | 'cheri' | 'rawst' | 'chesto' | 'lum' | 'pecha' | 'leppa' | 'persim' | 'pomeg' | 'kelpsy' | 'sitrus' | 'figy' | 'chilan' | 'wacan' | 'passho' | 'occa' | 'rindo' | 'yache' | 'chople' | 'kebia' | 'shuca' | 'coba' | 'payapa' | 'tanga' | 'charti' | 'kasib' | 'haban' | 'colbur' | 'babiri' | 'liechi' | 'ganlon' | 'salac' | 'petaya' | 'apicot' | 'lansat' | 'starf' | 'enigma' | 'micle' | 'cutsap' | 'roseli' | 'jaboca' | 'rowap' | 'belue' | 'bluk' | 'cornn' | 'durin' | 'magost' | 'nanab' | 'nomel' | 'pamtre' | 'pinap' | 'rabuta' | 'razz' | 'spelon' | 'watmel' | 'wepear' | 'kee' | 'maranga' | 'aguav' | 'grepa' | 'hondew' | 'iapapa' | 'mago' | 'qualot' | 'tamato' | 'wiki' | 'growthmulch' | 'dampmulch' | 'stablemulch' | 'gooeymulch' | 'amazemulch' | 'boostmulch' | 'richmulch' | 'surprisemulch' | 'honey' | 'apricorncompost' | 'featheredmulch' | 'classicmulch' | 'pokesnack' | 'berrymulch' | 'pokebeans' | 'blackbelt' | 'blackglasses' | 'dragonfang' | 'hardstone' | 'miracleseed' | 'mysticwater' | 'nevermeltice' | 'softsand' | 'silkscarf' | 'silverpowder' | 'spelltag' | 'charcoal' | 'magnet' | 'poisonbarb' | 'sharpbeak' | 'twistedspoon' | 'brightpowder' | 'focusband' | 'luckypunch' | 'thickclub' | 'leek' | 'metalpowder' | 'lightball' | 'leftovers' | 'quickclaw' | 'scopelens' | 'amuletcoin' | 'lifeorb' | 'shellbell' | 'souldew' | 'widelens' | 'pewtercrunchies' | 'ragecandybar' | 'lavacookie' | 'oldgateau' | 'casteliacone' | 'choiceband' | 'choicespecs' | 'choicescarf' | 'expertbelt' | 'blacksludge' | 'flameorb' | 'toxicorb' | 'metronome' | 'stickybarb' | 'adamantorb' | 'griseousorb' | 'lustrousorb' | 'insectplate' | 'dreadplate' | 'dracoplate' | 'earthplate' | 'fistplate' | 'flameplate' | 'icicleplate' | 'ironplate' | 'meadowplate' | 'mindplate' | 'pixieplate' | 'skyplate' | 'splashplate' | 'spookyplate' | 'stoneplate' | 'toxicplate' | 'zapplate' | 'airballoon' | 'bindingband' | 'eviolite' | 'rockyhelmet' | 'absorbbulb' | 'cellbattery' | 'ringtarget' | 'healthwing' | 'swiftwing' | 'musclewing' | 'resistwing' | 'geniuswing' | 'cleverwing' | 'burndrive' | 'dousedrive' | 'shockdrive' | 'chilldrive' | 'fightinggem' | 'darkgem' | 'dragongem' | 'rockgem' | 'grassgem' | 'watergem' | 'icegem' | 'groundgem' | 'normalgem' | 'buggem' | 'ghostgem' | 'firegem' | 'electricgem' | 'poisongem' | 'flyinggem' | 'psychicgem' | 'fairygem' | 'tm-Hyper Beam' | 'tm-Solar Beam' | 'tm-Ice Punch' | 'tm-Thunder Punch' | 'tm-Fire Punch' | 'tm-Dream Eater' | 'tm-Snore' | 'tm-Tri Attack' | 'tm-Double-Edge' | 'tm-Dive' | 'tm-Dig' | 'tm-Bide' | 'tm-Bubble Beam' | 'tm-Thunderbolt' | 'tm-Mega Drain' | 'tm-Sludge' | 'tm-Psywave' | 'tm-Fire Blast' | 'tm-Earthquake' | 'tm-Zap Cannon' | 'tm-Steel Wing' | 'tm-Mud-Slap' | 'tm-Fury Cutter' | 'tm-Rollout' | 'tm-Shadow Ball' | 'tm-Dynamic Punch' | 'tm-Iron Tail' | 'tm-Icy Wind' | 'tm-Dragon Breath' | 'tm-Egg Bomb' | 'tm-Swift' | 'tm-Rock Tomb' | 'tm-Focus Punch' | 'tm-Shock Wave' | 'tm-Overheat' | 'tm-Facade' | 'tm-Aerial Ace' | 'tm-Extrasensory' | 'tm-Water Pulse' | 'tm-Rock Slide' | 'tm-Volt Tackle' | 'tm-Stone Edge' | 'tm-Leaf Storm' | 'tm-Close Combat' | 'tm-Brine' | 'tm-Shadow Claw' | 'tm-Flash Cannon' | 'tm-Ice Shard' | 'tm-Charge Beam' | 'tm-Smelling Salts' | 'tm-Hyper Voice' | 'tm-Sludge Wave' | 'tm-Chip Away' | 'tm-Steamroller' | 'tm-Electroweb' | 'tm-Bulldoze' | 'tm-Sky Drop' | 'tm-Frost Breath' | 'tm-Dual Chop' | 'tm-Petal Blizzard' | 'tm-Rock Blast' | 'tm-Spark' | 'tm-Giga Impact' | 'tm-Dragon Rage' | 'tm-Fly' | 'tm-Dazzling Gleam' | 'tm-Double Hit' | 'tm-Dark Pulse' | 'tm-Nature Power' | 'tm-Secret Power' | 'tm-Ancient Power' | 'tm-Superpower' | 'tm-Weather Ball' | 'tm-Fire Spin' | 'tm-Sand Tomb' | 'tm-Secret Sword' | 'tm-Relic Song' | 'tr-String Shot' | 'tr-Protect' | 'tr-Swagger' | 'tr-Flatter' | 'tr-Defense Curl' | 'tr-Mimic' | 'tr-Self-Destruct' | 'tr-Thunder Wave' | 'tr-Metronome' | 'tr-Hypnosis' | 'tr-Will-O-Wisp' | 'tr-Poison Powder' | 'tr-Confuse Ray' | 'tr-Bulk Up' | 'tr-Calm Mind' | 'tr-Dragon Dance' | 'tr-Mud Sport' | 'tr-Frenzy Plant' | 'tr-Blast Burn' | 'tr-Hydro Cannon' | 'tr-Draco Meteor' | 'tr-Iron Defense' | 'tr-Agility' | 'tr-Tickle' | 'tr-Fake Tears' | 'tr-Feather Dance' | 'tr-Defog' | 'tr-Hail' | 'tr-Sandstorm' | 'tr-Sunny Day' | 'tr-Rain Dance' | 'tr-Knock Off' | 'tr-Swords Dance' | 'tr-Nasty Plot' | 'tr-Grass Whistle' | 'tr-Reflect' | 'tr-Light Screen' | 'tr-Belly Drum' | 'tr-Cotton Spore' | 'tr-Haze' | 'tr-Safeguard' | 'tr-Screech' | 'tr-Aqua Ring' | 'tr-Ingrain' | 'tr-Quick Attack' | 'tr-Embargo' | 'tr-Charm' | 'tr-Rock Polish' | 'tr-Acupressure' | 'tr-Power Trick' | 'tr-Power Swap' | 'tr-Guard Swap' | 'tr-Switcheroo' | 'tr-Trick Room' | 'tr-Tailwind' | 'tr-Wish' | 'tr-Endeavor' | 'tr-Fake Out' | 'tr-Leech Seed' | 'tr-Hone Claws' | 'tr-Quick Guard' | 'tr-Power Split' | 'tr-Guard Split' | 'tr-Wonder Room' | 'tr-Magic Room' | 'tr-Soak' | 'tr-Coil' | 'tr-Shell Smash' | 'tr-Shift Gear' | 'tr-Work Up' | 'tr-Cotton Guard' | 'tr-Autotomize' | 'tr-Telekinesis' | 'tr-Mist' | 'brokenmicrowave' | 'brokenfan' | 'brokenfridge' | 'brokenwasher' | 'brokenmower' | 'brokenlight' | 'gracidea' | 'darkstone' | 'lightstone'
 /**
  * A common Poké Ball used to catch Pokémon
  */
@@ -1033,6 +1033,74 @@ export const shockdrive = 'shockdrive'
  */
 export const chilldrive = 'chilldrive'
 /**
+ * An item to be held by a Pokémon. It increases the power of Fighting-type attacks once.
+ */
+export const fightinggem = 'fightinggem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Dark-type attacks once.
+ */
+export const darkgem = 'darkgem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Dragon-type attacks once.
+ */
+export const dragongem = 'dragongem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Rock-type attacks once.
+ */
+export const rockgem = 'rockgem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Grass-type attacks once.
+ */
+export const grassgem = 'grassgem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Water-type attacks once.
+ */
+export const watergem = 'watergem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Ice-type attacks once.
+ */
+export const icegem = 'icegem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Ground-type attacks once.
+ */
+export const groundgem = 'groundgem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Normal-type attacks once.
+ */
+export const normalgem = 'normalgem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Bug-type attacks once.
+ */
+export const buggem = 'buggem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Ghost-type attacks once.
+ */
+export const ghostgem = 'ghostgem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Fire-type attacks once.
+ */
+export const firegem = 'firegem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Electric-type attacks once.
+ */
+export const electricgem = 'electricgem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Poison-type attacks once.
+ */
+export const poisongem = 'poisongem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Flying-type attacks once.
+ */
+export const flyinggem = 'flyinggem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Psychic-type attacks once.
+ */
+export const psychicgem = 'psychicgem'
+/**
+ * An item to be held by a Pokémon. It increases the power of Fairy-type attacks once.
+ */
+export const fairygem = 'fairygem'
+/**
  * The user unleashes a devastating burst of energy. The user cannot move the next turn.
  */
 export const tm_Hyper_Beam = 'tm-Hyper Beam'
@@ -1333,13 +1401,13 @@ export const tm_Fire_Spin = 'tm-Fire Spin'
  */
 export const tm_Sand_Tomb = 'tm-Sand Tomb'
 /**
- * The user sings an old song.
- */
-export const tm_Relic_Song = 'tm-Relic Song'
-/**
  * The user attacks using a traditional method. It does physical damage.
  */
 export const tm_Secret_Sword = 'tm-Secret Sword'
+/**
+ * The user sings an old song.
+ */
+export const tm_Relic_Song = 'tm-Relic Song'
 /**
  * The target is covered in a sticky web. Their speed drops.
  */

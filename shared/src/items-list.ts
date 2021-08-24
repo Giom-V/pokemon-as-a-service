@@ -69,6 +69,17 @@ const HELD_TYPE_ITEM = (label: string, type: Type, buy = 12): Item => {
   }
 }
 
+const GEM = (type: Type): Item => {
+  return {
+    label: `${type} Gem`,
+    category: 'battle',
+    buy: 6, sell: 3,
+    description: `An item to be held by a Pokémon. It increases the power of ${type}-type attacks once.`,
+    battle: true,
+    daycare: false,
+  }
+}
+
 const APRICORN_BALL = (label): Item => {
   return {
     label,
@@ -1266,7 +1277,24 @@ const ITEMS_BATTLE: ItemList = {
     description: 'A casette tape for Genesect. It turns Techno Blast into an Ice-type move.',
     buy: 0, sell: 2,
     battle: true, daycare: false,
-  }
+  },
+  fightinggem: GEM('Fighting'),
+  darkgem: GEM('Dark'),
+  dragongem: GEM('Dragon'),
+  rockgem: GEM('Rock'),
+  grassgem: GEM('Grass'),
+  watergem: GEM('Water'),
+  icegem: GEM('Ice'),
+  groundgem: GEM('Ground'),
+  normalgem: GEM('Normal'),
+  buggem: GEM('Bug'),
+  ghostgem: GEM('Ghost'),
+  firegem: GEM('Fire'),
+  electricgem: GEM('Electric'),
+  poisongem: GEM('Poison'),
+  flyinggem: GEM('Flying'),
+  psychicgem: GEM('Psychic'),
+  fairygem: GEM('Fairy'),
 }
 
 /**
@@ -1534,11 +1562,11 @@ const ITEMS_TMS: ItemList = {
     buy: 0, sell: 15,
   }),
   // TODO TM-097
-  [TX('tm', 'Relic Song')]: genTm(98, 'Relic Song', {
+  [TX('tm', 'Secret Sword')]: genTm(98, 'Secret Sword', {
     buy: 0, sell: 15,
     functional: true,
   }),
-  [TX('tm', 'Secret Sword')]: genTm(99, 'Secret Sword', {
+  [TX('tm', 'Relic Song')]: genTm(99, 'Relic Song', {
     buy: 0, sell: 15,
     functional: true,
   }),

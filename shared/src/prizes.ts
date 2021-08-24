@@ -64,7 +64,15 @@ export const TYPE_DPPT_HOLD: ItemId[] = [
 
 export const TYPE_BW_HOLD: ItemId[] = [
   'airballoon', 'healthwing', 'musclewing', 'resistwing', 'geniuswing',
-  'cleverwing', 'swiftwing',
+  'cleverwing', 'swiftwing', 'eviolite', 'absorbbulb', 'cellbattery',
+  'bindingband', 'ringtarget',
+  'firegem', 'watergem', 'electricgem', 'icegem',
+]
+
+export const TYPE_GEMS: ItemId[] = [
+  'firegem', 'watergem', 'electricgem', 'icegem', 'fightinggem', 'dragongem',
+  'darkgem', 'rockgem', 'grassgem', 'groundgem', 'normalgem', 'buggem',
+  'ghostgem', 'poisongem', 'flyinggem', 'psychicgem', 'fairygem',
 ]
 
 export const TYPE_ITEMS = [...TYPE_ITEMS_A, ...TYPE_ITEMS_B]
@@ -172,117 +180,12 @@ export const INCENSE: ItemId[] = [
   'waveincense', 'fullincense', 'oddincense', 'roseincense',
 ]
 
+/*
+ * Pattern:
+ *   Wins = Wins(T-1) + X
+ *   where X = X(T-1) + 24
+ * Use https://docs.google.com/spreadsheets/d/1sq3WUxgAUupwLsM_0rSCwi8xN1Q6lrH3By-1nTFYUOU/edit?resourcekey=0-3zN2s_RGiJCKS6BxYkYWqg
+ */
 export function winTier(tier: number) {
   return 12 * (Math.pow(tier, 2) - tier + 6)
 }
-
-// Pattern:
-//   Wins = Wins(T-1) + X
-//   where X = X(T-1) + 24
-// Use https://docs.google.com/spreadsheets/d/1sq3WUxgAUupwLsM_0rSCwi8xN1Q6lrH3By-1nTFYUOU/edit?resourcekey=0-3zN2s_RGiJCKS6BxYkYWqg
-export const PRIZE_TIERS = [{
-  wins: -1,
-  items: ['pokeball']
-}, {
-  wins: 6,
-  items: ['pokeball', ...TYPE_ITEMS_A]
-}, {
-  wins: 24,
-  items: [...BALLS_A, ...TYPE_ITEMS]
-}, {
-  wins: winTier(0),
-  items: [...BALLS_A, ...BALLS_B, ...TYPE_ITEMS]
-}, {
-  wins: winTier(1),
-  items: [...BALLS_C, ...TYPE_ITEMS]
-}, {
-  wins: winTier(2),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD]
-}, {
-  wins: winTier(3),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
-    ...TYPE_GSC_BERRY]
-}, {
-  wins: winTier(4),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
-    ...TYPE_GSC_BERRY, ...TYPE_GSC_BERRY_B]
-}, {
-  wins: winTier(5),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
-    ...TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin']
-}, {
-  wins: winTier(6),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
-    ...TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...TMS_RB]
-}, {
-  wins: winTier(7),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
-    ...TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS]
-}, {
-  wins: winTier(8),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
-    ...TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
-    ...TMS_RSE]
-}, {
-  wins: winTier(9),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
-    ...TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
-    ...TMS_RSE, ...DPP_EVOS]
-}, {
-  wins: winTier(10),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
-    ...TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
-    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS]
-}, {
-  wins: winTier(11),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
-    ...TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
-    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD]
-}, {
-  wins: winTier(12),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
-    ...TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
-    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD,
-    ...TYPE_ELEMENTAL_BERRY]
-}, {
-  wins: winTier(13),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
-    ...TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
-    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD,
-    ...TYPE_ELEMENTAL_BERRY, ...TYPE_PINCH_BERRY]
-}, {
-  wins: winTier(14),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
-    ...TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
-    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD,
-    ...TYPE_ELEMENTAL_BERRY, ...TYPE_PINCH_BERRY,
-    ...TYPE_TREASURE_BERRY]
-}, {
-  wins: winTier(15),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
-    ...TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
-    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD,
-    ...TYPE_ELEMENTAL_BERRY, ...TYPE_PINCH_BERRY,
-    ...TYPE_TREASURE_BERRY,
-    ...TMS_BW, ...TRS_BW, ...TREASURE_RARE]
-}, {
-  wins: winTier(16),
-  items: [...BALLS_C, ...TYPE_ITEMS, ...TYPE_GSC_HOLD,
-    ...TYPE_RSE_BERRY,
-    'quickclaw', 'amuletcoin', ...TMS_RB, ...TMS_GS,
-    ...TMS_RSE, ...TMS_DPPt, ...DPP_EVOS, ...TYPE_DPPT_HOLD,
-    ...TYPE_ELEMENTAL_BERRY, ...TYPE_PINCH_BERRY,
-    ...TYPE_TREASURE_BERRY,
-    ...TMS_BW, ...TRS_BW, ...TREASURE_RARE, ...TYPE_BW_HOLD]
-}]

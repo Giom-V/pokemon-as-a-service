@@ -75,6 +75,18 @@ const boostType = (type: Type) => {
   }
 }
 
+const gem = (type: Type) => {
+  return (caster, __, move) => {
+    if (move.type === type) {
+      move.power *= 1.3
+      caster.heldItemConsumed = true
+      caster.heldItemTotallyConsumed = true
+      return newLog().add(`The ${type} Gem boosted this move's power.`)
+    }
+    return { msg: [] }
+  }
+}
+
 const arceusType = (type: Type) => {
   return (caster, _, __) => {
     if (caster.species === 'Arceus') {
@@ -1557,7 +1569,138 @@ export const Inventory: Inventory = {
     onCasterMove: nop,
     onTurnEnd: nop,
     onTargetMove: nop,
-  }
+  },
+  eviolite: {
+    name: 'Eviolite',
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+    onTargetMove: (caster, _, move) => {
+      if (caster.levelTo) {
+        move.power /= 1.5
+      }
+      return newLog()
+    }
+  },
+  fightinggem: {
+    name: 'Fighting Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Fighting'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  darkgem: {
+    name: 'Dark Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Dark'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  dragongem: {
+    name: 'Dragon Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Dragon'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  rockgem: {
+    name: 'Rock Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Rock'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  grassgem: {
+    name: 'Grass Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Grass'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  watergem: {
+    name: 'Water Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Water'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  icegem: {
+    name: 'Ice Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Ice'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  groundgem: {
+    name: 'Ground Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Ground'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  normalgem: {
+    name: 'Normal Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Normal'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  buggem: {
+    name: 'Bug Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Bug'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  ghostgem: {
+    name: 'Ghost Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Ghost'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  firegem: {
+    name: 'Fire Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Fire'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  electricgem: {
+    name: 'Electric Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Electric'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  poisongem: {
+    name: 'Poison Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Poison'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  flyinggem: {
+    name: 'Flying Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Flying'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  psychic: {
+    name: 'Psychic Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Psychic'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
+  fairygem: {
+    name: 'Fairy Gem',
+    onBattleStart: nop,
+    onCasterMove: gem('Fairy'),
+    onTurnEnd: nop,
+    onTargetMove: nop,
+  },
 }
 
 // Add in all TM/TRs
