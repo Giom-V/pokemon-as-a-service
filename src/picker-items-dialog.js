@@ -253,6 +253,8 @@ class ItemDialog extends PolymerElement {
         this.filterBag.push(item)
       } else if (text === 'daycare' && item.daycare) {
         this.filterBag.push(item)
+      } else if (text === 'berry' && item.key !== 'berrymulch') {
+        this.filterBag.push(item)
       } else {
         if (item.key.toLowerCase().includes(text) ||
         (item.category && item.category.toLowerCase().includes(text)) ||
