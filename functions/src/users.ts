@@ -67,6 +67,7 @@ export const create_user_auto = functions.auth.user().onCreate(async (user) => {
     battleStadiumRecord: [0,0,0,0],
     raidRecord: [0,0,0,0],
     strikes: 0,
+    moveTutors: 0,
   }
   await usersRef.set(defaultUser)
 

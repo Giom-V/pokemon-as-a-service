@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from './shared/badge2';
 import * as Sprite from './shared/sprites';
-import {ItemUsageParams, useItem} from './shared/items-availablity'
+import {getVariantForMove, ItemUsageParams, useItem} from './shared/items-availablity'
 import { BadgeId } from './shared/type-pokemon';
 import * as Pkmn from './shared/pokemon'
 import { Users } from './db-types';
@@ -251,9 +251,6 @@ interface UseTmTrRequest {
   item: ItemId
 }
 
-// TODO: Create functions to get variant index for a TM
-// TODO: Unit test it (so go into items.utils)
-
 export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, context) => {
   const {uid} = context.auth!
   const {species, item} = data
@@ -281,7 +278,8 @@ export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, cont
         `You cannot teach additional moves to Pokemon ${species}.`)
     }
 
-    if (Pkmn.get(species)?.novelMoves === undefined) {
+    const dbPkmn = Pkmn.get(species)
+    if (dbPkmn?.novelMoves === undefined) {
       throw new functions.https.HttpsError('failed-precondition',
         `You cannot teach any moves to ${species}.`)
     }
@@ -293,8 +291,9 @@ export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, cont
 
     user.items[item]!-- // Deduct
     const index = user.currentBadges.indexOf(species)
-    // Add TM/TR variant getter here
+
     const move: MoveId = item.substring(3) as MoveId
+    badge.variant = getVariantForMove(species, move)
     user.currentBadges[index] = badge.toString()
 
     t.update<Users.Doc>(userDoc.ref, {

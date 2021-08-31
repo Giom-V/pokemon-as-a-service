@@ -20,6 +20,7 @@ const user: Users.Doc = {
     theme: 'default',
   },
   strikes: 0,
+  moveTutors: 0,
 }
 
 test('User wealth general', t => {

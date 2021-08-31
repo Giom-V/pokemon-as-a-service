@@ -5,6 +5,7 @@ import { BadgeId, PokemonDoc } from "./pokemon/types";
 import { ItemId } from "./type-item";
 import * as P from './type-pokemon'
 import * as Pkmn from './pokemon'
+import { MoveId } from "./type-move";
 
 export interface EvolutionEntry {
   /**
@@ -1101,4 +1102,41 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   }
 
   return response
+}
+
+export function getEligiblePokemonForMove(move: MoveId, isTr: boolean): Availability {
+  const pokemon = {}
+  Object.entries(datastore).forEach(([key, pkmn]) => {
+    pkmn.novelMoves?.forEach(moveList => {
+      if (moveList.includes(move)) {
+        // Will have issues for duplicate moves in different variants
+        pokemon[key] = {
+          badge: key, // Placeholder
+        }
+      }
+    })
+  })
+
+  return {
+    filter: Object.keys(pokemon) as BadgeId[],
+    pokemon,
+    usable: () => true,
+    consumes: () => isTr, // TODO: Depends on TM/TR
+  }
+}
+
+export function getVariantForMove(species: BadgeId, move: MoveId) {
+  const dbPkmn = Pkmn.get(species)
+  if (dbPkmn === undefined) {
+    throw new Error(`${species} DNE`)
+  }
+  if (dbPkmn.novelMoves === undefined) {
+    throw new Error(`${species} cannot learn any other moves`)
+  }
+  for (let i = 1; i < dbPkmn?.novelMoves.length; i++) {
+    if (dbPkmn.novelMoves[i].includes(move)) {
+      return i
+    }
+  }
+  return undefined
 }

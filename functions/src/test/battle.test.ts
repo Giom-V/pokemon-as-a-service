@@ -521,3 +521,27 @@ test('Move - Sheer Cold', t => {
   attack(magikarp, golem, move, FIELD_BAY, 'Your')
   t.is(move.accuracy, 0, 'Sheer Cold is too accurate')
 })
+
+test('Move - Nature Power', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  // Going to be 'Hydro Pump' in Bay terrain
+  // Hydro Pump has no onBefore/onAfter
+  const move = {...Movepool['Nature Power']}
+  move.criticalHit = 0
+  move.accuracy = Infinity // Adjust to guarantee hit
+
+  attack(magikarp, golem, move, FIELD_BAY, 'Your')
+  t.not(golem.currentHp, golem.totalHp, 'Hydro Pump did no damage')
+})
+
+test('Aoe - Self', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const move = {...Movepool['NoopAoeSelf']}
+
+  const log = attack(magikarp, golem, move, FIELD_BAY, 'Your')
+  // Prove nothing happened
+  t.is(golem.currentHp, golem.totalHp)
+  t.false(log.msg.includes(`It's not very effective...`))
+})

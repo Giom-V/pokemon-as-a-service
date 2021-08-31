@@ -158,6 +158,10 @@ export namespace Users {
      */
     berryPlanted?: (BerryPlot | undefined)[]
     /**
+     * Count of number of times move tutor was used.
+     */
+    moveTutors: FirebaseFirestore.FieldValue | number
+    /**
      * A counter of strikes this account has accumulated for bad behavior.
      */
     strikes: number
