@@ -3930,6 +3930,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Hydro Pump'],
       ['Bounce'],
+      ['Flail'],
     ],
     "spDefense": 20,
     "spAttack": 15,
@@ -3958,6 +3959,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Ice Fang'],
       ['Crunch'],
+      ['Outrage', 'Bounce', 'Dragon Dance'],
     ],
     "spAttack": 60,
     "spDefense": 100,
@@ -4564,7 +4566,8 @@ export const kanto: PokemonData = {
       'Mist', 
     ],
     novelMoves: [['Blizzard', 'Focus Blast', 'Will-O-Wisp'],
-      ['Focus Blast', 'Thunder', 'Shadow Ball']
+      ['Focus Blast', 'Thunder', 'Shadow Ball'],
+      ['Psystrike', 'Fire Blast', 'Charge Beam', 'Barrier']
     ],
     "spDefense": 90,
     "spAttack": 154,

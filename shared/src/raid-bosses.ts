@@ -8,7 +8,7 @@ import { BadgeId, PokemonForm } from './pokemon/types'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: BadgeId[] = [
-  P.Braviary
+  P.Cacturne,
 ]
 
 export interface RaidBoss {
@@ -208,96 +208,71 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Pokemon(P.Bulbasaur, {var: 3}),
+    species: Pokemon(P.Chikorita, {var: 3}),
   }, {
-    species: Pokemon(P.Charmander, {var: 3})
+    species: Pokemon(P.Cyndaquil, {var: 3})
   }, {
-    species: Pokemon(P.Squirtle, {var: 3})
+    species: Pokemon(P.Totodile, {var: 3})
   }, {
-    species: Pokemon(P.Pidgey, {var: 2})
+    species: Pokemon(P.Plusle, {var: 2})
   }, {
-    species: Pokemon(P.Spearow, {var: 2})
+    species: Pokemon(P.Minun, {var: 2})
   }, {
-    species: Pokemon(P.Lileep, {var: 3})
+    species: Pokemon(P.Tirtouga, {var: 1})
   }, {
-    species: Pokemon(P.Anorith, {var: 3})
+    species: Pokemon(P.Archen, {var: 1})
   }],
   /* 2-Star */
   [{
-    species: Pokemon(P.Ivysaur, {var: 3})
+    species: Pokemon(P.Bayleef, {var: 3})
   }, {
-    species: Pokemon(P.Charmeleon, {var: 3})
+    species: Pokemon(P.Quilava, {var: 3})
   }, {
-    species: Pokemon(P.Wartortle, {var: 3})
+    species: Pokemon(P.Croconaw, {var: 3})
   }, {
-    species: Pokemon(P.Lileep, {var: 3})
+    species: Pokemon(P.Tirtouga, {var: 1})
   }, {
-    species: Pokemon(P.Anorith, {var: 3})
+    species: Pokemon(P.Archen, {var: 1})
   }, {
-    species: Pokemon(P.Spinda, {var: 1, form: 'k'})
+    species: Pokemon(P.Spinda, {var: 1, form: 'l'})
   }, {
-    species: Pokemon(P.Pidgeotto, {var: 2})
+    species: Pokemon(P.Plusle, {var: 2})
   }, {
-    species: Pokemon(P.Spearow, {var: 2})
+    species: Pokemon(P.Minun, {var: 2})
   }],
   /* 3-Star */
   [{
-    species: Pokemon(P.Venusaur, {var: 3})
+    species: Pokemon(P.Meganium, {var: 3})
   }, {
-    species: Pokemon(P.Charizard, {var: 3})
+    species: Pokemon(P.Typhlosion, {var: 3})
   }, {
-    species: Pokemon(P.Blastoise, {var: 3})
+    species: Pokemon(P.Feraligatr, {var: 3})
   }, {
-    species: Pokemon(P.Cradily, {var: 3})
+    species: Pokemon(P.Carracosta, {var: 1})
   }, {
-    species: Pokemon(P.Armaldo, {var: 3})
+    species: Pokemon(P.Archeops, {var: 1})
   }, {
-    species: Pokemon(P.Spinda, {var: 1, form: 'k'})
+    species: Pokemon(P.Spinda, {var: 1, form: 'l'})
   }],
   /* 4-Star */
   [{
-    species: Pokemon(P.Braviary, {var: 1}),
-    condition: {
-      hints: [{
-        completed: () => {
-          const d = new Date()
-          return d.getDate() <= 4
-        },
-        msg: "The eagles have returned to their nest."
-      }]
-    }
+    species: Pokemon(P.Fraxure, {var: 1})
   }, {
-    species: Pokemon(P.Dragonite, {var: 3})
+    species: Pokemon(P.Zweilous, {var: 1})
   }, {
-    species: Pokemon(P.Tyranitar, {var: 3})
+    species: Pokemon(P.Maractus, {var: 1})
   }, {
-    species: Pokemon(P.Salamence, {var: 3})
-  }, {
-    species: Pokemon(P.Metagross, {var: 3})
+    species: Pokemon(P.Cacturne, {var: 1})
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Mewtwo, {var: 1})
+    species: Pokemon(P.Latias, {var: 2})
   }, {
-    species: Pokemon(P.Mew, {var: 1})
+    species: Pokemon(P.Latios, {var: 2})
   }, {
-    species: Pokemon(P.Lugia, {var: 1})
+    species: Pokemon(P.Hydreigon, {var: 1})
   }, {
-    species: Pokemon(P.Ho_Oh, {var: 1})
-  }, {
-    species: Pokemon(P.Celebi, {var: 1})
-  }, {
-    species: Pokemon(P.Regice, {var: 1})
-  }, {
-    species: Pokemon(P.Registeel, {var: 1})
-  }, {
-    species: Pokemon(P.Regirock, {var: 1})
-  }, {
-    species: Pokemon(P.Kyogre, {var: 1})
-  }, {
-    species: Pokemon(P.Groudon, {var: 1})
-  }, {
-    species: Pokemon(P.Rayquaza, {var: 1})
+    species: Pokemon(P.Haxorus, {var: 1})
   }],
   /* 6-Star */
   [{
@@ -305,15 +280,21 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 7-Star */
   [{
-    species: Pokemon(P.Squirtle, {var: 1}),
+    species: Pokemon(P.Bulbasaur, {var: 1}),
   }, {
-    species: Pokemon(P.Totodile, {var: 1}),
+    species: Pokemon(P.Chikorita, {var: 1}),
   }, {
-    species: Pokemon(P.Mudkip, {var: 1}),
+    species: Pokemon(P.Treecko, {var: 1}),
   }, {
-    species: Pokemon(P.Piplup, {var: 1}),
+    species: Pokemon(P.Turtwig, {var: 1}),
   }, {
-    species: Pokemon(P.Budew, {var: 1}),
+    species: Pokemon(P.Snivy, {var: 1}),
+  }, {
+    species: Pokemon(P.Elekid, {var: 1}),
+  }, {
+    species: Pokemon(P.Magby, {var: 1}),
+  }, {
+    species: Pokemon(P.Smoochum, {var: 1}),
   }],
   /* 8-Star */
   [
@@ -332,18 +313,18 @@ export const standardBosses: RaidBoss[][] = [
 export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating: number]: RaidBoss[]}} = {
   'Day': {
     1: [{
-      species: Pokemon(P.Glameow, {var: 2})
+      species: Pokemon(P.Nincada, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Glameow, {var: 2})
+      species: Pokemon(P.Ninjask, {var: 2})
     }]
   },
   'Night': {
     1: [{
-      species: Pokemon(P.Stunky, {var: 2})
+      species: Pokemon(P.Nincada, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Stunky, {var: 2})
+      species: Pokemon(P.Shedinja, {var: 2})
     }]
   }
 }

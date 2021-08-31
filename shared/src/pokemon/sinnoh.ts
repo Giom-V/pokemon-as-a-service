@@ -836,7 +836,8 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Ice Fang', 'Agility'],
-      ['Liquidation', 'Quick Attack', 'Confide']
+      ['Liquidation', 'Quick Attack', 'Confide'],
+      ['Whirlpool', 'Ice Punch', 'Captivate'],
     ],
   },
   'potw-419': {
@@ -859,6 +860,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Ice Fang', 'Agility'],
       ['Liquidation', 'Iron Tail', 'Confide'],
+      ['Whirlpool', 'Ice Punch', 'Captivate'],
     ]
   },
   'potw-420': {
@@ -1240,6 +1242,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Rock Slide', 'Confuse Ray'],
       ['Facade', 'Metal Sound'],
+      ['Iron Head', 'Shadow Ball', 'Imprison'],
     ],
   },
   'potw-437': {
@@ -1263,6 +1266,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Rock Slide', 'Confuse Ray'],
       ['Facade', 'Metal Sound'],
+      ['Iron Head', 'Shadow Ball', 'Imprison'],
     ],
   },
   'potw-438': {
@@ -2138,6 +2142,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Thunderbolt', 'Thunder Wave'],
       ['Ancient Power', 'Ice Punch', 'Sandstorm'],
+      ['Earth Power', 'Gravity'],
     ],
   },
   'potw-477': {
@@ -2360,7 +2365,10 @@ export const sinnoh: PokemonData = {
       'Rain Dance', 'Knock Off', 'Nasty Plot', 'Reflect', 'Light Screen', 
       'Safeguard', 'Trick Room', 'Substitute', 'Wonder Room', 'Magic Room', 
       'Telekinesis', 'Endure', 'Imprison', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Psyshock', 'Flamethrower', 'Signal Beam', 'Nasty Plot'],
+    ],
   },
   'potw-483': {
     species: 'Dialga',

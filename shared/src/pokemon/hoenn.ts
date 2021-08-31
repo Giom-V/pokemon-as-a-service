@@ -273,6 +273,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Play Rough'],
       ['Shadow Claw', 'Belly Drum'],
+      ['Gunk Shot', 'Bestow'],
     ],
     tiers: ['Tiny Cup'],
   },
@@ -297,6 +298,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Play Rough'],
       ['Shadow Claw', 'Belly Drum'],
+      ['Gunk Shot', 'Bestow'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
   },
@@ -1053,6 +1055,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Thunderbolt'],
       ['Stone Edge', 'Ice Punch', 'Sandstorm'],
+      ['Earth Power', 'Gravity'],
     ],
   },
   'potw-300': {
@@ -1120,7 +1123,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Zen Headbutt', 'Confuse Ray'],
-      ['Foul Play', 'Shadow Claw', 'Flatter']
+      ['Foul Play', 'Shadow Claw', 'Flatter'],
+      ['Metal Burst', 'Ice Punch'],
     ],
   },
   'potw-303': {
@@ -1142,7 +1146,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Crunch'],
-      ['Ice Fang', 'Iron Defense']
+      ['Ice Fang', 'Iron Defense'],
+      ['Metal Burst', 'Ice Punch', 'Fake Tears'],
     ],
   },
   'potw-304': {
@@ -1658,7 +1663,7 @@ export const hoenn: PokemonData = {
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `All the SPINDA that exist in the world are said to have utterly unique spot patterns. The shaky, tottering steps of this POKéMON give it the appearance of dancing.`,
     eggBase: 'potw-327-a', eggGroup: ['Field', 'Human-Like'],
-    syncableForms: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k'], // Random form
+    syncableForms: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'], // Random form
     hp: 60, attack: 60, defense: 60, spAttack: 60, spDefense: 60, speed: 60,
     move: 'Dizzy Punch',
     moveTMs: [
@@ -1764,6 +1769,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Poison Jab'],
       ['Thunder Punch', 'Rototiller'],
+      ['Seed Bomb', 'Fell Stinger', 'Cotton Spore']
     ]
   },
   'potw-332': {
@@ -1785,7 +1791,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Poison Jab'],
-      ['Thunder Punch', 'Rototiller']
+      ['Thunder Punch', 'Rototiller'],
+      ['Seed Bomb', 'Fell Stinger', 'Cotton Spore'],
     ]
   },
   'potw-333': {
@@ -2894,7 +2901,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Energy Ball', 'Calm Mind'],
-      ['Dragon Pulse', 'Thunder', 'Thunder Wave']
+      ['Dragon Pulse', 'Thunder', 'Thunder Wave'],
+      ['Draco Meteor', 'Zen Headbutt', 'Shadow Claw', 'Magic Room'],
     ],
   },
   'potw-381': {
@@ -2919,6 +2927,7 @@ export const hoenn: PokemonData = {
     novelMoves: [['Draco Meteor', 'Mud-Slap', 'Calm Mind'],
       ['Thunderbolt', 'Calm Mind'],
       ['Dragon Pulse', 'Shadow Ball', 'Safeguard'],
+      ['Draco Meteor', 'Zen Headbutt', 'Steel Wing', 'Wonder Room']
     ],
   },
   'potw-382': {

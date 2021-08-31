@@ -25,8 +25,9 @@ export const johto: PokemonData = {
       'Endure', 
     ],
     "novelMoves": [[],
-      ["Earthquake"], // var1, // var1
-      ['Leaf Storm', 'Iron Tail', 'Light Screen']
+      ["Earthquake"],
+      ['Leaf Storm', 'Iron Tail', 'Light Screen'],
+      ['Seed Bomb', 'Ancient Power', 'Leech Seed'],
     ],
     tiers: ['Tiny Cup'],
   },
@@ -54,8 +55,9 @@ export const johto: PokemonData = {
       'Endure', 
     ],
     "novelMoves": [[],
-      ["Earthquake"], // var1, // var1
-      ['Leaf Storm', 'Iron Tail', 'Light Screen']
+      ["Earthquake"],
+      ['Leaf Storm', 'Iron Tail', 'Light Screen'],
+      ['Seed Bomb', 'Ancient Power', 'Leech Seed'],
     ],
     release: 'greatball',
   },
@@ -83,7 +85,8 @@ export const johto: PokemonData = {
     ],
     "novelMoves": [[],
       ["Earthquake"], // var1
-      ['Frenzy Plant', 'Outrage', 'Light Screen']
+      ['Frenzy Plant', 'Outrage', 'Light Screen'],
+      ['Outrage', 'Grass Pledge', 'Leech Seed'],
     ],
     release: 'ultraball',
     tiers: ['Traditional'],
@@ -114,6 +117,7 @@ export const johto: PokemonData = {
     "novelMoves": [[],
       ["Rollout"], // var1
       ['Flamethrower', 'Extrasensory', 'Will-O-Wisp'],
+      ['Heat Wave', 'Nature Power', 'Captivate'],
     ],
     tiers: ['Tiny Cup'],
   },
@@ -143,6 +147,7 @@ export const johto: PokemonData = {
     "novelMoves": [[],
       ["Rollout"], // var1
       ['Fire Blast', 'Extrasensory', 'Will-O-Wisp'],
+      ['Heat Wave', 'Nature Power', 'Captivate'],
     ],
     release: 'greatball',
   },
@@ -172,6 +177,7 @@ export const johto: PokemonData = {
     "novelMoves": [[],
       ["Brick Break"], // var1
       ['Blast Burn', 'Extrasensory', 'Will-O-Wisp'],
+      ['Fire Pledge', 'Throat Chop', 'Captivate'],
     ],
     release: 'ultraball',
     tiers: ['Traditional'],
@@ -202,8 +208,9 @@ export const johto: PokemonData = {
       'Hone Claws', 'Work Up', 'Endure', 
     ],
     "novelMoves": [[],
-      ["Ice Fang"], // var1
+      ["Ice Fang"],
       ['Brine', 'Shadow Claw', 'Screech'],
+      ['Water Pledge', 'Ice Punch', 'Dragon Dance'],
     ],
     tiers: ['Tiny Cup'],
   },
@@ -233,8 +240,9 @@ export const johto: PokemonData = {
       'Hone Claws', 'Work Up', 'Endure', 
     ],
     "novelMoves": [[],
-      ["Ice Fang"], // var1
+      ["Ice Fang"],
       ['Brine', 'Shadow Claw', 'Screech'],
+      ['Water Pledge', 'Ice Punch', 'Dragon Dance'],
     ],
     release: 'greatball',
   },
@@ -265,6 +273,7 @@ export const johto: PokemonData = {
     "novelMoves": [[],
       ["Ice Fang"], // var1
       ['Hydro Cannon', 'Shadow Claw', 'Screech'],
+      ['Water Pledge', 'Ice Punch', 'Dragon Dance'],
     ],
     release: 'ultraball',
     tiers: ['Traditional'],
