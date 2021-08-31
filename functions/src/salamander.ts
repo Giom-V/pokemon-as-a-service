@@ -108,8 +108,8 @@ export class SalamanderRef {
     return new SalamanderCollection(this.ref.collection(subCollection))
   }
 
-  async create<T>(data: T): Promise<SalamanderSnapshot<T>> {
-    return this.create(data)
+  async create<T>(data: T): Promise<void> {
+    await this.ref.create(data)
   }
 
   async get<T>(): Promise<SalamanderSnapshot<T>> {
