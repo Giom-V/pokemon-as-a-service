@@ -16,10 +16,11 @@ import { ITEMS } from './shared/items-list'
 import './hp-bar'
 import './collapsible-card'
 import { Badge } from './shared/badge2.js';
-import { ObjectEntries } from './utils.js';
+import { getForecasts, ObjectEntries } from './utils.js';
 import { GLOBAL_QUEST_DATE } from './shared/quests.js';
 import * as RB from './shared/raid-bosses'
 import { BATTLE_TIERS } from './shared/battle-tiers.js';
+import { getAvailableBosses } from './shared/raid-bosses.js';
 
 class BattleRaids extends PolymerElement {
   static get template() {
@@ -595,6 +596,8 @@ class BattleRaids extends PolymerElement {
       this.$['raid-create-8'].disabled = true
     }
 
+    this.hiddenItems = data.hiddenItemsFound
+
     this.elPokemon.update(data)
     this.elBag.update(data)
     this.elBag.filter('battle')
@@ -742,37 +745,12 @@ class BattleRaids extends PolymerElement {
     }
   }
 
-  // TODO: Migrate to a more regular `raid-bosses` shared function for the list
-  getRaidBoss(rating) {
-    const allBosses = [...RB.standardBosses[rating]]
-    if (rating >= 1 && rating <= 3) {
-      Object.entries(RB.regionBoss).forEach(list => {
-        list.forEach(l => {
-          if (!Array.isArray(l)) return
-          allBosses.push(...l)
-        })
-      })
-    }
-    if (rating === 3 || rating === 4) {
-      Object.entries(RB.forecastBoss).forEach(list => {
-        list.forEach(l => {
-          if (!Array.isArray(l)) return
-          allBosses.push(...l)
-        })
-      })
-    }
-    if (rating >= 2 && rating <= 4) {
-      Object.entries(RB.terrainBoss).forEach(list => {
-        list.forEach(l => {
-          if (!Array.isArray(l)) return
-          allBosses.push(...l)
-        })
-      })
-    }
-    if (rating <= 2) {
-      allBosses.push(...RB.timeBoss['Day'], ...RB.timeBoss.Night)
-    }
-  
+  async getRaidBoss(rating) {
+    const forecasts = await getForecasts(firebase)
+    const location = forecasts.forecasts[this.locationKey]
+    const allBosses = getAvailableBosses(rating, location, this.hiddenItems)
+    console.log(rating, location, this.hiddenItems)
+
     if (!allBosses || !allBosses.length) {
       console.error(`Error trying to get bosses for a ${rating}-star raid`)
       return {
@@ -783,11 +761,11 @@ class BattleRaids extends PolymerElement {
     return allBosses
   }
 
-  raidWish() {
+  async raidWish() {
     document.getElementById('raid-dialog').open()
     if (this.willPity) {
       // Pity dialog
-      const validRaids = this.getRaidBoss(this.rating)
+      const validRaids = await this.getRaidBoss(this.rating)
       console.log(validRaids)
       document.getElementById('raid-dialog-details').innerHTML =
         `You have been wishing a lot. Your wish should come true.<br>
@@ -820,7 +798,7 @@ class BattleRaids extends PolymerElement {
             undefined
         })
         this.bossSprite = '' // Reset image
-        this.willPity = res.data.willPity
+        this.willPity = res.data.willPity || false
         raidWish.disabled = false
       } catch (e) {
         raidWish.disabled = false
@@ -882,6 +860,7 @@ class BattleRaids extends PolymerElement {
         this.rating = data.rating
         this.stars = '☆'.repeat(this.rating)
 
+        this.locationKey = data.location
         this.location = data.locationLabel
         this.weather = data.locationWeather || 'Sunny'
         this.playerArray = ObjectEntries(data.players).map(([key, player]) => ({
