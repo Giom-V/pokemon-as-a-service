@@ -176,47 +176,56 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move<MoveId>,
     return log // Second no-op. Exit now.
   }
 
-  // Check accuracy
-  if (move.accuracy < Math.random()) return log.add('The attack missed!') // Miss. Exit now.
-  const {mult} = log.push(typeMultiplier(target, move.type)) as TypeMultiplier
-  if (!mult) return log // No effect. Exit now.
-  
-  // Apply damage
-  // Critical Hit calculator
-  const {crit} = log.push(criticalHit(caster, move)) as CriticalHit
-  if (move.power > 0 && crit) {
-    log.add('A critical hit!')
-    move.power *= 1.5
-  }
-  const defenseKey = (() => {
-    if (field.wonderRoom) {
-      if (move.defenseKey === 'defense') return 'spDefense'
-      return 'defense'
+  let adjustedDmg = 0
+  if (move.aoe === 'Self') {
+    // Target and caster are the same
+    moveInput.target = moveInput.caster
+    moveInput.targetPrefix = moveInput.prefix
+    // No need for damage calculation
+  } else {
+    // Check accuracy
+    if (move.accuracy < Math.random()) return log.add('The attack missed!') // Miss. Exit now.
+    const {mult} = log.push(typeMultiplier(target, move.type)) as TypeMultiplier
+    if (!mult) return log // No effect. Exit now.
+    
+    // Apply damage
+    // Critical Hit calculator
+    const {crit} = log.push(criticalHit(caster, move)) as CriticalHit
+    if (move.power > 0 && crit) {
+      log.add('A critical hit!')
+      move.power *= 1.5
     }
-    return move.defenseKey
-  })()
-  const stab = (caster.type1 === move.type || caster.type2 === move.type) ? 1.5 : 1
-  const dmgRange = Math.random() * 0.1 + 0.95 // Random float 0.95x - 1.05x
-  const atkStat = (caster[move.attackKey] || 50) * statBuff(caster.statBuffs[move.attackKey])
-  const defStat = (target[defenseKey] || 50) * statBuff(target.statBuffs[defenseKey])
+    const defenseKey = (() => {
+      if (field.wonderRoom) {
+        if (move.defenseKey === 'defense') return 'spDefense'
+        return 'defense'
+      }
+      return move.defenseKey
+    })()
+    const stab = (caster.type1 === move.type || caster.type2 === move.type) ? 1.5 : 1
+    const dmgRange = Math.random() * 0.1 + 0.95 // Random float 0.95x - 1.05x
+    const atkStat = (caster[move.attackKey] || 50) * statBuff(caster.statBuffs[move.attackKey])
+    const defStat = (target[defenseKey] || 50) * statBuff(target.statBuffs[defenseKey])
 
-  if (field.mudSport && move.type === 'Electric') {
-    move.power /= 2 // Halve the base power of Electric-type moves
-  }
+    if (field.mudSport && move.type === 'Electric') {
+      move.power /= 2 // Halve the base power of Electric-type moves
+    }
 
-  if (applyReflect(field, prefix) && move.attackKey === 'attack') {
-    move.power /= 2 // Halve the base power of physical attacks
-  }
+    if (applyReflect(field, prefix) && move.attackKey === 'attack') {
+      move.power /= 2 // Halve the base power of physical attacks
+    }
 
-  if (applyLightScreen(field, prefix) && move.attackKey === 'spAttack') {
-    move.power /= 2 // Halve the base power of special attacks
-  }
+    if (applyLightScreen(field, prefix) && move.attackKey === 'spAttack') {
+      move.power /= 2 // Halve the base power of special attacks
+    }
 
-  const dmg = atkStat * mult * stab * move.power * dmgRange / defStat * 50
-  const adjustedDmg = Math.min(dmg, target.currentHp)
-  if (move.power > 0) {
-    log.push(logDamage(target, adjustedDmg))
-    target.moves.lastMove = move.name as string
+    const dmg = atkStat * mult * stab * move.power * dmgRange / defStat * 50
+    adjustedDmg = Math.min(dmg, target.currentHp)
+    if (move.power > 0) {
+      log.push(logDamage(target, adjustedDmg))
+      target.moves.lastMove = move.name as string
+    }
+    moveInput.damage = adjustedDmg
   }
 
   if (statusLog) {
@@ -226,8 +235,6 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move<MoveId>,
   if (tempStatusLog) {
     log.push(tempStatusLog)
   }
-
-  moveInput.damage = adjustedDmg
 
   log.push(move.onAfterMove?.(moveInput))
   if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMove && !field.magicRoom) {
@@ -1289,7 +1296,11 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
     oppoHeldItems,
     // {label: 'redorb'} => 'redorb' OR 'pokeball'
     prize: returnedPrize,
-    record
+    record,
+    location: {
+      forecast: locationDoc.forecast,
+      terrain: locationDoc.terrain,
+    },
   }
 })
 
