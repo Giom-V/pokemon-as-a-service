@@ -368,6 +368,7 @@ class PokemonPickerDialog extends PolymerElement {
           countMap.set(badge, 1)
         }
       })
+      return countMap
     })()
     const filteredEntries = this.currentBadges.filter(entry => {
       const celSpec = new CelSpec()

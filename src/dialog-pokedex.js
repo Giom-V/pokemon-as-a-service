@@ -286,6 +286,9 @@ class DialogPokedex extends PolymerElement {
       this.set('pokemonEvoNext', [pkmn.levelTo])
     }
 
+    if (!document.getElementsByTagName('my-app')[0]) {
+      return
+    }
     const {currentBadges} = document.getElementsByTagName('my-app')[0].userData
     badge.shiny = false
     badge.gender = ''
@@ -303,6 +306,9 @@ class DialogPokedex extends PolymerElement {
 
   manageFeatures() {
     // Get user data
+    if (!document.getElementsByTagName('my-app')[0]) {
+      return
+    }
     const hiddenItems = document.getElementsByTagName('my-app')[0].userData.hiddenItemsFound
     this.unlockTiers = 'hide'
     if (!hiddenItems.includes(CATCH_CHARM_RBY)) {

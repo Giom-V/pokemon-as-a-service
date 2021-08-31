@@ -38,19 +38,11 @@ class SpanMove extends PolymerElement {
     document.getElementById('quest-dialog-details').innerHTML = `
       <span class="type ${metadata.type}"></span><br>
       ${attackKey} Move<br>
-      <strong>Power:</strong> ${power}<br>
-      <strong>Accuracy:</strong> ${accuracy}<br>
+      <strong>Power:</strong> ${Math.round(power)}<br>
+      <strong>Accuracy:</strong> ${Math.round(accuracy)}<br>
       <br>
       ${metadata.flavor}
     `
-    console.log(`
-    <span class="type ${metadata.type}></span><br>
-    ${attackKey} Move<br>
-    <strong>Power:</strong>${power}<br>
-    <strong>Accuracy:</strong>${accuracy}<br>
-    <br>
-    ${metadata.flavor}
-  `)
     document.getElementById('quest-dialog').open()
   }
 
