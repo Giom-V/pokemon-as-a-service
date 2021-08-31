@@ -388,7 +388,21 @@ export const StatusMap: IStatusMap = {
     name: 'Immobile',
     turnsActive: 0,
     onActivation: nop,
-    onTargetMove: nop,
+    // Mirror conditions for Fly/InAir
+    onTargetMove: ({move}) => {
+      if (move.name === 'Thunder' ||
+          move.name === 'Sky Uppercut' ||
+          move.name === 'Hurricane') {
+        move.power *= 1
+        return { msg: [] }
+      }
+      if (move.name === 'Gust') {
+        move.power *= 2
+        return { msg: [] }
+      }
+      move.accuracy = 0
+      return { msg: [] }
+    },
     onAfterTargetMove: nop,
     onTurnStart: (status, target, move) => {
       move.failed = true
