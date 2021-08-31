@@ -26,7 +26,7 @@ import { Badge } from './shared/badge2';
 import { ITEMS } from './shared/items-list'
 import { ItemId } from './shared/type-item'
 import * as P from './shared/type-pokemon'
-import { PokemonQuestArgs, OptCapt } from './dowsing-machine.utils'
+import { OptCapt } from './dowsing-machine.utils'
 import { getLocation } from './location'
 import { Location } from './shared/locations-list'
 import { Questions } from './shared/radio-quiz'
@@ -37,9 +37,9 @@ const db = salamander(admin.firestore())
 
 const SHINY_RATE = (hiddenItemsFound: string[]) => {
   if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/128
+    return 3/256
   }
-  return 1/128
+  return 1/256
 }
 
 interface DowseItemDoc {
@@ -505,7 +505,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
   })
 }
 
-function captureMagnetTrainPass(quest: PokemonQuestArgs, items: Users.Items): OptCapt | void {
+function captureMagnetTrainPass(quest: L.Requirements, items: Users.Items): OptCapt | void {
   const {hiddenItemsFound, id} = quest
   // Poké Doll/Magnet train pass
   if (!hiddenItemsFound.includes(POKEDOLL)) {

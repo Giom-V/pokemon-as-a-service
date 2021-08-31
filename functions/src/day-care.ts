@@ -22,9 +22,9 @@ const SHINY_RATE = (hiddenItemsFound: string[], isPrivate: boolean) => {
   // Otherwise it goes back to standard 1/1024
   const privateDiv = !isPrivate ? 1 : 2
   if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/256 / privateDiv
+    return 3/512 / privateDiv
   }
-  return 1/256 / privateDiv
+  return 1/512 / privateDiv
 }
 
 // Subset of DayCareDoc
@@ -270,7 +270,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
         item: 'rarecandy', // We already guarantee evo, so just go with it
         items: user.items as any,
         location: Globe[user.location],
-        target: mother.key,
+        target: motherSpeciesId,
       })
 
       // Insert data back to user doc
@@ -343,7 +343,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       item: 'rarecandy', // We already guarantee evo, so just go with it
       items: user.items as any,
       location: Globe[user.location],
-      target: father.key,
+      target: speciesId!,
     })
 
     // Insert data back to user doc

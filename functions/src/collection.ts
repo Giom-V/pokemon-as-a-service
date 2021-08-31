@@ -14,9 +14,11 @@ import { ItemId } from './shared/type-item';
 import { getLocation } from './location';
 import { ITEMS } from './shared/items-list';
 import { awardItem, calculateNetWorth } from './users.utils';
-import { Globe, RegionType } from './shared/locations-list';
+import { Globe } from './shared/locations-list';
 import { POKEDOLL } from './shared/quests';
 import { salamander } from './salamander';
+import { Swarms } from './shared/swarms';
+import { randomVariant } from './shared/farming';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -157,8 +159,8 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       const shiny = SHINY_RATE(hiddenItemsFound) *
         // Diamond Dust special encounters
         (location && location.forecast === 'Diamond Dust' ? 3 : 1) *
-        encounter.shinyMultipler * 1// Some balls may have a higher shiny rate
-        // (Swarms[location.region] === selectedPokemon ? 1.5 : 1) // Swarms are slightly improved.
+        (encounter.shinyMultipler * 1) *// Some balls may have a higher shiny rate
+        (Swarms[location.region] === selectedPokemon ? 1.5 : 1) // Swarms are slightly improved.
   
       const badge = new Badge(selectedPokemon)
       const canBeShiny = Badge.match(selectedPokemon, SHINY_LIST, MATCH_REQS).match
@@ -167,6 +169,10 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         badge.shiny = true
       }
       const dbPkmn = Pkmn.get(selectedPokemon)!
+      if (Swarms[location.region] === selectedPokemon && Math.random() < 0.33) {
+        // 33% chance for Swarm Pokemon to be a variant
+        badge.variant = randomVariant(dbPkmn)
+      }
       if (dbPkmn.gender) {
         // Give them a random gender if possible
         badge.gender = Utils.randomItem(dbPkmn.gender)
@@ -175,7 +181,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       // But for Pokemon like Spinda, they should have forms.
       if (!badge.form && dbPkmn.syncableForms) {
         // Give them a random form if possible
-        badge.gender = Utils.randomItem(dbPkmn.syncableForms)
+        badge.form = Utils.randomItem(dbPkmn.syncableForms)
       }
       selectedPokemon = badge.toString()
     
