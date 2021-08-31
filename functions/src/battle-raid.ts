@@ -1279,25 +1279,30 @@ exports.raid_dispense = functions.runWith(raidDispenseRuntime)
 
   let dispenses = 0
   await forEveryUser(async (user, ref) => {
-    // const itemUpdatePromises = []
+    const max = (() => {
+      const wealth = calculateNetWorth(user)
+      if (wealth > 1_000_000) return 10
+      if (wealth > 1_000) return 15
+      return 25
+    })()
     try {
       await db.runTransaction(async transaction => {
         const {items} = user
 
-        if (items.raidpass && items.raidpass > 10) {
+        if (items.raidpass && items.raidpass > max) {
           // Do not change, allowing one to theoretically have many
         } else if (items.raidpass) {
           // Do not let players get more than 10 in total
-          items.raidpass = Math.min(items.raidpass + 5, 10)
+          items.raidpass = Math.min(items.raidpass + 5, max)
         } else {
           items.raidpass = 5
         }
 
-        if (items.wishingpiece && items.wishingpiece > 10) {
+        if (items.wishingpiece && items.wishingpiece > max) {
           // Do not change, allowing one to theoretically have many
         } else if (items.wishingpiece) {
           // Do not let players get more than 5 in total
-          items.wishingpiece = Math.min(items.wishingpiece + 2, 10)
+          items.wishingpiece = Math.min(items.wishingpiece + 2, max)
         } else {
           items.wishingpiece = 2
         }
