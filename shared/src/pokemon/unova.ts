@@ -2379,7 +2379,7 @@ export const unova: PokemonData = {
   },
   'potw-633': {
     species: 'Deino', type1: 'Dark', type2: 'Dragon',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'FALSE', release: 'greatball',
     eggBase: 'potw-633', eggGroup: ['Dragon'],
     levelAt: 50, levelTo: 'potw-634',
     pokedex: `It tends to bite everything, and it is not a picky eater. Approaching it carelessly is dangerous.`,
@@ -2395,7 +2395,7 @@ export const unova: PokemonData = {
   },
   'potw-634': {
     species: 'Zweilous', type1: 'Dark', type2: 'Dragon',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'FALSE', release: 'greatball',
     eggBase: 'potw-633', eggGroup: ['Dragon'],
     levelAt: 64, levelTo: 'potw-635',
     pokedex: `After it has eaten up all the food in its territory, it moves to another area. Its two heads do not get along.`,
@@ -2410,7 +2410,7 @@ export const unova: PokemonData = {
   },
   'potw-635': {
     species: 'Hydreigon', type1: 'Dark', type2: 'Dragon',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     eggBase: 'potw-633', eggGroup: ['Dragon'],
     pokedex: `This brutal Pokémon travels the skies on its six wings. Anything that moves seems like a foe to it, triggering its attack.`,
     hp: 92, attack: 105, defense: 90, spAttack: 125, spDefense: 90, speed: 98,
@@ -2616,7 +2616,7 @@ export const unova: PokemonData = {
   },
   'potw-646': {
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
     hp: 125, attack: 130, defense: 90, spAttack: 130, spDefense: 90, speed: 95,
     move: ['Dragon Pulse', 'Blizzard'],
@@ -2631,7 +2631,7 @@ export const unova: PokemonData = {
   },
   'potw-646-black': {
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
     hp: 125, attack: 170, defense: 100, spAttack: 120, spDefense: 90, speed: 95,
     move: ['Dragon Pulse', 'Freeze Shock'],
@@ -2646,7 +2646,7 @@ export const unova: PokemonData = {
   },
   'potw-646-white': {
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
     hp: 125, attack: 120, defense: 90, spAttack: 170, spDefense: 100, speed: 95,
     move: ['Dragon Pulse', 'Ice Burn'],
@@ -2661,7 +2661,7 @@ export const unova: PokemonData = {
   },
   'potw-647': {
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
     hp: 91, attack: 72, defense: 90, spAttack: 129, spDefense: 90, speed: 108,
     move: ['Hydro Pump', 'Focus Blast'],
@@ -2675,7 +2675,7 @@ export const unova: PokemonData = {
   },
   'potw-647-ordinary': {
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
     hp: 91, attack: 72, defense: 90, spAttack: 129, spDefense: 90, speed: 108,
     move: ['Hydro Pump', 'Focus Blast'],
@@ -2689,7 +2689,7 @@ export const unova: PokemonData = {
   },
   'potw-647-resolute': {
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
     hp: 91, attack: 72, defense: 90, spAttack: 129, spDefense: 90, speed: 108,
     move: ['Hydro Pump', 'Secret Sword'],
@@ -2703,7 +2703,7 @@ export const unova: PokemonData = {
   },
   'potw-648': {
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
     hp: 100, attack: 77, defense: 77, spAttack: 128, spDefense: 128, speed: 90,
     move: ['Hyper Voice', 'Psychic'],
@@ -2720,7 +2720,7 @@ export const unova: PokemonData = {
   },
   'potw-648-aria': {
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
     hp: 100, attack: 77, defense: 77, spAttack: 128, spDefense: 128, speed: 90,
     move: ['Hyper Voice', 'Psychic'],
@@ -2737,7 +2737,7 @@ export const unova: PokemonData = {
   },
   'potw-648-pirouette': {
     species: 'Meloetta', type1: 'Normal', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
     hp: 100, attack: 128, defense: 90, spAttack: 77, spDefense: 77, speed: 128,
     move: ['Relic Song', 'Close Combat'],
@@ -2754,7 +2754,7 @@ export const unova: PokemonData = {
   },
   'potw-649': {
     species: 'Genesect', type1: 'Bug', type2: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Over 300 million years ago, it was feared as the strongest of hunters. It has been modified by Team Plasma.`,
     hp: 71, attack: 120, defense: 95, spAttack: 120, spDefense: 95, speed: 99,
     move: ['Techno Blast', 'Flash Cannon'],
