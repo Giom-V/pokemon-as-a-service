@@ -14,6 +14,7 @@ Object.values(pokemon.datastore).forEach(pokemon => {
 
 console.log('Raid Boss Sheet: https://docs.google.com/spreadsheets/d/1wOuobwahhZE46u9VLXYZsYpILSiVVONAcPmA_s48nJk/edit#gid=0')
 console.log('Consult community sheet: https://docs.google.com/spreadsheets/d/1fNqPOewe7g9KyRb2rpuMyN_SgsQ65bYBm38MpOk4r0E/edit#gid=1003675223')
+console.log('')
 
 unusedSet.forEach(pkmn => {
     console.log(`${pkmn.species} var1 (${pkmn.type1} / ${pkmn.type2})`)
@@ -50,6 +51,7 @@ var1set.forEach(pkmn => {
     console.log(`${pkmn.species} var2 (${pkmn.type1} / ${pkmn.type2})`)
 })
 console.log(`One variant: ${var1set.size} / ${Object.keys(pokemon.datastore).length}`)
+console.log('')
 
 /// VAR2
 const var2set = new Set()
@@ -63,6 +65,7 @@ var2set.forEach(pkmn => {
     console.log(`${pkmn.species} var3 (${pkmn.type1} / ${pkmn.type2})`)
 })
 console.log(`Two variant: ${var2set.size} / ${Object.keys(pokemon.datastore).length}`)
+console.log('')
 
 /// VAR3
 const var3set = new Set()
@@ -76,5 +79,6 @@ var3set.forEach(pkmn => {
     console.log(`${pkmn.species} var4 (${pkmn.type1} / ${pkmn.type2})`)
 })
 console.log(`Three variants: ${var3set.size} / ${Object.keys(pokemon.datastore).length}`)
+console.log('')
 
 console.log(`Total variants #: ${var1set.size + var2set.size * 2 + var3set.size * 3}`)

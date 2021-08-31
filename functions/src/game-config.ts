@@ -4,21 +4,22 @@ import { ItemId } from './shared/type-item';
 
 const db = admin.firestore();
 
-export const GROUP_BADGE_ID = 158
+export const GROUP_BADGE_ID = 159
 
 export const MAIL_BADGES = {
-  'potw-152':'Chikorita',
+  'potw-152': 'Chikorita',
   'potw-153': 'Bayleef',
   'potw-154': 'Meganium',
   'potw-155': 'Cyndaquil',
   'potw-156': 'Quilava',
   'potw-157': 'Typhlosion',
   'potw-158': 'Totodile',
+  'potw-159': 'Croconaw',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Bulldoze',
-  tr: 'tr-Cotton Guard',
+  tm: 'tm-Sky Drop',
+  tr: 'tr-Autotomize',
 }
 
 let _sudowoodoArray: string[] = []
