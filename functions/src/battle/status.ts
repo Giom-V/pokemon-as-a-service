@@ -141,11 +141,7 @@ export const StatusMap: IStatusMap = {
     turnsActive: 0,
     onActivation: () => { return { msg: [] }},
     onTurnStart: (status, target, move) => {
-      if (target.status) {
-        status.turnsActive--
-        return { msg: [] }
-      }
-      if (status.turnsActive > 5 || Math.random() < 0.2) {
+       if (status.turnsActive >= 5 || Math.random() < 0.25) {
         const index = target.conditions?.findIndex(condition => condition.name === 'Confusion')
         if (index) {
           target.conditions?.splice(index, 1)
@@ -221,6 +217,24 @@ export const StatusMap: IStatusMap = {
     },
     onDeactivation: nop,
   },
+  Enduring: {
+    name: 'Enduring', turnsActive: 0,
+    onActivation: nop,
+    onDeactivation: nop,
+    onTargetMove: nop,
+    onTurnStart: nop,
+    onTurnEnd: (battler) => {
+      removeCondition(battler, 'Enduring')
+      return newLog()
+    },
+    onAfterTargetMove: (inp) => {
+      if (inp.target.currentHp <= 0) {
+        inp.target.currentHp = 1
+        return newLog().add(`${inp.target.species} held on!`)
+      }
+      return newLog()
+    }
+  },
   Energized: {
     name: 'Energized', turnsActive: 0,
     onActivation: nop,
@@ -284,6 +298,9 @@ export const StatusMap: IStatusMap = {
       if (move.type === 'Ground' && !getCondition(target, 'Ingrained')) {
         move.failed = true
         log.add('The target is floating in the air!')
+      }
+      if (move.power === Infinity) {
+        return log // Doesn't change OHKO moves
       }
       move.accuracy = Infinity // Guaranteed hit
       return log
@@ -383,6 +400,32 @@ export const StatusMap: IStatusMap = {
       return { msg: [] }
     },
     onDeactivation: nop,
+  },
+  Infatuated: {
+    name: 'Infatuated',
+    turnsActive: 0,
+    onActivation: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+    onTurnStart: (status, target, move) => {
+      if (status.turnsActive >= 4 || Math.random() < 0.25) {
+        const index = target.conditions?.findIndex(condition => condition.name === 'Confusion')
+        if (index) {
+          target.conditions?.splice(index, 1)
+          return {
+            msg: [`${target.species} fell out of love`]
+          }
+        }
+      }
+      if (Math.random() < 0.5) {
+        move.failed = true
+        return newLog()
+          .add(`${target.species} is immobilized by love`)
+      }
+      return { msg: [] }
+    },
   },
   Ingrained: {
     name: 'Ingrained',
@@ -612,6 +655,28 @@ export const StatusMap: IStatusMap = {
     onAfterTargetMove: nop,
     onDeactivation: nop,
   },
+  ProtectWide: {
+    name: 'ProtectWide',
+    turnsActive: 0,
+    onActivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: (caster) => {
+      removeCondition(caster, 'ProtectWide')
+      return nop()
+    },
+    onTargetMove: ({target, move}) => {
+      if (move.aoe === 'All Opponents' || move.aoe === 'Everyone'
+          || move.aoe === 'Nearby Opponents') {
+        move.failed = true // Move fails
+        return {
+          msg: [`${target.species} protected itself!`]
+        }
+      }
+      return newLog() // No protection
+    },
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+  },
   Raid: {
     name: 'Raid',
     turnsActive: 0,
@@ -741,6 +806,35 @@ export const StatusMap: IStatusMap = {
     onTargetMove: nop,
     onAfterTargetMove: nop,
     onDeactivation: nop,
+  },
+  Substituting: {
+    name: 'Substituting',
+    turnsActive: 0,
+    onActivation: (caster) => {
+      caster['substituteHp'] = caster.totalHp / 4
+      return newLog()
+    },
+    onAfterTargetMove: (inp) => {
+      if (inp.move.sound) return newLog() // Ignore
+      inp.caster['substituteHp'] -= inp.damage || 0
+      if (inp.caster['substituteHp'] <= 0) {
+        removeCondition(inp.caster, 'Substituting')
+        return newLog().add('The substitute broke')
+      }
+      return newLog()
+    },
+    onDeactivation: nop,
+    onTargetMove: (inp) => {
+      if (!inp.move.sound) {
+        inp.move.failed = true
+        return newLog()
+          .add('The substitute took the damage')
+      }
+      // Sound-based moves break through sub
+      return newLog()
+    },
+    onTurnEnd: nop,
+    onTurnStart: nop,
   },
   Switcherooed: {
     name: 'Switcherooed',

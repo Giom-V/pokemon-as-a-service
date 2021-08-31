@@ -80,10 +80,10 @@ export const TYPE_ITEMS = [...TYPE_ITEMS_A, ...TYPE_ITEMS_B]
 export const TMS_RB: ItemId[] = [
   'tm-Hyper Beam', 'tm-Ice Punch', 'tm-Thunder Punch', 'tm-Fire Punch',
   'tm-Dream Eater', 'tm-Snore', 'tm-Tri Attack', 'tm-Double-Edge',
-  'tm-Dragon Rage', 'tm-Dig',
-  'tm-Bide', 'tm-Bubble Beam', 'tm-Thunderbolt', 'tm-Mega Drain',
-  'tm-Sludge', 'tm-Psywave', 'tm-Fire Blast', 'tm-Earthquake',
-  'tm-Egg Bomb', 'tm-Fire Spin',
+  'tm-Dragon Rage', 'tm-Dig', 'tm-Bide', 'tm-Bubble Beam',
+  'tm-Thunderbolt', 'tm-Mega Drain', 'tm-Sludge', 'tm-Psywave',
+  'tm-Fire Blast', 'tm-Earthquake', 'tm-Egg Bomb', 'tm-Fire Spin',
+  //'tm-Surf',
 ]
 
 export const TMS_GS: ItemId[] = [
@@ -113,13 +113,13 @@ export const TMS_BW: ItemId[] = [
 export const TRS_RB: ItemId[] = [
   'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
   'tr-Thunder Wave', 'tr-Metronome', 'tr-Agility', 'tr-Mimic',
-  'tr-Poison Powder', 'tr-Haze', 'tr-Leech Seed',
+  'tr-Poison Powder', 'tr-Haze', 'tr-Leech Seed', 'tr-Endure', 'tr-Substitute',
 ]
 
 export const TRS_GS: ItemId[] = [
   'tr-Protect', 'tr-Swagger', 'tr-Defense Curl', 'tr-Hypnosis',
   'tr-Confuse Ray', 'tr-Reflect', 'tr-Light Screen', 'tr-Belly Drum',
-  'tr-Cotton Spore',
+  'tr-Cotton Spore', 'tr-Attract',
 ]
 
 export const TRS_RSE: ItemId[] = [
@@ -132,13 +132,14 @@ export const TRS_RSE: ItemId[] = [
 export const TRS_DPPt: ItemId[] = [
   'tr-Nasty Plot', 'tr-Embargo', 'tr-Defog', 'tr-Rock Polish', 'tr-Acupressure',
   'tr-Power Trick', 'tr-Power Swap', 'tr-Guard Swap', 'tr-Switcheroo',
-  'tr-Trick Room', 'tr-Tailwind',
+  'tr-Trick Room', 'tr-Tailwind', 'tr-Captivate',
 ]
 
 export const TRS_BW: ItemId[] = [
   'tr-Telekinesis', 'tr-Autotomize', 'tr-Cotton Guard', 'tr-Work Up', 'tr-Shift Gear',
   'tr-Shell Smash', 'tr-Coil', 'tr-Soak', 'tr-Magic Room', 'tr-Wonder Room',
   'tr-Guard Split', 'tr-Power Split', 'tr-Quick Guard', 'tr-Hone Claws',
+  'tr-Wide Guard', 'tr-Aqua Ring', 'tr-Imprison',
 ]
 
 export const TREASURE: ItemId[] = [

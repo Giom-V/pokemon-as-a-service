@@ -10,6 +10,7 @@ import { ITEMS } from "../shared/items-list"
 import { ItemId } from "../shared/type-item"
 
 import { typeMatchup } from "./matchup"
+import { Badge } from "../shared/badge2"
 
 type Movepool = {
   [K in MoveId]: Move<K>
@@ -111,7 +112,8 @@ const HIT_MANY = (move: Move<unknown>, mult: number, min: number, max: number): 
 export const BUFF_STAT = (caster: Pokemon, input: MoveInput, stat: Stat, stages = 1): Log => {
   const { field, prefix } = input
   const log = newLog()
-  if (field?.sides[prefix]?.mist && stages < 0) {
+  if (field?.sides[input.targetPrefix]?.mist && stages < 0) {
+    log.add('The mist prevents stats from being lowered.')
     return log // Exit early
   }
   if (caster.statBuffs[stat] >= 6 && stages > 0) {
@@ -613,6 +615,24 @@ export const Movepool: Movepool = {
     flavor: 'The order is given. The underlings will attack. A critical hit is possible.',
     aoe: 'Single Opponent',
   },
+  Attract: {
+    name: 'Attract', type: 'Normal',
+    defenseKey: 'defense', attackKey: 'attack',
+    accuracy: 1, criticalHit: 0, power: 0,
+    aoe: 'Single Opponent',
+    flavor: 'Causes the target to become infatuated.',
+    onBeforeMove: (inp) => {
+      const genderCaster = new Badge(inp.caster.badge).gender
+      const genderTarget = new Badge(inp.target.badge).gender
+      if (genderCaster !== '' && genderTarget !== '' && genderCaster === genderTarget) {
+          inp.move.failed = true
+          return newLog().add('It has no effect...')
+      }
+      return newLog()
+    },
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, {...StatusMap['Infatuated']},
+      `${inp.target.species} fell in love.`)
+  },
   'Aura Sphere': {
     name: 'Aura Sphere',
     accuracy: Infinity,
@@ -1075,6 +1095,23 @@ export const Movepool: Movepool = {
       caster.type2 = undefined
       return newLog().add(`${caster.species} became a ${nextType}-type!`)
     }
+  },
+  Captivate: {
+    name: 'Captivate', type: 'Normal',
+    defenseKey: 'defense', attackKey: 'attack',
+    accuracy: 1, criticalHit: 0, power: 0,
+    aoe: 'Single Opponent',
+    flavor: 'Causes the target to become infatuated and lose special attack.',
+    onBeforeMove: (inp) => {
+      const genderCaster = new Badge(inp.caster.badge).gender
+      const genderTarget = new Badge(inp.target.badge).gender
+      if (genderCaster !== '' && genderTarget !== '' && genderCaster === genderTarget) {
+          inp.move.failed = true
+          return newLog().add('It has no effect...')
+      }
+      return newLog()
+    },
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spAttack', -2)
   },
   Charge: {
     name: 'Charge', type: 'Electric',
@@ -1977,6 +2014,18 @@ export const Movepool: Movepool = {
     onAfterMove: ({caster, target}) => {
       const damage = target.currentHp - caster.currentHp
       return logDamage(target, damage)
+    }
+  },
+  Endure: {
+    name: 'Endure', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    criticalHit: 0, power: 0, accuracy: Infinity,
+    aoe: 'Self',
+    flavor: 'The user braces for impact and survives the next attack.',
+    onBeforeMove: noop,
+    onAfterMove: ({caster}) => {
+      return APPLY_TEMP_STATUS(caster, {...StatusMap['Enduring']},
+        `${caster.species} braced for impact.`)
     }
   },
   'Energy Ball': {
@@ -3146,6 +3195,35 @@ export const Movepool: Movepool = {
     aoe: 'Nearby Opponents',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1),
   },
+  Imprison: {
+    name: 'Imprison', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    criticalHit: 0, power: 0, accuracy: Infinity,
+    flavor: 'Blocks the target from using any moves the user knows',
+    aoe: 'Single Opponent',
+    onBeforeMove: noop,
+    onAfterMove: ({caster, target}) => {
+      const casterMove = Array.isArray(caster.move) ? caster.move : [caster.move]
+      const targetMove = Array.isArray(target.move) ? target.move : [target.move]
+      for (let i = 0; i < casterMove.length; i++) {
+        const moveIndex = targetMove.indexOf(casterMove[i])
+        if (moveIndex > -1) {
+          if (Array.isArray(target.move)) {
+            target.move.splice(moveIndex, 1)
+          } else {
+            target.move = 'Struggle'
+          }
+          if (Array.isArray(target.movePrimary)) {
+            target.movePrimary.splice(moveIndex, 1)
+          } else {
+            target.movePrimary = {...Movepool['Struggle']}
+          }
+        }
+      }
+      return newLog() 
+        .add(`${target.species} had moves taken away`)
+    }
+  },
   Incinerate: {
     name: 'Incinerate', type: 'Fire',
     attackKey: 'spAttack', defenseKey: 'spDefense',
@@ -3917,6 +3995,17 @@ export const Movepool: Movepool = {
     type: 'Normal',
     flavor: 'Nothing should happen. This is a placeholder for testing.',
     aoe: 'Single Opponent',
+  },
+  NoopAoeSelf: {
+    name: 'NoopAoeSelf',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 1,
+    type: 'Normal',
+    flavor: 'Test AOE (Self)',
+    aoe: 'Self',
   },
   Octazooka: {
     name: 'Octazooka',
@@ -5555,6 +5644,28 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => RECOIL(inp, 4),
   },
+  Substitute: {
+    name: 'Substitute', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    flavor: 'The user creates a placeholder that can take damage.',
+    aoe: 'Self',
+    onBeforeMove: ({caster, move}) => {
+      const log = newLog()
+      if (caster.currentHp < caster.totalHp / 4) {
+        log.add('The user is too weak...')
+        move.failed = true
+      }
+      return log
+    },
+    onAfterMove: ({caster}) => {
+      const log = newLog()
+      log.push(logDamage(caster, caster.totalHp / 4))
+      log.push(APPLY_TEMP_STATUS(caster, {...StatusMap['Substituting']},
+        `${caster.species} stepped back and put in a substitute.`))
+      return log
+    },
+  },
   'Sunny Day': {
     name: 'Sunny Day',
     accuracy: Infinity,
@@ -6297,6 +6408,21 @@ export const Movepool: Movepool = {
       return APPLY_TEMP_STATUS(inp.target, status,
         `${inp.target.species} became trapped in a watery vortex!`)
     },
+  },
+  'Wide Guard': {
+    name: 'Wide Guard',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Rock',
+    priority: 3,
+    flavor: 'The user throws up a barrier that blocks wide moves.',
+    aoe: 'All Allies', // TODO: This isn't actually used yet
+    onBeforeMove: noop,
+    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, StatusMap.ProtectWide,
+        `${caster.species} shielded itself!`)
   },
   'Wild Charge': {
     name: 'Wild Charge', type: 'Electric',

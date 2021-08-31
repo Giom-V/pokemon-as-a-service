@@ -247,7 +247,11 @@ export type TStatus =
   'SkullDrawn' |
   'SkyPrepared' |
   'Immobile' |
-  'Charged'
+  'Charged' |
+  'Infatuated' |
+  'ProtectWide' |
+  'Enduring' |
+  'Substituting'
 
 /**
  * Represents a status effect or condition in battle.

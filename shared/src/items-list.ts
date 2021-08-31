@@ -1561,7 +1561,9 @@ const ITEMS_TMS: ItemList = {
   [TX('tm', 'Sand Tomb')]: genTm(96, 'Sand Tomb', {
     buy: 0, sell: 15,
   }),
-  // TODO TM-097
+  [TX('tm', 'Surf')]: genTm(97, 'Surf', {
+    buy: 20, sell: 10,
+  }),
   [TX('tm', 'Secret Sword')]: genTm(98, 'Secret Sword', {
     buy: 0, sell: 15,
     functional: true,
@@ -1754,36 +1756,24 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Fake Out')]: genTr(57, 'Fake Out', {
     buy: 10, sell: 5,
   }),
-  // [TX('tr', 'Attract')]: {
-  //   label: 'TR-058 Attract',
-  //   category: 'trs',
-  //   buy: 0, sell: 5,
-  //   battle: true, daycare: false,
-  // },
-  // [TX('tr', 'Captivate')]: {
-  //   label: 'TR-059 Captivate',
-  //   category: 'trs',
-  //   buy: 0, sell: 5,
-  //   battle: true, daycare: false,
-  // },
-  // [TX('tr', 'Substitute')]: {
-  //   label: 'TR-060 Substitute',
-  //   category: 'trs',
-  //   buy: 0, sell: 5,
-  //   battle: true, daycare: false,
-  // },
+  [TX('tr', 'Attract')]: genTr(58, 'Attract', {
+    buy: 12, sell: 6,
+  }),
+  [TX('tr', 'Captivate')]: genTr(59, 'Captivate', {
+    buy: 12, sell: 6,
+  }),
+  [TX('tr', 'Substitute')]: genTr(60, 'Substitute', {
+    buy: 0, sell: 6,
+  }),
   [TX('tr', 'Leech Seed')]: genTr(61, 'Leech Seed', {
     buy: 0, sell: 5,
   }),
   [TX('tr', 'Hone Claws')]: genTr(62, 'Hone Claws', {
     buy: 0, sell: 5,
   }),
-  // [TX('tr', 'Wide Guard')]: {
-  //   label: 'TR-063 Wide Guard',
-  //   category: 'trs',
-  //   buy: 0, sell: 5,
-  //   battle: true, daycare: false,
-  // },
+  [TX('tr', 'Wide Guard')]: genTr(63, 'Wide Guard', {
+    buy: 0, sell: 5,
+  }),
   [TX('tr', 'Quick Guard')]: genTr(64, 'Quick Guard', {
     buy: 0, sell: 5,
   }),
@@ -1823,19 +1813,13 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Telekinesis')]: genTr(76, 'Telekinesis', {
     buy: 0, sell: 5,
   }),
-  // [TX('tr', 'Imprison')]: {
-  //   label: 'TR-077 Imprison',
-  //   category: 'trs',
-  //   buy: 0, sell: 5,
-  //   battle: true, daycare: false,
-  // },
-  // [TX('tr', 'Endure')]: {
-  //   label: 'TR-078 Endure',
-  //   category: 'trs',
-  //   buy: 0, sell: 5,
-  //   battle: true, daycare: false,
-  // },
-  [TX('tr', 'Mist')]: genTr(79, 'Mist', {
+  [TX('tr', 'Endure')]: genTr(77, 'Endure', {
+    buy: 10, sell: 5,
+  }),
+  [TX('tr', 'Mist')]: genTr(78, 'Mist', {
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Imprison')]: genTr(79, 'Imprison', {
     buy: 0, sell: 5,
   }),
 }

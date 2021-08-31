@@ -1,5 +1,5 @@
 import test from 'ava'
-import { EvolutionEntry, EvolutionEntryFunction, ItemAvailability, useItem, getPokemonLevel } from '../items-availablity'
+import { EvolutionEntry, EvolutionEntryFunction, ItemAvailability, useItem, getPokemonLevel, getVariantForMove, getEligiblePokemonForMove } from '../items-availablity'
 import * as P from '../type-pokemon'
 import * as Pkmn from '../pokemon'
 import { Globe } from '../locations-list'
@@ -422,4 +422,19 @@ test('getPokemonLevel', t => {
   const twenty = getPokemonLevel(50)
   t.false(twenty.includes(Pokemon(P.Combee, {})))
   t.true(twenty.includes(Pokemon(P.Combee, {gender: 'female'})))
+})
+
+test('getEligiblePokemonForMove', t => {
+  const filterOutrage = getEligiblePokemonForMove('Outrage', false)
+  t.true(filterOutrage.filter.includes('potw-001'))
+  t.false(filterOutrage.filter.includes('potw-129'))
+})
+
+test('getVariantForMove', t => {
+  t.is(getVariantForMove(P.Bulbasaur, 'Mud-Slap'), 1)
+  t.is(getVariantForMove(P.Bulbasaur, 'Growth'), 2)
+  t.is(getVariantForMove(P.Bulbasaur, 'Outrage'), 3)
+  t.is(getVariantForMove(P.Bulbasaur, 'Flamethrower'), undefined)
+  t.is(getVariantForMove(P.Bulbasaur, 'Flamethrower'), undefined)
+  t.is(getVariantForMove(P.Butterfree, 'Confusion'), undefined)
 })

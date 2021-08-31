@@ -19,7 +19,7 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Iron Tail' | 'Lava Plume' | 'Leaf Blade' | 'Lick' | 'Luster Purge' |
     'Magical Leaf' | 'Magnitude' | 'Megahorn' | 'Mega Drain' | 'Meteor Mash' |
     'Metronome' | 'Mimic' | 'Mist Ball' | 'Mirror Coat' | 'Moonblast' |
-    'Mud-Slap' | 'Needle Arm' | 'Noop' | 'Octazooka' | 'Outrage' | 'Overheat' |
+    'Mud-Slap' | 'Needle Arm' | 'Octazooka' | 'Outrage' | 'Overheat' |
     'Peck' | 'Petal Blizzard' | 'Petal Dance' | 'Pin Missile' |
     'Play Rough' | 'Pluck' | 'Poison Fang' | 'Poison Jab' | 'Poison Sting' |
     'Poison Tail' | 'Pound' | 'Powder Snow' | 'Power Whip' | 'Present' |
@@ -71,7 +71,7 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Soak' | 'Flame Charge' | 'Low Sweep' | 'Chip Away' |
     'Clear Smog' | 'Stored Power' | 'Quick Guard' | /* 'Heal Pulse' | */ 'Sky Drop' |
     'Shift Gear' | 'Incinerate' |  'Reflect Type' | 'Conversion' | 'Conversion2' |
-    /* 'Substitute' | */ 'Sand Tomb' | 'Fire Spin' | 'Whirlpool' | 'Wrap' |
+    'Substitute' | 'Sand Tomb' | 'Fire Spin' | 'Whirlpool' | 'Wrap' |
     'Final Gambit' | 'Bestow' | 'Water Pledge' | 'Grass Pledge' | 'Fire Pledge' |
     'Frost Breath' | 'Work Up' | 'Wild Charge' |  'Dual Chop' | 'Horn Leech' |
     'Sacred Sword' | 'Razor Shell' | 'Leaf Tornado' | 'Steamroller' |
@@ -83,7 +83,9 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Karate Chop' | 'Fury Attack' | 'Sweet Kiss' | 'Gravity' | 'Leech Seed' |
     'Supersonic' | 'Sleep Powder' | 'Stun Spore' | 'Mirror Shot' | 'Acid Armor' |
     'Horn Drill' | 'Sheer Cold' | 'Guillotine' | 'Fissure' |
-    'Poison Gas' | 'Charge' | 'Magnet Rise' |
+    'Poison Gas' | 'Charge' | 'Magnet Rise' | 'Attract' | 'Captivate' | 'Wide Guard' |
+    'Endure' | 'Imprison' |
     /* 'Milk Drink' | 'Recover' | 'Refresh' | 'Synthesis' | 'Shore Up' | 'Slack Off' |
     'Purify' | 'Rest' | 'Roost' | 'Softboiled' | 'Moonlight' | 'Morning Sun' | */
-    'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield'
+    'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield' |
+    'Noop' | 'NoopAoeSelf'
