@@ -1687,7 +1687,7 @@ export const Inventory: Inventory = {
     onTurnEnd: nop,
     onTargetMove: nop,
   },
-  psychic: {
+  psychicgem: {
     name: 'Psychic Gem',
     onBattleStart: nop,
     onCasterMove: gem('Psychic'),
