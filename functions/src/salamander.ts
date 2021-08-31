@@ -157,7 +157,7 @@ export class SalamanderTxn {
 
   async getAll<T>(...documentRefsOrReadOptions: (FirebaseFirestore.DocumentReference<FirebaseFirestore.DocumentData> | FirebaseFirestore.ReadOptions)[]) {
     const docs = await this.txn.getAll(...documentRefsOrReadOptions)
-    return docs.map(doc => new SalamanderSnapshot(doc))
+    return docs.map((doc: FirebaseFirestore.DocumentSnapshot<T>) => new SalamanderSnapshot(doc))
   }
 
   async set<T>(ref: FirebaseFirestore.DocumentReference, data: T): Promise<unknown> {
@@ -268,7 +268,7 @@ async function __demo() {
   })
   await ref.update<DemoInterface>({})
 
-  const search = await users.where('field', '==', 'query').get()
+  const search = await users.where('field', '==', 'query').get<DemoInterface>()
   const first = new SalamanderQuery<DemoInterface>(search.docs[0])
   console.log(first.data().required)
 }

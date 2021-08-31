@@ -57,7 +57,7 @@ test('Test INVALID for single-element arrays', t => {
 })
 
 test('Test unpopulated data', t => {
-  const undefinedFather = compatibleEggGroup('Bug', undefined)
+  const undefinedFather = compatibleEggGroup('Bug', 'Undiscovered')
   t.is(undefinedFather, 'INVALID')
 })
 
@@ -134,10 +134,10 @@ test('generateEgg', t => {
 
 test('Happiny through Incense', t => {
   const speciesId = P.Blissey
-  const randomItem = daycareItems.charcoal(speciesId)
+  const randomItem = daycareItems.charcoal!(speciesId)
   t.is(randomItem.speciesId, undefined) // No special effect
 
-  const incense = daycareItems.luckincense(speciesId)
+  const incense = daycareItems.luckincense!(speciesId)
   t.is(incense.speciesId, P.Happiny)
 
   const babyBadge = generateEgg(P.Chansey, P.Chansey, 'MOTHER-LIKE', incense)

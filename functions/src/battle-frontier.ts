@@ -307,164 +307,12 @@ const validPokemon = BATTLE_TIERS.Traditional
 exports.battle_box = functions.https.onCall(async (data, context) => {
   throw new functions.https.HttpsError('failed-precondition',
     'The Battle Box has been closed and taped up.')
-  const userId = context.auth.uid;
-  const {species} = data
-  if (!Badgex.Badge.containsSpecies(validPokemon, species)) {
-    throw new functions.https.HttpsError('failed-precondition', `${species} is not allowed to compete.`)
-  }
-  // Check the last time for the player
-  const cooldown = 60 * 60 // 1 Hour
-  const userLastSnapshot = await db.collection('battleBox')
-      .where('userId', '==', userId)
-      .orderBy('timestamp', 'desc')
-      .limit(1)
-      .get()
-  if (userLastSnapshot.docs && userLastSnapshot.docs[0]) {
-    const userLastTimestamp = userLastSnapshot.docs[0].data().timestamp.seconds
-    const timeDiff = new Date().getTime()/1000 - userLastTimestamp
-    const minutes = Math.ceil((cooldown - timeDiff) / 60) // Seconds -> minutes
-    if (timeDiff < cooldown) {
-      throw new functions.https.HttpsError('failed-precondition', 
-        `You've been playing too much. Try again later: ${minutes} minutes difference.`)
-    }
-  }
-
-  const userDoc = await db.collection('users').doc(userId).get()
-  let {battleBoxRecord, items, currentBadges} = userDoc.data()
-  if (!currentBadges.includes(species)) {
-    throw new functions.https.HttpsError('not-found', 'You do not have that Pokemon.')
-  }
-
-  // Grab the last player's Pokemon to use as your opponent
-  const querySnapshot = await db.collection('battleBox')
-    .orderBy('timestamp', 'desc')
-    .limit(1)
-    .get()
-  const lastMatch = querySnapshot.docs[0]
-  const opponent = lastMatch.data().species
-
-  const speciesPkmn = Pkmn.get(species)
-  const opponentPkmn = Pkmn.get(opponent)
-
-  if (speciesPkmn.move === 'Transform' && opponentPkmn.move === 'Transform') {
-    // The move fails!
-    speciesPkmn.move = 'Struggle'
-    opponentPkmn.move = 'Struggle'
-  } else if (speciesPkmn.move === 'Transform') {
-    // Transform
-    speciesPkmn.type1 = opponentPkmn.type1
-    speciesPkmn.type2 = opponentPkmn.type2
-    speciesPkmn.hp = opponentPkmn.hp
-    speciesPkmn.attack = opponentPkmn.attack
-    speciesPkmn.defense = opponentPkmn.defense
-    speciesPkmn.spAttack = opponentPkmn.spAttack
-    speciesPkmn.spDefense = opponentPkmn.spDefense
-    speciesPkmn.speed = opponentPkmn.speed
-    speciesPkmn.move = opponentPkmn.move
-  } else if (opponentPkmn.move === 'Transform') {
-    // Transform
-    opponentPkmn.type1 = speciesPkmn.type1
-    opponentPkmn.type2 = speciesPkmn.type2
-    opponentPkmn.hp = speciesPkmn.hp
-    opponentPkmn.attack = speciesPkmn.attack
-    opponentPkmn.defense = speciesPkmn.defense
-    opponentPkmn.spAttack = speciesPkmn.spAttack
-    opponentPkmn.spDefense = speciesPkmn.spDefense
-    opponentPkmn.speed = speciesPkmn.speed
-    opponentPkmn.move = speciesPkmn.move
-  }
-
-  const match = matchup(speciesPkmn, opponentPkmn)
-
-  if (!battleBoxRecord) {
-    // Need to generate this value first
-    battleBoxRecord = [0, 0, 0, 0]
-    const userBattleBoxRecord = await db.collection('battleBox')
-      .where('userId', '==', userId)
-      .get()
-    for (const battle of userBattleBoxRecord.docs) {
-      const data = battle.data()
-      battleBoxRecord[data.result]++
-    }
-  }
-  battleBoxRecord[match.matchResult]++
-
-  // Create a new match DB entry
-  const battleBoxEntry: BattleBoxEntry = {
-    userId,
-    timestamp: FieldValue.serverTimestamp(),
-    species,
-    opponent,
-    result: match.matchResult
-  }
-  const battleBoxRef = await db.collection('battleBox').add(battleBoxEntry)
-
-  let prize
-  if (match.matchResult === RESULT_PLAYER_VICTORY) {
-    // Award a prize to the user based on their total win count
-    const userWins = battleBoxRecord[1]
-
-    if (userWins < BATTLE_BOX_PRIZES.TIER_A) {
-      prize = Utils.randomItem(BATTLE_BOX_PRIZES.a)
-    } else if (userWins < BATTLE_BOX_PRIZES.TIER_B) {
-      prize = Utils.randomItem(BATTLE_BOX_PRIZES.b)
-    } else if (userWins < BATTLE_BOX_PRIZES.TIER_C) {
-      prize = Utils.randomItem(BATTLE_BOX_PRIZES.c)
-    } else if (userWins < BATTLE_BOX_PRIZES.TIER_D) {
-      prize = Utils.randomItem(BATTLE_BOX_PRIZES.d)
-    } else if (userWins < BATTLE_BOX_PRIZES.TIER_E) {
-      prize = Utils.randomItem(BATTLE_BOX_PRIZES.e)
-    } else if (userWins < BATTLE_BOX_PRIZES.TIER_F) {
-      prize = Utils.randomItem(BATTLE_BOX_PRIZES.f)
-    } else if (userWins < BATTLE_BOX_PRIZES.TIER_G) {
-      prize = Utils.randomItem(BATTLE_BOX_PRIZES.g)
-    } else if (userWins >= BATTLE_BOX_PRIZES.TIER_G) {
-      prize = Utils.randomItem(BATTLE_BOX_PRIZES.h)
-    }
-    if (items[prize]) {
-      items[prize]++
-    } else {
-      items[prize] = 1
-    }
-  }
-  await db.collection('users').doc(userId).update({ battleBoxRecord, items })
-
-  // As a temporary measure, invalidate the adventureLog
-  try {
-    battleBoxEntry['docId'] = battleBoxRef.id
-    // FieldValue.serverTimestamp() cannot be used inside of an array.
-    battleBoxEntry['timestamp'] = new Date().getTime()
-    console.log('Add to adventure log for', userId, battleBoxEntry)
-    await db.collection('users').doc(userId).collection('adventureLog').doc('battleBox').update({
-      upToDate: true,
-      docs: FieldValue.arrayUnion(battleBoxEntry)
-    })
-  } catch (e) {
-    console.warn('Battle frontier - User does not have an adventure log', e)
-  }
-
-  // Present value & log to user
-  const record = (() => {
-    if (battleBoxRecord) {
-      return `Your record: ` +
-        `${battleBoxRecord[1]}-${battleBoxRecord[2]}-${battleBoxRecord[3]}`
-    } else {
-      return 'No records set'
-    }
-  })()
-  return {
-    match,
-    species,
-    opponent,
-    prize,
-    record
-  }
 })
 
 exports.battle_box_history = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid;
+  const userId = context.auth!.uid;
   const userSnapshot = await db.collection('users').doc(userId).get()
-  const {battleBoxRecord} = userSnapshot.data()
+  const {battleBoxRecord} = userSnapshot.data()!
 
   const battleBoxHistory = await A.readBattleBox(userId, {limit: 1})
 
@@ -535,7 +383,7 @@ exports.battle_box_history = functions.https.onCall(async (data, context) => {
 exports.battle_box_leaderboard = functions.https.onRequest(async (_, response) => {
   Utils.middleware(response)
   const leaderboards = await db.collection('battleBox').doc('record').get()
-  const {topPokemon, topWins, topWinsWeekly, topRatio} = leaderboards.data()
+  const {topPokemon, topWins, topWinsWeekly, topRatio} = leaderboards.data()!
   response.status(200).send({
     topPokemon,
     topWins,
@@ -556,13 +404,13 @@ exports.battle_box_caterpie = functions.runWith(battleBoxCaterpieRuntime)
   const dbx = admin.firestore()
   const allUsers = await dbx.collection('users').get()
   console.log('Analyzing', allUsers.docs.length, 'entries')
-  const userPromises = []
+  const userPromises: any[] = []
   for (const user of allUsers.docs) {
     const promise = (async () => {
       const history = await user.ref.collection('adventureLog').doc('battleBox').get()
       let comboCount = 0
       let maxCount = 0
-      for (const battle of history.data().docs) {
+      for (const battle of history.data()!.docs) {
         if (Badgex.Badge.toBadge(battle.species).id === 10) { // Caterpie
           comboCount++
           if (comboCount > maxCount) {
@@ -628,7 +476,7 @@ exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onR
     .map(entry => entry[0])
 
   for (let i = 0; i < topPokemon.length; i++) {
-    const {species} = Pkmn.get(topPokemon[i])
+    const {species} = Pkmn.get(topPokemon[i])!
     topPokemon[i] = species
   }
 
@@ -642,7 +490,7 @@ exports.battle_box_leaderboard_cron = functions.pubsub.schedule('0 0 * * 3').onR
 
   for (let i = 0; i < topWinsWeekly.length; i++) {
     const doc = await db.collection('users').doc(topWinsWeekly[i].uid).get()
-    topWinsWeekly[i]['ldap'] = doc.data().ldap
+    topWinsWeekly[i]['ldap'] = doc.data()!.ldap
   }
 
   // Save this step

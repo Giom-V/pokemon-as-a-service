@@ -8,9 +8,9 @@ import { BadgeId } from '../pokemon/types'
 import { Badge, Pokemon } from '../badge2'
 
 test('Eevee hours', t => {
-  const friendship = ItemAvailability.kelpsy
+  const friendship = ItemAvailability.kelpsy!
   const eevee = P.Eevee
-  const eeveeData = Pkmn.get(eevee)
+  const eeveeData = Pkmn.get(eevee)!
   const evolution = friendship.pokemon[eevee] as EvolutionEntryFunction
   t.is(evolution(6, eeveeData).badge, P.Umbreon)
   t.is(evolution(7, eeveeData).badge, P.Espeon)
@@ -20,9 +20,9 @@ test('Eevee hours', t => {
 })
 
 test('Chingling hours', t => {
-  const friendship = ItemAvailability.kelpsy
+  const friendship = ItemAvailability.kelpsy!
   const chingling = P.Chingling
-  const chinglingData = Pkmn.get(chingling)
+  const chinglingData = Pkmn.get(chingling)!
   const evolution = friendship.pokemon[chingling] as EvolutionEntryFunction
   t.is(evolution(6, chinglingData).badge, P.Chimecho)
   t.is(evolution(7, chinglingData).badge, P.Chingling)
@@ -32,7 +32,7 @@ test('Chingling hours', t => {
 })
 
 test('Gligar and razor fang', t => {
-  const razorfang = ItemAvailability.razorfang
+  const razorfang = ItemAvailability.razorfang!
   const gligar = P.Gligar
   const evolution = razorfang.pokemon[gligar] as EvolutionEntry
   t.is(evolution.badge, P.Gliscor)
@@ -151,6 +151,7 @@ test('Basic evolutions', t => {
     Pokemon(P.Snorunt, {gender: 'female'}),
     Pokemon(P.Bidoof, {gender: 'female'}),
     P.Cherubi,
+    Pokemon(P.Kirlia, {gender: 'male'}),
   ]
   const hours = 1
   const location = Globe['US-MTV']
@@ -205,6 +206,16 @@ test('Basic evolutions', t => {
   })
   const cherrim = new Badge(unformedCherubiToFormedCherrim.output)
   t.true(['overcast', 'sunshine'].includes(cherrim.form))
+
+  t.deepEqual(useItem({
+    target: Pokemon(P.Kirlia, {gender: 'male'}),
+    item: 'dawnstone',
+    location, currentBadges, hours, items,
+  }), {
+    consumedItem: true,
+    index: 6,
+    output: Pokemon(P.Gallade, {gender: 'male'}),
+  })
 })
 
 test('Form shifts', t => {
@@ -317,7 +328,8 @@ test('Burmy evolution', t => {
     P.Burmy_Sandy_Female,
     P.Burmy_Trash_Female,
     P.Burmy,
-    Pokemon(P.Burmy, {gender: 'male', form: 'plant'})
+    Pokemon(P.Burmy, {gender: 'male', form: 'plant'}),
+    Pokemon(P.Burmy, {gender: 'male', form: 'plant', var: 1}),
   ]
   const hours = 1
   const location = Globe['US-MTV']
@@ -363,6 +375,16 @@ test('Burmy evolution', t => {
     consumedItem: true,
     index: 5,
     output: Pokemon(P.Mothim, {gender:'male'}),
+  })
+
+  t.deepEqual(useItem({
+    target: Pokemon(P.Burmy, {gender: 'male', form: 'plant', var: 1}),
+    item: 'expcandym',
+    hours, location, currentBadges, items,
+  }), {
+    consumedItem: true,
+    index: 6,
+    output: Pokemon(P.Mothim, {gender:'male', var: 1}),
   })
 })
 

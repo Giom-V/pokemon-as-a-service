@@ -45,7 +45,7 @@ test('Globe Timezones', t => {
 test('Weather percentage makes sense', t => {
   const lteHundred = (weather: {[weather in WeatherType]?: number}) => {
     const percentages = Object.values(weather)
-    const sum = percentages.reduce((acc, curr) => acc + curr)
+    const sum = percentages.reduce((acc, curr) => acc! + curr!)!
     return sum <= 1
   }
   const locations = Object.values(Globe)

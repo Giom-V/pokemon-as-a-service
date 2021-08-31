@@ -4,34 +4,35 @@ import { ItemId } from './shared/type-item';
 
 const db = admin.firestore();
 
-export const GROUP_BADGE_ID = 153
+export const GROUP_BADGE_ID = 157
 
 export const MAIL_BADGES = {
-  'potw-152': 'Chikorita',
-  'potw-153': 'Bayleef',
+  'potw-155': 'Cyndaquil',
+  'potw-156': 'Quilava',
+  'potw-157': 'Typhlosion',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Chip Away',
-  tr: 'tr-Hone Claws',
+  tm: 'tm-Electroweb',
+  tr: 'tr-Work Up',
 }
 
-let _sudowoodoArray = []
+let _sudowoodoArray: string[] = []
 export const sudowoodoArray = () => {
   return _sudowoodoArray
 }
 
-let _kecleonArray = []
+let _kecleonArray: string[] = []
 export const kecleonArray = () => {
   return _kecleonArray
 }
 
-let _haircutBrosArray = []
+let _haircutBrosArray: string[] = []
 export const haircutBrosArray = () => {
   return _haircutBrosArray
 }
 
-let _radioQuizHiddenIds = []
+let _radioQuizHiddenIds: string[] = []
 export const radioQuizHiddenIds = () => {
   return _radioQuizHiddenIds
 }

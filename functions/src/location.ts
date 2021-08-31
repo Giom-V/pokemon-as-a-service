@@ -63,7 +63,7 @@ export const getLocation = async (locId: string): Promise<Location> => {
     const locationDoc = await db.collection('locations').doc(locId).get()
     const location = locationDoc.data() as Location
     locationCache.forecasts[locId] = {
-      forecast: location.forecast,
+      forecast: location.forecast!,
       feebas: location.feebas,
       registeel: location.registeel,
       regirock: location.regirock,
@@ -84,7 +84,7 @@ export const getLocation = async (locId: string): Promise<Location> => {
   const locationDoc = await db.collection('locations').doc(locId).get()
   const location = locationDoc.data() as Location
   locationCache.forecasts[locId] = {
-    forecast: location.forecast,
+    forecast: location.forecast!,
     feebas: location.feebas,
     registeel: location.registeel,
     regirock: location.regirock,
@@ -98,7 +98,7 @@ export const getLocation = async (locId: string): Promise<Location> => {
 
 export const getForecast = async (locId: string): Promise<WeatherType> => {
   const location = await getLocation(locId)
-  return location.forecast
+  return location.forecast!
 }
 
 const genForecast = (stats: {[weather: string]: number}): WeatherType => {
@@ -125,9 +125,9 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   const locationDocPromises: Promise<any>[] = []
   const locationMap = {}
 
-  const thunderstormLocations = []
-  const sandstormLocations = []
-  const snowLocations = []
+  const thunderstormLocations: string[] = []
+  const sandstormLocations: string[] = []
+  const snowLocations: string[] = []
 
   console.log(`Process ${locations.length} weathers`)
   // For each weather, compute its forecast
@@ -191,12 +191,12 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
 })
 
 export const location_list = functions.https.onCall(async (_, context) => {
-  if (!context.auth.uid) {
+  if (!context.auth!.uid) {
     throw new functions.https.HttpsError('not-found', 'Not found')
   }
 
   const forecasts = await db.collection('locations').doc('_forecasts').get()
-  const data = forecasts.data()
+  const data = forecasts.data()!
   const keys = Object.keys(data).sort()
   const locations = {}
   keys.forEach(key => {

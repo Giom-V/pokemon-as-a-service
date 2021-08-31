@@ -62,6 +62,11 @@ export const ARCEUS = 'VOIDEGG'
 export const COBALION = 'ATHOS'
 export const TERRAKION = 'PORTHOS'
 export const VIRIZION = 'ARAMIS'
+export const LANDORUS = 'DJINN'
+export const VICTINI = 'VDAY'
+export const RESHIRAM = 'TRUTH'
+export const ZEKROM = 'IDEALS'
+export const KYUREM = 'DRAGONSHELL'
 
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 
@@ -100,17 +105,17 @@ export function requirePokemon(badge: BadgeId | BadgeId[]) {
 
 export function requireType(type: Type, count: number) {
   return (req: Requirements) => req.currentBadges.filter(p => {
-    const db = get(p)
+    const db = get(p)!
     return db.type1 === type || db.type2 === type
   }).length >= count
 }
 
-export function requireItem(item: ItemId | ItemId[]) {
+export function requireItem(item: ItemId | ItemId[]): (req: Requirements) => boolean {
   if (Array.isArray(item)) {
     return (req: Requirements) =>
-      item.filter(i => req.items[i] && req.items[i] > 0).length === item.length
+      item.filter(i => req.items[i] !== undefined && req.items[i]! > 0).length === item.length
   }
-  return (req: Requirements) => req.items[item] && req.items[item] > 0
+  return (req: Requirements) => req.items[item] !== undefined && req.items[item]! > 0
 }
 
 export const Squirtbottle: LegendaryQuest = {
@@ -343,7 +348,7 @@ export const captureRegice: LegendaryQuest = {
   hints: [
     ...commonRegi,
     {
-      completed: (r) => r.location.forecast === 'Snow' && r.location.regice,
+      completed: (r) => r.location.forecast === 'Snow' && r.location.regice === true,
       msg: 'You must find the hidden temple in a location where the snow quietly falls.'
     }, {
       completed: async (r) => new Promise((res, rej) => {
@@ -365,7 +370,7 @@ export const captureRegirock: LegendaryQuest = {
       msg: 'Artifacts from the ancient wall hold an inscription: Be sure to use your strength.'
     },
     {
-      completed: (r) => r.location.forecast === 'Sandstorm' && r.location.regirock,
+      completed: (r) => r.location.forecast === 'Sandstorm' && r.location.regirock === true,
       msg: 'You must find the hidden temple in a location where the sand blows past.'
     }
   ]
@@ -379,7 +384,7 @@ export const captureRegisteel: LegendaryQuest = {
       msg: 'An inscription is on the wall: The sky will one day clear, then you can aim to the sky.'
     },
     {
-      completed: (r) => r.location.forecast === 'Thunderstorm' && r.location.registeel,
+      completed: (r) => r.location.forecast === 'Thunderstorm' && r.location.registeel === true,
       msg: 'You must find the hidden temple in a location where the sky cracks and flashes.'
     }
   ]
@@ -614,7 +619,7 @@ export const captureSpiritomb: LegendaryQuest = {
     completed: (r) => r.currentBadges.length >= 108,
     msg: 'An eerie voice seeks 108 souls.'
   }, {
-    completed: (r) => Object.values(r.items).reduce((prev, curr) => prev + (curr || 0)) >= 108,
+    completed: (r) => Object.values(r.items).reduce((prev, curr) => prev! + (curr || 0))! >= 108,
     msg: 'An eerie voice seeks 108 things.'
   }, {
     completed: (r) => r.battleStadiumRecord[1] >= 108,
@@ -1054,5 +1059,281 @@ export const captureVirizion: LegendaryQuest = {
   }, {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
     msg: 'Professor Juniper will not let you challenge the adversary without her approval.'
+  }]
+}
+
+export const captureLandorus: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.location.forecast === 'Windy',
+    msg: 'A strong wind is brewing.'
+  }, /* {
+    // TODO: Make sure bird gets gendered
+    completed: requirePokemon([Pokemon(P.Unfezant, {gender: 'male'}), Pokemon(P.Unfezant, {gender: 'female'})]),
+    msg: 'The male of this bird Pokémon has colorful plumes to attract its counterpart.'
+  }, */ {
+    completed: requirePokemon([P.Excadrill, P.Seismitoad, P.Krookodile, P.Stunfisk, P.Golurk]),
+    msg: 'It has been said that "The Guardian of the Fields" has a deep connection to the land. Professor Juniper wants you to catch Pokémon tied to the ground.'
+  }, {
+    completed: requireItem(['tm-Sky Drop', 'tm-Bulldoze']),
+    msg: 'Gym Leaders Skyla and Clay may be able to help by sharing their expertise with Pokémon.'
+  }, {
+    completed: requirePokemon([P.Whimsicott, P.Lilligant]),
+    msg: 'Some Pokémon grow stronger when connected to the Sun.'
+  }, {
+    completed: requirePokemon(P.Eelektross),
+    msg: 'Plants get nourishment during strong storms. Some Pokémon grow stronger too.'
+  }, {
+    completed: requirePokemon([P.Swoobat, P.Leavanny]),
+    msg: 'Regardless of how, all Pokémon need friendship.'
+  }]
+}
+
+export const captureVictini: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.battleStadiumRecord[1] >= 151,
+    msg: 'Demonstrate Victory many times amongst your peers.'
+  }, {
+    completed: (r) => r.raidRecord[1] >= 151,
+    msg: 'Demonstrate Victory many times amongst nature.'
+  }, {
+    completed: requireType('Psychic', 151),
+    msg: 'Victory requires a calm mind, necessitating experience with Psychic-type Pokémon.'
+  }, {
+    completed: requireType('Fire', 151),
+    msg: 'Victory requires a fiery spirit, necessitating experience with Fire-type Pokémon.'
+  }, {
+    completed: requirePokemon([P.Darmanitan, P.Darmanitan_Zen]),
+    msg: 'A winner needs to have a mix of fiery spirit and moments of zen.'
+  }, {
+    completed: (r) => false,
+    msg: 'Whether in the sea or sky, there have been records of victories since ancient times.'
+  }]
+}
+
+export const captureReshiram: LegendaryQuest = {
+  hints: [{
+    completed: requireItem('lightstone'),
+    msg: 'There is a dragon hidden in a bright stone.'
+  }, {
+    completed: requirePokemon(Pokemon(P.Basculin, {form: 'redstripe'})),
+    msg: 'This Pokémon has a red stripe similar to the red accents of the dragon.'
+  }, {
+    completed: requirePokemon(P.Whimsicott),
+    msg: `This Pokémon's white fluff reminds you of the white sheen of the dragon.`
+  }, {
+    completed: requirePokemon(P.Gothitelle),
+    msg: `This Pokémon's gothic mood reminds you of the dragon's demeanor.`
+  }, {
+    completed: requirePokemon(P.Mandibuzz),
+    msg: `This Pokémon's large bone reminds you of the dragon's hard, white scales.`
+  }, {
+    completed: requirePokemon(P.Tornadus),
+    msg: `This Pokémon blows strong funnels of wind on warm days, much like the dragon.`
+  }, {
+    completed: requirePokemon(P.Hydreigon),
+    msg: `This Pokemon has three heads, which is a lot. It is smaller than the dragon, but shares similarities too.`
+  }, {
+    completed: requireItem(['tm-Sludge Wave', 'tm-Steamroller', 'tm-Bulldoze', 'tm-Frost Breath']),
+    msg: `Gym Leaders will help you investigate the dragon's rebirth. You see Roxie, Burgh, Clay, and Brycen standing by.`
+  }]
+}
+
+export const captureZekrom: LegendaryQuest = {
+  hints: [{
+    completed: requireItem('darkstone'),
+    msg: 'There is a dragon hidden in a dark stone.'
+  }, {
+    completed: requirePokemon(Pokemon(P.Basculin, {form: 'bluestripe'})),
+    msg: 'This Pokémon has a blue stripe similar to the blue accents of the dragon.'
+  }, {
+    completed: requirePokemon(P.Lilligant),
+    msg: `This Pokémon's colorful flower constrasts with the black sheen of the dragon.`
+  }, {
+    completed: requirePokemon(P.Reuniclus),
+    msg: `This Pokémon's amorphus body has large hands much like dragon's own.`
+  }, {
+    completed: requirePokemon(P.Braviary),
+    msg: `Few Pokémon can handle flying in the dragon's strong storms, but this one can.`
+  }, {
+    completed: requirePokemon(P.Thundurus),
+    msg: `This Pokémon blows strong gusts of wind, with thunderous power matching the dragon.`
+  }, {
+    completed: requirePokemon(P.Haxorus),
+    msg: `This Pokémon has strong tusks, but not strong enough to penetrate the dragon's black scales.`
+  }, {
+    completed: requireItem(['tm-Chip Away', 'tm-Electroweb', 'tm-Sky Drop', 'tm-Dual Chop']),
+    msg: `Gym Leaders will help you investigate the dragon's rebirth. You see Lenora, Elesa, Skyla, and Iris standing by.`
+  }]
+}
+
+export const captureKyurem: LegendaryQuest = {
+  hints: [{
+    completed: (r) => false,
+    msg: `There was once a single ultimate dragon but split apart. You will need to first capture a part of that dragon.`
+  }, {
+    completed: requirePokemon(P.Chandelure),
+    msg: 'You meet Shauntal. She has a spooky Chandelure.'
+  }, {
+    completed: requirePokemon(P.Bisharp),
+    msg: 'You meet Grimsley. He has a disciplined Bisharp.'
+  }, {
+    completed: requirePokemon(P.Gothitelle),
+    msg: 'You meet Caitlin. She has a decisive Gothitelle.'
+  }, {
+    // completed: requirePokemon(P.Meinshao)
+    completed: (r) => false,
+    msg: 'You meet Marshal. He has a strong Meinshao.'
+  }, {
+    // completed: requirePokemon(P.Volcarona)
+    completed: (r) => false,
+    msg: 'You meet the champion, Alder. He has a Volacrona that emits a brilliant light.'
+  }]
+}
+
+export const captureKyuremBlack: LegendaryQuest = {
+  hints: [{
+    // completed: requirePokemon([P.Haxorus, P.Druddigon, P.Hydreigon, P.Kyurem]),
+    completed: (r) => false,
+    msg: 'Colress is researching Dragon-type Pokémon from the Unova region.'
+  }, {
+    completed: requirePokemon([
+      P.Zebstrika, P.Emolga, P.Galvantula, P.Eelektross, P.Stunfisk,
+      P.Ampharos, P.Electivire, P.Jolteon,
+    ]),
+    msg: 'Colress thinks there is a connection between Electric-type Pokémon and the ultimate dragon. He will need Electric-type Pokémon from Unova and beyond.'
+  }, {
+    // completed: requirePokemon([P.Kyurem, P.Zekrom]),
+    completed: (r) => false,
+    msg: 'Colress has a device that can splice the DNA together between two Pokémon.'
+  }]
+}
+
+export const captureKyuremWhite: LegendaryQuest = {
+  hints: [{
+    // completed: requirePokemon([P.Haxorus, P.Druddigon, P.Hydreigon, P.Kyurem]),
+    completed: (r) => false,
+    msg: 'Colress is researching Dragon-type Pokémon from the Unova region.'
+  }, {
+    completed: requirePokemon([
+      P.Emboar, P.Simisear, P.Darmanitan, P.Chandelure,/* P.Volcarona, */ P.Heatmor,
+      P.Arcanine, P.Magmortar, P.Flareon, P.Camerupt, P.Ninetales,
+    ]),
+    msg: 'Colress thinks there is a connection between Fire-type Pokémon and the ultimate dragon. He will need Fire-type Pokémon from Unova and beyond.'
+  }, {
+    // completed: requirePokemon([P.Kyurem, P.Resihram]),
+    completed: (r) => false,
+    msg: 'Colress has a device that can splice the DNA together between two Pokémon.'
+  }]
+}
+
+export const captureKeldeo: LegendaryQuest = {
+  hints: [{
+    completed: requirePokemon([P.Cobalion, P.Terrakion, P.Virizion]),
+    msg: 'The Swords of Justice will lead you towards their apprentice.'
+  }, {
+    completed: requireType('Fighting', 100),
+    msg: 'Do you have enough experience with capturing Fighting-type Pokémon?'
+  }, {
+    completed: requireType('Water', 100),
+    msg: 'Their apprentice has strong Water-type attacks. You require more experience with Water-type Pokémon.'
+  }, {
+    completed: (r) => r.berryGrown >= 100,
+    msg: 'This apprentice has an attraction to sweet berries.'
+  }, {
+    completed: (r) => r.raidRecord[1] >= 151,
+    msg: 'The apprentice has a strong fighting spirit. Does it match your own?'
+  }, {
+    completed: requireItem(['healthwing', 'musclewing', 'resistwing', 'cleverwing', 'geniuswing', 'swiftwing']),
+    msg: 'The apprentice has soft fur that is similar to how soft feathers are.'
+  }]
+}
+
+export const captureMeloletta: LegendaryQuest = {
+  hints: [{
+    completed: requireItem(['tm-Snore', 'tm-Hyper Voice', 'tr-Grass Whistle', 'tr-Screech']),
+    msg: 'You hear a voice in the distance. Can your Pokémon learn ways to call back?'
+  }, {
+    completed: requirePokemon([P.Jigglypuff, P.Exploud, P.Ludicolo, P.Chatot, P.Seismitoad]),
+    msg: 'Some Pokémon may be better skilled at making noise.'
+  }, {
+    completed: requirePokemon([
+      P.Emboar, P.Throh, P.Sawk, P.Scrafty, /*P.Mienshao*/
+    ]),
+    msg: 'This may be coming from a Fighting-type Pokémon. What Fighting-type Pokémon in Unova could it be?',
+  }, {
+    completed: (r) => false,
+    msg: 'TODO Jellicent Male'
+  }, {
+    completed: requirePokemon([Pokemon(P.Sawsbuck, {form: 'spring'}), Pokemon(P.Sawsbuck, {form: 'summer'})]),
+    msg: 'The music attracts the attention of a deer Pokémon. Some are blooming flowers while others are fully green.'
+  }, {
+    completed: requirePokemon(P.Gigalith),
+    msg: 'The music is so loud it attracts a large rocky Pokémon.'
+  }, {
+    completed: (r) => false,
+    msg: 'TODO Accelgor'
+  }, {
+    completed: requirePokemon(P.Whirlipede),
+    msg: 'Gym Leader Roxie has a swift Whirlipede.'
+  },  {
+    completed: requirePokemon(P.Leavanny),
+    msg: 'Gym Leader Leavanny has an elegant Leavanny.'
+  },  {
+    completed: requirePokemon(P.Excadrill),
+    msg: 'Gym Leader Clay has a fierce Excadrill.'
+  },  {
+    completed: requirePokemon(P.Beartic),
+    msg: 'Gym Leader Brycen has a ferocious Beartic.'
+  }, {
+    completed: (r) => false,
+    msg: 'TODO Cover Legendaries'
+  }, {
+    completed: (r) => false,
+    msg: 'TODO Relic Items'
+  }]
+}
+
+export const captureGenesect: LegendaryQuest = {
+  hints: [{
+    completed: requireItem(['tm-Water Pulse', 'tm-Dark Pulse', 'tm-Hyper Beam', 'tm-Solar Beam', 'tm-Bubble Beam', 'tm-Charge Beam']),
+    msg: 'Team Plasma has been manipulating a Pokémon to use Pulse and Beam moves.'
+  }, {
+    completed: requirePokemon([P.Omastar, P.Kabutops, P.Aerodactyl, P.Cradily, P.Armaldo, P.Rampardos, P.Bastiodon, /* */]),
+    msg: 'Team Plasma resurrected this Pokémon from an ancient fossil. Catching other fossil Pokémon may help with the research.'
+  }, {
+    completed: requirePokemon([
+      P.Leavanny, P.Scolipede, P.Crustle, /* P.Accelgor, */ P.Galvantula, P.Durant, /* P.Volcarona */
+    ]),
+    msg: 'You see a burst of energy which may be coming from a Bug-type Pokémon. What Bug-type Pokémon in Unova could it be?',
+  }, {
+    completed: (r) => false,
+    msg: 'TODO Jellicent Feale'
+  }, {
+    completed: requirePokemon([Pokemon(P.Sawsbuck, {form: 'autumn'}), Pokemon(P.Sawsbuck, {form: 'winter'})]),
+    msg: 'These bursts spook deer Pokémon. One has red leaves while the other looks ready to head north.'
+  }, {
+    completed: requirePokemon(P.Conkeldurr),
+    msg: 'It would be wise to have a Pokémon which could block pulses with concrete.'
+  }, {
+    completed: (r) => false,
+    msg: 'TODO Escavalier'
+  }, {
+    completed: requirePokemon(P.Watchog),
+    msg: 'Gym Leader Lenora has a patient Watchog.'
+  }, {
+    completed: requirePokemon(P.Zebstrika),
+    msg: 'Gym Leader Elesa has a brave Zebstrika.'
+  }, {
+    completed: requirePokemon(P.Swanna),
+    msg: 'Gym Leader Skyla has a fanciful Swanna.'
+  }, {
+    completed: requirePokemon(P.Haxorus),
+    msg: 'Gym Leader Iris has a razor-sharp Haxorus.'
+  }, {
+    completed: (r) => false,
+    msg: 'TODO Cover Legendaries'
+  }, {
+    completed: (r) => false,
+    msg: 'TODO Gems'
   }]
 }

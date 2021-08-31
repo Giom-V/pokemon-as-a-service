@@ -299,7 +299,7 @@ class ItemDialog extends PolymerElement {
       label: 'Balls',
     }, {
       key: 'hold',
-      label: 'Hold Items',
+      label: 'Hold',
     }, {
       key: 'treasure',
       label: 'Treasure'

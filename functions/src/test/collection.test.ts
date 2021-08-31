@@ -28,7 +28,7 @@ const defaultValues: Users.Doc = {
 }
 
 test('Gatekeeping Sinnoh', t => {
-  const common = ENCOUNTERS['pokeball']
+  const common = ENCOUNTERS['pokeball']!
   const userDoc: Users.Doc = {
     ...defaultValues,
     currentBadges: [],
@@ -47,7 +47,7 @@ test('Gatekeeping Sinnoh', t => {
 
 
 test('Burmy-Sandy', t => {
-  const common = ENCOUNTERS['pokeball']
+  const common = ENCOUNTERS['pokeball']!
   const userDoc: Users.Doc = {
     ...defaultValues,
     currentBadges: [],
@@ -65,7 +65,7 @@ test('Burmy-Sandy', t => {
 })
 
 test('Duplicate behavior', t => {
-  const common = ENCOUNTERS['pokeball']
+  const common = ENCOUNTERS['pokeball']!
   const userDoc: Users.Doc = {
     ...defaultValues,
     currentBadges: [
@@ -137,8 +137,8 @@ test('Unova', t => {
   const location = Globe['US-BLD'] // Boulder is Mountainous
   const p = {user: userDoc as Users.Doc, location}
   // Unova
-  const darkstone = userDoc.items.darkstone > 0
-  const lightstone = userDoc.items.lightstone > 0
+  const darkstone = userDoc.items.darkstone! > 0
+  const lightstone = userDoc.items.lightstone! > 0
   const haveStone = darkstone || lightstone
 
   t.deepEqual(addIf(P.Snivy, {other: haveStone}, p), [P.Snivy, P.Snivy])

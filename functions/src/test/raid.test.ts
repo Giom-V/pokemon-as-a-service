@@ -17,10 +17,10 @@ const emptyRaid = () => {
     locationLabel,
     locationWeather,
     playerList: [],
-    timestamp: undefined,
+    timestamp: FirebaseFirestore.FieldValue.serverTimestamp(),
     rating: 1,
     state: 0,
-    timestampLastUpdated: undefined,
+    timestampLastUpdated: FirebaseFirestore.FieldValue.serverTimestamp(),
     isPublic: false,
     wishes: 0,
   }

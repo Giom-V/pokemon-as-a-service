@@ -93,13 +93,13 @@ const cacheRemove = async (tradeId: string) => {
 
 exports.gts_query = functions.https.onCall(async (data, context) => {
   console.log('gts_query requested')
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
 
   if (!userId) {
     throw new functions.https.HttpsError('not-found', 'Not found')
   }
 
-  const queryEntries = []
+  const queryEntries: any[] = []
 
   let querySnapshot
 
@@ -127,16 +127,16 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
   }) as unknown as GtsQueryEntry[]
 
   for (let i = 0; i < entries.length; i++) {
-    const data = entries[i] as GtsQueryEntry
+    const data = entries[i]! as GtsQueryEntry
     const badgeString = Badge.toSimpleString(data.speciesId)
     try {
       const noteworthy = (() => {
         if (tradeEvolutionsMap[badgeString]) {
-          if (tradeEvolutionsMap[badgeString].valid(data.heldItem as ItemId)) {
+          if (tradeEvolutionsMap[badgeString].valid(data.heldItem as ItemId, data.lookingForId as BadgeId)) {
             if (typeof tradeEvolutionsMap[badgeString].name2 === 'string') {
               return tradeEvolutionsMap[badgeString].name2
             } else {
-              return (tradeEvolutionsMap[badgeString].name2 as ItemBasedFunction)(data.heldItem)
+              return (tradeEvolutionsMap[badgeString].name2 as ItemBasedFunction)(data.heldItem as ItemId)
             }
           }
           return false
@@ -152,7 +152,7 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
         heldItem: data.heldItem,
         lookingForItem: data.lookingForItem,
         noteworthy,
-        user: userId == data.user ? userId : undefined
+        user: userId == data.user ? userId : ''
       })
     } catch (e) {
       console.error(`Error generating datum: ${data.id} ${e}`)
@@ -227,7 +227,7 @@ export async function getTradeHistory(userId, limit = 2) {
 }
 
 exports.gts_history = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   let limit = 0
   if (data) {
     limit = data.limit
@@ -240,7 +240,7 @@ exports.gts_history = functions.https.onCall(async (data, context) => {
 })
 
 exports.gts_upload = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {speciesId, heldItem, lookingForId, lookingForItem} = data
   if (!speciesId) {
     throw new functions.https.HttpsError('invalid-argument', `Pokémon requires a speciesId`)
@@ -273,7 +273,7 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
 
   const activeTradesDoc = await db.collection('gts').doc('_cache').get()
   if (activeTradesDoc.exists) {
-    const activeTrades = activeTradesDoc.data()
+    const activeTrades = activeTradesDoc.data()!
     const currUserTrades = Object.values(activeTrades).filter(trade => userId == trade.user)
     if (currUserTrades.length >= MAX_USER_TRADES) {
       console.error(`User already has ${MAX_USER_TRADES}`)
@@ -345,7 +345,7 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
 })
 
 exports.gts_trade = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {tradeId, tradeSpeciesId} = data
   console.debug(`Make trade ${tradeId} for seller ${userId}`);
   let html = ''
@@ -355,7 +355,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
   // AAAHHH
   const intermediateGts = await db.collection('gts').doc(tradeId).get()
-  const intermediateUser = intermediateGts.data().user
+  const intermediateUser = intermediateGts.data()!.user
   await A.verify(intermediateUser, ['gts', 'pokedex'])
 
   // Wrap the entire operation in a single transaction
@@ -378,7 +378,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       if (!gtsDoc.exists) {
         throw new functions.https.HttpsError('not-found', 'Trade does not exist');
       }
-      const {speciesId, completed, stale, user2, heldItem, lookingForItem} = gtsDoc.data();
+      const {speciesId, completed, stale, user2, heldItem, lookingForItem} = gtsDoc.data()!;
       if (completed) {
         throw new functions.https.HttpsError('failed-precondition', 'Trade has already been done');
       }
@@ -387,7 +387,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       }
 
       const lookingForId = (() => {
-        const lookingForOriginal = gtsDoc.data().lookingForId
+        const lookingForOriginal = gtsDoc.data()!.lookingForId
         if (tradeSpeciesId && Badge.containsExactSpecies([tradeSpeciesId], lookingForOriginal)) {
           return tradeSpeciesId
         } else if (!tradeSpeciesId) {
@@ -401,10 +401,10 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       console.debug(`${tradeId} - Passed initial preconditions`)
 
       const user = (() => {
-        if (gtsDoc.data().user) {
-          return gtsDoc.data().user
+        if (gtsDoc.data()!.user) {
+          return gtsDoc.data()!.user
         }
-        return gtsDoc.data().userId // Compat with original data format
+        return gtsDoc.data()!.userId // Compat with original data format
       })()
 
       if (user === user2 || user === userId) {
@@ -427,8 +427,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       try {
         trainerVerify(merchant as Users.Doc, lookingForId, lookingForItem) // May throw if not valid
       } catch (e) {
-        throw new functions.https.HttpsError('failed-precondition',
-          'Merchant does not have this Pokémon')
+        throw new functions.https.HttpsError('failed-precondition', e)
       }
 
       console.debug(`${tradeId} - Merchant ${userId} was verified`)
@@ -445,16 +444,15 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
           timestampStale: FieldValue.serverTimestamp()
         })
         await cacheRemove(gtsRef.id) 
-        throw new functions.https.HttpsError('unavailable',
-          'Seller does not have this Pokémon')
+        throw new functions.https.HttpsError('unavailable', e)
       }
       console.debug(`${tradeId} - Seller was verified`)
 
       let merchantTradeNotes, sellerTradeNotes
       try {
         // Send `speciesId` from `seller` to `merchant`
-        merchantTradeNotes = swap(seller as Users.Doc, merchant as Users.Doc, merchantDoc.id, speciesId, heldItem)
-        sellerTradeNotes = swap(merchant as Users.Doc, seller as Users.Doc, sellerDoc.id, lookingForId, lookingForItem)
+        merchantTradeNotes = swap(seller as Users.Doc, merchant as Users.Doc, merchantDoc.id, speciesId, heldItem, lookingForId)
+        sellerTradeNotes = swap(merchant as Users.Doc, seller as Users.Doc, sellerDoc.id, lookingForId, lookingForItem, speciesId)
       } catch (e) {
         throw new functions.https.HttpsError('failed-precondition', `Swap error ${e}`)
       }
@@ -544,8 +542,8 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       console.debug(`${tradeId} - Update GTS`)
 
       // Lookup ldap
-      const merchantLdap = merchantDoc.data().ldap
-      const sellerLdap = sellerDoc.data().ldap
+      const merchantLdap = merchantDoc.data()!.ldap
+      const sellerLdap = sellerDoc.data()!.ldap
       console.log(`${tradeId} - Return LDAPs ${merchantDoc.id} & ${sellerDoc.id}`)
       return { merchantLdap, sellerLdap, lookingForId, speciesId }
     })
@@ -577,8 +575,8 @@ exports.gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onRun(as
     // Mark as completed and as stale
     console.log(doc.id)
     const {speciesId, lookingForId, user, heldItem} = doc.data() as GtsEntry
-    const species = Pkmn.get(speciesId).species
-    const lookingFor = Pkmn.get(lookingForId).species
+    const species = Pkmn.get(speciesId)!.species
+    const lookingFor = Pkmn.get(lookingForId)!.species
 
     // Update database
     await db.runTransaction(async (transaction) => {
@@ -594,7 +592,7 @@ exports.gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onRun(as
       console.warn('User', user, 'does not exist anymore')
       continue // User deleted account?
     }
-    const {ldap} = userDoc.data()
+    const {ldap} = userDoc.data()!
     if (!ldap) {
       console.warn('User', user, 'does not have an LDAP')
       continue // User has no email address?
@@ -627,7 +625,7 @@ exports.gts_prune_stale_cron = functions.pubsub.schedule('0 */6 * * *').onRun(as
 })
 
 exports.gts_cancel = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {tradeId} = data
   console.log(tradeId, userId)
 
@@ -641,8 +639,8 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('not-found', 'Trade ID not found');
   }
 
-  const {user, heldItem} = gtsDoc.data();
-  if (user !== userId && gtsDoc.data().userId !== userId) {
+  const {user, heldItem} = gtsDoc.data()!;
+  if (user !== userId && gtsDoc.data()!.userId !== userId) {
     throw new functions.https.HttpsError('permission-denied',
       'Cannot cancel this GTS listing');
   }

@@ -123,7 +123,7 @@ const friendshipPokemon: EvolutionMap = {
 
 export function getPokemonLevel(level) {
   return Object.entries(datastore).filter(([_, value]) => {
-    if (value.levelAt <= level) {
+    if (value.levelAt !== undefined && value.levelAt <= level) {
       return true
     }
     return false
@@ -137,7 +137,7 @@ const randomItem = (array: any[]) => {
 function getPokemonMap(level) {
   const map: EvolutionMap = {}
   Object.entries(datastore).forEach(([key, value]) => {
-    if (value.levelAt <= level) {
+    if (value.levelAt !== undefined && value.levelAt <= level) {
       if (value.gender) {
         value.gender.forEach(g => {
           map[`${key}-${g}`] = {
@@ -278,6 +278,7 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       P.Clefairy,
       P.Jigglypuff,
       P.Skitty,
+      P.Munna,
     ],
     pokemon: {
       [P.Nidorina]: {
@@ -295,11 +296,9 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [P.Skitty]: {
         badge: P.Delcatty,
       },
-      // 'potw-517': {
-      //   badge: 'potw-517',
-      //   name1: 'Munna',
-      //   name2: 'Musharna',
-      // },
+      [P.Munna]: {
+        badge: P.Musharna,
+      },
     },
     usable: () => true,
     consumes: () => true,
@@ -941,7 +940,11 @@ export interface UseItemOutput {
 }
 
 const locationSpecificPokemon: BadgeId[] = [P.Magneton, P.Nosepass, P.Eevee]
-const evolutionCandy: ItemId[] = ['expcandyxs', 'expcandys', 'expcandym', 'expcandyl', 'expcandyxl', 'rarecandy']
+// Make a specific list here so that something like 'ragecandybar' doesn't get
+// identified as 'candy'.
+const evolutionCandy: ItemId[] = [
+  'expcandyxs', 'expcandys', 'expcandym', 'expcandyl', 'expcandyxl', 'rarecandy'
+]
 
 export function useItem(params: ItemUsageParams): UseItemOutput {
   const {target, item, location, currentBadges, hours, items} = params
@@ -951,11 +954,11 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   processedTargetBadge.shiny = false
   processedTargetBadge.variant = undefined
   const processedTarget = processedTargetBadge.toString()
-  const simple = Pkmn.get(target).key
-  processedTargetBadge.gender = undefined
+  const simple = Pkmn.get(target)!.key
+  processedTargetBadge.gender = ''
   const sansgender = processedTargetBadge.toString()
 
-  const availablity: Availability = ItemAvailability[item]
+  const availablity: Availability = ItemAvailability[item]!
   if (!availablity) {
     throw new Error(`Cannot use item ${item} on any target`)
   }
@@ -1019,7 +1022,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   } else if (typeof availablity.pokemon[simple] === 'function') {
     // Evaluate based on the time.
     const evoFunction = availablity.pokemon[simple] as EvolutionEntryFunction
-    transform = evoFunction(hours, Pkmn.get(target))
+    transform = evoFunction(hours, Pkmn.get(target)!)
   } else {
     throw new Error(`Item ${item} has no relationship to ${simple} (${target}, ${processedTarget}), must match ${JSON.stringify(availablity.pokemon)}, got ${typeof availablity.pokemon[target]}`)
   }
@@ -1031,7 +1034,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
   }
 
   const transformBadge = new Badge(transform.badge)
-  const dbTransform = Pkmn.get(transform.badge)
+  const dbTransform = Pkmn.get(transform.badge)!
   const currentBadge = new Badge(currentBadges[index])
   currentBadge.id = transformBadge.id
   if (transformBadge.form) {

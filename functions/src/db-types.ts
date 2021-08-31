@@ -156,7 +156,7 @@ export namespace Users {
     /**
      * Array of active berry plots.
      */
-    berryPlanted?: BerryPlot[]
+    berryPlanted?: (BerryPlot | undefined)[]
     /**
      * A counter of strikes this account has accumulated for bad behavior.
      */
@@ -312,6 +312,7 @@ export interface UserDoc {
 
 export interface EggDoc {
   hatch?: number
+  laid?: number
   species: string
 }
 

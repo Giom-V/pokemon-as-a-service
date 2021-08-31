@@ -453,18 +453,13 @@ class MyQuests extends PolymerElement {
     }
 
     try {
-      // TODO How many times do we want to call this? Every data update?
-      const boxRes = await firebase.functions().httpsCallable('battle_box_history')()
-      const battleBoxSpecies = boxRes.data.speciesUsed
-      const stadiumRes = await firebase.functions().httpsCallable('battle_stadium_history')()
-      const battleStadiumSpecies = stadiumRes.data.speciesUsed
       const {currentBadges, pokedex} = data
 
       const achievementItemsFound = this.$['achievement-items-found']
       achievementItemsFound.innerHTML = ''
       for (const quest of Q.ONEP_ACHIEVEMENTS) {
         achievementItemsFound.appendChild(
-          this.generateQuestBadge(quest, quest.condition({battleBoxSpecies, battleStadiumSpecies, currentBadges, pokedex}))
+          this.generateQuestBadge(quest, quest.condition({currentBadges, pokedex}))
         )
       }
 
@@ -472,7 +467,7 @@ class MyQuests extends PolymerElement {
       communityItemsDiv.innerHTML = ''
       for (const quest of Q.COMMUNITY_ACHIEVEMENTS) {
         communityItemsDiv.appendChild(
-          this.generateQuestBadge(quest, quest.condition({battleBoxSpecies, battleStadiumSpecies, currentBadges, pokedex}))
+          this.generateQuestBadge(quest, quest.condition({currentBadges, pokedex}))
         )
       }
     } catch (e) {

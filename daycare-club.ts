@@ -5,8 +5,8 @@ import {
   getEggMoveVariation,
   ItemResponse
 } from './functions/src/day-care.utils';
-import { BadgeId } from './functions/src/shared/pokemon/types';
-import {Badge, IBadge, PokemonForm} from './shared/src/badge';
+import { BadgeId, PokemonForm } from './functions/src/shared/pokemon/types';
+import {Badge, IBadge} from './shared/src/badge';
 import {datastore as pokedex, get as getPokemon} from './shared/src/pokemon';
 import {PokemonGender} from './shared/src/pokemon/types';
 import {ItemId} from './shared/src/type-item';
@@ -92,7 +92,7 @@ export const getAllParentIds = () => [...Object.entries(pokedex)].flatMap(([id, 
   // Consider all non-variant and variant parents (except var 0).
   const variants = [undefined, ...(data.novelMoves ?? []).map((_, i) => i).slice(1)];
   // Enumerate all combinations of form, gender, and variant.
-  return enumerateBadges(badge, {forms, genders, variants}).map(badge => Badge.toString(badge));
+  return enumerateBadges(badge, {...forms, genders, variants}).map(badge => Badge.toString(badge));
 });
 
 /** Gets a list of items that affect the given father's breeding outcome. */
@@ -147,7 +147,7 @@ export const getPossibleChildren = (
       // Gender is randomized from among all possible genders.
       const genders = eggPokemon?.gender ?? [eggBadge.gender];
       // Enumerate all combinations of form and gender.
-      return [item, enumerateBadges(eggBadge, {forms, genders})] as const;
+      return [item, enumerateBadges(eggBadge, {...forms, genders})] as const;
     });
   }))].reduce((acc, [item, children]) => {
     if (children.length) {

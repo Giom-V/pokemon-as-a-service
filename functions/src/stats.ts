@@ -49,7 +49,7 @@ function getItemStats(userDocs: FirebaseFirestore.QueryDocumentSnapshot<Firebase
   return itemMap
 }
 
-const pokeColumns = []
+const pokeColumns: string[] = []
 for (let i = 1; i <= 386; i++) {
   pokeColumns.push(`potw-${i.toString().padStart(3, '0')}`)
 }
@@ -135,7 +135,7 @@ async function getReleaseStats(userIds) {
       .doc('released')
       .get()
     if (releasedSnapshot.exists) {
-      return releasedSnapshot.data().count
+      return releasedSnapshot.data()!.count
     }
     return 0
   }) as Promise<number>[]
@@ -175,7 +175,7 @@ async function getLotteryStats() {
   const wauSet = new Set()
 
   lotteryData.forEach((doc) => {
-    const {draws, matches, sum, grandPrizes} = doc.data();
+    const {draws, matches, sum, grandPrizes} = doc.data()!;
     if (draws) {
       tDraws += draws.length
       draws.forEach(draw => {
@@ -427,7 +427,7 @@ exports.admin_stats_cron = functions.runWith(adminStatsCronRuntime)
           range: 'Battle Box!A1:BL',
           values: [[
             undefined,
-            ...battleBoxCols
+            ...battleBoxCols.eligible
               .map(item => {
                 let sum = 0
                 pokemonFormTypes.forEach(form => {

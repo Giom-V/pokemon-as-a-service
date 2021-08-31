@@ -10,10 +10,11 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import {Badge} from './shared/badge.js';
+import {Badge} from './shared/badge2.js';
 import * as Sprite from './shared/sprites.js';
 import * as Pkmn from './shared/pokemon'
 import {CelSpec, TextFormatter} from 'cel-spec-js'
+import { MATCH_FILTER } from './shared/badge2.js';
 
 class PokemonPickerDialog extends PolymerElement {
   static get template() {
@@ -169,7 +170,7 @@ class PokemonPickerDialog extends PolymerElement {
   }
 
   title(key) {
-    return Badge.toLabel(key)
+    return new Badge(key).toLabel()
   }
 
   handleClick(ev) {
@@ -203,7 +204,7 @@ class PokemonPickerDialog extends PolymerElement {
     }
 
     this.$['pokemon-selected'].innerText =
-      this._selected.map(s => Badge.toLabel(s)).join(', ')
+      this._selected.map(s => new Badge(s).toLabel()).join(', ')
   }
 
   handleHover(ev) {
@@ -211,7 +212,7 @@ class PokemonPickerDialog extends PolymerElement {
     const selection = sprite.dataset.key
     const pokemon = Pkmn.get(selection)
     this.hoverImg = Sprite.pkmn(selection)
-    this.hoverName = Badge.toLabel(selection)
+    this.hoverName = new Badge(selection).toLabel()
     this.hoverType = `${pokemon.type1}${pokemon.type2 ? ` / ${pokemon.type2}` : ``}`
     this.hoverHp = pokemon.hp
     this.hoverAttack = pokemon.attack
@@ -269,7 +270,7 @@ class PokemonPickerDialog extends PolymerElement {
         title: this.title(badge),
         src: Sprite.pkmn(badge),
         key: badge,
-        var: Badge.toBadge(badge).variant
+        var: new Badge(badge).variant
       })
     })
     if (settings && settings.pokeindex) {
@@ -300,7 +301,7 @@ class PokemonPickerDialog extends PolymerElement {
   runFilter(filterText) {
     this.filterBadges = []
     this.currentBadges.forEach(badge => {
-      if (this.filterList && !this.filterList.includes(Badge.toSimpleString(badge.key))) {
+      if (this.filterList && !this.filterList.includes(new Badge(badge.key).toSimple())) {
         return;
       } else if (filterText.length === 0) {
         this.filterBadges.push(badge)
@@ -319,13 +320,14 @@ class PokemonPickerDialog extends PolymerElement {
     this.filterList = filterList
     this.filterBadges = []
     filterList.forEach(badge => {
-      if (Badge.exactSpecies2(this.currentBadges.map(b => b.key), badge).length > 0) {
+      const {match} = Badge.match(badge, this.currentBadges.map(b => b.key), MATCH_FILTER)
+      if (match) {
         this.filterBadges.push({
           id: badge,
           title: this.title(badge),
           src: Sprite.pkmn(badge),
           key: badge,
-          var: Badge.toBadge(badge).variant
+          var: new Badge(badge).variant
         })
       }
     })
@@ -371,7 +373,7 @@ class PokemonPickerDialog extends PolymerElement {
       const celSpec = new CelSpec()
       // Create CEL-compatible bindings
       const pkmn = Pkmn.get(entry.key)
-      const badge = Badge.toBadge(entry.key)
+      const badge = new Badge(entry.key)
 
       // FIXME Hack for Nidoran X
       const species = pkmn.species.replace(/[♀♂]/g, '')
@@ -413,7 +415,7 @@ class PokemonPickerDialog extends PolymerElement {
     })
     .filter(entry => {
       if (this.filterList) {
-        return this.filterList.includes(Badge.toSimpleString(entry.key))
+        return this.filterList.includes(new Badge(entry.key).toSimple())
       }
       return true
     })

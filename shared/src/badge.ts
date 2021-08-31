@@ -46,10 +46,12 @@ interface PokemonParts {
  */
 export function Pokemon(id: BadgeId, other: PokemonParts) {
   const pkmn = Badge.toBadge(id)
-  pkmn.gender = other.gender
+  pkmn.gender = other.gender||''
   pkmn.variant = other.var
-  pkmn.shiny = other.shiny
-  pkmn.form = other.form
+  pkmn.shiny = other.shiny||false
+  if (other.form) {
+    pkmn.form = other.form
+  }
   return Badge.toString(pkmn)
 }
 
@@ -92,7 +94,7 @@ export class Badge implements IBadge {
       return undefined
     }
     const badge = Badge.toBadge(key)
-    let res = Pkmn.get(key).species
+    let res = Pkmn.get(key)!.species
     if (badge.form && pokemonForms.includes(badge.form)) {
       res += ' ' + badge.form.substring(0,1).toUpperCase() + badge.form.substring(1)
     }
@@ -164,7 +166,7 @@ export class Badge implements IBadge {
    * @returns List of indices
    */
   static exactSpecies(badgeList: string[], speciesString: string): number[] {
-    let count = []
+    let count: number[] = []
     const species = Badge.toBadge(speciesString)
     badgeList.forEach((badgeString, index) => {
       const badge = Badge.toBadge(badgeString)
@@ -210,7 +212,7 @@ export class Badge implements IBadge {
    * @returns Array of valid indicies
    */
   static exactSpecies2(badgeList: string[], speciesString: string): number[] {
-    let count = []
+    let count: number[] = []
     const species = Badge.toBadge(speciesString)
     badgeList.forEach((badgeString, index) => {
       const badge = Badge.toBadge(badgeString)

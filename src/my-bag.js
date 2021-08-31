@@ -43,30 +43,30 @@ class MyBag extends PolymerElement {
       </style>
 
       <collapsible-card>
-        <h1>Bag</h1>
+        <span slot="title">Bag</span>
         <p>Your items are here, split into several pockets.</p>
       </collapsible-card>
 
       <collapsible-card>
-        <h1>Poké Balls</h1>
+        <span slot="title">Poké Balls</span>
         <i>Use Poké Balls <a href='/encounters'>to catch Pokémon</a></i>
         <div id='items-balls'></div>
       </collapsible-card>
 
       <collapsible-card>
-        <h1>Items</h1>
+        <span slot="title">Items</span>
         <i>These items can have unique effects on some Pokémon</i>
         <div id='items-items'></div>
       </collapsible-card>
 
       <collapsible-card>
-        <h1>Berries</h1>
+        <span slot="title">Berries</span>
         <i>Berries can have a variety of effects on a Pokémon</i>
         <div id='items-berry'></div>
       </collapsible-card>
 
       <collapsible-card>
-        <h1>Fertilizers</h1>
+        <span slot="title">Fertilizers</span>
         <i>Fertilizers can be used on
           <a href='/farm'>berry plots</a> for varying effects
         </i>
@@ -74,7 +74,7 @@ class MyBag extends PolymerElement {
       </collapsible-card>
 
       <collapsible-card>
-        <h1>Hold Items</h1>
+        <span slot="title">Hold Items</span>
         <i>Let your Pokémon hold an item
           <a href='/gts'>while trading</a> and something special might happen
         </i>
@@ -82,7 +82,7 @@ class MyBag extends PolymerElement {
       </collapsible-card>
 
       <collapsible-card>
-        <h1>Battle Items</h1>
+        <span slot="title">Battle Items</span>
         <i>Let your Pokémon hold an item
           <a href='/battle-stadium'>while battling</a> to get an advantage
         </i>
@@ -90,7 +90,7 @@ class MyBag extends PolymerElement {
       </collapsible-card>
 
       <collapsible-card>
-        <h1>Treasure</h1>
+        <span slot="title">Treasure</span>
         <i>Rare items that can go for a high price at the
           <a href='/mart'>Mart</a>
         </i>
@@ -98,7 +98,7 @@ class MyBag extends PolymerElement {
       </collapsible-card>
 
       <collapsible-card>
-        <h1>TMs</h1>
+        <span slot="title">TMs</span>
         <i>Let your Pokémon learn a new move
           <a href='/battle-stadium'>while battling</a> to get an advantage
         </i>
@@ -109,7 +109,7 @@ class MyBag extends PolymerElement {
       </collapsible-card>
 
       <collapsible-card>
-        <h1>TRs</h1>
+        <span slot="title">TRs</span>
         <i>Let your Pokémon use a new move <b>once</b>
           <a href='/battle-stadium'>while battling</a> to get an advantage
         </i>
@@ -120,12 +120,13 @@ class MyBag extends PolymerElement {
       </collapsible-card>
 
       <collapsible-card>
-        <h1>Key Items</h1>
+        <span slot="title">Key Items</span>
         <i>Items that are key</i>
         <div id='items-key'></div>
       </collapsible-card>
 
       <collapsible-card>
+        <span slot="title">Item History</span>
         <paper-button raised id="btn-history">See Item History</paper-button>
         <div id="res-history"></div>
       </collapsible-card>

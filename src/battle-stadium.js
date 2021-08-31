@@ -111,7 +111,7 @@ class BattleStadium extends PolymerElement {
       <div>
 
       <collapsible-card id="preliminary">
-        <h1>Battle Stadium</h1>
+        <span slot="title">Battle Stadium</span>
         <p>
             The Battle Stadium is a challenging battle location where you compete with opponents
             in a high-stakes competition for great prizes!
@@ -155,8 +155,8 @@ class BattleStadium extends PolymerElement {
       </collapsible-card>
 
       <collapsible-card id="leaderboard">
+        <span slot="title">{{leaderboardCup}} Leaderboard</span>
         <pagination-container id="leaderboard-pagination">
-          <h1>{{leaderboardCup}} Leaderboard</h1>
           <div id="leaderboardData">Reading data from server...</div>
           <small>
             Leaderboard data is updated every week. Top Pokémon based on last week of usage only.
@@ -225,7 +225,7 @@ class BattleStadium extends PolymerElement {
     }
 
     this.elPokemon.update(data)
-    this.elPokemon.useFilter(TIERS.Traditional)
+    this.elPokemon.useFilter(TIERS.Traditional.eligible)
     this.elBag.update(data)
     this.elBag.filter('battle')
     this.elPokemon.customListener = () => {
@@ -462,7 +462,7 @@ class BattleStadium extends PolymerElement {
 
     this.$['tiers'].onclick = () => {
       const tier = this.$['tiers'].selected
-      this.elPokemon.useFilter(TIERS[tier])
+      this.elPokemon.useFilter(TIERS[tier].eligible)
       this.set('selectedTier', BATTLE_TIERS[tier])
       this.elPokemon.multiple = this.selectedTier.rules.slots > 1
       this.elBag.multiple = this.selectedTier.rules.slots > 1

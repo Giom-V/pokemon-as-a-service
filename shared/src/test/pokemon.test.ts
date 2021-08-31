@@ -4,43 +4,43 @@ import * as Pkmn from '../pokemon'
 import * as P from '../type-pokemon'
 
 test('Get default Pokémon if form', t => {
-  const unownAny = Pkmn.get(P.Unown)
+  const unownAny = Pkmn.get(P.Unown)!
   t.is(unownAny.hp, 48)
 
-  const unownA = Pkmn.get('potw-201-a')
+  const unownA = Pkmn.get('potw-201-a')!
   t.is(unownA.hp, 48)
 
-  const spindaA = Pkmn.get('potw-327-a')
+  const spindaA = Pkmn.get('potw-327-a')!
   t.is(spindaA.hp, 60)
 
   // Test inverse
-  const castformSun = Pkmn.get(P.Castform_Sunny)
+  const castformSun = Pkmn.get(P.Castform_Sunny)!
   t.is(castformSun.type1, 'Fire')
 
-  const castformRain = Pkmn.get(P.Castform_Rainy)
+  const castformRain = Pkmn.get(P.Castform_Rainy)!
   t.is(castformRain.type1, 'Water')
 })
 
 test('Replace moves in variant', t => {
-  const murkrow = Pkmn.get(P.Murkrow)
+  const murkrow = Pkmn.get(P.Murkrow)!
   t.deepEqual(murkrow.move, ['Foul Play', 'Wing Attack'])
 
-  const murkrow1 = Pkmn.get(`${P.Murkrow}-var1`)
+  const murkrow1 = Pkmn.get(`${P.Murkrow}-var1`)!
   // Should replace Wing Attack; and add Heat Wave
   t.deepEqual(murkrow1.move, ['Foul Play', 'Brave Bird', 'Heat Wave'])
 
-  const mamoswine1 = Pkmn.get(`${P.Mamoswine}-var1`)
+  const mamoswine1 = Pkmn.get(`${P.Mamoswine}-var1`)!
   // Should replace third move Ancient Power; and add Stone Edge
   t.deepEqual(mamoswine1.move, ['Ice Fang', 'Earthquake', 'Stone Edge'])
 })
 
 test('Support moves go into secondary slot', t => {
-  const weezing1 = Pkmn.get(`${P.Weezing}-var1`)
+  const weezing1 = Pkmn.get(`${P.Weezing}-var1`)!
   t.deepEqual(weezing1.move, ['Sludge Bomb', 'Flamethrower', 'Will-O-Wisp'])
 })
 
 test('Support moves that are status', t => {
-  const latias1 = Pkmn.get(`${P.Latias}-var1`)
+  const latias1 = Pkmn.get(`${P.Latias}-var1`)!
   t.deepEqual(latias1.move, ['Dragon Breath', 'Mist Ball', 'Energy Ball', 'Calm Mind'])
   t.deepEqual(latias1.moveAll, [
     'Dragon Breath',
@@ -54,27 +54,27 @@ test('Support moves that are status', t => {
 })
 
 test('var0 get novel moves', t => {
-  const butterfree0 = Pkmn.get(`${P.Butterfree}-var0`)
+  const butterfree0 = Pkmn.get(`${P.Butterfree}-var0`)!
   t.deepEqual(butterfree0.move, ['Bug Buzz', 'Wing Attack', 'Electroweb', 'Confusion'])
 })
 
 test('Burmy getter', t => {
-  const burmyMale = Pkmn.get(Pokemon(P.Burmy, {gender: 'male'}))
+  const burmyMale = Pkmn.get(Pokemon(P.Burmy, {gender: 'male'}))!
   t.is(burmyMale.levelTo, P.Mothim)
 
   t.log(Pokemon(P.Burmy, {gender: 'female', form: 'sandy'}))
-  const burmyFemale = Pkmn.get(Pokemon(P.Burmy, {gender: 'female', form: 'sandy'}))
+  const burmyFemale = Pkmn.get(Pokemon(P.Burmy, {gender: 'female', form: 'sandy'}))!
   t.is(burmyFemale.levelTo, Pokemon(P.Wormadam_Sandy, {form: 'sandy'}))
 })
 
 test('Combee', t => {
-  const combeeMale = Pkmn.get(Pokemon(P.Combee, {gender: 'male'}))
+  const combeeMale = Pkmn.get(Pokemon(P.Combee, {gender: 'male'}))!
   t.falsy(combeeMale.levelTo)
 
-  const combeeFemale = Pkmn.get(Pokemon(P.Combee, {gender: 'female'}))
+  const combeeFemale = Pkmn.get(Pokemon(P.Combee, {gender: 'female'}))!
   t.is(combeeFemale.levelTo, 'potw-416')
 
 
-  const combeeFemale1 = Pkmn.get(Pokemon(P.Combee, {gender: 'female', var: 1}))
+  const combeeFemale1 = Pkmn.get(Pokemon(P.Combee, {gender: 'female', var: 1}))!
   t.is(combeeFemale1.levelTo, 'potw-416')
 })

@@ -29,7 +29,7 @@ export const accomodateResearch = (
         item,
       }
       if (task.completedStep(params)) {
-        user.researchCurrent[research]++
+        user.researchCurrent![research]++
       }
     })
   } else {
@@ -52,7 +52,7 @@ export const accomodateResearch = (
 }
 
 export const research_claim = functions.https.onCall(async (data, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {researchId} = data
   const research = ACTIVE_RESEARCH[researchId]
   const res = await db.runTransaction(async t => {
@@ -60,6 +60,9 @@ export const research_claim = functions.https.onCall(async (data, context) => {
     const user = userDoc.data()
     const {researchLastClaim, researchCurrent} = user
     let {researchCompleted} = user
+    if (!researchCurrent) throw new functions.https.HttpsError('failed-precondition',
+      'No research')
+
     console.log(researchId, researchCurrent[researchId])
     if (researchCurrent[researchId] === undefined) {
       throw new functions.https.HttpsError('not-found',
@@ -69,7 +72,7 @@ export const research_claim = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('invalid-argument',
         'You cannot complete a research task that is not completed')
     }
-    if ((Date.now() - researchLastClaim) < 1000 * 60 * 60 /* 1 Hour */) {
+    if (researchLastClaim && (Date.now() - researchLastClaim) < 1000 * 60 * 60 /* 1 Hour */) {
       throw new functions.https.HttpsError('out-of-range',
         'Professor Birch is surprised by your enthusiasm. This task can be completed within the hour.')
     }
@@ -115,7 +118,7 @@ export const research_claim = functions.https.onCall(async (data, context) => {
       [researchId]: [Date.now()]
     })
   } else {
-    const adventureData = adventureLog.data()
+    const adventureData: any = adventureLog.data()
     const researchData = adventureData[researchId] as number[]
     if (researchData) {
       researchData.push(Date.now())
@@ -155,7 +158,7 @@ interface ResearchGetParams {
 }
 
 export const research_get = functions.https.onCall(async (data: ResearchGetParams, context) => {
-  const userId = context.auth.uid
+  const userId = context.auth!.uid
   const {key} = data || {}
   return await db.runTransaction(async t => {
     const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)

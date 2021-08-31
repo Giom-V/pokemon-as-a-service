@@ -73,7 +73,7 @@ async function syncBadgesToSheet(auth) {
     validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
   }
 
-  const defaultBadgesArray = []
+  const defaultBadgesArray: string[] = []
   for (let i = 1; i <= GROUP_BADGE_ID; i++) {
     defaultBadgesArray.push(`potw-${i.toString().padStart(3, '0')}`)
   }
@@ -81,7 +81,7 @@ async function syncBadgesToSheet(auth) {
   const defaultBadges = defaultBadgesArray.join(';;')
 
   // Read all the data from Firestore to populate CSV
-  const csv = [];
+  const csv: any[] = [];
   const letsGooglePlayers = new Set();
 
   // Function has limited memory, so hold a limited number of users at a time
@@ -223,7 +223,7 @@ async function syncBadgesToSheet(auth) {
       resolve(0)
     });
   }).then(async () => {
-    const data = [];
+    const data: any[] = [];
     data.push({
       range: 'Sheet1!A2:E',
       values: csv
@@ -289,7 +289,7 @@ exports.admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedu
     // Update token
     lastDoc = querySnapshot.docs[querySnapshot.docs.length-1];
 
-    const itemUpdatePromises = []
+    const itemUpdatePromises: any[] = []
     for (const doc of querySnapshot.docs) {
       if (doc.id.startsWith('npc')) {
         // This is a virtual user, mostly used for testing and GTS
@@ -303,27 +303,27 @@ exports.admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedu
         } else {
           items.pokeball = 5
         }
-        if (isNaN(items.greatball)) {
+        if (isNaN(items.greatball!)) {
           console.warn('  User has NaN Great Balls')
           items.greatball = 1
         }
-        if (items.greatball < 0) {
+        if (items.greatball! < 0) {
           console.warn('  User has -n Great Balls')
           items.greatball = 0
         }
-        if (isNaN(items.ultraball)) {
+        if (isNaN(items.ultraball!)) {
           console.warn('  User has NaN Ultra Balls')
           items.ultraball = 1
         }
-        if (items.ultraball < 0) {
+        if (items.ultraball! < 0) {
           console.warn('  User has -n Ultra Balls')
           items.ultraball = 0
         }
-        if (isNaN(items.masterball)) {
+        if (isNaN(items.masterball!)) {
           console.warn('  User has NaN Master Balls')
           items.masterball = 1
         }
-        if (items.masterball < 0) {
+        if (items.masterball! < 0) {
           console.warn('  User has -n Master Balls')
           items.masterball = 0
         }
@@ -476,7 +476,7 @@ exports.admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendari
   const legendarySpeciesKeyMap: {[key in P.BadgeId]?: string} = {}
   for (const q of LEGENDARY_ITEM_QUESTS) {
     if (q.recyclable) {
-      legendarySpeciesKeyMap[q.encounter] = q.docId
+      legendarySpeciesKeyMap[q.encounter!] = q.docId
     }
   }
   let recycles = 0
@@ -487,10 +487,10 @@ exports.admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendari
     let needsUpdate = false
 
     for (const [badgeId, questId] of Object.entries(legendarySpeciesKeyMap)) {
-      if (!currentBadges.includes(badgeId as P.BadgeId) && hiddenItemsFound.includes(questId)) {
+      if (!currentBadges.includes(badgeId as P.BadgeId) && hiddenItemsFound.includes(questId!)) {
         console.info(`User ${ref.id} (${ldap}) got rid of ${badgeId}: ${questId}`)
         needsUpdate = true
-        hiddenItemsFound.splice(hiddenItemsFound.indexOf(questId), 1)
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(questId!), 1)
       }
     }
 
@@ -541,7 +541,7 @@ const adminForbesCronRuntime = {
 exports.admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
     .pubsub.schedule('0 0 * * 3').onRun(async() => {
   
-  let priceList = []
+  let priceList: any[] = []
   await forEveryUser((user, ref) => {
     const {ldap, items} = user
     if (!items) return
@@ -574,7 +574,7 @@ exports.admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').onRun(a
   await forEveryUser(async (user, ref) => {
     const {hiddenItemsFound} = user
     if (!hiddenItemsFound) return
-    const hiddenItemsArchive = []
+    const hiddenItemsArchive: any[] = []
     for (let i = hiddenItemsFound.length - 1; i >= 0; i--) {
       const hiddenItem = hiddenItemsFound[i]
       if (!(hiddenItem in archiveHiddenItem)) {
@@ -632,7 +632,7 @@ exports.admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').onRun(a
 })
 
 export const about_info = functions.https.onCall(async (data, context) => {
-  const {uid} = context.auth
+  const {uid} = context.auth!
   if (!uid) {
     throw new functions.https.HttpsError('not-found', '')
   }
@@ -675,11 +675,11 @@ export async function forEveryUser(callback: IterativeCallback) {
   let lastDoc: FirebaseFirestore.QueryDocumentSnapshot<FirebaseFirestore.DocumentData>
   while (true) {
     const querySnapshot = await (async () => {
-      if (lastDoc) {
-        console.log('New iteration: start after', lastDoc.id)
+      if (lastDoc!) {
+        console.log('New iteration: start after', lastDoc!.id)
         return await rdb.collection('users')
           .orderBy('ldap')
-          .startAfter(lastDoc)
+          .startAfter(lastDoc!)
           .limit(LIMIT)
           .get()
       } else {

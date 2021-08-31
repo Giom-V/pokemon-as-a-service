@@ -70,7 +70,7 @@ test('Check all Pkmn', t => {
     }
     if (p.forms) {
       p.forms.forEach(f => {
-        badge.gender = undefined
+        badge.gender = ''
         badge.form = f
         badge.shiny = false
         const sprite = S.pkmn(badge.toString())

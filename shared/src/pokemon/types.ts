@@ -1,3 +1,4 @@
+import asLiterals from "../as-literals"
 import { Tier } from "../battle-tiers"
 import { CanBeShiny } from "../shiny"
 import { MoveId } from "../type-move"
@@ -69,21 +70,17 @@ export type PokemonData = {[id: string]: PokemonDoc}
 export const generalTms: MoveId[] = ['Protect', 'Swagger', 'Secret Power', 'Facade', 'Snore']
 export const finalTms: MoveId[] = [...generalTms, 'Hyper Beam', 'Giga Impact']
 
-export type PokemonForm = 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' |
-  'i' | 'j' | 'k' | 'l' | 'm' | 'n' | 'o' | 'p' | 'q' | 'r' | 's' | 't' | 'u' |
-  'v' | 'w' | 'x' | 'y' | 'z' | '?' | '!' | 'sunny' | 'rainy' | 'snowy' |
-  'attack' | 'defense' | 'speed' | 'plant' | 'sandy' | 'trash' |
-  'overcast' | 'sunshine' | 'westsea' | 'eastsea' | 'altered' | 'origin' | 'land' | 'sky' |
-  'fan' | 'frost' | 'heat' | 'mow' | 'wash' |
-  'redstripe' | 'bluestripe' | 'zen' | 'spring' | 'summer' | 'autumn' | 'winter'
-
-export const pokemonForms = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
+export const pokemonForms = asLiterals(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u',
-  'v', 'w', 'x', 'y', 'z', '?', '!', 'sunny', 'rainy', 'snowy',
-  'attack', 'defense', 'speed', 'plant', 'sandy', 'trash',
-  'overcast', 'sunshine', 'westsea', 'eastsea', 'altered', 'origin', 'land', 'sky',
+  'v', 'w', 'x', 'y', 'z', '?', '!',
+  'sunny', 'rainy', 'snowy', 'attack', 'defense', 'speed',
+  'plant', 'sandy', 'trash', 'overcast', 'sunshine',
+  'westsea', 'eastsea', 'altered', 'origin', 'land', 'sky',
   'fan', 'frost', 'heat', 'mow', 'wash',
-  'redstripe', 'bluestripe', 'zen', 'spring', 'summer', 'autumn', 'winter']
+  'redstripe', 'bluestripe', 'zen', 'spring', 'summer', 'autumn', 'winter',
+  'incarnate', 'therian'])
+
+export type PokemonForm = keyof {[K in (typeof pokemonForms)[number]]: string}
 
 // type BadgePartShiny = `-shiny` | ''
 // type BadgePartForm = `-${PokemonForm}` | ''

@@ -1,6 +1,7 @@
 import test from 'ava'
-import { Badge, MATCH_SIMPLE, MATCH_REQS, MATCH_FILTER } from '../badge2'
+import { Badge, MATCH_SIMPLE, MATCH_REQS, MATCH_FILTER, Pokemon } from '../badge2'
 import { BadgeId } from '../pokemon/types'
+import * as P from '../type-pokemon'
 
 const expected = {
   'potw-001': {id: 1},
@@ -184,4 +185,14 @@ test('Badge.match (count, filter)', t => {
     const {count} = Badge.match(badge, list, MATCH_FILTER)
     t.is(count, i, `Badge ${badge} does not match expected count of ${i}`)
   }
+})
+
+test('Badge.match (dawnstone)', t => {
+  const filter = [
+    Pokemon(P.Snorunt, {gender: 'female'}),
+    Pokemon(P.Kirlia, {gender: 'male'}),
+  ]
+  t.true(Badge.match('potw-281-male', filter, MATCH_FILTER).match)
+  t.false(Badge.match('potw-281-female', filter, MATCH_FILTER).match)
+  t.false(Badge.match('potw-281', filter, MATCH_FILTER).match)
 })
