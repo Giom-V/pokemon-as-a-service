@@ -119,6 +119,10 @@ class MyQuests extends PolymerElement {
                     <br>
                     <small>{{item.title}}</small>
                   </paper-button>
+                  <br>
+                  <paper-button title="Remove task" raised data-key$="{{item.id}}" on-tap="researchRemove">
+                  🗑️
+                  </paper-button>
                 </td>
                 </template>
             </template>
@@ -571,6 +575,19 @@ class MyQuests extends PolymerElement {
     }
     ev.target.disabled = false
     // App should trigger a refresh
+  }
+
+  async researchRemove(ev) {
+    const {target} = ev
+    target.disabled = true
+    const {key} = target.dataset
+    try {
+      // Pass in research key to replace it with something else
+      await firebase.functions().httpsCallable('research_get')({key})
+    } catch (e) {
+      alert(e)
+    }
+    target.disabled = false
   }
 
   async ready() {
