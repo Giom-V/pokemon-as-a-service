@@ -10,6 +10,9 @@ import { Globe } from './shared/locations-list';
 import * as P from './shared/type-pokemon'
 import { ItemId } from './shared/type-item';
 import { salamander } from './salamander';
+import { hasItem, hasPokemon } from './users.utils';
+import { Item, ITEMS } from './shared/items-list';
+import { MoveId } from './shared/type-move';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -77,7 +80,7 @@ function processTarget(target: BadgeId) {
   return badge.toString() // Remove everything but ID & form
 }
 
-exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) => {
+export const use_item = functions.https.onCall(async (data: UseItemRequest, context) => {
   const userId = context.auth!.uid
   const {item, target, hours} = data
   console.log(`Use ${item} on ${target} at ${hours} hours`)
@@ -98,7 +101,7 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
         `You do not have ${target}`)
     }
 
-    if (items[item] !== undefined || items[item]! <= 0) {
+    if (!hasItem(doc.data(), item)) {
       console.error(`${item} is not available for this user`)
       throw new functions.https.HttpsError('invalid-argument', 
         `Item ${item} cannot be found`);
@@ -173,3 +176,141 @@ exports.use_item = functions.https.onCall(async (data: UseItemRequest, context) 
       `<br><img src="${Sprite.pkmn(currentBadge)}" />`,
   }
 });
+
+interface MoveTutorRequest {
+  tutorId: 3
+  species: BadgeId
+}
+
+export const move_tutor = functions.https.onCall(async (data: MoveTutorRequest, context) => {
+  const {uid} = context.auth!
+  const {tutorId, species} = data
+
+  const {badge, heartscale, novelMoves} = await db.runTransaction(async (t) => {
+    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(uid)._raw)
+    const user = userDoc.data()
+    if (!hasPokemon(user, species)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `User does not have Pokemon ${species}.`)
+    }
+
+    const badge = new Badge(species)
+    if (badge.variant !== undefined) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You cannot teach additional moves to Pokemon ${species}.`)
+    }
+
+    if (Pkmn.get(species)?.novelMoves === undefined) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You cannot teach any moves to ${species}.`)
+    }
+
+    if (Pkmn.get(species)!.novelMoves!.length > tutorId) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `This move tutor is not available for ${species}.`)
+    }
+
+    if (tutorId !== 3) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `Not a valid Move Tutor ${tutorId}.`)
+    }
+
+    // Requires 4 Heart Scales
+    if (!hasItem(user, 'heartscale', 4)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'User does not have enough Heart Scales.')
+    }
+
+    user.items.heartscale! -= 4 // Deduct
+    const index = user.currentBadges.indexOf(species)
+    badge.variant = tutorId
+    user.currentBadges[index] = badge.toString()
+
+    t.update<Users.Doc>(userDoc.ref, {
+      currentBadges: user.currentBadges,
+      items: user.items,
+      moveTutors: admin.firestore.FieldValue.increment(1),
+    })
+
+    return {
+      badge,
+      heartscale: user.items.heartscale!,
+      novelMoves: Pkmn.get(species)!.novelMoves![tutorId],
+    }
+  })
+
+  return {
+    species: badge,
+    heartscale,
+    novelMoves,
+  }
+})
+
+interface UseTmTrRequest {
+  species: BadgeId
+  item: ItemId
+}
+
+// TODO: Create functions to get variant index for a TM
+// TODO: Unit test it (so go into items.utils)
+
+export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, context) => {
+  const {uid} = context.auth!
+  const {species, item} = data
+  const itemDb = ITEMS[item]
+  if (itemDb === undefined) {
+    throw new functions.https.HttpsError('failed-precondition',
+      `${item} is not an item`)
+  }
+  if (itemDb.category !== 'tms' && itemDb.category !== 'trs') {
+    throw new functions.https.HttpsError('failed-precondition',
+      `Item ${item} cannot be used in this context`)
+  }
+
+  const {badge, move} = await db.runTransaction(async (t) => {
+    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(uid)._raw)
+    const user = userDoc.data()
+    if (!hasPokemon(user, species)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `User does not have Pokemon ${species}.`)
+    }
+
+    const badge = new Badge(species)
+    if (badge.variant !== undefined) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You cannot teach additional moves to Pokemon ${species}.`)
+    }
+
+    if (Pkmn.get(species)?.novelMoves === undefined) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You cannot teach any moves to ${species}.`)
+    }
+
+    if (!hasItem(user, item)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `User does not have ${item}.`)
+    }
+
+    user.items[item]!-- // Deduct
+    const index = user.currentBadges.indexOf(species)
+    // Add TM/TR variant getter here
+    const move: MoveId = item.substring(3) as MoveId
+    user.currentBadges[index] = badge.toString()
+
+    t.update<Users.Doc>(userDoc.ref, {
+      currentBadges: user.currentBadges,
+      items: user.items,
+    })
+
+    return {
+      badge,
+      move,
+    }
+  })
+
+  return {
+    species: badge,
+    move,
+    item,
+  }
+})
