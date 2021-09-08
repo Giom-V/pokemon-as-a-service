@@ -634,7 +634,7 @@ exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, co
     const user = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     let current = 0
     let list: string[] = []
-    if (!globalDoc.exists) {
+    if (!globalDoc.exists || globalDoc.data()[dbKey] === undefined) {
       await t.set<any>(globalDoc.ref, {
         [dbKey]: 0,
         [leaderboard]: []
@@ -655,6 +655,9 @@ exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, co
       // Only update DB if there is something to update
       const toDonate = Math.min(total - current, donations)
       items.pokeball! -= toDonate
+      if (isNaN(items.pokeball!)) {
+        throw new functions.https.HttpsError('aborted', 'NaN, ending function call early')
+      }
       current += toDonate
       t.update(globalDoc.ref, {[dbKey]: current})
       if (!list) {
