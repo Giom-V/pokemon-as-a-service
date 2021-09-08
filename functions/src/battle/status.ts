@@ -496,6 +496,26 @@ export const StatusMap: IStatusMap = {
     onTurnStart: nop,
     onTurnEnd: nop,
   },
+  Lucky: {
+    name: 'Lucky',
+    turnsActive: 0,
+    onTargetMove: ({move}) => {
+      const log = newLog()
+      move.criticalHit = 0 // Make it impossible
+      return log
+    },
+    onActivation: nop,
+    onAfterTargetMove: nop,
+    onDeactivation: nop,
+    onTurnStart: nop,
+    onTurnEnd: (target, status) => {
+      const log = newLog()
+      if (status.turnsActive === 5) {
+        removeCondition(target, 'Lucky')
+      }
+      return log
+    },
+  },
   Outraged: {
     name: 'Outraged',
     turnsActive: 0,

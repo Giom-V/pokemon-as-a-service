@@ -84,8 +84,8 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Supersonic' | 'Sleep Powder' | 'Stun Spore' | 'Mirror Shot' | 'Acid Armor' |
     'Horn Drill' | 'Sheer Cold' | 'Guillotine' | 'Fissure' |
     'Poison Gas' | 'Charge' | 'Magnet Rise' | 'Attract' | 'Captivate' | 'Wide Guard' |
-    'Endure' | 'Imprison' |
+    'Endure' | 'Imprison' | 'Bone Rush' | 'Lucky Chant' | /* Taunt | Natural Gift | Detect | Recycle | */
     /* 'Milk Drink' | 'Recover' | 'Refresh' | 'Synthesis' | 'Shore Up' | 'Slack Off' |
-    'Purify' | 'Rest' | 'Roost' | 'Softboiled' | 'Moonlight' | 'Morning Sun' | */
+    'Purify' | 'Rest' | 'Roost' | 'Softboiled' | 'Moonlight' | 'Morning Sun' | Aromatherapy */
     'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield' |
     'Noop' | 'NoopAoeSelf'

@@ -861,6 +861,14 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => Flinch(inp, 0.1),
   },
+  'Bone Rush': {
+    name: 'Bone Rush', type: 'Ground',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.9, criticalHit: 1, power: 1,
+    flavor: 'The user rushes and swacks the target with a bone multiple times.',
+    aoe: 'Single Opponent',
+    onBeforeMove: ({move}) => HIT_MANY(move, 0.45, 2, 5),
+  },
   'Bounce': {
     name: 'Bounce', type: 'Flying',
     attackKey: 'attack', defenseKey: 'defense',
@@ -3507,6 +3515,15 @@ export const Movepool: Movepool = {
     flavor: 'The user strikes at the target\'s feet, lowering their speed.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'speed', -1),
+  },
+  'Lucky Chant': {
+    name: 'Lucky Chant', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    flavor: 'The user enchants themselves to prevent critical hits from landing.',
+    aoe: 'Self',
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...StatusMap['Lucky']},
+      `${inp.caster.species} spoke an incantation.`)
   },
   'Luster Purge': {
     name: 'Luster Purge',

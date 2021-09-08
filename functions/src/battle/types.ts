@@ -251,7 +251,8 @@ export type TStatus =
   'Infatuated' |
   'ProtectWide' |
   'Enduring' |
-  'Substituting'
+  'Substituting' |
+  'Lucky'
 
 /**
  * Represents a status effect or condition in battle.
