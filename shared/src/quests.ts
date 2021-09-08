@@ -521,17 +521,17 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 7 && // July (6/7)
-    legendaryDate.getUTCDate() === 7 // July 7th
+  return legendaryDate.getUTCMonth() === 8 && // September (8)
+    legendaryDate.getUTCDate() === 9 // September 9th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
-  dbKey: 'shinyKyogre',
-  badge: 'potw-382-shiny',
-  boss: Pokemon(P.Kyogre, {shiny: true, var: 1}),
-  title: 'Shiny Kyogre Raids',
+  docId: 'available',
+  // docId: 'unavailable',
+  dbKey: 'shinyAzelf',
+  badge: 'potw-482-shiny',
+  boss: Pokemon(P.Azelf, {shiny: true, var: 1}),
+  title: 'Shiny Azelf Raids',
   count: 1_000_000,
   hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Kyogre raids.']
 }]
