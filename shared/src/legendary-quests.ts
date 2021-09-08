@@ -1341,3 +1341,24 @@ export const captureGenesect: LegendaryQuest = {
     msg: 'This ancient Pokémon should be attracted to shiny objects.'
   }]
 }
+
+export const getRevealGlass: LegendaryQuest = {
+  hints: [{
+    completed: (r) => r.location.forecast === 'Windy',
+    msg: 'Go to where the winds blow.'
+  }, {
+    completed: requirePokemon([P.Thundurus, P.Tornadus, P.Landorus]),
+    msg: 'You hear the whispers of the djinn.'
+  }, {
+    completed: requirePokemon([P.Tranquill, P.Swoobat, P.Sigilyph, P.Archeops, P.Swanna,
+      P.Emolga, P.Braviary, P.Mandibuzz]),
+    msg: 'Professor Juniper requests you obtain a mastery of Flying-type Pokémon.'
+  }, {
+    completed: requireItem(['tm-Secret Sword', 'tm-Relic Song']),
+    msg: 'Have you heard mythical stories of musketeers and folk tunes?'
+  }, {
+    // completed: requireItem(['dnasplicerblack', 'dnasplicerwhite']),
+    completed: (r) => false,
+    msg: 'Perhaps the scientist Colress knows more about the Djinns. Have you worked with him before?',
+  }]
+}

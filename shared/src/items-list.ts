@@ -1885,6 +1885,24 @@ const ITEMS_KEY: ItemList = {
     description: 'A light stone.',
     battle: false, daycare: false, buy: 0, sell: 1,
     functional: false,
+  },
+  dnasplicerblack: {
+    label: 'DNA Splicers (Black)', category: 'key',
+    description: 'An item that splices DNA between Kyurem and Zekrom.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+    functional: true,
+  },
+  dnasplicerwhite: {
+    label: 'DNA Splicers (White)', category: 'key',
+    description: 'An item that splices DNA between Kyurem and Reshiram.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+    functional: true,
+  },
+  revealglass: {
+    label: 'Reveal Glass', category: 'key',
+    description: 'A mirror that points to another world.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+    functional: true,
   }
 }
 
