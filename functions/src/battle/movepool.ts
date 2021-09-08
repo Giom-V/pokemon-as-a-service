@@ -304,6 +304,7 @@ const ohko = (inp: MoveInput) => {
   const {move, target, caster} = inp
   if (getCondition(target, 'Raid')) {
     move.accuracy /= 1.5 // Make it less likely to hit
+    move.power = 10 // Fix power to make it not actually a knock out
   }
   if (getCondition(target, 'Raid Protect')) {
     move.power = 3 // Fix power
@@ -312,7 +313,8 @@ const ohko = (inp: MoveInput) => {
     move.accuracy = 0 // Sheer Cold fails
   }
   if (move.type === 'Ice' && !(caster.type1 === 'Ice' || caster.type2 === 'Ice')) {
-    move.accuracy -= .1 // 10% accuracy drop if Sheer Cold user is not Ice-type.
+   // 10% accuracy drop if Sheer Cold user is not Ice-type.
+    move.accuracy -= .1
   }
   return newLog()
 }
