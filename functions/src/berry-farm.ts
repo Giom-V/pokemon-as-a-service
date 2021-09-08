@@ -88,7 +88,8 @@ export function mutateBerry(left: BerryPlot, berry: BerryPlot, right: BerryPlot)
 }
 
 const weeds: ItemId[] = [
-  'tinymushroom', 'bigmushroom', /*absorbbulb,*/ 'miracleseed',
+  'tinymushroom', 'bigmushroom', 'absorbbulb', 'miracleseed',
+  'healthwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'swiftwing',
   /*fossils,*/ /*'tartapple', 'sweetapple',*/ /*'galaricatwig',*/
   /*feathers*/
 ]
@@ -227,7 +228,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
     const berryYield = getYield(berryMeta, fertilizer)
     awardItem(user, berry, berryYield)
     let weed
-    if (Math.random() < 0.05) {
+    if (Math.random() < 0.075) {
       weed = randomItem(weeds)
       awardItem(user, weed)
     }
