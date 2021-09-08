@@ -400,6 +400,10 @@ export const StatusMap: IStatusMap = {
         move.power *= 2
         return { msg: [] }
       }
+      if (move.name === 'Sky Drop') {
+        move.accuracy = Infinity
+        return { msg: [] }
+      }
       move.accuracy = 0
       return { msg: [] }
     },
@@ -425,7 +429,7 @@ export const StatusMap: IStatusMap = {
     onTurnEnd: nop,
     onTurnStart: (status, target, move) => {
       if (status.turnsActive >= 4 || Math.random() < 0.25) {
-        const index = target.conditions?.findIndex(condition => condition.name === 'Confusion')
+        const index = target.conditions?.findIndex(condition => condition.name === 'Infatuated')
         if (index) {
           target.conditions?.splice(index, 1)
           return {
