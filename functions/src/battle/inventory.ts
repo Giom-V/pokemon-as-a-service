@@ -1545,6 +1545,27 @@ export const Inventory: Inventory = {
         .add(`${caster.species}'s battery took the attack. Their attack rose.`)
     }
   },
+  rockyhelmet: {
+    name: 'Rocky Helmet',
+    onBattleStart: nop,
+    onTargetMove: nop,
+    onCasterMove: nop,
+    onTurnEnd: nop,
+    onAfterCasterMove: nop,
+    onAfterTargetMove: (caster, _, move) => {
+      const log = newLog()
+      if (!move.contact) return log
+      const dmg = (() => {
+        if (getCondition(caster, 'Raid')) {
+          return 128
+        }
+        return 16
+      })()
+      log.add(`${caster.species} collided with a rocky helmet`)
+      log.push(logDamage(caster, caster.totalHp/dmg))
+      return log
+    },
+  },
   ringtarget: {
     name: 'Ring Target',
     onBattleStart: nop,
