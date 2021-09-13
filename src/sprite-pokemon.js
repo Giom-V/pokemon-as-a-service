@@ -59,10 +59,12 @@ class SpritePokemon extends PolymerElement {
         }
       </style>
 
-      <img src$="{{src}}"
-        class$="var{{var}}"
-        alt$="{{alt}}"
-        title$="{{alt}}">
+      <template is="dom-if" if="{{active}}">
+        <img src$="{{src}}"
+          class$="var{{var}}"
+          alt$="{{alt}}"
+          title$="{{alt}}">
+      </template>
     `
   }
 
@@ -77,7 +79,12 @@ class SpritePokemon extends PolymerElement {
   }
 
   _spriteChanged(newv) {
-    if (newv === undefined) return
+    if (newv === undefined) {
+      this.active = false
+      this.alt = 'No active sprite'
+      return
+    }
+    this.active = true
     this.src = Sprite.pkmn(newv)
     this.alt = new Badge(newv).toLabel()
     const pkmnBadge = new Badge(newv)
