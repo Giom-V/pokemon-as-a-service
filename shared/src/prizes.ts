@@ -72,7 +72,7 @@ export const TYPE_BW_HOLD: ItemId[] = [
 export const TYPE_GEMS: ItemId[] = [
   'firegem', 'watergem', 'electricgem', 'icegem', 'fightinggem', 'dragongem',
   'darkgem', 'rockgem', 'grassgem', 'groundgem', 'normalgem', 'buggem',
-  'ghostgem', 'poisongem', 'flyinggem', 'psychicgem', 'fairygem',
+  'ghostgem', 'poisongem', 'flyinggem', 'psychicgem', 'fairygem', 'steelgem',
 ]
 
 export const TYPE_ITEMS = [...TYPE_ITEMS_A, ...TYPE_ITEMS_B]

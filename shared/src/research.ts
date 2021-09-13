@@ -28,6 +28,7 @@ const LEVEL = {
   L2: 30,
   L3: 60,
   L4: 90,
+  L5: 120,
 }
 
 const PRIZES_SIMPLE: ItemId[] = [
@@ -57,6 +58,22 @@ function catchTypeForPlate(type: Type, item: ItemId): ResearchQuest {
     icon: Sprite.item(item),
     prize: [item],
     level: LEVEL.L2,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const pkmn = Pkmn.get(capturedPokemon)!
+      return pkmn.type1 === type || pkmn.type2 === type
+    }
+  }
+}
+
+function catchTypeForGem(type: Type, item: ItemId): ResearchQuest {
+  return {
+    title: `Catch 7 ${type}-type Pokémon`,
+    steps: 7,
+    icon: Sprite.item(item),
+    prize: [item],
+    level: LEVEL.L5,
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
@@ -364,6 +381,106 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
       return capturedPokemon === P.Gligar
     }
   },
+  PEARLSTONE: {
+    title: 'Catch 3 Sinnoh starters',
+    steps: 3,
+    icon: Sprite.item('lustrousorb'),
+    prize: ['lustrousorb'],
+    level: LEVEL.L4,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      return [
+        P.Turtwig, P.Grotle, P.Torterra,
+        P.Chimchar, P.Monferno, P.Infernape,
+        P.Piplup, P.Prinplup, P.Empoleon,
+      ].includes(capturedPokemon!)
+    }
+  },
+  DIAMONDSTONE: {
+    title: 'Catch 3 Sinnoh starters',
+    steps: 3,
+    icon: Sprite.item('adamantorb'),
+    prize: ['adamantorb'],
+    level: LEVEL.L4,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      return [
+        P.Turtwig, P.Grotle, P.Torterra,
+        P.Chimchar, P.Monferno, P.Infernape,
+        P.Piplup, P.Prinplup, P.Empoleon,
+      ].includes(capturedPokemon!)
+    }
+  },
+  DREAMBALL: {
+    title: 'Catch 7 Sleepy Pokémon',
+    steps: 7,
+    icon: Sprite.item('dreamball'),
+    prize: ['dreamball'],
+    level: LEVEL.L5,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      return [
+        P.Jigglypuff,
+        P.Drowzee,
+        P.Munna,
+      ].includes(capturedPokemon!)
+    }
+  },
+  EVIOLITE: {
+    title: 'Capture 11 not-fully evolved Pokémon',
+    steps: 11,
+    icon: Sprite.item('eviolite'),
+    prize: ['eviolite'],
+    level: LEVEL.L5,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      return Pkmn.get(capturedPokemon!)?.levelTo !== undefined
+    }
+  },
+  MILTANK: {
+    title: 'Catch 5 Miltank',
+    steps: 5,
+    icon: Sprite.item('tm-Rollout'),
+    prize: ['tm-Rollout'],
+    level: LEVEL.L5,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      return capturedPokemon === P.Miltank
+    }
+  },
+  MRMIME: {
+    title: 'Catch 5 Mr. Mime',
+    steps: 5,
+    icon: Sprite.item('tr-Mimic'),
+    prize: ['tr-Mimic'],
+    level: LEVEL.L5,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      return capturedPokemon === P.Mr_Mime
+    }
+  },
+  AIPOM: {
+    title: 'Catch 5 Aipom',
+    steps: 5,
+    icon: Sprite.item('tm-Double Hit'),
+    prize: ['tm-Double Hit'],
+    level: LEVEL.L5,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      return capturedPokemon === P.Aipom
+    }
+  },
+  PILOSWINE: {
+    title: 'Catch 5 Piloswine',
+    steps: 5,
+    icon: Sprite.item('tm-Ancient Power'),
+    prize: ['tm-Ancient Power'],
+    level: LEVEL.L5,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      return capturedPokemon === P.Piloswine
+    }
+  },
 }
 
 export const QUEST_TYPE: Record<string, ResearchQuest> = {
@@ -403,11 +520,32 @@ export const QUEST_ARCEUS: Record<string, ResearchQuest> = {
   PLATE_ZAP: catchTypeForPlate('Electric', 'zapplate'),
 }
 
+export const QUEST_GEM: Record<string, ResearchQuest> = {
+  GEM_INSECT: catchTypeForGem('Bug', 'buggem'),
+  GEM_DREAD: catchTypeForGem('Dark', 'darkgem'),
+  GEM_DRACO: catchTypeForGem('Dragon', 'dragongem'),
+  GEM_EARTH: catchTypeForGem('Ground', 'groundgem'),
+  GEM_FIST: catchTypeForGem('Fighting', 'fightinggem'),
+  GEM_FLAME: catchTypeForGem('Fire', 'firegem'),
+  GEM_ICICLE: catchTypeForGem('Ice', 'icegem'),
+  GEM_IRON: catchTypeForGem('Steel', 'steelgem'),
+  GEM_MEADOW: catchTypeForGem('Grass', 'grassgem'),
+  GEM_MIND: catchTypeForGem('Psychic', 'psychicgem'),
+  GEM_PIXIE: catchTypeForGem('Fairy', 'fairygem'),
+  GEM_SKY: catchTypeForGem('Flying', 'flyinggem'),
+  GEM_SPLASH: catchTypeForGem('Water', 'watergem'),
+  GEM_SPOOKY: catchTypeForGem('Ghost', 'ghostgem'),
+  GEM_STONE: catchTypeForGem('Rock', 'rockgem'),
+  GEM_TOXIC: catchTypeForGem('Poison', 'poisongem'),
+  GEM_ZAP: catchTypeForGem('Electric', 'electricgem'),
+}
+
 export const ACTIVE_RESEARCH = {
   ...QUEST_CAPTURE,
   ...QUEST_POKEMON,
   ...QUEST_TYPE,
-  ...QUEST_ARCEUS
+  ...QUEST_ARCEUS,
+  ...QUEST_GEM,
 }
 
 // Makes it easy to get one at random, also allows for retiring/too soon quests
