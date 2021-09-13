@@ -1,7 +1,7 @@
 const { get } = require('./functions/lib/shared/pokemon');
 
+const admin = require('firebase-admin');
 async function main() {
-  const admin = require('firebase-admin');
 
   admin.initializeApp({
     storageBucket: 'pokemon-of-the-week.appspot.com',
@@ -41,4 +41,14 @@ async function main() {
 
 (async function() {
     await main()
+
+    if (process.argv[2] === 'reset') {
+      // node swarm-results.js reset
+      const db = admin.firestore()
+      await db.collection('test').doc('swarm').set({
+        users: [],
+        votes: {}
+      })
+      console.log('Reset votes')
+    }
 })()
