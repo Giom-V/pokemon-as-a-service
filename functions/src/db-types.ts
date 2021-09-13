@@ -434,8 +434,8 @@ interface DbTradeRoomParticipant {
   id: string
   ldap: string
   hiddenItems: string[]
-  offerSpecies?: BadgeId
-  offerItem?: ItemId
+  offerSpecies: BadgeId | null
+  offerItem: ItemId | null
   offerConfirmed: boolean
 }
 

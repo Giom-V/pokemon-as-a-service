@@ -241,9 +241,9 @@ export const trainerVerify = (user: Users.Doc, species: P.BadgeId, item?: ItemId
  * @param badge The Pokemon being sent
  * @param item Optional item being sent along with Pokemon
  * @param otherBadge Pokemon being traded with this one, used for Shelmet/Karrablast.
- * @returns 
+ * @returns An object including an ItemEntry
  */
-export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: P.BadgeId, item?: ItemId, otherBadge?: P.BadgeId) => {
+export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: P.BadgeId, item: ItemId | null, otherBadge: P.BadgeId | null) => {
   let html = ''
   let itemEntry: any = undefined
 
@@ -252,7 +252,7 @@ export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: s
     throw new Error(`Origin does not have Pokémon ${badge}: -1`)
   }
   const [badgeId] = origin.currentBadges.splice(index, 1)
-  const tradeEffects = tradeEvolution(badge, item, otherBadge!)
+  const tradeEffects = tradeEvolution(badge, item ? item : undefined, otherBadge!)
   if (tradeEffects) {
     const swapBadge = new Badge(badgeId)
     swapBadge.id = tradeEffects.badgeId

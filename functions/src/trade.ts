@@ -28,6 +28,8 @@ export const trade_room_create = functions.https.onCall(async (_, context) => {
       ldap: user.ldap,
       hiddenItems: user.hiddenItemsFound,
       offerConfirmed: false,
+      offerItem: null,
+      offerSpecies: null,
     },
     active: true,
     timestamp: FieldValue.serverTimestamp(),
@@ -66,6 +68,8 @@ export const trade_room_join = functions.https.onCall(async (data, context) => {
     ldap: user.ldap,
     hiddenItems: user.hiddenItemsFound,
     offerConfirmed: false,
+    offerItem: null,
+    offerSpecies: null,
   }
 
   await roomDoc.ref.update(room)
@@ -163,7 +167,7 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
       const playerDoc = await t.get<Users.Doc>(db.collection('users').doc(room.player!.id)._raw)
       const player = playerDoc.data()
 
-      const dataP = swap(host, player, room.player!.id, room.host!.offerSpecies!, room.host.offerItem, room.player!.offerSpecies!)
+      const dataP = swap(host, player, room.player!.id, room.host!.offerSpecies!, room.host!.offerItem, room.player!.offerSpecies!)
       const dataH = swap(player, host, room.host.id, room.player!.offerSpecies!, room.player!.offerItem, room.host!.offerSpecies!);
 
       (host as any).trainersTraded = FieldValue.increment(1);
@@ -212,11 +216,11 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
       try {
         const swap = await performSwap(room)
         await addGtsEntry(room)
-        room.host.offerSpecies = undefined
-        room.host.offerItem = undefined
+        room.host.offerSpecies = null
+        room.host.offerItem = null
         room.host.offerConfirmed = false
-        room.player.offerSpecies = undefined
-        room.player.offerItem = undefined
+        room.player.offerSpecies = null
+        room.player.offerItem = null
         room.player.offerConfirmed = false
         await roomDoc.ref.update(room)
         return swap
@@ -232,11 +236,11 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
       try {
         const swap = await performSwap(room)
         await addGtsEntry(room)
-        room.host.offerSpecies = undefined
-        room.host.offerItem = undefined
+        room.host.offerSpecies = null
+        room.host.offerItem = null
         room.host.offerConfirmed = false
-        room.player.offerSpecies = undefined
-        room.player.offerItem = undefined
+        room.player.offerSpecies = null
+        room.player.offerItem = null
         room.player.offerConfirmed = false
         await roomDoc.ref.update(room)
         return swap

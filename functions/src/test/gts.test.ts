@@ -69,11 +69,11 @@ test('Swap', t => {
   }
 
   // Simple trade
-  swap(trainer1 as Users.Doc, trainer2 as Users.Doc, 'trainer2', 'potw-001', undefined, 'potw-001')
+  swap(trainer1 as Users.Doc, trainer2 as Users.Doc, 'trainer2', 'potw-001', null, 'potw-001')
   t.deepEqual(trainer1.currentBadges, ['potw-075', 'potw-061'])
   t.deepEqual(trainer2.currentBadges, ['potw-002', 'potw-067', 'potw-005', 'potw-001'])
 
-  swap(trainer2 as Users.Doc, trainer1 as Users.Doc, 'trainer1', 'potw-002', undefined, 'potw-001')
+  swap(trainer2 as Users.Doc, trainer1 as Users.Doc, 'trainer1', 'potw-002', null, 'potw-001')
   t.deepEqual(trainer1.currentBadges, ['potw-075', 'potw-061', 'potw-002'])
   t.deepEqual(trainer2.currentBadges, ['potw-067', 'potw-005', 'potw-001'])
 
