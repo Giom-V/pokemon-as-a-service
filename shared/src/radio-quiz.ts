@@ -116,9 +116,9 @@ export const Questions: RadioQuestion[] = [{
   question: 'Which item boosts the power of Psychic-type moves?'
 }, {
   id: 'ZTyPnZDrN78hDoUrkgSB',
-  answer: 'Skarmory',
+  answer: 'Qwilfish',
   question: 'Which of these Pokemon CANNOT learn Hyper Beam?',
-  options: ['Larvitar', 'Skarmory', 'Beedrill']
+  options: ['Larvitar', 'Qwilfish', 'Beedrill']
 }, {
   id: 'aKMxUDRbpNpxQd1e3lvm',
   question: 'How many times can a Technical Record (TR) be used?',
