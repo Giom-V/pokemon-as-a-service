@@ -1032,6 +1032,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Water Pulse'],
       ['Tickle'],
+      ['Charm'],
     ],
   },
   'potw-299': {

@@ -719,7 +719,10 @@ export const unova: PokemonData = {
       'Superpower', 'Protect', 'Swagger', 'Bulk Up', 'Sunny Day', 
       'Rain Dance', 'Knock Off', 'Attract', 'Substitute', 'Wide Guard', 
       'Work Up', 'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Drain Punch', 'Rock Throw', 'Bulk Up'],
+    ],
   },
   'potw-533': {
     species: 'Gurdurr', type1: 'Fighting',
@@ -736,7 +739,10 @@ export const unova: PokemonData = {
       'Superpower', 'Protect', 'Swagger', 'Bulk Up', 'Sunny Day', 
       'Rain Dance', 'Knock Off', 'Attract', 'Substitute', 'Wide Guard', 
       'Work Up', 'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Drain Punch', 'Rock Slide', 'Bulk Up'],
+    ],
   },
   'potw-534': {
     species: 'Conkeldurr', type1: 'Fighting',
@@ -753,7 +759,10 @@ export const unova: PokemonData = {
       'Protect', 'Swagger', 'Bulk Up', 'Sunny Day', 'Rain Dance', 
       'Knock Off', 'Attract', 'Substitute', 'Wide Guard', 'Work Up', 
       'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Stone Edge', 'Bulk Up'],
+    ],
   },
   'potw-535': {
     species: 'Tympole', type1: 'Water',
@@ -826,6 +835,9 @@ export const unova: PokemonData = {
       'Superpower', 'Protect', 'Swagger', 'Bulk Up', 'Sunny Day', 
       'Rain Dance', 'Knock Off', 'Attract', 'Substitute', 'Wide Guard', 
       'Work Up', 'Endure', 
+    ],
+    novelMoves: [[],
+      ['Poison Jab', 'Wide Guard']
     ],
   },
   'potw-539': {
@@ -1304,7 +1316,10 @@ export const unova: PokemonData = {
       'Nasty Plot', 'Haze', 'Safeguard', 'Embargo', 'Trick Room', 
       'Attract', 'Substitute', 'Power Split', 'Guard Split', 'Wonder Room', 
       'Telekinesis', 'Endure', 'Imprison', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Dark Pulse', 'Will-O-Wisp'], 
+    ],
   },
   'potw-563': {
     species: 'Cofagrigus', type1: 'Ghost',
@@ -1321,7 +1336,10 @@ export const unova: PokemonData = {
       'Embargo', 'Trick Room', 'Attract', 'Substitute', 'Power Split', 
       'Guard Split', 'Wonder Room', 'Telekinesis', 'Endure', 'Imprison', 
       
-    ]
+    ],
+    novelMoves: [[],
+      ['Dark Pulse', 'Scary Face'], 
+    ],
   },
   'potw-564': {
     species: 'Tirtouga', type1: 'Water', type2: 'Rock',
@@ -1598,7 +1616,10 @@ export const unova: PokemonData = {
       'Safeguard', 'Embargo', 'Charm', 'Trick Room', 'Endeavor', 
       'Attract', 'Substitute', 'Wonder Room', 'Telekinesis', 'Imprison', 
       
-    ]
+    ],
+    novelMoves: [[],
+      ['Energy Ball', 'Wonder Room'],
+    ],
   },
   'potw-578': {
     species: 'Duosion', type1: 'Psychic',
@@ -1616,7 +1637,10 @@ export const unova: PokemonData = {
       'Safeguard', 'Embargo', 'Charm', 'Trick Room', 'Endeavor', 
       'Attract', 'Substitute', 'Wonder Room', 'Telekinesis', 'Imprison', 
       
-    ]
+    ],
+    novelMoves: [[],
+      ['Energy Ball', 'Wonder Room'],
+    ],
   },
   'potw-579': {
     species: 'Reuniclus', type1: 'Psychic',
@@ -1634,7 +1658,10 @@ export const unova: PokemonData = {
       'Knock Off', 'Reflect', 'Light Screen', 'Safeguard', 'Embargo', 
       'Charm', 'Trick Room', 'Endeavor', 'Attract', 'Substitute', 
       'Wonder Room', 'Telekinesis', 'Imprison', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Dizzy Punch', 'Energy Ball', 'Wonder Room'],
+    ],
   },
   'potw-580': {
     species: 'Ducklett', type1: 'Water', type2: 'Flying',
@@ -1799,7 +1826,10 @@ export const unova: PokemonData = {
       'Secret Power', 'Protect', 'Swagger', 'Iron Defense', 'Rain Dance', 
       'Knock Off', 'Swords Dance', 'Screech', 'Attract', 'Substitute', 
       'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Drill Run', 'Quick Guard']
+    ],
   },
   'potw-589': {
     species: 'Escavalier', type1: 'Bug', type2: 'Steel',
@@ -1813,7 +1843,10 @@ export const unova: PokemonData = {
       'Aerial Ace', 'Giga Impact', 'Secret Power', 'Protect', 'Swagger', 
       'Iron Defense', 'Rain Dance', 'Knock Off', 'Swords Dance', 'Screech', 
       'Attract', 'Substitute', 'Quick Guard', 'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Megahorn', 'Drill Run', 'Quick Guard']
+    ],
   },
   'potw-590': {
     species: 'Foongus', type1: 'Grass', type2: 'Poison',
@@ -1960,7 +1993,10 @@ export const unova: PokemonData = {
       'Self-Destruct', 'Thunder Wave', 'Iron Defense', 'Sunny Day', 'Knock Off', 
       'Ingrain', 'Rock Polish', 'Endeavor', 'Substitute', 'Leech Seed', 
       'Hone Claws', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Rollout', 'Ingrain'],
+    ],
   },
   'potw-598': {
     species: 'Ferrothorn', type1: 'Grass', type2: 'Steel',
@@ -1968,7 +2004,7 @@ export const unova: PokemonData = {
     eggBase: 'potw-597', eggGroup: ['Grass'],
     pokedex: `It fights by swinging around its three spiky feelers. A hit from these steel spikes can reduce a boulder to rubble.`,
     hp: 74, attack: 94, defense: 131, spAttack: 54, spDefense: 116, speed: 20,
-    move: ['Power Whip',  'Gyro Ball'],
+    move: ['Power Whip', 'Gyro Ball'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Snore', 'Thunderbolt', 'Rollout', 
       'Facade', 'Aerial Ace', 'Shadow Claw', 'Flash Cannon', 'Bulldoze', 
@@ -1976,7 +2012,10 @@ export const unova: PokemonData = {
       'Self-Destruct', 'Thunder Wave', 'Iron Defense', 'Sandstorm', 'Sunny Day', 
       'Knock Off', 'Swords Dance', 'Ingrain', 'Rock Polish', 'Endeavor', 
       'Substitute', 'Leech Seed', 'Hone Claws', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Rollout', 'Ingrain'],
+    ],
   },
   'potw-599': {
     species: 'Klink', type1: 'Steel',
@@ -2035,7 +2074,10 @@ export const unova: PokemonData = {
     move: ['Tackle'],
     moveTMs: [
       'Charge Beam', 'Spark', 'Thunder Wave', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Spark', 'Magnet Rise'],
+    ],
   },
   'potw-603': {
     species: 'Eelektrik', type1: 'Electric',
@@ -2050,7 +2092,10 @@ export const unova: PokemonData = {
       'Facade', 'Flash Cannon', 'Charge Beam', 'Spark', 'Secret Power', 
       'Protect', 'Swagger', 'Thunder Wave', 'Rain Dance', 'Knock Off', 
       'Light Screen', 'Attract', 'Substitute', 'Coil', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Dragon Pulse', 'Magnet Rise'],
+    ],
   },
   'potw-604': {
     species: 'Eelektross', type1: 'Electric',
@@ -2066,7 +2111,10 @@ export const unova: PokemonData = {
       'Giga Impact', 'Secret Power', 'Superpower', 'Protect', 'Swagger', 
       'Thunder Wave', 'Rain Dance', 'Knock Off', 'Light Screen', 'Attract', 
       'Substitute', 'Hone Claws', 'Coil', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Giga Drain', 'Dragon Pulse', 'Magnet Rise'],
+    ],
   },
   'potw-605': {
     species: 'Elgyem', type1: 'Psychic',
@@ -2281,7 +2329,11 @@ export const unova: PokemonData = {
       'Defog', 'Hail', 'Rain Dance', 'Knock Off', 'Reflect', 
       'Light Screen', 'Haze', 'Attract', 'Substitute', 'Mist', 
       
-    ]
+    ],
+    novelMoves: [[],
+      ['Ancient Power', 'Reflect'],
+      ['Ice Shard', 'Night Slash', 'Sharpen'],
+    ],
   },
   'potw-616': {
     species: 'Shelmet', type1: 'Bug',
@@ -2296,7 +2348,10 @@ export const unova: PokemonData = {
       'Facade', 'Secret Power', 'Protect', 'Swagger', 'Rain Dance', 
       'Guard Swap', 'Attract', 'Substitute', 'Guard Split', 'Endure', 
       
-    ]
+    ],
+    novelMoves: [[],
+      ['Mega Drain', 'Acid Armor'],
+    ],
   },
   'potw-617': {
     species: 'Accelgor', type1: 'Bug',
@@ -2311,7 +2366,10 @@ export const unova: PokemonData = {
       'Protect', 'Swagger', 'Agility', 'Sandstorm', 'Rain Dance', 
       'Knock Off', 'Quick Attack', 'Power Swap', 'Guard Swap', 'Attract', 
       'Substitute', 'Guard Split', 'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Giga Drain', 'Substitute'],
+    ],
   },
   'potw-618': {
     species: 'Stunfisk', type1: 'Ground', type2: 'Electric',
@@ -2347,7 +2405,10 @@ export const unova: PokemonData = {
       'Calm Mind', 'Sunny Day', 'Rain Dance', 'Knock Off', 'Swords Dance', 
       'Reflect', 'Fake Out', 'Attract', 'Substitute', 'Quick Guard', 
       'Work Up', 'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Fake Out', 'Wide Guard'],
+    ],
   },
   'potw-620': {
     species: 'Mienshao', type1: 'Fighting',
@@ -2364,7 +2425,10 @@ export const unova: PokemonData = {
       'Knock Off', 'Swords Dance', 'Reflect', 'Fake Out', 'Attract', 
       'Substitute', 'Wide Guard', 'Quick Guard', 'Work Up', 'Endure', 
       
-    ]
+    ],
+    novelMoves: [[],
+      ['Bounce', 'Wide Guard'],
+    ],
   },
   'potw-621': {
     species: 'Druddigon', type1: 'Dragon',
@@ -2381,7 +2445,10 @@ export const unova: PokemonData = {
       'Secret Power', 'Superpower', 'Surf', 'Protect', 'Swagger', 
       'Draco Meteor', 'Sunny Day', 'Rain Dance', 'Attract', 'Substitute', 
       'Hone Claws', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Superpower', 'Bulk Up'],
+    ],
   },
   'potw-622': {
     species: 'Golett', type1: 'Ground', type2: 'Ghost',
@@ -2438,7 +2505,10 @@ export const unova: PokemonData = {
       'Protect', 'Swagger', 'Thunder Wave', 'Iron Defense', 'Sandstorm', 
       'Rain Dance', 'Knock Off', 'Swords Dance', 'Embargo', 'Rock Polish', 
       'Attract', 'Substitute', 'Hone Claws', 'Quick Guard', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Psycho Cut', 'Hone Claws'],
+    ],
   },
   'potw-625': {
     species: 'Bisharp', type1: 'Dark', type2: 'Steel',
@@ -2454,7 +2524,10 @@ export const unova: PokemonData = {
       'Thunder Wave', 'Iron Defense', 'Sandstorm', 'Rain Dance', 'Knock Off', 
       'Swords Dance', 'Embargo', 'Rock Polish', 'Attract', 'Substitute', 
       'Hone Claws', 'Quick Guard', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Metal Burst', 'Psycho Cut', 'Swords Dance'],
+    ],
   },
   'potw-626': {
     species: 'Bouffalant', type1: 'Normal',
@@ -2563,7 +2636,11 @@ export const unova: PokemonData = {
       'Fire Spin', 'Protect', 'Swagger', 'Will-O-Wisp', 'Tickle', 
       'Sunny Day', 'Rain Dance', 'Knock Off', 'Attract', 'Substitute', 
       'Hone Claws', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Bug Bite', 'Amnesia'],
+      ['Solar Beam', 'Sunny Day'],
+    ],
   },
   'potw-632': {
     species: 'Durant', type1: 'Bug', type2: 'Steel',
@@ -2579,7 +2656,10 @@ export const unova: PokemonData = {
       'Thunder Wave', 'Iron Defense', 'Agility', 'Sandstorm', 'Screech', 
       'Rock Polish', 'Endeavor', 'Attract', 'Substitute', 'Hone Claws', 
       'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Stone Edge', 'Metal Sound'],
+    ],
   },
   'potw-633': {
     species: 'Deino', type1: 'Dark', type2: 'Dragon',
@@ -2653,7 +2733,10 @@ export const unova: PokemonData = {
       'Facade', 'Secret Power', 'String Shot', 'Protect', 'Swagger', 
       'Will-O-Wisp', 'Calm Mind', 'Sunny Day', 'Light Screen', 'Safeguard', 
       'Substitute', 'Endure', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Double-Edge', 'String Shot'],
+    ],
   },
   'potw-637': {
     species: 'Volcarona', type1: 'Bug', type2: 'Fire',
@@ -2667,7 +2750,10 @@ export const unova: PokemonData = {
       'Facade', 'Aerial Ace', 'Giga Impact', 'Fly', 'Secret Power',
       'String Shot', 'Protect', 'Swagger', 'Will-O-Wisp', 'Calm Mind',
       'Defog', 'Sunny Day', 'Light Screen', 'Safeguard', 'Tailwind',
-    ]
+    ],
+    novelMoves: [[],
+      ['Hurricane', 'Quiver Dance'],
+    ],
   },
   'potw-638': {
     species: 'Cobalion', type1: 'Steel', type2: 'Fighting',

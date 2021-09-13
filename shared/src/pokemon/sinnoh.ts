@@ -1086,6 +1086,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Psychic'],
       ['Thunderbolt', 'Thunder Wave'],
+      ['Power Gem', 'Lucky Chant'],
     ],
   },
   'potw-430': {
@@ -1108,6 +1109,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Brave Bird', 'Heat Wave'],
       ['Steel Wing', 'Haze'],
+      ['Air Cutter', 'Ominous Wind', 'Embargo']
     ],
   },
   'potw-431': {
@@ -1332,6 +1334,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Psychic', 'Shock Wave'],
       ['Egg Bomb', 'Icy Wind'],
+      ['Ice Punch', 'Thunder Wave'],
     ],
   },
   'potw-441': {
@@ -1869,7 +1872,8 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Megahorn'],
-      ['Surf', 'Sandstorm']
+      ['Surf', 'Sandstorm'],
+      ['Iron Head', 'Swords Dance'],
     ],
   },
   'potw-465': {
@@ -1982,6 +1986,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Giga Drain'],
       ['Screech'],
+      ['Signal Beam', 'Steel Wing'],
     ],
   },
   'potw-470': {
@@ -2048,6 +2053,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['X-Scissor'],
       ['Poison Jab', 'Swords Dance'],
+      ['Throat Chop', 'Substitute'],
     ],
   },
   'potw-473': {
@@ -2070,6 +2076,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Stone Edge'],
       ['Amnesia'],
+      ['Iron Head'],
     ],
   },
   'potw-474': {
