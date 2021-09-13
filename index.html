@@ -99,6 +99,8 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
     </script>
     <script src="https://unpkg.com/myna-parser@2.5.1/myna.js">
     </script>
+    <!-- Spacetime -->
+    <script src="https://unpkg.com/spacetime"></script>
 
     <!-- Load your application shell -->
     <script type="module" src="src/my-app.js"></script>
@@ -122,7 +124,7 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
       <img class='small' src='/images/sprites/items/potw-item-relicvase.png'>
       <paper-button id='btn-login' raised style="display:none">Login to Start</paper-button>
       <h3>
-        v1.5.12
+        v1.5.14.11
         <br>
         Happy Three Years!
       </h3>
@@ -365,6 +367,8 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
         "The prizes you win from the Battle Stadium depend on which cup you select.",
         "Travel around the world! Pokémon may only appear in specific locations.",
         "Want to try the latest features? Check out Feature Flags in your Trainer Card.",
+        "Different Pokémon appear if you use different PokéBalls. Try to collect a bunch of them.",
+        "You can convert a Pokémon by visiting the Move Tutor.",
       ]
       const selectedTip = tips[Math.floor(Math.random() * tips.length)]
       document.getElementById('tip').innerText = selectedTip

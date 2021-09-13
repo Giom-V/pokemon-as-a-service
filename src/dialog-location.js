@@ -5,6 +5,17 @@ import * as Pkmn from './shared/pokemon'
 import './shared-styles.js';
 import { getForecasts } from './utils.js';
 
+const timeOfDay = (localDate) => {
+  if (localDate.hour() > 6 && localDate.hour() <= 18) {
+    return 'Day'
+  }
+  return 'Night'
+}
+
+const isDusk = (localDate) => {
+  return localDate.hour() === 19 // 7pm
+}
+
 class DialogLocation extends PolymerElement {
   static get template() {
     return html`
@@ -55,6 +66,8 @@ class DialogLocation extends PolymerElement {
       <br>
 
       <!-- Time of day -->
+      <b>Local Time:</b> {{localTimeString}} ({{localTimeDay}})
+      <br>
 
       <!-- Swarms -->
       <span>
@@ -159,11 +172,26 @@ class DialogLocation extends PolymerElement {
 
   async open() {
     await this.prepareDialog()
+    this.updateTime()
     this.$.dialog.open()
   }
 
   close() {
     this.$.dialog.close()
+  }
+
+  updateTime() {
+    const currentLocation = Globe[this.currentId]
+    let loc = spacetime()
+    loc = loc.goto(currentLocation.timezone)
+
+    this.localTimeString = loc.format('{time}')
+    this.localTimeDay = (() => {
+      if (isDusk(loc)) {
+        return 'Dusk'
+      }
+      return timeOfDay(loc)
+    })()
   }
 
   async updateInfoFromLocation() {
