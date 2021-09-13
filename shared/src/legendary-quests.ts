@@ -70,6 +70,9 @@ export const KYUREM = 'DRAGONSHELL'
 export const KELDEO = 'DARTAGNAN'
 export const MELOLETTA = 'FOLKMUSIC'
 export const GENESECT = 'PLASMABUG'
+export const KYUREM_BLACK = 'BLACKDRAGON'
+export const KYUREM_WHITE = 'WHITEDRAGON'
+export const THERIAN = 'LOOKING_GLASS'
 
 const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 
@@ -1357,8 +1360,7 @@ export const getRevealGlass: LegendaryQuest = {
     completed: requireItem(['tm-Secret Sword', 'tm-Relic Song']),
     msg: 'Have you heard mythical stories of musketeers and folk tunes?'
   }, {
-    // completed: requireItem(['dnasplicerblack', 'dnasplicerwhite']),
-    completed: (r) => false,
+    completed: requireItem(['dnasplicerblack', 'dnasplicerwhite']),
     msg: 'Perhaps the scientist Colress knows more about the Djinns. Have you worked with him before?',
   }]
 }

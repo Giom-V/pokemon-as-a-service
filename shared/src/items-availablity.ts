@@ -630,6 +630,8 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       Pokemon(P.Shaymin, {form: 'sky'}),
       Pokemon(P.Meloetta, {form: 'pirouette'}),
       Pokemon(P.Keldeo, {form: 'resolute'}),
+      Pokemon(P.Kyurem, {form: 'black'}),
+      Pokemon(P.Kyurem, {form: 'white'}),
     ],
     pokemon: {
       [P.Castform_Sunny]: {
@@ -663,7 +665,15 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       [Pokemon(P.Meloetta, {form: 'pirouette'})]: {
         badge: Pokemon(P.Meloetta, {form: 'aria'}),
         changeForm: true,
-      }
+      },
+      [Pokemon(P.Kyurem, {form: 'black'})]: {
+        badge: P.Kyurem,
+        changeForm: true,
+      },
+      [Pokemon(P.Kyurem, {form: 'white'})]: {
+        badge: P.Kyurem,
+        changeForm: true,
+      },
     },
     usable: () => true,
     consumes: () => false,
@@ -906,6 +916,66 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
       },
       [P.Rotom_Wash]: {
         badge: P.Rotom,
+        changeForm: true,
+      },
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  dnasplicerblack: {
+    filter: [P.Kyurem],
+    pokemon: {
+      [P.Kyurem]: {
+        badge: Pokemon(P.Kyurem, {form: 'black'}),
+        changeForm: true,
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  dnasplicerwhite: {
+    filter: [P.Kyurem],
+    pokemon: {
+      [P.Kyurem]: {
+        badge: Pokemon(P.Kyurem, {form: 'white'}),
+        changeForm: true,
+      }
+    },
+    usable: () => true,
+    consumes: () => false,
+  },
+  revealglass: {
+    filter: [
+      Pokemon(P.Tornadus, {form: 'incarnate'}),
+      Pokemon(P.Tornadus, {form: 'therian'}),
+      Pokemon(P.Thundurus, {form: 'incarnate'}),
+      Pokemon(P.Thundurus, {form: 'therian'}),
+      Pokemon(P.Landorus, {form: 'incarnate'}),
+      Pokemon(P.Landorus, {form: 'therian'}),
+    ],
+    pokemon: {
+      [Pokemon(P.Tornadus, {form: 'incarnate'})]: {
+        badge: Pokemon(P.Tornadus, {form: 'therian'}),
+        changeForm: true,
+      },
+      [Pokemon(P.Tornadus, {form: 'therian'})]: {
+        badge: Pokemon(P.Tornadus, {form: 'incarnate'}),
+        changeForm: true,
+      },
+      [Pokemon(P.Thundurus, {form: 'incarnate'})]: {
+        badge: Pokemon(P.Thundurus, {form: 'therian'}),
+        changeForm: true,
+      },
+      [Pokemon(P.Thundurus, {form: 'therian'})]: {
+        badge: Pokemon(P.Thundurus, {form: 'incarnate'}),
+        changeForm: true,
+      },
+      [Pokemon(P.Landorus, {form: 'incarnate'})]: {
+        badge: Pokemon(P.Landorus, {form: 'therian'}),
+        changeForm: true,
+      },
+      [Pokemon(P.Landorus, {form: 'therian'})]: {
+        badge: Pokemon(P.Landorus, {form: 'incarnate'}),
         changeForm: true,
       },
     },

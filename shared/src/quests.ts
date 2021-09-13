@@ -5,6 +5,7 @@ import * as L from "./legendary-quests"
 import { BadgeId } from "./pokemon/types"
 import { quest } from "./sprites"
 import { regions } from "./pokedex"
+import { ItemId } from "./type-item"
 
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
@@ -26,6 +27,7 @@ export interface Quest {
   title: string
   hint: string[]
   encounter?: BadgeId,
+  item?: ItemId,
   recyclable?: boolean
   quest?: LegendaryQuest
   gate?: 'yuQPa32crRiPBJvi9HU9' | 'LcyYjBeK4KAq1BkYgzlx' |
@@ -478,6 +480,30 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   hint: ['You have learned of a rumor that Team Plasma has created a Pokémon.'],
   encounter: P.Genesect,
   recyclable: true,
+}, {
+  docId: L.KYUREM_BLACK,
+  quest: L.captureKyuremBlack,
+  badge: 'blackkyurem',
+  title: 'Colress Experiment 1',
+  gate: CATCH_CHARM_BW,
+  hint: ['A rogue scientist from Team Plasma has continued their experiments.'],
+  item: 'dnasplicerblack',
+}, {
+  docId: L.KYUREM_WHITE,
+  quest: L.captureKyuremWhite,
+  badge: 'whitekyurem',
+  title: 'Colress Experiment 2',
+  gate: CATCH_CHARM_BW,
+  hint: ['A rogue scientist from Team Plasma has been seen at academic conferences.'],
+  item: 'dnasplicerwhite',
+}, {
+  docId: L.THERIAN,
+  quest: L.getRevealGlass,
+  badge: 'therian',
+  title: 'Through the Looking Glass',
+  gate: CATCH_CHARM_BW,
+  hint: ['The truth is out there, on the other side.'],
+  item: 'revealglass',
 }]
 
 const CATCH_QUESTS: PokedexQuest[] = [{
@@ -526,8 +552,8 @@ export const GLOBAL_QUEST_DATE = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'shinyAzelf',
   badge: 'potw-482-shiny',
   boss: Pokemon(P.Azelf, {shiny: true, var: 1}),
