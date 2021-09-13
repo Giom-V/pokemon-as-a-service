@@ -889,18 +889,6 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       'This raid has expired. Raid passes are returned once a day.')
   }
 
-  // Wait >15 sec after creation
-  if (timestamp.toMillis() > Date.now() - 1000 * 15) {
-    throw new functions.https.HttpsError('failed-precondition',
-      'This raid is still forming. Give it some time.')
-  }
-
-  // Wait >15s after last update
-  if (timestampUpdated.toMillis() > Date.now() - 1000 * 15) {
-    throw new functions.https.HttpsError('failed-precondition',
-      'Players are still preparing. Give them a second.')
-  }
-
   Object.values(raid.players!).forEach(player => {
     if (!player.ready && !override) {
       throw new functions.https.HttpsError('failed-precondition',
@@ -921,6 +909,16 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       if (raid.state === COMPLETED) {
         throw new functions.https.HttpsError('invalid-argument',
           'This raid already completed. It cannot be started again')
+      }
+      // Wait >15 sec after creation
+      if (timestamp.toMillis() > Date.now() - 1000 * 15) {
+        throw new functions.https.HttpsError('failed-precondition',
+          'This raid is still forming. Give it some time.')
+      }
+      // Wait >15s after last update
+      if (timestampUpdated.toMillis() > Date.now() - 1000 * 15) {
+        throw new functions.https.HttpsError('failed-precondition',
+          'Players are still preparing. Give them a second.')
       }
       await transaction.update(doc.ref, {
         state: IN_PROGRESS,
@@ -1110,6 +1108,29 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       }
     }
     console.log(`${raidId} - Prizes Map: ${JSON.stringify(prizesMap)}`)
+  } else {
+    // Here we should update the record result (not a win) for every user.
+    try {
+      for (const userId of playerIds) {
+        return db.runTransaction(async transaction => {
+          const userDoc = await transaction.get(db.collection('users').doc(userId))
+          if (!userDoc.exists) return Promise.resolve()
+          const user = userDoc.data() as UserDoc
+
+          let {raidRecord} = user
+          if (raidRecord) {
+            raidRecord[result.result]++
+          } else {
+            raidRecord = [0, 0, 0, 0]
+            raidRecord[result.result]++
+          }
+          await transaction.update(userDoc.ref, { raidRecord })
+          return userDoc.id
+        })
+      }
+    } catch (e) {
+      console.error(`${raidId} - Cannot update raid record for user`)
+    }
   }
   console.log(`${raidId} - Final stretch`)
 
@@ -1278,7 +1299,7 @@ exports.raid_dispense = functions.runWith(raidDispenseRuntime)
     .pubsub.schedule('0 1 */1 * *').onRun(async _ => {
 
   let dispenses = 0
-  await forEveryUser(async (user, ref) => {
+  await forEveryUser(['items.raidpass', '<', 25], async (user, ref) => {
     const max = (() => {
       const wealth = calculateNetWorth(user)
       if (wealth > 1_000_000) return 10

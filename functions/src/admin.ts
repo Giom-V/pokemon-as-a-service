@@ -11,7 +11,7 @@ import { calculateNetWorth } from './users.utils'
 import {salamander, SalamanderRef} from './salamander'
 import { RuntimeOptions } from 'firebase-functions';
 import { datastore } from './shared/pokemon';
-import { Badge, Pokemon } from './shared/badge2'
+import { Badge, MATCH_REQS, Pokemon } from './shared/badge2'
 import {PokemonForm} from './shared/pokemon/types'
 const bucket = admin.storage().bucket()
 const db = salamander(admin.firestore())
@@ -48,6 +48,43 @@ async function getNewToken(oAuth2Client, callback) {
 }
 
 /**
+ * Creates an array of all valid badge IDs
+ * @returns An array of all valid badge IDs for syncing
+ */
+function getValidBadges() {
+  const validBadges = new Set()
+  SHINY_LIST_ALL.map(simple => `${simple}-shiny`).forEach(badge => {
+    validBadges.add(badge)
+  })
+
+  for (const [key, value] of Object.entries(datastore)) {
+    if (value.syncableForms) {
+      for (const form of value.syncableForms) {
+        validBadges.add(`${key}-${form}`)
+        validBadges.add(`${key}-${form}-shiny`)
+      }
+    }
+    if (value.forms) {
+      for (const form of value.forms) {
+        validBadges.add(`${key}-${form}`)
+        validBadges.add(`${key}-${form}-shiny`)
+      }
+    }
+    if (value.gender) {
+      for (const form of value.gender) {
+        validBadges.add(`${key}-${form}`)
+        validBadges.add(`${key}-${form}-shiny`)
+      }
+    }
+  }
+
+  for (let i = 1; i <= 649; i++) {
+    validBadges.add(`potw-${i.toString().padStart(3, '0')}`)
+  }
+  return [...validBadges]
+}
+
+/**
  * Prints the names and majors of students in a sample spreadsheet:
  * @see https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit
  * @param {google.auth.OAuth2} auth The authenticated Google OAuth client.
@@ -57,21 +94,7 @@ async function syncBadgesToSheet(auth) {
 
   const timestamp = new Date();
 
-  const validBadges = [
-    ...Object.values(datastore)
-      .filter(value => value.syncableForms)
-      .map(value => value.syncableForms),
-    ...Object.values(datastore)
-      .filter(value => value.forms)
-      .map(value => value.forms),
-    ...SHINY_LIST_ALL.map(simple => `${simple}-shiny`),
-  ]
-  for (let i = 1; i <= 493; i++) {
-    validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
-  }
-  for (let i = 495; i <= 503; i++) {
-    validBadges.push(`potw-${i.toString().padStart(3, '0')}`)
-  }
+  const validBadges = getValidBadges()
 
   const defaultBadgesArray: string[] = []
   for (let i = 1; i <= GROUP_BADGE_ID; i++) {
@@ -491,7 +514,10 @@ exports.admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendari
     let needsUpdate = false
 
     for (const [badgeId, questId] of Object.entries(legendarySpeciesKeyMap)) {
-      if (!currentBadges.includes(badgeId as P.BadgeId) && hiddenItemsFound.includes(questId!)) {
+      // Force Shaymin-Sky to 'Shaymin' so that people can't just convert their
+      // Shaymin and keep getting them for free.
+      const hasPokemon = Badge.match(new Badge(badgeId).toSimple(), currentBadges, MATCH_REQS).match
+      if (hasPokemon && hiddenItemsFound.includes(questId!)) {
         console.info(`User ${ref.id} (${ldap}) got rid of ${badgeId}: ${questId}`)
         needsUpdate = true
         hiddenItemsFound.splice(hiddenItemsFound.indexOf(questId!), 1)
@@ -504,6 +530,7 @@ exports.admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendari
       recycles++
     }
   })
+  
   console.log(`OK, recycled for ${recycles} users`)
   return `OK, recycled for ${recycles} users`
 })
@@ -676,26 +703,31 @@ type IterativeCallback = (user: Users.Doc, ref: SalamanderRef) => void
  *
  * @param callback Logic to run on a subset of users
  */
-export async function forEveryUser(callback: IterativeCallback) {
+export async function forEveryUser(callback: IterativeCallback | any[], altCallback?: IterativeCallback) {
   const rdb = db._raw
   const LIMIT = 300
   let lastDoc: FirebaseFirestore.QueryDocumentSnapshot<FirebaseFirestore.DocumentData>
   while (true) {
-    const querySnapshot = await (async () => {
+    const query = (() => {
+      let q = rdb.collection('users') as any
+      if (Array.isArray(callback)) {
+        // Limit our query before advancing
+        q = q.where(callback[0], callback[1], callback[2])
+      }
       if (lastDoc!) {
         console.log('New iteration: start after', lastDoc!.id)
-        return await rdb.collection('users')
-          .orderBy('ldap')
+        return q
+          // .orderBy('ldap')
+
           .startAfter(lastDoc!)
           .limit(LIMIT)
-          .get()
       } else {
-        return await rdb.collection('users')
-        .orderBy('ldap')
+        return q
         .limit(LIMIT)
-        .get()
       }
     })()
+
+    const querySnapshot = await query.get()
     // Update token
     lastDoc = querySnapshot.docs[querySnapshot.docs.length-1];
 
@@ -706,7 +738,11 @@ export async function forEveryUser(callback: IterativeCallback) {
           // This is a virtual user, mostly used for testing and GTS
           continue;
       }
-      await callback(doc.data() as Users.Doc, new SalamanderRef(doc.ref))
+      if (Array.isArray(callback)) {
+        await altCallback!(doc.data() as Users.Doc, new SalamanderRef(doc.ref))
+      } else {
+        await callback(doc.data() as Users.Doc, new SalamanderRef(doc.ref))
+      }
     }
 
     if (querySnapshot.docs.length < LIMIT) {
