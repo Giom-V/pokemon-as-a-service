@@ -52,8 +52,9 @@ exports.gts_prune_stale_cron = gts.gts_prune_stale_cron
 exports.gts_cancel = gts.gts_cancel
 exports.gts_virtual_cron = gts.gts_virtual_cron
 
-const items = require('./items')
-exports.use_item = items.use_item
+import * as items from './items'
+export const use_item = items.use_item
+export const move_tutor = items.move_tutor
 
 const location = require('./location')
 exports.location_cron = location.location_cron

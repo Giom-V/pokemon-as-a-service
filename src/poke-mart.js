@@ -14,6 +14,7 @@ import * as Sprite from './shared/sprites.js';
 
 import { ITEMS, BAZAAR } from './shared/items-list'
 import { ObjectEntries } from './utils.js';
+import { datastore, get } from './shared/pokemon.js';
 
 class PokeMart extends PolymerElement {
   static get template() {
@@ -78,24 +79,43 @@ class PokeMart extends PolymerElement {
 
       <div id="base">
         <collapsible-card>
-          <span slot="title">My Bag</slot>
-          <div id="bag"></div>
+          <span slot="title">My Bag</span>
+          <div id="bag">
+            <template is="dom-repeat" items="{{myitems}}">
+              <span>
+                <sprite-item item="{{item.key}}"></sprite-item>
+                <small>x{{item.count}}</small>&emsp;
+              </span>
+            </template>
+          </div>
         </collapsible-card>
 
         <collapsible-card>
           <span slot="title">Buy</span>
           <div id="mart-buy-2"></div>
         </collapsible-card>
+
         <collapsible-card>
           <span slot="title">Sell</span>
           <div id="mart-sell-2"></div>
         </collapsible-card>
+
         <collapsible-card>
           <span slot="title">Bazaar</span>
           <p>The open bazaar features traveling merchants from all over.</p>
           <div id="mart-bazaar"></div>
         </collapsible-card>
 
+        <collapsible-card>
+          <span slot="title">Move Tutors</span>
+          <p>
+            You can teach your Pokémon new moves in exchange for
+            <strong>4 Heart Scales</strong>.
+          </p>
+          <paper-button raised on-tap="moveTutor">Select a Pokémon</paper-button>
+        </collapsible-card>
+
+        <pokemon-dialog id="pokemon"></pokemon-dialog>
       </div>
     `;
   }
@@ -104,19 +124,17 @@ class PokeMart extends PolymerElement {
 
   updateBag(userData) {
     this.items = userData.items;
-    this.$.bag.innerHTML = ''
-    ObjectEntries(this.items).forEach(([key, count]) => {
-      if (count > 0) {
-        // Have item
-        this.$.bag.innerHTML +=
-          `<span>
-            <sprite-item item="${key}"></sprite-item>
-            <small>x${count.toLocaleString()}</small>&emsp;
-          </span>`
-      }
-    })
+    this.set('myitems', ObjectEntries(this.items)
+      .filter(([key, count]) => count > 0)
+      .map(([key, count]) => {
+        return {
+          key,
+          count: count.toLocaleString()
+        }
+      }))
     this.updateMart2Items()
     this.loadMart2 = true
+    this.$.pokemon.update(userData)
   }
 
   updateMart2Items() {
@@ -124,6 +142,7 @@ class PokeMart extends PolymerElement {
       // Perform this once per page load
       return
     }
+    console.log('Load mart HTML')
     // Implement all of the logic for the second version of the mart
     // Inflate v2
     const htmlBuy = {}
@@ -437,13 +456,6 @@ class PokeMart extends PolymerElement {
   }
 
   loadPokeballIcons() {
-    this.icons.forEach(icon => {
-      this.$['bag'].innerHTML += `<span class="${icon.replace(/ /g, '-')}">
-        <img class="item-icon ${icon.replace(/ /g, '-')}"
-          alt="${icon}" title="${icon}" />
-          x<span id="count-${icon.replace(/ /g, '-')}">0</span>&emsp;</span>`
-    })
-
     window.requestAnimationFrame(() => {
       this.icons.forEach(icon => {
         this.$['base'].querySelectorAll(`img.${icon.replace(/ /g, '-')}`).forEach(element => {
@@ -480,6 +492,47 @@ class PokeMart extends PolymerElement {
   exchangeInverse(type, count) {
     return firebase.functions().httpsCallable('exchange_inverse')({ type, count })
       .then(() => { })
+  }
+
+  moveTutor(ev) {
+    // Only show eligible tutorable Pokemon
+    const filter = Object.entries(datastore)
+      .filter(([key, value]) => value.novelMoves !== undefined && value.novelMoves.length >= 4)
+      .map(([key, value]) => key)
+    this.$.pokemon.useFilter(filter)
+    this.$.pokemon.openDialog()
+    this.$.pokemon.onConfirm = ([selection]) => {
+      console.log('Move Tutor', selection)
+      const pkmn = get(selection)
+      const novelMoves = pkmn.novelMoves[3]
+      // Show confirmation
+      document.getElementById('quest-dialog-head').innerText = 'Confirm Tutoring'
+      document.getElementById('quest-dialog-details').innerHTML = `
+        Let the <strong>Move Tutor</strong> teach your
+        <stong>${pkmn.species}</strong>?<br><br>
+        It will learn the moves:
+        <ul>
+        ${novelMoves.map(move =>
+          `<li><move-span move="${move}"></move-span></li>`)
+          .join('')}
+        </ul>
+        <paper-button raised id="btn-confirm">OK</paper-button>
+      `
+      document.getElementById('quest-dialog').open()
+      window.requestAnimationFrame(() => {
+        document.getElementById('btn-confirm').onclick = async () => {
+          console.log('Confirm event')
+          try {
+            await firebase.functions()
+              .httpsCallable('move_tutor')({ tutorId: 3, species: selection })
+            document.getElementById('quest-dialog-details').innerHTML = 'Done!'
+          } catch (e) {
+            console.error(e)
+            alert('Error', e)
+          }
+        }
+      })
+    }
   }
 
   ready() {

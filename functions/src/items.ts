@@ -205,7 +205,7 @@ export const move_tutor = functions.https.onCall(async (data: MoveTutorRequest, 
         `You cannot teach any moves to ${species}.`)
     }
 
-    if (Pkmn.get(species)!.novelMoves!.length > tutorId) {
+    if (Pkmn.get(species)!.novelMoves!.length <= tutorId) {
       throw new functions.https.HttpsError('failed-precondition',
         `This move tutor is not available for ${species}.`)
     }
