@@ -166,12 +166,12 @@ class TradeRoom extends PolymerElement {
     // Either you're the host or you can join (or you cannot join)
     this.db.collection('trades').doc(roomId).onSnapshot(doc => {
       if (!doc.exists) {
-        alert('ERRNO 1')
+        alert('This trade room does not exist.')
         return
       }
       const data = doc.data()
       if (!data.active) {
-        alert('ERRNO 3')
+        alert('This trade room has been closed.')
         return
       }
       // Get a 'role'
