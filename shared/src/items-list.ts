@@ -1295,6 +1295,25 @@ const ITEMS_BATTLE: ItemList = {
   flyinggem: GEM('Flying'),
   psychicgem: GEM('Psychic'),
   fairygem: GEM('Fairy'),
+  steelgem: GEM('Steel'),
+  mentalherb: {
+    label: 'Mental Herb', category: 'battle',
+    description: 'Treats any mental conditions the holder receives in battle.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  powerherb: {
+    label: 'Power Herb', category: 'battle',
+    description: 'Treats any issues arising from recharging.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  whiteherb: {
+    label: 'White Herb', category: 'battle',
+    description: 'Treats any stat drops the holder gets.',
+    buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
 }
 
 /**
@@ -1822,6 +1841,22 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Imprison')]: genTr(79, 'Imprison', {
     buy: 0, sell: 5,
   }),
+  /*[TX('tr', 'Confide')]: genTr(79, 'Confide', {
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Electric Terrain')]: genTr(79, 'Electric Terrain', {
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Grassy Terrain')]: genTr(79, 'Grassy Terrain', {
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Misty Terrain')]: genTr(79, 'Misty Terrain', {
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Psychic Terrain')]: genTr(79, 'Psychic Terrain', {
+    buy: 0, sell: 5,
+  }),
+  */
 }
 
 const ITEMS_KEY: ItemList = {

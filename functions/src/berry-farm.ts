@@ -90,8 +90,8 @@ export function mutateBerry(left: BerryPlot, berry: BerryPlot, right: BerryPlot)
 const weeds: ItemId[] = [
   'tinymushroom', 'bigmushroom', 'absorbbulb', 'miracleseed',
   'healthwing', 'musclewing', 'resistwing', 'geniuswing', 'cleverwing', 'swiftwing',
+  'powerherb', 'whiteherb', 'mentalherb',
   /*fossils,*/ /*'tartapple', 'sweetapple',*/ /*'galaricatwig',*/
-  /*feathers*/
 ]
 
 export const berry_plot = functions.https.onCall(async (data, context) => {

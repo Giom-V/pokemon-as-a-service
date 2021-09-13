@@ -1222,6 +1222,7 @@ export const Inventory: Inventory = {
     onCasterMove: nop,
     onTargetMove: nop,
     onTurnEnd: (caster) => {
+      if (getCondition(caster, 'Switcherooed')) return newLog()
       caster.attack *= 1.1
       caster.spAttack *= 1.1
       return newLog()
@@ -1722,6 +1723,63 @@ export const Inventory: Inventory = {
     onTurnEnd: nop,
     onTargetMove: nop,
   },
+  mentalherb: {
+    name: 'Mental Herb',
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: (caster) => {
+      const log = newLog()
+      if (getCondition(caster, 'Infatuated')) {
+        log.add(`${caster.species} used its Mental Herb`)
+        removeCondition(caster, 'Infatuated')
+      }
+      return log
+    }
+  },
+  whiteherb: {
+    name: 'White Herb',
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: (caster) => {
+      const log = newLog()
+      let consume = false
+      if (caster.statBuffs.attack < 0) {
+        consume = true
+        caster.statBuffs.attack = 0
+      }
+      if (caster.statBuffs.defense < 0) {
+        consume = true
+        caster.statBuffs.defense = 0
+      }
+      if (caster.statBuffs.spAttack < 0) {
+        consume = true
+        caster.statBuffs.spAttack = 0
+      }
+      if (caster.statBuffs.spDefense < 0) {
+        consume = true
+        caster.statBuffs.spDefense = 0
+      }
+      if (caster.statBuffs.speed < 0) {
+        consume = true
+        caster.statBuffs.speed = 0
+      }
+      if (consume) {
+        log.add(`${caster.species} returned its stats to normal`)
+        caster.heldItemConsumed = true
+        caster.heldItemTotallyConsumed = true
+      }
+      return log
+    }
+  },
+  powerherb: {
+    name: 'Power Herb',
+    onBattleStart: nop,
+    onCasterMove: nop,
+    onTargetMove: nop,
+    onTurnEnd: nop,
+  }
 }
 
 // Add in all TM/TRs
