@@ -259,8 +259,8 @@ const POWER_BY_HP = (input: MoveInput) => {
 const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move<MoveId>, msg: string) => {
   if (target.heldItem && !target.heldItemConsumed) {
     // Nom nom
-    target.heldItem.onCasterMove(caster, target, move, false)
-    target.heldItem.onTargetMove(caster, target, move, false)
+    target.heldItem.onCasterMove?.(caster, target, move, false)
+    target.heldItem.onTargetMove?.(caster, target, move, false)
     target.heldItemConsumed = true
     return {
       msg: [`${caster.species} ${msg} ${target.species}'s ${target.heldItem.name}!`]
