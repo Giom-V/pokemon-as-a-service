@@ -2179,7 +2179,7 @@ export const unova: PokemonData = {
   },
   'potw-608': {
     species: 'Lampent', type1: 'Ghost', type2: 'Fire',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'FALSE', release: 'greatball',
     eggBase: 'potw-607', eggGroup: ['Amorphous'], levelTo: 'potw-609',
     pokedex: `This ominous Pokémon is feared. Through cities it wanders, searching for the spirits of the fallen.`,
     hp: 60, attack: 40, defense: 60, spAttack: 95, spDefense: 60, speed: 55,
@@ -2198,7 +2198,7 @@ export const unova: PokemonData = {
   },
   'potw-609': {
     species: 'Chandelure', type1: 'Ghost', type2: 'Fire',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     eggBase: 'potw-607', eggGroup: ['Amorphous'],
     pokedex: `It absorbs a spirit, which it then burns. By waving the flames on its arms, it puts its foes into a hypnotic trance.`,
     hp: 60, attack: 55, defense: 90, spAttack: 145, spDefense: 90, speed: 80,
@@ -2237,7 +2237,7 @@ export const unova: PokemonData = {
   },
   'potw-611': {
     species: 'Fraxure', type1: 'Dragon',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'FALSE', release: 'greatball',
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'],
     levelAt: 48, levelTo: 'potw-612',
     pokedex: `Since a broken tusk will not grow back, they diligently sharpen their tusks on river rocks after they've been fighting.`,
@@ -2257,7 +2257,7 @@ export const unova: PokemonData = {
   },
   'potw-612': {
     species: 'Haxorus', type1: 'Dragon',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'],
     pokedex: `They are kind but can be relentless when defending territory. They challenge foes with tusks that can cut steel.`,
     hp: 76, attack: 147, defense: 90, spAttack: 60, spDefense: 70, speed: 97,
@@ -2740,7 +2740,7 @@ export const unova: PokemonData = {
   },
   'potw-637': {
     species: 'Volcarona', type1: 'Bug', type2: 'Fire',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     eggBase: 'potw-636', eggGroup: ['Bug'],
     pokedex: `When volcanic ash darkened the atmosphere, it is said that Volcarona's fire provided a replacement for the sun.`,
     hp: 85, attack: 60, defense: 65, spAttack: 135, spDefense: 105, speed: 100,
@@ -2829,6 +2829,21 @@ export const unova: PokemonData = {
       
     ]
   },
+  'potw-641-therian': {
+    species: 'Tornadus', type1: 'Flying',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
+    hp: 79, attack: 100, defense: 80, spAttack: 110, spDefense: 90, speed: 121,
+    move: ['Hurricane'],
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Iron Tail', 'Icy Wind', 'Facade', 
+      'Aerial Ace', 'Extrasensory', 'Sludge Wave', 'Sky Drop', 'Giga Impact', 
+      'Fly', 'Dark Pulse', 'Secret Power', 'Superpower', 'Protect', 
+      'Swagger', 'Bulk Up', 'Agility', 'Defog', 'Rain Dance', 
+      'Knock Off', 'Embargo', 'Tailwind', 'Attract', 'Substitute', 
+      
+    ]
+  },
   'potw-642': {
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
@@ -2859,9 +2874,24 @@ export const unova: PokemonData = {
       'Nasty Plot', 'Embargo', 'Attract', 'Substitute', 
     ]
   },
+  'potw-642-therian': {
+    species: 'Thundurus', type1: 'Electric', type2: 'Flying',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
+    hp: 79, attack: 105, defense: 70, spAttack: 145, spDefense: 80, speed: 101,
+    move: ['Thunder', 'Sky Drop'],
+    moveTMs: [
+      'Hyper Beam', 'Thunder Punch', 'Snore', 'Thunderbolt', 'Iron Tail', 
+      'Shock Wave', 'Facade', 'Flash Cannon', 'Charge Beam', 'Sludge Wave', 
+      'Electroweb', 'Sky Drop', 'Giga Impact', 'Fly', 'Dark Pulse', 
+      'Secret Power', 'Superpower', 'Protect', 'Swagger', 'Thunder Wave', 
+      'Bulk Up', 'Agility', 'Defog', 'Rain Dance', 'Knock Off', 
+      'Nasty Plot', 'Embargo', 'Attract', 'Substitute', 
+    ]
+  },
   'potw-643': {
     species: 'Reshiram', type1: 'Dragon', type2: 'Fire',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `This Pokémon appears in legends. It sends flames into the air from its tail, burning up everything around it.`,
     hp: 100, attack: 120, defense: 100, spAttack: 150, spDefense: 120, speed: 90,
     move: ['Dragon Pulse', 'Blue Flare'],
@@ -2877,7 +2907,7 @@ export const unova: PokemonData = {
   },
   'potw-644': {
     species: 'Zekrom', type1: 'Dragon', type2: 'Electric',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Concealing itself in lightning clouds, it flies throughout the Unova region. It creates electricity in its tail.`,
     hp: 100, attack: 150, defense: 120, spAttack: 120, spDefense: 100, speed: 90,
     move: ['Dragon Claw', 'Bolt Strike'],
@@ -2911,6 +2941,21 @@ export const unova: PokemonData = {
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 125, defense: 90, spAttack: 115, spDefense: 80, speed: 101,
+    move: ['Earthquake', 'Fly'],
+    moveTMs: [
+      'Hyper Beam', 'Snore', 'Dig', 'Earthquake', 'Iron Tail', 
+      'Rock Tomb', 'Facade', 'Extrasensory', 'Rock Slide', 'Stone Edge', 
+      'Sludge Wave', 'Bulldoze', 'Giga Impact', 'Fly', 'Secret Power', 
+      'Superpower', 'Protect', 'Swagger', 'Bulk Up', 'Calm Mind', 
+      'Defog', 'Sandstorm', 'Knock Off', 'Swords Dance', 'Rock Polish', 
+      'Attract', 'Substitute', 'Imprison', 
+    ]
+  },
+  'potw-645-therian': {
+    species: 'Landorus', type1: 'Ground', type2: 'Flying',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
+    hp: 89, attack: 145, defense: 90, spAttack: 105, spDefense: 80, speed: 91,
     move: ['Earthquake', 'Fly'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Dig', 'Earthquake', 'Iron Tail', 
