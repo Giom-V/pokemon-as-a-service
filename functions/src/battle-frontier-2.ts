@@ -134,10 +134,10 @@ export function attack(params: AttackParams): Log {
   }
 
   if (casterItem && !caster.heldItemConsumed && !field.magicRoom) {
-    log.push(casterItem.onCasterMove(caster, target, move, caster.heldItemConsumed))
+    log.push(casterItem.onCasterMove?.(caster, target, move, caster.heldItemConsumed))
   }
   if (targetItem && !target.heldItemConsumed && !field.magicRoom) {
-    log.push(targetItem.onTargetMove(caster, target, move, target.heldItemConsumed))
+    log.push(targetItem.onTargetMove?.(caster, target, move, target.heldItemConsumed))
   }
   if (field.weather) {
     log.push(field.weather.onCasterMove(caster, target, move))
@@ -705,7 +705,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
 
   battlers.forEach(caster => {
     if (caster.heldItem && !caster.heldItemConsumed && !field.magicRoom) {
-      log.push!(caster.heldItem.onTurnEnd(caster, caster.heldItemConsumed, field))
+      log.push!(caster.heldItem.onTurnEnd?.(caster, caster.heldItemConsumed, field))
     }
     if (caster.status && caster.currentHp > 0) {
       log.push!(caster.status.onTurnEnd(caster, caster.status))
@@ -866,7 +866,7 @@ export function execute(
     }
     if (pkmn.heldItem) {
       // NOTE: Will hardcoding to index 0 backfire at some point?
-      log.push!(pkmn.heldItem.onBattleStart(pkmn, opponents[0], false))
+      log.push!(pkmn.heldItem.onBattleStart?.(pkmn, opponents[0], false))
     }
   }
   for (const pkmn of opponents) {

@@ -3,11 +3,11 @@ import { logHeal, Item, Pokemon, newLog, logDamage, Stat, Move } from "./types"
 import { StatusMap } from "./status"
 import { Type } from "../shared/pokemon/types"
 import { MoveId } from "../shared/type-move"
-import { Badge } from "../shared/badge"
+import { Badge } from "../shared/badge2"
 import * as P from '../shared/type-pokemon'
 import {ItemId} from '../shared/type-item'
 import { ITEMS } from "../shared/items-list"
-import { turn, typeMultiplier } from "../battle-frontier-2"
+import { typeMultiplier } from "../battle-frontier-2"
 import { randomItem } from "../utils"
 import { typeMatchup } from "./matchup"
 
@@ -38,9 +38,6 @@ const itemTechnicalMachine = (move: MoveId) => {
       }
       return { msg: [`${caster.species} learned the move ${move}`] }
     },
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   }
 }
 
@@ -62,9 +59,6 @@ const itemTechnicalRecord = (move: MoveId) => {
         msg: [`${caster.species} learned the move ${move}`]
       }
     },
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   }
 }
 
@@ -99,10 +93,6 @@ const arceusType = (type: Type) => {
 const nothing = () => {
   return {
     name: '',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
-    onCasterMove: nop
   }
 }
 
@@ -163,302 +153,173 @@ export const Inventory: Inventory = {
   /* TYPE-BOOSTING ITEMS */
   blackbelt: {
     name: 'Black Belt',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Fighting')
   },
   blackglasses: {
     name: 'Black Glasses',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Dark')
   },
   charcoal: {
     name: 'Charcoal',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Fire')
   },
   dragonfang: {
     name: 'Dragon Fang',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Dragon')
   },
   hardstone: {
     name: 'Hard Stone',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Rock')
   },
   magnet: {
     name: 'Magnet',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Electric')
   },
   metalcoat: {
     name: 'Metal Coat',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Steel')
   },
   miracleseed: {
     name: 'Miracle Seed',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Grass')
   },
   mysticwater: {
     name: 'Mystic Water',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Water')
   },
   nevermeltice: {
     name: 'Never-Melt Ice',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Ice')
   },
   poisonbarb: {
     name: 'Poison Barb',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Poison')
   },
   sharpbeak: {
     name: 'Sharp Beak',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Flying')
   },
   silkscarf: {
     name: 'Silk Scarf',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Normal')
   },
   silverpowder: {
     name: 'Silver Powder',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Bug')
   },
   softsand: {
     name: 'Soft Sand',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Ground')
   },
   spelltag: {
     name: 'Spell Tag',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Ghost')
   },
   twistedspoon: {
     name: 'Twisted Spoon',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Psychic')
   },
   /* BERRIES */
   pomeg: {
     name: 'Pomeg Berry',
-    onBattleStart: nop,
-    onTargetMove:nop,
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   kelpsy: {
     name: 'Kelpsy Berry',
-    onBattleStart: nop,
-    onTargetMove:nop,
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   chilan: {
     name: 'Chilan Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Normal', 'Chilan Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   occa: {
     name: 'Occa Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Fire', 'Occa Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   passho: {
     name: 'Passho Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Water', 'Passho Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   wacan: {
     name: 'Wacan Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Electric', 'Wacan Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   rindo: {
     name: 'Rindo Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Grass', 'Rindo Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   yache: {
     name: 'Yache Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Ice', 'Yache Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   chople: {
     name: 'Chople Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Fighting', 'Chople Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   kebia: {
     name: 'Kebia Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Poison', 'Kebia Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   shuca: {
     name: 'Shuca Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Ground', 'Shuca Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   coba: {
     name: 'Coba Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Flying', 'Coba Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   payapa: {
     name: 'Payapa Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Psychic', 'Payapa Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   tanga: {
     name: 'Tanga Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Bug', 'Tanga Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   charti: {
     name: 'Charti Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Rock', 'Charti Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   kasib: {
     name: 'Kasib Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Ghost', 'Kasib Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   haban: {
     name: 'Haban Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Dragon', 'Haban Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   colbur: {
     name: 'Colbur Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Dark', 'Colbur Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   babiri: {
     name: 'Babiri Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Steel', 'Babiri Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   liechi: {
     name: 'Liechi Berry',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
     onTurnEnd: pinchBerry('attack', 'Liechi Berry'),
   },
   ganlon: {
     name: 'Ganlon Berry',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
     onTurnEnd: pinchBerry('defense', 'Ganlon Berry'),
   },
   salac: {
     name: 'Salac Berry',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
     onTurnEnd: pinchBerry('speed', 'Salac Berry'),
   },
   petaya: {
     name: 'Petaya Berry',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
     onTurnEnd: pinchBerry('spAttack', 'Petaya Berry'),
   },
   apicot: {
     name: 'Apicot Berry',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
     onTurnEnd: pinchBerry('spDefense', 'Apicot Berry'),
   },
   roseli: {
     name: 'Roseli Berry',
-    onBattleStart: nop,
     onTargetMove: halvingBerry('Fairy', 'Roseli Berry'),
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   jaboca: {
     name: 'Jaboca Berry',
-    onBattleStart: nop,
     onTargetMove: (caster, target, move, _) => {
       const log = newLog()
       if (move.attackKey === 'attack') {
@@ -474,12 +335,9 @@ export const Inventory: Inventory = {
       }
       return log
     },
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   rowap: {
     name: 'Rowap Berry',
-    onBattleStart: nop,
     onTargetMove: (caster, target, move, _) => {
       const log = newLog()
       if (move.attackKey === 'spAttack') {
@@ -495,14 +353,9 @@ export const Inventory: Inventory = {
       }
       return log
     },
-    onCasterMove: nop,
-    onTurnEnd: nop
   },
   lansat: {
     name: 'Lansat Berry',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
     onTurnEnd: (caster: Pokemon, consumed) => {
       // Boost crit-hit in pinch
       if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
@@ -518,9 +371,6 @@ export const Inventory: Inventory = {
   },
   starf: {
     name: 'Starf Berry',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
     onTurnEnd: (caster: Pokemon, consumed) => {
       // Boost random stat in pinch
       if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
@@ -537,9 +387,6 @@ export const Inventory: Inventory = {
   },
   enigma: {
     name: 'Enigma Berry',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
     onAfterTargetMove: (_, target: Pokemon, move: Move<unknown>, consumed: boolean, __) => {
       const typeEffective = typeMultiplier(target, move.type)
       const log = newLog()
@@ -551,13 +398,9 @@ export const Inventory: Inventory = {
       }
       return log
     },
-    onTurnEnd: nop,
   },
   micle: {
     name: 'Micle Berry',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
     onTurnEnd: (caster: Pokemon, consumed) => {
       // Replicate Starf Berry, as Accuracy does not exist
       // Boost random stat in pinch
@@ -575,9 +418,6 @@ export const Inventory: Inventory = {
   },
   cutsap: {
     name: 'Cutsap Berry',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
     onTurnEnd: (caster: Pokemon, consumed) => {
       if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
         APPLY_TEMP_STATUS(caster, {...StatusMap['Quick']})
@@ -601,9 +441,6 @@ export const Inventory: Inventory = {
       caster.heldItemTotallyConsumed = true
       return log
     },
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   aspear: {
     name: 'Aspear Berry',
@@ -619,9 +456,6 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   rawst: {
     name: 'Rawst Berry',
@@ -638,9 +472,6 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   chesto: {
     name: 'Chesto Berry',
@@ -656,16 +487,10 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   lum: {
     name: 'Lum Berry',
     onTurnEnd: removeStatus('ate a Lum Berry. It recovered.'),
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   cheri: {
     name: 'Cheri Berry',
@@ -682,9 +507,6 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   pecha: {
     name: 'Pecha Berry',
@@ -701,9 +523,6 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   persim: {
     name: 'Persim Berry',
@@ -720,9 +539,6 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   sitrus: {
     name: 'Sitrus Berry',
@@ -735,9 +551,6 @@ export const Inventory: Inventory = {
       caster.heldItemTotallyConsumed = true
       return log
     },
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   figy: {
     name:'Figy Berry',
@@ -752,17 +565,10 @@ export const Inventory: Inventory = {
       caster.heldItemTotallyConsumed = true
       return log
     },
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   /* OTHER HELD ITEMS */
   amuletcoin: {
     name: 'Amulet Coin',
-    onTargetMove: nop,
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
   },
   brightpowder: {
     name: 'Bright Powder',
@@ -770,9 +576,6 @@ export const Inventory: Inventory = {
       move.accuracy -= 0.1 // Remove 10% from accuracy
       return { msg: [] }
     },
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
   },
   focusband: {
     name: 'Focus Band',
@@ -788,10 +591,6 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
-    onTurnEnd: nop,
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   kingsrock: {
     name: 'King\'s Rock',
@@ -802,9 +601,6 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   leek: {
     name: 'Leek',
@@ -816,9 +612,6 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop
   },
   leftovers: {
     name: 'Leftovers',
@@ -829,9 +622,6 @@ export const Inventory: Inventory = {
       log.add(`${caster.species} restored some health with leftovers`)
       return log
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
   },
   lifeorb: {
     name: 'Life Orb',
@@ -840,9 +630,6 @@ export const Inventory: Inventory = {
       move.power *= 1.3
       return logDamage(caster, caster.totalHp / 10)
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   lightball: {
     name: 'Light Ball',
@@ -854,9 +641,6 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop
   },
   luckypunch: {
     name: 'Lucky Punch',
@@ -867,9 +651,6 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   metalpowder: {
     name: 'Metal Powder',
@@ -881,19 +662,13 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop
   },
   scopelens: {
     name: 'Scope Lens',
-    onBattleStart: nop,
     onCasterMove: (_, __, move) => {
       move.criticalHit *= 2
       return { msg: [] }
     },
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   thickclub: {
     name: 'Thick Club',
@@ -905,31 +680,18 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
-    onTargetMove: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
   },
   quickclaw: {
     name: 'Quick Claw',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
   },
   shellbell: {
     name: 'Shell Bell',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
     onAfterCasterMove: (caster, __, ___, ____, damage: number) => {
       return logHeal(caster, damage / 8)
     }
   },
   souldew: {
     name: 'Soul Dew',
-    onBattleStart: nop,
-    onTargetMove: nop,
     onCasterMove: (caster, _, move) => {
       // Increases Psychic/Dragon type moves
       if (caster.species === 'Latias' || caster.species === 'Latios') {
@@ -939,15 +701,11 @@ export const Inventory: Inventory = {
       }
       return {msg: []}
     },
-    onTurnEnd: nop,
   },
   /** Held items, RSE */
   seaincense: {
     name: 'Sea Incense',
     onCasterMove: boostType('Water'),
-    onTargetMove: nop,
-    onBattleStart: nop,
-    onTurnEnd: nop
   },
   laxincense: {
     // Same as Brightpowder
@@ -956,76 +714,52 @@ export const Inventory: Inventory = {
       move.accuracy -= 0.1 // Remove 10% from accuracy
       return { msg: [] }
     },
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
   },
   deepseatooth: {
     name: 'Deep Sea Tooth',
     onBattleStart: (caster) => {
       // Doubles spattack stat of Clamperl
-      if (Badge.toSimpleString(caster.badge) === P.Clamperl) {
+      if (new Badge(caster.badge).toSimple() === P.Clamperl) {
         caster.spAttack *= 2
       }
       return { msg: [] }
     },
-    onTargetMove: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
   },
   deepseascale: {
     name: 'Deep Sea Scale',
     onBattleStart: (caster) => {
       // Doubles spdef stat of Clamperl
-      if (Badge.toSimpleString(caster.badge) === P.Clamperl) {
+      if (new Badge(caster.badge).toSimple() === P.Clamperl) {
         caster.spDefense *= 2
       }
       return { msg: [] }
     },
-    onTargetMove: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
   },
   /** Held items, DPPt */
   rockincense: {
     name: 'Rock Incense',
     onCasterMove: boostType('Rock'),
-    onTargetMove: nop,
-    onBattleStart: nop,
-    onTurnEnd: nop
   },
   oddincense: {
     name: 'Odd Incense',
     onCasterMove: boostType('Psychic'),
-    onTargetMove: nop,
-    onBattleStart: nop,
-    onTurnEnd: nop
   },
   fullincense: {
     name: 'Full Incense',
-    onTargetMove: nop,
     onBattleStart: (caster) => {
       // Should make the caster last in the priority tier
       // But let's just cut the speed to be simpler
-      caster.speed /= 2 
+      caster.speed /= 2
       return nop()
     },
-    onCasterMove: nop,
-    onTurnEnd: nop,
   },
   roseincense: {
     name: 'Rose Incense',
     onCasterMove: boostType('Grass'),
-    onTargetMove: nop,
-    onBattleStart: nop,
-    onTurnEnd: nop
   },
   waveincense: {
     name: 'Wave Incense',
     onCasterMove: boostType('Water'),
-    onTargetMove: nop,
-    onBattleStart: nop,
-    onTurnEnd: nop
   },
   razorfang: {
     name: 'Razor Fang',
@@ -1036,9 +770,6 @@ export const Inventory: Inventory = {
       }
       return { msg: [] }
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   razorclaw: {
     name: 'Razor Claw',
@@ -1046,9 +777,6 @@ export const Inventory: Inventory = {
       move.criticalHit *= 2
       return { msg: [] }
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop
   },
   widelens: {
     name: 'Wide Lens',
@@ -1056,44 +784,26 @@ export const Inventory: Inventory = {
       move.accuracy *= 1.1
       return { msg: [] }
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop
   },
   pewtercrunchies: {
     name: 'Pewter Crunchies',
     onTurnEnd: removeStatus('ate Pewter Crunchies. It recovered.'),
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   ragecandybar: {
     name: 'Rage Candy Bar',
     onTurnEnd: removeStatus('ate a Rage Candy Bar. It recovered.'),
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   lavacookie: {
     name: 'Lava Cookie',
     onTurnEnd: removeStatus('ate a Lava Cookie. It recovered.'),
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   oldgateau: {
     name: 'Old Gateau',
     onTurnEnd: removeStatus(`ate an Old Gateau. It recovered.`),
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   casteliacone: {
     name: 'Castelia Cone',
     onTurnEnd: removeStatus(`ate a Castelia Cone. It recovered.`),
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
   },
   choiceband: {
     name: 'Choice Band',
@@ -1107,9 +817,6 @@ export const Inventory: Inventory = {
       return newLog()
       // It would not be fair to boost attack if there was only one usable move
     },
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   choicespecs: {
     name: 'Choice Specs',
@@ -1123,9 +830,6 @@ export const Inventory: Inventory = {
       return newLog()
       // It would not be fair to boost if there was only one usable move
     },
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   choicescarf: {
     name: 'Choice Scarf',
@@ -1139,9 +843,6 @@ export const Inventory: Inventory = {
       return newLog()
       // It would not be fair to boost if there was only one usable move
     },
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   expertbelt: {
     name: 'Expert Belt',
@@ -1152,9 +853,6 @@ export const Inventory: Inventory = {
       }
       return newLog()
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   blacksludge: {
     name: 'Black Sludge',
@@ -1170,9 +868,6 @@ export const Inventory: Inventory = {
       }
       return logDamage(caster, caster.totalHp / divisor)
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
   },
   flameorb: {
     name: 'Flame Orb',
@@ -1185,9 +880,6 @@ export const Inventory: Inventory = {
       }
       return newLog()
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
   },
   toxicorb: {
     name: 'Toxic Orb',
@@ -1201,9 +893,6 @@ export const Inventory: Inventory = {
       }
       return newLog()
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
   },
   metronome: {
     name: 'Metronome',
@@ -1219,8 +908,6 @@ export const Inventory: Inventory = {
       }
       return newLog()
     },
-    onCasterMove: nop,
-    onTargetMove: nop,
     onTurnEnd: (caster) => {
       if (getCondition(caster, 'Switcherooed')) return newLog()
       caster.attack *= 1.1
@@ -1233,7 +920,6 @@ export const Inventory: Inventory = {
     onTurnEnd: (caster) => {
       return logDamage(caster, caster.totalHp / 8)
     },
-    onBattleStart: nop,
     onTargetMove: (caster, target, move) => {
       const log = newLog()
       if (move.contact) {
@@ -1246,7 +932,6 @@ export const Inventory: Inventory = {
       }
       return log
     },
-    onCasterMove: nop,
   },
   adamantorb: {
     name: 'Adamant Orb',
@@ -1258,9 +943,6 @@ export const Inventory: Inventory = {
       }
       return newLog()
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   griseousorb: {
     name: 'Griseous Orb',
@@ -1272,9 +954,6 @@ export const Inventory: Inventory = {
       }
       return newLog()
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   lustrousorb: {
     name: 'Lustrous Orb',
@@ -1286,127 +965,90 @@ export const Inventory: Inventory = {
       }
       return newLog()
     },
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   insectplate: {
     name: 'Insect Plate',
     onBattleStart: arceusType('Bug'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Bug')
   },
   dreadplate: {
     name: 'Dread Plate',
     onBattleStart: arceusType('Dark'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Dark')
   },
   dracoplate: {
     name: 'Draco Plate',
     onBattleStart: arceusType('Dragon'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Dragon')
   },
   earthplate: {
     name: 'Earth Plate',
     onBattleStart: arceusType('Ground'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Ground')
   },
   fistplate: {
     name: 'Fist Plate',
     onBattleStart: arceusType('Fighting'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Fighting')
   },
   flameplate: {
     name: 'Flame Plate',
     onBattleStart: arceusType('Fire'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Fire')
   },
   icicleplate: {
     name: 'Icicle Plate',
     onBattleStart: arceusType('Ice'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Ice')
   },
   ironplate: {
     name: 'Iron Plate',
     onBattleStart: arceusType('Steel'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Steel')
   },
   meadowplate: {
     name: 'Meadow Plate',
     onBattleStart: arceusType('Grass'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Grass')
   },
   mindplate: {
     name: 'Mind Plate',
     onBattleStart: arceusType('Psychic'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Psychic')
   },
   pixieplate: {
     name: 'Pixie Plate',
     onBattleStart: arceusType('Fairy'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Fairy')
   },
   skyplate: {
     name: 'Sky Plate',
     onBattleStart: arceusType('Flying'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Flying')
   },
   splashplate: {
     name: 'Splash Plate',
     onBattleStart: arceusType('Water'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Water')
   },
   spookyplate: {
     name: 'Spooky Plate',
     onBattleStart: arceusType('Ghost'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Ghost')
   },
   stoneplate: {
     name: 'Stone Plate',
     onBattleStart: arceusType('Rock'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Rock')
   },
   toxicplate: {
     name: 'Toxic Plate',
     onBattleStart: arceusType('Poison'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Poison')
   },
   zapplate: {
     name: 'Zap Plate',
     onBattleStart: arceusType('Electric'),
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onCasterMove: boostType('Electric')
   },
   airballoon: {
@@ -1415,8 +1057,6 @@ export const Inventory: Inventory = {
       return newLog()
         .push(APPLY_TEMP_STATUS(caster, {...StatusMap['Float']}))
     },
-    onCasterMove: nop,
-    onTargetMove: nop,
     onAfterTargetMove: (caster) => {
       if (caster.heldItemConsumed) return newLog()
       removeCondition(caster, 'Float')
@@ -1425,13 +1065,9 @@ export const Inventory: Inventory = {
       return newLog()
         .add(`${caster.species}'s balloon popped!`)
     },
-    onTurnEnd: nop,
   },
   healthwing: {
     name: 'Health Wing',
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
     onTurnEnd: (caster) => {
       if (caster.heldItemConsumed) return newLog()
       caster.heldItemConsumed = true
@@ -1452,9 +1088,6 @@ export const Inventory: Inventory = {
       return newLog()
         .add(`${caster.species} ate a feather. Its attack improved.`)
     },
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   resistwing: {
     name: 'Resist Wing',
@@ -1466,9 +1099,6 @@ export const Inventory: Inventory = {
       return newLog()
         .add(`${caster.species} ate a feather. Its defense improved.`)
     },
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   geniuswing: {
     name: 'Genius Wing',
@@ -1480,9 +1110,6 @@ export const Inventory: Inventory = {
       return newLog()
         .add(`${caster.species} ate a feather. Its special attack improved.`)
     },
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   cleverwing: {
     name: 'Clever Wing',
@@ -1494,9 +1121,6 @@ export const Inventory: Inventory = {
       return newLog()
         .add(`${caster.species} ate a feather. Its special defense improved.`)
     },
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   swiftwing: {
     name: 'Swift Wing',
@@ -1508,16 +1132,9 @@ export const Inventory: Inventory = {
       return newLog()
         .add(`${caster.species} ate a feather. Its speed improved.`)
     },
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   absorbbulb: {
     name: 'Absorb Bulb',
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onAfterTargetMove: (caster, _, move) => {
       const log = newLog()
       if (caster.heldItemConsumed) return log
@@ -1531,10 +1148,6 @@ export const Inventory: Inventory = {
   },
   cellbattery: {
     name: 'Cell Battery',
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onAfterTargetMove: (caster, _, move) => {
       const log = newLog()
       if (caster.heldItemConsumed) return log
@@ -1548,11 +1161,6 @@ export const Inventory: Inventory = {
   },
   rockyhelmet: {
     name: 'Rocky Helmet',
-    onBattleStart: nop,
-    onTargetMove: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
-    onAfterCasterMove: nop,
     onAfterTargetMove: (caster, _, move) => {
       const log = newLog()
       if (!move.contact) return log
@@ -1569,9 +1177,6 @@ export const Inventory: Inventory = {
   },
   ringtarget: {
     name: 'Ring Target',
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
     onTargetMove: (caster, _, move) => {
       if (caster.heldItemConsumed) return newLog()
 
@@ -1587,16 +1192,9 @@ export const Inventory: Inventory = {
   },
   bindingband: {
     name: 'Binding Band',
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   eviolite: {
     name: 'Eviolite',
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
     onTargetMove: (caster, _, move) => {
       if (caster.levelTo) {
         move.power /= 1.5
@@ -1606,128 +1204,74 @@ export const Inventory: Inventory = {
   },
   fightinggem: {
     name: 'Fighting Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Fighting'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   darkgem: {
     name: 'Dark Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Dark'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   dragongem: {
     name: 'Dragon Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Dragon'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   rockgem: {
     name: 'Rock Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Rock'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   grassgem: {
     name: 'Grass Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Grass'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   watergem: {
     name: 'Water Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Water'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   icegem: {
     name: 'Ice Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Ice'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   groundgem: {
     name: 'Ground Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Ground'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   normalgem: {
     name: 'Normal Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Normal'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   buggem: {
     name: 'Bug Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Bug'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   ghostgem: {
     name: 'Ghost Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Ghost'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   firegem: {
     name: 'Fire Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Fire'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   electricgem: {
     name: 'Electric Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Electric'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   poisongem: {
     name: 'Poison Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Poison'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   flyinggem: {
     name: 'Flying Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Flying'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   psychicgem: {
     name: 'Psychic Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Psychic'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   fairygem: {
     name: 'Fairy Gem',
-    onBattleStart: nop,
     onCasterMove: gem('Fairy'),
-    onTurnEnd: nop,
-    onTargetMove: nop,
   },
   mentalherb: {
     name: 'Mental Herb',
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
     onTurnEnd: (caster) => {
       const log = newLog()
       if (getCondition(caster, 'Infatuated')) {
@@ -1739,9 +1283,6 @@ export const Inventory: Inventory = {
   },
   whiteherb: {
     name: 'White Herb',
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
     onTurnEnd: (caster) => {
       const log = newLog()
       let consume = false
@@ -1775,10 +1316,6 @@ export const Inventory: Inventory = {
   },
   powerherb: {
     name: 'Power Herb',
-    onBattleStart: nop,
-    onCasterMove: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   }
 }
 

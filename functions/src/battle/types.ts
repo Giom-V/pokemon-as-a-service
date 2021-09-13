@@ -175,15 +175,15 @@ export interface Item {
   /**
    * Logic to run at the start of the battle.
    */
-  onBattleStart: (caster: Pokemon, target: Pokemon, consumed: boolean) => Log
+  onBattleStart?: (caster: Pokemon, target: Pokemon, consumed: boolean) => Log
   /**
    * Logic to run right before you use a move.
    */
-  onCasterMove:  (caster: Pokemon, target: Pokemon, move: Move<MoveId>, consumed: boolean) => Log
+  onCasterMove?:  (caster: Pokemon, target: Pokemon, move: Move<MoveId>, consumed: boolean) => Log
   /**
    * Logic to run right before a move will hit you.
    */
-  onTargetMove:  (caster: Pokemon, target: Pokemon, move: Move<MoveId>, consumed: boolean) => Log
+  onTargetMove?:  (caster: Pokemon, target: Pokemon, move: Move<MoveId>, consumed: boolean) => Log
   /**
    * Logic to run after you use a move.
    */
@@ -195,7 +195,7 @@ export interface Item {
   /**
    * Logic to run at the end of each turn.
    */
-  onTurnEnd:     (caster: Pokemon, consumed: boolean, field: Field) => Log
+  onTurnEnd?:     (caster: Pokemon, consumed: boolean, field: Field) => Log
 }
 
 /**
@@ -424,7 +424,7 @@ export interface Log {
   /**
    * Merges a smaller set of logs into the larger battle log.
    */
-  push?: (log: Log) => Log
+  push?: (log?: Log) => Log
 }
 
 /**
