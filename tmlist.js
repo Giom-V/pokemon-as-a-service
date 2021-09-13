@@ -28,6 +28,7 @@ async function getMoveTutors(id) {
     'Weather Ball', 'Air Cutter', 'Heat Wave', 'Seed Bomb', 'Liquidation',
     'Electroweb', 'Ice Punch', 'Throat Chop', 'Outrage', 'Vacuum Wave',
     'Zen Headbutt', 'Signal Beam', 'Gunk Shot', 'Earth Power', 'Iron Head',
+    'Power Gem',
   ]
   const movesTM = []
   validMoveTutors.forEach(move => {
