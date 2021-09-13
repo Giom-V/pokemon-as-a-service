@@ -272,17 +272,23 @@ const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move<MoveId>, msg
 const multiTurnOnBeforeMove = (inp: MoveInput, status: TStatus, startMsg: string, endMsg: string): Log => {
   const {caster, move} = inp
   const condition = getCondition(caster, status)
-  if (!condition) {
+  const hasPowerHerb = caster.heldItemKey === 'powerherb' && !caster.heldItemConsumed
+  const log = newLog()
+  if (!condition && !hasPowerHerb) {
     move['turnone'] = true
     move['startMsg'] = startMsg
     move.power = 0
     move.accuracy = Infinity
-    return newLog()
+    return log
+  } else if (hasPowerHerb) {
+    log.add(startMsg)
+    log.add(`${caster.species} powered up with the Power Herb`)
+    caster.heldItemConsumed = true
+    caster.heldItemTotallyConsumed = true
   }
   removeCondition(caster, status) // Reset
-  return {
-    msg: [`${caster.species} ${endMsg}`]
-  }
+  log.add(`${caster.species} ${endMsg}`)
+  return log
 }
 
 const multiTurnOnAfterMove = (inp: MoveInput, status: TStatus) => {
@@ -465,7 +471,7 @@ export const Movepool: Movepool = {
       const randomStat = randomItem([
         'attack', 'defense', 'spAttack', 'spDefense', 'speed'
       ])
-      return BUFF_STAT(input.caster, input, randomStat, 2)
+      return BUFF_STAT(input.target, input, randomStat, 2)
     }
   },
   'Aerial Ace': {
@@ -1784,6 +1790,18 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => Flinch(inp, 0.2),
   },
+  'Drain Punch': {
+    name: 'Drain Punch', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 1, criticalHit: 1, power: 0.95,
+    flavor: 'The user drains the target of its energy using its fist.',
+    aoe: 'Single Opponent',
+    onAfterMove: ({caster, target, damage}) => {
+      const log = logHeal(caster, damage! / 2)
+      log.add(`${target.species} had its energy drained`)
+      return log
+    }
+  },
   'Draining Kiss': {
     name: 'Draining Kiss',
     accuracy: 1,
@@ -2401,6 +2419,21 @@ export const Movepool: Movepool = {
       log.push(APPLY_TEMP_STATUS(target, StatusMap.Confusion,
         `${target.species} grew confused!`))
       return log
+    }
+  },
+  'Flower Shield': {
+    name: 'Flower Shield', type: 'Fairy',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    aoe: 'Everyone',
+    flavor: 'A mysterious power boosts the defense of all Grass-types on the field.',
+    onBeforeMove: noop,
+    onAfterMove: (inp) => {
+      const {target} = inp
+      if (target.type1 === 'Grass' || target.type2 === 'Grass') {
+        return BUFF_STAT(target, inp, 'defense', 1)
+      }
+      return newLog()
     }
   },
   'Fly': {
@@ -3214,7 +3247,7 @@ export const Movepool: Movepool = {
     onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
       const casterMove = Array.isArray(caster.move) ? caster.move : [caster.move]
-      const targetMove = Array.isArray(target.move) ? target.move : [target.move]
+      let targetMove = Array.isArray(target.move) ? target.move : [target.move]
       for (let i = 0; i < casterMove.length; i++) {
         const moveIndex = targetMove.indexOf(casterMove[i])
         if (moveIndex > -1) {
@@ -3228,10 +3261,11 @@ export const Movepool: Movepool = {
           } else {
             target.movePrimary = {...Movepool['Struggle']}
           }
+          targetMove = Array.isArray(target.move) ? target.move : [target.move]
         }
       }
       return newLog() 
-        .add(`${target.species} had moves taken away`)
+        .add(`${target.species} had moves locked away`)
     }
   },
   Incinerate: {
@@ -3487,7 +3521,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user creates a barrier that protects its side from special attacks.',
-    aoe: 'All Allies',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({field, prefix}) => {
       field.sides[prefix].lightscreen = 5
@@ -4631,7 +4665,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Psychic',
     flavor: 'The user draws up a screen that filters physical attacks.',
-    aoe: 'All Allies',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({field, prefix}) => {
       field.sides[prefix].reflect = 5
@@ -5113,6 +5147,15 @@ export const Movepool: Movepool = {
     flavor: 'The user sneaks behind the target and strikes at them. This move always goes first.',
     aoe: 'Single Opponent', contact: true,
   },
+  Sharpen: {
+    name: 'Sharpen', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    aoe: 'Self',
+    flavor: 'The user sharpens its body to raise its attack.',
+    onBeforeMove: noop,
+    onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'attack', 1)
+  },
   'Sheer Cold': {
     name: 'Sheer Cold', type: 'Ice',
     attackKey: 'spAttack', defenseKey: 'spDefense',
@@ -5465,12 +5508,18 @@ export const Movepool: Movepool = {
     flavor: 'The user draws in light and then attacks with energy from the sun.',
     aoe: 'Single Opponent',
     onBeforeMove: ({caster, move, field}) => {
+      const log = newLog()
+      const hasPowerHerb = caster.heldItemKey === 'powerherb' && !caster.heldItemConsumed
       if (field.weather.name !== 'Heat Wave') {
         const charging = getCondition(caster, 'Charging')
-        if (!charging) {
+        if (!charging && !hasPowerHerb) {
           move.failed = true
-          return APPLY_TEMP_STATUS(caster, StatusMap.Charging,
-            `${caster.species} began absorbing light`)
+          return log.push(APPLY_TEMP_STATUS(caster, StatusMap.Charging,
+            `${caster.species} began absorbing light`))
+        } else if (hasPowerHerb) {
+          log.add(`${caster.species} powered up with the Power Herb`)
+          caster.heldItemConsumed = true
+          caster.heldItemTotallyConsumed = true
         }
       }
       removeCondition(caster, 'Charging') // Reset
@@ -5856,7 +5905,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
     flavor: 'The user starts a wind behind their backs. Their allies get a speed boost.',
-    aoe: 'All Allies',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({caster, prefix, field}) => {
       const log = newLog()
@@ -6438,10 +6487,10 @@ export const Movepool: Movepool = {
     type: 'Rock',
     priority: 3,
     flavor: 'The user throws up a barrier that blocks wide moves.',
-    aoe: 'All Allies', // TODO: This isn't actually used yet
+    aoe: 'All Allies',
     onBeforeMove: noop,
-    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, StatusMap.ProtectWide,
-        `${caster.species} shielded itself!`)
+    onAfterMove: ({target}) => APPLY_TEMP_STATUS(target, StatusMap.ProtectWide,
+        `${target.species} shielded itself!`)
   },
   'Wild Charge': {
     name: 'Wild Charge', type: 'Electric',
