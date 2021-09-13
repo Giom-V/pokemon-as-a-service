@@ -259,7 +259,7 @@ class MyFarm extends PolymerElement {
       if (badge) {
         const label = new Badge(badge).toLabel()
         msg += `<br><br>A wild ${label} was attracted to the berries. It's decided to stay with you.
-          <br><br><sprite-pokemon badge="${Sprite.pkmn(badge)}"></sprite-pokemon>`
+          <br><br><sprite-pokemon badge="${badge}"></sprite-pokemon>`
       }
       document.getElementById('quest-dialog-details').innerHTML = msg
       document.getElementById('quest-dialog').open()
