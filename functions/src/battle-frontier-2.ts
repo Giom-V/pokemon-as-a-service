@@ -87,9 +87,18 @@ function applyLightScreen(field: Field, prefix: Prefix) {
   return field.sides[invPrefix(prefix)].lightscreen
 }
 
-export function attack(caster: Pokemon, target: Pokemon, move: Move<MoveId>,
-    field: Field, prefix: Prefix
-): Log {
+interface AttackParams {
+  caster: Pokemon,
+  target: Pokemon,
+  move: Move<MoveId>
+  field: Field
+  prefix: Prefix
+  casters: Pokemon[]
+  targets: Pokemon[]
+}
+
+export function attack(params: AttackParams): Log {
+  const {caster, target, move, field, prefix} = params
   const log = newLog()
   if (caster.currentHp <= 0) return log // Pokémon fainted. Exit now.
   if (move === undefined) return log // No move is used. Exit now.
@@ -114,6 +123,7 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move<MoveId>,
     caster, target, move, field, prefix, targetPrefix
   }
 
+  // TODO: Will this raise a problem for ally moves since target is fixed?
   log.push(move.onBeforeMove?.(moveInput))
 
   // Apply Fire & Water Pledge
@@ -182,79 +192,110 @@ export function attack(caster: Pokemon, target: Pokemon, move: Move<MoveId>,
     moveInput.target = moveInput.caster
     moveInput.targetPrefix = moveInput.prefix
     // No need for damage calculation
-  } else {
-    // Check accuracy
-    if (move.accuracy < Math.random()) return log.add('The attack missed!') // Miss. Exit now.
-    const {mult} = log.push(typeMultiplier(target, move.type)) as TypeMultiplier
-    if (!mult) return log // No effect. Exit now.
-    
-    // Apply damage
-    // Critical Hit calculator
-    const {crit} = log.push(criticalHit(caster, move)) as CriticalHit
-    if (move.power > 0 && crit) {
-      log.add('A critical hit!')
-      move.power *= 1.5
-    }
-    const defenseKey = (() => {
-      if (field.wonderRoom) {
-        if (move.defenseKey === 'defense') return 'spDefense'
-        return 'defense'
+  } else if (move.aoe === 'Single Ally') {
+    // No accuracy check
+    // Get an ally at random
+    const ally = (() => {
+      while (true) {
+        const ally = randomItem(params.casters)
+        if (ally !== caster) break
+        return ally
       }
-      return move.defenseKey
     })()
-    const stab = (caster.type1 === move.type || caster.type2 === move.type) ? 1.5 : 1
-    const dmgRange = Math.random() * 0.1 + 0.95 // Random float 0.95x - 1.05x
-    const atkStat = (caster[move.attackKey] || 50) * statBuff(caster.statBuffs[move.attackKey])
-    const defStat = (target[defenseKey] || 50) * statBuff(target.statBuffs[defenseKey])
-
-    if (field.mudSport && move.type === 'Electric') {
-      move.power /= 2 // Halve the base power of Electric-type moves
-    }
-
-    if (applyReflect(field, prefix) && move.attackKey === 'attack') {
-      move.power /= 2 // Halve the base power of physical attacks
-    }
-
-    if (applyLightScreen(field, prefix) && move.attackKey === 'spAttack') {
-      move.power /= 2 // Halve the base power of special attacks
-    }
-
-    const dmg = atkStat * mult * stab * move.power * dmgRange / defStat * 50
-    adjustedDmg = Math.min(dmg, target.currentHp)
-    if (move.power > 0) {
-      log.push(logDamage(target, adjustedDmg))
-      target.moves.lastMove = move.name as string
-    }
-    moveInput.damage = adjustedDmg
-  }
-
-  if (statusLog) {
-    log.push(statusLog)
-  }
-
-  if (tempStatusLog) {
-    log.push(tempStatusLog)
-  }
-
-  log.push(move.onAfterMove?.(moveInput))
-  if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMove && !field.magicRoom) {
-    log.push(casterItem.onAfterCasterMove(caster, target, move, caster.heldItemConsumed, adjustedDmg))
-  }
-  if (targetItem && !target.heldItemConsumed && targetItem.onAfterTargetMove && !field.magicRoom) {
-    log.push(targetItem.onAfterTargetMove(caster, target, move, target.heldItemConsumed, adjustedDmg))
-  }
-  if (target.conditions) {
-    target.conditions.forEach(condition => {
-      log.push(condition.onAfterTargetMove(moveInput))
+    moveInput.target = ally
+    log.push(move.onAfterMove?.(moveInput))
+  } else if (move.aoe === 'All Allies') {
+    params.casters.forEach(caster => {
+      moveInput.target = caster
+      log.push(move.onAfterMove?.(moveInput))
     })
-  }
-  if (target.currentHp <= 0) {
-    target.fainted = true
-    log.add(`${target.species} fainted!`)
-  }
+  } else {
+    // Damage-dealing move
+    const targetList = [target]
+    if (move.aoe === 'Random Opponent') {
+      targetList[0] = randomItem(params.targets)
+    }
+    // TODO: Here we should update target list in other AOE modes
+    targetList.forEach(target => {
+      // Check accuracy
+      if (move.accuracy < Math.random()) {
+        log.add('The attack missed!')
+        return
+      } // Miss. Exit now.
+      const {mult} = log.push(typeMultiplier(target, move.type)) as TypeMultiplier
+      if (!mult) return // No effect. Exit now.
 
-  if (targetAbility) {
-    log.push(targetAbility.onMoveHit?.(caster, target, move))
+      // Apply damage
+      // Critical Hit calculator
+      const {crit} = log.push(criticalHit(caster, move)) as CriticalHit
+      if (move.power > 0 && crit) {
+        log.add('A critical hit!')
+        move.power *= 1.5
+      }
+      const defenseKey = (() => {
+        if (field.wonderRoom) {
+          if (move.defenseKey === 'defense') return 'spDefense'
+          return 'defense'
+        }
+        return move.defenseKey
+      })()
+      const stab = (caster.type1 === move.type || caster.type2 === move.type) ? 1.5 : 1
+      const dmgRange = Math.random() * 0.1 + 0.95 // Random float 0.95x - 1.05x
+      const atkStat = (caster[move.attackKey] || 50) * statBuff(caster.statBuffs[move.attackKey])
+      const defStat = (target[defenseKey] || 50) * statBuff(target.statBuffs[defenseKey])
+  
+      if (field.mudSport && move.type === 'Electric') {
+        move.power /= 2 // Halve the base power of Electric-type moves
+      }
+  
+      if (applyReflect(field, prefix) && move.attackKey === 'attack') {
+        move.power /= 2 // Halve the base power of physical attacks
+      }
+  
+      if (applyLightScreen(field, prefix) && move.attackKey === 'spAttack') {
+        move.power /= 2 // Halve the base power of special attacks
+      }
+  
+      const dmg = atkStat * mult * stab * move.power * dmgRange / defStat * 50
+      adjustedDmg = Math.min(dmg, target.currentHp)
+      if (move.power > 0) {
+        log.push(logDamage(target, adjustedDmg))
+        target.moves.lastMove = move.name as string
+      }
+      moveInput.damage = adjustedDmg
+  
+      // TODO: Will this be a problem for certain ally moves?
+      if (statusLog) {
+        log.push(statusLog)
+      }
+  
+      if (tempStatusLog) {
+        log.push(tempStatusLog)
+      }
+  
+      log.push(move.onAfterMove?.(moveInput))
+      // TODO: Will this be a problem for certain ally moves?
+      if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMove && !field.magicRoom) {
+        log.push(casterItem.onAfterCasterMove(caster, target, move, caster.heldItemConsumed, adjustedDmg))
+      }
+      if (targetItem && !target.heldItemConsumed && targetItem.onAfterTargetMove && !field.magicRoom) {
+        log.push(targetItem.onAfterTargetMove(caster, target, move, target.heldItemConsumed, adjustedDmg))
+      }
+      if (target.conditions) {
+        target.conditions.forEach(condition => {
+          log.push(condition.onAfterTargetMove(moveInput))
+        })
+      }
+      if (target.currentHp <= 0) {
+        target.fainted = true
+        log.add(`${target.species} fainted!`)
+      }
+  
+      // TODO: Will this be a problem for certain ally moves?
+      if (targetAbility) {
+        log.push(targetAbility.onMoveHit?.(caster, target, move))
+      }
+    })
   }
 
   return log
@@ -609,12 +650,30 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
     }
 
     if (players.includes(action.caster)) {
-      log.push!(attack(action.caster, target, action.move, field, action.label))
+      const attackParams: AttackParams = {
+        caster: action.caster,
+        target,
+        move: action.move,
+        field,
+        prefix: action.label,
+        casters: players,
+        targets: opponents,
+      }
+      log.push!(attack(attackParams))
       if (endOfGame(opponents)) {
         log.matchEnd = 'player'
       }
     } else {
-      log.push!(attack(action.caster, target, action.move, field, action.label))
+      const attackParams: AttackParams = {
+        caster: action.caster,
+        target,
+        move: action.move,
+        field,
+        prefix: action.label,
+        casters: opponents,
+        targets: players,
+      }
+      log.push!(attack(attackParams))
       if (endOfGame(players)) {
         log.matchEnd = 'opponent'
       }
