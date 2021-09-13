@@ -31,15 +31,15 @@ class SpanMove extends PolymerElement {
     const metadata = MoveTypeMap[this.move]
     const attackKey = metadata.attackKey === 'attack' ? 'Physical' : 'Special'
     const power = metadata.power === 0 ?
-      '--' : metadata.power * 100 - 20
+      '--' : Math.round(metadata.power * 100 - 20)
     const accuracy = metadata.accuracy === Infinity ?
-      '--' : `${metadata.accuracy * 100}%`
+      '--' : `${Math.round(metadata.accuracy * 100)}%`
     document.getElementById('quest-dialog-head').innerText = this.move
     document.getElementById('quest-dialog-details').innerHTML = `
       <span class="type ${metadata.type}"></span><br>
       ${attackKey} Move<br>
-      <strong>Power:</strong> ${Math.round(power)}<br>
-      <strong>Accuracy:</strong> ${Math.round(accuracy)}<br>
+      <strong>Power:</strong> ${power}<br>
+      <strong>Accuracy:</strong> ${accuracy}<br>
       <br>
       ${metadata.flavor}
     `

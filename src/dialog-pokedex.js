@@ -286,7 +286,11 @@ class DialogPokedex extends PolymerElement {
       this.set('pokemonEvoNext', [pkmn.levelTo])
     }
 
-    if (!document.getElementsByTagName('my-app')[0]) {
+    // Check that the component is ready
+    if (document.getElementsByTagName('my-app')[0] === undefined) {
+      return
+    }
+    if (document.getElementsByTagName('my-app')[0].userData === undefined) {
       return
     }
     const {currentBadges} = document.getElementsByTagName('my-app')[0].userData
