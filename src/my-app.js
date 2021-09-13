@@ -536,8 +536,9 @@ class MyApp extends PolymerElement {
         dialog.open()
       }
     }
+    const location = data.location || 'US-MTV'
     const forecasts = await getForecasts(firebase)
-    const {forecast} = forecasts.forecasts[data.location]
+    const {forecast} = forecasts.forecasts[location]
     const forecastIconMap = {
       Cloudy: 'wb-cloudy', // image:
       'Diamond Dust': 'flare', // image:
@@ -553,11 +554,11 @@ class MyApp extends PolymerElement {
     this.$.location.icon = `my-icons:${forecastIconMap[forecast]}`
 
     this.$.location.onclick = async () => {
-      console.debug('User location is currently', data.location)
+      console.debug('User location is currently', location)
       const dialog = document.getElementById('location-dialog')
-      const mylocation = Globe[data.location]
+      const mylocation = Globe[location]
       mylocation.forecast = forecast
-      dialog.set('currentId', data.location)
+      dialog.set('currentId', location)
       dialog.set('needTransitPass', !data.hiddenItemsFound.includes(POKEDOLL))
       dialog.set('hasTransitPass', data.hiddenItemsFound.includes(POKEDOLL))
       dialog.open()
