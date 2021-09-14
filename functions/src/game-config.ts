@@ -16,11 +16,12 @@ export const MAIL_BADGES = {
   'potw-158': 'Totodile',
   'potw-159': 'Croconaw',
   'potw-160': 'Feraligatr',
+  'potw-161': 'Sentret',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Frost Breath',
-  tr: 'tr-Telekinesis',
+  tm: 'tm-Dual Chop',
+  tr: 'tr-Endure',
 }
 
 let _sudowoodoArray: string[] = []
