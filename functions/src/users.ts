@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { Badge } from './shared/badge2';
 import { getDayCareHistory } from './day-care';
-import { HiddenItemDoc, Users } from './db-types';
+import { Users } from './db-types';
 import { POKEDOLL, SHINY_CHARM, POKEDEX_QUESTS, PokedexQuest } from './shared/quests';
 import { genAdventureLog, ItemEntry } from './items';
 import { Globe } from './shared/locations-list';
@@ -392,7 +392,7 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
       const user = await transaction.get<Users.Doc>(userDoc.ref)
       const {ldap, hiddenItemsFound} = user.data()
       const getShinyCharm = (() => {
-        for (let i = 1; i <= 4; i++) {
+        for (let i = 1; i <= 5; i++) {
           const {key, total} = regions[i]
           if (pokedex[key] !== total) return false
         }

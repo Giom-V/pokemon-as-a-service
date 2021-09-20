@@ -23,7 +23,7 @@ export const unova: PokemonData = {
   },
   'potw-495': {
     species: 'Snivy', type1: 'Grass',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-495', eggGroup: ['Field', 'Grass'],
     levelAt: 17, levelTo: 'potw-496',
     pokedex: `It is very intelligent and calm. Being exposed to lots of sunlight makes its movements swifter.`,
@@ -40,7 +40,7 @@ export const unova: PokemonData = {
   },
   'potw-496': {
     species: 'Servine', type1: 'Grass',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-495', eggGroup: ['Field', 'Grass'],
     levelAt: 36, levelTo: 'potw-497',
     pokedex: `It moves along the ground as if sliding. Its swift movements befuddle its foes, and it then attacks with a vine whip.`,
@@ -57,7 +57,7 @@ export const unova: PokemonData = {
   },
   'potw-497': {
     species: 'Serperior', type1: 'Grass',
-    tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'WILD',
     eggBase: 'potw-495', eggGroup: ['Field', 'Grass'],
     pokedex: `It can stop its opponents' movements with just a glare. It takes in solar energy and boosts it internally.`,
     hp: 75, attack: 75, defense: 95, spAttack: 75, spDefense: 95, speed: 113,
@@ -73,7 +73,7 @@ export const unova: PokemonData = {
   },
   'potw-498': {
     species: 'Tepig', type1: 'Fire',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-498', eggGroup: ['Field'],
     levelAt: 17, levelTo: 'potw-499',
     pokedex: `It can deftly dodge its foe's attacks while shooting fireballs from its nose. It roasts berries before it eats them.`,
@@ -88,7 +88,7 @@ export const unova: PokemonData = {
   },
   'potw-499': {
     species: 'Pignite', type1: 'Fire', type2: 'Fighting',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-498', eggGroup: ['Field'],
     levelAt: 36, levelTo: 'potw-500',
     pokedex: `When its internal fire flares up, its movements grow sharper and faster. When in trouble, it emits smoke.`,
@@ -105,7 +105,7 @@ export const unova: PokemonData = {
   },
   'potw-500': {
     species: 'Emboar', type1: 'Fire', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'WILD',
     eggBase: 'potw-498', eggGroup: ['Field'],
     pokedex: `It can throw a fire punch by setting its fists on fire with its fiery chin. It cares deeply about its friends.`,
     hp: 90, attack: 93, defense: 55, spAttack: 70, spDefense: 55, speed: 55,
@@ -122,7 +122,7 @@ export const unova: PokemonData = {
   },
   'potw-501': {
     species: 'Oshawott', type1: 'Water',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-501', eggGroup: ['Field'],
     levelAt: 17, levelTo: 'potw-502',
     pokedex: `It fights using the scalchop on its stomach. In response to an attack, it retaliates immediately by slashing.`,
@@ -138,7 +138,7 @@ export const unova: PokemonData = {
   },
   'potw-502': {
     species: 'Dewott', type1: 'Water',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-501', eggGroup: ['Field'],
     levelAt: 36, levelTo: 'potw-503',
     pokedex: `Strict training is how it learns its flowing double-scalchop technique.`,
@@ -154,7 +154,7 @@ export const unova: PokemonData = {
   },
   'potw-503': {
     species: 'Samurott', type1: 'Water',
-    tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'WILD',
     eggBase: 'potw-501', eggGroup: ['Field'],
     pokedex: `One swing of the sword incorporated in its armor can fell an opponent. A simple glare from one of them quiets everybody.`,
     hp: 95, attack: 100, defense: 85, spAttack: 108, spDefense: 70, speed: 70,
@@ -170,7 +170,7 @@ export const unova: PokemonData = {
   },
   'potw-504': {
     species: 'Patrat', type1: 'Normal',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     levelAt: 20, levelTo: 'potw-505',
     eggBase: 'potw-504', eggGroup: ['Field'],
     pokedex: `Using food stored in cheek pouches, they can keep watch for days. They use their tails to communicate with others.`,
@@ -189,7 +189,7 @@ export const unova: PokemonData = {
   },
   'potw-505': {
     species: 'Watchog', type1: 'Normal',
-    tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'WILD',
     eggBase: 'potw-504', eggGroup: ['Field'],
     pokedex: `When they see an enemy, their tails stand high, and they spit the seeds of berries stored in their cheek pouches.`,
     hp: 60, attack: 85, defense: 69, spAttack: 60, spDefense: 69, speed: 77,
@@ -209,7 +209,7 @@ export const unova: PokemonData = {
   },
   'potw-506': {
     species: 'Lillipup', type1: 'Normal',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-506', eggGroup: ['Field'],
     levelAt: 16, levelTo: 'potw-507',
     pokedex: `It faces strong opponents with great courage. But, when at a disadvantage in a fight, this intelligent Pokémon flees.`,
@@ -228,7 +228,7 @@ export const unova: PokemonData = {
   },
   'potw-507': {
     species: 'Herdier', type1: 'Normal',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-506', eggGroup: ['Field'],
     levelAt: 32, levelTo: 'potw-508',
     pokedex: `It has black, cape-like fur that is very hard and decreases the amount of damage it receives.`,
@@ -247,7 +247,7 @@ export const unova: PokemonData = {
   },
   'potw-508': {
     species: 'Stoutland', type1: 'Normal',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-506', eggGroup: ['Field'],
     pokedex: `It rescues people stranded by blizzards in the mountains. Its shaggy fur shields it from the cold.`,
     hp: 85, attack: 100, defense: 90, spAttack: 45, spDefense: 90, speed: 80,
@@ -266,7 +266,7 @@ export const unova: PokemonData = {
   },
   'potw-509': {
     species: 'Purrloin', type1: 'Dark',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-509', eggGroup: ['Field'],
     levelAt: 20, levelTo: 'potw-510',
     pokedex: `They steal from people for fun, but their victims can't help but forgive them. Their deceptively cute act is perfect.`,
@@ -286,7 +286,7 @@ export const unova: PokemonData = {
   },
   'potw-510': {
     species: 'Liepard', type1: 'Dark',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-509', eggGroup: ['Field'],
     pokedex: `These Pokémon vanish and appear unexpectedly. Many Trainers are drawn to their beautiful form and fur.`,
     hp: 64, attack: 88, defense: 50, spAttack: 88, spDefense: 50, speed: 106,
@@ -305,7 +305,7 @@ export const unova: PokemonData = {
   },
   'potw-511': {
     species: 'Pansage', type1: 'Grass',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-511', eggGroup: ['Field'], levelTo: 'potw-512',
     pokedex: 'This Pokémon dwells deep in the forest. Eating a leaf from its head whisks weariness away as if by magic.',
     hp: 50, attack: 53, defense: 48, spAttack: 53, spDefense: 48, speed: 64,
@@ -323,7 +323,7 @@ export const unova: PokemonData = {
   },
   'potw-512': {
     species: 'Simisage', type1: 'Grass',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-511', eggGroup: ['Field'],
     pokedex: 'Ill tempered, it fights by swinging its barbed tail around wildly. The leaf growing on its head is very bitter.',
     hp: 75, attack: 98, defense: 63, spAttack: 98, spDefense: 63, speed: 101,
@@ -342,7 +342,7 @@ export const unova: PokemonData = {
   },
   'potw-513': {
     species: 'Pansear', type1: 'Fire',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-513', eggGroup: ['Field'], levelTo: 'potw-514',
     pokedex: `When it is angered, the temperature of its head tuft reaches 600° F. It uses its tuft to roast berries.`,
     hp: 50, attack: 53, defense: 48, spAttack: 53, spDefense: 48, speed: 64,
@@ -361,7 +361,7 @@ export const unova: PokemonData = {
   },
   'potw-514': {
     species: 'Simisear', type1: 'Fire',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-513', eggGroup: ['Field'],
     pokedex: `It loves sweets because they become energy for the fire burning inside its body.`,
     hp: 75, attack: 98, defense: 63, spAttack: 98, spDefense: 63, speed: 101,
@@ -380,7 +380,7 @@ export const unova: PokemonData = {
   },
   'potw-515': {
     species: 'Panpour', type1: 'Water',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-515', eggGroup: ['Field'], levelTo: 'potw-516',
     pokedex: `The water stored inside the tuft on its head is full of nutrients. Plants that receive its water grow large.`,
     hp: 50, attack: 53, defense: 48, spAttack: 53, spDefense: 48, speed: 64,
@@ -399,7 +399,7 @@ export const unova: PokemonData = {
   },
   'potw-516': {
     species: 'Simipour', type1: 'Water',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-515', eggGroup: ['Field'],
     pokedex: `The tuft on its head holds water. When the level runs low, it replenishes the tuft by siphoning up water with its tail.`,
     hp: 75, attack: 98, defense: 63, spAttack: 98, spDefense: 63, speed: 101,
@@ -419,7 +419,7 @@ export const unova: PokemonData = {
   },
   'potw-517': {
     species: 'Munna', type1: 'Psychic',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-517', eggGroup: ['Field'], levelTo: 'potw-518',
     pokedex: `Munna always float in the air. People whose dreams are eaten by them forget what the dreams had been about.`,
     hp: 76, attack: 25, defense: 45, spAttack: 67, spDefense: 55, speed: 24,
@@ -438,7 +438,7 @@ export const unova: PokemonData = {
   },
   'potw-518': {
     species: 'Musharna', type1: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-517', eggGroup: ['Field'],
     pokedex: `The mist emanating from their foreheads is packed with the dreams of people and Pokémon.`,
     hp: 116, attack: 55, defense: 85, spAttack: 107, spDefense: 95, speed: 29,
@@ -459,7 +459,7 @@ export const unova: PokemonData = {
   'potw-519': {
     species: 'Pidove', type1: 'Normal', type2: 'Flying',
     gender: ['male', 'female'],
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-519', eggGroup: ['Flying'],
     levelAt: 21, levelTo: 'potw-520',
     pokedex: `Each follows its Trainer's orders as best it can, but they sometimes fail to understand complicated commands.`,
@@ -477,7 +477,7 @@ export const unova: PokemonData = {
   },
   'potw-520': {
     species: 'Tranquill', type1: 'Normal', type2: 'Flying',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     gender: ['male', 'female'],
     eggBase: 'potw-519', eggGroup: ['Flying'],
     levelAt: 32, levelTo: 'potw-521',
@@ -497,7 +497,7 @@ export const unova: PokemonData = {
   'potw-521': {
     species: 'Unfezant', type1: 'Normal', type2: 'Flying',
     gender: ['male', 'female'],
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-519', eggGroup: 'Flying',
     pokedex: `Males swing their head plumage to threaten opponents. The females' flying abilities surpass those of the males.`,
     hp: 80, attack: 105, defense: 80, spAttack: 65, spDefense: 55, speed: 93,
@@ -515,7 +515,7 @@ export const unova: PokemonData = {
   },
   'potw-522': {
     species: 'Blitzle', type1: 'Electric',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-522', eggGroup: ['Field'],
     levelAt: 27, levelTo: 'potw-523',
     pokedex: `Its mane shines when it discharges electricity. They use their flashing manes to communicate with one another.`,
@@ -534,7 +534,7 @@ export const unova: PokemonData = {
   },
   'potw-523': {
     species: 'Zebstrika', type1: 'Electric',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-522', eggGroup: ['Field'],
     pokedex: `They have lightning-like movements. When Zebstrika run at full speed, the sound of thunder reverberates.`,
     hp: 75, attack: 100, defense: 63, spAttack: 80, spDefense: 63, speed: 116,
@@ -553,7 +553,7 @@ export const unova: PokemonData = {
   },
   'potw-524': {
     species: 'Roggenrola', type1: 'Rock',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-524', eggGroup: ['Mineral'],
     levelAt: 25, levelTo: 'potw-525',
     pokedex: `Its ear is hexagonal in shape. Compressed underground, its body is as hard as steel.`,
@@ -572,7 +572,7 @@ export const unova: PokemonData = {
   },
   'potw-525': {
     species: 'Boldore', type1: 'Rock',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-524', eggGroup: ['Mineral'], levelTo: 'potw-526',
     pokedex: `When it overflows with power, the orange crystal on its body glows. It looks for underground water in caves.`,
     hp: 70, attack: 105, defense: 105, spAttack: 50, spDefense: 40, speed: 20,
@@ -590,7 +590,7 @@ export const unova: PokemonData = {
   },
   'potw-526': {
     species: 'Gigalith', type1: 'Rock',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-524', eggGroup: ['Mineral'],
     pokedex: `Compressing the energy from its internal core lets it fire off an attack capable of blowing away a mountain.`,
     hp: 85, attack: 135, defense: 130, spAttack: 60, spDefense: 70, speed: 25,
@@ -608,7 +608,7 @@ export const unova: PokemonData = {
   },
   'potw-527': {
     species: 'Woobat', type1: 'Psychic', type2: 'Flying',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-527', eggGroup: ['Field', 'Flying'], levelTo: 'potw-528',
     pokedex: `Its habitat is dark forests and caves. It emits ultrasonic waves from its nose to learn about its surroundings.`,
     hp: 55, attack: 45, defense: 43, spAttack: 55, spDefense: 43, speed: 72,
@@ -628,7 +628,7 @@ export const unova: PokemonData = {
   },
   'potw-528': {
     species: 'Swoobat', type1: 'Psychic', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-527', eggGroup: ['Field', 'Flying'],
     pokedex: `It emits sound waves of various frequencies from its nose, including some powerful enough to destroy rocks.`,
     hp: 67, attack: 57, defense: 55, spAttack: 77, spDefense: 55, speed: 114,
@@ -648,7 +648,7 @@ export const unova: PokemonData = {
   },
   'potw-529': {
     species: 'Drilbur', type1: 'Ground',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-529', eggGroup: ['Field'],
     levelAt: 31, levelTo: 'potw-530',
     pokedex: `It can dig through the ground at a speed of 30 mph. It could give a car running aboveground a good race.`,
@@ -667,7 +667,7 @@ export const unova: PokemonData = {
   },
   'potw-530': {
     species: 'Excadrill', type1: 'Ground', type2: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-529', eggGroup: ['Field'],
     pokedex: `It can help in tunnel construction. Its drill has evolved into steel strong enough to bore through iron plates.`,
     hp: 110 , attack: 135, defense: 60, spAttack: 50, spDefense: 65, speed: 88,
@@ -685,7 +685,7 @@ export const unova: PokemonData = {
   },
   'potw-531': {
     species: 'Audino', type1: 'Normal',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-531', eggGroup: ['Fairy'],
     pokedex: `It touches others with the feelers on its ears, using the sound of their heartbeats to tell how they are feeling.`,
     hp: 103, attack: 60, defense: 86, spAttack: 60, spDefense: 86, speed: 50,
@@ -706,7 +706,7 @@ export const unova: PokemonData = {
   },
   'potw-532': {
     species: 'Timburr', type1: 'Fighting',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-532', eggGroup: ['Human-Like'],
     levelAt: 25, levelTo: 'potw-533',
     pokedex: `It fights by swinging a piece of lumber around. It is close to evolving when it can handle the lumber without difficulty.`,
@@ -726,7 +726,7 @@ export const unova: PokemonData = {
   },
   'potw-533': {
     species: 'Gurdurr', type1: 'Fighting',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-532', eggGroup: ['Human-Like'],
     levelTo: 'potw-534',
     pokedex: `This Pokémon is so muscular and strongly built that even a group of wrestlers could not make it budge an inch.`,
@@ -746,7 +746,7 @@ export const unova: PokemonData = {
   },
   'potw-534': {
     species: 'Conkeldurr', type1: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-532', eggGroup: ['Human-Like'],
     pokedex: `It is thought that Conkeldurr taught humans how to make concrete more than 2,000 years ago.`,
     hp: 105, attack: 140, defense: 95, spAttack: 55, spDefense: 65, speed: 45,
@@ -766,7 +766,7 @@ export const unova: PokemonData = {
   },
   'potw-535': {
     species: 'Tympole', type1: 'Water',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-535', eggGroup: ['Water 1'],
     levelAt: 25, levelTo: 'potw-536',
     pokedex: `They warn others of danger by vibrating their cheeks to create a high-pitched sound.`,
@@ -784,7 +784,7 @@ export const unova: PokemonData = {
   },
   'potw-536': {
     species: 'Palpitoad', type1: 'Water', type2: 'Ground',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-535', eggGroup: ['Water 1'],
     levelAt: 36, levelTo: 'potw-537',
     pokedex: `When they vibrate the bumps on their heads, they can make waves in water or earthquake-like vibrations on land`,
@@ -803,7 +803,7 @@ export const unova: PokemonData = {
   },
   'potw-537': {
     species: 'Seismitoad', type1: 'Water', type2: 'Ground',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-535', eggGroup: ['Water 1'],
     pokedex: `They shoot paralyzing liquid from their head bumps. They use vibration to hurt their opponents.`,
     hp: 105, attack: 85, defense: 75, spAttack: 85, spDefense: 75, speed: 74,
@@ -823,7 +823,7 @@ export const unova: PokemonData = {
   },
   'potw-538': {
     species: 'Throh', type1: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-538', eggGroup: ['Human-Like'],
     pokedex: `When it tightens its belt, it becomes stronger. Wild Throh use vines to weave their own belts.`,
     hp: 120, attack: 100, defense: 85, spAttack: 30, spDefense: 85, speed: 45,
@@ -842,7 +842,7 @@ export const unova: PokemonData = {
   },
   'potw-539': {
     species: 'Sawk', type1: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-539', eggGroup: ['Human-Like'],
     pokedex: `The sound of Sawk punching boulders and trees can be heard all the way from the mountains where they train.`,
     hp: 75, attack: 125, defense: 75, spAttack: 30, spDefense: 75, speed: 85,
@@ -861,7 +861,7 @@ export const unova: PokemonData = {
   },
   'potw-540': {
     species: 'Sewaddle', type1: 'Bug', type2: 'Grass',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-540', eggGroup: ['Bug'],
     levelAt: 20, levelTo: 'potw-541',
     pokedex: `Leavanny dress it in clothes they made for it when it hatched. It hides its head in its hood while it is sleeping.`,
@@ -880,7 +880,7 @@ export const unova: PokemonData = {
   },
   'potw-541': {
     species: 'Swadloon', type1: 'Bug', type2: 'Grass',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-540', eggGroup: ['Bug'], levelTo: 'potw-542',
     pokedex: `Forests where Swadloon live have superb foliage because the nutrients they make from fallen leaves nourish the plant life.`,
     hp: 55, attack: 63, defense: 90, spAttack: 50, spDefense: 80, speed: 42,
@@ -898,7 +898,7 @@ export const unova: PokemonData = {
   },
   'potw-542': {
     species: 'Leavanny', type1: 'Bug', type2: 'Grass',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-540', eggGroup: ['Bug'],
     pokedex: `Upon finding a small Pokémon, it weaves clothing for it from leaves, using the cutters on its arms and sticky silk.`,
     hp: 75, attack: 103, defense: 80, spAttack: 70, spDefense: 70, speed: 92,
@@ -918,7 +918,7 @@ export const unova: PokemonData = {
   },
   'potw-543': {
     species: 'Venipede', type1: 'Bug', type2: 'Poison',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-543', eggGroup: ['Bug'],
     levelAt: 22, levelTo: 'potw-544',
     pokedex: `Its bite injects a potent poison, enough to paralyze large bird Pokémon that try to prey on it.`,
@@ -936,7 +936,7 @@ export const unova: PokemonData = {
   },
   'potw-544': {
     species: 'Whirlipede', type1: 'Bug', type2: 'Poison',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-543', eggGroup: ['Bug'],
     levelAt: 30, levelTo: 'potw-545',
     pokedex: `Protected by a hard shell, it spins its body like a wheel and crashes furiously into its enemies.`,
@@ -954,7 +954,7 @@ export const unova: PokemonData = {
   },
   'potw-545': {
     species: 'Scolipede', type1: 'Bug', type2: 'Poison',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-543', eggGroup: ['Bug'],
     pokedex: `With quick movements, it chases down its foes, attacking relentlessly with its horns until it prevails.`,
     hp: 60, attack: 90, defense: 89, spAttack: 55, spDefense: 69, speed: 112,
@@ -973,7 +973,7 @@ export const unova: PokemonData = {
   },
   'potw-546': {
     species: 'Cottonee', type1: 'Grass', type2: 'Fairy',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-546', eggGroup: ['Grass', 'Fairy'],
     levelTo: 'potw-547',
     pokedex: `When attacked, it escapes by shooting cotton from its body. The cotton serves as a decoy to distract the attacker.`,
@@ -993,7 +993,7 @@ export const unova: PokemonData = {
   },
   'potw-547': {
     species: 'Whimsicott', type1: 'Grass', type2: 'Fairy',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-546', eggGroup: ['Grass', 'Fairy'],
     pokedex: `Like the wind, it can slip through any gap, no matter how small. It leaves balls of white fluff behind.`,
     hp: 60, attack: 67, defense: 85, spAttack: 77, spDefense: 75, speed: 116,
@@ -1013,7 +1013,7 @@ export const unova: PokemonData = {
   },
   'potw-548': {
     species: 'Petilil', type1: 'Grass',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-548', eggGroup: ['Grass'], levelTo: 'potw-549',
     pokedex: `The leaves on its head are very bitter. Eating one of these leaves is known to refresh a tired body.`,
     hp: 45, attack: 35, defense: 50, spAttack: 70, spDefense: 50, speed: 30,
@@ -1031,7 +1031,7 @@ export const unova: PokemonData = {
   },
   'potw-549': {
     species: 'Lilligant', type1: 'Grass',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-548', eggGroup: ['Grass'],
     pokedex: `Even veteran Trainers face a challenge in getting its beautiful flower to bloom. This Pokémon is popular with celebrities.`,
     hp: 70, attack: 60, defense: 75, spAttack: 110, spDefense: 75, speed: 90,
@@ -1051,7 +1051,7 @@ export const unova: PokemonData = {
   'potw-550': {
     species: 'Basculin', type1: 'Water',
     syncableForms: ['redstripe', 'bluestripe'],
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-550', eggGroup: ['Water 2'],
     pokedex: `Red and blue Basculin get along so poorly, they'll start fighting instantly. These Pokémon are very hostile.`,
     hp: 70, attack: 92, defense: 65, spAttack: 80, spDefense: 55, speed: 98,
@@ -1069,7 +1069,7 @@ export const unova: PokemonData = {
   },
   'potw-551': {
     species: 'Sandile', type1: 'Ground', type2: 'Dark',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-551', eggGroup: ['Field'],
     levelAt: 29, levelTo: 'potw-552',
     pokedex: `They live buried in the sands of the desert. The sun-warmed sands prevent their body temperature from dropping.`,
@@ -1088,7 +1088,7 @@ export const unova: PokemonData = {
   },
   'potw-552': {
     species: 'Krokorok', type1: 'Ground', type2: 'Dark',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-551', eggGroup: ['Field'],
     levelAt: 40, levelTo: 'potw-553',
     pokedex: `They live in groups of a few individuals. Protective membranes shield their eyes from sandstorms.`,
@@ -1107,7 +1107,7 @@ export const unova: PokemonData = {
   },
   'potw-553': {
     species: 'Krookodile', type1: 'Ground', type2: 'Dark',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-551', eggGroup: ['Field'],
     pokedex: `They never allow prey to escape. Their jaws are so powerful, they can crush the body of an automobile.`,
     hp: 95, attack: 117, defense: 70, spAttack: 65, spDefense: 70, speed: 92,
@@ -1126,7 +1126,7 @@ export const unova: PokemonData = {
   },
   'potw-554': {
     species: 'Darumaka', type1: 'Fire',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-554', eggGroup: ['Field'],
     levelAt: 35, levelTo: 'potw-555',
     pokedex: `When its internal fire is burning, it cannot calm down and it runs around. When the fire diminishes, it falls asleep.`,
@@ -1145,7 +1145,7 @@ export const unova: PokemonData = {
   },
   'potw-555': {
     species: 'Darmanitan', type1: 'Fire',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-554', eggGroup: ['Field'],
     pokedex: `Its internal fire burns at 2,500é F, making enough power that it can destroy a dump truck with one punch.`,
     hp: 105, attack: 140, defense: 55, spAttack: 30, spDefense: 55, speed: 95,
@@ -1165,7 +1165,7 @@ export const unova: PokemonData = {
   },
   'potw-555-zen': {
     species: 'Darmanitan', type1: 'Fire', type2: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-554', eggGroup: ['Field'],
     pokedex: `Its internal fire burns at 2,500é F, making enough power that it can destroy a dump truck with one punch.`,
     hp: 105, attack: 30, defense: 105, spAttack: 140, spDefense: 105, speed: 55,
@@ -1185,7 +1185,7 @@ export const unova: PokemonData = {
   },
   'potw-556': {
     species: 'Maractus', type1: 'Grass',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-556', eggGroup: ['Grass'],
     pokedex: `It uses an up-tempo song and dance to drive away the bird Pokémon that prey on its flower seeds.`,
     hp: 75, attack: 86, defense: 67, spAttack: 106, spDefense: 67, speed: 60,
@@ -1203,7 +1203,7 @@ export const unova: PokemonData = {
   },
   'potw-557': {
     species: 'Dwebble', type1: 'Bug', type2: 'Rock',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-557', eggGroup: ['Bug', 'Mineral'],
     levelAt: 34, levelTo: 'potw-558',
     pokedex: `This Pokémon can easily melt holes in hard rocks with a liquid secreted from its mouth.`,
@@ -1223,7 +1223,7 @@ export const unova: PokemonData = {
   },
   'potw-558': {
     species: 'Crustle', type1: 'Bug', type2: 'Rock',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-557', eggGroup: ['Bug', 'Mineral'],
     pokedex: `Competing for territory, Crustle fight viciously. The one whose boulder is broken is the loser of the battle.`,
     hp: 70, attack: 95, defense: 125, spAttack: 65, spDefense: 75, speed: 45,
@@ -1243,7 +1243,7 @@ export const unova: PokemonData = {
   },
   'potw-559': {
     species: 'Scraggy', type1: 'Dark', type2: 'Fighting',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-559', eggGroup: ['Field', 'Dragon'],
     levelAt: 39, levelTo: 'potw-560',
     pokedex: `Its skin has a rubbery elasticity, so it can reduce damage by defensively pulling its skin up to its neck.`,
@@ -1263,7 +1263,7 @@ export const unova: PokemonData = {
   },
   'potw-560': {
     species: 'Scrafty', type1: 'Dark', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-559', eggGroup: ['Field', 'Dragon'],
     pokedex: `Groups of them beat up anything that enters their territory. Each can spit acidic liquid from its mouth.`,
     hp: 65, attack: 90, defense: 115, spAttack: 45, spDefense: 115, speed: 58,
@@ -1283,7 +1283,7 @@ export const unova: PokemonData = {
   },
   'potw-561': {
     species: 'Sigilyph', type1: 'Psychic', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-561', eggGroup: ['Flying'],
     pokedex: `They never vary the route they fly, because their memories of guarding an ancient city remain steadfast.`,
     hp: 72, attack: 58, defense: 80, spAttack: 103, spDefense: 80, speed: 97,
@@ -1303,7 +1303,7 @@ export const unova: PokemonData = {
   },
   'potw-562': {
     species: 'Yamask', type1: 'Ghost',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-562', eggGroup: ['Mineral', 'Amorphous'],
     levelAt: 34, levelTo: 'potw-563',
     pokedex: `Each of them carries a mask that used to be its face when it was human. Sometimes they look at it and cry.`,
@@ -1323,7 +1323,7 @@ export const unova: PokemonData = {
   },
   'potw-563': {
     species: 'Cofagrigus', type1: 'Ghost',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-562', eggGroup: ['Mineral', 'Amorphous'],
     pokedex: `It has been said that they swallow those who get too close and turn them into mummies. They like to eat gold nuggets.`,
     hp: 58, attack: 50, defense: 145, spAttack: 95, spDefense: 105, speed: 30,
@@ -1343,7 +1343,7 @@ export const unova: PokemonData = {
   },
   'potw-564': {
     species: 'Tirtouga', type1: 'Water', type2: 'Rock',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-564', eggGroup: ['Water 1', 'Water 3'],
     levelAt: 37, levelTo: 'potw-565',
     pokedex: `Restored from a fossil, this Pokémon can dive to depths beyond half a mile.`,
@@ -1364,7 +1364,7 @@ export const unova: PokemonData = {
   },
   'potw-565': {
     species: 'Carracosta', type1: 'Water', type2: 'Rock',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-564', eggGroup: ['Water 1', 'Water 3'],
     pokedex: `They can live both in the ocean and on land. A slap from one of them is enough to open a hole in the bottom of a tanker.`,
     hp: 74, attack: 108, defense: 133, spAttack: 83, spDefense: 65, speed: 32,
@@ -1384,7 +1384,7 @@ export const unova: PokemonData = {
   },
   'potw-566': {
     species: 'Archen', type1: 'Rock', type2: 'Flying',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-566', eggGroup: ['Flying', 'Water 3'],
     levelAt: 37, levelTo: 'potw-567',
     pokedex: `Said to be an ancestor of bird Pokémon, they were unable to fly and moved about by hopping from one branch to another.`,
@@ -1405,7 +1405,7 @@ export const unova: PokemonData = {
   },
   'potw-567': {
     species: 'Archeops', type1: 'Rock', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-566', eggGroup: ['Flying', 'Water 3'],
     pokedex: `They are intelligent and will cooperate to catch prey. From the ground, they use a running start to take flight.`,
     hp: 75, attack: 140, defense: 65, spAttack: 112, spDefense: 65, speed: 110,
@@ -1425,7 +1425,7 @@ export const unova: PokemonData = {
   },
   'potw-568': {
     species: 'Trubbish', type1: 'Poison',
-    tiers: ['Traditional'], shiny: 'FALSE',
+    tiers: ['Traditional'], shiny: 'WILD',
     eggBase: 'potw-568', eggGroup: ['Mineral'],
     levelAt: 36, levelTo: 'potw-569',
     pokedex: `Inhaling the gas they belch will make you sleep for a week. They prefer unsanitary places.`,
@@ -1443,7 +1443,7 @@ export const unova: PokemonData = {
   },
   'potw-569': {
     species: 'Garbodor', type1: 'Poison',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-568', eggGroup: ['Mineral'],
     pokedex: `It clenches opponents with its left arm and finishes them off with foul-smelling poison gas belched from its mouth.`,
     hp: 80, attack: 95, defense: 82, spAttack: 60, spDefense: 82, speed: 75,
@@ -1461,7 +1461,7 @@ export const unova: PokemonData = {
   },
   'potw-570': {
     species: 'Zorua', type1: 'Dark',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-570', eggGroup: ['Field'],
     levelAt: 30, levelTo: 'potw-571',
     pokedex: `It changes into the forms of others to surprise them. Apparently, it often transforms into a silent child.`,
@@ -1481,7 +1481,7 @@ export const unova: PokemonData = {
   },
   'potw-571': {
     species: 'Zoroark', type1: 'Dark',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-570', eggGroup: ['Field'],
     pokedex: `Bonds between these Pokémon are very strong. It protects the safety of its pack by tricking its opponents.`,
     hp: 60, attack: 105, defense: 60, spAttack: 120, spDefense: 60, speed: 105,
@@ -1500,7 +1500,7 @@ export const unova: PokemonData = {
   },
   'potw-572': {
     species: 'Minccino', type1: 'Normal',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-572', eggGroup: ['Field'],
     levelTo: 'potw-573',
     pokedex: `They greet one another by rubbing each other with their tails, which are always kept well groomed and clean.`,
@@ -1520,7 +1520,7 @@ export const unova: PokemonData = {
   },
   'potw-573': {
     species: 'Cinccino', type1: 'Normal',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-572', eggGroup: ['Field'],
     pokedex: `Their white fur is coated in a special oil that makes it easy for them to deflect attacks.`,
     hp: 75, attack: 95, defense: 60, spAttack: 65, spDefense: 60, speed: 115,
@@ -1540,7 +1540,7 @@ export const unova: PokemonData = {
   },
   'potw-574': {
     species: 'Gothita', type1: 'Psychic',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-574', eggGroup: ['Human-Like'],
     levelAt: 31, levelTo: 'potw-575',
     pokedex: `Their ribbonlike feelers increase their psychic power. They are always staring at something.`,
@@ -1561,7 +1561,7 @@ export const unova: PokemonData = {
   },
   'potw-575': {
     species: 'Gothorita', type1: 'Psychic',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-574', eggGroup: ['Human-Like'],
     levelAt: 41, levelTo: 'potw-576',
     pokedex: `They use hypnosis to control people and Pokémon. Tales of Gothorita leading people astray are told in every corner.`,
@@ -1582,7 +1582,7 @@ export const unova: PokemonData = {
   },
   'potw-576': {
     species: 'Gothitelle', type1: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-574', eggGroup: ['Human-Like'],
     pokedex: `Starry skies thousands of light-years away are visible in the space distorted by their intense psychic power.`,
     hp: 70, attack: 55, defense: 95, spAttack: 95, spDefense: 110, speed: 65,
@@ -1602,7 +1602,7 @@ export const unova: PokemonData = {
   },
   'potw-577': {
     species: 'Solosis', type1: 'Psychic',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-577', eggGroup: ['Amorphous'],
     levelAt: 32, levelTo: 'potw-578',
     pokedex: `They drive away attackers by unleashing psychic power. They can use telepathy to talk with others.`,
@@ -1623,7 +1623,7 @@ export const unova: PokemonData = {
   },
   'potw-578': {
     species: 'Duosion', type1: 'Psychic',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-577', eggGroup: ['Amorphous'],
     levelAt: 41, levelTo: 'potw-579',
     pokedex: `Since they have two divided brains, at times they suddenly try to take two different actions at once.`,
@@ -1644,7 +1644,7 @@ export const unova: PokemonData = {
   },
   'potw-579': {
     species: 'Reuniclus', type1: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-577', eggGroup: ['Amorphous'],
     pokedex: `When Reuniclus shake hands, a network forms between their brains, increasing their psychic power.`,
     hp: 110, attack: 65, defense: 75, spAttack: 125, spDefense: 85, speed: 30,
@@ -1665,7 +1665,7 @@ export const unova: PokemonData = {
   },
   'potw-580': {
     species: 'Ducklett', type1: 'Water', type2: 'Flying',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-580', eggGroup: ['Water 1', 'Flying'],
     levelAt: 35, levelTo: 'potw-581',
     pokedex: `These bird Pokémon are excellent divers. They swim around in the water eating their favorite food--peat moss.`,
@@ -1684,7 +1684,7 @@ export const unova: PokemonData = {
   },
   'potw-581': {
     species: 'Swanna', type1: 'Water', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-580', eggGroup: ['Water 1', 'Flying'],
     pokedex: `Swanna start to dance at dusk. The one dancing in the middle is the leader of the flock.`,
     hp: 75, attack: 87, defense: 63, spAttack: 87, spDefense: 63, speed: 98,
@@ -1703,7 +1703,7 @@ export const unova: PokemonData = {
   },
   'potw-582': {
     species: 'Vanillite', type1: 'Ice',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-582', eggGroup: ['Mineral'],
     levelAt: 35, levelTo: 'potw-583',
     pokedex: `The temperature of their breath is -58é F. They create snow crystals and make snow fall in the areas around them.`,
@@ -1721,7 +1721,7 @@ export const unova: PokemonData = {
   },
   'potw-583': {
     species: 'Vanillish', type1: 'Ice',
-    tiers: [], shiny: 'FALSE', release: 'greatball',
+    tiers: [], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-582', eggGroup: ['Mineral'],
     levelAt: 47, levelTo: 'potw-584',
     pokedex: `Snowy mountains are this Pokémon's habitat. During an ancient ice age, they moved to southern areas.`,
@@ -1739,7 +1739,7 @@ export const unova: PokemonData = {
   },
   'potw-584': {
     species: 'Vanilluxe', type1: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-582', eggGroup: ['Mineral'],
     pokedex: `Swallowing large amounts of water, they make snow clouds inside their bodies and attack their foes with violent blizzards.`,
     hp: 71, attack: 95, defense: 85, spAttack: 110, spDefense: 95, speed: 79,
@@ -1758,7 +1758,7 @@ export const unova: PokemonData = {
   'potw-585': {
     species: 'Deerling', type1: 'Normal', type2: 'Grass',
     syncableForms: ['spring', 'summer', 'autumn', 'winter'],
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-585', eggGroup: ['Field'],
     levelAt: 34, levelTo: 'potw-586',
     pokedex: `The color and scent of their fur changes to match the mountain grass. When they sense hostility, they hide in the grass.`,
@@ -1777,7 +1777,7 @@ export const unova: PokemonData = {
   },
   'potw-586': {
     species: 'Sawsbuck', type1: 'Normal', type2: 'Grass',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     syncableForms: ['spring', 'summer', 'autumn', 'winter'],
     eggBase: 'potw-585', eggGroup: ['Field'],
     pokedex: `They migrate according to the seasons. People can tell the season by looking at Sawsbuck's horns.`,
@@ -1797,7 +1797,7 @@ export const unova: PokemonData = {
   },
   'potw-587': {
     species: 'Emolga', type1: 'Electric', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-587', eggGroup: ['Field'],
     pokedex: `The energy made in its cheeks' electric pouches is stored inside its membrane and released while it is gliding.`,
     hp: 55, attack: 75, defense: 60, spAttack: 75, spDefense: 60, speed: 103,
@@ -1815,7 +1815,7 @@ export const unova: PokemonData = {
   },
   'potw-588': {
     species: 'Karrablast', type1: 'Bug',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-588', eggGroup: ['Bug'],
     levelTo: 'potw-589',
     pokedex: `These mysterious Pokémon evolve when they receive electrical stimulation while they are in the same place as Shelmet.`,
@@ -1833,7 +1833,7 @@ export const unova: PokemonData = {
   },
   'potw-589': {
     species: 'Escavalier', type1: 'Bug', type2: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-588', eggGroup: ['Bug'],
     pokedex: `They fly around at high speed, striking with their pointed spears. Even when in trouble, they face opponents bravely.`,
     hp: 70, attack: 135, defense: 105, spAttack: 60, spDefense: 105, speed: 20,
@@ -1850,7 +1850,7 @@ export const unova: PokemonData = {
   },
   'potw-590': {
     species: 'Foongus', type1: 'Grass', type2: 'Poison',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-590', eggGroup: ['Grass'],
     levelAt: 39, levelTo: 'potw-591',
     pokedex: `It lures people in with its Poké Ball pattern, then releases poison spores. Why it resembles a Poké Ball is unknown.`,
@@ -1868,7 +1868,7 @@ export const unova: PokemonData = {
   },
   'potw-591': {
     species: 'Amoonguss', type1: 'Grass', type2: 'Poison',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-590', eggGroup: ['Grass'],
     pokedex: `It lures prey close by dancing and waving its arm caps, which resemble Poké Balls, in a swaying motion.`,
     hp: 114, attack: 85, defense: 70, spAttack: 85, spDefense: 80, speed: 30,
@@ -1886,7 +1886,7 @@ export const unova: PokemonData = {
   },
   'potw-592': {
     species: 'Frillish', type1: 'Water', type2: 'Ghost', gender: ['male', 'female'],
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-592', eggGroup: ['Amorphous'],
     levelAt: 40, levelTo: 'potw-593',
     pokedex: `With its thin, veil-like arms wrapped around the body of its opponent, it sinks to the ocean floor.`,
@@ -1907,7 +1907,7 @@ export const unova: PokemonData = {
   'potw-593': {
     species: 'Jellicent', type1: 'Water', type2: 'Ghost',
     gender: ['male', 'female'],
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-592', eggGroup: ['Amorphous'],
     pokedex: `The fate of the ships and crew that wander into Jellicent's habitat: all sunken, all lost, all vanished.`,
     hp: 100, attack: 60, defense: 70, spAttack: 85, spDefense: 105, speed: 60,
@@ -1926,7 +1926,7 @@ export const unova: PokemonData = {
   },
   'potw-594': {
     species: 'Alomomola', type1: 'Water',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-594', eggGroup: ['Water 1', 'Water 2'],
     pokedex: `The special membrane enveloping Alomomola has the ability to heal wounds.`,
     hp: 165, attack: 75, defense: 80, spAttack: 40, spDefense: 45, speed: 65,
@@ -1945,7 +1945,7 @@ export const unova: PokemonData = {
   },
   'potw-595': {
     species: 'Joltik', type1: 'Bug', type2: 'Electric',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-595', eggGroup: ['Bug'],
     levelAt: 36, levelTo: 'potw-596',
     pokedex: `Joltik that live in cities have learned a technique for sucking electricity from the outlets in houses.`,
@@ -1963,7 +1963,7 @@ export const unova: PokemonData = {
   },
   'potw-596': {
     species: 'Galvantula', type1: 'Bug', type2: 'Electric',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-595', eggGroup: ['Bug'],
     pokedex: `When attacked, they create an electric barrier by spitting out many electrically charged threads.`,
     hp: 70, attack: 77, defense: 60, spAttack: 97, spDefense: 60, speed: 108,
@@ -1981,7 +1981,7 @@ export const unova: PokemonData = {
   },
   'potw-597': {
     species: 'Ferroseed', type1: 'Grass', type2: 'Steel',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-597', eggGroup: ['Grass', 'Mineral'],
     levelAt: 40, levelTo: 'potw-598',
     pokedex: `When threatened, it attacks by shooting a barrage of spikes, which gives it a chance to escape by rolling away.`,
@@ -2000,7 +2000,7 @@ export const unova: PokemonData = {
   },
   'potw-598': {
     species: 'Ferrothorn', type1: 'Grass', type2: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-597', eggGroup: ['Grass'],
     pokedex: `It fights by swinging around its three spiky feelers. A hit from these steel spikes can reduce a boulder to rubble.`,
     hp: 74, attack: 94, defense: 131, spAttack: 54, spDefense: 116, speed: 20,
@@ -2019,7 +2019,7 @@ export const unova: PokemonData = {
   },
   'potw-599': {
     species: 'Klink', type1: 'Steel',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-599', eggGroup: ['Mineral'],
     levelAt: 38, levelTo: 'potw-600',
     pokedex: `The two minigears that mesh together are predetermined. Each will rebound from other minigears without meshing.`,
@@ -2035,7 +2035,7 @@ export const unova: PokemonData = {
   },
   'potw-600': {
     species: 'Klang', type1: 'Steel',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-599', eggGroup: ['Mineral'],
     levelAt: 49, levelTo: 'potw-601',
     pokedex: `By changing the direction in which it rotates, it communicates its feelings to others. When angry, it rotates faster.`,
@@ -2051,7 +2051,7 @@ export const unova: PokemonData = {
   },
   'potw-601': {
     species: 'Klinklang', type1: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-599', eggGroup: ['Mineral'],
     pokedex: `Its red core functions as an energy tank. It fires the charged energy through its spikes into an area.`,
     hp: 60, attack: 100, defense: 115, spAttack: 70, spDefense: 85, speed: 90,
@@ -2066,7 +2066,7 @@ export const unova: PokemonData = {
   },
   'potw-602': {
     species: 'Tynamo', type1: 'Electric',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-602', eggGroup: ['Amorphous'],
     levelAt: 39, levelTo: 'potw-603',
     pokedex: `While one alone doesn't have much power, a chain of many Tynamo can be as powerful as lightning.`,
@@ -2081,7 +2081,7 @@ export const unova: PokemonData = {
   },
   'potw-603': {
     species: 'Eelektrik', type1: 'Electric',
-    tiers: [], shiny: 'FALSE',
+    tiers: [], shiny: 'WILD',
     eggBase: 'potw-602', eggGroup: ['Amorphous'],
     levelTo: 'potw-604',
     pokedex: `They coil around foes and shock them with electricity-generating organs that seem simply to be circular patterns.`,
@@ -2099,7 +2099,7 @@ export const unova: PokemonData = {
   },
   'potw-604': {
     species: 'Eelektross', type1: 'Electric',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-602', eggGroup: ['Amorphous'],
     pokedex: `They crawl out of the ocean using their arms. They will attack prey on shore and immediately drag it into the ocean.`,
     hp: 85, attack: 115, defense: 80, spAttack: 105, spDefense: 80, speed: 50,
@@ -2118,7 +2118,7 @@ export const unova: PokemonData = {
   },
   'potw-605': {
     species: 'Elgyem', type1: 'Psychic',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-605', eggGroup: ['Human-Like'],
     levelAt: 42, levelTo: 'potw-606',
     pokedex: `It uses its strong psychic power to squeeze its opponent's brain, causing unendurable headaches.`,
@@ -2139,7 +2139,7 @@ export const unova: PokemonData = {
   },
   'potw-606': {
     species: 'Beheeyem', type1: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-605', eggGroup: ['Human-Like'],
     pokedex: `It can manipulate an opponent's memory. Apparently, it communicates by flashing its three different-colored fingers.`,
     hp: 75, attack: 75, defense: 75, spAttack: 125, spDefense: 95, speed: 40,
@@ -2159,7 +2159,7 @@ export const unova: PokemonData = {
   },
   'potw-607': {
     species: 'Litwick', type1: 'Ghost', type2: 'Fire',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-607', eggGroup: ['Amorphous'],
     levelAt: 41, levelTo: 'potw-608',
     pokedex: `Litwick shines a light that absorbs the life energy of people and Pokémon, which becomes the fuel that it burns.`,
@@ -2179,7 +2179,7 @@ export const unova: PokemonData = {
   },
   'potw-608': {
     species: 'Lampent', type1: 'Ghost', type2: 'Fire',
-    tiers: [], shiny: 'FALSE', release: 'greatball',
+    tiers: [], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-607', eggGroup: ['Amorphous'], levelTo: 'potw-609',
     pokedex: `This ominous Pokémon is feared. Through cities it wanders, searching for the spirits of the fallen.`,
     hp: 60, attack: 40, defense: 60, spAttack: 95, spDefense: 60, speed: 55,
@@ -2198,7 +2198,7 @@ export const unova: PokemonData = {
   },
   'potw-609': {
     species: 'Chandelure', type1: 'Ghost', type2: 'Fire',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-607', eggGroup: ['Amorphous'],
     pokedex: `It absorbs a spirit, which it then burns. By waving the flames on its arms, it puts its foes into a hypnotic trance.`,
     hp: 60, attack: 55, defense: 90, spAttack: 145, spDefense: 90, speed: 80,
@@ -2218,7 +2218,7 @@ export const unova: PokemonData = {
   },
   'potw-610': {
     species: 'Axew', type1: 'Dragon',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'],
     levelAt: 38, levelTo: 'potw-611',
     pokedex: `They use their tusks to crush the berries they eat. Repeated regrowth makes their tusks strong and sharp.`,
@@ -2237,7 +2237,7 @@ export const unova: PokemonData = {
   },
   'potw-611': {
     species: 'Fraxure', type1: 'Dragon',
-    tiers: [], shiny: 'FALSE', release: 'greatball',
+    tiers: [], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'],
     levelAt: 48, levelTo: 'potw-612',
     pokedex: `Since a broken tusk will not grow back, they diligently sharpen their tusks on river rocks after they've been fighting.`,
@@ -2257,7 +2257,7 @@ export const unova: PokemonData = {
   },
   'potw-612': {
     species: 'Haxorus', type1: 'Dragon',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'],
     pokedex: `They are kind but can be relentless when defending territory. They challenge foes with tusks that can cut steel.`,
     hp: 76, attack: 147, defense: 90, spAttack: 60, spDefense: 70, speed: 97,
@@ -2277,7 +2277,7 @@ export const unova: PokemonData = {
   },
   'potw-613': {
     species: 'Cubchoo', type1: 'Ice',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-613', eggGroup: ['Field'],
     levelAt: 37, levelTo: 'potw-614',
     pokedex: `When it is not feeling well, its mucus gets watery and the power of its Ice-type moves decreases.`,
@@ -2297,7 +2297,7 @@ export const unova: PokemonData = {
   },
   'potw-614': {
     species: 'Beartic', type1: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-613', eggGroup: ['Field'],
     pokedex: `It can make its breath freeze at will. Very able in the water, it swims around in northern seas and catches prey.`,
     hp: 95, attack: 110, defense: 80, spAttack: 70, spDefense: 80, speed: 50,
@@ -2317,7 +2317,7 @@ export const unova: PokemonData = {
   },
   'potw-615': {
     species: 'Cryogonal', type1: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-615', eggGroup: ['Mineral'],
     pokedex: `When its body temperature goes up, it turns into steam and vanishes. When its temperature lowers, it returns to ice.`,
     hp: 70, attack: 50, defense: 30, spAttack: 95, spDefense: 135, speed: 105,
@@ -2337,7 +2337,7 @@ export const unova: PokemonData = {
   },
   'potw-616': {
     species: 'Shelmet', type1: 'Bug',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-616', eggGroup: ['Bug'],
     levelTo: 'potw-617',
     pokedex: `When attacked, it defends itself by closing the lid of its shell. It can spit a sticky, poisonous liquid.`,
@@ -2355,7 +2355,7 @@ export const unova: PokemonData = {
   },
   'potw-617': {
     species: 'Accelgor', type1: 'Bug',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-616', eggGroup: ['Bug'],
     pokedex: `When its body dries out, it weakens. So, to prevent dehydration, it wraps itself in many layers of thin membrane.`,
     hp: 80, attack: 70, defense: 40, spAttack: 100, spDefense: 60, speed: 145,
@@ -2373,7 +2373,7 @@ export const unova: PokemonData = {
   },
   'potw-618': {
     species: 'Stunfisk', type1: 'Ground', type2: 'Electric',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-618', eggGroup: ['Water 1', 'Amorphous'],
     pokedex: `Its skin is very hard, so it is unhurt even if stepped on by sumo wrestlers. It smiles when transmitting electricity.`,
     hp: 109, attack: 66, defense: 84, spAttack: 81, spDefense: 99, speed: 32,
@@ -2392,7 +2392,7 @@ export const unova: PokemonData = {
   },
   'potw-619': {
     species: 'Mienfoo', type1: 'Fighting',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-619', eggGroup: ['Field'],
     levelAt: 50, levelTo: 'potw-620',
     pokedex: `In fights, they dominate with onslaughts of flowing, continuous attacks. With their sharp claws, they cut enemies.`,
@@ -2412,7 +2412,7 @@ export const unova: PokemonData = {
   },
   'potw-620': {
     species: 'Mienshao', type1: 'Fighting',
-    tiers: ['Traditional', 'Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-619', eggGroup: ['Field'],
     pokedex: `It wields the fur on its arms like a whip. Its arm attacks come with such rapidity that they cannot even be seen.`,
     hp: 65, attack: 125, defense: 60, spAttack: 95, spDefense: 60, speed: 105,
@@ -2432,7 +2432,7 @@ export const unova: PokemonData = {
   },
   'potw-621': {
     species: 'Druddigon', type1: 'Dragon',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-621', eggGroup: ['Dragon'],
     pokedex: `It warms its body by absorbing sunlight with its wings. When its body temperature falls, it can no longer move.`,
     hp: 77, attack: 120, defense: 90, spAttack: 60, spDefense: 90, speed: 48,
@@ -2452,7 +2452,7 @@ export const unova: PokemonData = {
   },
   'potw-622': {
     species: 'Golett', type1: 'Ground', type2: 'Ghost',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-622', eggGroup: ['Mineral'],
     levelAt: 43, levelTo: 'potw-623',
     pokedex: `The energy that burns inside it enables it to move, but no one has yet been able to identify this energy.`,
@@ -2472,7 +2472,7 @@ export const unova: PokemonData = {
   },
   'potw-623': {
     species: 'Golurk', type1: 'Ground', type2: 'Ghost',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-622', eggGroup: ['Mineral'],
     pokedex: `It flies across the sky at Mach speeds. Removing the seal on its chest makes its internal energy go out of control.`,
     hp: 89, attack: 124, defense: 80, spAttack: 55, spDefense: 80, speed: 55,
@@ -2493,7 +2493,7 @@ export const unova: PokemonData = {
   },
   'potw-624': {
     species: 'Pawniard', type1: 'Dark', type2: 'Steel',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-624', eggGroup: ['Human-Like'],
     levelAt: 52, levelTo: 'potw-625',
     pokedex: `Blades comprise this Pokémon's entire body. If battling dulls the blades, it sharpens them on stones by the river.`,
@@ -2512,7 +2512,7 @@ export const unova: PokemonData = {
   },
   'potw-625': {
     species: 'Bisharp', type1: 'Dark', type2: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-624', eggGroup: ['Human-Like'],
     pokedex: `It leads a group of Pawniard. It battles to become the boss, but will be driven from the group if it loses.`,
     hp: 65, attack: 125, defense: 100, spAttack: 60, spDefense: 70, speed: 70,
@@ -2531,7 +2531,7 @@ export const unova: PokemonData = {
   },
   'potw-626': {
     species: 'Bouffalant', type1: 'Normal',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-626', eggGroup: ['Field'],
     pokedex: `Their fluffy fur absorbs damage, even if they strike foes with a fierce headbutt.`,
     hp: 95, attack: 110, defense: 95, spAttack: 40, spDefense: 95, speed: 55,
@@ -2549,7 +2549,7 @@ export const unova: PokemonData = {
   },
   'potw-627': {
     species: 'Rufflet', type1: 'Normal', type2: 'Flying',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-627', eggGroup: ['Flying'],
     levelAt: 54, levelTo: 'potw-628',
     pokedex: `They crush berries with their talons. They bravely stand up to any opponent, no matter how strong it is.`,
@@ -2568,7 +2568,7 @@ export const unova: PokemonData = {
   },
   'potw-628': {
     species: 'Braviary', type1: 'Normal', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-627', eggGroup: ['Flying'],
     pokedex: `They fight for their friends without any thought about danger to themselves. One can carry a car while flying.`,
     hp: 100, attack: 123, defense: 75, spAttack: 57, spDefense: 75, speed: 80,
@@ -2586,7 +2586,7 @@ export const unova: PokemonData = {
   },
   'potw-629': {
     species: 'Vullaby', type1: 'Dark', type2: 'Flying',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-629', eggGroup: ['Flying'],
     levelAt: 54, levelTo: 'potw-630',
     pokedex: `Its wings are too tiny to allow it to fly. As the time approaches for it to evolve, it discards the bones it was wearing.`,
@@ -2605,7 +2605,7 @@ export const unova: PokemonData = {
   },
   'potw-630': {
     species: 'Mandibuzz', type1: 'Dark', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-629', eggGroup: ['Flying'],
     pokedex: `It makes a nest out of bones it finds. It grabs weakened prey in its talons and hauls it to its nest of bones.`,
     hp: 110, attack: 65, defense: 105, spAttack: 55, spDefense: 95, speed: 80,
@@ -2624,7 +2624,7 @@ export const unova: PokemonData = {
   },
   'potw-631': {
     species: 'Heatmor', type1: 'Fire',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-631', eggGroup: ['Field'],
     pokedex: `It breathes through a hole in its tail while it burns with an internal fire. Durant is its prey.`,
     hp: 85, attack: 97, defense: 66, spAttack: 105, spDefense: 66, speed: 65,
@@ -2644,7 +2644,7 @@ export const unova: PokemonData = {
   },
   'potw-632': {
     species: 'Durant', type1: 'Bug', type2: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-632', eggGroup: ['Bug'],
     pokedex: `They attack in groups, covering themselves in steel armor to protect themselves from Heatmor.`,
     hp: 58, attack: 109, defense: 112, spAttack: 48, spDefense: 48, speed: 109,
@@ -2663,7 +2663,7 @@ export const unova: PokemonData = {
   },
   'potw-633': {
     species: 'Deino', type1: 'Dark', type2: 'Dragon',
-    tiers: ['Tiny Cup'], shiny: 'FALSE', release: 'greatball',
+    tiers: ['Tiny Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-633', eggGroup: ['Dragon'],
     levelAt: 50, levelTo: 'potw-634',
     pokedex: `It tends to bite everything, and it is not a picky eater. Approaching it carelessly is dangerous.`,
@@ -2682,7 +2682,7 @@ export const unova: PokemonData = {
   },
   'potw-634': {
     species: 'Zweilous', type1: 'Dark', type2: 'Dragon',
-    tiers: [], shiny: 'FALSE', release: 'greatball',
+    tiers: [], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-633', eggGroup: ['Dragon'],
     levelAt: 64, levelTo: 'potw-635',
     pokedex: `After it has eaten up all the food in its territory, it moves to another area. Its two heads do not get along.`,
@@ -2701,7 +2701,7 @@ export const unova: PokemonData = {
   },
   'potw-635': {
     species: 'Hydreigon', type1: 'Dark', type2: 'Dragon',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-633', eggGroup: ['Dragon'],
     pokedex: `This brutal Pokémon travels the skies on its six wings. Anything that moves seems like a foe to it, triggering its attack.`,
     hp: 92, attack: 105, defense: 90, spAttack: 125, spDefense: 90, speed: 98,
@@ -2722,7 +2722,7 @@ export const unova: PokemonData = {
   },
   'potw-636': {
     species: 'Larvesta', type1: 'Bug', type2: 'Fire',
-    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-636', eggGroup: ['Bug'],
     levelAt: 59, levelTo: 'potw-637',
     pokedex: `This Pokémon was believed to have been born from the sun. When it evolves, its entire body is engulfed in flames.`,
@@ -2740,7 +2740,7 @@ export const unova: PokemonData = {
   },
   'potw-637': {
     species: 'Volcarona', type1: 'Bug', type2: 'Fire',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-636', eggGroup: ['Bug'],
     pokedex: `When volcanic ash darkened the atmosphere, it is said that Volcarona's fire provided a replacement for the sun.`,
     hp: 85, attack: 60, defense: 65, spAttack: 135, spDefense: 105, speed: 100,
@@ -3061,7 +3061,7 @@ export const unova: PokemonData = {
   },
   'potw-648': {
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
     hp: 100, attack: 77, defense: 77, spAttack: 128, spDefense: 128, speed: 90,
     move: ['Hyper Voice', 'Psychic'],
