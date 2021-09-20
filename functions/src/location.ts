@@ -48,7 +48,7 @@ const locationCache: ILocationCache = {
   forecasts: {}
 }
 
-export const getLocation = async (locId: string): Promise<Location> => {
+export async function getLocation(locId: string): Promise<Location> {
   const staticData = Globe[locId]
   const isCacheFresh = locationCache.lastDay === lastDayTimestamp()
   const isCacheComplete = locationCache.forecasts[locId]?.readDoc
@@ -96,7 +96,7 @@ export const getLocation = async (locId: string): Promise<Location> => {
   return {...staticData, ...location} as Location
 }
 
-export const getForecast = async (locId: string): Promise<WeatherType> => {
+export async function getForecast (locId: string): Promise<WeatherType> {
   const location = await getLocation(locId)
   return location.forecast!
 }

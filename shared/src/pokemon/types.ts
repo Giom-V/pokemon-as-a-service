@@ -67,9 +67,6 @@ export interface PokemonDoc {
 
 export type PokemonData = {[id: string]: PokemonDoc}
 
-export const generalTms: MoveId[] = ['Protect', 'Swagger', 'Secret Power', 'Facade', 'Snore']
-export const finalTms: MoveId[] = [...generalTms, 'Hyper Beam', 'Giga Impact']
-
 export const pokemonForms = asLiterals(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u',
   'v', 'w', 'x', 'y', 'z', '?', '!',
@@ -79,7 +76,12 @@ export const pokemonForms = asLiterals(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'fan', 'frost', 'heat', 'mow', 'wash',
   'redstripe', 'bluestripe', 'zen', 'spring', 'summer', 'autumn', 'winter',
   'incarnate', 'therian', 'aria', 'pirouette', 'ordinary', 'resolute',
-  'black', 'white'])
+  'black', 'white',
+  'archipelago', 'continental', 'elegant', 'garden', 'highplains', 'icysnow',
+  'jungle', 'marine', 'meadow', 'modern', 'monsoon', 'ocean', 'polar', 'river',
+  'sandstorm', 'savanna', 'sun', 'tundra', 'pokeball', 'fancy',
+  'red', 'yellow', 'orange', 'blue',
+])
 
 export type PokemonForm = keyof {[K in (typeof pokemonForms)[number]]: string}
 
