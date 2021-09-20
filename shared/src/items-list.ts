@@ -279,6 +279,10 @@ const ITEMS_TREASURE: ItemList = {
     label: 'Strange Souvenir',
     description: 'An odd trinket. Why is it here? Save this for later!'
   }),
+  soot: Treasure({
+    label: 'Soot',
+    description: 'A handful of ashes from a volcano.',
+  }),
   reliccopper: Treasure({
     label: 'Relic Copper',
     description: 'An old copper coin. It is very valuable.',
@@ -655,6 +659,41 @@ const ITEMS_OTHER: ItemList = {
     buy: 0, sell: 12,
     battle: false, daycare: true,
     functional: true,
+  },
+  blueflute: {
+    label: 'Blue Flute', category: 'items',
+    description: 'Something about sleep.',
+    buy: 0, sell: 0, battle: false, daycare: false, functional: false,
+  },
+  redflute: {
+    label: 'Red Flute', category: 'items',
+    description: 'Something about infatuation.',
+    buy: 0, sell: 0, battle: false, daycare: false, functional: false,
+  },
+  yellowflute: {
+    label: 'Yellow Flute', category: 'items',
+    description: 'Something about confusion.',
+    buy: 0, sell: 0, battle: false, daycare: false, functional: false,
+  },
+  whiteflute: {
+    label: 'White Flute', category: 'items',
+    description: 'Something about something.',
+    buy: 0, sell: 0, battle: false, daycare: false, functional: false,
+  },
+  blackflute: {
+    label: 'Black Flute', category: 'items',
+    description: 'Something about something.',
+    buy: 0, sell: 0, battle: false, daycare: false, functional: false,
+  },
+  sachet: {
+    label: 'Sachet', category: 'items',
+    description: 'A container for a perfume. A certain Pokémon enjoys the scent.',
+    buy: 0, sell: 0, battle: false, daycare: false,
+  },
+  whippeddream: {
+    label: 'Whipped Dream', category: 'items',
+    description: 'A sweet dairy treat that a certain Pokémon enjoys.',
+    buy: 0, sell: 0, battle: false, daycare: false,
   },
 }
 
@@ -1073,6 +1112,13 @@ const ITEMS_BATTLE: ItemList = {
     buy: 4, sell: 2,
     battle: true, daycare: false,
   },
+  shaloursable: {
+    label: 'Shalour Sable',
+    category: 'battle',
+    description: 'A crunchy shortbread from a bakery in Kalos that will heal the status condition when held.',
+    buy: 0, sell: 0,
+    battle: true, daycare: false,
+  },
   choiceband: {
     label: 'Choice Band',
     category: 'battle',
@@ -1312,6 +1358,18 @@ const ITEMS_BATTLE: ItemList = {
     label: 'White Herb', category: 'battle',
     description: 'Treats any stat drops the holder gets.',
     buy: 0, sell: 6,
+    battle: true, daycare: false,
+  },
+  assaultvest: {
+    label: 'Assault Vest', category: 'battle',
+    description: 'Boosts defenses for offensive-only battlers.',
+    buy: 0, sell: 0,
+    battle: true, daycare: false,
+  },
+  weaknesspolicy: {
+    label: 'Weakness Policy', category: 'battle',
+    description: 'Sharply boosts stats when hit by a super-effective move.',
+    buy: 0, sell: 0,
     battle: true, daycare: false,
   },
 }
@@ -1938,7 +1996,12 @@ const ITEMS_KEY: ItemList = {
     description: 'A mirror that points to another world.',
     battle: false, daycare: false, buy: 0, sell: 0,
     functional: true,
-  }
+  },
+  zygardecell: {
+    label: 'Zygarde Cell', category: 'key',
+    description: 'A box that holds strange lifeforms.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
 }
 
 export const ITEMS: ItemList = {
