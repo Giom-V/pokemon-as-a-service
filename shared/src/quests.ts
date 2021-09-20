@@ -101,6 +101,11 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['A little girl has put up a poster for a missing doll near the train station.'],
   quest: L.Pokedoll,
 }, {
+  docId: MAGNETTRAIN_PASS,
+  badge: 'potw-item-pass',
+  title: 'Magnet Train Pass',
+  hint: ['Someone will have to give you the Magnet Train Pass.'],
+}, {
   docId: DEVONSCOPE,
   badge: 'potw-item-devonscope',
   title: 'Seeing the Unseeable',
@@ -559,7 +564,7 @@ export const GLOBAL_QUESTS: GlobalQuest[] = [{
   boss: Pokemon(P.Azelf, {shiny: true, var: 1}),
   title: 'Shiny Azelf Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Kyogre raids.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Azelf raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{
