@@ -584,13 +584,14 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('failed-precondition',
         `Precheck - You do not have the necessary ${raidPrice} number of raid passes`)
     }
-    if (raid.isPublic &&
-        Date.now() - timestamp.toMillis() < 1000 * 60 * 5 &&
-        calculateNetWorth(user) > 1_000_000) {
-      throw new functions.https.HttpsError('out-of-range',
-        'Let someone else have a chance to join this raid first. You can join ' +
-        '5 minutes after the raid was created.')
-    }
+    // b/170878488
+    // if (raid.isPublic &&
+    //     Date.now() - timestamp.toMillis() < 1000 * 60 * 5 &&
+    //     calculateNetWorth(user) > 1_000_000) {
+    //   throw new functions.https.HttpsError('out-of-range',
+    //     'Let someone else have a chance to join this raid first. You can join ' +
+    //     '5 minutes after the raid was created.')
+    // }
   }
 
   try {
