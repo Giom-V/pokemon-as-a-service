@@ -599,13 +599,13 @@ exports.admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').onRun(a
   // be archived (mystery != true || active != true) and will remove from the user's main doc
   // to an adventure log
   const archiveHiddenItem: {[id: string]: boolean} = {}
-  const querySnapshot = await db.collection('users').get<Users.Doc>()
+  const legendaryQuests = LEGENDARY_ITEM_QUESTS.map(q => q.docId)
   let bytesSaved = 0
   
   await forEveryUser(async (user, ref) => {
     const {hiddenItemsFound} = user
     if (!hiddenItemsFound) return
-    const hiddenItemsArchive: any[] = []
+    const hiddenItemsArchive: string[] = []
     for (let i = hiddenItemsFound.length - 1; i >= 0; i--) {
       const hiddenItem = hiddenItemsFound[i]
       if (!(hiddenItem in archiveHiddenItem)) {
@@ -613,18 +613,20 @@ exports.admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').onRun(a
         if (hiddenItemDoc.exists) {
           const hiddenItemData = hiddenItemDoc.data()
           archiveHiddenItem[hiddenItem] = !hiddenItemData.active && !hiddenItemData.mystery
-          // console.log(hiddenItem,
-          //   hiddenItemData.active,
-          //   hiddenItemData.mystery, 'Archive', archiveHiddenItem[hiddenItem])
-        } else {
-          console.warn(`Hidden ID ${hiddenItemDoc.id} does not exist.`)
+          console.log(hiddenItem, archiveHiddenItem[hiddenItem])
+        } else if (legendaryQuests.includes(hiddenItem)) {
+          // Do nothing
           archiveHiddenItem[hiddenItem] = false // Just in case
+          console.log(hiddenItem, 'legendary')
+        } else {
+          archiveHiddenItem[hiddenItem] = false // Just in case
+          console.log(hiddenItem, 'misc')
         }
       }
       // console.log(hiddenItem, 'Archive Decision', archiveHiddenItem[hiddenItem])
       if (archiveHiddenItem[hiddenItem]) {
         hiddenItemsArchive.push(hiddenItem)
-        hiddenItemsFound.splice(i, 1)
+        hiddenItemsFound.splice(hiddenItemsFound.indexOf(hiddenItem), 1)
       }
     }
 
