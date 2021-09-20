@@ -16,11 +16,12 @@ import {
   magnetTrainIds,
   gameConfigLoad,
   kecleonArray,
-} from './game-config'
+  haircutBrosArray,
+  radioQuizHiddenIds,
+} from './dowsing-badge'
 import * as Utils from './utils'
 import * as Sprite from './shared/sprites'
 import * as Pkmn from './shared/pokemon'
-import { haircutBrosArray, radioQuizHiddenIds } from './game-config'
 import { SHINY_LIST } from './shared/shiny';
 import { Badge } from './shared/badge2';
 import { ITEMS } from './shared/items-list'

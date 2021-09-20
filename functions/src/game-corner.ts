@@ -4,7 +4,7 @@ import * as Sprite from './shared/sprites'
 import { ITEMS } from './shared/items-list'
 
 // Mirror from dowsing-machine.ts
-import { radioQuizHiddenIds, gameConfigLoad} from './game-config'
+import { radioQuizHiddenIds, gameConfigLoad} from './dowsing-badge'
 import {CLEAR_BELL} from './shared/quests'
 import { ItemId } from './shared/type-item';
 import { Lottery, RadioQuiz, UserDoc, Users } from './db-types';
