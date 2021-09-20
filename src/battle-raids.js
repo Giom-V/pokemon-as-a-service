@@ -270,8 +270,11 @@ class BattleRaids extends PolymerElement {
             would be encountered in the wild.
         </p>
         <p>
-            Every player will receive 5 Raid Passes and 2 Wishing Pieces per day, and can hold up to 10 at
-            a time of each.
+            Every player will receive Raid Passes and Wishing Pieces per day
+            for free, up to a certain maximum.
+        </p>
+        <p>
+          Starting the first week of October, moves with many targets will take effect.
         </p>
         <p>
           <paper-button raised on-tap="bossDialog">View Bosses</paper-button>

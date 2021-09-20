@@ -125,6 +125,9 @@ class BattleStadium extends PolymerElement {
             You can make a challenge in one of many competition tiers. Depending on each tier, the
             eligible Pokémon may change. At some point we should make this list available.
         </p>
+        <p>
+          Starting the first week of October, moves with many targets will take effect.
+        </p>
 
         <p>
           You are currently in <b>[[locationsLabel]]</b>.
