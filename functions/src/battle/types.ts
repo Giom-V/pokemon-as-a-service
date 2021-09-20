@@ -215,7 +215,14 @@ export type TStatus =
   'Energized' |
   'Fire Trap' |
   'Flinch' |
+  /**
+   * For Air Balloon
+   */
   'Float' |
+  /**
+   * For Telekinesis
+   */
+  'FloatUnintentional' |
   'Focused' |
   'Frozen' |
   'Grounded' |
@@ -269,27 +276,27 @@ export interface Status {
   /**
    * Logic to run when the status effect is applied.
    */
-  onActivation: (battler: Pokemon) => Log
+  onActivation?: (battler: Pokemon) => Log
   /**
    * Logic to run when the status effect is removed.
    */
-  onDeactivation: (battler: Pokemon) => Log
+  onDeactivation?: (battler: Pokemon) => Log
   /**
    * Logic to run at the start of each turn.
    */
-  onTurnStart:  (status: Status, battler: Pokemon, move: Move<MoveId>) => Log
+  onTurnStart?:  (status: Status, battler: Pokemon, move: Move<MoveId>) => Log
   /**
    * Logic to run before when the move is about to hit you.
    */
-  onTargetMove: (input: MoveInput) => Log
+  onTargetMove?: (input: MoveInput) => Log
   /**
    * Logic to run after the move hits you.
    */
-  onAfterTargetMove: (input: MoveInput) => Log
+  onAfterTargetMove?: (input: MoveInput) => Log
   /**
    * Logic to run at the end of each turn.
    */
-  onTurnEnd:    (battler: Pokemon, status: Status) => Log
+  onTurnEnd?:    (battler: Pokemon, status: Status) => Log
 }
 
 /**

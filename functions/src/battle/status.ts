@@ -12,21 +12,15 @@ export const StatusMap: IStatusMap = {
   'Aqua Rung': {
     name: 'Aqua Rung',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onTargetMove: nop,
     onTurnEnd: (target) => { 
       const log = logHeal(target, target.totalHp / 16)
       log.add(`${target.species} healed some health from its aqua ring`)
       return log
     },
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Asleep: {
     name: 'Asleep',
     turnsActive: 0,
-    onActivation: () => { return { msg: [] }},
     onTurnStart: (status, target, move) => {
       if (status.turnsActive > 5 || Math.random() < 0.2) {
         target.status = undefined
@@ -39,26 +33,14 @@ export const StatusMap: IStatusMap = {
         msg: [`${target.species} is fast asleep`]
       }
     },
-    onTurnEnd: nop,
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Biding: {
     name: 'Biding',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onTurnEnd: nop,
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Bound: {
     name: 'Bound',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
     onTurnEnd: (target, status) => { 
       const log = newLog()
       const turnsActive = status['longer'] ? 7 : 4
@@ -76,9 +58,6 @@ export const StatusMap: IStatusMap = {
 
       return log
     },
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Burn: {
     name: 'Burn',
@@ -87,9 +66,6 @@ export const StatusMap: IStatusMap = {
       target.attack /= 1.5
       return { msg: [] }
     },
-    onTurnStart: nop,
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
     onTurnEnd: (target) => {
       const log = newLog()
       if (getCondition(target, 'Raid')) {
@@ -110,9 +86,6 @@ export const StatusMap: IStatusMap = {
    */
   Charged: {
     name: 'Charged', turnsActive: 0,
-    onActivation: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
     onTargetMove: ({caster, move}) => {
       if (move.type === 'Electric') {
         move.power *= 2
@@ -120,8 +93,6 @@ export const StatusMap: IStatusMap = {
       }
       return newLog()
     },
-    onTurnEnd: nop,
-    onTurnStart: nop,
   },
   /**
    * Charging for 2-turn moves
@@ -129,17 +100,10 @@ export const StatusMap: IStatusMap = {
   Charging: {
     name: 'Charging',
     turnsActive: 0,
-    onActivation: nop,
-    onTargetMove: nop,
-    onTurnStart: nop,
-    onTurnEnd: nop,
-    onDeactivation: nop,
-    onAfterTargetMove: nop,
   },
   Confusion: {
     name: 'Confusion',
     turnsActive: 0,
-    onActivation: () => { return { msg: [] }},
     onTurnStart: (status, target, move) => {
        if (status.turnsActive >= 5 || Math.random() < 0.25) {
         const index = target.conditions?.findIndex(condition => condition.name === 'Confusion')
@@ -158,16 +122,9 @@ export const StatusMap: IStatusMap = {
       }
       return { msg: [] }
     },
-    onTurnEnd: nop,
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Drowsy: {
     name: 'Drowsy', turnsActive: 0,
-    onTurnStart: nop, onActivation: nop,
-    onTargetMove: nop, onAfterTargetMove: nop,
-    onDeactivation: nop,
     onTurnEnd: (battler, status) => {
       if (status.turnsActive >= 2) {
         removeCondition(battler, 'Drowsy')
@@ -180,10 +137,6 @@ export const StatusMap: IStatusMap = {
   Encore: {
     name: 'Encore',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
     onTurnEnd: (target) => {
       console.log('Encore')
       const breakages = [
@@ -215,14 +168,10 @@ export const StatusMap: IStatusMap = {
       const msg = [randomItem(breakages)]
       return { msg }
     },
-    onDeactivation: nop,
+    
   },
   Enduring: {
     name: 'Enduring', turnsActive: 0,
-    onActivation: nop,
-    onDeactivation: nop,
-    onTargetMove: nop,
-    onTurnStart: nop,
     onTurnEnd: (battler) => {
       removeCondition(battler, 'Enduring')
       return newLog()
@@ -237,23 +186,14 @@ export const StatusMap: IStatusMap = {
   },
   Energized: {
     name: 'Energized', turnsActive: 0,
-    onActivation: nop,
     onTurnStart: (status, target, move) => {
       move.criticalHit *= 2
       return newLog()
     },
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
-    onTurnEnd: nop,
-    onDeactivation: nop,
   },
   'Fire Trap': {
     name: 'Fire Trap',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
     onTurnEnd: (target, status) => {
       const log = newLog()
       if (getCondition(target, 'Raid')) {
@@ -269,14 +209,10 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-    onDeactivation: nop,
   },
   Flinch: {
     name: 'Flinch',
     turnsActive: 0,
-    onActivation: nop,
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
     onTurnStart: (status, target, move) => {
       removeCondition(target, 'Flinch')
       move.failed = true
@@ -288,10 +224,21 @@ export const StatusMap: IStatusMap = {
       removeCondition(target, 'Flinch')
       return { msg: [] }
     },
-    onDeactivation: nop,
   },
   Float: {
     name: 'Float',
+    turnsActive: 0,
+    onTargetMove: ({target, move}) => {
+      const log = newLog()
+      if (move.type === 'Ground' && !getCondition(target, 'Ingrained')) {
+        move.failed = true
+        log.add('The target is floating in the air!')
+      }
+      return log
+    },
+  },
+  FloatUnintentional: {
+    name: 'FloatUnintentional',
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
       const log = newLog()
@@ -305,10 +252,6 @@ export const StatusMap: IStatusMap = {
       move.accuracy = Infinity // Guaranteed hit
       return log
     },
-    onActivation: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
-    onTurnStart: nop,
     onTurnEnd: (target, status) => {
       const log = newLog()
       if (status.turnsActive === 3) {
@@ -325,9 +268,6 @@ export const StatusMap: IStatusMap = {
       log.add(`${caster.species} began tightening its focus`)
       return log
     },
-    onTurnStart: nop,
-    onTurnEnd: nop,
-    onAfterTargetMove: nop,
     onTargetMove: ({caster, move}) => {
       const log = newLog()
       if (move.power >= 0) {
@@ -337,7 +277,6 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-    onDeactivation: nop,
   },
   Frozen: {
     name: 'Frozen',
@@ -355,10 +294,6 @@ export const StatusMap: IStatusMap = {
         msg: [`${target.species} is frozen solid`]
       }
     },
-    onTurnEnd: nop,
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Grounded: {
     name: 'Grounded',
@@ -371,10 +306,6 @@ export const StatusMap: IStatusMap = {
       // Otherwise it's fine.
       return log
     },
-    onActivation: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
-    onTurnStart: nop,
     onTurnEnd: (target, status) => {
       const log = newLog()
       // How long is this supposed to last??
@@ -387,7 +318,6 @@ export const StatusMap: IStatusMap = {
   Immobile: {
     name: 'Immobile',
     turnsActive: 0,
-    onActivation: nop,
     // Mirror conditions for Fly/InAir
     onTargetMove: ({move}) => {
       if (move.name === 'Thunder' ||
@@ -407,7 +337,6 @@ export const StatusMap: IStatusMap = {
       move.accuracy = 0
       return { msg: [] }
     },
-    onAfterTargetMove: nop,
     onTurnStart: (status, target, move) => {
       move.failed = true
       return {
@@ -417,16 +346,10 @@ export const StatusMap: IStatusMap = {
     onTurnEnd: (target) => {
       return { msg: [] }
     },
-    onDeactivation: nop,
   },
   Infatuated: {
     name: 'Infatuated',
     turnsActive: 0,
-    onActivation: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
     onTurnStart: (status, target, move) => {
       if (status.turnsActive >= 4 || Math.random() < 0.25) {
         const index = target.conditions?.findIndex(condition => condition.name === 'Infatuated')
@@ -448,23 +371,15 @@ export const StatusMap: IStatusMap = {
   Ingrained: {
     name: 'Ingrained',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onTargetMove: nop,
     onTurnEnd: (target) => { 
       const log = logHeal(target, target.totalHp / 16)
       log.add(`${target.species} healed some health from its roots`)
       return log
     },
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Seeded: {
     name: 'Seeded',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onTargetMove: nop,
     onTurnEnd: (target, status) => { 
       const pctCng = (() => {
         if (getCondition(target, 'Raid')) return 64
@@ -476,8 +391,6 @@ export const StatusMap: IStatusMap = {
       log.add(`${target.species}'s health was sapped by ${caster.species}`)
       return log
     },
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Levitating: {
     name: 'Levitating',
@@ -490,11 +403,6 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-    onActivation: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
-    onTurnStart: nop,
-    onTurnEnd: nop,
   },
   Lucky: {
     name: 'Lucky',
@@ -504,10 +412,6 @@ export const StatusMap: IStatusMap = {
       move.criticalHit = 0 // Make it impossible
       return log
     },
-    onActivation: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
-    onTurnStart: nop,
     onTurnEnd: (target, status) => {
       const log = newLog()
       if (status.turnsActive === 5) {
@@ -519,8 +423,6 @@ export const StatusMap: IStatusMap = {
   Outraged: {
     name: 'Outraged',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
     onTurnEnd: (caster, status) => {
       if (status.turnsActive === 2 && Math.random() < 0.5 || status.turnsActive > 2) {
         removeCondition(caster, 'Outraged')
@@ -529,15 +431,10 @@ export const StatusMap: IStatusMap = {
       }
       return nop()
     },
-    onAfterTargetMove: nop,
-    onTargetMove: nop,
-    onDeactivation: nop,
   },
   Thrashing: {
     name: 'Thrashing',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
     onTurnEnd: (caster, status) => {
       if (status.turnsActive === 2 && Math.random() < 0.5 || status.turnsActive > 2) {
         removeCondition(caster, 'Thrashing')
@@ -546,15 +443,10 @@ export const StatusMap: IStatusMap = {
       }
       return nop()
     },
-    onAfterTargetMove: nop,
-    onTargetMove: nop,
-    onDeactivation: nop,
   },
   'Petal Dancing': {
     name: 'Petal Dancing',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
     onTurnEnd: (caster, status) => {
       if (status.turnsActive === 2 && Math.random() < 0.5 || status.turnsActive > 2) {
         removeCondition(caster, 'Petal Dancing')
@@ -563,9 +455,6 @@ export const StatusMap: IStatusMap = {
       }
       return nop()
     },
-    onAfterTargetMove: nop,
-    onTargetMove: nop,
-    onDeactivation: nop,
   },
   Paralyzed: {
     name: 'Paralyzed',
@@ -583,9 +472,6 @@ export const StatusMap: IStatusMap = {
       }
       return { msg: [] }
     },
-    onTurnEnd: nop,
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
     onDeactivation: (target) => {
       target.speed *= 1.5
       return { msg: [] }
@@ -594,8 +480,6 @@ export const StatusMap: IStatusMap = {
   Poison: {
     name: 'Poison',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
     onTurnEnd: (target) => { 
       const log = newLog()
       if (getCondition(target, 'Raid')) {
@@ -606,15 +490,10 @@ export const StatusMap: IStatusMap = {
       log.add(`${target.species} took some damage from poison`)
       return log
     },
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   PoisonBad: {
     name: 'PoisonBad',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
     onTurnEnd: (target, status) => {
       const log = newLog()
       if (getCondition(target, 'Raid')) {
@@ -627,15 +506,10 @@ export const StatusMap: IStatusMap = {
       log.add(`${target.species} took more damage from the severe poison`)
       return log
     },
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Protect: {
     name: 'Protect',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
     onTurnEnd: (caster) => {
       removeCondition(caster, 'Protect')
       return nop()
@@ -646,8 +520,6 @@ export const StatusMap: IStatusMap = {
         msg: [`${target.species} protected itself!`]
       }
     },
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Quick: {
     name: 'Quick',
@@ -656,7 +528,6 @@ export const StatusMap: IStatusMap = {
       caster.speed *= 100
       return { msg: [] }
     },
-    onTurnStart: nop,
     onTurnEnd: (caster: Pokemon, status: Status) => {
       // Lasts two turns
       if (status.turnsActive >= 1) {
@@ -668,15 +539,10 @@ export const StatusMap: IStatusMap = {
       }
       return { msg: [] }
     },
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
-    onTargetMove: nop,
   },
   ProtectQuick: {
     name: 'ProtectQuick',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
     onTurnEnd: (caster) => {
       removeCondition(caster, 'ProtectQuick')
       return nop()
@@ -690,14 +556,10 @@ export const StatusMap: IStatusMap = {
       }
       return newLog() // No protection
     },
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   ProtectWide: {
     name: 'ProtectWide',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
     onTurnEnd: (caster) => {
       removeCondition(caster, 'ProtectWide')
       return nop()
@@ -712,18 +574,10 @@ export const StatusMap: IStatusMap = {
       }
       return newLog() // No protection
     },
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Raid: {
     name: 'Raid',
     turnsActive: 0,
-    onActivation: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
-    onTurnStart: nop,
   },
   'Raid Protect': {
     name: 'Raid Protect',
@@ -743,8 +597,6 @@ export const StatusMap: IStatusMap = {
       log.add(`The shield appears to have ${raidProtectTurns} layers`)
       return log
     },
-    onTurnStart: nop,
-    onTurnEnd: nop,
     onTargetMove: (input) => {
       const log = newLog()
       const {target, move} = input
@@ -770,13 +622,10 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Recharge: {
     name: 'Recharge',
     turnsActive: 0,
-    onActivation: nop,
     onTurnStart: (status, target, move) => {
       const index = target.conditions?.findIndex(condition => condition.name === 'Recharge')
       if (index) {
@@ -788,17 +637,10 @@ export const StatusMap: IStatusMap = {
       }
       return newLog()
     },
-    onTurnEnd: nop,
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Safeguard: {
     name: 'Safeguard',
     turnsActive: 0,
-    onActivation: nop,
-    onTargetMove: nop,
-    onTurnStart: nop,
     onTurnEnd: (caster: Pokemon, status: Status) => {
       // Lasts five turns
       if (status.turnsActive >= 5) {
@@ -812,18 +654,16 @@ export const StatusMap: IStatusMap = {
     onAfterTargetMove: ({target}) => {
       const log = newLog()
       if (target.status) {
-        log.push(target.status.onDeactivation(target))
+        log.push(target.status.onDeactivation?.(target))
         target.status = undefined
         log.add(`${target.species} shrugged off the status effect`)
       }
       return log
     },
-    onDeactivation: nop,
   },
   Speechless: {
     name: 'Speechless',
     turnsActive: 0,
-    onActivation: nop,
     onTurnStart: (status, _, move) => {
       const log = newLog()
       if (move.sound) {
@@ -841,9 +681,6 @@ export const StatusMap: IStatusMap = {
       }
       return { msg: [] }
     },
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Substituting: {
     name: 'Substituting',
@@ -861,7 +698,6 @@ export const StatusMap: IStatusMap = {
       }
       return newLog()
     },
-    onDeactivation: nop,
     onTargetMove: (inp) => {
       if (!inp.move.sound) {
         inp.move.failed = true
@@ -871,25 +707,14 @@ export const StatusMap: IStatusMap = {
       // Sound-based moves break through sub
       return newLog()
     },
-    onTurnEnd: nop,
-    onTurnStart: nop,
   },
   Switcherooed: {
     name: 'Switcherooed',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onTurnEnd: nop,
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Underground: {
     name: 'Underground',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onTurnEnd: nop,
     onTargetMove: ({move}) => {
       if (move.name === 'Earthquake' || move.name === 'Magnitude') {
         move.power *= 2
@@ -898,15 +723,10 @@ export const StatusMap: IStatusMap = {
       move.accuracy = 0
       return { msg: [] }
     },
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Underwater: {
     name: 'Underwater',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onTurnEnd: nop,
     onTargetMove: ({move}) => {
       if (move.name === 'Surf') {
         move.power *= 2
@@ -915,15 +735,10 @@ export const StatusMap: IStatusMap = {
       move.accuracy = 0
       return { msg: [] }
     },
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   InAir: {
     name: 'InAir',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onTurnEnd: nop,
     onTargetMove: ({move}) => {
       if (move.name === 'Thunder' ||
           move.name === 'Sky Uppercut' ||
@@ -938,15 +753,10 @@ export const StatusMap: IStatusMap = {
       move.accuracy = 0
       return { msg: [] }
     },
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Bouncing: {
     name: 'Bouncing',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onTurnEnd: nop,
     onTargetMove: ({move}) => {
       if (move.name === 'Thunder' ||
           move.name === 'Sky Uppercut' ||
@@ -961,15 +771,10 @@ export const StatusMap: IStatusMap = {
       move.accuracy = 0
       return { msg: [] }
     },
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   SkyDropping: {
     name: 'SkyDropping',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onTurnEnd: nop,
     onTargetMove: ({move}) => {
       if (move.name === 'Thunder' ||
           move.name === 'Sky Uppercut' ||
@@ -984,27 +789,18 @@ export const StatusMap: IStatusMap = {
       move.accuracy = 0
       return { msg: [] }
     },
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   AShadow: {
     name: 'AShadow',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onTurnEnd: nop,
     onTargetMove: ({move}) => {
       move.accuracy = 0
       return { msg: [] }
     },
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   Wishful: {
     name: 'Wishful',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
     onTurnEnd: (target, status) => {
       const log = newLog()
       if (status.turnsActive === 2) {
@@ -1020,38 +816,17 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-    onTargetMove: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
   },
   WindingRazors: {
     name: 'WindingRazors',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   SkullDrawn: {
     name: 'SkullDrawn',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   },
   SkyPrepared: {
     name: 'SkyPrepared',
     turnsActive: 0,
-    onActivation: nop,
-    onTurnStart: nop,
-    onAfterTargetMove: nop,
-    onDeactivation: nop,
-    onTargetMove: nop,
-    onTurnEnd: nop,
   }
 }

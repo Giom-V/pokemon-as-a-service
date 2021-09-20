@@ -329,7 +329,7 @@ export const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
   if (!target.status) {
     target.status = {...status}
     const log = newLog()
-    const activationLog = status.onActivation(target)
+    const activationLog = status.onActivation?.(target) || newLog()
     if (activationLog) {
       log.push(activationLog)
     }
@@ -353,7 +353,7 @@ export const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string)
   status.turnsActive = 0
   target.conditions.push({...status})
   const log = newLog()
-  const activationLog = status.onActivation(target)
+  const activationLog = status.onActivation?.(target) || newLog()
   if (activationLog) {
     log.push(activationLog)
   }
@@ -389,7 +389,7 @@ const applyStaticDamage = (target: Pokemon, damage: number, input: MoveInput) =>
   if (getCondition(target, 'Raid Protect')) {
     const log = logDamage(target, 2) /* Hard-coded 2pt dmg */
     // Placeholder move to break a shield layer
-    log.push(getCondition(target, 'Raid Protect')?.onTargetMove(input))
+    log.push(getCondition(target, 'Raid Protect')?.onTargetMove?.(input))
     return log
   } else {
     return logDamage(target, damage)
@@ -5976,7 +5976,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onBeforeMove: noop,
     onAfterMove: ({target}) => {
-      return APPLY_TEMP_STATUS(target, StatusMap.Float, `${target.species} started floating`)
+      return APPLY_TEMP_STATUS(target, StatusMap.FloatUnintentional, `${target.species} started floating`)
     }
   },
   Thrash: {
