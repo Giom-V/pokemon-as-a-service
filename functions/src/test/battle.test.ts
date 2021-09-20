@@ -1,13 +1,18 @@
 // Initialize Firebase
 const admin = require('firebase-admin');
-admin.initializeApp();
+// Initialize Firebase
+admin.initializeApp({
+  credential: admin.credential.cert(require('../fb-credentials.json')),
+  databaseURL: "https://pokemon-of-the-week.firebaseio.com",
+  storageBucket: "pokemon-of-the-week.appspot.com",
+});
 
 import test from 'ava'
 import { criticalHit, typeMultiplier, bySpeed, attack, turn, SpeedAlignedAction, byPriority } from '../battle-frontier-2'
 import { Movepool, BUFF_STAT } from '../battle/movepool';
 import { Inventory } from '../battle/inventory';
 import { AbilityDex } from '../battle/ability';
-import { Pokemon, Field, MoveInput, Move } from '../battle/types'
+import { Pokemon, Field, MoveInput } from '../battle/types'
 import { Weathers } from '../battle/weather';
 import { StatusMap } from '../battle/status';
 
@@ -593,6 +598,50 @@ test('Move - Nature Power', t => {
     move, field: FIELD_BAY, prefix: 'Your',
   })
   t.not(golem.currentHp, golem.totalHp, 'Hydro Pump did no damage')
+})
+
+test('Move - Acupressure', t => {
+  // Test Aoe - Single Ally
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  golem.statBuffs = {
+    attack: 0, defense: 0,
+    spAttack: 0, spDefense: 0,
+    speed: 0,
+  }
+  const move = {...Movepool.Acupressure}
+
+  attack({
+    caster: magikarp, casters: [golem, magikarp],
+    target: golem, targets: [golem],
+    move, field: FIELD_BAY, prefix: 'Your',
+  })
+  // Golem is only non-caster ally
+  const statBuffSum = Object.values(golem.statBuffs)
+    .reduce((p, c) => p + c)
+  t.is(statBuffSum, 2)
+})
+
+test('Move - Howl', t => {
+  // Test Aoe - Self
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  magikarp.statBuffs = {
+    attack: 0, defense: 0,
+    spAttack: 0, spDefense: 0,
+    speed: 0,
+  }
+  const move = {...Movepool.Howl}
+
+  attack({
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem],
+    move, field: FIELD_BAY, prefix: 'Your',
+  })
+  // Golem is only non-caster ally
+  const statBuffSum = Object.values(magikarp.statBuffs)
+    .reduce((p, c) => p + c)
+  t.is(statBuffSum, 1)
 })
 
 test('Aoe - Self', t => {

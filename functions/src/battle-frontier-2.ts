@@ -26,6 +26,7 @@ import { SupportMoves } from './shared/type-move-meta'
 import { MoveId } from './shared/type-move'
 import { salamander } from './salamander'
 import { RuntimeOptions } from 'firebase-functions'
+import { forEveryUser } from './admin'
 
 interface CriticalHit extends Log {
   crit: boolean
@@ -192,14 +193,14 @@ export function attack(params: AttackParams): Log {
     moveInput.target = moveInput.caster
     moveInput.targetPrefix = moveInput.prefix
     // No need for damage calculation
+    log.push(move.onAfterMove?.(moveInput))
   } else if (move.aoe === 'Single Ally') {
     // No accuracy check
     // Get an ally at random
     const ally = (() => {
       while (true) {
         const ally = randomItem(params.casters)
-        if (ally !== caster) break
-        return ally
+        if (ally !== caster) return ally
       }
     })()
     moveInput.target = ally
@@ -1555,47 +1556,48 @@ exports.battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLeaderb
     // If one transaction fails, don't takedown the whole leaderboard
     await allSettled(tmPromises)
 
-    // Next step is to get all-time records
-    const recordWins = new Map()
-    const recordRatio = new Map()
-
-    // Sort map by value
-    recordWins[Symbol.iterator] = function* () {
-      yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
-    }
-    recordRatio[Symbol.iterator] = function* () {
-      yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
-    }
-
-    const userSnapshot = await dbx.collection('users')
-      .where('lastBattleStadiumDate', '>', 0) // Hide old, non-active users
-      .get<Users.Doc>()
-    console.log(`Found ${userSnapshot.docs.length} users in snapshot`)
-    userSnapshot.forEach((doc) => {
-      const {battleStadiumRecord, ldap} = doc.data()
-      if (!battleStadiumRecord) return
-      recordWins.set(ldap, battleStadiumRecord[1])
-      const sum = battleStadiumRecord[1] + battleStadiumRecord[2] + battleStadiumRecord[3]
-      if (sum > 100) {
-        // Only for 100+ battles
-        recordRatio.set(ldap, battleStadiumRecord[1] / sum)
-      }
-    })
-
-    const topWins = [...recordWins]
-      .slice(0, 5)
-      .map(entry => { return {ldap: entry[0], wins: entry[1]} })
-    const topRatio = [...recordRatio]
-      .slice(0, 5)
-      .map(entry => { return {ldap: entry[0], percent: entry[1]} })
-
     // Save
     leaderboard[tier] = {
       topPokemon,
       topWinsWeekly,
-      topWins,
-      topRatio
     }
+  }
+
+  // Next step is to get all-time records
+  const recordWins = new Map()
+  const recordRatio = new Map()
+
+  // Sort map by value
+  recordWins[Symbol.iterator] = function* () {
+    yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
+  }
+  recordRatio[Symbol.iterator] = function* () {
+    yield* [...this.entries()].sort((a, b) => b[1] - a[1]);
+  }
+
+  await forEveryUser(['lastBattleStadiumDate', '>', 0], (user) => {
+    const {battleStadiumRecord, ldap} = user
+    if (!battleStadiumRecord) return
+    recordWins.set(ldap, battleStadiumRecord[1])
+    const sum = battleStadiumRecord[1] + battleStadiumRecord[2] + battleStadiumRecord[3]
+    if (sum > 100) {
+      // Only for 100+ battles
+      recordRatio.set(ldap, battleStadiumRecord[1] / sum)
+    }
+  })
+
+  console.log('Handled users')
+
+  const topWins = [...recordWins]
+    .slice(0, 5)
+    .map(entry => { return {ldap: entry[0], wins: entry[1]} })
+  const topRatio = [...recordRatio]
+    .slice(0, 5)
+    .map(entry => { return {ldap: entry[0], percent: entry[1]} })
+
+  for (const tier of Object.keys(BATTLE_TIERS)) {
+    leaderboard[tier].topWins = topWins
+    leaderboard[tier].topRatio = topRatio
   }
 
   // Save
