@@ -555,6 +555,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Vullaby, {gate: CATCH_CHARM_DPPT, region: 'Australia / New Zealand', weather: 'Windy', other: lightstone}, p))
   list.push(...addIf(P.Shelmet, {gate: CATCH_CHARM_DPPT, weather: 'Rain', terrain: 'Forest'}, p))
   list.push(...addIf(P.Karrablast, {gate: CATCH_CHARM_DPPT, weather: 'Heat Wave', terrain: 'Forest'}, p))
+  list.push(...addIf(P.Blitzle, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Grasslands'}, p))
 
   return {
     shinyMultipler: 1,
@@ -727,6 +728,7 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   list.push(...addIf(P.Bisharp, {gate: CATCH_CHARM_DPPT, other: p.user.raidRecord[1] >= 16}, p))
   list.push(...addIf(P.Jellicent, {gate: CATCH_CHARM_DPPT, region: 'Pacific Islands', weather: 'Fog'}, p))
   list.push(...addIf(P.Mandibuzz, {gate: CATCH_CHARM_DPPT, region: 'Australia / New Zealand', weather: 'Windy', other: lightstone}, p))
+  list.push(...addIf(P.Zebstrika, {gate: CATCH_CHARM_DPPT, weather: 'Thunderstorm', terrain: 'Grasslands'}, p))
   list.push(...addIf(P.Larvesta, {gate: CATCH_CHARM_DPPT, weather: 'Sunny', terrain: 'Tropical', other: time === 'Day'}, p))
 
   return {
@@ -1376,12 +1378,12 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Linoone]: 'sitrus',
   [P.Beautifly]: 'silverpowder',
   [P.Dustox]: 'silverpowder',
-  // [P.Lotad]: 'mentalherb',
-  // [P.Lombre]: 'mentalherb',
-  // [P.Ludicolo]: 'mentalherb',
-  // [P.Seedot]: 'powerherb',
-  // [P.Nuzleaf]: 'powerherb',
-  // [P.Shiftry]: 'powerherb',
+  [P.Lotad]: 'mentalherb',
+  [P.Lombre]: 'mentalherb',
+  [P.Ludicolo]: 'mentalherb',
+  [P.Seedot]: 'powerherb',
+  [P.Nuzleaf]: 'powerherb',
+  [P.Shiftry]: 'powerherb',
   [P.Taillow]: 'charti',
   [P.Swellow]: 'charti',
   [P.Surskit]: 'honey',
@@ -1472,7 +1474,7 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Bronzong]: 'metalcoat',
   [P.Mime_Jr]: 'leppa',
   [P.Happiny]: 'luckypunch',
-  // [P.Chatot]: 'metronome',
+  [P.Chatot]: 'metronome',
   [P.Gible]: 'haban',
   [P.Gabite]: 'haban',
   [P.Garchomp]: 'haban',
@@ -1502,9 +1504,9 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Audino]: 'sitrus',
   [P.Throh]: 'expertbelt',
   [P.Sawk]: 'expertbelt',
-  // [P.Sewaddle]: 'mentalherb',
-  // [P.Swadloon]: 'mentalherb',
-  // [P.Leavanny]: 'mentalherb',
+  [P.Sewaddle]: 'mentalherb',
+  [P.Swadloon]: 'mentalherb',
+  [P.Leavanny]: 'mentalherb',
   [P.Venipede]: 'poisonbarb',
   [P.Whirlipede]: 'poisonbarb',
   [P.Scolipede]: 'poisonbarb',
@@ -1519,7 +1521,7 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Trubbish]: 'blacksludge',
   [P.Garbodor]: 'nugget',
   [P.Foongus]: 'bigmushroom',
-  // [P.Amoongus]: 'balmmushroom',
+  [P.Amoonguss]: 'balmmushroom',
   [P.Ferroseed]: 'stickybarb',
   [P.Ferrothorn]: 'stickybarb',
   [P.Cryogonal]: 'nevermeltice',
@@ -1665,8 +1667,8 @@ export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
   [P.Amoonguss]: 'bigmushroom',
   [P.Cubchoo]: 'aspear',
   [P.Beartic]: 'aspear',
-  // [P.Volcarona]: 'silverpowder',
-  // [P.Meloetta]: 'starpiece',
+  [P.Volcarona]: 'silverpowder',
+  [P.Meloetta]: 'starpiece',
   // [P.Pumpkaboo]: 'miracleseed',
   // [P.Morelull]: 'tinymushroom',
   // [P.Shiinotic]: 'tinymushroom',
