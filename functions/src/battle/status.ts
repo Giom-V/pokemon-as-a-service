@@ -255,7 +255,7 @@ export const StatusMap: IStatusMap = {
     onTurnEnd: (target, status) => {
       const log = newLog()
       if (status.turnsActive === 3) {
-        removeCondition(target, 'Float')
+        removeCondition(target, 'FloatUnintentional')
       }
       return log
     },
