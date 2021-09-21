@@ -5,7 +5,7 @@ import * as Utils from './utils';
 import * as Sprite from './shared/sprites';
 import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, deduplicate } from './encounter'
 import { ReleasedDoc, Swarm, Users } from './db-types';
-import { gameConfigLoad } from './game-config';
+import { gameConfigLoad } from './dowsing-badge';
 import { SHINY_LIST } from './shared/shiny';
 import * as Pkmn from './shared/pokemon'
 import { BadgeId } from './shared/type-pokemon';
