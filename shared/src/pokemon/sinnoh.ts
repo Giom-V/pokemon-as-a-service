@@ -1,4 +1,4 @@
-import { finalTms, generalTms, PokemonData } from './types'
+import { PokemonData } from './types'
 
 export const sinnoh: PokemonData = {
   'potw-387': {

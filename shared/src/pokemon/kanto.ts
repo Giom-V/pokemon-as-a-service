@@ -1,4 +1,4 @@
-import { generalTms, PokemonData } from "./types";
+import { PokemonData } from "./types";
 
 export const kanto: PokemonData = {
   "potw-001": {

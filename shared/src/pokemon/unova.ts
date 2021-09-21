@@ -1,4 +1,4 @@
-import { finalTms, generalTms, PokemonData } from './types'
+import { PokemonData } from './types'
 
 // 31/156 ~ 20%
 export const unova: PokemonData = {

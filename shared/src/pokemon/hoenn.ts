@@ -3058,7 +3058,8 @@ export const hoenn: PokemonData = {
       'Substitute', 'Wonder Room', 'Telekinesis', 'Endure', 
     ],
     novelMoves: [['Thunder', 'Ice Beam', 'Superpower'],
-      ['Focus Blast', 'Charge Beam', 'Nasty Plot']
+      ['Focus Blast', 'Charge Beam', 'Nasty Plot'],
+      ['Ice Punch', 'Thunder Punch', 'Swords Dance'],
     ],
   },
   'potw-386-defense': {
