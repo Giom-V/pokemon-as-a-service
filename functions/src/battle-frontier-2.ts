@@ -145,12 +145,12 @@ export function attack(params: AttackParams): Log {
   }
   if (caster.status) {
     caster.status.turnsActive++
-    log.push(caster.status.onTurnStart(caster.status, caster, move))
+    log.push(caster.status.onTurnStart?.(caster.status, caster, move))
   }
   if (caster.conditions) {
     caster.conditions.forEach(condition => {
       condition.turnsActive++
-      log.push(condition.onTurnStart(condition, caster, move))
+      log.push(condition.onTurnStart?.(condition, caster, move))
     })
   }
 
@@ -167,12 +167,12 @@ export function attack(params: AttackParams): Log {
 
   let statusLog, tempStatusLog;
   if (move.power > 0 && target.status) {
-    statusLog = target.status.onTargetMove(moveInput)
+    statusLog = target.status.onTargetMove?.(moveInput)
   }
   if (move.power > 0 && target.conditions) {
     tempStatusLog = newLog()
     target.conditions.forEach(condition => {
-      tempStatusLog.push(condition.onTargetMove(moveInput))
+      tempStatusLog.push(condition.onTargetMove?.(moveInput))
     })
   }
 
@@ -284,7 +284,7 @@ export function attack(params: AttackParams): Log {
       }
       if (target.conditions) {
         target.conditions.forEach(condition => {
-          log.push(condition.onAfterTargetMove(moveInput))
+          log.push(condition.onAfterTargetMove?.(moveInput))
         })
       }
       if (target.currentHp <= 0) {
@@ -709,12 +709,12 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
       log.push!(caster.heldItem.onTurnEnd?.(caster, caster.heldItemConsumed, field))
     }
     if (caster.status && caster.currentHp > 0) {
-      log.push!(caster.status.onTurnEnd(caster, caster.status))
+      log.push!(caster.status.onTurnEnd?.(caster, caster.status))
     }
     console.log(caster.species, caster.conditions)
     if (caster.conditions && caster.currentHp > 0) {
       caster.conditions.forEach(condition => {
-        log.push!(condition.onTurnEnd(caster, condition))
+        log.push!(condition.onTurnEnd?.(caster, condition))
       })
     }
     // if (caster.ability) {

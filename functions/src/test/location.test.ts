@@ -14,6 +14,7 @@ export const PLACEHOLDER_SANDSTORM: Location = {
   weatherSummer: {},
   weatherAutumn: {},
   weatherWinter: {},
+  vivillon: 'sandstorm',
 }
 
 test('Placeholder', t => {
