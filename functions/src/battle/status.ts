@@ -1,9 +1,9 @@
-import { Status, logDamage, logHeal, newLog, Pokemon, TStatus } from "./types"
+import { Status, logDamage, logHeal, Log, Pokemon, TStatus } from "./types"
 import { APPLY_STATUS, APPLY_TEMP_STATUS, BUFF_STAT, getCondition, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
 import { SupportMoves } from "../shared/type-move-meta"
 
-const nop = () => { return { msg: [] }}
+const nop = () => { return new Log()}
 
 type IStatusMap = {
   [key in TStatus]: Status
@@ -24,14 +24,10 @@ export const StatusMap: IStatusMap = {
     onTurnStart: (status, target, move) => {
       if (status.turnsActive > 5 || Math.random() < 0.2) {
         target.status = undefined
-        return {
-          msg: [`${target.species} woke up`]
-        }
+        return new Log().add(`${target.species} woke up`)
       }
       move.failed = true
-      return {
-        msg: [`${target.species} is fast asleep`]
-      }
+      return new Log().add(`${target.species} is fast asleep`)
     },
   },
   Biding: {
@@ -42,7 +38,7 @@ export const StatusMap: IStatusMap = {
     name: 'Bound',
     turnsActive: 0,
     onTurnEnd: (target, status) => { 
-      const log = newLog()
+      const log = new Log()
       const turnsActive = status['longer'] ? 7 : 4
       if (status.turnsActive === turnsActive && Math.random() < 0.5 || status.turnsActive > turnsActive) {
         removeCondition(target, 'Bound')
@@ -64,10 +60,10 @@ export const StatusMap: IStatusMap = {
     turnsActive: 0,
     onActivation: (target) => {
       target.attack /= 1.5
-      return { msg: [] }
+      return new Log()
     },
     onTurnEnd: (target) => {
-      const log = newLog()
+      const log = new Log()
       if (getCondition(target, 'Raid')) {
         log.push(logDamage(target, target.totalHp / 32))
       } else {
@@ -78,7 +74,7 @@ export const StatusMap: IStatusMap = {
     },
     onDeactivation: (target) => {
       target.attack *= 1.5
-      return { msg: [] }
+      return new Log()
     }
   },
   /**
@@ -91,7 +87,7 @@ export const StatusMap: IStatusMap = {
         move.power *= 2
         removeCondition(caster, 'Charged')
       }
-      return newLog()
+      return new Log()
     },
   },
   /**
@@ -109,9 +105,7 @@ export const StatusMap: IStatusMap = {
         const index = target.conditions?.findIndex(condition => condition.name === 'Confusion')
         if (index) {
           target.conditions?.splice(index, 1)
-          return {
-            msg: [`${target.species} snapped out of confusion`]
-          }
+          return new Log().add(`${target.species} snapped out of confusion`)
         }
       }
       if (Math.random() < 0.33) {
@@ -120,7 +114,7 @@ export const StatusMap: IStatusMap = {
         log.add(`${target.species} hurt itself in its confusion`)
         return log
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   Drowsy: {
@@ -131,7 +125,7 @@ export const StatusMap: IStatusMap = {
         return APPLY_STATUS(battler, StatusMap['Asleep'],
           `${battler.species} fell asleep`)
       }
-      return newLog()
+      return new Log()
     }
   },
   Encore: {
@@ -146,7 +140,7 @@ export const StatusMap: IStatusMap = {
         'The technical record is broken!'
       ]
 
-      if (target.heldItemTotallyConsumed) return { msg: [] }
+      if (target.heldItemTotallyConsumed) return new Log()
       // Reset moves
       target.heldItemConsumed = true
       target.heldItemTotallyConsumed = true
@@ -165,37 +159,36 @@ export const StatusMap: IStatusMap = {
         }
         return undefined
       })()
-      const msg = [randomItem(breakages)]
-      return { msg }
+      const msg = randomItem(breakages)
+      return new Log().add(msg)
     },
-    
   },
   Enduring: {
     name: 'Enduring', turnsActive: 0,
     onTurnEnd: (battler) => {
       removeCondition(battler, 'Enduring')
-      return newLog()
+      return new Log()
     },
     onAfterTargetMove: (inp) => {
       if (inp.target.currentHp <= 0) {
         inp.target.currentHp = 1
-        return newLog().add(`${inp.target.species} held on!`)
+        return new Log().add(`${inp.target.species} held on!`)
       }
-      return newLog()
+      return new Log()
     }
   },
   Energized: {
     name: 'Energized', turnsActive: 0,
     onTurnStart: (status, target, move) => {
       move.criticalHit *= 2
-      return newLog()
+      return new Log()
     },
   },
   'Fire Trap': {
     name: 'Fire Trap',
     turnsActive: 0,
     onTurnEnd: (target, status) => {
-      const log = newLog()
+      const log = new Log()
       if (getCondition(target, 'Raid')) {
         log.push(logDamage(target, target.totalHp / 32))
       } else {
@@ -216,20 +209,18 @@ export const StatusMap: IStatusMap = {
     onTurnStart: (status, target, move) => {
       removeCondition(target, 'Flinch')
       move.failed = true
-      return {
-        msg: [`${target.species} flinched!`]
-      }
+      return new Log().add(`${target.species} flinched!`)
     },
     onTurnEnd: (target) => {
       removeCondition(target, 'Flinch')
-      return { msg: [] }
+      return new Log()
     },
   },
   Float: {
     name: 'Float',
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
-      const log = newLog()
+      const log = new Log()
       if (move.type === 'Ground' && !getCondition(target, 'Ingrained')) {
         move.failed = true
         log.add('The target is floating in the air!')
@@ -241,7 +232,7 @@ export const StatusMap: IStatusMap = {
     name: 'FloatUnintentional',
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
-      const log = newLog()
+      const log = new Log()
       if (move.type === 'Ground' && !getCondition(target, 'Ingrained')) {
         move.failed = true
         log.add('The target is floating in the air!')
@@ -253,7 +244,7 @@ export const StatusMap: IStatusMap = {
       return log
     },
     onTurnEnd: (target, status) => {
-      const log = newLog()
+      const log = new Log()
       if (status.turnsActive === 3) {
         removeCondition(target, 'FloatUnintentional')
       }
@@ -264,12 +255,12 @@ export const StatusMap: IStatusMap = {
     name: 'Focused',
     turnsActive: 0,
     onActivation: (caster) => {
-      const log = newLog()
+      const log = new Log()
       log.add(`${caster.species} began tightening its focus`)
       return log
     },
     onTargetMove: ({caster, move}) => {
-      const log = newLog()
+      const log = new Log()
       if (move.power >= 0) {
         // Break focus
         log.add(`${caster.species} lost its focus`)
@@ -281,25 +272,21 @@ export const StatusMap: IStatusMap = {
   Frozen: {
     name: 'Frozen',
     turnsActive: 0,
-    onActivation: () => { return { msg: [] }},
+    onActivation: () => { return new Log()},
     onTurnStart: (status, target, move) => {
       if (status.turnsActive > 5 || Math.random() < 0.2) {
         target.status = undefined
-        return {
-          msg: [`${target.species} thawed out`]
-        }
+        return new Log().add(`${target.species} thawed out`)
       }
       move.failed = true
-      return {
-        msg: [`${target.species} is frozen solid`]
-      }
+      return new Log().add(`${target.species} is frozen solid`)
     },
   },
   Grounded: {
     name: 'Grounded',
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
-      const log = newLog()
+      const log = new Log()
       if (move.type === 'Ground' && (target.type1 === 'Flying' || target.type2 === 'Flying')) {
         move.type = 'Status'
       }
@@ -307,7 +294,7 @@ export const StatusMap: IStatusMap = {
       return log
     },
     onTurnEnd: (target, status) => {
-      const log = newLog()
+      const log = new Log()
       // How long is this supposed to last??
       if (status.turnsActive === 1) {
         removeCondition(target, 'Grounded')
@@ -324,27 +311,25 @@ export const StatusMap: IStatusMap = {
           move.name === 'Sky Uppercut' ||
           move.name === 'Hurricane') {
         move.power *= 1
-        return { msg: [] }
+        return new Log()
       }
       if (move.name === 'Gust') {
         move.power *= 2
-        return { msg: [] }
+        return new Log()
       }
       if (move.name === 'Sky Drop') {
         move.accuracy = Infinity
-        return { msg: [] }
+        return new Log()
       }
       move.accuracy = 0
-      return { msg: [] }
+      return new Log()
     },
     onTurnStart: (status, target, move) => {
       move.failed = true
-      return {
-        msg: [`${target.species} can't move!`]
-      }
+      return new Log().add(`${target.species} can't move!`)
     },
     onTurnEnd: (target) => {
-      return { msg: [] }
+      return new Log()
     },
   },
   Infatuated: {
@@ -355,17 +340,15 @@ export const StatusMap: IStatusMap = {
         const index = target.conditions?.findIndex(condition => condition.name === 'Infatuated')
         if (index) {
           target.conditions?.splice(index, 1)
-          return {
-            msg: [`${target.species} fell out of love`]
-          }
+          return new Log().add(`${target.species} fell out of love`)
         }
       }
       if (Math.random() < 0.5) {
         move.failed = true
-        return newLog()
+        return new Log()
           .add(`${target.species} is immobilized by love`)
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   Ingrained: {
@@ -396,7 +379,7 @@ export const StatusMap: IStatusMap = {
     name: 'Levitating',
     turnsActive: 0,
     onTargetMove: ({move}) => {
-      const log = newLog()
+      const log = new Log()
       if (move.type === 'Ground') {
         log.add('It had no effect')
         move.accuracy = 0
@@ -408,12 +391,12 @@ export const StatusMap: IStatusMap = {
     name: 'Lucky',
     turnsActive: 0,
     onTargetMove: ({move}) => {
-      const log = newLog()
+      const log = new Log()
       move.criticalHit = 0 // Make it impossible
       return log
     },
     onTurnEnd: (target, status) => {
-      const log = newLog()
+      const log = new Log()
       if (status.turnsActive === 5) {
         removeCondition(target, 'Lucky')
       }
@@ -461,27 +444,25 @@ export const StatusMap: IStatusMap = {
     turnsActive: 0,
     onActivation: (target) => { 
       target.speed /= 1.5
-      return { msg: [] }
+      return new Log()
     },
     onTurnStart: (status, target, move) => {
       if (Math.random() < 0.33) {
         move.failed = true
-        return {
-          msg: [`${target.species} is fully paralyzed!`]
-        }
+        return new Log().add(`${target.species} is fully paralyzed!`)
       }
-      return { msg: [] }
+      return new Log()
     },
     onDeactivation: (target) => {
       target.speed *= 1.5
-      return { msg: [] }
+      return new Log()
     }
   },
   Poison: {
     name: 'Poison',
     turnsActive: 0,
     onTurnEnd: (target) => { 
-      const log = newLog()
+      const log = new Log()
       if (getCondition(target, 'Raid')) {
         log.push(logDamage(target, target.totalHp / 32))
       } else {
@@ -495,7 +476,7 @@ export const StatusMap: IStatusMap = {
     name: 'PoisonBad',
     turnsActive: 0,
     onTurnEnd: (target, status) => {
-      const log = newLog()
+      const log = new Log()
       if (getCondition(target, 'Raid')) {
         // Cannot do more than 300 points of damage in this way.
         const damage = Math.min(target.totalHp / 48 * status.turnsActive, 300)
@@ -516,9 +497,7 @@ export const StatusMap: IStatusMap = {
     },
     onTargetMove: ({target, move}) => {
       move.failed = true // Move fails
-      return {
-        msg: [`${target.species} protected itself!`]
-      }
+      return new Log().add(`${target.species} protected itself!`)
     },
   },
   Quick: {
@@ -526,7 +505,7 @@ export const StatusMap: IStatusMap = {
     turnsActive: 0,
     onActivation: (caster: Pokemon) => {
       caster.speed *= 100
-      return { msg: [] }
+      return new Log()
     },
     onTurnEnd: (caster: Pokemon, status: Status) => {
       // Lasts two turns
@@ -537,7 +516,7 @@ export const StatusMap: IStatusMap = {
           caster.speed /= 100 // Reverse effect
         }
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   ProtectQuick: {
@@ -550,11 +529,9 @@ export const StatusMap: IStatusMap = {
     onTargetMove: ({target, move}) => {
       if ((move.priority || 0) > 0) {
         move.failed = true // Move fails
-        return {
-          msg: [`${target.species} protected itself!`]
-        }
+        return new Log().add(`${target.species} protected itself!`)
       }
-      return newLog() // No protection
+      return new Log() // No protection
     },
   },
   ProtectWide: {
@@ -568,11 +545,9 @@ export const StatusMap: IStatusMap = {
       if (move.aoe === 'All Opponents' || move.aoe === 'Everyone'
           || move.aoe === 'Nearby Opponents') {
         move.failed = true // Move fails
-        return {
-          msg: [`${target.species} protected itself!`]
-        }
+        return new Log().add(`${target.species} protected itself!`)
       }
-      return newLog() // No protection
+      return new Log() // No protection
     },
   },
   Raid: {
@@ -593,12 +568,12 @@ export const StatusMap: IStatusMap = {
       const betterStat = Math.max(caster.defense, caster.spDefense)
       const raidProtectTurns = Math.max(Math.floor(betterStat / 100), 3)
       caster['raidProtectTurns'] = raidProtectTurns
-      const log = newLog()
+      const log = new Log()
       log.add(`The shield appears to have ${raidProtectTurns} layers`)
       return log
     },
     onTargetMove: (input) => {
-      const log = newLog()
+      const log = new Log()
       const {target, move} = input
 
       if (move.power) {
@@ -631,11 +606,9 @@ export const StatusMap: IStatusMap = {
       if (index) {
         target.conditions!.splice(index, 1) // Treat recharge
         move.failed = true
-        return {
-          msg: [`${target.species} must recharge!`]
-        }
+        return new Log().add(`${target.species} must recharge!`)
       }
-      return newLog()
+      return new Log()
     },
   },
   Safeguard: {
@@ -649,10 +622,10 @@ export const StatusMap: IStatusMap = {
           caster.conditions!.splice(index, 1) // Treat condition
         }
       }
-      return { msg: [] }
+      return new Log()
     },
     onAfterTargetMove: ({target}) => {
-      const log = newLog()
+      const log = new Log()
       if (target.status) {
         log.push(target.status.onDeactivation?.(target))
         target.status = undefined
@@ -665,7 +638,7 @@ export const StatusMap: IStatusMap = {
     name: 'Speechless',
     turnsActive: 0,
     onTurnStart: (status, _, move) => {
-      const log = newLog()
+      const log = new Log()
       if (move.sound) {
         move.failed = true
       }
@@ -679,7 +652,7 @@ export const StatusMap: IStatusMap = {
           caster.conditions!.splice(index, 1) // Treat condition
         }
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   Substituting: {
@@ -687,25 +660,25 @@ export const StatusMap: IStatusMap = {
     turnsActive: 0,
     onActivation: (caster) => {
       caster['substituteHp'] = caster.totalHp / 4
-      return newLog()
+      return new Log()
     },
     onAfterTargetMove: (inp) => {
-      if (inp.move.sound) return newLog() // Ignore
+      if (inp.move.sound) return new Log() // Ignore
       inp.caster['substituteHp'] -= inp.damage || 0
       if (inp.caster['substituteHp'] <= 0) {
         removeCondition(inp.caster, 'Substituting')
-        return newLog().add('The substitute broke')
+        return new Log().add('The substitute broke')
       }
-      return newLog()
+      return new Log()
     },
     onTargetMove: (inp) => {
       if (!inp.move.sound) {
         inp.move.failed = true
-        return newLog()
+        return new Log()
           .add('The substitute took the damage')
       }
       // Sound-based moves break through sub
-      return newLog()
+      return new Log()
     },
   },
   Switcherooed: {
@@ -718,10 +691,10 @@ export const StatusMap: IStatusMap = {
     onTargetMove: ({move}) => {
       if (move.name === 'Earthquake' || move.name === 'Magnitude') {
         move.power *= 2
-        return { msg: [] }
+        return new Log()
       }
       move.accuracy = 0
-      return { msg: [] }
+      return new Log()
     },
   },
   Underwater: {
@@ -730,10 +703,10 @@ export const StatusMap: IStatusMap = {
     onTargetMove: ({move}) => {
       if (move.name === 'Surf') {
         move.power *= 2
-        return { msg: [] }
+        return new Log()
       }
       move.accuracy = 0
-      return { msg: [] }
+      return new Log()
     },
   },
   InAir: {
@@ -744,14 +717,14 @@ export const StatusMap: IStatusMap = {
           move.name === 'Sky Uppercut' ||
           move.name === 'Hurricane') {
         move.power *= 1
-        return { msg: [] }
+        return new Log()
       }
       if (move.name === 'Gust') {
         move.power *= 2
-        return { msg: [] }
+        return new Log()
       }
       move.accuracy = 0
-      return { msg: [] }
+      return new Log()
     },
   },
   Bouncing: {
@@ -762,14 +735,14 @@ export const StatusMap: IStatusMap = {
           move.name === 'Sky Uppercut' ||
           move.name === 'Hurricane') {
         move.power *= 1
-        return { msg: [] }
+        return new Log()
       }
       if (move.name === 'Gust') {
         move.power *= 2
-        return { msg: [] }
+        return new Log()
       }
       move.accuracy = 0
-      return { msg: [] }
+      return new Log()
     },
   },
   SkyDropping: {
@@ -780,14 +753,14 @@ export const StatusMap: IStatusMap = {
           move.name === 'Sky Uppercut' ||
           move.name === 'Hurricane') {
         move.power *= 1
-        return { msg: [] }
+        return new Log()
       }
       if (move.name === 'Gust') {
         move.power *= 2
-        return { msg: [] }
+        return new Log()
       }
       move.accuracy = 0
-      return { msg: [] }
+      return new Log()
     },
   },
   AShadow: {
@@ -795,14 +768,14 @@ export const StatusMap: IStatusMap = {
     turnsActive: 0,
     onTargetMove: ({move}) => {
       move.accuracy = 0
-      return { msg: [] }
+      return new Log()
     },
   },
   Wishful: {
     name: 'Wishful',
     turnsActive: 0,
     onTurnEnd: (target, status) => {
-      const log = newLog()
+      const log = new Log()
       if (status.turnsActive === 2) {
         const heal = (() => {
           if (getCondition(target, 'Raid')) {

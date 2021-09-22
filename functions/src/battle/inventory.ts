@@ -1,5 +1,5 @@
 import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeCondition, BUFF_STAT } from "./movepool"
-import { logHeal, Item, Pokemon, newLog, logDamage, Stat, Move } from "./types"
+import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move } from "./types"
 import { StatusMap } from "./status"
 import { Type } from "../shared/pokemon/types"
 import { MoveId } from "../shared/type-move"
@@ -15,7 +15,7 @@ type Inventory = {
   [name in ItemId]?: Item
 }
 
-const nop = () => { return { msg: [] }}
+const nop = () => { return new Log()}
 
 // Sprites:
 //   https://bulbapedia.bulbagarden.net/wiki/File:Bag_TM_Normal_Sprite.png
@@ -65,7 +65,7 @@ const itemTechnicalRecord = (move: MoveId) => {
 const boostType = (type: Type) => {
   return (_, __, move) => {
     if (move.type === type) move.power *= 1.2
-    return { msg: [] }
+    return new Log()
   }
 }
 
@@ -75,9 +75,9 @@ const gem = (type: Type) => {
       move.power *= 1.3
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
-      return newLog().add(`The ${type} Gem boosted this move's power.`)
+      return new Log().add(`The ${type} Gem boosted this move's power.`)
     }
-    return { msg: [] }
+    return new Log()
   }
 }
 
@@ -86,7 +86,7 @@ const arceusType = (type: Type) => {
     if (caster.species === 'Arceus') {
       caster.type1 = type
     }
-    return newLog()
+    return new Log()
   }
 }
 
@@ -102,17 +102,15 @@ function halvingBerry(type: Type, name: string) {
       move.power /= 2
       target.heldItemConsumed = true
       target.heldItemTotallyConsumed = true
-      return {
-        msg: [`The move's power was weakened with the ${name}`]
-      }
+      return new Log().add(`The move's power was weakened with the ${name}`)
     }
-    return { msg: [] }
+    return new Log()
   }
 }
 
 function pinchBerry(stat: Stat, berry: string) {
   return (caster: Pokemon, consumed, field) => {
-    const log = newLog()
+    const log = new Log()
     if (caster.currentHp / caster.totalHp < 0.25 && !consumed) {
       BUFF_STAT(caster, {
         caster,
@@ -132,7 +130,7 @@ function pinchBerry(stat: Stat, berry: string) {
 
 function removeStatus(msg: string) {
   return (caster: Pokemon) => {
-    const log = newLog()
+    const log = new Log()
     if (caster.currentHp <= 0) return log
     if (caster.heldItemConsumed) return log
     if (caster.status && caster.status.name) { // Any status condition
@@ -321,7 +319,7 @@ export const Inventory: Inventory = {
   jaboca: {
     name: 'Jaboca Berry',
     onTargetMove: (caster, target, move, _) => {
-      const log = newLog()
+      const log = new Log()
       if (move.attackKey === 'attack') {
         log.add(`${target.species}'s ${target.heldItem!.name} activated`)
         log.add(`${caster.species} took damage`)
@@ -339,7 +337,7 @@ export const Inventory: Inventory = {
   rowap: {
     name: 'Rowap Berry',
     onTargetMove: (caster, target, move, _) => {
-      const log = newLog()
+      const log = new Log()
       if (move.attackKey === 'spAttack') {
         log.add(`${target.species}'s ${target.heldItem!.name} activated`)
         log.add(`${caster.species} took damage`)
@@ -362,11 +360,10 @@ export const Inventory: Inventory = {
         APPLY_TEMP_STATUS(caster, StatusMap['Energized'])
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
-        return {
-          msg: [`${caster.species}'s became fired up with the Lansat Berry`]
-        }
+        return new Log()
+          .add(`${caster.species}'s became fired up with the Lansat Berry`)
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   starf: {
@@ -378,18 +375,17 @@ export const Inventory: Inventory = {
         caster.statBuffs[stat]++
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
-        return {
-          msg: [`${caster.species}'s ${stat} rose with the Starf Berry`]
-        }
+        return new Log()
+          .add(`${caster.species}'s ${stat} rose with the Starf Berry`)
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   enigma: {
     name: 'Enigma Berry',
     onAfterTargetMove: (_, target: Pokemon, move: Move<unknown>, consumed: boolean, __) => {
       const typeEffective = typeMultiplier(target, move.type)
-      const log = newLog()
+      const log = new Log()
       if (typeEffective.mult > 1 && !consumed) {
         log.push(logHeal(target, target.totalHp / 4))
         log.add(`${target.species} healed damage with the Enigma Berry`)
@@ -409,11 +405,10 @@ export const Inventory: Inventory = {
         caster.statBuffs[stat]++
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
-        return {
-          msg: [`${caster.species}'s ${stat} rose with the Micle Berry`]
-        }
+        return new Log()
+          .add(`${caster.species}'s ${stat} rose with the Micle Berry`)
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   cutsap: {
@@ -423,18 +418,17 @@ export const Inventory: Inventory = {
         APPLY_TEMP_STATUS(caster, {...StatusMap['Quick']})
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
-        return {
-          msg: [`${caster.species}'s priority rose with the Cutsap Berry`]
-        }
+        return new Log()
+          .add(`${caster.species}'s priority rose with the Cutsap Berry`)
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   oran: {
     name: 'Oran Berry',
     onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.currentHp / caster.totalHp > 0.5) return { msg: [] }
+      if (caster.currentHp <= 0) return new Log()
+      if (caster.currentHp / caster.totalHp > 0.5) return new Log()
       const log = logHeal(caster, 10)
       log.add(`${caster.species} ate an Oran Berry. It recovered some health.`)
       caster.heldItemConsumed = true
@@ -445,47 +439,44 @@ export const Inventory: Inventory = {
   aspear: {
     name: 'Aspear Berry',
     onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.currentHp <= 0) return new Log()
       if (caster.status && caster.status.name === 'Frozen') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         caster.status = undefined
-        return {
-          msg: [`${caster.species} ate an Aspear Berry. It thawed out.`]
-        }
+        return new Log()
+          .add(`${caster.species} ate an Aspear Berry. It thawed out.`)
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   rawst: {
     name: 'Rawst Berry',
     onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.currentHp <= 0) return new Log()
       if (caster.status && caster.status.name === 'Burn') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         caster.status.onDeactivation!(caster)
         caster.status = undefined
-        return {
-          msg: [`${caster.species} ate a Rawst Berry. Its burn went away.`]
-        }
+        return new Log()
+          .add(`${caster.species} ate a Rawst Berry. Its burn went away.`)
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   chesto: {
     name: 'Chesto Berry',
     onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.currentHp <= 0) return new Log()
       if (caster.status && caster.status.name === 'Asleep') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         caster.status = undefined
-        return {
-          msg: [`${caster.species} ate a Chesto Berry. It woke up.`]
-        }
+        return new Log()
+          .add(`${caster.species} ate a Chesto Berry. It woke up.`)
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   lum: {
@@ -495,56 +486,53 @@ export const Inventory: Inventory = {
   cheri: {
     name: 'Cheri Berry',
     onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.currentHp <= 0) return new Log()
       if (caster.status && caster.status.name === 'Paralyzed') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         caster.status.onDeactivation!(caster)
         caster.status = undefined
-        return {
-          msg: [`${caster.species} ate a Cheri Berry. The paralysis faded away.`]
-        }
+        return new Log()
+          .add(`${caster.species} ate a Cheri Berry. The paralysis faded away.`)
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   pecha: {
     name: 'Pecha Berry',
     onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.currentHp <= 0) return new Log()
       if (caster.status && caster.status.name === 'Poison') {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         caster.status = undefined
         removeCondition(caster, 'PoisonBad') // Remove toxic if applicable.
-        return {
-          msg: [`${caster.species} ate a Pecha Berry. The poison dissolved.`]
-        }
+        return new Log()
+          .add(`${caster.species} ate a Pecha Berry. The poison dissolved.`)
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   persim: {
     name: 'Persim Berry',
     onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
+      if (caster.currentHp <= 0) return new Log()
       const confusion = getCondition(caster, 'Confusion')
       if (confusion) {
         caster.heldItemConsumed = true
         caster.heldItemTotallyConsumed = true
         removeCondition(caster, 'Confusion')
-        return {
-          msg: [`${caster.species} ate a Persim Berry. It's no longer confused.`]
-        }
+        return new Log()
+          .add(`${caster.species} ate a Persim Berry. It's no longer confused.`)
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   sitrus: {
     name: 'Sitrus Berry',
     onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.currentHp / caster.totalHp > 0.5) return { msg: [] }
+      if (caster.currentHp <= 0) return new Log()
+      if (caster.currentHp / caster.totalHp > 0.5) return new Log()
       const log = logHeal(caster, caster.totalHp / 4)
       log.add(`${caster.species} ate a Sitrus Berry. It recovered some health.`)
       caster.heldItemConsumed = true
@@ -555,8 +543,8 @@ export const Inventory: Inventory = {
   figy: {
     name:'Figy Berry',
     onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.currentHp / caster.totalHp > 0.5) return { msg: [] }
+      if (caster.currentHp <= 0) return new Log()
+      if (caster.currentHp / caster.totalHp > 0.5) return new Log()
       const log = logHeal(caster, caster.totalHp / 3)
       log.add(`${caster.species} ate a Figy Berry. It recovered some health.`)
       log.push(APPLY_TEMP_STATUS(caster, StatusMap.Confusion,
@@ -574,7 +562,7 @@ export const Inventory: Inventory = {
     name: 'Bright Powder',
     onTargetMove: (_, __, move) => {
       move.accuracy -= 0.1 // Remove 10% from accuracy
-      return { msg: [] }
+      return new Log()
     },
   },
   focusband: {
@@ -585,11 +573,10 @@ export const Inventory: Inventory = {
       // survives with 1 hp
       if (!caster.fainted && caster.currentHp <= 0 && Math.random() < 0.2) {
         caster.currentHp = 1
-        return {
-          msg: [`${caster.species} held on with the Focus Band!`]
-        }
+        return new Log()
+          .add(`${caster.species} held on with the Focus Band!`)
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   kingsrock: {
@@ -599,7 +586,7 @@ export const Inventory: Inventory = {
         // Activate flinch
         APPLY_TEMP_STATUS(target, StatusMap.Flinch)
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   leek: {
@@ -610,14 +597,14 @@ export const Inventory: Inventory = {
           caster.species === `Sirfetch'd`) {
             move.criticalHit *= 3
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   leftovers: {
     name: 'Leftovers',
     onTurnEnd: (caster) => {
-      if (caster.currentHp <= 0) return { msg: [] }
-      if (caster.currentHp === caster.totalHp) return { msg: [] }
+      if (caster.currentHp <= 0) return new Log()
+      if (caster.currentHp === caster.totalHp) return new Log()
       const log = logHeal(caster, caster.totalHp / 16)
       log.add(`${caster.species} restored some health with leftovers`)
       return log
@@ -626,7 +613,7 @@ export const Inventory: Inventory = {
   lifeorb: {
     name: 'Life Orb',
     onCasterMove: (caster, _, move) => {
-      if (getCondition(caster, 'Raid')) return newLog()
+      if (getCondition(caster, 'Raid')) return new Log()
       move.power *= 1.3
       return logDamage(caster, caster.totalHp / 10)
     },
@@ -639,7 +626,7 @@ export const Inventory: Inventory = {
         caster.attack *= 2
         caster.spAttack *= 2
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   luckypunch: {
@@ -649,7 +636,7 @@ export const Inventory: Inventory = {
         // Doubles Chansey's critical-hit ratio
         move.criticalHit *= 3
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   metalpowder: {
@@ -660,14 +647,14 @@ export const Inventory: Inventory = {
         caster.defense *= 1.5
         caster.spDefense *= 1.5
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   scopelens: {
     name: 'Scope Lens',
     onCasterMove: (_, __, move) => {
       move.criticalHit *= 2
-      return { msg: [] }
+      return new Log()
     },
   },
   thickclub: {
@@ -678,7 +665,7 @@ export const Inventory: Inventory = {
           caster.species === 'Marowak') {
             caster.attack *= 2
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   quickclaw: {
@@ -699,7 +686,7 @@ export const Inventory: Inventory = {
           move.power *= 1.2
         }
       }
-      return {msg: []}
+      return new Log()
     },
   },
   /** Held items, RSE */
@@ -712,7 +699,7 @@ export const Inventory: Inventory = {
     name: 'Lax Incense',
     onTargetMove: (_, __, move) => {
       move.accuracy -= 0.1 // Remove 10% from accuracy
-      return { msg: [] }
+      return new Log()
     },
   },
   deepseatooth: {
@@ -722,7 +709,7 @@ export const Inventory: Inventory = {
       if (new Badge(caster.badge).toSimple() === P.Clamperl) {
         caster.spAttack *= 2
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   deepseascale: {
@@ -732,7 +719,7 @@ export const Inventory: Inventory = {
       if (new Badge(caster.badge).toSimple() === P.Clamperl) {
         caster.spDefense *= 2
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   /** Held items, DPPt */
@@ -768,21 +755,21 @@ export const Inventory: Inventory = {
         // Activate flinch
         APPLY_TEMP_STATUS(target, StatusMap.Flinch)
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   razorclaw: {
     name: 'Razor Claw',
     onCasterMove: (_, __, move) => {
       move.criticalHit *= 2
-      return { msg: [] }
+      return new Log()
     },
   },
   widelens: {
     name: 'Wide Lens',
     onCasterMove: (_, __, move) => {
       move.accuracy *= 1.1
-      return { msg: [] }
+      return new Log()
     },
   },
   pewtercrunchies: {
@@ -814,7 +801,7 @@ export const Inventory: Inventory = {
           caster.attack *= 1.5
         }
       }
-      return newLog()
+      return new Log()
       // It would not be fair to boost attack if there was only one usable move
     },
   },
@@ -827,7 +814,7 @@ export const Inventory: Inventory = {
           caster.spAttack *= 1.5
         }
       }
-      return newLog()
+      return new Log()
       // It would not be fair to boost if there was only one usable move
     },
   },
@@ -840,7 +827,7 @@ export const Inventory: Inventory = {
           caster.speed *= 1.5
         }
       }
-      return newLog()
+      return new Log()
       // It would not be fair to boost if there was only one usable move
     },
   },
@@ -851,7 +838,7 @@ export const Inventory: Inventory = {
       if (typeEffective.mult > 1) {
         move.power *= 1.2
       }
-      return newLog()
+      return new Log()
     },
   },
   blacksludge: {
@@ -873,12 +860,12 @@ export const Inventory: Inventory = {
     name: 'Flame Orb',
     onTurnEnd: (caster) => {
       if (caster.type1 === 'Fire' || caster.type2 === 'Fire') {
-        return newLog()
+        return new Log()
       }
       if (!caster.status) {
         return APPLY_STATUS(caster, StatusMap.Burn, `${caster.species} burned themselves!`)
       }
-      return newLog()
+      return new Log()
     },
   },
   toxicorb: {
@@ -886,12 +873,12 @@ export const Inventory: Inventory = {
     onTurnEnd: (caster) => {
       if (caster.type1 === 'Poison' || caster.type1 === 'Steel' ||
           caster.type2 === 'Poison' || caster.type2 === 'Steel') {
-            return newLog()
+            return new Log()
       }
       if (!caster.status) {
         return APPLY_STATUS(caster, StatusMap.Poison, `${caster.species} poisoned themselves!`)
       }
-      return newLog()
+      return new Log()
     },
   },
   metronome: {
@@ -906,13 +893,13 @@ export const Inventory: Inventory = {
       } else {
         caster.heldItemConsumed = true
       }
-      return newLog()
+      return new Log()
     },
     onTurnEnd: (caster) => {
-      if (getCondition(caster, 'Switcherooed')) return newLog()
+      if (getCondition(caster, 'Switcherooed')) return new Log()
       caster.attack *= 1.1
       caster.spAttack *= 1.1
-      return newLog()
+      return new Log()
     },
   },
   stickybarb: {
@@ -921,7 +908,7 @@ export const Inventory: Inventory = {
       return logDamage(caster, caster.totalHp / 8)
     },
     onTargetMove: (caster, target, move) => {
-      const log = newLog()
+      const log = new Log()
       if (move.contact) {
         log.push(logDamage(caster, caster.totalHp / 8))
       }
@@ -941,7 +928,7 @@ export const Inventory: Inventory = {
           move.power *= 1.2
         }
       }
-      return newLog()
+      return new Log()
     },
   },
   griseousorb: {
@@ -952,7 +939,7 @@ export const Inventory: Inventory = {
           move.power *= 1.2
         }
       }
-      return newLog()
+      return new Log()
     },
   },
   lustrousorb: {
@@ -963,7 +950,7 @@ export const Inventory: Inventory = {
           move.power *= 1.2
         }
       }
-      return newLog()
+      return new Log()
     },
   },
   insectplate: {
@@ -1054,26 +1041,26 @@ export const Inventory: Inventory = {
   airballoon: {
     name: 'Air Balloon',
     onBattleStart: (caster) => {
-      return newLog()
+      return new Log()
         .push(APPLY_TEMP_STATUS(caster, {...StatusMap['Float']}))
     },
     onAfterTargetMove: (caster) => {
-      if (caster.heldItemConsumed) return newLog()
+      if (caster.heldItemConsumed) return new Log()
       removeCondition(caster, 'Float')
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
-      return newLog()
+      return new Log()
         .add(`${caster.species}'s balloon popped!`)
     },
   },
   healthwing: {
     name: 'Health Wing',
     onTurnEnd: (caster) => {
-      if (caster.heldItemConsumed) return newLog()
+      if (caster.heldItemConsumed) return new Log()
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
       // Heals (up to) 12.5% at end of first turn
-      return newLog()
+      return new Log()
         .add!(`${caster.species} ate a feather. It's health improved.`)
         .push!(logHeal(caster, caster.totalHp / 8))
     },
@@ -1085,7 +1072,7 @@ export const Inventory: Inventory = {
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
       caster.statBuffs.attack++
-      return newLog()
+      return new Log()
         .add(`${caster.species} ate a feather. Its attack improved.`)
     },
   },
@@ -1096,7 +1083,7 @@ export const Inventory: Inventory = {
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
       caster.statBuffs.defense++
-      return newLog()
+      return new Log()
         .add(`${caster.species} ate a feather. Its defense improved.`)
     },
   },
@@ -1107,7 +1094,7 @@ export const Inventory: Inventory = {
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
       caster.statBuffs.spAttack++
-      return newLog()
+      return new Log()
         .add(`${caster.species} ate a feather. Its special attack improved.`)
     },
   },
@@ -1118,7 +1105,7 @@ export const Inventory: Inventory = {
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
       caster.statBuffs.spDefense++
-      return newLog()
+      return new Log()
         .add(`${caster.species} ate a feather. Its special defense improved.`)
     },
   },
@@ -1129,14 +1116,14 @@ export const Inventory: Inventory = {
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
       caster.statBuffs.speed++
-      return newLog()
+      return new Log()
         .add(`${caster.species} ate a feather. Its speed improved.`)
     },
   },
   absorbbulb: {
     name: 'Absorb Bulb',
     onAfterTargetMove: (caster, _, move) => {
-      const log = newLog()
+      const log = new Log()
       if (caster.heldItemConsumed) return log
       if (move.type !== 'Water') return log
       caster.statBuffs.spAttack++
@@ -1149,7 +1136,7 @@ export const Inventory: Inventory = {
   cellbattery: {
     name: 'Cell Battery',
     onAfterTargetMove: (caster, _, move) => {
-      const log = newLog()
+      const log = new Log()
       if (caster.heldItemConsumed) return log
       if (move.type !== 'Electric') return log
       caster.statBuffs.attack++
@@ -1162,7 +1149,7 @@ export const Inventory: Inventory = {
   rockyhelmet: {
     name: 'Rocky Helmet',
     onAfterTargetMove: (caster, _, move) => {
-      const log = newLog()
+      const log = new Log()
       if (!move.contact) return log
       const dmg = (() => {
         if (getCondition(caster, 'Raid')) {
@@ -1178,7 +1165,7 @@ export const Inventory: Inventory = {
   ringtarget: {
     name: 'Ring Target',
     onTargetMove: (caster, _, move) => {
-      if (caster.heldItemConsumed) return newLog()
+      if (caster.heldItemConsumed) return new Log()
 
       let mult = typeMatchup[move.type][caster.type1]
       if (caster.type2) {
@@ -1187,7 +1174,7 @@ export const Inventory: Inventory = {
       if (mult === 0) {
         move.type = 'Status' // Make it hit neutrally.
       }
-      return newLog()
+      return new Log()
     }
   },
   bindingband: {
@@ -1199,7 +1186,7 @@ export const Inventory: Inventory = {
       if (caster.levelTo) {
         move.power /= 1.5
       }
-      return newLog()
+      return new Log()
     }
   },
   fightinggem: {
@@ -1273,7 +1260,7 @@ export const Inventory: Inventory = {
   mentalherb: {
     name: 'Mental Herb',
     onTurnEnd: (caster) => {
-      const log = newLog()
+      const log = new Log()
       if (getCondition(caster, 'Infatuated')) {
         log.add(`${caster.species} used its Mental Herb`)
         removeCondition(caster, 'Infatuated')
@@ -1284,7 +1271,7 @@ export const Inventory: Inventory = {
   whiteherb: {
     name: 'White Herb',
     onTurnEnd: (caster) => {
-      const log = newLog()
+      const log = new Log()
       let consume = false
       if (caster.statBuffs.attack < 0) {
         consume = true

@@ -1,4 +1,4 @@
-import { Log, newLog, logDamage,
+import { Log, logDamage,
   Move, Pokemon, Field, statBuff, Prefix, MoveInput
 } from './battle/types'
 import {PokemonDoc, Type} from './shared/pokemon/types'
@@ -28,50 +28,40 @@ import { salamander } from './salamander'
 import { RuntimeOptions } from 'firebase-functions'
 import { forEveryUser } from './admin'
 
-interface CriticalHit extends Log {
+class CriticalHit extends Log {
   crit: boolean
   chance: number
 }
 // https://bulbapedia.bulbagarden.net/wiki/Critical_hit
 export const criticalHit = (caster: Pokemon, move: Move<MoveId>): CriticalHit => {
   let chance = 0.1 * move.criticalHit * (getCondition(caster, 'Raid') ? 2 : 1)
-  return {
-    msg: [],
-    crit: Math.random() < chance,
-    chance,
-  }
+  const log = new CriticalHit()
+  log.crit = Math.random() < chance
+  log.chance = chance
+  return log
 }
 
-interface TypeMultiplier extends Log {
+class TypeMultiplier extends Log {
   mult: number
 }
 export const typeMultiplier = (target: Pokemon, type: Type): TypeMultiplier => {
-  if (!target) return {msg:[], mult: 1}
+  const log = new TypeMultiplier()
+  log.mult = 1
+  if (!target) return log
   let mult = typeMatchup[type][target.type1]
   if (target.type2) {
     mult *= typeMatchup[type][target.type2]
   }
 
+  log.mult = mult
   if (mult > 1) {
-    return {
-      msg: [`It's super effective!`],
-      mult
-    }
+    return log.add(`It's super effective!`)
   } else if (mult === 0) {
-    return {
-      msg: ['It had no effect...'],
-      mult
-    }
+    return log.add('It had no effect...')
   } else if (mult < 1) {
-    return {
-      msg: [`It's not very effective...`],
-      mult
-    }
+    return log.add(`It's not very effective...`)
   }
-  return {
-    msg: [],
-    mult
-  }
+  return log
 }
 
 function invPrefix(prefix: Prefix) {
@@ -100,7 +90,7 @@ interface AttackParams {
 
 export function attack(params: AttackParams): Log {
   const {caster, target, move, field, prefix} = params
-  const log = newLog()
+  const log = new Log()
   if (caster.currentHp <= 0) return log // Pokémon fainted. Exit now.
   if (move === undefined) return log // No move is used. Exit now.
   if (!target) {
@@ -170,7 +160,7 @@ export function attack(params: AttackParams): Log {
     statusLog = target.status.onTargetMove?.(moveInput)
   }
   if (move.power > 0 && target.conditions) {
-    tempStatusLog = newLog()
+    tempStatusLog = new Log()
     target.conditions.forEach(condition => {
       tempStatusLog.push(condition.onTargetMove?.(moveInput))
     })
@@ -198,6 +188,7 @@ export function attack(params: AttackParams): Log {
     // No accuracy check
     // Get an ally at random
     const ally = (() => {
+      if (params.casters.length === 1) return caster
       while (true) {
         const ally = randomItem(params.casters)
         if (ally !== caster) return ally
@@ -364,26 +355,25 @@ export function byPriority(action1: SpeedAlignedAction, action2: SpeedAlignedAct
   }
 }
 
-interface MoveSelection extends Log {
+class MoveSelection extends Log {
   move: Move<MoveId>
   target: Pokemon
 }
 type BattlePosition = 'PRIMARY' | 'SECONDARY'
 function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], pos: BattlePosition, prefix: Prefix, turnCount: number, inTurnCount: number, field: Field, options?: BattleOptions):
     MoveSelection {
+  const log = new MoveSelection()
+  log.move = Movepool.Noop
+  log.target = targets[0]
   if (caster.currentHp <= 0) {
     // Fainted Pokémon cannot attack!
     console.log('Fainted Pokémon cannot attack')
-    return {
-      msg: [], move: Movepool.Noop, target: targets[0]
-    }
+    return log
   }
   const validTargets = targets.filter(target => target.currentHp > 0)
   if (validTargets.length === 0) {
     console.log('No valid targets')
-    return {
-      msg: [], move: Movepool.Noop, target: targets[0]
-    }
+    return log
   }
 
   const target = (() => {
@@ -550,11 +540,9 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     }
   })()
   
-  return {
-    msg: [],
-    move,
-    target,
-  }
+  log.move = move
+  log.target = target
+  return log
 }
 
 // Targets here are the Pokémon being attacked, checking that they fainted
@@ -562,8 +550,11 @@ function endOfGame(targets: Pokemon[]) {
   return targets.filter(target => target.currentHp > 0).length === 0
 }
 
-interface TurnLog extends Log {
-  matchEnd?: 'opponent' | 'player' // Who won?
+class TurnLog extends Log {
+  /**
+   * Who won?
+   */
+  matchEnd?: 'opponent' | 'player'
 }
 
 export interface SpeedAlignedAction {
@@ -576,7 +567,7 @@ export interface SpeedAlignedAction {
 
 // The first element in each array will be the primary battler
 export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, turnCount: number, options?: BattleOptions): TurnLog {
-  const log = newLog() as TurnLog
+  const log = new TurnLog()
 
   // Turn starts
   const battlers = [...players, ...opponents]
@@ -587,7 +578,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
   battlers.forEach(caster => {
     caster['field'] = field
     if (players.includes(caster)) {
-      const {move, target} = log.push!(moveSelection(caster, players, opponents, 'PRIMARY', 'Your', turnCount, 0, field, options)) as MoveSelection
+      const {move, target} = log.push(moveSelection(caster, players, opponents, 'PRIMARY', 'Your', turnCount, 0, field, options)) as MoveSelection
       caster['prefix'] = 'Your'
       target['field'] = field
       target['prefix'] = 'Opposing'
@@ -601,7 +592,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
     } else if (opponents.indexOf(caster) === 0) {
       if (options && options.opponentMoves) {
         for (let i = 0; i < options.opponentMoves(caster); i++) {
-          const {move, target} = log.push!(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, i, field, options)) as MoveSelection
+          const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, i, field, options)) as MoveSelection
           caster['prefix'] = 'Opposing'
           target['field'] = field
           target['prefix'] = 'Your'
@@ -614,7 +605,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
           })
         }
       } else {
-        const {move, target} = log.push!(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, 0, field, options)) as MoveSelection
+        const {move, target} = log.push(moveSelection(caster, opponents, players, 'PRIMARY', 'Opposing', turnCount, 0, field, options)) as MoveSelection
         caster['prefix'] = 'Opposing'
         target['field'] = field
         target['prefix'] = 'Your'
@@ -627,7 +618,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
         })
       }
     } else {
-      const {move, target} = log.push!(moveSelection(caster, opponents, players, 'SECONDARY', 'Opposing', turnCount, 0, field, options)) as MoveSelection
+      const {move, target} = log.push(moveSelection(caster, opponents, players, 'SECONDARY', 'Opposing', turnCount, 0, field, options)) as MoveSelection
       caster['prefix'] = 'Opposing'
       target['field'] = field
       target['prefix'] = 'Your'
@@ -660,7 +651,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
         casters: players,
         targets: opponents,
       }
-      log.push!(attack(attackParams))
+      log.push(attack(attackParams))
       if (endOfGame(opponents)) {
         log.matchEnd = 'player'
       }
@@ -674,7 +665,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
         casters: opponents,
         targets: players,
       }
-      log.push!(attack(attackParams))
+      log.push(attack(attackParams))
       if (endOfGame(players)) {
         log.matchEnd = 'opponent'
       }
@@ -684,14 +675,14 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
 
   // Turn ends
   if (field.weather) {
-    log.push!(field.weather.onTurnEnd(battlers))
+    log.push(field.weather.onTurnEnd(battlers))
   }
 
   // Apply Grass & Fire Pledge
   if (field.sides.Your.firefield) {
     players.forEach(player => {
       if (player.type1 !== 'Fire' && player.type2 !== 'Fire' && !getCondition(player, 'Raid')) {
-        log.push!(logDamage(player, player.totalHp / 8))
+        log.push(logDamage(player, player.totalHp / 8))
       }
     })
   }
@@ -699,22 +690,22 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
   if (field.sides.Opposing.firefield) {
     opponents.forEach(player => {
       if (player.type1 !== 'Fire' && player.type2 !== 'Fire' && !getCondition(player, 'Raid')) {
-        log.push!(logDamage(player, player.totalHp / 8))
+        log.push(logDamage(player, player.totalHp / 8))
       }
     })
   }
 
   battlers.forEach(caster => {
     if (caster.heldItem && !caster.heldItemConsumed && !field.magicRoom) {
-      log.push!(caster.heldItem.onTurnEnd?.(caster, caster.heldItemConsumed, field))
+      log.push(caster.heldItem.onTurnEnd?.(caster, caster.heldItemConsumed, field))
     }
     if (caster.status && caster.currentHp > 0) {
-      log.push!(caster.status.onTurnEnd?.(caster, caster.status))
+      log.push(caster.status.onTurnEnd?.(caster, caster.status))
     }
     console.log(caster.species, caster.conditions)
     if (caster.conditions && caster.currentHp > 0) {
       caster.conditions.forEach(condition => {
-        log.push!(condition.onTurnEnd?.(caster, condition))
+        log.push(condition.onTurnEnd?.(caster, condition))
       })
     }
     // if (caster.ability) {
@@ -765,14 +756,11 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
     const pctCondition = options.pctLogs[0][0]
     const pctOppo = opponents[0].currentHp / opponents[0].totalHp
     if (pctOppo < pctCondition) {
-      log.add!(options.pctLogs[0][1] as string)
+      log.add(options.pctLogs[0][1] as string)
       // options.pctLogs.shift() // Pop this message from queue
       options.pctLogs.splice(0, 1) // Pop this message from queue
     }
   }
-
-  console.log('Turn ends')
-
   return log
 }
 
@@ -781,7 +769,7 @@ const RESULT_OPPONENT_VICTORY = 2
 const RESULT_MATCH_STALEMATE = 3
 type MatchResult = 1 | 2 | 3
 
-export interface ExecuteLog extends Log {
+export class ExecuteLog extends Log {
   playerHps: number[]
   playerHeldItemsConsumed: string[]
   opponentHps: number[]
@@ -803,7 +791,7 @@ export function execute(
   players: Pokemon[], opponents: Pokemon[],
   options: BattleOptions, location: Location,
 ): ExecuteLog {
-  const log = newLog() as unknown as ExecuteLog
+  const log = new ExecuteLog()
   if (options?.startMsg) {
     log.add!(options.startMsg)
   }
@@ -997,6 +985,7 @@ async function matchup(
       moves: {lastMove: ''},
       statBuffs: {
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+        accuracy: 0, evasiveness: 0,
       },
     }
     return pkmn
@@ -1030,6 +1019,7 @@ async function matchup(
       moves: {lastMove: ''},
       statBuffs: {
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+        accuracy: 0, evasiveness: 0,
       },
     }
     return pkmn

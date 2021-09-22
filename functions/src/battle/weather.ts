@@ -1,8 +1,8 @@
-import { Pokemon, Log, newLog, logDamage, Move } from "./types";
+import { Pokemon, Log, logDamage, Move } from "./types";
 import { Type } from "../shared/pokemon/types";
 import { WeatherType } from "../shared/locations-list";
 
-const nop = () => { return { msg: [] }}
+const nop = () => { return new Log() }
 
 export interface WeatherEvent {
   name: string
@@ -41,17 +41,15 @@ export const Weathers: WeathersMapType = {
     turnsActive: 0,
     weatherBall: 'Ice',
     onActivation: () => {
-      return {
-        msg: ['It has started to hail']
-      }
+      return new Log().add('It has started to hail')
     },
     onDeactivation: nop,
     onCasterMove: nop,
     onTurnEnd: (battlers) => {
-      const log = newLog()
+      const log = new Log()
       battlers.forEach(battler => {
         // Take 1/16 damage each turn
-        const fraction = battler['raidBoss'] ? 32 : 16
+        const fraction = battler['raidBoss'] ? 48 : 16
         if (battler.type1 !== 'Ice' && battler.type2 !== 'Ice') {
           log.add(`${battler.species} was hit by the hail`)
           log.push(logDamage(battler, battler.totalHp / fraction))
@@ -66,17 +64,15 @@ export const Weathers: WeathersMapType = {
     turnsActive: 0,
     weatherBall: 'Ice',
     onActivation: () => {
-      return {
-        msg: ['It has started to hail']
-      }
+      return new Log().add('It has started to hail')
     },
     onDeactivation: nop,
     onCasterMove: nop,
     onTurnEnd: (battlers) => {
-      const log = newLog()
+      const log = new Log()
       battlers.forEach(battler => {
         // Take 1/16 damage each turn
-        const fraction = battler['raidBoss'] ? 32 : 16
+        const fraction = battler['raidBoss'] ? 48 : 16
         if (battler.type1 !== 'Ice' && battler.type2 !== 'Ice') {
           log.add(`${battler.species} was hit by the hail`)
           log.push(logDamage(battler, battler.totalHp / fraction))
@@ -90,9 +86,7 @@ export const Weathers: WeathersMapType = {
     turnsActive: 0,
     weatherBall: 'Fire',
     onActivation: () => {
-      return {
-        msg: ['It is bright and sunny']
-      }
+      return new Log().add('It is bright and sunny')
     },
     onDeactivation: nop,
     onCasterMove: (_, __, move) => {
@@ -112,9 +106,7 @@ export const Weathers: WeathersMapType = {
     turnsActive: 0,
     weatherBall: 'Water',
     onActivation: () => {
-      return {
-        msg: ['It has started to rain']
-      }
+      return new Log().add('It has started to rain')
     },
     onDeactivation: nop,
     onCasterMove: (_, __, move) => {
@@ -132,9 +124,7 @@ export const Weathers: WeathersMapType = {
     turnsActive: 0,
     weatherBall: 'Water',
     onActivation: () => {
-      return {
-        msg: ['It has started to rain']
-      }
+      return new Log().add('It has started to rain')
     },
     onDeactivation: nop,
     onCasterMove: (_, __, move) => {
@@ -158,9 +148,7 @@ export const Weathers: WeathersMapType = {
       //     battler.spDefense *= 1.5
       //   }
       // })
-      return {
-        msg: ['A sandstorm has started']
-      }
+      return new Log().add('A sandstorm has started')
     },
     onDeactivation: (battlers) => {
       // battlers.forEach(battler => {
@@ -169,7 +157,7 @@ export const Weathers: WeathersMapType = {
       //     battler.spDefense /= 1.5
       //   }
       // })
-      return newLog()
+      return new Log()
     },
     onCasterMove: (_, target, move) => {
       if (target.type1 === 'Rock' || target.type2 === 'Rock') {
@@ -178,13 +166,13 @@ export const Weathers: WeathersMapType = {
           move.power /= 1.5
         }
       }
-      return newLog()
+      return new Log()
     },
     onTurnEnd: (battlers) => {
-      const log = newLog()
+      const log = new Log()
       battlers.forEach(battler => {
         // Take 1/16 damage each turn
-        const fraction = battler['raidBoss'] ? 32 : 16
+        const fraction = battler['raidBoss'] ? 48 : 16
         const isBattlerGround = battler.type1 === 'Ground' || battler.type2 === 'Ground'
         const isBattlerRock = battler.type1 === 'Rock' || battler.type2 === 'Rock'
         const isBattlerSteel = battler.type1 === 'Steel' || battler.type2 === 'Steel'
@@ -201,13 +189,13 @@ export const Weathers: WeathersMapType = {
     turnsActive: 0,
     weatherBall: 'Normal',
     onActivation: () => {
-      return { msg: ['A thick fog has rolled in'] }
+      return new Log().add('A thick fog has rolled in')
     },
     onDeactivation: nop,
     onTurnEnd: nop,
     onCasterMove: (_, __, move) => {
       move.accuracy *= 0.6 // Lower accuracy
-      return {msg:[]}
+      return new Log()
     }
   },
   // FIXME: Add effect eventually

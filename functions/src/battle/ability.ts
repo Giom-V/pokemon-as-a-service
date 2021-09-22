@@ -1,4 +1,4 @@
-import { Ability } from "./types"
+import { Ability, Log } from "./types"
 
 interface AbilityDex {
   [name: string]: Ability
@@ -13,7 +13,7 @@ export const AbilityDex: AbilityDex = {
     onMoveHit: undefined,
     onMoveUsed: (_, move) => {
       move.criticalHit *= 2
-      return { msg: [] }
+      return new Log()
     },
     onTurnEnd: undefined,
   }

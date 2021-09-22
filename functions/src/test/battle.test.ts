@@ -37,6 +37,7 @@ const MAGIKARP: Pokemon = {
   moves: {lastMove: ''},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+    accuracy: 0, evasiveness: 0,
   },
 }
 
@@ -62,6 +63,7 @@ const GOLEM: Pokemon = {
   moves: {lastMove: ''},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+    accuracy: 0, evasiveness: 0,
   },
 }
 
@@ -86,6 +88,7 @@ const ELECTRODE: Pokemon = {
   moves: {lastMove: ''},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+    accuracy: 0, evasiveness: 0,
   },
 }
 
@@ -110,6 +113,7 @@ const CUBONE: Pokemon = {
   moves: {lastMove: ''},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+    accuracy: 0, evasiveness: 0,
   },
 }
 
@@ -604,10 +608,15 @@ test('Move - Acupressure', t => {
   // Test Aoe - Single Ally
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
+  magikarp.statBuffs = {
+    attack: 0, defense: 0,
+    spAttack: 0, spDefense: 0,
+    speed: 0, accuracy: 0, evasiveness: 0,
+  }
   golem.statBuffs = {
     attack: 0, defense: 0,
     spAttack: 0, spDefense: 0,
-    speed: 0,
+    speed: 0, accuracy: 0, evasiveness: 0,
   }
   const move = {...Movepool.Acupressure}
 
@@ -620,6 +629,16 @@ test('Move - Acupressure', t => {
   const statBuffSum = Object.values(golem.statBuffs)
     .reduce((p, c) => p + c)
   t.is(statBuffSum, 2)
+
+  // Should still work with a single party member
+  attack({
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem],
+    move, field: FIELD_BAY, prefix: 'Your',
+  })
+  const statBuffSum2 = Object.values(magikarp.statBuffs)
+    .reduce((p, c) => p + c)
+  t.is(statBuffSum2, 2)
 })
 
 test('Move - Howl', t => {
@@ -629,7 +648,7 @@ test('Move - Howl', t => {
   magikarp.statBuffs = {
     attack: 0, defense: 0,
     spAttack: 0, spDefense: 0,
-    speed: 0,
+    speed: 0, accuracy: 0, evasiveness: 0,
   }
   const move = {...Movepool.Howl}
 

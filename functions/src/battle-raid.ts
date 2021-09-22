@@ -746,6 +746,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       moves: {lastMove: ''},
       statBuffs: {
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+        accuracy: 0, evasiveness: 0,
       },
     }
     return pkmn
@@ -780,6 +781,7 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
     moves: {lastMove: ''},
     statBuffs: {
       attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
+      accuracy: 0, evasiveness: 0,
     },
     conditions: [StatusMap.Raid],
   }

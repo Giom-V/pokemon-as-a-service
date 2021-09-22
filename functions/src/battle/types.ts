@@ -31,6 +31,8 @@ export interface Pokemon extends PokemonDoc {
     spAttack: number
     spDefense: number
     speed: number
+    accuracy: number
+    evasiveness: number
   }
 }
 
@@ -419,7 +421,7 @@ export interface Field {
  * Represents a chronological order of events in the battle. This log
  * can be extended to pass other values throughout the course of the battle.
  */
-export interface Log {
+export interface ILog {
   /**
    * An ordered list of battle statements.
    */
@@ -427,34 +429,31 @@ export interface Log {
   /**
    * Adds a single new string to the battle log.
    */
-  add?: (msg: string) => Log
+  add: (msg: string) => ILog
   /**
    * Merges a smaller set of logs into the larger battle log.
    */
-  push?: (log?: Log) => Log
+  push: (log?: Log) => ILog
 }
 
 /**
- * Creates a new empty log.
- * TODO: Make this a class?
- * @returns A Log object.
+ * Creates a new, empty Log object
  */
-export const newLog = () => { 
-  return {
-    msg: [],
-    add: function (text?: string): Log {
-      this.msg?.push(text)
-      return this as Log
-    },
-    push: function (log?: Log): Log {
-      // AAAHH this function now really should be written better.
-      if (log) {
-        this.msg?.push(...(log?.msg))
-      }
-      // Return log param in cases where Log is of a type that extends Log.
-      if (!log) return this as Log // Handle a weird case
-      return log
+export class Log implements ILog {
+  msg: string[] = []
+
+  add(text?: string) {
+    if (text) {
+      this.msg.push(text)
     }
+    return this
+  }
+  push (log?: ILog) {
+    if (log) {
+      this.msg.push(...log.msg)
+    }
+    // Return log param in cases where Log is of a type that extends Log.
+    return log || this
   }
 }
 
@@ -466,7 +465,7 @@ export const newLog = () => {
  * @returns A log with the damage removed.
  */
 export const logDamage = (target: Pokemon, damage: number) => {
-  const log = newLog()
+  const log = new Log()
   if (target.fainted) return log // Don't beat a dead horse
   if (getCondition(target, 'Protect')) return log // Can't deal damage while protected
   const hpCurrent = Math.floor(target.currentHp)
@@ -484,7 +483,7 @@ export const logDamage = (target: Pokemon, damage: number) => {
  */
 export const logHeal = (target: Pokemon, damage: number) => {
   const heal = -damage
-  const log = newLog()
+  const log = new Log()
   if (target.fainted) return log // Don't beat a dead horse
   const hpCurrent = Math.floor(target.currentHp)
   target.currentHp = Math.min(Math.max(Math.floor(target.currentHp - heal), 0), target.totalHp)

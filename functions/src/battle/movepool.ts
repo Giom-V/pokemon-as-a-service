@@ -1,4 +1,4 @@
-import { Pokemon, Move, logDamage, Status, newLog, Stat, Log, Field, statBuff, logHeal, TStatus, MoveInput } from "./types"
+import { Pokemon, Move, logDamage, Status, Stat, Log, Field, logHeal, TStatus, MoveInput } from "./types"
 import { StatusMap } from "./status"
 import * as Pkmn from '../shared/pokemon'
 import { randomItem } from "../utils"
@@ -17,12 +17,12 @@ type Movepool = {
 }
 
 const nop = () => {
-  return newLog()
+  return new Log()
 }
 
 const noop = (input: MoveInput) => {
   input.move.type = 'Status'
-  return newLog()
+  return new Log()
 }
 
 const Burn = (input: MoveInput, odds: number = 1) => {
@@ -33,9 +33,9 @@ const Burn = (input: MoveInput, odds: number = 1) => {
     }
   }
   if (odds === 1) {
-    return { msg: ['It had no effect.'] }
+    return new Log().add('It had no effect.')
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const Confuse = (input: MoveInput, odds: number = 1) => {
@@ -43,19 +43,19 @@ const Confuse = (input: MoveInput, odds: number = 1) => {
     return APPLY_TEMP_STATUS(input.target, StatusMap.Confusion,
       `${input.target.species} became confused!`)
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const Flinch = (input: MoveInput, odds: number = 1) => {
   if (Math.random() < odds) {
     return APPLY_TEMP_STATUS(input.target, StatusMap.Flinch)
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const Freeze = (input: MoveInput, odds: number = 1) => {
   if (input.field.weather.name === 'Heat Wave') {
-    return {msg: []} // Cannot freeze in harsh sunlight
+    return new Log() // Cannot freeze in harsh sunlight
   }
   if (input.target.type1 !== 'Ice' && input.target.type2 !== 'Ice') {
     if (Math.random() < odds) {
@@ -63,7 +63,7 @@ const Freeze = (input: MoveInput, odds: number = 1) => {
         `${input.target.species} became frozen!`)
     }
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const Sleep = (input: MoveInput, odds: number = 1) => {
@@ -71,7 +71,7 @@ const Sleep = (input: MoveInput, odds: number = 1) => {
     return APPLY_STATUS(input.target, StatusMap.Asleep,
       `${input.target.species} fell asleep!`)
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const Paralyze = (input: MoveInput, odds: number = 1) => {
@@ -82,7 +82,7 @@ const Paralyze = (input: MoveInput, odds: number = 1) => {
         `${target.species} became paralyzed! It may be unable to move.`)
     }
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const Poison = (input: MoveInput, odds: number = 1) => {
@@ -93,7 +93,7 @@ const Poison = (input: MoveInput, odds: number = 1) => {
         `${target.species} was poisoned!`)
     }
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const RECHARGE = (input: MoveInput): Log => {
@@ -104,14 +104,12 @@ const RECHARGE = (input: MoveInput): Log => {
 const HIT_MANY = (move: Move<unknown>, mult: number, min: number, max: number): Log => {
   const times = Math.floor(Math.random() * (max - min)) + min
   move.power = mult * times
-  return {
-    msg: [`Hit ${times} times!`]
-  }
+  return new Log().add(`Hit ${times} times!`)
 }
 
 export const BUFF_STAT = (caster: Pokemon, input: MoveInput, stat: Stat, stages = 1): Log => {
-  const { field, prefix } = input
-  const log = newLog()
+  const { field } = input
+  const log = new Log()
   if (field?.sides[input.targetPrefix]?.mist && stages < 0) {
     log.add('The mist prevents stats from being lowered.')
     return log // Exit early
@@ -149,81 +147,79 @@ const BUFF_ALL = (input: MoveInput): Log => {
     BUFF_STAT(caster, input, 'spAttack')
     BUFF_STAT(caster, input, 'spDefense')
     BUFF_STAT(caster, input, 'speed')
-    return {
-      msg: [`All of ${caster.species}'s stats rose!`]
-    }
+    return new Log().add(`All of ${caster.species}'s stats rose!`)
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const AtkBuff = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'attack')
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const AtkNerf = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'attack', -1)
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const DefBuff = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'defense')
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const DefNerf = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'defense', -1)
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const SpdBuff = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'spDefense')
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const SpdNerf = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'spDefense', -1)
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const SpaBuff = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'spAttack')
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const SpaNerf = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'spAttack', -1)
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const SpeBuff = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'speed')
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const SpeNerf = (caster: Pokemon, input: MoveInput, odds: number = 1) => {
   if (Math.random() < odds) {
     return BUFF_STAT(caster, input, 'speed', -1)
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const RECOIL = (input: MoveInput, rate: number): Log => {
@@ -238,7 +234,7 @@ const DOUBLE_IF_ITEM = (input: MoveInput) => {
   if (!target.heldItem || target.heldItemConsumed) {
     move.power *= 2
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const DOUBLE_IF_PINCH = (input: MoveInput) => {
@@ -246,14 +242,14 @@ const DOUBLE_IF_PINCH = (input: MoveInput) => {
   if (target.currentHp * 2 <= target.totalHp) {
     move.power *= 2
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const POWER_BY_HP = (input: MoveInput) => {
   const {caster, move} = input
   const ratio = caster.currentHp / caster.totalHp
   move.power = 1.75 * ratio
-  return { msg: [] }
+  return new Log()
 }
 
 const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move<MoveId>, msg: string) => {
@@ -262,18 +258,16 @@ const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move<MoveId>, msg
     target.heldItem.onCasterMove?.(caster, target, move, false)
     target.heldItem.onTargetMove?.(caster, target, move, false)
     target.heldItemConsumed = true
-    return {
-      msg: [`${caster.species} ${msg} ${target.species}'s ${target.heldItem.name}!`]
-    }
+    return new Log().add(`${caster.species} ${msg} ${target.species}'s ${target.heldItem.name}!`)
   }
-  return { msg: [] }
+  return new Log()
 }
 
 const multiTurnOnBeforeMove = (inp: MoveInput, status: TStatus, startMsg: string, endMsg: string): Log => {
   const {caster, move} = inp
   const condition = getCondition(caster, status)
   const hasPowerHerb = caster.heldItemKey === 'powerherb' && !caster.heldItemConsumed
-  const log = newLog()
+  const log = new Log()
   if (!condition && !hasPowerHerb) {
     move['turnone'] = true
     move['startMsg'] = startMsg
@@ -299,7 +293,7 @@ const multiTurnOnAfterMove = (inp: MoveInput, status: TStatus) => {
     return APPLY_TEMP_STATUS(caster, {...StatusMap[status]},
       `${caster.species} ${move['startMsg']}`)
   }
-  return newLog()
+  return new Log()
 }
 
 /**
@@ -322,21 +316,21 @@ const ohko = (inp: MoveInput) => {
    // 10% accuracy drop if Sheer Cold user is not Ice-type.
     move.accuracy -= .1
   }
-  return newLog()
+  return new Log()
 }
 
 export const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
   if (!target.status) {
     target.status = {...status}
-    const log = newLog()
-    const activationLog = status.onActivation?.(target) || newLog()
+    const log = new Log()
+    const activationLog = status.onActivation?.(target) || new Log()
     if (activationLog) {
       log.push(activationLog)
     }
     log.add(msg)
     return log
   }
-  return newLog()
+  return new Log()
 }
 
 export const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string) => {
@@ -348,12 +342,12 @@ export const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string)
   const index = target.conditions
       .findIndex(condition => condition.name === status.name)
   if (index !== -1) {
-    return newLog()
+    return new Log()
   }
   status.turnsActive = 0
   target.conditions.push({...status})
-  const log = newLog()
-  const activationLog = status.onActivation?.(target) || newLog()
+  const log = new Log()
+  const activationLog = status.onActivation?.(target) || new Log()
   if (activationLog) {
     log.push(activationLog)
   }
@@ -397,7 +391,7 @@ const applyStaticDamage = (target: Pokemon, damage: number, input: MoveInput) =>
 }
 
 const changeWeather = (field: Field, weather: WeatherType) => {
-  const log = newLog()
+  const log = new Log()
   if (field.weather?.name) {
     log.push(field.weather.onDeactivation([]))
   }
@@ -568,10 +562,8 @@ export const Movepool: Movepool = {
     flavor: 'The user wraps itself in a watery cover that slowly heals over time.',
     aoe: 'Self',
     onAfterMove: ({caster}) => {
-      const log = newLog()
-      log.add(`${caster.species} covered itself in a watery veil`)
       APPLY_TEMP_STATUS(caster, StatusMap['Aqua Rung'])
-      return log
+      return new Log().add(`${caster.species} covered itself in a watery veil`)
     }
   },
   'Aqua Jet': {
@@ -634,9 +626,9 @@ export const Movepool: Movepool = {
       const genderTarget = new Badge(inp.target.badge).gender
       if (genderCaster !== '' && genderTarget !== '' && genderCaster === genderTarget) {
           inp.move.failed = true
-          return newLog().add('It has no effect...')
+          return new Log().add('It has no effect...')
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, {...StatusMap['Infatuated']},
       `${inp.target.species} fell in love.`)
@@ -702,7 +694,7 @@ export const Movepool: Movepool = {
     flavor: 'The user cuts its HP in half to maximize its attack.',
     aoe: 'Self',
     onBeforeMove: ({caster, move}) => {
-      const log = newLog()
+      const log = new Log()
       move.type = 'Status'
       if (caster.currentHp <= caster.totalHp / 2) {
         move.failed = true
@@ -725,7 +717,7 @@ export const Movepool: Movepool = {
     aoe: 'Random Opponent',
     onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
-      const log = newLog()
+      const log = new Log()
       if (caster.heldItem?.name && !target.heldItem?.name) {
         log.add(`${caster.species} gave its ${caster.heldItem.name} with ${target.species}`)
         caster.heldItem = undefined
@@ -759,14 +751,10 @@ export const Movepool: Movepool = {
         move.power = 3 * proportion
         caster['bideLastHp'] = caster.currentHp
         removeCondition(caster, 'Biding') // Reset
-        return {
-          msg: [`${caster.species} unleashed its power!`]
-        }
+        return new Log().add(`${caster.species} unleashed its power!`)
       } else if (condition && condition.turnsActive < 2) {
         move.failed = true
-        return {
-          msg: [`${caster.species} is biding its time...`]
-        }
+        return new Log().add(`${caster.species} is biding its time...`)
       } else {
         move.failed = true
         caster['bideLastHp'] = caster.currentHp
@@ -826,7 +814,7 @@ export const Movepool: Movepool = {
       if (field.weather.name === 'Hail') {
         move.accuracy = Infinity
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: (inp) => Freeze(inp, 0.1),
   },
@@ -882,25 +870,8 @@ export const Movepool: Movepool = {
     flavor: 'The user bounces really high into the air. It will come down a turn later.',
     aoe: 'Single Opponent', contact: true,
     // TODO: Switch to multiturn logic
-    onBeforeMove: ({caster, move}) => {
-      const inAir = getCondition(caster, 'Bouncing')
-      if (!inAir) {
-        move.power = 0
-        move.accuracy = Infinity
-        return APPLY_TEMP_STATUS(caster, StatusMap.Bouncing,
-          `${caster.species} jumped to the skies`)
-      }
-      removeCondition(caster, 'Bouncing') // Reset
-      return {
-        msg: [`${caster.species} came down from the sky!`]
-      }
-    },
-    onAfterMove: ({caster}) => {
-      if (!getCondition(caster, 'Bouncing')) {
-        
-      }
-      return newLog()
-    },
+    onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'Bouncing', 'jumped really high', 'came down from its jump!'),
+    onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'Bouncing'),
   },
   'Brave Bird': {
     name: 'Brave Bird',
@@ -932,11 +903,11 @@ export const Movepool: Movepool = {
         // the reflect breaking
         move.power *= 2
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: ({field, targetPrefix}) => {
       // Break screens
-      const log = newLog()
+      const log = new Log()
       if (field.sides[targetPrefix].reflect) {
         log.add('The reflected barrier shattered')
         field.sides[targetPrefix].reflect = 0
@@ -1024,7 +995,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (input) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(input.caster, input, 'attack'))
       log.push(BUFF_STAT(input.caster, input, 'defense'))
       return log
@@ -1078,7 +1049,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (input) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(input.caster, input, 'spAttack'))
       log.push(BUFF_STAT(input.caster, input, 'spDefense'))
       return log
@@ -1109,7 +1080,7 @@ export const Movepool: Movepool = {
       const nextType = terrainToType[field.locationTerrain]
       caster.type1 = nextType
       caster.type2 = undefined
-      return newLog().add(`${caster.species} became a ${nextType}-type!`)
+      return new Log().add(`${caster.species} became a ${nextType}-type!`)
     }
   },
   Captivate: {
@@ -1123,9 +1094,9 @@ export const Movepool: Movepool = {
       const genderTarget = new Badge(inp.target.badge).gender
       if (genderCaster !== '' && genderTarget !== '' && genderCaster === genderTarget) {
           inp.move.failed = true
-          return newLog().add('It has no effect...')
+          return new Log().add('It has no effect...')
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spAttack', -2)
   },
@@ -1136,7 +1107,7 @@ export const Movepool: Movepool = {
     flavor: 'The user builds up a static charge, raising its special defense. Its next Electric-type move will be stronger.',
     onBeforeMove: noop,
     onAfterMove: (inp) => {
-      return newLog()
+      return new Log()
         .push!(BUFF_STAT(inp.caster, inp, 'spDefense'))
         .push!(APPLY_TEMP_STATUS(inp.caster, {...StatusMap['Charged']},
           `${inp.caster} started charging itself up.`))
@@ -1183,13 +1154,13 @@ export const Movepool: Movepool = {
     onBeforeMove: ({target}) => {
       target['tmpDefense'] = target.statBuffs.defense
       target.statBuffs.defense = 0
-      return newLog()
+      return new Log()
     },
     onAfterMove: ({target}) => {
       // Yes this might be a problem if the move misses
       // and the value isn't reset.
       target.statBuffs.defense = target['tmpDefense']
-      return newLog()
+      return new Log()
     },
   },
   'Clear Smog': {
@@ -1204,7 +1175,7 @@ export const Movepool: Movepool = {
       target.statBuffs.defense = 0
       target.statBuffs.spDefense = 0
       target.statBuffs.speed = 0
-      const log = newLog()
+      const log = new Log()
       log.add(`All the stat changes of ${target.species} were removed`)
       return log
     }
@@ -1220,7 +1191,7 @@ export const Movepool: Movepool = {
     flavor: 'The user strikes in close range to the target. The damage is immense, but its own defenses lower.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(inp.caster, inp, 'defense', -1))
       log.push(BUFF_STAT(inp.caster, inp, 'spDefense', -1))
       return log
@@ -1235,7 +1206,7 @@ export const Movepool: Movepool = {
     onBeforeMove: noop,
     onAfterMove: (inp) => {
       // No accuracy stat
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(inp.caster, inp, 'attack', 1))
       log.push(BUFF_STAT(inp.caster, inp, 'defense', 1))
       return log
@@ -1289,10 +1260,10 @@ export const Movepool: Movepool = {
         const moveToMimic = randomItem(caster.movePrimary as Move<MoveId>[]) as Move<MoveId>
         caster.type1 = moveToMimic.type
         caster.type2 = undefined
-        return newLog().add(`${caster.species} became a ${caster.type1}-type!`)
+        return new Log().add(`${caster.species} became a ${caster.type1}-type!`)
       }
       move.failed = true
-      return newLog().add(`It failed...`)
+      return new Log().add(`It failed...`)
     }
   },
   'Conversion2': {
@@ -1338,10 +1309,10 @@ export const Movepool: Movepool = {
         })()
         caster.type1 = nextType
         caster.type2 = undefined
-        return newLog().add(`${caster.species} became a ${caster.type1}-type!`)
+        return new Log().add(`${caster.species} became a ${caster.type1}-type!`)
       }
       move.failed = true
-      return newLog().add(`It failed...`)
+      return new Log().add(`It failed...`)
     }
   },
   'Cosmic Power': {
@@ -1356,7 +1327,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (input) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(input.caster, input, 'defense', 1))
       log.push(BUFF_STAT(input.caster, input, 'spDefense', 1))
       return log
@@ -1397,26 +1368,26 @@ export const Movepool: Movepool = {
     onAfterMove: (input) => {
       const {caster, move, target} = input
       if (!caster.moves.lastMove) {
-        return { msg: [] }
+        return new Log()
       }
       const lastMove = Movepool[caster.moves.lastMove]
       if (lastMove.attackKey === 'spAttack') {
         move.failed = true
-        return { msg: ['Nothing happened'] }
+        return new Log().add('Nothing happened')
       }
       const hp = caster['counterLastHp'] || caster.totalHp
       const delta = hp - caster.currentHp
       if (delta < 0) {
         // Healed
         move.failed = true
-        return { msg: ['Nothing happened'] }
+        return new Log().add('Nothing happened')
       }
       caster['counterLastHp'] = caster.currentHp
       return applyStaticDamage(target, delta * 2, input)
     },
     onBeforeMove: ({move}) => {
       move.power = 0
-      return newLog()
+      return new Log()
     },
   },
   Crabhammer: {
@@ -1477,7 +1448,7 @@ export const Movepool: Movepool = {
     onBeforeMove: ({target, move}) => {
       // Move power between 0 -> 1.5
       move.power = 1.5 * (target.currentHp / target.totalHp)
-      return newLog()
+      return new Log()
     },
   },
   'Dazzling Gleam': {
@@ -1536,7 +1507,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (inp) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(inp.caster, inp, 'defense'))
       log.push(BUFF_STAT(inp.caster, inp, 'spDefense'))
       return log
@@ -1553,7 +1524,7 @@ export const Movepool: Movepool = {
     flavor: 'Items on the field are removed.',
     aoe: 'Everyone',
     onAfterMove: ({target, field, prefix, targetPrefix}) => {
-      const log = newLog()
+      const log = new Log()
       log.add('The field was cleared.')
 
       field.sides[prefix].lightscreen = 0
@@ -1662,7 +1633,7 @@ export const Movepool: Movepool = {
     flavor: 'The user hits the target twice in quick succession.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: () => {
-      const log = newLog()
+      const log = new Log()
       log.add('Hit twice')
       return log
     }
@@ -1678,7 +1649,7 @@ export const Movepool: Movepool = {
     flavor: 'The user kicks the target twice in quick succession.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: () => {
-      const log = newLog()
+      const log = new Log()
       log.add('Hit two times')
       return log
     }
@@ -1695,7 +1666,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: nop,
     onAfterMove: () => {
-      const log = newLog()
+      const log = new Log()
       log.add('Hit two times')
       return log
     }
@@ -1743,7 +1714,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (input) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(input.caster, input, 'attack'))
       log.push(BUFF_STAT(input.caster, input, 'speed'))
       return log
@@ -1829,10 +1800,11 @@ export const Movepool: Movepool = {
     flavor: 'The user eats the dreams of a sleeping target.',
     aoe: 'Single Opponent',
     onBeforeMove: ({caster, target, move, damage}) => {
-      const log = newLog()
+      const log = new Log()
       if (target.status?.name !== 'Asleep') {
         move.failed = true
-        return { msg: [`${target.species} cannot dream if they are not asleep!`] }
+        return new Log()
+          .add(`${target.species} cannot dream if they are not asleep!`)
       }
       return log
     },
@@ -1871,7 +1843,7 @@ export const Movepool: Movepool = {
     flavor: 'The user slices its claws a the target, hitting them twice.',
     aoe: 'Single Opponent',
     onAfterMove: () => {
-      const log = newLog()
+      const log = new Log()
       log.add('Hit two times')
       return log
     },
@@ -1972,7 +1944,7 @@ export const Movepool: Movepool = {
       } else {
         move.power = 1.7
       }
-      return newLog()
+      return new Log()
     },
   },
   Electroweb: {
@@ -2002,7 +1974,7 @@ export const Movepool: Movepool = {
       // Block item for the whole battle.
       // The canon says 5 turns.
       target.heldItemConsumed = true
-      const log = newLog()
+      const log = new Log()
       log.add(`${target.species} can no longer use their item`)
       return log
     }
@@ -2037,7 +2009,7 @@ export const Movepool: Movepool = {
         move.failed = true
       }
       move.power = 0
-      return newLog()
+      return new Log()
     },
     onAfterMove: ({caster, target}) => {
       const damage = target.currentHp - caster.currentHp
@@ -2121,7 +2093,7 @@ export const Movepool: Movepool = {
           move.power *= 2 // Double power
         }
       }
-      return newLog()
+      return new Log()
     },
   },
   'Fairy Wind': {
@@ -2148,7 +2120,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({move}) => {
       move.power += 0.5 // Set the power here
-      return newLog()
+      return new Log()
     },
     onAfterMove: (inp) => Flinch(inp, 1),
   },
@@ -2209,7 +2181,7 @@ export const Movepool: Movepool = {
       if (Math.random() < 0.5) {
         return BUFF_STAT(inp.caster, inp, 'spAttack')
       }
-      return newLog()
+      return new Log()
     }
   },
   'Final Gambit': {
@@ -2219,7 +2191,7 @@ export const Movepool: Movepool = {
     flavor: 'The user goes all out in a final attack. It faints, but does the same amount of damage to the target.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
-      const log = newLog()
+      const log = new Log()
       const damage = inp.caster.currentHp
       log.push(logDamage(inp.caster, damage))
       log.push(logDamage(inp.target, damage))
@@ -2260,10 +2232,10 @@ export const Movepool: Movepool = {
       if (field.sides[targetPrefix].pledgeGrass || field.sides[targetPrefix].pledgeWater) {
         move.power *= 1.7
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: ({prefix, targetPrefix, field}) => {
-      const log = newLog()
+      const log = new Log()
       field.sides[targetPrefix].pledgeFire = true
       log.add(`Embers scatter across ${targetPrefix} side of the field`)
       if (field.sides[targetPrefix].pledgeGrass) {
@@ -2341,7 +2313,7 @@ export const Movepool: Movepool = {
       } else {
         move.power = 2.2
       }
-      return newLog()
+      return new Log()
     },
   },
   'Flame Burst': {
@@ -2383,7 +2355,7 @@ export const Movepool: Movepool = {
     flavor: 'The user charges at the target with great velocity. It damages the user, but might burn the target.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (input) => {
-      const log = newLog()
+      const log = new Log()
       log.push(Burn(input, 0.1))
       log.push(RECOIL(input, 3))
       return log
@@ -2413,7 +2385,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onBeforeMove: noop,
     onAfterMove: (input) => {
-      const log = newLog()
+      const log = new Log()
       const {target} = input
       log.push(BUFF_STAT(input.target, input, 'spAttack', 2))
       log.push(APPLY_TEMP_STATUS(target, StatusMap.Confusion,
@@ -2433,7 +2405,7 @@ export const Movepool: Movepool = {
       if (target.type1 === 'Grass' || target.type2 === 'Grass') {
         return BUFF_STAT(target, inp, 'defense', 1)
       }
-      return newLog()
+      return new Log()
     }
   },
   'Fly': {
@@ -2482,7 +2454,7 @@ export const Movepool: Movepool = {
     onBeforeMove: ({caster, move}) => {
       console.log('Focus', caster.conditions)
       const focusing = getCondition(caster, 'Focused')
-      const log = newLog()
+      const log = new Log()
       if (!focusing) {
         move.failed = true
         return APPLY_TEMP_STATUS(caster, StatusMap.Focused)
@@ -2517,7 +2489,7 @@ export const Movepool: Movepool = {
       // Cannot exceed 3x
       const multiplier = Math.min(target.attack / 100, 3)
       move.power *= multiplier
-      return { msg: [] }
+      return new Log()
     },
   },
   'Freeze Shock': {
@@ -2581,11 +2553,11 @@ export const Movepool: Movepool = {
       if (field.sides[prefix].fusionFire) {
         move.power *= 2
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: ({field, prefix}) => {
       field.sides[prefix].fusionElectric = true
-      return newLog()
+      return new Log()
     }
   },
   'Fusion Flare': {
@@ -2598,11 +2570,11 @@ export const Movepool: Movepool = {
       if (field.sides[prefix].fusionElectric) {
         move.power *= 2
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: ({field, prefix}) => {
       field.sides[prefix].fusionFire = true
-      return newLog()
+      return new Log()
     }
   },
   'Gear Grind': {
@@ -2612,7 +2584,7 @@ export const Movepool: Movepool = {
     flavor: 'The user attacks with several gears.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: () => {
-      const log = newLog()
+      const log = new Log()
       log.add('Hit two times')
       return log
     },
@@ -2675,10 +2647,10 @@ export const Movepool: Movepool = {
       if (field.sides[targetPrefix].pledgeFire || field.sides[targetPrefix].pledgeWater) {
         move.power *= 1.7
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: ({targetPrefix, field}) => {
-      const log = newLog()
+      const log = new Log()
       field.sides[targetPrefix].pledgeGrass = true
       log.add(`Blooming flowers scatter across ${targetPrefix} side of the field`)
       if (field.sides[targetPrefix].pledgeFire) {
@@ -2714,7 +2686,7 @@ export const Movepool: Movepool = {
     aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: ({target}) => {
-      const log = newLog()
+      const log = new Log()
       if (target.type1 === 'Flying' || target.type2 === 'Flying') {
         APPLY_TEMP_STATUS(target, {...StatusMap['Grounded']}, `${target.species} landed.`)
       }
@@ -2733,7 +2705,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (input) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(input.caster, input, 'attack', 1))
       log.push(BUFF_STAT(input.caster, input, 'spAttack', 1))
       return log
@@ -2752,9 +2724,9 @@ export const Movepool: Movepool = {
     onBeforeMove: ({target, move}) => {
       if (getCondition(target, 'Raid')) {
         move.failed = true
-        return newLog().add('But it failed...')
+        return new Log().add('But it failed...')
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: ({caster, target}) => {
       const defSum = caster.defense + target.defense
@@ -2763,7 +2735,7 @@ export const Movepool: Movepool = {
       caster.spDefense = spdSum/2
       target.defense = defSum/2
       target.spDefense = spdSum/2
-      const log = newLog()
+      const log = new Log()
       log.add(`${caster.species} and ${target.species} split their Defense and Special Defense stats`)
       return log
     }
@@ -2781,9 +2753,9 @@ export const Movepool: Movepool = {
     onBeforeMove: ({target, move}) => {
       if (getCondition(target, 'Raid')) {
         move.failed = true
-        return newLog().add('But it failed...')
+        return new Log().add('But it failed...')
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: ({caster, target}) => {
       const casterDef = caster.defense
@@ -2792,7 +2764,7 @@ export const Movepool: Movepool = {
       caster.spDefense = target.spDefense
       target.defense = casterDef
       target.spDefense = casterSpd
-      const log = newLog()
+      const log = new Log()
       log.add(`${caster.species} and ${target.species} swapped their Defense and Special Defense stats`)
       return log
     }
@@ -2838,7 +2810,7 @@ export const Movepool: Movepool = {
       // Cannot exceed 3x
       const multiplier = Math.min(target.speed / caster.speed / 1.5, 3)
       move.power *= multiplier
-      return { msg: [] }
+      return new Log()
     },
   },
   Hail: {
@@ -2853,7 +2825,7 @@ export const Movepool: Movepool = {
     aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
-      const log = newLog()
+      const log = new Log()
       field.weather = {...Weathers.Snow}
       log.add('Hail began falling.')
       return log
@@ -2895,7 +2867,7 @@ export const Movepool: Movepool = {
       target.statBuffs.spDefense = 0
       target.statBuffs.speed = 0
 
-      const log = newLog()
+      const log = new Log()
       log.add(`The stat changes of ${caster.species} and ${target.species} were reset`)
       return log
     }
@@ -2967,7 +2939,7 @@ export const Movepool: Movepool = {
       if (target.status?.name) {
         move.power *= 2
       }
-      return newLog()
+      return new Log()
     },
   },
   'Hidden Power': {
@@ -2990,7 +2962,7 @@ export const Movepool: Movepool = {
         ])
       }
       move.type = caster['hiddenPowerType']
-      return { msg: [] }
+      return new Log()
     },
   },
   'High Jump Kick': {
@@ -3007,14 +2979,14 @@ export const Movepool: Movepool = {
       if (Math.random() < 0.1) {
         // 90% accuracy
         move.failed = true
-        const log = newLog()
+        const log = new Log()
         log.add(`${caster.species} used High Jump Kick`)
         log.add(`The attack missed!`)
         log.add(`${caster.species} kept going and crashed!`)
         log.push(logDamage(caster, caster.totalHp / 6))
         return log
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   'Hone Claws': {
@@ -3025,7 +2997,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (inp) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(inp.caster, inp, 'attack', 1))
       log.push(BUFF_STAT(inp.caster, inp, 'speed', 1))
       return log
@@ -3084,7 +3056,7 @@ export const Movepool: Movepool = {
       } else if (field.weather.name === 'Heat Wave') {
         move.accuracy *= 0.5/0.75
       }
-      return {msg: []}
+      return new Log()
     },
     onAfterMove: (inp) => Confuse(inp, 0.3),
   },
@@ -3264,7 +3236,7 @@ export const Movepool: Movepool = {
           targetMove = Array.isArray(target.move) ? target.move : [target.move]
         }
       }
-      return newLog() 
+      return new Log() 
         .add(`${target.species} had moves locked away`)
     }
   },
@@ -3275,7 +3247,7 @@ export const Movepool: Movepool = {
     flavor: 'The target is incinerated. Any berries are made crispy.',
     aoe: 'Single Opponent',
     onAfterMove: ({target}) => {
-      const log = newLog()
+      const log = new Log()
       if (target.heldItem?.name && !target.heldItemTotallyConsumed) {
         if (ITEMS[target.heldItemKey!]!.category === 'berry') {
           target.heldItemConsumed = true
@@ -3309,7 +3281,7 @@ export const Movepool: Movepool = {
     flavor: 'The user burrows roots into the ground, slowly regaining health.',
     aoe: 'Self',
     onAfterMove: ({caster}) => {
-      const log = newLog()
+      const log = new Log()
       log.add(`${caster.species} dug roots into the earth`)
       APPLY_TEMP_STATUS(caster, StatusMap.Ingrained)
       return log
@@ -3382,7 +3354,7 @@ export const Movepool: Movepool = {
           move.type = plateToMove[caster.heldItemKey!]!
         }
       }
-      return newLog()
+      return new Log()
     },
   },
   'Karate Chop': {
@@ -3403,7 +3375,7 @@ export const Movepool: Movepool = {
     flavor: 'The user smacks the item out of the target\'s hand.',
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({target, move}) => {
-      const log = newLog()
+      const log = new Log()
       if (target.heldItem && !target.heldItemConsumed) {
         move.power *= 2
       }
@@ -3462,7 +3434,7 @@ export const Movepool: Movepool = {
         // Lower speed rather than accuracy
         return BUFF_STAT(inp.target, inp, 'speed', -1)
       }
-      return newLog()
+      return new Log()
     }
   },
   'Leech Life': {
@@ -3491,7 +3463,7 @@ export const Movepool: Movepool = {
       if (target.type1 === 'Grass' || target.type2 === 'Grass') {
         move.accuracy = 0
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: ({caster, target}) => {
       const leechStatus = {...StatusMap['Seeded']}
@@ -3525,7 +3497,7 @@ export const Movepool: Movepool = {
     onBeforeMove: noop,
     onAfterMove: ({field, prefix}) => {
       field.sides[prefix].lightscreen = 5
-      const log = newLog()
+      const log = new Log()
       log.add('A screen of light surrounded the Pokémon and its allies')
       return log
     }
@@ -3607,7 +3579,7 @@ export const Movepool: Movepool = {
     aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
-      const log = newLog()
+      const log = new Log()
       if (field.magicRoom) {
         field.magicRoom = 0
       } else {
@@ -3674,9 +3646,7 @@ export const Movepool: Movepool = {
       }
       const mag = randomItem(magnitudes)
       move.power = power[mag]
-      return {
-        msg: [`Magnitude ${mag}!`]
-      }
+      return new Log().add(`Magnitude ${mag}!`)
     },
     onAfterMove: nop,
   },
@@ -3720,14 +3690,14 @@ export const Movepool: Movepool = {
     onAfterMove: (input) => {
       const {caster, move, target} = input
       if (!caster.moves.lastMove) {
-        return { msg: [] }
+        return new Log()
       }
       const hp = caster['metalBurstLastHp'] || caster.totalHp
       const delta = hp - caster.currentHp
       if (delta < 0) {
         // Healed
         move.failed = true
-        return { msg: ['Nothing happened'] }
+        return new Log().add('Nothing happened')
       }
       caster['metalBurstLastHp'] = caster.currentHp
       return applyStaticDamage(target, delta * 1.5, input)
@@ -3781,7 +3751,7 @@ export const Movepool: Movepool = {
     aoe: 'Self', // This will change.
     onBeforeMove: (input) => {
       const {caster, move} = input
-      const log = newLog()
+      const log = new Log()
       const newMove = randomItem(Object.values(Movepool)) as Move<unknown>
       Object.assign(move, newMove)
       log.add(`${caster.species} wagged its fingers`)
@@ -3799,9 +3769,8 @@ export const Movepool: Movepool = {
     onAfterMove: ({caster, target}) => {
       // Caster replaces moveset with target
       caster.movePrimary = target.movePrimary
-      return {
-        msg: [`${caster.species} started mimicking ${target.species}`]
-      }
+      return new Log()
+        .add(`${caster.species} started mimicking ${target.species}`)
     }
   },
   Mist: {
@@ -3815,7 +3784,7 @@ export const Movepool: Movepool = {
     flavor: 'The user covers the entire field in a mist. Stat drops become impossible.',
     aoe: 'Everyone',
     onAfterMove: ({field, prefix}) => {
-      const log = newLog()
+      const log = new Log()
       field.sides[prefix].mist = 5
       log.add('The field was covered in an icy mist')
       return log
@@ -3847,19 +3816,19 @@ export const Movepool: Movepool = {
     onAfterMove: (input) => {
       const {caster, target, move} = input
       if (!caster.moves.lastMove) {
-        return { msg: [] }
+        return new Log()
       }
       const lastMove = Movepool[caster.moves.lastMove]
       if (lastMove.attackKey === 'attack') {
         move.failed = true
-        return { msg: ['Nothing happened'] }
+        return new Log().add('Nothing happened')
       }
       const hp = caster['mirrorCoatLastHp'] || caster.totalHp
       const delta = hp - caster.currentHp
       if (delta < 0) {
         // Healed
         move.failed = true
-        return { msg: ['Nothing happened'] }
+        return new Log().add('Nothing happened')
       }
       caster['mirrorCoatLastHp'] = caster.currentHp
       return applyStaticDamage(target, delta * 2, input)
@@ -3926,7 +3895,7 @@ export const Movepool: Movepool = {
     aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
-      const log = newLog()
+      const log = new Log()
       field.mudSport = 5
       log.add('A layer of mud covered the field.')
       return log
@@ -3939,7 +3908,7 @@ export const Movepool: Movepool = {
     flavor: 'A wave of dirty water crashes into the targets.',
     aoe: 'Nearby Opponents',
     onAfterMove: (inp) => {
-      const log = newLog()
+      const log = new Log()
       if (Math.random() < 0.3) {
         log.push(BUFF_STAT(inp.target, inp, 'speed', -1))
       }
@@ -3970,7 +3939,7 @@ export const Movepool: Movepool = {
     flavor: 'The user attacks with the power of nature. This attack changes based on the terrain.',
     aoe: 'Single Opponent',
     onBeforeMove: (input) => {
-      const log = newLog()
+      const log = new Log()
       const {field, move} = input
       const terrainToMove: {[terrain in TerrainType]: MoveId} = {
         Bay: 'Hydro Pump',
@@ -4024,7 +3993,7 @@ export const Movepool: Movepool = {
         // Lower speed rather than accuracy
         return BUFF_STAT(inp.target, inp, 'speed', -1)
       }
-      return newLog()
+      return new Log()
     }
   },
   'Night Slash': {
@@ -4298,7 +4267,7 @@ export const Movepool: Movepool = {
       if (getCondition(target, 'Raid')) {
         move.failed = true
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: ({caster, target}) => {
       const atkSum = caster.attack + target.attack
@@ -4307,7 +4276,7 @@ export const Movepool: Movepool = {
       caster.attack = spaSum/2
       target.attack = atkSum/2
       target.attack = spaSum/2
-      const log = newLog()
+      const log = new Log()
       log.add(`${caster.species} and ${target.species} split their Attack and Special Attack stats`)
       return log
     }
@@ -4326,7 +4295,7 @@ export const Movepool: Movepool = {
       if (getCondition(target, 'Raid')) {
         move.failed = true
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: ({caster, target}) => {
       const casterAtk = caster.attack
@@ -4335,7 +4304,7 @@ export const Movepool: Movepool = {
       caster.spAttack = target.spAttack
       target.attack = casterAtk
       target.spAttack = casterSpa
-      const log = newLog()
+      const log = new Log()
       log.add(`${caster.species} and ${target.species} swapped their Attack and Special Attack stats`)
       return log
     }
@@ -4354,7 +4323,7 @@ export const Movepool: Movepool = {
       const oldDef = caster.defense
       caster.defense = caster.attack
       caster.attack = oldDef
-      const log = newLog()
+      const log = new Log()
       log.add(`The attack and defense of ${caster.species} swapped`)
       return log
     }
@@ -4398,7 +4367,7 @@ export const Movepool: Movepool = {
         log.add(`${target.species} was healed from the present`);
         return log;
       }
-      return {msg: []};
+      return new Log()
     }
   },
   Protect: {
@@ -4486,7 +4455,7 @@ export const Movepool: Movepool = {
     onBeforeMove: ({move}) => {
       // Make the power modifiable
       move.power = Math.random() * 2
-      return { msg: [] }
+      return new Log()
     },
     onAfterMove: nop
   },
@@ -4529,7 +4498,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (input) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(input.caster, input, 'spAttack', 1))
       log.push(BUFF_STAT(input.caster, input, 'spDefense', 1))
       log.push(BUFF_STAT(input.caster, input, 'speed', 1))
@@ -4582,7 +4551,7 @@ export const Movepool: Movepool = {
     flavor: 'The raid boss raises its attacks sharply.',
     aoe: 'Self',
     onAfterMove: (input) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(input.caster, input, 'attack', 2))
       log.push(BUFF_STAT(input.caster, input, 'spAttack', 2))
       return log
@@ -4599,7 +4568,7 @@ export const Movepool: Movepool = {
     flavor: 'The raid boss raises its defenses sharply.',
     aoe: 'Self',
     onAfterMove: (input) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(input.caster, input, 'defense', 2))
       log.push(BUFF_STAT(input.caster, input, 'spDefense', 2))
       return log
@@ -4617,7 +4586,7 @@ export const Movepool: Movepool = {
     aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
-      const log = newLog()
+      const log = new Log()
       field.weather = {...Weathers.Rain}
       log.add('It started to rain.')
       return log
@@ -4644,7 +4613,7 @@ export const Movepool: Movepool = {
       if (Math.random() < 0.5) {
         return BUFF_STAT(inp.target, inp, 'defense', -1)
       }
-      return newLog()
+      return new Log()
     }
   },
   'Razor Wind': {
@@ -4669,7 +4638,7 @@ export const Movepool: Movepool = {
     onBeforeMove: noop,
     onAfterMove: ({field, prefix}) => {
       field.sides[prefix].reflect = 5
-      const log = newLog()
+      const log = new Log()
       log.add('A reflective screen protects the Pokémon and its allies')
       return log
     }
@@ -4682,7 +4651,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
-      const log = newLog()
+      const log = new Log()
       log.add(`${caster.species} now shares the same types as ${target.species}`)
       caster.type1 = target.type1
       caster.type2 = target.type2
@@ -4708,14 +4677,13 @@ export const Movepool: Movepool = {
     flavor: 'The user attacks with the power of friendship',
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({caster, move}) => {
-      console.log('Caster is to use Return')
       if (caster.heldItem && !caster.heldItemConsumed) {
         if (caster.heldItem.name === 'Pomeg Berry' ||
             caster.heldItem.name === 'Kelpsy Berry') {
           move.power *= 2
         }
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   Reversal: {
@@ -4746,7 +4714,7 @@ export const Movepool: Movepool = {
       } else {
         move.power = 1.75
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: nop,
   },
@@ -4847,7 +4815,7 @@ export const Movepool: Movepool = {
     onBeforeMove: noop,
     onAfterMove: (inp) => {
       // TODO Make this apply to all battlers on the field
-      const log = newLog()
+      const log = new Log()
       if (inp.caster.type1 === 'Grass' || inp.caster.type2 === 'Grass') {
         log.push(BUFF_STAT(inp.caster, inp, 'attack', 1))
         log.push(BUFF_STAT(inp.caster, inp, 'spAttack', 1))
@@ -4880,13 +4848,13 @@ export const Movepool: Movepool = {
     onBeforeMove: ({target}) => {
       target['tmpDefense'] = target.statBuffs.defense
       target.statBuffs.defense = 0
-      return newLog()
+      return new Log()
     },
     onAfterMove: ({target}) => {
       // Yes this might be a problem if the move misses
       // and the value isn't reset.
       target.statBuffs.defense = target['tmpDefense']
-      return newLog()
+      return new Log()
     }
   },
   Safeguard: {
@@ -4901,7 +4869,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
-      const log = newLog()
+      const log = new Log()
       APPLY_TEMP_STATUS(caster, StatusMap.Safeguard)
       log.add(`${caster.species} covered itself in a mystical veil`)
       return log
@@ -4919,7 +4887,7 @@ export const Movepool: Movepool = {
     aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
-      const log = newLog()
+      const log = new Log()
       field.weather = {...Weathers.Sandstorm}
       log.add('Strong sands began blowing.')
       return log
@@ -5054,7 +5022,7 @@ export const Movepool: Movepool = {
       if (Math.random() < 0.4) {
         return BUFF_STAT(inp.target, inp, 'spDefense', -2)
       }
-      return newLog()
+      return new Log()
     }
   },
   'Self-Destruct': {
@@ -5070,9 +5038,7 @@ export const Movepool: Movepool = {
     onAfterMove: ({caster}) => {
       caster.currentHp = 0
       caster.fainted = true
-      return {
-        msg: [`${caster.species} exploded!!`]
-      }
+      return new Log().add(`${caster.species} exploded!!`)
     }
   },
   'Shadow Ball': {
@@ -5118,9 +5084,7 @@ export const Movepool: Movepool = {
         removeCondition(target, 'Protect')
       }
       removeCondition(caster, 'AShadow') // Reset
-      return {
-        msg: [`${caster.species} appeared from the shadows!`]
-      }
+      return new Log().add(`${caster.species} appeared from the shadows!`)
     },
     onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'AShadow'),
   },
@@ -5176,7 +5140,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (input) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(input.caster, input, 'defense', -1))
       log.push(BUFF_STAT(input.caster, input, 'spDefense', -1))
       log.push(BUFF_STAT(input.caster, input, 'attack', 2))
@@ -5192,7 +5156,7 @@ export const Movepool: Movepool = {
     flavor: 'The user grinds their gears in order to boost its attack and speed.',
     aoe: 'Self',
     onAfterMove: (inp) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(inp.caster, inp, 'attack'))
       log.push(BUFF_STAT(inp.caster, inp, 'speed', 2))
       return log
@@ -5335,7 +5299,7 @@ export const Movepool: Movepool = {
         move.accuracy = 0
         move.failed = true
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: (inp) => Sleep(inp, 1)
   },
@@ -5378,7 +5342,7 @@ export const Movepool: Movepool = {
     flavor: 'The user hits the target in the head with a boulder. Those in the air fall to the ground.',
     aoe: 'Single Opponent',
     onBeforeMove: ({target, move}) => {
-      const log = newLog()
+      const log = new Log()
       if (getCondition(target, 'InAir')) {
         log.add(`${target.species} fell out of the air`)
         removeCondition(target, 'InAir')
@@ -5395,7 +5359,7 @@ export const Movepool: Movepool = {
       return log
     },
     onAfterMove: ({target}) => {
-      const log = newLog()
+      const log = new Log()
       if (target.type1 === 'Flying' || target.type2 === 'Flying') {
         APPLY_TEMP_STATUS(target, {...StatusMap['Grounded']}, `${target.species} landed.`)
       }
@@ -5427,16 +5391,14 @@ export const Movepool: Movepool = {
       if (target.status?.name === 'Paralyzed') {
         move.power *= 2
       }
-      return { msg: [] }
+      return new Log()
     },
     onAfterMove: ({target}) => {
       if (target.status?.name === 'Paralyzed') {
         target.status = undefined
-        return {
-          msg: [`${target.species} is no longer paralyzed!`]
-        }
+        return new Log().add(`${target.species} is no longer paralyzed!`)
       }
-      return { msg: [] }
+      return new Log()
     }
   },
   Smog: {
@@ -5479,7 +5441,7 @@ export const Movepool: Movepool = {
       if (caster.status?.name !== 'Asleep') {
         move.failed = true
       }
-      return { msg: [] }
+      return new Log()
     },
   },
   Soak: {
@@ -5490,7 +5452,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onBeforeMove: noop,
     onAfterMove: ({target}) => {
-      const log = newLog()
+      const log = new Log()
       target.type1 = 'Water'
       target.type2 = undefined
       log.add(`${target.species} became a Water-type!`)
@@ -5508,7 +5470,7 @@ export const Movepool: Movepool = {
     flavor: 'The user draws in light and then attacks with energy from the sun.',
     aoe: 'Single Opponent',
     onBeforeMove: ({caster, move, field}) => {
-      const log = newLog()
+      const log = new Log()
       const hasPowerHerb = caster.heldItemKey === 'powerherb' && !caster.heldItemConsumed
       if (field.weather.name !== 'Heat Wave') {
         const charging = getCondition(caster, 'Charging')
@@ -5529,9 +5491,7 @@ export const Movepool: Movepool = {
           field.weather.name === 'Rain') {
         move.power /= 2
       }
-      return {
-        msg: ['The solar light burst forward!']
-      }
+      return new Log().add('The solar light burst forward!')
     },
   },
   'Spacial Rend': {
@@ -5565,7 +5525,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: () => {
-      return { msg: ['Nothing happened'] } 
+      return new Log().add('Nothing happened')
     }
   },
   Spore: {
@@ -5637,7 +5597,7 @@ export const Movepool: Movepool = {
       powerBoost += caster.statBuffs.spDefense * 0.2
       powerBoost += caster.statBuffs.speed * 0.2
       move.power = Math.min(powerBoost, 3)
-      return newLog()
+      return new Log()
     },
   },
   'Storm Throw': {
@@ -5667,7 +5627,7 @@ export const Movepool: Movepool = {
     flavor: 'The user fights with all it can do. It hurts itself too.',
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({caster}) => {
-      const log = newLog()
+      const log = new Log()
       log.add(`${caster.species} has no usable moves.`)
       return log
     },
@@ -5696,7 +5656,7 @@ export const Movepool: Movepool = {
         move.accuracy = 0
         move.failed = true
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: (inp) => Paralyze(inp, 1)
   },
@@ -5719,7 +5679,7 @@ export const Movepool: Movepool = {
     flavor: 'The user creates a placeholder that can take damage.',
     aoe: 'Self',
     onBeforeMove: ({caster, move}) => {
-      const log = newLog()
+      const log = new Log()
       if (caster.currentHp < caster.totalHp / 4) {
         log.add('The user is too weak...')
         move.failed = true
@@ -5727,7 +5687,7 @@ export const Movepool: Movepool = {
       return log
     },
     onAfterMove: ({caster}) => {
-      const log = newLog()
+      const log = new Log()
       log.push(logDamage(caster, caster.totalHp / 4))
       log.push(APPLY_TEMP_STATUS(caster, {...StatusMap['Substituting']},
         `${caster.species} stepped back and put in a substitute.`))
@@ -5746,7 +5706,7 @@ export const Movepool: Movepool = {
     aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
-      const log = newLog()
+      const log = new Log()
       field.weather = {...Weathers['Heat Wave']}
       log.add('The sky grew bright and warm.')
       return log
@@ -5763,7 +5723,7 @@ export const Movepool: Movepool = {
     flavor: 'The user strikes with a ton of force. Their attack and defense drop afterwards.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(inp.caster, inp, 'attack', -1))
       log.push(BUFF_STAT(inp.caster, inp, 'defense', -1))
       return log
@@ -5804,7 +5764,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onBeforeMove: noop,
     onAfterMove: (inp) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(inp.target, inp, 'attack', 2))
       log.push(Confuse(inp, 1))
       return log
@@ -5853,7 +5813,7 @@ export const Movepool: Movepool = {
       target.heldItemConsumed = casterHeldItemConsumed
       APPLY_TEMP_STATUS(caster, StatusMap.Switcherooed)
       APPLY_TEMP_STATUS(target, StatusMap.Switcherooed)
-      const log = newLog()
+      const log = new Log()
       log.add(`${caster.species} swapped items with ${target.species}`)
       return log
     }
@@ -5878,7 +5838,7 @@ export const Movepool: Movepool = {
     flavor: 'If the target and the user share a type, the target is hit by a devastating amount of damage.',
     aoe: 'Single Opponent',
     onBeforeMove: (inp) => {
-      const log = newLog()
+      const log = new Log()
       const casterTypes = [inp.caster.type1, inp.caster.type2].filter(Boolean);
       const targetTypes = [inp.target.type1, inp.target.type2].filter(Boolean);
       if (!casterTypes.some((type) => targetTypes.includes(type))) {
@@ -5908,7 +5868,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({caster, prefix, field}) => {
-      const log = newLog()
+      const log = new Log()
       log.add(`${caster.species} kicked up a tailwind behind them.`)
       field.sides[prefix].tailwind = 5
       return log
@@ -5964,7 +5924,7 @@ export const Movepool: Movepool = {
       if (itemToType[heldItem]) {
         move.type = itemToType[heldItem]
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: nop,
   },
@@ -6021,7 +5981,7 @@ export const Movepool: Movepool = {
       } else if (field.weather.name === 'Heat Wave') {
         move.accuracy /= 0.7/0.5
       }
-      return {msg: []}
+      return new Log()
     },
     onAfterMove: (inp) => Paralyze(inp, 0.3),
   },
@@ -6087,7 +6047,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: noop,
     onAfterMove: (inp) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(inp.target, inp, 'attack', -1))
       log.push(BUFF_STAT(inp.target, inp, 'defense', -1))
       return log
@@ -6104,7 +6064,7 @@ export const Movepool: Movepool = {
     flavor: 'The target is hit by a highly acidic poison. They are not just poisoned by their condition will worsen over time.',
     aoe: 'Single Opponent',
     onBeforeMove: ({caster, target, move}) => {
-      const log = newLog()
+      const log = new Log()
       if (target.type1 === 'Steel' || target.type2 === 'Steel') {
         log.add('It had no effect...')
         move.failed = true
@@ -6119,7 +6079,7 @@ export const Movepool: Movepool = {
       return log
     },
     onAfterMove: (inp) => {
-      const log = newLog()
+      const log = new Log()
       log.push(Poison(inp, 1))
       if (inp.target.status?.name === 'Poison') {
         // If the Poison didn't work, don't toxic
@@ -6180,10 +6140,8 @@ export const Movepool: Movepool = {
         caster.movePrimary = Movepool.Struggle // Use Struggle instead
       }
       caster.moveTMs = target.moveTMs
-      return {
-        msg: [`${caster.species} has transformed ` +
-          `into a copy of ${target.species}!`]
-      }
+      return new Log().add(`${caster.species} has transformed ` +
+          `into a copy of ${target.species}!`)
     }
   },
   'Tri Attack': {
@@ -6197,7 +6155,7 @@ export const Movepool: Movepool = {
     flavor: 'The user attacks with elemental power. The target may be frozen, paralyzed, or even burned.',
     aoe: 'Single Opponent',
     onAfterMove: ({target, field}) => {
-      if (Math.random() >= 0.8) return {msg: []};
+      if (Math.random() >= 0.8) return new Log()
     
       const p = Math.random();
       if (p < 1/3 && field.weather.name !== 'Heat Wave') {
@@ -6220,7 +6178,7 @@ export const Movepool: Movepool = {
     aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
-      const log = newLog()
+      const log = new Log()
       if (field.trickRoom) {
         field.trickRoom = 0
       } else {
@@ -6281,7 +6239,7 @@ export const Movepool: Movepool = {
     flavor: 'The user tackles with a fiery burst of devastating power. Their defenses drop afterwards.',
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(inp.caster, inp, 'defense', -1))
       log.push(BUFF_STAT(inp.caster, inp, 'spDefense', -1))
       log.push(BUFF_STAT(inp.caster, inp, 'speed', -1))
@@ -6295,7 +6253,7 @@ export const Movepool: Movepool = {
     flavor: 'The user spits up an acid that the target does not like. Their attacks drop.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(inp.target, inp, 'attack', -1))
       log.push(BUFF_STAT(inp.target, inp, 'spAttack', -1))
       log.push(BUFF_STAT(inp.target, inp, 'speed', -1))
@@ -6309,7 +6267,7 @@ export const Movepool: Movepool = {
     flavor: 'The user spits up a special poison. The damage doubles if the target is already poisoned.',
     aoe: 'Single Opponent',
     onAfterMove: ({target, move}) => {
-      const log = newLog()
+      const log = new Log()
       if (target.status?.name === 'Poison') {
         move.power *= 2
       }
@@ -6353,16 +6311,14 @@ export const Movepool: Movepool = {
       if (target.status?.name === 'Asleep') {
         move.power *= 2
       }
-      return { msg: [] }
+      return new Log()
     },
     onAfterMove: ({target}) => {
       if (target.status?.name === 'Asleep') {
         target.status = undefined
-        return {
-          msg: [`${target.species} woke up!`]
-        }
+        return new Log().add(`${target.species} woke up!`)
       }
-      return { msg: [] }
+      return new Log()
     }
   },
   Waterfall: {
@@ -6398,10 +6354,10 @@ export const Movepool: Movepool = {
       if (field.sides[targetPrefix].pledgeGrass || field.sides[targetPrefix].pledgeFire) {
         move.power *= 1.7
       }
-      return newLog()
+      return new Log()
     },
     onAfterMove: ({prefix, targetPrefix, field}) => {
-      const log = newLog()
+      const log = new Log()
       field.sides[targetPrefix].pledgeWater = true
       log.add(`Rain drips across ${targetPrefix} side of the field`)
       if (field.sides[targetPrefix].pledgeGrass) {
@@ -6458,7 +6414,7 @@ export const Movepool: Movepool = {
       if (field.weather.name === 'Fog') {
         move.power *= 2 // Double even though type same
       }
-      return {msg: []}
+      return new Log()
     },
     onAfterMove: nop
   },
@@ -6535,7 +6491,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
-      const log = newLog()
+      const log = new Log()
       log.add(`${caster.species} spotted a wishing star`)
       APPLY_TEMP_STATUS(caster, StatusMap.Wishful)
       return log
@@ -6549,7 +6505,7 @@ export const Movepool: Movepool = {
     aoe: 'Everyone',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
-      const log = newLog()
+      const log = new Log()
       if (field.wonderRoom) {
         field.wonderRoom = 0
       } else {
@@ -6583,7 +6539,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: (input) => {
-      const log = newLog()
+      const log = new Log()
       log.push(BUFF_STAT(input.caster, input, 'attack'))
       log.push(BUFF_STAT(input.caster, input, 'spAttack'))
       return log
@@ -6618,7 +6574,7 @@ export const Movepool: Movepool = {
     onBeforeMove: ({target, move}) => {
       // Move power between 0 -> 1.5
       move.power = 1.5 * (target.currentHp / target.totalHp)
-      return newLog()
+      return new Log()
     },
     onAfterMove: nop,
   },
