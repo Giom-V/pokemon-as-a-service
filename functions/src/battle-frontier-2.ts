@@ -421,6 +421,18 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
             return supportMove
       }
     }
+
+    // For Pokemon with recovery moves
+    if (!getCondition(caster, 'Raid') && caster.moveSecondary?.length! > 0 && turnCount === 2 && inTurnCount === 0) {
+      // Do it only on Turn #3
+      // We should probably improve this determination in the future
+      const healingMoves = caster.moveSecondary?.filter(x => x.recovery)
+      if (healingMoves) {
+        return randomItem(healingMoves)
+      }
+    }
+
+    // Raid move logic
     if (getCondition(caster, 'Raid') && caster.moveSecondary?.length! > 0 && !(turnCount % 3) && inTurnCount === 1) {
       console.debug(`${caster.moveSecondary![0].name} - ${caster.species} - OK`)
       // Use once every 3 turns in a second slot
@@ -491,7 +503,11 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
       let bestMove = caster.movePrimary[0]
       let bestMult = 0
       caster.movePrimary.forEach(move => {
-        const {mult} = typeMultiplier(target, move.type)
+        const moveType = (() => {
+          if (move.onGetType) return move.onGetType(caster, field, move)
+          return move.type
+        })()
+        const {mult} = typeMultiplier(target, moveType)
         const multUnderTest = mult *
           ((move.type === 'Fire' && field.weather.name === 'Heat Wave') ? 1.5 : 1) *
           ((move.type === 'Water' && field.weather.name === 'Heat Wave') ? 0.5 : 1) *

@@ -449,7 +449,7 @@ test.skip('Weather activation', t => {
   const field = {...FIELD_BAY}
   field.weather = {...Weathers['Sandstorm']}
 
-  field.weather.onActivation([magikarp, golem])
+  field.weather.onActivation?.([magikarp, golem])
   t.is(golem.spDefense, 1.5, 'Golem did not get a sandstorm boost!')
 })
 
@@ -459,7 +459,7 @@ test('Weather damage', t => {
   const field = {...FIELD_BAY}
   field.weather = {...Weathers['Sandstorm']}
 
-  field.weather.onTurnEnd([magikarp, golem])
+  field.weather.onTurnEnd?.([magikarp, golem])
   t.is(golem.currentHp, golem.totalHp, 'Golem did took sandstorm damage!')
   t.not(magikarp.currentHp, magikarp.totalHp, 'Magikarp did not take sandstorm damage!')
 })
@@ -596,11 +596,12 @@ test('Move - Nature Power', t => {
   move.criticalHit = 0
   move.accuracy = Infinity // Adjust to guarantee hit
 
-  attack({
+  t.log(attack({
     caster: magikarp, casters: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
-  })
+  }))
+  t.is(move.type, 'Water', 'Nature Power did not become Water-type')
   t.not(golem.currentHp, golem.totalHp, 'Hydro Pump did no damage')
 })
 

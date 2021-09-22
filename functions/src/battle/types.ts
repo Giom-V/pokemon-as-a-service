@@ -149,6 +149,11 @@ export interface Move<K> {
    */
   contact?: boolean
   /**
+   * Specifies whether this move will recover health as its primary function.
+   * This field is used for move selection purposes.
+   */
+  recovery?: boolean
+  /**
    * The Pokemon that will be impacted by the use of this move.
    */
   aoe: AreaOfEffect
@@ -156,6 +161,12 @@ export interface Move<K> {
    * User-friendly description of the move.
    */
   flavor: string
+  /**
+   * Logic to run which should just return the type.
+   * This should be implemented in contexts where the move's type may change.
+   * This should be run in the move selection to make it more reliable.
+   */
+  onGetType?: (caster: Pokemon, field: Field, move: Move<MoveId>) => Type
   /**
    * Logic to run before the move is used.
    */

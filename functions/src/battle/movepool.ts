@@ -390,15 +390,6 @@ const applyStaticDamage = (target: Pokemon, damage: number, input: MoveInput) =>
   }
 }
 
-const changeWeather = (field: Field, weather: WeatherType) => {
-  const log = new Log()
-  if (field.weather?.name) {
-    log.push(field.weather.onDeactivation([]))
-  }
-  field.weather = {...Weathers[weather]}
-  log.push(field.weather.onActivation([]))
-}
-
 export const Movepool: Movepool = {
   Acid: {
     name: 'Acid',
@@ -695,7 +686,6 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: ({caster, move}) => {
       const log = new Log()
-      move.type = 'Status'
       if (caster.currentHp <= caster.totalHp / 2) {
         move.failed = true
         log.add(`${caster.species} is too weak`)
@@ -2954,16 +2944,20 @@ export const Movepool: Movepool = {
     type: 'Psychic',
     flavor: 'The user strikes with a mysterious power. Even the type of the move might change!',
     aoe: 'Single Opponent',
-    onBeforeMove: function ({caster, move}) {
-      // Randomly assign a type to the move
-      if (!caster['hiddenPowerType']) {
-        caster['hiddenPowerType'] = randomItem([
+    onGetType: (_, __, move) => {
+      if (!move['hiddenPowerType']) {
+        move['hiddenPowerType'] = randomItem([
           'Bug', 'Normal', 'Fighting', 'Flying', 'Fire', 'Poison', 'Fairy', 'Ghost',
           'Psychic', 'Dark', 'Dragon', 'Steel', 'Water', 'Grass', 'Ice', 'Electric',
           'Ground', 'Rock'
         ])
       }
-      move.type = caster['hiddenPowerType']
+      return move['hiddenPowerType']
+    },
+    onBeforeMove: ({move}) => {
+      // Randomly assign a type to the move
+      // TODO: Is this still necessary here?
+      move.type = move['hiddenPowerType']
       return new Log()
     },
   },
@@ -3331,7 +3325,7 @@ export const Movepool: Movepool = {
     power: 1.2, accuracy: 1, criticalHit: 1,
     flavor: 'The user casts its final judgment on the target. The type of this move may vary.',
     aoe: 'Single Opponent',
-    onBeforeMove: ({caster, move}) => {
+    onGetType: (caster, _, move) => {
       const plateToMove: {[key in ItemId]?: Type} = {
         insectplate: 'Bug',
         dreadplate: 'Dark',
@@ -3356,7 +3350,7 @@ export const Movepool: Movepool = {
           move.type = plateToMove[caster.heldItemKey!]!
         }
       }
-      return new Log()
+      return move.type
     },
   },
   'Karate Chop': {
@@ -3940,6 +3934,25 @@ export const Movepool: Movepool = {
     type: 'Normal',
     flavor: 'The user attacks with the power of nature. This attack changes based on the terrain.',
     aoe: 'Single Opponent',
+    onGetType: (_, field, move) => {
+      const terrainToMove: {[terrain in TerrainType]: MoveId} = {
+        Bay: 'Hydro Pump',
+        Beach: 'Hydro Pump',
+        Mountain: 'Power Gem',
+        Tropical: 'Energy Ball',
+        Rural: 'Energy Ball',
+        Desert: 'Mud Bomb',
+        Grasslands: 'Energy Ball',
+        Gardens: 'Energy Ball',
+        Forest: 'Energy Ball',
+        Urban: 'Tri Attack',
+        Rainforest: 'Energy Ball',
+        Oceanic: 'Hydro Pump',
+      }
+      const updatedMove = {...Movepool[terrainToMove[field.locationTerrain]]}
+      move.type = updatedMove.type
+      return move.type
+    },
     onBeforeMove: (input) => {
       const log = new Log()
       const {field, move} = input
@@ -5915,6 +5928,19 @@ export const Movepool: Movepool = {
     power: 1.4, accuracy: 1, criticalHit: 1,
     flavor: 'The user emits a burst of elemental energy. The type of this move depends.',
     aoe: 'Single Opponent',
+    onGetType: (caster, __, move) => {
+      const heldItem = caster.heldItem?.name!
+      const itemToType: Partial<Record<ItemId, Type>> = {
+        'shockdrive': 'Electric',
+        'burndrive': 'Fire',
+        'chilldrive': 'Ice',
+        'dousedrive': 'Water',
+      }
+      if (itemToType[heldItem]) {
+        move.type = itemToType[heldItem]
+      }
+      return move.type
+    },
     onBeforeMove: ({caster, move}) => {
       const heldItem = caster.heldItem?.name!
       const itemToType: Partial<Record<ItemId, Type>> = {
@@ -6407,6 +6433,13 @@ export const Movepool: Movepool = {
     type: 'Normal',
     flavor: 'The user creates an orb of water vapor and hits the target. The type of this move depends on the weather.',
     aoe: 'Single Opponent',
+    onGetType: (_, field, move) => {
+      const newType = field.weather.weatherBall
+      if (newType !== 'Normal') {
+        move.type = newType
+      }
+      return move.type
+    },
     onBeforeMove: ({move, field}) => {
       const newType = field.weather.weatherBall
       if (newType !== 'Normal') {
