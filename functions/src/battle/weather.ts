@@ -1,6 +1,7 @@
-import { Pokemon, Log, logDamage, Move } from "./types";
+import { Pokemon, Log, logDamage, Move, logHeal } from "./types";
 import { Type } from "../shared/pokemon/types";
 import { WeatherType } from "../shared/locations-list";
+import { typeMultiplier } from "../battle-frontier-2";
 
 const nop = () => { return new Log() }
 
@@ -8,10 +9,10 @@ export interface WeatherEvent {
   name: string
   turnsActive: number
   weatherBall: Type
-  onActivation:   (battlers: Pokemon[]) => Log
-  onDeactivation: (battlers: Pokemon[]) => Log
-  onCasterMove:   (caster: Pokemon, target: Pokemon, move: Move<unknown>) => Log
-  onTurnEnd:      (battlers: Pokemon[]) => Log
+  onActivation?:   (battlers: Pokemon[]) => Log
+  onDeactivation?: (battlers: Pokemon[]) => Log
+  onCasterMove?:   (caster: Pokemon, target: Pokemon, move: Move<unknown>) => Log
+  onTurnEnd?:      (battlers: Pokemon[]) => Log
 }
 
 type WeathersMapType = {[weather in WeatherType]: WeatherEvent}
@@ -21,19 +22,11 @@ export const Weathers: WeathersMapType = {
     name: 'Cloudy',
     turnsActive: 0,
     weatherBall: 'Normal',
-    onActivation: nop,
-    onDeactivation: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
   },
   Sunny: {
     name: 'Sunny',
     turnsActive: 0,
     weatherBall: 'Normal',
-    onActivation: nop,
-    onDeactivation: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
   },
   "Diamond Dust": {
     // Same as hail in battle
@@ -43,8 +36,6 @@ export const Weathers: WeathersMapType = {
     onActivation: () => {
       return new Log().add('It has started to hail')
     },
-    onDeactivation: nop,
-    onCasterMove: nop,
     onTurnEnd: (battlers) => {
       const log = new Log()
       battlers.forEach(battler => {
@@ -66,8 +57,6 @@ export const Weathers: WeathersMapType = {
     onActivation: () => {
       return new Log().add('It has started to hail')
     },
-    onDeactivation: nop,
-    onCasterMove: nop,
     onTurnEnd: (battlers) => {
       const log = new Log()
       battlers.forEach(battler => {
@@ -88,7 +77,6 @@ export const Weathers: WeathersMapType = {
     onActivation: () => {
       return new Log().add('It is bright and sunny')
     },
-    onDeactivation: nop,
     onCasterMove: (_, __, move) => {
       if (move.type === 'Fire') {
         // Boost Fire power by 1.5x
@@ -99,7 +87,6 @@ export const Weathers: WeathersMapType = {
       }
       return nop()
     },
-    onTurnEnd: nop
   },
   Rain: {
     name: 'Rain',
@@ -108,7 +95,6 @@ export const Weathers: WeathersMapType = {
     onActivation: () => {
       return new Log().add('It has started to rain')
     },
-    onDeactivation: nop,
     onCasterMove: (_, __, move) => {
       if (move.type === 'Water') {
         move.power *= 1.5
@@ -117,7 +103,6 @@ export const Weathers: WeathersMapType = {
       }
       return nop()
     },
-    onTurnEnd: nop
   },
   Thunderstorm: {
     name: 'Rain',
@@ -126,7 +111,6 @@ export const Weathers: WeathersMapType = {
     onActivation: () => {
       return new Log().add('It has started to rain')
     },
-    onDeactivation: nop,
     onCasterMove: (_, __, move) => {
       if (move.type === 'Water') {
         move.power *= 1.5
@@ -135,30 +119,11 @@ export const Weathers: WeathersMapType = {
       }
       return nop()
     },
-    onTurnEnd: nop
   },
   Sandstorm: {
     name: 'Sandstorm',
     turnsActive: 0,
     weatherBall: 'Rock',
-    onActivation: (battlers) => {
-      // battlers.forEach(battler => {
-      //   if (battler.type1 === 'Rock' || battler.type2 === 'Rock') {
-      //     // Boost SpDef
-      //     battler.spDefense *= 1.5
-      //   }
-      // })
-      return new Log().add('A sandstorm has started')
-    },
-    onDeactivation: (battlers) => {
-      // battlers.forEach(battler => {
-      //   if (battler.type1 === 'Rock' || battler.type2 === 'Rock') {
-      //     // Debuff
-      //     battler.spDefense /= 1.5
-      //   }
-      // })
-      return new Log()
-    },
     onCasterMove: (_, target, move) => {
       if (target.type1 === 'Rock' || target.type2 === 'Rock') {
         // Boost SpDef by lowering the power of a move
@@ -191,35 +156,20 @@ export const Weathers: WeathersMapType = {
     onActivation: () => {
       return new Log().add('A thick fog has rolled in')
     },
-    onDeactivation: nop,
-    onTurnEnd: nop,
     onCasterMove: (_, __, move) => {
       move.accuracy *= 0.6 // Lower accuracy
       return new Log()
     }
   },
-  // FIXME: Add effect eventually
   Windy: {
     name: 'Windy',
     turnsActive: 0,
     weatherBall: 'Normal',
-    onActivation: nop,
-    onDeactivation: nop,
-    onCasterMove: nop,
-    onTurnEnd: nop,
+    onCasterMove: (_, target, move) => {
+      if (typeMultiplier(target, move.type)) {
+        move.type = 'Status' // Ignore weaknesses
+      }
+      return new Log()
+    }
   },
-}
-
-export interface TerrainEvent {
-  name: string
-  turnsActive: number
-  onActivation:   (caster: Pokemon, target: Pokemon) => Log
-  onDeactivation: (caster: Pokemon, target: Pokemon) => Log
-  onCasterMove:   (caster: Pokemon, target: Pokemon) => Log
-  onTurnEnd:      (battlers: Pokemon[]) => Log
-}
-
-type TerrainsMapType = {[weather in WeatherType]?: TerrainEvent}
-
-export const Terrains: TerrainsMapType = {
 }

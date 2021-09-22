@@ -1535,6 +1535,8 @@ export const Movepool: Movepool = {
       field.sides[targetPrefix].reflect = 0
       field.sides[targetPrefix].mist = 0
 
+      field.terrain = undefined
+
       if (getCondition(target, 'Safeguard')) {
         // Doesn't hit all targets. This is a known issue.
         removeCondition(target, 'Safeguard')

@@ -131,7 +131,7 @@ export function attack(params: AttackParams): Log {
     log.push(targetItem.onTargetMove?.(caster, target, move, target.heldItemConsumed))
   }
   if (field.weather) {
-    log.push(field.weather.onCasterMove(caster, target, move))
+    log.push(field.weather.onCasterMove?.(caster, target, move))
   }
   if (caster.status) {
     caster.status.turnsActive++
@@ -675,7 +675,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
 
   // Turn ends
   if (field.weather) {
-    log.push(field.weather.onTurnEnd(battlers))
+    log.push(field.weather.onTurnEnd?.(battlers))
   }
 
   // Apply Grass & Fire Pledge
@@ -845,7 +845,7 @@ export function execute(
     locationTerrain: location.terrain
   }
 
-  log.push!(weather.onActivation([...players, ...opponents]))
+  log.push!(weather.onActivation?.([...players, ...opponents]))
 
   for (const pkmn of players) {
     if (pkmn.ability) {
