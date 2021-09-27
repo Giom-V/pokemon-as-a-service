@@ -21,6 +21,7 @@ const user: Users.Doc = {
   },
   strikes: 0,
   moveTutors: 0,
+  eggsLaid: 0,
 }
 
 test('User wealth general', t => {

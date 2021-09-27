@@ -26,6 +26,7 @@ const defaultValues: Users.Doc = {
   lastPokeball: 0,
   ldap: 'nobody',
   moveTutors: 0,
+  eggsLaid: 0,
 }
 
 test('Gatekeeping Sinnoh', t => {

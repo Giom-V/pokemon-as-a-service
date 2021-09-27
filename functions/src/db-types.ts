@@ -66,6 +66,10 @@ export namespace Users {
      */
     lastDayCareDate?: number
     /**
+     * Count of the number of eggs created from daycare, public or private.
+     */
+    eggsLaid: number
+    /**
      * The location ID the player is currently at.
      */
     location: string

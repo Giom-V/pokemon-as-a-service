@@ -151,6 +151,8 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   }
   const {species, isPrivate} = data
   let {heldItem} = data
+  if (typeof heldItem === 'string') heldItem = [heldItem]
+
   let speciesId: P.BadgeId
   if (!species) {
     throw new functions.https.HttpsError('invalid-argument',
@@ -180,28 +182,34 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
           `You've been playing too much. Try again later: ${minutes} minutes difference.`)
       }
     }
+
+    if (species) {
+      try {
+        hasPokemon(user, species)
+      } catch (e) {
+        throw new functions.https.HttpsError('not-found', e)
+      }
+    }
+
+    if (typeof heldItem === 'string') heldItem = [heldItem]
+    if (heldItem) {
+      heldItem.forEach(item => {
+        if (!hasItem(user as Users.Doc, item)) {
+          throw new functions.https.HttpsError('not-found', `You do not have that item ${item}.`)
+        }
+      })
+    }
+
     transaction.update(userRef, {lastDayCareDate: Date.now()})
     return userDoc.data() as Users.Doc
   })
 
   let {hiddenItemsFound} = user
   if (species) {
-    try {
-      hasPokemon(user, species)
-    } catch (e) {
-      throw new functions.https.HttpsError('not-found', e)
-    }
     speciesId = species[0] // Compat
   }
 
-  if (typeof heldItem === 'string') heldItem = [heldItem]
-  if (heldItem) {
-    heldItem.forEach(item => {
-      if (!hasItem(user as Users.Doc, item)) {
-        throw new functions.https.HttpsError('not-found', `You do not have that item ${item}.`)
-      }
-    })
-  } else {
+  if (!heldItem) {
     heldItem = ['oran', 'oran'] // I dunno let's just hardcode it
   }
   // Force cast
@@ -559,7 +567,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       eggs.push(egg)
     }
 
-    transaction.update(userRef, { eggs, items })
+    transaction.update(userRef, { eggs, items, eggsLaid: FieldValue.increment(1) })
     return egg
   })
 
