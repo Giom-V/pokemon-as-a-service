@@ -1312,7 +1312,8 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Energy Ball'],
-      ['Light Screen', 'Reflect']
+      ['Light Screen', 'Reflect'],
+      ['Signal Beam', 'Magic Room'],
     ]
   },
   'potw-440': {
@@ -1469,6 +1470,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Bite'],
       ['Body Slam', 'Belly Drum'],
+      ['Outrage', 'Skull Bash', 'Yawn'],
     ],
   },
   'potw-447': {
@@ -1849,6 +1851,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Power Whip'],
       ['Wring Out', 'Knock Off', 'Screech'],
+      ['Zen Headbutt', 'Refresh'],
     ],
   },
   'potw-464': {
@@ -1919,6 +1922,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Ice Punch'],
       ['Iron Tail', 'Rain Dance'],
+      ['Signal Beam', 'Electro Ball', 'Magnet Rise'],
     ],
   },
   'potw-467': {
@@ -1941,6 +1945,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Thunder Punch'],
       ['Solar Beam', 'Sunny Day'],
+      ['Heat Wave', 'Focus Blast', 'Barrier'],
     ],
   },
   'potw-468': {
@@ -2009,6 +2014,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Dig'],
       ['X-Scissor', 'Charm'],
+      ['Seed Bomb', 'Iron Tail', 'Heal Bell']
     ]
   },
   'potw-471': {
@@ -2030,6 +2036,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Water Pulse'],
       ['Iron Tail', 'Charm'],
+      ['Signal Beam', 'Heal Bell'],
     ],
   },
   'potw-472': {
