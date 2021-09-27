@@ -60,48 +60,59 @@ type FertilizerEncounters = {
 const feritilizerPokemon: FertilizerEncounters = {
   oran: [],
   miracleseed: [P.Bulbasaur], // For testing purposes
+  // Attracts DPPt Grass-type Pokemon and others
   growthmulch: [
     P.Starly, P.Kricketot, P.Roselia, Pokemon(P.Burmy, {form: 'plant'}), P.Wurmple,
     P.Combee, P.Pachirisu, P.Cherubi, P.Tangela,
   ],
+  // Attracts DPPt Water-type Pokemon
   dampmulch: [
     P.Psyduck, P.Buizel, P.Goldeen, P.Barboach, P.Wooper, P.Wingull, P.Marill,
     P.Remoraid, P.Tentacool, P.Mantyke,
   ],
+  // Attracts DPPt Rock-type Pokemon
   stablemulch: [
     P.Geodude, P.Onix, P.Machop, P.Bonsly, P.Nosepass, P.Rhyhorn,
   ],
+  // Attracts DPPt Poison-type Pokemon
   gooeymulch: [
     P.Roselia, P.Cascoon, P.Stunky, P.Weedle, P.Venonat,
   ],
+  // Attracts XY Fairy-type Pokemon
   amazemulch: [
     P.Marill, P.Ralts, /*P.Flabebe,*/ /*P.Spritzee,*/ /*P.Swirlix,*/
     P.Mawile, P.Snubbull, P.Mr_Mime, /*P.Carbink,*/ /*P.Klefki,*/
     P.Jigglypuff,
   ],
+  // https://serebii.net/xy/berryfields.shtml
   boostmulch: [
     P.Ledyba, P.Volbeat, P.Illumise, P.Combee, Pokemon(P.Burmy, {form: 'plant'}),
     /*P.Spewpa,*/
   ],
+  // Attracts XY Steel-type Pokemon
   richmulch: [
-    P.Mawile, /*P.Durant,*/ P.Aron, P.Magnemite, /*P.Pawniard,*/ /*P.Ferroseed,*/
+    P.Mawile, P.Durant, P.Aron, P.Magnemite, P.Pawniard, P.Ferroseed,
     /* P.Honedge,*/
   ],
+  // Attracts XY Psychic-type Pokemon
   surprisemulch: [
     P.Meditite, /*P.Espurr,*/ P.Abra, P.Ralts, P.Spoink, /*P.Inkay,*/
-    P.Solrock, P.Lunatone, P.Woobat, P.Sigilyph, /*P.Solosis,*/
+    P.Solrock, P.Lunatone, P.Woobat, P.Sigilyph, P.Solosis,
     P.Gothita, P.Wobbuffet, P.Slowpoke, P.Exeggcute, P.Jynx,
   ],
+  // https://serebii.net/platinum/honeytrees.shtml
   honey: [
     P.Wurmple, P.Combee, P.Aipom, Pokemon(P.Burmy, {form: 'plant'}), P.Cherubi,
     P.Heracross, P.Munchlax,
   ],
+  // https://serebii.net/heartgoldsoulsilver/headbutt.shtml
   apricorncompost: [
     P.Caterpie, P.Metapod, P.Weedle, P.Kakuna, P.Spearow, P.Venonat,
     P.Exeggcute, P.Hoothoot, P.Ledyba, P.Spinarak, P.Aipom, P.Pineco,
     P.Wurmple, P.Seedot, P.Taillow, P.Shroomish, P.Slakoth, P.Starly,
     Pokemon(P.Burmy, {form: 'plant'}), P.Combee, P.Cherubi,
   ],
+  // https://serebii.net/blackwhite/dreamworldattacks.shtml
   featheredmulch: [
     P.Pidgey, P.Rattata, P.Spearow, P.Vulpix, P.Zubat, P.Oddish, P.Meowth,
     P.Psyduck, P.Mankey, P.Growlithe , P.Poliwag, P.Abra, P.Bellsprout,
@@ -110,27 +121,31 @@ const feritilizerPokemon: FertilizerEncounters = {
     P.Rhyhorn, P.Tangela, P.Kangaskhan, P.Horsea, P.Goldeen, P.Staryu,
     P.Mr_Mime, P.Scyther, P.Tauros, P.Magikarp, P.Eevee, P.Dratini,
   ],
+  // https://serebii.net/omegarubyalphasapphire/dexnav.shtml
   classicmulch: [
-    P.Lillipup, P.Sewaddle, /*P.Zorua,*/ P.Tympole, P.Gothita,
+    P.Lillipup, P.Sewaddle, P.Zorua, P.Tympole, P.Gothita,
     Pokemon(P.Shellos, {form: 'eastsea'}), Pokemon(P.Shellos, {form: 'westsea'}),
-    P.Chatot, P.Pidove, P.Krabby, /*P.Frillish,*/
-    /*P.Skrelp,*/ /*P.Clawitzer,*/ P.Trubbish, P.Gible, /*P.Sandile,*/
-    P.Dwebble, P.Ponyta, P.Tyrogue, /*P.Throh,*/ /*P.Sawk,*/ P.Scraggy,
-    /*P.Bouffalant,*/ /*P.Klefki,*/ P.Misdreavus, P.Skorupi, P.Clefairy,
-    P.Eevee, /*P.Joltik,*/ P.Rattata, P.Seel, /*P.Deerling,*/ P.Aipom, P.Shinx,
-    P.Drowzee, /*P.Beeheeyem,*/ /*P.Alomomola,*/ P.Finneon,
+    P.Chatot, P.Pidove, P.Krabby, P.Frillish,
+    /*P.Skrelp,*/ /*P.Clawitzer,*/ P.Trubbish, P.Gible, P.Sandile,
+    P.Dwebble, P.Ponyta, P.Tyrogue, P.Throh, P.Sawk, P.Scraggy,
+    P.Bouffalant, /*P.Klefki,*/ P.Misdreavus, P.Skorupi, P.Clefairy,
+    P.Eevee, P.Joltik, P.Rattata, P.Seel, /*P.Deerling,*/ P.Aipom, P.Shinx,
+    P.Drowzee, P.Beheeyem, P.Alomomola, P.Finneon,
   ],
+  // https://serebii.net/xd/pokespot.shtml
   pokesnack: [
     P.Sandshrew, P.Gligar, P.Trapinch, P.Hoppip, P.Phanpy, P.Surskit,
     P.Zubat, P.Aron, P.Wooper, P.Munchlax,
   ],
+  // https://serebii.net/swordshield/berrytrees.shtml
   berrymulch: [
     /*P.Skowvet,*/ P.Cherubi, /*P.Greedent,*/ /*P.Applin,*/ P.Emolga,
   ],
+  // https://serebii.net/sunmoon/pokepelago.shtml
   pokebeans: [
     P.Spearow, P.Zubat, P.Poliwag, P.Magnemite, P.Shellder, P.Gastly,
     P.Staryu, P.Scyther, P.Pinsir, P.Murkrow, P.Skarmory, P.Wingull,
-    P.Beldum, P.Drifloon, P.Emolga, P.Rufflet, /*P.Vullaby,*/
+    P.Beldum, P.Drifloon, P.Emolga, P.Rufflet, P.Vullaby,
     /*P.Fletchling,*/ /*P.Carbink,*/ /*P.Klefki,*/ /*P.Phantump,*/ /*P.Pikipek,*/
     /*P.Pyukumuku,*/
   ]
