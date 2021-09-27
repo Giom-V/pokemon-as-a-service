@@ -1594,6 +1594,14 @@ const ITEMS_TMS: ItemList = {
   [TX('tm', 'Rock Blast')]: genTm(60, 'Rock Blast', {
     buy: 0, sell: 15,
   }),
+  // [TX('tm', 'Infestation')]: genTm(61, 'Infestation', {}),
+  [TX('tm', 'Head Smash')]: genTm(61, 'Head Smash', {}),
+  // [TX('tm', 'Power-Up Punch')]: genTm(61, 'Power-Up Punch', {}),
+  [TX('tm', 'Petal Blizzard')]: genTm(61, 'Petal Blizzard', {}),
+  // [TX('tm', 'Parabolic Charge')]: genTm(61, 'Parabolic Charge', {}),
+  [TX('tm', 'Play Rough')]: genTm(66, 'Play Rough', {}),
+  [TX('tm', 'Psyshock')]: genTm(67, 'Psyshock', {}),
+  [TX('tm', 'Glaciate')]: genTm(68, 'Glaciate', {}),
   [TX('tm', 'Spark')]: genTm(69, 'Spark', {
     buy: 0, sell: 15,
   }),
@@ -1899,10 +1907,16 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Imprison')]: genTr(79, 'Imprison', {
     buy: 0, sell: 5,
   }),
-  /*[TX('tr', 'Confide')]: genTr(79, 'Confide', {
+  [TX('tr', 'Confide')]: genTr(84, 'Confide', {
     buy: 0, sell: 5,
   }),
-  [TX('tr', 'Electric Terrain')]: genTr(79, 'Electric Terrain', {
+  [TX('tr', 'Venom Drench')]: genTr(85, 'Venom Drench', {
+    buy: 0, sell: 5,
+  }),
+  // [TX('tr', 'Sweet Scent')]: genTr(86, 'Sweet Scent', {
+  //   buy: 0, sell: 5,
+  // }),
+  /*[TX('tr', 'Electric Terrain')]: genTr(79, 'Electric Terrain', {
     buy: 0, sell: 5,
   }),
   [TX('tr', 'Grassy Terrain')]: genTr(79, 'Grassy Terrain', {
@@ -2000,6 +2014,16 @@ const ITEMS_KEY: ItemList = {
   zygardecell: {
     label: 'Zygarde Cell', category: 'key',
     description: 'A box that holds strange lifeforms.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  ovalcharm: {
+    label: 'Oval Charm', category: 'key',
+    description: 'A charm that grants you special permissions in the day care.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  rotoencounter: {
+    label: 'Swarms Charm', category: 'key',
+    description: 'An upgrade to the Pokédex that lets you find swarms of Pokémon.',
     battle: false, daycare: false, buy: 0, sell: 0,
   },
 }

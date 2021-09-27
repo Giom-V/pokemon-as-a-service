@@ -3,7 +3,6 @@ import * as P from './type-pokemon'
 import { LegendaryQuest } from "./legendary-quests"
 import * as L from "./legendary-quests"
 import { BadgeId } from "./pokemon/types"
-import { quest } from "./sprites"
 import { regions } from "./pokedex"
 import { ItemId } from "./type-item"
 
@@ -13,6 +12,8 @@ export const SQUIRTBOTTLE = 's233iymSHWm4HxT3Q2M4'
 export const POKEDOLL = '36NAlRfdNYXVi0Nh2Xvz'
 export const DEVONSCOPE = 'anOUNkH5HIfmTJJW0gbU'
 export const MAGNETTRAIN_PASS = 'C4Nkyuy7Dsdpoutsv3K9'
+export const SWARMS_UNLOCK = 'SWARM'
+export const OVALCHARM = 'OVALCHARM'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
@@ -101,7 +102,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   hint: ['A little girl has put up a poster for a missing doll near the train station.'],
   quest: L.Pokedoll,
 }, {
-  docId: MAGNETTRAIN_PASS,
+  docId: POKEDOLL,
   badge: 'potw-item-pass',
   title: 'Magnet Train Pass',
   hint: ['Someone will have to give you the Magnet Train Pass.'],
@@ -112,7 +113,22 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_GSC,
   hint: ['Can you identify the invisible force blocking your path?'],
   quest: L.Devonscope,
-}]
+}, /*{
+  docId: SWARMS_UNLOCK,
+  badge: 'rotoencounter',
+  title: 'Breakout! Wild swarms are everywhere!',
+  gate: CATCH_CHARM_RSE,
+  hint: ['Professors around the world are seeing bunches of wild Pokémon. Can you help research what is going on?'],
+  quest: L.Swarms,
+  // item: 'rotoencounter',
+}, {
+  docId: OVALCHARM,
+  badge: 'ovalcharm',
+  title: 'Pokémon Breeder - Master',
+  gate: CATCH_CHARM_GSC,
+  hint: ['Are you a master of breeding Pokémon? Only the best can unlock this achievement.']
+  // item: 'ovalcharm',
+}*/]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   docId: L.MEWTWO,

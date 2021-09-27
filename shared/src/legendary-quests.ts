@@ -191,6 +191,32 @@ export const Devonscope: LegendaryQuest = {
   },]
 }
 
+export const Swarms: LegendaryQuest = {
+  hints: [{
+    completed: requirePokemon([P.Bulbasaur, P.Charmander, P.Squirtle]),
+    msg: 'Professor Oak reports swarms in Kanto.'
+  }, {
+    completed: requirePokemon([P.Chikorita, P.Cyndaquil, P.Totodile]),
+    msg: 'Professor Elm reports swarms in Johto.'
+  }, {
+    completed: requirePokemon([P.Treecko, P.Torchic, P.Mudkip]),
+    msg: 'Professor Birch reports swarms in Hoenn.'
+  }, {
+    completed: requirePokemon([P.Turtwig, P.Chimchar, P.Piplup]),
+    msg: 'Professor Rowan reports swarms in Sinnoh.'
+  },/* {
+    completed: requireItem('tr-Sweet Scent'),
+    msg: 'A lot of Pokémon will be attracted to something that has a sweet scent.',
+  }*/]
+}
+
+export const Ovalcharm: LegendaryQuest = {
+  hints: [{
+    completed: (r) => false,
+    msg: 'Collect over 50 eggs from the Day Care.'
+  }]
+}
+
 export const Mewtwo: LegendaryQuest = {
   hints: [{
     completed: (r) => r.userJoinedDate <= oneWeekAgo,

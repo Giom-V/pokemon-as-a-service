@@ -328,10 +328,12 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Litwick, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
 
   // Swarms
-  const swarmPokemon = Swarms[location?.region || 'North America']
-  // ~9-10% chance of a Swarm Pokemon.
-  // (Keeping in mind that list + list/11 does increase the list size)
-  list.push(...addIf(swarmPokemon, {count: Math.floor(list.length / 11)}, p))
+  // if (user.hiddenItemsFound.includes(SWARMS_UNLOCK)) {
+    const swarmPokemon = Swarms[location?.region || 'North America']
+    // ~9-10% chance of a Swarm Pokemon.
+    // (Keeping in mind that list + list/11 does increase the list size)
+    list.push(...addIf(swarmPokemon, {count: Math.floor(list.length / 11)}, p))
+  // }
 
   return {
     shinyMultipler: 1,
