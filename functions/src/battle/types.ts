@@ -3,6 +3,7 @@ import { WeatherEvent } from "./weather"
 import { TerrainType } from "../shared/locations-list"
 import { getCondition } from "./movepool"
 import { MoveId } from "../shared/type-move"
+import { TerrainEvent } from "./terrain"
 
 export interface Pokemon extends PokemonDoc {
   badge: string
@@ -25,15 +26,7 @@ export interface Pokemon extends PokemonDoc {
   moves: {
     lastMove: string
   }
-  statBuffs: {
-    attack: number
-    defense: number
-    spAttack: number
-    spDefense: number
-    speed: number
-    accuracy: number
-    evasiveness: number
-  }
+  statBuffs: Record<Stat, number>
 }
 
 export const statBuff = (counter: number) => {
@@ -54,7 +47,7 @@ export const statBuff = (counter: number) => {
   }[counter] || 1
 }
 
-export type Stat = 'attack' | 'defense' | 'spAttack' | 'spDefense' | 'speed'
+export type Stat = 'attack' | 'defense' | 'spAttack' | 'spDefense' | 'speed' | 'evasiveness' | 'accuracy'
 
 export interface MoveInput {
   /**
@@ -272,7 +265,9 @@ export type TStatus =
   'ProtectWide' |
   'Enduring' |
   'Substituting' |
-  'Lucky'
+  'Lucky' |
+  'Taunted' |
+  'Minimized'
 
 /**
  * Represents a status effect or condition in battle.
@@ -399,7 +394,7 @@ export interface Field {
   /**
    * For 'Terrain' moves. Not implemented.
    */
-  terrain?: never
+  terrain?: TerrainEvent
   /**
    * The current type for Nature Power.
    */
@@ -473,12 +468,13 @@ export class Log implements ILog {
  * current number of hit points, it will hit 0.
  * @param target Pokemon being damaged
  * @param damage Number of hitpoints to remove
+ * @param force Deal damage even while protected (weather, for example)
  * @returns A log with the damage removed.
  */
-export const logDamage = (target: Pokemon, damage: number) => {
+export const logDamage = (target: Pokemon, damage: number, force?: boolean) => {
   const log = new Log()
   if (target.fainted) return log // Don't beat a dead horse
-  if (getCondition(target, 'Protect')) return log // Can't deal damage while protected
+  if (getCondition(target, 'Protect') && !force) return log // Can't deal damage while protected
   const hpCurrent = Math.floor(target.currentHp)
   target.currentHp = Math.min(Math.max(Math.floor(target.currentHp - damage), 0), target.totalHp)
   log.add(`${target.species}: ${hpCurrent} -> ${target.currentHp}`)

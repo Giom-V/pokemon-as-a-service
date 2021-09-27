@@ -658,10 +658,30 @@ test('Move - Howl', t => {
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
-  // Golem is only non-caster ally
   const statBuffSum = Object.values(magikarp.statBuffs)
     .reduce((p, c) => p + c)
   t.is(statBuffSum, 1)
+})
+
+test('Move - Techno Blast', t => {
+  // Test move type changing with onGetType
+  const magikarp = {...MAGIKARP}
+  magikarp.heldItem = {...Inventory.dousedrive!}
+  magikarp.heldItemKey = 'dousedrive'
+  const golem = {...GOLEM}
+  magikarp.statBuffs = {
+    attack: 0, defense: 0,
+    spAttack: 0, spDefense: 0,
+    speed: 0, accuracy: 0, evasiveness: 0,
+  }
+  const move = {...Movepool['Techno Blast']}
+
+  const log = attack({
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem],
+    move, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.true(log.msg.includes(`It's super effective!`))
 })
 
 test('Aoe - Self', t => {

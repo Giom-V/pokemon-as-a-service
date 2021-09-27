@@ -1,10 +1,10 @@
-import { Pokemon, Move, logDamage, Status, Stat, Log, Field, logHeal, TStatus, MoveInput } from "./types"
+import { Pokemon, Move, logDamage, Status, Stat, Log, logHeal, TStatus, MoveInput } from "./types"
 import { StatusMap } from "./status"
 import * as Pkmn from '../shared/pokemon'
 import { randomItem } from "../utils"
 import { MoveId } from "../shared/type-move"
 import { Weathers } from "./weather"
-import { TerrainType, WeatherType } from "../shared/locations-list"
+import { TerrainType, } from "../shared/locations-list"
 import { Type } from "../shared/pokemon/types"
 import { ITEMS } from "../shared/items-list"
 import { ItemId } from "../shared/type-item"
@@ -582,6 +582,21 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     contact: true,
   },
+  Aromatherapy: {
+    name: 'Aromatherapy', type: 'Grass', aoe: 'All Allies',
+    attackKey: 'attack', defenseKey: 'defense', recovery: true,
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    flavor: `A strong floral aroma wafts through the user's allies, healing their status conditions.`,
+    onAfterMove: ({target}) => {
+      const log = new Log()
+      if (target.status) {
+        log.add(`${target.species} is no longer ${target.status.name}`)
+        target.status = undefined
+        removeCondition(target, 'PoisonBad')
+      }
+      return log
+    }
+  },
   Astonish: {
     name: 'Astonish',
     accuracy: 1,
@@ -771,7 +786,7 @@ export const Movepool: Movepool = {
     attackKey: 'spAttack',
     defenseKey: 'spDefense',
     criticalHit: 1,
-    power: 2.3,
+    power: 1.7,
     type: 'Fire',
     flavor: 'The user razes the target. It cannot move next turn.',
     aoe: 'Single Opponent',
@@ -1541,6 +1556,21 @@ export const Movepool: Movepool = {
       return log
     }
   },
+  Detect: {
+    name: 'Detect',
+    accuracy: Infinity,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 0,
+    power: 0,
+    type: 'Normal',
+    priority: 4,
+    flavor: 'The user watches cautiously, blocking attacks against it.',
+    aoe: 'Self',
+    onBeforeMove: noop,
+    onAfterMove: ({caster}) => APPLY_TEMP_STATUS(caster, StatusMap.Protect,
+        `${caster.species} shielded itself!`)
+  },
   'Dig': {
     name: 'Dig',
     accuracy: 1,
@@ -1661,6 +1691,15 @@ export const Movepool: Movepool = {
       const log = new Log()
       log.add('Hit two times')
       return log
+    }
+  },
+  'Double Team': {
+    name: 'Double Team', type: 'Normal', aoe: 'Self',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    attackKey: 'attack', defenseKey: 'defense',
+    flavor: 'The user moves fast. Wicked fast. It boosts its evasiveness.',
+    onAfterMove: (inp) => {
+      return BUFF_STAT(inp.target, inp, 'evasiveness', 1)
     }
   },
   'Draco Meteor': {
@@ -2011,7 +2050,7 @@ export const Movepool: Movepool = {
   Endure: {
     name: 'Endure', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
-    criticalHit: 0, power: 0, accuracy: Infinity,
+    criticalHit: 0, power: 0, accuracy: Infinity, priority: 4,
     aoe: 'Self',
     flavor: 'The user braces for impact and survives the next attack.',
     onBeforeMove: noop,
@@ -2352,6 +2391,13 @@ export const Movepool: Movepool = {
       log.push(RECOIL(input, 3))
       return log
     }
+  },
+  Flash: {
+    name: 'Flash', type: 'Normal', aoe: 'Single Opponent',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: 1,
+    flavor: `The user creates a burst of light, dropping the target's accuracy.`,
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'accuracy', -1)
   },
   'Flash Cannon': {
     name: 'Flash Cannon',
@@ -2884,6 +2930,21 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => RECOIL(inp, 2),
   },
+  'Heal Bell': {
+    name: 'Heal Bell', type: 'Normal', aoe: 'All Allies',
+    attackKey: 'attack', defenseKey: 'defense', recovery: true,
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    flavor: `A pleasant bell chime rings through the user's allies, healing their status conditions.`,
+    onAfterMove: ({target}) => {
+      const log = new Log()
+      if (target.status) {
+        log.add(`${target.species} is no longer ${target.status.name}`)
+        target.status = undefined
+        removeCondition(target, 'PoisonBad')
+      }
+      return log
+    }
+  },
   'Heal Order': {
     name: 'Heal Order',
     accuracy: Infinity,
@@ -2900,6 +2961,14 @@ export const Movepool: Movepool = {
       log.add(`${caster.species} healed itself`)
       return log
     }
+  },
+  'Heal Pulse': {
+    name: 'Heal Pulse', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    aoe: 'Single Ally', recovery: true,
+    flavor: 'The user emits a burst of healing energy at the target.',
+    onAfterMove: ({target}) => logHeal(target, target.totalHp/2)
   },
   'Heart Stamp': {
     name: 'Heart Stamp', type: 'Psychic',
@@ -3756,6 +3825,14 @@ export const Movepool: Movepool = {
     },
     onAfterMove: nop,
   },
+  'Milk Drink': {
+    name: 'Milk Drink', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    aoe: 'Self', recovery: true,
+    flavor: 'The user produces a sweet dairy drink, healing itself.',
+    onAfterMove: ({caster}) => logHeal(caster, caster.totalHp/2)
+  },
   Mimic: {
     name: 'Mimic', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
@@ -3767,6 +3844,17 @@ export const Movepool: Movepool = {
       caster.movePrimary = target.movePrimary
       return new Log()
         .add(`${caster.species} started mimicking ${target.species}`)
+    }
+  },
+  Minimize: {
+    name: 'Minimize', type: 'Normal', aoe: 'Self',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    flavor: 'The user shrinks itself, making it more nimble and evasive.',
+    onAfterMove: (inp) => {
+      BUFF_STAT(inp.caster, inp, 'evasiveness', 2)
+      APPLY_TEMP_STATUS(inp.caster, StatusMap['Minimized'])
+      return new Log()
     }
   },
   Mist: {
@@ -3854,6 +3942,48 @@ export const Movepool: Movepool = {
     flavor: 'The user harnesses lunar power in this attack. The target\'s special defense might drop.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => SpdNerf(inp.target, inp, 0.25),
+  },
+  Moonlight: {
+    name: 'Moonlight', type: 'Fairy', aoe: 'Self', recovery: true,
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    flavor: `The user repairs damage with moonlight. The amount healed depends on the sun's strength.`,
+    onAfterMove: (inp) => {
+      // This move recovers its HP depending upon the weather.
+      // If no weather is in effect, it heals the user by 50% of their maximum
+      // Hit Points. If Sunny Day is in effect, this move heals the user by 66.66%
+      // of its maximum Hit Points and if Rain Dance, Hail or Sandstorm is in
+      // effect, this move heals the user by 25% of their maximum Hit Points.
+      const {field, caster} = inp
+      if (field.weather.name === 'Heat Wave') {
+        return logHeal(caster, caster.totalHp * 0.67)
+      }
+      if (field.weather.name === 'Hail' || field.weather.name === 'Rain' || field.weather.name === 'Sandstorm') {
+        return logHeal(caster, caster.totalHp / 4)
+      }
+      return logHeal(caster, caster.totalHp / 2)
+    }
+  },
+  'Morning Sun': {
+    name: 'Morning Sun', type: 'Normal', aoe: 'Self', recovery: true,
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    flavor: `The user repairs damage with sunlight. The amount healed depends on the sun's strength.`,
+    onAfterMove: (inp) => {
+      // This move recovers its HP depending upon the weather.
+      // If no weather is in effect, it heals the user by 50% of their maximum
+      // Hit Points. If Sunny Day is in effect, this move heals the user by 66.66%
+      // of its maximum Hit Points and if Rain Dance, Hail or Sandstorm is in
+      // effect, this move heals the user by 25% of their maximum Hit Points.
+      const {field, caster} = inp
+      if (field.weather.name === 'Heat Wave') {
+        return logHeal(caster, caster.totalHp * 0.67)
+      }
+      if (field.weather.name === 'Hail' || field.weather.name === 'Rain' || field.weather.name === 'Sandstorm') {
+        return logHeal(caster, caster.totalHp / 4)
+      }
+      return logHeal(caster, caster.totalHp / 2)
+    }
   },
   'Mud-Slap': {
     name: 'Mud-Slap',
@@ -4474,6 +4604,26 @@ export const Movepool: Movepool = {
     },
     onAfterMove: nop
   },
+  Purify: {
+    name: 'Purify', type: 'Poison', aoe: 'Single Ally', recovery: true,
+    accuracy: Infinity, power: 0, criticalHit: 0,
+    attackKey: 'attack', defenseKey: 'defense',
+    flavor: 'The user sucks out the poison from the target. The target and user recover.',
+    onBeforeMove: ({target, move}) => {
+      if (!target.status) {
+        move.failed = true
+        return new Log().add(`There is nothing to purify.`)
+      }
+      return new Log()
+    },
+    onAfterMove: ({caster, target}) => {
+      target.status = undefined
+      removeCondition(caster, 'PoisonBad')
+      const log = new Log().add(`${target.species} recovered its status condition.`)
+      log.push(logHeal(caster, caster.totalHp / 4))
+      return log
+    }
+  },
   'Quick Attack': {
     name: 'Quick Attack',
     accuracy: 1,
@@ -4640,6 +4790,26 @@ export const Movepool: Movepool = {
     onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'WindingRazors', 'started drawing the wind', 'released blades of wind!'),
     onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'WindingRazors'),
   },
+  'Recover': {
+    name: 'Recover', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    aoe: 'Self', recovery: true,
+    flavor: 'The user rests a moment, healing itself.',
+    onAfterMove: ({caster}) => logHeal(caster, caster.totalHp/2)
+  },
+  Recycle: {
+    name: 'Recycle', type: 'Normal', aoe: 'Self',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, power: 0, criticalHit:0, recovery: true,
+    flavor: 'The user takes a consumed held item and finds a way to rejuvenate it.',
+    onAfterMove: ({caster}) => {
+      if (!caster.heldItem) return new Log().add('Nothing happened.')
+      caster.heldItemConsumed = false
+      caster.heldItemTotallyConsumed = false
+      return new Log().add(`${caster.species} made some re-use out of its ${caster.heldItem.name} ♻️`)
+    }
+  },
   Reflect: {
     name: 'Reflect',
     accuracy: Infinity,
@@ -4662,7 +4832,7 @@ export const Movepool: Movepool = {
     name: 'Reflect Type', type: 'Normal',
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
-    flavor: 'The user\'s body becomes translucent and adopts the same type as the target.',
+    flavor: `The user's body becomes translucent and adopts the same type as the target.`,
     aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
@@ -4673,6 +4843,27 @@ export const Movepool: Movepool = {
       return log
     },
   },
+  Refresh: {
+    name: 'Refresh', type: 'Normal', aoe: 'Self', recovery: true,
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    flavor: 'The user takes a beat to shrug off status conditions.',
+    onAfterMove: ({caster}) => {
+      if (!caster.status) return new Log().add('Nothing happened.')
+      caster.status = undefined
+      removeCondition(caster, 'PoisonBad')
+      if (caster.status!.name === 'Burn') {
+        return new Log().add(`${caster.species} is no longer burned`)
+      }
+      if (caster.status!.name === 'Paralyzed') {
+        return new Log().add(`${caster.species} is no longer paralyzed`)
+      }
+      if (caster.status!.name === 'Poison') {
+        return new Log().add(`${caster.species} is no longer poisoned`)
+      }
+      return new Log()
+    }
+  },
   'Relic Song': {
     name: 'Relic Song', type: 'Normal',
     attackKey: 'spAttack', defenseKey: 'spDefense',
@@ -4680,6 +4871,18 @@ export const Movepool: Movepool = {
     flavor: 'The user sings an old song.',
     aoe: 'Nearby Opponents',
     onAfterMove: (inp) => Sleep(inp, 0.1),
+  },
+  Rest: {
+    name: 'Rest', type: 'Normal', aoe: 'Self', recovery: true,
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    flavor: 'The user takes a nap in the middle of battle! Somehow it helps.',
+    onAfterMove: ({caster}) => {
+      caster.status = StatusMap.Asleep
+
+      caster.status['Rest'] = true
+      return logHeal(caster, caster.totalHp)
+    }
   },
   Return: {
     name: 'Return',
@@ -4816,6 +5019,19 @@ export const Movepool: Movepool = {
     flavor: 'The user curls into a ball and rolls towards the opponent. Their attack raises.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => BUFF_STAT(inp.caster, inp, 'attack', 1)
+  },
+  'Roost': {
+    name: 'Roost', type: 'Flying',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    aoe: 'Self', recovery: true,
+    flavor: 'The user lands for a hot second to recover some health.',
+    onAfterMove: ({caster}) => {
+      const status = StatusMap['Grounded']
+      status['Roost'] = true
+      APPLY_TEMP_STATUS(caster, status)
+      return logHeal(caster, caster.totalHp/2)
+    }
   },
   Rototiller: {
     name: 'Rototiller',
@@ -5188,6 +5404,19 @@ export const Movepool: Movepool = {
     flavor: 'The user generates an arc of current between it and the target. This move always hits.',
     aoe: 'Single Opponent',
   },
+  'Shore Up': {
+    name: 'Shore Up', type: 'Ground', aoe: 'Self', recovery: true,
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    flavor: 'The user rebuilds. It rebuilds better in heavy sand.',
+    onAfterMove: (inp) => {
+      const {field, caster} = inp
+      if (field.weather.name === 'Sandstorm') {
+        return logHeal(caster, caster.totalHp * 0.67)
+      }
+      return logHeal(caster, caster.totalHp / 2)
+    }
+  },
   'Signal Beam': {
     name: 'Signal Beam',
     accuracy: 1,
@@ -5280,6 +5509,14 @@ export const Movepool: Movepool = {
     flavor: 'The user strikes upwards.',
     aoe: 'Single Opponent', contact: true,
     // TODO Can hit 'Fly' pkmn
+  },
+  'Slack Off': {
+    name: 'Slack Off', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    aoe: 'Self', recovery: true,
+    flavor: 'The user rests a moment, healing itself.',
+    onAfterMove: ({caster}) => logHeal(caster, caster.totalHp/2)
   },
   Slam: {
     name: 'Slam', type: 'Normal',
@@ -5428,6 +5665,13 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => Poison(inp, 0.4),
   },
+  Smokescreen: {
+    name: 'Smokescreen', type: 'Poison', aoe: 'Single Opponent',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: 1,
+    flavor: `The user blows thick clouds in the target's face, dropping their accuracy.`,
+    onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'accuracy', -1)
+  },
   Snarl: {
     name: 'Snarl',
     accuracy: 0.95,
@@ -5473,6 +5717,14 @@ export const Movepool: Movepool = {
       log.add(`${target.species} became a Water-type!`)
       return log
     }
+  },
+  'Soft-Boiled': {
+    name: 'Soft-Boiled', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, criticalHit: 0, power: 0,
+    aoe: 'Self', recovery: true,
+    flavor: 'The user consumes a healthy snack, healing itself.',
+    onAfterMove: ({caster}) => logHeal(caster, caster.totalHp/2)
   },
   'Solar Beam': {
     name: 'Solar Beam',
@@ -5767,6 +6019,27 @@ export const Movepool: Movepool = {
     flavor: 'Everyone gets hit by a large tidal wave.',
     aoe: 'Everyone',
   },
+  Synthesis: {
+    name: 'Synthesis', type: 'Grass', aoe: 'Self', recovery: true,
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    flavor: `The user repairs damage with photosynthesis. The amount healed depends on the sun's strength.`,
+    onAfterMove: (inp) => {
+      // This move recovers its HP depending upon the weather.
+      // If no weather is in effect, it heals the user by 50% of their maximum
+      // Hit Points. If Sunny Day is in effect, this move heals the user by 66.66%
+      // of its maximum Hit Points and if Rain Dance, Hail or Sandstorm is in
+      // effect, this move heals the user by 25% of their maximum Hit Points.
+      const {field, caster} = inp
+      if (field.weather.name === 'Heat Wave') {
+        return logHeal(caster, caster.totalHp * 0.67)
+      }
+      if (field.weather.name === 'Hail' || field.weather.name === 'Rain' || field.weather.name === 'Sandstorm') {
+        return logHeal(caster, caster.totalHp / 4)
+      }
+      return logHeal(caster, caster.totalHp / 2)
+    }
+  },
   Swagger: {
     name: 'Swagger',
     accuracy: 0.85,
@@ -5796,6 +6069,15 @@ export const Movepool: Movepool = {
     flavor: 'The user blows a strange kiss at the target, confusing them.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => Confuse(inp, 1),
+  },
+  'Sweet Scent': {
+    name: 'Sweet Scent', type: 'Normal', aoe: 'Nearby Opponents',
+    power: 0, criticalHit: 0, accuracy: 1,
+    attackKey: 'attack', defenseKey: 'defense',
+    flavor: 'A sweet aroma lofts through the air, lowering the evasiness of those stopping to smell the roses.',
+    onAfterMove: (inp) => {
+      return BUFF_STAT(inp.target, inp, 'evasiveness', -2)
+    }
   },
   Swift: {
     name: 'Swift',
@@ -5922,6 +6204,14 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => RECOIL(inp, 4),
   },
+  Taunt: {
+    name: 'Taunt', type: 'Dark', aoe: 'Single Opponent',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: 1,
+    flavor: 'The opponent is insulted and can no longer use support moves.',
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.target, StatusMap.Taunted,
+      `${inp.target.species} fell for the taunt!`)
+  },
   'Techno Blast': {
     name: 'Techno Blast', type: 'Normal',
     attackKey: 'spAttack', defenseKey: 'spDefense',
@@ -5929,7 +6219,8 @@ export const Movepool: Movepool = {
     flavor: 'The user emits a burst of elemental energy. The type of this move depends.',
     aoe: 'Single Opponent',
     onGetType: (caster, __, move) => {
-      const heldItem = caster.heldItem?.name!
+      if (!caster.heldItemKey) return 'Normal'
+      const heldItem = caster.heldItemKey
       const itemToType: Partial<Record<ItemId, Type>> = {
         'shockdrive': 'Electric',
         'burndrive': 'Fire',
@@ -5940,19 +6231,6 @@ export const Movepool: Movepool = {
         move.type = itemToType[heldItem]
       }
       return move.type
-    },
-    onBeforeMove: ({caster, move}) => {
-      const heldItem = caster.heldItem?.name!
-      const itemToType: Partial<Record<ItemId, Type>> = {
-        'shockdrive': 'Electric',
-        'burndrive': 'Fire',
-        'chilldrive': 'Ice',
-        'dousedrive': 'Water',
-      }
-      if (itemToType[heldItem]) {
-        move.type = itemToType[heldItem]
-      }
-      return new Log()
     },
     onAfterMove: nop,
   },

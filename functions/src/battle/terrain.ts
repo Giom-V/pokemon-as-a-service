@@ -35,6 +35,9 @@ export const Terrains: TerrainsMapType = {
         if (battler.type1 === 'Flying' || battler.type2 === 'Flying') {
           return
         }
+        if (getCondition(battler, 'Float') || getCondition(battler, 'FloatUnintentional')) {
+          return
+        }
         log.push(logHeal
           (battler, battler.totalHp / 16))
       })
@@ -67,7 +70,7 @@ export const Terrains: TerrainsMapType = {
     onCasterMove: (_, __, move) => {
       const log = new Log()
       if (move.type === 'Psychic') {
-        move.power *= 2
+        move.power *= 1.3
       }
       if ((move.priority || 0) > 0) {
         move.failed = true
@@ -80,7 +83,7 @@ export const Terrains: TerrainsMapType = {
     name: 'Electric', turnsActive: 0, terrainPulse: 'Electric',
     onCasterMove: (_, __, move) => {
       if (move.type === 'Electric') {
-        move.power *= 2
+        move.power *= 1.3
       }
       return new Log()
     },

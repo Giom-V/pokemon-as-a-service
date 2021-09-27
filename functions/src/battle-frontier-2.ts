@@ -114,6 +114,10 @@ export function attack(params: AttackParams): Log {
     caster, target, move, field, prefix, targetPrefix
   }
 
+  if (move.onGetType) {
+    move.type = move.onGetType(caster, field, move)
+  }
+
   // TODO: Will this raise a problem for ally moves since target is fixed?
   log.push(move.onBeforeMove?.(moveInput))
 
@@ -507,13 +511,28 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
           if (move.onGetType) return move.onGetType(caster, field, move)
           return move.type
         })()
-        const {mult} = typeMultiplier(target, moveType)
+        let {mult} = typeMultiplier(target, moveType)
+        // Override the initial multiplier
+        if (getCondition(target, 'Grounded') && moveType === 'Ground' && mult === 0) {
+          // Can be hit by ground moves.
+          mult = 1
+        }
+        if (getCondition(target, 'Float') && moveType === 'Ground') {
+          mult = 0
+        }
+        if (getCondition(target, 'FloatUnintentional') && moveType === 'Ground') {
+          mult = 0
+        }
         const multUnderTest = mult *
           ((move.type === 'Fire' && field.weather.name === 'Heat Wave') ? 1.5 : 1) *
           ((move.type === 'Water' && field.weather.name === 'Heat Wave') ? 0.5 : 1) *
           ((move.type === 'Fire' && field.weather.name === 'Rain') ? 0.5 : 1) *
           ((move.type === 'Water' && field.weather.name === 'Rain') ? 1.5 : 1) *
           ((move.type === 'Electric' && field.mudSport) ? 0.5 : 1) *
+          ((move.type === 'Grass' && field.terrain?.name === 'Grassy') ? 1.3 : 1) *
+          ((move.type === 'Electric' && field.terrain?.name === 'Electric') ? 1.3 : 1) *
+          ((move.type === 'Psychic' && field.terrain?.name === 'Psychic') ? 1.3 : 1) *
+          ((move.type === 'Dragon' && field.terrain?.name === 'Misty') ? 0.5 : 1) *
           ((move.sound && getCondition(caster, 'Speechless')) ? 0 : 1) *
           ((move.type === 'Fighting' && caster.heldItem?.name === 'Black Belt') ? 1.2 : 1) *
           ((move.type === 'Dark' && caster.heldItem?.name === 'Black Glasses') ? 1.2 : 1) *
@@ -555,7 +574,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
       return {...caster.movePrimary}
     }
   })()
-  
+
   log.move = move
   log.target = target
   return log

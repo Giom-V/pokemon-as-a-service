@@ -43,7 +43,7 @@ export const Weathers: WeathersMapType = {
         const fraction = battler['raidBoss'] ? 48 : 16
         if (battler.type1 !== 'Ice' && battler.type2 !== 'Ice') {
           log.add(`${battler.species} was hit by the hail`)
-          log.push(logDamage(battler, battler.totalHp / fraction))
+          log.push(logDamage(battler, battler.totalHp / fraction, true))
         }
       })
       return log
@@ -64,7 +64,7 @@ export const Weathers: WeathersMapType = {
         const fraction = battler['raidBoss'] ? 48 : 16
         if (battler.type1 !== 'Ice' && battler.type2 !== 'Ice') {
           log.add(`${battler.species} was hit by the hail`)
-          log.push(logDamage(battler, battler.totalHp / fraction))
+          log.push(logDamage(battler, battler.totalHp / fraction, true))
         }
       })
       return log
@@ -143,7 +143,7 @@ export const Weathers: WeathersMapType = {
         const isBattlerSteel = battler.type1 === 'Steel' || battler.type2 === 'Steel'
         if (!isBattlerGround && !isBattlerRock && !isBattlerSteel) {
           log.add(`${battler.species} was hit by the sandstorm`)
-          log.push(logDamage(battler, battler.totalHp / fraction))
+          log.push(logDamage(battler, battler.totalHp / fraction, true))
         }
       })
       return log

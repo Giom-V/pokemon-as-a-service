@@ -26,6 +26,10 @@ export const StatusMap: IStatusMap = {
         target.status = undefined
         return new Log().add(`${target.species} woke up`)
       }
+      if (status.turnsActive >= 2 && status['Rest']) {
+        target.status = undefined
+        return new Log().add(`${target.species} woke up`)
+      }
       move.failed = true
       return new Log().add(`${target.species} is fast asleep`)
     },
@@ -295,8 +299,8 @@ export const StatusMap: IStatusMap = {
     },
     onTurnEnd: (target, status) => {
       const log = new Log()
-      // How long is this supposed to last??
-      if (status.turnsActive === 1) {
+      // Nominaly lasts 5 turns unless you're a rooster
+      if (status.turnsActive === 5 || status['Roost']) {
         removeCondition(target, 'Grounded')
       }
       return log
@@ -359,6 +363,21 @@ export const StatusMap: IStatusMap = {
       log.add(`${target.species} healed some health from its roots`)
       return log
     },
+  },
+  Minimized: {
+    name: 'Minimized', turnsActive: 0,
+    onTargetMove: ({move}) => {
+      // This move, while increasing your evasion, makes you more vulnerable to
+      // certain attacks. These attacks ignore the evasion boost and do double
+      // the original damage.
+      if (['Body Slam', 'Dragon Rush', 'Flying Press', 'Heavy Slam', 'Phantom Force', 'Shadow Force', 'Steamroller', 'Stomp']
+        .includes(move.name)) {
+          move.power *= 2
+          // FIXME: We need to fix the way this is allocated
+          move.accuracy = 1
+      }
+      return new Log()
+    }
   },
   Seeded: {
     name: 'Seeded',
@@ -684,6 +703,22 @@ export const StatusMap: IStatusMap = {
   Switcherooed: {
     name: 'Switcherooed',
     turnsActive: 0,
+  },
+  Taunted: {
+    name: 'Taunted', turnsActive: 0,
+    // For purposes of this game, to make things simpler,
+    // we just won't have any support moves ever.
+    onActivation: (target) => {
+      target.moveSecondary = []
+      return new Log()
+    },
+    onTargetMove: (inp) => {
+      if (inp.move.power === 0) {
+        inp.move.failed = true
+        return new Log().add(`${inp.move.name} cannot be used.`)
+      }
+      return new Log()
+    }
   },
   Underground: {
     name: 'Underground',
