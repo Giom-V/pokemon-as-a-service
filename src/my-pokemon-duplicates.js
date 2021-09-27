@@ -133,7 +133,6 @@ class MyPokemonDuplicates extends PolymerElement {
       } catch (e) {
         document.getElementById('release-text').innerHTML = e.message;
         document.getElementById('release-dismiss').innerText = 'Nevermind';
-        this.$.pokemon.reset()
       }
     };
   }
