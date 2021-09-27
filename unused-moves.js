@@ -5,6 +5,7 @@
 // ---
 const {Movepool} = require('./functions/lib/battle/movepool')
 const pokemon = require('./functions/lib/shared/pokemon')
+const fetch = require('node-fetch')
 
 function addMove(move) {
   if (usedMap.has(move)) {
@@ -42,7 +43,7 @@ Object.values(pokemon.datastore).forEach(pokemon => {
 
 let i = 0
 listOfMoves.forEach(move => {
-    if (!usedMap.has(move)) {
+    if (!usedMap.has(move) && !process.argv[2]) {
         console.log(`No Pokémon has ${move}`)
         i++
     }
@@ -55,6 +56,28 @@ usedMap[Symbol.iterator] = function* () {
   yield* [...this.entries()].sort((a, b) => a[1] - b[1]);
 }
 
-for (let [move, number] of usedMap) {
-  console.log(`${move} (${Movepool[move].type})  ${number}`);
+if (!process.argv[2]) {
+  for (let [move, number] of usedMap) {
+    console.log(`${move} (${Movepool[move].type})  ${number}`);
+  }
+}
+
+// node unused-moves.js 123 10
+//      ^ script name   ^   ^
+//                      pkmn max_count
+if (process.argv[2]) {
+  // Fetch related to a single Pokemon
+  (async () => {
+    const id = process.argv[2]
+    const max = process.argv[3]
+    const page = await fetch(`https://serebii.net/pokedex-sm/${id}.shtml`)
+    const text = await page.text()
+    for (let [move, number] of usedMap) {
+      if (number < max) {
+        if (text.includes(move)) {
+          console.log(move, `(${number})`)
+        }
+      }
+    }
+  })()
 }
