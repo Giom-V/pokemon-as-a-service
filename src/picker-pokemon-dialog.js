@@ -319,15 +319,18 @@ class PokemonPickerDialog extends PolymerElement {
   useFilter(filterList) {
     this.filterList = filterList
     this.filterBadges = []
-    filterList.forEach(badge => {
-      const {match} = Badge.match(badge, this.currentBadges.map(b => b.key), MATCH_FILTER)
+    console.log(filterList)
+    console.log()
+    const keys = this.currentBadges.map(b => b.key)
+    keys.forEach(key => {
+      const {match} = Badge.match(key, filterList, MATCH_FILTER)
       if (match) {
         this.filterBadges.push({
-          id: badge,
-          title: this.title(badge),
-          src: Sprite.pkmn(badge),
-          key: badge,
-          var: new Badge(badge).variant
+          id: key,
+          title: this.title(key),
+          src: Sprite.pkmn(key),
+          key: key,
+          var: new Badge(key).variant
         })
       }
     })

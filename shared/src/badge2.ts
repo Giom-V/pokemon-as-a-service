@@ -323,16 +323,16 @@ export class Badge implements IBadge {
       }
 
       if (opts.overMatch) {
-        if (badge.form && badge.form !== searchBadge.form) {
+        if (badge.form && badge.form !== searchBadge.form && !opts.ignoreForm) {
           return
         }
-        if (badge.gender && badge.gender !== searchBadge.gender) {
+        if (badge.gender && badge.gender !== searchBadge.gender && !opts.ignoreGender) {
           return
         }
-        if (badge.shiny && badge.shiny !== searchBadge.shiny) {
+        if (badge.shiny && badge.shiny !== searchBadge.shiny && !opts.ignoreShiny) {
           return
         }
-        if (badge.variant && badge.variant !== searchBadge.variant) {
+        if (badge.variant && badge.variant !== searchBadge.variant && !opts.ignoreVariant) {
           return
         }
 

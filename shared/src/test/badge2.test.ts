@@ -191,8 +191,10 @@ test('Badge.match (dawnstone)', t => {
   const filter = [
     Pokemon(P.Snorunt, {gender: 'female'}),
     Pokemon(P.Kirlia, {gender: 'male'}),
+    Pokemon(P.Kirlia, {gender: 'male', shiny: true}),
   ]
   t.true(Badge.match('potw-281-male', filter, MATCH_FILTER).match)
+  t.true(Badge.match('potw-281-male-shiny', filter, MATCH_FILTER).match)
   t.false(Badge.match('potw-281-female', filter, MATCH_FILTER).match)
   t.false(Badge.match('potw-281', filter, MATCH_FILTER).match)
 })
