@@ -716,6 +716,7 @@ export const johto: PokemonData = {
     novelMoves: [[],
       ['Ancient Power'],
       ['Metronome'],
+      ['Signal Beam', 'Sweet Kiss'],
     ],
     "spDefense": 65,
     "spAttack": 40,
@@ -749,6 +750,7 @@ export const johto: PokemonData = {
     novelMoves: [[],
       ['Ancient Power'],
       ['Metronome', 'Steel Wing'],
+      ['Signal Beam', 'Sweet Kiss'],
     ],
     "speed": 40,
     "eggBase": "potw-175",
@@ -832,7 +834,8 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['Iron Tail'],
-      ['Dragon Pulse', 'Rain Dance']
+      ['Dragon Pulse', 'Rain Dance'],
+      ['Power Gem', 'Electro Ball', 'Cotton Spore'],
     ],
     "spDefense": 45,
     "spAttack": 65,
@@ -862,7 +865,8 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['Iron Tail'],
-      ['Dragon Pulse', 'Rain Dance']
+      ['Dragon Pulse', 'Rain Dance'],
+      ['Power Gem', 'Electro Ball', 'Cotton Spore'],
     ],
     "spDefense": 60,
     "spAttack": 80,
@@ -899,7 +903,8 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['Iron Tail'],
-      ['Dragon Pulse', 'Rain Dance']
+      ['Dragon Pulse', 'Rain Dance'],
+      ['Power Gem', 'Electro Ball', 'Cotton Spore'],
     ],
     "spAttack": 115,
     "spDefense": 90,
@@ -1067,7 +1072,8 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['Fairy Wind'],
-      ['Silver Wind', 'Cotton Spore']
+      ['Silver Wind', 'Cotton Spore'],
+      ['Seed Bomb', 'Tackle', 'Sleep Powder'],
     ],
     "spDefense": 55,
     "spAttack": 35,
@@ -1096,7 +1102,8 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['Dazzling Gleam'],
-      ['Silver Wind', 'Cotton Spore']
+      ['Silver Wind', 'Cotton Spore'],
+      ['Seed Bomb', 'Facade', 'Sleep Powder'],
     ],
     "spDefense": 65,
     "spAttack": 45,
@@ -1136,7 +1143,8 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['Dazzling Gleam'],
-      ['Silver Wind', 'Cotton Spore']
+      ['Silver Wind', 'Cotton Spore'],
+      ['Seed Bomb', 'Giga Impact', 'Sleep Powder'],
     ],
     "speed": 110,
     "eggBase": "potw-187",
@@ -1169,7 +1177,8 @@ export const johto: PokemonData = {
     ],
     novelMoves: [[],
       ['Thunder Punch', 'Ice Punch'],
-      ['Facade', 'Fury Cutter', 'Tickle']
+      ['Facade', 'Fury Cutter', 'Tickle'],
+      ['Gunk Shot', 'Tail Slap', 'Screech'],
     ],
     tiers: ['Traditional'], levelTo: 'potw-424',
     "pokedex": "It uses its tail to hang on to tree branches. It uses its momentum to swing from one branch to another."
@@ -2920,7 +2929,8 @@ export const johto: PokemonData = {
     "defense": 130,
     "type1": "Psychic",
     novelMoves: [[],
-      ['Hydro Pump', 'Signal Beam']
+      ['Hydro Pump', 'Signal Beam'],
+      ['Dragon Rush'] // ...
     ],
     tiers: ['Traditional'],
   },

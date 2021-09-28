@@ -85,6 +85,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Acrobatics', 'Will-O-Wisp'],
       ['Thunder Punch', 'Bulk Up'],
+      ['Gunk Shot', 'Fire Pledge', 'Work Up'],
     ],
   },
   'potw-391': {
@@ -108,6 +109,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Acrobatics', 'Will-O-Wisp'],
       ['Thunder Punch', 'Bulk Up'],
+      ['Gunk Shot', 'Fire Pledge','Submission', 'Work Up'],
     ],
   },
   'potw-392': {
@@ -131,6 +133,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Acrobatics', 'Bulk Up'],
       ['Blast Burn', 'Focus Blast', 'Solar Beam', 'Calm Mind'],
+      ['Gunk Shot', 'Fire Pledge','Submission', 'Work Up'],
     ],
   },
   'potw-393': {
@@ -970,6 +973,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Thunder Punch', 'Ice Punch'],
       ['Facade', 'Fury Cutter', 'Tickle'],
+      ['Gunk Shot', 'Tail Slap', 'Screech'],
     ],
   },
   'potw-425': {
@@ -1494,6 +1498,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Quick Attack', 'Bulk Up'],
       ['Thunder Punch', 'Swords Dance'],
+      ['Vacuum Wave', 'Quick Attack', 'Metal Sound'],
     ],
   },
   'potw-448': {
@@ -1518,6 +1523,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Water Pulse', 'Nasty Plot'],
       ['Close Combat', 'Metal Claw', 'Thunder Punch', 'Swords Dance'],
+      ['Vacuum Wave', 'Extreme Speed', 'Metal Sound'],
     ],
   },
   'potw-449': {
@@ -1581,6 +1587,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Crunch', 'Scary Face'],
       ['Dig', 'Acupressure'],
+      ['Throat Chop', 'Pin Missile', 'Screech'],
     ],
   },
   'potw-452': {
@@ -1603,6 +1610,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Knock Off', 'Fell Stinger', 'Scary Face'],
       ['Ice Fang', 'Acupressure'],
+      ['Throat Chop', 'Pin Missile', 'Screech'],
     ],
   },
   'potw-453': {
@@ -1627,6 +1635,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Feint Attack', 'Flatter'],
       ['Bullet Punch', 'Acupressure'],
+      ['Gunk Shot', 'Mud Bomb', 'Work Up'],
     ]
   },
   'potw-454': {
@@ -1651,6 +1660,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Feint Attack', 'Flatter'],
       ['Gunk Shot', 'Bullet Punch', 'Acupressure'],
+      ['Gunk Shot', 'Mud Bomb', 'Work Up'],
     ],
   },
   'potw-455': {
@@ -1671,6 +1681,8 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Crunch', 'Ingrain'],
       ['Leaf Tornado', 'Wring Out', 'Growth'],
+      ['Seed Bomb', 'Acid Spray', 'Stun Spore'],
+      // Sweet Scent
     ],
   },
   'potw-456': {
@@ -1736,6 +1748,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Icy Wind'],
       ['Signal Beam', 'Aqua Ring'],
+      ['Air Cutter', 'Slam', 'Mud Sport'],
     ],
   },
   'potw-459': {
@@ -1970,6 +1983,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Ancient Power'],
       ['Metronome', 'Steel Wing'],
+      ['Signal Beam', 'Sweet Kiss'],
     ],
   },
   'potw-469': {

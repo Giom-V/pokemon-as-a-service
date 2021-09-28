@@ -542,7 +542,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Steel Wing'],
-      ['Heat Wave', 'Defog'],
+      ['Reversal', 'Defog'],
+      ['Heat Wave', 'Pluck', 'Sing'],
     ],
     tiers: ['Tiny Cup'],
   },
@@ -564,7 +565,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Steel Wing'],
-      ['Heat Wave', 'Defog'],
+      ['Reversal', 'Defog'],
+      ['Heat Wave', 'Pluck', 'Sing'],
     ],
     tiers: ['Traditional'],
   },
@@ -587,6 +589,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Icy Wind'],
       ['Shock Wave', 'Rain Dance'],
+      ['Liquidation', 'Gust', 'Mist'],
     ],
     tiers: ['Tiny Cup'],
   },
@@ -610,6 +613,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Ice Beam'],
       ['Shock Wave', 'Rain Dance'],
+      ['Liquidation', 'Hurricane', 'Mist'],
     ],
   },
   'potw-280': {
@@ -1288,6 +1292,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Bite'],
       ['Flamethrower', 'Confide'],
+      ['Signal Beam', 'Charge'],
     ]
   },
   'potw-310': {
@@ -1308,6 +1313,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Snarl'],
       ['Thunder', 'Flamethrower', 'Confide'],
+      ['Signal Beam', 'Charge'],
     ]
   },
   'potw-311': {
@@ -1442,6 +1448,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Shadow Ball'],
       ['Sludge Bomb', 'Mud-Slap', 'Venom Drench'],
+      // ['Poison Gas']
     ]
   },
   'potw-317': {
@@ -1464,6 +1471,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Shadow Ball'],
       ['Gunk Shot', 'Earthquake', 'Venom Drench'],
+      // ['Poison Gas']
     ]
   },
   'potw-318': {
@@ -1954,7 +1962,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Icy Wind'],
-      ['Aqua Tail', 'Rock Tomb', 'Amnesia']
+      ['Aqua Tail', 'Rock Tomb', 'Amnesia'],
+      ['Earth Power', 'Whirlpool', 'Tickle'],
     ]
   },
   'potw-340': {
@@ -1975,7 +1984,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Zen Headbutt'],
-      ['Aqua Tail', 'Stone Edge', 'Amnesia']
+      ['Aqua Tail', 'Stone Edge', 'Amnesia'],
+      ['Earth Power', 'Whirlpool', 'Thrash', 'Tickle'],
     ]
   },
   'potw-341': {
@@ -2415,7 +2425,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Bulldoze'],
-      ['Leaf Blade', 'Outrage', 'Dragon Dance']
+      ['Leaf Blade', 'Outrage', 'Dragon Dance'],
+      ['Air Cutter', 'Leaf Tornado', 'Bestow'],
     ]
   },
   'potw-358': {
@@ -2463,6 +2474,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Psycho Cut'],
       ['Night Slash', 'Quick Attack', 'Swords Dance'],
+      ['Zen Headbutt', 'Razor Wind', 'Detect'],
     ],
   },
   'potw-360': {
@@ -2539,8 +2551,9 @@ export const hoenn: PokemonData = {
       'Substitute', 'Endure', 
     ],
     novelMoves: [[],
-      ['Signal Beam'],
+      ['Rollout'],
       ['Iron Head', 'Belly Drum'],
+      ['Signal Beam', 'Aurora Beam', 'Yawn'],
     ]
   },
   'potw-364': {
@@ -2561,8 +2574,9 @@ export const hoenn: PokemonData = {
       'Substitute', 'Endure', 
     ],
     novelMoves: [[],
-      ['Signal Beam'],
+      ['Rollout'],
       ['Iron Head', 'Belly Drum'],
+      ['Signal Beam', 'Aurora Beam', 'Yawn'],
     ]
   },
   'potw-365': {
@@ -2583,8 +2597,9 @@ export const hoenn: PokemonData = {
       
     ],
     novelMoves: [[],
-      ['Signal Beam'],
+      ['Rock Slide'],
       ['Echoed Voice', 'Hail'],
+      ['Signal Beam', 'Yawn'],
     ]
   },
   'potw-366': {
@@ -2605,6 +2620,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Icy Wind'],
       ['Double-Edge', 'Shell Smash'],
+      ['Signal Beam', 'Barrier'],
     ],
   },
   'potw-367': {
@@ -2626,6 +2642,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Crunch'],
       ['Rock Tomb', 'Coil'],
+      ['Signal Beam', 'Barrier'],
     ],
   },
   'potw-368': {
@@ -2646,7 +2663,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Psychic'],
-      ['Signal Beam', 'Amnesia'],
+      ['Draining Kiss', 'Amnesia'],
+      ['Signal Beam', 'Barrier'],
     ],
   },
   'potw-369': {
@@ -2687,7 +2705,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Draining Kiss'],
-      ['Brine', 'Ice Beam', 'Aqua Ring']
+      ['Brine', 'Ice Beam', 'Aqua Ring'],
+      ['Liquidation', 'Heart Stamp', 'Sweet Kiss'],
     ],
   },
   'potw-371': {

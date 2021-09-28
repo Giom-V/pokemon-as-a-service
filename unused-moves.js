@@ -62,9 +62,10 @@ if (!process.argv[2]) {
   }
 }
 
-// node unused-moves.js 123 10
-//      ^ script name   ^   ^
-//                      pkmn max_count
+// node unused-moves.js 123 10 spread
+//      ^ script name   ^   ^  ^________
+//                      pkmn max_count  filter
+// Filter: 'spread' | 'support' | 'recover'
 if (process.argv[2]) {
   // Fetch related to a single Pokemon
   (async () => {
@@ -73,6 +74,18 @@ if (process.argv[2]) {
     const page = await fetch(`https://serebii.net/pokedex-sm/${id}.shtml`)
     const text = await page.text()
     for (let [move, number] of usedMap) {
+      // Additional filtering here
+      if(process.argv[4] === 'spread') {
+        if (!['Random Opponent', 'Nearby Opponents', 'All Opponents'].includes(Movepool[move].aoe)) {
+          continue
+        }
+      }
+      if (process.argv[4] === 'support') {
+        if (Movepool[move].power) continue
+      }
+      if (process.argv[4] === 'recover') {
+        if (!Movepool[move].recover) continue
+      }
       if (number < max) {
         if (text.includes(move)) {
           console.log(move, `(${number})`)
