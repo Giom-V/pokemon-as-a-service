@@ -37,6 +37,9 @@ export const unova: PokemonData = {
       'Captivate', 'Substitute', 'Leech Seed', 'Coil', 'Work Up', 
       
     ],
+    novelMoves: [[],
+      ['Aqua Tail', 'Coil'],
+    ],
   },
   'potw-496': {
     species: 'Servine', type1: 'Grass',
@@ -54,6 +57,9 @@ export const unova: PokemonData = {
       'Captivate', 'Substitute', 'Leech Seed', 'Coil', 'Work Up', 
       
     ],
+    novelMoves: [[],
+      ['Aqua Tail', 'Coil'],
+    ],
   },
   'potw-497': {
     species: 'Serperior', type1: 'Grass',
@@ -69,6 +75,9 @@ export const unova: PokemonData = {
       'Defog', 'Sunny Day', 'Knock Off', 'Swords Dance', 'Reflect', 
       'Light Screen', 'Safeguard', 'Attract', 'Captivate', 'Substitute', 
       'Leech Seed', 'Coil', 'Work Up', 
+    ],
+    novelMoves: [[],
+      ['Aqua Tail', 'Coil'],
     ],
   },
   'potw-498': {
@@ -1717,6 +1726,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Mirror Shot', 'Acid Armor'],
+      ['Powder Snow', 'Mirror Coat', 'Hail'],
     ],
   },
   'potw-583': {
@@ -1735,6 +1745,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Mirror Shot', 'Acid Armor'],
+      ['Mirror Coat', 'Hail'],
     ],
   },
   'potw-584': {
@@ -1753,6 +1764,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Flash Cannon', 'Hail'],
+      ['Mirror Coat', 'Hail'],
     ],
   },
   'potw-585': {
@@ -2448,6 +2460,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Superpower', 'Bulk Up'],
+      ['Crush Claw', 'Metal Claw', 'Hone Claws'],
     ],
   },
   'potw-622': {

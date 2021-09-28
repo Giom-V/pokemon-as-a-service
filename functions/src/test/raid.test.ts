@@ -1,3 +1,12 @@
+// Initialize Firebase
+const admin = require('firebase-admin');
+// Initialize Firebase
+admin.initializeApp({
+  credential: admin.credential.cert(require('../fb-credentials.json')),
+  databaseURL: "https://pokemon-of-the-week.firebaseio.com",
+  storageBucket: "pokemon-of-the-week.appspot.com",
+});
+
 import test from 'ava'
 import {violatesSpeciesClause, violatesRoomSize} from '../battle-raid.utils'
 import { DbRaid } from '../db-types'

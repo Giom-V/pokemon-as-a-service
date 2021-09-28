@@ -50,6 +50,10 @@ test('Support moves that are status', t => {
     'Dragon Pulse',
     'Thunder',
     'Thunder Wave',
+    'Draco Meteor',
+    'Zen Headbutt',
+    'Shadow Claw',
+    'Magic Room',
   ])
 })
 
