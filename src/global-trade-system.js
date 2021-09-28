@@ -227,6 +227,9 @@ class GlobalTradeSystem extends PolymerElement {
       </div>
       <span id="results-count">[[_formatNumber(filteredEntries.length)]] results found</span>
 
+      <br>
+      <paper-button raised on-tap="loadListings">Get all GTS Entries</paper-button>
+      <br>
       <div id="listings" class="listings">
         <template is="dom-if" if="[[!gtsData.length]]">
           <span id="listing-loading" class="loading">Loading data from server...</span>
@@ -331,7 +334,7 @@ class GlobalTradeSystem extends PolymerElement {
       },
       userData: {
         type: Object,
-        observer: '_loadGts'
+        // observer: '_loadGts'
       },
       celFilter: {
         type: String,
@@ -360,6 +363,12 @@ class GlobalTradeSystem extends PolymerElement {
       this.lookingForPokemonId = id
       this.lookingForPokemon = label
     }
+  }
+
+  loadListings(ev) {
+    // Manual button to initiate fetch
+    ev.target.disabled = true
+    this._loadGts()
   }
 
   _formatNumber(num) {
