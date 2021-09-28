@@ -1,5 +1,5 @@
 import { PolymerElement, html } from "@polymer/polymer";
-import { Globe } from "./shared/locations-list";
+import { Globe, season } from "./shared/locations-list";
 import { Swarms } from './shared/swarms'
 import * as Pkmn from './shared/pokemon'
 import './shared-styles.js';
@@ -213,7 +213,8 @@ class DialogLocation extends PolymerElement {
       }
       this.$.forecast.icon = `my-icons:${forecastIconMap[forecast]}`
 
-      this.season = forecasts.season
+      // Fetch dynamically for {NOW}
+      this.season = season(currentLocation, new Date())
       this.eventsString = forecasts.eventsString
       currentLocation.forecast = forecast
     } catch (e) {

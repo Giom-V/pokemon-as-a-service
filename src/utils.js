@@ -151,11 +151,17 @@ export async function getForecasts(firebase) {
   if (locationCache.lastDay === lastDayTimestamp()) {
     // Check cache
     if (locationCache) {
+      // if (window.debuggingLocally) {
+      //   console.debug('Re-using existing cache')
+      // }
       return locationCache
     }
   }
   // Refresh cached data
   const locationsList = await firebase.functions().httpsCallable('location_list')()
+  // if (window.debuggingLocally) {
+  //   console.log('Re-fetched location_list', locationsList.data)
+  // }
   const { locations, season, events } = locationsList.data
   locationCache.forecasts = locations
   locationCache.season = season

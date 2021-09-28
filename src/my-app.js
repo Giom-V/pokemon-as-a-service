@@ -537,27 +537,35 @@ class MyApp extends PolymerElement {
       }
     }
     const location = data.location || 'US-MTV'
-    const forecasts = await getForecasts(firebase)
-    const {forecast} = forecasts.forecasts[location]
-    const forecastIconMap = {
-      Cloudy: 'wb-cloudy', // image:
-      'Diamond Dust': 'flare', // image:
-      Fog: 'reorder', // icons:
-      'Heat Wave': 'whatshot', // social:
-      Rain: 'invert-colors', // icons:
-      Sandstorm: 'blur-on', // image:
-      Snow: 'ac-unit', // place:
-      Sunny: 'wb-sunny', // image:
-      Thunderstorm: 'flash-on', // image:
-      Windy: 'reply-all', // icons:
+    // if (window.debuggingLocally) {
+    //   console.log('Fetching location data for', location)
+    // }
+    try {
+      const forecasts = await getForecasts(firebase)
+      const {forecast} = forecasts.forecasts[location]
+      // if (window.debuggingLocally) {
+      //   console.log('Retrieved forecast', forecast)
+      // }
+      const forecastIconMap = {
+        Cloudy: 'wb-cloudy', // image:
+        'Diamond Dust': 'flare', // image:
+        Fog: 'reorder', // icons:
+        'Heat Wave': 'whatshot', // social:
+        Rain: 'invert-colors', // icons:
+        Sandstorm: 'blur-on', // image:
+        Snow: 'ac-unit', // place:
+        Sunny: 'wb-sunny', // image:
+        Thunderstorm: 'flash-on', // image:
+        Windy: 'reply-all', // icons:
+      }
+      this.$.location.icon = `my-icons:${forecastIconMap[forecast]}`
+    } catch (e) {
+      console.error('Cannot fetch location data', e)
     }
-    this.$.location.icon = `my-icons:${forecastIconMap[forecast]}`
 
     this.$.location.onclick = async () => {
       console.debug('User location is currently', location)
       const dialog = document.getElementById('location-dialog')
-      const mylocation = Globe[location]
-      mylocation.forecast = forecast
       dialog.set('currentId', location)
       dialog.set('needTransitPass', !data.hiddenItemsFound.includes(POKEDOLL))
       dialog.set('hasTransitPass', data.hiddenItemsFound.includes(POKEDOLL))
