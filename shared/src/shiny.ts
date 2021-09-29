@@ -88,8 +88,8 @@ const shinyMap = {
     syncable: fromDatabase(sinnoh, 'SYNCABLE'),
   },
   unova: {
-    wild: [],
-    syncable: [],
+    wild: fromDatabase(unova, 'WILD'),
+    syncable: fromDatabase(unova, 'SYNCABLE'),
   },
 }
 
