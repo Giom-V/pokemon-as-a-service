@@ -22,6 +22,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Rock Slide'],
       ['Thunder Punch', 'Grass Whistle'],
+      ['Grass Pledge', 'Outrage', 'Detect'],
     ],
     tiers: ['Tiny Cup'],
   },
@@ -46,6 +47,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Rock Slide'],
       ['Thunder Punch', 'Grass Whistle'],
+      ['Grass Pledge', 'Outrage', 'Detect'],
     ]
   },
   'potw-254': {
@@ -69,6 +71,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Rock Slide'],
       ['Frenzy Plant', 'Thunder Punch', 'Grass Whistle'],
+      ['Grass Pledge', 'Outrage', 'Detect'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
   },
@@ -91,6 +94,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Fury Cutter'],
       ['Shadow Claw', 'Will-O-Wisp'],
+      ['Fire Pledge', 'Vacuum Wave', 'Focus Energy'],
     ],
     tiers: ['Tiny Cup'],
   },
@@ -115,6 +119,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Thunder Punch'],
       ['Mach Punch', 'Shadow Claw', 'Will-O-Wisp'],
+      ['Fire Pledge', 'Vacuum Wave', 'Acrobatics', 'Focus Energy'],
     ]
   },
   'potw-257': {
@@ -139,6 +144,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Thunder Punch'],
       ['Blast Burn', 'Shadow Claw', 'Will-O-Wisp'],
+      ['Fire Pledge', 'Vacuum Wave', 'Acrobatics', 'Focus Energy'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
   },
@@ -162,6 +168,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Icy Wind'],
       ['Rock Throw', 'Yawn'],
+      ['Water Pledge', 'Earth Power', 'Refresh'],
     ],
     tiers: ['Tiny Cup'],
   },
@@ -186,6 +193,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Ice Punch'],
       ['Rock Slide', 'Yawn'],
+      ['Water Pledge', 'Outrage', 'Refresh'],
     ]
   },
   'potw-260': {
@@ -209,6 +217,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Ice Punch'],
       ['Hydro Cannon', 'Stone Edge', 'Yawn'],
+      ['Water Pledge', 'Outrage', 'Refresh'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
   },
@@ -229,6 +238,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Play Rough'],
       ['Fire Fang'],
+      ['Throat Chop', 'Body Slam', 'Howl'],
     ],
     tiers: ['Tiny Cup'],
   },
@@ -249,7 +259,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Play Rough'],
-      ['Fire Fang']
+      ['Fire Fang'],
+      ['Throat Chop', 'Body Slam', 'Howl'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
   },
@@ -316,6 +327,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Poison Sting'],
       ['String Shot'],
+      ['Electroweb'],
     ],
     tiers: ['Tiny Cup'],
   },
@@ -333,6 +345,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Poison Sting'],
       ['Iron Defense'],
+      ['Electroweb'],
     ],
   },
   'potw-267': {
@@ -352,7 +365,8 @@ export const hoenn: PokemonData = {
     ],
     novelMoves: [[],
       ['Giga Drain'],
-      ['Electroweb', 'Quiver Dance']
+      ['Electroweb', 'Quiver Dance'],
+      ['Signal Beam', 'Psychic', 'Stun Spore']
     ],
     tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
   },
@@ -370,6 +384,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Poison Sting'],
       ['Iron Defense'],
+      ['Electroweb'],
     ],
   },
   'potw-269': {
@@ -390,6 +405,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Psychic', 'Quiver Dance'],
       ['Giga Drain', 'Light Screen'],
+      ['Signal Beam', 'Acrobatics', 'Poison Powder'],
     ],
     tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
   },
@@ -2490,6 +2506,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Counter'],
       ['Counter', 'Safeguard'],
+      ['Counter', 'Amnesia'],
     ],
   },
   'potw-361': {

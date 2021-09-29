@@ -3832,7 +3832,7 @@ export const kanto: PokemonData = {
     novelMoves: [[],
       ['Draining Kiss'],
       ['Heart Stamp', 'Water Pulse', 'Hail'],
-      ['Focus Blast', 'Wish'],
+      ['Signal Beam', 'Wish'],
     ],
     "speed": 95,
     "eggBase": "potw-238",
