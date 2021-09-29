@@ -2554,7 +2554,7 @@ export const sinnoh: PokemonData = {
   'potw-489': {
     species: 'Phione',
     type1: 'Water',
-    tiers: ['Traditional'], shiny: 'SYNCABLE',
+    tiers: ['Traditional'], shiny: 'SYNCABLE', release: 'greatball',
     pokedex: `A Pokémon that lives in warm seas. It inflates the flotation sac on its head to drift and search for food.`,
     eggBase: 'potw-489', eggGroup: ['Water 1', 'Fairy'],
     hp: 80, attack: 80, defense: 80, spAttack: 80, spDefense: 80, speed: 80,

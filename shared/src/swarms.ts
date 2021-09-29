@@ -3,12 +3,12 @@ import { BadgeId } from "./pokemon/types";
 import * as P from './type-pokemon'
 
 export const Swarms: {[region in RegionType]: BadgeId} = {
-  'Africa / Middle East': P.Gible,
-  'Asia': P.Bronzor,
-  'Australia / New Zealand': P.Munchlax,
-  'Mediterranean': P.Horsea,
-  'North America': P.Caterpie,
-  "North Europe": P.Pikachu,
-  "Pacific Islands": P.Swablu,
-  "South America": P.Arbok,
+  'Africa / Middle East': P.Blitzle,
+  'Asia': P.Pikachu,
+  'Australia / New Zealand': P.Arbok,
+  'Mediterranean': P.Phione,
+  'North America': P.Starly,
+  "North Europe": P.Eevee,
+  "Pacific Islands": P.Luvdisc,
+  "South America": P.Primeape,
 }
