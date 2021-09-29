@@ -684,15 +684,17 @@ export const StatusMap: IStatusMap = {
     onAfterTargetMove: (inp) => {
       if (inp.move.sound) return new Log() // Ignore
       inp.caster['substituteHp'] -= inp.damage || 0
+      const log = new Log()
+      log.push(logHeal(inp.caster, inp.damage || 0))
       if (inp.caster['substituteHp'] <= 0) {
         removeCondition(inp.caster, 'Substituting')
-        return new Log().add('The substitute broke')
+        return log.add('The substitute broke')
       }
-      return new Log()
+      return log
     },
     onTargetMove: (inp) => {
       if (!inp.move.sound) {
-        inp.move.failed = true
+        inp.move.failed = false // Need to repair damage later
         return new Log()
           .add('The substitute took the damage')
       }

@@ -4103,7 +4103,10 @@ export const Movepool: Movepool = {
       const updatedMove = {...Movepool[terrainToMove[field.locationTerrain]]}
       move.name = updatedMove.name
       log.add(`Nature Power became ${move.name}!`)
-      move.accuracy = updatedMove.accuracy
+      if (move.accuracy !== Infinity) {
+        // Keep perfect accuracy for tests/Lock-On
+        move.accuracy = updatedMove.accuracy
+      }
       move.attackKey = updatedMove.attackKey
       move.defenseKey = updatedMove.defenseKey
       move.criticalHit = updatedMove.criticalHit
@@ -5947,7 +5950,7 @@ export const Movepool: Movepool = {
     aoe: 'Self',
     onBeforeMove: ({caster, move}) => {
       const log = new Log()
-      if (caster.currentHp < caster.totalHp / 4) {
+      if (caster.currentHp <= caster.totalHp / 4) {
         log.add('The user is too weak...')
         move.failed = true
       }

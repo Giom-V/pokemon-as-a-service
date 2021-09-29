@@ -464,6 +464,20 @@ test('Weather damage', t => {
   t.not(magikarp.currentHp, magikarp.totalHp, 'Magikarp did not take sandstorm damage!')
 })
 
+test('Weather - Delta Stream', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const field = {...FIELD_BAY}
+  field.weather = {...Weathers['Windy']}
+  const log = attack({
+    caster: golem, casters: [golem],
+    target: magikarp, targets: [magikarp],
+    move: Movepool['Shock Wave'], field, prefix: 'Your',
+  })
+  t.false(log.msg.includes(`It's super effective!`))
+
+})
+
 test('Protection', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}

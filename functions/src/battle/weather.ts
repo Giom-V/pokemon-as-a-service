@@ -154,7 +154,7 @@ export const Weathers: WeathersMapType = {
     turnsActive: 0,
     weatherBall: 'Normal',
     onActivation: () => {
-      return new Log().add('A thick fog has rolled in')
+      return new Log().add('A thick fog has rolled in.')
     },
     onCasterMove: (_, __, move) => {
       move.accuracy *= 0.6 // Lower accuracy
@@ -165,8 +165,11 @@ export const Weathers: WeathersMapType = {
     name: 'Windy',
     turnsActive: 0,
     weatherBall: 'Normal',
-    onCasterMove: (_, target, move) => {
-      if (typeMultiplier(target, move.type)) {
+    onActivation: () => {
+      return new Log().add('A strong wind blows across the field.')
+    },
+    onCasterMove: (_, __, move) => {
+      if (['Electric', 'Ice', 'Rock'].includes(move.type)) {
         move.type = 'Status' // Ignore weaknesses
       }
       return new Log()
