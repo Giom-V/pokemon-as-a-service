@@ -11,7 +11,7 @@ import * as P from './type-pokemon'
  * Simple badge IDs for the species that have a 4x shiny chance.
  */
 export const babyProduced: BadgeId[] = [
-  P.Geodude,
+  P.Buizel,
 ]
 
 /**
@@ -19,12 +19,12 @@ export const babyProduced: BadgeId[] = [
  * Note that this only is for labels, and has no pragmatic effect.
  */
 export const parents: BadgeId[] = [
-  Pokemon(P.Graveler, {var: 1}),
-  Pokemon(P.Graveler, {var: 2}),
-  Pokemon(P.Graveler, {var: 3}),
-  Pokemon(P.Golem, {var: 1}),
-  Pokemon(P.Golem, {var: 2}),
-  Pokemon(P.Golem, {var: 3}),
+  Pokemon(P.Buizel, {var: 1}),
+  Pokemon(P.Buizel, {var: 2}),
+  Pokemon(P.Buizel, {var: 3}),
+  Pokemon(P.Floatzel, {var: 1}),
+  Pokemon(P.Floatzel, {var: 2}),
+  Pokemon(P.Floatzel, {var: 3}),
 ]
 
 export const history: BadgeId[] = [
@@ -108,4 +108,10 @@ export const history: BadgeId[] = [
   Pokemon(P.Snover, {var: 2}),
   Pokemon(P.Abomasnow, {var: 1}),
   Pokemon(P.Abomasnow, {var: 2}),
+  Pokemon(P.Graveler, {var: 1}),
+  Pokemon(P.Graveler, {var: 2}),
+  Pokemon(P.Graveler, {var: 3}),
+  Pokemon(P.Golem, {var: 1}),
+  Pokemon(P.Golem, {var: 2}),
+  Pokemon(P.Golem, {var: 3}),
 ]
