@@ -173,7 +173,8 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   const userRef = db.collection('users').doc(userId)
   const user = await db.runTransaction(async transaction => {
     const userDoc = await transaction.get(userRef)
-    const {lastDayCareDate} = userDoc.data() as Users.Doc
+    const user = userDoc.data() as Users.Doc
+    const {lastDayCareDate} = user
     if (lastDayCareDate) {
       const timeDiff = Date.now() - lastDayCareDate
       const minutes = Math.ceil((COOLDOWN_MS - timeDiff) / 1000 / 60) // ms -> min
