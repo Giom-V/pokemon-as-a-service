@@ -1257,6 +1257,18 @@ export const Inventory: Inventory = {
     name: 'Fairy Gem',
     onCasterMove: gem('Fairy'),
   },
+  chilldrive: {
+    name: 'Chill Drive',
+  },
+  burndrive: {
+    name: 'Burn Drive',
+  },
+  shockdrive: {
+    name: 'Shock Drive',
+  },
+  dousedrive: {
+    name: 'Douse Drive',
+  },
   mentalherb: {
     name: 'Mental Herb',
     onTurnEnd: (caster) => {

@@ -69,7 +69,7 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Wonder Room' | 'Venoshock' | 'Telekinesis' | 'Magic Room' |
     'Smack Down' | 'Storm Throw' | 'Flame Burst' | 'Sludge Wave' | 'Electro Ball' |
     'Soak' | 'Flame Charge' | 'Low Sweep' | 'Chip Away' |
-    'Clear Smog' | 'Stored Power' | 'Quick Guard' | /* 'Heal Pulse' | */ 'Sky Drop' |
+    'Clear Smog' | 'Stored Power' | 'Quick Guard' | 'Heal Pulse' | 'Sky Drop' |
     'Shift Gear' | 'Incinerate' |  'Reflect Type' | 'Conversion' | 'Conversion2' |
     'Substitute' | 'Sand Tomb' | 'Fire Spin' | 'Whirlpool' | 'Wrap' |
     'Final Gambit' | 'Bestow' | 'Water Pledge' | 'Grass Pledge' | 'Fire Pledge' |
@@ -85,9 +85,21 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Horn Drill' | 'Sheer Cold' | 'Guillotine' | 'Fissure' |
     'Poison Gas' | 'Charge' | 'Magnet Rise' | 'Attract' | 'Captivate' | 'Wide Guard' |
     'Endure' | 'Imprison' | 'Bone Rush' | 'Lucky Chant' | 'Drain Punch' | 'Sharpen' |
-    'Flower Shield' |
-    /* Taunt | Natural Gift | Detect | Recycle | */
-    /* 'Milk Drink' | 'Recover' | 'Refresh' | 'Synthesis' | 'Shore Up' | 'Slack Off' |
-    'Purify' | 'Rest' | 'Roost' | 'Softboiled' | 'Moonlight' | 'Morning Sun' | Aromatherapy */
+    'Flower Shield' | 'Detect' | 'Taunt' | 'Double Team' | 'Sweet Scent' |
+    'Recycle' | 'Refresh' | 'Smokescreen' | 'Flash' | 'Minimize' |
+    /* Natural Gift | Fling | Lock-On | Mind Reader | Stockpile | Spit Up | Swallow | 
+    Foresight | Destiny Bond */
+    'Milk Drink' | 'Recover' | 'Synthesis' | 'Shore Up' | 'Slack Off' |
+    'Purify' | 'Rest' | 'Soft-Boiled' | 'Roost' | 'Moonlight' | 'Morning Sun' |
+    'Aromatherapy' | 'Heal Bell' |
+    'Aromatic Mist' | 'Baby-Doll Eyes' | 'Belch' | 'Boomburst' | 'Celebrate' |/*
+    'Crafty Shield' | 'Electric Terrain' |*/ 'Electrify' |/* 'Flying Press' |*/
+    "Forest's Curse" | 'Freeze-Dry' |/* 'Geomancy' | 'Grassy Terrain' |*/
+    'Happy Hour' | 'Hold Back' | 'Infestation' | 'Ion Deluge' |/* 'King\'s Shield' |*/
+    "Land's Wrath" | /*'Magnetic Flux' | */'Mat Block' |/* 'Misty Terrain' |*/
+    'Mystical Fire' | 'Noble Roar' | 'Nuzzle' | 'Oblivion Wing' | 'Parabolic Charge' |
+    'Phantom Force' | 'Play Nice' | 'Powder' | 'Power-Up Punch' |
+    /*'Spiky Shield' |*/ 'Topsy-Turvy' | 'Trick-or-Treat' | 'Water Shuriken' |
+    'Precipice Blades' | 'Origin Pulse' | 'Dragon Ascent' | 'Hyperspace Fury' |
     'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield' |
     'Noop' | 'NoopAoeSelf'

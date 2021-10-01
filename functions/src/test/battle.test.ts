@@ -125,6 +125,7 @@ const FIELD_BAY: Field = {
   locationTerrain: 'Bay',
   wonderRoom: 0,
   magicRoom: 0,
+  ions: false,
   sides: {
     Opposing: {
       lightscreen: 0,
@@ -711,4 +712,113 @@ test('Aoe - Self', t => {
   // Prove nothing happened
   t.is(golem.currentHp, golem.totalHp)
   t.false(log.msg.includes(`It's not very effective...`))
+})
+
+test('Aoe - Nearby Opponents - Center', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const electrode = {...ELECTRODE}
+  const cubone = {...CUBONE}
+  const move = {...Movepool['Acid']}
+  move.accuracy = Infinity
+  move.criticalHit = Infinity
+
+  const log = attack({
+    caster: magikarp, casters: [magikarp],
+    target: electrode, targets: [golem, electrode, cubone],
+    move, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.not(golem.currentHp, golem.totalHp, 'Golem took no damage')
+  t.not(electrode.currentHp, electrode.totalHp, 'Electrode took no damage')
+  t.not(cubone.currentHp, cubone.totalHp, 'Cubone took no damage')
+  t.true(log.msg.includes('A critical hit on Electrode!'))
+})
+
+test('Aoe - Nearby Opponents - Left', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const electrode = {...ELECTRODE}
+  const cubone = {...CUBONE}
+  const move = {...Movepool['Acid']}
+  move.accuracy = Infinity
+  move.criticalHit = Infinity
+
+  const log = attack({
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem, electrode, cubone],
+    move, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.not(golem.currentHp, golem.totalHp, 'Golem took no damage')
+  t.not(electrode.currentHp, electrode.totalHp, 'Electrode took no damage')
+  t.is(cubone.currentHp, cubone.totalHp, 'Cubone took damage')
+})
+
+test('Aoe - Everyone', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const electrode = {...ELECTRODE}
+  const cubone = {...CUBONE}
+  const move = {...Movepool['Surf']}
+  move.accuracy = Infinity
+  move.criticalHit = Infinity
+
+  const log = attack({
+    caster: magikarp, casters: [magikarp, golem],
+    target: cubone, targets: [electrode, cubone],
+    move, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.not(golem.currentHp, golem.totalHp, 'Golem took no damage')
+  t.not(electrode.currentHp, electrode.totalHp, 'Electrode took no damage')
+  t.not(cubone.currentHp, cubone.totalHp, 'Cubone took no damage')
+})
+
+test('Substitute - Broke', t => {
+  // Verify substitute works as expected
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const move = {...Movepool['Fissure']}
+  move.accuracy = Infinity
+
+  // Golem should set up sub first
+  const log = attack({
+    caster: golem, casters: [golem],
+    target: magikarp, targets: [magikarp],
+    move: {...Movepool.Substitute},
+    field: FIELD_BAY, prefix: 'Your',
+  })
+  t.not(golem.currentHp, golem.totalHp, 'Golem took no penalty for using Substitute')
+  log.push(attack({
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem],
+    move, field: FIELD_BAY, prefix: 'Your',
+  }))
+  t.log(log)
+  t.is(golem.currentHp, golem.totalHp * .75, 'Golem took damage')
+  t.true(log.msg.includes('The substitute took the damage'))
+  t.true(log.msg.includes('The substitute broke'))
+})
+
+test('Substitute - Sound', t => {
+  // Verify substitute works as expected
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  golem.conditions = [StatusMap['Substituting']]
+  const move = {...Movepool['Snarl']}
+  move.accuracy = Infinity
+
+  // Golem should set up sub first
+  const log = attack({
+    caster: golem, casters: [golem],
+    target: magikarp, targets: [magikarp],
+    move: {...Movepool.Substitute},
+    field: FIELD_BAY, prefix: 'Your',
+  })
+  log.push(attack({
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem],
+    move, field: FIELD_BAY, prefix: 'Your',
+  }))
+  t.not(golem.currentHp, golem.totalHp, 'Golem took no damage')
+  t.false(log.msg.includes('The substitute took the damage'))
+  t.false(log.msg.includes('The substitute broke'))
 })

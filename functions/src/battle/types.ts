@@ -267,7 +267,10 @@ export type TStatus =
   'Substituting' |
   'Lucky' |
   'Taunted' |
-  'Minimized'
+  'Minimized' |
+  'Electrified' |
+  'MatUp' |
+  'Powdered'
 
 /**
  * Represents a status effect or condition in battle.
@@ -415,6 +418,10 @@ export interface Field {
    * Number of turns remaining for Magic Room.
    */
   magicRoom: number
+  /**
+   * Whether there are ions on the field (See Ion Deluge).
+   */
+  ions: boolean
   /**
    * The conditions that exist on a part of the battle field.
    */

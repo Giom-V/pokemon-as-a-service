@@ -207,15 +207,46 @@ export function attack(params: AttackParams): Log {
     })
   } else {
     // Damage-dealing move
-    const targetList = [target]
+    let targetList: (Pokemon | undefined)[] = [target]
     if (move.aoe === 'Random Opponent') {
       targetList[0] = randomItem(params.targets)
+    } else if (move.aoe === 'All Opponents') {
+      targetList = params.targets
+    } else if (move.aoe === 'Nearby Opponents') {
+      const indexOfOpponent = params.targets.indexOf(target)
+      if (indexOfOpponent <= -1) {
+        // Just in case
+        // If there are less than 3, pass undefineds and handle them below
+        targetList = [target, params.targets[0], params.targets[1]]
+      } else {
+        targetList = [
+          params.targets[indexOfOpponent - 1],
+          target,
+          params.targets[indexOfOpponent + 1],
+        ]
+      }
+    } else if (move.aoe === 'Everyone') {
+      const indexOfPlayer = params.casters.indexOf(caster)
+      // Get everyone sans player
+      targetList = [
+        ...params.targets,
+        ...params.casters.slice(0, indexOfPlayer),
+        ...params.casters.slice(indexOfPlayer)
+      ]
     }
-    // TODO: Here we should update target list in other AOE modes
+    const many = targetList.filter(t => t).length > 1
+    // Adjust move power based on the number of targets
+    move.power /= targetList.length
+    move.power *= (targetList.length > 1 ? 1.2 : 1)
     targetList.forEach(target => {
+      if (!target) return // This target is undefined
       // Check accuracy
       if (move.accuracy < Math.random()) {
-        log.add('The attack missed!')
+        if (many) {
+          log.add(`The attack missed on ${target.species}!`)
+        } else {
+          log.add('The attack missed!')
+        }
         return
       } // Miss. Exit now.
       const {mult} = log.push(typeMultiplier(target, move.type)) as TypeMultiplier
@@ -225,7 +256,11 @@ export function attack(params: AttackParams): Log {
       // Critical Hit calculator
       const {crit} = log.push(criticalHit(caster, move)) as CriticalHit
       if (move.power > 0 && crit) {
-        log.add('A critical hit!')
+        if (many) {
+          log.add(`A critical hit on ${target.species}!`)
+        } else {
+          log.add('A critical hit!')
+        }
         move.power *= 1.5
       }
       const defenseKey = (() => {
@@ -770,6 +805,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
   if (field.magicRoom) {
     field.magicRoom--
   }
+  field.ions = false;
   ['Your', 'Opposing'].forEach(side => {
     // Decrement number params
     const numberParams = ['reflect', 'lightscreen', 'mist', 'tailwind', 'marsh', 'firefield', 'rainbow']
@@ -847,6 +883,7 @@ export function execute(
     mudSport: 0,
     magicRoom: 0,
     wonderRoom: 0,
+    ions: false,
     sides: {
       Your: {
         reflect: 0,

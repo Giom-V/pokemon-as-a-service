@@ -23,7 +23,7 @@ moves.forEach(([moveId, move]) => {
     if (move.type === 'Status') {
         return
     }
-    console.log(`   '${moveId}': { type: '${move.type}', attackKey: '${move.attackKey}', power: ${move.power}, accuracy: ${move.accuracy}, flavor: "${move.flavor}" },`)
+    console.log(`   "${moveId}": { type: '${move.type}', attackKey: '${move.attackKey}', power: ${move.power}, accuracy: ${move.accuracy}, flavor: "${move.flavor}" },`)
 })
 console.log('}')
 
@@ -34,7 +34,7 @@ moves.forEach(([moveId, move]) => {
     if (move.power !== 0) {
         return
     }
-    console.log(`   '${moveId}',`)
+    console.log(`   "${moveId}",`)
 })
 
 console.log(']')

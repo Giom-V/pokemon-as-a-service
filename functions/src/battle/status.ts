@@ -132,6 +132,17 @@ export const StatusMap: IStatusMap = {
       return new Log()
     }
   },
+  Electrified: {
+    name: 'Electrified', turnsActive: 0,
+    onTargetMove: ({move}) => {
+      move.type = 'Electric'
+      return new Log()
+    },
+    onTurnEnd: (battler) => {
+      removeCondition(battler, 'Electrified')
+      return new Log()
+    },
+  },
   Encore: {
     name: 'Encore',
     turnsActive: 0,
@@ -422,6 +433,21 @@ export const StatusMap: IStatusMap = {
       return log
     },
   },
+  MatUp: {
+    name: 'MatUp',
+    turnsActive: 0,
+    onTurnEnd: (caster) => {
+      removeCondition(caster, 'MatUp')
+      return nop()
+    },
+    onTargetMove: ({target, move}) => {
+      if (move.power > 0) {
+        move.failed = true // Move fails
+        return new Log().add(`${target.species} protected itself!`)
+      }
+      return new Log() // No protection
+    },
+  },
   Outraged: {
     name: 'Outraged',
     turnsActive: 0,
@@ -506,6 +532,21 @@ export const StatusMap: IStatusMap = {
       log.add(`${target.species} took more damage from the severe poison`)
       return log
     },
+  },
+  Powdered: {
+    name: 'Powdered', turnsActive: 0,
+    onTargetMove: ({caster, move}) => {
+      if (move.type !== 'Fire') return new Log()
+      const ratio = (() => {
+        if (getCondition(caster, 'Raid')) return 32
+        return 4
+      })()
+      const log = new Log()
+      log.add(`The powder blew up in ${caster.species}'s face!'`)
+      log.push(logDamage(caster, caster.totalHp / ratio))
+      move.failed = true
+      return log
+    }
   },
   Protect: {
     name: 'Protect',
@@ -683,11 +724,11 @@ export const StatusMap: IStatusMap = {
     },
     onAfterTargetMove: (inp) => {
       if (inp.move.sound) return new Log() // Ignore
-      inp.caster['substituteHp'] -= inp.damage || 0
+      inp.target['substituteHp'] -= inp.damage || 0
       const log = new Log()
-      log.push(logHeal(inp.caster, inp.damage || 0))
-      if (inp.caster['substituteHp'] <= 0) {
-        removeCondition(inp.caster, 'Substituting')
+      log.push(logHeal(inp.target, inp.damage || 0))
+      if (inp.target['substituteHp'] <= 0) {
+        removeCondition(inp.target, 'Substituting')
         return log.add('The substitute broke')
       }
       return log
