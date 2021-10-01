@@ -56,7 +56,7 @@ export interface Berry extends Item {
 }
 
 export type Category = 'balls' | 'items' | 'hold' | 'treasure' | 'berry' |
-  'battle' | 'tms' | 'trs' | 'key' | 'fertilizer'
+  'battle' | 'tms' | 'trs' | 'key' | 'fertilizer' | 'megastone'
 
 const HELD_TYPE_ITEM = (label: string, type: Type, buy = 12): Item => {
   return {
@@ -184,6 +184,16 @@ const ITEMS_POKEBALLS: ItemList = {
     description: 'A Poké Ball that can catch Pokémon which inhabit a dream world.',
     buy: 8, sell: 6,
   }),
+  beastball: Pokeball({
+    label: 'Beast Ball',
+    description: 'A Poké Ball from an island region. What is can capture is unknown.',
+    buy: 0, sell: 0,
+  }),
+  cherishball: Pokeball({
+    label: 'Cherish Ball',
+    description: 'A Poké Ball that is used for ceremonies. You cannot use it.',
+    buy: 0, sell: 0,
+  }),
 }
 
 const ITEMS_TREASURE: ItemList = {
@@ -241,6 +251,11 @@ const ITEMS_TREASURE: ItemList = {
     label: 'Comet Shard',
     description: 'A real piece of space, something that is highly valuable.',
     sell: 16,
+  }),
+  rarebone: Treasure({
+    label: 'Rare Bone',
+    description: 'An old bone from the ground. Who did it belong to?',
+    sell: 10,
   }),
   prettywing: Treasure({
     label: 'Pretty Wing',
@@ -1595,13 +1610,13 @@ const ITEMS_TMS: ItemList = {
     buy: 0, sell: 15,
   }),
   // [TX('tm', 'Infestation')]: genTm(61, 'Infestation', {}),
-  [TX('tm', 'Head Smash')]: genTm(61, 'Head Smash', {}),
-  // [TX('tm', 'Power-Up Punch')]: genTm(61, 'Power-Up Punch', {}),
-  [TX('tm', 'Petal Blizzard')]: genTm(61, 'Petal Blizzard', {}),
-  // [TX('tm', 'Parabolic Charge')]: genTm(61, 'Parabolic Charge', {}),
-  [TX('tm', 'Play Rough')]: genTm(66, 'Play Rough', {}),
-  [TX('tm', 'Psyshock')]: genTm(67, 'Psyshock', {}),
-  [TX('tm', 'Glaciate')]: genTm(68, 'Glaciate', {}),
+  // [TX('tm', 'Head Smash')]: genTm(62, 'Head Smash', {}),
+  // [TX('tm', 'Power-Up Punch')]: genTm(63, 'Power-Up Punch', {}),
+  // [TX('tm', 'Petal Blizzard')]: genTm(64, 'Petal Blizzard', {}),
+  // [TX('tm', 'Parabolic Charge')]: genTm(65, 'Parabolic Charge', {}),
+  // [TX('tm', 'Play Rough')]: genTm(66, 'Play Rough', {}),
+  // [TX('tm', 'Psyshock')]: genTm(67, 'Psyshock', {}),
+  // [TX('tm', 'Glaciate')]: genTm(68, 'Glaciate', {}),
   [TX('tm', 'Spark')]: genTm(69, 'Spark', {
     buy: 0, sell: 15,
   }),
@@ -1913,7 +1928,16 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Venom Drench')]: genTr(85, 'Venom Drench', {
     buy: 0, sell: 5,
   }),
-  // [TX('tr', 'Sweet Scent')]: genTr(86, 'Sweet Scent', {
+  // [TX('tr', 'Flash')]: genTr(86, 'Sweet Scent', {
+  //   buy: 0, sell: 5,
+  // }),
+    // [TX('tr', 'Sweet Scent')]: genTr(86, 'Sweet Scent', {
+  //   buy: 0, sell: 5,
+  // }),
+  // [TX('tr', 'Taunt')]: genTr(86, 'Sweet Scent', {
+  //   buy: 0, sell: 5,
+  // }),
+  // [TX('tr', 'Roost')]: genTr(86, 'Sweet Scent', {
   //   buy: 0, sell: 5,
   // }),
   /*[TX('tr', 'Electric Terrain')]: genTr(79, 'Electric Terrain', {
