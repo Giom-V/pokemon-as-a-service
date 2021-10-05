@@ -67,13 +67,15 @@ class PokeMart extends PolymerElement {
           display: inline-block;
         }
 
-        #mart-buy-2 paper-input,
-        #mart-bazaar paper-input,
-        #mart-sell-2 paper-input {
+        paper-input {
           width: 3em;
           margin-top: -44px;
           display: inline-block;
           margin-left: 8px;
+        }
+
+        sprite-item {
+          cursor: pointer;
         }
       </style>
 
@@ -90,20 +92,83 @@ class PokeMart extends PolymerElement {
           </div>
         </collapsible-card>
 
-        <collapsible-card>
+        <collapsible-card id="card-buy">
           <span slot="title">Buy</span>
-          <div id="mart-buy-2"></div>
+          <template is="dom-repeat" items="{{buyItems}}" as="cat">
+            <h2>{{cat.label}}</h2>
+            <template is="dom-repeat" items="{{cat.items}}" as="i">
+              <sprite-item item="{{i.key}}" on-mouseover="hoverItem" on-tap="selectItem"
+                data-exchange="buy"></sprite-item>
+            </template>
+            <br>
+
+            <paper-button raised class$="{{cat.key}}">
+              <span></span>
+              <sprite-item item="pokeball"></sprite-item>
+              &emsp; ➡ &emsp;
+              <span></span> <img /> <span></span>
+            </paper-button>
+              <br>
+            <p>Purchase how many?</p>
+
+            <paper-input value="1" type="number" min="1" max="99"
+              class$="{{cat.key}}"></paper-input>
+            <span class$="{{cat.key}}"></span>
+
+          </template>
         </collapsible-card>
 
-        <collapsible-card>
+        <collapsible-card id="card-sell">
           <span slot="title">Sell</span>
-          <div id="mart-sell-2"></div>
+          <template is="dom-repeat" items="{{sellItems}}" as="cat">
+            <h2>{{cat.label}}</h2>
+            <template is="dom-repeat" items="{{cat.items}}" as="i">
+              <sprite-item item="{{i.key}}" on-mouseover="hoverItem" on-tap="selectItem"
+                data-exchange="sell"></sprite-item>
+            </template>
+            <br>
+
+            <paper-button raised class$="{{cat.key}}">
+              <span></span> <img /> <span></span>
+              &emsp; ➡ &emsp;
+              <span></span>
+              <sprite-item item="pokeball"></sprite-item>
+            </paper-button>
+            <br>
+            <p>Sell how many?</p>
+
+            <paper-input value="1" type="number" min="1" max="99"
+              class$="{{cat.key}}"></paper-input>
+            <span class$="{{cat.key}}"></span>
+
+          </template>
         </collapsible-card>
 
-        <collapsible-card>
+        <collapsible-card id="card-bazaar">
           <span slot="title">Bazaar</span>
           <p>The open bazaar features traveling merchants from all over.</p>
-          <div id="mart-bazaar"></div>
+          <template is="dom-repeat" items="{{bazaarItems}}" as="cat">
+            <h2>{{cat.name}}</h2>
+            <template is="dom-repeat" items="{{cat.items}}" as="i">
+              <sprite-item item="{{i.name}}" on-mouseover="hoverItem" on-tap="selectItem"
+                data-exchange="bazaar" data-merchant="{{cat.key}}">
+              </sprite-item>
+            </template>
+            <br>
+
+            <paper-button raised class$="{{cat.key}}">
+              <span></span>
+              <sprite-item item="{{cat.currency}}"></sprite-item>
+              &emsp; ➡ &emsp;
+              <span></span> <img /> <span></span>
+            </paper-button>
+              <br>
+            <p>Purchase how many?</p>
+
+            <paper-input value="1" type="number" min="1" max="{{cat.max}}"
+              class$="{{cat.key}}"></paper-input>
+            <span class$="{{cat.key}}"></span>
+          </template>
         </collapsible-card>
 
         <collapsible-card>
@@ -137,6 +202,18 @@ class PokeMart extends PolymerElement {
     this.$.pokemon.update(userData)
   }
 
+  getItemsOfCategory(action, category) {
+    let entries = Object.entries(ITEMS)
+    if (action === 'buy') {
+      entries = entries
+        .filter(([_, value]) => value.buy > 0 && value.category === category)
+    } else if (action === 'sell') {
+      entries = entries
+        .filter(([_, value]) => value.sell > 0 && value.category === category)
+    }
+    return entries.map(([key, value]) => ({...value, key}))
+  }
+
   updateMart2Items() {
     if (this.loadMart2) {
       // Perform this once per page load
@@ -145,246 +222,86 @@ class PokeMart extends PolymerElement {
     console.log('Load mart HTML')
     // Implement all of the logic for the second version of the mart
     // Inflate v2
-    const htmlBuy = {}
-    const htmlSell = {}
-    for (const [key, item] of Object.entries(ITEMS)) {
-      if (item.buy > 0) {
-        if (!htmlBuy[item.category]) {
-          htmlBuy[item.category] = ''
-        }
-        // Populate the icon
-        htmlBuy[item.category] += `<sprite-item item="${key}"
-          class="mart-buy-item" data-key="${key}" data-cat="${item.category}"></sprite-item>`
-      }
-      if (item.sell > 0) {
-        if (!htmlSell[item.category]) {
-          htmlSell[item.category] = ''
-        }
-        // Populate the icon
-        htmlSell[item.category] += `<sprite-item item="${key}"
-          class="mart-sell-item" data-key="${key}" data-cat="${item.category}"></sprite-item>`
-      }
-    }
+    const buyItems = [{
+      key: 'balls',
+      label: 'Poké Balls',
+      items: this.getItemsOfCategory('buy', 'balls')
+    }, {
+      key: 'items',
+      label: 'Other Items',
+      items: this.getItemsOfCategory('buy', 'items')
+    }, {
+      key: 'hold',
+      label: 'Hold Items',
+      items: this.getItemsOfCategory('buy', 'hold')
+    }, {
+      key: 'berry',
+      label: 'Berries',
+      items: this.getItemsOfCategory('buy', 'berry')
+    }, {
+      key: 'fertilizer',
+      label: 'Fertilizers',
+      items: this.getItemsOfCategory('buy', 'fertilizer')
+    }, {
+      key: 'battle',
+      label: 'Battle Items',
+      items: this.getItemsOfCategory('buy', 'battle')
+    }, {
+      key: 'tms',
+      label: 'TMs',
+      items: this.getItemsOfCategory('buy', 'tms')
+    }, {
+      key: 'trs',
+      label: 'TRs',
+      items: this.getItemsOfCategory('buy', 'trs'),
+    }];
+    this.set('buyItems', buyItems);
 
-    const categoriesBuy = [{
-      title: 'Poké Balls',
-      key: 'balls'
+    const sellItems = [{
+      key: 'balls',
+      label: 'Poké Balls',
+      items: this.getItemsOfCategory('sell', 'balls')
     }, {
-      title: 'Items',
-      key: 'items'
+      key: 'items',
+      label: 'Other Items',
+      items: this.getItemsOfCategory('sell', 'items')
     }, {
-      title: 'Hold Items',
-      key: 'hold'
-    }, /*{
-      title: 'Treasure',
-      key: 'treasure'
-    }, */{
-      title: 'Berries',
-      key: 'berry'
+      key: 'hold',
+      label: 'Hold Items',
+      items: this.getItemsOfCategory('sell', 'hold')
     }, {
-      title: 'Fertilizer',
-      key: 'fertilizer'
+      key: 'treasure',
+      label: 'Treasure',
+      items: this.getItemsOfCategory('sell', 'treasure')
     }, {
-      title: 'Battle Items',
-      key: 'battle'
+      key: 'berry',
+      label: 'Berries',
+      items: this.getItemsOfCategory('sell', 'berry')
     }, {
-      title: 'TMs',
-      key: 'tms'
+      key: 'fertilizer',
+      label: 'Fertilizers',
+      items: this.getItemsOfCategory('sell', 'fertilizer')
     }, {
-      title: 'TRs',
-      key: 'trs'
-    }]
+      key: 'battle',
+      label: 'Battle Items',
+      items: this.getItemsOfCategory('sell', 'battle')
+    }, {
+      key: 'tms',
+      label: 'TMs',
+      items: this.getItemsOfCategory('sell', 'tms')
+    }, {
+      key: 'trs',
+      label: 'TRs',
+      items: this.getItemsOfCategory('sell', 'trs'),
+    }];
+    this.set('sellItems', sellItems);
 
-    const categoriesSell = [{
-      title: 'Poké Balls',
-      key: 'balls'
-    }, {
-      title: 'Items',
-      key: 'items'
-    }, {
-      title: 'Hold Items',
-      key: 'hold'
-    }, {
-      title: 'Treasure',
-      key: 'treasure'
-    }, {
-      title: 'Berries',
-      key: 'berry'
-    }, {
-      title: 'Fertilizer',
-      key: 'fertilizer'
-    }, {
-      title: 'Battle Items',
-      key: 'battle'
-    }, {
-      title: 'TMs',
-      key: 'tms'
-    }, {
-      title: 'TRs',
-      key: 'trs'
-    }]
+    const bazaarItems = Object.entries(BAZAAR)
+      .filter(([key, merchant]) => !merchant.isOpen(Date.now(), this.items))
+      .map(([key, merchant]) => ({...merchant, key, max: merchant.maxItems || 99}))
+    this.set('bazaarItems', bazaarItems)
 
-    this.$['mart-buy-2'].innerHTML = ``
-    for (const cat of categoriesBuy) {
-      this.$['mart-buy-2'].innerHTML += `<h2>${cat.title}</h2>
-        ${htmlBuy[cat.key]}<br>
-        <paper-button raised id="mart-2-buy-${cat.key}">
-          <span></span>
-          <img src="${Sprite.item('pokeball')}" />
-          &emsp; ➡ &emsp;
-          <span></span> <img /> <span></span>
-        </paper-button><br>
-        Purchase how many?
-        <paper-input value="1" type="number" min="1" max="99"
-          data-cat="${cat.key}" class="buy inc"
-          id="mart-2-buy-${cat.key}-in">
-        </paper-input><br>
-        <small id="mart-2-buy-${cat.key}-ctx"></small>`
-    }
-
-    this.$['mart-sell-2'].innerHTML = ``
-    for (const cat of categoriesSell) {
-      this.$['mart-sell-2'].innerHTML += `<h2>${cat.title}</h2>
-        ${htmlSell[cat.key]}<br>
-        <paper-button raised id="mart-2-sell-${cat.key}">
-          <span></span> <img /> <span></span>
-          &emsp; ➡ &emsp;
-          <span></span>
-          <img src="${Sprite.item('pokeball')}" />
-        </paper-button><br>
-        Sell how many?
-        <paper-input value="1" type="number" min="1" max="99"
-          data-cat="${cat.key}" class="sell inc"
-          id="mart-2-sell-${cat.key}-in">
-        </paper-input><br>
-        <small id="mart-2-sell-${cat.key}-ctx"></small>`
-    }
-
-    this.$['mart-bazaar'].innerHTML = ``
-    for (const [key, merchant] of Object.entries(BAZAAR)) {
-      if (!merchant.isOpen(Date.now(), this.items))
-      {
-        this.$['mart-bazaar'].innerHTML += `<h3>${merchant.name}</h3><br>`
-        for (const item of merchant.items) {
-          this.$['mart-bazaar'].innerHTML += `<sprite-item item="${item.name}"
-            class="mart-bazaar-item" data-key="${item.name}" data-merchantid="${key}"></sprite-item>`
-        }
-
-        const max = (() => {
-          if (merchant.maxItems) return merchant.maxItems
-          return 99
-        })()
-
-        this.$['mart-bazaar'].innerHTML += `
-          <br>
-          <paper-button raised id="mart-bazaar-${key}">
-            <span></span>
-            <img src="${Sprite.item(merchant.currency)}" />
-            &emsp; ➡ &emsp;
-            <span></span> <img /> <span></span>
-          </paper-button><br>
-          Swap items for how many?
-          <paper-input value="1" type="number" min="1" max="${max}"
-            data-merchantid="${key}" class="merchant inc"
-            value="1"
-            id="mart-bazaar-${key}-in">
-          </paper-input><br>
-          <small id="mart-bazaar-${key}-ctx"></small>`
-      }
-    }
-
-    window.requestAnimationFrame(() => {
-      this.mart2Buy = {}
-      this.$.base.querySelectorAll('.mart-buy-item').forEach(el => {
-        el.onclick = (() => {
-          const button = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}`)
-          const input = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}-in`)
-          const price = button.querySelectorAll('span')[0]
-          const buying = button.querySelectorAll('span')[1]
-          const label = button.querySelectorAll('span')[2]
-          const img = button.querySelectorAll('img')[1]
-          price.innerText = (ITEMS[el.dataset.key].buy * input.value).toLocaleString()
-          buying.innerText = Number(input.value).toLocaleString()
-          this.mart2Buy[el.dataset.cat] = ITEMS[el.dataset.key].buy
-          label.innerText = ITEMS[el.dataset.key].label
-          button.disabled = ITEMS[el.dataset.key].buy * input.value > this.items.pokeball
-          img.src = Sprite.item(el.dataset.key)
-          const ctx = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}-ctx`)
-          ctx.innerHTML = `In bag: <b>Poké Balls x${this.items.pokeball.toLocaleString()}</b>
-            - <b>${ITEMS[el.dataset.key].label} x${
-                (this.items[el.dataset.key] || 0).toLocaleString()}</b>`
-          button.onclick = () => {
-            button.disabled = true
-            this.exchange(el.dataset.key, input.value)
-              .then(() => {
-                ctx.innerText = `Bought!`
-              })
-              .catch(e => {
-                ctx.innerText = e.message
-              })
-              .finally(() => {
-                button.disabled = false
-              })
-            // Forces a reset as the top-level update function is called again
-            // As we've modified our bag
-            // This shouldn't happen later
-          }
-        })
-      })
-
-      this.$.base.querySelectorAll('paper-input.buy.inc').forEach(el => {
-        el.oninput = (() => {
-          const cost = this.mart2Buy[el.dataset.cat]
-          if (!cost) return
-          const button = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}`)
-          const input = this.$.base.querySelector(`#mart-2-buy-${el.dataset.cat}-in`)
-          const price = button.querySelectorAll('span')[0]
-          const buying = button.querySelectorAll('span')[1]
-          price.innerText = (cost * input.value).toLocaleString()
-          buying.innerText = Number(input.value).toLocaleString()
-          button.disabled = cost * input.value > this.items.pokeball
-        })
-      })
-    })
-
-    this.mart2Sell = {}
-    this.$.base.querySelectorAll('.mart-sell-item').forEach(el => {
-      el.onclick = (() => {
-        const button = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}`)
-        const input = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}-in`)
-        const selling = button.querySelectorAll('span')[0]
-        const label = button.querySelectorAll('span')[1]
-        const price = button.querySelectorAll('span')[2]
-        const img = button.querySelectorAll('img')[0]
-        selling.innerText = Number(input.value).toLocaleString()
-        label.innerText = ITEMS[el.dataset.key].label
-        price.innerText = (ITEMS[el.dataset.key].sell * input.value).toLocaleString()
-        button.disabled = this.items[el.dataset.key] < input.value
-        this.mart2Sell[el.dataset.cat] = ITEMS[el.dataset.key].sell
-        img.src = Sprite.item(el.dataset.key)
-        const ctx = this.$.base.querySelector(`#mart-2-sell-${el.dataset.cat}-ctx`)
-          ctx.innerHTML = `In bag: 
-          <b>${ITEMS[el.dataset.key].label} x${
-              (this.items[el.dataset.key] || 0).toLocaleString()}</b>
-          - <b>Poké Balls x${this.items.pokeball.toLocaleString()}</b>`
-        button.onclick = () => {
-          button.disabled = true
-          this.exchangeInverse(el.dataset.key, input.value)
-            .then(() => {
-              ctx.innerHTML = `Sold!`
-            })
-            .catch(e => {
-              ctx.innerText = e.message
-            })
-            .finally(() => {
-              button.disabled = false
-            })
-          // Forces a reset as the top-level update function is called again
-          // As we've modified our bag
-          // This shouldn't happen later
-        }
-      })
-    })
+    console.log(bazaarItems)
 
     this.$.base.querySelectorAll('paper-input.sell.inc').forEach(el => {
       el.oninput = (() => {
@@ -453,6 +370,102 @@ class PokeMart extends PolymerElement {
         button.disabled = cost * input.value > this.items.pokeball
       })
     })
+  }
+
+  hoverItem(ev) {
+    const el = ev.target
+    const key = el.item
+    const exc = el.dataset.exchange
+    // FIXME: item.category fails when data-merchant exists
+    const item = ITEMS[key]
+
+    this.$[`card-${exc}`].querySelector(`span.${item.category}`)
+      .innerText = `${item.label}: ${item.description}`
+  }
+
+  selectItem(ev) {
+    const el = ev.target
+    const key = el.item
+    const exc = el.dataset.exchange
+    const item = ITEMS[key]
+    
+    const card = this.$[`card-${exc}`]
+    const button = card.querySelector(`paper-button.${item.category}`)
+    const input = card.querySelector(`paper-input.${item.category}`)
+    const img = button.querySelector('img')
+    const ctx = card.querySelector(`span.${item.category}`)
+    let price, buying, label;
+
+    if (exc === 'buy') {
+      price = button.querySelectorAll('span')[0]
+      buying = button.querySelectorAll('span')[1]
+      label = button.querySelectorAll('span')[2]
+      button.disabled = item.buy * input.value > this.items.pokeball
+
+      ctx.innerHTML = `In bag: <b>Poké Balls x${this.items.pokeball.toLocaleString()}</b>
+        - <b>${item.label} x${(this.items[key] || 0).toLocaleString()}</b>`
+      button.onclick = () => {
+        button.disabled = true
+        this.exchange(key, input.value)
+          .then(() => {
+            ctx.innerText = `Bought!`
+          })
+          .catch(e => {
+            ctx.innerText = e.message
+          })
+          .finally(() => {
+            button.disabled = false
+          })
+      }
+    } else if (exc === 'sell') {
+      price = button.querySelectorAll('span')[2]
+      buying = button.querySelectorAll('span')[0] // its a misnomer
+      label = button.querySelectorAll('span')[1]
+      button.disabled = this.items[key] < input.value
+
+      ctx.innerHTML = `In bag: <b>${item.label} x${(this.items[key] || 0).toLocaleString()}</b>
+        - <b>Poké Balls x${this.items.pokeball.toLocaleString()}</b>`
+      button.onclick = () => {
+        button.disabled = true
+        this.exchangeInverse(key, input.value)
+          .then(() => {
+            ctx.innerText = `Sold!`
+          })
+          .catch(e => {
+            ctx.innerText = e.message
+          })
+          .finally(() => {
+            button.disabled = false
+          })
+      }
+    } else if (exc === 'bazaar') {
+      const merchant = el.dataset.merchant
+      price = button.querySelectorAll('span')[0]
+      buying = button.querySelectorAll('span')[1]
+      label = button.querySelectorAll('span')[2]
+      button.disabled = item.buy * input.value > this.items.pokeball
+
+      ctx.innerHTML = `In bag: <b>Poké Balls x${this.items.pokeball.toLocaleString()}</b>
+        - <b>${item.label} x${(this.items[key] || 0).toLocaleString()}</b>`
+      button.onclick = () => {
+        button.disabled = true
+        this.exchangeBazaar(key, merchant, input.value)
+          .then(() => {
+            ctx.innerText = `Bought!`
+          })
+          .catch(e => {
+            ctx.innerText = e.message
+          })
+          .finally(() => {
+            button.disabled = false
+          })
+      }
+    }
+
+    price.innerText = (item.buy * input.value).toLocaleString()
+    buying.innerText = Number(input.value).toLocaleString()
+    label.innerText = item.label
+    img.src = Sprite.item(key)
   }
 
   loadPokeballIcons() {
