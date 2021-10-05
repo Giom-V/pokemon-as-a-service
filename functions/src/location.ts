@@ -7,6 +7,16 @@ import { babyProduced, parents } from './shared/breeding-club'
 import { GLOBAL_QUEST_DATE } from './shared/quests'
 import { Swarms } from './shared/swarms'
 
+// Initialize Firebase -- DO NOT DO IN PROD
+try {
+  // const cred = require('./fb-credentials.json')
+  // admin.initializeApp({
+  //   credential: admin.credential.cert(cred),
+  //   databaseURL: "https://pokemon-of-the-week.firebaseio.com",
+  //   storageBucket: "pokemon-of-the-week.appspot.com",
+  // });
+} catch (e) {}
+
 const db = admin.firestore()
 
 const DAY = 1000 * 60 * 60 * 24
@@ -205,10 +215,15 @@ export const location_list = functions.https.onCall(async (_, context) => {
       terrain: Globe[key].terrain,
       region: Globe[key].region,
       label: Globe[key].label,
+      regirock: data[key].regirock,
+      regice: data[key].regice,
+      registeel: data[key].registeel,
+      feebas: data[key].feebas,
     }
   })
   console.log('Ordered keys', keys)
   return {
+    // Note: This will be limited in usefulness.
     season: season(Globe['US-MTV'], new Date()),
     events: {
       'Bug catching contest': bugcatchingContest(),
