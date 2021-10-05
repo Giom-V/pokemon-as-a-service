@@ -151,7 +151,7 @@ class PokeMart extends PolymerElement {
             <h2>{{cat.name}}</h2>
             <template is="dom-repeat" items="{{cat.items}}" as="i">
               <sprite-item item="{{i.name}}" on-mouseover="hoverItem" on-tap="selectItem"
-                data-exchange="bazaar" data-merchant="{{cat.key}}">
+                data-exchange="bazaar" data-merchant$="{{cat.key}}">
               </sprite-item>
             </template>
             <br>
@@ -376,10 +376,10 @@ class PokeMart extends PolymerElement {
     const el = ev.target
     const key = el.item
     const exc = el.dataset.exchange
-    // FIXME: item.category fails when data-merchant exists
     const item = ITEMS[key]
+    const category = el.dataset.merchant ? el.dataset.merchant : item.category
 
-    this.$[`card-${exc}`].querySelector(`span.${item.category}`)
+    this.$[`card-${exc}`].querySelector(`span.${category}`)
       .innerText = `${item.label}: ${item.description}`
   }
 
@@ -388,12 +388,13 @@ class PokeMart extends PolymerElement {
     const key = el.item
     const exc = el.dataset.exchange
     const item = ITEMS[key]
-    
+    const category = el.dataset.merchant ? el.dataset.merchant : item.category
+
     const card = this.$[`card-${exc}`]
-    const button = card.querySelector(`paper-button.${item.category}`)
-    const input = card.querySelector(`paper-input.${item.category}`)
+    const button = card.querySelector(`paper-button.${category}`)
+    const input = card.querySelector(`paper-input.${category}`)
     const img = button.querySelector('img')
-    const ctx = card.querySelector(`span.${item.category}`)
+    const ctx = card.querySelector(`span.${category}`)
     let price, buying, label;
 
     if (exc === 'buy') {
@@ -443,9 +444,12 @@ class PokeMart extends PolymerElement {
       price = button.querySelectorAll('span')[0]
       buying = button.querySelectorAll('span')[1]
       label = button.querySelectorAll('span')[2]
-      button.disabled = item.buy * input.value > this.items.pokeball
+      // FIXME: Need this to be currency instead
+      const currency = BAZAAR[merchant].currency
+      const price = BAZAAR.items.filter(x => x.name === key)[0].rate
+      button.disabled = price * input.value > currency
 
-      ctx.innerHTML = `In bag: <b>Poké Balls x${this.items.pokeball.toLocaleString()}</b>
+      ctx.innerHTML = `In bag: <b>Poké Balls x${this.items[currency].toLocaleString()}</b>
         - <b>${item.label} x${(this.items[key] || 0).toLocaleString()}</b>`
       button.onclick = () => {
         button.disabled = true
