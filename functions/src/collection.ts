@@ -179,9 +179,9 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       }
       // For Pokemon like Burmy, this shouldn't matter if their form is pre-determined.
       // But for Pokemon like Spinda, they should have forms.
-      if (!badge.form && dbPkmn.syncableForms) {
+      if (!badge.form && dbPkmn.forms) {
         // Give them a random form if possible
-        badge.form = Utils.randomItem(dbPkmn.syncableForms)
+        badge.form = Utils.randomItem(dbPkmn.forms)
       }
       selectedPokemon = badge.toString()
     
