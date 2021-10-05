@@ -1703,8 +1703,9 @@ export const hoenn: PokemonData = {
       'Endure', 
     ],
     novelMoves: [[],
-      ['Ice Punch'],
-      ['Fire Punch']
+      ['Thunder Punch', 'Hypnosis'],
+      ['Fire Punch', 'Fake Tears'],
+      ['Ice Punch', 'Recycle'],
     ],
   },
   'potw-328': {
@@ -2399,6 +2400,7 @@ export const hoenn: PokemonData = {
     novelMoves: [[],
       ['Icy Wind'],
       ['Charge Beam', 'Embargo'],
+      ['Dark Pulse', 'Confuse Ray'],
     ],
   },
   'potw-356': {
@@ -2419,8 +2421,9 @@ export const hoenn: PokemonData = {
       'Telekinesis', 'Endure', 'Imprison', 
     ],
     novelMoves: [[],
-      ['Ice Punch'],
+      ['Fire Punch'],
       ['Thunder Punch', 'Embargo'],
+      ['Ice Punch', 'Confuse Ray'],
     ],
   },
   'potw-357': {

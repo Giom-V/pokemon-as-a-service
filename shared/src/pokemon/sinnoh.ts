@@ -477,6 +477,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Zen Headbutt', 'Screech'],
       ['Hammer Arm', 'Endeavor'],
+      ['Iron Head', 'Focus Energy'],
     ],
   },
   'potw-409': {
@@ -500,6 +501,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Zen Headbutt', 'Screech'],
       ['Hammer Arm', 'Endeavor'],
+      ['Iron Head', 'Focus Energy'],
     ],
   },
   'potw-410': {
@@ -523,6 +525,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Ice Beam', 'Iron Defense'],
       ['Mud-Slap', 'Sandstorm'],
+      ['Outrage', 'Magnet Rise'],
     ],
   },
   'potw-411': {
@@ -545,6 +548,7 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Stone Edge', 'Ice Beam', 'Iron Defense'],
       ['Earthquake', 'Sandstorm'],
+      ['Outrage', 'Magnet Rise'],
     ],
   },
   'potw-412': {
@@ -1380,7 +1384,8 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [[],
       ['Shadow Sneak', 'Shock Wave'],
-      ['Water Pulse', 'Switcheroo']
+      ['Water Pulse', 'Switcheroo'],
+      ['Snarl', 'Silver Wind', 'Imprison'],
     ],
   },
   'potw-443': {
@@ -1475,6 +1480,7 @@ export const sinnoh: PokemonData = {
       ['Bite'],
       ['Body Slam', 'Belly Drum'],
       ['Outrage', 'Skull Bash', 'Yawn'],
+      // Hold Back, Happy Hour
     ],
   },
   'potw-447': {
@@ -2192,8 +2198,10 @@ export const sinnoh: PokemonData = {
       
     ],
     novelMoves: [[],
-      ['Ice Punch'],
-      ['Thunder Punch', 'Embargo']
+      ['Fire Punch'],
+      ['Thunder Punch', 'Embargo'],
+      ['Ice Punch', 'Confuse Ray'],
+      // Gravity
     ],
   },
   'potw-478': {
@@ -2583,6 +2591,8 @@ export const sinnoh: PokemonData = {
       'Knock Off', 'Reflect', 'Light Screen', 'Safeguard', 'Aqua Ring', 
       'Charm', 'Substitute', 'Endure', 
     ],
+    novelMoves: [['Scald', 'Ice Beam', 'Energy Ball', 'Tail Glow'],
+    ]
   },
   'potw-491': {
     species: 'Darkrai',

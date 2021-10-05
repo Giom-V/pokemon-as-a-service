@@ -8,12 +8,22 @@ import { BadgeId, PokemonForm } from './pokemon/types'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: BadgeId[] = [
-  P.Cacturne,
+  P.Gengar,
 ]
 
 export interface RaidBoss {
   species: BadgeId
   condition?: L.LegendaryQuest
+}
+
+const captureSpiritomb: L.LegendaryQuest = {
+  hints: [{
+    completed: (r) => isHalloweenish(),
+    msg: 'The souls are not restless',
+  }, {
+    completed: (r) => r.currentBadges.length >= 108,
+    msg: 'You need to have connected with 108 souls',
+  }]
 }
 
 // 1-3*
@@ -160,71 +170,75 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Pokemon(P.Chikorita, {var: 3}),
+    species: Pokemon(P.Treecko, {var: 3}),
   }, {
-    species: Pokemon(P.Cyndaquil, {var: 3})
+    species: Pokemon(P.Torchic, {var: 3})
   }, {
-    species: Pokemon(P.Totodile, {var: 3})
+    species: Pokemon(P.Mudkip, {var: 3})
   }, {
-    species: Pokemon(P.Plusle, {var: 2})
+    species: Pokemon(P.Misdreavus, {var: 2})
   }, {
-    species: Pokemon(P.Minun, {var: 2})
+    species: Pokemon(P.Murkrow, {var: 2})
   }, {
-    species: Pokemon(P.Tirtouga, {var: 1})
+    species: Pokemon(P.Cranidos, {var: 3})
   }, {
-    species: Pokemon(P.Archen, {var: 1})
+    species: Pokemon(P.Shieldon, {var: 3})
   }],
   /* 2-Star */
   [{
-    species: Pokemon(P.Bayleef, {var: 3})
+    species: Pokemon(P.Grovyle, {var: 3})
   }, {
-    species: Pokemon(P.Quilava, {var: 3})
+    species: Pokemon(P.Combusken, {var: 3})
   }, {
-    species: Pokemon(P.Croconaw, {var: 3})
+    species: Pokemon(P.Marshtomp, {var: 3})
   }, {
-    species: Pokemon(P.Tirtouga, {var: 1})
+    species: Pokemon(P.Cranidos, {var: 3})
   }, {
-    species: Pokemon(P.Archen, {var: 1})
+    species: Pokemon(P.Shieldon, {var: 3})
   }, {
-    species: Pokemon(P.Spinda, {var: 1, form: 'l'})
+    species: Pokemon(P.Spinda, {var: 2, form: 'a'})
   }, {
-    species: Pokemon(P.Plusle, {var: 2})
+    species: Pokemon(P.Murkrow, {var: 2})
   }, {
-    species: Pokemon(P.Minun, {var: 2})
+    species: Pokemon(P.Misdreavus, {var: 2})
   }],
   /* 3-Star */
   [{
-    species: Pokemon(P.Meganium, {var: 3})
+    species: Pokemon(P.Sceptile, {var: 3})
   }, {
-    species: Pokemon(P.Typhlosion, {var: 3})
+    species: Pokemon(P.Blaziken, {var: 3})
   }, {
-    species: Pokemon(P.Feraligatr, {var: 3})
+    species: Pokemon(P.Swampert, {var: 3})
   }, {
-    species: Pokemon(P.Carracosta, {var: 1})
+    species: Pokemon(P.Rampardos, {var: 3})
   }, {
-    species: Pokemon(P.Archeops, {var: 1})
+    species: Pokemon(P.Bastiodon, {var: 3})
   }, {
-    species: Pokemon(P.Spinda, {var: 1, form: 'l'})
+    species: Pokemon(P.Spinda, {var: 2, form: 'a'})
   }],
   /* 4-Star */
   [{
-    species: Pokemon(P.Fraxure, {var: 1})
+    species: Pokemon(P.Gengar, {var: 3})
   }, {
-    species: Pokemon(P.Zweilous, {var: 1})
+    species: Pokemon(P.Spiritomb, {var: 3}),
+    condition: captureSpiritomb,
   }, {
-    species: Pokemon(P.Maractus, {var: 1})
+    species: Pokemon(P.Dusclops, {var: 3})
   }, {
-    species: Pokemon(P.Cacturne, {var: 1})
+    species: Pokemon(P.Cofagrigus, {var: 2})
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Latias, {var: 2})
+    species: Pokemon(P.Jellicent, {var: 2})
   }, {
-    species: Pokemon(P.Latios, {var: 2})
+    species: Pokemon(P.Chandelure, {var: 2})
   }, {
-    species: Pokemon(P.Hydreigon, {var: 1})
+    species: Pokemon(P.Golurk, {var: 1})
   }, {
-    species: Pokemon(P.Haxorus, {var: 1})
+    species: Pokemon(P.Dusknoir, {var: 3})
+  }, {
+    species: Pokemon(P.Spiritomb, {var: 3}),
+    condition: captureSpiritomb,
   }],
   /* 6-Star */
   [{
@@ -232,21 +246,19 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 7-Star */
   [{
-    species: Pokemon(P.Bulbasaur, {var: 1}),
+    species: Pokemon(P.Charmander, {var: 1}),
   }, {
-    species: Pokemon(P.Chikorita, {var: 1}),
+    species: Pokemon(P.Cyndaquil, {var: 1}),
   }, {
-    species: Pokemon(P.Treecko, {var: 1}),
+    species: Pokemon(P.Torchic, {var: 1}),
   }, {
-    species: Pokemon(P.Turtwig, {var: 1}),
+    species: Pokemon(P.Chimchar, {var: 1}),
   }, {
-    species: Pokemon(P.Snivy, {var: 1}),
+    species: Pokemon(P.Tepig, {var: 1}),
   }, {
-    species: Pokemon(P.Elekid, {var: 1}),
+    species: Pokemon(P.Wynaut, {var: 1}),
   }, {
-    species: Pokemon(P.Magby, {var: 1}),
-  }, {
-    species: Pokemon(P.Smoochum, {var: 1}),
+    species: Pokemon(P.Azurill, {var: 1}),
   }],
   /* 8-Star */
   [
@@ -671,16 +683,6 @@ const isThanksgivingish = () => {
 const isFebruary = () => {
   const date = new Date()
   return date.getMonth() === 1 // Feb
-}
-
-const captureSpiritomb: L.LegendaryQuest = {
-  hints: [{
-    completed: (r) => isHalloweenish(),
-    msg: 'The souls are not restless',
-  }, {
-    completed: (r) => r.currentBadges.length >= 108,
-    msg: 'You need to have connected with 108 souls',
-  }]
 }
 
 const capturePokemonDay: L.LegendaryQuest = {

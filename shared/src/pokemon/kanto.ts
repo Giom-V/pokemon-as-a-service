@@ -4401,6 +4401,7 @@ export const kanto: PokemonData = {
       ['Hammer Arm', 'Crunch'],
       ['Zen Headbutt', 'Belly Drum'],
       ['Outrage', 'Skull Bash', 'Yawn'],
+      // Hold Back, Celebrate
     ],
     "speed": 30,
     "eggBase": "potw-143",

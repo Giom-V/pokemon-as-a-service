@@ -575,12 +575,12 @@ export const GLOBAL_QUEST_DATE = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'shinyAzelf',
-  badge: 'potw-482-shiny',
-  boss: Pokemon(P.Azelf, {shiny: true, var: 1}),
-  title: 'Shiny Azelf Raids',
+  dbKey: 'shinyUxie',
+  badge: 'potw-480-shiny',
+  boss: Pokemon(P.Uxie, {shiny: true, var: 1}),
+  title: 'Shiny Uxie Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Azelf raids.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Uxie raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{

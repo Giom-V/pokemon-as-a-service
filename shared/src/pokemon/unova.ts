@@ -1,6 +1,5 @@
 import { PokemonData } from './types'
 
-// 31/156 ~ 20%
 export const unova: PokemonData = {
   'potw-494': {
     species: 'Victini', type1: 'Psychic', type2: 'Fire',
@@ -94,6 +93,9 @@ export const unova: PokemonData = {
       'Protect', 'Swagger', 'Defense Curl', 'Will-O-Wisp', 'Sunny Day', 
       'Endeavor', 'Attract', 'Substitute', 'Work Up', 
     ],
+    novelMoves: [[],
+      ['Wild Charge', 'Work Up'],
+    ],
   },
   'potw-499': {
     species: 'Pignite', type1: 'Fire', type2: 'Fighting',
@@ -110,6 +112,9 @@ export const unova: PokemonData = {
       'Superpower', 'Protect', 'Swagger', 'Defense Curl', 'Will-O-Wisp', 
       'Sunny Day', 'Endeavor', 'Attract', 'Substitute', 'Work Up', 
       
+    ],
+    novelMoves: [[],
+      ['Wild Charge', 'Work Up'],
     ],
   },
   'potw-500': {
@@ -128,6 +133,9 @@ export const unova: PokemonData = {
       'Sunny Day', 'Endeavor', 'Attract', 'Substitute', 'Work Up', 
       
     ],
+    novelMoves: [[],
+      ['Wild Charge', 'Work Up'],
+    ],
   },
   'potw-501': {
     species: 'Oshawott', type1: 'Water',
@@ -143,7 +151,10 @@ export const unova: PokemonData = {
       'Secret Power', 'Surf', 'Protect', 'Swagger', 'Hail', 
       'Rain Dance', 'Swords Dance', 'Screech', 'Attract', 'Substitute', 
       'Work Up', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Icy Wind', 'Focus Energy'],
+    ],
   },
   'potw-502': {
     species: 'Dewott', type1: 'Water',
@@ -159,7 +170,10 @@ export const unova: PokemonData = {
       'Secret Power', 'Surf', 'Protect', 'Swagger', 'Hail', 
       'Rain Dance', 'Swords Dance', 'Screech', 'Attract', 'Substitute', 
       'Work Up', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Ice Beam', 'Focus Energy'],
+    ],
   },
   'potw-503': {
     species: 'Samurott', type1: 'Water',
@@ -175,7 +189,10 @@ export const unova: PokemonData = {
       'Protect', 'Swagger', 'Hydro Cannon', 'Hail', 'Rain Dance', 
       'Knock Off', 'Swords Dance', 'Screech', 'Attract', 'Substitute', 
       'Work Up', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Blizzard', 'Focus Energy'],
+    ],
   },
   'potw-504': {
     species: 'Patrat', type1: 'Normal',
@@ -233,6 +250,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Play Rough', 'Howl'],
+      ['Ice Fang', 'Baby-Doll Eyes'],
     ],
   },
   'potw-507': {
@@ -252,6 +270,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Play Rough', 'Howl'],
+      ['Ice Fang', 'Baby-Doll Eyes'],
     ],
   },
   'potw-508': {
@@ -271,6 +290,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Play Rough', 'Howl'],
+      ['Ice Fang', 'Thunder Fang', 'Baby-Doll Eyes'],
     ],
   },
   'potw-509': {
@@ -291,6 +311,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Fake Out', 'Hone Claws'],
+      ['Iron Tail', 'Switcheroo'],
     ],
   },
   'potw-510': {
@@ -310,6 +331,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Fake Out', 'Play Rough', 'Hone Claws'],
+      ['Iron Tail', 'Switcheroo'],
     ],
   },
   'potw-511': {
@@ -1327,7 +1349,8 @@ export const unova: PokemonData = {
       'Telekinesis', 'Endure', 'Imprison', 
     ],
     novelMoves: [[],
-      ['Dark Pulse', 'Will-O-Wisp'], 
+      ['Dark Pulse', 'Will-O-Wisp'],
+      ['Ominous Wind', 'Infestation', 'Nasty Plot'],
     ],
   },
   'potw-563': {
@@ -1347,7 +1370,8 @@ export const unova: PokemonData = {
       
     ],
     novelMoves: [[],
-      ['Dark Pulse', 'Scary Face'], 
+      ['Dark Pulse', 'Scary Face'],
+      ['Ominous Wind', 'Infestation', 'Nasty Plot'],
     ],
   },
   'potw-564': {
@@ -1914,6 +1938,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Wrap', 'Acid Armor'],
+      ['Giga Drain', 'Trick Room'],
     ],
   },
   'potw-593': {
@@ -1934,6 +1959,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Wring Out', 'Acid Armor'],
+      ['Giga Drain', 'Trick Room'],
     ],
   },
   'potw-594': {
@@ -2187,6 +2213,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Shock Wave', 'Confuse Ray'],
+      ['Clear Smog', 'Will-O-Wisp'],
     ],
   },
   'potw-608': {
@@ -2206,6 +2233,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Flame Burst', 'Shock Wave', 'Confuse Ray'],
+      ['Clear Smog', 'Will-O-Wisp'],
     ],
   },
   'potw-609': {
@@ -2226,6 +2254,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Flame Burst', 'Shock Wave', 'Confuse Ray'],
+      ['Clear Smog', 'Will-O-Wisp'],
     ],
   },
   'potw-610': {
@@ -2481,6 +2510,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Hammer Arm', 'Iron Defense'],
+      ['Phantom Force', 'Thunder Punch', 'Gravity'],
     ],
   },
   'potw-623': {
@@ -2502,6 +2532,7 @@ export const unova: PokemonData = {
     ],
     novelMoves: [[],
       ['Hammer Arm', 'Iron Defense'],
+      ['Phantom Force', 'Thunder Punch', 'Gravity'],
     ],
   },
   'potw-624': {
