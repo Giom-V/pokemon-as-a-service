@@ -9,7 +9,7 @@ admin.initializeApp({
 
 import test from 'ava'
 import { criticalHit, typeMultiplier, bySpeed, attack, turn, SpeedAlignedAction, byPriority } from '../battle-frontier-2'
-import { Movepool, BUFF_STAT } from '../battle/movepool';
+import { Movepool, BUFF_STAT, getCondition } from '../battle/movepool';
 import { Inventory } from '../battle/inventory';
 import { AbilityDex } from '../battle/ability';
 import { Pokemon, Field, MoveInput } from '../battle/types'
@@ -697,6 +697,35 @@ test('Move - Techno Blast', t => {
     move, field: FIELD_BAY, prefix: 'Your',
   })
   t.true(log.msg.includes(`It's super effective!`))
+})
+
+test('Move - Hyper Beam', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  magikarp.statBuffs = {
+    attack: 0, defense: 0,
+    spAttack: 0, spDefense: 0,
+    speed: 0, accuracy: 0, evasiveness: 0,
+  }
+  const move = {...Movepool['Hyper Beam']}
+
+  const log = attack({
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem],
+    move, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.truthy(getCondition(magikarp, 'Recharge'))
+
+  // Verify that there is a recharge step
+  log.push(attack({
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem],
+    move, field: FIELD_BAY, prefix: 'Your',
+  }))
+  t.log(move)
+  t.true(move.failed)
+  t.log(log)
+  t.true(log.msg.includes('Magikarp must recharge!'))
 })
 
 test('Aoe - Self', t => {

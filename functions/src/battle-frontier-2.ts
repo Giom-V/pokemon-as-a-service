@@ -163,9 +163,14 @@ export function attack(params: AttackParams): Log {
   if (move.power > 0 && target.status) {
     statusLog = target.status.onTargetMove?.(moveInput)
   }
+  tempStatusLog = new Log()
   if (move.power > 0 && target.conditions) {
-    tempStatusLog = new Log()
     target.conditions.forEach(condition => {
+      tempStatusLog.push(condition.onTargetMove?.(moveInput))
+    })
+  }
+  if (move.power > 0 && caster.conditions) {
+    caster.conditions.forEach(condition => {
       tempStatusLog.push(condition.onTargetMove?.(moveInput))
     })
   }
@@ -517,6 +522,9 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     }
     if (getCondition(caster, 'SkyPrepared')) {
       return {...Movepool['Sky Attack']}
+    }
+    if (getCondition(caster, 'Geomancying')) {
+      return {...Movepool['Geomancy']}
     }
     if (getCondition(caster, 'Outraged')) {
       return {...Movepool.Outrage}
