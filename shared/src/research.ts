@@ -1,6 +1,7 @@
 import * as P from './type-pokemon'
 import * as Pkmn from './pokemon'
 import * as Sprite from './sprites'
+import {regions} from './pokedex'
 import { ItemId } from "./type-item";
 import { BadgeId, Type } from "./pokemon/types";
 import { Badge } from "./badge2";
@@ -479,6 +480,19 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       return capturedPokemon === P.Piloswine
+    }
+  },
+  UNOVANCOPPER: {
+    title: 'Catch 10 Unovan Pokémon',
+    steps: 10,
+    icon: Sprite.item('reliccopper'),
+    prize: ['reliccopper'],
+    level: LEVEL.L5,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      const {id} = new Badge(capturedPokemon!)
+      return id >= regions[5].range[0] &&
+        id <= regions[5].range[1]
     }
   },
 }
