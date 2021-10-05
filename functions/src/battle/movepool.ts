@@ -98,7 +98,7 @@ const Poison = (input: MoveInput, odds: number = 1) => {
 
 const RECHARGE = (input: MoveInput): Log => {
   const {caster} = input
-  return APPLY_TEMP_STATUS(caster, StatusMap.Recharge, '')
+  return APPLY_TEMP_STATUS(caster, {...StatusMap.Recharge}, `${caster.species} needs to cool down.`)
 }
 
 const HIT_MANY = (move: Move<unknown>, mult: number, min: number, max: number): Log => {
@@ -388,6 +388,14 @@ const applyStaticDamage = (target: Pokemon, damage: number, input: MoveInput) =>
   } else {
     return logDamage(target, damage)
   }
+}
+
+const failsIfGravity = (inp: MoveInput) => {
+  if (getCondition(inp.caster, 'Grounded')) {
+    inp.move.failed = true
+    return new Log().add(`${inp.caster.species} cannot get off the ground`)
+  }
+  return new Log()
 }
 
 export const Movepool: Movepool = {
@@ -927,8 +935,11 @@ export const Movepool: Movepool = {
     accuracy: 0.85, criticalHit: 1, power: 1.05,
     flavor: 'The user bounces really high into the air. It will come down a turn later.',
     aoe: 'Single Opponent', contact: true,
-    // TODO: Switch to multiturn logic
-    onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'Bouncing', 'jumped really high', 'came down from its jump!'),
+    onBeforeMove: (inp) => {
+      const log = failsIfGravity(inp)
+      log.push(multiTurnOnBeforeMove(inp, 'Bouncing', 'jumped really high', 'came down from its jump!'))
+      return log
+    },
     onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'Bouncing'),
   },
   'Brave Bird': {
@@ -1467,6 +1478,18 @@ export const Movepool: Movepool = {
     type: 'Water',
     flavor: 'The target is whacked by a hard claw. Critical hits are more likely.',
     aoe: 'Single Opponent', contact: true,
+  },
+  'Crafty Shield': {
+    name: 'Crafty Shield', type: 'Fairy',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, criticalHit: 0, accuracy: Infinity,
+    aoe: 'All Allies',
+    flavor: 'A crafty shield protects all allies from status moves.',
+    onAfterMove: ({caster, target}) => {
+      APPLY_TEMP_STATUS(caster, {...StatusMap['ProtectCrafty']})
+      APPLY_TEMP_STATUS(target, {...StatusMap['ProtectCrafty']})
+      return new Log().add('A crafty shield is protecting all allies')
+    }
   },
   'Cross Poison': {
     name: 'Cross Poison',
@@ -2541,8 +2564,28 @@ export const Movepool: Movepool = {
     type: 'Flying',
     flavor: 'The user flies into the air and later strikes the target.',
     aoe: 'Single Opponent', contact: true,
-    onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'InAir', 'flew to the skies', 'came down from the sky!'),
+    onBeforeMove: (inp) => {
+      const log = failsIfGravity(inp)
+      log.push(multiTurnOnBeforeMove(inp, 'InAir', 'flew to the skies', 'came down from the sky!'))
+      return log
+    },
     onAfterMove: (inp) => multiTurnOnAfterMove(inp, 'InAir'),
+  },
+  'Flying Press': {
+    name: 'Flying Press', type: 'Status',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: 0.95, power: 1.2, criticalHit: 1, aoe: 'Single Opponent',
+    flavor: 'The user flies and crashes into the target. This move is both Fighting and Flying-type.',
+    onBeforeMove: (inp) => {
+      const {move, target} = inp
+      move.power *= typeMatchup['Flying'][target.type1]
+      move.power *= typeMatchup['Flying'][target.type2 || 'Status']
+      move.power *= typeMatchup['Fighting'][target.type1]
+      move.power *= typeMatchup['Fighting'][target.type2 || 'Status']
+      const log = new Log()
+      log.push(failsIfGravity(inp))
+      return log
+    },
   },
   'Focus Blast': {
     name: 'Focus Blast',
@@ -2740,6 +2783,22 @@ export const Movepool: Movepool = {
       return log
     },
   },
+  Geomancy: {
+    name: 'Geomancy', type: 'Fairy',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    aoe: 'Self',
+    flavor: 'The user draws the power of life itself to boost its stats over two turns.',
+    onBeforeMove: (inp) =>
+      multiTurnOnBeforeMove(inp, 'Geomancying', 'The user started drawing energy', 'The user has collected energy'),
+    onAfterMove: (inp) => {
+      const log = multiTurnOnAfterMove(inp, 'Geomancying')
+      log.push(BUFF_STAT(inp.caster, inp, 'spAttack', 2))
+      log.push(BUFF_STAT(inp.caster, inp, 'spDefense', 2))
+      log.push(BUFF_STAT(inp.caster, inp, 'speed', 2))
+      return log
+    }
+  },
   'Giga Drain': {
     name: 'Giga Drain',
     accuracy: 1,
@@ -2840,6 +2899,8 @@ export const Movepool: Movepool = {
       const log = new Log()
       if (target.type1 === 'Flying' || target.type2 === 'Flying') {
         APPLY_TEMP_STATUS(target, {...StatusMap['Grounded']}, `${target.species} landed.`)
+      } else {
+        APPLY_TEMP_STATUS(target, {...StatusMap['Grounded']})
       }
       return log
     },
@@ -3161,18 +3222,19 @@ export const Movepool: Movepool = {
     type: 'Fighting',
     flavor: 'The user jumps high in the air and tries to strike. If it misses, it gets hurt.',
     aoe: 'Single Opponent', contact: true,
-    onBeforeMove: ({caster, move}) => {
+    onBeforeMove: (inp) => {
+      const {caster, move} = inp
+      const log = failsIfGravity(inp)
       if (Math.random() < 0.1) {
         // 90% accuracy
         move.failed = true
-        const log = new Log()
         log.add(`${caster.species} used High Jump Kick`)
         log.add(`The attack missed!`)
         log.add(`${caster.species} kept going and crashed!`)
         log.push(logDamage(caster, caster.totalHp / 6))
         return log
       }
-      return new Log()
+      return log
     },
   },
   'Hold Back': {
@@ -3602,6 +3664,15 @@ export const Movepool: Movepool = {
     flavor: 'The user slams its hand into the opponent. Critical hits are more likely.',
     aoe: 'Single Opponent', contact: true,
   },
+  "King's Shield": {
+    name: "King's Shield", type: 'Steel',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, power: 0, criticalHit: 0,
+    aoe: 'Self',
+    flavor: 'The user protects itself with a defensive posture. If the target strikes head-on, its attack will drop harshly.',
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...StatusMap['ProtectKing']},
+      `${inp.caster} protected itself`)
+  },
   'Knock Off': {
     name: 'Knock Off',
     accuracy: 1,
@@ -3853,7 +3924,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense', aoe: 'Self',
     power: 0, accuracy: Infinity, criticalHit: 0,
     flavor: 'The user begins to float using electromagnetism.',
-    onBeforeMove: noop,
+    onBeforeMove: (inp) => failsIfGravity(inp),
     onAfterMove: (inp) => {
       return APPLY_TEMP_STATUS(inp.caster, {...StatusMap['Levitating']},
         `${inp.caster.species} began levitating.`)
@@ -5169,7 +5240,6 @@ export const Movepool: Movepool = {
     flavor: 'The user takes a beat to shrug off status conditions.',
     onAfterMove: ({caster}) => {
       if (!caster.status) return new Log().add('Nothing happened.')
-      caster.status = undefined
       removeCondition(caster, 'PoisonBad')
       if (caster.status!.name === 'Burn') {
         return new Log().add(`${caster.species} is no longer burned`)
@@ -5180,6 +5250,7 @@ export const Movepool: Movepool = {
       if (caster.status!.name === 'Poison') {
         return new Log().add(`${caster.species} is no longer poisoned`)
       }
+      caster.status = undefined
       return new Log()
     }
   },
@@ -5805,7 +5876,11 @@ export const Movepool: Movepool = {
     power: 0.8, accuracy: 1, criticalHit: 1,
     flavor: 'The user takes the target up to the sky and then drops them, dealing a bit of damage.',
     aoe: 'Single Opponent', contact: true,
-    onBeforeMove: (inp) => multiTurnOnBeforeMove(inp, 'SkyDropping', 'took its opponent to the sky', 'dropped the opponent!'),
+    onBeforeMove: (inp) => {
+      const log = failsIfGravity(inp)
+      log.push(multiTurnOnBeforeMove(inp, 'SkyDropping', 'took its opponent to the sky', 'dropped the opponent!'))
+      return log
+    },
     onAfterMove: (inp) => {
       const {move, target} = inp
       const log = multiTurnOnAfterMove(inp, 'SkyDropping')
@@ -6099,6 +6174,15 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => Paralyze(inp, 0.3),
   },
+  'Spiky Shield': {
+    name: 'Spiky Shield', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    accuracy: Infinity, power: 0, criticalHit: 0,
+    aoe: 'Self',
+    flavor: 'The user protects itself with its spines. If the target strikes head-on, it will take damage.',
+    onAfterMove: (inp) => APPLY_TEMP_STATUS(inp.caster, {...StatusMap['ProtectSpiky']},
+      `${inp.caster} protected itself`)
+  },
   Splash: {
     name: 'Splash',
     accuracy: Infinity,
@@ -6109,7 +6193,7 @@ export const Movepool: Movepool = {
     type: 'Normal',
     flavor: 'The user splashes around. Nobody knows why.',
     aoe: 'Self',
-    onBeforeMove: noop,
+    onBeforeMove: (inp) => failsIfGravity(inp),
     onAfterMove: () => {
       return new Log().add('Nothing happened')
     }
@@ -6559,7 +6643,10 @@ export const Movepool: Movepool = {
     accuracy: Infinity, criticalHit: 0, power: 0,
     flavor: 'The target begins to hover helplessly in the air, making them vulnerable to attacks.',
     aoe: 'Single Opponent',
-    onBeforeMove: noop,
+    onBeforeMove: (inp) => {
+      noop(inp)
+      return failsIfGravity(inp)
+    },
     onAfterMove: ({target}) => {
       return APPLY_TEMP_STATUS(target, StatusMap.FloatUnintentional, `${target.species} started floating`)
     }

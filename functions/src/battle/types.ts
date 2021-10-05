@@ -270,7 +270,11 @@ export type TStatus =
   'Minimized' |
   'Electrified' |
   'MatUp' |
-  'Powdered'
+  'Powdered' |
+  'Geomancying' |
+  'ProtectCrafty' |
+  'ProtectKing' |
+  'ProtectSpiky'
 
 /**
  * Represents a status effect or condition in battle.

@@ -236,6 +236,7 @@ export const StatusMap: IStatusMap = {
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
       const log = new Log()
+      if (getCondition(target, 'Grounded')) return log // not really floating
       if (move.type === 'Ground' && !getCondition(target, 'Ingrained')) {
         move.failed = true
         log.add('The target is floating in the air!')
@@ -248,6 +249,7 @@ export const StatusMap: IStatusMap = {
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
       const log = new Log()
+      if (getCondition(target, 'Grounded')) return log // not really floating
       if (move.type === 'Ground' && !getCondition(target, 'Ingrained')) {
         move.failed = true
         log.add('The target is floating in the air!')
@@ -560,6 +562,56 @@ export const StatusMap: IStatusMap = {
       return new Log().add(`${target.species} protected itself!`)
     },
   },
+  ProtectCrafty: {
+    name: 'ProtectCrafty',
+    turnsActive: 0,
+    onTurnEnd: (caster) => {
+      removeCondition(caster, 'ProtectCrafty')
+      return nop()
+    },
+    onTargetMove: ({target, move}) => {
+      if (move.power === 0) {
+        move.failed = true // Move fails
+        return new Log().add(`${target.species} protected itself!`)
+      }
+      return new Log() // No protection
+    },
+  },
+  ProtectKing: {
+    name: 'ProtectKing',
+    turnsActive: 0,
+    onTurnEnd: (caster) => {
+      removeCondition(caster, 'ProtectKing')
+      return nop()
+    },
+    onTargetMove: (inp) => {
+      const {caster, target, move} = inp
+      move.failed = true // Move fails
+      const log = new Log().add(`${target.species} protected itself!`)
+      if (move.contact) {
+        log.push(BUFF_STAT(caster, inp, 'attack', -2))
+      }
+      return log
+    },
+  },
+  ProtectSpiky: {
+    name: 'ProtectSpiky',
+    turnsActive: 0,
+    onTurnEnd: (caster) => {
+      removeCondition(caster, 'ProtectSpiky')
+      return nop()
+    },
+    onTargetMove: (inp) => {
+      const {caster, target, move} = inp
+      move.failed = true // Move fails
+      const log = new Log().add(`${target.species} protected itself!`)
+      if (move.contact) {
+        const ratio = getCondition(caster, 'Raid') ? 32 : 8
+        log.push(logDamage(caster, caster.totalHp / ratio))
+      }
+      return log
+    },
+  },
   Quick: {
     name: 'Quick',
     turnsActive: 0,
@@ -661,14 +713,14 @@ export const StatusMap: IStatusMap = {
   Recharge: {
     name: 'Recharge',
     turnsActive: 0,
-    onTurnStart: (status, target, move) => {
-      const index = target.conditions?.findIndex(condition => condition.name === 'Recharge')
-      if (index) {
-        target.conditions!.splice(index, 1) // Treat recharge
+    onTargetMove: ({caster, move}) => {
+      if (getCondition(caster, 'Recharge')) {
+        removeCondition(caster, 'Recharge')
         move.failed = true
-        return new Log().add(`${target.species} must recharge!`)
+        return new Log().add(`${caster.species} must recharge!`)
       }
-      return new Log()
+      // This should never happen.
+      return new Log().add(`${caster.species} does not need to recharge!`)
     },
   },
   Safeguard: {
@@ -879,5 +931,9 @@ export const StatusMap: IStatusMap = {
   SkyPrepared: {
     name: 'SkyPrepared',
     turnsActive: 0,
-  }
+  },
+  Geomancying: {
+    name: 'Geomancying',
+    turnsActive: 0,
+  },
 }

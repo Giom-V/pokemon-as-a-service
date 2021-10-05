@@ -88,18 +88,18 @@ export type MoveId = 'Acid' | 'Acrobatics' | 'Aerial Ace' | 'Aeroblast' |
     'Flower Shield' | 'Detect' | 'Taunt' | 'Double Team' | 'Sweet Scent' |
     'Recycle' | 'Refresh' | 'Smokescreen' | 'Flash' | 'Minimize' |
     /* Natural Gift | Fling | Lock-On | Mind Reader | Stockpile | Spit Up | Swallow | 
-    Foresight | Destiny Bond */
+    Foresight | Destiny Bond | Helping Hand | Heal Block */
     'Milk Drink' | 'Recover' | 'Synthesis' | 'Shore Up' | 'Slack Off' |
     'Purify' | 'Rest' | 'Soft-Boiled' | 'Roost' | 'Moonlight' | 'Morning Sun' |
     'Aromatherapy' | 'Heal Bell' |
-    'Aromatic Mist' | 'Baby-Doll Eyes' | 'Belch' | 'Boomburst' | 'Celebrate' |/*
-    'Crafty Shield' | 'Electric Terrain' |*/ 'Electrify' |/* 'Flying Press' |*/
-    "Forest's Curse" | 'Freeze-Dry' |/* 'Geomancy' | 'Grassy Terrain' |*/
-    'Happy Hour' | 'Hold Back' | 'Infestation' | 'Ion Deluge' |/* 'King\'s Shield' |*/
+    'Aromatic Mist' | 'Baby-Doll Eyes' | 'Belch' | 'Boomburst' | 'Celebrate' |
+    'Crafty Shield' |/* 'Electric Terrain' |*/ 'Electrify' | 'Flying Press' |
+    "Forest's Curse" | 'Freeze-Dry' | 'Geomancy' | /*'Grassy Terrain' |*/
+    'Happy Hour' | 'Hold Back' | 'Infestation' | 'Ion Deluge' | 'King\'s Shield' |
     "Land's Wrath" | /*'Magnetic Flux' | */'Mat Block' |/* 'Misty Terrain' |*/
     'Mystical Fire' | 'Noble Roar' | 'Nuzzle' | 'Oblivion Wing' | 'Parabolic Charge' |
-    'Phantom Force' | 'Play Nice' | 'Powder' | 'Power-Up Punch' |
-    /*'Spiky Shield' |*/ 'Topsy-Turvy' | 'Trick-or-Treat' | 'Water Shuriken' |
+    'Phantom Force' | 'Play Nice' | 'Powder' | 'Power-Up Punch' | /* Psychic Terrain */
+    'Spiky Shield' | 'Topsy-Turvy' | 'Trick-or-Treat' | 'Water Shuriken' |
     'Precipice Blades' | 'Origin Pulse' | 'Dragon Ascent' | 'Hyperspace Fury' |
     'Raid Heal' | 'Raid Protect' | 'Raid Sword' | 'Raid Shield' |
     'Noop' | 'NoopAoeSelf'
