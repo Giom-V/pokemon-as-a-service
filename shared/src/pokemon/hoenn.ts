@@ -1,4 +1,5 @@
 import { PokemonDoc, ensurePkmn } from './types'
+import {Pokemon} from '../badge2';
 
 const hoennBuilder = {
   'potw-252': ensurePkmn({
@@ -1687,7 +1688,7 @@ const hoennBuilder = {
     type1: 'Normal',
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `All the SPINDA that exist in the world are said to have utterly unique spot patterns. The shaky, tottering steps of this POKéMON give it the appearance of dancing.`,
-    eggBase: 'potw-327-a', eggGroup: ['Field', 'Human-Like'],
+    eggBase: Pokemon('potw-327', {form: 'a'}), eggGroup: ['Field', 'Human-Like'],
     syncableForms: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'], // Random form
     hp: 60, attack: 60, defense: 60, spAttack: 60, spDefense: 60, speed: 60,
     move: 'Dizzy Punch',

@@ -33,10 +33,10 @@ export interface PokemonDoc {
   // For variations
   novelMoves?: MoveId[][]
   // Day Care
-  eggBase?: string | string[]
+  eggBase?: BadgeId | BadgeId[]
   eggGroup?: EggGroup | EggGroup[]
   levelAt?: number
-  levelTo?: string | string[]
+  levelTo?: BadgeId | BadgeId[]
   // Other metadata
   /**
    * List of forms this Pokémon can have. Used to determine form when

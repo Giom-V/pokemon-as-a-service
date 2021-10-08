@@ -1067,7 +1067,7 @@ const kantoBuilder = {
     "defense": 48,
     "type1": "Fairy",
     "species": "Clefairy",
-    levelTo: 'powt-036',
+    levelTo: 'potw-036',
     tiers: ['Tiny Cup'],
   }),
   "potw-036": ensurePkmn({
