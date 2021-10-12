@@ -4,11 +4,6 @@ import { Badge, MATCH_REQS, Pokemon } from './shared/badge2'
 import { RED_ORB, BLUE_ORB } from './shared/legendary-quests'
 import { season, Location, WeatherType, TerrainType, RegionType } from './shared/locations-list'
 import * as Pkmn from './shared/pokemon'
-import { kanto } from './shared/pokemon/kanto'
-import { johto } from './shared/pokemon/johto'
-import { hoenn } from './shared/pokemon/hoenn'
-import { sinnoh } from './shared/pokemon/sinnoh'
-import { unova } from './shared/pokemon/unova'
 import { BadgeId, PokemonDoc } from './shared/pokemon/types'
 import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT } from './shared/quests'
 import { SHINY_LIST } from './shared/shiny'
@@ -20,11 +15,11 @@ import { Swarms } from './shared/swarms'
 
 function fromDatabase(gift: ItemId) {
   return [
-    ...fromRegion(kanto, gift),
-    ...fromRegion(johto, gift),
-    ...fromRegion(hoenn, gift),
-    ...fromRegion(sinnoh, gift),
-    ...fromRegion(unova, gift),
+    ...fromRegion(Pkmn.kanto, gift),
+    ...fromRegion(Pkmn.johto, gift),
+    ...fromRegion(Pkmn.hoenn, gift),
+    ...fromRegion(Pkmn.sinnoh, gift),
+    ...fromRegion(Pkmn.unova, gift),
   ]
 }
 

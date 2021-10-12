@@ -1,7 +1,7 @@
-import { PokemonDoc, ensurePkmn } from './types'
+import { PokemonDoc, ensurePkmnBuilder, } from './types'
 
-const unovaBuilder = {
-  'potw-494': ensurePkmn({
+export const unovaBuilder = {
+  'potw-494': ensurePkmnBuilder({
     species: 'Victini', type1: 'Psychic', type2: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], release: 'ultraball', shiny: 'FALSE',
     pokedex: `This Pokémon brings victory. It is said that Trainers with Victini always win, regardless of the type of encounter.`,
@@ -20,7 +20,7 @@ const unovaBuilder = {
       ['V-create'],
     ],
   }),
-  'potw-495': ensurePkmn({
+  'potw-495': ensurePkmnBuilder({
     species: 'Snivy', type1: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-495', eggGroup: ['Field', 'Grass'],
@@ -40,7 +40,7 @@ const unovaBuilder = {
       ['Aqua Tail', 'Coil'],
     ],
   }),
-  'potw-496': ensurePkmn({
+  'potw-496': ensurePkmnBuilder({
     species: 'Servine', type1: 'Grass',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-495', eggGroup: ['Field', 'Grass'],
@@ -60,7 +60,7 @@ const unovaBuilder = {
       ['Aqua Tail', 'Coil'],
     ],
   }),
-  'potw-497': ensurePkmn({
+  'potw-497': ensurePkmnBuilder({
     species: 'Serperior', type1: 'Grass',
     tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'WILD',
     eggBase: 'potw-495', eggGroup: ['Field', 'Grass'],
@@ -79,7 +79,7 @@ const unovaBuilder = {
       ['Aqua Tail', 'Coil'],
     ],
   }),
-  'potw-498': ensurePkmn({
+  'potw-498': ensurePkmnBuilder({
     species: 'Tepig', type1: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-498', eggGroup: ['Field'],
@@ -97,7 +97,7 @@ const unovaBuilder = {
       ['Wild Charge', 'Work Up'],
     ],
   }),
-  'potw-499': ensurePkmn({
+  'potw-499': ensurePkmnBuilder({
     species: 'Pignite', type1: 'Fire', type2: 'Fighting',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-498', eggGroup: ['Field'],
@@ -117,7 +117,7 @@ const unovaBuilder = {
       ['Wild Charge', 'Work Up'],
     ],
   }),
-  'potw-500': ensurePkmn({
+  'potw-500': ensurePkmnBuilder({
     species: 'Emboar', type1: 'Fire', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'WILD',
     eggBase: 'potw-498', eggGroup: ['Field'],
@@ -137,7 +137,7 @@ const unovaBuilder = {
       ['Wild Charge', 'Work Up'],
     ],
   }),
-  'potw-501': ensurePkmn({
+  'potw-501': ensurePkmnBuilder({
     species: 'Oshawott', type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-501', eggGroup: ['Field'],
@@ -156,7 +156,7 @@ const unovaBuilder = {
       ['Icy Wind', 'Focus Energy'],
     ],
   }),
-  'potw-502': ensurePkmn({
+  'potw-502': ensurePkmnBuilder({
     species: 'Dewott', type1: 'Water',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-501', eggGroup: ['Field'],
@@ -175,7 +175,7 @@ const unovaBuilder = {
       ['Ice Beam', 'Focus Energy'],
     ],
   }),
-  'potw-503': ensurePkmn({
+  'potw-503': ensurePkmnBuilder({
     species: 'Samurott', type1: 'Water',
     tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'WILD',
     eggBase: 'potw-501', eggGroup: ['Field'],
@@ -194,7 +194,7 @@ const unovaBuilder = {
       ['Blizzard', 'Focus Energy'],
     ],
   }),
-  'potw-504': ensurePkmn({
+  'potw-504': ensurePkmnBuilder({
     species: 'Patrat', type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     levelAt: 20, levelTo: 'potw-505',
@@ -213,7 +213,7 @@ const unovaBuilder = {
       ['Bite', 'Hypnosis']
     ],
   }),
-  'potw-505': ensurePkmn({
+  'potw-505': ensurePkmnBuilder({
     species: 'Watchog', type1: 'Normal',
     tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'WILD',
     eggBase: 'potw-504', eggGroup: ['Field'],
@@ -233,7 +233,7 @@ const unovaBuilder = {
       ['Crunch', 'Hypnosis']
     ],
   }),
-  'potw-506': ensurePkmn({
+  'potw-506': ensurePkmnBuilder({
     species: 'Lillipup', type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-506', eggGroup: ['Field'],
@@ -253,7 +253,7 @@ const unovaBuilder = {
       ['Ice Fang', 'Baby-Doll Eyes'],
     ],
   }),
-  'potw-507': ensurePkmn({
+  'potw-507': ensurePkmnBuilder({
     species: 'Herdier', type1: 'Normal',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-506', eggGroup: ['Field'],
@@ -273,7 +273,7 @@ const unovaBuilder = {
       ['Ice Fang', 'Baby-Doll Eyes'],
     ],
   }),
-  'potw-508': ensurePkmn({
+  'potw-508': ensurePkmnBuilder({
     species: 'Stoutland', type1: 'Normal',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-506', eggGroup: ['Field'],
@@ -293,7 +293,7 @@ const unovaBuilder = {
       ['Ice Fang', 'Thunder Fang', 'Baby-Doll Eyes'],
     ],
   }),
-  'potw-509': ensurePkmn({
+  'potw-509': ensurePkmnBuilder({
     species: 'Purrloin', type1: 'Dark',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-509', eggGroup: ['Field'],
@@ -314,7 +314,7 @@ const unovaBuilder = {
       ['Iron Tail', 'Switcheroo'],
     ],
   }),
-  'potw-510': ensurePkmn({
+  'potw-510': ensurePkmnBuilder({
     species: 'Liepard', type1: 'Dark',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-509', eggGroup: ['Field'],
@@ -334,7 +334,7 @@ const unovaBuilder = {
       ['Iron Tail', 'Switcheroo'],
     ],
   }),
-  'potw-511': ensurePkmn({
+  'potw-511': ensurePkmnBuilder({
     species: 'Pansage', type1: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-511', eggGroup: ['Field'], levelTo: 'potw-512',
@@ -352,7 +352,7 @@ const unovaBuilder = {
       ['Hidden Power', 'Nasty Plot'],
     ],
   }),
-  'potw-512': ensurePkmn({
+  'potw-512': ensurePkmnBuilder({
     species: 'Simisage', type1: 'Grass',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-511', eggGroup: ['Field'],
@@ -371,7 +371,7 @@ const unovaBuilder = {
       ['Leaf Storm', 'Hidden Power', 'Nasty Plot'],
     ],
   }),
-  'potw-513': ensurePkmn({
+  'potw-513': ensurePkmnBuilder({
     species: 'Pansear', type1: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-513', eggGroup: ['Field'], levelTo: 'potw-514',
@@ -390,7 +390,7 @@ const unovaBuilder = {
       ['Overheat', 'Hidden Power', 'Nasty Plot'],
     ],
   }),
-  'potw-514': ensurePkmn({
+  'potw-514': ensurePkmnBuilder({
     species: 'Simisear', type1: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-513', eggGroup: ['Field'],
@@ -409,7 +409,7 @@ const unovaBuilder = {
       ['Overheat', 'Hidden Power', 'Nasty Plot'],
     ],
   }),
-  'potw-515': ensurePkmn({
+  'potw-515': ensurePkmnBuilder({
     species: 'Panpour', type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-515', eggGroup: ['Field'], levelTo: 'potw-516',
@@ -428,7 +428,7 @@ const unovaBuilder = {
       ['Brine', 'Hidden Power', 'Nasty Plot'],
     ],
   }),
-  'potw-516': ensurePkmn({
+  'potw-516': ensurePkmnBuilder({
     species: 'Simipour', type1: 'Water',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-515', eggGroup: ['Field'],
@@ -448,7 +448,7 @@ const unovaBuilder = {
       ['Hydro Pump', 'Hidden Power', 'Nasty Plot'],
     ],
   }),
-  'potw-517': ensurePkmn({
+  'potw-517': ensurePkmnBuilder({
     species: 'Munna', type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-517', eggGroup: ['Field'], levelTo: 'potw-518',
@@ -467,7 +467,7 @@ const unovaBuilder = {
       ['Psyshock', 'Dazzling Gleam', 'Lucky Chant'],
     ],
   }),
-  'potw-518': ensurePkmn({
+  'potw-518': ensurePkmnBuilder({
     species: 'Musharna', type1: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-517', eggGroup: ['Field'],
@@ -487,7 +487,7 @@ const unovaBuilder = {
       ['Psyshock', 'Dazzling Gleam', 'Lucky Chant'],
     ],
   }),
-  'potw-519': ensurePkmn({
+  'potw-519': ensurePkmnBuilder({
     species: 'Pidove', type1: 'Normal', type2: 'Flying',
     gender: ['male', 'female'],
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -506,7 +506,7 @@ const unovaBuilder = {
       ['Razor Wind', 'Night Slash', 'Tailwind'],
     ]
   }),
-  'potw-520': ensurePkmn({
+  'potw-520': ensurePkmnBuilder({
     species: 'Tranquill', type1: 'Normal', type2: 'Flying',
     tiers: [], shiny: 'WILD',
     gender: ['male', 'female'],
@@ -525,7 +525,7 @@ const unovaBuilder = {
       ['Razor Wind', 'Night Slash', 'Tailwind'],
     ]
   }),
-  'potw-521': ensurePkmn({
+  'potw-521': ensurePkmnBuilder({
     species: 'Unfezant', type1: 'Normal', type2: 'Flying',
     gender: ['male', 'female'],
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
@@ -544,7 +544,7 @@ const unovaBuilder = {
       ['Razor Wind', 'Night Slash', 'Tailwind'],
     ]
   }),
-  'potw-522': ensurePkmn({
+  'potw-522': ensurePkmnBuilder({
     species: 'Blitzle', type1: 'Electric',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-522', eggGroup: ['Field'],
@@ -563,7 +563,7 @@ const unovaBuilder = {
       // Ion Deluge
     ],
   }),
-  'potw-523': ensurePkmn({
+  'potw-523': ensurePkmnBuilder({
     species: 'Zebstrika', type1: 'Electric',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-522', eggGroup: ['Field'],
@@ -582,7 +582,7 @@ const unovaBuilder = {
       // Ion Deluge
     ],
   }),
-  'potw-524': ensurePkmn({
+  'potw-524': ensurePkmnBuilder({
     species: 'Roggenrola', type1: 'Rock',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-524', eggGroup: ['Mineral'],
@@ -601,7 +601,7 @@ const unovaBuilder = {
       ['Smack Down', 'Magnitude', 'Gravity'],
     ],
   }),
-  'potw-525': ensurePkmn({
+  'potw-525': ensurePkmnBuilder({
     species: 'Boldore', type1: 'Rock',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-524', eggGroup: ['Mineral'], levelTo: 'potw-526',
@@ -619,7 +619,7 @@ const unovaBuilder = {
       ['Magnitude', 'Gravity'],
     ],
   }),
-  'potw-526': ensurePkmn({
+  'potw-526': ensurePkmnBuilder({
     species: 'Gigalith', type1: 'Rock',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-524', eggGroup: ['Mineral'],
@@ -637,7 +637,7 @@ const unovaBuilder = {
       ['Earthquake', 'Gravity'],
     ],
   }),
-  'potw-527': ensurePkmn({
+  'potw-527': ensurePkmnBuilder({
     species: 'Woobat', type1: 'Psychic', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-527', eggGroup: ['Field', 'Flying'], levelTo: 'potw-528',
@@ -657,7 +657,7 @@ const unovaBuilder = {
       ['Energy Ball', 'Supersonic'],
     ],
   }),
-  'potw-528': ensurePkmn({
+  'potw-528': ensurePkmnBuilder({
     species: 'Swoobat', type1: 'Psychic', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-527', eggGroup: ['Field', 'Flying'],
@@ -677,7 +677,7 @@ const unovaBuilder = {
       ['Energy Ball', 'Supersonic']
     ],
   }),
-  'potw-529': ensurePkmn({
+  'potw-529': ensurePkmnBuilder({
     species: 'Drilbur', type1: 'Ground',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-529', eggGroup: ['Field'],
@@ -696,7 +696,7 @@ const unovaBuilder = {
       ['Rock Tomb', 'Hone Claws'],
     ],
   }),
-  'potw-530': ensurePkmn({
+  'potw-530': ensurePkmnBuilder({
     species: 'Excadrill', type1: 'Ground', type2: 'Steel',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-529', eggGroup: ['Field'],
@@ -714,7 +714,7 @@ const unovaBuilder = {
       ['Rock Slide', 'Hone Claws'],
     ],
   }),
-  'potw-531': ensurePkmn({
+  'potw-531': ensurePkmnBuilder({
     species: 'Audino', type1: 'Normal',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-531', eggGroup: ['Fairy'],
@@ -735,7 +735,7 @@ const unovaBuilder = {
       ['Double-Edge', 'Wild Charge', 'Wish']
     ],
   }),
-  'potw-532': ensurePkmn({
+  'potw-532': ensurePkmnBuilder({
     species: 'Timburr', type1: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-532', eggGroup: ['Human-Like'],
@@ -755,7 +755,7 @@ const unovaBuilder = {
       ['Drain Punch', 'Rock Throw', 'Bulk Up'],
     ],
   }),
-  'potw-533': ensurePkmn({
+  'potw-533': ensurePkmnBuilder({
     species: 'Gurdurr', type1: 'Fighting',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-532', eggGroup: ['Human-Like'],
@@ -775,7 +775,7 @@ const unovaBuilder = {
       ['Drain Punch', 'Rock Slide', 'Bulk Up'],
     ],
   }),
-  'potw-534': ensurePkmn({
+  'potw-534': ensurePkmnBuilder({
     species: 'Conkeldurr', type1: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-532', eggGroup: ['Human-Like'],
@@ -795,7 +795,7 @@ const unovaBuilder = {
       ['Stone Edge', 'Bulk Up'],
     ],
   }),
-  'potw-535': ensurePkmn({
+  'potw-535': ensurePkmnBuilder({
     species: 'Tympole', type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-535', eggGroup: ['Water 1'],
@@ -813,7 +813,7 @@ const unovaBuilder = {
       ['Uproar', 'Supersonic'],
     ],
   }),
-  'potw-536': ensurePkmn({
+  'potw-536': ensurePkmnBuilder({
     species: 'Palpitoad', type1: 'Water', type2: 'Ground',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-535', eggGroup: ['Water 1'],
@@ -832,7 +832,7 @@ const unovaBuilder = {
       ['Sludge Wave', 'Mist'],
     ],
   }),
-  'potw-537': ensurePkmn({
+  'potw-537': ensurePkmnBuilder({
     species: 'Seismitoad', type1: 'Water', type2: 'Ground',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-535', eggGroup: ['Water 1'],
@@ -852,7 +852,7 @@ const unovaBuilder = {
       // ['Drain Punch',]
     ],
   }),
-  'potw-538': ensurePkmn({
+  'potw-538': ensurePkmnBuilder({
     species: 'Throh', type1: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-538', eggGroup: ['Human-Like'],
@@ -871,7 +871,7 @@ const unovaBuilder = {
       ['Poison Jab', 'Wide Guard']
     ],
   }),
-  'potw-539': ensurePkmn({
+  'potw-539': ensurePkmnBuilder({
     species: 'Sawk', type1: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-539', eggGroup: ['Human-Like'],
@@ -890,7 +890,7 @@ const unovaBuilder = {
       ['Low Sweep', 'Knock Off', 'Focus Energy'],
     ],
   }),
-  'potw-540': ensurePkmn({
+  'potw-540': ensurePkmnBuilder({
     species: 'Sewaddle', type1: 'Bug', type2: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-540', eggGroup: ['Bug'],
@@ -909,7 +909,7 @@ const unovaBuilder = {
       ['Air Slash', 'Camouflage'],
     ],
   }),
-  'potw-541': ensurePkmn({
+  'potw-541': ensurePkmnBuilder({
     species: 'Swadloon', type1: 'Bug', type2: 'Grass',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-540', eggGroup: ['Bug'], levelTo: 'potw-542',
@@ -927,7 +927,7 @@ const unovaBuilder = {
       ['Seed Bomb', 'Electroweb', 'Camouflage'],
     ],
   }),
-  'potw-542': ensurePkmn({
+  'potw-542': ensurePkmnBuilder({
     species: 'Leavanny', type1: 'Bug', type2: 'Grass',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-540', eggGroup: ['Bug'],
@@ -947,7 +947,7 @@ const unovaBuilder = {
       ['Slash', 'Camouflage'],
     ],
   }),
-  'potw-543': ensurePkmn({
+  'potw-543': ensurePkmnBuilder({
     species: 'Venipede', type1: 'Bug', type2: 'Poison',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-543', eggGroup: ['Bug'],
@@ -965,7 +965,7 @@ const unovaBuilder = {
       ['Rollout', 'Screech'],
     ],
   }),
-  'potw-544': ensurePkmn({
+  'potw-544': ensurePkmnBuilder({
     species: 'Whirlipede', type1: 'Bug', type2: 'Poison',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-543', eggGroup: ['Bug'],
@@ -983,7 +983,7 @@ const unovaBuilder = {
       ['Rollout', 'Venom Drench'],
     ],
   }),
-  'potw-545': ensurePkmn({
+  'potw-545': ensurePkmnBuilder({
     species: 'Scolipede', type1: 'Bug', type2: 'Poison',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-543', eggGroup: ['Bug'],
@@ -1002,7 +1002,7 @@ const unovaBuilder = {
       ['Rock Slide', 'Venom Drench'],
     ],
   }),
-  'potw-546': ensurePkmn({
+  'potw-546': ensurePkmnBuilder({
     species: 'Cottonee', type1: 'Grass', type2: 'Fairy',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-546', eggGroup: ['Grass', 'Fairy'],
@@ -1022,7 +1022,7 @@ const unovaBuilder = {
       ['Nature Power', 'Cotton Guard'],
     ],
   }),
-  'potw-547': ensurePkmn({
+  'potw-547': ensurePkmnBuilder({
     species: 'Whimsicott', type1: 'Grass', type2: 'Fairy',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-546', eggGroup: ['Grass', 'Fairy'],
@@ -1042,7 +1042,7 @@ const unovaBuilder = {
       ['Hurricane', 'Cotton Guard'],
     ],
   }),
-  'potw-548': ensurePkmn({
+  'potw-548': ensurePkmnBuilder({
     species: 'Petilil', type1: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-548', eggGroup: ['Grass'], levelTo: 'potw-549',
@@ -1060,7 +1060,7 @@ const unovaBuilder = {
       ['Nature Power', 'Stun Spore']
     ],
   }),
-  'potw-549': ensurePkmn({
+  'potw-549': ensurePkmnBuilder({
     species: 'Lilligant', type1: 'Grass',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-548', eggGroup: ['Grass'],
@@ -1079,7 +1079,7 @@ const unovaBuilder = {
       ['Petal Blizzard', 'Nature Power', 'Quiver Dance']
     ],
   }),
-  'potw-550': ensurePkmn({
+  'potw-550': ensurePkmnBuilder({
     species: 'Basculin', type1: 'Water',
     syncableForms: ['redstripe', 'bluestripe'],
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
@@ -1098,7 +1098,7 @@ const unovaBuilder = {
       ['Final Gambit', /* Taunt */],
     ],
   }),
-  'potw-551': ensurePkmn({
+  'potw-551': ensurePkmnBuilder({
     species: 'Sandile', type1: 'Ground', type2: 'Dark',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-551', eggGroup: ['Field'],
@@ -1117,7 +1117,7 @@ const unovaBuilder = {
       ['Thrash', 'Embargo'],
     ],
   }),
-  'potw-552': ensurePkmn({
+  'potw-552': ensurePkmnBuilder({
     species: 'Krokorok', type1: 'Ground', type2: 'Dark',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-551', eggGroup: ['Field'],
@@ -1136,7 +1136,7 @@ const unovaBuilder = {
       ['Thrash', 'Embargo'],
     ],
   }),
-  'potw-553': ensurePkmn({
+  'potw-553': ensurePkmnBuilder({
     species: 'Krookodile', type1: 'Ground', type2: 'Dark',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-551', eggGroup: ['Field'],
@@ -1155,7 +1155,7 @@ const unovaBuilder = {
       ['Outrage', 'Embargo'],
     ],
   }),
-  'potw-554': ensurePkmn({
+  'potw-554': ensurePkmnBuilder({
     species: 'Darumaka', type1: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-554', eggGroup: ['Field'],
@@ -1174,7 +1174,7 @@ const unovaBuilder = {
       ['Uproar', 'Work Up'],
     ],
   }),
-  'potw-555': ensurePkmn({
+  'potw-555': ensurePkmnBuilder({
     species: 'Darmanitan', type1: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-554', eggGroup: ['Field'],
@@ -1194,7 +1194,7 @@ const unovaBuilder = {
       ['Hammer Arm', 'Work Up'],
     ],
   }),
-  'potw-555-zen': ensurePkmn({
+  'potw-555-zen': ensurePkmnBuilder({
     species: 'Darmanitan', type1: 'Fire', type2: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-554', eggGroup: ['Field'],
@@ -1214,7 +1214,7 @@ const unovaBuilder = {
       ['Focus Blast', 'Work Up'],
     ],
   }),
-  'potw-556': ensurePkmn({
+  'potw-556': ensurePkmnBuilder({
     species: 'Maractus', type1: 'Grass',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-556', eggGroup: ['Grass'],
@@ -1232,7 +1232,7 @@ const unovaBuilder = {
       ['Petal Dance', 'Acupressure', 'Cotton Guard']
     ],
   }),
-  'potw-557': ensurePkmn({
+  'potw-557': ensurePkmnBuilder({
     species: 'Dwebble', type1: 'Bug', type2: 'Rock',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-557', eggGroup: ['Bug', 'Mineral'],
@@ -1252,7 +1252,7 @@ const unovaBuilder = {
       ['Feint Attack', 'Shell Smash']
     ]
   }),
-  'potw-558': ensurePkmn({
+  'potw-558': ensurePkmnBuilder({
     species: 'Crustle', type1: 'Bug', type2: 'Rock',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-557', eggGroup: ['Bug', 'Mineral'],
@@ -1272,7 +1272,7 @@ const unovaBuilder = {
       ['Feint Attack', 'Shell Smash']
     ]
   }),
-  'potw-559': ensurePkmn({
+  'potw-559': ensurePkmnBuilder({
     species: 'Scraggy', type1: 'Dark', type2: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-559', eggGroup: ['Field', 'Dragon'],
@@ -1292,7 +1292,7 @@ const unovaBuilder = {
       ['Chip Away', 'Dragon Dance'],
     ],
   }),
-  'potw-560': ensurePkmn({
+  'potw-560': ensurePkmnBuilder({
     species: 'Scrafty', type1: 'Dark', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-559', eggGroup: ['Field', 'Dragon'],
@@ -1312,7 +1312,7 @@ const unovaBuilder = {
       ['Head Smash', 'Dragon Dance']
     ],
   }),
-  'potw-561': ensurePkmn({
+  'potw-561': ensurePkmnBuilder({
     species: 'Sigilyph', type1: 'Psychic', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-561', eggGroup: ['Flying'],
@@ -1332,7 +1332,7 @@ const unovaBuilder = {
       ['Sky Attack', 'Synchronoise', 'Shadow Ball', 'Telekinesis'],
     ],
   }),
-  'potw-562': ensurePkmn({
+  'potw-562': ensurePkmnBuilder({
     species: 'Yamask', type1: 'Ghost',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-562', eggGroup: ['Mineral', 'Amorphous'],
@@ -1353,7 +1353,7 @@ const unovaBuilder = {
       ['Ominous Wind', 'Infestation', 'Nasty Plot'],
     ],
   }),
-  'potw-563': ensurePkmn({
+  'potw-563': ensurePkmnBuilder({
     species: 'Cofagrigus', type1: 'Ghost',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-562', eggGroup: ['Mineral', 'Amorphous'],
@@ -1374,7 +1374,7 @@ const unovaBuilder = {
       ['Ominous Wind', 'Infestation', 'Nasty Plot'],
     ],
   }),
-  'potw-564': ensurePkmn({
+  'potw-564': ensurePkmnBuilder({
     species: 'Tirtouga', type1: 'Water', type2: 'Rock',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-564', eggGroup: ['Water 1', 'Water 3'],
@@ -1395,7 +1395,7 @@ const unovaBuilder = {
       ['Body Slam', 'Shell Smash']
     ],
   }),
-  'potw-565': ensurePkmn({
+  'potw-565': ensurePkmnBuilder({
     species: 'Carracosta', type1: 'Water', type2: 'Rock',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-564', eggGroup: ['Water 1', 'Water 3'],
@@ -1415,7 +1415,7 @@ const unovaBuilder = {
       ['Body Slam', 'Shell Smash']
     ],
   }),
-  'potw-566': ensurePkmn({
+  'potw-566': ensurePkmnBuilder({
     species: 'Archen', type1: 'Rock', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-566', eggGroup: ['Flying', 'Water 3'],
@@ -1436,7 +1436,7 @@ const unovaBuilder = {
       ['Dragon Claw', 'Scary Face'],
     ],
   }),
-  'potw-567': ensurePkmn({
+  'potw-567': ensurePkmnBuilder({
     species: 'Archeops', type1: 'Rock', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-566', eggGroup: ['Flying', 'Water 3'],
@@ -1456,7 +1456,7 @@ const unovaBuilder = {
       ['Dragon Claw', 'Scary Face'],
     ],
   }),
-  'potw-568': ensurePkmn({
+  'potw-568': ensurePkmnBuilder({
     species: 'Trubbish', type1: 'Poison',
     tiers: ['Traditional'], shiny: 'WILD',
     eggBase: 'potw-568', eggGroup: ['Mineral'],
@@ -1474,7 +1474,7 @@ const unovaBuilder = {
       ['Rock Blast', 'Amnesia'],
     ],
   }),
-  'potw-569': ensurePkmn({
+  'potw-569': ensurePkmnBuilder({
     species: 'Garbodor', type1: 'Poison',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-568', eggGroup: ['Mineral'],
@@ -1492,7 +1492,7 @@ const unovaBuilder = {
       ['Rock Blast', 'Amnesia'],
     ],
   }),
-  'potw-570': ensurePkmn({
+  'potw-570': ensurePkmnBuilder({
     species: 'Zorua', type1: 'Dark',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-570', eggGroup: ['Field'],
@@ -1512,7 +1512,7 @@ const unovaBuilder = {
       ['Incinerate', 'Imprison']
     ],
   }),
-  'potw-571': ensurePkmn({
+  'potw-571': ensurePkmnBuilder({
     species: 'Zoroark', type1: 'Dark',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-570', eggGroup: ['Field'],
@@ -1531,7 +1531,7 @@ const unovaBuilder = {
       ['Night Slash', 'Flamethrower', 'Imprison']
     ],
   }),
-  'potw-572': ensurePkmn({
+  'potw-572': ensurePkmnBuilder({
     species: 'Minccino', type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-572', eggGroup: ['Field'],
@@ -1551,7 +1551,7 @@ const unovaBuilder = {
       ['Dig', 'Tickle'],
     ],
   }),
-  'potw-573': ensurePkmn({
+  'potw-573': ensurePkmnBuilder({
     species: 'Cinccino', type1: 'Normal',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-572', eggGroup: ['Field'],
@@ -1571,7 +1571,7 @@ const unovaBuilder = {
       ['Bullet Seed', 'Rock Blast', 'Sing'],
     ],
   }),
-  'potw-574': ensurePkmn({
+  'potw-574': ensurePkmnBuilder({
     species: 'Gothita', type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-574', eggGroup: ['Human-Like'],
@@ -1592,7 +1592,7 @@ const unovaBuilder = {
       ['Dark Pulse', 'Magic Room']
     ],
   }),
-  'potw-575': ensurePkmn({
+  'potw-575': ensurePkmnBuilder({
     species: 'Gothorita', type1: 'Psychic',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-574', eggGroup: ['Human-Like'],
@@ -1613,7 +1613,7 @@ const unovaBuilder = {
       ['Psyshock', 'Dark Pulse', 'Magic Room']
     ],
   }),
-  'potw-576': ensurePkmn({
+  'potw-576': ensurePkmnBuilder({
     species: 'Gothitelle', type1: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-574', eggGroup: ['Human-Like'],
@@ -1633,7 +1633,7 @@ const unovaBuilder = {
       ['Psyshock', 'Dark Pulse', 'Magic Room']
     ],
   }),
-  'potw-577': ensurePkmn({
+  'potw-577': ensurePkmnBuilder({
     species: 'Solosis', type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-577', eggGroup: ['Amorphous'],
@@ -1654,7 +1654,7 @@ const unovaBuilder = {
       ['Energy Ball', 'Wonder Room'],
     ],
   }),
-  'potw-578': ensurePkmn({
+  'potw-578': ensurePkmnBuilder({
     species: 'Duosion', type1: 'Psychic',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-577', eggGroup: ['Amorphous'],
@@ -1675,7 +1675,7 @@ const unovaBuilder = {
       ['Energy Ball', 'Wonder Room'],
     ],
   }),
-  'potw-579': ensurePkmn({
+  'potw-579': ensurePkmnBuilder({
     species: 'Reuniclus', type1: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-577', eggGroup: ['Amorphous'],
@@ -1696,7 +1696,7 @@ const unovaBuilder = {
       ['Dizzy Punch', 'Energy Ball', 'Wonder Room'],
     ],
   }),
-  'potw-580': ensurePkmn({
+  'potw-580': ensurePkmnBuilder({
     species: 'Ducklett', type1: 'Water', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-580', eggGroup: ['Water 1', 'Flying'],
@@ -1715,7 +1715,7 @@ const unovaBuilder = {
       ['Air Slash', 'Icy Wind', 'Tailwind']
     ],
   }),
-  'potw-581': ensurePkmn({
+  'potw-581': ensurePkmnBuilder({
     species: 'Swanna', type1: 'Water', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-580', eggGroup: ['Water 1', 'Flying'],
@@ -1734,7 +1734,7 @@ const unovaBuilder = {
       ['Air Slash', 'Icy Wind', 'Tailwind']
     ],
   }),
-  'potw-582': ensurePkmn({
+  'potw-582': ensurePkmnBuilder({
     species: 'Vanillite', type1: 'Ice',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-582', eggGroup: ['Mineral'],
@@ -1753,7 +1753,7 @@ const unovaBuilder = {
       ['Powder Snow', 'Mirror Coat', 'Hail'],
     ],
   }),
-  'potw-583': ensurePkmn({
+  'potw-583': ensurePkmnBuilder({
     species: 'Vanillish', type1: 'Ice',
     tiers: [], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-582', eggGroup: ['Mineral'],
@@ -1772,7 +1772,7 @@ const unovaBuilder = {
       ['Mirror Coat', 'Hail'],
     ],
   }),
-  'potw-584': ensurePkmn({
+  'potw-584': ensurePkmnBuilder({
     species: 'Vanilluxe', type1: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-582', eggGroup: ['Mineral'],
@@ -1791,7 +1791,7 @@ const unovaBuilder = {
       ['Mirror Coat', 'Hail'],
     ],
   }),
-  'potw-585': ensurePkmn({
+  'potw-585': ensurePkmnBuilder({
     species: 'Deerling', type1: 'Normal', type2: 'Grass',
     syncableForms: ['spring', 'summer', 'autumn', 'winter'],
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1811,7 +1811,7 @@ const unovaBuilder = {
       ['Nature Power', 'High Jump Kick', 'Leech Seed'],
     ],
   }),
-  'potw-586': ensurePkmn({
+  'potw-586': ensurePkmnBuilder({
     species: 'Sawsbuck', type1: 'Normal', type2: 'Grass',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     syncableForms: ['spring', 'summer', 'autumn', 'winter'],
@@ -1831,7 +1831,7 @@ const unovaBuilder = {
       ['Nature Power', 'Megahorn', 'Leech Seed'],
     ],
   }),
-  'potw-587': ensurePkmn({
+  'potw-587': ensurePkmnBuilder({
     species: 'Emolga', type1: 'Electric', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-587', eggGroup: ['Field'],
@@ -1849,7 +1849,7 @@ const unovaBuilder = {
       ['Iron Tail', 'Charge']
     ],
   }),
-  'potw-588': ensurePkmn({
+  'potw-588': ensurePkmnBuilder({
     species: 'Karrablast', type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-588', eggGroup: ['Bug'],
@@ -1867,7 +1867,7 @@ const unovaBuilder = {
       ['Drill Run', 'Quick Guard']
     ],
   }),
-  'potw-589': ensurePkmn({
+  'potw-589': ensurePkmnBuilder({
     species: 'Escavalier', type1: 'Bug', type2: 'Steel',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-588', eggGroup: ['Bug'],
@@ -1884,7 +1884,7 @@ const unovaBuilder = {
       ['Megahorn', 'Drill Run', 'Quick Guard']
     ],
   }),
-  'potw-590': ensurePkmn({
+  'potw-590': ensurePkmnBuilder({
     species: 'Foongus', type1: 'Grass', type2: 'Poison',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-590', eggGroup: ['Grass'],
@@ -1902,7 +1902,7 @@ const unovaBuilder = {
       ['Feint Attack', 'Poison Powder']
     ],
   }),
-  'potw-591': ensurePkmn({
+  'potw-591': ensurePkmnBuilder({
     species: 'Amoonguss', type1: 'Grass', type2: 'Poison',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-590', eggGroup: ['Grass'],
@@ -1920,7 +1920,7 @@ const unovaBuilder = {
       ['Feint Attack', 'Spore']
     ],
   }),
-  'potw-592': ensurePkmn({
+  'potw-592': ensurePkmnBuilder({
     species: 'Frillish', type1: 'Water', type2: 'Ghost', gender: ['male', 'female'],
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-592', eggGroup: ['Amorphous'],
@@ -1941,7 +1941,7 @@ const unovaBuilder = {
       ['Giga Drain', 'Trick Room'],
     ],
   }),
-  'potw-593': ensurePkmn({
+  'potw-593': ensurePkmnBuilder({
     species: 'Jellicent', type1: 'Water', type2: 'Ghost',
     gender: ['male', 'female'],
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
@@ -1962,7 +1962,7 @@ const unovaBuilder = {
       ['Giga Drain', 'Trick Room'],
     ],
   }),
-  'potw-594': ensurePkmn({
+  'potw-594': ensurePkmnBuilder({
     species: 'Alomomola', type1: 'Water',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-594', eggGroup: ['Water 1', 'Water 2'],
@@ -1981,7 +1981,7 @@ const unovaBuilder = {
       ['Whirlpool', 'Wake-Up Slap', 'Aqua Ring'],
     ],
   }),
-  'potw-595': ensurePkmn({
+  'potw-595': ensurePkmnBuilder({
     species: 'Joltik', type1: 'Bug', type2: 'Electric',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-595', eggGroup: ['Bug'],
@@ -1999,7 +1999,7 @@ const unovaBuilder = {
       ['Electro Ball', 'Poison Sting', 'Magnet Rise'],
     ],
   }),
-  'potw-596': ensurePkmn({
+  'potw-596': ensurePkmnBuilder({
     species: 'Galvantula', type1: 'Bug', type2: 'Electric',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-595', eggGroup: ['Bug'],
@@ -2017,7 +2017,7 @@ const unovaBuilder = {
       ['Electro Ball', 'Cross Poison', 'Magnet Rise'],
     ],
   }),
-  'potw-597': ensurePkmn({
+  'potw-597': ensurePkmnBuilder({
     species: 'Ferroseed', type1: 'Grass', type2: 'Steel',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-597', eggGroup: ['Grass', 'Mineral'],
@@ -2036,7 +2036,7 @@ const unovaBuilder = {
       ['Rollout', 'Ingrain'],
     ],
   }),
-  'potw-598': ensurePkmn({
+  'potw-598': ensurePkmnBuilder({
     species: 'Ferrothorn', type1: 'Grass', type2: 'Steel',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-597', eggGroup: ['Grass'],
@@ -2055,7 +2055,7 @@ const unovaBuilder = {
       ['Rollout', 'Ingrain'],
     ],
   }),
-  'potw-599': ensurePkmn({
+  'potw-599': ensurePkmnBuilder({
     species: 'Klink', type1: 'Steel',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-599', eggGroup: ['Mineral'],
@@ -2071,7 +2071,7 @@ const unovaBuilder = {
       
     ]
   }),
-  'potw-600': ensurePkmn({
+  'potw-600': ensurePkmnBuilder({
     species: 'Klang', type1: 'Steel',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-599', eggGroup: ['Mineral'],
@@ -2087,7 +2087,7 @@ const unovaBuilder = {
       
     ]
   }),
-  'potw-601': ensurePkmn({
+  'potw-601': ensurePkmnBuilder({
     species: 'Klinklang', type1: 'Steel',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-599', eggGroup: ['Mineral'],
@@ -2102,7 +2102,7 @@ const unovaBuilder = {
       'Autotomize', 'Telekinesis', 
     ]
   }),
-  'potw-602': ensurePkmn({
+  'potw-602': ensurePkmnBuilder({
     species: 'Tynamo', type1: 'Electric',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-602', eggGroup: ['Amorphous'],
@@ -2117,7 +2117,7 @@ const unovaBuilder = {
       ['Spark', 'Magnet Rise'],
     ],
   }),
-  'potw-603': ensurePkmn({
+  'potw-603': ensurePkmnBuilder({
     species: 'Eelektrik', type1: 'Electric',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-602', eggGroup: ['Amorphous'],
@@ -2135,7 +2135,7 @@ const unovaBuilder = {
       ['Dragon Pulse', 'Magnet Rise'],
     ],
   }),
-  'potw-604': ensurePkmn({
+  'potw-604': ensurePkmnBuilder({
     species: 'Eelektross', type1: 'Electric',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-602', eggGroup: ['Amorphous'],
@@ -2154,7 +2154,7 @@ const unovaBuilder = {
       ['Giga Drain', 'Dragon Pulse', 'Magnet Rise'],
     ],
   }),
-  'potw-605': ensurePkmn({
+  'potw-605': ensurePkmnBuilder({
     species: 'Elgyem', type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-605', eggGroup: ['Human-Like'],
@@ -2175,7 +2175,7 @@ const unovaBuilder = {
       ['Dark Pulse', 'Wonder Room'],
     ],
   }),
-  'potw-606': ensurePkmn({
+  'potw-606': ensurePkmnBuilder({
     species: 'Beheeyem', type1: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-605', eggGroup: ['Human-Like'],
@@ -2195,7 +2195,7 @@ const unovaBuilder = {
       ['Dark Pulse', 'Wonder Room'],
     ],
   }),
-  'potw-607': ensurePkmn({
+  'potw-607': ensurePkmnBuilder({
     species: 'Litwick', type1: 'Ghost', type2: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-607', eggGroup: ['Amorphous'],
@@ -2216,7 +2216,7 @@ const unovaBuilder = {
       ['Clear Smog', 'Will-O-Wisp'],
     ],
   }),
-  'potw-608': ensurePkmn({
+  'potw-608': ensurePkmnBuilder({
     species: 'Lampent', type1: 'Ghost', type2: 'Fire',
     tiers: [], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-607', eggGroup: ['Amorphous'], levelTo: 'potw-609',
@@ -2236,7 +2236,7 @@ const unovaBuilder = {
       ['Clear Smog', 'Will-O-Wisp'],
     ],
   }),
-  'potw-609': ensurePkmn({
+  'potw-609': ensurePkmnBuilder({
     species: 'Chandelure', type1: 'Ghost', type2: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-607', eggGroup: ['Amorphous'],
@@ -2257,7 +2257,7 @@ const unovaBuilder = {
       ['Clear Smog', 'Will-O-Wisp'],
     ],
   }),
-  'potw-610': ensurePkmn({
+  'potw-610': ensurePkmnBuilder({
     species: 'Axew', type1: 'Dragon',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'],
@@ -2276,7 +2276,7 @@ const unovaBuilder = {
       ['Dragon Claw', 'Slash', 'Swords Dance'],
     ],
   }),
-  'potw-611': ensurePkmn({
+  'potw-611': ensurePkmnBuilder({
     species: 'Fraxure', type1: 'Dragon',
     tiers: [], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'],
@@ -2296,7 +2296,7 @@ const unovaBuilder = {
       ['Dragon Claw', 'Slash', 'Swords Dance'],
     ],
   }),
-  'potw-612': ensurePkmn({
+  'potw-612': ensurePkmnBuilder({
     species: 'Haxorus', type1: 'Dragon',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'],
@@ -2316,7 +2316,7 @@ const unovaBuilder = {
       ['Rock Slide', 'Iron Tail', 'Swords Dance'],
     ],
   }),
-  'potw-613': ensurePkmn({
+  'potw-613': ensurePkmnBuilder({
     species: 'Cubchoo', type1: 'Ice',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-613', eggGroup: ['Field'],
@@ -2336,7 +2336,7 @@ const unovaBuilder = {
       ['Superpower', 'Hail'],
     ],
   }),
-  'potw-614': ensurePkmn({
+  'potw-614': ensurePkmnBuilder({
     species: 'Beartic', type1: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-613', eggGroup: ['Field'],
@@ -2356,7 +2356,7 @@ const unovaBuilder = {
       ['Superpower', 'Hail'],
     ],
   }),
-  'potw-615': ensurePkmn({
+  'potw-615': ensurePkmnBuilder({
     species: 'Cryogonal', type1: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-615', eggGroup: ['Mineral'],
@@ -2376,7 +2376,7 @@ const unovaBuilder = {
       ['Ice Shard', 'Night Slash', 'Sharpen'],
     ],
   }),
-  'potw-616': ensurePkmn({
+  'potw-616': ensurePkmnBuilder({
     species: 'Shelmet', type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-616', eggGroup: ['Bug'],
@@ -2394,7 +2394,7 @@ const unovaBuilder = {
       ['Mega Drain', 'Acid Armor'],
     ],
   }),
-  'potw-617': ensurePkmn({
+  'potw-617': ensurePkmnBuilder({
     species: 'Accelgor', type1: 'Bug',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-616', eggGroup: ['Bug'],
@@ -2412,7 +2412,7 @@ const unovaBuilder = {
       ['Giga Drain', 'Substitute'],
     ],
   }),
-  'potw-618': ensurePkmn({
+  'potw-618': ensurePkmnBuilder({
     species: 'Stunfisk', type1: 'Ground', type2: 'Electric',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-618', eggGroup: ['Water 1', 'Amorphous'],
@@ -2431,7 +2431,7 @@ const unovaBuilder = {
       ['Muddy Water', 'Camouflage'],
     ],
   }),
-  'potw-619': ensurePkmn({
+  'potw-619': ensurePkmnBuilder({
     species: 'Mienfoo', type1: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-619', eggGroup: ['Field'],
@@ -2451,7 +2451,7 @@ const unovaBuilder = {
       ['Fake Out', 'Wide Guard'],
     ],
   }),
-  'potw-620': ensurePkmn({
+  'potw-620': ensurePkmnBuilder({
     species: 'Mienshao', type1: 'Fighting',
     tiers: ['Traditional', 'Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-619', eggGroup: ['Field'],
@@ -2471,7 +2471,7 @@ const unovaBuilder = {
       ['Bounce', 'Wide Guard'],
     ],
   }),
-  'potw-621': ensurePkmn({
+  'potw-621': ensurePkmnBuilder({
     species: 'Druddigon', type1: 'Dragon',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-621', eggGroup: ['Dragon'],
@@ -2492,7 +2492,7 @@ const unovaBuilder = {
       ['Crush Claw', 'Metal Claw', 'Hone Claws'],
     ],
   }),
-  'potw-622': ensurePkmn({
+  'potw-622': ensurePkmnBuilder({
     species: 'Golett', type1: 'Ground', type2: 'Ghost',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-622', eggGroup: ['Mineral'],
@@ -2513,7 +2513,7 @@ const unovaBuilder = {
       ['Phantom Force', 'Thunder Punch', 'Gravity'],
     ],
   }),
-  'potw-623': ensurePkmn({
+  'potw-623': ensurePkmnBuilder({
     species: 'Golurk', type1: 'Ground', type2: 'Ghost',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-622', eggGroup: ['Mineral'],
@@ -2535,7 +2535,7 @@ const unovaBuilder = {
       ['Phantom Force', 'Thunder Punch', 'Gravity'],
     ],
   }),
-  'potw-624': ensurePkmn({
+  'potw-624': ensurePkmnBuilder({
     species: 'Pawniard', type1: 'Dark', type2: 'Steel',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-624', eggGroup: ['Human-Like'],
@@ -2554,7 +2554,7 @@ const unovaBuilder = {
       ['Psycho Cut', 'Hone Claws'],
     ],
   }),
-  'potw-625': ensurePkmn({
+  'potw-625': ensurePkmnBuilder({
     species: 'Bisharp', type1: 'Dark', type2: 'Steel',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-624', eggGroup: ['Human-Like'],
@@ -2573,7 +2573,7 @@ const unovaBuilder = {
       ['Metal Burst', 'Psycho Cut', 'Swords Dance'],
     ],
   }),
-  'potw-626': ensurePkmn({
+  'potw-626': ensurePkmnBuilder({
     species: 'Bouffalant', type1: 'Normal',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-626', eggGroup: ['Field'],
@@ -2591,7 +2591,7 @@ const unovaBuilder = {
       ['Megahorn', 'Swords Dance'],
     ],
   }),
-  'potw-627': ensurePkmn({
+  'potw-627': ensurePkmnBuilder({
     species: 'Rufflet', type1: 'Normal', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-627', eggGroup: ['Flying'],
@@ -2610,7 +2610,7 @@ const unovaBuilder = {
       ['Crush Claw', 'Rock Tomb', 'Work Up'],
     ],
   }),
-  'potw-628': ensurePkmn({
+  'potw-628': ensurePkmnBuilder({
     species: 'Braviary', type1: 'Normal', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-627', eggGroup: ['Flying'],
@@ -2628,7 +2628,7 @@ const unovaBuilder = {
       ['Crush Claw', 'Superpower', 'Work Up'],
     ],
   }),
-  'potw-629': ensurePkmn({
+  'potw-629': ensurePkmnBuilder({
     species: 'Vullaby', type1: 'Dark', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-629', eggGroup: ['Flying'],
@@ -2647,7 +2647,7 @@ const unovaBuilder = {
       ['Rock Tomb', 'Embargo'],
     ],
   }),
-  'potw-630': ensurePkmn({
+  'potw-630': ensurePkmnBuilder({
     species: 'Mandibuzz', type1: 'Dark', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-629', eggGroup: ['Flying'],
@@ -2666,7 +2666,7 @@ const unovaBuilder = {
       ['Feint Attack', 'Bone Rush', 'Embargo'],
     ],
   }),
-  'potw-631': ensurePkmn({
+  'potw-631': ensurePkmnBuilder({
     species: 'Heatmor', type1: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-631', eggGroup: ['Field'],
@@ -2686,7 +2686,7 @@ const unovaBuilder = {
       ['Solar Beam', 'Sunny Day'],
     ],
   }),
-  'potw-632': ensurePkmn({
+  'potw-632': ensurePkmnBuilder({
     species: 'Durant', type1: 'Bug', type2: 'Steel',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-632', eggGroup: ['Bug'],
@@ -2705,7 +2705,7 @@ const unovaBuilder = {
       ['Stone Edge', 'Metal Sound'],
     ],
   }),
-  'potw-633': ensurePkmn({
+  'potw-633': ensurePkmnBuilder({
     species: 'Deino', type1: 'Dark', type2: 'Dragon',
     tiers: ['Tiny Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-633', eggGroup: ['Dragon'],
@@ -2724,7 +2724,7 @@ const unovaBuilder = {
       ['Body Slam', 'Work Up'],
     ],
   }),
-  'potw-634': ensurePkmn({
+  'potw-634': ensurePkmnBuilder({
     species: 'Zweilous', type1: 'Dark', type2: 'Dragon',
     tiers: [], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-633', eggGroup: ['Dragon'],
@@ -2743,7 +2743,7 @@ const unovaBuilder = {
       ['Body Slam', 'Work Up'],
     ],
   }),
-  'potw-635': ensurePkmn({
+  'potw-635': ensurePkmnBuilder({
     species: 'Hydreigon', type1: 'Dark', type2: 'Dragon',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-633', eggGroup: ['Dragon'],
@@ -2764,7 +2764,7 @@ const unovaBuilder = {
       ['Crunch', 'Hyper Voice', 'Work Up'],
     ],
   }),
-  'potw-636': ensurePkmn({
+  'potw-636': ensurePkmnBuilder({
     species: 'Larvesta', type1: 'Bug', type2: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-636', eggGroup: ['Bug'],
@@ -2782,7 +2782,7 @@ const unovaBuilder = {
       ['Double-Edge', 'String Shot'],
     ],
   }),
-  'potw-637': ensurePkmn({
+  'potw-637': ensurePkmnBuilder({
     species: 'Volcarona', type1: 'Bug', type2: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-636', eggGroup: ['Bug'],
@@ -2799,7 +2799,7 @@ const unovaBuilder = {
       ['Hurricane', 'Quiver Dance'],
     ],
   }),
-  'potw-638': ensurePkmn({
+  'potw-638': ensurePkmnBuilder({
     species: 'Cobalion', type1: 'Steel', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `This legendary Pokémon battled against humans to protect Pokémon. Its personality is calm and composed.`,
@@ -2814,7 +2814,7 @@ const unovaBuilder = {
       
     ]
   }),
-  'potw-639': ensurePkmn({
+  'potw-639': ensurePkmnBuilder({
     species: 'Terrakion', type1: 'Rock', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `This Pokémon came to the defense of Pokémon that had lost their homes in a war among humans.`,
@@ -2829,7 +2829,7 @@ const unovaBuilder = {
       
     ]
   }),
-  'potw-640': ensurePkmn({
+  'potw-640': ensurePkmnBuilder({
     species: 'Virizion', type1: 'Grass', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `This Pokémon fought humans in order to protect its friends. Legends about it continue to be passed down.`,
@@ -2843,7 +2843,7 @@ const unovaBuilder = {
       'Substitute', 'Quick Guard', 'Work Up', 
     ]
   }),
-  'potw-641': ensurePkmn({
+  'potw-641': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
@@ -2858,7 +2858,7 @@ const unovaBuilder = {
       
     ]
   }),
-  'potw-641-incarnate': ensurePkmn({
+  'potw-641-incarnate': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
@@ -2873,7 +2873,7 @@ const unovaBuilder = {
       
     ]
   }),
-  'potw-641-therian': ensurePkmn({
+  'potw-641-therian': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
@@ -2888,7 +2888,7 @@ const unovaBuilder = {
       
     ]
   }),
-  'potw-642': ensurePkmn({
+  'potw-642': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
@@ -2903,7 +2903,7 @@ const unovaBuilder = {
       'Nasty Plot', 'Embargo', 'Attract', 'Substitute', 
     ]
   }),
-  'potw-642-incarnate': ensurePkmn({
+  'potw-642-incarnate': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
@@ -2918,7 +2918,7 @@ const unovaBuilder = {
       'Nasty Plot', 'Embargo', 'Attract', 'Substitute', 
     ]
   }),
-  'potw-642-therian': ensurePkmn({
+  'potw-642-therian': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
@@ -2933,7 +2933,7 @@ const unovaBuilder = {
       'Nasty Plot', 'Embargo', 'Attract', 'Substitute', 
     ]
   }),
-  'potw-643': ensurePkmn({
+  'potw-643': ensurePkmnBuilder({
     species: 'Reshiram', type1: 'Dragon', type2: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `This Pokémon appears in legends. It sends flames into the air from its tail, burning up everything around it.`,
@@ -2949,7 +2949,7 @@ const unovaBuilder = {
       'Substitute', 'Hone Claws', 'Imprison', 
     ]
   }),
-  'potw-644': ensurePkmn({
+  'potw-644': ensurePkmnBuilder({
     species: 'Zekrom', type1: 'Dragon', type2: 'Electric',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Concealing itself in lightning clouds, it flies throughout the Unova region. It creates electricity in its tail.`,
@@ -2965,7 +2965,7 @@ const unovaBuilder = {
       'Tailwind', 'Substitute', 'Hone Claws', 'Imprison', 
     ]
   }),
-  'potw-645': ensurePkmn({
+  'potw-645': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
@@ -2980,7 +2980,7 @@ const unovaBuilder = {
       'Attract', 'Substitute', 'Imprison', 
     ]
   }),
-  'potw-645-incarnate': ensurePkmn({
+  'potw-645-incarnate': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
@@ -2995,7 +2995,7 @@ const unovaBuilder = {
       'Attract', 'Substitute', 'Imprison', 
     ]
   }),
-  'potw-645-therian': ensurePkmn({
+  'potw-645-therian': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
@@ -3010,7 +3010,7 @@ const unovaBuilder = {
       'Attract', 'Substitute', 'Imprison', 
     ]
   }),
-  'potw-646': ensurePkmn({
+  'potw-646': ensurePkmnBuilder({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
@@ -3026,7 +3026,7 @@ const unovaBuilder = {
       'Imprison', 
     ]
   }),
-  'potw-646-black': ensurePkmn({
+  'potw-646-black': ensurePkmnBuilder({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
@@ -3042,7 +3042,7 @@ const unovaBuilder = {
       'Imprison', 
     ]
   }),
-  'potw-646-white': ensurePkmn({
+  'potw-646-white': ensurePkmnBuilder({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
@@ -3058,7 +3058,7 @@ const unovaBuilder = {
       'Imprison', 
     ]
   }),
-  'potw-647': ensurePkmn({
+  'potw-647': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
@@ -3073,7 +3073,7 @@ const unovaBuilder = {
       'Work Up', 
     ]
   }),
-  'potw-647-ordinary': ensurePkmn({
+  'potw-647-ordinary': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
@@ -3088,7 +3088,7 @@ const unovaBuilder = {
       'Work Up', 
     ]
   }),
-  'potw-647-resolute': ensurePkmn({
+  'potw-647-resolute': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
@@ -3103,7 +3103,7 @@ const unovaBuilder = {
       'Work Up', 
     ]
   }),
-  'potw-648': ensurePkmn({
+  'potw-648': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
@@ -3120,7 +3120,7 @@ const unovaBuilder = {
       'Telekinesis',
     ]
   }),
-  'potw-648-aria': ensurePkmn({
+  'potw-648-aria': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
@@ -3137,7 +3137,7 @@ const unovaBuilder = {
       'Telekinesis',
     ]
   }),
-  'potw-648-pirouette': ensurePkmn({
+  'potw-648-pirouette': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
@@ -3154,7 +3154,7 @@ const unovaBuilder = {
       'Telekinesis',
     ]
   }),
-  'potw-649': ensurePkmn({
+  'potw-649': ensurePkmnBuilder({
     species: 'Genesect', type1: 'Bug', type2: 'Steel',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Over 300 million years ago, it was feared as the strongest of hunters. It has been modified by Team Plasma.`,
@@ -3171,5 +3171,3 @@ const unovaBuilder = {
     ]
   }),
 }
-
-export const unova: {[key in keyof typeof unovaBuilder]: PokemonDoc} = unovaBuilder;

@@ -1,7 +1,7 @@
-import { PokemonDoc, ensurePkmn } from './types'
+import { PokemonDoc, ensurePkmnBuilder } from './types'
 
-const sinnohBuilder = {
-  'potw-387': ensurePkmn({
+export const sinnohBuilder = {
+  'potw-387': ensurePkmnBuilder({
     species: 'Turtwig', type1: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `Made from soil, the shell on its back hardens when it drinks water. It lives along lakes.`,
@@ -22,7 +22,7 @@ const sinnohBuilder = {
       ['Iron Tail', 'Swords Dance'],
     ],
   }),
-  'potw-388': ensurePkmn({
+  'potw-388': ensurePkmnBuilder({
     species: 'Grotle', type1: 'Grass',
     release: 'greatball', shiny: 'WILD',
     pokedex: `It lives along water in forests. In the daytime, it leaves the forest to sunbathe its treed shell.`,
@@ -43,7 +43,7 @@ const sinnohBuilder = {
       ['Iron Tail', 'Swords Dance'],
     ],
   }),
-  'potw-389': ensurePkmn({
+  'potw-389': ensurePkmnBuilder({
     species: 'Torterra', type1: 'Grass', type2: 'Ground',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Small Pokémon occasionally gather on its unmoving back to begin building their nests.`,
@@ -65,7 +65,7 @@ const sinnohBuilder = {
       ['Frenzy Plant', 'Iron Tail', 'Swords Dance'],
     ],
   }),
-  'potw-390': ensurePkmn({
+  'potw-390': ensurePkmnBuilder({
     species: 'Chimchar', type1: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It agilely scales sheer cliffs to live atop craggy mountains. Its fire is put out when it sleeps.`,
@@ -88,7 +88,7 @@ const sinnohBuilder = {
       ['Gunk Shot', 'Fire Pledge', 'Work Up'],
     ],
   }),
-  'potw-391': ensurePkmn({
+  'potw-391': ensurePkmnBuilder({
     species: 'Monferno', type1: 'Fire', type2: 'Fighting',
     release: 'greatball', shiny: 'WILD',
     pokedex: `To intimidate attackers, it stretches the fire on its tail to make itself appear bigger.`,
@@ -112,7 +112,7 @@ const sinnohBuilder = {
       ['Gunk Shot', 'Fire Pledge','Submission', 'Work Up'],
     ],
   }),
-  'potw-392': ensurePkmn({
+  'potw-392': ensurePkmnBuilder({
     species: 'Infernape', type1: 'Fire', type2: 'Fighting',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It uses a special kind of martial arts involving all its limbs. Its fire never goes out.`,
@@ -136,7 +136,7 @@ const sinnohBuilder = {
       ['Gunk Shot', 'Fire Pledge','Submission', 'Work Up'],
     ],
   }),
-  'potw-393': ensurePkmn({
+  'potw-393': ensurePkmnBuilder({
     species: 'Piplup', type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `Because it is very proud, it hates accepting food from people. Its thick down guards it from cold.`,
@@ -158,7 +158,7 @@ const sinnohBuilder = {
       ['Icy Wind', 'Feather Dance'],
     ],
   }),
-  'potw-394': ensurePkmn({
+  'potw-394': ensurePkmnBuilder({
     species: 'Prinplup', type1: 'Water',
     release: 'greatball', shiny: 'WILD',
     pokedex: `It lives alone, away from others. Apparently, every one of them believes it is the most important.`,
@@ -180,7 +180,7 @@ const sinnohBuilder = {
       ['Ice Beam', 'Feather Dance'],
     ],
   }),
-  'potw-395': ensurePkmn({
+  'potw-395': ensurePkmnBuilder({
     species: 'Empoleon', type1: 'Water', type2: 'Steel',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `The three horns that extend from its beak attest to its power. The leader has the biggest horns.`,
@@ -203,7 +203,7 @@ const sinnohBuilder = {
       ['Hydro Cannon', 'Blizzard', 'Feather Dance'],
     ],
   }),
-  'potw-396': ensurePkmn({
+  'potw-396': ensurePkmnBuilder({
     species: 'Starly', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -224,7 +224,7 @@ const sinnohBuilder = {
       ['Astonish', 'Feather Dance'],
     ],
   }),
-  'potw-397': ensurePkmn({
+  'potw-397': ensurePkmnBuilder({
     species: 'Staravia', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Flying',
     shiny: 'WILD',
@@ -245,7 +245,7 @@ const sinnohBuilder = {
       ['Astonish', 'Feather Dance'],
     ],
   }),
-  'potw-398': ensurePkmn({
+  'potw-398': ensurePkmnBuilder({
     species: 'Staraptor', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -266,7 +266,7 @@ const sinnohBuilder = {
       ['Steel Wing', 'Feather Dance'],
     ],
   }),
-  'potw-399': ensurePkmn({
+  'potw-399': ensurePkmnBuilder({
     species: 'Bidoof', gender: ['male', 'female'],
     type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -288,7 +288,7 @@ const sinnohBuilder = {
       ['Fury Cutter', 'Swords Dance'],
     ]
   }),
-  'potw-400': ensurePkmn({
+  'potw-400': ensurePkmnBuilder({
     species: 'Bibarel', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Water',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -311,7 +311,7 @@ const sinnohBuilder = {
       ['Aqua Jet', 'Rototiller', 'Swords Dance'],
     ]
   }),
-  'potw-401': ensurePkmn({
+  'potw-401': ensurePkmnBuilder({
     species: 'Kricketot',
     gender: ['male', 'female'],
     type1: 'Bug',
@@ -330,7 +330,7 @@ const sinnohBuilder = {
       ['Struggle Bug', 'Endeavor'],
     ]
   }),
-  'potw-402': ensurePkmn({
+  'potw-402': ensurePkmnBuilder({
     species: 'Kricketune',
     gender: ['male', 'female'],
     type1: 'Bug',
@@ -351,7 +351,7 @@ const sinnohBuilder = {
       ['Night Slash', 'Focus Energy'],
     ]
   }),
-  'potw-403': ensurePkmn({
+  'potw-403': ensurePkmnBuilder({
     species: 'Shinx',
     gender: ['male', 'female'],
     type1: 'Electric',
@@ -373,7 +373,7 @@ const sinnohBuilder = {
       ['Bite', 'Scary Face'],
     ],
   }),
-  'potw-404': ensurePkmn({
+  'potw-404': ensurePkmnBuilder({
     species: 'Luxio',
     gender: ['male', 'female'],
     type1: 'Electric', shiny: 'WILD',
@@ -394,7 +394,7 @@ const sinnohBuilder = {
       ['Crunch', 'Scary Face'],
     ],
   }),
-  'potw-405': ensurePkmn({
+  'potw-405': ensurePkmnBuilder({
     species: 'Luxray',
     gender: ['male', 'female'],
     type1: 'Electric',
@@ -415,7 +415,7 @@ const sinnohBuilder = {
       ['Wild Charge', 'Crunch', 'Scary Face'],
     ],
   }),
-  'potw-406': ensurePkmn({
+  'potw-406': ensurePkmnBuilder({
     species: 'Budew',
     type1: 'Grass', type2: 'Poison',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -435,7 +435,7 @@ const sinnohBuilder = {
       ['Grass Whistle'],
     ],
   }),
-  'potw-407': ensurePkmn({
+  'potw-407': ensurePkmnBuilder({
     species: 'Roserade',
     type1: 'Grass', type2: 'Poison',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -456,7 +456,7 @@ const sinnohBuilder = {
       ['Dazzling Gleam', 'Grass Whistle'],
     ],
   }),
-  'potw-408': ensurePkmn({
+  'potw-408': ensurePkmnBuilder({
     species: 'Cranidos',
     type1: 'Rock',
     release: 'greatball', tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -480,7 +480,7 @@ const sinnohBuilder = {
       ['Iron Head', 'Focus Energy'],
     ],
   }),
-  'potw-409': ensurePkmn({
+  'potw-409': ensurePkmnBuilder({
     species: 'Rampardos',
     type1: 'Rock',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -504,7 +504,7 @@ const sinnohBuilder = {
       ['Iron Head', 'Focus Energy'],
     ],
   }),
-  'potw-410': ensurePkmn({
+  'potw-410': ensurePkmnBuilder({
     species: 'Shieldon',
     type1: 'Rock', type2: 'Steel',
     release: 'greatball', tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -528,7 +528,7 @@ const sinnohBuilder = {
       ['Outrage', 'Magnet Rise'],
     ],
   }),
-  'potw-411': ensurePkmn({
+  'potw-411': ensurePkmnBuilder({
     species: 'Bastiodon',
     type1: 'Rock', type2: 'Steel',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -551,7 +551,7 @@ const sinnohBuilder = {
       ['Outrage', 'Magnet Rise'],
     ],
   }),
-  'potw-412': ensurePkmn({
+  'potw-412': ensurePkmnBuilder({
     species: 'Burmy', gender: ['male', 'female'], // For compat
     syncableForms: ['plant', 'trash', 'sandy'],
     type1: 'Bug',
@@ -570,7 +570,7 @@ const sinnohBuilder = {
       ['String Shot'],
     ],
   }),
-  'potw-412-plant-female': ensurePkmn({
+  'potw-412-plant-female': ensurePkmnBuilder({
     species: 'Burmy',
     type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -588,7 +588,7 @@ const sinnohBuilder = {
       ['String Shot'],
     ],
   }),
-  'potw-412-sandy-female': ensurePkmn({
+  'potw-412-sandy-female': ensurePkmnBuilder({
     species: 'Burmy',
     type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -606,7 +606,7 @@ const sinnohBuilder = {
       ['String Shot'],
     ],
   }),
-  'potw-412-trash-female': ensurePkmn({
+  'potw-412-trash-female': ensurePkmnBuilder({
     species: 'Burmy',
     type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -624,7 +624,7 @@ const sinnohBuilder = {
       ['String Shot'],
     ],
   }),
-  'potw-412-male': ensurePkmn({
+  'potw-412-male': ensurePkmnBuilder({
     species: 'Burmy',
     type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -642,7 +642,7 @@ const sinnohBuilder = {
       ['String Shot'],
     ],
   }),
-  'potw-413': ensurePkmn({
+  'potw-413': ensurePkmnBuilder({
     species: 'Wormadam', gender: ['female'], syncableForms: ['plant', 'trash', 'sandy'],
     type1: 'Bug', type2: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -663,7 +663,7 @@ const sinnohBuilder = {
       ['Electroweb', 'Growth'],
     ],
   }),
-  'potw-413-plant': ensurePkmn({
+  'potw-413-plant': ensurePkmnBuilder({
     species: 'Wormadam', gender: ['female'],
     type1: 'Bug', type2: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -684,7 +684,7 @@ const sinnohBuilder = {
       ['Electroweb', 'Growth'],
     ],
   }),
-  'potw-413-sandy': ensurePkmn({
+  'potw-413-sandy': ensurePkmnBuilder({
     species: 'Wormadam', gender: ['female'],
     type1: 'Bug', type2: 'Ground',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -705,7 +705,7 @@ const sinnohBuilder = {
       ['Shadow Ball', 'Growth'],
     ],
   }),
-  'potw-413-trash': ensurePkmn({
+  'potw-413-trash': ensurePkmnBuilder({
     species: 'Wormadam', gender: ['female'],
     type1: 'Bug', type2: 'Steel',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -726,7 +726,7 @@ const sinnohBuilder = {
       ['Gunk Shot', 'Growth'],
     ],
   }),
-  'potw-414': ensurePkmn({
+  'potw-414': ensurePkmnBuilder({
     species: 'Mothim', gender: ['male'],
     type1: 'Bug', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -746,7 +746,7 @@ const sinnohBuilder = {
       ['Energy Ball', 'Poison Powder']
     ],
   }),
-  'potw-415': ensurePkmn({
+  'potw-415': ensurePkmnBuilder({
     species: 'Combee',
     gender: ['male', 'male', 'male', 'male', 'male', 'male', 'male', 'female'],
     type1: 'Bug', type2: 'Flying',
@@ -764,7 +764,7 @@ const sinnohBuilder = {
       ['Ominous Wind'],
     ],
   }),
-  'potw-415-female': ensurePkmn({
+  'potw-415-female': ensurePkmnBuilder({
     species: 'Combee',
     type1: 'Bug', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -782,7 +782,7 @@ const sinnohBuilder = {
       ['Ominous Wind'],
     ],
   }),
-  'potw-416': ensurePkmn({
+  'potw-416': ensurePkmnBuilder({
     species: 'Vespiquen', gender: ['female'],
     type1: 'Bug', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -802,7 +802,7 @@ const sinnohBuilder = {
       ['Power Gem', 'Swagger'],
     ]
   }),
-  'potw-417': ensurePkmn({
+  'potw-417': ensurePkmnBuilder({
     species: 'Pachirisu', gender: ['male', 'female'],
     type1: 'Electric',
     tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -823,7 +823,7 @@ const sinnohBuilder = {
       ['Iron Tail', 'Sweet Kiss']
     ],
   }),
-  'potw-418': ensurePkmn({
+  'potw-418': ensurePkmnBuilder({
     species: 'Buizel',
     type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -847,7 +847,7 @@ const sinnohBuilder = {
       ['Whirlpool', 'Ice Punch', 'Captivate'],
     ],
   }),
-  'potw-419': ensurePkmn({
+  'potw-419': ensurePkmnBuilder({
     species: 'Floatzel',
     type1: 'Water',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -870,7 +870,7 @@ const sinnohBuilder = {
       ['Whirlpool', 'Ice Punch', 'Captivate'],
     ]
   }),
-  'potw-420': ensurePkmn({
+  'potw-420': ensurePkmnBuilder({
     species: 'Cherubi',
     type1: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -891,7 +891,7 @@ const sinnohBuilder = {
       ['Nature Power', 'Sunny Day'],
     ],
   }),
-  'potw-421': ensurePkmn({
+  'potw-421': ensurePkmnBuilder({
     species: 'Cherrim', type1: 'Grass',
     syncableForms: ['overcast', 'sunshine'],
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -911,7 +911,7 @@ const sinnohBuilder = {
       ['Petal Blizzard', 'Weather Ball', 'Sunny Day'],
     ],
   }),
-  'potw-422': ensurePkmn({
+  'potw-422': ensurePkmnBuilder({
     species: 'Shellos', forms: ['westsea', 'eastsea'], syncableForms: ['westsea', 'eastsea'],
     type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -932,7 +932,7 @@ const sinnohBuilder = {
       ['Body Slam', 'Rain Dance'],
     ],
   }),
-  'potw-423': ensurePkmn({
+  'potw-423': ensurePkmnBuilder({
     species: 'Gastrodon', forms: ['westsea', 'eastsea'], syncableForms: ['westsea', 'eastsea'],
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     type1: 'Water', type2: 'Ground',
@@ -955,7 +955,7 @@ const sinnohBuilder = {
       //['Muddy Water', ]
     ]
   }),
-  'potw-424': ensurePkmn({
+  'potw-424': ensurePkmnBuilder({
     species: 'Ambipom',
     type1: 'Normal',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -980,7 +980,7 @@ const sinnohBuilder = {
       ['Gunk Shot', 'Tail Slap', 'Screech'],
     ],
   }),
-  'potw-425': ensurePkmn({
+  'potw-425': ensurePkmnBuilder({
     species: 'Drifloon',
     type1: 'Ghost', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1003,7 +1003,7 @@ const sinnohBuilder = {
       ['Psychic', 'Tailwind'],
     ],
   }),
-  'potw-426': ensurePkmn({
+  'potw-426': ensurePkmnBuilder({
     species: 'Drifblim',
     type1: 'Ghost', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1025,7 +1025,7 @@ const sinnohBuilder = {
       ['Psychic', 'Tailwind'],
     ],
   }),
-  'potw-427': ensurePkmn({
+  'potw-427': ensurePkmnBuilder({
     species: 'Buneary',
     type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1049,7 +1049,7 @@ const sinnohBuilder = {
       ['Quick Attack', 'Thunder Punch', 'Ice Punch'],
     ],
   }),
-  'potw-428': ensurePkmn({
+  'potw-428': ensurePkmnBuilder({
     species: 'Lopunny',
     type1: 'Normal',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1073,7 +1073,7 @@ const sinnohBuilder = {
       ['Thunder Punch', 'Ice Punch'],
     ],
   }),
-  'potw-429': ensurePkmn({
+  'potw-429': ensurePkmnBuilder({
     species: 'Mismagius',
     type1: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1097,7 +1097,7 @@ const sinnohBuilder = {
       ['Power Gem', 'Lucky Chant'],
     ],
   }),
-  'potw-430': ensurePkmn({
+  'potw-430': ensurePkmnBuilder({
     species: 'Honchkrow',
     type1: 'Dark', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1120,7 +1120,7 @@ const sinnohBuilder = {
       ['Air Cutter', 'Ominous Wind', 'Embargo']
     ],
   }),
-  'potw-431': ensurePkmn({
+  'potw-431': ensurePkmnBuilder({
     species: 'Glameow',
     type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1143,7 +1143,7 @@ const sinnohBuilder = {
       ['Dig', 'Hone Claws'],
     ],
   }),
-  'potw-432': ensurePkmn({
+  'potw-432': ensurePkmnBuilder({
     species: 'Purugly',
     type1: 'Normal',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1166,7 +1166,7 @@ const sinnohBuilder = {
       ['Bulldoze', 'Hone Claws']
     ],
   }),
-  'potw-433': ensurePkmn({
+  'potw-433': ensurePkmnBuilder({
     species: 'Chingling',
     type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-358',
@@ -1188,7 +1188,7 @@ const sinnohBuilder = {
       ['Uproar', 'Switcheroo']
     ],
   }),
-  'potw-434': ensurePkmn({
+  'potw-434': ensurePkmnBuilder({
     species: 'Stunky',
     type1: 'Poison', type2: 'Dark',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1209,7 +1209,7 @@ const sinnohBuilder = {
       ['Dig', 'Hone Claws'],
     ],
   }),
-  'potw-435': ensurePkmn({
+  'potw-435': ensurePkmnBuilder({
     species: 'Skuntank',
     type1: 'Poison', type2: 'Dark',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1230,7 +1230,7 @@ const sinnohBuilder = {
       ['Dig', 'Hone Claws'],
     ],
   }),
-  'potw-436': ensurePkmn({
+  'potw-436': ensurePkmnBuilder({
     species: 'Bronzor',
     type1: 'Steel', type2: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1255,7 +1255,7 @@ const sinnohBuilder = {
       ['Iron Head', 'Shadow Ball', 'Imprison'],
     ],
   }),
-  'potw-437': ensurePkmn({
+  'potw-437': ensurePkmnBuilder({
     species: 'Bronzong',
     type1: 'Steel', type2: 'Psychic',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1279,7 +1279,7 @@ const sinnohBuilder = {
       ['Iron Head', 'Shadow Ball', 'Imprison'],
     ],
   }),
-  'potw-438': ensurePkmn({
+  'potw-438': ensurePkmnBuilder({
     species: 'Bonsly',
     type1: 'Rock',
     tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-185',
@@ -1300,7 +1300,7 @@ const sinnohBuilder = {
       ['Earth Power', 'Mimic'],
     ],
   }),
-  'potw-439': ensurePkmn({
+  'potw-439': ensurePkmnBuilder({
     species: 'Mime Jr.',
     type1: 'Psychic', type2: 'Fairy',
     tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-122',
@@ -1324,7 +1324,7 @@ const sinnohBuilder = {
       ['Signal Beam', 'Magic Room'],
     ]
   }),
-  'potw-440': ensurePkmn({
+  'potw-440': ensurePkmnBuilder({
     species: 'Happiny',
     type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-113',
@@ -1346,7 +1346,7 @@ const sinnohBuilder = {
       ['Ice Punch', 'Thunder Wave'],
     ],
   }),
-  'potw-441': ensurePkmn({
+  'potw-441': ensurePkmnBuilder({
     species: 'Chatot',
     type1: 'Normal', type2: 'Flying',
     tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1366,7 +1366,7 @@ const sinnohBuilder = {
       ['Steel Wing', 'Defog'],
     ],
   }),
-  'potw-442': ensurePkmn({
+  'potw-442': ensurePkmnBuilder({
     species: 'Spiritomb',
     type1: 'Ghost', type2: 'Dark',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1388,7 +1388,7 @@ const sinnohBuilder = {
       ['Snarl', 'Silver Wind', 'Imprison'],
     ],
   }),
-  'potw-443': ensurePkmn({
+  'potw-443': ensurePkmnBuilder({
     species: 'Gible', gender: ['male', 'female'],
     type1: 'Dragon', type2: 'Ground',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1411,7 +1411,7 @@ const sinnohBuilder = {
       ['Aerial Ace', 'Scary Face'],
     ],
   }),
-  'potw-444': ensurePkmn({
+  'potw-444': ensurePkmnBuilder({
     species: 'Gabite', gender: ['male', 'female'],
     type1: 'Dragon', type2: 'Ground',
     release: 'greatball', shiny: 'WILD',
@@ -1434,7 +1434,7 @@ const sinnohBuilder = {
       ['Dual Chop', 'Aerial Ace', 'Scary Face'],
     ],
   }),
-  'potw-445': ensurePkmn({
+  'potw-445': ensurePkmnBuilder({
     species: 'Garchomp', gender: ['male', 'female'],
     type1: 'Dragon', type2: 'Ground',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
@@ -1457,7 +1457,7 @@ const sinnohBuilder = {
       ['Iron Head', 'Swords Dance'],
     ],
   }),
-  'potw-446': ensurePkmn({
+  'potw-446': ensurePkmnBuilder({
     species: 'Munchlax',
     type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-143',
@@ -1483,7 +1483,7 @@ const sinnohBuilder = {
       // Hold Back, Happy Hour
     ],
   }),
-  'potw-447': ensurePkmn({
+  'potw-447': ensurePkmnBuilder({
     species: 'Riolu',
     type1: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1507,7 +1507,7 @@ const sinnohBuilder = {
       ['Vacuum Wave', 'Quick Attack', 'Metal Sound'],
     ],
   }),
-  'potw-448': ensurePkmn({
+  'potw-448': ensurePkmnBuilder({
     species: 'Lucario',
     type1: 'Fighting', type2: 'Steel',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1532,7 +1532,7 @@ const sinnohBuilder = {
       ['Vacuum Wave', 'Extreme Speed', 'Metal Sound'],
     ],
   }),
-  'potw-449': ensurePkmn({
+  'potw-449': ensurePkmnBuilder({
     species: 'Hippopotas', gender: ['female', 'male'],
     type1: 'Ground',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1553,7 +1553,7 @@ const sinnohBuilder = {
       ['Ice Fang', 'Yawn'],
     ],
   }),
-  'potw-450': ensurePkmn({
+  'potw-450': ensurePkmnBuilder({
     species: 'Hippowdon', gender: ['female', 'male'],
     type1: 'Ground',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1573,7 +1573,7 @@ const sinnohBuilder = {
       ['Ice Fang', 'Yawn'],
     ],
   }),
-  'potw-451': ensurePkmn({
+  'potw-451': ensurePkmnBuilder({
     species: 'Skorupi',
     type1: 'Poison', type2: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1596,7 +1596,7 @@ const sinnohBuilder = {
       ['Throat Chop', 'Pin Missile', 'Screech'],
     ],
   }),
-  'potw-452': ensurePkmn({
+  'potw-452': ensurePkmnBuilder({
     species: 'Drapion',
     type1: 'Poison', type2: 'Dark',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1619,7 +1619,7 @@ const sinnohBuilder = {
       ['Throat Chop', 'Pin Missile', 'Screech'],
     ],
   }),
-  'potw-453': ensurePkmn({
+  'potw-453': ensurePkmnBuilder({
     species: 'Croagunk', gender: ['male', 'female'],
     type1: 'Poison', type2: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1644,7 +1644,7 @@ const sinnohBuilder = {
       ['Gunk Shot', 'Mud Bomb', 'Work Up'],
     ]
   }),
-  'potw-454': ensurePkmn({
+  'potw-454': ensurePkmnBuilder({
     species: 'Toxicroak', gender: ['male', 'female'],
     type1: 'Poison', type2: 'Fighting',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1669,7 +1669,7 @@ const sinnohBuilder = {
       ['Gunk Shot', 'Mud Bomb', 'Work Up'],
     ],
   }),
-  'potw-455': ensurePkmn({
+  'potw-455': ensurePkmnBuilder({
     species: 'Carnivine',
     type1: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1691,7 +1691,7 @@ const sinnohBuilder = {
       // Sweet Scent
     ],
   }),
-  'potw-456': ensurePkmn({
+  'potw-456': ensurePkmnBuilder({
     species: 'Finneon', gender: ['male', 'female'],
     type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1713,7 +1713,7 @@ const sinnohBuilder = {
       ['Bounce', 'Soak'],
     ],
   }),
-  'potw-457': ensurePkmn({
+  'potw-457': ensurePkmnBuilder({
     species: 'Lumineon', gender: ['male', 'female'],
     type1: 'Water',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1734,7 +1734,7 @@ const sinnohBuilder = {
       ['Bounce', 'Soak'],
     ],
   }),
-  'potw-458': ensurePkmn({
+  'potw-458': ensurePkmnBuilder({
     species: 'Mantyke',
     type1: 'Water', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1757,7 +1757,7 @@ const sinnohBuilder = {
       ['Air Cutter', 'Slam', 'Mud Sport'],
     ],
   }),
-  'potw-459': ensurePkmn({
+  'potw-459': ensurePkmnBuilder({
     species: 'Snover', gender: ['female', 'male'],
     type1: 'Grass', type2: 'Ice',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1779,7 +1779,7 @@ const sinnohBuilder = {
       ['Ice Shard', 'Bulldoze', 'Growth'],
     ],
   }),
-  'potw-460': ensurePkmn({
+  'potw-460': ensurePkmnBuilder({
     species: 'Abomasnow', gender: ['female', 'male'],
     type1: 'Grass', type2: 'Ice',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1801,7 +1801,7 @@ const sinnohBuilder = {
       ['Ice Shard', 'Bulldoze', 'Growth'],
     ],
   }),
-  'potw-461': ensurePkmn({
+  'potw-461': ensurePkmnBuilder({
     species: 'Weavile',
     type1: 'Dark', type2: 'Ice',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1826,7 +1826,7 @@ const sinnohBuilder = {
       ['Throat Chop', 'Ice Shard', 'Fake Out']
     ],
   }),
-  'potw-462': ensurePkmn({
+  'potw-462': ensurePkmnBuilder({
     species: 'Magnezone',
     type1: 'Electric', type2: 'Steel',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1848,7 +1848,7 @@ const sinnohBuilder = {
       ['Signal Beam', 'Iron Defense'],
     ],
   }),
-  'potw-463': ensurePkmn({
+  'potw-463': ensurePkmnBuilder({
     species: 'Lickilicky',
     type1: 'Normal',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1873,7 +1873,7 @@ const sinnohBuilder = {
       ['Zen Headbutt', 'Refresh'],
     ],
   }),
-  'potw-464': ensurePkmn({
+  'potw-464': ensurePkmnBuilder({
     species: 'Rhyperior',
     type1: 'Rock', type2: 'Ground',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1898,7 +1898,7 @@ const sinnohBuilder = {
       ['Iron Head', 'Swords Dance'],
     ],
   }),
-  'potw-465': ensurePkmn({
+  'potw-465': ensurePkmnBuilder({
     species: 'Tangrowth',
     type1: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1921,7 +1921,7 @@ const sinnohBuilder = {
       ['Seed Bomb', 'Wring Out', 'Stun Spore'],
     ]
   }),
-  'potw-466': ensurePkmn({
+  'potw-466': ensurePkmnBuilder({
     species: 'Electivire',
     type1: 'Electric',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1944,7 +1944,7 @@ const sinnohBuilder = {
       ['Signal Beam', 'Electro Ball', 'Magnet Rise'],
     ],
   }),
-  'potw-467': ensurePkmn({
+  'potw-467': ensurePkmnBuilder({
     species: 'Magmortar',
     type1: 'Fire',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1967,7 +1967,7 @@ const sinnohBuilder = {
       ['Heat Wave', 'Focus Blast', 'Barrier'],
     ],
   }),
-  'potw-468': ensurePkmn({
+  'potw-468': ensurePkmnBuilder({
     species: 'Togekiss',
     type1: 'Fairy', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1992,7 +1992,7 @@ const sinnohBuilder = {
       ['Signal Beam', 'Sweet Kiss'],
     ],
   }),
-  'potw-469': ensurePkmn({
+  'potw-469': ensurePkmnBuilder({
     species: 'Yanmega',
     type1: 'Bug', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2014,7 +2014,7 @@ const sinnohBuilder = {
       ['Signal Beam', 'Steel Wing'],
     ],
   }),
-  'potw-470': ensurePkmn({
+  'potw-470': ensurePkmnBuilder({
     species: 'Leafeon',
     type1: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2037,7 +2037,7 @@ const sinnohBuilder = {
       ['Seed Bomb', 'Iron Tail', 'Heal Bell']
     ]
   }),
-  'potw-471': ensurePkmn({
+  'potw-471': ensurePkmnBuilder({
     species: 'Glaceon',
     type1: 'Ice',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2059,7 +2059,7 @@ const sinnohBuilder = {
       ['Signal Beam', 'Heal Bell'],
     ],
   }),
-  'potw-472': ensurePkmn({
+  'potw-472': ensurePkmnBuilder({
     species: 'Gliscor',
     type1: 'Ground', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2083,7 +2083,7 @@ const sinnohBuilder = {
       ['Throat Chop', 'Substitute'],
     ],
   }),
-  'potw-473': ensurePkmn({
+  'potw-473': ensurePkmnBuilder({
     species: 'Mamoswine',
     type1: 'Ice', type2: 'Ground',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2106,7 +2106,7 @@ const sinnohBuilder = {
       ['Iron Head'],
     ],
   }),
-  'potw-474': ensurePkmn({
+  'potw-474': ensurePkmnBuilder({
     species: 'Porygon-Z',
     type1: 'Normal',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2129,7 +2129,7 @@ const sinnohBuilder = {
       ['Signal Beam', 'Dark Pulse', 'Conversion2'],
     ],
   }),
-  'potw-475': ensurePkmn({
+  'potw-475': ensurePkmnBuilder({
     species: 'Gallade', gender: ['male'],
     type1: 'Psychic', type2: 'Fighting',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2155,7 +2155,7 @@ const sinnohBuilder = {
       ['Thunder Punch', 'Charm'],
     ]
   }),
-  'potw-476': ensurePkmn({
+  'potw-476': ensurePkmnBuilder({
     species: 'Probopass',
     type1: 'Rock', type2: 'Steel',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2179,7 +2179,7 @@ const sinnohBuilder = {
       ['Earth Power', 'Gravity'],
     ],
   }),
-  'potw-477': ensurePkmn({
+  'potw-477': ensurePkmnBuilder({
     species: 'Dusknoir',
     type1: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2204,7 +2204,7 @@ const sinnohBuilder = {
       // Gravity
     ],
   }),
-  'potw-478': ensurePkmn({
+  'potw-478': ensurePkmnBuilder({
     species: 'Froslass', gender: ['female'],
     type1: 'Ice', type2: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2226,7 +2226,7 @@ const sinnohBuilder = {
       ['Water Pulse', 'Hail'],
     ]
   }),
-  'potw-479': ensurePkmn({
+  'potw-479': ensurePkmnBuilder({
     species: 'Rotom',
     type1: 'Electric', type2: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2246,7 +2246,7 @@ const sinnohBuilder = {
       ['Hex', 'Dark Pulse', 'Switcheroo'],
     ],
   }),
-  'potw-479-fan': ensurePkmn({
+  'potw-479-fan': ensurePkmnBuilder({
     species: 'Rotom',
     type1: 'Electric', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2266,7 +2266,7 @@ const sinnohBuilder = {
       ['Shadow Ball', 'Switcheroo'],
     ],
   }),
-  'potw-479-frost': ensurePkmn({
+  'potw-479-frost': ensurePkmnBuilder({
     species: 'Rotom',
     type1: 'Electric', type2: 'Ice',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2286,7 +2286,7 @@ const sinnohBuilder = {
       ['Dark Pulse', 'Switcheroo'],
     ],
   }),
-  'potw-479-heat': ensurePkmn({
+  'potw-479-heat': ensurePkmnBuilder({
     species: 'Rotom',
     type1: 'Electric', type2: 'Fire',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2306,7 +2306,7 @@ const sinnohBuilder = {
       ['Disarming Voice', 'Switcheroo'],
     ],
   }),
-  'potw-479-mow': ensurePkmn({
+  'potw-479-mow': ensurePkmnBuilder({
     species: 'Rotom',
     type1: 'Electric', type2: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2326,7 +2326,7 @@ const sinnohBuilder = {
       ['Hyper Voice', 'Switcheroo'],
     ],
   }),
-  'potw-479-wash': ensurePkmn({
+  'potw-479-wash': ensurePkmnBuilder({
     species: 'Rotom',
     type1: 'Electric', type2: 'Water',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2346,7 +2346,7 @@ const sinnohBuilder = {
       ['Signal Beam', 'Switcheroo'],
     ],
   }),
-  'potw-480': ensurePkmn({
+  'potw-480': ensurePkmnBuilder({
     species: 'Uxie',
     type1: 'Psychic',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2364,7 +2364,7 @@ const sinnohBuilder = {
       'Endure', 'Imprison', 
     ]
   }),
-  'potw-481': ensurePkmn({
+  'potw-481': ensurePkmnBuilder({
     species: 'Mesprit',
     type1: 'Psychic',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2385,7 +2385,7 @@ const sinnohBuilder = {
       ['Energy Ball', 'Charge Beam', 'Nasty Plot'],
     ],
   }),
-  'potw-482': ensurePkmn({
+  'potw-482': ensurePkmnBuilder({
     species: 'Azelf',
     type1: 'Psychic',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2406,7 +2406,7 @@ const sinnohBuilder = {
       ['Psyshock', 'Flamethrower', 'Signal Beam', 'Nasty Plot'],
     ],
   }),
-  'potw-483': ensurePkmn({
+  'potw-483': ensurePkmnBuilder({
     species: 'Dialga',
     type1: 'Steel', type2: 'Dragon',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2426,7 +2426,7 @@ const sinnohBuilder = {
     novelMoves: [['Iron Tail', 'Megahorn', 'Earthquake'],
     ]
   }),
-  'potw-484': ensurePkmn({
+  'potw-484': ensurePkmnBuilder({
     species: 'Palkia',
     type1: 'Water', type2: 'Dragon',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2447,7 +2447,7 @@ const sinnohBuilder = {
     novelMoves: [['Dragon Pulse', 'Surf', 'Aura Sphere', 'Earth Power'],
     ]
   }),
-  'potw-485': ensurePkmn({
+  'potw-485': ensurePkmnBuilder({
     species: 'Heatran',
     type1: 'Fire', type2: 'Steel',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2463,7 +2463,7 @@ const sinnohBuilder = {
       'Captivate', 'Substitute', 'Endure', 
     ]
   }),
-  'potw-486': ensurePkmn({
+  'potw-486': ensurePkmnBuilder({
     species: 'Regigigas',
     type1: 'Normal',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2480,7 +2480,7 @@ const sinnohBuilder = {
       'Wide Guard', 'Endure', 
     ]
   }),
-  'potw-487': ensurePkmn({
+  'potw-487': ensurePkmnBuilder({
     species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2501,7 +2501,7 @@ const sinnohBuilder = {
     novelMoves: [['Dragon Claw'],
     ]
   }),
-  'potw-487-altered': ensurePkmn({
+  'potw-487-altered': ensurePkmnBuilder({
     species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2522,7 +2522,7 @@ const sinnohBuilder = {
     novelMoves: [['Dragon Claw'],
     ]
   }),
-  'potw-487-origin': ensurePkmn({
+  'potw-487-origin': ensurePkmnBuilder({
     species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2543,7 +2543,7 @@ const sinnohBuilder = {
     novelMoves: [['Outrage', 'Aura Sphere', 'Thunder Wave'],
     ]
   }),
-  'potw-488': ensurePkmn({
+  'potw-488': ensurePkmnBuilder({
     species: 'Cresselia',
     type1: 'Psychic',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2559,7 +2559,7 @@ const sinnohBuilder = {
       'Magic Room', 'Telekinesis', 'Endure', 'Mist', 
     ]
   }),
-  'potw-489': ensurePkmn({
+  'potw-489': ensurePkmnBuilder({
     species: 'Phione',
     type1: 'Water',
     tiers: ['Traditional'], shiny: 'SYNCABLE', release: 'greatball',
@@ -2575,7 +2575,7 @@ const sinnohBuilder = {
       'Substitute', 'Endure', 
     ],
   }),
-  'potw-490': ensurePkmn({
+  'potw-490': ensurePkmnBuilder({
     species: 'Manaphy',
     type1: 'Water',
     release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
@@ -2594,7 +2594,7 @@ const sinnohBuilder = {
     novelMoves: [['Scald', 'Ice Beam', 'Energy Ball', 'Tail Glow'],
     ]
   }),
-  'potw-491': ensurePkmn({
+  'potw-491': ensurePkmnBuilder({
     species: 'Darkrai',
     type1: 'Dark',
     release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
@@ -2612,7 +2612,7 @@ const sinnohBuilder = {
       
     ]
   }),
-  'potw-492': ensurePkmn({
+  'potw-492': ensurePkmnBuilder({
     species: 'Shaymin',
     type1: 'Grass',
     release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
@@ -2627,7 +2627,7 @@ const sinnohBuilder = {
       'Leech Seed', 
     ],
   }),
-  'potw-492-land': ensurePkmn({
+  'potw-492-land': ensurePkmnBuilder({
     species: 'Shaymin',
     type1: 'Grass',
     release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
@@ -2642,7 +2642,7 @@ const sinnohBuilder = {
       'Leech Seed', 
     ],
   }),
-  'potw-492-sky': ensurePkmn({
+  'potw-492-sky': ensurePkmnBuilder({
     species: 'Shaymin',
     type1: 'Grass', type2: 'Flying',
     release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
@@ -2657,7 +2657,7 @@ const sinnohBuilder = {
       'Leech Seed', 
     ],
   }),
-  'potw-493': ensurePkmn({
+  'potw-493': ensurePkmnBuilder({
     species: 'Arceus',
     type1: 'Normal',
     release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
@@ -2682,5 +2682,3 @@ const sinnohBuilder = {
     ],
   })
 }
-
-export const sinnoh: {[key in keyof typeof sinnohBuilder]: PokemonDoc} = sinnohBuilder;

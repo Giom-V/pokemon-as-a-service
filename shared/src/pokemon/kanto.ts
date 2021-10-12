@@ -1,7 +1,7 @@
-import { PokemonDoc, ensurePkmn } from './types'
+import { PokemonDoc, ensurePkmnBuilder } from './types'
 
-const kantoBuilder = {
-  "potw-001": ensurePkmn({
+export const kantoBuilder = {
+  "potw-001": ensurePkmnBuilder({
     "levelAt": 16,
     "defense": 49,
     "type1": "Grass",
@@ -33,7 +33,7 @@ const kantoBuilder = {
     "attack": 49,
     tiers: ['Tiny Cup'],
   }),
-  "potw-002": ensurePkmn({
+  "potw-002": ensurePkmnBuilder({
     "species": "Ivysaur",
     "pokedex": "When the bulb on its back grows large, it appears to lose the ability to stand on its hind legs.",
     "speed": 60,
@@ -65,7 +65,7 @@ const kantoBuilder = {
     "levelTo": "potw-003",
     release: 'greatball',
   }),
-  "potw-003": ensurePkmn({
+  "potw-003": ensurePkmnBuilder({
     "type2": "Poison",
     "spAttack": 100,
     "spDefense": 100,
@@ -97,7 +97,7 @@ const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-004": ensurePkmn({
+  "potw-004": ensurePkmnBuilder({
     "move": "Ember",
     moveTMs: [
       'Thunder Punch', 'Fire Punch', 'Snore', 'Dig', 'Bide', 
@@ -129,7 +129,7 @@ const kantoBuilder = {
     "eggGroup": ["Monster", "Dragon"],
     tiers: ['Tiny Cup'],
   }),
-  "potw-005": ensurePkmn({
+  "potw-005": ensurePkmnBuilder({
     "defense": 58,
     "type1": "Fire",
     "levelTo": "potw-006",
@@ -161,7 +161,7 @@ const kantoBuilder = {
     "levelAt": 36,
     release: 'greatball',
   }),
-  "potw-006": ensurePkmn({
+  "potw-006": ensurePkmnBuilder({
     "pokedex": "Spits fire that is hot enough to melt boulders. Known to cause forest fires unintentionally.",
     "speed": 100,
     "eggBase": "potw-004",
@@ -196,7 +196,7 @@ const kantoBuilder = {
     tiers: ['Traditional', 'Red Cup'],
     release: 'ultraball',
   }),
-  "potw-007": ensurePkmn({
+  "potw-007": ensurePkmnBuilder({
     "levelAt": 16,
     "defense": 65,
     "type1": "Water",
@@ -228,7 +228,7 @@ const kantoBuilder = {
     "attack": 48,
     tiers: ['Tiny Cup'],
   }),
-  "potw-008": ensurePkmn({
+  "potw-008": ensurePkmnBuilder({
     "eggGroup": ["Monster", "Water 1"],
     "move": "Bubble Beam",
     moveTMs: [
@@ -260,7 +260,7 @@ const kantoBuilder = {
     "eggBase": "potw-007",
     release: 'greatball',
   }),
-  "potw-009": ensurePkmn({
+  "potw-009": ensurePkmnBuilder({
     "speed": 78,
     "eggBase": "potw-007",
     "eggGroup": ["Monster", "Water 1"],
@@ -292,7 +292,7 @@ const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-010": ensurePkmn({
+  "potw-010": ensurePkmnBuilder({
     "move": "Bug Bite",
     "spAttack": 20,
     "spDefense": 20,
@@ -317,7 +317,7 @@ const kantoBuilder = {
     "eggGroup": "Bug",
     tiers: ['Traditional', 'Red Cup', 'Tiny Cup'],
   }),
-  "potw-011": ensurePkmn({
+  "potw-011": ensurePkmnBuilder({
     "speed": 30,
     "eggBase": "potw-010",
     "eggGroup": "Bug",
@@ -342,7 +342,7 @@ const kantoBuilder = {
     ],
     release: 'greatball',
   }),
-  "potw-012": ensurePkmn({
+  "potw-012": ensurePkmnBuilder({
     "eggGroup": "Bug",
     "type2": "Flying",
     "move": ["Bug Buzz", "Wing Attack"],
@@ -372,7 +372,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-013": ensurePkmn({
+  "potw-013": ensurePkmnBuilder({
     "pokedex": "Often found in forests, eating leaves. It has a sharp venomous stinger on its head.",
     "moveTMs": [
       'Electroweb', 'String Shot', 
@@ -398,7 +398,7 @@ const kantoBuilder = {
     "species": "Weedle",
     tiers: ['Tiny Cup'],
   }),
-  "potw-014": ensurePkmn({
+  "potw-014": ensurePkmnBuilder({
     "eggBase": "potw-013",
     "eggGroup": "Bug",
     "type2": "Poison",
@@ -424,7 +424,7 @@ const kantoBuilder = {
     "speed": 35,
     release: 'greatball',
   }),
-  "potw-015": ensurePkmn({
+  "potw-015": ensurePkmnBuilder({
     "type2": "Poison",
     "spAttack": 45,
     "spDefense": 80,
@@ -454,7 +454,7 @@ const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-016": ensurePkmn({
+  "potw-016": ensurePkmnBuilder({
     "hp": 40,
     "attack": 45,
     "levelAt": 18,
@@ -484,7 +484,7 @@ const kantoBuilder = {
     "spAttack": 35,
     tiers: ['Tiny Cup'],
   }),
-  "potw-017": ensurePkmn({
+  "potw-017": ensurePkmnBuilder({
     "speed": 71,
     "eggBase": "potw-016",
     "eggGroup": "Flying",
@@ -514,7 +514,7 @@ const kantoBuilder = {
     release: 'greatball',
     "pokedex": "Very protective of its sprawling territorial area, this Pokémon will fiercely peck at any intruder."
   }),
-  "potw-018": ensurePkmn({
+  "potw-018": ensurePkmnBuilder({
     "hp": 83,
     "attack": 80,
     "defense": 75,
@@ -544,7 +544,7 @@ const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-019": ensurePkmn({
+  "potw-019": ensurePkmnBuilder({
     "speed": 72,
     "eggBase": "potw-019",
     "eggGroup": "Field",
@@ -575,7 +575,7 @@ const kantoBuilder = {
     tiers: ['Tiny Cup'],
     "pokedex": "Bites anything when it attacks. Small and very quick, it is a common sight in many places."
   }),
-  "potw-020": ensurePkmn({
+  "potw-020": ensurePkmnBuilder({
     "eggGroup": "Field",
     "move": "Hyper Fang",
     "spAttack": 50,
@@ -606,7 +606,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-021": ensurePkmn({
+  "potw-021": ensurePkmnBuilder({
     "eggGroup": "Flying",
     "type2": "Flying",
     "move": ["Tackle", "Wing Attack"],
@@ -636,7 +636,7 @@ const kantoBuilder = {
     "eggBase": "potw-021",
     tiers: ['Tiny Cup'],
   }),
-  "potw-022": ensurePkmn({
+  "potw-022": ensurePkmnBuilder({
     "attack": 90,
     "defense": 65,
     "type1": "Normal",
@@ -666,7 +666,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-023": ensurePkmn({
+  "potw-023": ensurePkmnBuilder({
     "hp": 35,
     "attack": 60,
     "levelAt": 22,
@@ -696,7 +696,7 @@ const kantoBuilder = {
     "spAttack": 40,
     tiers: ['Tiny Cup'],
   }),
-  "potw-024": ensurePkmn({
+  "potw-024": ensurePkmnBuilder({
     "spAttack": 65,
     "spDefense": 79,
     "hp": 60,
@@ -723,7 +723,7 @@ const kantoBuilder = {
     "eggBase": "potw-023",
     "eggGroup": ["Field", "Dragon"]
   }),
-  "potw-025": ensurePkmn({
+  "potw-025": ensurePkmnBuilder({
     "move": "Thunderbolt",
     moveTMs: [
       'Thunder Punch', 'Snore', 'Dig', 'Bide', 'Thunderbolt', 
@@ -755,7 +755,7 @@ const kantoBuilder = {
     levelTo: 'potw-026',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Tiny Cup'],
   }),
-  "potw-026": ensurePkmn({
+  "potw-026": ensurePkmnBuilder({
     "eggBase": "potw-172",
     "eggGroup": ["Field", "Fairy"],
     "move": "Thunder",
@@ -788,7 +788,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
   }),
-  "potw-027": ensurePkmn({
+  "potw-027": ensurePkmnBuilder({
     "eggGroup": "Field",
     "move": "Bulldoze",
     moveTMs: [
@@ -821,7 +821,7 @@ const kantoBuilder = {
     "eggBase": "potw-027",
     tiers: ['Tiny Cup'],
   }),
-  "potw-028": ensurePkmn({
+  "potw-028": ensurePkmnBuilder({
     "eggGroup": "Field",
     "spAttack": 45,
     "spDefense": 55,
@@ -853,7 +853,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   }),
-  "potw-029": ensurePkmn({
+  "potw-029": ensurePkmnBuilder({
     "pokedex": "Although small, its venomous barbs render this Pokémon dangerous. The female has smaller horns.",
     "speed": 41,
     "eggBase": ["potw-029", "potw-032"],
@@ -883,7 +883,7 @@ const kantoBuilder = {
     "species": "Nidoran ♀",
     tiers: ['Tiny Cup'],
   }),
-  "potw-030": ensurePkmn({
+  "potw-030": ensurePkmnBuilder({
     "move": ["Poison Jab"],
     "moveTMs": [
       'Snore', 'Dig', 'Bide', 'Bubble Beam', 'Thunderbolt', 
@@ -911,7 +911,7 @@ const kantoBuilder = {
     levelTo: 'potw-031',
     "pokedex": "The female's horn develops slowly. Prefers physical attacks such as clawing and biting."
   }),
-  "potw-031": ensurePkmn({
+  "potw-031": ensurePkmnBuilder({
     "attack": 92,
     "defense": 87,
     "type1": "Poison",
@@ -944,7 +944,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-032": ensurePkmn({
+  "potw-032": ensurePkmnBuilder({
     "eggGroup": ["Monster", "Field"],
     "move": "Poison Sting",
     moveTMs: [
@@ -973,7 +973,7 @@ const kantoBuilder = {
     "eggBase": ["potw-032", "potw-029"],
     tiers: ['Tiny Cup'],
   }),
-  "potw-033": ensurePkmn({
+  "potw-033": ensurePkmnBuilder({
     "speed": 65,
     "eggBase": ["potw-032", "potw-029"],
     "eggGroup": ["Monster", "Field"],
@@ -1002,7 +1002,7 @@ const kantoBuilder = {
     levelTo: 'potw-034',
     "pokedex": "An aggressive Pokémon that is quick to attack. The horn on its head secretes a powerful venom."
   }),
-  "potw-034": ensurePkmn({
+  "potw-034": ensurePkmnBuilder({
     "speed": 85,
     "eggBase": ["potw-032", "potw-029"],
     "eggGroup": ["Monster", "Field"],
@@ -1036,7 +1036,7 @@ const kantoBuilder = {
     tiers: ['Traditional', 'Red Cup'],
     "pokedex": "It uses its powerful tail in battle to smash, constrict, then break the prey's bones."
   }),
-  "potw-035": ensurePkmn({
+  "potw-035": ensurePkmnBuilder({
     "pokedex": "Its magical and cute appeal has many admirers. It is rare and found only in certain areas.",
     "speed": 35,
     "eggBase": "potw-173",
@@ -1070,7 +1070,7 @@ const kantoBuilder = {
     levelTo: 'potw-036',
     tiers: ['Tiny Cup'],
   }),
-  "potw-036": ensurePkmn({
+  "potw-036": ensurePkmnBuilder({
     "eggGroup": "Fairy",
     "move": "Moonblast",
     "spAttack": 95,
@@ -1104,7 +1104,7 @@ const kantoBuilder = {
     "eggBase": "potw-173",
     tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   }),
-  "potw-037": ensurePkmn({
+  "potw-037": ensurePkmnBuilder({
     "speed": 65,
     "eggBase": "potw-037",
     "eggGroup": "Field",
@@ -1136,7 +1136,7 @@ const kantoBuilder = {
     tiers: ['Tiny Cup'],
     "pokedex": "At the time of birth, it has just one tail. The tail splits from its tip as it grows older."
   }),
-  "potw-038": ensurePkmn({
+  "potw-038": ensurePkmnBuilder({
     "pokedex": "Very smart and very vengeful. Grabbing one of its many tails could result in a 1000-year curse.",
     "speed": 100,
     "eggBase": "potw-037",
@@ -1168,7 +1168,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   }),
-  "potw-039": ensurePkmn({
+  "potw-039": ensurePkmnBuilder({
     "type2": "Fairy",
     "move": ["Return", "Moonblast"],
     moveTMs: [
@@ -1202,7 +1202,7 @@ const kantoBuilder = {
     levelTo: 'potw-040',
     tiers: ['Tiny Cup'],
   }),
-  "potw-040": ensurePkmn({
+  "potw-040": ensurePkmnBuilder({
     "type2": "Fairy",
     "spAttack": 85,
     "spDefense": 50,
@@ -1236,7 +1236,7 @@ const kantoBuilder = {
     "eggGroup": "Fairy",
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   }),
-  "potw-041": ensurePkmn({
+  "potw-041": ensurePkmnBuilder({
     "move": ["Poison Fang", "Wing Attack"],
     moveTMs: [
       'Snore', 'Bide', 'Mega Drain', 'Steel Wing', 'Shadow Ball', 
@@ -1267,7 +1267,7 @@ const kantoBuilder = {
     "type2": "Flying",
     tiers: ['Tiny Cup'],
   }),
-  "potw-042": ensurePkmn({
+  "potw-042": ensurePkmnBuilder({
     "eggBase": "potw-041",
     "eggGroup": "Flying",
     "type2": "Flying",
@@ -1298,7 +1298,7 @@ const kantoBuilder = {
     levelTo: 'potw-169',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-043": ensurePkmn({
+  "potw-043": ensurePkmnBuilder({
     "move": ["Razor Leaf", "Sludge Bomb"],
     moveTMs: [
       'Solar Beam', 'Snore', 'Bide', 'Mega Drain', 'Facade', 
@@ -1328,7 +1328,7 @@ const kantoBuilder = {
     "type2": "Poison",
     tiers: ['Tiny Cup'],
   }),
-  "potw-044": ensurePkmn({
+  "potw-044": ensurePkmnBuilder({
     "pokedex": "The fluid that oozes from its mouth isn't drool. It is a nectar that is used to attract prey.",
     "speed": 40,
     "eggBase": "potw-043",
@@ -1357,7 +1357,7 @@ const kantoBuilder = {
     levelTo: ['potw-045', 'potw-182'],
     release: 'greatball',
   }),
-  "potw-045": ensurePkmn({
+  "potw-045": ensurePkmnBuilder({
     "speed": 50,
     "eggBase": "potw-043",
     "eggGroup": "Grass",
@@ -1387,7 +1387,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   }),
-  "potw-046": ensurePkmn({
+  "potw-046": ensurePkmnBuilder({
     "move": ["Fury Cutter", "Mega Drain"],
     moveTMs: [
       'Solar Beam', 'Snore', 'Dig', 'Bide', 'Mega Drain', 
@@ -1418,7 +1418,7 @@ const kantoBuilder = {
     "type2": "Grass",
     tiers: ['Tiny Cup'],
   }),
-  "potw-047": ensurePkmn({
+  "potw-047": ensurePkmnBuilder({
     "defense": 80,
     "type1": "Bug",
     "species": "Parasect",
@@ -1449,7 +1449,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-048": ensurePkmn({
+  "potw-048": ensurePkmnBuilder({
     "pokedex": "Lives in the shadows of tall trees where it eats insects. It is attracted by light at night.",
     "speed": 45,
     "eggBase": "potw-048",
@@ -1479,7 +1479,7 @@ const kantoBuilder = {
     "species": "Venonat",
     tiers: ['Tiny Cup'],
   }),
-  "potw-049": ensurePkmn({
+  "potw-049": ensurePkmnBuilder({
     "pokedex": "The dust-like scales covering its wings are color coded to indicate the kinds of poison it has.",
     "speed": 90,
     "eggBase": "potw-048",
@@ -1509,7 +1509,7 @@ const kantoBuilder = {
     "species": "Venomoth",
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-050": ensurePkmn({
+  "potw-050": ensurePkmnBuilder({
     "eggGroup": "Field",
     "move": "Magnitude",
     moveTMs: [
@@ -1539,7 +1539,7 @@ const kantoBuilder = {
     "eggBase": "potw-050",
     tiers: ['Tiny Cup'],
   }),
-  "potw-051": ensurePkmn({
+  "potw-051": ensurePkmnBuilder({
     "type1": "Ground",
     "species": "Dugtrio",
     "pokedex": "A team of Diglett triplets. It triggers huge earthquakes by burrowing 60 miles underground.",
@@ -1569,7 +1569,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-052": ensurePkmn({
+  "potw-052": ensurePkmnBuilder({
     "type1": "Normal",
     "levelTo": "potw-053",
     "species": "Meowth",
@@ -1601,7 +1601,7 @@ const kantoBuilder = {
     "defense": 35,
     tiers: ['Tiny Cup'],
   }),
-  "potw-053": ensurePkmn({
+  "potw-053": ensurePkmnBuilder({
     "move": "Slash",
     "spAttack": 65,
     "spDefense": 65,
@@ -1633,7 +1633,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-054": ensurePkmn({
+  "potw-054": ensurePkmnBuilder({
     "eggGroup": ["Water 1", "Field"],
     move: ['Water Gun'],
     moveTMs: [
@@ -1665,7 +1665,7 @@ const kantoBuilder = {
     "eggBase": "potw-054",
     tiers: ['Tiny Cup'],
   }),
-  "potw-055": ensurePkmn({
+  "potw-055": ensurePkmnBuilder({
     "eggGroup": ["Water 1", "Field"],
     "spAttack": 95,
     "spDefense": 80,
@@ -1696,7 +1696,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
   }),
-  "potw-056": ensurePkmn({
+  "potw-056": ensurePkmnBuilder({
     "levelAt": 28,
     "defense": 35,
     "type1": "Fighting",
@@ -1728,7 +1728,7 @@ const kantoBuilder = {
     "attack": 80,
     tiers: ['Tiny Cup'],
   }),
-  "potw-057": ensurePkmn({
+  "potw-057": ensurePkmnBuilder({
     "species": "Primeape",
     "pokedex": "Always furious and tenacious to boot. It will not abandon chasing its quarry until it is caught.",
     "speed": 95,
@@ -1759,7 +1759,7 @@ const kantoBuilder = {
     "type1": "Fighting",
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-058": ensurePkmn({
+  "potw-058": ensurePkmnBuilder({
     move: ['Flamethrower'],
     moveTMs: [
       'Snore', 'Double-Edge', 'Dig', 'Bide', 'Fire Blast', 
@@ -1788,7 +1788,7 @@ const kantoBuilder = {
     levelTo: 'potw-059',
     tiers: ['Tiny Cup'],
   }),
-  "potw-059": ensurePkmn({
+  "potw-059": ensurePkmnBuilder({
     "species": "Arcanine",
     "pokedex": "A Pokémon that has been admired since the past for its beauty. It runs agilely as if on wings.",
     move: ['Flare Blitz'],
@@ -1818,7 +1818,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-060": ensurePkmn({
+  "potw-060": ensurePkmnBuilder({
     "pokedex": "Its newly grown legs prevent it from running. It appears to prefer swimming than trying to stand.",
     "speed": 90,
     "eggBase": "potw-060",
@@ -1848,7 +1848,7 @@ const kantoBuilder = {
     "species": "Poliwag",
     tiers: ['Tiny Cup'],
   }),
-  "potw-061": ensurePkmn({
+  "potw-061": ensurePkmnBuilder({
     "speed": 90,
     "eggBase": "potw-060",
     "eggGroup": "Water 1",
@@ -1878,7 +1878,7 @@ const kantoBuilder = {
     levelTo: ['potw-062', 'potw-186'],
     "pokedex": "Capable of living in or out of water. When out of water, it sweats to keep its body slimy."
   }),
-  "potw-062": ensurePkmn({
+  "potw-062": ensurePkmnBuilder({
     "eggGroup": "Water 1",
     "type2": "Fighting",
     "spAttack": 70,
@@ -1911,7 +1911,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-063": ensurePkmn({
+  "potw-063": ensurePkmnBuilder({
     "species": "Abra",
     "pokedex": "Using its ability to read minds, it will identify impending danger and Teleport to safety.",
     "speed": 90,
@@ -1944,7 +1944,7 @@ const kantoBuilder = {
     "levelTo": "potw-064",
     tiers: ['Tiny Cup'],
   }),
-  "potw-064": ensurePkmn({
+  "potw-064": ensurePkmnBuilder({
     "speed": 105,
     "eggBase": "potw-063",
     "eggGroup": "Human-Like",
@@ -1976,7 +1976,7 @@ const kantoBuilder = {
     levelTo: 'potw-065',
     "pokedex": "It emits special alpha waves from its body that induce headaches just by being close by."
   }),
-  "potw-065": ensurePkmn({
+  "potw-065": ensurePkmnBuilder({
     "pokedex": "Its brain can outperform a super-computer. Its intelligence quotient is said to be 5,000.",
     "speed": 120,
     "eggBase": "potw-063",
@@ -2009,7 +2009,7 @@ const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
   }),
-  "potw-066": ensurePkmn({
+  "potw-066": ensurePkmnBuilder({
     "species": "Machop",
     "pokedex": "Loves to build its muscles. It trains in all styles of martial arts to become even stronger.",
     "speed": 35,
@@ -2041,7 +2041,7 @@ const kantoBuilder = {
     "levelTo": "potw-067",
     tiers: ['Tiny Cup'],
   }),
-  "potw-067": ensurePkmn({
+  "potw-067": ensurePkmnBuilder({
     "eggGroup": "Human-Like",
     "move": "Brick Break",
     moveTMs: [
@@ -2072,7 +2072,7 @@ const kantoBuilder = {
     levelTo: 'potw-068',
     release: 'greatball',
   }),
-  "potw-068": ensurePkmn({
+  "potw-068": ensurePkmnBuilder({
     "eggGroup": "Human-Like",
     "spAttack": 65,
     "spDefense": 85,
@@ -2104,7 +2104,7 @@ const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
   }),
-  "potw-069": ensurePkmn({
+  "potw-069": ensurePkmnBuilder({
     "type2": "Poison",
     "move": ["Razor Leaf", "Acid"],
     moveTMs: [
@@ -2134,7 +2134,7 @@ const kantoBuilder = {
     "eggGroup": "Grass",
     tiers: ['Tiny Cup'],
   }),
-  'potw-070': ensurePkmn({
+  'potw-070': ensurePkmnBuilder({
     "eggBase": "potw-069",
     "eggGroup": "Grass",
     "type2": "Poison",
@@ -2163,7 +2163,7 @@ const kantoBuilder = {
     "pokedex": "It spits out PoisonPowder to immobilize the enemy and then finishes it with a spray of Acid.",
     "speed": 55  
   }),
-  "potw-071": ensurePkmn({
+  "potw-071": ensurePkmnBuilder({
     "eggBase": "potw-069",
     "eggGroup": "Grass",
     "type2": "Poison",
@@ -2193,7 +2193,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-072": ensurePkmn({
+  "potw-072": ensurePkmnBuilder({
     "eggBase": "potw-072",
     "eggGroup": "Water 3",
     "type2": "Poison",
@@ -2225,7 +2225,7 @@ const kantoBuilder = {
     "speed": 70,
     tiers: ['Tiny Cup'],
   }),
-  "potw-073": ensurePkmn({
+  "potw-073": ensurePkmnBuilder({
     "hp": 80,
     "attack": 70,
     "defense": 65,
@@ -2256,7 +2256,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
   }),
-  "potw-074": ensurePkmn({
+  "potw-074": ensurePkmnBuilder({
     "type1": "Rock",
     "levelTo": "potw-075",
     "species": "Geodude",
@@ -2291,7 +2291,7 @@ const kantoBuilder = {
     "defense": 100,
     tiers: ['Tiny Cup'],
   }),
-  "potw-075": ensurePkmn({
+  "potw-075": ensurePkmnBuilder({
     "type2": "Ground",
     "move": ["Rollout", "Magnitude"],
     moveTMs: [
@@ -2325,7 +2325,7 @@ const kantoBuilder = {
     levelTo: 'potw-076',
     release: 'greatball',
   }),
-  "potw-076": ensurePkmn({
+  "potw-076": ensurePkmnBuilder({
     "species": "Golem",
     "pokedex": "Its boulder-like body is extremely hard. It can easily withstand dynamite blasts without damage.",
     "speed": 45,
@@ -2359,7 +2359,7 @@ const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Emerald Cup'],
   }),
-  "potw-077": ensurePkmn({
+  "potw-077": ensurePkmnBuilder({
     "defense": 55,
     "type1": "Fire",
     "levelTo": "potw-078",
@@ -2389,7 +2389,7 @@ const kantoBuilder = {
     "levelAt": 40,
     tiers: ['Tiny Cup'],
   }),
-  "potw-078": ensurePkmn({
+  "potw-078": ensurePkmnBuilder({
     "species": "Rapidash",
     "pokedex": "Very competitive, this Pokémon will chase anything that moves fast in the hopes of racing it.",
     "speed": 105,
@@ -2418,7 +2418,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   }),
-  "potw-079": ensurePkmn({
+  "potw-079": ensurePkmnBuilder({
     // FIXME: Encode Slowking somehow
     "levelTo": "potw-080",
     "species": "Slowpoke",
@@ -2453,7 +2453,7 @@ const kantoBuilder = {
     "type1": "Water",
     tiers: ['Tiny Cup'],
   }),
-  "potw-080": ensurePkmn({
+  "potw-080": ensurePkmnBuilder({
     "defense": 110,
     "type1": "Water",
     "species": "Slowbro",
@@ -2487,7 +2487,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-081": ensurePkmn({
+  "potw-081": ensurePkmnBuilder({
     "levelAt": 30,
     "defense": 70,
     "type1": "Electric",
@@ -2518,7 +2518,7 @@ const kantoBuilder = {
     "attack": 35,
     tiers: ['Tiny Cup'],
   }),
-  "potw-082": ensurePkmn({
+  "potw-082": ensurePkmnBuilder({
     "type2": "Steel",
     "spAttack": 120,
     "spDefense": 70,
@@ -2549,7 +2549,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', ],
   }),
-  "potw-083": ensurePkmn({
+  "potw-083": ensurePkmnBuilder({
     "eggBase": "potw-083",
     "eggGroup": ["Flying", "Field"],
     "type2": "Flying",
@@ -2579,7 +2579,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-084": ensurePkmn({
+  "potw-084": ensurePkmnBuilder({
     "move": ["Tri Attack", "Drill Peck"],
     moveTMs: [
       'Snore', 'Tri Attack', 'Bide', 'Steel Wing', 'Swift', 
@@ -2610,7 +2610,7 @@ const kantoBuilder = {
     "type2": "Flying",
     tiers: ['Tiny Cup'],
   }),
-  "potw-085": ensurePkmn({
+  "potw-085": ensurePkmnBuilder({
     "defense": 70,
     "type1": "Normal",
     "species": "Dodrio",
@@ -2640,7 +2640,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   }),
-  "potw-086": ensurePkmn({
+  "potw-086": ensurePkmnBuilder({
     "eggGroup": ["Water 1", "Field"],
     "type2": "Ice",
     "move": ["Brine", "Aurora Beam"],
@@ -2671,7 +2671,7 @@ const kantoBuilder = {
     "eggBase": "potw-086",
     tiers: ['Tiny Cup'],
   }),
-  "potw-087": ensurePkmn({
+  "potw-087": ensurePkmnBuilder({
     "speed": 70,
     "eggBase": "potw-086",
     "eggGroup": ["Water 1", "Field"],
@@ -2701,7 +2701,7 @@ const kantoBuilder = {
     tiers: ['Traditional', 'Red Cup'],
     "pokedex": "Stores thermal energy in its body. Swims at a steady 8 knots even in intensely cold waters."
   }),
-  "potw-088": ensurePkmn({
+  "potw-088": ensurePkmnBuilder({
     "attack": 80,
     "levelAt": 38,
     "defense": 50,
@@ -2733,7 +2733,7 @@ const kantoBuilder = {
     "hp": 80,
     tiers: ['Tiny Cup'],
   }),
-  "potw-089": ensurePkmn({
+  "potw-089": ensurePkmnBuilder({
     "eggBase": "potw-088",
     "eggGroup": "Amorphous",
     "spAttack": 65,
@@ -2765,7 +2765,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   }),
-  "potw-090": ensurePkmn({
+  "potw-090": ensurePkmnBuilder({
     "eggGroup": "Water 3",
     "move": ["Waterfall"],
     moveTMs: [
@@ -2794,7 +2794,7 @@ const kantoBuilder = {
     levelTo: 'potw-091',
     tiers: ['Tiny Cup'],
   }),
-  "potw-091": ensurePkmn({
+  "potw-091": ensurePkmnBuilder({
     "type1": "Water",
     "species": "Cloyster",
     "pokedex": "When attacked, it launches its horns in quick volleys. Its innards have never been seen.",
@@ -2825,7 +2825,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-092": ensurePkmn({
+  "potw-092": ensurePkmnBuilder({
     "move": ["Lick", "Acid"],
     moveTMs: [
       'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Dream Eater', 'Snore', 
@@ -2858,7 +2858,7 @@ const kantoBuilder = {
     "type2": "Poison",
     tiers: ['Tiny Cup'],
   }),
-  "potw-093": ensurePkmn({
+  "potw-093": ensurePkmnBuilder({
     "eggGroup": "Amorphous",
     "type2": "Poison",
     "move": ["Lick", "Acid"],
@@ -2890,7 +2890,7 @@ const kantoBuilder = {
     levelTo: 'potw-094',
     release: 'greatball',
   }),
-  "potw-094": ensurePkmn({
+  "potw-094": ensurePkmnBuilder({
     "type2": "Poison",
     "spAttack": 130,
     "spDefense": 75,
@@ -2923,7 +2923,7 @@ const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   }),
-  "potw-095": ensurePkmn({
+  "potw-095": ensurePkmnBuilder({
     "species": "Onix",
     "pokedex": "As it grows, the stone portions of its body harden to become similar to a diamond, but colored black.",
     "speed": 70,
@@ -2954,7 +2954,7 @@ const kantoBuilder = {
     levelTo: 'potw-208',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-096": ensurePkmn({
+  "potw-096": ensurePkmnBuilder({
     "pokedex": "Puts enemies to sleep then eats their dreams. Occasionally gets sick from eating bad dreams.",
     "speed": 42,
     "eggBase": "potw-096",
@@ -2986,7 +2986,7 @@ const kantoBuilder = {
     "species": "Drowzee",
     tiers: ['Tiny Cup'],
   }),
-  "potw-097": ensurePkmn({
+  "potw-097": ensurePkmnBuilder({
     "eggGroup": "Human-Like",
     "spAttack": 73,
     "spDefense": 115,
@@ -3018,7 +3018,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-098": ensurePkmn({
+  "potw-098": ensurePkmnBuilder({
     "hp": 30,
     "attack": 105,
     "levelAt": 28,
@@ -3049,7 +3049,7 @@ const kantoBuilder = {
     "spAttack": 25,
     tiers: ['Tiny Cup'],
   }),
-  "potw-099": ensurePkmn({
+  "potw-099": ensurePkmnBuilder({
     "speed": 75,
     "eggBase": "potw-098",
     "eggGroup": "Water 3",
@@ -3079,7 +3079,7 @@ const kantoBuilder = {
     tiers: ['Traditional', 'Red Cup'],
     "pokedex": "The large pincer has 10000 hp of crushing power. However, its huge size makes it unwieldy to use."
   }),
-  "potw-100": ensurePkmn({
+  "potw-100": ensurePkmnBuilder({
     "species": "Voltorb",
     "pokedex": "Usually found in power plants. Easily mistaken for a Poké Ball, they have zapped many people.",
     "speed": 100,
@@ -3108,7 +3108,7 @@ const kantoBuilder = {
     ],
     tiers: ['Tiny Cup'],
   }),
-  "potw-101": ensurePkmn({
+  "potw-101": ensurePkmnBuilder({
     "move": "Thunderbolt",
     "spAttack": 80,
     "spDefense": 80,
@@ -3136,7 +3136,7 @@ const kantoBuilder = {
     ],
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   }),
-  "potw-102": ensurePkmn({
+  "potw-102": ensurePkmnBuilder({
     "eggGroup": "Grass",
     "type2": "Psychic",
     "move": ["Energy Ball", "Confusion"],
@@ -3167,7 +3167,7 @@ const kantoBuilder = {
     levelTo: 'potw-103',
     tiers: ['Tiny Cup'],
   }),
-  "potw-103": ensurePkmn({
+  "potw-103": ensurePkmnBuilder({
     "species": "Exeggutor",
     "pokedex": "Legend has it that on rare occasions, one of its heads will drop off and continue on as an Exeggcute.",
     "speed": 55,
@@ -3200,7 +3200,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-104": ensurePkmn({
+  "potw-104": ensurePkmnBuilder({
     "speed": 35,
     "eggBase": "potw-104",
     "eggGroup": "Monster",
@@ -3232,7 +3232,7 @@ const kantoBuilder = {
     tiers: ['Tiny Cup'],
     "pokedex": "Because it never removes its skull helmet, no one has ever seen this Pokémon's real face."
   }),
-  "potw-105": ensurePkmn({
+  "potw-105": ensurePkmnBuilder({
     "species": "Marowak",
     "pokedex": "The bone it holds is its key weapon. It throws the bone skillfully like a boomerang to KO targets.",
     "speed": 45,
@@ -3265,7 +3265,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-106": ensurePkmn({
+  "potw-106": ensurePkmnBuilder({
     "pokedex": "When in a hurry, its legs lengthen progressively. It runs smoothly with extra long, loping strides.",
     "speed": 87,
     "eggBase": "potw-236",
@@ -3294,7 +3294,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-107": ensurePkmn({
+  "potw-107": ensurePkmnBuilder({
     "move": "Sky Uppercut",
     moveTMs: [
       'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 'Bide', 
@@ -3324,7 +3324,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-108": ensurePkmn({
+  "potw-108": ensurePkmnBuilder({
     species: 'Lickitung',
     type1: 'Normal', release: 'greatball', levelTo: 'potw-463',
     pokedex: "Its tongue can be extended like a chameleon's. It leaves a tingling sensation when it licks enemies.",
@@ -3350,7 +3350,7 @@ const kantoBuilder = {
     ],
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-109": ensurePkmn({
+  "potw-109": ensurePkmnBuilder({
     "hp": 40,
     "attack": 65,
     "levelAt": 35,
@@ -3380,7 +3380,7 @@ const kantoBuilder = {
     "spAttack": 60,
     tiers: ['Tiny Cup'],
   }),
-  "potw-110": ensurePkmn({
+  "potw-110": ensurePkmnBuilder({
     "spAttack": 85,
     "spDefense": 70,
     "hp": 65,
@@ -3408,7 +3408,7 @@ const kantoBuilder = {
     "eggGroup": "Amorphous",
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   }),
-  "potw-111": ensurePkmn({
+  "potw-111": ensurePkmnBuilder({
     "attack": 85,
     "levelAt": 42,
     "defense": 95,
@@ -3441,7 +3441,7 @@ const kantoBuilder = {
     "hp": 80,
     tiers: ['Tiny Cup'],
   }),
-  "potw-112": ensurePkmn({
+  "potw-112": ensurePkmnBuilder({
     "eggGroup": ["Monster", "Field"],
     "type2": "Rock",
     "spAttack": 45,
@@ -3475,7 +3475,7 @@ const kantoBuilder = {
     release: 'greatball', levelTo: 'potw-464',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   }),
-  "potw-113": ensurePkmn({
+  "potw-113": ensurePkmnBuilder({
     "move": "Hyper Beam",
     "spAttack": 35,
     "spDefense": 105,
@@ -3510,7 +3510,7 @@ const kantoBuilder = {
     release: 'greatball', levelTo: 'potw-243',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-114": ensurePkmn({
+  "potw-114": ensurePkmnBuilder({
     "eggGroup": "Grass",
     "move": "Giga Drain",
     "spAttack": 100,
@@ -3539,7 +3539,7 @@ const kantoBuilder = {
     release: 'greatball', levelTo: 'potw-465',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-115": ensurePkmn({
+  "potw-115": ensurePkmnBuilder({
     "move": "Double-Edge",
     "spAttack": 40,
     "spDefense": 80,
@@ -3572,7 +3572,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-116": ensurePkmn({
+  "potw-116": ensurePkmnBuilder({
     "eggGroup": ["Water 1", "Dragon"],
     "move": "Water Pulse",
     moveTMs: [
@@ -3602,7 +3602,7 @@ const kantoBuilder = {
     "eggBase": "potw-116",
     tiers: ['Tiny Cup'],
   }),
-  "potw-117": ensurePkmn({
+  "potw-117": ensurePkmnBuilder({
     "eggBase": "potw-116",
     "eggGroup": ["Water 1", "Dragon"],
     "move": "Water Pulse",
@@ -3630,7 +3630,7 @@ const kantoBuilder = {
     "speed": 85, levelTo: 'potw-230',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-118": ensurePkmn({
+  "potw-118": ensurePkmnBuilder({
     "speed": 63,
     "eggBase": "potw-118",
     "eggGroup": "Water 2",
@@ -3660,7 +3660,7 @@ const kantoBuilder = {
     tiers: ['Tiny Cup'],
     "pokedex": "Its tail fin billows like an elegant ballroom dress, giving it the nickname of the Water Queen."
   }),
-  "potw-119": ensurePkmn({
+  "potw-119": ensurePkmnBuilder({
     "eggBase": "potw-118",
     "eggGroup": "Water 2",
     "move": "Waterfall",
@@ -3690,7 +3690,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
   }),
-  "potw-120": ensurePkmn({
+  "potw-120": ensurePkmnBuilder({
     "move": "Water Pulse",
     moveTMs: [
       'Dream Eater', 'Snore', 'Tri Attack', 'Dive', 'Bide', 
@@ -3719,7 +3719,7 @@ const kantoBuilder = {
     "eggGroup": "Water 3",
     tiers: ['Tiny Cup'],
   }),
-  "potw-121": ensurePkmn({
+  "potw-121": ensurePkmnBuilder({
     "pokedex": "Its central core glows with the seven colors of the rainbow. Some people value the core as a gem.",
     moveTMs: [
       'Hyper Beam', 'Dream Eater', 'Snore', 'Tri Attack', 'Dive', 
@@ -3751,7 +3751,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   }),
-  "potw-122": ensurePkmn({
+  "potw-122": ensurePkmnBuilder({
     "species": "Mr. Mime",
     "type1": "Psychic", "type2": "Fairy",
     "pokedex": "If interrupted while it is miming, it will slap around the offender with its broad hands.",
@@ -3779,7 +3779,7 @@ const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   }),
-  "potw-123": ensurePkmn({
+  "potw-123": ensurePkmnBuilder({
     "hp": 70,
     "attack": 110,
     "defense": 80,
@@ -3809,7 +3809,7 @@ const kantoBuilder = {
     release: 'ultraball', levelTo: 'potw-212',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-124": ensurePkmn({
+  "potw-124": ensurePkmnBuilder({
     "spAttack": 115,
     "spDefense": 95,
     "hp": 65,
@@ -3841,7 +3841,7 @@ const kantoBuilder = {
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-125": ensurePkmn({
+  "potw-125": ensurePkmnBuilder({
     "species": "Electabuzz",
     "pokedex": "Normally found near power plants, they can wander away and cause major blackouts in cities.",
     "speed": 105,
@@ -3871,7 +3871,7 @@ const kantoBuilder = {
     release: 'ultraball', levelTo: 'potw-466',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-126": ensurePkmn({
+  "potw-126": ensurePkmnBuilder({
     "hp": 65, "attack": 95, "defense": 57, "spAttack": 100, "spDefense": 85, "speed": 93,
     "type1": "Fire",
     "species": "Magmar",
@@ -3896,7 +3896,7 @@ const kantoBuilder = {
     release: 'ultraball', levelTo: 'potw-467',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-127": ensurePkmn({
+  "potw-127": ensurePkmnBuilder({
     "move": "X-Scissor",
     "spAttack": 55,
     "spDefense": 70,
@@ -3925,7 +3925,7 @@ const kantoBuilder = {
     "eggGroup": "Bug",
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
   }),
-  "potw-128": ensurePkmn({
+  "potw-128": ensurePkmnBuilder({
     "move": "Take Down",
     "spAttack": 40,
     "spDefense": 70,
@@ -3954,7 +3954,7 @@ const kantoBuilder = {
     "eggGroup": "Field",
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-129": ensurePkmn({
+  "potw-129": ensurePkmnBuilder({
     "type1": "Water",
     "levelTo": "potw-130",
     "species": "Magikarp",
@@ -3979,7 +3979,7 @@ const kantoBuilder = {
     "defense": 55,
     tiers: ['Tiny Cup'],
   }),
-  "potw-130": ensurePkmn({
+  "potw-130": ensurePkmnBuilder({
     "speed": 81,
     "eggBase": "potw-129",
     "eggGroup": ["Water 2", "Dragon"],
@@ -4011,7 +4011,7 @@ const kantoBuilder = {
     tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
     "pokedex": "Rarely seen in the wild. Huge and vicious, it is capable of destroying entire cities in a rage."
   }),
-  "potw-131": ensurePkmn({
+  "potw-131": ensurePkmnBuilder({
     "speed": 60,
     "eggBase": "potw-131",
     "eggGroup": ["Monster", "Water 1"],
@@ -4043,7 +4043,7 @@ const kantoBuilder = {
     ],
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-132": ensurePkmn({
+  "potw-132": ensurePkmnBuilder({
     "hp": 48,
     "attack": 48,
     "defense": 48,
@@ -4061,7 +4061,7 @@ const kantoBuilder = {
     "spDefense": 48,
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-133": ensurePkmn({
+  "potw-133": ensurePkmnBuilder({
     "move": "Return",
     // TODO Encode others
     levelAt: 0, levelTo: ['potw-470', 'potw-471'],
@@ -4091,7 +4091,7 @@ const kantoBuilder = {
     "eggGroup": "Field",
     tiers: ['Tiny Cup'],
   }),
-  "potw-134": ensurePkmn({
+  "potw-134": ensurePkmnBuilder({
     "move": "Hydro Pump",
     "spAttack": 110,
     "spDefense": 95,
@@ -4122,7 +4122,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   }),
-  "potw-135": ensurePkmn({
+  "potw-135": ensurePkmnBuilder({
     "eggBase": "potw-133",
     "eggGroup": "Field",
     "move": "Thunder",
@@ -4152,7 +4152,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   }),
-  "potw-136": ensurePkmn({
+  "potw-136": ensurePkmnBuilder({
     "pokedex": "When storing thermal energy in its body, its temperature could soar to over 1600 degrees.",
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Dig', 'Bide', 'Fire Blast', 
@@ -4182,7 +4182,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   }),
-  "potw-137": ensurePkmn({
+  "potw-137": ensurePkmnBuilder({
     "species": "Porygon",
     "pokedex": "A Pokémon that consists entirely of programming code. Capable of moving freely in cyberspace.",
     "speed": 40,
@@ -4212,7 +4212,7 @@ const kantoBuilder = {
     release: 'greatball', levelTo: 'potw-233',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-138": ensurePkmn({
+  "potw-138": ensurePkmnBuilder({
     "pokedex": "Although long extinct, in rare cases, it can be genetically resurrected from fossils.",
     "speed": 35,
     "eggBase": "potw-138",
@@ -4245,7 +4245,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Tiny Cup'],
   }),
-  "potw-139": ensurePkmn({
+  "potw-139": ensurePkmnBuilder({
     "defense": 125,
     "type1": "Rock",
     "species": "Omastar",
@@ -4277,7 +4277,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-140": ensurePkmn({
+  "potw-140": ensurePkmnBuilder({
     "speed": 55,
     "eggBase": "potw-140",
     "eggGroup": ["Water 1", "Water 3"],
@@ -4310,7 +4310,7 @@ const kantoBuilder = {
     tiers: ['Tiny Cup'],
     "pokedex": "A Pokémon that was resurrected from a fossil found in what was once the ocean floor eons ago."
   }),
-  "potw-141": ensurePkmn({
+  "potw-141": ensurePkmnBuilder({
     "eggGroup": ["Water 1", "Water 3"],
     "type2": "Water",
     "spAttack": 65,
@@ -4343,7 +4343,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-142": ensurePkmn({
+  "potw-142": ensurePkmnBuilder({
     "species": "Aerodactyl",
     "pokedex": "A ferocious, prehistoric Pokémon that goes for the enemy's throat with its serrated saw-like fangs.",
     "speed": 130,
@@ -4375,7 +4375,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-143": ensurePkmn({
+  "potw-143": ensurePkmnBuilder({
     "move": "Body Slam",
     "spAttack": 65,
     "spDefense": 110,
@@ -4409,7 +4409,7 @@ const kantoBuilder = {
     release: 'greatball',
     tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
   }),
-  "potw-144": ensurePkmn({
+  "potw-144": ensurePkmnBuilder({
     "hp": 90, release: 'ultraball',
     "attack": 85,
     "defense": 100,
@@ -4437,7 +4437,7 @@ const kantoBuilder = {
     ],
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-145": ensurePkmn({
+  "potw-145": ensurePkmnBuilder({
     "hp": 90, release: 'ultraball',
     "attack": 90,
       "defense": 85,
@@ -4465,7 +4465,7 @@ const kantoBuilder = {
     ],
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-146": ensurePkmn({
+  "potw-146": ensurePkmnBuilder({
     "species": "Moltres", release: 'ultraball',
     "type1": "Fire",
     "pokedex": "Known as the legendary bird of fire. Every flap of its wings creates a dazzling flash of flames.",
@@ -4493,7 +4493,7 @@ const kantoBuilder = {
     ],
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-147": ensurePkmn({
+  "potw-147": ensurePkmnBuilder({
     "spAttack": 50, release: 'greatball',
     "spDefense": 50,
     "hp": 41,
@@ -4525,7 +4525,7 @@ const kantoBuilder = {
     "eggGroup": ["Water 1", "Dragon"],
     tiers: ['Tiny Cup'],
   }),
-  "potw-148": ensurePkmn({
+  "potw-148": ensurePkmnBuilder({
     "hp": 61,
     "attack": 84,
     "levelAt": 55,
@@ -4557,7 +4557,7 @@ const kantoBuilder = {
     "spAttack": 70,
     release: 'greatball',
   }),
-  "potw-149": ensurePkmn({
+  "potw-149": ensurePkmnBuilder({
     "type2": "Flying", release: 'ultraball',
     "spAttack": 100,
     "spDefense": 100,
@@ -4592,7 +4592,7 @@ const kantoBuilder = {
     ],
     tiers: ['Traditional', 'Red Cup'],
   }),
-  "potw-150": ensurePkmn({
+  "potw-150": ensurePkmnBuilder({
     "species": "Mewtwo", release: 'ultraball',
     "pokedex": "It was created by a scientist after years of horrific gene splicing and DNA engineering experiments.",
     "moveTMs": [
@@ -4624,7 +4624,7 @@ const kantoBuilder = {
     "defense": 90,
     "type1": "Psychic"
   }),
-  "potw-151": ensurePkmn({
+  "potw-151": ensurePkmnBuilder({
     "species": "Mew", release: 'ultraball',
     "pokedex": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
     "moveTMs": [
@@ -4663,5 +4663,3 @@ const kantoBuilder = {
     tiers: ['Traditional', 'Red Cup'],
   }),
 }
-
-export const kanto: {[key in keyof typeof kantoBuilder]: PokemonDoc} = kantoBuilder;

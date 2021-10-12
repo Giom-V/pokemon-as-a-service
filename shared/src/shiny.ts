@@ -1,10 +1,6 @@
 import * as P from './type-pokemon'
-import {kanto} from './pokemon/kanto'
-import {johto} from './pokemon/johto'
-import {hoenn} from './pokemon/hoenn'
-import {sinnoh} from './pokemon/sinnoh'
-import {unova} from './pokemon/unova'
 import { BadgeId, PokemonDoc } from './pokemon/types'
+import {kanto, johto, hoenn, sinnoh, unova} from './pokemon';
 
 /**
  * Specifies whether a Pokemon can be shiny. If so, whether it can be found

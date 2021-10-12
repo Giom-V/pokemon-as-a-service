@@ -1,13 +1,8 @@
-import * as P from './type-pokemon'
-import {kanto} from './pokemon/kanto'
-import {johto} from './pokemon/johto'
-import {hoenn} from './pokemon/hoenn'
-import {sinnoh} from './pokemon/sinnoh'
-import { unova } from './pokemon/unova'
 import { BadgeId, PokemonDoc } from './pokemon/types'
 import { BLUE_ORB, RED_ORB } from './legendary-quests'
 import { ItemId } from './type-item'
 import * as Prizes from './prizes'
+import {sinnoh, unova, hoenn, johto, kanto} from './pokemon';
 
 export type Tier =
   'Traditional' |

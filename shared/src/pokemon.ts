@@ -1,27 +1,60 @@
 import { Badge } from "./badge2"
 import { MoveTypeMap, SupportMoves } from "./type-move-meta"
-import { BadgeId, PokemonDoc } from "./pokemon/types"
-import { kanto } from "./pokemon/kanto"
-import { johto } from "./pokemon/johto"
-import { hoenn } from "./pokemon/hoenn"
-import { sinnoh } from "./pokemon/sinnoh"
-import { unova } from "./pokemon/unova"
+import { BadgeId, PokemonDoc, PokemonDocBuilder } from "./pokemon/types"
+import { kantoBuilder } from "./pokemon/kanto"
+import { johtoBuilder } from "./pokemon/johto"
+import { hoennBuilder } from "./pokemon/hoenn"
+import { sinnohBuilder } from "./pokemon/sinnoh"
+import { unovaBuilder } from "./pokemon/unova"
 
-const datastoreBuilder = {
-  ...kanto,
-  ...johto,
-  ...hoenn,
-  ...sinnoh,
-  ...unova,
+export const datastoreBuilder = {
+  ...kantoBuilder,
+  ...johtoBuilder,
+  ...hoennBuilder,
+  ...sinnohBuilder,
+  ...unovaBuilder,
 }
-export const datastore: {[key in keyof typeof datastoreBuilder]: PokemonDoc} = datastoreBuilder;
+
+function getArray<T>(val: T[] | T | undefined): T[] {
+  return val === undefined ? [] :
+    Array.isArray(val) ? val :
+    [val];
+}
+function assertIsBadgeId(val: string): asserts val is BadgeId {
+  if (datastoreBuilder[val] === undefined) {
+    throw new Error(`${val} is not a BadgeId`);
+  }
+}
+function assertIsMaybeBadgeId(val: undefined|string|string[]): asserts val is undefined|BadgeId|BadgeId[] {
+  for (const s of getArray(val)) {
+    assertIsBadgeId(s);
+  }
+}
+// We can't refer to BadgeId in the PokemonDocBuilder definition because BadgeId is derived from
+// its key.  Instead we do a small amount of runtime validation so that we're still exporting the
+// more specific type
+export function assertPkmnDocs<K extends string>(obj: {[key in K]: PokemonDocBuilder}) {
+  for (const entry of Object.values<PokemonDocBuilder>(obj)) {
+    assertIsMaybeBadgeId(entry.eggBase);
+    assertIsMaybeBadgeId(entry.levelTo);
+  }
+  return obj as {[key in K]: PokemonDoc};
+}
+
+export const hoenn = assertPkmnDocs(hoennBuilder);
+export const johto = assertPkmnDocs(johtoBuilder);
+export const kanto = assertPkmnDocs(kantoBuilder);
+export const sinnoh = assertPkmnDocs(sinnohBuilder);
+export const unova = assertPkmnDocs(unovaBuilder);
+export const datastore = assertPkmnDocs(datastoreBuilder);
+
 
 export const get = (id: string) => {
   const badge = new Badge(id.trim() as BadgeId)
   id = id.replace(/-var\d/, '') // Remove variant in ID
   const simpleId = badge.toSimple()
   const lookupId = `${simpleId}-${badge.form}`
-  const baseDoc = (() => {
+  const baseDoc = ((): (PokemonDoc & {key: BadgeId})|undefined => {
     if (!(id in datastore)) {
       if (!(lookupId in datastore)) {
         if (!(simpleId in datastore)) {

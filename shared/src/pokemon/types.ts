@@ -2,8 +2,7 @@ import asLiterals from "../as-literals"
 import { Tier } from "../battle-tiers"
 import { CanBeShiny } from "../shiny"
 import { MoveId } from "../type-move"
-import * as P from '../type-pokemon'
-import {datastore} from '../pokemon'
+import {datastoreBuilder} from '../pokemon'
 
 export type Type = 'Bug' | 'Normal' | 'Fighting' | 'Flying' | 'Fire' | 'Poison' | 'Fairy' | 'Ghost' |
     'Psychic' | 'Dark' | 'Dragon' | 'Steel' | 'Water' | 'Grass' | 'Ice' | 'Electric' |
@@ -15,7 +14,7 @@ export type EggGroup = 'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Field' | 'Fai
 
 export type PokemonGender = 'male' | 'female' | ''
 
-export interface PokemonDoc {
+export interface PokemonDocBuilder {
   species: string
   pokedex: string
   abilityName?: string
@@ -33,10 +32,10 @@ export interface PokemonDoc {
   // For variations
   novelMoves?: MoveId[][]
   // Day Care
-  eggBase?: BadgeId | BadgeId[]
+  eggBase?: string | string[]
   eggGroup?: EggGroup | EggGroup[]
   levelAt?: number
-  levelTo?: BadgeId | BadgeId[]
+  levelTo?: string | string[]
   // Other metadata
   /**
    * List of forms this Pokémon can have. Used to determine form when
@@ -64,6 +63,10 @@ export interface PokemonDoc {
    * Gift given when Pokémon is released. Poké Ball is implied at default.
    */
   release?: 'pokeball' | 'greatball' | 'ultraball'
+}
+export interface PokemonDoc extends PokemonDocBuilder {
+  eggBase?: BadgeId | BadgeId[]
+  levelTo?: BadgeId | BadgeId[]
 }
 
 export const pokemonForms = asLiterals(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
@@ -97,8 +100,8 @@ export type PokemonForm = keyof {[K in (typeof pokemonForms)[number]]: string}
 // export type BadgeId = `potw-${number}` | `potw-${number}-${string}`
 // export type BadgeId = `potw-${N}${N}${N}${BadgePartVariant}${BadgePartGender}${BadgePartShiny}`
 // export type BadgeId = `potw-${N}${N}${N}${N}`
-export type BadgeId = keyof typeof datastore;
+export type BadgeId = keyof typeof datastoreBuilder;
 
-export function ensurePkmn(obj: PokemonDoc) {
+export function ensurePkmnBuilder(obj: PokemonDocBuilder) {
   return obj;
 }
