@@ -128,7 +128,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   })()
   const questArgs: Requirements = {
     battleStadiumRecord: hostData.battleStadiumRecord,
-    currentBadges: hostData.currentBadges as P.BadgeId[],
+    currentBadges: hostData.currentBadges as BadgeId[],
     hiddenItemsFound: hostData.hiddenItemsFound,
     id: '', // Don't need this
     items: hostData.items,
@@ -229,7 +229,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   const raidId = await db.collection('raids').add(entry)
 
   raidActive[raidId.id] = {
-    boss: boss.species as P.BadgeId,
+    boss: boss.species as BadgeId,
     rating,
     reason: 'Created raid'
   }
@@ -365,7 +365,7 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
     })()
     const questArgs: Requirements = {
       battleStadiumRecord: hostData.battleStadiumRecord,
-      currentBadges: hostData.currentBadges as P.BadgeId[],
+      currentBadges: hostData.currentBadges as BadgeId[],
       hiddenItemsFound: hostData.hiddenItemsFound,
       id: '', // Don't need this
       items: hostData.items,
@@ -380,7 +380,7 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
 
     const newboss = (() => {
       let nextBoss: RaidBoss = {
-        species: boss as P.BadgeId
+        species: boss as BadgeId
       }
       while (nextBoss.species === boss) {
         // We may pity the player and let them pick.
@@ -407,12 +407,12 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
     const {raidActive} = hostData
     if (!raidActive![raidId]) {
       raidActive![raidId] = {
-        boss: boss as P.BadgeId,
+        boss: boss as BadgeId,
         rating: raid.rating,
         reason: 'Created raid'
       }
     }
-    raidActive![raidId].boss = newboss.species as P.BadgeId
+    raidActive![raidId].boss = newboss.species as BadgeId
     await transaction.update(ref, { raidActive })
 
     return {
@@ -508,7 +508,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     })()
     const questArgs: Requirements = {
       battleStadiumRecord: user.battleStadiumRecord,
-      currentBadges: user.currentBadges as P.BadgeId[],
+      currentBadges: user.currentBadges as BadgeId[],
       hiddenItemsFound: user.hiddenItemsFound,
       id: '', // Don't need this
       items: user.items,
@@ -691,7 +691,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
         raidActive = {}
       }
       raidActive[raidId] = {
-        boss: raid.boss as P.BadgeId,
+        boss: raid.boss as BadgeId,
         rating: raid.rating,
         reason: 'Joined this raid',
       }
@@ -1060,7 +1060,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
     //     raid: {
     //       id: doc.id,
     //       time: (raid.timestampLastUpdated as FirebaseFirestore.Timestamp).toMillis(),
-    //       boss: raid.boss as P.BadgeId,
+    //       boss: raid.boss as BadgeId,
     //       rating: raid.rating,
     //       result: raid.result,
     //       host: raid.host
@@ -1197,7 +1197,7 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
     }
     console.log('Player', userId, 'claims', prizesToAllocate, raidId)
     // Player then captures the Pokémon
-    currentBadges.push(boss as P.BadgeId)
+    currentBadges.push(boss as BadgeId)
     let {raidActive} = user
     if (!raidActive) {
       raidActive = {}
@@ -1381,7 +1381,7 @@ export const getAdventureLog = async (userId: string) => {
         userId,
         raid: {
           id: doc.id,
-          boss: doc.boss as P.BadgeId,
+          boss: doc.boss as BadgeId,
           result: doc.result,
           host: doc.host,
           rating: doc.rating,

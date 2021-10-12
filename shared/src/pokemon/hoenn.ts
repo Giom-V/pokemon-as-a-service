@@ -1,7 +1,7 @@
-import { PokemonData } from './types'
+import { PokemonDoc, ensurePkmn } from './types'
 
-export const hoenn: PokemonData = {
-  'potw-252': {
+const hoennBuilder = {
+  'potw-252': ensurePkmn({
     species: 'Treecko',
     type1: 'Grass',
     pokedex: 'TREECKO has small hooks on the bottom of its feet that enable it to scale vertical walls. This POKéMON attacks by slamming foes with its thick tail.',
@@ -25,8 +25,8 @@ export const hoenn: PokemonData = {
       ['Grass Pledge', 'Outrage', 'Detect'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-253': {
+  }),
+  'potw-253': ensurePkmn({
     species: 'Grovyle',
     type1: 'Grass',
     pokedex: 'The leaves growing out of GROVYLE\'s body are convenient for camouflaging it from enemies in the forest. This POKéMON is a master at climbing trees in jungles.',
@@ -49,8 +49,8 @@ export const hoenn: PokemonData = {
       ['Thunder Punch', 'Grass Whistle'],
       ['Grass Pledge', 'Outrage', 'Detect'],
     ]
-  },
-  'potw-254': {
+  }),
+  'potw-254': ensurePkmn({
     species: 'Sceptile',
     type1: 'Grass', release: 'ultraball',
     pokedex: 'The leaves growing on SCEPTILE\'s body are very sharp edged. This POKéMON is very agile - it leaps all over the branches of trees and jumps on its foe from above or behind.',
@@ -74,8 +74,8 @@ export const hoenn: PokemonData = {
       ['Grass Pledge', 'Outrage', 'Detect'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  'potw-255': {
+  }),
+  'potw-255': ensurePkmn({
     species: 'Torchic',
     type1: 'Fire',
     pokedex: 'TORCHIC sticks with its TRAINER, following behind with unsteady steps. This POKéMON breathes fire of over 1,800 degrees F, including fireballs that leave the foe scorched black.',
@@ -97,8 +97,8 @@ export const hoenn: PokemonData = {
       ['Fire Pledge', 'Vacuum Wave', 'Focus Energy'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-256': {
+  }),
+  'potw-256': ensurePkmn({
     species: 'Combusken',
     type1: 'Fire', type2: 'Fighting',
     pokedex: 'COMBUSKEN toughens up its legs and thighs by running through fields and mountains. This POKéMON\'s legs possess both speed and power, enabling it to dole out ten kicks in one second.',
@@ -121,8 +121,8 @@ export const hoenn: PokemonData = {
       ['Mach Punch', 'Shadow Claw', 'Will-O-Wisp'],
       ['Fire Pledge', 'Vacuum Wave', 'Acrobatics', 'Focus Energy'],
     ]
-  },
-  'potw-257': {
+  }),
+  'potw-257': ensurePkmn({
     species: 'Blaziken',
     type1: 'Fire', type2: 'Fighting', release: 'ultraball',
     pokedex: 'In battle, BLAZIKEN blows out intense flames from its wrists and attacks foes courageously. The stronger the foe, the more intensely this POKéMON\'s wrists burn.',
@@ -147,8 +147,8 @@ export const hoenn: PokemonData = {
       ['Fire Pledge', 'Vacuum Wave', 'Acrobatics', 'Focus Energy'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  'potw-258': {
+  }),
+  'potw-258': ensurePkmn({
     species: 'Mudkip',
     type1: 'Water',
     pokedex: 'The fin on MUDKIP\'s head acts as highly sensitive radar. Using this fin to sense movements of water and air, this POKéMON can determine what is taking place around it without using its eyes.',
@@ -171,8 +171,8 @@ export const hoenn: PokemonData = {
       ['Water Pledge', 'Earth Power', 'Refresh'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-259': {
+  }),
+  'potw-259': ensurePkmn({
     species: 'Marshtomp',
     type1: 'Water', type2: 'Ground',
     pokedex: 'The surface of MARSHTOMP\'s body is enveloped by a thin, sticky film that enables it to live on land. This POKéMON plays in mud on beaches when the ocean tide is low.',
@@ -195,8 +195,8 @@ export const hoenn: PokemonData = {
       ['Rock Slide', 'Yawn'],
       ['Water Pledge', 'Outrage', 'Refresh'],
     ]
-  },
-  'potw-260': {
+  }),
+  'potw-260': ensurePkmn({
     species: 'Swampert',
     type1: 'Water', type2: 'Ground', release: 'ultraball',
     pokedex: 'SWAMPERT is very strong. It has enough power to easily drag a boulder weighing more than a ton. This POKéMON also has powerful vision that lets it see even in murky water.',
@@ -220,8 +220,8 @@ export const hoenn: PokemonData = {
       ['Water Pledge', 'Outrage', 'Refresh'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  'potw-261': {
+  }),
+  'potw-261': ensurePkmn({
     species: 'Poochyena',
     type1: 'Dark',
     pokedex: 'At first sight, POOCHYENA takes a bite at anything that moves. This POKéMON chases after prey until the victim becomes exhausted. However, it may turn tail if the prey strikes back.',
@@ -241,8 +241,8 @@ export const hoenn: PokemonData = {
       ['Throat Chop', 'Body Slam', 'Howl'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-262': {
+  }),
+  'potw-262': ensurePkmn({
     species: 'Mightyena',
     type1: 'Dark',
     release: 'greatball',
@@ -263,8 +263,8 @@ export const hoenn: PokemonData = {
       ['Throat Chop', 'Body Slam', 'Howl'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  'potw-263': {
+  }),
+  'potw-263': ensurePkmn({
     species: 'Zigzagoon',
     type1: 'Normal',
     pokedex: 'ZIGZAGOON restlessly wanders everywhere at all times. This POKéMON does so because it is very curious. It becomes interested in anything that it happens to see.',
@@ -287,8 +287,8 @@ export const hoenn: PokemonData = {
       ['Gunk Shot', 'Bestow'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-264': {
+  }),
+  'potw-264': ensurePkmn({
     species: 'Linoone',
     type1: 'Normal',
     release: 'greatball',
@@ -312,8 +312,8 @@ export const hoenn: PokemonData = {
       ['Gunk Shot', 'Bestow'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  'potw-265': {
+  }),
+  'potw-265': ensurePkmn({
     species: 'Wurmple',
     type1: 'Bug',
     pokedex: `Using the spikes on its rear end, WURMPLE peels the bark off trees and feeds on the sap that oozes out. This POKéMON's feet are tipped with suction pads that allow it to cling to glass without slipping.`,
@@ -330,8 +330,8 @@ export const hoenn: PokemonData = {
       ['Electroweb'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-266': {
+  }),
+  'potw-266': ensurePkmn({
     species: 'Silcoon',
     type1: 'Bug',
     pokedex: `SILCOON tethers itself to a tree branch using silk to keep from falling. There, this POKéMON hangs quietly while it awaits evolution. It peers out of the silk cocoon through a small hole.`,
@@ -347,8 +347,8 @@ export const hoenn: PokemonData = {
       ['Iron Defense'],
       ['Electroweb'],
     ],
-  },
-  'potw-267': {
+  }),
+  'potw-267': ensurePkmn({
     species: 'Beautifly',
     type1: 'Bug', type2: 'Flying',
     release: 'greatball',
@@ -369,8 +369,8 @@ export const hoenn: PokemonData = {
       ['Signal Beam', 'Psychic', 'Stun Spore']
     ],
     tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
-  },
-  'potw-268': {
+  }),
+  'potw-268': ensurePkmn({
     species: 'Cascoon',
     type1: 'Bug',
     pokedex: 'CASCOON makes its protective cocoon by wrapping its body entirely with a fine silk from its mouth. Once the silk goes around its body, it hardens. This POKéMON prepares for its evolution inside the cocoon.',
@@ -386,8 +386,8 @@ export const hoenn: PokemonData = {
       ['Iron Defense'],
       ['Electroweb'],
     ],
-  },
-  'potw-269': {
+  }),
+  'potw-269': ensurePkmn({
     species: 'Dustox',
     type1: 'Bug', type2: 'Poison',
     release: 'greatball',
@@ -408,8 +408,8 @@ export const hoenn: PokemonData = {
       ['Signal Beam', 'Acrobatics', 'Poison Powder'],
     ],
     tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
-  },
-  'potw-270': {
+  }),
+  'potw-270': ensurePkmn({
     species: 'Lotad',
     type1: 'Grass', type2: 'Water',
     pokedex: 'LOTAD live in ponds and lakes, where they float on the surface. It grows weak if its broad leaf dies. On rare occasions, this POKéMON travels on land in search of clean water.',
@@ -429,8 +429,8 @@ export const hoenn: PokemonData = {
       ['Rain Dance'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-271': {
+  }),
+  'potw-271': ensurePkmn({
     species: 'Lombre',
     type1: 'Grass', type2: 'Water',
     pokedex: 'LOMBRE is nocturnal - it will get active after dusk. It is also a mischief-maker. When this POKéMON spots anglers, it tugs on their fishing lines from beneath the surface and enjoys their consternation.',
@@ -450,8 +450,8 @@ export const hoenn: PokemonData = {
       ['Mega Drain', 'Ice Beam'],
       ['Focus Blast', 'Rain Dance'],
     ],
-  },
-  'potw-272': {
+  }),
+  'potw-272': ensurePkmn({
     species: 'Ludicolo',
     type1: 'Grass', type2: 'Water',
     release: 'greatball',
@@ -474,8 +474,8 @@ export const hoenn: PokemonData = {
       ['Focus Blast', 'Rain Dance'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  'potw-273': {
+  }),
+  'potw-273': ensurePkmn({
     species: 'Seedot',
     type1: 'Grass',
     pokedex: `SEEDOT attaches itself to a tree branch using the top of its head. It sucks moisture from the tree while hanging off the branch. The more water it drinks, the glossier this POKéMON's body becomes.`,
@@ -495,8 +495,8 @@ export const hoenn: PokemonData = {
       ['Nature Power', 'Growth']
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-274': {
+  }),
+  'potw-274': ensurePkmn({
     species: 'Nuzleaf',
     type1: 'Grass', type2: 'Dark',
     pokedex: `NUZLEAF live in densely overgrown forests. They occasionally venture out of the forest to startle people. This POKéMON dislikes having its long nose pinched.`,
@@ -516,8 +516,8 @@ export const hoenn: PokemonData = {
       ['Aerial Ace'],
       ['Leaf Blade', 'Rock Slide', 'Swords Dance']
     ]
-  },
-  'potw-275': {
+  }),
+  'potw-275': ensurePkmn({
     species: 'Shiftry',
     type1: 'Grass', type2: 'Dark',
     release: 'greatball',
@@ -540,8 +540,8 @@ export const hoenn: PokemonData = {
       ['Leaf Blade', 'Rock Slide', 'Swords Dance']
     ],
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  'potw-276': {
+  }),
+  'potw-276': ensurePkmn({
     species: 'Taillow',
     type1: 'Normal', type2: 'Flying',
     pokedex: 'TAILLOW courageously stands its ground against foes, however strong they may be. This gutsy POKéMON will remain defiant even after a loss. On the other hand, it cries loudly if it becomes hungry.',
@@ -562,8 +562,8 @@ export const hoenn: PokemonData = {
       ['Heat Wave', 'Pluck', 'Sing'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-277': {
+  }),
+  'potw-277': ensurePkmn({
     species: 'Swellow',
     type1: 'Normal', type2: 'Flying',
     release: 'greatball',
@@ -585,8 +585,8 @@ export const hoenn: PokemonData = {
       ['Heat Wave', 'Pluck', 'Sing'],
     ],
     tiers: ['Traditional'],
-  },
-  'potw-278': {
+  }),
+  'potw-278': ensurePkmn({
     species: 'Wingull',
     type1: 'Water', type2: 'Flying',
     pokedex: 'WINGULL has the habit of carrying prey and valuables in its beak and hiding them in all sorts of locations. This POKéMON rides the winds and flies as if it were skating across the sky.',
@@ -608,8 +608,8 @@ export const hoenn: PokemonData = {
       ['Liquidation', 'Gust', 'Mist'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-279': {
+  }),
+  'potw-279': ensurePkmn({
     species: 'Pelipper',
     type1: 'Water', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
@@ -631,8 +631,8 @@ export const hoenn: PokemonData = {
       ['Shock Wave', 'Rain Dance'],
       ['Liquidation', 'Hurricane', 'Mist'],
     ],
-  },
-  'potw-280': {
+  }),
+  'potw-280': ensurePkmn({
     species: 'Ralts', gender: ['male', 'female'],
     type1: 'Psychic', type2: 'Fairy',
     pokedex: 'RALTS senses the emotions of people using the horns on its head. This POKéMON rarely appears before people. But when it does, it draws closer if it senses that the person has a positive disposition.',
@@ -655,8 +655,8 @@ export const hoenn: PokemonData = {
       ['Draining Kiss', 'Charm'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-281': {
+  }),
+  'potw-281': ensurePkmn({
     species: 'Kirlia', gender: ['male', 'female'],
     type1: 'Psychic', type2: 'Fairy',
     release: 'greatball',
@@ -679,8 +679,8 @@ export const hoenn: PokemonData = {
       ['Magical Leaf'],
       ['Draining Kiss', 'Charm'],
     ]
-  },
-  'potw-282': {
+  }),
+  'potw-282': ensurePkmn({
     species: 'Gardevoir',
     type1: 'Psychic', type2: 'Fairy',
     release: 'ultraball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
@@ -703,8 +703,8 @@ export const hoenn: PokemonData = {
       ['Magical Leaf'],
       ['Draining Kiss', 'Focus Blast', 'Charm'],
     ]
-  },
-  'potw-283': {
+  }),
+  'potw-283': ensurePkmn({
     species: 'Surskit',
     type1: 'Bug', type2: 'Water',
     pokedex: `From the tips of its feet, SURSKIT secretes an oil that enables it to walk on water as if it were skating. This POKéMON feeds on microscopic organisms in ponds and lakes.`,
@@ -724,8 +724,8 @@ export const hoenn: PokemonData = {
       ['Signal Beam', 'Quick Attack', 'Quiver Dance'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-284': {
+  }),
+  'potw-284': ensurePkmn({
     species: 'Masquerain',
     type1: 'Bug', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -745,8 +745,8 @@ export const hoenn: PokemonData = {
       ['Ominous Wind'],
       ['Hydro Pump', 'Quiver Dance'],
     ],
-  },
-  'potw-285': {
+  }),
+  'potw-285': ensurePkmn({
     species: 'Shroomish',
     type1: 'Grass',
     pokedex: 'SHROOMISH live in damp soil in the dark depths of forests. They are often found keeping still under fallen leaves. This POKéMON feeds on compost that is made up of fallen, rotted leaves.',
@@ -766,8 +766,8 @@ export const hoenn: PokemonData = {
       ['Seed Bomb', 'Facade', 'Poison Powder'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-286': {
+  }),
+  'potw-286': ensurePkmn({
     species: 'Breloom',
     type1: 'Grass', type2: 'Fighting',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -788,8 +788,8 @@ export const hoenn: PokemonData = {
       ['Stone Edge'],
       ['Seed Bomb', 'Sky Uppercut', 'Safeguard', 'Bulk Up'],
     ],
-  },
-  'potw-287': {
+  }),
+  'potw-287': ensurePkmn({
     species: 'Slakoth',
     type1: 'Normal',
     pokedex: `SLAKOTH lolls around for over twenty hours every day. Because it moves so little, it does not need much food. This POKéMON's sole daily meal consists of just three leaves.`,
@@ -811,8 +811,8 @@ export const hoenn: PokemonData = {
       ['Night Slash', 'Bulk Up'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-288': {
+  }),
+  'potw-288': ensurePkmn({
     species: 'Vigoroth',
     type1: 'Normal',
     release: 'greatball',
@@ -835,8 +835,8 @@ export const hoenn: PokemonData = {
       ['Aerial Ace'],
       ['Night Slash', 'Bulk Up'],
     ]
-  },
-  'potw-289': {
+  }),
+  'potw-289': ensurePkmn({
     species: 'Slaking',
     type1: 'Normal',
     release: 'ultraball', tiers: ['Traditional', 'Emerald Cup'],
@@ -858,8 +858,8 @@ export const hoenn: PokemonData = {
       ['Aerial Ace'],
       ['Night Slash', 'Bulk Up'],
     ]
-  },
-  'potw-290': {
+  }),
+  'potw-290': ensurePkmn({
     species: 'Nincada',
     type1: 'Bug', type2: 'Ground',
     pokedex: `NINCADA lives underground for many years in complete darkness. This POKéMON absorbs nutrients from the roots of trees. It stays motionless as it waits for evolution.`,
@@ -878,8 +878,8 @@ export const hoenn: PokemonData = {
       ['Night Slash', 'String Shot'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  'potw-291': {
+  }),
+  'potw-291': ensurePkmn({
     species: 'Ninjask',
     type1: 'Bug', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -899,8 +899,8 @@ export const hoenn: PokemonData = {
       ['Night Slash'],
       ['Leech Life', 'Double-Edge', 'Screech'],
     ],
-  },
-  'potw-292': {
+  }),
+  'potw-292': ensurePkmn({
     species: 'Shedinja',
     type1: 'Bug', type2: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -920,8 +920,8 @@ export const hoenn: PokemonData = {
       ['Night Slash'],
       ['Leech Life', 'Double-Edge', 'Will-O-Wisp'],
     ],
-  },
-  'potw-293': {
+  }),
+  'potw-293': ensurePkmn({
     species: 'Whismur',
     type1: 'Normal', tiers: ['Tiny Cup'],
     pokedex: `Normally, WHISMUR's voice is very quiet - it is barely audible even if one is paying close attention. However, if this POKéMON senses danger, it starts crying at an earsplitting volume.`,
@@ -942,8 +942,8 @@ export const hoenn: PokemonData = {
       ['Extrasensory'],
       ['Disarming Voice'],
     ]
-  },
-  'potw-294': {
+  }),
+  'potw-294': ensurePkmn({
     species: 'Loudred',
     type1: 'Normal',
     release: 'greatball',
@@ -966,8 +966,8 @@ export const hoenn: PokemonData = {
       ['Extrasensory'],
       ['Disarming Voice'],
     ]
-  },
-  'potw-295': {
+  }),
+  'potw-295': ensurePkmn({
     species: 'Exploud',
     type1: 'Normal',
     release: 'ultraball', tiers: ['Traditional', 'Emerald Cup'],
@@ -989,8 +989,8 @@ export const hoenn: PokemonData = {
       ['Extrasensory'],
       ['Disarming Voice'],
     ]
-  },
-  'potw-296': {
+  }),
+  'potw-296': ensurePkmn({
     species: 'Makuhita',
     type1: 'Fighting', tiers: ['Tiny Cup'],
     pokedex: 'MAKUHITA is tenacious - it will keep getting up and attacking its foe however many times it is knocked down. Every time it gets back up, this POKéMON stores more energy in its body for evolving.',
@@ -1011,8 +1011,8 @@ export const hoenn: PokemonData = {
       ['Knock Off'],
       ['Smelling Salts', 'Thunder Punch', 'Belly Drum']
     ],
-  },
-  'potw-297': {
+  }),
+  'potw-297': ensurePkmn({
     species: 'Hariyama',
     type1: 'Fighting',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -1034,8 +1034,8 @@ export const hoenn: PokemonData = {
       ['Knock Off'],
       ['Close Combat', 'Smelling Salts', 'Thunder Punch', 'Belly Drum']
     ],
-  },
-  'potw-298': {
+  }),
+  'potw-298': ensurePkmn({
     species: 'Azurill',
     type1: 'Normal', type2: 'Fairy', tiers: ['Tiny Cup'], levelTo: 'potw-183',
     pokedex: 'AZURILL spins its tail as if it were a lasso, then hurls it far. The momentum of the throw sends its body flying, too. Using this unique action, one of these POKéMON managed to hurl itself a record 33 feet.',
@@ -1054,8 +1054,8 @@ export const hoenn: PokemonData = {
       ['Tickle'],
       ['Charm'],
     ],
-  },
-  'potw-299': {
+  }),
+  'potw-299': ensurePkmn({
     species: 'Nosepass',
     type1: 'Rock', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: 'NOSEPASS\'s magnetic nose is always pointed to the north. If two of these POKéMON meet, they cannot turn their faces to each other when they are close because their magnetic noses repel one another.',
@@ -1078,8 +1078,8 @@ export const hoenn: PokemonData = {
       ['Stone Edge', 'Ice Punch', 'Sandstorm'],
       ['Earth Power', 'Gravity'],
     ],
-  },
-  'potw-300': {
+  }),
+  'potw-300': ensurePkmn({
     species: 'Skitty',
     type1: 'Normal', tiers: ['Tiny Cup'],
     pokedex: 'SKITTY has the habit of becoming fascinated by moving objects and chasing them around. This POKéMON is known to chase after its own tail and become dizzy.',
@@ -1100,8 +1100,8 @@ export const hoenn: PokemonData = {
       ['Play Rough'],
       ['Iron Tail', 'Fake Tears'],
     ],
-  },
-  'potw-301': {
+  }),
+  'potw-301': ensurePkmn({
     species: 'Delcatty',
     type1: 'Normal',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -1123,8 +1123,8 @@ export const hoenn: PokemonData = {
       ['Play Rough'],
       ['Iron Tail', 'Fake Tears'],
     ],
-  },
-  'potw-302': {
+  }),
+  'potw-302': ensurePkmn({
     species: 'Sableye',
     type1: 'Dark', type2: 'Ghost', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: 'SABLEYE lead quiet lives deep inside caverns. They are feared, however, because these POKéMON are thought to steal the spirits of people when their eyes burn with a sinister glow in the darkness.',
@@ -1147,8 +1147,8 @@ export const hoenn: PokemonData = {
       ['Foul Play', 'Shadow Claw', 'Flatter'],
       ['Metal Burst', 'Ice Punch'],
     ],
-  },
-  'potw-303': {
+  }),
+  'potw-303': ensurePkmn({
     species: 'Mawile',
     type1: 'Steel', type2: 'Fairy', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `MAWHILE's huge jaws are actually steel horns that have been transformed. Its docile-looking face serves to lull its foe into letting down its guard. When the foe least expects it, MAWHILE chomps it with its gaping jaws.`,
@@ -1170,8 +1170,8 @@ export const hoenn: PokemonData = {
       ['Ice Fang', 'Iron Defense'],
       ['Metal Burst', 'Ice Punch', 'Fake Tears'],
     ],
-  },
-  'potw-304': {
+  }),
+  'potw-304': ensurePkmn({
     species: 'Aron',
     type1: 'Steel', type2: 'Rock', tiers: ['Tiny Cup'],
     pokedex: 'This POKéMON has a body of steel. To make its body, ARON feeds on iron ore that it digs from mountains. Occasionally, it causes major trouble by eating bridges and rails.',
@@ -1193,8 +1193,8 @@ export const hoenn: PokemonData = {
       ['Mud-Slap'],
       ['Endeavor'],
     ],
-  },
-  'potw-305': {
+  }),
+  'potw-305': ensurePkmn({
     species: 'Lairon',
     type1: 'Steel', type2: 'Rock',
     release: 'greatball',
@@ -1217,8 +1217,8 @@ export const hoenn: PokemonData = {
       ['Earthquake'],
       ['Endeavor'],
     ],
-  },
-  'potw-306': {
+  }),
+  'potw-306': ensurePkmn({
     species: 'Aggron',
     type1: 'Steel', type2: 'Rock',
     release: 'ultraball', tiers: ['Traditional', 'Emerald Cup'],
@@ -1243,8 +1243,8 @@ export const hoenn: PokemonData = {
       ['Outrage'],
       ['Endeavor'],
     ]
-  },
-  'potw-307': {
+  }),
+  'potw-307': ensurePkmn({
     species: 'Meditite',
     type1: 'Fighting', type2: 'Psychic', tiers: ['Tiny Cup'],
     pokedex: `MEDITITE undertakes rigorous mental training deep in the mountains. However, whenever it meditates, this POKéMON always loses its concentration and focus. As a result, its training never ends.`,
@@ -1266,8 +1266,8 @@ export const hoenn: PokemonData = {
       ['Thunder Punch'],
       ['Force Palm', 'Rock Tomb', 'Acupressure']
     ]
-  },
-  'potw-308': {
+  }),
+  'potw-308': ensurePkmn({
     species: 'Medicham',
     type1: 'Fighting', type2: 'Psychic',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
@@ -1289,8 +1289,8 @@ export const hoenn: PokemonData = {
       ['Thunder Punch'],
       ['Force Palm', 'Zen Headbutt', 'Rock Slide', 'Acupressure']
     ]
-  },
-  'potw-309': {
+  }),
+  'potw-309': ensurePkmn({
     species: 'Electrike',
     type1: 'Electric', tiers: ['Tiny Cup'],
     pokedex: 'ELECTRIKE stores electricity in its long body hair. This POKéMON stimulates its leg muscles with electric charges. These jolts of power give its legs explosive acceleration performance.',
@@ -1310,8 +1310,8 @@ export const hoenn: PokemonData = {
       ['Flamethrower', 'Confide'],
       ['Signal Beam', 'Charge'],
     ]
-  },
-  'potw-310': {
+  }),
+  'potw-310': ensurePkmn({
     species: 'Manectric',
     type1: 'Electric',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -1331,8 +1331,8 @@ export const hoenn: PokemonData = {
       ['Thunder', 'Flamethrower', 'Confide'],
       ['Signal Beam', 'Charge'],
     ]
-  },
-  'potw-311': {
+  }),
+  'potw-311': ensurePkmn({
     species: 'Plusle',
     type1: 'Electric',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -1354,8 +1354,8 @@ export const hoenn: PokemonData = {
       ['Swift', 'Charm'],
       ['Electroweb', 'Iron Tail', 'Wish'],
     ],
-  },
-  'potw-312': {
+  }),
+  'potw-312': ensurePkmn({
     species: 'Minun',
     type1: 'Electric',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -1377,8 +1377,8 @@ export const hoenn: PokemonData = {
       ['Swift', 'Thunder Wave'],
       ['Electroweb', 'Iron Tail', 'Wish'],
     ],
-  },
-  'potw-313': {
+  }),
+  'potw-313': ensurePkmn({
     species: 'Volbeat',
     type1: 'Bug',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -1399,8 +1399,8 @@ export const hoenn: PokemonData = {
       ['Zen Headbutt'],
       ['Play Rough', 'Tail Glow'],
     ]
-  },
-  'potw-314': {
+  }),
+  'potw-314': ensurePkmn({
     species: 'Illumise',
     type1: 'Bug',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -1422,8 +1422,8 @@ export const hoenn: PokemonData = {
       ['Thunderbolt'],
       ['Dazzling Gleam', 'Wish'],
     ]
-  },
-  'potw-315': {
+  }),
+  'potw-315': ensurePkmn({
     species: 'Roselia',
     type1: 'Grass', type2: 'Poison',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -1443,8 +1443,8 @@ export const hoenn: PokemonData = {
       ['Shadow Ball'],
       ['Dazzling Gleam', 'Grass Whistle'],
     ]
-  },
-  'potw-316': {
+  }),
+  'potw-316': ensurePkmn({
     species: 'Gulpin',
     type1: 'Poison',
     tiers: ['Tiny Cup'],
@@ -1466,8 +1466,8 @@ export const hoenn: PokemonData = {
       ['Sludge Bomb', 'Mud-Slap', 'Venom Drench'],
       // ['Poison Gas']
     ]
-  },
-  'potw-317': {
+  }),
+  'potw-317': ensurePkmn({
     species: 'Swalot',
     type1: 'Poison',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -1489,8 +1489,8 @@ export const hoenn: PokemonData = {
       ['Gunk Shot', 'Earthquake', 'Venom Drench'],
       // ['Poison Gas']
     ]
-  },
-  'potw-318': {
+  }),
+  'potw-318': ensurePkmn({
     species: 'Carvanha',
     type1: 'Water', type2: 'Dark', tiers: ['Tiny Cup'],
     pokedex: `CARVANHA's strongly developed jaws and its sharply pointed fangs pack the destructive power to rip out boat hulls. Many boats have been attacked and sunk by this POKéMON.`,
@@ -1509,8 +1509,8 @@ export const hoenn: PokemonData = {
       ['Ice Fang'],
       ['Aqua Jet', 'Poison Fang', 'Agility'],
     ]
-  },
-  'potw-319': {
+  }),
+  'potw-319': ensurePkmn({
     species: 'Sharpedo',
     type1: 'Water', type2: 'Dark',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -1530,8 +1530,8 @@ export const hoenn: PokemonData = {
       ['Ice Fang'],
       ['Night Slash', 'Poison Fang', 'Agility'],
     ]
-  },
-  'potw-320': {
+  }),
+  'potw-320': ensurePkmn({
     species: 'Wailmer',
     type1: 'Water', tiers: ['Tiny Cup'],
     pokedex: `WAILMER's nostrils are located above its eyes. This playful POKéMON loves to startle people by forcefully snorting out seawater it stores inside its body out of its nostrils.`,
@@ -1551,8 +1551,8 @@ export const hoenn: PokemonData = {
       ['Earthquake'],
       ['Ice Beam', 'Mist'],
     ]
-  },
-  'potw-321': {
+  }),
+  'potw-321': ensurePkmn({
     species: 'Wailord',
     type1: 'Water',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -1573,8 +1573,8 @@ export const hoenn: PokemonData = {
       ['Earthquake'],
       ['Ice Beam', 'Mist'],
     ]
-  },
-  'potw-322': {
+  }),
+  'potw-322': ensurePkmn({
     species: 'Numel',
     type1: 'Fire', type2: 'Ground', tiers: ['Tiny Cup'],
     pokedex: `NUMEL is extremely dull witted - it doesn't notice being hit. However, it can't stand hunger for even a second. This POKéMON's body is a seething cauldron of boiling magma.`,
@@ -1594,8 +1594,8 @@ export const hoenn: PokemonData = {
       ['Rock Tomb'],
       ['Solar Beam', 'Sunny Day'],
     ],
-  },
-  'potw-323': {
+  }),
+  'potw-323': ensurePkmn({
     species: 'Camerupt',
     type1: 'Fire', type2: 'Ground',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -1616,8 +1616,8 @@ export const hoenn: PokemonData = {
       ['Stone Edge'],
       ['Solar Beam', 'Sunny Day'],
     ],
-  },
-  'potw-324': {
+  }),
+  'potw-324': ensurePkmn({
     species: 'Torkoal',
     type1: 'Fire',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -1637,8 +1637,8 @@ export const hoenn: PokemonData = {
       ['Flamethrower', 'Solar Beam', 'Sunny Day'],
       ['Stone Edge', 'Shell Smash']
     ],
-  },
-  'potw-325': {
+  }),
+  'potw-325': ensurePkmn({
     species: 'Spoink',
     type1: 'Psychic', tiers: ['Tiny Cup'],
     pokedex: `SPOINK bounces around on its tail. The shock of its bouncing makes its heart pump. As a result, this POKéMON cannot afford to stop bouncing - if it stops, its heart will stop.`,
@@ -1658,8 +1658,8 @@ export const hoenn: PokemonData = {
       ['Power Gem'],
       ['Mud-Slap', 'Confuse Ray'],
     ],
-  },
-  'potw-326': {
+  }),
+  'potw-326': ensurePkmn({
     species: 'Grumpig',
     type1: 'Psychic', release: 'greatball',  tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `GRUMPIG uses the black pearls on its body to amplify its psychic power waves for gaining total control over its foe. When this POKéMON uses its special power, its snorting breath grows labored.`,
@@ -1680,9 +1680,9 @@ export const hoenn: PokemonData = {
       ['Power Gem'],
       ['Focus Blast', 'Confuse Ray'],
     ],
-  },
+  }),
   // https://bulbapedia.bulbagarden.net/wiki/Spinda_(Pok%C3%A9mon)#Sprites
-  'potw-327': {
+  'potw-327': ensurePkmn({
     species: 'Spinda',
     type1: 'Normal',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -1707,8 +1707,8 @@ export const hoenn: PokemonData = {
       ['Fire Punch', 'Fake Tears'],
       ['Ice Punch', 'Recycle'],
     ],
-  },
-  'potw-328': {
+  }),
+  'potw-328': ensurePkmn({
     species: 'Trapinch',
     type1: 'Ground', tiers: ['Tiny Cup'],
     pokedex: `TRAPINCH's nest is a sloped, bowl-like pit dug in sand. This POKéMON patiently waits for prey to tumble down the pit. Its giant jaws have enough strength to crush even boulders.`,
@@ -1728,8 +1728,8 @@ export const hoenn: PokemonData = {
       ['Ember'],
       ['Sandstorm'],
     ]
-  },
-  'potw-329': {
+  }),
+  'potw-329': ensurePkmn({
     species: 'Vibrava',
     type1: 'Ground', type2: 'Dragon', release: 'greatball',
     pokedex: `To make prey faint, VIBRAVA generates ultrasonic waves by vigorously making its two wings vibrate. This POKéMON's ultrasonic waves are so powerful, they can bring on headaches in people.`,
@@ -1750,8 +1750,8 @@ export const hoenn: PokemonData = {
       ['Flamethrower'],
       ['Iron Tail', 'Draco Meteor', 'Sandstorm'],
     ]
-  },
-  'potw-330': {
+  }),
+  'potw-330': ensurePkmn({
     species: 'Flygon',
     type1: 'Ground', type2: 'Dragon', release: 'ultraball',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -1774,8 +1774,8 @@ export const hoenn: PokemonData = {
       ['Flamethrower'],
       ['Iron Tail', 'Draco Meteor', 'Sandstorm'],
     ]
-  },
-  'potw-331': {
+  }),
+  'potw-331': ensurePkmn({
     species: 'Cacnea',
     type1: 'Grass',
     tiers: ['Tiny Cup'],
@@ -1797,8 +1797,8 @@ export const hoenn: PokemonData = {
       ['Thunder Punch', 'Rototiller'],
       ['Seed Bomb', 'Fell Stinger', 'Cotton Spore']
     ]
-  },
-  'potw-332': {
+  }),
+  'potw-332': ensurePkmn({
     species: 'Cacturne',
     type1: 'Grass', type2: 'Dark',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -1820,8 +1820,8 @@ export const hoenn: PokemonData = {
       ['Thunder Punch', 'Rototiller'],
       ['Seed Bomb', 'Fell Stinger', 'Cotton Spore'],
     ]
-  },
-  'potw-333': {
+  }),
+  'potw-333': ensurePkmn({
     species: 'Swablu',
     type1: 'Normal', type2: 'Flying', tiers: ['Tiny Cup'],
     pokedex: `SWABLU has light and fluffy wings that are like cottony clouds. This POKéMON is not frightened of people. It lands on the heads of people and sits there like a cotton-fluff hat.`,
@@ -1841,8 +1841,8 @@ export const hoenn: PokemonData = {
       ['Disarming Voice'],
       ['Heat Wave', 'Feather Dance'],
     ],
-  },
-  'potw-334': {
+  }),
+  'potw-334': ensurePkmn({
     species: 'Altaria',
     type1: 'Dragon', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
@@ -1865,8 +1865,8 @@ export const hoenn: PokemonData = {
       ['Moonblast'],
       ['Heat Wave', 'Feather Dance'],
     ],
-  },
-  'potw-335': {
+  }),
+  'potw-335': ensurePkmn({
     species: 'Zangoose',
     type1: 'Normal',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -1890,8 +1890,8 @@ export const hoenn: PokemonData = {
       ['X-Scissor'],
       ['Close Combat', 'Swords Dance'],
     ]
-  },
-  'potw-336': {
+  }),
+  'potw-336': ensurePkmn({
     species: 'Seviper',
     type1: 'Poison',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -1911,8 +1911,8 @@ export const hoenn: PokemonData = {
       ['Crunch'],
       ['Wring Out', 'Swords Dance'],
     ]
-  },
-  'potw-337': {
+  }),
+  'potw-337': ensurePkmn({
     species: 'Lunatone',
     type1: 'Rock', type2: 'Psychic',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -1936,8 +1936,8 @@ export const hoenn: PokemonData = {
       ['Signal Beam', 'Power Gem', 'Embargo'],
       /*'Gravity'*/
     ],
-  },
-  'potw-338': {
+  }),
+  'potw-338': ensurePkmn({
     species: 'Solrock',
     type1: 'Rock', type2: 'Psychic',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -1961,8 +1961,8 @@ export const hoenn: PokemonData = {
       ['Stone Edge', 'Zen Headbutt', 'Acrobatics', 'Cosmic Power'],
       ['Iron Head', 'Zen Headbutt', 'Trick Room'],
     ],
-  },
-  'potw-339': {
+  }),
+  'potw-339': ensurePkmn({
     species: 'Barboach',
     type1: 'Water', type2: 'Ground', tiers: ['Tiny Cup'],
     pokedex: `BARBOACH's sensitive whiskers serve as a superb radar system. This POKéMON hides in mud, leaving only its two whiskers exposed while it waits for prey to come along.`,
@@ -1982,8 +1982,8 @@ export const hoenn: PokemonData = {
       ['Aqua Tail', 'Rock Tomb', 'Amnesia'],
       ['Earth Power', 'Whirlpool', 'Tickle'],
     ]
-  },
-  'potw-340': {
+  }),
+  'potw-340': ensurePkmn({
     species: 'Whiscash',
     type1: 'Water', type2: 'Ground',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
@@ -2004,8 +2004,8 @@ export const hoenn: PokemonData = {
       ['Aqua Tail', 'Stone Edge', 'Amnesia'],
       ['Earth Power', 'Whirlpool', 'Thrash', 'Tickle'],
     ]
-  },
-  'potw-341': {
+  }),
+  'potw-341': ensurePkmn({
     species: 'Corphish',
     type1: 'Water', tiers: ['Tiny Cup'],
     pokedex: `CORPHISH were originally foreign POKéMON that were imported as pets. They eventually turned up in the wild. This POKéMON is very hardy and has greatly increased its population.`,
@@ -2026,8 +2026,8 @@ export const hoenn: PokemonData = {
       ['Sludge'],
       ['Rock Tomb', 'Switcheroo'],
     ]
-  },
-  'potw-342': {
+  }),
+  'potw-342': ensurePkmn({
     species: 'Crawdaunt',
     type1: 'Water', type2: 'Dark',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -2050,8 +2050,8 @@ export const hoenn: PokemonData = {
       ['Sludge Bomb'],
       ['Night Slash', 'Rock Slide', 'Switcheroo'],
     ]
-  },
-  'potw-343': {
+  }),
+  'potw-343': ensurePkmn({
     species: 'Baltoy',
     type1: 'Ground', type2: 'Psychic', tiers: ['Tiny Cup'],
     pokedex: `BALTOY moves while spinning around on its one foot. Primitive wall paintings depicting this POKéMON living among people were discovered in some ancient ruins.`,
@@ -2073,8 +2073,8 @@ export const hoenn: PokemonData = {
       ['Ancient Power'],
       ['Dazzling Gleam', 'Cosmic Power']
     ],
-  },
-  'potw-344': {
+  }),
+  'potw-344': ensurePkmn({
     species: 'Claydol',
     type1: 'Ground', type2: 'Psychic',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -2097,8 +2097,8 @@ export const hoenn: PokemonData = {
       ['Ancient Power'],
       ['Dazzling Gleam', 'Cosmic Power']
     ],
-  },
-  'potw-345': {
+  }),
+  'potw-345': ensurePkmn({
     species: 'Lileep',
     type1: 'Rock', type2: 'Grass', tiers: ['Tiny Cup'],
     pokedex: `LILEEP became extinct approximately a hundred million years ago. This ancient POKéMON attaches itself to a rock on the seafloor and catches approaching prey using tentacles shaped like flower petals.`,
@@ -2118,8 +2118,8 @@ export const hoenn: PokemonData = {
       ['Acid', 'Amnesia'],
       ['Earth Power', 'Tickle'],
     ]
-  },
-  'potw-346': {
+  }),
+  'potw-346': ensurePkmn({
     species: 'Cradily',
     type1: 'Rock', type2: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -2141,8 +2141,8 @@ export const hoenn: PokemonData = {
       ['Sludge Bomb', 'Amnesia'],
       ['Earth Power', 'Tickle'],
     ]
-  },
-  'potw-347': {
+  }),
+  'potw-347': ensurePkmn({
     species: 'Anorith',
     type1: 'Bug', type2: 'Rock', tiers: ['Tiny Cup'],
     pokedex: `ANORITH was regenerated from a prehistoric fossil. This primitive POKéMON once lived in warm seas. It grips its prey firmly between its two large claws.`,
@@ -2163,8 +2163,8 @@ export const hoenn: PokemonData = {
       ['X-Scissor', 'Metal Claw', 'Swords Dance'],
       ['Liquidation', 'Screech'],
     ]
-  },
-  'potw-348': {
+  }),
+  'potw-348': ensurePkmn({
     species: 'Armaldo',
     type1: 'Bug', type2: 'Rock',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -2187,8 +2187,8 @@ export const hoenn: PokemonData = {
       ['X-Scissor', 'Metal Claw', 'Swords Dance'],
       ['Smack Down', 'Liquidation', 'Screech'],
     ]
-  },
-  'potw-349': {
+  }),
+  'potw-349': ensurePkmn({
     species: 'Feebas',
     type1: 'Water', tiers: ['Tiny Cup'], levelTo: 'potw-350',
     pokedex: `FEEBAS's fins are ragged and tattered from the start of its life. Because of its shoddy appearance, this POKéMON is largely ignored. It is capable of living in both the sea and in rivers.`,
@@ -2207,8 +2207,8 @@ export const hoenn: PokemonData = {
       ['Dragon Breath'],
       ['Icy Wind', 'Rain Dance'],
     ],
-  },
-  'potw-350': {
+  }),
+  'potw-350': ensurePkmn({
     species: 'Milotic',
     type1: 'Water',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
@@ -2230,8 +2230,8 @@ export const hoenn: PokemonData = {
       ['Weather Ball', 'Rain Dance'],
 
     ],
-  },
-  'potw-351': {
+  }),
+  'potw-351': ensurePkmn({
     species: 'Castform',
     syncableForms: ['sunny', 'rainy', 'snowy'], shiny: 'WILD',
     type1: 'Normal', tiers: ['Traditional', 'Emerald Cup'],
@@ -2251,8 +2251,8 @@ export const hoenn: PokemonData = {
       ['Hurricane'],
       ['Energy Ball', 'Defog'],
     ],
-  },
-  'potw-351-sunny': {
+  }),
+  'potw-351-sunny': ensurePkmn({
     species: 'Castform',
     type1: 'Fire', shiny: 'WILD', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
@@ -2271,8 +2271,8 @@ export const hoenn: PokemonData = {
       ['Sunny Day', 'Solar Beam'],
       ['Sunny Day', 'Fire Blast'],
     ]
-  },
-  'potw-351-rainy': {
+  }),
+  'potw-351-rainy': ensurePkmn({
     species: 'Castform',
     type1: 'Water', shiny: 'WILD', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
@@ -2291,8 +2291,8 @@ export const hoenn: PokemonData = {
       ['Rain Dance', 'Thunder'],
       ['Rain Dance', 'Scald'],
     ]
-  },
-  'potw-351-snowy': {
+  }),
+  'potw-351-snowy': ensurePkmn({
     species: 'Castform',
     type1: 'Ice', shiny: 'WILD', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `CASTFORM's appearance changes with the weather. This POKéMON gained the ability to use the vast power of nature to protect its tiny body.`,
@@ -2311,8 +2311,8 @@ export const hoenn: PokemonData = {
       ['Hail', 'Blizzard'],
       ['Hail', 'Shock Wave'],
     ]
-  },
-  'potw-352': {
+  }),
+  'potw-352': ensurePkmn({
     species: 'Kecleon',
     type1: 'Normal', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `KECLEON is capable of changing its body colors at will to blend in with its surroundings. There is one exception - this POKéMON can't change the zigzag pattern on its belly.`,
@@ -2335,8 +2335,8 @@ export const hoenn: PokemonData = {
       ['Shadow Claw'],
       ['Iron Tail', 'Screech'],
     ],
-  },
-  'potw-353': {
+  }),
+  'potw-353': ensurePkmn({
     species: 'Shuppet',
     type1: 'Ghost', tiers: ['Tiny Cup'],
     pokedex: `SHUPPET is attracted by feelings of jealousy and vindictiveness. If someone develops strong feelings of vengeance, this POKéMON will appear in a swarm and line up beneath the eaves of that person's home.`,
@@ -2357,8 +2357,8 @@ export const hoenn: PokemonData = {
       ['Dazzling Gleam'],
       ['Shadow Sneak', 'Knock Off', 'Embargo'],
     ],
-  },
-  'potw-354': {
+  }),
+  'potw-354': ensurePkmn({
     species: 'Banette',
     type1: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -2380,8 +2380,8 @@ export const hoenn: PokemonData = {
       ['Dazzling Gleam'],
       ['Knock Off', 'Embargo'],
     ],
-  },
-  'potw-355': {
+  }),
+  'potw-355': ensurePkmn({
     species: 'Duskull',
     type1: 'Ghost', tiers: ['Tiny Cup'],
     pokedex: `DUSKULL can pass through any wall no matter how thick it may be. Once this POKéMON chooses a target, it will doggedly pursue the intended victim until the break of dawn.`,
@@ -2402,8 +2402,8 @@ export const hoenn: PokemonData = {
       ['Charge Beam', 'Embargo'],
       ['Dark Pulse', 'Confuse Ray'],
     ],
-  },
-  'potw-356': {
+  }),
+  'potw-356': ensurePkmn({
     species: 'Dusclops', type1: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `DUSCLOPS's body is completely hollow - there is nothing at all inside. It is said that its body is like a black hole. This POKéMON will absorb anything into its body, but nothing will ever come back out.`,
@@ -2425,8 +2425,8 @@ export const hoenn: PokemonData = {
       ['Thunder Punch', 'Embargo'],
       ['Ice Punch', 'Confuse Ray'],
     ],
-  },
-  'potw-357': {
+  }),
+  'potw-357': ensurePkmn({
     species: 'Tropius',
     type1: 'Grass', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
@@ -2447,8 +2447,8 @@ export const hoenn: PokemonData = {
       ['Leaf Blade', 'Outrage', 'Dragon Dance'],
       ['Air Cutter', 'Leaf Tornado', 'Bestow'],
     ]
-  },
-  'potw-358': {
+  }),
+  'potw-358': ensurePkmn({
     species: 'Chimecho',
     type1: 'Psychic',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
@@ -2470,8 +2470,8 @@ export const hoenn: PokemonData = {
       ['Signal Beam'],
       ['Charge Beam', 'Switcheroo'],
     ],
-  },
-  'potw-359': {
+  }),
+  'potw-359': ensurePkmn({
     species: 'Absol',
     type1: 'Dark',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
@@ -2495,8 +2495,8 @@ export const hoenn: PokemonData = {
       ['Night Slash', 'Quick Attack', 'Swords Dance'],
       ['Zen Headbutt', 'Razor Wind', 'Detect'],
     ],
-  },
-  'potw-360': {
+  }),
+  'potw-360': ensurePkmn({
     species: 'Wynaut',
     type1: 'Psychic', tiers: ['Tiny Cup'],
     pokedex: 'WYNAUT can always be seen with a big, happy smile on its face. Look at its tail to determine if it is angry. When angered, this POKéMON will be slapping the ground with its tail.',
@@ -2511,8 +2511,8 @@ export const hoenn: PokemonData = {
       ['Counter', 'Safeguard'],
       ['Counter', 'Amnesia'],
     ],
-  },
-  'potw-361': {
+  }),
+  'potw-361': ensurePkmn({
     species: 'Snorunt', gender: ['male', 'female'],
     type1: 'Ice', tiers: ['Tiny Cup'],
     pokedex: 'SNORUNT live in regions with heavy snowfall. In seasons without snow, such as spring and summer, this POKéMON steals away to live quietly among stalactites and stalagmites deep in caverns.',
@@ -2531,8 +2531,8 @@ export const hoenn: PokemonData = {
       ['Bite'],
       ['Water Pulse', 'Hail'],
     ]
-  },
-  'potw-362': {
+  }),
+  'potw-362': ensurePkmn({
     species: 'Glalie', gender: ['male', 'female'],
     type1: 'Ice',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
@@ -2553,8 +2553,8 @@ export const hoenn: PokemonData = {
       ['Crunch'],
       ['Water Pulse', 'Hail'],
     ]
-  },
-  'potw-363': {
+  }),
+  'potw-363': ensurePkmn({
     species: 'Spheal',
     type1: 'Ice', type2: 'Water', tiers: ['Tiny Cup'],
     pokedex: 'SPHEAL is much faster rolling than walking to get around. When groups of this POKéMON eat, they all clap at once to show their pleasure. Because of this, their mealtimes are noisy.',
@@ -2575,8 +2575,8 @@ export const hoenn: PokemonData = {
       ['Iron Head', 'Belly Drum'],
       ['Signal Beam', 'Aurora Beam', 'Yawn'],
     ]
-  },
-  'potw-364': {
+  }),
+  'potw-364': ensurePkmn({
     species: 'Sealeo',
     type1: 'Ice', type2: 'Water',
     release: 'greatball',
@@ -2598,8 +2598,8 @@ export const hoenn: PokemonData = {
       ['Iron Head', 'Belly Drum'],
       ['Signal Beam', 'Aurora Beam', 'Yawn'],
     ]
-  },
-  'potw-365': {
+  }),
+  'potw-365': ensurePkmn({
     species: 'Walrein',
     type1: 'Ice', type2: 'Water',
     release: 'ultraball', tiers: ['Traditional', 'Emerald Cup'],
@@ -2621,8 +2621,8 @@ export const hoenn: PokemonData = {
       ['Echoed Voice', 'Hail'],
       ['Signal Beam', 'Yawn'],
     ]
-  },
-  'potw-366': {
+  }),
+  'potw-366': ensurePkmn({
     species: 'Clamperl',
     type1: 'Water', tiers: ['Tiny Cup'],
     levelTo: ['potw-367', 'potw-368'],
@@ -2642,8 +2642,8 @@ export const hoenn: PokemonData = {
       ['Double-Edge', 'Shell Smash'],
       ['Signal Beam', 'Barrier'],
     ],
-  },
-  'potw-367': {
+  }),
+  'potw-367': ensurePkmn({
     species: 'Huntail',
     type1: 'Water',
     release: 'ultraball', tiers: ['Traditional', 'Emerald Cup'],
@@ -2664,8 +2664,8 @@ export const hoenn: PokemonData = {
       ['Rock Tomb', 'Coil'],
       ['Signal Beam', 'Barrier'],
     ],
-  },
-  'potw-368': {
+  }),
+  'potw-368': ensurePkmn({
     species: 'Gorebyss',
     type1: 'Water',
     release: 'ultraball', tiers: ['Traditional', 'Emerald Cup'],
@@ -2686,8 +2686,8 @@ export const hoenn: PokemonData = {
       ['Draining Kiss', 'Amnesia'],
       ['Signal Beam', 'Barrier'],
     ],
-  },
-  'potw-369': {
+  }),
+  'potw-369': ensurePkmn({
     species: 'Relicanth',
     type1: 'Water', type2: 'Rock',
     release: 'greatball', tiers: ['Traditional', 'Emerald Cup'],
@@ -2708,8 +2708,8 @@ export const hoenn: PokemonData = {
       ['Zen Headbutt'],
       ['Head Smash', 'Take Down', 'Amnesia'],
     ],
-  },  
-  'potw-370': {
+  }),  
+  'potw-370': ensurePkmn({
     species: 'Luvdisc',
     type1: 'Water', tiers: ['Traditional', 'Emerald Cup'],
     pokedex: 'LUVDISC live in shallow seas in the tropics. This heart-shaped POKéMON earned its name by swimming after loving couples it spotted in the ocean\'s waves.',
@@ -2728,8 +2728,8 @@ export const hoenn: PokemonData = {
       ['Brine', 'Ice Beam', 'Aqua Ring'],
       ['Liquidation', 'Heart Stamp', 'Sweet Kiss'],
     ],
-  },
-  'potw-371': {
+  }),
+  'potw-371': ensurePkmn({
     species: 'Bagon',
     type1: 'Dragon', tiers: ['Tiny Cup'],
     pokedex: `BAGON has a dream of one day soaring in the sky. In doomed efforts to fly, this POKéMON hurls itself off cliffs. As a result of its dives, its head has grown tough and as hard as tempered steel.`,
@@ -2750,8 +2750,8 @@ export const hoenn: PokemonData = {
       ['Flamethrower'],
       ['Outrage', 'Rock Slide', 'Dragon Dance'],
     ],
-  },
-  'potw-372': {
+  }),
+  'potw-372': ensurePkmn({
     species: 'Shelgon',
     type1: 'Dragon',
     pokedex: `Inside SHELGON's armor-like shell, cells are in the midst of transformation to create an entirely new body. This POKéMON's shell is extremely heavy, making its movements sluggish.`,
@@ -2772,8 +2772,8 @@ export const hoenn: PokemonData = {
       ['Flamethrower'],
       ['Outrage', 'Rock Slide', 'Dragon Dance'],
     ],
-  },
-  'potw-373': {
+  }),
+  'potw-373': ensurePkmn({
     species: 'Salamence',
     type1: 'Dragon', type2: 'Flying',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -2796,8 +2796,8 @@ export const hoenn: PokemonData = {
       ['Flamethrower'],
       ['Draco Meteor', 'Zen Headbutt', 'Dragon Dance'],
     ],
-  },
-  'potw-374': {
+  }),
+  'potw-374': ensurePkmn({
     species: 'Beldum',
     type1: 'Steel', type2: 'Psychic', tiers: ['Tiny Cup'],
     pokedex: `Instead of blood, a powerful magnetic force courses throughout BELDUM's body. This POKéMON communicates with others by sending controlled pulses of magnetism.`,
@@ -2813,8 +2813,8 @@ export const hoenn: PokemonData = {
       ['Zen Headbutt'],
       ['Iron Head', 'Iron Defense'],
     ],
-  },
-  'potw-375': {
+  }),
+  'potw-375': ensurePkmn({
     species: 'Metang',
     type1: 'Steel', type2: 'Psychic',
     pokedex: `When two BELDUM fuse together, METANG is formed. The brains of the BELDUM are joined by a magnetic nervous system. By linking its brains magnetically, this POKéMON generates strong psychokinetic power.`,
@@ -2836,8 +2836,8 @@ export const hoenn: PokemonData = {
       ['Zen Headbutt', 'Rock Slide', 'Light Screen'],
       ['Ice Punch', 'Hone Claws'],
     ]
-  },
-  'potw-376': {
+  }),
+  'potw-376': ensurePkmn({
     species: 'Metagross',
     type1: 'Steel', type2: 'Psychic',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -2860,8 +2860,8 @@ export const hoenn: PokemonData = {
       ['Zen Headbutt', 'Rock Slide', 'Light Screen'],
       ['Ice Punch', 'Hone Claws'],
     ]
-  },
-  'potw-377': {
+  }),
+  'potw-377': ensurePkmn({
     species: 'Regirock', type1: 'Rock',
     tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `REGIROCK was sealed away by people long ago. If this POKéMON's body is damaged in battle, it is said to seek out suitable rocks on its own to repair itself.`,
@@ -2880,8 +2880,8 @@ export const hoenn: PokemonData = {
     novelMoves: [['Dig', 'Thunder Punch', 'Ice Punch'],
       ['Ice Punch', 'Thunder Punch', 'Sandstorm'],
     ],
-  },
-  'potw-378': {
+  }),
+  'potw-378': ensurePkmn({
     species: 'Regice', type1: 'Ice',
     tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `REGICE's body was made during an ice age. The deep-frozen body can't be melted, even by fire. This POKéMON controls frigid air of minus 328 degrees F.`,
@@ -2899,8 +2899,8 @@ export const hoenn: PokemonData = {
     novelMoves: [['Ancient Power', 'Mud-Slap', 'Thunderbolt'],
       ['Earthquake', 'Hail'],
     ],
-  },
-  'potw-379': {
+  }),
+  'potw-379': ensurePkmn({
     species: 'Registeel', type1: 'Steel',
     tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `REGISTEEL has a body that is harder than any kind of metal. Its body is apparently hollow. No one has any idea what this POKéMON eats.`,
@@ -2919,8 +2919,8 @@ export const hoenn: PokemonData = {
     novelMoves: [['Thunder Punch', 'Rock Tomb', 'Counter'],
       ['Zap Cannon', 'Earthquake', 'Sandstorm'],
     ],
-  },
-  'potw-380': {
+  }),
+  'potw-380': ensurePkmn({
     species: 'Latias',
     type1: 'Dragon', type2: 'Psychic', shiny: 'WILD', release: 'ultraball',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -2944,8 +2944,8 @@ export const hoenn: PokemonData = {
       ['Dragon Pulse', 'Thunder', 'Thunder Wave'],
       ['Draco Meteor', 'Zen Headbutt', 'Shadow Claw', 'Magic Room'],
     ],
-  },
-  'potw-381': {
+  }),
+  'potw-381': ensurePkmn({
     species: 'Latios',
     type1: 'Dragon', type2: 'Psychic', shiny: 'WILD', release: 'ultraball',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -2969,8 +2969,8 @@ export const hoenn: PokemonData = {
       ['Dragon Pulse', 'Shadow Ball', 'Safeguard'],
       ['Draco Meteor', 'Zen Headbutt', 'Steel Wing', 'Wonder Room']
     ],
-  },
-  'potw-382': {
+  }),
+  'potw-382': ensurePkmn({
     species: 'Kyogre',
     type1: 'Water', shiny: 'SYNCABLE', release: 'ultraball',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -2989,8 +2989,8 @@ export const hoenn: PokemonData = {
     novelMoves: [['Blizzard', 'Signal Beam', 'Hail',],
       ['Muddy Water', 'Sheer Cold', 'Thunder', 'Rain Dance'],
     ],
-  },
-  'potw-383': {
+  }),
+  'potw-383': ensurePkmn({
     species: 'Groudon',
     type1: 'Ground', shiny: 'SYNCABLE', release: 'ultraball',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -3011,8 +3011,8 @@ export const hoenn: PokemonData = {
     novelMoves: [['Rollout', 'Solar Beam', 'Brick Break'],
       ['Eruption', 'Fissure', 'Solar Beam', 'Sunny Day'],
     ]
-  },
-  'potw-384': {
+  }),
+  'potw-384': ensurePkmn({
     species: 'Rayquaza',
     type1: 'Dragon', type2: 'Flying', shiny: 'SYNCABLE', release: 'ultraball',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -3033,8 +3033,8 @@ export const hoenn: PokemonData = {
     novelMoves: [['Thunderbolt', 'Surf'],
       ['Extreme Speed', 'Dragon Dance'],
     ],
-  },
-  'potw-385': {
+  }),
+  'potw-385': ensurePkmn({
     species: 'Jirachi',
     type1: 'Steel', type2: 'Psychic', shiny: 'SYNCABLE', release: 'ultraball',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -3053,8 +3053,8 @@ export const hoenn: PokemonData = {
       'Telekinesis', 'Endure', 
     ],
     novelMoves: [['Iron Head', 'Zen Headbutt', 'Water Pulse', 'Dynamic Punch']],
-  },
-  'potw-386': {
+  }),
+  'potw-386': ensurePkmn({
     species: 'Deoxys',
     syncableForms: ['attack', 'defense', 'speed'],
     type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
@@ -3077,8 +3077,8 @@ export const hoenn: PokemonData = {
       ['Charge Beam', 'Flash Cannon', 'Light Screen'],
       ['Aerial Ace', 'Ice Punch', 'Reflect'],
     ],
-  },
-  'potw-386-attack': {
+  }),
+  'potw-386-attack': ensurePkmn({
     species: 'Deoxys',
     type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -3100,8 +3100,8 @@ export const hoenn: PokemonData = {
       ['Focus Blast', 'Charge Beam', 'Nasty Plot'],
       ['Ice Punch', 'Thunder Punch', 'Swords Dance'],
     ],
-  },
-  'potw-386-defense': {
+  }),
+  'potw-386-defense': ensurePkmn({
     species: 'Deoxys',
     type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -3123,8 +3123,8 @@ export const hoenn: PokemonData = {
       ['Energy Ball'],
       ['Knock Off', 'Light Screen', 'Iron Defense']
     ],
-  },
-  'potw-386-speed': {
+  }),
+  'potw-386-speed': ensurePkmn({
     species: 'Deoxys',
     type1: 'Psychic', shiny: 'WILD', release: 'ultraball',
     tiers: ['Traditional', 'Emerald Cup'],
@@ -3146,5 +3146,7 @@ export const hoenn: PokemonData = {
       ['Thunderbolt'],
       ['Icy Wind', 'Rock Tomb', 'Agility'],
     ],
-  },
+  }),
 }
+
+export const hoenn: {[key in keyof typeof hoennBuilder]: PokemonDoc} = hoennBuilder;

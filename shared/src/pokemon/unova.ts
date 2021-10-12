@@ -1,7 +1,7 @@
-import { PokemonData } from './types'
+import { PokemonDoc, ensurePkmn } from './types'
 
-export const unova: PokemonData = {
-  'potw-494': {
+const unovaBuilder = {
+  'potw-494': ensurePkmn({
     species: 'Victini', type1: 'Psychic', type2: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], release: 'ultraball', shiny: 'FALSE',
     pokedex: `This Pokémon brings victory. It is said that Trainers with Victini always win, regardless of the type of encounter.`,
@@ -19,8 +19,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['V-create'],
     ],
-  },
-  'potw-495': {
+  }),
+  'potw-495': ensurePkmn({
     species: 'Snivy', type1: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-495', eggGroup: ['Field', 'Grass'],
@@ -39,8 +39,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Aqua Tail', 'Coil'],
     ],
-  },
-  'potw-496': {
+  }),
+  'potw-496': ensurePkmn({
     species: 'Servine', type1: 'Grass',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-495', eggGroup: ['Field', 'Grass'],
@@ -59,8 +59,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Aqua Tail', 'Coil'],
     ],
-  },
-  'potw-497': {
+  }),
+  'potw-497': ensurePkmn({
     species: 'Serperior', type1: 'Grass',
     tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'WILD',
     eggBase: 'potw-495', eggGroup: ['Field', 'Grass'],
@@ -78,8 +78,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Aqua Tail', 'Coil'],
     ],
-  },
-  'potw-498': {
+  }),
+  'potw-498': ensurePkmn({
     species: 'Tepig', type1: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-498', eggGroup: ['Field'],
@@ -96,8 +96,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Wild Charge', 'Work Up'],
     ],
-  },
-  'potw-499': {
+  }),
+  'potw-499': ensurePkmn({
     species: 'Pignite', type1: 'Fire', type2: 'Fighting',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-498', eggGroup: ['Field'],
@@ -116,8 +116,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Wild Charge', 'Work Up'],
     ],
-  },
-  'potw-500': {
+  }),
+  'potw-500': ensurePkmn({
     species: 'Emboar', type1: 'Fire', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'WILD',
     eggBase: 'potw-498', eggGroup: ['Field'],
@@ -136,8 +136,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Wild Charge', 'Work Up'],
     ],
-  },
-  'potw-501': {
+  }),
+  'potw-501': ensurePkmn({
     species: 'Oshawott', type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-501', eggGroup: ['Field'],
@@ -155,8 +155,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Icy Wind', 'Focus Energy'],
     ],
-  },
-  'potw-502': {
+  }),
+  'potw-502': ensurePkmn({
     species: 'Dewott', type1: 'Water',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-501', eggGroup: ['Field'],
@@ -174,8 +174,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Ice Beam', 'Focus Energy'],
     ],
-  },
-  'potw-503': {
+  }),
+  'potw-503': ensurePkmn({
     species: 'Samurott', type1: 'Water',
     tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'WILD',
     eggBase: 'potw-501', eggGroup: ['Field'],
@@ -193,8 +193,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Blizzard', 'Focus Energy'],
     ],
-  },
-  'potw-504': {
+  }),
+  'potw-504': ensurePkmn({
     species: 'Patrat', type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     levelAt: 20, levelTo: 'potw-505',
@@ -212,8 +212,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Bite', 'Hypnosis']
     ],
-  },
-  'potw-505': {
+  }),
+  'potw-505': ensurePkmn({
     species: 'Watchog', type1: 'Normal',
     tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'WILD',
     eggBase: 'potw-504', eggGroup: ['Field'],
@@ -232,8 +232,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Crunch', 'Hypnosis']
     ],
-  },
-  'potw-506': {
+  }),
+  'potw-506': ensurePkmn({
     species: 'Lillipup', type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-506', eggGroup: ['Field'],
@@ -252,8 +252,8 @@ export const unova: PokemonData = {
       ['Play Rough', 'Howl'],
       ['Ice Fang', 'Baby-Doll Eyes'],
     ],
-  },
-  'potw-507': {
+  }),
+  'potw-507': ensurePkmn({
     species: 'Herdier', type1: 'Normal',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-506', eggGroup: ['Field'],
@@ -272,8 +272,8 @@ export const unova: PokemonData = {
       ['Play Rough', 'Howl'],
       ['Ice Fang', 'Baby-Doll Eyes'],
     ],
-  },
-  'potw-508': {
+  }),
+  'potw-508': ensurePkmn({
     species: 'Stoutland', type1: 'Normal',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-506', eggGroup: ['Field'],
@@ -292,8 +292,8 @@ export const unova: PokemonData = {
       ['Play Rough', 'Howl'],
       ['Ice Fang', 'Thunder Fang', 'Baby-Doll Eyes'],
     ],
-  },
-  'potw-509': {
+  }),
+  'potw-509': ensurePkmn({
     species: 'Purrloin', type1: 'Dark',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-509', eggGroup: ['Field'],
@@ -313,8 +313,8 @@ export const unova: PokemonData = {
       ['Fake Out', 'Hone Claws'],
       ['Iron Tail', 'Switcheroo'],
     ],
-  },
-  'potw-510': {
+  }),
+  'potw-510': ensurePkmn({
     species: 'Liepard', type1: 'Dark',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-509', eggGroup: ['Field'],
@@ -333,8 +333,8 @@ export const unova: PokemonData = {
       ['Fake Out', 'Play Rough', 'Hone Claws'],
       ['Iron Tail', 'Switcheroo'],
     ],
-  },
-  'potw-511': {
+  }),
+  'potw-511': ensurePkmn({
     species: 'Pansage', type1: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-511', eggGroup: ['Field'], levelTo: 'potw-512',
@@ -351,8 +351,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Hidden Power', 'Nasty Plot'],
     ],
-  },
-  'potw-512': {
+  }),
+  'potw-512': ensurePkmn({
     species: 'Simisage', type1: 'Grass',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-511', eggGroup: ['Field'],
@@ -370,8 +370,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Leaf Storm', 'Hidden Power', 'Nasty Plot'],
     ],
-  },
-  'potw-513': {
+  }),
+  'potw-513': ensurePkmn({
     species: 'Pansear', type1: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-513', eggGroup: ['Field'], levelTo: 'potw-514',
@@ -389,8 +389,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Overheat', 'Hidden Power', 'Nasty Plot'],
     ],
-  },
-  'potw-514': {
+  }),
+  'potw-514': ensurePkmn({
     species: 'Simisear', type1: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-513', eggGroup: ['Field'],
@@ -408,8 +408,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Overheat', 'Hidden Power', 'Nasty Plot'],
     ],
-  },
-  'potw-515': {
+  }),
+  'potw-515': ensurePkmn({
     species: 'Panpour', type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-515', eggGroup: ['Field'], levelTo: 'potw-516',
@@ -427,8 +427,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Brine', 'Hidden Power', 'Nasty Plot'],
     ],
-  },
-  'potw-516': {
+  }),
+  'potw-516': ensurePkmn({
     species: 'Simipour', type1: 'Water',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-515', eggGroup: ['Field'],
@@ -447,8 +447,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Hydro Pump', 'Hidden Power', 'Nasty Plot'],
     ],
-  },
-  'potw-517': {
+  }),
+  'potw-517': ensurePkmn({
     species: 'Munna', type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-517', eggGroup: ['Field'], levelTo: 'potw-518',
@@ -466,8 +466,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Psyshock', 'Dazzling Gleam', 'Lucky Chant'],
     ],
-  },
-  'potw-518': {
+  }),
+  'potw-518': ensurePkmn({
     species: 'Musharna', type1: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-517', eggGroup: ['Field'],
@@ -486,8 +486,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Psyshock', 'Dazzling Gleam', 'Lucky Chant'],
     ],
-  },
-  'potw-519': {
+  }),
+  'potw-519': ensurePkmn({
     species: 'Pidove', type1: 'Normal', type2: 'Flying',
     gender: ['male', 'female'],
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -505,8 +505,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Razor Wind', 'Night Slash', 'Tailwind'],
     ]
-  },
-  'potw-520': {
+  }),
+  'potw-520': ensurePkmn({
     species: 'Tranquill', type1: 'Normal', type2: 'Flying',
     tiers: [], shiny: 'WILD',
     gender: ['male', 'female'],
@@ -524,8 +524,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Razor Wind', 'Night Slash', 'Tailwind'],
     ]
-  },
-  'potw-521': {
+  }),
+  'potw-521': ensurePkmn({
     species: 'Unfezant', type1: 'Normal', type2: 'Flying',
     gender: ['male', 'female'],
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
@@ -543,8 +543,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Razor Wind', 'Night Slash', 'Tailwind'],
     ]
-  },
-  'potw-522': {
+  }),
+  'potw-522': ensurePkmn({
     species: 'Blitzle', type1: 'Electric',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-522', eggGroup: ['Field'],
@@ -562,8 +562,8 @@ export const unova: PokemonData = {
       ['Flame Charge', 'Agility'],
       // Ion Deluge
     ],
-  },
-  'potw-523': {
+  }),
+  'potw-523': ensurePkmn({
     species: 'Zebstrika', type1: 'Electric',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-522', eggGroup: ['Field'],
@@ -581,8 +581,8 @@ export const unova: PokemonData = {
       ['Flame Charge', 'Agility'],
       // Ion Deluge
     ],
-  },
-  'potw-524': {
+  }),
+  'potw-524': ensurePkmn({
     species: 'Roggenrola', type1: 'Rock',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-524', eggGroup: ['Mineral'],
@@ -600,8 +600,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Smack Down', 'Magnitude', 'Gravity'],
     ],
-  },
-  'potw-525': {
+  }),
+  'potw-525': ensurePkmn({
     species: 'Boldore', type1: 'Rock',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-524', eggGroup: ['Mineral'], levelTo: 'potw-526',
@@ -618,8 +618,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Magnitude', 'Gravity'],
     ],
-  },
-  'potw-526': {
+  }),
+  'potw-526': ensurePkmn({
     species: 'Gigalith', type1: 'Rock',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-524', eggGroup: ['Mineral'],
@@ -636,8 +636,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Earthquake', 'Gravity'],
     ],
-  },
-  'potw-527': {
+  }),
+  'potw-527': ensurePkmn({
     species: 'Woobat', type1: 'Psychic', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-527', eggGroup: ['Field', 'Flying'], levelTo: 'potw-528',
@@ -656,8 +656,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Energy Ball', 'Supersonic'],
     ],
-  },
-  'potw-528': {
+  }),
+  'potw-528': ensurePkmn({
     species: 'Swoobat', type1: 'Psychic', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-527', eggGroup: ['Field', 'Flying'],
@@ -676,8 +676,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Energy Ball', 'Supersonic']
     ],
-  },
-  'potw-529': {
+  }),
+  'potw-529': ensurePkmn({
     species: 'Drilbur', type1: 'Ground',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-529', eggGroup: ['Field'],
@@ -695,8 +695,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Rock Tomb', 'Hone Claws'],
     ],
-  },
-  'potw-530': {
+  }),
+  'potw-530': ensurePkmn({
     species: 'Excadrill', type1: 'Ground', type2: 'Steel',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-529', eggGroup: ['Field'],
@@ -713,8 +713,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Rock Slide', 'Hone Claws'],
     ],
-  },
-  'potw-531': {
+  }),
+  'potw-531': ensurePkmn({
     species: 'Audino', type1: 'Normal',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-531', eggGroup: ['Fairy'],
@@ -734,8 +734,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Double-Edge', 'Wild Charge', 'Wish']
     ],
-  },
-  'potw-532': {
+  }),
+  'potw-532': ensurePkmn({
     species: 'Timburr', type1: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-532', eggGroup: ['Human-Like'],
@@ -754,8 +754,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Drain Punch', 'Rock Throw', 'Bulk Up'],
     ],
-  },
-  'potw-533': {
+  }),
+  'potw-533': ensurePkmn({
     species: 'Gurdurr', type1: 'Fighting',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-532', eggGroup: ['Human-Like'],
@@ -774,8 +774,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Drain Punch', 'Rock Slide', 'Bulk Up'],
     ],
-  },
-  'potw-534': {
+  }),
+  'potw-534': ensurePkmn({
     species: 'Conkeldurr', type1: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-532', eggGroup: ['Human-Like'],
@@ -794,8 +794,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Stone Edge', 'Bulk Up'],
     ],
-  },
-  'potw-535': {
+  }),
+  'potw-535': ensurePkmn({
     species: 'Tympole', type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-535', eggGroup: ['Water 1'],
@@ -812,8 +812,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Uproar', 'Supersonic'],
     ],
-  },
-  'potw-536': {
+  }),
+  'potw-536': ensurePkmn({
     species: 'Palpitoad', type1: 'Water', type2: 'Ground',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-535', eggGroup: ['Water 1'],
@@ -831,8 +831,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Sludge Wave', 'Mist'],
     ],
-  },
-  'potw-537': {
+  }),
+  'potw-537': ensurePkmn({
     species: 'Seismitoad', type1: 'Water', type2: 'Ground',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-535', eggGroup: ['Water 1'],
@@ -851,8 +851,8 @@ export const unova: PokemonData = {
       ['Muddy Water', 'Sludge Wave', 'Mist'],
       // ['Drain Punch',]
     ],
-  },
-  'potw-538': {
+  }),
+  'potw-538': ensurePkmn({
     species: 'Throh', type1: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-538', eggGroup: ['Human-Like'],
@@ -870,8 +870,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Poison Jab', 'Wide Guard']
     ],
-  },
-  'potw-539': {
+  }),
+  'potw-539': ensurePkmn({
     species: 'Sawk', type1: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-539', eggGroup: ['Human-Like'],
@@ -889,8 +889,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Low Sweep', 'Knock Off', 'Focus Energy'],
     ],
-  },
-  'potw-540': {
+  }),
+  'potw-540': ensurePkmn({
     species: 'Sewaddle', type1: 'Bug', type2: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-540', eggGroup: ['Bug'],
@@ -908,8 +908,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Air Slash', 'Camouflage'],
     ],
-  },
-  'potw-541': {
+  }),
+  'potw-541': ensurePkmn({
     species: 'Swadloon', type1: 'Bug', type2: 'Grass',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-540', eggGroup: ['Bug'], levelTo: 'potw-542',
@@ -926,8 +926,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Seed Bomb', 'Electroweb', 'Camouflage'],
     ],
-  },
-  'potw-542': {
+  }),
+  'potw-542': ensurePkmn({
     species: 'Leavanny', type1: 'Bug', type2: 'Grass',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-540', eggGroup: ['Bug'],
@@ -946,8 +946,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Slash', 'Camouflage'],
     ],
-  },
-  'potw-543': {
+  }),
+  'potw-543': ensurePkmn({
     species: 'Venipede', type1: 'Bug', type2: 'Poison',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-543', eggGroup: ['Bug'],
@@ -964,8 +964,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Rollout', 'Screech'],
     ],
-  },
-  'potw-544': {
+  }),
+  'potw-544': ensurePkmn({
     species: 'Whirlipede', type1: 'Bug', type2: 'Poison',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-543', eggGroup: ['Bug'],
@@ -982,8 +982,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Rollout', 'Venom Drench'],
     ],
-  },
-  'potw-545': {
+  }),
+  'potw-545': ensurePkmn({
     species: 'Scolipede', type1: 'Bug', type2: 'Poison',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-543', eggGroup: ['Bug'],
@@ -1001,8 +1001,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Rock Slide', 'Venom Drench'],
     ],
-  },
-  'potw-546': {
+  }),
+  'potw-546': ensurePkmn({
     species: 'Cottonee', type1: 'Grass', type2: 'Fairy',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-546', eggGroup: ['Grass', 'Fairy'],
@@ -1021,8 +1021,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Nature Power', 'Cotton Guard'],
     ],
-  },
-  'potw-547': {
+  }),
+  'potw-547': ensurePkmn({
     species: 'Whimsicott', type1: 'Grass', type2: 'Fairy',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-546', eggGroup: ['Grass', 'Fairy'],
@@ -1041,8 +1041,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Hurricane', 'Cotton Guard'],
     ],
-  },
-  'potw-548': {
+  }),
+  'potw-548': ensurePkmn({
     species: 'Petilil', type1: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-548', eggGroup: ['Grass'], levelTo: 'potw-549',
@@ -1059,8 +1059,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Nature Power', 'Stun Spore']
     ],
-  },
-  'potw-549': {
+  }),
+  'potw-549': ensurePkmn({
     species: 'Lilligant', type1: 'Grass',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-548', eggGroup: ['Grass'],
@@ -1078,8 +1078,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Petal Blizzard', 'Nature Power', 'Quiver Dance']
     ],
-  },
-  'potw-550': {
+  }),
+  'potw-550': ensurePkmn({
     species: 'Basculin', type1: 'Water',
     syncableForms: ['redstripe', 'bluestripe'],
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
@@ -1097,8 +1097,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Final Gambit', /* Taunt */],
     ],
-  },
-  'potw-551': {
+  }),
+  'potw-551': ensurePkmn({
     species: 'Sandile', type1: 'Ground', type2: 'Dark',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-551', eggGroup: ['Field'],
@@ -1116,8 +1116,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Thrash', 'Embargo'],
     ],
-  },
-  'potw-552': {
+  }),
+  'potw-552': ensurePkmn({
     species: 'Krokorok', type1: 'Ground', type2: 'Dark',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-551', eggGroup: ['Field'],
@@ -1135,8 +1135,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Thrash', 'Embargo'],
     ],
-  },
-  'potw-553': {
+  }),
+  'potw-553': ensurePkmn({
     species: 'Krookodile', type1: 'Ground', type2: 'Dark',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-551', eggGroup: ['Field'],
@@ -1154,8 +1154,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Outrage', 'Embargo'],
     ],
-  },
-  'potw-554': {
+  }),
+  'potw-554': ensurePkmn({
     species: 'Darumaka', type1: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-554', eggGroup: ['Field'],
@@ -1173,8 +1173,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Uproar', 'Work Up'],
     ],
-  },
-  'potw-555': {
+  }),
+  'potw-555': ensurePkmn({
     species: 'Darmanitan', type1: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-554', eggGroup: ['Field'],
@@ -1193,8 +1193,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Hammer Arm', 'Work Up'],
     ],
-  },
-  'potw-555-zen': {
+  }),
+  'potw-555-zen': ensurePkmn({
     species: 'Darmanitan', type1: 'Fire', type2: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-554', eggGroup: ['Field'],
@@ -1213,8 +1213,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Focus Blast', 'Work Up'],
     ],
-  },
-  'potw-556': {
+  }),
+  'potw-556': ensurePkmn({
     species: 'Maractus', type1: 'Grass',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-556', eggGroup: ['Grass'],
@@ -1231,8 +1231,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Petal Dance', 'Acupressure', 'Cotton Guard']
     ],
-  },
-  'potw-557': {
+  }),
+  'potw-557': ensurePkmn({
     species: 'Dwebble', type1: 'Bug', type2: 'Rock',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-557', eggGroup: ['Bug', 'Mineral'],
@@ -1251,8 +1251,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Feint Attack', 'Shell Smash']
     ]
-  },
-  'potw-558': {
+  }),
+  'potw-558': ensurePkmn({
     species: 'Crustle', type1: 'Bug', type2: 'Rock',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-557', eggGroup: ['Bug', 'Mineral'],
@@ -1271,8 +1271,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Feint Attack', 'Shell Smash']
     ]
-  },
-  'potw-559': {
+  }),
+  'potw-559': ensurePkmn({
     species: 'Scraggy', type1: 'Dark', type2: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-559', eggGroup: ['Field', 'Dragon'],
@@ -1291,8 +1291,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Chip Away', 'Dragon Dance'],
     ],
-  },
-  'potw-560': {
+  }),
+  'potw-560': ensurePkmn({
     species: 'Scrafty', type1: 'Dark', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-559', eggGroup: ['Field', 'Dragon'],
@@ -1311,8 +1311,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Head Smash', 'Dragon Dance']
     ],
-  },
-  'potw-561': {
+  }),
+  'potw-561': ensurePkmn({
     species: 'Sigilyph', type1: 'Psychic', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-561', eggGroup: ['Flying'],
@@ -1331,8 +1331,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Sky Attack', 'Synchronoise', 'Shadow Ball', 'Telekinesis'],
     ],
-  },
-  'potw-562': {
+  }),
+  'potw-562': ensurePkmn({
     species: 'Yamask', type1: 'Ghost',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-562', eggGroup: ['Mineral', 'Amorphous'],
@@ -1352,8 +1352,8 @@ export const unova: PokemonData = {
       ['Dark Pulse', 'Will-O-Wisp'],
       ['Ominous Wind', 'Infestation', 'Nasty Plot'],
     ],
-  },
-  'potw-563': {
+  }),
+  'potw-563': ensurePkmn({
     species: 'Cofagrigus', type1: 'Ghost',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-562', eggGroup: ['Mineral', 'Amorphous'],
@@ -1373,8 +1373,8 @@ export const unova: PokemonData = {
       ['Dark Pulse', 'Scary Face'],
       ['Ominous Wind', 'Infestation', 'Nasty Plot'],
     ],
-  },
-  'potw-564': {
+  }),
+  'potw-564': ensurePkmn({
     species: 'Tirtouga', type1: 'Water', type2: 'Rock',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-564', eggGroup: ['Water 1', 'Water 3'],
@@ -1394,8 +1394,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Body Slam', 'Shell Smash']
     ],
-  },
-  'potw-565': {
+  }),
+  'potw-565': ensurePkmn({
     species: 'Carracosta', type1: 'Water', type2: 'Rock',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-564', eggGroup: ['Water 1', 'Water 3'],
@@ -1414,8 +1414,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Body Slam', 'Shell Smash']
     ],
-  },
-  'potw-566': {
+  }),
+  'potw-566': ensurePkmn({
     species: 'Archen', type1: 'Rock', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-566', eggGroup: ['Flying', 'Water 3'],
@@ -1435,8 +1435,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Dragon Claw', 'Scary Face'],
     ],
-  },
-  'potw-567': {
+  }),
+  'potw-567': ensurePkmn({
     species: 'Archeops', type1: 'Rock', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-566', eggGroup: ['Flying', 'Water 3'],
@@ -1455,8 +1455,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Dragon Claw', 'Scary Face'],
     ],
-  },
-  'potw-568': {
+  }),
+  'potw-568': ensurePkmn({
     species: 'Trubbish', type1: 'Poison',
     tiers: ['Traditional'], shiny: 'WILD',
     eggBase: 'potw-568', eggGroup: ['Mineral'],
@@ -1473,8 +1473,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Rock Blast', 'Amnesia'],
     ],
-  },
-  'potw-569': {
+  }),
+  'potw-569': ensurePkmn({
     species: 'Garbodor', type1: 'Poison',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-568', eggGroup: ['Mineral'],
@@ -1491,8 +1491,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Rock Blast', 'Amnesia'],
     ],
-  },
-  'potw-570': {
+  }),
+  'potw-570': ensurePkmn({
     species: 'Zorua', type1: 'Dark',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-570', eggGroup: ['Field'],
@@ -1511,8 +1511,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Incinerate', 'Imprison']
     ],
-  },
-  'potw-571': {
+  }),
+  'potw-571': ensurePkmn({
     species: 'Zoroark', type1: 'Dark',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-570', eggGroup: ['Field'],
@@ -1530,8 +1530,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Night Slash', 'Flamethrower', 'Imprison']
     ],
-  },
-  'potw-572': {
+  }),
+  'potw-572': ensurePkmn({
     species: 'Minccino', type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-572', eggGroup: ['Field'],
@@ -1550,8 +1550,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Dig', 'Tickle'],
     ],
-  },
-  'potw-573': {
+  }),
+  'potw-573': ensurePkmn({
     species: 'Cinccino', type1: 'Normal',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-572', eggGroup: ['Field'],
@@ -1570,8 +1570,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Bullet Seed', 'Rock Blast', 'Sing'],
     ],
-  },
-  'potw-574': {
+  }),
+  'potw-574': ensurePkmn({
     species: 'Gothita', type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-574', eggGroup: ['Human-Like'],
@@ -1591,8 +1591,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Dark Pulse', 'Magic Room']
     ],
-  },
-  'potw-575': {
+  }),
+  'potw-575': ensurePkmn({
     species: 'Gothorita', type1: 'Psychic',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-574', eggGroup: ['Human-Like'],
@@ -1612,8 +1612,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Psyshock', 'Dark Pulse', 'Magic Room']
     ],
-  },
-  'potw-576': {
+  }),
+  'potw-576': ensurePkmn({
     species: 'Gothitelle', type1: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-574', eggGroup: ['Human-Like'],
@@ -1632,8 +1632,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Psyshock', 'Dark Pulse', 'Magic Room']
     ],
-  },
-  'potw-577': {
+  }),
+  'potw-577': ensurePkmn({
     species: 'Solosis', type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-577', eggGroup: ['Amorphous'],
@@ -1653,8 +1653,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Energy Ball', 'Wonder Room'],
     ],
-  },
-  'potw-578': {
+  }),
+  'potw-578': ensurePkmn({
     species: 'Duosion', type1: 'Psychic',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-577', eggGroup: ['Amorphous'],
@@ -1674,8 +1674,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Energy Ball', 'Wonder Room'],
     ],
-  },
-  'potw-579': {
+  }),
+  'potw-579': ensurePkmn({
     species: 'Reuniclus', type1: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-577', eggGroup: ['Amorphous'],
@@ -1695,8 +1695,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Dizzy Punch', 'Energy Ball', 'Wonder Room'],
     ],
-  },
-  'potw-580': {
+  }),
+  'potw-580': ensurePkmn({
     species: 'Ducklett', type1: 'Water', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-580', eggGroup: ['Water 1', 'Flying'],
@@ -1714,8 +1714,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Air Slash', 'Icy Wind', 'Tailwind']
     ],
-  },
-  'potw-581': {
+  }),
+  'potw-581': ensurePkmn({
     species: 'Swanna', type1: 'Water', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-580', eggGroup: ['Water 1', 'Flying'],
@@ -1733,8 +1733,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Air Slash', 'Icy Wind', 'Tailwind']
     ],
-  },
-  'potw-582': {
+  }),
+  'potw-582': ensurePkmn({
     species: 'Vanillite', type1: 'Ice',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-582', eggGroup: ['Mineral'],
@@ -1752,8 +1752,8 @@ export const unova: PokemonData = {
       ['Mirror Shot', 'Acid Armor'],
       ['Powder Snow', 'Mirror Coat', 'Hail'],
     ],
-  },
-  'potw-583': {
+  }),
+  'potw-583': ensurePkmn({
     species: 'Vanillish', type1: 'Ice',
     tiers: [], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-582', eggGroup: ['Mineral'],
@@ -1771,8 +1771,8 @@ export const unova: PokemonData = {
       ['Mirror Shot', 'Acid Armor'],
       ['Mirror Coat', 'Hail'],
     ],
-  },
-  'potw-584': {
+  }),
+  'potw-584': ensurePkmn({
     species: 'Vanilluxe', type1: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-582', eggGroup: ['Mineral'],
@@ -1790,8 +1790,8 @@ export const unova: PokemonData = {
       ['Flash Cannon', 'Hail'],
       ['Mirror Coat', 'Hail'],
     ],
-  },
-  'potw-585': {
+  }),
+  'potw-585': ensurePkmn({
     species: 'Deerling', type1: 'Normal', type2: 'Grass',
     syncableForms: ['spring', 'summer', 'autumn', 'winter'],
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1810,8 +1810,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Nature Power', 'High Jump Kick', 'Leech Seed'],
     ],
-  },
-  'potw-586': {
+  }),
+  'potw-586': ensurePkmn({
     species: 'Sawsbuck', type1: 'Normal', type2: 'Grass',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     syncableForms: ['spring', 'summer', 'autumn', 'winter'],
@@ -1830,8 +1830,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Nature Power', 'Megahorn', 'Leech Seed'],
     ],
-  },
-  'potw-587': {
+  }),
+  'potw-587': ensurePkmn({
     species: 'Emolga', type1: 'Electric', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-587', eggGroup: ['Field'],
@@ -1848,8 +1848,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Iron Tail', 'Charge']
     ],
-  },
-  'potw-588': {
+  }),
+  'potw-588': ensurePkmn({
     species: 'Karrablast', type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-588', eggGroup: ['Bug'],
@@ -1866,8 +1866,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Drill Run', 'Quick Guard']
     ],
-  },
-  'potw-589': {
+  }),
+  'potw-589': ensurePkmn({
     species: 'Escavalier', type1: 'Bug', type2: 'Steel',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-588', eggGroup: ['Bug'],
@@ -1883,8 +1883,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Megahorn', 'Drill Run', 'Quick Guard']
     ],
-  },
-  'potw-590': {
+  }),
+  'potw-590': ensurePkmn({
     species: 'Foongus', type1: 'Grass', type2: 'Poison',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-590', eggGroup: ['Grass'],
@@ -1901,8 +1901,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Feint Attack', 'Poison Powder']
     ],
-  },
-  'potw-591': {
+  }),
+  'potw-591': ensurePkmn({
     species: 'Amoonguss', type1: 'Grass', type2: 'Poison',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-590', eggGroup: ['Grass'],
@@ -1919,8 +1919,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Feint Attack', 'Spore']
     ],
-  },
-  'potw-592': {
+  }),
+  'potw-592': ensurePkmn({
     species: 'Frillish', type1: 'Water', type2: 'Ghost', gender: ['male', 'female'],
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-592', eggGroup: ['Amorphous'],
@@ -1940,8 +1940,8 @@ export const unova: PokemonData = {
       ['Wrap', 'Acid Armor'],
       ['Giga Drain', 'Trick Room'],
     ],
-  },
-  'potw-593': {
+  }),
+  'potw-593': ensurePkmn({
     species: 'Jellicent', type1: 'Water', type2: 'Ghost',
     gender: ['male', 'female'],
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
@@ -1961,8 +1961,8 @@ export const unova: PokemonData = {
       ['Wring Out', 'Acid Armor'],
       ['Giga Drain', 'Trick Room'],
     ],
-  },
-  'potw-594': {
+  }),
+  'potw-594': ensurePkmn({
     species: 'Alomomola', type1: 'Water',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-594', eggGroup: ['Water 1', 'Water 2'],
@@ -1980,8 +1980,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Whirlpool', 'Wake-Up Slap', 'Aqua Ring'],
     ],
-  },
-  'potw-595': {
+  }),
+  'potw-595': ensurePkmn({
     species: 'Joltik', type1: 'Bug', type2: 'Electric',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-595', eggGroup: ['Bug'],
@@ -1998,8 +1998,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Electro Ball', 'Poison Sting', 'Magnet Rise'],
     ],
-  },
-  'potw-596': {
+  }),
+  'potw-596': ensurePkmn({
     species: 'Galvantula', type1: 'Bug', type2: 'Electric',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-595', eggGroup: ['Bug'],
@@ -2016,8 +2016,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Electro Ball', 'Cross Poison', 'Magnet Rise'],
     ],
-  },
-  'potw-597': {
+  }),
+  'potw-597': ensurePkmn({
     species: 'Ferroseed', type1: 'Grass', type2: 'Steel',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-597', eggGroup: ['Grass', 'Mineral'],
@@ -2035,8 +2035,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Rollout', 'Ingrain'],
     ],
-  },
-  'potw-598': {
+  }),
+  'potw-598': ensurePkmn({
     species: 'Ferrothorn', type1: 'Grass', type2: 'Steel',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-597', eggGroup: ['Grass'],
@@ -2054,8 +2054,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Rollout', 'Ingrain'],
     ],
-  },
-  'potw-599': {
+  }),
+  'potw-599': ensurePkmn({
     species: 'Klink', type1: 'Steel',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-599', eggGroup: ['Mineral'],
@@ -2070,8 +2070,8 @@ export const unova: PokemonData = {
       'Rock Polish', 'Substitute', 'Shift Gear', 'Autotomize', 'Telekinesis', 
       
     ]
-  },
-  'potw-600': {
+  }),
+  'potw-600': ensurePkmn({
     species: 'Klang', type1: 'Steel',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-599', eggGroup: ['Mineral'],
@@ -2086,8 +2086,8 @@ export const unova: PokemonData = {
       'Rock Polish', 'Substitute', 'Shift Gear', 'Autotomize', 'Telekinesis', 
       
     ]
-  },
-  'potw-601': {
+  }),
+  'potw-601': ensurePkmn({
     species: 'Klinklang', type1: 'Steel',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-599', eggGroup: ['Mineral'],
@@ -2101,8 +2101,8 @@ export const unova: PokemonData = {
       'Screech', 'Rock Polish', 'Trick Room', 'Substitute', 'Shift Gear', 
       'Autotomize', 'Telekinesis', 
     ]
-  },
-  'potw-602': {
+  }),
+  'potw-602': ensurePkmn({
     species: 'Tynamo', type1: 'Electric',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-602', eggGroup: ['Amorphous'],
@@ -2116,8 +2116,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Spark', 'Magnet Rise'],
     ],
-  },
-  'potw-603': {
+  }),
+  'potw-603': ensurePkmn({
     species: 'Eelektrik', type1: 'Electric',
     tiers: [], shiny: 'WILD',
     eggBase: 'potw-602', eggGroup: ['Amorphous'],
@@ -2134,8 +2134,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Dragon Pulse', 'Magnet Rise'],
     ],
-  },
-  'potw-604': {
+  }),
+  'potw-604': ensurePkmn({
     species: 'Eelektross', type1: 'Electric',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-602', eggGroup: ['Amorphous'],
@@ -2153,8 +2153,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Giga Drain', 'Dragon Pulse', 'Magnet Rise'],
     ],
-  },
-  'potw-605': {
+  }),
+  'potw-605': ensurePkmn({
     species: 'Elgyem', type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-605', eggGroup: ['Human-Like'],
@@ -2174,8 +2174,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Dark Pulse', 'Wonder Room'],
     ],
-  },
-  'potw-606': {
+  }),
+  'potw-606': ensurePkmn({
     species: 'Beheeyem', type1: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-605', eggGroup: ['Human-Like'],
@@ -2194,8 +2194,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Dark Pulse', 'Wonder Room'],
     ],
-  },
-  'potw-607': {
+  }),
+  'potw-607': ensurePkmn({
     species: 'Litwick', type1: 'Ghost', type2: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-607', eggGroup: ['Amorphous'],
@@ -2215,8 +2215,8 @@ export const unova: PokemonData = {
       ['Shock Wave', 'Confuse Ray'],
       ['Clear Smog', 'Will-O-Wisp'],
     ],
-  },
-  'potw-608': {
+  }),
+  'potw-608': ensurePkmn({
     species: 'Lampent', type1: 'Ghost', type2: 'Fire',
     tiers: [], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-607', eggGroup: ['Amorphous'], levelTo: 'potw-609',
@@ -2235,8 +2235,8 @@ export const unova: PokemonData = {
       ['Flame Burst', 'Shock Wave', 'Confuse Ray'],
       ['Clear Smog', 'Will-O-Wisp'],
     ],
-  },
-  'potw-609': {
+  }),
+  'potw-609': ensurePkmn({
     species: 'Chandelure', type1: 'Ghost', type2: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-607', eggGroup: ['Amorphous'],
@@ -2256,8 +2256,8 @@ export const unova: PokemonData = {
       ['Flame Burst', 'Shock Wave', 'Confuse Ray'],
       ['Clear Smog', 'Will-O-Wisp'],
     ],
-  },
-  'potw-610': {
+  }),
+  'potw-610': ensurePkmn({
     species: 'Axew', type1: 'Dragon',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'],
@@ -2275,8 +2275,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Dragon Claw', 'Slash', 'Swords Dance'],
     ],
-  },
-  'potw-611': {
+  }),
+  'potw-611': ensurePkmn({
     species: 'Fraxure', type1: 'Dragon',
     tiers: [], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'],
@@ -2295,8 +2295,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Dragon Claw', 'Slash', 'Swords Dance'],
     ],
-  },
-  'potw-612': {
+  }),
+  'potw-612': ensurePkmn({
     species: 'Haxorus', type1: 'Dragon',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-610', eggGroup: ['Monster', 'Dragon'],
@@ -2315,8 +2315,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Rock Slide', 'Iron Tail', 'Swords Dance'],
     ],
-  },
-  'potw-613': {
+  }),
+  'potw-613': ensurePkmn({
     species: 'Cubchoo', type1: 'Ice',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-613', eggGroup: ['Field'],
@@ -2335,8 +2335,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Superpower', 'Hail'],
     ],
-  },
-  'potw-614': {
+  }),
+  'potw-614': ensurePkmn({
     species: 'Beartic', type1: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-613', eggGroup: ['Field'],
@@ -2355,8 +2355,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Superpower', 'Hail'],
     ],
-  },
-  'potw-615': {
+  }),
+  'potw-615': ensurePkmn({
     species: 'Cryogonal', type1: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-615', eggGroup: ['Mineral'],
@@ -2375,8 +2375,8 @@ export const unova: PokemonData = {
       ['Ancient Power', 'Reflect'],
       ['Ice Shard', 'Night Slash', 'Sharpen'],
     ],
-  },
-  'potw-616': {
+  }),
+  'potw-616': ensurePkmn({
     species: 'Shelmet', type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-616', eggGroup: ['Bug'],
@@ -2393,8 +2393,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Mega Drain', 'Acid Armor'],
     ],
-  },
-  'potw-617': {
+  }),
+  'potw-617': ensurePkmn({
     species: 'Accelgor', type1: 'Bug',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-616', eggGroup: ['Bug'],
@@ -2411,8 +2411,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Giga Drain', 'Substitute'],
     ],
-  },
-  'potw-618': {
+  }),
+  'potw-618': ensurePkmn({
     species: 'Stunfisk', type1: 'Ground', type2: 'Electric',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-618', eggGroup: ['Water 1', 'Amorphous'],
@@ -2430,8 +2430,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Muddy Water', 'Camouflage'],
     ],
-  },
-  'potw-619': {
+  }),
+  'potw-619': ensurePkmn({
     species: 'Mienfoo', type1: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-619', eggGroup: ['Field'],
@@ -2450,8 +2450,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Fake Out', 'Wide Guard'],
     ],
-  },
-  'potw-620': {
+  }),
+  'potw-620': ensurePkmn({
     species: 'Mienshao', type1: 'Fighting',
     tiers: ['Traditional', 'Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-619', eggGroup: ['Field'],
@@ -2470,8 +2470,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Bounce', 'Wide Guard'],
     ],
-  },
-  'potw-621': {
+  }),
+  'potw-621': ensurePkmn({
     species: 'Druddigon', type1: 'Dragon',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-621', eggGroup: ['Dragon'],
@@ -2491,8 +2491,8 @@ export const unova: PokemonData = {
       ['Superpower', 'Bulk Up'],
       ['Crush Claw', 'Metal Claw', 'Hone Claws'],
     ],
-  },
-  'potw-622': {
+  }),
+  'potw-622': ensurePkmn({
     species: 'Golett', type1: 'Ground', type2: 'Ghost',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-622', eggGroup: ['Mineral'],
@@ -2512,8 +2512,8 @@ export const unova: PokemonData = {
       ['Hammer Arm', 'Iron Defense'],
       ['Phantom Force', 'Thunder Punch', 'Gravity'],
     ],
-  },
-  'potw-623': {
+  }),
+  'potw-623': ensurePkmn({
     species: 'Golurk', type1: 'Ground', type2: 'Ghost',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-622', eggGroup: ['Mineral'],
@@ -2534,8 +2534,8 @@ export const unova: PokemonData = {
       ['Hammer Arm', 'Iron Defense'],
       ['Phantom Force', 'Thunder Punch', 'Gravity'],
     ],
-  },
-  'potw-624': {
+  }),
+  'potw-624': ensurePkmn({
     species: 'Pawniard', type1: 'Dark', type2: 'Steel',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-624', eggGroup: ['Human-Like'],
@@ -2553,8 +2553,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Psycho Cut', 'Hone Claws'],
     ],
-  },
-  'potw-625': {
+  }),
+  'potw-625': ensurePkmn({
     species: 'Bisharp', type1: 'Dark', type2: 'Steel',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-624', eggGroup: ['Human-Like'],
@@ -2572,8 +2572,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Metal Burst', 'Psycho Cut', 'Swords Dance'],
     ],
-  },
-  'potw-626': {
+  }),
+  'potw-626': ensurePkmn({
     species: 'Bouffalant', type1: 'Normal',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-626', eggGroup: ['Field'],
@@ -2590,8 +2590,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Megahorn', 'Swords Dance'],
     ],
-  },
-  'potw-627': {
+  }),
+  'potw-627': ensurePkmn({
     species: 'Rufflet', type1: 'Normal', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-627', eggGroup: ['Flying'],
@@ -2609,8 +2609,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Crush Claw', 'Rock Tomb', 'Work Up'],
     ],
-  },
-  'potw-628': {
+  }),
+  'potw-628': ensurePkmn({
     species: 'Braviary', type1: 'Normal', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-627', eggGroup: ['Flying'],
@@ -2627,8 +2627,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Crush Claw', 'Superpower', 'Work Up'],
     ],
-  },
-  'potw-629': {
+  }),
+  'potw-629': ensurePkmn({
     species: 'Vullaby', type1: 'Dark', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-629', eggGroup: ['Flying'],
@@ -2646,8 +2646,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Rock Tomb', 'Embargo'],
     ],
-  },
-  'potw-630': {
+  }),
+  'potw-630': ensurePkmn({
     species: 'Mandibuzz', type1: 'Dark', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-629', eggGroup: ['Flying'],
@@ -2665,8 +2665,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Feint Attack', 'Bone Rush', 'Embargo'],
     ],
-  },
-  'potw-631': {
+  }),
+  'potw-631': ensurePkmn({
     species: 'Heatmor', type1: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-631', eggGroup: ['Field'],
@@ -2685,8 +2685,8 @@ export const unova: PokemonData = {
       ['Bug Bite', 'Amnesia'],
       ['Solar Beam', 'Sunny Day'],
     ],
-  },
-  'potw-632': {
+  }),
+  'potw-632': ensurePkmn({
     species: 'Durant', type1: 'Bug', type2: 'Steel',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-632', eggGroup: ['Bug'],
@@ -2704,8 +2704,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Stone Edge', 'Metal Sound'],
     ],
-  },
-  'potw-633': {
+  }),
+  'potw-633': ensurePkmn({
     species: 'Deino', type1: 'Dark', type2: 'Dragon',
     tiers: ['Tiny Cup'], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-633', eggGroup: ['Dragon'],
@@ -2723,8 +2723,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Body Slam', 'Work Up'],
     ],
-  },
-  'potw-634': {
+  }),
+  'potw-634': ensurePkmn({
     species: 'Zweilous', type1: 'Dark', type2: 'Dragon',
     tiers: [], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-633', eggGroup: ['Dragon'],
@@ -2742,8 +2742,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Body Slam', 'Work Up'],
     ],
-  },
-  'potw-635': {
+  }),
+  'potw-635': ensurePkmn({
     species: 'Hydreigon', type1: 'Dark', type2: 'Dragon',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-633', eggGroup: ['Dragon'],
@@ -2763,8 +2763,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Crunch', 'Hyper Voice', 'Work Up'],
     ],
-  },
-  'potw-636': {
+  }),
+  'potw-636': ensurePkmn({
     species: 'Larvesta', type1: 'Bug', type2: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     eggBase: 'potw-636', eggGroup: ['Bug'],
@@ -2781,8 +2781,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Double-Edge', 'String Shot'],
     ],
-  },
-  'potw-637': {
+  }),
+  'potw-637': ensurePkmn({
     species: 'Volcarona', type1: 'Bug', type2: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     eggBase: 'potw-636', eggGroup: ['Bug'],
@@ -2798,8 +2798,8 @@ export const unova: PokemonData = {
     novelMoves: [[],
       ['Hurricane', 'Quiver Dance'],
     ],
-  },
-  'potw-638': {
+  }),
+  'potw-638': ensurePkmn({
     species: 'Cobalion', type1: 'Steel', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `This legendary Pokémon battled against humans to protect Pokémon. Its personality is calm and composed.`,
@@ -2813,8 +2813,8 @@ export const unova: PokemonData = {
       'Rock Polish', 'Substitute', 'Hone Claws', 'Quick Guard', 'Work Up', 
       
     ]
-  },
-  'potw-639': {
+  }),
+  'potw-639': ensurePkmn({
     species: 'Terrakion', type1: 'Rock', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `This Pokémon came to the defense of Pokémon that had lost their homes in a war among humans.`,
@@ -2828,8 +2828,8 @@ export const unova: PokemonData = {
       'Quick Attack', 'Rock Polish', 'Substitute', 'Quick Guard', 'Work Up', 
       
     ]
-  },
-  'potw-640': {
+  }),
+  'potw-640': ensurePkmn({
     species: 'Virizion', type1: 'Grass', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `This Pokémon fought humans in order to protect its friends. Legends about it continue to be passed down.`,
@@ -2842,8 +2842,8 @@ export const unova: PokemonData = {
       'Swords Dance', 'Reflect', 'Light Screen', 'Safeguard', 'Quick Attack', 
       'Substitute', 'Quick Guard', 'Work Up', 
     ]
-  },
-  'potw-641': {
+  }),
+  'potw-641': ensurePkmn({
     species: 'Tornadus', type1: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
@@ -2857,8 +2857,8 @@ export const unova: PokemonData = {
       'Knock Off', 'Embargo', 'Tailwind', 'Attract', 'Substitute', 
       
     ]
-  },
-  'potw-641-incarnate': {
+  }),
+  'potw-641-incarnate': ensurePkmn({
     species: 'Tornadus', type1: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
@@ -2872,8 +2872,8 @@ export const unova: PokemonData = {
       'Knock Off', 'Embargo', 'Tailwind', 'Attract', 'Substitute', 
       
     ]
-  },
-  'potw-641-therian': {
+  }),
+  'potw-641-therian': ensurePkmn({
     species: 'Tornadus', type1: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
@@ -2887,8 +2887,8 @@ export const unova: PokemonData = {
       'Knock Off', 'Embargo', 'Tailwind', 'Attract', 'Substitute', 
       
     ]
-  },
-  'potw-642': {
+  }),
+  'potw-642': ensurePkmn({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
@@ -2902,8 +2902,8 @@ export const unova: PokemonData = {
       'Bulk Up', 'Agility', 'Defog', 'Rain Dance', 'Knock Off', 
       'Nasty Plot', 'Embargo', 'Attract', 'Substitute', 
     ]
-  },
-  'potw-642-incarnate': {
+  }),
+  'potw-642-incarnate': ensurePkmn({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
@@ -2917,8 +2917,8 @@ export const unova: PokemonData = {
       'Bulk Up', 'Agility', 'Defog', 'Rain Dance', 'Knock Off', 
       'Nasty Plot', 'Embargo', 'Attract', 'Substitute', 
     ]
-  },
-  'potw-642-therian': {
+  }),
+  'potw-642-therian': ensurePkmn({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
@@ -2932,8 +2932,8 @@ export const unova: PokemonData = {
       'Bulk Up', 'Agility', 'Defog', 'Rain Dance', 'Knock Off', 
       'Nasty Plot', 'Embargo', 'Attract', 'Substitute', 
     ]
-  },
-  'potw-643': {
+  }),
+  'potw-643': ensurePkmn({
     species: 'Reshiram', type1: 'Dragon', type2: 'Fire',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `This Pokémon appears in legends. It sends flames into the air from its tail, burning up everything around it.`,
@@ -2948,8 +2948,8 @@ export const unova: PokemonData = {
       'Sunny Day', 'Reflect', 'Light Screen', 'Safeguard', 'Tailwind', 
       'Substitute', 'Hone Claws', 'Imprison', 
     ]
-  },
-  'potw-644': {
+  }),
+  'potw-644': ensurePkmn({
     species: 'Zekrom', type1: 'Dragon', type2: 'Electric',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Concealing itself in lightning clouds, it flies throughout the Unova region. It creates electricity in its tail.`,
@@ -2964,8 +2964,8 @@ export const unova: PokemonData = {
       'Defog', 'Rain Dance', 'Reflect', 'Light Screen', 'Safeguard', 
       'Tailwind', 'Substitute', 'Hone Claws', 'Imprison', 
     ]
-  },
-  'potw-645': {
+  }),
+  'potw-645': ensurePkmn({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
@@ -2979,8 +2979,8 @@ export const unova: PokemonData = {
       'Defog', 'Sandstorm', 'Knock Off', 'Swords Dance', 'Rock Polish', 
       'Attract', 'Substitute', 'Imprison', 
     ]
-  },
-  'potw-645-incarnate': {
+  }),
+  'potw-645-incarnate': ensurePkmn({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
@@ -2994,8 +2994,8 @@ export const unova: PokemonData = {
       'Defog', 'Sandstorm', 'Knock Off', 'Swords Dance', 'Rock Polish', 
       'Attract', 'Substitute', 'Imprison', 
     ]
-  },
-  'potw-645-therian': {
+  }),
+  'potw-645-therian': ensurePkmn({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
@@ -3009,8 +3009,8 @@ export const unova: PokemonData = {
       'Defog', 'Sandstorm', 'Knock Off', 'Swords Dance', 'Rock Polish', 
       'Attract', 'Substitute', 'Imprison', 
     ]
-  },
-  'potw-646': {
+  }),
+  'potw-646': ensurePkmn({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
@@ -3025,8 +3025,8 @@ export const unova: PokemonData = {
       'Light Screen', 'Safeguard', 'Endeavor', 'Substitute', 'Hone Claws', 
       'Imprison', 
     ]
-  },
-  'potw-646-black': {
+  }),
+  'potw-646-black': ensurePkmn({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
@@ -3041,8 +3041,8 @@ export const unova: PokemonData = {
       'Light Screen', 'Safeguard', 'Endeavor', 'Substitute', 'Hone Claws', 
       'Imprison', 
     ]
-  },
-  'potw-646-white': {
+  }),
+  'potw-646-white': ensurePkmn({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
@@ -3057,8 +3057,8 @@ export const unova: PokemonData = {
       'Light Screen', 'Safeguard', 'Endeavor', 'Substitute', 'Hone Claws', 
       'Imprison', 
     ]
-  },
-  'potw-647': {
+  }),
+  'potw-647': ensurePkmn({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
@@ -3072,8 +3072,8 @@ export const unova: PokemonData = {
       'Reflect', 'Safeguard', 'Endeavor', 'Substitute', 'Quick Guard', 
       'Work Up', 
     ]
-  },
-  'potw-647-ordinary': {
+  }),
+  'potw-647-ordinary': ensurePkmn({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
@@ -3087,8 +3087,8 @@ export const unova: PokemonData = {
       'Reflect', 'Safeguard', 'Endeavor', 'Substitute', 'Quick Guard', 
       'Work Up', 
     ]
-  },
-  'potw-647-resolute': {
+  }),
+  'potw-647-resolute': ensurePkmn({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
@@ -3102,8 +3102,8 @@ export const unova: PokemonData = {
       'Reflect', 'Safeguard', 'Endeavor', 'Substitute', 'Quick Guard', 
       'Work Up', 
     ]
-  },
-  'potw-648': {
+  }),
+  'potw-648': ensurePkmn({
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
@@ -3119,8 +3119,8 @@ export const unova: PokemonData = {
       'Quick Attack', 'Embargo', 'Trick Room', 'Hone Claws', 'Work Up',
       'Telekinesis',
     ]
-  },
-  'potw-648-aria': {
+  }),
+  'potw-648-aria': ensurePkmn({
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
@@ -3136,8 +3136,8 @@ export const unova: PokemonData = {
       'Quick Attack', 'Embargo', 'Trick Room', 'Hone Claws', 'Work Up',
       'Telekinesis',
     ]
-  },
-  'potw-648-pirouette': {
+  }),
+  'potw-648-pirouette': ensurePkmn({
     species: 'Meloetta', type1: 'Normal', type2: 'Fighting',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
@@ -3153,8 +3153,8 @@ export const unova: PokemonData = {
       'Quick Attack', 'Embargo', 'Trick Room', 'Hone Claws', 'Work Up',
       'Telekinesis',
     ]
-  },
-  'potw-649': {
+  }),
+  'potw-649': ensurePkmn({
     species: 'Genesect', type1: 'Bug', type2: 'Steel',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
     pokedex: `Over 300 million years ago, it was feared as the strongest of hunters. It has been modified by Team Plasma.`,
@@ -3169,5 +3169,7 @@ export const unova: PokemonData = {
       'Screech', 'Quick Attack', 'Rock Polish', 'Substitute', 'Hone Claws', 
       'Telekinesis', 
     ]
-  },
+  }),
 }
+
+export const unova: {[key in keyof typeof unovaBuilder]: PokemonDoc} = unovaBuilder;

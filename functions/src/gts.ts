@@ -8,7 +8,7 @@ import * as Pkmn from './shared/pokemon'
 import { tradeEvolutionsMap, ItemBasedFunction, trainerVerify, swap } from './gts.utils';
 import { ITEMS } from './shared/items-list';
 import { ItemId, pokeball } from './shared/type-item';
-import { BadgeId } from './shared/type-pokemon';
+import { BadgeId } from './shared/pokemon/types';
 import * as P from './shared/type-pokemon'
 import { hasItem } from './users.utils';
 import * as A from './adventure-log'

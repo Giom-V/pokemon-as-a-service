@@ -9,11 +9,10 @@ import { johto } from './shared/pokemon/johto'
 import { hoenn } from './shared/pokemon/hoenn'
 import { sinnoh } from './shared/pokemon/sinnoh'
 import { unova } from './shared/pokemon/unova'
-import { PokemonData } from './shared/pokemon/types'
+import { BadgeId, PokemonDoc } from './shared/pokemon/types'
 import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT } from './shared/quests'
 import { SHINY_LIST } from './shared/shiny'
 import { ItemId } from './shared/type-item'
-import { BadgeId } from './shared/type-pokemon'
 import * as P from './shared/type-pokemon'
 
 import spacetime from 'spacetime'
@@ -29,12 +28,12 @@ function fromDatabase(gift: ItemId) {
   ]
 }
 
-function fromRegion(region: PokemonData, gift: ItemId) {
+function fromRegion(region: {[key in BadgeId]?: PokemonDoc}, gift: ItemId) {
   const ids: string[] = []
   const entries = Object.entries(region)
   entries.forEach(value => {
     const [key, pokemon] = value
-    if (pokemon.release === gift) {
+    if (pokemon!.release === gift) {
       ids.push(key)
     }
   })

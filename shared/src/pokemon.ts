@@ -1,19 +1,20 @@
 import { Badge } from "./badge2"
 import { MoveTypeMap, SupportMoves } from "./type-move-meta"
-import { BadgeId, PokemonData } from "./pokemon/types"
+import { BadgeId, PokemonDoc } from "./pokemon/types"
 import { kanto } from "./pokemon/kanto"
 import { johto } from "./pokemon/johto"
 import { hoenn } from "./pokemon/hoenn"
 import { sinnoh } from "./pokemon/sinnoh"
 import { unova } from "./pokemon/unova"
 
-export const datastore: PokemonData = {
+const datastoreBuilder = {
   ...kanto,
   ...johto,
   ...hoenn,
   ...sinnoh,
   ...unova,
 }
+export const datastore: {[key in keyof typeof datastoreBuilder]: PokemonDoc} = datastoreBuilder;
 
 export const get = (id: string) => {
   const badge = new Badge(id.trim() as BadgeId)

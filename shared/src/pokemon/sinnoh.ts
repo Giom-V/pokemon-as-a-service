@@ -1,7 +1,7 @@
-import { PokemonData } from './types'
+import { PokemonDoc, ensurePkmn } from './types'
 
-export const sinnoh: PokemonData = {
-  'potw-387': {
+const sinnohBuilder = {
+  'potw-387': ensurePkmn({
     species: 'Turtwig', type1: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `Made from soil, the shell on its back hardens when it drinks water. It lives along lakes.`,
@@ -21,8 +21,8 @@ export const sinnoh: PokemonData = {
       ['Crunch', 'Growth'],
       ['Iron Tail', 'Swords Dance'],
     ],
-  },
-  'potw-388': {
+  }),
+  'potw-388': ensurePkmn({
     species: 'Grotle', type1: 'Grass',
     release: 'greatball', shiny: 'WILD',
     pokedex: `It lives along water in forests. In the daytime, it leaves the forest to sunbathe its treed shell.`,
@@ -42,8 +42,8 @@ export const sinnoh: PokemonData = {
       ['Crunch', 'Growth'],
       ['Iron Tail', 'Swords Dance'],
     ],
-  },
-  'potw-389': {
+  }),
+  'potw-389': ensurePkmn({
     species: 'Torterra', type1: 'Grass', type2: 'Ground',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `Small Pokémon occasionally gather on its unmoving back to begin building their nests.`,
@@ -64,8 +64,8 @@ export const sinnoh: PokemonData = {
       ['Crunch', 'Growth'],
       ['Frenzy Plant', 'Iron Tail', 'Swords Dance'],
     ],
-  },
-  'potw-390': {
+  }),
+  'potw-390': ensurePkmn({
     species: 'Chimchar', type1: 'Fire',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `It agilely scales sheer cliffs to live atop craggy mountains. Its fire is put out when it sleeps.`,
@@ -87,8 +87,8 @@ export const sinnoh: PokemonData = {
       ['Thunder Punch', 'Bulk Up'],
       ['Gunk Shot', 'Fire Pledge', 'Work Up'],
     ],
-  },
-  'potw-391': {
+  }),
+  'potw-391': ensurePkmn({
     species: 'Monferno', type1: 'Fire', type2: 'Fighting',
     release: 'greatball', shiny: 'WILD',
     pokedex: `To intimidate attackers, it stretches the fire on its tail to make itself appear bigger.`,
@@ -111,8 +111,8 @@ export const sinnoh: PokemonData = {
       ['Thunder Punch', 'Bulk Up'],
       ['Gunk Shot', 'Fire Pledge','Submission', 'Work Up'],
     ],
-  },
-  'potw-392': {
+  }),
+  'potw-392': ensurePkmn({
     species: 'Infernape', type1: 'Fire', type2: 'Fighting',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `It uses a special kind of martial arts involving all its limbs. Its fire never goes out.`,
@@ -135,8 +135,8 @@ export const sinnoh: PokemonData = {
       ['Blast Burn', 'Focus Blast', 'Solar Beam', 'Calm Mind'],
       ['Gunk Shot', 'Fire Pledge','Submission', 'Work Up'],
     ],
-  },
-  'potw-393': {
+  }),
+  'potw-393': ensurePkmn({
     species: 'Piplup', type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'WILD',
     pokedex: `Because it is very proud, it hates accepting food from people. Its thick down guards it from cold.`,
@@ -157,8 +157,8 @@ export const sinnoh: PokemonData = {
       ['Peck', 'Mist'],
       ['Icy Wind', 'Feather Dance'],
     ],
-  },
-  'potw-394': {
+  }),
+  'potw-394': ensurePkmn({
     species: 'Prinplup', type1: 'Water',
     release: 'greatball', shiny: 'WILD',
     pokedex: `It lives alone, away from others. Apparently, every one of them believes it is the most important.`,
@@ -179,8 +179,8 @@ export const sinnoh: PokemonData = {
       ['Drill Peck', 'Mist'],
       ['Ice Beam', 'Feather Dance'],
     ],
-  },
-  'potw-395': {
+  }),
+  'potw-395': ensurePkmn({
     species: 'Empoleon', type1: 'Water', type2: 'Steel',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     pokedex: `The three horns that extend from its beak attest to its power. The leader has the biggest horns.`,
@@ -202,8 +202,8 @@ export const sinnoh: PokemonData = {
       ['Drill Peck', 'Mist'],
       ['Hydro Cannon', 'Blizzard', 'Feather Dance'],
     ],
-  },
-  'potw-396': {
+  }),
+  'potw-396': ensurePkmn({
     species: 'Starly', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -223,8 +223,8 @@ export const sinnoh: PokemonData = {
       ['Steel Wing'],
       ['Astonish', 'Feather Dance'],
     ],
-  },
-  'potw-397': {
+  }),
+  'potw-397': ensurePkmn({
     species: 'Staravia', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Flying',
     shiny: 'WILD',
@@ -244,8 +244,8 @@ export const sinnoh: PokemonData = {
       ['Steel Wing'],
       ['Astonish', 'Feather Dance'],
     ],
-  },
-  'potw-398': {
+  }),
+  'potw-398': ensurePkmn({
     species: 'Staraptor', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -265,8 +265,8 @@ export const sinnoh: PokemonData = {
       ['Close Combat'],
       ['Steel Wing', 'Feather Dance'],
     ],
-  },
-  'potw-399': {
+  }),
+  'potw-399': ensurePkmn({
     species: 'Bidoof', gender: ['male', 'female'],
     type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -287,8 +287,8 @@ export const sinnoh: PokemonData = {
       ['Thunderbolt', 'Amnesia'],
       ['Fury Cutter', 'Swords Dance'],
     ]
-  },
-  'potw-400': {
+  }),
+  'potw-400': ensurePkmn({
     species: 'Bibarel', gender: ['male', 'female'],
     type1: 'Normal', type2: 'Water',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -310,8 +310,8 @@ export const sinnoh: PokemonData = {
       ['Thunderbolt', 'Amnesia'],
       ['Aqua Jet', 'Rototiller', 'Swords Dance'],
     ]
-  },
-  'potw-401': {
+  }),
+  'potw-401': ensurePkmn({
     species: 'Kricketot',
     gender: ['male', 'female'],
     type1: 'Bug',
@@ -329,8 +329,8 @@ export const sinnoh: PokemonData = {
       ['Uproar'],
       ['Struggle Bug', 'Endeavor'],
     ]
-  },
-  'potw-402': {
+  }),
+  'potw-402': ensurePkmn({
     species: 'Kricketune',
     gender: ['male', 'female'],
     type1: 'Bug',
@@ -350,8 +350,8 @@ export const sinnoh: PokemonData = {
       ['Fury Cutter', 'Aerial Ace', 'Confide'],
       ['Night Slash', 'Focus Energy'],
     ]
-  },
-  'potw-403': {
+  }),
+  'potw-403': ensurePkmn({
     species: 'Shinx',
     gender: ['male', 'female'],
     type1: 'Electric',
@@ -372,8 +372,8 @@ export const sinnoh: PokemonData = {
       ['Ice Fang', 'Eerie Impulse'],
       ['Bite', 'Scary Face'],
     ],
-  },
-  'potw-404': {
+  }),
+  'potw-404': ensurePkmn({
     species: 'Luxio',
     gender: ['male', 'female'],
     type1: 'Electric', shiny: 'WILD',
@@ -393,8 +393,8 @@ export const sinnoh: PokemonData = {
       ['Ice Fang', 'Eerie Impulse'],
       ['Crunch', 'Scary Face'],
     ],
-  },
-  'potw-405': {
+  }),
+  'potw-405': ensurePkmn({
     species: 'Luxray',
     gender: ['male', 'female'],
     type1: 'Electric',
@@ -414,8 +414,8 @@ export const sinnoh: PokemonData = {
       ['Ice Fang', 'Eerie Impulse'],
       ['Wild Charge', 'Crunch', 'Scary Face'],
     ],
-  },
-  'potw-406': {
+  }),
+  'potw-406': ensurePkmn({
     species: 'Budew',
     type1: 'Grass', type2: 'Poison',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -434,8 +434,8 @@ export const sinnoh: PokemonData = {
       ['Shadow Ball'],
       ['Grass Whistle'],
     ],
-  },
-  'potw-407': {
+  }),
+  'potw-407': ensurePkmn({
     species: 'Roserade',
     type1: 'Grass', type2: 'Poison',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -455,8 +455,8 @@ export const sinnoh: PokemonData = {
       ['Shadow Ball'],
       ['Dazzling Gleam', 'Grass Whistle'],
     ],
-  },
-  'potw-408': {
+  }),
+  'potw-408': ensurePkmn({
     species: 'Cranidos',
     type1: 'Rock',
     release: 'greatball', tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -479,8 +479,8 @@ export const sinnoh: PokemonData = {
       ['Hammer Arm', 'Endeavor'],
       ['Iron Head', 'Focus Energy'],
     ],
-  },
-  'potw-409': {
+  }),
+  'potw-409': ensurePkmn({
     species: 'Rampardos',
     type1: 'Rock',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -503,8 +503,8 @@ export const sinnoh: PokemonData = {
       ['Hammer Arm', 'Endeavor'],
       ['Iron Head', 'Focus Energy'],
     ],
-  },
-  'potw-410': {
+  }),
+  'potw-410': ensurePkmn({
     species: 'Shieldon',
     type1: 'Rock', type2: 'Steel',
     release: 'greatball', tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -527,8 +527,8 @@ export const sinnoh: PokemonData = {
       ['Mud-Slap', 'Sandstorm'],
       ['Outrage', 'Magnet Rise'],
     ],
-  },
-  'potw-411': {
+  }),
+  'potw-411': ensurePkmn({
     species: 'Bastiodon',
     type1: 'Rock', type2: 'Steel',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -550,8 +550,8 @@ export const sinnoh: PokemonData = {
       ['Earthquake', 'Sandstorm'],
       ['Outrage', 'Magnet Rise'],
     ],
-  },
-  'potw-412': {
+  }),
+  'potw-412': ensurePkmn({
     species: 'Burmy', gender: ['male', 'female'], // For compat
     syncableForms: ['plant', 'trash', 'sandy'],
     type1: 'Bug',
@@ -569,8 +569,8 @@ export const sinnoh: PokemonData = {
       ['Electroweb'],
       ['String Shot'],
     ],
-  },
-  'potw-412-plant-female': {
+  }),
+  'potw-412-plant-female': ensurePkmn({
     species: 'Burmy',
     type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -587,8 +587,8 @@ export const sinnoh: PokemonData = {
       ['Electroweb'],
       ['String Shot'],
     ],
-  },
-  'potw-412-sandy-female': {
+  }),
+  'potw-412-sandy-female': ensurePkmn({
     species: 'Burmy',
     type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -605,8 +605,8 @@ export const sinnoh: PokemonData = {
       ['Electroweb'],
       ['String Shot'],
     ],
-  },
-  'potw-412-trash-female': {
+  }),
+  'potw-412-trash-female': ensurePkmn({
     species: 'Burmy',
     type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -623,8 +623,8 @@ export const sinnoh: PokemonData = {
       ['Electroweb'],
       ['String Shot'],
     ],
-  },
-  'potw-412-male': {
+  }),
+  'potw-412-male': ensurePkmn({
     species: 'Burmy',
     type1: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -641,8 +641,8 @@ export const sinnoh: PokemonData = {
       ['Electroweb'],
       ['String Shot'],
     ],
-  },
-  'potw-413': {
+  }),
+  'potw-413': ensurePkmn({
     species: 'Wormadam', gender: ['female'], syncableForms: ['plant', 'trash', 'sandy'],
     type1: 'Bug', type2: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -662,8 +662,8 @@ export const sinnoh: PokemonData = {
       ['Bug Buzz', 'Psychic', 'Quiver Dance'],
       ['Electroweb', 'Growth'],
     ],
-  },
-  'potw-413-plant': {
+  }),
+  'potw-413-plant': ensurePkmn({
     species: 'Wormadam', gender: ['female'],
     type1: 'Bug', type2: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -683,8 +683,8 @@ export const sinnoh: PokemonData = {
       ['Bug Buzz', 'Psychic', 'Quiver Dance'],
       ['Electroweb', 'Growth'],
     ],
-  },
-  'potw-413-sandy': {
+  }),
+  'potw-413-sandy': ensurePkmn({
     species: 'Wormadam', gender: ['female'],
     type1: 'Bug', type2: 'Ground',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -704,8 +704,8 @@ export const sinnoh: PokemonData = {
       ['Bug Buzz', 'Psychic', 'Quiver Dance'],
       ['Shadow Ball', 'Growth'],
     ],
-  },
-  'potw-413-trash': {
+  }),
+  'potw-413-trash': ensurePkmn({
     species: 'Wormadam', gender: ['female'],
     type1: 'Bug', type2: 'Steel',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -725,8 +725,8 @@ export const sinnoh: PokemonData = {
       ['Bug Buzz', 'Psychic', 'Quiver Dance'],
       ['Gunk Shot', 'Growth'],
     ],
-  },
-  'potw-414': {
+  }),
+  'potw-414': ensurePkmn({
     species: 'Mothim', gender: ['male'],
     type1: 'Bug', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -745,8 +745,8 @@ export const sinnoh: PokemonData = {
       ['Psychic', 'Quiver Dance'],
       ['Energy Ball', 'Poison Powder']
     ],
-  },
-  'potw-415': {
+  }),
+  'potw-415': ensurePkmn({
     species: 'Combee',
     gender: ['male', 'male', 'male', 'male', 'male', 'male', 'male', 'female'],
     type1: 'Bug', type2: 'Flying',
@@ -763,8 +763,8 @@ export const sinnoh: PokemonData = {
       ['Tailwind'],
       ['Ominous Wind'],
     ],
-  },
-  'potw-415-female': {
+  }),
+  'potw-415-female': ensurePkmn({
     species: 'Combee',
     type1: 'Bug', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -781,8 +781,8 @@ export const sinnoh: PokemonData = {
       ['Tailwind'],
       ['Ominous Wind'],
     ],
-  },
-  'potw-416': {
+  }),
+  'potw-416': ensurePkmn({
     species: 'Vespiquen', gender: ['female'],
     type1: 'Bug', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -801,8 +801,8 @@ export const sinnoh: PokemonData = {
       ['Defense Order', 'Heal Order'],
       ['Power Gem', 'Swagger'],
     ]
-  },
-  'potw-417': {
+  }),
+  'potw-417': ensurePkmn({
     species: 'Pachirisu', gender: ['male', 'female'],
     type1: 'Electric',
     tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -822,8 +822,8 @@ export const sinnoh: PokemonData = {
       ['Hyper Fang', 'Thunder Wave'],
       ['Iron Tail', 'Sweet Kiss']
     ],
-  },
-  'potw-418': {
+  }),
+  'potw-418': ensurePkmn({
     species: 'Buizel',
     type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -846,8 +846,8 @@ export const sinnoh: PokemonData = {
       ['Liquidation', 'Quick Attack', 'Confide'],
       ['Whirlpool', 'Ice Punch', 'Captivate'],
     ],
-  },
-  'potw-419': {
+  }),
+  'potw-419': ensurePkmn({
     species: 'Floatzel',
     type1: 'Water',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -869,8 +869,8 @@ export const sinnoh: PokemonData = {
       ['Liquidation', 'Iron Tail', 'Confide'],
       ['Whirlpool', 'Ice Punch', 'Captivate'],
     ]
-  },
-  'potw-420': {
+  }),
+  'potw-420': ensurePkmn({
     species: 'Cherubi',
     type1: 'Grass',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -890,8 +890,8 @@ export const sinnoh: PokemonData = {
       ['Rollout', 'Grass Whistle'],
       ['Nature Power', 'Sunny Day'],
     ],
-  },
-  'potw-421': {
+  }),
+  'potw-421': ensurePkmn({
     species: 'Cherrim', type1: 'Grass',
     syncableForms: ['overcast', 'sunshine'],
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -910,8 +910,8 @@ export const sinnoh: PokemonData = {
       ['Dazzling Gleam', 'Growth'],
       ['Petal Blizzard', 'Weather Ball', 'Sunny Day'],
     ],
-  },
-  'potw-422': {
+  }),
+  'potw-422': ensurePkmn({
     species: 'Shellos', forms: ['westsea', 'eastsea'], syncableForms: ['westsea', 'eastsea'],
     type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -931,8 +931,8 @@ export const sinnoh: PokemonData = {
       ['Icy Wind', 'Mud Sport'],
       ['Body Slam', 'Rain Dance'],
     ],
-  },
-  'potw-423': {
+  }),
+  'potw-423': ensurePkmn({
     species: 'Gastrodon', forms: ['westsea', 'eastsea'], syncableForms: ['westsea', 'eastsea'],
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
     type1: 'Water', type2: 'Ground',
@@ -954,8 +954,8 @@ export const sinnoh: PokemonData = {
       ['Body Slam', 'Rain Dance'],
       //['Muddy Water', ]
     ]
-  },
-  'potw-424': {
+  }),
+  'potw-424': ensurePkmn({
     species: 'Ambipom',
     type1: 'Normal',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -979,8 +979,8 @@ export const sinnoh: PokemonData = {
       ['Facade', 'Fury Cutter', 'Tickle'],
       ['Gunk Shot', 'Tail Slap', 'Screech'],
     ],
-  },
-  'potw-425': {
+  }),
+  'potw-425': ensurePkmn({
     species: 'Drifloon',
     type1: 'Ghost', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1002,8 +1002,8 @@ export const sinnoh: PokemonData = {
       ['Hex', 'Thunderbolt', 'Amnesia'],
       ['Psychic', 'Tailwind'],
     ],
-  },
-  'potw-426': {
+  }),
+  'potw-426': ensurePkmn({
     species: 'Drifblim',
     type1: 'Ghost', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1024,8 +1024,8 @@ export const sinnoh: PokemonData = {
       ['Hex', 'Thunderbolt', 'Amnesia'],
       ['Psychic', 'Tailwind'],
     ],
-  },
-  'potw-427': {
+  }),
+  'potw-427': ensurePkmn({
     species: 'Buneary',
     type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1048,8 +1048,8 @@ export const sinnoh: PokemonData = {
       ['Quick Attack', 'Sky Uppercut', 'Charm'],
       ['Quick Attack', 'Thunder Punch', 'Ice Punch'],
     ],
-  },
-  'potw-428': {
+  }),
+  'potw-428': ensurePkmn({
     species: 'Lopunny',
     type1: 'Normal',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1072,8 +1072,8 @@ export const sinnoh: PokemonData = {
       ['High Jump Kick', 'Bulk Up'],
       ['Thunder Punch', 'Ice Punch'],
     ],
-  },
-  'potw-429': {
+  }),
+  'potw-429': ensurePkmn({
     species: 'Mismagius',
     type1: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1096,8 +1096,8 @@ export const sinnoh: PokemonData = {
       ['Thunderbolt', 'Thunder Wave'],
       ['Power Gem', 'Lucky Chant'],
     ],
-  },
-  'potw-430': {
+  }),
+  'potw-430': ensurePkmn({
     species: 'Honchkrow',
     type1: 'Dark', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1119,8 +1119,8 @@ export const sinnoh: PokemonData = {
       ['Steel Wing', 'Haze'],
       ['Air Cutter', 'Ominous Wind', 'Embargo']
     ],
-  },
-  'potw-431': {
+  }),
+  'potw-431': ensurePkmn({
     species: 'Glameow',
     type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1142,8 +1142,8 @@ export const sinnoh: PokemonData = {
       ['Shadow Claw', 'Charm'],
       ['Dig', 'Hone Claws'],
     ],
-  },
-  'potw-432': {
+  }),
+  'potw-432': ensurePkmn({
     species: 'Purugly',
     type1: 'Normal',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1165,8 +1165,8 @@ export const sinnoh: PokemonData = {
       ['Shadow Claw', 'Charm'],
       ['Bulldoze', 'Hone Claws']
     ],
-  },
-  'potw-433': {
+  }),
+  'potw-433': ensurePkmn({
     species: 'Chingling',
     type1: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-358',
@@ -1187,8 +1187,8 @@ export const sinnoh: PokemonData = {
       ['Signal Beam'],
       ['Uproar', 'Switcheroo']
     ],
-  },
-  'potw-434': {
+  }),
+  'potw-434': ensurePkmn({
     species: 'Stunky',
     type1: 'Poison', type2: 'Dark',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1208,8 +1208,8 @@ export const sinnoh: PokemonData = {
       ['Iron Tail', 'Screech'],
       ['Dig', 'Hone Claws'],
     ],
-  },
-  'potw-435': {
+  }),
+  'potw-435': ensurePkmn({
     species: 'Skuntank',
     type1: 'Poison', type2: 'Dark',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1229,8 +1229,8 @@ export const sinnoh: PokemonData = {
       ['Flamethrower', 'Screech'],
       ['Dig', 'Hone Claws'],
     ],
-  },
-  'potw-436': {
+  }),
+  'potw-436': ensurePkmn({
     species: 'Bronzor',
     type1: 'Steel', type2: 'Psychic',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1254,8 +1254,8 @@ export const sinnoh: PokemonData = {
       ['Facade', 'Metal Sound'],
       ['Iron Head', 'Shadow Ball', 'Imprison'],
     ],
-  },
-  'potw-437': {
+  }),
+  'potw-437': ensurePkmn({
     species: 'Bronzong',
     type1: 'Steel', type2: 'Psychic',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1278,8 +1278,8 @@ export const sinnoh: PokemonData = {
       ['Facade', 'Metal Sound'],
       ['Iron Head', 'Shadow Ball', 'Imprison'],
     ],
-  },
-  'potw-438': {
+  }),
+  'potw-438': ensurePkmn({
     species: 'Bonsly',
     type1: 'Rock',
     tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-185',
@@ -1299,8 +1299,8 @@ export const sinnoh: PokemonData = {
       ['Rock Polish'],
       ['Earth Power', 'Mimic'],
     ],
-  },
-  'potw-439': {
+  }),
+  'potw-439': ensurePkmn({
     species: 'Mime Jr.',
     type1: 'Psychic', type2: 'Fairy',
     tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-122',
@@ -1323,8 +1323,8 @@ export const sinnoh: PokemonData = {
       ['Light Screen', 'Reflect'],
       ['Signal Beam', 'Magic Room'],
     ]
-  },
-  'potw-440': {
+  }),
+  'potw-440': ensurePkmn({
     species: 'Happiny',
     type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-113',
@@ -1345,8 +1345,8 @@ export const sinnoh: PokemonData = {
       ['Egg Bomb', 'Icy Wind'],
       ['Ice Punch', 'Thunder Wave'],
     ],
-  },
-  'potw-441': {
+  }),
+  'potw-441': ensurePkmn({
     species: 'Chatot',
     type1: 'Normal', type2: 'Flying',
     tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1365,8 +1365,8 @@ export const sinnoh: PokemonData = {
       ['Synchronoise', 'Feather Dance'],
       ['Steel Wing', 'Defog'],
     ],
-  },
-  'potw-442': {
+  }),
+  'potw-442': ensurePkmn({
     species: 'Spiritomb',
     type1: 'Ghost', type2: 'Dark',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1387,8 +1387,8 @@ export const sinnoh: PokemonData = {
       ['Water Pulse', 'Switcheroo'],
       ['Snarl', 'Silver Wind', 'Imprison'],
     ],
-  },
-  'potw-443': {
+  }),
+  'potw-443': ensurePkmn({
     species: 'Gible', gender: ['male', 'female'],
     type1: 'Dragon', type2: 'Ground',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1410,8 +1410,8 @@ export const sinnoh: PokemonData = {
       ['Dragon Claw', 'Rock Tomb', 'Sandstorm'],
       ['Aerial Ace', 'Scary Face'],
     ],
-  },
-  'potw-444': {
+  }),
+  'potw-444': ensurePkmn({
     species: 'Gabite', gender: ['male', 'female'],
     type1: 'Dragon', type2: 'Ground',
     release: 'greatball', shiny: 'WILD',
@@ -1433,8 +1433,8 @@ export const sinnoh: PokemonData = {
       ['Dragon Claw', 'Rock Slide', 'Sandstorm'],
       ['Dual Chop', 'Aerial Ace', 'Scary Face'],
     ],
-  },
-  'potw-445': {
+  }),
+  'potw-445': ensurePkmn({
     species: 'Garchomp', gender: ['male', 'female'],
     type1: 'Dragon', type2: 'Ground',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'],
@@ -1456,8 +1456,8 @@ export const sinnoh: PokemonData = {
       ['Draco Meteor', 'Stone Edge', 'Sandstorm'],
       ['Iron Head', 'Swords Dance'],
     ],
-  },
-  'potw-446': {
+  }),
+  'potw-446': ensurePkmn({
     species: 'Munchlax',
     type1: 'Normal',
     tiers: ['Tiny Cup'], shiny: 'WILD', levelTo: 'potw-143',
@@ -1482,8 +1482,8 @@ export const sinnoh: PokemonData = {
       ['Outrage', 'Skull Bash', 'Yawn'],
       // Hold Back, Happy Hour
     ],
-  },
-  'potw-447': {
+  }),
+  'potw-447': ensurePkmn({
     species: 'Riolu',
     type1: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1506,8 +1506,8 @@ export const sinnoh: PokemonData = {
       ['Thunder Punch', 'Swords Dance'],
       ['Vacuum Wave', 'Quick Attack', 'Metal Sound'],
     ],
-  },
-  'potw-448': {
+  }),
+  'potw-448': ensurePkmn({
     species: 'Lucario',
     type1: 'Fighting', type2: 'Steel',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1531,8 +1531,8 @@ export const sinnoh: PokemonData = {
       ['Close Combat', 'Metal Claw', 'Thunder Punch', 'Swords Dance'],
       ['Vacuum Wave', 'Extreme Speed', 'Metal Sound'],
     ],
-  },
-  'potw-449': {
+  }),
+  'potw-449': ensurePkmn({
     species: 'Hippopotas', gender: ['female', 'male'],
     type1: 'Ground',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1552,8 +1552,8 @@ export const sinnoh: PokemonData = {
       ['Thunder Fang', 'Sandstorm'],
       ['Ice Fang', 'Yawn'],
     ],
-  },
-  'potw-450': {
+  }),
+  'potw-450': ensurePkmn({
     species: 'Hippowdon', gender: ['female', 'male'],
     type1: 'Ground',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1572,8 +1572,8 @@ export const sinnoh: PokemonData = {
       ['Thunder Fang', 'Sandstorm'],
       ['Ice Fang', 'Yawn'],
     ],
-  },
-  'potw-451': {
+  }),
+  'potw-451': ensurePkmn({
     species: 'Skorupi',
     type1: 'Poison', type2: 'Bug',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1595,8 +1595,8 @@ export const sinnoh: PokemonData = {
       ['Dig', 'Acupressure'],
       ['Throat Chop', 'Pin Missile', 'Screech'],
     ],
-  },
-  'potw-452': {
+  }),
+  'potw-452': ensurePkmn({
     species: 'Drapion',
     type1: 'Poison', type2: 'Dark',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1618,8 +1618,8 @@ export const sinnoh: PokemonData = {
       ['Ice Fang', 'Acupressure'],
       ['Throat Chop', 'Pin Missile', 'Screech'],
     ],
-  },
-  'potw-453': {
+  }),
+  'potw-453': ensurePkmn({
     species: 'Croagunk', gender: ['male', 'female'],
     type1: 'Poison', type2: 'Fighting',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1643,8 +1643,8 @@ export const sinnoh: PokemonData = {
       ['Bullet Punch', 'Acupressure'],
       ['Gunk Shot', 'Mud Bomb', 'Work Up'],
     ]
-  },
-  'potw-454': {
+  }),
+  'potw-454': ensurePkmn({
     species: 'Toxicroak', gender: ['male', 'female'],
     type1: 'Poison', type2: 'Fighting',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1668,8 +1668,8 @@ export const sinnoh: PokemonData = {
       ['Gunk Shot', 'Bullet Punch', 'Acupressure'],
       ['Gunk Shot', 'Mud Bomb', 'Work Up'],
     ],
-  },
-  'potw-455': {
+  }),
+  'potw-455': ensurePkmn({
     species: 'Carnivine',
     type1: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1690,8 +1690,8 @@ export const sinnoh: PokemonData = {
       ['Seed Bomb', 'Acid Spray', 'Stun Spore'],
       // Sweet Scent
     ],
-  },
-  'potw-456': {
+  }),
+  'potw-456': ensurePkmn({
     species: 'Finneon', gender: ['male', 'female'],
     type1: 'Water',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1712,8 +1712,8 @@ export const sinnoh: PokemonData = {
       ['Silver Wind', 'Aqua Ring'],
       ['Bounce', 'Soak'],
     ],
-  },
-  'potw-457': {
+  }),
+  'potw-457': ensurePkmn({
     species: 'Lumineon', gender: ['male', 'female'],
     type1: 'Water',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1733,8 +1733,8 @@ export const sinnoh: PokemonData = {
       ['Silver Wind', 'Aqua Ring'],
       ['Bounce', 'Soak'],
     ],
-  },
-  'potw-458': {
+  }),
+  'potw-458': ensurePkmn({
     species: 'Mantyke',
     type1: 'Water', type2: 'Flying',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1756,8 +1756,8 @@ export const sinnoh: PokemonData = {
       ['Signal Beam', 'Aqua Ring'],
       ['Air Cutter', 'Slam', 'Mud Sport'],
     ],
-  },
-  'potw-459': {
+  }),
+  'potw-459': ensurePkmn({
     species: 'Snover', gender: ['female', 'male'],
     type1: 'Grass', type2: 'Ice',
     tiers: ['Tiny Cup'], shiny: 'WILD',
@@ -1778,8 +1778,8 @@ export const sinnoh: PokemonData = {
       ['Rock Tomb', 'Hail'],
       ['Ice Shard', 'Bulldoze', 'Growth'],
     ],
-  },
-  'potw-460': {
+  }),
+  'potw-460': ensurePkmn({
     species: 'Abomasnow', gender: ['female', 'male'],
     type1: 'Grass', type2: 'Ice',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1800,8 +1800,8 @@ export const sinnoh: PokemonData = {
       ['Rock Slide', 'Hail'],
       ['Ice Shard', 'Bulldoze', 'Growth'],
     ],
-  },
-  'potw-461': {
+  }),
+  'potw-461': ensurePkmn({
     species: 'Weavile',
     type1: 'Dark', type2: 'Ice',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1825,8 +1825,8 @@ export const sinnoh: PokemonData = {
       ['Metal Claw', 'Screech'],
       ['Throat Chop', 'Ice Shard', 'Fake Out']
     ],
-  },
-  'potw-462': {
+  }),
+  'potw-462': ensurePkmn({
     species: 'Magnezone',
     type1: 'Electric', type2: 'Steel',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1847,8 +1847,8 @@ export const sinnoh: PokemonData = {
       ['Zap Cannon', 'Tri Attack', 'Metal Sound'],
       ['Signal Beam', 'Iron Defense'],
     ],
-  },
-  'potw-463': {
+  }),
+  'potw-463': ensurePkmn({
     species: 'Lickilicky',
     type1: 'Normal',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1872,8 +1872,8 @@ export const sinnoh: PokemonData = {
       ['Wring Out', 'Knock Off', 'Screech'],
       ['Zen Headbutt', 'Refresh'],
     ],
-  },
-  'potw-464': {
+  }),
+  'potw-464': ensurePkmn({
     species: 'Rhyperior',
     type1: 'Rock', type2: 'Ground',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1897,8 +1897,8 @@ export const sinnoh: PokemonData = {
       ['Surf', 'Sandstorm'],
       ['Iron Head', 'Swords Dance'],
     ],
-  },
-  'potw-465': {
+  }),
+  'potw-465': ensurePkmn({
     species: 'Tangrowth',
     type1: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1920,8 +1920,8 @@ export const sinnoh: PokemonData = {
       ['Power Whip', 'Shock Wave', 'Tickle'],
       ['Seed Bomb', 'Wring Out', 'Stun Spore'],
     ]
-  },
-  'potw-466': {
+  }),
+  'potw-466': ensurePkmn({
     species: 'Electivire',
     type1: 'Electric',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1943,8 +1943,8 @@ export const sinnoh: PokemonData = {
       ['Iron Tail', 'Rain Dance'],
       ['Signal Beam', 'Electro Ball', 'Magnet Rise'],
     ],
-  },
-  'potw-467': {
+  }),
+  'potw-467': ensurePkmn({
     species: 'Magmortar',
     type1: 'Fire',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1966,8 +1966,8 @@ export const sinnoh: PokemonData = {
       ['Solar Beam', 'Sunny Day'],
       ['Heat Wave', 'Focus Blast', 'Barrier'],
     ],
-  },
-  'potw-468': {
+  }),
+  'potw-468': ensurePkmn({
     species: 'Togekiss',
     type1: 'Fairy', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -1991,8 +1991,8 @@ export const sinnoh: PokemonData = {
       ['Metronome', 'Steel Wing'],
       ['Signal Beam', 'Sweet Kiss'],
     ],
-  },
-  'potw-469': {
+  }),
+  'potw-469': ensurePkmn({
     species: 'Yanmega',
     type1: 'Bug', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2013,8 +2013,8 @@ export const sinnoh: PokemonData = {
       ['Screech'],
       ['Signal Beam', 'Steel Wing'],
     ],
-  },
-  'potw-470': {
+  }),
+  'potw-470': ensurePkmn({
     species: 'Leafeon',
     type1: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2036,8 +2036,8 @@ export const sinnoh: PokemonData = {
       ['X-Scissor', 'Charm'],
       ['Seed Bomb', 'Iron Tail', 'Heal Bell']
     ]
-  },
-  'potw-471': {
+  }),
+  'potw-471': ensurePkmn({
     species: 'Glaceon',
     type1: 'Ice',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2058,8 +2058,8 @@ export const sinnoh: PokemonData = {
       ['Iron Tail', 'Charm'],
       ['Signal Beam', 'Heal Bell'],
     ],
-  },
-  'potw-472': {
+  }),
+  'potw-472': ensurePkmn({
     species: 'Gliscor',
     type1: 'Ground', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2082,8 +2082,8 @@ export const sinnoh: PokemonData = {
       ['Poison Jab', 'Swords Dance'],
       ['Throat Chop', 'Substitute'],
     ],
-  },
-  'potw-473': {
+  }),
+  'potw-473': ensurePkmn({
     species: 'Mamoswine',
     type1: 'Ice', type2: 'Ground',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2105,8 +2105,8 @@ export const sinnoh: PokemonData = {
       ['Amnesia'],
       ['Iron Head'],
     ],
-  },
-  'potw-474': {
+  }),
+  'potw-474': ensurePkmn({
     species: 'Porygon-Z',
     type1: 'Normal',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2128,8 +2128,8 @@ export const sinnoh: PokemonData = {
       ['Psyshock', 'Thunder', 'Embargo'],
       ['Signal Beam', 'Dark Pulse', 'Conversion2'],
     ],
-  },
-  'potw-475': {
+  }),
+  'potw-475': ensurePkmn({
     species: 'Gallade', gender: ['male'],
     type1: 'Psychic', type2: 'Fighting',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2154,8 +2154,8 @@ export const sinnoh: PokemonData = {
       ['Leaf Blade'],
       ['Thunder Punch', 'Charm'],
     ]
-  },
-  'potw-476': {
+  }),
+  'potw-476': ensurePkmn({
     species: 'Probopass',
     type1: 'Rock', type2: 'Steel',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2178,8 +2178,8 @@ export const sinnoh: PokemonData = {
       ['Ancient Power', 'Ice Punch', 'Sandstorm'],
       ['Earth Power', 'Gravity'],
     ],
-  },
-  'potw-477': {
+  }),
+  'potw-477': ensurePkmn({
     species: 'Dusknoir',
     type1: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2203,8 +2203,8 @@ export const sinnoh: PokemonData = {
       ['Ice Punch', 'Confuse Ray'],
       // Gravity
     ],
-  },
-  'potw-478': {
+  }),
+  'potw-478': ensurePkmn({
     species: 'Froslass', gender: ['female'],
     type1: 'Ice', type2: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2225,8 +2225,8 @@ export const sinnoh: PokemonData = {
       ['Thunderbolt'],
       ['Water Pulse', 'Hail'],
     ]
-  },
-  'potw-479': {
+  }),
+  'potw-479': ensurePkmn({
     species: 'Rotom',
     type1: 'Electric', type2: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2245,8 +2245,8 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Hex', 'Dark Pulse', 'Switcheroo'],
     ],
-  },
-  'potw-479-fan': {
+  }),
+  'potw-479-fan': ensurePkmn({
     species: 'Rotom',
     type1: 'Electric', type2: 'Flying',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2265,8 +2265,8 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Shadow Ball', 'Switcheroo'],
     ],
-  },
-  'potw-479-frost': {
+  }),
+  'potw-479-frost': ensurePkmn({
     species: 'Rotom',
     type1: 'Electric', type2: 'Ice',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2285,8 +2285,8 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Dark Pulse', 'Switcheroo'],
     ],
-  },
-  'potw-479-heat': {
+  }),
+  'potw-479-heat': ensurePkmn({
     species: 'Rotom',
     type1: 'Electric', type2: 'Fire',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2305,8 +2305,8 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Disarming Voice', 'Switcheroo'],
     ],
-  },
-  'potw-479-mow': {
+  }),
+  'potw-479-mow': ensurePkmn({
     species: 'Rotom',
     type1: 'Electric', type2: 'Grass',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2325,8 +2325,8 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Hyper Voice', 'Switcheroo'],
     ],
-  },
-  'potw-479-wash': {
+  }),
+  'potw-479-wash': ensurePkmn({
     species: 'Rotom',
     type1: 'Electric', type2: 'Water',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'WILD',
@@ -2345,8 +2345,8 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Signal Beam', 'Switcheroo'],
     ],
-  },
-  'potw-480': {
+  }),
+  'potw-480': ensurePkmn({
     species: 'Uxie',
     type1: 'Psychic',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2363,8 +2363,8 @@ export const sinnoh: PokemonData = {
       'Trick Room', 'Substitute', 'Wonder Room', 'Magic Room', 'Telekinesis', 
       'Endure', 'Imprison', 
     ]
-  },
-  'potw-481': {
+  }),
+  'potw-481': ensurePkmn({
     species: 'Mesprit',
     type1: 'Psychic',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2384,8 +2384,8 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Energy Ball', 'Charge Beam', 'Nasty Plot'],
     ],
-  },
-  'potw-482': {
+  }),
+  'potw-482': ensurePkmn({
     species: 'Azelf',
     type1: 'Psychic',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2405,8 +2405,8 @@ export const sinnoh: PokemonData = {
     novelMoves: [[],
       ['Psyshock', 'Flamethrower', 'Signal Beam', 'Nasty Plot'],
     ],
-  },
-  'potw-483': {
+  }),
+  'potw-483': ensurePkmn({
     species: 'Dialga',
     type1: 'Steel', type2: 'Dragon',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2425,8 +2425,8 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [['Iron Tail', 'Megahorn', 'Earthquake'],
     ]
-  },
-  'potw-484': {
+  }),
+  'potw-484': ensurePkmn({
     species: 'Palkia',
     type1: 'Water', type2: 'Dragon',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2446,8 +2446,8 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [['Dragon Pulse', 'Surf', 'Aura Sphere', 'Earth Power'],
     ]
-  },
-  'potw-485': {
+  }),
+  'potw-485': ensurePkmn({
     species: 'Heatran',
     type1: 'Fire', type2: 'Steel',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2462,8 +2462,8 @@ export const sinnoh: PokemonData = {
       'Swagger', 'Will-O-Wisp', 'Iron Defense', 'Sunny Day', 'Attract', 
       'Captivate', 'Substitute', 'Endure', 
     ]
-  },
-  'potw-486': {
+  }),
+  'potw-486': ensurePkmn({
     species: 'Regigigas',
     type1: 'Normal',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2479,8 +2479,8 @@ export const sinnoh: PokemonData = {
       'Rain Dance', 'Knock Off', 'Safeguard', 'Rock Polish', 'Substitute', 
       'Wide Guard', 'Endure', 
     ]
-  },
-  'potw-487': {
+  }),
+  'potw-487': ensurePkmn({
     species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2500,8 +2500,8 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [['Dragon Claw'],
     ]
-  },
-  'potw-487-altered': {
+  }),
+  'potw-487-altered': ensurePkmn({
     species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2521,8 +2521,8 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [['Dragon Claw'],
     ]
-  },
-  'potw-487-origin': {
+  }),
+  'potw-487-origin': ensurePkmn({
     species: 'Giratina',
     type1: 'Ghost', type2: 'Dragon',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2542,8 +2542,8 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [['Outrage', 'Aura Sphere', 'Thunder Wave'],
     ]
-  },
-  'potw-488': {
+  }),
+  'potw-488': ensurePkmn({
     species: 'Cresselia',
     type1: 'Psychic',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
@@ -2558,8 +2558,8 @@ export const sinnoh: PokemonData = {
       'Safeguard', 'Trick Room', 'Attract', 'Captivate', 'Substitute', 
       'Magic Room', 'Telekinesis', 'Endure', 'Mist', 
     ]
-  },
-  'potw-489': {
+  }),
+  'potw-489': ensurePkmn({
     species: 'Phione',
     type1: 'Water',
     tiers: ['Traditional'], shiny: 'SYNCABLE', release: 'greatball',
@@ -2574,8 +2574,8 @@ export const sinnoh: PokemonData = {
       'Rain Dance', 'Knock Off', 'Safeguard', 'Aqua Ring', 'Charm', 
       'Substitute', 'Endure', 
     ],
-  },
-  'potw-490': {
+  }),
+  'potw-490': ensurePkmn({
     species: 'Manaphy',
     type1: 'Water',
     release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
@@ -2593,8 +2593,8 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [['Scald', 'Ice Beam', 'Energy Ball', 'Tail Glow'],
     ]
-  },
-  'potw-491': {
+  }),
+  'potw-491': ensurePkmn({
     species: 'Darkrai',
     type1: 'Dark',
     release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
@@ -2611,8 +2611,8 @@ export const sinnoh: PokemonData = {
       'Quick Attack', 'Embargo', 'Substitute', 'Wonder Room', 'Endure', 
       
     ]
-  },
-  'potw-492': {
+  }),
+  'potw-492': ensurePkmn({
     species: 'Shaymin',
     type1: 'Grass',
     release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
@@ -2626,8 +2626,8 @@ export const sinnoh: PokemonData = {
       'Grass Whistle', 'Safeguard', 'Quick Attack', 'Tailwind', 'Endeavor', 
       'Leech Seed', 
     ],
-  },
-  'potw-492-land': {
+  }),
+  'potw-492-land': ensurePkmn({
     species: 'Shaymin',
     type1: 'Grass',
     release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
@@ -2641,8 +2641,8 @@ export const sinnoh: PokemonData = {
       'Grass Whistle', 'Safeguard', 'Quick Attack', 'Tailwind', 'Endeavor', 
       'Leech Seed', 
     ],
-  },
-  'potw-492-sky': {
+  }),
+  'potw-492-sky': ensurePkmn({
     species: 'Shaymin',
     type1: 'Grass', type2: 'Flying',
     release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
@@ -2656,8 +2656,8 @@ export const sinnoh: PokemonData = {
       'Grass Whistle', 'Safeguard', 'Quick Attack', 'Tailwind', 'Endeavor', 
       'Leech Seed', 
     ],
-  },
-  'potw-493': {
+  }),
+  'potw-493': ensurePkmn({
     species: 'Arceus',
     type1: 'Normal',
     release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
@@ -2680,5 +2680,7 @@ export const sinnoh: PokemonData = {
     ],
     novelMoves: [['Dark Pulse', 'Rock Slide', 'Thunderbolt'],
     ],
-  }
+  })
 }
+
+export const sinnoh: {[key in keyof typeof sinnohBuilder]: PokemonDoc} = sinnohBuilder;

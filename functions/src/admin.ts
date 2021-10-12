@@ -13,6 +13,7 @@ import { RuntimeOptions } from 'firebase-functions';
 import { datastore } from './shared/pokemon';
 import { Badge, MATCH_REQS, Pokemon } from './shared/badge2'
 import {PokemonForm} from './shared/pokemon/types'
+import { BadgeId } from './shared/pokemon/types';
 const bucket = admin.storage().bucket()
 const db = salamander(admin.firestore())
 
@@ -500,7 +501,7 @@ const adminRecycleLegendariesCron = {
 exports.admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendariesCron)
     .pubsub.schedule('0 0 1 */1 *').onRun(async (_) => {
 
-  const legendarySpeciesKeyMap: {[key in P.BadgeId]?: string} = {}
+  const legendarySpeciesKeyMap: {[key in BadgeId]?: string} = {}
   for (const q of LEGENDARY_ITEM_QUESTS) {
     if (q.recyclable) {
       legendarySpeciesKeyMap[q.encounter!] = q.docId

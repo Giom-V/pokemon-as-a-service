@@ -10,7 +10,7 @@ import { Inventory } from './battle/inventory'
 import { BATTLE_TIERS, Tier } from './shared/battle-tiers'
 import { BattleStadium, Users } from './db-types'
 import { Weathers } from './battle/weather'
-import { BadgeId } from './shared/type-pokemon'
+import { BadgeId } from './shared/pokemon/types';
 import { STADIUM_REWARDS } from './game-config'
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'

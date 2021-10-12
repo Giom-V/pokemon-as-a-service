@@ -1,7 +1,7 @@
-import { PokemonData, PokemonForm } from "./types";
+import { PokemonDoc, ensurePkmn, PokemonForm } from './types'
 
-export const johto: PokemonData = {
-  "potw-152": {
+const johtoBuilder = {
+  "potw-152": ensurePkmn({
     "species": "Chikorita",
     "pokedex": "A sweet aroma gently wafts from the leaf on its head. It is docile and loves to soak up the sun's rays.",
     "speed": 45,
@@ -30,8 +30,8 @@ export const johto: PokemonData = {
       ['Seed Bomb', 'Ancient Power', 'Leech Seed'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  "potw-153": {
+  }),
+  "potw-153": ensurePkmn({
     "speed": 60,
     "eggBase": "potw-152",
     "eggGroup": ["Monster", "Grass"],
@@ -60,8 +60,8 @@ export const johto: PokemonData = {
       ['Seed Bomb', 'Ancient Power', 'Leech Seed'],
     ],
     release: 'greatball',
-  },
-  "potw-154": {
+  }),
+  "potw-154": ensurePkmn({
     "spAttack": 83,
     "spDefense": 100,
     "hp": 80,
@@ -90,8 +90,8 @@ export const johto: PokemonData = {
     ],
     release: 'ultraball',
     tiers: ['Traditional'],
-  },
-  "potw-155": {
+  }),
+  "potw-155": ensurePkmn({
     "eggBase": "potw-155",
     "eggGroup": "Field",
     "spDefense": 50,
@@ -120,8 +120,8 @@ export const johto: PokemonData = {
       ['Heat Wave', 'Nature Power', 'Captivate'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  "potw-156": {
+  }),
+  "potw-156": ensurePkmn({
     "spDefense": 65,
     "spAttack": 80,
     "hp": 58,
@@ -150,8 +150,8 @@ export const johto: PokemonData = {
       ['Heat Wave', 'Nature Power', 'Captivate'],
     ],
     release: 'greatball',
-  },
-  "potw-157": {
+  }),
+  "potw-157": ensurePkmn({
     "eggBase": "potw-155",
     "eggGroup": "Field",
     "spAttack": 109,
@@ -181,8 +181,8 @@ export const johto: PokemonData = {
     ],
     release: 'ultraball',
     tiers: ['Traditional'],
-  },
-  "potw-158": {
+  }),
+  "potw-158": ensurePkmn({
     "hp": 50,
     "attack": 65,
     "levelAt": 18,
@@ -213,8 +213,8 @@ export const johto: PokemonData = {
       ['Water Pledge', 'Ice Punch', 'Dragon Dance'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  "potw-159": {
+  }),
+  "potw-159": ensurePkmn({
     "levelAt": 30,
     "defense": 80,
     "type1": "Water",
@@ -245,8 +245,8 @@ export const johto: PokemonData = {
       ['Water Pledge', 'Ice Punch', 'Dragon Dance'],
     ],
     release: 'greatball',
-  },
-  "potw-160": {
+  }),
+  "potw-160": ensurePkmn({
     "spAttack": 79,
     "spDefense": 83,
     "hp": 85,
@@ -277,8 +277,8 @@ export const johto: PokemonData = {
     ],
     release: 'ultraball',
     tiers: ['Traditional'],
-  },
-  "potw-161": {
+  }),
+  "potw-161": ensurePkmn({
     "spDefense": 45,
     "spAttack": 35,
     "hp": 35,
@@ -309,8 +309,8 @@ export const johto: PokemonData = {
       ['Ice Punch', 'Defense Curl'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  "potw-162": {
+  }),
+  "potw-162": ensurePkmn({
     "speed": 90,
     "eggBase": "potw-161",
     "eggGroup": "Field",
@@ -340,8 +340,8 @@ export const johto: PokemonData = {
       ['Ice Punch', 'Knock Off', 'Defense Curl'],
     ],
     tiers: ['Traditional'],
-  },
-  "potw-163": {
+  }),
+  "potw-163": ensurePkmn({
     "move": ["Tackle", "Peck"],
     moveTMs: [
       'Dream Eater', 'Snore', 'Steel Wing', 'Shadow Ball', 'Swift', 
@@ -371,8 +371,8 @@ export const johto: PokemonData = {
     "eggGroup": "Flying",
     "type2": "Flying",
     tiers: ['Tiny Cup'],
-  },
-  "potw-164": {
+  }),
+  "potw-164": ensurePkmn({
     "species": "Noctowl",
     "pokedex": "Its extremely soft feathers make no sound in flight. It silently sneaks up on prey without being detected.",
     "moveTMs": [
@@ -400,8 +400,8 @@ export const johto: PokemonData = {
     "defense": 50,
     "type1": "Normal",
     tiers: ['Traditional', 'Platinum Cup'],
-  },
-  "potw-165": {
+  }),
+  "potw-165": ensurePkmn({
     "pokedex": "It is timid and clusters together with others. The fluid secreted by its feet indicates its location.",
     "speed": 55,
     "eggBase": "potw-165",
@@ -432,8 +432,8 @@ export const johto: PokemonData = {
     "levelTo": "potw-166",
     "species": "Ledyba",
     tiers: ['Tiny Cup'],
-  },
-  "potw-166": {
+  }),
+  "potw-166": ensurePkmn({
     "speed": 85,
     "eggBase": "potw-165",
     "eggGroup": "Bug",
@@ -462,8 +462,8 @@ export const johto: PokemonData = {
     "species": "Ledian",
     tiers: ['Traditional'],
     "pokedex": "In the daytime when it gets warm, it curls up inside a big leaf and drifts off into a deep slumber."
-  },
-  "potw-167": {
+  }),
+  "potw-167": ensurePkmn({
     "species": "Spinarak",
     "pokedex": "If prey becomes ensnared in its nest of spun string, it waits motionlessly until it becomes dark.",
     "speed": 30,
@@ -491,8 +491,8 @@ export const johto: PokemonData = {
     "type1": "Bug",
     "levelTo": "potw-168",
     tiers: ['Tiny Cup'],
-  },
-  "potw-168": {
+  }),
+  "potw-168": ensurePkmn({
     "speed": 40,
     "eggBase": "potw-167",
     "eggGroup": "Bug",
@@ -519,8 +519,8 @@ export const johto: PokemonData = {
       ['Electroweb', 'Screech'],
     ],
     tiers: ['Traditional'],
-  },
-  "potw-169": {
+  }),
+  "potw-169": ensurePkmn({
     "move": ["Poison Fang", "Wing Attack"],
     "spAttack": 70,
     "spDefense": 80,
@@ -549,8 +549,8 @@ export const johto: PokemonData = {
     "type2": "Flying",
     release: 'greatball',
     tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
-  },
-  "potw-170": {
+  }),
+  "potw-170": ensurePkmn({
     "defense": 38,
     "type1": "Water",
     "levelTo": "potw-171",
@@ -581,8 +581,8 @@ export const johto: PokemonData = {
     "attack": 38,
     "levelAt": 27,
     tiers: ['Tiny Cup'],
-  },
-  "potw-171": {
+  }),
+  "potw-171": ensurePkmn({
     "hp": 125,
     "attack": 58,
     "defense": 58,
@@ -612,8 +612,8 @@ export const johto: PokemonData = {
     "spDefense": 76,
     release: 'greatball',
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  "potw-172": {
+  }),
+  "potw-172": ensurePkmn({
     "species": "Pichu",
     "pokedex": "It is unskilled at storing electric power. Any kind of shock causes it to discharge energy spontaneously.",
     "move": "Volt Tackle",
@@ -639,8 +639,8 @@ export const johto: PokemonData = {
     "defense": 15,
     "type1": "Electric",
     tiers: ['Tiny Cup'], levelTo: 'potw-025',
-  },
-  "potw-173": {
+  }),
+  "potw-173": ensurePkmn({
     "species": "Cleffa",
     "pokedex": "If the impact site of a meteorite is found, this Pokémon is certain to be within the immediate area.",
     "spDefense": 55,
@@ -667,8 +667,8 @@ export const johto: PokemonData = {
       ['Signal Beam', 'Cosmic Power'],
     ],
     tiers: ['Tiny Cup'], levelTo: 'potw-035',
-  },
-  "potw-174": {
+  }),
+  "potw-174": ensurePkmn({
     "type1": "Normal",
     "type2": "Fairy",
     "species": "Igglybuff",
@@ -695,8 +695,8 @@ export const johto: PokemonData = {
     "attack": 30,
     "defense": 15,
     tiers: ['Tiny Cup'], levelTo: 'potw-039',
-  },
-  "potw-175": {
+  }),
+  "potw-175": ensurePkmn({
     "attack": 20,
     "defense": 65,
     "type1": "Fairy",
@@ -723,8 +723,8 @@ export const johto: PokemonData = {
     "speed": 20,
     "hp": 35,
     tiers: ['Tiny Cup'], levelTo: 'potw-176',
-  },
-  "potw-176": {
+  }),
+  "potw-176": ensurePkmn({
     "type2": "Flying",
     "spAttack": 80,
     "spDefense": 105,
@@ -757,8 +757,8 @@ export const johto: PokemonData = {
     "eggGroup": ["Flying", "Fairy"],
     release: 'greatball',
     tiers: ['Traditional'], levelTo: 'potw-468',
-  },
-  "potw-177": {
+  }),
+  "potw-177": ensurePkmn({
     "move": ["Confusion", "Peck"],
     moveTMs: [
       'Solar Beam', 'Dream Eater', 'Snore', 'Steel Wing', 'Shadow Ball', 
@@ -789,8 +789,8 @@ export const johto: PokemonData = {
     "eggGroup": "Flying",
     "type2": "Flying",
     tiers: ['Tiny Cup'],
-  },
-  "potw-178": {
+  }),
+  "potw-178": ensurePkmn({
     "type2": "Flying",
     "move": ["Psychic", "Air Cutter"],
     "spAttack": 95,
@@ -820,8 +820,8 @@ export const johto: PokemonData = {
     "eggBase": "potw-177",
     "eggGroup": "Flying",
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  "potw-179": {
+  }),
+  "potw-179": ensurePkmn({
     "eggGroup": ["Monster", "Field"],
     "move": "Discharge",
     moveTMs: [
@@ -850,8 +850,8 @@ export const johto: PokemonData = {
     "speed": 35,
     "eggBase": "potw-179",
     tiers: ['Tiny Cup'],
-  },
-  "potw-180": {
+  }),
+  "potw-180": ensurePkmn({
     "eggGroup": ["Monster", "Field"],
     "move": "Discharge",
     moveTMs: [
@@ -881,8 +881,8 @@ export const johto: PokemonData = {
     "speed": 45,
     "eggBase": "potw-179",
     release: 'greatball',
-  },
-  "potw-181": {
+  }),
+  "potw-181": ensurePkmn({
     "defense": 85,
     "type1": "Electric",
     "species": "Ampharos",
@@ -912,8 +912,8 @@ export const johto: PokemonData = {
     "attack": 75,
     release: 'ultraball',
     tiers: ['Traditional'],
-  },
-  "potw-182": {
+  }),
+  "potw-182": ensurePkmn({
     "move": "Petal Dance",
     "spAttack": 90,
     "spDefense": 100,
@@ -941,8 +941,8 @@ export const johto: PokemonData = {
     "eggGroup": "Grass",
     release: 'greatball',
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  "potw-183": {
+  }),
+  "potw-183": ensurePkmn({
     "hp": 70,
     "attack": 20,
     "levelAt": 18,
@@ -974,8 +974,8 @@ export const johto: PokemonData = {
     "spDefense": 50,
     "spAttack": 20,
     tiers: ['Tiny Cup'],
-  },
-  "potw-184": {
+  }),
+  "potw-184": ensurePkmn({
     "pokedex": "The bubble-like pattern on its stomach helps it camouflage itself when it's in the water.",
     "speed": 50,
     "eggBase": "potw-183",
@@ -1006,8 +1006,8 @@ export const johto: PokemonData = {
     "type1": "Water",
     "species": "Azumarill",
     tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
-  },
-  "potw-185": {
+  }),
+  "potw-185": ensurePkmn({
     "species": "Sudowoodo",
     "type1": "Rock",
     "pokedex": "If a tree branch shakes when there is no wind, it's a Sudowoodo, not a tree. It hides from the rain.",
@@ -1030,8 +1030,8 @@ export const johto: PokemonData = {
     ],
     release: 'greatball',
     tiers: ['Traditional', 'Platinum Cup'],
-  },
-  "potw-186": {
+  }),
+  "potw-186": ensurePkmn({
     "eggBase": "potw-060",
     "eggGroup": "Water 1",
     "move": "Surf",
@@ -1060,8 +1060,8 @@ export const johto: PokemonData = {
     "speed": 70,
     release: 'greatball',
     tiers: ['Traditional'],
-  },
-  "potw-187": {
+  }),
+  "potw-187": ensurePkmn({
     "move": ["Bullet Seed", "Acrobatics"],
     moveTMs: [
       'Solar Beam', 'Snore', 'Double-Edge', 'Mega Drain', 'Facade', 
@@ -1090,8 +1090,8 @@ export const johto: PokemonData = {
     "eggGroup": ["Fairy", "Grass"],
     "type2": "Flying",
     tiers: ['Tiny Cup'],
-  },
-  "potw-188": {
+  }),
+  "potw-188": ensurePkmn({
     "move": ["Bullet Seed", "Acrobatics"],
     moveTMs: [
       'Solar Beam', 'Snore', 'Double-Edge', 'Mega Drain', 'Facade', 
@@ -1120,8 +1120,8 @@ export const johto: PokemonData = {
     "eggGroup": ["Fairy", "Grass"],
     "type2": "Flying",
     release: 'greatball',
-  },
-  "potw-189": {
+  }),
+  "potw-189": ensurePkmn({
     "eggGroup": ["Fairy", "Grass"],
     "type2": "Flying",
     "spAttack": 55,
@@ -1150,8 +1150,8 @@ export const johto: PokemonData = {
     "eggBase": "potw-187",
     release: 'ultraball',
     tiers: ['Traditional'],
-  },
-  "potw-190": {
+  }),
+  "potw-190": ensurePkmn({
     "speed": 85,
     "eggBase": "potw-190",
     "eggGroup": "Field",
@@ -1182,8 +1182,8 @@ export const johto: PokemonData = {
     ],
     tiers: ['Traditional'], levelTo: 'potw-424',
     "pokedex": "It uses its tail to hang on to tree branches. It uses its momentum to swing from one branch to another."
-  },
-  "potw-191": {
+  }),
+  "potw-191": ensurePkmn({
     "eggBase": "potw-191",
     "eggGroup": "Grass",
     "move": "Razor Leaf",
@@ -1209,8 +1209,8 @@ export const johto: PokemonData = {
     "pokedex": "It is very weak. Its only means of defense is to shake its leaves desperately at its attacker.",
     "speed": 30,
     tiers: ['Tiny Cup'], levelTo: 'potw-192',
-  },
-  "potw-192": {
+  }),
+  "potw-192": ensurePkmn({
     "eggGroup": "Grass",
     "spAttack": 105,
     "spDefense": 85,
@@ -1238,8 +1238,8 @@ export const johto: PokemonData = {
     "eggBase": "potw-191",
     release: 'greatball',
     tiers: ['Traditional'],
-  },
-  "potw-193": {
+  }),
+  "potw-193": ensurePkmn({
     "hp": 65,
     "attack": 65,
     "defense": 45,
@@ -1267,8 +1267,8 @@ export const johto: PokemonData = {
     "spAttack": 75,
     "spDefense": 45,
     levelTo: 'potw-469',
-  },
-  "potw-194": {
+  }),
+  "potw-194": ensurePkmn({
     "eggGroup": ["Water 1", "Field"],
     "type2": "Ground",
     "move": ["Waterfall", "Mud-Slap"],
@@ -1299,8 +1299,8 @@ export const johto: PokemonData = {
     "speed": 15,
     "eggBase": "potw-194",
     tiers: ['Tiny Cup'],
-  },
-  "potw-195": {
+  }),
+  "potw-195": ensurePkmn({
     "speed": 35,
     "eggBase": "potw-194",
     "eggGroup": ["Water 1", "Field"],
@@ -1331,8 +1331,8 @@ export const johto: PokemonData = {
     release: 'greatball',
     tiers: ['Traditional', 'Platinum Cup'],
     "pokedex": "Its body is always slimy. It often bangs its head on the river bottom as it swims but seems not to care."
-  },
-  "potw-196": {
+  }),
+  "potw-196": ensurePkmn({
     "move": "Psychic",
     "spAttack": 130,
     "spDefense": 95,
@@ -1363,8 +1363,8 @@ export const johto: PokemonData = {
     "eggGroup": "Field",
     release: 'greatball',
     tiers: ['Traditional', 'Platinum Cup'],
-  },
-  "potw-197": {
+  }),
+  "potw-197": ensurePkmn({
     "defense": 110,
     "type1": "Dark",
     "species": "Umbreon",
@@ -1394,8 +1394,8 @@ export const johto: PokemonData = {
     "attack": 65,
     release: 'greatball',
     tiers: ['Traditional', 'Platinum Cup'],
-  },
-  "potw-198": {
+  }),
+  "potw-198": ensurePkmn({
     "hp": 60,
     "attack": 85,
     "defense": 42,
@@ -1424,8 +1424,8 @@ export const johto: PokemonData = {
     "spAttack": 85,
     "spDefense": 42,
     tiers: ['Traditional'], levelTo: 'potw-430',
-  },
-  "potw-199": {
+  }),
+  "potw-199": ensurePkmn({
     "species": "Slowking",
     "pokedex": "Every time it yawns, Shellder injects more poison into it. The poison makes it more intelligent.",
     "speed": 30,
@@ -1457,8 +1457,8 @@ export const johto: PokemonData = {
     "type1": "Water",
     release: 'ultraball',
     tiers: ['Traditional'],
-  },
-  "potw-200": {
+  }),
+  "potw-200": ensurePkmn({
     "move": "Shadow Ball",
     moveTMs: [
       'Hyper Beam', 'Dream Eater', 'Snore', 'Thunderbolt', 'Psywave', 
@@ -1487,8 +1487,8 @@ export const johto: PokemonData = {
     "eggBase": "potw-200",
     "eggGroup": "Amorphous", levelTo: 'potw-429',
     tiers: ['Traditional'],
-  },
-  "potw-201": {
+  }),
+  "potw-201": ensurePkmn({
     "species": "Unown",
     "type1": "Psychic",
     "pokedex": "Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.",
@@ -1508,8 +1508,8 @@ export const johto: PokemonData = {
       '!', '%3F' as PokemonForm, '%3F-shiny' as PokemonForm],
     release: 'greatball',
     tiers: ['Traditional', 'Platinum Cup'],
-  },
-  "potw-202": {
+  }),
+  "potw-202": ensurePkmn({
     "move": "Mirror Coat",
     moveTMs: [
       'Safeguard', 'Charm', 
@@ -1531,8 +1531,8 @@ export const johto: PokemonData = {
     "eggBase": "potw-202",
     "eggGroup": "Amorphous",
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  "potw-203": {
+  }),
+  "potw-203": ensurePkmn({
     "speed": 85,
     "eggBase": "potw-203",
     "eggGroup": "Field",
@@ -1562,8 +1562,8 @@ export const johto: PokemonData = {
     "species": "Girafarig",
     tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
     "pokedex": "When it is in danger, its tail uses some sort of mysterious powers to drive away the enemy."
-  },
-  "potw-204": {
+  }),
+  "potw-204": ensurePkmn({
     "levelAt": 31,
     "defense": 90,
     "type1": "Bug",
@@ -1593,8 +1593,8 @@ export const johto: PokemonData = {
     "hp": 50,
     "attack": 65,
     tiers: ['Tiny Cup'],
-  },
-  "potw-205": {
+  }),
+  "potw-205": ensurePkmn({
     "speed": 40,
     "eggBase": "potw-204",
     "eggGroup": "Bug",
@@ -1625,8 +1625,8 @@ export const johto: PokemonData = {
     ],
     release: 'greatball',
     tiers: ['Traditional'],
-  },
-  "potw-206": {
+  }),
+  "potw-206": ensurePkmn({
     "move": "Tackle",
     moveTMs: [
       'Solar Beam', 'Dream Eater', 'Snore', 'Double-Edge', 'Dig', 
@@ -1655,8 +1655,8 @@ export const johto: PokemonData = {
     "eggBase": "potw-206",
     "eggGroup": "Field",
     tiers: ['Traditional'],
-  },
-  "potw-207": {
+  }),
+  "potw-207": ensurePkmn({
     "move": ["Earthquake", "Wing Attack"],
     moveTMs: [
       'Dream Eater', 'Snore', 'Double-Edge', 'Dig', 'Earthquake', 
@@ -1686,8 +1686,8 @@ export const johto: PokemonData = {
     "eggGroup": "Bug",
     "type2": "Flying",
     tiers: ['Traditional'], levelTo: 'potw-472',
-  },
-  "potw-208": {
+  }),
+  "potw-208": ensurePkmn({
     "type2": "Ground",
     "spAttack": 55,
     "spDefense": 65,
@@ -1718,8 +1718,8 @@ export const johto: PokemonData = {
     "eggGroup": "Mineral",
     release: 'ultraball',
     tiers: ['Traditional', 'Platinum Cup'],
-  },
-  "potw-209": {
+  }),
+  "potw-209": ensurePkmn({
     "move": "Play Rough",
     moveTMs: [
       'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
@@ -1751,8 +1751,8 @@ export const johto: PokemonData = {
     "eggBase": "potw-209",
     "eggGroup": ["Field", "Fairy"],
     tiers: ['Tiny Cup'],
-  },
-  "potw-210": {
+  }),
+  "potw-210": ensurePkmn({
     "defense": 75,
     "type1": "Fairy",
     "species": "Granbull",
@@ -1784,8 +1784,8 @@ export const johto: PokemonData = {
     "attack": 120,
     release: 'greatball',
     tiers: ['Traditional'],
-  },
-  "potw-211": {
+  }),
+  "potw-211": ensurePkmn({
     "species": "Qwilfish",
     "pokedex": "When faced with a larger opponent, it swallows as much water as it can to match the opponent's size.",
     "speed": 85,
@@ -1813,8 +1813,8 @@ export const johto: PokemonData = {
     "defense": 85,
     "type1": "Water",
     tiers: ['Traditional'],
-  },
-  "potw-212": {
+  }),
+  "potw-212": ensurePkmn({
     "type2": "Steel",
     "spAttack": 55,
     "spDefense": 80,
@@ -1844,8 +1844,8 @@ export const johto: PokemonData = {
     "eggGroup": "Bug",
     release: 'ultraball',
     tiers: ['Traditional', 'Platinum Cup'],
-  },
-  "potw-213": {
+  }),
+  "potw-213": ensurePkmn({
     "eggGroup": "Bug",
     "type2": "Rock",
     "spAttack": 10,
@@ -1875,8 +1875,8 @@ export const johto: PokemonData = {
     "speed": 5,
     "eggBase": "potw-213",
     tiers: ['Traditional'],
-  },
-  "potw-214": {
+  }),
+  "potw-214": ensurePkmn({
     "speed": 85,
     "eggBase": "potw-214",
     "eggGroup": "Bug",
@@ -1906,8 +1906,8 @@ export const johto: PokemonData = {
     "species": "Heracross",
     tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'],
     "pokedex": "With its Herculean powers, it can easily throw around an object that is 100 times its own weight."
-  },
-  "potw-215": {
+  }),
+  "potw-215": ensurePkmn({
     "move": ["Feint Attack", "Ice Punch"],
     moveTMs: [
       'Hyper Beam', 'Ice Punch', 'Dream Eater', 'Snore', 'Dig', 
@@ -1938,8 +1938,8 @@ export const johto: PokemonData = {
     "eggGroup": "Field",
     "type2": "Ice",
     tiers: ['Traditional'], levelTo: 'potw-461',
-  },
-  "potw-216": {
+  }),
+  "potw-216": ensurePkmn({
     "eggGroup": "Field",
     "spDefense": 50,
     "spAttack": 50,
@@ -1971,8 +1971,8 @@ export const johto: PokemonData = {
     "speed": 40,
     "eggBase": "potw-216",
     tiers: ['Tiny Cup'],
-  },
-  "potw-217": {
+  }),
+  "potw-217": ensurePkmn({
     "speed": 55,
     "eggBase": "potw-216",
     "eggGroup": "Field",
@@ -2004,8 +2004,8 @@ export const johto: PokemonData = {
     release: 'greatball',
     tiers: ['Traditional'],
     "pokedex": "Although it has a large body, it is quite skilled at climbing trees. It eats and sleeps in the treetops."
-  },
-  "potw-218": {
+  }),
+  "potw-218": ensurePkmn({
     "eggGroup": "Amorphous",
     "move": "Ember",
     moveTMs: [
@@ -2033,8 +2033,8 @@ export const johto: PokemonData = {
     "speed": 20,
     "eggBase": "potw-218",
     tiers: ['Tiny Cup'],
-  },
-  "potw-219": {
+  }),
+  "potw-219": ensurePkmn({
     "species": "Magcargo",
     "pokedex": "Its body is as hot as lava and is always billowing. Flames will occasionally burst from its shell.",
     "moveTMs": [
@@ -2064,8 +2064,8 @@ export const johto: PokemonData = {
     "type1": "Fire",
     release: 'greatball',
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  "potw-220": {
+  }),
+  "potw-220": ensurePkmn({
     "hp": 50,
     "attack": 50,
     "levelAt": 33,
@@ -2096,8 +2096,8 @@ export const johto: PokemonData = {
     "spDefense": 30,
     "spAttack": 30,
     tiers: ['Tiny Cup'],
-  },
-  "potw-221": {
+  }),
+  "potw-221": ensurePkmn({
     "species": "Piloswine",
     "pokedex": "Although its legs are short, its rugged hooves prevent it from slipping, even on icy ground.",
     "speed": 50,
@@ -2126,8 +2126,8 @@ export const johto: PokemonData = {
     "defense": 80,
     "type1": "Ice",
     tiers: ['Traditional'], levelTo: 'potw-473',
-  },
-  "potw-222": {
+  }),
+  "potw-222": ensurePkmn({
     "species": "Corsola",
     "pokedex": "The points on its head absorb nutrients from clear water. They cannot survive in polluted water.",
     "speed": 35,
@@ -2158,8 +2158,8 @@ export const johto: PokemonData = {
     "defense": 95,
     "type1": "Water",
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  "potw-223": {
+  }),
+  "potw-223": ensurePkmn({
     "type1": "Water",
     "levelTo": "potw-224",
     "species": "Remoraid",
@@ -2188,8 +2188,8 @@ export const johto: PokemonData = {
     "levelAt": 25,
     "defense": 35,
     tiers: ['Tiny Cup'],
-  },
-  "potw-224": {
+  }),
+  "potw-224": ensurePkmn({
     "eggBase": "potw-223",
     "eggGroup": ["Water 1", "Water 2"],
     "spAttack": 105,
@@ -2217,8 +2217,8 @@ export const johto: PokemonData = {
     ],
     "speed": 45,
     tiers: ['Traditional', 'Platinum Cup'],
-  },
-  "potw-225": {
+  }),
+  "potw-225": ensurePkmn({
     "speed": 75,
     "eggBase": "potw-225",
     "eggGroup": ["Water 1", "Field"],
@@ -2246,8 +2246,8 @@ export const johto: PokemonData = {
     "species": "Delibird",
     tiers: ['Traditional'],
     "pokedex": "It always carries its food with it, wherever it goes. If attacked, it throws its food at the opponent."
-  },
-  "potw-226": {
+  }),
+  "potw-226": ensurePkmn({
     "defense": 70,
     "type1": "Water",
     "species": "Mantine",
@@ -2277,8 +2277,8 @@ export const johto: PokemonData = {
     "hp": 85,
     "attack": 40,
     tiers: ['Traditional', 'Platinum Cup'],
-  },
-  "potw-227": {
+  }),
+  "potw-227": ensurePkmn({
     "pokedex": "The feathers that it sheds are very sharp. It is said that people once used the feathers as swords.",
     "speed": 70,
     "eggBase": "potw-227",
@@ -2307,8 +2307,8 @@ export const johto: PokemonData = {
     "type1": "Steel",
     "species": "Skarmory",
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  "potw-228": {
+  }),
+  "potw-228": ensurePkmn({
     "eggGroup": "Field",
     "type2": "Fire",
     "move": ["Snarl", "Flamethrower"],
@@ -2337,8 +2337,8 @@ export const johto: PokemonData = {
     "speed": 65,
     "eggBase": "potw-228",
     tiers: ['Tiny Cup'],
-  },
-  "potw-229": {
+  }),
+  "potw-229": ensurePkmn({
     "spAttack": 110,
     "spDefense": 80,
     "hp": 75,
@@ -2367,8 +2367,8 @@ export const johto: PokemonData = {
     "type2": "Fire",
     release: 'greatball',
     tiers: ['Traditional', 'Platinum Cup'],
-  },
-  "potw-230": {
+  }),
+  "potw-230": ensurePkmn({
     "defense": 95,
     "type1": "Water",
     "species": "Kingdra",
@@ -2397,8 +2397,8 @@ export const johto: PokemonData = {
     "attack": 95,
     release: 'ultraball',
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  "potw-231": {
+  }),
+  "potw-231": ensurePkmn({
     "move": "Bulldoze",
     moveTMs: [
       'Snore', 'Double-Edge', 'Earthquake', 'Mud-Slap', 'Rollout', 
@@ -2427,8 +2427,8 @@ export const johto: PokemonData = {
     "eggBase": "potw-231",
     "eggGroup": "Field",
     tiers: ['Tiny Cup'],
-  },
-  "potw-232": {
+  }),
+  "potw-232": ensurePkmn({
     "pokedex": "Because this Pokémon's skin is so tough, a normal attack won't even leave a scratch on it.",
     "speed": 50,
     "eggBase": "potw-231",
@@ -2456,8 +2456,8 @@ export const johto: PokemonData = {
     "type1": "Ground",
     "species": "Donphan",
     tiers: ['Traditional', 'Emerald Cup'],
-  },
-  "potw-233": {
+  }),
+  "potw-233": ensurePkmn({
     "move": "Tri Attack",
     "spAttack": 105,
     "spDefense": 95,
@@ -2486,8 +2486,8 @@ export const johto: PokemonData = {
     "eggGroup": "Mineral",
     release: 'ultraball', levelTo: 'potw-474',
     tiers: ['Traditional'],
-  },
-  "potw-234": {
+  }),
+  "potw-234": ensurePkmn({
     "eggBase": "potw-234",
     "eggGroup": "Field",
     "move": "Stomp",
@@ -2516,8 +2516,8 @@ export const johto: PokemonData = {
     "pokedex": "The round balls found on the fallen antlers can be ground into a powder that aids in sleeping.",
     "speed": 85,
     tiers: ['Traditional'],
-  },
-  "potw-235": {
+  }),
+  "potw-235": ensurePkmn({
     "hp": 55,
     "attack": 20,
     "defense": 35,
@@ -2539,8 +2539,8 @@ export const johto: PokemonData = {
     "spAttack": 20,
     "spDefense": 45,
     tiers: ['Traditional'],
-  },
-  "potw-236": {
+  }),
+  "potw-236": ensurePkmn({
     "species": "Tyrogue",
     levelTo: ['potw-106', 'potw-107', 'potw-237'],
     "pokedex": "To brush up on its fighting skills, it will challenge anyone. It has a very strong competitive spirit.",
@@ -2564,8 +2564,8 @@ export const johto: PokemonData = {
     "defense": 35,
     "type1": "Fighting",
     tiers: ['Tiny Cup'],
-  },
-  "potw-237": {
+  }),
+  "potw-237": ensurePkmn({
     "speed": 70,
     "eggBase": "potw-236",
     "eggGroup": "Human-Like",
@@ -2594,8 +2594,8 @@ export const johto: PokemonData = {
     release: 'greatball',
     tiers: ['Traditional'],
     "pokedex": "After doing a handstand to throw off the opponent's timing, it presents its fancy kick moves."
-  },
-  "potw-238": {
+  }),
+  "potw-238": ensurePkmn({
     "type2": "Psychic",
     "move": ["Powder Snow", "Confusion"],
     moveTMs: [
@@ -2624,8 +2624,8 @@ export const johto: PokemonData = {
     "pokedex": "The sensitivity of its lips develops most quickly. It uses them to try to identify unknown objects.",
     "speed": 65,
     tiers: ['Tiny Cup'],
-  },
-  "potw-239": {
+  }),
+  "potw-239": ensurePkmn({
     "spAttack": 65,
     "spDefense": 55,
     "hp": 45,
@@ -2652,8 +2652,8 @@ export const johto: PokemonData = {
       ['Signal Beam', 'Electro Ball', 'Magnet Rise'],
     ],
     tiers: ['Tiny Cup'],
-  },
-  "potw-240": {
+  }),
+  "potw-240": ensurePkmn({
     "move": "Ember",
     moveTMs: [
       'Thunder Punch', 'Fire Punch', 'Snore', 'Fire Blast', 'Dynamic Punch', 
@@ -2680,8 +2680,8 @@ export const johto: PokemonData = {
     "pokedex": "It naturally spits an 1100-degree flame. It is said when many appear, it heralds a volcanic eruption.",
     "speed": 83,
     tiers: ['Tiny Cup'],
-  },
-  "potw-241": {
+  }),
+  "potw-241": ensurePkmn({
     "defense": 105,
     "type1": "Normal",
     "species": "Miltank",
@@ -2711,8 +2711,8 @@ export const johto: PokemonData = {
     "hp": 95,
     "attack": 80,
     tiers: ['Traditional'],
-  },
-  "potw-242": {
+  }),
+  "potw-242": ensurePkmn({
     "spAttack": 75,
     "spDefense": 135,
     "hp": 255,
@@ -2745,8 +2745,8 @@ export const johto: PokemonData = {
     "eggGroup": "Fairy",
     release: 'ultraball',
     tiers: ['Traditional', 'Platinum Cup'],
-  },
-  "potw-243": {
+  }),
+  "potw-243": ensurePkmn({
     "species": "Raikou", release: 'ultraball',
     "pokedex": "This rough Pokémon stores energy in its body, then sweeps across the land, shooting off electricity.",
     "spDefense": 100,
@@ -2771,8 +2771,8 @@ export const johto: PokemonData = {
       ['Iron Head', 'Crunch', 'Rain Dance'],
     ],
     tiers: ['Traditional'],
-  },
-  "potw-244": {
+  }),
+  "potw-244": ensurePkmn({
     "attack": 115, release: 'ultraball',
     "defense": 85,
     "type1": "Fire",
@@ -2797,8 +2797,8 @@ export const johto: PokemonData = {
       ['Flare Blitz', 'Iron Head', 'Stone Edge', 'Will-O-Wisp'],
     ],
     tiers: ['Traditional'],
-  },
-  "potw-245": {
+  }),
+  "potw-245": ensurePkmn({
     "speed": 85, release: 'ultraball',
     "hp": 100,
     "attack": 75,
@@ -2824,8 +2824,8 @@ export const johto: PokemonData = {
       ['Iron Head', 'Extrasensory', 'Mist'],
     ],
     tiers: ['Traditional'],
-  },
-  "potw-246": {
+  }),
+  "potw-246": ensurePkmn({
     "eggBase": "potw-246", release: 'greatball',
     "eggGroup": "Monster",
     "type2": "Ground",
@@ -2855,8 +2855,8 @@ export const johto: PokemonData = {
     ],
     "speed": 41,
     tiers: ['Tiny Cup'],
-  },
-  "potw-247": {
+  }),
+  "potw-247": ensurePkmn({
     "species": "Pupitar", release: 'greatball',
     "pokedex": "It will not stay still, even while it's a pupa. It already has arms and legs under its solid shell.",
     "speed": 51,
@@ -2885,8 +2885,8 @@ export const johto: PokemonData = {
     "defense": 70,
     "type1": "Rock",
     "levelTo": "potw-248"
-  },
-  "potw-248": {
+  }),
+  "potw-248": ensurePkmn({
     "species": "Tyranitar", release: 'ultraball',
     "pokedex": "In just one of its mighty hands, it has the power to make the ground shake and mountains crumble.",
     "speed": 61,
@@ -2918,8 +2918,8 @@ export const johto: PokemonData = {
       ['Crunch', 'Iron Head', 'Sandstorm'],
     ],
     tiers: ['Traditional'],
-  },
-  "potw-249": {
+  }),
+  "potw-249": ensurePkmn({
     "species": "Lugia", release: 'ultraball',
     "pokedex": "It has an incredible ability to calm raging storms. It is said that Lugia appears when storms start.",
     "speed": 100,
@@ -2948,8 +2948,8 @@ export const johto: PokemonData = {
       ['Dragon Rush'] // ...
     ],
     tiers: ['Traditional'],
-  },
-  "potw-250": {
+  }),
+  "potw-250": ensurePkmn({
     "species": "Ho-Oh", release: 'ultraball',
     "pokedex": "It will reveal itself before a pure-hearted trainer by shining its bright rainbow-colored wings.",
     "speed": 90,
@@ -2976,8 +2976,8 @@ export const johto: PokemonData = {
     "defense": 90,
     "type1": "Fire",
     tiers: ['Traditional'],
-  },
-  "potw-251": {
+  }),
+  "potw-251": ensurePkmn({
     "species": "Celebi", release: 'ultraball',
     "pokedex": "Revered as a guardian of the forest, Celebi appears wherever beautiful forests exist.",
     "speed": 100,
@@ -3003,5 +3003,7 @@ export const johto: PokemonData = {
     "attack": 100,
     "defense": 100,
     tiers: ['Traditional'],
-  },
+  }),
 }
+
+export const johto: {[key in keyof typeof johtoBuilder]: PokemonDoc} = johtoBuilder;

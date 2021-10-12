@@ -3,6 +3,7 @@ import { Tier } from "../battle-tiers"
 import { CanBeShiny } from "../shiny"
 import { MoveId } from "../type-move"
 import * as P from '../type-pokemon'
+import {datastore} from '../pokemon'
 
 export type Type = 'Bug' | 'Normal' | 'Fighting' | 'Flying' | 'Fire' | 'Poison' | 'Fairy' | 'Ghost' |
     'Psychic' | 'Dark' | 'Dragon' | 'Steel' | 'Water' | 'Grass' | 'Ice' | 'Electric' |
@@ -65,8 +66,6 @@ export interface PokemonDoc {
   release?: 'pokeball' | 'greatball' | 'ultraball'
 }
 
-export type PokemonData = {[id: string]: PokemonDoc}
-
 export const pokemonForms = asLiterals(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u',
   'v', 'w', 'x', 'y', 'z', '?', '!',
@@ -98,4 +97,8 @@ export type PokemonForm = keyof {[K in (typeof pokemonForms)[number]]: string}
 // export type BadgeId = `potw-${number}` | `potw-${number}-${string}`
 // export type BadgeId = `potw-${N}${N}${N}${BadgePartVariant}${BadgePartGender}${BadgePartShiny}`
 // export type BadgeId = `potw-${N}${N}${N}${N}`
-export type BadgeId = P.BadgeId
+export type BadgeId = keyof typeof datastore;
+
+export function ensurePkmn(obj: PokemonDoc) {
+  return obj;
+}

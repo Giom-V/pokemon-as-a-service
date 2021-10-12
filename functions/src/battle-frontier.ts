@@ -10,7 +10,7 @@ import { PokemonDoc } from './shared/pokemon/types'
 import * as Pkmn from './shared/pokemon'
 import { RuntimeOptions } from 'firebase-functions';
 import * as A from './adventure-log'
-import { BadgeId } from './shared/type-pokemon';
+import { BadgeId } from './shared/pokemon/types';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue

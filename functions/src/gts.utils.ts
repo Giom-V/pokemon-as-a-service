@@ -3,15 +3,16 @@ import * as P from './shared/type-pokemon'
 import { Users } from "./db-types"
 import { ItemId } from "./shared/type-item"
 import { hasItem, awardItem } from "./users.utils"
+import { BadgeId } from './shared/pokemon/types';
 
 export type ItemBasedFunction = (item?: ItemId) => string
 
 export interface TradeEvolution {
-  badge: P.BadgeId | ItemBasedFunction,
+  badge: BadgeId | ItemBasedFunction,
   name1: string,
   name2: string | ItemBasedFunction,
   consumesItem: boolean,
-  valid: (item: ItemId, otherSpecies: P.BadgeId) => boolean
+  valid: (item: ItemId, otherSpecies: BadgeId) => boolean
 }
 
 export interface TradeEvolutionMap {
@@ -194,7 +195,7 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
 }
 
 // Abstract away trade evolution management
-export const tradeEvolution = (pkmn: P.BadgeId, item: ItemId = 'oran', other: P.BadgeId) => {
+export const tradeEvolution = (pkmn: BadgeId, item: ItemId = 'oran', other: BadgeId) => {
   const badge = new Badge(pkmn).toSimple()
   const details = tradeEvolutionsMap[badge]
   if (details && details.valid(item, other)) {
@@ -220,7 +221,7 @@ export const tradeEvolution = (pkmn: P.BadgeId, item: ItemId = 'oran', other: P.
   return undefined
 }
 
-export const trainerVerify = (user: Users.Doc, species: P.BadgeId, item?: ItemId) => {
+export const trainerVerify = (user: Users.Doc, species: BadgeId, item?: ItemId) => {
   const {currentBadges} = user
   if (!Badge.match(species, currentBadges, MATCH_EXACT).match) {
     throw new Error(`Trainer does not have exact Pokémon ${species}`)
@@ -243,7 +244,7 @@ export const trainerVerify = (user: Users.Doc, species: P.BadgeId, item?: ItemId
  * @param otherBadge Pokemon being traded with this one, used for Shelmet/Karrablast.
  * @returns An object including an ItemEntry
  */
-export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: P.BadgeId, item: ItemId | null, otherBadge: P.BadgeId | null) => {
+export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: BadgeId, item: ItemId | null, otherBadge: BadgeId | null) => {
   let html = ''
   let itemEntry: any = undefined
 

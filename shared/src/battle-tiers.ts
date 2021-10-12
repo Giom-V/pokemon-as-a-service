@@ -4,7 +4,7 @@ import {johto} from './pokemon/johto'
 import {hoenn} from './pokemon/hoenn'
 import {sinnoh} from './pokemon/sinnoh'
 import { unova } from './pokemon/unova'
-import { BadgeId, PokemonData } from './pokemon/types'
+import { BadgeId, PokemonDoc } from './pokemon/types'
 import { BLUE_ORB, RED_ORB } from './legendary-quests'
 import { ItemId } from './type-item'
 import * as Prizes from './prizes'
@@ -27,12 +27,12 @@ function fromDatabase(tier: Tier): BadgeId[] {
   ]
 }
 
-function fromRegion(region: PokemonData, tier: Tier): BadgeId[] {
+function fromRegion(region: {[key in BadgeId]?: PokemonDoc}, tier: Tier): BadgeId[] {
   const ids: BadgeId[] = []
   const entries = Object.entries(region)
   entries.forEach(value => {
     const [key, pokemon] = value
-    if (pokemon.tiers?.includes(tier)) {
+    if (pokemon!.tiers?.includes(tier)) {
       ids.push(key as BadgeId)
     }
   })

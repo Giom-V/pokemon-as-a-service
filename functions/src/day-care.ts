@@ -13,6 +13,7 @@ import { canBeShiny, generateEgg, mantykeMethod, compatibleEggGroup, daycareItem
 import {babyProduced} from './shared/breeding-club'
 import { useItem } from './shared/items-availablity';
 import { Globe } from './shared/locations-list';
+import { BadgeId } from './shared/pokemon/types';
 
 const db = admin.firestore()
 
@@ -78,7 +79,7 @@ const COOLDOWN_MS = 1000 * 60 * 60 * 1 // 1 Hour
  * @param badge Badge interface for the child
  * @deprecated Use generateEgg
  */
-export function updateEggBadge(mother: P.BadgeId, child: P.BadgeId, badge: IBadge): void {
+export function updateEggBadge(mother: BadgeId, child: BadgeId, badge: IBadge): void {
   const {forms, syncableForms} = Pkmn.get(child)!
   if (forms) {
     // For Pokémon like Shellos, their bred form is based on parent (if valid)
@@ -138,7 +139,7 @@ export async function getDayCareHistory(userId) {
 }
 
 interface DaycareParams {
-  species: P.BadgeId[]
+  species: BadgeId[]
   heldItem: ItemId | ItemId[],
   isPrivate: boolean
 }
@@ -153,7 +154,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   let {heldItem} = data
   if (typeof heldItem === 'string') heldItem = [heldItem]
 
-  let speciesId: P.BadgeId
+  let speciesId: BadgeId
   if (!species) {
     throw new functions.https.HttpsError('invalid-argument',
       `Public day care requires Pokémon, found nothing`)
@@ -216,7 +217,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   // Force cast
   let item: ItemId = heldItem[0]
 
-  let motherSpeciesId: P.BadgeId;
+  let motherSpeciesId: BadgeId;
   let motherItem: ItemId;
   if (isPrivate) {
     motherSpeciesId = species[0]
@@ -543,7 +544,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     }
     const badge = new Badge(egg.species)
 
-    const eggCanBeShiny = canBeShiny(egg.species as P.BadgeId)
+    const eggCanBeShiny = canBeShiny(egg.species as BadgeId)
     if (!specials.shiny && !motherSpecials.shiny && eggCanBeShiny.list) {
       // BREEDING CLUB SPECIAL - 3x increase to be shiny in public daycare
       if (!isPrivate && eggCanBeShiny.club) {

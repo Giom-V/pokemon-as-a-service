@@ -4,7 +4,7 @@ import {johto} from './pokemon/johto'
 import {hoenn} from './pokemon/hoenn'
 import {sinnoh} from './pokemon/sinnoh'
 import {unova} from './pokemon/unova'
-import { PokemonData } from './pokemon/types'
+import { BadgeId, PokemonDoc } from './pokemon/types'
 
 /**
  * Specifies whether a Pokemon can be shiny. If so, whether it can be found
@@ -20,12 +20,12 @@ function gen(min: number, max: number) {
   return arr
 }
 
-function fromDatabase(region: PokemonData, category: CanBeShiny) {
+function fromDatabase(region: {[key in BadgeId]?: PokemonDoc}, category: CanBeShiny) {
   const ids: string[] = []
   const entries = Object.entries(region)
   entries.forEach(value => {
     const [key, pokemon] = value
-    if (pokemon.shiny === category) {
+    if (pokemon!.shiny === category) {
       ids.push(key)
     }
   })

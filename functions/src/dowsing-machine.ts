@@ -33,6 +33,7 @@ import { Location } from './shared/locations-list'
 import { Questions } from './shared/radio-quiz'
 import { salamander, SalamanderSnapshot, SalamanderTxn } from './salamander'
 import { DowsingHiddenItem, EggDoc, Users } from './db-types'
+import { BadgeId } from './shared/pokemon/types';
 
 const db = salamander(admin.firestore())
 
@@ -186,7 +187,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
       found: 'egg',
       egg,
       html: `You found an egg! You carefully picked up the egg.<br>
-        <img src="${Sprite.egg(egg as P.BadgeId)}" title="Egg" />`
+        <img src="${Sprite.egg(egg as BadgeId)}" title="Egg" />`
     }
   })
 }
@@ -194,7 +195,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
 const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: string) => {
   // Check if the user has already gotten this Pokémon
   const userRef = db.collection('users').doc(userId)._raw
-  let pokemon = data.encounter as P.BadgeId
+  let pokemon = data.encounter as BadgeId
 
   const encounteredPokemon = Pkmn.get(pokemon)
   if (!encounteredPokemon) {

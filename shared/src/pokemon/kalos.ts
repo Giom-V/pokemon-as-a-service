@@ -1,5 +1,7 @@
-import { PokemonData } from './types'
+import { PokemonDoc } from './types'
 
-export const kalos: PokemonData = {
+const kalosBuilder = {
   
 }
+
+export const kalos: {[key in keyof typeof kalosBuilder]: PokemonDoc} = kalosBuilder;

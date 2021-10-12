@@ -96,10 +96,6 @@ const validBadges = [
     'potw-647', 'potw-648', 'potw-649', 'potw-619', 'potw-620',
   )
 
-// FIXME: Remove and switch to `pokemon/types` everywhere.
-console.log(`export type BadgeId =`)
-console.log(validBadges.map(badge => `'${badge}'`).join(' | '))
-
 validBadges.forEach(badge => {
   if (Badge.toLabel(badge)) {
     const label = Badge.toLabel(badge)

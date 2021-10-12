@@ -3,7 +3,7 @@ import * as admin from 'firebase-admin'
 import { Badge } from './shared/badge2';
 import * as Sprite from './shared/sprites';
 import {getVariantForMove, ItemUsageParams, useItem} from './shared/items-availablity'
-import { BadgeId } from './shared/type-pokemon';
+import { BadgeId } from './shared/pokemon/types';
 import * as Pkmn from './shared/pokemon'
 import { Users } from './db-types';
 import { Globe } from './shared/locations-list';
@@ -113,7 +113,7 @@ export const use_item = functions.https.onCall(async (data: UseItemRequest, cont
       target,
       item,
       items: items as Record<ItemId, number>,
-      currentBadges: currentBadges as P.BadgeId[],
+      currentBadges: currentBadges as BadgeId[],
       location: userLocation,
       hours,
     }

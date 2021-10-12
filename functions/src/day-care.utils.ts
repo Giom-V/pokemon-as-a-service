@@ -7,6 +7,7 @@ import * as Pkmn from './shared/pokemon'
 import * as P from './shared/type-pokemon'
 import { MoveId } from "./shared/type-move";
 import { ItemId } from "./shared/type-item";
+import { BadgeId } from './shared/pokemon/types';
 
 export type BreedState = 'MOTHER-LIKE' | 'FATHER-LIKE' | 'INVALID'
 
@@ -53,7 +54,7 @@ export interface ItemResponse {
   eggConsumed?: boolean,
 }
 
-export function mantykeMethod(mother: P.BadgeId, father: P.BadgeId) {
+export function mantykeMethod(mother: BadgeId, father: BadgeId) {
   if (Badge.match(P.Remoraid, [mother], MATCH_REQS).match &&
       Badge.match(P.Mantyke, [father], MATCH_REQS).match) {
     return true
@@ -61,7 +62,7 @@ export function mantykeMethod(mother: P.BadgeId, father: P.BadgeId) {
   return false
 }
 
-export function generateEgg(motherId: P.BadgeId, fatherId: P.BadgeId, breedResult: BreedState, specials: ItemResponse, motherSpecials?: ItemResponse) {
+export function generateEgg(motherId: BadgeId, fatherId: BadgeId, breedResult: BreedState, specials: ItemResponse, motherSpecials?: ItemResponse) {
   const mother = Pkmn.get(motherId)!
   const father = Pkmn.get(fatherId)!
   const babyId = (() => {
@@ -72,9 +73,9 @@ export function generateEgg(motherId: P.BadgeId, fatherId: P.BadgeId, breedResul
       return specials.speciesId
     }
     if (breedResult === 'FATHER-LIKE') {
-      return getEggBase(father.eggBase as P.BadgeId)
+      return getEggBase(father.eggBase as BadgeId)
     }
-    return getEggBase(mother.eggBase as P.BadgeId)
+    return getEggBase(mother.eggBase as BadgeId)
   })()
 
   const baby = Pkmn.get(babyId)!
@@ -107,7 +108,7 @@ export function generateEgg(motherId: P.BadgeId, fatherId: P.BadgeId, breedResul
   return babyBadge.toString()
 }
 
-export function canBeShiny(egg: P.BadgeId) {
+export function canBeShiny(egg: BadgeId) {
   const inShinyList = Badge.match(new Badge(egg).toSimple(), SHINY_LIST, MATCH_REQS)
   const inClubList = Badge.match(new Badge(egg).toSimple(), Club.babyProduced, MATCH_REQS)
   return {
@@ -116,7 +117,7 @@ export function canBeShiny(egg: P.BadgeId) {
   }
 }
 
-export function getEggBase(eggBase: P.BadgeId | P.BadgeId[]): P.BadgeId {
+export function getEggBase(eggBase: BadgeId | BadgeId[]): BadgeId {
   if (Array.isArray(eggBase)) {
     return randomItem(eggBase)
   }
@@ -167,11 +168,11 @@ const DAY_S = 60 * 60 * 24
 const WEEK_S = DAY_S * 7
 
 type ItemMap = {
-  [item in ItemId]?: (speciesId: P.BadgeId) => ItemResponse
+  [item in ItemId]?: (speciesId: BadgeId) => ItemResponse
 }
 
 const typeItemEffect = (type: Type) => {
-  return (speciesId: P.BadgeId): ItemResponse => {
+  return (speciesId: BadgeId): ItemResponse => {
     const pkmn = Pkmn.get(speciesId)!
     if (pkmn.type1 === type || pkmn.type2 === type) {
       // Should hatch in 2 days instead of a week
@@ -197,7 +198,7 @@ const typeItemEffect = (type: Type) => {
  * @param levelMultiplier Ratio to decrease multiplication chance
  */
  const expcandy = (levelMultiplier: number, stage: number) => {
-  return (speciesId: P.BadgeId): ItemResponse => {
+  return (speciesId: BadgeId): ItemResponse => {
     const pkmn = Pkmn.get(speciesId)!
     if (pkmn.levelAt) {
       return {

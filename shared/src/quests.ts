@@ -636,7 +636,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
       const badge = new Badge(id as BadgeId)
       const isUnown = badge.id === 201 // Unown
       if (isUnown) {
-        unownSet.add(badge.form)
+        unownSet.add(badge.form!)
       }
     })
     return unownSet.size

@@ -8,7 +8,7 @@ import { ReleasedDoc, Swarm, Users } from './db-types';
 import { gameConfigLoad } from './dowsing-badge';
 import { SHINY_LIST } from './shared/shiny';
 import * as Pkmn from './shared/pokemon'
-import { BadgeId } from './shared/type-pokemon';
+import { BadgeId } from './shared/pokemon/types';
 import { accomodateResearch } from './research-quests';
 import { ItemId } from './shared/type-item';
 import { getLocation } from './location';
