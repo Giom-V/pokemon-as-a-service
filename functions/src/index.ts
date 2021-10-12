@@ -55,6 +55,7 @@ exports.gts_virtual_cron = gts.gts_virtual_cron
 import * as items from './items'
 export const use_item = items.use_item
 export const move_tutor = items.move_tutor
+export const move_deleter = items.move_deleter
 
 const location = require('./location')
 exports.location_cron = location.location_cron

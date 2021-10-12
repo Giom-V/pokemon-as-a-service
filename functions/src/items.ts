@@ -246,6 +246,46 @@ export const move_tutor = functions.https.onCall(async (data: MoveTutorRequest, 
   }
 })
 
+interface MoveDeleterRequest {
+  species: BadgeId
+}
+
+export const move_deleter = functions.https.onCall(async (data: MoveDeleterRequest, context) => {
+  const {uid} = context.auth!
+  const {species} = data
+
+  const {badge} = await db.runTransaction(async (t) => {
+    const userDoc = await t.get<Users.Doc>(db.collection('users').doc(uid)._raw)
+    const user = userDoc.data()
+    if (!hasPokemon(user, species)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `User does not have Pokemon ${species}.`)
+    }
+
+    const badge = new Badge(species)
+    if (badge.variant === undefined) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You cannot remove moves from Pokemon ${species}.`)
+    }
+
+    const index = user.currentBadges.indexOf(species)
+    badge.variant = 0
+    user.currentBadges[index] = badge.toString()
+
+    t.update<Users.Doc>(userDoc.ref, {
+      currentBadges: user.currentBadges,
+    })
+
+    return {
+      badge,
+    }
+  })
+
+  return {
+    species: badge,
+  }
+})
+
 interface UseTmTrRequest {
   species: BadgeId
   item: ItemId
@@ -294,6 +334,10 @@ export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, cont
 
     const move: MoveId = item.substring(3) as MoveId
     badge.variant = getVariantForMove(species, move)
+    if (badge.variant === undefined || badge.variant < 1) {
+      throw new functions.https.HttpsError('failed-precondition',
+        `You cannot teach this move to ${species}.`)
+    }
     user.currentBadges[index] = badge.toString()
 
     t.update<Users.Doc>(userDoc.ref, {

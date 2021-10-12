@@ -146,6 +146,8 @@ class PokeMart extends PolymerElement {
 
         <collapsible-card id="card-bazaar">
           <span slot="title">Bazaar</span>
+          <paper-icon-button icon="my-icons:refresh" id="refresh" on-tap="bazaarRefresh">
+          </paper-icon-button>
           <p>The open bazaar features traveling merchants from all over.</p>
           <template is="dom-repeat" items="{{bazaarItems}}" as="cat">
             <h2>{{cat.name}}</h2>
@@ -178,6 +180,11 @@ class PokeMart extends PolymerElement {
             <strong>4 Heart Scales</strong>.
           </p>
           <paper-button raised on-tap="moveTutor">Select a Pokémon</paper-button>
+
+          <p>
+            The Move Deleter can remove moves from your Pokémon, pro bono.
+          </p>
+          <paper-button raised on-tap="moveDeleter">Select a Pokémon</paper-button>
         </collapsible-card>
 
         <pokemon-dialog id="pokemon"></pokemon-dialog>
@@ -296,10 +303,7 @@ class PokeMart extends PolymerElement {
     }];
     this.set('sellItems', sellItems);
 
-    const bazaarItems = Object.entries(BAZAAR)
-      .filter(([key, merchant]) => !merchant.isOpen(Date.now(), this.items))
-      .map(([key, merchant]) => ({...merchant, key, max: merchant.maxItems || 99}))
-    this.set('bazaarItems', bazaarItems)
+    this.bazaarRefresh()
 
     console.log(bazaarItems)
 
@@ -372,6 +376,13 @@ class PokeMart extends PolymerElement {
     })
   }
 
+  bazaarRefresh() {
+    const bazaarItems = Object.entries(BAZAAR)
+      .filter(([key, merchant]) => !merchant.isOpen(Date.now(), this.items))
+      .map(([key, merchant]) => ({...merchant, key, max: merchant.maxItems || 99}))
+    this.set('bazaarItems', bazaarItems)
+  }
+
   hoverItem(ev) {
     const el = ev.target
     const key = el.item
@@ -395,12 +406,13 @@ class PokeMart extends PolymerElement {
     const input = card.querySelector(`paper-input.${category}`)
     const img = button.querySelector('img')
     const ctx = card.querySelector(`span.${category}`)
-    let price, buying, label;
+    let price, buying, label, rate;
 
     if (exc === 'buy') {
       price = button.querySelectorAll('span')[0]
       buying = button.querySelectorAll('span')[1]
       label = button.querySelectorAll('span')[2]
+      rate = item.buy
       button.disabled = item.buy * input.value > this.items.pokeball
 
       ctx.innerHTML = `In bag: <b>Poké Balls x${this.items.pokeball.toLocaleString()}</b>
@@ -422,6 +434,7 @@ class PokeMart extends PolymerElement {
       price = button.querySelectorAll('span')[2]
       buying = button.querySelectorAll('span')[0] // its a misnomer
       label = button.querySelectorAll('span')[1]
+      rate = item.buy
       button.disabled = this.items[key] < input.value
 
       ctx.innerHTML = `In bag: <b>${item.label} x${(this.items[key] || 0).toLocaleString()}</b>
@@ -446,10 +459,10 @@ class PokeMart extends PolymerElement {
       label = button.querySelectorAll('span')[2]
       // FIXME: Need this to be currency instead
       const currency = BAZAAR[merchant].currency
-      const price = BAZAAR.items.filter(x => x.name === key)[0].rate
-      button.disabled = price * input.value > currency
+      rate = BAZAAR[merchant].items.filter(x => x.name === key)[0].rate
+      button.disabled = rate * input.value > currency
 
-      ctx.innerHTML = `In bag: <b>Poké Balls x${this.items[currency].toLocaleString()}</b>
+      ctx.innerHTML = `In bag: <b>Poké Balls x${(this.items[currency] || 0).toLocaleString()}</b>
         - <b>${item.label} x${(this.items[key] || 0).toLocaleString()}</b>`
       button.onclick = () => {
         button.disabled = true
@@ -466,7 +479,7 @@ class PokeMart extends PolymerElement {
       }
     }
 
-    price.innerText = (item.buy * input.value).toLocaleString()
+    price.innerText = (rate * input.value).toLocaleString()
     buying.innerText = Number(input.value).toLocaleString()
     label.innerText = item.label
     img.src = Sprite.item(key)
@@ -519,7 +532,6 @@ class PokeMart extends PolymerElement {
     this.$.pokemon.useFilter(filter)
     this.$.pokemon.openDialog()
     this.$.pokemon.onConfirm = ([selection]) => {
-      console.log('Move Tutor', selection)
       const pkmn = get(selection)
       const novelMoves = pkmn.novelMoves[3]
       // Show confirmation
@@ -538,10 +550,42 @@ class PokeMart extends PolymerElement {
       document.getElementById('quest-dialog').open()
       window.requestAnimationFrame(() => {
         document.getElementById('btn-confirm').onclick = async () => {
-          console.log('Confirm event')
           try {
             await firebase.functions()
               .httpsCallable('move_tutor')({ tutorId: 3, species: selection })
+            document.getElementById('quest-dialog-details').innerHTML = 'Done!'
+          } catch (e) {
+            console.error(e)
+            alert('Error', e)
+          }
+        }
+      })
+    }
+  }
+
+  moveDeleter(ev) {
+    // Only show eligible tutorable Pokemon
+    const filter = Object.entries(datastore)
+      .filter(([key, value]) => value.novelMoves !== undefined && value.novelMoves.length >= 4)
+      .map(([key, value]) => key)
+    this.$.pokemon.useFilter(filter)
+    this.$.pokemon.openDialog()
+    this.$.pokemon.onConfirm = ([selection]) => {
+      const pkmn = get(selection)
+      const novelMoves = pkmn.novelMoves[3]
+      // Show confirmation
+      document.getElementById('quest-dialog-head').innerText = 'Confirm Tutoring'
+      document.getElementById('quest-dialog-details').innerHTML = `
+        Let the <strong>Move Deleter</strong> remove your
+        <stong>${pkmn.species}</strong>'s novel moves?<br><br>
+        <paper-button raised id="btn-confirm">OK</paper-button>
+      `
+      document.getElementById('quest-dialog').open()
+      window.requestAnimationFrame(() => {
+        document.getElementById('btn-confirm').onclick = async () => {
+          try {
+            await firebase.functions()
+              .httpsCallable('move_deleter')({ species: selection })
             document.getElementById('quest-dialog-details').innerHTML = 'Done!'
           } catch (e) {
             console.error(e)
