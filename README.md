@@ -56,6 +56,7 @@ Then `kill -9` that PID.
 * `yarn`
 * `yarn start`
 * `yarn build` or `yarn build:functions` or `yarn build:hosting`
+    * You may need `export NODE_OPTIONS="--max-old-space-size=4096"` first
 * `yarn deploy`
 
 ## Sync
