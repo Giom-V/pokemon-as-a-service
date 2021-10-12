@@ -428,6 +428,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Icy Wind'],
       ['Rain Dance'],
+      ['Zen Headbutt', 'Growth'],
     ],
     tiers: ['Tiny Cup'],
   }),
@@ -450,6 +451,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Mega Drain', 'Ice Beam'],
       ['Focus Blast', 'Rain Dance'],
+      ['Zen Headbutt', 'Growth'],
     ],
   }),
   'potw-272': ensurePkmnBuilder({
@@ -473,6 +475,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Giga Drain', 'Ice Beam'],
       ['Focus Blast', 'Rain Dance'],
+      ['Zen Headbutt', 'Growth'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
   }),
@@ -493,7 +496,8 @@ export const hoennBuilder = {
     ],
     novelMoves: [[],
       ['Mega Drain', 'Bide'],
-      ['Nature Power', 'Growth']
+      ['Nature Power', 'Growth'],
+      ['Seed Bomb', 'Growth'],
     ],
     tiers: ['Tiny Cup'],
   }),
@@ -515,7 +519,8 @@ export const hoennBuilder = {
     ],
     novelMoves: [[],
       ['Aerial Ace'],
-      ['Leaf Blade', 'Rock Slide', 'Swords Dance']
+      ['Leaf Blade', 'Rock Slide', 'Swords Dance'],
+      ['Air Cutter', 'Growth'],
     ]
   }),
   'potw-275': ensurePkmnBuilder({
@@ -538,7 +543,8 @@ export const hoennBuilder = {
     ],
     novelMoves: [[],
       ['Hurricane'],
-      ['Leaf Blade', 'Rock Slide', 'Swords Dance']
+      ['Leaf Blade', 'Rock Slide', 'Swords Dance'],
+      ['Air Cutter', 'Growth'],
     ],
     tiers: ['Traditional', 'Emerald Cup'],
   }),
@@ -723,6 +729,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Shadow Ball'],
       ['Signal Beam', 'Quick Attack', 'Quiver Dance'],
+      ['Liquidation', 'Icy Wind', 'Stun Spore'],
     ],
     tiers: ['Tiny Cup'],
   }),
@@ -745,6 +752,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Ominous Wind'],
       ['Hydro Pump', 'Quiver Dance'],
+      ['Liquidation', 'Stun Spore'],
     ],
   }),
   'potw-285': ensurePkmnBuilder({

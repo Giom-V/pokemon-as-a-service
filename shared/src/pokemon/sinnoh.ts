@@ -2362,6 +2362,9 @@ export const sinnohBuilder = {
       'Rain Dance', 'Knock Off', 'Reflect', 'Light Screen', 'Safeguard', 
       'Trick Room', 'Substitute', 'Wonder Room', 'Magic Room', 'Telekinesis', 
       'Endure', 'Imprison', 
+    ],
+    novelMoves: [[],
+      ['Psyshock', 'Water Pulse', 'Shadow Ball', 'Nasty Plot'],
     ]
   }),
   'potw-481': ensurePkmnBuilder({
@@ -2382,7 +2385,7 @@ export const sinnohBuilder = {
       'Endure', 'Imprison', 
     ],
     novelMoves: [[],
-      ['Energy Ball', 'Charge Beam', 'Nasty Plot'],
+      ['Psyshock', 'Energy Ball', 'Charge Beam', 'Nasty Plot'],
     ],
   }),
   'potw-482': ensurePkmnBuilder({

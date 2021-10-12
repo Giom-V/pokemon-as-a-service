@@ -122,7 +122,7 @@ export const unovaBuilder = {
     tiers: ['Traditional', 'Plasma Cup'], release: 'greatball', shiny: 'WILD',
     eggBase: 'potw-498', eggGroup: ['Field'],
     pokedex: `It can throw a fire punch by setting its fists on fire with its fiery chin. It cares deeply about its friends.`,
-    hp: 90, attack: 93, defense: 55, spAttack: 70, spDefense: 55, speed: 55,
+    hp: 110, attack: 123, defense: 65, spAttack: 100, spDefense: 65, speed: 65,
     move: ['Flare Blitz', 'Hammer Arm'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 
@@ -210,7 +210,8 @@ export const unovaBuilder = {
       'Work Up', 
     ],
     novelMoves: [[],
-      ['Bite', 'Hypnosis']
+      ['Bite', 'Hypnosis'],
+      ['Slam', 'Iron Tail', 'Screech'],
     ],
   }),
   'potw-505': ensurePkmnBuilder({
@@ -230,7 +231,8 @@ export const unovaBuilder = {
       'Substitute', 'Work Up', 
     ],
     novelMoves: [[],
-      ['Crunch', 'Hypnosis']
+      ['Crunch', 'Confuse Ray'],
+      ['Slam', 'Iron Tail', 'Screech'],
     ],
   }),
   'potw-506': ensurePkmnBuilder({
@@ -465,6 +467,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Psyshock', 'Dazzling Gleam', 'Lucky Chant'],
+      ['Stored Power', 'Charge Beam', 'Nasty Plot'],
     ],
   }),
   'potw-518': ensurePkmnBuilder({
@@ -485,6 +488,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Psyshock', 'Dazzling Gleam', 'Lucky Chant'],
+      ['Stored Power', 'Charge Beam', 'Nasty Plot'],
     ],
   }),
   'potw-519': ensurePkmnBuilder({
@@ -504,6 +508,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Razor Wind', 'Night Slash', 'Tailwind'],
+      ['Steel Wing', 'Bestow'],
     ]
   }),
   'potw-520': ensurePkmnBuilder({
@@ -523,6 +528,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Razor Wind', 'Night Slash', 'Tailwind'],
+      ['Steel Wing', 'Bestow'],
     ]
   }),
   'potw-521': ensurePkmnBuilder({
@@ -542,6 +548,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Razor Wind', 'Night Slash', 'Tailwind'],
+      ['Steel Wing', 'Bestow'],
     ]
   }),
   'potw-522': ensurePkmnBuilder({
@@ -560,7 +567,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Flame Charge', 'Agility'],
-      // Ion Deluge
+      ['Double Kick', 'Ion Deluge']
     ],
   }),
   'potw-523': ensurePkmnBuilder({
@@ -579,7 +586,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Flame Charge', 'Agility'],
-      // Ion Deluge
+      ['Double Kick', 'Ion Deluge']
     ],
   }),
   'potw-524': ensurePkmnBuilder({
@@ -599,6 +606,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Smack Down', 'Magnitude', 'Gravity'],
+      ['Iron Head', 'Autotomize'],
     ],
   }),
   'potw-525': ensurePkmnBuilder({
@@ -617,6 +625,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Magnitude', 'Gravity'],
+      ['Iron Head', 'Autotomize'],
     ],
   }),
   'potw-526': ensurePkmnBuilder({
@@ -635,6 +644,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Earthquake', 'Gravity'],
+      ['Iron Head', 'Autotomize'],
     ],
   }),
   'potw-527': ensurePkmnBuilder({
@@ -732,7 +742,8 @@ export const unovaBuilder = {
       'Work Up', 'Telekinesis', 
     ],
     novelMoves: [[],
-      ['Double-Edge', 'Wild Charge', 'Wish']
+      ['Double-Edge', 'Wild Charge', 'Wish'],
+      ['Draining Kiss', 'Baby-Doll Eyes']
     ],
   }),
   'potw-532': ensurePkmnBuilder({
@@ -753,6 +764,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Drain Punch', 'Rock Throw', 'Bulk Up'],
+      ['Power-Up Punch', 'Poison Jab', 'Wide Guard'],
     ],
   }),
   'potw-533': ensurePkmnBuilder({
@@ -773,6 +785,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Drain Punch', 'Rock Slide', 'Bulk Up'],
+      ['Power-Up Punch', 'Poison Jab', 'Wide Guard'],
     ],
   }),
   'potw-534': ensurePkmnBuilder({
@@ -793,6 +806,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Stone Edge', 'Bulk Up'],
+      ['Power-Up Punch', 'Poison Jab', 'Wide Guard'],
     ],
   }),
   'potw-535': ensurePkmnBuilder({
@@ -811,6 +825,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Uproar', 'Supersonic'],
+      ['Hyper Voice', 'Venom Drench'],
     ],
   }),
   'potw-536': ensurePkmnBuilder({
@@ -830,6 +845,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Sludge Wave', 'Mist'],
+      ['Hyper Voice', 'Venom Drench'],
     ],
   }),
   'potw-537': ensurePkmnBuilder({
@@ -849,7 +865,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Muddy Water', 'Sludge Wave', 'Mist'],
-      // ['Drain Punch',]
+      ['Drain Punch', 'Venom Drench'],
     ],
   }),
   'potw-538': ensurePkmnBuilder({
@@ -1095,7 +1111,8 @@ export const unovaBuilder = {
       'Soak', 
     ],
     novelMoves: [[],
-      ['Final Gambit', /* Taunt */],
+      ['Final Gambit', 'Taunt'],
+      ['Head Smash', 'Scary Face'],
     ],
   }),
   'potw-551': ensurePkmnBuilder({
@@ -1249,7 +1266,8 @@ export const unovaBuilder = {
       'Hone Claws', 'Wide Guard', 'Shell Smash', 'Endure', 
     ],
     novelMoves: [[],
-      ['Feint Attack', 'Shell Smash']
+      ['Feint Attack', 'Shell Smash'],
+      ['Bulldoze', 'Rototiller'],
     ]
   }),
   'potw-558': ensurePkmnBuilder({
@@ -1270,6 +1288,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Feint Attack', 'Shell Smash']
+      ,['Earthquake', 'Rototiller'],
     ]
   }),
   'potw-559': ensurePkmnBuilder({
@@ -1712,7 +1731,8 @@ export const unovaBuilder = {
       'Tailwind', 'Endeavor', 'Attract', 'Substitute', 
     ],
     novelMoves: [[],
-      ['Air Slash', 'Icy Wind', 'Tailwind']
+      ['Air Slash', 'Icy Wind', 'Tailwind'],
+      ['Aqua Jet', 'Steel Wing', 'Lucky Chant']
     ],
   }),
   'potw-581': ensurePkmnBuilder({
@@ -1731,7 +1751,8 @@ export const unovaBuilder = {
       'Substitute', 
     ],
     novelMoves: [[],
-      ['Air Slash', 'Icy Wind', 'Tailwind']
+      ['Air Slash', 'Icy Wind', 'Tailwind'],
+      ['Brave Bird', 'Steel Wing', 'Lucky Chant']
     ],
   }),
   'potw-582': ensurePkmnBuilder({
@@ -2069,7 +2090,10 @@ export const unovaBuilder = {
       'Swagger', 'Thunder Wave', 'Iron Defense', 'Sandstorm', 'Screech', 
       'Rock Polish', 'Substitute', 'Shift Gear', 'Autotomize', 'Telekinesis', 
       
-    ]
+    ],
+    novelMoves: [[],
+      ['Charge Beam', 'Shift Gear'],
+    ],
   }),
   'potw-600': ensurePkmnBuilder({
     species: 'Klang', type1: 'Steel',
@@ -2085,7 +2109,10 @@ export const unovaBuilder = {
       'Swagger', 'Thunder Wave', 'Iron Defense', 'Sandstorm', 'Screech', 
       'Rock Polish', 'Substitute', 'Shift Gear', 'Autotomize', 'Telekinesis', 
       
-    ]
+    ],
+    novelMoves: [[],
+      ['Charge Beam', 'Shift Gear'],
+    ],
   }),
   'potw-601': ensurePkmnBuilder({
     species: 'Klinklang', type1: 'Steel',
@@ -2100,7 +2127,10 @@ export const unovaBuilder = {
       'Protect', 'Swagger', 'Thunder Wave', 'Iron Defense', 'Sandstorm', 
       'Screech', 'Rock Polish', 'Trick Room', 'Substitute', 'Shift Gear', 
       'Autotomize', 'Telekinesis', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Zap Cannon', 'Shift Gear'],
+    ],
   }),
   'potw-602': ensurePkmnBuilder({
     species: 'Tynamo', type1: 'Electric',
@@ -2801,7 +2831,7 @@ export const unovaBuilder = {
   }),
   'potw-638': ensurePkmnBuilder({
     species: 'Cobalion', type1: 'Steel', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `This legendary Pokémon battled against humans to protect Pokémon. Its personality is calm and composed.`,
     hp: 91, attack: 90, defense: 129, spAttack: 90, spDefense: 72, speed: 108,
     move: ['Iron Head', 'Sacred Sword'],
@@ -2816,7 +2846,7 @@ export const unovaBuilder = {
   }),
   'potw-639': ensurePkmnBuilder({
     species: 'Terrakion', type1: 'Rock', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `This Pokémon came to the defense of Pokémon that had lost their homes in a war among humans.`,
     hp: 91, attack: 129, defense: 90, spAttack: 72, spDefense: 90, speed: 108,
     move: ['Stone Edge', 'Sacred Sword'],
@@ -2831,7 +2861,7 @@ export const unovaBuilder = {
   }),
   'potw-640': ensurePkmnBuilder({
     species: 'Virizion', type1: 'Grass', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `This Pokémon fought humans in order to protect its friends. Legends about it continue to be passed down.`,
     hp: 91, attack: 90, defense: 72, spAttack: 90, spDefense: 129, speed: 108,
     move: ['Leaf Blade', 'Sacred Sword'],
@@ -2845,7 +2875,7 @@ export const unovaBuilder = {
   }),
   'potw-641': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Hurricane'],
@@ -2860,7 +2890,7 @@ export const unovaBuilder = {
   }),
   'potw-641-incarnate': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Hurricane'],
@@ -2875,7 +2905,7 @@ export const unovaBuilder = {
   }),
   'potw-641-therian': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
     hp: 79, attack: 100, defense: 80, spAttack: 110, spDefense: 90, speed: 121,
     move: ['Hurricane'],
@@ -2890,7 +2920,7 @@ export const unovaBuilder = {
   }),
   'potw-642': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Thunder', 'Sky Drop'],
@@ -2905,7 +2935,7 @@ export const unovaBuilder = {
   }),
   'potw-642-incarnate': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Thunder', 'Sky Drop'],
@@ -2920,7 +2950,7 @@ export const unovaBuilder = {
   }),
   'potw-642-therian': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
     hp: 79, attack: 105, defense: 70, spAttack: 145, spDefense: 80, speed: 101,
     move: ['Thunder', 'Sky Drop'],
@@ -2935,7 +2965,7 @@ export const unovaBuilder = {
   }),
   'potw-643': ensurePkmnBuilder({
     species: 'Reshiram', type1: 'Dragon', type2: 'Fire',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `This Pokémon appears in legends. It sends flames into the air from its tail, burning up everything around it.`,
     hp: 100, attack: 120, defense: 100, spAttack: 150, spDefense: 120, speed: 90,
     move: ['Dragon Pulse', 'Blue Flare'],
@@ -2951,7 +2981,7 @@ export const unovaBuilder = {
   }),
   'potw-644': ensurePkmnBuilder({
     species: 'Zekrom', type1: 'Dragon', type2: 'Electric',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Concealing itself in lightning clouds, it flies throughout the Unova region. It creates electricity in its tail.`,
     hp: 100, attack: 150, defense: 120, spAttack: 120, spDefense: 100, speed: 90,
     move: ['Dragon Claw', 'Bolt Strike'],
@@ -2967,7 +2997,7 @@ export const unovaBuilder = {
   }),
   'potw-645': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 125, defense: 90, spAttack: 115, spDefense: 80, speed: 101,
     move: ['Earthquake', 'Fly'],
@@ -2982,7 +3012,7 @@ export const unovaBuilder = {
   }),
   'potw-645-incarnate': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 125, defense: 90, spAttack: 115, spDefense: 80, speed: 101,
     move: ['Earthquake', 'Fly'],
@@ -2997,7 +3027,7 @@ export const unovaBuilder = {
   }),
   'potw-645-therian': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 145, defense: 90, spAttack: 105, spDefense: 80, speed: 91,
     move: ['Earthquake', 'Fly'],
@@ -3012,7 +3042,7 @@ export const unovaBuilder = {
   }),
   'potw-646': ensurePkmnBuilder({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
     hp: 125, attack: 130, defense: 90, spAttack: 130, spDefense: 90, speed: 95,
     move: ['Dragon Pulse', 'Glaciate'],
@@ -3028,7 +3058,7 @@ export const unovaBuilder = {
   }),
   'potw-646-black': ensurePkmnBuilder({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
     hp: 125, attack: 170, defense: 100, spAttack: 120, spDefense: 90, speed: 95,
     move: ['Dragon Pulse', 'Freeze Shock'],
@@ -3044,7 +3074,7 @@ export const unovaBuilder = {
   }),
   'potw-646-white': ensurePkmnBuilder({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
     hp: 125, attack: 120, defense: 90, spAttack: 170, spDefense: 100, speed: 95,
     move: ['Dragon Pulse', 'Ice Burn'],
@@ -3060,7 +3090,7 @@ export const unovaBuilder = {
   }),
   'potw-647': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
     hp: 91, attack: 72, defense: 90, spAttack: 129, spDefense: 90, speed: 108,
     move: ['Hydro Pump', 'Focus Blast'],
@@ -3075,7 +3105,7 @@ export const unovaBuilder = {
   }),
   'potw-647-ordinary': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
     hp: 91, attack: 72, defense: 90, spAttack: 129, spDefense: 90, speed: 108,
     move: ['Hydro Pump', 'Focus Blast'],
@@ -3090,7 +3120,7 @@ export const unovaBuilder = {
   }),
   'potw-647-resolute': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
     hp: 91, attack: 72, defense: 90, spAttack: 129, spDefense: 90, speed: 108,
     move: ['Hydro Pump', 'Secret Sword'],
@@ -3105,7 +3135,7 @@ export const unovaBuilder = {
   }),
   'potw-648': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
     hp: 100, attack: 77, defense: 77, spAttack: 128, spDefense: 128, speed: 90,
     move: ['Hyper Voice', 'Psychic'],
@@ -3122,7 +3152,7 @@ export const unovaBuilder = {
   }),
   'potw-648-aria': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
     hp: 100, attack: 77, defense: 77, spAttack: 128, spDefense: 128, speed: 90,
     move: ['Hyper Voice', 'Psychic'],
@@ -3139,7 +3169,7 @@ export const unovaBuilder = {
   }),
   'potw-648-pirouette': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Fighting',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
     hp: 100, attack: 128, defense: 90, spAttack: 77, spDefense: 77, speed: 128,
     move: ['Relic Song', 'Close Combat'],
@@ -3156,7 +3186,7 @@ export const unovaBuilder = {
   }),
   'potw-649': ensurePkmnBuilder({
     species: 'Genesect', type1: 'Bug', type2: 'Steel',
-    tiers: ['Traditional', 'Plasma Cup'], shiny: 'FALSE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Over 300 million years ago, it was feared as the strongest of hunters. It has been modified by Team Plasma.`,
     hp: 71, attack: 120, defense: 95, spAttack: 120, spDefense: 95, speed: 99,
     move: ['Techno Blast', 'Flash Cannon'],

@@ -568,13 +568,13 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 8 && // September (8)
-    legendaryDate.getUTCDate() === 9 // September 9th
+  return legendaryDate.getUTCMonth() === 9 && // October (9)
+    legendaryDate.getUTCDate() === 13 // October 13th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyUxie',
   badge: 'potw-480-shiny',
   boss: Pokemon(P.Uxie, {shiny: true, var: 1}),
@@ -699,7 +699,7 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [/*{
     count: 255,
     sprite: 'potw-152',
   }]
-}]
+}, /* Space Typhlosion */ /* Sandy Caterpie */ /* F-Mothim */]
 
 // [key]: Species
 export const DITTOS = {
