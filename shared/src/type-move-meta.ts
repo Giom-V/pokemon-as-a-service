@@ -8,6 +8,7 @@ interface IMoveTypeMap {
   power: number
   accuracy: number
 }
+
 export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Acid": { type: 'Poison', attackKey: 'spAttack', power: 0.6, accuracy: 1, flavor: "Opponents are hit by an acid spray which may lower Special Defense." },
    "Acid Armor": { type: 'Poison', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user covers itself in an acidic coating, sharply raising Defense." },
@@ -82,6 +83,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Cotton Spore": { type: 'Grass', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The target is struck by fluffy material, making it harder to move. Its speed drops." },
    "Counter": { type: 'Fighting', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user strikes back with double the power of a physical move." },
    "Crabhammer": { type: 'Water', attackKey: 'attack', power: 1.25, accuracy: 0.9, flavor: "The target is whacked by a hard claw. Critical hits are more likely." },
+   "Crafty Shield": { type: 'Fairy', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "A crafty shield protects all allies from status moves." },
    "Cross Poison": { type: 'Poison', attackKey: 'attack', power: 0.9, accuracy: 1, flavor: "The user strikes with poisonous claws. Critical hits are more likely." },
    "Crunch": { type: 'Dark', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user bites with sharp jaws. The target's defense may lower." },
    "Crush Claw": { type: 'Normal', attackKey: 'attack', power: 0.95, accuracy: 1, flavor: "The user strikes with rough claws. The target's defense may drop." },
@@ -174,6 +176,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Fusion Bolt": { type: 'Electric', attackKey: 'attack', power: 1.2, accuracy: 1, flavor: "The user strikes with a large bolt of lightning. This attack does more damage when paired with fire." },
    "Fusion Flare": { type: 'Electric', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a burst of blue fire. This attack does more damage when paired with lightning." },
    "Gear Grind": { type: 'Steel', attackKey: 'attack', power: 1.2, accuracy: 0.85, flavor: "The user attacks with several gears." },
+   "Geomancy": { type: 'Fairy', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user draws the power of life itself to boost its stats over two turns." },
    "Giga Drain": { type: 'Grass', attackKey: 'spAttack', power: 0.95, accuracy: 1, flavor: "The user drains the target of its energy." },
    "Giga Impact": { type: 'Normal', attackKey: 'attack', power: 1.7, accuracy: 1, flavor: "The user chages at the target with devastating damage. The user cannot move for the next turn." },
    "Glaciate": { type: 'Ice', attackKey: 'spAttack', power: 0.85, accuracy: 0.95, flavor: "The user attacks with a frosty breath. This may lower the target's speed." },
@@ -234,6 +237,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Iron Tail": { type: 'Steel', attackKey: 'attack', power: 1.2, accuracy: 0.75, flavor: "The user slams into the target with a metallic tail, which may drop the target's defense." },
    "Judgment": { type: 'Normal', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user casts its final judgment on the target. The type of this move may vary." },
    "Karate Chop": { type: 'Fighting', attackKey: 'attack', power: 0.7, accuracy: 1, flavor: "The user slams its hand into the opponent. Critical hits are more likely." },
+   "King's Shield": { type: 'Steel', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user protects itself with a defensive posture. If the target strikes head-on, its attack will drop harshly." },
    "Knock Off": { type: 'Dark', attackKey: 'attack', power: 0.75, accuracy: 1, flavor: "The user smacks the item out of the target's hand." },
    "Land's Wrath": { type: 'Ground', attackKey: 'attack', power: 1.1, accuracy: 1, flavor: "All nearby foes are pulled into the land, which is feeling wrathful." },
    "Lava Plume": { type: 'Fire', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user explodes with gushes of lava, hitting all in sight." },
@@ -404,6 +408,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Solar Beam": { type: 'Grass', attackKey: 'spAttack', power: 1.4, accuracy: 1, flavor: "The user draws in light and then attacks with energy from the sun." },
    "Spacial Rend": { type: 'Dragon', attackKey: 'spAttack', power: 1.1, accuracy: 0.95, flavor: "The user strikes by bending the fabric of space around the target. Critical hits are more likely." },
    "Spark": { type: 'Electric', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user tackles the target with electrical energy. The target may become paralyzed." },
+   "Spiky Shield": { type: 'Grass', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user protects itself with its spines. If the target strikes head-on, it will take damage." },
    "Splash": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user splashes around. Nobody knows why." },
    "Spore": { type: 'Grass', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user emits an aromatic pollen that puts the target to sleep." },
    "Steamroller": { type: 'Bug', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user rolls over the target, potentially flinching them." },
@@ -483,6 +488,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Zap Cannon": { type: 'Electric', attackKey: 'spAttack', power: 1.4, accuracy: 0.5, flavor: "The user unleashes a devastating burst of power. The target becomes paralyzed." },
    "Zen Headbutt": { type: 'Psychic', attackKey: 'attack', power: 1, accuracy: 0.9, flavor: "The user tackles the target in a meditative strike. The target might flinch." },
 }
+
 export const SupportMoves: MoveId[] = [
    "Acid Armor",
    "Acupressure",
@@ -513,6 +519,7 @@ export const SupportMoves: MoveId[] = [
    "Cosmic Power",
    "Cotton Guard",
    "Cotton Spore",
+   "Crafty Shield",
    "Dark Void",
    "Defense Curl",
    "Defense Order",
@@ -533,6 +540,7 @@ export const SupportMoves: MoveId[] = [
    "Flower Shield",
    "Focus Energy",
    "Forest's Curse",
+   "Geomancy",
    "Glare",
    "Grass Whistle",
    "Gravity",
@@ -552,6 +560,7 @@ export const SupportMoves: MoveId[] = [
    "Ingrain",
    "Ion Deluge",
    "Iron Defense",
+   "King's Shield",
    "Leech Seed",
    "Light Screen",
    "Lucky Chant",
@@ -607,6 +616,7 @@ export const SupportMoves: MoveId[] = [
    "Smokescreen",
    "Soak",
    "Soft-Boiled",
+   "Spiky Shield",
    "Splash",
    "Spore",
    "String Shot",
