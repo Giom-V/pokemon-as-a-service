@@ -1,5 +1,5 @@
 import test from 'ava'
-import { Pokemon } from '../badge'
+import { Pokemon } from '../badge2'
 import * as Pkmn from '../pokemon'
 import * as P from '../type-pokemon'
 
@@ -81,4 +81,15 @@ test('Combee', t => {
 
   const combeeFemale1 = Pkmn.get(Pokemon(P.Combee, {gender: 'female', var: 1}))!
   t.is(combeeFemale1.levelTo, 'potw-416')
+})
+
+test('getValidBadges', t => {
+  const badgeList = Pkmn.getValidBadges()
+  // Test for Garchomp
+  t.true(badgeList.includes('potw-445-female'))
+  t.true(badgeList.includes('potw-445-male'))
+  t.true(badgeList.includes('potw-445-male-shiny'))
+  // Test for Frillish
+  t.true(badgeList.includes('potw-592-female'))
+  t.true(badgeList.includes('potw-592-male'))
 })

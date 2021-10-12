@@ -10,7 +10,7 @@ import * as P from './shared/type-pokemon'
 import { calculateNetWorth } from './users.utils'
 import {salamander, SalamanderRef} from './salamander'
 import { RuntimeOptions } from 'firebase-functions';
-import { datastore } from './shared/pokemon';
+import { getValidBadges } from './shared/pokemon';
 import { Badge, MATCH_REQS, Pokemon } from './shared/badge2'
 import {PokemonForm} from './shared/pokemon/types'
 import { BadgeId } from './shared/pokemon/types';
@@ -46,43 +46,6 @@ async function getNewToken(oAuth2Client, callback) {
   const token = require('./token.json')
   oAuth2Client.setCredentials(token)
   await callback(oAuth2Client)
-}
-
-/**
- * Creates an array of all valid badge IDs
- * @returns An array of all valid badge IDs for syncing
- */
-function getValidBadges() {
-  const validBadges = new Set()
-  SHINY_LIST_ALL.map(simple => `${simple}-shiny`).forEach(badge => {
-    validBadges.add(badge)
-  })
-
-  for (const [key, value] of Object.entries(datastore)) {
-    if (value.syncableForms) {
-      for (const form of value.syncableForms) {
-        validBadges.add(`${key}-${form}`)
-        validBadges.add(`${key}-${form}-shiny`)
-      }
-    }
-    if (value.forms) {
-      for (const form of value.forms) {
-        validBadges.add(`${key}-${form}`)
-        validBadges.add(`${key}-${form}-shiny`)
-      }
-    }
-    if (value.gender) {
-      for (const form of value.gender) {
-        validBadges.add(`${key}-${form}`)
-        validBadges.add(`${key}-${form}-shiny`)
-      }
-    }
-  }
-
-  for (let i = 1; i <= 649; i++) {
-    validBadges.add(`potw-${i.toString().padStart(3, '0')}`)
-  }
-  return [...validBadges]
 }
 
 /**
