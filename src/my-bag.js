@@ -13,10 +13,11 @@ import './shared-styles.js';
 import * as Sprite from './shared/sprites.js';
 import { ITEMS } from './shared/items-list.js'
 import * as Pkmn from './shared/pokemon'
+import { get } from './shared/pokemon.js';
 import * as Quests from './shared/quests'
 import * as L from './shared/legendary-quests'
 import { ItemEntries } from './utils.js';
-import {ItemAvailability} from './shared/items-availablity'
+import {getEligiblePokemonForMove, getVariantForMove, ItemAvailability} from './shared/items-availablity'
 
 class MyBag extends PolymerElement {
   static get template() {
@@ -39,6 +40,10 @@ class MyBag extends PolymerElement {
 
         collapsible-card i {
           font-size: small;
+        }
+
+        .technical-btn {
+          cursor: pointer;
         }
       </style>
 
@@ -129,6 +134,21 @@ class MyBag extends PolymerElement {
         <span slot="title">Item History</span>
         <paper-button raised id="btn-history">See Item History</paper-button>
         <div id="res-history"></div>
+      </collapsible-card>
+
+      <!-- Space for teaching new Pokemon moves via TM -->
+      <collapsible-card>
+        <span slot="title">Deploy TM/TR</span>
+        <p>
+          Currently not ready, but coming soon.
+        </p>
+        <template is="dom-repeat" items="{{tmtrs}}">
+          <sprite-item item="{{item.key}}" on-tap="teachMove" class="technical-btn"
+            data-move$="{{item.move}}" data-item$="{{item.key}}">
+          </sprite-item>
+          {{item.move}}
+          <br>
+        </template>
       </collapsible-card>
 
       <pokemon-dialog id="pokemon" hidebutton="true"></pokemon-dialog>
@@ -348,6 +368,55 @@ class MyBag extends PolymerElement {
         } catch (e) {}
       });
     });
+
+    this.set('tmtrs', Object.entries(ITEMS)
+      .filter(([key, value]) => value.category === 'tms' || value.category === 'trs')
+      .map(([key, value]) => ({...value, key, move: key.substring(3)}))
+    )
+  }
+
+  teachMove(ev) {
+    const {move, item} = ev.target.dataset
+    const availability = getEligiblePokemonForMove(move, false /* doesn't matter */)
+    this.$.pokemon.useFilter(availability.filter)
+    this.$.pokemon.openDialog()
+    this.$.pokemon.onConfirm = ([selection]) => {
+      const pkmn = get(selection)
+      const variant = getVariantForMove(selection, move)
+      const novelMoves = pkmn.novelMoves[variant]
+      console.log(variant, novelMoves)
+
+      document.getElementById('quest-dialog-head').innerText = 'Confirm Tutoring'
+      document.getElementById('quest-dialog-details').innerHTML = `
+        Use <strong>${item}</strong> on
+        <stong>${pkmn.species}</strong>?
+        <br><br>
+
+        It will learn the moves:
+        <ul>
+        ${novelMoves.map(move =>
+          `<li><move-span move="${move}"></move-span></li>`)
+          .join('')}
+        </ul>
+
+        <br><br>
+        <paper-button raised id="btn-confirm">OK</paper-button>
+      `
+      document.getElementById('quest-dialog').open()
+      window.requestAnimationFrame(() => {
+        document.getElementById('btn-confirm').onclick = async () => {
+          try {
+            console.debug({ species: selection, item })
+            // await firebase.functions()
+            //   .httpsCallable('use_tmtr')({ species: selection, item })
+            document.getElementById('quest-dialog-details').innerHTML = 'Not ready yet!'
+          } catch (e) {
+            console.error(e)
+            alert('Error', e)
+          }
+        }
+      })
+    }
   }
 
   async ready() {
