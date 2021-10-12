@@ -1,4 +1,4 @@
-import { ItemId } from "../shared/type-item";
+import { ItemId } from "../shared/items-list";
 import * as Prizes from '../shared/prizes'
 
 // [star count]: ['prize 1', 'prize 2']

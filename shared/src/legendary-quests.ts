@@ -1,7 +1,7 @@
 import { Location } from "./locations-list";
 import { BadgeId, Type } from "./pokemon/types";
 import * as P from './type-pokemon'
-import { ItemId, tm_Dig, tm_Dive, tm_Fly, tm_Volt_Tackle, tr_Agility, tr_Iron_Defense } from "./type-item";
+import { ItemId } from './items-list'
 import { Badge, MATCH_REQS, Pokemon } from "./badge2";
 import { get } from "./pokemon";
 import { CATCH_CHARM_BW } from "./quests";
@@ -376,10 +376,10 @@ const commonRegi: Task[] = [{
   completed: requirePokemon(P.Wailord),
   msg: 'There seems to be something hidden under the water that only the largest Pokémon can reach.'
 }, {
-  completed: requireItem(tm_Dive),
+  completed: requireItem('tm-Dive'),
   msg: 'You can tell there is an ancient temple at the bottom of the sea. Your Pokémon will need to learn a way to reach it.'
 }, {
-  completed: requireItem(tm_Dig),
+  completed: requireItem('tm-Dig'),
   msg: 'You have reached the top of the temple, but you will need a way to burrow into it.'
 }]
 
@@ -419,7 +419,7 @@ export const captureRegisteel: LegendaryQuest = {
   hints: [
     ...commonRegi,
     {
-      completed: requireItem(tm_Fly),
+      completed: requireItem('tm-Fly'),
       msg: 'An inscription is on the wall: The sky will one day clear, then you can aim to the sky.'
     },
     {
@@ -638,17 +638,17 @@ export const captureDeoxysAtk: LegendaryQuest = {
 
 export const captureDeoxysDef: LegendaryQuest = {
   hints: [...captureDeoxys.hints, {
-    completed: requireItem(tr_Iron_Defense),
+    completed: requireItem('tr-Iron Defense'),
     msg: 'You are looking for a Pokémon as defensive as Iron.'
   }]
 }
 
 export const captureDeoxysSpe: LegendaryQuest = {
   hints: [...captureDeoxys.hints, {
-    completed: requireItem(tm_Volt_Tackle),
+    completed: requireItem('tm-Volt Tackle'),
     msg: 'The breeder Hayley knows of Pikachus with a special move. She may be able to help.'
   }, {
-    completed: requireItem(tr_Agility),
+    completed: requireItem('tr-Agility'),
     msg: 'You are looking for a Pokémon that is very Agile.'
   }]
 }

@@ -22,7 +22,7 @@ import { violatesSpeciesClause, violatesRoomSize, raidBattleSettings, getPityCou
 import { getLocation } from './location';
 import { RaidBoss, standardBosses, bossPrizes, BOOSTED_SHINY, getAvailableBosses } from './shared/raid-bosses';
 import { hasItem, awardItem, calculateNetWorth } from './users.utils';
-import { ItemId } from './shared/type-item';
+import { ItemId } from './shared/items-list';
 import { timeOfDay } from './location.utils';
 import { StatusMap } from './battle/status';
 
@@ -1179,7 +1179,7 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
       throw new functions.https.HttpsError('failed-precondition',
         'Prize already allocated')
     }
-    const prizesToAllocate = prizes![userId].slice(1)
+    const prizesToAllocate = prizes![userId].slice(1) as ItemId[]
 
     const userRef = await transaction.get(db.collection('users').doc(userId))
     if (!userRef.exists) return Promise.resolve()
@@ -1188,7 +1188,8 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
     let {raidRecord} = user
     // Get prizes
     prizesToAllocate.forEach(prize => {
-      awardItem(user, prize as ItemId)
+      const item: ItemId = prize as ItemId
+      awardItem(user, item)
     })
     if (raidRecord) {
       raidRecord[1]++

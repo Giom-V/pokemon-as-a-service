@@ -1,7 +1,7 @@
 import * as P from './type-pokemon'
 import { WeatherType, RegionType, TerrainType, Location } from './locations-list'
 import * as L from './legendary-quests'
-import { ItemId } from './type-item'
+import { ItemId } from './items-list'
 import { Badge, Pokemon } from './badge2'
 import * as Q from './quests'
 import { BadgeId, PokemonForm } from './pokemon/types'

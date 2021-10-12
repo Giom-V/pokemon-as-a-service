@@ -1,5 +1,5 @@
-import { Pokemon, Move, logDamage, Status, Stat, Log, logHeal, TStatus, MoveInput } from "./types"
-import { StatusMap } from "./status"
+import { Pokemon, Move, logDamage, Status, Stat, Log, logHeal, MoveInput } from "./types"
+import { StatusMap, TStatus } from "./status"
 import * as Pkmn from '../shared/pokemon'
 import { randomItem } from "../utils"
 import { MoveId } from "../shared/type-move"
@@ -5270,7 +5270,7 @@ export const Movepool: Movepool = {
     onAfterMove: ({caster}) => {
       caster.status = StatusMap.Asleep
 
-      caster.status['Rest'] = true
+      caster.status!['Rest'] = true
       return logHeal(caster, caster.totalHp)
     }
   },

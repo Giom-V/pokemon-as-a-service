@@ -1,4 +1,4 @@
-import { Status, logDamage, logHeal, Log, Pokemon, TStatus } from "./types"
+import { Status, logDamage, logHeal, Log, Pokemon } from "./types"
 import { APPLY_STATUS, APPLY_TEMP_STATUS, BUFF_STAT, getCondition, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
 import { SupportMoves } from "../shared/type-move-meta"
@@ -6,7 +6,7 @@ import { SupportMoves } from "../shared/type-move-meta"
 const nop = () => { return new Log()}
 
 type IStatusMap = {
-  [key in TStatus]: Status
+  [key: string]: Status
 }
 export const StatusMap: IStatusMap = {
   'Aqua Rung': {
@@ -941,3 +941,6 @@ export const StatusMap: IStatusMap = {
     turnsActive: 0,
   },
 }
+
+export type TStatus = string // Below suggests string | number??
+// export type TStatus = keyof typeof StatusMap

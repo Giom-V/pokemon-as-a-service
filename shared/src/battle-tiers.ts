@@ -1,6 +1,6 @@
 import { BadgeId, PokemonDoc } from './pokemon/types'
 import { BLUE_ORB, RED_ORB } from './legendary-quests'
-import { ItemId } from './type-item'
+import { ItemId } from './items-list'
 import * as Prizes from './prizes'
 import {sinnoh, unova, hoenn, johto, kanto} from './pokemon';
 
@@ -10,7 +10,10 @@ export type Tier =
   'Emerald Cup' |
   'Platinum Cup' |
   'Plasma Cup' |
+  // 'Kalos Kup' |
   'Tiny Cup'
+  // 'Sky Cup' |
+  // 'Beginners Cup'
 
 function fromDatabase(tier: Tier): BadgeId[] {
   return [

@@ -2,7 +2,7 @@ import * as P from './type-pokemon'
 import * as Pkmn from './pokemon'
 import * as Sprite from './sprites'
 import {regions} from './pokedex'
-import { ItemId } from "./type-item";
+import { ItemId } from "./items-list";
 import { BadgeId, Type } from "./pokemon/types";
 import { Badge } from "./badge2";
 

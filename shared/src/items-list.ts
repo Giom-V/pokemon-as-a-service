@@ -1,5 +1,4 @@
 import { MoveId } from "./type-move"
-import { ItemId } from './type-item'
 import { Type } from "./pokemon/types"
 import { MoveTypeMap } from "./type-move-meta"
 
@@ -2063,7 +2062,14 @@ export const ITEMS: ItemList = {
   ...ITEMS_TMS,
   ...ITEMS_TRS,
   ...ITEMS_KEY,
-}
+};
+
+// If I just use the second entry, it uses the key: string
+// and the whole thing is just a string.
+import * as TI from './type-item'
+export type ItemId = TI.ItemId
+// export type ItemId = keyof typeof ITEMS_TMS;
+// export type ItemId = Partial<string> // FIXME Something is wrong with that above. This is a temporary hack.
 
 export const BAZAAR_OPEN = 0
 export const BAZAAR_CLOSED = 1

@@ -4,7 +4,7 @@ import { LegendaryQuest } from "./legendary-quests"
 import * as L from "./legendary-quests"
 import { BadgeId } from "./pokemon/types"
 import { regions } from "./pokedex"
-import { ItemId } from "./type-item"
+import { ItemId } from "./items-list"
 
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'

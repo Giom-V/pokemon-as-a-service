@@ -1,7 +1,7 @@
 import { Badge, IBadge, Pokemon } from "./badge2"
 import { Berry, ITEMS } from "./items-list"
 import { BadgeId, PokemonDoc } from "./pokemon/types"
-import { ItemId } from "./type-item"
+import { ItemId } from "./items-list"
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
 

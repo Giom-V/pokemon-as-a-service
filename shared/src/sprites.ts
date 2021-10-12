@@ -1,8 +1,7 @@
 import { Badge } from './badge2';
 import { BadgeId } from './pokemon/types';
-import { ItemId } from './type-item';
 import { MoveTypeMap } from './type-move-meta';
-import { ITEMS } from './items-list';
+import { ITEMS, ItemId } from './items-list';
 
 export const DOWSING_MCHN = '/images/sprites/potw-dowsing.png'
 export const NULL = '/images/null.png'

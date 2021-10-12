@@ -2,7 +2,7 @@ import { Badge, MATCH_FILTER, MATCH_REQS, Pokemon } from "./badge2";
 import { Location } from "./locations-list";
 import { datastore } from "./pokemon";
 import { BadgeId, PokemonDoc } from "./pokemon/types";
-import { ItemId } from "./type-item";
+import { ItemId } from "./items-list";
 import * as P from './type-pokemon'
 import * as Pkmn from './pokemon'
 import { MoveId } from "./type-move";
@@ -159,7 +159,7 @@ function getPokemonMap(level) {
         }
       } else {
         map[key] = {
-          badge: value.levelTo
+          badge: value.levelTo!
         }
       }
     }

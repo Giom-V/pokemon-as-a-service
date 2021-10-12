@@ -4,6 +4,7 @@ import { TerrainType } from "../shared/locations-list"
 import { getCondition } from "./movepool"
 import { MoveId } from "../shared/type-move"
 import { TerrainEvent } from "./terrain"
+import { TStatus } from "./status"
 
 export interface Pokemon extends PokemonDoc {
   badge: string
@@ -203,78 +204,6 @@ export interface Item {
    */
   onTurnEnd?:     (caster: Pokemon, consumed: boolean, field: Field) => Log
 }
-
-/**
- * Keys of Status or Conditions.
- */
-export type TStatus =
-  'Aqua Rung' |
-  'AShadow' |
-  'Asleep' |
-  'Biding' |
-  'Bound' |
-  'Burn' |
-  'Charging' |
-  'Confusion' |
-  'Drowsy' |
-  'Encore' |
-  'Energized' |
-  'Fire Trap' |
-  'Flinch' |
-  /**
-   * For Air Balloon
-   */
-  'Float' |
-  /**
-   * For Telekinesis
-   */
-  'FloatUnintentional' |
-  'Focused' |
-  'Frozen' |
-  'Grounded' |
-  'Ingrained' |
-  'Levitating' |
-  'Outraged' |
-  'Paralyzed' |
-  'Petal Dancing' |
-  'Poison' |
-  'PoisonBad' |
-  'Protect' |
-  'ProtectQuick' |
-  'Quick' |
-  'Raid' |
-  'Raid Protect' |
-  'Recharge' |
-  'Safeguard' |
-  'Seeded' |
-  'SkyDropping' |
-  'Speechless' |
-  'Switcherooed' |
-  'Thrashing' |
-  'Underground' |
-  'Underwater' |
-  'InAir' |
-  'Bouncing' |
-  'Wishful' |
-  'WindingRazors' |
-  'SkullDrawn' |
-  'SkyPrepared' |
-  'Immobile' |
-  'Charged' |
-  'Infatuated' |
-  'ProtectWide' |
-  'Enduring' |
-  'Substituting' |
-  'Lucky' |
-  'Taunted' |
-  'Minimized' |
-  'Electrified' |
-  'MatUp' |
-  'Powdered' |
-  'Geomancying' |
-  'ProtectCrafty' |
-  'ProtectKing' |
-  'ProtectSpiky'
 
 /**
  * Represents a status effect or condition in battle.

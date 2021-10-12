@@ -1,4 +1,4 @@
-import { ItemId } from "./type-item"
+import { ItemId } from "./items-list"
 
 export const BALLS_A: ItemId[] = [
   'pokeball', 'lureball', 'levelball', 'loveball', 'moonball'
