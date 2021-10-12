@@ -97,6 +97,7 @@ export function attack(params: AttackParams): Log {
     console.warn('Target undefined', caster, move, prefix)
     return log
   }
+  move.failed = false // Reset if necessary
   // Apply effects before attack occurs
   // Items
   const casterItem = caster.heldItem
@@ -114,12 +115,37 @@ export function attack(params: AttackParams): Log {
     caster, target, move, field, prefix, targetPrefix
   }
 
+  let targetList: (Pokemon | undefined)[] = [target]
+  if (move.aoe === 'Random Opponent') {
+    targetList[0] = randomItem(params.targets.filter(t => !t.fainted))
+  } else if (move.aoe === 'All Opponents') {
+    targetList = params.targets
+  } else if (move.aoe === 'Nearby Opponents') {
+    const indexOfOpponent = params.targets.indexOf(target)
+    if (indexOfOpponent <= -1) {
+      // Just in case
+      // If there are less than 3, pass undefineds and handle them below
+      targetList = [target, params.targets[0], params.targets[1]]
+    } else {
+      targetList = [
+        params.targets[indexOfOpponent - 1],
+        target,
+        params.targets[indexOfOpponent + 1],
+      ]
+    }
+  } else if (move.aoe === 'Everyone') {
+    const indexOfPlayer = params.casters.indexOf(caster)
+    // Get everyone sans player
+    targetList = [
+      ...params.targets,
+      ...params.casters.slice(0, indexOfPlayer),
+      ...params.casters.slice(indexOfPlayer + 1)
+    ]
+  }
+
   if (move.onGetType) {
     move.type = move.onGetType(caster, field, move)
   }
-
-  // TODO: Will this raise a problem for ally moves since target is fixed?
-  log.push(move.onBeforeMove?.(moveInput))
 
   // Apply Fire & Water Pledge
   // We cannot directly control secondary effects in our model
@@ -130,9 +156,6 @@ export function attack(params: AttackParams): Log {
 
   if (casterItem && !caster.heldItemConsumed && !field.magicRoom) {
     log.push(casterItem.onCasterMove?.(caster, target, move, caster.heldItemConsumed))
-  }
-  if (targetItem && !target.heldItemConsumed && !field.magicRoom) {
-    log.push(targetItem.onTargetMove?.(caster, target, move, target.heldItemConsumed))
   }
   if (field.weather) {
     log.push(field.weather.onCasterMove?.(caster, target, move))
@@ -154,37 +177,51 @@ export function attack(params: AttackParams): Log {
     log.add(`${target.species} fainted!`)
   }
 
+  // Will this fail once and not for others? I don't think so?
+  log.push(move.onBeforeMove?.(moveInput))
   if (move.failed) return log // No-op. Exit now.
 
   // Create move
   log.add(`${prefix} ${caster.species} used ${move.name}`)
 
-  let statusLog, tempStatusLog;
-  if (move.power > 0 && target.status) {
-    statusLog = target.status.onTargetMove?.(moveInput)
-  }
-  tempStatusLog = new Log()
-  if (move.power > 0 && target.conditions) {
-    target.conditions.forEach(condition => {
-      tempStatusLog.push(condition.onTargetMove?.(moveInput))
-    })
-  }
-  if (move.power > 0 && caster.conditions) {
-    caster.conditions.forEach(condition => {
-      tempStatusLog.push(condition.onTargetMove?.(moveInput))
-    })
-  }
+  const statusLog = new Log()
+  const tempStatusLog = new Log();
+  // This might be verbose
+  targetList.forEach(target => {
+    if (!target) return
+    moveInput.target = target
 
-  if (move.failed) {
-    if (statusLog) {
-      log.push(statusLog)
+    if (targetItem && !target.heldItemConsumed && !field.magicRoom) {
+      log.push(targetItem.onTargetMove?.(caster, target, move, target.heldItemConsumed))
+    }
+
+    if (move.power > 0 && target.status) {
+      statusLog.push(target.status.onTargetMove?.(moveInput))
+    }
+    if (move.power > 0 && target.conditions) {
+      target.conditions.forEach(condition => {
+        tempStatusLog.push(condition.onTargetMove?.(moveInput))
+      })
+    }
+    if (move.power > 0 && caster.conditions) {
+      caster.conditions.forEach(condition => {
+        tempStatusLog.push(condition.onTargetMove?.(moveInput))
+      })
     }
   
-    if (tempStatusLog) {
-      log.push(tempStatusLog)
+    if (move.failed) {
+      if (statusLog) {
+        log.push(statusLog)
+      }
+    
+      if (tempStatusLog) {
+        log.push(tempStatusLog)
+      }
+      // Splice out this target from the targetList
+      targetList.splice(targetList.indexOf(target), 1)
     }
-    return log // Second no-op. Exit now.
-  }
+  })
+
 
   let adjustedDmg = 0
   if (move.aoe === 'Self') {
@@ -212,33 +249,6 @@ export function attack(params: AttackParams): Log {
     })
   } else {
     // Damage-dealing move
-    let targetList: (Pokemon | undefined)[] = [target]
-    if (move.aoe === 'Random Opponent') {
-      targetList[0] = randomItem(params.targets)
-    } else if (move.aoe === 'All Opponents') {
-      targetList = params.targets
-    } else if (move.aoe === 'Nearby Opponents') {
-      const indexOfOpponent = params.targets.indexOf(target)
-      if (indexOfOpponent <= -1) {
-        // Just in case
-        // If there are less than 3, pass undefineds and handle them below
-        targetList = [target, params.targets[0], params.targets[1]]
-      } else {
-        targetList = [
-          params.targets[indexOfOpponent - 1],
-          target,
-          params.targets[indexOfOpponent + 1],
-        ]
-      }
-    } else if (move.aoe === 'Everyone') {
-      const indexOfPlayer = params.casters.indexOf(caster)
-      // Get everyone sans player
-      targetList = [
-        ...params.targets,
-        ...params.casters.slice(0, indexOfPlayer),
-        ...params.casters.slice(indexOfPlayer)
-      ]
-    }
     const many = targetList.filter(t => t).length > 1
     // Adjust move power based on the number of targets
     move.power /= targetList.length
@@ -301,14 +311,6 @@ export function attack(params: AttackParams): Log {
       moveInput.damage = adjustedDmg
   
       // TODO: Will this be a problem for certain ally moves?
-      if (statusLog) {
-        log.push(statusLog)
-      }
-  
-      if (tempStatusLog) {
-        log.push(tempStatusLog)
-      }
-  
       log.push(move.onAfterMove?.(moveInput))
       // TODO: Will this be a problem for certain ally moves?
       if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMove && !field.magicRoom) {
@@ -332,6 +334,8 @@ export function attack(params: AttackParams): Log {
         log.push(targetAbility.onMoveHit?.(caster, target, move))
       }
     })
+    log.push(statusLog)
+    log.push(tempStatusLog)
   }
 
   return log

@@ -1044,13 +1044,13 @@ export const Inventory: Inventory = {
       return new Log()
         .push(APPLY_TEMP_STATUS(caster, {...StatusMap['Float']}))
     },
-    onAfterTargetMove: (caster) => {
-      if (caster.heldItemConsumed) return new Log()
-      removeCondition(caster, 'Float')
-      caster.heldItemConsumed = true
-      caster.heldItemTotallyConsumed = true
+    onAfterTargetMove: (_, target) => {
+      if (target.heldItemConsumed) return new Log()
+      removeCondition(target, 'Float')
+      target.heldItemConsumed = true
+      target.heldItemTotallyConsumed = true
       return new Log()
-        .add(`${caster.species}'s balloon popped!`)
+        .add(`${target.species}'s balloon popped!`)
     },
   },
   healthwing: {

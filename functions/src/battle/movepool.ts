@@ -3034,7 +3034,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Ice',
     flavor: 'The user conjures a snowstorm.',
-    aoe: 'Everyone',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = new Log()
@@ -5138,7 +5138,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Water',
     flavor: 'The user conjures a rain storm through a fancy dance.',
-    aoe: 'Everyone',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = new Log()
@@ -5223,7 +5223,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, accuracy: Infinity, criticalHit: 0,
     flavor: `The user's body becomes translucent and adopts the same type as the target.`,
-    aoe: 'Self',
+    aoe: 'Single Opponent',
     onBeforeMove: noop,
     onAfterMove: ({caster, target}) => {
       const log = new Log()
@@ -5505,7 +5505,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Ground',
     flavor: 'The user conjures strong wings and sand onto the battlefield.',
-    aoe: 'Everyone',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = new Log()
@@ -6373,7 +6373,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Fire',
     flavor: 'The user draws the sun to the battlefield. Better put on your sunglasses, as it gets pretty bright and hot.',
-    aoe: 'Everyone',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = new Log()
@@ -6645,6 +6645,10 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onBeforeMove: (inp) => {
       noop(inp)
+      if (['Sandygast', 'Pallosand', 'Diglett', 'Dugtrio'].includes(inp.target.species)) {
+        inp.move.failed = true
+        return new Log().add(`${inp.target.species} cannot float`)
+      }
       return failsIfGravity(inp)
     },
     onAfterMove: ({target}) => {
@@ -6917,7 +6921,7 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense', priority: -7,
     accuracy: Infinity, criticalHit: 0, power: 0,
     flavor: 'The user causes the battlefield to warp, making slow fast and vice versa.',
-    aoe: 'Everyone',
+    aoe: 'Self',
     onBeforeMove: noop,
     onAfterMove: ({field}) => {
       const log = new Log()

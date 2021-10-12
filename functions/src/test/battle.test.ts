@@ -28,7 +28,7 @@ const MAGIKARP: Pokemon = {
   type1: 'Water',
   hp: 1,
   attack: 1,
-  defense: 1,
+  defense: 100,
   spAttack: 1,
   spDefense: 1,
   speed: 1,
@@ -48,7 +48,7 @@ const GOLEM: Pokemon = {
   currentHp: 100,
   totalHp: 100,
   move: 'Tackle',
-  movePrimary: Movepool.Tackle,
+  movePrimary: Movepool.Splash,
   fainted: false,
   type1: 'Rock',
   type2: 'Ground',
@@ -499,9 +499,12 @@ test('Technical Record replacement', t => {
   magikarp.heldItem = {...Inventory["tr-Agility"]!}
   magikarp.movePrimary = Movepool.Agility // Force replace
   magikarp.conditions = [{...StatusMap.Encore}]
+  magikarp.totalHp = 10000 // Guarantee Magikarp doesn't faint
+  magikarp.currentHp = 10000
   const golem = {...GOLEM}
 
   const log = turn([magikarp], [golem], FIELD_BAY, 0)
+  t.log(log)
   t.true(log.msg.includes('Your Magikarp used Agility'))
   // Verify that the move returns at the end of the turn
   t.is(magikarp.movePrimary.name, 'Splash')
@@ -728,6 +731,19 @@ test('Move - Hyper Beam', t => {
   t.true(log.msg.includes('Magikarp must recharge!'))
 })
 
+test('Move - Reflect Type', t => {
+  const magikarp = {...MAGIKARP}
+  const golem = {...GOLEM}
+  const move = {...Movepool['Reflect Type']}
+  attack({
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem],
+    move, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.is(magikarp.type1, 'Rock')
+  t.is(magikarp.type2, 'Ground')
+})
+
 test('Aoe - Self', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
@@ -850,4 +866,81 @@ test('Substitute - Sound', t => {
   t.not(golem.currentHp, golem.totalHp, 'Golem took no damage')
   t.false(log.msg.includes('The substitute took the damage'))
   t.false(log.msg.includes('The substitute broke'))
+})
+
+test('Item - Air Balloon', t => {
+  const magikarp = {...MAGIKARP}
+  magikarp.heldItem = Inventory.absorbbulb
+  magikarp.heldItemConsumed = false
+  magikarp.heldItemTotallyConsumed = false
+
+  const golem = {...GOLEM}
+  golem.heldItem = Inventory.airballoon
+  golem.heldItemConsumed = false
+  golem.heldItemTotallyConsumed = false
+  golem.conditions = [StatusMap['Float']]
+
+  const move = {...Movepool['Earthquake']}
+  move.accuracy = Infinity
+
+  const log = attack({
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem],
+    move, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.is(golem.currentHp, golem.totalHp, 'No damage should be done')
+
+  const popMove = {...Movepool['Acid']}
+  log.push(attack({
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem],
+    move: popMove, field: FIELD_BAY, prefix: 'Your',
+  }))
+  t.log(log)
+  t.true(log.msg.includes(`Golem's balloon popped!`))
+  t.not(golem.currentHp, golem.totalHp, 'Golem should take damage')
+  t.true(golem.heldItemTotallyConsumed)
+  t.false(magikarp.heldItemTotallyConsumed)
+})
+
+test('Item - EQ hits everyone but floaters', t => {
+  const magikarp = {...MAGIKARP}
+
+  const golem = {...GOLEM}
+  golem.conditions = [StatusMap['Float']]
+
+  const move = {...Movepool['Earthquake']}
+  move.accuracy = Infinity
+
+  attack({
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem, magikarp],
+    move, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.is(golem.currentHp, golem.totalHp, 'No damage should be done')
+  t.not(magikarp.currentHp, magikarp.totalHp, 'Damage should be done')
+})
+
+test('Status - ProtectWide', t => {
+  const magikarp = {...MAGIKARP}
+
+  const golem = {...GOLEM}
+  golem.conditions = [StatusMap['ProtectWide']]
+
+  const move = {...Movepool['Earthquake']}
+  move.accuracy = Infinity
+
+  attack({
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem],
+    move, field: FIELD_BAY, prefix: 'Your',
+  })
+  t.is(golem.currentHp, golem.totalHp, 'No damage should be done')
+
+  t.log(attack({
+    caster: golem, casters: [golem],
+    target: magikarp, targets: [magikarp],
+    move, field: FIELD_BAY, prefix: 'Your',
+  }))
+  t.not(magikarp.currentHp, magikarp.totalHp, 'Damage should be done')
 })

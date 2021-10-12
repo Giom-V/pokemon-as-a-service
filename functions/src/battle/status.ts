@@ -105,7 +105,7 @@ export const StatusMap: IStatusMap = {
     name: 'Confusion',
     turnsActive: 0,
     onTurnStart: (status, target, move) => {
-       if (status.turnsActive >= 5 || Math.random() < 0.25) {
+       if (status.turnsActive >= 4 || Math.random() < 0.25) {
         const index = target.conditions?.findIndex(condition => condition.name === 'Confusion')
         if (index) {
           target.conditions?.splice(index, 1)
@@ -239,7 +239,7 @@ export const StatusMap: IStatusMap = {
       if (getCondition(target, 'Grounded')) return log // not really floating
       if (move.type === 'Ground' && !getCondition(target, 'Ingrained')) {
         move.failed = true
-        log.add('The target is floating in the air!')
+        log.add(`${target.species} is floating in the air!`)
       }
       return log
     },
@@ -548,6 +548,10 @@ export const StatusMap: IStatusMap = {
       log.push(logDamage(caster, caster.totalHp / ratio))
       move.failed = true
       return log
+    },
+    onTurnEnd: (caster) => {
+      removeCondition(caster, 'Powdered')
+      return new Log()
     }
   },
   Protect: {
@@ -654,8 +658,8 @@ export const StatusMap: IStatusMap = {
       return nop()
     },
     onTargetMove: ({target, move}) => {
-      if (move.aoe === 'All Opponents' || move.aoe === 'Everyone'
-          || move.aoe === 'Nearby Opponents') {
+      if (!getCondition(target, 'ProtectWide')) return new Log()
+      if (['All Opponents', 'Everyone', 'Nearby Opponents'].includes(move.aoe)) {
         move.failed = true // Move fails
         return new Log().add(`${target.species} protected itself!`)
       }
