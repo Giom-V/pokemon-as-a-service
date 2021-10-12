@@ -3,7 +3,7 @@ import { EvolutionEntry, EvolutionEntryFunction, ItemAvailability, useItem, getP
 import * as P from '../type-pokemon'
 import * as Pkmn from '../pokemon'
 import { Globe } from '../locations-list'
-import { ItemId } from '../type-item'
+import { ItemId } from '../items-list'
 import { BadgeId } from '../pokemon/types'
 import { Badge, Pokemon } from '../badge2'
 
