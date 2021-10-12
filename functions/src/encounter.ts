@@ -1260,7 +1260,13 @@ export const ENCOUNTERS: EncounterTable = {
   dreamball: ENCOUNTERS_DREAM,
   repeatball: (user) => {
     const validBadges = user.currentBadges.map(
-      x => new Badge(x).toSimple()
+      x => {
+        const badge = new Badge(x)
+        badge.shiny = false
+        badge.variant = undefined
+        // Keep Gender & Form
+        return badge.toString()
+      }
     ).filter(
       badge => SHINY_LIST.includes(badge) && !invalidList.includes(badge)
     )
