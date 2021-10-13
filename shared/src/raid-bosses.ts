@@ -423,7 +423,7 @@ export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}
 export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}} = {
   Bay: {
     2: [{
-      species: Pokemon(P.Palpitoad, {var: 2})
+      species: Pokemon(P.Tympole, {var: 2})
     }, {
       species: Pokemon(P.Lickitung, {var: 3})
     }],
@@ -501,7 +501,7 @@ export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}}
       species: Pokemon(P.Girafarig, {var: 3})
     }],
     4: [{
-      species: Pokemon(P.Zebstrika, {var: 1})
+      species: Pokemon(P.Zebstrika, {var: 2})
     }, {
       species: Pokemon(P.Girafarig, {var: 3})
     }],
@@ -559,7 +559,7 @@ export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}}
   },
   Forest: {
     2: [{
-      species: Pokemon(P.Tranquill, {var: 2})
+      species: Pokemon(P.Pidove, {var: 2})
     }, {
       species: Pokemon(P.Nuzleaf, {var: 3})
     }],
