@@ -1,14 +1,13 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { ItemEntry } from './items'
-import { Badge, pokemonForms } from './shared/badge'
-import { Notification, UserDoc, Users } from './db-types';
+import { Badge, MATCH_GTS } from './shared/badge2'
+import { Notification, Users } from './db-types';
 import { randomItem } from './utils';
 import * as Pkmn from './shared/pokemon'
 import { tradeEvolutionsMap, ItemBasedFunction, trainerVerify, swap } from './gts.utils';
 import { ITEMS } from './shared/items-list';
-import { ItemId, pokeball } from './shared/type-item';
-import { BadgeId } from './shared/pokemon/types';
+import { ItemId } from './shared/type-item';
+import { BadgeId, pokemonForms } from './shared/pokemon/types';
 import * as P from './shared/type-pokemon'
 import { hasItem } from './users.utils';
 import * as A from './adventure-log'
@@ -128,7 +127,7 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
 
   for (let i = 0; i < entries.length; i++) {
     const data = entries[i]! as GtsQueryEntry
-    const badgeString = Badge.toSimpleString(data.speciesId)
+    const badgeString = new Badge(data.speciesId).toSimple()
     try {
       const noteworthy = (() => {
         if (tradeEvolutionsMap[badgeString]) {
@@ -145,9 +144,9 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
       })()
       queryEntries.push({
         id: data.id,
-        species: Badge.toLabel(data.speciesId),
+        species: new Badge(data.speciesId).toLabel(),
         speciesId: data.speciesId,
-        lookingFor: Badge.toLabel(data.lookingForId),
+        lookingFor: new Badge(data.lookingForId).toLabel(),
         lookingForId: data.lookingForId,
         heldItem: data.heldItem,
         lookingForItem: data.lookingForItem,
@@ -255,12 +254,12 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', `Pokémon ${lookingForId} does not exist`)
   }
 
-  if (!pokemonForms.includes(Badge.toBadge(speciesId).form)) {
-    throw new functions.https.HttpsError('invalid-argument', `Pokémon ${speciesId} cannot exist`)
+  if (!pokemonForms.includes(new Badge(speciesId).form) && new Badge(speciesId).form) {
+    throw new functions.https.HttpsError('invalid-argument', `Your Pokémon ${speciesId} cannot exist`)
   }
 
-  if (!pokemonForms.includes(Badge.toBadge(lookingForId).form)) {
-    throw new functions.https.HttpsError('invalid-argument', `Pokémon ${lookingForId} cannot exist`)
+  if (!pokemonForms.includes(new Badge(lookingForId).form) && new Badge(lookingForId).form) {
+    throw new functions.https.HttpsError('invalid-argument', `Seeking Pokémon ${lookingForId} cannot exist`)
   }
 
   if (heldItem && !ITEMS[heldItem]) {
@@ -292,7 +291,7 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
         throw new functions.https.HttpsError('invalid-argument', 'User does not exist')
       }
 
-      const user = userRef.data() as UserDoc
+      const user = userRef.data() as Users.Doc
       const {currentBadges} = user
       console.debug(userId, lookingForId)
 
@@ -319,8 +318,8 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
   // Create listing
   const gtsEntry: GtsEntry = {
     user: userId,
-    speciesId,
-    lookingForId,
+    speciesId: new Badge(speciesId).toString(),
+    lookingForId: new Badge(lookingForId).toString(),
     completed: false,
     stale: false,
     timestampInitiated: FieldValue.serverTimestamp(),
@@ -371,7 +370,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       if (!merchantDoc.exists) {
         throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
       }
-      const merchant = merchantDoc.data() as UserDoc
+      const merchant = merchantDoc.data() as Users.Doc
 
       const gtsRef = db.collection('gts').doc(tradeId)
       const gtsDoc = await transaction.get(gtsRef)
@@ -388,7 +387,9 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
       const lookingForId = (() => {
         const lookingForOriginal = gtsDoc.data()!.lookingForId
-        if (tradeSpeciesId && Badge.containsExactSpecies([tradeSpeciesId], lookingForOriginal)) {
+        // I forget what this does.
+        const has = Badge.match(lookingForOriginal, [tradeSpeciesId], MATCH_GTS)
+        if (tradeSpeciesId && has.match) {
           return tradeSpeciesId
         } else if (!tradeSpeciesId) {
           return lookingForOriginal
@@ -434,7 +435,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
 
       const sellerRef = db.collection('users').doc(user)
       const sellerDoc = await transaction.get(sellerRef)
-      const seller = sellerDoc.data() as UserDoc
+      const seller = sellerDoc.data() as Users.Doc
       try {
         trainerVerify(seller as Users.Doc, speciesId, heldItem)
       } catch(e) {
@@ -665,7 +666,7 @@ exports.gts_cancel = functions.https.onCall(async (data, context) => {
 // Create one virtual trade everyday, then evaluate later
 exports.gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async (_) => {
   const userDoc = await db.collection('users').doc('npc-joey').get()
-  const user = userDoc.data() as UserDoc
+  const user = userDoc.data() as Users.Doc
   const potentialTrades = [{
     speciesId: P.Machoke,
     lookingForId: P.Kadabra,
