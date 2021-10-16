@@ -269,7 +269,7 @@ export const move_deleter = functions.https.onCall(async (data: MoveDeleterReque
     }
 
     const index = user.currentBadges.indexOf(species)
-    badge.variant = 0
+    badge.variant = undefined // Null-ify var
     user.currentBadges[index] = badge.toString()
 
     t.update<Users.Doc>(userDoc.ref, {
