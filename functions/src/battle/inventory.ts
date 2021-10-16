@@ -383,7 +383,7 @@ export const Inventory: Inventory = {
   },
   enigma: {
     name: 'Enigma Berry',
-    onAfterTargetMove: (_, target: Pokemon, move: Move<unknown>, consumed: boolean, __) => {
+    onAfterTargetMove: (_, target: Pokemon, move: Move, consumed: boolean, __) => {
       const typeEffective = typeMultiplier(target, move.type)
       const log = new Log()
       if (typeEffective.mult > 1 && !consumed) {

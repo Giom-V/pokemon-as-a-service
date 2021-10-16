@@ -5,7 +5,7 @@ import {PokemonDoc, Type} from './shared/pokemon/types'
 import {ItemId} from './shared/type-item'
 import * as Utils from './utils'
 import { typeMatchup } from './battle/matchup'
-import { Movepool, getCondition } from './battle/movepool'
+import { Movepool, getCondition, APPLY_TEMP_STATUS } from './battle/movepool'
 import { Inventory } from './battle/inventory'
 import { BATTLE_TIERS, Tier } from './shared/battle-tiers'
 import { BattleStadium, Users } from './db-types'
@@ -27,13 +27,14 @@ import { MoveId } from './shared/type-move'
 import { salamander } from './salamander'
 import { RuntimeOptions } from 'firebase-functions'
 import { forEveryUser } from './admin'
+import { StatusMap } from './battle/status'
 
 class CriticalHit extends Log {
   crit: boolean
   chance: number
 }
 // https://bulbapedia.bulbagarden.net/wiki/Critical_hit
-export const criticalHit = (caster: Pokemon, move: Move<MoveId>): CriticalHit => {
+export const criticalHit = (caster: Pokemon, move: Move): CriticalHit => {
   let chance = 0.1 * move.criticalHit * (getCondition(caster, 'Raid') ? 2 : 1)
   const log = new CriticalHit()
   log.crit = Math.random() < chance
@@ -81,7 +82,7 @@ function applyLightScreen(field: Field, prefix: Prefix) {
 interface AttackParams {
   caster: Pokemon,
   target: Pokemon,
-  move: Move<MoveId>
+  move: Move
   field: Field
   prefix: Prefix
   casters: Pokemon[]
@@ -255,6 +256,7 @@ export function attack(params: AttackParams): Log {
     move.power *= (targetList.length > 1 ? 1.2 : 1)
     targetList.forEach(target => {
       if (!target) return // This target is undefined
+      moveInput.target = target
       // Check accuracy
       if (move.accuracy < Math.random()) {
         if (many) {
@@ -323,6 +325,10 @@ export function attack(params: AttackParams): Log {
         target.conditions.forEach(condition => {
           log.push(condition.onAfterTargetMove?.(moveInput))
         })
+      }
+      // Mark as hit for moves like Alvalanche
+      if (!getCondition(target, 'Already Hit')) {
+        APPLY_TEMP_STATUS(target, {...StatusMap['Already Hit']})
       }
       if (target.currentHp <= 0) {
         target.fainted = true
@@ -404,7 +410,7 @@ export function byPriority(action1: SpeedAlignedAction, action2: SpeedAlignedAct
 }
 
 class MoveSelection extends Log {
-  move: Move<MoveId>
+  move: Move
   target: Pokemon
 }
 type BattlePosition = 'PRIMARY' | 'SECONDARY'
@@ -437,7 +443,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     return validTargets[0]
   })()
 
-  const move: Move<MoveId> = (() => {
+  const move: Move = (() => {
     // Custom move logic for opponents
     if (options?.moveLogic && prefix === 'Opposing') {
       const logicalMove = options.moveLogic(caster, turnCount, inTurnCount)
@@ -449,7 +455,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
 
     // Secondary move logic
     if (!getCondition(caster, 'Raid') && caster.moveSecondary?.length! > 0 && turnCount === 0 && inTurnCount === 0) {
-      const supportMove = {...randomItem(caster.moveSecondary!)} as Move<MoveId>
+      const supportMove = {...randomItem(caster.moveSecondary!)} as Move
       if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
         return supportMove
       }
@@ -484,7 +490,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     if (getCondition(caster, 'Raid') && caster.moveSecondary?.length! > 0 && !(turnCount % 3) && inTurnCount === 1) {
       console.debug(`${caster.moveSecondary![0].name} - ${caster.species} - OK`)
       // Use once every 3 turns in a second slot
-      const supportMove = {...randomItem(caster.moveSecondary!)} as Move<MoveId>
+      const supportMove = {...randomItem(caster.moveSecondary!)} as Move
       if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
         return supportMove
       }
@@ -643,7 +649,7 @@ export interface SpeedAlignedAction {
   caster: SortablePokemon
   target: SortablePokemon
   targets: Pokemon[]
-  move: Move<MoveId>
+  move: Move
   label: 'Your' | 'Opposing'
 }
 
@@ -865,7 +871,7 @@ export interface BattleOptions {
   lossMsg?: string
   victoryMsg?: string
   targetingLogic?: (self: Pokemon, turnCount: number, targets: Pokemon[]) => Pokemon
-  moveLogic?: (self: Pokemon, turnCount: number, inTurnCount: number) => Move<MoveId> | undefined
+  moveLogic?: (self: Pokemon, turnCount: number, inTurnCount: number) => Move | undefined
   pctLogs: Array<Array<number | string>>
 }
 

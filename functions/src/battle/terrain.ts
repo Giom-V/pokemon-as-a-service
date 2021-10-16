@@ -7,8 +7,8 @@ export interface TerrainEvent {
   name: string
   turnsActive: number
   terrainPulse: Type
-  onCasterMove?:   (caster: Pokemon, target: Pokemon, move: Move<MoveId>) => Log
-  onAfterCasterMove?:   (caster: Pokemon, target: Pokemon, move: Move<MoveId>) => Log
+  onCasterMove?:   (caster: Pokemon, target: Pokemon, move: Move) => Log
+  onAfterCasterMove?:   (caster: Pokemon, target: Pokemon, move: Move) => Log
   onTurnEnd?:      (battlers: Pokemon[]) => Log
 }
 

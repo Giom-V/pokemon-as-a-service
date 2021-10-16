@@ -11,7 +11,7 @@ export interface WeatherEvent {
   weatherBall: Type
   onActivation?:   (battlers: Pokemon[]) => Log
   onDeactivation?: (battlers: Pokemon[]) => Log
-  onCasterMove?:   (caster: Pokemon, target: Pokemon, move: Move<unknown>) => Log
+  onCasterMove?:   (caster: Pokemon, target: Pokemon, move: Move) => Log
   onTurnEnd?:      (battlers: Pokemon[]) => Log
 }
 

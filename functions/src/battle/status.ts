@@ -18,6 +18,14 @@ export const StatusMap: IStatusMap = {
       return log
     },
   },
+  'Already Hit': {
+    name: 'Already Hit',
+    turnsActive: 0,
+    onTurnEnd: (target) => {
+      removeCondition(target, 'Already Hit')
+      return new Log()
+    }
+  },
   Asleep: {
     name: 'Asleep',
     turnsActive: 0,
@@ -691,6 +699,7 @@ export const StatusMap: IStatusMap = {
     onTargetMove: (input) => {
       const log = new Log()
       const {target, move} = input
+      if (!getCondition(target, 'Raid Protect')) return new Log()
 
       if (move.power) {
         target['raidProtectTurns']--

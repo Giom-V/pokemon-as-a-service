@@ -21,8 +21,8 @@ export interface Pokemon extends PokemonDoc {
    * Flinch.
    */
   conditions?: Status[]
-  movePrimary: Move<MoveId> | Move<MoveId>[]
-  moveSecondary?: Move<MoveId>[]
+  movePrimary: Move | Move[]
+  moveSecondary?: Move[]
   fainted: boolean
   moves: {
     lastMove: string
@@ -70,7 +70,7 @@ export interface MoveInput {
   /**
    * The Move being used
    */
-  move: Move<MoveId>
+  move: Move
   /**
    * Current metadata about the battlefield
    */
@@ -99,11 +99,11 @@ export type AreaOfEffect = 'Random Opponent' | 'Single Opponent' |
 /**
  * Represents all of the information pertaining to a Move
  */
-export interface Move<K> {
+export interface Move {
   /**
    * User-friendly label for the move
    */
-  name: K
+  name: string
   /**
    * The type that this move is. Mostly useful for type-effectiveness
    * calculations.
@@ -160,7 +160,7 @@ export interface Move<K> {
    * This should be implemented in contexts where the move's type may change.
    * This should be run in the move selection to make it more reliable.
    */
-  onGetType?: (caster: Pokemon, field: Field, move: Move<MoveId>) => Type
+  onGetType?: (caster: Pokemon, field: Field, move: Move) => Type
   /**
    * Logic to run before the move is used.
    */
@@ -186,19 +186,19 @@ export interface Item {
   /**
    * Logic to run right before you use a move.
    */
-  onCasterMove?:  (caster: Pokemon, target: Pokemon, move: Move<MoveId>, consumed: boolean) => Log
+  onCasterMove?:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean) => Log
   /**
    * Logic to run right before a move will hit you.
    */
-  onTargetMove?:  (caster: Pokemon, target: Pokemon, move: Move<MoveId>, consumed: boolean) => Log
+  onTargetMove?:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean) => Log
   /**
    * Logic to run after you use a move.
    */
-  onAfterCasterMove?:  (caster: Pokemon, target: Pokemon, move: Move<MoveId>, consumed: boolean, damage: number) => Log
+  onAfterCasterMove?:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean, damage: number) => Log
   /**
    * Logic to run right after a move hits you.
    */
-  onAfterTargetMove?:  (caster: Pokemon, target: Pokemon, move: Move<MoveId>, consumed: boolean, damage: number) => Log
+  onAfterTargetMove?:  (caster: Pokemon, target: Pokemon, move: Move, consumed: boolean, damage: number) => Log
   /**
    * Logic to run at the end of each turn.
    */
@@ -228,7 +228,7 @@ export interface Status {
   /**
    * Logic to run at the start of each turn.
    */
-  onTurnStart?:  (status: Status, battler: Pokemon, move: Move<MoveId>) => Log
+  onTurnStart?:  (status: Status, battler: Pokemon, move: Move) => Log
   /**
    * Logic to run before when the move is about to hit you.
    */
@@ -250,8 +250,8 @@ export interface Ability {
   name: string
   turn: number
   onBattleStart?: (caster: Pokemon, target: Pokemon) => Log
-  onMoveUsed?:    (caster: Pokemon, move: Move<MoveId>) => Log
-  onMoveHit?:     (caster: Pokemon, target: Pokemon, move: Move<MoveId>) => Log
+  onMoveUsed?:    (caster: Pokemon, move: Move) => Log
+  onMoveHit?:     (caster: Pokemon, target: Pokemon, move: Move) => Log
   onTurnEnd?:     (caster: Pokemon) => Log
   onItemUsed?:    (caster: Pokemon, item: Item) => Log
 }
