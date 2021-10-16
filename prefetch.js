@@ -142,7 +142,7 @@ async function getPrelimInfo(id, gen) {
   const text = await page.text()
   const tms = (await getTms(id)).split('\n').slice(1).join('\n')
   let entry = `
-  'potw-${id}': {
+  'potw-${id}': ensurePkmn({
     species: '${parseSpecies(text, gen)}', ${parseTypes(text, gen)}
     tiers: [], shiny: 'FALSE',
     eggBase: FIXME, eggGroup: [${parseEggGroup(text, gen)}],
@@ -151,13 +151,14 @@ async function getPrelimInfo(id, gen) {
     ${parseStats(text, gen)}
     move: ['FIXME'],
     moveTMs: ${tms}
-  },
+  }),
   `
   console.log(entry)
 }
 
 (async () => {
   const res = await (async () => {
+    // node prefetch.js 650 xy
     return await getPrelimInfo(process.argv[2], process.argv[3])
   })()
 })()

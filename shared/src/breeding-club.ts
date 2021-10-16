@@ -21,8 +21,10 @@ export const babyProduced: BadgeId[] = [
 export const parents: BadgeId[] = [
   Pokemon(P.Croagunk, {var: 1}),
   Pokemon(P.Croagunk, {var: 2}),
+  Pokemon(P.Croagunk, {var: 3}),
   Pokemon(P.Toxicroak, {var: 1}),
   Pokemon(P.Toxicroak, {var: 2}),
+  Pokemon(P.Toxicroak, {var: 3}),
 ]
 
 export const history: BadgeId[] = [

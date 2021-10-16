@@ -10,7 +10,7 @@ export type Tier =
   'Emerald Cup' |
   'Platinum Cup' |
   'Plasma Cup' |
-  // 'Kalos Kup' |
+  // 'Kalos Cup' |
   'Tiny Cup'
   // 'Sky Cup' |
   // 'Beginners Cup'
@@ -455,4 +455,5 @@ export const BATTLE_TIERS: Record<Tier, BattleTier> = {
   'Platinum Cup': PlatinumCup,
   'Plasma Cup': PlasmaCup,
   'Tiny Cup': TinyCup,
+  // 'Kalos Cup': Traditional,
 }

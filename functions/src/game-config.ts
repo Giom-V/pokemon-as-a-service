@@ -10,7 +10,7 @@ export const MAIL_BADGES = {
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
   tm: 'tm-Electroweb',
-  tr: 'tr-Venom Drench',
+  tr: 'tr-Acupressure',
 }
 
 export const adminIds = [

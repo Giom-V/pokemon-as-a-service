@@ -29,7 +29,9 @@ set -e
 # done
 
 # PKMN one-offs
-pkId="413-plant-female"
+pkId="492-sky"
+
+
 curl "https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-${pkId}.png?alt=media" \
     --output "./images/sprites/pokemon/potw-${pkId}.png"
 curl "https://firebasestorage.googleapis.com/v0/b/pokemon-of-the-week.appspot.com/o/badges%2Fpotw-${pkId}-shiny.png?alt=media" \

@@ -14,7 +14,7 @@ export interface RaidBattleSetting {
   buff: (opponent: Pokemon) => void
   moves: (self: Pokemon) => number
   targetingLogic: (self: Pokemon, turnCount: number, targets: Pokemon[]) => Pokemon
-  moveLogic: (self: Pokemon, turnCount: number, inTurnCount: number) => Move<MoveId> | undefined
+  moveLogic: (self: Pokemon, turnCount: number, inTurnCount: number) => Move | undefined
   pctLogs: Array<Array<number | string>>
   maxMembers: number
   /**
