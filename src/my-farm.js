@@ -61,7 +61,8 @@ class MyFarm extends PolymerElement {
             be attracted to the fruit.
         </p>
         <p>
-            You have harvested [[_formatNumber(berryGrown)]] berries.
+            You have harvested
+            <strong>[[_formatNumber(berryGrown)]] berries</strong>.
         </p>
       </collapsible-card>
 
@@ -236,6 +237,7 @@ class MyFarm extends PolymerElement {
         } catch (e) {
           alert(e)
         } finally {
+          this.$['items'].reset()
           button.disabled = false
         }
       }
