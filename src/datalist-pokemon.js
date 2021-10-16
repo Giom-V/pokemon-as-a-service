@@ -21,7 +21,7 @@ class PokemonDatalist extends PolymerElement {
     return html`
       <style include="shared-styles"></style>
 
-      <input id="search" type="search" list="list" />
+      <input id="search" type="search" list="list" placeholder="Select a Pokémon" />
 
       <datalist id="list">
         <template is="dom-repeat" items="[[availablePokemonList]]">
