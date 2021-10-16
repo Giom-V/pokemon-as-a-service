@@ -1115,10 +1115,10 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
     // Here we should update the record result (not a win) for every user.
     try {
       for (const userId of playerIds) {
-        return db.runTransaction(async transaction => {
+        await db.runTransaction(async transaction => {
           const userDoc = await transaction.get(db.collection('users').doc(userId))
           if (!userDoc.exists) return Promise.resolve()
-          const user = userDoc.data() as UserDoc
+          const user = userDoc.data() as Users.Doc
 
           let {raidRecord} = user
           if (raidRecord) {
@@ -1127,6 +1127,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
             raidRecord = [0, 0, 0, 0]
             raidRecord[result.result]++
           }
+          console.log(`${raidId} - Update loss raid record for ${userId}`)
           await transaction.update(userDoc.ref, { raidRecord })
           return userDoc.id
         })
@@ -1205,7 +1206,7 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
     } else {
       delete raidActive[raidId]
     }
-    await transaction.update(userRef.ref, { currentBadges, items, raidActive })
+    await transaction.update(userRef.ref, { currentBadges, items, raidRecord, raidActive })
     // Mark that the prize has been given to prevent duplicate awards
     if (claimUsers) {
       const updatedClaimUsers = claimUsers.filter(id => id !== userId)
