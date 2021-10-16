@@ -2244,6 +2244,7 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Hex', 'Dark Pulse', 'Switcheroo'],
+      ['Disarming Voice', 'Will-O-Wisp'],
     ],
   }),
   'potw-479-fan': ensurePkmnBuilder({
@@ -2264,6 +2265,7 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Shadow Ball', 'Switcheroo'],
+      ['Hex', 'Will-O-Wisp'],
     ],
   }),
   'potw-479-frost': ensurePkmnBuilder({
@@ -2284,6 +2286,7 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Dark Pulse', 'Switcheroo'],
+      ['Hex', 'Will-O-Wisp'],
     ],
   }),
   'potw-479-heat': ensurePkmnBuilder({
@@ -2304,6 +2307,7 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Disarming Voice', 'Switcheroo'],
+      ['Hex', 'Will-O-Wisp'],
     ],
   }),
   'potw-479-mow': ensurePkmnBuilder({
@@ -2324,6 +2328,7 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Hyper Voice', 'Switcheroo'],
+      ['Hex', 'Will-O-Wisp'],
     ],
   }),
   'potw-479-wash': ensurePkmnBuilder({
@@ -2344,6 +2349,7 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Signal Beam', 'Switcheroo'],
+      ['Hex', 'Will-O-Wisp'],
     ],
   }),
   'potw-480': ensurePkmnBuilder({

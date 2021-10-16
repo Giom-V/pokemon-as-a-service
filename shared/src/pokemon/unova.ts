@@ -2145,6 +2145,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Spark', 'Magnet Rise'],
+      ['Spark', 'Thunder Wave'],
     ],
   }),
   'potw-603': ensurePkmnBuilder({
@@ -2163,6 +2164,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Dragon Pulse', 'Magnet Rise'],
+      ['Crunch', 'Thunder Wave'],
     ],
   }),
   'potw-604': ensurePkmnBuilder({
@@ -2182,6 +2184,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Giga Drain', 'Dragon Pulse', 'Magnet Rise'],
+      ['Aqua Tail', 'Acid Spray', 'Ion Deluge']
     ],
   }),
   'potw-605': ensurePkmnBuilder({
@@ -2479,6 +2482,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Fake Out', 'Wide Guard'],
+      ['Knock Off', 'Taunt'],
     ],
   }),
   'potw-620': ensurePkmnBuilder({
@@ -2499,6 +2503,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Bounce', 'Wide Guard'],
+      ['Knock Off', 'Taunt'],
     ],
   }),
   'potw-621': ensurePkmnBuilder({
