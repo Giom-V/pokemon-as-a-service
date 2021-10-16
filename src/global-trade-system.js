@@ -16,7 +16,6 @@ import '@polymer/paper-item/paper-item.js';
 import './collapsible-card'
 
 import './shared-styles.js';
-import { Badge } from './shared/badge.js'
 import * as Sprite from './shared/sprites.js';
 import './trade-card.js';
 import * as Pkmn from './shared/pokemon'
@@ -30,6 +29,8 @@ import { ITEMS } from './shared/items-list'
  *   to find in Node Modules
  */
 import {CelSpec, TextFormatter} from 'cel-spec-js'
+import { Badge, Pokemon } from './shared/badge2';
+import { pokemonForms } from './shared/pokemon/types';
 
 class GlobalTradeSystem extends PolymerElement {
   static get template() {
@@ -121,136 +122,181 @@ class GlobalTradeSystem extends PolymerElement {
         }
       </style>
 
-      <div class="card">
-        The <b>Global Trade System</b> allows you to trade your Pokémon with trainers all around the world.
-        Each trainer can list several of their Pokémon in the GTS at a time. They can then specify which
-        Pokémon that they would like in return. If two trainers find a match, your Pokémon are traded!
-      </div>
+      <paper-tabs id="trade-category" selected="0">
+        <paper-tab data-key="gts">GTS</paper-tab>
+        <!--<paper-tab data-key="wt">Wonder Trade</paper-tab>-->
+        <paper-tab data-key="p2p">Private Trade</paper-tab>
+      </paper-tabs>
+      <div id="card-gts">
+        <div class="card">
+          The <b>Global Trade System</b> allows you to trade your Pokémon with trainers all around the world.
+          Each trainer can list several of their Pokémon in the GTS at a time. They can then specify which
+          Pokémon that they would like in return. If two trainers find a match, your Pokémon are traded!
+        </div>
 
-      <collapsible-card id="my-listing" hidden$="[[!myListingsCount]]">
-        <h2>
-          Your current entries in the GTS
-        </h2>
-        <template is="dom-repeat" items="[[gtsData]]" filter="_isMyEntry"
-            rendered-item-count="{{myListingsCount}}">
-          <img class="pokemon-badge" title="[[item.speciesId]]" src="[[item.src]]" /><br>
-          Looking for a <b>[[item.lookingFor]]</b><br>
+        <collapsible-card id="my-listing" hidden$="[[!myListingsCount]]">
+          <h2>
+            Your current entries in the GTS
+          </h2>
+          <template is="dom-repeat" items="[[gtsData]]" filter="_isMyEntry"
+              rendered-item-count="{{myListingsCount}}">
+            <img class="pokemon-badge" title="[[item.speciesId]]" src="[[item.src]]" /><br>
+            Looking for a <b>[[item.lookingFor]]</b><br>
 
-          <template is="dom-if" if="[[item.heldItem]]">
-            Holding <b>[[item.heldItem]]</b><br>
-          </template>
+            <template is="dom-if" if="[[item.heldItem]]">
+              Holding <b>[[item.heldItem]]</b><br>
+            </template>
 
-          <template is="dom-if" if="[[item.lookingForItem]]">
-            Seeking <b>[[item.lookingForItem]]</b><br>
-          </template>
+            <template is="dom-if" if="[[item.lookingForItem]]">
+              Seeking <b>[[item.lookingForItem]]</b><br>
+            </template>
 
-          <template is="dom-if" if="[[item.noteworthy]]">
-            This Pokémon will evolve into <b>[[item.noteworthy]]</b>
-            when someone receives it.
+            <template is="dom-if" if="[[item.noteworthy]]">
+              This Pokémon will evolve into <b>[[item.noteworthy]]</b>
+              when someone receives it.
+              <br>
+            </template>
+
             <br>
+            <paper-button on-click="_cancelListing">Cancel</paper-button>
+            <br><br>
           </template>
+        </collapsible-card>
 
+        <collapsible-card>
+          <paper-button raised on-click="showHistory" id="btn-history">Query trade history</paper-button>
+          <div id="gts-history">
+            <h2>My Trades</h2>
+            <b>My Created Trades</b>
+            <ul>
+              <template is="dom-repeat" items="{{historyTradesCreated}}">
+                <li>
+                  My <b>{{item.species}}</b> for <b>{{item.lookingFor}}</b>
+                  on {{item.date}}
+                </li>
+              </template>
+            </ul>
+
+            <b>My Completed Trades</b>
+            <ul>
+              <template is="dom-repeat" items="{{historyTradesCompleted}}">
+                <li>
+                  A <b>{{item.species}}</b> for my <b>{{item.lookingFor}}</b>
+                  on {{item.date}}
+                </li>
+              </template>
+            </ul>
+          </div>
+        </collapsible-card>
+
+        <collapsible-card>
+          <p><b>Add one of your Pokémon below</b></p>
+          <pokemon-picker id="pokemon"></pokemon-picker>
+          <div>
+            Optionally include an item in your trade.
+            Some items cause Pokémon to evolve!<br>
+            <item-picker id="bag"></item-picker>
+          </div>
+          Select the Pokémon you want in return.<br>
+
+          <pokemon-datalist id="lookingforpokemon" filter="base"></pokemon-datalist>
+          <input id="lookingforpokemonform" placeholder="Optional form" type="search" list="formlist" />
+          <input id="lookingforpokemonvar" placeholder="Optional variant" type="search" list="varlist" />
+          <input id="lookingforpokemongender" placeholder="Optional gender" type="search" list="genderlist" />
+          <paper-toggle-button id="lookingforpokemonshiny">Shiny</paper-toggle-button>
+
+          <datalist id="formlist">
+            <template is="dom-repeat" items="[[availablePokemonFormList]]">
+              <option value$="[[item]]">[[item]]</option>
+            </template>
+          </datalist>
+
+          <datalist id="varlist">
+            <option value="">Any</option>
+            <option value="0">var0</option>
+            <option value="1">var1</option>
+            <option value="2">var2</option>
+            <option value="3">var3</option>
+          </datalist>
+
+          <datalist id="genderlist">
+            <option value="">Any</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+          </datalist>
           <br>
-          <paper-button on-click="_cancelListing">Cancel</paper-button>
-          <br><br>
-        </template>
-      </collapsible-card>
 
-      <collapsible-card>
+          <span class="error" hidden$="[[lookingForPokemonId]]">Pokémon cannot be found</span>
+          <br>
+          Optionally request an item in return
+          <item-datalist id="lookingforitem"></item-datalist>
+          <br>
+          <span id="pokemon-listing" hidden$="[[!lookingForPokemonId]]">
+            Trade <b>[[species]]</b> for <b>[[lookingForPokemon]]</b>
+          </span><br>
+          <template is="dom-if" if="[[lookingForPokemonId]]">
+            <paper-button raised id="btn-push" on-click="createListing">Create listing</paper-button>
+          </template>
+        </collapsible-card>
+
+        <strong>Filter</strong>
+        <div id="legacy-filters">
+          <input value="{{filters.filterOfferingText::input}}" placeholder="Trades offering..." type="search" list="available-pokemon"/>
+          <input value="{{filters.filterSeekingText::input}}" placeholder="Trades seeking..." type="search" list="available-pokemon"/>
+          <paper-toggle-button checked="{{filters.seekFilterChecked}}">Seeking Pkmn you have</paper-toggle-button>
+          <paper-toggle-button checked="{{filters.dupeFilterChecked}}">Seeking Pkmn you have many of</paper-toggle-button>
+          <paper-toggle-button checked="{{filters.offerFilterChecked}}">Offering Pkmn you don't have</paper-toggle-button>
+          <paper-toggle-button checked="{{filters.holdFilterChecked}}">Holding an item</paper-toggle-button>
+          <paper-toggle-button checked="{{filters.evoFilterChecked}}">Evolve via trade</paper-toggle-button>
+          <paper-button on-click="_clearFilters">Clear filters</paper-button>
+        </div>
+        <div id="cel-filter">
+          <input value="{{celFilter::input}}" placeholder="Search using Common Expression Language" type="search" />
+          <span id="cel-filter-ctx"></span>
+          <button id="cel-help">Help</button>
+        </div>
+        <span id="results-count">[[_formatNumber(filteredEntries.length)]] results found</span>
+
+        <br>
+        <div id="listings" class="listings">
+          <paper-button raised on-tap="loadListings">Get all GTS Entries</paper-button>
+          <br>
+          <template is="dom-if" if="[[!gtsData.length]]">
+            <span id="listing-loading" class="loading">Press button to load...</span>
+          </template>
+          <iron-list items="[[filteredEntries]]" grid scroll-target="[[scrollTarget]]" scroll-offset="[[scrollOffset]]">
+              <template>
+                <trade-card entry="[[item]]" current-badges="[[currentBadges]]"></trade-card>
+              </template>
+          </iron-list>
+        </div>
+
+        <span id="results-count-cel">[[_formatNumber(filteredEntries2.length)]] results found</span>
+        <div id="listings-cel" class="listings">
+          <template is="dom-if" if="[[!gtsData.length]]">
+            <span id="listing-loading" class="loading">Loading data from server...</span>
+          </template>
+          <iron-list items="[[filteredEntries2]]" grid>
+              <template>
+                <trade-card entry="[[item]]" current-badges="[[currentBadges]]"></trade-card>
+              </template>
+          </iron-list>
+        </div>
+      </div>
+      <div id="card-wt">
+        <div class="card">
+          The <b>Wonder Trade</b> system allows you to send a Pokémon to the
+          cloud. You get one back. Where do they come from??
+        </div>
+      </div>
+      <div id="card-p2p">
+        <div class="card">
+          The <b>Private Trade</b> system allows you to create a trade room
+          URL that you can share with a friend. Then you will be able to
+          create and complete trades with each other.
+        </div>
+        <br>
         <paper-button raised on-click="newTradeRoom" id="btn-traderoom">Create Private Trade Room</paper-button>
-        <br>
-        <paper-button raised on-click="showHistory" id="btn-history">Query trade history</paper-button>
-        <div id="gts-history">
-          <h2>My Trades</h2>
-          <b>My Created Trades</b>
-          <ul>
-            <template is="dom-repeat" items="{{historyTradesCreated}}">
-              <li>
-                My <b>{{item.species}}</b> for <b>{{item.lookingFor}}</b>
-                on {{item.date}}
-              </li>
-            </template>
-          </ul>
-
-          <b>My Completed Trades</b>
-          <ul>
-            <template is="dom-repeat" items="{{historyTradesCompleted}}">
-              <li>
-                A <b>{{item.species}}</b> for my <b>{{item.lookingFor}}</b>
-                on {{item.date}}
-              </li>
-            </template>
-          </ul>
-        </div>
-      </collapsible-card>
-
-      <collapsible-card>
-        <p><b>Add one of your Pokémon below</b></p>
-        <pokemon-picker id="pokemon"></pokemon-picker>
-        <div>
-          Optionally include an item in your trade.
-          Some items cause Pokémon to evolve!<br>
-          <item-picker id="bag"></item-picker>
-        </div>
-        Select the Pokémon you want in return.<br>
-
-        <pokemon-datalist id="lookingforpokemon"></pokemon-datalist>
-
-        <span class="error" hidden$="[[lookingForPokemonId]]">Pokémon cannot be found</span>
-        <br>
-        Optionally request an item in return
-        <item-datalist id="lookingforitem"></item-datalist>
-        <br>
-        <span id="pokemon-listing" hidden$="[[!lookingForPokemonId]]">
-          Trade <b>[[species]]</b> for <b>[[lookingForPokemon]]</b>
-        </span><br>
-        <template is="dom-if" if="[[lookingForPokemonId]]">
-          <paper-button raised id="btn-push" on-click="createListing">Create listing</paper-button>
-        </template>
-      </collapsible-card>
-
-      <strong>Filter</strong>
-      <div id="legacy-filters">
-        <input value="{{filters.filterOfferingText::input}}" placeholder="Trades offering..." type="search" list="available-pokemon"/>
-        <input value="{{filters.filterSeekingText::input}}" placeholder="Trades seeking..." type="search" list="available-pokemon"/>
-        <paper-toggle-button checked="{{filters.seekFilterChecked}}">Seeking Pkmn you have</paper-toggle-button>
-        <paper-toggle-button checked="{{filters.dupeFilterChecked}}">Seeking Pkmn you have many of</paper-toggle-button>
-        <paper-toggle-button checked="{{filters.offerFilterChecked}}">Offering Pkmn you don't have</paper-toggle-button>
-        <paper-toggle-button checked="{{filters.holdFilterChecked}}">Holding an item</paper-toggle-button>
-        <paper-toggle-button checked="{{filters.evoFilterChecked}}">Evolve via trade</paper-toggle-button>
-        <paper-button on-click="_clearFilters">Clear filters</paper-button>
-      </div>
-      <div id="cel-filter">
-        <input value="{{celFilter::input}}" placeholder="Search using Common Expression Language" type="search" />
-        <span id="cel-filter-ctx"></span>
-        <button id="cel-help">Help</button>
-      </div>
-      <span id="results-count">[[_formatNumber(filteredEntries.length)]] results found</span>
-
-      <br>
-      <paper-button raised on-tap="loadListings">Get all GTS Entries</paper-button>
-      <br>
-      <div id="listings" class="listings">
-        <template is="dom-if" if="[[!gtsData.length]]">
-          <span id="listing-loading" class="loading">Loading data from server...</span>
-        </template>
-        <iron-list items="[[filteredEntries]]" grid scroll-target="[[scrollTarget]]" scroll-offset="[[scrollOffset]]">
-            <template>
-              <trade-card entry="[[item]]" current-badges="[[currentBadges]]"></trade-card>
-            </template>
-        </iron-list>
-      </div>
-
-      <span id="results-count-cel">[[_formatNumber(filteredEntries2.length)]] results found</span>
-      <div id="listings-cel" class="listings">
-        <template is="dom-if" if="[[!gtsData.length]]">
-          <span id="listing-loading" class="loading">Loading data from server...</span>
-        </template>
-        <iron-list items="[[filteredEntries2]]" grid>
-            <template>
-              <trade-card entry="[[item]]" current-badges="[[currentBadges]]"></trade-card>
-            </template>
-        </iron-list>
       </div>
       
       <paper-dialog id="trade-card-menu-dialog" modal>
@@ -412,6 +458,20 @@ class GlobalTradeSystem extends PolymerElement {
     const target = e.target;
     target.disabled = true;
     const lookingforitemEl = this.$.lookingforitem
+    // Merge all form fields together
+    const lookingForPokemon = new Badge(Pokemon(this.lookingForPokemonId, {}))
+    lookingForPokemon.form = this.$.lookingforpokemonform.value
+    lookingForPokemon.gender = this.$.lookingforpokemongender.value
+    if (lookingForPokemon.gender === '') {
+      lookingForPokemon.gender = undefined
+    }
+    lookingForPokemon.variant = this.$.lookingforpokemonvar.value
+    if (lookingForPokemon.variant === '') {
+      lookingForPokemon.variant = undefined
+    }
+    lookingForPokemon.shiny = this.$.lookingforpokemonshiny.checked
+    // Update our variable
+    this.lookingForPokemonId = lookingForPokemon.toString()
     console.log('to trade', this.$.pokemon.selected);
     console.log('looking for', this.lookingForPokemon, this.lookingForPokemonId, lookingforitemEl.value);
     console.log('held item', this.$.bag.selected);
@@ -779,6 +839,20 @@ class GlobalTradeSystem extends PolymerElement {
     document.getElementById('gts-dialog-dismiss').onclick = () => {
       document.getElementById('gts-dialog-text').innerHTML = '...'
     }
+
+    // Setup Trade Tabs
+    this.$['trade-category'].addEventListener('selected-changed', ev => {
+      const index = ev.detail.value
+      const key = ['gts', /*'wt',*/ 'p2p'][index]
+      this.$['card-gts'].style.display = 'none'
+      this.$['card-wt'].style.display = 'none'
+      this.$['card-p2p'].style.display = 'none'
+      this.$[`card-${key}`].style.display = 'block'
+    })
+    this.$['card-wt'].style.display = 'none'
+    this.$['card-p2p'].style.display = 'none'
+
+    this.set('availablePokemonFormList', pokemonForms)
   }
 }
 
