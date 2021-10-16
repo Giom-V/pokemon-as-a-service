@@ -573,8 +573,8 @@ export const GLOBAL_QUEST_DATE = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
+  // docId: 'available',
+  docId: 'unavailable',
   dbKey: 'shinyUxie',
   badge: 'potw-480-shiny',
   boss: Pokemon(P.Uxie, {shiny: true, var: 1}),

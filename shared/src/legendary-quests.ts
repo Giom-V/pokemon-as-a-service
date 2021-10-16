@@ -1141,7 +1141,7 @@ export const captureVictini: LegendaryQuest = {
     completed: requireType('Fire', 151),
     msg: 'Victory requires a fiery spirit, necessitating experience with Fire-type Pokémon.'
   }, {
-    completed: requirePokemon([P.Darmanitan, P.Darmanitan_Zen]),
+    completed: requirePokemon([P.Darmanitan, Pokemon(P.Darmanitan, {form: 'zen'})]),
     msg: 'A winner needs to have a mix of fiery spirit and moments of zen.'
   }, {
     completed: requirePokemon([P.Archeops, P.Carracosta]),
