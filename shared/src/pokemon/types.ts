@@ -1,7 +1,7 @@
 import asLiterals from "../as-literals"
 import { Tier } from "../battle-tiers"
 import { CanBeShiny } from "../shiny"
-import { MoveId } from "../type-move"
+import { MoveId } from "../type-move-meta"
 import {datastoreBuilder} from '../pokemon'
 
 export type Type = 'Bug' | 'Normal' | 'Fighting' | 'Flying' | 'Fire' | 'Poison' | 'Fairy' | 'Ghost' |
@@ -13,6 +13,16 @@ export type EggGroup = 'Monster' | 'Water 1' | 'Bug' | 'Flying' | 'Field' | 'Fai
     | 'Undiscovered'
 
 export type PokemonGender = 'male' | 'female' | ''
+
+interface Mega {
+  attack: number
+  defense: number
+  spAttack: number
+  spDefense: number
+  speed: number
+  type2?: Type
+  move: MoveId[]
+}
 
 export interface PokemonDocBuilder {
   species: string
@@ -63,6 +73,9 @@ export interface PokemonDocBuilder {
    * Gift given when Pokémon is released. Poké Ball is implied at default.
    */
   release?: 'pokeball' | 'greatball' | 'ultraball'
+  mega?: Mega
+  megax?: Mega
+  megay?: Mega
 }
 export interface PokemonDoc extends PokemonDocBuilder {
   eggBase?: BadgeId | BadgeId[]
@@ -82,6 +95,8 @@ export const pokemonForms = asLiterals(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',
   'archipelago', 'continental', 'elegant', 'garden', 'highplains', 'icysnow',
   'jungle', 'marine', 'meadow', 'modern', 'monsoon', 'ocean', 'polar', 'river',
   'sandstorm', 'savanna', 'sun', 'tundra', 'pokeball', 'fancy',
+  'natural', 'heart', 'star', 'diamond', 'deputante', 'matron', 'dandy',
+  'lareine', 'kabuki', 'pharaoh',
   'red', 'yellow', 'orange', 'blue',
 ])
 
