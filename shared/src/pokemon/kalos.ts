@@ -1,7 +1,7 @@
-import { ensurePkmn, PokemonDoc } from './types'
+import { ensurePkmnBuilder, PokemonDoc } from './types'
 
 const kalosBuilder = {
-  'potw-650': ensurePkmn({
+  'potw-650': ensurePkmnBuilder({
     species: 'Chespin', type1: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-650', eggGroup: ['Field'],
@@ -19,7 +19,7 @@ const kalosBuilder = {
       'Leech Seed', 'Quick Guard', 'Work Up', 'Confide', 
     ]
   }),
-  'potw-651': ensurePkmn({
+  'potw-651': ensurePkmnBuilder({
     species: 'Quilladin', type1: 'Grass', 
     tiers: [], shiny: 'FALSE',
     eggBase: 'potw-650', eggGroup: ['Field'],
@@ -37,7 +37,7 @@ const kalosBuilder = {
       'Leech Seed', 'Hone Claws', 'Quick Guard', 'Work Up', 'Confide', 
     ]
   }),
-  'potw-652': ensurePkmn({
+  'potw-652': ensurePkmnBuilder({
     species: 'Chesnaught', type1: 'Grass', type2: 'Fighting', 
     tiers: ['Traditional'/*, 'Kalos Cup'*/], shiny: 'FALSE',
     eggBase: 'potw-650', eggGroup: ['Field'],
@@ -58,7 +58,7 @@ const kalosBuilder = {
       // ['Spiky Shield'],
     ],
   }),
-  'potw-653': ensurePkmn({
+  'potw-653': ensurePkmnBuilder({
     species: 'Fennekin', type1: 'Fire', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-653', eggGroup: ['Field'],
@@ -74,7 +74,7 @@ const kalosBuilder = {
       'Substitute', 'Magic Room', 'Work Up', 'Confide', 
     ]
   }),
-  'potw-654': ensurePkmn({
+  'potw-654': ensurePkmnBuilder({
     species: 'Braixen', type1: 'Fire', 
     tiers: [], shiny: 'FALSE',
     eggBase: 'potw-653', eggGroup: ['Field'],
@@ -91,7 +91,7 @@ const kalosBuilder = {
       'Magic Room', 'Work Up', 'Telekinesis', 'Confide', 
     ]
   }),
-  'potw-655': ensurePkmn({
+  'potw-655': ensurePkmnBuilder({
     species: 'Delphox', type1: 'Fire', type2: 'Psychic', 
     tiers: ['Traditional'/*, 'Kalos Cup */], shiny: 'FALSE',
     eggBase: 'potw-653', eggGroup: ['Field'],
@@ -109,7 +109,7 @@ const kalosBuilder = {
       'Telekinesis', 'Confide', 
     ]
   }),
-  'potw-656': ensurePkmn({
+  'potw-656': ensurePkmnBuilder({
     species: 'Froakie', type1: 'Water', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-656', eggGroup: ['Water 1'],
@@ -125,7 +125,7 @@ const kalosBuilder = {
       
     ]
   }),
-  'potw-657': ensurePkmn({
+  'potw-657': ensurePkmnBuilder({
     species: 'Frogadier', type1: 'Water', 
     tiers: [], shiny: 'FALSE',
     eggBase: 'potw-656', eggGroup: ['Water 1'],
@@ -142,7 +142,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-658': ensurePkmn({
+  'potw-658': ensurePkmnBuilder({
     species: 'Greninja', type1: 'Water', type2: 'Dark', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-656', eggGroup: ['Water 1'],
@@ -159,7 +159,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-659': ensurePkmn({
+  'potw-659': ensurePkmnBuilder({
     species: 'Bunnelby', type1: 'Normal', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-659', eggGroup: ['Field'],
@@ -177,7 +177,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-660': ensurePkmn({
+  'potw-660': ensurePkmnBuilder({
     species: 'Diggersby', type1: 'Normal', type2: 'Ground', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-659', eggGroup: ['Field'],
@@ -195,7 +195,7 @@ const kalosBuilder = {
       
     ]
   }),
-  'potw-661': ensurePkmn({
+  'potw-661': ensurePkmnBuilder({
     species: 'Fletchling', type1: 'Normal', type2: 'Flying', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-661', eggGroup: ['Flying'],
@@ -212,7 +212,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-662': ensurePkmn({
+  'potw-662': ensurePkmnBuilder({
     species: 'Fletchinder', type1: 'Fire', type2: 'Flying', 
     tiers: [], shiny: 'FALSE',
     eggBase: 'potw-661', eggGroup: ['Flying'],
@@ -229,7 +229,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-663': ensurePkmn({
+  'potw-663': ensurePkmnBuilder({
     species: 'Talonflame', type1: 'Fire', type2: 'Flying', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-661', eggGroup: ['Flying'],
@@ -246,7 +246,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-664': ensurePkmn({
+  'potw-664': ensurePkmnBuilder({
     species: 'Scatterbug', type1: 'Bug', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-664', eggGroup: ['Bug'],
@@ -259,7 +259,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-665': ensurePkmn({
+  'potw-665': ensurePkmnBuilder({
     species: 'Spewpa', type1: 'Bug', 
     tiers: [], shiny: 'FALSE',
     eggBase: 'potw-664', eggGroup: ['Bug'],
@@ -274,7 +274,7 @@ const kalosBuilder = {
 
   }),
   // TODO Forms
-  'potw-666': ensurePkmn({
+  'potw-666': ensurePkmnBuilder({
     species: 'Vivillon', type1: 'Bug', type2: 'Flying', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-664', eggGroup: ['Bug'],
@@ -293,7 +293,7 @@ const kalosBuilder = {
   ],
 
   }),
-  'potw-667': ensurePkmn({
+  'potw-667': ensurePkmnBuilder({
     species: 'Litleo', type1: 'Fire', type2: 'Normal', 
     tiers: ['Tiny Cup'], shiny: 'FALSE', gender: ['male', 'female'],
     eggBase: 'potw-667', eggGroup: ['Field'],
@@ -310,7 +310,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-668': ensurePkmn({
+  'potw-668': ensurePkmnBuilder({
     species: 'Pyroar', type1: 'Fire', type2: 'Normal', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE', gender: ['male', 'female'],
     eggBase: 'potw-667', eggGroup: ['Field'],
@@ -327,7 +327,7 @@ const kalosBuilder = {
 
   }),
   // TODO Forms
-  'potw-669': ensurePkmn({
+  'potw-669': ensurePkmnBuilder({
     species: 'Flabébé', type1: 'Fairy', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-669', eggGroup: ['Fairy'],
@@ -343,7 +343,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-670': ensurePkmn({
+  'potw-670': ensurePkmnBuilder({
     species: 'Floette', type1: 'Fairy', 
     tiers: [], shiny: 'FALSE',
     eggBase: 'potw-669', eggGroup: ['Fairy'],
@@ -359,7 +359,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-671': ensurePkmn({
+  'potw-671': ensurePkmnBuilder({
     species: 'Florges', type1: 'Fairy', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-669', eggGroup: ['Fairy'],
@@ -375,7 +375,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-672': ensurePkmn({
+  'potw-672': ensurePkmnBuilder({
     species: 'Skiddo', type1: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-672', eggGroup: ['Field'],
@@ -392,7 +392,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-673': ensurePkmn({
+  'potw-673': ensurePkmnBuilder({
     species: 'Gogoat', type1: 'Grass', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-672', eggGroup: ['Field'],
@@ -409,7 +409,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-674': ensurePkmn({
+  'potw-674': ensurePkmnBuilder({
     species: 'Pancham', type1: 'Fighting', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-674', eggGroup: ['Field'],
@@ -428,7 +428,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-675': ensurePkmn({
+  'potw-675': ensurePkmnBuilder({
     species: 'Pangoro', type1: 'Fighting', type2: 'Dark', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-674', eggGroup: ['Field'],
@@ -448,7 +448,7 @@ const kalosBuilder = {
 
   }),
   // TODO Forms
-  'potw-676': ensurePkmn({
+  'potw-676': ensurePkmnBuilder({
     species: 'Furfrou', type1: 'Normal', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-676', eggGroup: ['Field'],
@@ -464,7 +464,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-677': ensurePkmn({
+  'potw-677': ensurePkmnBuilder({
     species: 'Espurr', type1: 'Psychic', 
     tiers: ['Tiny Cup'], shiny: 'FALSE', gender: ['female', 'male'],
     eggBase: 'potw-677', eggGroup: ['Field'],
@@ -482,7 +482,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-678': ensurePkmn({
+  'potw-678': ensurePkmnBuilder({
     species: 'Meowstic', type1: 'Psychic', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE', gender: ['female', 'male'],
     eggBase: 'potw-677', eggGroup: ['Field'],
@@ -501,7 +501,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-679': ensurePkmn({
+  'potw-679': ensurePkmnBuilder({
     species: 'Honedge', type1: 'Steel', type2: 'Ghost', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-679', eggGroup: ['Mineral'],
@@ -518,7 +518,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-680': ensurePkmn({
+  'potw-680': ensurePkmnBuilder({
     species: 'Doublade', type1: 'Steel', type2: 'Ghost', 
     tiers: [], shiny: 'FALSE',
     eggBase: 'potw-679', eggGroup: ['Mineral'],
@@ -535,7 +535,7 @@ const kalosBuilder = {
   ]
   }),
   // TODO Form Change
-  'potw-681': ensurePkmn({
+  'potw-681': ensurePkmnBuilder({
     species: 'Aegislash', type1: 'Steel', type2: 'Ghost', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-679', eggGroup: ['Mineral'],
@@ -555,7 +555,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-682': ensurePkmn({
+  'potw-682': ensurePkmnBuilder({
     species: 'Spritzee', type1: 'Fairy', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-682', eggGroup: ['Fairy'],
@@ -573,7 +573,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-683': ensurePkmn({
+  'potw-683': ensurePkmnBuilder({
     species: 'Aromatisse', type1: 'Fairy', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-682', eggGroup: ['Fairy'],
@@ -590,7 +590,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-684': ensurePkmn({
+  'potw-684': ensurePkmnBuilder({
     species: 'Swirlix', type1: 'Fairy', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-684', eggGroup: ['Fairy'],
@@ -607,7 +607,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-685': ensurePkmn({
+  'potw-685': ensurePkmnBuilder({
     species: 'Slurpuff', type1: 'Fairy', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-684', eggGroup: ['Fairy'],
@@ -624,7 +624,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-686': ensurePkmn({
+  'potw-686': ensurePkmnBuilder({
     species: 'Inkay', type1: 'Dark', type2: 'Psychic', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-686', eggGroup: ['Water 1'],
@@ -642,7 +642,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-687': ensurePkmn({
+  'potw-687': ensurePkmnBuilder({
     species: 'Malamar', type1: 'Dark', type2: 'Psychic', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-686', eggGroup: ['Water 1'],
@@ -663,7 +663,7 @@ const kalosBuilder = {
   ],
 
   }),
-  'potw-688': ensurePkmn({
+  'potw-688': ensurePkmnBuilder({
     species: 'Binacle', type1: 'Rock', type2: 'Water', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-688', eggGroup: ['Water 3'],
@@ -683,7 +683,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-689': ensurePkmn({
+  'potw-689': ensurePkmnBuilder({
     species: 'Barbaracle', type1: 'Rock', type2: 'Water', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-688', eggGroup: ['Water 3'],
@@ -703,7 +703,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-690': ensurePkmn({
+  'potw-690': ensurePkmnBuilder({
     species: 'Skrelp', type1: 'Poison', type2: 'Water', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-690', eggGroup: ['Water 1'],
@@ -720,7 +720,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-691': ensurePkmn({
+  'potw-691': ensurePkmnBuilder({
     species: 'Dragalge', type1: 'Poison', type2: 'Dragon', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-690', eggGroup: ['Water 1'],
@@ -736,7 +736,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-692': ensurePkmn({
+  'potw-692': ensurePkmnBuilder({
     species: 'Clauncher', type1: 'Water', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-692', eggGroup: ['Water 1'],
@@ -753,7 +753,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-693': ensurePkmn({
+  'potw-693': ensurePkmnBuilder({
     species: 'Clawitzer', type1: 'Water', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-692', eggGroup: ['Water 1'],
@@ -769,7 +769,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-694': ensurePkmn({
+  'potw-694': ensurePkmnBuilder({
     species: 'Helioptile', type1: 'Electric', type2: 'Normal', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-694', eggGroup: ['Monster'],
@@ -787,7 +787,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-695': ensurePkmn({
+  'potw-695': ensurePkmnBuilder({
     species: 'Heliolisk', type1: 'Electric', type2: 'Normal', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-694', eggGroup: ['Monster'],
@@ -808,7 +808,7 @@ const kalosBuilder = {
   ],
 
   }),
-  'potw-696': ensurePkmn({
+  'potw-696': ensurePkmnBuilder({
     species: 'Tyrunt', type1: 'Rock', type2: 'Dragon', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-696', eggGroup: ['Monster'],
@@ -826,7 +826,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-697': ensurePkmn({
+  'potw-697': ensurePkmnBuilder({
     species: 'Tyrantrum', type1: 'Rock', type2: 'Dragon', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-696', eggGroup: ['Monster'],
@@ -844,7 +844,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-698': ensurePkmn({
+  'potw-698': ensurePkmnBuilder({
     species: 'Amaura', type1: 'Rock', type2: 'Ice', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-698', eggGroup: ['Monster'],
@@ -864,7 +864,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-699': ensurePkmn({
+  'potw-699': ensurePkmnBuilder({
     species: 'Aurorus', type1: 'Rock', type2: 'Ice', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-698', eggGroup: ['Monster'],
@@ -883,7 +883,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-700': ensurePkmn({
+  'potw-700': ensurePkmnBuilder({
     species: 'Sylveon', type1: 'Fairy', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-133', eggGroup: ['Field'],
@@ -901,7 +901,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-701': ensurePkmn({
+  'potw-701': ensurePkmnBuilder({
     species: 'Hawlucha', type1: 'Fighting', type2: 'Flying', 
     tiers: ['Traditional'/* 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-701', eggGroup: ['Human-Like'],
@@ -920,7 +920,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-702': ensurePkmn({
+  'potw-702': ensurePkmnBuilder({
     species: 'Dedenne', type1: 'Electric', type2: 'Fairy', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-702', eggGroup: ['Field'],
@@ -936,7 +936,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-703': ensurePkmn({
+  'potw-703': ensurePkmnBuilder({
     species: 'Carbink', type1: 'Rock', type2: 'Fairy', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-703', eggGroup: ['Fairy'],
@@ -953,7 +953,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-704': ensurePkmn({
+  'potw-704': ensurePkmnBuilder({
     species: 'Goomy', type1: 'Dragon', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-704', eggGroup: ['Dragon'],
@@ -970,7 +970,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-705': ensurePkmn({
+  'potw-705': ensurePkmnBuilder({
     species: 'Sliggoo', type1: 'Dragon', 
     tiers: [], shiny: 'FALSE',
     eggBase: 'potw-704', eggGroup: ['Dragon'],
@@ -987,7 +987,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-706': ensurePkmn({
+  'potw-706': ensurePkmnBuilder({
     species: 'Goodra', type1: 'Dragon', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-704', eggGroup: ['Dragon'],
@@ -1005,7 +1005,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-707': ensurePkmn({
+  'potw-707': ensurePkmnBuilder({
     species: 'Klefki', type1: 'Steel', type2: 'Fairy', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-707', eggGroup: ['Mineral'],
@@ -1021,7 +1021,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-708': ensurePkmn({
+  'potw-708': ensurePkmnBuilder({
     species: 'Phantump', type1: 'Ghost', type2: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-708', eggGroup: ['Grass'],
@@ -1039,7 +1039,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-709': ensurePkmn({
+  'potw-709': ensurePkmnBuilder({
     species: 'Trevenant', type1: 'Ghost', type2: 'Grass', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-708', eggGroup: ['Grass'],
@@ -1060,7 +1060,7 @@ const kalosBuilder = {
   ],
 
   }), // TODO Forms
-  'potw-710': ensurePkmn({
+  'potw-710': ensurePkmnBuilder({
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-710', eggGroup: ['Amorphous'],
@@ -1077,7 +1077,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-711': ensurePkmn({
+  'potw-711': ensurePkmnBuilder({
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-710', eggGroup: ['Amorphous'],
@@ -1097,7 +1097,7 @@ const kalosBuilder = {
   ],
 
   }),
-  'potw-712': ensurePkmn({
+  'potw-712': ensurePkmnBuilder({
     species: 'Bergmite', type1: 'Ice', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-712', eggGroup: ['Monster'],
@@ -1114,7 +1114,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-713': ensurePkmn({
+  'potw-713': ensurePkmnBuilder({
     species: 'Avalugg', type1: 'Ice', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-712', eggGroup: ['Monster'],
@@ -1132,7 +1132,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-714': ensurePkmn({
+  'potw-714': ensurePkmnBuilder({
     species: 'Noibat', type1: 'Flying', type2: 'Dragon', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-714', eggGroup: ['Flying'],
@@ -1150,7 +1150,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-715': ensurePkmn({
+  'potw-715': ensurePkmnBuilder({
     species: 'Noivern', type1: 'Flying', type2: 'Dragon', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     eggBase: 'potw-714', eggGroup: ['Flying'],
@@ -1167,7 +1167,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-716': ensurePkmn({
+  'potw-716': ensurePkmnBuilder({
     species: 'Xerneas', type1: 'Fairy', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     pokedex: `Legends say it can share eternal life. It slept for a thousand years in the form of a tree before its revival.`,
@@ -1183,7 +1183,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-717': ensurePkmn({
+  'potw-717': ensurePkmnBuilder({
     species: 'Yveltal', type1: 'Dark', type2: 'Flying', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     pokedex: `When this legendary Pok&eacute;mon's wings and tail feathers spread wide and glow red, it absorbs the life force of living creatures.`,
@@ -1199,7 +1199,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-718': ensurePkmn({
+  'potw-718': ensurePkmnBuilder({
     species: 'Zygarde', type1: 'Dragon', type2: 'Ground', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     pokedex: `When the Kalos region's ecosystem falls into disarray, it appears and reveals its secret power.  `,
@@ -1215,7 +1215,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-719': ensurePkmn({
+  'potw-719': ensurePkmnBuilder({
     species: 'Diancie', type1: 'Rock', type2: 'Fairy', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     pokedex: `A sudden transformation of Carbink, its pink, glimmering body is said to be the loveliest sight in the whole world.`,
@@ -1232,7 +1232,7 @@ const kalosBuilder = {
 
   }),
   // TODO Forms
-  'potw-720': ensurePkmn({
+  'potw-720': ensurePkmnBuilder({
     species: 'Hoopa', type1: 'Psychic', type2: 'Ghost',
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     pokedex: `It gathers things it likes and pushes them through its loop to teleport them to a secret place.`,
@@ -1250,7 +1250,7 @@ const kalosBuilder = {
   ]
 
   }),
-  'potw-721': ensurePkmn({
+  'potw-721': ensurePkmnBuilder({
     species: 'Volcanion', type1: 'Fire', type2: 'Water', 
     tiers: ['Traditional'/*, 'Kalos Cup' */], shiny: 'FALSE',
     pokedex: `It expels its internal steam from the arms on its back. It has enough power to blow away a mountain.`,

@@ -6,6 +6,7 @@ import { johtoBuilder } from "./pokemon/johto"
 import { hoennBuilder } from "./pokemon/hoenn"
 import { sinnohBuilder } from "./pokemon/sinnoh"
 import { unovaBuilder } from "./pokemon/unova"
+import { SHINY_LIST_ALL } from "./shiny"
 
 export const datastoreBuilder = {
   ...kantoBuilder,

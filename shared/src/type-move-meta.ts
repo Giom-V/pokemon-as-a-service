@@ -32,6 +32,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Aura Sphere": { type: 'Fighting', attackKey: 'spAttack', power: 1, accuracy: Infinity, flavor: "The power of aura is bundled into a sphere and launched at the opponent. It cannot miss." },
    "Aurora Beam": { type: 'Ice', attackKey: 'spAttack', power: 0.85, accuracy: 1, flavor: "A beam of cold colorful air hits the opponent. It might lower attack." },
    "Autotomize": { type: 'Steel', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user starts shedding pieces in an attempt to go faster. Its speed sharply rises." },
+   "Avalanche": { type: 'Ice', attackKey: 'attack', power: 0.85, accuracy: 1, flavor: "The user attack with a snowy crash. If it was hit this turn, the power doubles." },
    "Baby-Doll Eyes": { type: 'Fairy', attackKey: 'attack', power: 0, accuracy: 1, flavor: "A feint that appeals to the target's sense of empathy. This move goes first." },
    "Barrier": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user raises its defense sharply with a clear barrier." },
    "Belch": { type: 'Poison', attackKey: 'spAttack', power: 1.4, accuracy: 0.9, flavor: "The user consumes its berry. It doesn't go down well. In fact it comes up in a huge burst of gas." },
@@ -232,7 +233,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Imprison": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "Blocks the target from using any moves the user knows" },
    "Incinerate": { type: 'Fire', attackKey: 'spAttack', power: 0.8, accuracy: 1, flavor: "The target is incinerated. Any berries are made crispy." },
    "Inferno": { type: 'Fire', attackKey: 'spAttack', power: 1.7, accuracy: 0.5, flavor: "A massive flame hits the target, burning them." },
-   "Infestation": { type: 'Bug', attackKey: 'spAttack', power: 0.55, accuracy: 0.4, flavor: "The user traps the target in a buggy vortex for several turns." },
+   "Infestation": { type: 'Bug', attackKey: 'spAttack', power: 0.4, accuracy: 1, flavor: "The user traps the target in a buggy vortex for several turns." },
    "Ingrain": { type: 'Grass', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user burrows roots into the ground, slowly regaining health." },
    "Ion Deluge": { type: 'Electric', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user scatters charged particles on the field, causing Normal-type moves to become Electric-type." },
    "Iron Defense": { type: 'Steel', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user reinforces itself, sharply raising defense." },
@@ -679,6 +680,7 @@ export type MoveId =
   "Aura Sphere" |
   "Aurora Beam" |
   "Autotomize" |
+  "Avalanche" |
   "Baby-Doll Eyes" |
   "Barrier" |
   "Belch" |
