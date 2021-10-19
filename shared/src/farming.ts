@@ -1,9 +1,10 @@
-import { Badge, IBadge, Pokemon } from "./badge2"
+import { Badge, Pokemon } from "./badge2"
 import { Berry, ITEMS } from "./items-list"
 import { BadgeId, PokemonDoc } from "./pokemon/types"
 import { ItemId } from "./items-list"
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
+import randomItem from "./random-item"
 
 type FertilizerGrowth = {
   [fertilizer in ItemId]?: (count: number) => number
@@ -174,11 +175,11 @@ export const fertilizerMutation: FertilizerMutation = {
   pokebeans: 1.5,
 }
 
-export function getTotalPlots(berryPlots: number = 0) {
+export function getTotalPlots(berryPlots = 0) {
   return 6 * berryPlots
 }
 
-export function getNextPlotCost(berryPlots: number = 0) {
+export function getNextPlotCost(berryPlots = 0) {
   return 50 * Math.pow(2, berryPlots)
 }
 
@@ -234,33 +235,29 @@ export function isEmptyPlot(plot?: BerryPlot) {
 }
 
 export function getYield(berry: Berry, fertilizer: ItemId = 'oran') {
-  let count = Math.random() * (berry.yield.max - berry.yield.min) + berry.yield.min
+  const count = Math.random() * (berry.yield.max - berry.yield.min) + berry.yield.min
   return Math.floor(fertilizerYield[fertilizer]!(count))
 }
 
 // =1/A2*POW(2,(A2-10)/10)
-export function encounterRate(berryPlots: number = 1) {
+export function encounterRate(berryPlots = 1) {
   return Math.pow(2, (berryPlots - 20) / 20) / 5
 }
 
 export function randomVariant(pkmn: PokemonDoc) {
-  if (pkmn.novelMoves?.length! > 1) {
+  const numVariants = pkmn.novelMoves?.length
+  if (numVariants! > 1) {
     // Has var1 - varX
     return Math.max(1, Math.ceil(Math.random() * (pkmn.novelMoves!.length - 1)))
   }
   return undefined // No variant, not a var0
 }
 
-const randomItem = (array: any[]) => {
-  return array[Math.floor(array.length * Math.random())]
-}
-
-export function getFertilizerPokemon(fertilizer: ItemId = 'oran'): Badge | undefined {
-  const pkmn: BadgeId = (() => {
+export function getFertilizerPokemon(fertilizer?: ItemId) {
+  const pkmn = (() => {
     if (!fertilizer) {
       return undefined
-    }
-    if (!feritilizerPokemon[fertilizer]) {
+    } if (!feritilizerPokemon[fertilizer]) {
       return undefined
     }
     if (!feritilizerPokemon[fertilizer]!.length) {

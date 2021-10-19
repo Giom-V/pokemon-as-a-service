@@ -8,7 +8,8 @@ function haveNovelMoves(t: ExecutionContext, pkmn: BadgeId) {
   const badge = new Badge(pkmn)
   const pokemon = get(pkmn)!
   if (badge.variant !== undefined) {
-    t.true(pokemon.novelMoves?.length! > badge.variant,
+    const variantSize = pokemon.novelMoves?.length
+    t.true(variantSize! > badge.variant,
       `${pkmn} has no novel moves`)
   } else {
     t.pass()

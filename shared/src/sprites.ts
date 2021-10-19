@@ -6,7 +6,7 @@ import { ITEMS, ItemId } from './items-list';
 export const DOWSING_MCHN = '/images/sprites/potw-dowsing.png'
 export const NULL = '/images/null.png'
 
-export function egg(species: BadgeId) {
+export function egg(species: BadgeId): string {
   if (species === 'potw-489') {
     // Phione
     return '/images/sprites/potw-egg-manaphy.png'

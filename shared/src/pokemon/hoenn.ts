@@ -1,5 +1,4 @@
-import { PokemonDoc, ensurePkmnBuilder } from './types'
-import {Pokemon} from '../badge2';
+import { PokemonDoc, ensurePkmn } from './types'
 
 export const hoennBuilder = {
   'potw-252': ensurePkmnBuilder({

@@ -181,12 +181,14 @@ export const INCENSE: ItemId[] = [
   'waveincense', 'fullincense', 'oddincense', 'roseincense',
 ]
 
-/*
+/**
  * Pattern:
  *   Wins = Wins(T-1) + X
  *   where X = X(T-1) + 24
- * Use https://docs.google.com/spreadsheets/d/1sq3WUxgAUupwLsM_0rSCwi8xN1Q6lrH3By-1nTFYUOU/edit?resourcekey=0-3zN2s_RGiJCKS6BxYkYWqg
+ * @param tier The current prize tier the player is at
+ * @returns The number of battles to reach this tier
+ * @see https://docs.google.com/spreadsheets/d/1sq3WUxgAUupwLsM_0rSCwi8xN1Q6lrH3By-1nTFYUOU/edit?resourcekey=0-3zN2s_RGiJCKS6BxYkYWqg
  */
-export function winTier(tier: number) {
+export function winTier(tier: number): number {
   return 12 * (Math.pow(tier, 2) - tier + 6)
 }

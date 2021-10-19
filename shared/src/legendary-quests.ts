@@ -212,7 +212,7 @@ export const Swarms: LegendaryQuest = {
 
 export const Ovalcharm: LegendaryQuest = {
   hints: [{
-    completed: (r) => false,
+    completed: () => false,
     msg: 'Collect over 50 eggs from the Day Care.'
   }]
 }
@@ -390,7 +390,7 @@ export const captureRegice: LegendaryQuest = {
       completed: (r) => r.location.forecast === 'Snow' && r.location.regice === true,
       msg: 'You must find the hidden temple in a location where the snow quietly falls.'
     }, {
-      completed: async (r) => new Promise((res, rej) => {
+      completed: async () => new Promise((res) => {
         setTimeout(() => {
           // Wait a long time
           res(true)

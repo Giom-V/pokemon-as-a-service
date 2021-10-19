@@ -566,7 +566,7 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
   hint: ['You will receive this charm when you have registered every Pokémon in your Pokédex.']
 }]
 
-export const GLOBAL_QUEST_DATE = (() => {
+export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
   return legendaryDate.getUTCMonth() === 9 && // October (9)
     legendaryDate.getUTCDate() === 13 // October 13th

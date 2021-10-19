@@ -18,7 +18,7 @@ export interface RaidBoss {
 
 const captureSpiritomb: L.LegendaryQuest = {
   hints: [{
-    completed: (r) => isHalloweenish(),
+    completed: () => isHalloweenish(),
     msg: 'The souls are not restless',
   }, {
     completed: (r) => r.currentBadges.length >= 108,
@@ -679,24 +679,24 @@ const isHalloweenish = () => {
     date.getDate() >= 30 // October 30th/31st
 }
 
-const isThanksgivingish = () => {
-  const date = new Date()
-  return date.getMonth() === 10 && // November
-    date.getDate() >= 23 && // November 23rd
-    date.getDate() <= 30 // November 30th
-}
+// const isThanksgivingish = () => {
+//   const date = new Date()
+//   return date.getMonth() === 10 && // November
+//     date.getDate() >= 23 && // November 23rd
+//     date.getDate() <= 30 // November 30th
+// }
 
-const isFebruary = () => {
-  const date = new Date()
-  return date.getMonth() === 1 // Feb
-}
+// const isFebruary = () => {
+//   const date = new Date()
+//   return date.getMonth() === 1 // Feb
+// }
 
-const capturePokemonDay: L.LegendaryQuest = {
-  hints: [{
-    completed: (r) => isFebruary(),
-    msg: 'Pokemon day has come and gone.'
-  }]
-}
+// const capturePokemonDay: L.LegendaryQuest = {
+//   hints: [{
+//     completed: () => isFebruary(),
+//     msg: 'Pokemon day has come and gone.'
+//   }]
+// }
 
 const captureUnown: L.LegendaryQuest = {
   hints: [{

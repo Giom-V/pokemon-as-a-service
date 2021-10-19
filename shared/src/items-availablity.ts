@@ -1,4 +1,4 @@
-import { Badge, MATCH_FILTER, MATCH_REQS, Pokemon } from "./badge2";
+import { Badge, MATCH_FILTER, Pokemon } from "./badge2";
 import { Location } from "./locations-list";
 import { datastore } from "./pokemon";
 import { BadgeId, PokemonDoc } from "./pokemon/types";
@@ -6,6 +6,7 @@ import { ItemId } from "./items-list";
 import * as P from './type-pokemon'
 import * as Pkmn from './pokemon'
 import { MoveId } from "./type-move";
+import randomItem from "./random-item";
 
 export interface EvolutionEntry {
   /**
@@ -123,16 +124,12 @@ const friendshipPokemon: EvolutionMap = {
 }
 
 export function getPokemonLevel(level) {
-  return Object.entries(datastore).filter(([_, value]) => {
+  return Object.entries(datastore).filter(([, value]) => {
     if (value.levelAt !== undefined && value.levelAt <= level) {
       return true
     }
     return false
-  }).map(([key, _]) => key as BadgeId)
-}
-
-const randomItem = (array: any[]) => {
-  return array[Math.floor(array.length * Math.random())]
+  }).map(([key]) => key as BadgeId)
 }
 
 function getPokemonMap(level) {

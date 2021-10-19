@@ -2542,7 +2542,7 @@ export const BAZAAR: Bazaar = {
   },
   ruinManiac1: {
     name: 'Ruin Fan',
-    isOpen: (date, items) => {
+    isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
       // 12am - 8am
@@ -2560,7 +2560,7 @@ export const BAZAAR: Bazaar = {
   },
   ruinManiac2: {
     name: 'Ruin Fan',
-    isOpen: (date, items) => {
+    isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
       // 8am - 4pm
@@ -2578,7 +2578,7 @@ export const BAZAAR: Bazaar = {
   },
   ruinManiac3: {
     name: 'Ruin Fan',
-    isOpen: (date, items) => {
+    isOpen: (date) => {
       const timestamp = new Date(date)
       const hours = timestamp.getUTCHours()
       // 4pm - 12am
