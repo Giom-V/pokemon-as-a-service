@@ -29,7 +29,7 @@ import { ITEMS } from './shared/items-list'
  *   to find in Node Modules
  */
 import {CelSpec, TextFormatter} from 'cel-spec-js'
-import { Badge, Pokemon } from './shared/badge2';
+import { Badge, MATCH_GTS, Pokemon } from './shared/badge2';
 import { pokemonForms } from './shared/pokemon/types';
 
 class GlobalTradeSystem extends PolymerElement {
@@ -571,8 +571,8 @@ class GlobalTradeSystem extends PolymerElement {
 
     this.set('pokemonList',  this._createPokemonList(this.currentBadges));
     this.gtsData = querySnapshot.map(gtsEntry => {
-      const lfMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.lookingForId);
-      const seekMatches = Badge.countOfExactSpecies(this.currentBadges, gtsEntry.speciesId);
+      const lfMatches = Badge.match(gtsEntry.lookingForId, this.currentBadges, MATCH_GTS).count
+      const seekMatches = Badge.match(gtsEntry.speciesId, this.currentBadges, MATCH_GTS).count
       let classList = ''
       if (seekMatches === 0) {
         classList += 'newPkmn '
@@ -590,7 +590,7 @@ class GlobalTradeSystem extends PolymerElement {
           newPkmn: seekMatches === 0,
           dupeMatch: lfMatches > 1,
           mine: gtsEntry.user === userId,
-          speciesLabel: Badge.toLabel(gtsEntry.speciesId),
+          speciesLabel: new Badge(gtsEntry.speciesId).toLabel(),
           src: Sprite.pkmn(gtsEntry.speciesId),
           disabled: lfMatches === 0,
           classList: classList,
@@ -650,12 +650,12 @@ class GlobalTradeSystem extends PolymerElement {
     if (entry.mine) {
       return false;
     }
-    const offering = Badge.toLabel(entry.speciesId)
+    const offering = new Badge(entry.speciesId).toLabel()
     if (!offering.toLowerCase()
         .includes(this.filters.filterOfferingText.toLowerCase())) {
       return false;
     }
-    const lookingFor = Badge.toLabel(entry.lookingForId)
+    const lookingFor = new Badge(entry.lookingForId).toLabel()
     if(!lookingFor.toLowerCase()
         .includes(this.filters.filterSeekingText.toLowerCase())) {
       return false;
@@ -725,7 +725,7 @@ class GlobalTradeSystem extends PolymerElement {
       const celSpec = new CelSpec()
       // Create CEL-compatible bindings
       const pkmn = Pkmn.get(entry.speciesId)
-      const badge = Badge.toBadge(entry.speciesId)
+      const badge = new Badge(entry.speciesId)
       // FIXME Hack for Nidoran X
       const species = pkmn.species.replace(/[♀♂]/g, '')
       const bindings = {
@@ -790,8 +790,8 @@ class GlobalTradeSystem extends PolymerElement {
         } else {
           date = "Date unknown"
         }
-        const speciesLabel = Badge.toLabel(offer)
-        const seekingLabel = Badge.toLabel(seeking)
+        const speciesLabel = new Badge(offer).toLabel()
+        const seekingLabel = new Badge(seeking).toLabel()
 
         const entryDatum = {
           species: speciesLabel,
@@ -810,8 +810,8 @@ class GlobalTradeSystem extends PolymerElement {
         } else {
           date = "Date unknown"
         }
-        const speciesLabel = Badge.toLabel(offer)
-        const seekingLabel = Badge.toLabel(seeking)
+        const speciesLabel = new Badge(offer).toLabel()
+        const seekingLabel = new Badge(seeking).toLabel()
 
         const entryDatum = {
           species: speciesLabel,
