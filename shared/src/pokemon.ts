@@ -109,40 +109,44 @@ export const get = (id: string) => {
   return baseDoc
 }
 
-/**
- * Creates an array of all valid badge IDs
- * @returns An array of all valid badge IDs for syncing
- */
-export function getValidBadges() {
-  const validBadges = new Set()
-  // FIXME: This is causing circular dependency issues and will need to be fixed later.
-  // SHINY_LIST_ALL.map(simple => `${simple}-shiny`).forEach(badge => {
-  //   validBadges.add(badge)
-  // })
-
-  for (const [key, value] of Object.entries(datastore)) {
-    if (value.syncableForms) {
-      for (const form of value.syncableForms) {
-        validBadges.add(`${key}-${form}`)
-        validBadges.add(`${key}-${form}-shiny`)
-      }
+export function getDexIndicies(currentBadge: BadgeId) {
+  const dataKeys = Object.keys(datastore)
+  const datastoreKey = get(currentBadge)!.key
+  const thisIndex = dataKeys.findIndex(k => k === datastoreKey)
+  const prev = (() => {
+    if (thisIndex < 1) {
+      // Pokemon 0 or not found
+      return undefined
     }
-    if (value.forms) {
-      for (const form of value.forms) {
-        validBadges.add(`${key}-${form}`)
-        validBadges.add(`${key}-${form}-shiny`)
-      }
+    return dataKeys[thisIndex - 1]
+  })()
+  const next = (() => {
+    if (thisIndex === dataKeys.length) {
+      // Last Pokemon
+      return undefined
+    } else {
+      return dataKeys[thisIndex + 1]
     }
-    if (value.gender) {
-      for (const form of value.gender) {
-        validBadges.add(`${key}-${form}`)
-        validBadges.add(`${key}-${form}-shiny`)
-      }
-    }
+  })()
+  return {
+    prev, next
   }
+}
 
-  for (let i = 1; i <= 649; i++) {
-    validBadges.add(`potw-${i.toString().padStart(3, '0')}`)
+export function getAllPreEvolutions(currentBadge: BadgeId) {
+  const datastoreKey = get(currentBadge)!.key
+
+  return Object.entries(datastore)
+    .filter(([key, p]) => p.levelTo === datastoreKey)
+    .map(([key, p]) => key)
+}
+
+export function getAllEvolutions(currentBadge: BadgeId) {
+  const pkmn = get(currentBadge)!
+
+  if (Array.isArray(pkmn.levelTo)) {
+    return pkmn.levelTo
+  } else {
+    return [pkmn.levelTo]
   }
-  return [...validBadges]
 }

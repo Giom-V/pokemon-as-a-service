@@ -16,7 +16,7 @@ function gen(min: number, max: number) {
   return arr
 }
 
-function fromDatabase(region: object, category: CanBeShiny) {
+function fromDatabase(region: {[key in BadgeId]?: PokemonDoc}, category: CanBeShiny) {
   const ids: string[] = []
   if (!region) return [] // How can this happen?
   const entries = Object.entries(region)

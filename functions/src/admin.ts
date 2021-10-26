@@ -10,10 +10,11 @@ import * as P from './shared/type-pokemon'
 import { calculateNetWorth } from './users.utils'
 import {salamander, SalamanderRef} from './salamander'
 import { RuntimeOptions } from 'firebase-functions';
-import { getValidBadges } from './shared/pokemon';
+import { getValidBadges } from './shared/valid-badges';
 import { Badge, MATCH_REQS, Pokemon } from './shared/badge2'
 import {PokemonForm} from './shared/pokemon/types'
 import { BadgeId } from './shared/pokemon/types';
+import { optionallyRecycle } from './recycler';
 const bucket = admin.storage().bucket()
 const db = salamander(admin.firestore())
 
@@ -464,29 +465,14 @@ const adminRecycleLegendariesCron = {
 exports.admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendariesCron)
     .pubsub.schedule('0 0 1 */1 *').onRun(async (_) => {
 
-  const legendarySpeciesKeyMap: {[key in BadgeId]?: string} = {}
-  for (const q of LEGENDARY_ITEM_QUESTS) {
-    if (q.recyclable) {
-      legendarySpeciesKeyMap[q.encounter!] = q.docId
-    }
-  }
   let recycles = 0
 
   await forEveryUser(async (user, ref) => {
     let {currentBadges, hiddenItemsFound, ldap} = user
     if (!hiddenItemsFound || !currentBadges) return;
-    let needsUpdate = false
-
-    for (const [badgeId, questId] of Object.entries(legendarySpeciesKeyMap)) {
-      // Force Shaymin-Sky to 'Shaymin' so that people can't just convert their
-      // Shaymin and keep getting them for free.
-      const hasPokemon = Badge.match(new Badge(badgeId).toSimple(), currentBadges, MATCH_REQS).match
-      if (hasPokemon && hiddenItemsFound.includes(questId!)) {
-        console.info(`User ${ref.id} (${ldap}) got rid of ${badgeId}: ${questId}`)
-        needsUpdate = true
-        hiddenItemsFound.splice(hiddenItemsFound.indexOf(questId!), 1)
-      }
-    }
+    const recycleRes = optionallyRecycle(hiddenItemsFound, currentBadges)
+    hiddenItemsFound = recycleRes.hiddenItemsFound
+    const needsUpdate = recycleRes.needsUpdate
 
     if (needsUpdate) {
       await ref.update<Users.Doc>({ hiddenItemsFound })

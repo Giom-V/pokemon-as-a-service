@@ -2,6 +2,7 @@ import test from 'ava'
 import { Pokemon } from '../badge2'
 import * as Pkmn from '../pokemon'
 import * as P from '../type-pokemon'
+import { getValidBadges } from '../valid-badges'
 
 test('Get default Pokémon if form', t => {
   const unownAny = Pkmn.get(P.Unown)!
@@ -84,7 +85,7 @@ test('Combee', t => {
 })
 
 test('getValidBadges', t => {
-  const badgeList = Pkmn.getValidBadges()
+  const badgeList = getValidBadges()
   // Test for Garchomp
   t.true(badgeList.includes('potw-445-female'))
   t.true(badgeList.includes('potw-445-male'))
@@ -92,4 +93,34 @@ test('getValidBadges', t => {
   // Test for Frillish
   t.true(badgeList.includes('potw-592-female'))
   t.true(badgeList.includes('potw-592-male'))
+})
+
+test('Dex indicies', t => {
+  t.deepEqual(Pkmn.getDexIndicies(P.Bulbasaur), {
+    prev: undefined,
+    next: 'potw-002',
+  })
+  t.deepEqual(Pkmn.getDexIndicies(P.Ivysaur), {
+    prev: 'potw-001',
+    next: 'potw-003',
+  })
+  t.deepEqual(Pkmn.getDexIndicies(Pokemon(P.Ivysaur, {var: 1})), {
+    prev: 'potw-001',
+    next: 'potw-003',
+  })
+})
+
+test('Dex evolutions', t => {
+  t.deepEqual(Pkmn.getAllPreEvolutions(P.Bulbasaur),
+    []
+  )
+  t.deepEqual(Pkmn.getAllPreEvolutions(P.Venusaur),
+    [P.Ivysaur]
+  )
+  t.deepEqual(Pkmn.getAllPreEvolutions(Pokemon(P.Charmeleon, {var: 2})),
+    [P.Charmander]
+  )
+  t.deepEqual(Pkmn.getAllEvolutions(P.Wurmple),
+    [P.Silcoon, P.Cascoon]
+  )
 })
