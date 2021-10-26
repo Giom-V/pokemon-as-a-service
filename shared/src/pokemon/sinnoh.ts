@@ -1,4 +1,4 @@
-import { PokemonDoc, ensurePkmnBuilder } from './types'
+import { ensurePkmnBuilder } from './types'
 
 export const sinnohBuilder = {
   'potw-387': ensurePkmnBuilder({
@@ -433,6 +433,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Shadow Ball'],
       ['Grass Whistle'],
+      ['Seed Bomb', 'Toxic'],
     ],
   }),
   'potw-407': ensurePkmnBuilder({
@@ -454,6 +455,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Shadow Ball'],
       ['Dazzling Gleam', 'Grass Whistle'],
+      ['Seed Bomb', 'Toxic'],
     ],
   }),
   'potw-408': ensurePkmnBuilder({
@@ -2153,6 +2155,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Leaf Blade'],
       ['Thunder Punch', 'Charm'],
+      ['Throat Chop', 'Detect'],
     ]
   }),
   'potw-476': ensurePkmnBuilder({
@@ -2224,6 +2227,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Thunderbolt'],
       ['Water Pulse', 'Hail'],
+      ['Weather Ball', 'Switcheroo'],
     ]
   }),
   'potw-479': ensurePkmnBuilder({
@@ -2571,7 +2575,7 @@ export const sinnohBuilder = {
   'potw-489': ensurePkmnBuilder({
     species: 'Phione',
     type1: 'Water',
-    tiers: ['Traditional'], shiny: 'SYNCABLE', release: 'greatball',
+    tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE', release: 'greatball',
     pokedex: `A Pokémon that lives in warm seas. It inflates the flotation sac on its head to drift and search for food.`,
     eggBase: 'potw-489', eggGroup: ['Water 1', 'Fairy'],
     hp: 80, attack: 80, defense: 80, spAttack: 80, spDefense: 80, speed: 80,
@@ -2587,7 +2591,7 @@ export const sinnohBuilder = {
   'potw-490': ensurePkmnBuilder({
     species: 'Manaphy',
     type1: 'Water',
-    release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `Born on a cold seafloor, it will swim great distances to return to its birthplace.`,
     eggBase: 'potw-489', eggGroup: ['Water 1', 'Fairy'],
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
@@ -2606,7 +2610,7 @@ export const sinnohBuilder = {
   'potw-491': ensurePkmnBuilder({
     species: 'Darkrai',
     type1: 'Dark',
-    release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `It can lull people to sleep and make them dream. It is active during nights of the new moon.`,
     hp: 70, attack: 90, defense: 90, spAttack: 135, spDefense: 90, speed: 125,
     move: ['Dark Pulse', 'Dark Void'],
@@ -2624,7 +2628,7 @@ export const sinnohBuilder = {
   'potw-492': ensurePkmnBuilder({
     species: 'Shaymin',
     type1: 'Grass',
-    release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
     move: 'Seed Flare',
@@ -2639,7 +2643,7 @@ export const sinnohBuilder = {
   'potw-492-land': ensurePkmnBuilder({
     species: 'Shaymin',
     type1: 'Grass',
-    release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
     move: 'Seed Flare',
@@ -2654,7 +2658,7 @@ export const sinnohBuilder = {
   'potw-492-sky': ensurePkmnBuilder({
     species: 'Shaymin',
     type1: 'Grass', type2: 'Flying',
-    release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
+    release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,
     hp: 100, attack: 103, defense: 75, spAttack: 120, spDefense: 75, speed: 127,
     move: ['Seed Flare', 'Air Slash'],

@@ -1,4 +1,4 @@
-import { PokemonDoc, ensurePkmnBuilder, PokemonForm } from './types'
+import { ensurePkmnBuilder, PokemonForm } from './types'
 
 export const johtoBuilder = {
   "potw-152": ensurePkmnBuilder({

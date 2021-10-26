@@ -1,4 +1,4 @@
-import { PokemonDoc, ensurePkmnBuilder } from './types'
+import { ensurePkmnBuilder } from './types'
 
 export const kantoBuilder = {
   "potw-001": ensurePkmnBuilder({
@@ -2922,6 +2922,10 @@ export const kantoBuilder = {
     "eggGroup": "Amorphous",
     release: 'ultraball',
     tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
+    mega: {
+      attack: 65, defense: 80, spAttack: 170, spDefense: 95, speed: 130,
+      move: ['Shadow Ball', 'Sludge Bomb'],
+    },
   }),
   "potw-095": ensurePkmnBuilder({
     "species": "Onix",

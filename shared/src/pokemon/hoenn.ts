@@ -1,4 +1,4 @@
-import { PokemonDoc, ensurePkmnBuilder } from './types'
+import { ensurePkmnBuilder } from './types'
 
 export const hoennBuilder = {
   'potw-252': ensurePkmnBuilder({
@@ -127,6 +127,7 @@ export const hoennBuilder = {
     type1: 'Fire', type2: 'Fighting', release: 'ultraball',
     pokedex: 'In battle, BLAZIKEN blows out intense flames from its wrists and attacks foes courageously. The stronger the foe, the more intensely this POKéMON\'s wrists burn.',
     eggBase: 'potw-255', eggGroup: ['Field'],
+    tiers: ['Traditional', 'Emerald Cup'],
     hp: 80, attack: 120, defense: 70, spAttack: 110, spDefense: 70, speed: 80,
     move: ['Blaze Kick', 'Sky Uppercut'],
     moveTMs: [
@@ -146,7 +147,6 @@ export const hoennBuilder = {
       ['Blast Burn', 'Shadow Claw', 'Will-O-Wisp'],
       ['Fire Pledge', 'Vacuum Wave', 'Acrobatics', 'Focus Energy'],
     ],
-    tiers: ['Traditional', 'Emerald Cup'],
   }),
   'potw-258': ensurePkmnBuilder({
     species: 'Mudkip',
@@ -659,6 +659,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Magical Leaf'],
       ['Draining Kiss', 'Charm'],
+      ['Signal Beam', 'Recycle'],
     ],
     tiers: ['Tiny Cup'],
   }),
@@ -684,6 +685,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Magical Leaf'],
       ['Draining Kiss', 'Charm'],
+      ['Signal Beam', 'Recycle'],
     ]
   }),
   'potw-282': ensurePkmnBuilder({
@@ -708,6 +710,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Magical Leaf'],
       ['Draining Kiss', 'Focus Blast', 'Charm'],
+      ['Signal Beam', 'Lucky Chant'],
     ]
   }),
   'potw-283': ensurePkmnBuilder({
@@ -771,7 +774,8 @@ export const hoennBuilder = {
     ],
     novelMoves: [[],
       ['Focus Punch'],
-      ['Seed Bomb', 'Facade', 'Poison Powder'],
+      ['Mega Drain', 'Facade', 'Poison Powder'],
+      ['Seed Bomb', 'Venoshock', 'Leech Seed'],
     ],
     tiers: ['Tiny Cup'],
   }),
@@ -795,6 +799,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Stone Edge'],
       ['Seed Bomb', 'Sky Uppercut', 'Safeguard', 'Bulk Up'],
+      ['Vacuum Wave', 'Poison Jab', 'Leech Seed'],
     ],
   }),
   'potw-287': ensurePkmnBuilder({
@@ -817,6 +822,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Aerial Ace'],
       ['Night Slash', 'Bulk Up'],
+      ['Gunk Shot', 'Yawn'],
     ],
     tiers: ['Tiny Cup'],
   }),
@@ -842,6 +848,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Aerial Ace'],
       ['Night Slash', 'Bulk Up'],
+      ['Gunk Shot', 'Focus Energy'],
     ]
   }),
   'potw-289': ensurePkmnBuilder({
@@ -865,6 +872,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Aerial Ace'],
       ['Night Slash', 'Bulk Up'],
+      ['Gunk Shot', 'Yawn'],
     ]
   }),
   'potw-290': ensurePkmnBuilder({
@@ -884,6 +892,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Metal Claw'],
       ['Night Slash', 'String Shot'],
+      ['Leech Life', 'Gust', 'Detect'],
     ],
     tiers: ['Tiny Cup'],
   }),
@@ -906,6 +915,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Night Slash'],
       ['Leech Life', 'Double-Edge', 'Screech'],
+      ['Air Cutter', 'Spark', 'Detect'],
     ],
   }),
   'potw-292': ensurePkmnBuilder({
@@ -927,6 +937,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Night Slash'],
       ['Leech Life', 'Double-Edge', 'Will-O-Wisp'],
+      ['Phantom Force', 'Metal Claw', 'Detect']
     ],
   }),
   'potw-293': ensurePkmnBuilder({
@@ -949,6 +960,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Extrasensory'],
       ['Disarming Voice'],
+      ['Ice Punch', 'Supersonic'],
     ]
   }),
   'potw-294': ensurePkmnBuilder({
@@ -973,6 +985,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Extrasensory'],
       ['Disarming Voice'],
+      ['Ice Punch', 'Howl'],
     ]
   }),
   'potw-295': ensurePkmnBuilder({
@@ -996,6 +1009,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Extrasensory'],
       ['Disarming Voice'],
+      ['Ice Punch', 'Howl'],
     ]
   }),
   'potw-296': ensurePkmnBuilder({
@@ -1017,7 +1031,8 @@ export const hoennBuilder = {
     ],
     novelMoves: [[],
       ['Knock Off'],
-      ['Smelling Salts', 'Thunder Punch', 'Belly Drum']
+      ['Smelling Salts', 'Thunder Punch', 'Belly Drum'],
+      ['Ice Punch', 'Focus Energy'],
     ],
   }),
   'potw-297': ensurePkmnBuilder({
@@ -1040,7 +1055,8 @@ export const hoennBuilder = {
     ],
     novelMoves: [[],
       ['Knock Off'],
-      ['Close Combat', 'Smelling Salts', 'Thunder Punch', 'Belly Drum']
+      ['Close Combat', 'Smelling Salts', 'Thunder Punch', 'Belly Drum'],
+      ['Low Sweep', 'Throat Chop', 'Bullet Punch', 'Focus Energy'],
     ],
   }),
   'potw-298': ensurePkmnBuilder({
@@ -1107,6 +1123,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Play Rough'],
       ['Iron Tail', 'Fake Tears'],
+      ['Zen Headbutt', 'Heal Bell'],
     ],
   }),
   'potw-301': ensurePkmnBuilder({
@@ -1130,6 +1147,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Play Rough'],
       ['Iron Tail', 'Fake Tears'],
+      ['Zen Headbutt', 'Heal Bell'],
     ],
   }),
   'potw-302': ensurePkmnBuilder({
@@ -1200,6 +1218,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Mud-Slap'],
       ['Endeavor'],
+      ['Earth Power', 'Endure'],
     ],
   }),
   'potw-305': ensurePkmnBuilder({
@@ -1224,6 +1243,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Earthquake'],
       ['Endeavor'],
+      ['Earth Power', 'Metal Sound'],
     ],
   }),
   'potw-306': ensurePkmnBuilder({
@@ -1250,6 +1270,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Outrage'],
       ['Endeavor'],
+      ['Ice Punch', 'Metal Sound'],
     ]
   }),
   'potw-307': ensurePkmnBuilder({
@@ -1272,7 +1293,8 @@ export const hoennBuilder = {
     ],
     novelMoves: [[],
       ['Thunder Punch'],
-      ['Force Palm', 'Rock Tomb', 'Acupressure']
+      ['Force Palm', 'Rock Tomb', 'Acupressure'],
+      ['Ice Punch', 'Gravity'],
     ]
   }),
   'potw-308': ensurePkmnBuilder({
@@ -1295,7 +1317,8 @@ export const hoennBuilder = {
     ],
     novelMoves: [[],
       ['Thunder Punch'],
-      ['Force Palm', 'Zen Headbutt', 'Rock Slide', 'Acupressure']
+      ['Force Palm', 'Zen Headbutt', 'Rock Slide', 'Acupressure'],
+      ['Ice Punch', 'Gravity'],
     ]
   }),
   'potw-309': ensurePkmnBuilder({
@@ -1406,6 +1429,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Zen Headbutt'],
       ['Play Rough', 'Tail Glow'],
+      ['Ice Punch', 'Wish'],
     ]
   }),
   'potw-314': ensurePkmnBuilder({
@@ -1429,6 +1453,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Thunderbolt'],
       ['Dazzling Gleam', 'Wish'],
+      ['Ice Punch', 'Confuse Ray'],
     ]
   }),
   'potw-315': ensurePkmnBuilder({
@@ -1450,6 +1475,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Shadow Ball'],
       ['Dazzling Gleam', 'Grass Whistle'],
+      ['Seed Bomb', 'Toxic'],
     ]
   }),
   'potw-316': ensurePkmnBuilder({
@@ -1472,7 +1498,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Shadow Ball'],
       ['Sludge Bomb', 'Mud-Slap', 'Venom Drench'],
-      // ['Poison Gas']
+      ['Seed Bomb', 'Poison Gas']
     ]
   }),
   'potw-317': ensurePkmnBuilder({
@@ -1495,7 +1521,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Shadow Ball'],
       ['Gunk Shot', 'Earthquake', 'Venom Drench'],
-      // ['Poison Gas']
+      ['Seed Bomb', 'Poison Gas']
     ]
   }),
   'potw-318': ensurePkmnBuilder({
@@ -1516,6 +1542,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Ice Fang'],
       ['Aqua Jet', 'Poison Fang', 'Agility'],
+      ['Zen Headbutt', 'Scary Face'],
     ]
   }),
   'potw-319': ensurePkmnBuilder({
@@ -1537,6 +1564,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Ice Fang'],
       ['Night Slash', 'Poison Fang', 'Agility'],
+      ['Zen Headbutt', 'Scary Face'],
     ]
   }),
   'potw-320': ensurePkmnBuilder({
@@ -1558,6 +1586,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Earthquake'],
       ['Ice Beam', 'Mist'],
+      ['Zen Headbutt', 'Amnesia'],
     ]
   }),
   'potw-321': ensurePkmnBuilder({
@@ -1580,6 +1609,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Earthquake'],
       ['Ice Beam', 'Mist'],
+      ['Zen Headbutt', 'Amnesia'],
     ]
   }),
   'potw-322': ensurePkmnBuilder({
@@ -1601,6 +1631,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Rock Tomb'],
       ['Solar Beam', 'Sunny Day'],
+      ['Earth Power', 'Headbutt', 'Yawn'],
     ],
   }),
   'potw-323': ensurePkmnBuilder({
@@ -1623,6 +1654,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Stone Edge'],
       ['Solar Beam', 'Sunny Day'],
+      ['Earth Power', 'Headbutt', 'Yawn'],
     ],
   }),
   'potw-324': ensurePkmnBuilder({
@@ -1643,7 +1675,8 @@ export const hoennBuilder = {
     ],
     novelMoves: [[],
       ['Flamethrower', 'Solar Beam', 'Sunny Day'],
-      ['Stone Edge', 'Shell Smash']
+      ['Stone Edge', 'Shell Smash'],
+      ['Earth Power', 'Amnesia'],
     ],
   }),
   'potw-325': ensurePkmnBuilder({
@@ -1665,6 +1698,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Power Gem'],
       ['Mud-Slap', 'Confuse Ray'],
+      ['Signal Beam', 'Telekinesis'],
     ],
   }),
   'potw-326': ensurePkmnBuilder({
@@ -1687,6 +1721,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Power Gem'],
       ['Focus Blast', 'Confuse Ray'],
+      ['Signal Beam', 'Telekinesis'],
     ],
   }),
   // https://bulbapedia.bulbagarden.net/wiki/Spinda_(Pok%C3%A9mon)#Sprites
@@ -1735,6 +1770,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Ember'],
       ['Sandstorm'],
+      ['Signal Beam', 'Focus Energy'],
     ]
   }),
   'potw-329': ensurePkmnBuilder({
@@ -1757,6 +1793,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Flamethrower'],
       ['Iron Tail', 'Draco Meteor', 'Sandstorm'],
+      ['Signal Beam', 'Tailwind'],
     ]
   }),
   'potw-330': ensurePkmnBuilder({
@@ -1781,6 +1818,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Flamethrower'],
       ['Iron Tail', 'Draco Meteor', 'Sandstorm'],
+      ['Signal Beam', 'Tailwind'],
     ]
   }),
   'potw-331': ensurePkmnBuilder({
@@ -1803,7 +1841,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Poison Jab'],
       ['Thunder Punch', 'Rototiller'],
-      ['Seed Bomb', 'Fell Stinger', 'Cotton Spore']
+      ['Seed Bomb', 'Fell Stinger', 'Cotton Spore'],
     ]
   }),
   'potw-332': ensurePkmnBuilder({
@@ -1848,6 +1886,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Disarming Voice'],
       ['Heat Wave', 'Feather Dance'],
+      ['Air Cutter', 'Astonish', 'Cotton Guard'],
     ],
   }),
   'potw-334': ensurePkmnBuilder({
@@ -1872,6 +1911,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Moonblast'],
       ['Heat Wave', 'Feather Dance'],
+      ['Air Cutter', 'Draco Meteor', 'Ice Beam', 'Cotton Guard'],
     ],
   }),
   'potw-335': ensurePkmnBuilder({
@@ -1897,6 +1937,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['X-Scissor'],
       ['Close Combat', 'Swords Dance'],
+      ['Throat Chop', 'Hone Claws'],
     ]
   }),
   'potw-336': ensurePkmnBuilder({
@@ -1918,6 +1959,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Crunch'],
       ['Wring Out', 'Swords Dance'],
+      ['Throat Chop', 'Venom Drench'],
     ]
   }),
   'potw-337': ensurePkmnBuilder({
@@ -2033,6 +2075,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Sludge'],
       ['Rock Tomb', 'Switcheroo'],
+      ['Liquidation', 'Dragon Dance'],
     ]
   }),
   'potw-342': ensurePkmnBuilder({
@@ -2057,6 +2100,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Sludge Bomb'],
       ['Night Slash', 'Rock Slide', 'Switcheroo'],
+      ['Liquidation', 'Dragon Dance'],
     ]
   }),
   'potw-343': ensurePkmnBuilder({
@@ -2079,7 +2123,8 @@ export const hoennBuilder = {
     ],
     novelMoves: [[],
       ['Ancient Power'],
-      ['Dazzling Gleam', 'Cosmic Power']
+      ['Dazzling Gleam', 'Cosmic Power'],
+      ['Signal Beam', 'Gravity'],
     ],
   }),
   'potw-344': ensurePkmnBuilder({
@@ -2103,7 +2148,8 @@ export const hoennBuilder = {
     ],
     novelMoves: [[],
       ['Ancient Power'],
-      ['Dazzling Gleam', 'Cosmic Power']
+      ['Dazzling Gleam', 'Cosmic Power'],
+      ['Signal Beam', 'Gravity'],
     ],
   }),
   'potw-345': ensurePkmnBuilder({
@@ -2214,6 +2260,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Dragon Breath'],
       ['Icy Wind', 'Rain Dance'],
+      ['Swift', 'Hypnosis'],
     ],
   }),
   'potw-350': ensurePkmnBuilder({
@@ -2236,7 +2283,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Dragon Breath'],
       ['Weather Ball', 'Rain Dance'],
-
+      ['Iron Head', 'Coil'],
     ],
   }),
   'potw-351': ensurePkmnBuilder({
@@ -2342,6 +2389,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Shadow Claw'],
       ['Iron Tail', 'Screech'],
+      ['Ice Punch', 'Camouflage'],
     ],
   }),
   'potw-353': ensurePkmnBuilder({
@@ -2364,6 +2412,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Dazzling Gleam'],
       ['Shadow Sneak', 'Knock Off', 'Embargo'],
+      ['Gunk Shot', 'Magic Room'],
     ],
   }),
   'potw-354': ensurePkmnBuilder({
@@ -2387,6 +2436,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Dazzling Gleam'],
       ['Knock Off', 'Embargo'],
+      ['Gunk Shot', 'Magic Room'],
     ],
   }),
   'potw-355': ensurePkmnBuilder({
@@ -2477,6 +2527,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Signal Beam'],
       ['Charge Beam', 'Switcheroo'],
+      ['Signal Beam', 'Heal Bell'],
     ],
   }),
   'potw-359': ensurePkmnBuilder({
@@ -2538,6 +2589,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Bite'],
       ['Water Pulse', 'Hail'],
+      ['Weather Ball', 'Fake Tears'],
     ]
   }),
   'potw-362': ensurePkmnBuilder({
@@ -2560,6 +2612,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Crunch'],
       ['Water Pulse', 'Hail'],
+      ['Weather Ball', 'Fake Tears'],
     ]
   }),
   'potw-363': ensurePkmnBuilder({
@@ -2713,8 +2766,9 @@ export const hoennBuilder = {
       'Substitute', 'Endure', 
     ],
     novelMoves: [[],
-      ['Zen Headbutt'],
+      ['Earthquake'],
       ['Head Smash', 'Take Down', 'Amnesia'],
+      ['Zen Headbutt', 'Yawn'],
     ],
   }),  
   'potw-370': ensurePkmnBuilder({

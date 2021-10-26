@@ -1,4 +1,4 @@
-import { PokemonDoc, ensurePkmnBuilder, } from './types'
+import { ensurePkmnBuilder, } from './types'
 
 export const unovaBuilder = {
   'potw-494': ensurePkmnBuilder({
@@ -352,6 +352,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Hidden Power', 'Nasty Plot'],
+      ['Rock Tomb', 'Tickle'],
     ],
   }),
   'potw-512': ensurePkmnBuilder({
@@ -371,6 +372,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Leaf Storm', 'Hidden Power', 'Nasty Plot'],
+      ['Rock Tomb', 'Tickle'],
     ],
   }),
   'potw-513': ensurePkmnBuilder({
@@ -390,6 +392,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Overheat', 'Hidden Power', 'Nasty Plot'],
+      ['Solar Beam', 'Sunny Day'],
     ],
   }),
   'potw-514': ensurePkmnBuilder({
@@ -409,6 +412,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Overheat', 'Hidden Power', 'Nasty Plot'],
+      ['Solar Beam', 'Sunny Day'],
     ],
   }),
   'potw-515': ensurePkmnBuilder({
@@ -428,6 +432,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Brine', 'Hidden Power', 'Nasty Plot'],
+      ['Ice Beam', 'Mud Sport'],
     ],
   }),
   'potw-516': ensurePkmnBuilder({
@@ -448,6 +453,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Hydro Pump', 'Hidden Power', 'Nasty Plot'],
+      ['Ice Beam', 'Mud Sport'],
     ],
   }),
   'potw-517': ensurePkmnBuilder({
@@ -1528,7 +1534,8 @@ export const unovaBuilder = {
       
     ],
     novelMoves: [[],
-      ['Incinerate', 'Imprison']
+      ['Incinerate', 'Imprison'],
+      ['Shadow Ball', 'Nasty Plot'],
     ],
   }),
   'potw-571': ensurePkmnBuilder({
@@ -1547,7 +1554,8 @@ export const unovaBuilder = {
       'Substitute', 'Hone Claws', 'Imprison', 
     ],
     novelMoves: [[],
-      ['Night Slash', 'Flamethrower', 'Imprison']
+      ['Night Slash', 'Flamethrower', 'Imprison'],
+      ['Shadow Ball', 'Nasty Plot'],
     ],
   }),
   'potw-572': ensurePkmnBuilder({
@@ -1867,7 +1875,8 @@ export const unovaBuilder = {
       'Charm', 'Tailwind', 'Attract', 'Substitute', 
     ],
     novelMoves: [[],
-      ['Iron Tail', 'Charge']
+      ['Iron Tail', 'Charge'],
+      ['Nuzzle', 'Knock Off', 'Ion Deluge']
     ],
   }),
   'potw-588': ensurePkmnBuilder({
@@ -2206,6 +2215,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Dark Pulse', 'Wonder Room'],
+      ['Energy Ball', 'Cosmic Power'],
     ],
   }),
   'potw-606': ensurePkmnBuilder({
@@ -2226,6 +2236,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Dark Pulse', 'Wonder Room'],
+      ['Energy Ball', 'Cosmic Power'],
     ],
   }),
   'potw-607': ensurePkmnBuilder({
@@ -2643,6 +2654,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Crush Claw', 'Rock Tomb', 'Work Up'],
+      ['Sky Drop', 'Shadow Claw', 'Tailwind'],
     ],
   }),
   'potw-628': ensurePkmnBuilder({
@@ -2661,6 +2673,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Crush Claw', 'Superpower', 'Work Up'],
+      ['Sky Drop', 'Shadow Claw', 'Tailwind'],
     ],
   }),
   'potw-629': ensurePkmnBuilder({
@@ -2680,6 +2693,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Rock Tomb', 'Embargo'],
+      ['Foul Play', 'Steel Wing', 'Fake Tears'],
     ],
   }),
   'potw-630': ensurePkmnBuilder({
@@ -2699,6 +2713,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Feint Attack', 'Bone Rush', 'Embargo'],
+      ['Foul Play', 'Steel Wing', 'Fake Tears'],
     ],
   }),
   'potw-631': ensurePkmnBuilder({
