@@ -1,16 +1,15 @@
 import { ItemId } from './shared/type-item';
 
-export const GROUP_BADGE_ID = 165
+export const GROUP_BADGE_ID = 166
 
 export const MAIL_BADGES = {
-  'potw-163': 'Hoothoot',
-  'potw-164': 'Noctowl',
   'potw-165': 'Ledyba',
+  'potw-166': 'Ledian',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Electroweb',
-  tr: 'tr-Acupressure',
+  tm: 'tm-Bulldoze',
+  tr: 'tr-Power Trick',
 }
 
 export const adminIds = [
