@@ -171,6 +171,12 @@ export const location_cron = functions.pubsub.schedule('0 3 */1 * *').onRun(asyn
   const registeelLocation = randomItem(thunderstormLocations)
   const regiceLocation = randomItem(snowLocations)
   const regirockLocation = randomItem(sandstormLocations)
+
+  locationMap[feebasLocation].feebas = true
+  locationMap[registeelLocation].registeel = true
+  locationMap[regirockLocation].regirock = true
+  locationMap[regiceLocation].regice = true
+
   for (const [locId, locData] of Object.entries(locationMap)) {
     // Apply additional logic for niche events
     // Update document
@@ -211,10 +217,10 @@ export const location_list = functions.https.onCall(async (_, context) => {
   const locations = {}
   keys.forEach(key => {
     locations[key] = {
-      forecast: data[key].forecast,
       terrain: Globe[key].terrain,
       region: Globe[key].region,
       label: Globe[key].label,
+      forecast: data[key].forecast,
       regirock: data[key].regirock,
       regice: data[key].regice,
       registeel: data[key].registeel,
