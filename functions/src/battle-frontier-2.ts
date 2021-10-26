@@ -28,6 +28,8 @@ import { salamander } from './salamander'
 import { RuntimeOptions } from 'firebase-functions'
 import { forEveryUser } from './admin'
 import { StatusMap } from './battle/status'
+import { Rules } from '../../shared/src/battle-tiers'
+import { ITEMS } from '../../shared/src/items-list'
 
 class CriticalHit extends Log {
   crit: boolean
@@ -1040,10 +1042,19 @@ export function execute(
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 
+function renderItemInert(item: ItemId, rules: Rules) {
+  const {category} = ITEMS[item]
+  if (category === 'megastone' && !rules.mega) {
+    return false
+  }
+  // We can use this for Z-Crystals in the future.
+  return true
+}
+
 async function matchup(
   players: string[], heldItems: string[],
   opponents: string[], oppoHeld: string[],
-  location: Location
+  location: Location, rules: Rules,
 ): Promise<ExecuteLog> {
 
   const playerPokemon = players.map((id, index) => {
@@ -1070,7 +1081,7 @@ async function matchup(
       })(),
       heldItem: Inventory[heldItems[index]],
       heldItemKey: heldItems[index],
-      heldItemConsumed: false,
+      heldItemConsumed: renderItemInert(heldItems[index] as ItemId, rules),
       heldItemTotallyConsumed: false,
       moves: {lastMove: ''},
       statBuffs: {
@@ -1289,7 +1300,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
   const match = await matchup(
     species.slice(0, SLICE), heldItems,
     opponent.slice(0, SLICE), oppoHeldItems,
-    locationDoc,
+    locationDoc, BATTLE_TIERS[tier].rules,
   )
   console.log('Match result', match.msg)
   if (practice) {

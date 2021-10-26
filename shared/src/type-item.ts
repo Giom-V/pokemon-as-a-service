@@ -21,6 +21,8 @@ export type ItemId =
   'duskball' |
   'quickball' |
   'dreamball' |
+  'beastball' |
+  'cherishball' |
   'tinymushroom' |
   'bigmushroom' |
   'balmmushroom' |
@@ -32,6 +34,7 @@ export type ItemId =
   'stardust' |
   'starpiece' |
   'cometshard' |
+  'rarebone' |
   'prettywing' |
   'redshard' |
   'greenshard' |
@@ -41,6 +44,7 @@ export type ItemId =
   'shoalsalt' |
   'shoalshell' |
   'strangesouvenir' |
+  'soot' |
   'reliccopper' |
   'relicsilver' |
   'relicgold' |
@@ -80,6 +84,13 @@ export type ItemId =
   'expcandyl' |
   'expcandyxl' |
   'rarecandy' |
+  'blueflute' |
+  'redflute' |
+  'yellowflute' |
+  'whiteflute' |
+  'blackflute' |
+  'sachet' |
+  'whippeddream' |
   'kingsrock' |
   'metalcoat' |
   'dragonscale' |
@@ -211,6 +222,7 @@ export type ItemId =
   'lavacookie' |
   'oldgateau' |
   'casteliacone' |
+  'shaloursable' |
   'choiceband' |
   'choicespecs' |
   'choicescarf' |
@@ -278,6 +290,8 @@ export type ItemId =
   'mentalherb' |
   'powerherb' |
   'whiteherb' |
+  'assaultvest' |
+  'weaknesspolicy' |
   'tm-Hyper Beam' |
   'tm-Solar Beam' |
   'tm-Ice Punch' |
@@ -436,6 +450,8 @@ export type ItemId =
   'tr-Endure' |
   'tr-Mist' |
   'tr-Imprison' |
+  'tr-Confide' |
+  'tr-Venom Drench' |
   'brokenmicrowave' |
   'brokenfan' |
   'brokenfridge' |
@@ -447,4 +463,8 @@ export type ItemId =
   'lightstone' |
   'dnasplicerblack' |
   'dnasplicerwhite' |
-  'revealglass'
+  'revealglass' |
+  'zygardecell' |
+  'ovalcharm' |
+  'rotoencounter' |
+  'gengarite'

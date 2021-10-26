@@ -1,15 +1,16 @@
 import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeCondition, BUFF_STAT } from "./movepool"
 import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move } from "./types"
 import { StatusMap } from "./status"
-import { Type } from "../shared/pokemon/types"
+import { BadgeId, Type } from "../../../shared/src/pokemon/types"
 import { MoveId } from "../shared/type-move"
 import { Badge } from "../shared/badge2"
-import * as P from '../shared/type-pokemon'
-import {ItemId} from '../shared/type-item'
-import { ITEMS } from "../shared/items-list"
+import * as P from '../../../shared/src/type-pokemon'
+import {ItemId} from '../../../shared/src/type-item'
+import { ITEMS } from "../../../shared/src/items-list"
 import { typeMultiplier } from "../battle-frontier-2"
 import { randomItem } from "../utils"
 import { typeMatchup } from "./matchup"
+import { get } from "../../../shared/src/pokemon"
 
 type Inventory = {
   [name in ItemId]?: Item
@@ -145,6 +146,30 @@ function removeStatus(msg: string) {
     }
     return log
   }
+}
+
+function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, item: ItemId) {
+  const log = new Log()
+  // TODO: Add some restrictions to who can use mega evo
+  const {mega, species} = get(expectedSpecies)!
+  if (holder.species !== species) return log
+  if (!mega) return log
+  if (holder.heldItemConsumed) {
+    log.add('Mega evolutions are not supported in this format.')
+    return log
+  }
+  // Modify stats
+  holder.attack = mega.attack
+  holder.defense = mega.defense
+  holder.spAttack = mega.spAttack
+  holder.spDefense = mega.spDefense
+  holder.speed = mega.speed
+  // Modify & replace move slots
+  mega.move.forEach((moveId, index) => {
+    holder.movePrimary[index] = Movepool[moveId]
+  })
+  log.add(`The mega stone has caused ${expectedSpecies} to Mega Evolve!`)
+  return log
 }
 
 export const Inventory: Inventory = {
@@ -1318,6 +1343,12 @@ export const Inventory: Inventory = {
   },
   powerherb: {
     name: 'Power Herb',
+  },
+  gengarite: {
+    name: 'Gengarite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, 'gengarite')
+    },
   }
 }
 

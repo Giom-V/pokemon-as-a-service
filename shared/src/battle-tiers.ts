@@ -37,6 +37,22 @@ function fromRegion(region: {[key in BadgeId]?: PokemonDoc}, tier: Tier): BadgeI
   return ids
 }
 
+export interface Rules {
+  /**
+   * Number of Pokémon that ea ch side must select.
+   */
+  slots: number
+  /**
+   * Number of Pokémon on the field at one time. Used for AOE calculations.
+   * (AOE is not available yet, so this field doesn't matter right now.)
+   */
+  fieldSize: number
+  /**
+   * Whether Mega Evolutions are allowed in this format.
+   */
+  mega: boolean
+}
+
 /**
  * Represents a style of battle in the Battle Stadium.
  */
@@ -58,17 +74,7 @@ interface BattleTier {
   /**
    * Series of rules for this cup.
    */
-  rules: {
-    /**
-     * Number of Pokémon that each side must select.
-     */
-    slots: number
-    /**
-     * Number of Pokémon on the field at one time. Used for AOE calculations.
-     * (AOE is not available yet, so this field doesn't matter right now.)
-     */
-    fieldSize: number
-  }
+  rules: Rules,
   /**
    * Optional prizes that can only be won from this tier.
    */
@@ -387,6 +393,7 @@ const Traditional: BattleTier = {
   rules: {
     slots: 1,
     fieldSize: 1,
+    mega: false,
   },
   prizes: TraditionalPrizeList
 }
@@ -397,6 +404,7 @@ const RedCup: BattleTier = {
   rules: {
     fieldSize: 1,
     slots: 1,
+    mega: false,
   },
   prizes: RedCupPrizeList
 }
@@ -407,6 +415,7 @@ const EmeraldCup: BattleTier = {
   rules: {
     fieldSize: 2,
     slots: 2,
+    mega: false,
   },
   keyItemPrizes: [{
     label: 'redorb',
@@ -424,6 +433,7 @@ const PlatinumCup: BattleTier = {
   rules: {
     fieldSize: 2,
     slots: 2,
+    mega: false,
   },
   prizes: PlatinumCupPrizeList,
 }
@@ -434,6 +444,7 @@ const PlasmaCup: BattleTier = {
   rules: {
     fieldSize: 3,
     slots: 3,
+    mega: false,
   },
   prizes: PlasmaCupPrizeList,
 }
@@ -444,6 +455,7 @@ const TinyCup: BattleTier = {
   rules: {
     fieldSize: 1,
     slots: 1,
+    mega: false,
   },
   prizes: TinyCupPrizeList,
 }

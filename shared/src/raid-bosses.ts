@@ -746,7 +746,7 @@ export const bossPrizes: {[badge: string]: ItemId[]} = {
   [P.Graveler]: ['pewtercrunchies', 'passho', 'rindo'],
   [P.Golem]: ['pewtercrunchies', 'passho', 'rindo'],
   [P.Muk]: ['blacksludge'],
-  [P.Gengar]: ['colbur'],
+  [P.Gengar]: ['colbur', 'gengarite'],
   [P.Onix]: ['passho', 'rindo'],
   [P.Exeggutor]: ['tanga'],
   [P.Hitmonlee]: ['protein'],

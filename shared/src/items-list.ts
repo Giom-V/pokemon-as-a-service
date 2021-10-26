@@ -1,6 +1,11 @@
 import { MoveId } from "./type-move"
-import { Type } from "./pokemon/types"
+import { BadgeId, Type } from "./pokemon/types"
 import { MoveTypeMap } from "./type-move-meta"
+import * as P from './type-pokemon'
+// If I just use the second entry, it uses the key: string
+// and the whole thing is just a string.
+import * as TI from './type-item'
+import { get } from "./pokemon"
 
 /**
  * Represents an item, something in the player inventory.
@@ -2051,6 +2056,19 @@ const ITEMS_KEY: ItemList = {
   },
 }
 
+function genMegaStone(badge: BadgeId): Item {
+  const pkmn = get(badge)!
+  return {
+    label: `${pkmn.species}ite`, category: 'megastone',
+    description: `An odd stone which draws out the power of ${pkmn.species}.`,
+    battle: true, daycare: false, buy: 0, sell: 0,
+  }
+}
+
+const ITEMS_MEGA: ItemList = {
+  gengarite: genMegaStone(P.Gengar)
+}
+
 export const ITEMS: ItemList = {
   ...ITEMS_POKEBALLS,
   ...ITEMS_TREASURE,
@@ -2062,11 +2080,9 @@ export const ITEMS: ItemList = {
   ...ITEMS_TMS,
   ...ITEMS_TRS,
   ...ITEMS_KEY,
+  ...ITEMS_MEGA,
 };
 
-// If I just use the second entry, it uses the key: string
-// and the whole thing is just a string.
-import * as TI from './type-item'
 export type ItemId = TI.ItemId
 // export type ItemId = keyof typeof ITEMS_TMS;
 // export type ItemId = Partial<string> // FIXME Something is wrong with that above. This is a temporary hack.

@@ -1,8 +1,9 @@
 // Initialize Firebase
 const admin = require('firebase-admin');
+import * as cred from '../fb-credentials.json'
 // Initialize Firebase
 admin.initializeApp({
-  credential: admin.credential.cert(require('../fb-credentials.json')),
+  credential: admin.credential.cert(cred),
   databaseURL: "https://pokemon-of-the-week.firebaseio.com",
   storageBucket: "pokemon-of-the-week.appspot.com",
 });
@@ -943,4 +944,14 @@ test('Status - ProtectWide', t => {
     move, field: FIELD_BAY, prefix: 'Your',
   }))
   t.not(magikarp.currentHp, magikarp.totalHp, 'Damage should be done')
+})
+
+test('Gengarite works', t => {
+  const golem = {...GOLEM}
+  const gengar = {...MAGIKARP}
+  gengar.species = 'Gengar' // :|
+  gengar.heldItem = Inventory.gengarite
+  gengar.heldItemKey = 'gengarite'
+  const log = gengar.heldItem?.onBattleStart?.(gengar, golem, false)
+  t.is(gengar.spAttack, 170, 'Mega evo did not update stats')
 })

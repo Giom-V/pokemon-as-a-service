@@ -77,6 +77,7 @@ export interface PokemonDocBuilder {
   megax?: Mega
   megay?: Mega
 }
+
 export interface PokemonDoc extends PokemonDocBuilder {
   eggBase?: BadgeId | BadgeId[]
   levelTo?: BadgeId | BadgeId[]

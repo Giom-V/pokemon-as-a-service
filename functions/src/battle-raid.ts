@@ -715,6 +715,7 @@ function buffRaidBoss(opponentPokemon, rating) {
   raidBattleSettings[rating].buff(opponentPokemon)
 }
 
+// There is no Mega Evolution exception here.
 async function matchup(players: string[], heldItems: string[], opponent: string, rating: number, location: Location): Promise<ExecuteLog> {
 
   const playerPokemon = players.map((id, index) => {
