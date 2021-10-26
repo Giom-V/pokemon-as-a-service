@@ -324,9 +324,9 @@ export const Inventory: Inventory = {
         log.add(`${target.species}'s ${target.heldItem!.name} activated`)
         log.add(`${caster.species} took damage`)
         if (getCondition(caster, 'Raid')) {
-          log.push(logDamage(caster, caster.totalHp/32))
+          log.push(logDamage(caster, caster.totalHp/32, true))
         } else {
-          log.push(logDamage(caster, caster.totalHp/8))
+          log.push(logDamage(caster, caster.totalHp/8, true))
         }
         target.heldItemConsumed = true
         target.heldItemTotallyConsumed = true
@@ -342,9 +342,9 @@ export const Inventory: Inventory = {
         log.add(`${target.species}'s ${target.heldItem!.name} activated`)
         log.add(`${caster.species} took damage`)
         if (getCondition(caster, 'Raid')) {
-          log.push(logDamage(caster, caster.totalHp/32))
+          log.push(logDamage(caster, caster.totalHp/32, true))
         } else {
-          log.push(logDamage(caster, caster.totalHp/8))
+          log.push(logDamage(caster, caster.totalHp/8, true))
         }
         target.heldItemConsumed = true
         target.heldItemTotallyConsumed = true
@@ -615,7 +615,10 @@ export const Inventory: Inventory = {
     onCasterMove: (caster, _, move) => {
       if (getCondition(caster, 'Raid')) return new Log()
       move.power *= 1.3
-      return logDamage(caster, caster.totalHp / 10)
+      return new Log()
+    },
+    onAfterCasterMove: (caster) => {
+      return logDamage(caster, caster.totalHp / 10, true)
     },
   },
   lightball: {
@@ -853,7 +856,7 @@ export const Inventory: Inventory = {
       if (caster.type1 === 'Poison' || caster.type2 === 'Poison') {
         return logHeal(caster, caster.totalHp / divisor)
       }
-      return logDamage(caster, caster.totalHp / divisor)
+      return logDamage(caster, caster.totalHp / divisor, true)
     },
   },
   flameorb: {
@@ -905,12 +908,12 @@ export const Inventory: Inventory = {
   stickybarb: {
     name: 'Sticky barb',
     onTurnEnd: (caster) => {
-      return logDamage(caster, caster.totalHp / 8)
+      return logDamage(caster, caster.totalHp / 8, true)
     },
     onTargetMove: (caster, target, move) => {
       const log = new Log()
       if (move.contact) {
-        log.push(logDamage(caster, caster.totalHp / 8))
+        log.push(logDamage(caster, caster.totalHp / 8, true))
       }
       if (!caster.heldItem) {
         caster.heldItem = target.heldItem
@@ -1158,7 +1161,7 @@ export const Inventory: Inventory = {
         return 16
       })()
       log.add(`${caster.species} collided with a rocky helmet`)
-      log.push(logDamage(caster, caster.totalHp/dmg))
+      log.push(logDamage(caster, caster.totalHp/dmg, true))
       return log
     },
   },

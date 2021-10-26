@@ -58,9 +58,9 @@ export const StatusMap: IStatusMap = {
         return log
       }
       if (getCondition(target, 'Raid')) {
-        log.push(logDamage(target, target.totalHp / 48))
+        log.push(logDamage(target, target.totalHp / 48, true))
       } else {
-        log.push(logDamage(target, target.totalHp / 16))
+        log.push(logDamage(target, target.totalHp / 16, true))
       }
       log.add(`${target.species} took some damage from the trap`)
 
@@ -77,9 +77,9 @@ export const StatusMap: IStatusMap = {
     onTurnEnd: (target) => {
       const log = new Log()
       if (getCondition(target, 'Raid')) {
-        log.push(logDamage(target, target.totalHp / 32))
+        log.push(logDamage(target, target.totalHp / 32, true))
       } else {
-        log.push(logDamage(target, target.totalHp / 16))
+        log.push(logDamage(target, target.totalHp / 16, true))
       }
       log.add(`${target.species} was damaged by the burn`)
       return log
@@ -121,7 +121,7 @@ export const StatusMap: IStatusMap = {
         }
       }
       if (Math.random() < 0.33) {
-        const log = logDamage(target, target.totalHp / 16)
+        const log = logDamage(target, target.totalHp / 16, true)
         move.failed = true
         log.add(`${target.species} hurt itself in its confusion`)
         return log
@@ -213,9 +213,9 @@ export const StatusMap: IStatusMap = {
     onTurnEnd: (target, status) => {
       const log = new Log()
       if (getCondition(target, 'Raid')) {
-        log.push(logDamage(target, target.totalHp / 32))
+        log.push(logDamage(target, target.totalHp / 32, true))
       } else {
-        log.push(logDamage(target, target.totalHp / 16))
+        log.push(logDamage(target, target.totalHp / 16, true))
       }
       log.add(`${target.species} was damaged by the magma`)
       if (status.turnsActive === 4 && Math.random() < 0.5) {
@@ -409,7 +409,7 @@ export const StatusMap: IStatusMap = {
         return 16
       })()
       const caster = status['caster'] as Pokemon
-      const log = logDamage(target, target.totalHp / pctCng)
+      const log = logDamage(target, target.totalHp / pctCng, true)
       log.push(logHeal(caster, caster.totalHp / pctCng))
       log.add(`${target.species}'s health was sapped by ${caster.species}`)
       return log
@@ -519,9 +519,9 @@ export const StatusMap: IStatusMap = {
     onTurnEnd: (target) => { 
       const log = new Log()
       if (getCondition(target, 'Raid')) {
-        log.push(logDamage(target, target.totalHp / 32))
+        log.push(logDamage(target, target.totalHp / 32, true))
       } else {
-        log.push(logDamage(target, target.totalHp / 16))
+        log.push(logDamage(target, target.totalHp / 16, true))
       }
       log.add(`${target.species} took some damage from poison`)
       return log
@@ -535,9 +535,9 @@ export const StatusMap: IStatusMap = {
       if (getCondition(target, 'Raid')) {
         // Cannot do more than 300 points of damage in this way.
         const damage = Math.min(target.totalHp / 48 * status.turnsActive, 300)
-        log.push(logDamage(target, damage))
+        log.push(logDamage(target, damage, true))
       } else {
-        log.push(logDamage(target, target.totalHp / 16 * status.turnsActive))
+        log.push(logDamage(target, target.totalHp / 16 * status.turnsActive, true))
       }
       log.add(`${target.species} took more damage from the severe poison`)
       return log
@@ -553,7 +553,7 @@ export const StatusMap: IStatusMap = {
       })()
       const log = new Log()
       log.add(`The powder blew up in ${caster.species}'s face!'`)
-      log.push(logDamage(caster, caster.totalHp / ratio))
+      log.push(logDamage(caster, caster.totalHp / ratio, true))
       move.failed = true
       return log
     },
@@ -619,7 +619,7 @@ export const StatusMap: IStatusMap = {
       const log = new Log().add(`${target.species} protected itself!`)
       if (move.contact) {
         const ratio = getCondition(caster, 'Raid') ? 32 : 8
-        log.push(logDamage(caster, caster.totalHp / ratio))
+        log.push(logDamage(caster, caster.totalHp / ratio, true))
       }
       return log
     },
@@ -702,18 +702,24 @@ export const StatusMap: IStatusMap = {
       if (!getCondition(target, 'Raid Protect')) return new Log()
 
       if (move.power) {
-        target['raidProtectTurns']--
         if (move.power <= 1) {
           move.power = 0.01
         } else {
           move.power -= 0.99
         }
+      }
+      return log
+    },
+    onAfterTargetMove: (input) => {
+      const {damage, target} = input
+      const log = new Log()
+      if (damage) {
+        target['raidProtectTurns']--
         log.add(`${target.species} partially protected itself!`)
         log.add(`The protective shielding lost a layer, ${target['raidProtectTurns']} remain`)
         if (target['raidProtectTurns'] <= 0) {
-          const index = target.conditions?.findIndex(condition => condition.name === 'Raid Protect')
-          if (index) {
-            target.conditions!.splice(index, 1)
+          if (getCondition(target, 'Raid Protect')) {
+            removeCondition(target, 'Raid Protect')
             BUFF_STAT(target, input, 'defense', -1)
             BUFF_STAT(target, input, 'spDefense', -1)
             log.add(`${target.species} lost its shield. Its defenses dropped.`)
@@ -721,7 +727,7 @@ export const StatusMap: IStatusMap = {
         }
       }
       return log
-    },
+    }
   },
   Recharge: {
     name: 'Recharge',
