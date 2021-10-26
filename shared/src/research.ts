@@ -535,6 +535,19 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
         id <= regions[5].range[1]
     }
   },
+  HALLOWEEN21: {
+    title: 'Catch 3 Spooky Pokémon',
+    steps: 3,
+    icon: Sprite.item('duskstone'),
+    prize: ['duskstone'],
+    level: LEVEL.L5,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const pkmn = Pkmn.get(capturedPokemon)!
+      return pkmn.type1 === 'Ghost' || pkmn.type2 === 'Ghost'
+    }
+  },
 }
 
 export const QUEST_TYPE: Record<string, ResearchQuest> = {
