@@ -259,32 +259,12 @@ class DialogPokedex extends PolymerElement {
     this.set('held', HOLD_ITEMS[pkmn.key])
 
     // Calculate shortcuts
-    const dataKeys = Object.keys(Pkmn.datastore)
-    let thisIndex = dataKeys.findIndex(k => k === badgeId)
-    if (thisIndex < 1) {
-      // Pokemon 0 or not found
-      this.pokemonOneMinus = undefined
-    } else {
-      this.pokemonOneMinus = dataKeys[thisIndex - 1]
-    }
-    if (thisIndex === dataKeys.length) {
-      // Last Pokemon
-      this.pokemonOnePlus = undefined
-    } else {
-      this.pokemonOnePlus = dataKeys[thisIndex + 1]
-    }
+    const {prev, next} = Pkmn.getDexIndicies(badgeId)
+    this.pokemonOneMinus = prev
+    this.pokemonOnePlus = next
 
-    this.set('pokemonEvoPrev', [])
-    this.set('pokemonEvoPrev', Object.entries(Pkmn.datastore)
-      .filter(([key, p]) => p.levelTo === badgeId)
-      .map(([key, p]) => key))
-
-    this.set('pokemonEvoNext', [])
-    if (Array.isArray(pkmn.levelTo)) {
-      this.set('pokemonEvoNext', pkmn.levelTo)
-    } else {
-      this.set('pokemonEvoNext', [pkmn.levelTo])
-    }
+    this.set('pokemonEvoPrev', Pkmn.getAllPreEvolutions(badgeId))
+    this.set('pokemonEvoNext', Pkmn.getAllEvolutions(badgeId))
 
     // Check that the component is ready
     if (document.getElementsByTagName('my-app')[0] === undefined) {
