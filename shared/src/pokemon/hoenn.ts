@@ -1733,7 +1733,7 @@ export const hoennBuilder = {
     eggBase: 'potw-327', eggGroup: ['Field', 'Human-Like'],
     syncableForms: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'], // Random form
     hp: 60, attack: 60, defense: 60, spAttack: 60, spDefense: 60, speed: 60,
-    move: 'Dizzy Punch',
+    move: ['Dizzy Punch'],
     moveTMs: [
       'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Dream Eater', 'Snore', 
       'Double-Edge', 'Dig', 'Rollout', 'Shadow Ball', 'Dynamic Punch', 
@@ -2422,7 +2422,7 @@ export const hoennBuilder = {
     pokedex: `BANETTE generates energy for laying strong curses by sticking pins into its own body. This POKéMON was originally a pitiful plush doll that was thrown away.`,
     eggBase: 'potw-353', eggGroup: 'Amorphous',
     hp: 64, attack: 115, defense: 65, spAttack: 83, spDefense: 63, speed: 65,
-    move: 'Shadow Claw',
+    move: ['Shadow Claw'],
     moveTMs: [
       'Hyper Beam', 'Dream Eater', 'Snore', 'Thunderbolt', 'Shadow Ball', 
       'Icy Wind', 'Shock Wave', 'Facade', 'Shadow Claw', 'Charge Beam', 
@@ -2513,7 +2513,7 @@ export const hoennBuilder = {
     pokedex: `CHIMECHO makes its cries echo inside its hollow body. When this POKéMON becomes enraged, its cries result in ultrasonic waves that have the power to knock foes flying.`,
     eggBase: 'potw-358', eggGroup: 'Amorphous',
     hp: 65, attack: 50, defense: 70, spAttack: 95, spDefense: 80, speed: 65,
-    move: 'Psychic',
+    move: ['Psychic'],
     moveTMs: [
       'Dream Eater', 'Snore', 'Double-Edge', 'Psywave', 'Rollout', 
       'Shadow Ball', 'Icy Wind', 'Shock Wave', 'Facade', 'Extrasensory', 
@@ -2537,7 +2537,7 @@ export const hoennBuilder = {
     pokedex: `Every time ABSOL appears before people, it is followed by a disaster such as an earthquake or a tidal wave. As a result, it came to be known as the disaster POKéMON.`,
     eggBase: 'potw-359', eggGroup: 'Field',
     hp: 65, attack: 130, defense: 60, spAttack: 75, spDefense: 60, speed: 75,
-    move: 'Feint Attack',
+    move: ['Feint Attack'],
     moveTMs: [
       'Hyper Beam', 'Dream Eater', 'Snore', 'Double-Edge', 'Thunderbolt', 
       'Fire Blast', 'Fury Cutter', 'Shadow Ball', 'Iron Tail', 'Icy Wind', 
@@ -2561,7 +2561,7 @@ export const hoennBuilder = {
     pokedex: 'WYNAUT can always be seen with a big, happy smile on its face. Look at its tail to determine if it is angry. When angered, this POKéMON will be slapping the ground with its tail.',
     hp: 95, attack: 23, defense: 48, spAttack: 23, spDefense: 48, speed: 23,
     levelAt: 15, levelTo: 'potw-202',
-    move: 'Mirror Coat',
+    move: ['Mirror Coat'],
     moveTMs: [
       'Safeguard', 'Charm', 
     ],
@@ -2578,7 +2578,7 @@ export const hoennBuilder = {
     hp: 50, attack: 50, defense: 50, spAttack: 50, spDefense: 50, speed: 50,
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'],
     levelAt: 42, levelTo: 'potw-362', // TODO Encode Froslass
-    move: 'Powder Snow',
+    move: ['Powder Snow'],
     moveTMs: [
       'Snore', 'Bide', 'Rollout', 'Shadow Ball', 'Icy Wind', 
       'Facade', 'Water Pulse', 'Ice Shard', 'Frost Breath', 'Secret Power', 
@@ -2599,7 +2599,7 @@ export const hoennBuilder = {
     pokedex: 'GLALIE has a body made of rock, which it hardens with an armor of ice. This POKéMON has the ability to freeze moisture in the atmosphere into any shape it desires.',
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'],
     hp: 80, attack: 80, defense: 80, spAttack: 80, spDefense: 80, speed: 80,
-    move: 'Blizzard',
+    move: ['Blizzard'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Bide', 'Earthquake', 'Rollout', 
       'Shadow Ball', 'Icy Wind', 'Facade', 'Water Pulse', 'Ice Shard', 
@@ -2690,7 +2690,7 @@ export const hoennBuilder = {
     pokedex: `CLAMPERL's sturdy shell is not only good for protection - it is also used for clamping and catching prey. A fully grown CLAMPERL's shell will be scored with nicks and scratches all over.`,
     eggBase: 'potw-366', eggGroup: 'Water 1',
     hp: 35, attack: 64, defense: 85, spAttack: 74, spDefense: 55, speed: 32,
-    move: 'Water Pulse',
+    move: ['Water Pulse'],
     moveTMs: [
       'Snore', 'Dive', 'Icy Wind', 'Facade', 'Water Pulse', 
       'Brine', 'Secret Power', 'Surf', 'Protect', 'Swagger', 
@@ -2711,7 +2711,7 @@ export const hoennBuilder = {
     pokedex: `HUNTAIL's presence went unnoticed by people for a long time because it lives at extreme depths in the sea. This POKéMON's eyes can see clearly even in the murky dark depths of the ocean.`,
     eggBase: 'potw-366', eggGroup: 'Water 1',
     hp: 55, attack: 104, defense: 105, spAttack: 94, spDefense: 75, speed: 52,
-    move: 'Waterfall',
+    move: ['Waterfall'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Dive', 'Icy Wind', 'Swift', 
       'Rock Tomb', 'Facade', 'Water Pulse', 'Brine', 'Giga Impact', 
@@ -2733,7 +2733,7 @@ export const hoennBuilder = {
     pokedex: `GOREBYSS lives in the southern seas at extreme depths. Its body is built to withstand the enormous pressure of water at incredible depths. Because of this, this POKéMON's body is unharmed by ordinary attacks.`,
     eggBase: 'potw-366', eggGroup: 'Water 1',
     hp: 55, attack: 84, defense: 105, spAttack: 114, spDefense: 75, speed: 52,
-    move: 'Hydro Pump',
+    move: ['Hydro Pump'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Dive', 'Shadow Ball', 'Icy Wind', 
       'Swift', 'Facade', 'Water Pulse', 'Brine', 'Giga Impact', 
@@ -2777,7 +2777,7 @@ export const hoennBuilder = {
     pokedex: 'LUVDISC live in shallow seas in the tropics. This heart-shaped POKéMON earned its name by swimming after loving couples it spotted in the ocean\'s waves.',
     eggBase: 'potw-370', eggGroup: 'Water 2',
     hp: 43, attack: 30, defense: 55, spAttack: 40, spDefense: 65, speed: 97,
-    move: 'Water Pulse',
+    move: ['Water Pulse'],
     moveTMs: [
       'Snore', 'Dive', 'Icy Wind', 'Swift', 'Facade', 
       'Water Pulse', 'Brine', 'Secret Power', 'Surf', 'Protect', 
@@ -2866,7 +2866,7 @@ export const hoennBuilder = {
     eggBase: 'potw-374', eggGroup: 'Mineral', release: 'greatball',
     levelAt: 20, levelTo: 'potw-375',
     hp: 40, attack: 55, defense: 80, spAttack: 35, spDefense: 60, speed: 30,
-    move: 'Take Down',
+    move: ['Take Down'],
     moveTMs: [
       'Iron Defense', 
     ],
@@ -2928,7 +2928,7 @@ export const hoennBuilder = {
     tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `REGIROCK was sealed away by people long ago. If this POKéMON's body is damaged in battle, it is said to seek out suitable rocks on its own to repair itself.`,
     hp: 80, attack: 100, defense: 200, spAttack: 50, spDefense: 100, speed: 50,
-    move: 'Stone Edge',
+    move: ['Stone Edge'],
     moveTMs: [
       'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Dig', 'Thunderbolt', 'Earthquake', 'Zap Cannon', 'Rollout', 
@@ -2948,7 +2948,7 @@ export const hoennBuilder = {
     tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `REGICE's body was made during an ice age. The deep-frozen body can't be melted, even by fire. This POKéMON controls frigid air of minus 328 degrees F.`,
     hp: 80, attack: 50, defense: 100, spAttack: 100, spDefense: 200, speed: 50,
-    move: 'Blizzard',
+    move: ['Blizzard'],
     moveTMs: [
       'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Snore', 'Thunderbolt', 
       'Earthquake', 'Zap Cannon', 'Rollout', 'Dynamic Punch', 'Icy Wind', 
@@ -2967,7 +2967,7 @@ export const hoennBuilder = {
     tiers: ['Traditional', 'Emerald Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `REGISTEEL has a body that is harder than any kind of metal. Its body is apparently hollow. No one has any idea what this POKéMON eats.`,
     hp: 80, attack: 75, defense: 150, spAttack: 75, spDefense: 150, speed: 50,
-    move: 'Iron Head',
+    move: ['Iron Head'],
     moveTMs: [
       'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Snore', 'Thunderbolt', 
       'Earthquake', 'Zap Cannon', 'Rollout', 'Dynamic Punch', 'Rock Tomb', 
@@ -3038,7 +3038,7 @@ export const hoennBuilder = {
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `KYOGRE has the power to create massive rain clouds that cover the entire sky and bring about torrential downpours. This POKéMON saved people who were suffering from droughts.`,
     hp: 100, attack: 100, defense: 90, spAttack: 150, spDefense: 140, speed: 90,
-    move: 'Water Spout',
+    move: ['Water Spout'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Double-Edge', 'Dive', 'Thunderbolt', 
       'Earthquake', 'Icy Wind', 'Swift', 'Rock Tomb', 'Shock Wave', 
@@ -3058,7 +3058,7 @@ export const hoennBuilder = {
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `GROUDON has long been described in mythology as the POKéMON that raised lands and expanded continents. This POKéMON took to sleep after a cataclysmic battle with KYOGRE.`,
     hp: 100, attack: 150, defense: 140, spAttack: 100, spDefense: 90, speed: 90,
-    move: 'Earthquake',
+    move: ['Earthquake'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Dig', 'Thunderbolt', 'Fire Blast', 'Earthquake', 'Fury Cutter', 
@@ -3123,7 +3123,7 @@ export const hoennBuilder = {
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 150, defense: 50, spAttack: 150, spDefense: 50, speed: 150,
-    move: 'Psycho Boost',
+    move: ['Psycho Boost'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 
       'Dream Eater', 'Snore', 'Thunderbolt', 'Zap Cannon', 'Shadow Ball', 
@@ -3146,7 +3146,7 @@ export const hoennBuilder = {
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 180, defense: 20, spAttack: 180, spDefense: 20, speed: 150,
-    move: 'Psycho Boost',
+    move: ['Psycho Boost'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 
       'Dream Eater', 'Snore', 'Thunderbolt', 'Zap Cannon', 'Shadow Ball', 
@@ -3169,7 +3169,7 @@ export const hoennBuilder = {
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 70, defense: 160, spAttack: 70, spDefense: 160, speed: 90,
-    move: 'Psycho Boost',
+    move: ['Psycho Boost'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 
       'Dream Eater', 'Snore', 'Thunderbolt', 'Zap Cannon', 'Shadow Ball', 
@@ -3192,7 +3192,7 @@ export const hoennBuilder = {
     tiers: ['Traditional', 'Emerald Cup'],
     pokedex: `The DNA of a space virus underwent a sudden mutation upon exposure to a laser beam and resulted in DEOXYS. The crystalline organ on this POKéMON's chest appears to be its brain.`,
     hp: 50, attack: 95, defense: 90, spAttack: 95, spDefense: 90, speed: 180,
-    move: 'Psycho Boost',
+    move: ['Psycho Boost'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 
       'Dream Eater', 'Snore', 'Thunderbolt', 'Zap Cannon', 'Shadow Ball', 

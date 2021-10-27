@@ -1,8 +1,8 @@
 import * as admin from 'firebase-admin'
-import { Badge } from './shared/badge2'
 
 import { GtsEntry } from "./gts"
-import { BadgeId } from './shared/pokemon/types';
+import { Badge } from '../../shared/src/badge2'
+import { BadgeId } from '../../shared/src/pokemon/types';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue

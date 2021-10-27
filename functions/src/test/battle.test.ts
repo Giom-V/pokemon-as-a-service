@@ -23,8 +23,8 @@ const MAGIKARP: Pokemon = {
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
-  move: 'Splash',
-  movePrimary: Movepool.Splash,
+  move: ['Splash'],
+  movepool: [Movepool.Splash],
   fainted: false,
   type1: 'Water',
   hp: 1,
@@ -35,7 +35,7 @@ const MAGIKARP: Pokemon = {
   speed: 1,
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: ''},
+  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0,
@@ -48,8 +48,8 @@ const GOLEM: Pokemon = {
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
-  move: 'Tackle',
-  movePrimary: Movepool.Splash,
+  move: ['Tackle'],
+  movepool: [Movepool.Splash],
   fainted: false,
   type1: 'Rock',
   type2: 'Ground',
@@ -61,7 +61,7 @@ const GOLEM: Pokemon = {
   speed: 2,
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: ''},
+  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0,
@@ -74,8 +74,8 @@ const ELECTRODE: Pokemon = {
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
-  move: 'Tackle',
-  movePrimary: Movepool.Tackle,
+  move: ['Tackle'],
+  movepool: [Movepool.Tackle],
   fainted: false,
   type1: 'Electric',
   hp: 1,
@@ -86,7 +86,7 @@ const ELECTRODE: Pokemon = {
   speed: 25,
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: ''},
+  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0,
@@ -99,8 +99,8 @@ const CUBONE: Pokemon = {
   pokedex: '', moveTMs: [],
   currentHp: 100,
   totalHp: 100,
-  move: 'Tackle',
-  movePrimary: Movepool.Tackle,
+  move: ['Tackle'],
+  movepool: [Movepool.Tackle],
   fainted: false,
   type1: 'Ground',
   hp: 1,
@@ -111,7 +111,7 @@ const CUBONE: Pokemon = {
   speed: 20,
   heldItemConsumed: false,
   heldItemTotallyConsumed: false,
-  moves: {lastMove: ''},
+  moves: {lastMove: undefined},
   statBuffs: {
     attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
     accuracy: 0, evasiveness: 0,
@@ -398,8 +398,8 @@ test('Stat buffing and clamps', t => {
   const golem = {...GOLEM}
 
   const placeholderInput: MoveInput = {
-    caster: magikarp,
-    target: golem,
+    caster: magikarp, casters: [magikarp],
+    target: golem, targets: [golem],
     field: FIELD_BAY,
     move: {...Movepool.Acid},
     prefix: 'Opposing',
@@ -498,7 +498,7 @@ test('Protection', t => {
 test('Technical Record replacement', t => {
   const magikarp = {...MAGIKARP}
   magikarp.heldItem = {...Inventory["tr-Agility"]!}
-  magikarp.movePrimary = Movepool.Agility // Force replace
+  magikarp.movepool = [Movepool.Agility] // Force replace
   magikarp.conditions = [{...StatusMap.Encore}]
   magikarp.totalHp = 10000 // Guarantee Magikarp doesn't faint
   magikarp.currentHp = 10000
@@ -508,7 +508,7 @@ test('Technical Record replacement', t => {
   t.log(log)
   t.true(log.msg.includes('Your Magikarp used Agility'))
   // Verify that the move returns at the end of the turn
-  t.is(magikarp.movePrimary.name, 'Splash')
+  t.is(magikarp.movepool[0].name, 'Splash')
 })
 
 test('Technical Record plucked', t => {
@@ -516,10 +516,10 @@ test('Technical Record plucked', t => {
   //   Bug Bite and Knock Off.
   const magikarp = {...MAGIKARP}
   magikarp.heldItem = {...Inventory["tr-Agility"]!}
-  magikarp.movePrimary = {...Movepool.Agility} // Force replace
+  magikarp.movepool = [{...Movepool.Agility}] // Force replace
   magikarp.conditions = [{...StatusMap.Encore}]
   const golem = {...GOLEM}
-  golem.movePrimary = {...Movepool.Pluck}
+  golem.movepool = [{...Movepool.Pluck}]
 
   const log = turn([magikarp], [golem], FIELD_BAY, 0)
   console.log(log.msg)

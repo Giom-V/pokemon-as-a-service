@@ -1,16 +1,16 @@
 import { Log, logDamage,
   Move, Pokemon, Field, statBuff, Prefix, MoveInput
 } from './battle/types'
-import {PokemonDoc, Type} from './shared/pokemon/types'
-import {ItemId} from './shared/type-item'
+import {PokemonDoc, Type} from '../../shared/src/pokemon/types'
+import {ItemId} from '../../shared/src/type-item'
 import * as Utils from './utils'
 import { typeMatchup } from './battle/matchup'
 import { Movepool, getCondition, APPLY_TEMP_STATUS } from './battle/movepool'
 import { Inventory } from './battle/inventory'
-import { BATTLE_TIERS, Tier } from './shared/battle-tiers'
+import { BATTLE_TIERS, Tier } from '../../shared/src/battle-tiers'
 import { BattleStadium, Users } from './db-types'
 import { Weathers } from './battle/weather'
-import { BadgeId } from './shared/pokemon/types';
+import { BadgeId } from '../../shared/src/pokemon/types';
 import { STADIUM_REWARDS } from './game-config'
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
@@ -18,12 +18,11 @@ import { randomItem } from './utils'
 import * as Badgex from './shared/badge'
 import { Badge } from './shared/badge2';
 import * as Pkmn from './shared/pokemon'
-import * as Sprite from './shared/sprites'
-import { Location } from './shared/locations-list'
+import * as Sprite from '../../shared/src/sprites'
+import { Location } from '../../shared/src/locations-list'
 import { getLocation } from './location'
 import { awardItem, calculateNetWorth, hasPokemon } from './users.utils'
-import { SupportMoves } from './shared/type-move-meta'
-import { MoveId } from './shared/type-move'
+import { SupportMoves, MoveId } from '../../shared/src/type-move-meta'
 import { salamander } from './salamander'
 import { RuntimeOptions } from 'firebase-functions'
 import { forEveryUser } from './admin'
@@ -92,7 +91,7 @@ interface AttackParams {
 }
 
 export function attack(params: AttackParams): Log {
-  const {caster, target, move, field, prefix} = params
+  const {caster, target, move, field, prefix, casters, targets} = params
   const log = new Log()
   if (caster.currentHp <= 0) return log // Pokémon fainted. Exit now.
   if (move === undefined) return log // No move is used. Exit now.
@@ -115,7 +114,7 @@ export function attack(params: AttackParams): Log {
 
   const targetPrefix = invPrefix(prefix)
   const moveInput: MoveInput = {
-    caster, target, move, field, prefix, targetPrefix
+    caster, target, move, field, prefix, targetPrefix, casters, targets
   }
 
   let targetList: (Pokemon | undefined)[] = [target]
@@ -310,7 +309,7 @@ export function attack(params: AttackParams): Log {
       adjustedDmg = Math.min(dmg, target.currentHp)
       if (move.power > 0) {
         log.push(logDamage(target, adjustedDmg))
-        target.moves.lastMove = move.name as string
+        target.moves.lastMove = move.name as MoveId
       }
       moveInput.damage = adjustedDmg
   
@@ -455,9 +454,12 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
       }
     }
 
+    const secondaryMoves = caster.movepool
+      .filter(m => SupportMoves.includes(m.name as MoveId))
+
     // Secondary move logic
-    if (!getCondition(caster, 'Raid') && caster.moveSecondary?.length! > 0 && turnCount === 0 && inTurnCount === 0) {
-      const supportMove = {...randomItem(caster.moveSecondary!)} as Move
+    if (!getCondition(caster, 'Raid') && secondaryMoves.length! > 0 && turnCount === 0 && inTurnCount === 0) {
+      const supportMove = {...randomItem(secondaryMoves)} as Move
       if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
         return supportMove
       }
@@ -479,20 +481,20 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     }
 
     // For Pokemon with recovery moves
-    if (!getCondition(caster, 'Raid') && caster.moveSecondary?.length! > 0 && turnCount === 2 && inTurnCount === 0) {
+    if (!getCondition(caster, 'Raid') && secondaryMoves.length! > 0 && turnCount === 2 && inTurnCount === 0) {
       // Do it only on Turn #3
       // We should probably improve this determination in the future
-      const healingMoves = caster.moveSecondary?.filter(x => x.recovery)
+      const healingMoves = secondaryMoves.filter(x => x.recovery)
       if (healingMoves) {
         return randomItem(healingMoves)
       }
     }
 
     // Raid move logic
-    if (getCondition(caster, 'Raid') && caster.moveSecondary?.length! > 0 && !(turnCount % 3) && inTurnCount === 1) {
-      console.debug(`${caster.moveSecondary![0].name} - ${caster.species} - OK`)
+    if (getCondition(caster, 'Raid') && secondaryMoves.length > 0 && !(turnCount % 3) && inTurnCount === 1) {
+      console.debug(`${secondaryMoves[0].name} - ${caster.species} - OK`)
       // Use once every 3 turns in a second slot
-      const supportMove = {...randomItem(caster.moveSecondary!)} as Move
+      const supportMove = {...randomItem(secondaryMoves)} as Move
       if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
         return supportMove
       }
@@ -558,76 +560,66 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     }
 
     // Default move logic
-    if (Array.isArray(caster.movePrimary)) {
-      let bestMove = caster.movePrimary[0]
-      let bestMult = 0
-      caster.movePrimary.forEach(move => {
-        const moveType = (() => {
-          if (move.onGetType) return move.onGetType(caster, field, move)
-          return move.type
-        })()
-        let {mult} = typeMultiplier(target, moveType)
-        // Override the initial multiplier
-        if (getCondition(target, 'Grounded') && moveType === 'Ground' && mult === 0) {
-          // Can be hit by ground moves.
-          mult = 1
-        }
-        if (getCondition(target, 'Float') && moveType === 'Ground') {
-          mult = 0
-        }
-        if (getCondition(target, 'FloatUnintentional') && moveType === 'Ground') {
-          mult = 0
-        }
-        const multUnderTest = mult *
-          ((move.type === 'Fire' && field.weather.name === 'Heat Wave') ? 1.5 : 1) *
-          ((move.type === 'Water' && field.weather.name === 'Heat Wave') ? 0.5 : 1) *
-          ((move.type === 'Fire' && field.weather.name === 'Rain') ? 0.5 : 1) *
-          ((move.type === 'Water' && field.weather.name === 'Rain') ? 1.5 : 1) *
-          ((move.type === 'Electric' && field.mudSport) ? 0.5 : 1) *
-          ((move.type === 'Grass' && field.terrain?.name === 'Grassy') ? 1.3 : 1) *
-          ((move.type === 'Electric' && field.terrain?.name === 'Electric') ? 1.3 : 1) *
-          ((move.type === 'Psychic' && field.terrain?.name === 'Psychic') ? 1.3 : 1) *
-          ((move.type === 'Dragon' && field.terrain?.name === 'Misty') ? 0.5 : 1) *
-          ((move.sound && getCondition(caster, 'Speechless')) ? 0 : 1) *
-          ((move.type === 'Fighting' && caster.heldItem?.name === 'Black Belt') ? 1.2 : 1) *
-          ((move.type === 'Dark' && caster.heldItem?.name === 'Black Glasses') ? 1.2 : 1) *
-          ((move.type === 'Fire' && caster.heldItem?.name === 'Charcoal') ? 1.2 : 1) *
-          ((move.type === 'Dragon' && caster.heldItem?.name === 'Dragon Fang') ? 1.2 : 1) *
-          ((move.type === 'Rock' && caster.heldItem?.name === 'Hard Stone') ? 1.2 : 1) *
-          ((move.type === 'Electric' && caster.heldItem?.name === 'Magnet') ? 1.2 : 1) *
-          ((move.type === 'Steel' && caster.heldItem?.name === 'Metal Coat') ? 1.2 : 1) *
-          ((move.type === 'Grass' && caster.heldItem?.name === 'Miracle Seed') ? 1.2 : 1) *
-          ((move.type === 'Water' && caster.heldItem?.name === 'Mystic Water') ? 1.2 : 1) *
-          ((move.type === 'Ice' && caster.heldItem?.name === 'Never-Melt Ice') ? 1.2 : 1) *
-          ((move.type === 'Poison' && caster.heldItem?.name === 'Poison Barb') ? 1.2 : 1) *
-          ((move.type === 'Flying' && caster.heldItem?.name === 'Sharp Beak') ? 1.2 : 1) *
-          ((move.type === 'Normal' && caster.heldItem?.name === 'Silk Scarf') ? 1.2 : 1) *
-          ((move.type === 'Bug' && caster.heldItem?.name === 'Silver Powder') ? 1.2 : 1) *
-          ((move.type === 'Ground' && caster.heldItem?.name === 'Soft Sand') ? 1.2 : 1) *
-          ((move.type === 'Ghost' && caster.heldItem?.name === 'Spell Tag') ? 1.2 : 1) *
-          ((move.type === 'Psychic' && caster.heldItem?.name === 'Twisted Spoon') ? 1.2 : 1) *
-          1
-        if (multUnderTest > bestMult) {
-          bestMove = move
-          bestMult = multUnderTest
-        }
-      })
-      console.log('Best move', bestMult, bestMove)
-      if (bestMult === 0) {
-        // If all of a Pokémon's moves are not
-        // available, provide some sort of default.
-        return {...Movepool.Struggle}
+    let bestMove = caster.movepool[0]
+    let bestMult = 0
+    caster.movepool.forEach(move => {
+      const moveType = (() => {
+        if (move.onGetType) return move.onGetType(caster, field, move)
+        return move.type
+      })()
+      let {mult} = typeMultiplier(target, moveType)
+      // Override the initial multiplier
+      if (getCondition(target, 'Grounded') && moveType === 'Ground' && mult === 0) {
+        // Can be hit by ground moves.
+        mult = 1
       }
-      return {...bestMove}
-    } else {
-      const {mult} = typeMultiplier(target, caster.movePrimary.type)
-      if (mult === 0) {
-        // If all of a Pokémon's moves are not
-        // available, provide some sort of default.
-        return {...Movepool.Struggle}
+      if (getCondition(target, 'Float') && moveType === 'Ground') {
+        mult = 0
       }
-      return {...caster.movePrimary}
+      if (getCondition(target, 'FloatUnintentional') && moveType === 'Ground') {
+        mult = 0
+      }
+      const multUnderTest = mult * move.power *
+        ((move.type === 'Fire' && field.weather.name === 'Heat Wave') ? 1.5 : 1) *
+        ((move.type === 'Water' && field.weather.name === 'Heat Wave') ? 0.5 : 1) *
+        ((move.type === 'Fire' && field.weather.name === 'Rain') ? 0.5 : 1) *
+        ((move.type === 'Water' && field.weather.name === 'Rain') ? 1.5 : 1) *
+        ((move.type === 'Electric' && field.mudSport) ? 0.5 : 1) *
+        ((move.type === 'Grass' && field.terrain?.name === 'Grassy') ? 1.3 : 1) *
+        ((move.type === 'Electric' && field.terrain?.name === 'Electric') ? 1.3 : 1) *
+        ((move.type === 'Psychic' && field.terrain?.name === 'Psychic') ? 1.3 : 1) *
+        ((move.type === 'Dragon' && field.terrain?.name === 'Misty') ? 0.5 : 1) *
+        ((move.sound && getCondition(caster, 'Speechless')) ? 0 : 1) *
+        ((move.type === 'Fighting' && caster.heldItem?.name === 'Black Belt') ? 1.2 : 1) *
+        ((move.type === 'Dark' && caster.heldItem?.name === 'Black Glasses') ? 1.2 : 1) *
+        ((move.type === 'Fire' && caster.heldItem?.name === 'Charcoal') ? 1.2 : 1) *
+        ((move.type === 'Dragon' && caster.heldItem?.name === 'Dragon Fang') ? 1.2 : 1) *
+        ((move.type === 'Rock' && caster.heldItem?.name === 'Hard Stone') ? 1.2 : 1) *
+        ((move.type === 'Electric' && caster.heldItem?.name === 'Magnet') ? 1.2 : 1) *
+        ((move.type === 'Steel' && caster.heldItem?.name === 'Metal Coat') ? 1.2 : 1) *
+        ((move.type === 'Grass' && caster.heldItem?.name === 'Miracle Seed') ? 1.2 : 1) *
+        ((move.type === 'Water' && caster.heldItem?.name === 'Mystic Water') ? 1.2 : 1) *
+        ((move.type === 'Ice' && caster.heldItem?.name === 'Never-Melt Ice') ? 1.2 : 1) *
+        ((move.type === 'Poison' && caster.heldItem?.name === 'Poison Barb') ? 1.2 : 1) *
+        ((move.type === 'Flying' && caster.heldItem?.name === 'Sharp Beak') ? 1.2 : 1) *
+        ((move.type === 'Normal' && caster.heldItem?.name === 'Silk Scarf') ? 1.2 : 1) *
+        ((move.type === 'Bug' && caster.heldItem?.name === 'Silver Powder') ? 1.2 : 1) *
+        ((move.type === 'Ground' && caster.heldItem?.name === 'Soft Sand') ? 1.2 : 1) *
+        ((move.type === 'Ghost' && caster.heldItem?.name === 'Spell Tag') ? 1.2 : 1) *
+        ((move.type === 'Psychic' && caster.heldItem?.name === 'Twisted Spoon') ? 1.2 : 1) *
+        1
+      if (multUnderTest > bestMult) {
+        bestMove = move
+        bestMult = multUnderTest
+      }
+    })
+    console.log('Best move', bestMult, bestMove)
+    if (bestMult === 0) {
+      // If all of a Pokémon's moves are not
+      // available, provide some sort of default.
+      return {...Movepool.Struggle}
     }
+    return {...bestMove}
   })()
 
   log.move = move
@@ -1064,26 +1056,12 @@ async function matchup(
       fainted: false,
       totalHp: (data.hp || 50) * 4,
       currentHp: (data.hp || 50) * 4,
-      movePrimary: (() => {
-        if (Array.isArray(data.move)) {
-          return data.move.filter(move => !SupportMoves.includes(move))
-            .map(move => Movepool[move] || Movepool.Tackle)
-        } else {
-          return Movepool[data.move] || Movepool.Tackle
-        }
-      })(),
-      moveSecondary: (() => {
-        if (Array.isArray(data.move)) {
-          return data.move.filter(move => SupportMoves.includes(move))
-            .map(move => Movepool[move])
-        }
-        return undefined
-      })(),
+      movepool: data.move.map(move => Movepool[move] || Movepool.Tackle),
       heldItem: Inventory[heldItems[index]],
-      heldItemKey: heldItems[index],
+      heldItemKey: heldItems[index] as ItemId,
       heldItemConsumed: renderItemInert(heldItems[index] as ItemId, rules),
       heldItemTotallyConsumed: false,
-      moves: {lastMove: ''},
+      moves: {lastMove: undefined},
       statBuffs: {
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
         accuracy: 0, evasiveness: 0,
@@ -1099,25 +1077,11 @@ async function matchup(
       fainted: false,
       totalHp: (data.hp || 50) * 4,
       currentHp: (data.hp || 50) * 4,
-      movePrimary: (() => {
-        if (Array.isArray(data.move)) {
-          return data.move.filter(move => !SupportMoves.includes(move))
-            .map(move => Movepool[move] || Movepool.Tackle)
-        } else {
-          return Movepool[data.move] || Movepool.Tackle
-        }
-      })(),
-      moveSecondary: (() => {
-        if (Array.isArray(data.move)) {
-          return data.move.filter(move => SupportMoves.includes(move))
-            .map(move => Movepool[move])
-        }
-        return undefined
-      })(),
+      movepool: data.move.map(move => Movepool[move] || Movepool.Tackle),
       heldItem: Inventory[oppoHeld[index]],
       heldItemConsumed: false,
       heldItemTotallyConsumed: false,
-      moves: {lastMove: ''},
+      moves: {lastMove: undefined},
       statBuffs: {
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
         accuracy: 0, evasiveness: 0,
@@ -1129,13 +1093,13 @@ async function matchup(
 }
 
 interface BattleStadiumDoc {
-  species: string[]
-  opponent: string[]
+  species: BadgeId[]
+  opponent: BadgeId[]
   result: 1 | 2 | 3 | number
   timestamp: FirebaseFirestore.FieldValue | number
   userId: string
   docId?: string
-  heldItems: string[]
+  heldItems: ItemId[]
   tier: string
 }
 
@@ -1505,7 +1469,7 @@ exports.battle_stadium_history = functions.https.onCall(async (_, context) => {
       html += `- Your`
       for (let i = 0; i < BATTLE_TIERS[battle.tier].rules.slots; i++) {
         if (battle.species[i]) {
-          html += `<img src="${Sprite.pkmn(battle.species[i] as BadgeId)}"/>`
+          html += `<img src="${Sprite.pkmn(battle.species[i])}"/>`
         }
         const speciesId = new Badge(battle.species[i]).id
         speciesUsed.push(speciesId)
@@ -1513,7 +1477,7 @@ exports.battle_stadium_history = functions.https.onCall(async (_, context) => {
       html += ` versus `
       for (let i = 0; i < BATTLE_TIERS[battle.tier].rules.slots; i++) {
         if (battle.opponent[i]) {
-          html += `<img src="${Sprite.pkmn(battle.opponent[i] as BadgeId)}"/>`
+          html += `<img src="${Sprite.pkmn(battle.opponent[i])}"/>`
         }
       }
       html += ` on ${dateString}`

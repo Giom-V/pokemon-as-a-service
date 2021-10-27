@@ -1,7 +1,7 @@
 import { Status, logDamage, logHeal, Log, Pokemon } from "./types"
 import { APPLY_STATUS, APPLY_TEMP_STATUS, BUFF_STAT, getCondition, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
-import { SupportMoves } from "../shared/type-move-meta"
+import { MoveId, SupportMoves } from "../shared/type-move-meta"
 
 const nop = () => { return new Log()}
 
@@ -167,21 +167,7 @@ export const StatusMap: IStatusMap = {
       // Reset moves
       target.heldItemConsumed = true
       target.heldItemTotallyConsumed = true
-      target.movePrimary = (() => {
-        if (Array.isArray(target.move)) {
-          return target.move.filter(move => !SupportMoves.includes(move))
-            .map(move => Movepool[move] || Movepool.Tackle)
-        } else {
-          return Movepool[target.move] || Movepool.Tackle
-        }
-      })()
-      target.moveSecondary = (() => {
-        if (Array.isArray(target.move)) {
-          return target.move.filter(move => SupportMoves.includes(move))
-            .map(move => Movepool[move])
-        }
-        return undefined
-      })()
+      target.movepool = target.move.map(move => Movepool[move] || Movepool.Tackle)
       const msg = randomItem(breakages)
       return new Log().add(msg)
     },
@@ -823,7 +809,8 @@ export const StatusMap: IStatusMap = {
     // For purposes of this game, to make things simpler,
     // we just won't have any support moves ever.
     onActivation: (target) => {
-      target.moveSecondary = []
+      target.movepool = target.movepool
+        .filter(m => SupportMoves.includes(m.name as MoveId))
       return new Log()
     },
     onTargetMove: (inp) => {

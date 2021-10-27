@@ -1678,7 +1678,7 @@ export const sinnohBuilder = {
     pokedex: `It attracts prey with its sweet-smelling saliva, then chomps down. It takes a whole day to eat prey.`,
     eggBase: 'potw-455', eggGroup: 'Grass',
     hp: 74, attack: 100, defense: 72, spAttack: 90, spDefense: 72, speed: 46,
-    move: 'Power Whip',
+    move: ['Power Whip'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Snore', 'Fury Cutter', 'Facade', 
       'Giga Impact', 'Nature Power', 'Secret Power', 'Protect', 'Swagger', 
@@ -1701,7 +1701,7 @@ export const sinnohBuilder = {
     eggBase: 'potw-456', eggGroup: 'Water 2',
     levelAt: 31, levelTo: 'potw-457',
     hp: 49, attack: 49, defense: 56, spAttack: 49, spDefense: 61, speed: 66,
-    move: 'Water Pulse',
+    move: ['Water Pulse'],
     moveTMs: [
       'Snore', 'Dive', 'Icy Wind', 'Swift', 'Facade', 
       'Water Pulse', 'Brine', 'Nature Power', 'Secret Power', 'Surf', 
@@ -1722,7 +1722,7 @@ export const sinnohBuilder = {
     pokedex: `It lives on the deep-sea floor. It attracts prey by flashing the patterns on its four tail fins.`,
     eggBase: 'potw-456', eggGroup: 'Water 2',
     hp: 69, attack: 69, defense: 76, spAttack: 69, spDefense: 86, speed: 91,
-    move: 'Water Pulse',
+    move: ['Water Pulse'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Dive', 'Icy Wind', 'Swift', 
       'Facade', 'Water Pulse', 'Brine', 'Giga Impact', 'Secret Power', 
@@ -2362,7 +2362,7 @@ export const sinnohBuilder = {
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `Known as "The Being of Knowledge." It is said that it can wipe out the memory of those who see its eyes.`,
     hp: 75, attack: 75, defense: 130, spAttack: 75, spDefense: 130, speed: 95,
-    move: 'Extrasensory',
+    move: ['Extrasensory'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 
       'Dream Eater', 'Snore', 'Thunderbolt', 'Shadow Ball', 'Iron Tail', 
@@ -2383,7 +2383,7 @@ export const sinnohBuilder = {
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `Known as "The Being of Emotion." It taught humans the nobility of sorrow, pain, and joy.`,
     hp: 80, attack: 105, defense: 105, spAttack: 105, spDefense: 105, speed: 80,
-    move: 'Extrasensory',
+    move: ['Extrasensory'],
     moveTMs: [
       'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Dream Eater', 
       'Snore', 'Thunderbolt', 'Shadow Ball', 'Iron Tail', 'Swift', 
@@ -2404,7 +2404,7 @@ export const sinnohBuilder = {
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `Known as "The Being of Willpower." It sleeps at the bottom of a lake to keep the world in balance.`,
     hp: 75, attack: 125, defense: 70, spAttack: 125, spDefense: 70, speed: 115,
-    move: 'Extrasensory',
+    move: ['Extrasensory'],
     moveTMs: [
       'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Dream Eater', 
       'Snore', 'Thunderbolt', 'Fire Blast', 'Shadow Ball', 'Iron Tail', 
@@ -2579,7 +2579,7 @@ export const sinnohBuilder = {
     pokedex: `A Pokémon that lives in warm seas. It inflates the flotation sac on its head to drift and search for food.`,
     eggBase: 'potw-489', eggGroup: ['Water 1', 'Fairy'],
     hp: 80, attack: 80, defense: 80, spAttack: 80, spDefense: 80, speed: 80,
-    move: 'Dive',
+    move: ['Dive'],
     moveTMs: [
       'Snore', 'Dive', 'Bubble Beam', 'Icy Wind', 'Swift', 
       'Facade', 'Water Pulse', 'Brine', 'Dazzling Gleam', 'Secret Power', 
@@ -2595,7 +2595,7 @@ export const sinnohBuilder = {
     pokedex: `Born on a cold seafloor, it will swim great distances to return to its birthplace.`,
     eggBase: 'potw-489', eggGroup: ['Water 1', 'Fairy'],
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
-    move: 'Water Pulse',
+    move: ['Water Pulse'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Dive', 'Bubble Beam', 'Shadow Ball', 
       'Icy Wind', 'Swift', 'Facade', 'Water Pulse', 'Brine', 
@@ -2631,7 +2631,7 @@ export const sinnohBuilder = {
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
-    move: 'Seed Flare',
+    move: ['Seed Flare'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Snore', 'Swift', 'Facade', 
       'Leaf Storm', 'Giga Impact', 'Dazzling Gleam', 'Nature Power', 'Secret Power', 
@@ -2646,7 +2646,7 @@ export const sinnohBuilder = {
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,
     hp: 100, attack: 100, defense: 100, spAttack: 100, spDefense: 100, speed: 100,
-    move: 'Seed Flare',
+    move: ['Seed Flare'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Snore', 'Swift', 'Facade', 
       'Leaf Storm', 'Giga Impact', 'Dazzling Gleam', 'Nature Power', 'Secret Power', 
@@ -2676,7 +2676,7 @@ export const sinnohBuilder = {
     release: 'ultraball', tiers: ['Traditional'], shiny: 'SYNCABLE',
     pokedex: `It is described in mythology as the Pokémon that shaped the universe with its 1,000 arms.`,
     hp: 120, attack: 120, defense: 120, spAttack: 120, spDefense: 120, speed: 120,
-    move: 'Judgment',
+    move: ['Judgment'],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Snore', 'Dive', 
       'Thunderbolt', 'Fire Blast', 'Earthquake', 'Fury Cutter', 'Shadow Ball', 

@@ -15,7 +15,7 @@ export const johtoBuilder = {
     "defense": 65,
     "type1": "Grass",
     "levelTo": "potw-153",
-    "move": "Razor Leaf",
+    "move": ["Razor Leaf"],
     moveTMs: [
       'Solar Beam', 'Snore', 'Fury Cutter', 'Iron Tail', 'Facade', 
       'Leaf Storm', 'Nature Power', 'Secret Power', 'Ancient Power', 'Protect', 
@@ -45,7 +45,7 @@ export const johtoBuilder = {
     "levelTo": "potw-154",
     "species": "Bayleef",
     "pokedex": "The scent that wafts from the leaves on its neck causes anyone who smells it to become energetic.",
-    "move": "Razor Leaf",
+    "move": ["Razor Leaf"],
     moveTMs: [
       'Solar Beam', 'Snore', 'Fury Cutter', 'Iron Tail', 'Facade', 
       'Leaf Storm', 'Nature Power', 'Secret Power', 'Ancient Power', 'Protect', 
@@ -73,7 +73,7 @@ export const johtoBuilder = {
     "speed": 80,
     "eggBase": "potw-152",
     "eggGroup": ["Monster", "Grass"],
-    "move": "Magical Leaf",
+    "move": ["Magical Leaf"],
     "moveTMs": [
       'Hyper Beam', 'Solar Beam', 'Snore', 'Earthquake', 'Fury Cutter', 
       'Iron Tail', 'Facade', 'Leaf Storm', 'Bulldoze', 'Petal Blizzard', 
@@ -105,7 +105,7 @@ export const johtoBuilder = {
     "species": "Cyndaquil",
     "pokedex": "The fire that spouts from its back burns hottest when it is angry. The flaring flames intimidate foes.",
     "speed": 65,
-    "move": "Ember",
+    "move": ["Ember"],
     moveTMs: [
       'Snore', 'Double-Edge', 'Dig', 'Fire Blast', 'Rollout', 
       'Iron Tail', 'Swift', 'Overheat', 'Facade', 'Aerial Ace', 
@@ -135,7 +135,7 @@ export const johtoBuilder = {
     "speed": 80,
     "eggBase": "potw-155",
     "eggGroup": "Field",
-    "move": "Flamethrower",
+    "move": ["Flamethrower"],
     moveTMs: [
       'Snore', 'Double-Edge', 'Dig', 'Fire Blast', 'Fury Cutter', 
       'Rollout', 'Iron Tail', 'Swift', 'Focus Punch', 'Overheat', 
@@ -163,7 +163,7 @@ export const johtoBuilder = {
     "species": "Typhlosion",
     "pokedex": "When heat from its body causes the air around it to shimmer, this is a sign that it is ready to battle.",
     "speed": 100,
-    "move": "Eruption",
+    "move": ["Eruption"],
     "moveTMs": [
       'Hyper Beam', 'Solar Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Double-Edge', 'Dig', 'Fire Blast', 'Earthquake', 'Fury Cutter', 
@@ -196,7 +196,7 @@ export const johtoBuilder = {
     "eggGroup": ["Monster", "Water 1"],
     "spDefense": 48,
     "spAttack": 44,
-    "move": "Aqua Tail",
+    "move": ["Aqua Tail"],
     moveTMs: [
       'Ice Punch', 'Snore', 'Dive', 'Dig', 'Earthquake', 
       'Fury Cutter', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Rock Tomb', 
@@ -228,7 +228,7 @@ export const johtoBuilder = {
     "spAttack": 59,
     "hp": 65,
     "attack": 80,
-    "move": "Aqua Tail",
+    "move": ["Aqua Tail"],
     moveTMs: [
       'Ice Punch', 'Snore', 'Dive', 'Dig', 'Earthquake', 
       'Fury Cutter', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 'Rock Tomb', 
@@ -258,7 +258,7 @@ export const johtoBuilder = {
     "speed": 78,
     "eggBase": "potw-158",
     "eggGroup": ["Monster", "Water 1"],
-    "move": "Aqua Tail",
+    "move": ["Aqua Tail"],
     "moveTMs": [
       'Hyper Beam', 'Ice Punch', 'Snore', 'Dive', 'Dig', 
       'Earthquake', 'Fury Cutter', 'Dynamic Punch', 'Iron Tail', 'Icy Wind', 
@@ -292,7 +292,7 @@ export const johtoBuilder = {
     "speed": 20,
     "eggBase": "potw-161",
     "eggGroup": "Field",
-    "move": "Tackle",
+    "move": ["Tackle"],
     moveTMs: [
       'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Double-Edge', 'Dig', 'Thunderbolt', 'Fury Cutter', 'Rollout', 
@@ -322,7 +322,7 @@ export const johtoBuilder = {
     "type1": "Normal",
     "species": "Furret",
     "pokedex": "It lives in narrow burrows that fit its slim body. The deeper the nests go, the more maze-like they become.",
-    "move": "Slam",
+    "move": ["Slam"],
     "moveTMs": [
       'Hyper Beam', 'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 
       'Snore', 'Double-Edge', 'Dig', 'Thunderbolt', 'Fury Cutter', 
@@ -616,7 +616,7 @@ export const johtoBuilder = {
   "potw-172": ensurePkmnBuilder({
     "species": "Pichu",
     "pokedex": "It is unskilled at storing electric power. Any kind of shock causes it to discharge energy spontaneously.",
-    "move": "Volt Tackle",
+    "move": ["Volt Tackle"],
     moveTMs: [
       'Thunder Punch', 'Snore', 'Bide', 'Thunderbolt', 'Zap Cannon', 
       'Rollout', 'Iron Tail', 'Swift', 'Shock Wave', 'Facade', 
@@ -650,7 +650,7 @@ export const johtoBuilder = {
     "attack": 25,
     "defense": 28,
     "type1": "Fairy",
-    "move": "Draining Kiss",
+    "move": ["Draining Kiss"],
     moveTMs: [
       'Solar Beam', 'Dream Eater', 'Snore', 'Dig', 'Fire Blast', 
       'Zap Cannon', 'Rollout', 'Shadow Ball', 'Iron Tail', 'Icy Wind', 
@@ -702,7 +702,7 @@ export const johtoBuilder = {
     "type1": "Fairy",
     "species": "Togepi",
     "pokedex": "It is considered to be a symbol of good luck. Its shell is said to be filled with happiness.",
-    "move": "Fairy Wind",
+    "move": ["Fairy Wind"],
     moveTMs: [
       'Solar Beam', 'Dream Eater', 'Snore', 'Double-Edge', 'Fire Blast', 
       'Zap Cannon', 'Rollout', 'Shadow Ball', 'Swift', 'Shock Wave', 
@@ -823,7 +823,7 @@ export const johtoBuilder = {
   }),
   "potw-179": ensurePkmnBuilder({
     "eggGroup": ["Monster", "Field"],
-    "move": "Discharge",
+    "move": ["Discharge"],
     moveTMs: [
       'Fire Punch', 'Snore', 'Thunderbolt', 'Zap Cannon', 'Iron Tail', 
       'Swift', 'Shock Wave', 'Facade', 'Charge Beam', 'Electroweb', 
@@ -853,7 +853,7 @@ export const johtoBuilder = {
   }),
   "potw-180": ensurePkmnBuilder({
     "eggGroup": ["Monster", "Field"],
-    "move": "Discharge",
+    "move": ["Discharge"],
     moveTMs: [
       'Thunder Punch', 'Fire Punch', 'Snore', 'Thunderbolt', 'Zap Cannon', 
       'Dynamic Punch', 'Iron Tail', 'Swift', 'Focus Punch', 'Shock Wave', 
@@ -890,7 +890,7 @@ export const johtoBuilder = {
     "speed": 55,
     "eggBase": "potw-179",
     "eggGroup": ["Monster", "Field"],
-    "move": "Thunder",
+    "move": ["Thunder"],
     "moveTMs": [
       'Hyper Beam', 'Thunder Punch', 'Fire Punch', 'Snore', 'Thunderbolt', 
       'Zap Cannon', 'Dynamic Punch', 'Iron Tail', 'Swift', 'Focus Punch', 
@@ -914,7 +914,7 @@ export const johtoBuilder = {
     tiers: ['Traditional'],
   }),
   "potw-182": ensurePkmnBuilder({
-    "move": "Petal Dance",
+    "move": ["Petal Dance"],
     "spAttack": 90,
     "spDefense": 100,
     "hp": 75,
@@ -1013,7 +1013,7 @@ export const johtoBuilder = {
     "pokedex": "If a tree branch shakes when there is no wind, it's a Sudowoodo, not a tree. It hides from the rain.",
     "hp": 70, "attack": 100, "defense": 115, "spAttack": 30, "spDefense": 65, "speed": 30,
     "eggBase": "potw-185", "eggGroup": "Mineral",
-    "move": "Head Smash",
+    "move": ["Head Smash"],
     moveTMs: [
       'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Double-Edge', 'Dig', 'Earthquake', 'Rollout', 'Dynamic Punch', 
@@ -1034,7 +1034,7 @@ export const johtoBuilder = {
   "potw-186": ensurePkmnBuilder({
     "eggBase": "potw-060",
     "eggGroup": "Water 1",
-    "move": "Surf",
+    "move": ["Surf"],
     "spAttack": 90,
     "spDefense": 100,
     "hp": 90,
@@ -1162,7 +1162,7 @@ export const johtoBuilder = {
     "defense": 55,
     "type1": "Normal",
     "species": "Aipom",
-    "move": "Slam",
+    "move": ["Slam"],
     moveTMs: [
       'Hyper Beam', 'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 
       'Dream Eater', 'Snore', 'Dig', 'Thunderbolt', 'Zap Cannon', 
@@ -1186,7 +1186,7 @@ export const johtoBuilder = {
   "potw-191": ensurePkmnBuilder({
     "eggBase": "potw-191",
     "eggGroup": "Grass",
-    "move": "Razor Leaf",
+    "move": ["Razor Leaf"],
     moveTMs: [
       'Solar Beam', 'Snore', 'Double-Edge', 'Bide', 'Mega Drain', 
       'Facade', 'Nature Power', 'Secret Power', 'Protect', 'Swagger', 
@@ -1220,7 +1220,7 @@ export const johtoBuilder = {
     "type1": "Grass",
     "species": "Sunflora",
     "pokedex": "As the hot season approaches, the petals on this Pokémon's face become more vivid and lively.",
-    "move": "Razor Leaf",
+    "move": ["Razor Leaf"],
     "moveTMs": [
       'Hyper Beam', 'Solar Beam', 'Snore', 'Double-Edge', 'Bide', 
       'Mega Drain', 'Facade', 'Leaf Storm', 'Petal Blizzard', 'Giga Impact', 
@@ -1333,7 +1333,7 @@ export const johtoBuilder = {
     "pokedex": "Its body is always slimy. It often bangs its head on the river bottom as it swims but seems not to care."
   }),
   "potw-196": ensurePkmnBuilder({
-    "move": "Psychic",
+    "move": ["Psychic"],
     "spAttack": 130,
     "spDefense": 95,
     "hp": 65,
@@ -1387,7 +1387,7 @@ export const johtoBuilder = {
     "speed": 65,
     "eggBase": "potw-133",
     "eggGroup": "Field",
-    "move": "Feint Attack",
+    "move": ["Feint Attack"],
     "spAttack": 60,
     "spDefense": 130,
     "hp": 95,
@@ -1459,7 +1459,7 @@ export const johtoBuilder = {
     tiers: ['Traditional'],
   }),
   "potw-200": ensurePkmnBuilder({
-    "move": "Shadow Ball",
+    "move": ["Shadow Ball"],
     moveTMs: [
       'Hyper Beam', 'Dream Eater', 'Snore', 'Thunderbolt', 'Psywave', 
       'Zap Cannon', 'Shadow Ball', 'Icy Wind', 'Swift', 'Shock Wave', 
@@ -1499,7 +1499,7 @@ export const johtoBuilder = {
     "spAttack": 72,
     "spDefense": 48,
     "speed": 48,
-    "move": "Hidden Power",
+    "move": ["Hidden Power"],
     moveTMs: [
       
     ],
@@ -1510,7 +1510,7 @@ export const johtoBuilder = {
     tiers: ['Traditional', 'Platinum Cup'],
   }),
   "potw-202": ensurePkmnBuilder({
-    "move": "Mirror Coat",
+    "move": ["Mirror Coat"],
     moveTMs: [
       'Safeguard', 'Charm', 
     ],
@@ -1573,7 +1573,7 @@ export const johtoBuilder = {
     "speed": 15,
     "eggBase": "potw-204",
     "eggGroup": "Bug",
-    "move": "Bug Bite",
+    "move": ["Bug Bite"],
     "moveTMs": [
       'Solar Beam', 'Snore', 'Double-Edge', 'Dig', 'Bide', 
       'Earthquake', 'Rollout', 'Swift', 'Rock Tomb', 'Facade', 
@@ -1627,7 +1627,7 @@ export const johtoBuilder = {
     tiers: ['Traditional'],
   }),
   "potw-206": ensurePkmnBuilder({
-    "move": "Tackle",
+    "move": ["Tackle"],
     moveTMs: [
       'Solar Beam', 'Dream Eater', 'Snore', 'Double-Edge', 'Dig', 
       'Bide', 'Thunderbolt', 'Fire Blast', 'Earthquake', 'Zap Cannon', 
@@ -1720,7 +1720,7 @@ export const johtoBuilder = {
     tiers: ['Traditional', 'Platinum Cup'],
   }),
   "potw-209": ensurePkmnBuilder({
-    "move": "Play Rough",
+    "move": ["Play Rough"],
     moveTMs: [
       'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Double-Edge', 'Dig', 'Thunderbolt', 'Fire Blast', 'Earthquake', 
@@ -1760,7 +1760,7 @@ export const johtoBuilder = {
     "speed": 45,
     "eggBase": "potw-209",
     "eggGroup": ["Field", "Fairy"],
-    "move": "Play Rough",
+    "move": ["Play Rough"],
     "moveTMs": [
       'Hyper Beam', 'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 
       'Snore', 'Double-Edge', 'Dig', 'Thunderbolt', 'Fire Blast', 
@@ -1950,7 +1950,7 @@ export const johtoBuilder = {
     "type1": "Normal",
     "levelTo": "potw-217",
     "species": "Teddiursa",
-    "move": "Slash",
+    "move": ["Slash"],
     moveTMs: [
       'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 'Double-Edge', 
       'Dig', 'Earthquake', 'Zap Cannon', 'Fury Cutter', 'Rollout', 
@@ -1976,7 +1976,7 @@ export const johtoBuilder = {
     "speed": 55,
     "eggBase": "potw-216",
     "eggGroup": "Field",
-    "move": "Thrash",
+    "move": ["Thrash"],
     "moveTMs": [
       'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 
       'Double-Edge', 'Dig', 'Earthquake', 'Zap Cannon', 'Fury Cutter', 
@@ -2007,7 +2007,7 @@ export const johtoBuilder = {
   }),
   "potw-218": ensurePkmnBuilder({
     "eggGroup": "Amorphous",
-    "move": "Ember",
+    "move": ["Ember"],
     moveTMs: [
       'Snore', 'Fire Blast', 'Rollout', 'Rock Tomb', 'Overheat', 
       'Facade', 'Rock Slide', 'Nature Power', 'Secret Power', 'Ancient Power', 
@@ -2167,7 +2167,7 @@ export const johtoBuilder = {
     "speed": 65,
     "eggBase": "potw-223",
     "eggGroup": ["Water 1", "Water 2"],
-    "move": "Water Gun",
+    "move": ["Water Gun"],
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Dive', 'Bubble Beam', 'Fire Blast', 
       'Icy Wind', 'Swift', 'Facade', 'Water Pulse', 'Brine', 
@@ -2200,7 +2200,7 @@ export const johtoBuilder = {
     "type1": "Water",
     "species": "Octillery",
     "pokedex": "Its instinct is to bury itself in holes. It often steals the nesting holes of others to sleep in them.",
-    "move": "Octazooka",
+    "move": ["Octazooka"],
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Dive', 'Bubble Beam', 'Fire Blast', 
       'Icy Wind', 'Swift', 'Facade', 'Water Pulse', 'Brine', 
@@ -2399,7 +2399,7 @@ export const johtoBuilder = {
     tiers: ['Traditional', 'Emerald Cup'],
   }),
   "potw-231": ensurePkmnBuilder({
-    "move": "Bulldoze",
+    "move": ["Bulldoze"],
     moveTMs: [
       'Snore', 'Double-Edge', 'Earthquake', 'Mud-Slap', 'Rollout', 
       'Iron Tail', 'Rock Tomb', 'Facade', 'Rock Slide', 'Ice Shard', 
@@ -2433,7 +2433,7 @@ export const johtoBuilder = {
     "speed": 50,
     "eggBase": "potw-231",
     "eggGroup": "Field",
-    "move": "Bulldoze",
+    "move": ["Bulldoze"],
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Earthquake', 'Mud-Slap', 'Rollout', 
       'Iron Tail', 'Rock Tomb', 'Facade', 'Rock Slide', 'Stone Edge', 
@@ -2458,7 +2458,7 @@ export const johtoBuilder = {
     tiers: ['Traditional', 'Emerald Cup'],
   }),
   "potw-233": ensurePkmnBuilder({
-    "move": "Tri Attack",
+    "move": ["Tri Attack"],
     "spAttack": 105,
     "spDefense": 95,
     "hp": 85,
@@ -2490,7 +2490,7 @@ export const johtoBuilder = {
   "potw-234": ensurePkmnBuilder({
     "eggBase": "potw-234",
     "eggGroup": "Field",
-    "move": "Stomp",
+    "move": ["Stomp"],
     moveTMs: [
       'Solar Beam', 'Dream Eater', 'Snore', 'Thunderbolt', 'Earthquake', 
       'Shadow Ball', 'Iron Tail', 'Swift', 'Shock Wave', 'Facade', 
@@ -2527,7 +2527,7 @@ export const johtoBuilder = {
     "speed": 75,
     "eggBase": "potw-235",
     "eggGroup": "Field",
-    "move": "Giga Impact",
+    "move": ["Giga Impact"],
     moveTMs: [
       
     ],
@@ -2544,7 +2544,7 @@ export const johtoBuilder = {
     "species": "Tyrogue",
     levelTo: ['potw-106', 'potw-107', 'potw-237'],
     "pokedex": "To brush up on its fighting skills, it will challenge anyone. It has a very strong competitive spirit.",
-    "move": "Brick Break",
+    "move": ["Brick Break"],
     moveTMs: [
       'Snore', 'Earthquake', 'Swift', 'Facade', 'Rock Slide', 
       'Bulldoze', 'Secret Power', 'Protect', 'Swagger', 'Mimic', 
@@ -2637,7 +2637,7 @@ export const johtoBuilder = {
     "species": "Elekid",
     "pokedex": "It loves violent thunder. The space between its horns flickers bluish-white when it is charging energy.",
     "speed": 95,
-    "move": "Discharge",
+    "move": ["Discharge"],
     moveTMs: [
       'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Snore', 'Thunderbolt', 
       'Zap Cannon', 'Dynamic Punch', 'Swift', 'Focus Punch', 'Shock Wave', 
@@ -2654,7 +2654,7 @@ export const johtoBuilder = {
     tiers: ['Tiny Cup'],
   }),
   "potw-240": ensurePkmnBuilder({
-    "move": "Ember",
+    "move": ["Ember"],
     moveTMs: [
       'Thunder Punch', 'Fire Punch', 'Snore', 'Fire Blast', 'Dynamic Punch', 
       'Iron Tail', 'Focus Punch', 'Overheat', 'Facade', 'Dual Chop', 
@@ -2689,7 +2689,7 @@ export const johtoBuilder = {
     "speed": 100,
     "eggBase": "potw-241",
     "eggGroup": "Field",
-    "move": "Body Slam",
+    "move": ["Body Slam"],
     "moveTMs": [
       'Hyper Beam', 'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 
       'Snore', 'Double-Edge', 'Bide', 'Thunderbolt', 'Earthquake', 
@@ -2721,7 +2721,7 @@ export const johtoBuilder = {
     "type1": "Normal",
     "species": "Blissey",
     "pokedex": "Biting into one of the delicious eggs that Blissey provides will make everyone around smile with joy.",
-    "move": "Hyper Beam",
+    "move": ["Hyper Beam"],
     "moveTMs": [
       'Hyper Beam', 'Solar Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 
       'Dream Eater', 'Snore', 'Double-Edge', 'Thunderbolt', 'Fire Blast', 
@@ -2756,7 +2756,7 @@ export const johtoBuilder = {
     "attack": 85,
     "defense": 75,
     "type1": "Electric",
-    "move": "Thunder",
+    "move": ["Thunder"],
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Dig', 'Thunderbolt', 'Zap Cannon', 
       'Shadow Ball', 'Iron Tail', 'Swift', 'Shock Wave', 'Facade', 
@@ -2782,7 +2782,7 @@ export const johtoBuilder = {
     "spAttack": 90,
     "speed": 100,
     "hp": 115,
-    "move": "Fire Fang",
+    "move": ["Fire Fang"],
     "moveTMs": [
       'Hyper Beam', 'Solar Beam', 'Snore', 'Dig', 'Fire Blast', 
       'Shadow Ball', 'Iron Tail', 'Swift', 'Overheat', 'Facade', 
@@ -2808,7 +2808,7 @@ export const johtoBuilder = {
     "pokedex": "This divine Pokémon blows around the world, always in search of a pure reservoir.",
     "spDefense": 115,
     "spAttack": 90,
-    "move": "Hydro Pump",
+    "move": ["Hydro Pump"],
     "moveTMs": [
       'Hyper Beam', 'Snore', 'Dive', 'Dig', 'Bubble Beam', 
       'Shadow Ball', 'Iron Tail', 'Icy Wind', 'Swift', 'Facade', 

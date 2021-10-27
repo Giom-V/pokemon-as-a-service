@@ -31,12 +31,8 @@ const itemTechnicalMachine = (move: MoveId) => {
         }
       }
 
-      if (Array.isArray(caster.movePrimary)) {
-        // Prioritize this move
-        caster.movePrimary = [Movepool[move], ...caster.movePrimary]
-      } else {
-        caster.movePrimary = [Movepool[move], caster.movePrimary]
-      }
+      // Prioritize this move
+      caster.movepool = [Movepool[move], ...caster.movepool]
       return { msg: [`${caster.species} learned the move ${move}`] }
     },
   }
@@ -53,8 +49,7 @@ const itemTechnicalRecord = (move: MoveId) => {
       }
 
       // Overwrite the move
-      caster.movePrimary = Movepool[move]
-      caster.moveSecondary = [Movepool[move]]
+      caster.movepool = [Movepool[move]]
       APPLY_TEMP_STATUS(caster, StatusMap.Encore)
       return {
         msg: [`${caster.species} learned the move ${move}`]
@@ -120,6 +115,7 @@ function pinchBerry(stat: Stat, berry: string) {
         targetPrefix: 'Opposing',
         move: Movepool.Acid, /* Placeholder */
         target: caster, /* Placeholder */
+        casters: [caster], targets: [caster],
       }, stat, 1)
       caster.heldItemConsumed = true
       caster.heldItemTotallyConsumed = true
@@ -166,7 +162,7 @@ function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, item: I
   holder.speed = mega.speed
   // Modify & replace move slots
   mega.move.forEach((moveId, index) => {
-    holder.movePrimary[index] = Movepool[moveId]
+    holder.movepool[index] = Movepool[moveId]
   })
   log.add(`The mega stone has caused ${expectedSpecies} to Mega Evolve!`)
   return log
@@ -823,11 +819,9 @@ export const Inventory: Inventory = {
   choiceband: {
     name: 'Choice Band',
     onBattleStart: (caster) => {
-      if (Array.isArray(caster.movePrimary)) {
-        if (caster.movePrimary.length > 1) {
-          caster.movePrimary.splice(1, caster.movePrimary.length - 1)
-          caster.attack *= 1.5
-        }
+      if (caster.movepool.length > 1) {
+        caster.movepool.splice(1, caster.movepool.length - 1)
+        caster.attack *= 1.5
       }
       return new Log()
       // It would not be fair to boost attack if there was only one usable move
@@ -836,11 +830,9 @@ export const Inventory: Inventory = {
   choicespecs: {
     name: 'Choice Specs',
     onBattleStart: (caster) => {
-      if (Array.isArray(caster.movePrimary)) {
-        if (caster.movePrimary.length > 1) {
-          caster.movePrimary.splice(1, caster.movePrimary.length - 1)
-          caster.spAttack *= 1.5
-        }
+      if (caster.movepool.length > 1) {
+        caster.movepool.splice(1, caster.movepool.length - 1)
+        caster.spAttack *= 1.5
       }
       return new Log()
       // It would not be fair to boost if there was only one usable move
@@ -849,11 +841,9 @@ export const Inventory: Inventory = {
   choicescarf: {
     name: 'Choice Scarf',
     onBattleStart: (caster) => {
-      if (Array.isArray(caster.movePrimary)) {
-        if (caster.movePrimary.length > 1) {
-          caster.movePrimary.splice(1, caster.movePrimary.length - 1)
-          caster.speed *= 1.5
-        }
+      if (caster.movepool.length > 1) {
+        caster.movepool.splice(1, caster.movepool.length - 1)
+        caster.speed *= 1.5
       }
       return new Log()
       // It would not be fair to boost if there was only one usable move
@@ -912,12 +902,8 @@ export const Inventory: Inventory = {
   metronome: {
     name: 'Metronome',
     onBattleStart: (caster) => {
-      if (Array.isArray(caster.movePrimary)) {
-        if (caster.movePrimary.length > 1) {
-          caster.movePrimary.splice(1, caster.movePrimary.length - 1)
-        } else {
-          caster.heldItemConsumed = true
-        }
+      if (caster.movepool.length > 1) {
+        caster.movepool.splice(1, caster.movepool.length - 1)
       } else {
         caster.heldItemConsumed = true
       }
@@ -1347,7 +1333,7 @@ export const Inventory: Inventory = {
   gengarite: {
     name: 'Gengarite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, 'gengarite')
+      return performMegaEvolution(caster, P.Gengar, 'gengarite')
     },
   }
 }

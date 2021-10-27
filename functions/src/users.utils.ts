@@ -1,7 +1,7 @@
 import { Users } from "./db-types"
-import { ItemId } from "./shared/type-item"
-import { ITEMS } from "./shared/items-list"
-import { BadgeId } from "./shared/pokemon/types"
+import { ItemId } from "../../shared/src/type-item"
+import { ITEMS } from "../../shared/src/items-list"
+import { BadgeId } from "../../shared/src/pokemon/types"
 
 export const hasItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
   if (!ITEMS.hasOwnProperty(item)) {

@@ -36,7 +36,7 @@ export interface PokemonDocBuilder {
   spAttack: number
   spDefense: number
   speed: number
-  move: MoveId | MoveId[]
+  move: MoveId[]
   moveTMs: MoveId[]
   moveAll?: MoveId[]
   // For variations

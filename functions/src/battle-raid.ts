@@ -3,15 +3,14 @@ import * as admin from 'firebase-admin'
 import spacetime from 'spacetime'
 
 import { randomItem } from './utils'
-import { Badge } from './shared/badge';
-import {BadgeId, PokemonDoc} from './shared/pokemon/types'
-import * as Pkmn from './shared/pokemon'
-import * as P from './shared/type-pokemon'
-import { UserDoc, DbRaid, Notification, Users } from './db-types';
-import { Location } from './shared/locations-list'
+import {BadgeId, PokemonDoc} from '../../shared/src/pokemon/types'
+import * as Pkmn from '../../shared/src/pokemon'
+import {Badge} from '../../shared/src/badge2'
+import { DbRaid, Notification, Users } from './db-types';
+import { Location } from '../../shared/src/locations-list'
 import {
   SHINY_CHARM, POKEDOLL, GLOBAL_QUEST_DATE,
-} from './shared/quests';
+} from '../../shared/src/quests';
 import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
 import { Inventory } from './battle/inventory';
@@ -20,16 +19,16 @@ import {execute, ExecuteLog, BattleOptions} from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
 import { violatesSpeciesClause, violatesRoomSize, raidBattleSettings, getPityCount } from './battle-raid.utils';
 import { getLocation } from './location';
-import { RaidBoss, standardBosses, bossPrizes, BOOSTED_SHINY, getAvailableBosses } from './shared/raid-bosses';
+import { RaidBoss, standardBosses, bossPrizes, BOOSTED_SHINY, getAvailableBosses } from '../../shared/src/raid-bosses';
 import { hasItem, awardItem, calculateNetWorth } from './users.utils';
-import { ItemId } from './shared/items-list';
+import { ItemId } from '../../shared/src/type-item';
 import { timeOfDay } from './location.utils';
 import { StatusMap } from './battle/status';
 
 import * as A from './adventure-log'
-import { SupportMoves } from './shared/type-move-meta';
-import { BATTLE_TIERS } from './shared/battle-tiers';
-import { Requirements } from './shared/legendary-quests';
+import { SupportMoves } from '../../shared/src/type-move-meta';
+import { BATTLE_TIERS } from '../../shared/src/battle-tiers';
+import { Requirements } from '../../shared/src/legendary-quests';
 import { forEveryUser } from './admin';
 
 const db = admin.firestore()
@@ -46,21 +45,21 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
     }
     return randomItem(filterBosses) as RaidBoss
   })()
-  const badge = Badge.toBadge(simpleBoss.species)
+  const badge = new Badge(simpleBoss.species)
   if (Pkmn.get(simpleBoss.species)!.gender) {
     // Give them a random gender if possible
     badge.gender = randomItem(Pkmn.get(simpleBoss.species)!.gender!)
   }
   return {
-    species: Badge.toString(badge)
+    species: badge.toString()
   }
 }
 
 const checkShiny = (raid) => {
   const raidDefault = (() => {
-    const boss = Badge.toBadge(raid.boss)
+    const boss = new Badge(raid.boss)
     for (const booster of BOOSTED_SHINY) {
-      const boostedBadge = Badge.toBadge(booster)
+      const boostedBadge = new Badge(booster)
       if (boostedBadge.id === boss.id) {
         return 64 // 4x as likely
       }
@@ -156,7 +155,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   let filterBadges = hostData.currentBadges
   if (rating === 7) {
     filterBadges = filterBadges.filter(
-      b => BATTLE_TIERS['Tiny Cup'].eligible.includes(Badge.toSimpleString(b)))
+      b => BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(b).toSimple()))
   }
   const entry: any = {
     host,
@@ -631,7 +630,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
           let filterBadges = currentBadges
           if (raid.rating === 7) {
             filterBadges = filterBadges.filter(
-              b => BATTLE_TIERS['Tiny Cup'].eligible.includes(Badge.toSimpleString(b)))
+              b => BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(b).toSimple()))
           }
           if (!filterBadges.length) {
             throw new functions.https.HttpsError('not-found',
@@ -647,7 +646,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
           }
 
           if (raid.rating === 7 &&
-              !BATTLE_TIERS['Tiny Cup'].eligible.includes(Badge.toSimpleString(species))) {
+              !BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(species).toSimple())) {
             throw new functions.https.HttpsError('failed-precondition',
               `You cannot use ${species}. It is not smol.`)
           }
@@ -725,26 +724,12 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
       fainted: false,
       totalHp: (data.hp || 50) * 4,
       currentHp: (data.hp || 50) * 4,
-      movePrimary: (() => {
-        if (Array.isArray(data.move)) {
-          return data.move.filter(move => !SupportMoves.includes(move))
-            .map(move => Movepool[move] || Movepool.Tackle)
-        } else {
-          return Movepool[data.move] || Movepool.Tackle
-        }
-      })(),
-      moveSecondary: (() => {
-        if (Array.isArray(data.move)) {
-          return data.move.filter(move => SupportMoves.includes(move))
-            .map(move => Movepool[move])
-        }
-        return undefined
-      })(),
+      movepool: data.move.map(move => Movepool[move] || Movepool.Tackle),
       heldItem: Inventory[heldItems[index]],
-      heldItemKey: heldItems[index],
+      heldItemKey: heldItems[index] as ItemId,
       heldItemConsumed: false,
       heldItemTotallyConsumed: false,
-      moves: {lastMove: ''},
+      moves: {lastMove: undefined},
       statBuffs: {
         attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
         accuracy: 0, evasiveness: 0,
@@ -760,26 +745,12 @@ async function matchup(players: string[], heldItems: string[], opponent: string,
     fainted: false,
     totalHp: (data.hp || 50) * 4,
     currentHp: (data.hp || 50) * 4,
-    movePrimary: (() => {
-      if (Array.isArray(data.move)) {
-        return data.move.filter(move => !SupportMoves.includes(move))
-          .map(move => Movepool[move] || Movepool.Tackle)
-      } else {
-        return Movepool[data.move] || Movepool.Tackle
-      }
-    })(),
-    moveSecondary: (() => {
-      if (Array.isArray(data.move)) {
-        return data.move.filter(move => SupportMoves.includes(move))
-          .map(move => Movepool[move])
-      }
-      return undefined
-    })(),
+    movepool: data.move.map(move => Movepool[move] || Movepool.Tackle),
     heldItem: Inventory.lum, // Hold Lum Berry
     heldItemKey: 'lum',
     heldItemConsumed: false,
     heldItemTotallyConsumed: false,
-    moves: {lastMove: ''},
+    moves: {lastMove: undefined},
     statBuffs: {
       attack: 0, defense: 0, spAttack: 0, spDefense: 0, speed: 0,
       accuracy: 0, evasiveness: 0,
@@ -808,7 +779,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
   return db.runTransaction(async transaction => {
     const userDoc = await transaction.get(db.collection('users').doc(userId))
     if (!userDoc.exists) return Promise.resolve()
-    const user = userDoc.data() as UserDoc
+    const user = userDoc.data() as Users.Doc
     const {currentBadges, items, strikes} = user
     if (strikes) {
       return userId // Exit early without rewards or record change
@@ -827,8 +798,9 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     prizesMap[userId] = []
     for (let i = 0; i < numPrizes; i++) {
       const prizesArr = [...raidBattleSettings[raid.rating].prizes]
-      if (bossPrizes[Badge.toSimpleString(raid.boss)]) {
-        prizesArr.push(...bossPrizes[Badge.toSimpleString(raid.boss)])
+      const simpleBoss = new Badge(raid.boss).toSimple()
+      if (bossPrizes[simpleBoss]) {
+        prizesArr.push(...bossPrizes[simpleBoss])
       }
       const prize = randomItem(prizesArr) || 'pokeball'
       prizesMap[userId].push(prize)
@@ -841,7 +813,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     }
     console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
     // Player then captures the Pokémon
-    currentBadges.push(raid.boss)
+    currentBadges.push(raid.boss as BadgeId)
     if (!raidBattleSettings[raid.rating].mandateClaim) {
       await transaction.update(userDoc.ref, { currentBadges, items, raidRecord })
     } else {
@@ -1040,7 +1012,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       const notify: Notification = {
         cat: 'RAID_COMPLETE',
         link: `/raids?${raidId}`,
-        msg: `${Badge.toLabel(raid.boss)} completed - ${resultLabels[result.result]}`,
+        msg: `${new Badge(raid.boss).toLabel()} completed - ${resultLabels[result.result]}`,
         timestamp: Date.now()
       }
       let {raidActive} = user
@@ -1080,9 +1052,9 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
 
   // Determine shinyness for raid boss
   if ((Math.random() / raid.rating) < checkShiny(raid)) {
-    const badge = Badge.toBadge(raid.boss)
+    const badge = new Badge(raid.boss)
     badge.shiny = true
-    raid.boss = Badge.toString(badge)
+    raid.boss = badge.toString()
   }
 
   const prizesMap = {}
@@ -1364,7 +1336,7 @@ export const getAdventureLog = async (userId: string) => {
   const raidSnapshotDocs = raidSnapshot.docs.map(
     doc => ({
       id: doc.id,
-      boss: doc.data().boss,
+      boss: doc.data().boss as BadgeId,
       rating: doc.data().rating,
       result: doc.data().result,
       host: doc.data().host,
@@ -1435,7 +1407,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     await allSettled(raid.playerList.map(async (userId) => {
       return await db.runTransaction(async transaction => {
         const doc = await transaction.get(db.collection('users').doc(userId))
-        const {items} = doc.data() as UserDoc
+        const {items} = doc.data() as Users.Doc
         const raidPrice = raidBattleSettings[raid.rating].cost
         items.raidpass! += raidPrice
         await transaction.update(doc.ref, {items})
@@ -1445,7 +1417,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     const notify: Notification = {
       cat: 'RAID_EXPIRE',
       link: `/raids?${doc.id}`,
-      msg: `Your ${Badge.toLabel(raid.boss)} raid has expired.`,
+      msg: `Your ${new Badge(raid.boss).toLabel()} raid has expired.`,
       timestamp: Date.now()
     }
     await db.collection('users').doc(raid.host).update({
@@ -1468,7 +1440,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     const notify: Notification = {
       cat: 'RAID_RESET',
       link: `/raids?${doc.id}`,
-      msg: `Your ${Badge.toLabel(raid.boss)} raid was automatically reset after getting stuck somehow.`,
+      msg: `Your ${new Badge(raid.boss).toLabel()} raid was automatically reset after getting stuck somehow.`,
       timestamp: Date.now()
     }
     await db.collection('users').doc(raid.host).update({

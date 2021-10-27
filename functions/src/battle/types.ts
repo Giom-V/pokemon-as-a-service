@@ -1,16 +1,17 @@
-import { Type, PokemonDoc } from "../shared/pokemon/types"
+import { Type, PokemonDoc } from "../../../shared/src/pokemon/types"
 import { WeatherEvent } from "./weather"
-import { TerrainType } from "../shared/locations-list"
+import { TerrainType } from "../../../shared/src/locations-list"
 import { getCondition } from "./movepool"
-import { MoveId } from "../shared/type-move"
+import { MoveId } from "../../../shared/src/type-move-meta"
 import { TerrainEvent } from "./terrain"
 import { TStatus } from "./status"
+import { ItemId } from "../../../shared/src/type-item"
 
 export interface Pokemon extends PokemonDoc {
   badge: string
   ability?: Ability
   heldItem?: Item
-  heldItemKey?: string
+  heldItemKey?: ItemId
   heldItemConsumed: boolean
   heldItemTotallyConsumed: boolean
   currentHp: number
@@ -21,11 +22,14 @@ export interface Pokemon extends PokemonDoc {
    * Flinch.
    */
   conditions?: Status[]
-  movePrimary: Move | Move[]
-  moveSecondary?: Move[]
+  movepool: Move[]
   fainted: boolean
   moves: {
-    lastMove: string
+    /**
+     * Used to track last move it was hit by, for Counter & Mirror Coat
+     * @deprecated We should move this to Conditions
+     */
+    lastMove?: MoveId
   }
   statBuffs: Record<Stat, number>
 }
@@ -62,11 +66,11 @@ export interface MoveInput {
   /**
    * Your Pokemon and ally Pokemon, in order
    */
-  // casters: Pokemon[]
+  casters: Pokemon[]
   /**
    * All of your opponents
    */
-  // targets: Pokemon[]
+  targets: Pokemon[]
   /**
    * The Move being used
    */

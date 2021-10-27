@@ -1346,14 +1346,10 @@ export const Movepool: Movepool = {
     onAfterMove: ({caster, move}) => {
       // In MSG, pick same type as at top-of-list
       // Here that would always be normal
-      if ((caster.movePrimary as Move[]).length) {
-        const moveToMimic = randomItem(caster.movePrimary as Move[]) as Move
-        caster.type1 = moveToMimic.type
-        caster.type2 = undefined
-        return new Log().add(`${caster.species} became a ${caster.type1}-type!`)
-      }
-      move.failed = true
-      return new Log().add(`It failed...`)
+      const moveToMimic = randomItem(caster.movepool) as Move
+      caster.type1 = moveToMimic.type
+      caster.type2 = undefined
+      return new Log().add(`${caster.species} became a ${caster.type1}-type!`)
     }
   },
   'Conversion2': {
@@ -3561,15 +3557,15 @@ export const Movepool: Movepool = {
       for (let i = 0; i < casterMove.length; i++) {
         const moveIndex = targetMove.indexOf(casterMove[i])
         if (moveIndex > -1) {
-          if (Array.isArray(target.move)) {
+          if (target.move.length > 1) {
             target.move.splice(moveIndex, 1)
           } else {
-            target.move = 'Struggle'
+            target.move = ['Struggle']
           }
-          if (Array.isArray(target.movePrimary)) {
-            target.movePrimary.splice(moveIndex, 1)
+          if (target.movepool.length > 1) {
+            target.movepool.splice(moveIndex, 1)
           } else {
-            target.movePrimary = {...Movepool['Struggle']}
+            target.movepool = [{...Movepool['Struggle']}]
           }
           targetMove = Array.isArray(target.move) ? target.move : [target.move]
         }
@@ -4165,7 +4161,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: ({caster, target}) => {
       // Caster replaces moveset with target
-      caster.movePrimary = target.movePrimary
+      caster.movepool = target.movepool
       return new Log()
         .add(`${caster.species} started mimicking ${target.species}`)
     }
@@ -6707,7 +6703,7 @@ export const Movepool: Movepool = {
         'dousedrive': 'Water',
       }
       if (itemToType[heldItem]) {
-        move.type = itemToType[heldItem]
+        move.type = itemToType[heldItem]!
       }
       return move.type
     },
@@ -6943,10 +6939,10 @@ export const Movepool: Movepool = {
       caster.spDefense = Math.min(target.spDefense, species.spDefense * 2)
       caster.speed = Math.min(target.speed, species.speed * 2)
       caster.statBuffs = {...target.statBuffs}
-      caster.movePrimary = target.movePrimary
+      caster.movepool = target.movepool
       // If Ditto transforms into Ditto, handle this
-      if (!Array.isArray(caster.movePrimary) && caster.movePrimary.name === 'Transform') {
-        caster.movePrimary = Movepool.Struggle // Use Struggle instead
+      if (caster.movepool[0].name === 'Transform') {
+        caster.movepool = [Movepool.Struggle] // Use Struggle instead
       }
       caster.moveTMs = target.moveTMs
       return new Log().add(`${caster.species} has transformed ` +

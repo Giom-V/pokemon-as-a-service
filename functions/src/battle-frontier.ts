@@ -221,8 +221,8 @@ const RESULT_MATCH_STALEMATE = 3
 
 function matchup(pkmn1: PokemonDoc, pkmn2: PokemonDoc) {
   // Pick first move
-  if (Array.isArray(pkmn1.move)) pkmn1.move = pkmn1.move[0]
-  if (Array.isArray(pkmn2.move)) pkmn2.move = pkmn2.move[0]
+  // if (Array.isArray(pkmn1.move)) pkmn1.move = pkmn1.move[0]
+  // if (Array.isArray(pkmn2.move)) pkmn2.move = pkmn2.move[0]
   const {targetDamage, trainerDamage} = calculateDamage(pkmn1, pkmn2, false)
   let matchLog = `- (Turn 1) ----------\n`
 

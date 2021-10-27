@@ -1,14 +1,13 @@
-import { Badge } from "./shared/badge"
+import { Badge } from "../../shared/src/badge"
 import { DbRaid, Users } from './db-types'
 import { Move, Pokemon } from "./battle/types"
 import { randomItem } from "./utils"
 import { Movepool } from "./battle/movepool"
-import { SHINY_CHARM } from "./shared/quests"
-import { ItemId } from "./shared/items-list"
+import { SHINY_CHARM } from "../../shared/src/quests"
+import { ItemId } from "../../shared/src/items-list"
 import { potentialPrizes } from "./raid/prizes"
 import { calculateNetWorth } from "./users.utils"
-import { MoveId } from "./shared/type-move"
-import { Requirements } from "./shared/legendary-quests"
+import { Requirements } from "../../shared/src/legendary-quests"
 
 export interface RaidBattleSetting {
   buff: (opponent: Pokemon) => void
