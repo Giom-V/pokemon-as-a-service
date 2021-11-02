@@ -1197,7 +1197,7 @@ const ITEMS_BATTLE: ItemList = {
   stickybarb: {
     label: 'Sticky Barb',
     category: 'battle',
-    description: 'Cannot implement this until contact moves are a detail that is tracked.',
+    description: `A barb that pokes into the user's side. If contact is made, the barb may transfer.`,
     buy: 0, sell: 12,
     battle: true, daycare: false,
   },
@@ -1926,24 +1926,6 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Imprison')]: genTr(79, 'Imprison', {
     buy: 0, sell: 5,
   }),
-  [TX('tr', 'Confide')]: genTr(84, 'Confide', {
-    buy: 0, sell: 5,
-  }),
-  [TX('tr', 'Venom Drench')]: genTr(85, 'Venom Drench', {
-    buy: 0, sell: 5,
-  }),
-  // [TX('tr', 'Flash')]: genTr(86, 'Sweet Scent', {
-  //   buy: 0, sell: 5,
-  // }),
-    // [TX('tr', 'Sweet Scent')]: genTr(86, 'Sweet Scent', {
-  //   buy: 0, sell: 5,
-  // }),
-  // [TX('tr', 'Taunt')]: genTr(86, 'Sweet Scent', {
-  //   buy: 0, sell: 5,
-  // }),
-  // [TX('tr', 'Roost')]: genTr(86, 'Sweet Scent', {
-  //   buy: 0, sell: 5,
-  // }),
   /*[TX('tr', 'Electric Terrain')]: genTr(79, 'Electric Terrain', {
     buy: 0, sell: 5,
   }),
@@ -1957,6 +1939,24 @@ const ITEMS_TRS: ItemList = {
     buy: 0, sell: 5,
   }),
   */
+  [TX('tr', 'Confide')]: genTr(84, 'Confide', {
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Venom Drench')]: genTr(85, 'Venom Drench', {
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Flash')]: genTr(86, 'Flash', {
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Sweet Scent')]: genTr(87, 'Sweet Scent', {
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Taunt')]: genTr(88, 'Taunt', {
+    buy: 0, sell: 5,
+  }),
+  // [TX('tr', 'Roost')]: genTr(89, 'Roost', {
+  //   buy: 0, sell: 5,
+  // }),
 }
 
 const ITEMS_KEY: ItemList = {
@@ -2052,6 +2052,11 @@ const ITEMS_KEY: ItemList = {
   rotoencounter: {
     label: 'Swarms Charm', category: 'key',
     description: 'An upgrade to the Pokédex that lets you find swarms of Pokémon.',
+    battle: false, daycare: false, buy: 0, sell: 0,
+  },
+  megabracelet: {
+    label: 'Mega Bracelet', category: 'key',
+    description: `A bracelet with a stone embedded inside. It can help unlock a Pokémon's power.`,
     battle: false, daycare: false, buy: 0, sell: 0,
   },
 }

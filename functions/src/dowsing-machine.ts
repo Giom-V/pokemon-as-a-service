@@ -8,9 +8,9 @@ import {
   DITTOS,
   SHINY_CHARM,
   GLOBAL_QUESTS
-} from './shared/quests'
-import * as L from './shared/legendary-quests'
-import * as Q from './shared/quests'
+} from '../../shared/src/quests'
+import * as L from '../../shared/src/legendary-quests'
+import * as Q from '../../shared/src/quests'
 import {
   sudowoodoArray,
   magnetTrainIds,
@@ -210,6 +210,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       lastPokeball, location, battleStadiumRecord,
       researchCompleted, raidRecord, berryGrown,
       trainersTraded, gtsTraded, pokedex,
+      eggsLaid, moveTutors
     } = user.data()
 
     if (hiddenItemsFound.includes(hiddenItem)) {
@@ -244,6 +245,8 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       berryGrown: berryGrown!,
       totalTrades: (trainersTraded || 0) + (gtsTraded || 0),
       pokedex: pokedex!,
+      eggsLaid,
+      moveTutors: moveTutors as number,
     }
 
     // Conditional capture
@@ -442,7 +445,8 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
       currentBadges, hiddenItemsFound, items,
       lastPokeball, location, battleStadiumRecord,
       researchCompleted, raidRecord, berryGrown,
-      trainersTraded, gtsTraded, pokedex
+      trainersTraded, gtsTraded, pokedex,
+      eggsLaid, moveTutors,
     } = user.data()
 
     const userJoin = (() => {
@@ -472,6 +476,8 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
       berryGrown: berryGrown!,
       totalTrades: (trainersTraded || 0) + (gtsTraded || 0),
       pokedex: pokedex!,
+      eggsLaid,
+      moveTutors: moveTutors as number
     }
 
     // Conditional capture

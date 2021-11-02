@@ -4,7 +4,7 @@ import { LegendaryQuest } from "./legendary-quests"
 import * as L from "./legendary-quests"
 import { BadgeId } from "./pokemon/types"
 import { regions } from "./pokedex"
-import { ItemId } from "./items-list"
+import { ItemId, ITEMS } from "./items-list"
 
 // https://pokemon-of-the-week.firebaseapp.com/dowsing?FpDkDv9bHqJ91XupNWGt
 export const CLEAR_BELL = 'yTIJvMaSvvpsjdLQ0nsE'
@@ -14,6 +14,7 @@ export const DEVONSCOPE = 'anOUNkH5HIfmTJJW0gbU'
 export const MAGNETTRAIN_PASS = 'C4Nkyuy7Dsdpoutsv3K9'
 export const SWARMS_UNLOCK = 'SWARM'
 export const OVALCHARM = 'OVALCHARM'
+export const MEGABRACELET = 'MEGA_EVOLUTION'
 
 export const SHINY_CHARM = '93Nj1QmwJlx8eGW9Vq18'
 export const CATCH_CHARM_RBY = 'yuQPa32crRiPBJvi9HU9'
@@ -113,21 +114,29 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   gate: CATCH_CHARM_GSC,
   hint: ['Can you identify the invisible force blocking your path?'],
   quest: L.Devonscope,
-}, /*{
+}, {
+  docId: OVALCHARM,
+  badge: 'ovalcharm',
+  title: 'Pokémon Breeder - Master',
+  gate: CATCH_CHARM_GSC,
+  hint: ['Are you a master of breeding Pokémon? Only the best can unlock this achievement.'],
+  item: 'ovalcharm',
+}, {
   docId: SWARMS_UNLOCK,
   badge: 'rotoencounter',
   title: 'Breakout! Wild swarms are everywhere!',
   gate: CATCH_CHARM_RSE,
   hint: ['Professors around the world are seeing bunches of wild Pokémon. Can you help research what is going on?'],
   quest: L.Swarms,
-  // item: 'rotoencounter',
-}, {
-  docId: OVALCHARM,
-  badge: 'ovalcharm',
-  title: 'Pokémon Breeder - Master',
-  gate: CATCH_CHARM_GSC,
-  hint: ['Are you a master of breeding Pokémon? Only the best can unlock this achievement.']
-  // item: 'ovalcharm',
+  item: 'rotoencounter',
+}, /*{
+  docId: MEGABRACELET,
+  badge: 'megabracelet',
+  title: 'Unlock the power of Mega Evolution',
+  gate: CATCH_CHARM_BW,
+  hint: ['Professor Sycamore lives in the Kalos region and is an expert on mega evolution. Can you help with his research?'],
+  quest: L.Mega,
+  item: 'megabracelet',
 }*/]
 
 export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
@@ -575,12 +584,12 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
-  dbKey: 'shinyUxie',
-  badge: 'potw-480-shiny',
-  boss: Pokemon(P.Uxie, {shiny: true, var: 1}),
-  title: 'Shiny Uxie Raids',
+  dbKey: 'shinyMesprit',
+  badge: 'potw-481-shiny',
+  boss: Pokemon(P.Mesprit, {shiny: true, var: 1}),
+  title: 'Shiny Mesprit Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Uxie raids.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Mesprit raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{
@@ -628,6 +637,17 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     sprite: 'potw-dex-sinnoh',
   }],
 }, {
+  badge: 'potw-dex-unova',
+  title: `Juniper's Evaluation`,
+  condition: ({pokedex}) => {
+    return pokedex.unova
+  },
+  hints: [{
+    description: 'Professor Juniper wants you to find all the Pokémon in Unova',
+    count: regions[5].total,
+    sprite: 'potw-dex-unova',
+  }],
+}, {
   badge: 'potw-201-a',
   title: 'The Mysterious Ways of the Unown',
   condition: ({currentBadges}) => {
@@ -646,60 +666,99 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     count: 28,
     sprite: 'potw-201-a',
   }]
+}, {
+  badge: 'technical-machine',
+  title: 'Technically a master',
+  condition: ({items}) => {
+    // Get all TMs/TRs
+    const yourCount = Object.entries(items)
+      .filter(([k, v]) => v > 0)
+      .filter(([k, v]) => ITEMS[k].category === 'tms' || ITEMS[k].category === 'trs')
+      .length
+    return yourCount
+  },
+  hints: [{
+    description: 'Can you collect all the techincal machines and technical records?',
+    count: Object.entries(ITEMS)
+      .filter(([k, v]) => v.category === 'tms' || v.category === 'trs')
+      .length,
+    sprite: 'technical-machine',
+  }]
+}, {
+  badge: 'catch-champ',
+  title: 'Catching Champion',
+  condition: ({currentBadges}) => currentBadges.length,
+  hints: [{
+    description: 'Catch 50 Pokémon.',
+    count: 50,
+    sprite: 'potw-item-pokeball',
+  }, {
+    description: 'Catch 200 Pokémon.',
+    count: 200,
+    sprite: 'potw-item-greatball',
+  }, {
+    description: 'Catch 500 Pokémon.',
+    count: 500,
+    sprite: 'potw-item-ultraball',
+  }, {
+    description: 'Catch 2000 Pokémon.',
+    count: 2000,
+    sprite: 'potw-item-masterball',
+  }]
 }]
 
-export const COMMUNITY_ACHIEVEMENTS: Medal[] = [/*{
-  badge: 'potw-010',
-  title: 'Bug Catcher',
-  condition: ({battleBoxSpecies, battleStadiumSpecies}) => {
-    let comboCount = 0
-    let maxCount = 0
-    const CATERPIE = Badge.toBadge(P.Caterpie).id
-    for (const species of battleBoxSpecies) {
-      if (species === CATERPIE) { // Caterpie
-        comboCount++
-        if (comboCount > maxCount) {
-          maxCount = comboCount
-        }
-      } else {
-        comboCount = 0
-      }
-    }
-    if (maxCount >= 255) { // Caterpie achievement
-      return true
-    }
-
-    comboCount = 0
-    maxCount = 0
-    for (const species of battleStadiumSpecies) {
-      if (species === CATERPIE) { // Caterpie
-        comboCount++
-        if (comboCount > maxCount) {
-          maxCount = comboCount
-        }
-      } else {
-        comboCount = 0
-      }
-    }
-    if (maxCount >= 255) { // Caterpie achievement
-      return true
-    }
-
-    return false
-  },
-  hint: ['Send 255+ Caterpie to the Battle Stadium']
-}, */{
+export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   badge: 'potw-152',
   title: 'Chonkorita',
   condition: ({currentBadges}) => {
     return currentBadges.filter(pkmn => new Badge(pkmn as BadgeId).id === 152).length
   },
   hints: [{
-    description: 'Collect 255+ Chikorita',
+    description: 'Collect 255 Chikorita',
     count: 255,
     sprite: 'potw-152',
+  }, {
+    description: 'Collect 1023 Chikorita',
+    count: 1023,
+    sprite: 'potw-152-shiny',
   }]
-}, /* Space Typhlosion */ /* Sandy Caterpie */ /* F-Mothim */]
+}, {
+  badge: 'cowboy-caterpie',
+  title: 'Cowboy Caterpie',
+  condition: L.countType('Bug'),
+  hints: [{
+    description: 'Collect 151 Bug-type Pokémon',
+    count: 151,
+    sprite: 'potw-010-sandy'
+  }]
+}, {
+  badge: 'potw-157  ',
+  title: 'Space Typhlosion',
+  condition: ({currentBadges}) => {
+    return currentBadges.filter(pkmn => new Badge(pkmn as BadgeId).id === 157).length
+  },
+  hints: [{
+    description: 'Catch 10 Typhlosion',
+    count: 10,
+    sprite: 'potw-157-space',
+  }],
+}, {
+  badge: 'mothim-female',
+  title: 'Female Mothim',
+  condition: ({currentBadges}) => {
+    return currentBadges.filter(pkmn => [412, 413, 414].includes(new Badge(pkmn as BadgeId).id))
+      .length
+  },
+  hints: [{
+    description: 'Collect 10 Burmy, Wormadam, or Mothim',
+    count: 10,
+    sprite: 'potw-414-male',
+  }, {
+    description: 'Collect 25 Burmy, Wormadam, or Mothim',
+    count: 25,
+    sprite: 'potw-414-female',
+  }]
+}]
 
 // [key]: Species
 export const DITTOS = {

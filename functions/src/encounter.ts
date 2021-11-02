@@ -12,6 +12,7 @@ import * as P from './shared/type-pokemon'
 
 import spacetime from 'spacetime'
 import { Swarms } from './shared/swarms'
+import { SWARMS_UNLOCK } from '../../shared/src/quests'
 
 function fromDatabase(gift: ItemId) {
   return [
@@ -322,12 +323,12 @@ const ENCOUNTERS_COMMON = (user: Users.Doc, now: Date, location: Location, forma
   list.push(...addIf(P.Litwick, {gate: CATCH_CHARM_DPPT, terrain: 'Urban', other: time === 'Night'}, p))
 
   // Swarms
-  // if (user.hiddenItemsFound.includes(SWARMS_UNLOCK)) {
+  if (user.hiddenItemsFound.includes(SWARMS_UNLOCK)) {
     const swarmPokemon = Swarms[location?.region || 'North America']
     // ~9-10% chance of a Swarm Pokemon.
     // (Keeping in mind that list + list/11 does increase the list size)
     list.push(...addIf(swarmPokemon, {count: Math.floor(list.length / 11)}, p))
-  // }
+  }
 
   return {
     shinyMultipler: 1,

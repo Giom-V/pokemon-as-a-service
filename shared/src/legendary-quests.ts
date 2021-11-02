@@ -95,6 +95,8 @@ export interface Requirements {
     sinnoh: number
     unova: number
   }
+  eggsLaid: number
+  moveTutors: number
 }
 
 export interface Task {
@@ -114,6 +116,13 @@ export function requirePokemon(badge: BadgeId | BadgeId[]) {
       badge.filter(i => Badge.match(i, req.currentBadges, MATCH_REQS).match).length === badge.length
   }
   return (req: Requirements) => Badge.match(badge, req.currentBadges, MATCH_REQS).match
+}
+
+export function countType(type: Type) {
+  return (req: Requirements) => req.currentBadges.filter(p => {
+    const db = get(p)!
+    return db.type1 === type || db.type2 === type
+  }).length
 }
 
 export function requireType(type: Type, count: number) {
@@ -204,16 +213,39 @@ export const Swarms: LegendaryQuest = {
   }, {
     completed: requirePokemon([P.Turtwig, P.Chimchar, P.Piplup]),
     msg: 'Professor Rowan reports swarms in Sinnoh.'
-  },/* {
+  }, {
     completed: requireItem('tr-Sweet Scent'),
     msg: 'A lot of Pokémon will be attracted to something that has a sweet scent.',
-  }*/]
+  }]
 }
 
 export const Ovalcharm: LegendaryQuest = {
   hints: [{
-    completed: () => false,
+    completed: (r) => r.eggsLaid > 50,
     msg: 'Collect over 50 eggs from the Day Care.'
+  }, {
+    completed: requirePokemon(P.Togepi),
+    msg: 'Have you seen this cute baby Pokémon? Its body is an eggshell!'
+  }]
+}
+
+export const Megas: LegendaryQuest = {
+  hints: [{
+    completed: requireItem('gengarite'),
+    msg: 'You may want to find a companion stone for your Pokémon. One may fit a ghastly partner.',
+  }, {
+    completed: (r) => r.moveTutors > 25,
+    msg: `Mega evolution may boost your Pokémon's power, but so can move tutors.`
+  }, {
+    // TODO: Add the terrain TRs as a requirement
+    completed: () => false,
+    msg: 'More than just your Pokémon, you must excel at battling on many terrains.'
+  }, {
+    completed: requirePokemon([P.Venusaur, P.Charizard, P.Blastoise]),
+    msg: 'What causes Kanto starter Pokémon to mega evolve?'
+  }, {
+    completed: (r) => r.researchCompleted > 150 /* Level 6 */,
+    msg: 'Professor Sycamore will ask you to complete research. Do you have enough experience with research tasks?'
   }]
 }
 

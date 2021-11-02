@@ -381,12 +381,12 @@ class MyQuests extends PolymerElement {
   getMedalForQuest(quest, questArgs) {
     const counter = quest.condition(questArgs)
     const medal = (() => {
-      let medal;
+      let medal = quest.hints[0];
       for (const hint of quest.hints) {
-        medal = hint
-        if (hint.count < counter) {
+        if (counter < hint.count) {
           break
         }
+        medal = hint
       }
       return medal
     })()
@@ -413,6 +413,8 @@ class MyQuests extends PolymerElement {
       berryGrown: data.berryGrown,
       totalTrades: (data.trainersTraded || 0) + (data.gtsTraded || 0),
       pokedex: data.pokedex,
+      eggsLaid: data.eggsLaid,
+      moveTutors: data.moveTutors,
     }
     this.pokeball = items.pokeball
 

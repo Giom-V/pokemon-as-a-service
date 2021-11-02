@@ -17,7 +17,7 @@ import { awardItem, calculateNetWorth } from './users.utils';
 import { Globe } from './shared/locations-list';
 import { POKEDOLL } from './shared/quests';
 import { salamander } from './salamander';
-import { Swarms } from './shared/swarms';
+import { Swarms } from '../../shared/src/swarms';
 import { randomVariant } from './shared/farming';
 
 const db = salamander(admin.firestore())

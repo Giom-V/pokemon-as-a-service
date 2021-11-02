@@ -10,10 +10,11 @@ import { ItemId } from './shared/type-item';
 import { Users } from './db-types';
 import { hasItem, hasPokemon } from './users.utils';
 import { canBeShiny, generateEgg, mantykeMethod, compatibleEggGroup, daycareItems } from './day-care.utils';
-import {babyProduced} from './shared/breeding-club'
+import {babyProduced} from '../../shared/src/breeding-club'
 import { useItem } from './shared/items-availablity';
 import { Globe } from './shared/locations-list';
 import { BadgeId } from './shared/pokemon/types';
+import { OVALCHARM } from '../../shared/src/quests';
 
 const db = admin.firestore()
 
@@ -70,6 +71,7 @@ function willEvolve(levelAt?: number): boolean {
 const DAY_S = 60 * 60 * 24
 const WEEK_S = DAY_S * 7
 const COOLDOWN_MS = 1000 * 60 * 60 * 1 // 1 Hour
+const COOLDOWN_OVAL_MS = 1000 * 60 * 30 * 1 // 30 Min
 
 /**
  * Update form of child in-place
@@ -175,11 +177,18 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   const user = await db.runTransaction(async transaction => {
     const userDoc = await transaction.get(userRef)
     const user = userDoc.data() as Users.Doc
-    const {lastDayCareDate} = user
-    if (lastDayCareDate) {
+    const {lastDayCareDate, hiddenItemsFound} = user
+    if (lastDayCareDate && !hiddenItemsFound.includes(OVALCHARM)) {
       const timeDiff = Date.now() - lastDayCareDate
       const minutes = Math.ceil((COOLDOWN_MS - timeDiff) / 1000 / 60) // ms -> min
       if (timeDiff < COOLDOWN_MS) {
+        throw new functions.https.HttpsError('failed-precondition',
+          `You've been playing too much. Try again later: ${minutes} minutes difference.`)
+      }
+    } else if (lastDayCareDate && hiddenItemsFound.includes(OVALCHARM)) {
+      const timeDiff = Date.now() - lastDayCareDate
+      const minutes = Math.ceil((COOLDOWN_OVAL_MS - timeDiff) / 1000 / 60) // ms -> min
+      if (timeDiff < COOLDOWN_OVAL_MS) {
         throw new functions.https.HttpsError('failed-precondition',
           `You've been playing too much. Try again later: ${minutes} minutes difference.`)
       }
@@ -275,7 +284,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       html += 'Your Pokémon evolved!!\n'
 
       const evolution = useItem({
-        currentBadges: user.currentBadges,
+        currentBadges: user.currentBadges as BadgeId[],
         hours: 0, // No-op
         item: 'rarecandy', // We already guarantee evo, so just go with it
         items: user.items as any,
@@ -348,7 +357,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     html += 'Your Pokémon evolved!!\n'
 
     const evolution = useItem({
-      currentBadges: user.currentBadges,
+      currentBadges: user.currentBadges as BadgeId[],
       hours: 0, // No-op
       item: 'rarecandy', // We already guarantee evo, so just go with it
       items: user.items as any,

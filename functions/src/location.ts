@@ -3,9 +3,9 @@ import * as admin from 'firebase-admin'
 import { moonstoneEvent, bugcatchingContest } from './encounter'
 import { randomItem } from './utils'
 import { Location, WeatherType, Globe, season } from './shared/locations-list'
-import { babyProduced, parents } from './shared/breeding-club'
+import { babyProduced, parents } from '../../shared/src/breeding-club'
 import { GLOBAL_QUEST_DATE } from './shared/quests'
-import { Swarms } from './shared/swarms'
+import { Swarms } from '../../shared/src/swarms'
 
 // Initialize Firebase -- DO NOT DO IN PROD
 try {
