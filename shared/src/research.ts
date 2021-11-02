@@ -30,6 +30,7 @@ const LEVEL = {
   L3: 60,
   L4: 90,
   L5: 120,
+  L6: 150,
 }
 
 const PRIZES_SIMPLE: ItemId[] = [
@@ -541,7 +542,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     icon: Sprite.item('duskstone'),
     prize: ['duskstone'],
     level: LEVEL.L5,
-    active: true,
+    active: false,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const pkmn = Pkmn.get(capturedPokemon)!
@@ -605,6 +606,27 @@ export const QUEST_GEM: Record<string, ResearchQuest> = {
   GEM_STONE: catchTypeForGem('Rock', 'rockgem'),
   GEM_TOXIC: catchTypeForGem('Poison', 'poisongem'),
   GEM_ZAP: catchTypeForGem('Electric', 'electricgem'),
+}
+
+function megaQuest(species: BadgeId[], item: ItemId): ResearchQuest {
+  const label = species.map(s => Pkmn.get(s)!.species).join(', ')
+  return {
+    title: `Catch 12 ${label}`,
+    steps: 12,
+    icon: Sprite.item(item),
+    prize: [item],
+    level: LEVEL.L6,
+    active: true,
+    completedStep: ({capturedPokemon}) => {
+      if (!capturedPokemon) return false
+      const simple = new Badge(capturedPokemon).toSimple()
+      return species.includes(simple)
+    }
+  }
+}
+
+export const QUEST_MEGAS: Record<string, ResearchQuest> = {
+  GENGARITE: megaQuest([P.Gastly, P.Haunter, P.Gengar], 'gengarite')
 }
 
 export const ACTIVE_RESEARCH = {
