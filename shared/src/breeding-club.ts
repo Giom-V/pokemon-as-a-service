@@ -12,6 +12,7 @@ import * as P from './type-pokemon'
  */
 export const babyProduced: BadgeId[] = [
   P.Finneon,
+  P.Frillish,
 ]
 
 /**
@@ -21,6 +22,8 @@ export const babyProduced: BadgeId[] = [
 export const parents: BadgeId[] = [
   Pokemon(P.Finneon, {var: 1}),
   Pokemon(P.Finneon, {var: 2}),
+  Pokemon(P.Jellicent, {var: 1}),
+  Pokemon(P.Jellicent, {var: 2}),
 ]
 
 export const history: BadgeId[] = [
