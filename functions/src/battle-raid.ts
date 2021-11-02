@@ -26,7 +26,6 @@ import { timeOfDay } from './location.utils';
 import { StatusMap } from './battle/status';
 
 import * as A from './adventure-log'
-import { SupportMoves } from '../../shared/src/type-move-meta';
 import { BATTLE_TIERS } from '../../shared/src/battle-tiers';
 import { Requirements } from '../../shared/src/legendary-quests';
 import { forEveryUser } from './admin';
@@ -137,7 +136,9 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
     userJoinedDate: userJoin,
     berryGrown: hostData.berryGrown!,
     totalTrades: hostData.trainersTraded! + hostData.gtsTraded!,
-    pokedex: hostData.pokedex!
+    pokedex: hostData.pokedex!,
+    eggsLaid: hostData.eggsLaid,
+    moveTutors: hostData.moveTutors as number
   }
   if (raidBattleSettings[rating].eligible && !raidBattleSettings[rating].eligible!(questArgs)) {
     throw new functions.https.HttpsError('failed-precondition',
@@ -374,7 +375,9 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
       userJoinedDate: userJoin,
       berryGrown: hostData.berryGrown!,
       totalTrades: hostData.trainersTraded! + hostData.gtsTraded!,
-      pokedex: hostData.pokedex!
+      pokedex: hostData.pokedex!,
+      eggsLaid: hostData.eggsLaid,
+      moveTutors: hostData.moveTutors as number,
     }
 
     const newboss = (() => {
@@ -517,7 +520,9 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
       userJoinedDate: userJoin,
       berryGrown: user.berryGrown!,
       totalTrades: user.gtsTraded! + user.trainersTraded!,
-      pokedex: user.pokedex!
+      pokedex: user.pokedex!,
+      eggsLaid: user.eggsLaid,
+      moveTutors: user.moveTutors,
     }
     let conditionalErr = ''
     const {hints} = conditionalBosses[raid.boss]
