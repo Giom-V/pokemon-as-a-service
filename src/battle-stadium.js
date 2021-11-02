@@ -140,7 +140,9 @@ class BattleStadium extends PolymerElement {
           <paper-radio-button name="Emerald Cup">Emerald Cup</paper-radio-button>
           <paper-radio-button name="Platinum Cup">Platinum Cup</paper-radio-button>
           <paper-radio-button name="Plasma Cup">Plasma Cup</paper-radio-button>
+          <paper-radio-button name="Kalos Cup">Kalos Cup</paper-radio-button>
           <paper-radio-button name="Tiny Cup">Tiny Cup</paper-radio-button>
+          <paper-radio-button name="Beginners Cup">Beginners Cup</paper-radio-button>
         </paper-radio-group>
 
         <pokemon-dialog id="pokemon2"></pokemon-dialog>
@@ -149,6 +151,15 @@ class BattleStadium extends PolymerElement {
         <item-picker id="bag"></item-picker>
         <p>
           For this tier, select {{selectedTier.rules.slots}} Pokémon.
+          <template is="dom-if" if="{{selectedTier.rules.mega}}">
+            Mega evolutions are allowed.
+          </template>
+          <template is="dom-if" if="!{{selectedTier.rules.mega}}">
+            Mega evolutions are not allowed.
+          </template>
+          <!--<template is="dom-if" if="{{selectedTier.rules.maxWins}} > 0">
+            Only for those with up to {{selectedTier.rules.maxWins}} wins.
+          </template>-->
         </p>
         <paper-toggle-button id="toggle-practice">Practice (No time limit)</paper-toggle-button><br>
         <paper-button raised id="start-battle">Battle</paper-button>

@@ -10,10 +10,10 @@ export type Tier =
   'Emerald Cup' |
   'Platinum Cup' |
   'Plasma Cup' |
-  // 'Kalos Cup' |
-  'Tiny Cup'
+  'Kalos Cup' |
+  'Tiny Cup' |
   // 'Sky Cup' |
-  // 'Beginners Cup'
+  'Beginners Cup'
 
 function fromDatabase(tier: Tier): BadgeId[] {
   return [
@@ -51,6 +51,10 @@ export interface Rules {
    * Whether Mega Evolutions are allowed in this format.
    */
   mega: boolean
+  /**
+   * Max number of allowed wins, or 0 for no limit.
+   */
+  maxWins: number
 }
 
 /**
@@ -394,6 +398,7 @@ const Traditional: BattleTier = {
     slots: 1,
     fieldSize: 1,
     mega: false,
+    maxWins: 0,
   },
   prizes: TraditionalPrizeList
 }
@@ -405,6 +410,7 @@ const RedCup: BattleTier = {
     fieldSize: 1,
     slots: 1,
     mega: false,
+    maxWins: 0,
   },
   prizes: RedCupPrizeList
 }
@@ -416,6 +422,7 @@ const EmeraldCup: BattleTier = {
     fieldSize: 2,
     slots: 2,
     mega: false,
+    maxWins: 0,
   },
   keyItemPrizes: [{
     label: 'redorb',
@@ -434,6 +441,7 @@ const PlatinumCup: BattleTier = {
     fieldSize: 2,
     slots: 2,
     mega: false,
+    maxWins: 0,
   },
   prizes: PlatinumCupPrizeList,
 }
@@ -445,8 +453,22 @@ const PlasmaCup: BattleTier = {
     fieldSize: 3,
     slots: 3,
     mega: false,
+    maxWins: 0,
   },
   prizes: PlasmaCupPrizeList,
+}
+
+const KalosCup: BattleTier = {
+  label: 'Kalos Cup',
+  eligible: fromDatabase('Kalos Cup'),
+  rules: {
+    fieldSize: 2,
+    slots: 2,
+    mega: true,
+    maxWins: 0,
+  },
+  // TODO: Update
+  prizes: TraditionalPrizeList,
 }
 
 const TinyCup: BattleTier = {
@@ -456,6 +478,19 @@ const TinyCup: BattleTier = {
     fieldSize: 1,
     slots: 1,
     mega: false,
+    maxWins: 0,
+  },
+  prizes: TinyCupPrizeList,
+}
+
+const BeginnersCup: BattleTier = {
+  label: 'Beginners Cup',
+  eligible: fromDatabase('Traditional'),
+  rules: {
+    fieldSize: 1,
+    slots: 1,
+    mega: false,
+    maxWins: 151,
   },
   prizes: TinyCupPrizeList,
 }
@@ -466,6 +501,7 @@ export const BATTLE_TIERS: Record<Tier, BattleTier> = {
   'Emerald Cup': EmeraldCup,
   'Platinum Cup': PlatinumCup,
   'Plasma Cup': PlasmaCup,
+  'Kalos Cup': KalosCup,
   'Tiny Cup': TinyCup,
-  // 'Kalos Cup': Traditional,
+  'Beginners Cup': BeginnersCup,
 }
