@@ -114,19 +114,20 @@ export const TRS_RB: ItemId[] = [
   'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
   'tr-Thunder Wave', 'tr-Metronome', 'tr-Agility', 'tr-Mimic',
   'tr-Poison Powder', 'tr-Haze', 'tr-Leech Seed', 'tr-Endure', 'tr-Substitute',
+  'tr-Flash',
 ]
 
 export const TRS_GS: ItemId[] = [
   'tr-Protect', 'tr-Swagger', 'tr-Defense Curl', 'tr-Hypnosis',
   'tr-Confuse Ray', 'tr-Reflect', 'tr-Light Screen', 'tr-Belly Drum',
-  'tr-Cotton Spore', 'tr-Attract',
+  'tr-Cotton Spore', 'tr-Attract', 'tr-Sweet Scent',
 ]
 
 export const TRS_RSE: ItemId[] = [
   'tr-Iron Defense', 'tr-Flatter', 'tr-Bulk Up', 'tr-Calm Mind',
   'tr-Dragon Dance', 'tr-Grass Whistle', 'tr-Charm', 'tr-Feather Dance',
   'tr-Knock Off', 'tr-Fake Tears', 'tr-Tickle', 'tr-Mud Sport',
-  'tr-Endeavor', 'tr-Fake Out',
+  'tr-Endeavor', 'tr-Fake Out', 'tr-Taunt',
 ]
 
 export const TRS_DPPt: ItemId[] = [
