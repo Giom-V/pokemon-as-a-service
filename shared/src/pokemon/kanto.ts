@@ -95,7 +95,7 @@ export const kantoBuilder = {
     "eggBase": "potw-001",
     "eggGroup": ["Monster", "Grass"],
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-004": ensurePkmnBuilder({
     "move": ["Ember"],
@@ -193,7 +193,7 @@ export const kantoBuilder = {
     "defense": 78,
     "type1": "Fire",
     "species": "Charizard",
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'/*, 'Sky Cup' */],
     release: 'ultraball',
   }),
   "potw-007": ensurePkmnBuilder({
@@ -290,7 +290,7 @@ export const kantoBuilder = {
       ['Water Pledge', 'Outrage', 'Mist'],
     ],
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-010": ensurePkmnBuilder({
     "move": ["Bug Bite"],
@@ -370,7 +370,7 @@ export const kantoBuilder = {
       ['Signal Beam', 'Energy Ball', 'Quiver Dance'],
     ],
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'/*, 'Sky Cup' */],
   }),
   "potw-013": ensurePkmnBuilder({
     "pokedex": "Often found in forests, eating leaves. It has a sharp venomous stinger on its head.",
@@ -452,7 +452,7 @@ export const kantoBuilder = {
       ['Outrage', 'Focus Energy'],
     ],
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-016": ensurePkmnBuilder({
     "hp": 40,
@@ -512,6 +512,7 @@ export const kantoBuilder = {
     "levelTo": "potw-018",
     "species": "Pidgeotto",
     release: 'greatball',
+    tiers: [/*, 'Sky Cup' */],
     "pokedex": "Very protective of its sprawling territorial area, this Pokémon will fiercely peck at any intruder."
   }),
   "potw-018": ensurePkmnBuilder({
@@ -542,7 +543,7 @@ export const kantoBuilder = {
     "spAttack": 70,
     "spDefense": 70,
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'/*, 'Sky Cup' */],
   }),
   "potw-019": ensurePkmnBuilder({
     "speed": 72,
@@ -664,7 +665,7 @@ export const kantoBuilder = {
     "spDefense": 61,
     "hp": 65,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'/*, 'Sky Cup' */],
   }),
   "potw-023": ensurePkmnBuilder({
     "hp": 35,
@@ -721,7 +722,8 @@ export const kantoBuilder = {
     ],
     "speed": 80,
     "eggBase": "potw-023",
-    "eggGroup": ["Field", "Dragon"]
+    "eggGroup": ["Field", "Dragon"],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-025": ensurePkmnBuilder({
     "move": ["Thunderbolt"],
@@ -786,7 +788,7 @@ export const kantoBuilder = {
     ],
     "speed": 110,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'],
   }),
   "potw-027": ensurePkmnBuilder({
     "eggGroup": "Field",
@@ -851,7 +853,7 @@ export const kantoBuilder = {
     "speed": 65,
     "eggBase": "potw-027",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Kalos Cup'],
   }),
   "potw-029": ensurePkmnBuilder({
     "pokedex": "Although small, its venomous barbs render this Pokémon dangerous. The female has smaller horns.",
@@ -942,7 +944,7 @@ export const kantoBuilder = {
     "spDefense": 85,
     "hp": 90,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-032": ensurePkmnBuilder({
     "eggGroup": ["Monster", "Field"],
@@ -1033,7 +1035,7 @@ export const kantoBuilder = {
     "type1": "Poison",
     "species": "Nidoking",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
     "pokedex": "It uses its powerful tail in battle to smash, constrict, then break the prey's bones."
   }),
   "potw-035": ensurePkmnBuilder({
@@ -1234,7 +1236,7 @@ export const kantoBuilder = {
     "speed": 45,
     "eggBase": "potw-174",
     "eggGroup": "Fairy",
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Kalos Cup'],
   }),
   "potw-041": ensurePkmnBuilder({
     "move": ["Poison Fang", "Wing Attack"],
@@ -1265,7 +1267,7 @@ export const kantoBuilder = {
     "eggBase": "potw-041",
     "eggGroup": "Flying",
     "type2": "Flying",
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'/*, 'Sky Cup' */],
   }),
   "potw-042": ensurePkmnBuilder({
     "eggBase": "potw-041",
@@ -1296,7 +1298,7 @@ export const kantoBuilder = {
     ],
     "speed": 90,
     levelTo: 'potw-169',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup'/*, 'Sky Cup' */],
   }),
   "potw-043": ensurePkmnBuilder({
     "move": ["Razor Leaf", "Sludge Bomb"],
@@ -1385,7 +1387,7 @@ export const kantoBuilder = {
       ['Seed Bomb', 'Venoshock', 'Drain Punch', 'Poison Powder'],
     ],
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Kalos Cup'],
   }),
   "potw-046": ensurePkmnBuilder({
     "move": ["Fury Cutter", "Mega Drain"],
@@ -1567,7 +1569,7 @@ export const kantoBuilder = {
     "attack": 100,
     "defense": 50,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-052": ensurePkmnBuilder({
     "type1": "Normal",
@@ -1694,7 +1696,7 @@ export const kantoBuilder = {
     "speed": 85,
     "eggBase": "potw-054",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'],
   }),
   "potw-056": ensurePkmnBuilder({
     "levelAt": 28,
@@ -1909,7 +1911,7 @@ export const kantoBuilder = {
     "speed": 70,
     "eggBase": "potw-060",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-063": ensurePkmnBuilder({
     "species": "Abra",
@@ -2007,7 +2009,7 @@ export const kantoBuilder = {
     "type1": "Psychic",
     "species": "Alakazam",
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'],
   }),
   "potw-066": ensurePkmnBuilder({
     "species": "Machop",
@@ -2102,7 +2104,7 @@ export const kantoBuilder = {
     "speed": 55,
     "eggBase": "potw-066",
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'],
   }),
   "potw-069": ensurePkmnBuilder({
     "type2": "Poison",
@@ -2191,7 +2193,7 @@ export const kantoBuilder = {
     ],
     "speed": 70,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-072": ensurePkmnBuilder({
     "eggBase": "potw-072",
@@ -2254,7 +2256,7 @@ export const kantoBuilder = {
     "spAttack": 80,
     "spDefense": 120,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'],
   }),
   "potw-074": ensurePkmnBuilder({
     "type1": "Rock",
@@ -2357,7 +2359,7 @@ export const kantoBuilder = {
     "defense": 130,
     "type1": "Rock",
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Emerald Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Emerald Cup', 'Kalos Cup'],
   }),
   "potw-077": ensurePkmnBuilder({
     "defense": 55,
@@ -2485,7 +2487,7 @@ export const kantoBuilder = {
     "hp": 95,
     "attack": 75,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-081": ensurePkmnBuilder({
     "levelAt": 30,
@@ -2577,7 +2579,7 @@ export const kantoBuilder = {
       ['Throat Chop', 'Feather Dance'],
     ],
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-084": ensurePkmnBuilder({
     "move": ["Tri Attack", "Drill Peck"],
@@ -2638,7 +2640,7 @@ export const kantoBuilder = {
     "hp": 60,
     "attack": 110,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Kalos Cup'],
   }),
   "potw-086": ensurePkmnBuilder({
     "eggGroup": ["Water 1", "Field"],
@@ -2823,7 +2825,7 @@ export const kantoBuilder = {
     "attack": 95,
     "defense": 180,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-092": ensurePkmnBuilder({
     "move": ["Lick", "Acid"],
@@ -2888,6 +2890,7 @@ export const kantoBuilder = {
     "speed": 95,
     "eggBase": "potw-092",
     levelTo: 'potw-094',
+    tiers: [/*, 'Sky Cup' */],
     release: 'greatball',
   }),
   "potw-094": ensurePkmnBuilder({
@@ -2921,7 +2924,7 @@ export const kantoBuilder = {
     "eggBase": "potw-092",
     "eggGroup": "Amorphous",
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Kalos Cup'],
     mega: {
       attack: 65, defense: 80, spAttack: 170, spDefense: 95, speed: 130,
       move: ['Shadow Ball', 'Sludge Bomb'],
@@ -3138,7 +3141,7 @@ export const kantoBuilder = {
       ['Shock Wave', 'Self-Destruct', 'Screech'],
       ['Signal Beam', 'Magnet Rise'],
     ],
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Kalos Cup'],
   }),
   "potw-102": ensurePkmnBuilder({
     "eggGroup": "Grass",
@@ -3202,7 +3205,7 @@ export const kantoBuilder = {
     "defense": 85,
     "type1": "Grass",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-104": ensurePkmnBuilder({
     "speed": 35,
@@ -3267,7 +3270,7 @@ export const kantoBuilder = {
     "defense": 110,
     "type1": "Ground",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-106": ensurePkmnBuilder({
     "pokedex": "When in a hurry, its legs lengthen progressively. It runs smoothly with extra long, loping strides.",
@@ -3382,7 +3385,7 @@ export const kantoBuilder = {
     ],
     "spDefense": 45,
     "spAttack": 60,
-    tiers: ['Tiny Cup'],
+    tiers: ['Tiny Cup'/*, 'Sky Cup' */],
   }),
   "potw-110": ensurePkmnBuilder({
     "spAttack": 85,
@@ -3410,7 +3413,7 @@ export const kantoBuilder = {
     "speed": 60,
     "eggBase": "potw-109",
     "eggGroup": "Amorphous",
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'/*, 'Sky Cup' */],
   }),
   "potw-111": ensurePkmnBuilder({
     "attack": 85,
@@ -3574,7 +3577,7 @@ export const kantoBuilder = {
     "eggBase": "potw-115",
     "eggGroup": "Monster",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-116": ensurePkmnBuilder({
     "eggGroup": ["Water 1", "Dragon"],
@@ -3692,7 +3695,7 @@ export const kantoBuilder = {
     ],
     "speed": 68,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'],
   }),
   "potw-120": ensurePkmnBuilder({
     "move": ["Water Pulse"],
@@ -3753,7 +3756,7 @@ export const kantoBuilder = {
     "type1": "Water",
     "species": "Starmie",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Kalos Cup'],
   }),
   "potw-122": ensurePkmnBuilder({
     "species": "Mr. Mime",
@@ -3781,7 +3784,7 @@ export const kantoBuilder = {
       ['Signal Beam', 'Magic Room'],
     ],
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Kalos Cup'],
   }),
   "potw-123": ensurePkmnBuilder({
     "hp": 70,
@@ -3811,7 +3814,7 @@ export const kantoBuilder = {
     "spAttack": 55,
     "spDefense": 80,
     release: 'ultraball', levelTo: 'potw-212',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup'/*, 'Sky Cup' */],
   }),
   "potw-124": ensurePkmnBuilder({
     "spAttack": 115,
@@ -3843,7 +3846,7 @@ export const kantoBuilder = {
     "eggGroup": "Human-Like",
     "type2": "Psychic",
     release: 'ultraball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-125": ensurePkmnBuilder({
     "species": "Electabuzz",
@@ -3927,7 +3930,7 @@ export const kantoBuilder = {
     "speed": 85,
     "eggBase": "potw-127",
     "eggGroup": "Bug",
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Kalos Cup'],
   }),
   "potw-128": ensurePkmnBuilder({
     "move": ["Take Down"],
@@ -3956,7 +3959,7 @@ export const kantoBuilder = {
     "speed": 110,
     "eggBase": "potw-128",
     "eggGroup": "Field",
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-129": ensurePkmnBuilder({
     "type1": "Water",
@@ -4012,7 +4015,7 @@ export const kantoBuilder = {
     "type1": "Water",
     "species": "Gyarados",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'/*, 'Sky Cup' */],
     "pokedex": "Rarely seen in the wild. Huge and vicious, it is capable of destroying entire cities in a rage."
   }),
   "potw-131": ensurePkmnBuilder({
@@ -4063,7 +4066,7 @@ export const kantoBuilder = {
     ],
     "spAttack": 48,
     "spDefense": 48,
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'],
   }),
   "potw-133": ensurePkmnBuilder({
     "move": ["Return"],
@@ -4124,7 +4127,7 @@ export const kantoBuilder = {
     "eggBase": "potw-133",
     "eggGroup": "Field",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Kalos Cup'],
   }),
   "potw-135": ensurePkmnBuilder({
     "eggBase": "potw-133",
@@ -4154,7 +4157,7 @@ export const kantoBuilder = {
     ],
     "speed": 130,
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Kalos Cup'],
   }),
   "potw-136": ensurePkmnBuilder({
     "pokedex": "When storing thermal energy in its body, its temperature could soar to over 1600 degrees.",
@@ -4184,7 +4187,7 @@ export const kantoBuilder = {
     "type1": "Fire",
     "species": "Flareon",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Kalos Cup'],
   }),
   "potw-137": ensurePkmnBuilder({
     "species": "Porygon",
@@ -4377,7 +4380,7 @@ export const kantoBuilder = {
     "defense": 65,
     "type1": "Rock",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'/*, 'Sky Cup' */],
   }),
   "potw-143": ensurePkmnBuilder({
     "move": ["Body Slam"],
@@ -4411,7 +4414,7 @@ export const kantoBuilder = {
     "eggBase": "potw-143",
     "eggGroup": "Monster",
     release: 'greatball',
-    tiers: ['Traditional', 'Red Cup', 'Platinum Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Platinum Cup', 'Kalos Cup'],
   }),
   "potw-144": ensurePkmnBuilder({
     "hp": 90, release: 'ultraball',
@@ -4439,7 +4442,7 @@ export const kantoBuilder = {
       ['Ancient Power', 'Water Pulse'],
       ['Air Cutter', 'Signal Beam', 'Hail']
     ],
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'/*, 'Sky Cup' */],
   }),
   "potw-145": ensurePkmnBuilder({
     "hp": 90, release: 'ultraball',
@@ -4467,7 +4470,7 @@ export const kantoBuilder = {
       ['Ancient Power', 'Heat Wave'],
       ['Air Cutter', 'Ominous Wind', 'Rain Dance'],
     ],
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'/*, 'Sky Cup' */],
   }),
   "potw-146": ensurePkmnBuilder({
     "species": "Moltres", release: 'ultraball',
@@ -4495,7 +4498,7 @@ export const kantoBuilder = {
       ['Ancient Power', 'Solar Beam'],
       ['Air Cutter', 'Solar Beam', 'Sunny Day'],
     ],
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'/*, 'Sky Cup' */],
   }),
   "potw-147": ensurePkmnBuilder({
     "spAttack": 50, release: 'greatball',
@@ -4594,7 +4597,7 @@ export const kantoBuilder = {
       ['Ice Beam'], // var2
       ['Dragon Rush', 'Iron Head', 'Rain Dance'],
     ],
-    tiers: ['Traditional', 'Red Cup'],
+    tiers: ['Traditional', 'Red Cup', 'Kalos Cup'/*, 'Sky Cup' */],
   }),
   "potw-150": ensurePkmnBuilder({
     "species": "Mewtwo", release: 'ultraball',

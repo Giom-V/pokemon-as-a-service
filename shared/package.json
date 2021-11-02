@@ -1,11 +1,14 @@
 {
-  "name": "pokemon-of-the-week",
+  "name": "potw-shared",
   "description": "Shared files",
   "main": "lib/index.js",
   "engines": {
     "node": ">=12.22.0"
   },
-  "dependencies": {},
+  "version": "5.0.0",
+  "dependencies": {
+    "suncalc": "^1.8.0"
+  },
   "private": true,
   "devDependencies": {
     "@ava/typescript": "^1.1.1",

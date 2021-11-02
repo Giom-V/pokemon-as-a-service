@@ -5,6 +5,7 @@ import { ItemId } from './items-list'
 import { Badge, Pokemon } from './badge2'
 import * as Q from './quests'
 import { BadgeId, PokemonForm } from './pokemon/types'
+import * as SunCalc from 'suncalc'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: BadgeId[] = [
@@ -170,75 +171,102 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Pokemon(P.Treecko, {var: 3}),
+    species: Pokemon(P.Turtwig, {var: 3}),
   }, {
-    species: Pokemon(P.Torchic, {var: 3})
+    species: Pokemon(P.Chimchar, {var: 3})
   }, {
-    species: Pokemon(P.Mudkip, {var: 3})
+    species: Pokemon(P.Piplup, {var: 3})
   }, {
-    species: Pokemon(P.Misdreavus, {var: 2})
+    species: Pokemon(P.Shinx, {var: 3})
   }, {
-    species: Pokemon(P.Murkrow, {var: 2})
+    species: Pokemon(P.Bidoof, {var: 3})
   }, {
-    species: Pokemon(P.Cranidos, {var: 3})
+    species: Pokemon(P.Cranidos, {var: 1})
   }, {
-    species: Pokemon(P.Shieldon, {var: 3})
+    species: Pokemon(P.Shieldon, {var: 1})
   }],
   /* 2-Star */
   [{
-    species: Pokemon(P.Grovyle, {var: 3})
+    species: Pokemon(P.Grotle, {var: 3})
   }, {
-    species: Pokemon(P.Combusken, {var: 3})
+    species: Pokemon(P.Monferno, {var: 3})
   }, {
-    species: Pokemon(P.Marshtomp, {var: 3})
+    species: Pokemon(P.Prinplup, {var: 3})
   }, {
-    species: Pokemon(P.Cranidos, {var: 3})
+    species: Pokemon(P.Cranidos, {var: 1})
   }, {
-    species: Pokemon(P.Shieldon, {var: 3})
+    species: Pokemon(P.Shieldon, {var: 1})
   }, {
-    species: Pokemon(P.Spinda, {var: 2, form: 'a'})
+    species: Pokemon(P.Spinda, {var: 2, form: 'b'})
   }, {
-    species: Pokemon(P.Murkrow, {var: 2})
+    species: Pokemon(P.Luxio, {var: 3})
   }, {
-    species: Pokemon(P.Misdreavus, {var: 2})
+    species: Pokemon(P.Bibarel, {var: 3})
   }],
   /* 3-Star */
   [{
-    species: Pokemon(P.Sceptile, {var: 3})
+    species: Pokemon(P.Torterra, {var: 3})
   }, {
-    species: Pokemon(P.Blaziken, {var: 3})
+    species: Pokemon(P.Infernape, {var: 3})
   }, {
-    species: Pokemon(P.Swampert, {var: 3})
+    species: Pokemon(P.Empoleon, {var: 3})
   }, {
-    species: Pokemon(P.Rampardos, {var: 3})
+    species: Pokemon(P.Rampardos, {var: 1})
   }, {
-    species: Pokemon(P.Bastiodon, {var: 3})
+    species: Pokemon(P.Bastiodon, {var: 1})
   }, {
-    species: Pokemon(P.Spinda, {var: 2, form: 'a'})
+    species: Pokemon(P.Spinda, {var: 2, form: 'b'})
   }],
   /* 4-Star */
   [{
-    species: Pokemon(P.Gengar, {var: 3})
+    species: Pokemon(P.Lucario, {var: 3})
   }, {
-    species: Pokemon(P.Spiritomb, {var: 3}),
-    condition: captureSpiritomb,
+    species: Pokemon(P.Gabite, {var: 3}),
   }, {
-    species: Pokemon(P.Dusclops, {var: 3})
+    species: Pokemon(P.Gardevoir, {var: 3})
   }, {
-    species: Pokemon(P.Cofagrigus, {var: 2})
+    species: Pokemon(P.Gallade, {var: 3})
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Jellicent, {var: 2})
+    species: Pokemon(P.Unfezant, {var: 3}),
+    condition: {
+      hints: [{
+        completed: () => { return new Date().getDate() > 17 },
+        msg: 'The pheasant is still flying.',
+      }]
+    },
   }, {
-    species: Pokemon(P.Chandelure, {var: 2})
+    species: Pokemon(P.Dialga, {var: 1}),
+    condition: {
+      hints: [{
+        completed: L.requirePokemon(P.Dialga),
+        msg: 'You must prove your brilliance.',
+      }]
+    },
   }, {
-    species: Pokemon(P.Golurk, {var: 1})
+    species: Pokemon(P.Palkia, {var: 1}),
+    condition: {
+      hints: [{
+        completed: L.requirePokemon(P.Palkia),
+        msg: 'You must prove your shining-ness.',
+      }]
+    },
   }, {
-    species: Pokemon(P.Dusknoir, {var: 3})
+    species: Pokemon(P.Garchomp, {var: 3})
   }, {
-    species: Pokemon(P.Spiritomb, {var: 3}),
-    condition: captureSpiritomb,
+    species: Pokemon(P.Abomasnow, {var: 3}),
+  }, {
+    species: Pokemon(P.Cresselia, {var: 1}),
+    condition: {
+      hints: [{
+        completed: () => {
+          const phase = SunCalc.getMoonIllumination(new Date())
+          return phase >= 0.225 && phase <= 0.325 // Quarter-moon
+        },
+        msg: 'The moon is not in the right spot.'
+      }]
+    }
   }],
   /* 6-Star */
   [{
