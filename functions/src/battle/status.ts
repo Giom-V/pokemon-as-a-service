@@ -113,15 +113,13 @@ export const StatusMap: IStatusMap = {
     name: 'Confusion',
     turnsActive: 0,
     onTurnStart: (status, target, move) => {
+      const ratio = getCondition(target, 'Raid') ? 64 : 16
        if (status.turnsActive >= 4 || Math.random() < 0.25) {
-        const index = target.conditions?.findIndex(condition => condition.name === 'Confusion')
-        if (index) {
-          target.conditions?.splice(index, 1)
-          return new Log().add(`${target.species} snapped out of confusion`)
-        }
+        removeCondition(target, 'Confusion')
+        return new Log().add(`${target.species} snapped out of confusion`)
       }
       if (Math.random() < 0.33) {
-        const log = logDamage(target, target.totalHp / 16, true)
+        const log = logDamage(target, target.totalHp / ratio, true)
         move.failed = true
         log.add(`${target.species} hurt itself in its confusion`)
         return log

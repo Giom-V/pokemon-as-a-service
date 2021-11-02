@@ -919,12 +919,14 @@ export const Inventory: Inventory = {
   stickybarb: {
     name: 'Sticky barb',
     onTurnEnd: (caster) => {
-      return logDamage(caster, caster.totalHp / 8, true)
+      const ratio = getCondition(caster, 'Raid') ? 64 : 8
+      return logDamage(caster, caster.totalHp / ratio, true)
     },
     onTargetMove: (caster, target, move) => {
+      const ratio = getCondition(caster, 'Raid') ? 64 : 8
       const log = new Log()
       if (move.contact) {
-        log.push(logDamage(caster, caster.totalHp / 8, true))
+        log.push(logDamage(caster, caster.totalHp / ratio, true))
       }
       if (!caster.heldItem) {
         caster.heldItem = target.heldItem

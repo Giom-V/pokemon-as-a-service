@@ -1177,6 +1177,7 @@ export const Movepool: Movepool = {
           inp.move.failed = true
           return new Log().add('It has no effect...')
       }
+      inp.move.type = 'Status'
       return new Log()
     },
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'spAttack', -2)
@@ -2526,6 +2527,12 @@ export const Movepool: Movepool = {
     attackKey: 'attack', defenseKey: 'defense',
     power: 0, criticalHit: 0, accuracy: 1,
     flavor: `The user creates a burst of light, dropping the target's accuracy.`,
+    onBeforeMove: ({target, move}) => {
+      if (getCondition(target, 'Raid')) {
+        move.failed = true
+      }
+      return new Log()
+    },
     onAfterMove: (inp) => BUFF_STAT(inp.target, inp, 'accuracy', -1)
   },
   'Flash Cannon': {
@@ -5494,9 +5501,8 @@ export const Movepool: Movepool = {
     flavor: 'The user tills the soil on the battlefield. Attacks raise for all Grass-types.',
     aoe: 'Everyone',
     onBeforeMove: noop,
-    onAfterMove: (inp) => {
-      // TODO Make this apply to all battlers on the field
-      const log = new Log()
+    onAfterMove: (inp) => { 
+      const log = new Log().add(`${inp.caster.species} tilled the field.`)
       if (inp.caster.type1 === 'Grass' || inp.caster.type2 === 'Grass') {
         log.push(BUFF_STAT(inp.caster, inp, 'attack', 1))
         log.push(BUFF_STAT(inp.caster, inp, 'spAttack', 1))
@@ -5546,8 +5552,8 @@ export const Movepool: Movepool = {
     criticalHit: 0,
     power: 0,
     type: 'Psychic',
-    flavor: 'The user covers itself in a mystic veil that protects against status effects.',
-    aoe: 'Self',
+    flavor: 'The user covers itself and friends in a mystic veil that protects against status effects.',
+    aoe: 'All Allies',
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
       const log = new Log()
@@ -6339,6 +6345,9 @@ export const Movepool: Movepool = {
       powerBoost += caster.statBuffs.spDefense * 0.2
       powerBoost += caster.statBuffs.speed * 0.2
       move.power = Math.min(powerBoost, 3)
+      if (move.power <= 0) {
+        return new Log().add('The move ran out of power and fizzled out.')
+      }
       return new Log()
     },
   },
