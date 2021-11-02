@@ -498,14 +498,11 @@ class PokeMart extends PolymerElement {
   moveDeleter(ev) {
     // Only show eligible tutorable Pokemon
     const filter = Object.entries(datastore)
-      .filter(([key, value]) => value.novelMoves !== undefined && value.novelMoves.length >= 4)
-      .map(([key, value]) => key)
-    console.log(filter)
+      .filter(() => true)
     this.$.pokemon.useFilter(filter)
     this.$.pokemon.openDialog()
     this.$.pokemon.onConfirm = ([selection]) => {
       const pkmn = get(selection)
-      const novelMoves = pkmn.novelMoves[3]
       // Show confirmation
       document.getElementById('quest-dialog-head').innerText = 'Confirm Tutoring'
       document.getElementById('quest-dialog-details').innerHTML = `
