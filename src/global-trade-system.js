@@ -243,6 +243,8 @@ class GlobalTradeSystem extends PolymerElement {
         <div id="legacy-filters">
           <input value="{{filters.filterOfferingText::input}}" placeholder="Trades offering..." type="search" list="available-pokemon"/>
           <input value="{{filters.filterSeekingText::input}}" placeholder="Trades seeking..." type="search" list="available-pokemon"/>
+          <input value="{{filters.filterRegex::input}}" placeholder="Trade strings (Regex)" type="search"/>
+          <br>
           <paper-toggle-button checked="{{filters.seekFilterChecked}}">Seeking Pkmn you have</paper-toggle-button>
           <paper-toggle-button checked="{{filters.dupeFilterChecked}}">Seeking Pkmn you have many of</paper-toggle-button>
           <paper-toggle-button checked="{{filters.offerFilterChecked}}">Offering Pkmn you don't have</paper-toggle-button>
@@ -264,9 +266,9 @@ class GlobalTradeSystem extends PolymerElement {
           <template is="dom-if" if="[[!gtsData.length]]">
             <span id="listing-loading" class="loading">Press button to load...</span>
           </template>
-          <iron-list items="[[filteredEntries]]" grid scroll-target="[[scrollTarget]]" scroll-offset="[[scrollOffset]]">
+          <iron-list items="[[filteredEntries]]" grid>
               <template>
-                <trade-card entry="[[item]]" current-badges="[[currentBadges]]"></trade-card>
+                <trade-card entry="[[item]]" current-badges="[[currentBadges]]" items="[[items]]"></trade-card>
               </template>
           </iron-list>
         </div>
@@ -278,7 +280,7 @@ class GlobalTradeSystem extends PolymerElement {
           </template>
           <iron-list items="[[filteredEntries2]]" grid>
               <template>
-                <trade-card entry="[[item]]" current-badges="[[currentBadges]]"></trade-card>
+                <trade-card entry="[[item]]" current-badges="[[currentBadges]]" items="[[items]]"></trade-card>
               </template>
           </iron-list>
         </div>
@@ -325,6 +327,7 @@ class GlobalTradeSystem extends PolymerElement {
           'gtsData.length',
           'filters.filterOfferingText',
           'filters.filterSeekingText',
+          'filters.filterRegex',
           'filters.seekFilterChecked',
           'filters.dupeFilterChecked',
           'filters.offerFilterChecked',
@@ -343,6 +346,7 @@ class GlobalTradeSystem extends PolymerElement {
         value : {
           filterOfferingText: "",
           filterSeekingText: "",
+          filterRegex: "",
           hideTradesOfferingList: [],
           hideTradesSeekingList: []
         },
@@ -398,9 +402,9 @@ class GlobalTradeSystem extends PolymerElement {
         (e) => this._openTradeCardDialog(e));
 
     // Calculate scroll offset when elements above listings update DOM
-    this.$['my-listing'].addEventListener('dom-change', () => this._calculateScrollOffset());
-    this.$.bag.addEventListener('dom-change', () => this._calculateScrollOffset());
-    this.$.pokemon.addEventListener('dom-change', () => this._calculateScrollOffset());
+    // this.$['my-listing'].addEventListener('dom-change', () => this._calculateScrollOffset());
+    // this.$.bag.addEventListener('dom-change', () => this._calculateScrollOffset());
+    // this.$.pokemon.addEventListener('dom-change', () => this._calculateScrollOffset());
     this.$['cel-help'].onclick = () => {
       document.querySelector('#cel-dialog').open()
     }
@@ -660,6 +664,16 @@ class GlobalTradeSystem extends PolymerElement {
         .includes(this.filters.filterSeekingText.toLowerCase())) {
       return false;
     }
+    if (this.filters.filterRegex) {
+      // Non-null
+      const filterString = `Offering ${entry.species} Seeking ` +
+        `${entry.lookingFor} Holding ${entry.heldItemLabel} ` +
+        `Seeking ${entry.lookingForItemLabel} from you!`
+      const regex = new RegExp(this.filters.filterRegex)
+      if (!regex.test(filterString)) {
+        return false
+      }
+    }
     if (entry.disabled && this.filters.seekFilterChecked) {
       // Hide Pokémon if you don't have it
       return false;
@@ -689,6 +703,7 @@ class GlobalTradeSystem extends PolymerElement {
     this.filters = {
       filterOfferingText: "",
       filterSeekingText: "",
+      filterRegex: "",
       offerFilterChecked : false,
       seekFilterChecked : false,
       dupeFilterChecked : false,

@@ -74,6 +74,10 @@ class TradeCard extends PolymerElement {
         #noteworthy {
           filter: hue-rotate(320deg);
         }
+
+        #card-header, paper-icon-button {
+          display: none; /* Does not work */
+        }
       </style>
       <div class="card">
         <div id="card-header">
@@ -122,6 +126,9 @@ class TradeCard extends PolymerElement {
       currentBadges: {
         type: Array
       },
+      items: {
+        type: Object
+      },
       entry: {
         type: Object
       },
@@ -147,21 +154,35 @@ class TradeCard extends PolymerElement {
     }));
   }
 
-  // Show how trade entry relates to your current party
+  /**
+   * Show how trade entry relates to your current party and bag.
+   */
   _openPokedexDialog() {
     const speciesCount = Badge.match(this.entry.speciesId, this.currentBadges, MATCH_GTS).count;
     const offerCount = Badge.match(this.entry.lookingForId, this.currentBadges, MATCH_GTS).count;
+    let statsString = `You have ${speciesCount.toLocaleString()} ` +
+      `<strong>${this.entry.species}</strong>.<br>` +
+      `You have ${offerCount.toLocaleString()} <strong>${this.entry.lookingFor}</strong>.<br><br>`
+    if (this.entry.heldItem) {
+      const itemOfferCount = this.items[this.entry.heldItem]
+      statsString += `You have ${itemOfferCount.toLocaleString()} <strong>${this.entry.heldItemLabel}</strong>.<br>`
+    }
+    if (this.entry.lookingForItem) {
+      const itemSeekCount = this.items[this.entry.lookingForItem]
+      statsString +=  `You have ${itemSeekCount.toLocaleString()} <strong>${this.entry.lookingForItemLabel}</strong>.`
+    }
     document.getElementById('gts-stats').open();
-    document.getElementById('gts-stats-text').innerHTML =
-        `You have ${speciesCount.toLocaleString()} <strong>${this.entry.species}</strong>.<br>` +
-        `You have ${offerCount.toLocaleString()} <strong>${this.entry.lookingFor}</strong>.`
+    document.getElementById('gts-stats-text').innerHTML = statsString
   }
 
-  // Show how this trade will be useful
+  /**
+   * Show how this trade will be useful.
+   */
   _openEvolutionDialog(){
     document.getElementById('gts-stats').open();
     document.getElementById('gts-stats-text').innerHTML =
-        `This Pokémon will evolve into <b>${this.entry.noteworthy}</b> when you receive it.`;
+        `This Pokémon will evolve into <b>${this.entry.noteworthy}</b> when you` +
+        ` receive it.`;
   }
 
 
