@@ -99,7 +99,6 @@ export function attack(params: AttackParams): Log {
     console.warn('Target undefined', caster, move, prefix)
     return log
   }
-  move.failed = false // Reset if necessary
   // Apply effects before attack occurs
   // Items
   const casterItem = caster.heldItem
@@ -188,9 +187,13 @@ export function attack(params: AttackParams): Log {
 
   const statusLog = new Log()
   const tempStatusLog = new Log();
+  const effectArray: any[] = []
   // This might be verbose
   targetList.forEach(target => {
     if (!target) return
+    // Reset
+    move.failed = false
+    move.accuracy = Movepool[move.name].accuracy
     moveInput.target = target
 
     if (targetItem && !target.heldItemConsumed && !field.magicRoom) {
@@ -222,6 +225,11 @@ export function attack(params: AttackParams): Log {
       // Splice out this target from the targetList
       targetList.splice(targetList.indexOf(target), 1)
     }
+    // We need to store these fields for each target.
+    effectArray.push({
+      accuracy: move.accuracy,
+      failed: move.failed,
+    })
   })
 
 
@@ -251,6 +259,10 @@ export function attack(params: AttackParams): Log {
     })
   } else {
     // Damage-dealing move
+    // Reset fields
+    const effect = effectArray.splice(0, 1)[0]
+    move.accuracy = effect.accuracy
+    move.failed = effect.failed
     const many = targetList.filter(t => t).length > 1
     // Adjust move power based on the number of targets
     move.power /= targetList.length
@@ -259,7 +271,8 @@ export function attack(params: AttackParams): Log {
       if (!target) return // This target is undefined
       moveInput.target = target
       // Check accuracy
-      if (move.accuracy < Math.random()) {
+      const netAccuracy = move.accuracy * statBuff[caster.statBuffs.accuracy] / statBuff[target.statBuffs.evasiveness]
+      if (netAccuracy < Math.random()) {
         if (many) {
           log.add(`The attack missed on ${target.species}!`)
         } else {
@@ -267,7 +280,12 @@ export function attack(params: AttackParams): Log {
         }
         return
       } // Miss. Exit now.
-      const {mult} = log.push(typeMultiplier(target, move.type)) as TypeMultiplier
+      const multLog = typeMultiplier(target, move.type) as TypeMultiplier
+      if (many) {
+        log.add(`The attack struck ${target.species}`)
+      }
+      log.push(multLog)
+      const {mult} = multLog
       if (!mult) return // No effect. Exit now.
 
       // Apply damage
@@ -1181,6 +1199,14 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
         if (item && (!items[item] || items[item!]! <= 0)) {
           throw new functions.https.HttpsError('failed-precondition',
             `You don't have the item ${item}`)
+        }
+      }
+      const maxWins = BATTLE_TIERS[tier].rules.maxWins
+      const userWins = userData.battleStadiumRecord[1]
+      if (maxWins) {
+        if (userWins > maxWins) {
+          throw new functions.https.HttpsError('failed-precondition',
+            `You have ${userWins}, more than the allowed ${maxWins}`)
         }
       }
       // Update transaction
