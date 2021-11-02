@@ -452,6 +452,9 @@ export type ItemId =
   'tr-Imprison' |
   'tr-Confide' |
   'tr-Venom Drench' |
+  'tr-Flash' |
+  'tr-Sweet Scent' |
+  'tr-Taunt' |
   'brokenmicrowave' |
   'brokenfan' |
   'brokenfridge' |

@@ -144,6 +144,10 @@ class DialogLocation extends PolymerElement {
   // Lazy-load
   async prepareDialog() {
     if (this.prepared) return
+    if (!this.query('#user-location-lb')) {
+      console.warn('The dialog is not ready yet!')
+      return
+    }
 
     const about = await firebase.functions().httpsCallable('about_info')()
     this.set('locationFr', about.data.templates.location)

@@ -16,6 +16,7 @@ shared/lib
 shared/**/*.js
 src/shared
 functions/**/*.js
+functions/dist  
 functions/src/shared
 daycare-club.js
 daycareclub/
