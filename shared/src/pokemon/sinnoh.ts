@@ -293,6 +293,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Thunderbolt', 'Amnesia'],
       ['Fury Cutter', 'Swords Dance'],
+      ['Liquidation', 'Bulldoze', 'Yawn']
     ]
   }),
   'potw-400': ensurePkmnBuilder({
@@ -316,6 +317,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Thunderbolt', 'Amnesia'],
       ['Aqua Jet', 'Rototiller', 'Swords Dance'],
+      ['Liquidation', 'Bulldoze', 'Yawn']
     ]
   }),
   'potw-401': ensurePkmnBuilder({
@@ -378,6 +380,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Ice Fang', 'Eerie Impulse'],
       ['Bite', 'Scary Face'],
+      ['Throat Chop', 'Magnet Rise'],
     ],
   }),
   'potw-404': ensurePkmnBuilder({
@@ -399,6 +402,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Ice Fang', 'Eerie Impulse'],
       ['Crunch', 'Scary Face'],
+      ['Throat Chop', 'Magnet Rise'],
     ],
   }),
   'potw-405': ensurePkmnBuilder({
@@ -420,6 +424,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Ice Fang', 'Eerie Impulse'],
       ['Wild Charge', 'Crunch', 'Scary Face'],
+      ['Throat Chop', 'Magnet Rise'],
     ],
   }),
   'potw-406': ensurePkmnBuilder({
@@ -2584,7 +2589,10 @@ export const sinnohBuilder = {
       'Calm Mind', 'Sunny Day', 'Rain Dance', 'Reflect', 'Light Screen', 
       'Safeguard', 'Trick Room', 'Attract', 'Captivate', 'Substitute', 
       'Magic Room', 'Telekinesis', 'Endure', 'Mist', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Aurora Beam', 'Moonblast', 'Moonlight']
+    ],
   }),
   'potw-489': ensurePkmnBuilder({
     species: 'Phione',
