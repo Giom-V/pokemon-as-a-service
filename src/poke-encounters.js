@@ -114,6 +114,9 @@ class PokeEncounters extends PolymerElement {
         <template is="dom-if" if="[[hasCatchDppt]]">
           <img src="[[hasCatchDppt]]" title="DPPt Catching Charm" />
         </template>
+        <template is="dom-if" if="[[hasRotoEncounter]]">
+          <img src="[[hasRotoEncounter]]" title="Swarms Charm" />
+        </template>
 
         <p>
           You are currently in <b>[[locationsLabel]]</b>.
@@ -123,7 +126,9 @@ class PokeEncounters extends PolymerElement {
             <small>There are some events nearby: <i>[[eventsString]]</i></small> 
           </template>
           <br>
-          <small>There are swarms of {{swarm}} around.</small>
+          <template is="dom-if" if="[[hasRotoEncounter]]">
+            <small>There are swarms of {{swarm}} around.</small>
+          </template>
         </p>
 
         <div id="items-balls">
@@ -173,6 +178,13 @@ class PokeEncounters extends PolymerElement {
         </p>
         <pokemon-datalist id="swarm-pick" filter="common"></pokemon-datalist>
         <paper-button raised on-tap="swarmVote">Cast Vote</paper-button>
+        <template is="dom-if" if="[[!hasRotoEncounter]]">
+          <small>
+            <br><br>
+            To participate in swarms you must first
+            <a href="/quests">unlock them</a>.
+          </small>
+        </template>
       </collapsible-card>
     `;
   }
@@ -231,6 +243,9 @@ class PokeEncounters extends PolymerElement {
     }
     if (hiddenItemsFound.includes(Q.CATCH_CHARM_DPPT)) {
       this.hasCatchDppt = Sprite.item('catchingcharm-dppt')
+    }
+    if (hiddenItemsFound.includes(Q.SWARMS_UNLOCK)) {
+      this.hasRotoEncounter = Sprite.item('rotoencounter')
     }
     this.swarm = Pkmn.get(Swarms[Globe[location].region]).species
   }
