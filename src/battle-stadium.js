@@ -154,12 +154,12 @@ class BattleStadium extends PolymerElement {
           <template is="dom-if" if="{{selectedTier.rules.mega}}">
             Mega evolutions are allowed.
           </template>
-          <template is="dom-if" if="!{{selectedTier.rules.mega}}">
+          <template is="dom-if" if="{{!selectedTier.rules.mega}}">
             Mega evolutions are not allowed.
           </template>
-          <!--<template is="dom-if" if="{{selectedTier.rules.maxWins}} > 0">
+          <template is="dom-if" if="{{showMaxWins}}">
             Only for those with up to {{selectedTier.rules.maxWins}} wins.
-          </template>-->
+          </template>
         </p>
         <paper-toggle-button id="toggle-practice">Practice (No time limit)</paper-toggle-button><br>
         <paper-button raised id="start-battle">Battle</paper-button>
@@ -478,6 +478,7 @@ class BattleStadium extends PolymerElement {
       const tier = this.$['tiers'].selected
       this.elPokemon.useFilter(TIERS[tier].eligible)
       this.set('selectedTier', BATTLE_TIERS[tier])
+      this.showMaxWins = this.selectedTier.rules.maxWins > 0
       this.elPokemon.multiple = this.selectedTier.rules.slots > 1
       this.elBag.multiple = this.selectedTier.rules.slots > 1
     }
