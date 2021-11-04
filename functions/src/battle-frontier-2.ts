@@ -271,8 +271,15 @@ export function attack(params: AttackParams): Log {
       if (!target) return // This target is undefined
       moveInput.target = target
       // Check accuracy
-      const netAccuracy = move.accuracy * statBuff[caster.statBuffs.accuracy] / statBuff[target.statBuffs.evasiveness]
-      if (netAccuracy < Math.random()) {
+      const netAccuracy = move.accuracy * statBuff(caster.statBuffs.accuracy) / statBuff(target.statBuffs.evasiveness)
+      // log.add(`[D] ${move.name} on ${target.species}: ${netAccuracy}`)
+      if (isNaN(netAccuracy)) {
+        throw new functions.https.HttpsError('failed-precondition',
+          'Move accuracy is NaN. This should never happen.')
+      }
+      const hitRoll = Math.random()
+      // log.add(`[D] ${netAccuracy} < ${hitRoll}`)
+      if (netAccuracy < hitRoll) {
         if (many) {
           log.add(`The attack missed on ${target.species}!`)
         } else {
@@ -1052,7 +1059,8 @@ export function execute(
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 
-function renderItemInert(item: ItemId, rules: Rules) {
+function renderItemInert(rules: Rules, item?: ItemId) {
+  if (!item) return false
   const {category} = ITEMS[item]
   if (category === 'megastone' && !rules.mega) {
     return false
@@ -1077,7 +1085,7 @@ async function matchup(
       movepool: data.move.map(move => Movepool[move] || Movepool.Tackle),
       heldItem: Inventory[heldItems[index]],
       heldItemKey: heldItems[index] as ItemId,
-      heldItemConsumed: renderItemInert(heldItems[index] as ItemId, rules),
+      heldItemConsumed: renderItemInert(rules, heldItems[index] as ItemId),
       heldItemTotallyConsumed: false,
       moves: {lastMove: undefined},
       statBuffs: {
