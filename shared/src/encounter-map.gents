@@ -1,5 +1,5 @@
-const {ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15} = require('../../functions/lib/encounter')
-const { Globe } = require('../../functions/lib/shared/locations-list')
+const {ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15} = require('../../functions/lib/functions/src/encounter')
+const { Globe } = require('../../functions/lib/shared/src/locations-list')
 
 const pokemonMap = {}
 

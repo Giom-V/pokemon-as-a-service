@@ -2,7 +2,7 @@
  * @fileoverview Description of this file.
  */
 
-const {Movepool} = require('../../functions/lib/battle/movepool')
+const {Movepool} = require('../../functions/lib/functions/src/battle/movepool')
 
 const moves = Object.entries(Movepool)
 

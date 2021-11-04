@@ -363,7 +363,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Rototiller": { type: 'Steel', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user tills the soil on the battlefield. Attacks raise for all Grass-types." },
    "Sacred Fire": { type: 'Fire', attackKey: 'attack', power: 1.2, accuracy: 0.95, flavor: "The user emits an ancient fire that has never stopped burning. The target might be burned." },
    "Sacred Sword": { type: 'Fighting', attackKey: 'attack', power: 1.1, accuracy: 1, flavor: "The user attacks with a traditional horn strike. Defenses don't matter here." },
-   "Safeguard": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user covers itself in a mystic veil that protects against status effects." },
+   "Safeguard": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user covers itself and friends in a mystic veil that protects against status effects." },
    "Sandstorm": { type: 'Ground', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user conjures strong wings and sand onto the battlefield." },
    "Sand Tomb": { type: 'Ground', attackKey: 'attack', power: 0.55, accuracy: 0.85, flavor: "The user envelops the target into a vortex of sand that traps them." },
    "Scald": { type: 'Water', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user unleashes a burst of piping hot water, which might even burn the target." },

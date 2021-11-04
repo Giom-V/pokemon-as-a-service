@@ -3,8 +3,8 @@
  */
 
 // ---
-const {Movepool} = require('./functions/lib/battle/movepool')
-const pokemon = require('./functions/lib/shared/pokemon')
+const {Movepool} = require('./functions/lib/functions/src/battle/movepool')
+const pokemon = require('./functions/lib/shared/src/pokemon')
 const fetch = require('node-fetch')
 
 function addMove(move) {

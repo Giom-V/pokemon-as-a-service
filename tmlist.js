@@ -1,5 +1,5 @@
 const fs = require('fs')
-const {ITEMS} = require('./functions/lib/shared/items-list')
+const {ITEMS} = require('./functions/lib/shared/src/items-list')
 const fetch = require('node-fetch')
 
 const validItems = Object.entries(ITEMS)

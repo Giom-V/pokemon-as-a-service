@@ -118,7 +118,7 @@ export const ENCOUNTER_MAP =
 "potw-599":[{"pokemon":"potw-599","rarity":2,"method":["Requires Catching Charm","In Thunderstorm weather","Mountain places"],"item":"pokeball"}],
 "potw-602":[{"pokemon":"potw-602","rarity":2,"method":["Requires Catching Charm","In Thunderstorm weather","Mountain places"],"item":"pokeball"}],
 "potw-607":[{"pokemon":"potw-607","rarity":2,"method":["Requires Catching Charm","Urban places","One more condition"],"item":"pokeball"}],
-"potw-001":[{"pokemon":"potw-001","rarity":11,"method":[],"item":"pokeball"},{"pokemon":"potw-001","rarity":1,"method":[],"item":"greatball"}],
+"potw-001":[{"pokemon":"potw-001","rarity":1,"method":[],"item":"greatball"}],
 "potw-004":[{"pokemon":"potw-004","rarity":1,"method":[],"item":"greatball"}],
 "potw-007":[{"pokemon":"potw-007","rarity":1,"method":[],"item":"greatball"}],
 "potw-011":[{"pokemon":"potw-011","rarity":1,"method":[],"item":"greatball"},{"pokemon":"potw-011","rarity":2,"method":[],"item":"competitionball"}],
