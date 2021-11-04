@@ -90,6 +90,25 @@ interface Medal {
   }[]
 }
 
+/**
+ * A function that verifies the user has completed every requirement for a
+ * provided quest.
+ *
+ * @param quest The quest to be checked
+ * @param args The structure of requirements
+ * @returns `true` if passes, or a string-based message to show when failed
+ */
+export function isQuestComplete(quest: LegendaryQuest, args: L.Requirements): boolean | string {
+  const {hints} = quest
+  for (const hint of hints) {
+    const hintCompleted = hint.completed(args)
+    if (!hintCompleted) {
+      return hint.msg
+    }
+  }
+  return true
+}
+
 export const KEY_ITEM_QUESTS: Quest[] = [{
   docId: SQUIRTBOTTLE,
   badge: 'potw-item-squirtbottle',

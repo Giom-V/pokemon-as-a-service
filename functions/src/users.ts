@@ -10,6 +10,9 @@ import { clear, readPokedex } from './adventure-log';
 import * as A from './adventure-log';
 import { salamander } from './salamander';
 import { regions } from './shared/pokedex';
+import { Location } from '../../shared/src/locations-list';
+import { Requirements } from '../../shared/src/legendary-quests';
+import { BadgeId } from '../../shared/src/pokemon/types';
 
 const db = salamander(admin.firestore())
 require("firebase-functions/lib/logger/compat") // Log compat
@@ -267,6 +270,34 @@ interface PokedexSet {
   kalos: Set<number>
   alola: Set<number>
   lost: Set<number>
+}
+
+export function toRequirements(user: Users.Doc, location: Location): Requirements {
+  const {lastPokeball} = user
+  const userJoin = (() => {
+    if (lastPokeball['toMillis']) {
+      return lastPokeball['toMillis']()
+    }
+    console.info(`lastPokeball not a timestamp: ${lastPokeball}`)
+    return lastPokeball
+  })()
+  const questArgs: Requirements = {
+    battleStadiumRecord: user.battleStadiumRecord,
+    currentBadges: user.currentBadges as BadgeId[],
+    hiddenItemsFound: user.hiddenItemsFound,
+    id: '', // Don't need this
+    items: user.items,
+    location,
+    raidRecord: user.raidRecord,
+    researchCompleted: user.researchCompleted!,
+    userJoinedDate: userJoin,
+    berryGrown: user.berryGrown!,
+    totalTrades: user.gtsTraded! + user.trainersTraded!,
+    pokedex: user.pokedex!,
+    eggsLaid: user.eggsLaid,
+    moveTutors: user.moveTutors as number,
+  }
+  return questArgs
 }
 
 export const user_pokedex = functions.https.onCall(async (data, context) => {

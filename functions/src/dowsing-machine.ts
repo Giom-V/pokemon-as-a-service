@@ -68,6 +68,7 @@ exports.dowse = functions.https.onCall(async (data, context) => {
   console.info(`Hidden Id ${hiddenItem} for ${userId}`)
 
   const isLegendaryQuest = Q.LEGENDARY_ITEM_QUESTS.filter(item => item.docId === hiddenItem)
+  const isKeyItemQuest = Q.KEY_ITEM_QUESTS.filter(item => item.docId === hiddenItem)
   if (isLegendaryQuest.length && isLegendaryQuest[0].encounter) {
     // We can short-circuit the lookup
     const dowse: DowsePokemonDoc = {
@@ -81,6 +82,14 @@ exports.dowse = functions.https.onCall(async (data, context) => {
     const dowse: DowseItemDoc = {
       active: true,
       item: isLegendaryQuest[0].item,
+      noShare: false,
+    }
+    return await foundItem(userId, dowse, hiddenItem)
+  } else if (isKeyItemQuest.length && isKeyItemQuest[0].item) {
+    // short-circuit
+    const dowse: DowseItemDoc = {
+      active: true,
+      item: isKeyItemQuest[0].item,
       noShare: false,
     }
     return await foundItem(userId, dowse, hiddenItem)

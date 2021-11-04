@@ -9,7 +9,7 @@ import {Badge} from '../../shared/src/badge2'
 import { DbRaid, Notification, Users } from './db-types';
 import { Location } from '../../shared/src/locations-list'
 import {
-  SHINY_CHARM, POKEDOLL, GLOBAL_QUEST_DATE,
+  SHINY_CHARM, POKEDOLL, GLOBAL_QUEST_DATE, isQuestComplete,
 } from '../../shared/src/quests';
 import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
@@ -29,6 +29,7 @@ import * as A from './adventure-log'
 import { BATTLE_TIERS } from '../../shared/src/battle-tiers';
 import { Requirements } from '../../shared/src/legendary-quests';
 import { forEveryUser } from './admin';
+import { toRequirements } from './users'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -499,41 +500,10 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
 
   if (species !== 'null' && conditionalBosses[raid.boss]) {
     // Check eligibility
-    const {lastPokeball} = user
     const location = await getLocation(raid.location)
-    const userJoin = (() => {
-      if (lastPokeball['toMillis']) {
-        return lastPokeball['toMillis']()
-      }
-      console.info(`lastPokeball not a timestamp: ${lastPokeball}`)
-      return lastPokeball
-    })()
-    const questArgs: Requirements = {
-      battleStadiumRecord: user.battleStadiumRecord,
-      currentBadges: user.currentBadges as BadgeId[],
-      hiddenItemsFound: user.hiddenItemsFound,
-      id: '', // Don't need this
-      items: user.items,
-      location,
-      raidRecord: user.raidRecord,
-      researchCompleted: user.researchCompleted!,
-      userJoinedDate: userJoin,
-      berryGrown: user.berryGrown!,
-      totalTrades: user.gtsTraded! + user.trainersTraded!,
-      pokedex: user.pokedex!,
-      eggsLaid: user.eggsLaid,
-      moveTutors: user.moveTutors,
-    }
-    let conditionalErr = ''
-    const {hints} = conditionalBosses[raid.boss]
-    for (const hint of hints) {
-      const hintCompleted = hint.completed(questArgs) as boolean
-      if (!hintCompleted) {
-        conditionalErr = hint.msg
-        break
-      }
-    }
-    if (conditionalErr) {
+    const questArgs = toRequirements(user, location)
+    let conditionalErr = isQuestComplete(conditionalBosses[raid.boss], questArgs)
+    if (conditionalErr !== true) {
       throw new functions.https.HttpsError('failed-precondition',
         `Not eligible to join this raid: ${conditionalErr}`)
     }

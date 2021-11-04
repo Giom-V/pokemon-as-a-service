@@ -4,7 +4,6 @@ import * as P from './type-pokemon'
 import { ItemId } from './items-list'
 import { Badge, MATCH_REQS, Pokemon } from "./badge2";
 import { get } from "./pokemon";
-import { CATCH_CHARM_BW } from "./quests";
 
 /**
  * [id]: {
@@ -1065,10 +1064,10 @@ export const captureCobalion: LegendaryQuest = {
   }, {
     completed: (r) => r.location.forecast === 'Thunderstorm',
     msg: 'Your adversary will be training in the midst of a storm.'
-  }, {
+  },/* {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
     msg: 'Professor Juniper will not let you challenge the adversary without her approval.'
-  }]
+  }*/]
 }
 
 export const captureTerrakion: LegendaryQuest = {
@@ -1096,10 +1095,10 @@ export const captureTerrakion: LegendaryQuest = {
   }, {
     completed: (r) => r.location.forecast === 'Sandstorm',
     msg: 'Your adversary will be training in the midst of a dust storm.'
-  }, {
+  },/* {
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
     msg: 'Professor Juniper will not let you challenge the adversary without her approval.'
-  }]
+  }*/]
 }
 
 export const captureVirizion: LegendaryQuest = {
@@ -1127,10 +1126,10 @@ export const captureVirizion: LegendaryQuest = {
   }, {
     completed: (r) => r.location.forecast === 'Heat Wave',
     msg: 'Your opponent will be training in the midst of the strong sun.'
-  }, {
+  }, /*{
     completed: (r) => r.hiddenItemsFound.includes(CATCH_CHARM_BW),
     msg: 'Professor Juniper will not let you challenge the adversary without her approval.'
-  }]
+  }*/]
 }
 
 export const captureLandorus: LegendaryQuest = {
