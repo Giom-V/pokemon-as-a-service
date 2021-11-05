@@ -1949,7 +1949,7 @@ const ITEMS_TRS: ItemList = {
     buy: 0, sell: 5,
   }),
   [TX('tr', 'Sweet Scent')]: genTr(87, 'Sweet Scent', {
-    buy: 0, sell: 5,
+    buy: 10, sell: 5,
   }),
   [TX('tr', 'Taunt')]: genTr(88, 'Taunt', {
     buy: 0, sell: 5,
