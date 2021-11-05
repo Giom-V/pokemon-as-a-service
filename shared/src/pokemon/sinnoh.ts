@@ -228,6 +228,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Steel Wing'],
       ['Astonish', 'Feather Dance'],
+      ['Heat Wave', 'Defog'],
     ],
   }),
   'potw-397': ensurePkmnBuilder({
@@ -249,6 +250,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Steel Wing'],
       ['Astonish', 'Feather Dance'],
+      ['Heat Wave', 'Defog'],
     ],
   }),
   'potw-398': ensurePkmnBuilder({
@@ -271,6 +273,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Close Combat'],
       ['Steel Wing', 'Feather Dance'],
+      ['Heat Wave', 'Defog'],
     ],
   }),
   'potw-399': ensurePkmnBuilder({
@@ -337,6 +340,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Uproar'],
       ['Struggle Bug', 'Endeavor'],
+      ['Bide', 'Sing'],
     ]
   }),
   'potw-402': ensurePkmnBuilder({
@@ -358,6 +362,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Fury Cutter', 'Aerial Ace', 'Confide'],
       ['Night Slash', 'Focus Energy'],
+      ['Throat Chop', 'Sing'],
     ]
   }),
   'potw-403': ensurePkmnBuilder({
@@ -582,6 +587,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Electroweb'],
       ['String Shot'],
+      ['Electroweb'],
     ],
   }),
   'potw-412-plant-female': ensurePkmnBuilder({
@@ -600,6 +606,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Electroweb'],
       ['String Shot'],
+      ['Electroweb'],
     ],
   }),
   'potw-412-sandy-female': ensurePkmnBuilder({
@@ -618,6 +625,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Electroweb'],
       ['String Shot'],
+      ['Electroweb'],
     ],
   }),
   'potw-412-trash-female': ensurePkmnBuilder({
@@ -636,6 +644,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Electroweb'],
       ['String Shot'],
+      ['Electroweb'],
     ],
   }),
   'potw-412-male': ensurePkmnBuilder({
@@ -654,6 +663,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Electroweb'],
       ['String Shot'],
+      ['Electroweb'],
     ],
   }),
   'potw-413': ensurePkmnBuilder({
@@ -675,6 +685,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Bug Buzz', 'Psychic', 'Quiver Dance'],
       ['Electroweb', 'Growth'],
+      ['Gunk Shot', 'Sleep Powder'],
     ],
   }),
   'potw-413-plant': ensurePkmnBuilder({
@@ -696,6 +707,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Bug Buzz', 'Psychic', 'Quiver Dance'],
       ['Electroweb', 'Growth'],
+      ['Gunk Shot', 'Sleep Powder'],
     ],
   }),
   'potw-413-sandy': ensurePkmnBuilder({
@@ -717,6 +729,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Bug Buzz', 'Psychic', 'Quiver Dance'],
       ['Shadow Ball', 'Growth'],
+      ['Gunk Shot', 'Sleep Powder'],
     ],
   }),
   'potw-413-trash': ensurePkmnBuilder({
@@ -738,6 +751,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Bug Buzz', 'Psychic', 'Quiver Dance'],
       ['Gunk Shot', 'Growth'],
+      ['Electroweb', 'Sleep Powder'],
     ],
   }),
   'potw-414': ensurePkmnBuilder({
@@ -757,7 +771,8 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Psychic', 'Quiver Dance'],
-      ['Energy Ball', 'Poison Powder']
+      ['Energy Ball', 'Poison Powder'],
+      ['Electroweb', 'Metal Sound'],
     ],
   }),
   'potw-415': ensurePkmnBuilder({
@@ -776,6 +791,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Tailwind'],
       ['Ominous Wind'],
+      ['Air Cutter', 'Tailwind'],
     ],
   }),
   'potw-415-female': ensurePkmnBuilder({
@@ -794,6 +810,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Tailwind'],
       ['Ominous Wind'],
+      ['Air Cutter', 'Tailwind'],
     ],
   }),
   'potw-416': ensurePkmnBuilder({
@@ -803,7 +820,7 @@ export const sinnohBuilder = {
     pokedex: `Its abdomen is a honeycomb for grubs. It raises its grubs on honey collected by COMBEE.`,
     eggBase: 'potw-415', eggGroup: ['Bug'],
     hp: 70, attack: 80, defense: 102, spAttack: 80, spDefense: 102, speed: 40,
-    move: ['Attack Order', 'Air Cutter'],
+    move: ['Attack Order', 'Air Slash'],
     moveTMs: [
       'Hyper Beam', 'Snore', 'Fury Cutter', 'Swift', 'Facade', 
       'Aerial Ace', 'Giga Impact', 'Secret Power', 'String Shot', 'Protect', 
@@ -814,6 +831,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Defense Order', 'Heal Order'],
       ['Power Gem', 'Swagger'],
+      ['Air Cutter', 'Venoshock', 'Tailwind'],
     ]
   }),
   'potw-417': ensurePkmnBuilder({
@@ -834,7 +852,8 @@ export const sinnohBuilder = {
     ],
     novelMoves: [['Mud-Slap', 'Rollout', 'Light Screen'],
       ['Hyper Fang', 'Thunder Wave'],
-      ['Iron Tail', 'Sweet Kiss']
+      ['Iron Tail', 'Sweet Kiss'],
+      ['Seed Bomb', 'Ion Deluge'],
     ],
   }),
   'potw-418': ensurePkmnBuilder({
@@ -903,6 +922,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Rollout', 'Grass Whistle'],
       ['Nature Power', 'Sunny Day'],
+      ['Seed Bomb', 'Rollout', 'Flower Shield']
     ],
   }),
   'potw-421': ensurePkmnBuilder({
@@ -923,6 +943,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Dazzling Gleam', 'Growth'],
       ['Petal Blizzard', 'Weather Ball', 'Sunny Day'],
+      ['Seed Bomb', 'Rollout', 'Flower Shield']
     ],
   }),
   'potw-422': ensurePkmnBuilder({
@@ -944,6 +965,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Icy Wind', 'Mud Sport'],
       ['Body Slam', 'Rain Dance'],
+      ['Earth Power', 'Muddy Water', 'Sludge Wave', 'Acid Armor'],
     ],
   }),
   'potw-423': ensurePkmnBuilder({
@@ -966,7 +988,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Ice Beam', 'Sandstorm'],
       ['Body Slam', 'Rain Dance'],
-      //['Muddy Water', ]
+      ['Earth Power', 'Muddy Water', 'Sludge Wave', 'Acid Armor'],
     ]
   }),
   'potw-424': ensurePkmnBuilder({
@@ -1015,6 +1037,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Hex', 'Thunderbolt', 'Amnesia'],
       ['Psychic', 'Tailwind'],
+      ['Weather Ball', 'Rain Dance'],
     ],
   }),
   'potw-426': ensurePkmnBuilder({
@@ -1037,6 +1060,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Hex', 'Thunderbolt', 'Amnesia'],
       ['Psychic', 'Tailwind'],
+      ['Weather Ball', 'Rain Dance'],
     ],
   }),
   'potw-427': ensurePkmnBuilder({
@@ -1061,6 +1085,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Quick Attack', 'Sky Uppercut', 'Charm'],
       ['Quick Attack', 'Thunder Punch', 'Ice Punch'],
+      ['Ice Punch', 'Sweet Kiss'],
     ],
   }),
   'potw-428': ensurePkmnBuilder({
@@ -1085,6 +1110,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['High Jump Kick', 'Bulk Up'],
       ['Thunder Punch', 'Ice Punch'],
+      ['Ice Punch', 'Power-Up Punch', 'Sweet Kiss'],
     ],
   }),
   'potw-429': ensurePkmnBuilder({
@@ -1155,6 +1181,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Shadow Claw', 'Charm'],
       ['Dig', 'Hone Claws'],
+      ['Throat Chop', 'Confide'],
     ],
   }),
   'potw-432': ensurePkmnBuilder({
@@ -1177,7 +1204,8 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Shadow Claw', 'Charm'],
-      ['Bulldoze', 'Hone Claws']
+      ['Bulldoze', 'Hone Claws'],
+      ['Throat Chop', 'Taunt'],
     ],
   }),
   'potw-433': ensurePkmnBuilder({
@@ -1199,7 +1227,8 @@ export const sinnohBuilder = {
     ],
     novelMoves: [[],
       ['Signal Beam'],
-      ['Uproar', 'Switcheroo']
+      ['Uproar', 'Switcheroo'],
+      ['Signal Beam', 'Heal Bell'],
     ],
   }),
   'potw-434': ensurePkmnBuilder({
@@ -1221,6 +1250,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Iron Tail', 'Screech'],
       ['Dig', 'Hone Claws'],
+      ['Throat Chop', 'Play Rough', 'Venom Drench']
     ],
   }),
   'potw-435': ensurePkmnBuilder({
@@ -1242,6 +1272,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Flamethrower', 'Screech'],
       ['Dig', 'Hone Claws'],
+      ['Throat Chop', 'Play Rough', 'Venom Drench']
     ],
   }),
   'potw-436': ensurePkmnBuilder({
@@ -1378,6 +1409,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Synchronoise', 'Feather Dance'],
       ['Steel Wing', 'Defog'],
+      ['Heat Wave', 'Taunt'],
     ],
   }),
   'potw-442': ensurePkmnBuilder({
@@ -1568,6 +1600,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Thunder Fang', 'Sandstorm'],
       ['Ice Fang', 'Yawn'],
+      ['Iron Head', 'Confide'],
     ],
   }),
   'potw-450': ensurePkmnBuilder({
@@ -1588,6 +1621,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Thunder Fang', 'Sandstorm'],
       ['Ice Fang', 'Yawn'],
+      ['Iron Head', 'Confide'],
     ],
   }),
   'potw-451': ensurePkmnBuilder({
@@ -1728,6 +1762,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Silver Wind', 'Aqua Ring'],
       ['Bounce', 'Soak'],
+      ['Signal Beam', 'Sweet Kiss'],
     ],
   }),
   'potw-457': ensurePkmnBuilder({
@@ -1749,6 +1784,7 @@ export const sinnohBuilder = {
     novelMoves: [[],
       ['Silver Wind', 'Aqua Ring'],
       ['Bounce', 'Soak'],
+      ['Signal Beam', 'Sweet Kiss'],
     ],
   }),
   'potw-458': ensurePkmnBuilder({

@@ -674,6 +674,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Energy Ball', 'Supersonic'],
+      ['Gust', 'Charge Beam', 'Taunt']
     ],
   }),
   'potw-528': ensurePkmnBuilder({
@@ -693,7 +694,8 @@ export const unovaBuilder = {
       'Captivate', 'Substitute', 'Telekinesis', 'Imprison', 
     ],
     novelMoves: [[],
-      ['Energy Ball', 'Supersonic']
+      ['Energy Ball', 'Supersonic'],
+      ['Psyshock', 'Charge Beam', 'Taunt'],
     ],
   }),
   'potw-529': ensurePkmnBuilder({
@@ -932,6 +934,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Air Slash', 'Camouflage'],
+      ['Struggle Bug', 'Nature Power', 'Confide'],
     ],
   }),
   'potw-541': ensurePkmnBuilder({
@@ -950,6 +953,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Seed Bomb', 'Electroweb', 'Camouflage'],
+      ['Razor Wind', 'Poison Powder'],
     ],
   }),
   'potw-542': ensurePkmnBuilder({
@@ -970,6 +974,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Slash', 'Camouflage'],
+      ['Razor Wind', 'Poison Powder'],
     ],
   }),
   'potw-543': ensurePkmnBuilder({
@@ -1045,6 +1050,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Nature Power', 'Cotton Guard'],
+      ['Shadow Ball', 'Cotton Spore'],
     ],
   }),
   'potw-547': ensurePkmnBuilder({
@@ -1065,6 +1071,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Hurricane', 'Cotton Guard'],
+      ['Moonblast', 'Shadow Ball', 'Cotton Spore'],
     ],
   }),
   'potw-548': ensurePkmnBuilder({
@@ -1082,7 +1089,8 @@ export const unovaBuilder = {
       
     ],
     novelMoves: [[],
-      ['Nature Power', 'Stun Spore']
+      ['Nature Power', 'Stun Spore'],
+      ['Dream Eater', 'Spore'],
     ],
   }),
   'potw-549': ensurePkmnBuilder({
@@ -1101,7 +1109,8 @@ export const unovaBuilder = {
       
     ],
     novelMoves: [[],
-      ['Petal Blizzard', 'Nature Power', 'Quiver Dance']
+      ['Petal Blizzard', 'Nature Power', 'Quiver Dance'],
+      ['Dream Eater', 'Spore'],
     ],
   }),
   'potw-550': ensurePkmnBuilder({
@@ -1141,6 +1150,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Thrash', 'Embargo'],
+      ['Dragon Claw', 'Hone Claws'],
     ],
   }),
   'potw-552': ensurePkmnBuilder({
@@ -1160,6 +1170,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Thrash', 'Embargo'],
+      ['Dragon Claw', 'Hone Claws'],
     ],
   }),
   'potw-553': ensurePkmnBuilder({
@@ -1179,6 +1190,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Outrage', 'Embargo'],
+      ['Dragon Claw', 'Hone Claws'],
     ],
   }),
   'potw-554': ensurePkmnBuilder({
@@ -1198,6 +1210,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Uproar', 'Work Up'],
+      ['Headbutt', 'Taunt'],
     ],
   }),
   'potw-555': ensurePkmnBuilder({
@@ -1218,6 +1231,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Hammer Arm', 'Work Up'],
+      ['Smack Down', 'Belly Drum'],
     ],
   }),
   'potw-555-zen': ensurePkmnBuilder({
@@ -1238,6 +1252,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Focus Blast', 'Work Up'],
+      ['Solar Beam', 'Substitute'],
     ],
   }),
   'potw-556': ensurePkmnBuilder({
@@ -1255,7 +1270,8 @@ export const unovaBuilder = {
       'Substitute', 'Leech Seed', 'Cotton Guard', 
     ],
     novelMoves: [[],
-      ['Petal Dance', 'Acupressure', 'Cotton Guard']
+      ['Petal Dance', 'Acupressure', 'Cotton Guard'],
+      ['Drain Punch', 'Spore'],
     ],
   }),
   'potw-557': ensurePkmnBuilder({
@@ -1500,6 +1516,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Rock Blast', 'Amnesia'],
+      ['Drain Punch', 'Toxic'],
     ],
   }),
   'potw-569': ensurePkmnBuilder({
@@ -1518,6 +1535,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Rock Blast', 'Amnesia'],
+      ['Drain Punch', 'Toxic'],
     ],
   }),
   'potw-570': ensurePkmnBuilder({
@@ -1579,6 +1597,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Dig', 'Tickle'],
+      ['Flail', 'Aqua Tail', 'Baby-Doll Eyes'],
     ],
   }),
   'potw-573': ensurePkmnBuilder({
@@ -1599,6 +1618,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Bullet Seed', 'Rock Blast', 'Sing'],
+      ['Flail', 'Aqua Tail', 'Baby-Doll Eyes'],
     ],
   }),
   'potw-574': ensurePkmnBuilder({
@@ -1619,7 +1639,8 @@ export const unovaBuilder = {
       
     ],
     novelMoves: [[],
-      ['Dark Pulse', 'Magic Room']
+      ['Dark Pulse', 'Magic Room'],
+      ['Shock Wave', 'Trick Room'],
     ],
   }),
   'potw-575': ensurePkmnBuilder({
@@ -1640,7 +1661,8 @@ export const unovaBuilder = {
       
     ],
     novelMoves: [[],
-      ['Psyshock', 'Dark Pulse', 'Magic Room']
+      ['Psyshock', 'Dark Pulse', 'Magic Room'],
+      ['Thunderbolt', 'Trick Room'],
     ],
   }),
   'potw-576': ensurePkmnBuilder({
@@ -1660,7 +1682,8 @@ export const unovaBuilder = {
       'Magic Room', 'Telekinesis', 
     ],
     novelMoves: [[],
-      ['Psyshock', 'Dark Pulse', 'Magic Room']
+      ['Psyshock', 'Dark Pulse', 'Magic Room'],
+      ['Thunderbolt', 'Shadow Ball', 'Trick Room'],
     ],
   }),
   'potw-577': ensurePkmnBuilder({
@@ -1682,6 +1705,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Energy Ball', 'Wonder Room'],
+      ['Focus Blast', 'Acid Armor'],
     ],
   }),
   'potw-578': ensurePkmnBuilder({
@@ -1703,6 +1727,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Energy Ball', 'Wonder Room'],
+      ['Focus Blast', 'Acid Armor'],
     ],
   }),
   'potw-579': ensurePkmnBuilder({
@@ -1724,6 +1749,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Dizzy Punch', 'Energy Ball', 'Wonder Room'],
+      ['Focus Blast', 'Flash Cannon', 'Acid Armor'],
     ],
   }),
   'potw-580': ensurePkmnBuilder({
@@ -1841,6 +1867,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Nature Power', 'High Jump Kick', 'Leech Seed'],
+      ['Feint Attack', 'Camouflage'],
     ],
   }),
   'potw-586': ensurePkmnBuilder({
@@ -1861,6 +1888,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Nature Power', 'Megahorn', 'Leech Seed'],
+      ['Double Kick', 'Camouflage'],
     ],
   }),
   'potw-587': ensurePkmnBuilder({
@@ -2012,6 +2040,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Whirlpool', 'Wake-Up Slap', 'Aqua Ring'],
+      ['Double Slap', 'Wide Guard'],
     ],
   }),
   'potw-595': ensurePkmnBuilder({
@@ -2086,6 +2115,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Rollout', 'Ingrain'],
+      ['Pin Missile', 'Gravity'],
     ],
   }),
   'potw-599': ensurePkmnBuilder({
@@ -2833,6 +2863,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Double-Edge', 'String Shot'],
+      ['Struggle Bug', 'Take Down', 'Will-O-Wisp'],
     ],
   }),
   'potw-637': ensurePkmnBuilder({
@@ -2850,6 +2881,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Hurricane', 'Quiver Dance'],
+      ['Psychic', 'Defog'],
     ],
   }),
   'potw-638': ensurePkmnBuilder({
