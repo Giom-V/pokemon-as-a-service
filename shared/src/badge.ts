@@ -166,7 +166,7 @@ export class Badge implements IBadge {
    * @returns List of indices
    */
   static exactSpecies(badgeList: string[], speciesString: string): number[] {
-    let count: number[] = []
+    const count: number[] = []
     const species = Badge.toBadge(speciesString)
     badgeList.forEach((badgeString, index) => {
       const badge = Badge.toBadge(badgeString)
@@ -212,7 +212,7 @@ export class Badge implements IBadge {
    * @returns Array of valid indicies
    */
   static exactSpecies2(badgeList: string[], speciesString: string): number[] {
-    let count: number[] = []
+    const count: number[] = []
     const species = Badge.toBadge(speciesString)
     badgeList.forEach((badgeString, index) => {
       const badge = Badge.toBadge(badgeString)
