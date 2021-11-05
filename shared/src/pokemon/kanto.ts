@@ -3973,7 +3973,7 @@ export const kantoBuilder = {
     moveTMs: [
       
     ],
-    novelMoves: [[],
+    novelMoves: [['Splash'],
       ['Hydro Pump'],
       ['Bounce'],
       ['Flail'],

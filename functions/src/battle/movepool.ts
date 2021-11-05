@@ -3177,7 +3177,7 @@ export const Movepool: Movepool = {
     power: 0,
     type: 'Bug',
     flavor: 'The order is given. The queen must recover some of its health.',
-    aoe: 'Self',
+    aoe: 'Self', recovery: true,
     onBeforeMove: noop,
     onAfterMove: ({caster}) => {
       const log = logHeal(caster, caster.totalHp / 2)
@@ -6255,11 +6255,15 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 0,
-    power: 0,
+    power: 1,
     type: 'Normal',
     flavor: 'The user splashes around. Nobody knows why.',
     aoe: 'Self',
-    onBeforeMove: (inp) => failsIfGravity(inp),
+    onBeforeMove: (inp) => {
+      // Do this to allow it to override Normal-type moves.
+      inp.move.power = 0
+      return failsIfGravity(inp)
+    },
     onAfterMove: () => {
       return new Log().add('Nothing happened')
     }
@@ -7311,7 +7315,7 @@ export const Movepool: Movepool = {
   },
   'Will-O-Wisp': {
     name: 'Will-O-Wisp',
-    accuracy: 1,
+    accuracy: 0.85,
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 0,
