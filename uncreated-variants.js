@@ -3,7 +3,7 @@
  */
 
 // ---
-const pokemon = require('./functions/lib/shared/pokemon')
+const pokemon = require('./functions/lib/shared/src/pokemon')
 
 const unusedSet = new Set()
 Object.values(pokemon.datastore).forEach(pokemon => {

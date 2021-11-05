@@ -65,7 +65,7 @@ if (!process.argv[2]) {
 // node unused-moves.js 123 10 spread
 //      ^ script name   ^   ^  ^________
 //                      pkmn max_count  filter
-// Filter: 'spread' | 'support' | 'recover'
+// Filter: 'spread' | 'support' | 'recover' | 'special' | 'physical'
 if (process.argv[2]) {
   // Fetch related to a single Pokemon
   (async () => {
@@ -85,6 +85,12 @@ if (process.argv[2]) {
       }
       if (process.argv[4] === 'recover') {
         if (!Movepool[move].recover) continue
+      }
+      if (process.argv[4] === 'physical') {
+        if (Movepool[move].attackKey !== 'attack') continue
+      }
+      if (process.argv[4] === 'special') {
+        if (Movepool[move].attackKey !== 'spAttack') continue
       }
       if (number < max) {
         if (text.includes(move)) {
