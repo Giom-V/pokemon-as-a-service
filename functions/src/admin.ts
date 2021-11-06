@@ -1,19 +1,17 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { SHINY_LIST_ALL } from './shared/shiny';
 import { GROUP_BADGE_ID, MAIL_BADGES } from './game-config';
-import { LEGENDARY_ITEM_QUESTS, SHINY_CHARM, } from './shared/quests'
+import { LEGENDARY_ITEM_QUESTS, SHINY_CHARM, } from './../../shared/src/quests'
 import { HiddenItemDoc, UnownDoc, Users } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
-import * as P from './shared/type-pokemon'
+import * as P from './../../shared/src/type-pokemon'
 import { calculateNetWorth } from './users.utils'
 import {salamander, SalamanderRef} from './salamander'
 import { RuntimeOptions } from 'firebase-functions';
-import { getValidBadges } from './shared/valid-badges';
-import { Badge, MATCH_REQS, Pokemon } from './shared/badge2'
-import {PokemonForm} from './shared/pokemon/types'
-import { BadgeId } from './shared/pokemon/types';
+import { getValidBadges } from './../../shared/src/valid-badges';
+import { Badge, Pokemon } from './../../shared/src/badge2'
+import {PokemonForm} from './../../shared/src/pokemon/types'
 import { optionallyRecycle } from './recycler';
 const bucket = admin.storage().bucket()
 const db = salamander(admin.firestore())

@@ -4,8 +4,8 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { GtsEntry } from './gts'
 import { DbTradeRoom, Users } from './db-types';
-import * as Pkmn from './shared/pokemon'
-import { ITEMS } from './shared/items-list';
+import * as Pkmn from '../../shared/src/pokemon'
+import { ITEMS } from '../../shared/src/items-list';
 import { hasItem } from './users.utils';
 import { swap } from './gts.utils';
 import * as A from './adventure-log'

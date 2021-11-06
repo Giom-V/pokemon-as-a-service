@@ -1,24 +1,24 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge, MATCH_REQS } from './shared/badge2';
+import { Badge, MATCH_REQS } from '../../shared/src/badge2';
 import * as Utils from './utils';
-import * as Sprite from './shared/sprites';
+import * as Sprite from '../../shared/src/sprites';
 import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, deduplicate } from './encounter'
 import { ReleasedDoc, Swarm, Users } from './db-types';
 import { gameConfigLoad } from './dowsing-badge';
-import { SHINY_LIST } from './shared/shiny';
-import * as Pkmn from './shared/pokemon'
-import { BadgeId } from './shared/pokemon/types';
+import { SHINY_LIST } from '../../shared/src/shiny';
+import * as Pkmn from '../../shared/src/pokemon'
+import { BadgeId } from '../../shared/src/pokemon/types';
 import { accomodateResearch } from './research-quests';
-import { ItemId } from './shared/type-item';
+import { ItemId } from '../../shared/src/type-item';
 import { getLocation } from './location';
-import { ITEMS } from './shared/items-list';
+import { ITEMS } from '../../shared/src/items-list';
 import { awardItem, calculateNetWorth } from './users.utils';
-import { Globe } from './shared/locations-list';
-import { POKEDOLL } from './shared/quests';
+import { Globe } from '../../shared/src/locations-list';
+import { POKEDOLL } from '../../shared/src/quests';
 import { salamander } from './salamander';
 import { Swarms } from '../../shared/src/swarms';
-import { randomVariant } from './shared/farming';
+import { randomVariant } from '../../shared/src/farming';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;

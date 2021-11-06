@@ -1,4 +1,4 @@
-import * as Pkmn from './shared/pokemon'
+import * as Pkmn from '../../shared/src/pokemon'
 
 export const getPokemonDetails = (key: string) => {
   const pkmn = Pkmn.get(key)

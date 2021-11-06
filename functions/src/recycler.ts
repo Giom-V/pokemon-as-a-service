@@ -1,6 +1,6 @@
-import { Badge, MATCH_REQS } from "./shared/badge2"
-import { BadgeId } from "./shared/pokemon/types"
-import { LEGENDARY_ITEM_QUESTS } from "./shared/quests"
+import { Badge, MATCH_REQS } from '../../shared/src/badge2'
+import { BadgeId } from '../../shared/src/pokemon/types'
+import { LEGENDARY_ITEM_QUESTS } from '../../shared/src/quests'
 
 const legendarySpeciesKeyMap: {[key in BadgeId]?: string} = {}
 for (const q of LEGENDARY_ITEM_QUESTS) {

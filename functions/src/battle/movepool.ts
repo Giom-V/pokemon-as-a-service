@@ -1,16 +1,16 @@
 import { Pokemon, Move, logDamage, Status, Stat, Log, logHeal, MoveInput } from "./types"
 import { StatusMap, TStatus } from "./status"
-import * as Pkmn from '../shared/pokemon'
+import * as Pkmn from '../../../shared/src/pokemon'
 import { randomItem } from "../utils"
 import { Weathers } from "./weather"
-import { TerrainType, } from "../shared/locations-list"
-import { Type } from "../shared/pokemon/types"
-import { ITEMS } from "../shared/items-list"
-import { ItemId } from "../shared/type-item"
-import { MoveId } from '../shared/type-move-meta'
+import { TerrainType, } from "../../../shared/src/locations-list"
+import { Type } from "../../../shared/src/pokemon/types"
+import { ITEMS } from "../../../shared/src/items-list"
+import { ItemId } from "../../../shared/src/type-item"
+import { MoveId } from '../../../shared/src/type-move-meta'
 
 import { typeMatchup } from "./matchup"
-import { Badge } from "../shared/badge2"
+import { Badge } from "../../../shared/src/badge2"
 
 type Movepool = {
   [K: string]: Move

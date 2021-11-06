@@ -1,11 +1,11 @@
 import { Users } from "./db-types";
-import { BadgeId } from "./shared/pokemon/types";
-import {ResearchParams, ACTIVE_RESEARCH} from './shared/research'
+import { BadgeId } from '../../shared/src/pokemon/types'
+import {ResearchParams, ACTIVE_RESEARCH} from '../../shared/src/research'
 
 import * as admin from 'firebase-admin'
 import * as functions from 'firebase-functions'
 import { randomItem } from "./utils";
-import { ItemId } from "./shared/type-item";
+import { ItemId } from '../../shared/src/type-item';
 import { salamander } from "./salamander";
 import { awardItem } from "./users.utils";
 // Shim until Node v12: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries

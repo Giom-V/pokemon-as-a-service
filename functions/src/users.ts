@@ -1,15 +1,15 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge } from './shared/badge2';
+import { Badge } from '../../shared/src/badge2';
 import { getDayCareHistory } from './day-care';
 import { Users } from './db-types';
-import { POKEDOLL, SHINY_CHARM, POKEDEX_QUESTS, PokedexQuest } from './shared/quests';
+import { POKEDOLL, SHINY_CHARM, POKEDEX_QUESTS, PokedexQuest } from '../../shared/src/quests';
 import { genAdventureLog, ItemEntry } from './items';
-import { Globe } from './shared/locations-list';
+import { Globe } from '../../shared/src/locations-list';
 import { clear, readPokedex } from './adventure-log';
 import * as A from './adventure-log';
 import { salamander } from './salamander';
-import { regions } from './shared/pokedex';
+import { regions } from '../../shared/src/pokedex';
 import { Location } from '../../shared/src/locations-list';
 import { Requirements } from '../../shared/src/legendary-quests';
 import { BadgeId } from '../../shared/src/pokemon/types';

@@ -1,16 +1,16 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import * as Badgex from './shared/badge'
-import { Badge } from './shared/badge2';
+import * as Badgex from './../../shared/src/badge'
+import { Badge } from './../../shared/src/badge2';
 import * as Utils from './utils'
 import { typeMatchup } from './battle/matchup';
 import { Movepool } from './battle/movepool';
-import { BATTLE_TIERS } from './shared/battle-tiers';
-import { PokemonDoc } from './shared/pokemon/types'
-import * as Pkmn from './shared/pokemon'
+import { BATTLE_TIERS } from './../../shared/src/battle-tiers';
+import { PokemonDoc } from './../../shared/src/pokemon/types'
+import * as Pkmn from './../../shared/src/pokemon'
 import { RuntimeOptions } from 'firebase-functions';
 import * as A from './adventure-log'
-import { BadgeId } from './shared/pokemon/types';
+import { BadgeId } from './../../shared/src/pokemon/types';
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue

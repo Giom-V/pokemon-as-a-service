@@ -2,9 +2,9 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { moonstoneEvent, bugcatchingContest } from './encounter'
 import { randomItem } from './utils'
-import { Location, WeatherType, Globe, season } from './shared/locations-list'
+import { Location, WeatherType, Globe, season } from '../../shared/src/locations-list'
 import { babyProduced, parents } from '../../shared/src/breeding-club'
-import { GLOBAL_QUEST_DATE } from './shared/quests'
+import { GLOBAL_QUEST_DATE } from '../../shared/src/quests'
 import { Swarms } from '../../shared/src/swarms'
 
 // Initialize Firebase -- DO NOT DO IN PROD

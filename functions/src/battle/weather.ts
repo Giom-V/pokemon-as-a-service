@@ -1,6 +1,6 @@
 import { Pokemon, Log, logDamage, Move, logHeal } from "./types";
-import { Type } from "../shared/pokemon/types";
-import { WeatherType } from "../shared/locations-list";
+import { Type } from "../../../shared/src/pokemon/types";
+import { WeatherType } from "../../../shared/src/locations-list";
 import { typeMultiplier } from "../battle-frontier-2";
 
 const nop = () => { return new Log() }

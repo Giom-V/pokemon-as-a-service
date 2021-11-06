@@ -1,5 +1,5 @@
 import { UserItems } from "./db-types"
-import { ItemId } from "./shared/type-item"
+import { ItemId } from "./../../shared/src/type-item"
 
 export function getMaxItemsToBuy(playerItems: UserItems, item: ItemId, toBuy: number, maxItems?: number): number {
   if (!maxItems) {

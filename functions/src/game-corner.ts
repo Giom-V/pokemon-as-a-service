@@ -1,16 +1,16 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import * as Sprite from './shared/sprites'
-import { ITEMS } from './shared/items-list'
+import * as Sprite from '../../shared/src/sprites'
+import { ITEMS } from '../../shared/src/items-list'
 
 // Mirror from dowsing-machine.ts
 import { radioQuizHiddenIds, gameConfigLoad} from './dowsing-badge'
-import {CLEAR_BELL} from './shared/quests'
-import { ItemId } from './shared/type-item';
-import { Lottery, RadioQuiz, UserDoc, Users } from './db-types';
+import {CLEAR_BELL} from '../../shared/src/quests'
+import { ItemId } from '../../shared/src/type-item';
+import { Lottery, RadioQuiz, Users } from './db-types';
 import { awardItem } from './users.utils';
 import { adventureLogNumber } from './adventure-log';
-import * as RQ from './shared/radio-quiz'
+import * as RQ from '../../shared/src/radio-quiz'
 import { salamander } from './salamander'
 
 const db = salamander(admin.firestore())

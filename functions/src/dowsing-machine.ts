@@ -20,20 +20,20 @@ import {
   radioQuizHiddenIds,
 } from './dowsing-badge'
 import * as Utils from './utils'
-import * as Sprite from './shared/sprites'
-import * as Pkmn from './shared/pokemon'
-import { SHINY_LIST } from './shared/shiny';
-import { Badge } from './shared/badge2';
-import { ITEMS } from './shared/items-list'
-import { ItemId } from './shared/type-item'
-import * as P from './shared/type-pokemon'
+import * as Sprite from '../../shared/src/sprites'
+import * as Pkmn from '../../shared/src/pokemon'
+import { SHINY_LIST } from '../../shared/src/shiny';
+import { Badge } from '../../shared/src/badge2';
+import { ITEMS } from '../../shared/src/items-list'
+import { ItemId } from '../../shared/src/type-item'
+import * as P from '../../shared/src/type-pokemon'
 import { OptCapt } from './dowsing-machine.utils'
 import { getLocation } from './location'
-import { Location } from './shared/locations-list'
-import { Questions } from './shared/radio-quiz'
+import { Location } from '../../shared/src/locations-list'
+import { Questions } from '../../shared/src/radio-quiz'
 import { salamander, SalamanderSnapshot, SalamanderTxn } from './salamander'
 import { DowsingHiddenItem, EggDoc, Users } from './db-types'
-import { BadgeId } from './shared/pokemon/types';
+import { BadgeId } from '../../shared/src/pokemon/types';
 
 const db = salamander(admin.firestore())
 

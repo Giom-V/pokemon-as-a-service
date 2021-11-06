@@ -1,4 +1,4 @@
-import { Type } from "../shared/pokemon/types";
+import { Type } from "../../../shared/src/pokemon/types";
 
 type MatchupChart = {
   [attackingType in Type]: {

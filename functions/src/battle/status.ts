@@ -1,7 +1,7 @@
 import { Status, logDamage, logHeal, Log, Pokemon } from "./types"
 import { APPLY_STATUS, APPLY_TEMP_STATUS, BUFF_STAT, getCondition, Movepool, removeCondition } from "./movepool"
 import { randomItem } from "../utils"
-import { MoveId, SupportMoves } from "../shared/type-move-meta"
+import { MoveId, SupportMoves } from "../../../shared/src/type-move-meta"
 
 const nop = () => { return new Log()}
 

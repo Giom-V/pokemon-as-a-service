@@ -1,11 +1,11 @@
 import test from 'ava'
 import { Users } from '../db-types'
 import {addIf, deduplicate, ENCOUNTERS} from '../encounter'
-import { Globe, Location } from '../shared/locations-list'
-import { CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../shared/quests'
-import { BadgeId } from '../shared/pokemon/types'
-import * as P from '../shared/type-pokemon'
-import { Pokemon } from '../shared/badge2'
+import { Globe, Location } from '../../../shared/src/locations-list'
+import { CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../../../shared/src/quests'
+import { BadgeId } from '../../../shared/src/pokemon/types'
+import * as P from '../../../shared/src/type-pokemon'
+import { Pokemon } from '../../../shared/src/badge2'
 
 const defaultValues: Users.Doc = {
   location: 'US-MTV',

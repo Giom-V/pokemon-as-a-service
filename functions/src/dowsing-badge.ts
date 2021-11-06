@@ -1,5 +1,5 @@
 import * as admin from 'firebase-admin'
-import * as P from './shared/type-pokemon'
+import * as P from './../../shared/src/type-pokemon'
 const db = admin.firestore();
 
 let _sudowoodoArray: string[] = []

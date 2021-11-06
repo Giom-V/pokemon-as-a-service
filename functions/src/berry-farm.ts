@@ -1,12 +1,12 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { BerryPlot, Users } from './db-types'
-import {Berry, ITEMS, ItemId} from './shared/items-list'
+import {Berry, ITEMS, ItemId} from '../../shared/src/items-list'
 import { awardItem, hasItem } from './users.utils'
-import { SHINY_CHARM } from './shared/quests'
-import { Badge } from './shared/badge2'
+import { SHINY_CHARM } from '../../shared/src/quests'
+import { Badge } from '../../shared/src/badge2'
 import { randomItem } from './utils'
-import {getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, fertilizerMutation, getFertilizerPokemon} from './shared/farming'
+import {getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, fertilizerMutation, getFertilizerPokemon} from '../../shared/src/farming'
 import { salamander } from './salamander'
 
 const db = salamander(admin.firestore())

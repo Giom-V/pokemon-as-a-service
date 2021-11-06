@@ -15,9 +15,9 @@ import { STADIUM_REWARDS } from './game-config'
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { randomItem } from './utils'
-import * as Badgex from './shared/badge'
-import { Badge } from './shared/badge2';
-import * as Pkmn from './shared/pokemon'
+import * as Badgex from './../../shared/src/badge'
+import { Badge } from './../../shared/src/badge2';
+import * as Pkmn from './../../shared/src/pokemon'
 import * as Sprite from '../../shared/src/sprites'
 import { Location } from '../../shared/src/locations-list'
 import { getLocation } from './location'
@@ -1059,14 +1059,22 @@ export function execute(
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
 
-function renderItemInert(rules: Rules, item?: ItemId) {
+/**
+ * Determines if a particular item is considered legal in this tier.
+ * If true, this item is disabled for the match.
+ *
+ * @param rules Rules for this battle format
+ * @param item The item ID being held
+ * @returns Return true if item should not be used
+ */
+export function renderItemInert(rules: Rules, item?: ItemId) {
   if (!item) return false
   const {category} = ITEMS[item]
   if (category === 'megastone' && !rules.mega) {
-    return false
+    return true
   }
   // We can use this for Z-Crystals in the future.
-  return true
+  return false
 }
 
 async function matchup(

@@ -1,13 +1,13 @@
-import { Badge, MATCH_REQS } from "./shared/badge2"
-import { EggGroup, Type } from "./shared/pokemon/types"
-import { SHINY_LIST } from "./shared/shiny"
+import { Badge, MATCH_REQS } from "../../shared/src/badge2"
+import { EggGroup, Type } from "../../shared/src/pokemon/types"
+import { SHINY_LIST } from "../../shared/src/shiny"
 import { randomItem } from "./utils"
-import * as Club from './shared/breeding-club';
-import * as Pkmn from './shared/pokemon'
-import * as P from './shared/type-pokemon'
-import { MoveId } from "./shared/type-move";
-import { ItemId } from "./shared/type-item";
-import { BadgeId } from './shared/pokemon/types';
+import * as Club from '../../shared/src/breeding-club';
+import * as Pkmn from '../../shared/src/pokemon'
+import * as P from '../../shared/src/type-pokemon'
+import { MoveId } from "../../shared/src/type-move";
+import { ItemId } from "../../shared/src/type-item";
+import { BadgeId } from '../../shared/src/pokemon/types';
 
 export type BreedState = 'MOTHER-LIKE' | 'FATHER-LIKE' | 'INVALID'
 

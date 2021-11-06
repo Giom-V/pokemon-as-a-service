@@ -1,4 +1,4 @@
-import { ItemId } from './shared/type-item';
+import { ItemId } from '../../shared/src/type-item';
 
 export const GROUP_BADGE_ID = 168
 

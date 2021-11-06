@@ -1,18 +1,18 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge } from './shared/badge2';
-import * as Sprite from './shared/sprites';
-import {getVariantForMove, ItemUsageParams, useItem} from './shared/items-availablity'
-import { BadgeId } from './shared/pokemon/types';
-import * as Pkmn from './shared/pokemon'
+import { Badge } from '../../shared/src/badge2';
+import * as Sprite from '../../shared/src/sprites';
+import {getVariantForMove, ItemUsageParams, useItem} from '../../shared/src/items-availablity'
+import { BadgeId } from '../../shared/src/pokemon/types';
+import * as Pkmn from '../../shared/src/pokemon'
 import { Users } from './db-types';
-import { Globe } from './shared/locations-list';
-import * as P from './shared/type-pokemon'
-import { ItemId } from './shared/type-item';
+import { Globe } from '../../shared/src/locations-list';
+import * as P from '../../shared/src/type-pokemon'
+import { ItemId } from '../../shared/src/type-item';
 import { salamander } from './salamander';
 import { hasItem, hasPokemon } from './users.utils';
-import { Item, ITEMS } from './shared/items-list';
-import { MoveId } from './shared/type-move';
+import { Item, ITEMS } from '../../shared/src/items-list';
+import { MoveId } from '../../shared/src/type-move';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;

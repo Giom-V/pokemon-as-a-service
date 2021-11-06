@@ -2,8 +2,8 @@ import { Movepool, getCondition, APPLY_STATUS, APPLY_TEMP_STATUS, removeConditio
 import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move } from "./types"
 import { StatusMap } from "./status"
 import { BadgeId, Type } from "../../../shared/src/pokemon/types"
-import { MoveId } from "../shared/type-move"
-import { Badge } from "../shared/badge2"
+import { MoveId } from "../../../shared/src/type-move"
+import { Badge } from "../../../shared/src/badge2"
 import * as P from '../../../shared/src/type-pokemon'
 import {ItemId} from '../../../shared/src/type-item'
 import { ITEMS } from "../../../shared/src/items-list"

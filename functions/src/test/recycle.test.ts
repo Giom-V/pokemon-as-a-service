@@ -1,9 +1,9 @@
 import test from 'ava'
 import { optionallyRecycle } from '../recycler'
-import { Pokemon } from '../shared/badge2'
-import { AZELF, SHAYMIN, UXIE } from '../shared/legendary-quests'
-import { BadgeId } from '../shared/pokemon/types'
-import * as P from '../shared/type-pokemon'
+import { Pokemon } from '../../../shared/src/badge2'
+import { AZELF, SHAYMIN, UXIE } from '../../../shared/src/legendary-quests'
+import { BadgeId } from '../../../shared/src/pokemon/types'
+import * as P from '../../../shared/src/type-pokemon'
 
 test('Nothing to be recycled', t => {
   const obtained = [AZELF, UXIE]

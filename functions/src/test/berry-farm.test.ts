@@ -1,8 +1,8 @@
 import test from 'ava'
 import { BerryPlot, UserDoc } from '../db-types'
-import * as F from '../shared/farming'
-import { Berry, ITEMS } from '../shared/items-list'
-import * as Pkmn from '../shared/pokemon'
+import * as F from '../../../shared/src/farming'
+import { Berry, ITEMS } from '../../../shared/src/items-list'
+import * as Pkmn from '../../../shared/src/pokemon'
 
 test('Checking plots', t => {
   const user: UserDoc = {

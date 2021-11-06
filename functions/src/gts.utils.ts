@@ -1,9 +1,9 @@
-import { Badge, MATCH_EXACT } from "./shared/badge2"
-import * as P from './shared/type-pokemon'
+import { Badge, MATCH_EXACT } from '../../shared/src/badge2'
+import * as P from '../../shared/src/type-pokemon'
 import { Users } from "./db-types"
-import { ItemId } from "./shared/type-item"
+import { ItemId } from '../../shared/src/type-item'
 import { hasItem, awardItem } from "./users.utils"
-import { BadgeId } from './shared/pokemon/types';
+import { BadgeId } from '../../shared/src/pokemon/types';
 
 export type ItemBasedFunction = (item?: ItemId) => string
 

@@ -1,19 +1,19 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge, IBadge } from './shared/badge2';
-import {SHINY_CHARM} from './shared/quests'
+import { Badge, IBadge } from '../../shared/src/badge2';
+import {SHINY_CHARM} from '../../shared/src/quests'
 import { ItemEntry, ItemEntryAdventureLog } from './items';
-import * as Pkmn from './shared/pokemon'
+import * as Pkmn from '../../shared/src/pokemon'
 import { randomItem } from './utils';
-import * as P from './shared/type-pokemon'
-import { ItemId } from './shared/type-item';
+import * as P from '../../shared/src/type-pokemon'
+import { ItemId } from '../../shared/src/type-item';
 import { Users } from './db-types';
 import { hasItem, hasPokemon } from './users.utils';
 import { canBeShiny, generateEgg, mantykeMethod, compatibleEggGroup, daycareItems } from './day-care.utils';
 import {babyProduced} from '../../shared/src/breeding-club'
-import { useItem } from './shared/items-availablity';
-import { Globe } from './shared/locations-list';
-import { BadgeId } from './shared/pokemon/types';
+import { useItem } from '../../shared/src/items-availablity';
+import { Globe } from '../../shared/src/locations-list';
+import { BadgeId } from '../../shared/src/pokemon/types';
 import { OVALCHARM } from '../../shared/src/quests';
 
 const db = admin.firestore()
