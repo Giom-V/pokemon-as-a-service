@@ -1,13 +1,33 @@
-import { Badge } from "../../shared/src/badge"
+import { Badge } from "../../shared/src/badge2"
 import { DbRaid, Users } from './db-types'
 import { Move, Pokemon } from "./battle/types"
 import { randomItem } from "./utils"
 import { Movepool } from "./battle/movepool"
-import { SHINY_CHARM } from "../../shared/src/quests"
+import { isQuestComplete, SHINY_CHARM } from "../../shared/src/quests"
 import { ItemId } from "../../shared/src/items-list"
 import { potentialPrizes } from "./raid/prizes"
-import { calculateNetWorth } from "./users.utils"
+import { calculateNetWorth, hasItem } from "./users.utils"
 import { Requirements } from "../../shared/src/legendary-quests"
+import { BATTLE_TIERS } from "../../shared/src/battle-tiers"
+import { standardBosses } from "../../shared/src/raid-bosses"
+import { getLocation } from "./location"
+import { toRequirements } from "./users"
+import { BadgeId } from "../../shared/src/pokemon/types"
+
+// STATES
+export const CREATED = 0
+export const COMPLETED = 1
+export const IN_PROGRESS = 2
+export const EXPIRED = 3
+/**
+ * Battle finished, but before submitting full results
+ */
+export const NEARLY_COMPLETED = 4
+
+/**
+ * Start within ~3 days!
+ */
+export const EXPIRY_TIME = 1000 * 60 * 60 * 24 * 3.25
 
 export interface RaidBattleSetting {
   buff: (opponent: Pokemon) => void
@@ -546,11 +566,11 @@ export const raidBattleSettings: RaidBattleSetting[] = [
 ]
 
 export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: string) => {
-  const sprite = Badge.toSprite(pkmn)
+  const sprite = new Badge(pkmn).toSprite()
   const players = raid.players
   if (!players) return false
   for (const [uid, player] of Object.entries(players)) {
-    const inBattleSprite = Badge.toSprite(player.species)
+    const inBattleSprite = new Badge(player.species).toSprite()
     if (inBattleSprite === sprite && userId !== uid) {
       return true
     }
@@ -583,4 +603,100 @@ export const getPityCount = (user: Users.Doc) => {
   const wealth = calculateNetWorth(user)
   const threshold = Math.floor(bossLength * (1 + Math.max(0, Math.log10(1 + wealth) - 3)))
   return threshold
+}
+
+/**
+ * Asserts all properties of a raid within a DB transaction or throws
+ * @param raid The raid the user is trying to join
+ * @param user The user who is trying to join the raid
+ */
+export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc, userId: string, species: BadgeId | 'null' | 'first', item?: ItemId) {
+  const raidPrice = raidBattleSettings[raid.rating].cost
+
+  const conditionalBosses = {}
+  for (const tier of standardBosses) {
+    for (const boss of tier) {
+      if (boss.condition) {
+        conditionalBosses[boss.species] = boss.condition
+      }
+    }
+  }
+
+  if (raid.state != CREATED) {
+    throw new Error('Cannot join this raid')
+  }
+
+  const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
+  if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
+    // await doc.ref.update({ state: EXPIRED })
+    throw new Error('This raid has expired')
+  }
+
+  if (species !== 'null' && conditionalBosses[raid.boss]) {
+    // Check eligibility
+    const location = await getLocation(raid.location)
+    const questArgs = toRequirements(user, location)
+    let conditionalErr = isQuestComplete(conditionalBosses[raid.boss], questArgs)
+    if (conditionalErr !== true) {
+      throw new Error(`Not eligible to join this raid: ${conditionalErr}`)
+    }
+  }
+
+  if (species === 'null' && raid.players![userId] && userId !== raid.host && !raid.playerList.includes(userId)) {
+    throw new Error('You are not in this raid. Sorry.')
+  }
+
+  if (species === 'null') {
+    return {state: 'LEAVE', raidPrice}
+  }
+
+  if (violatesRoomSize(raid, userId)) {
+    throw new Error(`Precheck: The raid cannot handle any more players`)
+  }
+
+  if (userId !== raid.host && !(userId in raid.players!)) {
+    const {items} = user
+    if ('raidpass' in items && items.raidpass! < raidPrice) {
+      throw new Error(`Precheck - You do not have the necessary ${raidPrice} number of raid passes`)
+    }
+  }
+
+  const speciesToJoin = (() => {
+    if (species === 'first') {
+      let filterBadges = user.currentBadges
+      if (raid.rating === 7) {
+        filterBadges = filterBadges.filter(
+          b => BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(b).toSimple()))
+      }
+      if (!filterBadges.length) {
+        throw new Error('You have no smol Pokémon.')
+      }
+      // Join raid quickly
+      return filterBadges[0]
+    } else {
+      // User selected a real Pokémon, do checks
+      if (!user.currentBadges.includes(species)) {
+        throw new Error(`You do not have that Pokémon ${species}`)
+      }
+
+      if (raid.rating === 7 &&
+          !BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(species).toSimple())) {
+        throw new Error(`You cannot use ${species}. It is not smol.`)
+      }
+
+      if (violatesSpeciesClause(raid, userId, species)) {
+        throw new Error(`You cannot select species ${species} for this raid (Species Clause)`)
+      }
+      return species
+    }
+  })()
+
+  // Check items
+  if (item) {
+    if (!hasItem(user, item)) {
+      throw new Error(`You don't have the item ${item}`)
+    }
+  }
+
+  return {state: 'JOIN', raidPrice, speciesToJoin}
 }

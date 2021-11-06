@@ -9,7 +9,7 @@ import {Badge} from '../../shared/src/badge2'
 import { DbRaid, Notification, Users } from './db-types';
 import { Location } from '../../shared/src/locations-list'
 import {
-  SHINY_CHARM, POKEDOLL, GLOBAL_QUEST_DATE, isQuestComplete,
+  SHINY_CHARM, POKEDOLL, GLOBAL_QUEST_DATE,
 } from '../../shared/src/quests';
 import { isAdmin } from './game-config'
 import { Movepool } from './battle/movepool';
@@ -17,9 +17,9 @@ import { Inventory } from './battle/inventory';
 import {Pokemon} from './battle/types'
 import {execute, ExecuteLog, BattleOptions} from './battle-frontier-2'
 import { RuntimeOptions } from 'firebase-functions';
-import { violatesSpeciesClause, violatesRoomSize, raidBattleSettings, getPityCount } from './battle-raid.utils';
+import { CREATED, COMPLETED, IN_PROGRESS, EXPIRED, EXPIRY_TIME, violatesRoomSize, raidBattleSettings, getPityCount, raidSelectPreconditionCheck } from './battle-raid.utils';
 import { getLocation } from './location';
-import { RaidBoss, standardBosses, bossPrizes, BOOSTED_SHINY, getAvailableBosses } from '../../shared/src/raid-bosses';
+import { RaidBoss, bossPrizes, BOOSTED_SHINY, getAvailableBosses } from '../../shared/src/raid-bosses';
 import { hasItem, awardItem, calculateNetWorth } from './users.utils';
 import { ItemId } from '../../shared/src/type-item';
 import { timeOfDay } from './location.utils';
@@ -29,7 +29,6 @@ import * as A from './adventure-log'
 import { BATTLE_TIERS } from '../../shared/src/battle-tiers';
 import { Requirements } from '../../shared/src/legendary-quests';
 import { forEveryUser } from './admin';
-import { toRequirements } from './users'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -71,13 +70,6 @@ const checkShiny = (raid) => {
   }
   return 1/raidDefault
 }
-
-// STATES
-const CREATED = 0
-const COMPLETED = 1
-const IN_PROGRESS = 2
-const EXPIRED = 3
-const NEARLY_COMPLETED = 4 // Before submitting full results
 
 exports.raid_create = functions.https.onCall(async (data, context) => {
   const host = context.auth!.uid
@@ -443,8 +435,6 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
   }
 })
 
-const EXPIRY_TIME = 1000 * 60 * 60 * 24 * 3.25 // Start within ~3 days!
-
 /**
  * Closes raid in a transaction in a 'best case' approach.
  * If the transaction fails, don't do anything about it.
@@ -467,222 +457,116 @@ async function closeRaid(raidId) {
 
 exports.raid_select = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
-  const {item, raidId} = data
-  let {species, ready} = data
+  const {item, raidId, species} = data
+  let {ready} = data
   if (ready === undefined) {
     ready = true
   }
 
-  const doc = await db.collection('raids').doc(raidId).get()
-  const raid = doc.data() as DbRaid
-  if (raid.state != CREATED) {
-    throw new functions.https.HttpsError('failed-precondition',
-      'Cannot join this raid')
-  }
-  const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
-  if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
-    // await doc.ref.update({ state: EXPIRED })
-    throw new functions.https.HttpsError('failed-precondition',
-      'This raid has expired')
-  }
-
-  const userDoc = await db.collection('users').doc(userId).get()
-  const user = userDoc.data() as Users.Doc
-
-  const conditionalBosses = {}
-  for (const tier of standardBosses) {
-    for (const boss of tier) {
-      if (boss.condition) {
-        conditionalBosses[boss.species] = boss.condition
-      }
-    }
-  }
-
-  if (species !== 'null' && conditionalBosses[raid.boss]) {
-    // Check eligibility
-    const location = await getLocation(raid.location)
-    const questArgs = toRequirements(user, location)
-    let conditionalErr = isQuestComplete(conditionalBosses[raid.boss], questArgs)
-    if (conditionalErr !== true) {
-      throw new functions.https.HttpsError('failed-precondition',
-        `Not eligible to join this raid: ${conditionalErr}`)
-    }
-  }
-
-  const raidPrice = raidBattleSettings[raid.rating].cost
-  if (species === 'null' && raid.players![userId]) {
-    if (userId !== raid.host) {
-      // Return raid passes if you are not hosting
-      await db.runTransaction(async transaction => {
-        // Raid pass
-        const userDoc = await transaction.get(db.collection('users').doc(userId))
-        const raidDoc = await transaction.get(db.collection('raids').doc(raidId))
-        const raid = raidDoc.data() as DbRaid
-        if (!raid.playerList.includes(userId)) {
-          throw new functions.https.HttpsError('failed-precondition',
-            'You are not in this raid. Sorry.')
-        }
-
-        // Leave room
-        delete raid.players![userId]
-        const playerList = Object.keys(raid.players!)
-
-        const {items} = userDoc.data()!
-        if (items.raidpass) {
-          items.raidpass += raidPrice
-        } else {
-          items.raidpass = raidPrice
-        }
-
-        await transaction.update(userDoc.ref, {items})
-        await transaction.update(raidDoc.ref, {
-          'players': raid.players,
-          playerList,
-          timestampLastUpdated: FieldValue.serverTimestamp()
-        })
-      })
-    }
-    return 'ok'
-  } else if (species === 'null') {
-    return 'you are not in this raid but ok'
-  }
-
-  if (violatesRoomSize(raid, userId)) {
-    throw new functions.https.HttpsError('failed-precondition',
-      `Precheck: The raid cannot handle any more players`)
-  }
-
-  if (userId !== raid.host && !(userId in raid.players!)) {
-    const {items} = user
-    if ('raidpass' in items && items.raidpass! < raidPrice) {
-      throw new functions.https.HttpsError('failed-precondition',
-        `Precheck - You do not have the necessary ${raidPrice} number of raid passes`)
-    }
-    // b/170878488
-    // if (raid.isPublic &&
-    //     Date.now() - timestamp.toMillis() < 1000 * 60 * 5 &&
-    //     calculateNetWorth(user) > 1_000_000) {
-    //   throw new functions.https.HttpsError('out-of-range',
-    //     'Let someone else have a chance to join this raid first. You can join ' +
-    //     '5 minutes after the raid was created.')
-    // }
-  }
-
   try {
-    await db.runTransaction(async transaction => {
-      // Do this in a transaction to avoid race conditions
-      const raidDoc = await transaction.get(db.collection('raids').doc(raidId))
-      const raid = raidDoc.data() as DbRaid
+    return await db.runTransaction(async t => {
+      const userDoc = await t.get(db.collection('users').doc(userId))
+      const raidDoc = await t.get(db.collection('raids').doc(raidId))
 
-      // Check room size in transaction
-      const playerList = Object.keys(raid.players!)
-      raid.playerList = playerList
-
-      if (violatesRoomSize(raid, userId)) {
-        if (raid.isPublic) {
-          // At this point we should remove from the public list
-          await closeRaid(raidId)
-        }
-        throw new functions.https.HttpsError('failed-precondition',
-          `The raid cannot handle any more players`)
-      }
-
-      // Raid pass
-      const userDoc = await transaction.get(db.collection('users').doc(userId))
+      const raid  = raidDoc.data() as DbRaid
       const user = userDoc.data() as Users.Doc
-      const {items, ldap, currentBadges} = user
 
-      // Check items
-      if (item) {
-        if (!hasItem(user, item)) {
-          throw new functions.https.HttpsError('failed-precondition',
-            `You don't have the item ${item}`)
-        }
-      }
+      // Pass precondition check or throw
+      try {
+        const res = await raidSelectPreconditionCheck(raid, user, userId, species, item)
+        if (res.state === 'LEAVE') {
+          // Leave room
+          delete raid.players![userId]
+          const playerList = Object.keys(raid.players!)
 
-      const speciesToJoin = (() => {
-        if (species === 'first') {
-          let filterBadges = currentBadges
-          if (raid.rating === 7) {
-            filterBadges = filterBadges.filter(
-              b => BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(b).toSimple()))
-          }
-          if (!filterBadges.length) {
-            throw new functions.https.HttpsError('not-found',
-              'You have no smol Pokémon.')
-          }
-          // Join raid quickly
-          return filterBadges[0]
-        } else {
-          // User selected a real Pokémon, do checks
-          if (!currentBadges.includes(species)) {
-            throw new functions.https.HttpsError('not-found',
-              `You do not have that Pokémon ${species}`)
+          const {items} = userDoc.data()!
+          if (items.raidpass) {
+            items.raidpass += res.raidPrice
+          } else {
+            items.raidpass = res.raidPrice
           }
 
-          if (raid.rating === 7 &&
-              !BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(species).toSimple())) {
+          t.update(userDoc.ref, {items})
+          t.update(raidDoc.ref, {
+            'players': raid.players,
+            playerList,
+            timestampLastUpdated: FieldValue.serverTimestamp()
+          })
+
+          if (raid.players![userId]) {
+            return 'ok'
+          } else {
+            return 'you are not in this raid but ok'
+          }
+        } else if (res.state === 'JOIN') {
+          // Check room size in transaction
+          const playerList = Object.keys(raid.players!)
+          raid.playerList = playerList
+
+          if (violatesRoomSize(raid, userId)) {
+            if (raid.isPublic) {
+              // At this point we should remove from the public list
+              await closeRaid(raidId)
+            }
             throw new functions.https.HttpsError('failed-precondition',
-              `You cannot use ${species}. It is not smol.`)
+              `The raid cannot handle any more players`)
           }
 
-          if (violatesSpeciesClause(raid, userId, species)) {
-            throw new functions.https.HttpsError('failed-precondition',
-              `You cannot select species ${species} for this raid (Species Clause)`)
+          if (userId !== raid.host && !(userId in raid.players!)) {
+            if (!hasItem(user, 'raidpass')) {
+              // This player has not even conceived of raid passes yet
+              // Allow them to participate with backwards compat
+              user.items['raidpass'] = 5 - res.raidPrice // Give them some to start with
+            } else if (user.items.raidpass! >= res.raidPrice) {
+              user.items.raidpass! -= res.raidPrice
+            } else {
+              throw new functions.https.HttpsError('failed-precondition',
+                `You do not have the necessary ${res.raidPrice} number of raid passes`)
+            }
           }
-          return species
-        }
-      })()
 
-      if (userId !== raid.host && !(userId in raid.players!)) {
-        if (!hasItem(user, 'raidpass')) {
-          // This player has not even conceived of raid passes yet
-          // Allow them to participate with backwards compat
-          items['raidpass'] = 5 - raidPrice // Give them some to start with
-        } else if (items.raidpass! >= raidPrice) {
-          items.raidpass! -= raidPrice
-        } else {
-          throw new functions.https.HttpsError('failed-precondition',
-            `You do not have the necessary ${raidPrice} number of raid passes`)
-        }
-      }
+          // Join the room!
+          if (item) {
+            raid.players![userId] = {
+              species: res.speciesToJoin!,
+              item, ready, ldap: user.ldap,
+            }
+          } else {
+            raid.players![userId] = {
+              species: res.speciesToJoin!,
+              ready, ldap: user.ldap,
+            }
+          }
 
-      // Join the room!
-      if (item) {
-        raid.players![userId] = {
-          species: speciesToJoin,
-          item, ready, ldap,
-        }
-      } else {
-        raid.players![userId] = {
-          species: speciesToJoin,
-          ready, ldap,
-        }
-      }
+          let {raidActive} = user
+          if (!raidActive) {
+            raidActive = {}
+          }
+          raidActive[raidId] = {
+            boss: raid.boss as BadgeId,
+            rating: raid.rating,
+            reason: 'Joined this raid',
+          }
 
-      let {raidActive} = user
-      if (!raidActive) {
-        raidActive = {}
-      }
-      raidActive[raidId] = {
-        boss: raid.boss as BadgeId,
-        rating: raid.rating,
-        reason: 'Joined this raid',
-      }
+          t.update(userDoc.ref, {items: user.items, raidActive})
+          t.update(raidDoc.ref, {
+            'players': raid.players,
+            playerList: Object.keys(raid.players!),
+            timestampLastUpdated: FieldValue.serverTimestamp()
+          })
 
-      await transaction.update(userDoc.ref, {items, raidActive})
-      await transaction.update(raidDoc.ref, {
-        'players': raid.players,
-        playerList: Object.keys(raid.players!),
-        timestampLastUpdated: FieldValue.serverTimestamp()
-      })
+          return raid.players![userId]
+        }
+        return `Got unexpected result ${res.state}`
+      } catch (e) {
+        throw new functions.https.HttpsError('failed-precondition', e)
+      }
     })
   } catch (e) {
     throw new functions.https.HttpsError('deadline-exceeded',
       `Too many people are doing this right now. Please give it a second: ${e}`)
   }
-
-  return raid.players![userId]
+  return 'OK'
 })
 
 function buffRaidBoss(opponentPokemon, rating) {

@@ -8,8 +8,8 @@ admin.initializeApp({
 });
 
 import test from 'ava'
-import {violatesSpeciesClause, violatesRoomSize} from '../battle-raid.utils'
-import { DbRaid } from '../db-types'
+import {violatesSpeciesClause, violatesRoomSize, raidSelectPreconditionCheck, CREATED} from '../battle-raid.utils'
+import { DbRaid, Users } from '../db-types'
 
 // Placeholders,
 const boss = 'potw-001'
@@ -137,4 +137,47 @@ test('Room Size - Host joins', t => {
   raid.host = 'user123'
   raid.playerList = ['user456', 'user789', 'userABC']
   t.false(violatesRoomSize(raid, 'user123'))
+})
+
+test('Precondition', async t => {
+  const timestamp = {
+    toMillis: () => 1
+  }
+  const raid: DbRaid = {
+    boss: 'potw-001',
+    host: 'nobody',
+    isPublic: false,
+    location: 'US-MTV',
+    locationLabel: 'Mountain View',
+    locationWeather: 'Sunny',
+    playerList: [],
+    rating: 1,
+    state: CREATED,
+    timestamp: timestamp as FirebaseFirestore.Timestamp,
+    timestampLastUpdated: timestamp as FirebaseFirestore.Timestamp,
+    wishes: 0,
+  }
+
+  const user: Users.Doc = {
+    battleStadiumRecord: [0, 0, 0, 0],
+    currentBadges: ['potw-001'],
+    eggs: [],
+    eggsLaid: 0,
+    hiddenItemsFound: [],
+    items: {},
+    lastPokeball: 1,
+    ldap: 'nobody-else',
+    location: 'US-MTV',
+    moveTutors: 0,
+    raidRecord: [0, 0, 0, 0],
+    settings: {
+      disableRealtime: false, disableSyncTeams: false,
+      pokeindex: false, theme: 'dark', union: false,
+    },
+    strikes: 0,
+  }
+
+  await t.throwsAsync(async () => {
+    await raidSelectPreconditionCheck(raid, user, 'nobody-else', 'potw-001')
+  })
 })
