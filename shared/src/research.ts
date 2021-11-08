@@ -626,7 +626,11 @@ function megaQuest(species: BadgeId[], item: ItemId): ResearchQuest {
 }
 
 export const QUEST_MEGAS: Record<string, ResearchQuest> = {
-  GENGARITE: megaQuest([P.Gastly, P.Haunter, P.Gengar], 'gengarite')
+  VENUSAURITE: megaQuest([P.Bulbasaur, P.Ivysaur, P.Venusaur], 'venusaurite'),
+  CHARIZARDITE_X: megaQuest([P.Charmander, P.Charmeleon, P.Charizard], 'charizarditex'),
+  CHARIZARDITE_Y: megaQuest([P.Charmander, P.Charmeleon, P.Charizard], 'charizarditey'),
+  BLASTOISEITE: megaQuest([P.Squirtle, P.Wartortle, P.Blastoise], 'blastoiseite'),
+  GENGARITE: megaQuest([P.Gastly, P.Haunter, P.Gengar], 'gengarite'),
 }
 
 export const ACTIVE_RESEARCH = {
@@ -635,6 +639,7 @@ export const ACTIVE_RESEARCH = {
   ...QUEST_TYPE,
   ...QUEST_ARCEUS,
   ...QUEST_GEM,
+  ...QUEST_MEGAS,
 }
 
 // Makes it easy to get one at random, also allows for retiring/too soon quests

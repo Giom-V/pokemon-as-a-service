@@ -144,10 +144,12 @@ function removeStatus(msg: string) {
   }
 }
 
-function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, item: ItemId) {
+function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, key: 'mega' | 'megax' | 'megay' = 'mega') {
   const log = new Log()
   // TODO: Add some restrictions to who can use mega evo
-  const {mega, species} = get(expectedSpecies)!
+  const pkmn = get(expectedSpecies)!
+  const {species} = pkmn
+  const mega = pkmn[key]
   if (holder.species !== species) return log
   if (!mega) return log
   if (holder.heldItemConsumed) {
@@ -160,6 +162,9 @@ function performMegaEvolution(holder: Pokemon, expectedSpecies: BadgeId, item: I
   holder.spAttack = mega.spAttack
   holder.spDefense = mega.spDefense
   holder.speed = mega.speed
+  if (mega.type2) {
+    holder.type2 = mega.type2
+  }
   // Modify & replace move slots
   mega.move.forEach((moveId, index) => {
     holder.movepool[index] = Movepool[moveId]
@@ -1332,10 +1337,34 @@ export const Inventory: Inventory = {
   powerherb: {
     name: 'Power Herb',
   },
+  venusaurite: {
+    name: 'Venusaurite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Venusaur)
+    },
+  },
+  charizarditex: {
+    name: 'Charizardite X',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Charizard, 'megax')
+    },
+  },
+  charizarditey: {
+    name: 'Charizardite Y',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Charizard, 'megay')
+    },
+  },
+  blastoiseite: {
+    name: 'Blastoiseite',
+    onBattleStart: (caster) => {
+      return performMegaEvolution(caster, P.Blastoise,)
+    },
+  },
   gengarite: {
     name: 'Gengarite',
     onBattleStart: (caster) => {
-      return performMegaEvolution(caster, P.Gengar, 'gengarite')
+      return performMegaEvolution(caster, P.Gengar)
     },
   }
 }

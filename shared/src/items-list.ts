@@ -2061,17 +2061,21 @@ const ITEMS_KEY: ItemList = {
   },
 }
 
-function genMegaStone(badge: BadgeId): Item {
+function genMegaStone(badge: BadgeId, xy: ' X' | ' Y' | '' = ''): Item {
   const pkmn = get(badge)!
   return {
-    label: `${pkmn.species}ite`, category: 'megastone',
+    label: `${pkmn.species}ite${xy}`, category: 'megastone',
     description: `An odd stone which draws out the power of ${pkmn.species}.`,
     battle: true, daycare: false, buy: 0, sell: 0,
   }
 }
 
 const ITEMS_MEGA: ItemList = {
-  gengarite: genMegaStone(P.Gengar)
+  venusaurite: genMegaStone(P.Venusaur),
+  charizarditex: genMegaStone(P.Charizard, ' X'),
+  charizarditey: genMegaStone(P.Charizard, ' Y'),
+  blastoiseite: genMegaStone(P.Blastoise),
+  gengarite: genMegaStone(P.Gengar),
 }
 
 export const ITEMS: ItemList = {

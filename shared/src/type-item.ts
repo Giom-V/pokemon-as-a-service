@@ -470,4 +470,9 @@ export type ItemId =
   'zygardecell' |
   'ovalcharm' |
   'rotoencounter' |
+  'megabracelet' |
+  'venusaurite' |
+  'charizarditex' |
+  'charizarditey' |
+  'blastoiseite' |
   'gengarite'
