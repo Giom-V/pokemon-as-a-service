@@ -285,7 +285,7 @@ class MyQuests extends PolymerElement {
     return badge
   }
 
-  generateQuestMedal(quest, {medal, counter}) {
+  generateQuestMedal(quest, {medal, counter, next}) {
     const badge = document.createElement('img')
     badge.src = Sprite.quest(medal.sprite)
     badge.title = quest.title
@@ -301,6 +301,11 @@ class MyQuests extends PolymerElement {
       document.getElementById('quest-dialog-details').innerHTML =
         `${medal.description}<br><br>
         ${counter} / ${medal.count}`
+      if (next) {
+        // Show next level
+        document.getElementById('quest-dialog-details').innerHTML +=
+          `<br><br>Next: ${next.count}`
+      }
       // Look up links
       if (this.questsLinks[quest.title]) {
         // Append quest hint with link
@@ -380,17 +385,18 @@ class MyQuests extends PolymerElement {
 
   getMedalForQuest(quest, questArgs) {
     const counter = quest.condition(questArgs)
-    const medal = (() => {
+    const {medal, i} = (() => {
       let medal = quest.hints[0];
-      for (const hint of quest.hints) {
+      for (let i = 0; i < quest.hints.length; i++) {
+        const hint = quest.hints[i]
         if (counter < hint.count) {
           break
         }
         medal = hint
       }
-      return medal
+      return {medal, i}
     })()
-    return {medal, counter}
+    return {medal, counter, next: quest.hints[i+1]}
   }
 
   async updateData(data) {

@@ -692,6 +692,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     // Get all TMs/TRs
     const yourCount = Object.entries(items)
       .filter(([k, v]) => v > 0)
+      .filter(([k, v]) => ITEMS[k] !== undefined)
       .filter(([k, v]) => ITEMS[k].category === 'tms' || ITEMS[k].category === 'trs')
       .length
     return yourCount
