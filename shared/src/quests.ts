@@ -139,6 +139,7 @@ export const KEY_ITEM_QUESTS: Quest[] = [{
   title: 'Pokémon Breeder - Master',
   gate: CATCH_CHARM_GSC,
   hint: ['Are you a master of breeding Pokémon? Only the best can unlock this achievement.'],
+  quest: L.Ovalcharm,
   item: 'ovalcharm',
 }, {
   docId: SWARMS_UNLOCK,
