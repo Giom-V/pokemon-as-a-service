@@ -346,16 +346,15 @@ export const StatusMap: IStatusMap = {
     turnsActive: 0,
     onTurnStart: (status, target, move) => {
       if (status.turnsActive >= 4 || Math.random() < 0.25) {
-        const index = target.conditions?.findIndex(condition => condition.name === 'Infatuated')
-        if (index) {
-          target.conditions?.splice(index, 1)
-          return new Log().add(`${target.species} fell out of love`)
+        if (getCondition(target, 'Infatuated')) {
+          removeCondition(target, 'Infatuated')
+          return new Log().add(`${target.species} fell out of love 💔`)
         }
       }
       if (Math.random() < 0.5) {
         move.failed = true
         return new Log()
-          .add(`${target.species} is immobilized by love`)
+          .add(`${target.species} is immobilized by love ❤️`)
       }
       return new Log()
     },
@@ -618,9 +617,8 @@ export const StatusMap: IStatusMap = {
     onTurnEnd: (caster: Pokemon, status: Status) => {
       // Lasts two turns
       if (status.turnsActive >= 1) {
-        const index = caster.conditions?.findIndex(condition => condition.name === 'Quick')
-        if (index) {
-          caster.conditions!.splice(index, 1) // Treat condition
+        if (getCondition(caster, 'Quick')) {
+          removeCondition(caster, 'Quick')
           caster.speed /= 100 // Reverse effect
         }
       }
@@ -723,7 +721,7 @@ export const StatusMap: IStatusMap = {
         return new Log().add(`${caster.species} must recharge!`)
       }
       // This should never happen.
-      return new Log().add(`${caster.species} does not need to recharge!`)
+      return new Log()
     },
   },
   Safeguard: {
@@ -732,9 +730,8 @@ export const StatusMap: IStatusMap = {
     onTurnEnd: (caster: Pokemon, status: Status) => {
       // Lasts five turns
       if (status.turnsActive >= 5) {
-        const index = caster.conditions?.findIndex(condition => condition.name === 'Safeguard')
-        if (index) {
-          caster.conditions!.splice(index, 1) // Treat condition
+        if (getCondition(caster, 'Safeguard')) {
+          removeCondition(caster, 'Safeguard')
         }
       }
       return new Log()
@@ -762,9 +759,8 @@ export const StatusMap: IStatusMap = {
     onTurnEnd: (caster: Pokemon, status: Status) => {
       // Lasts two turns
       if (status.turnsActive >= 2) {
-        const index = caster.conditions?.findIndex(condition => condition.name === 'Speechless')
-        if (index) {
-          caster.conditions!.splice(index, 1) // Treat condition
+        if (getCondition(caster, 'Speechless')) {
+          removeCondition(caster, 'Speechless')
         }
       }
       return new Log()
@@ -808,7 +804,7 @@ export const StatusMap: IStatusMap = {
     // we just won't have any support moves ever.
     onActivation: (target) => {
       target.movepool = target.movepool
-        .filter(m => SupportMoves.includes(m.name as MoveId))
+        .filter(m => !SupportMoves.includes(m.name as MoveId))
       return new Log()
     },
     onTargetMove: (inp) => {

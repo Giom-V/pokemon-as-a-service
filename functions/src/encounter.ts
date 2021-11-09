@@ -1269,8 +1269,10 @@ export const ENCOUNTERS: EncounterTable = {
         return badge.toString()
       }
     ).filter(
-      badge => SHINY_LIST.includes(badge) && !invalidList.includes(badge)
-    )
+      badge => {
+        const canBeShiny = Badge.match(badge, SHINY_LIST, MATCH_REQS).match
+        return canBeShiny && !invalidList.includes(badge)
+      })
     return {
       shinyMultipler: 2,
       list: validBadges as BadgeId[],
