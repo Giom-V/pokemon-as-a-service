@@ -579,13 +579,17 @@ test('Move - Sheer Cold', t => {
   const magikarp = {...MAGIKARP}
   const golem = {...GOLEM}
   const move = {...Movepool['Sheer Cold']}
-  
-  attack({
+  move.accuracy = 0.3
+
+  magikarp.type1 = 'Water'
+  magikarp.type2 = undefined
+  t.log(attack({
     caster: magikarp, casters: [magikarp],
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
-  })
-  t.is(move.accuracy, 0.19999999999999998, 'Sheer Cold is too accurate')
+  }))
+  t.log(move)
+  t.is(move.accuracy, 0.19999999999999998, 'Magikarp Sheer Cold is too accurate')
   
   magikarp.type2 = 'Ice'
   move.accuracy = 0.3
@@ -603,7 +607,7 @@ test('Move - Sheer Cold', t => {
     target: golem, targets: [golem],
     move, field: FIELD_BAY, prefix: 'Your',
   })
-  t.is(move.accuracy, 0, 'Sheer Cold is too accurate')
+  t.is(move.accuracy, 0, 'Golem Sheer Cold is too accurate')
 })
 
 test('Move - Nature Power', t => {
@@ -840,8 +844,8 @@ test('Substitute - Broke', t => {
   }))
   t.log(log)
   t.is(golem.currentHp, golem.totalHp * .75, 'Golem took damage')
-  t.true(log.msg.includes('The substitute took the damage'))
-  t.true(log.msg.includes('The substitute broke'))
+  t.true(log.msg.includes('The substitute took the damage'), 'Substitute did not take damage')
+  t.true(log.msg.includes('The substitute broke'), 'Substitute did not break')
 })
 
 test('Substitute - Sound', t => {
@@ -938,11 +942,11 @@ test('Status - ProtectWide', t => {
   })
   t.is(golem.currentHp, golem.totalHp, 'No damage should be done')
 
-  t.log(attack({
+  attack({
     caster: golem, casters: [golem],
     target: magikarp, targets: [magikarp],
     move, field: FIELD_BAY, prefix: 'Your',
-  }))
+  })
   t.not(magikarp.currentHp, magikarp.totalHp, 'Damage should be done')
 })
 

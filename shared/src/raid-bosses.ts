@@ -261,7 +261,7 @@ export const standardBosses: RaidBoss[][] = [
     condition: {
       hints: [{
         completed: () => {
-          const phase = SunCalc.getMoonIllumination(new Date())
+          const {phase} = SunCalc.getMoonIllumination(new Date())
           return phase >= 0.225 && phase <= 0.325 // Quarter-moon
         },
         msg: 'The moon is not in the right spot.'
@@ -480,7 +480,7 @@ export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}}
       species: Pokemon(P.Swablu, {var: 3})
     }],
     4: [{
-      species: Pokemon(P.Floatzel, {var: 2})
+      species: Pokemon(P.Floatzel, {var: 3})
     }, {
       species: Pokemon(P.Altaria, {var: 3})
     }]
@@ -531,7 +531,7 @@ export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}}
       species: Pokemon(P.Staravia, {var: 3})
     }],
     4: [{
-      species: Pokemon(P.Zebstrika, {var: 2})
+      species: Pokemon(P.Whimsicott, {var: 2})
     }, {
       species: Pokemon(P.Staraptor, {var: 3})
     }],

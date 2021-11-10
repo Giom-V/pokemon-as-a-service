@@ -93,12 +93,13 @@ interface AttackParams {
 export function attack(params: AttackParams): Log {
   const {caster, target, move, field, prefix, casters, targets} = params
   const log = new Log()
-  if (caster.currentHp <= 0) return log // Pokémon fainted. Exit now.
-  if (move === undefined) return log // No move is used. Exit now.
+  if (caster.currentHp <= 0) return log.add('[D] Caster fainted') // Pokémon fainted. Exit now.
+  if (move === undefined) return log.add('[D] Move is undefined') // No move is used. Exit now.
   if (!target) {
     console.warn('Target undefined', caster, move, prefix)
-    return log
+    return log.add('[D] Target does not exist')
   }
+  move.failed = false
   // Apply effects before attack occurs
   // Items
   const casterItem = caster.heldItem
@@ -180,7 +181,7 @@ export function attack(params: AttackParams): Log {
 
   // Will this fail once and not for others? I don't think so?
   log.push(move.onBeforeMove?.(moveInput))
-  if (move.failed) return log // No-op. Exit now.
+  if (move.failed) return log.add('[D] Move marked as failed') // No-op. Exit now.
 
   // Create move
   log.add(`${prefix} ${caster.species} used ${move.name}`)
@@ -188,12 +189,13 @@ export function attack(params: AttackParams): Log {
   const statusLog = new Log()
   const tempStatusLog = new Log();
   const effectArray: any[] = []
+  const originalAccuracy = move.accuracy
   // This might be verbose
   targetList.forEach(target => {
     if (!target) return
     // Reset
     move.failed = false
-    move.accuracy = Movepool[move.name].accuracy
+    move.accuracy = originalAccuracy
     moveInput.target = target
 
     if (targetItem && !target.heldItemConsumed && !field.magicRoom) {
@@ -1556,7 +1558,7 @@ exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, respons
 
 // Run at midnight every Wednesday
 const battleStadiumLeaderboardCron = {
-  timeoutSeconds: 180,
+  timeoutSeconds: 360,
   memory: '1GB'
 } as RuntimeOptions
 const allSettled = require('promise.allsettled');

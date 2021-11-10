@@ -42,7 +42,7 @@ export async function authorize(credentials, callback) {
  * @param {getEventsCallback} callback The callback for the authorized client.
  */
 async function getNewToken(oAuth2Client, callback) {
-  const token = require('./token.json')
+  const token = require('../../token.json')
   oAuth2Client.setCredentials(token)
   await callback(oAuth2Client)
 }
@@ -242,7 +242,7 @@ const adminSyncCron = {
 } as RuntimeOptions
 exports.admin_sync_cron = functions.runWith(adminSyncCron).pubsub.schedule('0 */23 * * *').onRun(async (_) => {
   try {
-    await authorize(require('./sheets-credentials.json'), syncBadgesToSheet);
+    await authorize(require('../../sheets-credentials.json'), syncBadgesToSheet);
   } catch (e) {
     throw new Error(e)
   }
