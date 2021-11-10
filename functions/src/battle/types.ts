@@ -4,7 +4,7 @@ import { TerrainType } from "../../../shared/src/locations-list"
 import { getCondition } from "./movepool"
 import { MoveId } from "../../../shared/src/type-move-meta"
 import { TerrainEvent } from "./terrain"
-import { TStatus } from "./status"
+import { StatusId } from "../../../shared/src/type-status"
 import { ItemId } from "../../../shared/src/type-item"
 
 export interface Pokemon extends PokemonDoc {
@@ -216,7 +216,7 @@ export interface Status {
   /**
    * The name of the status effect. Does not need to be user-friendly.
    */
-  name: TStatus
+  name: StatusId
   /**
    * Number of turns this status has been on this Pokemon.
    */
@@ -394,6 +394,8 @@ export class Log implements ILog {
 
   add(text?: string) {
     if (text) {
+      // Comment out this line in production to disable debug logging
+      if (text.startsWith('[D]')) return this
       this.msg.push(text)
     }
     return this

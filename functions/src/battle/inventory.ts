@@ -5,7 +5,7 @@ import { BadgeId, Type } from "../../../shared/src/pokemon/types"
 import { MoveId } from "../../../shared/src/type-move"
 import { Badge } from "../../../shared/src/badge2"
 import * as P from '../../../shared/src/type-pokemon'
-import {ItemId} from '../../../shared/src/type-item'
+import {BattleItemId, ItemId} from '../../../shared/src/type-item'
 import { ITEMS } from "../../../shared/src/items-list"
 import { typeMultiplier } from "../battle-frontier-2"
 import { randomItem } from "../utils"
@@ -13,7 +13,7 @@ import { typeMatchup } from "./matchup"
 import { get } from "../../../shared/src/pokemon"
 
 type Inventory = {
-  [name in ItemId]?: Item
+  [name in BattleItemId]: Item
 }
 
 const nop = () => { return new Log()}
@@ -821,6 +821,10 @@ export const Inventory: Inventory = {
     name: 'Castelia Cone',
     onTurnEnd: removeStatus(`ate a Castelia Cone. It recovered.`),
   },
+  shaloursable: {
+    name: 'Shalour Sable',
+    onTurnEnd: removeStatus(`ate a Shalour Sable. It recovered.`),
+  },
   choiceband: {
     name: 'Choice Band',
     onBattleStart: (caster) => {
@@ -1278,6 +1282,10 @@ export const Inventory: Inventory = {
     name: 'Fairy Gem',
     onCasterMove: gem('Fairy'),
   },
+  steelgem: {
+    name: 'Stel Gem',
+    onCasterMove: gem('Steel'),
+  },
   chilldrive: {
     name: 'Chill Drive',
   },
@@ -1336,6 +1344,18 @@ export const Inventory: Inventory = {
   },
   powerherb: {
     name: 'Power Herb',
+  },
+  assaultvest: {
+    name: 'Assault Vest',
+    onBattleStart: () => {
+      return new Log().add('TODO: Item should not be available yet.')
+    }
+  },
+  weaknesspolicy: {
+    name: 'weaknesspolicy',
+    onBattleStart: () => {
+      return new Log().add('TODO: Item should not be available yet.')
+    }
   },
   venusaurite: {
     name: 'Venusaurite',

@@ -716,12 +716,12 @@ const ITEMS_OTHER: ItemList = {
   },
 }
 
-const BERRY_SIMPLE = (label, description): Berry => {
+const BERRY_SIMPLE = (label, description, battle = true): Berry => {
   return {
     label, category: 'berry',
     description,
     buy: 8, sell: 4,
-    battle: true, daycare: false,
+    battle, daycare: false,
     growTime: 36, yield: {min: 4, max: 10},
   }
 }
@@ -789,7 +789,7 @@ const ITEMS_BERRIES: BerryList = {
   chesto: BERRY_SIMPLE('Chesto Berry', 'A berry that treats sleep when eaten.'),
   lum: BERRY_SIMPLE('Lum Berry', 'A berry that heals any status condition when eaten.'),
   pecha: BERRY_SIMPLE('Pecha Berry', 'A berry that treats poison when eaten.'), 
-  leppa: BERRY_SIMPLE('Leppa Berry', 'A berry that admittedly does not really do anything when eaten.'),
+  leppa: BERRY_SIMPLE('Leppa Berry', 'A berry that admittedly does not really do anything when eaten.', false),
   persim: BERRY_SIMPLE('Persim Berry', 'A berry that treats confusion when eaten.'),
   pomeg: BERRY_FRIENDSHIP('Pomeg Berry'),
   kelpsy: BERRY_FRIENDSHIP('Kelpsy Berry'),

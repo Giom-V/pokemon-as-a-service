@@ -4,3 +4,30 @@ const validItems = Object.keys(ITEMS)
 
 console.log(`export type ItemId =`)
 console.log(' ', validItems.map(item => `'${item}'`).join(' |\n  '))
+
+function generateTypeForCategory(label, cat) {
+  const filteredItems = Object.entries(ITEMS)
+    .filter(([key, value]) => value.category === cat)
+    .map(([key, value]) => key)
+
+  console.log(`export type ${label} =`)
+  console.log(' ', filteredItems.map(item => `'${item}'`).join(' |\n  '))
+}
+
+function generateTypeForPredicate(label, fn) {
+  const filteredItems = Object.entries(ITEMS)
+    .filter(([key, value]) => fn(value))
+    .map(([key, value]) => key)
+
+  console.log(`export type ${label} =`)
+  console.log(' ', filteredItems.map(item => `'${item}'`).join(' |\n  '))
+}
+
+generateTypeForCategory('PokeballId', 'balls')
+generateTypeForCategory('BerryId', 'berry')
+generateTypeForCategory('FertilizerId', 'fertilizer')
+generateTypeForCategory('MegaStoneId', 'megastone')
+// Use this to populate inventory.ts
+// TMs / TRs are loaded separately
+generateTypeForPredicate('BattleItemId', (v) => v.battle && !(v.category === 'tms' || v.category === 'trs'))
+generateTypeForPredicate('TmTrId', (v) => v.category === 'tms' || v.category === 'trs')

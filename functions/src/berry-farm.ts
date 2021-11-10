@@ -8,6 +8,7 @@ import { Badge } from '../../shared/src/badge2'
 import { randomItem } from './utils'
 import {getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, fertilizerMutation, getFertilizerPokemon} from '../../shared/src/farming'
 import { salamander } from './salamander'
+import { BerryId, FertilizerId } from '../../shared/src/type-item'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -20,12 +21,12 @@ const SHINY_RATE = (hiddenItemsFound: string[]) => {
 }
 
 interface BerryEntry {
-  item: ItemId,
+  item: BerryId,
   harvest: number,
-  fertilizer: ItemId
+  fertilizer: FertilizerId
 }
 
-export function isMutationPossible(berries: (BerryEntry | undefined)[]): ItemId | boolean {
+export function isMutationPossible(berries: (BerryEntry | undefined)[]): BerryId | boolean {
   const [l, c, r] = berries
   const pairings = [[l, c], [c, l], [c, r], [r, c]]
   for (const pairing of pairings) {
@@ -119,7 +120,7 @@ export const berry_plot = functions.https.onCall(async (data, context) => {
 })
 
 interface BerryPlantParams {
-  berry: ItemId
+  berry: BerryId
   index: number
 }
 
@@ -255,7 +256,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
 
 interface BerryFertilizeParams {
   index: number
-  fertilizer: ItemId | ItemId[]
+  fertilizer: FertilizerId | FertilizerId[]
 }
 
 export const berry_fertilize = functions.https.onCall(async (data: BerryFertilizeParams, context) => {

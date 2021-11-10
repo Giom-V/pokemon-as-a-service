@@ -1,5 +1,5 @@
 import { Pokemon, Move, logDamage, Status, Stat, Log, logHeal, MoveInput } from "./types"
-import { StatusMap, TStatus } from "./status"
+import { StatusMap } from "./status"
 import * as Pkmn from '../../../shared/src/pokemon'
 import { randomItem } from "../utils"
 import { Weathers } from "./weather"
@@ -7,6 +7,7 @@ import { TerrainType, } from "../../../shared/src/locations-list"
 import { Type } from "../../../shared/src/pokemon/types"
 import { ITEMS } from "../../../shared/src/items-list"
 import { ItemId } from "../../../shared/src/type-item"
+import { StatusId } from "../../../shared/src/type-status"
 import { MoveId } from '../../../shared/src/type-move-meta'
 
 import { typeMatchup } from "./matchup"
@@ -263,7 +264,7 @@ const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move, msg: string
   return new Log()
 }
 
-const multiTurnOnBeforeMove = (inp: MoveInput, status: TStatus, startMsg: string, endMsg: string): Log => {
+const multiTurnOnBeforeMove = (inp: MoveInput, status: StatusId, startMsg: string, endMsg: string): Log => {
   const {caster, move} = inp
   const condition = getCondition(caster, status)
   const hasPowerHerb = caster.heldItemKey === 'powerherb' && !caster.heldItemConsumed
@@ -285,7 +286,7 @@ const multiTurnOnBeforeMove = (inp: MoveInput, status: TStatus, startMsg: string
   return log
 }
 
-const multiTurnOnAfterMove = (inp: MoveInput, status: TStatus) => {
+const multiTurnOnAfterMove = (inp: MoveInput, status: StatusId) => {
   const {move, caster} = inp
   if (move['turnone']) {
     // If you started the move correctly, ie. not paralyzed, set the status
@@ -310,11 +311,15 @@ const ohko = (inp: MoveInput) => {
     move.power = 3 // Fix power
   }
   if (move.type === 'Ice' && (target.type1 === 'Ice' || target.type2 === 'Ice')) {
-    move.accuracy = 0 // Sheer Cold fails
+    move.accuracy = 0 // Sheer Cold fails on Ice-types
+    return new Log().add('[D] Cannot hit ice types')
   }
   if (move.type === 'Ice' && !(caster.type1 === 'Ice' || caster.type2 === 'Ice')) {
    // 10% accuracy drop if Sheer Cold user is not Ice-type.
+    const log = new Log().add('[D] Acc: ' + move.accuracy)
     move.accuracy -= .1
+    log.add('[D] New acc: ' + move.accuracy)
+    return log
   }
   return new Log()
 }
@@ -355,7 +360,7 @@ export const APPLY_TEMP_STATUS = (target: Pokemon, status: Status, msg?: string)
   return log
 }
 
-export const getCondition = (target: Pokemon, status: TStatus) => {
+export const getCondition = (target: Pokemon, status: StatusId) => {
   if (!target.conditions) {
     return undefined
   }
@@ -367,7 +372,7 @@ export const getCondition = (target: Pokemon, status: TStatus) => {
   return undefined
 }
 
-export const removeCondition = (target: Pokemon, status: TStatus) => {
+export const removeCondition = (target: Pokemon, status: StatusId) => {
   if (!target.conditions) {
     return
   }

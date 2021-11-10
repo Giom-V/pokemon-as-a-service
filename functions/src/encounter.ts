@@ -6,8 +6,7 @@ import { season, Location, WeatherType, TerrainType, RegionType } from '../../sh
 import * as Pkmn from '../../shared/src/pokemon'
 import { BadgeId, PokemonDoc } from '../../shared/src/pokemon/types'
 import { CLEAR_BELL, SHINY_CHARM, CATCH_CHARM_RBY, CATCH_CHARM_GSC, CATCH_CHARM_RSE, CATCH_CHARM_DPPT } from '../../shared/src/quests'
-import { SHINY_LIST } from '../../shared/src/shiny'
-import { ItemId } from '../../shared/src/type-item'
+import { ItemId, PokeballId } from '../../shared/src/type-item'
 import * as P from '../../shared/src/type-pokemon'
 
 import spacetime from 'spacetime'
@@ -1229,7 +1228,7 @@ const invalidList = [
 ]
 
 type EncounterTable = {
-  [key in ItemId]?: (user: Users.Doc, time: Date, location?: Location) => Encounter;
+  [key in PokeballId]: (user: Users.Doc, time: Date, location?: Location) => Encounter;
 };
 
 interface Encounter {
@@ -1270,8 +1269,9 @@ export const ENCOUNTERS: EncounterTable = {
       }
     ).filter(
       badge => {
-        const canBeShiny = Badge.match(badge, SHINY_LIST, MATCH_REQS).match
-        return canBeShiny && !invalidList.includes(badge)
+        // const canBeShiny = Badge.match(badge, SHINY_LIST, MATCH_REQS).match
+        return !invalidList.includes(badge)
+        // return canBeShiny && !invalidList.includes(badge)
       })
     return {
       shinyMultipler: 2,
@@ -1285,6 +1285,21 @@ export const ENCOUNTERS: EncounterTable = {
       shinyMultipler: 3,
       list,
       guaranteedItem
+    }
+  },
+  // Placed here for completion
+  beastball: () => {
+    return {
+      shinyMultipler: 0,
+      list: [],
+      guaranteedItem: nop,
+    }
+  },
+  cherishball: () => {
+    return {
+      shinyMultipler: 0,
+      list: [],
+      guaranteedItem: nop,
     }
   },
 }

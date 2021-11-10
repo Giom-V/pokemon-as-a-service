@@ -1,0 +1,13 @@
+const {Globe} = require('../../functions/lib/shared/src/locations-list')
+
+const validLocales = Object.keys(Globe)
+
+console.log(`export type LocationId =`)
+console.log(' ', validLocales.map(item => `'${item}'`).join(' |\n  '))
+
+console.log('export const locationArray = [')
+console.log(validLocales.map(item => `  '${item}'`).join(',\n'))
+console.log(']')
+
+// For some debugging/visualization purposes
+console.log('const locationCount = ', validLocales.length)

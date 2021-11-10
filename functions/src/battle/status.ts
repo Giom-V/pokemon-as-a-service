@@ -5,11 +5,15 @@ import { MoveId, SupportMoves } from "../../../shared/src/type-move-meta"
 
 const nop = () => { return new Log()}
 
-type IStatusMap = {
-  [key: string]: Status
+/**
+ * Pass-through function to assure type
+ */
+function ensure(status: Status) {
+  return status
 }
-export const StatusMap: IStatusMap = {
-  'Aqua Rung': {
+
+export const StatusMap = {
+  'Aqua Rung': ensure({
     name: 'Aqua Rung',
     turnsActive: 0,
     onTurnEnd: (target) => { 
@@ -17,16 +21,16 @@ export const StatusMap: IStatusMap = {
       log.add(`${target.species} healed some health from its aqua ring`)
       return log
     },
-  },
-  'Already Hit': {
+  }),
+  'Already Hit': ensure({
     name: 'Already Hit',
     turnsActive: 0,
     onTurnEnd: (target) => {
       removeCondition(target, 'Already Hit')
       return new Log()
     }
-  },
-  Asleep: {
+  }),
+  Asleep: ensure({
     name: 'Asleep',
     turnsActive: 0,
     onTurnStart: (status, target, move) => {
@@ -41,12 +45,12 @@ export const StatusMap: IStatusMap = {
       move.failed = true
       return new Log().add(`${target.species} is fast asleep`)
     },
-  },
-  Biding: {
+  }),
+  Biding: ensure({
     name: 'Biding',
     turnsActive: 0,
-  },
-  Bound: {
+  }),
+  Bound: ensure({
     name: 'Bound',
     turnsActive: 0,
     onTurnEnd: (target, status) => { 
@@ -66,8 +70,8 @@ export const StatusMap: IStatusMap = {
 
       return log
     },
-  },
-  Burn: {
+  }),
+  Burn: ensure({
     name: 'Burn',
     turnsActive: 0,
     onActivation: (target) => {
@@ -88,11 +92,11 @@ export const StatusMap: IStatusMap = {
       target.attack *= 1.5
       return new Log()
     }
-  },
+  }),
   /**
    * For the move Charge.
    */
-  Charged: {
+  Charged: ensure({
     name: 'Charged', turnsActive: 0,
     onTargetMove: ({caster, move}) => {
       if (move.type === 'Electric') {
@@ -101,15 +105,15 @@ export const StatusMap: IStatusMap = {
       }
       return new Log()
     },
-  },
+  }),
   /**
    * Charging for 2-turn moves
    */
-  Charging: {
+  Charging: ensure({
     name: 'Charging',
     turnsActive: 0,
-  },
-  Confusion: {
+  }),
+  Confusion: ensure({
     name: 'Confusion',
     turnsActive: 0,
     onTurnStart: (status, target, move) => {
@@ -126,8 +130,8 @@ export const StatusMap: IStatusMap = {
       }
       return new Log()
     },
-  },
-  Drowsy: {
+  }),
+  Drowsy: ensure({
     name: 'Drowsy', turnsActive: 0,
     onTurnEnd: (battler, status) => {
       if (status.turnsActive >= 2) {
@@ -137,8 +141,8 @@ export const StatusMap: IStatusMap = {
       }
       return new Log()
     }
-  },
-  Electrified: {
+  }),
+  Electrified: ensure({
     name: 'Electrified', turnsActive: 0,
     onTargetMove: ({move}) => {
       move.type = 'Electric'
@@ -148,8 +152,8 @@ export const StatusMap: IStatusMap = {
       removeCondition(battler, 'Electrified')
       return new Log()
     },
-  },
-  Encore: {
+  }),
+  Encore: ensure({
     name: 'Encore',
     turnsActive: 0,
     onTurnEnd: (target) => {
@@ -169,8 +173,8 @@ export const StatusMap: IStatusMap = {
       const msg = randomItem(breakages)
       return new Log().add(msg)
     },
-  },
-  Enduring: {
+  }),
+  Enduring: ensure({
     name: 'Enduring', turnsActive: 0,
     onTurnEnd: (battler) => {
       removeCondition(battler, 'Enduring')
@@ -183,15 +187,15 @@ export const StatusMap: IStatusMap = {
       }
       return new Log()
     }
-  },
-  Energized: {
+  }),
+  Energized: ensure({
     name: 'Energized', turnsActive: 0,
     onTurnStart: (status, target, move) => {
       move.criticalHit *= 2
       return new Log()
     },
-  },
-  'Fire Trap': {
+  }),
+  'Fire Trap': ensure({
     name: 'Fire Trap',
     turnsActive: 0,
     onTurnEnd: (target, status) => {
@@ -209,8 +213,8 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-  },
-  Flinch: {
+  }),
+  Flinch: ensure({
     name: 'Flinch',
     turnsActive: 0,
     onTurnStart: (status, target, move) => {
@@ -222,8 +226,8 @@ export const StatusMap: IStatusMap = {
       removeCondition(target, 'Flinch')
       return new Log()
     },
-  },
-  Float: {
+  }),
+  Float: ensure({
     name: 'Float',
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
@@ -235,8 +239,8 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-  },
-  FloatUnintentional: {
+  }),
+  FloatUnintentional: ensure({
     name: 'FloatUnintentional',
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
@@ -259,8 +263,8 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-  },
-  Focused: {
+  }),
+  Focused: ensure({
     name: 'Focused',
     turnsActive: 0,
     onActivation: (caster) => {
@@ -277,8 +281,8 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-  },
-  Frozen: {
+  }),
+  Frozen: ensure({
     name: 'Frozen',
     turnsActive: 0,
     onActivation: () => { return new Log()},
@@ -290,8 +294,8 @@ export const StatusMap: IStatusMap = {
       move.failed = true
       return new Log().add(`${target.species} is frozen solid`)
     },
-  },
-  Grounded: {
+  }),
+  Grounded: ensure({
     name: 'Grounded',
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
@@ -310,8 +314,8 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-  },
-  Immobile: {
+  }),
+  Immobile: ensure({
     name: 'Immobile',
     turnsActive: 0,
     // Mirror conditions for Fly/InAir
@@ -340,8 +344,8 @@ export const StatusMap: IStatusMap = {
     onTurnEnd: (target) => {
       return new Log()
     },
-  },
-  Infatuated: {
+  }),
+  Infatuated: ensure({
     name: 'Infatuated',
     turnsActive: 0,
     onTurnStart: (status, target, move) => {
@@ -358,8 +362,8 @@ export const StatusMap: IStatusMap = {
       }
       return new Log()
     },
-  },
-  Ingrained: {
+  }),
+  Ingrained: ensure({
     name: 'Ingrained',
     turnsActive: 0,
     onTurnEnd: (target) => { 
@@ -367,8 +371,8 @@ export const StatusMap: IStatusMap = {
       log.add(`${target.species} healed some health from its roots`)
       return log
     },
-  },
-  Minimized: {
+  }),
+  Minimized: ensure({
     name: 'Minimized', turnsActive: 0,
     onTargetMove: ({move}) => {
       // This move, while increasing your evasion, makes you more vulnerable to
@@ -382,8 +386,8 @@ export const StatusMap: IStatusMap = {
       }
       return new Log()
     }
-  },
-  Seeded: {
+  }),
+  Seeded: ensure({
     name: 'Seeded',
     turnsActive: 0,
     onTurnEnd: (target, status) => { 
@@ -397,8 +401,8 @@ export const StatusMap: IStatusMap = {
       log.add(`${target.species}'s health was sapped by ${caster.species}`)
       return log
     },
-  },
-  Levitating: {
+  }),
+  Levitating: ensure({
     name: 'Levitating',
     turnsActive: 0,
     onTargetMove: ({move}) => {
@@ -409,8 +413,8 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-  },
-  Lucky: {
+  }),
+  Lucky: ensure({
     name: 'Lucky',
     turnsActive: 0,
     onTargetMove: ({move}) => {
@@ -425,8 +429,8 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-  },
-  MatUp: {
+  }),
+  MatUp: ensure({
     name: 'MatUp',
     turnsActive: 0,
     onTurnEnd: (caster) => {
@@ -440,8 +444,8 @@ export const StatusMap: IStatusMap = {
       }
       return new Log() // No protection
     },
-  },
-  Outraged: {
+  }),
+  Outraged: ensure({
     name: 'Outraged',
     turnsActive: 0,
     onTurnEnd: (caster, status) => {
@@ -452,8 +456,8 @@ export const StatusMap: IStatusMap = {
       }
       return nop()
     },
-  },
-  Thrashing: {
+  }),
+  Thrashing: ensure({
     name: 'Thrashing',
     turnsActive: 0,
     onTurnEnd: (caster, status) => {
@@ -464,8 +468,8 @@ export const StatusMap: IStatusMap = {
       }
       return nop()
     },
-  },
-  'Petal Dancing': {
+  }),
+  'Petal Dancing': ensure({
     name: 'Petal Dancing',
     turnsActive: 0,
     onTurnEnd: (caster, status) => {
@@ -476,8 +480,8 @@ export const StatusMap: IStatusMap = {
       }
       return nop()
     },
-  },
-  Paralyzed: {
+  }),
+  Paralyzed: ensure({
     name: 'Paralyzed',
     turnsActive: 0,
     onActivation: (target) => { 
@@ -495,8 +499,8 @@ export const StatusMap: IStatusMap = {
       target.speed *= 1.5
       return new Log()
     }
-  },
-  Poison: {
+  }),
+  Poison: ensure({
     name: 'Poison',
     turnsActive: 0,
     onTurnEnd: (target) => { 
@@ -509,8 +513,8 @@ export const StatusMap: IStatusMap = {
       log.add(`${target.species} took some damage from poison`)
       return log
     },
-  },
-  PoisonBad: {
+  }),
+  PoisonBad: ensure({
     name: 'PoisonBad',
     turnsActive: 0,
     onTurnEnd: (target, status) => {
@@ -525,8 +529,8 @@ export const StatusMap: IStatusMap = {
       log.add(`${target.species} took more damage from the severe poison`)
       return log
     },
-  },
-  Powdered: {
+  }),
+  Powdered: ensure({
     name: 'Powdered', turnsActive: 0,
     onTargetMove: ({caster, move}) => {
       if (move.type !== 'Fire') return new Log()
@@ -544,8 +548,8 @@ export const StatusMap: IStatusMap = {
       removeCondition(caster, 'Powdered')
       return new Log()
     }
-  },
-  Protect: {
+  }),
+  Protect: ensure({
     name: 'Protect',
     turnsActive: 0,
     onTurnEnd: (caster) => {
@@ -556,8 +560,8 @@ export const StatusMap: IStatusMap = {
       move.failed = true // Move fails
       return new Log().add(`${target.species} protected itself!`)
     },
-  },
-  ProtectCrafty: {
+  }),
+  ProtectCrafty: ensure({
     name: 'ProtectCrafty',
     turnsActive: 0,
     onTurnEnd: (caster) => {
@@ -571,8 +575,8 @@ export const StatusMap: IStatusMap = {
       }
       return new Log() // No protection
     },
-  },
-  ProtectKing: {
+  }),
+  ProtectKing: ensure({
     name: 'ProtectKing',
     turnsActive: 0,
     onTurnEnd: (caster) => {
@@ -588,8 +592,8 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-  },
-  ProtectSpiky: {
+  }),
+  ProtectSpiky: ensure({
     name: 'ProtectSpiky',
     turnsActive: 0,
     onTurnEnd: (caster) => {
@@ -606,8 +610,8 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-  },
-  Quick: {
+  }),
+  Quick: ensure({
     name: 'Quick',
     turnsActive: 0,
     onActivation: (caster: Pokemon) => {
@@ -624,8 +628,8 @@ export const StatusMap: IStatusMap = {
       }
       return new Log()
     },
-  },
-  ProtectQuick: {
+  }),
+  ProtectQuick: ensure({
     name: 'ProtectQuick',
     turnsActive: 0,
     onTurnEnd: (caster) => {
@@ -639,8 +643,8 @@ export const StatusMap: IStatusMap = {
       }
       return new Log() // No protection
     },
-  },
-  ProtectWide: {
+  }),
+  ProtectWide: ensure({
     name: 'ProtectWide',
     turnsActive: 0,
     onTurnEnd: (caster) => {
@@ -655,12 +659,12 @@ export const StatusMap: IStatusMap = {
       }
       return new Log() // No protection
     },
-  },
-  Raid: {
+  }),
+  Raid: ensure({
     name: 'Raid',
     turnsActive: 0,
-  },
-  'Raid Protect': {
+  }),
+  'Raid Protect': ensure({
     name: 'Raid Protect',
     turnsActive: 0,
     onActivation: (caster) => {
@@ -710,8 +714,8 @@ export const StatusMap: IStatusMap = {
       }
       return log
     }
-  },
-  Recharge: {
+  }),
+  Recharge: ensure({
     name: 'Recharge',
     turnsActive: 0,
     onTargetMove: ({caster, move}) => {
@@ -723,8 +727,8 @@ export const StatusMap: IStatusMap = {
       // This should never happen.
       return new Log()
     },
-  },
-  Safeguard: {
+  }),
+  Safeguard: ensure({
     name: 'Safeguard',
     turnsActive: 0,
     onTurnEnd: (caster: Pokemon, status: Status) => {
@@ -745,8 +749,8 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-  },
-  Speechless: {
+  }),
+  Speechless: ensure({
     name: 'Speechless',
     turnsActive: 0,
     onTurnStart: (status, _, move) => {
@@ -765,8 +769,8 @@ export const StatusMap: IStatusMap = {
       }
       return new Log()
     },
-  },
-  Substituting: {
+  }),
+  Substituting: ensure({
     name: 'Substituting',
     turnsActive: 0,
     onActivation: (caster) => {
@@ -793,12 +797,12 @@ export const StatusMap: IStatusMap = {
       // Sound-based moves break through sub
       return new Log()
     },
-  },
-  Switcherooed: {
+  }),
+  Switcherooed: ensure({
     name: 'Switcherooed',
     turnsActive: 0,
-  },
-  Taunted: {
+  }),
+  Taunted: ensure({
     name: 'Taunted', turnsActive: 0,
     // For purposes of this game, to make things simpler,
     // we just won't have any support moves ever.
@@ -814,8 +818,8 @@ export const StatusMap: IStatusMap = {
       }
       return new Log()
     }
-  },
-  Underground: {
+  }),
+  Underground: ensure({
     name: 'Underground',
     turnsActive: 0,
     onTargetMove: ({move}) => {
@@ -826,8 +830,8 @@ export const StatusMap: IStatusMap = {
       move.accuracy = 0
       return new Log()
     },
-  },
-  Underwater: {
+  }),
+  Underwater: ensure({
     name: 'Underwater',
     turnsActive: 0,
     onTargetMove: ({move}) => {
@@ -838,8 +842,8 @@ export const StatusMap: IStatusMap = {
       move.accuracy = 0
       return new Log()
     },
-  },
-  InAir: {
+  }),
+  InAir: ensure({
     name: 'InAir',
     turnsActive: 0,
     onTargetMove: ({move}) => {
@@ -856,8 +860,8 @@ export const StatusMap: IStatusMap = {
       move.accuracy = 0
       return new Log()
     },
-  },
-  Bouncing: {
+  }),
+  Bouncing: ensure({
     name: 'Bouncing',
     turnsActive: 0,
     onTargetMove: ({move}) => {
@@ -874,8 +878,8 @@ export const StatusMap: IStatusMap = {
       move.accuracy = 0
       return new Log()
     },
-  },
-  SkyDropping: {
+  }),
+  SkyDropping: ensure({
     name: 'SkyDropping',
     turnsActive: 0,
     onTargetMove: ({move}) => {
@@ -892,16 +896,16 @@ export const StatusMap: IStatusMap = {
       move.accuracy = 0
       return new Log()
     },
-  },
-  AShadow: {
+  }),
+  AShadow: ensure({
     name: 'AShadow',
     turnsActive: 0,
     onTargetMove: ({move}) => {
       move.accuracy = 0
       return new Log()
     },
-  },
-  Wishful: {
+  }),
+  Wishful: ensure({
     name: 'Wishful',
     turnsActive: 0,
     onTurnEnd: (target, status) => {
@@ -919,24 +923,25 @@ export const StatusMap: IStatusMap = {
       }
       return log
     },
-  },
-  WindingRazors: {
+  }),
+  WindingRazors: ensure({
     name: 'WindingRazors',
     turnsActive: 0,
-  },
-  SkullDrawn: {
+  }),
+  SkullDrawn: ensure({
     name: 'SkullDrawn',
     turnsActive: 0,
-  },
-  SkyPrepared: {
+  }),
+  SkyPrepared: ensure({
     name: 'SkyPrepared',
     turnsActive: 0,
-  },
-  Geomancying: {
+  }),
+  Geomancying: ensure({
     name: 'Geomancying',
     turnsActive: 0,
-  },
+  }),
 }
 
-export type TStatus = string // Below suggests string | number??
+// type tsm = typeof StatusMap
 // export type TStatus = keyof typeof StatusMap
+// keyof typeof StatusMap
