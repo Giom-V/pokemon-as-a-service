@@ -993,6 +993,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Rollout', 'Screech'],
+      ['Gyro Ball', 'Venom Drench'],
     ],
   }),
   'potw-544': ensurePkmnBuilder({
@@ -1010,7 +1011,8 @@ export const unovaBuilder = {
       'Attract', 'Substitute', 
     ],
     novelMoves: [[],
-      ['Rollout', 'Venom Drench'],
+      ['Rollout', 'Screech'],
+      ['Gyro Ball', 'Venom Drench'],
     ],
   }),
   'potw-545': ensurePkmnBuilder({
@@ -1029,7 +1031,8 @@ export const unovaBuilder = {
       'Attract', 'Substitute', 
     ],
     novelMoves: [[],
-      ['Rock Slide', 'Venom Drench'],
+      ['Rock Slide', 'Screech'],
+      ['Smart Strike', 'Venom Drench'],
     ],
   }),
   'potw-546': ensurePkmnBuilder({
@@ -2059,6 +2062,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Electro Ball', 'Poison Sting', 'Magnet Rise'],
+      ['Mega Drain', 'Camouflage'],
     ],
   }),
   'potw-596': ensurePkmnBuilder({
@@ -2077,6 +2081,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Electro Ball', 'Cross Poison', 'Magnet Rise'],
+      ['Giga Drain', 'Camouflage'],
     ],
   }),
   'potw-597': ensurePkmnBuilder({
@@ -2096,6 +2101,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Rollout', 'Ingrain'],
+      ['Pin Missile', 'Gravity'],
     ],
   }),
   'potw-598': ensurePkmnBuilder({
