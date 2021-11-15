@@ -103,6 +103,14 @@ class MyBag extends PolymerElement {
       </collapsible-card>
 
       <collapsible-card>
+        <span slot="title">Mega Stones</span>
+        <i>Items that a Pokémon can hold in 
+          <a href='/battle-stadium'>battles</a> to bring out their full power.
+        </i>
+        <div id='items-megastone'></div>
+      </collapsible-card>
+
+      <collapsible-card>
         <span slot="title">TMs</span>
         <i>Let your Pokémon learn a new move
           <a href='/battle-stadium'>while battling</a> to get an advantage
@@ -196,6 +204,7 @@ class MyBag extends PolymerElement {
       key: '',
       tms: '',
       trs: '',
+      megastone: '',
     }
     for (const [key, value] of ItemEntries(items)) {
       if (value <= 0 || isNaN(value)) {
@@ -245,6 +254,7 @@ class MyBag extends PolymerElement {
     this.$['items-key'].innerHTML = htmlOuts['key'];
     this.$['items-tms'].innerHTML = htmlOuts['tms'];
     this.$['items-trs'].innerHTML = htmlOuts['trs'];
+    this.$['items-megastone'].innerHTML = htmlOuts['megastone'];
 
     window.requestAnimationFrame(async () => {
       const handleDialog = (item) => {
@@ -370,7 +380,7 @@ class MyBag extends PolymerElement {
     });
 
     this.set('tmtrs', Object.entries(ITEMS)
-      .filter(([key, value]) => value.category === 'tms' || value.category === 'trs')
+      .filter(([key, value]) => value.category === 'tms' /*|| value.category === 'trs'*/)
       .map(([key, value]) => ({...value, key, move: key.substring(3)}))
     )
   }
@@ -386,7 +396,7 @@ class MyBag extends PolymerElement {
       const novelMoves = pkmn.novelMoves[variant]
       console.log(variant, novelMoves)
 
-      document.getElementById('quest-dialog-head').innerText = 'Confirm Tutoring'
+      document.getElementById('quest-dialog-head').innerText = 'Confirm Item Use'
       document.getElementById('quest-dialog-details').innerHTML = `
         Use <strong>${item}</strong> on
         <stong>${pkmn.species}</strong>?
@@ -407,12 +417,14 @@ class MyBag extends PolymerElement {
         document.getElementById('btn-confirm').onclick = async () => {
           try {
             console.debug({ species: selection, item })
-            // await firebase.functions()
-            //   .httpsCallable('use_tmtr')({ species: selection, item })
-            document.getElementById('quest-dialog-details').innerHTML = 'Not ready yet!'
+            await firebase.functions()
+              .httpsCallable('use_tmtr')({ species: selection, item })
+              document.getElementById('quest-dialog-details').innerHTML = `
+                ${pkmn.species} learned ${move}!
+              `
           } catch (e) {
             console.error(e)
-            alert('Error', e)
+            document.getElementById('quest-dialog-details').innerHTML = e
           }
         }
       })

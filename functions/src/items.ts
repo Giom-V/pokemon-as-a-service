@@ -299,9 +299,9 @@ export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, cont
     throw new functions.https.HttpsError('failed-precondition',
       `${item} is not an item`)
   }
-  if (itemDb.category !== 'tms' && itemDb.category !== 'trs') {
+  if (itemDb.category !== 'tms' /*&& itemDb.category !== 'trs'*/) {
     throw new functions.https.HttpsError('failed-precondition',
-      `Item ${item} cannot be used in this context`)
+      `There's a time and place for everything, but ${item} cannot be used now`)
   }
 
   const {badge, move} = await db.runTransaction(async (t) => {
