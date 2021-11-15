@@ -1,4 +1,4 @@
-const { get } = require('./functions/lib/shared/pokemon');
+const { get } = require('./functions/lib/shared/src/pokemon');
 
 const admin = require('firebase-admin');
 async function main() {
