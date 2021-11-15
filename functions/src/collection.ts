@@ -163,12 +163,12 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         (Swarms[location.region] === selectedPokemon ? 1.5 : 1) // Swarms are slightly improved.
   
       const badge = new Badge(selectedPokemon)
-      const canBeShiny = Badge.match(selectedPokemon, SHINY_LIST, MATCH_REQS).match
+      const dbPkmn = Pkmn.get(selectedPokemon)!
+      const canBeShiny = dbPkmn.shiny === 'WILD'
       if (canBeShiny && Math.random() < shiny) {
         // Oh wow it's a shiny!
         badge.shiny = true
       }
-      const dbPkmn = Pkmn.get(selectedPokemon)!
       if (Swarms[location.region] === selectedPokemon && Math.random() < 0.33) {
         // 33% chance for Swarm Pokemon to be a variant
         badge.variant = randomVariant(dbPkmn)
