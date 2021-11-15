@@ -446,7 +446,9 @@ class BattleStadium extends PolymerElement {
         </tr>
       </thead>
       <tbody>`
-    for (let i = 0; i < 5; i++) {
+    // Handle the case where the leaderboard has less than 5 entries
+    const leaderboardLength = Math.min(topWinsWeekly.length, 5)
+    for (let i = 0; i < leaderboardLength; i++) {
       const percent = Math.floor(topRatio[i].percent * 10000) / 100
       html += `<tr>
         <td>${topPokemon[i]}</td>
