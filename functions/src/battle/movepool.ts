@@ -324,6 +324,22 @@ const ohko = (inp: MoveInput) => {
   return new Log()
 }
 
+const weatherDependentHeal = (inp: MoveInput) => {
+  // This move recovers its HP depending upon the weather.
+  // If no weather is in effect, it heals the user by 50% of their maximum
+  // Hit Points. If Sunny Day is in effect, this move heals the user by 66.66%
+  // of its maximum Hit Points and if Rain Dance, Hail or Sandstorm is in
+  // effect, this move heals the user by 25% of their maximum Hit Points.
+  const {field, caster} = inp
+  if (field.weather.name === 'Heat Wave') {
+    return logHeal(caster, caster.totalHp * 0.67)
+  }
+  if (['Hail', 'Rain', 'Sandstorm', 'Fog'].includes(field.weather.name)) {
+    return logHeal(caster, caster.totalHp / 4)
+  }
+  return logHeal(caster, caster.totalHp / 2)
+}
+
 export const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
   if (!target.status) {
     target.status = {...status}
@@ -2932,6 +2948,8 @@ export const Movepool: Movepool = {
       const log = new Log()
       if (target.type1 === 'Flying' || target.type2 === 'Flying') {
         APPLY_TEMP_STATUS(target, {...StatusMap['Grounded']}, `${target.species} landed.`)
+      } else if (getCondition(target, 'Float') || getCondition(target, 'FloatUnintentional') || getCondition(target, 'Levitating')) {
+        APPLY_TEMP_STATUS(target, {...StatusMap['Grounded']}, `${target.species} landed.`)
       } else {
         APPLY_TEMP_STATUS(target, {...StatusMap['Grounded']})
       }
@@ -4281,19 +4299,7 @@ export const Movepool: Movepool = {
     power: 0, criticalHit: 0, accuracy: Infinity,
     flavor: `The user repairs damage with moonlight. The amount healed depends on the sun's strength.`,
     onAfterMove: (inp) => {
-      // This move recovers its HP depending upon the weather.
-      // If no weather is in effect, it heals the user by 50% of their maximum
-      // Hit Points. If Sunny Day is in effect, this move heals the user by 66.66%
-      // of its maximum Hit Points and if Rain Dance, Hail or Sandstorm is in
-      // effect, this move heals the user by 25% of their maximum Hit Points.
-      const {field, caster} = inp
-      if (field.weather.name === 'Heat Wave') {
-        return logHeal(caster, caster.totalHp * 0.67)
-      }
-      if (field.weather.name === 'Hail' || field.weather.name === 'Rain' || field.weather.name === 'Sandstorm') {
-        return logHeal(caster, caster.totalHp / 4)
-      }
-      return logHeal(caster, caster.totalHp / 2)
+      return weatherDependentHeal(inp)
     }
   },
   'Morning Sun': {
@@ -4302,19 +4308,7 @@ export const Movepool: Movepool = {
     power: 0, criticalHit: 0, accuracy: Infinity,
     flavor: `The user repairs damage with sunlight. The amount healed depends on the sun's strength.`,
     onAfterMove: (inp) => {
-      // This move recovers its HP depending upon the weather.
-      // If no weather is in effect, it heals the user by 50% of their maximum
-      // Hit Points. If Sunny Day is in effect, this move heals the user by 66.66%
-      // of its maximum Hit Points and if Rain Dance, Hail or Sandstorm is in
-      // effect, this move heals the user by 25% of their maximum Hit Points.
-      const {field, caster} = inp
-      if (field.weather.name === 'Heat Wave') {
-        return logHeal(caster, caster.totalHp * 0.67)
-      }
-      if (field.weather.name === 'Hail' || field.weather.name === 'Rain' || field.weather.name === 'Sandstorm') {
-        return logHeal(caster, caster.totalHp / 4)
-      }
-      return logHeal(caster, caster.totalHp / 2)
+      return weatherDependentHeal(inp)
     }
   },
   'Mud-Slap': {
@@ -5313,17 +5307,18 @@ export const Movepool: Movepool = {
     onAfterMove: ({caster}) => {
       if (!caster.status) return new Log().add('Nothing happened.')
       removeCondition(caster, 'PoisonBad')
+      const log = new Log()
       if (caster.status!.name === 'Burn') {
-        return new Log().add(`${caster.species} is no longer burned`)
+        log.add(`${caster.species} is no longer burned`)
       }
       if (caster.status!.name === 'Paralyzed') {
-        return new Log().add(`${caster.species} is no longer paralyzed`)
+        log.add(`${caster.species} is no longer paralyzed`)
       }
       if (caster.status!.name === 'Poison') {
-        return new Log().add(`${caster.species} is no longer poisoned`)
+        log.add(`${caster.species} is no longer poisoned`)
       }
       caster.status = undefined
-      return new Log()
+      return log
     }
   },
   'Relic Song': {
@@ -6518,19 +6513,7 @@ export const Movepool: Movepool = {
     power: 0, criticalHit: 0, accuracy: Infinity,
     flavor: `The user repairs damage with photosynthesis. The amount healed depends on the sun's strength.`,
     onAfterMove: (inp) => {
-      // This move recovers its HP depending upon the weather.
-      // If no weather is in effect, it heals the user by 50% of their maximum
-      // Hit Points. If Sunny Day is in effect, this move heals the user by 66.66%
-      // of its maximum Hit Points and if Rain Dance, Hail or Sandstorm is in
-      // effect, this move heals the user by 25% of their maximum Hit Points.
-      const {field, caster} = inp
-      if (field.weather.name === 'Heat Wave') {
-        return logHeal(caster, caster.totalHp * 0.67)
-      }
-      if (field.weather.name === 'Hail' || field.weather.name === 'Rain' || field.weather.name === 'Sandstorm') {
-        return logHeal(caster, caster.totalHp / 4)
-      }
-      return logHeal(caster, caster.totalHp / 2)
+      return weatherDependentHeal(inp)
     }
   },
   Swagger: {

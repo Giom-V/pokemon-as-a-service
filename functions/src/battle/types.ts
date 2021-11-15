@@ -394,7 +394,7 @@ export class Log implements ILog {
 
   add(text?: string) {
     if (text) {
-      // Comment out this line in production to disable debug logging
+      // Uncomment this line in production to disable debug logging
       if (text.startsWith('[D]')) return this
       this.msg.push(text)
     }

@@ -232,7 +232,9 @@ export const StatusMap = {
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
       const log = new Log()
-      if (getCondition(target, 'Grounded')) return log // not really floating
+      if (getCondition(target, 'Grounded')) {
+        return log.add('[D] Target is also Grounded') // not really floating
+      }
       if (move.type === 'Ground' && !getCondition(target, 'Ingrained')) {
         move.failed = true
         log.add(`${target.species} is floating in the air!`)
@@ -245,7 +247,9 @@ export const StatusMap = {
     turnsActive: 0,
     onTargetMove: ({target, move}) => {
       const log = new Log()
-      if (getCondition(target, 'Grounded')) return log // not really floating
+      if (getCondition(target, 'Grounded')) {
+        return log.add('[D] Target is also Grounded') // not really floating
+      }
       if (move.type === 'Ground' && !getCondition(target, 'Ingrained')) {
         move.failed = true
         log.add('The target is floating in the air!')
@@ -405,10 +409,13 @@ export const StatusMap = {
   Levitating: ensure({
     name: 'Levitating',
     turnsActive: 0,
-    onTargetMove: ({move}) => {
+    onTargetMove: ({target, move}) => {
       const log = new Log()
+      if (getCondition(target, 'Grounded')) {
+        return log.add('[D] Target is also Grounded') // not really floating
+      }
       if (move.type === 'Ground') {
-        log.add('It had no effect')
+        log.add('It had no effect on the floating target')
         move.accuracy = 0
       }
       return log
@@ -505,12 +512,12 @@ export const StatusMap = {
     turnsActive: 0,
     onTurnEnd: (target) => { 
       const log = new Log()
+      log.add(`${target.species} took some damage from poison`)
       if (getCondition(target, 'Raid')) {
         log.push(logDamage(target, target.totalHp / 32, true))
       } else {
         log.push(logDamage(target, target.totalHp / 16, true))
       }
-      log.add(`${target.species} took some damage from poison`)
       return log
     },
   }),
@@ -519,6 +526,7 @@ export const StatusMap = {
     turnsActive: 0,
     onTurnEnd: (target, status) => {
       const log = new Log()
+      log.add(`${target.species} took more damage from the severe poison`)
       if (getCondition(target, 'Raid')) {
         // Cannot do more than 300 points of damage in this way.
         const damage = Math.min(target.totalHp / 48 * status.turnsActive, 300)
@@ -526,7 +534,6 @@ export const StatusMap = {
       } else {
         log.push(logDamage(target, target.totalHp / 16 * status.turnsActive, true))
       }
-      log.add(`${target.species} took more damage from the severe poison`)
       return log
     },
   }),

@@ -202,15 +202,15 @@ export function attack(params: AttackParams): Log {
       log.push(targetItem.onTargetMove?.(caster, target, move, target.heldItemConsumed))
     }
 
-    if (move.power > 0 && target.status) {
+    if (target.status) {
       statusLog.push(target.status.onTargetMove?.(moveInput))
     }
-    if (move.power > 0 && target.conditions) {
+    if (target.conditions) {
       target.conditions.forEach(condition => {
         tempStatusLog.push(condition.onTargetMove?.(moveInput))
       })
     }
-    if (move.power > 0 && caster.conditions) {
+    if (caster.conditions) {
       caster.conditions.forEach(condition => {
         tempStatusLog.push(condition.onTargetMove?.(moveInput))
       })
@@ -487,23 +487,25 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
     // Secondary move logic
     if (!getCondition(caster, 'Raid') && secondaryMoves.length! > 0 && turnCount === 0 && inTurnCount === 0) {
       const supportMove = {...randomItem(secondaryMoves)} as Move
-      if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
-        return supportMove
-      }
-      if (supportMove.name === 'Hail' && field.weather.name !== 'Hail') {
-        return supportMove
-      }
-      if (supportMove.name === 'Sandstorm' && field.weather.name !== 'Sandstorm') {
-        return supportMove
-      }
-      if (supportMove.name === 'Sunny Day' && field.weather.name !== 'Heat Wave') {
-        return supportMove
-      }
-      if (supportMove.name !== 'Rain Dance' &&
-          supportMove.name !== 'Hail' &&
-          supportMove.name !== 'Sandstorm' &&
-          supportMove.name !== 'Sunny Day') {
-            return supportMove
+      if (!supportMove.recovery) { // Don't use recovery move on first turn.
+        if (supportMove.name === 'Rain Dance' && field.weather.name !== 'Rain') {
+          return supportMove
+        }
+        if (supportMove.name === 'Hail' && field.weather.name !== 'Hail') {
+          return supportMove
+        }
+        if (supportMove.name === 'Sandstorm' && field.weather.name !== 'Sandstorm') {
+          return supportMove
+        }
+        if (supportMove.name === 'Sunny Day' && field.weather.name !== 'Heat Wave') {
+          return supportMove
+        }
+        if (supportMove.name !== 'Rain Dance' &&
+            supportMove.name !== 'Hail' &&
+            supportMove.name !== 'Sandstorm' &&
+            supportMove.name !== 'Sunny Day') {
+              return supportMove
+        }
       }
     }
 
@@ -512,7 +514,7 @@ function moveSelection(caster: Pokemon, casters: Pokemon[], targets: Pokemon[], 
       // Do it only on Turn #3
       // We should probably improve this determination in the future
       const healingMoves = secondaryMoves.filter(x => x.recovery)
-      if (healingMoves) {
+      if (healingMoves.length) {
         return randomItem(healingMoves)
       }
     }
@@ -760,6 +762,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
         casters: players,
         targets: opponents,
       }
+      log.add(`[D] ${action.move.name} -> ${action.target.species}`)
       log.push(attack(attackParams))
       if (endOfGame(opponents)) {
         log.matchEnd = 'player'
@@ -774,6 +777,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
         casters: opponents,
         targets: players,
       }
+      log.add(`[D] ${action.move.name} -> ${action.target.species}`)
       log.push(attack(attackParams))
       if (endOfGame(players)) {
         log.matchEnd = 'opponent'
@@ -809,6 +813,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
       log.push(caster.heldItem.onTurnEnd?.(caster, caster.heldItemConsumed, field))
     }
     if (caster.status && caster.currentHp > 0) {
+      // log.add(`[D] ${caster.species} has ${caster.status?.name}`)
       log.push(caster.status.onTurnEnd?.(caster, caster.status))
     }
     console.log(caster.species, caster.conditions)
