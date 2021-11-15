@@ -30,7 +30,9 @@ test('requirePokemon', t => {
     totalTrades: 5+10,
     pokedex: {
       kanto: 1, johto: 1, hoenn: 1, sinnoh: 1, unova: 1,
-    }
+    },
+    eggsLaid: 0,
+    moveTutors: 0,
   }
   t.true(requirePokemon(P.Bulbasaur)(r))
   t.true(requirePokemon(P.Shellos)(r))

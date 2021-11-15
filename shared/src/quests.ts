@@ -726,6 +726,69 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     count: 2000,
     sprite: 'potw-item-masterball',
   }]
+}, {
+  badge: 'type-fighting',
+  title: 'Black Belt',
+  condition: L.countType('Fighting'),
+  hints: [{
+    description: 'Catch 100 Fighting-type Pokémon.',
+    count: 100,
+    sprite: 'type-fighting',
+  }]
+}, {
+  badge: 'type-steel',
+  title: 'Scientist', /* Scientist */
+  condition: L.countType('Steel'),
+  hints: [{
+    description: 'Catch 100 Steel-type Pokémon.',
+    count: 100,
+    sprite: 'type-steel',
+  }]
+}, {
+  badge: 'type-rock',
+  title: 'Hiker',
+  condition: L.countType('Rock'),
+  hints: [{
+    description: 'Catch 100 Rock-type Pokémon.',
+    count: 100,
+    sprite: 'type-rock',
+  }]
+}, {
+  badge: 'type-grass',
+  title: 'Gardener', /* Jr Trainer sprite */
+  condition: L.countType('Grass'),
+  hints: [{
+    description: 'Catch 100 Grass-type Pokémon.',
+    count: 100,
+    sprite: 'type-grass',
+  }]
+}, {
+  badge: 'type-water',
+  title: 'Swimmer',
+  condition: L.countType('Water'),
+  hints: [{
+    description: 'Catch 100 Water-type Pokémon.',
+    count: 100,
+    sprite: 'type-water',
+  }]
+}, {
+  badge: 'type-fire',
+  title: 'Fire Breather', /* OKAY It's burglar b/c gen 1 */
+  condition: L.countType('Fire'),
+  hints: [{
+    description: 'Catch 151 Fire-type Pokémon.',
+    count: 151, /* More as a way to track the Victini quest */
+    sprite: 'type-fire',
+  }],
+}, {
+  badge: 'type-psychic',
+  title: 'Psychic Master',
+  condition: L.countType('Psychic'),
+  hints: [{
+    description: 'Catch 151 Psychic-type Pokémon.',
+    count: 151, /* More as a way to track the Victini quest */
+    sprite: 'type-psychic',
+  }],
 }]
 
 export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{

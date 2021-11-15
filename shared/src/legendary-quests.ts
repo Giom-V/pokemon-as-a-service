@@ -241,7 +241,7 @@ export const Megas: LegendaryQuest = {
     msg: 'More than just your Pokémon, you must excel at battling on many terrains.'
   }, {
     completed: requirePokemon([P.Venusaur, P.Charizard, P.Blastoise]),
-    msg: 'What causes Kanto starter Pokémon to mega evolve?'
+    msg: 'What causes Kanto starter Pokémon to mega evolve? We will need them to start with.'
   }, {
     completed: (r) => r.researchCompleted > 150 /* Level 6 */,
     msg: 'Professor Sycamore will ask you to complete research. Do you have enough experience with research tasks?'
