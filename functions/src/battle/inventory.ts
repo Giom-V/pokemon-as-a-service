@@ -31,8 +31,18 @@ const itemTechnicalMachine = (move: MoveId) => {
         }
       }
 
-      // Prioritize this move
-      caster.movepool = [Movepool[move], ...caster.movepool]
+      const tmMove = Movepool[move]
+      let replaced = false
+      for (let i = 0; i < caster.movepool.length; i++) {
+        if (caster.movepool[i].type === tmMove.type) {
+          caster.movepool[i] = tmMove // Replace move entirely
+          replaced = true
+        }
+      }
+      if (!replaced) {
+        // Or append to the front
+        caster.movepool = [Movepool[move], ...caster.movepool]
+      }
       return { msg: [`${caster.species} learned the move ${move}`] }
     },
   }
