@@ -15,6 +15,7 @@ import * as Sprite from './shared/sprites.js';
 import { ITEMS, BAZAAR } from './shared/items-list'
 import { ObjectEntries } from './utils.js';
 import { datastore, get } from './shared/pokemon.js';
+import { Badge } from './shared/badge2.js';
 
 class PokeMart extends PolymerElement {
   static get template() {
@@ -497,8 +498,7 @@ class PokeMart extends PolymerElement {
 
   moveDeleter(ev) {
     // Only show eligible tutorable Pokemon
-    const filter = Object.entries(datastore)
-      .filter(() => true)
+    const filter = this.currentBadges.filter(b => new Badge(b).variant)
     this.$.pokemon.useFilter(filter)
     this.$.pokemon.openDialog()
     this.$.pokemon.onConfirm = ([selection]) => {
