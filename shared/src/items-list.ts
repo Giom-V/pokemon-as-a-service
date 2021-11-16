@@ -1744,63 +1744,59 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Draco Meteor')]: genTr(20, 'Draco Meteor', {
     buy: 0, sell: 10,
   }),
-  [TX('tr', 'Iron Defense')]: genTr(21, 'Iron Defense', {
+  [TX('tr', 'Swords Dance')]: genTr(21, 'Swords Dance', {
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Iron Defense')]: genTr(22, 'Iron Defense', {
     buy: 10, sell: 5,
   }),
-  [TX('tr', 'Agility')]: genTr(22, 'Agility', {
+  [TX('tr', 'Nasty Plot')]: genTr(23, 'Nasty Plot', {
     buy: 10, sell: 5,
   }),
-  [TX('tr', 'Tickle')]: genTr(23, 'Tickle', {
+  // 24 - Amnesia
+  [TX('tr', 'Agility')]: genTr(25, 'Agility', {
     buy: 10, sell: 5,
   }),
-  [TX('tr', 'Fake Tears')]: genTr(24, 'Fake Tears', {
+  [TX('tr', 'Feather Dance')]: genTr(26, 'Feather Dance', {
     buy: 10, sell: 5,
   }),
-  [TX('tr', 'Feather Dance')]: genTr(25, 'Feather Dance', {
+  [TX('tr', 'Screech')]: genTr(27, 'Screech', {
     buy: 10, sell: 5,
   }),
-  [TX('tr', 'Defog')]: genTr(26, 'Defog', {
+  [TX('tr', 'Captivate')]: genTr(28, 'Captivate', {
+    buy: 12, sell: 6,
+  }),
+  // 29 - Metal Sound
+  [TX('tr', 'Cotton Spore')]: genTr(30, 'Cotton Spore', {
+    buy: 10, sell: 5,
+  }),
+  [TX('tr', 'Defog')]: genTr(31, 'Defog', {
     buy: 0, sell: 5,
     functional: true,
   }),
-  [TX('tr', 'Hail')]: genTr(27, 'Hail', {
+  [TX('tr', 'Hail')]: genTr(32, 'Hail', {
     buy: 16, sell: 8,
     functional: true,
   }),
-  [TX('tr', 'Sandstorm')]: genTr(28, 'Sandstorm', {
+  [TX('tr', 'Sandstorm')]: genTr(33, 'Sandstorm', {
     buy: 16, sell: 8,
     functional: true,
   }),
-  [TX('tr', 'Sunny Day')]: genTr(29, 'Sunny Day', {
+  [TX('tr', 'Sunny Day')]: genTr(34, 'Sunny Day', {
     buy: 16, sell: 8,
     functional: true,
   }),
-  [TX('tr', 'Rain Dance')]: genTr(30, 'Rain Dance', {
+  [TX('tr', 'Rain Dance')]: genTr(35, 'Rain Dance', {
     buy: 16, sell: 8,
     functional: true,
   }),
-  [TX('tr', 'Knock Off')]: genTr(31, 'Knock Off', {
+  [TX('tr', 'Reflect')]: genTr(36, 'Reflect', {
     buy: 16, sell: 8,
   }),
-  [TX('tr', 'Swords Dance')]: genTr(32, 'Swords Dance', {
-    buy: 0, sell: 5,
-  }),
-  [TX('tr', 'Nasty Plot')]: genTr(33, 'Nasty Plot', {
-    buy: 10, sell: 5,
-  }),
-  [TX('tr', 'Grass Whistle')]: genTr(34, 'Grass Whistle',{
-    buy: 10, sell: 5,
-  }),
-  [TX('tr', 'Reflect')]: genTr(35, 'Reflect', {
+  [TX('tr', 'Light Screen')]: genTr(37, 'Light Screen', {
     buy: 16, sell: 8,
   }),
-  [TX('tr', 'Light Screen')]: genTr(36, 'Light Screen', {
-    buy: 16, sell: 8,
-  }),
-  [TX('tr', 'Belly Drum')]: genTr(37, 'Belly Drum', {
-    buy: 10, sell: 5,
-  }),
-  [TX('tr', 'Cotton Spore')]: genTr(38, 'Cotton Spore', {
+  [TX('tr', 'Tickle')]: genTr(38, 'Tickle', {
     buy: 10, sell: 5,
   }),
   [TX('tr', 'Haze')]: genTr(39, 'Haze', {
@@ -1809,7 +1805,7 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Safeguard')]: genTr(40, 'Safeguard', {
     buy: 10, sell: 5,
   }),
-  [TX('tr', 'Screech')]: genTr(41, 'Screech', {
+  [TX('tr', 'Belly Drum')]: genTr(41, 'Belly Drum', {
     buy: 10, sell: 5,
   }),
   [TX('tr', 'Aqua Ring')]: genTr(42, 'Aqua Ring', {
@@ -1863,8 +1859,8 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Attract')]: genTr(58, 'Attract', {
     buy: 12, sell: 6,
   }),
-  [TX('tr', 'Captivate')]: genTr(59, 'Captivate', {
-    buy: 12, sell: 6,
+  [TX('tr', 'Knock Off')]: genTr(59, 'Knock Off', {
+    buy: 16, sell: 8,
   }),
   [TX('tr', 'Substitute')]: genTr(60, 'Substitute', {
     buy: 0, sell: 6,
@@ -1957,6 +1953,13 @@ const ITEMS_TRS: ItemList = {
   // [TX('tr', 'Roost')]: genTr(89, 'Roost', {
   //   buy: 0, sell: 5,
   // }),
+  [TX('tr', 'Fake Tears')]: genTr(90, 'Fake Tears', {
+    buy: 10, sell: 5,
+  }),
+  [TX('tr', 'Grass Whistle')]: genTr(91, 'Grass Whistle',{
+    buy: 10, sell: 5,
+  }),
+
 }
 
 const ITEMS_KEY: ItemList = {
