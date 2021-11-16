@@ -148,7 +148,8 @@ class MyBag extends PolymerElement {
       <collapsible-card>
         <span slot="title">Deploy TM/TR</span>
         <p>
-          Currently not ready, but coming soon.
+          If you give a TM to a Pokémon, it will permanently learn that move.
+          Doing this does consume the TM, however.
         </p>
         <template is="dom-repeat" items="{{tmtrs}}">
           <sprite-item item="{{item.key}}" on-tap="teachMove" class="technical-btn"
