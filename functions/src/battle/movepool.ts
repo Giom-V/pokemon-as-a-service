@@ -9,6 +9,7 @@ import { ITEMS } from "../../../shared/src/items-list"
 import { ItemId } from "../../../shared/src/type-item"
 import { StatusId } from "../../../shared/src/type-status"
 import { MoveId } from '../../../shared/src/type-move-meta'
+import * as T from './terrain'
 
 import { typeMatchup } from "./matchup"
 import { Badge } from "../../../shared/src/badge2"
@@ -338,6 +339,11 @@ const weatherDependentHeal = (inp: MoveInput) => {
     return logHeal(caster, caster.totalHp / 4)
   }
   return logHeal(caster, caster.totalHp / 2)
+}
+
+const setTerrain = (inp: MoveInput, terrain: T.TerrainType) => {
+  inp.field.terrain = T.Terrains[terrain]
+  return new Log().add(`A surge of ${terrain} energy covered the field.`)
 }
 
 export const APPLY_STATUS = (target: Pokemon, status: Status, msg?: string) => {
@@ -2090,6 +2096,13 @@ export const Movepool: Movepool = {
     flavor: 'The user strikes the target with a large egg, scrambling them.',
     aoe: 'Single Opponent',
   },
+  'Electric Terrain': {
+    name: 'Electric Terrain', type: 'Electric',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self',
+    flavor: 'Zaps the field to make it electrifying. This applies some benefits.',
+    onAfterMove: (inp) => setTerrain(inp, 'Electric')
+  },
   Electrify: {
     name: 'Electrify', type: 'Electric',
     attackKey: 'attack', defenseKey: 'defense',
@@ -2922,6 +2935,13 @@ export const Movepool: Movepool = {
       }
       return log
     }
+  },
+  'Grassy Terrain': {
+    name: 'Grassy Terrain', type: 'Grass',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self',
+    flavor: 'Pollinates the field to make it grow. This applies some benefits.',
+    onAfterMove: (inp) => setTerrain(inp, 'Grassy')
   },
   'Grass Whistle': {
     name: 'Grass Whistle',
@@ -4236,6 +4256,13 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     onAfterMove: (inp) => SpaNerf(inp.target, inp, 0.25),
   },
+  'Misty Terrain': {
+    name: 'Misty Terrain', type: 'Fairy',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self',
+    flavor: 'Incenses the field to make it misty. This applies some benefits.',
+    onAfterMove: (inp) => setTerrain(inp, 'Misty')
+  },
   'Mirror Coat': {
     name: 'Mirror Coat',
     accuracy: 1,
@@ -4997,6 +5024,13 @@ export const Movepool: Movepool = {
     flavor: 'The user hits the target with telekinetic force. Their special defense may also drop.',
     aoe: 'Single Opponent',
     onAfterMove: (inp) => SpdNerf(inp.target, inp, 0.1)
+  },
+  'Psychic Terrain': {
+    name: 'Psychic Terrain', type: 'Psychic',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0, aoe: 'Self',
+    flavor: 'Warps the field with psychic power. This applies some benefits.',
+    onAfterMove: (inp) => setTerrain(inp, 'Psychic')
   },
   'Psycho Boost': {
     name: 'Psycho Boost',

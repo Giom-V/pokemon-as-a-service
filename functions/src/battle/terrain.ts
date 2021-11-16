@@ -12,7 +12,7 @@ export interface TerrainEvent {
   onTurnEnd?:      (battlers: Pokemon[]) => Log
 }
 
-type TerrainType = 'Grassy' | 'Misty' | 'Psychic' | 'Electric'
+export type TerrainType = 'Grassy' | 'Misty' | 'Psychic' | 'Electric'
 
 type TerrainsMapType = {[terrain in TerrainType]: TerrainEvent}
 
