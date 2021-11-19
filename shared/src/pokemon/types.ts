@@ -46,6 +46,10 @@ export interface PokemonDocBuilder {
   eggGroup?: EggGroup | EggGroup[]
   levelAt?: number
   levelTo?: string | string[]
+  /**
+   * Evolutions for this Pokemon that it cannot get to via level-up.
+   */
+  evolveTo?: string[]
   // Other metadata
   /**
    * List of forms this Pokémon can have. Used to determine form when
@@ -64,7 +68,7 @@ export interface PokemonDocBuilder {
   /**
    * Current shiny availability.
    */
-  shiny?: CanBeShiny
+  shiny: CanBeShiny
   /**
    * List of tiers this Pokémon is eligible to compete in.
    */

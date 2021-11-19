@@ -1,6 +1,5 @@
-import { MoveId } from "./type-move"
 import { BadgeId, Type } from "./pokemon/types"
-import { MoveTypeMap } from "./type-move-meta"
+import { MoveId, MoveTypeMap } from "./type-move-meta"
 import * as P from './type-pokemon'
 // If I just use the second entry, it uses the key: string
 // and the whole thing is just a string.
@@ -1753,7 +1752,9 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Nasty Plot')]: genTr(23, 'Nasty Plot', {
     buy: 10, sell: 5,
   }),
-  // 24 - Amnesia
+  [TX('tr', 'Amnesia')]: genTr(24, 'Amnesia', {
+    buy: 10, sell: 5,
+  }),
   [TX('tr', 'Agility')]: genTr(25, 'Agility', {
     buy: 10, sell: 5,
   }),
@@ -1764,9 +1765,11 @@ const ITEMS_TRS: ItemList = {
     buy: 10, sell: 5,
   }),
   [TX('tr', 'Captivate')]: genTr(28, 'Captivate', {
-    buy: 12, sell: 6,
+    buy: 10, sell: 5,
   }),
-  // 29 - Metal Sound
+  [TX('tr', 'Metal Sound')]: genTr(29, 'Metal Sound', {
+    buy: 10, sell: 5,
+  }),
   [TX('tr', 'Cotton Spore')]: genTr(30, 'Cotton Spore', {
     buy: 10, sell: 5,
   }),
@@ -1922,19 +1925,18 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Imprison')]: genTr(79, 'Imprison', {
     buy: 0, sell: 5,
   }),
-  /*[TX('tr', 'Electric Terrain')]: genTr(79, 'Electric Terrain', {
+  [TX('tr', 'Electric Terrain')]: genTr(80, 'Electric Terrain', {
     buy: 0, sell: 5,
   }),
-  [TX('tr', 'Grassy Terrain')]: genTr(79, 'Grassy Terrain', {
+  [TX('tr', 'Grassy Terrain')]: genTr(81, 'Grassy Terrain', {
     buy: 0, sell: 5,
   }),
-  [TX('tr', 'Misty Terrain')]: genTr(79, 'Misty Terrain', {
+  [TX('tr', 'Misty Terrain')]: genTr(82, 'Misty Terrain', {
     buy: 0, sell: 5,
   }),
-  [TX('tr', 'Psychic Terrain')]: genTr(79, 'Psychic Terrain', {
+  [TX('tr', 'Psychic Terrain')]: genTr(83, 'Psychic Terrain', {
     buy: 0, sell: 5,
   }),
-  */
   [TX('tr', 'Confide')]: genTr(84, 'Confide', {
     buy: 0, sell: 5,
   }),
@@ -1950,9 +1952,9 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Taunt')]: genTr(88, 'Taunt', {
     buy: 0, sell: 5,
   }),
-  // [TX('tr', 'Roost')]: genTr(89, 'Roost', {
-  //   buy: 0, sell: 5,
-  // }),
+  [TX('tr', 'Roost')]: genTr(89, 'Roost', {
+    buy: 0, sell: 5,
+  }),
   [TX('tr', 'Fake Tears')]: genTr(90, 'Fake Tears', {
     buy: 10, sell: 5,
   }),
@@ -2169,7 +2171,7 @@ export const BAZAAR: Bazaar = {
     name: 'Lance, the move expert',
     isOpen: (date) => {
       // Monday
-      return new Date(date).getDay() === 1 ? BAZAAR_OPEN : BAZAAR_CLOSED
+      return new Date(date).getUTCDay() === 1 ? BAZAAR_OPEN : BAZAAR_CLOSED
     },
     currency: 'redshard',
     items: generalMoveTutors
@@ -2178,7 +2180,7 @@ export const BAZAAR: Bazaar = {
     name: 'Lance, the move expert',
     isOpen: (date) => {
       // Friday
-      return new Date(date).getDay() === 5 ? BAZAAR_OPEN : BAZAAR_CLOSED
+      return new Date(date).getUTCDay() === 5 ? BAZAAR_OPEN : BAZAAR_CLOSED
     },
     currency: 'yellowshard',
     items: generalMoveTutors
@@ -2187,7 +2189,7 @@ export const BAZAAR: Bazaar = {
     name: 'Steven, the move expert',
     isOpen: (date) => {
       // Tuesday
-      return new Date(date).getDay() === 2 ? BAZAAR_OPEN : BAZAAR_CLOSED
+      return new Date(date).getUTCDay() === 2 ? BAZAAR_OPEN : BAZAAR_CLOSED
     },
     currency: 'greenshard',
     items: generalMoveTutors
@@ -2196,7 +2198,7 @@ export const BAZAAR: Bazaar = {
     name: 'Cynthia, the move expert',
     isOpen: (date) => {
       // Wednesday
-      return new Date(date).getDay() === 3 ? BAZAAR_OPEN : BAZAAR_CLOSED
+      return new Date(date).getUTCDay() === 3 ? BAZAAR_OPEN : BAZAAR_CLOSED
     },
     currency: 'heartscale',
     items: [
@@ -2220,7 +2222,7 @@ export const BAZAAR: Bazaar = {
     name: 'Alder, the move expert',
     isOpen: (date) => {
       // Thursday
-      return new Date(date).getDay() === 4 ? BAZAAR_OPEN : BAZAAR_CLOSED
+      return new Date(date).getUTCDay() === 4 ? BAZAAR_OPEN : BAZAAR_CLOSED
     },
     currency: 'blueshard',
     items: generalMoveTutors
@@ -2229,7 +2231,7 @@ export const BAZAAR: Bazaar = {
     name: 'Hayley, the expert breeder',
     isOpen: (date) => {
       // Wednesday
-      return new Date(date).getDay() === 3 ? BAZAAR_OPEN : BAZAAR_CLOSED
+      return new Date(date).getUTCDay() === 3 ? BAZAAR_OPEN : BAZAAR_CLOSED
     },
     currency: 'heartscale',
     items: [{
@@ -2265,7 +2267,7 @@ export const BAZAAR: Bazaar = {
     name: 'Kurt, the expert Poké Ball maker',
     isOpen: (date, items) => {
       const now = new Date(date)
-      const dow = now.getDay()
+      const dow = now.getUTCDay()
       if (dow === 0 || dow === 6) {
         // The weekend
         return BAZAAR_CLOSED
@@ -2314,7 +2316,7 @@ export const BAZAAR: Bazaar = {
   bugcatcher: {
     name: 'Bugcatcher Arnie',
     isOpen: (date, items) => {
-      const dow = new Date(date).getDay()
+      const dow = new Date(date).getUTCDay()
       if (dow !== 1 && dow !== 3) {
         // Mondays and Wednesdays only
         return BAZAAR_CLOSED

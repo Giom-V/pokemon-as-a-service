@@ -83,7 +83,7 @@ export const TMS_RB: ItemId[] = [
   'tm-Dragon Rage', 'tm-Dig', 'tm-Bide', 'tm-Bubble Beam',
   'tm-Thunderbolt', 'tm-Mega Drain', 'tm-Sludge', 'tm-Psywave',
   'tm-Fire Blast', 'tm-Earthquake', 'tm-Egg Bomb', 'tm-Fire Spin',
-  //'tm-Surf',
+  'tm-Surf',
 ]
 
 export const TMS_GS: ItemId[] = [
@@ -110,11 +110,13 @@ export const TMS_BW: ItemId[] = [
   'tm-Bulldoze', 'tm-Sky Drop', 'tm-Frost Breath', 'tm-Dual Chop',
 ]
 
+export const TMS_XY: ItemId[] = []
+
 export const TRS_RB: ItemId[] = [
   'tr-String Shot', 'tr-Swords Dance', 'tr-Mimic', 'tr-Self-Destruct',
   'tr-Thunder Wave', 'tr-Metronome', 'tr-Agility', 'tr-Mimic',
   'tr-Poison Powder', 'tr-Haze', 'tr-Leech Seed', 'tr-Endure', 'tr-Substitute',
-  'tr-Flash',
+  'tr-Flash', 'tr-Mist',
 ]
 
 export const TRS_GS: ItemId[] = [
@@ -141,6 +143,10 @@ export const TRS_BW: ItemId[] = [
   'tr-Shell Smash', 'tr-Coil', 'tr-Soak', 'tr-Magic Room', 'tr-Wonder Room',
   'tr-Guard Split', 'tr-Power Split', 'tr-Quick Guard', 'tr-Hone Claws',
   'tr-Wide Guard', 'tr-Aqua Ring', 'tr-Imprison',
+]
+
+export const TRS_XY: ItemId[] = [
+  'tr-Confide', 'tr-Venom Drench',
 ]
 
 export const TREASURE: ItemId[] = [

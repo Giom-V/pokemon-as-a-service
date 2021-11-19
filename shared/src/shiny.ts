@@ -32,8 +32,6 @@ function fromDatabase(region: {[key in BadgeId]?: PokemonDoc}, category: CanBeSh
 const shinyMap = {
   kanto: {
     wild: [
-      ...gen(1, 143),
-      ...gen(147, 149),
       ...fromDatabase(kanto, 'WILD'),
     ],
     syncable: [
@@ -44,9 +42,6 @@ const shinyMap = {
   },
   johto: {
     wild: [
-      ...gen(152, 200),
-      ...gen(202, 242),
-      ...gen(246, 248),
       ...fromDatabase(johto, 'WILD'),
     ],
     syncable: [
@@ -64,7 +59,6 @@ const shinyMap = {
   },
   hoenn: {
     wild: [
-      ...gen(252, 376),
       ...fromDatabase(hoenn, 'WILD'),
     ],
     syncable: [

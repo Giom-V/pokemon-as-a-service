@@ -391,27 +391,25 @@ export type ItemId =
   'tr-Blast Burn' |
   'tr-Hydro Cannon' |
   'tr-Draco Meteor' |
+  'tr-Swords Dance' |
   'tr-Iron Defense' |
+  'tr-Nasty Plot' |
   'tr-Agility' |
-  'tr-Tickle' |
-  'tr-Fake Tears' |
   'tr-Feather Dance' |
+  'tr-Screech' |
+  'tr-Captivate' |
+  'tr-Cotton Spore' |
   'tr-Defog' |
   'tr-Hail' |
   'tr-Sandstorm' |
   'tr-Sunny Day' |
   'tr-Rain Dance' |
-  'tr-Knock Off' |
-  'tr-Swords Dance' |
-  'tr-Nasty Plot' |
-  'tr-Grass Whistle' |
   'tr-Reflect' |
   'tr-Light Screen' |
-  'tr-Belly Drum' |
-  'tr-Cotton Spore' |
+  'tr-Tickle' |
   'tr-Haze' |
   'tr-Safeguard' |
-  'tr-Screech' |
+  'tr-Belly Drum' |
   'tr-Aqua Ring' |
   'tr-Ingrain' |
   'tr-Quick Attack' |
@@ -429,7 +427,7 @@ export type ItemId =
   'tr-Endeavor' |
   'tr-Fake Out' |
   'tr-Attract' |
-  'tr-Captivate' |
+  'tr-Knock Off' |
   'tr-Substitute' |
   'tr-Leech Seed' |
   'tr-Hone Claws' |
@@ -455,6 +453,8 @@ export type ItemId =
   'tr-Flash' |
   'tr-Sweet Scent' |
   'tr-Taunt' |
+  'tr-Fake Tears' |
+  'tr-Grass Whistle' |
   'brokenmicrowave' |
   'brokenfan' |
   'brokenfridge' |
@@ -858,27 +858,25 @@ export type TmTrId =
   'tr-Blast Burn' |
   'tr-Hydro Cannon' |
   'tr-Draco Meteor' |
+  'tr-Swords Dance' |
   'tr-Iron Defense' |
+  'tr-Nasty Plot' |
   'tr-Agility' |
-  'tr-Tickle' |
-  'tr-Fake Tears' |
   'tr-Feather Dance' |
+  'tr-Screech' |
+  'tr-Captivate' |
+  'tr-Cotton Spore' |
   'tr-Defog' |
   'tr-Hail' |
   'tr-Sandstorm' |
   'tr-Sunny Day' |
   'tr-Rain Dance' |
-  'tr-Knock Off' |
-  'tr-Swords Dance' |
-  'tr-Nasty Plot' |
-  'tr-Grass Whistle' |
   'tr-Reflect' |
   'tr-Light Screen' |
-  'tr-Belly Drum' |
-  'tr-Cotton Spore' |
+  'tr-Tickle' |
   'tr-Haze' |
   'tr-Safeguard' |
-  'tr-Screech' |
+  'tr-Belly Drum' |
   'tr-Aqua Ring' |
   'tr-Ingrain' |
   'tr-Quick Attack' |
@@ -896,7 +894,7 @@ export type TmTrId =
   'tr-Endeavor' |
   'tr-Fake Out' |
   'tr-Attract' |
-  'tr-Captivate' |
+  'tr-Knock Off' |
   'tr-Substitute' |
   'tr-Leech Seed' |
   'tr-Hone Claws' |
@@ -921,4 +919,6 @@ export type TmTrId =
   'tr-Venom Drench' |
   'tr-Flash' |
   'tr-Sweet Scent' |
-  'tr-Taunt'
+  'tr-Taunt' |
+  'tr-Fake Tears' |
+  'tr-Grass Whistle'

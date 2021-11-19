@@ -213,6 +213,18 @@ const TraditionalPrizeList: PrizeList = [{
     ...Prizes.TYPE_TREASURE_BERRY,
     ...Prizes.TMS_BW, ...Prizes.TRS_BW, ...Prizes.TREASURE_RARE, ...Prizes.TYPE_BW_HOLD,
     ...Prizes.TREASURE_RARE]
+}, {
+  wins:Prizes.winTier(17),
+  items: [...Prizes.BALLS_C, ...Prizes.TYPE_ITEMS, ...Prizes.TYPE_GSC_HOLD,
+    ...Prizes.TYPE_RSE_BERRY,
+    'quickclaw', 'amuletcoin', ...Prizes.TMS_RB, ...Prizes.TMS_GS,
+    ...Prizes.TMS_RSE, ...Prizes.TMS_DPPt, ...Prizes.DPP_EVOS, ...Prizes.TYPE_DPPT_HOLD,
+    ...Prizes.TYPE_ELEMENTAL_BERRY, ...Prizes.TYPE_PINCH_BERRY,
+    ...Prizes.TYPE_TREASURE_BERRY,
+    ...Prizes.TMS_BW, ...Prizes.TRS_BW,
+    ...Prizes.TRS_XY,
+    ...Prizes.TREASURE_RARE, ...Prizes.TYPE_BW_HOLD,
+    ...Prizes.TREASURE_RARE]
 }]
 
 const RedCupPrizeList: PrizeList = [{
@@ -350,6 +362,37 @@ const PlasmaCupPrizeList: PrizeList = [{
     ...Prizes.TMS_BW, ...Prizes.TRS_BW,
     ...Prizes.TYPE_BW_HOLD, ...Prizes.TREASURE_RELIC,
     ...Prizes.TYPE_GEMS],
+}]
+
+const KalosCupPrizeList: PrizeList = [{
+  wins: -1,
+  items: ['pokeball', 'stardust', 'prettywing'],
+}, {
+  wins: 6,
+  items: ['greatball', 'tinymushroom', 'stardust', 'nugget', 'prettywing'],
+}, {
+  wins: 24,
+  items: ['ultraball', 'bigmushroom', 'starpiece', 'nugget', 'prettywing'],
+}, {
+  wins: Prizes.winTier(1),
+  items: ['ultraball', ...Prizes.TREASURE],
+}, {
+  wins: Prizes.winTier(2),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_XY],
+}, {
+  wins: Prizes.winTier(3),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_XY, ...Prizes.TRS_XY],
+}, {
+  wins: Prizes.winTier(4),
+  items: [...Prizes.TREASURE, ...Prizes.TMS_XY, ...Prizes.TRS_XY],
+}, {
+  wins: Prizes.winTier(5),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_XY, ...Prizes.TRS_XY,
+}, {
+  wins: Prizes.winTier(6),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TMS_XY, ...Prizes.TRS_XY],
 }]
 
 const TinyCupPrizeList: PrizeList = [{

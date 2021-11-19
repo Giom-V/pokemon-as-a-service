@@ -76,9 +76,9 @@ const moveTmsRegex = (id) => new RegExp(`(potw-${id}['"]?:.*?moveTMs['"]?:).*?]`
     else if (process.argv[3] === 'replaceall') {
       // node tmlist.js 000 replaceall kanto
       const region = process.argv[4]
-      const filepath = `./functions/lib/shared/pokemon/${region}.js`
+      const filepath = `./functions/lib/shared/src/pokemon/${region}.js`
       const datastore = require(filepath)
-      const pkmnObj = datastore[region]
+      const pkmnObj = datastore[`${region}Builder`]
       const ids = Object.keys(pkmnObj).map(x => x.substring(5))
 
       const sourcePath = `./shared/src/pokemon/${region}.ts`
