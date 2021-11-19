@@ -126,6 +126,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Echoed Voice": { type: 'Normal', attackKey: 'spAttack', power: 0.4, accuracy: 1, flavor: "The user creates a sound. It raises their special attack." },
    "Eerie Impulse": { type: 'Electric', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The target is struck by a strange shock wave. Their special attack drops." },
    "Egg Bomb": { type: 'Normal', attackKey: 'attack', power: 1.2, accuracy: 0.75, flavor: "The user strikes the target with a large egg, scrambling them." },
+   "Electric Terrain": { type: 'Electric', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "Zaps the field to make it electrifying. This applies some benefits." },
    "Electrify": { type: 'Electric', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user shoots static electricity at the target. The target will use Electric-type moves this turn." },
    "Electro Ball": { type: 'Electric', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "A ball of electrical energy strikes the target. Its damage depends on how much faster the user is." },
    "Electroweb": { type: 'Electric', attackKey: 'spAttack', power: 0.9, accuracy: 0.95, flavor: "The user emits a web of voltage. It traps the target and lowers their speed." },
@@ -183,6 +184,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Glaciate": { type: 'Ice', attackKey: 'spAttack', power: 0.85, accuracy: 0.95, flavor: "The user attacks with a frosty breath. This may lower the target's speed." },
    "Glare": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: 1, flavor: "The user gives the target a devastating stare. The target gets paralyzed." },
    "Grass Pledge": { type: 'Grass', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user scatters flowers around the target. This may have more effects when paired with friends." },
+   "Grassy Terrain": { type: 'Grass', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "Pollinates the field to make it grow. This applies some benefits." },
    "Grass Whistle": { type: 'Grass', attackKey: 'attack', power: 0, accuracy: 0.55, flavor: "The user plays a soft melody using grass. The target falls asleep." },
    "Gravity": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user increases the force of gravity. Even Flying-type Pokémon have to land." },
    "Growth": { type: 'Grass', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user absorbs light and grows via photosynthesis. Their attack stats rise." },
@@ -276,6 +278,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Minimize": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user shrinks itself, making it more nimble and evasive." },
    "Mist": { type: 'Ice', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user covers the entire field in a mist. Stat drops become impossible." },
    "Mist Ball": { type: 'Psychic', attackKey: 'spAttack', power: 0.9, accuracy: 1, flavor: "The user shoots a flurry of down. This may drop the target's special attack." },
+   "Misty Terrain": { type: 'Fairy', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "Incenses the field to make it misty. This applies some benefits." },
    "Mirror Coat": { type: 'Psychic', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user retaliates against the target's special attack." },
    "Mirror Shot": { type: 'Steel', attackKey: 'spAttack', power: 0.85, accuracy: 0.85, flavor: "The user emits a reflective burst of energy. It might drop the target's speed." },
    "Moonblast": { type: 'Fairy', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user harnesses lunar power in this attack. The target's special defense might drop." },
@@ -329,6 +332,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Present": { type: 'Normal', attackKey: 'spAttack', power: 1, accuracy: 0.9, flavor: "The user pulls a gift out and gives it to the target. What happens when the target opens it? Nobody knows for sure." },
    "Protect": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user covers itself in a protective barrier, blocking attacks against it." },
    "Psychic": { type: 'Psychic', attackKey: 'spAttack', power: 1.1, accuracy: 1, flavor: "The user hits the target with telekinetic force. Their special defense may also drop." },
+   "Psychic Terrain": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "Warps the field with psychic power. This applies some benefits." },
    "Psycho Boost": { type: 'Psychic', attackKey: 'spAttack', power: 1.7, accuracy: 0.9, flavor: "The user emits a single burst of telekinetic energy. While powerful, their special attack drops." },
    "Psycho Cut": { type: 'Psychic', attackKey: 'attack', power: 0.9, accuracy: 1, flavor: "The user strikes the target with a physical manifestation of psychic energy. Critical hits are more likely." },
    "Psyshock": { type: 'Psychic', attackKey: 'spAttack', power: 1.1, accuracy: 1, flavor: "The user shocks the target with a burst of psychic power." },
@@ -534,6 +538,7 @@ export const SupportMoves: MoveId[] = [
    "Double Team",
    "Dragon Dance",
    "Eerie Impulse",
+   "Electric Terrain",
    "Electrify",
    "Embargo",
    "Endure",
@@ -548,6 +553,7 @@ export const SupportMoves: MoveId[] = [
    "Forest's Curse",
    "Geomancy",
    "Glare",
+   "Grassy Terrain",
    "Grass Whistle",
    "Gravity",
    "Growth",
@@ -578,6 +584,7 @@ export const SupportMoves: MoveId[] = [
    "Mimic",
    "Minimize",
    "Mist",
+   "Misty Terrain",
    "Moonlight",
    "Morning Sun",
    "Mud Sport",
@@ -591,6 +598,7 @@ export const SupportMoves: MoveId[] = [
    "Power Swap",
    "Power Trick",
    "Protect",
+   "Psychic Terrain",
    "Purify",
    "Quick Guard",
    "Quiver Dance",
@@ -773,6 +781,7 @@ export type MoveId =
   "Echoed Voice" |
   "Eerie Impulse" |
   "Egg Bomb" |
+  "Electric Terrain" |
   "Electrify" |
   "Electro Ball" |
   "Electroweb" |
@@ -831,6 +840,7 @@ export type MoveId =
   "Glaciate" |
   "Glare" |
   "Grass Pledge" |
+  "Grassy Terrain" |
   "Grass Whistle" |
   "Gravity" |
   "Growth" |
@@ -924,6 +934,7 @@ export type MoveId =
   "Minimize" |
   "Mist" |
   "Mist Ball" |
+  "Misty Terrain" |
   "Mirror Coat" |
   "Mirror Shot" |
   "Moonblast" |
@@ -977,6 +988,7 @@ export type MoveId =
   "Present" |
   "Protect" |
   "Psychic" |
+  "Psychic Terrain" |
   "Psycho Boost" |
   "Psycho Cut" |
   "Psyshock" |
