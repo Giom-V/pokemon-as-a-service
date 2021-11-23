@@ -329,122 +329,122 @@ export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating
 export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}} = {
   Cloudy: {
     3: [{
-      species: Pokemon(P.Elgyem, {var: 2})
+      species: Pokemon(P.Misdreavus, {var: 3})
     }, {
-      species: Pokemon(P.Golbat, {var: 3})
+      species: Pokemon(P.Murkrow, {var: 3})
     }],
     4: [{
-      species: Pokemon(P.Beheeyem, {var: 2})
+      species: Pokemon(P.Mismagius, {var: 3})
     }, {
-      species: Pokemon(P.Crobat, {var: 3})
+      species: Pokemon(P.Honchkrow, {var: 3})
     }]
   },
   'Diamond Dust': {
     3: [{
-      species: Pokemon(P.Vanillish, {var: 2}),
+      species: Pokemon(P.Sneasel, {var: 3}),
     }, {
-      species: Pokemon(P.Jynx, {var: 3})
+      species: Pokemon(P.Piloswine, {var: 3})
     }],
     4: [{
-      species: Pokemon(P.Vanilluxe, {var: 2}),
+      species: Pokemon(P.Weavile, {var: 3}),
     }, {
-      species: Pokemon(P.Jynx, {var: 3})
+      species: Pokemon(P.Mamoswine, {var: 3})
     }],
   },
   Fog: {
     3: [{
-      species: Pokemon(P.Zorua, {var: 2})
+      species: Pokemon(P.Bronzor, {var: 3})
     }, {
-      species: Pokemon(P.Natu, {var: 3})
+      species: Pokemon(P.Togetic, {var: 3})
     }],
     4: [{
-      species: Pokemon(P.Zoroark, {var: 2})
+      species: Pokemon(P.Bronzong, {var: 3})
     }, {
-      species: Pokemon(P.Xatu, {var: 3})
+      species: Pokemon(P.Togekiss, {var: 3})
     }]
   },
   'Heat Wave': {
     3: [{
-      species: Pokemon(P.Pansear, {var: 2})
+      species: Pokemon(P.Carnivine, {var: 3})
     }, {
-      species: Pokemon(P.Magmar, {var: 3})
+      species: Pokemon(P.Tangela, {var: 3})
     }],
     4: [{
-      species: Pokemon(P.Simisear, {var: 2})
+      species: Pokemon(P.Carnivine, {var: 3})
     }, {
-      species: Pokemon(P.Magmortar, {var: 3})
+      species: Pokemon(P.Tangrowth, {var: 3})
     }]
   },
   Rain: {
     3: [{
-      species: Pokemon(P.Panpour, {var: 2})
+      species: Pokemon(P.Glameow, {var: 3})
     }, {
-      species: Pokemon(P.Wobbuffet, {var: 3})
+      species: Pokemon(P.Stunky, {var: 3})
     }],
     4: [{
-      species: Pokemon(P.Simipour, {var: 2})
+      species: Pokemon(P.Purugly, {var: 3})
     }, {
-      species: Pokemon(P.Wobbuffet, {var: 3})
+      species: Pokemon(P.Skuntank, {var: 3})
     }]
   },
   Sandstorm: {
     3: [{
-      species: Pokemon(P.Vullaby, {var: 2})
+      species: Pokemon(P.Sudowoodo, {var: 3})
     }, {
-      species: Pokemon(P.Scyther, {var: 3})
+      species: Pokemon(P.Hippopotas, {var: 3})
     }],
     4: [{
-      species: Pokemon(P.Mandibuzz, {var: 2})
+      species: Pokemon(P.Sudowoodo, {var: 3})
     }, {
-      species: Pokemon(P.Scizor, {var: 3})
+      species: Pokemon(P.Hippowdon, {var: 3})
     }],
   },
   Snow: {
     3: [{
-      species: Pokemon(P.Vanillish, {var: 2}),
+      species: Pokemon(P.Sneasel, {var: 3}),
     }, {
-      species: Pokemon(P.Jynx, {var: 3})
+      species: Pokemon(P.Piloswine, {var: 3})
     }],
     4: [{
-      species: Pokemon(P.Vanilluxe, {var: 2}),
+      species: Pokemon(P.Weavile, {var: 3}),
     }, {
-      species: Pokemon(P.Jynx, {var: 3})
+      species: Pokemon(P.Mamoswine, {var: 3})
     }],
   },
   Thunderstorm: {
     3: [{
-      species: Pokemon(P.Emolga, {var: 2})
+      species: Pokemon(P.Luxio, {var: 3})
     }, {
-      species: Pokemon(P.Electabuzz, {var: 3})
+      species: Pokemon(P.Magneton, {var: 3})
     }],
     4: [{
-      species: Pokemon(P.Emolga, {var: 2})
+      species: Pokemon(P.Luxray, {var: 3})
     }, {
-      species: Pokemon(P.Electivire, {var: 3})
+      species: Pokemon(P.Magnezone, {var: 3})
     }]
   },
   Sunny: {
     3: [{
-      species: Pokemon(P.Pansage, {var: 2})
+      species: Pokemon(P.Roselia, {var: 3})
     }, {
-      species: Pokemon(P.Skiploom, {var: 3})
+      species: Pokemon(P.Lickitung, {var: 3})
     }],
     4: [{
-      species: Pokemon(P.Simisage, {var: 2})
+      species: Pokemon(P.Roserade, {var: 3})
     }, {
-      species: Pokemon(P.Jumpluff, {var: 3})
+      species: Pokemon(P.Lickilicky, {var: 3})
     }]
   },
   Windy: {
     3: [{
-      species: Pokemon(P.Rufflet, {var: 2})
+      species: Pokemon(P.Yanma, {var: 3})
     }, {
-      species: Pokemon(P.Hoothoot, {var: 3})
+      species: Pokemon(P.Gligar, {var: 3})
     }],
     4: [{
-      species: Pokemon(P.Braviary, {var: 2})
+      species: Pokemon(P.Yanmega, {var: 3})
     }, {
-      species: Pokemon(P.Noctowl, {var: 3})
+      species: Pokemon(P.Gliscor, {var: 3})
     }]
   },
 }
