@@ -389,6 +389,7 @@ const KalosCupPrizeList: PrizeList = [{
   wins: Prizes.winTier(5),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
     ...Prizes.TMS_XY, ...Prizes.TRS_XY,
+  ]
 }, {
   wins: Prizes.winTier(6),
   items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
