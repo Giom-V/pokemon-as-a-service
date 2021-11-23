@@ -1,7 +1,7 @@
-import { Pokemon, Log, logDamage, Move, logHeal } from "./types";
+import { Pokemon, Log, logDamage, Move, Field } from "./types";
 import { Type } from "../../../shared/src/pokemon/types";
 import { WeatherType } from "../../../shared/src/locations-list";
-import { typeMultiplier } from "../battle-frontier-2";
+import { Terrains } from "./terrain";
 
 const nop = () => { return new Log() }
 
@@ -9,7 +9,7 @@ export interface WeatherEvent {
   name: string
   turnsActive: number
   weatherBall: Type
-  onActivation?:   (battlers: Pokemon[]) => Log
+  onActivation?:   (battlers: Pokemon[], field: Field) => Log
   onDeactivation?: (battlers: Pokemon[]) => Log
   onCasterMove?:   (caster: Pokemon, target: Pokemon, move: Move) => Log
   onTurnEnd?:      (battlers: Pokemon[]) => Log
@@ -34,7 +34,7 @@ export const Weathers: WeathersMapType = {
     turnsActive: 0,
     weatherBall: 'Ice',
     onActivation: () => {
-      return new Log().add('It has started to hail')
+      return new Log().add('It has started to hail.')
     },
     onTurnEnd: (battlers) => {
       const log = new Log()
@@ -55,7 +55,7 @@ export const Weathers: WeathersMapType = {
     turnsActive: 0,
     weatherBall: 'Ice',
     onActivation: () => {
-      return new Log().add('It has started to hail')
+      return new Log().add('It has started to hail.')
     },
     onTurnEnd: (battlers) => {
       const log = new Log()
@@ -75,7 +75,7 @@ export const Weathers: WeathersMapType = {
     turnsActive: 0,
     weatherBall: 'Fire',
     onActivation: () => {
-      return new Log().add('It is bright and sunny')
+      return new Log().add('It is bright and sunny.')
     },
     onCasterMove: (_, __, move) => {
       if (move.type === 'Fire') {
@@ -92,8 +92,11 @@ export const Weathers: WeathersMapType = {
     name: 'Rain',
     turnsActive: 0,
     weatherBall: 'Water',
-    onActivation: () => {
-      return new Log().add('It has started to rain')
+    onActivation: (_, field) => {
+      field.terrain = {...Terrains.Electric}
+      return new Log()
+        .add('It has started to rain.')
+        .add('A surge of electrictiy covered the field.')
     },
     onCasterMove: (_, __, move) => {
       if (move.type === 'Water') {
@@ -109,7 +112,7 @@ export const Weathers: WeathersMapType = {
     turnsActive: 0,
     weatherBall: 'Water',
     onActivation: () => {
-      return new Log().add('It has started to rain')
+      return new Log().add('It has started to rain.')
     },
     onCasterMove: (_, __, move) => {
       if (move.type === 'Water') {
@@ -124,6 +127,9 @@ export const Weathers: WeathersMapType = {
     name: 'Sandstorm',
     turnsActive: 0,
     weatherBall: 'Rock',
+    onActivation: () => {
+      return new Log().add('Sand blows past.')
+    },
     onCasterMove: (_, target, move) => {
       if (target.type1 === 'Rock' || target.type2 === 'Rock') {
         // Boost SpDef by lowering the power of a move
@@ -161,6 +167,7 @@ export const Weathers: WeathersMapType = {
       return new Log()
     }
   },
+  // https://bulbapedia.bulbagarden.net/wiki/Strong_winds
   Windy: {
     name: 'Windy',
     turnsActive: 0,

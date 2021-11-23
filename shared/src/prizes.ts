@@ -146,7 +146,8 @@ export const TRS_BW: ItemId[] = [
 ]
 
 export const TRS_XY: ItemId[] = [
-  'tr-Confide', 'tr-Venom Drench',
+  'tr-Confide', 'tr-Venom Drench', 'tr-Electric Terrain', 'tr-Grassy Terrain',
+  'tr-Misty Terrain', 'tr-Psychic Terrain',
 ]
 
 export const TREASURE: ItemId[] = [
