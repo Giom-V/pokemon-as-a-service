@@ -394,10 +394,12 @@ export type ItemId =
   'tr-Swords Dance' |
   'tr-Iron Defense' |
   'tr-Nasty Plot' |
+  'tr-Amnesia' |
   'tr-Agility' |
   'tr-Feather Dance' |
   'tr-Screech' |
   'tr-Captivate' |
+  'tr-Metal Sound' |
   'tr-Cotton Spore' |
   'tr-Defog' |
   'tr-Hail' |
@@ -448,11 +450,16 @@ export type ItemId =
   'tr-Endure' |
   'tr-Mist' |
   'tr-Imprison' |
+  'tr-Electric Terrain' |
+  'tr-Grassy Terrain' |
+  'tr-Misty Terrain' |
+  'tr-Psychic Terrain' |
   'tr-Confide' |
   'tr-Venom Drench' |
   'tr-Flash' |
   'tr-Sweet Scent' |
   'tr-Taunt' |
+  'tr-Roost' |
   'tr-Fake Tears' |
   'tr-Grass Whistle' |
   'brokenmicrowave' |
@@ -861,10 +868,12 @@ export type TmTrId =
   'tr-Swords Dance' |
   'tr-Iron Defense' |
   'tr-Nasty Plot' |
+  'tr-Amnesia' |
   'tr-Agility' |
   'tr-Feather Dance' |
   'tr-Screech' |
   'tr-Captivate' |
+  'tr-Metal Sound' |
   'tr-Cotton Spore' |
   'tr-Defog' |
   'tr-Hail' |
@@ -915,10 +924,15 @@ export type TmTrId =
   'tr-Endure' |
   'tr-Mist' |
   'tr-Imprison' |
+  'tr-Electric Terrain' |
+  'tr-Grassy Terrain' |
+  'tr-Misty Terrain' |
+  'tr-Psychic Terrain' |
   'tr-Confide' |
   'tr-Venom Drench' |
   'tr-Flash' |
   'tr-Sweet Scent' |
   'tr-Taunt' |
+  'tr-Roost' |
   'tr-Fake Tears' |
   'tr-Grass Whistle'
