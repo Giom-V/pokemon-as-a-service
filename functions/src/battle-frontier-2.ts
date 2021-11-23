@@ -162,6 +162,9 @@ export function attack(params: AttackParams): Log {
   if (field.weather) {
     log.push(field.weather.onCasterMove?.(caster, target, move))
   }
+  if (field.terrain) {
+    log.push(field.terrain.onCasterMove?.(caster, target, move))
+  }
   if (caster.status) {
     caster.status.turnsActive++
     log.push(caster.status.onTurnStart?.(caster.status, caster, move))
@@ -241,7 +244,11 @@ export function attack(params: AttackParams): Log {
     moveInput.target = moveInput.caster
     moveInput.targetPrefix = moveInput.prefix
     // No need for damage calculation
-    log.push(move.onAfterMove?.(moveInput))
+    if (move.failed) {
+      log.add('It failed...')
+    } else {
+      log.push(move.onAfterMove?.(moveInput))
+    }
   } else if (move.aoe === 'Single Ally') {
     // No accuracy check
     // Get an ally at random
@@ -345,6 +352,9 @@ export function attack(params: AttackParams): Log {
       // TODO: Will this be a problem for certain ally moves?
       if (casterItem && !caster.heldItemConsumed && casterItem.onAfterCasterMove && !field.magicRoom) {
         log.push(casterItem.onAfterCasterMove(caster, target, move, caster.heldItemConsumed, adjustedDmg))
+      }
+      if (field.terrain) {
+        log.push(field.terrain.onAfterCasterMove?.(caster, target, move))
       }
       if (targetItem && !target.heldItemConsumed && targetItem.onAfterTargetMove && !field.magicRoom) {
         log.push(targetItem.onAfterTargetMove(caster, target, move, target.heldItemConsumed, adjustedDmg))
@@ -789,6 +799,9 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
   // Turn ends
   if (field.weather) {
     log.push(field.weather.onTurnEnd?.(battlers))
+  }
+  if (field.terrain) {
+    log.push(field.terrain.onTurnEnd?.(battlers))
   }
 
   // Apply Grass & Fire Pledge
