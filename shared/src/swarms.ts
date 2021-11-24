@@ -3,23 +3,23 @@ import { BadgeId } from "./pokemon/types";
 import * as P from './type-pokemon'
 
 /*
-potw-007 Squirtle (5)
-potw-370 Luvdisc (5)
-potw-016 Pidgey (5)
-potw-453 Croagunk (5)
-potw-025 Pikachu (5)
-potw-116 Horsea (3)
-potw-001 Bulbasaur (3)
-potw-066 Machop (3)
+potw-023 Ekans (4)
+potw-412 Burmy (3)
+potw-004 Charmander (2)
+potw-111 Rhyhorn (2)
+potw-370 Luvdisc (2)
+potw-063 Abra (2)
+potw-056 Mankey (2)
+potw-024 Arbok (2)
 */
 
 export const Swarms: {[region in RegionType]: BadgeId} = {
-  'Africa / Middle East': P.Pidgey,
-  'Asia': P.Squirtle,
-  'Australia / New Zealand': P.Croagunk,
-  'Mediterranean': P.Luvdisc,
-  'North America': P.Machop,
-  "North Europe": P.Bulbasaur,
-  "Pacific Islands": P.Horsea,
-  "South America": P.Machop,
+  'Africa / Middle East': P.Rhyhorn,
+  'Asia': P.Mankey,
+  'Australia / New Zealand': P.Ekans,
+  'Mediterranean': P.Mankey,
+  'North America': P.Burmy,
+  "North Europe": P.Abra,
+  "Pacific Islands": P.Luvdisc,
+  "South America": P.Arbok,
 }
