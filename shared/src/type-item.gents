@@ -23,6 +23,16 @@ function generateTypeForPredicate(label, fn) {
   console.log(' ', filteredItems.map(item => `'${item}'`).join(' |\n  '))
 }
 
+function generateItemKeyArray(label, cat) {
+  const filteredItems = Object.entries(ITEMS)
+    .filter(([key, value]) => value.category === cat)
+    .map(([key, value]) => key)
+
+  console.log(`export const ${label} = [`)
+  console.log('  ', filteredItems.map(item => `'${item}'`).join(',\n'))
+  console.log(']')
+}
+
 generateTypeForCategory('PokeballId', 'balls')
 generateTypeForCategory('BerryId', 'berry')
 generateTypeForCategory('FertilizerId', 'fertilizer')
@@ -31,3 +41,5 @@ generateTypeForCategory('MegaStoneId', 'megastone')
 // TMs / TRs are loaded separately
 generateTypeForPredicate('BattleItemId', (v) => v.battle && !(v.category === 'tms' || v.category === 'trs'))
 generateTypeForPredicate('TmTrId', (v) => v.category === 'tms' || v.category === 'trs')
+// Use this to get indicies for PokeBall in badge3
+generateItemKeyArray('PokeballArr', 'balls')

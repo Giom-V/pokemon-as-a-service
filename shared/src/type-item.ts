@@ -936,3 +936,29 @@ export type TmTrId =
   'tr-Roost' |
   'tr-Fake Tears' |
   'tr-Grass Whistle'
+export const PokeballArr = [
+   'pokeball',
+'greatball',
+'ultraball',
+'masterball',
+'safariball',
+'fastball',
+'friendball',
+'heavyball',
+'levelball',
+'loveball',
+'lureball',
+'moonball',
+'competitionball',
+'diveball',
+'luxuryball',
+'nestball',
+'netball',
+'repeatball',
+'premierball',
+'duskball',
+'quickball',
+'dreamball',
+'beastball',
+'cherishball'
+]
