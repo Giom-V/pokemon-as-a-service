@@ -15,6 +15,7 @@ export const PLACEHOLDER_SANDSTORM: Location = {
   weatherAutumn: {},
   weatherWinter: {},
   vivillon: 'sandstorm',
+  id: -1,
 }
 
 test('Placeholder', t => {
@@ -56,5 +57,23 @@ test('Weather percentage makes sense', t => {
     t.true(lteHundred(weatherSummer), `${location.label} weatherSummer is too high`)
     t.true(lteHundred(weatherAutumn), `${location.label} weatherAutumn is too high`)
     t.true(lteHundred(weatherWinter), `${location.label} weatherWinter is too high`)
+  }
+})
+
+test('Garden locations have flowers', t => {
+  const locations = Object.values(Globe)
+  for (const location of locations) {
+    if (location.terrain === 'Gardens') {
+      t.truthy(location.flower, `${location.label} is a Garden without flowers`)
+    }
+  }
+})
+
+test('No two locations have the same ID', t => {
+  const locations = Object.values(Globe)
+
+  for (let i = 0; i < 255; i++) {
+    const locationsWithId = locations.filter(l => l.id === i)
+    t.true(locationsWithId.length < 2, `${locationsWithId.join(', ')} have same id ${i}`)
   }
 })

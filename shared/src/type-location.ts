@@ -152,7 +152,7 @@ export type LocationId =
   'US-WAS' |
   'US-WRJ' |
   'ZA-JNB'
-export const locationArray = [
+export const locationArray = ['Unknown',
   'AE-DXB',
   'AR-BUE',
   'AT-VIE',
