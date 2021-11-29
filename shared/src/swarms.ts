@@ -15,7 +15,7 @@ potw-024 Arbok (2)
 
 export const Swarms: {[region in RegionType]: BadgeId} = {
   'Africa / Middle East': P.Rhyhorn,
-  'Asia': P.Mankey,
+  'Asia': P.Charmander,
   'Australia / New Zealand': P.Ekans,
   'Mediterranean': P.Mankey,
   'North America': P.Burmy,
