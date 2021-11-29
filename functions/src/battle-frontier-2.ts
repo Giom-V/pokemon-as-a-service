@@ -974,7 +974,7 @@ export function execute(
     locationTerrain: location.terrain
   }
 
-  log.push!(weather.onActivation?.([...players, ...opponents]))
+  log.push!(weather.onActivation?.([...players, ...opponents], field))
 
   for (const pkmn of players) {
     if (pkmn.ability) {

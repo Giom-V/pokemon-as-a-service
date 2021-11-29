@@ -455,7 +455,7 @@ test.skip('Weather activation', t => {
   const field = {...FIELD_BAY}
   field.weather = {...Weathers['Sandstorm']}
 
-  field.weather.onActivation?.([magikarp, golem])
+  field.weather.onActivation?.([magikarp, golem], field)
   t.is(golem.spDefense, 1.5, 'Golem did not get a sandstorm boost!')
 })
 
