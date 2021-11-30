@@ -248,6 +248,8 @@ export const standardBosses: RaidBoss[][] = [
     species: Pokemon(P.Deoxys, {var: 2}),
   }, {
     species: Pokemon(P.Tyranitar, {var: 2}),
+  }, {
+    species: Pokemon(P.Articuno, {var: 1}),
   }],
   /* 6-Star */
   [{
