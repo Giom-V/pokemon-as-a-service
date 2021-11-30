@@ -5,7 +5,7 @@ import {
   getEggMoveVariation,
   ItemResponse
 } from './functions/src/day-care.utils';
-import { BadgeId, PokemonForm } from './functions/src/shared/pokemon/types';
+import { BadgeId, PokemonForm } from './shared/src/pokemon/types';
 import {Badge, IBadge} from './shared/src/badge';
 import {datastore as pokedex, get as getPokemon} from './shared/src/pokemon';
 import {PokemonGender} from './shared/src/pokemon/types';
@@ -14,7 +14,7 @@ import * as path from 'path';
 import * as csv from 'fast-csv';
 import * as fs from 'fs';
 import * as mkdirp from 'mkdirp';
-import { ITEMS } from './functions/lib/shared/items-list';
+import { ITEMS } from './shared/src/items-list';
 import * as daycareClub from './shared/src/breeding-club';
 import {
   forecastBoss,

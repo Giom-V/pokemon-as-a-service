@@ -57,6 +57,7 @@ const moveTmsRegex = (id) => new RegExp(`(potw-${id}['"]?:.*?moveTMs['"]?:).*?]`
 (async () => {
   const res = await (async () => {
     if (process.argv[3] === 'tutor') {
+      // node tmlist.js 006 tutor
       console.log(`Fetching tutors list for ${process.argv[2]}`)
       return await getMoveTutors(process.argv[2])
     }
