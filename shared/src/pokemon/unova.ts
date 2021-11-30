@@ -3247,7 +3247,10 @@ export const unovaBuilder = {
       'Draco Meteor', 'Hail', 'Sunny Day', 'Rain Dance', 'Reflect', 
       'Light Screen', 'Safeguard', 'Endeavor', 'Substitute', 'Hone Claws', 
       'Imprison', 'Confide', 'Roost', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Draco Meteor', 'Blizzard', 'Hyper Voice', 'Roost']
+    ],
   }),
   'potw-646-black': ensurePkmnBuilder({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
@@ -3263,7 +3266,10 @@ export const unovaBuilder = {
       'Draco Meteor', 'Hail', 'Sunny Day', 'Rain Dance', 'Reflect', 
       'Light Screen', 'Safeguard', 'Endeavor', 'Substitute', 'Hone Claws', 
       'Imprison', 'Confide', 'Roost', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Draco Meteor', 'Shadow Claw', 'Roost']
+    ],
   }),
   'potw-646-white': ensurePkmnBuilder({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
@@ -3279,7 +3285,10 @@ export const unovaBuilder = {
       'Draco Meteor', 'Hail', 'Sunny Day', 'Rain Dance', 'Reflect', 
       'Light Screen', 'Safeguard', 'Endeavor', 'Substitute', 'Hone Claws', 
       'Imprison', 'Confide', 'Roost', 
-    ]
+    ],
+    novelMoves: [[],
+      ['Draco Meteor', 'Shadow Ball', 'Roost']
+    ],
   }),
   'potw-647': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',

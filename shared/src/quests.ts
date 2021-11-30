@@ -597,13 +597,13 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 9 && // October (9)
-    legendaryDate.getUTCDate() === 13 // October 13th
+  return legendaryDate.getUTCMonth() === 11 && // December (11)
+    legendaryDate.getUTCDate() === 1 // December 1st
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyMesprit',
   badge: 'potw-481-shiny',
   boss: Pokemon(P.Mesprit, {shiny: true, var: 1}),

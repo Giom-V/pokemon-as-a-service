@@ -9,7 +9,7 @@ import * as SunCalc from 'suncalc'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: BadgeId[] = [
-  P.Gengar,
+  P.Cryogonal,
 ]
 
 export interface RaidBoss {
@@ -171,102 +171,83 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Pokemon(P.Turtwig, {var: 3}),
+    species: Pokemon(P.Snivy, {var: 1}),
   }, {
-    species: Pokemon(P.Chimchar, {var: 3})
+    species: Pokemon(P.Tepig, {var: 1})
   }, {
-    species: Pokemon(P.Piplup, {var: 3})
+    species: Pokemon(P.Oshawott, {var: 1})
   }, {
-    species: Pokemon(P.Shinx, {var: 3})
+    species: Pokemon(P.Larvitar, {var: 2})
   }, {
-    species: Pokemon(P.Bidoof, {var: 3})
+    species: Pokemon(P.Hoppip, {var: 1})
   }, {
-    species: Pokemon(P.Cranidos, {var: 1})
+    species: Pokemon(P.Tirtouga, {var: 2})
   }, {
-    species: Pokemon(P.Shieldon, {var: 1})
+    species: Pokemon(P.Archen, {var: 2})
   }],
   /* 2-Star */
   [{
-    species: Pokemon(P.Grotle, {var: 3})
+    species: Pokemon(P.Servine, {var: 1})
   }, {
-    species: Pokemon(P.Monferno, {var: 3})
+    species: Pokemon(P.Pignite, {var: 1})
   }, {
-    species: Pokemon(P.Prinplup, {var: 3})
+    species: Pokemon(P.Dewott, {var: 1})
   }, {
-    species: Pokemon(P.Cranidos, {var: 1})
+    species: Pokemon(P.Tirtouga, {var: 2})
   }, {
-    species: Pokemon(P.Shieldon, {var: 1})
+    species: Pokemon(P.Archen, {var: 2})
   }, {
-    species: Pokemon(P.Spinda, {var: 2, form: 'b'})
+    species: Pokemon(P.Spinda, {var: 2, form: 'c'})
   }, {
-    species: Pokemon(P.Luxio, {var: 3})
+    species: Pokemon(P.Pupitar, {var: 2})
   }, {
-    species: Pokemon(P.Bibarel, {var: 3})
+    species: Pokemon(P.Skiploom, {var: 1})
   }],
   /* 3-Star */
   [{
-    species: Pokemon(P.Torterra, {var: 3})
+    species: Pokemon(P.Serperior, {var: 1})
   }, {
-    species: Pokemon(P.Infernape, {var: 3})
+    species: Pokemon(P.Emboar, {var: 1})
   }, {
-    species: Pokemon(P.Empoleon, {var: 3})
+    species: Pokemon(P.Samurott, {var: 1})
   }, {
-    species: Pokemon(P.Rampardos, {var: 1})
+    species: Pokemon(P.Carracosta, {var: 2})
   }, {
-    species: Pokemon(P.Bastiodon, {var: 1})
+    species: Pokemon(P.Archeops, {var: 2})
   }, {
-    species: Pokemon(P.Spinda, {var: 2, form: 'b'})
+    species: Pokemon(P.Spinda, {var: 2, form: 'c'})
+  }, {
+    species: Pokemon(P.Jumpluff, {var: 1})
+  }, {
+    species: Pokemon(P.Pupitar, {var: 2})
   }],
   /* 4-Star */
   [{
-    species: Pokemon(P.Lucario, {var: 3})
+    species: Pokemon(P.Delibird, {var: 1}),
   }, {
-    species: Pokemon(P.Gabite, {var: 3}),
+    species: Pokemon(P.Cryogonal, {var: 3})
   }, {
-    species: Pokemon(P.Gardevoir, {var: 3})
+    species: Pokemon(P.Porygon2, {var: 1})
   }, {
-    species: Pokemon(P.Gallade, {var: 3})
+    species: Pokemon(P.Houndoom, {var: 1})
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Unfezant, {var: 3}),
+    species: Pokemon(P.Kyurem, {var: 3}),
     condition: {
       hints: [{
-        completed: () => { return new Date().getDate() > 17 },
-        msg: 'The pheasant is still flying.',
+        completed: L.requirePokemon(P.Kyurem),
+        msg: 'Complete the Kyurem quest first.',
       }]
     },
   }, {
-    species: Pokemon(P.Dialga, {var: 1}),
-    condition: {
-      hints: [{
-        completed: L.requirePokemon(P.Dialga),
-        msg: 'You must prove your brilliance.',
-      }]
-    },
+    species: Pokemon(P.Deoxys, {form: 'attack', var: 1})
   }, {
-    species: Pokemon(P.Palkia, {var: 1}),
-    condition: {
-      hints: [{
-        completed: L.requirePokemon(P.Palkia),
-        msg: 'You must prove your shining-ness.',
-      }]
-    },
+    species: Pokemon(P.Deoxys, {form: 'speed', var: 2}),
   }, {
-    species: Pokemon(P.Garchomp, {var: 3})
+    species: Pokemon(P.Deoxys, {var: 2}),
   }, {
-    species: Pokemon(P.Abomasnow, {var: 3}),
-  }, {
-    species: Pokemon(P.Cresselia, {var: 1}),
-    condition: {
-      hints: [{
-        completed: () => {
-          const {phase} = SunCalc.getMoonIllumination(new Date())
-          return phase >= 0.225 && phase <= 0.325 // Quarter-moon
-        },
-        msg: 'The moon is not in the right spot.'
-      }]
-    }
+    species: Pokemon(P.Tyranitar, {var: 2}),
   }],
   /* 6-Star */
   [{
@@ -274,23 +255,23 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 7-Star */
   [{
-    species: Pokemon(P.Squirtle, {var: 1}),
+    species: Pokemon(P.Bulbasaur, {var: 1}),
   }, {
-    species: Pokemon(P.Totodile, {var: 1}),
+    species: Pokemon(P.Chikorita, {var: 1}),
   }, {
-    species: Pokemon(P.Mudkip, {var: 1}),
+    species: Pokemon(P.Treecko, {var: 1}),
   }, {
-    species: Pokemon(P.Piplup, {var: 1}),
+    species: Pokemon(P.Turtwig, {var: 1}),
   }, {
-    species: Pokemon(P.Oshawott, {var: 1}),
+    species: Pokemon(P.Snivy, {var: 1}),
   }, {
-    species: Pokemon(P.Happiny, {var: 1}),
+    species: Pokemon(P.Mantyke, {var: 1}),
   }, {
-    species: Pokemon(P.Bonsly, {var: 1}),
+    species: Pokemon(P.Chingling, {var: 1}),
   }, {
-    species: Pokemon(P.Mime_Jr, {var: 1}),
+    species: Pokemon(P.Budew, {var: 1}),
   }, {
-    species: Pokemon(P.Munchlax, {var: 1}),
+    species: Pokemon(P.Riolu, {var: 1}),
   }],
   /* 8-Star */
   [
@@ -309,18 +290,18 @@ export const standardBosses: RaidBoss[][] = [
 export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating: number]: RaidBoss[]}} = {
   'Day': {
     1: [{
-      species: Pokemon(P.Lillipup, {var: 2})
+      species: Pokemon(P.Woobat, {var: 3})
     }],
     2: [{
-      species: Pokemon(P.Herdier, {var: 2})
+      species: Pokemon(P.Swoobat, {var: 3})
     }]
   },
   'Night': {
     1: [{
-      species: Pokemon(P.Purrloin, {var: 2})
+      species: Pokemon(P.Zubat, {var: 3})
     }],
     2: [{
-      species: Pokemon(P.Liepard, {var: 2})
+      species: Pokemon(P.Golbat, {var: 3})
     }]
   }
 }
