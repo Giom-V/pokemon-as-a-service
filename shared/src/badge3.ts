@@ -18,7 +18,7 @@ export interface Personality {
    * debugging the parsers. Do not expect this to
    * stay.
    */
-  debug?: any
+  debug?: unknown
 }
 
 export function toPersonality(personality64: string, id: number): Personality {
@@ -184,7 +184,7 @@ export function fromTags(tagArr: number[]) {
  * @param tags List of tag indicies
  * @returns String serialization of Pokemon badge.
  */
- export function Pokemon(id: BadgeId, personality: Personality, defaultTags?: Tag[], tags?: number[]): BadgeId {
+export function Pokemon(id: BadgeId, personality: Personality, defaultTags?: Tag[], tags?: number[]): BadgeId {
   const pkmn = new Badge(id)
   pkmn.personality = personality
   if (defaultTags) {
@@ -194,6 +194,119 @@ export function fromTags(tagArr: number[]) {
     pkmn.tags = tags
   }
   return pkmn.toString() as BadgeId
+}
+
+/**
+ * Only match Pokemon IDs.
+ */
+ export const MATCH_SIMPLE: MatchOps = {
+  exactOnly: false,
+  overMatch: false,
+  ignoreForm: true,
+  ignoreGender: true,
+  ignoreShiny: true,
+  ignoreVariant: true,
+}
+
+/**
+ * Match strings exactly.
+ */
+export const MATCH_EXACT: MatchOps = {
+  exactOnly: true,
+  overMatch: false,
+  ignoreForm: false,
+  ignoreGender: false,
+  ignoreShiny: false,
+  ignoreVariant: false,
+}
+
+/**
+ * Match on a best-effort (if search string has it, look for it).
+ */
+export const MATCH_REQS: MatchOps = {
+  exactOnly: false,
+  overMatch: false,
+  ignoreForm: false,
+  ignoreGender: false,
+  ignoreShiny: false,
+  ignoreVariant: false,
+}
+
+/**
+ * Match on a best-effort (which is same as `MATCH_REQS` but may change later).
+ */
+export const MATCH_GTS: MatchOps = {
+  exactOnly: false,
+  overMatch: false,
+  ignoreForm: false,
+  ignoreGender: false,
+  ignoreShiny: false,
+  ignoreVariant: false,
+}
+
+/**
+ * Match a Pokemon in a filter list, such as for using candy on a Pokemon
+ * with a specific expected gender. Alternatively, may be used to evolve
+ * a Pokemon with a form that does not strictly appear in the Pokemon
+ * datastore.
+ */
+export const MATCH_FILTER: MatchOps = {
+  exactOnly: false,
+  overMatch: true,
+  ignoreForm: false,
+  ignoreGender: false,
+  ignoreShiny: false,
+  ignoreVariant: false,
+}
+
+/**
+ * Represents options during a Badge.match operation.
+ */
+export interface MatchOps {
+  /**
+   * Matches strings exactly.
+   */
+  exactOnly: boolean
+  /**
+   * Matches target if it meets at least all the requirements of the array.
+   * `potw-412-plant-male` would match `potw-412`, `potw-412-plant`,
+   * and `potw-412-male`.
+   */
+  overMatch: boolean
+  /**
+   * Ignores gender value.
+   */
+  ignoreGender: boolean
+  /**
+   * Ignores shiny value.
+   */
+  ignoreShiny: boolean
+  /**
+   * Ignores form value.
+   */
+  ignoreForm: boolean
+  /**
+   * Ignores variant.
+   */
+  ignoreVariant: boolean
+}
+
+/**
+ * Represents the result of a Badge.match operation.
+ */
+export interface MatchResult {
+  /**
+   * True if there is at least one match.
+   */
+  match: boolean
+  /**
+   * Returns the first index this match occurs.
+   */
+  index: number
+  /**
+   * Returns the total number of matches.
+   */
+  count: number
 }
 
 export class Badge {
@@ -258,5 +371,131 @@ export class Badge {
       return `${id64}#${personality64}`
     }
     return `${id64}#${personality64}#${defaultTags64}${tags64}`
+  }
+
+  /**
+   * @returns Badge string that can be used in `Sprite.pkmn`.
+   */
+  toSprite() {
+    // Encode to support `potw-201-?`
+    const {form, gender, shiny} = this.personality
+    return encodeURIComponent(`potw-${this.id.toString().padStart(3, '0')}`
+    + (form ? `-${form}` : '')
+    + (gender !== '' ? `-${gender}` : '')
+    + (shiny ? `-shiny` : '')) as BadgeId
+  }
+
+  /**
+   * @returns Badge string that can be used in `datastore.get`.
+   */
+  toDataStr() {
+    // Encode to support `potw-201-?`
+    const {form, gender} = this.personality
+    return encodeURIComponent(`potw-${this.id.toString().padStart(3, '0')}`
+    + (form ? `-${form}` : '')
+    + (gender !== '' ? `-${gender}` : '')) as BadgeId
+  }
+
+  /**
+   * TODO: This needs to be redone as the 'simple' form will need to be
+   * reconsidered.
+   * @returns Simple representation of badge, only with its ID.
+   */
+  toSimple(): BadgeId {
+    // potw-201-a
+    // ^^^^^^^^
+    return `potw-${this.id.toString().padStart(3, '0')}` as BadgeId
+  }
+
+  /**
+   * Searches through a list of badges for a particular one.
+   *
+   * This is a major revamp of the previous badge class methods to consolidate
+   * all matching capabilities in one function. It accepts a variety of params
+   * and is designed to be future proof as the game develops. It also provides
+   * many response types depending if you want the count, the index, or just a
+   * boolean.
+   *
+   * @example
+   * ```typescript
+   * // For legendary quests:
+   * //   Want to see if I have a particular Pokémon.
+   * const {match} = Badge.match('potw-413-plant', currentBadges, MATCH_REQS)
+   * if (!match) throw new Error('You need Wormadam (Plant)')
+   * ```
+   *
+   * @param searchId Badge to search for in the list.
+   * @param badgeList List of badges, potentially `currentBadges`.
+   * @param opts Search options, or use pre-existing `MATCH_*` constant.
+   * @returns A set of match properties with `index`, `count`, and `match`.
+   */
+  static match(searchId: BadgeId | string, badgeList: BadgeId[] | string[], opts: MatchOps): MatchResult {
+    let index = -1
+    let count = 0
+    let match = false
+
+    const searchBadge = new Badge(searchId)
+    const {form, gender, shiny, variant} = searchBadge.personality
+    const checkForm = form && !opts.ignoreForm
+    const checkGender = gender && !opts.ignoreGender
+    const checkShiny = shiny && !opts.ignoreShiny
+    const checkVariant = variant !== undefined && !opts.ignoreVariant
+    badgeList.forEach((badgeId, i) => {
+      const badge = new Badge(badgeId)
+      const bp = badge.personality
+      if (badge.id !== searchBadge.id) return
+      if (opts.exactOnly && badgeId === searchId) {
+        if (index === -1) index = i
+        count++
+        match = true
+        return
+      } else if (opts.exactOnly && badgeId !== searchId) {
+        return
+      }
+
+      if (opts.overMatch) {
+        if (bp.form && bp.form !== form && !opts.ignoreForm) {
+          return
+        }
+        if (bp.gender && bp.gender !== gender && !opts.ignoreGender) {
+          return
+        }
+        if (bp.shiny && bp.shiny !== shiny && !opts.ignoreShiny) {
+          return
+        }
+        if (bp.variant && bp.variant !== variant && !opts.ignoreVariant) {
+          return
+        }
+
+        if (index === -1) index = i
+        count++
+        match = true
+        return
+      }
+
+      if (checkForm && bp.form !== form) {
+        return
+      }
+
+      if (checkGender && bp.gender !== gender) {
+        return
+      }
+
+      if (checkShiny && bp.shiny !== shiny) {
+        return
+      }
+
+      if (checkVariant && bp.variant !== variant) {
+        return
+      }
+
+      if (index === -1) index = i
+      count++
+      match = true
+    })
+
+    return {
+      index, count, match
+    }
   }
 }
