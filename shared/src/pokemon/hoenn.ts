@@ -2458,6 +2458,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Hurricane'],
       ['Energy Ball', 'Defog'],
+      ['Air Cutter', 'Reflect Type'],
     ],
   }),
   'potw-351-sunny': ensurePkmnBuilder({
@@ -2479,6 +2480,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Sunny Day', 'Solar Beam'],
       ['Sunny Day', 'Fire Blast'],
+      ['Heat Wave', 'Reflect Type'],
     ]
   }),
   'potw-351-rainy': ensurePkmnBuilder({
@@ -2500,6 +2502,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Rain Dance', 'Thunder'],
       ['Rain Dance', 'Scald'],
+      ['Liquidation', 'Reflect Type'],
     ]
   }),
   'potw-351-snowy': ensurePkmnBuilder({
@@ -2521,6 +2524,7 @@ export const hoennBuilder = {
     novelMoves: [[],
       ['Hail', 'Blizzard'],
       ['Hail', 'Shock Wave'],
+      ['Air Cutter', 'Reflect Type'],
     ]
   }),
   'potw-352': ensurePkmnBuilder({
