@@ -275,6 +275,7 @@ const multiTurnOnBeforeMove = (inp: MoveInput, status: StatusId, startMsg: strin
     move['startMsg'] = startMsg
     move.power = 0
     move.accuracy = Infinity
+    move.aoe = 'Self'
     return log
   } else if (hasPowerHerb) {
     log.add(startMsg)
