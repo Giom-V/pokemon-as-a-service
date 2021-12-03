@@ -396,6 +396,16 @@ export class Badge {
     + (gender !== '' ? `-${gender}` : '')) as BadgeId
   }
 
+  toLegacyString() {
+    const {form, gender, shiny, variant} = this.personality
+    const string = `potw-${this.id.toString().padStart(3, '0')}`
+      + (form ? `-${form}` : '')
+      + (gender ? `-${gender}` : '')
+      + (shiny ? `-shiny` : '')
+      + (variant !== undefined ? `-var${variant}` : '')
+    return string as BadgeId 
+  }
+
   /**
    * TODO: This needs to be redone as the 'simple' form will need to be
    * reconsidered.

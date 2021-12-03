@@ -120,3 +120,8 @@ export const berry_plot = farm.berry_plot
 export const berry_plant = farm.berry_plant
 export const berry_harvest = farm.berry_harvest
 export const berry_fertilize = farm.berry_fertilize
+
+import * as coldstorage from './cold-storage'
+export const bank_list = coldstorage.bank_list
+export const bank_deposit = coldstorage.bank_deposit
+export const bank_withdraw = coldstorage.bank_withdraw
