@@ -1577,7 +1577,7 @@ exports.battle_stadium_leaderboard = functions.https.onRequest(async (_, respons
 // Run at midnight every Wednesday
 const battleStadiumLeaderboardCron = {
   timeoutSeconds: 360,
-  memory: '1GB'
+  memory: '2GB'
 } as RuntimeOptions
 const allSettled = require('promise.allsettled');
 exports.battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLeaderboardCron).pubsub.schedule('0 0 * * 3').onRun(async (_) => {

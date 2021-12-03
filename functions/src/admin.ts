@@ -655,7 +655,7 @@ type IterativeCallback = (user: Users.Doc, ref: SalamanderRef) => void
  */
 export async function forEveryUser(callback: IterativeCallback | any[], altCallback?: IterativeCallback) {
   const rdb = db._raw
-  const LIMIT = 300
+  const LIMIT = 150
   let lastDoc: FirebaseFirestore.QueryDocumentSnapshot<FirebaseFirestore.DocumentData>
   while (true) {
     const query = (() => {
