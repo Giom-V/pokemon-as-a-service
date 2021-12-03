@@ -436,212 +436,212 @@ export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}
 export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}} = {
   Bay: {
     2: [{
-      species: Pokemon(P.Mantyke, {var: 3})
+      species: Pokemon(P.Tentacool, {var: 1})
     }, {
-      species: Pokemon(P.Alomomola, {var: 2})
+      species: Pokemon(P.Seel, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Mantine, {var: 3})
+      species: Pokemon(P.Tentacool, {var: 1})
     }, {
-      species: Pokemon(P.Alomomola, {var: 2})
+      species: Pokemon(P.Seel, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Mantine, {var: 3})
+      species: Pokemon(P.Tentacruel, {var: 1})
     }, {
-      species: Pokemon(P.Alomomola, {var: 2})
+      species: Pokemon(P.Dewgong, {var: 1})
     }]
   },
   Beach: {
     2: [{
-      species: Pokemon(P.Buizel, {var: 3})
+      species: Pokemon(P.Barboach, {var: 2})
     }, {
-      species: Pokemon(P.Swablu, {var: 3})
+      species: Pokemon(P.Psyduck, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Buizel, {var: 3})
+      species: Pokemon(P.Barboach, {var: 2})
     }, {
-      species: Pokemon(P.Swablu, {var: 3})
+      species: Pokemon(P.Psyduck, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Floatzel, {var: 3})
+      species: Pokemon(P.Whiscash, {var: 2})
     }, {
-      species: Pokemon(P.Altaria, {var: 3})
+      species: Pokemon(P.Golduck, {var: 1})
     }]
   },
   Mountain: {
     2: [{
-      species: Pokemon(P.Ferroseed, {var: 2})
+      species: Pokemon(P.Rhyhorn, {var: 1})
     }, {
-      species: Pokemon(P.Woobat, {var: 2})
+      species: Pokemon(P.Sandshrew, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Ferroseed, {var: 2})
+      species: Pokemon(P.Rhyhorn, {var: 1})
     }, {
-      species: Pokemon(P.Swoobat, {var: 2})
+      species: Pokemon(P.Sandslash, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Ferrothorn, {var: 2})
+      species: Pokemon(P.Rhydon, {var: 1})
     }, {
-      species: Pokemon(P.Swoobat, {var: 2})
+      species: Pokemon(P.Sandslash, {var: 1})
     }],
   },
   Tropical: {
     2: [{
-      species: Pokemon(P.Darumaka, {var: 2})
+      species: Pokemon(P.Oddish, {var: 1})
     }, {
-      species: Pokemon(P.Larvesta, {var: 2})
+      species: Pokemon(P.Paras, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Darmanitan, {var: 2})
+      species: Pokemon(P.Gloom, {var: 1})
     }, {
-      species: Pokemon(P.Larvesta, {var: 2})
+      species: Pokemon(P.Parasect, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Darmanitan, {var: 2})
+      species: Pokemon(P.Vileplume, {var: 1})
     }, {
-      species: Pokemon(P.Volcarona, {var: 2})
+      species: Pokemon(P.Parasect, {var: 1})
     }],
   },
   Rural: {
     2: [{
-      species: Pokemon(P.Cottonee, {var: 2})
+      species: Pokemon(P.Growlithe, {var: 1})
     }, {
-      species: Pokemon(P.Starly, {var: 3})
+      species: Pokemon(P.Mareep, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Cottonee, {var: 2})
+      species: Pokemon(P.Growlithe, {var: 1})
     }, {
-      species: Pokemon(P.Staravia, {var: 3})
+      species: Pokemon(P.Flaaffy, {var: 2})
     }],
     4: [{
-      species: Pokemon(P.Whimsicott, {var: 2})
+      species: Pokemon(P.Arcanine, {var: 1})
     }, {
-      species: Pokemon(P.Staraptor, {var: 3})
+      species: Pokemon(P.Ampharos, {var: 2})
     }],
   },
   Desert: {
     2: [{
-      species: Pokemon(P.Sandile, {var: 2})
+      species: Pokemon(P.Phanpy, {var: 1})
     }, {
-      species: Pokemon(P.Maractus, {var: 2})
+      species: Pokemon(P.Nidoran_M, {var: 2})
+    }, {
+      species: Pokemon(P.Nidoran_F, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Krokorok, {var: 2})
+      species: Pokemon(P.Phanpy, {var: 1})
     }, {
-      species: Pokemon(P.Maractus, {var: 2})
+      species: Pokemon(P.Nidorino, {var: 2})
+    }, {
+      species: Pokemon(P.Nidorina, {var: 2})
     }],
     4: [{
-      species: Pokemon(P.Krookodile, {var: 2})
+      species: Pokemon(P.Donphan, {var: 1})
     }, {
-      species: Pokemon(P.Maractus, {var: 2})
+      species: Pokemon(P.Nidoqueen, {var: 2})
+    }, {
+      species: Pokemon(P.Nidoking, {var: 2})
     }],
   },
   Grasslands: {
     2: [{
-      species: Pokemon(P.Minccino, {var: 2})
+      species: Pokemon(P.Doduo, {var: 1})
     }, {
-      species: Pokemon(P.Solosis, {var: 2})
+      species: Pokemon(P.Zigzagoon, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Minccino, {var: 2})
+      species: Pokemon(P.Doduo, {var: 1})
     }, {
-      species: Pokemon(P.Duosion, {var: 2})
+      species: Pokemon(P.Linoone, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Cinccino, {var: 2})
+      species: Pokemon(P.Dodrio, {var: 1})
     }, {
-      species: Pokemon(P.Reuniclus, {var: 2})
+      species: Pokemon(P.Linoone, {var: 1})
     }],
   },
   Gardens: {
     2: [{
-      species: Pokemon(P.Petilil, {var: 2})
+      species: Pokemon(P.Vulpix, {var: 2})
     }, {
-      species: Pokemon(P.Buneary, {var: 3})
+      species: Pokemon(P.Clefairy, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Petilil, {var: 2})
+      species: Pokemon(P.Vulpix, {var: 2})
     }, {
-      species: Pokemon(P.Buneary, {var: 3})
+      species: Pokemon(P.Clefairy, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Lilligant, {var: 2})
+      species: Pokemon(P.Ninetales, {var: 2})
     }, {
-      species: Pokemon(P.Lopunny, {var: 3})
+      species: Pokemon(P.Clefable, {var: 1})
     }]
   },
   Forest: {
     2: [{
-      species: Pokemon(P.Sewaddle, {var: 2})
+      species: Pokemon(P.Poochyena, {var: 1})
     }, {
-      species: Pokemon(P.Deerling, {var: 2, form: 'spring'})
-    }, {
-      species: Pokemon(P.Deerling, {var: 2, form: 'autumn'})
+      species: Pokemon(P.Venonat, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Swadloon, {var: 2})
+      species: Pokemon(P.Mightyena, {var: 1})
     }, {
-      species: Pokemon(P.Deerling, {var: 2, form: 'spring'})
-    }, {
-      species: Pokemon(P.Deerling, {var: 2, form: 'autumn'})
+      species: Pokemon(P.Venonat, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Leavanny, {var: 2})
+      species: Pokemon(P.Mightyena, {var: 1})
     }, {
-      species: Pokemon(P.Sawsbuck, {var: 2, form: 'spring'})
-    }, {
-      species: Pokemon(P.Sawsbuck, {var: 2, form: 'autumn'})
+      species: Pokemon(P.Venomoth, {var: 1})
     }],
   },
   Urban: {
     2: [{
-      species: Pokemon(P.Trubbish, {var: 2})
+      species: Pokemon(P.Natu, {var: 2})
     }, {
-      species: Pokemon(P.Gothita, {var: 2})
+      species: Pokemon(P.Sableye, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Trubbish, {var: 2})
+      species: Pokemon(P.Natu, {var: 2})
     }, {
-      species: Pokemon(P.Gothorita, {var: 2})
+      species: Pokemon(P.Sableye, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Garbodor, {var: 2})
+      species: Pokemon(P.Xatu, {var: 2})
     }, {
-      species: Pokemon(P.Gothitelle, {var: 2})
+      species: Pokemon(P.Sableye, {var: 1})
     }]
   },
   Rainforest: {
     2: [{
-      species: Pokemon(P.Venipede, {var: 2})
+      species: Pokemon(P.Slakoth, {var: 2})
     }, {
-      species: Pokemon(P.Joltik, {var: 2})
+      species: Pokemon(P.Bellsprout, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Whirlipede, {var: 2})
+      species: Pokemon(P.Vigoroth, {var: 2})
     }, {
-      species: Pokemon(P.Joltik, {var: 2})
+      species: Pokemon(P.Weepinbell, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Scolipede, {var: 2})
+      species: Pokemon(P.Slaking, {var: 2})
     }, {
-      species: Pokemon(P.Galvantula, {var: 2})
+      species: Pokemon(P.Victreebel, {var: 1})
     }],
   },
   Oceanic: {
     2: [{
-      species: Pokemon(P.Barboach, {var: 3})
+      species: Pokemon(P.Spheal, {var: 2})
     }, {
-      species: Pokemon(P.Feebas, {var: 3})
+      species: Pokemon(P.Goldeen, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Barboach, {var: 3})
+      species: Pokemon(P.Sealeo, {var: 2})
     }, {
-      species: Pokemon(P.Feebas, {var: 3})
+      species: Pokemon(P.Goldeen, {var: 2})
     }],
     4: [{
-      species: Pokemon(P.Whiscash, {var: 3})
+      species: Pokemon(P.Walrein, {var: 2})
     }, {
-      species: Pokemon(P.Milotic, {var: 3})
+      species: Pokemon(P.Seaking, {var: 2})
     }],
   }
 }
