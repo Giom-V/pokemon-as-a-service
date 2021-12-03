@@ -233,7 +233,7 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Kyurem, {var: 3}),
+    species: Pokemon(P.Kyurem, {var: 1}),
     condition: {
       hints: [{
         completed: L.requirePokemon(P.Kyurem),
