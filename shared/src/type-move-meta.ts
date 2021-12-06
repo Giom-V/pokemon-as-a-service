@@ -101,6 +101,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Discharge": { type: 'Electric', attackKey: 'spAttack', power: 1, accuracy: 1, flavor: "The user releases a burst of static electricity, hitting everyone in range. It may paralyze them." },
    "Dive": { type: 'Water', attackKey: 'attack', power: 1.1, accuracy: 1, flavor: "The user hides underwater and suddenly rises and sneak attacks the target." },
    "Dizzy Punch": { type: 'Normal', attackKey: 'attack', power: 0.9, accuracy: 1, flavor: "The target is hit by an unexpected punch which might confuse them." },
+   "Doom Desire": { type: 'Steel', attackKey: 'spAttack', power: 1.6, accuracy: 1, flavor: "The user foresees an attack of metallic light." },
    "Double-Edge": { type: 'Normal', attackKey: 'attack', power: 1.4, accuracy: 1, flavor: "The user charges at the target with great momentum. Both double over in pain." },
    "Double Hit": { type: 'Normal', attackKey: 'attack', power: 1.15, accuracy: 0.9, flavor: "The user hits the target twice in quick succession." },
    "Double Kick": { type: 'Fighting', attackKey: 'attack', power: 0.8, accuracy: 1, flavor: "The user kicks the target twice in quick succession." },
@@ -173,10 +174,12 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Freeze Shock": { type: 'Ice', attackKey: 'spAttack', power: 1.6, accuracy: 0.9, flavor: "The user unleashes by a burst of shocking cold. This may leave the target paralyzed." },
    "Frenzy Plant": { type: 'Grass', attackKey: 'spAttack', power: 1.7, accuracy: 0.9, flavor: "The user conjures large roots to strike the target. The user needs to recharge afterwards." },
    "Frost Breath": { type: 'Ice', attackKey: 'spAttack', power: 0.8, accuracy: 0.9, flavor: "The user exhales a freezing stream of air. This always lands a critical hit." },
+   "Frustration": { type: 'Normal', attackKey: 'attack', power: 0.71, accuracy: 1, flavor: "The user attacks with the power of anger" },
    "Fury Attack": { type: 'Normal', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user strikes repeatedly with a beak or horn." },
    "Fury Cutter": { type: 'Bug', attackKey: 'attack', power: 0.4, accuracy: 1, flavor: "The user strikes with sharp claws. It's attack rises." },
    "Fusion Bolt": { type: 'Electric', attackKey: 'attack', power: 1.2, accuracy: 1, flavor: "The user strikes with a large bolt of lightning. This attack does more damage when paired with fire." },
    "Fusion Flare": { type: 'Electric', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a burst of blue fire. This attack does more damage when paired with lightning." },
+   "Future Sight": { type: 'Psychic', attackKey: 'spAttack', power: 1.4, accuracy: 1, flavor: "The user foresees an attack of psychic energy." },
    "Gear Grind": { type: 'Steel', attackKey: 'attack', power: 1.2, accuracy: 0.85, flavor: "The user attacks with several gears." },
    "Geomancy": { type: 'Fairy', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user draws the power of life itself to boost its stats over two turns." },
    "Giga Drain": { type: 'Grass', attackKey: 'spAttack', power: 0.95, accuracy: 1, flavor: "The user drains the target of its energy." },
@@ -206,6 +209,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Heal Pulse": { type: 'Psychic', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user emits a burst of healing energy at the target." },
    "Heart Stamp": { type: 'Psychic', attackKey: 'attack', power: 0.95, accuracy: 1, flavor: "The user sneaks up and strikes a vicious blow. The target might flinch." },
    "Heat Wave": { type: 'Fire', attackKey: 'spAttack', power: 1.15, accuracy: 0.9, flavor: "The user unleashes a burst of hot air, hitting targets." },
+   "Helping Hand": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "Helps out an ally with their attack." },
    "Hex": { type: 'Ghost', attackKey: 'spAttack', power: 0.8, accuracy: 1, flavor: "The user strikes with spooky energy. If the target has a status condition, this attack does more damage." },
    "Hidden Power": { type: 'Psychic', attackKey: 'spAttack', power: 1.2, accuracy: 1, flavor: "The user strikes with a mysterious power. Even the type of the move might change!" },
    "High Jump Kick": { type: 'Fighting', attackKey: 'attack', power: 1.5, accuracy: 1, flavor: "The user jumps high in the air and tries to strike. If it misses, it gets hurt." },
@@ -353,7 +357,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Refresh": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user takes a beat to shrug off status conditions." },
    "Relic Song": { type: 'Normal', attackKey: 'spAttack', power: 0.95, accuracy: 1, flavor: "The user sings an old song." },
    "Rest": { type: 'Normal', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user takes a nap in the middle of battle! Somehow it helps." },
-   "Return": { type: 'Normal', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user attacks with the power of friendship" },
+   "Return": { type: 'Normal', attackKey: 'attack', power: 0.71, accuracy: 1, flavor: "The user attacks with the power of friendship" },
    "Reversal": { type: 'Fighting', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user retaliates. The more damage it has, the more this move does." },
    "Roar of Time": { type: 'Dragon', attackKey: 'spAttack', power: 1.7, accuracy: 0.9, flavor: "The user attacks with the power of time. It needs to recharge after." },
    "Rock Blast": { type: 'Rock', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user attacks with multiple rocks in succession." },
@@ -565,6 +569,7 @@ export const SupportMoves: MoveId[] = [
    "Heal Bell",
    "Heal Order",
    "Heal Pulse",
+   "Helping Hand",
    "Hone Claws",
    "Howl",
    "Hypnosis",
@@ -756,6 +761,7 @@ export type MoveId =
   "Discharge" |
   "Dive" |
   "Dizzy Punch" |
+  "Doom Desire" |
   "Double-Edge" |
   "Double Hit" |
   "Double Kick" |
@@ -829,10 +835,12 @@ export type MoveId =
   "Freeze Shock" |
   "Frenzy Plant" |
   "Frost Breath" |
+  "Frustration" |
   "Fury Attack" |
   "Fury Cutter" |
   "Fusion Bolt" |
   "Fusion Flare" |
+  "Future Sight" |
   "Gear Grind" |
   "Geomancy" |
   "Giga Drain" |
@@ -862,6 +870,7 @@ export type MoveId =
   "Heal Pulse" |
   "Heart Stamp" |
   "Heat Wave" |
+  "Helping Hand" |
   "Hex" |
   "Hidden Power" |
   "High Jump Kick" |

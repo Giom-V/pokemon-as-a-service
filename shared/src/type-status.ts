@@ -61,4 +61,6 @@ export type StatusId =
   "WindingRazors" |
   "SkullDrawn" |
   "SkyPrepared" |
-  "Geomancying"
+  "Geomancying" |
+  "Future Seen" |
+  "Hand Helped"

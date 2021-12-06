@@ -1767,6 +1767,32 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onAfterMove: (inp) => Confuse(inp, 0.2),
   },
+  'Doom Desire': {
+    name: 'Doom Deire', type: 'Steel',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.6, accuracy: 1, criticalHit: 0,
+    flavor: 'The user foresees an attack of metallic light.',
+    aoe: 'Single Opponent',
+    onBeforeMove: ({move}) => {
+      move.power = 0 // Do no damage this turn
+      return new Log()
+    },
+    onAfterMove: ({target, caster, move}) => {
+      const condition = {...StatusMap['Future Seen']}
+      const atkStat = caster.spAttack
+      const mult = 1
+      const stab = (() => {
+        if (caster.type1 === 'Steel') return 1.5
+        if (caster.type2 === 'Steel') return 1.5
+        return 1
+      })()
+      const movePower = move.power
+      const defStat = target.spDefense
+      const dmg = atkStat * mult * stab * movePower * 1 / defStat * 50
+      condition['dmg'] = dmg
+      return APPLY_TEMP_STATUS(target, condition, `${caster.species} foresaw an attack!`)
+    },
+  },
   'Double-Edge': {
     name: 'Double-Edge',
     accuracy: 1,
@@ -2776,6 +2802,25 @@ export const Movepool: Movepool = {
     flavor: 'The user exhales a freezing stream of air. This always lands a critical hit.',
     aoe: 'Single Opponent',
   },
+  Frustration: {
+    name: 'Frustration',
+    accuracy: 1,
+    attackKey: 'attack',
+    defenseKey: 'defense',
+    criticalHit: 1,
+    power: 0.71, // MSG - BP b/w 1-102, half is 51
+    type: 'Normal',
+    flavor: 'The user attacks with the power of anger',
+    aoe: 'Single Opponent', contact: true,
+    onBeforeMove: ({caster, move}) => {
+      // TODO: Switch to a falsy statement
+      const badge = new Badge(caster.badge)
+      if (badge['affectionate']) {
+        move.power *= 2
+      }
+      return new Log()
+    },
+  },
   'Fury Attack': {
     name: 'Fury Attack',
     accuracy: 1,
@@ -2833,6 +2878,32 @@ export const Movepool: Movepool = {
       field.sides[prefix].fusionFire = true
       return new Log()
     }
+  },
+  'Future Sight': {
+    name: 'Future Sight', type: 'Psychic',
+    attackKey: 'spAttack', defenseKey: 'spDefense',
+    power: 1.4, accuracy: 1, criticalHit: 0,
+    flavor: 'The user foresees an attack of psychic energy.',
+    aoe: 'Single Opponent',
+    onBeforeMove: ({move}) => {
+      move.power = 0 // Do no damage this turn
+      return new Log()
+    },
+    onAfterMove: ({target, caster, move}) => {
+      const condition = {...StatusMap['Future Seen']}
+      const atkStat = caster.spAttack
+      const mult = 1
+      const stab = (() => {
+        if (caster.type1 === 'Psychic') return 1.5
+        if (caster.type2 === 'Psychic') return 1.5
+        return 1
+      })()
+      const movePower = move.power
+      const defStat = target.spDefense
+      const dmg = atkStat * mult * stab * movePower * 1 / defStat * 50
+      condition['dmg'] = dmg
+      return APPLY_TEMP_STATUS(target, condition, `${caster.species} foresaw an attack!`)
+    },
   },
   'Gear Grind': {
     name: 'Gear Grind', type: 'Steel',
@@ -3256,6 +3327,17 @@ export const Movepool: Movepool = {
     flavor: 'The user unleashes a burst of hot air, hitting targets.',
     aoe: 'Nearby Opponents',
     onAfterMove: (inp) => Burn(inp, 0.1)
+  },
+  'Helping Hand': {
+    name: 'Helping Hand', type: 'Normal',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0, accuracy: Infinity, criticalHit: 0,
+    priority: 5, aoe: 'Single Ally',
+    flavor: 'Helps out an ally with their attack.',
+    onAfterMove: ({caster, target}) => {
+      return APPLY_TEMP_STATUS(target, {...StatusMap['Hand Helped']},
+        `${caster.species} is ready to help ${target.species}.`)
+    }
   },
   'Hex': {
     name: 'Hex', type: 'Ghost',
@@ -5382,16 +5464,21 @@ export const Movepool: Movepool = {
     attackKey: 'attack',
     defenseKey: 'defense',
     criticalHit: 1,
-    power: 1,
+    power: 0.71, // MSG - BP b/w 1-102, half is 51
     type: 'Normal',
     flavor: 'The user attacks with the power of friendship',
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({caster, move}) => {
+      // TODO: deprecate this method of boosting power
       if (caster.heldItem && !caster.heldItemConsumed) {
         if (caster.heldItem.name === 'Pomeg Berry' ||
             caster.heldItem.name === 'Kelpsy Berry') {
           move.power *= 2
         }
+      }
+      const badge = new Badge(caster.badge)
+      if (badge['affectionate']) {
+        move.power *= 2
       }
       return new Log()
     },
