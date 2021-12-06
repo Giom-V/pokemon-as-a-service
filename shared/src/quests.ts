@@ -602,14 +602,14 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'shinyMesprit',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'shinyJirachi',
   badge: 'potw-481-shiny',
-  boss: Pokemon(P.Mesprit, {shiny: true, var: 1}),
-  title: 'Shiny Mesprit Raids',
+  boss: Pokemon(P.Jirachi, {shiny: true, var: 1}),
+  title: 'Shiny Jirachi Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Mesprit raids.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Jirachi raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{

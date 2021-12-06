@@ -436,17 +436,17 @@ export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}
 export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}} = {
   Bay: {
     2: [{
-      species: Pokemon(P.Tentacool, {var: 1})
+      species: Pokemon(P.Carvanha, {var: 1})
     }, {
       species: Pokemon(P.Seel, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Tentacool, {var: 1})
+      species: Pokemon(P.Carvanha, {var: 1})
     }, {
       species: Pokemon(P.Seel, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Tentacruel, {var: 1})
+      species: Pokemon(P.Sharpedo, {var: 1})
     }, {
       species: Pokemon(P.Dewgong, {var: 1})
     }]
@@ -470,36 +470,36 @@ export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}}
   },
   Mountain: {
     2: [{
-      species: Pokemon(P.Rhyhorn, {var: 1})
+      species: Pokemon(P.Axew, {var: 1})
     }, {
-      species: Pokemon(P.Sandshrew, {var: 1})
+      species: Pokemon(P.Deino, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Rhyhorn, {var: 1})
+      species: Pokemon(P.Axew, {var: 1})
     }, {
-      species: Pokemon(P.Sandslash, {var: 1})
+      species: Pokemon(P.Deino, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Rhydon, {var: 1})
+      species: Pokemon(P.Fraxure, {var: 1})
     }, {
-      species: Pokemon(P.Sandslash, {var: 1})
+      species: Pokemon(P.Zweilous, {var: 1})
     }],
   },
   Tropical: {
     2: [{
       species: Pokemon(P.Oddish, {var: 1})
     }, {
-      species: Pokemon(P.Paras, {var: 1})
+      species: Pokemon(P.Ponyta, {var: 2})
     }],
     3: [{
       species: Pokemon(P.Gloom, {var: 1})
     }, {
-      species: Pokemon(P.Parasect, {var: 1})
+      species: Pokemon(P.Ponyta, {var: 2})
     }],
     4: [{
       species: Pokemon(P.Vileplume, {var: 1})
     }, {
-      species: Pokemon(P.Parasect, {var: 1})
+      species: Pokemon(P.Rapidash, {var: 2})
     }],
   },
   Rural: {
@@ -614,17 +614,17 @@ export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}}
     2: [{
       species: Pokemon(P.Slakoth, {var: 2})
     }, {
-      species: Pokemon(P.Bellsprout, {var: 1})
+      species: Pokemon(P.Pineco, {var: 2})
     }],
     3: [{
       species: Pokemon(P.Vigoroth, {var: 2})
     }, {
-      species: Pokemon(P.Weepinbell, {var: 1})
+      species: Pokemon(P.Pineco, {var: 2})
     }],
     4: [{
       species: Pokemon(P.Slaking, {var: 2})
     }, {
-      species: Pokemon(P.Victreebel, {var: 1})
+      species: Pokemon(P.Forretress, {var: 2})
     }],
   },
   Oceanic: {

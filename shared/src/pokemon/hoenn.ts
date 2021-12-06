@@ -3311,7 +3311,9 @@ export const hoennBuilder = {
       'Safeguard', 'Trick Room', 'Wish', 'Substitute', 'Magic Room', 
       'Telekinesis', 'Endure', 'Confide', 'Flash', 
     ],
-    novelMoves: [['Iron Head', 'Zen Headbutt', 'Water Pulse', 'Dynamic Punch']],
+    novelMoves: [['Iron Head', 'Zen Headbutt', 'Water Pulse', 'Dynamic Punch'],
+      ['Doom Desire', 'Water Pulse', 'Cosmic Power']
+    ],
   }),
   'potw-386': ensurePkmnBuilder({
     species: 'Deoxys',
