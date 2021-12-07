@@ -819,6 +819,7 @@ export const StatusMap = {
       return new Log()
     },
     onTargetMove: (inp) => {
+      if (!getCondition(inp.caster, 'Taunted')) return new Log()
       if (inp.move.power === 0) {
         inp.move.failed = true
         return new Log().add(`${inp.move.name} cannot be used.`)
@@ -947,6 +948,27 @@ export const StatusMap = {
     name: 'Geomancying',
     turnsActive: 0,
   }),
+  'Future Seen': ensure({
+    name: 'Future Seen',
+    turnsActive: 0,
+    onTurnEnd: (battler, status) => {
+      if (status.turnsActive < 2) return new Log()
+      // Calculate damage
+      const dmg = status['dmg']
+      removeCondition(battler, 'Future Seen')
+      return new Log().add('The move finally struck!')
+        .push(logDamage(battler, dmg, true))
+    }
+  }),
+  'Hand Helped': ensure({
+    name: 'Hand Helped',
+    turnsActive: 0,
+    onTargetMove: ({caster, move}) => {
+      if (!getCondition(caster, 'Hand Helped')) return new Log()
+      move.power *= 1.5
+      return new Log()
+    }
+  })
 }
 
 // type tsm = typeof StatusMap

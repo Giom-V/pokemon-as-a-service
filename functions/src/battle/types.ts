@@ -216,7 +216,7 @@ export interface Status {
   /**
    * The name of the status effect. Does not need to be user-friendly.
    */
-  name: StatusId
+  name: string
   /**
    * Number of turns this status has been on this Pokemon.
    */

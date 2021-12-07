@@ -266,10 +266,11 @@ const FORCE_CONSUME = (caster: Pokemon, target: Pokemon, move: Move, msg: string
 }
 
 const multiTurnOnBeforeMove = (inp: MoveInput, status: StatusId, startMsg: string, endMsg: string): Log => {
-  const {caster, move} = inp
+  const {caster, target, move} = inp
   const condition = getCondition(caster, status)
   const hasPowerHerb = caster.heldItemKey === 'powerherb' && !caster.heldItemConsumed
   const log = new Log()
+  move['canonicaltarget'] = target
   if (!condition && !hasPowerHerb) {
     move['turnone'] = true
     move['startMsg'] = startMsg
@@ -6065,12 +6066,15 @@ export const Movepool: Movepool = {
     flavor: 'The user takes the target up to the sky and then drops them, dealing a bit of damage.',
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: (inp) => {
+      const {target} = inp
       const log = failsIfGravity(inp)
-      log.push(multiTurnOnBeforeMove(inp, 'SkyDropping', 'took its opponent to the sky', 'dropped the opponent!'))
+      log.push(multiTurnOnBeforeMove(inp, 'SkyDropping',
+        `took ${target.species} to the sky`, 'dropped the opponent!'))
       return log
     },
     onAfterMove: (inp) => {
-      const {move, target} = inp
+      const {move} = inp
+      const target = move['canonicaltarget']
       const log = multiTurnOnAfterMove(inp, 'SkyDropping')
       if (move['turnone']) {
         log.push(APPLY_TEMP_STATUS(target, {...StatusMap['Immobile']}, `${target.species} is in the sky. What?`))
