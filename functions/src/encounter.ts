@@ -38,6 +38,12 @@ function fromRegion(region: {[key in BadgeId]?: PokemonDoc}, gift: ItemId) {
 export const RELEASE_GREAT = fromDatabase('greatball')
 export const RELEASE_ULTRA = fromDatabase('ultraball')
 
+function setGender(id: BadgeId, gender: typeof Badge.prototype.gender) {
+  const badge = new Badge(id);
+  badge.gender = gender;
+  return badge.toString();
+};
+
 export function deduplicate(
     encounters: Encounter, currentBadges: readonly BadgeId[],
     duplicates: boolean) {
@@ -47,7 +53,7 @@ export function deduplicate(
   return encounters.list.filter((id) => {
     const genders = Pkmn.get(id)?.gender
     if (genders?.length) {
-      return genders.some((gender) => !badges.has(`${id}-${gender}` as BadgeId))
+      return genders.some((gender) => !badges.has(setGender(id, gender)))
     } else {
       return !badges.has(id)
     }
