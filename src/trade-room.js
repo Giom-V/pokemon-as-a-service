@@ -70,11 +70,12 @@ class TradeRoom extends PolymerElement {
         <b>My Offer</b>
         <br>
         <template is="dom-if" if="{{yourOfferSpeciesSprite}}">
-          <img src$="{{yourOfferSpeciesSprite}}" /><br>
+          <sprite-pokemon badge="{{yourOfferSpecies}}"></sprite-pokemon>
+          <br>
           <small>{{yourOfferSpeciesLabel}}</small>
         </template>
         <template is="dom-if" if="{{yourOfferItemSprite}}">
-          <img id="selectedItem" src$="{{yourOfferItemSprite}}" />
+          <sprite-item id="selectedItem" item="{{yourOfferItem}}"></sprite-item>
           <br>
         </template>
         <template is="dom-if" if="{{yourConfirmed}}">
@@ -91,12 +92,12 @@ class TradeRoom extends PolymerElement {
         <div id="ldap-hidden"><!-- {{otherHidden}} --></div>
         <br>
         <template is="dom-if" if="{{otherOfferSpeciesSprite}}">
-          <img src$="{{otherOfferSpeciesSprite}}" /><br>
+          <sprite-pokemon badge="{{otherOfferSpecies}}"></sprite-pokemon><br>
           <small>{{otherOfferSpeciesLabel}}</small>
         </template>
         <br>
         <template is="dom-if" if="{{otherOfferItemSprite}}">
-          <img src$="{{otherOfferItemSprite}}" />
+          <sprite-item item="{{otherOfferItem}}"></sprite-item>
           <br>
         </template>
         <template is="dom-if" if="{{otherConfirmed}}">
@@ -196,32 +197,42 @@ class TradeRoom extends PolymerElement {
       this.otherLdap = data[this.otherRole] !== undefined ?
         data[this.otherRole].ldap : 'Waiting...'
 
-      const yourOfferSpecies = data[this.role].offerSpecies
-      if (yourOfferSpecies) {
-        this.yourOfferSpeciesLabel = new Badge(yourOfferSpecies).toLabel()
-        this.yourOfferSpeciesSprite = Sprite.pkmn(yourOfferSpecies)
+      this.yourOfferSpecies = data[this.role].offerSpecies
+      if (this.yourOfferSpecies) {
+        this.yourOfferSpeciesLabel = new Badge(this.yourOfferSpecies).toLabel()
+        // Deprecated
+        this.yourOfferSpeciesSprite = Sprite.pkmn(this.yourOfferSpecies)
       } else {
+        // Deprecated
         this.yourOfferSpeciesSprite = null
         this.yourOfferSpeciesLabel = ''
       }
-      if (data[this.role].offerItem) {
-        this.yourOfferItemSprite = Sprite.item(data[this.role].offerItem)
+      this.yourOfferItem = data[this.role].offerItem
+      if (this.yourOfferItem) {
+        // Deprecated
+        this.yourOfferItemSprite = Sprite.item(this.yourOfferItem)
       } else {
+        // Deprecated
         this.yourOfferItemSprite = null
       }
       this.yourConfirmed = data[this.role].offerConfirmed
       
-      const otherOfferSpecies = data[this.otherRole].offerSpecies
-      if (otherOfferSpecies) {
-        this.otherOfferSpeciesLabel = new Badge(otherOfferSpecies).toLabel()
-        this.otherOfferSpeciesSprite = Sprite.pkmn(otherOfferSpecies)
+      this.otherOfferSpecies = data[this.otherRole].offerSpecies
+      if (this.otherOfferSpecies) {
+        this.otherOfferSpeciesLabel = new Badge(this.otherOfferSpecies).toLabel()
+        // Deprecated
+        this.otherOfferSpeciesSprite = Sprite.pkmn(this.otherOfferSpecies)
       } else {
         this.otherOfferSpeciesLabel = ''
+        // Deprecated
         this.otherOfferSpeciesSprite = null
       }
-      if (data[this.otherRole].offerItem) {
-        this.otherOfferItemSprite = Sprite.item(data[this.otherRole].offerItem)
+      this.otherOfferItem = data[this.otherRole].offerItem
+      if (this.otherOfferItem) {
+        // Deprecated
+        this.otherOfferItemSprite = Sprite.item(this.otherOfferItem)
       } else {
+        // Deprecated
         this.otherOfferItemSprite = null
       }
       this.otherConfirmed = data[this.otherRole].offerConfirmed
