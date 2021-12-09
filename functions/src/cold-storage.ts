@@ -38,7 +38,7 @@ function isV1Format(badgeId: string) {
 }
 
 function badge2To3(badge: B2.Badge): B3.Badge {
-  return new B3.Badge(B3.Pokemon(`potw-${badge.id}` as BadgeId, {
+  return new B3.Badge(B3.Pokemon(badge.id, {
     affectionate: false,
     gender: badge.gender,
     location: 'US-MTV', // Shrug for now
@@ -68,11 +68,11 @@ export const bank_list = functions.https.onCall(async (data: BankListParams, con
   }
   const pokemon = playerCollection.data()
   const output = (() => {
-    if (data.tmp_display_fmt === 'V1') {
+    if (data?.tmp_display_fmt === 'V1') {
       // Convert everything
       const legacyArr: string[] = []
       Object.entries(pokemon).forEach(([key, count]) => {
-        const legacyBadge = new B3.Badge(key).toDataStr()
+        const legacyBadge = new B3.Badge(key).toLegacyString()
         for (let i = 0; i < count; i++) {
           legacyArr.push(legacyBadge)
         }
@@ -110,14 +110,20 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
     const userDoc = await t.get<Users.Doc>(userDb._raw)
     const archiveDoc = await t.get<BankStructure>(archiveDb._raw)
     const user = userDoc.data()
-    const archive = archiveDoc.data()
+    const archive = archiveDoc.data() || {}
+    if (!Array.isArray(data.operations)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'data.operations needs to be an arrray')
+    }
     for (const [badge, count] of data.operations) {
       const checkArr = Array(count).fill(badge)
       if (get(badge) === undefined) {
         notices.push(`${badge} is not a valid badge`)
         continue;
       }
-      if (!hasPokemon(user, checkArr)) {
+      try {
+        hasPokemon(user, checkArr)
+      } catch (e) {
         notices.push(`User does not have ${count} ${badge}`)
         continue;
       }
@@ -125,15 +131,20 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
         notices.push(`Cannot deposit ${count} ${badge}`)
         continue;
       }
-      if (badge in archive) {
-        archive[badge]! += count
-      } else {
-        archive[badge] = count
-      }
       const badge3 = badge2To3(new B2.Badge(badge))
-      notices.push(`Deposited ${badge} as ${badge3}`)
+      const bstr = badge3.toString()
+      if (bstr in archive) {
+        archive[bstr]! += count
+      } else {
+        archive[bstr] = count
+      }
+      notices.push(`Deposited ${badge} as ${bstr}`)
     }
-    archiveDoc.ref.update(archive)
+    if (!archiveDoc.exists) {
+      archiveDoc.ref.set(archive)
+    } else {
+      archiveDoc.ref.update(archive)
+    }
     // TODO: Update currentBadges too
     // Right now we are intentionally not updating the Pokemon locally
     // This will happen later, but we want to be very sure things do not
@@ -160,10 +171,19 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
     const userDoc = await t.get<Users.Doc>(userDb._raw)
     const archiveDoc = await t.get<BankStructure>(archiveDb._raw)
     const user = userDoc.data()
+    if (!archiveDoc.exists) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'You cannot withdraw from a non-existent archive')
+    }
     const archive = archiveDoc.data()
+    if (!Array.isArray(data.operations)) {
+      throw new functions.https.HttpsError('failed-precondition',
+        'data.operations needs to be an arrray')
+    }
     for (const [badge, count] of data.operations) {
-      if (get(badge) === undefined) {
-        notices.push(`${badge} is not a valid badge`)
+      const lookup = new B3.Badge(badge).toLegacyString()
+      if (get(lookup) === undefined) {
+        notices.push(`${badge}/${lookup} is not a valid badge`)
         continue;
       }
       if (archive[badge] === undefined || archive[badge]! < count) {
@@ -175,8 +195,8 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
         continue;
       }
       archive[badge]! -= count
-      const badge3 = badge2To3(new B2.Badge(badge))
-      notices.push(`Withdrew ${badge} as ${badge3}`)
+      // const badge3 = badge2To3(new B2.Badge(badge))
+      notices.push(`Withdrew ${badge} as ${badge}`)
     }
     archiveDoc.ref.update(archive)
     // TODO: Update currentBadges too

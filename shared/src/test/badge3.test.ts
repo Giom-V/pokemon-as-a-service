@@ -3,10 +3,11 @@ import * as B from '../badge3'
 import {Badge} from '../badge3'
 import { toBase16 } from '../baseconv'
 import { BadgeId } from '../pokemon/types'
+import { LocationId } from '../type-location'
 import * as P from '../type-pokemon'
 
-const BASCULIN = '8C' as BadgeId
-const SNORUNT =  '5F' as BadgeId
+const BASCULIN = 550
+const SNORUNT =  361
 
 test('Verify base conversion', t => {
   t.is('51800103', toBase16('1hw043'))
@@ -38,6 +39,18 @@ test('Verify full encode/decode', t => {
   // An analog would be 'potw-361-female-shiny', nearly 3x as long
   // while containing less data.
   t.is(snorunt.toString(), '5F#i-LY3')
+
+  const bulbPkmn = B.Pokemon(1, {
+    affectionate: false,
+    gender: '',
+    pokeball: 'pokeball',
+    location: 'Unknown' as LocationId,
+    shiny: false, // 2
+    variant: undefined, // F
+    form: undefined, // FF
+  })
+  const bulbasaur = new Badge(bulbPkmn)
+  t.is(bulbasaur.toString(), '1#YfY0')
 })
 
 test('Personality parsing', t => {
@@ -56,6 +69,9 @@ test('Personality parsing', t => {
   t.falsy(femaleSnorunt.variant)
   t.is('female', femaleSnorunt.gender)
   t.true(femaleSnorunt.shiny)
+
+  const bulbasaur = B.toPersonality('YfY0', 1)
+  t.is('pokeball', bulbasaur.pokeball)
 })
 
 test('Personality encoding', t => {

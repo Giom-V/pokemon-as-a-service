@@ -22,7 +22,7 @@ export interface Personality {
 }
 
 export function toPersonality(personality64: string, id: number): Personality {
-  const personality16 = toBase16(personality64)
+  const personality16 = toBase16(personality64).padStart(8, '0')
   // Breaks up the personality into base16 strings, where every 2 characters is one byte
   // Byte 1
   const byte1 = personality16.substring(0, 2)
@@ -108,7 +108,12 @@ export function fromPersonality(personality: Personality, id: number): string {
   })().toString(16).padStart(2, '0')
   const byte3 = (() => {
     if (personality.form) {
-      const pkmn = Pkmn.get(`potw-${id}`)!
+      const pkmn = Pkmn.get(`potw-${id}`)
+      if (!pkmn) throw new Error(`No Pokemon exists potw-${id}`)
+      if (!pkmn.syncableForms) {
+        throw new Error(`No Pokemon syncable forms exist for potw-${id}` +
+          `/${personality.form}`)
+      }
       return pkmn.syncableForms!.indexOf(personality.form)
     }
     return 255
@@ -116,7 +121,6 @@ export function fromPersonality(personality: Personality, id: number): string {
   const byte4 = (() => {
     return locationArray.indexOf(personality.location)
   })().toString(16).padStart(2, '0')
-  // return byte2
   return toBase64((byte1 + byte2 + byte3 + byte4).toUpperCase())
 }
 
@@ -184,8 +188,9 @@ export function fromTags(tagArr: number[]) {
  * @param tags List of tag indicies
  * @returns String serialization of Pokemon badge.
  */
-export function Pokemon(id: BadgeId, personality: Personality, defaultTags?: Tag[], tags?: number[]): BadgeId {
-  const pkmn = new Badge(id)
+export function Pokemon(id: number, personality: Personality, defaultTags?: Tag[], tags?: number[]): BadgeId {
+  const pkmn = new Badge()
+  pkmn.id = id
   pkmn.personality = personality
   if (defaultTags) {
     pkmn.defaultTags = defaultTags
@@ -316,7 +321,7 @@ export class Badge {
   defaultTags: Tag[]
   tags: number[] /* Tag indicies */
 
-  constructor(badgeString: BadgeId | string) {
+  constructor(badgeString?: string) {
     if (typeof badgeString !== 'string') return
     const [id, personality, tags] = badgeString.split('#')
     this.id = toBase10(id)
