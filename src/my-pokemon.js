@@ -14,6 +14,7 @@ import { openPokedex } from './utils.js';
 import * as Sprite from './shared/sprites.js';
 import * as Pkmn from './shared/pokemon'
 import { Badge } from './shared/badge2.js';
+import * as B3 from './shared/badge3'
 
 class MyPokemon extends PolymerElement {
   static get template() {
@@ -62,6 +63,46 @@ class MyPokemon extends PolymerElement {
       </collapsible-card>
 
       <collapsible-card id="hatch"></collapsible-card>
+
+      <collapsible-card id="bank">
+        <span slot="title">Bank (Experimental)</span>
+        <p>
+          Here you can place Pokémon in a bank. They can be stored there
+          without any worries. However they won't be available for activities.
+        </p>
+        <strong>Check out new badge format</strong>
+        <input id="bank-badge" placeholder="Badge" />
+        <paper-button raised on-tap="bbb">Convert to new format</paper-button>
+        <paper-button raised on-tap="bbb2">Convert to old format</paper-button>
+        <paper-button raised on-tap="bbb3">Parse new format</paper-button>
+        <br>
+        <span id="bank-badge-out"></span>
+        <br>
+        <paper-button raised id="bank-list" on-tap="bl">List Pokémon in bank</paper-button>
+        <br>
+        <strong>Withdraw and Deposit</strong>
+        <p>
+          Right now these actions will not affect the Pokémon you have in your
+          collection. This is because of the experimental nature of these
+          features.
+        </p>
+        <p>
+          Enter bank operations below in an array of arrays format:<br>
+          <code>
+            [<br>
+              ["potw-001", 3],<br>
+              ["potw-001-shiny", 1],<br>
+              [badgeId, count]<br>
+            ]<br>
+          </code>
+        </p>
+        <textarea id="bank-ops">[["potw-001", 3]]</textarea>
+        <br>
+        <paper-button raised id="bank-withdraw" on-tap="bw">Execute Withdraw</paper-button>
+        <paper-button raised id="bank-deposit" on-tap="bd">Execute Deposit</paper-button>
+        <br>
+        <span id="bank-op-msg"></span>
+      </collapsible-card>
     `;
   }
 
@@ -188,6 +229,101 @@ class MyPokemon extends PolymerElement {
       const species = res.data.species
       const html = `<sprite-pokemon badge="${species}"></sprite-pokemon><br>
         Your egg hatched into ${Pkmn.get(species).species}!`
+      document.getElementById('egg-dialog-text').innerHTML = html;
+    } catch (err) {
+      document.getElementById('egg-dialog-text').innerHTML = err;
+    }
+  }
+
+  /// Same as cold-storage.ts
+  /// TODO: Move to badge3.ts
+  badge2To3(badge) {
+    const pkmn = B3.Pokemon(badge.id, {
+      affectionate: false,
+      gender: badge.gender,
+      location: 'US-MTV', // Shrug for now
+      pokeball: 'pokeball',
+      shiny: badge.shiny,
+      form: badge.form,
+      variant: badge.variant,
+    })
+    const next = new B3.Badge(pkmn)
+    // Ensure intermediary step is valid
+    // We are intentionally parsing & reconverting to validate flows
+    console.log('Convert legacy badge', badge, next, pkmn)
+    return next
+  }
+
+  bbb() {
+    const orig = this.$['bank-badge'].value
+    const next = this.badge2To3(new Badge(orig))
+    this.$['bank-badge-out'].innerText = next.toString()
+  }
+
+  bbb2() {
+    const orig = this.$['bank-badge'].value
+    const next = new B3.Badge(orig)
+    this.$['bank-badge-out'].innerText = next.toLegacyString()
+  }
+
+  bbb3() {
+    const orig = this.$['bank-badge'].value
+    const next = new B3.Badge(orig)
+    this.$['bank-badge-out'].innerText = JSON.stringify(next)
+  }
+
+  async bl() {
+    // Just re-using this egg-dialog but could change it to another dialog type later.
+    document.getElementById('egg-dialog').open()
+    document.getElementById('egg-dialog-text').innerHTML = "Listing from bank..."
+    try {
+      const res = await firebase.functions().httpsCallable('bank_list')()
+      const {pokemon, notices} = res.data
+      const html = `<strong>Notices</strong>
+        <br>${notices.join('<br>')}<br>` + (() => {
+          let spriteHtml = ''
+          for (const [id, count] of Object.entries(pokemon)) {
+            if (count <= 0) continue
+            const badge = new B3.Badge(id)
+            const sprite = badge.toSprite()
+            const legacy = badge.toLegacyString()
+            spriteHtml += `<sprite-pokemon badge="${sprite}"></sprite-pokemon>
+              x${count} (${legacy} -> ${id})<br>`
+          }
+          return spriteHtml
+        })()
+      document.getElementById('egg-dialog-text').innerHTML = html;
+    } catch (err) {
+      document.getElementById('egg-dialog-text').innerHTML = err;
+    }
+  }
+
+  async bd() {
+    document.getElementById('egg-dialog').open()
+    document.getElementById('egg-dialog-text').innerHTML = "Operating in bank..."
+    console.log(this.$['bank-ops'].value)
+    try {
+      const operations = JSON.parse(this.$['bank-ops'].value)
+      const res = await firebase.functions().httpsCallable('bank_deposit')({ operations })
+      const {notices} = res.data
+      const html = `<strong>Notices</strong>
+        <br>${notices.join('<br>')}`
+      document.getElementById('egg-dialog-text').innerHTML = html;
+    } catch (err) {
+      document.getElementById('egg-dialog-text').innerHTML = err;
+    }
+  }
+
+  async bw() {
+    document.getElementById('egg-dialog').open()
+    document.getElementById('egg-dialog-text').innerHTML = "Operating in bank..."
+    console.log(this.$['bank-ops'].value)
+    try {
+      const operations = JSON.parse(this.$['bank-ops'].value)
+      const res = await firebase.functions().httpsCallable('bank_withdraw')({ operations })
+      const {notices} = res.data
+      const html = `<strong>Notices</strong>
+        <br>${notices.join('<br>')}`
       document.getElementById('egg-dialog-text').innerHTML = html;
     } catch (err) {
       document.getElementById('egg-dialog-text').innerHTML = err;
