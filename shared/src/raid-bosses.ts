@@ -31,138 +31,138 @@ const captureSpiritomb: L.LegendaryQuest = {
 export const regionBoss: {[key in RegionType]: {[rating: number]: RaidBoss[]}} = {
   'North America': {
     1: [{
-      species: Pokemon(P.Burmy, {var: 3, form: 'trash'})
+      species: Pokemon(P.Sentret, {var: 2})
     }, {
-      species: Pokemon(P.Pachirisu, {var: 3})
+      species: Pokemon(P.Sunkern, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Wormadam, {var: 3, form: 'trash'})
+      species: Pokemon(P.Furret, {var: 2})
     }, {
-      species: Pokemon(P.Pachirisu, {var: 3})
+      species: Pokemon(P.Sunkern, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Wormadam, {var: 3, form: 'trash'})
+      species: Pokemon(P.Furret, {var: 2})
     }, {
-      species: Pokemon(P.Pachirisu, {var: 3})
+      species: Pokemon(P.Sunflora, {var: 2})
     }]
   },
   'South America': {
     1: [{
-      species: Pokemon(P.Burmy, {var: 3, form: 'plant'})
+      species: Pokemon(P.Koffing, {var: 2})
     }, {
-      species: Pokemon(P.Chatot, {var: 3})
+      species: Pokemon(P.Pinsir, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Wormadam, {var: 3, form: 'plant'})
+      species: Pokemon(P.Koffing, {var: 2})
     }, {
-      species: Pokemon(P.Chatot, {var: 3})
+      species: Pokemon(P.Pinsir, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Wormadam, {var: 3, form: 'plant'})
+      species: Pokemon(P.Weezing, {var: 2})
     }, {
-      species: Pokemon(P.Chatot, {var: 3})
+      species: Pokemon(P.Pinsir, {var: 2})
     }]
   },
   'North Europe': {
     1: [{
-      species: Pokemon(P.Burmy, {var: 3, form: 'sandy'})
+      species: Pokemon(P.Whismur, {var: 2})
     }, {
-      species: Pokemon(P.Stunky, {var: 3})
+      species: Pokemon(P.Diglett, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Wormadam, {var: 3, form: 'sandy'})
+      species: Pokemon(P.Loudred, {var: 2})
     }, {
-      species: Pokemon(P.Stunky, {var: 3})
+      species: Pokemon(P.Diglett, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Wormadam, {var: 3, form: 'sandy'})
+      species: Pokemon(P.Exploud, {var: 2})
     }, {
-      species: Pokemon(P.Skuntank, {var: 3})
+      species: Pokemon(P.Dugtrio, {var: 2})
     }]
   },
   'Mediterranean': {
     1: [{
-      species: Pokemon(P.Finneon, {var: 3})
+      species: Pokemon(P.Chinchou, {var: 1})
     }, {
-      species: Pokemon(P.Shellos, {var: 3, form: 'westsea'})
+      species: Pokemon(P.Staryu, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Finneon, {var: 3})
+      species: Pokemon(P.Chinchou, {var: 1})
     }, {
-      species: Pokemon(P.Shellos, {var: 3, form: 'westsea'})
+      species: Pokemon(P.Staryu, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Lumineon, {var: 3})
+      species: Pokemon(P.Lanturn, {var: 1})
     }, {
-      species: Pokemon(P.Gastrodon, {var: 3, form: 'westsea'})
+      species: Pokemon(P.Starmie, {var: 2})
     }]
   },
   'Africa / Middle East': {
     1: [{
-      species: Pokemon(P.Hippopotas, {var: 3})
+      species: Pokemon(P.Trapinch, {var: 1})
     }, {
-      species: Pokemon(P.Combee, {var: 3})
+      species: Pokemon(P.Tauros, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Hippopotas, {var: 3})
+      species: Pokemon(P.Trapinch, {var: 1})
     }, {
-      species: Pokemon(P.Combee, {var: 3})
+      species: Pokemon(P.Tauros, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Hippowdon, {var: 3})
+      species: Pokemon(P.Vibrava, {var: 1})
     }, {
-      species: Pokemon(P.Vespiquen, {var: 3})
+      species: Pokemon(P.Tauros, {var: 2})
     }]
   },
   'Asia': {
     1: [{
-      species: Pokemon(P.Drifloon, {var: 3})
+      species: Pokemon(P.Ralts, {var: 1})
     }, {
-      species: Pokemon(P.Glameow, {var: 3})
+      species: Pokemon(P.Darumaka, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Drifloon, {var: 3})
+      species: Pokemon(P.Ralts, {var: 1})
     }, {
-      species: Pokemon(P.Glameow, {var: 3})
+      species: Pokemon(P.Darumaka, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Drifblim, {var: 3})
+      species: Pokemon(P.Kirlia, {var: 1})
     }, {
-      species: Pokemon(P.Purugly, {var: 3})
+      species: Pokemon(P.Darmanitan, {var: 2, form: 'zen'})
     }]
   },
   'Pacific Islands': {
     1: [{
-      species: Pokemon(P.Shellos, {var: 3, form: 'eastsea'})
+      species: Pokemon(P.Drowzee, {var: 1})
     }, {
-      species: Pokemon(P.Kricketot, {var: 3})
+      species: Pokemon(P.Corsola, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Shellos, {var: 3, form: 'eastsea'})
+      species: Pokemon(P.Drowzee, {var: 1})
     }, {
-      species: Pokemon(P.Kricketune, {var: 3})
+      species: Pokemon(P.Corsola, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Gastrodon, {var: 3, form: 'eastsea'})
+      species: Pokemon(P.Hypno, {var: 1})
     }, {
-      species: Pokemon(P.Kricketune, {var: 3})
+      species: Pokemon(P.Corsola, {var: 2})
     }]
   },
   'Australia / New Zealand': {
     1: [{
-      species: Pokemon(P.Burmy, {var: 3, form: 'plant'})
+      species: Pokemon(P.Sandshrew, {var: 1})
     }, {
-      species: Pokemon(P.Cherubi, {var: 3})
+      species: Pokemon(P.Spinarak, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Mothim, {var: 3})
+      species: Pokemon(P.Sandshrew, {var: 1})
     }, {
-      species: Pokemon(P.Cherubi, {var: 3})
+      species: Pokemon(P.Spinarak, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Mothim, {var: 3})
+      species: Pokemon(P.Sandslash, {var: 1})
     }, {
-      species: Pokemon(P.Cherrim, {var: 3})
+      species: Pokemon(P.Ariados, {var: 2})
     }]
   },
 }
