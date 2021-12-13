@@ -605,7 +605,7 @@ export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'available',
   docId: 'unavailable',
   dbKey: 'shinyJirachi',
-  badge: 'potw-481-shiny',
+  badge: 'potw-385-shiny',
   boss: Pokemon(P.Jirachi, {shiny: true, var: 1}),
   title: 'Shiny Jirachi Raids',
   count: 1_000_000,

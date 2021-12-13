@@ -146,7 +146,7 @@ class MyBag extends PolymerElement {
 
       <!-- Space for teaching new Pokemon moves via TM -->
       <collapsible-card>
-        <span slot="title">Deploy TM/TR</span>
+        <span slot="title">Deploy TM</span>
         <p>
           If you give a TM to a Pokémon, it will permanently learn that move.
           Doing this does consume the TM, however.

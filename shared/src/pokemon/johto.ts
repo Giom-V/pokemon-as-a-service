@@ -1498,7 +1498,7 @@ export const johtoBuilder = {
     ],
     "spAttack": 85,
     "spDefense": 42,
-    tiers: ['Traditional'], levelTo: 'potw-430',
+    tiers: ['Traditional', 'Tiny Cup'], levelTo: 'potw-430',
     shiny: 'WILD',
   }),
   "potw-199": ensurePkmnBuilder({
