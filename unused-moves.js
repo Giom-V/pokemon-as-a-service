@@ -76,7 +76,7 @@ if (process.argv[2]) {
     for (let [move, number] of usedMap) {
       // Additional filtering here
       if(process.argv[4] === 'spread') {
-        if (!['Random Opponent', 'Nearby Opponents', 'All Opponents'].includes(Movepool[move].aoe)) {
+        if (!['Random Opponent', 'Nearby Opponents', 'All Opponents', 'Single Ally', 'All Allies'].includes(Movepool[move].aoe)) {
           continue
         }
       }

@@ -8,11 +8,13 @@
     "target": "es2017",
     "types": ["node"],
     "esModuleInterop": true,
-    "strictNullChecks": true
+    "strictNullChecks": true,
+    "resolveJsonModule": true,
   },
   "compileOnSave": true,
   "allowJs": true,
   "include": [
-    "src"
+    "src/*.ts",
+    "src/**/*.ts"
   ]
 }
