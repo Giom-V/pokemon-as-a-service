@@ -11,19 +11,18 @@ db.settings(settings);
 
 // --- Here are the constants ---
 const inactive = [
-  '38WkVMBgUTYJZrsurOG0', // potw-encounter-honey          potw-214
-  '3GDphqUU5SAfcUCErwpf', // potw-encounter-rocksmash          potw-524
-  '8mF0KrrtIC5UiCB4NFF2', // potw-encounter-fishing          potw-339
-  '93wLFmK4oOwS0X1jUczE', // potw-encounter-egg          undefined
-  'GN410umhDGMo7WT3RaNT', // potw-npc-haircutbros          undefined
-  'V3IkeoKCwA5aoiVpr3zx', // potw-npc-steven          thunderstone
-  'ZUE0m5rBG8sjoXagt2qu', // potw-location-cave          potw-075
-  'ay9gg9yWPP2ZCnHCmwaL', // potw-encounter-grass          potw-025
-  'kC1hpitm6GDb37S8daTt', // potw-item-pokeball          pokeball
-  'o5CYxpRcNRxSV2zkWHYI', // potw-item-yellowapricorn          moonball
-  'pBXtNSEAFJspwFFH0la5', // potw-encounter-surfing          potw-339
-  'qqWyovxykXpm0niLmVg1', // potw-npc-radio          undefined
-  'zfc3K9vZnWsdJwD0G3Gp', // potw-encounter-headbutt          potw-015
+  '680xcrBSMgClWS0LUEX9', // potw-encounter-fishing          potw-456
+  'KzlToBpyiZCax5SLELu0', // potw-encounter-rocksmash          potw-074
+  'LcnUMTlskHnFpKU3URDR', // potw-encounter-grass          potw-027
+  'O5owdBkwHa7OUWXAV2Hs', // potw-encounter-egg          undefined
+  'UURQabOcOJ5a6bFRrlKq', // potw-encounter-grass          potw-027
+  'g8mqufmDNgRlXm2RLp9o', // potw-encounter-surfing          potw-341
+  'hk8xJOg8F1Q4AHP8BDUK', // potw-location-cave          potw-218
+  'k0DaiLFmMsVaLQBeavwd', // potw-encounter-honey          potw-412-plant-male
+  'luzMEgfG7lrVxepiJXQs', // potw-encounter-grass          potw-027
+  's3WxRoDBOxDad1KFNYpr', // potw-encounter-grass          potw-027
+  'sQk2jMCJhxa8TyjRpDBB', // potw-encounter-fishing          potw-456
+  'uBIBd1nnpVBwVphe46gY', // potw-encounter-headbutt          potw-102
 ];
 
 const APRICORN_BLACK = {
@@ -88,7 +87,7 @@ const active = [
   badge: 'potw-encounter-grass',
   description: 'Stay out of the tall grass.',
   sprite: Sprite.quest('potw-encounter-grass'),
-  encounter: 'potw-027', // Sandshrew
+  encounter: 'potw-029', // NidoF
 }, {
   id: '6673243932228321281',
   badge: 'potw-encounter-fishing',
@@ -101,16 +100,16 @@ const active = [
   // encounter: 'potw-223', // Remoraid
   // encounter: 'potw-318', // Carvanha
   // encounter: 'potw-339', // Barboach
-  encounter: 'potw-456', // Finneon
-  // encounter: 'potw-550-redstripe', // Basculin-Red
+  // encounter: 'potw-456', // Finneon
+  encounter: 'potw-550-redstripe', // Basculin-Red
   // encounter: 'potw-550-bluestripe', // Basculin-Blue
 }, {
   id: '2044511085523894273',
   badge: 'potw-encounter-rocksmash',
   description: 'These rocks appear to be breakable. Want to use ROCKSMASH?',
   sprite: Sprite.quest('potw-encounter-rocksmash'),
-  encounter: 'potw-074' // Geodude
-  // encounter: 'potw-098' // Krabby
+  // encounter: 'potw-074' // Geodude
+  encounter: 'potw-098' // Krabby
   // encounter: 'potw-206' // Dunsparce
   // encounter: 'potw-213' // Shuckle
   // encounter: 'potw-222' // Corsola
@@ -120,13 +119,13 @@ const active = [
   badge: 'potw-encounter-surfing',
   description: 'The water is a deep blue color. Want to use SURF?',
   sprite: Sprite.quest('potw-encounter-surfing'),
-  // encounter: 'potw-072', // Tentacool
+  encounter: 'potw-072', // Tentacool
   // encounter: 'potw-073', // Tentacruel
   // encounter: 'potw-131', // Lapras
   // encounter: 'potw-195', // Quagsire
   // encounter: 'potw-226', // Mantine
   // encounter: 'potw-339', // Barboach
-  encounter: 'potw-341', // Corphish
+  // encounter: 'potw-341', // Corphish
 }, {
   id: '7106557066688331777',
   badge: 'potw-location-cave',
@@ -136,8 +135,8 @@ const active = [
   // encounter: 'potw-042', // Golbat
   // encounter: 'potw-050', // Diglett
   // encounter: 'potw-075', // Graveler
-  encounter: 'potw-218', // Slugma
-  // encounter: 'potw-220', // Swinub
+  // encounter: 'potw-218', // Slugma
+  encounter: 'potw-220', // Swinub
   // encounter: 'potw-302', // Sableye
   // encounter: 'potw-303', // Mawile
   // encounter: 'potw-527', // Woobat
@@ -148,8 +147,8 @@ const active = [
   sprite: Sprite.quest('potw-encounter-headbutt'),
   // encounter: 'potw-012' // Butterfree
   // encounter: 'potw-015' // Beedrill
-  encounter: 'potw-102' // Exeggcute
-  // encounter: 'potw-190' // Aipom
+  // encounter: 'potw-102' // Exeggcute
+  encounter: 'potw-190' // Aipom
   // encounter: 'potw-204' // Pineco
   // encounter: 'potw-214' // Heracross
 }, {
@@ -164,8 +163,8 @@ const active = [
   // egg: 'potw-236' // Tyrogue
   // egg: 'potw-238' // Smoochum
   // egg: 'potw-239' // Elekid
-  egg: 'potw-240' // Magby
-  // egg: 'potw-298', // Azurill
+  // egg: 'potw-240' // Magby
+  egg: 'potw-298', // Azurill
   // egg: 'potw-360', // Wynaut
 }, {
   id: '6876372108390170625',
@@ -174,8 +173,8 @@ const active = [
   sprite: Sprite.quest('potw-encounter-honey'),
   // encounter: 'potw-190',
   // encounter: 'potw-214',
-  encounter: 'potw-412-plant-male',
-  // encounter: 'potw-412-plant-female',
+  // encounter: 'potw-412-plant-male',
+  encounter: 'potw-412-plant-female',
   // encounter: 'potw-415-male',
   // encounter: 'potw-420',
   // encounter: 'potw-446',
@@ -187,8 +186,8 @@ const active = [
   item: 'pokeball'
 },
 {
-  ...APRICORN_WHITE,
-  // ...APRICORN_GREEN,
+  // ...APRICORN_WHITE,
+  ...APRICORN_GREEN,
   // ...APRICORN_BLACK,
   // ...APRICORN_RED,
   // ...APRICORN_PINK,
@@ -235,8 +234,8 @@ const active = [
   // item: 'firestone',
   // item: 'waterstone',
   // item: 'thunderstone',
-  item: 'sunstone',
-  // item: 'moonstone',
+  // item: 'sunstone',
+  item: 'moonstone',
 },
 // {
   // id: '4205271336429289473',
