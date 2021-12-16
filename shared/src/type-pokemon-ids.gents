@@ -1,0 +1,23 @@
+/**
+ * @fileoverview Generator for Pokémon constants
+ */
+const {Badge} = require('./badge')
+const validBadges = []
+for (let i = 1; i <= 649; i++) {
+  validBadges.push(`${i}`)
+}
+
+validBadges.forEach(i => {
+  const badge = `potw-${i.padStart(3, '0')}`
+  console.log('//', i, badge)
+  if (Badge.toLabel(badge)) {
+    const label = Badge.toLabel(badge)
+      .replace('♂', 'M')
+      .replace('♀', 'F')
+      .replace(/ /g, '_')
+      .replace('-', '_')
+      .replace('.', '')
+      .replace("'", '')
+    console.log(`export const ${label} = ${i}`)
+  }
+})
