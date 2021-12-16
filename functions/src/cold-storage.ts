@@ -5,7 +5,7 @@ import { BadgeId } from '../../shared/src/pokemon/types';
 import * as B2 from '../../shared/src/badge2'
 import * as B3 from '../../shared/src/badge3'
 import { Users } from './db-types';
-import { hasPokemon } from './users.utils';
+import { addPokemon, hasPokemon, removePokemon } from './users.utils';
 import { get } from '../../shared/src/pokemon';
 
 const db = salamander(admin.firestore())
@@ -138,6 +138,7 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       } else {
         archive[bstr] = count
       }
+      removePokemon(user, badge3, count)
       notices.push(`Deposited ${badge} as ${bstr}`)
     }
     if (!archiveDoc.exists) {
@@ -145,10 +146,6 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
     } else {
       archiveDoc.ref.update(archive)
     }
-    // TODO: Update currentBadges too
-    // Right now we are intentionally not updating the Pokemon locally
-    // This will happen later, but we want to be very sure things do not
-    // break.
     // These docs will be wiped out before the rest of the implementation.
   })
   return {
@@ -180,8 +177,19 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       throw new functions.https.HttpsError('failed-precondition',
         'data.operations needs to be an arrray')
     }
-    for (const [badge, count] of data.operations) {
-      const lookup = new B3.Badge(badge).toLegacyString()
+    for (let [badge, count] of data.operations) {
+      const badge3 = (() => {
+        if (isV1Format(badge)) {
+          const badge2 = new B2.Badge(badge)
+          const badge3 = badge2To3(badge2)
+          // Update our search
+          badge = badge3.toString() as BadgeId
+          console.log(`Using legacy ${badge2.toString()} for ${badge3.toString()}`)
+          return badge3
+        }
+        return new B3.Badge(badge)
+      })()
+      const lookup = badge3.toLegacyString()
       if (get(lookup) === undefined) {
         notices.push(`${badge}/${lookup} is not a valid badge`)
         continue;
@@ -195,14 +203,14 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
         continue;
       }
       archive[badge]! -= count
+      addPokemon(user, badge3, count)
       // const badge3 = badge2To3(new B2.Badge(badge))
       notices.push(`Withdrew ${badge} as ${badge}`)
     }
     archiveDoc.ref.update(archive)
-    // TODO: Update currentBadges too
-    // Right now we are intentionally not updating the Pokemon locally
-    // This will happen later, but we want to be very sure things do not
-    // break.
+    userDoc.ref.update({
+      pokemon: user.pokemon
+    })
   })
   return {
     notices,

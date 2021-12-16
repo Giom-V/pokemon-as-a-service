@@ -22,8 +22,13 @@ export namespace Users {
     // battleStadiumRecord: [0, number, number, number]
     /**
      * Array of captured Pokemon.
+     * @deprecated Use Pokemon map
      */
     currentBadges: BadgeId[]
+    /**
+     * Map of Pokemon the user has available and how many of them.
+     */
+    pokemon?: {[badge in BadgeId]?: number}
     /**
      * Map of obtained items and their count.
      */

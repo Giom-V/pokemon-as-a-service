@@ -2,6 +2,8 @@ import { Users } from "./db-types"
 import { ItemId } from "../../shared/src/type-item"
 import { ITEMS } from "../../shared/src/items-list"
 import { BadgeId } from "../../shared/src/pokemon/types"
+import { Badge } from "../../shared/src/badge3"
+import inflate from "../../shared/src/badge-inflate"
 
 export const hasItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
   if (!ITEMS.hasOwnProperty(item)) {
@@ -27,6 +29,9 @@ export const hasItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
 export const hasPokemon = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
   const pkmn = Array.isArray(fnPkmn) ? fnPkmn : [fnPkmn]
   const badges = [...user.currentBadges]
+  if (user.pokemon) {
+    badges.push(...inflate(user.pokemon)!)
+  }
   pkmn.forEach(p => {
     const i = badges.indexOf(p)
     if (i === -1) throw new Error(`User does not have ${p}.`)
@@ -40,6 +45,57 @@ export const awardItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
     user.items[item]! += count
   } else {
     user.items[item] = count
+  }
+}
+
+/**
+ * Inline addition of Pokemon from user's `pokemon` user doc.
+ * @param user Database user object.
+ * @param pkmn The Badge3 object to be added.
+ * @param count The number of this Pokemon to add (default is 1).
+ */
+export const addPokemon = (user: Users.Doc, pkmn: Badge, count: number = 1) => {
+  if (user.pokemon === undefined) {
+    console.info('Creating user.pokemon map')
+    user.pokemon = {}
+  }
+  const badge = pkmn.toString()
+  if (badge in user.pokemon) {
+    user.pokemon[badge] += count
+  } else {
+    user.pokemon[badge] = count
+  }
+}
+
+/**
+ * Inline removal of Pokemon from user's `pokemon` or `currentBadges` user doc.
+ * @param user Database user object.
+ * @param pkmn The Badge3 object to be removed.
+ * @param count The number of this Pokemon to remove (default is 1).
+ */
+export const removePokemon = (user: Users.Doc, pkmn: Badge, count: number = 1) => {
+  if (user.pokemon === undefined) {
+    console.info('Creating user.pokemon map')
+    user.pokemon = {}
+  }
+  const badge = pkmn.toString()
+  if (badge in user.pokemon && user.pokemon[badge] >= count) {
+    user.pokemon[badge] -= count
+  } else if (user.currentBadges.includes(pkmn.toLegacyString())) {
+    const legacy = pkmn.toLegacyString()
+    const howMany = user.currentBadges.filter(x => x === legacy).length
+    if (howMany < count) {
+      throw new Error(`User ${user.ldap} does not have ${count} ${legacy}`)
+    }
+    for (let i = 0; i < count; i++) {
+      // Prune each one
+      const index = user.currentBadges.indexOf(legacy)
+      if (index !== -1) { // <- This should never happen
+        user.currentBadges.splice(index, 1)
+      }
+    }
+  } else {
+    throw new Error(`User ${user.ldap} does not have ${count} ${badge}`)
   }
 }
 

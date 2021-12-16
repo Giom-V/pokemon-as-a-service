@@ -8,12 +8,12 @@ export type TPokemon = {[b in BadgeId]?: number}
  * @param pkmn Map of Pokemon and their counts
  * @returns An array of your Pokemon badges, rolled out.
  */
-export default function inflate(pkmn?: TPokemon) {
+export default function inflate(pkmn?: TPokemon): BadgeId[] | undefined {
   if (!pkmn) return undefined
-  const currentBadges: string[] = []
+  const currentBadges: BadgeId[] = []
   for (const [badgeId, count] of Object.entries(pkmn)) {
     for (let i = 0; i < count; i++) {
-      currentBadges.push(badgeId)
+      currentBadges.push(badgeId as BadgeId)
     }
   }
   return currentBadges
