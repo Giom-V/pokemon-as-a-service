@@ -259,7 +259,11 @@ class PokemonPickerDialog extends PolymerElement {
   }
 
   update(data) {
-    const {currentBadges, settings} = data;
+    const {currentBadges, settings, pokemon} = data
+    if (pokemon) {
+      const inflatedPkmn = inflate(pokemon).map(p => new B3.Badge(p).toLegacyString())
+      currentBadges.push(...inflatedPkmn)
+    }
     currentBadges.forEach(badge => {
       if (!Pkmn.get(badge)) {
         console.warn(`Pokemon ${badge} does not exist`)

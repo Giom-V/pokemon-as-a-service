@@ -11,9 +11,11 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import {Badge} from './shared/badge.js';
+import * as B3 from './shared/badge3'
 import * as Sprite from './shared/sprites.js';
 import * as Pkmn from './shared/pokemon'
 import {CelSpec, TextFormatter} from 'cel-spec-js'
+import inflate from './shared/badge-inflate'
 
 class PokemonPicker extends PolymerElement {
   static get template() {
@@ -150,7 +152,11 @@ class PokemonPicker extends PolymerElement {
   }
 
   update(data) {
-    const {currentBadges, settings} = data;
+    const {currentBadges, settings, pokemon} = data;
+    if (pokemon) {
+      const inflatedPkmn = inflate(pokemon).map(p => new B3.Badge(p).toLegacyString())
+      currentBadges.push(...inflatedPkmn)
+    }
     this.currentBadges = []
     currentBadges.forEach(badge => {
       if (!Pkmn.get(badge)) {
