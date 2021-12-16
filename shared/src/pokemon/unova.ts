@@ -3403,6 +3403,8 @@ export const unovaBuilder = {
       'Self-Destruct', 'Thunder Wave', 'Iron Defense', 'Screech', 'Metal Sound', 
       'Reflect', 'Light Screen', 'Quick Attack', 'Rock Polish', 'Substitute', 
       'Hone Claws', 'Telekinesis', 'Confide', 'Flash', 
+    ],
+    novelMoves: [['Iron Head', 'X-Scissor', 'Ice Beam', 'Thunderbolt'],
     ]
   }),
 }
