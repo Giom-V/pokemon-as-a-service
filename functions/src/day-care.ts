@@ -15,19 +15,11 @@ import { useItem } from '../../shared/src/items-availablity';
 import { Globe } from '../../shared/src/locations-list';
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { OVALCHARM } from '../../shared/src/quests';
+import { shinyRate } from './game-config';
 
 const db = admin.firestore()
 
 const FieldValue = admin.firestore.FieldValue
-const SHINY_RATE = (hiddenItemsFound: string[], isPrivate: boolean) => {
-  // Masuda method - Breeding with other players increases shiny odds
-  // Otherwise it goes back to standard 1/1024
-  const privateDiv = !isPrivate ? 1 : 2
-  if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/512 / privateDiv
-  }
-  return 1/512 / privateDiv
-}
 
 // Subset of DayCareDoc
 export interface DayCareAdventureLog {
@@ -556,12 +548,13 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     const eggCanBeShiny = canBeShiny(egg.species as BadgeId)
     if (!specials.shiny && !motherSpecials.shiny && eggCanBeShiny.list) {
       // BREEDING CLUB SPECIAL - 3x increase to be shiny in public daycare
+      const encounterType = isPrivate ? 'daycare' : 'egg'
       if (!isPrivate && eggCanBeShiny.club) {
-        if ((Math.random() / 3) < SHINY_RATE(hiddenItemsFound, isPrivate)) {
+        if ((Math.random() / 3) < shinyRate(encounterType, hiddenItemsFound)) {
           badge.shiny = true
         }
       } else {
-        if (Math.random() < SHINY_RATE(hiddenItemsFound, isPrivate)) {
+        if (Math.random() < shinyRate(encounterType, hiddenItemsFound)) {
           badge.shiny = true
         }
       }

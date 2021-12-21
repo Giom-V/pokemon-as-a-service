@@ -34,15 +34,9 @@ import { Questions } from '../../shared/src/radio-quiz'
 import { salamander, SalamanderSnapshot, SalamanderTxn } from './salamander'
 import { DowsingHiddenItem, EggDoc, Users } from './db-types'
 import { BadgeId } from '../../shared/src/pokemon/types';
+import { shinyRate } from './game-config'
 
 const db = salamander(admin.firestore())
-
-const SHINY_RATE = (hiddenItemsFound: string[]) => {
-  if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/256
-  }
-  return 1/256
-}
 
 interface DowseItemDoc {
   active: boolean
@@ -166,7 +160,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
   return await db.runTransaction(async (t) => {
     const user = await t.get<Users.Doc>(userRef)
     const {hiddenItemsFound} = user.data()
-    if (SHINY_LIST.includes(egg) && Math.random() < SHINY_RATE(hiddenItemsFound)) {
+    if (SHINY_LIST.includes(egg) && Math.random() < shinyRate('dowsing', hiddenItemsFound)) {
       // It is shiny!!
       const badge = new Badge(egg)
       badge.shiny = true
@@ -281,7 +275,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       if (cap) { return cap }
     }
 
-    if (SHINY_LIST.includes(pokemon) && Math.random() < SHINY_RATE(hiddenItemsFound)) {
+    if (SHINY_LIST.includes(pokemon) && Math.random() < shinyRate('dowsing', hiddenItemsFound)) {
       // It is shiny!!
       const badge = new Badge(pokemon)
       badge.shiny = true

@@ -9,16 +9,10 @@ import { randomItem } from './utils'
 import {getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, fertilizerMutation, getFertilizerPokemon} from '../../shared/src/farming'
 import { salamander } from './salamander'
 import { BerryId, FertilizerId } from '../../shared/src/type-item'
+import { shinyRate } from './game-config'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
-
-const SHINY_RATE = (hiddenItemsFound: string[]) => {
-  if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/512
-  }
-  return 1/512
-}
 
 interface BerryEntry {
   item: BerryId,
@@ -216,7 +210,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
       if (badge) {
         console.log('Got badge', badge)
         if (badge) {
-          if (Math.random() < SHINY_RATE(user.hiddenItemsFound)) {
+          if (Math.random() < shinyRate('farm', user.hiddenItemsFound)) {
             badge.shiny = true
             console.log('Is shiny', badge)
           }

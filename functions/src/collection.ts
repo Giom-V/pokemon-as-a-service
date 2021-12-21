@@ -3,7 +3,7 @@ import * as admin from 'firebase-admin'
 import { Badge, MATCH_REQS } from '../../shared/src/badge2';
 import * as Utils from './utils';
 import * as Sprite from '../../shared/src/sprites';
-import { ENCOUNTERS, SHINY_RATE, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, deduplicate } from './encounter'
+import { ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, deduplicate } from './encounter'
 import { ReleasedDoc, Swarm, Users } from './db-types';
 import { gameConfigLoad } from './dowsing-badge';
 import { SHINY_LIST } from '../../shared/src/shiny';
@@ -19,6 +19,7 @@ import { POKEDOLL } from '../../shared/src/quests';
 import { salamander } from './salamander';
 import { Swarms } from '../../shared/src/swarms';
 import { randomVariant } from '../../shared/src/farming';
+import { shinyRate } from './game-config';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -156,7 +157,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       }
       const guaranteedItem = encounter.guaranteedItem(selectedPokemon, now, location)
       // Shiny checker
-      const shiny = SHINY_RATE(hiddenItemsFound) *
+      const shiny = shinyRate('throw', hiddenItemsFound) *
         // Diamond Dust special encounters
         (location && location.forecast === 'Diamond Dust' ? 3 : 1) *
         (encounter.shinyMultipler * 1) *// Some balls may have a higher shiny rate

@@ -1313,8 +1313,8 @@ export const ENCOUNTERS: EncounterTable = {
 // 5% chance of finding an item
 export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   [P.Squirtle]: 'blackglasses',
-  'potw-012': 'silverpowder',
-  'potw-015': 'poisonbarb',
+  [P.Butterfree]: 'silverpowder',
+  [P.Beedrill]: 'poisonbarb',
   [P.Rattata]: 'chilan',
   [P.Raticate]: 'chilan',
   [P.Fearow]: ['healthwing', 'swiftwing'],
@@ -1341,12 +1341,12 @@ export const HOLD_ITEMS_5: {[pid in BadgeId]?: ItemId | ItemId[]} = {
   'potw-082': 'magnet',
   'potw-083': 'leek',
   'potw-085': 'sharpbeak',
-  'potw-088': 'nugget',
-  'potw-089': 'nugget',
-  'potw-090': 'bigpearl',
+  [P.Grimer]: 'nugget',
+  [P.Muk]: 'nugget',
+  [P.Shellder]: 'bigpearl',
   [P.Cloyster]: 'bigpearl',
-  'potw-095': 'nugget',
-  'potw-105': 'thickclub',
+  [P.Onix]: 'nugget',
+  [P.Marowak]: 'thickclub',
   'potw-106': 'protein',
   'potw-107': 'iron',
   [P.Chansey]: 'luckypunch',
@@ -1700,11 +1700,4 @@ export const HOLD_ITEMS_15: {[pid in BadgeId]?: ItemId} = {
   // [P.Shiinotic]: 'tinymushroom',
   // [P.Tsareena]: 'grassyseed',
   // [P.Kommo_o]: 'razorclaw',
-}
-
-export const SHINY_RATE = (hiddenItemsFound: string[]) => {
-  if (hiddenItemsFound.includes(SHINY_CHARM)) {
-    return 3/1024
-  }
-  return 1/1024
 }
