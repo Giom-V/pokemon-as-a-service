@@ -1289,7 +1289,7 @@ export const unovaBuilder = {
     ],
   }),
   'potw-555': ensurePkmnBuilder({
-    species: 'Darmanitan', type1: 'Fire',
+    species: 'Darmanitan', type1: 'Fire', /*syncableForms: ['zen'],*/
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-554', eggGroup: ['Field'],
     pokedex: `Its internal fire burns at 2,500é F, making enough power that it can destroy a dump truck with one punch.`,
@@ -3062,7 +3062,7 @@ export const unovaBuilder = {
     ]
   }),
   'potw-641': ensurePkmnBuilder({
-    species: 'Tornadus', type1: 'Flying',
+    species: 'Tornadus', type1: 'Flying', syncableForms: ['incarnate', 'therian'],
     tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
@@ -3108,6 +3108,7 @@ export const unovaBuilder = {
   }),
   'potw-642': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
+    syncableForms: ['incarnate', 'therian'],
     tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
@@ -3190,6 +3191,7 @@ export const unovaBuilder = {
   }),
   'potw-645': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
+    syncableForms: ['incarnate', 'therian'],
     tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 125, defense: 90, spAttack: 115, spDefense: 80, speed: 101,
@@ -3292,6 +3294,7 @@ export const unovaBuilder = {
   }),
   'potw-647': ensurePkmnBuilder({
     species: 'Keldeo', type1: 'Water', type2: 'Fighting',
+    syncableForms: ['ordinary', 'resolute'],
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `By blasting water from its hooves, it can glide across water. It excels at using leg moves while battling.`,
     hp: 91, attack: 72, defense: 90, spAttack: 129, spDefense: 90, speed: 108,
@@ -3337,6 +3340,7 @@ export const unovaBuilder = {
   }),
   'potw-648': ensurePkmnBuilder({
     species: 'Meloetta', type1: 'Normal', type2: 'Psychic',
+    syncableForms: ['aria', 'pirouette'],
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Its melodies are sung with a special vocalization method that can control the feelings of those who hear it.`,
     hp: 100, attack: 77, defense: 77, spAttack: 128, spDefense: 128, speed: 90,

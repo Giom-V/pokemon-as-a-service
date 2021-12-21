@@ -4,6 +4,7 @@ import * as Pkmn from './pokemon'
 import { BadgeId, PokemonForm, pokemonForms, PokemonGender } from './pokemon/types'
 import { PokeballArr, PokeballId } from './type-item'
 import { locationArray, LocationId } from './type-location'
+import * as B2 from './badge2'
 
 export interface Personality {
   pokeball: PokeballId
@@ -420,6 +421,25 @@ export class Badge {
     // potw-201-a
     // ^^^^^^^^
     return `potw-${this.id.toString().padStart(3, '0')}` as BadgeId
+  }
+
+  /**
+   * Generates a Badge3 object from a legacy badge format.
+   * @param badge Original badge ID format
+   */
+  static fromLegacy(badge: string) {
+    const legacy = new B2.Badge(badge)
+    const pkmn = Pokemon(legacy.id, {
+      affectionate: false,
+      gender: legacy.gender,
+      location: 'US-MTV', // Shrug for now
+      pokeball: 'pokeball',
+      shiny: legacy.shiny,
+      form: legacy.form,
+      variant: legacy.variant,
+    })
+    const next = new Badge(pkmn)
+    return next
   }
 
   /**

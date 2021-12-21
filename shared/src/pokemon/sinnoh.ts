@@ -2333,6 +2333,7 @@ export const sinnohBuilder = {
   }),
   'potw-479': ensurePkmnBuilder({
     species: 'Rotom',
+    syncableForms: ['fan', 'frost', 'heat', 'mow', 'wash'],
     type1: 'Electric', type2: 'Ghost',
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'/*, 'Sky Cup' */], shiny: 'WILD',
     pokedex: `Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.`,
@@ -2607,6 +2608,7 @@ export const sinnohBuilder = {
   }),
   'potw-487': ensurePkmnBuilder({
     species: 'Giratina',
+    syncableForms: ['altered', 'origin'],
     type1: 'Ghost', type2: 'Dragon',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `A Pokémon that is said to live in a world on the reverse side of ours. It appears in an ancient cemetery.`,
@@ -2744,6 +2746,7 @@ export const sinnohBuilder = {
   }),
   'potw-492': ensurePkmnBuilder({
     species: 'Shaymin',
+    syncableForms: ['land', 'sky'],
     type1: 'Grass',
     release: 'ultraball', tiers: ['Traditional', 'Platinum Cup'], shiny: 'SYNCABLE',
     pokedex: `It lives in flower patches and avoids detection by curling up to look like a flowering plant.`,

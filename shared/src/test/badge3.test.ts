@@ -138,3 +138,30 @@ test('toLabel', t => {
   }))
   t.is(snorunt.toLabel(), 'Snorunt ♀✨')
 })
+
+test('fromLegacy', t => {
+  // This won't work.
+  // I can fix by adding in Mothim's syncableForms, but that breaks the
+  // Burmy evolution test in items.test.ts.
+  // So let's leave this as an open issue for now.
+  // FIXME
+  //
+  // const sandyMothimLegacy = 'potw-414-sandy-male-shiny'
+  // const sandyMothim = Badge.fromLegacy(sandyMothimLegacy)
+  // t.is(sandyMothim.personality.form, 'sandy')
+  // t.is(sandyMothim.personality.gender, 'male')
+  // t.true(sandyMothim.personality.shiny)
+  // FIXME: Darmanitan has issues with a default form and extra form
+  // Will this break those parsers?
+
+  const fanRotomLegacy = 'potw-479-fan-shiny'
+  const fanRotom = Badge.fromLegacy(fanRotomLegacy)
+  t.is(fanRotom.personality.form, 'fan')
+  t.true(fanRotom.personality.shiny)
+
+  const washRotomLegacy = 'potw-479-wash-var1'
+  const washRotom = Badge.fromLegacy(washRotomLegacy)
+  t.is(washRotom.personality.form, 'wash')
+  t.is(washRotom.personality.variant, 1)
+  t.false(washRotom.personality.shiny)
+})

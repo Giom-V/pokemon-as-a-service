@@ -37,6 +37,9 @@ function isV1Format(badgeId: string) {
   return false
 }
 
+/**
+ * @deprecated 
+ */
 function badge2To3(badge: B2.Badge): B3.Badge {
   return new B3.Badge(B3.Pokemon(badge.id, {
     affectionate: false,

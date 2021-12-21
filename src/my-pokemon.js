@@ -235,28 +235,9 @@ class MyPokemon extends PolymerElement {
     }
   }
 
-  /// Same as cold-storage.ts
-  /// TODO: Move to badge3.ts
-  badge2To3(badge) {
-    const pkmn = B3.Pokemon(badge.id, {
-      affectionate: false,
-      gender: badge.gender,
-      location: 'US-MTV', // Shrug for now
-      pokeball: 'pokeball',
-      shiny: badge.shiny,
-      form: badge.form,
-      variant: badge.variant,
-    })
-    const next = new B3.Badge(pkmn)
-    // Ensure intermediary step is valid
-    // We are intentionally parsing & reconverting to validate flows
-    console.log('Convert legacy badge', badge, next, pkmn)
-    return next
-  }
-
   bbb() {
     const orig = this.$['bank-badge'].value
-    const next = this.badge2To3(new Badge(orig))
+    const next = B3.fromLegacy(orig)
     this.$['bank-badge-out'].innerText = next.toString()
   }
 
