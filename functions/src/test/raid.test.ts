@@ -38,6 +38,28 @@ const emptyRaid = () => {
   return raid
 }
 
+const emptyUser = () => {
+  const user: Users.Doc = {
+    battleStadiumRecord: [0, 0, 0, 0],
+    currentBadges: ['potw-001'],
+    eggs: [],
+    eggsLaid: 0,
+    hiddenItemsFound: [],
+    items: {},
+    lastPokeball: 1,
+    ldap: 'nobody-else',
+    location: 'US-MTV',
+    moveTutors: 0,
+    raidRecord: [0, 0, 0, 0],
+    settings: {
+      disableRealtime: false, disableSyncTeams: false,
+      pokeindex: false, theme: 'dark', union: false,
+    },
+    strikes: 0,
+  }
+  return user
+}
+
 test('Species Clause - Novel Pkmn', t => {
   const raid = emptyRaid()
   t.false(violatesSpeciesClause(raid, 'user123', 'potw-001'))
@@ -139,6 +161,91 @@ test('Room Size - Host joins', t => {
   t.false(violatesRoomSize(raid, 'user123'))
 })
 
+test('Leave raid - User not in raid', async t => {
+  const raid = emptyRaid()
+  raid.host = 'user123'
+  raid.players = {
+    user456: {
+      ldap: 'user456',
+      ready: false,
+      species: 'potw-001',
+    },
+    user789: {
+      ldap: 'user456',
+      ready: false,
+      species: 'potw-001',
+    },
+    userABC: {
+      ldap: 'user456',
+      ready: false,
+      species: 'potw-001',
+    },
+  }
+  raid.playerList = ['user456', 'user789', 'userABC']
+  const user = emptyUser()
+  user.ldap = 'user123'
+  await t.throwsAsync(async () => {
+    await raidSelectPreconditionCheck(raid, user, 'userBCD', 'null')
+  })
+})
+
+test('Leave raid - User is host', async t => {
+  const raid = emptyRaid()
+  raid.host = 'user123'
+  raid.players = {
+    user456: {
+      ldap: 'user456',
+      ready: false,
+      species: 'potw-001',
+    },
+    user789: {
+      ldap: 'user456',
+      ready: false,
+      species: 'potw-001',
+    },
+    userABC: {
+      ldap: 'user456',
+      ready: false,
+      species: 'potw-001',
+    },
+  }
+  raid.playerList = ['user456', 'user789', 'userABC']
+  const user = emptyUser()
+  user.ldap = 'user123'
+  const res = await raidSelectPreconditionCheck(raid, user, 'user123', 'null')
+  t.is(res.state, 'LEAVE')
+})
+
+test('Leave raid - User partially in raid', async t => {
+  // Some kind of DB glitch results in the player in playerList
+  // but not in players map.
+  const raid = emptyRaid()
+  raid.host = 'user123'
+  raid.players = {
+    user456: {
+      ldap: 'user456',
+      ready: false,
+      species: 'potw-001',
+    },
+    user789: {
+      ldap: 'user456',
+      ready: false,
+      species: 'potw-001',
+    },
+    userABC: {
+      ldap: 'user456',
+      ready: false,
+      species: 'potw-001',
+    },
+  }
+  raid.playerList = ['user456', 'user789', 'userBCD']
+  const user = emptyUser()
+  user.ldap = 'user123'
+  await t.throwsAsync(async () => {
+    await raidSelectPreconditionCheck(raid, user, 'userBCD', 'null')
+  })
+})
+
 test('Precondition', async t => {
   const timestamp = {
     toMillis: () => 1
@@ -158,24 +265,7 @@ test('Precondition', async t => {
     wishes: 0,
   }
 
-  const user: Users.Doc = {
-    battleStadiumRecord: [0, 0, 0, 0],
-    currentBadges: ['potw-001'],
-    eggs: [],
-    eggsLaid: 0,
-    hiddenItemsFound: [],
-    items: {},
-    lastPokeball: 1,
-    ldap: 'nobody-else',
-    location: 'US-MTV',
-    moveTutors: 0,
-    raidRecord: [0, 0, 0, 0],
-    settings: {
-      disableRealtime: false, disableSyncTeams: false,
-      pokeindex: false, theme: 'dark', union: false,
-    },
-    strikes: 0,
-  }
+  const user = emptyUser()
 
   await t.throwsAsync(async () => {
     await raidSelectPreconditionCheck(raid, user, 'nobody-else', 'potw-001')

@@ -627,10 +627,12 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
   }
 
   const timestamp = raid.timestamp as FirebaseFirestore.Timestamp
-  if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
-    // await doc.ref.update({ state: EXPIRED })
-    throw new Error('This raid has expired')
-  }
+  if (timestamp.toMillis !== undefined) {
+    if (timestamp.toMillis() < Date.now() - EXPIRY_TIME) {
+      // await doc.ref.update({ state: EXPIRED })
+      throw new Error('This raid has expired')
+    }
+  } // Else this object is actually not a Firestore Timestamp
 
   if (species !== 'null' && conditionalBosses[raid.boss]) {
     // Check eligibility
@@ -642,8 +644,10 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
     }
   }
 
-  if (species === 'null' && raid.players![userId] && userId !== raid.host && !raid.playerList.includes(userId)) {
-    throw new Error('You are not in this raid. Sorry.')
+  if (species === 'null' && userId !== raid.host) {
+    if (raid.players![userId] === undefined || !raid.playerList.includes(userId)) {
+      throw new Error('You are not in this raid. Sorry.')
+    }
   }
 
   if (species === 'null') {
