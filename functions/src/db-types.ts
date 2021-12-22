@@ -3,6 +3,7 @@ import { ItemId } from "../../shared/src/type-item"
 import { RegionType, WeatherType } from "../../shared/src/locations-list"
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { Tier } from "../../shared/src/battle-tiers"
+import { LocationId } from "../../shared/src/type-location";
 
 export type UserItems = {[key in ItemId]?: number}
 
@@ -77,7 +78,7 @@ export namespace Users {
     /**
      * The location ID the player is currently at.
      */
-    location: string
+    location: LocationId
     /**
      * Player LDAP (@google.com)
      */
