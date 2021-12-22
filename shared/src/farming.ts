@@ -1,9 +1,10 @@
-import { Badge, Pokemon } from "./badge2"
+import { Badge, Pokemon } from "./badge3"
 import { Berry, ITEMS } from "./items-list"
 import { BadgeId, PokemonDoc } from "./pokemon/types"
 import { ItemId } from "./items-list"
 import * as Pkmn from './pokemon'
 import * as P from './type-pokemon'
+import * as I from './type-pokemon-ids'
 import randomItem from "./random-item"
 
 type FertilizerGrowth = {
@@ -63,7 +64,7 @@ const feritilizerPokemon: FertilizerEncounters = {
   miracleseed: [P.Bulbasaur], // For testing purposes
   // Attracts DPPt Grass-type Pokemon and others
   growthmulch: [
-    P.Starly, P.Kricketot, P.Roselia, Pokemon(P.Burmy, {form: 'plant'}), P.Wurmple,
+    P.Starly, P.Kricketot, P.Roselia, Pokemon(I.Burmy, {form: 'plant'}), P.Wurmple,
     P.Combee, P.Pachirisu, P.Cherubi, P.Tangela,
   ],
   // Attracts DPPt Water-type Pokemon
@@ -87,7 +88,7 @@ const feritilizerPokemon: FertilizerEncounters = {
   ],
   // https://serebii.net/xy/berryfields.shtml
   boostmulch: [
-    P.Ledyba, P.Volbeat, P.Illumise, P.Combee, Pokemon(P.Burmy, {form: 'plant'}),
+    P.Ledyba, P.Volbeat, P.Illumise, P.Combee, Pokemon(I.Burmy, {form: 'plant'}),
     /*P.Spewpa,*/
   ],
   // Attracts XY Steel-type Pokemon
@@ -103,7 +104,7 @@ const feritilizerPokemon: FertilizerEncounters = {
   ],
   // https://serebii.net/platinum/honeytrees.shtml
   honey: [
-    P.Wurmple, P.Combee, P.Aipom, Pokemon(P.Burmy, {form: 'plant'}), P.Cherubi,
+    P.Wurmple, P.Combee, P.Aipom, Pokemon(I.Burmy, {form: 'plant'}), P.Cherubi,
     P.Heracross, P.Munchlax,
   ],
   // https://serebii.net/heartgoldsoulsilver/headbutt.shtml
@@ -111,7 +112,7 @@ const feritilizerPokemon: FertilizerEncounters = {
     P.Caterpie, P.Metapod, P.Weedle, P.Kakuna, P.Spearow, P.Venonat,
     P.Exeggcute, P.Hoothoot, P.Ledyba, P.Spinarak, P.Aipom, P.Pineco,
     P.Wurmple, P.Seedot, P.Taillow, P.Shroomish, P.Slakoth, P.Starly,
-    Pokemon(P.Burmy, {form: 'plant'}), P.Combee, P.Cherubi,
+    Pokemon(I.Burmy, {form: 'plant'}), P.Combee, P.Cherubi,
   ],
   // https://serebii.net/blackwhite/dreamworldattacks.shtml
   featheredmulch: [
@@ -125,7 +126,7 @@ const feritilizerPokemon: FertilizerEncounters = {
   // https://serebii.net/omegarubyalphasapphire/dexnav.shtml
   classicmulch: [
     P.Lillipup, P.Sewaddle, P.Zorua, P.Tympole, P.Gothita,
-    Pokemon(P.Shellos, {form: 'eastsea'}), Pokemon(P.Shellos, {form: 'westsea'}),
+    Pokemon(I.Shellos, {form: 'eastsea'}), Pokemon(I.Shellos, {form: 'westsea'}),
     P.Chatot, P.Pidove, P.Krabby, P.Frillish,
     /*P.Skrelp,*/ /*P.Clawitzer,*/ P.Trubbish, P.Gible, P.Sandile,
     P.Dwebble, P.Ponyta, P.Tyrogue, P.Throh, P.Sawk, P.Scraggy,
@@ -269,11 +270,11 @@ export function getFertilizerPokemon(fertilizer?: ItemId) {
     return undefined
   }
   const entry = Pkmn.get(pkmn)!
-  const badge = new Badge(pkmn)
-  badge.variant = randomVariant(entry)
+  const badge = Badge.fromLegacy(pkmn)
+  badge.personality.variant = randomVariant(entry)
   if (entry.gender) {
     // Give them a random gender if possible
-    badge.gender = randomItem(entry.gender)
+    badge.personality.gender = randomItem(entry.gender)
   }
   return badge
 }
