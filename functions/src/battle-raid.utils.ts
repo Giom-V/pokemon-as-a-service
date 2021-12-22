@@ -6,7 +6,7 @@ import { Movepool } from "./battle/movepool"
 import { isQuestComplete, SHINY_CHARM } from "../../shared/src/quests"
 import { ItemId } from "../../shared/src/items-list"
 import { potentialPrizes } from "./raid/prizes"
-import { calculateNetWorth, hasItem } from "./users.utils"
+import { calculateNetWorth, hasItem, hasPokemon } from "./users.utils"
 import { Requirements } from "../../shared/src/legendary-quests"
 import { BATTLE_TIERS } from "../../shared/src/battle-tiers"
 import { standardBosses } from "../../shared/src/raid-bosses"
@@ -679,7 +679,7 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
       return filterBadges[0]
     } else {
       // User selected a real Pokémon, do checks
-      if (!user.currentBadges.includes(species)) {
+      if (!hasPokemon(user, species)) {
         throw new Error(`You do not have that Pokémon ${species}`)
       }
 

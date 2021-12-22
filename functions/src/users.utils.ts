@@ -3,7 +3,7 @@ import { ItemId } from "../../shared/src/type-item"
 import { ITEMS } from "../../shared/src/items-list"
 import { BadgeId } from "../../shared/src/pokemon/types"
 import { Badge } from "../../shared/src/badge3"
-import inflate from "../../shared/src/badge-inflate"
+import { getAllPokemon } from "../../shared/src/badge-inflate"
 
 export const hasItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
   if (!ITEMS.hasOwnProperty(item)) {
@@ -24,14 +24,27 @@ export const hasItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
 
 /**
  * Verifies the user in question has the Pokemon. If there is an array provided,
- * it will check against every single Pokemon without replacement. Throws.
+ * it will check against every single Pokemon without replacement.
  */
 export const hasPokemon = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
   const pkmn = Array.isArray(fnPkmn) ? fnPkmn : [fnPkmn]
-  const badges = [...user.currentBadges]
-  if (user.pokemon) {
-    badges.push(...inflate(user.pokemon)!)
-  }
+  const badges = getAllPokemon(user)
+  let res = true
+  pkmn.forEach(p => {
+    const i = badges.indexOf(p)
+    if (i === -1) res = false
+    badges.splice(i, 1) // Remove from array
+  })
+  return res
+}
+
+/**
+ * Verifies the user in question has the Pokemon. If there is an array provided,
+ * it will check against every single Pokemon without replacement. Throws.
+ */
+export const hasPokemonOrThrows = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
+  const pkmn = Array.isArray(fnPkmn) ? fnPkmn : [fnPkmn]
+  const badges = getAllPokemon(user)
   pkmn.forEach(p => {
     const i = badges.indexOf(p)
     if (i === -1) throw new Error(`User does not have ${p}.`)

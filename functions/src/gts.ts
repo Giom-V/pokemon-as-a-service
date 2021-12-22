@@ -9,7 +9,7 @@ import { ITEMS } from '../../shared/src/items-list';
 import { ItemId } from '../../shared/src/type-item';
 import { BadgeId, pokemonForms } from '../../shared/src/pokemon/types';
 import * as P from '../../shared/src/type-pokemon'
-import { hasItem } from './users.utils';
+import { hasItem, hasPokemon } from './users.utils';
 import * as A from './adventure-log'
 
 const db = admin.firestore()
@@ -292,22 +292,23 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
       }
 
       const user = userRef.data() as Users.Doc
-      const {currentBadges} = user
       console.debug(userId, lookingForId)
 
       if (!Pkmn.get(speciesId)) {
         console.error('Offering error')
-        throw new functions.https.HttpsError('invalid-argument', `Pokémon ${speciesId} does not exist`)
+        throw new functions.https.HttpsError('invalid-argument',
+          `Pokémon ${speciesId} does not exist`)
       }
 
-      if (!currentBadges.includes(speciesId)) {
-        console.error('User does not have mon')
-        throw new functions.https.HttpsError('invalid-argument', `User does not have Pokémon ${speciesId}`)
+      if (!hasPokemon(user, speciesId)) {
+        throw new functions.https.HttpsError('invalid-argument',
+          `User does not have Pokémon ${speciesId}`)
       }
 
       if (heldItem) {
         if (!hasItem(user as Users.Doc, heldItem)) {
-          throw new functions.https.HttpsError('invalid-argument', `User does not have item ${heldItem}`)
+          throw new functions.https.HttpsError('invalid-argument',
+            `User does not have item ${heldItem}`)
         }
       }
     })

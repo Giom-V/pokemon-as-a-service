@@ -21,7 +21,7 @@ import * as Pkmn from './../../shared/src/pokemon'
 import * as Sprite from '../../shared/src/sprites'
 import { Location } from '../../shared/src/locations-list'
 import { getLocation } from './location'
-import { awardItem, calculateNetWorth, hasPokemon } from './users.utils'
+import { awardItem, calculateNetWorth, hasPokemon, hasPokemonOrThrows } from './users.utils'
 import { SupportMoves, MoveId } from '../../shared/src/type-move-meta'
 import { salamander } from './salamander'
 import { RuntimeOptions } from 'firebase-functions'
@@ -1189,13 +1189,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
   }
 
   const userRef = db.collection('users').doc(userId)
-  let {
-    battleStadiumRecord,
-    items,
-    currentBadges,
-    location,
-    hiddenItemsFound,
-  } = await db.runTransaction(async transaction => {
+  const user = await db.runTransaction(async transaction => {
     // const userDoc = await transaction.get<Users.Doc>(userRef._raw)
     // const userData = userDoc.data()
 
@@ -1226,7 +1220,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
         }
       }
       try {
-        hasPokemon(userData, species)
+        hasPokemonOrThrows(userData, species)
       } catch (e) {
         throw new functions.https.HttpsError('not-found', e)
       }
@@ -1250,6 +1244,12 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
     }
     return userData
   })
+  let {
+    battleStadiumRecord,
+    items,
+    location,
+    hiddenItemsFound,
+  } = user
 
   // Check you have valid Pokémon
   for (const pkmn of species) {
@@ -1259,7 +1259,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
       throw new functions.https.HttpsError('failed-precondition',
         `${pkmn} is not allowed to compete (Tier ${tier})`)
     }
-    if (!currentBadges.includes(pkmn as BadgeId)) {
+    if (!hasPokemon(user, pkmn)) {
       throw new functions.https.HttpsError('not-found', `You do not have that Pokémon ${pkmn}`)
     }
   }

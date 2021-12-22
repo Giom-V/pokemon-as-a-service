@@ -12,6 +12,8 @@ import * as P from '../../shared/src/type-pokemon'
 import spacetime from 'spacetime'
 import { Swarms } from '../../shared/src/swarms'
 import { SWARMS_UNLOCK } from '../../shared/src/quests'
+import { hasPokemon } from './users.utils'
+import {getAllPokemon, inflate} from '../../shared/src/badge-inflate'
 
 function fromDatabase(gift: ItemId) {
   return [
@@ -570,7 +572,8 @@ const ENCOUNTERS_RARE = (user: Users.Doc, now: Date, location: Location, format:
   const p = {user: user as Users.Doc, location, format}
   const nowSeason = season(location, now)
   const time = timeOfDay(spacetime(now, location.timezone))
-  const simpleBadges = user.currentBadges.map(badge => new Badge(badge).toSimple())
+  const allBadges = getAllPokemon(user)
+  const simpleBadges = allBadges.map(badge => new Badge(badge).toSimple())
 
   const list: BadgeId[] = []
   list.push(...addIf(P.Ivysaur, {count: 1}, p))
@@ -765,9 +768,8 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterP
 
   // Sinnoh
   list.push(...addIf(P.Garchomp, {gate: CATCH_CHARM_RSE, weather: 'Sandstorm'}, p))
-  list.push(...addIf(P.Mesprit, {other: user.currentBadges.includes(P.Azelf) &&
-    user.currentBadges.includes(P.Uxie) &&
-    !user.currentBadges.includes(P.Mesprit)}, p))
+  const mespritCondition = hasPokemon(user, P.Azelf) && hasPokemon(user, P.Uxie) && !hasPokemon(user, P.Mesprit)
+  list.push(...addIf(P.Mesprit, {other: mespritCondition}, p))
 
   // Unova
   const darkstone = user.items.darkstone! > 0

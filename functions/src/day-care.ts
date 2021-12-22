@@ -8,7 +8,7 @@ import { randomItem } from './utils';
 import * as P from '../../shared/src/type-pokemon'
 import { ItemId } from '../../shared/src/type-item';
 import { Users } from './db-types';
-import { hasItem, hasPokemon } from './users.utils';
+import { hasItem, hasPokemonOrThrows } from './users.utils';
 import { canBeShiny, generateEgg, mantykeMethod, compatibleEggGroup, daycareItems } from './day-care.utils';
 import {babyProduced} from '../../shared/src/breeding-club'
 import { useItem } from '../../shared/src/items-availablity';
@@ -188,7 +188,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
 
     if (species) {
       try {
-        hasPokemon(user, species)
+        hasPokemonOrThrows(user, species)
       } catch (e) {
         throw new functions.https.HttpsError('not-found', e)
       }
