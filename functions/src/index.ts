@@ -68,10 +68,9 @@ exports.exchange_bazaar = mart.exchange_bazaar
 exports.exchange_inverse = mart.exchange_inverse
 
 const pokemon = require('./collection')
-exports.hatch = pokemon.hatch
-exports.shiny_metadata = pokemon.shiny_metadata
+export const hatch = pokemon.hatch
 exports.throw = pokemon.throw
-exports.release = pokemon.release
+export const release = pokemon.release
 export const swarm_vote = pokemon.swarm_vote
 
 const daycare = require('./day-care')
