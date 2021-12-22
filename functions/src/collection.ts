@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge, MATCH_REQS } from '../../shared/src/badge2';
+import { Badge } from '../../shared/src/badge3';
 import * as Utils from './utils';
 import * as Sprite from '../../shared/src/sprites';
 import { ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, deduplicate } from './encounter'
@@ -10,16 +10,17 @@ import { SHINY_LIST } from '../../shared/src/shiny';
 import * as Pkmn from '../../shared/src/pokemon'
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { accomodateResearch } from './research-quests';
-import { ItemId } from '../../shared/src/type-item';
+import { ItemId, PokeballId } from '../../shared/src/type-item';
 import { getLocation } from './location';
 import { ITEMS } from '../../shared/src/items-list';
-import { awardItem, calculateNetWorth } from './users.utils';
+import { addPokemon, awardItem, calculateNetWorth, hasPokemon, removePokemon } from './users.utils';
 import { Globe } from '../../shared/src/locations-list';
 import { POKEDOLL } from '../../shared/src/quests';
 import { salamander } from './salamander';
 import { Swarms } from '../../shared/src/swarms';
 import { randomVariant } from '../../shared/src/farming';
 import { shinyRate } from './game-config';
+import { LocationId } from '../../shared/src/type-location';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -30,7 +31,7 @@ interface Egg {
 }
 
 // Gotta remove the egg, gotta add a new badge
-exports.hatch = functions.https.onCall(async (data, context) => {
+export const hatch = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {key} = data
   let status = 'You do not have this egg.'
@@ -39,8 +40,9 @@ exports.hatch = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', 'User does not exist.');
   }
   return await db.runTransaction(async transaction => {
-    const doc = await transaction.get<Users.Doc>(db.collection('users').doc(userId)._raw)
-    const {eggs, currentBadges} = doc.data();
+    const userDoc = await transaction.get<Users.Doc>(db.collection('users').doc(userId)._raw)
+    const user = userDoc.data()
+    const {eggs, location} = user
 
     for (let i = 0; i < eggs.length; i++) {
       const egg: Egg = eggs[i]
@@ -60,8 +62,11 @@ exports.hatch = functions.https.onCall(async (data, context) => {
       }
     
       eggs.splice(i, 1)
-      currentBadges.push(egg.species as BadgeId)
-      await transaction.update(doc.ref, { eggs, currentBadges })
+      const badge = Badge.fromLegacy(egg.species)
+      // Already some factors like shiny and form are determined from breeding
+      badge.personality.location = location
+      addPokemon(user, badge)
+      await transaction.update(doc.ref, { eggs, pokemon: user.pokemon })
 
       // Add an item to the items-history collection for stats
       await db.collection('items-history').add({
@@ -87,12 +92,12 @@ exports.shiny_metadata = functions.https.onCall(async (_, __) => {
 })
 
 interface FunctionThrowData {
-  pokeball: ItemId
+  pokeball: PokeballId
   duplicates: boolean
   /**
-   * Location ID
+   * Location ID to move locations in the throw script
    */
-  locationId?: string
+  locationId?: LocationId
 }
 exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) => {
   const userId = context.auth!.uid
@@ -113,7 +118,6 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         'User does not exist');
     }
     const user = doc.data() as Users.Doc
-    currentBadges = user.currentBadges
     items = user.items
     const hiddenItemsFound = user.hiddenItemsFound
   
@@ -163,32 +167,34 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         (encounter.shinyMultipler * 1) *// Some balls may have a higher shiny rate
         (Swarms[location.region] === selectedPokemon ? 1.5 : 1) // Swarms are slightly improved.
   
-      const badge = new Badge(selectedPokemon)
+      const badge = Badge.fromLegacy(selectedPokemon)
       const dbPkmn = Pkmn.get(selectedPokemon)!
       const canBeShiny = dbPkmn.shiny === 'WILD'
       if (canBeShiny && Math.random() < shiny) {
         // Oh wow it's a shiny!
-        badge.shiny = true
+        badge.personality.shiny = true
       }
       if (Swarms[location.region] === selectedPokemon && Math.random() < 0.33) {
         // 33% chance for Swarm Pokemon to be a variant
-        badge.variant = randomVariant(dbPkmn)
+        badge.personality.variant = randomVariant(dbPkmn)
       }
       if (dbPkmn.gender) {
         // Give them a random gender if possible
-        badge.gender = Utils.randomItem(dbPkmn.gender)
+        badge.personality.gender = Utils.randomItem(dbPkmn.gender)
       }
+      badge.personality.pokeball = pokeball
+      badge.personality.location = user.location
       // For Pokemon like Burmy, this shouldn't matter if their form is pre-determined.
       // But for Pokemon like Spinda, they should have forms.
-      if (!badge.form && dbPkmn.forms) {
+      if (!badge.personality.form && dbPkmn.forms) {
         // Give them a random form if possible
-        badge.form = Utils.randomItem(dbPkmn.forms)
+        badge.personality.form = Utils.randomItem(dbPkmn.forms)
       }
-      selectedPokemon = badge.toString()
     
       // Add to database
-      console.log(`Adding ${selectedPokemon}`);
-      currentBadges.push(selectedPokemon)
+      selectedPokemon = badge.toString() as BadgeId
+      console.log(`Adding ${selectedPokemon}`)
+      addPokemon(user, badge)
     
       // Remove current ball from inventory
       console.log(`Remove 1 ${pokeball}`);
@@ -250,7 +256,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
   
       try {
         await transaction.update(doc.ref, {
-          currentBadges,
+          pokemon: user.pokemon,
           items,
           researchCurrent,
         })
@@ -309,7 +315,7 @@ export function checkScripting(releasedTimes) {
 }
 
 const RELEASE_DEADLINE = 1000 * 60 * 60 // 1 Hour
-exports.release = functions.https.onCall(async (data, context) => {
+export const release = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const pokemon = data.pokemon
   // if (data.pokemon.length > 500) {
@@ -344,15 +350,13 @@ exports.release = functions.https.onCall(async (data, context) => {
       }
     }
 
-    const {currentBadges, items} = userDoc.data() as Users.Doc
-
+    const user = userDoc.data()
     for (const badgeId of pokemon) {
-      if (!currentBadges.includes(badgeId)) {
+      if (!hasPokemon(user, badgeId)) {
         throw new functions.https.HttpsError('invalid-argument',
           `User does not have Pokémon ${badgeId}`);
       }
-      const spliceIndex = currentBadges.indexOf(badgeId)
-      currentBadges.splice(spliceIndex, 1)
+      removePokemon(user, badgeId, 1)
       const item = (() => {
         const badgeString = new Badge(badgeId).toSimple()
         if (RELEASE_ULTRA.includes(badgeString)) {
@@ -365,19 +369,16 @@ exports.release = functions.https.onCall(async (data, context) => {
       })()
       if (item) {
         receivedItems.push(item)
-        if (items[item]) {
-          items[item]!++
-        } else {
-          items[item] = 1
-        }
+        awardItem(user, item)
       }
     }
 
-    console.log('Release', userId, pokemon, receivedItems, items)
+    console.log('Release', userId, pokemon, receivedItems, user.items)
 
     await t.update(userDoc.ref, {
-      currentBadges,
-      items
+      currentBadges: user.currentBadges,
+      pokemon: user.pokemon,
+      items: user.items,
     })
 
     return receivedItems
@@ -505,7 +506,7 @@ export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, c
       throw new functions.https.HttpsError('not-found',
         `${species} is not a real thing.`)
     }
-    if (new Badge(species).shiny) {
+    if (new Badge(species).personality.shiny) {
       throw new functions.https.HttpsError('not-found',
         `${species} is too shiny.`)
     }

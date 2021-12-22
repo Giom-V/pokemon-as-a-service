@@ -2,7 +2,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { BerryPlot, Users } from './db-types'
 import {Berry, ITEMS, ItemId} from '../../shared/src/items-list'
-import { awardItem, hasItem } from './users.utils'
+import { addPokemon, awardItem, hasItem } from './users.utils'
 import { SHINY_CHARM } from '../../shared/src/quests'
 import { Badge } from '../../shared/src/badge2'
 import { randomItem } from './utils'
@@ -174,7 +174,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
   const args = await db.runTransaction(async t => {
     const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     const user = userDoc.data()
-    const {berryPlanted, currentBadges} = user
+    const {berryPlanted} = user
     if (isEmptyPlot(berryPlanted![data.index])) {
       throw new functions.https.HttpsError('failed-precondition', `No berry plot at index ${data.index}`)
     }
@@ -214,7 +214,8 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
             badge.shiny = true
             console.log('Is shiny', badge)
           }
-          currentBadges.push(badge.toString())
+          badge.personality.location = user.location
+          addPokemon(user, badge)
         }
       }
     }
@@ -230,7 +231,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
     berryPlanted![data.index]! = {}
 
     await t.update(userDoc.ref, {
-      currentBadges,
+      pokemon: user.pokemon,
       berryPlanted,
       items: user.items,
       berryGrown: FieldValue.increment(1),
