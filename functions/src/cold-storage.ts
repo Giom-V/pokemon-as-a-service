@@ -5,7 +5,7 @@ import { BadgeId } from '../../shared/src/pokemon/types';
 import * as B2 from '../../shared/src/badge2'
 import * as B3 from '../../shared/src/badge3'
 import { Users } from './db-types';
-import { addPokemon, hasPokemon, removePokemon } from './users.utils';
+import { addPokemon, hasPokemonOrThrows, removePokemon } from './users.utils';
 import { get } from '../../shared/src/pokemon';
 
 const db = salamander(admin.firestore())
@@ -118,14 +118,14 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       throw new functions.https.HttpsError('failed-precondition',
         'data.operations needs to be an arrray')
     }
-    for (const [badge, count] of data.operations) {
+    for (let [badge, count] of data.operations) {
       const checkArr = Array(count).fill(badge)
       if (get(badge) === undefined) {
         notices.push(`${badge} is not a valid badge`)
         continue;
       }
       try {
-        hasPokemon(user, checkArr)
+        hasPokemonOrThrows(user, checkArr)
       } catch (e) {
         notices.push(`User does not have ${count} ${badge}`)
         continue;
@@ -134,7 +134,16 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
         notices.push(`Cannot deposit ${count} ${badge}`)
         continue;
       }
-      const badge3 = badge2To3(new B2.Badge(badge))
+      const badge3 = (() => {
+        if (isV1Format(badge)) {
+          const badge3 = B3.Badge.fromLegacy(badge)
+          // Update our search
+          console.log(`Using legacy ${badge} for ${badge3.toString()}`)
+          badge = badge3.toString() as BadgeId
+          return badge3
+        }
+        return new B3.Badge(badge)
+      })()
       const bstr = badge3.toString()
       if (bstr in archive) {
         archive[bstr]! += count
@@ -149,6 +158,10 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
     } else {
       archiveDoc.ref.update(archive)
     }
+    userDoc.ref.update({
+      currentBadges: user.currentBadges,
+      pokemon: user.pokemon,
+    })
     // These docs will be wiped out before the rest of the implementation.
   })
   return {
