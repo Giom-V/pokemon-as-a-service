@@ -237,7 +237,7 @@ class MyPokemon extends PolymerElement {
 
   bbb() {
     const orig = this.$['bank-badge'].value
-    const next = B3.fromLegacy(orig)
+    const next = B3.Badge.fromLegacy(orig)
     this.$['bank-badge-out'].innerText = next.toString()
   }
 
@@ -273,6 +273,8 @@ class MyPokemon extends PolymerElement {
           }
           return spriteHtml
         })()
+      document.getElementById('egg-dialog').close()
+      document.getElementById('egg-dialog').open()
       document.getElementById('egg-dialog-text').innerHTML = html;
     } catch (err) {
       document.getElementById('egg-dialog-text').innerHTML = err;

@@ -15,6 +15,7 @@ import * as Sprite from './shared/sprites.js';
 import * as Pkmn from './shared/pokemon'
 import {CelSpec, TextFormatter} from 'cel-spec-js'
 import { MATCH_FILTER } from './shared/badge2.js';
+import {getAllPokemon} from './shared/badge-inflate'
 
 class PokemonPickerDialog extends PolymerElement {
   static get template() {
@@ -259,10 +260,10 @@ class PokemonPickerDialog extends PolymerElement {
   }
 
   update(data) {
-    const {currentBadges, settings, pokemon} = data
-    if (pokemon) {
-      const inflatedPkmn = inflate(pokemon).map(p => new B3.Badge(p).toLegacyString())
-      currentBadges.push(...inflatedPkmn)
+    const {settings} = data;
+    const currentBadges = getAllPokemon(data)
+    if (settings && settings.pokeindex) {
+      currentBadges.sort()
     }
     currentBadges.forEach(badge => {
       if (!Pkmn.get(badge)) {
@@ -277,9 +278,6 @@ class PokemonPickerDialog extends PolymerElement {
         var: new Badge(badge).variant
       })
     })
-    if (settings && settings.pokeindex) {
-      this.currentBadges.sort()
-    }
     if (settings && settings.flagSearch2) {
       this.useCel = true
       this.classList.add('cel')

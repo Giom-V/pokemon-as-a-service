@@ -15,7 +15,7 @@ import * as B3 from './shared/badge3'
 import * as Sprite from './shared/sprites.js';
 import * as Pkmn from './shared/pokemon'
 import {CelSpec, TextFormatter} from 'cel-spec-js'
-import inflate from './shared/badge-inflate'
+import {getAllPokemon} from './shared/badge-inflate'
 
 class PokemonPicker extends PolymerElement {
   static get template() {
@@ -152,10 +152,10 @@ class PokemonPicker extends PolymerElement {
   }
 
   update(data) {
-    const {currentBadges, settings, pokemon} = data;
-    if (pokemon) {
-      const inflatedPkmn = inflate(pokemon).map(p => new B3.Badge(p).toLegacyString())
-      currentBadges.push(...inflatedPkmn)
+    const {settings} = data;
+    const currentBadges = getAllPokemon(data)
+    if (settings && settings.pokeindex) {
+      currentBadges.sort()
     }
     this.currentBadges = []
     currentBadges.forEach(badge => {
