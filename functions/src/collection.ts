@@ -315,7 +315,11 @@ export function checkScripting(releasedTimes) {
 }
 
 const RELEASE_DEADLINE = 1000 * 60 * 60 // 1 Hour
-export const release = functions.https.onCall(async (data, context) => {
+
+interface ReleaseParams {
+  pokemon: BadgeId[]
+}
+export const release = functions.https.onCall(async (data: ReleaseParams, context) => {
   const userId = context.auth!.uid
   const pokemon = data.pokemon
   // if (data.pokemon.length > 500) {
@@ -350,13 +354,13 @@ export const release = functions.https.onCall(async (data, context) => {
       }
     }
 
-    const user = userDoc.data()
+    const user = userDoc.data() as Users.Doc
     for (const badgeId of pokemon) {
       if (!hasPokemon(user, badgeId)) {
         throw new functions.https.HttpsError('invalid-argument',
           `User does not have Pokémon ${badgeId}`);
       }
-      removePokemon(user, badgeId, 1)
+      removePokemon(user, Badge.fromLegacy(badgeId), 1)
       const item = (() => {
         const badgeString = new Badge(badgeId).toSimple()
         if (RELEASE_ULTRA.includes(badgeString)) {
