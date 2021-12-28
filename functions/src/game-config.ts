@@ -1,16 +1,17 @@
 import { SHINY_CHARM } from '../../shared/src/quests';
 import { ItemId } from '../../shared/src/type-item';
 
-export const GROUP_BADGE_ID = 175
+export const GROUP_BADGE_ID = 176
 
 export const MAIL_BADGES = {
   'potw-174': 'Igglybuff',
   'potw-175': 'Togepi',
+  'potw-176': 'Togetic',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Dragon Rage',
-  tr: 'tr-Fake Out',
+  tm: 'tm-Fly',
+  tr: 'tr-Attract',
 }
 
 export const adminIds = [
@@ -21,13 +22,13 @@ export const isAdmin = (uid: string) => {
   return adminIds.includes(uid)
 }
 
-export type EncounterType = 'throw' | 'daycare' | 'egg' | 'dowsing' | 'farm'
+export type EncounterType = 'throw' | 'daycare' | 'masuda' | 'dowsing' | 'farm'
 
 export const shinyRate = (type: EncounterType, hiddenItemsFound: string[]) => {
   const rateMap: {[t in EncounterType]: number} = {
     throw: 512,
     daycare: 256,
-    egg: 128, // Public daycare, like Masuda method.
+    masuda: 128, // Public daycare, like Masuda method.
     dowsing: 128,
     farm: 256,
   }

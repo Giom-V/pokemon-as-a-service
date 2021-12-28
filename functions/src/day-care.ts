@@ -548,7 +548,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     const eggCanBeShiny = canBeShiny(egg.species as BadgeId)
     if (!specials.shiny && !motherSpecials.shiny && eggCanBeShiny.list) {
       // BREEDING CLUB SPECIAL - 3x increase to be shiny in public daycare
-      const encounterType = isPrivate ? 'daycare' : 'egg'
+      const encounterType = isPrivate ? 'daycare' : 'masuda'
       if (!isPrivate && eggCanBeShiny.club) {
         if ((Math.random() / 3) < shinyRate(encounterType, hiddenItemsFound)) {
           badge.shiny = true
