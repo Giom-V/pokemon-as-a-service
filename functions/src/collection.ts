@@ -111,7 +111,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     throw new functions.https.HttpsError('invalid-argument',
       `Category of Pokémon ${pokeball} is invalid`);
   }
-  const {selectedPokemon, holdItem, userWorth} = await db.runTransaction(async (transaction) => {
+  const {selectedPokemon, badge, holdItem, userWorth} = await db.runTransaction(async (transaction) => {
     const doc = await transaction.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     if (!doc.exists) {
       throw new functions.https.HttpsError('invalid-argument',
@@ -252,7 +252,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         }
       }
    
-      const {researchCurrent} = accomodateResearch(user as Users.Doc, selectedPokemon, pokeball)
+      const {researchCurrent} = accomodateResearch(user as Users.Doc, badge.toLegacyString(), pokeball)
   
       try {
         await transaction.update(doc.ref, {
@@ -264,7 +264,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         throw new functions.https.HttpsError('internal', e)
       }
       const userWorth = calculateNetWorth(user)
-      return {selectedPokemon, holdItem, userWorth}
+      return {selectedPokemon: badge.toLegacyString(), badge, holdItem, userWorth}
     } catch (e) {
       throw new functions.https.HttpsError('failed-precondition', `Cannot use ${pokeball}: ${e}`)
     }

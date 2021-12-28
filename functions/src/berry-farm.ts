@@ -4,7 +4,7 @@ import { BerryPlot, Users } from './db-types'
 import {Berry, ITEMS, ItemId} from '../../shared/src/items-list'
 import { addPokemon, awardItem, hasItem } from './users.utils'
 import { SHINY_CHARM } from '../../shared/src/quests'
-import { Badge } from '../../shared/src/badge2'
+import { Badge } from '../../shared/src/badge3'
 import { randomItem } from './utils'
 import {getTotalPlots, parsePlot, getNextPlotCost, isBerryHarvestable, isEmptyPlot, getYield, encounterRate, fertilizerMutation, getFertilizerPokemon} from '../../shared/src/farming'
 import { salamander } from './salamander'
@@ -211,7 +211,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
         console.log('Got badge', badge)
         if (badge) {
           if (Math.random() < shinyRate('farm', user.hiddenItemsFound)) {
-            badge.shiny = true
+            badge.personality.shiny = true
             console.log('Is shiny', badge)
           }
           badge.personality.location = user.location
