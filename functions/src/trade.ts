@@ -104,7 +104,7 @@ export const trade_offer = functions.https.onCall(async (data, context) => {
   const user = userDoc.data() as Users.Doc
   if (!user.currentBadges.includes(species)) {
     throw new functions.https.HttpsError('failed-precondition',
-      `You do not have species ${offerPkmn}`)
+      `You do not have species ${species}`)
   }
 
   if (item) {
