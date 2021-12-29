@@ -3,10 +3,9 @@ import * as admin from 'firebase-admin'
 import { Badge } from '../../shared/src/badge3';
 import * as Utils from './utils';
 import * as Sprite from '../../shared/src/sprites';
-import { ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, RELEASE_ULTRA, RELEASE_GREAT, deduplicate } from './encounter'
+import { ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, deduplicate } from './encounter'
 import { ReleasedDoc, Swarm, Users } from './db-types';
 import { gameConfigLoad } from './dowsing-badge';
-import { SHINY_LIST } from '../../shared/src/shiny';
 import * as Pkmn from '../../shared/src/pokemon'
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { accomodateResearch } from './research-quests';
@@ -21,6 +20,7 @@ import { Swarms } from '../../shared/src/swarms';
 import { randomVariant } from '../../shared/src/farming';
 import { shinyRate } from './game-config';
 import { LocationId } from '../../shared/src/type-location';
+import { getAllPokemon } from '../../shared/src/badge-inflate';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -84,13 +84,6 @@ export const hatch = functions.https.onCall(async (data, context) => {
   })
 });
 
-exports.shiny_metadata = functions.https.onCall(async (_, __) => {
-  const shinyDoc = await db.collection('test').doc('shiny').get<any>()
-  const {avgDex} = shinyDoc.data()
-  const count = SHINY_LIST.length
-  return { avgDex, count }
-})
-
 interface FunctionThrowData {
   pokeball: PokeballId
   duplicates: boolean
@@ -103,7 +96,6 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
   const userId = context.auth!.uid
   const {pokeball, duplicates, locationId} = data
   await gameConfigLoad()
-  let currentBadges;
   let items;
   // Get encounter table
   const group = ENCOUNTERS[pokeball]
@@ -145,6 +137,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       return getLocation('US-MTV') // Default
     })()
     const now = new Date()
+    const currentBadges = getAllPokemon(user)
     try {
       const encounter = group(user, now, location)
       const availablePokemon = deduplicate(encounter, currentBadges, duplicates)
@@ -322,11 +315,6 @@ interface ReleaseParams {
 export const release = functions.https.onCall(async (data: ReleaseParams, context) => {
   const userId = context.auth!.uid
   const pokemon = data.pokemon
-  // if (data.pokemon.length > 500) {
-  //   throw new functions.https.HttpsError('failed-precondition',
-  //         `You are releasing >500 Pokémon at once! This can create issues. See b/148856653.`)
-  // }
-
   // Some cron tasks that manipulate items run at the top of the hour.
   // It is possible that these override the transaction that runs.
   // Let's check it.
@@ -362,14 +350,8 @@ export const release = functions.https.onCall(async (data: ReleaseParams, contex
       }
       removePokemon(user, Badge.fromLegacy(badgeId), 1)
       const item = (() => {
-        const badgeString = new Badge(badgeId).toSimple()
-        if (RELEASE_ULTRA.includes(badgeString)) {
-          return 'ultraball'
-        } 
-        if (RELEASE_GREAT.includes(badgeString)) {
-          return 'greatball'
-        }
-        return 'pokeball'
+        const datastore = Pkmn.get(badgeId)!
+        return datastore.release || 'pokeball'
       })()
       if (item) {
         receivedItems.push(item)
@@ -506,7 +488,8 @@ export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, c
       throw new functions.https.HttpsError('already-exists',
         'You already voted this cycle.')
     }
-    if (Pkmn.get(species) === undefined) {
+    const datastore = Pkmn.get(species)
+    if (datastore === undefined) {
       throw new functions.https.HttpsError('not-found',
         `${species} is not a real thing.`)
     }
@@ -514,11 +497,11 @@ export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, c
       throw new functions.https.HttpsError('not-found',
         `${species} is too shiny.`)
     }
-    if (RELEASE_GREAT.includes(species)) {
+    if (datastore.release === 'greatball') {
       throw new functions.https.HttpsError('not-found',
         `${species} is too great.`)
     }
-    if (RELEASE_ULTRA.includes(species)) {
+    if (datastore.release === 'ultraball') {
       throw new functions.https.HttpsError('not-found',
         `${species} is much too great.`)
     }

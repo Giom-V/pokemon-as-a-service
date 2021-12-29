@@ -5,6 +5,8 @@ import {authorize} from './admin'
 import { google } from 'googleapis';
 import { SHINY_LIST_ALL } from '../../shared/src/shiny';
 import { BATTLE_TIERS } from '../../shared/src/battle-tiers';
+import { getAllPokemon } from '../../shared/src/badge-inflate';
+import { Users } from './db-types';
 
 const db = admin.firestore()
 
@@ -69,7 +71,7 @@ pokemonFormTypes.push('-!', '-?')
 function getCurrentBadges(userDocs: FirebaseFirestore.QueryDocumentSnapshot<FirebaseFirestore.DocumentData>[]) {
   const pokeMap = new Map()
   userDocs.forEach(user => {
-    const {currentBadges} = user.data()
+    const currentBadges = getAllPokemon(user.data() as Users.Doc)
     currentBadges.forEach(badge => {
       if (pokeMap.has(badge)) {
         pokeMap.set(badge, pokeMap.get(badge) + 1)

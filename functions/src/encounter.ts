@@ -13,32 +13,7 @@ import spacetime from 'spacetime'
 import { Swarms } from '../../shared/src/swarms'
 import { SWARMS_UNLOCK } from '../../shared/src/quests'
 import { hasPokemon } from './users.utils'
-import {getAllPokemon, inflate} from '../../shared/src/badge-inflate'
-
-function fromDatabase(gift: ItemId) {
-  return [
-    ...fromRegion(Pkmn.kanto, gift),
-    ...fromRegion(Pkmn.johto, gift),
-    ...fromRegion(Pkmn.hoenn, gift),
-    ...fromRegion(Pkmn.sinnoh, gift),
-    ...fromRegion(Pkmn.unova, gift),
-  ]
-}
-
-function fromRegion(region: {[key in BadgeId]?: PokemonDoc}, gift: ItemId) {
-  const ids: string[] = []
-  const entries = Object.entries(region)
-  entries.forEach(value => {
-    const [key, pokemon] = value
-    if (pokemon!.release === gift) {
-      ids.push(key)
-    }
-  })
-  return ids
-}
-
-export const RELEASE_GREAT = fromDatabase('greatball')
-export const RELEASE_ULTRA = fromDatabase('ultraball')
+import {getAllPokemon} from '../../shared/src/badge-inflate'
 
 function setGender(id: BadgeId, gender: typeof Badge.prototype.gender) {
   const badge = new Badge(id);
