@@ -6,13 +6,15 @@ import { HiddenItemDoc, UnownDoc, Users } from './db-types';
 import { FieldValue } from '@google-cloud/firestore';
 import { google } from 'googleapis';
 import * as P from './../../shared/src/type-pokemon'
-import { calculateNetWorth } from './users.utils'
+import { addPokemon, calculateNetWorth } from './users.utils'
 import {salamander, SalamanderRef} from './salamander'
 import { RuntimeOptions } from 'firebase-functions';
 import { getValidBadges } from './../../shared/src/valid-badges';
 import { Badge, Pokemon } from './../../shared/src/badge2'
 import {PokemonForm} from './../../shared/src/pokemon/types'
 import { optionallyRecycle } from './recycler';
+import * as B3 from './../../shared/src/badge3'
+import { getAllPokemon } from '../../shared/src/badge-inflate';
 const bucket = admin.storage().bucket()
 const db = salamander(admin.firestore())
 
@@ -98,7 +100,8 @@ async function syncBadgesToSheet(auth) {
           return;
       }
       // doc.data() is never undefined for query doc snapshots
-      const {ldap, currentBadges, pokedex, settings} = doc.data()
+      const {ldap, pokedex, settings} = doc.data()
+      const currentBadges = getAllPokemon(doc.data() as Users.Doc)
       letsGooglePlayers.add(`${ldap}@google.com`);
       // Perform backup (async -- don't await (TODO))
       db.collection('backups')
@@ -240,7 +243,7 @@ const adminSyncCron = {
   timeoutSeconds: 360,
   memory: '1GB'
 } as RuntimeOptions
-exports.admin_sync_cron = functions.runWith(adminSyncCron).pubsub.schedule('0 */23 * * *').onRun(async (_) => {
+export const admin_sync_cron = functions.runWith(adminSyncCron).pubsub.schedule('0 */23 * * *').onRun(async (_) => {
   try {
     await authorize(require('../../sheets-credentials.json'), syncBadgesToSheet);
   } catch (e) {
@@ -254,74 +257,22 @@ const adminDispenseCron = {
   timeoutSeconds: 360,
   memory: '1GB'
 } as RuntimeOptions
-exports.admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedule('0 0 */1 * 3').onRun(async (_) => {
+export const admin_dispense_cron = functions.runWith(adminDispenseCron).pubsub.schedule('0 0 */1 * 3').onRun(async (_) => {
   // Function has 1 GB memory, so can hold a limited number of users at a time
-  const LIMIT = 300
-  let lastDoc
-  while (true) {
-    const querySnapshot = await (async () => {
-      if (lastDoc) {
-        return await db.collection('users')
-          .limit(LIMIT)
-          .startAfter(lastDoc)
-          .get<Users.Doc>()
+  await forEveryUser(async (_, ref) => {
+    await db.runTransaction(async t => {
+      const tuser = await t.get<Users.Doc>(ref._raw)
+      const {items} = tuser.data()
+      if (items.pokeball) {
+        items.pokeball += 5
       } else {
-        return await db.collection('users')
-        .limit(LIMIT)
-        .get<Users.Doc>()
+        items.pokeball = 5
       }
-    })()
-
-    // Update token
-    lastDoc = querySnapshot.docs[querySnapshot.docs.length-1];
-
-    const itemUpdatePromises: any[] = []
-    for (const doc of querySnapshot.docs) {
-      if (doc.id.startsWith('npc')) {
-        // This is a virtual user, mostly used for testing and GTS
-        continue;
-      }
-      itemUpdatePromises.push(db.runTransaction(async transaction => {
-        const user = await transaction.get<Users.Doc>(doc.ref)
-        const {items} = user.data()
-        if (items.pokeball) {
-          items.pokeball += 5
-        } else {
-          items.pokeball = 5
-        }
-        if (isNaN(items.greatball!)) {
-          console.warn('  User has NaN Great Balls')
-          items.greatball = 1
-        }
-        if (items.greatball! < 0) {
-          console.warn('  User has -n Great Balls')
-          items.greatball = 0
-        }
-        if (isNaN(items.ultraball!)) {
-          console.warn('  User has NaN Ultra Balls')
-          items.ultraball = 1
-        }
-        if (items.ultraball! < 0) {
-          console.warn('  User has -n Ultra Balls')
-          items.ultraball = 0
-        }
-        if (isNaN(items.masterball!)) {
-          console.warn('  User has NaN Master Balls')
-          items.masterball = 1
-        }
-        if (items.masterball! < 0) {
-          console.warn('  User has -n Master Balls')
-          items.masterball = 0
-        }
-        await transaction.update(doc.ref, {items})
-      }))
-    }  
-    await allSettled(itemUpdatePromises)
-
-    if (querySnapshot.docs.length < LIMIT) {
-      break // Exit loop once we've iterated through everyone
-    }
-  }
+      t.update<Users.Doc>(ref._raw, {
+        items,
+      })
+    })
+  })
   return 'Dispensed Poké Balls'
 })
 
@@ -431,24 +382,29 @@ export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(a
     }
     for (const [ldap, form] of Object.entries(ldaps)) {
       // Update user account
-      const userDocs = await db.collection('users').where('ldap', '==', ldap).get<Users.Doc>()
-      if (userDocs.docs.length === 0) {
-        continue // User DNE
-      }
-      for (const userDoc of userDocs.docs) {
-        if (userDoc.id.startsWith('npc')) continue
-        output += mailingListId + ' ' + ldap + ' ' + form + '\n'
-        const {hiddenItemsFound, currentBadges} = userDoc.data()
-        if (!hiddenItemsFound.includes(hiddenItemId)) {
-          hiddenItemsFound.push(hiddenItemId)
-          currentBadges.push(Pokemon(P.Unown, {form: form as PokemonForm}))
-          output += 'Update ' + userDoc.id
-          await db.collection('users').doc(userDoc.id).update<Users.Doc>({
-            currentBadges,
-            hiddenItemsFound
-          })
+      await db.runTransaction(async t => {
+        const userDocs = await db.collection('users').where('ldap', '==', ldap).get<Users.Doc>()
+        if (userDocs.docs.length === 0) {
+          return // User DNE
         }
-      }
+          
+        for (const userDoc of userDocs.docs) {
+          if (userDoc.id.startsWith('npc')) continue
+          output += mailingListId + ' ' + ldap + ' ' + form + '\n'
+          const user = userDoc.data()
+          const {hiddenItemsFound} = user
+          if (!hiddenItemsFound.includes(hiddenItemId)) {
+            hiddenItemsFound.push(hiddenItemId)
+            const awardedUnown = Pokemon(P.Unown, {form: form as PokemonForm})
+            addPokemon(user, B3.Badge.fromLegacy(awardedUnown))
+            console.info(`Update ${userDoc.id}`)
+            db.collection('users').doc(userDoc.id).update<Users.Doc>({
+              pokemon: user.pokemon,
+              hiddenItemsFound
+            })
+          }
+        }
+      })
     }
   }
   console.log('Synced Unown ', output)
@@ -460,20 +416,28 @@ const adminRecycleLegendariesCron = {
   timeoutSeconds: 360,
   memory: '2GB'
 } as RuntimeOptions
-exports.admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendariesCron)
+export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendariesCron)
     .pubsub.schedule('0 0 1 */1 *').onRun(async (_) => {
 
   let recycles = 0
 
   await forEveryUser(async (user, ref) => {
-    let {currentBadges, hiddenItemsFound, ldap} = user
-    if (!hiddenItemsFound || !currentBadges) return;
-    const recycleRes = optionallyRecycle(hiddenItemsFound, currentBadges)
+    let {hiddenItemsFound, ldap} = user
+    if (!hiddenItemsFound) return;
+    const recycleRes = optionallyRecycle(hiddenItemsFound, getAllPokemon(user))
     hiddenItemsFound = recycleRes.hiddenItemsFound
     const needsUpdate = recycleRes.needsUpdate
 
+    // FIXME: It makes little sense to run this query twice,
+    // but it allow for data consistency
     if (needsUpdate) {
-      await ref.update<Users.Doc>({ hiddenItemsFound })
+      await db.runTransaction(async t => {
+        const userDoc = await t.get<Users.Doc>(ref._raw)
+        const recycleRes = optionallyRecycle(hiddenItemsFound, getAllPokemon(userDoc.data()))
+        await ref.update<Users.Doc>({
+          hiddenItemsFound: recycleRes.hiddenItemsFound
+        })
+      })
       console.info(`Ref ${ref.id} (${ldap}) updated`)
       recycles++
     }
@@ -484,7 +448,7 @@ exports.admin_recycle_legendaries_cron = functions.runWith(adminRecycleLegendari
 })
 
 // Run every Friday, 3am
-exports.admin_shiny_charm_cron = functions.pubsub.schedule('0 3 * * 5').onRun(async (_) => {
+export const admin_shiny_charm_cron = functions.pubsub.schedule('0 3 * * 5').onRun(async (_) => {
   const users = await db.collection('users').get<Users.Doc>()
   let pokedexSum = 0
   let pokedexCount = 0
@@ -517,7 +481,7 @@ const adminForbesCronRuntime = {
   timeoutSeconds: 60,
   memory: '1GB'
 } as RuntimeOptions
-exports.admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
+export const admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
     .pubsub.schedule('0 0 * * 3').onRun(async() => {
   
   let priceList: any[] = []
@@ -542,7 +506,7 @@ exports.admin_forbes_cron = functions.runWith(adminForbesCronRuntime)
 })
 
 // Run every Wednesday
-exports.admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').onRun(async() => {
+export const admin_hidden_id_cleanup = functions.pubsub.schedule('0 0 * * 3').onRun(async() => {
   // This function will read in every hidden ID for every user. It will see if that ID should
   // be archived (mystery != true || active != true) and will remove from the user's main doc
   // to an adventure log

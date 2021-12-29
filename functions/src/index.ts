@@ -7,23 +7,31 @@ const db = admin.firestore()
 const settings = {timestampsInSnapshots: true};
 db.settings(settings);
 
-const admins = require('./admin')
-import * as admins2 from './admin'
+import * as admins from './admin'
 const stats = require('./stats')
-exports.admin_sync_cron = admins.admin_sync_cron
-exports.admin_stats_cron = stats.admin_stats_cron
-exports.admin_dispense_cron = admins.admin_dispense_cron
-exports.admin_unown_cron = admins.admin_unown_cron
-exports.admin_recycle_legendaries_cron = admins.admin_recycle_legendaries_cron
-exports.admin_shiny_charm_cron = admins.admin_shiny_charm_cron
-exports.admin_forbes_cron = admins.admin_forbes_cron
-exports.admin_hidden_id_cleanup = admins.admin_hidden_id_cleanup
-export const about_info = admins2.about_info
+// Read-only
+export const admin_sync_cron = admins.admin_sync_cron
+// Read-only
+export const admin_stats_cron = stats.admin_stats_cron
+// Modifies `items` via txn
+export const admin_dispense_cron = admins.admin_dispense_cron
+// Modifies `pokemon` via txn
+export const admin_unown_cron = admins.admin_unown_cron
+// Modifies `hiddenItemsFound` via txn
+export const admin_recycle_legendaries_cron = admins.admin_recycle_legendaries_cron
+// Read-only and disabled
+export const admin_shiny_charm_cron = admins.admin_shiny_charm_cron
+// Read-only
+export const admin_forbes_cron = admins.admin_forbes_cron
+// Modifies to `hiddenItemsFound`
+export const admin_hidden_id_cleanup = admins.admin_hidden_id_cleanup
+export const about_info = admins.about_info
 
 const battleFrontier = require('./battle-frontier')
 exports.battle_box = battleFrontier.battle_box
 exports.battle_box_history = battleFrontier.battle_box_history
 exports.battle_box_leaderboard = battleFrontier.battle_box_leaderboard
+// Read-only
 exports.battle_box_leaderboard_cron = battleFrontier.battle_box_leaderboard_cron
 exports.battle_box_caterpie = battleFrontier.battle_box_caterpie
 
@@ -31,12 +39,12 @@ const battleStadium = require('./battle-frontier-2')
 exports.battle_stadium = battleStadium.battle_stadium
 exports.battle_stadium_history = battleStadium.battle_stadium_history
 exports.battle_stadium_leaderboard = battleStadium.battle_stadium_leaderboard
+// Modifies `items` in txn
 exports.battle_stadium_leaderboard_cron = battleStadium.battle_stadium_leaderboard_cron
 
-const dowsingMachine = require('./dowsing-machine')
-exports.dowse = dowsingMachine.dowse
-exports.quest_donate = dowsingMachine.quest_donate
-exports.trainer_list = dowsingMachine.trainer_list
+import * as dowsingMachine from './dowsing-machine'
+export const dowse = dowsingMachine.dowse
+export const quest_donate = dowsingMachine.quest_donate
 
 const gameCorner = require('./game-corner')
 exports.draw_lotto = gameCorner.draw_lotto
@@ -48,8 +56,10 @@ exports.gts_query = gts.gts_query
 exports.gts_history = gts.gts_history
 exports.gts_upload = gts.gts_upload
 exports.gts_trade = gts.gts_trade
+// Modifies `gts/_cache`
 exports.gts_prune_stale_cron = gts.gts_prune_stale_cron
 exports.gts_cancel = gts.gts_cancel
+// Modifies `gts/_cache`
 exports.gts_virtual_cron = gts.gts_virtual_cron
 
 import * as items from './items'
@@ -59,6 +69,7 @@ export const move_deleter = items.move_deleter
 export const use_tmtr = items.use_tmtr
 
 const location = require('./location')
+// Modifies `location` doc
 exports.location_cron = location.location_cron
 exports.location_list = location.location_list
 
