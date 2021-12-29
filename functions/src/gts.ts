@@ -674,6 +674,12 @@ exports.gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async 
   }, {
     speciesId: P.Graveler,
     lookingForId: P.Machoke,
+  }, {
+    speciesId: P.Haunter,
+    lookingForId: P.Graveler,
+  }, {
+    speciesId: P.Kadabra,
+    lookingForId: P.Haunter,
   }]
   const trade = randomItem(potentialTrades)
   user.currentBadges.push(trade.speciesId)
