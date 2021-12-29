@@ -13,6 +13,7 @@ import { regions } from '../../shared/src/pokedex';
 import { Location } from '../../shared/src/locations-list';
 import { Requirements } from '../../shared/src/legendary-quests';
 import { BadgeId } from '../../shared/src/pokemon/types';
+import { getAllPokemon } from '../../shared/src/badge-inflate';
 
 const db = salamander(admin.firestore())
 require("firebase-functions/lib/logger/compat") // Log compat
@@ -98,11 +99,8 @@ export const settings = functions.https.onCall(async (data, context) => {
   const usersRef = db.collection('users').doc(userId);
   if (union !== undefined) {
     const doc = await usersRef.get<Users.Doc>()
-    const {currentBadges, hiddenItemsFound} = doc.data()
     await usersRef.update({
       'settings.union': union,
-      hiddenItemsFound,
-      currentBadges
     })
 
     return {
@@ -283,7 +281,7 @@ export function toRequirements(user: Users.Doc, location: Location): Requirement
   })()
   const questArgs: Requirements = {
     battleStadiumRecord: user.battleStadiumRecord,
-    currentBadges: user.currentBadges as BadgeId[],
+    currentBadges: getAllPokemon(user),
     hiddenItemsFound: user.hiddenItemsFound,
     id: '', // Don't need this
     items: user.items,
@@ -320,15 +318,15 @@ export const user_pokedex = functions.https.onCall(async (data, context) => {
   if (!userDoc.exists || !userDoc.data()) {
     throw new functions.https.HttpsError('invalid-argument', 'This user does not exist')
   }
-  const {currentBadges} = userDoc.data()
+  const pokeArr = getAllPokemon(userDoc.data())
 
-  if (currentBadges.length) {
-    currentBadges.forEach(badge => {
+  if (pokeArr.length) {
+    pokeArr.forEach(badge => {
       insertIntoSet(pokemonSet, badge)
     })
   }
 
-  console.log(`${userId} - CurrentBadges tracked`)
+  console.log(`${userId} - pokeArr tracked`)
 
   const releasedDoc = await db.collection('users').doc(userId)
     .collection('adventureLog')

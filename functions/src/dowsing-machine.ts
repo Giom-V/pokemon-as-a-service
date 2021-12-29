@@ -23,7 +23,7 @@ import * as Utils from './utils'
 import * as Sprite from '../../shared/src/sprites'
 import * as Pkmn from '../../shared/src/pokemon'
 import { SHINY_LIST } from '../../shared/src/shiny';
-import { Badge } from '../../shared/src/badge2';
+import { Badge } from '../../shared/src/badge3';
 import { ITEMS } from '../../shared/src/items-list'
 import { ItemId } from '../../shared/src/type-item'
 import * as P from '../../shared/src/type-pokemon'
@@ -35,6 +35,8 @@ import { salamander, SalamanderSnapshot, SalamanderTxn } from './salamander'
 import { DowsingHiddenItem, EggDoc, Users } from './db-types'
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { shinyRate } from './game-config'
+import {toRequirements} from './users'
+import { addPokemon } from './users.utils'
 
 const db = salamander(admin.firestore())
 
@@ -56,7 +58,7 @@ interface DowseEggDoc {
   egg: string
 }
 
-exports.dowse = functions.https.onCall(async (data, context) => {
+export const dowse = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const hiddenItem = data.hiddenId.replace('?', '')
   console.info(`Hidden Id ${hiddenItem} for ${userId}`)
@@ -163,7 +165,7 @@ const foundEgg = async (userId: string, data: DowseEggDoc, hiddenItem: string) =
     if (SHINY_LIST.includes(egg) && Math.random() < shinyRate('dowsing', hiddenItemsFound)) {
       // It is shiny!!
       const badge = new Badge(egg)
-      badge.shiny = true
+      badge.personality.shiny = true
       egg = badge.toString()
     }
   
@@ -207,27 +209,15 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
   }
 
   const transactionResult = await db.runTransaction(async (t) => {
-    const user = await t.get<Users.Doc>(userRef)
-    const {
-      currentBadges, hiddenItemsFound, items,
-      lastPokeball, location, battleStadiumRecord,
-      researchCompleted, raidRecord, berryGrown,
-      trainersTraded, gtsTraded, pokedex,
-      eggsLaid, moveTutors
-    } = user.data()
+    const userDoc = await t.get<Users.Doc>(userRef)
+    const user = userDoc.data()
+    const {hiddenItemsFound, items, location} = user
 
     if (hiddenItemsFound.includes(hiddenItem)) {
       throw new functions.https.HttpsError('already-exists', 
         'You return to the area. You spot the footprints where the Pokémon once was.');
     }
 
-    const userJoin = (() => {
-      if (lastPokeball['toMillis']) {
-        return lastPokeball['toMillis']()
-      }
-      console.info('lastPokeball not a timestamp', lastPokeball)
-      return lastPokeball
-    })()
     const locationDoc = await (async () => {
       if (location) {
         return await getLocation(location)
@@ -235,22 +225,7 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       return await getLocation('US-MTV')
     })() as Location
 
-    const questArgs: L.Requirements = {
-      userJoinedDate: userJoin,
-      location: locationDoc,
-      currentBadges,
-      items,
-      hiddenItemsFound,
-      battleStadiumRecord,
-      id: hiddenItem,
-      researchCompleted: researchCompleted!,
-      raidRecord,
-      berryGrown: berryGrown!,
-      totalTrades: (trainersTraded || 0) + (gtsTraded || 0),
-      pokedex: pokedex!,
-      eggsLaid,
-      moveTutors: moveTutors as number,
-    }
+    const questArgs = toRequirements(user, locationDoc)
 
     // Conditional capture
     const isLegendaryQuest = Q.LEGENDARY_ITEM_QUESTS.find(q => q.docId === hiddenItem)
@@ -275,17 +250,16 @@ const foundPokemon = async (userId: string, data: DowsePokemonDoc, hiddenItem: s
       if (cap) { return cap }
     }
 
-    if (SHINY_LIST.includes(pokemon) && Math.random() < shinyRate('dowsing', hiddenItemsFound)) {
+    const badge = Badge.fromLegacy(pokemon)
+    if (encounteredPokemon.shiny === 'WILD' && Math.random() < shinyRate('dowsing', hiddenItemsFound)) {
       // It is shiny!!
-      const badge = new Badge(pokemon)
-      badge.shiny = true
-      pokemon = badge.toString()
+      badge.personality.shiny = true
     }
-    currentBadges.push(pokemon)
+    addPokemon(user, badge)
     hiddenItemsFound.push(hiddenItem)
     // Perform DB transaction
     await t.update<Users.Doc>(userRef, {
-      currentBadges,
+      pokemon: user.pokemon,
       hiddenItemsFound,
       items
     })
@@ -443,22 +417,10 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
   // Check if the user has already gotten this Pokémon
   const userRef = db.collection('users').doc(userId)._raw
   return await db.runTransaction(async (t) => {
-    const user = await t.get<Users.Doc>(userRef)
-    const {
-      currentBadges, hiddenItemsFound, items,
-      lastPokeball, location, battleStadiumRecord,
-      researchCompleted, raidRecord, berryGrown,
-      trainersTraded, gtsTraded, pokedex,
-      eggsLaid, moveTutors,
-    } = user.data()
+    const userDoc = await t.get<Users.Doc>(userRef)
+    const user = userDoc.data()
+    const {location, hiddenItemsFound, items} = user
 
-    const userJoin = (() => {
-      if (lastPokeball['toMillis']) {
-        return lastPokeball['toMillis']()
-      }
-      console.info('lastPokeball not a timestamp', lastPokeball)
-      return lastPokeball
-    })()
     const locationDoc = await (async () => {
       if (location) {
         return await getLocation(location)
@@ -466,22 +428,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
       return await getLocation('US-MTV')
     })() as Location
 
-    const questArgs: L.Requirements = {
-      userJoinedDate: userJoin,
-      location: locationDoc,
-      currentBadges,
-      items,
-      hiddenItemsFound,
-      battleStadiumRecord,
-      id: hiddenItem,
-      researchCompleted: researchCompleted!,
-      raidRecord,
-      berryGrown: berryGrown!,
-      totalTrades: (trainersTraded || 0) + (gtsTraded || 0),
-      pokedex: pokedex!,
-      eggsLaid,
-      moveTutors: moveTutors as number
-    }
+    const questArgs = toRequirements(user, locationDoc)
 
     // Conditional capture
     const isQuest = Q.KEY_ITEM_QUESTS.find(q => q.docId === hiddenItem)
@@ -506,7 +453,7 @@ const foundHiddenItem = async (userId: string, hiddenItem: string) => {
         // Also add magnet train pass
         hiddenItemsFound.push(MAGNETTRAIN_PASS)
       } else if (haircutBrosArray().includes(hiddenItem)) {
-        return await runHaircutShop(t, user, hiddenItem)
+        return await runHaircutShop(t, userDoc, hiddenItem)
       } else if (radioQuizHiddenIds().includes(hiddenItem)) {
         return await runRadioQuiz(hiddenItem, items)
       }
@@ -635,7 +582,7 @@ interface QuestDonateParams {
   anonymous?: boolean
 }
 
-exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, context) => {
+export const quest_donate = functions.https.onCall(async (data: QuestDonateParams, context) => {
   const userId = context.auth!.uid
   const {donations, anonymous} = data
   if (!Number.isInteger(donations) || donations <= 0) {
@@ -693,12 +640,4 @@ exports.quest_donate = functions.https.onCall(async (data: QuestDonateParams, co
   })
 
   return res
-})
-
-exports.trainer_list = functions.https.onRequest(async (request, response) => {
-  Utils.middleware(response)
-  // const querySnapshot = await db.collection('users').get()
-  // const usersRegistered = querySnapshot.docs.filter(doc => doc.id.indexOf('npc') === -1)
-
-  response.status(200).send('Blocked')
 })
