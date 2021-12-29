@@ -87,6 +87,10 @@ class MyPokemon extends PolymerElement {
           features.
         </p>
         <p>
+          Please wait ~30s after each operation just to ensure data consistency.
+          This problem is undergoing investigation.
+        </p>
+        <p>
           Enter bank operations below in an array of arrays format:<br>
           <code>
             [<br>
