@@ -410,6 +410,9 @@ export class Badge {
   }
 
   toLegacyString() {
+    if (this.personality === undefined) {
+      console.error('Error for B3.toLegacyString', this)
+    }
     const {form, gender, shiny, variant} = this.personality
     const string = `potw-${this.id.toString().padStart(3, '0')}`
       + (form ? `-${form}` : '')

@@ -1,9 +1,10 @@
-import { Badge, MATCH_EXACT } from '../../shared/src/badge2'
+import { Badge, MATCH_EXACT } from '../../shared/src/badge3'
 import * as P from '../../shared/src/type-pokemon'
 import { Users } from "./db-types"
 import { ItemId } from '../../shared/src/type-item'
-import { hasItem, awardItem } from "./users.utils"
+import { hasItem, awardItem, hasPokemon, removePokemon, addPokemon } from "./users.utils"
 import { BadgeId } from '../../shared/src/pokemon/types';
+import { getAllPokemon } from '../../shared/src/badge-inflate'
 
 export type ItemBasedFunction = (item?: ItemId) => string
 
@@ -222,8 +223,8 @@ export const tradeEvolution = (pkmn: BadgeId, item: ItemId = 'oran', other: Badg
 }
 
 export const trainerVerify = (user: Users.Doc, species: BadgeId, item?: ItemId) => {
-  const {currentBadges} = user
-  if (!Badge.match(species, currentBadges, MATCH_EXACT).match) {
+  const pokemon = getAllPokemon(user)
+  if (!Badge.match(species, pokemon, MATCH_EXACT).match) {
     throw new Error(`Trainer does not have exact Pokémon ${species}`)
   }
   if (item !== undefined && item !== null) {
@@ -248,16 +249,15 @@ export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: s
   let html = ''
   let itemEntry: any = undefined
 
-  const index = origin.currentBadges.indexOf(badge)
-  if (index <= -1) {
+  if (!hasPokemon(origin, badge)) {
     throw new Error(`Origin does not have Pokémon ${badge}: -1`)
   }
-  const [badgeId] = origin.currentBadges.splice(index, 1)
+  const swapBadge = Badge.fromLegacy(badge)
+  removePokemon(origin, swapBadge)
   const tradeEffects = tradeEvolution(badge, item ? item : undefined, otherBadge!)
   if (tradeEffects) {
-    const swapBadge = new Badge(badgeId)
     swapBadge.id = tradeEffects.badgeId
-    destination.currentBadges.push(swapBadge.toString())
+    addPokemon(destination, swapBadge)
     html += `Instead of receiving ${tradeEffects.name1}, a ${tradeEffects.name2} arrived.<br>`
 
     itemEntry = {
@@ -271,7 +271,7 @@ export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: s
       origin.items[item!]!--
     }
   } else {
-    destination.currentBadges.push(badgeId)
+    addPokemon(destination, swapBadge)
   }
 
   if (item !== undefined && item !== null) {

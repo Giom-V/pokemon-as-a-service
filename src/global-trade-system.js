@@ -31,6 +31,7 @@ import { ITEMS } from './shared/items-list'
 import {CelSpec, TextFormatter} from 'cel-spec-js'
 import { Badge, MATCH_GTS, Pokemon } from './shared/badge2';
 import { pokemonForms } from './shared/pokemon/types';
+import { getAllPokemon } from './shared/badge-inflate';
 
 class GlobalTradeSystem extends PolymerElement {
   static get template() {
@@ -426,7 +427,7 @@ class GlobalTradeSystem extends PolymerElement {
   }
 
   updatePokemon(data) {
-    this.currentBadges = data.currentBadges;
+    this.currentBadges = getAllPokemon(data);
     this.items = data.items;
 
     if (data.settings && data.settings.pokeindex) {
@@ -550,7 +551,7 @@ class GlobalTradeSystem extends PolymerElement {
       return
     }
 
-    this.currentBadges = this.userData.currentBadges
+    this.currentBadges = getAllPokemon(this.userData)
     this.$.bag.update(this.userData)
 
     if (this.userData.settings && this.userData.settings.pokeindex) {

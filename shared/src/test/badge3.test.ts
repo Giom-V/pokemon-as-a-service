@@ -153,6 +153,12 @@ test('fromLegacy', t => {
   // t.true(sandyMothim.personality.shiny)
   // FIXME: Darmanitan has issues with a default form and extra form
   // Will this break those parsers?
+  const darmanNoFormId = 'potw-555'
+  const darmanNoForm = Badge.fromLegacy(darmanNoFormId)
+  t.falsy(darmanNoForm.personality.form)
+  const darmanOrdId = 'potw-555-ordinary'
+  const darmanOrd = Badge.fromLegacy(darmanOrdId)
+  t.truthy(darmanOrd.personality.form)
 
   const fanRotomLegacy = 'potw-479-fan-shiny'
   const fanRotom = Badge.fromLegacy(fanRotomLegacy)

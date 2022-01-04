@@ -1,7 +1,10 @@
-const badge = 'potw-176'
+const species = 177
 
 ///
 const admin = require('firebase-admin');
+const Badge = require('./functions/lib/shared/src/badge3')
+const badge = Badge.Pokemon(species, {})
+const bstr = Badge.Badge.fromLegacy(badge).toLegacyString()
 
 admin.initializeApp({
   credential: admin.credential.cert(require('./service-key.json'))
@@ -13,7 +16,7 @@ db.settings(settings);
 
 (async () => {
   const ref = await db.collection('hiddenItems').add({
-    encounter: badge,
+    encounter: bstr,
     mystery: true
   })
   const hiddenItemId = ref.id
@@ -28,18 +31,26 @@ db.settings(settings);
       return;
     }
     // doc.data() is never undefined for query doc snapshots
-    const {ldap, currentBadges, settings, hiddenItemsFound} = doc.data();
-
+    const {ldap, settings, hiddenItemsFound} = doc.data();
+    let {pokemon} = doc.data()
     if (settings && settings.union) {
-      currentBadges.push(badge);
+      if (pokemon && pokemon[bstr]) {
+        pokemon[bstr]++
+      } else if (pokemon) {
+        pokemon[bstr] = 1
+      } else {
+        pokemon = {
+          [bstr]: 1
+        }
+      }
       hiddenItemsFound.push(hiddenItemId);
       await db.collection('users').doc(doc.id).update({
-        currentBadges,
+        pokemon,
         hiddenItemsFound
       })
       console.log(`Updated ${ldap}`)
     }
   }
 
-  console.log('OK')
+  console.log(`OK have done Pokemon ${species} as ${bstr}`)
 })()

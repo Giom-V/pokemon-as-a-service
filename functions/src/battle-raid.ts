@@ -5,7 +5,7 @@ import spacetime from 'spacetime'
 import { randomItem } from './utils'
 import {BadgeId, PokemonDoc} from '../../shared/src/pokemon/types'
 import * as Pkmn from '../../shared/src/pokemon'
-import {Badge} from '../../shared/src/badge2'
+import {Badge} from '../../shared/src/badge3'
 import { DbRaid, Notification, Users } from './db-types';
 import { Location } from '../../shared/src/locations-list'
 import {
@@ -20,7 +20,7 @@ import { RuntimeOptions } from 'firebase-functions';
 import { CREATED, COMPLETED, IN_PROGRESS, EXPIRED, EXPIRY_TIME, violatesRoomSize, raidBattleSettings, getPityCount, raidSelectPreconditionCheck } from './battle-raid.utils';
 import { getLocation } from './location';
 import { RaidBoss, bossPrizes, BOOSTED_SHINY, getAvailableBosses } from '../../shared/src/raid-bosses';
-import { hasItem, awardItem, calculateNetWorth } from './users.utils';
+import { hasItem, awardItem, calculateNetWorth, addPokemon } from './users.utils';
 import { ItemId } from '../../shared/src/type-item';
 import { timeOfDay } from './location.utils';
 import { StatusMap } from './battle/status';
@@ -47,10 +47,10 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
   const badge = new Badge(simpleBoss.species)
   if (Pkmn.get(simpleBoss.species)!.gender) {
     // Give them a random gender if possible
-    badge.gender = randomItem(Pkmn.get(simpleBoss.species)!.gender!)
+    badge.personality.gender = randomItem(Pkmn.get(simpleBoss.species)!.gender!)
   }
   return {
-    species: badge.toString()
+    species: badge.toLegacyString()
   }
 }
 
@@ -912,8 +912,8 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
   // Determine shinyness for raid boss
   if ((Math.random() / raid.rating) < checkShiny(raid)) {
     const badge = new Badge(raid.boss)
-    badge.shiny = true
-    raid.boss = badge.toString()
+    badge.personality.shiny = true
+    raid.boss = badge.toLegacyString()
   }
 
   const prizesMap = {}
@@ -1017,7 +1017,7 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
     const userRef = await transaction.get(db.collection('users').doc(userId))
     if (!userRef.exists) return Promise.resolve()
     const user = userRef.data() as Users.Doc
-    const {currentBadges, items} = user
+    const {items} = user
     let {raidRecord} = user
     // Get prizes
     prizesToAllocate.forEach(prize => {
@@ -1031,14 +1031,14 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
     }
     console.log('Player', userId, 'claims', prizesToAllocate, raidId)
     // Player then captures the Pokémon
-    currentBadges.push(boss as BadgeId)
+    addPokemon(user, Badge.fromLegacy(boss as BadgeId))
     let {raidActive} = user
     if (!raidActive) {
       raidActive = {}
     } else {
       delete raidActive[raidId]
     }
-    await transaction.update(userRef.ref, { currentBadges, items, raidRecord, raidActive })
+    await transaction.update(userRef.ref, { pokemon: user.pokemon, items, raidRecord, raidActive })
     // Mark that the prize has been given to prevent duplicate awards
     if (claimUsers) {
       const updatedClaimUsers = claimUsers.filter(id => id !== userId)

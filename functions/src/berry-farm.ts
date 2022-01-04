@@ -240,7 +240,7 @@ export const berry_harvest = functions.https.onCall(async (data: BerryHarvestPar
     // TODO AdventureLog update
 
     return {
-      badge: badge ? badge.toString() : undefined,
+      badge: badge ? badge.toLegacyString() : undefined,
       berryYield,
       berry,
       weed,

@@ -494,6 +494,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       console.log(`${tradeId} - Updating merchant badges with ${speciesId}`)
       await transaction.update(merchantRef, {
         currentBadges: merchant.currentBadges,
+        pokemon: merchant.pokemon,
         items: merchant.items,
         gtsTraded: FieldValue.increment(1),
       })
@@ -502,6 +503,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       console.log(`${tradeId} - Updating seller badges with ${lookingForId}`)
       await transaction.update(sellerRef, {
         currentBadges: seller.currentBadges,
+        pokemon: seller.pokemon,
         items: seller.items,
         gtsTraded: FieldValue.increment(1),
       })

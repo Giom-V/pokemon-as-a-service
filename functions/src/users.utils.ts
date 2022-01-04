@@ -27,15 +27,46 @@ export const hasItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
  * it will check against every single Pokemon without replacement.
  */
 export const hasPokemon = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
+  // Normalize to array
   const pkmn = Array.isArray(fnPkmn) ? fnPkmn : [fnPkmn]
-  const badges = getAllPokemon(user)
-  let res = true
-  pkmn.forEach(p => {
-    const i = badges.indexOf(p)
-    if (i === -1) res = false
-    badges.splice(i, 1) // Remove from array
-  })
-  return res
+  const b3pkmn = pkmn.map(x => Badge.fromLegacy(x).toString())
+  // Try mapping first
+  let hasPkmn = false
+  if (user.pokemon !== undefined) {
+    hasPkmn = true
+    const pmap = {...user.pokemon}
+    for (const p of pkmn) {
+      if (pmap[p] !== undefined && pmap[p]! > 0) {
+        pmap[p]!--
+      } else {
+        hasPkmn = false
+      }
+    }
+  }
+  // Try the map but now assume the older badge format :|
+  if (!hasPkmn && user.pokemon !== undefined) {
+    hasPkmn = true
+    const pmap = {...user.pokemon}
+    for (const p of b3pkmn) {
+      if (pmap[p] !== undefined && pmap[p] > 0) {
+        pmap[p]--
+      } else {
+        hasPkmn = false
+      }
+    }
+  }
+  if (!hasPkmn) {
+    hasPkmn = true // Be optimistic
+    // Check the array next
+    const parr = [...user.currentBadges]
+    for (const p of pkmn) {
+      const i = parr.indexOf(p)
+      // return
+      if (i === -1) hasPkmn = false
+      parr.splice(i, 1) // Remove from array
+    }
+  }
+  return hasPkmn
 }
 
 /**
@@ -43,14 +74,9 @@ export const hasPokemon = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
  * it will check against every single Pokemon without replacement. Throws.
  */
 export const hasPokemonOrThrows = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
-  const pkmn = Array.isArray(fnPkmn) ? fnPkmn : [fnPkmn]
-  const badges = getAllPokemon(user)
-  pkmn.forEach(p => {
-    const i = badges.indexOf(p)
-    if (i === -1) throw new Error(`User does not have ${p}.`)
-    badges.splice(i, 1) // Remove from array
-  })
-  return true
+  if (!hasPokemon(user, fnPkmn)) {
+    throw new Error(`User does not have ${fnPkmn}.`)
+  }
 }
 
 export const awardItem = (user: Users.Doc, item: ItemId, count: number = 1) => {

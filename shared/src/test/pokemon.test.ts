@@ -14,6 +14,9 @@ test('Get default Pokémon if form', t => {
   const spindaA = Pkmn.get('potw-327-a')!
   t.is(spindaA.hp, 60)
 
+  const darmanNonZen = Pkmn.get('potw-555-ordinary')
+  t.is(darmanNonZen.attack, 140)
+
   // Test inverse
   const castformSun = Pkmn.get(P.Castform_Sunny)!
   t.is(castformSun.type1, 'Fire')

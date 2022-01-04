@@ -266,11 +266,12 @@ export const move_deleter = functions.https.onCall(async (data: MoveDeleterReque
         `You cannot remove moves from Pokemon ${species}.`)
     }
 
-    removePokemon(user, Badge.fromLegacy(species))
+    removePokemon(user, badge)
     badge.personality.variant = undefined // Null-ify var
     addPokemon(user, badge)
 
     t.update<Users.Doc>(userDoc.ref, {
+      currentBadges: user.currentBadges,
       pokemon: user.pokemon,
     })
 

@@ -17,6 +17,7 @@ import { SHINY_KANTO, SHINY_JOHTO, SHINY_HOENN, SHINY_SINNOH, SHINY_UNOVA, SHINY
 import * as Pkmn from './shared/pokemon';
 import {regions} from './shared/pokedex'
 import { MATCH_REQS } from './shared/badge2.js';
+import { getAllPokemon } from './shared/badge-inflate.js';
 
 const DEX_LISTS = ['standard', 'unown', 'variants']
 const DEX_LISTING = {
@@ -266,7 +267,7 @@ class MyPokedex extends PolymerElement {
   }
 
   updatePokemon(data) {
-    this.currentBadges = data.currentBadges
+    this.currentBadges = getAllPokemon(data)
     if (Badge.match('potw-201', this.currentBadges, MATCH_REQS).match) {
       this.$['dex-view-unown'].style.display = 'initial'
     }
