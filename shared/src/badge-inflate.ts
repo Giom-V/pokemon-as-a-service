@@ -18,8 +18,11 @@ export function inflate(pkmn?: TPokemon): BadgeId[] | undefined {
   if (!pkmn) return undefined
   const currentBadges: BadgeId[] = []
   for (const [badgeId, count] of Object.entries(pkmn)) {
-    for (let i = 0; i < count; i++) {
-      currentBadges.push(badgeId as BadgeId)
+    // Fix to '2' because that's the max you'd need
+    // at any given time (daycare).
+    // If we let this go to its full value of `count`
+    for (let i = 0; i < Math.min(count, 2); i++) {
+      currentBadges.push(badgeId as BadgeId)  
     }
   }
   return currentBadges
