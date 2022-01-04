@@ -3273,6 +3273,7 @@ export const unovaBuilder = {
   'potw-646': ensurePkmnBuilder({
     species: 'Kyurem', type1: 'Dragon', type2: 'Ice',
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'SYNCABLE', release: 'ultraball',
+    syncableForms: ['ordinary', 'white', 'black'],
     pokedex: `It generates a powerful, freezing energy inside itself, but its body became frozen when the energy leaked out.`,
     hp: 125, attack: 130, defense: 90, spAttack: 130, spDefense: 90, speed: 95,
     move: ['Dragon Pulse', 'Glaciate'],
