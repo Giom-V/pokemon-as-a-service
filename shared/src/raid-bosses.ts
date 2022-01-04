@@ -171,85 +171,73 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Pokemon(P.Snivy, {var: 1}),
+    species: Pokemon(P.Snivy, {var: 2}),
   }, {
-    species: Pokemon(P.Tepig, {var: 1})
+    species: Pokemon(P.Tepig, {var: 2})
   }, {
-    species: Pokemon(P.Oshawott, {var: 1})
+    species: Pokemon(P.Oshawott, {var: 2})
   }, {
-    species: Pokemon(P.Larvitar, {var: 2})
+    species: Pokemon(P.Cubchoo, {var: 2})
   }, {
-    species: Pokemon(P.Hoppip, {var: 1})
+    species: Pokemon(P.Teddiursa, {var: 2})
   }, {
-    species: Pokemon(P.Tirtouga, {var: 2})
+    species: Pokemon(P.Tirtouga, {var: 3})
   }, {
-    species: Pokemon(P.Archen, {var: 2})
+    species: Pokemon(P.Archen, {var: 3})
   }],
   /* 2-Star */
   [{
-    species: Pokemon(P.Servine, {var: 1})
+    species: Pokemon(P.Servine, {var: 2})
   }, {
-    species: Pokemon(P.Pignite, {var: 1})
+    species: Pokemon(P.Pignite, {var: 2})
   }, {
-    species: Pokemon(P.Dewott, {var: 1})
+    species: Pokemon(P.Dewott, {var: 2})
   }, {
-    species: Pokemon(P.Tirtouga, {var: 2})
+    species: Pokemon(P.Tirtouga, {var: 3})
   }, {
-    species: Pokemon(P.Archen, {var: 2})
+    species: Pokemon(P.Archen, {var: 3})
   }, {
-    species: Pokemon(P.Spinda, {var: 2, form: 'c'})
+    species: Pokemon(P.Spinda, {var: 2, form: 'd'})
   }, {
-    species: Pokemon(P.Pupitar, {var: 2})
+    species: Pokemon(P.Beartic, {var: 2})
   }, {
-    species: Pokemon(P.Skiploom, {var: 1})
+    species: Pokemon(P.Ursaring, {var: 2})
   }],
   /* 3-Star */
   [{
-    species: Pokemon(P.Serperior, {var: 1})
+    species: Pokemon(P.Serperior, {var: 2})
   }, {
-    species: Pokemon(P.Emboar, {var: 1})
+    species: Pokemon(P.Emboar, {var: 2})
   }, {
-    species: Pokemon(P.Samurott, {var: 1})
+    species: Pokemon(P.Samurott, {var: 2})
   }, {
-    species: Pokemon(P.Carracosta, {var: 2})
+    species: Pokemon(P.Carracosta, {var: 3})
   }, {
-    species: Pokemon(P.Archeops, {var: 2})
+    species: Pokemon(P.Archeops, {var: 3})
   }, {
-    species: Pokemon(P.Spinda, {var: 2, form: 'c'})
+    species: Pokemon(P.Spinda, {var: 2, form: 'd'})
   }, {
-    species: Pokemon(P.Jumpluff, {var: 1})
+    species: Pokemon(P.Beartic, {var: 2})
   }, {
-    species: Pokemon(P.Pupitar, {var: 2})
+    species: Pokemon(P.Ursaring, {var: 2})
   }],
   /* 4-Star */
   [{
-    species: Pokemon(P.Delibird, {var: 1}),
+    species: Pokemon(P.Vanilluxe, {var: 3}),
   }, {
-    species: Pokemon(P.Cryogonal, {var: 3})
+    species: Pokemon(P.Klinklang, {var: 2})
   }, {
-    species: Pokemon(P.Porygon2, {var: 1})
+    species: Pokemon(P.Chandelure, {var: 3})
   }, {
-    species: Pokemon(P.Houndoom, {var: 1})
+    species: Pokemon(P.Eelektross, {var: 3})
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Kyurem, {var: 1}),
-    condition: {
-      hints: [{
-        completed: L.requirePokemon(P.Kyurem),
-        msg: 'Complete the Kyurem quest first.',
-      }]
-    },
+    species: Pokemon(P.Volcarona, {var: 3}),
   }, {
-    species: Pokemon(P.Deoxys, {form: 'attack', var: 1})
+    species: Pokemon(P.Hydreigon, {var: 2}),
   }, {
-    species: Pokemon(P.Deoxys, {form: 'speed', var: 2}),
-  }, {
-    species: Pokemon(P.Deoxys, {var: 2}),
-  }, {
-    species: Pokemon(P.Tyranitar, {var: 2}),
-  }, {
-    species: Pokemon(P.Articuno, {var: 1}),
+    species: Pokemon(P.Haxorus, {var: 2}),
   }],
   /* 6-Star */
   [{
@@ -292,18 +280,18 @@ export const standardBosses: RaidBoss[][] = [
 export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating: number]: RaidBoss[]}} = {
   'Day': {
     1: [{
-      species: Pokemon(P.Woobat, {var: 3})
+      species: Pokemon(P.Spearow, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Swoobat, {var: 3})
+      species: Pokemon(P.Fearow, {var: 2})
     }]
   },
   'Night': {
     1: [{
-      species: Pokemon(P.Zubat, {var: 3})
+      species: Pokemon(P.Murkrow, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Golbat, {var: 3})
+      species: Pokemon(P.Honchkrow, {var: 2})
     }]
   }
 }

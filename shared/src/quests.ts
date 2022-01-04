@@ -597,13 +597,13 @@ export const POKEDEX_QUESTS: Quest[] = [...CATCH_QUESTS, {
 
 export const GLOBAL_QUEST_DATE: () => boolean = (() => {
   const legendaryDate = new Date()
-  return legendaryDate.getUTCMonth() === 11 && // December (11)
-    legendaryDate.getUTCDate() === 1 // December 1st
+  return legendaryDate.getUTCMonth() === 0 && // January (0)
+    legendaryDate.getUTCDate() === 5 // January 5th
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  // docId: 'available',
-  docId: 'unavailable',
+  docId: 'available',
+  // docId: 'unavailable',
   dbKey: 'shinyJirachi',
   badge: 'potw-385-shiny',
   boss: Pokemon(P.Jirachi, {shiny: true, var: 1}),

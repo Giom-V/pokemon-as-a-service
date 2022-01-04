@@ -39,6 +39,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Aqua Tail', 'Coil'],
+      ['Mega Drain', 'Wring Out', 'Leech Seed'],
     ],
   }),
   'potw-496': ensurePkmnBuilder({
@@ -60,6 +61,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Aqua Tail', 'Coil'],
+      ['Giga Drain', 'Wring Out', 'Leech Seed'],
     ],
   }),
   'potw-497': ensurePkmnBuilder({
@@ -80,6 +82,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Aqua Tail', 'Coil'],
+      ['Giga Drain', 'Dragon Pulse', 'Leech Seed'],
     ],
   }),
   'potw-498': ensurePkmnBuilder({
@@ -99,6 +102,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Wild Charge', 'Work Up'],
+      ['Smog', 'Yawn'],
     ],
   }),
   'potw-499': ensurePkmnBuilder({
@@ -119,6 +123,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Wild Charge', 'Work Up'],
+      ['Poison Jab', 'Yawn'],
     ],
   }),
   'potw-500': ensurePkmnBuilder({
@@ -139,6 +144,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Wild Charge', 'Work Up'],
+      ['Poison Jab', 'Yawn'],
     ],
   }),
   'potw-501': ensurePkmnBuilder({
@@ -158,6 +164,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Icy Wind', 'Focus Energy'],
+      ['X-Scissor', 'Swords Dance'],
     ],
   }),
   'potw-502': ensurePkmnBuilder({
@@ -177,6 +184,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Ice Beam', 'Focus Energy'],
+      ['X-Scissor', 'Swords Dance'],
     ],
   }),
   'potw-503': ensurePkmnBuilder({
@@ -196,6 +204,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Blizzard', 'Focus Energy'],
+      ['Megahorn', 'Swords Dance'],
     ],
   }),
   'potw-504': ensurePkmnBuilder({
@@ -1289,7 +1298,7 @@ export const unovaBuilder = {
     ],
   }),
   'potw-555': ensurePkmnBuilder({
-    species: 'Darmanitan', type1: 'Fire', /*syncableForms: ['zen'],*/
+    species: 'Darmanitan', type1: 'Fire', syncableForms: ['ordinary', 'zen'],
     tiers: ['Traditional', 'Plasma Cup'], shiny: 'WILD',
     eggBase: 'potw-554', eggGroup: ['Field'],
     pokedex: `Its internal fire burns at 2,500é F, making enough power that it can destroy a dump truck with one punch.`,
@@ -1525,6 +1534,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Body Slam', 'Shell Smash'],
       ['Icy Wind', 'Iron Defense'],
+      ['Zen Headbutt', 'Rain Dance'],
     ],
   }),
   'potw-565': ensurePkmnBuilder({
@@ -1546,6 +1556,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Body Slam', 'Shell Smash'],
       ['Ice Beam', 'Iron Defense'],
+      ['Zen Headbutt', 'Rain Dance'],
     ],
   }),
   'potw-566': ensurePkmnBuilder({
@@ -1568,6 +1579,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Dragon Claw', 'Scary Face'],
       ['Smack Down', 'Bulldoze', 'Quick Guard'],
+      ['Zen Headbutt', 'Switcheroo'],
     ],
   }),
   'potw-567': ensurePkmnBuilder({
@@ -1590,6 +1602,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Dragon Claw', 'Scary Face'],
       ['Head Smash', 'Earthquake', 'Quick Guard'],
+      ['Zen Headbutt', 'Switcheroo'],
     ],
   }),
   'potw-568': ensurePkmnBuilder({
@@ -1914,6 +1927,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Mirror Shot', 'Acid Armor'],
       ['Powder Snow', 'Mirror Coat', 'Hail'],
+      ['Signal Beam', 'Acid Armor'],
     ],
   }),
   'potw-583': ensurePkmnBuilder({
@@ -1934,6 +1948,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Mirror Shot', 'Acid Armor'],
       ['Mirror Coat', 'Hail'],
+      ['Signal Beam', 'Acid Armor'],
     ],
   }),
   'potw-584': ensurePkmnBuilder({
@@ -1953,6 +1968,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Flash Cannon', 'Hail'],
       ['Mirror Coat', 'Hail'],
+      ['Signal Beam', 'Acid Armor'],
     ],
   }),
   'potw-585': ensurePkmnBuilder({
@@ -2250,6 +2266,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Charge Beam', 'Shift Gear'],
+      ['Mirror Shot', 'Uproar', 'Metal Sound'],
     ],
   }),
   'potw-600': ensurePkmnBuilder({
@@ -2269,6 +2286,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Charge Beam', 'Shift Gear'],
+      ['Mirror Shot', 'Uproar', 'Metal Sound'],
     ],
   }),
   'potw-601': ensurePkmnBuilder({
@@ -2287,6 +2305,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Zap Cannon', 'Shift Gear'],
+      ['Mirror Shot', 'Charge Beam', 'Metal Sound'],
     ],
   }),
   'potw-602': ensurePkmnBuilder({
@@ -2301,8 +2320,9 @@ export const unovaBuilder = {
       'Charge Beam', 'Spark', 'Thunder Wave', 
     ],
     novelMoves: [[],
-      ['Spark', 'Magnet Rise'],
-      ['Spark', 'Thunder Wave'],
+      ['Spark'],
+      ['Thunder Wave'],
+      ['Magnet Rise'],
     ],
   }),
   'potw-603': ensurePkmnBuilder({
@@ -2323,6 +2343,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Dragon Pulse', 'Magnet Rise'],
       ['Crunch', 'Thunder Wave'],
+      ['Outrage', 'Charge'],
     ],
   }),
   'potw-604': ensurePkmnBuilder({
@@ -2343,7 +2364,8 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Giga Drain', 'Dragon Pulse', 'Magnet Rise'],
-      ['Aqua Tail', 'Acid Spray', 'Ion Deluge']
+      ['Aqua Tail', 'Acid Spray', 'Ion Deluge'],
+      ['Outrage', 'Drain Punch', 'Charge'],
     ],
   }),
   'potw-605': ensurePkmnBuilder({
@@ -2410,6 +2432,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Shock Wave', 'Confuse Ray'],
       ['Clear Smog', 'Will-O-Wisp'],
+      ['Heat Wave', 'Psychic', 'Haze'],
     ],
   }),
   'potw-608': ensurePkmnBuilder({
@@ -2431,6 +2454,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Flame Burst', 'Shock Wave', 'Confuse Ray'],
       ['Clear Smog', 'Will-O-Wisp'],
+      ['Heat Wave', 'Psychic', 'Haze'],
     ],
   }),
   'potw-609': ensurePkmnBuilder({
@@ -2452,6 +2476,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Flame Burst', 'Shock Wave', 'Confuse Ray'],
       ['Clear Smog', 'Will-O-Wisp'],
+      ['Heat Wave', 'Psychic', 'Telekinesis'],
     ],
   }),
   'potw-610': ensurePkmnBuilder({
@@ -2472,6 +2497,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Dragon Claw', 'Slash', 'Swords Dance'],
+      ['Razor Wind', 'Poison Jab', 'Scary Face'],
     ],
   }),
   'potw-611': ensurePkmnBuilder({
@@ -2492,6 +2518,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Dragon Claw', 'Slash', 'Swords Dance'],
+      ['Razor Wind', 'Poison Jab', 'Scary Face'],
     ],
   }),
   'potw-612': ensurePkmnBuilder({
@@ -2512,6 +2539,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Rock Slide', 'Iron Tail', 'Swords Dance'],
+      ['Razor Wind', 'Poison Jab', 'Scary Face'],
     ],
   }),
   'potw-613': ensurePkmnBuilder({
@@ -2532,6 +2560,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Superpower', 'Hail'],
+      ['Slam', 'Hone Claws'],
     ],
   }),
   'potw-614': ensurePkmnBuilder({
@@ -2553,6 +2582,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Superpower', 'Hail'],
+      ['Night Slash', 'Thrash', 'Hone Claws'],
     ],
   }),
   'potw-615': ensurePkmnBuilder({
@@ -2934,6 +2964,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Body Slam', 'Work Up'],
+      ['Headbutt', 'Detect'],
     ],
   }),
   'potw-634': ensurePkmnBuilder({
@@ -2953,6 +2984,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Body Slam', 'Work Up'],
+      ['Fire Fang', 'Detect'],
     ],
   }),
   'potw-635': ensurePkmnBuilder({
@@ -2975,6 +3007,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Crunch', 'Hyper Voice', 'Work Up'],
+      ['Head Smash', 'Detect'],
     ],
   }),
   'potw-636': ensurePkmnBuilder({
@@ -2994,6 +3027,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Double-Edge', 'String Shot'],
       ['Struggle Bug', 'Take Down', 'Will-O-Wisp'],
+      ['Heat Wave', 'Thrash', 'Amnesia'],
     ],
   }),
   'potw-637': ensurePkmnBuilder({
@@ -3014,6 +3048,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Hurricane', 'Quiver Dance'],
       ['Psychic', 'Defog'],
+      ['Heat Wave', 'Giga Drain', 'Light Screen'],
     ],
   }),
   'potw-638': ensurePkmnBuilder({
