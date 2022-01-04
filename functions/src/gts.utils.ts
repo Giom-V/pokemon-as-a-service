@@ -184,27 +184,27 @@ export const tradeEvolutionsMap: TradeEvolutionMap = {
     name1: 'Shelmet',
     name2: 'Accelgor',
     consumesItem: false,
-    valid: (_, other) => new Badge(other).toSimple() === P.Karrablast
+    valid: (_, other) => Badge.fromLegacy(other).toSimple() === P.Karrablast
   },
   [P.Karrablast]: {
     badge: P.Escavalier,
     name1: 'Karrablast',
     name2: 'Escavalier',
     consumesItem: false,
-    valid: (_, other) => new Badge(other).toSimple() === P.Shelmet
+    valid: (_, other) => Badge.fromLegacy(other).toSimple() === P.Shelmet
   },
 }
 
 // Abstract away trade evolution management
 export const tradeEvolution = (pkmn: BadgeId, item: ItemId = 'oran', other: BadgeId) => {
-  const badge = new Badge(pkmn).toSimple()
+  const badge = Badge.fromLegacy(pkmn).toSimple()
   const details = tradeEvolutionsMap[badge]
   if (details && details.valid(item, other)) {
     const badge = (() => {
       if (typeof details.badge === 'string') {
-        return new Badge(details.badge)
+        return Badge.fromLegacy(details.badge)
       }
-      return new Badge(details.badge(item))
+      return Badge.fromLegacy(details.badge(item))
     })()
     const name2 = (() => {
       if (typeof details.name2 === 'string') {
@@ -224,7 +224,9 @@ export const tradeEvolution = (pkmn: BadgeId, item: ItemId = 'oran', other: Badg
 
 export const trainerVerify = (user: Users.Doc, species: BadgeId, item?: ItemId) => {
   const pokemon = getAllPokemon(user)
-  if (!Badge.match(species, pokemon, MATCH_EXACT).match) {
+  const b3Pokemon = pokemon.map(p => Badge.fromLegacy(p).toString())
+  const searchBadge = Badge.fromLegacy(species).toString()
+  if (!Badge.match(searchBadge, b3Pokemon, MATCH_EXACT).match) {
     throw new Error(`Trainer does not have exact Pokémon ${species}`)
   }
   if (item !== undefined && item !== null) {

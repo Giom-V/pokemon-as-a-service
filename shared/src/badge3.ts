@@ -331,6 +331,17 @@ export class Badge {
 
   constructor(badgeString?: string) {
     if (typeof badgeString !== 'string') return
+    if (badgeString === 'potw-000') {
+      // I think I messed up Togetic
+      this.id = 176
+      this.personality = {
+        affectionate: false,
+        gender: '',
+        location: 'US-MTV',
+        pokeball: 'pokeball',
+        shiny: false,
+      }
+    }
     const [id, personality, tags] = badgeString.split('#')
     this.id = toBase10(id)
     if (personality) {

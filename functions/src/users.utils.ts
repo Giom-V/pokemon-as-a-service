@@ -29,7 +29,6 @@ export const hasItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
 export const hasPokemon = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
   // Normalize to array
   const pkmn = Array.isArray(fnPkmn) ? fnPkmn : [fnPkmn]
-  const b3pkmn = pkmn.map(x => Badge.fromLegacy(x).toString())
   // Try mapping first
   let hasPkmn = false
   if (user.pokemon !== undefined) {
@@ -46,8 +45,11 @@ export const hasPokemon = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
   // Try the map but now assume the older badge format :|
   if (!hasPkmn && user.pokemon !== undefined) {
     hasPkmn = true
-    const pmap = {...user.pokemon}
-    for (const p of b3pkmn) {
+    const pmap = Object.fromEntries(
+      Object.entries({...user.pokemon})
+        .map(([key, value]) => [new Badge(key).toLegacyString(), value])
+    )
+    for (const p of pkmn) {
       if (pmap[p] !== undefined && pmap[p] > 0) {
         pmap[p]--
       } else {

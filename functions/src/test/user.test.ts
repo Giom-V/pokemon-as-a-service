@@ -62,12 +62,14 @@ test('hasPokemon', t => {
   user.pokemon = {
     ['3#Yf_4' as BadgeId]: 2,
     ['4#Yf_4' as BadgeId]: 1,
+    ['7#3Yf_4' as BadgeId]: 1, // Squirtle w/MasterBall
   }
   t.true(hasPokemon(user, 'potw-001'), 'Should have a Bulbasaur')
   t.true(hasPokemon(user, ['potw-001', 'potw-002']), 'Should have both Pkmn')
   t.true(hasPokemon(user, 'potw-003' as BadgeId), 'Should have Venusaur in compat format')
   t.true(hasPokemon(user, '3#Yf_4' as BadgeId), 'Should have Venusaur in new format')
   t.true(hasPokemon(user, ['3#Yf_4', '4#Yf_4'] as unknown as BadgeId[]), 'Should have both new format')
+  t.true(hasPokemon(user, 'potw-007'), 'Should recognize Squirtle even with Master Ball')
 
   t.false(hasPokemon(user, 'potw-010'), 'Should not have Venusaur')
   t.false(hasPokemon(user, ['potw-001', 'potw-001']), 'Should not have 2 Bulbas')

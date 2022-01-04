@@ -1,10 +1,16 @@
+// node mysteryGift.js [dry]
 const species = 177
 
 ///
 const admin = require('firebase-admin');
-const Badge = require('./functions/lib/shared/src/badge3')
-const badge = Badge.Pokemon(species, {})
-const bstr = Badge.Badge.fromLegacy(badge).toLegacyString()
+const {Badge, Pokemon} = require('./functions/lib/shared/src/badge3')
+const badge = Pokemon(species, {})
+const bstr = new Badge(badge).toString()
+
+const isDryRun = process.argv[2] === 'dry'
+if (isDryRun) {
+  console.info('This is a dry run')
+}
 
 admin.initializeApp({
   credential: admin.credential.cert(require('./service-key.json'))
@@ -20,7 +26,7 @@ db.settings(settings);
     mystery: true
   })
   const hiddenItemId = ref.id
-  console.log(`Granting a MYSTERYGIFT: ${badge} (${hiddenItemId})`)
+  console.log(`Granting a MYSTERYGIFT: ${badge}|${bstr} (${hiddenItemId})`)
 
   const querySnapshot = await db.collection('users').get()
 
@@ -44,11 +50,13 @@ db.settings(settings);
         }
       }
       hiddenItemsFound.push(hiddenItemId);
-      await db.collection('users').doc(doc.id).update({
-        pokemon,
-        hiddenItemsFound
-      })
-      console.log(`Updated ${ldap}`)
+      if (!isDryRun) {
+        await db.collection('users').doc(doc.id).update({
+          pokemon,
+          hiddenItemsFound
+        })
+        console.log(`Updated ${ldap}`)
+      }
     }
   }
 
