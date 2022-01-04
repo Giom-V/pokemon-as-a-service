@@ -21,6 +21,7 @@ import { randomVariant } from '../../shared/src/farming';
 import { shinyRate } from './game-config';
 import { LocationId } from '../../shared/src/type-location';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
+import { genReleaseItems } from './collection.utils';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -325,7 +326,6 @@ export const release = functions.https.onCall(async (data: ReleaseParams, contex
   }
 
   const receivedItems = await db.runTransaction(async (t) => {
-    const receivedItems: ItemId[] = []
     const userDoc = await t.get<Users.Doc>(db.collection('users').doc(userId)._raw)
     if (!userDoc.exists) {
       throw new functions.https.HttpsError('invalid-argument', 'User does not exist');
@@ -343,23 +343,9 @@ export const release = functions.https.onCall(async (data: ReleaseParams, contex
     }
 
     const user = userDoc.data() as Users.Doc
-    for (const badgeId of pokemon) {
-      if (!hasPokemon(user, badgeId)) {
-        throw new functions.https.HttpsError('invalid-argument',
-          `User does not have Pokémon ${badgeId}`);
-      }
-      removePokemon(user, Badge.fromLegacy(badgeId), 1)
-      const item = (() => {
-        const datastore = Pkmn.get(badgeId)!
-        return datastore.release || 'pokeball'
-      })()
-      if (item) {
-        receivedItems.push(item)
-        awardItem(user, item)
-      }
-    }
+    const receivedItems = genReleaseItems(user, pokemon)
 
-    console.log('Release', userId, pokemon, receivedItems, user.items)
+    console.log('Release', userId, pokemon, receivedItems)
 
     await t.update(userDoc.ref, {
       currentBadges: user.currentBadges,

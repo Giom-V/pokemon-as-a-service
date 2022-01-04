@@ -6,6 +6,7 @@ import { CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../../../shared/src/quests'
 import { BadgeId } from '../../../shared/src/pokemon/types'
 import * as P from '../../../shared/src/type-pokemon'
 import { Pokemon } from '../../../shared/src/badge2'
+import { genReleaseItems } from '../collection.utils'
 
 const defaultValues: Users.Doc = {
   location: 'US-MTV',
@@ -144,4 +145,62 @@ test('Unova', t => {
   const haveStone = darkstone || lightstone
 
   t.deepEqual(addIf(P.Snivy, {other: haveStone}, p), [P.Snivy, P.Snivy])
+})
+
+test('Release Pokemon', t => {
+  const userDoc: Users.Doc = {
+    ...defaultValues,
+    currentBadges: [
+      'potw-245-shiny' as BadgeId,
+      'potw-026' as BadgeId,
+      'potw-026' as BadgeId,
+    ],
+    pokemon: {
+      ['1#Yf_4' as BadgeId]: 3,
+      ['3#Yf_4' as BadgeId]: 3,
+      ['5#Yf_4' as BadgeId]: 3,
+    }
+  }
+
+  // Remove Raichu
+  const items = genReleaseItems(userDoc, ['potw-026', 'potw-026'])
+  t.deepEqual(items, ['greatball', 'greatball'])
+  t.deepEqual(userDoc.currentBadges, ['potw-245-shiny'])
+  t.deepEqual(userDoc.pokemon, {
+    ['1#Yf_4' as BadgeId]: 3,
+    ['3#Yf_4' as BadgeId]: 3,
+    ['5#Yf_4' as BadgeId]: 3,
+  })
+  t.deepEqual(userDoc.items, {
+    greatball: 2,
+  })
+
+  // Remove Bulb
+  const items2 = genReleaseItems(userDoc, ['potw-001'])
+  t.deepEqual(items2, ['pokeball'])
+  t.deepEqual(userDoc.currentBadges, ['potw-245-shiny'])
+  t.deepEqual(userDoc.pokemon, {
+    ['1#Yf_4' as BadgeId]: 2,
+    ['3#Yf_4' as BadgeId]: 3,
+    ['5#Yf_4' as BadgeId]: 3,
+  })
+  t.deepEqual(userDoc.items, {
+    pokeball: 1,
+    greatball: 2,
+  })
+
+  // Remove Venus
+  const items3 = genReleaseItems(userDoc, ['potw-003', 'potw-003'])
+  t.deepEqual(items3, ['ultraball', 'ultraball'])
+  t.deepEqual(userDoc.currentBadges, ['potw-245-shiny'])
+  t.deepEqual(userDoc.pokemon, {
+    ['1#Yf_4' as BadgeId]: 2,
+    ['3#Yf_4' as BadgeId]: 1,
+    ['5#Yf_4' as BadgeId]: 3,
+  })
+  t.deepEqual(userDoc.items, {
+    pokeball: 1,
+    greatball: 2,
+    ultraball: 2,
+  })
 })
