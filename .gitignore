@@ -26,6 +26,7 @@ scratch*
 ignore/
 **/*-credentials.json
 .DS_Store
+*.tmp
 
 # Local emulation logs
 firestore-debug.log
