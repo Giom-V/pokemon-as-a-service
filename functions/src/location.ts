@@ -238,7 +238,6 @@ export const location_list = functions.https.onCall(async (_, context) => {
       'Catch Rally for New Players': new Date().getDay() === 3,
       'Shiny Legendary Raids': GLOBAL_QUEST_DATE(),
       'Three-Year Anniversary': new Date().getMonth() === 7, // August
-      'Holiday Catch Rally': true, // Remove when done
     },
     /* Stick here for now */
     breedingClub: {
