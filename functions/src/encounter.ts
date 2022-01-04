@@ -1199,9 +1199,31 @@ const ENCOUNTERS_DREAM = (user: Users.Doc, now: Date, location?: Location, forma
   }
 }
 
+function fromDatabase(gift: ItemId) {
+    return [
+      ...fromRegion(Pkmn.kanto, gift),
+      ...fromRegion(Pkmn.johto, gift),
+      ...fromRegion(Pkmn.hoenn, gift),
+      ...fromRegion(Pkmn.sinnoh, gift),
+      ...fromRegion(Pkmn.unova, gift),
+    ]
+  }
+  
+  function fromRegion(region: {[key in BadgeId]?: PokemonDoc}, gift: ItemId) {
+    const ids: string[] = []
+    const entries = Object.entries(region)
+    entries.forEach(value => {
+      const [key, pokemon] = value
+      if (pokemon!.release === gift) {
+        ids.push(key)
+      }
+    })
+    return ids
+}
+
 // repeatball: Don't allow just _any_ Pokémon to be recaught
 const invalidList = [
-  ...RELEASE_ULTRA,
+  ...fromDatabase('ultraball'),
   P.Graveler, P.Kadabra, P.Haunter, P.Machoke, // Too easy to spam-create trades for Ultra Balls
   P.Articuno, P.Zapdos, P.Moltres, P.Mewtwo, P.Mew,
   P.Raikou, P.Entei, P.Suicune, P.Lugia, P.Ho_Oh, P.Celebi,

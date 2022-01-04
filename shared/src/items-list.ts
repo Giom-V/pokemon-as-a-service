@@ -1961,7 +1961,22 @@ const ITEMS_TRS: ItemList = {
   [TX('tr', 'Grass Whistle')]: genTr(91, 'Grass Whistle',{
     buy: 10, sell: 5,
   }),
-
+  /*
+  [TX('tr', 'Odor Sleuth')]: genTr(92, 'Grass Whistle',{
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Miracle Eye')]: genTr(93, 'Grass Whistle',{
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Laser Focus')]: genTr(94, 'Grass Whistle',{
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Tearful Look')]: genTr(95, 'Grass Whistle',{
+    buy: 0, sell: 5,
+  }),
+  [TX('tr', 'Life Dew')]: genTr(96, 'Grass Whistle',{
+    buy: 0, sell: 5,
+  }),*/
 }
 
 const ITEMS_KEY: ItemList = {

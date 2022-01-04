@@ -1033,9 +1033,21 @@ export interface ItemUsageParams {
 }
 
 export interface UseItemOutput {
+  /**
+   * @deprecated We are using a map now
+   */
   index: number
+  /**
+   * Badge of the changed Pokemon
+   */
   output: BadgeId,
+  /**
+   * Really only useful for Shedinja
+   */
   others?: BadgeId[],
+  /**
+   * Whether the provided item should be removed.
+   */
   consumedItem: boolean
 }
 
