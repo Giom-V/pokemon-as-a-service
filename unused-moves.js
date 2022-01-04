@@ -7,6 +7,13 @@ const {Movepool} = require('./functions/lib/functions/src/battle/movepool')
 const pokemon = require('./functions/lib/shared/src/pokemon')
 const fetch = require('node-fetch')
 
+const validMoveTutors3 = [
+  'Weather Ball', 'Air Cutter', 'Heat Wave', 'Seed Bomb', 'Liquidation',
+  'Electroweb', 'Ice Punch', 'Throat Chop', 'Outrage', 'Vacuum Wave',
+  'Zen Headbutt', 'Signal Beam', 'Gunk Shot', 'Earth Power', 'Iron Head',
+  'Power Gem',
+]
+
 function addMove(move) {
   if (usedMap.has(move)) {
     usedMap.set(move, usedMap.get(move) + 1)
@@ -91,6 +98,9 @@ if (process.argv[2]) {
       }
       if (process.argv[4] === 'special') {
         if (Movepool[move].attackKey !== 'spAttack') continue
+      }
+      if (process.argv[4] === 'tutor3') {
+        if (!validMoveTutors3.includes(move)) continue
       }
       if (number < max) {
         if (text.includes(move)) {
