@@ -150,14 +150,13 @@ const kalosBuilder = {
     hp: 72, attack: 95, defense: 67, spAttack: 103, spDefense: 71, speed: 122,
     move: ['Water Shuriken', 'Night Slash'],
     moveTMs: [
-    'Hyper Beam', 'Ice Punch', 'Snore', 'Dive', 'Dig', 
-    'Icy Wind', 'Rock Tomb', 'Facade', 'Aerial Ace', 'Extrasensory', 
-    'Water Pulse', 'Rock Slide', 'Giga Impact', 'Dark Pulse', 'Secret Power', 
-    'Surf', 'Protect', 'Swagger', 'Mud Sport', 'Hydro Cannon', 
-    'Rain Dance', 'Haze', 'Quick Attack', 'Attract', 'Substitute', 
-    'Work Up', 'Confide', 
-  ]
-
+      'Hyper Beam', 'Ice Punch', 'Snore', 'Dive', 'Dig', 
+      'Icy Wind', 'Rock Tomb', 'Facade', 'Aerial Ace', 'Extrasensory', 
+      'Water Pulse', 'Rock Slide', 'Giga Impact', 'Dark Pulse', 'Secret Power', 
+      'Surf', 'Protect', 'Swagger', 'Mud Sport', 'Hydro Cannon', 
+      'Rain Dance', 'Haze', 'Quick Attack', 'Attract', 'Substitute', 
+      'Work Up', 'Confide', 
+    ]
   }),
   'potw-659': ensurePkmnBuilder({
     species: 'Bunnelby', type1: 'Normal', 
@@ -204,13 +203,12 @@ const kalosBuilder = {
     hp: 45, attack: 50, defense: 43, spAttack: 40, spDefense: 38, speed: 62,
     move: ['Tackle', 'Peck'],
     moveTMs: [
-    'Snore', 'Steel Wing', 'Overheat', 'Facade', 'Aerial Ace', 
-    'Fly', 'Secret Power', 'Protect', 'Swagger', 'Agility', 
-    'Defog', 'Sunny Day', 'Swords Dance', 'Quick Attack', 'Tailwind', 
-    'Attract', 'Substitute', 'Quick Guard', 'Work Up', 'Confide', 
-    
-  ]
-
+      'Snore', 'Steel Wing', 'Overheat', 'Facade', 'Aerial Ace', 
+      'Fly', 'Secret Power', 'Protect', 'Swagger', 'Agility', 
+      'Defog', 'Sunny Day', 'Swords Dance', 'Quick Attack', 'Tailwind', 
+      'Attract', 'Substitute', 'Quick Guard', 'Work Up', 'Confide', 
+      
+    ]
   }),
   'potw-662': ensurePkmnBuilder({
     species: 'Fletchinder', type1: 'Fire', type2: 'Flying', 
@@ -273,10 +271,14 @@ const kalosBuilder = {
   ]
 
   }),
-  // TODO Forms
   'potw-666': ensurePkmnBuilder({
     species: 'Vivillon', type1: 'Bug', type2: 'Flying', 
     tiers: ['Traditional', 'Kalos Cup'/*, 'Sky Cup' */], shiny: 'FALSE',
+    syncableForms: [
+      'archipelago', 'continental', 'elegant', 'garden', 'highplains', 'icysnow',
+      'jungle', 'marine', 'meadow', 'modern', 'monsoon', 'ocean', 'polar', 'river',
+      'sandstorm', 'savanna', 'sun', 'tundra', 'pokeball', 'fancy',
+    ],
     eggBase: 'potw-664', eggGroup: ['Bug'],
     pokedex: `Vivillon with many different patterns are  found all over the world. These patterns  are affected by the climate of their habitat.`,
     hp: 80, attack: 52, defense: 50, spAttack: 90, spDefense: 50, speed: 89,
@@ -326,10 +328,10 @@ const kalosBuilder = {
   ]
 
   }),
-  // TODO Forms
   'potw-669': ensurePkmnBuilder({
-    species: 'Flabébé', type1: 'Fairy', 
+    species: 'Flabébé', type1: 'Fairy',
     tiers: ['Tiny Cup'], shiny: 'FALSE',
+    syncableForms: ['yellow', 'red', 'orange', 'blue', 'white'],
     eggBase: 'potw-669', eggGroup: ['Fairy'],
     levelAt: 19, levelTo: 'potw-670',
     pokedex: `It draws out and controls the hidden power of flowers. The flower Flabébé holds is most likely part of its body.`,
@@ -346,6 +348,7 @@ const kalosBuilder = {
   'potw-670': ensurePkmnBuilder({
     species: 'Floette', type1: 'Fairy', 
     tiers: [], shiny: 'FALSE',
+    syncableForms: ['yellow', 'red', 'orange', 'blue', 'white'],
     eggBase: 'potw-669', eggGroup: ['Fairy'],
     levelTo: 'potw-671',
     pokedex: `It flutters around fields of flowers and cares for flowers that are starting to wilt. It draws out the hidden power of flowers to battle.`,
@@ -362,6 +365,7 @@ const kalosBuilder = {
   'potw-671': ensurePkmnBuilder({
     species: 'Florges', type1: 'Fairy', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    syncableForms: ['yellow', 'red', 'orange', 'blue', 'white'],
     eggBase: 'potw-669', eggGroup: ['Fairy'],
     pokedex: `It claims exquisite flower gardens as its territory, and it obtains power from basking in the energy emitted by flowering plants.`,
     hp: 78, attack: 65, defense: 68, spAttack: 112, spDefense: 154, speed: 75,
@@ -447,10 +451,10 @@ const kalosBuilder = {
   ]
 
   }),
-  // TODO Forms
   'potw-676': ensurePkmnBuilder({
     species: 'Furfrou', type1: 'Normal', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    syncableForms: ['natural', 'heart', 'star', 'diamond', 'deputante', 'matron', 'dandy'],
     eggBase: 'potw-676', eggGroup: ['Field'],
     pokedex: `Trimming its fluffy fur not only makes  it more elegant but also increases the  swiftness of its movements.`,
     hp: 75, attack: 80, defense: 60, spAttack: 65, spDefense: 90, speed: 102,
@@ -534,8 +538,48 @@ const kalosBuilder = {
     'Confide', 
   ]
   }),
-  // TODO Form Change
   'potw-681': ensurePkmnBuilder({
+    species: 'Aegislash', type1: 'Steel', type2: 'Ghost', 
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    syncableForms: ['blade', 'shield'],
+    eggBase: 'potw-679', eggGroup: ['Mineral'],
+    pokedex: `Generations of kings were attended by these Pok&eacute;mon, which used their spectral power to manipulate and control people and Pok&eacute;mon.`,
+    hp: 60, attack: 50, defense: 150, spAttack: 50, spDefense: 150, speed: 60,
+    move: ['Iron Head', 'Shadow Claw'],
+    moveTMs: [
+    'Hyper Beam', 'Snore', 'Fury Cutter', 'Shadow Ball', 'Shock Wave', 
+    'Facade', 'Aerial Ace', 'Rock Slide', 'Shadow Claw', 'Flash Cannon', 
+    'Giga Impact', 'Secret Power', 'Protect', 'Swagger', 'Iron Defense', 
+    'Sunny Day', 'Rain Dance', 'Swords Dance', 'Reflect', 'Power Trick', 
+    'Attract', 'Substitute', 'Wide Guard', 'Autotomize', 'Confide', 
+    
+  ],
+  novelMoves: [[],
+    // ['Sacred Sword', "King's Shield"]
+  ]
+
+  }),
+  'potw-681-blade': ensurePkmnBuilder({
+    species: 'Aegislash', type1: 'Steel', type2: 'Ghost', 
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    eggBase: 'potw-679', eggGroup: ['Mineral'],
+    pokedex: `Generations of kings were attended by these Pok&eacute;mon, which used their spectral power to manipulate and control people and Pok&eacute;mon.`,
+    hp: 60, attack: 150, defense: 50, spAttack: 150, spDefense: 50, speed: 60,
+    move: ['Iron Head', 'Shadow Claw'],
+    moveTMs: [
+    'Hyper Beam', 'Snore', 'Fury Cutter', 'Shadow Ball', 'Shock Wave', 
+    'Facade', 'Aerial Ace', 'Rock Slide', 'Shadow Claw', 'Flash Cannon', 
+    'Giga Impact', 'Secret Power', 'Protect', 'Swagger', 'Iron Defense', 
+    'Sunny Day', 'Rain Dance', 'Swords Dance', 'Reflect', 'Power Trick', 
+    'Attract', 'Substitute', 'Wide Guard', 'Autotomize', 'Confide', 
+    
+  ],
+  novelMoves: [[],
+    // ['Sacred Sword', "King's Shield"]
+  ]
+
+  }),
+  'potw-681-shield': ensurePkmnBuilder({
     species: 'Aegislash', type1: 'Steel', type2: 'Ghost', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
     eggBase: 'potw-679', eggGroup: ['Mineral'],
@@ -1059,8 +1103,43 @@ const kalosBuilder = {
     // ["Forest's Curse"]
   ],
 
-  }), // TODO Forms
+  }),
   'potw-710': ensurePkmnBuilder({
+    species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass', 
+    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    syncableForms: ['small', 'average', 'large', 'jumbo'],
+    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    levelTo: 'potw-711',
+    pokedex: `The pumpkin body is inhabited by a spirit trapped in this world. As the sun sets, it becomes restless and active.`,
+    hp: 49, attack: 66, defense: 70, spAttack: 44, spDefense: 55, speed: 51,
+    move: ['Astonish', 'Bullet Seed'],
+    moveTMs: [
+    'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 'Facade', 
+    'Rock Slide', 'Charge Beam', 'Dark Pulse', 'Nature Power', 'Secret Power', 
+    'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Sunny Day', 
+    'Light Screen', 'Safeguard', 'Trick Room', 'Attract', 'Substitute', 
+    'Leech Seed', 'Telekinesis', 'Confide', 
+  ]
+
+  }),
+  'potw-710-small': ensurePkmnBuilder({
+    species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass', 
+    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    levelTo: 'potw-711',
+    pokedex: `The pumpkin body is inhabited by a spirit trapped in this world. As the sun sets, it becomes restless and active.`,
+    hp: 44, attack: 66, defense: 70, spAttack: 44, spDefense: 55, speed: 56,
+    move: ['Astonish', 'Bullet Seed'],
+    moveTMs: [
+    'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 'Facade', 
+    'Rock Slide', 'Charge Beam', 'Dark Pulse', 'Nature Power', 'Secret Power', 
+    'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Sunny Day', 
+    'Light Screen', 'Safeguard', 'Trick Room', 'Attract', 'Substitute', 
+    'Leech Seed', 'Telekinesis', 'Confide', 
+  ]
+
+  }),
+  'potw-710-average': ensurePkmnBuilder({
     species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
     eggBase: 'potw-710', eggGroup: ['Amorphous'],
@@ -1077,12 +1156,127 @@ const kalosBuilder = {
   ]
 
   }),
+  'potw-710-large': ensurePkmnBuilder({
+    species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass', 
+    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    levelTo: 'potw-711',
+    pokedex: `The pumpkin body is inhabited by a spirit trapped in this world. As the sun sets, it becomes restless and active.`,
+    hp: 54, attack: 66, defense: 70, spAttack: 44, spDefense: 55, speed: 46,
+    move: ['Astonish', 'Bullet Seed'],
+    moveTMs: [
+    'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 'Facade', 
+    'Rock Slide', 'Charge Beam', 'Dark Pulse', 'Nature Power', 'Secret Power', 
+    'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Sunny Day', 
+    'Light Screen', 'Safeguard', 'Trick Room', 'Attract', 'Substitute', 
+    'Leech Seed', 'Telekinesis', 'Confide', 
+  ]
+
+  }),
+  'potw-710-jumbo': ensurePkmnBuilder({
+    species: 'Pumpkaboo', type1: 'Ghost', type2: 'Grass', 
+    tiers: ['Tiny Cup'], shiny: 'FALSE',
+    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    levelTo: 'potw-711',
+    pokedex: `The pumpkin body is inhabited by a spirit trapped in this world. As the sun sets, it becomes restless and active.`,
+    hp: 59, attack: 66, defense: 70, spAttack: 44, spDefense: 55, speed: 41,
+    move: ['Astonish', 'Bullet Seed'],
+    moveTMs: [
+    'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 'Facade', 
+    'Rock Slide', 'Charge Beam', 'Dark Pulse', 'Nature Power', 'Secret Power', 
+    'Protect', 'Swagger', 'Will-O-Wisp', 'Confuse Ray', 'Sunny Day', 
+    'Light Screen', 'Safeguard', 'Trick Room', 'Attract', 'Substitute', 
+    'Leech Seed', 'Telekinesis', 'Confide', 
+  ]
+
+  }),
   'potw-711': ensurePkmnBuilder({
+    species: 'Gourgeist', type1: 'Ghost', type2: 'Grass', 
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    syncableForms: ['small', 'average', 'large', 'jumbo'],
+    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    pokedex: `Singing in eerie voices, they wander town streets on the night of the new moon. Anyone who hears their song is cursed.`,
+    hp: 65, attack: 90, defense: 122, spAttack: 58, spDefense: 75, speed: 84,
+    move: ['Seed Bomb', 'Phantom Force'],
+    moveTMs: [
+    'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
+    'Facade', 'Rock Slide', 'Charge Beam', 'Giga Impact', 'Dark Pulse', 
+    'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
+    'Confuse Ray', 'Sunny Day', 'Light Screen', 'Safeguard', 'Trick Room', 
+    'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 'Confide', 
+    
+  ],
+  novelMoves: [[],
+    // ['Trick-or-Treat']
+  ],
+
+  }),
+  'potw-711-small': ensurePkmnBuilder({
+    species: 'Gourgeist', type1: 'Ghost', type2: 'Grass', 
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    pokedex: `Singing in eerie voices, they wander town streets on the night of the new moon. Anyone who hears their song is cursed.`,
+    hp: 55, attack: 85, defense: 122, spAttack: 58, spDefense: 75, speed: 99,
+    move: ['Seed Bomb', 'Phantom Force'],
+    moveTMs: [
+    'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
+    'Facade', 'Rock Slide', 'Charge Beam', 'Giga Impact', 'Dark Pulse', 
+    'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
+    'Confuse Ray', 'Sunny Day', 'Light Screen', 'Safeguard', 'Trick Room', 
+    'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 'Confide', 
+    
+  ],
+  novelMoves: [[],
+    // ['Trick-or-Treat']
+  ],
+
+  }),
+  'potw-711-average': ensurePkmnBuilder({
     species: 'Gourgeist', type1: 'Ghost', type2: 'Grass', 
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
     eggBase: 'potw-710', eggGroup: ['Amorphous'],
     pokedex: `Singing in eerie voices, they wander town streets on the night of the new moon. Anyone who hears their song is cursed.`,
     hp: 65, attack: 90, defense: 122, spAttack: 58, spDefense: 75, speed: 84,
+    move: ['Seed Bomb', 'Phantom Force'],
+    moveTMs: [
+    'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
+    'Facade', 'Rock Slide', 'Charge Beam', 'Giga Impact', 'Dark Pulse', 
+    'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
+    'Confuse Ray', 'Sunny Day', 'Light Screen', 'Safeguard', 'Trick Room', 
+    'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 'Confide', 
+    
+  ],
+  novelMoves: [[],
+    // ['Trick-or-Treat']
+  ],
+
+  }),
+  'potw-711-large': ensurePkmnBuilder({
+    species: 'Gourgeist', type1: 'Ghost', type2: 'Grass', 
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    pokedex: `Singing in eerie voices, they wander town streets on the night of the new moon. Anyone who hears their song is cursed.`,
+    hp: 75, attack: 95, defense: 122, spAttack: 58, spDefense: 75, speed: 69,
+    move: ['Seed Bomb', 'Phantom Force'],
+    moveTMs: [
+    'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
+    'Facade', 'Rock Slide', 'Charge Beam', 'Giga Impact', 'Dark Pulse', 
+    'Nature Power', 'Secret Power', 'Protect', 'Swagger', 'Will-O-Wisp', 
+    'Confuse Ray', 'Sunny Day', 'Light Screen', 'Safeguard', 'Trick Room', 
+    'Attract', 'Substitute', 'Leech Seed', 'Telekinesis', 'Confide', 
+    
+  ],
+  novelMoves: [[],
+    // ['Trick-or-Treat']
+  ],
+
+  }),
+  'potw-711-jumbo': ensurePkmnBuilder({
+    species: 'Gourgeist', type1: 'Ghost', type2: 'Grass', 
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    eggBase: 'potw-710', eggGroup: ['Amorphous'],
+    pokedex: `Singing in eerie voices, they wander town streets on the night of the new moon. Anyone who hears their song is cursed.`,
+    hp: 85, attack: 100, defense: 122, spAttack: 58, spDefense: 75, speed: 54,
     move: ['Seed Bomb', 'Phantom Force'],
     moveTMs: [
     'Hyper Beam', 'Solar Beam', 'Dream Eater', 'Fire Blast', 'Shadow Ball', 
@@ -1120,8 +1314,7 @@ const kalosBuilder = {
     eggBase: 'potw-712', eggGroup: ['Monster'],
     pokedex: `Its ice-covered body is as hard as steel. Its cumbersome frame crushes anything that stands in its way.`,
     hp: 95, attack: 117, defense: 184, spAttack: 44, spDefense: 46, speed: 28,
-    // move: ['Avalanche'],
-    move: ['Tackle'],
+    move: ['Avalanche'],
     moveTMs: [
     'Hyper Beam', 'Snore', 'Double-Edge', 'Earthquake', 'Icy Wind', 
     'Rock Tomb', 'Facade', 'Water Pulse', 'Rock Slide', 'Stone Edge', 
@@ -1212,6 +1405,9 @@ const kalosBuilder = {
     'Superpower', 'Protect', 'Swagger', 'Dragon Dance', 'Draco Meteor', 
     'Sandstorm', 'Sunny Day', 'Haze', 'Safeguard', 'Substitute', 
     'Coil', 'Confide', 
+  ],
+  novelMoves: [[],
+    // ['Thousand Arrows']
   ]
 
   }),
@@ -1231,13 +1427,49 @@ const kalosBuilder = {
   ]
 
   }),
-  // TODO Forms
   'potw-720': ensurePkmnBuilder({
+    species: 'Hoopa', type1: 'Psychic', type2: 'Ghost',
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    syncableForms: ['confined', 'unbound'],
+    pokedex: `It gathers things it likes and pushes them through its loop to teleport them to a secret place.`,
+    hp: 80, attack: 110, defense: 60, spAttack: 150, spDefense: 130, speed: 70,
+    move: ['Hyperspace Hole', 'Shadow Ball'],
+    moveTMs: [
+    'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Dream Eater', 
+    'Snore', 'Thunderbolt', 'Shadow Ball', 'Focus Punch', 'Shock Wave', 
+    'Facade', 'Charge Beam', 'Dual Chop', 'Giga Impact', 'Dark Pulse', 
+    'Secret Power', 'Protect', 'Swagger', 'Thunder Wave', 'Calm Mind', 
+    'Sunny Day', 'Rain Dance', 'Knock Off', 'Nasty Plot', 'Reflect', 
+    'Light Screen', 'Safeguard', 'Embargo', 'Trick Room', 'Substitute', 
+    'Power Split', 'Guard Split', 'Wonder Room', 'Magic Room', 'Telekinesis', 
+    'Confide', 
+  ]
+
+  }),
+  'potw-720-confined': ensurePkmnBuilder({
     species: 'Hoopa', type1: 'Psychic', type2: 'Ghost',
     tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
     pokedex: `It gathers things it likes and pushes them through its loop to teleport them to a secret place.`,
     hp: 80, attack: 110, defense: 60, spAttack: 150, spDefense: 130, speed: 70,
     move: ['Hyperspace Hole', 'Shadow Ball'],
+    moveTMs: [
+    'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Dream Eater', 
+    'Snore', 'Thunderbolt', 'Shadow Ball', 'Focus Punch', 'Shock Wave', 
+    'Facade', 'Charge Beam', 'Dual Chop', 'Giga Impact', 'Dark Pulse', 
+    'Secret Power', 'Protect', 'Swagger', 'Thunder Wave', 'Calm Mind', 
+    'Sunny Day', 'Rain Dance', 'Knock Off', 'Nasty Plot', 'Reflect', 
+    'Light Screen', 'Safeguard', 'Embargo', 'Trick Room', 'Substitute', 
+    'Power Split', 'Guard Split', 'Wonder Room', 'Magic Room', 'Telekinesis', 
+    'Confide', 
+  ]
+
+  }),
+  'potw-720-unbound': ensurePkmnBuilder({
+    species: 'Hoopa', type1: 'Psychic', type2: 'Dark',
+    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    pokedex: `It gathers things it likes and pushes them through its loop to teleport them to a secret place.`,
+    hp: 80, attack: 160, defense: 60, spAttack: 170, spDefense: 130, speed: 80,
+    move: ['Hyperspace Hole', 'Hyperspace Fury'],
     moveTMs: [
     'Hyper Beam', 'Ice Punch', 'Thunder Punch', 'Fire Punch', 'Dream Eater', 
     'Snore', 'Thunderbolt', 'Shadow Ball', 'Focus Punch', 'Shock Wave', 
