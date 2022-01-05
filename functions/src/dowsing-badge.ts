@@ -61,7 +61,7 @@ export async function gameConfigLoad () {
     _radioQuizHiddenIds = radioQuizHiddenIdsSnapshot.docs.map(doc => doc.id)
   }
 
-  if (!Object.keys(_magnetTrainIds).length) {
+  // if (!Object.keys(_magnetTrainIds).length) {
     const magnetTrainIdsSnapshot = await db.collection('hiddenItems')
       .where('magnet', '==', true)
       .where('active', '==', true)
@@ -77,7 +77,7 @@ export async function gameConfigLoad () {
         console.error(doc.id)
       }
     })
-  }
+  // }
 
   console.log('Database keys loaded into function configuration')
 }
