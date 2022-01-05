@@ -25,7 +25,7 @@ export namespace Users {
      * Array of captured Pokemon.
      * @deprecated Use Pokemon map
      */
-    currentBadges: BadgeId[]
+    currentBadges?: BadgeId[]
     /**
      * Map of Pokemon the user has available and how many of them.
      */

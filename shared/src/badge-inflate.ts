@@ -4,7 +4,7 @@ import {Badge} from './badge3'
 export type TPokemon = {[b in BadgeId]?: number}
 
 export interface User {
-  currentBadges: BadgeId[]
+  currentBadges?: BadgeId[]
   pokemon?: TPokemon
 }
 
@@ -16,16 +16,16 @@ export interface User {
  */
 export function inflate(pkmn?: TPokemon): BadgeId[] | undefined {
   if (!pkmn) return undefined
-  const currentBadges: BadgeId[] = []
+  const inflatedPkmn: BadgeId[] = []
   for (const [badgeId, count] of Object.entries(pkmn)) {
     // Fix to '2' because that's the max you'd need
     // at any given time (daycare).
     // If we let this go to its full value of `count`
     for (let i = 0; i < Math.min(count, 2); i++) {
-      currentBadges.push(badgeId as BadgeId)  
+      inflatedPkmn.push(badgeId as BadgeId)  
     }
   }
-  return currentBadges
+  return inflatedPkmn
 }
 
 /**
@@ -34,7 +34,7 @@ export function inflate(pkmn?: TPokemon): BadgeId[] | undefined {
  * @returns Merged array of badges in legacy format
  */
 export function getAllPokemon(user: User) {
-  const badges = [...user.currentBadges]
+  const badges = [...user.currentBadges!]
   if (user.pokemon) {
     const inflatedPkmn = inflate(user.pokemon)!.map(p =>
         new Badge(p).toLegacyString())

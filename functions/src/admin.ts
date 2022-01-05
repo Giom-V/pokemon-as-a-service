@@ -101,7 +101,7 @@ async function syncBadgesToSheet(auth) {
       }
       // doc.data() is never undefined for query doc snapshots
       const {ldap, pokedex, settings} = doc.data()
-      const currentBadges = getAllPokemon(doc.data() as Users.Doc)
+      const pokemon = getAllPokemon(doc.data() as Users.Doc)
       letsGooglePlayers.add(`${ldap}@google.com`);
       // Perform backup (async -- don't await (TODO))
       db.collection('backups')
@@ -114,14 +114,13 @@ async function syncBadgesToSheet(auth) {
         // User said explicitly to turn off this feature
         return
       }
-      if (!currentBadges || !Array.isArray(currentBadges)) {
-        console.error(`User ${ldap} (${doc.id}) has broken currentBadges`)
+      if (!pokemon || !Array.isArray(pokemon)) {
+        console.error(`User ${ldap} (${doc.id}) has broken getAllPokemon`)
         return
       }
-      // console.log(`Syncing ${ldap}@ with ${currentBadges.length} badges`);
 
       let ldapList = new Set()
-      for (const badgeId of currentBadges) {
+      for (const badgeId of pokemon) {
         const badge = new Badge(badgeId)
         badge.gender = '' // No gender badges?
         if (validBadges.includes(badge.toSprite())) {
@@ -340,13 +339,13 @@ async function getLdapsAndLetter(gmail, subject) {
  * This function then scans each LDAP and looks up their hidden items
  *   * users
  *     - (userId)
- *       - currentBadges: [...]
+ *       - pokemon: {...}
  *       - hiddenItemsFound: [...]
  * 
  * If the user doesn't have that hidden item checked, assign them an unown as the badge
- *   currentBadges.push(`potw-201-${form}`)
+ *   addPokemon(user, `potw-201-${form}`)
  *   hiddenItemsFound.push('unown-potw-034')
- *   await userDoc.update({ currentBadges, hiddenItemsFound })
+ *   await userDoc.update({ pokemon, hiddenItemsFound })
  * 
  * This function will run periodically
  *

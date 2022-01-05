@@ -29,6 +29,8 @@ import * as A from './adventure-log'
 import { BATTLE_TIERS } from '../../shared/src/battle-tiers';
 import { Requirements } from '../../shared/src/legendary-quests';
 import { forEveryUser } from './admin';
+import { getAllPokemon } from '../../shared/src/badge-inflate'
+import { toRequirements } from './users'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue
@@ -109,30 +111,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   const hostLocation = hostData.location || 'US-MTV'
   const location = await getLocation(hostLocation)
   // Check eligibility
-  const {lastPokeball} = hostData
-  const userJoin = (() => {
-    if (lastPokeball['toMillis']) {
-      return lastPokeball['toMillis']()
-    }
-    console.info(`lastPokeball not a timestamp ${lastPokeball}`)
-    return lastPokeball
-  })()
-  const questArgs: Requirements = {
-    battleStadiumRecord: hostData.battleStadiumRecord,
-    currentBadges: hostData.currentBadges as BadgeId[],
-    hiddenItemsFound: hostData.hiddenItemsFound,
-    id: '', // Don't need this
-    items: hostData.items,
-    location,
-    raidRecord: hostData.raidRecord,
-    researchCompleted: hostData.researchCompleted!,
-    userJoinedDate: userJoin,
-    berryGrown: hostData.berryGrown!,
-    totalTrades: hostData.trainersTraded! + hostData.gtsTraded!,
-    pokedex: hostData.pokedex!,
-    eggsLaid: hostData.eggsLaid,
-    moveTutors: hostData.moveTutors as number
-  }
+  const questArgs: Requirements = toRequirements(hostData, location)
   if (raidBattleSettings[rating].eligible && !raidBattleSettings[rating].eligible!(questArgs)) {
     throw new functions.https.HttpsError('failed-precondition',
       `You are ineligible to create a ${rating}-star raid`)
@@ -146,7 +125,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   }
   // Create a raid object
   // Auto-enroll host
-  let filterBadges = hostData.currentBadges
+  let filterBadges = getAllPokemon(hostData)
   if (rating === 7) {
     filterBadges = filterBadges.filter(
       b => BATTLE_TIERS['Tiny Cup'].eligible.includes(Badge.fromLegacy(b).toSimple()))
@@ -348,30 +327,7 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
     const location = await getLocation(hostLocation)
     location.forecast = locationWeather // Static weather
     // Check eligibility
-    const {lastPokeball} = hostData
-    const userJoin = (() => {
-      if (lastPokeball['toMillis']) {
-        return lastPokeball['toMillis']()
-      }
-      console.info('lastPokeball not a timestamp', lastPokeball)
-      return lastPokeball
-    })()
-    const questArgs: Requirements = {
-      battleStadiumRecord: hostData.battleStadiumRecord,
-      currentBadges: hostData.currentBadges as BadgeId[],
-      hiddenItemsFound: hostData.hiddenItemsFound,
-      id: '', // Don't need this
-      items: hostData.items,
-      location,
-      raidRecord: hostData.raidRecord,
-      researchCompleted: hostData.researchCompleted!,
-      userJoinedDate: userJoin,
-      berryGrown: hostData.berryGrown!,
-      totalTrades: hostData.trainersTraded! + hostData.gtsTraded!,
-      pokedex: hostData.pokedex!,
-      eggsLaid: hostData.eggsLaid,
-      moveTutors: hostData.moveTutors as number,
-    }
+    const questArgs: Requirements = toRequirements(hostData, location)
 
     const newboss = (() => {
       let nextBoss: RaidBoss = {
@@ -422,8 +378,12 @@ exports.raid_wish = functions.https.onCall(async (data: RaidWishParams, context)
       const publicDoc = await transaction.get(db.collection('raids').doc('_public'))
       const {list} = publicDoc.data() as {list: any[]}
       const listIndex = list.findIndex(value => value.id === raidId)
-      list[listIndex].boss = newboss.species
-      await transaction.update(publicDoc.ref, {list})
+      if (listIndex === -1) {
+        console.error(`Cannot find public raid ${raidId} in list`)
+      } else {
+        list[listIndex].boss = newboss.species
+        await transaction.update(publicDoc.ref, {list})
+      }
     })
   }
 
@@ -639,7 +599,8 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     const userDoc = await transaction.get(db.collection('users').doc(userId))
     if (!userDoc.exists) return Promise.resolve()
     const user = userDoc.data() as Users.Doc
-    const {currentBadges, items, strikes} = user
+    const {items, strikes} = user
+    const pokemon = getAllPokemon(user)
     if (strikes) {
       return userId // Exit early without rewards or record change
     }
@@ -672,9 +633,9 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     }
     console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
     // Player then captures the Pokémon
-    currentBadges.push(raid.boss as BadgeId)
+    addPokemon(user, Badge.fromLegacy(raid.boss))
     if (!raidBattleSettings[raid.rating].mandateClaim) {
-      await transaction.update(userDoc.ref, { currentBadges, items, raidRecord })
+      await transaction.update(userDoc.ref, { pokemon: user.pokemon, items, raidRecord })
     } else {
       console.log('Cannot update database right now')
     }

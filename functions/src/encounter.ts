@@ -22,11 +22,11 @@ function setGender(id: BadgeId, gender: typeof Badge.prototype.gender) {
 };
 
 export function deduplicate(
-    encounters: Encounter, currentBadges: readonly BadgeId[],
+    encounters: Encounter, pokemon: readonly BadgeId[],
     duplicates: boolean) {
   if (duplicates) return encounters.list
 
-  const badges: ReadonlySet<BadgeId> = new Set(currentBadges)
+  const badges: ReadonlySet<BadgeId> = new Set(pokemon)
   return encounters.list.filter((id) => {
     const genders = Pkmn.get(id)?.gender
     if (genders?.length) {
@@ -528,7 +528,7 @@ const ENCOUNTERS_UNCOMMON = (user, now: Date, location: Location, format: Encoun
   list.push(...addIf(P.Axew, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Cloudy'}, p))
   list.push(...addIf(P.Deino, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
   list.push(...addIf(P.Durant, {gate: CATCH_CHARM_DPPT, terrain: 'Forest', other: p.user.berryGrown! >= 32}, p))
-  list.push(...addIf(P.Heatmor, {gate: CATCH_CHARM_DPPT, weather: 'Heat Wave', terrain: 'Forest', other: Badge.match(P.Durant, p.user.currentBadges, MATCH_REQS).match}, p))
+  list.push(...addIf(P.Heatmor, {gate: CATCH_CHARM_DPPT, weather: 'Heat Wave', terrain: 'Forest', other: Badge.match(P.Durant, getAllPokemon(p.user), MATCH_REQS).match}, p))
   list.push(...addIf(P.Pawniard, {gate: CATCH_CHARM_DPPT, other: p.user.raidRecord[1] >= 4}, p))
   list.push(...addIf(P.Frillish, {gate: CATCH_CHARM_DPPT, region: 'Pacific Islands', weather: 'Fog'}, p))
   list.push(...addIf(P.Vullaby, {gate: CATCH_CHARM_DPPT, region: 'Australia / New Zealand', weather: 'Windy', other: lightstone}, p))
@@ -749,7 +749,7 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterP
   // Unova
   const darkstone = user.items.darkstone! > 0
   const lightstone = user.items.lightstone! > 0
-  const hasLandorus = Badge.match(P.Landorus, user.currentBadges, MATCH_REQS).match
+  const hasLandorus = Badge.match(P.Landorus, getAllPokemon(p.user), MATCH_REQS).match
   list.push(...addIf(P.Haxorus, {gate: CATCH_CHARM_DPPT, terrain: 'Mountain', weather: 'Cloudy'}, p))
   list.push(...addIf(P.Hydreigon, {gate: CATCH_CHARM_DPPT, terrain: 'Rural', weather: 'Windy'}, p))
   list.push(...addIf(Pokemon(P.Tornadus, {form: 'incarnate'}), {gate: CATCH_CHARM_DPPT, weather: 'Windy', others: [hasLandorus, lightstone]}, p))
@@ -1264,7 +1264,7 @@ export const ENCOUNTERS: EncounterTable = {
   quickball: ENCOUNTERS_QUICK,
   dreamball: ENCOUNTERS_DREAM,
   repeatball: (user) => {
-    const validBadges = user.currentBadges.map(
+    const validBadges = getAllPokemon(user).map(
       x => {
         const badge = new Badge(x)
         badge.shiny = false

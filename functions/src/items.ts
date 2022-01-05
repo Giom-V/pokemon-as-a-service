@@ -128,6 +128,7 @@ export const use_item = functions.https.onCall(async (data: UseItemRequest, cont
       }
       t.update(doc.ref, {
         items,
+        currentBadges: user.currentBadges,
         pokemon: user.pokemon,
       })
       return { currentBadge: res.output }

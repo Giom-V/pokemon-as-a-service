@@ -68,11 +68,11 @@ for (let i = 97; i <= 122; i++) {
 }
 pokemonFormTypes.push('-!', '-?')
 
-function getCurrentBadges(userDocs: FirebaseFirestore.QueryDocumentSnapshot<FirebaseFirestore.DocumentData>[]) {
+function getPlayerBadges(userDocs: FirebaseFirestore.QueryDocumentSnapshot<FirebaseFirestore.DocumentData>[]) {
   const pokeMap = new Map()
   userDocs.forEach(user => {
-    const currentBadges = getAllPokemon(user.data() as Users.Doc)
-    currentBadges.forEach(badge => {
+    const playerBadges = getAllPokemon(user.data() as Users.Doc)
+    playerBadges.forEach(badge => {
       if (pokeMap.has(badge)) {
         pokeMap.set(badge, pokeMap.get(badge) + 1)
       } else {
@@ -105,7 +105,7 @@ async function getUserDocStats() {
     noHiddenItems: hiddenItemsLength,
     pokedexAvg,
     itemMap: getItemStats(registeredUsers),
-    pokemonMap: getCurrentBadges(registeredUsers),
+    pokemonMap: getPlayerBadges(registeredUsers),
     userIds: registeredUsers.map(userDoc => userDoc.id)
   }
 }

@@ -1,19 +1,31 @@
 import test from 'ava'
-import { BerryPlot, UserDoc } from '../db-types'
+import { BerryPlot, Users } from '../db-types'
 import * as F from '../../../shared/src/farming'
 import { Berry, ITEMS } from '../../../shared/src/items-list'
 import * as Pkmn from '../../../shared/src/pokemon'
 
 test('Checking plots', t => {
-  const user: UserDoc = {
-    currentBadges: [],
+  const user = {
     eggs: [],
     hiddenItemsFound: [],
     items: {},
     lastPokeball: 0,
     ldap: 'nobody',
-    berryPlots: 2
-  }
+    berryPlots: 2,
+    battleStadiumRecord: [],
+    eggsLaid: 0,
+    location: 'US-MTV',
+    moveTutors: 0,
+    raidRecord: [],
+    settings: {
+      disableRealtime: false,
+      disableSyncTeams: false,
+      pokeindex: false,
+      theme: 'dark',
+      union: false,
+    },
+    strikes: 0,
+  } as Users.Doc
   t.is(12, F.getTotalPlots(user.berryPlots))
   t.is(200, F.getNextPlotCost(user.berryPlots))
   t.is(50, F.getNextPlotCost(0))

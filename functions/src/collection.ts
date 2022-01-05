@@ -31,7 +31,7 @@ interface Egg {
   hatch?: number,
 }
 
-// Gotta remove the egg, gotta add a new badge
+// Gotta remove the egg & add a new badge
 export const hatch = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {key} = data
@@ -115,9 +115,9 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
     const hiddenItemsFound = user.hiddenItemsFound
   
     if (!items[pokeball] || items[pokeball] <= 0) {
-      console.error('No Poké Balls found');
+      console.info(`No ${pokeball} found for ${user.ldap}`);
       throw new functions.https.HttpsError('out-of-range',
-        'No Poké Balls found');
+        `No ${pokeball} found`);
     }
     // Check that the player has not captured too many Pokémon.
     // If they exceed the 1MB doc limit, bad things can happen.
@@ -138,10 +138,10 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       return getLocation('US-MTV') // Default
     })()
     const now = new Date()
-    const currentBadges = getAllPokemon(user)
+    const userPokemon = getAllPokemon(user)
     try {
       const encounter = group(user, now, location)
-      const availablePokemon = deduplicate(encounter, currentBadges, duplicates)
+      const availablePokemon = deduplicate(encounter, userPokemon, duplicates)
   
       if (availablePokemon.length === 0) {
         throw new functions.https.HttpsError('out-of-range',
@@ -223,7 +223,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         return 0.15 /* Standard 15% */
       })()
       // 5% chance to get a hold item
-      const simpleSelection = new Badge(selectedPokemon).toSimple()
+      const simpleSelection = Badge.fromLegacy(selectedPokemon).toSimple()
       if (HOLD_ITEMS_5[simpleSelection] && Math.random() < ITEM_RATE_RARE) {
         const itemSelect = HOLD_ITEMS_5[simpleSelection]
         if (Array.isArray(itemSelect)) {
@@ -343,15 +343,19 @@ export const release = functions.https.onCall(async (data: ReleaseParams, contex
     }
 
     const user = userDoc.data() as Users.Doc
-    const receivedItems = genReleaseItems(user, pokemon)
+    try {
+      const receivedItems = genReleaseItems(user, pokemon)
+      console.log('Release', userId, pokemon, receivedItems)
+      await t.update(userDoc.ref, {
+        currentBadges: user.currentBadges,
+        pokemon: user.pokemon,
+        items: user.items,
+      })
+    } catch (e) {
+      throw new functions.https.HttpsError('cancelled',
+        `Error in genReleaseItems: ${e}`)
+    }
 
-    console.log('Release', userId, pokemon, receivedItems)
-
-    await t.update(userDoc.ref, {
-      currentBadges: user.currentBadges,
-      pokemon: user.pokemon,
-      items: user.items,
-    })
 
     return receivedItems
   })
@@ -479,7 +483,7 @@ export const swarm_vote = functions.https.onCall(async (data: SwarmVoteParams, c
       throw new functions.https.HttpsError('not-found',
         `${species} is not a real thing.`)
     }
-    if (new Badge(species).personality.shiny) {
+    if (Badge.fromLegacy(species).personality.shiny) {
       throw new functions.https.HttpsError('not-found',
         `${species} is too shiny.`)
     }

@@ -20,7 +20,6 @@ const defaultValues: Users.Doc = {
   strikes: 0,
   battleStadiumRecord: [0, 0, 0, 0],
   raidRecord: [0, 0, 0, 0],
-  currentBadges: [],
   eggs: [],
   hiddenItemsFound: [],
   items: {},
@@ -34,7 +33,6 @@ test('Gatekeeping Sinnoh', t => {
   const common = ENCOUNTERS['pokeball']!
   const userDoc: Users.Doc = {
     ...defaultValues,
-    currentBadges: [],
     eggs: [],
     hiddenItemsFound: [],
     items: {},
@@ -53,7 +51,6 @@ test('Burmy-Sandy', t => {
   const common = ENCOUNTERS['pokeball']!
   const userDoc: Users.Doc = {
     ...defaultValues,
-    currentBadges: [],
     eggs: [],
     hiddenItemsFound: [CATCH_CHARM_RSE],
     items: {},
@@ -106,7 +103,6 @@ test('Duplicate behavior', t => {
 test('AddIf', t => {
   const userDoc: Users.Doc = {
     ...defaultValues,
-    currentBadges: [],
     eggs: [],
     hiddenItemsFound: [],
     items: {},
@@ -127,7 +123,6 @@ test('AddIf', t => {
 test('Unova', t => {
   const userDoc: Users.Doc = {
     ...defaultValues,
-    currentBadges: [],
     eggs: [],
     hiddenItemsFound: [],
     items: {
@@ -165,7 +160,7 @@ test('Release Pokemon', t => {
   // Remove Raichu
   const items = genReleaseItems(userDoc, ['potw-026', 'potw-026'])
   t.deepEqual(items, ['greatball', 'greatball'])
-  t.deepEqual(userDoc.currentBadges, ['potw-245-shiny'])
+  t.deepEqual(userDoc.currentBadges, ['potw-245-shiny' as BadgeId])
   t.deepEqual(userDoc.pokemon, {
     ['1#Yf_4' as BadgeId]: 3,
     ['3#Yf_4' as BadgeId]: 3,
@@ -178,7 +173,7 @@ test('Release Pokemon', t => {
   // Remove Bulb
   const items2 = genReleaseItems(userDoc, ['potw-001'])
   t.deepEqual(items2, ['pokeball'])
-  t.deepEqual(userDoc.currentBadges, ['potw-245-shiny'])
+  t.deepEqual(userDoc.currentBadges, ['potw-245-shiny' as BadgeId])
   t.deepEqual(userDoc.pokemon, {
     ['1#Yf_4' as BadgeId]: 2,
     ['3#Yf_4' as BadgeId]: 3,
@@ -192,7 +187,7 @@ test('Release Pokemon', t => {
   // Remove Venus
   const items3 = genReleaseItems(userDoc, ['potw-003', 'potw-003'])
   t.deepEqual(items3, ['ultraball', 'ultraball'])
-  t.deepEqual(userDoc.currentBadges, ['potw-245-shiny'])
+  t.deepEqual(userDoc.currentBadges, ['potw-245-shiny' as BadgeId])
   t.deepEqual(userDoc.pokemon, {
     ['1#Yf_4' as BadgeId]: 2,
     ['3#Yf_4' as BadgeId]: 1,

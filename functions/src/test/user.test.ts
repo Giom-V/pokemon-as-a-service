@@ -4,7 +4,6 @@ import { Users } from '../db-types'
 import { calculateNetWorth, hasPokemon } from '../users.utils'
 
 const user: Users.Doc = {
-  currentBadges: [],
   eggs: [],
   hiddenItemsFound: [],
   items: {},
