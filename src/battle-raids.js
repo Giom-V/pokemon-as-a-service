@@ -566,13 +566,9 @@ class BattleRaids extends PolymerElement {
   }
 
   updatePokemon(data) {
-    this.currentBadges = data.currentBadges;
     this.items = data.items
     this.handlePasses()
 
-    if (data.settings && data.settings.pokeindex) {
-      this.currentBadges.sort()
-    }
     if (data.lastRaidDate) {
       this.lastRaidDate = data.lastRaidDate
     }

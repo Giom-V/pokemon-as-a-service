@@ -213,17 +213,12 @@ class BattleStadium extends PolymerElement {
   }
 
   async updatePokemon(data) {
-    this.currentBadges = data.currentBadges;
     this.items = data.items;
 
     this.$['match-reset'].style.display = 'inline-flex'
     this.$['leaderboard'].style.display = 'none'
     this.loadLeaderboard()
     this.$['my-record'].style.display = 'inline-block'
-
-    if (data.settings && data.settings.pokeindex) {
-      this.currentBadges.sort()
-    }
 
     if (data.settings && data.settings.flagPicker3) {
       this.flagPicker3 = data.settings.flagPicker3

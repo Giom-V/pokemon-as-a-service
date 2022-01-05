@@ -16,6 +16,7 @@ import * as Pkmn from './shared/pokemon'
 import * as R from './shared/research'
 import { getForecasts } from './utils'
 import { Globe } from './shared/locations-list.js';
+import { getAllPokemon } from './shared/badge-inflate.js';
 
 class MyQuests extends PolymerElement {
   static get template() {
@@ -410,7 +411,7 @@ class MyQuests extends PolymerElement {
     this.questArgs = {
       userJoinedDate: data.lastPokeball,
       location: userLocation, // No way to reliably get secret location data
-      currentBadges: data.currentBadges,
+      currentBadges: getAllPokemon(data),
       items: data.items,
       hiddenItemsFound: data.hiddenItemsFound,
       battleStadiumRecord: data.battleStadiumRecord,
@@ -508,8 +509,6 @@ class MyQuests extends PolymerElement {
     }
 
     try {
-      const {currentBadges, pokedex} = data
-
       const achievementItemsFound = this.$['achievement-items-found']
       achievementItemsFound.innerHTML = ''
       for (const quest of Q.ONEP_ACHIEVEMENTS) {

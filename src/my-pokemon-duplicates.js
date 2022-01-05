@@ -50,11 +50,6 @@ class MyPokemonDuplicates extends PolymerElement {
   }
 
   updatePokemon(userData) {
-    const {currentBadges, settings} = userData;
-    if (settings && settings.pokeindex) {
-      currentBadges.sort()
-    }
-
     this.$.pokemon.update(userData)
     this.$.pokemon.customListener = () => {
       const select = this.$.pokemon.selected

@@ -133,12 +133,8 @@ class DayCare extends PolymerElement {
   }
 
   updatePokemon(data) {
-    this.currentBadges = data.currentBadges;
     this.items = data.items;
 
-    if (data.settings && data.settings.pokeindex) {
-      this.currentBadges.sort()
-    }
     if (data.settings && data.settings.flagPicker3) {
       this.flagPicker3 = data.settings.flagPicker3
       this.elPokemon = this.$['my-collection'].querySelector('#pokemon2')

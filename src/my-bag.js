@@ -191,8 +191,7 @@ class MyBag extends PolymerElement {
   }
 
   async updateBag(userData) {
-    const {currentBadges, items, hiddenItemsFound} = userData;
-    this.currentBadges = currentBadges; // Save Pokémon for later
+    const {items, hiddenItemsFound} = userData;
     this.$['pokemon'].update(userData)
     let htmlOuts = {
       balls: '',

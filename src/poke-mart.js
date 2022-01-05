@@ -16,6 +16,7 @@ import { ITEMS, BAZAAR } from './shared/items-list'
 import { ObjectEntries } from './utils.js';
 import { datastore, get } from './shared/pokemon.js';
 import { Badge } from './shared/badge2.js';
+import { getAllPokemon } from './shared/badge-inflate.js';
 
 class PokeMart extends PolymerElement {
   static get template() {
@@ -196,7 +197,7 @@ class PokeMart extends PolymerElement {
   static get properties() {}
 
   updateBag(userData) {
-    this.currentBadges = userData.currentBadges
+    this.playerPokemon = getAllPokemon(userData)
     this.items = userData.items;
     this.$.pokemon.update(userData)
     this.set('myitems', ObjectEntries(this.items)
@@ -498,7 +499,7 @@ class PokeMart extends PolymerElement {
 
   moveDeleter(ev) {
     // Only show eligible tutorable Pokemon
-    const filter = this.currentBadges.filter(b => new Badge(b).variant)
+    const filter = this.playerPokemon.filter(b => new Badge(b).variant)
     this.$.pokemon.useFilter(filter)
     this.$.pokemon.openDialog()
     this.$.pokemon.onConfirm = ([selection]) => {

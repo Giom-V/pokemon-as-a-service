@@ -15,6 +15,7 @@ import * as Sprite from './shared/sprites.js';
 import * as Pkmn from './shared/pokemon'
 import { Badge } from './shared/badge2.js';
 import * as B3 from './shared/badge3'
+import {getAllPokemon} from './shared/badge-inflate'
 
 class MyPokemon extends PolymerElement {
   static get template() {
@@ -111,10 +112,7 @@ class MyPokemon extends PolymerElement {
   }
 
   updatePokemon(userData) {
-    const {currentBadges, eggs, settings} = userData;
-    if (settings && settings.pokeindex) {
-      currentBadges.sort()
-    }
+    const {eggs} = userData;
 
     this.$.pokemon.update(userData)
     this.$.pokemon.customClick = (species) => {
@@ -123,7 +121,7 @@ class MyPokemon extends PolymerElement {
     this.$.dedupe.onclick = () => {
       // Code based on snippet from shenriot
       const seen = {};
-      for (const badge of currentBadges) {
+      for (const badge of getAllPokemon(userData)) {
         if (!(badge in seen)) {
           seen[badge] = 1;
         } else {
