@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge, IBadge } from '../../shared/src/badge2';
+import { Badge } from '../../shared/src/badge3';
 import {SHINY_CHARM} from '../../shared/src/quests'
 import { ItemEntry, ItemEntryAdventureLog } from './items';
 import * as Pkmn from '../../shared/src/pokemon'
@@ -8,7 +8,7 @@ import { randomItem } from './utils';
 import * as P from '../../shared/src/type-pokemon'
 import { ItemId } from '../../shared/src/type-item';
 import { Users } from './db-types';
-import { hasItem, hasPokemonOrThrows } from './users.utils';
+import { addPokemon, hasItem, hasPokemonOrThrows, removePokemon } from './users.utils';
 import { canBeShiny, generateEgg, mantykeMethod, compatibleEggGroup, daycareItems } from './day-care.utils';
 import {babyProduced} from '../../shared/src/breeding-club'
 import { useItem } from '../../shared/src/items-availablity';
@@ -16,6 +16,7 @@ import { Globe } from '../../shared/src/locations-list';
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { OVALCHARM } from '../../shared/src/quests';
 import { shinyRate } from './game-config';
+import { getAllPokemon } from '../../shared/src/badge-inflate';
 
 const db = admin.firestore()
 
@@ -73,22 +74,22 @@ const COOLDOWN_OVAL_MS = 1000 * 60 * 30 * 1 // 30 Min
  * @param badge Badge interface for the child
  * @deprecated Use generateEgg
  */
-export function updateEggBadge(mother: BadgeId, child: BadgeId, badge: IBadge): void {
+export function updateEggBadge(mother: BadgeId, child: BadgeId, badge: Badge): void {
   const {forms, syncableForms} = Pkmn.get(child)!
   if (forms) {
     // For Pokémon like Shellos, their bred form is based on parent (if valid)
-    const motherBadge = new Badge(mother)
-    if (motherBadge.form) {
-      badge.form = motherBadge.form
+    const motherBadge = Badge.fromLegacy(mother)
+    if (motherBadge.personality.form) {
+      badge.personality.form = motherBadge.personality.form
     } else {
       const randomForm = randomItem(forms)
-      badge.form = randomForm
+      badge.personality.form = randomForm
     }
   }
   if (syncableForms) {
     // For Pokémon like Spinda, their bred form is random
     const randomForm = randomItem(syncableForms)
-    badge.form = randomForm
+    badge.personality.form = randomForm
   }
   // No return, update in-place
 }
@@ -276,7 +277,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       html += 'Your Pokémon evolved!!\n'
 
       const evolution = useItem({
-        currentBadges: user.currentBadges as BadgeId[],
+        currentBadges: getAllPokemon(user),
         hours: 0, // No-op
         item: 'rarecandy', // We already guarantee evo, so just go with it
         items: user.items as any,
@@ -287,15 +288,18 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       // Insert data back to user doc
       await db.runTransaction(async transaction => {
         const userDoc = await transaction.get(userRef)
-        const {currentBadges, items} = userDoc.data()!
+        const txnUser = userDoc.data() as Users.Doc
+        const {items} = txnUser
 
-        currentBadges[evolution.index] = evolution.output
+        removePokemon(txnUser, Badge.fromLegacy(motherSpeciesId))
+        addPokemon(txnUser, Badge.fromLegacy(evolution.output))
         evolution.others?.forEach(badge => {
-          currentBadges.push(badge) // For Shedinja
+          addPokemon(user, Badge.fromLegacy(badge)) // For Shedinja
         })
 
         transaction.update(userRef, {
-          currentBadges, items
+          pokemon: txnUser.pokemon,
+          items
         })
       })
       if (!mother.eggGroup) {
@@ -349,7 +353,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     html += 'Your Pokémon evolved!!\n'
 
     const evolution = useItem({
-      currentBadges: user.currentBadges as BadgeId[],
+      currentBadges: getAllPokemon(user),
       hours: 0, // No-op
       item: 'rarecandy', // We already guarantee evo, so just go with it
       items: user.items as any,
@@ -360,15 +364,18 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     // Insert data back to user doc
     await db.runTransaction(async transaction => {
       const userDoc = await transaction.get(userRef)
-      const {currentBadges, items} = userDoc.data()!
+      const txnUser = userDoc.data() as Users.Doc
+      const {items} = txnUser
       
-      currentBadges[evolution.index] = evolution.output
+      removePokemon(txnUser, Badge.fromLegacy(speciesId))
+      addPokemon(txnUser, Badge.fromLegacy(evolution.output))
       evolution.others?.forEach(badge => {
-        currentBadges.push(badge) // For Shedinja
+        addPokemon(txnUser, Badge.fromLegacy(badge)) // For Shedinja
       })
 
       transaction.update(userRef, {
-        currentBadges, items
+        pokemon: user.pokemon,
+        items
       })
     })
     if (!father.eggGroup) {
@@ -543,7 +550,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     if (motherSpecials.eggConsumed || motherSpecials.itemConsumed) {
       items[motherItem]--
     }
-    const badge = new Badge(egg.species)
+    const badge = Badge.fromLegacy(egg.species)
 
     const eggCanBeShiny = canBeShiny(egg.species as BadgeId)
     if (!specials.shiny && !motherSpecials.shiny && eggCanBeShiny.list) {
@@ -551,19 +558,19 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       const encounterType = isPrivate ? 'daycare' : 'masuda'
       if (!isPrivate && eggCanBeShiny.club) {
         if ((Math.random() / 3) < shinyRate(encounterType, hiddenItemsFound)) {
-          badge.shiny = true
+          badge.personality.shiny = true
         }
       } else {
         if (Math.random() < shinyRate(encounterType, hiddenItemsFound)) {
-          badge.shiny = true
+          badge.personality.shiny = true
         }
       }
     }
 
     if (specials.shiny || motherSpecials.shiny) {
-      badge.shiny = true
+      badge.personality.shiny = true
     }
-    egg.species = badge.toString()
+    egg.species = badge.toLegacyString()
 
     if (!eggs || !Array.isArray(eggs)) {
       eggs = [egg]

@@ -44,7 +44,7 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
     }
     return randomItem(filterBosses) as RaidBoss
   })()
-  const badge = new Badge(simpleBoss.species)
+  const badge = Badge.fromLegacy(simpleBoss.species)
   if (Pkmn.get(simpleBoss.species)!.gender) {
     // Give them a random gender if possible
     badge.personality.gender = randomItem(Pkmn.get(simpleBoss.species)!.gender!)
@@ -56,9 +56,9 @@ const getRaidBoss = (rating: number, location: Location, charms: string[], quest
 
 const checkShiny = (raid) => {
   const raidDefault = (() => {
-    const boss = new Badge(raid.boss)
+    const boss = Badge.fromLegacy(raid.boss)
     for (const booster of BOOSTED_SHINY) {
-      const boostedBadge = new Badge(booster)
+      const boostedBadge = Badge.fromLegacy(booster)
       if (boostedBadge.id === boss.id) {
         return 64 // 4x as likely
       }
@@ -149,7 +149,7 @@ exports.raid_create = functions.https.onCall(async (data, context) => {
   let filterBadges = hostData.currentBadges
   if (rating === 7) {
     filterBadges = filterBadges.filter(
-      b => BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(b).toSimple()))
+      b => BATTLE_TIERS['Tiny Cup'].eligible.includes(Badge.fromLegacy(b).toSimple()))
   }
   const entry: any = {
     host,
@@ -657,7 +657,7 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     prizesMap[userId] = []
     for (let i = 0; i < numPrizes; i++) {
       const prizesArr = [...raidBattleSettings[raid.rating].prizes]
-      const simpleBoss = new Badge(raid.boss).toSimple()
+      const simpleBoss = Badge.fromLegacy(raid.boss).toSimple()
       if (bossPrizes[simpleBoss]) {
         prizesArr.push(...bossPrizes[simpleBoss])
       }
@@ -871,7 +871,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
       const notify: Notification = {
         cat: 'RAID_COMPLETE',
         link: `/raids?${raidId}`,
-        msg: `${new Badge(raid.boss).toLabel()} completed - ${resultLabels[result.result]}`,
+        msg: `${Badge.fromLegacy(raid.boss).toLabel()} completed - ${resultLabels[result.result]}`,
         timestamp: Date.now()
       }
       let {raidActive} = user
@@ -911,7 +911,7 @@ exports.raid_start = functions.runWith(raidStartRuntime).https.onCall(async (dat
 
   // Determine shinyness for raid boss
   if ((Math.random() / raid.rating) < checkShiny(raid)) {
-    const badge = new Badge(raid.boss)
+    const badge = Badge.fromLegacy(raid.boss)
     badge.personality.shiny = true
     raid.boss = badge.toLegacyString()
   }
@@ -999,7 +999,7 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
   const {raidId} = data
   const prizes = await db.runTransaction(async transaction => {
     const raidDoc = await transaction.get(db.collection('raids').doc(raidId))
-    const {boss, prizes, playerList, claimUsers} = raidDoc.data() as DbRaid
+    const {boss, prizes, playerList, claimUsers, location} = raidDoc.data() as DbRaid
     if (!playerList.includes(userId)) {
       throw new functions.https.HttpsError('not-found',
         'You cannot claim prizes')
@@ -1031,7 +1031,10 @@ exports.raid_claim = functions.https.onCall(async (data, context) => {
     }
     console.log('Player', userId, 'claims', prizesToAllocate, raidId)
     // Player then captures the Pokémon
-    addPokemon(user, Badge.fromLegacy(boss as BadgeId))
+    const claimedBoss = Badge.fromLegacy(boss as BadgeId)
+    claimedBoss.personality.pokeball = 'premierball'
+    claimedBoss.personality.location = location
+    addPokemon(user, claimedBoss)
     let {raidActive} = user
     if (!raidActive) {
       raidActive = {}
@@ -1276,7 +1279,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     const notify: Notification = {
       cat: 'RAID_EXPIRE',
       link: `/raids?${doc.id}`,
-      msg: `Your ${new Badge(raid.boss).toLabel()} raid has expired.`,
+      msg: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid has expired.`,
       timestamp: Date.now()
     }
     await db.collection('users').doc(raid.host).update({
@@ -1299,7 +1302,7 @@ export const raid_public_remove = functions.runWith(raidPublicRemoveCron)
     const notify: Notification = {
       cat: 'RAID_RESET',
       link: `/raids?${doc.id}`,
-      msg: `Your ${new Badge(raid.boss).toLabel()} raid was automatically reset after getting stuck somehow.`,
+      msg: `Your ${Badge.fromLegacy(raid.boss).toLabel()} raid was automatically reset after getting stuck somehow.`,
       timestamp: Date.now()
     }
     await db.collection('users').doc(raid.host).update({

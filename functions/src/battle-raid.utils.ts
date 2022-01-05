@@ -1,4 +1,4 @@
-import { Badge } from "../../shared/src/badge2"
+import { Badge } from "../../shared/src/badge3"
 import { DbRaid, Users } from './db-types'
 import { Move, Pokemon } from "./battle/types"
 import { randomItem } from "./utils"
@@ -13,6 +13,8 @@ import { standardBosses } from "../../shared/src/raid-bosses"
 import { getLocation } from "./location"
 import { toRequirements } from "./users"
 import { BadgeId } from "../../shared/src/pokemon/types"
+import { getAllEvolutions } from "../../shared/src/pokemon"
+import { getAllPokemon } from "../../shared/src/badge-inflate"
 
 // STATES
 export const CREATED = 0
@@ -566,11 +568,11 @@ export const raidBattleSettings: RaidBattleSetting[] = [
 ]
 
 export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: string) => {
-  const sprite = new Badge(pkmn).toSprite()
+  const sprite = Badge.fromLegacy(pkmn).toSprite()
   const players = raid.players
   if (!players) return false
   for (const [uid, player] of Object.entries(players)) {
-    const inBattleSprite = new Badge(player.species).toSprite()
+    const inBattleSprite = Badge.fromLegacy(player.species).toSprite()
     if (inBattleSprite === sprite && userId !== uid) {
       return true
     }
@@ -667,10 +669,10 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
 
   const speciesToJoin = (() => {
     if (species === 'first') {
-      let filterBadges = user.currentBadges
+      let filterBadges = getAllPokemon(user)
       if (raid.rating === 7) {
         filterBadges = filterBadges.filter(
-          b => BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(b).toSimple()))
+          b => BATTLE_TIERS['Tiny Cup'].eligible.includes(Badge.fromLegacy(b).toSimple()))
       }
       if (!filterBadges.length) {
         throw new Error('You have no smol Pokémon.')
@@ -684,7 +686,7 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
       }
 
       if (raid.rating === 7 &&
-          !BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(species).toSimple())) {
+          !BATTLE_TIERS['Tiny Cup'].eligible.includes(Badge.fromLegacy(species).toSimple())) {
         throw new Error(`You cannot use ${species}. It is not smol.`)
       }
 

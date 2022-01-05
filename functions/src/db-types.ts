@@ -1,6 +1,6 @@
 import { Type } from "../../shared/src/pokemon/types"
 import { ItemId } from "../../shared/src/type-item"
-import { RegionType, WeatherType } from "../../shared/src/locations-list"
+import { Location, RegionType, WeatherType } from "../../shared/src/locations-list"
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { Tier } from "../../shared/src/battle-tiers"
 import { LocationId } from "../../shared/src/type-location";
@@ -410,19 +410,19 @@ export interface DbRaid {
   players?: {
     [userId: string]: {
       ldap: string
-      species: string
+      species: BadgeId
       ready: boolean
-      item?: string
+      item?: ItemId
       tank?: boolean
     }
   },
   playerList: string[],
   timestamp: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
   timestampLastUpdated: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
-  boss: string
+  boss: BadgeId
   rating: number
   result?: number
-  location: string
+  location: LocationId
   locationLabel: string
   locationWeather: WeatherType
   isPublic: boolean
@@ -430,7 +430,7 @@ export interface DbRaid {
   state: number
   shinyCharm?: boolean
   prizes?: {
-    [userId: string]: string[]
+    [userId: string]: ItemId[]
   }
   claimUsers?: string[]
   matchState?: {
