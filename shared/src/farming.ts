@@ -59,7 +59,7 @@ type FertilizerEncounters = {
   [fertilizer in ItemId]?: BadgeId[]
 }
 
-const feritilizerPokemon: FertilizerEncounters = {
+const fertilizerPokemon: FertilizerEncounters = {
   oran: [],
   miracleseed: [P.Bulbasaur], // For testing purposes
   // Attracts DPPt Grass-type Pokemon and others
@@ -258,19 +258,19 @@ export function getFertilizerPokemon(fertilizer?: ItemId) {
   const pkmn = (() => {
     if (!fertilizer) {
       return undefined
-    } if (!feritilizerPokemon[fertilizer]) {
+    } if (!fertilizerPokemon[fertilizer]) {
       return undefined
     }
-    if (!feritilizerPokemon[fertilizer]!.length) {
+    if (!fertilizerPokemon[fertilizer]!.length) {
       return undefined
     }
-    return randomItem(feritilizerPokemon[fertilizer]!)
+    return randomItem(fertilizerPokemon[fertilizer]!)
   })()
   if (!pkmn) {
     return undefined
   }
-  const entry = Pkmn.get(pkmn)!
-  const badge = Badge.fromLegacy(pkmn)
+  const badge = pkmn.startsWith('potw-') ? Badge.fromLegacy(pkmn) : new Badge(pkmn);
+  const entry = Pkmn.get(badge.toLegacyString())!
   badge.personality.variant = randomVariant(entry)
   if (entry.gender) {
     // Give them a random gender if possible
