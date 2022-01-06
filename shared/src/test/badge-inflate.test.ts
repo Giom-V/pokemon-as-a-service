@@ -11,7 +11,7 @@ test('Test inflation', t => {
   const user = {pokemon, currentBadges} as User
   t.deepEqual(getAllPokemon(user), [
     'potw-001', 'potw-025', 'potw-010-shiny',
-    'potw-195', 'potw-195', /*'potw-195',*/
+    'potw-195', 'potw-195', 'potw-195',
     'potw-479-fan-shiny'
   ])
 })
@@ -24,7 +24,7 @@ test('Stress test inflation', t => {
     '6#4f_4':  3_000,
   }
   // Add more keys to the map
-  for (let i = 10; i < 80; i++) {
+  for (let i = 1; i <= 99; i++) {
     pokemon[`${i}#Yf_4`] = 1_000
     pokemon[`${i}#Yw24`] = 1_000
     pokemon[`${i}#4f_4`] = 1_000
@@ -47,8 +47,7 @@ test('Test deflation', t => {
   const allBadges = getAllPokemon(user)
   const allMap = arrayToMap(allBadges)
   const expected = {
-    // '33#Yf_4': 3,
-    '33#Yf_4': 2, // Hacky fix
+    '33#Yf_4': 3,
     '7v#Yw24': 1,
     '1#Yf_4': 1,
     'p#Yf_4': 2,

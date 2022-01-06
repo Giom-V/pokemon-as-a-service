@@ -1,3 +1,6 @@
+/**
+ * @fileoverview Handle management of Pokemon in a new map data structure.
+ */
 import { BadgeId } from "./pokemon/types";
 import {Badge} from './badge3'
 
@@ -18,10 +21,10 @@ export function inflate(pkmn?: TPokemon): BadgeId[] | undefined {
   if (!pkmn) return undefined
   const inflatedPkmn: BadgeId[] = []
   for (const [badgeId, count] of Object.entries(pkmn)) {
-    // Fix to '2' because that's the max you'd need
-    // at any given time (daycare).
     // If we let this go to its full value of `count`
-    for (let i = 0; i < Math.min(count, 2); i++) {
+    // the memory could be exceeded and result in a crash.
+    // '100' works in the stress test.
+    for (let i = 0; i < Math.min(count, 100); i++) {
       inflatedPkmn.push(badgeId as BadgeId)  
     }
   }
@@ -46,10 +49,10 @@ export function getAllPokemon(user: User) {
 /**
  * Serializes array of badges to the new mappings
  * @param arr Array of legacy badge IDs
+ * @param map Existing map to merge with, optional.
  * @returns Map of new format badges
  */
-export function arrayToMap(arr: BadgeId[]): TPokemon {
-  const map: TPokemon = {}
+export function arrayToMap(arr: BadgeId[], map: TPokemon = {}): TPokemon {
   arr.forEach(p => {
     const b = Badge.fromLegacy(p).toString()
     if (map[b]) map[b]!++
@@ -57,3 +60,14 @@ export function arrayToMap(arr: BadgeId[]): TPokemon {
   })
   return map
 }
+
+// export function getCount(map: TPokemon, predicate: (x: Badge) => boolean) {
+//   let count = 0
+//   for (const [key, value] of Object.entries(map)) {
+//     const willAddCount = predicate(new Badge(key))
+//     if (willAddCount) {
+//       count += value
+//     }
+//   }
+//   return count
+// }
