@@ -952,12 +952,16 @@ export const StatusMap = {
     name: 'Future Seen',
     turnsActive: 0,
     onTurnEnd: (battler, status) => {
-      if (status.turnsActive < 2) return new Log()
+      if (status.turnsActive < 2) {
+        return new Log().debug(`Turn ${status.turnsActive}/2 to do ${status['dmg']} on ${battler.species}`)
+      }
       // Calculate damage
       const dmg = status['dmg']
       removeCondition(battler, 'Future Seen')
-      return new Log().add('The move finally struck!')
-        .push(logDamage(battler, dmg, true))
+      const log = new Log().add('The move finally struck!')
+        .debug(`Deal ${dmg} damage to ${battler.species}`)
+      log.push(logDamage(battler, dmg, true))
+      return log
     }
   }),
   'Hand Helped': ensure({

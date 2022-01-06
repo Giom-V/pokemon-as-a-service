@@ -315,13 +315,13 @@ const ohko = (inp: MoveInput) => {
   }
   if (move.type === 'Ice' && (target.type1 === 'Ice' || target.type2 === 'Ice')) {
     move.accuracy = 0 // Sheer Cold fails on Ice-types
-    return new Log().add('[D] Cannot hit ice types')
+    return new Log().debug('Cannot hit ice types')
   }
   if (move.type === 'Ice' && !(caster.type1 === 'Ice' || caster.type2 === 'Ice')) {
    // 10% accuracy drop if Sheer Cold user is not Ice-type.
-    const log = new Log().add('[D] Acc: ' + move.accuracy)
+    const log = new Log().debug('Acc: ' + move.accuracy)
     move.accuracy -= .1
-    log.add('[D] New acc: ' + move.accuracy)
+    log.debug('New acc: ' + move.accuracy)
     return log
   }
   return new Log()
@@ -1774,11 +1774,15 @@ export const Movepool: Movepool = {
     power: 1.6, accuracy: 1, criticalHit: 0,
     flavor: 'The user foresees an attack of metallic light.',
     aoe: 'Single Opponent',
-    onBeforeMove: ({move}) => {
+    onBeforeMove: ({move, target}) => {
       move.power = 0 // Do no damage this turn
+      if (getCondition(target, 'Future Seen')) {
+        move.failed = true
+        return new Log().add('It has no effect...')
+      }
       return new Log()
     },
-    onAfterMove: ({target, caster, move}) => {
+    onAfterMove: ({target, caster}) => {
       const condition = {...StatusMap['Future Seen']}
       const atkStat = caster.spAttack
       const mult = 1
@@ -1787,7 +1791,7 @@ export const Movepool: Movepool = {
         if (caster.type2 === 'Steel') return 1.5
         return 1
       })()
-      const movePower = move.power
+      const movePower = 1.6
       const defStat = target.spDefense
       const dmg = atkStat * mult * stab * movePower * 1 / defStat * 50
       condition['dmg'] = dmg

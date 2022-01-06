@@ -373,6 +373,10 @@ export interface Field {
  */
 export interface ILog {
   /**
+   * Whether to actually print debug messages
+   */
+  isDebug: boolean
+  /**
    * An ordered list of battle statements.
    */
   msg: string[]
@@ -380,6 +384,10 @@ export interface ILog {
    * Adds a single new string to the battle log.
    */
   add: (msg: string) => ILog
+  /**
+   * Adds a single new debug string to the battle log.
+   */
+  debug: (msg: string) => ILog
   /**
    * Merges a smaller set of logs into the larger battle log.
    */
@@ -390,14 +398,18 @@ export interface ILog {
  * Creates a new, empty Log object
  */
 export class Log implements ILog {
+  isDebug = false
   msg: string[] = []
 
   add(text?: string) {
     if (text) {
-      // Uncomment this line in production to disable debug logging
-      if (text.startsWith('[D]')) return this
+      if (text.startsWith('[D]') && !this.isDebug) return this
       this.msg.push(text)
     }
+    return this
+  }
+  debug(text?: string) {
+    this.msg.push(`[D] ${text}`)
     return this
   }
   push (log?: ILog) {

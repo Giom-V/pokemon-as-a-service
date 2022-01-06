@@ -93,11 +93,11 @@ interface AttackParams {
 export function attack(params: AttackParams): Log {
   const {caster, target, move, field, prefix, casters, targets} = params
   const log = new Log()
-  if (caster.currentHp <= 0) return log.add('[D] Caster fainted') // Pokémon fainted. Exit now.
-  if (move === undefined) return log.add('[D] Move is undefined') // No move is used. Exit now.
+  if (caster.currentHp <= 0) return log.debug('Caster fainted') // Pokémon fainted. Exit now.
+  if (move === undefined) return log.debug('Move is undefined') // No move is used. Exit now.
   if (!target) {
     console.warn('Target undefined', caster, move, prefix)
-    return log.add('[D] Target does not exist')
+    return log.debug('Target does not exist')
   }
   move.failed = false
   // Apply effects before attack occurs
@@ -184,7 +184,7 @@ export function attack(params: AttackParams): Log {
 
   // Will this fail once and not for others? I don't think so?
   log.push(move.onBeforeMove?.(moveInput))
-  if (move.failed) return log.add('[D] Move marked as failed') // No-op. Exit now.
+  if (move.failed) return log.debug('Move marked as failed') // No-op. Exit now.
 
   // Create move
   log.add(`${prefix} ${caster.species} used ${move.name}`)
@@ -772,7 +772,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
         casters: players,
         targets: opponents,
       }
-      log.add(`[D] ${action.move.name} -> ${action.target.species}`)
+      log.debug(`${action.move.name} -> ${action.target.species}`)
       log.push(attack(attackParams))
       if (endOfGame(opponents)) {
         log.matchEnd = 'player'
@@ -787,7 +787,7 @@ export function turn(players: Pokemon[], opponents: Pokemon[], field: Field, tur
         casters: opponents,
         targets: players,
       }
-      log.add(`[D] ${action.move.name} -> ${action.target.species}`)
+      log.debug(`${action.move.name} -> ${action.target.species}`)
       log.push(attack(attackParams))
       if (endOfGame(players)) {
         log.matchEnd = 'opponent'
