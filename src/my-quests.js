@@ -504,8 +504,11 @@ class MyQuests extends PolymerElement {
           complete: step >= researchQuest.steps
         }
       })
-      this.set('research', tempResearch)
+      this.set('research', Object.keys(tempResearch).length ? tempResearch : false)
       this.set('researchLevel', Math.ceil(this.questArgs.researchCompleted/30))
+    } else {
+      this.set('research', false)
+      this.set('researchLevel', 0)
     }
 
     try {
