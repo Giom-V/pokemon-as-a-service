@@ -179,7 +179,7 @@ class MyPokedex extends PolymerElement {
       if (event.path[1].classList.contains('uncaught')) return;
       console.info(`Opening Pokédex entry ${badge}`)
       document.getElementById('dex-pagination').current = 0 // Reset counter
-      openPokedex(badge, undefined, this.currentBadges);
+      openPokedex(badge, undefined, this.myPokemon);
     }
     if (!Pkmn.get(badge)) {
       console.warn(`Pokémon ${badge} is not defined`)
@@ -230,10 +230,10 @@ class MyPokedex extends PolymerElement {
     }
   }
 
-  updatePokemonFormDisplay(currentBadges) {
+  updatePokemonFormDisplay(currentPokemon) {
     // Unown
     const unownSet = new Set()
-    for (const badgeId of currentBadges) {
+    for (const badgeId of currentPokemon) {
       const badge = new Badge(badgeId)
       if (badge.id === 201) {
         unownSet.add(`potw-201-${badge.form}`)
@@ -250,7 +250,7 @@ class MyPokedex extends PolymerElement {
     
     // Variants
     const variantsSet = new Set()
-    for (const badgeId of currentBadges) {
+    for (const badgeId of currentPokemon) {
       const badge = new Badge(badgeId)
       badge.shiny = false
       if (badge.variant) {
@@ -267,8 +267,8 @@ class MyPokedex extends PolymerElement {
   }
 
   updatePokemon(data) {
-    this.currentBadges = getAllPokemon(data)
-    if (Badge.match('potw-201', this.currentBadges, MATCH_REQS).match) {
+    this.myPokemon = getAllPokemon(data)
+    if (Badge.match('potw-201', this.myPokemon, MATCH_REQS).match) {
       this.$['dex-view-unown'].style.display = 'initial'
     }
     if (data.lastRaidDate) {
@@ -301,15 +301,15 @@ class MyPokedex extends PolymerElement {
       },
       living: () => {
         // livingDex
-        this.updatePokedexDisplay(this.currentBadges.map(badgeId => {
+        this.updatePokedexDisplay(this.myPokemon.map(badgeId => {
           return new Badge(badgeId).id
         }))
       },
       unown: () => {
-        this.updatePokemonFormDisplay(this.currentBadges)
+        this.updatePokemonFormDisplay(this.myPokemon)
       },
       variants: () => {
-        this.updatePokemonFormDisplay(this.currentBadges)
+        this.updatePokemonFormDisplay(this.myPokemon)
       }
     }
 
@@ -367,7 +367,7 @@ class MyPokedex extends PolymerElement {
   }
 
   async readShinydex() {
-    this.updatePokedexDisplay(this.currentBadges.filter(badge => {
+    this.updatePokedexDisplay(this.myPokemon.filter(badge => {
       return badge.includes('shiny')
     }).map(badge => {
       return new Badge(badge).id

@@ -8,9 +8,6 @@ const user = {
     darkstone: 0,
     lightstone: 0,
   },
-  currentBadges: [
-    'potw-001',
-  ],
   hiddenItemsFound: [],
   battleStadiumRecord: [0, 5, 0, 0],
   raidRecord: [0, 5, 0, 0],
