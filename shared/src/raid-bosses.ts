@@ -9,7 +9,7 @@ import * as SunCalc from 'suncalc'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: BadgeId[] = [
-  P.Cryogonal,
+  P.Ursaring,
 ]
 
 export interface RaidBoss {
@@ -238,6 +238,17 @@ export const standardBosses: RaidBoss[][] = [
     species: Pokemon(P.Hydreigon, {var: 2}),
   }, {
     species: Pokemon(P.Haxorus, {var: 2}),
+  }, {
+    species: Pokemon(P.Cresselia, {var: 1}),
+    condition: {
+      hints: [{
+        completed: () => {
+          const {phase} = SunCalc.getMoonIllumination(new Date())
+          return phase >= 0.225 && phase <= 0.325 // Quarter-moon
+        },
+        msg: 'The moon is not in the right spot.'
+      }]
+    }
   }],
   /* 6-Star */
   [{
@@ -245,23 +256,19 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 7-Star */
   [{
-    species: Pokemon(P.Bulbasaur, {var: 1}),
+    species: Pokemon(P.Charmander, {var: 1}),
   }, {
-    species: Pokemon(P.Chikorita, {var: 1}),
+    species: Pokemon(P.Cyndaquil, {var: 1}),
   }, {
-    species: Pokemon(P.Treecko, {var: 1}),
+    species: Pokemon(P.Torchic, {var: 1}),
   }, {
-    species: Pokemon(P.Turtwig, {var: 1}),
+    species: Pokemon(P.Chimchar, {var: 1}),
   }, {
-    species: Pokemon(P.Snivy, {var: 1}),
+    species: Pokemon(P.Tepig, {var: 1}),
   }, {
-    species: Pokemon(P.Mantyke, {var: 1}),
+    species: Pokemon(P.Wynaut, {var: 1}),
   }, {
-    species: Pokemon(P.Chingling, {var: 1}),
-  }, {
-    species: Pokemon(P.Budew, {var: 1}),
-  }, {
-    species: Pokemon(P.Riolu, {var: 1}),
+    species: Pokemon(P.Azurill, {var: 1}),
   }],
   /* 8-Star */
   [
