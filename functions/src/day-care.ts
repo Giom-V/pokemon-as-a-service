@@ -277,9 +277,9 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
       html += 'Your Pokémon evolved!!\n'
 
       const evolution = useItem({
-        currentBadges: getAllPokemon(user),
+        pokemon: user.pokemon || {},
         hours: 0, // No-op
-        item: 'rarecandy', // We already guarantee evo, so just go with it
+        item:'rarecandy', // We already guarantee evo, so just go with it
         items: user.items as any,
         location: Globe[user.location],
         target: motherSpeciesId,
@@ -353,7 +353,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     html += 'Your Pokémon evolved!!\n'
 
     const evolution = useItem({
-      currentBadges: getAllPokemon(user),
+      pokemon: user.pokemon || {},
       hours: 0, // No-op
       item: 'rarecandy', // We already guarantee evo, so just go with it
       items: user.items as any,

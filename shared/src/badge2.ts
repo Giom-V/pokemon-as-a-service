@@ -1,3 +1,7 @@
+/**
+ * @deprecated Use Badge3
+ * @fileoverview Performs serialization and deserialization.
+ */
 import * as Pkmn from './pokemon'
 import { BadgeId, PokemonForm, pokemonForms, PokemonGender } from './pokemon/types'
 
@@ -128,7 +132,7 @@ export interface MatchResult {
  * @param other JSON representation of other parts.
  * @returns String serialization of Pokemon badge.
  */
-export function Pokemon(id: BadgeId, other: Partial<IBadge>): BadgeId {
+export function Pokemon(id: BadgeId, other: Partial<IBadge> = {}): BadgeId {
   const pkmn = new Badge(id)
   pkmn.gender = other.gender || ''
   pkmn.variant = other.var

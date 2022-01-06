@@ -189,7 +189,7 @@ export function fromTags(tagArr: number[]) {
  * @param tags List of tag indicies
  * @returns String serialization of Pokemon badge.
  */
-export function Pokemon(id: number, personality: Partial<Personality>, defaultTags?: Tag[], tags?: number[]): BadgeId {
+export function Pokemon(id: number, personality: Partial<Personality> = {}, defaultTags?: Tag[], tags?: number[]): BadgeId {
   const pkmn = new Badge()
   pkmn.id = id
   pkmn.personality = {

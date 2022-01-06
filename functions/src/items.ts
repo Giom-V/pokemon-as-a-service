@@ -109,7 +109,7 @@ export const use_item = functions.https.onCall(async (data: UseItemRequest, cont
       target,
       item,
       items: items as Record<ItemId, number>,
-      currentBadges: getAllPokemon(user),
+      pokemon: user.pokemon || {},
       location: userLocation,
       hours,
     }

@@ -60,7 +60,7 @@ export const hasPokemon = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
   if (!hasPkmn) {
     hasPkmn = true // Be optimistic
     // Check the array next
-    const parr = [...user.currentBadges]
+    const parr = [...user.currentBadges!]
     for (const p of pkmn) {
       const i = parr.indexOf(p)
       // return
@@ -122,17 +122,17 @@ export const removePokemon = (user: Users.Doc, pkmn: Badge, count: number = 1) =
   const badge = pkmn.toString()
   if (badge in user.pokemon && user.pokemon[badge] >= count) {
     user.pokemon[badge] -= count
-  } else if (user.currentBadges.includes(pkmn.toLegacyString())) {
+  } else if (user.currentBadges!.includes(pkmn.toLegacyString())) {
     const legacy = pkmn.toLegacyString()
-    const howMany = user.currentBadges.filter(x => x === legacy).length
+    const howMany = user.currentBadges!.filter(x => x === legacy).length
     if (howMany < count) {
       throw new Error(`User ${user.ldap} does not have ${count} ${legacy}`)
     }
     for (let i = 0; i < count; i++) {
       // Prune each one
-      const index = user.currentBadges.indexOf(legacy)
+      const index = user.currentBadges!.indexOf(legacy)
       if (index !== -1) { // <- This should never happen
-        user.currentBadges.splice(index, 1)
+        user.currentBadges!.splice(index, 1)
       }
     }
   } else {

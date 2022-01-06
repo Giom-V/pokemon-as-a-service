@@ -1,47 +1,55 @@
 import test from 'ava'
 import { EvolutionEntry, EvolutionEntryFunction, ItemAvailability, useItem, getPokemonLevel, getVariantForMove, getEligiblePokemonForMove } from '../items-availablity'
-import * as P from '../type-pokemon'
+import * as P from '../type-pokemon-ids'
 import * as Pkmn from '../pokemon'
 import { Globe } from '../locations-list'
 import { ItemId } from '../items-list'
 import { BadgeId } from '../pokemon/types'
-import { Badge, Pokemon } from '../badge2'
+import { Badge, Pokemon } from '../badge3'
 
 test('Eevee hours', t => {
   const friendship = ItemAvailability.kelpsy!
-  const eevee = P.Eevee
-  const eeveeData = Pkmn.get(eevee)!
-  const evolution = friendship.pokemon[eevee] as EvolutionEntryFunction
-  t.is(evolution(6, eeveeData).badge, P.Umbreon)
-  t.is(evolution(7, eeveeData).badge, P.Espeon)
-  t.is(evolution(17, eeveeData).badge, P.Espeon)
-  t.is(evolution(18, eeveeData).badge, P.Umbreon)
-  t.is(evolution(19, eeveeData).badge, P.Umbreon)
+  const eevee = Pokemon(P.Eevee)
+  const eeveeStr = new Badge(eevee).toLegacyString()
+  const eeveeData = Pkmn.get(eeveeStr)!
+  const umbreon = new Badge(Pokemon(P.Umbreon)).toLegacyString()
+  const espeon = new Badge(Pokemon(P.Espeon)).toLegacyString()
+  const evolution = friendship.pokemon[eeveeStr] as EvolutionEntryFunction
+  t.is(evolution(6, eeveeData).badge, umbreon)
+  t.is(evolution(7, eeveeData).badge, espeon)
+  t.is(evolution(17, eeveeData).badge, espeon)
+  t.is(evolution(18, eeveeData).badge, umbreon)
+  t.is(evolution(19, eeveeData).badge, umbreon)
 })
 
 test('Chingling hours', t => {
   const friendship = ItemAvailability.kelpsy!
-  const chingling = P.Chingling
-  const chinglingData = Pkmn.get(chingling)!
-  const evolution = friendship.pokemon[chingling] as EvolutionEntryFunction
-  t.is(evolution(6, chinglingData).badge, P.Chimecho)
-  t.is(evolution(7, chinglingData).badge, P.Chingling)
-  t.is(evolution(17, chinglingData).badge, P.Chingling)
-  t.is(evolution(18, chinglingData).badge, P.Chimecho)
-  t.is(evolution(19, chinglingData).badge, P.Chimecho)
+  const chingling = Pokemon(P.Chingling)
+  const chinglingStr = new Badge(chingling).toLegacyString()
+  const chinglingData = Pkmn.get(chinglingStr)!
+  const chimechoStr = new Badge(Pokemon(P.Chimecho)).toLegacyString()
+  const evolution = friendship.pokemon[chinglingStr] as EvolutionEntryFunction
+  t.is(evolution(6, chinglingData).badge,  chimechoStr)
+  t.is(evolution(7, chinglingData).badge,  chinglingStr)
+  t.is(evolution(17, chinglingData).badge, chinglingStr)
+  t.is(evolution(18, chinglingData).badge, chimechoStr)
+  t.is(evolution(19, chinglingData).badge, chimechoStr)
 })
 
 test('Gligar and razor fang', t => {
   const razorfang = ItemAvailability.razorfang!
-  const gligar = P.Gligar
-  const evolution = razorfang.pokemon[gligar] as EvolutionEntry
-  t.is(evolution.badge, P.Gliscor)
-  t.false(razorfang.usable(gligar, [], 15))
-  t.true(razorfang.usable(gligar, [], 18))
+  const gligarBadge = Pokemon(P.Gligar)
+  const gligar = new Badge(gligarBadge)
+  const gligarStr = gligar.toLegacyString()
+  const evolution = razorfang.pokemon[gligarStr] as EvolutionEntry
+  const gliscorStr = new Badge(Pokemon(P.Gliscor)).toLegacyString()
+  t.is(evolution.badge, gliscorStr)
+  t.false(razorfang.usable(gligar, {}, 15))
+  t.true(razorfang.usable(gligar, {}, 18))
 })
 
 test('Use item fail precondition', t => {
-  const currentBadges = []
+  const pokemon = {}
   const location = Globe['US-MTV']
   const hours = 1
   const items = {
@@ -50,109 +58,109 @@ test('Use item fail precondition', t => {
 
   // Cannot use Poké Ball
   t.throws(() => useItem({
-    target: P.Abomasnow,
+    target: Pokemon(P.Abomasnow),
     item: 'pokeball',
-    location, currentBadges, hours, items,
+    location, pokemon, hours, items,
   }))
 
   // Abomasnow does not evolve
   t.throws(() => useItem({
-    target: P.Abomasnow,
+    target: Pokemon(P.Abomasnow),
     item: 'rarecandy',
-    location, currentBadges, hours, items,
+    location, pokemon, hours, items,
   }))
 
   // Cannot use item at this time
   t.throws(() => useItem({
-    target: P.Riolu,
+    target: Pokemon(P.Riolu),
     item: 'kelpsy',
-    location, currentBadges, hours, items,
+    location, pokemon, hours, items,
   }))
 })
 
 test('Location evolutions', t => {
-  const Nosepass = Pokemon(P.Nosepass, {var: 1})
+  const Nosepass = Pokemon(P.Nosepass, {variant: 1})
   const Magneton = Pokemon(P.Magneton, {shiny: true})
-  const Eevee2 = Pokemon(P.Eevee, {var: 1, shiny: true})
-  const currentBadges: BadgeId[] = [P.Eevee, Nosepass, Magneton, Eevee2]
+  const Eevee2 = Pokemon(P.Eevee, {variant: 1, shiny: true})
+  const pokemon = {
+    [Pokemon(P.Eevee)]: 1,
+    [Nosepass]: 1,
+    [Magneton]: 1,
+    [Eevee2]: 1,
+  }
   const hours = 1
   const items = {
     pokeball: 1
   } as Record<ItemId, number>
 
   t.deepEqual(useItem({
-    target: P.Eevee,
+    target: Pokemon(P.Eevee),
     item: 'rarecandy',
     location: Globe['BR-GRU'],
-    currentBadges, hours, items,
+    pokemon, hours, items,
   }), {
     consumedItem: true,
-    index: 0,
-    output: P.Leafeon,
+    output: new Badge(Pokemon(P.Leafeon)).toLegacyString(),
   })
 
   t.deepEqual(useItem({
-    target: P.Eevee,
+    target: Pokemon(P.Eevee),
     item: 'rarecandy',
     location: Globe['FI-HEL'],
-    currentBadges, hours, items,
+    pokemon, hours, items,
   }), {
     consumedItem: true,
-    index: 0,
-    output: P.Glaceon,
+    output: new Badge(Pokemon(P.Glaceon)).toLegacyString(),
   })
 
   t.deepEqual(useItem({
     target: Nosepass,
     item: 'rarecandy',
     location: Globe['US-BLD'],
-    currentBadges, hours, items,
+    pokemon, hours, items,
   }), {
     consumedItem: true,
-    index: 1,
-    output: Pokemon(P.Probopass, {var: 1}),
+    output: new Badge(Pokemon(P.Probopass, {variant: 1})).toLegacyString(),
   })
 
   t.deepEqual(useItem({
     target: Magneton,
     item: 'rarecandy',
     location: Globe['US-BLD'],
-    currentBadges, hours, items,
+    pokemon, hours, items,
   }), {
     consumedItem: true,
-    index: 2,
-    output: Pokemon(P.Magnezone, {shiny: true}),
+    output: new Badge(Pokemon(P.Magnezone, {shiny: true})).toLegacyString(),
   })
 
   t.throws(() => useItem({
-    target: P.Eevee,
+    target: Pokemon(P.Eevee),
     item: 'rarecandy',
     location: Globe['US-MTV'],
-    currentBadges, hours, items,
+    pokemon, hours, items,
   }))
 
   t.deepEqual(useItem({
     target: Eevee2,
     item: 'rarecandy',
     location: Globe['FI-HEL'],
-    currentBadges, hours, items,
+    pokemon, hours, items,
   }), {
     consumedItem: true,
-    index: 3,
-    output: Pokemon(P.Glaceon, {shiny: true, var: 1}),
+    output: new Badge(Pokemon(P.Glaceon, {shiny: true, variant: 1})).toLegacyString(),
   })
 })
 
 test('Basic evolutions', t => {
-  const currentBadges: BadgeId[] = [
-    P.Eevee,
-    P.Metapod,
-    P.Magneton,
-    Pokemon(P.Snorunt, {gender: 'female'}),
-    Pokemon(P.Bidoof, {gender: 'female'}),
-    P.Cherubi,
-    Pokemon(P.Kirlia, {gender: 'male'}),
-  ]
+  const pokemon = {
+    [Pokemon(P.Eevee)]: 1,
+    [Pokemon(P.Metapod)]: 1,
+    [Pokemon(P.Magneton)]: 1,
+    [Pokemon(P.Snorunt, {gender: 'female'})]: 1,
+    [Pokemon(P.Bidoof, {gender: 'female'})]: 1,
+    [Pokemon(P.Cherubi)]: 1,
+    [Pokemon(P.Kirlia, {gender: 'male'})]: 1,
+  }
   const hours = 1
   const location = Globe['US-MTV']
   const items = {
@@ -160,69 +168,68 @@ test('Basic evolutions', t => {
   } as Record<ItemId, number>
 
   t.deepEqual(useItem({
-    target: P.Eevee,
+    target: Pokemon(P.Eevee),
     item: 'firestone',
-    location, currentBadges, hours, items,
+    location, pokemon, hours, items,
   }), {
     consumedItem: true,
-    index: 0,
-    output: P.Flareon,
+    output: new Badge(Pokemon(P.Flareon)).toLegacyString(),
   })
 
   t.deepEqual(useItem({
-    target: P.Metapod,
+    target: Pokemon(P.Metapod),
     item: 'expcandyxl',
-    location, currentBadges, hours, items,
+    location, pokemon, hours, items,
   }), {
     consumedItem: true,
-    index: 1,
-    output: P.Butterfree,
+    output: new Badge(Pokemon(P.Butterfree)).toLegacyString(),
   })
 
   t.deepEqual(useItem({
     target: Pokemon(P.Snorunt, {gender: 'female'}),
     item: 'dawnstone',
-    location, currentBadges, hours, items,
+    location, pokemon, hours, items,
   }), {
     consumedItem: true,
-    index: 3,
-    output: Pokemon(P.Froslass, {gender: 'female'}),
+    output: new Badge(Pokemon(P.Froslass, {gender: 'female'})).toLegacyString(),
   })
 
   t.deepEqual(useItem({
     target: Pokemon(P.Bidoof, {gender: 'female'}),
     item: 'rarecandy',
-    location, currentBadges, hours, items,
+    location, pokemon, hours, items,
   }), {
     consumedItem: true,
-    index: 4,
-    output: Pokemon(P.Bibarel, {gender: 'female'}),
+    output: new Badge(Pokemon(P.Bibarel, {gender: 'female'})).toLegacyString(),
   })
 
   const unformedCherubiToFormedCherrim = useItem({
-    target: P.Cherubi,
+    target: Pokemon(P.Cherubi),
     item: 'rarecandy',
-    location, currentBadges, hours, items,
+    location, pokemon, hours, items,
   })
-  const cherrim = new Badge(unformedCherubiToFormedCherrim.output)
-  t.true(['overcast', 'sunshine'].includes(cherrim.form))
+  const cherrim = Badge.fromLegacy(unformedCherubiToFormedCherrim.output)
+  t.true(['overcast', 'sunshine'].includes(cherrim.personality.form))
 
   t.deepEqual(useItem({
     target: Pokemon(P.Kirlia, {gender: 'male'}),
     item: 'dawnstone',
-    location, currentBadges, hours, items,
+    location, pokemon, hours, items,
   }), {
     consumedItem: true,
-    index: 6,
-    output: Pokemon(P.Gallade, {gender: 'male'}),
+    output: new Badge(Pokemon(P.Gallade, {gender: 'male'})).toLegacyString(),
   })
 })
 
 test('Form shifts', t => {
-  const currentBadges: BadgeId[] = [
-    P.Eevee, P.Metapod, P.Castform, P.Castform_Rainy, P.Rotom_Fan,
-    Pokemon(P.Cherrim, {form: 'overcast', shiny: true, var: 1})
-  ]
+  const pokemon = {
+    [Pokemon(P.Eevee)]: 1,
+    [Pokemon(P.Metapod)]: 1,
+    [Pokemon(P.Castform)]: 1,
+    [Pokemon(P.Castform, {form: 'rainy'})]: 1,
+    [Pokemon(P.Rotom, {form: 'fan'})]: 1,
+    [Pokemon(P.Cherrim, {form: 'overcast', shiny: true, variant: 1})]: 1,
+  }
   const hours = 1
   const location = Globe['US-MTV']
   const items = {
@@ -230,58 +237,59 @@ test('Form shifts', t => {
   } as Record<ItemId, number>
 
   t.deepEqual(useItem({
-    target: P.Castform,
+    target: Pokemon(P.Castform),
     item: 'tr-Sunny Day',
-    location, currentBadges, hours, items,
+    location, pokemon, hours, items,
   }), {
     consumedItem: false,
-    index: 2,
-    output: P.Castform_Sunny,
+    output: new Badge(Pokemon(P.Castform, {form: 'sunny'})).toLegacyString(),
   })
 
   t.deepEqual(useItem({
-    target: P.Castform_Rainy,
+    target: Pokemon(P.Castform, {form: 'rainy'}),
     item: 'tr-Sunny Day',
-    location, currentBadges, hours, items,
+    location, pokemon, hours, items,
   }), {
     consumedItem: false,
-    index: 3,
-    output: P.Castform_Sunny,
+    output: new Badge(Pokemon(P.Castform, {form: 'sunny'})).toLegacyString(),
   })
 
   t.deepEqual(useItem({
-    target: P.Castform_Rainy,
+    target: Pokemon(P.Castform, {form: 'rainy'}),
     item: 'tr-Defog',
-    location, currentBadges, hours, items,
+    location, pokemon, hours, items,
   }), {
     consumedItem: false,
-    index: 3,
-    output: P.Castform,
+    output: new Badge(Pokemon(P.Castform)).toLegacyString(),
   })
 
   t.deepEqual(useItem({
-    target: P.Rotom_Fan,
+    target: Pokemon(P.Rotom, {form: 'fan'}),
     item: 'brokenlight',
-    location, currentBadges, hours, items,
+    location, pokemon, hours, items,
   }), {
     consumedItem: false,
-    index: 4,
-    output: P.Rotom,
+    output: new Badge(Pokemon(P.Rotom)).toLegacyString(),
   })
 
   t.deepEqual(useItem({
-    target: Pokemon(P.Cherrim, {form: 'overcast', shiny: true, var: 1}),
+    target: Pokemon(P.Cherrim, {form: 'overcast', shiny: true, variant: 1}),
     item: 'tr-Sunny Day',
-    location, currentBadges, hours, items,
+    location, pokemon, hours, items,
   }), {
     consumedItem: false,
-    index: 5,
-    output: Pokemon(P.Cherrim, {form: 'sunshine', shiny: true, var: 1}),
+    output: new Badge(Pokemon(P.Cherrim, {form: 'sunshine', shiny: true, variant: 1})).toLegacyString(),
   })
 })
 
 test('Functional evolutions', t => {
-  const currentBadges: BadgeId[] = [P.Riolu, P.Nincada, P.Abomasnow, P.Abra, P.Aerodactyl]
+  const pokemon = {
+    [Pokemon(P.Riolu)]: 1,
+    [Pokemon(P.Nincada)]: 1,
+    [Pokemon(P.Abomasnow)]: 1,
+    [Pokemon(P.Abra)]: 1,
+    [Pokemon(P.Aerodactyl)]: 1,
+  }
   const hours = 1
   const location = Globe['US-MTV']
   const items = {
@@ -289,48 +297,46 @@ test('Functional evolutions', t => {
   } as Record<ItemId, number>
 
   t.deepEqual(useItem({
-    target: P.Riolu,
+    target: Pokemon(P.Riolu),
     item: 'kelpsy',
     hours: 12,
-    location, currentBadges, items,
+    location, pokemon, items,
   }), {
     consumedItem: true,
-    index: 0,
-    output: P.Lucario
+    output: new Badge(Pokemon(P.Lucario)).toLegacyString()
   })
 
   t.throws(() => {
     // Noop evolution b/c it's too late at night
     useItem({
-      target: P.Riolu,
+      target: Pokemon(P.Riolu),
       item: 'kelpsy',
       hours: 24,
-      location, currentBadges, items,
+      location, pokemon, items,
     })
   })
 
   t.deepEqual(useItem({
-    target: P.Nincada,
+    target: Pokemon(P.Nincada),
     item: 'rarecandy',
-    hours, location, currentBadges, items,
+    hours, location, pokemon, items,
   }), {
     consumedItem: true,
-    index: 1,
-    output: P.Ninjask,
-    others: [P.Shedinja]
+    output: new Badge(Pokemon(P.Ninjask)).toLegacyString(),
+    others: [new Badge(Pokemon(P.Shedinja)).toLegacyString()]
   })
 })
 
 test('Burmy evolution', t => {
-  const currentBadges: BadgeId[] = [
-    Pokemon(P.Burmy, {gender: 'male'}),
-    P.Burmy_Plant_Female,
-    P.Burmy_Sandy_Female,
-    P.Burmy_Trash_Female,
-    P.Burmy,
-    Pokemon(P.Burmy, {gender: 'male', form: 'plant'}),
-    Pokemon(P.Burmy, {gender: 'male', form: 'plant', var: 1}),
-  ]
+  const pokemon = {
+    [Pokemon(P.Burmy, {gender: 'male'})]: 1,
+    [Pokemon(P.Burmy, {form: 'plant', gender: 'female'})]: 1,
+    [Pokemon(P.Burmy, {form: 'sandy', gender: 'female'})]: 1,
+    [Pokemon(P.Burmy, {form: 'trash', gender: 'female'})]: 1,
+    [Pokemon(P.Burmy)]: 1,
+    [Pokemon(P.Burmy, {gender: 'male', form: 'plant'})]: 1,
+    [Pokemon(P.Burmy, {gender: 'male', form: 'plant', variant: 1})]: 1,
+  }
   const hours = 1
   const location = Globe['US-MTV']
   const items = {
@@ -340,59 +346,54 @@ test('Burmy evolution', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Burmy, {gender: 'male'}),
     item: 'rarecandy',
-    hours, location, currentBadges, items,
+    hours, location, pokemon, items,
   }), {
     consumedItem: true,
-    index: 0,
-    output: Pokemon(P.Mothim, {gender: 'male'}),
+    output: new Badge(Pokemon(P.Mothim, {gender: 'male'})).toLegacyString(),
   })
 
   t.deepEqual(useItem({
-    target: P.Burmy,
+    target: Pokemon(P.Burmy),
     item: 'rarecandy',
-    hours, location, currentBadges, items,
+    hours, location, pokemon, items,
   }), {
     consumedItem: true,
-    index: 4,
-    output: P.Mothim,
+    output: new Badge(Pokemon(P.Mothim)).toLegacyString(),
   })
 
   t.deepEqual(useItem({
-    target: P.Burmy_Trash_Female,
+    target: Pokemon(P.Burmy, {form: 'trash', gender: 'female'}),
     item: 'rarecandy',
-    hours, location, currentBadges, items,
+    hours, location, pokemon, items,
   }), {
     consumedItem: true,
-    index: 3,
-    output: Pokemon(P.Wormadam, {form: 'trash', gender: 'female'}),
+    output: new Badge(Pokemon(P.Wormadam, {form: 'trash', gender: 'female'})).toLegacyString(),
   })
 
   t.deepEqual(useItem({
     target: Pokemon(P.Burmy, {gender: 'male', form: 'plant'}),
     item: 'expcandym',
-    hours, location, currentBadges, items,
+    hours, location, pokemon, items,
   }), {
     consumedItem: true,
-    index: 5,
-    output: Pokemon(P.Mothim, {gender:'male'}),
+    output: new Badge(Pokemon(P.Mothim, {gender:'male'})).toLegacyString(),
   })
 
   t.deepEqual(useItem({
-    target: Pokemon(P.Burmy, {gender: 'male', form: 'plant', var: 1}),
+    target: Pokemon(P.Burmy, {gender: 'male', form: 'plant', variant: 1}),
     item: 'expcandym',
-    hours, location, currentBadges, items,
+    hours, location, pokemon, items,
   }), {
     consumedItem: true,
-    index: 6,
-    output: Pokemon(P.Mothim, {gender:'male', var: 1}),
+    output: new Badge(Pokemon(P.Mothim, {gender:'male', variant: 1})).toLegacyString(),
   })
 })
 
 test('Combee evo', t => {
-  const currentBadges: BadgeId[] = [
-    Pokemon(P.Combee, {gender: 'female'}),
-    Pokemon(P.Combee, {gender: 'male'}),
-  ]
+  const pokemon = {
+    [Pokemon(P.Combee, {gender: 'female'})]: 1,
+    [Pokemon(P.Combee, {gender: 'male'})]: 1,
+  }
   const hours = 1
   const location = Globe['US-MTV']
   const items = {
@@ -402,26 +403,29 @@ test('Combee evo', t => {
   t.deepEqual(useItem({
     target: Pokemon(P.Combee, {gender: 'female'}),
     item: 'rarecandy',
-    hours, location, currentBadges, items,
+    hours, location, pokemon, items,
   }), {
     consumedItem: true,
-    index: 0,
-    output: Pokemon(P.Vespiquen, {gender: 'female'}),
+    output: new Badge(Pokemon(P.Vespiquen, {gender: 'female'})).toLegacyString(),
   })
 
   t.throws(() => {
     useItem({
       target: Pokemon(P.Combee, {gender: 'male'}),
       item: 'rarecandy',
-      hours, location, currentBadges, items,
+      hours, location, pokemon, items,
     })
   })
 })
 
 test('getPokemonLevel', t => {
-  const twenty = getPokemonLevel(50)
-  t.false(twenty.includes(Pokemon(P.Combee, {})))
-  t.true(twenty.includes(Pokemon(P.Combee, {gender: 'female'})))
+  const twenty = getPokemonLevel(21)
+  const combee = Pokemon(P.Combee, {})
+  t.false(twenty.includes(combee), 'Male/Undefined Combee has an evolution')
+  const combeeF = Pokemon(P.Combee, {gender: 'female'})
+  t.log(combeeF)
+  t.log(twenty)
+  t.true(twenty.includes(combeeF), 'Female Combee has no evolutions')
 })
 
 test('getEligiblePokemonForMove', t => {
@@ -431,10 +435,10 @@ test('getEligiblePokemonForMove', t => {
 })
 
 test('getVariantForMove', t => {
-  t.is(getVariantForMove(P.Bulbasaur, 'Mud-Slap'), 1)
-  t.is(getVariantForMove(P.Bulbasaur, 'Growth'), 2)
-  t.is(getVariantForMove(P.Bulbasaur, 'Outrage'), 3)
-  t.is(getVariantForMove(P.Bulbasaur, 'Flamethrower'), undefined)
-  t.is(getVariantForMove(P.Bulbasaur, 'Flamethrower'), undefined)
-  t.is(getVariantForMove(P.Butterfree, 'Confusion'), undefined)
+  t.is(getVariantForMove(Pokemon(P.Bulbasaur), 'Mud-Slap'), 1)
+  t.is(getVariantForMove(Pokemon(P.Bulbasaur), 'Growth'), 2)
+  t.is(getVariantForMove(Pokemon(P.Bulbasaur), 'Outrage'), 3)
+  t.is(getVariantForMove(Pokemon(P.Bulbasaur), 'Flamethrower'), undefined)
+  t.is(getVariantForMove(Pokemon(P.Bulbasaur), 'Flamethrower'), undefined)
+  t.is(getVariantForMove(Pokemon(P.Butterfree), 'Confusion'), undefined)
 })
