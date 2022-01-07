@@ -15,7 +15,7 @@ import * as Pkmn from './shared/pokemon'
 import { ITEMS } from './shared/items-list'
 import './hp-bar'
 import './collapsible-card'
-import { Badge } from './shared/badge2.js';
+import { TeamsBadge } from './shared/badge2.js';
 import { getForecasts, ObjectEntries } from './utils.js';
 import { GLOBAL_QUEST_DATE } from './shared/quests.js';
 import * as RB from './shared/raid-bosses'
@@ -770,7 +770,7 @@ class BattleRaids extends PolymerElement {
         `You have been wishing a lot. Your wish should come true.<br>
           <select id="raid-dialog-pity-select">
           ${validRaids.map(b => 
-            `<option value="${b.species}">${new Badge(b.species).toLabel()}</option>`)
+            `<option value="${b.species}">${new TeamsBadge(b.species).toLabel()}</option>`)
             .join('')}
           </select>
           <br>
@@ -1126,7 +1126,7 @@ class BattleRaids extends PolymerElement {
           id: data.id,
           bossId: data.boss,
           boss: Sprite.pkmn(data.boss),
-          title: new Badge(data.boss).toLabel(),
+          title: new TeamsBadge(data.boss).toLabel(),
           rating: data.rating,
         }
       }).sort((a, b) => {
@@ -1170,7 +1170,7 @@ class BattleRaids extends PolymerElement {
     // Subroutine
     const bossList = (arr) => {
       return arr.map(x => x.species)
-        .map(badgeId => new Badge(badgeId).toLabel())
+        .map(badgeId => new TeamsBadge(badgeId).toLabel())
         .join(', ')
     }
 

@@ -1,4 +1,4 @@
-import { Badge } from "./shared/badge2";
+import { TeamsBadge } from "./shared/badge2";
 import * as Badgex from './shared/badge'
 import * as Sprite from './shared/sprites'
 import * as Pkmn from './shared/pokemon'
@@ -94,7 +94,7 @@ export function openPokedex(badgeId, _, currentBadges) {
 
     // Also include a pagination iff more than one form (TODO)
     const matchingBadges = Object.keys(datastore).filter(badge =>
-      new Badge(badge).toSimple() === new Badge(badgeId).toSimple())
+      new TeamsBadge(badge).toSimple() === new TeamsBadge(badgeId).toSimple())
     if (matchingBadges.length > 1) {
       document.getElementById('dex-pagination').size = matchingBadges.length
       document.getElementById('dex-pagination').onPage = (index) => {

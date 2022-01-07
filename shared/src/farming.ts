@@ -1,4 +1,5 @@
 import { Badge, Pokemon } from "./badge3"
+import { Potw } from './badge2'
 import { Berry, ITEMS } from "./items-list"
 import { BadgeId, PokemonDoc } from "./pokemon/types"
 import { ItemId } from "./items-list"
@@ -64,7 +65,7 @@ const fertilizerPokemon: FertilizerEncounters = {
   miracleseed: [P.Bulbasaur], // For testing purposes
   // Attracts DPPt Grass-type Pokemon and others
   growthmulch: [
-    P.Starly, P.Kricketot, P.Roselia, Pokemon(I.Burmy, {form: 'plant'}), P.Wurmple,
+    P.Starly, P.Kricketot, P.Roselia, Potw(P.Burmy, {form: 'plant'}), P.Wurmple,
     P.Combee, P.Pachirisu, P.Cherubi, P.Tangela,
   ],
   // Attracts DPPt Water-type Pokemon
@@ -88,7 +89,7 @@ const fertilizerPokemon: FertilizerEncounters = {
   ],
   // https://serebii.net/xy/berryfields.shtml
   boostmulch: [
-    P.Ledyba, P.Volbeat, P.Illumise, P.Combee, Pokemon(I.Burmy, {form: 'plant'}),
+    P.Ledyba, P.Volbeat, P.Illumise, P.Combee, Potw(P.Burmy, {form: 'plant'}),
     /*P.Spewpa,*/
   ],
   // Attracts XY Steel-type Pokemon
@@ -104,7 +105,7 @@ const fertilizerPokemon: FertilizerEncounters = {
   ],
   // https://serebii.net/platinum/honeytrees.shtml
   honey: [
-    P.Wurmple, P.Combee, P.Aipom, Pokemon(I.Burmy, {form: 'plant'}), P.Cherubi,
+    P.Wurmple, P.Combee, P.Aipom, Potw(P.Burmy, {form: 'plant'}), P.Cherubi,
     P.Heracross, P.Munchlax,
   ],
   // https://serebii.net/heartgoldsoulsilver/headbutt.shtml
@@ -112,7 +113,7 @@ const fertilizerPokemon: FertilizerEncounters = {
     P.Caterpie, P.Metapod, P.Weedle, P.Kakuna, P.Spearow, P.Venonat,
     P.Exeggcute, P.Hoothoot, P.Ledyba, P.Spinarak, P.Aipom, P.Pineco,
     P.Wurmple, P.Seedot, P.Taillow, P.Shroomish, P.Slakoth, P.Starly,
-    Pokemon(I.Burmy, {form: 'plant'}), P.Combee, P.Cherubi,
+    Potw(P.Burmy, {form: 'plant'}), P.Combee, P.Cherubi,
   ],
   // https://serebii.net/blackwhite/dreamworldattacks.shtml
   featheredmulch: [
@@ -126,7 +127,7 @@ const fertilizerPokemon: FertilizerEncounters = {
   // https://serebii.net/omegarubyalphasapphire/dexnav.shtml
   classicmulch: [
     P.Lillipup, P.Sewaddle, P.Zorua, P.Tympole, P.Gothita,
-    Pokemon(I.Shellos, {form: 'eastsea'}), Pokemon(I.Shellos, {form: 'westsea'}),
+    Potw(P.Shellos, {form: 'eastsea'}), Potw(P.Shellos, {form: 'westsea'}),
     P.Chatot, P.Pidove, P.Krabby, P.Frillish,
     /*P.Skrelp,*/ /*P.Clawitzer,*/ P.Trubbish, P.Gible, P.Sandile,
     P.Dwebble, P.Ponyta, P.Tyrogue, P.Throh, P.Sawk, P.Scraggy,

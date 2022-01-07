@@ -3,7 +3,7 @@ const admin = require('firebase-admin');
 admin.initializeApp();
 
 import test from 'ava'
-import { Badge, Pokemon } from './../../../shared/src/badge2';
+import { TeamsBadge, Potw } from './../../../shared/src/badge2';
 import { compatibleEggGroup, getEggMoveVariation, daycareItems, generateEgg, canBeShiny } from '../day-care.utils'
 import * as P from './../../../shared/src/type-pokemon'
 import { babyProduced } from './../../../shared/src/breeding-club';
@@ -96,8 +96,8 @@ test('Egg moves', t => {
 
   // Ensure this is passed to the baby
   const igglybuffBaby = generateEgg(
-    Pokemon(P.Wigglytuff, {var: 1}),
-    Pokemon(P.Wigglytuff, {var: 1}),
+    Potw(P.Wigglytuff, {var: 1}),
+    Potw(P.Wigglytuff, {var: 1}),
     'MOTHER-LIKE',
     {itemConsumed: false},
   )
@@ -106,29 +106,29 @@ test('Egg moves', t => {
 
 test('Spinda baby has random form', t => {
   const spindaUnobtainable = `${P.Spinda}-form`
-  const spindaBadge = new Badge(spindaUnobtainable)
+  const spindaBadge = new TeamsBadge(spindaUnobtainable)
   t.is(spindaBadge.form, 'form')
-  const spindaBaby = new Badge(generateEgg(P.Spinda, P.Spinda, 'MOTHER-LIKE', {itemConsumed: false}))
+  const spindaBaby = new TeamsBadge(generateEgg(P.Spinda, P.Spinda, 'MOTHER-LIKE', {itemConsumed: false}))
   t.true([...'abcdefghijkl'].includes(spindaBaby.form))
 })
 
 test('generateEgg', t => {
-  const caterpie = Pokemon(P.Caterpie, {})
-  const burmyPlant = Pokemon(P.Burmy, {form: 'plant'})
-  const babyBadge = new Badge(generateEgg(caterpie, burmyPlant, 'MOTHER-LIKE', {itemConsumed: false}))
+  const caterpie = Potw(P.Caterpie, {})
+  const burmyPlant = Potw(P.Burmy, {form: 'plant'})
+  const babyBadge = new TeamsBadge(generateEgg(caterpie, burmyPlant, 'MOTHER-LIKE', {itemConsumed: false}))
   t.not(babyBadge.form, 'plant')
 
-  const gastrodonWest = Pokemon(P.Gastrodon, {form: 'westsea'})
-  const babyBadge2 = new Badge(generateEgg(gastrodonWest, gastrodonWest, 'MOTHER-LIKE', {itemConsumed: false}))
+  const gastrodonWest = Potw(P.Gastrodon, {form: 'westsea'})
+  const babyBadge2 = new TeamsBadge(generateEgg(gastrodonWest, gastrodonWest, 'MOTHER-LIKE', {itemConsumed: false}))
   t.is(babyBadge2.form, 'westsea')
 
-  const snorunt = Pokemon(P.Snorunt, {})
-  const babyBadge3 = new Badge(generateEgg(snorunt, snorunt, 'MOTHER-LIKE', {itemConsumed: false}))
+  const snorunt = Potw(P.Snorunt, {})
+  const babyBadge3 = new TeamsBadge(generateEgg(snorunt, snorunt, 'MOTHER-LIKE', {itemConsumed: false}))
   t.true(['male', 'female'].includes(babyBadge3.gender))
 
-  const butterfree0 = Pokemon(P.Butterfree, {var: 0})
-  const venonat1 = Pokemon(P.Venonat, {var: 1})
-  const babyBadge4 = new Badge(generateEgg(butterfree0, venonat1, 'MOTHER-LIKE', {itemConsumed: false}))
+  const butterfree0 = Potw(P.Butterfree, {var: 0})
+  const venonat1 = Potw(P.Venonat, {var: 1})
+  const babyBadge4 = new TeamsBadge(generateEgg(butterfree0, venonat1, 'MOTHER-LIKE', {itemConsumed: false}))
   t.is(babyBadge4.variant, undefined)
 })
 
@@ -150,7 +150,7 @@ test('Happiny through Incense', t => {
 test('canBeShiny', t => {
   t.deepEqual(canBeShiny(P.Giratina), {list: false, club: false}, 'Giratina cannot be shiny')
   t.deepEqual(canBeShiny(P.Deoxys), {list: true, club: false}, 'Deoxys can be shiny but is not in club')
-  t.deepEqual(canBeShiny(Pokemon(P.Deoxys, {var: 1})), {list: true, club: false}, 'Deoxys can be shiny but is not in club')
-  t.deepEqual(canBeShiny(Pokemon(babyProduced[0], {})), {list: true, club: true}, 'This baby is in the club')
-  t.deepEqual(canBeShiny(Pokemon(babyProduced[0], {var: 1})), {list: true, club: true}, 'This baby is in the club')
+  t.deepEqual(canBeShiny(Potw(P.Deoxys, {var: 1})), {list: true, club: false}, 'Deoxys can be shiny but is not in club')
+  t.deepEqual(canBeShiny(Potw(babyProduced[0], {})), {list: true, club: true}, 'This baby is in the club')
+  t.deepEqual(canBeShiny(Potw(babyProduced[0], {var: 1})), {list: true, club: true}, 'This baby is in the club')
 })

@@ -1,4 +1,4 @@
-import { Badge, Pokemon } from "./badge2"
+import { TeamsBadge, Potw } from "./badge2"
 import * as P from './type-pokemon'
 import { LegendaryQuest } from "./legendary-quests"
 import * as L from "./legendary-quests"
@@ -188,7 +188,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   title: 'The beast in the Lake of Rage',
   gate: CATCH_CHARM_RBY,
   hint: [`Something is stirring in the lake.`],
-  encounter: Pokemon(P.Gyarados, {shiny: true}),
+  encounter: Potw(P.Gyarados, {shiny: true}),
 }, {
   docId: L.LUGIA,
   quest: L.captureLugia,
@@ -375,7 +375,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   title: 'T̶̯̀ḧ̵̜ȅ̶̙ ̵̰͋D̷̤̆ĩ̷̲s̷̙̈́t̵̬͑o̸̞͠r̷̛̦t̸̩̓i̷͚͒o̵̖͊n̶̢̔ ̸͙̆W̶͉͠ö̸͜r̸̫̕l̴̫͂d̴͙̈',
   gate: CATCH_CHARM_RSE,
   hint: ['A portal to another world has opened up.'],
-  encounter: Pokemon(P.Giratina, {form: 'altered'}),
+  encounter: Potw(P.Giratina, {form: 'altered'}),
   recyclable: true,
 }, {
   docId: L.HEATRAN,
@@ -420,7 +420,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   title: 'Flowers are in Bloom',
   gate: CATCH_CHARM_RSE,
   hint: ['Professor Oak has sent you a letter.'],
-  encounter: Pokemon(P.Shaymin, {form: 'land'}),
+  encounter: Potw(P.Shaymin, {form: 'land'}),
   recyclable: true,
 }, {
   docId: L.ARCEUS,
@@ -465,7 +465,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   title: 'The Wicked Djinn of the West',
   gate: CATCH_CHARM_DPPT,
   hint: ['Something wicked this way blows.'],
-  encounter: Pokemon(P.Landorus, {form: 'incarnate'}),
+  encounter: Potw(P.Landorus, {form: 'incarnate'}),
   recyclable: true,
 }, {
   docId: L.VICTINI,
@@ -510,7 +510,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   title: 'The Apprentice',
   gate: CATCH_CHARM_BW,
   hint: ['The Swords of Justice are training a fourth.'],
-  encounter: Pokemon(P.Keldeo, {form: 'ordinary'}),
+  encounter: Potw(P.Keldeo, {form: 'ordinary'}),
   recyclable: true,
 }, {
   docId: L.MELOLETTA,
@@ -519,7 +519,7 @@ export const LEGENDARY_ITEM_QUESTS: Quest[] = [{
   title: 'Folk Tunes',
   gate: CATCH_CHARM_BW,
   hint: ['You hear a familiar song, one sung since ancient times.'],
-  encounter: Pokemon(P.Meloetta, {form: 'aria'}),
+  encounter: Potw(P.Meloetta, {form: 'aria'}),
   recyclable: true,
 }, {
   docId: L.GENESECT,
@@ -606,7 +606,7 @@ export const GLOBAL_QUESTS: GlobalQuest[] = [{
   // docId: 'unavailable',
   dbKey: 'shinyJirachi',
   badge: 'potw-385-shiny',
-  boss: Pokemon(P.Jirachi, {shiny: true, var: 1}),
+  boss: Potw(P.Jirachi, {shiny: true, var: 1}),
   title: 'Shiny Jirachi Raids',
   count: 1_000_000,
   hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Jirachi raids.']
@@ -673,7 +673,7 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
   condition: ({currentBadges}) => {
     const unownSet = new Set<string>()
     currentBadges.forEach(id => {
-      const badge = new Badge(id as BadgeId)
+      const badge = new TeamsBadge(id as BadgeId)
       const isUnown = badge.id === 201 // Unown
       if (isUnown) {
         unownSet.add(badge.form!)
@@ -795,7 +795,7 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   badge: 'potw-152',
   title: 'Chonkorita',
   condition: ({currentBadges}) => {
-    return currentBadges.filter(pkmn => new Badge(pkmn as BadgeId).id === 152).length
+    return currentBadges.filter(pkmn => new TeamsBadge(pkmn as BadgeId).id === 152).length
   },
   hints: [{
     description: 'Collect 255 Chikorita',
@@ -819,7 +819,7 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   badge: 'potw-157  ',
   title: 'Space Typhlosion',
   condition: ({currentBadges}) => {
-    return currentBadges.filter(pkmn => new Badge(pkmn as BadgeId).id === 157).length
+    return currentBadges.filter(pkmn => new TeamsBadge(pkmn as BadgeId).id === 157).length
   },
   hints: [{
     description: 'Catch 10 Typhlosion',
@@ -830,7 +830,7 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   badge: 'mothim-female',
   title: 'Female Mothim',
   condition: ({currentBadges}) => {
-    return currentBadges.filter(pkmn => [412, 413, 414].includes(new Badge(pkmn as BadgeId).id))
+    return currentBadges.filter(pkmn => [412, 413, 414].includes(new TeamsBadge(pkmn as BadgeId).id))
       .length
   },
   hints: [{

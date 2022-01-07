@@ -1,6 +1,6 @@
 import test from 'ava'
 import { optionallyRecycle } from '../recycler'
-import { Pokemon } from '../../../shared/src/badge2'
+import { Potw } from '../../../shared/src/badge2'
 import { AZELF, SHAYMIN, UXIE } from '../../../shared/src/legendary-quests'
 import { BadgeId } from '../../../shared/src/pokemon/types'
 import * as P from '../../../shared/src/type-pokemon'
@@ -23,7 +23,7 @@ test('Reset a pixie', t => {
 
 test('Do not reset formed Shaymin', t => {
   const obtained = [SHAYMIN]
-  const currentBadges: BadgeId[] = [Pokemon(P.Shaymin, {form: 'sky'})]
+  const currentBadges: BadgeId[] = [Potw(P.Shaymin, {form: 'sky'})]
   const {needsUpdate, hiddenItemsFound} = optionallyRecycle(obtained, currentBadges)
   t.false(needsUpdate)
   t.deepEqual(hiddenItemsFound, [SHAYMIN])

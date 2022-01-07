@@ -1,7 +1,7 @@
 import { Badge, MATCH_FILTER, Pokemon } from "./badge3";
 import { Location } from "./locations-list";
 import { datastore } from "./pokemon";
-import { BadgeId, PokemonDoc, PokemonForm } from "./pokemon/types";
+import { BadgeId, PokemonDoc, PokemonForm, PokemonId } from "./pokemon/types";
 import { ItemId } from "./items-list";
 import * as P from './type-pokemon'
 import * as PI from './type-pokemon-ids'
@@ -9,6 +9,7 @@ import * as Pkmn from './pokemon'
 import { MoveId } from "./type-move";
 import randomItem from "./random-item";
 import * as B2 from './badge2'
+import { TPokemon } from "./badge-inflate";
 
 export interface EvolutionEntry {
   /**
@@ -32,138 +33,138 @@ type EvolutionMap = {[pkmnId in BadgeId]?: EvolutionEntry | EvolutionEntryFuncti
 export interface Availability {
   pokemon: EvolutionMap
   filter: BadgeId[]
-  usable: (target: Badge, currentPokemon: {[pkmnId in BadgeId]?: number}, hours: number) => boolean
+  usable: (target: Badge, currentPokemon: TPokemon, hours: number) => boolean
   consumes: (target: Badge) => boolean
 }
 
 const friendshipList: BadgeId[] = [
-  B2.Pokemon(P.Golbat), B2.Pokemon(P.Chansey), B2.Pokemon(P.Eevee), B2.Pokemon(P.Pichu),
-  B2.Pokemon(P.Cleffa), B2.Pokemon(P.Igglybuff), B2.Pokemon(P.Togepi), B2.Pokemon(P.Azurill),
-  B2.Pokemon(P.Budew), B2.Pokemon(P.Chingling), B2.Pokemon(P.Munchlax), B2.Pokemon(P.Buneary),
-  B2.Pokemon(P.Riolu), B2.Pokemon(P.Woobat), B2.Pokemon(P.Swadloon),
+  B2.Potw(P.Golbat), B2.Potw(P.Chansey), B2.Potw(P.Eevee), B2.Potw(P.Pichu),
+  B2.Potw(P.Cleffa), B2.Potw(P.Igglybuff), B2.Potw(P.Togepi), B2.Potw(P.Azurill),
+  B2.Potw(P.Budew), B2.Potw(P.Chingling), B2.Potw(P.Munchlax), B2.Potw(P.Buneary),
+  B2.Potw(P.Riolu), B2.Potw(P.Woobat), B2.Potw(P.Swadloon),
 ]
 
 const friendshipPokemon: EvolutionMap = {
-  [B2.Pokemon(P.Golbat)]: {
-    badge: B2.Pokemon(P.Crobat)
+  [B2.Potw(P.Golbat)]: {
+    badge: B2.Potw(P.Crobat)
   },
-  [B2.Pokemon(P.Chansey)]: {
-    badge: B2.Pokemon(P.Blissey)
+  [B2.Potw(P.Chansey)]: {
+    badge: B2.Potw(P.Blissey)
   },
-  [B2.Pokemon(P.Eevee)]: (hours) => {
+  [B2.Potw(P.Eevee)]: (hours) => {
     if (hours > 6 && hours < 18) {
       return {
-        badge: B2.Pokemon(P.Espeon),
+        badge: B2.Potw(P.Espeon),
       }
     } else {
       return {
-        badge: B2.Pokemon(P.Umbreon),
+        badge: B2.Potw(P.Umbreon),
       }
     }
   },
-  [B2.Pokemon(P.Pichu)]: {
-    badge: B2.Pokemon(P.Pikachu),
+  [B2.Potw(P.Pichu)]: {
+    badge: B2.Potw(P.Pikachu),
   },
-  [B2.Pokemon(P.Cleffa)]: {
-    badge: B2.Pokemon(P.Clefairy),
+  [B2.Potw(P.Cleffa)]: {
+    badge: B2.Potw(P.Clefairy),
   },
-  [B2.Pokemon(P.Igglybuff)]: {
-    badge: B2.Pokemon(P.Jigglypuff),
+  [B2.Potw(P.Igglybuff)]: {
+    badge: B2.Potw(P.Jigglypuff),
   },
-  [B2.Pokemon(P.Togepi)]: {
-    badge: B2.Pokemon(P.Togetic),
+  [B2.Potw(P.Togepi)]: {
+    badge: B2.Potw(P.Togetic),
   },
-  [B2.Pokemon(P.Azurill)]: {
-    badge: B2.Pokemon(P.Marill)
+  [B2.Potw(P.Azurill)]: {
+    badge: B2.Potw(P.Marill)
   },
-  [B2.Pokemon(P.Budew)]: (hours) => {
+  [B2.Potw(P.Budew)]: (hours) => {
     if (hours > 6 && hours < 18) {
       return {
-        badge: B2.Pokemon(P.Roselia),
+        badge: B2.Potw(P.Roselia),
       }
     } else {
       return {
-        badge: B2.Pokemon(P.Budew),
+        badge: B2.Potw(P.Budew),
         noop: true,
       }
     }
   },
-  [B2.Pokemon(P.Buneary)]: {
-    badge: B2.Pokemon(P.Lopunny),
+  [B2.Potw(P.Buneary)]: {
+    badge: B2.Potw(P.Lopunny),
   },
-  [B2.Pokemon(P.Chingling)]: (hours) => {
+  [B2.Potw(P.Chingling)]: (hours) => {
     if (hours > 6 && hours < 18) {
       return {
-        badge: B2.Pokemon(P.Chingling),
+        badge: B2.Potw(P.Chingling),
         noop: true,
       }
     } else {
       return {
-        badge: B2.Pokemon(P.Chimecho),
+        badge: B2.Potw(P.Chimecho),
       }
     }
   },
-  [B2.Pokemon(P.Riolu)]: (hours) => {
+  [B2.Potw(P.Riolu)]: (hours) => {
     if (hours > 6 && hours < 18) {
       return {
-        badge: B2.Pokemon(P.Lucario),
+        badge: B2.Potw(P.Lucario),
       }
     } else {
       return {
-        badge: B2.Pokemon(P.Riolu),
+        badge: B2.Potw(P.Riolu),
         noop: true,
       }
     }
   },
-  [B2.Pokemon(P.Munchlax)]: {
-    badge: B2.Pokemon(P.Snorlax),
+  [B2.Potw(P.Munchlax)]: {
+    badge: B2.Potw(P.Snorlax),
   },
-  [B2.Pokemon(P.Woobat)]: {
-    badge: B2.Pokemon(P.Swoobat),
+  [B2.Potw(P.Woobat)]: {
+    badge: B2.Potw(P.Swoobat),
   },
-  [B2.Pokemon(P.Swadloon)]: {
-    badge: B2.Pokemon(P.Leavanny),
+  [B2.Potw(P.Swadloon)]: {
+    badge: B2.Potw(P.Leavanny),
   },
 }
 
 const RotomFilter = [
-  B2.Pokemon(P.Rotom),
-  B2.Pokemon(P.Rotom, {form: 'fan'}),
-  B2.Pokemon(P.Rotom, {form: 'frost'}),
-  B2.Pokemon(P.Rotom, {form: 'heat'}),
-  B2.Pokemon(P.Rotom, {form: 'mow'}),
-  B2.Pokemon(P.Rotom, {form: 'wash'}),
+  B2.Potw(P.Rotom),
+  B2.Potw(P.Rotom, {form: 'fan'}),
+  B2.Potw(P.Rotom, {form: 'frost'}),
+  B2.Potw(P.Rotom, {form: 'heat'}),
+  B2.Potw(P.Rotom, {form: 'mow'}),
+  B2.Potw(P.Rotom, {form: 'wash'}),
 ]
 
 const RotomMap = (form?: PokemonForm) => {
   return {
-    [B2.Pokemon(P.Rotom)]: {
-      badge: B2.Pokemon(P.Rotom, {form}),
+    [B2.Potw(P.Rotom)]: {
+      badge: B2.Potw(P.Rotom, {form}),
       changeForm: true,
       noop: form === undefined,
     },
-    [B2.Pokemon(P.Rotom, {form: 'fan'})]: {
-      badge: B2.Pokemon(P.Rotom, {form}),
+    [B2.Potw(P.Rotom, {form: 'fan'})]: {
+      badge: B2.Potw(P.Rotom, {form}),
       changeForm: true,
       noop: form === 'fan',
     },
-    [B2.Pokemon(P.Rotom, {form: 'frost'})]: {
-      badge: B2.Pokemon(P.Rotom, {form}),
+    [B2.Potw(P.Rotom, {form: 'frost'})]: {
+      badge: B2.Potw(P.Rotom, {form}),
       changeForm: true,
       noop: form === 'frost',
     },
-    [B2.Pokemon(P.Rotom, {form: 'heat'})]: {
-      badge: B2.Pokemon(P.Rotom, {form}),
+    [B2.Potw(P.Rotom, {form: 'heat'})]: {
+      badge: B2.Potw(P.Rotom, {form}),
       changeForm: true,
       noop: form === 'heat',
     },
-    [B2.Pokemon(P.Rotom, {form: 'mow'})]: {
-      badge: B2.Pokemon(P.Rotom, {form}),
+    [B2.Potw(P.Rotom, {form: 'mow'})]: {
+      badge: B2.Potw(P.Rotom, {form}),
       changeForm: true,
       noop: form === 'mow',
     },
-    [B2.Pokemon(P.Rotom, {form: 'wash'})]: {
-      badge: B2.Pokemon(P.Rotom, {form}),
+    [B2.Potw(P.Rotom, {form: 'wash'})]: {
+      badge: B2.Potw(P.Rotom, {form}),
       changeForm: true,
       noop: form === 'wash',
     },
@@ -214,23 +215,23 @@ function getPokemonMap(level) {
 export const ItemAvailability: {[key in ItemId]?: Availability} = {
   firestone: {
     filter: [
-      B2.Pokemon(P.Vulpix),
-      B2.Pokemon(P.Growlithe),
-      B2.Pokemon(P.Eevee),
-      B2.Pokemon(P.Pansear),
+      B2.Potw(P.Vulpix),
+      B2.Potw(P.Growlithe),
+      B2.Potw(P.Eevee),
+      B2.Potw(P.Pansear),
     ],
     pokemon: {
-      [B2.Pokemon(P.Vulpix)]: {
-        badge: B2.Pokemon(P.Ninetales),
+      [B2.Potw(P.Vulpix)]: {
+        badge: B2.Potw(P.Ninetales),
       },
-      [B2.Pokemon(P.Growlithe)]: {
-        badge: B2.Pokemon(P.Arcanine),
+      [B2.Potw(P.Growlithe)]: {
+        badge: B2.Potw(P.Arcanine),
       },
-      [B2.Pokemon(P.Eevee)]: {
-        badge: B2.Pokemon(P.Flareon)
+      [B2.Potw(P.Eevee)]: {
+        badge: B2.Potw(P.Flareon)
       },
-      [B2.Pokemon(P.Pansear)]: {
-        badge: B2.Pokemon(P.Simisear),
+      [B2.Potw(P.Pansear)]: {
+        badge: B2.Potw(P.Simisear),
       },
     },
     usable: () => true,
@@ -238,27 +239,27 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   leafstone: {
     filter: [
-      B2.Pokemon(P.Gloom),
-      B2.Pokemon(P.Weepinbell),
-      B2.Pokemon(P.Exeggcute),
-      B2.Pokemon(P.Nuzleaf),
-      B2.Pokemon(P.Pansage),
+      B2.Potw(P.Gloom),
+      B2.Potw(P.Weepinbell),
+      B2.Potw(P.Exeggcute),
+      B2.Potw(P.Nuzleaf),
+      B2.Potw(P.Pansage),
     ],
     pokemon: {
-      [B2.Pokemon(P.Gloom)]: {
-        badge: B2.Pokemon(P.Vileplume),
+      [B2.Potw(P.Gloom)]: {
+        badge: B2.Potw(P.Vileplume),
       },
-      [B2.Pokemon(P.Weepinbell)]: {
-        badge: B2.Pokemon(P.Victreebel),
+      [B2.Potw(P.Weepinbell)]: {
+        badge: B2.Potw(P.Victreebel),
       },
-      [B2.Pokemon(P.Exeggcute)]: {
-        badge: B2.Pokemon(P.Exeggutor),
+      [B2.Potw(P.Exeggcute)]: {
+        badge: B2.Potw(P.Exeggutor),
       },
-      [B2.Pokemon(P.Nuzleaf)]: {
-        badge: B2.Pokemon(P.Shiftry),
+      [B2.Potw(P.Nuzleaf)]: {
+        badge: B2.Potw(P.Shiftry),
       },
-      [B2.Pokemon(P.Pansage)]: {
-        badge: B2.Pokemon(P.Simisage),
+      [B2.Potw(P.Pansage)]: {
+        badge: B2.Potw(P.Simisage),
       }
     },
     usable: () => true,
@@ -266,19 +267,19 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   thunderstone: {
     filter: [
-      B2.Pokemon(P.Pikachu),
-      B2.Pokemon(P.Eevee),
-      B2.Pokemon(P.Eelektrik),
+      B2.Potw(P.Pikachu),
+      B2.Potw(P.Eevee),
+      B2.Potw(P.Eelektrik),
     ],
     pokemon: {
-      [B2.Pokemon(P.Pikachu)]: {
-        badge: B2.Pokemon(P.Raichu),
+      [B2.Potw(P.Pikachu)]: {
+        badge: B2.Potw(P.Raichu),
       },
-      [B2.Pokemon(P.Eevee)]: {
-        badge: B2.Pokemon(P.Jolteon),
+      [B2.Potw(P.Eevee)]: {
+        badge: B2.Potw(P.Jolteon),
       },
-      [B2.Pokemon(P.Eelektrik)]: {
-        badge: B2.Pokemon(P.Eelektross),
+      [B2.Potw(P.Eelektrik)]: {
+        badge: B2.Potw(P.Eelektross),
       },
     },
     usable: () => true,
@@ -286,31 +287,31 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   waterstone: {
     filter: [
-      B2.Pokemon(P.Poliwhirl),
-      B2.Pokemon(P.Shellder),
-      B2.Pokemon(P.Staryu),
-      B2.Pokemon(P.Eevee),
-      B2.Pokemon(P.Lombre),
-      B2.Pokemon(P.Panpour),
+      B2.Potw(P.Poliwhirl),
+      B2.Potw(P.Shellder),
+      B2.Potw(P.Staryu),
+      B2.Potw(P.Eevee),
+      B2.Potw(P.Lombre),
+      B2.Potw(P.Panpour),
     ],
     pokemon: {
-      [B2.Pokemon(P.Poliwhirl)]: {
-        badge: B2.Pokemon(P.Poliwrath),
+      [B2.Potw(P.Poliwhirl)]: {
+        badge: B2.Potw(P.Poliwrath),
       },
-      [B2.Pokemon(P.Shellder)]: {
-        badge: B2.Pokemon(P.Cloyster),
+      [B2.Potw(P.Shellder)]: {
+        badge: B2.Potw(P.Cloyster),
       },
-      [B2.Pokemon(P.Staryu)]: {
-        badge: B2.Pokemon(P.Starmie),
+      [B2.Potw(P.Staryu)]: {
+        badge: B2.Potw(P.Starmie),
       },
-      [B2.Pokemon(P.Eevee)]: {
-        badge: B2.Pokemon(P.Vaporeon),
+      [B2.Potw(P.Eevee)]: {
+        badge: B2.Potw(P.Vaporeon),
       },
-      [B2.Pokemon(P.Lombre)]: {
-        badge: B2.Pokemon(P.Ludicolo),
+      [B2.Potw(P.Lombre)]: {
+        badge: B2.Potw(P.Ludicolo),
       },
-      [B2.Pokemon(P.Panpour)]: {
-        badge: B2.Pokemon(P.Simipour),
+      [B2.Potw(P.Panpour)]: {
+        badge: B2.Potw(P.Simipour),
       }
     },
     usable: () => true,
@@ -318,31 +319,31 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   moonstone: {
     filter: [
-      B2.Pokemon(P.Nidorina),
-      B2.Pokemon(P.Nidorino),
-      B2.Pokemon(P.Clefairy),
-      B2.Pokemon(P.Jigglypuff),
-      B2.Pokemon(P.Skitty),
-      B2.Pokemon(P.Munna),
+      B2.Potw(P.Nidorina),
+      B2.Potw(P.Nidorino),
+      B2.Potw(P.Clefairy),
+      B2.Potw(P.Jigglypuff),
+      B2.Potw(P.Skitty),
+      B2.Potw(P.Munna),
     ],
     pokemon: {
-      [B2.Pokemon(P.Nidorina)]: {
-        badge: B2.Pokemon(P.Nidoqueen),
+      [B2.Potw(P.Nidorina)]: {
+        badge: B2.Potw(P.Nidoqueen),
       },
-      [B2.Pokemon(P.Nidorino)]: {
-        badge: B2.Pokemon(P.Nidoking),
+      [B2.Potw(P.Nidorino)]: {
+        badge: B2.Potw(P.Nidoking),
       },
-      [B2.Pokemon(P.Clefairy)]: {
-        badge: B2.Pokemon(P.Clefable),
+      [B2.Potw(P.Clefairy)]: {
+        badge: B2.Potw(P.Clefable),
       },
-      [B2.Pokemon(P.Jigglypuff)]: {
-        badge: B2.Pokemon(P.Wigglytuff),
+      [B2.Potw(P.Jigglypuff)]: {
+        badge: B2.Potw(P.Wigglytuff),
       },
-      [B2.Pokemon(P.Skitty)]: {
-        badge: B2.Pokemon(P.Delcatty),
+      [B2.Potw(P.Skitty)]: {
+        badge: B2.Potw(P.Delcatty),
       },
-      [B2.Pokemon(P.Munna)]: {
-        badge: B2.Pokemon(P.Musharna),
+      [B2.Potw(P.Munna)]: {
+        badge: B2.Potw(P.Musharna),
       },
     },
     usable: () => true,
@@ -350,23 +351,23 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   sunstone: {
     filter: [
-      B2.Pokemon(P.Gloom),
-      B2.Pokemon(P.Sunkern),
-      B2.Pokemon(P.Cottonee),
-      B2.Pokemon(P.Petilil),
+      B2.Potw(P.Gloom),
+      B2.Potw(P.Sunkern),
+      B2.Potw(P.Cottonee),
+      B2.Potw(P.Petilil),
     ],
     pokemon: {
-      [B2.Pokemon(P.Gloom)]: {
-        badge: B2.Pokemon(P.Bellossom),
+      [B2.Potw(P.Gloom)]: {
+        badge: B2.Potw(P.Bellossom),
       },
-      [B2.Pokemon(P.Sunkern)]: {
-        badge: B2.Pokemon(P.Sunflora),
+      [B2.Potw(P.Sunkern)]: {
+        badge: B2.Potw(P.Sunflora),
       },
-      [B2.Pokemon(P.Cottonee)]: {
-        badge: B2.Pokemon(P.Whimsicott),
+      [B2.Potw(P.Cottonee)]: {
+        badge: B2.Potw(P.Whimsicott),
       },
-      [B2.Pokemon(P.Petilil)]: {
-        badge: B2.Pokemon(P.Lilligant),
+      [B2.Potw(P.Petilil)]: {
+        badge: B2.Potw(P.Lilligant),
       },
       // 'potw-694': {
       //   badge: 'potw-695',
@@ -379,19 +380,19 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   duskstone: {
     filter: [
-      B2.Pokemon(P.Murkrow),
-      B2.Pokemon(P.Misdreavus),
-      B2.Pokemon(P.Lampent),
+      B2.Potw(P.Murkrow),
+      B2.Potw(P.Misdreavus),
+      B2.Potw(P.Lampent),
     ],
     pokemon: {
-      [B2.Pokemon(P.Murkrow)]: {
-        badge: B2.Pokemon(P.Honchkrow),
+      [B2.Potw(P.Murkrow)]: {
+        badge: B2.Potw(P.Honchkrow),
       },
-      [B2.Pokemon(P.Misdreavus)]: {
-        badge: B2.Pokemon(P.Mismagius),
+      [B2.Potw(P.Misdreavus)]: {
+        badge: B2.Potw(P.Mismagius),
       },
-      [B2.Pokemon(P.Lampent)]: {
-        badge: B2.Pokemon(P.Chandelure),
+      [B2.Potw(P.Lampent)]: {
+        badge: B2.Potw(P.Chandelure),
       }
     },
     usable: () => true,
@@ -399,19 +400,19 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   shinystone: {
     filter: [
-      B2.Pokemon(P.Togetic),
-      B2.Pokemon(P.Roselia),
-      B2.Pokemon(P.Minccino),
+      B2.Potw(P.Togetic),
+      B2.Potw(P.Roselia),
+      B2.Potw(P.Minccino),
     ],
     pokemon: {
-      [B2.Pokemon(P.Togetic)]: {
-        badge: B2.Pokemon(P.Togekiss),
+      [B2.Potw(P.Togetic)]: {
+        badge: B2.Potw(P.Togekiss),
       },
-      [B2.Pokemon(P.Roselia)]: {
-        badge: B2.Pokemon(P.Roserade),
+      [B2.Potw(P.Roselia)]: {
+        badge: B2.Potw(P.Roserade),
       },
-      [B2.Pokemon(P.Minccino)]: {
-        badge: B2.Pokemon(P.Cinccino),
+      [B2.Potw(P.Minccino)]: {
+        badge: B2.Potw(P.Cinccino),
       },
     },
     usable: () => true,
@@ -419,15 +420,15 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   dawnstone: {
     filter: [
-      B2.Pokemon(P.Snorunt, {gender: 'female'}),
-      B2.Pokemon(P.Kirlia, {gender: 'male'}),
+      B2.Potw(P.Snorunt, {gender: 'female'}),
+      B2.Potw(P.Kirlia, {gender: 'male'}),
     ],
     pokemon: {
-      [B2.Pokemon(P.Snorunt, {gender: 'female'})]: {
-        badge: B2.Pokemon(P.Froslass)
+      [B2.Potw(P.Snorunt, {gender: 'female'})]: {
+        badge: B2.Potw(P.Froslass)
       },
-      [B2.Pokemon(P.Kirlia, {gender: 'male'})]: {
-        badge: B2.Pokemon(P.Gallade),
+      [B2.Potw(P.Kirlia, {gender: 'male'})]: {
+        badge: B2.Potw(P.Gallade),
       }
     },
     usable: () => true,
@@ -435,11 +436,11 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   protein: {
     filter: [
-      B2.Pokemon(P.Tyrogue),
+      B2.Potw(P.Tyrogue),
     ],
     pokemon: {
-      [B2.Pokemon(P.Tyrogue)]: {
-        badge: B2.Pokemon(P.Hitmonlee),
+      [B2.Potw(P.Tyrogue)]: {
+        badge: B2.Potw(P.Hitmonlee),
       }
     },
     usable: () => true,
@@ -447,11 +448,11 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   iron: {
     filter: [
-      B2.Pokemon(P.Tyrogue),
+      B2.Potw(P.Tyrogue),
     ],
     pokemon: {
-      [B2.Pokemon(P.Tyrogue)]: {
-        badge: B2.Pokemon(P.Hitmonchan),
+      [B2.Potw(P.Tyrogue)]: {
+        badge: B2.Potw(P.Hitmonchan),
       }
     },
     usable: () => true,
@@ -459,11 +460,11 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   carbos: {
     filter: [
-      B2.Pokemon(P.Tyrogue),
+      B2.Potw(P.Tyrogue),
     ],
     pokemon: {
-      [B2.Pokemon(P.Tyrogue)]: {
-        badge: B2.Pokemon(P.Hitmontop),
+      [B2.Potw(P.Tyrogue)]: {
+        badge: B2.Potw(P.Hitmontop),
       }
     },
     usable: () => true,
@@ -498,11 +499,11 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   prismscale: {
     filter: [
-      B2.Pokemon(P.Feebas),
+      B2.Potw(P.Feebas),
     ],
     pokemon: {
-      [B2.Pokemon(P.Feebas)]: {
-        badge: B2.Pokemon(P.Milotic),
+      [B2.Potw(P.Feebas)]: {
+        badge: B2.Potw(P.Milotic),
       }
     },
     usable: () => true,
@@ -510,11 +511,11 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   razorclaw: {
     filter: [
-      B2.Pokemon(P.Sneasel),
+      B2.Potw(P.Sneasel),
     ],
     pokemon: {
-      [B2.Pokemon(P.Sneasel)]: {
-        badge: B2.Pokemon(P.Weavile),
+      [B2.Potw(P.Sneasel)]: {
+        badge: B2.Potw(P.Weavile),
       }
     },
     usable: (_, __, hours) => {
@@ -525,11 +526,11 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   razorfang: {
     filter: [
-      B2.Pokemon(P.Gligar),
+      B2.Potw(P.Gligar),
     ],
     pokemon: {
-      [B2.Pokemon(P.Gligar)]: {
-        badge: B2.Pokemon(P.Gliscor),
+      [B2.Potw(P.Gligar)]: {
+        badge: B2.Potw(P.Gliscor),
       }
     },
     usable: (_, __, hours) => {
@@ -540,11 +541,11 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   ovalstone: {
     filter: [
-      B2.Pokemon(P.Happiny)
+      B2.Potw(P.Happiny)
     ],
     pokemon: {
-      [B2.Pokemon(P.Happiny)]: {
-        badge: B2.Pokemon(P.Chansey),
+      [B2.Potw(P.Happiny)]: {
+        badge: B2.Potw(P.Chansey),
       }
     },
     usable: (_, __, hours) => {
@@ -555,11 +556,11 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   'tm-Rollout': {
     filter: [
-      B2.Pokemon(P.Lickitung),
+      B2.Potw(P.Lickitung),
     ],
     pokemon: {
-      [B2.Pokemon(P.Lickitung)]: {
-        badge: B2.Pokemon(P.Lickilicky),
+      [B2.Potw(P.Lickitung)]: {
+        badge: B2.Potw(P.Lickilicky),
       }
     },
     usable: () => true,
@@ -567,11 +568,11 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   'tm-Double Hit': {
     filter: [
-      B2.Pokemon(P.Aipom),
+      B2.Potw(P.Aipom),
     ],
     pokemon: {
-      [B2.Pokemon(P.Aipom)]: {
-        badge: B2.Pokemon(P.Ambipom),
+      [B2.Potw(P.Aipom)]: {
+        badge: B2.Potw(P.Ambipom),
       }
     },
     usable: () => true,
@@ -579,19 +580,19 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   'tm-Ancient Power': {
     filter: [
-      B2.Pokemon(P.Tangela),
-      B2.Pokemon(P.Yanma),
-      B2.Pokemon(P.Piloswine),
+      B2.Potw(P.Tangela),
+      B2.Potw(P.Yanma),
+      B2.Potw(P.Piloswine),
     ],
     pokemon: {
-      [B2.Pokemon(P.Tangela)]: {
-        badge: B2.Pokemon(P.Tangrowth),
+      [B2.Potw(P.Tangela)]: {
+        badge: B2.Potw(P.Tangrowth),
       },
-      [B2.Pokemon(P.Yanma)]: {
-        badge: B2.Pokemon(P.Yanmega),
+      [B2.Potw(P.Yanma)]: {
+        badge: B2.Potw(P.Yanmega),
       },
-      [B2.Pokemon(P.Piloswine)]: {
-        badge: B2.Pokemon(P.Mamoswine),
+      [B2.Potw(P.Piloswine)]: {
+        badge: B2.Potw(P.Mamoswine),
       }
     },
     usable: () => true,
@@ -599,15 +600,15 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   'tr-Mimic': {
     filter: [
-      B2.Pokemon(P.Bonsly),
-      B2.Pokemon(P.Mime_Jr),
+      B2.Potw(P.Bonsly),
+      B2.Potw(P.Mime_Jr),
     ],
     pokemon: {
-      [B2.Pokemon(P.Bonsly)]: {
-        badge: B2.Pokemon(P.Sudowoodo),
+      [B2.Potw(P.Bonsly)]: {
+        badge: B2.Potw(P.Sudowoodo),
       },
-      [B2.Pokemon(P.Mime_Jr)]: {
-        badge: B2.Pokemon(P.Mr_Mime),
+      [B2.Potw(P.Mime_Jr)]: {
+        badge: B2.Potw(P.Mr_Mime),
       }
     },
     usable: () => true,
@@ -615,29 +616,29 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   'tr-Sunny Day': {
     filter: [
-      B2.Pokemon(P.Castform),
-      B2.Pokemon(P.Castform, {form: 'rainy'}),
-      B2.Pokemon(P.Castform, {form: 'snowy'}),
-      B2.Pokemon(P.Cherrim),
-      B2.Pokemon(P.Cherrim, {form: 'overcast'})],
+      B2.Potw(P.Castform),
+      B2.Potw(P.Castform, {form: 'rainy'}),
+      B2.Potw(P.Castform, {form: 'snowy'}),
+      B2.Potw(P.Cherrim),
+      B2.Potw(P.Cherrim, {form: 'overcast'})],
     pokemon: {
-      [B2.Pokemon(P.Castform)]: {
-        badge: B2.Pokemon(P.Castform, {form: 'sunny'}),
+      [B2.Potw(P.Castform)]: {
+        badge: B2.Potw(P.Castform, {form: 'sunny'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Castform, {form: 'rainy'})]: {
-        badge: B2.Pokemon(P.Castform, {form: 'sunny'}),
+      [B2.Potw(P.Castform, {form: 'rainy'})]: {
+        badge: B2.Potw(P.Castform, {form: 'sunny'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Castform, {form: 'rainy'})]: {
-        badge: B2.Pokemon(P.Castform, {form: 'sunny'}),
+      [B2.Potw(P.Castform, {form: 'rainy'})]: {
+        badge: B2.Potw(P.Castform, {form: 'sunny'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Cherrim)]: {
-        badge: B2.Pokemon(P.Cherrim, {form: 'sunshine'}),
+      [B2.Potw(P.Cherrim)]: {
+        badge: B2.Potw(P.Cherrim, {form: 'sunshine'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Cherrim, {form: 'overcast'})]: {
+      [B2.Potw(P.Cherrim, {form: 'overcast'})]: {
         badge: `${P.Cherrim}-sunshine`,
         changeForm: true,
       }
@@ -647,21 +648,21 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   'tr-Rain Dance': {
     filter: [
-      B2.Pokemon(P.Castform),
-      B2.Pokemon(P.Castform, {form: 'sunny'}),
-      B2.Pokemon(P.Castform, {form: 'snowy'}),
+      B2.Potw(P.Castform),
+      B2.Potw(P.Castform, {form: 'sunny'}),
+      B2.Potw(P.Castform, {form: 'snowy'}),
     ],
     pokemon: {
-      [B2.Pokemon(P.Castform)]: {
-        badge: B2.Pokemon(P.Castform, {form: 'rainy'}),
+      [B2.Potw(P.Castform)]: {
+        badge: B2.Potw(P.Castform, {form: 'rainy'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Castform, {form: 'sunny'})]: {
-        badge: B2.Pokemon(P.Castform, {form: 'rainy'}),
+      [B2.Potw(P.Castform, {form: 'sunny'})]: {
+        badge: B2.Potw(P.Castform, {form: 'rainy'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Castform, {form: 'snowy'})]: {
-        badge: B2.Pokemon(P.Castform, {form: 'rainy'}),
+      [B2.Potw(P.Castform, {form: 'snowy'})]: {
+        badge: B2.Potw(P.Castform, {form: 'rainy'}),
         changeForm: true,
       },
     },
@@ -670,21 +671,21 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   'tr-Hail': {
     filter: [
-      B2.Pokemon(P.Castform),
-      B2.Pokemon(P.Castform, {form: 'rainy'}),
-      B2.Pokemon(P.Castform, {form: 'sunny'}),
+      B2.Potw(P.Castform),
+      B2.Potw(P.Castform, {form: 'rainy'}),
+      B2.Potw(P.Castform, {form: 'sunny'}),
     ],
     pokemon: {
-      [B2.Pokemon(P.Castform)]: {
-        badge: B2.Pokemon(P.Castform, {form: 'snowy'}),
+      [B2.Potw(P.Castform)]: {
+        badge: B2.Potw(P.Castform, {form: 'snowy'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Castform, {form: 'rainy'})]: {
-        badge: B2.Pokemon(P.Castform, {form: 'snowy'}),
+      [B2.Potw(P.Castform, {form: 'rainy'})]: {
+        badge: B2.Potw(P.Castform, {form: 'snowy'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Castform, {form: 'sunny'})]: {
-        badge: B2.Pokemon(P.Castform, {form: 'snowy'}),
+      [B2.Potw(P.Castform, {form: 'sunny'})]: {
+        badge: B2.Potw(P.Castform, {form: 'snowy'}),
         changeForm: true,
       },
     },
@@ -693,56 +694,56 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   'tr-Defog': {
     filter: [
-      B2.Pokemon(P.Castform, {form: 'sunny'}),
-      B2.Pokemon(P.Castform, {form: 'rainy'}),
-      B2.Pokemon(P.Castform, {form: 'snowy'}),
-      B2.Pokemon(P.Cherrim, {form: 'sunshine'}),
-      B2.Pokemon(P.Giratina, {form: 'origin'}),
-      B2.Pokemon(P.Shaymin, {form: 'sky'}),
-      B2.Pokemon(P.Meloetta, {form: 'pirouette'}),
-      B2.Pokemon(P.Keldeo, {form: 'resolute'}),
-      B2.Pokemon(P.Kyurem, {form: 'black'}),
-      B2.Pokemon(P.Kyurem, {form: 'white'}),
+      B2.Potw(P.Castform, {form: 'sunny'}),
+      B2.Potw(P.Castform, {form: 'rainy'}),
+      B2.Potw(P.Castform, {form: 'snowy'}),
+      B2.Potw(P.Cherrim, {form: 'sunshine'}),
+      B2.Potw(P.Giratina, {form: 'origin'}),
+      B2.Potw(P.Shaymin, {form: 'sky'}),
+      B2.Potw(P.Meloetta, {form: 'pirouette'}),
+      B2.Potw(P.Keldeo, {form: 'resolute'}),
+      B2.Potw(P.Kyurem, {form: 'black'}),
+      B2.Potw(P.Kyurem, {form: 'white'}),
     ],
     pokemon: {
-      [B2.Pokemon(P.Castform, {form: 'sunny'})]: {
-        badge: B2.Pokemon(P.Castform),
+      [B2.Potw(P.Castform, {form: 'sunny'})]: {
+        badge: B2.Potw(P.Castform),
         changeForm: true,
       },
-      [B2.Pokemon(P.Castform, {form: 'rainy'})]: {
-        badge: B2.Pokemon(P.Castform),
+      [B2.Potw(P.Castform, {form: 'rainy'})]: {
+        badge: B2.Potw(P.Castform),
         changeForm: true,
       },
-      [B2.Pokemon(P.Castform, {form: 'snowy'})]: {
-        badge: B2.Pokemon(P.Castform),
+      [B2.Potw(P.Castform, {form: 'snowy'})]: {
+        badge: B2.Potw(P.Castform),
         changeForm: true,
       },
-      [B2.Pokemon(P.Cherrim, {form: 'sunshine'})]: {
-        badge: B2.Pokemon(P.Cherrim, {form: 'overcast'}),
+      [B2.Potw(P.Cherrim, {form: 'sunshine'})]: {
+        badge: B2.Potw(P.Cherrim, {form: 'overcast'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Giratina, {form: 'origin'})]: {
-        badge: B2.Pokemon(P.Giratina, {form: 'altered'}),
+      [B2.Potw(P.Giratina, {form: 'origin'})]: {
+        badge: B2.Potw(P.Giratina, {form: 'altered'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Shaymin, {form: 'sky'})]: {
-        badge: B2.Pokemon(P.Shaymin, {form: 'land'}),
+      [B2.Potw(P.Shaymin, {form: 'sky'})]: {
+        badge: B2.Potw(P.Shaymin, {form: 'land'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Keldeo, {form: 'resolute'})]: {
-        badge: B2.Pokemon(P.Keldeo, {form: 'ordinary'}),
+      [B2.Potw(P.Keldeo, {form: 'resolute'})]: {
+        badge: B2.Potw(P.Keldeo, {form: 'ordinary'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Meloetta, {form: 'pirouette'})]: {
-        badge: B2.Pokemon(P.Meloetta, {form: 'aria'}),
+      [B2.Potw(P.Meloetta, {form: 'pirouette'})]: {
+        badge: B2.Potw(P.Meloetta, {form: 'aria'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Kyurem, {form: 'black'})]: {
-        badge: B2.Pokemon(P.Kyurem),
+      [B2.Potw(P.Kyurem, {form: 'black'})]: {
+        badge: B2.Potw(P.Kyurem),
         changeForm: true,
       },
-      [B2.Pokemon(P.Kyurem, {form: 'white'})]: {
-        badge: B2.Pokemon(P.Kyurem),
+      [B2.Potw(P.Kyurem, {form: 'white'})]: {
+        badge: B2.Potw(P.Kyurem),
         changeForm: true,
       },
     },
@@ -750,10 +751,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   'tm-Relic Song': {
-    filter: [B2.Pokemon(P.Meloetta, {form: 'aria'})],
+    filter: [B2.Potw(P.Meloetta, {form: 'aria'})],
     pokemon: {
-      [B2.Pokemon(P.Meloetta, {form: 'aria'})]: {
-        badge: B2.Pokemon(P.Meloetta, {form: 'pirouette'}),
+      [B2.Potw(P.Meloetta, {form: 'aria'})]: {
+        badge: B2.Potw(P.Meloetta, {form: 'pirouette'}),
         changeForm: true,
       }
     },
@@ -761,10 +762,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   'tm-Secret Sword': {
-    filter: [B2.Pokemon(P.Keldeo, {form: 'ordinary'})],
+    filter: [B2.Potw(P.Keldeo, {form: 'ordinary'})],
     pokemon: {
-      [B2.Pokemon(P.Keldeo, {form: 'ordinary'})]: {
-        badge: B2.Pokemon(P.Keldeo, {form: 'resolute'}),
+      [B2.Potw(P.Keldeo, {form: 'ordinary'})]: {
+        badge: B2.Potw(P.Keldeo, {form: 'resolute'}),
         changeForm: true,
       }
     },
@@ -773,16 +774,16 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   griseousorb: {
     filter: [
-      B2.Pokemon(P.Giratina),
-      B2.Pokemon(P.Giratina, {form: 'altered'})
+      B2.Potw(P.Giratina),
+      B2.Potw(P.Giratina, {form: 'altered'})
     ],
     pokemon: {
-      [B2.Pokemon(P.Giratina)]: {
-        badge: B2.Pokemon(P.Giratina, {form: 'origin'}),
+      [B2.Potw(P.Giratina)]: {
+        badge: B2.Potw(P.Giratina, {form: 'origin'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Giratina, {form: 'altered'})]: {
-        badge: B2.Pokemon(P.Giratina, {form: 'origin'}),
+      [B2.Potw(P.Giratina, {form: 'altered'})]: {
+        badge: B2.Potw(P.Giratina, {form: 'origin'}),
         changeForm: true,
       }
     },
@@ -791,16 +792,16 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   gracidea: {
     filter: [
-      B2.Pokemon(P.Shaymin),
-      B2.Pokemon(P.Shaymin, {form: 'land'})
+      B2.Potw(P.Shaymin),
+      B2.Potw(P.Shaymin, {form: 'land'})
     ],
     pokemon: {
-      [B2.Pokemon(P.Shaymin)]: {
-        badge: B2.Pokemon(P.Shaymin, {form: 'sky'}),
+      [B2.Potw(P.Shaymin)]: {
+        badge: B2.Potw(P.Shaymin, {form: 'sky'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Shaymin, {form: 'land'})]: {
-        badge: B2.Pokemon(P.Shaymin, {form: 'sky'}),
+      [B2.Potw(P.Shaymin, {form: 'land'})]: {
+        badge: B2.Potw(P.Shaymin, {form: 'sky'}),
         changeForm: true,
       }
     },
@@ -844,10 +845,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   dnasplicerblack: {
-    filter: [B2.Pokemon(P.Kyurem)],
+    filter: [B2.Potw(P.Kyurem)],
     pokemon: {
-      [B2.Pokemon(P.Kyurem)]: {
-        badge: B2.Pokemon(P.Kyurem, {form: 'black'}),
+      [B2.Potw(P.Kyurem)]: {
+        badge: B2.Potw(P.Kyurem, {form: 'black'}),
         changeForm: true,
       }
     },
@@ -855,10 +856,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
     consumes: () => false,
   },
   dnasplicerwhite: {
-    filter: [B2.Pokemon(P.Kyurem)],
+    filter: [B2.Potw(P.Kyurem)],
     pokemon: {
-      [B2.Pokemon(P.Kyurem)]: {
-        badge: B2.Pokemon(P.Kyurem, {form: 'white'}),
+      [B2.Potw(P.Kyurem)]: {
+        badge: B2.Potw(P.Kyurem, {form: 'white'}),
         changeForm: true,
       }
     },
@@ -867,36 +868,36 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
   },
   revealglass: {
     filter: [
-      B2.Pokemon(P.Tornadus, {form: 'incarnate'}),
-      B2.Pokemon(P.Tornadus, {form: 'therian'}),
-      B2.Pokemon(P.Thundurus, {form: 'incarnate'}),
-      B2.Pokemon(P.Thundurus, {form: 'therian'}),
-      B2.Pokemon(P.Landorus, {form: 'incarnate'}),
-      B2.Pokemon(P.Landorus, {form: 'therian'}),
+      B2.Potw(P.Tornadus, {form: 'incarnate'}),
+      B2.Potw(P.Tornadus, {form: 'therian'}),
+      B2.Potw(P.Thundurus, {form: 'incarnate'}),
+      B2.Potw(P.Thundurus, {form: 'therian'}),
+      B2.Potw(P.Landorus, {form: 'incarnate'}),
+      B2.Potw(P.Landorus, {form: 'therian'}),
     ],
     pokemon: {
-      [B2.Pokemon(P.Tornadus, {form: 'incarnate'})]: {
-        badge: B2.Pokemon(P.Tornadus, {form: 'therian'}),
+      [B2.Potw(P.Tornadus, {form: 'incarnate'})]: {
+        badge: B2.Potw(P.Tornadus, {form: 'therian'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Tornadus, {form: 'therian'})]: {
-        badge: B2.Pokemon(P.Tornadus, {form: 'incarnate'}),
+      [B2.Potw(P.Tornadus, {form: 'therian'})]: {
+        badge: B2.Potw(P.Tornadus, {form: 'incarnate'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Thundurus, {form: 'incarnate'})]: {
-        badge: B2.Pokemon(P.Thundurus, {form: 'therian'}),
+      [B2.Potw(P.Thundurus, {form: 'incarnate'})]: {
+        badge: B2.Potw(P.Thundurus, {form: 'therian'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Thundurus, {form: 'therian'})]: {
-        badge: B2.Pokemon(P.Thundurus, {form: 'incarnate'}),
+      [B2.Potw(P.Thundurus, {form: 'therian'})]: {
+        badge: B2.Potw(P.Thundurus, {form: 'incarnate'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Landorus, {form: 'incarnate'})]: {
-        badge: B2.Pokemon(P.Landorus, {form: 'therian'}),
+      [B2.Potw(P.Landorus, {form: 'incarnate'})]: {
+        badge: B2.Potw(P.Landorus, {form: 'therian'}),
         changeForm: true,
       },
-      [B2.Pokemon(P.Landorus, {form: 'therian'})]: {
-        badge: B2.Pokemon(P.Landorus, {form: 'incarnate'}),
+      [B2.Potw(P.Landorus, {form: 'therian'})]: {
+        badge: B2.Potw(P.Landorus, {form: 'incarnate'}),
         changeForm: true,
       },
     },
@@ -948,10 +949,10 @@ export const ItemAvailability: {[key in ItemId]?: Availability} = {
 }
 
 export interface ItemUsageParams {
-  target: BadgeId,
+  target: BadgeId | PokemonId,
   item: ItemId
   location: Location,
-  pokemon: {[badge in BadgeId]?: number}
+  pokemon: TPokemon
   hours: number,
   items: Record<ItemId, number>
 }
@@ -972,9 +973,9 @@ export interface UseItemOutput {
 }
 
 const locationSpecificPokemon: BadgeId[] = [
-  B2.Pokemon(P.Magneton),
-  B2.Pokemon(P.Nosepass), 
-  B2.Pokemon(P.Eevee),
+  B2.Potw(P.Magneton),
+  B2.Potw(P.Nosepass), 
+  B2.Potw(P.Eevee),
 ]
 // Make a specific list here so that something like 'ragecandybar' doesn't get
 // identified as 'candy'.
@@ -1003,7 +1004,7 @@ export function useItem(params: ItemUsageParams): UseItemOutput {
     if (x.startsWith('potw-')) return x
     return new Badge(x).toLegacyString()
   })
-  if (!B2.Badge.match(badge.toLegacyString(), filter, MATCH_FILTER).match) {
+  if (!B2.TeamsBadge.match(badge.toLegacyString(), filter, MATCH_FILTER).match) {
     throw new Error(`Cannot use item ${item} on target ${target}/${badge.toLegacyString()}: ${filter}`)
   }
   if (!availability.usable(badge, pokemon, hours)) {

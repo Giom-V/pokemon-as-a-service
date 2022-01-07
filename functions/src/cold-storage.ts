@@ -1,7 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { salamander } from './salamander'
-import { BadgeId } from '../../shared/src/pokemon/types';
+import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import * as B2 from '../../shared/src/badge2'
 import * as B3 from '../../shared/src/badge3'
 import { Users } from './db-types';
@@ -25,9 +25,9 @@ interface BankListParams {
 }
 
 type BankStructure = {
-  [badge in BadgeId]?: number;
+  [badge in PokemonId]?: number;
 };
-type BankOperation = [BadgeId, number]
+export type BankOperation = [BadgeId | PokemonId, number]
 
 function isV1Format(badgeId: string) {
   if (badgeId.startsWith('potw')) {
@@ -40,7 +40,7 @@ function isV1Format(badgeId: string) {
 /**
  * @deprecated 
  */
-function badge2To3(badge: B2.Badge): B3.Badge {
+function badge2To3(badge: B2.TeamsBadge): B3.Badge {
   return new B3.Badge(B3.Pokemon(badge.id, {
     affectionate: false,
     gender: badge.gender,
@@ -196,8 +196,8 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
     for (let [badge, count] of data.operations) {
       const badge3 = (() => {
         if (isV1Format(badge)) {
-          const badge2 = new B2.Badge(badge)
-          const badge3 = badge2To3(badge2)
+          const badge2 = new B2.TeamsBadge(badge)
+          const badge3 = B3.Badge.fromLegacy(badge)
           // Update our search
           badge = badge3.toString() as BadgeId
           console.log(`Using legacy ${badge2.toString()} for ${badge3.toString()}`)

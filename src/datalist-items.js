@@ -11,7 +11,6 @@
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import { ITEMS } from './shared/items-list.js';
 import './shared-styles.js';
-import {Badge} from './shared/badge2.js';
 
 /**
  * A component that lets one select and compose a Pokemon.

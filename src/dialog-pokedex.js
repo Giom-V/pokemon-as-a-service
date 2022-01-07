@@ -1,10 +1,7 @@
 import { PolymerElement, html } from "@polymer/polymer";
-import { Globe } from "./shared/locations-list";
-import { Swarms } from './shared/swarms'
 import * as Pkmn from './shared/pokemon'
 import './shared-styles.js';
-import { getForecasts } from './utils.js';
-import { Badge, MATCH_REQS } from "./shared/badge2";
+import { TeamsBadge, MATCH_REQS } from "./shared/badge2";
 import * as Sprite from './shared/sprites'
 import {ENCOUNTER_MAP, HOLD_ITEMS} from './shared/encounter-map'
 import './shared-styles.js';
@@ -233,7 +230,7 @@ class DialogPokedex extends PolymerElement {
     this.key = badgeId
     this.sprite = Sprite.pkmn(badgeId)
     const pkmn = Pkmn.get(badgeId)
-    const badge = new Badge(badgeId)
+    const badge = new TeamsBadge(badgeId)
     this.set('pokemon', pkmn)
     this.natDexNo = badge.id
     this.set('movesNative', [...pkmn.move])

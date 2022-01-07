@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge } from '../../shared/src/badge2';
+import { TeamsBadge } from '../../shared/src/badge2';
 import { getDayCareHistory } from './day-care';
 import { Users } from './db-types';
 import { POKEDOLL, SHINY_CHARM, POKEDEX_QUESTS, PokedexQuest } from '../../shared/src/quests';
@@ -12,7 +12,6 @@ import { salamander } from './salamander';
 import { regions } from '../../shared/src/pokedex';
 import { Location } from '../../shared/src/locations-list';
 import { Requirements } from '../../shared/src/legendary-quests';
-import { BadgeId } from '../../shared/src/pokemon/types';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
 
 const db = salamander(admin.firestore())
@@ -234,7 +233,7 @@ export const user_dowsing = functions.https.onCall(async (data, context) => {
 });
 
 function getBadgeNumber(badge: string): number {
-  const b = new Badge(badge)
+  const b = new TeamsBadge(badge)
   return b.id
 }
 

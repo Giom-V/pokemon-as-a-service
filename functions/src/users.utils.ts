@@ -101,8 +101,8 @@ export const addPokemon = (user: Users.Doc, pkmn: Badge, count: number = 1) => {
     user.pokemon = {}
   }
   const badge = pkmn.toString()
-  if (badge in user.pokemon) {
-    user.pokemon[badge] += count
+  if (user.pokemon[badge] !== undefined) {
+    user.pokemon[badge]! += count
   } else {
     user.pokemon[badge] = count
   }
@@ -120,8 +120,8 @@ export const removePokemon = (user: Users.Doc, pkmn: Badge, count: number = 1) =
     user.pokemon = {}
   }
   const badge = pkmn.toString()
-  if (badge in user.pokemon && user.pokemon[badge] >= count) {
-    user.pokemon[badge] -= count
+  if (badge in user.pokemon && user.pokemon[badge]! >= count) {
+    user.pokemon[badge]! -= count
   } else if (user.currentBadges!.includes(pkmn.toLegacyString())) {
     const legacy = pkmn.toLegacyString()
     const howMany = user.currentBadges!.filter(x => x === legacy).length

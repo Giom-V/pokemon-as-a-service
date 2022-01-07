@@ -1,4 +1,4 @@
-import { Badge } from './badge2';
+import { TeamsBadge } from './badge2';
 import { BadgeId } from './pokemon/types';
 import { MoveTypeMap } from './type-move-meta';
 import { ITEMS, ItemId } from './items-list';
@@ -47,11 +47,11 @@ export function item(item: ItemId): string {
 }
 
 export function pkmn(poke: BadgeId): string {
-  const sprite = new Badge(poke).toSprite()
+  const sprite = new TeamsBadge(poke).toSprite()
   return `/images/sprites/pokemon/${sprite}.png`
 }
 
-export function pkmnBadge(poke: Badge): string {
+export function pkmnBadge(poke: TeamsBadge): string {
   return poke.toSprite()
 }
 

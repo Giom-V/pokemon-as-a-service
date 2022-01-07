@@ -1,4 +1,4 @@
-import { Type } from "../../shared/src/pokemon/types"
+import { PokemonId, Type } from "../../shared/src/pokemon/types"
 import { ItemId } from "../../shared/src/type-item"
 import { Location, RegionType, WeatherType } from "../../shared/src/locations-list"
 import { BadgeId } from '../../shared/src/pokemon/types';
@@ -29,7 +29,7 @@ export namespace Users {
     /**
      * Map of Pokemon the user has available and how many of them.
      */
-    pokemon?: {[badge in BadgeId]?: number}
+    pokemon?: {[badge in PokemonId]?: number}
     /**
      * Map of obtained items and their count.
      */

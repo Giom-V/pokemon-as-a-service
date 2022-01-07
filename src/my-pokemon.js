@@ -13,7 +13,7 @@ import './shared-styles.js';
 import { openPokedex } from './utils.js';
 import * as Sprite from './shared/sprites.js';
 import * as Pkmn from './shared/pokemon'
-import { Badge } from './shared/badge2.js';
+import { TeamsBadge } from './shared/badge2.js';
 import * as B3 from './shared/badge3'
 import {getAllPokemon} from './shared/badge-inflate'
 
@@ -130,8 +130,8 @@ class MyPokemon extends PolymerElement {
       }
       const sortable = Object.entries(seen).map(
           ([badge, count]) =>
-              [new Badge(badge).toSimple(), (/var\d/.exec(badge) || ['var'])[0],
-               new Badge(badge).toSprite(), new Badge(badge).toLabel(), badge, count]);
+              [new TeamsBadge(badge).toSimple(), (/var\d/.exec(badge) || ['var'])[0],
+               new TeamsBadge(badge).toSprite(), new TeamsBadge(badge).toLabel(), badge, count]);
       sortable.sort();
       console.log(sortable)
       var res = '';

@@ -12,7 +12,7 @@ import { MoveId } from '../../../shared/src/type-move-meta'
 import * as T from './terrain'
 
 import { typeMatchup } from "./matchup"
-import { Badge } from "../../../shared/src/badge2"
+import { TeamsBadge } from "../../../shared/src/badge2"
 
 type Movepool = {
   [K: string]: Move
@@ -673,8 +673,8 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     flavor: 'Causes the target to become infatuated.',
     onBeforeMove: (inp) => {
-      const genderCaster = new Badge(inp.caster.badge).gender
-      const genderTarget = new Badge(inp.target.badge).gender
+      const genderCaster = new TeamsBadge(inp.caster.badge).gender
+      const genderTarget = new TeamsBadge(inp.target.badge).gender
       if (genderCaster !== '' && genderTarget !== '' && genderCaster === genderTarget) {
           inp.move.failed = true
           return new Log().add('It has no effect...')
@@ -1200,8 +1200,8 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent',
     flavor: 'Causes the target to become infatuated and lose special attack.',
     onBeforeMove: (inp) => {
-      const genderCaster = new Badge(inp.caster.badge).gender
-      const genderTarget = new Badge(inp.target.badge).gender
+      const genderCaster = new TeamsBadge(inp.caster.badge).gender
+      const genderTarget = new TeamsBadge(inp.target.badge).gender
       if (genderCaster !== '' && genderTarget !== '' && genderCaster === genderTarget) {
           inp.move.failed = true
           return new Log().add('It has no effect...')
@@ -2819,7 +2819,7 @@ export const Movepool: Movepool = {
     aoe: 'Single Opponent', contact: true,
     onBeforeMove: ({caster, move}) => {
       // TODO: Switch to a falsy statement
-      const badge = new Badge(caster.badge)
+      const badge = new TeamsBadge(caster.badge)
       if (badge['affectionate']) {
         move.power *= 2
       }
@@ -5481,7 +5481,7 @@ export const Movepool: Movepool = {
           move.power *= 2
         }
       }
-      const badge = new Badge(caster.badge)
+      const badge = new TeamsBadge(caster.badge)
       if (badge['affectionate']) {
         move.power *= 2
       }

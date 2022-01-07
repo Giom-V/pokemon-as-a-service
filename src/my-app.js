@@ -45,7 +45,6 @@ import './move-span';
 import './sprite-item';
 import './sprite-pokemon';
 import './stats-hexagon';
-import { Globe } from './shared/locations-list.js';
 import { getForecasts } from './utils.js';
 import { POKEDOLL } from './shared/quests';
 // import { afterNextRender } from '@polymer/polymer/lib/utils/render-status';

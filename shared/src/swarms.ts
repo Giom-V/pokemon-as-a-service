@@ -1,4 +1,4 @@
-import { Pokemon } from "./badge2";
+import { Potw } from "./badge2";
 import { RegionType } from "./locations-list";
 import { BadgeId } from "./pokemon/types";
 import * as P from './type-pokemon'
@@ -16,7 +16,7 @@ potw-631 Heatmor (1)
 
 export const Swarms: {[region in RegionType]: BadgeId} = {
   'Africa / Middle East': P.Heatmor,
-  'Asia': Pokemon(P.Burmy, {form: 'plant'}),
+  'Asia': Potw(P.Burmy, {form: 'plant'}),
   'Australia / New Zealand': P.Larvesta,
   'Mediterranean': P.Clamperl,
   'North America': P.Pidgey,

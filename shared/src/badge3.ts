@@ -1,10 +1,9 @@
-import { convert, toBase10, toBase16, toBase64 } from './baseconv'
-import { Globe } from './locations-list'
+import { toBase10, toBase16, toBase64 } from './baseconv'
 import * as Pkmn from './pokemon'
-import { BadgeId, PokemonForm, pokemonForms, PokemonGender } from './pokemon/types'
+import { BadgeId, PokemonForm, PokemonId } from './pokemon/types'
 import { PokeballArr, PokeballId } from './type-item'
 import { locationArray, LocationId } from './type-location'
-import * as B2 from './badge2'
+import { TeamsBadge } from './badge2'
 
 export interface Personality {
   pokeball: PokeballId
@@ -189,7 +188,7 @@ export function fromTags(tagArr: number[]) {
  * @param tags List of tag indicies
  * @returns String serialization of Pokemon badge.
  */
-export function Pokemon(id: number, personality: Partial<Personality> = {}, defaultTags?: Tag[], tags?: number[]): BadgeId {
+export function Pokemon(id: number, personality: Partial<Personality> = {}, defaultTags?: Tag[], tags?: number[]): PokemonId {
   const pkmn = new Badge()
   pkmn.id = id
   pkmn.personality = {
@@ -206,7 +205,7 @@ export function Pokemon(id: number, personality: Partial<Personality> = {}, defa
   if (tags) {
     pkmn.tags = tags
   }
-  return pkmn.toString() as BadgeId
+  return pkmn.toString() as PokemonId
 }
 
 /**
@@ -380,7 +379,7 @@ export class Badge {
     return res
   }
 
-  toString() {
+  toString(): PokemonId {
     const id64 = toBase64(this.id.toString(16).toUpperCase())
     const personality64 = fromPersonality(this.personality, this.id)
     let defaultTags64 = ''
@@ -392,9 +391,9 @@ export class Badge {
       tags64 = fromTags(this.tags)
     }
     if (defaultTags64 === '' && tags64 === '') {
-      return `${id64}#${personality64}`
+      return `${id64}#${personality64}` as PokemonId
     }
-    return `${id64}#${personality64}#${defaultTags64}${tags64}`
+    return `${id64}#${personality64}#${defaultTags64}${tags64}` as PokemonId
   }
 
   /**
@@ -449,7 +448,7 @@ export class Badge {
    * @param badge Original badge ID format
    */
   static fromLegacy(badge: string) {
-    const legacy = new B2.Badge(badge)
+    const legacy = new TeamsBadge(badge)
     const pkmn = Pokemon(legacy.id, {
       affectionate: false,
       gender: legacy.gender,
@@ -485,7 +484,7 @@ export class Badge {
    * @param opts Search options, or use pre-existing `MATCH_*` constant.
    * @returns A set of match properties with `index`, `count`, and `match`.
    */
-  static match(searchId: BadgeId | string, badgeList: BadgeId[] | string[], opts: MatchOps): MatchResult {
+  static match(searchId: PokemonId | string, badgeList: PokemonId[], opts: MatchOps): MatchResult {
     let index = -1
     let count = 0
     let match = false

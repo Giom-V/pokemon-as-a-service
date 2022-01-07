@@ -3,7 +3,7 @@ import { logHeal, Item, Pokemon, Log, logDamage, Stat, Move } from "./types"
 import { StatusMap } from "./status"
 import { BadgeId, Type } from "../../../shared/src/pokemon/types"
 import { MoveId } from "../../../shared/src/type-move"
-import { Badge } from "../../../shared/src/badge2"
+import { TeamsBadge } from "../../../shared/src/badge2"
 import * as P from '../../../shared/src/type-pokemon'
 import {BattleItemId, ItemId} from '../../../shared/src/type-item'
 import { ITEMS } from "../../../shared/src/items-list"
@@ -745,7 +745,7 @@ export const Inventory: Inventory = {
     name: 'Deep Sea Tooth',
     onBattleStart: (caster) => {
       // Doubles spattack stat of Clamperl
-      if (new Badge(caster.badge).toSimple() === P.Clamperl) {
+      if (new TeamsBadge(caster.badge).toSimple() === P.Clamperl) {
         caster.spAttack *= 2
       }
       return new Log()
@@ -755,7 +755,7 @@ export const Inventory: Inventory = {
     name: 'Deep Sea Scale',
     onBattleStart: (caster) => {
       // Doubles spdef stat of Clamperl
-      if (new Badge(caster.badge).toSimple() === P.Clamperl) {
+      if (new TeamsBadge(caster.badge).toSimple() === P.Clamperl) {
         caster.spDefense *= 2
       }
       return new Log()

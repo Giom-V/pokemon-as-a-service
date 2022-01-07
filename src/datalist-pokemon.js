@@ -10,7 +10,7 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import {Badge} from './shared/badge2.js';
+import {TeamsBadge} from './shared/badge2.js';
 import * as Pkmn from './shared/pokemon'
 
 /**
@@ -50,7 +50,7 @@ class PokemonDatalist extends PolymerElement {
       return allEntries
     })()
     entries.forEach(([id, data]) => {
-      const badge = new Badge(id)
+      const badge = new TeamsBadge(id)
       this.map[badge.toLabel()] = id
       listobj.push({
         id,
@@ -87,7 +87,7 @@ class PokemonDatalist extends PolymerElement {
     this.set('availablePokemonList', this._createAvailablePokemonList())
     this.$.search.oninput = () => {
       if (this.custominput) {
-        this.custominput(this.value, new Badge(this.value).toLabel())
+        this.custominput(this.value, new TeamsBadge(this.value).toLabel())
       }
     }
   }

@@ -1,4 +1,4 @@
-import { Badge, MATCH_REQS } from '../../shared/src/badge2'
+import { TeamsBadge, MATCH_REQS } from '../../shared/src/badge2'
 import { BadgeId } from '../../shared/src/pokemon/types'
 import { LEGENDARY_ITEM_QUESTS } from '../../shared/src/quests'
 
@@ -14,8 +14,8 @@ export function optionallyRecycle(hiddenItemsFound: string[], badges: BadgeId[])
   for (const [badgeId, questId] of Object.entries(legendarySpeciesKeyMap)) {
     // Force Shaymin-Sky to 'Shaymin' so that people can't just convert their
     // Shaymin and keep getting them for free.
-    const simple = new Badge(badgeId).toSimple()
-    const hasPokemon = Badge.match(simple, badges, MATCH_REQS).match
+    const simple = new TeamsBadge(badgeId).toSimple()
+    const hasPokemon = TeamsBadge.match(simple, badges, MATCH_REQS).match
     if (!hasPokemon && hiddenItemsFound.includes(questId!)) {
       needsUpdate = true
       hiddenItemsFound.splice(hiddenItemsFound.indexOf(questId!), 1)

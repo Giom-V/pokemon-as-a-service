@@ -12,7 +12,7 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import { MATCH_GTS } from './shared/badge2';
 
 import './shared-styles.js';
-import {Badge} from './shared/badge2';
+import {TeamsBadge} from './shared/badge2';
 import * as Badgex from './shared/badge'
 import {ITEMS} from './shared/items-list.js';
 
@@ -145,9 +145,9 @@ class TradeCard extends PolymerElement {
       composed: true,
       detail: {
         offeringId: this.entry.speciesId,
-        offeringLabel: new Badge(this.entry.speciesId).toLabel(),
+        offeringLabel: new TeamsBadge(this.entry.speciesId).toLabel(),
         seekingId: this.entry.lookingForId,
-        seekingLabel: new Badge(this.entry.lookingForId).toLabel(),
+        seekingLabel: new TeamsBadge(this.entry.lookingForId).toLabel(),
         lookingForItemId: this.entry.lookingForItem,
         lookingForItemlabel: ITEMS[this.entry.lookingForItem].label,
       }

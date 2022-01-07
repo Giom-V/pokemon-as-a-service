@@ -10,11 +10,10 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import {Badge} from './shared/badge2.js';
+import {TeamsBadge, MATCH_FILTER} from './shared/badge2.js';
 import * as Sprite from './shared/sprites.js';
 import * as Pkmn from './shared/pokemon'
 import {CelSpec, TextFormatter} from 'cel-spec-js'
-import { MATCH_FILTER } from './shared/badge2.js';
 import {getAllPokemon} from './shared/badge-inflate'
 
 class PokemonPickerDialog extends PolymerElement {
@@ -171,7 +170,7 @@ class PokemonPickerDialog extends PolymerElement {
   }
 
   title(key) {
-    return new Badge(key).toLabel()
+    return new TeamsBadge(key).toLabel()
   }
 
   handleClick(ev) {
@@ -205,7 +204,7 @@ class PokemonPickerDialog extends PolymerElement {
     }
 
     this.$['pokemon-selected'].innerText =
-      this._selected.map(s => new Badge(s).toLabel()).join(', ')
+      this._selected.map(s => new TeamsBadge(s).toLabel()).join(', ')
   }
 
   handleHover(ev) {
@@ -213,7 +212,7 @@ class PokemonPickerDialog extends PolymerElement {
     const selection = sprite.dataset.key
     const pokemon = Pkmn.get(selection)
     this.hoverImg = Sprite.pkmn(selection)
-    this.hoverName = new Badge(selection).toLabel()
+    this.hoverName = new TeamsBadge(selection).toLabel()
     this.hoverType = `${pokemon.type1}${pokemon.type2 ? ` / ${pokemon.type2}` : ``}`
     this.hoverHp = pokemon.hp
     this.hoverAttack = pokemon.attack
@@ -275,7 +274,7 @@ class PokemonPickerDialog extends PolymerElement {
         title: this.title(badge),
         src: Sprite.pkmn(badge),
         key: badge,
-        var: new Badge(badge).variant
+        var: new TeamsBadge(badge).variant
       })
     })
     if (settings && settings.flagSearch2) {
@@ -303,7 +302,7 @@ class PokemonPickerDialog extends PolymerElement {
   runFilter(filterText) {
     this.filterBadges = []
     this.currentBadges.forEach(badge => {
-      if (this.filterList && !this.filterList.includes(new Badge(badge.key).toSimple())) {
+      if (this.filterList && !this.filterList.includes(new TeamsBadge(badge.key).toSimple())) {
         return;
       } else if (filterText.length === 0) {
         this.filterBadges.push(badge)
@@ -330,7 +329,7 @@ class PokemonPickerDialog extends PolymerElement {
           title: this.title(key),
           src: Sprite.pkmn(key),
           key: key,
-          var: new Badge(key).variant
+          var: new TeamsBadge(key).variant
         })
       }
     })
@@ -377,7 +376,7 @@ class PokemonPickerDialog extends PolymerElement {
       const celSpec = new CelSpec()
       // Create CEL-compatible bindings
       const pkmn = Pkmn.get(entry.key)
-      const badge = new Badge(entry.key)
+      const badge = new TeamsBadge(entry.key)
 
       // FIXME Hack for Nidoran X
       const species = pkmn.species.replace(/[♀♂]/g, '')
@@ -419,7 +418,7 @@ class PokemonPickerDialog extends PolymerElement {
     })
     .filter(entry => {
       if (this.filterList) {
-        return this.filterList.includes(new Badge(entry.key).toSimple())
+        return this.filterList.includes(new TeamsBadge(entry.key).toSimple())
       }
       return true
     })

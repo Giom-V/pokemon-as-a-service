@@ -1,4 +1,4 @@
-import { Badge, MATCH_REQS } from "../../shared/src/badge2"
+import { TeamsBadge, MATCH_REQS } from "../../shared/src/badge2"
 import { EggGroup, Type } from "../../shared/src/pokemon/types"
 import { SHINY_LIST } from "../../shared/src/shiny"
 import { randomItem } from "./utils"
@@ -55,8 +55,8 @@ export interface ItemResponse {
 }
 
 export function mantykeMethod(mother: BadgeId, father: BadgeId) {
-  if (Badge.match(P.Remoraid, [mother], MATCH_REQS).match &&
-      Badge.match(P.Mantyke, [father], MATCH_REQS).match) {
+  if (TeamsBadge.match(P.Remoraid, [mother], MATCH_REQS).match &&
+      TeamsBadge.match(P.Mantyke, [father], MATCH_REQS).match) {
     return true
   }
   return false
@@ -79,7 +79,7 @@ export function generateEgg(motherId: BadgeId, fatherId: BadgeId, breedResult: B
   })()
 
   const baby = Pkmn.get(babyId)!
-  const babyBadge = new Badge(babyId)
+  const babyBadge = new TeamsBadge(babyId)
 
   // Compute the egg move variation here
   babyBadge.variant = getEggMoveVariation(motherId, fatherId)
@@ -87,7 +87,7 @@ export function generateEgg(motherId: BadgeId, fatherId: BadgeId, breedResult: B
   const {forms, syncableForms} = baby
   if (forms) {
     // For Pokémon like Shellos, their bred form is based on parent (if valid)
-    const motherBadge = new Badge(motherId)
+    const motherBadge = new TeamsBadge(motherId)
     if (motherBadge.form && forms.includes(motherBadge.form)) {
       babyBadge.form = motherBadge.form
     } else {
@@ -109,8 +109,8 @@ export function generateEgg(motherId: BadgeId, fatherId: BadgeId, breedResult: B
 }
 
 export function canBeShiny(egg: BadgeId) {
-  const inShinyList = Badge.match(new Badge(egg).toSimple(), SHINY_LIST, MATCH_REQS)
-  const inClubList = Badge.match(new Badge(egg).toSimple(), Club.babyProduced, MATCH_REQS)
+  const inShinyList = TeamsBadge.match(new TeamsBadge(egg).toSimple(), SHINY_LIST, MATCH_REQS)
+  const inClubList = TeamsBadge.match(new TeamsBadge(egg).toSimple(), Club.babyProduced, MATCH_REQS)
   return {
     list: inShinyList.match || inClubList.match,
     club: inClubList.match,
@@ -133,8 +133,8 @@ export function getEggMoveVariation(mother: string, father: string) {
   // If there's a match, attach that variant to the baby badge.
   const motherPkmn = Pkmn.get(mother)!
   const fatherPkmn = Pkmn.get(father)!
-  const motherBadge = new Badge(mother)
-  const fatherBadge = new Badge(father)
+  const motherBadge = new TeamsBadge(mother)
+  const fatherBadge = new TeamsBadge(father)
   if (!motherPkmn.novelMoves) {
     return undefined // No variation
   }
@@ -214,63 +214,63 @@ const typeItemEffect = (type: Type) => {
 
 export const daycareItems: ItemMap = {
   seaincense: (speciesId) => {
-    const id = new Badge(speciesId).toSimple()
+    const id = new TeamsBadge(speciesId).toSimple()
     if (id === P.Marill || id === P.Azumarill) {
       return {speciesId: P.Azurill, itemConsumed: false}
     }
     return {itemConsumed: false}
   },
   laxincense: (speciesId) => {
-    const id = new Badge(speciesId).toSimple()
+    const id = new TeamsBadge(speciesId).toSimple()
     if (id === P.Wobbuffet) {
       return {speciesId: P.Wynaut, itemConsumed: false}
     }
     return {itemConsumed: false}
   },
   rockincense: (speciesId) => {
-    const id = new Badge(speciesId).toSimple()
+    const id = new TeamsBadge(speciesId).toSimple()
     if (id === P.Sudowoodo) {
       return {speciesId: P.Bonsly, itemConsumed: false}
     }
     return {itemConsumed: false}
   },
   oddincense: (speciesId) => {
-    const id = new Badge(speciesId).toSimple()
+    const id = new TeamsBadge(speciesId).toSimple()
     if (id === P.Mr_Mime) {
       return {speciesId: P.Mime_Jr, itemConsumed: false}
     }
     return {itemConsumed: false}
   },
   fullincense: (speciesId) => {
-    const id = new Badge(speciesId).toSimple()
+    const id = new TeamsBadge(speciesId).toSimple()
     if (id === P.Snorlax) {
       return {speciesId: P.Munchlax, itemConsumed: false}
     }
     return {itemConsumed: false}
   },
   roseincense: (speciesId) => {
-    const id = new Badge(speciesId).toSimple()
+    const id = new TeamsBadge(speciesId).toSimple()
     if (id === P.Roselia || id === P.Roserade) {
       return {speciesId: P.Budew, itemConsumed: false}
     }
     return {itemConsumed: false}
   },
   pureincense: (speciesId) => {
-    const id = new Badge(speciesId).toSimple()
+    const id = new TeamsBadge(speciesId).toSimple()
     if (id === P.Chimecho) {
       return {speciesId: P.Chingling, itemConsumed: false}
     }
     return {itemConsumed: false}
   },
   luckincense: (speciesId) => {
-    const id = new Badge(speciesId).toSimple()
+    const id = new TeamsBadge(speciesId).toSimple()
     if (id === P.Chansey || id === P.Blissey) {
       return {speciesId: P.Happiny, itemConsumed: false}
     }
     return {itemConsumed: false}
   },
   waveincense: (speciesId) => {
-    const id = new Badge(speciesId).toSimple()
+    const id = new TeamsBadge(speciesId).toSimple()
     if (id === P.Mantine) {
       return {speciesId: P.Mantyke, itemConsumed: false}
     }

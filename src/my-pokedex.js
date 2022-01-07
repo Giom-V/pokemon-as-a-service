@@ -10,13 +10,12 @@
 
 import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
-import { Badge } from './shared/badge2';
+import { TeamsBadge, MATCH_REQS } from './shared/badge2';
 import { openPokedex, ObjectEntries } from './utils.js';
 import * as Sprite from './shared/sprites.js';
 import { SHINY_KANTO, SHINY_JOHTO, SHINY_HOENN, SHINY_SINNOH, SHINY_UNOVA, SHINY_LIST_ALL } from './shared/shiny';
 import * as Pkmn from './shared/pokemon';
 import {regions} from './shared/pokedex'
-import { MATCH_REQS } from './shared/badge2.js';
 import { getAllPokemon } from './shared/badge-inflate.js';
 
 const DEX_LISTS = ['standard', 'unown', 'variants']
@@ -234,7 +233,7 @@ class MyPokedex extends PolymerElement {
     // Unown
     const unownSet = new Set()
     for (const badgeId of currentPokemon) {
-      const badge = new Badge(badgeId)
+      const badge = new TeamsBadge(badgeId)
       if (badge.id === 201) {
         unownSet.add(`potw-201-${badge.form}`)
       }
@@ -251,7 +250,7 @@ class MyPokedex extends PolymerElement {
     // Variants
     const variantsSet = new Set()
     for (const badgeId of currentPokemon) {
-      const badge = new Badge(badgeId)
+      const badge = new TeamsBadge(badgeId)
       badge.shiny = false
       if (badge.variant) {
         variantsSet.add(badge.toString())
@@ -281,7 +280,7 @@ class MyPokedex extends PolymerElement {
         // Perform sprite replacement
         // See encounter.ts
         SHINY_LIST_ALL.forEach(badge => {
-          const id = new Badge(badge).id.toString().padStart(3, '0')
+          const id = new TeamsBadge(badge).id.toString().padStart(3, '0')
           window.requestAnimationFrame(() => {
             this.$['total-kanto'].innerText = SHINY_KANTO
             this.$['total-johto'].innerText = SHINY_JOHTO
@@ -302,7 +301,7 @@ class MyPokedex extends PolymerElement {
       living: () => {
         // livingDex
         this.updatePokedexDisplay(this.myPokemon.map(badgeId => {
-          return new Badge(badgeId).id
+          return new TeamsBadge(badgeId).id
         }))
       },
       unown: () => {
@@ -326,7 +325,7 @@ class MyPokedex extends PolymerElement {
           this.$[`total-${regions[i].key}`] = regions[i].total
         }
         SHINY_LIST_ALL.forEach(badgeId => {
-          const badge = new Badge(badgeId)
+          const badge = new TeamsBadge(badgeId)
           const id = badge.id.toString().padStart(3, '0')
           window.requestAnimationFrame(() => {
             const selector = badgeId.replace('!', 'exc').replace('?', 'que')
@@ -370,7 +369,7 @@ class MyPokedex extends PolymerElement {
     this.updatePokedexDisplay(this.myPokemon.filter(badge => {
       return badge.includes('shiny')
     }).map(badge => {
-      return new Badge(badge).id
+      return new TeamsBadge(badge).id
     }), SHINY_LIST_ALL)
   }
 
@@ -381,7 +380,7 @@ class MyPokedex extends PolymerElement {
       return badgeNo >= regionStart && badgeNo <= regionEnd
     })
     filteredList.forEach(filteredBadgeNo => {
-      const badge = new Badge('')
+      const badge = new TeamsBadge('')
       badge.id = filteredBadgeNo
       regionalSet.add(badge.toSimple())
     })
@@ -465,7 +464,7 @@ class MyPokedex extends PolymerElement {
         </div>`
 
         window.requestAnimationFrame(() => {
-          this.$[`variants-pokemon`].querySelector(`#badge-${badge} img`).alt = new Badge(badge).toLabel()
+          this.$[`variants-pokemon`].querySelector(`#badge-${badge} img`).alt = new TeamsBadge(badge).toLabel()
         })
       }
     }

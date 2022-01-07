@@ -2,7 +2,7 @@ import * as P from './type-pokemon'
 import { WeatherType, RegionType, TerrainType, Location } from './locations-list'
 import * as L from './legendary-quests'
 import { ItemId } from './items-list'
-import { Badge, Pokemon } from './badge2'
+import { TeamsBadge, Potw } from './badge2'
 import * as Q from './quests'
 import { BadgeId, PokemonForm } from './pokemon/types'
 import * as SunCalc from 'suncalc'
@@ -31,138 +31,138 @@ const captureSpiritomb: L.LegendaryQuest = {
 export const regionBoss: {[key in RegionType]: {[rating: number]: RaidBoss[]}} = {
   'North America': {
     1: [{
-      species: Pokemon(P.Sentret, {var: 2})
+      species: Potw(P.Sentret, {var: 2})
     }, {
-      species: Pokemon(P.Sunkern, {var: 2})
+      species: Potw(P.Sunkern, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Furret, {var: 2})
+      species: Potw(P.Furret, {var: 2})
     }, {
-      species: Pokemon(P.Sunkern, {var: 2})
+      species: Potw(P.Sunkern, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Furret, {var: 2})
+      species: Potw(P.Furret, {var: 2})
     }, {
-      species: Pokemon(P.Sunflora, {var: 2})
+      species: Potw(P.Sunflora, {var: 2})
     }]
   },
   'South America': {
     1: [{
-      species: Pokemon(P.Koffing, {var: 2})
+      species: Potw(P.Koffing, {var: 2})
     }, {
-      species: Pokemon(P.Pinsir, {var: 2})
+      species: Potw(P.Pinsir, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Koffing, {var: 2})
+      species: Potw(P.Koffing, {var: 2})
     }, {
-      species: Pokemon(P.Pinsir, {var: 2})
+      species: Potw(P.Pinsir, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Weezing, {var: 2})
+      species: Potw(P.Weezing, {var: 2})
     }, {
-      species: Pokemon(P.Pinsir, {var: 2})
+      species: Potw(P.Pinsir, {var: 2})
     }]
   },
   'North Europe': {
     1: [{
-      species: Pokemon(P.Whismur, {var: 2})
+      species: Potw(P.Whismur, {var: 2})
     }, {
-      species: Pokemon(P.Diglett, {var: 2})
+      species: Potw(P.Diglett, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Loudred, {var: 2})
+      species: Potw(P.Loudred, {var: 2})
     }, {
-      species: Pokemon(P.Diglett, {var: 2})
+      species: Potw(P.Diglett, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Exploud, {var: 2})
+      species: Potw(P.Exploud, {var: 2})
     }, {
-      species: Pokemon(P.Dugtrio, {var: 2})
+      species: Potw(P.Dugtrio, {var: 2})
     }]
   },
   'Mediterranean': {
     1: [{
-      species: Pokemon(P.Chinchou, {var: 1})
+      species: Potw(P.Chinchou, {var: 1})
     }, {
-      species: Pokemon(P.Staryu, {var: 2})
+      species: Potw(P.Staryu, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Chinchou, {var: 1})
+      species: Potw(P.Chinchou, {var: 1})
     }, {
-      species: Pokemon(P.Staryu, {var: 2})
+      species: Potw(P.Staryu, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Lanturn, {var: 1})
+      species: Potw(P.Lanturn, {var: 1})
     }, {
-      species: Pokemon(P.Starmie, {var: 2})
+      species: Potw(P.Starmie, {var: 2})
     }]
   },
   'Africa / Middle East': {
     1: [{
-      species: Pokemon(P.Trapinch, {var: 1})
+      species: Potw(P.Trapinch, {var: 1})
     }, {
-      species: Pokemon(P.Tauros, {var: 2})
+      species: Potw(P.Tauros, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Trapinch, {var: 1})
+      species: Potw(P.Trapinch, {var: 1})
     }, {
-      species: Pokemon(P.Tauros, {var: 2})
+      species: Potw(P.Tauros, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Vibrava, {var: 1})
+      species: Potw(P.Vibrava, {var: 1})
     }, {
-      species: Pokemon(P.Tauros, {var: 2})
+      species: Potw(P.Tauros, {var: 2})
     }]
   },
   'Asia': {
     1: [{
-      species: Pokemon(P.Ralts, {var: 1})
+      species: Potw(P.Ralts, {var: 1})
     }, {
-      species: Pokemon(P.Darumaka, {var: 2})
+      species: Potw(P.Darumaka, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Ralts, {var: 1})
+      species: Potw(P.Ralts, {var: 1})
     }, {
-      species: Pokemon(P.Darumaka, {var: 2})
+      species: Potw(P.Darumaka, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Kirlia, {var: 1})
+      species: Potw(P.Kirlia, {var: 1})
     }, {
-      species: Pokemon(P.Darmanitan, {var: 2, form: 'zen'})
+      species: Potw(P.Darmanitan, {var: 2, form: 'zen'})
     }]
   },
   'Pacific Islands': {
     1: [{
-      species: Pokemon(P.Drowzee, {var: 1})
+      species: Potw(P.Drowzee, {var: 1})
     }, {
-      species: Pokemon(P.Corsola, {var: 2})
+      species: Potw(P.Corsola, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Drowzee, {var: 1})
+      species: Potw(P.Drowzee, {var: 1})
     }, {
-      species: Pokemon(P.Corsola, {var: 2})
+      species: Potw(P.Corsola, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Hypno, {var: 1})
+      species: Potw(P.Hypno, {var: 1})
     }, {
-      species: Pokemon(P.Corsola, {var: 2})
+      species: Potw(P.Corsola, {var: 2})
     }]
   },
   'Australia / New Zealand': {
     1: [{
-      species: Pokemon(P.Sandshrew, {var: 1})
+      species: Potw(P.Sandshrew, {var: 1})
     }, {
-      species: Pokemon(P.Spinarak, {var: 2})
+      species: Potw(P.Spinarak, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Sandshrew, {var: 1})
+      species: Potw(P.Sandshrew, {var: 1})
     }, {
-      species: Pokemon(P.Spinarak, {var: 2})
+      species: Potw(P.Spinarak, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Sandslash, {var: 1})
+      species: Potw(P.Sandslash, {var: 1})
     }, {
-      species: Pokemon(P.Ariados, {var: 2})
+      species: Potw(P.Ariados, {var: 2})
     }]
   },
 }
@@ -171,75 +171,75 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Pokemon(P.Snivy, {var: 2}),
+    species: Potw(P.Snivy, {var: 2}),
   }, {
-    species: Pokemon(P.Tepig, {var: 2})
+    species: Potw(P.Tepig, {var: 2})
   }, {
-    species: Pokemon(P.Oshawott, {var: 2})
+    species: Potw(P.Oshawott, {var: 2})
   }, {
-    species: Pokemon(P.Cubchoo, {var: 2})
+    species: Potw(P.Cubchoo, {var: 2})
   }, {
-    species: Pokemon(P.Teddiursa, {var: 2})
+    species: Potw(P.Teddiursa, {var: 2})
   }, {
-    species: Pokemon(P.Tirtouga, {var: 3})
+    species: Potw(P.Tirtouga, {var: 3})
   }, {
-    species: Pokemon(P.Archen, {var: 3})
+    species: Potw(P.Archen, {var: 3})
   }],
   /* 2-Star */
   [{
-    species: Pokemon(P.Servine, {var: 2})
+    species: Potw(P.Servine, {var: 2})
   }, {
-    species: Pokemon(P.Pignite, {var: 2})
+    species: Potw(P.Pignite, {var: 2})
   }, {
-    species: Pokemon(P.Dewott, {var: 2})
+    species: Potw(P.Dewott, {var: 2})
   }, {
-    species: Pokemon(P.Tirtouga, {var: 3})
+    species: Potw(P.Tirtouga, {var: 3})
   }, {
-    species: Pokemon(P.Archen, {var: 3})
+    species: Potw(P.Archen, {var: 3})
   }, {
-    species: Pokemon(P.Spinda, {var: 2, form: 'd'})
+    species: Potw(P.Spinda, {var: 2, form: 'd'})
   }, {
-    species: Pokemon(P.Beartic, {var: 2})
+    species: Potw(P.Beartic, {var: 2})
   }, {
-    species: Pokemon(P.Ursaring, {var: 2})
+    species: Potw(P.Ursaring, {var: 2})
   }],
   /* 3-Star */
   [{
-    species: Pokemon(P.Serperior, {var: 2})
+    species: Potw(P.Serperior, {var: 2})
   }, {
-    species: Pokemon(P.Emboar, {var: 2})
+    species: Potw(P.Emboar, {var: 2})
   }, {
-    species: Pokemon(P.Samurott, {var: 2})
+    species: Potw(P.Samurott, {var: 2})
   }, {
-    species: Pokemon(P.Carracosta, {var: 3})
+    species: Potw(P.Carracosta, {var: 3})
   }, {
-    species: Pokemon(P.Archeops, {var: 3})
+    species: Potw(P.Archeops, {var: 3})
   }, {
-    species: Pokemon(P.Spinda, {var: 2, form: 'd'})
+    species: Potw(P.Spinda, {var: 2, form: 'd'})
   }, {
-    species: Pokemon(P.Beartic, {var: 2})
+    species: Potw(P.Beartic, {var: 2})
   }, {
-    species: Pokemon(P.Ursaring, {var: 2})
+    species: Potw(P.Ursaring, {var: 2})
   }],
   /* 4-Star */
   [{
-    species: Pokemon(P.Vanilluxe, {var: 3}),
+    species: Potw(P.Vanilluxe, {var: 3}),
   }, {
-    species: Pokemon(P.Klinklang, {var: 2})
+    species: Potw(P.Klinklang, {var: 2})
   }, {
-    species: Pokemon(P.Chandelure, {var: 3})
+    species: Potw(P.Chandelure, {var: 3})
   }, {
-    species: Pokemon(P.Eelektross, {var: 3})
+    species: Potw(P.Eelektross, {var: 3})
   }],
   /* 5-Star */
   [{
-    species: Pokemon(P.Volcarona, {var: 3}),
+    species: Potw(P.Volcarona, {var: 3}),
   }, {
-    species: Pokemon(P.Hydreigon, {var: 2}),
+    species: Potw(P.Hydreigon, {var: 2}),
   }, {
-    species: Pokemon(P.Haxorus, {var: 2}),
+    species: Potw(P.Haxorus, {var: 2}),
   }, {
-    species: Pokemon(P.Cresselia, {var: 1}),
+    species: Potw(P.Cresselia, {var: 1}),
     condition: {
       hints: [{
         completed: () => {
@@ -256,19 +256,19 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 7-Star */
   [{
-    species: Pokemon(P.Charmander, {var: 1}),
+    species: Potw(P.Charmander, {var: 1}),
   }, {
-    species: Pokemon(P.Cyndaquil, {var: 1}),
+    species: Potw(P.Cyndaquil, {var: 1}),
   }, {
-    species: Pokemon(P.Torchic, {var: 1}),
+    species: Potw(P.Torchic, {var: 1}),
   }, {
-    species: Pokemon(P.Chimchar, {var: 1}),
+    species: Potw(P.Chimchar, {var: 1}),
   }, {
-    species: Pokemon(P.Tepig, {var: 1}),
+    species: Potw(P.Tepig, {var: 1}),
   }, {
-    species: Pokemon(P.Wynaut, {var: 1}),
+    species: Potw(P.Wynaut, {var: 1}),
   }, {
-    species: Pokemon(P.Azurill, {var: 1}),
+    species: Potw(P.Azurill, {var: 1}),
   }],
   /* 8-Star */
   [
@@ -287,18 +287,18 @@ export const standardBosses: RaidBoss[][] = [
 export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating: number]: RaidBoss[]}} = {
   'Day': {
     1: [{
-      species: Pokemon(P.Spearow, {var: 2})
+      species: Potw(P.Spearow, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Fearow, {var: 2})
+      species: Potw(P.Fearow, {var: 2})
     }]
   },
   'Night': {
     1: [{
-      species: Pokemon(P.Murkrow, {var: 2})
+      species: Potw(P.Murkrow, {var: 2})
     }],
     2: [{
-      species: Pokemon(P.Honchkrow, {var: 2})
+      species: Potw(P.Honchkrow, {var: 2})
     }]
   }
 }
@@ -307,122 +307,122 @@ export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating
 export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}} = {
   Cloudy: {
     3: [{
-      species: Pokemon(P.Kakuna, {var: 1})
+      species: Potw(P.Kakuna, {var: 1})
     }, {
-      species: Pokemon(P.Shuppet, {var: 2})
+      species: Potw(P.Shuppet, {var: 2})
     }],
     4: [{
-      species: Pokemon(P.Beedrill, {var: 1})
+      species: Potw(P.Beedrill, {var: 1})
     }, {
-      species: Pokemon(P.Banette, {var: 2})
+      species: Potw(P.Banette, {var: 2})
     }]
   },
   Fog: {
     3: [{
-      species: Pokemon(P.Spoink, {var: 1})
+      species: Potw(P.Spoink, {var: 1})
     }, {
-      species: Pokemon(P.Mawile, {var: 1})
+      species: Potw(P.Mawile, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Grumpig, {var: 1})
+      species: Potw(P.Grumpig, {var: 1})
     }, {
-      species: Pokemon(P.Mawile, {var: 1})
+      species: Potw(P.Mawile, {var: 1})
     }]
   },
   'Heat Wave': {
     3: [{
-      species: Pokemon(P.Weepinbell, {var: 1})
+      species: Potw(P.Weepinbell, {var: 1})
     }, {
-      species: Pokemon(P.Slugma, {var: 1})
+      species: Potw(P.Slugma, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Victreebel, {var: 1})
+      species: Potw(P.Victreebel, {var: 1})
     }, {
-      species: Pokemon(P.Magcargo, {var: 1})
+      species: Potw(P.Magcargo, {var: 1})
     }]
   },
   Rain: {
     3: [{
-      species: Pokemon(P.Tentacool, {var: 1})
+      species: Potw(P.Tentacool, {var: 1})
     }, {
-      species: Pokemon(P.Grimer, {var: 1})
+      species: Potw(P.Grimer, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Tentacruel, {var: 1})
+      species: Potw(P.Tentacruel, {var: 1})
     }, {
-      species: Pokemon(P.Muk, {var: 1})
+      species: Potw(P.Muk, {var: 1})
     }]
   },
   Sandstorm: {
     3: [{
-      species: Pokemon(P.Onix, {var: 1})
+      species: Potw(P.Onix, {var: 1})
     }, {
-      species: Pokemon(P.Rhyhorn, {var: 1})
+      species: Potw(P.Rhyhorn, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Steelix, {var: 1})
+      species: Potw(P.Steelix, {var: 1})
     }, {
-      species: Pokemon(P.Rhydon, {var: 1})
+      species: Potw(P.Rhydon, {var: 1})
     }],
   },
   'Diamond Dust': {
     3: [{
-      species: Pokemon(P.Jynx, {var: 1}),
+      species: Potw(P.Jynx, {var: 1}),
     }, {
-      species: Pokemon(P.Snorunt, {var: 1})
+      species: Potw(P.Snorunt, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Jynx, {var: 1}),
+      species: Potw(P.Jynx, {var: 1}),
     }, {
-      species: Pokemon(P.Glalie, {var: 1})
+      species: Potw(P.Glalie, {var: 1})
     }],
   },
   Snow: {
     3: [{
-      species: Pokemon(P.Jynx, {var: 1}),
+      species: Potw(P.Jynx, {var: 1}),
     }, {
-      species: Pokemon(P.Snorunt, {var: 1})
+      species: Potw(P.Snorunt, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Jynx, {var: 1}),
+      species: Potw(P.Jynx, {var: 1}),
     }, {
-      species: Pokemon(P.Glalie, {var: 1})
+      species: Potw(P.Glalie, {var: 1})
     }],
   },
   Thunderstorm: {
     3: [{
-      species: Pokemon(P.Electrike, {var: 1})
+      species: Potw(P.Electrike, {var: 1})
     }, {
-      species: Pokemon(P.Blitzle, {var: 1})
+      species: Potw(P.Blitzle, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Manectric, {var: 1})
+      species: Potw(P.Manectric, {var: 1})
     }, {
-      species: Pokemon(P.Zebstrika, {var: 1})
+      species: Potw(P.Zebstrika, {var: 1})
     }]
   },
   Sunny: {
     3: [{
-      species: Pokemon(P.Miltank, {var: 2})
+      species: Potw(P.Miltank, {var: 2})
     }, {
-      species: Pokemon(P.Stantler, {var: 2})
+      species: Potw(P.Stantler, {var: 2})
     }],
     4: [{
-      species: Pokemon(P.Miltank, {var: 2})
+      species: Potw(P.Miltank, {var: 2})
     }, {
-      species: Pokemon(P.Stantler, {var: 2})
+      species: Potw(P.Stantler, {var: 2})
     }]
   },
   Windy: {
     3: [{
-      species: Pokemon(P.Hoothoot, {var: 1})
+      species: Potw(P.Hoothoot, {var: 1})
     }, {
-      species: Pokemon(P.Tropius, {var: 2})
+      species: Potw(P.Tropius, {var: 2})
     }],
     4: [{
-      species: Pokemon(P.Noctowl, {var: 1})
+      species: Potw(P.Noctowl, {var: 1})
     }, {
-      species: Pokemon(P.Tropius, {var: 2})
+      species: Potw(P.Tropius, {var: 2})
     }]
   },
 }
@@ -431,212 +431,212 @@ export const forecastBoss: {[key in WeatherType]: {[rating: number]: RaidBoss[]}
 export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}} = {
   Bay: {
     2: [{
-      species: Pokemon(P.Carvanha, {var: 1})
+      species: Potw(P.Carvanha, {var: 1})
     }, {
-      species: Pokemon(P.Seel, {var: 1})
+      species: Potw(P.Seel, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Carvanha, {var: 1})
+      species: Potw(P.Carvanha, {var: 1})
     }, {
-      species: Pokemon(P.Seel, {var: 1})
+      species: Potw(P.Seel, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Sharpedo, {var: 1})
+      species: Potw(P.Sharpedo, {var: 1})
     }, {
-      species: Pokemon(P.Dewgong, {var: 1})
+      species: Potw(P.Dewgong, {var: 1})
     }]
   },
   Beach: {
     2: [{
-      species: Pokemon(P.Barboach, {var: 2})
+      species: Potw(P.Barboach, {var: 2})
     }, {
-      species: Pokemon(P.Psyduck, {var: 1})
+      species: Potw(P.Psyduck, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Barboach, {var: 2})
+      species: Potw(P.Barboach, {var: 2})
     }, {
-      species: Pokemon(P.Psyduck, {var: 1})
+      species: Potw(P.Psyduck, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Whiscash, {var: 2})
+      species: Potw(P.Whiscash, {var: 2})
     }, {
-      species: Pokemon(P.Golduck, {var: 1})
+      species: Potw(P.Golduck, {var: 1})
     }]
   },
   Mountain: {
     2: [{
-      species: Pokemon(P.Axew, {var: 1})
+      species: Potw(P.Axew, {var: 1})
     }, {
-      species: Pokemon(P.Deino, {var: 1})
+      species: Potw(P.Deino, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Axew, {var: 1})
+      species: Potw(P.Axew, {var: 1})
     }, {
-      species: Pokemon(P.Deino, {var: 1})
+      species: Potw(P.Deino, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Fraxure, {var: 1})
+      species: Potw(P.Fraxure, {var: 1})
     }, {
-      species: Pokemon(P.Zweilous, {var: 1})
+      species: Potw(P.Zweilous, {var: 1})
     }],
   },
   Tropical: {
     2: [{
-      species: Pokemon(P.Oddish, {var: 1})
+      species: Potw(P.Oddish, {var: 1})
     }, {
-      species: Pokemon(P.Ponyta, {var: 2})
+      species: Potw(P.Ponyta, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Gloom, {var: 1})
+      species: Potw(P.Gloom, {var: 1})
     }, {
-      species: Pokemon(P.Ponyta, {var: 2})
+      species: Potw(P.Ponyta, {var: 2})
     }],
     4: [{
-      species: Pokemon(P.Vileplume, {var: 1})
+      species: Potw(P.Vileplume, {var: 1})
     }, {
-      species: Pokemon(P.Rapidash, {var: 2})
+      species: Potw(P.Rapidash, {var: 2})
     }],
   },
   Rural: {
     2: [{
-      species: Pokemon(P.Growlithe, {var: 1})
+      species: Potw(P.Growlithe, {var: 1})
     }, {
-      species: Pokemon(P.Mareep, {var: 2})
+      species: Potw(P.Mareep, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Growlithe, {var: 1})
+      species: Potw(P.Growlithe, {var: 1})
     }, {
-      species: Pokemon(P.Flaaffy, {var: 2})
+      species: Potw(P.Flaaffy, {var: 2})
     }],
     4: [{
-      species: Pokemon(P.Arcanine, {var: 1})
+      species: Potw(P.Arcanine, {var: 1})
     }, {
-      species: Pokemon(P.Ampharos, {var: 2})
+      species: Potw(P.Ampharos, {var: 2})
     }],
   },
   Desert: {
     2: [{
-      species: Pokemon(P.Phanpy, {var: 1})
+      species: Potw(P.Phanpy, {var: 1})
     }, {
-      species: Pokemon(P.Nidoran_M, {var: 2})
+      species: Potw(P.Nidoran_M, {var: 2})
     }, {
-      species: Pokemon(P.Nidoran_F, {var: 2})
+      species: Potw(P.Nidoran_F, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Phanpy, {var: 1})
+      species: Potw(P.Phanpy, {var: 1})
     }, {
-      species: Pokemon(P.Nidorino, {var: 2})
+      species: Potw(P.Nidorino, {var: 2})
     }, {
-      species: Pokemon(P.Nidorina, {var: 2})
+      species: Potw(P.Nidorina, {var: 2})
     }],
     4: [{
-      species: Pokemon(P.Donphan, {var: 1})
+      species: Potw(P.Donphan, {var: 1})
     }, {
-      species: Pokemon(P.Nidoqueen, {var: 2})
+      species: Potw(P.Nidoqueen, {var: 2})
     }, {
-      species: Pokemon(P.Nidoking, {var: 2})
+      species: Potw(P.Nidoking, {var: 2})
     }],
   },
   Grasslands: {
     2: [{
-      species: Pokemon(P.Doduo, {var: 1})
+      species: Potw(P.Doduo, {var: 1})
     }, {
-      species: Pokemon(P.Zigzagoon, {var: 1})
+      species: Potw(P.Zigzagoon, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Doduo, {var: 1})
+      species: Potw(P.Doduo, {var: 1})
     }, {
-      species: Pokemon(P.Linoone, {var: 1})
+      species: Potw(P.Linoone, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Dodrio, {var: 1})
+      species: Potw(P.Dodrio, {var: 1})
     }, {
-      species: Pokemon(P.Linoone, {var: 1})
+      species: Potw(P.Linoone, {var: 1})
     }],
   },
   Gardens: {
     2: [{
-      species: Pokemon(P.Vulpix, {var: 2})
+      species: Potw(P.Vulpix, {var: 2})
     }, {
-      species: Pokemon(P.Clefairy, {var: 1})
+      species: Potw(P.Clefairy, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Vulpix, {var: 2})
+      species: Potw(P.Vulpix, {var: 2})
     }, {
-      species: Pokemon(P.Clefairy, {var: 1})
+      species: Potw(P.Clefairy, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Ninetales, {var: 2})
+      species: Potw(P.Ninetales, {var: 2})
     }, {
-      species: Pokemon(P.Clefable, {var: 1})
+      species: Potw(P.Clefable, {var: 1})
     }]
   },
   Forest: {
     2: [{
-      species: Pokemon(P.Poochyena, {var: 1})
+      species: Potw(P.Poochyena, {var: 1})
     }, {
-      species: Pokemon(P.Venonat, {var: 1})
+      species: Potw(P.Venonat, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Mightyena, {var: 1})
+      species: Potw(P.Mightyena, {var: 1})
     }, {
-      species: Pokemon(P.Venonat, {var: 1})
+      species: Potw(P.Venonat, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Mightyena, {var: 1})
+      species: Potw(P.Mightyena, {var: 1})
     }, {
-      species: Pokemon(P.Venomoth, {var: 1})
+      species: Potw(P.Venomoth, {var: 1})
     }],
   },
   Urban: {
     2: [{
-      species: Pokemon(P.Natu, {var: 2})
+      species: Potw(P.Natu, {var: 2})
     }, {
-      species: Pokemon(P.Sableye, {var: 1})
+      species: Potw(P.Sableye, {var: 1})
     }],
     3: [{
-      species: Pokemon(P.Natu, {var: 2})
+      species: Potw(P.Natu, {var: 2})
     }, {
-      species: Pokemon(P.Sableye, {var: 1})
+      species: Potw(P.Sableye, {var: 1})
     }],
     4: [{
-      species: Pokemon(P.Xatu, {var: 2})
+      species: Potw(P.Xatu, {var: 2})
     }, {
-      species: Pokemon(P.Sableye, {var: 1})
+      species: Potw(P.Sableye, {var: 1})
     }]
   },
   Rainforest: {
     2: [{
-      species: Pokemon(P.Slakoth, {var: 2})
+      species: Potw(P.Slakoth, {var: 2})
     }, {
-      species: Pokemon(P.Pineco, {var: 2})
+      species: Potw(P.Pineco, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Vigoroth, {var: 2})
+      species: Potw(P.Vigoroth, {var: 2})
     }, {
-      species: Pokemon(P.Pineco, {var: 2})
+      species: Potw(P.Pineco, {var: 2})
     }],
     4: [{
-      species: Pokemon(P.Slaking, {var: 2})
+      species: Potw(P.Slaking, {var: 2})
     }, {
-      species: Pokemon(P.Forretress, {var: 2})
+      species: Potw(P.Forretress, {var: 2})
     }],
   },
   Oceanic: {
     2: [{
-      species: Pokemon(P.Spheal, {var: 2})
+      species: Potw(P.Spheal, {var: 2})
     }, {
-      species: Pokemon(P.Goldeen, {var: 2})
+      species: Potw(P.Goldeen, {var: 2})
     }],
     3: [{
-      species: Pokemon(P.Sealeo, {var: 2})
+      species: Potw(P.Sealeo, {var: 2})
     }, {
-      species: Pokemon(P.Goldeen, {var: 2})
+      species: Potw(P.Goldeen, {var: 2})
     }],
     4: [{
-      species: Pokemon(P.Walrein, {var: 2})
+      species: Potw(P.Walrein, {var: 2})
     }, {
-      species: Pokemon(P.Seaking, {var: 2})
+      species: Potw(P.Seaking, {var: 2})
     }],
   }
 }
@@ -712,7 +712,7 @@ const captureUnown: L.LegendaryQuest = {
       const {currentBadges} = r
       const unownSet = new Set<string>()
       currentBadges.forEach(id => {
-        const badge = new Badge(id)
+        const badge = new TeamsBadge(id)
         const isUnown = badge.id === 201 // Unown
         if (isUnown) {
           unownSet.add(badge.form)
@@ -732,7 +732,7 @@ const unownForm = ['a', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k',
   'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
   '!', '?', '!', '?', '!']
 standardBosses[5].push({
-  species: Pokemon(P.Unown, {form: unownForm[dayOfMonth] as PokemonForm}),
+  species: Potw(P.Unown, {form: unownForm[dayOfMonth] as PokemonForm}),
   condition: captureUnown
 })
 

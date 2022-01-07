@@ -4,7 +4,7 @@ import * as Sprite from './sprites'
 import {regions} from './pokedex'
 import { ItemId } from "./items-list";
 import { BadgeId, Type } from "./pokemon/types";
-import { Badge } from "./badge2";
+import { TeamsBadge } from "./badge2";
 
 export interface ResearchParams {
   capturedPokemon?: BadgeId
@@ -120,7 +120,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Caterpie
     },
   },
@@ -146,7 +146,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Poliwhirl ||
         simple === P.Slowpoke
     }
@@ -160,7 +160,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Onix ||
       simple === P.Scyther
     }
@@ -174,7 +174,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Horsea ||
         simple === P.Seadra
     }
@@ -188,7 +188,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Porygon
     }
   },
@@ -253,7 +253,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return [
         P.Clefairy, P.Jigglypuff, P.Nidorino, P.Nidorina, P.Lunatone, P.Skitty
       ].includes(simple)
@@ -268,7 +268,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return [
         P.Gloom, P.Sunkern, P.Solrock,
       ].includes(simple)
@@ -310,7 +310,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return [
         P.Snorunt, P.Ralts, P.Kirlia,
       ].includes(simple)
@@ -325,7 +325,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Electabuzz
     }
   },
@@ -338,7 +338,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Magmar
     }
   },
@@ -351,7 +351,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Dusclops ||
         simple === P.Duskull
     }
@@ -365,7 +365,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Rhyhorn ||
         simple === P.Rhydon
     }
@@ -379,7 +379,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Porygon
     }
   },
@@ -392,7 +392,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Sneasel
     }
   },
@@ -405,7 +405,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Gligar
     }
   },
@@ -418,7 +418,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return [
         P.Turtwig, P.Grotle, P.Torterra,
         P.Chimchar, P.Monferno, P.Infernape,
@@ -435,7 +435,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return [
         P.Turtwig, P.Grotle, P.Torterra,
         P.Chimchar, P.Monferno, P.Infernape,
@@ -452,7 +452,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return [
         P.Jigglypuff,
         P.Drowzee,
@@ -480,7 +480,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Miltank
     }
   },
@@ -493,7 +493,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Mr_Mime
     }
   },
@@ -506,7 +506,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Aipom
     }
   },
@@ -519,7 +519,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return simple === P.Piloswine
     }
   },
@@ -531,7 +531,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     level: LEVEL.L5,
     active: true,
     completedStep: ({capturedPokemon}) => {
-      const {id} = new Badge(capturedPokemon!)
+      const {id} = new TeamsBadge(capturedPokemon!)
       return id >= regions[5].range[0] &&
         id <= regions[5].range[1]
     }
@@ -619,7 +619,7 @@ function megaQuest(species: BadgeId[], item: ItemId): ResearchQuest {
     active: true,
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
-      const simple = new Badge(capturedPokemon).toSimple()
+      const simple = new TeamsBadge(capturedPokemon).toSimple()
       return species.includes(simple)
     }
   }

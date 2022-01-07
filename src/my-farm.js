@@ -12,7 +12,7 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import './shared-styles.js';
 import * as Sprite from './shared/sprites.js';
 import {getNextPlotCost, getTotalPlots, isBerryHarvestable} from './shared/farming'
-import { Badge } from './shared/badge2';
+import { TeamsBadge } from './shared/badge2';
 import { ITEMS } from './shared/items-list.js';
 
 class MyFarm extends PolymerElement {
@@ -259,7 +259,7 @@ class MyFarm extends PolymerElement {
         msg += `<br><br>There were some weeds growing. You pulled them out and obtained a <b>${weedLabel}</b>. `
       }
       if (badge) {
-        const label = new Badge(badge).toLabel()
+        const label = new TeamsBadge(badge).toLabel()
         msg += `<br><br>A wild ${label} was attracted to the berries. It's decided to stay with you.
           <br><br><sprite-pokemon badge="${badge}"></sprite-pokemon>`
       }

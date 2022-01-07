@@ -1,4 +1,4 @@
-import { Badge } from "./badge2"
+import { TeamsBadge } from "./badge2"
 import { MoveTypeMap, SupportMoves } from "./type-move-meta"
 import { BadgeId, PokemonDoc, PokemonDocBuilder } from "./pokemon/types"
 import { kantoBuilder } from "./pokemon/kanto"
@@ -50,7 +50,7 @@ export const datastore = assertPkmnDocs(datastoreBuilder);
 
 
 export const get = (id: string) => {
-  const badge = new Badge(id.trim() as BadgeId)
+  const badge = new TeamsBadge(id.trim() as BadgeId)
   id = id.replace(/-var\d/, '') // Remove variant in ID
   const simpleId = badge.toSimple()
   const lookupId = `${simpleId}-${badge.form}`

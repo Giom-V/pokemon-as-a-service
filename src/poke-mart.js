@@ -15,7 +15,7 @@ import * as Sprite from './shared/sprites.js';
 import { ITEMS, BAZAAR } from './shared/items-list'
 import { ObjectEntries } from './utils.js';
 import { datastore, get } from './shared/pokemon.js';
-import { Badge } from './shared/badge2.js';
+import { TeamsBadge } from './shared/badge2.js';
 import { getAllPokemon } from './shared/badge-inflate.js';
 
 class PokeMart extends PolymerElement {
@@ -499,7 +499,7 @@ class PokeMart extends PolymerElement {
 
   moveDeleter(ev) {
     // Only show eligible tutorable Pokemon
-    const filter = this.playerPokemon.filter(b => new Badge(b).variant)
+    const filter = this.playerPokemon.filter(b => new TeamsBadge(b).variant)
     this.$.pokemon.useFilter(filter)
     this.$.pokemon.openDialog()
     this.$.pokemon.onConfirm = ([selection]) => {

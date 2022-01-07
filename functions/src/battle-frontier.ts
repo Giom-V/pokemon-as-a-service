@@ -1,7 +1,7 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import * as Badgex from './../../shared/src/badge'
-import { Badge } from './../../shared/src/badge2';
+import { TeamsBadge } from './../../shared/src/badge2';
 import * as Utils from './utils'
 import { typeMatchup } from './battle/matchup';
 import { Movepool } from './battle/movepool';

@@ -132,8 +132,9 @@ export interface MatchResult {
  * @param other JSON representation of other parts.
  * @returns String serialization of Pokemon badge.
  */
-export function Pokemon(id: BadgeId, other: Partial<IBadge> = {}): BadgeId {
-  const pkmn = new Badge(id)
+// export function Pokemon(id: BadgeId, other: Partial<IBadge> = {}): BadgeId {
+export function Potw(id: BadgeId, other: Partial<IBadge> = {}): BadgeId {
+  const pkmn = new TeamsBadge(id)
   pkmn.gender = other.gender || ''
   pkmn.variant = other.var
   pkmn.shiny = other.shiny || false
@@ -146,7 +147,7 @@ export function Pokemon(id: BadgeId, other: Partial<IBadge> = {}): BadgeId {
 /**
  * Represents a Pokemon badge in its various parts.
  */
-export class Badge implements IBadge {
+export class TeamsBadge implements IBadge {
   badgeId: BadgeId
   id: number
   form: PokemonForm
@@ -187,8 +188,8 @@ export class Badge implements IBadge {
    * @param json JSON properties of badge.
    * @returns Badge object.
    */
-  static fromJson(json: IBadge): Badge {
-    const badge = new Badge(`potw-001`) // Default
+  static fromJson(json: IBadge): TeamsBadge {
+    const badge = new TeamsBadge(`potw-001`) // Default
     badge.id = json.id
     if (json.form) {
       badge.form = json.form
@@ -309,13 +310,13 @@ export class Badge implements IBadge {
     let count = 0
     let match = false
 
-    const searchBadge = new Badge(searchId)
+    const searchBadge = new TeamsBadge(searchId)
     const checkForm = searchBadge.form && !opts.ignoreForm
     const checkGender = searchBadge.gender && !opts.ignoreGender
     const checkShiny = searchBadge.shiny && !opts.ignoreShiny
     const checkVariant = searchBadge.variant !== undefined && !opts.ignoreVariant
     badgeList.forEach((badgeId, i) => {
-      const badge = new Badge(badgeId)
+      const badge = new TeamsBadge(badgeId)
       if (badge.id !== searchBadge.id) return
       if (opts.exactOnly && badgeId === searchId) {
         if (index === -1) index = i

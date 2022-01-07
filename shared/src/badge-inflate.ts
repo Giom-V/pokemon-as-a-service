@@ -1,10 +1,10 @@
 /**
  * @fileoverview Handle management of Pokemon in a new map data structure.
  */
-import { BadgeId } from "./pokemon/types";
+import { BadgeId, PokemonId } from "./pokemon/types";
 import {Badge} from './badge3'
 
-export type TPokemon = {[b in BadgeId]?: number}
+export type TPokemon = {[b in PokemonId]?: number}
 
 export interface User {
   currentBadges?: BadgeId[]
@@ -36,7 +36,7 @@ export function inflate(pkmn?: TPokemon): BadgeId[] | undefined {
  * @param user A User Doc object
  * @returns Merged array of badges in legacy format
  */
-export function getAllPokemon(user: User) {
+export function getAllPokemon(user: User): BadgeId[] {
   const badges = [...user.currentBadges!]
   if (user.pokemon) {
     const inflatedPkmn = inflate(user.pokemon)!.map(p =>

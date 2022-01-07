@@ -1,6 +1,6 @@
 import { PolymerElement, html } from "@polymer/polymer";
 import './shared-styles.js';
-import {Badge} from './shared/badge2'
+import {TeamsBadge} from './shared/badge2'
 import * as Sprite from './shared/sprites'
 
 class SpritePokemon extends PolymerElement {
@@ -86,8 +86,8 @@ class SpritePokemon extends PolymerElement {
     }
     this.active = true
     this.src = Sprite.pkmn(newv)
-    this.alt = new Badge(newv).toLabel()
-    const pkmnBadge = new Badge(newv)
+    this.alt = new TeamsBadge(newv).toLabel()
+    const pkmnBadge = new TeamsBadge(newv)
     this.var = pkmnBadge.variant
   }
 

@@ -16,7 +16,7 @@ import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
 import { randomItem } from './utils'
 import * as Badgex from './../../shared/src/badge'
-import { Badge } from './../../shared/src/badge2';
+import { TeamsBadge } from './../../shared/src/badge2';
 import * as Pkmn from './../../shared/src/pokemon'
 import * as Sprite from '../../shared/src/sprites'
 import { Location } from '../../shared/src/locations-list'
@@ -1212,7 +1212,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
 
       // Check you have valid Pokémon
       for (const pkmn of species) {
-        // const simple = new Badge(pkmn).toSimple()
+        // const simple = new TeamsBadge(pkmn).toSimple()
         const simple = Badgex.Badge.toSimpleString(pkmn) as BadgeId
         if (!BATTLE_TIERS[tier].eligible.includes(simple)) {
           throw new functions.https.HttpsError('failed-precondition',
@@ -1253,7 +1253,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
 
   // Check you have valid Pokémon
   for (const pkmn of species) {
-    // const simple = new Badge(pkmn).toSimple()
+    // const simple = new TeamsBadge(pkmn).toSimple()
     const simple = Badgex.Badge.toSimpleString(pkmn)
     if (!BATTLE_TIERS[tier].eligible.includes(simple)) {
       throw new functions.https.HttpsError('failed-precondition',
@@ -1533,7 +1533,7 @@ exports.battle_stadium_history = functions.https.onCall(async (_, context) => {
         if (battle.species[i]) {
           html += `<img src="${Sprite.pkmn(battle.species[i])}"/>`
         }
-        const speciesId = new Badge(battle.species[i]).id
+        const speciesId = new TeamsBadge(battle.species[i]).id
         speciesUsed.push(speciesId)
       }
       html += ` versus `
@@ -1601,7 +1601,7 @@ exports.battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLeaderb
     battleSnapshot.forEach((doc) => {
       const {species, result, userId} = doc.data() as BattleStadiumDoc
       species.forEach(specie => {
-        const respecieBadge = new Badge(specie)
+        const respecieBadge = new TeamsBadge(specie)
         respecieBadge.shiny = false // Ignore shiny
         respecieBadge.gender = '' // Ignore gender
         const respecie = respecieBadge.toString()
@@ -1631,7 +1631,7 @@ exports.battle_stadium_leaderboard_cron = functions.runWith(battleStadiumLeaderb
     console.log('Top Pkmn', topPokemon)
 
     for (let i = 0; i < topPokemon.length; i++) {
-      const species = new Badge(topPokemon[i]).toLabel()
+      const species = new TeamsBadge(topPokemon[i]).toLabel()
       topPokemon[i] = species
     }
 

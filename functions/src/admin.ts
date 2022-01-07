@@ -10,7 +10,7 @@ import { addPokemon, calculateNetWorth } from './users.utils'
 import {salamander, SalamanderRef} from './salamander'
 import { RuntimeOptions } from 'firebase-functions';
 import { getValidBadges } from './../../shared/src/valid-badges';
-import { Badge, Pokemon } from './../../shared/src/badge2'
+import { TeamsBadge, Potw } from './../../shared/src/badge2'
 import {PokemonForm} from './../../shared/src/pokemon/types'
 import { optionallyRecycle } from './recycler';
 import * as B3 from './../../shared/src/badge3'
@@ -121,7 +121,7 @@ async function syncBadgesToSheet(auth) {
 
       let ldapList = new Set()
       for (const badgeId of pokemon) {
-        const badge = new Badge(badgeId)
+        const badge = new TeamsBadge(badgeId)
         badge.gender = '' // No gender badges?
         if (validBadges.includes(badge.toSprite())) {
           ldapList.add(badge.toSprite())
@@ -394,7 +394,7 @@ export const admin_unown_cron = functions.pubsub.schedule('0 0 */3 * *').onRun(a
           const {hiddenItemsFound} = user
           if (!hiddenItemsFound.includes(hiddenItemId)) {
             hiddenItemsFound.push(hiddenItemId)
-            const awardedUnown = Pokemon(P.Unown, {form: form as PokemonForm})
+            const awardedUnown = Potw(P.Unown, {form: form as PokemonForm})
             addPokemon(user, B3.Badge.fromLegacy(awardedUnown))
             console.info(`Update ${userDoc.id}`)
             db.collection('users').doc(userDoc.id).update<Users.Doc>({
@@ -430,13 +430,17 @@ export const admin_recycle_legendaries_cron = functions.runWith(adminRecycleLege
     // FIXME: It makes little sense to run this query twice,
     // but it allow for data consistency
     if (needsUpdate) {
-      await db.runTransaction(async t => {
-        const userDoc = await t.get<Users.Doc>(ref._raw)
-        const recycleRes = optionallyRecycle(hiddenItemsFound, getAllPokemon(userDoc.data()))
-        await ref.update<Users.Doc>({
-          hiddenItemsFound: recycleRes.hiddenItemsFound
+      try {
+        await db.runTransaction(async t => {
+          const userDoc = await t.get<Users.Doc>(ref._raw)
+          const recycleRes = optionallyRecycle(hiddenItemsFound, getAllPokemon(userDoc.data()))
+          await ref.update<Users.Doc>({
+            hiddenItemsFound: recycleRes.hiddenItemsFound
+          })
         })
-      })
+      } catch (e) {
+        console.error(`Cannot recycle for ${ldap}: ${e}`)
+      }
       console.info(`Ref ${ref.id} (${ldap}) updated`)
       recycles++
     }
