@@ -5,8 +5,8 @@ import { Globe, Location } from '../../../shared/src/locations-list'
 import { CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../../../shared/src/quests'
 import { BadgeId } from '../../../shared/src/pokemon/types'
 import * as P from '../../../shared/src/type-pokemon'
-import { Pokemon } from '../../../shared/src/badge2'
-import { genReleaseItems } from '../collection.utils'
+import { Potw } from '../../../shared/src/badge2'
+import { genReleaseItems, v2Release } from '../collection.utils'
 
 const defaultValues: Users.Doc = {
   location: 'US-MTV',
@@ -72,12 +72,12 @@ test('Duplicate behavior', t => {
       P.Caterpie,
       P.Weedle,
       P.Snorunt,
-      Pokemon(P.Snorunt, {gender: 'male'}),
-      Pokemon(P.Rattata, {shiny: true}),
-      Pokemon(P.Spearow, {form: 'a'}),
-      Pokemon(P.Ekans, {var: 2}),
-      Pokemon(P.Ralts, {gender: 'female'}),
-      Pokemon(P.Ralts, {gender: 'male'}),
+      Potw(P.Snorunt, {gender: 'male'}),
+      Potw(P.Rattata, {shiny: true}),
+      Potw(P.Spearow, {form: 'a'}),
+      Potw(P.Ekans, {var: 2}),
+      Potw(P.Ralts, {gender: 'female'}),
+      Potw(P.Ralts, {gender: 'male'}),
     ],
     eggs: [],
     hiddenItemsFound: [CATCH_CHARM_GSC],
@@ -196,6 +196,48 @@ test('Release Pokemon', t => {
   t.deepEqual(userDoc.items, {
     pokeball: 1,
     greatball: 2,
+    ultraball: 2,
+  })
+})
+
+test('Release Pokemon via BankOperation[]', t => {
+  const userDoc: Users.Doc = {
+    ...defaultValues,
+    currentBadges: [
+      'potw-245-shiny' as BadgeId,
+      'potw-026' as BadgeId,
+      'potw-026' as BadgeId,
+    ],
+    pokemon: {
+      ['1#Yf_4' as BadgeId]: 3,
+      ['3#Yf_4' as BadgeId]: 3,
+      ['5#Yf_4' as BadgeId]: 3,
+    },
+    items: {},
+  }
+
+  // Remove Bulb
+  const items2 = v2Release(userDoc, '1#Yf_4', 1)
+  t.deepEqual(items2, ['pokeball'])
+  t.deepEqual(userDoc.pokemon, {
+    ['1#Yf_4' as BadgeId]: 2,
+    ['3#Yf_4' as BadgeId]: 3,
+    ['5#Yf_4' as BadgeId]: 3,
+  })
+  t.deepEqual(userDoc.items, {
+    pokeball: 1,
+  })
+
+  // Remove Venus
+  const items3 = v2Release(userDoc, '3#Yf_4', 2)
+  t.deepEqual(items3, ['ultraball', 'ultraball'])
+  t.deepEqual(userDoc.pokemon, {
+    ['1#Yf_4' as BadgeId]: 2,
+    ['3#Yf_4' as BadgeId]: 1,
+    ['5#Yf_4' as BadgeId]: 3,
+  })
+  t.deepEqual(userDoc.items, {
+    pokeball: 1,
     ultraball: 2,
   })
 })

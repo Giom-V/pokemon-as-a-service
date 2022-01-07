@@ -1,7 +1,9 @@
 import test from 'ava'
+import { Badge, Pokemon } from '../../../shared/src/badge3'
 import { BadgeId } from '../../../shared/src/pokemon/types'
 import { Users } from '../db-types'
-import { calculateNetWorth, hasPokemon } from '../users.utils'
+import { addPokemon, calculateNetWorth, hasPokemon, removePokemon } from '../users.utils'
+import * as P from '../../../shared/src/type-pokemon-ids'
 
 const user: Users.Doc = {
   eggs: [],
@@ -74,4 +76,37 @@ test('hasPokemon', t => {
   t.false(hasPokemon(user, ['potw-001', 'potw-001']), 'Should not have 2 Bulbas')
   t.false(hasPokemon(user, ['4#Yf_4', '4#Yf_4'] as unknown as BadgeId[]), 'Only has one Charm')
   t.false(hasPokemon(user, ['5#Yf_4'] as unknown as BadgeId[]), 'Does not have any Charmeleons')
+})
+
+test('Add/Remove Pokemon', t => {
+  user.currentBadges = ['potw-001']
+  user.pokemon = {
+    '2#Yf_4': 1
+  }
+
+  const ivysaur = new Badge(Pokemon(P.Ivysaur))
+  addPokemon(user, ivysaur, 2)
+  t.deepEqual(user.pokemon, {
+    '2#Yf_4': 3
+  })
+
+  removePokemon(user, ivysaur, 2)
+  t.deepEqual(user.pokemon, {
+    '2#Yf_4': 1
+  })
+
+  const venusaur = new Badge(Pokemon(P.Venusaur))
+  t.throws(() => {
+    removePokemon(user, venusaur)
+  })
+
+  addPokemon(user, venusaur)
+  t.deepEqual(user.pokemon, {
+    '2#Yf_4': 1,
+    '3#Yf_4': 1,
+  })
+
+  const bulbasaur = new Badge(Pokemon(P.Bulbasaur))
+  removePokemon(user, bulbasaur)
+  t.deepEqual(user.currentBadges, [])
 })

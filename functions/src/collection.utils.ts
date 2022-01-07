@@ -1,5 +1,5 @@
 import { Badge } from "../../shared/src/badge3";
-import { BadgeId } from "../../shared/src/pokemon/types";
+import { BadgeId, PokemonId } from "../../shared/src/pokemon/types";
 import { ItemId } from "../../shared/src/type-item";
 import { Users } from "./db-types";
 import { awardItem, hasPokemon, removePokemon } from "./users.utils";
@@ -20,6 +20,24 @@ export function genReleaseItems(user: Users.Doc, pokemon: BadgeId[]): ItemId[] {
       receivedItems.push(item)
       awardItem(user, item)
     }
+  }
+  return receivedItems
+}
+
+export function v2Release(user: Users.Doc, pokemon: PokemonId, count: number): ItemId[] {
+  const receivedItems: ItemId[] = []
+  if (!user.pokemon![pokemon] || user.pokemon![pokemon]! < count) {
+    throw new Error(`User does not have ${count} Pokémon ${pokemon}`);
+  }
+  const badge = new Badge(pokemon)
+  removePokemon(user, new Badge(pokemon), count)
+  const item = (() => {
+    const datastore = Pkmn.get(badge.toLegacyString())!
+    return datastore.release || 'pokeball'
+  })()
+  if (item) {
+    receivedItems.push(...Array(count).fill(item))
+    awardItem(user, item, count)
   }
   return receivedItems
 }

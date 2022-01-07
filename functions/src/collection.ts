@@ -7,7 +7,7 @@ import { ENCOUNTERS, HOLD_ITEMS_5, HOLD_ITEMS_15, deduplicate } from './encounte
 import { ReleasedDoc, Swarm, Users } from './db-types';
 import { gameConfigLoad } from './dowsing-badge';
 import * as Pkmn from '../../shared/src/pokemon'
-import { BadgeId } from '../../shared/src/pokemon/types';
+import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { accomodateResearch } from './research-quests';
 import { ItemId, PokeballId } from '../../shared/src/type-item';
 import { getLocation } from './location';
@@ -20,8 +20,9 @@ import { Swarms } from '../../shared/src/swarms';
 import { randomVariant } from '../../shared/src/farming';
 import { shinyRate } from './game-config';
 import { LocationId } from '../../shared/src/type-location';
-import { getAllPokemon } from '../../shared/src/badge-inflate';
-import { genReleaseItems } from './collection.utils';
+import { getAllPokemon, inflate } from '../../shared/src/badge-inflate';
+import { genReleaseItems, v2Release } from './collection.utils';
+import { BankOperation } from './cold-storage';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -311,11 +312,17 @@ export function checkScripting(releasedTimes) {
 const RELEASE_DEADLINE = 1000 * 60 * 60 // 1 Hour
 
 interface ReleaseParams {
-  pokemon: BadgeId[]
+  /**
+   * A direct array of v1 badges (potw-xxx) that should be released.
+   */
+  pokemon?: BadgeId[]
+  /**
+   * An array of v1/v2 badges and how many to be released, which has higher scaling capabilities.
+   */
+  operations?: BankOperation[]
 }
 export const release = functions.https.onCall(async (data: ReleaseParams, context) => {
   const userId = context.auth!.uid
-  const pokemon = data.pokemon
   // Some cron tasks that manipulate items run at the top of the hour.
   // It is possible that these override the transaction that runs.
   // Let's check it.
@@ -343,21 +350,42 @@ export const release = functions.https.onCall(async (data: ReleaseParams, contex
     }
 
     const user = userDoc.data() as Users.Doc
-    try {
-      const receivedItems = genReleaseItems(user, pokemon)
-      console.log('Release', userId, pokemon, receivedItems)
+    if (data.pokemon) {
+      try {
+        const receivedItems = genReleaseItems(user, data.pokemon)
+        console.log('Release', userId, data.pokemon, receivedItems)
+        await t.update(userDoc.ref, {
+          currentBadges: user.currentBadges,
+          pokemon: user.pokemon,
+          items: user.items,
+        })
+        return receivedItems
+      } catch (e) {
+        throw new functions.https.HttpsError('cancelled',
+          `Error in genReleaseItems: ${e}`)
+      }
+    } else if (data.operations) {
+      const receivedItems: ItemId[] = []
+      for (const [id, count] of data.operations) {
+        try {
+          const badge = id.startsWith('potw-') ? Badge.fromLegacy(id).toString() : id as PokemonId
+          receivedItems.push(...v2Release(user, badge, count))
+        } catch (e) {
+          throw new functions.https.HttpsError('cancelled',
+            `Error in v2Release: ${e}`)
+        }
+      }
       await t.update(userDoc.ref, {
         currentBadges: user.currentBadges,
         pokemon: user.pokemon,
         items: user.items,
       })
-    } catch (e) {
-      throw new functions.https.HttpsError('cancelled',
-        `Error in genReleaseItems: ${e}`)
+      return receivedItems
+    } else {
+      throw new functions.https.HttpsError('failed-precondition',
+        'No data fields selected')
     }
-
-
-    return receivedItems
+    return []
   })
 
   const releasedLog = await db.collection('users').doc(userId).
@@ -365,6 +393,7 @@ export const release = functions.https.onCall(async (data: ReleaseParams, contex
     .doc('released')
     .get<any>()
   const uniqueReleases = new Set()
+  const pokemon = data.pokemon || [] // FIXME for new format
   if (releasedLog.exists) {
     // Append to current set
     const releasedBadgeSet = releasedLog.data().releasedBadges
