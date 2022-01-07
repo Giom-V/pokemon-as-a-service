@@ -1,6 +1,6 @@
 import * as functions from 'firebase-functions'
 import * as admin from 'firebase-admin'
-import { Badge, MATCH_GTS } from '../../shared/src/badge2'
+import { TeamsBadge, MATCH_GTS } from '../../shared/src/badge2'
 import { Notification, Users } from './db-types';
 import { randomItem } from './utils';
 import * as Pkmn from '../../shared/src/pokemon'
@@ -9,8 +9,9 @@ import { ITEMS } from '../../shared/src/items-list';
 import { ItemId } from '../../shared/src/type-item';
 import { BadgeId, pokemonForms } from '../../shared/src/pokemon/types';
 import * as P from '../../shared/src/type-pokemon'
-import { hasItem, hasPokemon } from './users.utils';
+import { addPokemon, hasItem, hasPokemon } from './users.utils';
 import * as A from './adventure-log'
+import * as Badge3 from '../../shared/src/badge3'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
@@ -127,7 +128,7 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
 
   for (let i = 0; i < entries.length; i++) {
     const data = entries[i]! as GtsQueryEntry
-    const badgeString = new Badge(data.speciesId).toSimple()
+    const badgeString = new TeamsBadge(data.speciesId).toSimple()
     try {
       const noteworthy = (() => {
         if (tradeEvolutionsMap[badgeString]) {
@@ -144,9 +145,9 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
       })()
       queryEntries.push({
         id: data.id,
-        species: new Badge(data.speciesId).toLabel(),
+        species: new TeamsBadge(data.speciesId).toLabel(),
         speciesId: data.speciesId,
-        lookingFor: new Badge(data.lookingForId).toLabel(),
+        lookingFor: new TeamsBadge(data.lookingForId).toLabel(),
         lookingForId: data.lookingForId,
         heldItem: data.heldItem,
         lookingForItem: data.lookingForItem,
@@ -254,11 +255,11 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('invalid-argument', `Pokémon ${lookingForId} does not exist`)
   }
 
-  if (!pokemonForms.includes(new Badge(speciesId).form) && new Badge(speciesId).form) {
+  if (!pokemonForms.includes(new TeamsBadge(speciesId).form) && new TeamsBadge(speciesId).form) {
     throw new functions.https.HttpsError('invalid-argument', `Your Pokémon ${speciesId} cannot exist`)
   }
 
-  if (!pokemonForms.includes(new Badge(lookingForId).form) && new Badge(lookingForId).form) {
+  if (!pokemonForms.includes(new TeamsBadge(lookingForId).form) && new TeamsBadge(lookingForId).form) {
     throw new functions.https.HttpsError('invalid-argument', `Seeking Pokémon ${lookingForId} cannot exist`)
   }
 
@@ -319,8 +320,8 @@ exports.gts_upload = functions.https.onCall(async (data, context) => {
   // Create listing
   const gtsEntry: GtsEntry = {
     user: userId,
-    speciesId: new Badge(speciesId).toString(),
-    lookingForId: new Badge(lookingForId).toString(),
+    speciesId: new TeamsBadge(speciesId).toString(),
+    lookingForId: new TeamsBadge(lookingForId).toString(),
     completed: false,
     stale: false,
     timestampInitiated: FieldValue.serverTimestamp(),
@@ -389,7 +390,7 @@ exports.gts_trade = functions.https.onCall(async (data, context) => {
       const lookingForId = (() => {
         const lookingForOriginal = gtsDoc.data()!.lookingForId
         // I forget what this does.
-        const has = Badge.match(lookingForOriginal, [tradeSpeciesId], MATCH_GTS)
+        const has = TeamsBadge.match(lookingForOriginal, [tradeSpeciesId], MATCH_GTS)
         if (tradeSpeciesId && has.match) {
           return tradeSpeciesId
         } else if (!tradeSpeciesId) {
@@ -684,8 +685,8 @@ exports.gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async 
     lookingForId: P.Haunter,
   }]
   const trade = randomItem(potentialTrades)
-  user.currentBadges.push(trade.speciesId)
-  await db.collection('users').doc('npc-joey').update({ currentBadges: user.currentBadges })
+  addPokemon(user, Badge3.Badge.fromLegacy(trade.speciesId))
+  await db.collection('users').doc('npc-joey').update({ pokemon: user.pokemon })
   const gtsEntry: GtsEntry = {
     ...trade,
     user: 'npc-joey',

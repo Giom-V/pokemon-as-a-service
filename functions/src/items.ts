@@ -227,6 +227,7 @@ export const move_tutor = functions.https.onCall(async (data: MoveTutorRequest, 
 
     t.update<Users.Doc>(userDoc.ref, {
       pokemon: user.pokemon,
+      currentBadges: user.currentBadges,
       items: user.items,
       moveTutors: admin.firestore.FieldValue.increment(1),
     })
@@ -342,6 +343,7 @@ export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, cont
 
     t.update<Users.Doc>(userDoc.ref, {
       pokemon: user.pokemon,
+      currentBadges: user.currentBadges,
       items: user.items,
     })
 
