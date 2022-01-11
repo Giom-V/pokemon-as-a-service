@@ -633,7 +633,10 @@ function prizesPromise(raidId: string, raid: DbRaid, prizesMap: Record<any, any>
     }
     console.log('Player', userId, 'gets', prizesMap[userId], raidId, raid.rating)
     // Player then captures the Pokémon
-    addPokemon(user, Badge.fromLegacy(raid.boss))
+    const claimedBoss = Badge.fromLegacy(raid.boss)
+    claimedBoss.personality.pokeball = 'premierball'
+    claimedBoss.personality.location = raid.location
+    addPokemon(user, claimedBoss)
     if (!raidBattleSettings[raid.rating].mandateClaim) {
       await transaction.update(userDoc.ref, { pokemon: user.pokemon, items, raidRecord })
     } else {
