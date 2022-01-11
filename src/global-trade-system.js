@@ -141,7 +141,7 @@ class GlobalTradeSystem extends PolymerElement {
           </h2>
           <template is="dom-repeat" items="[[gtsData]]" filter="_isMyEntry"
               rendered-item-count="{{myListingsCount}}">
-            <img class="pokemon-badge" title="[[item.speciesId]]" src="[[item.src]]" /><br>
+            <img class="pokemon-badge" title="[[item.legacySpeciesId]]" src="[[item.src]]" /><br>
             Looking for a <b>[[item.lookingFor]]</b><br>
 
             <template is="dom-if" if="[[item.heldItem]]">
@@ -477,12 +477,12 @@ class GlobalTradeSystem extends PolymerElement {
     lookingForPokemon.shiny = this.$.lookingforpokemonshiny.checked
     // Update our variable
     this.lookingForPokemonId = lookingForPokemon.toString()
-    console.log('to trade', this.$.pokemon.selected);
+    console.log('to trade', this.$.pokemon.selected2);
     console.log('looking for', this.lookingForPokemon, this.lookingForPokemonId, lookingforitemEl.value);
     console.log('held item', this.$.bag.selected);
     // Send to GTS
     const listing = {
-      speciesId: this.$.pokemon.selected,
+      speciesId: this.$.pokemon.selected2,
       lookingForId: this.lookingForPokemonId
     };
     if (this.$.bag.selected) {
@@ -577,7 +577,7 @@ class GlobalTradeSystem extends PolymerElement {
     this.set('pokemonList',  this._createPokemonList(this.currentBadges));
     this.gtsData = querySnapshot.map(gtsEntry => {
       const lfMatches = Badge.match(gtsEntry.lookingForId, this.currentBadges, MATCH_GTS).count
-      const seekMatches = Badge.match(gtsEntry.speciesId, this.currentBadges, MATCH_GTS).count
+      const seekMatches = Badge.match(gtsEntry.legacySpeciesId, this.currentBadges, MATCH_GTS).count
       let classList = ''
       if (seekMatches === 0) {
         classList += 'newPkmn '
@@ -595,8 +595,8 @@ class GlobalTradeSystem extends PolymerElement {
           newPkmn: seekMatches === 0,
           dupeMatch: lfMatches > 1,
           mine: gtsEntry.user === userId,
-          speciesLabel: new TeamsBadge(gtsEntry.speciesId).toLabel(),
-          src: Sprite.pkmn(gtsEntry.speciesId),
+          speciesLabel: new TeamsBadge(gtsEntry.legacySpeciesId).toLabel(),
+          src: Sprite.pkmn(gtsEntry.legacySpeciesId),
           disabled: lfMatches === 0,
           classList: classList,
           heldItemLabel,
@@ -655,7 +655,7 @@ class GlobalTradeSystem extends PolymerElement {
     if (entry.mine) {
       return false;
     }
-    const offering = new TeamsBadge(entry.speciesId).toLabel()
+    const offering = new TeamsBadge(entry.legacySpeciesId).toLabel()
     if (!offering.toLowerCase()
         .includes(this.filters.filterOfferingText.toLowerCase())) {
       return false;
@@ -691,7 +691,7 @@ class GlobalTradeSystem extends PolymerElement {
     if (!entry.noteworthy && this.filters.evoFilterChecked) {
       return false;
     }
-    if (this.filters.hideTradesOfferingList.includes(entry.speciesId)){
+    if (this.filters.hideTradesOfferingList.includes(entry.legacySpeciesId)){
       return false;
     }
     if (this.filters.hideTradesSeekingList.includes(entry.lookingForId)){
@@ -740,8 +740,8 @@ class GlobalTradeSystem extends PolymerElement {
     const filteredEntries = this.gtsData.filter(entry => {
       const celSpec = new CelSpec()
       // Create CEL-compatible bindings
-      const pkmn = Pkmn.get(entry.speciesId)
-      const badge = new TeamsBadge(entry.speciesId)
+      const pkmn = Pkmn.get(entry.legacySpeciesId)
+      const badge = new TeamsBadge(entry.legacySpeciesId)
       // FIXME Hack for Nidoran X
       const species = pkmn.species.replace(/[♀♂]/g, '')
       const bindings = {

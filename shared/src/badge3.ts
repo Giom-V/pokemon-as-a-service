@@ -393,7 +393,7 @@ export class Badge {
     if (defaultTags64 === '' && tags64 === '') {
       return `${id64}#${personality64}` as PokemonId
     }
-    return `${id64}#${personality64}#${defaultTags64}${tags64}` as PokemonId
+    return `${id64}#${personality64}#${defaultTags64}${tags64}` as unknown as PokemonId
   }
 
   /**

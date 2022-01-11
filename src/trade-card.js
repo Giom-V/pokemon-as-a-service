@@ -85,8 +85,8 @@ class TradeCard extends PolymerElement {
           </paper-icon-button>
         </div>
         <div id="card-body">
-          <sprite-pokemon src$="[[entry.src]]" badge$="[[entry.speciesId]]"
-            alt$="[[entry.speciesId]]" title$="[[entry.speciesId]]"></sprite-pokemon>
+          <sprite-pokemon src$="[[entry.src]]" badge$="[[entry.legacySpeciesId]]"
+            alt$="[[entry.legacySpeciesId]]" title$="[[entry.legacySpeciesId]]"></sprite-pokemon>
           <br>
           Offering <b>[[entry.species]]</b><br>
           Seeking <b>[[entry.lookingFor]]</b><br>
@@ -139,6 +139,7 @@ class TradeCard extends PolymerElement {
     super.ready();
   }
 
+  /** @deprecated */
   _openMenuDialog() {
     this.dispatchEvent(new CustomEvent('open trade card menu dialog', {
       bubbles: true,
@@ -158,7 +159,7 @@ class TradeCard extends PolymerElement {
    * Show how trade entry relates to your current party and bag.
    */
   _openPokedexDialog() {
-    const speciesCount = Badge.match(this.entry.speciesId, this.currentBadges, MATCH_GTS).count;
+    const speciesCount = Badge.match(this.entry.legacySpeciesId, this.currentBadges, MATCH_GTS).count;
     const offerCount = Badge.match(this.entry.lookingForId, this.currentBadges, MATCH_GTS).count;
     let statsString = `You have ${speciesCount.toLocaleString()} ` +
       `<strong>${this.entry.species}</strong>.<br>` +

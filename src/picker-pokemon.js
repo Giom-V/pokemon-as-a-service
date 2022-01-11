@@ -81,6 +81,7 @@ class PokemonPicker extends PolymerElement {
           <sprite-pokemon badge$="[[item.key]]" class$="pokemon-badge"
             on-tap="handleClick"
             data-key$="[[item.key]]"
+            data-key2$="[[item.key2]]"
             data-index$="[[index]]"></sprite-pokemon>
         </template>
       </div>
@@ -100,6 +101,13 @@ class PokemonPicker extends PolymerElement {
     return this._selected[0]
   }
 
+  get selected2() {
+    if (this.multiple) {
+      return this._selected2
+    }
+    return this._selected2[0]
+  }
+
   _formatNumber(num) {
     return Number(num).toLocaleString();
   }
@@ -114,21 +122,29 @@ class PokemonPicker extends PolymerElement {
       this.customClick(sprite.dataset.key)
       return
     }
+    if (this.customClick2) {
+      this.customClick2(sprite.dataset.key2)
+      return
+    }
 
     const selection = sprite.dataset.key
+    const selection2 = sprite.dataset.key2
     const index = this._selectedSprite.indexOf(sprite)
     if (this.multiple) {
       if (index > -1) {
         this._selected.splice(index, 1)
+        this._selected2.splice(index, 1)
         this._selectedSprite.splice(index, 1)
         sprite.classList.remove('selected')
       } else {
         this._selected.push(selection)
+        this._selected2.push(selection2)
         this._selectedSprite.push(sprite)
         sprite.classList.add('selected')
       }
     } else {
       this._selected = [selection]
+      this._selected2 = [selection2]
       this.$.pokemon.querySelectorAll('sprite-pokemon').forEach((el) => {
         el.classList.remove('selected')
       })
@@ -142,6 +158,7 @@ class PokemonPicker extends PolymerElement {
 
   reset() {
     this._selected = []
+    this._selected2 = []
     this._selectedSprite = []
     this.$.pokemon.querySelectorAll('sprite-pokemon').forEach((el) => {
       el.classList.remove('selected')
@@ -168,6 +185,7 @@ class PokemonPicker extends PolymerElement {
         title: this.title(badge),
         src: Sprite.pkmn(badge),
         key: badge,
+        key2: B3.Badge.fromLegacy(badge).toString(),
         var: Badge.toBadge(badge).variant
       })
     })
@@ -315,6 +333,7 @@ class PokemonPicker extends PolymerElement {
     super.connectedCallback();
     this.currentBadges = []
     this._selected = []
+    this._selected2 = []
     this._selectedSprite = []
     this.$.filter.oninput = (_) => {
       if (this.useCel) {

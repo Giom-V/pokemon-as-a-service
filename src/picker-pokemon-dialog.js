@@ -13,6 +13,7 @@ import './shared-styles.js';
 import {TeamsBadge, MATCH_FILTER} from './shared/badge2.js';
 import * as Sprite from './shared/sprites.js';
 import * as Pkmn from './shared/pokemon'
+import * as B3 from './shared/badge3'
 import {CelSpec, TextFormatter} from 'cel-spec-js'
 import {getAllPokemon} from './shared/badge-inflate'
 
@@ -105,6 +106,7 @@ class PokemonPickerDialog extends PolymerElement {
                     on-mouseover="handleHover"
                     on-mouseout="handleUnhover"
                     data-key$="[[item.key]]"
+                    data-key2$="[[item.key2]]"
                     data-index$="[[index]]"></sprite-pokemon>
                 </template>
               </pagination-container>
@@ -177,6 +179,9 @@ class PokemonPickerDialog extends PolymerElement {
     const sprite = ev.target
     if (this.customClick) {
       this.customClick(sprite.dataset.key)
+    }
+    if (this.customClick2) {
+      this.customClick2(sprite.dataset.key2)
     }
 
     const selection = sprite.dataset.key
@@ -255,6 +260,9 @@ class PokemonPickerDialog extends PolymerElement {
     if (this.customClick) {
       this.customClick()
     }
+    if (this.customClick2) {
+      this.customClick2()
+    }
     this.$['pokemon-selected'].innerText = ''
   }
 
@@ -274,6 +282,7 @@ class PokemonPickerDialog extends PolymerElement {
         title: this.title(badge),
         src: Sprite.pkmn(badge),
         key: badge,
+        key2: B3.Badge.fromLegacy(badge).toString(),
         var: new TeamsBadge(badge).variant
       })
     })

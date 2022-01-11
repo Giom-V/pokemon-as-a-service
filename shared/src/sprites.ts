@@ -1,6 +1,6 @@
 import { TeamsBadge } from './badge2';
 import { BadgeId } from './pokemon/types';
-import { MoveTypeMap } from './type-move-meta';
+import { MoveId, MoveTypeMap } from './type-move-meta';
 import { ITEMS, ItemId } from './items-list';
 
 export const DOWSING_MCHN = '/images/sprites/potw-dowsing.png'
@@ -16,14 +16,15 @@ export function egg(species: BadgeId): string {
 
 export function item(item: ItemId): string {
   if (item?.startsWith('tm-')) {
+    const move = item.substr(3) as MoveId
     // Lookup type
     // tm-Leaf Storm
     //    ^^^^^^^^^^
-    if (!MoveTypeMap[item.substr(3)]) {
+    if (!MoveTypeMap[move]) {
       console.error(`${item} DNE`)
       return `tm-Normal`
     }
-    const {type} = MoveTypeMap[item.substr(3)]
+    const {type} = MoveTypeMap[move]!
     // Should load from hosting
     return `/images/sprites/items/potw-item-tm-${type}.png`
   }
@@ -31,11 +32,12 @@ export function item(item: ItemId): string {
     // Lookup type
     // tr-Rock Polish
     //    ^^^^^^^^^^^
-    if (!MoveTypeMap[item.substr(3)]) {
+    const move = item.substr(3) as MoveId
+    if (!MoveTypeMap[move]) {
       console.error(`${item} DNE`)
       return `tr-Normal`
     }
-    const {type} = MoveTypeMap[item.substr(3)]
+    const {type} = MoveTypeMap[move]!
     // Should load from hosting
     return `/images/sprites/items/potw-item-tr-${type}.png`
   }

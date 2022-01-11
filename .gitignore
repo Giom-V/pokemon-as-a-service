@@ -27,7 +27,10 @@ ignore/
 **/*-credentials.json
 .DS_Store
 *.tmp
+gents.js
 
 # Local emulation logs
 firestore-debug.log
 ui-debug.log
+# FIXME
+client/
