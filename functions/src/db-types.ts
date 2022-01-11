@@ -4,6 +4,7 @@ import { Location, RegionType, WeatherType } from "../../shared/src/locations-li
 import { BadgeId } from '../../shared/src/pokemon/types';
 import { Tier } from "../../shared/src/battle-tiers"
 import { LocationId } from "../../shared/src/type-location";
+import { TPokemon } from "../../shared/src/badge-inflate";
 
 export type UserItems = {[key in ItemId]?: number}
 
@@ -29,7 +30,7 @@ export namespace Users {
     /**
      * Map of Pokemon the user has available and how many of them.
      */
-    pokemon?: {[badge in PokemonId]?: number}
+    pokemon?: TPokemon
     /**
      * Map of obtained items and their count.
      */

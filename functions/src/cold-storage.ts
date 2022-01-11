@@ -38,21 +38,6 @@ function isV1Format(badgeId: string) {
 }
 
 /**
- * @deprecated 
- */
-function badge2To3(badge: B2.TeamsBadge): B3.Badge {
-  return new B3.Badge(B3.Pokemon(badge.id, {
-    affectionate: false,
-    gender: badge.gender,
-    location: 'US-MTV', // Shrug for now
-    pokeball: 'pokeball',
-    shiny: badge.shiny,
-    form: badge.form,
-    variant: badge.variant,
-  }))
-}
-
-/**
  * Basic LIST/GET operation for system cold storage.
  */
 export const bank_list = functions.https.onCall(async (data: BankListParams, context) => {
@@ -162,7 +147,6 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       currentBadges: user.currentBadges,
       pokemon: user.pokemon,
     })
-    // These docs will be wiped out before the rest of the implementation.
   })
   return {
     notices,

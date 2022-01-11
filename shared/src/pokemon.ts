@@ -133,20 +133,22 @@ export function getDexIndicies(currentBadge: BadgeId) {
   }
 }
 
-export function getAllPreEvolutions(currentBadge: BadgeId) {
-  const datastoreKey = get(currentBadge)!.key
+export function getAllPreEvolutions(currentBadge: BadgeId): BadgeId[] {
+  const datastoreKey = get(currentBadge)!.key as BadgeId
 
   return Object.entries(datastore)
-    .filter(([key, p]) => p.levelTo === datastoreKey)
-    .map(([key, p]) => key)
+    .filter(([key, p]) => (p.levelTo as BadgeId) === datastoreKey)
+    .map(([key, p]) => key as BadgeId)
 }
 
-export function getAllEvolutions(currentBadge: BadgeId) {
+export function getAllEvolutions(currentBadge: BadgeId): BadgeId[] {
   const pkmn = get(currentBadge)!
 
   if (Array.isArray(pkmn.levelTo)) {
     return pkmn.levelTo
+  } else if (pkmn.levelTo) {
+    return [pkmn.levelTo as BadgeId]
   } else {
-    return [pkmn.levelTo]
+    return []
   }
 }
