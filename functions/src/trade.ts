@@ -10,6 +10,7 @@ import { hasItem, hasPokemon } from './users.utils';
 import { swap } from './gts.utils';
 import * as A from './adventure-log'
 import { salamander } from './salamander';
+import {Badge} from '../../shared/src/badge3'
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -194,7 +195,7 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
   const addGtsEntry = (async (room: DbTradeRoom) => {
     const gtsEntry: GtsEntry = {
       completed: true,
-      speciesId: room.host.offerSpecies!,
+      speciesId: Badge.fromLegacy(room.host.offerSpecies!).toString(),
       lookingForId: room.player!.offerSpecies!,
       timestampInitiated: room.timestamp,
       private: true,

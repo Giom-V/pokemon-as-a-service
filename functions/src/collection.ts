@@ -323,6 +323,9 @@ interface ReleaseParams {
 }
 export const release = functions.https.onCall(async (data: ReleaseParams, context) => {
   const userId = context.auth!.uid
+  console.log(`=== Release (${userId}) ===`)
+  console.log(data)
+  console.log('===')
   // Some cron tasks that manipulate items run at the top of the hour.
   // It is possible that these override the transaction that runs.
   // Let's check it.
