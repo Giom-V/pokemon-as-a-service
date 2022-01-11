@@ -1,0 +1,63 @@
+import { ElementRef, HostBinding } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { FirebaseService } from '../service/firebase.service';
+
+const tips = [
+  "Tips may show up here.",
+  "The Game Corner changes every day. Keep trying.",
+  "Some Pokémon are only available at night.",
+  "Your Pokédex can keep track of which Pokémon you still need to catch.",
+  "You can change the theme to Dark Theme in the Trainer Card.",
+  "As you complete more research tasks, your Research Level increases. This will give you access to more research.",
+  "The prizes you win from the Battle Stadium depend on which cup you select.",
+  "Travel around the world! Pokémon may only appear in specific locations.",
+  "Want to try the latest features? Check out Feature Flags in your Trainer Card.",
+  "Different Pokémon appear if you use different PokéBalls. Try to collect a bunch of them.",
+  "You can convert a Pokémon by visiting the Move Tutor.",
+  "Have an idea for the game? Create a feature request in the bug tracker or post in the Chat.",
+  "If you send a breeding club Pokémon in the Day Care, there is a 4x chance of it being shiny.",
+  "Just starting out? Try out the Beginner's Cup to compete with oter newbies.",
+  "You get raid passes every day. Keep joining them!",
+  "Some Pokémon may be holding items when they are caught.",
+  "Want your Pokémon to be friendlier? Pomeg and Kelpsy berries can help.",
+  "Breeding two Pokémon? If their movesets overlap the baby can have novel moves."
+]
+
+@Component({
+  selector: 'app-splashscreen',
+  templateUrl: './splashscreen.component.html',
+  styleUrls: ['./splashscreen.component.css']
+})
+export class SplashscreenComponent implements OnInit, AfterViewInit {
+  @HostBinding('style.opacity') opacitySplash = '1'
+  @HostBinding('style.display') showSplash = 'block'
+  appVersion: string = 'v2.6.0-beta1'
+  needLogin: boolean = false
+  selectedTip: string = '...'
+
+  constructor(private firebase: FirebaseService) { }
+
+  ngOnInit(): void {
+    this.selectedTip = tips[Math.floor(Math.random() * tips.length)]
+  }
+
+  ngAfterViewInit() {
+    this.firebase.subscribeAuth().subscribe(res => {
+      if (!res.user) {
+        this.needLogin = true
+      } else {
+        setTimeout(() => {
+          this.opacitySplash = '0'
+          setTimeout(() => {
+            this.showSplash = 'none'
+          }, 500)
+        }, 20/*00*/)
+      }
+    })
+  }
+
+  async login() {
+    // Login in the user
+    await this.firebase.login()
+  }
+}

@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  padding: 10px;
+}
+
+.badge {
+  padding: 8px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.egg {
+  display: inline-block;
+  text-align: center;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.egg.hatching {
+  background-color: rgba(0, 255, 0, 0.3);
+  cursor: pointer;
+}
+
+#hatch {
+  display: none;
+}

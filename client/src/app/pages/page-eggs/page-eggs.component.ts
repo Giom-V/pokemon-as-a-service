@@ -1,0 +1,108 @@
+import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { FirebaseService, PotwUserEgg } from 'src/app/service/firebase.service';
+import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
+import * as Sprite from '../../../../../shared/src/sprites'
+import * as Pkmn from '../../../../../shared/src/pokemon'
+
+const eggDuration = 60 * 60 * 24 * 7; // 1 week in seconds
+
+@Component({
+  selector: 'app-page-eggs',
+  templateUrl: './page-eggs.component.html',
+  styleUrls: ['./page-eggs.component.css']
+})
+export class PageEggsComponent implements OnInit {
+  @ViewChild('dialog') dialog?: ElementRef
+  eggs: {
+    sprite: string
+    isHatching: boolean
+    status: string
+    species: BadgeId
+  }[] = []
+
+  // Hatch service
+  hatchSpecies?: PokemonId
+  hatchLabel: string = ''
+  hatchStatus: 'before' | 'after' = 'before'
+
+  constructor(private firebase: FirebaseService) {}
+
+  ngOnInit(): void {
+    this.firebase.subscribeUser().subscribe(user => {
+      if (user) {
+        const {eggs} = user
+        this.refreshEggs(eggs)
+      }
+    })
+  }
+
+  refreshEggs(eggs: PotwUserEgg) {
+    this.eggs = eggs.map(egg => {
+      const status = (() => {
+        if (egg.laid) {
+          const age = Math.floor((new Date().getTime()/1000) - egg.laid);
+          if (age < 60 * 60) {
+            return `Laid ${Math.floor(age/60)} minutes ago`
+          } else if (age < 60 * 60 * 24) {
+            return `Laid ${Math.floor(age/3600)} hours ago`
+          } else {
+            return `Laid ${Math.floor(age/3600/24)} days ago`
+          }
+        } else if (egg.hatch) {
+          const {hatch} = egg
+          const hatchTime = hatch - (new Date().getTime() / 1000)
+          if (hatchTime < 60 * 60) {
+            return 'It is moving quite a bit.'
+          } else if (hatchTime < 60 * 60 * 24) {
+            return 'It is moving a little bit.'
+          } else if (hatchTime < 60 * 60 * 48) {
+            return 'It is moving sometimes.'
+          } else if (hatchTime < 60 * 60 * 72) {
+            return 'It is moving occasionally.'
+          } else if (hatchTime < 60 * 60 * 96) {
+            return 'It is moving infrequently.'
+          } else if (hatchTime < 60 * 60 * 120) {
+            return 'It is moving rarely.'
+          } else {
+            return 'It is not moving much right now.'
+          }
+        } else {
+          return 'It is not moving at all.'
+        }
+      })()
+
+      const isHatching = (() => {
+        if (egg.laid) {
+          const age = Math.floor((new Date().getTime()/1000) - egg.laid);
+          return age > eggDuration
+        } else if (egg.hatch) {
+          const {hatch} = egg
+          return  Math.floor((new Date().getTime()/1000)) > hatch
+        }
+        return false
+      })()
+      const sprite = Sprite.egg(egg.species)
+
+      return {
+        status,
+        isHatching,
+        sprite,
+        species: egg.species,
+      }
+    })
+  }
+
+  async hatch(key: BadgeId) {
+    console.log('Hatching', key)
+    this.dialog!.nativeElement.showModal()
+    this.hatchStatus = 'before'
+    const res = await this.firebase.exec('hatch', {key})
+    const species = res.data.species
+    this.hatchSpecies = species
+    this.hatchLabel = Pkmn.get(species)!.species
+  }
+
+  close() {
+    this.dialog!.nativeElement.close()
+  }
+}

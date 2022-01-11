@@ -1,0 +1,23 @@
+<div #splash>
+  <div id="bar"></div>
+  <h1>Pokémon of the Week</h1>
+  <img class='flying' src='/images/sprites/pokemon/potw-497.png'>
+  <img class='ice' src='/images/sprites/pokemon/potw-385-shiny.png'>
+  <img class='dragon' src='/images/sprites/pokemon/potw-500.png'>
+  <br>
+  <img class='small' src='/images/sprites/items/potw-item-miracleseed.png'>
+  <img class='small' src='/images/sprites/items/potw-item-starpiece.png'>
+  <img class='small' src='/images/sprites/items/potw-item-charcoal.png'>
+  <br>
+  <button mat-button id='btn-login' raised (click)="login()" *ngIf="needLogin">
+    Login to Start
+  </button>
+  <h3>
+    {{appVersion}}
+  </h3>
+  <h3>
+    <strong>Did you know?</strong>
+    <br>
+    <span id="tip">{{selectedTip}}</span>
+  </h3>
+</div>

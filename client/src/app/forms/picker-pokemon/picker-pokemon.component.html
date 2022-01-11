@@ -1,0 +1,12 @@
+<input type="search" placeholder="Filter" id="filter" />
+<span id="filter-ctx"></span>
+<button id="cel-help" *ngIf="useCel">
+  Help
+</button>
+{{count}}
+<br>
+<span *ngFor="let entry of entries">
+<sprite-pokemon *ngFor="let i of array(entry[1])" (click)="handle(entry[0])"
+  badge="{{entry[0]}}" dialog="true">
+</sprite-pokemon>
+</span>

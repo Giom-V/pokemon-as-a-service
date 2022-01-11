@@ -1,0 +1,66 @@
+<mat-drawer-container class="example-container" autosize>
+  <mat-drawer #drawer class="example-sidenav" mode="side" opened="true">
+    <h1>Menu</h1>
+    <nav>
+      <a href="/pokemon/collection">Pokémon</a><br>
+      <a href="/pokemon/eggs">Eggs</a><br>
+      <!-- <a href="/pokemon/tms">Teach TMs</a><br> -->
+      <a href="/pokemon/bank">Bank</a><br>
+      <a href="/pokemon/release">Release</a><br>
+      <a href="/pokemon/dex">Pokédex</a><br>
+
+      <a href="/items/bag">Bag</a><br>
+      <a href="/items/mart">Mart</a><br>
+      <!-- <a href="/items/bazaar">Bazaar</a><br> -->
+      <!-- <a href="/items/tutors">Move Tutors</a><br> -->
+      <!-- <a href="/items/deleter">Move Deleter</a><br> -->
+      <!-- <a href="/items/craft">Crafing</a><br> -->
+
+      <a href="/multiplayer/daycare">Day Care</a><br>
+      <a href="/multiplayer/gts">GTS</a><br>
+      <a href="/multiplayer/trade">Private Trading</a><br>
+      <a href="/multiplayer/battle">Battle Stadium</a><br>
+      <a href="/multiplayer/raids">Raids</a><br>
+      <!-- <a href="/multiplayer/underground">Underground</a><br> -->
+
+      <a href="/base/gamecorner">Game Corner</a><br>
+      <a href="/base/farm">Berry Farm</a><br>
+      <a href="/base/quests">Quests</a><br>
+
+      <a href="/profile/trainercard">Trainer Card</a><br>
+      <a href="/help/">About</a><br>
+    </nav>
+  </mat-drawer>
+
+  <div class="example-sidenav-content">
+    <mat-toolbar>
+      <button mat-icon-button class="example-icon" aria-label="Menu icon" (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span>Pokémon of the Week</span>
+      <span class="example-spacer"></span>
+      <button mat-icon-button class="example-icon favorite-icon" aria-label="Weather">
+        <mat-icon>favorite</mat-icon>
+      </button>
+      <button mat-icon-button class="example-icon" aria-label="Notifications">
+        <mat-icon>share</mat-icon>
+      </button>
+      <button mat-icon-button class="example-icon" aria-label="Refresh" *ngIf="firestoreManual">
+        <mat-icon>refresh</mat-icon>
+      </button>
+      <button mat-icon-button class="example-icon" aria-label="Logout">
+        <mat-icon>z</mat-icon>
+      </button>
+    </mat-toolbar>
+    <br>
+  </div>
+  <!-- Here is our page content -->
+  <router-outlet></router-outlet>
+  <!-- Here are our dialogs -->
+  <dialog #dialog>
+    <dialog-pokedex #ddex></dialog-pokedex>
+  </dialog>
+  <dialog #movedialog>
+    <dialog-movedex #dmove></dialog-movedex>
+  </dialog>
+</mat-drawer-container>

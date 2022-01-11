@@ -1,0 +1,27 @@
+:host {
+  width: 100vw;
+  height: 100vh;
+}
+
+paper-dialog {
+  min-width: 400px;
+  border-radius: 16px;
+}
+
+div[secondary] {
+  font-size: x-small;
+}
+
+.moveset-tab {
+  height: 30vh; /* Makes sense only for desktop, not mobile */
+  overflow-y: auto;
+}
+
+.hide {
+  display: none;
+}
+
+.dex-entry {
+  width: 340px;
+  display: inline-block;
+}

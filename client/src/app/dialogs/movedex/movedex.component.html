@@ -1,0 +1,14 @@
+<h1 mat-dialog-title>
+  {{move}}
+</h1>
+<div mat-dialog-content>
+  <span class="type {{metadata?.type}}"></span><br>
+  {{attackKey}} Move<br>
+  <strong>Power:</strong> {{power}}<br>
+  <strong>Accuracy:</strong> {{accuracy}}<br>
+  <br>
+  {{metadata?.flavor}}
+</div>
+<ul mat-dialog-actions>
+  <button mat-button cdkFocusInitial (click)="close()">Close</button>
+</ul>

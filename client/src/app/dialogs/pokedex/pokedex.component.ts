@@ -1,0 +1,121 @@
+import { OnChanges } from '@angular/core';
+import {Component, Inject, Input, NgModule} from '@angular/core';
+import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
+import { SpritePokemonComponent } from 'src/app/ui/sprite-pokemon/sprite-pokemon.component';
+import { BadgeId, PokemonDoc, PokemonId } from '../../../../../shared/src/pokemon/types';
+import * as Pkmn from '../../../../../shared/src/pokemon';
+import { Badge, MATCH_REQS } from '../../../../../shared/src/badge3';
+import { SimpleChanges } from '@angular/core';
+import { pkmn } from '../../../../../shared/src/sprites';
+import { MoveId } from '../../../../../shared/src/type-move-meta';
+import { FirebaseService } from 'src/app/service/firebase.service';
+import {ENCOUNTER_MAP, HOLD_ITEMS} from '../../../../../shared/src/encounter-map'
+import { ItemId, PokeballId } from '../../../../../shared/src/type-item';
+import { ManagerService } from '../manager.service';
+
+export interface PokedexData {
+  badge: PokemonId
+}
+
+@Component({
+  selector: 'dialog-pokedex',
+  templateUrl: './pokedex.component.html',
+  styleUrls: ['./pokedex.component.css']
+})
+export class PokedexDialog {
+  pokemon?: PokemonDoc
+  key?: BadgeId
+  natDexNo: number = -1
+  sprite: string = ''
+  movesNative: MoveId[] = []
+  movesVariant: MoveId[] = []
+  movesTmTr: MoveId[] = []
+  criteria?: {
+    pokemon: BadgeId
+    rarity: number
+    method: string[]
+    item: PokeballId
+  }[]
+  held?: ItemId[]
+  pokemonEvoPrev?: BadgeId[]
+  pokemonEvoNext?: BadgeId[]
+  pokemonOneMinus?: string
+  pokemonOnePlus?: string
+  caughtForms?: PokemonId[]
+  unlocked: {
+    moves: boolean
+    areas: boolean
+    tiers: boolean
+    items: boolean
+    release: boolean
+    forms: boolean
+  } = {
+    moves: true,
+    areas: true,
+    tiers: true,
+    items: true,
+    release: true,
+    forms: true,
+  }
+
+  constructor(
+    private firebase: FirebaseService,
+    private dialogs: ManagerService,
+  ) {}
+
+  openDex(pkmnId: PokemonId) {
+    const badge = new Badge(pkmnId)
+    const lookupId = badge.toLegacyString()
+    this.pokemon = Pkmn.get(lookupId)!
+    this.key = (this.pokemon as any)['key'] as BadgeId
+    this.natDexNo = badge.id
+    this.sprite = pkmn(badge.toSprite())
+    this.movesNative = [...this.pokemon.move]
+    this.movesVariant = (() => {
+      const alts = this.pokemon.moveAll!
+        .filter(m => !this.movesNative.includes(m))
+      if (alts.length) {
+        return alts
+      } else {
+        return []
+      }
+    })()
+    this.movesTmTr = (() => {
+      if (this.pokemon.moveTMs) {
+        return this.pokemon.moveTMs
+      }
+      return []
+    })()
+
+    this.criteria = (ENCOUNTER_MAP as any)[this.key]
+    this.held = (HOLD_ITEMS as any)[this.key]
+
+    // Calculate shortcuts
+    const {prev, next} = Pkmn.getDexIndicies(lookupId)
+    this.pokemonOneMinus = prev
+    this.pokemonOnePlus = next
+
+    this.pokemonEvoPrev = Pkmn.getAllPreEvolutions(lookupId)
+    this.pokemonEvoNext = Pkmn.getAllEvolutions(lookupId)
+
+    this.firebase.subscribeUser().subscribe(user => {
+      const {pokemon} = user
+      badge.personality.shiny = false
+      badge.personality.gender = ''
+      badge.personality.variant = undefined
+      badge.personality.form = undefined
+      const badgeSet: Set<PokemonId> = new Set(Object.keys(pokemon) as PokemonId[])
+      this.caughtForms = []
+      badgeSet.forEach(setId => {
+        const {match} = Badge.match(badge.toString(), [setId], MATCH_REQS)
+        if (match) {
+          this.caughtForms!.push(setId)
+        }
+      })
+    })
+  }
+
+  close() {
+    this.dialogs.closePokedex()
+  }
+}

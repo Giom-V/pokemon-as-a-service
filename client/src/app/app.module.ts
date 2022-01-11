@@ -1,0 +1,64 @@
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { ScaffoldingComponent } from './scaffolding/scaffolding.component';
+import {MatIconModule} from '@angular/material/icon';
+import {MatSidenavModule} from '@angular/material/sidenav'
+import {MatToolbarModule} from '@angular/material/toolbar';
+import {MatCardModule} from '@angular/material/card';
+import { CollapsibleCardComponent } from './layout/collapsible-card/collapsible-card.component';
+import { PagePokemonComponent } from './pages/page-pokemon/page-pokemon.component';
+import { SplashscreenComponent } from './splashscreen/splashscreen.component';
+import { PickerPokemonComponent } from './forms/picker-pokemon/picker-pokemon.component';
+import { SpritePokemonComponent } from './ui/sprite-pokemon/sprite-pokemon.component';
+import {MatTabsModule} from '@angular/material/tabs'
+import {PokedexDialog } from './dialogs/pokedex/pokedex.component';
+import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
+import { StatsHexagonComponent } from './ui/stats-hexagon/stats-hexagon.component';
+import { MoveSpanComponent } from './ui/move-span/move-span.component';
+import { MovedexComponent } from './dialogs/movedex/movedex.component';
+import { SpriteItemComponent } from './ui/sprite-item/sprite-item.component';
+import { PageAboutComponent } from './pages/page-about/page-about.component';
+import { PageEggsComponent } from './pages/page-eggs/page-eggs.component';
+import { PageBankComponent } from './pages/page-bank/page-bank.component';
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    ScaffoldingComponent,
+    CollapsibleCardComponent,
+    PagePokemonComponent,
+    SplashscreenComponent,
+    PickerPokemonComponent,
+    SpritePokemonComponent,
+    PokedexDialog,
+    StatsHexagonComponent,
+    MoveSpanComponent,
+    MovedexComponent,
+    SpriteItemComponent,
+    PageAboutComponent,
+    PageEggsComponent,
+    PageBankComponent,
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    BrowserAnimationsModule,
+    MatCardModule,
+    MatIconModule,
+    MatSidenavModule,
+    MatTabsModule,
+    MatToolbarModule,
+  ],
+  providers:  [
+    {provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: {hasBackdrop: false}}
+ ],
+  entryComponents: [
+    PokedexDialog,
+  ],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }

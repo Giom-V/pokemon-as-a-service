@@ -1,0 +1,127 @@
+<h1 mat-dialog-title *ngIf="pokemon">
+  {{pokemon.species}}
+</h1>
+<div mat-dialog-content *ngIf="pokemon">
+  <span class="type {{pokemon.type1}}" *ngIf="!pokemon.type2">
+    {{pokemon.type1}}
+  </span>
+  <span *ngIf="pokemon.type2">
+    <span class="type {{pokemon.type1}}">{{pokemon.type1}}</span> /
+    <span class="type {{pokemon.type2}}">{{pokemon.type2}}</span>
+  </span>
+
+  <small>
+    #{{natDexNo}}
+  </small>
+  <br>
+
+  <img src="{{sprite}}" />
+
+  <mat-tab-group>
+    <mat-tab label="Summary">
+      <span class="dex-entry">
+        {{pokemon.pokedex}}
+      </span>
+
+      <br><br>
+
+      <strong>Moves</strong><br>
+      <move-span *ngFor="let item of movesNative" move="{{item}}">
+      </move-span>
+      <br><br>
+      
+      <stats-hexagon
+            hp="{{pokemon.hp}}" attack="{{pokemon.attack}}"
+            defense="{{pokemon.defense}}" spattack="{{pokemon.spAttack}}"
+            spdefense="{{pokemon.spDefense}}" speed="{{pokemon.speed}}">
+      </stats-hexagon>
+
+      <br><br>
+
+      <table class='stats'>
+        <tr>
+          <td>HP</td><td>ATK</td><td>DEF</td>
+          <td>SpA</td><td>SpD</td><td>SPE</td>
+        </tr>
+        <tr>
+          <td>{{pokemon.hp}}</td><td>{{pokemon.attack}}</td>
+          <td>{{pokemon.defense}}</td><td>{{pokemon.spAttack}}</td>
+          <td>{{pokemon.spDefense}}</td><td>{{pokemon.speed}}</td>
+        </tr>
+      </table>
+
+      <br><br>
+
+      <div *ngIf="unlocked.tiers">
+        <strong>Battle Stadium Cups</strong>
+        <br>
+        <span *ngFor="let item of pokemon.tiers">
+          - {{item}}<br>
+        </span>
+      </div>
+
+      <br><br>
+
+      <!-- TODO Quick Links to #-1, #+1, Evolutions 
+      <sprite-pokemon badge="{{pokemonOneMinus}}" on-tap="switch"></sprite-pokemon>
+      &emsp;&emsp;
+      <template is="dom-repeat" items="{{pokemonEvoPrev}}">
+        <sprite-pokemon badge="{{item}}" on-tap="switch"></sprite-pokemon>
+      </template>
+      ->
+      <sprite-pokemon badge="{{pokemon.key}}"></sprite-pokemon>
+      ->
+      <template is="dom-repeat" items="{{pokemonEvoNext}}">
+        <sprite-pokemon badge="{{item}}" on-tap="switch"></sprite-pokemon>
+      </template>
+      &emsp;&emsp;
+      <sprite-pokemon badge="{{pokemonOnePlus}}" on-tap="switch"></sprite-pokemon>
+      -->
+    </mat-tab>
+
+    <mat-tab label="Moveset" *ngIf="unlocked.moves">
+      <h3>Variant Moves</h3>
+      <move-span *ngFor="let item of movesVariant" move="{{item}}"></move-span>
+
+      <h3>Can Learn</h3>
+      <move-span *ngFor="let item of movesTmTr" move="{{item}}"></move-span>
+    </mat-tab>
+
+    <mat-tab label="Areas" *ngIf="unlocked.areas">
+      <h3>Catch Criteria</h3>
+      <div *ngFor="let item of criteria">
+        <sprite-item item="{{item.item}}"></sprite-item> ({{item.rarity}})
+        <br>
+        <div *ngFor="let method of item.method">
+          - {{method}}<br>
+        </div>
+        <hr>
+      </div>
+
+      <div *ngIf="unlocked.items">
+        <h3>May be Holding</h3>
+        <sprite-item *ngFor="let item of held" item="{{item}}">
+        </sprite-item>
+      </div>
+
+      <div *ngIf="unlocked.release">
+        <h3>Release</h3>
+        <sprite-item item="{{pokemon.release}}"></sprite-item>
+      </div>
+
+    </mat-tab>
+
+    <mat-tab *ngIf="unlocked.forms" label="Forms">
+      <p>
+        Caught forms
+      </p>
+      <!-- TODO Handle switching -->
+      <sprite-pokemon *ngFor="let item of caughtForms"
+        badge="{{item}}">
+      </sprite-pokemon>
+    </mat-tab>
+  </mat-tab-group>
+</div>
+<ul mat-dialog-actions>
+  <button mat-button cdkFocusInitial (click)="close()">Close</button>
+</ul>

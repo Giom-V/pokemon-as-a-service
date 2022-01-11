@@ -1,0 +1,17 @@
+<collapsible-card>
+  <span title>My Pokémon</span>
+  <p>Your Pokémon are resting peacefully in the PC.</p>
+  <pokemon-picker id="pokemon" *ngIf="view === 'array'">
+  </pokemon-picker>
+  <div id="pokemon-dedupe" *ngIf="view === 'map'">
+    <li *ngFor="let entry of pokemon">
+      <sprite-pokemon badge="{{entry[0]}}" dialog="true"></sprite-pokemon>
+      x{{entry[1]}}
+    </li>
+  </div>
+  <br>
+  <!-- TODO Have multiple views in a clicker -->
+  <button mat-button (click)="deduplicate()">
+    Visually De-Duplicate
+  </button>
+</collapsible-card>
