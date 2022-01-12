@@ -1,0 +1,92 @@
+import { ElementRef } from '@angular/core';
+import { AfterViewInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { PickerPokemonComponent } from 'src/app/forms/picker-pokemon/picker-pokemon.component';
+import { Badge } from '../../../../../shared/src/badge3';
+import { PokemonId } from '../../../../../shared/src/pokemon/types';
+import * as Pkmn from '../../../../../shared/src/pokemon'
+import { FirebaseService } from 'src/app/service/firebase.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
+@Component({
+  selector: 'app-page-release',
+  templateUrl: './page-release.component.html',
+  styleUrls: ['./page-release.component.css']
+})
+export class PageReleaseComponent implements AfterViewInit {
+  @ViewChild('dialog') dialog?: ElementRef
+  @ViewChild('picker') picker?: PickerPokemonComponent
+  selection: PokemonId[] = []
+  dialogState: 'before' | 'after' = 'before'
+  releaseSpecies: number = 0
+  releaseShiny: number = 0
+  releaseShinyVar: number = 0
+  res: {
+    pokeball: number
+    greatball: number
+    ultraball: number
+  } = {
+    pokeball: 0, greatball: 0, ultraball: 0,
+  }
+
+  constructor(private firebase: FirebaseService, private snackbar: MatSnackBar) {}
+
+  get releaseTitle() {
+    if (this.selection.length === 1) {
+      return new Badge(this.selection[0]).toLabel()
+    } else {
+      return `Release ${this.selection.length.toLocaleString()} Pokémon?`
+    }
+  }
+
+  get releaseText() {
+    if (this.selection.length === 1) {
+      return 'Does this Pokémon spark joy?'
+    } else if (this.selection.length <= 5) {
+      return this.selection.slice(0, 5).map(s => new Badge(s).toLabel()).join(', ')
+    } else {
+      return this.selection.slice(0, 5).map(s => new Badge(s).toLabel()).join(', ') +
+        ' and others'
+    }
+  }
+
+  ngAfterViewInit(): void {
+    this.picker?.selection.subscribe(selection => {
+      this.selection = selection
+      this.releaseSpecies = this.selection.length
+      this.releaseShiny = 0
+      this.releaseShinyVar = 0
+      this.selection.forEach(selection => {
+        const badge = new Badge(selection)
+        if (badge.personality.shiny) {
+          this.releaseShiny++
+          if (badge.personality.variant) {
+            this.releaseShinyVar++
+          }
+        }
+      })
+    })
+  }
+
+  openDialog() {
+    this.dialogState = 'before'
+    this.dialog?.nativeElement.showModal()
+  }
+
+  close() {
+    this.dialog?.nativeElement.close()
+  }
+
+  async release() {
+    try {
+      const res = await this.firebase.exec('release', {pokemon: this.selection})
+      this.dialogState = 'after'
+      this.res = res.data.itemMap
+    } catch (e: any) {
+      this.dialog?.nativeElement.close()
+      this.snackbar.open(e.message, '', {
+        duration: 5000,
+      })
+    }
+  }
+}

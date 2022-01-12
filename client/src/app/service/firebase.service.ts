@@ -123,7 +123,7 @@ export class FirebaseService {
     };
   }
 
-  async exec(rpc: string, data: any): Promise<HttpsCallableResult<any>> {
+  async exec(rpc: string, data: any = {}): Promise<HttpsCallableResult<any>> {
     const caller = httpsCallable(this.functions!, rpc)
     return await caller(data)
   }

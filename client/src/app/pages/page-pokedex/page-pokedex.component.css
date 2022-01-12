@@ -1,0 +1,48 @@
+:host {
+  display: block;
+  padding: 10px;
+}
+
+.badge {
+  padding: 8px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.badge.uncaught {
+  filter: grayscale(100%);
+  opacity: 0.5;
+  cursor: initial;
+}
+
+.badge.uncaught.invalid {
+  filter: contrast(0);
+  opacity: 1;
+  cursor: initial;
+}
+
+#dex-view-label, #dex-view {
+  /* Hidden behind flag */
+  display: none;
+}
+
+img {
+  height: 40px;
+  width: 40px;
+}
+
+img:hover {
+  background-color: rgba(0, 0, 0, 0.1)
+}
+
+img:active {
+  background-color: rgba(0, 0, 0, 0.25)
+}
+
+#dex-unown, #dex-view-unown {
+  display: none;
+}
+
+#dex-variants, #dex-view-variants {
+  display: none;
+}

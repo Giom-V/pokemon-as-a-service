@@ -1,0 +1,174 @@
+import { Component, OnInit } from '@angular/core';
+import { FirebaseService } from 'src/app/service/firebase.service';
+import {regions} from '../../../../../shared/src/pokedex'
+import {Pokemon, Badge, MATCH_REQS} from '../../../../../shared/src/badge3'
+import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
+import * as Pkmn from '../../../../../shared/src/pokemon';
+import {TPokemon} from '../../../../../shared/src/badge-inflate';
+import {ObjectEntries} from '../../../../../shared/src/object-entries';
+import { LinksService } from 'src/app/links.service';
+
+interface Region {
+  label: string
+  total: number
+  count: number
+  sprites: Sprite[]
+}
+
+interface Sprite {
+  badge: PokemonId
+  registered: boolean
+}
+
+@Component({
+  selector: 'app-page-pokedex',
+  templateUrl: './page-pokedex.component.html',
+  styleUrls: ['./page-pokedex.component.css']
+})
+export class PagePokedexComponent implements OnInit {
+  pokedexBadges: number[] = []
+  registered: Region[] = []
+  living: Region[] = []
+  shiny: Region[] = []
+  unown: Region = {
+    count: -1,
+    label: '',
+    sprites: [],
+    total: 0,
+  }
+  variants: Region = {
+    count: -1,
+    label: '',
+    sprites: [],
+    total: 0,
+  }
+  variantsFr: string = ''
+  // moves: 
+
+  constructor(private firebase: FirebaseService, private links: LinksService) { }
+
+  ngOnInit(): void {
+    this.links.init().then(() => {
+      this.variantsFr = this.links.templates!.variants
+    })
+    this.firebase.subscribeUser().subscribe(async user => {
+      if (user) {
+        await this.pullPokedexSprites()
+        this.registered = regions.slice(1, 7).map(r => {
+          const sprites = this.getPokedexSprites(r.range, r.key)
+          return {
+            label: r.label,
+            total: r.total,
+            count: sprites.filter(r => r.registered).length,
+            sprites,
+          }
+        })
+
+        this.living = regions.slice(1, 7).map(r => {
+          const sprites = this.getSprites(r.range, 'living', user.pokemon)
+          return {
+            label: r.label,
+            total: r.total,
+            count: sprites.filter(r => r.registered).length,
+            sprites,
+          }
+        })
+
+        this.shiny = regions.slice(1, 7).map(r => {
+          const sprites = this.getSprites(r.range, 'shiny', user.pokemon)
+          return {
+            label: r.label,
+            total: r.total,
+            count: sprites.filter(r => r.registered).length,
+            sprites,
+          }
+        })
+
+        const unownSprites = this.getUnownSprites(user.pokemon)
+        this.unown = {
+          label: 'Unown',
+          total: 28,
+          count: unownSprites.filter(r => r.registered).length,
+          sprites: unownSprites,
+        }
+
+        const variantSprites = this.getVariantSprites(user.pokemon)
+        this.variants = {
+          label: 'Variants',
+          total: variantSprites.length,
+          count: variantSprites.filter(r => r.registered).length,
+          sprites: variantSprites,
+        }
+      }
+    })
+  }
+
+  async pullPokedexSprites() {
+    if (this.pokedexBadges.length) return this.pokedexBadges // Cache!
+    const res = await this.firebase.exec('user_pokedex')
+    this.pokedexBadges = [...Object.values(res.data).flat()] as number[]
+    return []
+  }
+
+  getPokedexSprites(range: [number, number], region: string) {
+    const sprites: Sprite[] = []
+    for (let i = range[0]; i <= range[1]; i++) {
+      sprites.push({
+        badge: Pokemon(i),
+        registered: this.pokedexBadges.includes(i),
+      })
+    }
+    return sprites
+  }
+
+  getSprites(range: [number, number], filter: 'living' | 'shiny', pokemon: TPokemon) {
+    const sprites: Sprite[] = []
+    const keys = Object.keys(pokemon) as PokemonId[]
+
+    for (let i = range[0]; i <= range[1]; i++) {
+      let registered = false
+      if (filter === 'living') {
+        registered = Badge.match(Pokemon(i), keys, MATCH_REQS).match
+      } else if (filter === 'shiny') {
+        registered = Badge.match(Pokemon(i, {shiny: true}), keys, MATCH_REQS).match
+      }
+      sprites.push({
+        badge: Pokemon(i),
+        registered,
+      })
+    }
+    return sprites
+  }
+
+  getUnownSprites(pokemon: TPokemon) {
+    const forms = Pkmn.get('potw-201')!.syncableForms!.slice(0, 28)
+    const keys = Object.keys(pokemon) as PokemonId[]
+    const sprites: Sprite[] = []
+    forms!.forEach(form => {
+      const badge = Pokemon(201, {form})
+      sprites.push({
+        badge,
+        registered: Badge.match(badge, keys, MATCH_REQS).match
+      })
+    })
+    return sprites
+  }
+
+  getVariantSprites(pokemon: TPokemon) {
+    const sprites: Sprite[] = []
+    const keys = Object.keys(pokemon) as PokemonId[]
+
+    for (const [badgeId, pokemon] of ObjectEntries(Pkmn.datastore)) {
+      if (!pokemon.novelMoves || !pokemon.novelMoves.length) continue;
+      // Skip var0 Pokémon
+      for (let i = 1; i < pokemon.novelMoves.length; i++) {
+        const id = parseInt(badgeId.substring(5))
+        const badge = Pokemon(id, {variant: i})
+        const registered = Badge.match(badge, keys, MATCH_REQS).match
+        sprites.push({badge, registered})
+      }
+    }
+
+    return sprites
+  }
+}

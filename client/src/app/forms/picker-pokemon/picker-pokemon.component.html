@@ -5,8 +5,19 @@
 </button>
 {{count}}
 <br>
-<span *ngFor="let entry of entries">
-<sprite-pokemon *ngFor="let i of array(entry[1])" (click)="handle(entry[0])"
-  badge="{{entry[0]}}" dialog="true">
-</sprite-pokemon>
-</span>
+<div *ngIf="multiple !== 'true'">
+  <span *ngFor="let entry of entries">
+    <sprite-pokemon *ngFor="let i of array(entry[1])"
+      badge="{{entry[0]}}" dialog="true">
+    </sprite-pokemon>
+  </span>
+</div>
+
+<div *ngIf="multiple === 'true'">
+  <span *ngFor="let entry of entries">
+    <sprite-pokemon *ngFor="let i of array(entry[1]); index as n"
+      (click)="handle(entry[0], n)"
+      badge="{{entry[0]}}" class="{{spriteClass(entry[0], n)}}">
+    </sprite-pokemon>
+  </span>
+</div>

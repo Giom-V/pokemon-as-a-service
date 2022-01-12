@@ -98,6 +98,7 @@ export class PageEggsComponent implements OnInit {
     this.hatchStatus = 'before'
     const res = await this.firebase.exec('hatch', {key})
     const species = res.data.species
+    this.hatchStatus = 'after'
     this.hatchSpecies = species
     this.hatchLabel = Pkmn.get(species)!.species
   }

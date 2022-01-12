@@ -23,6 +23,7 @@ export interface PokedexData {
   styleUrls: ['./pokedex.component.css']
 })
 export class PokedexDialog {
+  badge?: Badge
   pokemon?: PokemonDoc
   key?: BadgeId
   natDexNo: number = -1
@@ -64,12 +65,12 @@ export class PokedexDialog {
   ) {}
 
   openDex(pkmnId: PokemonId) {
-    const badge = new Badge(pkmnId)
-    const lookupId = badge.toLegacyString()
+    this.badge = new Badge(pkmnId)
+    const lookupId = this.badge.toLegacyString()
     this.pokemon = Pkmn.get(lookupId)!
     this.key = (this.pokemon as any)['key'] as BadgeId
-    this.natDexNo = badge.id
-    this.sprite = pkmn(badge.toSprite())
+    this.natDexNo = this.badge.id
+    this.sprite = pkmn(this.badge.toSprite())
     this.movesNative = [...this.pokemon.move]
     this.movesVariant = (() => {
       const alts = this.pokemon.moveAll!
@@ -100,14 +101,14 @@ export class PokedexDialog {
 
     this.firebase.subscribeUser().subscribe(user => {
       const {pokemon} = user
-      badge.personality.shiny = false
-      badge.personality.gender = ''
-      badge.personality.variant = undefined
-      badge.personality.form = undefined
+      this.badge.personality.shiny = false
+      this.badge.personality.gender = ''
+      this.badge.personality.variant = undefined
+      this.badge.personality.form = undefined
       const badgeSet: Set<PokemonId> = new Set(Object.keys(pokemon) as PokemonId[])
       this.caughtForms = []
       badgeSet.forEach(setId => {
-        const {match} = Badge.match(badge.toString(), [setId], MATCH_REQS)
+        const {match} = Badge.match(this.badge.toString(), [setId], MATCH_REQS)
         if (match) {
           this.caughtForms!.push(setId)
         }

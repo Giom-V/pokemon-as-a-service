@@ -1,0 +1,45 @@
+<mat-card>
+  <h1>My Pokémon</h1>
+  <p>Your Pokémon are waiting patiently with bated breath.</p>
+  <pokemon-picker #picker multiple="true"></pokemon-picker>
+  <br>
+  <button mat-button raised [disabled]="!releaseSpecies" (click)="openDialog()">
+    Release
+  </button>
+  <p>
+    <span *ngIf="!releaseSpecies">
+      Select one or more Pokémon using the picker above.
+    </span>
+    <span *ngIf="releaseSpecies">
+      Release <b>{{releaseSpecies}} Pokémon</b>.
+    </span>
+    <br>
+    <span *ngIf="releaseShiny">
+      And <b>{{releaseShiny}} shiny Pokémon</b>.
+    </span>
+    <br>
+    <span *ngIf="releaseShinyVar">
+      And <b>{{releaseShinyVar}} shiny variant Pokémon</b>.
+    </span>
+  </p>
+</mat-card>
+
+<dialog #dialog>
+  <div *ngIf="dialogState === 'before'">
+    <h1>{{releaseTitle}}</h1>
+    <p>
+      {{releaseText}}
+    </p>
+    <button mat-button (click)="close()">Cancel</button>
+    <button mat-button (click)="release()">Confirm Release</button>
+  </div>
+  <div *ngIf="dialogState === 'after'">
+    You said farewell to your Pokémon.
+    <br>
+    As you did, you found some treasure and placed it in your bag.
+    <br><br>
+    <sprite-item item="pokeball"></sprite-item> x{{res.pokeball}}  <br>
+    <sprite-item item="greatball"></sprite-item> x{{res.greatball}}<br>
+    <sprite-item item="ultraball"></sprite-item> x{{res.ultraball}}
+  </div>
+</dialog>

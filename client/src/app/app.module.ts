@@ -17,6 +17,7 @@ import { SpritePokemonComponent } from './ui/sprite-pokemon/sprite-pokemon.compo
 import {MatTabsModule} from '@angular/material/tabs'
 import {PokedexDialog } from './dialogs/pokedex/pokedex.component';
 import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { StatsHexagonComponent } from './ui/stats-hexagon/stats-hexagon.component';
 import { MoveSpanComponent } from './ui/move-span/move-span.component';
 import { MovedexComponent } from './dialogs/movedex/movedex.component';
@@ -24,6 +25,8 @@ import { SpriteItemComponent } from './ui/sprite-item/sprite-item.component';
 import { PageAboutComponent } from './pages/page-about/page-about.component';
 import { PageEggsComponent } from './pages/page-eggs/page-eggs.component';
 import { PageBankComponent } from './pages/page-bank/page-bank.component';
+import { PageReleaseComponent } from './pages/page-release/page-release.component';
+import { PagePokedexComponent } from './pages/page-pokedex/page-pokedex.component';
 
 @NgModule({
   declarations: [
@@ -42,6 +45,8 @@ import { PageBankComponent } from './pages/page-bank/page-bank.component';
     PageAboutComponent,
     PageEggsComponent,
     PageBankComponent,
+    PageReleaseComponent,
+    PagePokedexComponent,
   ],
   imports: [
     BrowserModule,
@@ -50,6 +55,7 @@ import { PageBankComponent } from './pages/page-bank/page-bank.component';
     MatCardModule,
     MatIconModule,
     MatSidenavModule,
+    MatSnackBarModule,
     MatTabsModule,
     MatToolbarModule,
   ],
