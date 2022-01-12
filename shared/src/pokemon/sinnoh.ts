@@ -773,7 +773,7 @@ export const sinnohBuilder = {
   'potw-414': ensurePkmnBuilder({
     species: 'Mothim', gender: ['male'],
     type1: 'Bug', type2: 'Flying',
-    // syncableForms: ['trash', 'plant', 'sandy'], // Compat only
+    syncableForms: ['trash', 'plant', 'sandy'], // Compat only
     release: 'greatball', tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'/*, 'Sky Cup' */], shiny: 'WILD',
     pokedex: `It loves the honey of flowers and steals honey collected by COMBEE.`,
     eggBase: 'potw-412', eggGroup: 'Bug',

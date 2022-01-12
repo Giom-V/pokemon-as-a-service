@@ -149,7 +149,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
           'Cannot find any Pokémon. Looks like you have caught them all.');
       }
     
-      let selectedPokemon = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
+      let selectedPokemon: BadgeId = availablePokemon[Math.floor(Math.random() * availablePokemon.length)];
       if (!selectedPokemon) {
         throw new functions.https.HttpsError('internal',
           'Selected Pokémon does not exist'); 
@@ -187,7 +187,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
       }
     
       // Add to database
-      selectedPokemon = badge.toString() as BadgeId
+      selectedPokemon = badge.toLegacyString()
       console.log(`Adding ${selectedPokemon}`)
       addPokemon(user, badge)
     
@@ -224,7 +224,7 @@ exports.throw = functions.https.onCall(async (data: FunctionThrowData, context) 
         return 0.15 /* Standard 15% */
       })()
       // 5% chance to get a hold item
-      const simpleSelection = Badge.fromLegacy(selectedPokemon).toSimple()
+      const simpleSelection = badge.toSimple()
       if (HOLD_ITEMS_5[simpleSelection] && Math.random() < ITEM_RATE_RARE) {
         const itemSelect = HOLD_ITEMS_5[simpleSelection]
         if (Array.isArray(itemSelect)) {
@@ -370,6 +370,10 @@ export const release = functions.https.onCall(async (data: ReleaseParams, contex
     } else if (data.operations) {
       const receivedItems: ItemId[] = []
       for (const [id, count] of data.operations) {
+        if (typeof count !== 'number') {
+          throw new functions.https.HttpsError('failed-precondition',
+            `${count} is not a number. Come on.`)
+        }
         try {
           const badge = id.startsWith('potw-') ? Badge.fromLegacy(id).toString() : id as PokemonId
           receivedItems.push(...v2Release(user, badge, count))
@@ -423,6 +427,11 @@ export const release = functions.https.onCall(async (data: ReleaseParams, contex
     })
   }
 
+  // Create a Map of your items and their counts
+  const itemMap: Map<string, number> = new Map()
+  receivedItems.forEach(item => itemMap.has(item)
+      ? itemMap.set(item, itemMap.get(item)! + 1) : itemMap.set(item, 1)
+  )
   if (receivedItems.length) {
     if (receivedItems.length === 1) {
       const item = receivedItems[0]
@@ -431,6 +440,11 @@ export const release = functions.https.onCall(async (data: ReleaseParams, contex
           You said good-bye to your Pokémon.
           As you did, you found a <b>${item}</b> and placed it in your bag.`,
         receivedItems,
+        itemMap: {
+          pokeball: itemMap.get('pokeball'),
+          greatball: itemMap.get('greatball'),
+          ultraball: itemMap.get('ultraball')
+        },
         debug: {
           receivedItems: 1,
           string: '=1'
@@ -442,17 +456,17 @@ export const release = functions.https.onCall(async (data: ReleaseParams, contex
           As you did, you found some treasure and placed the items in your bag.<br><br>
           ${receivedItems.map(item => Sprite.img(Sprite.item(item))).join('')}`,
         receivedItems,
+        itemMap: {
+          pokeball: itemMap.get('pokeball'),
+          greatball: itemMap.get('greatball'),
+          ultraball: itemMap.get('ultraball')
+        },
         debug: {
           receivedItems: receivedItems.length,
           string: '<10'
         }
       }
     } else {
-      // Create a Map of your items and their counts
-      const itemMap: Map<string, number> = new Map()
-      receivedItems.forEach(item => itemMap.has(item)
-          ? itemMap.set(item, itemMap.get(item)! + 1) : itemMap.set(item, 1)
-      )
       const cPokeball = itemMap.get('pokeball') || 0
       const cGreatball = itemMap.get('greatball') || 0
       const cUltraball = itemMap.get('ultraball') || 0

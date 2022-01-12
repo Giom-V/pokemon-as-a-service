@@ -23,8 +23,8 @@ export function inflate(pkmn?: TPokemon): BadgeId[] | undefined {
   for (const [badgeId, count] of Object.entries(pkmn)) {
     // If we let this go to its full value of `count`
     // the memory could be exceeded and result in a crash.
-    // '100' works in the stress test.
-    for (let i = 0; i < Math.min(count, 100); i++) {
+    // '25' works in the stress test.
+    for (let i = 0; i < Math.min(count, 25); i++) {
       inflatedPkmn.push(badgeId as BadgeId)  
     }
   }
