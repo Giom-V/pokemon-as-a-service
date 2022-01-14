@@ -267,7 +267,7 @@ class MyPokedex extends PolymerElement {
 
   updatePokemon(data) {
     this.myPokemon = getAllPokemon(data)
-    if (Badge.match('potw-201', this.myPokemon, MATCH_REQS).match) {
+    if (TeamsBadge.match('potw-201', this.myPokemon, MATCH_REQS).match) {
       this.$['dex-view-unown'].style.display = 'initial'
     }
     if (data.lastRaidDate) {
