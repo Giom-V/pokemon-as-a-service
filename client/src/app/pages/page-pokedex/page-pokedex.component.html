@@ -1,5 +1,6 @@
 <mat-tab-group>
   <mat-tab label="Registered">
+    <mat-spinner *ngIf="registered.length === 0"></mat-spinner>
     <div *ngFor="let r of registered">
       <b>{{r.label}} Pokédex:</b>
       {{r.count}}/{{r.total}}
@@ -14,6 +15,7 @@
   </mat-tab>
 
   <mat-tab label="Living">
+    <mat-spinner *ngIf="living.length === 0"></mat-spinner>
     <div *ngFor="let r of living">
       <b>{{r.label}} Pokédex:</b>
       {{r.count}}/{{r.total}}
@@ -28,6 +30,7 @@
   </mat-tab>
 
   <mat-tab label="Shiny">
+    <mat-spinner *ngIf="shiny.length === 0"></mat-spinner>
     <div *ngFor="let r of shiny">
       <b>{{r.label}} Pokédex:</b>
       {{r.count}}/{{r.total}}
@@ -42,6 +45,7 @@
   </mat-tab>
 
   <mat-tab label="Unown">
+    <mat-spinner *ngIf="unown.sprites.length === 0"></mat-spinner>
     <b>{{unown.label}} Pokédex</b>
     {{unown.count}}/{{unown.total}}
     <br>
@@ -54,6 +58,7 @@
   </mat-tab>
 
   <mat-tab label="Variants">
+    <mat-spinner *ngIf="variants.sprites.length === 0"></mat-spinner>
     <b>{{variants.label}} Pokédex</b>
     {{variants.count}}/{{variants.total}}
     <br>
