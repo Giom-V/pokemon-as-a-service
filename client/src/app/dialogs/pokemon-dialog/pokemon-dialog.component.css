@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  padding: 10px;
+}
+
+:host(.cel) #filter {
+  min-width: 320px;
+  margin-bottom: 12px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  padding-left: 6px;
+}
+
+iron-list div {
+  display: block;
+}
+
+.selected {
+  outline: solid 1px #555;
+  background-color: rgba(0, 0, 0, 0.5)
+}
+
+paper-dialog {
+  width: 420px;
+}
+
+table {
+  height: 280px;
+}
+
+tr {
+  vertical-align: top;
+}
+
+td#grid {
+  width: 320px;
+}
+
+td#details {
+  width: 100px;
+  word-break: break-word;
+}
+
+#details img {
+  image-rendering: pixelated;
+}
+
+#hoverStats {
+  width: 60px;
+}
+
+small#moveset {
+  white-space: pre-line;
+}
+
+input {
+  background: var(--input-bg);
+  color: var(--app-text-color);
+}

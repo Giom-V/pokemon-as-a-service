@@ -1,0 +1,47 @@
+<button mat-button *ngIf="show === 'true'" (click)="open()">
+  Select Pokémon
+</button>
+
+<dialog #dialog>
+  <h3>My Boxes</h3>
+  <input type="search" placeholder="Filter" /> {{count}}
+  <br><br>
+  <table>
+    <tr>
+      <td id="grid">
+        <span *ngFor="let entry of filterPageBadges">
+          <sprite-pokemon *ngFor="let i of array(entry[1]); index as n"
+            (click)="handle(entry[0], n)"
+            badge="{{entry[0]}}" class="{{spriteClass(entry[0], n)}}"
+            (mouseover)="hover(entry[0])" (mouseout)="unhover()">
+          </sprite-pokemon>
+        </span>
+        <mat-paginator [length]="count"
+          [pageSize]="30"
+          hidePageSize="true"
+          aria-label="Select page">
+        </mat-paginator>
+      </td>
+      <td id="details">
+        <img src="{{hoverImg}}" width="64" />
+        <br>
+        {{hoverName}}
+        <br>
+        <small>{{hoverType}}</small>
+        <br><br>
+        <stats-hexagon id="hexagon" hp="{{hoverHp}}" attack="{{hoverAttack}}"
+            defense="{{hoverDefense}}" spattack="{{hoverSpAttack}}"
+            spdefense="{{hoverSpDefense}}" speed="{{hoverSpeed}}">
+        </stats-hexagon>
+        <br>
+        <small id="moveset">
+        - {{hoverMoves}}
+        </small>
+      </td>
+    </tr>
+  </table>
+  <span (click)="reset()">×</span>
+  <span>{{selectedLabel}}</span>
+  <br>
+  <button mat-button raised (click)="close()">Close</button>
+</dialog>

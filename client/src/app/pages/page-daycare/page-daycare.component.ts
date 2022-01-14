@@ -1,0 +1,56 @@
+import { AfterViewInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
+import { FirebaseService } from 'src/app/service/firebase.service';
+import { TeamsBadge } from '../../../../../shared/src/badge2';
+import { Badge } from '../../../../../shared/src/badge3';
+import * as Club from '../../../../../shared/src/breeding-club'
+import { PokemonId } from '../../../../../shared/src/pokemon/types';
+
+@Component({
+  selector: 'app-page-daycare',
+  templateUrl: './page-daycare.component.html',
+  styleUrls: ['./page-daycare.component.css']
+})
+export class PageDaycareComponent implements AfterViewInit {
+  @ViewChild('pokemon') pokemon?: PokemonDialogComponent
+  isPrivate: boolean = false
+  parents: string[]
+  _selection: PokemonId[] = []
+  selection?: string
+  heldItem?: string
+
+  constructor(
+    private firebase: FirebaseService,
+    private snackbar: MatSnackBar
+  ) {
+    this.parents = Club.parents.map(badgeId => new TeamsBadge(badgeId).toLabel()!)
+  }
+
+  ngAfterViewInit() {
+    this.pokemon!.selection.subscribe(pkmn => {
+      this._selection = pkmn.slice(0, this.isPrivate ? 2 : 1)
+      this.selection = this._selection.map(x => new Badge(x).toLabel()).join(', ')
+    })
+  }
+
+  async send() {
+    try {
+      const res = await this.firebase.exec('daycare', {
+        species: this._selection,
+        isPrivate: this.isPrivate,
+        heldItem: this.heldItem,
+      })
+      const out = res.data.html
+      this.snackbar.open(out, '', {
+        duration: 5000
+      })
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {
+        duration: 5000
+      })
+    }
+    this.pokemon!.reset()
+  }
+}

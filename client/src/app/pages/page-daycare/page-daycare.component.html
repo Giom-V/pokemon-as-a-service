@@ -1,0 +1,41 @@
+<collapsible-card>
+  <p>
+    The <b>Day Care</b> allows you to send one of your Pokémon for some special training.
+    They may come back stronger than before, even evolve. You may also
+    find eggs from time to time.
+  </p>
+  <p>
+    The <b>Day Care breeding club</b> currently is accepting:
+    <!-- <ul> -->
+      <li *ngFor="let p of parents">{{p}}</li>
+    <!-- </ul> -->
+  </p>
+</collapsible-card>
+
+<collapsible-card id="api-res">
+  <span id="result"></span>
+</collapsible-card>
+
+<mat-card id="my-collection">
+  <p><b>Add one of your Pokémon below</b></p>
+  <pokemon-dialog #pokemon></pokemon-dialog>
+  <!--
+    Include an item. Some items will have specific reactions to a Pokémon!<br>
+    <item-dialog id="bag2"></item-dialog>
+    <item-picker id="bag"></item-picker>
+  </div>-->
+  <mat-slide-toggle [(ngModel)]="isPrivate">Private</mat-slide-toggle>
+  <br>
+  <small *ngIf="isPrivate">
+    When using the Private Day Care, you can choose the (1) the mother and (2)
+    the father. Shiny odds are reduced, but you can use this mode for greater
+    flexibility.
+  </small>
+  <br>
+  <button mat-button raised *ngIf="selection && heldItem" (click)="send()">
+    Send {{selection}} with {{heldItem}} to Day Care
+  </button>
+  <button mat-button raised *ngIf="selection && !heldItem" (click)="send()">
+    Send {{selection}} to Day Care
+  </button>
+</mat-card>

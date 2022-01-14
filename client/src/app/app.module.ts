@@ -16,6 +16,8 @@ import { SplashscreenComponent } from './splashscreen/splashscreen.component';
 import { PickerPokemonComponent } from './forms/picker-pokemon/picker-pokemon.component';
 import { SpritePokemonComponent } from './ui/sprite-pokemon/sprite-pokemon.component';
 import {MatTabsModule} from '@angular/material/tabs'
+import {MatSlideToggleModule} from '@angular/material/slide-toggle'
+import {MatPaginatorModule} from '@angular/material/paginator'
 import {PokedexDialog } from './dialogs/pokedex/pokedex.component';
 import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
@@ -32,6 +34,10 @@ import { PageBagComponent } from './pages/page-bag/page-bag.component';
 import { PageMartComponent } from './pages/page-mart/page-mart.component';
 import { MartButtonComponent } from './ui/mart-button/mart-button.component';
 import { PageBazaarComponent } from './pages/page-bazaar/page-bazaar.component';
+import { MartSectionComponent } from './ui/mart-section/mart-section.component';
+import { PageDaycareComponent } from './pages/page-daycare/page-daycare.component';
+import { FormsModule } from '@angular/forms';
+import { PokemonDialogComponent } from './dialogs/pokemon-dialog/pokemon-dialog.component';
 
 @NgModule({
   declarations: [
@@ -56,15 +62,21 @@ import { PageBazaarComponent } from './pages/page-bazaar/page-bazaar.component';
     PageMartComponent,
     MartButtonComponent,
     PageBazaarComponent,
+    MartSectionComponent,
+    PageDaycareComponent,
+    PokemonDialogComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
+    FormsModule,
     MatCardModule,
     MatIconModule,
+    MatPaginatorModule,
     MatProgressSpinnerModule,
     MatSidenavModule,
+    MatSlideToggleModule,
     MatSnackBarModule,
     MatTabsModule,
     MatToolbarModule,

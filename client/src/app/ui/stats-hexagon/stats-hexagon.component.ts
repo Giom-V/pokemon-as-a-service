@@ -25,6 +25,7 @@ export class StatsHexagonComponent implements OnChanges, AfterViewInit {
     this.statsLabel = [
       this.hp, this.attack, this.defense, this.spattack, this.spdefense, this.speed,
     ].join(' | ')
+    this.rebuildHexagon()
   }
 
   ngAfterViewInit() {

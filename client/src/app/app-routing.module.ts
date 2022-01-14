@@ -4,6 +4,7 @@ import { PageAboutComponent } from './pages/page-about/page-about.component';
 import { PageBagComponent } from './pages/page-bag/page-bag.component';
 import { PageBankComponent } from './pages/page-bank/page-bank.component';
 import { PageBazaarComponent } from './pages/page-bazaar/page-bazaar.component';
+import { PageDaycareComponent } from './pages/page-daycare/page-daycare.component';
 import { PageEggsComponent } from './pages/page-eggs/page-eggs.component';
 import { PageMartComponent } from './pages/page-mart/page-mart.component';
 import { PagePokedexComponent } from './pages/page-pokedex/page-pokedex.component';
@@ -23,6 +24,9 @@ const routes: Routes = [
     {path: 'bag', component: PageBagComponent},
     {path: 'mart', component: PageMartComponent},
     {path: 'bazaar', component: PageBazaarComponent},
+  ]},
+  {path: 'multiplayer', children: [
+    {path: 'daycare', component: PageDaycareComponent},
   ]},
   {path: 'help', component: PageAboutComponent}
   // {path: '**'}, // 404

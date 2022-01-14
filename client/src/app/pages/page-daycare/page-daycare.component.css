@@ -1,0 +1,48 @@
+:host {
+  display: block;
+  padding: 10px;
+}
+
+#listings > .card {
+  display: inline-block;
+  text-align: center;
+}
+
+paper-button {
+  background-color: red;
+  color: white;
+  font-size: 10pt;
+}
+
+paper-button[disabled] {
+  background-color: #999;
+}
+
+.newPkmn {
+  background-color: orange;
+  font-weight: bold;
+}
+
+.error {
+  color: red;
+  font-size: 10pt;
+  display: none;
+}
+
+.badge {
+  padding: 8px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.selected {
+  border: solid 1px #555;
+}
+
+#pokemon-listing {
+  font-size: 10pt;
+}
+
+#api-res {
+  display: none;
+}
