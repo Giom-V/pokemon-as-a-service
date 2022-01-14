@@ -139,11 +139,11 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       notices.push(`Deposited ${badge} as ${bstr}`)
     }
     if (!archiveDoc.exists) {
-      archiveDoc.ref.set(archive)
+      t.set(archiveDoc.ref, archive)
     } else {
-      archiveDoc.ref.update(archive)
+      t.update(archiveDoc.ref, archive)
     }
-    userDoc.ref.update({
+    t.update(userDoc.ref, {
       currentBadges: user.currentBadges,
       pokemon: user.pokemon,
     })
@@ -207,8 +207,8 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
       // const badge3 = badge2To3(new B2.Badge(badge))
       notices.push(`Withdrew ${badge} as ${badge}`)
     }
-    archiveDoc.ref.update(archive)
-    userDoc.ref.update({
+    t.update(archiveDoc.ref, archive)
+    t.update(userDoc.ref, {
       pokemon: user.pokemon
     })
   })
