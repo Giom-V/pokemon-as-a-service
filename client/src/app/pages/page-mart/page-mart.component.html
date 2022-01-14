@@ -6,30 +6,20 @@
   <span title>Buy</span>
 
   <div *ngFor="let c of buyCategories">
-    <h2>{{categories[c]}}</h2>
-    <span *ngFor="let i of buy[c]">
-      <sprite-item item="{{i}}"
-        (mouseover)="hover(i, 'buy')" (click)="click(i, 'buy')">
-      </sprite-item>
-    </span>
+    <mart-section label="{{categories[c]}}"
+      items="{{buy[c]}}"
+      mode="buy">
+    </mart-section>
   </div>
-
-  <mart-button #buybtn mode="buy" item="greatball"></mart-button>
-  <span #buytxt></span>
 </collapsible-card>
 
 <collapsible-card id="card-sell">
   <span title>Sell</span>
 
   <div *ngFor="let c of sellCategories">
-    <h2>{{categories[c]}}</h2>
-    <span *ngFor="let i of sell[c]">
-      <sprite-item item="{{i}}"
-        (mouseover)="hover(i, 'sell')" (click)="click(i, 'sell')">
-      </sprite-item>
-    </span>
+    <mart-section label="{{categories[c]}}"
+      items="{{sell[c]}}"
+      mode="sell">
+    </mart-section>
   </div>
-
-  <mart-button #sellbtn mode="sell" item="greatball"></mart-button>
-  <span #selltxt></span>
 </collapsible-card>

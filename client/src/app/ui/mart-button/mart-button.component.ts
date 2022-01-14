@@ -14,7 +14,7 @@ import { ItemId } from '../../../../../shared/src/type-item';
   styleUrls: ['./mart-button.component.css']
 })
 export class MartButtonComponent implements OnInit, OnChanges {
-  @Input('mode') mode: 'buy' | 'sell' = 'buy'
+  @Input('mode') mode: 'buy' | 'sell' | string = 'buy'
   /**
    * Merchant ID
    */
@@ -45,7 +45,7 @@ export class MartButtonComponent implements OnInit, OnChanges {
     })
   }
 
-  ngOnChanges(changes: SimpleChanges) {
+  ngOnChanges(_: SimpleChanges) {
       this.update()
   }
 

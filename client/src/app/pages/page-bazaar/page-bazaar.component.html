@@ -4,13 +4,10 @@
   <p>The open bazaar features traveling merchants from all over.</p>
 
   <div *ngFor="let m of merchants">
-    <h2>{{m.name}}</h2>
-    <sprite-item *ngFor="let i of m.items"
-      item="{{i}}"></sprite-item>
-    <br>
-    TODO: Support alt currencies
-    <br>
-    <mart-button mode="buy" bazaar="{{m.key}}" item="{{m.items[0]}}">
-    </mart-button>
+    <mart-section label="{{m.name}}"
+      items="{{m.items}}"
+      mode="buy"
+      bazaar="{{m.key}}">
+    </mart-section>
   </div>
 </mat-card>
