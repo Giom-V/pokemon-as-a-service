@@ -9,6 +9,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatSidenavModule} from '@angular/material/sidenav'
 import {MatToolbarModule} from '@angular/material/toolbar';
 import {MatCardModule} from '@angular/material/card';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import { CollapsibleCardComponent } from './layout/collapsible-card/collapsible-card.component';
 import { PagePokemonComponent } from './pages/page-pokemon/page-pokemon.component';
 import { SplashscreenComponent } from './splashscreen/splashscreen.component';
@@ -27,6 +28,10 @@ import { PageEggsComponent } from './pages/page-eggs/page-eggs.component';
 import { PageBankComponent } from './pages/page-bank/page-bank.component';
 import { PageReleaseComponent } from './pages/page-release/page-release.component';
 import { PagePokedexComponent } from './pages/page-pokedex/page-pokedex.component';
+import { PageBagComponent } from './pages/page-bag/page-bag.component';
+import { PageMartComponent } from './pages/page-mart/page-mart.component';
+import { MartButtonComponent } from './ui/mart-button/mart-button.component';
+import { PageBazaarComponent } from './pages/page-bazaar/page-bazaar.component';
 
 @NgModule({
   declarations: [
@@ -47,6 +52,10 @@ import { PagePokedexComponent } from './pages/page-pokedex/page-pokedex.componen
     PageBankComponent,
     PageReleaseComponent,
     PagePokedexComponent,
+    PageBagComponent,
+    PageMartComponent,
+    MartButtonComponent,
+    PageBazaarComponent,
   ],
   imports: [
     BrowserModule,
@@ -54,6 +63,7 @@ import { PagePokedexComponent } from './pages/page-pokedex/page-pokedex.componen
     BrowserAnimationsModule,
     MatCardModule,
     MatIconModule,
+    MatProgressSpinnerModule,
     MatSidenavModule,
     MatSnackBarModule,
     MatTabsModule,

@@ -6,4 +6,9 @@ body {
 
   /* Light Theme */
   --primary-text-color: #000000;
+  --app-primary-color: white;
+}
+
+body.dark {
+  
 }

@@ -8,6 +8,7 @@ import { DebugService } from '../debug.service';
 import { TPokemon } from '../../../../shared/src/badge-inflate';
 import { getFunctions, Functions, httpsCallable, HttpsCallableResult } from "firebase/functions";
 import { BadgeId } from '../../../../shared/src/pokemon/types';
+import { ItemId } from '../../../../shared/src/type-item';
 
 interface AuthData {
   user: User | null
@@ -22,6 +23,8 @@ export type PotwUserEgg = {
 // TODO: Sync with db-types.ts
 interface PotwUser {
   eggs: PotwUserEgg
+  items: {[item in ItemId]?: number}
+  hiddenItemsFound: string[]
   pokemon: TPokemon
   settings: {
     pokeindex: boolean
@@ -65,7 +68,7 @@ export class FirebaseService {
 
   subscribeUser() {
     window.requestAnimationFrame(() => {
-      this.userSubject.next(this.userData!)
+      // this.userSubject.next(this.userData!)
     })
     return this.userSubject
   }

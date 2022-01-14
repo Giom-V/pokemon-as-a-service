@@ -1,0 +1,123 @@
+import { ElementRef } from '@angular/core';
+import { SimpleChange } from '@angular/core';
+import { SimpleChanges } from '@angular/core';
+import { OnChanges } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { FirebaseService } from 'src/app/service/firebase.service';
+import { BAZAAR, ITEMS } from '../../../../../shared/src/items-list';
+import { ItemId } from '../../../../../shared/src/type-item';
+
+@Component({
+  selector: 'mart-button',
+  templateUrl: './mart-button.component.html',
+  styleUrls: ['./mart-button.component.css']
+})
+export class MartButtonComponent implements OnInit, OnChanges {
+  @Input('mode') mode: 'buy' | 'sell' = 'buy'
+  /**
+   * Merchant ID
+   */
+  @Input('bazaar') bazaar?: string
+  @Input('item') item?: ItemId | string
+  @ViewChild('dialog') dialog?: ElementRef
+  @ViewChild('txncount') txnCount?: ElementRef<HTMLInputElement>
+  label: string = ''
+  description: string = ''
+  items?: {[item in ItemId]?: number}
+  itemsInBag: number = -1
+  currency?: ItemId
+  currencyLabel?: string
+  currencyUnits: number = -1
+  currencyPrice: number = 1
+
+  constructor(
+    private firebase: FirebaseService,
+    private snackbar: MatSnackBar,
+  ) {}
+
+  ngOnInit() {
+    this.firebase.subscribeUser().subscribe(user => {
+      if (user) {
+        this.items = user.items
+        this.update()
+      }
+    })
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+      this.update()
+  }
+
+  update() {
+    if (!this.txnCount) return // Try later
+    const count = parseInt(this.txnCount!.nativeElement.value)
+
+    if (this.bazaar) {
+      this.currency = BAZAAR[this.bazaar].currency
+      this.currencyLabel = ITEMS[this.currency].label
+    } else {
+      this.currency = 'pokeball'
+      this.currencyLabel = 'Poké Balls'
+    }
+
+    const item = ITEMS[this.item!]
+    this.itemsInBag = this.items![this.item! as ItemId] ?? 0
+    this.currencyUnits = this.items![this.currency] ?? 0
+    this.label = item.label
+    this.description = item.description ?? ''
+
+    if (this.mode === 'buy') {
+      this.currencyPrice = item.buy * count
+    } else {
+      this.currencyPrice = item.sell * count
+    }
+  }
+
+  open() {
+    this.dialog!.nativeElement.showModal()
+    this.update()
+  }
+  
+  close() {
+    this.dialog!.nativeElement.close()
+  }
+
+  async transaction() {
+    const count = parseInt(this.txnCount!.nativeElement.value)
+    try {
+      if (this.mode === 'buy' && this.bazaar) {
+        await this.firebase.exec('exchange_bazaar', {
+          type: this.item,
+          count,
+          bazaarId: this.bazaar,
+        })
+        this.snackbar.open('Purchase complete!', '', {
+          duration: 3000,
+        })
+      } else if (this.mode === 'buy') {
+        await this.firebase.exec('exchange', {
+          type: this.item,
+          count,
+        })
+        this.snackbar.open('Purchase complete!', '', {
+          duration: 3000,
+        })
+      } else {
+        await this.firebase.exec('exchange_inverse', {
+          type: this.item,
+          count,
+        })
+        this.snackbar.open('Selling complete!', '', {
+          duration: 3000,
+        })
+      }
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {
+        duration: 5000,
+      })
+    } finally {
+      this.close()
+    }
+  }
+}

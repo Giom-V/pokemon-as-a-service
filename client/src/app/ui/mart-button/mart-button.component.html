@@ -1,0 +1,31 @@
+<button mat-button (click)="open()">
+  <span *ngIf="mode === 'buy'">Buy</span>
+  <span *ngIf="mode === 'sell'">Sell</span>
+  <sprite-item item="{{item}}"></sprite-item>
+  {{label}}
+</button>
+
+<dialog #dialog>
+  <h2 *ngIf="mode === 'buy'">Buy {{label}}</h2>
+  <h2 *ngIf="mode === 'sell'">Sell {{label}}</h2>
+  <div>
+    <sprite-item item="{{item}}"></sprite-item>
+    <small>{{description}}</small>
+  </div>
+
+  <span *ngIf="mode === 'buy'">How many do you want to buy?</span>
+  <span *ngIf="mode === 'sell'">How many do you want to sell?</span>
+  <br>
+  <input type="number" value="1" min="1" max="99" #txncount (input)="update()" />
+  &emsp;&emsp;
+  <sprite-item item="{{currency}}"></sprite-item> x{{currencyPrice}}
+  <br>
+  <br>
+  <small>You have {{itemsInBag}} {{label}} in your bag.</small>
+  <br>
+  <small>You have {{currencyUnits}} {{currencyLabel}} in your bag.</small>
+
+  <br>
+  <button mat-button (click)="close()">Close</button>
+  <button mat-button (click)="transaction()">Go!</button>
+</dialog>

@@ -1,8 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { PageAboutComponent } from './pages/page-about/page-about.component';
+import { PageBagComponent } from './pages/page-bag/page-bag.component';
 import { PageBankComponent } from './pages/page-bank/page-bank.component';
+import { PageBazaarComponent } from './pages/page-bazaar/page-bazaar.component';
 import { PageEggsComponent } from './pages/page-eggs/page-eggs.component';
+import { PageMartComponent } from './pages/page-mart/page-mart.component';
 import { PagePokedexComponent } from './pages/page-pokedex/page-pokedex.component';
 import { PagePokemonComponent } from './pages/page-pokemon/page-pokemon.component';
 import { PageReleaseComponent } from './pages/page-release/page-release.component';
@@ -15,6 +18,11 @@ const routes: Routes = [
     {path: 'bank', component: PageBankComponent},
     {path: 'release', component: PageReleaseComponent},
     {path: 'pokedex', component: PagePokedexComponent},
+  ]},
+  {path: 'items', children: [
+    {path: 'bag', component: PageBagComponent},
+    {path: 'mart', component: PageMartComponent},
+    {path: 'bazaar', component: PageBazaarComponent},
   ]},
   {path: 'help', component: PageAboutComponent}
   // {path: '**'}, // 404

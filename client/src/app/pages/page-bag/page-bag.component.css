@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  padding: 10px;
+}
+
+.item {
+  font-size: 10pt;
+}
+
+.item-icon {
+  padding-right: 8px;
+  width: 32px;
+  object-fit: none;
+}
+
+collapsible-card i {
+  font-size: small;
+}
+
+.technical-btn {
+  cursor: pointer;
+}

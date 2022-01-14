@@ -1,0 +1,149 @@
+<collapsible-card>
+  <span title>Bag</span>
+  <p>Your items are here, split into several pockets.</p>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>Poké Balls</span>
+  <i>Use Poké Balls <a href='/pokemon/encounters'>to catch Pokémon</a></i>
+  <div *ngFor="let item of bag.balls">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <strong>{{item.label}}</strong> -
+    <small>{{item.description}}</small>
+  </div>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>Items</span>
+  <i>These items can have unique effects on some Pokémon</i>
+  <div *ngFor="let item of bag.items">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <strong>{{item.label}}</strong> -
+    <small>{{item.description}}</small>
+  </div>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>Berries</span>
+  <i>Berries can have a variety of effects on a Pokémon</i>
+  <div *ngFor="let item of bag.berry">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <strong>{{item.label}}</strong> -
+    <small>{{item.description}}</small>
+  </div>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>Fertilizers</span>
+  <i>Fertilizers can be used on
+    <a href='/base/farm'>berry plots</a> for varying effects
+  </i>
+  <div *ngFor="let item of bag.fertilizer">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <strong>{{item.label}}</strong> -
+    <small>{{item.description}}</small>
+  </div>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>Hold Items</span>
+  <i>Let your Pokémon hold an item
+    <a href='/multiplayer/gts'>while trading</a> and something special might happen
+  </i>
+  <div *ngFor="let item of bag.hold">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <strong>{{item.label}}</strong> -
+    <small>{{item.description}}</small>
+  </div>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>Battle Items</span>
+  <i>Let your Pokémon hold an item
+    <a href='/multiplayer/battle'>while battling</a> to get an advantage
+  </i>
+  <div *ngFor="let item of bag.battle">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <strong>{{item.label}}</strong> -
+    <small>{{item.description}}</small>
+  </div>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>Treasure</span>
+  <i>Rare items that can go for a high price at the
+    <a href='/items/mart'>Mart</a>
+  </i>
+  <div *ngFor="let item of bag.treasure">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <strong>{{item.label}}</strong> -
+    <small>{{item.description}}</small>
+  </div>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>Mega Stones</span>
+  <i>Items that a Pokémon can hold in 
+    <a href='/multiplayer/battle'>battles</a> to bring out their full power.
+  </i>
+  <div *ngFor="let item of bag.megastone">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <strong>{{item.label}}</strong> -
+    <small>{{item.description}}</small>
+  </div>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>TMs</span>
+  <i>Let your Pokémon learn a new move
+    <a href='/multiplayer/battle'>while battling</a> to get an advantage
+  </i>
+  <br>
+  <small><a href="{{movesFr}}" target="_blank">Request new TM</a></small>
+  <br>
+  <div *ngFor="let item of bag.tms">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <strong>{{item.label}}</strong> -
+    <small>{{item.description}}</small>
+  </div>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>TRs</span>
+  <i>Let your Pokémon use a new move <b>once</b>
+    <a href='/multiplayer/battle'>while battling</a> to get an advantage
+  </i>
+  <br>
+  <small><a href="{{movesFr}}" target="_blank">Request new TR</a></small>
+  <br>
+  <div *ngFor="let item of bag.trs">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <strong>{{item.label}}</strong> -
+    <small>{{item.description}}</small>
+  </div>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>Key Items</span>
+  <i>Items that are key</i>
+  <div *ngFor="let item of bag.key">
+    <sprite-item item="{{item.key}}"></sprite-item>
+    x{{item.count}}
+    <strong>{{item.label}}</strong> -
+    <small>{{item.description}}</small>
+  </div>
+  <div *ngFor="let item of keyItems">
+    <img src="{{item.src}}"/>
+    <strong>{{item.label}}</strong>
+  </div>
+</collapsible-card>
