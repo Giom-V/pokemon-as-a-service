@@ -111,8 +111,11 @@ export function fromPersonality(personality: Personality, id: number): string {
       const pkmn = Pkmn.get(`potw-${id}`)
       if (!pkmn) throw new Error(`No Pokemon exists potw-${id}`)
       if (!pkmn.syncableForms) {
-        throw new Error(`No Pokemon syncable forms exist for potw-${id}` +
+        console.error(`No Pokemon syncable forms exist for potw-${id}` +
           `/${personality.form}`)
+        return 255 // No form
+        // throw new Error(`No Pokemon syncable forms exist for potw-${id}` +
+        //   `/${personality.form}`)
       }
       return pkmn.syncableForms!.indexOf(personality.form)
     }
