@@ -1,0 +1,112 @@
+<mat-card>
+  <h1>Me</h1>
+
+  <p>
+    This is your Trainer Card. Here is where you can view and change settings.
+  </p>
+
+  <p>
+    Looking for the <strong>Location Picker</strong>?
+    It has moved to the dialog in the top bar.
+  </p>
+
+  <h2>Stats</h2>
+  <span *ngIf="battleBoxRecord">
+    Battle Box Record:
+    <strong>
+      {{battleBoxRecord}}
+    </strong>
+  </span>
+  <br>
+  <span *ngIf="battleStadiumRecord">
+    Battle Stadium Record:
+    <strong>
+      {{battleStadiumRecord}}
+    </strong>
+    (Level {{battleLevel}})
+  </span>
+  <br>
+  <span *ngIf="raidRecord">
+    Raid Record:
+    <strong>
+      {{raidRecord}}
+    </strong>
+  </span>
+  <br>
+  <span>
+    Trainer doc size: ~{{docSize}} KB ({{docPercent}}% of limit)
+  </span>
+</mat-card>
+
+<collapsible-card>
+  <span title>Settings</span>
+  <mat-slide-toggle [(ngModel)]="settings.union" (click)="updateSetting('union')">
+    Enable Mystery Gift
+  </mat-slide-toggle>
+  <p>
+    When this is enabled, you will earn badges each week from the mailing list in addition
+    to the game.
+  </p>
+
+  <mat-slide-toggle [(ngModel)]="settings.disableRealtime" (click)="updateSetting('disableRealtime')">
+    Disable Realtime Updates
+  </mat-slide-toggle>
+  <p>
+    This app automatically updates when you get new Pokémon or items.
+    Updates that happen too frequently can cause the game to slowdown
+    or become unstable. By turning this on, data is only retrieved when
+    the game first loads.
+  </p>
+
+  <mat-slide-toggle [(ngModel)]="settings.disableSyncTeams" (click)="updateSetting('disableSyncTeams')">
+    Disable Realtime Updates
+  </mat-slide-toggle>
+  <p>
+    This app automatically updates when you get new Pokémon or items.
+    Updates that happen too frequently can cause the game to slowdown
+    or become unstable. By turning this on, data is only retrieved when
+    the game first loads.
+  </p>
+
+  <strong>App theme</strong>
+  <mat-select [(ngModel)]="settings.theme" (selectionChange)="updateSetting('theme')">
+    <mat-option value="default">Browser Default</mat-option>
+    <mat-option value="light">Light Theme</mat-option>
+    <mat-option value="dark">Dark Theme</mat-option>
+  </mat-select>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>Feature Flags</span>
+  <p>
+    Try out the latest features before they roll out to everyone.
+
+    <br><br>
+
+    <mat-slide-toggle [(ngModel)]="settings.flagSearch2" (click)="updateSetting('flagSearch2')">
+      Filter with Common Expression Language (Experimental)
+    </mat-slide-toggle>
+  </p>
+</collapsible-card>
+
+<collapsible-card>
+  <span title>Records</span>
+  <button mat-button raised (click)="getForbes()">
+    See wealthiest players
+  </button>
+</collapsible-card>
+
+<dialog #dforbes>
+  <li *ngFor="let forbe of forbes">{{forbe}}</li>
+  <br><br><br>
+  <button mat-button (click)="close()">Yay</button>
+</dialog>
+
+<collapsible-card>
+  <span title>Dangerous Account Settings</span>
+  <p>
+    You can close your account, removing you from the game. You will not be
+    able to earn any more badges.
+  </p>
+  <button mat-button raised (click)="closeAccount()">Close my account</button>
+</collapsible-card>

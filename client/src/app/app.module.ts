@@ -38,6 +38,11 @@ import { MartSectionComponent } from './ui/mart-section/mart-section.component';
 import { PageDaycareComponent } from './pages/page-daycare/page-daycare.component';
 import { FormsModule } from '@angular/forms';
 import { PokemonDialogComponent } from './dialogs/pokemon-dialog/pokemon-dialog.component';
+import { PageQuestsComponent } from './pages/page-quests/page-quests.component';
+import { QuestMedalComponent } from './ui/quest-medal/quest-medal.component';
+import { GlobalQuestDonationComponent } from './ui/global-quest-donation/global-quest-donation.component';
+import { PageTrainerComponent } from './pages/page-trainer/page-trainer.component';
+import { MatSelectModule } from '@angular/material/select';
 
 @NgModule({
   declarations: [
@@ -65,6 +70,10 @@ import { PokemonDialogComponent } from './dialogs/pokemon-dialog/pokemon-dialog.
     MartSectionComponent,
     PageDaycareComponent,
     PokemonDialogComponent,
+    PageQuestsComponent,
+    QuestMedalComponent,
+    GlobalQuestDonationComponent,
+    PageTrainerComponent,
   ],
   imports: [
     BrowserModule,
@@ -75,6 +84,7 @@ import { PokemonDialogComponent } from './dialogs/pokemon-dialog/pokemon-dialog.
     MatIconModule,
     MatPaginatorModule,
     MatProgressSpinnerModule,
+    MatSelectModule,
     MatSidenavModule,
     MatSlideToggleModule,
     MatSnackBarModule,

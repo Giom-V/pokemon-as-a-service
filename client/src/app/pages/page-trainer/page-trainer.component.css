@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  padding: 10px;
+}
+
+.badge {
+  padding: 8px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+paper-button {
+  background-color: red;
+  color: white;
+  font-size: 10pt;
+}
+
+paper-button[disabled] {
+  background-color: #999;
+}
+
+#trainer-classes > img.selected {
+  border: solid 1px black;
+}
+
+#items-found img, #key-items-found img {
+  width: 40px;
+  height:40px;
+  margin-right:24px;
+  margin-top: 4px;
+  image-rendering: pixelated;
+}
+
+paper-item-body > div[secondary] {
+  font-size: small;
+  color: #777;
+  padding-bottom: 6px;
+}
+
+paper-dropdown-menu {
+  width: 220px;
+}

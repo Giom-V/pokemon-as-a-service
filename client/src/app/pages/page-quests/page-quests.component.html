@@ -1,0 +1,77 @@
+<mat-card>
+  <h1>My Quests</h1>
+  <p>
+    All your completed and incompleted quests will show up here.
+  </p>
+</mat-card>
+
+<mat-card>
+  <h2>Dowsing Machine</h2>
+  <p>
+    Use the dowsing machine to find things. Many items change weekly.
+  </p>
+
+  <b>Items Found:</b>
+  <div *ngIf="dowsingQuests">
+    <a *ngFor="let item of dowsingQuests" href="/dowsing?{{item.id}}">
+      <img src="{{item.src}}" />
+    </a>
+  </div>
+  <span *ngIf="missingDowsing === 0">
+    Wow, you've found all of the hidden items this week.
+  </span>
+  <span *ngIf="missingDowsing > 0">
+    You haven't found <strong>{{missingDowsing}} item(s).</strong>
+  </span>
+
+  <h3>Key Items Found</h3>
+  <quest-medal *ngFor="let quest of keyItemQuests" [quest]="quest">
+  </quest-medal>
+
+  <h3>Ditto Collector</h3>
+  <quest-medal *ngFor="let quest of dittoQuests" [quest]="quest">
+  </quest-medal>
+</mat-card>
+
+<mat-card>
+  <h2>Research Tasks</h2>
+  <p>Complete a rotating set of tasks for Professor Birch.</p>
+  <p><strong>Research Level</strong></p>
+</mat-card>
+
+<mat-card>
+  <h2>Pokédex Quests</h2>
+  
+  <quest-medal *ngFor="let quest of pokedexQuests" [quest]="quest">
+  </quest-medal>
+</mat-card>
+
+<mat-card>
+  <h2>Legendary Quests</h2>
+
+  <quest-medal *ngFor="let quest of legendaryQuests" [quest]="quest">
+  </quest-medal>
+</mat-card>
+
+<mat-card>
+  <h2>Global Quests</h2>
+  <p>A single quest that requires group cooperation.</p>
+
+  <quest-medal *ngFor="let quest of globalQuests" [quest]="quest">
+  </quest-medal>
+
+  <global-quest-donation></global-quest-donation>
+</mat-card>
+
+<mat-card>
+  <h2>Achievements</h2>
+
+  <quest-medal *ngFor="let medal of onepAchievements" [medal]="medal">
+  </quest-medal>
+
+  <h3>Community Achievements</h3>
+  <p>Many community-created achievements can be found here.</p><br>
+
+  <quest-medal *ngFor="let medal of communityAchievements" [medal]="medal">
+  </quest-medal>
+</mat-card>

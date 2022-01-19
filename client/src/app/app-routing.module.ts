@@ -9,7 +9,9 @@ import { PageEggsComponent } from './pages/page-eggs/page-eggs.component';
 import { PageMartComponent } from './pages/page-mart/page-mart.component';
 import { PagePokedexComponent } from './pages/page-pokedex/page-pokedex.component';
 import { PagePokemonComponent } from './pages/page-pokemon/page-pokemon.component';
+import { PageQuestsComponent } from './pages/page-quests/page-quests.component';
 import { PageReleaseComponent } from './pages/page-release/page-release.component';
+import { PageTrainerComponent } from './pages/page-trainer/page-trainer.component';
 
 const routes: Routes = [
   {path: '', component: PagePokemonComponent},
@@ -27,6 +29,12 @@ const routes: Routes = [
   ]},
   {path: 'multiplayer', children: [
     {path: 'daycare', component: PageDaycareComponent},
+  ]},
+  {path: 'base', children: [
+    {path: 'quests', component: PageQuestsComponent},
+  ]},
+  {path: 'profile', children: [
+    {path: 'trainer', component: PageTrainerComponent},
   ]},
   {path: 'help', component: PageAboutComponent}
   // {path: '**'}, // 404

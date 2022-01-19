@@ -1,0 +1,12 @@
+img {
+  cursor: pointer;
+}
+
+img.unfound {
+  filter: grayscale(100%);
+  opacity: 0.5;
+}
+
+img.gated {
+  display: none;
+}

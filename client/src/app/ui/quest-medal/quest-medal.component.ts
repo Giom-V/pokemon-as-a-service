@@ -1,0 +1,165 @@
+import { ElementRef } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { FirebaseService } from 'src/app/service/firebase.service';
+import { getAllPokemon } from '../../../../../shared/src/badge-inflate';
+import { Requirements } from '../../../../../shared/src/legendary-quests';
+import { Globe } from '../../../../../shared/src/locations-list';
+import { GlobalQuest, Medal, PokedexQuest, Quest } from '../../../../../shared/src/quests';
+import { quest } from '../../../../../shared/src/sprites';
+import { Users } from '../../../../../shared/src/server-types'
+
+interface SubMedal {
+  description: string
+  count: number
+  sprite: string
+}
+
+interface SubLQuest {
+  completedHints: string[]
+  uncompletedHint?: string
+  completed: boolean
+}
+
+@Component({
+  selector: 'quest-medal',
+  templateUrl: './quest-medal.component.html',
+  styleUrls: ['./quest-medal.component.css']
+})
+export class QuestMedalComponent implements OnInit {
+  @Input('medal') medal?: Medal
+  @Input('quest') quest?: Quest | PokedexQuest | GlobalQuest
+  @ViewChild('dialog') dialog?: ElementRef
+  classList: string = ''
+  src?: string
+  stage?: SubMedal
+  counter?: number
+  nextStage?: SubMedal
+  gated: boolean = false
+
+  subquest?: SubLQuest
+
+  private user?: Users.Doc
+
+  constructor(
+    private firebase: FirebaseService,
+  ) {}
+
+  ngOnInit(): void {
+    this.firebase.subscribeUser().subscribe(user => {
+      if (user) {
+        this.user = user
+        if (this.medal) {
+          this.updateCurrentStage()
+        } else {
+          this.updateQuest()
+        }
+      }
+    })
+  }
+
+  open() {
+    if (this.medal) {
+      this.updateCurrentStage()
+    } else {
+      this.updateQuest()
+    }
+    this.dialog!.nativeElement.showModal()
+  }
+
+  close() {
+    this.dialog!.nativeElement.close()
+  }
+
+  getQuestArgs() {
+    // const {lastPokeball} = this.user
+    // const userJoin = (() => {
+    //   if (lastPokeball['toMillis']) {
+    //     return lastPokeball['toMillis']()
+    //   }
+    //   console.info(`lastPokeball not a timestamp: ${lastPokeball}`)
+    //   return lastPokeball
+    // })()
+    const questArgs: Requirements = {
+      battleStadiumRecord: [0],
+      currentBadges: [],
+      hiddenItemsFound: this.user!.hiddenItemsFound,
+      id: '', // Don't need this
+      items: this.user!.items,
+      location: Globe['US-MTV'],
+      raidRecord: [],
+      researchCompleted: -1,
+      userJoinedDate: -1,
+      berryGrown: -1,
+      totalTrades: -1,
+      pokedex: {
+        kanto: -1,
+        hoenn: -1,
+        johto: -1,
+        sinnoh: -1,
+        unova: -1,
+      },
+      eggsLaid: -1,
+      moveTutors: -1,
+    }
+    return questArgs
+  }
+
+  updateCurrentStage() {
+    const counter = this.medal!.condition(this.getQuestArgs())
+    const {medal, i} = (() => {
+      let medal = this.medal!.hints[0];
+      let i = 0
+      for (i = 0; i < this.medal!.hints.length; i++) {
+        const hint = this.medal!.hints[i]
+        if (counter < hint.count) {
+          break
+        }
+        medal = hint
+      }
+      return {medal, i}
+    })()
+    console.log(counter, medal, i)
+    this.stage = medal
+    this.counter = counter
+    this.nextStage = this.medal!.hints[i + 1]
+    this.src = quest(this.stage.sprite)
+    if (counter < this.medal!.hints[0].count) {
+      this.classList = 'unfound'
+    }
+  }
+
+  updateQuest() {
+    this.src = quest(this.quest!.badge)
+    if (this.quest!.gate) {
+      if (!this.user?.hiddenItemsFound.includes(this!.quest!.gate)) {
+        this.gated = true
+      }
+    }
+    if (this.quest!.quest) {
+      let endOf = false
+      const questArgs = this.getQuestArgs()
+      this.subquest = {
+        completed: true,
+        completedHints: [],
+      }
+      this.quest!.quest.hints.forEach(hint => {
+        if (!this.subquest?.completed) return
+        if (hint.completed(questArgs)) {
+          this.subquest?.completedHints.push(hint.msg)
+        } else {
+          this.subquest.completed = false
+          this.subquest.uncompletedHint = hint.msg
+        }
+      })
+    }
+    if ('boss' in this.quest!) {
+      if (this.quest.docId !== 'available') {
+        this.classList = 'unfound'
+      }
+    } else {
+      if (!this.user!.hiddenItemsFound.includes(this.quest!.docId)) {
+        this.classList = 'unfound'
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+<img src="{{src}}" (click)="open()" class="{{classList}}" *ngIf="!gated" />
+
+<dialog #dialog>
+  <div *ngIf="medal">
+    <h1>{{medal.title}}</h1>
+    <p>
+      {{stage?.description}}
+      <br>
+      <span>
+        {{counter}} / {{stage?.count}}
+      </span>
+    </p>
+  </div>
+  <div *ngIf="quest">
+    <h1>{{quest.title}}</h1>
+    <p>
+      {{quest.hint[0]}}
+    </p>
+    <div *ngIf="!classList">
+      <b>QUEST COMPLETE!</b>
+      <br><br>
+    </div>
+
+    <div *ngIf="subquest">
+      <p *ngIf="let hint of subquest.completedHints">
+        <small>✔️ {{hint}}</small>
+        <br>
+      </p>
+      <p *ngIf="subquest.uncompletedHint">
+        <small>☐ {{subquest.uncompletedHint}}</small>
+      </p>
+      <a *ngIf="!classList && subquest.completed" href="/dowsing?{{quest.docId}}">
+        All tasks have been completed! Click here!
+      </a>
+    </div>
+  </div>
+  <br><br>
+  <button mat-button (click)="close()">Close</button>
+</dialog>

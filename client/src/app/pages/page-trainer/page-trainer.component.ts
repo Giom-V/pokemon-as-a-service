@@ -1,0 +1,116 @@
+import { ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
+import { FirebaseService } from 'src/app/service/firebase.service';
+import { Users } from '../../../../../shared/src/server-types';
+
+@Component({
+  selector: 'app-page-trainer',
+  templateUrl: './page-trainer.component.html',
+  styleUrls: ['./page-trainer.component.css']
+})
+export class PageTrainerComponent implements OnInit {
+  @ViewChild('dforbes') dialogForbes?: ElementRef
+  forbes: string[] = []
+  user?: Users.Doc
+  settings?: Record<string, any>
+
+  constructor(
+    private firebase: FirebaseService,
+    private snackbar: MatSnackBar,
+  ) { }
+
+  get battleBoxRecord() {
+    if (!this.user || !this.user.battleBoxRecord) return undefined
+    return `${this.user.battleBoxRecord[1]}-${this.user.battleBoxRecord[2]}` +
+      `-${this.user.battleBoxRecord[3]}`
+  }
+
+  get battleStadiumRecord() {
+    if (!this.user || !this.user.battleStadiumRecord) return undefined
+    return `${this.user.battleStadiumRecord[1]}-${this.user.battleStadiumRecord[2]}` +
+      `-${this.user.battleStadiumRecord[3]}`
+  }
+
+  get battleLevel() {
+    if (!this.user || !this.user.battleStadiumRecord) return undefined
+
+    const winTier = (tier: number) => {
+      return 12 * (Math.pow(tier, 2) - tier + 6)
+    }
+    const w = this.user.battleStadiumRecord[1]
+    if (w < 6) return '1'
+    if (w < 24) return '2'
+    let tier = 0
+    while (true) {
+      if (w < winTier(tier)) {
+        return `${tier + 3}`
+      }
+      tier++
+    }
+  }
+
+  get raidRecord() {
+    if (!this.user || !this.user.raidRecord) return undefined
+    return `${this.user.raidRecord[1]}-${this.user.raidRecord[2]}` +
+      `-${this.user.raidRecord[3]}`
+  }
+
+  get docSize() {
+    return Math.ceil(JSON.stringify(this.user).length / 1024)
+  }
+
+  get docPercent() {
+    return Math.ceil(this.docSize / 1024 * 100)
+  }
+
+  ngOnInit(): void {
+    this.firebase.subscribeUser().subscribe(user => {
+      if (user) {
+        this.user = user
+        this.settings = user.settings
+      }
+    })
+  }
+
+  async closeAccount() {
+    if (confirm('Delete your account? This cannot be reverted.')) {
+      if (confirm('Are you really sure you want to delete your account?')) {
+        try {
+          await this.firebase.exec('npc')
+          window.location.href = 'https://pokemon.com'
+        } catch (e: any) {
+          this.snackbar.open(e.message, '', {
+            duration: 5000,
+          })
+        }
+      }
+    }
+  }
+
+  async getForbes() {
+    this.dialogForbes!.nativeElement.showModal()
+    const data = await this.firebase.dbGet(['test', 'forbes'])
+    const {peeps} = data!
+    this.forbes = peeps.map((p: any) => p.ldap)
+  }
+
+  async updateSetting(key: string) {
+    try {
+      await this.firebase.exec('settings', {
+        [key]: this.settings![key] ?? false
+      })
+      this.snackbar.open('Your setting was updated', '', {
+        duration: 3000,
+      })
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {
+        duration: 5000,
+      })
+    }
+  }
+
+  close() {
+    this.dialogForbes!.nativeElement.close()
+  }
+}
