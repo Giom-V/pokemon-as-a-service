@@ -104,6 +104,10 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
         'data.operations needs to be an arrray')
     }
     for (let [badge, count] of data.operations) {
+      if (typeof count !== 'number') {
+        throw new functions.https.HttpsError('failed-precondition',
+          'Nice try')
+      }
       if (count <= 0) {
         notices.push(`Cannot deposit ${count} ${badge}`)
         continue;
@@ -178,6 +182,10 @@ export const bank_deposit = functions.https.onCall(async (data: BankIOParams, co
         'data.operations needs to be an arrray')
     }
     for (let [badge, count] of data.operations) {
+      if (typeof count !== 'number') {
+        throw new functions.https.HttpsError('failed-precondition',
+          'Nice try')
+      }
       const badge3 = (() => {
         if (isV1Format(badge)) {
           const badge2 = new B2.TeamsBadge(badge)
