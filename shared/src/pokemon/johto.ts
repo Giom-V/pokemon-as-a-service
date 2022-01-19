@@ -1774,7 +1774,7 @@ export const johtoBuilder = {
     "eggBase": "potw-207",
     "eggGroup": "Bug",
     "type2": "Flying",
-    tiers: ['Traditional', 'Tiny Cup', /*, 'Sky Cup' */], levelTo: 'potw-472',
+    tiers: ['Traditional', /*, 'Sky Cup' */], levelTo: 'potw-472',
     shiny: 'WILD',
   }),
   "potw-208": ensurePkmnBuilder({
