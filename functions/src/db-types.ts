@@ -457,12 +457,18 @@ export interface DbTradeRoom {
   timestamp: FirebaseFirestore.FieldValue | FirebaseFirestore.Timestamp
 }
 
+/**
+ * @deprecated
+ */
 export type NotificationType =
   'GTS_COMPLETE' |
   'RAID_RESET' |
   'RAID_COMPLETE' |
   'RAID_EXPIRE'
 
+/**
+ * @deprecated
+ */
 export interface Notification {
   msg: string
   link: string
@@ -470,6 +476,9 @@ export interface Notification {
   cat: NotificationType
 }
 
+/**
+ * @deprecated
+ */
 export type BasicBerryPlot = {
   /**
    * Timestamp when berry was planted.
@@ -477,6 +486,9 @@ export type BasicBerryPlot = {
   [berry in ItemId]?: number
 }
 
+/**
+ * @deprecated
+ */
 export type BerryPlot = BasicBerryPlot & {
   /**
    * Item ID for attached fertilizer, if applicable.

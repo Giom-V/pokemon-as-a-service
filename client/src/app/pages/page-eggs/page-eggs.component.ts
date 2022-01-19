@@ -1,8 +1,9 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
-import { FirebaseService, PotwUserEgg } from 'src/app/service/firebase.service';
+import { FirebaseService } from 'src/app/service/firebase.service';
 import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import * as Sprite from '../../../../../shared/src/sprites'
 import * as Pkmn from '../../../../../shared/src/pokemon'
+import {Users} from '../../../../../shared/src/server-types'
 
 const eggDuration = 60 * 60 * 24 * 7; // 1 week in seconds
 
@@ -36,7 +37,7 @@ export class PageEggsComponent implements OnInit {
     })
   }
 
-  refreshEggs(eggs: PotwUserEgg) {
+  refreshEggs(eggs: Users.Egg[]) {
     this.eggs = eggs.map(egg => {
       const status = (() => {
         if (egg.laid) {

@@ -1,38 +1,15 @@
 import config from './firebase.config'
 import { Injectable } from '@angular/core';
 import { initializeApp } from 'firebase/app';
-import { getFirestore, Firestore, onSnapshot, doc, getDoc } from 'firebase/firestore'
+import { getFirestore, Firestore, onSnapshot, doc, getDoc, DocumentReference } from 'firebase/firestore'
 import {getAuth, Auth, User, signOut, GoogleAuthProvider, signInWithPopup, onAuthStateChanged} from 'firebase/auth'
 import {Subject} from 'rxjs'
 import { DebugService } from '../debug.service';
-import { TPokemon } from '../../../../shared/src/badge-inflate';
 import { getFunctions, Functions, httpsCallable, HttpsCallableResult } from "firebase/functions";
-import { BadgeId } from '../../../../shared/src/pokemon/types';
-import { ItemId } from '../../../../shared/src/type-item';
+import { Users } from '../../../../shared/src/server-types';
 
 interface AuthData {
   user: User | null
-}
-
-export type PotwUserEgg = {
-  hatch?: number
-  laid?: number
-  species: BadgeId // FIXME
-}[]
-
-// TODO: Sync with db-types.ts
-interface PotwUser {
-  eggs: PotwUserEgg
-  items: {[item in ItemId]?: number}
-  hiddenItemsFound: string[]
-  pokemon: TPokemon
-  settings: {
-    pokeindex: boolean
-    union: boolean
-    disableRealtime: boolean
-    disableSyncTeams: boolean
-    theme: 'light' | 'dark' | 'default'
-  }
 }
 
 @Injectable({
@@ -40,8 +17,8 @@ interface PotwUser {
 })
 export class FirebaseService {
   private db?: Firestore
-  private userData?: PotwUser
-  private userSubject: Subject<PotwUser> = new Subject()
+  private userData?: Users.Doc
+  private userSubject: Subject<Users.Doc> = new Subject()
   
   private auth?: Auth
   private user?: User | null
@@ -75,7 +52,7 @@ export class FirebaseService {
 
   async refreshUser() {
     const userDoc = await getDoc(doc(this.db!, 'users', this.user!.uid))
-    const data = userDoc.data() as PotwUser
+    const data = userDoc.data() as Users.Doc
     this.userData = data;
     this.userSubject.next(this.userData)
   }
@@ -95,7 +72,7 @@ export class FirebaseService {
   private initializeFirestore(user: User) {
     const userRef = doc(this.db!, 'users', user.uid)
     const unsubscribe = onSnapshot(userRef, doc => {
-      const data = doc.data() as PotwUser
+      const data = doc.data() as Users.Doc
       if (this.debug.isLocal) {
         console.debug(data)
       }
@@ -129,5 +106,11 @@ export class FirebaseService {
   async exec(rpc: string, data: any = {}): Promise<HttpsCallableResult<any>> {
     const caller = httpsCallable(this.functions!, rpc)
     return await caller(data)
+  }
+
+  async dbGet(path: string[]) {
+    const ref = doc(this.db!, path[0], ...path.slice(1))
+    const document = await getDoc(ref)
+    return document.data()
   }
 }
