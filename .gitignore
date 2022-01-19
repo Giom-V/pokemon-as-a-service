@@ -32,5 +32,3 @@ gents.js
 # Local emulation logs
 firestore-debug.log
 ui-debug.log
-# FIXME
-client/

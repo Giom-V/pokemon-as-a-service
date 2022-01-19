@@ -4,8 +4,8 @@
  * @see [Badges API](https://g3doc.corp.google.com/moma/badges/g3doc/api.md?cl=head)
  */
 
-const Pkmn = require('./functions/lib/shared/pokemon')
-const Sprite = require('./functions/lib/shared/sprites')
+const Pkmn = require('./functions/lib/shared/src/pokemon')
+const Sprite = require('./functions/lib/shared/src/sprites')
 const { exec } = require('child_process')
 
 function postBadgeFor(badgeId) {
@@ -139,11 +139,13 @@ echo "
 // Here is where we run scripts
 (async () => {
   try {
-    await postBadgeFor('potw-550')
-    await postBadgeFor('potw-585')
-    await postBadgeFor('potw-586')
-    await postBadgeFor('potw-592-shiny')
-    await postBadgeFor('potw-593-shiny')
+    await postBadgeFor('potw-414-sandy')
+    await postBadgeFor('potw-414-trash')
+    await postBadgeFor('potw-414-plant')
+    await postBadgeFor('potw-414-plant-shiny')
+    await postBadgeFor('potw-414-sandy-shiny')
+    await postBadgeFor('potw-414-trash-shiny')
+    await postBadgeFor('potw-010-sandy')
 
 
     // const owners = await getRecipients('1977168197345869825')

@@ -1,17 +1,18 @@
 import { SHINY_CHARM } from '../../shared/src/quests';
 import { ItemId } from '../../shared/src/type-item';
 
-export const GROUP_BADGE_ID = 178
+export const GROUP_BADGE_ID = 179
 
 export const MAIL_BADGES = {
   'potw-176': 'Togetic',
   'potw-177': 'Natu',
-  'potw-178': 'Xatu'
+  'potw-178': 'Xatu',
+  'potw-179': 'Mareep',
 }
 
 export const STADIUM_REWARDS: {tm: ItemId, tr: ItemId} = {
-  tm: 'tm-Double Hit',
-  tr: 'tr-Substitute',
+  tm: 'tm-Dark Pulse',
+  tr: 'tr-Leech Seed',
 }
 
 export const adminIds = [

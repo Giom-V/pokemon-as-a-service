@@ -55,7 +55,7 @@ export interface GlobalQuest extends Quest {
  * Of course, an `Achievement` is a simpler form of `Medal` with only
  * a single condition.
  */
-interface Medal {
+export interface Medal {
   /**
    * Single identifying badge ID for reference. For achievements,
    * this should match the sprite.
@@ -602,14 +602,14 @@ export const GLOBAL_QUEST_DATE: () => boolean = (() => {
 })
 
 export const GLOBAL_QUESTS: GlobalQuest[] = [{
-  docId: 'available',
-  // docId: 'unavailable',
-  dbKey: 'shinyJirachi',
-  badge: 'potw-385-shiny',
-  boss: Potw(P.Jirachi, {shiny: true, var: 1}),
-  title: 'Shiny Jirachi Raids',
+  // docId: 'available',
+  docId: 'unavailable',
+  dbKey: 'shinyArceus',
+  badge: 'potw-493-shiny',
+  boss: Potw(P.Arceus, {shiny: true, var: 1}),
+  title: 'Shiny Arceus Raids',
   count: 1_000_000,
-  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Jirachi raids.']
+  hint: ['A global pot of 1,000,000 Poké Balls will unlock a day of Shiny Arceus raids.']
 }]
 
 export const ONEP_ACHIEVEMENTS: Medal[] = [{
@@ -841,6 +841,18 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
     description: 'Collect 25 Burmy, Wormadam, or Mothim',
     count: 25,
     sprite: 'potw-414-female',
+  }]
+}, {
+  badge: 'space-kyurem',
+  title: 'Negative Space Kyurem (Placeholder)',
+  condition: ({currentBadges}) => {
+    return currentBadges.filter(pkmn => [646].includes(new TeamsBadge(pkmn as BadgeId).id))
+      .length
+  },
+  hints: [{
+    description: 'Catch Kyurem',
+    count: 1,
+    sprite: 'potw-414-male',
   }]
 }]
 
