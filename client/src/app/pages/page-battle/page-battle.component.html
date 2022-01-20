@@ -1,0 +1,166 @@
+<collapsible-card id="preliminary" *ngIf="!battleResult">
+  <span title>Battle Stadium</span>
+  <p>
+    The Battle Stadium is a challenging battle location where you compete with opponents
+    in a high-stakes competition for great prizes!
+  </p>
+  <p>
+      When your Pokémon is sent to the box, it will start performing moves as fast as it can to
+      deplete the opponent's hit points. If you let your Pokémon hold an item, it can aid their
+      chances in winning.
+  </p>
+  <p>
+      You can make a challenge in one of many competition tiers. Depending on each tier, the
+      eligible Pokémon may change. At some point we should make this list available.
+  </p>
+  <p>
+    You are currently in <b>{{locationsLabel}}</b>.
+    The weather is <b>{{locationsForecast}}</b>.<br>
+  </p>
+
+  <mat-radio-group [(ngModel)]="selectedTier">
+    <mat-radio-button *ngFor="let tier of tierKeys"
+      (click)="populateLeaderboard(tier)"
+      [value]="tier">
+      {{tier}}
+    </mat-radio-button>
+  </mat-radio-group>
+  <p>
+    For {{selectedTier}}, select {{tiers[selectedTier].rules.slots}} Pokémon.
+
+    <span *ngIf="tiers[selectedTier].rules.mega">
+      <br>Mega evolutions are allowed.
+    </span>
+    <span *ngIf="!tiers[selectedTier].rules.mega">
+      <br>Mega evolutions are not allowed.
+    </span>
+    <span *ngIf="tiers[selectedTier].rules.maxWins">
+      <br>Only for those with up to {{tiers[selectedTier].rules.maxWins}} wins.
+    </span>
+  </p>
+  <pokemon-dialog #pokemon></pokemon-dialog>
+  <button mat-button raised (click)="openItems()">Select Item</button>
+  <dialog-items #items></dialog-items>
+  <li *ngFor="let info of battleInfo">
+    {{info}}
+  </li>
+  <br><br>
+  <mat-slide-toggle [(ngModel)]="isPractice">
+    Practice (No time limit)
+  </mat-slide-toggle>
+  <br>
+  <button mat-button raised (click)="startBattle()">Start Battle</button>
+</collapsible-card>
+
+<collapsible-card id="leaderboard">
+  <span title>{{leaderboardCurr?.label}} Leaderboard</span>
+  <span *ngIf="!leaderboardData">
+    Reading data from server...
+  </span>
+  <table *ngIf="leaderboardCurr">
+    <thead>
+      <tr>
+        <td>Top Pokémon</td>
+        <td>Most Wins Weekly</td>
+        <td>Most Wins Total</td>
+        <td>Best Ratio</td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let _ of leaderboardCurr?.topPokemon; index as i">
+        <td>{{leaderboardCurr?.topPokemon[i]}}</td>
+        <td>
+          {{leaderboardCurr?.topWinsWeekly[i].ldap}}@
+          ({{leaderboardCurr?.topWinsWeekly[i].wins}})
+        </td>
+        <td>
+          {{leaderboardCurr?.topWins[i]?.ldap}}@
+          ({{leaderboardCurr?.topWins[i]?.wins}})
+        </td>
+        <td>
+          {{leaderboardCurr?.topRatio[i].ldap}}@
+          ({{leaderboardCurr?.topRatio[i].roundPct}}%)
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <br>
+  <small>
+    Leaderboard data is updated every week. Top Pokémon based on last week of usage only.
+  </small>
+  <br>
+  <mat-paginator #leaderboardpage [length]="tierLength"
+    [pageSize]="1"
+    hidePageSize="true"
+    aria-label="Select Tier">
+  </mat-paginator>
+</collapsible-card>
+
+<mat-card *ngIf="battleResult">
+  <h1>Match Results</h1>
+  <div id="match-spoiler">
+    <span *ngIf="battleResult?.match.result === 1">
+      You were victorious!
+    </span>
+    <span *ngIf="battleResult?.match.result === 2">
+      You whited out!
+    </span>
+    <span *ngIf="battleResult?.match.result > 2">
+      You and the other trainer ran out of time!
+    </span>
+    <span *ngIf="!battleResult?.record">
+      This was a practice match, so it does not count towards your record.
+    </span>
+  </div>
+  <div id="match-prize"></div>
+    <div *ngIf="battleResult?.prizeLabel">
+      <sprite-item item="{{battleResult?.prize}}"></sprite-item>
+      <br>
+      You received a <strong>{{battleResult?.prizeLabel}}</strong> as a prize.
+    </div>
+    <div *ngIf="battleResult?.prize === RED_ORB">
+      <sprite-item item="redorb"></sprite-item>
+      <br>
+      You received a glowing <strong>Red Orb</strong> as a prize.
+    </div>
+    <div *ngIf="battleResult?.prize === BLUE_ORB">
+      <sprite-item item="blueorb"></sprite-item>
+      <br>
+      You received a glistening <strong>Blue Orb</strong> as a prize.
+    </div>
+  <table>
+    <tr>
+      <td>
+        <div *ngFor="let specie of battleResult?.species; index as i">
+          <hp-bar [hp]="battleResult?.match.playerHps[i]"></hp-bar>
+          <br>
+          <sprite-pokemon badge="{{specie}}"></sprite-pokemon>
+        </div>
+      </td>
+      <td>
+        <div *ngFor="let specie of battleResult?.opponent; index as i">
+          <hp-bar [hp]="battleResult?.match.opponentHps[i]"></hp-bar>
+          <br>
+          <sprite-pokemon badge="{{specie}}"></sprite-pokemon>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <div id="match-log">
+    <span *ngFor="let log of battleResult?.match.msg">
+      {{log}}<br>
+    </span>
+  </div>
+
+  <div id="match-record">
+    {{battleStadiumRecord}}
+  </div>
+
+  <button mat-button raised (click)="reset()">Reset</button>
+</mat-card>
+
+<collapsible-card id="card-record">
+  <span title>My Record</span>
+  {{battleStadiumRecord}}
+</collapsible-card>

@@ -1,0 +1,197 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { FirebaseService } from 'src/app/service/firebase.service';
+import { Users } from '../../../../../shared/src/server-types';
+import {getNextPlotCost, getTotalPlots, isBerryHarvestable} from '../../../../../shared/src/farming'
+import { BerryId, FertilizerId, ItemId } from '../../../../../shared/src/type-item';
+import * as Sprite from '../../../../../shared/src/sprites';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
+import { ElementRef } from '@angular/core';
+import { ITEMS } from '../../../../../shared/src/items-list';
+import { get } from '../../../../../shared/src/pokemon';
+import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
+
+interface Plot {
+  berry?: BerryId
+  fertilizer?: FertilizerId
+  canFertilize: boolean
+  empty: boolean
+  ready: boolean
+}
+
+interface Harvest {
+  label: string
+  yield: string
+  weed?: BadgeId
+  weedLabel?: string
+  pkmn?: PokemonId
+  pkmnLabel?: string
+}
+
+@Component({
+  selector: 'app-page-farm',
+  templateUrl: './page-farm.component.html',
+  styleUrls: ['./page-farm.component.css']
+})
+export class PageFarmComponent implements OnInit {
+  @ViewChild('dialog') dialog?: ElementRef
+  @ViewChild('items') items?: DialogItemsComponent
+  private user?: Users.Doc
+  plots?: Plot[] = []
+  harvestRes?: Harvest
+
+  get berryGrown() {
+    return this.user?.berryGrown?.toLocaleString() || '0'
+  }
+
+  get nextPlotCost() {
+    return getNextPlotCost(this.user?.berryPlots || 0)
+  }
+
+  get plotNum() {
+    return this.user?.berryPlots?.toLocaleString() || '0'
+  }
+
+  constructor(
+    private firebase: FirebaseService,
+    private snackbar: MatSnackBar,
+  ) { }
+
+  ngOnInit(): void {
+    this.firebase.subscribeUser().subscribe(user => {
+      if (user) {
+        this.user = user
+        this.refreshPlots()
+      }
+    })
+  }
+
+  async expand() {
+    try {
+      await this.firebase.exec('berry_plot')
+      this.snackbar.open('More land has been acquired!', '', {
+        duration: 3000,
+      })
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {
+        duration: 5000,
+      })
+    }
+  }
+
+  async plant(index: number) {
+    this.items!.open()
+    this.items!.filter('berries')
+    this.items!.events.subscribe(async e => {
+      if (e === 'CLOSE') {
+        if (this.items!._selection.length) {
+          const berry = this.items!._selection[0].item
+          console.log(`Plant ${berry} in plot ${index}`)
+          try {
+            await this.firebase.exec('berry_plant', {
+              berry,
+              index,
+            })
+            this.snackbar.open('You dropped the seed in the empty hole.', '', {
+              duration: 3000,
+            })
+          } catch (e: any) {
+            this.snackbar.open(e.message, '', {
+              duration: 5000,
+            })
+          } finally {
+            this.items!.reset()
+          }
+        }
+      }
+      this.items!.events.unsubscribe()
+    })
+  }
+
+  async fertilize(index: number) {
+    this.items!.open()
+    this.items!.filter('fertilizer')
+    this.items!.events.subscribe(async e => {
+      if (e === 'CLOSE') {
+        if (this.items!._selection.length) {
+          const fertilizer = this.items!._selection[0].item
+          console.log(`Fertilize ${fertilizer} in plot ${index}`)
+          try {
+            await this.firebase.exec('berry_fertilize', {
+              fertilizer,
+              index,
+            })
+            this.snackbar.open('You sprinkled the fertilizer on your plant.', '', {
+              duration: 3000,
+            })
+          } catch (e: any) {
+            this.snackbar.open(e.message, '', {
+              duration: 5000,
+            })
+          } finally {
+            this.items!.reset()
+          }
+        }
+      }
+      this.items!.events.unsubscribe()
+    })
+  }
+
+  async harvest(index: number) {
+    try {
+      const res = await this.firebase.exec('berry_harvest', {index})
+      this.dialog!.nativeElement.showModal()
+      const {badge, species, berry, berryYield, weed} = res.data
+      this.harvestRes = {
+        label: ITEMS[berry].label,
+        weed: weed,
+        weedLabel: weed ? ITEMS[weed].label : undefined,
+        pkmn: species,
+        pkmnLabel: species ? get(badge)?.species : undefined,
+        yield: berryYield.toLocaleString(),
+      }
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {
+        duration: 5000,
+      })
+    }
+  }
+
+  close() {
+    this.dialog!.nativeElement.close()
+    this.harvestRes = undefined
+  }
+
+  refreshPlots() {
+    const {berryPlots, berryPlanted} = this.user!
+    const plots = getTotalPlots(berryPlots) || 0
+    const array: Plot[] = []
+    for (let i = 0; i < plots; i++) {
+      if (berryPlanted && berryPlanted[i] && JSON.stringify(berryPlanted[i]) !== "{}") {
+        // Parse entry
+        const entries = Object.entries(berryPlanted[i]!)
+        let berry: BerryId
+        let harvest: number = -1;
+        let fertilizer: FertilizerId | undefined = undefined
+        for (const entry of entries) {
+          if (entry[0] === 'fertilizer') {
+            fertilizer = entry[1] as FertilizerId
+          } else {
+            berry = entry[0] as BerryId
+            harvest = entry[1] as number
+          }
+        }
+        array.push({
+          berry: berry!,
+          fertilizer: fertilizer,
+          canFertilize: fertilizer === undefined,
+          empty: false,
+          ready: isBerryHarvestable(berry!, harvest, fertilizer),
+        })
+      } else {
+        array.push({ empty: true, ready: false, canFertilize: false })
+      }
+    }
+    this.plots = array
+  }
+}

@@ -1,0 +1,74 @@
+<collapsible-card>
+  <span title>Berry Farm</span>
+  <p>
+      You can manage a set of plots with which to grow berries.
+      After some time you can harvest them. Sometimes Pokémon will
+      be attracted to the fruit.
+  </p>
+  <p>
+      You have harvested
+      <strong>{{berryGrown}} berries</strong>.
+      <!-- <strong>[[_formatNumber(berryGrown)]] berries</strong>. -->
+  </p>
+</collapsible-card>
+
+<mat-card *ngIf="!plotNum">
+  <p>
+      You currently do not have any plots. You will need to
+      purchase a plot of land first. It will cost <b>50 Poké Balls</b>.
+  </p>
+  <button mat-button raised (click)="expand()">Purchase Plot of Land</button>
+</mat-card>
+
+<collapsible-card *ngIf="plotNum">
+  <span title>Expand Farm</span>
+  <p>
+    Want to grow more berries? You can add six additional plots to your
+    farm. It will cost <b>{{nextPlotCost}} Poké Balls</b>.
+    <!-- farm. It will cost <b>[[_formatNumber(nextPlotCost)]] Pokéballs</b>. -->
+  </p>
+  <button mat-button raised (click)="expand()">Expand Land</button>
+</collapsible-card>
+
+<div class="my-farm">
+  <div class="plot" *ngFor="let plot of plots; index as i;">
+    <button mat-button (click)="plant(i)" *ngIf="plot.empty">
+      Plant Here
+    </button>
+    <button mat-button (click)="harvest(i)" *ngIf="plot.ready">
+      <sprite-item item="{{plot.berry}}"></sprite-item>
+    </button>
+    <div *ngIf="!plot.ready">
+      <sprite-item item="{{plot.berry}}"></sprite-item>
+      <br>
+      <button mat-button (click)="fertilize(i)" *ngIf="plot.canFertilize">
+        Add Fertilizer
+      </button>
+    </div>
+  </div>
+</div>
+
+<dialog #dialog>
+  <h1>You plucked some {{harvestRes?.label}} Berries</h1>
+  <p>
+    You received {{harvestRes?.yield}} {{harvestRes?.label}} berries from the plot.
+  </p>
+  <p *ngIf="harvestRes?.weed">
+    <br><br>
+    There are some weeds growing. You pulled them out and obtained a
+    <strong>{{harvestRes?.weedLabel}}</strong>.
+    <sprite-item item="{{harvestRes?.weed}}"></sprite-item>
+  </p>
+  <p *ngIf="harvestRes?.pkmn">
+    <br><br>
+    A wild {{harvestRes?.pkmnLabel}} was attracted to the berries. After seeing
+    seeing you, it appears to be filled with excitement. It decies to stay
+    with you.
+    <br><br>
+    <sprite-pokemon badge="{{harvestRes?.pkmn}}"></sprite-pokemon>
+  </p>
+
+  <button mat-button (click)="close()">OK</button>
+</dialog>
+
+<dialog-items #items></dialog-items>

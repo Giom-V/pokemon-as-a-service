@@ -1,0 +1,191 @@
+import { AfterViewInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
+import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
+import { FirebaseService } from 'src/app/service/firebase.service';
+import { LocationService } from 'src/app/service/location.service';
+import { Badge } from '../../../../../shared/src/badge3';
+import { BattleTier, BATTLE_TIERS, Tier } from '../../../../../shared/src/battle-tiers';
+import { ITEMS } from '../../../../../shared/src/items-list';
+import { BLUE_ORB, RED_ORB } from '../../../../../shared/src/legendary-quests';
+import { Globe } from '../../../../../shared/src/locations-list';
+import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
+import { Users } from '../../../../../shared/src/server-types';
+import { ItemId } from '../../../../../shared/src/type-item';
+
+interface LeaderboardUser {
+  ldap: string
+  wins: number | string
+}
+
+interface LeaderboardRatio {
+  ldap: string
+  percent: number
+  roundPct?: number
+}
+
+interface TierData {
+  label: string
+  topPokemon: string[]
+  topWins: LeaderboardUser[]
+  topWinsWeekly: LeaderboardUser[]
+  topRatio: LeaderboardRatio[]
+}
+
+interface BattleResult {
+  prize: ItemId | string
+  match: {
+    result: number
+    msg: string[]
+    playerHps: number[]
+    opponentHps: number[]
+  }
+  species: PokemonId[]
+  opponent: PokemonId[]
+  record: number[]
+  prizeLabel?: string
+}
+
+type Leaderboard = Record<Tier, TierData>
+
+@Component({
+  selector: 'app-page-battle',
+  templateUrl: './page-battle.component.html',
+  styleUrls: ['./page-battle.component.css']
+})
+export class PageBattleComponent implements OnInit, AfterViewInit {
+  @ViewChild('items') items?: DialogItemsComponent
+  @ViewChild('pokemon') pokemon?: PokemonDialogComponent
+  @ViewChild('leaderboardpage') paginator?: MatPaginator
+  readonly tiers = BATTLE_TIERS
+  readonly tierKeys: Tier[] = Object.keys(BATTLE_TIERS) as Tier[]
+  readonly tierLength = this.tierKeys.length
+  readonly RED_ORB = RED_ORB
+  readonly BLUE_ORB = BLUE_ORB
+
+  leaderboardData?: Leaderboard
+  leaderboardCurr?: TierData
+  locationsLabel?: string = 'Placeholder'
+  locationsForecast?: string = 'Weather'
+  user?: Users.Doc
+  isPractice: boolean = false
+
+  selectedTier: Tier = 'Traditional'
+
+  battleResult?: BattleResult
+
+  get battleStadiumRecord() {
+    if (!this.user || !this.user.battleStadiumRecord) return undefined
+    return `${this.user.battleStadiumRecord[1]}-${this.user.battleStadiumRecord[2]}` +
+      `-${this.user.battleStadiumRecord[3]}`
+  }
+
+  get battleInfo() {
+    if (!this.pokemon) return ''
+    let out: string[] = []
+    this.pokemon._selection.forEach((p, i) => {
+      let res = new Badge(p.species).toLabel()!
+      if (this.items?._selection[i]) {
+        res += ` holding ${ITEMS[this.items!._selection[i].item].label}`
+      }
+      out.push(res)
+    })
+    return out
+  }
+
+  constructor(
+    private firebase: FirebaseService,
+    private location: LocationService,
+    private snackbar: MatSnackBar
+  ) { }
+
+  ngOnInit(): void {
+    this.firebase.subscribeUser().subscribe(async user => {
+      if (user) {
+        const userLoc = user.location
+        this.locationsLabel = Globe[userLoc].label
+        const forecast = await this.location.getForecast(userLoc)
+        this.locationsForecast = forecast
+        this.user = user
+      }
+    })
+    this.loadLeaderboard()
+  }
+
+  ngAfterViewInit() {
+    this.paginator!.page.subscribe(p => {
+      this.populateLeaderboard(this.tierKeys[p.pageIndex])
+    })
+  }
+
+  async loadLeaderboard() {
+    const res = await fetch('https://us-central1-pokemon-of-the-week.cloudfunctions.net/battle_stadium_leaderboard', {
+      method: 'GET',
+    })
+    const json = await res.json()
+    this.leaderboardData = json.data
+    console.debug('Obtained leaderboard data', json)
+    this.populateLeaderboard('Traditional')
+  }
+
+  populateLeaderboard(tier: Tier) {
+    if (!this.leaderboardData || !this.leaderboardData[tier]) {
+      this.snackbar.open(`Cannot load leaderboard for ${tier}`, '', {
+        duration: 3000,
+      })
+      return
+    }
+
+    this.leaderboardCurr = this.leaderboardData[tier]
+    // Make wins user-friendly
+    while (this.leaderboardCurr.topWinsWeekly.length < 5) {
+      this.leaderboardCurr.topWinsWeekly.push({
+        ldap: '',
+        wins: 0,
+      })
+    }
+    this.leaderboardCurr.topWins = this.leaderboardCurr.topWins
+      .map(x => ({...x, wins: x.wins.toLocaleString()}))
+    // Make ratio user-friendly
+    this.leaderboardCurr.topRatio = this.leaderboardCurr.topRatio
+      .map(x => ({...x, roundPct: Math.floor(x.percent * 10000) / 100}))
+    this.leaderboardCurr.label = tier
+  }
+
+  openItems() {
+    this.items!.open()
+    this.items!.filter('battle')
+  }
+
+  async startBattle() {
+    try {
+      const res = await this.firebase.exec('battle_stadium', {
+        species: this.pokemon!._selection.map(p => p.species),
+        heldItems: this.items!._selection.map(i => i.item),
+        tier: this.selectedTier,
+        practice: this.isPractice,
+      })
+      this.battleResult = res.data
+      if (res.data.prize && ITEMS[res.data.prize]) {
+        this.battleResult!.prizeLabel = ITEMS[res.data.prize].label
+      }
+      this.battleResult!.species = res.data.species
+        .map((x: BadgeId) => Badge.fromLegacy(x).toString())
+      this.battleResult!.opponent = res.data.opponent
+        .map((x: BadgeId) => Badge.fromLegacy(x).toString())
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {
+        duration: 5000,
+      })
+    }
+  }
+
+  reset() {
+    this.battleResult = undefined
+    this.pokemon!.reset()
+    this.items!.reset()
+    this.populateLeaderboard('Traditional')
+  }
+}

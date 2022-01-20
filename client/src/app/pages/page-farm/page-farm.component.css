@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  padding: 10px;
+}
+
+.item {
+  font-size: 10pt;
+}
+
+.item-icon {
+  padding-right: 8px;
+}
+
+#items-items .item-icon, #items-berry .item-icon {
+  cursor: pointer;
+}
+
+.card i {
+  font-size: small;
+}
+
+.my-farm {
+  background-color: brown;
+}
+
+div.plot {
+  width: 96px;
+  height: 96px;
+  display: inline-block;
+  color: #efefef;
+  margin-bottom: 24px;
+  padding-left: 4px;
+  padding-top: 4px;
+  border: solid 1px orange;
+  text-align: center;
+}

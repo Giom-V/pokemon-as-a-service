@@ -1,0 +1,56 @@
+:host {
+  display: block;
+  padding: 10px;
+}
+
+paper-button {
+    background-color: red;
+    color: white;
+    font-size: 10pt;
+}
+
+paper-button[disabled] {
+  background-color: #999;
+}
+
+.badge {
+    margin: 8px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.selected {
+    border: solid 1px #555;
+}
+
+#leaderboard td {
+  min-width: 150px;
+}
+
+#leaderboard thead td {
+  font-weight: bold;
+}
+
+.opposing-side {
+  padding-left: 300px;
+}
+
+#hp-species, #hp-opponent {
+  background-color: green;
+  height: 6px;
+}
+
+#match-spoiler {
+  font-weight: bold;
+}
+
+#match-log {
+  margin-top: 48px;
+  font-size: 10pt;
+  font-family: monospace;
+  background: var(--plane-bg);
+  padding-top: 8px;
+  padding-left: 8px;
+  padding-bottom: 16px;
+  width: 400px;
+}

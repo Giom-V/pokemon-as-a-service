@@ -43,6 +43,12 @@ import { QuestMedalComponent } from './ui/quest-medal/quest-medal.component';
 import { GlobalQuestDonationComponent } from './ui/global-quest-donation/global-quest-donation.component';
 import { PageTrainerComponent } from './pages/page-trainer/page-trainer.component';
 import { MatSelectModule } from '@angular/material/select';
+import { MatRadioModule } from '@angular/material/radio';
+import { PageFarmComponent } from './pages/page-farm/page-farm.component';
+import { DialogItemsComponent } from './dialogs/picker-items/picker-items.component';
+import { PageGamesComponent } from './pages/page-games/page-games.component';
+import { PageBattleComponent } from './pages/page-battle/page-battle.component';
+import { HpBarComponent } from './ui/hp-bar/hp-bar.component';
 
 @NgModule({
   declarations: [
@@ -74,6 +80,11 @@ import { MatSelectModule } from '@angular/material/select';
     QuestMedalComponent,
     GlobalQuestDonationComponent,
     PageTrainerComponent,
+    PageFarmComponent,
+    DialogItemsComponent,
+    PageGamesComponent,
+    PageBattleComponent,
+    HpBarComponent,
   ],
   imports: [
     BrowserModule,
@@ -84,6 +95,7 @@ import { MatSelectModule } from '@angular/material/select';
     MatIconModule,
     MatPaginatorModule,
     MatProgressSpinnerModule,
+    MatRadioModule,
     MatSelectModule,
     MatSidenavModule,
     MatSlideToggleModule,

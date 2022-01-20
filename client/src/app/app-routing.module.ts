@@ -3,9 +3,12 @@ import { RouterModule, Routes } from '@angular/router';
 import { PageAboutComponent } from './pages/page-about/page-about.component';
 import { PageBagComponent } from './pages/page-bag/page-bag.component';
 import { PageBankComponent } from './pages/page-bank/page-bank.component';
+import { PageBattleComponent } from './pages/page-battle/page-battle.component';
 import { PageBazaarComponent } from './pages/page-bazaar/page-bazaar.component';
 import { PageDaycareComponent } from './pages/page-daycare/page-daycare.component';
 import { PageEggsComponent } from './pages/page-eggs/page-eggs.component';
+import { PageFarmComponent } from './pages/page-farm/page-farm.component';
+import { PageGamesComponent } from './pages/page-games/page-games.component';
 import { PageMartComponent } from './pages/page-mart/page-mart.component';
 import { PagePokedexComponent } from './pages/page-pokedex/page-pokedex.component';
 import { PagePokemonComponent } from './pages/page-pokemon/page-pokemon.component';
@@ -28,9 +31,12 @@ const routes: Routes = [
     {path: 'bazaar', component: PageBazaarComponent},
   ]},
   {path: 'multiplayer', children: [
+    {path: 'battle', component: PageBattleComponent},
     {path: 'daycare', component: PageDaycareComponent},
   ]},
   {path: 'base', children: [
+    {path: 'gamecorner', component: PageGamesComponent},
+    {path: 'farm', component: PageFarmComponent},
     {path: 'quests', component: PageQuestsComponent},
   ]},
   {path: 'profile', children: [
