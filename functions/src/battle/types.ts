@@ -409,7 +409,9 @@ export class Log implements ILog {
     return this
   }
   debug(text?: string) {
-    this.msg.push(`[D] ${text}`)
+    if (this.isDebug) {
+      this.msg.push(`[D] ${text}`)
+    }
     return this
   }
   push (log?: ILog) {
