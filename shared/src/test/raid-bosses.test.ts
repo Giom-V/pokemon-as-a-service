@@ -1,11 +1,11 @@
 import test, { ExecutionContext } from 'ava'
-import { Badge } from '../badge2'
+import { TeamsBadge } from '../badge2'
 import { get } from '../pokemon'
 import { BadgeId } from '../pokemon/types'
 import { forecastBoss, regionBoss, standardBosses, terrainBoss, timeBoss } from '../raid-bosses'
 
 function haveNovelMoves(t: ExecutionContext, pkmn: BadgeId) {
-  const badge = new Badge(pkmn)
+  const badge = new TeamsBadge(pkmn)
   const pokemon = get(pkmn)!
   if (badge.variant !== undefined) {
     const variantSize = pokemon.novelMoves?.length

@@ -3,7 +3,7 @@ import * as S from '../sprites'
 import * as fs from 'fs'
 import { ITEMS, ItemId } from '../items-list'
 import { datastore } from '../pokemon'
-import { Badge } from '../badge2'
+import { TeamsBadge } from '../badge2'
 import { BadgeId } from '../pokemon/types'
 
 test('Get item correctly', t => {
@@ -50,7 +50,7 @@ test('Check all items', t => {
 test('Check all Pkmn', t => {
   const pkmn = Object.entries(datastore)
   pkmn.forEach(([key, p]) => {
-    const badge = new Badge(key as BadgeId)
+    const badge = new TeamsBadge(key as BadgeId)
     const sprite = S.pkmn(key as BadgeId)
     badge.shiny = true
     const sprite2 = S.pkmn(badge.toSprite())

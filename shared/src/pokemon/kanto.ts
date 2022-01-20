@@ -346,7 +346,6 @@ export const kantoBuilder = {
     "eggGroup": "Bug",
     tiers: ['Traditional', 'Red Cup', 'Tiny Cup'],
     shiny: 'WILD',
-    syncableForms: ['sandy'], // For compat
   }),
   "potw-011": ensurePkmnBuilder({
     "speed": 30,

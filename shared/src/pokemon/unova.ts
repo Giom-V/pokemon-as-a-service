@@ -2206,6 +2206,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Electro Ball', 'Poison Sting', 'Magnet Rise'],
       ['Mega Drain', 'Camouflage'],
+      ['Signal Beam', 'Swift', 'Charge'],
     ],
   }),
   'potw-596': ensurePkmnBuilder({
@@ -2225,6 +2226,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Electro Ball', 'Cross Poison', 'Magnet Rise'],
       ['Giga Drain', 'Camouflage'],
+      ['Electroweb', 'Swift', 'Charge'],
     ],
   }),
   'potw-597': ensurePkmnBuilder({
@@ -2643,6 +2645,7 @@ export const unovaBuilder = {
     ],
     novelMoves: [[],
       ['Mega Drain', 'Acid Armor'],
+      ['Infestation', 'Acid', 'Dig'],
     ],
   }),
   'potw-617': ensurePkmnBuilder({
@@ -2748,6 +2751,7 @@ export const unovaBuilder = {
     novelMoves: [[],
       ['Superpower', 'Bulk Up'],
       ['Crush Claw', 'Metal Claw', 'Hone Claws'],
+      ['Iron Head', 'Glare'],
     ],
   }),
   'potw-622': ensurePkmnBuilder({

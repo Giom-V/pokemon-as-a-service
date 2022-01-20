@@ -1,5 +1,5 @@
 import test from 'ava'
-import { Pokemon } from '../badge2'
+import { Potw } from '../badge2'
 import * as Pkmn from '../pokemon'
 import * as P from '../type-pokemon'
 import { getValidBadges } from '../valid-badges'
@@ -67,23 +67,23 @@ test('var0 get novel moves', t => {
 })
 
 test('Burmy getter', t => {
-  const burmyMale = Pkmn.get(Pokemon(P.Burmy, {gender: 'male'}))!
+  const burmyMale = Pkmn.get(Potw(P.Burmy, {gender: 'male'}))!
   t.is(burmyMale.levelTo, P.Mothim)
 
-  t.log(Pokemon(P.Burmy, {gender: 'female', form: 'sandy'}))
-  const burmyFemale = Pkmn.get(Pokemon(P.Burmy, {gender: 'female', form: 'sandy'}))!
-  t.is(burmyFemale.levelTo, Pokemon(P.Wormadam_Sandy, {form: 'sandy'}))
+  t.log(Potw(P.Burmy, {gender: 'female', form: 'sandy'}))
+  const burmyFemale = Pkmn.get(Potw(P.Burmy, {gender: 'female', form: 'sandy'}))!
+  t.is(burmyFemale.levelTo, Potw(P.Wormadam_Sandy, {form: 'sandy'}))
 })
 
 test('Combee', t => {
-  const combeeMale = Pkmn.get(Pokemon(P.Combee, {gender: 'male'}))!
+  const combeeMale = Pkmn.get(Potw(P.Combee, {gender: 'male'}))!
   t.falsy(combeeMale.levelTo)
 
-  const combeeFemale = Pkmn.get(Pokemon(P.Combee, {gender: 'female'}))!
+  const combeeFemale = Pkmn.get(Potw(P.Combee, {gender: 'female'}))!
   t.is(combeeFemale.levelTo, 'potw-416')
 
 
-  const combeeFemale1 = Pkmn.get(Pokemon(P.Combee, {gender: 'female', var: 1}))!
+  const combeeFemale1 = Pkmn.get(Potw(P.Combee, {gender: 'female', var: 1}))!
   t.is(combeeFemale1.levelTo, 'potw-416')
 })
 
@@ -107,7 +107,7 @@ test('Dex indicies', t => {
     prev: 'potw-001',
     next: 'potw-003',
   })
-  t.deepEqual(Pkmn.getDexIndicies(Pokemon(P.Ivysaur, {var: 1})), {
+  t.deepEqual(Pkmn.getDexIndicies(Potw(P.Ivysaur, {var: 1})), {
     prev: 'potw-001',
     next: 'potw-003',
   })
@@ -120,7 +120,7 @@ test('Dex evolutions', t => {
   t.deepEqual(Pkmn.getAllPreEvolutions(P.Venusaur),
     [P.Ivysaur]
   )
-  t.deepEqual(Pkmn.getAllPreEvolutions(Pokemon(P.Charmeleon, {var: 2})),
+  t.deepEqual(Pkmn.getAllPreEvolutions(Potw(P.Charmeleon, {var: 2})),
     [P.Charmander]
   )
   t.deepEqual(Pkmn.getAllEvolutions(P.Wurmple),

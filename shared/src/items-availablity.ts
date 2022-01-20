@@ -177,7 +177,7 @@ export function getPokemonLevel(level) {
       return true
     }
     return false
-  }).map(([key]) => Badge.fromLegacy(key).toString() as BadgeId)
+  }).map(([key]) => Badge.fromLegacy(key).toLegacyString() as BadgeId)
 }
 
 function getPokemonMap(level) {
@@ -1128,7 +1128,7 @@ export function getEligiblePokemonForMove(move: MoveId, isTr: boolean): Availabi
   }
 }
 
-export function getVariantForMove(species: BadgeId, move: MoveId) {
+export function getVariantForMove(species: BadgeId | PokemonId, move: MoveId) {
   const badge = species.startsWith('potw-') ? Badge.fromLegacy(species) : new Badge(species)
   const badgeStr = badge.toLegacyString()
   const dbPkmn = Pkmn.get(badgeStr)

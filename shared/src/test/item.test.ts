@@ -421,11 +421,11 @@ test('Combee evo', t => {
 test('getPokemonLevel', t => {
   const twenty = getPokemonLevel(21)
   const combee = Pokemon(P.Combee, {})
-  t.false(twenty.includes(combee), 'Male/Undefined Combee has an evolution')
+  t.false(twenty.includes(new Badge(combee).toLegacyString()), 'Male/Undefined Combee has an evolution')
   const combeeF = Pokemon(P.Combee, {gender: 'female'})
   t.log(combeeF)
   t.log(twenty)
-  t.true(twenty.includes(combeeF), 'Female Combee has no evolutions')
+  t.true(twenty.includes(new Badge(combeeF).toLegacyString()), 'Female Combee has no evolutions')
 })
 
 test('getEligiblePokemonForMove', t => {

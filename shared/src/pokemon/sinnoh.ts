@@ -2816,6 +2816,7 @@ export const sinnohBuilder = {
       'Endure', 'Confide', 'Flash', 
     ],
     novelMoves: [['Dark Pulse', 'Rock Slide', 'Thunderbolt'],
+      ['Blizzard', 'Thunder', 'Fire Blast'],
     ],
   })
 }

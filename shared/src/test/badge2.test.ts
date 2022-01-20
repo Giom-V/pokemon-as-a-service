@@ -1,5 +1,5 @@
 import test from 'ava'
-import { Badge, MATCH_SIMPLE, MATCH_REQS, MATCH_FILTER, Pokemon } from '../badge2'
+import { TeamsBadge, MATCH_SIMPLE, MATCH_REQS, MATCH_FILTER, Potw } from '../badge2'
 import { BadgeId } from '../pokemon/types'
 import * as P from '../type-pokemon'
 
@@ -17,7 +17,7 @@ const expected = {
 test('Deserialize correctly', t => {
   for (const badgeId of Object.keys(expected)) {
     const expectedBadge = expected[badgeId]
-    const badge = new Badge(badgeId as BadgeId)
+    const badge = new TeamsBadge(badgeId as BadgeId)
     t.deepEqual(expectedBadge, badge.toJson())
   }
 })
@@ -25,37 +25,37 @@ test('Deserialize correctly', t => {
 test('Serialize correctly', t => {
   for (const badgeId of Object.keys(expected)) {
     const badge = expected[badgeId]
-    const expectedId = Badge.fromJson(badge).toString() 
+    const expectedId = TeamsBadge.fromJson(badge).toString() 
     t.deepEqual(expectedId, badgeId)
   }
 })
 
 test('Badge.toLabel', t => {
-  t.is(new Badge('potw-001').toLabel(), 'Bulbasaur')
-  t.is(new Badge('potw-001-shiny').toLabel(), 'Bulbasaur (Shiny)')
-  t.is(new Badge('potw-001-female').toLabel(), 'Bulbasaur Female')
-  t.is(new Badge('potw-001-a').toLabel(), 'Bulbasaur A')
-  t.is(new Badge('potw-001-sunny').toLabel(), 'Bulbasaur Sunny')
-  t.is(new Badge('potw-001-var0').toLabel(), 'Bulbasaur⁰')
-  t.is(new Badge('potw-001-cloudy-male-shiny-var1' as BadgeId).toLabel(), 'Bulbasaur¹ Male (Shiny)')
-  t.is(new Badge('potw-001-sunny-male-shiny-var1').toLabel(), 'Bulbasaur Sunny¹ Male (Shiny)')
+  t.is(new TeamsBadge('potw-001').toLabel(), 'Bulbasaur')
+  t.is(new TeamsBadge('potw-001-shiny').toLabel(), 'Bulbasaur (Shiny)')
+  t.is(new TeamsBadge('potw-001-female').toLabel(), 'Bulbasaur Female')
+  t.is(new TeamsBadge('potw-001-a').toLabel(), 'Bulbasaur A')
+  t.is(new TeamsBadge('potw-001-sunny').toLabel(), 'Bulbasaur Sunny')
+  t.is(new TeamsBadge('potw-001-var0').toLabel(), 'Bulbasaur⁰')
+  t.is(new TeamsBadge('potw-001-cloudy-male-shiny-var1' as BadgeId).toLabel(), 'Bulbasaur¹ Male (Shiny)')
+  t.is(new TeamsBadge('potw-001-sunny-male-shiny-var1').toLabel(), 'Bulbasaur Sunny¹ Male (Shiny)')
 })
 
 test('Badge.toSimpleString', t => {
-  t.is(new Badge('potw-001').toSimple(), 'potw-001')
-  t.is(new Badge('potw-012-shiny').toSimple(), 'potw-012')
-  t.is(new Badge('potw-415-female').toSimple(), 'potw-415')
-  t.is(new Badge('potw-201-a').toSimple(), 'potw-201')
+  t.is(new TeamsBadge('potw-001').toSimple(), 'potw-001')
+  t.is(new TeamsBadge('potw-012-shiny').toSimple(), 'potw-012')
+  t.is(new TeamsBadge('potw-415-female').toSimple(), 'potw-415')
+  t.is(new TeamsBadge('potw-201-a').toSimple(), 'potw-201')
 })
 
-test('Badge.match (simple)', t => {
+test('TeamsBadge.match (simple)', t => {
   const expected: [string, string[]][] = [
     ['potw-001', ['potw-001']],
     ['potw-001', ['potw-001-shiny']],
     ['potw-201-a', ['potw-201']],
   ]
   for (const [badge, list] of expected) {
-    const {match} = Badge.match(badge, list, MATCH_SIMPLE)
+    const {match} = TeamsBadge.match(badge, list, MATCH_SIMPLE)
     t.true(match)
   }
 
@@ -63,12 +63,12 @@ test('Badge.match (simple)', t => {
     ['potw-002', ['potw-001']],
   ]
   for (const [badge, list] of unexpected) {
-    const {match} = Badge.match(badge, list, MATCH_SIMPLE)
+    const {match} = TeamsBadge.match(badge, list, MATCH_SIMPLE)
     t.false(match)
   }
 })
 
-test('Badge.match (reqs)', t => {
+test('TeamsBadge.match (reqs)', t => {
   const expected: [string, string[]][] = [
     ['potw-001', ['potw-001']],
     ['potw-001', ['potw-001-shiny']],
@@ -85,7 +85,7 @@ test('Badge.match (reqs)', t => {
     ['potw-413-trash', ['potw-413-trash']],
   ]
   for (const [badge, list] of expected) {
-    const {match} = Badge.match(badge, list, MATCH_REQS)
+    const {match} = TeamsBadge.match(badge, list, MATCH_REQS)
     t.true(match)
   }
 
@@ -99,13 +99,13 @@ test('Badge.match (reqs)', t => {
     ['potw-145-female', ['potw-145-male']],
   ]
   for (const [badge, list] of unexpected) {
-    const {match} = Badge.match(badge, list, MATCH_REQS)
+    const {match} = TeamsBadge.match(badge, list, MATCH_REQS)
     t.log(badge, match)
     t.false(match)
   }
 })
 
-test('Badge.match (index, simple)', t => {
+test('TeamsBadge.match (index, simple)', t => {
   const expected: [number, string, string[]][] = [
     [0, 'potw-001', ['potw-001']],
     [1, 'potw-001', ['potw-002', 'potw-001']],
@@ -115,12 +115,12 @@ test('Badge.match (index, simple)', t => {
   ]
 
   for (const [i, badge, list] of expected) {
-    const {index} = Badge.match(badge, list, MATCH_SIMPLE)
+    const {index} = TeamsBadge.match(badge, list, MATCH_SIMPLE)
     t.is(index, i)
   }
 })
 
-test('Badge.match (index, reqs)', t => {
+test('TeamsBadge.match (index, reqs)', t => {
   const expected: [number, string, string[]][] = [
     [0, 'potw-001', ['potw-001']],
     [1, 'potw-001', ['potw-002', 'potw-001']],
@@ -135,12 +135,12 @@ test('Badge.match (index, reqs)', t => {
   ]
 
   for (const [i, badge, list] of expected) {
-    const {index} = Badge.match(badge, list, MATCH_REQS)
+    const {index} = TeamsBadge.match(badge, list, MATCH_REQS)
     t.is(index, i)
   }
 })
 
-test('Badge.match (count, simple)', t => {
+test('TeamsBadge.match (count, simple)', t => {
   const expected: [number, string, string[]][] = [
     [1, 'potw-001', ['potw-001']],
     [2, 'potw-001', ['potw-001', 'potw-001']],
@@ -150,12 +150,12 @@ test('Badge.match (count, simple)', t => {
   ]
 
   for (const [i, badge, list] of expected) {
-    const {count} = Badge.match(badge, list, MATCH_SIMPLE)
+    const {count} = TeamsBadge.match(badge, list, MATCH_SIMPLE)
     t.is(count, i)
   }
 })
 
-test('Badge.match (count, reqs)', t => {
+test('TeamsBadge.match (count, reqs)', t => {
   const expected: [number, string, string[]][] = [
     [1, 'potw-001', ['potw-001']],
     [2, 'potw-001', ['potw-001', 'potw-001']],
@@ -166,12 +166,12 @@ test('Badge.match (count, reqs)', t => {
   ]
 
   for (const [i, badge, list] of expected) {
-    const {count} = Badge.match(badge, list, MATCH_REQS)
+    const {count} = TeamsBadge.match(badge, list, MATCH_REQS)
     t.is(count, i, `Badge ${badge} does not match expected count of ${i}`)
   }
 })
 
-test('Badge.match (count, filter)', t => {
+test('TeamsBadge.match (count, filter)', t => {
   const expected: [number, string, string[]][] = [
     [1, 'potw-001-male', ['potw-001']],
     [2, 'potw-001-shiny', ['potw-001', 'potw-001']],
@@ -182,19 +182,19 @@ test('Badge.match (count, filter)', t => {
   ]
 
   for (const [i, badge, list] of expected) {
-    const {count} = Badge.match(badge, list, MATCH_FILTER)
+    const {count} = TeamsBadge.match(badge, list, MATCH_FILTER)
     t.is(count, i, `Badge ${badge} does not match expected count of ${i}`)
   }
 })
 
-test('Badge.match (dawnstone)', t => {
+test('TeamsBadge.match (dawnstone)', t => {
   const filter = [
-    Pokemon(P.Snorunt, {gender: 'female'}),
-    Pokemon(P.Kirlia, {gender: 'male'}),
-    Pokemon(P.Kirlia, {gender: 'male', shiny: true}),
+    Potw(P.Snorunt, {gender: 'female'}),
+    Potw(P.Kirlia, {gender: 'male'}),
+    Potw(P.Kirlia, {gender: 'male', shiny: true}),
   ]
-  t.true(Badge.match('potw-281-male', filter, MATCH_FILTER).match)
-  t.true(Badge.match('potw-281-male-shiny', filter, MATCH_FILTER).match)
-  t.false(Badge.match('potw-281-female', filter, MATCH_FILTER).match)
-  t.false(Badge.match('potw-281', filter, MATCH_FILTER).match)
+  t.true(TeamsBadge.match('potw-281-male', filter, MATCH_FILTER).match)
+  t.true(TeamsBadge.match('potw-281-male-shiny', filter, MATCH_FILTER).match)
+  t.false(TeamsBadge.match('potw-281-female', filter, MATCH_FILTER).match)
+  t.false(TeamsBadge.match('potw-281', filter, MATCH_FILTER).match)
 })
