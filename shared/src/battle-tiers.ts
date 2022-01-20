@@ -60,7 +60,7 @@ export interface Rules {
 /**
  * Represents a style of battle in the Battle Stadium.
  */
-interface BattleTier {
+export interface BattleTier {
   /**
    * User-friendly name of the tier.
    */

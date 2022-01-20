@@ -164,7 +164,7 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
     <p>Let's see if you have a match...</p>
     <p>
   `
-  let item
+  let item = undefined
   switch (matchCountMax) {
     case 0:
       html += `Hmm. None of your numbers match.`
@@ -174,33 +174,33 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
       break;
     case 2:
       item = Utils.randomItem(lotteryPrizesMap['2'])
-      html += `${Sprite.img(Sprite.item(item))}<br>` +
+      html += `${Sprite.img(Sprite.item(item!))}<br>` +
         `Congratulations! Two digits matched, so you've won a ` +
-          `<b>${ITEMS[item].label}</b>.`
+          `<b>${ITEMS[item!].label}</b>.`
       break;
     case 3:
       item = Utils.randomItem(lotteryPrizesMap['3'])
-      html += `${Sprite.img(Sprite.item(item))}<br>` +
+      html += `${Sprite.img(Sprite.item(item!))}<br>` +
         `Wow! Three digits matched, so you've won a ` +
-          `<b>${ITEMS[item].label}</b>.`
+          `<b>${ITEMS[item!].label}</b>.`
       break;
     case 4:
       item = Utils.randomItem(lotteryPrizesMap['4'])
-      html += `${Sprite.img(Sprite.item(item))}<br>` +
+      html += `${Sprite.img(Sprite.item(item!))}<br>` +
         `Incredible! Four digits matched, so you've won a ` +
-          `<b>${ITEMS[item].label}</b>.`
+          `<b>${ITEMS[item!].label}</b>.`
       break;
     case 5:
       item = Utils.randomItem(lotteryPrizesMap['5'])
-      html += `${Sprite.img(Sprite.item(item))}<br>` +
+      html += `${Sprite.img(Sprite.item(item!))}<br>` +
         `Amazing! Five digits matched, so you've won a ` +
-          `<b>${ITEMS[item].label}</b>.`
+          `<b>${ITEMS[item!].label}</b>.`
       break;
     case 6:
       item = Utils.randomItem(lotteryPrizesMap['6'])
-      html += `${Sprite.img(Sprite.item(item))}<br>` +
+      html += `${Sprite.img(Sprite.item(item!))}<br>` +
         `Oh my goodness, all six digits matched! You've won the jackpot prize! You've won the ` +
-          `<b>${ITEMS[item].label}</b>!`
+          `<b>${ITEMS[item!].label}</b>!`
       break;
   }
   html += `</p>`
@@ -264,7 +264,8 @@ exports.draw_lotto = functions.https.onCall(async (data, context) => {
     bestTicket,
     iterations,
     ticket,
-    html
+    html,
+    item,
   }
 })
 
