@@ -33,6 +33,7 @@ export class StatsHexagonComponent implements OnChanges, AfterViewInit {
   }  
 
   rebuildHexagon() {
+    if (!this.hexagon) return
     const ctx = this.hexagon!.nativeElement.getContext('2d')
     if (ctx === null) return
     ctx.fillStyle = getComputedStyle(document.body)
