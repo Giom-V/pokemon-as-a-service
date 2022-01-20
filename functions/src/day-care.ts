@@ -13,7 +13,7 @@ import { canBeShiny, generateEgg, mantykeMethod, compatibleEggGroup, daycareItem
 import {babyProduced} from '../../shared/src/breeding-club'
 import { useItem } from '../../shared/src/items-availablity';
 import { Globe } from '../../shared/src/locations-list';
-import { BadgeId } from '../../shared/src/pokemon/types';
+import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { OVALCHARM } from '../../shared/src/quests';
 import { shinyRate } from './game-config';
 import { getAllPokemon } from '../../shared/src/badge-inflate';
@@ -145,7 +145,10 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
     throw new functions.https.HttpsError('not-found',
       'No data was provided')
   }
-  const {species, isPrivate} = data
+  const {isPrivate} = data
+  const species = data.species.map(x =>
+    x.startsWith('potw-') ? Badge.fromLegacy(x) : new Badge(x)
+  )
   let {heldItem} = data
   if (typeof heldItem === 'string') heldItem = [heldItem]
 
@@ -189,7 +192,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
 
     if (species) {
       try {
-        hasPokemonOrThrows(user, species)
+        hasPokemonOrThrows(user, species.map(x => x.toLegacyString()))
       } catch (e) {
         throw new functions.https.HttpsError('not-found', e)
       }
@@ -210,7 +213,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
 
   let {hiddenItemsFound} = user
   if (species) {
-    speciesId = species[0] // Compat
+    speciesId = species[0].toLegacyString()
   }
 
   if (!heldItem) {
@@ -222,9 +225,9 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
   let motherSpeciesId: BadgeId;
   let motherItem: ItemId;
   if (isPrivate) {
-    motherSpeciesId = species[0]
+    motherSpeciesId = species[0].toLegacyString()
     motherItem = heldItem[0]
-    speciesId = species[1]
+    speciesId = species[1].toLegacyString()
     item = heldItem[1]
   } else {
     // Grab the last player's Pokémon to use as the mother (or father if it's a Ditto)

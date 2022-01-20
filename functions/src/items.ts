@@ -3,7 +3,7 @@ import * as admin from 'firebase-admin'
 import { Badge } from '../../shared/src/badge3';
 import * as Sprite from '../../shared/src/sprites';
 import {getVariantForMove, ItemUsageParams, useItem} from '../../shared/src/items-availablity'
-import { BadgeId } from '../../shared/src/pokemon/types';
+import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import * as Pkmn from '../../shared/src/pokemon'
 import { Users } from './db-types';
 import { Globe } from '../../shared/src/locations-list';
@@ -68,16 +68,14 @@ export const genAdventureLog = (docs: ItemEntry[]) => {
 
 interface UseItemRequest {
   item: ItemId,
-  target: BadgeId,
+  target: BadgeId | PokemonId,
   hours: number
 }
 
 export const use_item = functions.https.onCall(async (data: UseItemRequest, context) => {
   const userId = context.auth!.uid
   const {item, target, hours} = data
-  // FIXME: This will only work for legacy strings now
-  // This can be a problem in the future with location/ball IDs
-  const targetBadge = Badge.fromLegacy(target)
+  const targetBadge = target.startsWith('potw-') ? Badge.fromLegacy(target) : new Badge(target);
   console.log(`Use ${item} on ${target} at ${hours} hours`)
 
   if (!item) {
@@ -92,9 +90,9 @@ export const use_item = functions.https.onCall(async (data: UseItemRequest, cont
     const user = doc.data() as Users.Doc
     const {items, location} = user
 
-    if (!hasPokemon(user, [target])) {
+    if (!hasPokemon(user, targetBadge.toLegacyString())) {
       throw new functions.https.HttpsError('failed-precondition',
-        `You do not have ${target}`)
+        `You do not have ${targetBadge.toString()}`)
     }
 
     if (!hasItem(doc.data(), item)) {
@@ -178,35 +176,36 @@ export const use_item = functions.https.onCall(async (data: UseItemRequest, cont
 
 interface MoveTutorRequest {
   tutorId: 3
-  species: BadgeId
+  species: BadgeId | PokemonId
 }
 
 export const move_tutor = functions.https.onCall(async (data: MoveTutorRequest, context) => {
   const {uid} = context.auth!
-  const {tutorId, species} = data
+  const {tutorId} = data
+  const species = data.species.startsWith('potw-') ?
+    Badge.fromLegacy(data.species) : new Badge(data.species)
 
   const {badge, heartscale, novelMoves} = await db.runTransaction(async (t) => {
     const userDoc = await t.get<Users.Doc>(db.collection('users').doc(uid)._raw)
     const user = userDoc.data()
-    if (!hasPokemon(user, species)) {
+    if (!hasPokemon(user, species.toLegacyString())) {
       throw new functions.https.HttpsError('failed-precondition',
-        `User does not have Pokemon ${species}.`)
+        `User does not have Pokemon ${species.toString()}.`)
     }
 
-    const badge = Badge.fromLegacy(species)
-    if (badge.personality.variant !== undefined) {
+    if (species.personality.variant !== undefined) {
       throw new functions.https.HttpsError('failed-precondition',
-        `You cannot teach additional moves to Pokemon ${species}.`)
+        `You cannot teach additional moves to Pokemon ${species.toString()}.`)
     }
 
-    if (Pkmn.get(species)?.novelMoves === undefined) {
+    if (Pkmn.get(species.toLegacyString())?.novelMoves === undefined) {
       throw new functions.https.HttpsError('failed-precondition',
-        `You cannot teach any moves to ${species}.`)
+        `You cannot teach any moves to ${species.toString()}.`)
     }
 
-    if (Pkmn.get(species)!.novelMoves!.length <= tutorId) {
+    if (Pkmn.get(species.toLegacyString())!.novelMoves!.length <= tutorId) {
       throw new functions.https.HttpsError('failed-precondition',
-        `This move tutor is not available for ${species}.`)
+        `This move tutor is not available for ${species.toString()}.`)
     }
 
     if (tutorId !== 3) {
@@ -221,7 +220,7 @@ export const move_tutor = functions.https.onCall(async (data: MoveTutorRequest, 
     }
 
     user.items.heartscale! -= 4 // Deduct
-    removePokemon(user, Badge.fromLegacy(species))
+    removePokemon(user, species)
     badge.personality.variant = tutorId
     addPokemon(user, badge)
 
@@ -235,7 +234,7 @@ export const move_tutor = functions.https.onCall(async (data: MoveTutorRequest, 
     return {
       badge,
       heartscale: user.items.heartscale!,
-      novelMoves: Pkmn.get(species)!.novelMoves![tutorId],
+      novelMoves: Pkmn.get(species.toLegacyString())!.novelMoves![tutorId],
     }
   })
 
@@ -288,13 +287,15 @@ export const move_deleter = functions.https.onCall(async (data: MoveDeleterReque
 })
 
 interface UseTmTrRequest {
-  species: BadgeId
+  species: BadgeId | PokemonId
   item: ItemId
 }
 
 export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, context) => {
   const {uid} = context.auth!
-  const {species, item} = data
+  const {item} = data
+  const species = data.species.startsWith('potw-') ?
+    Badge.fromLegacy(data.species) : new Badge(data.species);
   const itemDb = ITEMS[item]
   if (itemDb === undefined) {
     throw new functions.https.HttpsError('failed-precondition',
@@ -308,21 +309,20 @@ export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, cont
   const {badge, move} = await db.runTransaction(async (t) => {
     const userDoc = await t.get<Users.Doc>(db.collection('users').doc(uid)._raw)
     const user = userDoc.data()
-    if (!hasPokemon(user, species)) {
+    if (!hasPokemon(user, species.toLegacyString())) {
       throw new functions.https.HttpsError('failed-precondition',
-        `User does not have Pokemon ${species}.`)
+        `User does not have Pokemon ${species.toString()}.`)
     }
 
-    const badge = Badge.fromLegacy(species)
     if (badge.personality.variant !== undefined) {
       throw new functions.https.HttpsError('failed-precondition',
-        `You cannot teach additional moves to Pokemon ${species}.`)
+        `You cannot teach additional moves to Pokemon ${species.toString()}.`)
     }
 
-    const dbPkmn = Pkmn.get(species)
+    const dbPkmn = Pkmn.get(species.toLegacyString())
     if (dbPkmn?.novelMoves === undefined) {
       throw new functions.https.HttpsError('failed-precondition',
-        `You cannot teach any moves to ${species}.`)
+        `You cannot teach any moves to ${species.toString()}.`)
     }
 
     if (!hasItem(user, item)) {
@@ -331,13 +331,13 @@ export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, cont
     }
 
     user.items[item]!-- // Deduct
-    removePokemon(user, Badge.fromLegacy(species))
+    removePokemon(user, badge)
 
     const move: MoveId = item.substring(3) as MoveId
-    badge.personality.variant = getVariantForMove(species, move)
+    badge.personality.variant = getVariantForMove(species.toString(), move)
     if (badge.personality.variant === undefined || badge.personality.variant < 1) {
       throw new functions.https.HttpsError('failed-precondition',
-        `You cannot teach this move to ${species}.`)
+        `You cannot teach this move to ${species.toString()}.`)
     }
     addPokemon(user, badge)
 

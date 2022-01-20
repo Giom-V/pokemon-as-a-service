@@ -1,7 +1,7 @@
 import { Log, logDamage,
   Move, Pokemon, Field, statBuff, Prefix, MoveInput
 } from './battle/types'
-import {PokemonDoc, Type} from '../../shared/src/pokemon/types'
+import {PokemonDoc, PokemonId, Type} from '../../shared/src/pokemon/types'
 import {ItemId} from '../../shared/src/type-item'
 import * as Utils from './utils'
 import { typeMatchup } from './battle/matchup'
@@ -29,6 +29,7 @@ import { forEveryUser } from './admin'
 import { StatusMap } from './battle/status'
 import { Rules } from '../../shared/src/battle-tiers'
 import { ITEMS } from '../../shared/src/items-list'
+import { Badge } from '../../shared/src/badge3'
 
 class CriticalHit extends Log {
   crit: boolean
@@ -1098,8 +1099,8 @@ export function renderItemInert(rules: Rules, item?: ItemId) {
 }
 
 async function matchup(
-  players: string[], heldItems: string[],
-  opponents: string[], oppoHeld: string[],
+  players: BadgeId[], heldItems: ItemId[],
+  opponents: BadgeId[], oppoHeld: ItemId[],
   location: Location, rules: Rules,
 ): Promise<ExecuteLog> {
 
@@ -1158,12 +1159,9 @@ interface BattleStadiumDoc {
 }
 
 interface BattleStadiumRequest {
-  species: BadgeId[]
+  species: (BadgeId | PokemonId)[]
   heldItems: ItemId[]
   tier: Tier
-  // species: string[]
-  // heldItems: string[]
-  // tier: string
   practice: boolean
 }
 
@@ -1174,7 +1172,9 @@ const battleStadiumOptions = {
 exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(async (data: BattleStadiumRequest, context) => {
   const userId = context.auth!.uid;
   const {heldItems, tier, practice} = data
-  let {species} = data
+  const species = data.species.map(x =>
+    x.startsWith('potw-') ? Badge.fromLegacy(x) : new Badge(x)
+  )
 
   if (!BATTLE_TIERS[tier]) {
     throw new functions.https.HttpsError('failed-precondition',
@@ -1213,14 +1213,14 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
       // Check you have valid Pokémon
       for (const pkmn of species) {
         // const simple = new TeamsBadge(pkmn).toSimple()
-        const simple = Badgex.Badge.toSimpleString(pkmn) as BadgeId
+        const simple = pkmn.toSimple()
         if (!BATTLE_TIERS[tier].eligible.includes(simple)) {
           throw new functions.https.HttpsError('failed-precondition',
             `${pkmn} is not allowed to compete (Tier ${tier})`)
         }
       }
       try {
-        hasPokemonOrThrows(userData, species)
+        hasPokemonOrThrows(userData, species.map(s => s.toLegacyString()))
       } catch (e) {
         throw new functions.https.HttpsError('not-found', e)
       }
@@ -1254,12 +1254,12 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
   // Check you have valid Pokémon
   for (const pkmn of species) {
     // const simple = new TeamsBadge(pkmn).toSimple()
-    const simple = Badgex.Badge.toSimpleString(pkmn)
+    const simple = pkmn.toSimple()
     if (!BATTLE_TIERS[tier].eligible.includes(simple)) {
       throw new functions.https.HttpsError('failed-precondition',
         `${pkmn} is not allowed to compete (Tier ${tier})`)
     }
-    if (!hasPokemon(user, pkmn)) {
+    if (!hasPokemon(user, pkmn.toLegacyString())) {
       throw new functions.https.HttpsError('not-found', `You do not have that Pokémon ${pkmn}`)
     }
   }
@@ -1280,7 +1280,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
           'Practice battles now require you to select both your Pokémon and ' +
           'your opponent from your collection.')
       }
-      const opponent = [...species.slice(SLICE)]
+      const opponent = [...species.slice(SLICE).map(x => x.toLegacyString())]
       const oppoHeldItems = [...heldItems.slice(SLICE)]
       return {opponent, oppoHeldItems}
     } else {
@@ -1311,9 +1311,6 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
     }
   })()
 
-  // Slice species
-  species = species.slice(0, SLICE)
-
   console.log('Matchup', species, 'v', opponent)
   const locationDoc = await (async () => {
     if (!location) {
@@ -1323,16 +1320,21 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
     return forecast
   })()
 
+    // Slice species
+  const inBattleSpecies = species.slice(0, SLICE)
+    .map(x => x.toLegacyString())
+  const opponentSpecies = opponent.slice(0, SLICE)
+  console.error(`await matchup(`, inBattleSpecies, species, opponentSpecies)
   const match = await matchup(
-    species.slice(0, SLICE), heldItems,
-    opponent.slice(0, SLICE), oppoHeldItems,
+    inBattleSpecies, heldItems,
+    opponentSpecies, oppoHeldItems,
     locationDoc, BATTLE_TIERS[tier].rules,
   )
   console.log('Match result', match.msg)
   if (practice) {
     return {
       match,
-      species,
+      species: inBattleSpecies,
       heldItems,
       opponent,
       oppoHeldItems,
@@ -1357,7 +1359,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
   const battleEntry: BattleStadiumDoc = {
     userId,
     timestamp: FieldValue.serverTimestamp(),
-    species,
+    species: inBattleSpecies,
     opponent,
     tier,
     heldItems,
@@ -1467,7 +1469,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
   })()
   return {
     match,
-    species,
+    species: species.map(x => x.toLegacyString()),
     heldItems,
     opponent,
     oppoHeldItems,
