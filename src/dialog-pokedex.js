@@ -278,7 +278,7 @@ class DialogPokedex extends PolymerElement {
     const badgeSet = new Set(currentBadges)
     this.set('caughtForms', [])
     badgeSet.forEach(setId => {
-      const {match} = Badge.match(badge.toString(), [setId], MATCH_REQS)
+      const {match} = TeamsBadge.match(badge.toString(), [setId], MATCH_REQS)
       if (match) {
         this.push('caughtForms', setId)
       }

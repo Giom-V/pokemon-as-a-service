@@ -260,11 +260,11 @@ class MyBag extends PolymerElement {
       const handleDialog = (item) => {
         this.$['pokemon'].openDialog()
         this.$['pokemon'].useFilter(ItemAvailability[item].filter)
-        this.$['pokemon'].onConfirm = async (target) => {
+        this.$['pokemon'].onConfirm = async (_, [target]) => {
           try {
             const res = await firebase.functions().httpsCallable('use_item')({
               item,
-              target: target[0],
+              target,
               hours: new Date().getHours(),
             })
     
@@ -390,9 +390,9 @@ class MyBag extends PolymerElement {
     const availability = getEligiblePokemonForMove(move, false /* doesn't matter */)
     this.$.pokemon.useFilter(availability.filter)
     this.$.pokemon.openDialog()
-    this.$.pokemon.onConfirm = ([selection]) => {
-      const pkmn = get(selection)
-      const variant = getVariantForMove(selection, move)
+    this.$.pokemon.onConfirm = ([legacy], [selection]) => {
+      const pkmn = get(legacy)
+      const variant = getVariantForMove(legacy, move)
       const novelMoves = pkmn.novelMoves[variant]
       console.log(variant, novelMoves)
 

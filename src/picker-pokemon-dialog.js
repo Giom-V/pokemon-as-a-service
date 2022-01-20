@@ -184,7 +184,7 @@ class PokemonPickerDialog extends PolymerElement {
       this.customClick2(sprite.dataset.key2)
     }
 
-    const selection = sprite.dataset.key
+    const selection = sprite.dataset.key2
     const index = this._selectedSprite.indexOf(sprite)
     if (this.multiple) {
       if (index > -1) {
@@ -243,7 +243,10 @@ class PokemonPickerDialog extends PolymerElement {
 
   confirm() {
     if (this.onConfirm) {
-      this.onConfirm(this._selected)
+      this.onConfirm(
+        this._selected.map(x => new B3.Badge(x).toLegacyString()),
+        this._selected
+      )
     }
     this.$['collection-dialog'].close()
   }
