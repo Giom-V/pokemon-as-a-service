@@ -2,34 +2,34 @@
   <mat-drawer #drawer class="example-sidenav" mode="side" opened="true">
     <h1>Menu</h1>
     <nav>
-      <a href="/pokemon/collection">Pokémon</a><br>
-      <a href="/pokemon/eggs">Eggs</a><br>
-      <!-- <a href="/pokemon/tms">Teach TMs</a><br> -->
-      <a href="/pokemon/bank">Bank</a><br>
-      <a href="/pokemon/release">Release</a><br>
-      <a href="/pokemon/pokedex">Pokédex</a><br>
-      <!-- <a href="/pokemon/encounters">Encounters</a><br> -->
+      <a routerLink="/pokemon/collection" routerLinkActive="activebutton">Pokémon</a><br>
+      <a routerLink="/pokemon/eggs" routerLinkActive="activebutton">Eggs</a><br>
+      <!-- <a routerLink="/pokemon/tms">Teach TMs</a><br> -->
+      <a routerLink="/pokemon/bank" routerLinkActive="activebutton">Bank</a><br>
+      <a routerLink="/pokemon/release" routerLinkActive="activebutton">Release</a><br>
+      <a routerLink="/pokemon/pokedex" routerLinkActive="activebutton">Pokédex</a><br>
+      <!-- <a routerLink="/pokemon/encounters">Encounters</a><br> -->
 
-      <a href="/items/bag">Bag</a><br>
-      <a href="/items/mart">Mart</a><br>
-      <a href="/items/bazaar">Bazaar</a><br>
-      <!-- <a href="/items/tutors">Move Tutors</a><br> -->
-      <!-- <a href="/items/deleter">Move Deleter</a><br> -->
-      <!-- <a href="/items/craft">Crafing</a><br> -->
+      <a routerLink="/items/bag" routerLinkActive="activebutton">Bag</a><br>
+      <a routerLink="/items/mart" routerLinkActive="activebutton">Mart</a><br>
+      <a routerLink="/items/bazaar" routerLinkActive="activebutton">Bazaar</a><br>
+      <!-- <a routerLink="/items/tutors">Move Tutors</a><br> -->
+      <!-- <a routerLink="/items/deleter">Move Deleter</a><br> -->
+      <!-- <a routerLink="/items/craft">Crafing</a><br> -->
 
-      <a href="/multiplayer/daycare">Day Care</a><br>
-      <a href="/multiplayer/gts">GTS</a><br>
-      <a href="/multiplayer/trade">Private Trading</a><br>
-      <a href="/multiplayer/battle">Battle Stadium</a><br>
-      <a href="/multiplayer/raids">Raids</a><br>
-      <!-- <a href="/multiplayer/underground">Underground</a><br> -->
+      <a routerLink="/multiplayer/daycare" routerLinkActive="activebutton">Day Care</a><br>
+      <a routerLink="/multiplayer/gts" routerLinkActive="activebutton">GTS</a><br>
+      <a routerLink="/multiplayer/trade" routerLinkActive="activebutton">Private Trading</a><br>
+      <a routerLink="/multiplayer/battle" routerLinkActive="activebutton">Battle Stadium</a><br>
+      <a routerLink="/multiplayer/raids" routerLinkActive="activebutton">Raids</a><br>
+      <!-- <a routerLink="/multiplayer/underground">Underground</a><br> -->
 
-      <a href="/base/gamecorner">Game Corner</a><br>
-      <a href="/base/farm">Berry Farm</a><br>
-      <a href="/base/quests">Quests</a><br>
+      <a routerLink="/base/gamecorner" routerLinkActive="activebutton">Game Corner</a><br>
+      <a routerLink="/base/farm" routerLinkActive="activebutton">Berry Farm</a><br>
+      <a routerLink="/base/quests" routerLinkActive="activebutton">Quests</a><br>
 
-      <a href="/profile/trainer">Trainer Card</a><br>
-      <a href="/help/">About</a><br>
+      <a routerLink="/profile/trainer" routerLinkActive="activebutton">Trainer Card</a><br>
+      <a routerLink="/help/" routerLinkActive="activebutton">About</a><br>
     </nav>
   </mat-drawer>
 
@@ -63,5 +63,8 @@
   </dialog>
   <dialog #movedialog>
     <dialog-movedex #dmove></dialog-movedex>
+  </dialog>
+  <dialog #itemdialog>
+    <dialog-items #ditem></dialog-items>
   </dialog>
 </mat-drawer-container>

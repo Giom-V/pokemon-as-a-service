@@ -15,3 +15,7 @@
 mat-drawer-container, mat-drawer {
   height: 100vh;
 }
+
+a.activebutton {
+  font-weight: bold;
+}
