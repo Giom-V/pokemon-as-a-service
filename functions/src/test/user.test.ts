@@ -109,4 +109,10 @@ test('Add/Remove Pokemon', t => {
   const bulbasaur = new Badge(Pokemon(P.Bulbasaur))
   removePokemon(user, bulbasaur)
   t.deepEqual(user.currentBadges, [])
+
+  // Verify getting to zero removes map entry
+  removePokemon(user, venusaur)
+  t.deepEqual(user.pokemon, {
+    '2#Yf_4': 1,
+  }, 'Venusaur entry should be removed.')
 })

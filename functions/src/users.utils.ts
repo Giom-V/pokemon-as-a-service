@@ -122,6 +122,9 @@ export const removePokemon = (user: Users.Doc, pkmn: Badge, count: number = 1) =
   const badge = pkmn.toString()
   if (badge in user.pokemon && user.pokemon[badge]! >= count) {
     user.pokemon[badge]! -= count
+    if (user.pokemon[badge]! === 0) {
+      delete user.pokemon[badge]
+    }
   } else if (user.currentBadges!.includes(pkmn.toLegacyString())) {
     const legacy = pkmn.toLegacyString()
     const howMany = user.currentBadges!.filter(x => x === legacy).length
