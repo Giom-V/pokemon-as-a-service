@@ -11,6 +11,8 @@ interface SelectionInternal {
   index: number
 }
 
+type Event = 'CLOSE'
+
 @Component({
   selector: 'pokemon-dialog',
   templateUrl: './pokemon-dialog.component.html',
@@ -35,6 +37,7 @@ export class PokemonDialogComponent implements OnInit {
   hoverMoves: string = ''
   _selection: SelectionInternal[] = []
   readonly selection: Subject<PokemonId[]> = new Subject()
+  readonly events: Subject<Event> = new Subject()
 
   constructor(
     private firebase: FirebaseService,
@@ -71,6 +74,7 @@ export class PokemonDialogComponent implements OnInit {
 
   close() {
     this.dialog!.nativeElement.close()
+    this.events.next('CLOSE')
   }
 
   hover(id: string) {

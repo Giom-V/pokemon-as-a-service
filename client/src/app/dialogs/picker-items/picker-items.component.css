@@ -1,0 +1,46 @@
+:host {
+  display: block;
+  padding: 10px;
+}
+
+.selected {
+  outline: solid 1px #555;
+  background-color: rgba(0, 0, 0, 0.5)
+}
+
+sprite-item:hover {
+  background-color: rgba(0, 0, 0, 0.1)
+}
+
+sprite-item:active {
+  background-color: rgba(0, 0, 0, 0.25)
+}
+
+paper-toggle-button {
+  display: inline-block;
+  --paper-toggle-button-label-color: var(--paper-toggle-color);
+}
+
+input {
+  background: var(--input-bg);
+  color: var(--app-text-color);
+}
+
+paper-dialog {
+  width: 420px;
+}
+
+paper-tabs {
+  background: var(--plane-bg);
+  height: 36px;
+}
+
+paper-tab {
+  --paper-tab-ink: #09f;
+  font-size: x-small;
+}
+
+#bag-list {
+  overflow-y: auto;
+  height: 300px;
+}

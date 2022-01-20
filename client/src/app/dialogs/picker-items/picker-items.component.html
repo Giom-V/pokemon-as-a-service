@@ -1,0 +1,33 @@
+<dialog #dialog>
+  <h1>My Bag</h1>
+  <input type="search" placeholder="Filter"
+    [(ngModel)]="search" (input)="filter(search)" />
+  <br>
+  <button mat-button *ngFor="let cat of bagCategories" (click)="filter(cat.key)">
+    {{cat.label}}
+  </button>
+  <br>
+  <sprite-item *ngFor="let item of filterBag; index as i" item="{{item}}"
+    (mouseover)="hover(item)" (click)="click(item, i)">
+  </sprite-item>
+  <br><br>
+  <div *ngIf="hoverTxt">
+    <sprite-item item="{{hoverTxt?.item}}"></sprite-item>
+    <strong>{{hoverTxt?.label}}</strong>
+    x{{hoverTxt?.count}}
+    <br>
+    <small>{{hoverTxt?.description}}</small> 
+  </div>
+  <br><br>
+  <div *ngIf="_selection.length">
+    <span (click)="reset()">×</span>
+    <span>{{selectedLabel}}</span>
+  </div>
+  <br><br>
+  <button mat-button (click)="close()" *ngIf="!_selection.length">
+    Close
+  </button>
+  <button mat-button (click)="close()" *ngIf="_selection.length">
+    OK
+  </button>
+</dialog>
