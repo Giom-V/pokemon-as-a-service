@@ -28,6 +28,7 @@ ignore/
 .DS_Store
 *.tmp
 gents.js
+client/src/assets/images
 
 # Local emulation logs
 firestore-debug.log

@@ -27,7 +27,11 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              {
+                "glob": "**/*",
+                "input": "src/assets/images",
+                "output": "/images"
+              }
             ],
             "styles": [
               "src/custom-theme.scss",
@@ -40,8 +44,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kb",
-                  "maximumError": "1mb"
+                  "maximumWarning": "2000kb",
+                  "maximumError": "4000kb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -95,7 +99,11 @@
             "karmaConfig": "karma.conf.js",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              {
+                "glob": "**/*",
+                "input": "src/assets/images",
+                "output": "/images"
+              }
             ],
             "styles": [
               "src/styles.css"

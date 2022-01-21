@@ -7,3 +7,4 @@ node gents.js ./shared/src
 cd shared
 yarn build
 cd ..
+cp -r images client/src/assets/
