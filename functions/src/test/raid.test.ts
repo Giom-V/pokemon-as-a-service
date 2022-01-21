@@ -268,6 +268,6 @@ test('Precondition', async t => {
   const user = emptyUser()
 
   await t.throwsAsync(async () => {
-    await raidSelectPreconditionCheck(raid, user, 'nobody-else', 'potw-001')
+    await raidSelectPreconditionCheck(raid, user, 'nobody-else', '1#Yf_4')
   })
 })

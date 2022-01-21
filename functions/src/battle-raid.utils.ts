@@ -12,7 +12,7 @@ import { BATTLE_TIERS } from "../../shared/src/battle-tiers"
 import { standardBosses } from "../../shared/src/raid-bosses"
 import { getLocation } from "./location"
 import { toRequirements } from "./users"
-import { BadgeId } from "../../shared/src/pokemon/types"
+import { BadgeId, PokemonId } from "../../shared/src/pokemon/types"
 import { getAllEvolutions } from "../../shared/src/pokemon"
 import { getAllPokemon } from "../../shared/src/badge-inflate"
 
@@ -612,7 +612,7 @@ export const getPityCount = (user: Users.Doc) => {
  * @param raid The raid the user is trying to join
  * @param user The user who is trying to join the raid
  */
-export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc, userId: string, species: BadgeId | 'null' | 'first', item?: ItemId) {
+export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc, userId: string, species: PokemonId | 'null' | 'first', item?: ItemId) {
   const raidPrice = raidBattleSettings[raid.rating].cost
 
   const conditionalBosses = {}
@@ -681,12 +681,12 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
       return filterBadges[0]
     } else {
       // User selected a real Pokémon, do checks
-      if (!hasPokemon(user, species)) {
+      if (!hasPokemon(user, new Badge(species).toLegacyString())) {
         throw new Error(`You do not have that Pokémon ${species}`)
       }
 
       if (raid.rating === 7 &&
-          !BATTLE_TIERS['Tiny Cup'].eligible.includes(Badge.fromLegacy(species).toSimple())) {
+          !BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(species).toSimple())) {
         throw new Error(`You cannot use ${species}. It is not smol.`)
       }
 

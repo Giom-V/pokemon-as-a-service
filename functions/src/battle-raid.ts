@@ -3,7 +3,7 @@ import * as admin from 'firebase-admin'
 import spacetime from 'spacetime'
 
 import { randomItem } from './utils'
-import {BadgeId, PokemonDoc} from '../../shared/src/pokemon/types'
+import {BadgeId, PokemonDoc, PokemonId} from '../../shared/src/pokemon/types'
 import * as Pkmn from '../../shared/src/pokemon'
 import {Badge} from '../../shared/src/badge3'
 import { DbRaid, Notification, Users } from './db-types';
@@ -417,7 +417,11 @@ async function closeRaid(raidId) {
 
 exports.raid_select = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
-  const {item, raidId, species} = data
+  const {item, raidId} = data
+  const dataSpecies: BadgeId | PokemonId = data.species
+  const species = dataSpecies.startsWith('potw-') ?
+    Badge.fromLegacy(dataSpecies) : new Badge(dataSpecies)
+
   let {ready} = data
   if (ready === undefined) {
     ready = true
@@ -433,7 +437,8 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
 
       // Pass precondition check or throw
       try {
-        const res = await raidSelectPreconditionCheck(raid, user, userId, species, item)
+        const pkmnIds = species.toString()
+        const res = await raidSelectPreconditionCheck(raid, user, userId, pkmnIds, item)
         if (res.state === 'LEAVE') {
           // Leave room
           delete raid.players![userId]
@@ -486,14 +491,15 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
           }
 
           // Join the room!
+          const speciesToJoin = new Badge(res.speciesToJoin).toLegacyString()
           if (item) {
             raid.players![userId] = {
-              species: res.speciesToJoin!,
+              species: speciesToJoin!,
               item, ready, ldap: user.ldap,
             }
           } else {
             raid.players![userId] = {
-              species: res.speciesToJoin!,
+              species: speciesToJoin!,
               ready, ldap: user.ldap,
             }
           }
