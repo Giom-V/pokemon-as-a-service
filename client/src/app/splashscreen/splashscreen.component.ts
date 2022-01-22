@@ -43,15 +43,14 @@ export class SplashscreenComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
     this.firebase.subscribeAuth().subscribe(res => {
-      if (!res.user) {
-        this.needLogin = true
-      } else {
+      this.needLogin = res.user === undefined
+      if (res.user) {
         setTimeout(() => {
           this.opacitySplash = '0'
           setTimeout(() => {
             this.showSplash = 'none'
           }, 500)
-        }, 20/*00*/)
+        }, 500)
       }
     })
   }
