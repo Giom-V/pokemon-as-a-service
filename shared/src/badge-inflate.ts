@@ -17,15 +17,15 @@ export interface User {
  * @param pkmn Map of Pokemon and their counts
  * @returns An array of your Pokemon badges, rolled out.
  */
-export function inflate(pkmn?: TPokemon): BadgeId[] | undefined {
+ export function inflate(pkmn?: TPokemon): PokemonId[] | undefined {
   if (!pkmn) return undefined
-  const inflatedPkmn: BadgeId[] = []
+  const inflatedPkmn: PokemonId[] = []
   for (const [badgeId, count] of Object.entries(pkmn)) {
     // If we let this go to its full value of `count`
     // the memory could be exceeded and result in a crash.
     // '25' works in the stress test.
     for (let i = 0; i < Math.min(count, 25); i++) {
-      inflatedPkmn.push(badgeId as BadgeId)  
+      inflatedPkmn.push(badgeId as PokemonId)  
     }
   }
   return inflatedPkmn
