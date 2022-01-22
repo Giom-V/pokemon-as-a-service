@@ -11,24 +11,24 @@ import { BadgeId, pokemonForms, PokemonId } from '../../shared/src/pokemon/types
 import * as P from '../../shared/src/type-pokemon'
 import { addPokemon, hasItem, hasPokemon } from './users.utils';
 import * as A from './adventure-log'
-import * as Badge3 from '../../shared/src/badge3'
+import {Badge} from '../../shared/src/badge3'
 
 const db = admin.firestore()
 const FieldValue = admin.firestore.FieldValue;
 
 interface GtsQueryEntry {
   id?: string
-  lookingForId: string
-  speciesId: string
-  heldItem?: string
-  lookingForItem?: string
+  lookingForId: PokemonId
+  speciesId: PokemonId
+  heldItem?: ItemId
+  lookingForItem?: ItemId
   user: string
 }
 
 export interface GtsEntry {
   speciesId: PokemonId,
   heldItem?: ItemId,
-  lookingForId: BadgeId,
+  lookingForId: PokemonId,
   lookingForItem?: ItemId,
   timestampInitiated: FirebaseFirestore.Timestamp | FirebaseFirestore.FieldValue | number,
   timestampCompleted?: FirebaseFirestore.Timestamp | FirebaseFirestore.FieldValue | number,
@@ -128,6 +128,10 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
 
   for (let i = 0; i < entries.length; i++) {
     const data = entries[i]! as GtsQueryEntry
+    const speciesId = data.speciesId.startsWith('potw-') ?
+      Badge.fromLegacy(data.speciesId) : new Badge(data.speciesId)
+    const lookingForId = data.speciesId.startsWith('potw-') ?
+      Badge.fromLegacy(data.speciesId) : new Badge(data.speciesId)
     const badgeString = new TeamsBadge(data.speciesId).toSimple()
     try {
       const noteworthy = (() => {
@@ -143,14 +147,23 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
         }
         return false
       })()
-      const speciesBadge = new Badge3.Badge(data.speciesId)
       queryEntries.push({
         id: data.id,
-        species: speciesBadge.toLabel(),
-        speciesId: data.speciesId,
-        legacySpeciesId: speciesBadge.toLegacyString(),
-        lookingFor: new TeamsBadge(data.lookingForId).toLabel(),
-        lookingForId: data.lookingForId,
+        /**
+         * Pokemon label
+         * @deprecated
+         */
+        species: speciesId.toLabel(),
+        speciesId: speciesId.toString(),
+        /**
+         * @deprecated
+         */
+        legacySpeciesId: speciesId.toLegacyString(),
+        /**
+         * @deprecated
+         */
+        lookingFor: lookingForId.toLabel(),
+        lookingForId: lookingForId.toString(),
         heldItem: data.heldItem,
         lookingForItem: data.lookingForItem,
         noteworthy,
@@ -242,31 +255,36 @@ exports.gts_history = functions.https.onCall(async (data, context) => {
 })
 
 interface GtsUploadParams {
-  speciesId: PokemonId
+  speciesId: BadgeId | PokemonId
   heldItem: ItemId
-  lookingForId: BadgeId
+  lookingForId: BadgeId | PokemonId
   lookingForItem: ItemId
 }
 
 exports.gts_upload = functions.https.onCall(async (data: GtsUploadParams, context) => {
   const userId = context.auth!.uid
-  const {speciesId, heldItem, lookingForId, lookingForItem} = data
+  const {heldItem, lookingForItem} = data
+  const speciesId: Badge = data.speciesId.startsWith('potw-') ?
+    Badge.fromLegacy(data.speciesId) : new Badge(data.speciesId)
+  const lookingForId: Badge = data.lookingForId.startsWith('potw-') ?
+    Badge.fromLegacy(data.lookingForId) : new Badge(data.lookingForId)
   if (!speciesId) {
     throw new functions.https.HttpsError('invalid-argument', `Pokémon requires a speciesId`)
   }
 
-  const speciesBadge = new Badge3.Badge(speciesId)
-  const legacySpeciesId = speciesBadge.toLegacyString()
+  const legacySpeciesId = speciesId.toLegacyString()
   if (!Pkmn.get(legacySpeciesId)) {
-    throw new functions.https.HttpsError('invalid-argument', `Pokémon ${speciesId} does not exist`)
+    throw new functions.https.HttpsError('invalid-argument',
+      `Pokémon ${speciesId} does not exist`)
   }
 
-  if (!Pkmn.get(lookingForId)) {
+  if (!Pkmn.get(lookingForId.toLegacyString())) {
     console.error('Looking for error')
-    throw new functions.https.HttpsError('invalid-argument', `Pokémon ${lookingForId} does not exist`)
+    throw new functions.https.HttpsError('invalid-argument',
+      `Pokémon ${lookingForId} does not exist`)
   }
 
-  if (!pokemonForms.includes(new TeamsBadge(lookingForId).form) && new TeamsBadge(lookingForId).form) {
+  if (speciesId.personality.form && !pokemonForms.includes(speciesId.personality.form)) {
     throw new functions.https.HttpsError('invalid-argument', `Seeking Pokémon ${lookingForId} cannot exist`)
   }
 
@@ -321,8 +339,8 @@ exports.gts_upload = functions.https.onCall(async (data: GtsUploadParams, contex
   // Create listing
   const gtsEntry: GtsEntry = {
     user: userId,
-    speciesId: speciesBadge.toString(),
-    lookingForId: new TeamsBadge(lookingForId).toString(),
+    speciesId: speciesId.toString(),
+    lookingForId: lookingForId.toString(),
     completed: false,
     stale: false,
     timestampInitiated: FieldValue.serverTimestamp(),
@@ -686,7 +704,7 @@ exports.gts_virtual_cron = functions.pubsub.schedule('0 0 */1 * *').onRun(async 
     lookingForId: P.Haunter,
   }]
   const trade = randomItem(potentialTrades)
-  addPokemon(user, Badge3.Badge.fromLegacy(trade.speciesId))
+  addPokemon(user, Badge.fromLegacy(trade.speciesId))
   await db.collection('users').doc('npc-joey').update({ pokemon: user.pokemon })
   const gtsEntry: GtsEntry = {
     ...trade,

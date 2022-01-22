@@ -196,7 +196,7 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
     const gtsEntry: GtsEntry = {
       completed: true,
       speciesId: Badge.fromLegacy(room.host.offerSpecies!).toString(),
-      lookingForId: room.player!.offerSpecies!,
+      lookingForId: Badge.fromLegacy(room.player!.offerSpecies!).toString(),
       timestampInitiated: room.timestamp,
       private: true,
       stale: false,
