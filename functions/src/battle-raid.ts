@@ -418,9 +418,20 @@ async function closeRaid(raidId) {
 exports.raid_select = functions.https.onCall(async (data, context) => {
   const userId = context.auth!.uid
   const {item, raidId} = data
-  const dataSpecies: BadgeId | PokemonId = data.species
-  const species = dataSpecies.startsWith('potw-') ?
-    Badge.fromLegacy(dataSpecies) : new Badge(dataSpecies)
+  const dataSpecies: BadgeId | PokemonId | 'null' | 'first' = data.species
+
+  console.log('1', data.species)
+
+  const species: PokemonId | 'null' | 'first' = (() => {
+    if (dataSpecies === 'null' || dataSpecies === 'first') {
+      return dataSpecies
+    }
+    return dataSpecies.startsWith('potw-') ?
+      Badge.fromLegacy(dataSpecies).toString() :
+      new Badge(dataSpecies).toString()
+  })()
+
+  console.log('2', data.species, species)
 
   let {ready} = data
   if (ready === undefined) {
@@ -437,8 +448,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
 
       // Pass precondition check or throw
       try {
-        const pkmnIds = species.toString()
-        const res = await raidSelectPreconditionCheck(raid, user, userId, pkmnIds, item)
+        const res = await raidSelectPreconditionCheck(raid, user, userId, species, item)
         if (res.state === 'LEAVE') {
           // Leave room
           delete raid.players![userId]
@@ -491,6 +501,8 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
           }
 
           // Join the room!
+          console.log('5', species)
+
           const speciesToJoin = new Badge(res.speciesToJoin).toLegacyString()
           if (item) {
             raid.players![userId] = {
@@ -530,7 +542,7 @@ exports.raid_select = functions.https.onCall(async (data, context) => {
     })
   } catch (e) {
     throw new functions.https.HttpsError('deadline-exceeded',
-      `Too many people are doing this right now. Please give it a second: ${e}`)
+      `Please try again in a few seconds: ${e}`)
   }
   return 'OK'
 })

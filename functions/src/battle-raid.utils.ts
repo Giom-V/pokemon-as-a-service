@@ -567,8 +567,8 @@ export const raidBattleSettings: RaidBattleSetting[] = [
   },
 ]
 
-export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: string) => {
-  const sprite = Badge.fromLegacy(pkmn).toSprite()
+export const violatesSpeciesClause = (raid: DbRaid, userId: string, pkmn: PokemonId) => {
+  const sprite = new Badge(pkmn).toSprite()
   const players = raid.players
   if (!players) return false
   for (const [uid, player] of Object.entries(players)) {
@@ -613,6 +613,8 @@ export const getPityCount = (user: Users.Doc) => {
  * @param user The user who is trying to join the raid
  */
 export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc, userId: string, species: PokemonId | 'null' | 'first', item?: ItemId) {
+  console.log('3', species)
+  
   const raidPrice = raidBattleSettings[raid.rating].cost
 
   const conditionalBosses = {}
@@ -667,7 +669,9 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
     }
   }
 
-  const speciesToJoin = (() => {
+  console.log('3.1', species)
+
+  const speciesToJoin: PokemonId = (() => {
     if (species === 'first') {
       let filterBadges = getAllPokemon(user)
       if (raid.rating === 7) {
@@ -678,21 +682,25 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
         throw new Error('You have no smol Pokémon.')
       }
       // Join raid quickly
-      return filterBadges[0]
+      return Badge.fromLegacy(filterBadges[0]).toString()
     } else {
+      console.log('3.2.0', species)
       // User selected a real Pokémon, do checks
       if (!hasPokemon(user, new Badge(species).toLegacyString())) {
         throw new Error(`You do not have that Pokémon ${species}`)
       }
+      console.log('3.2.0.1', species)
 
       if (raid.rating === 7 &&
           !BATTLE_TIERS['Tiny Cup'].eligible.includes(new Badge(species).toSimple())) {
         throw new Error(`You cannot use ${species}. It is not smol.`)
       }
+      console.log('3.2.0.2', species)
 
       if (violatesSpeciesClause(raid, userId, species)) {
         throw new Error(`You cannot select species ${species} for this raid (Species Clause)`)
       }
+      console.log('3.2.1', species)
       return species
     }
   })()
@@ -704,5 +712,6 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
     }
   }
 
+  console.log('4', species)
   return {state: 'JOIN', raidPrice, speciesToJoin}
 }

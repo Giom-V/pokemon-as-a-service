@@ -8,11 +8,12 @@ admin.initializeApp({
 });
 
 import test from 'ava'
+import { Pokemon, Badge } from '../../../shared/src/badge3';
 import {violatesSpeciesClause, violatesRoomSize, raidSelectPreconditionCheck, CREATED} from '../battle-raid.utils'
 import { DbRaid, Users } from '../db-types'
 
 // Placeholders,
-const boss = 'potw-001'
+const boss = 'potw-130'
 const host = 'placeholder'
 const location = 'US-MTV'
 const locationLabel = 'Mountain View'
@@ -62,7 +63,7 @@ const emptyUser = () => {
 
 test('Species Clause - Novel Pkmn', t => {
   const raid = emptyRaid()
-  t.false(violatesSpeciesClause(raid, 'user123', 'potw-001'))
+  t.false(violatesSpeciesClause(raid, 'user123', Badge.fromLegacy('potw-001').toString()))
 })
 
 test('Species Clause - Shiny Pkmn', t => {
@@ -74,7 +75,8 @@ test('Species Clause - Shiny Pkmn', t => {
       species: 'potw-001',
     }
   }
-  t.false(violatesSpeciesClause(raid, 'user456', 'potw-001-shiny'))
+  const shinyBulb = Pokemon(1, {shiny: true})
+  t.false(violatesSpeciesClause(raid, 'user456', shinyBulb))
 })
 
 test('Species Clause - Replace Pkmn', t => {
@@ -86,7 +88,8 @@ test('Species Clause - Replace Pkmn', t => {
       species: 'potw-001',
     }
   }
-  t.false(violatesSpeciesClause(raid, 'user123', 'potw-001-var1'))
+  const bulb1 = Pokemon(1, {variant: 1})
+  t.false(violatesSpeciesClause(raid, 'user123', bulb1))
 })
 
 test('Species Clause - Same Pkmn', t => {
@@ -98,7 +101,7 @@ test('Species Clause - Same Pkmn', t => {
       species: 'potw-001',
     }
   }
-  t.true(violatesSpeciesClause(raid, 'user456', 'potw-001'))
+  t.true(violatesSpeciesClause(raid, 'user456', Badge.fromLegacy('potw-001').toString()))
 })
 
 test('Species Clause - Variant Pkmn', t => {
@@ -110,7 +113,8 @@ test('Species Clause - Variant Pkmn', t => {
       species: 'potw-001',
     }
   }
-  t.true(violatesSpeciesClause(raid, 'user456', 'potw-001-var1'))
+  const bulb1 = Pokemon(1, {variant: 1})
+  t.true(violatesSpeciesClause(raid, 'user456', bulb1))
 })
 
 test('Room Size - First Player', t => {
@@ -251,7 +255,7 @@ test('Precondition', async t => {
     toMillis: () => 1
   }
   const raid: DbRaid = {
-    boss: 'potw-001',
+    boss: 'potw-151',
     host: 'nobody',
     isPublic: false,
     location: 'US-MTV',
@@ -268,6 +272,7 @@ test('Precondition', async t => {
   const user = emptyUser()
 
   await t.throwsAsync(async () => {
-    await raidSelectPreconditionCheck(raid, user, 'nobody-else', '1#Yf_4')
+    await raidSelectPreconditionCheck(raid, user, 'nobody-else',
+      Badge.fromLegacy('potw-001').toString())
   })
 })
