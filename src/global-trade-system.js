@@ -576,8 +576,8 @@ class GlobalTradeSystem extends PolymerElement {
 
     this.set('pokemonList',  this._createPokemonList(this.currentBadges));
     this.gtsData = querySnapshot.map(gtsEntry => {
-      const lfMatches = Badge.match(gtsEntry.lookingForId, this.currentBadges, MATCH_GTS).count
-      const seekMatches = Badge.match(gtsEntry.legacySpeciesId, this.currentBadges, MATCH_GTS).count
+      const lfMatches = TeamsBadge.match(gtsEntry.lookingForId, this.currentBadges, MATCH_GTS).count
+      const seekMatches = TeamsBadge.match(gtsEntry.legacySpeciesId, this.currentBadges, MATCH_GTS).count
       let classList = ''
       if (seekMatches === 0) {
         classList += 'newPkmn '
