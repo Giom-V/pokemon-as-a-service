@@ -1,0 +1,138 @@
+<collapsible-card>
+  <span title>Welcome to the Global Trade System</span>
+
+  <p>
+    The <b>Global Trade System</b> allows you to trade your Pokémon with
+    trainers all around the world. Each trainer can list several of their
+    Pokémon in the GTS at a time. They can then specify which Pokémon that
+    they would like in return. If two trainers find a match, your Pokémon are
+    traded!
+  </p>
+</collapsible-card>
+
+<collapsible-card *ngIf="myListings.length > 0">
+  <span title>My Open Trades</span>
+  <div *ngFor="let listing of myListings">
+    {{listing}}
+  </div>
+</collapsible-card>
+
+<collapsible-card *ngIf="myListings.length < 4">
+  <span title>Create Trade</span>
+  <pokemon-dialog #pokemon></pokemon-dialog>
+  <button mat-button (click)="openItems()">
+    Include item
+  </button>
+  <br>
+  Optionally include an item in your trade.
+  Some items cause Pokémon to evolve!
+  <br>
+  <dialog-items #items></dialog-items>
+
+  <br>
+  Select the Pokémon you want in return.<br>
+
+  <pokemon-datalist filter="base" [(ngModel)]="search.id" name="_" ngDefaultControl></pokemon-datalist>
+  <input placeholder="Optional form" type="search" list="formlist"
+    name="_" ngDefaultControl
+    [(ngModel)]="search.form" />
+  <input placeholder="Optional variant" type="search" list="varlist"
+    name="_" ngDefaultControl
+    [(ngModel)]="search.variant" />
+  <input placeholder="Optional gender" type="search" list="genderlist"
+    name="_" ngDefaultControl
+    [(ngModel)]="search.gender" />
+  <mat-slide-toggle [(ngModel)]="search.shiny" name="_" ngDefaultControl>
+    Shiny
+  </mat-slide-toggle>
+
+  <datalist id="formlist">
+    <option *ngFor="let item of availablePokemonFormList" value="{{item}}">
+      {{item}}
+    </option>
+  </datalist>
+
+  <datalist id="varlist">
+    <option value="">Any</option>
+    <option value="0">var0</option>
+    <option value="1">var1</option>
+    <option value="2">var2</option>
+    <option value="3">var3</option>
+  </datalist>
+
+  <datalist id="genderlist">
+    <option value="">Any</option>
+    <option value="female">Female</option>
+    <option value="male">Male</option>
+  </datalist>
+  <br>
+
+  Optionally request an item in return
+  <items-datalist [(ngModel)]="search.item" name="_" ngDefaultControl></items-datalist>
+
+  <br>
+
+  <button mat-button raised *ngIf="search.id !== undefined" (click)="postListing()">
+    Post Listing
+  </button>
+</collapsible-card>
+
+<mat-card *ngIf="publicListings.length === 0">
+  <button mat-button raised (click)="loadListings()">
+    Load GTS
+  </button>
+</mat-card>
+
+<mat-card *ngIf="publicListings.length > 0">
+  <h1>Filter</h1>
+  <input type="search" placeholder="Trades offering..."
+    [(ngModel)]="filter.offers" (input)="refilter()" />
+  <input type="search" placeholder="Trades seeking..."
+    [(ngModel)]="filter.seeking" (input)="refilter()" />
+  <input type="search" placeholder="Trade strings Regex"
+    [(ngModel)]="filter.regex" (input)="refilter()" />
+  <br>
+  <mat-slide-toggle [(ngModel)]="filter.seekingYouHave" (change)="refilter()">
+    Seeking Pkmn you have
+  </mat-slide-toggle>
+  <mat-slide-toggle [(ngModel)]="filter.seekingDuplicates" (change)="refilter()">
+    Seeking Pkmn you have many of
+  </mat-slide-toggle>
+  <mat-slide-toggle [(ngModel)]="filter.offeringNoHave" (change)="refilter()">
+    Offering Pkmn you don't have
+  </mat-slide-toggle>
+  <mat-slide-toggle [(ngModel)]="filter.holdingItem" (change)="refilter()">
+    Holding an item
+  </mat-slide-toggle>
+  <mat-slide-toggle [(ngModel)]="filter.tradeEvo" (change)="refilter()">
+    Evolves via trade
+  </mat-slide-toggle>
+  <br>
+  <strong>{{count}}</strong> results found
+  <br>
+  <button mat-button (click)="loadListings()">
+    R
+  </button>
+</mat-card>
+
+<mat-grid-list cols="4">
+  <mat-grid-tile *ngFor="let listing of filterListings">
+    <mat-card>
+      <sprite-pokemon badge="{{listing.speciesId}}"></sprite-pokemon>
+      <br>
+      Offering <strong>{{listing.species}}</strong>
+      <br>
+      Seeking <strong>{{listing.lookingFor}}</strong>
+      <br>
+      <p *ngIf="listing.heldItem">
+        Holding <strong>{{listing.heldItemLabel}}</strong>
+      </p>
+      <p *ngIf="listing.lookingForItem">
+        Seeking a <strong>{{listing.lookingForItemLabel}}</strong> from you.
+      </p>
+      <button mat-button raised (click)="inquireListing(listing)">
+        Trade
+      </button>
+    </mat-card>
+  </mat-grid-tile>
+</mat-grid-list>

@@ -4,7 +4,8 @@
 
 <dialog #dialog>
   <h3>My Boxes</h3>
-  <input type="search" placeholder="Filter" /> {{count}}
+  <input type="search" placeholder="Filter" [(ngModel)]="filter" (input)="refilter()" />
+  {{count}}
   <br><br>
   <table>
     <tr>

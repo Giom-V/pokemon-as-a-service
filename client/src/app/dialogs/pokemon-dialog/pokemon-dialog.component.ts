@@ -2,7 +2,8 @@ import { ElementRef } from '@angular/core';
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import * as Pkmn from '../../../../../shared/src/pokemon';
-import { Badge } from '../../../../../shared/src/badge3';
+import * as Sprite from '../../../../../shared/src/sprites';
+import { Badge, MATCH_GTS } from '../../../../../shared/src/badge3';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { Subject } from 'rxjs';
 
@@ -23,7 +24,6 @@ export class PokemonDialogComponent implements OnInit {
   @ViewChild('dialog') dialog?: ElementRef
   entries: [PokemonId, number][] = []
   filterPageBadges: [PokemonId, number][] = []
-  _count = -1
   /* Hover */
   hoverName: string = ''
   hoverImg: string = ''
@@ -35,6 +35,7 @@ export class PokemonDialogComponent implements OnInit {
   hoverSpDefense: string = '0'
   hoverSpeed: string = '0'
   hoverMoves: string = ''
+  filter?: string
   _selection: SelectionInternal[] = []
   readonly selection: Subject<PokemonId[]> = new Subject()
   readonly events: Subject<Event> = new Subject()
@@ -44,7 +45,11 @@ export class PokemonDialogComponent implements OnInit {
   ) {}
 
   get count() {
-    return this._count.toLocaleString()
+    if (this.filterPageBadges.length === 0) return 0
+    return Object.values(this.filterPageBadges)
+      .map(([_, n]) => n)
+      .reduce((p, c) => p + c)
+      .toLocaleString()
   }
 
   array(count: number) {
@@ -60,10 +65,8 @@ export class PokemonDialogComponent implements OnInit {
       if (user) {
         this.entries = Object.entries(user.pokemon!) as [PokemonId, number][]
         this.filterPageBadges = this.entries
-        this._count = Object.values(user.pokemon!).reduce((p, c) => p + c)
       } else {
         this.entries = []
-        this._count = 0
       }
     })
   }
@@ -81,7 +84,7 @@ export class PokemonDialogComponent implements OnInit {
     const badge = new Badge(id)
     const pokemon = Pkmn.get(badge.toLegacyString())!
     this.hoverName = badge.toLabel()!
-    this.hoverImg = badge.toSprite()
+    this.hoverImg = Sprite.pkmn(badge.toSprite())
     this.hoverType = `${pokemon.type1}${pokemon.type2 ? ` / ${pokemon.type2}` : ``}`
     this.hoverHp = pokemon.hp.toString()
     this.hoverAttack = pokemon.attack.toString()
@@ -108,6 +111,8 @@ export class PokemonDialogComponent implements OnInit {
   reset() {
     this._selection = []
     this.selection.next([])
+    this.filter = ''
+    this.filterPageBadges = this.entries
   }
 
   isSelected(species: PokemonId, index: number) {
@@ -132,5 +137,23 @@ export class PokemonDialogComponent implements OnInit {
       return 'selected'
     }
     return ''
+  }
+
+  match(id: PokemonId) {
+    this.filter = ''
+    this.filterPageBadges = this.entries.filter(([p, _]) => {
+      const matcher = Badge.match(id, [p], MATCH_GTS)
+      return matcher.match
+    })
+  }
+
+  refilter() {
+    this.filterPageBadges = this.entries.filter(([p, _]) => {
+      const label = new Badge(p).toLabel()
+      if (!label.toLowerCase().includes(this.filter.toLowerCase())) {
+        return false
+      }
+      return true
+    })
   }
 }

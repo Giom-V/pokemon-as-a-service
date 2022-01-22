@@ -18,6 +18,7 @@ import { SpritePokemonComponent } from './ui/sprite-pokemon/sprite-pokemon.compo
 import {MatTabsModule} from '@angular/material/tabs'
 import {MatSlideToggleModule} from '@angular/material/slide-toggle'
 import {MatPaginatorModule} from '@angular/material/paginator'
+import {MatGridListModule} from '@angular/material/grid-list'
 import {PokedexDialog } from './dialogs/pokedex/pokedex.component';
 import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
@@ -49,6 +50,9 @@ import { DialogItemsComponent } from './dialogs/picker-items/picker-items.compon
 import { PageGamesComponent } from './pages/page-games/page-games.component';
 import { PageBattleComponent } from './pages/page-battle/page-battle.component';
 import { HpBarComponent } from './ui/hp-bar/hp-bar.component';
+import { PageGtsComponent } from './pages/page-gts/page-gts.component';
+import { PokemonDatalistComponent } from './ui/pokemon-datalist/pokemon-datalist.component';
+import { ItemsDatalistComponent } from './ui/items-datalist/items-datalist.component';
 
 @NgModule({
   declarations: [
@@ -85,6 +89,9 @@ import { HpBarComponent } from './ui/hp-bar/hp-bar.component';
     PageGamesComponent,
     PageBattleComponent,
     HpBarComponent,
+    PageGtsComponent,
+    PokemonDatalistComponent,
+    ItemsDatalistComponent,
   ],
   imports: [
     BrowserModule,
@@ -92,6 +99,7 @@ import { HpBarComponent } from './ui/hp-bar/hp-bar.component';
     BrowserAnimationsModule,
     FormsModule,
     MatCardModule,
+    MatGridListModule,
     MatIconModule,
     MatPaginatorModule,
     MatProgressSpinnerModule,
