@@ -1,0 +1,69 @@
+<collapsible-card *ngIf="!roomId">
+  <p>
+    Like with the GTS, you can trade items and Pokémon. Pokémon may even
+    evolve!
+  </p>
+  <button mat-button raised (click)="create()">
+    Create Room
+  </button>
+</collapsible-card>
+
+<collapsible-card *ngIf="roomId">
+  <p>
+    Share this URL with someone else to open up a private room for trading.
+    You can only add one player to this room. When your trading is complete
+    you can close this room.
+  </p>
+  <a href="/multiplayer/trade?{{roomId}}">Share</a>
+  <p>
+    Like with the GTS, you can trade items and Pokémon. Pokémon may even
+    evolve!
+  </p>
+  <button mat-button raised (click)="close()">
+    Close Room
+  </button>
+</collapsible-card>
+
+<mat-card *ngIf="roomId">
+  <h2>My Offer</h2>
+  <pokemon-dialog #pokemon></pokemon-dialog>
+  <dialog-items #items></dialog-items>
+  <button mat-button (click)="openItems()">
+    Include item
+  </button>
+  <div *ngIf="yourOffer">
+    <sprite-pokemon badge="{{yourOffer?.species}}" *ngIf="yourOffer.species"></sprite-pokemon>
+    <br>
+    <small>{{yourOffer?.speciesLabel}}</small>
+  </div>
+  <div *ngIf="yourOffer?.item">
+    <sprite-item item="{{yourOffer?.item}}"></sprite-item>
+    <br>
+    <small>{{yourOffer?.itemLabel}}</small>
+  </div>
+  <span *ngIf="yourOffer?.confirmed">
+    ✓ Confirmed
+  </span>
+
+  <br>
+  <button mat-button raised (click)="confirm()">
+    Confirm
+  </button>
+</mat-card>
+
+<mat-card *ngIf="roomId">
+  <h2>Player Offer</h2>
+  <div *ngIf="otherOffer">
+    <sprite-pokemon badge="{{otherOffer?.species}}" *ngIf="otherOffer.species"></sprite-pokemon>
+    <br>
+    <small>{{otherOffer?.speciesLabel}}</small>
+  </div>
+  <div *ngIf="otherOffer?.item">
+    <sprite-item item="{{otherOffer?.item}}"></sprite-item>
+    <br>
+    <small>{{otherOffer?.itemLabel}}</small>
+  </div>
+  <span *ngIf="otherOffer?.confirmed">
+    ✓ Confirmed
+  </span>
+</mat-card>

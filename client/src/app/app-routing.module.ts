@@ -15,6 +15,7 @@ import { PagePokedexComponent } from './pages/page-pokedex/page-pokedex.componen
 import { PagePokemonComponent } from './pages/page-pokemon/page-pokemon.component';
 import { PageQuestsComponent } from './pages/page-quests/page-quests.component';
 import { PageReleaseComponent } from './pages/page-release/page-release.component';
+import { PageTradeComponent } from './pages/page-trade/page-trade.component';
 import { PageTrainerComponent } from './pages/page-trainer/page-trainer.component';
 
 const routes: Routes = [
@@ -35,6 +36,7 @@ const routes: Routes = [
     {path: 'battle', component: PageBattleComponent},
     {path: 'daycare', component: PageDaycareComponent},
     {path: 'gts', component: PageGtsComponent},
+    {path: 'trade', component: PageTradeComponent},
   ]},
   {path: 'base', children: [
     {path: 'gamecorner', component: PageGamesComponent},

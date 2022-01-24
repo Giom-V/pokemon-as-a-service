@@ -1,0 +1,185 @@
+import { AfterViewInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
+import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
+import { FirebaseService } from 'src/app/service/firebase.service';
+import { Badge } from '../../../../../shared/src/badge3';
+import { ITEMS } from '../../../../../shared/src/items-list';
+import { PokemonId } from '../../../../../shared/src/pokemon/types';
+import { ItemId } from '../../../../../shared/src/type-item';
+
+interface TradeOffer {
+  species?: PokemonId
+  item?: ItemId
+  speciesLabel?: string
+  itemLabel?: string
+  ldap?: string
+  confirmed?: boolean
+  role?: Role
+}
+
+type Role = 'host' | 'player' | 'INVALID'
+
+@Component({
+  selector: 'app-page-trade',
+  templateUrl: './page-trade.component.html',
+  styleUrls: ['./page-trade.component.css']
+})
+export class PageTradeComponent implements OnInit, AfterViewInit {
+  @ViewChild('pokemon') pokemon: PokemonDialogComponent
+  @ViewChild('items') items: DialogItemsComponent
+  roomId?: string
+  yourOffer?: TradeOffer = {}
+  otherOffer?: TradeOffer = {}
+
+  constructor(
+    private firebase: FirebaseService,
+    private snackbar: MatSnackBar,
+  ) { }
+
+  ngOnInit(): void {
+    if (window.location.search) {
+      this.roomId = window.location.search.substring(
+        1, window.location.search.length - 1
+      )
+      this.hostOrJoin(this.roomId)
+    }
+  }
+
+  ngAfterViewInit(): void {
+    this.pokemon.events.subscribe(event => {
+      if (event === 'CLOSE') {
+        this.updateOffer()
+      }
+    })
+    this.items.events.subscribe(event => {
+      if (event === 'CLOSE') {
+        this.updateOffer()
+      }
+    })
+  }
+
+  async updateOffer() {
+    try {
+      await this.firebase.exec('trade_offer', {
+        species: this.pokemon._selection[0].species,
+        item: this.items._selection[0]?.item,
+        roomId: this.roomId,
+      })
+    } catch (e: any) {
+      console.error(e)
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
+  }
+
+  async create() {
+    try {
+      const res = await this.firebase.exec('trade_room_create')
+      const {roomId} = res.data
+      this.roomId = roomId
+      window.location.search = roomId
+      console.log(res.data)
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
+  }
+
+  async close() {
+    if (!this.roomId) {
+      this.snackbar.open('Error: No Room ID', '', {duration: 5000})
+      return
+    }
+    try {
+      await this.firebase.exec('trade_close', {roomId: this.roomId})
+      this.roomId = undefined
+      this.snackbar.open('Room is now closed', '', {duration: 5000})
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
+  }
+
+  openItems() {
+    this.items!.open()
+  }
+
+  async confirm() {
+    if (!this.roomId) {
+      this.snackbar.open('Error: No Room ID', '', {duration: 5000})
+      return
+    }
+    try {
+      await this.firebase.exec('trade_confirm', {
+        roomId: this.roomId,
+        confirmed: true,
+      })
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
+  }
+
+  hostOrJoin(roomId) {
+    // Either you're the host or you can join (or you cannot join)
+    this.firebase.dbListen(['trades', roomId], doc => {
+      if (!doc.exists) {
+        this.snackbar.open('This trade room does not exist', '', {duration: 5000})
+        return
+      }
+      const data = doc.data()
+      if (!data.active) {
+        this.snackbar.open('This trade room has been closed', '', {duration: 5000})
+        return
+      }
+      // Get a 'role'
+      const uid = this.firebase.getUid()
+      if (data.host.id === uid) {
+        this.yourOffer.role = 'host'
+        this.otherOffer.role = 'player'
+      } else if (data.player === undefined) {
+        this.yourOffer.role = 'player'
+        this.otherOffer.role = 'host'
+        this.joinTradeRoom(roomId)
+        return // Wait for join and then update data
+      } else if (data.player.id === uid) {
+        this.yourOffer.role = 'player'
+        this.otherOffer.role = 'host'
+      } else {
+        this.yourOffer.role = 'INVALID'
+        this.snackbar.open('Trade room in an invalid state', '', {duration: 5000})
+        return
+      }
+
+      const yours = data[this.yourOffer.role]
+      this.yourOffer = {
+        role: this.yourOffer.role,
+        species: yours.offerSpecies,
+        speciesLabel: new Badge(yours.offerSpecies).toLabel(),
+        item: yours.offerItem,
+        itemLabel: ITEMS[yours.offerItem]?.label,
+        confirmed: yours.offerConfirmed,
+        ldap: yours.ldap
+      }
+
+      const others = data[this.otherOffer.role]
+      this.otherOffer = {
+        role: this.otherOffer.role,
+        species: others.offerSpecies,
+        speciesLabel: new Badge(others.offerSpecies).toLabel(),
+        item: others.offerItem,
+        itemLabel: ITEMS[others.offerItem]?.label,
+        confirmed: others.offerConfirmed,
+        ldap: others.ldap
+      }
+    })
+  }
+
+  async joinTradeRoom(roomId) {
+    try {
+      await this.firebase.exec('trade_room_join', {
+        roomId,
+      })
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
+  }
+}

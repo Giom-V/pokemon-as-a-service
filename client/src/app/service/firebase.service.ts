@@ -1,7 +1,7 @@
 import config from './firebase.config'
 import { Injectable } from '@angular/core';
 import { initializeApp } from 'firebase/app';
-import { getFirestore, Firestore, onSnapshot, doc, getDoc, DocumentReference } from 'firebase/firestore'
+import { getFirestore, Firestore, onSnapshot, doc, getDoc, DocumentReference, Query, DocumentData, DocumentSnapshot, QuerySnapshot } from 'firebase/firestore'
 import {getAuth, Auth, User, signOut, GoogleAuthProvider, signInWithPopup, onAuthStateChanged} from 'firebase/auth'
 import {Subject} from 'rxjs'
 import { DebugService } from '../debug.service';
@@ -11,6 +11,8 @@ import { Users } from '../../../../shared/src/server-types';
 interface AuthData {
   user: User | null
 }
+
+type Snapshot = (snapshot: DocumentSnapshot<DocumentData>) => void
 
 @Injectable({
   providedIn: 'root'
@@ -112,5 +114,16 @@ export class FirebaseService {
     const ref = doc(this.db!, path[0], ...path.slice(1))
     const document = await getDoc(ref)
     return document.data()
+  }
+
+  async dbListen(path: string[], callback: Snapshot) {
+    const ref = doc(this.db!, path[0], ...path.slice(1)) as unknown as DocumentReference<DocumentData>
+    return onSnapshot(ref, {
+      next: callback
+    })
+  }
+
+  getUid() {
+    return this.auth.currentUser.uid
   }
 }

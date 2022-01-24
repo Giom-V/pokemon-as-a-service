@@ -53,6 +53,7 @@ import { HpBarComponent } from './ui/hp-bar/hp-bar.component';
 import { PageGtsComponent } from './pages/page-gts/page-gts.component';
 import { PokemonDatalistComponent } from './ui/pokemon-datalist/pokemon-datalist.component';
 import { ItemsDatalistComponent } from './ui/items-datalist/items-datalist.component';
+import { PageTradeComponent } from './pages/page-trade/page-trade.component';
 
 @NgModule({
   declarations: [
@@ -92,6 +93,7 @@ import { ItemsDatalistComponent } from './ui/items-datalist/items-datalist.compo
     PageGtsComponent,
     PokemonDatalistComponent,
     ItemsDatalistComponent,
+    PageTradeComponent,
   ],
   imports: [
     BrowserModule,
