@@ -152,6 +152,7 @@ export type LocationId =
   'US-WAS' |
   'US-WRJ' |
   'ZA-JNB'
+ | 'Unknown' | 'Hatched'
 export const locationArray = ['Unknown',
   'AE-DXB',
   'AR-BUE',
@@ -307,4 +308,5 @@ export const locationArray = ['Unknown',
   'US-WRJ',
   'ZA-JNB'
 ]
+locationArray[154] = 'Hatched'
 const locationCount =  153

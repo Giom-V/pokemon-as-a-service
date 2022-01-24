@@ -12,7 +12,7 @@ import { accomodateResearch } from './research-quests';
 import { ItemId, PokeballId } from '../../shared/src/type-item';
 import { getLocation } from './location';
 import { ITEMS } from '../../shared/src/items-list';
-import { addPokemon, awardItem, calculateNetWorth, hasPokemon, removePokemon } from './users.utils';
+import { addPokemon, awardItem, calculateNetWorth } from './users.utils';
 import { Globe } from '../../shared/src/locations-list';
 import { POKEDOLL } from '../../shared/src/quests';
 import { salamander } from './salamander';
@@ -20,7 +20,7 @@ import { Swarms } from '../../shared/src/swarms';
 import { randomVariant } from '../../shared/src/farming';
 import { shinyRate } from './game-config';
 import { LocationId } from '../../shared/src/type-location';
-import { getAllPokemon, inflate } from '../../shared/src/badge-inflate';
+import { getAllPokemon } from '../../shared/src/badge-inflate';
 import { genReleaseItems, v2Release } from './collection.utils';
 import { BankOperation } from './cold-storage';
 
@@ -66,7 +66,7 @@ export const hatch = functions.https.onCall(async (data, context) => {
       eggs.splice(i, 1)
       const badge = Badge.fromLegacy(egg.species)
       // Already some factors like shiny and form are determined from breeding
-      badge.personality.location = location
+      badge.personality.location = 'Hatched'
       addPokemon(user, badge)
       await transaction.update(doc.ref, { eggs, pokemon: user.pokemon })
 
