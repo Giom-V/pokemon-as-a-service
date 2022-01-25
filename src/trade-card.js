@@ -12,6 +12,7 @@ import { PolymerElement, html } from '@polymer/polymer/polymer-element.js';
 import { MATCH_GTS } from './shared/badge2';
 
 import './shared-styles.js';
+import {Badge} from './shared/badge3'
 import {TeamsBadge} from './shared/badge2';
 import * as Badgex from './shared/badge'
 import {ITEMS} from './shared/items-list.js';
@@ -141,14 +142,18 @@ class TradeCard extends PolymerElement {
 
   /** @deprecated */
   _openMenuDialog() {
+    const offering = this.entry.speciesId.startsWith('potw-') ?
+      Badge.fromLegacy(this.entry.speciesId) : new Badge(this.entry.speciesId)
+    const seeking = this.entry.lookingForId.startsWith('potw-') ?
+      Badge.fromLegacy(this.entry.speciesId) : new Badge(this.entry.speciesId)
     this.dispatchEvent(new CustomEvent('open trade card menu dialog', {
       bubbles: true,
       composed: true,
       detail: {
-        offeringId: this.entry.speciesId,
-        offeringLabel: new TeamsBadge(this.entry.speciesId).toLabel(),
-        seekingId: this.entry.lookingForId,
-        seekingLabel: new TeamsBadge(this.entry.lookingForId).toLabel(),
+        offeringId: offering.toLegacyString(),
+        offeringLabel: offering.toLabel(),
+        seekingId: seeking.toLegacyString(),
+        seekingLabel: seeking.toLabel(),
         lookingForItemId: this.entry.lookingForItem,
         lookingForItemlabel: ITEMS[this.entry.lookingForItem].label,
       }
