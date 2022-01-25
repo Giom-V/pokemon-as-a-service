@@ -1675,6 +1675,7 @@ const ITEMS_TMS: ItemList = {
     buy: 0, sell: 15,
     functional: true,
   }),
+  /// Bulldoze
 }
 
 const ITEMS_TRS: ItemList = {
