@@ -7,6 +7,7 @@ import { PageBattleComponent } from './pages/page-battle/page-battle.component';
 import { PageBazaarComponent } from './pages/page-bazaar/page-bazaar.component';
 import { PageDaycareComponent } from './pages/page-daycare/page-daycare.component';
 import { PageEggsComponent } from './pages/page-eggs/page-eggs.component';
+import { PageEncounterComponent } from './pages/page-encounter/page-encounter.component';
 import { PageFarmComponent } from './pages/page-farm/page-farm.component';
 import { PageGamesComponent } from './pages/page-games/page-games.component';
 import { PageGtsComponent } from './pages/page-gts/page-gts.component';
@@ -26,6 +27,7 @@ const routes: Routes = [
     {path: 'bank', component: PageBankComponent},
     {path: 'release', component: PageReleaseComponent},
     {path: 'pokedex', component: PagePokedexComponent},
+    {path: 'catch', component: PageEncounterComponent},
   ]},
   {path: 'items', children: [
     {path: 'bag', component: PageBagComponent},

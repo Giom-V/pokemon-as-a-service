@@ -50,4 +50,14 @@ export class LocationService {
     await this.fetchForecastsOrCache()
     return this.locationCache.forecasts![location].forecast
   }
+
+  async getEvents() {
+    await this.fetchForecastsOrCache()
+    return this.locationCache.eventsString
+  }
+
+  async getSeason() {
+    await this.fetchForecastsOrCache()
+    return this.locationCache.season
+  }
 }
