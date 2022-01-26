@@ -36,6 +36,66 @@
   </p>
 
   <div>
-    <sprite-item *ngFor="let item of balls" item="{{item}}"></sprite-item>
+    <sprite-item *ngFor="let item of balls" item="{{item}}" (click)="select(item)"></sprite-item>
+  </div>
+
+  <mat-slide-toggle [(ngModel)]="duplicates">
+    Catch Pokémon you already have
+  </mat-slide-toggle>
+  <br>
+  <small><em>
+    Note: If you haven't caught both male/female of a species, you will
+    continue to catch them even with this option turned off.
+  </em></small>
+  <br>
+
+  <button mat-button raised *ngIf="selected" (click)="throw()">
+    Throw
+    <sprite-item item="{{selected}}"></sprite-item>
+  </button>
+  <br>
+  <small *ngIf="selected">You have {{selectionCount}}.</small>
+</mat-card>
+
+<mat-card *ngIf="catch">
+  <p>
+    Threw a {{selectionLabel}} into the grass...
+  </p>
+  <p>
+    <sprite-pokemon badge="{{catch.speciesId}}"></sprite-pokemon>
+    <br>
+    You caught a wild {{catch.species}}!
+    <br>
+  </p>
+  <div *ngIf="catch.holdItem">
+    <sprite-item item="{{catch.holdItem}}"></sprite-item>
+    <br>
+    It was holding a <strong>{{catch.hold}}</strong>!
+    You placed it in your bag.
+  </div>
+  <p>
+    {{catch.species}} was sent to the PC!
+  </p>
+  <div *ngIf="!catch.duplicates">
+    {{catch.species}}'s information was added to the Pokédex:<br>
+    <em>{{catch.entry}}</em>
   </div>
 </mat-card>
+
+<collapsible-card>
+  <span title>Swarm Votes</span>
+  <p>
+    Wild Pokémon may appear in large swarms all at once depending on
+    which region you are in. What Pokémon do you want to see swarm?
+    You can vote once below in each swarm cycle.
+  </p>
+  <pokemon-datalist id="swarm-pick" filter="common" #voter></pokemon-datalist>
+  <button mat-button raised (click)="swarmVote()">
+    Cast Vote
+  </button>
+  <small *ngIf="!charms.swarm">
+    <br><br>
+    To participate in swarms you must first
+    <a href="/quests">unlock them</a>.
+  </small>
+</collapsible-card>

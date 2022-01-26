@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
 import { ITEMS } from '../../../../../shared/src/items-list';
@@ -9,7 +9,23 @@ import { get } from '../../../../../shared/src/pokemon';
 import { CATCH_CHARM_BW, CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE, SHINY_CHARM, SWARMS_UNLOCK } from '../../../../../shared/src/quests';
 import { Users } from '../../../../../shared/src/server-types';
 import { SHINY_LIST } from '../../../../../shared/src/shiny';
-import { PokeballId } from '../../../../../shared/src/type-item';
+import { ItemId, PokeballId } from '../../../../../shared/src/type-item';
+import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Badge } from '../../../../../shared/src/badge3';
+import { PokemonDatalistComponent } from 'src/app/ui/pokemon-datalist/pokemon-datalist.component';
+
+interface Catch {
+  html: string
+  pokedex: string
+  selectedPokemon: BadgeId
+  duplicates: boolean
+  holdItem: ItemId
+  speciesId?: PokemonId
+  species?: string
+  hold?: string
+  entry?: string
+}
 
 @Component({
   selector: 'app-page-encounter',
@@ -17,11 +33,17 @@ import { PokeballId } from '../../../../../shared/src/type-item';
   styleUrls: ['./page-encounter.component.css']
 })
 export class PageEncounterComponent implements OnInit {
+  @ViewChild('voter') voter: PokemonDatalistComponent
   user?: Users.Doc
   balls: PokeballId[] = []
   _events?: string
   _season?: string
   _forecast?: WeatherType
+  selected?: PokeballId
+  selectionCount?: number
+  selectionLabel?: string
+  duplicates = false
+  catch?: Catch
 
   get charms() {
     if (!this.user) {
@@ -74,6 +96,7 @@ export class PageEncounterComponent implements OnInit {
   constructor(
     private firebase: FirebaseService,
     private locations: LocationService,
+    private snackbar: MatSnackBar,
   ) { }
 
   ngOnInit(): void {
@@ -94,5 +117,40 @@ export class PageEncounterComponent implements OnInit {
         console.log(this.balls)
       }
     })
+  }
+
+  select(item: PokeballId) {
+    this.selected = item
+    this.selectionCount = this.user.items[item]
+    this.selectionLabel = ITEMS[item].label
+  }
+
+  async throw() {
+    try {
+      const res = await this.firebase.exec('throw', {
+        pokeball: this.selected,
+        duplicates: this.duplicates
+      })
+      const badge = Badge.fromLegacy(res.data.selectedPokemon)
+      this.catch = res.data
+      this.catch.speciesId = badge.toString()
+      this.catch.species = badge.toLabel()
+      this.catch.hold = this.catch.holdItem ?
+        ITEMS[this.catch.holdItem].label : undefined
+      this.catch.entry = get(this.catch.selectedPokemon).pokedex
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', { duration: 5000 })
+    }
+  }
+
+  async swarmVote() {
+    try {
+      await this.firebase.exec('swarm_vote', {
+        species: this.voter._value,
+      })
+      this.snackbar.open('Thanks for voting!', '', {duration: 3000})
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
   }
 }
