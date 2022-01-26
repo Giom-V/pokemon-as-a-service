@@ -15,6 +15,7 @@ import { PageMartComponent } from './pages/page-mart/page-mart.component';
 import { PagePokedexComponent } from './pages/page-pokedex/page-pokedex.component';
 import { PagePokemonComponent } from './pages/page-pokemon/page-pokemon.component';
 import { PageQuestsComponent } from './pages/page-quests/page-quests.component';
+import { PageRaidComponent } from './pages/page-raid/page-raid.component';
 import { PageReleaseComponent } from './pages/page-release/page-release.component';
 import { PageTradeComponent } from './pages/page-trade/page-trade.component';
 import { PageTrainerComponent } from './pages/page-trainer/page-trainer.component';
@@ -39,6 +40,7 @@ const routes: Routes = [
     {path: 'daycare', component: PageDaycareComponent},
     {path: 'gts', component: PageGtsComponent},
     {path: 'trade', component: PageTradeComponent},
+    {path: 'raids', component: PageRaidComponent},
   ]},
   {path: 'base', children: [
     {path: 'gamecorner', component: PageGamesComponent},
@@ -49,6 +51,8 @@ const routes: Routes = [
     {path: 'trainer', component: PageTrainerComponent},
   ]},
   {path: 'help', component: PageAboutComponent},
+  // URL compat
+  {path: 'raids', component: PageRaidComponent},
   // {path: '**'}, // 404
 ];
 

@@ -55,6 +55,7 @@ import { PokemonDatalistComponent } from './ui/pokemon-datalist/pokemon-datalist
 import { ItemsDatalistComponent } from './ui/items-datalist/items-datalist.component';
 import { PageTradeComponent } from './pages/page-trade/page-trade.component';
 import { PageEncounterComponent } from './pages/page-encounter/page-encounter.component';
+import { PageRaidComponent } from './pages/page-raid/page-raid.component';
 
 @NgModule({
   declarations: [
@@ -96,6 +97,7 @@ import { PageEncounterComponent } from './pages/page-encounter/page-encounter.co
     ItemsDatalistComponent,
     PageTradeComponent,
     PageEncounterComponent,
+    PageRaidComponent,
   ],
   imports: [
     BrowserModule,
