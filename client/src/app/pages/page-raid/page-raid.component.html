@@ -2,11 +2,11 @@
     This raid is at max capacity. You cannot join.
 </mat-card>
 
-<mat-card *ngIf="raid.state === 3">
+<mat-card *ngIf="raid?.state === 3">
   This raid has expired. You cannot join.
 </mat-card>
 
-<mat-card *ngIf="raid.state === 2">
+<mat-card *ngIf="raid?.state === 2">
   This raid is already in-progress. You cannot join.
 </mat-card>
 
@@ -38,39 +38,50 @@
       for free, up to a certain maximum.
   </p>
   <p>
-    Starting the first week of October, moves with many targets will take effect.
-  </p>
-  <p>
     <button mat-button raised (click)="openBosses()">View Bosses</button>
   </p>
 
   <small *ngIf="lastRaidDate">
-    You have [[_formatNumber(wishingpiece)]] wishing pieces you can use
+    You have {{wishingPieces}} wishing pieces you can use
     at any time.
   </small>
 
   <br><small>Good for 2-4 players</small><br>
-  <button raised id="raid-create-1">Create a 1-Star Raid</button>
+  <button mat-button raised (click)="createRaid(1)">
+    Create a 1-Star Raid
+  </button>
   <br><small>Good for 4-8 players</small><br>
-  <button raised id="raid-create-2">Create a 2-Star Raid</button>
+  <button mat-button raised (click)="createRaid(2)">
+    Create a 2-Star Raid
+  </button>
   <br><small>Good for 8-12 players</small><br>
-  <button raised id="raid-create-3">Create a 3-Star Raid</button>
+  <button mat-button raised (click)="createRaid(3)">
+    Create a 3-Star Raid
+  </button>
   <br><small>Good for 12-16 players</small><br>
-  <button raised id="raid-create-4">Create a 4-Star Raid</button>
+  <button mat-button raised (click)="createRaid(4)">
+    Create a 4-Star Raid
+  </button>
   <br><small>Good for 16-20 players</small><br>
-  <button raised id="raid-create-5">Create a 5-Star Raid</button>
+  <button mat-button raised (click)="createRaid(5)">
+    Create a 5-Star Raid
+  </button>
   <br><small>Good for up to 24 players</small><br>
-  <button raised id="raid-create-6">Create a 6-Star Raid</button>
+  <button mat-button raised (click)="createRaid(6)">
+    Create a 6-Star Raid
+  </button>
   <br><small>A tiny raid for up to 4 players</small><br>
-  <button raised id="raid-create-7">Create a Tiny Raid</button>
+  <button mat-button raised (click)="createRaid(7)">
+    Create a Tiny Raid
+  </button>
   <br><small>A challenging raid for up to 4 players</small><br>
-  <button raised id="raid-create-8">Create an Expert Raid</button>
-  
-  <div id="raid-create-msg"></div>
-</collapsible-card>
+  <button mat-button raised (click)="createRaid(8)">
+    Create an Expert Raid
+  </button>
+  </collapsible-card>
 
-<collapsible-card id="raid-list-card">
-  <span slot="title">Active Raids</span>
+<collapsible-card id="raid-list-card" *ngIf="!raid">
+  <span title>Active Raids</span>
   <div id="my-raids" *ngIf="myRaids">
     <h3>Current raids you are hosting</h3>
     <ul id="my-raids-list">
@@ -126,8 +137,8 @@
   </div>
 </collapsible-card>
 
-<mat-card id="join">
-  <sprite-pokemon class="classified" badge="{(boss}}"></sprite-pokemon>
+<mat-card *ngIf="raid && raid?.state === 0">
+  <sprite-pokemon class="classified" [badge]="boss"></sprite-pokemon>
   <br>
   <small>{{stars}} &emsp; &emsp; <b>Type</b>: {{types}}</small><br>
   <small>
@@ -176,32 +187,31 @@
         </a>
     </small>
     <br>
-    <button raised (click)="buyRaidPass()" *ngIf="needToBuyRaidPass">
-      <span id="buyRaidPassCount">?</span> -
-      <sprite-item item="pokeball"></sprite-item>x
-      <span id="buyRaidPassCost">?</span>
-    </button>
+    <mart-section label="Raid Materials"
+      items="wishingpiece,raidpass" mode="buy">
+    </mart-section>
   </div>
   <br>
   <table>
     <tr *ngFor="let item of playerArray">
       <td>
         <span *ngIf="item.ready">✔️</span>
-        <span class="tank" *ngIf="item.tank" (click)="tank(item.key)" title="Player has high position">
+        <span class="tank" *ngIf="item.tank" (click)="tank(item.key, false)" title="Player has high position">
           🥇
         </span>
-        <span class="tank grayed" *ngIf="!item.tank" (click)="tank(item.key)" title="Player has normal position">
+        <span class="tank grayed" *ngIf="!item.tank" (click)="tank(item.key, true)" title="Player has normal position">
           🥇
         </span>
       </td>
       <td>
-        <small class='uppercase'>{{item.ldap}}@</small>
+        <small class="uppercase">{{item.ldap}}@</small>
       </td>
       <td>
+        <!-- <sprite-pokemon [badge]="item.species"></sprite-pokemon> -->
         <sprite-pokemon badge="{{item.species}}"></sprite-pokemon>
       </td>
       <td>
-          <sprite-item *ngIf="item.item" item="{{item.item}}"></sprite-item>
+        <sprite-item *ngIf="item.item" item="{{item.item}}"></sprite-item>
       </td>
     </tr>
   </table>
@@ -213,8 +223,11 @@
       <sprite-item item="wishingpiece"></sprite-item>
     </button>
     <small>
-      Use a Wishing Piece to change the encounter. You have [[_formatNumber(wishingpiece)]] pieces.
+      Use a Wishing Piece to change the encounter. You have {{wishingPieces}} pieces.
     </small>
+    <mart-section label="Raid Materials"
+      items="wishingpiece" mode="buy">
+    </mart-section>
     <br><br>
   </div>
 
@@ -235,28 +248,28 @@
   </button>
 </mat-card>
 
-<mat-card id="results" *ngIf="raid.state === 1">
+<mat-card *ngIf="raid?.state === 1">
   <h1>Match Results</h1>
-  <div *ngIf="raid.result === 1 && !notInRaid">
+  <div *ngIf="raid?.result === 1 && !notInRaid">
     The Pokémon was subdued! You captured it!
   </div>
-  <div *ngIf="raid.result === 1 && notInRaid">
+  <div *ngIf="raid?.result === 1 && notInRaid">
     The Pokémon was subdued!
   </div>
-  <div *ngIf="raid.result === 2">
+  <div *ngIf="raid?.result === 2">
     The Pokémon was too powerful and you were forced to flee!
   </div>
-  <div *ngIf="raid.result === 3">
+  <div *ngIf="raid?.result === 3">
     The wild Pokémon grew bored and fled!
   </div>
   <div id="match-boss">
     <hp-bar *ngIf="bossHp" [hp]="bossHp" [width]="120" class="secret"></hp-bar><br>
-    <sprite-pokemon class="completed-boss" badge="{(boss}}"></sprite-pokemon>
+    <sprite-pokemon class="completed-boss" badge="{{boss}}"></sprite-pokemon>
   </div>
-  <div id="match-prize" *ngIf="raid.prizes">
+  <div id="match-prize" *ngIf="raid?.prizes">
     <strong>You Won</strong>
     <br>
-    <li *ngFor="let prize of raid.prizes">
+    <li *ngFor="let prize of raid?.prizes">
       <sprite-item item="{{prize}}"></sprite-item>
       LABEL PLACEHOLDER
     </li>
@@ -270,13 +283,13 @@
     <div *ngFor="let item of playerArray">
       <div class="raidPlayer mine" *ngIf="item.mine">
         <hp-bar [hp]="item.hp" class="secret"></hp-bar><br>
-        <img class="battler" src="{{item.speciesImg}}"
-          title="{{item.species}}" alt="{{item.species}}" />
+        <sprite-pokemon class="battler" badge="{{item.species}}">
+        </sprite-pokemon>
       </div>
       <div class="raidPlayer" *ngIf="!item.mine">
         <hp-bar [hp]="item.hp" class="secret"></hp-bar><br>
-        <img class="battler" src="{{item.speciesImg}}"
-          title="{{item.species}}" alt="{{item.species}}" />
+        <sprite-pokemon class="battler" badge="{{item.species}}">
+        </sprite-pokemon>
       </div>
     </div>
   </div>
@@ -284,7 +297,7 @@
   <div *ngIf="!raid.log">
     The battle is in progress...
   </div>
-  <div *ngIf="raid.log">
+  <div class="newline" *ngIf="raid.log">
     {{raid.log}}
   </div>
   <button mat-button raised (click)="reset()">Reset</button>
@@ -295,68 +308,89 @@
     their pre-evolutions.</p>
     <strong>Standard (Changes first week of each month)</strong><br>
     <strong>1-Star</strong><br>
-    (bossList(RB.standardBosses[1])}<br><br>
-    <strong>2-Star</strong><br>
-    (bossList(RB.standardBosses[2])}<br>
-    <br><strong>3-Star</strong><br>
-    (bossList(RB.standardBosses[3])}<br>
-    <br><strong>4-Star</strong><br>
-    (bossList(RB.standardBosses[4])}<br>
-    <br><strong>5-Star</strong><br>
-    (bossList(RB.standardBosses[5])}<br>
-    <br><strong>Tiny Raid</strong><br>
-    (bossList(RB.standardBosses[7])}<br>
-    <br><strong>Expert Raid</strong><br>
-    (bossList(RB.standardBosses[8])}<br>
+    {{bossList(RB.standardBosses[1])}}
+    <br><br>
+    <strong>2-Star</strong>
     <br>
-    <strong>Time of Day (1-2*) (Changes first week of each month)</strong><br>
-    (bossList([...RB.timeBoss.Day[2], ...RB.timeBoss.Night[2]])}<br>
+    {{bossList(RB.standardBosses[2])}}
+    <br>
+    <br><strong>3-Star</strong><br>
+    {{bossList(RB.standardBosses[3])}}
+    <br>
+    <br><strong>4-Star</strong><br>
+    {{bossList(RB.standardBosses[4])}}
+    <br>
+    <br><strong>5-Star</strong><br>
+    {{bossList(RB.standardBosses[5])}}
+    <br>
+    <br><strong>Tiny Raid</strong><br>
+    {{bossList(RB.standardBosses[7])}}
+    <br>
+    <br><strong>Expert Raid</strong><br>
+    {{bossList(RB.standardBosses[8])}}
+    <br>
+    <br>
+    <strong>Time of Day (1-2*) (Changes first week of each month)</strong>
+    <br>
+    {{bossList(raidList.time)}}<br>
     <br>
     <strong>Terrain (2-4*) (Changes second week of each month)</strong><br>
-    (bossList([
-      ...RB.terrainBoss.Bay[4],
-      ...RB.terrainBoss.Beach[4],
-      ...RB.terrainBoss.Desert[4],
-      ...RB.terrainBoss.Forest[4],
-      ...RB.terrainBoss.Gardens[4],
-      ...RB.terrainBoss.Grasslands[4],
-      ...RB.terrainBoss.Mountain[4],
-      ...RB.terrainBoss.Oceanic[4],
-      ...RB.terrainBoss.Rainforest[4],
-      ...RB.terrainBoss.Rural[4],
-      ...RB.terrainBoss.Tropical[4],
-      ...RB.terrainBoss.Urban[4],
-    ])}
+    {{bossList(raidList.terrain)}}
     <br>
     <br>
     <strong>Region (1-3*) (Changes third week of each month)</strong><br>
-    (bossList([
-      ...RB.regionBoss["Africa / Middle East"][3],
-      ...RB.regionBoss.Asia[3],
-      ...RB.regionBoss["Australia / New Zealand"][3],
-      ...RB.regionBoss.Mediterranean[3],
-      ...RB.regionBoss["North America"][3],
-      ...RB.regionBoss["North Europe"][3],
-      ...RB.regionBoss["Pacific Islands"][3],
-      ...RB.regionBoss["South America"][3],
-    ])}
+    {{bossList(raidList.region)}}
     <br>
     <br>
     <strong>Weather (3-4*) (Changes fourth week of each month)</strong><br>
-    (bossList([
-      ...RB.forecastBoss.Cloudy[4],
-      ...RB.forecastBoss["Diamond Dust"][4],
-      ...RB.forecastBoss.Fog[4],
-      ...RB.forecastBoss["Heat Wave"][4],
-      ...RB.forecastBoss.Rain[4],
-      ...RB.forecastBoss.Sandstorm[4],
-      ...RB.forecastBoss.Snow[4],
-      ...RB.forecastBoss.Sunny[4],
-      ...RB.forecastBoss.Thunderstorm[4],
-    ])}
+    {{bossList(raidList.forecast)}}
     <br>
     <br>
   <button mat-button raised (click)="closeBosses()">
     Close
   </button>
+</dialog>
+
+<dialog #publish>
+  <p>
+    Make this raid public? Once this is done, any player will be able to
+    find this raid ID. You cannot take it back.
+  </p>
+  <button mat-button (click)="raidPublishCancel()">Close</button>
+  <button mat-button (click)="raidPublishConfirm()">Make Public</button>
+</dialog>
+
+<dialog #wish>
+  <p>Do you want to change the encounter with a wishing piece?</p>
+  <sprite-item item="wishingpiece"></sprite-item>
+  <br><br>
+  <p>
+    This wil mark all players as unready and they may not be aware of this
+    change.
+  </p>
+  <button mat-button (click)="raidWishCancel()">Close</button>
+  <button mat-button (click)="raidWishConfirm()">Cast Wishing Piece</button>
+</dialog>
+
+<dialog #wishselect>
+  <p>
+    You have been wishing a lot. Your wish should come true.
+  </p>
+   <mat-select [(value)]="wishId">
+      <mat-option *ngFor="let r of validRaids" [value]="r.id">
+        {{r.label}}
+     </mat-option>
+  </mat-select>
+  <br>
+  <button mat-button (click)="raidWishCancel()">Close</button>
+  <button mat-button (click)="raidWishConfirm()">Cast Wishing Piece</button>
+</dialog>
+
+<dialog #start>
+  <h1>Begin Raid?</h1>
+  <p>
+    {{raidPlayers}} / {{raidMax}} players have joined.
+  </p>
+  <button mat-button (click)="raidStartCancel()">Cancel</button>
+  <button mat-button (click)="raidStartConfirm()">Start</button>
 </dialog>

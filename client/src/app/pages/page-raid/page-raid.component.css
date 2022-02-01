@@ -82,7 +82,7 @@ span.tank {
 {
   display: none;
 }
-:host(.create) #preliminary,
+:host(.create) #preliminary
 {
   display: block;
 }
@@ -199,4 +199,8 @@ img.small {
 
 .underline {
   border-bottom: dotted 1px #999;
+}
+
+.newline {
+  white-space: pre-line;
 }

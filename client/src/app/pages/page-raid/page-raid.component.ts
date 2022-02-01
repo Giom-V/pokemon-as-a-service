@@ -14,6 +14,10 @@ import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { Users } from '../../../../../shared/src/server-types';
 import { ItemId } from '../../../../../shared/src/type-item';
+import { getAvailableBosses } from '../../../../../shared/src/raid-bosses';
+import { LocationService } from 'src/app/service/location.service';
+import { Globe } from '../../../../../shared/src/locations-list';
+import { LocationId } from '../../../../../shared/src/type-location';
 
 const raidBattleSettings = [{
   cost: 0, wishes: 0,
@@ -40,6 +44,7 @@ interface Raid {
   result: number
   log: string
   prizes: (ItemId | string)[]
+  boss: BadgeId
 }
 
 interface ListedRaid {
@@ -58,11 +63,14 @@ interface Participant {
   tank?: boolean
   ready: boolean
   species: PokemonId
-  speciesImg: string
   item?: ItemId
-  itemImg?: string
   hp?: number
   mine?: boolean
+}
+
+interface ValidRaid {
+  id: BadgeId
+  label: string
 }
 
 @Component({
@@ -71,13 +79,55 @@ interface Participant {
   styleUrls: ['./page-raid.component.css']
 })
 export class PageRaidComponent implements OnInit {
-  @ViewChild('bosses') bosses: ElementRef
+  @ViewChild('bosses') dialogBosses: ElementRef
+  @ViewChild('publish') dialogPublish: ElementRef
+  @ViewChild('wish') dialogWish: ElementRef
+  @ViewChild('wishselect') dialogWishPicker: ElementRef
+  @ViewChild('start') dialogStart: ElementRef
   @ViewChild('items') items?: DialogItemsComponent
   @ViewChild('pokemon') pokemon?: PokemonDialogComponent
   raidFull = false
   raidBadId = false
   raid?: Raid
   user?: Users.Doc
+  raidList = {
+    time: [...RB.timeBoss.Day[2], ...RB.timeBoss.Night[2]],
+    terrain: [
+      ...RB.terrainBoss.Bay[4],
+      ...RB.terrainBoss.Beach[4],
+      ...RB.terrainBoss.Desert[4],
+      ...RB.terrainBoss.Forest[4],
+      ...RB.terrainBoss.Gardens[4],
+      ...RB.terrainBoss.Grasslands[4],
+      ...RB.terrainBoss.Mountain[4],
+      ...RB.terrainBoss.Oceanic[4],
+      ...RB.terrainBoss.Rainforest[4],
+      ...RB.terrainBoss.Rural[4],
+      ...RB.terrainBoss.Tropical[4],
+      ...RB.terrainBoss.Urban[4],
+    ],
+    region: [
+      ...RB.regionBoss["Africa / Middle East"][3],
+      ...RB.regionBoss.Asia[3],
+      ...RB.regionBoss["Australia / New Zealand"][3],
+      ...RB.regionBoss.Mediterranean[3],
+      ...RB.regionBoss["North America"][3],
+      ...RB.regionBoss["North Europe"][3],
+      ...RB.regionBoss["Pacific Islands"][3],
+      ...RB.regionBoss["South America"][3],
+    ],
+    forecast: [
+      ...RB.forecastBoss.Cloudy[4],
+      ...RB.forecastBoss["Diamond Dust"][4],
+      ...RB.forecastBoss.Fog[4],
+      ...RB.forecastBoss["Heat Wave"][4],
+      ...RB.forecastBoss.Rain[4],
+      ...RB.forecastBoss.Sandstorm[4],
+      ...RB.forecastBoss.Snow[4],
+      ...RB.forecastBoss.Sunny[4],
+      ...RB.forecastBoss.Thunderstorm[4],
+    ],
+  }
 
   myRaids: ListedRaid[] = []
   joinedRaids: ListedRaid[] = []
@@ -89,7 +139,11 @@ export class PageRaidComponent implements OnInit {
   wishingpiece?: number
   needToBuyRaidPass = false
 
-  boss?: BadgeId
+  wishId?: BadgeId
+  validRaids: ValidRaid[] = []
+  willPity: boolean = false
+
+  boss?: PokemonId
   bossHp?: number
   host?: string
   bossSprite?: string
@@ -98,14 +152,14 @@ export class PageRaidComponent implements OnInit {
   types?: string
   rating?: number
   stars?: string
-  locationKey?: string
+  locationKey?: LocationId
   location?: string
   weather?: string
   playerArray?: Participant[]
   notInRaid = true
   hosting = false
   needClaim = false
-  raidPlayers?:number
+  raidPlayers?: number
   raidMax?: number
 
   RB = RB
@@ -126,21 +180,29 @@ export class PageRaidComponent implements OnInit {
     return this.user.lastRaidDate
   }
 
+  get wishingPieces() {
+    if (!this.user) return -1
+    return this.user.items['wishingpiece'].toLocaleString()
+  }
+
   constructor(
     private firebase: FirebaseService,
     private snackbar: MatSnackBar,
+    private locationService: LocationService,
   ) { }
 
   ngOnInit(): void {
     this.firebase.dbListen(['raids', this.raidId], (doc => {
+      console.debug(`Get raid ${this.raidId} - ${doc.exists()}`)
       if (!doc.exists()) {
         this.raidBadId = true
+        this.raid = undefined
         return
       }
       const uid = this.firebase.getUid()
       const data = doc.data()
       this.raid = data as Raid
-      this.boss = data.boss
+      this.boss = Badge.fromLegacy(this.raid.boss).toString()
       this.host = (() => {
         if (!data.players) {
           return undefined
@@ -153,12 +215,12 @@ export class PageRaidComponent implements OnInit {
         }
         return data.players[data.host].ldap
       })()
-      this.bossSprite = Sprite.pkmn(this.boss)
+      this.bossSprite = Sprite.pkmn(this.raid.boss)
       const expirationDate = new Date(data.timestamp.toMillis() + 1000 * 60 * 60 * 24 * 3.25)
       this.expireDate = `${expirationDate.toLocaleString()} local time`
       this.expireDateIso = expirationDate.toISOString()
       if (data.state === 0 || data.state === 2 || data.state === 4) {
-        const p = Pkmn.get(this.boss)
+        const p = Pkmn.get(this.raid.boss)
         this.types = `${p.type1} ${p.type2 ? ` / ${p.type2}` : ''}`
         this.rating = data.rating
         this.stars = '☆'.repeat(this.rating)
@@ -169,8 +231,8 @@ export class PageRaidComponent implements OnInit {
         this.playerArray = ObjectEntries(data.players).map(([key, player]) => ({
           ...player,
           key,
-          speciesImg: Sprite.pkmn(player.species),
-          itemImg: Sprite.item(player.item),
+          species: player.species.startsWith('potw-') ?
+            Badge.fromLegacy(player.species) : new Badge(player.species),
         }))
         this.notInRaid = !data.players[uid]
         this.hosting = uid === data.host
@@ -203,6 +265,7 @@ export class PageRaidComponent implements OnInit {
         if (!data.log) {
           return // Exit listener now, wait for next cycle
         }
+        console.log(data.log)
         this.bossHp = data.matchState.opponentHps[0]
         const players = [
           ...Object.keys(data.players).sort()
@@ -213,9 +276,11 @@ export class PageRaidComponent implements OnInit {
         this.playerArray = players.map((_, i) => ({
           key: players[i],
           ...data.players[players[i]],
-          speciesImg: Sprite.pkmn(data.players[players[i]].species),
           hp: data.matchState.playerHps[i],
           mine: players[i] === uid,
+          species: data.players[players[i]].species.startsWith('potw-') ?
+            Badge.fromLegacy(data.players[players[i]].species) :
+            new Badge(data.players[players[i]].species),
         }))
 
         if (data.prizes) {
@@ -236,47 +301,148 @@ export class PageRaidComponent implements OnInit {
   }
 
   openBosses() {
-    this.bosses.nativeElement.showModal()
+    this.dialogBosses.nativeElement.showModal()
   }
 
   closeBosses() {
-    this.bosses.nativeElement.close()
+    this.dialogBosses.nativeElement.close()
   }
 
   reset() {
     this.raid = undefined
   }
 
-  clearAll() {
-    this.snackbar.open('TODO', '', {duration: 5000})
+  async clearAll() {
+    try {
+      await this.firebase.exec('raid_active_clear')
+      this.snackbar.open('Your list of raids has been cleared.', '', {duration: 3000})
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
   }
 
-  clear(raidId: string) {
-    this.snackbar.open('TODO', '', {duration: 5000})
+  async clear(raidId: string) {
+    try {
+      await this.firebase.exec('raid_active_clear', {id: raidId})
+      this.snackbar.open('This raid has been cleared.', '', {duration: 3000})
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
   }
 
-  tank(playerId: string) {
-    this.snackbar.open('TODO', '', {duration: 5000})
+  async tank(playerId: string, isTank: boolean) {
+    try {
+      await this.firebase.exec('raid_tank', {
+        playerId,
+        isTank,
+        raidId: this.raidId
+      })
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
   }
 
-  raidWish() {
-    this.snackbar.open('TODO', '', {duration: 5000})
+  async createRaid(rating: number) {
+    try {
+      const res = await this.firebase.exec('raid_create', {rating})
+      const {raidId} = res.data
+      window.location.search = raidId
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
   }
 
-  raidJoin() {
-    this.snackbar.open('TODO', '', {duration: 5000})
+  async raidWish() {
+    if (this.willPity) {
+      const validRaids = await this.getRaidBoss(this.rating)
+      if (Array.isArray(validRaids)) {
+        this.validRaids = validRaids.map(x => ({
+          id: x.species,
+          label: Badge.fromLegacy(x.species).toLabel()
+        }))
+      } else {
+        this.validRaids = [{
+          id: validRaids.species as BadgeId,
+          label: Badge.fromLegacy(validRaids.species).toLabel()
+        }]
+      }
+      this.dialogWishPicker.nativeElement.showModal()
+    } else {
+      this.dialogWish.nativeElement.showModal()
+    }
   }
 
-  buyRaidPass() {
-    this.snackbar.open('TODO', '', {duration: 5000})
+  raidWishCancel() {
+    this.dialogWish.nativeElement.close()
+    this.dialogWishPicker.nativeElement.close()
+  }
+
+  async raidWishConfirm() {
+    this.dialogWish.nativeElement.close()
+    this.dialogWishPicker.nativeElement.close()
+    try {
+      const res = await this.firebase.exec('raid_wish', {
+        raidId: this.raidId,
+        wishForBoss: this.willPity ?
+          this.wishId : undefined
+      })
+      this.bossSprite = '' // Reset image
+      this.willPity = res.data.willPity || false
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
+  }
+
+  async raidJoin() {
+    try {
+      await this.firebase.exec('raid_select', {
+        raidId: this.raidId,
+        ready: false,
+        item: null,
+        species: 'first', // To select first and confirm slot
+      })
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
   }
 
   raidStart() {
-    this.snackbar.open('TODO', '', {duration: 5000})
+    this.dialogStart.nativeElement.showModal()
+  }
+
+  raidStartCancel() {
+    this.dialogStart.nativeElement.close()
+  }
+
+  async raidStartConfirm() {
+    try {
+      this.dialogStart.nativeElement.close()
+      this.snackbar.open('Raid is starting.', '', {duration: 3000})
+      await this.firebase.exec('raid_start', {
+        raidId: this.raidId,
+        override: true, // Not implemented
+      }, {
+        timeout: 180 * 1000 // 3m
+      })
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
   }
 
   raidPublish() {
-    this.snackbar.open('TODO', '', {duration: 5000})
+    this.dialogPublish.nativeElement.showModal()
+  }
+
+  raidPublishCancel() {
+    this.dialogPublish.nativeElement.close()
+  }
+
+  async raidPublishConfirm() {
+    try {
+      await this.firebase.exec('raid_publicize', {raidId: this.raidId})
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
   }
 
   handlePasses() {
@@ -301,5 +467,21 @@ export class PageRaidComponent implements OnInit {
   openItems() {
     this.items!.open()
     this.items!.filter('battle')
+  }
+
+  async getRaidBoss(rating: number) {
+    const location = Globe[this.locationKey]
+    const forecast = await this.locationService.getForecast(this.locationKey)
+    location.forecast = forecast
+    const allBosses = getAvailableBosses(rating, location, this.user.hiddenItemsFound)
+
+    if (!allBosses || !allBosses.length) {
+      console.error(`Error trying to get bosses for a ${rating}-star raid`)
+      return {
+        species: 'potw-129'
+      }
+    }
+
+    return allBosses
   }
 }
