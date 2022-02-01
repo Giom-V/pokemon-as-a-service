@@ -660,7 +660,13 @@ class GlobalTradeSystem extends PolymerElement {
         .includes(this.filters.filterOfferingText.toLowerCase())) {
       return false;
     }
-    const lookingFor = new TeamsBadge(entry.lookingForId).toLabel()
+    const lookingFor = (() => {
+      const lf = new TeamsBadge(entry.lookingForId).toLabel()
+      if (lf === undefined) {
+        return entry.lookingForId
+      }
+    })()
+
     if(!lookingFor.toLowerCase()
         .includes(this.filters.filterSeekingText.toLowerCase())) {
       return false;

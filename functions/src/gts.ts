@@ -158,7 +158,7 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
         /**
          * @deprecated
          */
-        legacySpeciesId: speciesId.toLegacyString(),
+        legacySpeciesId: lookingForId.toLegacyString(),
         /**
          * @deprecated
          */
