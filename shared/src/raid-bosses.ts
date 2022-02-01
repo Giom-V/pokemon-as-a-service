@@ -9,12 +9,33 @@ import * as SunCalc from 'suncalc'
 
 // Mark species as 4x likely to be shiny
 export const BOOSTED_SHINY: BadgeId[] = [
-  P.Ursaring,
+  P.Samurott,
 ]
 
 export interface RaidBoss {
   species: BadgeId
   condition?: L.LegendaryQuest
+}
+
+const captureCresselia: L.LegendaryQuest = {
+  hints: [{
+    completed: () => {
+      const {phase} = SunCalc.getMoonIllumination(new Date())
+      return phase >= 0.225 && phase <= 0.325 // Quarter-moon
+    },
+    msg: 'The moon is not in the right spot.'
+  }]
+}
+
+const capturePhione: L.LegendaryQuest = {
+  hints: [{
+    completed: (r) => {
+      if (r.location.terrain !== 'Oceanic') return false
+      if (r.location.forecast !== 'Heat Wave') return false
+      return true
+    },
+    msg: 'The ocean is not warm enough to attract this Pokémon.'
+  }]
 }
 
 const captureSpiritomb: L.LegendaryQuest = {
@@ -171,84 +192,76 @@ export const standardBosses: RaidBoss[][] = [
   [],
   /* 1-Star */
   [{
-    species: Potw(P.Snivy, {var: 2}),
+    species: Potw(P.Snivy, {var: 3}),
   }, {
-    species: Potw(P.Tepig, {var: 2})
+    species: Potw(P.Tepig, {var: 3})
   }, {
-    species: Potw(P.Oshawott, {var: 2})
+    species: Potw(P.Oshawott, {var: 3})
   }, {
-    species: Potw(P.Cubchoo, {var: 2})
+    species: Potw(P.Foongus, {var: 3})
   }, {
-    species: Potw(P.Teddiursa, {var: 2})
+    species: Potw(P.Scraggy, {var: 3})
   }, {
-    species: Potw(P.Tirtouga, {var: 3})
+    species: Potw(P.Lileep, {var: 3})
   }, {
-    species: Potw(P.Archen, {var: 3})
+    species: Potw(P.Anorith, {var: 3})
   }],
   /* 2-Star */
   [{
-    species: Potw(P.Servine, {var: 2})
+    species: Potw(P.Servine, {var: 3})
   }, {
-    species: Potw(P.Pignite, {var: 2})
+    species: Potw(P.Pignite, {var: 3})
   }, {
-    species: Potw(P.Dewott, {var: 2})
+    species: Potw(P.Dewott, {var: 3})
   }, {
-    species: Potw(P.Tirtouga, {var: 3})
+    species: Potw(P.Lileep, {var: 3})
   }, {
-    species: Potw(P.Archen, {var: 3})
+    species: Potw(P.Anorith, {var: 3})
   }, {
-    species: Potw(P.Spinda, {var: 2, form: 'd'})
+    species: Potw(P.Spinda, {var: 2, form: 'e'})
   }, {
-    species: Potw(P.Beartic, {var: 2})
+    species: Potw(P.Amoonguss, {var: 3})
   }, {
-    species: Potw(P.Ursaring, {var: 2})
+    species: Potw(P.Scrafty, {var: 3})
   }],
   /* 3-Star */
   [{
-    species: Potw(P.Serperior, {var: 2})
+    species: Potw(P.Serperior, {var: 3})
   }, {
-    species: Potw(P.Emboar, {var: 2})
+    species: Potw(P.Emboar, {var: 3})
   }, {
-    species: Potw(P.Samurott, {var: 2})
+    species: Potw(P.Samurott, {var: 3})
   }, {
-    species: Potw(P.Carracosta, {var: 3})
+    species: Potw(P.Cradily, {var: 3})
   }, {
-    species: Potw(P.Archeops, {var: 3})
+    species: Potw(P.Armaldo, {var: 3})
   }, {
-    species: Potw(P.Spinda, {var: 2, form: 'd'})
+    species: Potw(P.Spinda, {var: 2, form: 'e'})
   }, {
-    species: Potw(P.Beartic, {var: 2})
+    species: Potw(P.Cyndaquil, {var: 1})
   }, {
-    species: Potw(P.Ursaring, {var: 2})
+    species: Potw(P.Oshawott, {var: 1})
   }],
   /* 4-Star */
   [{
-    species: Potw(P.Vanilluxe, {var: 3}),
+    species: Potw(P.Quilava, {var: 1}),
   }, {
-    species: Potw(P.Klinklang, {var: 2})
+    species: Potw(P.Dewott, {var: 1})
   }, {
-    species: Potw(P.Chandelure, {var: 3})
+    species: Potw(P.Drilbur, {var: 3})
   }, {
-    species: Potw(P.Eelektross, {var: 3})
+    species: Potw(P.Pawniard, {var: 3})
   }],
   /* 5-Star */
   [{
-    species: Potw(P.Volcarona, {var: 3}),
+    species: Potw(P.Typhlosion, {var: 1}),
   }, {
-    species: Potw(P.Hydreigon, {var: 2}),
+    species: Potw(P.Samurott, {var: 1}),
   }, {
-    species: Potw(P.Haxorus, {var: 2}),
+    species: Potw(P.Excadrill, {var: 3}),
   }, {
     species: Potw(P.Cresselia, {var: 1}),
-    condition: {
-      hints: [{
-        completed: () => {
-          const {phase} = SunCalc.getMoonIllumination(new Date())
-          return phase >= 0.225 && phase <= 0.325 // Quarter-moon
-        },
-        msg: 'The moon is not in the right spot.'
-      }]
-    }
+    condition: captureCresselia
   }],
   /* 6-Star */
   [{
@@ -256,19 +269,23 @@ export const standardBosses: RaidBoss[][] = [
   }],
   /* 7-Star */
   [{
-    species: Potw(P.Charmander, {var: 1}),
+    species: Potw(P.Squirtle, {var: 1}),
   }, {
-    species: Potw(P.Cyndaquil, {var: 1}),
+    species: Potw(P.Totodile, {var: 1}),
   }, {
-    species: Potw(P.Torchic, {var: 1}),
+    species: Potw(P.Mudkip, {var: 1}),
   }, {
-    species: Potw(P.Chimchar, {var: 1}),
+    species: Potw(P.Piplup, {var: 1}),
   }, {
-    species: Potw(P.Tepig, {var: 1}),
+    species: Potw(P.Oshawott, {var: 1}),
   }, {
-    species: Potw(P.Wynaut, {var: 1}),
+    species: Potw(P.Elekid, {var: 1}),
   }, {
-    species: Potw(P.Azurill, {var: 1}),
+    species: Potw(P.Magby, {var: 1}),
+  }, {
+    species: Potw(P.Smoochum, {var: 1}),
+  }, {
+    species: Potw(P.Tyrogue, {var: 1}),
   }],
   /* 8-Star */
   [
@@ -287,18 +304,18 @@ export const standardBosses: RaidBoss[][] = [
 export const timeBoss: {'Day': {[rating: number]: RaidBoss[]}, 'Night': {[rating: number]: RaidBoss[]}} = {
   'Day': {
     1: [{
-      species: Potw(P.Spearow, {var: 2})
+      species: Potw(P.Axew, {var: 3})
     }],
     2: [{
-      species: Potw(P.Fearow, {var: 2})
+      species: Potw(P.Axew, {var: 3})
     }]
   },
   'Night': {
     1: [{
-      species: Potw(P.Murkrow, {var: 2})
+      species: Potw(P.Deino, {var: 3})
     }],
     2: [{
-      species: Potw(P.Honchkrow, {var: 2})
+      species: Potw(P.Deino, {var: 3})
     }]
   }
 }
@@ -641,7 +658,7 @@ export const terrainBoss: {[key in TerrainType]: {[rating: number]: RaidBoss[]}}
   }
 }
 
-export const getAvailableBosses = (rating: number, location: Location, charms: string[], questArgs: L.Requirements, tod: 'Day' | 'Night'): RaidBoss[] => {
+export const getAvailableBosses = (rating: number, location: Location, charms: string[], questArgs?: L.Requirements, tod?: 'Day' | 'Night'): RaidBoss[] => {
   const allBosses = [...standardBosses[rating]]
   const johto = charms.includes(Q.CATCH_CHARM_RBY)
   const hoenn = charms.includes(Q.CATCH_CHARM_GSC)
@@ -655,7 +672,7 @@ export const getAvailableBosses = (rating: number, location: Location, charms: s
     allBosses.push(...terrainBoss[location.terrain][rating])
   }
   if (rating <= 2) {
-    allBosses.push(...timeBoss[tod][rating])
+    allBosses.push(...timeBoss[tod ?? 'Day'][rating])
   }
 
   if (!allBosses || !allBosses.length) {
@@ -667,6 +684,9 @@ export const getAvailableBosses = (rating: number, location: Location, charms: s
   const filterBosses = allBosses.filter(boss => {
     if (!boss.condition) {
       return true
+    }
+    if (questArgs === undefined) {
+      return false
     }
     const {hints} = boss.condition
     for (const hint of hints) {
