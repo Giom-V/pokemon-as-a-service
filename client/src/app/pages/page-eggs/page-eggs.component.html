@@ -24,7 +24,9 @@
   </span>
   <span *ngIf="hatchStatus === 'after'">
     <sprite-pokemon badge="{{hatchSpecies}}" dialog="true"></sprite-pokemon>
+    <br>
     Your egg hatched into {{hatchLabel}}!
   </span>
+  <br>
   <button mat-button (click)="close()">Yay</button>
 </dialog>

@@ -5,7 +5,7 @@ import { getFirestore, Firestore, onSnapshot, doc, getDoc, DocumentReference, Qu
 import {getAuth, Auth, User, signOut, GoogleAuthProvider, signInWithPopup, onAuthStateChanged} from 'firebase/auth'
 import {Subject} from 'rxjs'
 import { DebugService } from '../debug.service';
-import { getFunctions, Functions, httpsCallable, HttpsCallableResult } from "firebase/functions";
+import { getFunctions, Functions, httpsCallable, HttpsCallableResult, HttpsCallableOptions } from "firebase/functions";
 import { Users } from '../../../../shared/src/server-types';
 
 interface AuthData {
@@ -105,8 +105,8 @@ export class FirebaseService {
     };
   }
 
-  async exec(rpc: string, data: any = {}): Promise<HttpsCallableResult<any>> {
-    const caller = httpsCallable(this.functions!, rpc)
+  async exec(rpc: string, data: any = {}, rpcParams: HttpsCallableOptions = {}): Promise<HttpsCallableResult<any>> {
+    const caller = httpsCallable(this.functions!, rpc, rpcParams)
     return await caller(data)
   }
 

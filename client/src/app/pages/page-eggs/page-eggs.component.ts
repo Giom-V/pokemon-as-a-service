@@ -4,6 +4,7 @@ import { BadgeId, PokemonId } from '../../../../../shared/src/pokemon/types';
 import * as Sprite from '../../../../../shared/src/sprites'
 import * as Pkmn from '../../../../../shared/src/pokemon'
 import {Users} from '../../../../../shared/src/server-types'
+import { Badge } from '../../../../../shared/src/badge3';
 
 const eggDuration = 60 * 60 * 24 * 7; // 1 week in seconds
 
@@ -100,8 +101,9 @@ export class PageEggsComponent implements OnInit {
     const res = await this.firebase.exec('hatch', {key})
     const species = res.data.species
     this.hatchStatus = 'after'
-    this.hatchSpecies = species
+    this.hatchSpecies = Badge.fromLegacy(species).toString()
     this.hatchLabel = Pkmn.get(species)!.species
+    await this.firebase.refreshUser()
   }
 
   close() {

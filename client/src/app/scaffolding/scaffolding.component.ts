@@ -24,6 +24,13 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
   @ViewChild('movedialog') movedialog?: ElementRef
   @ViewChild('dmove') dmove?: ElementRef
   firestoreManual: boolean = false
+  forecastIcon: string = 'reply_all' // TODO Move to dedicated button
+  notifications = 0
+  ackedNotificationCount = 0
+
+  get newNotifications() {
+    return this.notifications - this.ackedNotificationCount
+  }
 
   constructor(
     private firebase: FirebaseService,
@@ -35,6 +42,7 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     this.firebase.subscribeUser().subscribe(user => {
       if (user) {
         this.firestoreManual = user.settings.disableRealtime
+        this.notifications = user.notifications.length
       } else {
         this.firestoreManual = false
       }
@@ -50,9 +58,16 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     )
   }
 
+  showNotifications() {
+    alert('TODO')
+    this.ackedNotificationCount = this.notifications
+  }
+
   async refreshUser() {
-    this.refresh!.nativeElement.disabled = true
     await this.firebase.refreshUser()
-    this.refresh!.nativeElement.disabled = false
+  }
+
+  logout() {
+    this.firebase.logout()
   }
 }

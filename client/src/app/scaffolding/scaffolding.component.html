@@ -41,16 +41,18 @@
       <span>Pokémon of the Week</span>
       <span class="example-spacer"></span>
       <button mat-icon-button class="example-icon favorite-icon" aria-label="Weather">
-        <mat-icon>favorite</mat-icon>
+        <mat-icon>{{forecastIcon}}</mat-icon>
       </button>
-      <button mat-icon-button class="example-icon" aria-label="Notifications">
-        <mat-icon>share</mat-icon>
+      <button mat-icon-button aria-label="Notifications" (click)="showNotifications()">
+        <mat-icon *ngIf="notifications === 0">notifications_none</mat-icon>
+        <mat-icon *ngIf="notifications > 0 && newNotifications > 0">notifications_active</mat-icon>
+        <mat-icon *ngIf="notifications > 0 && newNotifications === 0">notifications</mat-icon>
       </button>
-      <button mat-icon-button class="example-icon" aria-label="Refresh" *ngIf="firestoreManual">
+      <button mat-icon-button aria-label="Refresh" *ngIf="firestoreManual" (click)="refreshUser()">
         <mat-icon>refresh</mat-icon>
       </button>
-      <button mat-icon-button class="example-icon" aria-label="Logout">
-        <mat-icon>z</mat-icon>
+      <button mat-icon-button aria-label="Logout" (click)="logout()">
+        <mat-icon>logout</mat-icon>
       </button>
     </mat-toolbar>
     <br>
