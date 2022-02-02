@@ -83,7 +83,7 @@ export class PageGtsComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser().subscribe(user => {
+    this.firebase.subscribeUser(user => {
       if (user) {
         this.userPokemon = user.pokemon
       }

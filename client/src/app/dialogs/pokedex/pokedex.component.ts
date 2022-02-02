@@ -99,7 +99,7 @@ export class PokedexDialog {
     this.pokemonEvoPrev = Pkmn.getAllPreEvolutions(lookupId)
     this.pokemonEvoNext = Pkmn.getAllEvolutions(lookupId)
 
-    this.firebase.subscribeUser().subscribe(user => {
+    this.firebase.subscribeUser(user => {
       const {pokemon} = user
       this.badge.personality.shiny = false
       this.badge.personality.gender = ''

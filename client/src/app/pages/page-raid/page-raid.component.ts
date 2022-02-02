@@ -295,7 +295,7 @@ export class PageRaidComponent implements OnInit {
       }
     }))
 
-    this.firebase.subscribeUser().subscribe(user => {
+    this.firebase.subscribeUser(user => {
       this.user = user
     })
   }

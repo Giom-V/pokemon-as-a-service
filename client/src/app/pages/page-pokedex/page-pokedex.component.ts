@@ -51,7 +51,7 @@ export class PagePokedexComponent implements OnInit {
     this.links.init().then(() => {
       this.variantsFr = this.links.templates!.variants
     })
-    this.firebase.subscribeUser().subscribe(async user => {
+    this.firebase.subscribeUser(async user => {
       if (user) {
         await this.pullPokedexSprites()
         this.registered = regions.slice(1, 7).map(r => {

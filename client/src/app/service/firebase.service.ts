@@ -45,11 +45,9 @@ export class FirebaseService {
     return this.authSubject
   }
 
-  subscribeUser() {
-    window.requestAnimationFrame(() => {
-      // this.userSubject.next(this.userData!)
-    })
-    return this.userSubject
+  subscribeUser(callback: (u: Users.Doc) => void) {
+    this.userSubject.subscribe(callback)
+    callback(this.userData)
   }
 
   async refreshUser() {

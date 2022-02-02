@@ -16,7 +16,7 @@ export class PagePokemonComponent {
 
   deduplicate() {
     this.view = 'map'
-    this.firebase.subscribeUser().subscribe(user => {
+    this.firebase.subscribeUser(user => {
       if (user) {
         this.pokemon = Object.entries(user.pokemon) as [PokemonId, number][]
       }

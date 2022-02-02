@@ -37,7 +37,7 @@ export class MartButtonComponent implements OnInit, OnChanges {
   ) {}
 
   ngOnInit() {
-    this.firebase.subscribeUser().subscribe(user => {
+    this.firebase.subscribeUser(user => {
       if (user) {
         this.items = user.items
         this.update()

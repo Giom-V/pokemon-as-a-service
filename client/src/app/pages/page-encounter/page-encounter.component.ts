@@ -105,7 +105,7 @@ export class PageEncounterComponent implements OnInit {
     this.locations.getSeason()
       .then(s => this._season = s)
     
-    this.firebase.subscribeUser().subscribe(user => {
+    this.firebase.subscribeUser(user => {
       if (user) {
         this.user = user
         this.locations.getForecast(this.user.location)

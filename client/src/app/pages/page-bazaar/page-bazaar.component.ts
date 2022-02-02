@@ -23,7 +23,7 @@ export class PageBazaarComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.firebase.subscribeUser().subscribe(user => {
+    this.firebase.subscribeUser(user => {
       if (user) {
         this.items = user.items
         this.refresh()

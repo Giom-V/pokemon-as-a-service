@@ -61,7 +61,7 @@ export class PokemonDialogComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser().subscribe(user => {
+    this.firebase.subscribeUser(user => {
       if (user) {
         this.entries = Object.entries(user.pokemon!) as [PokemonId, number][]
         this.filterPageBadges = this.entries

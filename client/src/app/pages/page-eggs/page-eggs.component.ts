@@ -30,7 +30,7 @@ export class PageEggsComponent implements OnInit {
   constructor(private firebase: FirebaseService) {}
 
   ngOnInit(): void {
-    this.firebase.subscribeUser().subscribe(user => {
+    this.firebase.subscribeUser(user => {
       if (user) {
         const {eggs} = user
         this.refreshEggs(eggs)

@@ -45,7 +45,7 @@ export class QuestMedalComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.firebase.subscribeUser().subscribe(user => {
+    this.firebase.subscribeUser(user => {
       if (user) {
         this.user = user
         if (this.medal) {

@@ -102,7 +102,7 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
   ) { }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser().subscribe(async user => {
+    this.firebase.subscribeUser(async user => {
       if (user) {
         const userLoc = user.location
         this.locationsLabel = Globe[userLoc].label

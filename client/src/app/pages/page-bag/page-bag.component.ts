@@ -84,7 +84,7 @@ export class PageBagComponent implements OnInit {
     this.links.init().then(() => {
       this.movesFr = this.links.templates!.moves
     })
-    this.firebase.subscribeUser().subscribe(user => {
+    this.firebase.subscribeUser(user => {
       if (user) {
         // Reset our UI
         this.bag = {

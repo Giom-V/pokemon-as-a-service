@@ -81,7 +81,7 @@ export class DialogItemsComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser().subscribe(user => {
+    this.firebase.subscribeUser(user => {
       if (user) {
         this.bag = []
         ObjectEntries(user.items).forEach(([key, count]) => {

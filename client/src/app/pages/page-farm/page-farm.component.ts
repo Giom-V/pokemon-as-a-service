@@ -58,7 +58,7 @@ export class PageFarmComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.firebase.subscribeUser().subscribe(user => {
+    this.firebase.subscribeUser(user => {
       if (user) {
         this.user = user
         this.refreshPlots()
@@ -72,6 +72,7 @@ export class PageFarmComponent implements OnInit {
       this.snackbar.open('More land has been acquired!', '', {
         duration: 3000,
       })
+      this.firebase.refreshUser()
     } catch (e: any) {
       this.snackbar.open(e.message, '', {
         duration: 5000,
@@ -81,7 +82,7 @@ export class PageFarmComponent implements OnInit {
 
   async plant(index: number) {
     this.items!.open()
-    this.items!.filter('berries')
+    this.items!.filter('berry')
     this.items!.events.subscribe(async e => {
       if (e === 'CLOSE') {
         if (this.items!._selection.length) {
@@ -95,6 +96,7 @@ export class PageFarmComponent implements OnInit {
             this.snackbar.open('You dropped the seed in the empty hole.', '', {
               duration: 3000,
             })
+            this.firebase.refreshUser()
           } catch (e: any) {
             this.snackbar.open(e.message, '', {
               duration: 5000,
@@ -124,6 +126,7 @@ export class PageFarmComponent implements OnInit {
             this.snackbar.open('You sprinkled the fertilizer on your plant.', '', {
               duration: 3000,
             })
+            this.firebase.refreshUser()
           } catch (e: any) {
             this.snackbar.open(e.message, '', {
               duration: 5000,
@@ -150,6 +153,7 @@ export class PageFarmComponent implements OnInit {
         pkmnLabel: species ? get(badge)?.species : undefined,
         yield: berryYield.toLocaleString(),
       }
+      this.firebase.refreshUser()
     } catch (e: any) {
       this.snackbar.open(e.message, '', {
         duration: 5000,
