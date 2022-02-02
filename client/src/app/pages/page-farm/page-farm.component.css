@@ -20,7 +20,10 @@
 }
 
 .my-farm {
-  background-color: brown;
+  background-color: #5D4037;
+  border: 4px #3E2723;
+  border-radius: 12px;
+  border-style: double;
 }
 
 div.plot {
@@ -31,6 +34,10 @@ div.plot {
   margin-bottom: 24px;
   padding-left: 4px;
   padding-top: 4px;
-  border: solid 1px orange;
+  border: double 1px #A1887F;
+  border-radius: 6px;
+  background-color: #4E342E;
   text-align: center;
+  margin-left: 4px;
+  margin-right: 4px;
 }

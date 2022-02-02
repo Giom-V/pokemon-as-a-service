@@ -101,7 +101,7 @@
 
   <div id="joined-raids" *ngIf="joinedRaids">
     <h3>Joined raids</h3>
-    <button (click)="clearAll()" id="raid-clear">Clear all raids</button>
+    <button mat-button (click)="clearAll()" id="raid-clear">Clear all raids</button>
     <ul id="joined-raids-list">
       <li *ngFor="let item of joinedRaids">
         <a class="raid"
@@ -297,7 +297,7 @@
   <div *ngIf="!raid.log">
     The battle is in progress...
   </div>
-  <div class="newline" *ngIf="raid.log">
+  <div class="newline" *ngIf="raid.log" id="match-log">
     {{raid.log}}
   </div>
   <button mat-button raised (click)="reset()">Reset</button>

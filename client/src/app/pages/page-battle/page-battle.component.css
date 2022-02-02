@@ -3,16 +3,6 @@
   padding: 10px;
 }
 
-paper-button {
-    background-color: red;
-    color: white;
-    font-size: 10pt;
-}
-
-paper-button[disabled] {
-  background-color: #999;
-}
-
 .badge {
     margin: 8px;
     cursor: pointer;
@@ -53,4 +43,8 @@ paper-button[disabled] {
   padding-left: 8px;
   padding-bottom: 16px;
   width: 400px;
+}
+
+mat-radio-button {
+  margin-right: 16px;
 }

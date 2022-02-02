@@ -25,7 +25,6 @@ export class ButtonNotificationsComponent implements OnInit {
       if (this.ackedNotificationCount > this.notifications.length) {
         this.ackedNotificationCount = this.notifications.length
       }
-      console.log(this.notifications)
     })
   }
 

@@ -82,3 +82,9 @@ span.collapse {
 #gts-history {
   display: none;
 }
+
+mat-card sprite-pokemon {
+  display: table;
+  margin-left: auto;
+  margin-right: auto;
+}

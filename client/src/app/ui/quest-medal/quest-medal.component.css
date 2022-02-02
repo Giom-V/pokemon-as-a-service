@@ -1,5 +1,13 @@
+:host {
+  margin-right: 24px;
+  margin-top: 4px;
+}
+
 img {
   cursor: pointer;
+  width: 40px;
+  height: 40px;
+  image-rendering: pixelated;
 }
 
 img.unfound {

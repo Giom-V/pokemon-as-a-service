@@ -5,7 +5,7 @@
 <collapsible-card id="card-buy">
   <span title>Buy</span>
 
-  <div *ngFor="let c of buyCategories">
+  <div *ngFor="let c of buyCategories" class="section">
     <mart-section label="{{categories[c]}}"
       items="{{buy[c]}}"
       mode="buy">
@@ -16,7 +16,7 @@
 <collapsible-card id="card-sell">
   <span title>Sell</span>
 
-  <div *ngFor="let c of sellCategories">
+  <div *ngFor="let c of sellCategories" class="section">
     <mart-section label="{{categories[c]}}"
       items="{{sell[c]}}"
       mode="sell">

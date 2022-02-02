@@ -138,6 +138,7 @@ export class PageEncounterComponent implements OnInit {
       this.catch.hold = this.catch.holdItem ?
         ITEMS[this.catch.holdItem].label : undefined
       this.catch.entry = get(this.catch.selectedPokemon).pokedex
+      this.firebase.refreshUser()
     } catch (e: any) {
       this.snackbar.open(e.message, '', { duration: 5000 })
     }

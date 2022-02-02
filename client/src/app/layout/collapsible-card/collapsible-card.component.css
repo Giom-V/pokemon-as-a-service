@@ -5,6 +5,7 @@
   float: right;
   background: none;
   border: none;
+  color: var(--app-text-color);
 }
 
 #cardToggle, h1 {
@@ -40,10 +41,10 @@ button[aria-expanded="true"] ~ #body {
 
 button[aria-expanded="true"]::before {
   content: "▲";
-  color: var(--primary-text-color);
+  color: var(--app-text-color);
 }
 
 button[aria-expanded="false"]::before {
   content: "▼";
-  color: var(--primary-text-color);
+  color: var(--app-text-color);
 }

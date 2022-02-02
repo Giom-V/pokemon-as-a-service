@@ -43,5 +43,21 @@
 </head>
 <body class="mat-typography">
   <app-root></app-root>
+  <script>
+    // Global function
+    function setDarkMode(isDark) {
+      if (isDark) {
+        document.getElementsByTagName('body')[0].classList.add('dark')
+      } else {
+        document.getElementsByTagName('body')[0].classList.remove('dark')
+      }
+    }
+    if (localStorage['darktheme'] === 'true' || localStorage['darktheme'] === true) {
+      setDarkMode(true)
+    }
+    if (!('darktheme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      setDarkMode(true)
+    }
+  </script>
 </body>
 </html>

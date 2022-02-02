@@ -1,3 +1,7 @@
 ul {
   font-size: 11pt;
 }
+
+button {
+  color: var(--toolbar-text-color);
+}

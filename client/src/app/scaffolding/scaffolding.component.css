@@ -12,10 +12,30 @@
   padding: 20px;
 }
 
+mat-drawer {
+  width: 256px;
+}
+
 mat-drawer-container, mat-drawer {
   height: 100vh;
 }
 
 a.activebutton {
   font-weight: bold;
+}
+
+mat-toolbar {
+  background-color: var(--toolbar-color);
+  color: var(--toolbar-text-color);
+}
+
+mat-toolbar button[mat-icon-button] {
+  color: var(--toolbar-text-color);
+}
+
+mat-drawer a {
+  line-height: 34px;
+  color: var(--menu-text-color);
+  text-decoration: none;
+  padding: 0 16px;
 }

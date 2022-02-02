@@ -12,6 +12,7 @@ import { FirebaseService } from 'src/app/service/firebase.service';
 import {ENCOUNTER_MAP, HOLD_ITEMS} from '../../../../../shared/src/encounter-map'
 import { ItemId, PokeballId } from '../../../../../shared/src/type-item';
 import { ManagerService } from '../manager.service';
+import { Globe } from '../../../../../shared/src/locations-list';
 
 export interface PokedexData {
   badge: PokemonId
@@ -57,6 +58,18 @@ export class PokedexDialog {
     items: true,
     release: true,
     forms: true,
+  }
+
+  get caughtLocation() {
+    const location = this.badge.personality.location
+    if (location) {
+      if (Globe[location]) {
+        return `Caught in ${Globe[location].label}`
+      } else if (location === 'Hatched') {
+        return 'Hatched'
+      }
+    }
+    return ''
   }
 
   constructor(

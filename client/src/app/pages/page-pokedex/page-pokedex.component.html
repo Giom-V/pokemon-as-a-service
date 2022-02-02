@@ -1,7 +1,7 @@
 <mat-tab-group>
   <mat-tab label="Registered">
     <mat-spinner *ngIf="registered.length === 0"></mat-spinner>
-    <div *ngFor="let r of registered">
+    <mat-card *ngFor="let r of registered">
       <b>{{r.label}} Pokédex:</b>
       {{r.count}}/{{r.total}}
       <br>
@@ -11,12 +11,12 @@
         <sprite-pokemon *ngIf="!sprite.registered" badge="{{sprite.badge}}" class="uncaught">
         </sprite-pokemon>
       </span>
-    </div>
+    </mat-card>
   </mat-tab>
 
   <mat-tab label="Living">
     <mat-spinner *ngIf="living.length === 0"></mat-spinner>
-    <div *ngFor="let r of living">
+    <mat-card *ngFor="let r of living">
       <b>{{r.label}} Pokédex:</b>
       {{r.count}}/{{r.total}}
       <br>
@@ -26,12 +26,12 @@
         <sprite-pokemon *ngIf="!sprite.registered" badge="{{sprite.badge}}" class="uncaught">
         </sprite-pokemon>
       </span>
-    </div>
+    </mat-card>
   </mat-tab>
 
   <mat-tab label="Shiny">
     <mat-spinner *ngIf="shiny.length === 0"></mat-spinner>
-    <div *ngFor="let r of shiny">
+    <mat-card *ngFor="let r of shiny">
       <b>{{r.label}} Pokédex:</b>
       {{r.count}}/{{r.total}}
       <br>
@@ -41,38 +41,42 @@
         <sprite-pokemon *ngIf="!sprite.registered" badge="{{sprite.badge}}" class="uncaught">
         </sprite-pokemon>
       </span>
-    </div>
+    </mat-card>
   </mat-tab>
 
   <mat-tab label="Unown">
-    <mat-spinner *ngIf="unown.sprites.length === 0"></mat-spinner>
-    <b>{{unown.label}} Pokédex</b>
-    {{unown.count}}/{{unown.total}}
-    <br>
-    <span *ngFor="let sprite of unown.sprites">
-      <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" dialog="true">
-      </sprite-pokemon>
-      <sprite-pokemon *ngIf="!sprite.registered" badge="{{sprite.badge}}" class="uncaught">
-      </sprite-pokemon>
-    </span>
+    <mat-card>
+      <mat-spinner *ngIf="unown.sprites.length === 0"></mat-spinner>
+      <b>{{unown.label}} Pokédex</b>
+      {{unown.count}}/{{unown.total}}
+      <br>
+      <span *ngFor="let sprite of unown.sprites">
+        <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" dialog="true">
+        </sprite-pokemon>
+        <sprite-pokemon *ngIf="!sprite.registered" badge="{{sprite.badge}}" class="uncaught">
+        </sprite-pokemon>
+      </span>
+    </mat-card>
   </mat-tab>
 
   <mat-tab label="Variants">
-    <mat-spinner *ngIf="variants.sprites.length === 0"></mat-spinner>
-    <b>{{variants.label}} Pokédex</b>
-    {{variants.count}}/{{variants.total}}
-    <br>
-    <small>
-      <a href="{{variantsFr}}" target="_blank">
-        Request new variant
-      </a>
-    </small>
-    <br>
-    <span *ngFor="let sprite of variants.sprites">
-      <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" dialog="true">
-      </sprite-pokemon>
-      <sprite-pokemon *ngIf="!sprite.registered" badge="{{sprite.badge}}" class="uncaught">
-      </sprite-pokemon>
-    </span>
+    <mat-card>
+      <mat-spinner *ngIf="variants.sprites.length === 0"></mat-spinner>
+      <b>{{variants.label}} Pokédex</b>
+      {{variants.count}}/{{variants.total}}
+      <br>
+      <small>
+        <a href="{{variantsFr}}" target="_blank">
+          Request new variant
+        </a>
+      </small>
+      <br>
+      <span *ngFor="let sprite of variants.sprites">
+        <sprite-pokemon *ngIf="sprite.registered" badge="{{sprite.badge}}" dialog="true">
+        </sprite-pokemon>
+        <sprite-pokemon *ngIf="!sprite.registered" badge="{{sprite.badge}}" class="uncaught">
+        </sprite-pokemon>
+      </span>
+    </mat-card>
   </mat-tab>
 </mat-tab-group>

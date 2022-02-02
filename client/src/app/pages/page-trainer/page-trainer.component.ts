@@ -4,6 +4,8 @@ import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { Users } from '../../../../../shared/src/server-types';
 
+declare var window: any;
+
 @Component({
   selector: 'app-page-trainer',
   templateUrl: './page-trainer.component.html',
@@ -69,6 +71,7 @@ export class PageTrainerComponent implements OnInit {
       if (user) {
         this.user = user
         this.settings = user.settings
+        this.updateTheme()
       }
     })
   }
@@ -103,10 +106,27 @@ export class PageTrainerComponent implements OnInit {
       this.snackbar.open('Your setting was updated', '', {
         duration: 3000,
       })
+      if (key === 'theme') {
+        this.updateTheme()
+      }
     } catch (e: any) {
       this.snackbar.open(e.message, '', {
         duration: 5000,
       })
+    }
+  }
+
+  updateTheme() {
+    if (this.settings!.theme === 'dark') {
+      localStorage.setItem('darktheme', 'true')
+      window.setDarkMode(true)
+    } else  if (this.settings!.theme === 'light') {
+      localStorage.setItem('darktheme', 'false')
+      window.setDarkMode(false)
+    } else {
+      localStorage.setItem('darktheme', 'false')
+      const dark = window.matchMedia('(prefers-color-scheme: dark)').matches
+      window.setDarkMode(dark)
     }
   }
 

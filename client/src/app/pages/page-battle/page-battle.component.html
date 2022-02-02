@@ -25,6 +25,7 @@
       {{tier}}
     </mat-radio-button>
   </mat-radio-group>
+  <br><br>
   <p>
     For {{selectedTier}}, select {{tiers[selectedTier].rules.slots}} Pokémon.
 
@@ -44,7 +45,6 @@
   <li *ngFor="let info of battleInfo">
     {{info}}
   </li>
-  <br><br>
   <mat-slide-toggle [(ngModel)]="isPractice">
     Practice (No time limit)
   </mat-slide-toggle>

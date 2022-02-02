@@ -18,6 +18,18 @@
   background-image: none !important;
 }
 
+:host(.uncaught) img {
+  filter: grayscale(100%);
+  opacity: 0.5;
+  cursor: initial;
+}
+
+:host(.invalid) img {
+  filter: contrast(0);
+  opacity: 1;
+  cursor: initial;
+}
+
 img {
   display: block;
   width: 40px;

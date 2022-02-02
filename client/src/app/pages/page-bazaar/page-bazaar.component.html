@@ -1,6 +1,8 @@
 <mat-card>
   <h1>Bazaar</h1>
-  <button mat-button (click)="refresh()">R</button>
+  <button mat-button (click)="refresh()">
+    <mat-icon>refresh</mat-icon>
+  </button>
   <p>The open bazaar features traveling merchants from all over.</p>
 
   <div *ngFor="let m of merchants">

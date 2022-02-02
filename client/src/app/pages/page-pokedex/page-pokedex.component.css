@@ -3,22 +3,10 @@
   padding: 10px;
 }
 
-.badge {
+sprite-pokemon {
   padding: 8px;
   cursor: pointer;
   display: inline-block;
-}
-
-.badge.uncaught {
-  filter: grayscale(100%);
-  opacity: 0.5;
-  cursor: initial;
-}
-
-.badge.uncaught.invalid {
-  filter: contrast(0);
-  opacity: 1;
-  cursor: initial;
 }
 
 #dex-view-label, #dex-view {
