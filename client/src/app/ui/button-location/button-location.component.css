@@ -1,6 +1,5 @@
-paper-dialog {
-  min-width: 400px;
-  border-radius: 16px;
+button {
+  color: var(--toolbar-text-color);
 }
 
 div[secondary] {

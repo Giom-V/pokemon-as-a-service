@@ -45,6 +45,7 @@ const isDusk = (localDate: Spacetime) => {
 export class ButtonLocationComponent implements OnInit {
   @ViewChild('dialog') dialog: ElementRef
   user?: Users.Doc
+  forecast?: WeatherType
   forecastIcon: string = "wb_sunny"
 
   current?: Location
@@ -79,6 +80,7 @@ export class ButtonLocationComponent implements OnInit {
       this.nextLocation = user.location
       const location = user.location
       const forecast = await this.locations.getForecast(location)
+      this.forecast = forecast
       this.forecastIcon = iconMap[forecast]
       let loc = spacetime()
       loc = loc.goto(this.current.timezone)
