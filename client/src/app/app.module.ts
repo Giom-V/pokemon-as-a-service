@@ -56,6 +56,8 @@ import { ItemsDatalistComponent } from './ui/items-datalist/items-datalist.compo
 import { PageTradeComponent } from './pages/page-trade/page-trade.component';
 import { PageEncounterComponent } from './pages/page-encounter/page-encounter.component';
 import { PageRaidComponent } from './pages/page-raid/page-raid.component';
+import { ButtonNotificationsComponent } from './ui/button-notifications/button-notifications.component';
+import { ButtonLocationComponent } from './ui/button-location/button-location.component';
 
 @NgModule({
   declarations: [
@@ -98,6 +100,8 @@ import { PageRaidComponent } from './pages/page-raid/page-raid.component';
     PageTradeComponent,
     PageEncounterComponent,
     PageRaidComponent,
+    ButtonNotificationsComponent,
+    ButtonLocationComponent,
   ],
   imports: [
     BrowserModule,

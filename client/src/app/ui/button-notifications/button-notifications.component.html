@@ -1,0 +1,34 @@
+<button mat-icon-button aria-label="Notifications" (click)="showNotifications()">
+  <mat-icon *ngIf="notifications.length === 0">
+    notifications_none
+  </mat-icon>
+  <mat-icon *ngIf="notifications.length > 0 && newNotifications > 0">
+    notifications_active
+  </mat-icon>
+  <mat-icon *ngIf="notifications.length > 0 && newNotifications === 0">
+    notifications
+  </mat-icon>
+</button>
+
+<dialog #dialog>
+  <h1>My Notifications</h1>
+  <ul>
+    <li *ngFor="let item of notifications">
+      <img *ngIf="item.cat === 'GTS_COMPLETE'"
+        src="/images/sprites/items/potw-item-pokeball.png" />
+      <img *ngIf="item.cat === 'RAID_RESET'"
+        src="/images/sprites/items/potw-item-pokeball.png" />
+      <img *ngIf="item.cat === 'RAID_COMPLETE'"
+        src="/images/sprites/items/potw-item-raidpass.png" />
+      <img *ngIf="item.cat === 'RAID_EXPIRE'"
+        src="/images/sprites/items/potw-item-pokeball.png" />
+      <a href="{{item.link}}">
+        {{item.msg}}
+      </a>
+    </li>
+  </ul>
+
+  <button mat-button (click)="close()">
+    Close
+  </button>
+</dialog>

@@ -25,12 +25,6 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
   @ViewChild('dmove') dmove?: ElementRef
   firestoreManual: boolean = false
   forecastIcon: string = 'reply_all' // TODO Move to dedicated button
-  notifications = 0
-  ackedNotificationCount = 0
-
-  get newNotifications() {
-    return this.notifications - this.ackedNotificationCount
-  }
 
   constructor(
     private firebase: FirebaseService,
@@ -39,10 +33,9 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.firebase.init()
-    this.firebase.subscribeUser().subscribe(user => {
+    this.firebase.subscribeUser(user => {
       if (user) {
         this.firestoreManual = user.settings.disableRealtime
-        this.notifications = user.notifications.length
       } else {
         this.firestoreManual = false
       }
@@ -56,11 +49,6 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
       this.movedialog!,
       this.dmove!,
     )
-  }
-
-  showNotifications() {
-    alert('TODO')
-    this.ackedNotificationCount = this.notifications
   }
 
   async refreshUser() {

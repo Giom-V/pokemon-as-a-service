@@ -1,0 +1,79 @@
+<button mat-icon-button aria-label="Weather" (click)="show()">
+  <mat-icon>{{forecastIcon}}</mat-icon>
+</button>
+
+<dialog #dialog>
+  <h1>
+    <a id="head">
+      {{current.flag}} {{current.label}}
+    </a>
+  </h1>
+  <div id="details">
+    <small>{{user.location}} &mdash; {{current.timezone}}</small>
+  </div>
+  <br><br>
+
+  <strong>Current Forecast</strong>
+  <mat-icon>{{forecastIcon}}</mat-icon> {{current.forecast}}
+  <br>
+
+  <strong>Region:</strong> {{current.region}}
+  <br>
+
+  <strong>Terrain:</strong> {{current.terrain}}
+  <br>
+
+  <strong>Geolocation:</strong> {{current.hemiLat}} // {{current.hemiLong}}
+  <br>
+
+  <!-- Season -->
+  <span>
+    It is currently <em>{{season}}</em>
+  </span>
+  <br>
+
+  <!-- Time of Day -->
+  <strong>Local Time:</strong> {{localTimeString}} ({{localTimeDay}})
+  <br>
+
+  <!-- Swarms -->
+  <span>
+    There are swarms of <strong>{{swarm}}</strong> around.
+  </span>
+  <br>
+
+  <!-- Events -->
+  <small *ngIf="eventsString">
+    There are some events nearby: <i>{{eventsString}}</i>
+  </small> 
+  <br>
+
+  <!-- Special Location Info -->
+  <i *ngIf="current.magneticField">
+    This area seems to have an unusually strong magnetic field.
+  </i>
+  <br>
+  <i *ngIf="current.mossyRock">
+    The rocks nearby are covered in a thick moss.
+  </i>
+  <i *ngIf="current.icyRock">
+    This rocks nearby are covered in a thick layer of ice.
+  </i>
+  <br>
+
+  <select [(ngModel)]="nextLocation" (change)="travel()">
+    <option *ngFor="let item of allLocations" [value]="item.id">
+      {{item.id}} - {{item.label}}
+    </option>
+  </select>
+  <br>
+
+  <a href="{{locationFr}}" target="_blank">
+    Add new location
+  </a>
+
+  <br><br>
+  <button mat-button (click)="close()">
+    Close
+  </button>
+</dialog>

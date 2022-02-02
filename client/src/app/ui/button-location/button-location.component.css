@@ -1,0 +1,12 @@
+paper-dialog {
+  min-width: 400px;
+  border-radius: 16px;
+}
+
+div[secondary] {
+  font-size: x-small;
+}
+
+dialog {
+  font-size: 11pt;
+}

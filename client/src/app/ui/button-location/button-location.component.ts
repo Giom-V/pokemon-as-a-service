@@ -1,0 +1,117 @@
+import { ElementRef, SimpleChanges } from '@angular/core';
+import { OnChanges } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import spacetime, { Spacetime } from 'spacetime';
+import { LinksService } from 'src/app/links.service';
+import { FirebaseService } from 'src/app/service/firebase.service';
+import { LocationService } from 'src/app/service/location.service';
+import { Badge } from '../../../../../shared/src/badge3';
+import { Globe, Location, season, Season, WeatherType } from '../../../../../shared/src/locations-list';
+import { MAGNETTRAIN_PASS } from '../../../../../shared/src/quests';
+import { Users } from '../../../../../shared/src/server-types';
+import { Swarms } from '../../../../../shared/src/swarms';
+import { LocationId } from '../../../../../shared/src/type-location';
+
+const iconMap: Record<WeatherType, string> = {
+  Cloudy: 'wb_cloudy',
+  'Diamond Dust': 'flare',
+  Fog: 'reorder',
+  'Heat Wave': 'whatshot',
+  Rain: 'invert_colors',
+  Sandstorm: 'blur_on',
+  Snow: 'ac_unit',
+  Sunny: 'wb_sunny',
+  Thunderstorm: 'flash_on',
+  Windy: 'reply_all',
+}
+
+const timeOfDay = (localDate: Spacetime) => {
+  if (localDate.hour() > 6 && localDate.hour() <= 18) {
+    return 'Day'
+  }
+  return 'Night'
+}
+
+const isDusk = (localDate: Spacetime) => {
+  return localDate.hour() === 19 // 7pm
+}
+
+@Component({
+  selector: 'button-location',
+  templateUrl: './button-location.component.html',
+  styleUrls: ['./button-location.component.css']
+})
+export class ButtonLocationComponent implements OnInit {
+  @ViewChild('dialog') dialog: ElementRef
+  user?: Users.Doc
+  forecastIcon: string = "wb_sunny"
+
+  current?: Location
+  season?: string
+  swarm?: string
+  localTimeString?: string
+  localTimeDay?: string
+  eventsString: string
+
+  nextLocation?: LocationId | string
+  allLocations = Object.entries(Globe).map(([k, v]) => ({id: k, label: v.label}))
+
+  locationFr?: string
+
+  get hasTransitPass() {
+    return this.user?.hiddenItemsFound.includes(MAGNETTRAIN_PASS)
+  }
+
+  constructor(
+    private firebase: FirebaseService,
+    private locations: LocationService,
+    private links: LinksService,
+    private snackbar: MatSnackBar,
+  ) {}
+
+  async ngOnInit() {
+    await this.links.init()
+    this.locationFr = this.links.templates.location
+    this.firebase.subscribeUser(async user => {
+      this.user = user
+      this.current = Globe[user.location]
+      this.nextLocation = user.location
+      const location = user.location
+      const forecast = await this.locations.getForecast(location)
+      this.forecastIcon = iconMap[forecast]
+      let loc = spacetime()
+      loc = loc.goto(this.current.timezone)
+
+      this.localTimeString = loc.format('{time}')
+      this.localTimeDay = (() => {
+        if (isDusk(loc)) {
+          return 'Dusk'
+        }
+        return timeOfDay(loc)
+      })()
+
+      this.season = season(this.current, new Date())
+      this.eventsString = await this.locations.getEvents()
+
+      this.swarm = Badge.fromLegacy(Swarms[this.current.region]).toLabel()
+    })
+  }
+
+  show() {
+    this.dialog!.nativeElement.showModal()
+  }
+
+  close() {
+    this.dialog!.nativeElement.close()
+  }
+
+  async travel() {
+    try {
+      await this.firebase.exec('user_location', {location: this.nextLocation})
+      this.firebase.refreshUser()
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
+  }
+}
