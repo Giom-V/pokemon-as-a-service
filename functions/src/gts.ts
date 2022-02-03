@@ -130,9 +130,9 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
     const data = entries[i]! as GtsQueryEntry
     const speciesId = data.speciesId.startsWith('potw-') ?
       Badge.fromLegacy(data.speciesId) : new Badge(data.speciesId)
-    const lookingForId = data.speciesId.startsWith('potw-') ?
-      Badge.fromLegacy(data.speciesId) : new Badge(data.speciesId)
-    const badgeString = new TeamsBadge(data.speciesId).toSimple()
+    const lookingForId = data.lookingForId.startsWith('potw-') ?
+      Badge.fromLegacy(data.lookingForId) : new Badge(data.lookingForId)
+    const badgeString = speciesId.toSimple()
     try {
       const noteworthy = (() => {
         if (tradeEvolutionsMap[badgeString]) {
@@ -158,7 +158,7 @@ exports.gts_query = functions.https.onCall(async (data, context) => {
         /**
          * @deprecated
          */
-        legacySpeciesId: lookingForId.toLegacyString(),
+        legacySpeciesId: speciesId.toLegacyString(),
         /**
          * @deprecated
          */

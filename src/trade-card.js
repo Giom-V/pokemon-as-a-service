@@ -145,7 +145,7 @@ class TradeCard extends PolymerElement {
     const offering = this.entry.speciesId.startsWith('potw-') ?
       Badge.fromLegacy(this.entry.speciesId) : new Badge(this.entry.speciesId)
     const seeking = this.entry.lookingForId.startsWith('potw-') ?
-      Badge.fromLegacy(this.entry.speciesId) : new Badge(this.entry.speciesId)
+      Badge.fromLegacy(this.entry.lookingForId) : new Badge(this.entry.lookingForId)
     this.dispatchEvent(new CustomEvent('open trade card menu dialog', {
       bubbles: true,
       composed: true,
