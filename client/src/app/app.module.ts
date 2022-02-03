@@ -58,6 +58,7 @@ import { PageEncounterComponent } from './pages/page-encounter/page-encounter.co
 import { PageRaidComponent } from './pages/page-raid/page-raid.component';
 import { ButtonNotificationsComponent } from './ui/button-notifications/button-notifications.component';
 import { ButtonLocationComponent } from './ui/button-location/button-location.component';
+import { PageMovedeleterComponent } from './pages/page-movedeleter/page-movedeleter.component';
 
 @NgModule({
   declarations: [
@@ -102,6 +103,7 @@ import { ButtonLocationComponent } from './ui/button-location/button-location.co
     PageRaidComponent,
     ButtonNotificationsComponent,
     ButtonLocationComponent,
+    PageMovedeleterComponent,
   ],
   imports: [
     BrowserModule,

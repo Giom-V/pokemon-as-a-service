@@ -73,7 +73,6 @@ export class PokemonDialogComponent implements OnInit {
       if (user) {
         this.entries = PokemonEntries(user.pokemon!) as [PokemonId, number][]
         this.usePredicate(() => true)
-        this.refilter()
       } else {
         this.entries = []
       }
@@ -169,6 +168,7 @@ export class PokemonDialogComponent implements OnInit {
     this.predicatedEntries = this.entries.filter(([p, _]) => {
       return fn(p)
     })
+    this.refilter()
   }
 
   /**
