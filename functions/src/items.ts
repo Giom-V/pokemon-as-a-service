@@ -221,8 +221,8 @@ export const move_tutor = functions.https.onCall(async (data: MoveTutorRequest, 
 
     user.items.heartscale! -= 4 // Deduct
     removePokemon(user, species)
-    badge.personality.variant = tutorId
-    addPokemon(user, badge)
+    species.personality.variant = tutorId
+    addPokemon(user, species)
 
     t.update<Users.Doc>(userDoc.ref, {
       pokemon: user.pokemon,
@@ -251,25 +251,25 @@ interface MoveDeleterRequest {
 
 export const move_deleter = functions.https.onCall(async (data: MoveDeleterRequest, context) => {
   const {uid} = context.auth!
-  const {species} = data
+  const species = data.species.startsWith('potw-') ?
+    Badge.fromLegacy(data.species) : new Badge(data.species)
 
   const {badge} = await db.runTransaction(async (t) => {
     const userDoc = await t.get<Users.Doc>(db.collection('users').doc(uid)._raw)
     const user = userDoc.data()
-    if (!hasPokemon(user, species)) {
+    if (!hasPokemon(user, species.toLegacyString())) {
       throw new functions.https.HttpsError('failed-precondition',
         `User does not have Pokemon ${species}.`)
     }
 
-    const badge = Badge.fromLegacy(species)
-    if (badge.personality.variant === undefined) {
+    if (species.personality.variant === undefined) {
       throw new functions.https.HttpsError('failed-precondition',
-        `You cannot remove moves from Pokemon ${species}.`)
+        `You cannot remove moves from Pokemon ${species.toString()}.`)
     }
 
-    removePokemon(user, badge)
-    badge.personality.variant = undefined // Null-ify var
-    addPokemon(user, badge)
+    removePokemon(user, species)
+    species.personality.variant = undefined // Null-ify var
+    addPokemon(user, species)
 
     t.update<Users.Doc>(userDoc.ref, {
       currentBadges: user.currentBadges,
