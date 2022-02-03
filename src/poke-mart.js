@@ -17,6 +17,7 @@ import { ObjectEntries } from './utils.js';
 import { datastore, get } from './shared/pokemon.js';
 import { TeamsBadge } from './shared/badge2.js';
 import { getAllPokemon } from './shared/badge-inflate.js';
+import { Badge } from './shared/badge3.js';
 
 class PokeMart extends PolymerElement {
   static get template() {
@@ -465,8 +466,9 @@ class PokeMart extends PolymerElement {
     console.log(filter)
     this.$.pokemon.useFilter(filter)
     this.$.pokemon.openDialog()
-    this.$.pokemon.onConfirm = ([selection]) => {
-      const pkmn = get(selection)
+    this.$.pokemon.onConfirm = ([_, selection]) => {
+      const badge = new Badge(selection)
+      const pkmn = get(badge.toLegacyString())
       const novelMoves = pkmn.novelMoves[3]
       // Show confirmation
       document.getElementById('quest-dialog-head').innerText = 'Confirm Tutoring'
@@ -502,8 +504,9 @@ class PokeMart extends PolymerElement {
     const filter = this.playerPokemon.filter(b => new TeamsBadge(b).variant)
     this.$.pokemon.useFilter(filter)
     this.$.pokemon.openDialog()
-    this.$.pokemon.onConfirm = ([selection]) => {
-      const pkmn = get(selection)
+    this.$.pokemon.onConfirm = ([_, selection]) => {
+      const badge = new Badge(selection)
+      const pkmn = get(badge.toLegacyString())
       // Show confirmation
       document.getElementById('quest-dialog-head').innerText = 'Confirm Tutoring'
       document.getElementById('quest-dialog-details').innerHTML = `
