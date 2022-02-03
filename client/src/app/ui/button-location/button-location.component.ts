@@ -75,6 +75,7 @@ export class ButtonLocationComponent implements OnInit {
     await this.links.init()
     this.locationFr = this.links.templates.location
     this.firebase.subscribeUser(async user => {
+      if (!user) return
       this.user = user
       this.current = Globe[user.location]
       this.nextLocation = user.location

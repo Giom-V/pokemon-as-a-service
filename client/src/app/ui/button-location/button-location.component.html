@@ -4,12 +4,10 @@
 
 <dialog #dialog>
   <h1>
-    <a id="head">
-      {{current.flag}} {{current.label}}
-    </a>
+    {{current?.flag}} {{current?.label}}
   </h1>
   <div id="details">
-    <small>{{user.location}} &mdash; {{current.timezone}}</small>
+    <small>{{user?.location}} &mdash; {{current?.timezone}}</small>
   </div>
   <br><br>
 
@@ -18,13 +16,13 @@
   {{forecast}}
   <br>
 
-  <strong>Region:</strong> {{current.region}}
+  <strong>Region:</strong> {{current?.region}}
   <br>
 
-  <strong>Terrain:</strong> {{current.terrain}}
+  <strong>Terrain:</strong> {{current?.terrain}}
   <br>
 
-  <strong>Geolocation:</strong> {{current.hemiLat}} // {{current.hemiLong}}
+  <strong>Geolocation:</strong> {{current?.hemiLat}} / {{current?.hemiLong}}
   <br>
 
   <!-- Season -->
@@ -50,14 +48,14 @@
   <br>
 
   <!-- Special Location Info -->
-  <i *ngIf="current.magneticField">
+  <i *ngIf="current?.magneticField">
     This area seems to have an unusually strong magnetic field.
   </i>
   <br>
-  <i *ngIf="current.mossyRock">
+  <i *ngIf="current?.mossyRock">
     The rocks nearby are covered in a thick moss.
   </i>
-  <i *ngIf="current.icyRock">
+  <i *ngIf="current?.icyRock">
     This rocks nearby are covered in a thick layer of ice.
   </i>
   <br>
