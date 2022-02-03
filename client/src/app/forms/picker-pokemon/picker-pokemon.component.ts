@@ -5,6 +5,8 @@ import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { SpritePokemonComponent } from 'src/app/ui/sprite-pokemon/sprite-pokemon.component';
 import { PokedexDialog } from 'src/app/dialogs/pokedex/pokedex.component';
 import { Subject } from 'rxjs';
+import { Badge, MATCH_GTS } from '../../../../../shared/src/badge3';
+import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
 
 interface SelectionInternal {
   species: PokemonId
@@ -21,11 +23,17 @@ export class PickerPokemonComponent implements OnInit {
   readonly selection: Subject<PokemonId[]> = new Subject()
   useCel = false
   entries: [PokemonId, number][] = []
+  filteredEntries: [PokemonId, number][] = []
+  filter?: string = ''
   _count: number = 0
   _selection: SelectionInternal[] = []
 
   get count() {
-    return this._count.toLocaleString()
+    if (this.filteredEntries.length === 0) return 0
+    return Object.values(this.filteredEntries)
+      .map(([_, n]) => n)
+      .reduce((p, c) => p + c)
+      .toLocaleString()
   }
 
   array(count: number) {
@@ -37,11 +45,11 @@ export class PickerPokemonComponent implements OnInit {
   ngOnInit(): void {
     this.firebase.subscribeUser(user => {
       if (user) {
-        this.entries = Object.entries(user.pokemon!) as [PokemonId, number][]
-        this._count = Object.values(user.pokemon!).reduce((p, c) => p + c)
+        this.entries = PokemonEntries(user.pokemon!) as [PokemonId, number][]
+        console.log(user.pokemon!, this.entries)
+        this.refilter()
       } else {
         this.entries = []
-        this._count = 0
       }
     })
   }
@@ -68,5 +76,23 @@ export class PickerPokemonComponent implements OnInit {
       return 'selected'
     }
     return ''
+  }
+
+  match(id: PokemonId) {
+    this.filter = ''
+    this.filteredEntries = this.entries.filter(([p, _]) => {
+      const matcher = Badge.match(id, [p], MATCH_GTS)
+      return matcher.match
+    })
+  }
+
+  refilter() {
+    this.filteredEntries = this.entries.filter(([p, _]) => {
+      const label = new Badge(p).toLabel()
+      if (!label.toLowerCase().includes(this.filter.toLowerCase())) {
+        return false
+      }
+      return true
+    })
   }
 }

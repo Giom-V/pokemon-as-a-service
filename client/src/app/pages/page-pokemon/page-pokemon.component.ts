@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FirebaseService } from 'src/app/service/firebase.service';
-import { TPokemon } from '../../../../../shared/src/badge-inflate';
+import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 
 @Component({
@@ -18,7 +18,7 @@ export class PagePokemonComponent {
     this.view = 'map'
     this.firebase.subscribeUser(user => {
       if (user) {
-        this.pokemon = Object.entries(user.pokemon) as [PokemonId, number][]
+        this.pokemon = PokemonEntries(user.pokemon) as [PokemonId, number][]
       }
     })
   }

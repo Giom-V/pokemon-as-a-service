@@ -17,8 +17,9 @@
             (mouseover)="hover(entry[0])" (mouseout)="unhover()">
           </sprite-pokemon>
         </span>
-        <mat-paginator [length]="count"
+        <mat-paginator #paginator [length]="count"
           [pageSize]="30"
+          (page)="slice($event)"
           hidePageSize="true"
           aria-label="Select page">
         </mat-paginator>

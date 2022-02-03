@@ -1,4 +1,4 @@
-<input type="search" placeholder="Filter" id="filter" />
+<input type="search" placeholder="Filter" [(ngModel)]="filter" (input)="refilter()" />
 <span id="filter-ctx"></span>
 <button id="cel-help" *ngIf="useCel">
   Help
@@ -6,7 +6,7 @@
 {{count}}
 <br>
 <div *ngIf="multiple !== 'true'">
-  <span *ngFor="let entry of entries">
+  <span *ngFor="let entry of filteredEntries">
     <sprite-pokemon *ngFor="let i of array(entry[1])"
       badge="{{entry[0]}}" dialog="true">
     </sprite-pokemon>
@@ -14,7 +14,7 @@
 </div>
 
 <div *ngIf="multiple === 'true'">
-  <span *ngFor="let entry of entries">
+  <span *ngFor="let entry of filteredEntries">
     <sprite-pokemon *ngFor="let i of array(entry[1]); index as n"
       (click)="handle(entry[0], n)"
       badge="{{entry[0]}}" class="{{spriteClass(entry[0], n)}}">

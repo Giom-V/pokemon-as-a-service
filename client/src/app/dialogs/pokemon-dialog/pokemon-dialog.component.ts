@@ -6,6 +6,9 @@ import * as Sprite from '../../../../../shared/src/sprites';
 import { Badge, MATCH_GTS } from '../../../../../shared/src/badge3';
 import { PokemonId } from '../../../../../shared/src/pokemon/types';
 import { Subject } from 'rxjs';
+import { PokemonEntries } from '../../../../../shared/src/pokemon-entries';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { AfterViewInit } from '@angular/core';
 
 interface SelectionInternal {
   species: PokemonId
@@ -13,6 +16,8 @@ interface SelectionInternal {
 }
 
 type Event = 'CLOSE'
+
+type Predicate = (pkmn: PokemonId) => boolean
 
 @Component({
   selector: 'pokemon-dialog',
@@ -22,7 +27,10 @@ type Event = 'CLOSE'
 export class PokemonDialogComponent implements OnInit {
   @Input('show') show: string = 'true'
   @ViewChild('dialog') dialog?: ElementRef
+  @ViewChild('paginator') paginator?: MatPaginator
   entries: [PokemonId, number][] = []
+  predicatedEntries: [PokemonId, number][] = []
+  filteredEntries: [PokemonId, number][] = []
   filterPageBadges: [PokemonId, number][] = []
   /* Hover */
   hoverName: string = ''
@@ -35,7 +43,7 @@ export class PokemonDialogComponent implements OnInit {
   hoverSpDefense: string = '0'
   hoverSpeed: string = '0'
   hoverMoves: string = ''
-  filter?: string
+  filter: string = ''
   _selection: SelectionInternal[] = []
   readonly selection: Subject<PokemonId[]> = new Subject()
   readonly events: Subject<Event> = new Subject()
@@ -45,8 +53,8 @@ export class PokemonDialogComponent implements OnInit {
   ) {}
 
   get count() {
-    if (this.filterPageBadges.length === 0) return 0
-    return Object.values(this.filterPageBadges)
+    if (this.filteredEntries.length === 0) return 0
+    return Object.values(this.filteredEntries)
       .map(([_, n]) => n)
       .reduce((p, c) => p + c)
       .toLocaleString()
@@ -63,8 +71,9 @@ export class PokemonDialogComponent implements OnInit {
   ngOnInit(): void {
     this.firebase.subscribeUser(user => {
       if (user) {
-        this.entries = Object.entries(user.pokemon!) as [PokemonId, number][]
-        this.filterPageBadges = this.entries
+        this.entries = PokemonEntries(user.pokemon!) as [PokemonId, number][]
+        this.usePredicate(() => true)
+        this.refilter()
       } else {
         this.entries = []
       }
@@ -112,7 +121,7 @@ export class PokemonDialogComponent implements OnInit {
     this._selection = []
     this.selection.next([])
     this.filter = ''
-    this.filterPageBadges = this.entries
+    this.usePredicate(() => true)
   }
 
   isSelected(species: PokemonId, index: number) {
@@ -141,19 +150,63 @@ export class PokemonDialogComponent implements OnInit {
 
   match(id: PokemonId) {
     this.filter = ''
-    this.filterPageBadges = this.entries.filter(([p, _]) => {
+    this.filterPageBadges = this.predicatedEntries.filter(([p, _]) => {
       const matcher = Badge.match(id, [p], MATCH_GTS)
       return matcher.match
     })
   }
 
+  /**
+   * Runs a custom preciate for each entry to decide whether this Pokemon
+   * should be filtered or not. This takes place before the user-facing
+   * filter. This can be useful in contexts such as Move Deleter where the
+   * Pokemon must be a variant but in a scalable way.
+   *
+   * @param fn The predicate function that takes in a Pokemon ID and must
+   * return a boolean.
+   */
+  usePredicate(fn: Predicate) {
+    this.predicatedEntries = this.entries.filter(([p, _]) => {
+      return fn(p)
+    })
+  }
+
+  /**
+   * Runs the filter on our predicated entries based on a user-provided
+   * text entry.
+   */
   refilter() {
-    this.filterPageBadges = this.entries.filter(([p, _]) => {
+    this.filteredEntries = this.predicatedEntries.filter(([p, _]) => {
+      if (!this.filter) return true
       const label = new Badge(p).toLabel()
       if (!label.toLowerCase().includes(this.filter.toLowerCase())) {
         return false
       }
       return true
     })
+    this.slice({pageIndex: 0, length: 1, pageSize: 1})
+  }
+
+  /**
+   * Perform a "slice" on the larger filteredEntries array to
+   * make it fit in the 30-entry page of the dialog
+   * @param event Event or pseudo-event that occurs when paginator is clicked.
+   */
+  slice(event: PageEvent) {
+    const pageIndex = event.pageIndex
+    const min = pageIndex * 30 // eg. 0
+    const max = (pageIndex + 1) * 30 // eg. 30
+    const page = []
+    let index = 0
+    this.filteredEntries.forEach(([key, value]) => {
+      if (index > max) return
+      for (let j = 0; j < value; j++) {
+        index++
+        if (index > min && index <= max) {
+          page.push([key, 1])
+        }
+      }
+    })
+    this.filterPageBadges = page
   }
 }
