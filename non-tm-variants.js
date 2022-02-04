@@ -25,7 +25,7 @@ for (const [key, pokemon] of Object.entries(datastore)) {
   if (pokemon.novelMoves) {
     for (let i = 1; i < pokemon.novelMoves.length; i++) {
       let canChange = false
-      if (i === 3) continue
+      if (i === 3) continue // tutor3
       for (let j = 0; j < pokemon.novelMoves[i].length; j++) {
         const move = pokemon.novelMoves[i][j];
         if (moves.has(move)) {

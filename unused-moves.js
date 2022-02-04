@@ -14,6 +14,21 @@ const validMoveTutors3 = [
   'Power Gem',
 ]
 
+const introducedGen6 = [
+  "Aromatic Mist", "Baby-Doll Eyes", "Belch", "Boomburst", "Celebrate",
+  "Confide", "Crafty Shield", "Dazzling Gleam", "Disarming Voice",
+  "Draining Kiss", "Eerie Impulse", "Electric Terrain", "Electrify",
+  "Fairy Lock", "Fairy Wind", "Fell Stinger", "Flower Shield",
+  "Flying Press", "Forest’s Curse", "Freeze-Dry", "Geomancy",
+  "Grassy Terrain", "Happy Hour", "Hold Back", "Infestation",
+  "Ion Deluge", "King’s Shield", "Land’s Wrath", "Magnetic Flux",
+  "Mat Block", "Misty Terrain", "Moonblast", "Mystical Fire", "Noble Roar",
+  "Nuzzle", "Oblivion Wing", "Parabolic Charge", "Parting Shot",
+  "Petal Blizzard", "Phantom Force", "Play Nice", "Play Rough", "Powder",
+  "Power-Up Punch", "Rototiller", "Spiky Shield", "Sticky Web", "Topsy-Turvy",
+  "Trick-or-Treat", "Venom Drench", "Water Shuriken",
+]
+
 function addMove(move) {
   if (usedMap.has(move)) {
     usedMap.set(move, usedMap.get(move) + 1)
@@ -72,7 +87,7 @@ if (!process.argv[2]) {
 // node unused-moves.js 123 10 spread
 //      ^ script name   ^   ^  ^________
 //                      pkmn max_count  filter
-// Filter: 'spread' | 'support' | 'recover' | 'special' | 'physical'
+// Filter: 'spread' | 'support' | 'recover' | 'special' | 'physical' | 'gen67'
 if (process.argv[2]) {
   // Fetch related to a single Pokemon
   (async () => {
@@ -101,6 +116,9 @@ if (process.argv[2]) {
       }
       if (process.argv[4] === 'tutor3') {
         if (!validMoveTutors3.includes(move)) continue
+      }
+      if (process.argv[4] === 'gen67') {
+        if (!introducedGen6.includes(move)) continue
       }
       if (number < max) {
         if (text.includes(move)) {
