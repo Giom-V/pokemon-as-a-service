@@ -277,7 +277,7 @@ export const move_deleter = functions.https.onCall(async (data: MoveDeleterReque
     })
 
     return {
-      badge,
+      species,
     }
   })
 
@@ -314,7 +314,7 @@ export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, cont
         `User does not have Pokemon ${species.toString()}.`)
     }
 
-    if (badge.personality.variant !== undefined) {
+    if (species.personality.variant !== undefined) {
       throw new functions.https.HttpsError('failed-precondition',
         `You cannot teach additional moves to Pokemon ${species.toString()}.`)
     }
@@ -331,15 +331,15 @@ export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, cont
     }
 
     user.items[item]!-- // Deduct
-    removePokemon(user, badge)
+    removePokemon(user, species)
 
     const move: MoveId = item.substring(3) as MoveId
-    badge.personality.variant = getVariantForMove(species.toString(), move)
-    if (badge.personality.variant === undefined || badge.personality.variant < 1) {
+    species.personality.variant = getVariantForMove(species.toString(), move)
+    if (badge.personality.variant === undefined || species.personality.variant < 1) {
       throw new functions.https.HttpsError('failed-precondition',
         `You cannot teach this move to ${species.toString()}.`)
     }
-    addPokemon(user, badge)
+    addPokemon(user, species)
 
     t.update<Users.Doc>(userDoc.ref, {
       pokemon: user.pokemon,
@@ -348,7 +348,7 @@ export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, cont
     })
 
     return {
-      badge,
+      species,
       move,
     }
   })
