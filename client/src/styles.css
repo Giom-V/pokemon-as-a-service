@@ -71,6 +71,11 @@ body.dark .mat-tab-label, body.dark .mat-tab-link {
   color: rgba(255, 255, 255, 0.87);
 }
 
+mat-paginator {
+  background-color: var(--card-background-color) !important;
+  color: var(--app-text-color) !important;
+}
+
 h1 {
   color: var(--h1-color);
 }
