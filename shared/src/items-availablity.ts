@@ -6,7 +6,7 @@ import { ItemId } from "./items-list";
 import * as P from './type-pokemon'
 import * as PI from './type-pokemon-ids'
 import * as Pkmn from './pokemon'
-import { MoveId } from "./type-move";
+import { MoveId } from "./type-move-meta";
 import randomItem from "./random-item";
 import * as B2 from './badge2'
 import { TPokemon } from "./badge-inflate";

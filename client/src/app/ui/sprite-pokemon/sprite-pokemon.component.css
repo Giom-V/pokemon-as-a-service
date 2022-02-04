@@ -52,6 +52,18 @@ img.var2 {
 img.var3 {
   background: url('/images/sprites/bgvar3.png');
 }
+img.var4 {
+  background: url('/images/sprites/bgvar4.png');
+}
+img.var5 {
+  background: url('/images/sprites/bgvar5.png');
+}
+img.var6 {
+  background: url('/images/sprites/bgvar6.png');
+}
+img.var7 {
+  background: url('/images/sprites/bgvar7.png');
+}
 
 img:hover {
   background-color: rgba(0, 0, 0, 0.1) !important
