@@ -1,0 +1,116 @@
+import { ElementRef, ViewChild } from '@angular/core';
+import { AfterViewInit } from '@angular/core';
+import { AfterViewChecked } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
+import { FirebaseService } from 'src/app/service/firebase.service';
+import { Badge, MATCH_REQS } from '../../../../../shared/src/badge3';
+import { ITEMS } from '../../../../../shared/src/items-list';
+import { get } from '../../../../../shared/src/pokemon';
+import { PokemonId } from '../../../../../shared/src/pokemon/types';
+import { ItemId } from '../../../../../shared/src/type-item';
+import {getEligiblePokemonForMove, getVariantForMove, ItemAvailability} from '../../../../../shared/src/items-availablity'
+import { MoveId } from '../../../../../shared/src/type-move-meta';
+
+enum Mode {
+  TM = 1,
+  Tutor3 = 3,
+}
+
+@Component({
+  selector: 'app-page-movetutor',
+  templateUrl: './page-movetutor.component.html',
+  styleUrls: ['./page-movetutor.component.css']
+})
+export class PageMovetutorComponent implements AfterViewInit {
+  @ViewChild('dialog') dialog: ElementRef
+  @ViewChild('pokemon') pokemon: PokemonDialogComponent
+  tms?: ItemId[] = []
+  selection?: PokemonId
+  selectionLabel?: string
+  currentMoves?: string[]
+  newMoves?: string[]
+  tm?: ItemId
+  mode: Mode = Mode.Tutor3
+
+  constructor(
+    private firebase: FirebaseService,
+    private snackbar: MatSnackBar,
+  ) { }
+
+  ngAfterViewInit(): void {
+    this.firebase.subscribeUser(user => {
+      if (user) {
+        this.tms = Object.keys(user.items).sort()
+          .filter(item => ITEMS[item]?.category === 'tms') as ItemId[]
+      }
+    })
+
+    this.pokemon.events.subscribe(ev => {
+      if (ev === 'CLOSE' && this.pokemon._selection) {
+        this.selection = this.pokemon._selection[0].species
+        const badge = new Badge(this.selection)
+        const pkmn = get(badge.toLegacyString())
+        this.selectionLabel = badge.toLabel()
+        this.currentMoves = pkmn.move
+
+        if (this.mode === Mode.Tutor3) {
+          badge.personality.variant = 3 // Tutor ID 3
+        } else if (this.mode === Mode.TM) {
+          const move = this.tm!.substring(3) as MoveId
+          const variant = getVariantForMove(badge.toLegacyString(), move) // Any Tutor ID
+          badge.personality.variant = variant
+        }
+        const tutorPkmn = get(badge.toLegacyString())
+        this.newMoves = tutorPkmn.move
+        this.dialog!.nativeElement.showModal()
+      }
+    })
+  }
+
+  useTutor(tutor: number) {
+    this.mode = tutor
+    if (this.mode === Mode.Tutor3) {
+      this.pokemon.usePredicate((x) => {
+        const badge = new Badge(x)
+        if (badge.personality.variant === 3) return false
+        const str = badge.toLegacyString()
+        const pkmn = get(str)
+        return pkmn.novelMoves && pkmn.novelMoves.length >= 4
+      })
+    }
+    this.pokemon.open()
+  }
+  
+  teachMove(tm: ItemId) {
+    this.mode = Mode.TM
+    this.tm = tm
+    const move = tm.substring(3) as MoveId
+    const eligible = getEligiblePokemonForMove(move, false)
+    const filter = eligible.filter.map(bid => Badge.fromLegacy(bid).toString())
+    this.pokemon.usePredicate(x =>
+      Badge.match(x, filter, MATCH_REQS).match
+    )
+    this.pokemon.open()
+  }
+
+  close() {
+    this.dialog!.nativeElement.close()
+  }
+
+  async confirm() {
+    try { 
+      if (this.mode === Mode.Tutor3) {
+        await this.firebase.exec('move_tutor', { species: this.selection, tutorId: 3 })
+        this.snackbar.open(`${this.selectionLabel} has learned novel moves.`, '', {duration: 3000})
+      } else if (this.mode === Mode.TM) {
+        await this.firebase.exec('use_tmtr', { species: this.selection, item: this.tm })
+        this.snackbar.open(`${this.selectionLabel} has been taught using the TM!`, '', {duration: 3000})
+      }
+      this.firebase.refreshUser()
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 3000})
+    }
+  }
+}

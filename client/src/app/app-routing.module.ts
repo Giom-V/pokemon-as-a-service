@@ -13,6 +13,7 @@ import { PageGamesComponent } from './pages/page-games/page-games.component';
 import { PageGtsComponent } from './pages/page-gts/page-gts.component';
 import { PageMartComponent } from './pages/page-mart/page-mart.component';
 import { PageMovedeleterComponent } from './pages/page-movedeleter/page-movedeleter.component';
+import { PageMovetutorComponent } from './pages/page-movetutor/page-movetutor.component';
 import { PagePokedexComponent } from './pages/page-pokedex/page-pokedex.component';
 import { PagePokemonComponent } from './pages/page-pokemon/page-pokemon.component';
 import { PageQuestsComponent } from './pages/page-quests/page-quests.component';
@@ -31,6 +32,7 @@ const routes: Routes = [
     {path: 'pokedex', component: PagePokedexComponent},
     {path: 'catch', component: PageEncounterComponent},
     {path: 'deleter', component: PageMovedeleterComponent},
+    {path: 'tutor', component: PageMovetutorComponent},
   ]},
   {path: 'items', children: [
     {path: 'bag', component: PageBagComponent},
