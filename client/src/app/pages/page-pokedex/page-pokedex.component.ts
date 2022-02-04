@@ -7,6 +7,7 @@ import * as Pkmn from '../../../../../shared/src/pokemon';
 import {TPokemon} from '../../../../../shared/src/badge-inflate';
 import {ObjectEntries} from '../../../../../shared/src/object-entries';
 import { LinksService } from 'src/app/links.service';
+import { MoveId, MoveTypeMap } from '../../../../../shared/src/type-move-meta';
 
 interface Region {
   label: string
@@ -17,6 +18,11 @@ interface Region {
 
 interface Sprite {
   badge: PokemonId
+  registered: boolean
+}
+
+interface MoveDex {
+  name: string
   registered: boolean
 }
 
@@ -43,7 +49,13 @@ export class PagePokedexComponent implements OnInit {
     total: 0,
   }
   variantsFr: string = ''
-  // moves: 
+  userPokemon?: TPokemon
+  moves: MoveDex[] = Object.keys(MoveTypeMap)
+    .map(name => ({name, registered: false}))
+
+  get registeredMoves() {
+    return this.moves.filter(m => m.registered).length
+  }
 
   constructor(private firebase: FirebaseService, private links: LinksService) { }
 
@@ -99,6 +111,9 @@ export class PagePokedexComponent implements OnInit {
           count: variantSprites.filter(r => r.registered).length,
           sprites: variantSprites,
         }
+
+        this.userPokemon = user.pokemon
+        this.hasMoves()
       }
     })
   }
@@ -170,5 +185,19 @@ export class PagePokedexComponent implements OnInit {
     }
 
     return sprites
+  }
+
+  hasMoves() {
+    if (!this.userPokemon) return
+    for (let i = 0; i < this.moves.length; i++) {
+      this.moves[i].registered = false
+      for (const [key, value] of Object.entries(this.userPokemon)) {
+        const badge = new Badge(key)
+        const pkmn = Pkmn.get(badge.toLegacyString())
+        if (pkmn.move.includes(this.moves[i].name as MoveId)) {
+          this.moves[i].registered = true
+        }
+      }
+    }
   }
 }

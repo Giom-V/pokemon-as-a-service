@@ -79,4 +79,13 @@
       </span>
     </mat-card>
   </mat-tab>
+
+  <mat-tab label="Move Dex">
+    <mat-card>
+      {{registeredMoves}}/{{moves.length}}
+      <li *ngFor="let move of moves">
+        <move-span move="{{move.name}}" [attr.disabled]="!move.registered"></move-span>
+      </li>
+    </mat-card>
+  </mat-tab>
 </mat-tab-group>
