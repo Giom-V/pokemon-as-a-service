@@ -50,6 +50,14 @@ class MyPokemon extends PolymerElement {
       </style>
 
       <collapsible-card>
+        This web app is getting a major rewrite. Check out
+        <a href="https://next-pokemon-of-the-week.firebaseapp.com/">
+          the new version
+        </a>.
+        It will become the default in a few weeks.
+      </collapsible-card>
+
+      <collapsible-card>
         <span slot="title">My Pokémon</span>
         <p>Your Pokémon are resting peacefully in the PC.</p>
         <pokemon-picker id="pokemon"></pokemon-picker>
