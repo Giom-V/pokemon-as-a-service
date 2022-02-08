@@ -131,6 +131,22 @@ function Treasure(opts: {label: string, description: string, sell?: number}): It
   }
 }
 
+/**
+ * Creates a generic placeholder item in the items category
+ * @param opts Label of the item
+ * @returns Simple item to append to item list without making it accessible in-game
+ */
+function Placeholder(opts: {label: string}): Item {
+  const {label} = opts
+  return {
+    label,
+    description: 'Description to come',
+    buy: 0, sell: 0,
+    category: 'items',
+    battle: false, daycare: false,
+  }
+}
+
 const ITEMS_POKEBALLS: ItemList = {
   // Poké Balls
   pokeball: Pokeball({
@@ -192,11 +208,46 @@ const ITEMS_POKEBALLS: ItemList = {
     description: 'A Poké Ball from an island region. What is can capture is unknown.',
     buy: 0, sell: 0,
   }),
+  // Index: 23
   cherishball: Pokeball({
     label: 'Cherish Ball',
     description: 'A Poké Ball that is used for ceremonies. You cannot use it.',
     buy: 0, sell: 0,
   }),
+  leadenball: Pokeball({
+    label: 'Leaden Ball',
+    description: 'Description to come',
+    buy: 0, sell: 0,
+  }),
+  gigatonball: Pokeball({
+    label: 'Gigaton Ball',
+    description: 'Description to come',
+    buy: 0, sell: 0,
+  }),
+  featherball: Pokeball({
+    label: 'Feather Ball',
+    description: 'Description to come',
+    buy: 0, sell: 0,
+  }),
+  wingball: Pokeball({
+    label: 'Wing Ball',
+    description: 'Description to come',
+    buy: 0, sell: 0,
+  }),
+  // 28
+  jetball: Pokeball({
+    label: 'Jet Ball',
+    description: 'Description to come',
+    buy: 0, sell: 0,
+  }),
+  // 29
+  originball: Pokeball({
+    label: 'Origin Ball',
+    description: 'Description to come',
+    buy: 0, sell: 0,
+  }),
+  // 30
+  // 31
 }
 
 const ITEMS_TREASURE: ItemList = {
@@ -332,7 +383,8 @@ const ITEMS_TREASURE: ItemList = {
     label: 'Relic Crown',
     description: "A crown from an ancient civilization. Sadly it doesn't fit.",
     sell: 100,
-  })
+  }),
+  apricorn: 
 }
 
 const ITEMS_HOLD: ItemList = {
@@ -713,6 +765,30 @@ const ITEMS_OTHER: ItemList = {
     description: 'A sweet dairy treat that a certain Pokémon enjoys.',
     buy: 0, sell: 0, battle: false, daycare: false,
   },
+  apricorn: Placeholder({label: 'Apricorn'}),
+  blacktumblestone: Placeholder({label: 'Black Tumblestone'}),
+  bugwort: Placeholder({label: 'Bugwort'}),
+  cakelurebase: Placeholder({label: 'Cake-Lure Base'}),
+  candytruffle: Placeholder({label: 'Candy Truffle'}),
+  casterfern: Placeholder({label: 'Caster Fern'}),
+  direshroom: Placeholder({label: 'Direshroom'}),
+  doppelbonnets: Placeholder({label: 'Doppel Bonnets'}),
+  ironbarktongue: Placeholder({label: 'Iron Barktongue'}),
+  ironchunk: Placeholder({label: 'Iron Chunk'}),
+  kingsleaf: Placeholder({label: "King's Leef"}),
+  medicinalleek: Placeholder({label: 'Medicinial Leek'}),
+  pepupplant: Placeholder({label: 'Pep-Up Plant'}),
+  poppod: Placeholder({label: 'Pop Pod'}),
+  sandradish: Placeholder({label: 'Sand Radish'}),
+  skytumblestone: Placeholder({label: 'Sky Tumblestone'}),
+  sootfootroot: Placeholder({label: 'Sootfoot Root'}),
+  swordcap: Placeholder({label: 'Swordcap'}),
+  tumblestone: Placeholder({label: 'Tumblestone'}),
+  vivichoke: Placeholder({label: 'Vivichoke'}),
+  wood: Placeholder({label: 'Wood'}),
+  blackaugurite: Placeholder({label: 'Black Augurite'}),
+  linkingcord: Placeholder({label: 'Linking Cord'}),
+  peatblock: Placeholder({label: 'Peat Block'}),
 }
 
 const BERRY_SIMPLE = (label, description, battle = true): Berry => {
@@ -838,7 +914,7 @@ const ITEMS_BERRIES: BerryList = {
     growTime: 48, yield: {min: 2, max: 4},
   },
   micle: BERRY_PINCH('Micle Berry', 'Randomly-Picked'),
-  cutsap: BERRY_PINCH('Cutsap Berry', 'Priority'),
+  cutsap: BERRY_PINCH('Custap Berry', 'Priority'),
   roseli: BERRY_TYPE('Roseli Berry', 'Fairy'),
   jaboca: {
     label: 'Jaboca Berry', category: 'berry',
