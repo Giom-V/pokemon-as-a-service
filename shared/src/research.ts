@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Module containing every research task metadata and conditions.
+ * Makes it easy to get one at random, also allows for retiring/too soon quests
+ * Maybe one day have specially timed research (one week)
+ * Maybe one day have advanced research based on number completed
+ */
 import * as P from './type-pokemon'
 import * as Pkmn from './pokemon'
 import * as Sprite from './sprites'
@@ -5,6 +11,9 @@ import {regions} from './pokedex'
 import { ItemId } from "./items-list";
 import { BadgeId, Type } from "./pokemon/types";
 import { TeamsBadge } from "./badge2";
+
+export type ResearchOrigin = 'gen3' | 'gen4' | 'gen5' | 'gen6' | 'gen7' |
+  'gen8' | 'gen8-pla'
 
 export interface ResearchParams {
   capturedPokemon?: BadgeId
@@ -21,6 +30,7 @@ export interface ResearchQuest {
   icon: string
   level: number
   active: boolean
+  origin: ResearchOrigin
   completedStep: (params: ResearchParams) => boolean
 }
 
@@ -45,6 +55,7 @@ function catchSpecificType(type: Type, level: number): ResearchQuest {
     prize: PRIZES_SIMPLE,
     level,
     active: true,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const pkmn = Pkmn.get(capturedPokemon)!
@@ -61,6 +72,7 @@ function catchTypeForPlate(type: Type, item: ItemId): ResearchQuest {
     prize: [item],
     level: LEVEL.L2,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const pkmn = Pkmn.get(capturedPokemon)!
@@ -77,6 +89,7 @@ function catchTypeForGem(type: Type, item: ItemId): ResearchQuest {
     prize: [item],
     level: LEVEL.L5,
     active: true,
+    origin: 'gen5',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const pkmn = Pkmn.get(capturedPokemon)!
@@ -93,6 +106,7 @@ const QUEST_CAPTURE: Record<string, ResearchQuest> = {
     prize: PRIZES_SIMPLE,
     level: LEVEL.L1,
     active: true,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       return capturedPokemon !== undefined
     },
@@ -104,6 +118,7 @@ const QUEST_CAPTURE: Record<string, ResearchQuest> = {
     prize: PRIZES_SIMPLE,
     level: LEVEL.L1,
     active: true,
+    origin: 'gen3',
     completedStep: ({item}) => {
       return item === 'greatball'
     },
@@ -118,6 +133,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: PRIZES_SIMPLE,
     level: LEVEL.L1,
     active: true,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -131,6 +147,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['safariball'],
     level: LEVEL.L1,
     active: true,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const pkmn = Pkmn.get(capturedPokemon)!
@@ -144,6 +161,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['kingsrock'],
     level: LEVEL.L2,
     active: true,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -158,6 +176,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['metalcoat'],
     level: LEVEL.L2,
     active: true,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -172,6 +191,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['dragonscale'],
     level: LEVEL.L2,
     active: true,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -186,6 +206,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['upgrade'],
     level: LEVEL.L2,
     active: true,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -199,6 +220,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['competitionball'],
     level: LEVEL.L2,
     active: true,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const pkmn = Pkmn.get(capturedPokemon)!
@@ -212,6 +234,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['protein'],
     level: LEVEL.L2,
     active: true,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const pkmn = Pkmn.get(capturedPokemon)!
@@ -225,6 +248,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['iron'],
     level: LEVEL.L2,
     active: true,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const pkmn = Pkmn.get(capturedPokemon)!
@@ -238,6 +262,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['carbos'],
     level: LEVEL.L2,
     active: true,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const pkmn = Pkmn.get(capturedPokemon)!
@@ -251,6 +276,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['moonstone'],
     level: LEVEL.L3,
     active: true,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -266,6 +292,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['sunstone'],
     level: LEVEL.L3,
     active: true,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -281,6 +308,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['duskstone'],
     level: LEVEL.L4,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const pkmn = Pkmn.get(capturedPokemon)!
@@ -295,6 +323,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['shinystone'],
     level: LEVEL.L4,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const pkmn = Pkmn.get(capturedPokemon)!
@@ -308,6 +337,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['dawnstone'],
     level: LEVEL.L4,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -323,6 +353,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['electirizer'],
     level: LEVEL.L4,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -336,6 +367,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['magmarizer'],
     level: LEVEL.L4,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -349,6 +381,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['reapercloth'],
     level: LEVEL.L4,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -363,6 +396,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['protector'],
     level: LEVEL.L4,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -377,6 +411,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['dubiousdisc'],
     level: LEVEL.L4,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -390,6 +425,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['razorclaw'],
     level: LEVEL.L4,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -403,6 +439,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['razorfang'],
     level: LEVEL.L4,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -416,6 +453,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['lustrousorb'],
     level: LEVEL.L4,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -433,6 +471,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['adamantorb'],
     level: LEVEL.L4,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -450,6 +489,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['dreamball'],
     level: LEVEL.L5,
     active: true,
+    origin: 'gen5',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -467,6 +507,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['eviolite'],
     level: LEVEL.L5,
     active: true,
+    origin: 'gen5',
     completedStep: ({capturedPokemon}) => {
       return Pkmn.get(capturedPokemon!)?.levelTo !== undefined
     }
@@ -478,6 +519,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['tm-Rollout'],
     level: LEVEL.L5,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -491,6 +533,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['tr-Mimic'],
     level: LEVEL.L5,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -504,6 +547,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['tm-Double Hit'],
     level: LEVEL.L5,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -517,6 +561,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['tm-Ancient Power'],
     level: LEVEL.L5,
     active: true,
+    origin: 'gen4',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -530,6 +575,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['reliccopper'],
     level: LEVEL.L5,
     active: true,
+    origin: 'gen5',
     completedStep: ({capturedPokemon}) => {
       const {id} = new TeamsBadge(capturedPokemon!)
       return id >= regions[5].range[0] &&
@@ -543,6 +589,7 @@ const QUEST_POKEMON: Record<string, ResearchQuest> = {
     prize: ['duskstone'],
     level: LEVEL.L5,
     active: false,
+    origin: 'gen3',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const pkmn = Pkmn.get(capturedPokemon)!
@@ -617,6 +664,7 @@ function megaQuest(species: BadgeId[], item: ItemId): ResearchQuest {
     prize: [item],
     level: LEVEL.L6,
     active: true,
+    origin: 'gen6',
     completedStep: ({capturedPokemon}) => {
       if (!capturedPokemon) return false
       const simple = new TeamsBadge(capturedPokemon).toSimple()
@@ -641,9 +689,5 @@ export const ACTIVE_RESEARCH = {
   ...QUEST_GEM,
   ...QUEST_MEGAS,
 }
-
-// Makes it easy to get one at random, also allows for retiring/too soon quests
-// Maybe one day have specially timed research (one week)
-// Maybe one day have advanced research based on number completed
 
 // export const CATCH_SNOW (location is in function only)
