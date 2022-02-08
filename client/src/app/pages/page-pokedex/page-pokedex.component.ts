@@ -8,6 +8,7 @@ import {TPokemon} from '../../../../../shared/src/badge-inflate';
 import {ObjectEntries} from '../../../../../shared/src/object-entries';
 import { LinksService } from 'src/app/links.service';
 import { MoveId, MoveTypeMap } from '../../../../../shared/src/type-move-meta';
+import { CATCH_CHARM_BW } from '../../../../../shared/src/quests';
 
 interface Region {
   label: string
@@ -24,6 +25,10 @@ interface Sprite {
 interface MoveDex {
   name: string
   registered: boolean
+}
+
+interface Gate {
+  movedex: boolean
 }
 
 @Component({
@@ -52,6 +57,9 @@ export class PagePokedexComponent implements OnInit {
   userPokemon?: TPokemon
   moves: MoveDex[] = Object.keys(MoveTypeMap)
     .map(name => ({name, registered: false}))
+  gate: Gate = {
+    movedex: false,
+  }
 
   get registeredMoves() {
     return this.moves.filter(m => m.registered).length
@@ -114,6 +122,7 @@ export class PagePokedexComponent implements OnInit {
 
         this.userPokemon = user.pokemon
         this.hasMoves()
+        this.gate.movedex = user.hiddenItemsFound.includes(CATCH_CHARM_BW)
       }
     })
   }

@@ -7,9 +7,16 @@ import { AfterViewInit } from '@angular/core';
 import { ElementRef, ViewChild } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../../../../shared/src/quests';
 import { ManagerService } from '../dialogs/manager.service';
 import { PokedexDialog } from '../dialogs/pokedex/pokedex.component';
 import { FirebaseService } from '../service/firebase.service';
+
+interface Gate {
+  johto: boolean
+  hoenn: boolean
+  sinnoh: boolean
+}
 
 @Component({
   selector: 'app-scaffolding',
@@ -25,6 +32,11 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
   @ViewChild('dmove') dmove?: ElementRef
   firestoreManual: boolean = false
   forecastIcon: string = 'reply_all' // TODO Move to dedicated button
+  gate: any = {
+    johto: false,
+    hoenn: false,
+    sinnoh: false,
+  }
 
   constructor(
     private firebase: FirebaseService,
@@ -36,6 +48,9 @@ export class ScaffoldingComponent implements OnInit, AfterViewInit {
     this.firebase.subscribeUser(user => {
       if (user) {
         this.firestoreManual = user.settings.disableRealtime
+        this.gate.johto = user.hiddenItemsFound.includes(CATCH_CHARM_GSC)
+        this.gate.hoenn = user.hiddenItemsFound.includes(CATCH_CHARM_RSE)
+        this.gate.sinnoh = user.hiddenItemsFound.includes(CATCH_CHARM_DPPT)
       } else {
         this.firestoreManual = false
       }

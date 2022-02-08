@@ -4,18 +4,16 @@
     <nav>
       <a routerLink="/pokemon/collection" routerLinkActive="activebutton">Pokémon</a><br>
       <a routerLink="/pokemon/eggs" routerLinkActive="activebutton">Eggs</a><br>
-      <!-- <a routerLink="/pokemon/tms">Teach TMs</a><br> -->
       <a routerLink="/pokemon/bank" routerLinkActive="activebutton">Bank</a><br>
       <a routerLink="/pokemon/release" routerLinkActive="activebutton">Release</a><br>
       <a routerLink="/pokemon/pokedex" routerLinkActive="activebutton">Pokédex</a><br>
       <a routerLink="/pokemon/catch" routerLinkActive="activebutton">Encounters</a><br>
-      <a routerLink="/pokemon/deleter" routerLinkActive="activebutton">Move Deleter</a><br>
-      <a routerLink="/pokemon/tutor" routerLinkActive="activebutton">Move Tutor</a><br>
+      <a routerLink="/pokemon/deleter" routerLinkActive="activebutton" *ngIf="gate.hoenn">Move Deleter</a><br>
+      <a routerLink="/pokemon/tutor" routerLinkActive="activebutton" *ngIf="gate.hoenn">Move Tutor</a><br>
 
       <a routerLink="/items/bag" routerLinkActive="activebutton">Bag</a><br>
       <a routerLink="/items/mart" routerLinkActive="activebutton">Mart</a><br>
-      <a routerLink="/items/bazaar" routerLinkActive="activebutton">Bazaar</a><br>
-      <!-- <a routerLink="/items/tutors">Move Tutors</a><br> -->
+      <a routerLink="/items/bazaar" routerLinkActive="activebutton" *ngIf="gate.johto">Bazaar</a><br>
       <!-- <a routerLink="/items/craft">Crafing</a><br> -->
 
       <a routerLink="/multiplayer/daycare" routerLinkActive="activebutton">Day Care</a><br>
@@ -26,7 +24,7 @@
       <!-- <a routerLink="/multiplayer/underground">Underground</a><br> -->
 
       <a routerLink="/base/gamecorner" routerLinkActive="activebutton">Game Corner</a><br>
-      <a routerLink="/base/farm" routerLinkActive="activebutton">Berry Farm</a><br>
+      <a routerLink="/base/farm" routerLinkActive="activebutton" *ngIf="gate.sinnoh">Berry Farm</a><br>
       <a routerLink="/base/quests" routerLinkActive="activebutton">Quests</a><br>
 
       <a routerLink="/profile/trainer" routerLinkActive="activebutton">Trainer Card</a><br>

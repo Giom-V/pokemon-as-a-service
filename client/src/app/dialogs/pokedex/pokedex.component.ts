@@ -13,6 +13,8 @@ import {ENCOUNTER_MAP, HOLD_ITEMS} from '../../../../../shared/src/encounter-map
 import { ItemId, PokeballId } from '../../../../../shared/src/type-item';
 import { ManagerService } from '../manager.service';
 import { Globe } from '../../../../../shared/src/locations-list';
+import { OnInit } from '@angular/core';
+import { CATCH_CHARM_BW, CATCH_CHARM_DPPT, CATCH_CHARM_GSC, CATCH_CHARM_RBY, CATCH_CHARM_RSE } from '../../../../../shared/src/quests';
 
 export interface PokedexData {
   badge: PokemonId
@@ -23,7 +25,7 @@ export interface PokedexData {
   templateUrl: './pokedex.component.html',
   styleUrls: ['./pokedex.component.css']
 })
-export class PokedexDialog {
+export class PokedexDialog implements OnInit {
   badge?: Badge
   pokemon?: PokemonDoc
   key?: BadgeId
@@ -52,12 +54,12 @@ export class PokedexDialog {
     release: boolean
     forms: boolean
   } = {
-    moves: true,
-    areas: true,
-    tiers: true,
-    items: true,
-    release: true,
-    forms: true,
+    moves: false,
+    areas: false,
+    tiers: false,
+    items: false,
+    release: false,
+    forms: false,
   }
 
   get caughtLocation() {
@@ -76,6 +78,19 @@ export class PokedexDialog {
     private firebase: FirebaseService,
     private dialogs: ManagerService,
   ) {}
+
+  ngOnInit(): void {
+    this.firebase.subscribeUser(user => {
+      this.unlocked = {
+        moves: user.hiddenItemsFound.includes(CATCH_CHARM_RBY),
+        tiers: user.hiddenItemsFound.includes(CATCH_CHARM_RBY),
+        release: user.hiddenItemsFound.includes(CATCH_CHARM_GSC),
+        areas: user.hiddenItemsFound.includes(CATCH_CHARM_RSE),
+        items: user.hiddenItemsFound.includes(CATCH_CHARM_RSE),
+        forms: user.hiddenItemsFound.includes(CATCH_CHARM_DPPT),
+      }
+    })
+  }
 
   openDex(pkmnId: PokemonId) {
     this.badge = new Badge(pkmnId)
