@@ -81,7 +81,8 @@ export class QuestMedalComponent implements OnInit {
     // })()
     const questArgs: Requirements = {
       battleStadiumRecord: [0],
-      currentBadges: [],
+      currentBadges: getAllPokemon(this.user!),
+      pokemon: this.user!.pokemon,
       hiddenItemsFound: this.user!.hiddenItemsFound,
       id: '', // Don't need this
       items: this.user!.items,

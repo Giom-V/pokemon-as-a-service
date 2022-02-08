@@ -3,11 +3,19 @@ import * as Q from '../../../../../shared/src/quests'
 import * as Pkmn from '../../../../../shared/src/pokemon'
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { quest } from '../../../../../shared/src/sprites';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Globe, WeatherType } from '../../../../../shared/src/locations-list';
+import { LocationService } from 'src/app/service/location.service';
 
 interface DowsingBadge {
   src: string
   id: string
   key: boolean
+}
+
+interface NovelLocation {
+  forecast: WeatherType
+  label: string
 }
 
 @Component({
@@ -25,9 +33,18 @@ export class PageQuestsComponent implements OnInit {
   globalQuests: Q.GlobalQuest[] = Q.GLOBAL_QUESTS
   onepAchievements: Q.Medal[] = Q.ONEP_ACHIEVEMENTS
   communityAchievements: Q.Medal[] = Q.COMMUNITY_ACHIEVEMENTS
+  researchCompleted: number = -1
+  research: [string, number][] = []
+  novelLocation?: NovelLocation
+
+  get researchLevel() {
+    return Math.ceil(this.researchCompleted/30)
+  }
 
   constructor(
-    private firebase: FirebaseService
+    private firebase: FirebaseService,
+    private snackbar: MatSnackBar,
+    private locations: LocationService,
   ) {
     this.dittoQuests = []
     for (const [docId, title] of Object.entries(Q.DITTOS)) {
@@ -45,6 +62,13 @@ export class PageQuestsComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadDowsingItems()
+    this.firebase.subscribeUser(user => {
+      if (user) {
+        this.research = Object.entries(user.researchCurrent)
+        this.researchCompleted = user.researchCompleted
+      }
+    })
+    this.fetchNovelLocation()
   }
 
   async loadDowsingItems() {
@@ -60,5 +84,29 @@ export class PageQuestsComponent implements OnInit {
       key: item.keyItem
     }))
     this.missingDowsing = res.data.totalItemsCount - res.data.data.length
+  }
+
+  async researchGet() {
+    try {
+      await this.firebase.exec('research_get')
+      this.snackbar.open('Here are five tasks. Thanks for helping!', '',
+        {duration: 3000})
+    } catch (e: any) {
+      this.snackbar.open(e.message, '', {duration: 5000})
+    }
+  }
+
+  async fetchNovelLocation() {
+    const forecasts = await this.locations.getAllForecasts()
+    const interestingLocations = Object.entries(forecasts)
+      .map(([locId, locData]) => ({...locData, label: Globe[locId].label}))
+      .filter(location => location.forecast !== 'Sunny')
+    if (interestingLocations.length) {
+      const index = Math.floor(interestingLocations.length * Math.random())
+      this.novelLocation = {
+        forecast: interestingLocations[index].forecast,
+        label: interestingLocations[index].label,
+      }
+    }
   }
 }

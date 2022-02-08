@@ -22,7 +22,7 @@
     </div>
 
     <div *ngIf="subquest">
-      <p *ngIf="let hint of subquest.completedHints">
+      <p *ngFor="let hint of subquest.completedHints">
         <small>✔️ {{hint}}</small>
         <br>
       </p>

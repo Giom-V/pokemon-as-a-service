@@ -46,3 +46,7 @@ td {
 td > paper-button {
   display: inline-block;
 }
+
+button[mat-icon-button] {
+  color: var(--app-text-color);
+}

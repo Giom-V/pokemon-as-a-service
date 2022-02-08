@@ -1,0 +1,19 @@
+<button mat-button *ngIf="isComplete" (click)="claim()">
+  <img src="{{research.icon}}" alt="Arbitrary research icon" />
+  <br>
+  <img src="/images/sprites/{{research.origin}}.png" alt="Research origin mark" />
+  <small>{{research.title}}</small>
+</button>
+
+<div *ngIf="!isComplete">
+  <button mat-button disabled>
+    {{researchCount}} / {{research.steps}}
+    <br>
+    <img src="/images/sprites/{{research.origin}}.png" alt="Research origin mark" />
+    <small>{{research.title}}</small>
+  </button>
+  <br>
+  <button mat-button class="trash" (click)="remove()">
+    🗑️
+  </button>
+</div>
