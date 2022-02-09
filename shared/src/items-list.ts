@@ -384,7 +384,6 @@ const ITEMS_TREASURE: ItemList = {
     description: "A crown from an ancient civilization. Sadly it doesn't fit.",
     sell: 100,
   }),
-  apricorn: 
 }
 
 const ITEMS_HOLD: ItemList = {

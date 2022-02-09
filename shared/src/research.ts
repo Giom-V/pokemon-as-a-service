@@ -47,6 +47,14 @@ const PRIZES_SIMPLE: ItemId[] = [
   'premierball'
 ]
 
+function completeForSimple(badge: BadgeId) {
+  return ({capturedPokemon}) => {
+    if (!capturedPokemon) return false
+    const simple = new TeamsBadge(capturedPokemon).toSimple()
+    return simple === badge
+  }
+}
+
 function catchSpecificType(type: Type, level: number): ResearchQuest {
   return {
     title: `Catch a ${type}-type Pokémon`,
@@ -655,6 +663,13 @@ export const QUEST_GEM: Record<string, ResearchQuest> = {
   GEM_ZAP: catchTypeForGem('Electric', 'electricgem'),
 }
 
+/**
+ * A research quest to give someone a mega stone when they catch 12 of a given
+ * Pokemon.
+ * @param species BadgeId of the specific Pokemon
+ * @param item The mega stone they'll receive as a reward
+ * @returns A capture-based Mega Quest
+ */
 function megaQuest(species: BadgeId[], item: ItemId): ResearchQuest {
   const label = species.map(s => Pkmn.get(s)!.species).join(', ')
   return {
@@ -673,12 +688,273 @@ function megaQuest(species: BadgeId[], item: ItemId): ResearchQuest {
   }
 }
 
+/**
+ * Quests that will give someone a specific Pokemon mega stone
+ * @see https://serebii.net/omegarubyalphasapphire/megaevolutions.shtml
+ */
 export const QUEST_MEGAS: Record<string, ResearchQuest> = {
   VENUSAURITE: megaQuest([P.Bulbasaur, P.Ivysaur, P.Venusaur], 'venusaurite'),
   CHARIZARDITE_X: megaQuest([P.Charmander, P.Charmeleon, P.Charizard], 'charizarditex'),
   CHARIZARDITE_Y: megaQuest([P.Charmander, P.Charmeleon, P.Charizard], 'charizarditey'),
   BLASTOISEITE: megaQuest([P.Squirtle, P.Wartortle, P.Blastoise], 'blastoiseite'),
   GENGARITE: megaQuest([P.Gastly, P.Haunter, P.Gengar], 'gengarite'),
+}
+
+/**
+ * Quests related to Hisui or PLA
+ * @see https://serebii.net/legendsarceus/requests.shtml
+ */
+export const QUEST_HISUI: Record<string, ResearchQuest> = {
+  WURMPLE: {
+    title: 'Catch 2 Wurmple',
+    steps: 2,
+    icon: Sprite.item('pecha'),
+    prize: ['pecha'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Wurmple),
+  },
+  STARLY: {
+    title: 'Catch 2 Starly',
+    steps: 2,
+    icon: Sprite.item('oran'),
+    prize: ['oran'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Starly),
+  },
+  SHINX: {
+    title: 'Catch 2 Shinx',
+    steps: 2,
+    icon: Sprite.item('cheri'),
+    prize: ['cheri'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Shinx),
+  },
+  KRICKETOT: {
+    title: 'Catch 2 Kricketot',
+    steps: 2,
+    icon: Sprite.item('persim'),
+    prize: ['persim'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Kricketot),
+  },
+  GEODUDE: {
+    title: 'Catch 2 Geodude',
+    steps: 2,
+    icon: Sprite.item('stablemulch'),
+    prize: ['stablemulch'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Geodude),
+  },
+  DRIFLOON: {
+    title: 'Catch 2 Drifloon',
+    steps: 2,
+    icon: Sprite.item('chesto'),
+    prize: ['chesto'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Drifloon),
+  },
+  MR_MIME: {
+    title: 'Catch 4 Mr. Mime',
+    steps: 4,
+    icon: Sprite.item('sitrus'),
+    prize: ['sitrus'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Mr_Mime),
+  },
+  HIPPO: {
+    title: 'Catch 4 Hippopotas',
+    steps: 4,
+    icon: Sprite.item('sitrus'),
+    prize: ['sitrus'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Hippopotas),
+  },
+  PSYDUCK: {
+    title: 'Catch 5 Psyduck',
+    steps: 5,
+    icon: Sprite.item('persim'),
+    prize: ['persim'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Psyduck),
+  },
+  CROAGUNK: {
+    title: 'Catch 5 Croagunk',
+    steps: 5,
+    icon: Sprite.item('pecha'),
+    prize: ['pecha'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Croagunk),
+  },
+  PACHIRISU: {
+    title: 'Catch 5 Pachirisu',
+    steps: 5,
+    icon: Sprite.item('lum'),
+    prize: ['lum'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Pachirisu),
+  },
+  MAGIKARP: {
+    title: 'Catch 6 Magikarp',
+    steps: 6,
+    icon: Sprite.item('expcandys'),
+    prize: ['expcandys'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Magikarp),
+  },
+  SHELLOS: {
+    title: 'Catch 6 Shellos',
+    steps: 6,
+    icon: Sprite.item('expcandys'),
+    prize: ['expcandys'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Shellos),
+  },
+  AIPOM: {
+    title: 'Catch 6 Aipom',
+    steps: 6,
+    icon: Sprite.item('expcandys'),
+    prize: ['expcandys'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Aipom),
+  },
+  OCTILLERY: {
+    title: 'Catch 8 Octillery',
+    steps: 8,
+    icon: Sprite.item('expcandyl'),
+    prize: ['expcandyl'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Octillery),
+  },
+  MACHOKE: {
+    title: 'Catch 8 Machoke',
+    steps: 8,
+    icon: Sprite.item('expcandyl'),
+    prize: ['expcandyl'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Machoke),
+  },
+  PIPLUP: {
+    title: 'Catch 8 Piplup',
+    steps: 8,
+    icon: Sprite.item('expcandyl'),
+    prize: ['expcandyl'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Piplup),
+  },
+  MISDREAVUS: {
+    title: 'Catch 8 Misdreavus',
+    steps: 8,
+    icon: Sprite.item('expcandyl'),
+    prize: ['expcandyl'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Misdreavus),
+  },
+  WORMADAM: {
+    title: 'Catch 10 Wormadam',
+    steps: 8,
+    icon: Sprite.item('expcandyxl'),
+    prize: ['expcandyxl'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Wormadam),
+  },
+  CLEFAIRY: {
+    title: 'Catch 10 Clefairy',
+    steps: 8,
+    icon: Sprite.item('expcandyl'),
+    prize: ['expcandyl'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Clefairy),
+  },
+  NOSEPASS: {
+    title: 'Catch 10 Nosepass',
+    steps: 8,
+    icon: Sprite.item('expcandyl'),
+    prize: ['expcandyl'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Nosepass),
+  },
+  KIRLIA: {
+    title: 'Catch 10 Kirlia',
+    steps: 8,
+    icon: Sprite.item('expcandyl'),
+    prize: ['expcandyl'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Kirlia),
+  },
+  SWINUB: {
+    title: 'Catch 10 Swinub',
+    steps: 8,
+    icon: Sprite.item('expcandyl'),
+    prize: ['expcandyl'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Swinub),
+  },
+  SPHEAL: {
+    title: 'Catch 12 Spheal',
+    steps: 8,
+    icon: Sprite.item('expcandyxl'),
+    prize: ['expcandyxl'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Spheal),
+  },
+  BURMY: {
+    title: 'Catch 20 Burmy',
+    steps: 8,
+    icon: Sprite.item('rarecandy'),
+    prize: ['rarecandy'],
+    level: LEVEL.L4,
+    active: false,
+    origin: 'gen8-pla',
+    completedStep: completeForSimple(P.Burmy),
+  },
 }
 
 export const ACTIVE_RESEARCH = {
@@ -688,6 +964,7 @@ export const ACTIVE_RESEARCH = {
   ...QUEST_ARCEUS,
   ...QUEST_GEM,
   ...QUEST_MEGAS,
+  ...QUEST_HISUI,
 }
 
 // export const CATCH_SNOW (location is in function only)

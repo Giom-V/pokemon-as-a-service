@@ -189,7 +189,7 @@ export const johtoBuilder = {
       ['Fire Pledge', 'Throat Chop', 'Captivate'],
     ],
     release: 'ultraball',
-    tiers: ['Traditional'],
+    tiers: ['Traditional'/*, 'Arceus Cup' */],
     shiny: 'WILD',
   }),
   "potw-158": ensurePkmnBuilder({
@@ -576,7 +576,7 @@ export const johtoBuilder = {
     "eggGroup": "Flying",
     "type2": "Flying",
     release: 'greatball',
-    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'/*, 'Sky Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'/*, 'Sky Cup' *//*, 'Arceus Cup' */],
     shiny: 'WILD',
   }),
   "potw-170": ensurePkmnBuilder({
@@ -1082,7 +1082,7 @@ export const johtoBuilder = {
       ['Rock Slide', 'Ice Punch', 'Mimic']
     ],
     release: 'greatball',
-    tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'],
+    tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'/*, 'Arceus Cup' */],
     shiny: 'WILD',
   }),
   "potw-186": ensurePkmnBuilder({
@@ -1434,7 +1434,7 @@ export const johtoBuilder = {
     "eggBase": "potw-133",
     "eggGroup": "Field",
     release: 'greatball',
-    tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'],
+    tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'/*, 'Arceus Cup' */],
     shiny: 'WILD',
   }),
   "potw-197": ensurePkmnBuilder({
@@ -1467,7 +1467,7 @@ export const johtoBuilder = {
     "hp": 95,
     "attack": 65,
     release: 'greatball',
-    tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'],
+    tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'/*, 'Arceus Cup' */],
     shiny: 'WILD',
   }),
   "potw-198": ensurePkmnBuilder({
@@ -1587,7 +1587,7 @@ export const johtoBuilder = {
       'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
       '!', '?', '%3F' as PokemonForm, '%3F-shiny' as PokemonForm],
     release: 'greatball',
-    tiers: ['Traditional', 'Platinum Cup'/*, 'Sky Cup' */],
+    tiers: ['Traditional', 'Platinum Cup'/*, 'Sky Cup' *//*, 'Arceus Cup' */],
     shiny: 'WILD',
   }),
   "potw-202": ensurePkmnBuilder({
@@ -1807,7 +1807,7 @@ export const johtoBuilder = {
     "eggBase": "potw-095",
     "eggGroup": "Mineral",
     release: 'ultraball',
-    tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'],
+    tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'/*, 'Arceus Cup' */],
     shiny: 'WILD',
   }),
   "potw-209": ensurePkmnBuilder({
@@ -1906,7 +1906,7 @@ export const johtoBuilder = {
     "attack": 95,
     "defense": 85,
     "type1": "Water",
-    tiers: ['Traditional', 'Kalos Cup'],
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Arceus Cup' */],
     shiny: 'WILD',
   }),
   "potw-212": ensurePkmnBuilder({
@@ -1938,7 +1938,7 @@ export const johtoBuilder = {
     "eggBase": "potw-123",
     "eggGroup": "Bug",
     release: 'ultraball',
-    tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'],
+    tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'/*, 'Arceus Cup' */],
     shiny: 'WILD',
   }),
   "potw-213": ensurePkmnBuilder({
@@ -2001,7 +2001,7 @@ export const johtoBuilder = {
     "defense": 75,
     "type1": "Bug",
     "species": "Heracross",
-    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'],
+    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'/*, 'Arceus Cup' */],
     shiny: 'WILD',
     "pokedex": "With its Herculean powers, it can easily throw around an object that is 100 times its own weight."
   }),
@@ -2103,7 +2103,7 @@ export const johtoBuilder = {
     "type1": "Normal",
     "species": "Ursaring",
     release: 'greatball',
-    tiers: ['Traditional', 'Kalos Cup'],
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Arceus Cup' */],
     shiny: 'WILD',
     "pokedex": "Although it has a large body, it is quite skilled at climbing trees. It eats and sleeps in the treetops."
   }),
@@ -2329,7 +2329,7 @@ export const johtoBuilder = {
       ['Seed Bomb', 'Soak'],
     ],
     "speed": 45,
-    tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'],
+    tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'/*, 'Arceus Cup' */],
     shiny: 'WILD',
   }),
   "potw-225": ensurePkmnBuilder({
@@ -2391,7 +2391,7 @@ export const johtoBuilder = {
     "spDefense": 140,
     "hp": 85,
     "attack": 40,
-    tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'/*, 'Sky Cup' */],
+    tiers: ['Traditional', 'Platinum Cup', 'Kalos Cup'/*, 'Sky Cup' *//*, 'Arceus Cup' */],
     shiny: 'WILD',
   }),
   "potw-227": ensurePkmnBuilder({
@@ -2640,7 +2640,7 @@ export const johtoBuilder = {
     "species": "Stantler",
     "pokedex": "The round balls found on the fallen antlers can be ground into a powder that aids in sleeping.",
     "speed": 85,
-    tiers: ['Traditional'],
+    tiers: ['Traditional'/*, 'Arceus Cup' */],
     shiny: 'WILD',
   }),
   "potw-235": ensurePkmnBuilder({
@@ -2878,7 +2878,7 @@ export const johtoBuilder = {
     "eggBase": "potw-113",
     "eggGroup": "Fairy",
     release: 'ultraball',
-    tiers: ['Traditional', 'Platinum Cup'],
+    tiers: ['Traditional', 'Platinum Cup'/*, 'Arceus Cup' */],
     shiny: 'WILD',
   }),
   "potw-243": ensurePkmnBuilder({

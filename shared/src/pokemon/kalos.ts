@@ -1033,7 +1033,7 @@ const kalosBuilder = {
   }),
   'potw-706': ensurePkmnBuilder({
     species: 'Goodra', type1: 'Dragon', 
-    tiers: ['Traditional', 'Kalos Cup'], shiny: 'FALSE',
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Arceus Cup' */], shiny: 'FALSE',
     eggBase: 'potw-704', eggGroup: ['Dragon'],
     pokedex: `This very friendly Dragon-type Pok&eacute;mon will hug its beloved Trainer, leaving that Trainer covered in sticky slime.`,
     hp: 90, attack: 100, defense: 70, spAttack: 110, spDefense: 150, speed: 80,

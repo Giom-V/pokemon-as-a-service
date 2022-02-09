@@ -23,6 +23,12 @@ export type ItemId =
   'dreamball' |
   'beastball' |
   'cherishball' |
+  'leadenball' |
+  'gigatonball' |
+  'featherball' |
+  'wingball' |
+  'jetball' |
+  'originball' |
   'tinymushroom' |
   'bigmushroom' |
   'balmmushroom' |
@@ -91,6 +97,30 @@ export type ItemId =
   'blackflute' |
   'sachet' |
   'whippeddream' |
+  'apricorn' |
+  'blacktumblestone' |
+  'bugwort' |
+  'cakelurebase' |
+  'candytruffle' |
+  'casterfern' |
+  'direshroom' |
+  'doppelbonnets' |
+  'ironbarktongue' |
+  'ironchunk' |
+  'kingsleaf' |
+  'medicinalleek' |
+  'pepupplant' |
+  'poppod' |
+  'sandradish' |
+  'skytumblestone' |
+  'sootfootroot' |
+  'swordcap' |
+  'tumblestone' |
+  'vivichoke' |
+  'wood' |
+  'blackaugurite' |
+  'linkingcord' |
+  'peatblock' |
   'kingsrock' |
   'metalcoat' |
   'dragonscale' |
@@ -507,7 +537,13 @@ export type PokeballId =
   'quickball' |
   'dreamball' |
   'beastball' |
-  'cherishball'
+  'cherishball' |
+  'leadenball' |
+  'gigatonball' |
+  'featherball' |
+  'wingball' |
+  'jetball' |
+  'originball'
 export type BerryId =
   'oran' |
   'aspear' |
@@ -960,5 +996,11 @@ export const PokeballArr = [
 'quickball',
 'dreamball',
 'beastball',
-'cherishball'
+'cherishball',
+'leadenball',
+'gigatonball',
+'featherball',
+'wingball',
+'jetball',
+'originball'
 ]

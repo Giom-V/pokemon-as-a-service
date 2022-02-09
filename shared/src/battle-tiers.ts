@@ -13,6 +13,7 @@ export type Tier =
   'Kalos Cup' |
   'Tiny Cup' |
   // 'Sky Cup' |
+  // 'Arceus Cup' |
   'Beginners Cup'
 
 function fromDatabase(tier: Tier): BadgeId[] {
@@ -514,6 +515,20 @@ const KalosCup: BattleTier = {
   // TODO: Update
   prizes: TraditionalPrizeList,
 }
+/*
+const ArceusCup: BattleTier = {
+  label: 'Arceus Cup',
+  eligible: fromDatabase('Arceus Cup'),
+  rules: {
+    fieldSize: 1,
+    slots: 1,
+    mega: false,
+    maxWins: 0,
+  },
+  // TODO: Update
+  prizes: TraditionalPrizeList,
+}
+*/
 
 const TinyCup: BattleTier = {
   label: 'Tiny Cup',
@@ -546,6 +561,7 @@ export const BATTLE_TIERS: Record<Tier, BattleTier> = {
   'Platinum Cup': PlatinumCup,
   'Plasma Cup': PlasmaCup,
   'Kalos Cup': KalosCup,
+  // 'Arceus Cup': ArceusCup,
   'Tiny Cup': TinyCup,
   'Beginners Cup': BeginnersCup,
 }
