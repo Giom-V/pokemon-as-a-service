@@ -335,7 +335,7 @@ export const use_tmtr = functions.https.onCall(async (data: UseTmTrRequest, cont
 
     const move: MoveId = item.substring(3) as MoveId
     species.personality.variant = getVariantForMove(species.toString(), move)
-    if (badge.personality.variant === undefined || species.personality.variant < 1) {
+    if (species.personality.variant === undefined || species.personality.variant < 1) {
       throw new functions.https.HttpsError('failed-precondition',
         `You cannot teach this move to ${species.toString()}.`)
     }
