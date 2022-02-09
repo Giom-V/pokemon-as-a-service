@@ -20,6 +20,7 @@
     "@angular/platform-browser": "~13.1.0",
     "@angular/platform-browser-dynamic": "~13.1.0",
     "@angular/router": "~13.1.0",
+    "@fleker/cel-js": "^1.0.0",
     "firebase": "^9.6.2",
     "rxjs": "~7.4.0",
     "spacetime": "^7.1.0",

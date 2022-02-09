@@ -158,6 +158,12 @@ button[mat-button]:focus {
   box-shadow: #333 0px 1px 6px 1px;
 }
 
+button[mat-button][disabled] {
+  cursor: initial;
+  box-shadow: none;
+  background-color: #999;
+}
+
 .bug {
   border-color: var(--type-bug) !important;
 }

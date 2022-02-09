@@ -60,6 +60,7 @@ import { ButtonNotificationsComponent } from './ui/button-notifications/button-n
 import { ButtonLocationComponent } from './ui/button-location/button-location.component';
 import { PageMovedeleterComponent } from './pages/page-movedeleter/page-movedeleter.component';
 import { PageMovetutorComponent } from './pages/page-movetutor/page-movetutor.component';
+import { ResearchTaskComponent } from './ui/research-task/research-task.component';
 
 @NgModule({
   declarations: [
@@ -106,6 +107,7 @@ import { PageMovetutorComponent } from './pages/page-movetutor/page-movetutor.co
     ButtonLocationComponent,
     PageMovedeleterComponent,
     PageMovetutorComponent,
+    ResearchTaskComponent,
   ],
   imports: [
     BrowserModule,
