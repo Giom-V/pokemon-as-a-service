@@ -79,8 +79,9 @@ const oneWeekAgo = new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).getTime()
 export interface Requirements {
   userJoinedDate: number // Timestamp
   location: Location
+  /** @deprecated */
   currentBadges: BadgeId[]
-  pokemon?: TPokemon
+  pokemon: TPokemon
   items: {[item in ItemId]?: number}
   hiddenItemsFound: string[]
   battleStadiumRecord: number[]

@@ -281,6 +281,7 @@ export function toRequirements(user: Users.Doc, location: Location): Requirement
   const questArgs: Requirements = {
     battleStadiumRecord: user.battleStadiumRecord,
     currentBadges: getAllPokemon(user),
+    pokemon: user.pokemon!,
     hiddenItemsFound: user.hiddenItemsFound,
     id: '', // Don't need this
     items: user.items,

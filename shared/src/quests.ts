@@ -789,6 +789,105 @@ export const ONEP_ACHIEVEMENTS: Medal[] = [{
     count: 151, /* More as a way to track the Victini quest */
     sprite: 'type-psychic',
   }],
+}, {
+  badge: 'type-flying',
+  title: 'Bird Keeper',
+  condition: L.countType('Flying'),
+  hints: [{
+    description: 'Catch 200 Flying-type Pokémon.',
+    count: 200,
+    sprite: 'type-flying',
+  }],
+}, {
+  badge: 'type-bug',
+  title: 'Bug Catcher',
+  condition: L.countType('Bug'),
+  hints: [{
+    description: 'Catch 200 Bug-type Pokémon.',
+    count: 200,
+    sprite: 'type-bug',
+  }],
+}, {
+  badge: 'type-electric',
+  title: 'Engineer',
+  condition: L.countType('Electric'),
+  hints: [{
+    description: 'Catch 200 Electric-type Pokémon.',
+    count: 200,
+    sprite: 'type-electric',
+  }],
+}, {
+  badge: 'type-ghost',
+  title: 'Channeler',
+  condition: L.countType('Ghost'),
+  hints: [{
+    description: 'Catch 200 Ghost-type Pokémon.',
+    count: 200,
+    sprite: 'type-ghost',
+  }],
+}, {
+  badge: 'type-dragon',
+  title: 'Cool Trainer',
+  condition: L.countType('Dragon'),
+  hints: [{
+    description: 'Catch 200 Dragon-type Pokémon.',
+    count: 200,
+    sprite: 'type-dragon',
+  }],
+}, {
+  badge: 'type-fairy',
+  title: 'Lass',
+  condition: L.countType('Fairy'),
+  hints: [{
+    description: 'Catch 200 Fairy-type Pokémon.',
+    count: 200,
+    sprite: 'type-fairy',
+  }],
+}, {
+  badge: 'type-dark',
+  title: 'Rocker',
+  condition: L.countType('Dark'),
+  hints: [{
+    description: 'Catch 200 Dark-type Pokémon.',
+    count: 200,
+    sprite: 'type-dark',
+  }],
+}, {
+  badge: 'type-ice',
+  title: 'Ice Fisherman',
+  condition: L.countType('Ice'),
+  hints: [{
+    description: 'Catch 200 Ice-type Pokémon.',
+    count: 200,
+    sprite: 'type-ice',
+  }],
+}, {
+  badge: 'type-normal',
+  title: 'Poké Maniac',
+  condition: L.countType('Normal'),
+  hints: [{
+    description: 'Catch 200 Normal-type Pokémon.',
+    count: 200,
+    sprite: 'type-normal',
+  }],
+}, {
+  badge: 'type-ground',
+  title: 'Tamer',
+  condition: L.countType('Ground'),
+  hints: [{
+    description: 'Catch 200 Ground-type Pokémon.',
+    count: 200,
+    sprite: 'type-ground',
+  }],
+}, {
+  badge: 'type-poison',
+  title: 'Biker',
+  condition: L.countType('Poison'),
+  hints: [{
+    description: 'Catch 200 Poison-type Pokémon.',
+    count: 200,
+    sprite: 'type-poison',
+  }],
 }]
 
 export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
@@ -852,7 +951,7 @@ export const COMMUNITY_ACHIEVEMENTS: Medal[] = [{
   hints: [{
     description: 'Catch Kyurem',
     count: 1,
-    sprite: 'potw-414-male',
+    sprite: 'negative-kyurem',
   }]
 }]
 
