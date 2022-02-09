@@ -263,8 +263,8 @@
     The wild Pokémon grew bored and fled!
   </div>
   <div id="match-boss">
-    <hp-bar *ngIf="bossHp" [hp]="bossHp" [width]="120" class="secret"></hp-bar><br>
-    <sprite-pokemon class="completed-boss" badge="{{boss}}"></sprite-pokemon>
+    <hp-bar *ngIf="bossHp" [hp]="bossHp" [width]="120" class="{{resultClass}}"></hp-bar><br>
+    <sprite-pokemon class="completed-boss {{resultClass}}" badge="{{boss}}"></sprite-pokemon>
   </div>
   <div id="match-prize" *ngIf="raid?.prizes">
     <strong>You Won</strong>
@@ -280,15 +280,15 @@
 
   <br><br>
   <div id="results-table">
-    <div *ngFor="let item of playerArray">
-      <div class="raidPlayer mine" *ngIf="item.mine">
-        <hp-bar [hp]="item.hp" class="secret"></hp-bar><br>
-        <sprite-pokemon class="battler" badge="{{item.species}}">
+    <div *ngFor="let item of playerArray" class="raidPlayer">
+      <div class="mine" *ngIf="item.mine">
+        <hp-bar [hp]="item.hp" class="{{resultClass}}"></hp-bar><br>
+        <sprite-pokemon class="battler {{resultClass}}" badge="{{item.species}}">
         </sprite-pokemon>
       </div>
-      <div class="raidPlayer" *ngIf="!item.mine">
-        <hp-bar [hp]="item.hp" class="secret"></hp-bar><br>
-        <sprite-pokemon class="battler" badge="{{item.species}}">
+      <div *ngIf="!item.mine">
+        <hp-bar [hp]="item.hp" class="{{resultClass}}"></hp-bar><br>
+        <sprite-pokemon class="battler {{resultClass}}" badge="{{item.species}}">
         </sprite-pokemon>
       </div>
     </div>

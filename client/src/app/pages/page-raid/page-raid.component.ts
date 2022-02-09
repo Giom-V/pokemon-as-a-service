@@ -161,6 +161,7 @@ export class PageRaidComponent implements OnInit {
   needClaim = false
   raidPlayers?: number
   raidMax?: number
+  resultClass = 'secret'
 
   RB = RB
   bossList = (arr) => {
@@ -258,9 +259,7 @@ export class PageRaidComponent implements OnInit {
         this.raidMax = capacity
       } else if (data.state === 1) {
         setTimeout(() => {
-          // this.$.results.querySelectorAll('hp-bar.secret').forEach(el => {
-          //   el.classList.remove('secret')
-          // })
+          this.resultClass = ''
         }, 3000)
         if (!data.log) {
           return // Exit listener now, wait for next cycle

@@ -70,6 +70,7 @@ span.tank {
 .raidPlayer {
   width: 40px;
   display: inline-grid;
+  padding: 4px;
 }
 
 .mine {
@@ -120,8 +121,7 @@ span.tank {
   display: block;
 }
 
-.classified, .completed-boss {
-  filter: contrast(0);
+.completed-boss {
   opacity: 1;
   cursor: initial;
   width: 120px;
@@ -130,13 +130,13 @@ span.tank {
   image-rendering: pixelated;
 }
 
-.classified.small {
+.secret.small {
   width: 14pt;
   margin-top: 0px;
   margin-left: 0px;
 }
 
-.battler {
+.battler.secret, .completed-boss.secret {
   filter: contrast(0);
 }
 
