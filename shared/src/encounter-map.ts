@@ -489,7 +489,8 @@ export const ENCOUNTER_MAP =
 "potw-435":[{"pokemon":"potw-435","rarity":2,"method":["Requires Catching Charm","In Fog weather"],"item":"duskball"}],
 "potw-433":[{"pokemon":"potw-433","rarity":2,"method":["Requires Catching Charm","One more condition"],"item":"duskball"}],
 "potw-442":[{"pokemon":"potw-442","rarity":2,"method":["Requires Catching Charm","Locations in Asia"],"item":"duskball"}],
-"potw-517":[{"pokemon":"potw-517","rarity":1,"method":[],"item":"dreamball"}]}
+"potw-517":[{"pokemon":"potw-517","rarity":14,"method":[],"item":"dreamball"}],
+"potw-518":[{"pokemon":"potw-518","rarity":1,"method":[],"item":"dreamball"}]}
 export const HOLD_ITEMS = 
 {"potw-007":["blackglasses"],
 "potw-012":["silverpowder"],
@@ -551,7 +552,7 @@ export const HOLD_ITEMS =
 "potw-171":["deepseascale"],
 "potw-172":["oran"],
 "potw-173":["moonstone","leppa"],
-"potw-184":["mysticwater"],
+"potw-183":["mysticwater"],
 "potw-186":["kingsrock"],
 "potw-189":["miracleseed"],
 "potw-191":["coba"],
@@ -568,7 +569,7 @@ export const HOLD_ITEMS =
 "potw-219":["hardstone"],
 "potw-221":["nevermeltice","aspear"],
 "potw-222":["redshard"],
-"potw-225":["nugget"],
+"potw-225":["nugget","bignugget"],
 "potw-227":["resistwing","cleverwing","sharpbeak"],
 "potw-230":["dragonscale"],
 "potw-231":["passho"],
