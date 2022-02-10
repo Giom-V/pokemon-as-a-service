@@ -192,7 +192,7 @@ exports.daycare = functions.https.onCall(async (data: DaycareParams, context) =>
 
     if (species) {
       try {
-        hasPokemonOrThrows(user, species.map(x => x.toLegacyString()))
+        hasPokemonOrThrows(user, species.map(x => x.toString()))
       } catch (e) {
         throw new functions.https.HttpsError('not-found', e)
       }

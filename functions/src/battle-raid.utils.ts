@@ -686,7 +686,7 @@ export async function raidSelectPreconditionCheck(raid: DbRaid, user: Users.Doc,
     } else {
       console.log('3.2.0', species)
       // User selected a real Pokémon, do checks
-      if (!hasPokemon(user, new Badge(species).toLegacyString())) {
+      if (!hasPokemon(user, species)) {
         throw new Error(`You do not have that Pokémon ${species}`)
       }
       console.log('3.2.0.1', species)

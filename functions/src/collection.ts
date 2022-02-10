@@ -355,7 +355,8 @@ export const release = functions.https.onCall(async (data: ReleaseParams, contex
     const user = userDoc.data() as Users.Doc
     if (data.pokemon) {
       try {
-        const receivedItems = genReleaseItems(user, data.pokemon)
+        const pokemonToRelease = data.pokemon.map(badge => Badge.fromLegacy(badge).toString())
+        const receivedItems = genReleaseItems(user, pokemonToRelease)
         console.log('Release', userId, data.pokemon, receivedItems)
         await t.update(userDoc.ref, {
           currentBadges: user.currentBadges,

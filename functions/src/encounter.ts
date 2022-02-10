@@ -14,6 +14,8 @@ import { Swarms } from '../../shared/src/swarms'
 import { SWARMS_UNLOCK } from '../../shared/src/quests'
 import { hasPokemon } from './users.utils'
 import {getAllPokemon} from '../../shared/src/badge-inflate'
+import { Pokemon } from '../../shared/src/badge3'
+import { Azelf, Mesprit, Pichu, Uxie } from '../../shared/src/type-pokemon-ids'
 
 function setGender(id: BadgeId, gender: PokemonGender) {
   const badge = new TeamsBadge(id);
@@ -743,7 +745,10 @@ function ENCOUNTERS_LEGENDARY(user: Users.Doc, now, location, format: EncounterP
 
   // Sinnoh
   list.push(...addIf(P.Garchomp, {gate: CATCH_CHARM_RSE, weather: 'Sandstorm'}, p))
-  const mespritCondition = hasPokemon(user, P.Azelf) && hasPokemon(user, P.Uxie) && !hasPokemon(user, P.Mesprit)
+  const azelf = Pokemon(Azelf)
+  const uxie = Pokemon(Uxie)
+  const mesprit = Pokemon(Mesprit)
+  const mespritCondition = hasPokemon(user, azelf) && hasPokemon(user, uxie) && !hasPokemon(user, mesprit)
   list.push(...addIf(P.Mesprit, {other: mespritCondition}, p))
 
   // Unova

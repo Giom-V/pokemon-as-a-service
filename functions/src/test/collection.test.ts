@@ -6,7 +6,9 @@ import { CATCH_CHARM_GSC, CATCH_CHARM_RSE } from '../../../shared/src/quests'
 import { BadgeId } from '../../../shared/src/pokemon/types'
 import * as P from '../../../shared/src/type-pokemon'
 import { Potw } from '../../../shared/src/badge2'
+import { Pokemon } from '../../../shared/src/badge3'
 import { genReleaseItems, v2Release } from '../collection.utils'
+import * as I from '../../../shared/src/type-pokemon-ids'
 
 const defaultValues: Users.Doc = {
   location: 'US-MTV',
@@ -143,6 +145,10 @@ test('Unova', t => {
 })
 
 test('Release Pokemon', t => {
+  const bulbasaur = Pokemon(I.Bulbasaur)
+  const venusaur = Pokemon(I.Venusaur)
+  const raichu = Pokemon(I.Raichu)
+
   const userDoc: Users.Doc = {
     ...defaultValues,
     currentBadges: [
@@ -158,7 +164,7 @@ test('Release Pokemon', t => {
   }
 
   // Remove Raichu
-  const items = genReleaseItems(userDoc, ['potw-026', 'potw-026'])
+  const items = genReleaseItems(userDoc, [raichu, raichu])
   t.deepEqual(items, ['greatball', 'greatball'])
   t.deepEqual(userDoc.currentBadges, ['potw-245-shiny' as BadgeId])
   t.deepEqual(userDoc.pokemon, {
@@ -171,7 +177,7 @@ test('Release Pokemon', t => {
   })
 
   // Remove Bulb
-  const items2 = genReleaseItems(userDoc, ['potw-001'])
+  const items2 = genReleaseItems(userDoc, [bulbasaur])
   t.deepEqual(items2, ['pokeball'])
   t.deepEqual(userDoc.currentBadges, ['potw-245-shiny' as BadgeId])
   t.deepEqual(userDoc.pokemon, {
@@ -185,7 +191,7 @@ test('Release Pokemon', t => {
   })
 
   // Remove Venus
-  const items3 = genReleaseItems(userDoc, ['potw-003', 'potw-003'])
+  const items3 = genReleaseItems(userDoc, [venusaur, venusaur])
   t.deepEqual(items3, ['ultraball', 'ultraball'])
   t.deepEqual(userDoc.currentBadges, ['potw-245-shiny' as BadgeId])
   t.deepEqual(userDoc.pokemon, {

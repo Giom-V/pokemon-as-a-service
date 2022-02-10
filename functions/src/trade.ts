@@ -11,6 +11,8 @@ import { swap } from './gts.utils';
 import * as A from './adventure-log'
 import { salamander } from './salamander';
 import {Badge} from '../../shared/src/badge3'
+import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
+import { ItemId } from '../../shared/src/type-item';
 
 const db = salamander(admin.firestore())
 const FieldValue = admin.firestore.FieldValue;
@@ -80,9 +82,18 @@ export const trade_room_join = functions.https.onCall(async (data, context) => {
   }
 })
 
-export const trade_offer = functions.https.onCall(async (data, context) => {
+interface TradeOfferParams {
+  roomId: string
+  species: BadgeId | PokemonId
+  item: ItemId | null
+}
+
+export const trade_offer = functions.https.onCall(async (data: TradeOfferParams, context) => {
   const userId = context.auth!.uid
   const {roomId, species, item} = data
+
+  const badge = species.startsWith('potw-') ?
+    Badge.fromLegacy(species) : new Badge(species)
 
   const roomDoc = await db.collection('trades').doc(roomId).get()
   const room = roomDoc.data() as DbTradeRoom
@@ -103,7 +114,7 @@ export const trade_offer = functions.https.onCall(async (data, context) => {
 
   const userDoc = await db.collection('users').doc(userId).get()
   const user = userDoc.data() as Users.Doc
-  if (!hasPokemon(user, species)) {
+  if (!hasPokemon(user, badge.toString())) {
     throw new functions.https.HttpsError('failed-precondition',
       `You do not have species ${species}`)
   }
@@ -120,11 +131,11 @@ export const trade_offer = functions.https.onCall(async (data, context) => {
   }
 
   if (room.host.id === userId) {
-    room.host.offerSpecies = species
+    room.host.offerSpecies = badge.toString()
     room.host.offerItem = item
     room.host.offerConfirmed = false
   } else if (room.player?.id === userId) {
-    room.player.offerSpecies = species
+    room.player.offerSpecies = badge.toString()
     room.player.offerItem = item
     room.player.offerConfirmed = false
   } else {
@@ -150,13 +161,15 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
   }
 
   const performSwap = (async (room: DbTradeRoom) => {
+    const speciesId1 = new Badge(room.host!.offerSpecies!).toLegacyString()
+    const speciesId2 = new Badge(room.player!.offerSpecies!).toLegacyString()
     try {
       await db.runTransaction(async t => {
         // FIXME: Update GTS / trade adventure log at some point
-        await A.updatePokedex(t._raw, { speciesId: room.host.offerSpecies!, userId: room.host.id })
+        await A.updatePokedex(t._raw, { speciesId: speciesId1, userId: room.host.id })
       })
       await db.runTransaction(async t => {
-        await A.updatePokedex(t._raw, { speciesId: room.player!.offerSpecies!, userId: room.player!.id })
+        await A.updatePokedex(t._raw, { speciesId: speciesId2, userId: room.player!.id })
       })
     } catch (e) {
       console.error('Cannot update adventure log', e)
@@ -168,8 +181,10 @@ export const trade_confirm = functions.https.onCall(async (data, context) => {
       const playerDoc = await t.get<Users.Doc>(db.collection('users').doc(room.player!.id)._raw)
       const player = playerDoc.data()
 
-      const dataP = swap(host, player, room.player!.id, room.host!.offerSpecies!, room.host!.offerItem, room.player!.offerSpecies!)
-      const dataH = swap(player, host, room.host.id, room.player!.offerSpecies!, room.player!.offerItem, room.host!.offerSpecies!);
+      const hostOffer = Badge.fromLegacy(room.host!.offerSpecies!).toString()
+      const playerOffer = Badge.fromLegacy(room.player!.offerSpecies!).toString()
+      const dataP = swap(host, player, room.player!.id, hostOffer, room.host!.offerItem, playerOffer)
+      const dataH = swap(player, host, room.host.id, playerOffer, room.player!.offerItem, hostOffer);
 
       (host as any).trainersTraded = FieldValue.increment(1);
       (player as any).trainersTraded = FieldValue.increment(1);

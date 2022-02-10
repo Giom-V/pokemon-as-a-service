@@ -1,6 +1,6 @@
 import test from 'ava'
 import { Badge, Pokemon } from '../../../shared/src/badge3'
-import { BadgeId } from '../../../shared/src/pokemon/types'
+import { BadgeId, PokemonId } from '../../../shared/src/pokemon/types'
 import { Users } from '../db-types'
 import { addPokemon, calculateNetWorth, hasPokemon, removePokemon } from '../users.utils'
 import * as P from '../../../shared/src/type-pokemon-ids'
@@ -65,17 +65,17 @@ test('hasPokemon', t => {
     ['4#Yf_4' as BadgeId]: 1,
     ['7#3Yf_4' as BadgeId]: 1, // Squirtle w/MasterBall
   }
-  t.true(hasPokemon(user, 'potw-001'), 'Should have a Bulbasaur')
-  t.true(hasPokemon(user, ['potw-001', 'potw-002']), 'Should have both Pkmn')
-  t.true(hasPokemon(user, 'potw-003' as BadgeId), 'Should have Venusaur in compat format')
-  t.true(hasPokemon(user, '3#Yf_4' as BadgeId), 'Should have Venusaur in new format')
-  t.true(hasPokemon(user, ['3#Yf_4', '4#Yf_4'] as unknown as BadgeId[]), 'Should have both new format')
-  t.true(hasPokemon(user, 'potw-007'), 'Should recognize Squirtle even with Master Ball')
+  t.true(hasPokemon(user, 'potw-001' as PokemonId), 'Should have a Bulbasaur')
+  t.true(hasPokemon(user, ['potw-001', 'potw-002'] as unknown as PokemonId[]), 'Should have both Pkmn')
+  t.true(hasPokemon(user, 'potw-003' as PokemonId), 'Should have Venusaur in compat format')
+  t.true(hasPokemon(user, '3#Yf_4'), 'Should have Venusaur in new format')
+  t.true(hasPokemon(user, ['3#Yf_4', '4#Yf_4']), 'Should have both new format')
+  t.true(hasPokemon(user, 'potw-007' as PokemonId), 'Should recognize Squirtle even with Master Ball')
 
-  t.false(hasPokemon(user, 'potw-010'), 'Should not have Venusaur')
-  t.false(hasPokemon(user, ['potw-001', 'potw-001']), 'Should not have 2 Bulbas')
-  t.false(hasPokemon(user, ['4#Yf_4', '4#Yf_4'] as unknown as BadgeId[]), 'Only has one Charm')
-  t.false(hasPokemon(user, ['5#Yf_4'] as unknown as BadgeId[]), 'Does not have any Charmeleons')
+  t.false(hasPokemon(user, 'potw-010' as PokemonId), 'Should not have Venusaur')
+  t.false(hasPokemon(user, ['potw-001', 'potw-001'] as unknown as PokemonId[]), 'Should not have 2 Bulbas')
+  t.false(hasPokemon(user, ['4#Yf_4', '4#Yf_4'] as unknown as PokemonId[]), 'Only has one Charm')
+  t.false(hasPokemon(user, ['5#Yf_4'] as unknown as PokemonId[]), 'Does not have any Charmeleons')
 })
 
 test('Add/Remove Pokemon', t => {

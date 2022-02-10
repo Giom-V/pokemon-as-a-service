@@ -320,7 +320,7 @@ exports.gts_upload = functions.https.onCall(async (data: GtsUploadParams, contex
       const user = userRef.data() as Users.Doc
       console.debug(userId, lookingForId)
 
-      if (!hasPokemon(user, legacySpeciesId)) {
+      if (!hasPokemon(user, speciesId.toString())) {
         throw new functions.https.HttpsError('invalid-argument',
           `User does not have Pokémon ${speciesId}`)
       }

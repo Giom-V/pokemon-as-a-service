@@ -1,7 +1,7 @@
 import { Users } from "./db-types"
 import { ItemId } from "../../shared/src/type-item"
 import { ITEMS } from "../../shared/src/items-list"
-import { BadgeId } from "../../shared/src/pokemon/types"
+import { BadgeId, PokemonId } from "../../shared/src/pokemon/types"
 import { Badge } from "../../shared/src/badge3"
 import { getAllPokemon } from "../../shared/src/badge-inflate"
 
@@ -26,7 +26,7 @@ export const hasItem = (user: Users.Doc, item: ItemId, count: number = 1) => {
  * Verifies the user in question has the Pokemon. If there is an array provided,
  * it will check against every single Pokemon without replacement.
  */
-export const hasPokemon = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
+export const hasPokemon = (user: Users.Doc, fnPkmn: PokemonId | PokemonId[]) => {
   // Normalize to array
   const pkmn = Array.isArray(fnPkmn) ? fnPkmn : [fnPkmn]
   // Try mapping first
@@ -62,7 +62,7 @@ export const hasPokemon = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
     // Check the array next
     const parr = [...user.currentBadges!]
     for (const p of pkmn) {
-      const i = parr.indexOf(p)
+      const i = parr.indexOf(new Badge(p).toLegacyString())
       // return
       if (i === -1) hasPkmn = false
       parr.splice(i, 1) // Remove from array
@@ -75,7 +75,7 @@ export const hasPokemon = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
  * Verifies the user in question has the Pokemon. If there is an array provided,
  * it will check against every single Pokemon without replacement. Throws.
  */
-export const hasPokemonOrThrows = (user: Users.Doc, fnPkmn: BadgeId | BadgeId[]) => {
+export const hasPokemonOrThrows = (user: Users.Doc, fnPkmn: PokemonId | PokemonId[]) => {
   if (!hasPokemon(user, fnPkmn)) {
     throw new Error(`User does not have ${fnPkmn}.`)
   }

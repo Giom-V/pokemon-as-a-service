@@ -1220,7 +1220,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
         }
       }
       try {
-        hasPokemonOrThrows(userData, species.map(s => s.toLegacyString()))
+        hasPokemonOrThrows(userData, species.map(s => s.toString()))
       } catch (e) {
         throw new functions.https.HttpsError('not-found', e)
       }
@@ -1259,7 +1259,7 @@ exports.battle_stadium = functions.runWith(battleStadiumOptions).https.onCall(as
       throw new functions.https.HttpsError('failed-precondition',
         `${pkmn} is not allowed to compete (Tier ${tier})`)
     }
-    if (!hasPokemon(user, pkmn.toLegacyString())) {
+    if (!hasPokemon(user, pkmn.toString())) {
       throw new functions.https.HttpsError('not-found', `You do not have that Pokémon ${pkmn}`)
     }
   }

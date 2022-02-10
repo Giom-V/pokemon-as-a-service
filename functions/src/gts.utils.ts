@@ -3,7 +3,7 @@ import * as P from '../../shared/src/type-pokemon'
 import { Users } from "./db-types"
 import { ItemId } from '../../shared/src/type-item'
 import { hasItem, awardItem, hasPokemon, removePokemon, addPokemon } from "./users.utils"
-import { BadgeId } from '../../shared/src/pokemon/types';
+import { BadgeId, PokemonId } from '../../shared/src/pokemon/types';
 import { getAllPokemon } from '../../shared/src/badge-inflate'
 
 export type ItemBasedFunction = (item?: ItemId) => string
@@ -247,16 +247,21 @@ export const trainerVerify = (user: Users.Doc, species: BadgeId, item?: ItemId) 
  * @param otherBadge Pokemon being traded with this one, used for Shelmet/Karrablast.
  * @returns An object including an ItemEntry
  */
-export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: BadgeId, item: ItemId | null, otherBadge: BadgeId | null) => {
+export const swap = (origin: Users.Doc, destination: Users.Doc, destinationId: string, badge: PokemonId, item: ItemId | null, otherBadge: PokemonId | null) => {
   let html = ''
   let itemEntry: any = undefined
 
   if (!hasPokemon(origin, badge)) {
     throw new Error(`Origin does not have Pokémon ${badge}: -1`)
   }
-  const swapBadge = Badge.fromLegacy(badge)
+  const swapBadge = new Badge(badge)
+  const otherSwapBadge = new Badge(otherBadge!)
   removePokemon(origin, swapBadge)
-  const tradeEffects = tradeEvolution(badge, item ? item : undefined, otherBadge!)
+  const tradeEffects = tradeEvolution(
+    swapBadge.toLegacyString(),
+    item ? item : undefined,
+    otherSwapBadge.toLegacyString()!
+  )
   if (tradeEffects) {
     swapBadge.id = tradeEffects.badgeId
     addPokemon(destination, swapBadge)

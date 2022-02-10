@@ -5,7 +5,7 @@ import { Users } from "./db-types";
 import { awardItem, hasPokemon, removePokemon } from "./users.utils";
 import * as Pkmn from '../../shared/src/pokemon'
 
-export function genReleaseItems(user: Users.Doc, pokemon: BadgeId[]): ItemId[] {
+export function genReleaseItems(user: Users.Doc, pokemon: PokemonId[]): ItemId[] {
   const receivedItems: ItemId[] = []
   for (const badgeId of pokemon) {
     if (!hasPokemon(user, badgeId)) {
