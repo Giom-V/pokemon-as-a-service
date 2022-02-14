@@ -297,9 +297,8 @@
   <div *ngIf="!raid.log">
     The battle is in progress...
   </div>
-  <div class="newline" *ngIf="raid.log" id="match-log">
-    {{raid.log}}
-  </div>
+  <match-log [log]="raid.log" *ngIf="raid.log">
+  </match-log>
   <button mat-button raised (click)="reset()">Reset</button>
 </mat-card>
 

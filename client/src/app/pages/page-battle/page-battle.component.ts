@@ -1,12 +1,13 @@
 import { AfterViewInit } from '@angular/core';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatGridTileHeaderCssMatStyler } from '@angular/material/grid-list';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DialogItemsComponent } from 'src/app/dialogs/picker-items/picker-items.component';
 import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { LocationService } from 'src/app/service/location.service';
-import { Badge } from '../../../../../shared/src/badge3';
+import { Badge, MATCH_REQS } from '../../../../../shared/src/badge3';
 import { BattleTier, BATTLE_TIERS, Tier } from '../../../../../shared/src/battle-tiers';
 import { ITEMS } from '../../../../../shared/src/items-list';
 import { BLUE_ORB, RED_ORB } from '../../../../../shared/src/legendary-quests';
@@ -187,5 +188,13 @@ export class PageBattleComponent implements OnInit, AfterViewInit {
     this.pokemon!.reset()
     this.items!.reset()
     this.populateLeaderboard('Traditional')
+  }
+
+  selectPkmn() {
+    this.pokemon.usePredicate((x) => {
+      const badge = new Badge(x)
+      return this.tiers[this.selectedTier].eligible.includes(badge.toSimple())
+    })
+    this.pokemon.open()
   }
 }

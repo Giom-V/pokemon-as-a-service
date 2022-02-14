@@ -48,3 +48,7 @@
 mat-radio-button {
   margin-right: 16px;
 }
+
+td.right {
+  padding-left: 200px;
+}

@@ -39,7 +39,7 @@
       <br>Only for those with up to {{tiers[selectedTier].rules.maxWins}} wins.
     </span>
   </p>
-  <pokemon-dialog #pokemon></pokemon-dialog>
+  <button mat-button (click)="selectPkmn()">Select Pokémon</button>
   <button mat-button raised (click)="openItems()">Select Item</button>
   <dialog-items #items></dialog-items>
   <li *ngFor="let info of battleInfo">
@@ -137,7 +137,7 @@
           <sprite-pokemon badge="{{specie}}"></sprite-pokemon>
         </div>
       </td>
-      <td>
+      <td class="right">
         <div *ngFor="let specie of battleResult?.opponent; index as i">
           <hp-bar [hp]="battleResult?.match.opponentHps[i]"></hp-bar>
           <br>
@@ -147,11 +147,8 @@
     </tr>
   </table>
 
-  <div id="match-log">
-    <span *ngFor="let log of battleResult?.match.msg">
-      {{log}}<br>
-    </span>
-  </div>
+  <match-log [log]="battleResult?.match.msg.join('\n')">
+  </match-log>
 
   <div id="match-record">
     {{battleStadiumRecord}}
@@ -164,3 +161,5 @@
   <span title>My Record</span>
   {{battleStadiumRecord}}
 </collapsible-card>
+
+<pokemon-dialog #pokemon></pokemon-dialog>
