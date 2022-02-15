@@ -2,7 +2,7 @@ div {
   display: inline-block;
 }
 
-img {
+img.origin {
   width: 20px;
   vertical-align: middle;
   position: absolute;
@@ -14,4 +14,8 @@ button.trash {
   margin-left: auto;
   margin-right: auto;
   display: block;
+}
+
+button.complete {
+  vertical-align: top;
 }
