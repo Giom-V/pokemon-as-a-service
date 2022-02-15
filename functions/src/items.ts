@@ -162,11 +162,12 @@ export const use_item = functions.https.onCall(async (data: UseItemRequest, cont
     console.warn('Items - User does not have an adventure log', e)
   }
 
-  const name1 = Pkmn.get(target)!.species
-  const name2 = Pkmn.get(currentBadge)!.species
+  const name1 = targetBadge.toLabel()
+  const name2 = Pkmn.get(currentBadge)?.species ?? 'Missingno'
   return {
     target,
     transform: currentBadge,
+    species: Badge.fromLegacy(currentBadge).toString(),
     name1,
     name2,
     html: `Congratulations! Your ${name1} has evolved into ${name2}!` +

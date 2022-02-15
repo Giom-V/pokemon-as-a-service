@@ -20,3 +20,7 @@ collapsible-card i {
 .technical-btn {
   cursor: pointer;
 }
+
+sprite-item.functional {
+  cursor: pointer;
+}

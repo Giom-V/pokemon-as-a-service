@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { LinksService } from 'src/app/links.service';
 import { FirebaseService } from 'src/app/service/firebase.service';
 import { ITEMS } from '../../../../../shared/src/items-list';
@@ -6,6 +6,13 @@ import { ItemEntries } from '../../../../../shared/src/item-entries';
 import * as Quests from '../../../../../shared/src/quests'
 import * as L from '../../../../../shared/src/legendary-quests'
 import * as Sprite from '../../../../../shared/src/sprites'
+import { PokemonDialogComponent } from 'src/app/dialogs/pokemon-dialog/pokemon-dialog.component';
+import { ItemId } from '../../../../../shared/src/type-item';
+import { ItemAvailability } from '../../../../../shared/src/items-availablity';
+import { Badge, MATCH_REQS } from '../../../../../shared/src/badge3';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ElementRef } from '@angular/core';
+import { PokemonId } from '../../../../../shared/src/pokemon/types';
 
 // TODO: Use items
 
@@ -14,6 +21,7 @@ interface Item {
   label: string
   count: number
   description: string
+  functional: 'functional' | ''
 }
 
 interface KeyItem {
@@ -47,6 +55,8 @@ const KeyItems = {
   styleUrls: ['./page-bag.component.css']
 })
 export class PageBagComponent implements OnInit {
+  @ViewChild('dialog') dialog: ElementRef
+  @ViewChild('pokemon') pokemon: PokemonDialogComponent
   movesFr: string = ''
   bag: {
     balls: Item[]
@@ -74,10 +84,16 @@ export class PageBagComponent implements OnInit {
     megastone: [],
   }
   keyItems: KeyItem[] = []
+  itemUse?: {
+    name1: string
+    name2: string
+    species: PokemonId
+  }
 
   constructor(
     private firebase: FirebaseService,
     private links: LinksService,
+    private snackbar: MatSnackBar,
   ) {}
 
   ngOnInit(): void {
@@ -109,22 +125,24 @@ export class PageBagComponent implements OnInit {
           }
     
           if (items[key] && ITEMS[key]) {
-            const {category, label} = ITEMS[key]
+            const {category, label, functional} = ITEMS[key]
             const id = key.replace(/ /g, '-')
             this.bag[category].push({
               count,
               key,
               label,
-              description: ITEMS[key].description ?? ''
+              description: ITEMS[key].description ?? '',
+              functional: functional ? 'functional' : '',
             })
           } else if (ITEMS[key]) {
-            const {category, label} = ITEMS[key]
+            const {category, label, functional} = ITEMS[key]
             if (!category) continue
             this.bag[category].push({
               count,
               key,
               label,
-              description: ITEMS[key].description ?? ''
+              description: ITEMS[key].description ?? '',
+              functional: functional ? 'functional' : '',
             })
           } else {
             console.warn('You have an item', key, 'that is not a canonical item')
@@ -141,5 +159,43 @@ export class PageBagComponent implements OnInit {
         }
       }
     })
+  }
+
+  useItem(itemId: ItemId | string) {
+    const availability = ItemAvailability[itemId as ItemId]
+    if (!availability) return // Nothing doing
+    console.log('Open a picker for', itemId)
+    const filter = availability.filter.map(potw => Badge.fromLegacy(potw).toString())
+    this.pokemon.usePredicate(x => {
+      const {match} = Badge.match(x, filter, MATCH_REQS)
+      return match
+    })
+    this.pokemon.open()
+    const subscription = this.pokemon.events.subscribe(async event => {
+      if (event === 'CLOSE') {
+        if (this.pokemon._selection.length === 1) {
+          // Evolve or something
+          try {
+            this.snackbar.open('Giving item', '', {duration: 3000})
+            const res = await this.firebase.exec('use_item', {
+              item: itemId,
+              target: this.pokemon._selection[0].species,
+              hours: new Date().getHours(),
+            })
+            this.itemUse = res.data
+            this.dialog.nativeElement!.showModal()
+          } catch (e: any) {
+            this.snackbar.open(e.message, '', {duration: 5000})
+          }
+        } else {
+          this.snackbar.open('Need to only select one', '', {duration: 5000})
+        }
+        subscription.unsubscribe()
+      }
+    })
+  }
+
+  close() {
+    this.dialog.nativeElement!.close()
   }
 }

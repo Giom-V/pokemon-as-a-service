@@ -20,7 +20,8 @@
   <span title>Items</span>
   <i>These items can have unique effects on some Pokémon</i>
   <div *ngFor="let item of bag.items">
-    <sprite-item item="{{item.key}}"></sprite-item>
+    <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+    </sprite-item>
     x{{item.count}}
     <small>
       <strong>{{item.label}}</strong> -
@@ -33,7 +34,9 @@
   <span title>Berries</span>
   <i>Berries can have a variety of effects on a Pokémon</i>
   <div *ngFor="let item of bag.berry">
-    <sprite-item item="{{item.key}}"></sprite-item>
+    <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+
+    </sprite-item>
     x{{item.count}}
     <small>
       <strong>{{item.label}}</strong> -
@@ -126,7 +129,8 @@
   <small><a href="{{movesFr}}" target="_blank">Request new TM</a></small>
   <br>
   <div *ngFor="let item of bag.tms">
-    <sprite-item item="{{item.key}}"></sprite-item>
+    <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+    </sprite-item>
     x{{item.count}}
     <small>
     <strong>{{item.label}}</strong> -
@@ -144,7 +148,8 @@
   <small><a href="{{movesFr}}" target="_blank">Request new TR</a></small>
   <br>
   <div *ngFor="let item of bag.trs">
-    <sprite-item item="{{item.key}}"></sprite-item>
+    <sprite-item item="{{item.key}}" class="{{item.functional}}" (click)="useItem(item.key)">
+    </sprite-item>
     x{{item.count}}
     <small>
       <strong>{{item.label}}</strong> -
@@ -169,3 +174,13 @@
     <strong>{{item.label}}</strong>
   </div>
 </collapsible-card>
+
+<pokemon-dialog #pokemon></pokemon-dialog>
+
+<dialog #dialog>
+  Congratulations! Your {{itemUse?.name1}} has evolevd into {{itemUse?.name2}}!
+  <br>
+  <sprite-pokemon badge="{{itemUse?.species}}"></sprite-pokemon>
+  <br>
+  <button mat-button (click)="close()">Cool Beans</button>
+</dialog>
