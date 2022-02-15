@@ -13,7 +13,7 @@ export type Tier =
   'Kalos Cup' |
   'Tiny Cup' |
   // 'Sky Cup' |
-  // 'Arceus Cup' |
+  'Arceus Cup' |
   'Beginners Cup'
 
 function fromDatabase(tier: Tier): BadgeId[] {
@@ -397,6 +397,37 @@ const KalosCupPrizeList: PrizeList = [{
     ...Prizes.TMS_XY, ...Prizes.TRS_XY],
 }]
 
+const ArceusCupPrizeList: PrizeList = [{
+  wins: -1,
+  items: ['pokeball', 'stardust'],
+}, {
+  wins: 6,
+  items: ['greatball', 'nugget', 'stardust'],
+}, {
+  wins: 24,
+  items: ['ultraball', 'starpiece', 'nugget'],
+}, {
+  wins: Prizes.winTier(1),
+  items: ['ultraball', ...Prizes.TREASURE, ...Prizes.TYPE_RSE_BERRY],
+}, {
+  wins: Prizes.winTier(2),
+  items: [...Prizes.TREASURE, ...Prizes.TYPE_RSE_BERRY],
+}, {
+  wins: Prizes.winTier(3),
+  items: [...Prizes.TREASURE, ...Prizes.TYPE_RSE_BERRY],
+}, {
+  wins: Prizes.winTier(4),
+  items: [...Prizes.TREASURE, ...Prizes.TYPE_RSE_BERRY],
+}, {
+  wins: Prizes.winTier(5),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TYPE_RSE_BERRY],
+}, {
+  wins: Prizes.winTier(6),
+  items: [...Prizes.TREASURE, ...Prizes.TREASURE_RARE,
+    ...Prizes.TYPE_RSE_BERRY],
+}]
+
 const TinyCupPrizeList: PrizeList = [{
   wins: -1,
   items: ['pokeball', 'tinymushroom'],
@@ -512,10 +543,9 @@ const KalosCup: BattleTier = {
     mega: true,
     maxWins: 0,
   },
-  // TODO: Update
-  prizes: TraditionalPrizeList,
+  prizes: KalosCupPrizeList,
 }
-/*
+
 const ArceusCup: BattleTier = {
   label: 'Arceus Cup',
   eligible: fromDatabase('Arceus Cup'),
@@ -525,10 +555,9 @@ const ArceusCup: BattleTier = {
     mega: false,
     maxWins: 0,
   },
-  // TODO: Update
-  prizes: TraditionalPrizeList,
+  prizes: ArceusCupPrizeList,
 }
-*/
+
 
 const TinyCup: BattleTier = {
   label: 'Tiny Cup',
@@ -561,7 +590,7 @@ export const BATTLE_TIERS: Record<Tier, BattleTier> = {
   'Platinum Cup': PlatinumCup,
   'Plasma Cup': PlasmaCup,
   'Kalos Cup': KalosCup,
-  // 'Arceus Cup': ArceusCup,
+  'Arceus Cup': ArceusCup,
   'Tiny Cup': TinyCup,
   'Beginners Cup': BeginnersCup,
 }

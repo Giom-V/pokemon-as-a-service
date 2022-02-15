@@ -157,7 +157,7 @@ const kalosBuilder = {
       'Rain Dance', 'Haze', 'Quick Attack', 'Attract', 'Substitute', 
       'Work Up', 'Confide', 
     ]
-  }),
+  }),/*
   'potw-659': ensurePkmnBuilder({
     species: 'Bunnelby', type1: 'Normal', 
     tiers: ['Tiny Cup'], shiny: 'FALSE',
@@ -212,7 +212,7 @@ const kalosBuilder = {
   }),
   'potw-662': ensurePkmnBuilder({
     species: 'Fletchinder', type1: 'Fire', type2: 'Flying', 
-    tiers: [/*, 'Sky Cup' */], shiny: 'FALSE',
+    tiers: [/*, 'Sky Cup' *//*], shiny: 'FALSE',
     eggBase: 'potw-661', eggGroup: ['Flying'],
     levelAt: 35, levelTo: 'potw-663',
     pokedex: `From its beak, it expels embers that set  the tall grass on fire. Then it pounces on  the bewildered prey that pop out of the grass.`,
@@ -229,7 +229,7 @@ const kalosBuilder = {
   }),
   'potw-663': ensurePkmnBuilder({
     species: 'Talonflame', type1: 'Fire', type2: 'Flying', 
-    tiers: ['Traditional', 'Kalos Cup'/*, 'Sky Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Sky Cup' *//*], shiny: 'FALSE',
     eggBase: 'potw-661', eggGroup: ['Flying'],
     pokedex: `In the fever of an exciting battle, it showers embers from the gaps between its feathers and takes to the air.`,
     hp: 78, attack: 81, defense: 71, spAttack: 74, spDefense: 69, speed: 126,
@@ -273,7 +273,7 @@ const kalosBuilder = {
   }),
   'potw-666': ensurePkmnBuilder({
     species: 'Vivillon', type1: 'Bug', type2: 'Flying', 
-    tiers: ['Traditional', 'Kalos Cup'/*, 'Sky Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Sky Cup' *//*], shiny: 'FALSE',
     syncableForms: [
       'archipelago', 'continental', 'elegant', 'garden', 'highplains', 'icysnow',
       'jungle', 'marine', 'meadow', 'modern', 'monsoon', 'ocean', 'polar', 'river',
@@ -291,7 +291,7 @@ const kalosBuilder = {
     'Endeavor', 'Attract', 'Substitute', 'Confide', 
   ],
   novelMoves: [[],
-    /* ['Powder'] */
+    /* ['Powder'] *//*
   ],
 
   }),
@@ -703,7 +703,7 @@ const kalosBuilder = {
     
   ],
   novelMoves: [[],
-    /* ['Topsy-Turvy'], */
+    /* ['Topsy-Turvy'], *//*
   ],
 
   }),
@@ -1033,7 +1033,7 @@ const kalosBuilder = {
   }),
   'potw-706': ensurePkmnBuilder({
     species: 'Goodra', type1: 'Dragon', 
-    tiers: ['Traditional', 'Kalos Cup'/*, 'Arceus Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Arceus Cup' *//*], shiny: 'FALSE',
     eggBase: 'potw-704', eggGroup: ['Dragon'],
     pokedex: `This very friendly Dragon-type Pok&eacute;mon will hug its beloved Trainer, leaving that Trainer covered in sticky slime.`,
     hp: 90, attack: 100, defense: 70, spAttack: 110, spDefense: 150, speed: 80,
@@ -1327,7 +1327,7 @@ const kalosBuilder = {
   }),
   'potw-714': ensurePkmnBuilder({
     species: 'Noibat', type1: 'Flying', type2: 'Dragon', 
-    tiers: ['Tiny Cup'/*, 'Sky Cup' */], shiny: 'FALSE',
+    tiers: ['Tiny Cup'/*, 'Sky Cup' *//*], shiny: 'FALSE',
     eggBase: 'potw-714', eggGroup: ['Flying'],
     levelAt: 48, levelTo: 'potw-715',
     pokedex: `They live in pitch-black caves. Their enormous ears can emit ultrasonic waves of 200,000 hertz.`,
@@ -1345,7 +1345,7 @@ const kalosBuilder = {
   }),
   'potw-715': ensurePkmnBuilder({
     species: 'Noivern', type1: 'Flying', type2: 'Dragon', 
-    tiers: ['Traditional', 'Kalos Cup'/*, 'Sky Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Sky Cup' *//*], shiny: 'FALSE',
     eggBase: 'potw-714', eggGroup: ['Flying'],
     pokedex: `They fly around on moonless nights and attack careless prey. Nothing can beat them in a battle in the dark.`,
     hp: 85, attack: 70, defense: 80, spAttack: 97, spDefense: 80, speed: 123,
@@ -1378,7 +1378,7 @@ const kalosBuilder = {
   }),
   'potw-717': ensurePkmnBuilder({
     species: 'Yveltal', type1: 'Dark', type2: 'Flying', 
-    tiers: ['Traditional', 'Kalos Cup'/*, 'Sky Cup' */], shiny: 'FALSE',
+    tiers: ['Traditional', 'Kalos Cup'/*, 'Sky Cup' *//*], shiny: 'FALSE',
     pokedex: `When this legendary Pok&eacute;mon's wings and tail feathers spread wide and glow red, it absorbs the life force of living creatures.`,
     hp: 126, attack: 131, defense: 95, spAttack: 131, spDefense: 98, speed: 99,
     move: ['Dark Pulse', 'Oblivion Wing'],
@@ -1497,5 +1497,5 @@ const kalosBuilder = {
     'Mist', 'Confide', 
   ]
 
-  }),
+  }),*/
 }

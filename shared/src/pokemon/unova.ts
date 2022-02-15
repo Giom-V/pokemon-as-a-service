@@ -1188,7 +1188,7 @@ export const unovaBuilder = {
   }),
   'potw-549': ensurePkmnBuilder({
     species: 'Lilligant', type1: 'Grass',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Arceus Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'Plasma Cup', 'Arceus Cup',], shiny: 'WILD',
     eggBase: 'potw-548', eggGroup: ['Grass'],
     pokedex: `Even veteran Trainers face a challenge in getting its beautiful flower to bloom. This Pokémon is popular with celebrities.`,
     hp: 70, attack: 60, defense: 75, spAttack: 110, spDefense: 75, speed: 90,
@@ -1211,7 +1211,7 @@ export const unovaBuilder = {
   'potw-550': ensurePkmnBuilder({
     species: 'Basculin', type1: 'Water',
     syncableForms: ['redstripe', 'bluestripe'],
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Arceus Cup' */], shiny: 'WILD',
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Arceus Cup',], shiny: 'WILD',
     eggBase: 'potw-550', eggGroup: ['Water 2'],
     pokedex: `Red and blue Basculin get along so poorly, they'll start fighting instantly. These Pokémon are very hostile.`,
     hp: 70, attack: 92, defense: 65, spAttack: 80, spDefense: 55, speed: 98,
@@ -1697,7 +1697,7 @@ export const unovaBuilder = {
   }),
   'potw-571': ensurePkmnBuilder({
     species: 'Zoroark', type1: 'Dark',
-    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup'/*, 'Arceus Cup' */], shiny: 'WILD', release: 'greatball',
+    tiers: ['Traditional', 'Plasma Cup', 'Kalos Cup', 'Arceus Cup',], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-570', eggGroup: ['Field'],
     pokedex: `Bonds between these Pokémon are very strong. It protects the safety of its pack by tricking its opponents.`,
     hp: 60, attack: 105, defense: 60, spAttack: 120, spDefense: 60, speed: 105,
@@ -2931,7 +2931,7 @@ export const unovaBuilder = {
   }),
   'potw-628': ensurePkmnBuilder({
     species: 'Braviary', type1: 'Normal', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' *//*, 'Arceus Cup' */], shiny: 'WILD', release: 'greatball',
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',], shiny: 'WILD', release: 'greatball',
     eggBase: 'potw-627', eggGroup: ['Flying'],
     pokedex: `They fight for their friends without any thought about danger to themselves. One can carry a car while flying.`,
     hp: 100, attack: 123, defense: 75, spAttack: 57, spDefense: 75, speed: 80,
@@ -3190,7 +3190,7 @@ export const unovaBuilder = {
   }),
   'potw-641': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying', syncableForms: ['incarnate', 'therian'],
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' *//*, 'Arceus Cup' */], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Hurricane'],
@@ -3205,7 +3205,7 @@ export const unovaBuilder = {
   }),
   'potw-641-incarnate': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' *//*, 'Arceus Cup' */], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Hurricane'],
@@ -3220,7 +3220,7 @@ export const unovaBuilder = {
   }),
   'potw-641-therian': ensurePkmnBuilder({
     species: 'Tornadus', type1: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Arceus Cup' */], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup', 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `The lower half of its body is wrapped in a cloud of energy. It zooms through the sky at 200 mph.`,
     hp: 79, attack: 100, defense: 80, spAttack: 110, spDefense: 90, speed: 121,
     move: ['Hurricane'],
@@ -3236,7 +3236,7 @@ export const unovaBuilder = {
   'potw-642': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
     syncableForms: ['incarnate', 'therian'],
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' *//*, 'Arceus Cup' */], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Thunder', 'Sky Drop'],
@@ -3252,7 +3252,7 @@ export const unovaBuilder = {
   }),
   'potw-642-incarnate': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' *//*, 'Arceus Cup' */], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
     hp: 79, attack: 115, defense: 70, spAttack: 125, spDefense: 80, speed: 111,
     move: ['Thunder', 'Sky Drop'],
@@ -3268,7 +3268,7 @@ export const unovaBuilder = {
   }),
   'potw-642-therian': ensurePkmnBuilder({
     species: 'Thundurus', type1: 'Electric', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Arceus Cup' */], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup', 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Countless charred remains mar the landscape of places through which Thundurus has passed.`,
     hp: 79, attack: 105, defense: 70, spAttack: 145, spDefense: 80, speed: 101,
     move: ['Thunder', 'Sky Drop'],
@@ -3319,7 +3319,7 @@ export const unovaBuilder = {
   'potw-645': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
     syncableForms: ['incarnate', 'therian'],
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' *//*, 'Arceus Cup' */], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 125, defense: 90, spAttack: 115, spDefense: 80, speed: 101,
     move: ['Earthquake', 'Fly'],
@@ -3334,7 +3334,7 @@ export const unovaBuilder = {
   }),
   'potw-645-incarnate': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' *//*, 'Arceus Cup' */], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup'/*, 'Sky Cup' */, 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 125, defense: 90, spAttack: 115, spDefense: 80, speed: 101,
     move: ['Earthquake', 'Fly'],
@@ -3349,7 +3349,7 @@ export const unovaBuilder = {
   }),
   'potw-645-therian': ensurePkmnBuilder({
     species: 'Landorus', type1: 'Ground', type2: 'Flying',
-    tiers: ['Traditional', 'Plasma Cup'/*, 'Arceus Cup' */], shiny: 'SYNCABLE', release: 'ultraball',
+    tiers: ['Traditional', 'Plasma Cup', 'Arceus Cup',], shiny: 'SYNCABLE', release: 'ultraball',
     pokedex: `Lands visited by Landorus grant such bountiful crops that it has been hailed as "The Guardian of the Fields."`,
     hp: 89, attack: 145, defense: 90, spAttack: 105, spDefense: 80, speed: 91,
     move: ['Earthquake', 'Fly'],

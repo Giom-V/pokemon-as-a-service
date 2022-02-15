@@ -394,7 +394,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Psychic', 'Stun Spore'],
       ['Acid', 'Roost'],
     ],
-    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'/*, 'Sky Cup' *//*, 'Arceus Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
     shiny: 'WILD',
   }),
   'potw-268': ensurePkmnBuilder({
@@ -438,7 +438,7 @@ export const hoennBuilder = {
       ['Signal Beam', 'Acrobatics', 'Poison Powder'],
       ['Air Cutter', 'Moonlight'],
     ],
-    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'/*, 'Arceus Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Arceus Cup',],
     shiny: 'WILD',
   }),
   'potw-270': ensurePkmnBuilder({
@@ -748,7 +748,7 @@ export const hoennBuilder = {
     species: 'Gardevoir',
     type1: 'Psychic', type2: 'Fairy',
     release: 'ultraball',
-    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'/*, 'Arceus Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],
     pokedex: 'GARDEVOIR has the ability to read the future. If it senses impending danger to its TRAINER, this POKéMON is said to unleash its psychokinetic energy at full power.',
     eggBase: 'potw-280', eggGroup: ['Human-Like', 'Amorphous'],
     hp: 68, attack: 65, defense: 65, spAttack: 125, spDefense: 115, speed: 80,
@@ -2181,7 +2181,7 @@ export const hoennBuilder = {
     species: 'Whiscash',
     type1: 'Water', type2: 'Ground',
     release: 'greatball',
-    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'/*, 'Arceus Cup' */],
+    tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup', 'Arceus Cup',],
     pokedex: `WHISCASH is extremely territorial. Just one of these POKéMON will claim a large pond as its exclusive territory. If a foe approaches it, it thrashes about and triggers a massive earthquake.`,
     eggBase: 'potw-339', eggGroup: 'Water 2',
     hp: 110, attack: 78, defense: 73, spAttack: 76, spDefense: 71, speed: 60,
@@ -2685,7 +2685,7 @@ export const hoennBuilder = {
   'potw-358': ensurePkmnBuilder({
     species: 'Chimecho',
     type1: 'Psychic',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'/*, 'Sky Cup' *//*, 'Arceus Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Kalos Cup'/*, 'Sky Cup' */, 'Arceus Cup',],
     pokedex: `CHIMECHO makes its cries echo inside its hollow body. When this POKéMON becomes enraged, its cries result in ultrasonic waves that have the power to knock foes flying.`,
     eggBase: 'potw-358', eggGroup: 'Amorphous',
     hp: 65, attack: 50, defense: 70, spAttack: 95, spDefense: 80, speed: 65,
@@ -2778,7 +2778,7 @@ export const hoennBuilder = {
   'potw-362': ensurePkmnBuilder({
     species: 'Glalie', gender: ['male', 'female'],
     type1: 'Ice',
-    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup'/*, 'Arceus Cup' */],
+    release: 'greatball', tiers: ['Traditional', 'Emerald Cup', 'Platinum Cup', 'Arceus Cup',],
     pokedex: 'GLALIE has a body made of rock, which it hardens with an armor of ice. This POKéMON has the ability to freeze moisture in the atmosphere into any shape it desires.',
     eggBase: 'potw-361', eggGroup: ['Fairy', 'Mineral'],
     hp: 80, attack: 80, defense: 80, spAttack: 80, spDefense: 80, speed: 80,
@@ -2850,7 +2850,7 @@ export const hoennBuilder = {
   'potw-365': ensurePkmnBuilder({
     species: 'Walrein',
     type1: 'Ice', type2: 'Water',
-    release: 'ultraball', tiers: ['Traditional', 'Emerald Cup'/*, 'Arceus Cup' */],
+    release: 'ultraball', tiers: ['Traditional', 'Emerald Cup', 'Arceus Cup',],
     pokedex: 'WALREIN\'s two massively developed tusks can totally shatter blocks of ice weighing ten tons with one blow. This POKéMON\'s thick coat of blubber insulates it from subzero temperatures.',
     eggBase: 'potw-363', eggGroup: ['Water 1', 'Field'],
     hp: 110, attack: 80, defense: 90, spAttack: 95, spDefense: 90, speed: 65,
