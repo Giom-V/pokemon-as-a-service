@@ -363,6 +363,7 @@ export const MoveTypeMap: {[key in MoveId]?: IMoveTypeMap} = {
    "Rock Blast": { type: 'Rock', attackKey: 'attack', power: 1, accuracy: 1, flavor: "The user attacks with multiple rocks in succession." },
    "Rock Polish": { type: 'Rock', attackKey: 'attack', power: 0, accuracy: Infinity, flavor: "The user polishes its body to move faster." },
    "Rock Slide": { type: 'Rock', attackKey: 'attack', power: 0.95, accuracy: 0.85, flavor: "The user attacks with an avalanche of rocks. Targets may flinch." },
+   "Rock Smash": { type: 'Fighting', attackKey: 'attack', power: 0.6, accuracy: 1, flavor: "The target is smashed like a common breakable rock." },
    "Rock Throw": { type: 'Rock', attackKey: 'attack', power: 0.7, accuracy: 0.9, flavor: "The target is hit by a rock." },
    "Rock Tomb": { type: 'Rock', attackKey: 'attack', power: 1, accuracy: 0.9, flavor: "A series of rocks impale the target and trap them. Their speed drops." },
    "Rock Wrecker": { type: 'Rock', attackKey: 'attack', power: 1.7, accuracy: 0.9, flavor: "The user picks up a massive boulder and hits the target with it. They cannot move the next turn." },
@@ -1028,6 +1029,7 @@ export type MoveId =
   "Rock Blast" |
   "Rock Polish" |
   "Rock Slide" |
+  "Rock Smash" |
   "Rock Throw" |
   "Rock Tomb" |
   "Rock Wrecker" |

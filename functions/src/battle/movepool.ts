@@ -5565,6 +5565,19 @@ export const Movepool: Movepool = {
     aoe: 'Nearby Opponents',
     onAfterMove: (inp) => Flinch(inp, 0.25),
   },
+  'Rock Smash': {
+    name: 'Rock Smash', type: 'Fighting',
+    attackKey: 'attack', defenseKey: 'defense',
+    power: 0.6, accuracy: 1, criticalHit: 1,
+    flavor: 'The target is smashed like a common breakable rock.',
+    aoe: 'Single Opponent',
+    onAfterMove: (inp) => {
+      if (Math.random() < 0.5) {
+        return BUFF_STAT(inp.target, inp, 'defense', -1)
+      }
+      return new Log()
+    }
+  },
   'Rock Throw': {
     name: 'Rock Throw', type: 'Rock',
     attackKey: 'attack', defenseKey: 'defense',
