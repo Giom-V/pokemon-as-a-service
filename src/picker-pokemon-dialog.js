@@ -13,7 +13,7 @@ import './shared-styles.js';
 import {TeamsBadge, MATCH_FILTER} from './shared/badge2.js';
 import * as Sprite from './shared/sprites.js';
 import * as Pkmn from './shared/pokemon'
-import * as B3 from './shared/badge3'
+import {Badge} from './shared/badge3'
 import {CelSpec, TextFormatter} from 'cel-spec-js'
 import {getAllPokemon} from './shared/badge-inflate'
 
@@ -106,7 +106,8 @@ class PokemonPickerDialog extends PolymerElement {
                     on-mouseover="handleHover"
                     on-mouseout="handleUnhover"
                     data-key$="[[item.key]]"
-                    data-key2$="[[item.key2]]"
+                    data-key2="{{item.key2}}"
+                    data-kez$="[[item.keyx]]"
                     data-index$="[[index]]"></sprite-pokemon>
                 </template>
               </pagination-container>
@@ -184,7 +185,11 @@ class PokemonPickerDialog extends PolymerElement {
       this.customClick2(sprite.dataset.key2)
     }
 
-    const selection = sprite.dataset.key2
+    const selection = (() => {
+      if (sprite.dataset.key2) return sprite.dataset.key2
+      return Badge.fromLegacy(sprite.dataset.key).toString()
+    })()
+
     const index = this._selectedSprite.indexOf(sprite)
     if (this.multiple) {
       if (index > -1) {
@@ -244,7 +249,7 @@ class PokemonPickerDialog extends PolymerElement {
   confirm() {
     if (this.onConfirm) {
       this.onConfirm(
-        this._selected.map(x => new B3.Badge(x).toLegacyString()),
+        this._selected.map(x => new Badge(x).toLegacyString()),
         this._selected
       )
     }
@@ -280,15 +285,19 @@ class PokemonPickerDialog extends PolymerElement {
         console.warn(`Pokemon ${badge} does not exist`)
         return
       }
+      const badge3 = Badge.fromLegacy(badge)
+      console.log(badge, badge3.toString())
       this.currentBadges.push({
         id: badge,
         title: this.title(badge),
         src: Sprite.pkmn(badge),
         key: badge,
-        key2: B3.Badge.fromLegacy(badge).toString(),
-        var: new TeamsBadge(badge).variant
+        key2: badge3.toString(),
+        keyx: badge3.toString(),
+        var: badge3.personality.variant,
       })
     })
+    console.log(this.currentBadges)
     if (settings && settings.flagSearch2) {
       this.useCel = true
       this.classList.add('cel')
