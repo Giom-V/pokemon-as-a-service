@@ -88,3 +88,7 @@ mat-card sprite-pokemon {
   margin-left: auto;
   margin-right: auto;
 }
+
+mat-card.trade-card {
+  padding-top: 12px;
+}

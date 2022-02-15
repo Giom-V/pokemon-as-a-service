@@ -165,7 +165,7 @@ export class PageGtsComponent implements OnInit {
   async inquireListing(gtsEntry: GtsEntry) {
     this.pokemon.open()
     this.pokemon.match(gtsEntry.lookingForId)
-    this.pokemon.events.subscribe(async event => {
+    const subscription = this.pokemon.events.subscribe(async event => {
       if (event === 'CLOSE' && this.pokemon._selection.length === 1) {
         console.log(`Trade ${this.pokemon._selection[0].species} for ${gtsEntry.id}`)
         console.log(gtsEntry)
@@ -185,7 +185,7 @@ export class PageGtsComponent implements OnInit {
         this.snackbar.open(`Wanted 1 selection, got ${this.pokemon._selection.length}`,
           '', {duration: 5000})
       }
-      this.pokemon.events.unsubscribe()
+      subscription.unsubscribe()
     })
   }
 
