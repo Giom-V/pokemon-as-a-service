@@ -28,6 +28,7 @@ test('requirePokemon', t => {
     researchCompleted: 0,
     userJoinedDate: -1,
     totalTrades: 5+10,
+    pokemon: {},
     pokedex: {
       kanto: 1, johto: 1, hoenn: 1, sinnoh: 1, unova: 1,
     },
