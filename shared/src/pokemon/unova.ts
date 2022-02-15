@@ -1183,6 +1183,7 @@ export const unovaBuilder = {
       ['Nature Power', 'Stun Spore'],
       ['Dream Eater', 'Spore'],
       ['Seed Bomb', 'Psychic', 'Ingrain'],
+      ['Magical Leaf', 'Focus Blast', 'Sweet Scent'],
     ],
   }),
   'potw-549': ensurePkmnBuilder({
@@ -1204,6 +1205,7 @@ export const unovaBuilder = {
       ['Petal Blizzard', 'Nature Power', 'Quiver Dance'],
       ['Dream Eater', 'Spore'],
       ['Seed Bomb', 'Psychic', 'Ingrain'],
+      ['Magical Leaf', 'Focus Blast', 'Sweet Scent'],
     ],
   }),
   'potw-550': ensurePkmnBuilder({
@@ -1225,6 +1227,7 @@ export const unovaBuilder = {
       ['Final Gambit', 'Taunt'],
       ['Head Smash', 'Scary Face'],
       ['Zen Headbutt', 'Soak'],
+      ['Muddy Water', 'Icy Wind', 'Rain Dance'],
     ],
   }),
   'potw-551': ensurePkmnBuilder({
@@ -2923,6 +2926,7 @@ export const unovaBuilder = {
       ['Crush Claw', 'Rock Tomb', 'Work Up'],
       ['Sky Drop', 'Shadow Claw', 'Tailwind'],
       ['Zen Headbutt', 'Bulk Up'],
+      ['Rock Slide', 'Roost'],
     ],
   }),
   'potw-628': ensurePkmnBuilder({
@@ -2944,6 +2948,7 @@ export const unovaBuilder = {
       ['Crush Claw', 'Superpower', 'Work Up'],
       ['Sky Drop', 'Shadow Claw', 'Tailwind'],
       ['Zen Headbutt', 'Bulk Up'],
+      ['Rock Slide', 'Roost'],
     ],
   }),
   'potw-629': ensurePkmnBuilder({
